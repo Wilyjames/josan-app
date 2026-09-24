@@ -78,8 +78,24 @@ export function planLesen({ profil, anker = null }) {
  *  verdict, jamais le premier, sinon un defaut repare le matin resterait
  *  rouge le soir. Le registre est en append : c est l horloge de la ligne
  *  qui tranche, comme au registre de la campagne. */
+/** LE FICHIER du registre d un profil.
+ *
+ *  Exporte (24.09.2026) parce que `schonGespielt` ne fait AUCUNE difference
+ *  entre « ce profil n a jamais joue cette ancre » et « il n y a pas de
+ *  registre du tout » : sans le fichier elle rend une Map VIDE, sans lever.
+ *  Pour rejouer une recette idempotente, les deux se valent. Pour DECIDER de
+ *  poser une semence qui liberera de l argent (be/_ks-beleg.mjs,
+ *  `saatKetteFaellig` regle ④), non : un arbre exporte sans PROBE, un
+ *  worktree neuf ou un profil renomme ferait alors deposer une seconde
+ *  Anfrage sur un doute. Le lecteur regarde donc d abord si le fichier est la. */
+export const registerDatei = (profil) => join(REGISTRE, `BEWEIS-BE-${profil}.jsonl`);
+/** Y A-T-IL UN REGISTRE pour ce profil ? La question que `schonGespielt` ne
+ *  pose pas : sans fichier elle rend une Map vide, et « rien joue » ressemble
+ *  alors a « jamais joue ». Nommee pour pouvoir etre mesuree. */
+export const registerDa = (profil) => existsSync(registerDatei(profil));
+
 export function schonGespielt(profil) {
-  const datei = join(REGISTRE, `BEWEIS-BE-${profil}.jsonl`);
+  const datei = registerDatei(profil);
   const nach = new Map();
   if (!existsSync(datei)) return nach;
   for (const l of readFileSync(datei, "utf8").split("\n")) {
@@ -92,6 +108,42 @@ export function schonGespielt(profil) {
     nach.set(anker, o);
   }
   return nach;
+}
+
+/** LE DERNIER VERDICT D UNE ANCRE, « profil:ancre », POUR QUI EN DECIDE.
+ *
+ *  Rend la ligne utile { statut, lu } — le `lu` porte ce que la recette a
+ *  relu — « — » pour une ancre du plan jamais jouee (zuRejouer la compte non
+ *  PASS, ici aussi), et NULL des que le registre ne repond pas.
+ *
+ *  POURQUOI CETTE FONCTION EXISTE A COTE DE `schonGespielt` (24.09.2026).
+ *  `schonGespielt` ne distingue pas « jamais joue » de « pas de registre » :
+ *  sans le fichier elle rend une Map VIDE, sans lever, et ses lignes
+ *  illisibles sont sautees en silence. Pour REJOUER une recette idempotente,
+ *  les deux se valent. Pour decider de POSER une semence qui fera liberer de
+ *  l argent (be/_ks-beleg.mjs, `saatKetteFaellig` regle ④, « le doute ne
+ *  fabrique pas une seconde Freigabe »), non : un arbre exporte sans PROBE,
+ *  un worktree neuf, un profil renomme, un nom d ancre mal ecrit — tous
+ *  auraient rendu « — », donc « non PASS », donc une seconde Anfrage.
+ *  Les trois faits sont donc separes : fichier absent → null ; ancre inconnue
+ *  du plan → null ; ancre du plan, registre present, aucune ligne → « — ».
+ *  Ne sert qu a DECIDER : jamais a juger un geste. */
+const PLAN_ANKER = new Map();
+export function letzterVerdikt(key) {
+  const [profil, ...rest] = String(key || "").split(":");
+  const anker = rest.join(":");
+  if (!profil || !anker) return null;
+  try {
+    if (!registerDa(profil)) return null;
+    const cle = `${profil}:${anker}`;
+    if (!PLAN_ANKER.has(cle)) {
+      try { PLAN_ANKER.set(cle, planLesen({ profil, anker }).length > 0); }
+      catch { PLAN_ANKER.set(cle, null); }   // plan illisible : un doute, pas un oui
+    }
+    if (PLAN_ANKER.get(cle) !== true) return null;
+    const l = schonGespielt(profil).get(anker);
+    return l ? { statut: String(l.statut || "?"), lu: l.lu || null } : { statut: "—", lu: null };
+  } catch { return null; }
 }
 
 /** Un geste du lauf BE : son identite EST l ancre de la fonction. */

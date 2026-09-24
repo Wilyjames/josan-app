@@ -227,6 +227,10 @@ import { stagingWache } from "./_master-gemeinsam.mjs";
 // src/__tests__/v10.be-gf-note-korrektur.test.jsx) : la carte d un homme dans
 // NOTEN-ÜBERSICHT, et son « ✎ Bearbeiten ».
 import { notenUebersichtLesen, notenBearbeitenKlicken } from "./_noten-karte.mjs";
+// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — le contrat
+// des semences qui PORTENT un justificatif : la generation « -BELEG », et
+// l ouverture OBLIGATOIRE de chaque piece avant « ✓ Annehmen » / « ✕ Ablehnen ».
+import { ksKetteJeton, ksKetteToken, ksSaatMarke, ksBelegeOeffnen, ksVoletWechsel } from "./_ks-beleg.mjs";
 
 // ------------------------------------------------------------
 //  Les outils de ce lot — ecrits ici parce qu ils n appartiennent qu a lui.
@@ -246,13 +250,22 @@ const MARKE = "BE-GF2";
  *  conducteur en tete de tour, sous m01) depose deux demandes de plus, par
  *  « 📦 Material abholen » a ZERO kilometre (Vorschlag 0,00 €, Freigabe
  *  0 €), dans le mois de l horloge, marquees dans leur Besonderheit :
- *    « BE-KS1-GA » — que la chefin ACCEPTE (chefin-fuel-annehmen) ;
- *    « BE-KS1-GR » — qu elle REFUSE puis ROUVRE (chefin-fuel-ablehnen).
+ *    « BE-KS1-GA-BELEG » — que la chefin ACCEPTE (chefin-fuel-annehmen) ;
+ *    « BE-KS1-GR-BELEG » — qu elle REFUSE puis ROUVRE (chefin-fuel-ablehnen).
+ *  Chacune porte un justificatif depuis la decision du 24.09 (voir GF_KETTE).
  *  Chaque geste ne vise QUE sa chaine, par le jeton ENTIER (`(?![\w-])`) :
  *  jamais une carte de la campagne, jamais une chaine du Leitstand
  *  (be/kraftstoff-1.mjs : A, R, V — `traegtKette` exige lui aussi le jeton
- *  entier, « BE-KS1-A » ne se lit pas dans « BE-KS1-GA »). */
-const GF_KETTE = { GA: /BE-KS1-GA(?![\w-])/, GR: /BE-KS1-GR(?![\w-])/ };
+ *  entier, « BE-KS1-A-BELEG » ne se lit pas dans « BE-KS1-GA-BELEG »). */
+/*  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de Wilfrid, reco
+ *  n°⑨). Les deux semences portent desormais « BE-KS1-GA-BELEG » /
+ *  « BE-KS1-GR-BELEG » ET un vrai justificatif. Sans piece, la garde
+ *  `dateiGeprueft` du Leitstand est levee D OFFICE (`[].every(...)` vaut vrai)
+ *  et la boucle d ouverture de ces deux ancres tournait ZERO fois : « ✓
+ *  Annehmen » et « ✕ Ablehnen » ne disaient rien de la garde. Le jeton entier
+ *  ecarte les semences NUES d avant : pour ce lot, elles sont devenues des
+ *  cartes du monde. */
+const GF_KETTE = { GA: ksKetteJeton("GA"), GR: ksKetteJeton("GR") };
 const gfKette = (a, k) => !!a && GF_KETTE[k].test(`${a.schicht || ""} ${a.voll || a.texte || ""}`);
 /** 24.09.2026 — DEUX CAUSES OPPOSEES PORTAIENT LE MEME MOT, ET LA MAUVAISE A
  *  ETE CRUE. Le motif renvoyait TOUJOURS au semoir (« il manque une
@@ -267,7 +280,7 @@ const gfKette = (a, k) => !!a && GF_KETTE[k].test(`${a.schicht || ""} ${a.voll |
  *  chemins restent BLOCKED, et aucune carte de plus n est visee. */
 const gfKetteFehlt = (k, alle, offene) => {
   const sienne = alle.filter((a) => gfKette(a, k));
-  const tete = `aucune Anfrage « eingereicht » de la chaine « BE-KS1-${k} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `;
+  const tete = `aucune Anfrage « eingereicht » de la chaine « ${ksKetteToken(k)} » sur le Leitstand (${alle.length} carte(s), dont ${offene.length} ouverte(s) — du monde ou d une autre chaine, auxquelles ce geste ne touche pas). `;
   if (sienne.length) {
     // La trace du lot se lit dans la Bearbeitungs-Notiz (`notiz`, cote
     // Freigabe) ou dans l Ablehnungsgrund (`motif`, cote refus) : les deux
@@ -281,11 +294,11 @@ const gfKetteFehlt = (k, alle, offene) => {
       + `LA SEMENCE EST POURTANT A L ECRAN, DEJA TRANCHEE : ${sienne.map(dire).join(" ; ")}. `
       + "Le semoir SAAT « kraftstoff-saat » NE LA REMPLACE PAS : il relit sa marque quel que soit le statut et ne repose que ce qui manque. "
       + `Ce n est donc pas une semence qui manque : soit ce lot l a tranchee sans y laisser « ${MARKE} » — « ausTourVorher » ne reconnait plus son propre depot —, soit un autre geste l a prise. `
-      + `REPRISE AU PUPITRE, ET JAMAIS EN ECRIVANT « ${MARKE} » A LA MAIN sur une carte que ce lot n a pas tranchee : « ausTourVorher » rendrait alors PASS sur la decision d un autre, c est-a-dire un vert fabrique. La carte porte « BE-KS1-${k} » : c est un objet de la campagne, pas du monde. Abgelehnt, elle revient « eingereicht » par « ↩ Entscheidung zuruecknehmen » (motif obligatoire) et le lot se rejoue seul ; angenommen, la Freigabe NE SE ROUVRE PAS (seul « ✎ Korrigieren » existe) : la semence est consommee, et en reposer une neuve serait une SECONDE Freigabe — de l argent — qui se demande avant de se faire`;
+      + `REPRISE AU PUPITRE, ET JAMAIS EN ECRIVANT « ${MARKE} » A LA MAIN sur une carte que ce lot n a pas tranchee : « ausTourVorher » rendrait alors PASS sur la decision d un autre, c est-a-dire un vert fabrique. La carte porte « ${ksKetteToken(k)} » : c est un objet de la campagne, pas du monde. Abgelehnt, elle revient « eingereicht » par « ↩ Entscheidung zuruecknehmen » (motif obligatoire) et le lot se rejoue seul ; angenommen, la Freigabe NE SE ROUVRE PAS (seul « ✎ Korrigieren » existe) : la semence est consommee, et en reposer une neuve serait une SECONDE Freigabe — de l argent — qui se demande avant de se faire`;
   }
   return tete
     + `AUCUNE carte de cette chaine, tranchee ou non, n est a l ecran : le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs (SAAT_KETTEN porte « ${k} » ; BE-SEMOIRE.json le declare « fuer » gf et nomme ce geste dans ses consommateurs) n a pas tourne dans ce tour, ou son depot a echoue — son verdict se lit dans PROBE/SAAT-BE-mitarbeiter.jsonl. `
-    + `Il pose, sous m01, une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${k} »`;
+    + `Il pose, sous m01, une Anfrage « 📦 Material abholen » a 0 km dans le mois de l horloge, Besonderheit « ${ksSaatMarke(k)} », avec un justificatif joint (decision de Wilfrid du 24.09, 14 h)`;
 };
 
 /** 24.09.2026, DECISION N°5 — la variante SANS PAIE : l Urlaub de m01 est
@@ -2185,7 +2198,7 @@ export const GESTE = {
     if (!offene.length) {
       const verrou = alle.some((a) => a.verrou);
       // 24.09.2026 — LE MEME PIEGE QUE CHEZ LA SOEUR, ET DU COTE LE PLUS CHER.
-      // Si la semence « BE-KS1-GA » est A L ECRAN, deja tranchee, le motif
+      // Si la semence « BE-KS1-GA-BELEG » est A L ECRAN, deja tranchee, le motif
       // generique envoie le pupitre « fabriquer une Anfrage » : ce serait une
       // SECONDE Freigabe, donc de l argent que le sol ne porte pas. On NOMME
       // alors la carte au lieu d accuser un semoir qui a fait son travail.
@@ -2212,7 +2225,7 @@ export const GESTE = {
       return m ? `${m[2]}-${m[1]}` : null;
     };
     const monate = [...new Set(offene.map(monatVon).filter(Boolean))];
-    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GA ». Jamais
+    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GA-BELEG ». Jamais
     // `offene[0]` : au tour 4, les demandes ouvertes etaient de SEPTEMBRE
     // (mois clos de la campagne), et liberer l une d elles, c est de l argent
     // que le sol ne porte pas.
@@ -2221,31 +2234,52 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { karten: alle.length, offene: offene.map((a) => `${a.name} · ${a.schicht}`).slice(0, 12), monate_der_offenen: monate },
         grund: gfKetteFehlt("GA", alle, offene) };
     }
-    const marke = [ziel.name, ziel.stempel, "BE-KS1-GA"].filter(Boolean);
+    const marke = [ziel.name, ziel.stempel, ksKetteToken("GA")].filter(Boolean);
     const gleiche = (a) => marke.every((t) => (a.voll || a.texte).includes(t) || a.name === t || a.stempel === t);
     const vorher = ziel;
 
-    // ① Ouvrir CHAQUE justificatif — la garde compte tous les documents.
-    for (let d = 0; d < ziel.dateien; d++) {
-      const clic = await page.evaluate(({ marke, d }) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const k = [...document.querySelectorAll(".kf-item")].find((x) => marke.every((t) => n(x.innerText).includes(t)));
-        const b = k && [...k.querySelectorAll(".kf-datei button.linkbtn")][d];
-        if (!b) return false;
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-      }, { marke, d });
-      if (!clic) break;
-      await warten(1200);
-      await page.keyboard.press("Escape").catch(() => {});
-      await warten(300);
+    // ① OUVRIR CHAQUE JUSTIFICATIF, ET RELIRE LA GARDE LEVEE.
+    //
+    // 24.09.2026, 14 h — LA BOUCLE TOURNAIT ZERO FOIS. `ziel.dateien` valait 0
+    // sur une semence NUE : aucun clic, aucune piece vue, et pourtant
+    // « ✓ Annehmen » etait ouvert — parce que `dateiGeprueft` est
+    // `[].every(...)`, c est-a-dire VRAI quand il n y a rien a ouvrir
+    // (LeitstandAnfragen.jsx l.77). Le PASS commentait donc une garde qui
+    // n avait jamais mordu. La semence porte desormais son justificatif, et ce
+    // geste EXIGE d en avoir ouvert au moins un : sans piece, BLOCKED qui
+    // nomme la semence nue — jamais PASS. Le contrat ./_ks-beleg.mjs nomme
+    // chaque bord (piece introuvable, apercu qui ne se ferme pas, garde qui ne
+    // se leve pas) et remonte la carte par un changement de volet quand elle
+    // est restee montee depuis un geste precedent.
+    const beleg = await ksBelegeOeffnen(page, { teile: marke }, {
+      sekunden: 240,
+      // 24.09.2026 (correcteur) — LE REMONTAGE REND SON VERDICT : sans lui,
+      // un changement de volet qui n aboutit pas (30 s) laissait la carte
+      // telle quelle et le contrat ecrivait « LA GARDE NE MORD PAS » — un
+      // FAIL au nom de l application pour un ecran que la recette n avait
+      // pas su changer. Les deux bascules doivent aboutir.
+      neuMontieren: async () => {
+        const aus = await ksVoletWechsel(page, "🧾");
+        if (!aus.ok) return { ok: false, grund: `aller au volet « 🧾 » : ${aus.grund}` };
+        const zurueck = await ksVoletWechsel(page, "⛽");
+        if (!zurueck.ok) return { ok: false, grund: `revenir au volet « ⛽ » : ${zurueck.grund}` };
+        return { ok: true };
+      },
+    });
+    if (!beleg.ok) {
+      return { statut: beleg.statut, lu: { vorher, garde: beleg.lu },
+        grund: beleg.ohneBeleg
+          ? `${beleg.grund}. La semence « ${ksSaatMarke("GA")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
+            + "Le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs en pose desormais une qui porte un PNG marque par la recette : c est lui qu il faut rejouer. "
+            + "AUCUNE Freigabe n a ete posee ici : liberer de l argent sans avoir pu voir le justificatif est exactement ce que cette decision interdit"
+          : beleg.grund };
     }
-    await warten(500);
 
     // ② « ✓ Annehmen » ouvre le formulaire (montant + Notiz Pflicht).
     const r = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Annehmen", btnSel: ".kf-lt-akt .bst-ok" });
     if (!r.ok) {
-      return { statut: "BLOCKED", lu: { vorher, clic: r },
-        grund: `le bouton « ✓ Annehmen » est absent ou ferme (${r.grund}) — la garde « Bitte zuerst den hochgeladenen Beleg öffnen » n'a peut-etre pas ete levee : ${ziel.dateien} piece(s) jointe(s) sur la carte` };
+      return { statut: "FAIL", lu: { vorher, clic: r, garde: beleg.beleg },
+        grund: `les ${beleg.beleg.dateien} justificatif(s) de la semence ont ete ouverts et vus, la garde s est levee, et pourtant le bouton « ✓ Annehmen » est absent ou ferme (${r.grund})` };
     }
     await warten(600);
 
@@ -2324,8 +2358,12 @@ export const GESTE = {
       statut: "PASS",
       lu: {
         vorbedingung: "aucune : l'Anfrage etait « eingereicht »",
-        rueckstand: `la Freigabe « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GA, 0 €) reste posee, sa notice porte « ${MARKE} » — le tour suivant la RELIT au lieu d'en poser une seconde. Une Freigabe ne se rouvre pas (seul « ✎ Korrigieren » est offert) : la transaction a 0 € reste « Beleg fehlt » chez M01 (volet Belege), objet de la chaine GA, qu aucun geste de la chaine A/R/V ne vise`,
-        kette: "BE-KS1-GA",
+        rueckstand: `la Freigabe « ${karte.name} · ${karte.stempel} » (chaine ${ksKetteToken("GA")}, 0 €) reste posee, sa notice porte « ${MARKE} » — le tour suivant la RELIT au lieu d'en poser une seconde. Une Freigabe ne se rouvre pas (seul « ✎ Korrigieren » est offert) : la transaction a 0 € reste « Beleg fehlt » chez M01 (volet Belege), objet de la chaine GA, qu aucun geste de la chaine A/R/V ne vise`,
+        kette: ksKetteToken("GA"),
+        // 24.09.2026 — LA GARDE, MESUREE : ce que la carte portait, ce qui a
+        // ete ouvert et vu, et l etat de la garde AVANT et APRES. Sans ces
+        // trois-la, « ✓ Annehmen » ne dit rien de `dateiGeprueft`.
+        dokumente_geoeffnet: beleg.beleg,
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,
@@ -2454,7 +2492,7 @@ export const GESTE = {
       };
     }
 
-    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GR » (voir GF_KETTE).
+    // 24.09.2026 — LA SEULE CIBLE EST LA SEMENCE « BE-KS1-GR-BELEG » (voir GF_KETTE).
     const ziel = alle.find((a) => a.offen && gfKette(a, "GR"));
     if (!ziel && alle.some((a) => a.offen && !a.verrou)) {
       const offene = alle.filter((a) => a.offen);
@@ -2479,7 +2517,7 @@ export const GESTE = {
             : "aucune Anfrage « eingereicht » sur l'ecran Kraftstoff au 07.10 : le geste n'a rien a refuser. Le lot NE ROUVRE PAS un refus du monde pour s'en fabriquer un — rouvrir efface un refus prononce sur un homme reel, avec son motif, et aucun chemin de FAIL ne garantit qu'il sera repose (ordre du 13.09). Precondition a fabriquer par le pupitre : une Anfrage deposee sous un compte Mitarbeiter (rz-ma-kraftstoff-anfrage)" };
     }
 
-    const marke = [ziel.name, ziel.stempel, "BE-KS1-GR"].filter(Boolean);
+    const marke = [ziel.name, ziel.stempel, ksKetteToken("GR")].filter(Boolean);
     const gleiche = (a) => marke.every((t) => a.name === t || a.stempel === t || (a.voll || a.texte).includes(t));
     const vorher = ziel;
 
@@ -2489,28 +2527,37 @@ export const GESTE = {
     // darfEntscheiden`, LeitstandAnfragen.jsx). Sans eux, on ne refuse pas.
     if (!ziel.entscheidbar) {
       return { statut: "BLOCKED", lu: { vorher },
-        grund: "la semence « BE-KS1-GR » ne porte pas ses DEUX boutons de decision (« ✓ Annehmen » et « ✕ Ablehnen ») : le droit de decider (darfEntscheiden) — donc la porte de retour qui en depend — n est pas prouve ; on ne pose pas un refus qu on ne saurait reprendre" };
+        grund: "la semence « BE-KS1-GR-BELEG » ne porte pas ses DEUX boutons de decision (« ✓ Annehmen » et « ✕ Ablehnen ») : le droit de decider (darfEntscheiden) — donc la porte de retour qui en depend — n est pas prouve ; on ne pose pas un refus qu on ne saurait reprendre" };
     }
 
-    // Le refus, lui aussi, exige d'avoir ouvert les justificatifs — c'est
-    // pour cela que la carte a ete choisie sur la PRESENCE du bouton.
-    const dateien = ziel.dateien != null ? ziel.dateien : await page.evaluate((marke) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const k = [...document.querySelectorAll(".kf-item")].find((x) => marke.every((t) => n(x.innerText).includes(t)));
-      return k ? k.querySelectorAll(".kf-datei button.linkbtn").length : 0;
-    }, marke);
-    for (let d = 0; d < dateien; d++) {
-      const clic = await page.evaluate(({ marke, d }) => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const k = [...document.querySelectorAll(".kf-item")].find((x) => marke.every((t) => n(x.innerText).includes(t)));
-        const b = k && [...k.querySelectorAll(".kf-datei button.linkbtn")][d];
-        if (!b) return false;
-        b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-      }, { marke, d });
-      if (!clic) break;
-      await warten(1200);
-      await page.keyboard.press("Escape").catch(() => {});
-      await warten(300);
+    // LE REFUS AUSSI EXIGE D'AVOIR OUVERT LES JUSTIFICATIFS (24.09.2026, 14 h,
+    // decision de Wilfrid). Comme chez la soeur `chefin-fuel-annehmen`, la
+    // boucle d avant tournait ZERO fois sur une semence nue : `[].every(...)`
+    // levait la garde d office et « ✕ Ablehnen » etait ouvert sans qu aucune
+    // piece ait ete vue. Sans piece : BLOCKED qui nomme la semence — jamais
+    // PASS, et aucun refus n est pose.
+    const beleg = await ksBelegeOeffnen(page, { teile: marke }, {
+      sekunden: 240,
+      // 24.09.2026 (correcteur) — LE REMONTAGE REND SON VERDICT : sans lui,
+      // un changement de volet qui n aboutit pas (30 s) laissait la carte
+      // telle quelle et le contrat ecrivait « LA GARDE NE MORD PAS » — un
+      // FAIL au nom de l application pour un ecran que la recette n avait
+      // pas su changer. Les deux bascules doivent aboutir.
+      neuMontieren: async () => {
+        const aus = await ksVoletWechsel(page, "🧾");
+        if (!aus.ok) return { ok: false, grund: `aller au volet « 🧾 » : ${aus.grund}` };
+        const zurueck = await ksVoletWechsel(page, "⛽");
+        if (!zurueck.ok) return { ok: false, grund: `revenir au volet « ⛽ » : ${zurueck.grund}` };
+        return { ok: true };
+      },
+    });
+    if (!beleg.ok) {
+      return { statut: beleg.statut, lu: { vorher, garde: beleg.lu },
+        grund: beleg.ohneBeleg
+          ? `${beleg.grund}. La semence « ${ksSaatMarke("GR")} » de « ${ziel.name} · ${ziel.stempel} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, ou son depot n a pas porte son justificatif. `
+            + "Le semoir SAAT « kraftstoff-saat » de be/mitarbeiter-2.mjs en pose desormais une qui porte un PNG marque par la recette : c est lui qu il faut rejouer. "
+            + "AUCUN refus n a ete pose ici : le Mitarbeiter serait prevenu d une decision prise sans que le justificatif ait pu etre vu"
+          : beleg.grund };
     }
 
     // Le bouton est-il OUVERT, maintenant que les pieces sont lues ? La
@@ -2520,10 +2567,9 @@ export const GESTE = {
     const bereit = (await lesen()).find(gleiche) || {};
     const r = await knopfInKarte(page, { karteSel: ".kf-item", marke, wort: "Ablehnen", btnSel: ".kf-lt-akt .bst-nein" });
     if (!r.ok) {
-      return { statut: "BLOCKED", lu: { vorher, clic: r, ablehnen_frei: bereit.ablehnenFrei, dateien },
-        grund: bereit.offen && bereit.ablehnenFrei === false
-          ? `« ✕ Ablehnen » est present mais RESTE FERME apres l'ouverture des ${dateien} piece(s) jointe(s) : la garde « Bitte zuerst den hochgeladenen Beleg öffnen » n'a pas ete levee`
-          : `le bouton « ✕ Ablehnen » est absent de la carte (${r.grund}) — ${dateien} piece(s) jointe(s)` };
+      return { statut: "FAIL", lu: { vorher, clic: r, ablehnen_frei: bereit.ablehnenFrei, garde: beleg.beleg },
+        grund: `les ${beleg.beleg.dateien} justificatif(s) de la semence ont ete ouverts et vus, la garde s est levee, et pourtant « ✕ Ablehnen » `
+          + (bereit.offen && bereit.ablehnenFrei === false ? "RESTE FERME" : `est absent de la carte (${r.grund})`) };
     }
     await warten(500);
     const pose = await feldInKarte(page, { karteSel: ".kf-item", marke, feldSel: ".kf-lt-form textarea", wert: grund });
@@ -2577,8 +2623,8 @@ export const GESTE = {
     }, marke);
     if (!rk.ok && rk.fehlt) {
       return { statut: "PASS", lu: { vorbedingung: vorbedingung.join(" ; ") || "aucune : la semence GR etait « eingereicht »",
-        rueckstand: `le refus « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GR, objet du lot) reste pose : la porte « ↩ Entscheidung zurücknehmen » n est pas offerte a l ecran ; son motif porte « ${MARKE} » et le tour suivant le RELIT`,
-        kette: "BE-KS1-GR", anfrage: karte.name, status_vorher: vorher.status, status_nachher: karte.status, motif_relu: karte.motif, wartete_s: nach.wartete_s } };
+        rueckstand: `le refus « ${karte.name} · ${karte.stempel} » (chaine ${ksKetteToken("GR")}, objet du lot) reste pose : la porte « ↩ Entscheidung zurücknehmen » n est pas offerte a l ecran ; son motif porte « ${MARKE} » et le tour suivant le RELIT`,
+        kette: ksKetteToken("GR"), anfrage: karte.name, status_vorher: vorher.status, status_nachher: karte.status, motif_relu: karte.motif, wartete_s: nach.wartete_s } };
     }
     if (!rk.ok) return { statut: "FAIL", lu: { vorher, refus_relu: karte.motif, retour: rk }, grund: `le refus est relu, mais le retour « ↩ » ne se clique pas (${rk.grund}) : la semence GR reste refusee` };
     await warten(500);
@@ -2615,11 +2661,14 @@ export const GESTE = {
       statut: "PASS",
       lu: {
         vorbedingung: vorbedingung.join(" ; ") || "aucune : la semence GR etait « eingereicht »",
-        kette: "BE-KS1-GR",
+        kette: ksKetteToken("GR"),
+        // 24.09.2026 — la garde, mesuree : ce que la carte portait, ce qui a ete
+        // ouvert et vu, et l etat de la garde AVANT et APRES le refus.
+        dokumente_geoeffnet: beleg.beleg,
         refus_relu: karte.motif,
         status_apres_refus: karte.status,
         retour: { status: wieder && wieder.status, revision: wieder && (wieder.revisionen || []).find((t) => t.includes(MARKE)), wartete_s: zurueck.wartete_s },
-        rueckstand: `la semence « ${karte.name} · ${karte.stempel} » (chaine BE-KS1-GR) est revenue « eingereicht » : refus puis retour relus, deux lignes « ↩ » d historique sur la carte ; rien d autre ne reste`,
+        rueckstand: `la semence « ${karte.name} · ${karte.stempel} » (chaine ${ksKetteToken("GR")}) est revenue « eingereicht » : refus puis retour relus, deux lignes « ↩ » d historique sur la carte ; rien d autre ne reste`,
         anfrage: karte.name,
         schicht: karte.schicht,
         status_vorher: vorher.status,

@@ -81,7 +81,12 @@
 // ============================================================
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, basename } from "node:path";
+// 24.09.2026 — le dernier verdict d une ancre, par la regle de --nur-offen.
+// `letzterVerdikt` vit dans be-lauf.mjs, a cote de `schonGespielt` dont il
+// corrige le silence (registre absent, ancre hors plan) ; le banc
+// v10.be-semoire le mesure la. be-lauf.mjs n execute rien a l import.
+import { letzterVerdikt } from "../../../kampagne/be-lauf.mjs";
 import { warten, eur, DATENSATZ, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import {
   MA_TAB, maTab, chatEnvoyer, klickIcone,
@@ -90,6 +95,11 @@ import {
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, argent reel).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schluss-fenster.mjs";
+// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — les
+// semences Kraftstoff portent un justificatif : marque de generation, regle
+// du redepot et garde du Leitstand, dans UN contrat lu aussi par kraftstoff-1
+// et gf-2 (voir son en-tete).
+import { KS_SAAT_KETTEN, ksSaatMarke, ksBelegEtikett, saatKetteFaellig } from "./_ks-beleg.mjs";
 
 // ------------------------------------------------------------
 //  23.09.2026 (tour 3) — UNE ECRITURE MET UNE A TROIS MINUTES A RENDRE LA
@@ -732,8 +742,21 @@ const kfsFeld = (page, index, valeur) => page.evaluate(({ i, v }) => {
  *  l ecran. La portee est `.kf-bereich`, la racine de KraftstoffBereich. */
 const kfKarten = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  return [...document.querySelectorAll(".kf-bereich .kf-item")].map((c, i) => ({
+  // 24.09.2026 — LE STATUT, PAR LA PREMIERE PASTILLE DE L EN-TETE : sa cle
+  // `data-status` (MeineAnfragen.jsx, « même geste que MaSonstigeAntraege »),
+  // sinon sa couleur (logic.js#statusInfo). La pastille rouge « 🧾 Tankbeleg
+  // fehlt » vient APRES elle ; `eingereicht` (plus bas) garde sa lecture
+  // d avant pour ses lecteurs.
+  const FARBE = { orange: "eingereicht", gruen: "angenommen", blau: "beleg_erhalten", grau: "abgeschlossen", rot: "abgelehnt" };
+  return [...document.querySelectorAll(".kf-bereich .kf-item")].map((c, i) => {
+    const chip = c.querySelector(".kf-item-h > .kf-chip");
+    const farbe = chip ? Object.keys(FARBE).find((f) => chip.classList.contains(f)) : null;
+    return {
     i,
+    status: chip ? (chip.getAttribute("data-status") || (farbe ? FARBE[farbe] : null)) : null,
+    // L heure (ou la date) de DEPOT, `tsLabel(a.createdAt)` : avec la marque,
+    // elle designe UNE carte quand deux semences d une meme chaine coexistent.
+    stempel: n(((c.querySelector(".kf-item-h .kf-item-d") || {}).innerText) || ""),
     texte: n(c.innerText).slice(0, 420),
     eingereicht: !!c.querySelector(".kf-chip.orange"),
     belegFehlt: !!c.querySelector(".kf-beleg input[type=file]"),
@@ -756,7 +779,8 @@ const kfKarten = (page) => page.evaluate(() => {
     // `tt()`, et lues ENTIERES : `texte` est coupe a 420 caracteres.
     umwegGruende: [...c.querySelectorAll(".kf-pt.umweg em")].map((e) => n(e.textContent).replace(/^—\s*/, "")),
     besonderheit: n(((c.querySelector(".kf-item-g") || {}).textContent) || ""),
-  }));
+    };
+  });
 });
 
 /** La carte porte-t-elle la marque, par l un de ses deux champs libres ? */
@@ -1147,8 +1171,22 @@ const KS_MARKE = (kette) => `${MARQUE(KS_ANKER)} · BE-KS1-${kette}`;
  *                   semence revient « eingereicht ».
  *  Le jeton entier distingue les chaines des deux cotes : `karteTraegt` compare
  *  la marque COMPLETE (« … · BE-KS1-A » n est pas dans « … · BE-KS1-GA »), et
- *  kraftstoff-1 comme gf-2 exigent `(?![\w-])` apres le jeton. */
-const SAAT_KETTEN = ["A", "R", "V", "GA", "GR"];   // 23.09 : « V » ; 24.09 : « GA » et « GR » pour la GF (gf-2)
+ *  kraftstoff-1 comme gf-2 exigent `(?![\w-])` apres le jeton.
+ *
+ *  24.09.2026, 14 h — DECISION DE WILFRID (reco n°⑨ de Gate Sweep) : LA
+ *  SEMENCE PORTE UN JUSTIFICATIF. Sans piece, la garde du Leitstand
+ *  (`dateiGeprueft`, LeitstandAnfragen.jsx l.77) est levee d office et
+ *  « ✓ Annehmen » ne prouve rien d elle. Chaque semence part desormais avec un
+ *  PNG de 1 px ecrit dans le dossier temporaire (`pngEcrire`, nom
+ *  « be2609-ks1-<chaine>-beleg-… »), choisi a l etape ⑤ et RELU au
+ *  recapitulatif avant l envoi. Et comme « Meine Anfragen » ne montre pas les
+ *  pieces d une Anfrage (MeineAnfragen.jsx : seules celles du Tankbeleg), la
+ *  semence porteuse se reconnait a sa MARQUE DE GENERATION :
+ *  « … · BE-KS1-<chaine>-BELEG » (`ksSaatMarke`, contrat ./_ks-beleg.mjs). Les
+ *  semences nues d avant (« … · BE-KS1-A ») ne sont plus visees par personne.
+ *  La marque « B » de l ancre, qu aucun Leitstand ne decide, reste celle
+ *  d avant (`KS_MARKE("B")`). */
+const SAAT_KETTEN = KS_SAAT_KETTEN;   // 23.09 : « V » ; 24.09 : « GA » et « GR » pour la GF (gf-2) ; 24.09, 14 h : la generation « -BELEG »
 
 /** Le Vorschlag du recapitulatif (`.kf-vorschlag .kf-vv`) : un nombre, ou
  *  null tant que la route n est pas calculee (et pour toujours hors ligne). */
@@ -1190,16 +1228,27 @@ async function entwurfZurueck(page, k, alt) {
 
 /** UN depot par le stepper, sous `marque`, relu SANS recharger.
  *
- *  Rend { ok:true, neue, weg, recap, marqueAuRecap, porte } ou
+ *  `beleg` (24.09.2026, decision de Wilfrid) : l etiquette du justificatif
+ *  que la semence PORTE (`ksBelegEtikett`). Le fichier est ecrit dans le
+ *  dossier temporaire, choisi a l etape ⑤ par le champ de la maison
+ *  (`.kfs-upl input[type=file]`, KraftstoffAnfrage.jsx), relu dans la liste
+ *  des pieces (`.kfs-upok`, « 📎 <nom> ») et RELU ENCORE juste avant
+ *  « ⛽ Anfrage senden » : sans lui, rien ne part.
+ *
+ *  Rend { ok:true, neue, weg, recap, marqueAuRecap, porte, beleg } ou
  *  { ok:false, statut, lu, grund }. Le rechargement de preuve est fait UNE
  *  fois par l appelant, apres tous ses depots (`ksNachNeuladen`) : deux
  *  depots ne font pas deux rechargements. */
-async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
+async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle, beleg = null }) {
   if (entwurfCle) await entwurfOeter(page, entwurfCle);
   const liste = await kraftstoffBereich(page, o, 0);
   if (!liste.ok) return { ok: false, statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
   await bis(page, listeGeladen, 45);
   const avant = await kfKarten(page);
+  // 24.09.2026 — UNE SEMENCE NEUVE PEUT SUIVRE UNE SEMENCE DECIDEE DE LA MEME
+  // CHAINE (`saatKetteFaellig`) : la carte neuve est celle qui fait monter le
+  // compte des cartes marquees, jamais « la premiere qui porte la marque ».
+  const vorherMarkiert = avant.filter((k) => karteTraegt(k, marque)).length;
   const zuNeu = await kraftstoffBereich(page, o, 1);
   if (!zuNeu.ok) return { ok: false, statut: "BLOCKED", grund: zuNeu.grund };
 
@@ -1315,6 +1364,50 @@ async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
       grund: `le recapitulatif ne redit pas la marque « ${marque} » tapee a l etape ① : envoyer poserait une Anfrage que ni la relecture ni un rejeu ne reconnaitraient. Rien n a ete envoye` };
   }
 
+  // ⑤ bis — 24.09.2026 : LE JUSTIFICATIF DE LA SEMENCE. Le champ est cache
+  // (`display:none`) derriere « 📎 Dokument anhängen (optional) » : on lui
+  // donne le fichier par le pilote (`uploadFile`, comme le Tankbeleg de
+  // l ancre voisine), puis on attend le FAIT : son nom dans la liste des
+  // pieces de l etape (`dateiWaehlen` passe par `prepFile`, asynchrone). Un
+  // refus du choix (« Datei zu groß », « Höchstens 10 Dokumente ») ne vit que
+  // dans un toast `err` : il est cite.
+  let belegLu = null;
+  const belegPruefen = (nom) => page.evaluate((nom) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const liste = [...document.querySelectorAll(".kfs-body .kfs-upl .kfs-upok")].map((x) => n(x.innerText));
+    return { da: liste.some((t) => t.includes(nom)), liste };
+  }, nom).catch(() => ({ da: false, liste: [] }));
+  if (beleg) {
+    const datei = pngEcrire(beleg);
+    const nom = basename(datei);
+    const eingabe = await page.$(".kfs-body .kfs-upl input[type=file]");
+    if (!eingabe) {
+      return { ok: false, statut: "BLOCKED", lu: { weg, recap: recap.texte },
+        grund: "l etape ⑤ ne porte aucun champ de piece jointe (.kfs-upl input[type=file], KraftstoffAnfrage.jsx « Dokument anhängen ») : la semence ne peut pas porter son justificatif (decision du 24.09). Rien n a ete envoye" };
+    }
+    await toastsHorchen(page);
+    await toastsHolen(page);
+    await eingabe.uploadFile(datei);
+    const t0 = Date.now();
+    let vu = null;
+    const refus = [];
+    for (;;) {
+      vu = await belegPruefen(nom);
+      if (vu.da) break;
+      refus.push(...(await toastsHolen(page).catch(() => [])).filter((t) => t.typ === "err"));
+      if (refus.length || Date.now() - t0 > ANTWORT_S * 1000) break;
+      await warten(500);
+    }
+    if (!vu.da) {
+      return { ok: false, statut: "FAIL", lu: { weg, datei: nom, liste: vu.liste, toasts: refus.map((t) => t.text) },
+        grund: refus.length
+          ? `le justificatif « ${nom} » est refuse a l etape ⑤ : « ${refus[0].text} » (toast data-typ=err). Rien n a ete envoye`
+          : `le justificatif « ${nom} » choisi a l etape ⑤ ne parait pas dans la liste des pieces (.kfs-upok) en ${ANTWORT_S} s. Rien n a ete envoye` };
+    }
+    belegLu = { datei: nom, relu_etape5: vu.liste, attente_s: Math.round((Date.now() - t0) / 1000) };
+    weg.beleg = belegLu;
+  }
+
   // LE VORSCHLAG DOIT ETRE NUL. Il se calcule apres l entree dans l etape
   // (`schaetzeRoute`, en ligne). « — » APRES le calcul veut dire « aucune
   // route calculee » : le Leitstand liberera 0 € quand meme. Un montant NON
@@ -1339,9 +1432,23 @@ async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
     return { ok: false, statut: "BLOCKED", lu: { weg, recap: recap.texte },
       grund: `le recapitulatif annonce un Vorschlag de « ${vs.text} » alors que depart, arrivee et detour sont la meme adresse (« ${startAdresse} ») : la semence ne partirait pas a 0 €. Rien n a ete envoye` };
 
+  // SANS LE JUSTIFICATIF, RIEN NE PART (24.09.2026). Les pieces vivent dans
+  // l etat du composant, pas dans le brouillon : on les relit a l instant du
+  // clic, apres les 240 s du Vorschlag.
+  if (belegLu) {
+    const encore = await belegPruefen(belegLu.datei);
+    if (!encore.da) {
+      return { ok: false, statut: "FAIL", lu: { weg, liste: encore.liste },
+        grund: `le justificatif « ${belegLu.datei} », relu a l etape ⑤, n est plus dans la liste des pieces au moment d envoyer : la semence partirait nue. Rien n a ete envoye` };
+    }
+    belegLu.relu_avant_envoi = encore.liste;
+  }
+
   // LA REPONSE DE LA PORTE SE GUETTE AVANT LE CLIC (voir l ancre du 23.09,
   // tour 3) : un refus du magasin ne vit que dans un toast `err`, le oui
   // remonte « Meine Anfragen ». Chaque sonde est bornee a `.kf-bereich`.
+  // Avec une piece, `senden` l enregistre D ABORD (`saveFile`, qui la relit
+  // au serveur, files.js l.17-23) : un echec leve et passe par ce meme toast.
   await toastsHorchen(page);
   await toastsHolen(page);
   const envoye = await page.evaluate(() => {
@@ -1393,23 +1500,35 @@ async function ksAnfrageStellen(page, o, { marque, startAdresse, entwurfCle }) {
   }
 
   // La relecture SANS recharger, par element et jusqu a 240 s, PAR LA MARQUE.
-  let karten = [], neue = null;
+  //
+  // 24.09.2026 — UNE CARTE MARQUEE DE PLUS, JAMAIS « LA PREMIERE QUI PORTE LA
+  // MARQUE ». Depuis que la chaine A (ou GA) peut recevoir une semence NEUVE
+  // apres que la precedente a ete DECIDEE (`saatKetteFaellig`, ./_ks-beleg.mjs
+  // regle ④), deux cartes de la meme marque coexistent. `find` rendait alors la
+  // plus ancienne — deja tranchee — et le depot se declarait FAIL « la pastille
+  // n est pas orange » sur une carte qui n etait pas la sienne. On attend donc
+  // que le COMPTE des cartes marquees MONTE, et la neuve est la seule
+  // « eingereicht » (la regle ② n en laisse jamais deux ouvertes).
+  let karten = [], markiert = [], neue = null;
   const fin = Date.now() + ANTWORT_S * 1000;
   for (;;) {
     karten = await kfKarten(page);
-    neue = karten.find((k) => karteTraegt(k, marque)) || null;
-    if (neue || Date.now() > fin) break;
+    markiert = karten.filter((k) => karteTraegt(k, marque));
+    if (markiert.length > vorherMarkiert || Date.now() > fin) break;
     await warten(1500);
   }
+  if (!(markiert.length > vorherMarkiert)) {
+    return { ok: false, statut: "FAIL", lu: { weg, toasts: toastsLu, antwort_s: antwortS, karten_vorher: avant.length, karten_nachher: karten.length, markiert_vorher: vorherMarkiert, markiert_nachher: markiert.length },
+      grund: `la porte a repondu oui (« Meine Anfragen » est revenue apres ${antwortS} s) mais le nombre de cartes portant « ${marque} » n a pas monte (${vorherMarkiert} avant l envoi, ${markiert.length} apres ${ANTWORT_S} s ; ni en .kf-pt.umweg em, ni en .kf-item-g)` };
+  }
+  neue = markiert.find((k) => (k.status ? k.status === "eingereicht" : k.eingereicht)) || null;
   if (!neue) {
-    return { ok: false, statut: "FAIL", lu: { weg, toasts: toastsLu, antwort_s: antwortS, karten_vorher: avant.length, karten_nachher: karten.length },
-      grund: `la porte a repondu oui (« Meine Anfragen » est revenue apres ${antwortS} s) mais aucune carte ne porte « ${marque} » (ni en .kf-pt.umweg em, ni en .kf-item-g) apres ${ANTWORT_S} s supplementaires` };
+    return { ok: false, statut: "FAIL", lu: { weg, markiert: markiert.map((k) => ({ status: k.status, stempel: k.stempel, texte: k.texte.slice(0, 200) })) },
+      grund: `une carte « ${marque} » de plus est bien parue, mais AUCUNE des ${markiert.length} n est « eingereicht » (statuts lus : ${markiert.map((k) => k.status || (k.eingereicht ? "orange" : "?")).join(", ")}) : le statut pose n est pas celui que la porte promet` };
   }
-  if (!neue.eingereicht) {
-    return { ok: false, statut: "FAIL", lu: { weg, karte: neue.texte },
-      grund: "la carte parait mais sa pastille n est pas orange (kf-chip.orange = eingereicht) : le statut pose n est pas celui que la porte promet" };
-  }
-  return { ok: true, neue, weg, recap: recap.texte, marqueAuRecap, porte: { antwort_s: antwortS, toasts: toastsLu } };
+  return { ok: true, neue, weg, recap: recap.texte, marqueAuRecap, beleg: belegLu,
+    markiert: { vorher: vorherMarkiert, nachher: markiert.length },
+    porte: { antwort_s: antwortS, toasts: toastsLu } };
 }
 
 /** LE rechargement de preuve, une fois, apres tous les depots : la file videe
@@ -1428,7 +1547,25 @@ async function ksNachNeuladen(page, o, marken) {
   // Toutes les ecritures sont reglees : une entree restee sur la cle dit que
   // la derniere n est pas au serveur. Le Leitstand (un AUTRE profil Chrome)
   // ne verrait pas ces semences, et la relecture de m01 les montrerait.
-  const file = ausstandUrteil(await ausstandLesen(page, /state:fuelreq$/), `les Anfragen ${marken.map((m) => `« ${m} »`).join(", ")}`);
+  //
+  // 24.09.2026 (correcteur) — ET L INDEX DES FICHIERS AVEC ELLES. Le depot
+  // d une piece (src/lib/files.js#saveFile) ecrit DEUX clefs : `file:<id>`
+  // puis `state:fileindex` (`dateiIndexieren`). La premiere ne peut PAS
+  // attendre en file — `ausstandMerken` sort d office sur `SPIEGEL_AUS`
+  // (storage.js : `k.startsWith("file:")`), et chaque chemin d echec de `sSet`
+  // JETTE pour une telle clef (« Datei nicht gesendet — kann nicht warten ») ;
+  // `saveFile` la relit encore par `sGet`, qui ne sert aucun miroir pour elle.
+  // Un justificatif qui n est pas au serveur fait donc lever `saveFile`, et
+  // `senden` (KraftstoffAnfrage.jsx : `saveFile` AVANT `einreichen`) n envoie
+  // rien : la semence n existe pas, et le depot le dit par son toast `err`.
+  // La SECONDE, elle, est une clef `state:` ordinaire : elle peut rester en
+  // file. Le binaire serait au serveur et sa ligne d index non — « un fichier
+  // deja perdu » a la prochaine restauration, dit par l app elle-meme. On ne
+  // rend donc pas PASS par-dessus : la file est relue sur les deux clefs.
+  // Le motif reste ancre a la FIN, comme celui d avant : `echteKey` prefixe la
+  // clef dans le monde demo (« demo:state:fileindex »).
+  const file = ausstandUrteil(await ausstandLesen(page, /(?:state:fuelreq|state:fileindex)$/),
+    `les Anfragen ${marken.map((m) => `« ${m} »`).join(", ")} et l index des justificatifs qu elles portent`);
   if (file) return { ok: false, statut: file.statut, schreibungen, ausstand: file.ausstand, grund: file.grund };
   try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture suivante tranche */ }
   await tabbarDa(page, ANTWORT_S);   // 24.09.2026 : 240 s par element, pas 60
@@ -2437,7 +2574,10 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-kraftstoff-beleg": async (page, o, g) => {
     const anker = "mitarbeiter-kraftstoff-beleg";
-    const markeA = KS_MARKE("A");
+    // 24.09.2026 — la chaine A porte desormais la generation « -BELEG »
+    // (`ksSaatMarke`, contrat ./_ks-beleg.mjs) : les semences NUES d avant la
+    // decision de Wilfrid ne sont plus visees par cette ancre.
+    const markeA = ksSaatMarke("A");
     const b = await kraftstoffBereich(page, o, 0);
     if (!b.ok) return { statut: "BLOCKED", lu: b.schirm || null, grund: b.grund };
     // 24.09.2026 (contre-verification) : liste non posee = zero carte = un
@@ -2449,13 +2589,27 @@ export const GESTE = {
     }
     const karten = await kfKarten(page);
     const unsere = karten.filter((k) => karteTraegt(k, markeA));
-    const unsereLesen = async () => (await kfKarten(page)).find((k) => karteTraegt(k, markeA)) || null;
+    // 24.09.2026 — LA CARTE, PAR SA MARQUE **ET** SON HORODATAGE. La chaine A
+    // peut desormais porter DEUX cartes (`saatKetteFaellig` regle ④ : une
+    // semence neuve quand la precedente est decidee et qu un de ses decideurs
+    // n est pas PASS). « La premiere carte qui porte la marque » n est donc
+    // plus une designation : le Tankbeleg serait parti sur l autre. Chaque
+    // geste vise la carte CHOISIE, reconnue par « marque + tsLabel(createdAt) »
+    // (`.kf-item-d`, qui ne bouge plus jamais).
+    const istDie = (ziel) => (k) => !!k && karteTraegt(k, markeA) && k.stempel === ziel.stempel;
+    const lesenDie = async (ziel) => (await kfKarten(page)).find(istDie(ziel)) || null;
     // L index DANS `.kf-bereich`, relu a chaque clic : la liste se retrie.
-    const rangVon = async () => (await kfKarten(page)).findIndex((k) => karteTraegt(k, markeA));
+    const rangDie = async (ziel) => (await kfKarten(page)).findIndex(istDie(ziel));
+    const mehrdeutig = (ziel) => unsere.filter(istDie(ziel)).length > 1;
+    const mehrdeutigGrund = (ziel) => `deux cartes « ${markeA} » portent le MEME horodatage « ${ziel.stempel} » : cette ancre ne depose pas un Tankbeleg sur une carte qu elle ne sait pas nommer seule. `
+      + "Le semoir SAAT[\"kraftstoff-saat\"] ne pose une semence neuve que lorsque la precedente est decidee ; deux depots dans la meme minute sont a defaire au pupitre";
 
     const zuBeleg = unsere.find((k) => k.belegFehlt) || null;
     if (zuBeleg) {
-      const i0 = await rangVon();
+      if (mehrdeutig(zuBeleg)) return { statut: "BLOCKED", lu: { marque: markeA, stempel: zuBeleg.stempel }, grund: mehrdeutigGrund(zuBeleg) };
+      const i0 = await rangDie(zuBeleg);
+      if (i0 < 0) return { statut: "BLOCKED", lu: { marque: markeA, stempel: zuBeleg.stempel, karte: zuBeleg.texte },
+        grund: `la carte « ${markeA} · ${zuBeleg.stempel} » a disparu de « Meine Anfragen » entre sa lecture et le depot du Tankbeleg : la liste s est retriee ou rechargee. Rien n a ete envoye` };
       const betrag = await page.evaluate((i) => {
         const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         if (!c) return null;
@@ -2485,7 +2639,7 @@ export const GESTE = {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
         return true;
-      }, { i: await rangVon(), v: betrag });
+      }, { i: await rangDie(zuBeleg), v: betrag });
       if (!pose) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le champ « Betrag € » (.kf-beleg input.kf-betrag) est introuvable sur la carte « BE-KS1-A »" };
       await warten(400);
       const envoye = await page.evaluate((i) => {
@@ -2493,7 +2647,7 @@ export const GESTE = {
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, await rangVon());
+      }, await rangDie(zuBeleg));
       if (!envoye) return { statut: "FAIL", lu: { karte: zuBeleg.texte }, grund: "le bouton « Beleg senden » (.kf-beleg-send) est absent ou desactive sur la carte « BE-KS1-A »" };
 
       // Le montant se relit dans le BLOC du Beleg de CETTE carte, retrouvee
@@ -2511,7 +2665,7 @@ export const GESTE = {
       let apres = null;
       const fin = Date.now() + ANTWORT_S * 1000;
       for (;;) {
-        apres = await unsereLesen();
+        apres = await lesenDie(zuBeleg);
         if (apres && !apres.belegFehlt && apres.belegOk && betragGleich(apres)) break;
         if (Date.now() > fin) break;
         await warten(1200);
@@ -2531,16 +2685,17 @@ export const GESTE = {
 
     const zuNach = unsere.find((k) => k.nachreichen) || null;
     if (zuNach) {
+      if (mehrdeutig(zuNach)) return { statut: "BLOCKED", lu: { marque: markeA, stempel: zuNach.stempel }, grund: mehrdeutigGrund(zuNach) };
       const ouvert = await page.evaluate((i) => {
         const c = document.querySelectorAll(".kf-bereich .kf-item")[i];
         const bt = c && [...c.querySelectorAll(".kf-belegok .linkbtn")].find((x) => String(x.innerText || "").includes("➕"));
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, await rangVon());
+      }, await rangDie(zuNach));
       if (!ouvert) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « ➕ Beleg nachreichen » de la carte « BE-KS1-A » n a pas pu etre clique" };
       await warten(700);
       const cartes = await page.$$(".kf-bereich .kf-item");
-      const i1 = await rangVon();
+      const i1 = await rangDie(zuNach);
       const inputFichier = cartes[i1] ? await cartes[i1].$(".kf-beleg input[type=file]") : null;
       if (!inputFichier) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le formulaire de nachreichen ne porte aucun input[type=file]" };
       await inputFichier.uploadFile(pngEcrire("nachreichen"));
@@ -2554,7 +2709,7 @@ export const GESTE = {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
         return true;
-      }, await rangVon());
+      }, await rangDie(zuNach));
       if (!pose) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le champ « Betrag des Nachtrags € » est introuvable" };
       await warten(400);
       const envoye = await page.evaluate((i) => {
@@ -2562,7 +2717,7 @@ export const GESTE = {
         const bt = c && c.querySelector(".kf-beleg .btn-prim.kf-beleg-send");
         if (!bt || bt.disabled) return false;
         bt.scrollIntoView({ block: "center", behavior: "instant" }); bt.click(); return true;
-      }, await rangVon());
+      }, await rangDie(zuNach));
       if (!envoye) return { statut: "FAIL", lu: { karte: zuNach.texte }, grund: "le bouton « Nachreichen » est absent ou desactive (piece jointe ou montant manquant)" };
 
       // UNE PIECE JOINTE SE COMPTE, UN BOUTON NE SE COMPTE PAS (voir
@@ -2571,7 +2726,7 @@ export const GESTE = {
       let apres = null;
       const fin = Date.now() + ANTWORT_S * 1000;
       for (;;) {
-        apres = await unsereLesen();
+        apres = await lesenDie(zuNach);
         if (apres && !apres.nachformular && apres.anhaenge > zuNach.anhaenge) break;
         if (Date.now() > fin) break;
         await warten(1200);
@@ -2995,16 +3150,27 @@ async function ksAnfrageStellenS(page, o, { marque, startAdresse, zielAdresse, e
 //  et en ecrit la ligne entiere dans son propre fichier (voir le rapport du
 //  23.09 : `be-lauf --saat kraftstoff-saat --ausgabe …`).
 //
-//  CE QU ELLE FAIT. Pour chaque chaine de `SAAT_KETTEN` : si une carte de
-//  « Meine Anfragen » porte deja sa marque — quel que soit son statut —, elle
-//  la RELIT et n en depose pas d autre. Sinon elle la depose par le meme
-//  stepper que l ancre, a zero kilometre. UN rechargement a la fin, apres la
-//  file videe, et chaque marque doit se relire apres lui. PASS : toutes les
-//  marques relues apres le rechargement (ou deja la en arrivant).
+//  CE QU ELLE FAIT. Pour chaque chaine de `SAAT_KETTEN`, la regle est celle du
+//  contrat ./_ks-beleg.mjs (`saatKetteFaellig`, fonction pure, banc
+//  v10.be-semoire ⑩) : une carte de la chaine qui attend « eingereicht » est
+//  RELUE, jamais doublee ; une chaine reversible (R, GR) ou dont la Freigabe
+//  EST l etat de travail (V) est relue ; A et GA, une fois DECIDEES, reprennent
+//  une Anfrage NEUVE seulement si un de leurs decideurs n est pas PASS au
+//  registre (le doute ne fabrique jamais une seconde Freigabe). Le depot passe
+//  par le meme stepper que l ancre, a zero kilometre, ET PORTE SON
+//  JUSTIFICATIF (decision de Wilfrid du 24.09, 14 h). UN rechargement a la fin,
+//  apres la file videe, et chaque marque doit se relire apres lui. PASS :
+//  toutes les marques relues apres le rechargement (ou deja la en arrivant).
+//
+//  CE QU ELLE NE FAIT JAMAIS : rendre PASS sur une semence qu elle sait
+//  indecidable. Une carte de la generation qui attend « eingereicht » avec un
+//  justificatif inutilisable au Leitstand (`unbrauchbar`, contrat
+//  ./_ks-beleg.mjs regle ②) occupe la chaine et ne se remplace pas : le semoir
+//  rend BLOCKED en la nommant, et elle se tranche au pupitre.
 // ============================================================
 export const SAAT = {
   "kraftstoff-saat": async (page, o, g) => {
-    const marken = SAAT_KETTEN.map(KS_MARKE);
+    const marken = SAAT_KETTEN.map(ksSaatMarke);
     const liste = await kraftstoffBereich(page, o, 0);
     if (!liste.ok) return { statut: "BLOCKED", lu: liste.schirm || null, grund: liste.grund };
     // 24.09.2026 (contre-verification) : sans liste posee, les trois marques
@@ -3015,9 +3181,44 @@ export const SAAT = {
         grund: `« Meine Anfragen » n est pas posee ${ANTWORT_S} s apres l ouverture (squelette .kf-laden ou liste absente dans .kf-bereich) : chercher les marques dans une liste qui n a pas parle ferait redeposer les semences. Rien n a ete envoye` };
     }
     const avant = await kfKarten(page);
-    const schon = Object.fromEntries(marken.map((m) => [m, avant.find((k) => karteTraegt(k, m)) || null]));
-    const fehlen = marken.filter((m) => !schon[m]);
-    const relu = marken.filter((m) => schon[m]).map((m) => ({ marque: m, karte: schon[m].texte, eingereicht: schon[m].eingereicht }));
+    // 24.09.2026 — CE QUI SE DEPOSE, CHAINE PAR CHAINE, PAR LE CONTRAT.
+    // `saatKetteFaellig` est PURE : elle ne lit que les cartes de l ecran et le
+    // dernier verdict des decideurs au registre (`letzterVerdikt`, la regle
+    // meme de --nur-offen). Le semoir ne juge pas, il applique.
+    const urteil = Object.fromEntries(SAAT_KETTEN.map((k) => [k, saatKetteFaellig(k, avant, letzterVerdikt)]));
+    const fehlen = SAAT_KETTEN.filter((k) => urteil[k].faellig);
+    const relu = SAAT_KETTEN.filter((k) => !urteil[k].faellig).map((k) => ({
+      marque: ksSaatMarke(k), warum: urteil[k].warum,
+      ...(urteil[k].register ? { register: urteil[k].register } : {}),
+      ...(urteil[k].mangel ? { mangel: urteil[k].mangel } : {}),
+      karten: urteil[k].karten.map((c) => ({ statut: c.status, stempel: c.stempel, texte: c.texte.slice(0, 200) })),
+    }));
+
+    // 24.09.2026 (correcteur) — UNE SEMENCE QUE PERSONNE NE POURRA DECIDER.
+    // Une carte de la generation « -BELEG » peut attendre « eingereicht » et
+    // pourtant n avoir, au Leitstand, aucun justificatif ouvrable : une
+    // restauration de monde qui perd les `file:*`, une piece retiree a la
+    // main. Le semoir ne le voit pas de son cote (« Meine Anfragen » ne rend
+    // pas les pieces d une Anfrage) : c est le consommateur qui l a ecrit dans
+    // son `lu` (`beleg_mangel`), et le contrat le relit (regle ②
+    // `unbrauchbar`). Sans cette porte, le semoir restait VERT pendant que sa
+    // semence bloquait la chaine pour toujours, et le motif du consommateur
+    // (« c est lui qu il faut rejouer ») designait un remede inerte : ni le
+    // rejeu ni `zuRejouer` ne sortent de cet etat. On rend donc BLOCKED, en
+    // nommant la carte — la trancher au pupitre (la refuser, ou la retirer)
+    // rend la chaine libre, et le tour suivant repose une semence porteuse.
+    const unbrauchbar = SAAT_KETTEN.filter((k) => urteil[k].unbrauchbar);
+    if (unbrauchbar.length) {
+      return { statut: "BLOCKED",
+        lu: { unbrauchbar: Object.fromEntries(unbrauchbar.map((k) => [ksSaatMarke(k), {
+          mangel: urteil[k].mangel,
+          karten: urteil[k].offen.map((c) => ({ statut: c.status, stempel: c.stempel, texte: c.texte.slice(0, 240) })),
+        }])), semences: relu },
+        grund: `${unbrauchbar.length} semence(s) de la generation « -BELEG » attendent « eingereicht » avec un justificatif INUTILISABLE au Leitstand : `
+          + `${unbrauchbar.map((k) => urteil[k].warum).join(" — ")}. `
+          + "Aucune n a ete redeposee : une seconde Anfrage de la meme chaine ne remplacerait pas la premiere, elle s ajouterait. Rien n a ete envoye" };
+    }
+
     if (!fehlen.length) {
       // Relues par `sGet("state:fuelreq")`, qui sert la file locale : le
       // Leitstand, sur un autre profil Chrome, ne verrait pas une semence en file.
@@ -3030,7 +3231,7 @@ export const SAAT = {
     const ma = maDuMonde(mNom);
     const startAdresse = (ma && ma.startpunkt) || "";
     if (!startAdresse) {
-      return { statut: "BLOCKED", lu: { mitarbeiter: mNom, fehlen },
+      return { statut: "BLOCKED", lu: { mitarbeiter: mNom, fehlen: fehlen.map(ksSaatMarke) },
         grund: `le sol ne donne aucun point de depart pour « ${mNom} » : l etape ② exige une adresse exacte et la recette n en invente pas` };
     }
     const entwurfCle = ma ? "v2:kraftstoff:entwurf:" + ma.id : null;
@@ -3040,15 +3241,20 @@ export const SAAT = {
     let ergebnis = null;
     const deposes = [];
     try {
-      for (const m of fehlen) {
-        const d = await ksAnfrageStellen(page, o, { marque: m, startAdresse, entwurfCle });
+      for (const kette of fehlen) {
+        const m = ksSaatMarke(kette);
+        // 24.09.2026 (decision de Wilfrid, 14 h) — LA SEMENCE PORTE SON
+        // JUSTIFICATIF : sans piece, `dateiGeprueft` est levee d office
+        // (`[].every(...)` vaut vrai) et le « ✓ Annehmen » du consommateur ne
+        // prouverait rien de la garde.
+        const d = await ksAnfrageStellen(page, o, { marque: m, startAdresse, entwurfCle, beleg: ksBelegEtikett(kette) });
         if (!d.ok) {
           // On s arrete : la semence suivante se deposera au tour suivant,
           // et celles deja posees se RELIRONT (la marque fait l idempotence).
-          ergebnis = { statut: d.statut, lu: { relu, deposes, echec: m, ...(d.lu || {}) }, grund: `semence « ${m} » : ${d.grund}` };
+          ergebnis = { statut: d.statut, lu: { relu, deposes, echec: m, warum: urteil[kette].warum, ...(d.lu || {}) }, grund: `semence « ${m} » : ${d.grund}` };
           break;
         }
-        deposes.push({ marque: m, karte: d.neue.texte, weg: d.weg, porte: d.porte });
+        deposes.push({ marque: m, warum: urteil[kette].warum, karte: d.neue.texte, beleg: d.beleg, markiert: d.markiert, weg: d.weg, porte: d.porte });
       }
       if (!ergebnis) {
         const nach = await ksNachNeuladen(page, o, marken);

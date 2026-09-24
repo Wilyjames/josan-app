@@ -219,6 +219,12 @@ import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, argent reel).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schluss-fenster.mjs";
+// 24.09.2026 (decision de Wilfrid, 14 h, reco n°⑨ de Gate Sweep) — le contrat
+// des semences qui PORTENT un justificatif : la marque de generation
+// « -BELEG », et l ouverture OBLIGATOIRE de chaque piece avant « ✓ Annehmen »
+// et « ✕ Ablehnen ». Voir son en-tete pour la garde `dateiGeprueft` lue dans
+// src/modules/kraftstoff/components/.
+import { ksKetteJeton, ksSaatMarke, ksBelegeOeffnen, ksVoletWechsel } from "./_ks-beleg.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot ecrit porte le prefixe
@@ -303,11 +309,19 @@ const istUnsere = (c) => !!c && String(c.txt || "").includes(PRAEFIX);
 //  Vorschlag non nul, sur la Schicht du vendredi du moyeu), deposee par le
 //  semoir « kraftstoff-saat-s » de mitarbeiter-2. Seules les branches ARMEES
 //  (`fensterPruefen`) la visent ; hors fenetre, aucune ancre ne la prend.
-const KETTE = { A: /BE-KS1-A(?![\w-])/, R: /BE-KS1-R(?![\w-])/, V: /BE-KS1-V(?![\w-])/, S: KETTE_S.jeton };
+//  24.09.2026, 14 h — LA GENERATION « -BELEG » (decision de Wilfrid, reco n°⑨).
+//  Les semences A, R et V portent desormais « BE-KS1-<chaine>-BELEG » et un
+//  VRAI justificatif : sans piece, la garde `dateiGeprueft` du Leitstand est
+//  levee d office (`[].every(...)` vaut vrai) et « ✓ Annehmen » ne prouve rien
+//  d elle. Le jeton entier (`ksKetteJeton`, ./_ks-beleg.mjs) ecarte les
+//  semences NUES d avant cette decision : pour ce lot, elles sont devenues des
+//  cartes du monde, qu aucune ancre ne touche. La chaine S, qui n est pas de
+//  cette decision (argent reel, fenetre armee), garde son jeton d avant.
+const KETTE = { A: ksKetteJeton("A"), R: ksKetteJeton("R"), V: ksKetteJeton("V"), S: KETTE_S.jeton };
 const traegtKette = (c, kette) => !!c && !!KETTE[kette]
   && (KETTE[kette].test(String(c.gruppe || "")) || KETTE[kette].test(String(c.txt || "")));
 /** La marque ecrite en toutes lettres, pour les motifs de BLOCKED. */
-const ketteMarke = (kette) => `BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-${kette}`;
+const ketteMarke = (kette) => (kette === "S" ? KETTE_S.marke : ksSaatMarke(kette));
 /** Une carte du volet Belege de la chaine : PAR SA MARQUE, et par elle seule.
  *  Les semences sont des Besonderheiten : `TransaktionsKarte` rend leur motif
  *  dans `.kf-item-g`, marque comprise, a chaque tour. Le souvenir du lauf
@@ -1281,9 +1295,50 @@ const gutenMonatZuerst = (liste) => [...liste].sort((a, b) => {
   return ka - kb;
 });
 
+/** LA GARDE, EXIGEE (24.09.2026, decision de Wilfrid, 14 h, reco n°⑨).
+ *
+ *  La carte DOIT porter au moins un justificatif, chacun doit s OUVRIR, et la
+ *  garde doit se LEVER apres : c est la seule facon qu un « ✓ Annehmen » ou un
+ *  « ✕ Ablehnen » dise quelque chose de `dateiGeprueft`. Sans piece, la garde
+ *  est levee d office (`[].every(...)`), et les PASS du 24.09 le disaient sans
+ *  le savoir : `dokumente_geoeffnet: { geoeffnet: 0 }`.
+ *
+ *  Le contrat ./_ks-beleg.mjs fait le travail et nomme chaque bord : aucune
+ *  piece → BLOCKED `ohneBeleg` (la semence est nue) ; piece annoncee mais
+ *  introuvable → BLOCKED (la garde tomberait par la porte de secours de
+ *  DateiLink.jsx sans qu aucun justificatif ait ete vu) ; toutes ouvertes et la
+ *  garde ne se leve pas → FAIL. `neuMontieren` change de volet et revient :
+ *  une carte restee montee depuis un geste precedent garde son `geoeffnet` et
+ *  arriverait desarmee sans que la garde soit en cause.
+ *
+ *  Rend { ok: true, beleg } ou { ok: false, statut, grund, ohneBeleg?, lu }. */
+async function belegePflicht(page, schluessel) {
+  return ksBelegeOeffnen(page, { schluessel }, {
+    sekunden: 240,
+    // 24.09.2026 (correcteur) — LE REMONTAGE REND SON VERDICT. `ksVoletWechsel`
+    // rend `{ ok:false, grund }` apres 30 s sans que le volet soit devenu
+    // actif : son resultat etait jete, et le contrat concluait « LA GARDE NE
+    // MORD PAS » — un FAIL au nom de l application pour un ecran que la
+    // recette n avait pas su changer. Les deux bascules doivent aboutir.
+    neuMontieren: async () => {
+      const aus = await ksVoletWechsel(page, VOLET.belege);
+      if (!aus.ok) return { ok: false, grund: `aller au volet « ${VOLET.belege} » : ${aus.grund}` };
+      const zurueck = await ksVoletWechsel(page, VOLET.anfragen);
+      if (!zurueck.ok) return { ok: false, grund: `revenir au volet « ${VOLET.anfragen} » : ${zurueck.grund}` };
+      return { ok: true };
+    },
+  });
+}
+
 /** Ouvre toutes les pieces jointes d une carte : sans elles, « ✓ Annehmen »
  *  et « ✕ Ablehnen » restent desactives (dateiGeprueft, LeitstandAnfragen.jsx
- *  l.77 et l.343-347). Rend ce qui a ete ouvert et si les boutons se sont liberes. */
+ *  l.77 et l.343-347). Rend ce qui a ete ouvert et si les boutons se sont liberes.
+ *
+ *  24.09.2026 — CE CHEMIN NE SERT PLUS QU A LA CHAINE S. Les chaines A, R et V
+ *  passent par `belegePflicht` : elles EXIGENT une piece. La semence S, elle,
+ *  est celle de la sequence finale (argent reel, fenetre armee) et n entre pas
+ *  dans la decision du 24.09 : son ancre dit dans son `lu` ce qu elle a ouvert,
+ *  fut-ce rien, et ne le cache pas. */
 async function dokumenteOeffnen(page, schluessel) {
   const combien = await page.evaluate((k) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1326,18 +1381,30 @@ async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wied
   const offene = gutenMonatZuerst(unsere.filter((c) => c.pastille === "orange" && (c.hatAnnehmen || c.hatAblehnen)));
   if (offene.length) {
     const c = offene[0];
-    const doc = c.dateienZuOeffnen ? await dokumenteOeffnen(page, c.schluessel) : { geoeffnet: 0, knoepfeOffen: null };
+    // 24.09.2026 — LA PIECE EST EXIGEE, ET TOUJOURS OUVERTE. Plus de
+    // `c.dateienZuOeffnen ? … : { geoeffnet: 0 }` : une carte sans piece
+    // passait ici en silence, garde levee d office, et l ancre rendait PASS
+    // sur une decision qui ne prouvait rien de `dateiGeprueft`.
+    const doc = await belegePflicht(page, c.schluessel);
+    if (!doc.ok) {
+      return { ok: false, statut: doc.statut, lu: doc.lu,
+        grund: doc.ohneBeleg
+          ? `${doc.grund}. La semence « ${ketteMarke(kette)} » de « ${c.name} » est NUE : elle a ete posee avant la decision de Wilfrid du 24.09, 14 h, `
+            + "ou son depot n a pas porte son justificatif. Le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs en pose desormais une qui porte "
+            + "un PNG marque par la recette (marque de generation « -BELEG ») : c est lui qu il faut rejouer, et cette semence-ci n est plus visee par ce lot"
+          : doc.grund };
+    }
     liste = await anfragenLesen(page);
     const frisch = parSchluessel(liste, c.schluessel) || c;
     if (!frisch.annehmenOffen && !frisch.ablehnenOffen)
-      return { ok: false, grund: `la carte « ${c.name} » est bien « eingereicht » mais ses deux boutons restent fermes (${c.dateien} piece(s) jointe(s), ouverture tentee : ${JSON.stringify(doc)}) : l ecran exige d avoir ouvert TOUS les documents avant de decider` };
+      return { ok: false, statut: "FAIL", grund: `la carte « ${c.name} » est bien « eingereicht » et ses ${doc.beleg.dateien} justificatif(s) ont ete ouverts et vus (${JSON.stringify(doc.beleg.geoeffnet)}), mais ses deux boutons restent fermes : la garde « Bitte zuerst den hochgeladenen Beleg öffnen » ne se leve pas` };
     // `warOffen` : la demande etait DEJA « eingereicht » en arrivant. Un
     // appelant qui la refuse ensuite change l etat du monde ; s il vient de la
     // rouvrir lui-meme (cas plus bas), la refuser ne fait que la remettre
     // comme il l a trouvee. Cette nuance decide d un FAIL.
     return { ok: true, schluessel: c.schluessel, carte: frisch, warOffen: true,
       vorbedingung: `la semence « ${ketteMarke(kette)} » attendait dans la file (« ${c.name} ») : aucun dossier de la campagne n a ete touche`,
-      dokumente: doc };
+      dokumente: doc.beleg };
   }
 
   // Un refus A NOUS peut encore etre rouvert : c est defaire ce que la recette
@@ -1374,16 +1441,26 @@ async function sorgeFuerEingereichte(page, o, g, { motifWas = "Vorbedingung wied
     return { ok: false, toasts: toast || null,
       grund: `la porte « ↩ Entscheidung zurücknehmen » n a pas rendu a la file la demande marquee de « ${cible.name} » : ${r.grund}${toast ? ` ; toasts : ${toast}` : ""}` };
   }
-  const doc = r.carte.dateienZuOeffnen ? await dokumenteOeffnen(page, cible.schluessel) : { geoeffnet: 0, knoepfeOffen: null };
+  // 24.09.2026 — meme exigence sur le chemin qui ROUVRE son propre refus : la
+  // carte remonte a la file, et sa piece se rouvre (le composant a ete
+  // demonte, `geoeffnet` est vide de nouveau).
+  const doc = await belegePflicht(page, cible.schluessel);
+  if (!doc.ok) {
+    return { ok: false, statut: doc.statut, lu: doc.lu,
+      grund: doc.ohneBeleg
+        ? `${doc.grund}. La semence « ${ketteMarke(kette)} » de « ${cible.name} », rouverte par ce geste, est NUE : `
+          + "rejouer le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs, qui pose une Anfrage portant son justificatif"
+        : doc.grund };
+  }
   const frisch = parSchluessel(await anfragenLesen(page), cible.schluessel);
   if (!frisch || (!frisch.annehmenOffen && !frisch.ablehnenOffen))
-    return { ok: false, grund: `la demande de « ${cible.name} » est revenue a la file mais ses boutons restent fermes (${frisch ? frisch.dateien : "?"} piece(s) jointe(s))` };
+    return { ok: false, statut: "FAIL", grund: `la demande de « ${cible.name} » est revenue a la file, ses ${doc.beleg.dateien} justificatif(s) ont ete ouverts et vus, mais ses boutons restent fermes (${frisch ? frisch.dateien : "?"} piece(s) jointe(s) lue(s) sur la carte)` };
   // `warOffen: false` : cette demande etait REFUSEE en arrivant, et c est la
   // recette qui vient de la rouvrir. La refuser de nouveau la remet dans
   // l etat ou le lauf l a trouvee.
   return { ok: true, schluessel: cible.schluessel, carte: frisch, warOffen: false,
     vorbedingung: `un refus DE LA RECETTE sur « ${cible.name} » a ete rouvert pour fabriquer une demande decidable (motif « ${grundText} »)`,
-    dokumente: doc };
+    dokumente: doc.beleg };
 }
 
 /** Le geste « ↩ Entscheidung zurücknehmen », isole pour servir aussi de
@@ -1504,7 +1581,7 @@ async function sorgeFuerFehlendenBeleg(page, o, g, { was = "Vorbedingung Freigab
   const vAnf = await volet(page, VOLET.anfragen);
   if (!vAnf.ok) return { ok: false, grund: `aucune transaction « Beleg fehlt » de la chaine « ${ketteMarke(kette)} », et le volet Anfragen n a pas pu etre ouvert pour en fabriquer une : ${vAnf.grund}` };
   const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: `${was} wieder geoeffnet`, kette });
-  if (!pret.ok) return { ok: false, monatsAbsage: pret.monatsAbsage || null,
+  if (!pret.ok) return { ok: false, monatsAbsage: pret.monatsAbsage || null, statut: pret.statut === "FAIL" ? "FAIL" : null, lu: pret.lu || null,
     grund: `aucune transaction « Beleg fehlt » de la chaine « ${ketteMarke(kette)} » (${liste.filter((c) => c.phase === "freigegeben").length} carte(s) en phase « FREIGEGEBEN — BELEG FEHLT » a l ecran, aucune de cette chaine), `
       + `et aucune demande de cette chaine a liberer : ${pret.grund}` };
   if (negatifs.has(pret.carte.name))
@@ -1999,7 +2076,9 @@ export const GESTE = {
     if (!refusees.length) {
       const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Wiedereroeffnung", kette: "R" });
       if (!pret.ok)
-        return { statut: "BLOCKED", lu: { karten: liste.length, pastillen: liste.map((c) => c.pastille),
+        // Un FAIL de la garde `dateiGeprueft` est une mesure de l app : il ne
+        // se range pas sous « aucune Anfrage a rouvrir » (24.09.2026).
+        return { statut: pret.statut === "FAIL" ? "FAIL" : "BLOCKED", lu: { karten: liste.length, pastillen: liste.map((c) => c.pastille), garde: pret.lu || null,
           abgelehnte_gesamt: liste.filter((c) => c.pastille === "rot").length,
           abgelehnte_von_uns: 0 },
           grund: `aucune Anfrage « abgelehnt » de la chaine « ${ketteMarke("R")} » a rouvrir `
@@ -2100,7 +2179,10 @@ export const GESTE = {
     // 23.09.2026 : la chaine « BE-KS1-R », qui se rend l objet a tour de role
     // avec « ↩ Entscheidung zurücknehmen » (refuser, puis rouvrir).
     const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Ablehnung", kette: "R" });
-    if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
+    // 24.09.2026 — LE STATUT DE LA PRECONDITION REMONTE TEL QUEL. Une garde
+    // `dateiGeprueft` qui ne mord pas est un FAIL de l app, pas l absence d un
+    // objet : le rendre BLOCKED l effacerait du bilan.
+    if (!pret.ok) return { statut: pret.statut || "BLOCKED", lu: pret.lu || null, grund: pret.grund };
     if (pret.carte.gesperrt)
       return { statut: "BLOCKED", lu: { carte: pret.carte.txt },
         grund: "l ecran affiche « 🔒 Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen. » : le droit du domaine a ete retire a ce compte" };
@@ -2260,9 +2342,12 @@ export const GESTE = {
     }
 
     const pret = await sorgeFuerEingereichte(page, o, g, { motifWas: "Vorbedingung Freigabe", kette: "A" });
-    if (!pret.ok) return { statut: "BLOCKED", lu: {
+    // 24.09.2026 — le statut de la precondition remonte tel quel (voir
+    // « kraftstoff-ablehnen ») : un FAIL de la garde ne devient pas BLOCKED.
+    if (!pret.ok) return { statut: pret.statut || "BLOCKED", lu: {
       karten: vorherigeListe.length, markierte: vorherigeListe.filter(istUnsere).length,
       chaine_a: vorherigeListe.filter((c) => traegtKette(c, "A")).map((c) => `${c.name} · ${c.pastille}`),
+      ...(pret.lu ? { garde: pret.lu } : {}),
     }, grund: pret.grund };
     if (pret.carte.gesperrt)
       return { statut: "BLOCKED", lu: { carte: pret.carte.txt },
@@ -2416,7 +2501,8 @@ export const GESTE = {
         return { statut: "FAIL", lu: { vorbedingung, carte: cible ? cible.txt : null },
           grund: "la demande vient d etre acceptee mais sa porte « ✎ Freigegeben — Korrigieren » ne se rend pas sur la carte" };
     } else if (!cible) {
-      return { statut: "BLOCKED", lu: { karten: liste.length,
+      // Le statut de la precondition remonte tel quel (24.09.2026).
+      return { statut: pret.statut === "FAIL" ? "FAIL" : "BLOCKED", lu: { karten: liste.length, garde: pret.lu || null,
         gruene_gesamt: liste.filter((c) => c.pastille === "gruen").length,
         gruene_von_uns: liste.filter((c) => c.pastille === "gruen" && traegtKette(c, "A")).length },
         grund: `aucune Anfrage « angenommen » de la chaine « ${ketteMarke("A")} » avec sa porte « ✎ Freigegeben — Korrigieren » `
@@ -2686,7 +2772,7 @@ export const GESTE = {
     // ce PASS repose sur la relecture du compteur, sur la semence de la suite BE,
     // jamais sur une transaction de la campagne.
     const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Erinnerung", kette: "A" });
-    if (!pret.ok) return { statut: "BLOCKED", grund: pret.grund };
+    if (!pret.ok) return { statut: pret.statut === "FAIL" ? "FAIL" : "BLOCKED", lu: pret.lu || null, grund: pret.grund };
 
     const avant = pret.carte.erinnertN;
     await toastsLeeren(page);
@@ -2774,7 +2860,7 @@ export const GESTE = {
     }
 
     const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Belegverlust", kette });
-    if (!pret.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingungen }, grund: pret.grund };
+    if (!pret.ok) return { statut: pret.statut === "FAIL" ? "FAIL" : "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingungen, garde: pret.lu || null }, grund: pret.grund };
     vorbedingungen.push(pret.vorbedingung);
     liste = await belegeLesen(page);
 
@@ -2859,7 +2945,7 @@ export const GESTE = {
 
     if (!cible) {
       const pret = await sorgeFuerFehlendenBeleg(page, o, g, { was: "Vorbedingung Verlust-Ruecknahme", kette });
-      if (!pret.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette) }, grund: pret.grund };
+      if (!pret.ok) return { statut: pret.statut === "FAIL" ? "FAIL" : "BLOCKED", lu: { kette: ketteMarke(kette), garde: pret.lu || null }, grund: pret.grund };
       liste = await belegeLesen(page);
       const tuer = verlustTuerFeststellen(liste, pret);
       if (!tuer.ok) return { statut: "BLOCKED", lu: { kette: ketteMarke(kette), vorbedingung: pret.vorbedingung, mitarbeiter: pret.carte.name, carte: pret.carte.txt }, grund: tuer.grund };
@@ -3188,14 +3274,38 @@ async function korrigierenTunIntern(page, schluessel, betragNeu, grundText) {
 //  n a pas de Freigabe a defaire), et le motif du refus est visible du
 //  Mitarbeiter — un menage qui se signe, jamais un silence.
 //
-//  IDEMPOTENT. Le menage RELIT d abord une carte deja refusee PAR LUI (motif
-//  « BE-KS1 reste-abbau », .kf-abl) : trouvee, il ne repose rien. Sans carte
-//  orange ni carte deja refusee par lui, il rend PASS « rien a faire » — la
-//  semence unique a pu deja etre nettoyee, ou n a jamais existe sous ce
-//  compte. Un SEUL objet est vise : le premier « BE-KS1 » NU (sans lettre de
-//  chaine) trouve « eingereicht » ; jamais une carte -A/-R/-V/-B (chaines
-//  vivantes, jouees par les dix ancres de ce fichier), jamais une carte de
-//  la campagne (le filtre `BARE` ne mord que sur « BE-KS1 »).
+//  24.09.2026, 14 h (correcteur) — LA GENERATION « -BELEG » LUI DONNE CINQ
+//  AUTRES ORPHELINES. Depuis la decision de Wilfrid, les consommateurs ne
+//  visent plus que le jeton « BE-KS1-<chaine>-BELEG » : les semences NUES
+//  « BE-KS1-A / -R / -V / -GA / -GR » du 23 et du 24.09 ne sont plus visees
+//  par aucune ancre, et celles qui sont « eingereicht » resteraient ORANGE au
+//  Leitstand pour toujours. Le filtre `BARE` ne pouvait pas les prendre —
+//  MESURE : `/BE-KS1(?![\w-])/.test("x BE-KS1-A y")` rend FALSE, le tiret tue
+//  le lookahead. Un second motif les nomme donc explicitement, et lui seul :
+//  la lettre de chaine SANS « -BELEG », jamais « -B » (la carte de l ancre
+//  mitarbeiter-kraftstoff-anfrage elle-meme, toujours vivante), jamais
+//  « -A-BELEG » (la generation d aujourd hui), jamais « BE-KS10 ».
+//  LU AU STAGING le 24.09 (sql-mondes, SELECT sur `state:fuelreq`) : six
+//  cartes marquees sous M01 — « BE-KS1 » deja abgelehnt, « -A » et « -V » et
+//  « -GA » angenommen, « -R » et « -GR » eingereicht. Ce sont ces deux
+//  dernieres que ce menage prend.
+//
+//  CE QU IL NE PREND PAS, ET LE DIT. Une carte nue DEJA DECIDEE (angenommen,
+//  abgelehnt par un autre) : « ✕ Ablehnen » n existe plus pour elle, et une
+//  Freigabe ne se reprend pas (« son argent est deja parti »). Elles sont
+//  listees dans le `lu`, jamais passees sous silence. Celles dont le Tankbeleg
+//  manque tiennent le bandeau « 🚨 Tankbeleg(e) FEHLEN » — mais MESURE, ce
+//  n est pas la bascule qui les y met : le Beleg de la « -A » est depose
+//  (`status: "eingereicht"`), et la « -V » comme la « -GA » finissent a
+//  « fehlt » PAR LA CONSTRUCTION DE LEUR CHAINE (la paire Belegverlust se
+//  reprend elle-meme ; rien ne depose de Tankbeleg pour GA). La generation
+//  « -BELEG » produira exactement les memes lignes.
+//
+//  IDEMPOTENT. Il refuse CHAQUE carte orange visee, en un seul passage, avec
+//  un motif marque « BE-KS1 reste-abbau », puis UN rechargement et la
+//  relecture de chacune. Plus aucune orange visee : PASS, en listant ce qu il
+//  a vu. Une carte deja refusee par lui n est plus orange : elle ne revient
+//  pas. Jamais une carte de la campagne, jamais une chaine vivante.
 // ============================================================
 export const SAAT = {
   "ks-reste-abbau": async (page, o, g) => {
@@ -3206,45 +3316,82 @@ export const SAAT = {
     const v = await volet(page, VOLET.anfragen);
     if (!v.ok) return { statut: "BLOCKED", grund: v.grund };
 
-    // « BE-KS1 » sans lettre de chaine : ni -A, ni -R, ni -V, ni -B, jamais
-    // au milieu d un mot plus long (« BE-KS10 » par exemple).
+    // ① « BE-KS1 » sans lettre de chaine : la semence UNIQUE de 7ee84b9f,
+    //    jamais au milieu d un mot plus long (« BE-KS10 »).
     const BARE = /BE-KS1(?![\w-])/;
+    // ② la generation NUE du 23-24.09, abandonnee par la decision du 24.09,
+    //    14 h : la lettre de chaine SANS « -BELEG ». Ni « -B » (la carte de
+    //    l ancre mitarbeiter-kraftstoff-anfrage, vivante), ni « -A-BELEG ».
+    const ALTE_KETTE = /BE-KS1-(?:A|R|V|GA|GR)(?![\w-])/;
     const SPUR_MOTIF = "BE-KS1 reste-abbau";
-    const treffer = (c) => BARE.test(String(c.gruppe || "")) || BARE.test(String(c.txt || ""));
+    const viseeIn = (t) => BARE.test(String(t || "")) || ALTE_KETTE.test(String(t || ""));
+    const treffer = (c) => viseeIn(c.gruppe) || viseeIn(c.txt);
+    const kurz = (c) => ({ nom: c.name, gruppe: c.gruppe, pastille: c.pastille, txt: String(c.txt || "").slice(0, 200) });
 
     const liste = await anfragenLesen(page);
     const cartesBe = liste.filter(treffer);
-    const dejaTraitee = cartesBe.find((c) => c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(SPUR_MOTIF));
-    if (dejaTraitee) {
-      return { statut: "PASS", lu: { deja_traitee: true, carte: dejaTraitee.txt, cartes_be_ks1_vues: cartesBe.length } };
-    }
-    const orange = cartesBe.find((c) => c.pastille === "orange");
-    if (!orange) {
+    const nichtOrange = cartesBe.filter((c) => c.pastille !== "orange");
+    // Ce qui reste et que ce menage NE PEUT PAS prendre : une carte deja
+    // decidee n offre plus « ✕ Ablehnen », et une Freigabe ne se reprend pas.
+    // Elle est nommee, jamais tue.
+    const unerreichbar = nichtOrange
+      .filter((c) => !(c.pastille === "rot" && String(c.ablehnungsgrund || "").includes(SPUR_MOTIF)))
+      .map(kurz);
+    const orange = cartesBe.filter((c) => c.pastille === "orange");
+    if (!orange.length) {
       return { statut: "PASS", lu: { rien_a_faire: true,
-        cartes_be_ks1_vues: cartesBe.map((c) => ({ nom: c.name, gruppe: c.gruppe, pastille: c.pastille })) } };
+        deja_abgeraeumt: nichtOrange.filter((c) => String(c.ablehnungsgrund || "").includes(SPUR_MOTIF)).map(kurz),
+        ausser_reichweite: unerreichbar,
+        cartes_be_ks1_vues: cartesBe.map(kurz) } };
     }
-    if (orange.gesperrt) {
-      return { statut: "BLOCKED", lu: { carte: orange.txt },
+    const gesperrte = orange.find((c) => c.gesperrt);
+    if (gesperrte) {
+      return { statut: "BLOCKED", lu: { carte: gesperrte.txt },
         grund: "l ecran affiche « 🔒 Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen. » : le droit du domaine a ete retire a ce compte" };
     }
 
-    const grundText = `${SPUR_MOTIF} ${tagVon(g)} : Anfrage orpheline de la semence unique 7ee84b9f (Schicht B05 du `
-      + "01.10, offline eingereicht, sans Vorschlag), sans lettre de chaine reconnue par aucun consommateur actuel — refusee par le menage BE.";
-    const r = await ablehnenTunIntern(page, orange.schluessel, grundText, { name: orange.name });
-    const toast = await toastsWort(page);
-    if (!r.ok) {
-      const absage = monatsVerdikt(toast, `la porte « ✕ Ablehnen » (menage ks-reste-abbau) refuse la demande de « ${orange.name} »`);
-      if (absage) return { ...absage, lu: { carte: orange.txt, monat_der_karte: monatDerKarte(orange), toasts: toast } };
-      return { statut: r.carte ? "FAIL" : "BLOCKED", lu: { carte: orange.txt, toasts: toast }, grund: r.grund };
+    // 24.09.2026 (correcteur) — TOUTES LES ORANGES VISEES, PAS UNE. Le menage
+    // s arretait a la premiere, et rendait PASS des qu UNE carte portait deja
+    // son motif : les autres restaient orange pour toujours, sous un vert.
+    const grundText = `${SPUR_MOTIF} ${tagVon(g)} : Anfrage orpheline d une generation de semences que plus aucun consommateur ne vise `
+      + "(la semence unique 7ee84b9f, et les semences nues BE-KS1-A/-R/-V/-GA/-GR d avant la decision du 24.09 sur le justificatif) — refusee par le menage BE.";
+    const getan = [];
+    for (const cible of orange) {
+      const frisch = (await anfragenLesen(page)).find((c) => c.schluessel === cible.schluessel);
+      if (!frisch || frisch.pastille !== "orange") continue;   // une autre porte l a deja tranchee
+      const r = await ablehnenTunIntern(page, cible.schluessel, grundText, { name: cible.name });
+      const toast = await toastsWort(page);
+      if (!r.ok) {
+        const absage = monatsVerdikt(toast, `la porte « ✕ Ablehnen » (menage ks-reste-abbau) refuse la demande de « ${cible.name} »`);
+        if (absage) return { ...absage, lu: { carte: cible.txt, deja_refusees: getan, restantes: orange.length - getan.length, monat_der_karte: monatDerKarte(cible), toasts: toast } };
+        return { statut: r.carte ? "FAIL" : "BLOCKED", lu: { carte: cible.txt, deja_refusees: getan, toasts: toast }, grund: r.grund };
+      }
+      getan.push({ schluessel: cible.schluessel, avant: String(cible.txt || "").slice(0, 200), toasts: toast });
+    }
+    if (!getan.length) {
+      return { statut: "PASS", lu: { rien_a_faire: true, schon_getrennt: orange.map(kurz), ausser_reichweite: unerreichbar } };
     }
 
     const zurueck = await nachladenUndZurueck(page, o, VOLET.anfragen);
-    if (!zurueck.ok) return { statut: "FAIL", lu: { carte: r.carte.txt }, grund: `rechargement final : ${zurueck.grund}` };
-    const apres = (await anfragenLesen(page)).find((c) => c.schluessel === orange.schluessel);
-    if (!apres || apres.pastille !== "rot" || !String(apres.ablehnungsgrund || "").includes(SPUR_MOTIF)) {
-      return { statut: "FAIL", lu: { avant: orange.txt, apres: apres ? apres.txt : "carte absente de l ecran" },
-        grund: "apres rechargement, la carte ne relit pas son refus avec le motif du menage BE" };
+    if (!zurueck.ok) return { statut: "FAIL", lu: { refusees: getan }, grund: `rechargement final : ${zurueck.grund}` };
+    const apresListe = await anfragenLesen(page);
+    const manquantes = [];
+    for (const t of getan) {
+      const apres = apresListe.find((c) => c.schluessel === t.schluessel);
+      if (!apres || apres.pastille !== "rot" || !String(apres.ablehnungsgrund || "").includes(SPUR_MOTIF)) {
+        manquantes.push({ avant: t.avant, apres: apres ? String(apres.txt || "").slice(0, 200) : "carte absente de l ecran" });
+      } else t.apres = String(apres.txt || "").slice(0, 200);
     }
-    return { statut: "PASS", lu: { carte_avant: orange.txt, carte_apres: apres.txt, motif: grundText, toasts: toast } };
+    if (manquantes.length) {
+      return { statut: "FAIL", lu: { refusees: getan, sans_relecture: manquantes },
+        grund: `apres rechargement, ${manquantes.length} des ${getan.length} carte(s) refusee(s) ne relit/relisent pas son/leur refus avec le motif du menage BE` };
+    }
+    // La liste est relue APRES le rechargement : plus aucune orange visee.
+    const resteOrange = apresListe.filter(treffer).filter((c) => c.pastille === "orange").map(kurz);
+    if (resteOrange.length) {
+      return { statut: "FAIL", lu: { refusees: getan, restent_orange: resteOrange },
+        grund: `les ${getan.length} carte(s) visee(s) ont bien ete refusee(s) et relue(s), mais ${resteOrange.length} carte(s) orpheline(s) restent « eingereicht » apres le rechargement` };
+    }
+    return { statut: "PASS", lu: { refusees: getan, motif: grundText, ausser_reichweite: unerreichbar } };
   },
 };
