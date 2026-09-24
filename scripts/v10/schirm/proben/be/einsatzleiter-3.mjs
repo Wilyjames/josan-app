@@ -2613,7 +2613,10 @@ export const GESTE = {
     // Lohn freigeben » ou « ✕ Fall verwerfen », lohn-2 `fallAufraeumen`).
     // Tant qu il reste ouvert il retient la Freigabe et la cloture d octobre
     // (klaerung.js#offeneFaelleImMonat) : c est ecrit ici pour le pupitre.
-    lu.rueckweg = `cas « ${LOHN_MARKE} » du lot lohn-1 : sa fermeture appartient au profil lohn (lohn-2, fallAufraeumen), pas a l Einsatzleitung`;
+    // 24.09 : ce retour decrivait le cas Lohn « BE-LOHN-S68 » (copie venue de
+    // einsatzleiter-durch-klaerung-lohn) avec une constante de l autre fonction :
+    // ReferenceError au tour 5, le PASS de cette ancre devenait un FAIL.
+    lu.rueckweg = "la Klärung du LN-Management se referme par son poseur, le lot lnb (lnb-klaerung-reponse-cloture), pas par l Einsatzleitung";
     return { statut: "PASS", lu };
   },
 
