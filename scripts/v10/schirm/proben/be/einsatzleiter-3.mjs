@@ -133,6 +133,7 @@ import { fensterPruefen } from "./_schluss-fenster.mjs";
 import {
   BE_HUB, beKastenPosieren, bePersonImTag, arbeitsWoche as hubWoche,
   eigeneKarten as hubKarten, kastenOeffnen as hubKastenOeffnen,
+  beSamstagWiederBestaetigen,
 } from "./einsatzleiter-2.mjs";
 
 /** Le jour du lauf BE : l'horloge de la page y est posee par be-lauf.mjs
@@ -1482,11 +1483,39 @@ export const GESTE = {
     }, { name: FP_M01, tag: FP_TAG });
     const unserFall = (l) => (l.faelle || []).find((f) => f.unser) || null;
 
+    // 24.09.2026 (tour 6c) — LE CAS SE CONSOMME. Le tour 6c l a clos (toast
+    // « Fall als entschieden markiert », « (1 entschieden) ») puis n a pas
+    // relu apres le rechargement : la barre laterale n etait pas encore la, et
+    // l ancien `naviZu` concluait « entree absente du groupe » (attente de la
+    // barre, 240 s, depuis 70e977ec, _a9-navi.mjs:107-156). Le cas, lui, ne
+    // renait pas seul : le samedi reste orange et le moyeu ne le reconfirme
+    // jamais (einsatzleiter-2 `hubFaellig`). Sans cas ouvert apres 60 s, et
+    // seulement si le samedi de m01 est ORANGE, la place est reconfirmee
+    // (`beSamstagWiederBestaetigen`) et la lecture du plan fait naitre un cas
+    // neuf, attendu 240 s. Le cas d un AUTRE n est jamais touche.
+    const ERST_SEK = 60;
     const t0 = Date.now();
     let vorher = await lesen();
-    while (!unserFall(vorher) && Date.now() - t0 < SEK * 1000) {
+    while (!unserFall(vorher) && Date.now() - t0 < ERST_SEK * 1000) {
       await warten(1500);
       vorher = await lesen();
+    }
+    let wieder = null;
+    if (!unserFall(vorher)) {
+      wieder = await beSamstagWiederBestaetigen(page, o, { tag: TAG });
+      o.mesure("be_el3_samstag_wieder", wieder);
+      if (wieder.ok) {
+        const wn = await wocheSetzen(page, o);
+        if (!wn.ok) return { statut: "BLOCKED", lu: { wieder }, grund: `le samedi de m01 est reconfirme, mais le Wochenplan (la lecture qui fait naitre le cas) n est pas atteint : ${wn.grund}` };
+        const navn = await zurAnsicht(page, o, "Bestätigungen", "unbest");
+        if (!navn.ok) return { statut: "BLOCKED", lu: { wieder }, grund: `le samedi de m01 est reconfirme, mais : ${navn.grund}` };
+      }
+      const t1 = Date.now();
+      vorher = await lesen();
+      while (!unserFall(vorher) && Date.now() - t1 < SEK * 1000) {
+        await warten(1500);
+        vorher = await lesen();
+      }
     }
     o.mesure("be_el3_planungsfaelle_vorher", vorher);
     const ziel = unserFall(vorher);
@@ -1494,8 +1523,10 @@ export const GESTE = {
       const fremde = (vorher.faelle || []).length;
       return {
         statut: "BLOCKED",
-        lu: { ...vorher, woche: w.spanne, gewartet_s: Math.round((Date.now() - t0) / 1000) },
-        grund: `aucun Planungs-Fall de la Freigabe-Probe (${FP_M01}, ${FP_TAG}, Kasten « BE-EL2 … ») sur l'écran « Bestätigungen » de la semaine du ${TAG} après ${SEK} s`
+        lu: { ...vorher, woche: w.spanne, gewartet_s: Math.round((Date.now() - t0) / 1000),
+          ...(wieder ? { samstag_wieder: { ok: !!wieder.ok, farbe: wieder.farbe || null, grund: wieder.grund || null } } : {}) },
+        grund: `aucun Planungs-Fall de la Freigabe-Probe (${FP_M01}, ${FP_TAG}, Kasten « BE-EL2 … ») sur l'écran « Bestätigungen » de la semaine du ${TAG} après ${Math.round((Date.now() - t0) / 1000)} s`
+          + (wieder ? (wieder.ok ? " — le samedi de m01 a pourtant été reconfirmé (saisie et validation relues), et la lecture du plan n'a pas ouvert de cas : le congé de ce samedi est-il encore accordé ?" : ` — reconfirmation du samedi non faite : ${wieder.grund}`) : "")
           + (fremde ? ` — ${fremde} cas ouvert(s) de la campagne, auxquels ce geste ne touche pas (« Als entschieden markieren » n'a pas de retour)` : ` — la section rend « ${vorher.hinweis || "Keine offenen Planungs-Fälle."} »`)
           + ". Précondition : la Zuweisung du samedi 10.10 de m01 sur le Probekasten VERTE (moyeu SAAT einsatzleiter:be-hub), puis l'Urlaub de ce samedi déposé (SAAT mitarbeiter:urlaub-samstag) et ACCORDÉ (SAAT gf:urlaub-samstag-genehmigen) ; le cas naît à la lecture suivante du Wochenplan (rueckRepository.abwesenheitAbgleichen, src/modules/bestaetigung/repository.js:653).",
       };
@@ -1531,6 +1562,8 @@ export const GESTE = {
       nachher: { abschnitt: nachher.abschnitt, offen: nachher.faelle.length, hinweis: nachher.hinweis },
       toasts,
       verlauf: await verlauf(page, 4),
+      // Le cas est-il ne d une reconfirmation du samedi par CETTE ancre ?
+      ...(wieder ? { samstag_wieder: { ok: !!wieder.ok, farbe: wieder.farbe || null, grund: wieder.grund || null } } : {}),
     };
     if (!weg(nachher)) {
       return { statut: "FAIL", lu,

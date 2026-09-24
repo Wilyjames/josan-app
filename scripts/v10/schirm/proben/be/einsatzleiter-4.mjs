@@ -340,6 +340,42 @@ const FZ_M01 = (() => {
   return f ? f.kennzeichen : null;
 })();
 
+/** 24.09.2026 (tour 6c) — LA SCHICHT D ESSAI DU CONDUCTEUR (⑧) ET CE QUI LA
+ *  GENE. Deux heures au matin : terminee a l horloge de la page (10:00) le
+ *  jour meme du geste, donc constatable (`istFaellig`). */
+const PROBE_UHRZEIT = "06:00-08:00";
+const PROBE_VON = 6 * 60;
+const PROBE_BIS = 8 * 60;
+/** « 08:00-19:46 » → minutes ; `nacht` quand la fin passe minuit. */
+const zeitSpanne = (s) => {
+  const m = /(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/.exec(String(s || ""));
+  if (!m) return null;
+  const von = +m[1] * 60 + +m[2];
+  const bis = +m[3] * 60 + +m[4];
+  return { von, bis, nacht: bis <= von };
+};
+/** Une carte du MEME jour chevauche-t-elle la Schicht d essai ? Une heure
+ *  illisible compte comme un chevauchement : on ne devine pas. */
+const probeUeberschneidet = (uhrzeit) => {
+  const s = zeitSpanne(uhrzeit);
+  if (!s) return true;
+  return s.von < PROBE_BIS && (s.nacht ? 24 * 60 : s.bis) > PROBE_VON;
+};
+/** Une Schicht de nuit de la VEILLE qui deborde sur ce matin au-dela de
+ *  06:00 (« 22:00-07:00 »). */
+const nachtInDenMorgen = (uhrzeit) => {
+  const s = zeitSpanne(uhrzeit);
+  return !!(s && s.nacht && s.bis > PROBE_VON);
+};
+/** L absence que le JEU DE DONNEES donne a un homme ce jour-la (datensatz.json,
+ *  kalender.mitarbeiter.<id>.abwesenheit : krank, urlaub, formation « up »).
+ *  Le semis en fait des Anträge accordes et des Schulungen, que la porte du
+ *  plan refuse (ABWESEND, SCHULUNG : einsatzsteuerung/logic.js:475-490). */
+const abwesendLautDatensatz = (maId, tagIso) => {
+  const k = (((DATENSATZ.kalender || {}).mitarbeiter) || {})[maId];
+  return ((k && k.abwesenheit) || []).find((a) => a && a.von && a.von <= tagIso && tagIso <= (a.bis || a.von)) || null;
+};
+
 /** Les cartes d une section de la Fahrgemeinschaft, reperee par l EMOJI de
  *  son `.sec-n`. Les pastilles se lisent par leur CLASSE (le texte est mis en
  *  capitales par `.wchip`) ; la carte « + Neue Fahrt » est ecartee. */
@@ -1435,9 +1471,13 @@ export const GESTE = {
   //  la cascade a retire).
   //
   //  CE LOT LA FABRIQUE SUR SES PROPRES OBJETS, ET LES RETIRE :
-  //   1. un Kasten « BE-EL4 Fahrerprobe <jour> » sur un jour PASSE de la
-  //      semaine du geste ou m01 n a aucune carte (le constat n existe que
-  //      pour une Schicht terminee), 06:00-08:00, m01 dessus ;
+  //   1. un Kasten « BE-EL4 Fahrerprobe <jour> », 06:00-08:00, m01 dessus,
+  //      sur un jour de la semaine du geste ou cette Schicht est TERMINEE a
+  //      l horloge (le constat n existe que pour une Schicht terminee : jours
+  //      passes et jour du geste), sans absence de m01 au jeu de donnees, sans
+  //      carte de m01 d abord, sinon a cote de ses cartes sans les chevaucher
+  //      (tour 6c : le lundi 05.10, seul jour libre, est un conge accorde de
+  //      m01 et la porte le refuse — voir ⓪ ci-dessous) ;
   //   2. une Fahrt manuelle de ce jour vers ce chantier, conducteur m01,
   //      vehicule fz-05 ;
   //   3. « ✗ Nicht durchgeführt » sur SA Schicht (motif « sonstiges », note
@@ -1463,31 +1503,61 @@ export const GESTE = {
     const lu = { titel, fahrer: m01, fahrzeug: FZ_M01 };
     if (!FZ_M01) return { statut: "BLOCKED", lu, grund: "le jeu de donnees ne donne aucun vehicule a m01 (fahrzeugZuordnung) : pas de Fahrt a poser" };
 
-    // ⓪ Le jour : passe, dans la semaine du geste, sans carte de m01.
+    // ⓪ LES JOURS, LUS AVANT TOUTE ECRITURE (24.09.2026, tour 6c).
+    //  Le tour 6c posait le Kasten le lundi 05.10, seul jour passe sans carte
+    //  de m01, et la porte du plan refusait m01 sous ses trois fonctions :
+    //  « Urlaub genehmigt · 05.10.26 ». C est le JEU DE DONNEES (Antrag
+    //  `vt2609-urlaub-m01-2026-10-05`, datensatz.json kalender.mitarbeiter.m01
+    //  .abwesenheit) et la porte a raison : `darfEingeplantWerden`
+    //  (einsatzsteuerung/logic.js:475-481) refuse un homme qu un conge ACCORDE
+    //  couvre ce jour-la (`abwesenheitAm`). Le monde ne laisse a m01 AUCUN jour
+    //  passe libre : lundi en conge, mardi et mercredi sur des cartes de la
+    //  campagne, la semaine d avant pleine (maladie le 02.10). La regle devient
+    //  celle de la porte, lue dans le code :
+    //   · un jour ou la Schicht d essai 06:00-08:00 est TERMINEE a l horloge de
+    //     la page (`istFaellig`, durchfuehrung/logic.js:201-219) : les jours
+    //     passes ET le jour du geste (horloge 10:00) ;
+    //   · sans absence du jeu de donnees ce jour-la (krank, urlaub, formation
+    //     « up » : ABWESEND et SCHULUNG, logic.js:475-490) ;
+    //   · un jour sans carte de m01 d abord ; sinon un jour ou ses cartes ne
+    //     CHEVAUCHENT PAS 06:00-08:00, ni une Schicht de nuit de la veille qui
+    //     deborde sur ce matin. La porte ne juge pas la double affectation
+    //     (`zellenEntscheidung` → `darfEingeplantWerden`, logic.js:3556 ; aucun
+    //     motif « deja planifie » parmi ceux de la porte) : le plan la signale
+    //     seulement (« Doppelschicht », App.jsx:3621) le temps de l essai ;
+    //   · jamais un jour ou m01 CONDUIT une Fahrt de la campagne (⓪ bis).
+    //  Si la porte refuse malgre tout (un fait du monde que le jeu de donnees
+    //  ne porte pas), son motif est garde, le Kasten part par son « × », et le
+    //  jour suivant est essaye.
     const w = await arbeitsWoche(page, o, g);
     if (!w.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w.grund}` };
     const heute = tagIndex((g && g.tag) || SPIELTAG);
-    const kandidaten = [heute - 1, heute - 2, heute - 3].filter((d) => d >= 0);
-    let d = null;
+    const reihe = [heute - 1, heute - 2, heute - 3, heute].filter((x) => x >= 0);
+    const seineKarten = (s) => ((s && s.karten) || []).filter((k) => !k.titel.includes(titel))
+      .filter((k) => (k.team || []).some((t) => norm(t.nm) === norm(m01)));
     const gesehen = [];
-    for (const x of kandidaten) {
-      const s = await kartenLesen(page, x);
-      const belegt = (s.karten || []).filter((k) => !k.titel.includes(titel)).some((k) => (k.team || []).some((t) => norm(t.nm) === norm(m01)));
-      gesehen.push({ spalte: x, tag: spaltenTag(g, x), m01_belegt: belegt });
-      if (!belegt) { d = x; break; }
+    for (const x of reihe) {
+      const tagX = spaltenTag(g, x);
+      const seine = seineKarten(await kartenLesen(page, x));
+      const vorNacht = x >= 1 ? seineKarten(await kartenLesen(page, x - 1)).filter((k) => nachtInDenMorgen(k.uhrzeit)) : [];
+      const quer = seine.filter((k) => probeUeberschneidet(k.uhrzeit));
+      const abw = abwesendLautDatensatz("m01", tagX);
+      const klasse = abw ? "abwesend" : (quer.length || vorNacht.length) ? "ueberschneidet" : seine.length ? "neben" : "frei";
+      gesehen.push({ spalte: x, tag: tagX, m01_belegt: seine.length > 0, klasse,
+        karten: seine.map((k) => `${k.titel} ${k.uhrzeit || "?"}`),
+        ...(vorNacht.length ? { nacht_der_veille: vorNacht.map((k) => `${k.titel} ${k.uhrzeit}`) } : {}),
+        ...(abw ? { abwesend: `${abw.typ} ${abw.von}${abw.bis && abw.bis !== abw.von ? ` – ${abw.bis}` : ""}` } : {}) });
     }
     lu.tage = gesehen;
-    if (d == null) return { statut: "BLOCKED", lu, grund: `m01 porte une carte de la campagne chacun des jours passes essayes (${gesehen.map((x) => x.tag).join(", ")}) : une Schicht d essai le meme jour serait une double affectation` };
-    const tag = spaltenTag(g, d);
-    lu.tag = tag;
-
-    // ⓪ bis — un jour ou m01 CONDUIT deja une Fahrt de la campagne est ecarte.
-    const fg0 = await fahrtenAmTag(page, o, tag);
-    if (!fg0.ok) return { statut: "BLOCKED", lu, grund: fg0.grund };
-    const fremdeFahrt = fg0.karten.filter((k) => !k.titel.includes(titel)).find((k) => k.fakten.some((f) => f.startsWith("👤") && f.includes(m01)));
-    if (fremdeFahrt) return { statut: "BLOCKED", lu, grund: `m01 conduit deja la Fahrt de la campagne « ${fremdeFahrt.titel} » le ${tag} : le constat la toucherait aussi (la cascade vise toutes ses Fahrten du jour). Aucun jour d essai sur ce lauf` };
+    const kandidaten = [...gesehen.filter((x) => x.klasse === "frei"), ...gesehen.filter((x) => x.klasse === "neben")];
+    if (!kandidaten.length) {
+      return { statut: "BLOCKED", lu,
+        grund: `aucun jour de la semaine du geste ne se prete a la Schicht d essai de m01 (${PROBE_UHRZEIT}, terminee a l horloge) : ${gesehen.map((x) => `${x.tag} ${x.klasse}${x.abwesend ? ` (${x.abwesend})` : ""}${x.karten.length ? ` [${x.karten.join(" · ")}]` : ""}`).join(" ; ")}` };
+    }
 
     // Le menage, sur TOUS les chemins de sortie apres la premiere ecriture.
+    // `tag` est le jour ESSAYE : il suit la boucle ⓪ bis / ① ci-dessous.
+    let tag = kandidaten[0].tag;
     const aufraeumen = async () => {
       const r = {};
       const fg = await fahrtenAmTag(page, o, tag);
@@ -1504,19 +1574,49 @@ export const GESTE = {
       return { ...ergebnis, lu };
     };
 
-    // ① Le Kasten d essai et m01 dessus.
-    const w1 = await arbeitsWoche(page, o, g);
-    if (!w1.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w1.grund}` };
-    const k = await beKastenPosieren(page, o, g, titel, d, { uhrzeit: "06:00-08:00" });
-    lu.kasten = { ok: k.ok, neu: k.neu, grund: k.grund || "" };
-    if (!k.ok) return mitMenage({ statut: "BLOCKED", grund: `Kasten d essai : ${k.grund}` });
-    const karten = (await eigeneKarten(page, titel)).filter((x) => x.d === d);
-    const auf = karten.length ? await kastenOeffnen(page, o, karten[0]) : { ok: false, grund: "carte absente" };
-    if (!auf.ok) return mitMenage({ statut: "BLOCKED", grund: `le Kasten d essai ne s ouvre pas : ${auf.grund}` });
-    const p = await bePersonImTag(page, o, d, [m01]);
-    await kastenSchliessen(page);
+    // ⓪ bis et ① — JOUR PAR JOUR, dans l ordre des candidats : la Fahrt de la
+    // campagne d abord (lecture seule ; un jour ou m01 en CONDUIT une est
+    // ecarte, la cascade la toucherait aussi), puis le Kasten d essai et m01
+    // dessus, jusqu au premier jour que la porte du plan accepte.
+    lu.versuche = [];
+    let p = null;
+    for (const c of kandidaten) {
+      tag = c.tag;
+      const fg0 = await fahrtenAmTag(page, o, tag);
+      if (!fg0.ok) return { statut: "BLOCKED", lu, grund: fg0.grund };
+      const fremdeFahrt = fg0.karten.filter((k) => !k.titel.includes(titel)).find((k) => k.fakten.some((f) => f.startsWith("👤") && f.includes(m01)));
+      if (fremdeFahrt) {
+        lu.versuche.push({ tag, klasse: c.klasse, ecarte: `m01 conduit deja la Fahrt de la campagne « ${fremdeFahrt.titel} » : le constat la toucherait aussi (la cascade vise toutes ses Fahrten du jour)` });
+        continue;
+      }
+      const w1 = await arbeitsWoche(page, o, g);
+      if (!w1.ok) return { statut: "BLOCKED", lu, grund: `Wochenplan : ${w1.grund}` };
+      const k = await beKastenPosieren(page, o, g, titel, c.spalte, { uhrzeit: PROBE_UHRZEIT });
+      lu.kasten = { tag, ok: k.ok, neu: k.neu, grund: k.grund || "" };
+      if (!k.ok) return mitMenage({ statut: "BLOCKED", grund: `Kasten d essai (${tag}) : ${k.grund}` });
+      const karten = (await eigeneKarten(page, titel)).filter((x) => x.d === c.spalte);
+      const auf = karten.length ? await kastenOeffnen(page, o, karten[0]) : { ok: false, grund: "carte absente" };
+      if (!auf.ok) return mitMenage({ statut: "BLOCKED", grund: `le Kasten d essai (${tag}) ne s ouvre pas : ${auf.grund}` });
+      // `trotzBelegt` seulement sur un jour « neben » : ses cartes ont ete
+      // lues AVANT et ne chevauchent pas la Schicht d essai.
+      const pp = await bePersonImTag(page, o, c.spalte, [m01], c.klasse === "neben" ? { trotzBelegt: true } : {});
+      await kastenSchliessen(page);
+      if (pp.ok) { p = pp; lu.tag = tag; lu.klasse = c.klasse; break; }
+      // La porte refuse ce jour-la : son motif est garde, le Kasten part.
+      const weg = await beKastenLoeschen(page, o, g, titel, `${motif} — Probe-Kasten entfernt (Plan-Tür, ${tag})`);
+      lu.versuche.push({ tag, klasse: c.klasse, person: pp, kasten_weg: weg.ok ? true : weg.grund });
+      if (!weg.ok) {
+        return { statut: "BLOCKED", lu,
+          grund: `m01 est refuse par la porte du plan le ${tag} (${pp.grund}) et le Kasten d essai ne part pas : ${weg.grund}. A retirer au pupitre : le Kasten « ${titel} » (×)` };
+      }
+    }
     lu.person = p;
-    if (!p.ok) return mitMenage({ statut: "BLOCKED", grund: `m01 ne se pose pas sur le Kasten d essai : ${p.grund}` });
+    if (!p) {
+      const warum = (v) => v.ecarte || [(v.person && v.person.grund) || "?",
+        ...new Set(((v.person && v.person.abgewiesen) || []).flatMap((a) => a.toasts || []))].join(" — ");
+      return { statut: "BLOCKED", lu,
+        grund: `m01 ne se pose sur le Kasten d essai aucun des jours candidats : ${lu.versuche.map((v) => `${v.tag} (${v.klasse}) : ${warum(v)}`).join(" ; ")}` };
+    }
 
     // ② La Fahrt de m01 vers ce chantier, ce jour-la.
     const f = await fahrtAnlegen(page, o, tag, titel, ort, m01, FZ_M01);

@@ -1038,10 +1038,19 @@ const letzteZeileVerlassen = (page, ab) => page.evaluate((ab) => {
  *  pour l homme entier reste garde ailleurs (« ⏰ Alle erinnern » BLOCKED tant
  *  qu ils attendent une Schicht de la campagne, `naechsterName` limite a
  *  `beOffen`, confirmations du moyeu Schicht par Schicht, jamais « Ganze
- *  Woche »). */
-async function personSetzen(page, o, ab, d, { ausser = [], nur = null, bevorzugt = null, ohneSakra = false } = {}) {
+ *  Woche »).
+ *
+ *  `trotzBelegt` (24.09, tour 6c, einsatzleiter-4 fg-fahrer-fehlt) : avec
+ *  `nur` SEULEMENT, les hommes nommes restent candidats meme s ils portent
+ *  deja une carte de la colonne. La porte du plan ne juge pas la double
+ *  affectation d un jour (`zellenEntscheidung` → `darfEingeplantWerden`,
+ *  einsatzsteuerung/logic.js:475-500 : absence, formation, disponibilite,
+ *  papiers de la fonction) ; c est l appelant qui a verifie AVANT que les
+ *  deux Schichten ne se chevauchent pas. Sans cette option : inchange. */
+async function personSetzen(page, o, ab, d, { ausser = [], nur = null, bevorzugt = null, ohneSakra = false, trotzBelegt = false } = {}) {
   const spalte = await kartenLesen(page, d);
-  const belegt = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
+  const belegtRoh = new Set((spalte && spalte.karten ? spalte.karten : []).flatMap((k) => k.team.map((t) => norm(t.nm))).filter(Boolean));
+  const belegt = trotzBelegt && Array.isArray(nur) && nur.length ? new Set() : belegtRoh;
   const draussen = new Set(ausser.map(norm));
   const fremd = ZUSTAND.fremdOffen ? [...ZUSTAND.fremdOffen].map(norm) : [];
   const genannt = Array.isArray(nur) && nur.length;
@@ -2343,18 +2352,24 @@ const hubFaellig = (p) => (p.samstag ? p.farbe === "rot" : p.farbe !== "gruen");
  *  de la file qui porte une place du moyeu de cet homme — les doublons d un
  *  tour precedent compris, comptes par en-tete. Chaque pas s attend par
  *  element ; la preuve finale est la CLASSE du nom sur chaque carte visee,
- *  relue verte sur le plan (240 s). */
-async function hubBestaetigen(page, o, g, name) {
-  const grund = grundMarke("be-hub-bestaetigung", g);
+ *  relue verte sur le plan (240 s).
+ *
+ *  `nurSamstag` (24.09, tour 6c) : SEUL le samedi de la Freigabe-Probe, a
+ *  confirmer quand il n est pas vert (voir `beSamstagWiederBestaetigen`). Sa
+ *  preuve n est PAS le vert : la lecture du plan qui suit le repasse aussitot
+ *  en « pendeln » et ouvre le Planungs-Fall (App.jsx:4420-4436 →
+ *  `abwesenheitAbgleichen`) ; c est l ancre consommatrice qui relit le cas. */
+async function hubBestaetigen(page, o, g, name, { nurSamstag = false } = {}) {
+  const grund = grundMarke(nurSamstag ? "be-samstag-wieder" : "be-hub-bestaetigung", g);
   const schritte = [];
   const vor = await hubPlaetze(page, o, g, name);
   if (!vor.ok) return { ok: false, grund: vor.grund, schritte };
-  const faellig = vor.plaetze.filter(hubFaellig);
+  const faellig = nurSamstag ? vor.plaetze.filter((p) => p.samstag && p.farbe !== "gruen") : vor.plaetze.filter(hubFaellig);
   // Les entrees de la file que ce geste a le droit de valider : celles des
   // places du moyeu de cet homme — le samedi de la Freigabe-Probe seulement
   // quand il est lui-meme a confirmer (une vieille saisie du samedi validee
   // apres l accord du conge le remettrait vert, et le Planungs-Fall renaitrait).
-  const erlaubt = vor.plaetze.filter((p) => !p.samstag || hubFaellig(p));
+  const erlaubt = nurSamstag ? vor.plaetze.filter((p) => p.samstag) : vor.plaetze.filter((p) => !p.samstag || hubFaellig(p));
   schritte.push({ plaetze_vorher: vor.plaetze });
   const nav = await zuBestaetigungen(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund, schritte };
@@ -2418,6 +2433,9 @@ async function hubBestaetigen(page, o, g, name) {
   }
   if (fehler) return fehler;
   if (!faellig.length) return { ok: true, schon: true, schritte };
+  // Le samedi seul : la file est vide de ses entrees (chaque validation s est
+  // prouvee par la baisse de son compte) ; le vert ne se relit pas ici.
+  if (nurSamstag) return { ok: true, schritte, samstag: faellig[0] };
   // La preuve : chaque place visee relue VERTE sur le plan, par sa classe.
   let rest = faellig;
   const nach = await bis(async () => {
@@ -2780,6 +2798,38 @@ export async function beHubAbbauen(page, o, g) {
   out.reste = reste;
   out.grund = out.ok ? "" : (w.ok ? `restent apres le rechargement : ${reste.join(", ") || "aucun"} ; ${hubTitel(g).filter((t) => !(out[t] && out[t].ok)).map((t) => `${t} : ${out[t] && out[t].grund}`).join(" ; ")}${out.fg_unterkunft && !out.fg_unterkunft.ok ? ` ; maison du depart commun : ${out.fg_unterkunft.grund}` : ""}` : w.grund);
   return out;
+}
+
+/** 24.09.2026 (tour 6c) — LE PLANUNGS-FALL DE LA FREIGABE-PROBE SE CONSOMME.
+ *
+ *  Le cas nait UNE fois : `abwesenheitAbgleichen` (bestaetigung/
+ *  repository.js:653-707) ne bascule QUE le vert (`abwesenheitsKonflikte`,
+ *  absenz.js:24) et le repasse en « pendeln » en ouvrant le cas. Une fois
+ *  « Als entschieden markiert » par einsatzleiter-unbest-fall-erledigt, le
+ *  samedi reste orange, et `hubFaellig` ne le reconfirme jamais (c est voulu :
+ *  le moyeu ne fait pas renaitre le cas a chaque rejeu). Un rejeu de l ancre
+ *  qui n a pas pu relire sa cloture (tour 6c : la barre laterale absente
+ *  apres le rechargement) ne trouve donc plus rien a clore.
+ *
+ *  CE QUI LE FAIT RENAITRE, ET SEULEMENT A LA DEMANDE DE CETTE ANCRE : m01
+ *  confirme A NOUVEAU sa place du samedi (saisie « telefon », validation,
+ *  horloge d apres le dossier : `hubBestaetigen` en mode `nurSamstag`), la
+ *  lecture suivante du plan la rebascule en « pendeln » et ouvre un cas neuf
+ *  (« un conflit re-juge apres cloture peut legitimement re-remonter »,
+ *  repository.js:661-662). Seul un samedi ORANGE se reconfirme : vert, le cas
+ *  va naitre de lui-meme ; rouge, le moyeu ne l a jamais confirme. Rend
+ *  { ok, farbe, grund, schritte }. */
+export async function beSamstagWiederBestaetigen(page, o, g) {
+  const vor = await hubPlaetze(page, o, g, HUB_M01);
+  if (!vor.ok) return { ok: false, grund: vor.grund };
+  const sa = vor.plaetze.find((p) => p.samstag) || null;
+  if (!sa) return { ok: false, plaetze: vor.plaetze, grund: `${HUB_M01} n est pas sur le samedi du Probekasten (moyeu SAAT einsatzleiter:be-hub)` };
+  if (sa.farbe !== "orange") {
+    return { ok: false, farbe: sa.farbe,
+      grund: `le samedi de ${HUB_M01} est « ${sa.farbe || "illisible"} » et non orange : ${sa.farbe === "gruen" ? "le cas naitra de la prochaine lecture du plan" : "le moyeu ne l a pas confirme"} ; rien n est reconfirme` };
+  }
+  const r = await hubBestaetigen(page, o, g, HUB_M01, { nurSamstag: true });
+  return { ...r, farbe: sa.farbe };
 }
 
 /** Pour les lots voisins : les noms du contrat, et les portes du plan. */
