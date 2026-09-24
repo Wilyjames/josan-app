@@ -174,6 +174,11 @@ import {
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase de verwaltung-1/-2, la garde d hote des lots master. Voir
+// `zuruecksetzenImFenster` en fin de fichier.
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -2949,6 +2954,14 @@ export const GESTE = {
       betrag: k.betrag, datum: k.datum, kategorie: k.kategorie, quelle: k.quelle, chip: k.chip,
       index: k.i, status: statusVonChip(k.chipKlassen), ziel: k.nachPfeil }));
     const offenVorher = await sektionLesen(page, SEK.vorschlaege);
+    // 24.09.2026 — SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : les
+    // refus qui suivent protegent `zugeordnetVon`/`zugeordnetAm`/`ts` des
+    // decisions du monde, que « defaire puis refaire » remplacerait. Dans la
+    // fenetre photo A → restauration de A, `state:statistik` (STATE_KEYS) est
+    // rendu entier : le geste GLOBAL se joue pour de vrai, SANS la remise en
+    // etat carte par carte — la remise en etat, c est la restauration. Voir
+    // `zuruecksetzenImFenster` en fin de fichier.
+    if (SCHLUSS_PHASE === "spielen") return zuruecksetzenImFenster(page, o, { erledigt, offenVorher, zuRetten, selbstGelegt });
 
     // 1—. LE REFUS QUI PRECEDE TOUS LES AUTRES : CE GESTE NE SE JOUE PAS SUR
     //     UNE DECISION DU MONDE (23.09.2026). Voir l en-tete : le geste
@@ -4222,3 +4235,125 @@ export const GESTE = {
 //     chantier. La recette clone le noeud et en retire `.fns` ; l ecran, lui,
 //     gagnerait a porter la cible dans son propre element.
 // ============================================================
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE : « ↩ Alle Zuordnungen zurücksetzen »
+//  POUR DE VRAI (statistiker-alle-zuruecksetzen).
+//
+//  Hors fenetre, le geste refuse avant le premier clic des que ✅ porte une
+//  decision du monde : defaire fait `delete zuordnungen[kostenId]`, et le
+//  refaire (`zuordnungSetzen`) ecrirait `zugeordnetVon`, `zugeordnetAm` et
+//  `ts` du jour — la memoire de 27 decisions de la campagne remplacee par
+//  celle de la sonde. DANS LA FENETRE photo A → restauration de A,
+//  `state:statistik` (STATE_KEYS) est rendu entier par la restauration :
+//  le geste GLOBAL se joue, et on ne repose RIEN carte par carte.
+//
+//  LE GESTE ET SA RELECTURE : le bouton de ✅ (classe, jamais mot), la boite
+//  relue — elle DOIT exiger un motif (la fiche et la porte l exigent) —, le
+//  motif marque du lot, puis LES COMPTEURS des deux sections relus dans la
+//  MEME lecture, 240 s au plus : ✅ baisse, 📥 monte. La porte saute, position
+//  par position, les couts d un mois CLOS (`zuordnungenZuruecksetzen` :
+//  2026-09 l est, 2026-10 aussi si l ordre de la fenetre n a pas ete tenu) :
+//  ce qui RESTE dans ✅ est compte et dit, et le toast chiffre les deux
+//  nombres (defaites / sautees) — lus en chiffres, jamais en mots. La carte
+//  temoin (la premiere decision photographiee, par sa SIGNATURE) est relue
+//  grise dans 📥 quand elle n etait pas d un mois clos : mesure, pas verdict.
+//  Si l ancre a du fabriquer sa propre position (✅ vide a l arrivee), elle la
+//  retire a la fin, comme hors fenetre.
+//  Ecrit : state:statistik (zuordnungen : les decisions defaites sont
+//  effacees), state:notifv2 (cloche a dispo:statistiker), state:eventlog
+//  (kosten_zuordnung_zurueckgesetzt). Aucune RPC serveur sans le mode
+//  `tables` (dualSchreiben) : la recette refuse de jouer quand il est arme.
+//  ORDRE : APRES chefin-kosten-zuordnung (fragment gf, rang 3), qui tranche un
+//  Vorschlag ; AVANT la cloture de 2026-10 (rangs 90+), sans quoi les
+//  positions d octobre seraient sautees elles aussi.
+// ============================================================
+async function zuruecksetzenImFenster(page, o, { erledigt, offenVorher, zuRetten, selbstGelegt }) {
+  const schluss = {
+    phase: SCHLUSS_PHASE,
+    schreibt: "state:statistik (zuordnungen defaites : clefs effacees), state:notifv2 (cloche dispo:statistiker), state:eventlog (kosten_zuordnung_zurueckgesetzt)",
+    backup_keys: ["state:statistik", "state:notifv2", "state:eventlog"],
+    retrait: "aucun dans la recette : la restauration de la photo A rend les 27+ decisions, auteurs et dates compris",
+    nicht_rueckgaengig: "rien du magasin ; une RPC kosten_zuordnung_zuruecksetzen (mode tables) ne le serait pas — refusee plus bas",
+  };
+  const aufraeumen = async () => {
+    if (!selbstGelegt) return null;
+    const r = await positionEntfernen(page, o, POS_EINZELN).catch((e) => ({ ok: false, grund: String((e && e.message) || e) }));
+    return r.ok ? "position d essai retiree" : `position d essai NON retiree : ${r.grund}`;
+  };
+  const w = stagingWache(page);
+  if (!w.ok) return { statut: "BLOCKED", lu: { schluss: { ...schluss, wache: w }, aufgeraeumt: await aufraeumen() },
+    grund: `statistiker-alle-zuruecksetzen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+  const tabellen = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+  if (tabellen === "tables") {
+    return { statut: "BLOCKED", lu: { schluss, aufgeraeumt: await aufraeumen() },
+      grund: "SEQUENCE FINALE · ce profil Chrome ecrit aussi dans les tables serveur (localStorage v2:write_to = « tables ») : la RPC kosten_zuordnung_zuruecksetzen ne serait pas rendue par la restauration. Rien n a ete touche" };
+  }
+  await toastsHolen(page).catch(() => []);
+  const klick = await alleZuruecksetzenKlick(page);
+  if (!klick.ok) return { statut: "BLOCKED", lu: { erledigt, schluss, aufgeraeumt: await aufraeumen() }, grund: `SEQUENCE FINALE · ${klick.grund}` };
+  const boite = await frageAbwarten(page);
+  if (!boite.ok) return { statut: "FAIL", lu: { erledigt, schluss, aufgeraeumt: await aufraeumen() }, grund: "SEQUENCE FINALE · « ↩ Alle Zuordnungen zurücksetzen » n a ouvert aucune boite de confirmation" };
+  if (!boite.letzte.hatEingabe) {
+    await frageAbbrechen(page);
+    return { statut: "FAIL", lu: { frage: boite.letzte, schluss, aufgeraeumt: await aufraeumen() },
+      grund: "SEQUENCE FINALE · la boite de « Alle Zuordnungen zurücksetzen » ne demande AUCUN motif : la fiche et la porte l exigent" };
+  }
+  const ja = await frageBestaetigen(page, GRUND("Alle Zuordnungen zurücksetzen · Schlusssequenz", "statistiker-alle-zuruecksetzen"));
+  if (!ja.ok) { await frageAbbrechen(page); return { statut: "FAIL", lu: { frage: boite.letzte, schluss, aufgeraeumt: await aufraeumen() }, grund: `SEQUENCE FINALE · ${ja.grund}` }; }
+  const vorE = erledigt.zahl || 0;
+  const vorO = offenVorher ? offenVorher.zahl || 0 : 0;
+  const geleert = await warteBis(
+    async () => ({ erl: await sektionLesen(page, SEK.erledigt), off: await sektionLesen(page, SEK.vorschlaege) }),
+    (x) => !!x.erl && !!x.off && x.erl.zahl != null && x.erl.zahl < vorE && (x.off.zahl || 0) > vorO,
+    { sekunden: 240, pas: 1500 });
+  const toasts = await toastsHolen(page).catch(() => []);
+  const porte = porteGesagt(toasts);
+  const nachher = geleert.letzte || {};
+  const lu = {
+    frage: boite.letzte, motif_gesetzt: !!(ja.gefuellt && ja.gefuellt.grund),
+    erledigt_vorher: vorE, erledigt_nachher: nachher.erl ? nachher.erl.zahl : null,
+    offen_vorher: vorO, offen_nachher: nachher.off ? nachher.off.zahl : null,
+    porte, toasts: toasts.map((t) => t.text), entschieden_photographiert: zuRetten.length, gewartet_s: geleert.gewartet_s, schluss,
+  };
+  if (!geleert.ok) {
+    const refus = toasts.filter((t) => String((t && t.typ) || "") === "err");
+    const gesperrt = (porte.zurueck === 0 && porte.gesperrt > 0) || (porte.zurueck == null && refus.length > 0);
+    lu.aufgeraeumt = await aufraeumen();
+    return { statut: gesperrt ? "BLOCKED" : "FAIL", lu,
+      grund: gesperrt
+        ? `SEQUENCE FINALE · aucune des ${vorE} decisions n a pu etre defaite : la porte a ${porte.zurueck === 0 ? `defait 0 et saute ${porte.gesperrt} position(s) d un mois clos` : "refuse"} — « ${toasts.map((t) => t.text).join(" | ")} »`
+        : `SEQUENCE FINALE · la section ✅ comptait ${vorE} decision(s) et n a pas diminue (ou 📥 n a pas augmente) 240 s apres la confirmation${toasts.length ? ` ; l ecran dit « ${toasts.map((t) => t.text).join(" | ")} »` : ""}` };
+  }
+  if (zuRetten[0]) {
+    const zeuge = await warteBis(() => kartenMitSignatur(page, SEK.vorschlaege, zuRetten[0].sig),
+      (x) => !!x && x.some((k) => statusVonChip(k.chipKlassen) === "vorschlag"), { sekunden: 60 });
+    const karte = zeuge.ok && zeuge.letzte ? zeuge.letzte.find((k) => statusVonChip(k.chipKlassen) === "vorschlag") : null;
+    lu.zeugenkarte = karte ? { titel: karte.titel, chip: karte.chip, klassen: karte.chipKlassen }
+      : `la premiere decision photographiee (« ${zuRetten[0].titel} ») ne se relit pas grise dans 📥 : elle est peut-etre d un mois clos (sautee par la porte, voir lu.porte)`;
+  }
+  lu.uebersprungen = lu.erledigt_nachher;
+  lu.aufgeraeumt = await aufraeumen();
+  return { statut: "PASS", lu };
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 — SEQUENCE FINALE : LA GARDE D HOTE (ET DU MODE « tables »)
+//  AVANT LE PREMIER GESTE.
+//  Sous JOSAN_V10_SCHLUSSSEQUENZ=spielen, l ancre refuse de jouer hors du
+//  staging AVANT que le Kern ne fabrique sa position d essai (✅ vide a
+//  l arrivee) : rien n est touche. Sans la variable, le Kern joue seul,
+//  verdict inchange.
+// ------------------------------------------------------------
+{
+  const kernAlleZuruecksetzen = GESTE["statistiker-alle-zuruecksetzen"];
+  GESTE["statistiker-alle-zuruecksetzen"] = async (page, o, g) => {
+    if (SCHLUSS_PHASE === "spielen") {
+      const w = stagingWache(page);
+      if (!w.ok) return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w } }, grund: `statistiker-alle-zuruecksetzen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+      const ziel = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+      if (ziel === "tables") return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w, write_to: ziel } }, grund: "statistiker-alle-zuruecksetzen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ce profil Chrome ecrit aussi dans les tables serveur (localStorage v2:write_to = « tables ») — la position d essai et la RPC ne seraient pas rendues par la restauration de la photo A" };
+    }
+    return kernAlleZuruecksetzen(page, o, g);
+  };
+}

@@ -217,6 +217,11 @@ import { naviZu } from "../_a9-navi.mjs";
 // 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : le moyeu
 // du lot einsatzleiter-2, son samedi, et la couleur de m01 sur sa carte.
 import { BE_HUB, arbeitsWoche, eigeneKarten, farbeAufKarte } from "./einsatzleiter-2.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase de verwaltung-1/-2, la garde d hote des lots master. Voir le bloc
+// « SEQUENCE FINALE » de chefin-vorschuss en fin de fichier.
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  Les outils de ce lot — ecrits ici parce qu ils n appartiennent qu a lui.
@@ -4012,4 +4017,127 @@ export const SAAT = {
     lu.rueckstand = "aucun etat de paie change : l Urlaub du samedi est « storniert » (0 jour, rien n avait ete decompte), sa Freigabe « hinfällig », une cloche « Urlaub storniert » chez m01. Restent les lignes de Verlauf et les cloches du couple accord/storno, et la Zuweisung du samedi en « pendeln » sur le Probekasten, que be-hub-abbau emporte";
     return { statut: "PASS", lu };
   },
+};
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) :
+//  chefin-vorschuss ACCORDE LE VORSCHUSS NEUF DE LA FENETRE — ET, A DEFAUT,
+//  REOUVRE UNE DECISION DU MONDE PUIS LA REPREND.
+//
+//  CE QUE LE TOUR 5 A MESURE (24.09, 02:30). L ecran Anträge porte UNE carte
+//  Vorschuss — « 💶 Vorschuss — M01 Jonas Weber · 137,00 € · GENEHMIGT »,
+//  deposee par une recette Mitarbeiter (motif « BE-VORSCH-… ») — et aucune
+//  carte decidable. Hors fenetre, la recette ne rouvre pas une decision prise :
+//  rouvrir puis accorder ecraserait `entschiedenVon/Am` et la notice de
+//  l accord, et ferait renaitre une `abzugFaelligkeit`.
+//
+//  LE CHEMIN DE LA FENETRE : mitarbeiter-vorschuss (rang 29, mitarbeiter-3)
+//  depose sous la variable un Vorschuss NEUF ; le Kern de cette ancre (rang
+//  30) le trouve decidable et l accorde. L enveloppe pose d abord la garde
+//  d hote, puis laisse jouer le Kern.
+//
+//  LE REPLI, DANS LA FENETRE SEULEMENT : photo A → restauration de A,
+//  `state:sonstige_antraege` (STATE_KEYS) est rendu tel qu il etait : la
+//  reouverture ne coute plus rien. Sur le BLOCKED de conception du Kern
+//  (aucune carte decidable : le depot du rang 29 n a pas eu lieu), elle :
+//   ① choisit une carte Vorschuss TRANCHEE qui offre « ↩ » (la porte
+//     `zurueckziehbar` de SonstigeAntraegeBereich.jsx : genehmigt ou
+//     abgelehnt, sans coupe deja ecrite), un accord de preference a un refus,
+//     et seulement si son identite (en-tete, montant, jour de depot) est
+//     UNIQUE a l ecran ;
+//   ② tape le motif obligatoire dans le champ de la carte, arme la guette,
+//     clique « ↩ » (le pictogramme, jamais le mot), et attend que la pastille
+//     QUITTE le statut d avant (240 s) ;
+//   ③ rejoue le Kern, qui trouve alors une carte decidable et joue la fonction
+//     de la fiche entiere : sa notice marquee « BE-GF2 », « ✓ Genehmigen »,
+//     la boite, et le PASS sur le compte des cartes « genehmigt » relu.
+//  Ecrit : state:sonstige_antraege (genehmigungZuruecknehmen : status
+//  « pruefung », motif ; puis l accord : status « genehmigt »,
+//  bearbeitungNotiz, entschiedenVon/Am, abzugFaelligkeit), state:notifv2
+//  (cloches au Mitarbeiter), state:eventlog. Tout est rendu par la
+//  restauration. ORDRE : AVANT lohn-abzuege-vorschuss (rang 31), qui coupe au
+//  15 le Vorschuss que cet accord rend « genehmigt ».
+// ============================================================
+const vorschussKarten = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".kf-item")]
+    .filter((k) => {
+      const t = n((k.querySelector(".kf-item-t") || {}).innerText || "");
+      return t.startsWith("💶") || /Vorschuss/i.test(t);
+    })
+    .map((k) => {
+      const chips = [...k.querySelectorAll(".kf-item-h .kf-chip")].map((c) => n(c.innerText));
+      const rueck = [...k.querySelectorAll(".kf-lt-akt button")]
+        .find((b) => b.getBoundingClientRect().width > 0 && n(b.innerText).startsWith("↩"));
+      return {
+        kopf: n((k.querySelector(".kf-item-t") || {}).innerText || ""),
+        stempel: [...k.querySelectorAll(".kf-item-z span")].map((s) => n(s.innerText)).find((t) => t.startsWith("📅")) || null,
+        status: chips.length ? chips[chips.length - 1] : null,
+        betrag: chips.length > 1 ? chips[0] : null,
+        rueckDa: !!rueck, rueckZu: !!(rueck && rueck.disabled),
+        feld: !!k.querySelector(".kf-lt-akt textarea"),
+      };
+    });
+});
+
+const kernVorschuss = GESTE["chefin-vorschuss"];
+GESTE["chefin-vorschuss"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernVorschuss(page, o, g);
+  const schluss = {
+    phase: SCHLUSS_PHASE,
+    schreibt: "state:sonstige_antraege (accord : status, bearbeitungNotiz, entschiedenVon/Am, abzugFaelligkeit ; repli : decision reprise avant l accord), state:notifv2 (cloches au Mitarbeiter), state:eventlog",
+    backup_keys: ["state:sonstige_antraege", "state:notifv2", "state:eventlog"],
+    retrait: "aucun dans la recette : la restauration de la photo A rend l etat d avant (le Vorschuss neuf du rang 29 disparait, une decision reprise redevient celle d origine)",
+    nicht_rueckgaengig: "rien du magasin",
+  };
+  const w = stagingWache(page);
+  if (!w.ok) return { statut: "BLOCKED", lu: { schluss: { ...schluss, wache: w } }, grund: `chefin-vorschuss · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+  // Le miroir serveur (`v2:write_to` = « tables ») ecrirait des lignes que la
+  // restauration du magasin ne rend pas : on refuse avant tout clic.
+  const schreibZiel = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+  if (schreibZiel === "tables") {
+    return { statut: "BLOCKED", lu: { schluss: { ...schluss, wache: w, write_to: schreibZiel } },
+      grund: "chefin-vorschuss · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ce profil Chrome ecrit aussi dans les tables serveur (localStorage v2:write_to = « tables ») — ces lignes ne seraient pas rendues par la restauration de la photo A" };
+  }
+  const kern = await kernVorschuss(page, o, g);
+  if (!kern || kern.statut !== "BLOCKED") return kern ? { ...kern, lu: { ...(kern.lu || {}), schluss } } : kern;
+  const nav = await ecran(page, o, "KOMMUNIKATION", "Anträge", 3000);
+  if (!nav.ok) return { statut: "BLOCKED", lu: { kern, schluss }, grund: `SEQUENCE FINALE · ecran « Anträge » inatteignable : ${nav.grund}` };
+  const karten = await vorschussKarten(page);
+  const ident = (k) => [k.kopf, k.betrag, k.stempel].join(" ¦ ");
+  const einzig = (k) => karten.filter((x) => ident(x) === ident(k)).length === 1;
+  const offen = karten.filter((k) => k.rueckDa && k.feld && einzig(k));
+  const ziel = offen.find((k) => istWort(k.status, "genehmigt")) || offen.find((k) => istWort(k.status, "abgelehnt")) || null;
+  if (!ziel) {
+    return { statut: "BLOCKED", lu: { kern, karten, schluss },
+      grund: `SEQUENCE FINALE · aucune carte Vorschuss tranchee n offre « ↩ » avec une identite unique (${karten.length} carte(s) lues) : ni decision a reprendre, ni carte decidable. Precondition : un Vorschuss depose sous un compte Mitarbeiter (mitarbeiter-vorschuss)` };
+  }
+  const marke = [ziel.kopf, ziel.betrag, ziel.stempel].filter(Boolean);
+  const motif = `${MARKE} · Schlusssequenz ${LAUF} — Entscheidung zurückgenommen, um die Genehmigung an der Oberfläche zu spielen.`;
+  const pose = await feldInKarte(page, { karteSel: ".kf-item", marke, feldSel: ".kf-lt-akt textarea", wert: motif });
+  if (!pose.ok) return { statut: "FAIL", lu: { kern, ziel, schluss }, grund: `SEQUENCE FINALE · le champ « Grund (Pflicht) » de la carte tranchee est introuvable : ${pose.grund}` };
+  await warten(400);
+  const wg = await toastWache(page);
+  const clic = await page.evaluate((teile) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const karte = [...document.querySelectorAll(".kf-item")].find((c) => teile.every((t) => n(c.innerText).includes(t)));
+    const b = karte && [...karte.querySelectorAll(".kf-lt-akt button")]
+      .find((x) => x.getBoundingClientRect().width > 0 && n(x.innerText).startsWith("↩"));
+    if (!b) return { ok: false, grund: "le bouton « ↩ » a disparu de la carte" };
+    if (b.disabled) return { ok: false, grund: `le bouton « ↩ » est ferme : ${b.title || "sans titre"}` };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return { ok: true, label: n(b.innerText) };
+  }, marke);
+  if (!clic.ok) return { statut: "FAIL", lu: { kern, ziel, schluss }, grund: `SEQUENCE FINALE · ${clic.grund}` };
+  const offenNach = await wirkungAbwarten(page, { marke: wg, lesen: () => vorschussKarten(page),
+    erfuellt: (l) => (l || []).some((k) => ident(k) === ident(ziel) && k.status !== ziel.status), sekunden: 240 });
+  const wiedergeoeffnet = { karte: marke.join(" · "), status_vorher: ziel.status, motif, knopf: clic.label,
+    status_nachher: ((offenNach.lu || []).find((k) => ident(k) === ident(ziel)) || {}).status || null, wartete_s: offenNach.wartete_s };
+  if (!offenNach.ok) {
+    return { statut: offenNach.refus ? "BLOCKED" : "FAIL", lu: { kern, wiedergeoeffnet, schluss },
+      grund: `SEQUENCE FINALE · la decision de « ${marke.join(" · ")} » ne se relit pas reprise : ${wirkungWort(offenNach)}` };
+  }
+  const r = (await kernVorschuss(page, o, g)) || {};
+  return { ...r, lu: { ...(r.lu || {}), vorbedingung_schluss: "decision du monde reprise dans la fenetre par « ↩ », motif marque — rendue par la restauration", wiedergeoeffnet, kern_vorher: kern.grund, schluss },
+    grund: r.statut === "PASS" ? (r.grund || "") : `SEQUENCE FINALE · la decision a ete reprise (la carte reste « ${wiedergeoeffnet.status_nachher} » jusqu a la restauration), puis : ${r.grund || "aucun statut"}` };
 };

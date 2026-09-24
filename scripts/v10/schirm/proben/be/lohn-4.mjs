@@ -134,6 +134,12 @@ import { naviZu } from "../_a9-navi.mjs";
 // existe deja pour ce role exact (gf-3.mjs en depend deja) ; on en depend
 // aussi, sans le modifier ni en recopier une seconde version locale.
 import { aufFaktWarten } from "../rz-frei-f1-gemeinsam.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase et le carnet de verwaltung-1/-2, la garde d hote et la lecture des
+// heures de carte des lots master. Voir le bloc « SEQUENCE FINALE » en fin de
+// fichier.
+import { SCHLUSS_PHASE, schlussNotizSchreiben, schlussNotizLesen } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache, seitenMinute, zeileMinute } from "./_master-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -1454,6 +1460,22 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { nav, seg },
         grund: "l onglet Abzüge est actif et ne rend aucune section « 💸 VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. » en 30 s (LohnabzuegeTab.jsx l.428-430)" };
     }
+    // 24.09.2026 — LA LISTE ARRIVE APRES LA SECTION. Tour 5 : « Keine
+    // Vorschuss-Anträge. » lu a l ouverture, alors que
+    // lohn-abzuege-vorschuss-storno, joue juste apres dans le MEME lauf, lisait
+    // cinq lignes. La section est rendue avant que
+    // `useQuery(["sonstige_antraege", "lohn"])` ait repondu : `vq.data` vaut
+    // undefined, la liste vaut [] et la phrase du vide s affiche PENDANT le
+    // chargement (LohnabzuegeTab.jsx, `const vorschuesse`). On attend donc des
+    // LIGNES, 30 s ; a defaut, on laisse retomber la file d ecriture avant de
+    // relire — le vide qui reste alors est un fait, pas un chargement.
+    const lignesDa = await abwarten(page, () => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "💸");
+      return sec && sec.querySelector("table.tbl tbody tr") ? { da: true } : null;
+    }, null, 30);
+    if (!lignesDa) await schreibungenAbwarten(page, 30);
     const tab = await vorschuesseLesen(page);
     const lu = { nav: nav.wie, onglet: seg.titel, anfang: tab, schritte: [] };
     if (!tab || !tab.zeilen.length) {
@@ -2734,4 +2756,383 @@ export const SAAT = {
     if (rest.length || (soll != null && nach.anzahl !== soll)) return { statut: "FAIL", lu: { geloescht, rest, anzahl: nach.anzahl, soll }, grund: `apres le rechargement, ${rest.length} bulletin(s) marque(s) se relisent encore chez ${LOHN_SAAT_MA} (compte ${nach.anzahl}, attendu ${soll}) : le retrait n a pas tenu` };
     return { statut: "PASS", lu: { geloescht, anzahl_vorher: vorher.anzahl, anzahl_nachher: nach.anzahl, schreibungen: w } };
   },
+};
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen).
+//
+//  ORDRE DE WILFRID (24.09) : « fais tout pour avoir 100 % ». L ordre du
+//  13.09 est leve pour UNE fenetre, staging seulement : photo A, gestes
+//  irreversibles, restauration de A (be-schluss.mjs, BE-SCHLUSS.md). Dans
+//  cette fenetre, ce que ce lot refusait « par conception » devient jouable,
+//  parce que la restauration rend tout ce qui vit dans le magasin
+//  (BACKUP_KEYS, src/lib/backup.js) : `state:sonstige_antraege` (Vorschüsse et
+//  leurs coupes), `state:fuelreq` (retenues carburant et comptes),
+//  `state:monatsabschluss`, `state:dokumentationen`, `file:*` +
+//  `state:fileindex`, `state:notifv2`, `state:eventlog`. Le PASS tombe sur la
+//  relecture du fait, SANS retrait : le retrait, c est la restauration.
+//
+//  CHAQUE ETAPE DE LA FENETRE EST UN `be-lauf` SEPARE (une ancre, un
+//  processus) : `zustand`, qui liait l aller et le retour dans UN lauf, ne
+//  survit pas d une etape a l autre. Le lien passe donc par le carnet de la
+//  sequence (`scripts/v10/tmp/schluss-<ancre>.json`, _verwaltung-gemeinsam).
+//
+//  CHAQUE ENVELOPPE : ne joue sa branche que sous SCHLUSS_PHASE === "spielen"
+//  (sinon le Kern joue seul, verdict inchange), refuse de jouer hors du
+//  staging (`stagingWache`), releve les toasts deja affiches AVANT le clic et
+//  lit chaque nouveau toast PENDANT l attente (`abwartenOderRefus`, 400 ms),
+//  240 s par element, aucun rechargement, statuts lus sur les CLASSES
+//  (`blau`, `gruen`, `amber`) et les pictogrammes (🔒, 📋, ⚠, ↩).
+//
+//  CE QUE LA RESTAURATION NE REND PAS, POUR CE LOT :
+//   · `backup:vor_monat_oeffnen:latest` (hors BACKUP_KEYS) : la reouverture de
+//     lohn-abschluss-oeffnen le reecrit ; master-mois-reouvrir, joue apres
+//     les gestes, le reprend pour septembre ;
+//   · un fichier DATEV / PDF telecharge pendant la fenetre (aucune ancre de ce
+//     fragment n en sort) ;
+//   · le journal du navigateur (localStorage).
+// ============================================================
+const SCHLUSS_S = 240;
+
+/** La garde de toute branche armee : l hote de la PAGE, puis le mode
+ *  d ecriture du profil (le miroir `v2:write_to` = « tables » ecrirait des
+ *  lignes serveur que la restauration du magasin ne rend pas). Rend null
+ *  quand la branche peut jouer, sinon le BLOCKED tout fait. */
+async function schlussTorLohn(page, anker) {
+  const w = stagingWache(page);
+  if (!w.ok) {
+    return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w } },
+      grund: `${anker} · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+  }
+  const ziel = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+  if (ziel === "tables") {
+    return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w, write_to: ziel } },
+      grund: `${anker} · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ce profil Chrome ecrit aussi dans les tables serveur (localStorage v2:write_to = « tables ») — ces lignes ne seraient pas rendues par la restauration de la photo A` };
+  }
+  return null;
+}
+const schlussLuLohn = (schreibt, backupKeys, bleibt) => ({
+  phase: SCHLUSS_PHASE, schreibt, backup_keys: backupKeys,
+  retrait: "aucun dans la recette : la restauration de la photo A (master-backup-restaurer) rend l etat d avant",
+  nicht_rueckgaengig: bleibt,
+});
+
+/** L onglet Abzüge, et la section `sigel` (💸 ou 💶) avec ses LIGNES : la
+ *  section se rend avant que sa requete ait repondu (voir lohn-abzuege-
+ *  vorschuss), on attend donc des lignes, 40 s, puis la file d ecriture. */
+async function abzuegeOeffnen(page, o, sigel) {
+  const nav = await zumLohn(page, o);
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  const seg = await segWaehlen(page, SEG.abzuege);
+  if (!seg.ok) return { ok: false, grund: `onglet Abzüge non atteint : ${seg.grund}` };
+  const da = await abwarten(page, (s) => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((y) => n((y.querySelector(".sec-n") || {}).innerText) === s);
+    if (!sec || sec.querySelector(".skel-karte")) return null;
+    return sec.querySelector(s === "💸" ? "table.tbl tbody tr" : ".kf-saldozeile") ? { da: true } : null;
+  }, sigel, 40);
+  if (!da) await schreibungenAbwarten(page, 30);
+  return { ok: true };
+}
+
+// ------------------------------------------------------------
+//  S75 · lohn-abzuege-vorschuss — DANS LA FENETRE.
+//  Le Kern joue d abord (avec la correction du chargement ci-dessus) : une
+//  ligne « genehmigt » coupable, et il coupe au 15. Il ne rend la main a la
+//  branche armee que sur son BLOCKED « aucune ligne genehmigt » : la branche
+//  REPREND alors une coupe du monde (`abzugStornieren` : l engagement redevient
+//  « genehmigt », l echeance passe au 15 suivant — ce que la restauration
+//  rend), puis rejoue le Kern, qui coupe ce Vorschuss-la. La coupe posee est
+//  notee au carnet pour lohn-abzuege-vorschuss-storno (autre lauf).
+//  Ecrit : state:sonstige_antraege (abzuege, status, abzugFaellig,
+//  abzugStornos), state:notifv2 (cloches au Mitarbeiter), state:eventlog.
+// ------------------------------------------------------------
+const kernVorschussAbzug = GESTE["lohn-abzuege-vorschuss"];
+const kernVorschussStorno = GESTE["lohn-abzuege-vorschuss-storno"];
+const schlussVorschussLu = () => schlussLuLohn(
+  "state:sonstige_antraege (coupe du 15 : abzuege[], status, abzugMonat/Betrag, abzugFaellig ; reprise eventuelle : abzugStornos), state:notifv2 (cloches au Mitarbeiter), state:eventlog (vorschuss_abgezogen, vorschuss_abzug_storniert)",
+  ["state:sonstige_antraege", "state:notifv2", "state:eventlog"], "rien du magasin");
+
+GESTE["lohn-abzuege-vorschuss"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernVorschussAbzug(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abzuege-vorschuss");
+  if (tor) return tor;
+  const schluss = schlussVorschussLu();
+  const kern = await kernVorschussAbzug(page, o, g);
+  if (kern && kern.statut === "PASS") {
+    if (zustand.vorschuss) schlussNotizSchreiben("lohn-abzuege-vorschuss", { gespielt: true, ...zustand.vorschuss });
+    return { ...kern, lu: { ...(kern.lu || {}), schluss } };
+  }
+  if (!kern || kern.statut !== "BLOCKED") return kern ? { ...kern, lu: { ...(kern.lu || {}), schluss } } : kern;
+  const auf = await abzuegeOeffnen(page, o, "💸");
+  if (!auf.ok) return { statut: "BLOCKED", lu: { kern, schluss }, grund: `SEQUENCE FINALE · ${auf.grund}` };
+  const tab = await vorschuesseLesen(page);
+  const coupes = ((tab && tab.zeilen) || []).filter((z) => z.storno_knoepfe > 0 && !z.abziehbar)
+    .sort((a, b) => (zahl(a.betrag) || 0) - (zahl(b.betrag) || 0));
+  if (!coupes.length) {
+    return { ...kern, lu: { ...(kern.lu || {}), schluss },
+      grund: `${kern.grund} — SEQUENCE FINALE : aucune coupe ecrite (bouton ↩) a reprendre pour s en fabriquer une. Precondition : un Vorschuss « genehmigt » — mitarbeiter-vorschuss (rang 29 du fragment gf) en depose un neuf, chefin-vorschuss (rang 30) l accorde` };
+  }
+  const versuche = [];
+  for (const k of coupes.slice(0, 3)) {
+    zustand.vorschuss = { key: vKey(k), name: k.name, betrag: k.betrag };
+    const vor = (await kernVorschussStorno(page, o, g)) || {};
+    zustand.vorschuss = null;
+    versuche.push({ name: k.name, betrag: k.betrag, statut: vor.statut, grund: vor.grund || null, faellig: vor.lu && vor.lu.relu ? vor.lu.relu.faellig : null });
+    if (vor.statut !== "PASS") continue;
+    const r = (await kernVorschussAbzug(page, o, g)) || {};
+    if (r.statut === "PASS" && zustand.vorschuss) schlussNotizSchreiben("lohn-abzuege-vorschuss", { gespielt: true, ...zustand.vorschuss });
+    return { ...r, lu: { ...(r.lu || {}), vorbereitung: { was: "coupe du monde reprise dans la fenetre pour rendre un Vorschuss « genehmigt » coupable", versuche }, schluss },
+      grund: r.statut === "PASS" ? (r.grund || "") : `SEQUENCE FINALE · la coupe de « ${k.name} » a ete reprise (Vorbereitung) puis : ${r.grund || "aucun statut"}` };
+  }
+  return { statut: "BLOCKED", lu: { kern, vorbereitung: { versuche }, schluss },
+    grund: `SEQUENCE FINALE · aucune ligne « genehmigt » a couper, et aucune des ${versuche.length} coupe(s) du monde essayee(s) n a pu etre reprise pour s en fabriquer une : ${versuche.map((v) => `${v.name} — ${v.grund}`).join(" · ")}` };
+};
+
+// ------------------------------------------------------------
+//  S75 · lohn-abzuege-vorschuss-storno — DANS LA FENETRE.
+//  Sans coupe de CE lauf, la cible est, dans l ordre : la coupe que
+//  lohn-abzuege-vorschuss a posee dans la fenetre (carnet), sinon la plus
+//  petite coupe du monde. `abzugStornieren` reporte son echeance au 15
+//  suivant : c est l ecriture que la restauration defait.
+// ------------------------------------------------------------
+GESTE["lohn-abzuege-vorschuss-storno"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen" || zustand.vorschuss) return kernVorschussStorno(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abzuege-vorschuss-storno");
+  if (tor) return tor;
+  const schluss = schlussVorschussLu();
+  const auf = await abzuegeOeffnen(page, o, "💸");
+  if (!auf.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · ${auf.grund}` };
+  const tab = await vorschuesseLesen(page);
+  const coupes = ((tab && tab.zeilen) || []).filter((z) => z.storno_knoepfe > 0);
+  const notiz = schlussNotizLesen("lohn-abzuege-vorschuss");
+  let ziel = notiz && notiz.gespielt ? coupes.find((z) => vKey(z) === notiz.key) : null;
+  const herkunft = ziel ? "la coupe posee par lohn-abzuege-vorschuss dans la meme fenetre (carnet)" : "la plus petite coupe du monde, reprise dans la fenetre";
+  if (!ziel) ziel = coupes.slice().sort((a, b) => (zahl(a.betrag) || 0) - (zahl(b.betrag) || 0))[0] || null;
+  if (!ziel) return { ...(await kernVorschussStorno(page, o, g)), lu: { schluss } };
+  zustand.vorschuss = { key: vKey(ziel), name: ziel.name, betrag: ziel.betrag };
+  const r = (await kernVorschussStorno(page, o, g)) || {};
+  zustand.vorschuss = null;
+  return { ...r, lu: { ...(r.lu || {}), herkunft, schluss } };
+};
+
+// ------------------------------------------------------------
+//  S76 · lohn-abzuege-kraftstoff-decide — DANS LA FENETRE.
+//  Le Kern tranche la premiere proposition « vorgeschlagen » (bestätigen) ;
+//  l enveloppe n ajoute que la garde d hote et le carnet (la retenue confirmee
+//  reste posee : la restauration la rend). La proposition vient du profil
+//  kraftstoff (kraftstoff-lohnabzug-vorschlagen, fragment kraftstoff).
+// ------------------------------------------------------------
+const kernKsDecide = GESTE["lohn-abzuege-kraftstoff-decide"];
+const kernKsStorno = GESTE["lohn-abzuege-kraftstoff-storno"];
+const schlussKsLu = () => schlussLuLohn(
+  "state:fuelreq (retenue : status bestaetigt ou storniert, bestaetigtVon/Am, storniertVon/Am, stornoGrund ; bewegungen lohnabzug / lohnabzug_storno au compte carburant), state:notifv2 (cloche ks-lohnabzug-ma:<id>), state:eventlog",
+  ["state:fuelreq", "state:notifv2", "state:eventlog"], "rien du magasin");
+
+GESTE["lohn-abzuege-kraftstoff-decide"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernKsDecide(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abzuege-kraftstoff-decide");
+  if (tor) return tor;
+  const r = (await kernKsDecide(page, o, g)) || {};
+  if (r.statut === "PASS" && zustand.ksAbzug) schlussNotizSchreiben("lohn-abzuege-kraftstoff-decide", { gespielt: true, ...zustand.ksAbzug });
+  return { ...r, lu: { ...(r.lu || {}), schluss: schlussKsLu() } };
+};
+
+// ------------------------------------------------------------
+//  S76 · lohn-abzuege-kraftstoff-storno — DANS LA FENETRE.
+//  Sans retenue confirmee par CE lauf, la cible est, dans l ordre : celle que
+//  lohn-abzuege-kraftstoff-decide a confirmee dans la fenetre (carnet), sinon
+//  la retenue confirmee du monde la PLUS RECENTE (heure de sa trace
+//  « ✓ … · <heure> », `tsLabel`) ; une porte qui refuse (mois de la retenue
+//  clos, `monatsTor`) fait passer a la suivante, trois au plus.
+//  LA CHAINE DE LA FENETRE (une seule proposition, trois consommateurs) :
+//  la semence S du profil kraftstoff fait naitre UNE proposition ;
+//  lohn-abzuege-kraftstoff-decide (rang 20) la confirme et la note au
+//  carnet ; cette ancre (rang 21) la reprend par ce carnet — la contre-
+//  ecriture `lohnabzug_storno` rouvre la dette de l homme — et
+//  chefin-lohn-abzuege (rang 22) y propose puis y inscrit SA retenue.
+// ------------------------------------------------------------
+async function ksStornoKandidaten(page, o) {
+  const auf = await abzuegeOeffnen(page, o, "💶");
+  if (!auf.ok) return { ok: false, grund: auf.grund, liste: [] };
+  const tab = await ksAbzuegeLesen(page);
+  const bestaetigt = ((tab && tab.zeilen) || []).filter((z) => /gruen/.test(String(z.status_klasse || "")) && z.ghost_knoepfe > 0);
+  const uhr = await seitenMinute(page).catch(() => null);
+  const minute = (z) => {
+    if (!uhr) return null;
+    const t = (z.spuren || []).map((s) => zeileMinute(s, uhr.tag)).filter((x) => x != null);
+    return t.length ? Math.max(...t) : null;
+  };
+  const liste = bestaetigt.map((z) => ({ z, t: minute(z) }))
+    .sort((a, b) => (b.t == null ? -1 : b.t) - (a.t == null ? -1 : a.t)).map((x) => x.z);
+  return { ok: true, liste };
+}
+
+GESTE["lohn-abzuege-kraftstoff-storno"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen" || zustand.ksAbzug) return kernKsStorno(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abzuege-kraftstoff-storno");
+  if (tor) return tor;
+  const schluss = schlussKsLu();
+  const k = await ksStornoKandidaten(page, o);
+  if (!k.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · ${k.grund}` };
+  const notiz = schlussNotizLesen("lohn-abzuege-kraftstoff-decide");
+  const eigen = notiz && notiz.gespielt ? k.liste.find((z) => ksKey(z) === notiz.key) : null;
+  const reihe = eigen ? [eigen, ...k.liste.filter((z) => z !== eigen)] : k.liste;
+  if (!reihe.length) return { ...(await kernKsStorno(page, o, g)), lu: { schluss } };
+  const versuche = [];
+  let pass = null, ziel = null;
+  for (const z of reihe.slice(0, 3)) {
+    zustand.ksAbzug = { key: ksKey(z), name: z.name, betrag: z.betrag, monat: z.monat };
+    const r = (await kernKsStorno(page, o, g)) || {};
+    zustand.ksAbzug = null;
+    versuche.push({ name: z.name, betrag: z.betrag, monat: z.monat, statut: r.statut, grund: r.grund || null });
+    if (r.statut === "PASS") { pass = r; ziel = z; break; }
+    if (r.statut === "FAIL") return { ...r, lu: { ...(r.lu || {}), versuche, schluss } };
+  }
+  if (!pass) {
+    return { statut: "BLOCKED", lu: { versuche, schluss },
+      grund: `SEQUENCE FINALE · aucune des ${versuche.length} retenue(s) confirmee(s) essayee(s) n a pu etre reprise : ${versuche.map((v) => `${v.name} (${v.monat}) — ${v.grund}`).join(" · ")}` };
+  }
+  // La dette rouverte est dite au carnet : chefin-lohn-abzuege (rang 22) y
+  // propose elle-meme sa retenue quand aucune proposition n attend.
+  schlussNotizSchreiben("lohn-abzuege-kraftstoff-storno", { gespielt: true, dette_rouverte: ziel.name, betrag: ziel.betrag, monat: ziel.monat });
+  return { ...pass, lu: { ...(pass.lu || {}), herkunft: eigen && ziel === eigen ? "la retenue confirmee par lohn-abzuege-kraftstoff-decide dans la fenetre (carnet)" : "la retenue confirmee du monde la plus recente", versuche,
+    dette_rouverte: `la contre-ecriture lohnabzug_storno rouvre la dette carburant de ${ziel.name} : chefin-lohn-abzuege (rang 22) peut y proposer puis inscrire sa retenue`, schluss } };
+};
+
+// ------------------------------------------------------------
+//  S76 / S77 · LA CLOTURE DE 2026-10, POUR DE VRAI.
+//
+//  Hors fenetre, les deux ancres de cloture mesurent et ne ferment rien :
+//  fermer archive « endgueltig » le livre du mois de chaque Abteilung
+//  (`dokumentationRepository.monatArchivieren`) et sonne deux cloches, et la
+//  reouverture n en defait rien. DANS LA FENETRE, tout cela vit dans le
+//  magasin (state:monatsabschluss, state:dokumentationen, file:* +
+//  state:fileindex, state:notifv2, state:eventlog) et la restauration le rend.
+//
+//  LA PAIRE, ET L ORDRE (fragments gf et lohn, rangs 89 a 94) :
+//   89 lohn-abschluss-schliessen — « 🔒 Monat schließen » exige un mois PRET
+//      (`pruefung.bereit`) : 2026-10 porte 162 points ouverts (tour 5), et
+//      2026-09 a ete clos « Trotzdem » (59 ouverts) et n est rouvert que par
+//      master-mois-reouvrir, APRES les gestes. Attendu : BLOCKED, precondition
+//      nommee ; il joue pour de vrai si un mois pret existe ;
+//   90 chefin-monat-schliessen (gf) ferme 2026-10 ;
+//   91 chefin-monat-oeffnen (gf) le rouvre ;
+//   92 lohn-abschluss-erzwungen ferme 2026-10 par « 🔒 Trotzdem schließen » ;
+//   93 lohn-abschluss-oeffnen le rouvre.
+//  Chaque ancre de cloture trouve le mois OUVERT a son arrivee : un mois deja
+//  clos veut dire que l ordre n a pas ete tenu — BLOCKED, et JAMAIS la
+//  « reparation » du Kern (elle volerait sa reouverture a l ancre qui suit).
+// ------------------------------------------------------------
+const panelLesenSchluss = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => ["🔒", "📋"].includes(n((s.querySelector(".sec-n") || {}).innerText)));
+  if (!sec) return null;
+  return { geschlossen: n((sec.querySelector(".sec-n") || {}).innerText) === "🔒",
+    chip: n((sec.querySelector(".sec-h .wchip") || {}).innerText),
+    hinweise: [...sec.querySelectorAll(".sec-b .hint")].map((h) => n(h.innerText).slice(0, 220)),
+    foto: [...sec.querySelectorAll(".kf-lt-betraege .kf-lt-b")].map((b) => n(b.innerText)) };
+});
+
+async function schlussMonatSchliessen(page, o, anker, wahl, monat) {
+  const nav = await zumLohn(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", grund: nav.grund };
+  const seg = await segWaehlen(page, SEG.monat);
+  if (!seg.ok) return { statut: "BLOCKED", grund: `onglet Lohn-Monat non atteint : ${seg.grund}` };
+  await abwarten(page, () => (document.querySelector(".mp .mp-l") ? { da: true } : null), null, 30);
+  const gestellt = await monatStellen(page, monat);
+  if (!gestellt.ok) return { statut: "BLOCKED", lu: { gestellt }, grund: gestellt.grund };
+  const da = await abwarten(page, () => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    return [...document.querySelectorAll("section.sec")].some((s) => ["🔒", "📋"].includes(n((s.querySelector(".sec-n") || {}).innerText))) ? { da: true } : null;
+  }, null, 40);
+  const vorher = da ? await abschlussPanel(page) : null;
+  if (!vorher) return { statut: "BLOCKED", grund: `le panneau MONATSABSCHLUSS de ${monat} ne se rend pas en 40 s` };
+  const lu = { monat, vorher: { geschlossen: vorher.geschlossen, kopf_chip: vorher.kopf_chip, offen_app: vorher.offen_app,
+    offene_punkte: (vorher.punkte || []).filter((p) => p.offen).map((p) => p.label), bereit: vorher.schliessen_bereit, trotzdem: vorher.schliessen_trotzdem } };
+  if (vorher.geschlossen) {
+    return { statut: "BLOCKED", lu, grund: `${monat} est DEJA clos (🔒, « ${vorher.kopf_chip} ») : l ordre de la fenetre veut ce mois OUVERT a l arrivee de ${anker} (la reouverture de l ancre precedente d abord). Rien n est rouvert ici` };
+  }
+  const offert = wahl === "bereit" ? vorher.schliessen_bereit : vorher.schliessen_trotzdem;
+  if (!offert) {
+    return { statut: "BLOCKED", lu, grund: wahl === "bereit"
+      ? `${monat} n est pas PRET (${vorher.offen_app} point(s) ouvert(s) selon la puce) : « 🔒 Monat schließen » n est pas rendu`
+      : `${monat} n offre pas « 🔒 Trotzdem schließen » (le mois est pret : c est la fonction de lohn-abschluss-schliessen)` };
+  }
+  const marke = await toastMarke(page);
+  if (!(await abschlussKlick(page, wahl))) return { statut: "FAIL", lu, grund: `le bouton de cloture (« ${wahl} ») etait relu et ne se clique pas` };
+  const boite = await frageBestaetigen(page, grundMarke(anker), 15);
+  lu.frage = boite.boite;
+  lu.frage_felder = boite.felder;
+  if (!boite.boite) return { statut: "FAIL", lu, grund: "fermer un mois de paie n a ouvert AUCUNE boite « Monat … endgültig schließen? » (mot SCHLIESSEN)" };
+  if (!boite.valide) return { statut: "FAIL", lu, grund: `la boite de cloture n a pas pu etre confirmee : ${boite.grund}` };
+  const zu = await abwartenOderRefus(page, () => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => ["🔒", "📋"].includes(n((s.querySelector(".sec-n") || {}).innerText)));
+    return sec && n((sec.querySelector(".sec-n") || {}).innerText) === "🔒" ? { da: true } : null;
+  }, null, SCHLUSS_S, marke);
+  lu.toasts = zu.toasts;
+  const nachher = await panelLesenSchluss(page);
+  lu.nachher = nachher;
+  if (!zu.ok) {
+    return { statut: zu.refus ? "BLOCKED" : "FAIL", lu,
+      grund: zu.refus ? `la porte refuse la cloture de ${monat} : « ${zu.refus.text} »` : `le panneau de ${monat} porte toujours 📋 ${SCHLUSS_S} s apres la confirmation` };
+  }
+  if (wahl === "trotzdem" && !((nachher && nachher.hinweise) || []).some((h) => h.startsWith("⚠"))) {
+    return { statut: "FAIL", lu, grund: `${monat} est clos, mais le panneau ne porte pas la signature d une cloture FORCEE (« ⚠ … Punkte offen ») : erzwungen n est pas ecrit` };
+  }
+  schlussNotizSchreiben(anker, { gespielt: true, monat, wahl });
+  return { statut: "PASS", lu };
+}
+
+const schlussMonatLu = (bleibt) => schlussLuLohn(
+  "state:monatsabschluss (cloture : status, geschlossenVon/Am, erzwungen, schnappschuss, verlauf), state:dokumentationen (livres du mois « endgueltig », numeros), file:<id> + state:fileindex (PDF des livres), state:notifv2 (cloches lohn-monat-geschlossen:<mois>:dispo:chefin|lohn), state:eventlog",
+  ["state:monatsabschluss", "state:dokumentationen", "state:fileindex", "file:<id>", "state:notifv2", "state:eventlog"], bleibt);
+
+const kernAbschlussSchliessen = GESTE["lohn-abschluss-schliessen"];
+GESTE["lohn-abschluss-schliessen"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernAbschlussSchliessen(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abschluss-schliessen");
+  if (tor) return tor;
+  const schluss = schlussMonatLu("rien du magasin ; le mois reste clos jusqu a la restauration (aucune ancre de ce fragment ne rouvre un mois PRET ferme ici)");
+  const nav = await zumLohn(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · ${nav.grund}` };
+  const seg = await segWaehlen(page, SEG.monat);
+  if (!seg.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · onglet Lohn-Monat non atteint : ${seg.grund}` };
+  await abwarten(page, () => (document.querySelector(".mp .mp-l") ? { da: true } : null), null, 30);
+  const monate = await monateScannen(page);
+  const bereit = monate.filter((m) => m.panel && !m.panel.geschlossen && m.panel.bereit);
+  if (!bereit.length) {
+    return { statut: "BLOCKED", lu: { monate, schluss },
+      grund: "SEQUENCE FINALE · aucun mois ouvert n est PRET, meme dans la fenetre : « 🔒 Monat schließen » n est rendu que sous `pruefung.bereit` (tous les points « in Ordnung »). "
+        + monate.map((m) => `${m.monat}=${m.panel ? (m.panel.geschlossen ? "clos" : `${m.panel.offen_app} point(s) ouvert(s) [${(m.panel.offene_punkte || []).join(", ")}]`) : "sans panneau"}`).join(" · ")
+        + ". PRECONDITION NON FABRICABLE PAR UNE RECETTE : confirmer toutes les heures, completer tous les LN, lever les anomalies de paie et regler les Klärungen d un mois entier. 2026-09 a ete clos « Trotzdem » (59 ouverts) et ne serait pas pret non plus. La fonction « fermer malgre les points » est jouee par lohn-abschluss-erzwungen" };
+  }
+  const r = await schlussMonatSchliessen(page, o, "lohn-abschluss-schliessen", "bereit", bereit[0].monat);
+  return { ...r, lu: { ...(r.lu || {}), schluss }, grund: r.statut === "PASS" ? "" : `SEQUENCE FINALE · ${r.grund}` };
+};
+
+const kernAbschlussErzwungen = GESTE["lohn-abschluss-erzwungen"];
+GESTE["lohn-abschluss-erzwungen"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernAbschlussErzwungen(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abschluss-erzwungen");
+  if (tor) return tor;
+  const schluss = schlussMonatLu("rien du magasin — 2026-10 RESTE CLOS jusqu a lohn-abschluss-oeffnen (rang 93), qui le rouvre ; a defaut, jusqu a la restauration");
+  const r = await schlussMonatSchliessen(page, o, "lohn-abschluss-erzwungen", "trotzdem", ZIEL_MONAT);
+  return { ...r, lu: { ...(r.lu || {}), schluss, fuer: "lohn-abschluss-oeffnen rouvre ce mois a l etape suivante" },
+    grund: r.statut === "PASS" ? "" : `SEQUENCE FINALE · ${r.grund}` };
+};
+
+const kernAbschlussOeffnen = GESTE["lohn-abschluss-oeffnen"];
+GESTE["lohn-abschluss-oeffnen"] = async (page, o, g) => {
+  if (SCHLUSS_PHASE !== "spielen") return kernAbschlussOeffnen(page, o, g);
+  const tor = await schlussTorLohn(page, "lohn-abschluss-oeffnen");
+  if (tor) return tor;
+  const notiz = schlussNotizLesen("lohn-abschluss-erzwungen");
+  const r = (await kernAbschlussOeffnen(page, o, g)) || {};
+  return { ...r, lu: { ...(r.lu || {}),
+    schluss: schlussLuLohn("state:monatsabschluss (reouverture : status offen, wiedergeoeffnetVon/Am/Grund, sicherungVorOeffnenVom), state:eventlog (lohn_monat_wieder_geoeffnet), state:notifv2 (cloches remplacees)",
+      ["state:monatsabschluss", "state:eventlog", "state:notifv2"],
+      "backup:vor_monat_oeffnen:latest (hors BACKUP_KEYS) : reecrit par cette reouverture, repris ensuite par master-mois-reouvrir"),
+    paire: notiz ? `cloture « ${notiz.wahl} » de ${notiz.monat} jouee par lohn-abschluss-erzwungen dans la meme fenetre` : "aucun carnet de lohn-abschluss-erzwungen" } };
 };

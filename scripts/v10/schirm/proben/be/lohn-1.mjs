@@ -136,6 +136,11 @@ import {
   warten, maName, DATENSATZ, schreibungenAbwarten, hatBetrag, zahl,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+// 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
+// phase de verwaltung-1/-2, la garde d hote des lots master. Voir
+// `klaerungFragenImFenster` en fin de fichier.
+import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
+import { stagingWache } from "./_master-gemeinsam.mjs";
 
 /** L heure de CE lancement. Elle DATE les motifs ecrits par le lot ; elle ne
  *  sert JAMAIS a retrouver un objet — voir `MARKE` juste dessous. */
@@ -1814,6 +1819,11 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: avant, grund: "le cas de ce lancement n est plus dans la liste au moment de poser la question" };
     }
     if (fallAvant.frage) {
+      // SEQUENCE FINALE : le cas du lot porte deja sa question — il est la
+      // precondition d einsatzleiter-durch-klaerung-lohn, on n y touche pas.
+      // Dans la fenetre, la fonction se rejoue sur un cas NEUF (sous-marque
+      // « SCHLUSS »), que la restauration retire avec `state:lohnklaerung`.
+      if (SCHLUSS_PHASE === "spielen") return klaerungFragenImFenster(page, o, fallAvant);
       return { statut: "BLOCKED", lu: fallAvant,
         grund: `le cas ${fallAvant.nummer} porte deja une question : ce lancement ne peut pas en poser une seconde sans ecraser la premiere` };
     }
@@ -1890,3 +1900,164 @@ export const GESTE = {
 //  chercher « 300,00 € » a la main echouerait).
 // ------------------------------------------------------------
 export const HILFE = { hatBetrag, MARKE, MA_FALL, TAG_ISO };
+
+// ============================================================
+//  24.09.2026 — LA SEQUENCE FINALE : lohn-klaerung-fragen SUR UN CAS NEUF.
+//
+//  LE SEMOIR MIS HORS SERVICE (BE-SEMOIRE.json, « aktiv »: false). Rejoue sur
+//  le cas « BE-LOHN-S68 » qui porte DEJA sa question, ce geste rendait
+//  BLOCKED et effacait son PASS ; rejoue quand le cas est sorti de la vue, il
+//  en ouvrait un nouveau et le laissait « Frage gesendet » — un cas ouvert
+//  retient la Freigabe ET le Monatsabschluss du mois pour tout le monde
+//  (klaerung.js#offeneFaelleImMonat).
+//
+//  DANS LA FENETRE photo A → restauration de A, ce cas ouvert ne coute plus
+//  rien : `state:lohnklaerung` est dans ZUSATZ_BACKUP_KEYS, la restauration
+//  le retire. La fonction se rejoue donc ENTIERE sur un cas NEUF, reconnu a
+//  sa sous-marque « BE-LOHN-S68 · SCHLUSS <lauf> » (la marque du lot reste
+//  en tete : einsatzleiter-durch-klaerung-lohn la cherche), et le cas deja
+//  interroge n est pas touche. PASS sur les quatre faits de la fiche, relus :
+//  la question au fil, la pastille `amber`, la ligne d attente, et le fait
+//  « Verantwortlich ». Le cas reste OUVERT : pas de retrait, c est la
+//  restauration.
+//  Ecrit : state:lohnklaerung (le cas, sa question, son statut),
+//  state:notifv2 (cloche a dispo:einsatzleiter), state:eventlog
+//  (lohnklaerung_angelegt, lohnklaerung_gefragt).
+//  ORDRE : APRES chefin-lohn-freigeben et chefin-lohn-freigabe-zurueck (le
+//  cas ouvert retient toutes les Freigaben de 2026-10), AVANT
+//  einsatzleiter-durch-klaerung-lohn s il est joue dans la fenetre.
+// ============================================================
+
+/** LA GUETTE DES TOASTS, ARMEE AVANT LE CLIC (regle de la sequence) : un
+ *  MutationObserver ramasse chaque toast PAR ELEMENT des qu il parait (patron
+ *  de gf-3 `toastWache`), quelle que soit la duree de son sejour. Rend la
+ *  MARQUE (le rang courant) ; `schlussToastsSeit` rend ce qui est ne apres. */
+const schlussToastWache = (page) => ev(page, () => {
+  if (!window.__lohn1SchlussWache) {
+    window.__lohn1SchlussToasts = [];
+    const gesehen = new WeakSet();
+    const sammeln = () => {
+      for (const t of document.querySelectorAll('[data-testid="toast"]')) {
+        if (gesehen.has(t)) continue;
+        const text = String(t.innerText || "").replace(/\s+/g, " ").trim();
+        if (!text) continue;
+        gesehen.add(t);
+        window.__lohn1SchlussToasts.push({ typ: t.getAttribute("data-typ") || "", text: text.slice(0, 240) });
+      }
+    };
+    window.__lohn1SchlussWache = new MutationObserver(sammeln);
+    window.__lohn1SchlussWache.observe(document.body, { childList: true, subtree: true, characterData: true });
+    sammeln();
+  }
+  return window.__lohn1SchlussToasts.length;
+}).catch(() => null);
+const schlussToastsSeit = (page, marke) => ev(page, (m) => (window.__lohn1SchlussToasts ? window.__lohn1SchlussToasts.slice(m || 0) : null), marke).catch(() => null);
+/** Attend le FAIT (`pruefen` sur `lire()`), 240 s au plus, et s arrete au
+ *  premier toast « err » ne apres la marque : un refus se lit PENDANT
+ *  l attente. Rend { ok, wert, refus, toasts }. */
+async function schlussFaktOderRefus(page, lire, pruefen, marke, sekunden = 240) {
+  const fin = Date.now() + sekunden * 1000;
+  let letzte = null;
+  for (;;) {
+    try { letzte = await lire(); } catch { letzte = null; }
+    const toasts = (await schlussToastsSeit(page, marke)) || [];
+    if (letzte != null && pruefen(letzte)) return { ok: true, wert: letzte, refus: null, toasts };
+    const refus = toasts.find((t) => t.typ === "err") || null;
+    if (refus || Date.now() > fin) return { ok: false, wert: letzte, refus, toasts };
+    await warten(700);
+  }
+}
+
+async function klaerungFragenImFenster(page, o, fallAlt) {
+  const schluss = {
+    phase: SCHLUSS_PHASE,
+    schreibt: "state:lohnklaerung (cas neuf, question, statut « Frage gesendet »), state:notifv2 (cloche dispo:einsatzleiter), state:eventlog",
+    backup_keys: ["state:lohnklaerung", "state:notifv2", "state:eventlog"],
+    retrait: "aucun dans la recette : la restauration de la photo A retire le cas neuf",
+    nicht_rueckgaengig: "rien du magasin ; le cas ouvert retient toutes les Freigaben de 2026-10 jusqu a la restauration",
+  };
+  const w = stagingWache(page);
+  if (!w.ok) return { statut: "BLOCKED", lu: { schluss: { ...schluss, wache: w }, fall_mit_frage: fallAlt },
+    grund: `lohn-klaerung-fragen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+  const sub = `${MARKE} · SCHLUSS ${LAUF}`;
+  const nav = await zurKlaerung(page, o);
+  if (!nav.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · ${nav.grund}` };
+  let etat = await faelleLesen(page);
+  let rang = fallSuchen(etat.faelle, sub);
+  if (rang < 0) {
+    const rempli = await formularFuellen(page, { name: MA_FALL, schicht: `${sub} · ${TAG_ISO}`,
+      grund: `${sub} : Schlusssequenz, Fall für die Rückfrage an die Einsatzleitung angelegt.` });
+    if (!rempli.ok) return { statut: "BLOCKED", lu: { schluss, rempli }, grund: `SEQUENCE FINALE · ${rempli.grund}` };
+    await warten(300);
+    const t0 = await schlussToastWache(page);
+    const envoye = await formularAbschicken(page);
+    if (!envoye.ok) return { statut: "BLOCKED", lu: { schluss }, grund: `SEQUENCE FINALE · ${envoye.grund}` };
+    const venu = await schlussFaktOderRefus(page, () => faelleLesen(page), (x) => fallSuchen(x.faelle, sub) >= 0, t0);
+    if (!venu.ok) {
+      return { statut: venu.refus ? "BLOCKED" : "FAIL", lu: { schluss, toasts: venu.toasts },
+        grund: `SEQUENCE FINALE · le cas neuf « ${sub} » ne parait pas dans la liste${venu.refus ? ` — la porte refuse : « ${venu.refus.text} »` : " en 240 s"}` };
+    }
+    etat = venu.wert;
+    rang = fallSuchen(etat.faelle, sub);
+  }
+  const fallAvant = etat.faelle[rang];
+  if (fallAvant.frage) {
+    return { statut: "BLOCKED", lu: { schluss, fallAvant },
+      grund: `SEQUENCE FINALE · le cas neuf ${fallAvant.nummer} de ce lancement porte deja une question : rien a reposer` };
+  }
+  const ouvre = await fallKnopfPost(page, rang);
+  if (!ouvre.ok) return { statut: "FAIL", lu: { schluss, fallAvant, ouvre }, grund: `SEQUENCE FINALE · ${ouvre.grund}` };
+  const champ = await bisWahr(() => ev(page, (k) => {
+    const karte = [...document.querySelectorAll(".kf-lt.lohn-klr .uk-karte.klr-fall")][k];
+    return { da: !!(karte && karte.querySelector(".klr-akt .klr-form textarea")) };
+  }, rang), (x) => x.da, 15);
+  if (!champ.ok) return { statut: "FAIL", lu: { schluss, fallAvant }, grund: "SEQUENCE FINALE · « 📨 Frage an Einsatzleitung » ne rend aucun champ de question dans la carte" };
+  const frage = `${sub} : War der Mitarbeiter an diesem Tag wirklich auf der Baustelle? Bitte um Bestaetigung der Einsatzleitung.`;
+  if (!(await fallFrageFuellen(page, rang, frage))) return { statut: "FAIL", lu: { schluss, fallAvant }, grund: "SEQUENCE FINALE · le champ de question n a pas accepte le texte" };
+  await warten(300);
+  const t1 = await schlussToastWache(page);
+  const envoi = await fallKnopfPost(page, rang);
+  if (!envoi.ok) return { statut: "FAIL", lu: { schluss, fallAvant, envoi }, grund: `SEQUENCE FINALE · ${envoi.grund}` };
+  const nach = await schlussFaktOderRefus(page, () => faelleLesen(page), (x) => {
+    const j = fallSuchen(x.faelle, sub);
+    return j >= 0 && !!x.faelle[j].frage && /\bamber\b/.test(String(x.faelle[j].statusKlasse || "")) && !!x.faelle[j].wartet;
+  }, t1);
+  const toasts = { alle: nach.toasts || [], fehler: (nach.toasts || []).filter((t) => t.typ === "err") };
+  await schreibungenAbwarten(page, 60);
+  const e2 = nach.wert || (await faelleLesen(page));
+  const j = fallSuchen(e2.faelle, sub);
+  const fall = j >= 0 ? e2.faelle[j] : null;
+  const lu = {
+    schluss, fall_mit_frage_unberuehrt: { nummer: fallAlt.nummer, name: fallAlt.name, status: fallAlt.statusText },
+    nummer: fallAvant.nummer, mitarbeiter: fallAvant.name, frage,
+    vorher: { status: fallAvant.statusText, klasse: fallAvant.statusKlasse },
+    nachher: fall ? { status: fall.statusText, klasse: fall.statusKlasse, frage: fall.frage, wartet: fall.wartet, fakten: fall.fakten } : null,
+    zaehler: e2.zaehler, sperre: e2.sperre, toasts: toasts.alle.map((x) => `${x.typ}:${x.text}`),
+  };
+  if (!nach.ok || !fall) {
+    return { statut: toasts.fehler.length ? "BLOCKED" : "FAIL", lu,
+      grund: `SEQUENCE FINALE · ${toasts.fehler.length ? `la question n est pas partie : « ${toasts.fehler[0].text} »` : "le cas neuf ne relit pas, en 240 s, sa question au fil, la pastille amber et la ligne d attente"}` };
+  }
+  if (!String(fall.frage).includes(sub)) return { statut: "FAIL", lu, grund: `SEQUENCE FINALE · le fil porte une question qui n est pas celle envoyee : « ${String(fall.frage).slice(0, 120)} »` };
+  return { statut: "PASS", lu };
+}
+
+// ------------------------------------------------------------
+//  24.09.2026 — SEQUENCE FINALE : LA GARDE D HOTE (ET DU MODE « tables »)
+//  AVANT LE PREMIER GESTE.
+//  Sous JOSAN_V10_SCHLUSSSEQUENZ=spielen, l ancre refuse de jouer hors du
+//  staging AVANT que le Kern ne fabrique sa precondition (`fallSichern`) :
+//  rien n est touche. Sans la variable, le Kern joue seul, verdict inchange.
+// ------------------------------------------------------------
+{
+  const kernKlaerungFragen = GESTE["lohn-klaerung-fragen"];
+  GESTE["lohn-klaerung-fragen"] = async (page, o, g) => {
+    if (SCHLUSS_PHASE === "spielen") {
+      const w = stagingWache(page);
+      if (!w.ok) return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w } }, grund: `lohn-klaerung-fragen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ${w.grund}` };
+      const ziel = await page.evaluate(() => { try { return localStorage.getItem("v2:write_to"); } catch { return null; } }).catch(() => null);
+      if (ziel === "tables") return { statut: "BLOCKED", lu: { schluss: { phase: SCHLUSS_PHASE, wache: w, write_to: ziel } }, grund: "lohn-klaerung-fragen · SEQUENCE FINALE REFUSEE, RIEN N A ETE TOUCHE : ce profil Chrome ecrit aussi dans les tables serveur (localStorage v2:write_to = « tables ») — ces lignes ne seraient pas rendues par la restauration de la photo A" };
+    }
+    return kernKlaerungFragen(page, o, g);
+  };
+}
