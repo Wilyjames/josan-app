@@ -174,7 +174,23 @@ console.log(`✓ Deux clefs distinctes présentes (${[...porteurs].join(", ")}) 
 //  La décision elle-même est PURE et se mesure au banc n°459
 //  (scripts/lib/divergenz.mjs) ; ici on ne fait que lui apporter les faits.
 // ------------------------------------------------------------
-if (CIBLE === "produktion") {
+//  24.09, LE SOIR — UNE PORTE DE SORTIE N EST PAS UN CONTRÔLE DE FABRICATION.
+//  Trouvé par la fenêtre Repair en relisant : sa chaîne jouait la garde
+//  `produktion` DÈS LA CONSTRUCTION, comme pré-contrôle des adresses et des
+//  clefs du dist. Avec la porte des deux mondes greffée au même endroit, ce
+//  pré-contrôle refusait TOUJOURS : à cet instant il n'existe ni témoin ni
+//  staging à jour, et c'est normal. J'avais boulonné un contrôle d'ÉTAT DU
+//  MONDE sur un contrôle de CONTENU DU PAQUET ; les deux ne se jouent pas au
+//  même moment. `--nur-bau` rend donc le premier usage possible, et il DIT
+//  qu'il n'a pas jugé les mondes, pour que personne ne prenne son vert pour
+//  une autorisation de publier.
+const NUR_BAU = process.argv.includes("--nur-bau");
+
+if (CIBLE === "produktion" && NUR_BAU) {
+  console.log("ℹ  Contrôle du BUILD seul (--nur-bau) : les deux mondes n'ont PAS été comparés.");
+  console.log("   Ce vert dit que le paquet est sain, pas qu'on peut le publier.");
+  console.log("   La porte des deux mondes se joue une seule fois, juste avant wrangler.");
+} else if (CIBLE === "produktion") {
   const { entscheide, LESUNGEN_NOETIG } = await import("./lib/divergenz.mjs");
   const { paketAusDist, zeugeLesen, JOURNAL_DATEI } = await import("./lib/divergenz-datei.mjs");
 
