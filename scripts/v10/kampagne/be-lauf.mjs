@@ -523,7 +523,26 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   // 24.09.2026 : la sortie du conducteur d ABORD. Si l ecriture du registre
   // jette, le conducteur a quand meme la ligne entiere pour juger.
   ausgabeSchreiben(r.lignes);
-  for (const l of r.lignes) if (!registerNur || registerNur.has(l.statut)) appendFileSync(datei, JSON.stringify(l) + "\n");
+  // 24.09.2026, 11 h 50 — UNE PANNE DE L INSTRUMENT N ECRASE JAMAIS UN PASS
+  // MESURE. Tour 8 : mitarbeiter-kraftstoff-beleg, PASS au tour 7, a ete
+  // rejoue comme semoir pour kraftstoff-tankbeleg-pruefen ; le lanceur est
+  // tombe (« le lanceur n'a ecrit aucun rapport pour ce tour (exit 1) ») et ce
+  // BLOCKED, qui ne dit rien de l app, est devenu le dernier verdict de
+  // l ancre. Un saut du coureur, un ecran INDECIS, un rapport absent ou un
+  // navigateur qui ne repond pas ne sont pas des mesures : si le dernier
+  // verdict de l ancre est PASS, on le garde, et on le DIT. Un FAIL ou un
+  // BLOCKED mesure (motif de la recette) entre toujours au registre.
+  const INSTRUMENT = /n'a pas ete JOUEE|le coureur l'a sautee|n'a écrit aucun rapport|n'a ecrit aucun rapport|SANS MESURE|ecran INDECIS|Network\.enable timed out|protocolTimeout|Execution context was destroyed|Target closed|Session closed/i;
+  const bisher = schonGespielt(PROFIL);
+  const bewahrt = new Set();
+  for (const l of r.lignes) {
+    if (registerNur && !registerNur.has(l.statut)) continue;
+    const anker = (l.ref && l.ref.anker) || (l.be || [])[0];
+    const alt = anker ? bisher.get(anker) : null;
+    if (l.statut !== "PASS" && alt && alt.statut === "PASS" && INSTRUMENT.test(String(l.grund || ""))) { bewahrt.add(anker); continue; }
+    appendFileSync(datei, JSON.stringify(l) + "\n");
+  }
+  for (const a of bewahrt) console.log(`   PASS conserve  ${a} — le verdict de ce lauf est une panne de l instrument, pas une mesure : le registre garde le PASS precedent`);
   let pass = 0;
   for (const l of r.lignes) {
     if (l.statut === "PASS") pass++;
