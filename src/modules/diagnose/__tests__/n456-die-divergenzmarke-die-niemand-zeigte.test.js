@@ -1,5 +1,11 @@
 // ============================================================
-//  n°451 — LA MARQUE DE DIVERGENCE QUE PERSONNE NE MONTRAIT.
+//  n°456 — LA MARQUE DE DIVERGENCE QUE PERSONNE NE MONTRAIT.
+//
+//  (Numéroté n°451 à sa naissance, le 24.09 à 12 h 52. Le numéro était déjà
+//  pris depuis 07 h 41 par `verwaltung/n451-eine-eigene-funktion-kann-sperren`,
+//  que je n'avais pas vu : la fenêtre Gate Sweep l'a signalé. Le plus ancien
+//  garde son numéro, le plus récent cède — sinon deux bancs répondent au même
+//  nom et une référence croisée ne désigne plus rien.)
 //
 //  CE QUI A ÉTÉ MESURÉ, le 17.09.2026, par la porte SQL, sur les DEUX mondes :
 //  une marque de divergence OUVERTE depuis le 12.09, posée par la migration
@@ -43,7 +49,7 @@ const MARQUE_REELLE = {
   aufgehoben_am: null,
 };
 
-describe("n°451 ① — rien n'est jugé sur une liste illisible", () => {
+describe("n°456 ① — rien n'est jugé sur une liste illisible", () => {
   it("une lecture manquée n'est pas une absence de divergence", () => {
     expect(divergenzFuerDiagnose(null)).toBeNull();
     expect(divergenzFuerDiagnose(undefined)).toBeNull();
@@ -65,7 +71,7 @@ describe("n°451 ① — rien n'est jugé sur une liste illisible", () => {
   });
 });
 
-describe("n°451 ② — la plus ancienne marque ouverte est celle qui parle", () => {
+describe("n°456 ② — la plus ancienne marque ouverte est celle qui parle", () => {
   it("elle est choisie par sa date, pas par sa position dans la liste", () => {
     const d = divergenzFuerDiagnose([
       { ...MARQUE_REELLE, gesetzt_am: "2026-09-20T08:00:00Z", grund: "plus récente" },
@@ -88,7 +94,7 @@ describe("n°451 ② — la plus ancienne marque ouverte est celle qui parle", (
   });
 });
 
-describe("n°451 ③ — le contrôle montre, il ne répare pas", () => {
+describe("n°456 ③ — le contrôle montre, il ne répare pas", () => {
   const r = diagnose({ divergenz: divergenzFuerDiagnose([MARQUE_REELLE]) });
   const b = befundVon(r, "divergenz_offen");
 
@@ -117,7 +123,7 @@ describe("n°451 ③ — le contrôle montre, il ne répare pas", () => {
   });
 });
 
-describe("n°451 ④ — aucun verdict ne dépend du calendrier", () => {
+describe("n°456 ④ — aucun verdict ne dépend du calendrier", () => {
   it("le même jeu de données rend exactement le même texte, hier comme dans dix ans", () => {
     const b1 = befundVon(diagnose({ divergenz: divergenzFuerDiagnose([MARQUE_REELLE]) }), "divergenz_offen");
     const b2 = befundVon(diagnose({ divergenz: divergenzFuerDiagnose([MARQUE_REELLE]) }), "divergenz_offen");
@@ -127,7 +133,7 @@ describe("n°451 ④ — aucun verdict ne dépend du calendrier", () => {
   });
 });
 
-describe("n°451 ⑤ — la chaîne entière porte la donnée", () => {
+describe("n°456 ⑤ — la chaîne entière porte la donnée", () => {
   it("diagnoseDaten transmet la marque, et ⑫ obtient un verdict", () => {
     const daten = diagnoseDaten({ divergenz: divergenzFuerDiagnose([MARQUE_REELLE]) });
     expect(daten.divergenz, "c'est par cet oubli que ⑥ est resté muet à l'écran").toBeTruthy();
