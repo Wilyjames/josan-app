@@ -228,10 +228,24 @@ if (CIBLE === "produktion") {
     console.error("AVANT de publier, car le motif doit exister avant le geste :");
     console.error("    node scripts/deploy-guard.mjs produktion --nur-produktion \"le motif\"");
     console.error("    npx wrangler deploy");
-    console.error("Le motif est obligatoire, il est affiché et journalisé.\n");
+    console.error("Le motif est obligatoire, il est affiché et journalisé.");
+    console.error("");
+    console.error("Deux choses à savoir avant de relancer :");
+    console.error("  · relancer tout de suite ne changera RIEN. Les trois lectures ci-dessus");
+    console.error("    couvrent douze secondes, et le bord de Cloudflare met plusieurs minutes");
+    console.error("    à converger. Ce repli ne vaut que pour un staging stable depuis");
+    console.error("    longtemps ; juste après une bascule, c'est le témoin qui tranche.");
+    console.error("  · si le staging a bien reçu ce build, mais il y a plus de trente minutes");
+    console.error("    (une suite complète jouée entre les deux, par exemple), le témoin a");
+    console.error("    expiré et le refus est JUSTE : republier le staging, ou écrire un motif.");
+    console.error("");
     process.exitCode = 1;
   } else if (urteil.weg === "motiv") {
-    const ligne = `${new Date().toISOString()} PRODUKTION SEULE paket=${paket} ${urteil.grund}`;
+    // Le journal est écrit AVANT le wrangler de production, qui est une commande
+    // séparée : il enregistre donc une INTENTION, pas un fait accompli. Le dire,
+    // plutôt que de laisser croire à une bascule qui a peut-être échoué ensuite.
+    const ligne = `${new Date().toISOString()} PRODUKTION SEULE (intention, avant wrangler)`
+      + ` paket=${paket} ${urteil.grund}`;
     try { fs.appendFileSync(path.join(racine, JOURNAL_DATEI), ligne + "\n", "utf8"); } catch { /* le journal ne bloque pas */ }
     console.warn("");
     console.warn("⚠  PRODUCTION SEULE, ASSUMÉE — le staging restera derrière.");

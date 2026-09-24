@@ -37,7 +37,15 @@
 
 /** Un témoin plus vieux que cela ne prouve plus rien : entre-temps, quelqu'un
  *  a pu publier autre chose sur le staging. Trente minutes couvrent largement
- *  une chaîne `deploy:beide`, bord compris. */
+ *  une chaîne `deploy:beide`, bord compris.
+ *
+ *  L'EXCEPTION À CONNAÎTRE, parce qu'elle surprendra quelqu'un un jour : un
+ *  porteur qui publie le staging, joue ENSUITE une suite complète, puis
+ *  publie la production, dépassera ces trente minutes. La porte refusera, et
+ *  elle aura raison, car plus rien ne prouve ce que le staging porte encore.
+ *  Deux issues alors : republier le staging, ou écrire un motif. Ce n'est pas
+ *  un défaut de la porte, c'est l'ordre des gestes qu'il faut changer — la
+ *  suite se joue AVANT la première publication, pas entre les deux. */
 export const ZEUGE_FRIST_MS = 30 * 60 * 1000;
 
 /** Combien de lectures concordantes du staging valent une preuve. */
