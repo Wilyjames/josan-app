@@ -182,7 +182,9 @@ describe("S45 · ⑫⑬ LE RETOUR SUR LE MÊME DROIT QUE L'ALLER", () => {
     // Les DEUX sites d'appel de la carte n'ont pas bougé : un banc voisin
     // (`agenten-bauD-bestaetigung-kacheln-felder`) lit `await periodeLoeschen(`
     // dans le corps de `periodeEntfernen`.
-    expect(BEREICH).toContain("await periodeLoeschen({ id: z.id });");
+    // 24.09.2026 (3425afa1) : l'appel transmet désormais le motif que la
+    // porte exige (Gate Sweep ⑤) ; le droit, lui, passe toujours par `recht`.
+    expect(BEREICH).toContain('await periodeLoeschen({ id: z.id, grund: String(a.text || "").trim() });');
     expect(BEREICH).toContain("await periodeBearbeiten({ id: z.id, von: eVon, bis: eBis });");
   });
 });

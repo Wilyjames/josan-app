@@ -62,8 +62,12 @@ describe("règle 1 · le Fuhrpark demande avant d'effacer, et dit ce qui ne revi
     expect(bloc, "l'irréversible est dit").toMatch(IRREVERSIBLE);
     expect(bloc, "gefahr explicite").toContain("gefahr: true");
     expect(bloc, "n°145 : le bouton nomme sa tâche").toContain('okLabel: tt("Ja, Zuordnung löschen")');
-    // Et rien ne part si la réponse est non (sans `eingabe`, frage rend un booléen).
-    expect(bloc).toMatch(/if \(!await frage\(\{[\s\S]*\}\)\) return;/);
+    // Et rien ne part si la réponse est non. 24.09.2026 (3425afa1) : la boîte
+    // demande AUSSI le motif que la porte exige depuis le 17.09 — frage rend
+    // alors `{ ok, text }`, plus un booléen. La garde se durcit, elle ne tombe
+    // pas : motif obligatoire ET retour sur un non.
+    expect(bloc, "le motif est demandé et obligatoire").toContain('eingabe: { label: tt("Grund (Pflicht)"), pflicht: true }');
+    expect(bloc, "rien ne part si la réponse est non").toContain("if (!a || !a.ok) return;");
   });
 
   it("② A2-17 — le véhicule dit enfin qu'aucune corbeille ne le rattrape", () => {
