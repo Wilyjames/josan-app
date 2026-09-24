@@ -480,12 +480,16 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .held-text > .hinweis-leiste{order:4}
   .held-text > .cta{order:5}
   .held-text > .erkannt{order:6; justify-content:center}
-  .geraete{order:7; display:block; width:100%; max-width:440px; margin:26px auto 0}
+  .geraete{order:7; display:block; width:100%; max-width:440px; aspect-ratio:1/.92; margin:26px auto 0}
   .held-text > .vertrauen{order:8}
-  .toast-deko{left:0; bottom:2%; gap:9px; padding:9px 12px 9px 9px; border-radius:14px}
-  .toast-deko .ok{width:30px; height:30px; border-radius:10px}
-  .toast-deko b{font-size:12.5px}
-  .toast-deko small{font-size:11px}
+  /* Visuel centré (Wilfrid : « le Bild n'est pas centralisé ») : le portable au
+     milieu, le téléphone devant lui, au centre ; la bulle d'état se retire, les
+     atouts juste en dessous disent la même chose. */
+  .laptop{left:6%; width:88%; top:6%}
+  /* Assez large pour couvrir tout le titre du portable : plus étroit, on en
+     voyait dépasser « J » et « it » de part et d'autre. */
+  .telefon{right:auto; left:31%; width:38%; top:7%}
+  .toast-deko{display:none}
   .vertrauen{justify-content:center; gap:10px 18px; margin-top:26px; padding-top:20px}
   .vertrauen li{font-size:13.5px}
 
@@ -493,7 +497,9 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .zahlen{margin-top:0}
   .zahl{flex-direction:column; align-items:center; gap:6px; padding:18px 8px 16px}
   .zahl b{font-size:30px}
-  .zahl span{min-width:0; font-size:10.5px; letter-spacing:.1em; text-align:center; overflow-wrap:anywhere; hyphens:auto}
+  /* 10 px et un espacement resserré : « AUTOMATISCHE » tient entier dès 360 px
+     (à 10,5 px il se coupait en « AUTOMATISCH / E »). */
+  .zahl span{min-width:0; font-size:10px; letter-spacing:.05em; text-align:center; overflow-wrap:anywhere; hyphens:auto}
 
   .versionen{grid-template-columns:1fr; gap:22px}
 
