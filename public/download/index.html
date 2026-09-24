@@ -703,6 +703,77 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .fuss-links a{font-size:12.5px; min-height:40px}
   .meldung{font-size:13.5px; padding:12px 16px}
 }
+/* ---------- Tenue téléphone (24.09, 19 h 40) ----------
+   Wilfrid : « ça doit être premium, très beau, bien formaté et professionnel,
+   je ne suis pas satisfait du standing ». Sur un téléphone, une page premium
+   montre PEU : un visuel fort, un seul bouton doré, des cartes sobres, aucune
+   pastille ni chiffre de vitrine. Tout ce bloc ne vaut qu'en dessous de 640 px ;
+   l'ordinateur garde sa composition. */
+@media (max-width:640px){
+  /* En-tête discret */
+  .kopf{background:rgba(8,16,28,.5)}
+  .kopf::after{display:none}
+  .sprache-knopf{background:transparent; border-color:transparent; padding-right:6px}
+  .sprache-knopf:hover{background:transparent}
+  /* Héros : titre, une phrase, un bouton, le téléphone seul et grand */
+  .held-bg::before{opacity:.42}
+  .held-in{padding-top:36px; padding-bottom:34px; gap:0}
+  .held-text > .eyebrow{margin-bottom:16px}
+  .wortmarke{font-size:11.2vw; font-weight:850; letter-spacing:-.035em}
+  .lead{margin-top:14px; font-size:15.5px; line-height:1.6; color:rgba(201,211,223,.92)}
+  .hinweis-leiste{margin-top:14px; font-size:13px}
+  .cta{margin-top:26px; gap:4px}
+  .cta .btn-gold{--h:54px; justify-content:center; text-align:center; font-size:15.5px; font-weight:750; letter-spacing:.005em; border-radius:16px}
+  .cta .btn-gold .btn-ic{display:none}
+  .cta .btn-gold .btn-zeilen{align-items:center}
+  .cta .btn-gold .btn-zeilen small{display:none}
+  .cta .btn-glas{--h:44px; font-size:14px; font-weight:600; color:rgba(212,188,133,.9)}
+  .cta .btn-glas svg{width:16px; height:16px}
+  .held-text > .erkannt{display:none}
+  .held-text > .vertrauen{display:none}
+  .geraete{order:7; aspect-ratio:auto; height:auto; max-width:none; margin:30px auto 0; padding:4px 0 10px}
+  .halo{width:120%; top:50%; opacity:.9}
+  .laptop{display:none}
+  .toast-deko{display:none}
+  .telefon{position:relative; left:auto; right:auto; top:auto; width:62%; margin:0 auto; padding:2.2%; border-radius:15% / 7%; animation:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), inset 0 0 0 3px rgba(0,0,0,.6), 0 50px 90px -34px rgba(0,0,0,.95), 0 30px 80px -30px rgba(212,188,133,.5)}
+  /* Les chiffres de vitrine ne sont pas du standing */
+  .zahlen{display:none}
+  /* Sections : plus d'air, titres calmes */
+  .sektion{padding-top:70px}
+  .s-kopf{margin-bottom:24px}
+  .s-lead{font-size:15px}
+  /* Cartes sobres : plus de mini-appareils ni de pastille verte, un titre, une
+     phrase, un bouton ; seule la carte de TON appareil porte l'or */
+  .versionen{gap:14px}
+  .karte{border-radius:20px; background:rgba(255,255,255,.035)}
+  .karte::before{display:none}
+  .karte.dein{background:linear-gradient(180deg,rgba(212,188,133,.10),rgba(255,255,255,.03)); box-shadow:inset 0 0 0 1px rgba(212,188,133,.45)}
+  .karte > .chip{top:18px; right:18px; box-shadow:none; padding:4px 9px; font-size:9.5px}
+  .buehne{display:none}
+  .k-koerper{gap:5px; padding:22px 20px 20px}
+  .karte h3{font-size:22px; padding-right:96px}
+  .k-meta{font-size:12px; letter-spacing:.02em; color:rgba(212,188,133,.85)}
+  .k-text{margin:6px 0 14px; font-size:14px; line-height:1.6; color:var(--mute)}
+  .k-aktionen .btn{min-height:48px; font-size:14.5px; border-radius:13px}
+  .karte:not(.dein) .k-aktionen .btn-gold{color:var(--ink); background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1px var(--line-2)}
+  .karte:not(.dein) .k-aktionen .btn-gold::after{display:none}
+  .k-aktionen .btn-glas{background:transparent; box-shadow:inset 0 0 0 1px var(--line); border-color:transparent}
+  .k-link{min-height:34px; font-size:13.5px; font-weight:650; color:rgba(212,188,133,.9)}
+  /* Mises à jour : les trois étapes suffisent */
+  .upd{padding:26px 18px 22px; background:rgba(255,255,255,.035)}
+  .upd .s-kopf{margin-bottom:22px}
+  .upd-details{display:none}
+  /* Pas à pas : les étapes, sans les maquettes */
+  .panel{gap:0; padding:20px 18px}
+  .panel .mock{display:none}
+  .schritte p{font-size:14.5px}
+  /* Après l'installation, partage, questions : un ton */
+  .info{background:rgba(255,255,255,.035)}
+  .teilen{background:rgba(255,255,255,.035)}
+  .faq details{background:rgba(255,255,255,.03)}
+  .fuss{margin-top:56px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important; transition:none!important}
