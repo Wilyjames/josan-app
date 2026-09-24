@@ -73,9 +73,14 @@
 //      `empfangen` et prévient tout l'équipage : c'est une destruction dans un
 //      objet que la recette n'a pas fabriqué. Elle ne le joue JAMAIS sur une
 //      Fahrgemeinschaft du monde, quel que soit son statut, et rend BLOCKED
-//      en nommant ce qui manque. Idem pour le Protokoll signé et le mot de
-//      passe. Un BLOCKED honnête vaut mieux qu'un vert payé d'une donnée
-//      détruite.
+//      en nommant ce qui manque. Idem pour le Protokoll signé. Un BLOCKED
+//      honnête vaut mieux qu'un vert payé d'une donnée détruite.
+//
+//   ④ LE MOT DE PASSE, SOUS L'EXCEPTION DU 24.09.2026. REZEPTE §1.3 tient
+//      par défaut : sans JOSAN_BE_PASSWORT_AUSNAHME=1, « mitarbeiter-passwort »
+//      rend BLOCKED comme avant. Avec elle, et sur le staging seulement, le
+//      geste se joue en entier et REMET l'ancien secret ; la recette ne voit
+//      jamais un secret, tout vit dans oeil/vt2609-passwort-ausnahme.mjs.
 //
 //  UNE ÉCRITURE NE SE COUPE PAS PAR UN RECHARGEMENT. `__josanInFlight` ne
 //  compte que les `storage.set` DÉJÀ partis : entre le `onBlur` et le `set`,
@@ -93,14 +98,19 @@ import { MA_TAB, modalSelect, modalDatum, modalTextarea, modalSenden } from "../
 // 24.09.2026 — la sequence finale : garde d hote, photo A et fichier d etat
 // vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
 import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
+// 24.09.2026 — l exception au §1.3 (decision de Wilfrid) : la porte et la
+// sequence du mot de passe. Aucun secret ne traverse ce lot.
+import { ausnahmeTor, passwortWechselProbe, AUSNAHME_VAR } from "../../../oeil/vt2609-passwort-ausnahme.mjs";
 
 // ------------------------------------------------------------
 //  24.09.2026 — LA SEQUENCE FINALE (be-schluss.mjs, fragment
 //  docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/mitarbeiter.json). Une ancre de ce lot
 //  s y joue pour de vrai : mitarbeiter-fahrgemeinschaft (« ✗ Kann nicht
 //  mitfahren » sur une Fahrgemeinschaft de rebut que la restauration de A
-//  reprend). mitarbeiter-passwort n y est PAS : REZEPTE §1.3 tient, et son
-//  exception reste une decision de Wilfrid, hors de ce lot.
+//  reprend). mitarbeiter-passwort n y est PAS, et n a pas a y etre : son
+//  exception au §1.3 (Wilfrid, 24.09.2026) se remet elle-meme en etat
+//  (ancien secret remis ET prouve) et ne depend d aucune photo A. Elle se
+//  joue par be-lauf sous JOSAN_BE_PASSWORT_AUSNAHME=1 (voir le geste).
 // ------------------------------------------------------------
 const SCHLUSS_PHASE = (() => {
   const v = String(process.env.JOSAN_V10_SCHLUSSSEQUENZ || "").trim().toLowerCase();
@@ -1252,24 +1262,39 @@ export const GESTE = {
   // ----------------------------------------------------------
   //  S20 · Profil › Passwort ändern
   //
-  //  CE GESTE NE SE JOUE PAS, ET C'EST UNE RÈGLE ÉCRITE, PAS UN AVEU.
+  //  PAR DÉFAUT CE GESTE NE SE JOUE PAS, ET C'EST UNE RÈGLE ÉCRITE.
   //  REZEPTE §1.3 : « Aucun mot de passe n'est jamais tapé, lu ni écrit par
   //  une recette. » §4.3 : « Jamais un mot de passe, un jeton ou une clé dans
   //  un fichier, un rapport, un registre ou une sortie. » Or ce geste EST une
   //  frappe de mot de passe : `savePassword()` appelle
-  //  `supabase.auth.updateUser({password})` (App.jsx l.14927-14931) et change
+  //  `supabase.auth.updateUser({password})` (App.jsx, savePassword) et change
   //  le mot de passe du compte mNN de la campagne, celui-là même dont les
   //  profils Chrome portent la session.
   //
-  //  CE QUI EST QUAND MÊME MESURÉ, ET QUI EST UN VRAI EFFET : la section est
-  //  atteinte, ses deux champs sont bien de type `password`, et le bouton
-  //  « 👁 Passwort anzeigen » (App.jsx l.15094) les fait passer en `text` puis
-  //  les y ramène. Un pictogramme, pas un mot ; un effet, pas un clic.
-  //  Ce que la fiche nomme comme garde (« minimum 6 caractères », « les deux
-  //  saisies doivent correspondre ») n'est PAS éprouvé : l'éprouver
-  //  demanderait de taper dans ces champs.
+  //  L'EXCEPTION DU 24.09.2026 (Wilfrid : « corrige et fait selon ton
+  //  vorschlag », REZEPTE §1.3). Sous JOSAN_BE_PASSWORT_AUSNAHME=1, et la page
+  //  sur le staging (garde d'hôte AVANT tout clic), le geste se joue en entier
+  //  par `passwortWechselProbe` : nouveau secret écrit au coffre DPAPI puis
+  //  posé par cet écran, prouvé par une connexion dans un contexte NEUF,
+  //  ancien secret remis par le même écran et prouvé à son tour, entrée
+  //  temporaire effacée. Ce corps ne voit, ne tape et ne lit aucun secret :
+  //  il ouvre la porte, va à l'onglet Profil, et rend le verdict du module.
+  //
+  //  SANS LA VARIABLE, rien ne change : la section est atteinte, ses deux
+  //  champs sont bien de type `password`, et le bouton « 👁 Passwort
+  //  anzeigen » les fait passer en `text` puis les y ramène. Un pictogramme,
+  //  pas un mot ; un effet, pas un clic. Et le verdict reste BLOCKED.
   // ----------------------------------------------------------
-  "mitarbeiter-passwort": async (page) => {
+  "mitarbeiter-passwort": async (page, o) => {
+    //  ⓪ LA PORTE DE L'EXCEPTION, AVANT TOUT CLIC : la variable, puis l'hôte
+    //  de la PAGE. Un hôte qui n'est pas le staging s'arrête ici, sans
+    //  même aller à l'onglet Profil.
+    const tor = ausnahmeTor({ env: process.env, url: page.url() });
+    if (tor.offen) {
+      await zumProfil(page);
+      return passwortWechselProbe(page, { o });
+    }
+    if (tor.code !== "keine_variable") return { statut: "BLOCKED", lu: { tor: { code: tor.code, host: tor.host || null } }, grund: tor.grund };
     await zumProfil(page);
     const sek = await am(page, { picto: "✱", tun: "lesen" });
     if (!sek.ok) {
@@ -1300,7 +1325,7 @@ export const GESTE = {
       nicht_gespielt: ["la frappe d'un mot de passe", "les deux gardes (6 caractères, saisies identiques)", "supabase.auth.updateUser"],
     };
     return { statut: "BLOCKED", lu,
-      grund: "geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable" };
+      grund: `geste non joué : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3 tiennent sans ${AUSNAHME_VAR}=1. L'exception accordée par Wilfrid le 24.09.2026 joue le geste en entier sur le staging et remet l'ancien secret : be-lauf --profil mitarbeiter --anker mitarbeiter-passwort sous ${AUSNAHME_VAR}=1. La section, ses deux champs \`type=password\`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans \`lu\`` };
   },
 
   // ----------------------------------------------------------
