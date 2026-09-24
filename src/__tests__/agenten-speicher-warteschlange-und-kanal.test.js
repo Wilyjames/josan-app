@@ -47,6 +47,18 @@ import {
   kanalStatusLeser, kanalAbsichtlichSchliessen, kanalRegisterLeeren, kanalZustand,
 } from "../lib/kanalstatus.js";
 
+// 24.09.2026 — LE CHARGEMENT SE PAIE AVANT QUE LA MONTRE PARTE. Le cas ⒜
+//  importe `../lib/backup.js` DANS l'essai, et c'est le premier essai du
+//  fichier à le faire : il payait la transformation de tout l'arbre que
+//  backup.js tire (verlauf, storage, les repositories qu'il photographie) dans
+//  ses vingt secondes, et mourait en « Test timed out » sous charge (suite du
+//  24.09 : 20 074 ms, zéro assertion fausse). Le module est chargé ici, une
+//  fois, avant tout essai ; `laden()` peut ensuite réinitialiser le registre
+//  des modules autant qu'il veut, la transformation reste en cache. Même
+//  remède que n231 et que le banc abschluss R05 : jamais un relèvement de
+//  délai, jamais un préchauffage global dans setupFiles.
+await import("../lib/backup.js");
+
 const SPEICHER_SRC = readFileSync(new URL("../lib/storage.js", import.meta.url), "utf8");
 const SUPA_SRC = readFileSync(new URL("../supabase.js", import.meta.url), "utf8");
 

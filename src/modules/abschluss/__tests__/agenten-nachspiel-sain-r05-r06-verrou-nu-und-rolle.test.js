@@ -29,6 +29,18 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 
+// 24.09.2026 — LE CHARGEMENT SE PAIE AVANT QUE LA MONTRE PARTE. `schliessen`
+//  charge, depuis la décision ⑤ du 12.09, le dépôt de la documentation, dont
+//  `monatArchivieren` charge à son tour SEIZE dépôts de module en imports
+//  dynamiques, un par Abteilung. Le PREMIER essai de ce fichier payait cette
+//  transformation dans ses vingt secondes et mourait en « Test timed out » sous
+//  charge (suite du 24.09 : 25,9 s, zéro assertion fausse), les suivants
+//  passaient. Même remède que n231 (fenêtre Dokumentation) : une ligne, ici,
+//  et surtout PAS un relèvement de délai — une garde qu'on desserre ne mesure
+//  plus rien — ni un préchauffage global dans setupFiles, que les 141 fichiers
+//  du module paieraient sans en avoir besoin.
+await import("../../dokumentation/repository.js");
+
 const MONAT = "2026-04";
 const ROLLE = "master";
 
