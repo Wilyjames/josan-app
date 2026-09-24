@@ -14,6 +14,11 @@
 //  ne doit rester orphelin ; la collision se tait, l'autre panne se dit.
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+// 24.09.2026 — `process` n est pas un global du navigateur, et la config
+//  eslint de la maison declare `globals.browser` : sans cet import, le banc
+//  marche (vitest tourne sous node) mais la Porte rougit en `no-undef`.
+//  Meme forme que le banc n°441, qui lit deja `node:process` ainsi.
+import process from "node:process";
 
 // PAS de vi.fn pour sSet : vi.fn attache ses propres gestionnaires à la
 // promesse rendue (suivi de `mock.settledResults`), si bien qu'un vi.fn qui

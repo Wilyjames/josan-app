@@ -14189,7 +14189,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,schichtZiel,nurLesen=false}){
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false}){
   // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun
   // `disabled` (recensement du 20.08). Ils deviennent inertes ; la semaine,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
