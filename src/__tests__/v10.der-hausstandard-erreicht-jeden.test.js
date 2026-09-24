@@ -115,8 +115,7 @@ describe("③ les trois étages gardent leur ordre", () => {
     // sinon un retour en arrière passerait inaperçu.
     const i = APP.indexOf("function MaProfil(");
     expect(i, "le Profil du Mitarbeiter doit exister").toBeGreaterThan(0);
-    const j = APP.indexOf("
-function ", i + 1);
+    const j = APP.indexOf("\nfunction ", i + 1);
     const profil = APP.slice(i, j > 0 ? j : i + 40000);
     expect(profil, "les boutons de taille").toContain('className="fs-grp ma-fs"');
     expect(profil, "le sélecteur de police").toContain('schrift-sel ma-schrift"');

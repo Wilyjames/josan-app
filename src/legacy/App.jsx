@@ -15146,8 +15146,11 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,nurLesen=false,
-  ui={},setUi=()=>{},setUiWieImHaus=()=>{}}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,nurLesen=false}){
+  // 24.09.2026 : les reglages d'affichage vivent ici. Sans valeur par defaut
+  // dans la signature (n303 lit que le drapeau y est le DERNIER parametre) ;
+  // un appelant qui oublierait `ui` ne ferait pas tomber le Profil.
+  const ui=uiRoh||{};
   // n°303 · Wortlaut 162 — « pas de photo ni suppression de photo, pas de
   // modification d'adresse, de téléphone, de langue, de disponibilités, de
   // contact d'urgence ». L'écran dit lui-même « Startpunkt/Adresse und Telefon
