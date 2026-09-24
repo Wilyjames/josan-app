@@ -2778,13 +2778,13 @@ flowchart LR
 <dt>Quand</dt><dd>Le Teamleiter a donné une tâche, l'Abteilung n'a rien fait — ni proposé d'organisation, ni bougé le statut — depuis 24 heures.</dd>
 <dt>Avant</dt><dd>Aucun geste du Teamleiter n'est requis : c'est une règle pure calculée automatiquement.</dd>
 <dt>Etapes</dt><dd><ol>
-<li><span class="k">eskalationsFaelligeAufgaben(todos, now, stunden=24)</span> (logic.js:1104-1126) : filtre les tâches assignées, encore « offen »/« zugewiesen », sans <span class="k">organisationStatus</span>, nées depuis plus de 24 h (<span class="k">AUFGABE_ESKALATION_STUNDEN</span>).</li>
-<li>Une tâche qui remonte est nommée dans le radar « Aufgabe(n) überfällig » du Cockpit.</li>
+<li><span class="k">eskalationsFaelligeAufgaben(todos, now, stunden=24)</span> (koordination/logic.js:1454-1467) : filtre les tâches assignées, encore « offen »/« zugewiesen », sans <span class="k">organisationStatus</span>, nées depuis plus de 24 h (<span class="k">AUFGABE_ESKALATION_STUNDEN</span>).</li>
+<li>La sentinelle <span class="k">KoordinationWaechter</span> (montée dans le shell Dispo) sonne, pour chaque tâche désignée, une cloche « Aufgabe eskaliert — keine Rückmeldung » de priorité <span class="k">kritisch</span> chez celui qui a posé la tâche (<span class="k">aufgabePoseur</span>) ET chez la Geschäftsführung (<span class="k">AUFGABE_ESKALATION_UEBER</span>), avec le nom de la tâche, l'Abteilung qui n'a pas répondu et la Frist s'il y en a une (<span class="k">aufgabeEskalationNotifikationen</span>, notifications/ereignisse.js:1398-1427). Une seule cloche par tâche et par destinataire ; elle est retirée dès que l'Abteilung propose une organisation ou bouge le statut. Correction du 24.09.2026 (décision de Wilfrid) : cette étape disait « nommée dans le radar « Aufgabe(n) überfällig » du Cockpit » ; ce radar compte autre chose (les tâches dont la Frist est dépassée) et ne nomme aucune tâche.</li>
 </ol></dd>
-<dt>Ce que voit l'autre côté</dt><dd>—</dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le poseur de la tâche et la Geschäftsführung : la cloche kritisch, qui reste dans « Zu erledigen » jusqu'à « Zur Kenntnis genommen » ; son lien ouvre l'écran Überwachung.</dd>
 <dt>Et ensuite</dt><dd>Cette fonction DÉSIGNE, elle ne juge rien et ne change aucun statut — c'est au Teamleiter de relancer (Kommentar) ou d'agir depuis « Alle Aufgaben ».</dd>
 <dt>Bords</dt><dd>Constat mesuré le 05.09.2026 (S74) : « mardi 29.09, 09 h 30 : rien n'est venu » — avant cette règle, seul un compte de radar visible du seul Teamleiter existait ; le demandeur n'était jamais appelé lui-même par une cloche dédiée à ce cas précis.</dd>
-<dt>Sources</dt><dd>src/modules/koordination/logic.js:1075-1126.</dd>
+<dt>Sources</dt><dd>src/modules/koordination/logic.js:1445-1467 ; src/modules/koordination/components/KoordinationWaechter.jsx ; src/modules/notifications/ereignisse.js:1380-1427.</dd>
 </dl>
 </article>
 
