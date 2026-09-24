@@ -161,6 +161,7 @@
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { feldSetzen, toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { fensterPruefen } from "./_schluss-fenster.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot fabrique porte le prefixe
@@ -181,6 +182,37 @@ const STANDARD_TAG = "2026-10-07";
 const JOURNAL_MAX = 300;
 const tagVon = (g) => (g && g.tag) || STANDARD_TAG;
 const werkbankGrund = (g) => MARKE + " Werkbank · Materialpruefung " + tagVon(g);
+
+// ------------------------------------------------------------
+//  24.09.2026 — LES PIECES DU LOT material-4 QUE CE LOT RECONNAIT POUR SIENNES.
+//
+//  Deux ancres de ce lot attendent une piece qu un compte mNN a posee, et le
+//  profil material ne peut pas la poser a sa place. Leur precondition vient
+//  donc du lot material-4, rejoue sous m01 AVANT ce profil (be-lauf.mjs,
+//  UMSPIELER `vorher`), et elle porte les marques de CE lot-la, jamais
+//  « BE-MAT3 » :
+//   · la Rückgabe soumise par material-ma-rueckgabe-einreichen : article
+//     d essai « BE-MAT4 Verlustprobe <jour> », Nachricht du Mitarbeiter
+//     « BE-MAT4-RUECK-<lauf> » (`marke("RUECK")`, material-4) ;
+//   · la remise « am Ausgabeort ablegen » du semoir « ma-uebergabe-saat »
+//     (material-4), Notiz « BE-MAT4-UEB <jour> », confirmee par
+//     material-ma-uebergabe-bestaetigen.
+//  Le tour 5 le mesurait : une Rückgabe BE-MAT4 attendait en Prüfung (tuile
+//  « 1 in Prüfung » de m01 a 03:06:44, APRES le passage de ce lot a 03:06:07)
+//  et material-rueckgabe-ablehnen n aurait de toute facon reconnu que
+//  « BE-MAT3 ». Ce sont des pieces du bloc BE, sur l article d essai du bloc :
+//  les refuser, dementir la decision ou corriger la reponse ne touche aucun
+//  objet de la campagne.
+// ------------------------------------------------------------
+const MAT4_ARTIKEL = (g) => "BE-MAT4 Verlustprobe " + tagVon(g);
+const MAT4_RUECK_MARKE = "BE-MAT4-RUECK";
+const MAT4_UEB_MARKE = "BE-MAT4-UEB";
+/** Une carte de Prüfung posee par le bloc BE : marque de ce lot, ou Rückgabe
+ *  de l article d essai du lot 4 portant sa marque de soumission. */
+const eigeneRueckgabe = (k, g) => (k.nachricht || "").includes(MARKE) || (k.text || "").includes(MARKE)
+  || (k.name === MAT4_ARTIKEL(g) && (k.nachricht || "").includes(MAT4_RUECK_MARKE));
+/** Une remise du bloc BE dans la colonne Documentation du Journal. */
+const eigeneRemise = (doku) => String(doku || "").includes(MARKE) || String(doku || "").includes(MAT4_UEB_MARKE);
 const transferGrund = (g, n) => MARKE + " Transfer Nr. " + n + " · Materialpruefung " + tagVon(g);
 
 /** Les six onglets, dans l ordre du code (MaterialVerfolgung.jsx l.743). */
@@ -1437,7 +1469,7 @@ export const GESTE = {
     // ne repose la decision : material-rueckgabe-decision-changer ne joue,
     // elle aussi, que sur les pieces marquees. La cible doit donc porter la
     // marque du lot dans le message du Mitarbeiter.
-    const meine = (l) => l.filter((k) => (k.nachricht || "").includes(MARKE) || (k.text || "").includes(MARKE));
+    const meine = (l) => l.filter((k) => eigeneRueckgabe(k, g));
     let karten = [];
     for (let i = 0; i < 30; i++) {
       karten = await pruefKarten(page);
@@ -1455,8 +1487,7 @@ export const GESTE = {
         lu: { cartes_en_pruefung: karten.length,
           etrangeres: karten.map((k) => ({ artikel: k.name, porteur: k.maName, chantier: k.baustelle })) },
         grund: "les " + karten.length + " Rückgaben en Prüfung ont toutes ete deposees par le monde joue (aucune ne porte « " + MARKE
-          + " » dans le message du Mitarbeiter) : les refuser laisserait un vrai salarie de VT2609 DEBITEUR de son materiel, avec une cloche « wichtig » et un motif de banc, et ce lot ne reposerait jamais la decision. Precondition manquante : une Rückgabe deposee AVEC PHOTO et le motif « " + MARKE
-          + " » sous un compte mNN (ancre material-ma-rueckgabe-einreichen, lot material-4)" };
+          + " », ni n est une Rückgabe de « " + MAT4_ARTIKEL(g) + " » marquee « " + MAT4_RUECK_MARKE + " ») : les refuser laisserait un vrai salarie de VT2609 DEBITEUR de son materiel, avec une cloche « wichtig » et un motif de banc, et ce lot ne reposerait jamais la decision. Precondition manquante : une Rückgabe deposee AVEC PHOTO sous un compte mNN par l ancre material-ma-rueckgabe-einreichen (lot material-4, rejouee sous m01 AVANT ce profil : be-lauf.mjs, UMSPIELER `vorher`)" };
     }
     const karte = eigene.find((k) => k.ablehnenAktiv);
     if (!karte) {
@@ -1732,6 +1763,23 @@ export const GESTE = {
   //  ecrit un mouvement dans le monde joue.
   // ----------------------------------------------------------
   "material-vorschlaege-radar": async (page, o, g) => {
+    // 0. 24.09.2026 — LA FENETRE DE LA SEQUENCE FINALE (fragment
+    //    BE-SCHLUSS.d/material.json). Hors fenetre, rien ne change : la cible
+    //    doit etre une occurrence fabriquee par ce lot. DANS la fenetre
+    //    (JOSAN_V10_SCHLUSSSEQUENZ=spielen, page sur le staging, photo A
+    //    valide — `fensterPruefen`, verifie AVANT tout clic), la decision que
+    //    ce geste ecrit (`vorschlagEntscheidungen[<clef>]` dans state:material,
+    //    plus une ligne `vorschlag_entschieden` dans state:eventlog) est
+    //    REPRISE par la restauration de la photo A : c est le seul endroit ou
+    //    refuser une occurrence `rueckgabe_faellig` du monde ne l eteint pas
+    //    pour de bon. On y refuse donc la PREMIERE occurrence `rueckgabe_faellig`
+    //    offerte (jamais `nachbestellen` ni `ausgeben_geplant`, dont la clef est
+    //    sans temps : meme dans la fenetre, on ne choisit pas la famille la plus
+    //    lourde quand une plus legere prouve le meme geste).
+    const fenster = fensterPruefen(page);
+    if (fenster.armiert && !fenster.ok) {
+      return { statut: "BLOCKED", lu: { fenster }, grund: `sequence finale demandee mais fenetre fermee : ${fenster.grund}` };
+    }
     // 1. CE QUE CE LOT A POSE DEHORS, lu au Journal : chaque Ausgabe marquee
     //    d un transfert de ce lot donne un couple (article, Baustelle cible).
     const aufJ = await aufReiter(page, o, "journal");
@@ -1768,16 +1816,24 @@ export const GESTE = {
       && meineAusgaben.some((a) => a.material && v.titel.includes(a.material)
         && a.baustelle && v.fakten.join(" § ").includes(a.baustelle))
       && v.fakten.some((f) => f.includes(heute));
-    const kandidaten = vor.filter(meinVorschlag);
+    // Dans la fenetre : d abord une occurrence du lot s il y en a une, sinon
+    // la premiere `rueckgabe_faellig` du monde (la restauration la rend).
+    const kandidaten = fenster.ok
+      ? [...vor.filter(meinVorschlag), ...vor.filter((v) => v.typ === "rueckgabe_faellig" && !meinVorschlag(v))]
+      : vor.filter(meinVorschlag);
     if (!kandidaten.length) {
       return { statut: "BLOCKED",
         lu: { abschnitt: titel, offen: vor.length, jour_de_l_ecran: heute,
           lignes_du_lot: meineAusgaben,
           cartes: vor.map((v) => ({ typ: v.typ, titel: v.titel, chip: v.chip, fakten: v.fakten })) },
-        grund: "aucun des " + vor.length + " Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. Precondition manquante : un transfert de ce lot (ancre material-transferieren) dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme — c est-a-dire une cible dont l Einsatz est deja termine au plan" };
+        grund: "aucun des " + vor.length + " Vorschläge ouverts n a ete fabrique par ce lot. Refuser (ou accepter) un Vorschlag du monde joue ecrit une decision que l app ne sait PLUS retirer : pour « nachbestellen » et « ausgeben_geplant » la clef n a aucune composante de temps (logic.js:2302, 2338), l alerte de stock d un article reel de VT2609 serait eteinte pour toujours ; pour « rueckgabe_faellig » la clef couvre l occurrence courante, donc la relance d un materiel vraiment en retard sur un chantier du monde. "
+          + (fenster.ok
+            ? "Et meme dans la fenetre de la sequence finale, aucune occurrence « rueckgabe_faellig » n est offerte"
+            : "Ce geste se joue dans la SEQUENCE FINALE (fragment BE-SCHLUSS.d/material.json, JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la restauration de la photo A y reprend la decision. Hors fenetre, il faudrait un transfert de ce lot dont la Baustelle cible rende l article ÜBERFÄLLIG le jour meme") };
     }
     const zuAblehnen = kandidaten[0];
-    const motiv = MARKE + " · Vorschlag geprüft, Bedarf bereits anderweitig gedeckt (" + tagVon(g) + ")";
+    const motiv = MARKE + " · Vorschlag geprüft, Bedarf bereits anderweitig gedeckt (" + tagVon(g) + ")"
+      + (fenster.ok ? " · SCHLUSS (photo A " + String(fenster.sha || "").slice(0, 8) + ")" : "");
 
     // --- LE REFUS : motif Pflicht, puis la boite de la maison.
     const offen = await vorschlagKnopf(page, zuAblehnen.i, "button.bst-nein");
@@ -1844,6 +1900,9 @@ export const GESTE = {
         verschwunden: weg, offen_nachher: nachAblehnen.length, toast: toastAbl },
       uebernommen: null,
       accepte_non_joue: "l acceptation n est plus jouee par cette recette : elle ecrit la meme clef definitive que le refus (`nachbestellen|<artikelId>` et `ausgeben_geplant|…` n ont aucune composante de temps, logic.js:2302 et 2338) et, pour un rueckgabe_faellig, ouvre la procedure QR qui ecrirait un mouvement dans le monde joue. Le PUPITRE doit la jouer a la main sur un sol jetable",
+      fenster: fenster.ok ? { photo_sha: String(fenster.sha || "").slice(0, 16), alter_h: fenster.alter_h,
+        cible_du_monde: !meinVorschlag(zuAblehnen),
+        schluss: "la decision vit dans state:material (vorschlagEntscheidungen) et state:eventlog : la restauration de la photo A la retire" } : null,
     };
     o.mesure("be:material-vorschlaege-radar", lu);
     if (!weg || nachAblehnen.length >= vor.length) {
@@ -2241,7 +2300,10 @@ export const GESTE = {
       .filter((z) => z.typ === "ausgabe" && !z.storniert)
       .map((z) => ({ z, ...annahmeStand(z) }))
       .filter((x) => x.annahme);
-    const mitAnnahme = alleMitAnnahme.filter((x) => x.z.doku.includes(MARKE));
+    // 24.09.2026 — « de ce lot » = marque BE-MAT3 OU remise d essai du lot 4
+    // (« BE-MAT4-UEB <jour> », semoir ma-uebergabe-saat, confirmee par m01 dans
+    // material-ma-uebergabe-bestaetigen AVANT ce profil). Voir `eigeneRemise`.
+    const mitAnnahme = alleMitAnnahme.filter((x) => eigeneRemise(x.z.doku));
     if (!alleMitAnnahme.length) {
       return { statut: "BLOCKED",
         lu: { journal_zeilen: journal.anzahl,
@@ -2254,7 +2316,7 @@ export const GESTE = {
           etrangeres: alleMitAnnahme.slice(0, 8).map((x) => ({ wann: x.z.wann, material: x.z.material,
             baustelle: x.z.baustelle, empfaenger: x.z.empfaenger, annahme: x.annahme })) },
         grund: "les " + alleMitAnnahme.length + " remises repondues du Journal l ont toutes ete par le monde joue (aucune ne porte « " + MARKE
-          + " » en Documentation). Les corriger detruirait la contre-ecriture d origine — son heure de campagne, son auteur et son motif — pour en refabriquer une a la date reelle du jour, hors du mois clos, et poserait a demeure « ✎ Annahme korrigiert » sur la ligne d un homme que personne n avait corrigee, avec deux cloches vers lui. Precondition manquante : une remise de CE LOT (un transfert en depot, ancre material-transferieren) confirmee par le geste « Übergabe am Einsatzort bestätigen » sous un compte mNN (ancre material-ma-uebergabe-bestaetigen, lot material-4) — le profil material ne peut pas repondre a la place d un homme" };
+          + " » ni « " + MAT4_UEB_MARKE + " » en Documentation). Les corriger detruirait la contre-ecriture d origine — son heure de campagne, son auteur et son motif — pour en refabriquer une a la date reelle du jour, hors du mois clos, et poserait a demeure « ✎ Annahme korrigiert » sur la ligne d un homme que personne n avait corrigee, avec deux cloches vers lui. Precondition manquante : la remise d essai du semoir material:ma-uebergabe-saat (lot material-4, « " + MAT4_UEB_MARKE + " <jour> », vers M01) confirmee par material-ma-uebergabe-bestaetigen sous m01 AVANT ce profil (be-lauf.mjs, UMSPIELER `vorher`) — le profil material ne peut pas repondre a la place d un homme" };
     }
     // « abgelehnt » puis « voll » : ces deux-la se corrigent et se remettent
     // sans qu aucun NOMBRE ne soit necessaire, donc sans risque de rendre une
@@ -2286,7 +2348,7 @@ export const GESTE = {
       const j = await journalLesen(page, JOURNAL_MAX);
       return (j && j.zeilen.find((x) => x.typ === "ausgabe" && x.wann === sig.wann
         && x.material === sig.material && x.baustelle === sig.baustelle
-        && x.empfaenger === sig.empfaenger && x.doku.includes(MARKE))) || null;
+        && x.empfaenger === sig.empfaenger && eigeneRemise(x.doku))) || null;
     };
 
     for (const kand of kandidaten.slice(0, 4)) {

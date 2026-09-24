@@ -4420,6 +4420,130 @@ export const GESTE = {
 //  qui consomment le moyeu sont PASS ; ce semoir ne le verifie pas lui-meme,
 //  c est au conducteur d en decider (il porte la liste des BEWEIS).
 // ============================================================
+// ============================================================
+//  24.09.2026 · « material-stornokasten » — LE JOUR STORNIERT QUE LE PROFIL
+//  MATERIAL NE PEUT PAS POSER.
+//
+//  material-kaskade-storno (material-1) cherche dans la mosaique une Schicht
+//  STORNIERT (`st-x`) pour y poser SA position materielle et relire la
+//  cascade (`stornoMaterial`, `niemandVorOrt`). Le monde n en porte aucune
+//  (tour 5 : BLOCKED sur les sept semaines du selecteur), et le statut d un
+//  jour appartient au Kasten (DISPO_PLAN_SCHREIBT) : ce semoir le pose sous le
+//  compte einsatzleiter, en tete de tour.
+//
+//  CE QU IL POSE, ET RIEN D AUTRE : un Kasten VIDE « BE-MAT1 Stornokasten
+//  <jour> » (jamais « BE-EL2 … » : les lots lnb prennent pour leur tout Kasten
+//  dont le nom porte « BE-EL2 ») sur le second jour du moyeu (le vendredi de la
+//  semaine du geste, comme le Zielkasten), avec son horaire, et le statut de ce
+//  jour passe a « Storniert » par le selecteur du jour (`.k2-foot
+//  select.st-sel`, App.jsx `setDay`) ; la boite « Grund für diesen Status? »
+//  recoit son motif OBLIGATOIRE (S29), marque du lot. SANS AUCUN HOMME : ni
+//  cloche de Storno (`meldeStorno` n a personne a prevenir), ni cascade sur
+//  des Tausch ou des Vorschuss (`schichtStorniert` ne trouve aucune Schicht
+//  d homme), ni paie (Storniert = 0 sur une case vide). Le mois 2026-10 doit
+//  etre ouvert (`monatSperrt`) : le Vorspiel du conducteur s en charge.
+//  IDEMPOTENT : le Kasten se retrouve par son nom, un jour deja « Storniert »
+//  se relit sans question. PASS : le selecteur du jour se relit « Storniert »
+//  apres UN rechargement.
+//
+//  « material-stornokasten-abbau » le retire en fin de tour, quand
+//  material-kaskade-storno est PASS : le « × » de son en-tete (mot LÖSCHEN,
+//  motif marque) — `beKastenLoeschen`, la porte deja prouvee du moyeu. La
+//  cascade `baustellenLoeschplan` n y trouve rien d autre que ce Kasten : la
+//  position materielle posee par la cascade a ete retiree par
+//  material-kaskade-storno lui-meme (« Position entfernen » puis menage).
+// ============================================================
+const STORNO_KASTEN = "BE-MAT1 Stornokasten";
+const stornoKastenTitel = (g) => `${STORNO_KASTEN} ${tagVon(g)}`;
+
+async function stornoKastenSichern(page, o, g) {
+  const d = zweiteSpalteVon(g);
+  const titel = stornoKastenTitel(g);
+  const r = { titel, spalte: d };
+  const aw = await arbeitsWoche(page, o, g);
+  if (!aw.ok) return { ...r, ok: false, grund: aw.grund };
+  r.pose = await beKastenPosieren(page, o, g, titel, d);
+  if (!r.pose.ok) return { ...r, ok: false, grund: r.pose.grund };
+  const statusWahl = (ab, setzen) => page.evaluate(({ ab, setzen }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+    if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten ouvert` };
+    const sel = tg.querySelector(".k2-foot select.st-sel");
+    if (!sel) return { ok: false, grund: "le selecteur de statut du jour (.k2-foot select.st-sel) manque" };
+    const vorher = String(sel.value || "");
+    if (!setzen) return { ok: true, wert: vorher, aus: !!sel.disabled };
+    if (sel.disabled) return { ok: false, wert: vorher, grund: "le selecteur de statut est ferme (lecture seule : nurLesen)" };
+    // La VALEUR de l option est la donnee (STATUS, App.jsx) ; son libelle passe par tt().
+    const opt = [...sel.options].find((x) => x.value === "Storniert");
+    if (!opt) return { ok: false, wert: vorher, grund: `aucune option de valeur « Storniert » (${[...sel.options].map((x) => x.value).join(" | ")})` };
+    sel.scrollIntoView({ block: "center", behavior: "instant" });
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, "Storniert");
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, vorher, wert: String(sel.value || "") };
+  }, { ab, setzen });
+  const oeffnen = async () => {
+    const auf = await kastenAufTitel(page, o, titel, d);
+    if (!auf.ok) return { ok: false, grund: auf.grund };
+    const ab = await tagAbschnitt(page, d);
+    if (!ab.ok) { await kastenSchliessen(page); return { ok: false, grund: ab.grund }; }
+    return { ok: true, ab: ab.index };
+  };
+  const w1 = await oeffnen();
+  if (!w1.ok) return { ...r, ok: false, grund: `le Kasten « ${titel} » ne s ouvre pas : ${w1.grund}` };
+  // Un Kasten qui porterait deja un homme n est plus « le Kasten vide » : on ne
+  // storne pas la Schicht de quelqu un.
+  const team = (await teamZeilen(page, w1.ab)) || [];
+  r.team = team.map((z) => z.gemeldet).filter(Boolean);
+  if (r.team.length) {
+    await kastenSchliessen(page);
+    return { ...r, ok: false, grund: `le Kasten « ${titel} » porte des hommes (${r.team.join(", ")}) : ce semoir ne storne que son Kasten VIDE` };
+  }
+  const vor = await statusWahl(w1.ab, false);
+  if (!vor.ok) { await kastenSchliessen(page); return { ...r, ok: false, grund: vor.grund }; }
+  r.status_vorher = vor.wert;
+  if (vor.wert !== "Storniert") {
+    await toastsHorchen(page);
+    const s = await statusWahl(w1.ab, true);
+    r.gesetzt = s;
+    if (!s.ok) { await kastenSchliessen(page); return { ...r, ok: false, grund: `« Storniert » ne se pose pas : ${s.grund}` }; }
+    // LA SAISIE PART AVANT LA QUESTION (setDay : `mut()` puis `frage()`).
+    const box = await frageAbwarten(page, 20);
+    if (!box) {
+      await kastenSchliessen(page);
+      return { ...r, ok: false, grund: "« Storniert » a ete choisi et AUCUNE boite « Grund für diesen Status? » ne s est ouverte : le statut est ecrit sans motif (S29)" };
+    }
+    const antwort = await frageAbschliessen(page, o, box, grundMarke("material-stornokasten", g), { zuSek: 60 });
+    r.frage = { titel: box.titel, motif_ecrit: antwort.motif_ecrit };
+    if (antwort.fehler.length) {
+      await kastenSchliessen(page);
+      return { ...r, ok: false, grund: `le Storno est ecrit (setDay ecrit avant la question) mais sa boite de motif : ${antwort.fehler.join(" ; ")}` };
+    }
+    const relu = await bis(async () => { const x = await statusWahl(w1.ab, false); return x.ok && x.wert === "Storniert" ? x : null; }, { sekunden: 60 });
+    if (!relu.ok) { await kastenSchliessen(page); return { ...r, ok: false, grund: "le selecteur du jour ne se relit pas « Storniert » 60 s apres la confirmation du motif" }; }
+  } else r.wiedergelesen = true;
+  await kastenSchliessen(page);
+  await o.attendre(SCHREIBEN_MS);
+  r.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+  if (!r.schreibungen.ok) {
+    return { ...r, ok: false, blockiert: true,
+      grund: `le Storno se relit a l ecran, mais ${r.schreibungen.inFlight} ecriture(s) restent en vol apres ${HUB_SEK} s : pas de rechargement par-dessus` };
+  }
+  try { await page.reload({ waitUntil: "networkidle2" }); } catch (e) { r.neuladen_fehler = String((e && e.message) || e).slice(0, 160); }
+  const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false)) || null, { sekunden: 60, pas: 500 });
+  if (!seite.ok) return { ...r, ok: false, grund: "aucune barre laterale apres le rechargement : le Storno ne se relit pas" };
+  const aw2 = await arbeitsWoche(page, o, g);
+  if (!aw2.ok) return { ...r, ok: false, grund: `semaine du geste non retrouvee apres le rechargement : ${aw2.grund}` };
+  const w2 = await oeffnen();
+  if (!w2.ok) return { ...r, ok: false, grund: `apres le rechargement, le Kasten ne se rouvre pas : ${w2.grund}` };
+  const nach = await bis(async () => { const x = await statusWahl(w2.ab, false); return x.ok && x.wert ? x : null; }, { sekunden: 60 });
+  await kastenSchliessen(page);
+  r.status_nach_neuladen = nach.wert ? nach.wert.wert : null;
+  if (!nach.ok || nach.wert.wert !== "Storniert") {
+    return { ...r, ok: false, grund: `apres le rechargement le jour du Kasten se relit « ${r.status_nach_neuladen || "rien"} » et non « Storniert »` };
+  }
+  r.laesst_im_monde = `le Kasten vide « ${titel} » (colonne ${d} de la semaine du geste, horaire ${UHRZEIT}), jour « Storniert » avec le motif du lot ; retire par material-stornokasten-abbau`;
+  return { ...r, ok: true };
+}
+
 export const SAAT = {
   "be-hub": async (page, o, g) => {
     if (ZUSTAND.hubLaeuft) return { statut: "BLOCKED", lu: null, grund: "le moyeu est deja en cours de pose dans ce lauf" };
@@ -4439,6 +4563,31 @@ export const SAAT = {
     // geste le suivait dans le meme lauf.
     ZUSTAND.hub = { ok: false, abgebaut: true, abbau: r };
     return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le moyeu se relit encore apres son retrait" };
+  },
+
+  // 24.09.2026 — le Kasten vide au jour Storniert de material-kaskade-storno
+  // (voir `stornoKastenSichern`), et son retrait de fin de tour.
+  "material-stornokasten": async (page, o, g) => {
+    let r;
+    try { r = await stornoKastenSichern(page, o, g); }
+    catch (e) { r = { ok: false, grund: `le Kasten de Storno a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    return r.ok ? { statut: "PASS", lu: r } : { statut: r.blockiert ? "BLOCKED" : "FAIL", lu: r, grund: r.grund || "le Kasten de Storno ne se relit pas" };
+  },
+  "material-stornokasten-abbau": async (page, o, g) => {
+    let r;
+    try {
+      r = await beKastenLoeschen(page, o, g, stornoKastenTitel(g), grundMarke("material-stornokasten-abbau", g));
+      if (r.ok && !r.schon_weg) {
+        r.schreibungen = await schreibungenAbwarten(page, HUB_SEK);
+        await page.reload({ waitUntil: "networkidle2" });
+        const seite = await bis(async () => (await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false)) || null, { sekunden: 60, pas: 500 });
+        const w = seite.ok ? await arbeitsWoche(page, o, g) : { ok: false, grund: "aucune barre laterale apres le rechargement" };
+        const rest = w.ok ? (await eigeneKarten(page, stornoKastenTitel(g))).length : null;
+        r.nach_neuladen = { woche: w.ok, reste: rest };
+        if (!w.ok || rest) r = { ...r, ok: false, grund: w.ok ? `« ${stornoKastenTitel(g)} » se relit encore apres le rechargement` : w.grund };
+      }
+    } catch (e) { r = { ok: false, grund: `le retrait du Kasten de Storno a rompu : ${String((e && e.message) || e).slice(0, 200)}` }; }
+    return r.ok ? { statut: "PASS", lu: r } : { statut: "FAIL", lu: r, grund: r.grund || "le Kasten de Storno se relit encore" };
   },
 
   // ------------------------------------------------------------

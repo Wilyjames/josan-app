@@ -72,6 +72,14 @@
 //  ------------------------------------------------------------
 //  DEUX ANCRES NE SIGNENT PLUS RIEN, ET C EST LA CORRECTION DU 17.09.
 //
+//  24.09.2026 — ELLES SIGNENT DE NOUVEAU, SUR « BE-FP1 A » SEULEMENT, le
+//  vehicule que le lot fuhrpark-1 fabrique, avec son conducteur et son
+//  permis (voir « LE VEHICULE D ESSAI DU BLOC », plus bas) : les trois
+//  preconditions que cette section nommait existent. Tout ce qui suit reste
+//  vrai pour AB-VT 2608 et pour chaque vehicule du monde, et dit pourquoi
+//  elles n y touchent toujours pas. Le lot pose aussi les deux semoirs du
+//  rejeu sous m02 (table SAAT, en fin de fichier).
+//
 //  `fuhrpark-protokoll-unterschreiben` et `fuhrpark-protokoll-widerrufen`
 //  rendent BLOCKED PAR CONSTRUCTION. Le motif se lit dans le code des deux
 //  portes, ce n est pas une prudence de principe :
@@ -145,7 +153,11 @@
 //     Postfach sont jouees dans le meme tour : le temoin qu on y depose est
 //     celui que `fuhrpark-postfach-loeschen` retire ensuite. Jouee seule,
 //     `fuhrpark-postfach-oeffnen` laisse le sien ;
-//   · RIEN sur AB-VT 2608 : les deux ancres du proces-verbal n ecrivent plus.
+//   · RIEN sur AB-VT 2608 : les deux ancres du proces-verbal n y ecrivent plus.
+//     Sur « BE-FP1 A » (24.09) : un proces-verbal signe par S113 puis revoque
+//     par S114 (deux lignes au tableau, la voiture dans la main d avant), et,
+//     quand le rejeu sous m02 se joue, une Übernahme et une Rückgabe des deux
+//     semoirs ; le compteur de ce vehicule monte de 7 km par proces-verbal.
 //  Aucun document qui ne porte pas le prefixe `vt2609-be-` n est jamais
 //  touche par la corbeille de ce lot.
 //
@@ -171,22 +183,24 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { warten, schreibungenAbwarten, maName, DATENSATZ } from "../_vt2609-kampagne.mjs";
+import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 24.09.2026 — le vehicule d essai, son conducteur et son permis (lot 1), et
+// la fiche du proces-verbal (lot 4) : voir « LE VEHICULE D ESSAI DU BLOC ».
+import { fahrerWaehlen, KZ_PRUEF, BASIS_FAHRZEUG, fahrzeugSichern, fuehrerscheinSichern } from "./fuhrpark-1.mjs";
+import * as FP4 from "./fuhrpark-4.mjs";
 
 // ------------------------------------------------------------
 //  LE MONDE, LU DANS LE SOL — jamais recopie en dur.
 // ------------------------------------------------------------
 const fzVon = (id) => (DATENSATZ.fahrzeuge || []).find((f) => f.id === id) || {};
-const fahrerVon = (id) => (((DATENSATZ.fahrzeugZuordnung || []).find((z) => z.fahrzeugId === id) || {}).maId) || null;
 
-/** Les cinq vehicules du lot, choisis pour que deux ancres ne se marchent
- *  jamais dessus. Les deux ancres du proces-verbal partagent le meme, et
- *  n y ECRIVENT RIEN : elles l ouvrent, le lisent et rendent BLOCKED (voir
- *  l en-tete). */
+/** Les vehicules DU MONDE que ce lot ouvre, choisis pour que deux ancres ne
+ *  se marchent jamais dessus. 24.09.2026 : les deux ancres du proces-verbal
+ *  n y figurent plus — elles jouent sur « BE-FP1 A », le vehicule que le lot
+ *  fuhrpark-1 fabrique (voir « LE VEHICULE D ESSAI DU BLOC », plus bas). */
 const FZ = {
-  protokoll: "vt2609-fz-08",   // Pritsche Aschaffenburg — attribue a m07 DANS LE MONDE : lecture seule
   papier: "vt2609-fz-03",      // Pritsche Karlsruhe
   postfach: "vt2609-fz-05",    // Transporter Darmstadt — le temoin y est depose PUIS retire
   adac: "vt2609-fz-02",        // Kombi Mannheim
@@ -209,6 +223,18 @@ const TEMOIN = {
  *  (motif d une Anfrage, numero d ADAC …). Les lots BE l ecrivent tous en
  *  tete de ce qu ils posent : « VT2609-BE », « VT2609-BE-FP4 » … */
 const MARKE = "VT2609-BE";
+/** 24.09.2026 — LE MOTIF DE mitarbeiter-4 EST AUSSI UNE MARQUE DU BLOC. Sa
+ *  demande (« 🙋 Fahrzeug anfragen », ancre mitarbeiter-fahrzeug, sous m01)
+ *  porte `MOTIF(…)` = « VT2609 · bloc BE (recette d'écran, <jour>) : … »
+ *  (mitarbeiter-4.mjs, const MOTIF) et jamais « VT2609-BE » : le tour 5
+ *  voyait DEUX demandes du bloc (« 🙋 M01 Jonas Weber ») et les rendait pour
+ *  des demandes de la campagne. Les deux formes sont reconnues ici, en
+ *  capitales (la comparaison l etait deja). */
+const BLOC_MOTIF = "VT2609 · BLOC BE (RECETTE D'ÉCRAN";
+const traegtLotMarke = (text) => {
+  const t = String(text || "").toUpperCase();
+  return t.includes(MARKE) || t.includes(BLOC_MOTIF);
+};
 
 //  Le temoin : un PNG d un pixel, ecrit dans `scripts/v10/tmp/` (gitignore).
 //  Le meme que celui de `rz-dok-fuhrpark-postfach` : l app le reconnait et
@@ -319,25 +345,6 @@ const FN_KARTE_LESEN = new Function("k", `${KARTE_SUCHE}
     };
   `);
 const karteLesen = (page, kennzeichen) => page.evaluate(FN_KARTE_LESEN, kennzeichen);
-
-/** Le conducteur COURANT du vehicule, lu sur sa carte.
- *
- *  DEUX ECRANS, DEUX ECRITURES, ET UN PIEGE DE LANGUE.
- *   · `ZuordnungTab` ecrit TOUJOURS la pastille « 👤 … » : quand personne ne
- *     conduit, elle dit « 👤 niemand zugeordnet » (l.762) — un LIBELLE
- *     TRADUIT, qu on ne peut pas reconnaitre par son texte. Mais la carte y
- *     porte aussi le `<select>` « Aktueller Fahrer », dont la VALEUR est
- *     l identifiant du conducteur et vaut « » quand le vehicule est libre.
- *     C est lui qui tranche.
- *   · `ProtokollTab` (l.1181) n ecrit la pastille « 👤 <nom> » QUE s il y a un
- *     conducteur, et met « frei » sinon : l absence de pastille suffit.
- *  Rend `null` quand le vehicule est libre, le nom affiche sinon. */
-const fahrerAufKarte = (karte) => {
-  if (!karte) return null;
-  const chip = (karte.chips || []).find((c) => c.startsWith("👤"));
-  if (karte.fahrer_select) return karte.fahrer_select.wert ? n(String(chip || "").replace(/^👤\s*/, "")) : null;
-  return chip ? n(chip.replace(/^👤\s*/, "")) : null;
-};
 
 /** Clique un bouton DE LA CARTE d un vehicule. On vise la carte d abord, le
  *  bouton ensuite : huit vehicules portent les memes libelles, et un clic
@@ -742,8 +749,14 @@ async function postfachSchliessen(page) {
  *  (le faux vert du 11.09). On rend les deux, separement. */
 const protokollZeilen = (page, kennzeichen) => page.evaluate((k) => {
   const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  // 24.09.2026 — la section du tableau se trouve par son pictogramme 📝 ET son
+  // tableau (ProtokollListe) : « ÜBERGABE / RÜCKGABE JE FAHRZEUG » porte le
+  // meme pictogramme sans tableau, et le titre passe par tt(). Le titre reste
+  // le repli.
   const sec = [...document.querySelectorAll("section.sec")]
-    .find((s) => /PROTOKOLLE/i.test(nn((s.querySelector(".sec-t") || {}).innerText)));
+    .find((s) => nn((s.querySelector(".sec-n") || {}).innerText) === "📝" && s.querySelector("table"))
+    || [...document.querySelectorAll("section.sec")]
+      .find((s) => /PROTOKOLLE/i.test(nn((s.querySelector(".sec-t") || {}).innerText)));
   if (!sec) return null;
   const kopf = nn((sec.querySelector(".sec-t") || {}).innerText);
   const zeilen = [...sec.querySelectorAll("table tbody tr")].map((tr, i) => {
@@ -762,35 +775,15 @@ const protokollZeilen = (page, kennzeichen) => page.evaluate((k) => {
   return { kopf, alle: zeilen.length, zeilen: k ? zeilen.filter((z) => z.text.includes(k)) : zeilen };
 }, kennzeichen || null);
 
-//  LE PAD DE SIGNATURE N EST PLUS TOUCHE. La fonction qui tracait un trait au
-//  pointeur sur `.signatur-pad` a ete retiree le 17.09 avec tout ce qui
-//  signait : ce lot n ecrit plus de proces-verbal (voir l en-tete). Elle
-//  reviendra le jour ou le lot disposera d un vehicule a lui.
+//  24.09.2026 — LE PAD SE SIGNE DE NOUVEAU, et seulement sur « BE-FP1 A » :
+//  par `unterschreiben` du lot fuhrpark-4 (appele par `protokollSchreiben`),
+//  qui trace au pointeur apres avoir mesure le canvas face a la fenetre.
 
-/** Lit la fiche du proces-verbal : son plancher de compteur, ses serrures,
- *  l etat du bouton contraignant. LECTURE PURE. */
-const sheetLesen = (page) => page.evaluate(() => {
-  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const m = document.querySelector(".modal.ma-mat-sheet");
-  if (!m) return null;
-  const seg = [...m.querySelectorAll(".seg2 button")].map((b) => ({ text: nn(b.innerText), gewaehlt: b.classList.contains("on") }));
-  const knopf = [...m.querySelectorAll(".kf-lt-akt button.btn-prim")][0];
-  const kmvor = m.querySelector(".fz-prot-kmvor");
-  return {
-    titel: nn((m.querySelector(".modal-h") || {}).innerText),
-    seg,
-    okrows: [...m.querySelectorAll(".okrow")].map((e) => nn(e.innerText)).slice(0, 4),
-    km_plancher: kmvor ? nn(kmvor.innerText) : null,
-    knopf: knopf ? { text: nn(knopf.innerText), aus: !!knopf.disabled, titel: nn(knopf.title) } : null,
-    fehler: nn((m.querySelector(".fp-form-fehler") || {}).innerText) || null,
-  };
-});
-
-/** LE SEUL CHAMP QUE CE LOT POSE ENCORE DANS LA FICHE — ET IL N EST JAMAIS
- *  SOUMIS. Le nom du conducteur sert uniquement a FAIRE APPARAITRE la serrure
- *  de l Übernahme : sans lui, `(ma || maName)` est faux et le bouton reste
- *  ouvert sans motif (FahrzeugProtokollSheet l.182), ce qui ferait ecrire au
- *  rapport l exact contraire du fait.
+/** LE CONDUCTEUR DE LA FICHE. Sans lui, `(ma || maName)` est faux, la
+ *  serrure du permis ne se monte pas et le bouton de l Übernahme reste ouvert
+ *  sans motif (FahrzeugProtokollSheet l.124-133, l.182). 24.09.2026 : il est
+ *  SOUMIS, et seulement sur « BE-FP1 A » avec le conducteur du lot 1
+ *  (`pvSignieren`).
  *
  *  IL EST VISE PAR SA NATURE, JAMAIS PAR SON LIBELLE. Les cinq etiquettes du
  *  formulaire passent par `tt()` ; les chercher par leur texte allemand
@@ -812,34 +805,7 @@ const sheetFahrerSetzen = (page, wert) => page.evaluate((w) => {
   return { ok: true, gesetzt: String(w) };
 }, wert);
 
-/** Bascule le `.seg2` de la fiche sur l un de ses deux boutons — UN GESTE PAR
- *  APPEL. L ordre du code (0 = Übernahme, 1 = Rückgabe) n est pas traduit,
- *  le libelle l est. La LECTURE se fait dans un appel separe, apres l attente :
- *  cliquer, lire et recliquer dans un seul bloc synchrone relevait l etat
- *  D AVANT la bascule. */
-const sheetSegSetzen = (page, i) => page.evaluate((k) => {
-  const m = document.querySelector(".modal.ma-mat-sheet");
-  const seg = m && m.querySelector(".seg2");
-  const btns = seg ? [...seg.querySelectorAll("button")] : [];
-  if (btns.length < 2) return { ok: false,
-    grund: "le bandeau `.seg2` de la fiche ne porte pas ses deux boutons (" + btns.length + ")" };
-  btns[k].click();
-  return { ok: true };
-}, i);
-
-/** Le plancher du compteur, lu SUR LA FICHE (« 📍 Zuletzt eingetragen: N km »).
- *  Le refuser d avance serait deviner ; l app l ecrit, on le lit. Quand il
- *  est absent, il n y a RIEN a lire dans le monde : ni km sur la fiche
- *  vehicule, ni km dans `kfzKosten`. On ne le remplace par aucun nombre. */
-const kmPlancher = (sheet) => {
-  const t = (sheet && sheet.km_plancher) || "";
-  const m = /([\d][\d . ]*)\s*km/.exec(t);
-  if (!m) return null;
-  const z = Number(String(m[1]).replace(/[ .]/g, ""));
-  return Number.isFinite(z) ? z : null;
-};
-
-/** Referme la fiche du proces-verbal par sa croix, SANS jamais rien signer. */
+/** Referme la fiche du proces-verbal par sa croix : l etat React local part avec elle, rien n est signe. */
 async function sheetSchliessen(page) {
   await page.evaluate(() => {
     const m = document.querySelector(".modal.ma-mat-sheet");
@@ -850,56 +816,168 @@ async function sheetSchliessen(page) {
   return page.evaluate(() => !document.querySelector(".modal.ma-mat-sheet"));
 }
 
-/** OUVRE la fiche du proces-verbal d un vehicule et MESURE ses serrures, sans
- *  jamais cliquer le bouton contraignant. Tout ce qui se passe ici vit dans
- *  l etat React local de `FahrzeugProtokollSheet` : refermer la fiche le jette.
- *  Rend ce que la fiche a DIT, puis la referme dans tous les cas. */
-async function sheetVermessen(page, { kennzeichen, muster, fahrer }) {
-  const out = {};
-  const klick = await karteKnopf(page, kennzeichen, muster);
-  out.klick = klick;
-  if (!klick.ok) return { ...out, ok: false, grund: klick.grund };
-  await warten(1800);
-  const sheet = await sheetLesen(page);
-  out.sheet_offen = sheet;
-  if (!sheet) {
-    out.geschlossen = await sheetSchliessen(page);
-    return { ...out, ok: false, grund: "la fiche du proces-verbal ne s est pas montee" };
-  }
-  out.km_plancher_text = sheet.km_plancher;
-  out.km_plancher = kmPlancher(sheet);
+//  CE QUI SIGNAIT EST PARTI LE 17.09, ET CE QUI SIGNE DEPUIS LE 24.09. Les deux
+//  fonctions d alors (`rueckgabeSchreiben`, `protokollAnlegenAmSchirm`)
+//  ecrivaient sur un vehicule du monde, par des libelles traduits, avec un
+//  compteur invente : retirees, pas corrigees. Ce qui signe aujourd hui est
+//  plus bas (`pvSignieren`) : un seul vehicule, celui du bloc, et les gestes
+//  du lot 4.
 
-  //  ① Le nom du conducteur, POSE puis laisse rendre. Sans lui, la ligne 🪪
-  //     ne se monte pas et le bouton de l Übernahme ne se ferme pas.
-  if (fahrer) { out.fahrer_gesetzt = await sheetFahrerSetzen(page, fahrer); await warten(900); }
+// ============================================================
+//  24.09.2026 — LE VEHICULE D ESSAI DU BLOC : « BE-FP1 A ».
+//
+//  LES DEUX ANCRES DU PROCES-VERBAL SIGNENT DE NOUVEAU, ET SEULEMENT LA.
+//  L en-tete le disait (« PRECONDITION A FABRIQUER : un vehicule cree par ce
+//  lot, un conducteur attribue a lui seul, et un premier releve de
+//  compteur ») : le lot fuhrpark-1 fabrique ce vehicule (`fahrzeugSichern`,
+//  plaque `KZ_PRUEF`), choisit son conducteur au jour du lauf
+//  (`fahrerWaehlen` : aucun vehicule du monde, present ce jour-la — m02 au
+//  07.10) et lui pose un permis (`fuehrerscheinSichern`). Ce lot EMPRUNTE ces
+//  trois regles au lot 1 (une seule regle de choix, jamais recopiee) et
+//  signe avec les gestes du lot 4 (`protokollSchreiben` : segment, champs
+//  vises par leur type, signature au pointeur mesuree face a la fenetre,
+//  bouton ferme jamais force, motif du refus relu sous le formulaire).
+//
+//  CE QUI NE CHANGE PAS : aucune voiture du monde n est touchee. `pvSignieren`
+//  n ouvre que la carte « BE-FP1 A », refuse quand elle est dans la main d un
+//  autre que le conducteur du lot, et la relecture exige la ligne de CE
+//  vehicule, de CE conducteur, a CE compteur.
+//
+//  LE COMPTEUR DE DEPART, SEULE VALEUR DECLAREE. « BE-FP1 A » est une voiture
+//  d essai que le bloc a creee : elle n a pas d odometre dans le monde, et
+//  sa fiche n offre aucun champ de kilometrage. Tant qu elle ne porte aucun
+//  proces-verbal VALIDE (le retrait de S114 en rend un invalide :
+//  `letztesProtokoll`, logic.js l.999-1006), le premier se signe a
+//  `PRUEFWAGEN_START_KM` ; ensuite, toujours le plancher LU sur la fiche plus
+//  7. C est une decision du pupitre, dite comme telle : elle ne vaut QUE pour
+//  ce vehicule, et aucune autre ancre ne la passe.
+// ============================================================
+const PRUEFWAGEN = KZ_PRUEF;
+const PRUEFWAGEN_START_KM = 10000;
+const PV_MARKE = `${MARKE}-FP2`;
+const pvTag = (g) => (g && g.tag) || "2026-10-07";
+const pvNotiz = (was, g) => `${PV_MARKE} ${STEMPEL} — ${was} (${pvTag(g)}) : Fahrzeug sauber, Warnweste vorhanden`;
+const pvMaengel = () => `${PV_MARKE} ${STEMPEL} — keine neuen Schäden festgestellt`;
+/** Le proces-verbal que S113 a signe dans CE processus (be-montieren joue
+ *  toutes les ancres du profil sur une seule page) : S114 le revoque. Null
+ *  quand S113 n a pas joue : S114 signe alors le sien d abord. */
+let S113_PV = null;
 
-  //  ② L ÜBERNAHME : on bascule, on ATTEND, on lit — trois appels.
-  out.seg_uebernahme = await sheetSegSetzen(page, 0);
-  await warten(900);
-  const ue = await sheetLesen(page);
-  out.uebernahme = ue && { seg: ue.seg, knopf: ue.knopf, okrows: ue.okrows };
-  out.uebernahme_gewaehlt = !!(ue && ue.seg && ue.seg[0] && ue.seg[0].gewaehlt);
-
-  //  ③ LA RÜCKGABE : meme protocole, pour dire ce que l ecran offrirait si le
-  //     lot avait un vehicule a lui.
-  out.seg_rueckgabe = await sheetSegSetzen(page, 1);
-  await warten(900);
-  const rg = await sheetLesen(page);
-  out.rueckgabe = rg && { seg: rg.seg, knopf: rg.knopf, okrows: rg.okrows };
-  out.rueckgabe_gewaehlt = !!(rg && rg.seg && rg.seg[1] && rg.seg[1].gewaehlt);
-
-  out.geschlossen = await sheetSchliessen(page);
-  return { ...out, ok: true };
+/** La carte « BE-FP1 A » de l ecran « Auto ↔ Mitarbeiter » et son conducteur
+ *  (la VALEUR du select, l identifiant, jamais le libelle traduit). */
+async function pruefwagenLage(page, o) {
+  const nav = await zurAnsicht(page, o, "Auto ↔ Mitarbeiter", "fzzuord");
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  let karte = null;
+  for (let i = 0; i < 30 && !karte; i++) { karte = await karteLesen(page, PRUEFWAGEN); if (!karte) await warten(500); }
+  if (!karte) return { ok: false, grund: `l ecran « Auto ↔ Mitarbeiter » ne porte aucune carte « ${PRUEFWAGEN} » 15 s apres l arrivee` };
+  if (!karte.fahrer_select) return { ok: false, karte, grund: `la carte « ${PRUEFWAGEN} » ne porte pas le select « Aktueller Fahrer » : le conducteur n est pas lisible` };
+  return { ok: true, karte, fahrer_id: karte.fahrer_select.wert || null, fahrer_label: karte.fahrer_select.label || null };
 }
 
-//  CE QUI SIGNAIT EST PARTI (17.09). Deux fonctions vivaient ici :
-//  `rueckgabeSchreiben`, qui remplissait cinq champs par leur LIBELLE TRADUIT
-//  sans jamais tester le resultat, inventait un compteur de 150 012 km quand
-//  la fiche n en portait aucun, et cliquait le bouton contraignant ; et
-//  `protokollAnlegenAmSchirm`, qui en faisait la PRECONDITION du retrait.
-//  Les deux ecrivaient sur un vehicule du monde. Elles sont retirees, pas
-//  corrigees : ce lot ne possede aucun vehicule sur lequel elles seraient
-//  legitimes (en-tete, « DEUX ANCRES NE SIGNENT PLUS RIEN »).
+/** Ouvre la fiche du proces-verbal de « BE-FP1 A » (« 📝 » de SA carte), pose
+ *  le conducteur du lot et signe `art` (a defaut, l art sur lequel la fiche
+ *  s ouvre : `startArt`, FahrzeugProtokollSheet l.25). Rend ce que la fiche a
+ *  dit ; referme la fiche sur tout chemin d echec. */
+async function pvSignieren(page, o, g, { art = null, was }) {
+  const FAHRER = fahrerWaehlen(g);
+  if (!FAHRER.id) return { ok: false, gesperrt: true, grund: FAHRER.grund };
+  const nav = await zurAnsicht(page, o, "Auto ↔ Mitarbeiter", "fzzuord");
+  if (!nav.ok) return { ok: false, gesperrt: true, grund: nav.grund };
+  const klick = await karteKnopf(page, PRUEFWAGEN, "📝");
+  if (!klick.ok) return { ok: false, gesperrt: true, klick, grund: klick.grund };
+  let sheet = null;
+  for (let i = 0; i < 30 && !sheet; i++) { sheet = await FP4.sheetLesen(page); if (!sheet) await warten(400); }
+  if (!sheet) return { ok: false, klick, grund: `« 📝 » de la carte « ${PRUEFWAGEN} » n a monte aucune fiche de proces-verbal en 12 s` };
+  if (!String(sheet.titel || "").includes(PRUEFWAGEN)) {
+    await sheetSchliessen(page);
+    return { ok: false, sheet, grund: `la fiche ouverte porte « ${sheet.titel} », pas « ${PRUEFWAGEN} » : rien n est signe` };
+  }
+  const startArt = sheet.seg && sheet.seg[0] && sheet.seg[0].gewaehlt ? "uebernahme" : "rueckgabe";
+  const ziel = art || startArt;
+  const gesetzt = await sheetFahrerSetzen(page, FAHRER.name);
+  if (!gesetzt.ok) { await sheetSchliessen(page); return { ok: false, gesperrt: true, startArt, grund: gesetzt.grund }; }
+  await warten(900);
+  const pv = await FP4.protokollSchreiben(page, { art: ziel, notiz: pvNotiz(was, g), kmPlus: 7,
+    kmOhnePlancher: PRUEFWAGEN_START_KM, maengel: pvMaengel() });
+  if (!pv.ok && (await FP4.sheetLesen(page))) await sheetSchliessen(page);
+  return { ...pv, startArt, art: ziel, fahrer: { id: FAHRER.id, name: FAHRER.name } };
+}
+
+/** LA RELECTURE D UN PROCES-VERBAL, APRES RECHARGEMENT : la derniere ligne
+ *  VALIDE de « BE-FP1 A » au tableau (le plus recent d abord, ProtokollListe
+ *  l.1113) est de cet art, de ce conducteur, a ce compteur ; et la carte du
+ *  vehicule nomme le conducteur apres une Übernahme, personne apres une
+ *  Rückgabe. */
+async function pvRelesen(page, o, { art, km, fahrer }) {
+  const neu = await neuLaden(page);
+  if (!neu.ok) return { ok: false, grund: neu.grund, schreibungen: neu.schreibungen };
+  const nav = await zurAnsicht(page, o, "Übergabe-Protokolle", "fzprotokoll");
+  if (!nav.ok) return { ok: false, grund: nav.grund };
+  let zeile = null, tabelle = null;
+  for (let i = 0; i < 40; i++) {
+    tabelle = await protokollZeilen(page, PRUEFWAGEN);
+    const eigene = ((tabelle && tabelle.zeilen) || []).filter((z) => z.zellen[1] === PRUEFWAGEN && !z.widerrufen_chip);
+    zeile = eigene[0] || null;
+    if (zeile && String(zeile.zellen[4]) === String(km)) break;
+    await warten(1000);
+  }
+  const pfeil = art === "uebernahme" ? "➡" : "↩";
+  const passt = !!zeile && String(zeile.zellen[2]).includes(pfeil) && zeile.zellen[3] === fahrer.name && String(zeile.zellen[4]) === String(km);
+  const lage = await pruefwagenLage(page, o);
+  const halterSoll = art === "uebernahme" ? fahrer.id : null;
+  const halterPasst = lage.ok && (lage.fahrer_id || null) === halterSoll;
+  return { ok: passt && halterPasst, schreibungen: neu.schreibungen, zeile, halter: lage.ok ? lage.fahrer_id : null,
+    grund: !passt
+      ? `apres rechargement, la derniere ligne valide de « ${PRUEFWAGEN} » n est pas celle signee (attendu ${pfeil} · ${fahrer.name} · ${km} km ; lu ${zeile ? zeile.zellen.slice(0, 5).join(" | ") : "aucune ligne"})`
+      : !halterPasst ? `la ligne est au tableau, mais la carte « ${PRUEFWAGEN} » nomme « ${lage.fahrer_label || lage.grund || "personne"} » : attendu ${halterSoll ? fahrer.name : "personne"}` : undefined };
+}
+
+/** Clique « ↩ Widerrufen » dans la ligne VALIDE la plus recente de
+ *  « BE-FP1 A » — et seulement si elle porte ce conducteur et ce compteur :
+ *  la ligne est designee par la cellule Fahrzeug (egalite) et verifiee dans
+ *  le MEME evaluate que le clic. */
+const widerrufKlick = (page, { kennzeichen, maName, km }) => page.evaluate(({ kennzeichen, maName, km }) => {
+  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")]
+    .find((s) => nn((s.querySelector(".sec-n") || {}).innerText) === "📝" && s.querySelector("table"));
+  if (!sec) return { ok: false, grund: "le tableau des proces-verbaux n est pas rendu" };
+  const tr = [...sec.querySelectorAll("table tbody tr")].find((x) => {
+    const td = [...x.querySelectorAll("td")];
+    return nn((td[1] || {}).innerText) === kennzeichen && !x.querySelector(".kf-chip.rot");
+  });
+  if (!tr) return { ok: false, grund: `aucune ligne valide de « ${kennzeichen} »` };
+  const td = [...tr.querySelectorAll("td")].map((x) => nn(x.innerText));
+  if (td[3] !== maName || td[4] !== String(km)) return { ok: false, zellen: td.slice(0, 5), grund: `la ligne valide la plus recente de « ${kennzeichen} » porte « ${td[3]} · ${td[4]} km », pas « ${maName} · ${km} km »` };
+  const b = [...tr.querySelectorAll("button")].find((x) => nn(x.innerText).includes("↩") && !x.disabled);
+  if (!b) return { ok: false, zellen: td.slice(0, 5), grund: "la ligne n offre aucun « ↩ Widerrufen » actif" };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, zellen: td.slice(0, 5) };
+}, { kennzeichen, maName, km });
+
+/** La boite du retrait (`ProtokollListe#widerrufen`, FuhrparkBereich.jsx
+ *  l.1097-1103) : LUE avant d etre servie. Son texte est
+ *  « <Kennzeichen> · <maName> · <km> km » ; s il nomme autre chose, on
+ *  ANNULE (rien ne part) et on le dit. */
+async function widerrufBoxPruefen(page, { kennzeichen, maName, km }) {
+  let box = null;
+  for (let i = 0; i < 40 && !box; i++) {
+    box = await page.evaluate(() => {
+      const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = document.querySelector(".modal.frage-box");
+      return b ? { text: nn((b.querySelector(".frage-t") || {}).innerText), ganz: nn(b.innerText).slice(0, 300) } : null;
+    });
+    if (!box) await warten(300);
+  }
+  if (!box) return { ok: false, grund: "« ↩ Widerrufen » a ete clique et aucune boite ne s est ouverte" };
+  const soll = `${kennzeichen} · ${maName} · ${km} km`;
+  if (!box.text.includes(soll) && !box.ganz.includes(soll)) {
+    await page.evaluate(() => { const b = document.querySelector(".modal.frage-box .m-actions .btn-ghost"); if (b) b.click(); });
+    return { ok: false, box, grund: `la boite du retrait nomme « ${box.text || box.ganz} », pas « ${soll} » : annulee, rien n est revoque` };
+  }
+  return { ok: true, box };
+}
 
 // ============================================================
 //  LA TABLE DES GESTES
@@ -910,88 +988,63 @@ export const GESTE = {
   //  S113 · Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll
   //  unterschreiben.
   //
-  //  Le document nomme l ecran « Zuordnung » et le bouton « 📝 Übergabe/
-  //  Rückgabe-Protokoll (unterschreiben) » : c est ZuordnungTab l.1321, mot
-  //  pour mot. On y va, on OUVRE la fiche, on MESURE ses deux serrures — et
-  //  on ne signe pas.
+  //  24.09.2026 — L ANCRE SIGNE, SUR LE VEHICULE D ESSAI DU BLOC. Jusqu ici
+  //  elle ouvrait la fiche d AB-VT 2608 (attribue a m07 dans le monde), la
+  //  mesurait et rendait BLOCKED « precondition a fabriquer : un vehicule
+  //  cree par ce lot, un conducteur a lui seul, un premier releve ». Les
+  //  trois existent : « BE-FP1 A » (lot 1, `fahrzeugSichern`), son conducteur
+  //  (`fahrerWaehlen`, m02 au 07.10) et son permis (`fuehrerscheinSichern`),
+  //  repris ici avant tout geste ; le premier releve est `PRUEFWAGEN_START_KM`
+  //  (voir plus haut) tant que la voiture n a aucun proces-verbal valide.
   //
-  //  POURQUOI L ANCRE NE SIGNE PAS, ET RESTE DANS LA TABLE. Signer ici ne
-  //  serait pas jouer une fonction sur une piece du lot : ce serait defaire
-  //  une piece du monde.
-  //   · AB-VT 2608 est attribue a m07 par `fahrzeugZuordnung` dans le monde
-  //     seme de la campagne. `protokollAnlegen` en art `rueckgabe` pose
-  //     `mitarbeiterId: null` et FERME la periode ouverte de m07, avec son
-  //     cachet `beendetVon` / `beendetAm` (repository.js l.1021, via
-  //     `zuordnungenAktualisiert`).
-  //   · Le retrait ne la rouvre pas : `protokollWiderrufen` (l.1123) pousse
-  //     une periode NEUVE. Il n existe AUCUN chemin, ni a l ecran ni au
-  //     depot, qui remette la periode d origine dans l etat ou on l a
-  //     trouvee. La restitution « atomique » qu on aurait pu enchainer ici
-  //     ne rendrait donc pas le parc tel qu on l a pris, et elle ne tiendrait
-  //     de toute facon dans AUCUN chemin de sortie (un FAIL de navigation
-  //     apres la signature laisserait m07 sans voiture).
-  //   · Le compteur, enfin, se poserait au hasard : le monde n ecrit de km
-  //     nulle part (ni sur la fiche vehicule, ni dans `kfzKosten`) et
-  //     `.fz-prot-kmvor` n existe qu apres un premier proces-verbal. Le
-  //     nombre deviendrait le plancher permanent d un vehicule reel.
-  //
-  //  CE QUI EST MESURE, PARCE QUE RIEN DE TOUT CELA N EXIGE D ECRIRE : la
-  //  carte et son conducteur, le tableau des proces-verbaux, l ouverture de
-  //  la fiche, l ABSENCE de plancher de compteur, et la SERRURE de
-  //  l Übernahme (la ligne 🪪 et le `title` du bouton ferme) — lue en trois
-  //  appels separes, apres avoir pose le nom du conducteur, faute de quoi
-  //  `(ma || maName)` est faux et le bouton resterait ouvert sans motif.
-  //  Puis la fiche est refermee : son etat React local part avec elle.
+  //  LE GESTE : ouvrir la fiche par « 📝 » de SA carte (ZuordnungTab,
+  //  FuhrparkBereich.jsx l.1350), y nommer le conducteur, signer l art sur
+  //  lequel la fiche s ouvre (`startArt` : Übernahme si la voiture est
+  //  libre, Rückgabe si elle est dans la main du conducteur). Une voiture
+  //  dans la main d un AUTRE rend BLOCKED sans rien ouvrir.
+  //  LA PREUVE : apres rechargement, la derniere ligne valide de
+  //  « BE-FP1 A » au tableau est de cet art, de ce conducteur, a ce compteur,
+  //  et la carte nomme le conducteur (Übernahme) ou personne (Rückgabe).
+  //  CE QUI RESTE : un proces-verbal de plus sur « BE-FP1 A » ; S114, joue
+  //  plus loin dans le meme lauf, le revoque et rend la voiture a la main
+  //  d avant (`mitarbeiterIdVorher`, repository.js#protokollWiderrufen).
   // ----------------------------------------------------------
   "fuhrpark-protokoll-unterschreiben": async (page, o, g) => {
-    const kennzeichen = kz("protokoll");
-    const lu = { anker: "fuhrpark-protokoll-unterschreiben", fahrzeug: kennzeichen,
-      fahrer_soll: maName(fahrerVon(FZ.protokoll)), schreibt_nichts: true };
+    const FAHRER = fahrerWaehlen(g);
+    const lu = { anker: "fuhrpark-protokoll-unterschreiben", fahrzeug: PRUEFWAGEN, fahrer: FAHRER.name, stempel: STEMPEL };
+    if (!FAHRER.id) return { statut: "BLOCKED", lu, grund: FAHRER.grund };
     await toastsHorchen(page);
-    const nav = await zurAnsicht(page, o, "Auto ↔ Mitarbeiter", "fzzuord");
-    lu.navigation = nav;
-    if (!nav.ok) return { statut: "BLOCKED", lu, grund: nav.grund };
+    const fz = await fahrzeugSichern(page, o, g, PRUEFWAGEN, BASIS_FAHRZEUG(g));
+    lu.fahrzeug_gesichert = { ok: fz.ok, schon: fz.schon };
+    if (!fz.ok) return { statut: "BLOCKED", lu, grund: `vehicule d essai « ${PRUEFWAGEN} » absent (lot fuhrpark-1) : ${fz.grund}` };
+    const fs = await fuehrerscheinSichern(page, o, g);
+    lu.fuehrerschein = { ok: fs.ok, schon: fs.schon };
+    if (!fs.ok) return { statut: "BLOCKED", lu, grund: `permis du conducteur ${FAHRER.name} (lot fuhrpark-1) : ${fs.grund}` };
 
-    lu.karte = await karteLesen(page, kennzeichen);
-    if (!lu.karte) return { statut: "BLOCKED", lu,
-      grund: `l ecran « Auto ↔ Mitarbeiter » ne porte aucune carte pour ${kennzeichen}` };
-    lu.fahrer_am_schirm = fahrerAufKarte(lu.karte);
-    lu.protokolle = await protokollZeilen(page, kennzeichen);
+    const lage = await pruefwagenLage(page, o);
+    lu.vorher = lage.ok ? { fahrer_id: lage.fahrer_id, fahrer: lage.fahrer_label } : lage;
+    if (!lage.ok) return { statut: "BLOCKED", lu, grund: lage.grund };
+    if (lage.fahrer_id && lage.fahrer_id !== FAHRER.id) {
+      return { statut: "BLOCKED", lu,
+        grund: `« ${PRUEFWAGEN} » est dans la main de « ${lage.fahrer_label} », pas du conducteur du lot (${FAHRER.name}) : `
+          + "signer une Übernahme la lui retirerait (protokollAnlegen n a pas de garde de detenteur de ce cote-la), "
+          + "une Rückgabe fermerait sa periode. Ce lot ne defait pas une attribution qu il n a pas posee" };
+    }
 
-    //  LA FICHE EST OUVERTE ET MESUREE — jamais signee.
-    lu.fiche = await sheetVermessen(page, {
-      kennzeichen, muster: "📝",
-      fahrer: lu.fahrer_am_schirm || lu.fahrer_soll || null,
-    });
-    if (!lu.fiche.ok) return { statut: "BLOCKED", lu,
-      grund: `la fiche du proces-verbal n a pas pu etre ouverte ni mesuree : ${lu.fiche.grund}` };
-    lu.km_plancher = lu.fiche.km_plancher;
-    lu.uebernahme_serrure = lu.fiche.uebernahme;
-    lu.rueckgabe_angeboten = lu.fiche.rueckgabe && lu.fiche.rueckgabe.knopf;
-
-    //  Le refus de l Übernahme est un FAIT DE L ECRAN, consigne, jamais
-    //  transforme en verdict : un permis pose par le lot 3 l ouvrirait
-    //  legitimement, et ce ne serait pas un defaut.
-    const ue = (lu.fiche.uebernahme || {}).knopf || null;
-    lu.uebernahme_gesperrt = ue ? ue.aus : null;
-    lu.uebernahme_motiv = ue ? (ue.titel || null) : null;
-    lu.fuehrerschein_zeile = ((lu.fiche.uebernahme || {}).okrows || [])
-      .find((z) => String(z).includes("🪪")) || null;
-
-    return { statut: "BLOCKED", lu,
-      grund: `l ecran offre bien le geste (la fiche s ouvre, son bandeau porte ses deux arts, `
-        + `${lu.uebernahme_gesperrt === true ? "l Übernahme est fermee : « " + (lu.uebernahme_motiv || "sans motif affiche") + " »"
-          : "l Übernahme est ouverte"}), mais CE LOT NE SIGNE PAS SUR ${kennzeichen} : `
-        + `le vehicule appartient au monde de la campagne et il est attribue a `
-        + `« ${lu.fahrer_am_schirm || lu.fahrer_soll || "un conducteur"} ». Une Rückgabe fermerait sa `
-        + `periode de Zuordnung avec un cachet definitif (repository.js l.1021), et le retrait ne la `
-        + `rouvre pas : il en pousse une NEUVE (l.1123). Aucun chemin ne rend le parc tel qu on l a `
-        + `pris. S y ajoute l absence de tout releve de compteur : la fiche ne porte pas `
-        + `« 📍 Zuletzt eingetragen » (${lu.km_plancher == null ? "plancher absent" : lu.km_plancher + " km"}), `
-        + `et le monde n ecrit de km ni sur la fiche vehicule ni dans les Kfz-Kosten — le nombre pose `
-        + `serait un pari grave au dossier. PRECONDITION A FABRIQUER PAR LE PUPITRE : un vehicule `
-        + `cree par ce lot (ancre \`fuhrpark-fahrzeug-anlegen\`, lot 1), un conducteur attribue a `
-        + `lui seul, et un premier releve de compteur. Rien n a ete ecrit par cette ancre.` };
+    const pv = await pvSignieren(page, o, g, { art: null, was: "S113 protokoll-unterschreiben" });
+    lu.pv = { ok: pv.ok, startArt: pv.startArt, art: pv.art, km: pv.km, km_plancher: pv.km_plancher,
+      km_depart_declare: pv.km_depart_declare, signatur: pv.signatur, klick: pv.klick, toasts: pv.toasts, fehler: pv.fehler };
+    if (!pv.ok) {
+      return { statut: pv.gesperrt ? "BLOCKED" : "FAIL", lu,
+        grund: `${pv.art === "rueckgabe" ? "Rückgabe" : "Übernahme"} de « ${PRUEFWAGEN} » pour ${FAHRER.name} : ${pv.grund}` };
+    }
+    const relu = await pvRelesen(page, o, { art: pv.art, km: pv.km, fahrer: pv.fahrer });
+    lu.relecture = relu;
+    if (!relu.ok) return { statut: "FAIL", lu, grund: relu.grund };
+    S113_PV = { art: pv.art, km: pv.km, fahrer: pv.fahrer };
+    lu.laesst_im_monde = `un proces-verbal ${pv.art === "uebernahme" ? "➡ Übernahme" : "↩ Rückgabe"} de ${FAHRER.name} sur « ${PRUEFWAGEN} » `
+      + `a ${pv.km} km ; fuhrpark-protokoll-widerrufen (S114) le revoque dans le meme lauf`;
+    return { statut: "PASS", lu };
   },
 
   // ----------------------------------------------------------
@@ -1212,13 +1265,13 @@ export const GESTE = {
     //  LA CIBLE EST CHOISIE PAR SA MARQUE, JAMAIS PAR SA POSITION. Une
     //  demande du monde repondue ne se rouvre pas : le lot ne touche que ce
     //  qu il reconnait pour sien.
-    lu.marke = MARKE;
-    const eigene = lu.vorher.karten.filter((k) => String(k.grund || "").toUpperCase().includes(MARKE));
+    lu.marke = [MARKE, BLOC_MOTIF];
+    const eigene = lu.vorher.karten.filter((k) => traegtLotMarke(k.grund));
     lu.eigene_anfragen = eigene.length;
     lu.fremde_anfragen = lu.vorher.karten.length - eigene.length;
     if (!eigene.length) return { statut: "BLOCKED", lu,
       grund: `la section « 🙋 FAHRZEUG-ANFRAGEN DER MITARBEITER » porte ${lu.vorher.karten.length} demande(s) `
-        + `ouverte(s), mais AUCUNE ne porte la marque « ${MARKE} » dans son motif : ce sont des demandes de `
+        + `ouverte(s), mais AUCUNE ne porte la marque « ${MARKE} » ni le motif « ${BLOC_MOTIF}… » : ce sont des demandes de `
         + "la campagne. `fahrzeugAnfrageErledigen` (repository.js l.980) pose `status: \"erledigt\"` et il "
         + "n existe aucune porte pour rouvrir une demande — y repondre la consommerait sans retour, et "
         + "sonnerait chez son auteur. Le profil fuhrpark n a par ailleurs AUCUNE porte pour en poser une "
@@ -1233,7 +1286,7 @@ export const GESTE = {
     if (!ziel.knopf) return { statut: "BLOCKED", lu,
       grund: `la demande « ${ziel.titel} » est rendue mais ne porte aucun bouton « ✓ Beantworten » actif` };
 
-    const geklickt = await page.evaluate((marke) => {
+    const geklickt = await page.evaluate(({ marke, motif }) => {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => /FAHRZEUG-ANFRAGEN|🙋/.test(nn((s.querySelector(".sec-h") || {}).innerText)));
@@ -1241,15 +1294,15 @@ export const GESTE = {
       //  LE VERROU DE SURETE, REPETE DANS LA PAGE : on ne clique que sur une
       //  carte dont le motif porte la marque du lot.
       const it = [...sec.querySelectorAll(".kf-item")]
-        .find((x) => nn((x.querySelector(".kf-item-g") || {}).innerText).toUpperCase().includes(marke));
-      if (!it) return { ok: false, grund: `aucune carte dont le motif porte « ${marke} »` };
+        .find((x) => { const g = nn((x.querySelector(".kf-item-g") || {}).innerText).toUpperCase(); return g.includes(marke) || g.includes(motif); });
+      if (!it) return { ok: false, grund: `aucune carte dont le motif porte « ${marke} » ou « ${motif}… »` };
       const b = [...it.querySelectorAll("button")].find((x) => nn(x.innerText).includes("✓") && !x.disabled);
       if (!b) return { ok: false, grund: "la carte du lot n offre aucun « ✓ Beantworten » actif" };
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
         grund_der_karte: nn((it.querySelector(".kf-item-g") || {}).innerText).slice(0, 120) };
-    }, MARKE);
+    }, { marke: MARKE, motif: BLOC_MOTIF });
     lu.geklickt = geklickt;
     if (!geklickt.ok) return { statut: "BLOCKED", lu, grund: geklickt.grund };
 
@@ -1300,70 +1353,106 @@ export const GESTE = {
   //  S114 · Übergabe-Protokolle › ↩ Protokoll widerrufen.
   //
   //  Le retrait NE SUPPRIME PAS : il marque, avec motif obligatoire, et remet
-  //  le vehicule dans la main d avant.
+  //  le vehicule dans la main d avant (`mitarbeiterIdVorher`).
   //
-  //  POURQUOI CETTE ANCRE NE REVOQUE RIEN, ET RESTE DANS LA TABLE.
-  //   · UNE RECETTE NE RECONNAIT PAS SES PROPRES PIECES DANS CE TABLEAU.
-  //     `ProtokollListe` (l.1096) rend neuf colonnes : Datum, Fahrzeug, Art,
-  //     Mitarbeiter, km, Tank, Ort, Hinweis, Aktionen. Ni le Zustand, ni les
-  //     Mängel, ni aucun champ libre n y paraissent : rien, dans une ligne,
-  //     ne dit QUI l a posee. Le code d avant prenait « la premiere ligne de
-  //     ce vehicule qui offre le bouton et n est pas deja revoquee » — donc,
-  //     des qu un proces-verbal de la campagne existait, LUI. Et le retrait
-  //     est sans retour : `if (p.widerrufen) return p;` est idempotent, et
-  //     aucune porte ne deverrouille. Il reecrit en outre
-  //     `fahrzeuge[].mitarbeiterId`, pousse une periode de Zuordnung, ecrit
-  //     au Verlauf et sonne chez le Mitarbeiter dont le dossier change.
-  //   · LE PROCES-VERBAL NE PEUT PAS NON PLUS ETRE FABRIQUE : le signer
-  //     defait la Zuordnung du monde (voir l ancre S113 ci-dessus).
-  //   · Le code d avant transportait par surcroit l index `i`, calcule sur le
-  //     tableau COMPLET (les 60 derniers proces-verbaux de TOUS les
-  //     vehicules), pour indexer ensuite la liste FILTREE sur un seul
-  //     Kennzeichen : le clic tombait sur une autre ligne que celle mesuree.
-  //
-  //  CE QUI EST MESURE SANS RIEN ECRIRE : le tableau, ses lignes pour ce
-  //  vehicule, les pastilles `.kf-chip.rot` deja posees avec leur `title`, et
-  //  le fait que ce profil SE VOIE offrir « ↩ Widerrufen » — c est le bord de
-  //  la fiche (« un role Kraftstoff NE VOIT PAS le bouton »), et il se lit
-  //  sans cliquer.
+  //  24.09.2026 — L ANCRE REVOQUE, ET SEULEMENT UN PROCES-VERBAL DE CE LAUF.
+  //  Elle ne revoquait rien : aucune colonne du tableau ne dit qui a pose une
+  //  ligne, et un proces-verbal de la campagne ne se rend pas. Elle revoque
+  //  desormais le proces-verbal que CE lauf vient de signer sur « BE-FP1 A » :
+  //  celui de S113 quand S113 a joue dans le meme processus (`S113_PV`), sinon
+  //  celui qu elle signe elle-meme d abord (meme geste que S113, meme
+  //  relecture). La ligne est designee par sa plaque, son conducteur et son
+  //  compteur, verifies dans le meme evaluate que le clic ; la boite est LUE
+  //  avant d etre servie (« <plaque> · <conducteur> · <km> km ») et annulee si
+  //  elle nomme autre chose ; le motif est la signature du lot.
+  //  LA PREUVE, apres rechargement : la ligne porte la pastille
+  //  `.kf-chip.rot` « widerrufen » dont le `title` porte ce motif, et la carte
+  //  du vehicule est revenue a la main d avant (le conducteur du lot apres le
+  //  retrait d une Rückgabe ; personne ou lui apres celui d une Übernahme —
+  //  jamais un tiers).
+  //  CE QUI RESTE : la ligne revoquee au tableau (« un statut ne disparait
+  //  pas »), et la voiture dans l etat ou S113 l avait trouvee.
   // ----------------------------------------------------------
   "fuhrpark-protokoll-widerrufen": async (page, o, g) => {
-    const kennzeichen = kz("protokoll");
-    const lu = { anker: "fuhrpark-protokoll-widerrufen", fahrzeug: kennzeichen, schreibt_nichts: true };
+    const FAHRER = fahrerWaehlen(g);
+    const lu = { anker: "fuhrpark-protokoll-widerrufen", fahrzeug: PRUEFWAGEN, fahrer: FAHRER.name, stempel: STEMPEL };
+    if (!FAHRER.id) return { statut: "BLOCKED", lu, grund: FAHRER.grund };
     await toastsHorchen(page);
+
+    // 1. LE PROCES-VERBAL A REVOQUER : celui de S113 dans ce processus, sinon le sien.
+    let ziel = S113_PV;
+    lu.quelle = ziel ? "S113 de ce lauf" : "pose par cette ancre";
+    if (!ziel) {
+      const fz = await fahrzeugSichern(page, o, g, PRUEFWAGEN, BASIS_FAHRZEUG(g));
+      if (!fz.ok) return { statut: "BLOCKED", lu, grund: `vehicule d essai « ${PRUEFWAGEN} » absent (lot fuhrpark-1) : ${fz.grund}` };
+      const fs = await fuehrerscheinSichern(page, o, g);
+      if (!fs.ok) return { statut: "BLOCKED", lu, grund: `permis du conducteur ${FAHRER.name} (lot fuhrpark-1) : ${fs.grund}` };
+      const lage = await pruefwagenLage(page, o);
+      lu.vorher = lage.ok ? { fahrer_id: lage.fahrer_id, fahrer: lage.fahrer_label } : lage;
+      if (!lage.ok) return { statut: "BLOCKED", lu, grund: lage.grund };
+      if (lage.fahrer_id && lage.fahrer_id !== FAHRER.id) {
+        return { statut: "BLOCKED", lu,
+          grund: `« ${PRUEFWAGEN} » est dans la main de « ${lage.fahrer_label} », pas du conducteur du lot : ce lot n y signe ni n y revoque rien` };
+      }
+      const pv = await pvSignieren(page, o, g, { art: null, was: "S114 widerrufen (precondition)" });
+      lu.precondition = { ok: pv.ok, art: pv.art, km: pv.km, km_depart_declare: pv.km_depart_declare, toasts: pv.toasts, fehler: pv.fehler };
+      if (!pv.ok) return { statut: pv.gesperrt ? "BLOCKED" : "FAIL", lu, grund: `precondition (proces-verbal a revoquer) : ${pv.grund}` };
+      const relu = await pvRelesen(page, o, { art: pv.art, km: pv.km, fahrer: pv.fahrer });
+      lu.precondition.relecture = relu;
+      if (!relu.ok) return { statut: "FAIL", lu, grund: `precondition (proces-verbal a revoquer) : ${relu.grund}` };
+      ziel = { art: pv.art, km: pv.km, fahrer: pv.fahrer };
+    }
+    lu.ziel = ziel;
+
+    // 2. LE CLIC, DANS LA LIGNE DE CE PROCES-VERBAL.
     const nav = await zurAnsicht(page, o, "Übergabe-Protokolle", "fzprotokoll");
     lu.navigation = nav;
     if (!nav.ok) return { statut: "BLOCKED", lu, grund: nav.grund };
+    const vorher = await protokollZeilen(page, PRUEFWAGEN);
+    lu.tabelle_vorher = vorher ? { kopf: vorher.kopf, alle: vorher.alle, zeilen: vorher.zeilen.length } : null;
+    if (!vorher) return { statut: "FAIL", lu, grund: "le tableau des proces-verbaux n est pas rendu alors que ce lauf vient d en signer un" };
+    const klick = await widerrufKlick(page, { kennzeichen: PRUEFWAGEN, maName: ziel.fahrer.name, km: ziel.km });
+    lu.klick = klick;
+    if (!klick.ok) return { statut: "FAIL", lu, grund: klick.grund };
+    const box = await widerrufBoxPruefen(page, { kennzeichen: PRUEFWAGEN, maName: ziel.fahrer.name, km: ziel.km });
+    lu.box = box;
+    if (!box.ok) return { statut: "FAIL", lu, grund: box.grund };
+    const motiv = lotGrund("fuhrpark-protokoll-widerrufen", pvTag(g));
+    lu.dialog = await frageAntworten(page, { text: motiv, anker: "fuhrpark-protokoll-widerrufen" });
+    if (!lu.dialog.da || lu.dialog.grund) return { statut: "FAIL", lu, grund: `la boite du retrait n a pas pu etre servie : ${lu.dialog.grund || "absente"}` };
 
-    lu.tabelle = await protokollZeilen(page, kennzeichen);
-    const zeilen = (lu.tabelle && lu.tabelle.zeilen) || [];
-    lu.zeilen_dieses_fahrzeugs = zeilen.length;
-    lu.zeilen_gesamt = (lu.tabelle && lu.tabelle.alle) || 0;
-    lu.bietet_widerruf = zeilen.some((z) => z.bietet_widerruf);
-    lu.schon_widerrufen = zeilen.filter((z) => z.widerrufen_chip)
-      .map((z) => ({ chip: z.widerrufen_chip, titel: z.widerrufen_titel }));
-    //  Aucune ligne ne porte de marque d auteur : on le MESURE au lieu de
-    //  l affirmer, en cherchant la marque du lot dans le texte des lignes.
-    lu.eine_zeile_traegt_die_marke = zeilen.some((z) => String(z.text).includes(MARKE));
-
-    if (!lu.tabelle) return { statut: "BLOCKED", lu,
-      grund: "le tableau « ÜBERGABE / RÜCKGABE — PROTOKOLLE » n est pas rendu : `ProtokollListe` l.1084 "
-        + "ne le monte que s il existe au moins un proces-verbal" };
-
-    return { statut: "BLOCKED", lu,
-      grund: `le tableau est bien la (${lu.zeilen_gesamt} ligne(s), dont ${lu.zeilen_dieses_fahrzeugs} pour `
-        + `${kennzeichen}) et ce profil ${lu.bietet_widerruf ? "SE VOIT offrir" : "ne se voit PAS offrir"} `
-        + `« ↩ Widerrufen », mais CE LOT NE REVOQUE RIEN. Aucune des neuf colonnes de ProtokollListe `
-        + `(Datum, Fahrzeug, Art, Mitarbeiter, km, Tank, Ort, Hinweis, Aktionen) ne porte de marque `
-        + `d auteur : une recette ne peut pas distinguer a l ecran un proces-verbal qu elle aurait pose `
-        + `d un proces-verbal de la campagne. Revoquer « le premier qui offre le bouton » detruirait une `
-        + `piece du monde sans retour possible (repository.js l.1126 : « if (p.widerrufen) return p; », `
-        + `aucune porte ne deverrouille), reecrirait « qui conduisait quoi » et sonnerait chez le `
-        + `Mitarbeiter concerne. Et la precondition ne peut pas etre fabriquee : signer un proces-verbal `
-        + `sur ${kennzeichen} fermerait la periode de Zuordnung du monde (voir `
-        + `\`fuhrpark-protokoll-unterschreiben\`). PRECONDITION A FABRIQUER PAR LE PUPITRE : un vehicule `
-        + `du lot, un conducteur a lui, un releve de compteur — puis S113 signe et cette ancre revoque `
-        + `CE proces-verbal-la, reconnu par son compteur et par sa date. Rien n a ete ecrit par cette ancre.` };
+    // 3. L EFFET, APRES RECHARGEMENT.
+    await warten(1200);
+    lu.toasts = await toastsHolen(page).catch(() => []);
+    const neu = await neuLaden(page);
+    lu.neu_geladen = neu;
+    if (!neu.ok) return { statut: "FAIL", lu, grund: neu.grund };
+    const nav2 = await zurAnsicht(page, o, "Übergabe-Protokolle", "fzprotokoll");
+    if (!nav2.ok) return { statut: "FAIL", lu, grund: `retrait confirme mais l ecran n est pas atteint : ${nav2.grund}` };
+    let zeile = null;
+    for (let i = 0; i < 40 && !zeile; i++) {
+      const t = await protokollZeilen(page, PRUEFWAGEN);
+      zeile = ((t && t.zeilen) || []).find((z) => z.zellen[1] === PRUEFWAGEN && z.zellen[3] === ziel.fahrer.name
+        && String(z.zellen[4]) === String(ziel.km) && z.widerrufen_chip && String(z.widerrufen_titel || "").includes(motiv)) || null;
+      if (!zeile) await warten(1000);
+    }
+    lu.zeile_nachher = zeile;
+    if (!zeile) {
+      return { statut: "FAIL", lu,
+        grund: `apres rechargement, aucune ligne « ${PRUEFWAGEN} · ${ziel.fahrer.name} · ${ziel.km} km » ne porte la pastille « widerrufen » `
+          + `dont le motif est « ${motiv} »${(lu.toasts || []).length ? ` (toasts : ${JSON.stringify(lu.toasts.map((t) => t.text))})` : ""}` };
+    }
+    const lage = await pruefwagenLage(page, o);
+    lu.nachher = lage.ok ? { fahrer_id: lage.fahrer_id, fahrer: lage.fahrer_label } : lage;
+    const erlaubt = ziel.art === "rueckgabe" ? [FAHRER.id] : [null, FAHRER.id];
+    if (!lage.ok || !erlaubt.includes(lage.fahrer_id || null)) {
+      return { statut: "FAIL", lu,
+        grund: `la ligne est revoquee, mais la carte « ${PRUEFWAGEN} » nomme « ${lage.fahrer_label || lage.grund || "personne"} » : `
+          + `apres le retrait d une ${ziel.art === "rueckgabe" ? "Rückgabe, la voiture revient a " + FAHRER.name : "Übernahme, elle revient a personne ou au conducteur d avant"}` };
+    }
+    S113_PV = null;
+    lu.laesst_im_monde = `la ligne revoquee au tableau (motif « ${motiv} ») ; « ${PRUEFWAGEN} » dans la main d avant le proces-verbal`;
+    return { statut: "PASS", lu };
   },
 
   // ----------------------------------------------------------
@@ -1832,6 +1921,86 @@ export const GESTE = {
     if (!/ADAC/i.test(String(zeile.art_chip || ""))) return { statut: "FAIL", lu,
       grund: `la piece est la, mais sa pastille de categorie dit « ${zeile.art_chip} » : `
         + "elle devrait porter « ADAC-Ausweis » (la categorie choisie a l ouverture)" };
+    return { statut: "PASS", lu };
+  },
+};
+
+// ============================================================
+//  24.09.2026 — LES DEUX SEMOIRS DU REJEU SOUS m02 (hors des 469).
+//
+//  fuhrpark-panne-melden-ma exige un vehicule attribue au salarie
+//  (MaFahrzeugPanel : `fp.fahrzeuge.find(f => f.mitarbeiterId === me.id)`),
+//  fuhrpark-qr-selfservice-ma un vehicule « BE- » qui porte un proces-verbal
+//  (le plancher du compteur) et un permis `fahrbereit` pour le scanneur. Le
+//  conducteur be-treiben joue, apres le profil fuhrpark (be-lauf.mjs,
+//  UMSPIELER.fuhrpark) : `fp-pruefwagen-uebergabe` (le Fuhrpark remet
+//  « BE-FP1 A » au conducteur du lot par une Übernahme signee), les deux
+//  ancres sous m02, puis `fp-pruefwagen-rueckgabe` (le Fuhrpark reprend la
+//  voiture par une Rückgabe signee). Entre les deux, aucun autre profil ne
+//  joue : aucun ne voit m02 avec un vehicule.
+//  Les deux relisent sans reposer : une voiture deja dans la main du
+//  conducteur par une Übernahme n est pas resignee ; une voiture libre n est
+//  pas « rendue ».
+// ============================================================
+export const SAAT = {
+  "fp-pruefwagen-uebergabe": async (page, o, g) => {
+    const FAHRER = fahrerWaehlen(g);
+    const lu = { saat: "fp-pruefwagen-uebergabe", fahrzeug: PRUEFWAGEN, fahrer: FAHRER.name, stempel: STEMPEL };
+    if (!FAHRER.id) return { statut: "BLOCKED", lu, grund: FAHRER.grund };
+    await toastsHorchen(page);
+    const fz = await fahrzeugSichern(page, o, g, PRUEFWAGEN, BASIS_FAHRZEUG(g));
+    if (!fz.ok) return { statut: "BLOCKED", lu, grund: `vehicule d essai « ${PRUEFWAGEN} » absent (lot fuhrpark-1) : ${fz.grund}` };
+    const fs = await fuehrerscheinSichern(page, o, g);
+    if (!fs.ok) return { statut: "BLOCKED", lu, grund: `permis du conducteur ${FAHRER.name} (lot fuhrpark-1) : ${fs.grund}` };
+    const lage = await pruefwagenLage(page, o);
+    lu.vorher = lage.ok ? { fahrer_id: lage.fahrer_id, fahrer: lage.fahrer_label } : lage;
+    if (!lage.ok) return { statut: "BLOCKED", lu, grund: lage.grund };
+    if (lage.fahrer_id && lage.fahrer_id !== FAHRER.id) {
+      return { statut: "BLOCKED", lu, grund: `« ${PRUEFWAGEN} » est dans la main de « ${lage.fahrer_label} » : le semoir ne la retire a personne` };
+    }
+    // Deja remise par une Übernahme (la fiche s ouvre sur la Rückgabe) : on relit, on ne resigne pas.
+    if (lage.fahrer_id === FAHRER.id) {
+      const nav = await zurAnsicht(page, o, "Auto ↔ Mitarbeiter", "fzzuord");
+      const klick = nav.ok ? await karteKnopf(page, PRUEFWAGEN, "📝") : { ok: false, grund: nav.grund };
+      let sheet = null;
+      for (let i = 0; klick.ok && i < 30 && !sheet; i++) { sheet = await FP4.sheetLesen(page); if (!sheet) await warten(400); }
+      const startRueckgabe = !!(sheet && sheet.seg && sheet.seg[1] && sheet.seg[1].gewaehlt);
+      lu.fiche = sheet ? { titel: sheet.titel, km_plancher: sheet.km_plancher, start_rueckgabe: startRueckgabe } : { grund: klick.grund };
+      if (sheet) await sheetSchliessen(page);
+      if (startRueckgabe && String(sheet.km_plancher || "").includes("➡")) {
+        return { statut: "PASS", lu: { ...lu, wiedergelesen: true,
+          laesst_im_monde: `« ${PRUEFWAGEN} » dans la main de ${FAHRER.name} (proces-verbal deja signe) jusqu a fp-pruefwagen-rueckgabe` } };
+      }
+    }
+    const pv = await pvSignieren(page, o, g, { art: "uebernahme", was: "Semoir fp-pruefwagen-uebergabe" });
+    lu.pv = { ok: pv.ok, art: pv.art, km: pv.km, km_plancher: pv.km_plancher, km_depart_declare: pv.km_depart_declare, toasts: pv.toasts, fehler: pv.fehler };
+    if (!pv.ok) return { statut: pv.gesperrt ? "BLOCKED" : "FAIL", lu, grund: `Übernahme de « ${PRUEFWAGEN} » pour ${FAHRER.name} : ${pv.grund}` };
+    const relu = await pvRelesen(page, o, { art: "uebernahme", km: pv.km, fahrer: pv.fahrer });
+    lu.relecture = relu;
+    if (!relu.ok) return { statut: "FAIL", lu, grund: relu.grund };
+    lu.laesst_im_monde = `« ${PRUEFWAGEN} » dans la main de ${FAHRER.name} (➡ Übernahme a ${pv.km} km) jusqu a fp-pruefwagen-rueckgabe`;
+    return { statut: "PASS", lu };
+  },
+
+  "fp-pruefwagen-rueckgabe": async (page, o, g) => {
+    const FAHRER = fahrerWaehlen(g);
+    const lu = { saat: "fp-pruefwagen-rueckgabe", fahrzeug: PRUEFWAGEN, fahrer: FAHRER.name, stempel: STEMPEL };
+    if (!FAHRER.id) return { statut: "BLOCKED", lu, grund: FAHRER.grund };
+    await toastsHorchen(page);
+    const lage = await pruefwagenLage(page, o);
+    lu.vorher = lage.ok ? { fahrer_id: lage.fahrer_id, fahrer: lage.fahrer_label } : lage;
+    if (!lage.ok) return { statut: "BLOCKED", lu, grund: lage.grund };
+    if (!lage.fahrer_id) return { statut: "PASS", lu: { ...lu, rien_a_rendre: true, laesst_im_monde: `« ${PRUEFWAGEN} » libre` } };
+    if (lage.fahrer_id !== FAHRER.id) {
+      return { statut: "BLOCKED", lu, grund: `« ${PRUEFWAGEN} » est dans la main de « ${lage.fahrer_label} », pas du conducteur du lot : le semoir ne reprend que ce qu il a remis` };
+    }
+    const pv = await pvSignieren(page, o, g, { art: "rueckgabe", was: "Semoir fp-pruefwagen-rueckgabe" });
+    lu.pv = { ok: pv.ok, art: pv.art, km: pv.km, km_plancher: pv.km_plancher, km_depart_declare: pv.km_depart_declare, toasts: pv.toasts, fehler: pv.fehler };
+    if (!pv.ok) return { statut: pv.gesperrt ? "BLOCKED" : "FAIL", lu, grund: `Rückgabe de « ${PRUEFWAGEN} » par ${FAHRER.name} : ${pv.grund}` };
+    const relu = await pvRelesen(page, o, { art: "rueckgabe", km: pv.km, fahrer: pv.fahrer });
+    lu.relecture = relu;
+    if (!relu.ok) return { statut: "FAIL", lu, grund: relu.grund };
+    lu.laesst_im_monde = `« ${PRUEFWAGEN} » libre (↩ Rückgabe a ${pv.km} km) ; les proces-verbaux du tour restent au tableau`;
     return { statut: "PASS", lu };
   },
 };

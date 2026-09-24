@@ -1288,24 +1288,95 @@ const KOSTEN_MARKE = "BE-FP1 Kostenradar";
 const KOSTEN_BETRAG = "77.70";
 const KOSTEN_ART = "sonstiges";
 
+// ------------------------------------------------------------
+//  24.09.2026 (tour 5, FAIL « la ligne BE-FP1 Kostenradar ne se relit pas au
+//  tableau apres Speichern », lu = { semence: { deja_la: false } } et RIEN
+//  d autre) — CE QUE LE CODE PROUVE, ET CE QU IL NE PROUVE PAS.
+//  Prouve : le formulaire s est referme, et `KfzKostenTab` ne le referme
+//  qu APRES le `await fp.kfzKostenSpeichern` (FuhrparkBereich.jsx l.1889-1894 :
+//  un refus de la porte — droit, mois clos, montant — le laisse ouvert avec un
+//  toast). Le tableau rend TOUTES les positions, sans filtre ni pagination
+//  (logic.js#kfzKostenAngereichert l.607-615, FuhrparkBereich.jsx
+//  l.1966-1984). Le chemin de l app est donc sain, et `fuhrpark-kfzkosten-
+//  erfassen` (lot 4, PASS au tour 4) ecrit et relit la MEME ligne sur la
+//  MEME table.
+//  Non prouve : pourquoi CETTE relecture-ci n a rien vu pendant 45 s. Le lu
+//  du tour 5 ne disait ni combien de lignes portait le tableau, ni s il etait
+//  seulement celui de l ecran. La semence s ecartait du chemin prouve du lot 4
+//  sur trois gardes, et ce sont elles que ces outils reprennent : (1) l ecran
+//  se juge a sa SIGNATURE — bande de totaux ET tableau de SIX colonnes dans
+//  `.content` (celui de la Versicherung en a sept) — et non a l entree active
+//  du menu, que `zumSchirm` accepte 900 ms apres le clic ; (2) chaque
+//  selecteur part de `.content`, jamais du document entier ; (3) la marque se
+//  compare par EGALITE sur la colonne Bezeichnung, le formulaire trouve ouvert
+//  est desarme et celui de « ＋ » exige VIERGE, la date est posee au jour du
+//  lauf (le radar ne lit que le mois courant). Et le lu dit desormais combien
+//  de lignes le tableau portait (`lignes_du_ledger`) et combien a la marque
+//  (`residus`) : un nouveau rouge nommera ce qu il a vu.
+//  ET LE RESIDU POSSIBLE DU TOUR 5 : si la ligne a ete ecrite sans etre relue,
+//  elle est restee au ledger (le retrait n etait pas atteint). Toute ligne
+//  dont la Bezeichnung EST la marque du lot est a lui : la semence la reprend,
+//  et le retrait les efface TOUTES, une par une, par le 🗑 de chacune.
+// ------------------------------------------------------------
+
+/** L ecran Kfz-Kosten est pose : bande de totaux ET tableau de six colonnes. */
+async function zumKostenSchirm(page, o) {
+  const auf = await zumSchirm(page, o, "fzkosten", "Kfz-Kosten");
+  if (!auf.ok) return auf;
+  for (let i = 0; i < 60; i++) {
+    const sig = await page.evaluate(() => {
+      const W = document.querySelector(".content") || document;
+      const t = W.querySelector("section.sec table.tbl");
+      return { totaux: !!W.querySelector(".kf-lt-betraege"), spalten: t ? t.querySelectorAll("thead th").length : 0 };
+    }).catch(() => ({ totaux: false, spalten: 0 }));
+    if (sig.totaux && sig.spalten === 6) return { ok: true, wo: auf.wo, signatur: sig };
+    await warten(500);
+  }
+  return { ok: false, grund: "ecran « Kfz-Kosten » non pose : ni bande de totaux ni tableau de six colonnes dans `.content` apres 30 s" };
+}
+
 /** Les lignes du ledger Kfz-Kosten, filtrees sur la Bezeichnung (colonne 2). */
 const kostenZeilenLesen = (page, marke) => page.evaluate((marke) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const t = document.querySelector("section.sec table.tbl");
+  const W = document.querySelector(".content") || document;
+  const t = W.querySelector("section.sec table.tbl");
   if (!t) return null;
   const alle = [...t.querySelectorAll("tbody tr")].map((tr) => {
     const td = [...tr.querySelectorAll("td")];
-    return { bezeichnung: nu((td[2] || {}).innerText), betrag: nu((td[4] || {}).innerText) };
+    return { bezeichnung: nu((td[2] || {}).innerText), datum: nu((td[3] || {}).innerText), betrag: nu((td[4] || {}).innerText) };
   });
-  return { alle, treffer: marke ? alle.filter((z) => z.bezeichnung.includes(marke)) : alle };
+  // L EGALITE, pas la sous-chaine : « BE-FP1 Kostenradar » est un nom entier.
+  return { alle: alle.length, treffer: marke ? alle.filter((z) => z.bezeichnung === marke) : alle };
 }, marke || null);
 
-/** Ouvre le formulaire d AJOUT de l ecran Kfz-Kosten (son seul « ＋ », dans
- *  l en-tete de section). */
+/** Ouvre le formulaire d AJOUT (le « ＋ » de l en-tete de la section de
+ *  l ecran), et JAMAIS un formulaire d edition trouve ouvert : celui de « ✎ »
+ *  porte l id d une ligne existante, l enregistrer l ecraserait. */
 async function kostenPlusOeffnen(page) {
+  const zustand = () => page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const W = document.querySelector(".content") || document;
+    const box = W.querySelector(".kf-item.blau");
+    if (!box) return { offen: false };
+    const inputs = [...box.querySelectorAll(".fp-form input")];
+    const txt = inputs.filter((i) => i.type === "text")[0] || null;
+    const zahl = inputs.filter((i) => i.type === "number")[0] || null;
+    return { offen: true, vierge: (txt ? !nu(txt.value) : true) && (zahl ? !nu(zahl.value) : true) };
+  });
+  const vor = await zustand();
+  if (vor.offen) {
+    await page.evaluate(() => {
+      const W = document.querySelector(".content") || document;
+      const b = W.querySelector(".kf-item.blau .kf-lt-akt button.btn-ghost");
+      if (b) b.click();
+    });
+    await warten(700);
+    if ((await zustand()).offen) return { ok: false, grund: "un formulaire Kfz-Kosten etait deja ouvert et « Abbrechen » ne le referme pas : le lot n ecrit pas dans un formulaire qu il n a pas ouvert" };
+  }
   const k = await page.evaluate(() => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const kopf = document.querySelector("section.sec .sec-h");
+    const W = document.querySelector(".content") || document;
+    const kopf = W.querySelector("section.sec .sec-h");
     if (!kopf) return { ok: false, grund: "l en-tete de l ecran Kfz-Kosten (.sec-h) n est pas rendu" };
     const b = [...kopf.querySelectorAll("button")].find((el) => nu(el.innerText).startsWith("＋") && !el.disabled);
     if (!b) return { ok: false, grund: "aucun bouton « ＋ Kfz-Kosten » dans l en-tete" };
@@ -1315,16 +1386,19 @@ async function kostenPlusOeffnen(page) {
   });
   if (!k.ok) return k;
   await warten(700);
-  const offen = await page.evaluate(() => !!document.querySelector(".kf-item.blau"));
-  if (!offen) return { ok: false, grund: "« ＋ Kfz-Kosten » a ete clique et aucun formulaire (.kf-item.blau) ne s est ouvert" };
+  const nach = await zustand();
+  if (!nach.offen) return { ok: false, grund: "« ＋ Kfz-Kosten » a ete clique et aucun formulaire (.kf-item.blau) ne s est ouvert" };
+  if (!nach.vierge) return { ok: false, grund: "le formulaire ouvert par « ＋ » n est PAS vierge : c est un formulaire d EDITION, le lot n y ecrit pas" };
   return { ok: true };
 }
 
-/** Remplit le formulaire Kfz-Kosten ouvert. `fahrzeug` n est jamais vise par
- *  plaque : la PREMIERE option qui porte un id (le parc du staging bouge). */
+/** Remplit le formulaire Kfz-Kosten ouvert (racine `.content`). `fahrzeug`
+ *  n est jamais vise par plaque : la PREMIERE option qui porte un id. La date
+ *  est celle du jour du lauf (le radar lit le mois courant). */
 const kostenFormFuellen = (page, w) => page.evaluate((w) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const box = document.querySelector(".kf-item.blau");
+  const W = document.querySelector(".content") || document;
+  const box = W.querySelector(".kf-item.blau");
   if (!box) return { ok: false, grund: "formulaire Kfz-Kosten introuvable (.kf-item.blau)" };
   const setTxt = (el, wert) => {
     if (!el) return false;
@@ -1348,17 +1422,20 @@ const kostenFormFuellen = (page, w) => page.evaluate((w) => {
   const inputs = [...box.querySelectorAll(".fp-form input")];
   const bezFeld = inputs.filter((i) => i.type === "text")[0] || null;
   const betragFeld = inputs.filter((i) => i.type === "number")[0] || null;
+  const datumFeld = inputs.filter((i) => i.type === "date")[0] || null;
   const manque = [];
   if (!setSel(selects[0], (o) => o.value === w.art)) manque.push("art");
   if (!setSel(selects[1], (o) => !!o.value)) manque.push("fahrzeug");
   if (!setTxt(bezFeld, w.bezeichnung)) manque.push("bezeichnung");
   if (!setTxt(betragFeld, w.betrag)) manque.push("betrag");
+  if (w.datum && !setTxt(datumFeld, w.datum)) manque.push("datum");
   return { ok: !manque.length, grund: manque.length ? `champ(s) manquant(s) : ${manque.join(", ")}` : undefined };
 }, w);
 
 /** « Speichern » du formulaire Kfz-Kosten ouvert. */
 const kostenFormSpeichern = (page) => page.evaluate(() => {
-  const box = document.querySelector(".kf-item.blau");
+  const W = document.querySelector(".content") || document;
+  const box = W.querySelector(".kf-item.blau");
   const b = box && box.querySelector(".kf-lt-akt button.btn-prim");
   if (!b) return { ok: false, grund: "bouton d enregistrement absent du formulaire Kfz-Kosten" };
   if (b.disabled) return { ok: false, grund: "le bouton d enregistrement est ferme" };
@@ -1370,31 +1447,30 @@ const kostenFormSpeichern = (page) => page.evaluate(() => {
 async function kostenFormGeschlossen(page, sekunden = 30) {
   const t0 = Date.now();
   for (;;) {
-    if (!(await page.evaluate(() => !!document.querySelector(".kf-item.blau")))) return true;
+    const offen = await page.evaluate(() => !!(document.querySelector(".content") || document).querySelector(".kf-item.blau"));
+    if (!offen) return true;
     if (Date.now() - t0 > sekunden * 1000) return false;
     await warten(400);
   }
 }
 
-/** Clique, DANS la ligne dont la Bezeichnung porte `marke`, le bouton qui
- *  porte `pikto`. Refuse de choisir a l aveugle entre deux lignes d argent. */
+/** Clique, DANS la PREMIERE ligne dont la Bezeichnung EST `marke`, le bouton
+ *  qui porte `pikto`. Toutes ces lignes sont a ce lot (la marque est un nom
+ *  entier que lui seul ecrit) : le retrait les efface une par une. */
 const kostenZeileKnopf = (page, marke, pikto) => page.evaluate(({ marke, pikto }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const t = document.querySelector("section.sec table.tbl");
+  const W = document.querySelector(".content") || document;
+  const t = W.querySelector("section.sec table.tbl");
   if (!t) return { ok: false, grund: "aucun tableau sur l ecran Kfz-Kosten" };
   const zeilen = [...t.querySelectorAll("tbody tr")]
-    .filter((tr) => nu(([...tr.querySelectorAll("td")][2] || {}).innerText).includes(marke));
-  if (!zeilen.length) return { ok: false, grund: `aucune ligne dont la Bezeichnung porte « ${marke} »` };
-  if (zeilen.length > 1) {
-    return { ok: false, anzahl: zeilen.length,
-      grund: `${zeilen.length} lignes portent « ${marke} » : le lot refuse de choisir a l aveugle entre deux positions de cout` };
-  }
+    .filter((tr) => nu(([...tr.querySelectorAll("td")][2] || {}).innerText) === marke);
+  if (!zeilen.length) return { ok: false, grund: `aucune ligne dont la Bezeichnung est « ${marke} »` };
   const tr = zeilen[0];
   const b = [...tr.querySelectorAll("button")].find((x) => nu(x.innerText).includes(pikto) && !x.disabled);
   if (!b) return { ok: false, grund: `aucun bouton « ${pikto} » sur la ligne « ${marke} »` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true };
+  return { ok: true, anzahl: zeilen.length };
 }, { marke, pikto });
 
 export const GESTE = {
@@ -1853,14 +1929,17 @@ export const GESTE = {
     await anfangLot(page);
 
     // ---------- 1. LA SEMENCE : une position Kfz-Kosten marquee, sur le premier vehicule. ----------
-    const kzu = await zumSchirm(page, o, "fzkosten", "Kfz-Kosten");
+    // 24.09.2026 — l ecran se juge a sa SIGNATURE dans `.content` (voir les
+    // outils Kfz-Kosten plus haut), et la marque se relit dans CE tableau-la.
+    const kzu = await zumKostenSchirm(page, o);
     if (!kzu.ok) return { statut: "BLOCKED", grund: `precondition (semence Kfz-Kosten) : ${kzu.grund}` };
-    let semence = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer[0] || null;
-    const semenceLu = { deja_la: !!semence };
+    const vorLesen = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
+    let semence = vorLesen.treffer[0] || null;
+    const semenceLu = { deja_la: !!semence, residus: vorLesen.treffer.length, lignes_du_ledger: vorLesen.alle };
     if (!semence) {
       const ouv = await kostenPlusOeffnen(page);
       if (!ouv.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${ouv.grund}` };
-      const rempli = await kostenFormFuellen(page, { art: KOSTEN_ART, bezeichnung: KOSTEN_MARKE, betrag: KOSTEN_BETRAG });
+      const rempli = await kostenFormFuellen(page, { art: KOSTEN_ART, bezeichnung: KOSTEN_MARKE, betrag: KOSTEN_BETRAG, datum: tagVon(g) });
       if (!rempli.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : formulaire, ${rempli.grund}` };
       const sp = await kostenFormSpeichern(page);
       if (!sp.ok) return { statut: "BLOCKED", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : ${sp.grund}` };
@@ -1872,11 +1951,37 @@ export const GESTE = {
       // charge du ledger Kfz-Kosten accumule par les tours precedents, la
       // fenetre etait plus courte que celle deja etablie comme suffisante
       // ailleurs dans ce module pour la meme ecriture.
+      let apres = null;
       for (let i = 0; i < 45 && !semence; i++) {
-        semence = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer[0] || null;
+        apres = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
+        semence = apres.treffer[0] || null;
         if (!semence) await warten(1000);
       }
-      if (!semence) return { statut: "FAIL", lu: { semence: semenceLu }, grund: `precondition (semence Kfz-Kosten) : la ligne « ${KOSTEN_MARKE} » ne se relit pas au tableau apres « Speichern »` };
+      semenceLu.lignes_apres_speichern = apres ? apres.alle : null;
+      // 24.09.2026 — AVANT DE CONCLURE, LE SERVEUR. Doctrine B : une ecriture
+      // mise en file resout `sSet` sans erreur (le formulaire se referme) et
+      // n arrive au serveur qu apres. On attend les ecritures en vol, on
+      // recharge, et on relit l ecran pose : la ligne qui y est alors etait
+      // bien ecrite, et le rouge n en est plus un.
+      if (!semence) {
+        const neu = await neuLaden(page, o);
+        const wieder = neu.ok ? await zumKostenSchirm(page, o) : { ok: false, grund: neu.grund };
+        semenceLu.rechargement = { ok: !!(neu.ok && wieder.ok), schreibungen: neu.schreibungen || null, grund: wieder.ok ? undefined : wieder.grund };
+        for (let i = 0; wieder.ok && i < 30 && !semence; i++) {
+          apres = await kostenZeilenLesen(page, KOSTEN_MARKE) || { alle: 0, treffer: [] };
+          semence = apres.treffer[0] || null;
+          if (!semence) await warten(1000);
+        }
+        semenceLu.lignes_apres_rechargement = apres ? apres.alle : null;
+      }
+      if (!semence) {
+        const toasts = await toastsHolen(page).catch(() => []);
+        return { statut: "FAIL", lu: { semence: semenceLu, toasts },
+          grund: `precondition (semence Kfz-Kosten) : la ligne « ${KOSTEN_MARKE} » ne se relit pas au tableau apres « Speichern », `
+            + `ni 45 s sur l ecran, ni 30 s apres rechargement (tableau de ${semenceLu.lignes_du_ledger} ligne(s) avant, `
+            + `${semenceLu.lignes_apres_speichern ?? "?"} apres Speichern, ${semenceLu.lignes_apres_rechargement ?? "?"} apres rechargement)` };
+      }
+      semenceLu.relue_apres_rechargement = !!semenceLu.rechargement;
     }
     semenceLu.zeile = semence;
 
@@ -1913,19 +2018,32 @@ export const GESTE = {
     const parc = await kartenLesen(page, SEK.fahrzeuge);
 
     // ---------- 3. LE RETRAIT DE LA SEMENCE, DANS TOUS LES CHEMINS. ----------
+    // 24.09.2026 — TOUTES les lignes a la marque du lot partent (le residu du
+    // tour 5 compris), une par une ; chaque 🗑 passe par sa boite (motif
+    // Pflicht, `frageBestaetigen`), et l absence se relit en boucle, 30 s par
+    // ligne. Au plus six : au-dela, quelque chose d autre ecrit cette marque.
     const retrait = async () => {
-      const kzu2 = await zumSchirm(page, o, "fzkosten", "Kfz-Kosten");
+      const kzu2 = await zumKostenSchirm(page, o);
       if (!kzu2.ok) return { ok: false, grund: kzu2.grund };
-      const knopf = await kostenZeileKnopf(page, KOSTEN_MARKE, "🗑");
-      if (!knopf.ok) return { ok: false, grund: knopf.grund };
-      const boite = await frageBestaetigen(page, spur("fuhrpark-unnoetige-kosten · retrait", g));
-      if (!boite.ok) return { ok: false, grund: boite.grund };
-      for (let i = 0; i < 30; i++) {
-        const reste = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer;
-        if (!reste.length) return { ok: true };
-        await warten(1000);
+      let entfernt = 0;
+      for (let runde = 0; runde < 6; runde++) {
+        const vorher = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
+        if (!vorher) return { ok: true, entfernt };
+        const knopf = await kostenZeileKnopf(page, KOSTEN_MARKE, "🗑");
+        if (!knopf.ok) return { ok: false, entfernt, grund: knopf.grund };
+        const boite = await frageBestaetigen(page, spur("fuhrpark-unnoetige-kosten · retrait", g));
+        if (!boite.ok) return { ok: false, entfernt, grund: boite.grund };
+        let weniger = false;
+        for (let i = 0; i < 30 && !weniger; i++) {
+          const jetzt = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
+          weniger = jetzt < vorher;
+          if (!weniger) await warten(1000);
+        }
+        if (!weniger) return { ok: false, entfernt, grund: `la ligne « ${KOSTEN_MARKE} » reste au tableau Kfz-Kosten 30 s apres le retrait` };
+        entfernt += 1;
       }
-      return { ok: false, grund: `la ligne « ${KOSTEN_MARKE} » reste au tableau Kfz-Kosten 30 s apres le retrait` };
+      const rest = (await kostenZeilenLesen(page, KOSTEN_MARKE) || { treffer: [] }).treffer.length;
+      return rest ? { ok: false, entfernt, grund: `${rest} ligne(s) « ${KOSTEN_MARKE} » restent apres six retraits` } : { ok: true, entfernt };
     };
 
     if (!liste) {
@@ -2654,3 +2772,12 @@ async function periodeVorbereiten(page, o, g, { nurPruefen }) {
         + "elle est effacee par l ancre fuhrpark-periode-loeschen",
     } } };
 }
+
+// ============================================================
+//  24.09.2026 — LE VEHICULE D ESSAI, SON CONDUCTEUR ET SON PERMIS, PRETES AU
+//  LOT fuhrpark-2 : les deux ancres du proces-verbal (S113, S114) et les deux
+//  semoirs qui encadrent le rejeu du salarie jouent sur « BE-FP1 A », avec le
+//  conducteur que CE lot choisit au jour du lauf et le permis que CE lot lui
+//  pose. Une seule regle de choix, jamais recopiee.
+// ============================================================
+export { fahrerWaehlen, KZ_PRUEF, BASIS_FAHRZEUG, fahrzeugSichern, fuehrerscheinSichern };

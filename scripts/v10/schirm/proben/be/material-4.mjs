@@ -176,9 +176,16 @@
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { warten, schreibungenAbwarten, maName } from "../_vt2609-kampagne.mjs";
 import { feldSetzen, klickSelektor, toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { stagingWache, photoAusStand, SICHERUNG_MAX_STUNDEN } from "./_master-gemeinsam.mjs";
+import { fensterPruefen, fensterNotizLesen, fensterNotizSchreiben } from "./_schluss-fenster.mjs";
+// 24.09.2026 — la remise « am Ausgabeort ablegen » et l Ausgabe directe a un
+// destinataire NOMME sont ecrites et prouvees dans material-2
+// (material-ausgeben-depot / -direkt) : ce lot les emprunte au lieu de les
+// reecrire (semoir « ma-uebergabe-saat », fenetre de l Austritt).
+import * as MAT2 from "./material-2.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -196,6 +203,40 @@ const ARTIKEL_PREIS = "25";
 const ARTIKEL_KATEGORIE = "sonstiges";
 const ARTIKEL_QR_ANZAHL = "4"; // quatre Einzel-QR : la planche attendue porte Nr. 1 a 4
 const AUSGABE_MENGE = 4;       // de quoi perdre, casser et rejouer sans refaire l article
+
+// ------------------------------------------------------------
+//  24.09.2026 — LA REMISE D ESSAI VERS M01 (semoir SAAT « ma-uebergabe-saat »).
+//
+//  material-ma-uebergabe-bestaetigen (rejoue sous m01) ne repond QU A une remise
+//  « am Ausgabeort ablegen » de l article d essai de ce lot. Le semoir SAAT
+//  « material-uebergabe-saat » de material-2 en deposait une de « VT2609
+//  Verbrauchsmaterial » marquee « BE-MAT2 » : la bonne pour
+//  mitarbeiter-material-uebergabe (profil mitarbeiter, PASS depuis le 24.09
+//  01:34), jamais pour cette ancre — d ou « aucune remise n attend » au tour 5.
+//  Ce semoir-ci depose CELLE-LA : article « BE-MAT4 Verlustprobe <jour> »,
+//  Notiz « BE-MAT4-UEB <jour> », destinataire M01, joue par le conducteur apres
+//  le Vorspiel. material-annahme-korrigieren (lot 3) reconnait ensuite la meme
+//  marque sur la remise que m01 a confirmee.
+// ------------------------------------------------------------
+const UEB_MARKE = "BE-MAT4-UEB";
+const uebNotiz = (g) => `${UEB_MARKE} ${tagVon(g)}`;
+const UEB_MENGE = 1;
+const UEB_EMPFAENGER = maName("m01");
+
+// ------------------------------------------------------------
+//  24.09.2026 — L AUSTRITT, DANS LA FENETRE DE LA SEQUENCE FINALE
+//  (fragment BE-SCHLUSS.d/material.json). Le joueur dont master-mitarbeiter-crud
+//  retire la fiche au rang 1 est `JOSAN_BE_SCHLUSS_SPIELER` (m14 par defaut,
+//  comme dans le fragment mitarbeiter). Trois temps : l Ausgabe d essai a son
+//  nom (JOSAN_BE_MAT_AUSTRITT=1, avant le retrait), la lecture de la marque
+//  (JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres le retrait), puis la relecture
+//  d apres la restauration (nachlesen). Le carnet vit dans SEQUENZ-STAND.json.
+// ------------------------------------------------------------
+const AUSTRITT_MARKE = "BE-MAT4-AUSTRITT";
+const AUSTRITT_CARNET = "material_austritt";
+const austrittSpielerId = () => String(process.env.JOSAN_BE_SCHLUSS_SPIELER || "m14").trim() || "m14";
+const AUSTRITT_VORBEREITEN = String(process.env.JOSAN_BE_MAT_AUSTRITT || "").trim() === "1";
+const SCHLUSS_PHASE = String(process.env.JOSAN_V10_SCHLUSSSEQUENZ || "").trim().toLowerCase();
 
 /** Les onglets de `MaterialVerfolgung` (App.jsx l.10043 → MaterialVerfolgung
  *  l.744-750), par leur INDEX : le libelle est traduit, l ordre non. */
@@ -1781,8 +1822,50 @@ export const GESTE = {
     const kandidat = await maArtikelWaehlen(page, vor, artikelName(g));
     if (!kandidat.ok) return { statut: "BLOCKED", lu: { vor, kandidat }, grund: kandidat.grund };
 
-    const geoeffnet = await maScanOeffnen(page, kandidat.code, kandidat.name);
+    let geoeffnet = await maScanOeffnen(page, kandidat.code, kandidat.name);
     if (!geoeffnet.ok) return { statut: "BLOCKED", lu: { vor, kandidat }, grund: geoeffnet.grund };
+
+    // 24.09.2026 (tour 5, BLOCKED « la fiche n offre pas ➡ Mitnehmen ») — LE
+    // CODE LU EST CELUI DE L ARTICLE, ET LE SALARIE DETIENT DEJA L ARTICLE.
+    // Le seul endroit ou la coquille du salarie ecrit un code est le QR d une
+    // carte « NOCH BEI MIR » : on ne le lit donc QUE quand il detient deja
+    // l article, et pour un code SANS numero d unite `kannNehmen` vaut
+    // `!meineDavon.length` (MaterialMaBereich.jsx l.493) — faux par
+    // construction. L article d essai porte QUATRE Einzel-QR
+    // (ARTIKEL_QR_ANZAHL, champ « Anzahl Einzel-QR » que ce lot a lui-meme
+    // pose) : leurs etiquettes disent « <code>-001 » … « <code>-004 »
+    // (`matEinheitCode`, logic.js l.713 — la meme autorite que la planche que
+    // material-etiketten-qr-einzel relit, « M-D288C3-001…004 » au tour 5). Pour
+    // une UNITE, `kannNehmen` vaut `!einheitRaus` (l.493) : l unite encore au
+    // Lager s offre a « ➡ Mitnehmen » meme quand l homme tient deja des pieces
+    // du meme article. On scanne donc l etiquette de la premiere unite libre,
+    // et la fiche ouverte est RELUE : son titre nomme l article, et son QR
+    // porte le code scanne (`matEinheitCode(artikel, einheitNr)`, l.536).
+    const mitnehmenAngebot = () => page.evaluate(() => {
+      const s2 = document.querySelector(".modal.ma-mat-sheet");
+      const b = s2 ? [...s2.querySelectorAll(".kf-lt-akt button.btn-prim")].find((x) => (x.innerText || "").trim().startsWith("➡")) : null;
+      return { sheet: !!s2, da: !!b, aus: !!(b && b.disabled), titel: b ? (b.title || "") : "",
+        text: s2 ? (s2.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400) : "" };
+    });
+    let angebot = await mitnehmenAngebot();
+    const versuche = [{ code: kandidat.code, angebot: { da: angebot.da, aus: angebot.aus, titel: angebot.titel } }];
+    let gescannt = kandidat.code;
+    if (!angebot.da || angebot.aus) {
+      await maSheetSchliessen(page);
+      for (let k = 1; k <= Number(ARTIKEL_QR_ANZAHL); k++) {
+        const einheitCode = `${kandidat.code}-${String(k).padStart(3, "0")}`;
+        if (!CODE_FORM.test(einheitCode)) { versuche.push({ code: einheitCode, grund: "forme de code inattendue" }); break; }
+        const scanner = await maScannerOeffnen(page);
+        if (!scanner.ok) { versuche.push({ code: einheitCode, grund: scanner.grund }); break; }
+        const auf = await maScanOeffnen(page, einheitCode, kandidat.name);
+        if (!auf.ok) { versuche.push({ code: einheitCode, grund: auf.grund }); continue; }
+        const a = await mitnehmenAngebot();
+        versuche.push({ code: einheitCode, titel: auf.titel, angebot: { da: a.da, aus: a.aus, titel: a.titel },
+          code_relu: a.text.includes(einheitCode) });
+        if (a.da && !a.aus && a.text.includes(einheitCode)) { angebot = a; gescannt = einheitCode; geoeffnet = auf; break; }
+        await maSheetSchliessen(page);
+      }
+    }
 
     const gestartet = await page.evaluate(() => {
       const s2 = document.querySelector(".modal.ma-mat-sheet");
@@ -1792,7 +1875,12 @@ export const GESTE = {
       b.click();
       return { ok: true };
     });
-    if (!gestartet.ok) { await maSheetSchliessen(page); return { statut: "BLOCKED", lu: { kandidat }, grund: gestartet.grund }; }
+    if (!gestartet.ok) {
+      if (await page.evaluate(() => !!document.querySelector(".modal.ma-mat-sheet"))) await maSheetSchliessen(page);
+      return { statut: "BLOCKED", lu: { kandidat, versuche },
+        grund: `${gestartet.grund} — essaye : le code de l article et ${versuche.length - 1} etiquette(s) d unite `
+          + `(${versuche.slice(1).map((v) => v.code).join(", ") || "aucune"}) ; aucune unite n est au Lager` };
+    }
     await warten(700);
 
     const notiz = marke("MITNEHMEN");
@@ -1849,21 +1937,42 @@ export const GESTE = {
     }
 
     // RELECTURE : la carte dans « NOCH BEI MIR », et la ligne dans « MEIN VERLAUF ».
+    // 24.09.2026 — LA CARTE POUVAIT ETRE VRAIE AVANT LE GESTE : l homme tenait
+    // deja l article (c est par sa carte qu on a lu le code). La preuve est donc
+    // la ligne de « MEIN VERLAUF » qui porte la MARQUE de ce lauf (`notiz`,
+    // rendue dans `.ma-mat-history-doc`), et, quand la carte existait deja, sa
+    // quantite doit avoir monte d une piece.
+    const karteVor = (vor.meine || []).find((m) => m.name === kandidat.name && m.baustelle.includes(baustelle)) || null;
     let nach = null;
+    let verlaufZeile = null;
     for (let i = 0; i < 40; i++) {
       await warten(700);
       nach = await maMaterialLesen(page);
-      if ((nach.meine || []).some((m) => m.name === kandidat.name && m.baustelle.includes(baustelle))) break;
+      verlaufZeile = (nach.verlauf || []).find((v) => v.name === kandidat.name && String(v.text).includes(notiz)) || null;
+      if (verlaufZeile && (nach.meine || []).some((m) => m.name === kandidat.name && m.baustelle.includes(baustelle))) break;
     }
     const karte = (nach.meine || []).find((m) => m.name === kandidat.name && m.baustelle.includes(baustelle));
     if (!karte) {
-      return { statut: "FAIL", lu: { kandidat, baustelle, vor, nach, toasts },
+      return { statut: "FAIL", lu: { kandidat, gescannt, baustelle, vor, nach, toasts },
         grund: `« ${kandidat.name} » ne parait pas dans « NOCH BEI MIR » sur « ${baustelle} » 28 s apres « ✓ Mitnehmen »` };
     }
-    const verlaufZeile = (nach.verlauf || []).find((v) => v.name === kandidat.name && String(v.text).includes(baustelle));
+    if (!verlaufZeile) {
+      return { statut: "FAIL", lu: { kandidat, gescannt, baustelle, notiz, karte, verlauf: (nach.verlauf || []).slice(0, 8), toasts },
+        grund: `aucune ligne de « MEIN VERLAUF » ne porte la marque « ${notiz} » 28 s apres « ✓ Mitnehmen » : `
+          + "la carte « NOCH BEI MIR » existait peut-etre deja, elle ne prouve pas ce geste-ci" };
+    }
+    if (karteVor && zahlAus(karte.menge) !== zahlAus(karteVor.menge) + 1) {
+      return { statut: "FAIL", lu: { kandidat, gescannt, baustelle, karteVor, karte, verlaufZeile, toasts },
+        grund: `la carte « ${kandidat.name} · ${baustelle} » est passee de « ${karteVor.menge} » a « ${karte.menge} » : `
+          + "une unite prise doit ajouter exactement une piece" };
+    }
     return { statut: "PASS", lu: {
       artikel: kandidat.name,
       code: kandidat.code,
+      gescannt,
+      einheit: gescannt !== kandidat.code ? gescannt.slice(kandidat.code.length + 1) : null,
+      versuche,
+      karteVor,
       baustelle,
       notiz,
       karteNochBeiMir: karte,
@@ -1922,7 +2031,21 @@ export const GESTE = {
     // que `pending > 0` (l.350) — il serait vrai AVANT le geste, et la relecture
     // rendrait PASS meme si la porte avait refuse la soumission.
     const name = artikelName(g);
-    const karte = (vor.meine || []).find((m) => m.name === name && m.zurueckKnopf && !m.zurueckGesperrt && !m.pruefung);
+    // 24.09.2026 — UNE CARTE DEJA EN PRÜFUNG N EST PLUS REFUSEE QUAND IL LUI
+    // RESTE DE QUOI RENDRE. Rejouee comme semoir de material-rueckgabe-ablehnen
+    // (BE-SEMOIRE.json), cette ancre trouvait la carte de l article d essai
+    // portant DEJA « ⏳ 1 zur Prüfung » (la soumission du tour 5, 03:06:44) et
+    // rendait BLOCKED : son PASS tombait pour une piece qui l attendait. Le
+    // bouton « ↩ » reste ouvert tant que `pending < m.menge` (MaterialMaBereich
+    // l.356) : la soumission est donc jouable, et sa preuve ne depend pas du
+    // badge — c est la ligne « ✓ » de MEIN VERLAUF a la marque de CE lauf, plus,
+    // sur une carte deja en Prüfung, le compte du badge monte d exactement un.
+    // Une carte sans Prüfung reste preferee.
+    const offenePruefung = (m) => (m && m.pruefung ? (zahlAus(m.pruefungText) || 0) : 0);
+    const karte = (vor.meine || []).find((m) => m.name === name && m.zurueckKnopf && !m.zurueckGesperrt && !m.pruefung)
+      || (vor.meine || []).find((m) => m.name === name && m.zurueckKnopf && !m.zurueckGesperrt
+        && offenePruefung(m) < (zahlAus(m.menge) || 0));
+    const pruefungVor = offenePruefung(karte);
     if (!karte) {
       const meine = (vor.meine || []).find((m) => m.name === name);
       return { statut: "BLOCKED", lu: { meine: (vor.meine || []).map((m) => ({ name: m.name, menge: m.menge, pruefung: m.pruefung, zurueckGesperrt: m.zurueckGesperrt })) },
@@ -1933,8 +2056,9 @@ export const GESTE = {
             + "au nom de ce salarie, posee sous le profil material (Material-QR › 📦 Artikel › "
             + "« Ausgeben / Zurücknehmen »), ou l ancre material-ma-mitnehmen"
           : meine.pruefung
-            ? `la position « ${name} » porte DEJA le badge « ${meine.pruefungText} » : son badge serait vrai avant le `
-              + "geste comme apres, et le verdict ne prouverait rien. Il faut une position de cet article sans Prüfung ouverte"
+            ? `la position « ${name} » porte DEJA le badge « ${meine.pruefungText} » et tout ce qu elle porte est en `
+              + "Prüfung : « ↩ » est ferme. Il faut une piece de cet article encore libre (ancre material-ma-mitnehmen, "
+              + "ou une decision de material-rueckgabe-ablehnen / -freigeben sur la soumission en attente)"
             : `la carte « ${name} » n offre pas « ↩ Ins Lager zurückbringen » ouvert : le bouton dit alors `
               + "« Rückgabe wird geprüft » (MaterialMaBereich l.356-358)" };
     }
@@ -1946,14 +2070,20 @@ export const GESTE = {
       const sec = [...document.querySelectorAll(".ma-mat-shell section.sec")]
         .find((s2) => n(s2.querySelector(".sec-n")) === "📦");
       if (!sec) return { ok: false, grund: "la section « 📦 NOCH BEI MIR » n est pas rendue" };
-      const k = [...sec.querySelectorAll(".ma-mat-card")].find((x) => n(x.querySelector("b")) === nom);
+      // 24.09.2026 — LA CARTE CHOISIE, PAS LA PREMIERE DU MEME NOM : l homme peut
+      // tenir l article d essai sur deux Baustellen (une unite prise par
+      // material-ma-mitnehmen). La Baustelle se lit comme `maMaterialLesen` la
+      // lit (`.ma-mat-meta span`, derriere « 🚧 »).
+      const k = [...sec.querySelectorAll(".ma-mat-card")].find((x) => n(x.querySelector("b")) === nom.name
+        && n(x.querySelector(".ma-mat-meta span")).replace(/^🚧\s*/, "") === nom.baustelle)
+        || [...sec.querySelectorAll(".ma-mat-card")].find((x) => n(x.querySelector("b")) === nom.name);
       const b = k ? k.querySelector("button.ma-mat-return") : null;
       if (!b) return { ok: false, grund: "la carte ne porte pas « ↩ Ins Lager zurückbringen »" };
       if (b.disabled) return { ok: false, grund: `« ↩ » est desactive : ${b.title || "sans motif affiche"}` };
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
-    }, karte.name);
+    }, { name: karte.name, baustelle: karte.baustelle });
     if (!geoeffnet.ok) return { statut: "BLOCKED", lu: { karte }, grund: geoeffnet.grund };
     await warten(900);
 
@@ -1973,6 +2103,17 @@ export const GESTE = {
     const ohneFoto = await maSheetFormLesen(page);
     const bordOhneFoto = ohneFoto.buchen ? { gesperrt: ohneFoto.buchen.gesperrt, titel: ohneFoto.buchen.titel } : null;
 
+    // 24.09.2026 — la fiche s ouvre sur l ARTICLE, et son selecteur « Von
+    // welcher Baustelle? » part de la PREMIERE position de l homme
+    // (MaterialMaBereich l.567 et l.600) : on y pose la Baustelle de la carte
+    // choisie, sinon la soumission tomberait sur une autre position.
+    const bsGesetzt = await feldSetzen(page, ".modal.ma-mat-sheet .fp-form select.inp", karte.baustelle, { nth: 0 });
+    if (bsGesetzt !== true) {
+      await maSheetSchliessen(page);
+      return { statut: "BLOCKED", lu: { karte, bsGesetzt },
+        grund: `le selecteur « Von welcher Baustelle? » n offre pas « ${karte.baustelle} » (${bsGesetzt})` };
+    }
+    await warten(300);
     const mengeGesetzt = await feldSetzen(page, ".modal.ma-mat-sheet .fp-form input[type=number]", "1");
     if (mengeGesetzt !== true) {
       await maSheetSchliessen(page);
@@ -2058,6 +2199,14 @@ export const GESTE = {
           + `« ${badge.menge} » : une Rückgabe SOUMISE n ecrit aucun mouvement de stock, elle cree une entree `
           + "`status:\"pruefung\"` (repository.js l.1008-1014)" };
     }
+    // Sur une carte qui portait DEJA une Prüfung, le badge doit compter une
+    // piece de plus (la soumission de ce lauf porte « Menge 1 ») : sans cela,
+    // le badge d avant ferait la preuve a lui seul.
+    if (karte.pruefung && offenePruefung(badge) !== pruefungVor + 1) {
+      return { statut: "FAIL", lu: { karte, badge, spur, pruefungVor, toasts },
+        grund: `la carte portait « ${karte.pruefungText} » avant le geste et « ${badge.pruefungText} » apres : `
+          + "une soumission d une piece doit augmenter la part en Prüfung d exactement une" };
+    }
     const pruefVor = zahlAus((vor.kacheln || []).slice(-1)[0] && (vor.kacheln || []).slice(-1)[0].wert);
     const pruefNach = zahlAus((nach.kacheln || []).slice(-1)[0] && (nach.kacheln || []).slice(-1)[0].wert);
     return { statut: "PASS", lu: {
@@ -2067,6 +2216,7 @@ export const GESTE = {
       bordOhneFoto,
       verlaufZeile: spur,
       karteMitBadge: badge,
+      pruefungAufDerKarte: { vorher: pruefungVor, nachher: offenePruefung(badge) },
       kachelInPruefungVor: pruefVor,
       kachelInPruefungNach: pruefNach,
       bestandUnverändert: true,
@@ -2146,7 +2296,9 @@ export const GESTE = {
           + "de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › "
           + "« Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), "
           + `Empfänger = ce salarie, article « ${name} ». `
-          + "`uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311)" };
+          + "`uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311). "
+          + `Le semoir SAAT material:ma-uebergabe-saat (ce lot) la depose en tete de tour (Notiz « ${uebNotiz(g)} ») `
+          + "quand cette ancre n est pas PASS : son registre SAAT-BE-material.jsonl dit s il a ete joue" };
     }
     const u = meins(vor.uebergaben)[0];
     if (u.annehmenGesperrt) {
@@ -2380,27 +2532,21 @@ export const GESTE = {
   //  pictogramme — un statut se lit dans sa pastille.
   // ----------------------------------------------------------
   "material-mitarbeiter-entfernt": async (page, o, g) => {
+    // 24.09.2026 — LA FONCTION SE JOUE DANS LA FENETRE DE LA SEQUENCE FINALE
+    // (fragment BE-SCHLUSS.d/material.json), en trois temps autour du retrait
+    // de la fiche du joueur par master-mitarbeiter-crud (fragment mitarbeiter,
+    // rang 1) — voir `austrittVorbereiten`, `austrittLesen`, `austrittNachlesen`
+    // plus bas. Hors fenetre, rien ne change : une LECTURE, et BLOCKED.
+    if (AUSTRITT_VORBEREITEN) return austrittVorbereiten(page, o, g);
+    if (SCHLUSS_PHASE === "spielen") return austrittLesen(page, o, g);
+    if (SCHLUSS_PHASE === "nachlesen") return austrittNachlesen(page, o, g);
     const auf = await zumVerfolgung(page, o);
     if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
     const reiter = await reiterSetzen(page, VERF.uebersicht, 6);
     if (!reiter.ok) return { statut: "BLOCKED", grund: reiter.grund };
     await warten(1200);
 
-    const offen = await page.evaluate(() => {
-      const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-      const sec = [...document.querySelectorAll("section.sec")].find((s) => n(s.querySelector(".sec-n")) === "↩");
-      if (!sec) return { da: false };
-      return {
-        da: true,
-        titel: n(sec.querySelector(".sec-t")),
-        allesZurueck: !!sec.querySelector(".okrow"),
-        positionen: [...sec.querySelectorAll(".kf-liste > .kf-item")].map((k) => ({
-          titel: n(k.querySelector(".kf-item-t")),
-          chips: [...k.querySelectorAll(".kf-chip")].map((c) => ({ text: n(c), rot: c.classList.contains("rot"), orange: c.classList.contains("orange"), blau: c.classList.contains("blau") })),
-          text: n(k).slice(0, 220),
-        })),
-      };
-    });
+    const offen = await rueckgabenOffenLesen(page);
     if (!offen.da) {
       return { statut: "BLOCKED", lu: offen,
         grund: "la section « ↩ RÜCKGABEN OFFEN » n est pas rendue sur l onglet Übersicht (`.sec-n` = « ↩ ») : "
@@ -2453,9 +2599,11 @@ export const GESTE = {
           + "ancre ne peut pas la faire naitre : l effet est ecrit par `materialRepository.mitarbeiterEntfernt`, "
           + "appelee uniquement par la cascade du retrait d un salarie (Datencenter › Mitarbeiter, profils "
           + "verwaltung / chefin / master). L ecran Material n offre aucun declencheur, et ce lot ne retire aucun des "
-          + "quinze hommes du monde joue (ordre du 13.09). Precondition a fabriquer par le pupitre : une Ausgabe "
-          + "ouverte au nom d un homme d essai, puis le retrait de cet homme au Datencenter ; l effet attendu est ce "
-          + "badge, SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul »)" };
+          + "quinze hommes du monde joue (ordre du 13.09). La fonction se joue dans la SEQUENCE FINALE "
+          + "(BE-SCHLUSS.d/material.json) : une Ausgabe de l article d essai au nom du joueur de "
+          + "master-mitarbeiter-crud (JOSAN_BE_MAT_AUSTRITT=1, avant son retrait au rang 1), la lecture du badge "
+          + "SANS aucune ligne de Rückgabe (S33 : « rien ne se rend tout seul », JOSAN_V10_SCHLUSSSEQUENZ=spielen), "
+          + "puis la relecture d apres la restauration de la photo A" };
   },
 };
 
@@ -2596,6 +2744,26 @@ async function maArtikelWaehlen(page, vor, name) {
     return { ok: false, grund: "le scanner ne s ouvre pas, ou son repli manuel « Oder Code manuell eingeben » n est pas rendu (MaterialScan l.101-108)" };
   }
   return { ok: true, name, code: karte.code, woGelesen: "QR de la carte « NOCH BEI MIR »" };
+}
+
+/** 24.09.2026 — rouvre le scanner (« 📷 QR-Code scannen ») pour un scan de
+ *  plus : une fiche ouverte par un scan ferme le scanner (`onErkannt` →
+ *  `setScan(false)`, MaterialMaBereich.jsx), et l essai de l unite suivante a
+ *  besoin d un scanner neuf. Rend { ok, grund }. */
+async function maScannerOeffnen(page) {
+  const r = await page.evaluate(() => {
+    const b = document.querySelector("button.ma-mat-scan");
+    if (!b || b.disabled) return { ok: false, grund: "le bouton « 📷 QR-Code scannen » est absent ou ferme" };
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true };
+  });
+  if (!r.ok) return r;
+  for (let i = 0; i < 24; i++) {
+    await warten(300);
+    if (await page.evaluate(() => !!document.querySelector(".modal.schmal .fp-form input.inp"))) return { ok: true };
+  }
+  return { ok: false, grund: "le scanner ne se rouvre pas (repli « Oder Code manuell eingeben » absent)" };
 }
 
 /** Le scanner est deja ouvert : on tape le code court et on ouvre la fiche.
@@ -2897,3 +3065,345 @@ async function brettAktion(page, titel, was) {
     return { ok: true };
   }, { titel, was });
 }
+
+// ============================================================
+//  24.09.2026 — « RÜCKGABEN OFFEN », LU UNE FOIS POUR TOUTES : la lecture de
+//  material-mitarbeiter-entfernt et celle de ses deux temps de fenetre.
+//  `baustelle` vient du `.kf-chip.blau` (mis en CAPITALES par le CSS : on
+//  compare toujours en capitales), `traeger` des lignes « 👤 … <b>nom</b> »
+//  de `.kf-item-z` (MaterialVerfolgung.jsx l.998-1000).
+// ============================================================
+const rueckgabenOffenLesen = (page) => page.evaluate(() => {
+  const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n(s.querySelector(".sec-n")) === "↩");
+  if (!sec) return { da: false };
+  return {
+    da: true,
+    titel: n(sec.querySelector(".sec-t")),
+    allesZurueck: !!sec.querySelector(".okrow"),
+    positionen: [...sec.querySelectorAll(".kf-liste > .kf-item")].map((k) => ({
+      titel: n(k.querySelector(".kf-item-t")),
+      artikel: n(k.querySelector(".kf-item-t")).replace(/^📦\s*/, ""),
+      baustelle: n(k.querySelector(".kf-chip.blau")).replace(/^🚧\s*/, ""),
+      chips: [...k.querySelectorAll(".kf-chip")].map((c) => ({ text: n(c), rot: c.classList.contains("rot"), orange: c.classList.contains("orange"), blau: c.classList.contains("blau") })),
+      traeger: [...k.querySelectorAll(".kf-item-z span")].filter((s) => n(s).startsWith("👤"))
+        .map((s) => n(s.querySelector("b"))).filter(Boolean),
+      text: n(k).slice(0, 220),
+    })),
+  };
+});
+const gleicheBaustelle = (a, b) => String(a || "").trim().toUpperCase() === String(b || "").trim().toUpperCase();
+const austrittBadge = (p) => !!p && p.chips.some((c) => c.rot && c.text.includes("🚪"));
+
+// ============================================================
+//  24.09.2026 — UNE AUSGABE DE L ARTICLE D ESSAI A UN DESTINATAIRE NOMME,
+//  par la porte deja prouvee de material-2 (`ausgabeBuchen`, fiche d action
+//  de l onglet 📦 Artikel). La Baustelle est choisie A L ECRAN : d abord une
+//  Baustelle ou le destinataire est PLANIFIE (premier optgroup quand la fiche
+//  en rend deux), sinon la premiere qui l offre, et le champ Pflicht
+//  « Warum NICHT ein Eingeplanter? » recoit alors `abwGrund`.
+// ============================================================
+async function remiseBuchen(page, o, g, { empfaenger, menge = 1, uebergabe = "direkt", notiz, abwGrund }) {
+  const name = artikelName(g);
+  const qr = await MAT2.zumQr(page, o);
+  if (!qr.ok) return { ok: false, grund: qr.grund };
+  const art = await MAT2.qrReiter(page, MAT2.QR.artikel);
+  if (!art.ok) return { ok: false, grund: art.grund };
+  const auf = await MAT2.sheetOeffnen(page, name);
+  if (!auf.ok) return { ok: false, grund: auf.grund };
+  const modus = await MAT2.sheetModus(page, "➡");
+  if (!modus.ok) { await MAT2.sheetSchliessen(page); return { ok: false, blockiert: true, grund: `« ➡ Materialausgabe starten » : ${modus.grund}` }; }
+  const form = await MAT2.sheetLesen(page);
+  const baustellen = (((form && form.selects) || [])[0] || { optionen: [] }).optionen.filter(Boolean);
+  let geplant = null, ersatz = null;
+  for (const bs of baustellen) {
+    const s = await MAT2.sheetFeld(page, "select", bs, 0);
+    if (!s.ok) continue;
+    await warten(400);
+    const nach = await MAT2.sheetLesen(page);
+    const empf = ((nach && nach.selects) || []).find((x) => (x.gruppen || []).length);
+    if (!empf) continue;
+    if (empf.gruppen.length >= 2 && empf.gruppen[0].werte.includes(empfaenger)) { geplant = bs; break; }
+    if (!ersatz && empf.gruppen.some((gp) => gp.werte.includes(empfaenger))) ersatz = bs;
+  }
+  await MAT2.sheetSchliessen(page);
+  await warten(400);
+  const baustelle = geplant || ersatz;
+  if (!baustelle) {
+    return { ok: false, blockiert: true, baustellen,
+      grund: `aucune des ${baustellen.length} Baustelle(s) du plan n offre « ${empfaenger} » comme destinataire de « ${name} »` };
+  }
+  const gebucht = await MAT2.ausgabeBuchen(page, g, { artikel: name, baustelle, empfaenger },
+    { menge, uebergabe, notiz, abwGrund: geplant ? null : abwGrund });
+  return { ...gebucht, baustelle, eingeplant: !!geplant };
+}
+
+/** Le Journal de Material-QR (lecture de material-2 : chips, knoepfe, doku). */
+async function qrJournal(page, o) {
+  const qr = await MAT2.zumQr(page, o);
+  if (!qr.ok) return { ok: false, grund: qr.grund };
+  const r = await MAT2.qrReiter(page, MAT2.QR.journal);
+  if (!r.ok) return { ok: false, grund: r.grund };
+  const gesprochen = await MAT2.abwarten(page, () => {
+    const t = document.querySelector("table.tbl.mv-journal");
+    return t && t.querySelectorAll("tbody tr").length ? { ja: true } : null;
+  }, null, MAT2.QR_SEK);
+  const zeilen = await MAT2.journalLesen(page).catch(() => null);
+  if (!zeilen) return { ok: false, grund: "le Journal ne rend aucune table `table.tbl.mv-journal`" };
+  return { ok: true, zeilen, gesprochen: !!gesprochen };
+}
+
+/** Les remises d essai de ce lot vers M01, et leur etat, lus au Journal :
+ *  « ⚠ Nicht angekommen » n est rendu QUE sur une remise sans reponse dont la
+ *  marchandise est encore dehors (`uebergabeNochUnterwegs`,
+ *  MaterialVerfolgung.jsx l.1332) ; une remise repondue porte au moins deux
+ *  « ✎ » (Menge, Teilannahme, Doch …, l.1473-1486). */
+const uebRemisen = (zeilen, g) => (zeilen || []).filter((z) => z.aktion.startsWith("➡") && z.doku.includes(uebNotiz(g))
+  && !z.storniert && !z.fehlgeschlagen);
+const uebOffen = (z) => (z.knoepfe || []).some((k) => String(k.text).startsWith("⚠"));
+const uebBeantwortet = (z) => !uebOffen(z) && (z.knoepfe || []).filter((k) => String(k.text).startsWith("✎")).length >= 2;
+
+// ============================================================
+//  24.09.2026 — L AUSTRITT DANS LA FENETRE : LES TROIS TEMPS.
+// ============================================================
+/** La garde du PREMIER temps (JOSAN_BE_MAT_AUSTRITT=1, sans la variable de
+ *  phase) : la page est sur le staging, la photo A existe, a son empreinte,
+ *  couvre la sequence et n a pas plus de SICHERUNG_MAX_STUNDEN heures — les
+ *  memes conditions que `fensterPruefen`, lues ici parce que ce temps-la ne
+ *  porte pas JOSAN_V10_SCHLUSSSEQUENZ (le banc refuse deux etapes « spielen »
+ *  de la meme ancre). Verifie AVANT tout clic. */
+function austrittFensterPruefen(page) {
+  const w = stagingWache(page);
+  if (!w.ok) return { ok: false, grund: w.grund };
+  const p = photoAusStand({ fuerZerstoerung: true });
+  if (!p.ok) return { ok: false, grund: `la photo A ne couvre pas cette ecriture : ${p.grund}. Rien n a ete touche` };
+  const alterH = (Date.now() - Date.parse((p.stand && p.stand.genommen_am) || 0)) / 3600000;
+  if (!(alterH >= 0 && alterH <= SICHERUNG_MAX_STUNDEN)) {
+    return { ok: false, grund: `la photo A a ${Number.isFinite(alterH) ? alterH.toFixed(1) : "?"} h (plafond ${SICHERUNG_MAX_STUNDEN} h). Rien n a ete touche` };
+  }
+  return { ok: true, sha: p.sha, host: w.host, alter_h: Math.round(alterH * 10) / 10 };
+}
+
+/** PREMIER TEMPS (rang 0.9, avant le retrait de la fiche du joueur) : une
+ *  Ausgabe d UNE piece de l article d essai au nom du joueur, relue au
+ *  Journal, notee au carnet. BLOCKED « premier temps » : le PASS ne tombe
+ *  qu au second temps. */
+async function austrittVorbereiten(page, o, g) {
+  const f = austrittFensterPruefen(page);
+  if (!f.ok) return { statut: "BLOCKED", lu: { fenster: f }, grund: `premier temps de l Austritt non joue : ${f.grund}` };
+  const frei = await keineFremdeBox(page);
+  if (!frei.ok) return { statut: "BLOCKED", lu: frei.offen, grund: frei.grund };
+  const spielerId = austrittSpielerId();
+  const empfaenger = maName(spielerId);
+  const name = artikelName(g);
+  const notiz = `${AUSTRITT_MARKE} ${tagVon(g)} · ${String(f.sha).slice(0, 8)}`;
+  const art = await artikelSicherstellen(page, o, g);
+  if (!art.ok) return { statut: "BLOCKED", lu: { art }, grund: `precondition « article d essai » : ${art.grund}` };
+  const j0 = await qrJournal(page, o);
+  if (!j0.ok) return { statut: "BLOCKED", grund: j0.grund };
+  const passt = (z) => z.aktion.startsWith("➡") && z.material === name && z.empfaenger === empfaenger
+    && z.doku.includes(notiz) && !z.storniert;
+  let zeile = j0.zeilen.find(passt) || null;
+  let gebucht = null;
+  if (!zeile) {
+    gebucht = await remiseBuchen(page, o, g, { empfaenger, menge: 1, uebergabe: "direkt", notiz,
+      abwGrund: `${AUSTRITT_MARKE} : Ausgabe d essai de la sequence finale, avant le retrait de ${empfaenger}` });
+    if (!gebucht.ok) {
+      return { statut: "BLOCKED", lu: { gebucht },
+        grund: `l Ausgabe d essai a « ${empfaenger} » n a pas pu etre posee : ${gebucht.grund}` };
+    }
+    const jr = await MAT2.qrReiter(page, MAT2.QR.journal);
+    const w = jr.ok ? await MAT2.journalAbwarten(page, passt, 45) : { treffer: [] };
+    zeile = w.treffer[0] || null;
+    if (!zeile) {
+      return { statut: "FAIL", lu: { gebucht },
+        grund: `l Ausgabe d essai a « ${empfaenger} » est bookee (fiche refermee) mais aucune ligne « ➡ » portant « ${notiz} » ne parait au Journal en 45 s` };
+    }
+  }
+  const zeilen = (await MAT2.journalLesen(page)) || [];
+  const rueckVorher = zeilen.filter((z) => z.aktion.startsWith("↩") && z.material === name
+    && gleicheBaustelle(z.baustelle, zeile.baustelle)).length;
+  const carnet = fensterNotizSchreiben(f.sha, AUSTRITT_CARNET, { gesetzt: true, gelesen: false,
+    spieler: spielerId, empfaenger, artikel: name, baustelle: zeile.baustelle, notiz, wann: zeile.wann,
+    rueck_vorher: rueckVorher });
+  return { statut: "BLOCKED",
+    lu: { zeile, gebucht: gebucht ? { baustelle: gebucht.baustelle, eingeplant: gebucht.eingeplant } : "deja posee dans cette fenetre",
+      carnet: { baustelle: carnet.baustelle, rueck_vorher: carnet.rueck_vorher, notiz: carnet.notiz },
+      schluss: "state:material (l Ausgabe d essai) et state:eventlog : la restauration de la photo A les reprend" },
+    grund: `premier temps de la fenetre : une piece de « ${name} » est sortie au nom de « ${empfaenger} » sur `
+      + `« ${zeile.baustelle} » (Notiz « ${notiz} »), relue au Journal. Le retrait de sa fiche (master-mitarbeiter-crud, `
+      + "rang 1) puis la lecture du badge (second temps) suivent : le PASS ne tombe qu au second temps" };
+}
+
+/** SECOND TEMPS (rang 1.05, apres le retrait) : la position de l article
+ *  d essai sur la Baustelle du carnet porte le badge ROUGE « 🚪 Empfänger
+ *  entfernt », l Ausgabe est intacte, et AUCUNE ligne « ↩ » n est nee pour
+ *  cette position (S33 : « rien ne se rend tout seul »). Rien n est ecrit. */
+async function austrittLesen(page, o, g) {
+  const f = fensterPruefen(page);
+  if (!f.ok) return { statut: "BLOCKED", lu: { fenster: f }, grund: `second temps de l Austritt non joue : ${f.grund}` };
+  const c = fensterNotizLesen(f.sha, AUSTRITT_CARNET);
+  if (!c || !c.gesetzt) {
+    return { statut: "BLOCKED", lu: { carnet: c },
+      grund: "le premier temps (JOSAN_BE_MAT_AUSTRITT=1) n a pas pose l Ausgabe d essai dans cette fenetre : rien a lire" };
+  }
+  // Le retrait a ete ecrit par une AUTRE session (master) : la page est
+  // rechargee avant chaque nouvelle lecture, 240 s au plus.
+  let offen = null, pos = null;
+  const t0 = Date.now();
+  for (let runde = 0; ; runde++) {
+    if (runde) { const neu = await neuLaden(page, o); if (!neu.ok) return { statut: "BLOCKED", grund: neu.grund }; }
+    const auf = await zumVerfolgung(page, o);
+    if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+    const reiter = await reiterSetzen(page, VERF.uebersicht, 6);
+    if (!reiter.ok) return { statut: "BLOCKED", grund: reiter.grund };
+    await warten(1500);
+    offen = await rueckgabenOffenLesen(page);
+    pos = ((offen && offen.positionen) || []).find((p) => p.artikel === c.artikel && gleicheBaustelle(p.baustelle, c.baustelle)) || null;
+    if (austrittBadge(pos) || Date.now() - t0 > 240000) break;
+    await warten(20000);
+  }
+  const j = await qrJournal(page, o);
+  if (!j.ok) return { statut: "BLOCKED", lu: { position: pos }, grund: j.grund };
+  const ausgabe = j.zeilen.find((z) => z.aktion.startsWith("➡") && z.material === c.artikel && z.doku.includes(c.notiz)) || null;
+  const rueckNachher = j.zeilen.filter((z) => z.aktion.startsWith("↩") && z.material === c.artikel
+    && gleicheBaustelle(z.baustelle, c.baustelle)).length;
+  const lu = { carnet: { empfaenger: c.empfaenger, baustelle: c.baustelle, notiz: c.notiz },
+    position: pos, badge: pos ? (pos.chips.find((x) => x.rot && x.text.includes("🚪")) || null) : null,
+    ausgabe, rueckgaben: { vorher: c.rueck_vorher, nachher: rueckNachher },
+    gewartet_s: Math.round((Date.now() - t0) / 1000) };
+  if (!pos) {
+    return { statut: "FAIL", lu,
+      grund: `la position « ${c.artikel} · ${c.baustelle} » n est plus dans « RÜCKGABEN OFFEN » apres le retrait de `
+        + `« ${c.empfaenger} » : le materiel sorti a son nom est rentre, alors que la fiche S33 dit « rien ne se rend tout seul »` };
+  }
+  if (rueckNachher !== c.rueck_vorher) {
+    return { statut: "FAIL", lu,
+      grund: `${rueckNachher - c.rueck_vorher} ligne(s) « ↩ » sont nees pour « ${c.artikel} · ${c.baustelle} » depuis le premier temps : `
+        + "le retrait d un salarie a rebooke du materiel au Lager, ce que la fiche S33 interdit" };
+  }
+  if (!ausgabe || ausgabe.storniert || ausgabe.fehlgeschlagen) {
+    return { statut: "FAIL", lu, grund: `l Ausgabe d essai « ${c.notiz} » n est plus une sortie vivante au Journal apres le retrait` };
+  }
+  if (!austrittBadge(pos)) {
+    return { statut: "BLOCKED", lu,
+      grund: `la position « ${c.artikel} · ${c.baustelle} » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger `
+        + `entfernt » ${lu.gewartet_s} s apres : le retrait de « ${c.empfaenger} » (master-mitarbeiter-crud, rang 1) n a `
+        + "peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade "
+        + "`materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie" };
+  }
+  fensterNotizSchreiben(f.sha, AUSTRITT_CARNET, { gelesen: true, badge: lu.badge && lu.badge.text });
+  return { statut: "PASS", lu };
+}
+
+/** TROISIEME TEMPS (apres la restauration) : la position d essai ne porte
+ *  plus ni le badge ni le joueur — la photo A a repris l Ausgabe. PASS
+ *  seulement si le second temps a LU le badge dans cette fenetre. */
+async function austrittNachlesen(page, o, g) {
+  const w = stagingWache(page);
+  if (!w.ok) return { statut: "BLOCKED", grund: w.grund };
+  const p = photoAusStand();
+  if (!p.ok) return { statut: "BLOCKED", grund: `photo A illisible : ${p.grund}` };
+  const c = fensterNotizLesen(p.sha, AUSTRITT_CARNET);
+  if (!c || !c.gelesen) {
+    return { statut: "BLOCKED", lu: { carnet: c },
+      grund: "le second temps n a pas lu le badge « 🚪 Empfänger entfernt » dans cette fenetre : il n y a rien a confirmer apres la restauration" };
+  }
+  const neu = await neuLaden(page, o);
+  if (!neu.ok) return { statut: "BLOCKED", grund: neu.grund };
+  const auf = await zumVerfolgung(page, o);
+  if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
+  const reiter = await reiterSetzen(page, VERF.uebersicht, 6);
+  if (!reiter.ok) return { statut: "BLOCKED", grund: reiter.grund };
+  await warten(1500);
+  const offen = await rueckgabenOffenLesen(page);
+  if (!offen.da) return { statut: "BLOCKED", lu: offen, grund: "la section « ↩ RÜCKGABEN OFFEN » n est pas rendue" };
+  const pos = (offen.positionen || []).find((x) => x.artikel === c.artikel && gleicheBaustelle(x.baustelle, c.baustelle)) || null;
+  const lu = { carnet: { empfaenger: c.empfaenger, baustelle: c.baustelle, badge_lu: c.badge }, position: pos };
+  if (pos && (austrittBadge(pos) || (pos.traeger || []).includes(c.empfaenger))) {
+    return { statut: "FAIL", lu,
+      grund: `apres la restauration, « ${c.artikel} · ${c.baustelle} » porte encore ${austrittBadge(pos) ? "le badge « 🚪 Empfänger entfernt »" : `« ${c.empfaenger} » comme porteur`} : la photo A n a pas repris l Ausgabe de la fenetre` };
+  }
+  return { statut: "PASS", lu };
+}
+
+// ============================================================
+//  24.09.2026 — LES SEMOIRS DE CE LOT, HORS DES 469 (table SAAT, joues par
+//  be-treiben selon docs/AUTOPILOT/VT2609/BE-SEMOIRE.json).
+//
+//  « ma-uebergabe-saat » (apres le Vorspiel, sous le compte material) : la
+//  remise d essai « am Ausgabeort ablegen » de l article du lot vers M01,
+//  Notiz « BE-MAT4-UEB <jour> », photo du lieu de depot comprise, par la porte
+//  de material-ausgeben-depot. IDEMPOTENT : une remise du lot SANS REPONSE et
+//  encore dehors (« ⚠ » offert sur sa ligne) se relit, rien n est repose ; une
+//  remise deja repondue n empeche pas une pose neuve (c est la precondition de
+//  material-ma-uebergabe-bestaetigen). PASS : la ligne se relit apres UN
+//  rechargement. Laisse, tant que m01 n a pas repondu, une piece de l article
+//  d essai « en route » vers lui ; une fois repondue, la piece est chez lui.
+//
+//  « ma-uebergabe-saat-quittung » (fin de tour, quand ses deux consommateurs
+//  material-ma-uebergabe-bestaetigen et material-annahme-korrigieren sont
+//  PASS, BE-SEMOIRE.json) : ne defait rien — une remise
+//  repondue est repondue pour toujours (l Übergabe est une decision de
+//  l homme). Elle relit qu aucune remise d essai n attend plus de reponse et
+//  ferme la pose au registre SAAT, pour qu elle ne se reseme pas tant que tout
+//  est vert. Une remise encore en attente la rend BLOCKED, nommee.
+// ============================================================
+export const SAAT = {
+  "ma-uebergabe-saat": async (page, o, g) => {
+    const frei = await keineFremdeBox(page);
+    if (!frei.ok) return { statut: "BLOCKED", lu: frei.offen, grund: frei.grund };
+    const art = await artikelSicherstellen(page, o, g);
+    if (!art.ok) return { statut: "BLOCKED", lu: { art }, grund: `precondition « article d essai » : ${art.grund}` };
+    const j0 = await qrJournal(page, o);
+    if (!j0.ok) return { statut: "BLOCKED", grund: j0.grund };
+    const offen = uebRemisen(j0.zeilen, g).filter((z) => z.empfaenger === UEB_EMPFAENGER && uebOffen(z));
+    if (offen.length) return { statut: "PASS", lu: { wiedergelesen: true, zeile: offen[0], offen: offen.length } };
+    if (!j0.gesprochen) {
+      return { statut: "BLOCKED", lu: { zeilen: j0.zeilen.length },
+        grund: `le Journal de Material-QR n a rendu aucune ligne en ${MAT2.QR_SEK} s : l absence d une remise « ${uebNotiz(g)} » n est pas prouvee, rien n est depose` };
+    }
+    const gebucht = await remiseBuchen(page, o, g, { empfaenger: UEB_EMPFAENGER, menge: UEB_MENGE, uebergabe: "depot",
+      notiz: uebNotiz(g), abwGrund: `${UEB_MARKE} : remise d essai du bloc BE, a confirmer par son destinataire` });
+    if (!gebucht.ok) {
+      return { statut: (gebucht.gesperrt || gebucht.blockiert) ? "BLOCKED" : "FAIL", lu: { gebucht },
+        grund: `la remise d essai vers « ${UEB_EMPFAENGER} » n a pas pu etre posee : ${gebucht.grund}` };
+    }
+    const passt = (z) => uebRemisen([z], g).length && z.empfaenger === UEB_EMPFAENGER && uebOffen(z);
+    const jr = await MAT2.qrReiter(page, MAT2.QR.journal);
+    const w = jr.ok ? await MAT2.journalAbwarten(page, passt, MAT2.QR_SEK) : { treffer: [] };
+    if (!w.treffer.length) {
+      return { statut: "FAIL", lu: { gebucht: { baustelle: gebucht.baustelle, eingeplant: gebucht.eingeplant } },
+        grund: `la remise « ${uebNotiz(g)} » est bookee (fiche refermee) mais ne parait pas au Journal comme remise EN ROUTE (« ⚠ » offert) en ${MAT2.QR_SEK} s` };
+    }
+    const schreibungen = await schreibungenAbwarten(page, MAT2.QR_SEK);
+    if (!schreibungen.ok) {
+      return { statut: "BLOCKED", lu: { deposee: w.treffer[0], schreibungen },
+        grund: `la remise se relit au Journal, mais ${schreibungen.inFlight} ecriture(s) sont encore en vol : pas de rechargement par-dessus ; le tour suivant la relira (la marque fait relire, pas reposer)` };
+    }
+    try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
+    const j1 = await qrJournal(page, o);
+    if (!j1.ok) return { statut: "FAIL", lu: { deposee: w.treffer[0] }, grund: `apres le rechargement, le Journal ne se rouvre pas : ${j1.grund}` };
+    const relu = j1.zeilen.find(passt) || null;
+    if (!relu) {
+      return { statut: "FAIL", lu: { deposee: w.treffer[0] },
+        grund: `la remise « ${uebNotiz(g)} » se relisait avant le rechargement, plus apres : le serveur ne l a pas gardee` };
+    }
+    return { statut: "PASS", lu: { deposee: relu, baustelle: gebucht.baustelle, eingeplant: gebucht.eingeplant,
+      laesst_im_monde: `une piece de « ${artikelName(g)} » en route vers ${UEB_EMPFAENGER} (remise « ${uebNotiz(g)} »), jusqu a sa reponse` } };
+  },
+
+  "ma-uebergabe-saat-quittung": async (page, o, g) => {
+    const j = await qrJournal(page, o);
+    if (!j.ok) return { statut: "BLOCKED", grund: j.grund };
+    if (!j.gesprochen) return { statut: "BLOCKED", grund: `le Journal n a rendu aucune ligne en ${MAT2.QR_SEK} s : rien n est prouve` };
+    const alle = uebRemisen(j.zeilen, g);
+    const offen = alle.filter(uebOffen);
+    if (offen.length) {
+      return { statut: "BLOCKED", lu: { offen: offen.map((z) => ({ wann: z.wann, baustelle: z.baustelle, empfaenger: z.empfaenger })) },
+        grund: `${offen.length} remise(s) d essai « ${uebNotiz(g)} » attendent encore la reponse de leur destinataire : la pose n est pas close` };
+    }
+    return { statut: "PASS", lu: { remisen: alle.length, beantwortet: alle.filter(uebBeantwortet).length,
+      laesst_im_monde: "les remises d essai repondues restent au Journal, et leurs pieces chez M01 : une Übergabe acceptee est une decision de l homme" } };
+  },
+};

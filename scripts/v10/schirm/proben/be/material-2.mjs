@@ -1167,7 +1167,17 @@ const journalLesen = (page) => page.evaluate(() => {
       fehlgeschlagen: /fehlgeschlagen/.test(tr.className || ""),
       wann: n(tds[0]), aktion: n(tds[1]), marken: q(1, ".wchip").map(chip),
       material: n(tds[2]), menge: n(tds[3]), baustelle: n(tds[4]), empfaenger: n(tds[5]),
-      doku: n(tds[6]), chips: q(6, ".mv-doku-chips .wchip").map(chip),
+      // 24.09.2026 (tour 5, material-storno-aufheben FAIL) — LA PASTILLE DE LA
+      // LEVEE N EST PAS DANS `.mv-doku-chips`. MaterialVerfolgung.jsx rend
+      // `.mv-doku-chips` (l.1238-1253 : Transfer, Storno-/Fehlschlag-Rückbuchung,
+      // Teilannahme, Annahme abgelehnt) PUIS, hors de ce bloc, les trois
+      // pastilles de correction « ✎ Menge korrigiert », « ✎ Annahme korrigiert »
+      // et « ↺ Storno aufgehoben » (l.1262-1271), soeurs de `.mv-doku-chips`
+      // dans `.mv-doku`. Le tour 5 a leve le Storno pour de bon (contre-ecritures
+      // 4 → 3, position revenue « 2 draußen », la ligne relue « ↺ STORNO
+      // AUFGEHOBEN » dans son texte) et le verdict cherchait la pastille dans le
+      // mauvais tiroir. Toutes les `.wchip` de la cellule Documentation, donc.
+      doku: n(tds[6]), chips: q(6, ".wchip").map(chip),
       knoepfe: q(7, "button").map((b) => ({ text: n(b), gesperrt: !!b.disabled })),
     };
   });
@@ -1198,12 +1208,27 @@ async function journalAbwarten(page, filtre, sekunden = 20) {
  *  marque attendue est donc VERIFIEE DANS LE MEME `evaluate` que le clic :
  *  la colonne Documentation (tds[6], MaterialVerfolgung.jsx l.1225) doit
  *  porter NOTRE Notiz, sinon on ne clique pas. */
-async function journalKnopf(page, i, pikto, marke) {
+async function journalKnopf(page, i, pikto, marke, sig = null) {
   if (!marke) return { ok: false, grund: "journalKnopf appele sans la marque a verifier : un geste du Journal ne se joue jamais au rang seul" };
-  return page.evaluate(({ i, pikto, marke }) => {
+  return page.evaluate(({ i, pikto, marke, sig }) => {
     const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
     const t = document.querySelector("table.tbl.mv-journal");
-    const tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
+    // 24.09.2026 — AVEC `sig`, LA LIGNE SE RETROUVE PAR SON CONTENU (quand,
+    // quantite, Baustelle, Empfänger, Documentation), et il en faut EXACTEMENT
+    // une : le rang `i` lu avant le clic peut designer, apres un nouveau rendu,
+    // une AUTRE ligne portant la meme Notiz (voir material-storno-position).
+    let tr = null;
+    if (sig && t) {
+      const treffer = [...t.querySelectorAll("tbody tr")].filter((x) => {
+        const c = [...x.querySelectorAll("td")];
+        return n(c[0]) === sig.wann && n(c[3]) === sig.menge && n(c[4]) === sig.baustelle
+          && n(c[5]) === sig.empfaenger && n(c[6]) === sig.doku;
+      });
+      if (treffer.length !== 1) {
+        return { ok: false, grund: `la ligne visee (« ${sig.wann} » · ${sig.menge} · ${sig.baustelle}) a ${treffer.length} correspondance(s) au Journal : on n en frappe aucune` };
+      }
+      tr = treffer[0];
+    } else tr = t ? [...t.querySelectorAll("tbody tr")][i] : null;
     const tds = tr ? [...tr.querySelectorAll("td")] : [];
     const td = tds.length ? tds[tds.length - 1] : null;
     if (!td) return { ok: false, grund: `la ligne n° ${i} du Journal n a pas de cellule d actions` };
@@ -1218,7 +1243,7 @@ async function journalKnopf(page, i, pikto, marke) {
     if (b.disabled) return { ok: false, grund: `le bouton « ${n(b)} » est ferme : ${b.getAttribute("title") || "sans motif"}` };
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
     return { ok: true, text: n(b) };
-  }, { i, pikto, marke });
+  }, { i, pikto, marke, sig });
 }
 
 // ------------------------------------------------------------
@@ -1398,7 +1423,32 @@ async function unserPaar(page, o, g) {
 /** Sort `menge` pieces du couple, en « direkt » ou en « depot ». Rend ce que
  *  le formulaire DISAIT avant le clic (la serrure et son motif) et ce que la
  *  porte a fait (fermeture de la fiche, toasts, stock du Lager avant/apres). */
-async function ausgabeBuchen(page, g, paar, { menge, uebergabe = "direkt" }) {
+/** 24.09.2026 — LE CHAMP « Warum NICHT ein Eingeplanter? (Pflicht) ».
+ *  MaterialAktionSheet.jsx ne le rend que quand le destinataire choisi n est
+ *  PAS planifie sur la Baustelle (`istGeplant === false`), JUSTE SOUS le
+ *  selecteur du destinataire et AVANT la Notiz : c est donc le PREMIER des
+ *  champs texte libres (`input.inp` de type texte, sans `list`) quand il y en
+ *  a DEUX — le dernier est toujours la Notiz. Sans lui, le bouton de
+ *  validation reste ferme (`grundFehlt`). Rend { ok, noetig }. */
+async function abwGrundSetzen(page, text) {
+  const r = await page.evaluate((t) => {
+    const form = document.querySelector(".modal.mat-aktion-sheet .fp-form");
+    if (!form) return { ok: false, grund: "le formulaire de la fiche n est pas rendu" };
+    const texte = [...form.querySelectorAll("input.inp")].filter((x) => x.type === "text" && !x.getAttribute("list"));
+    if (texte.length < 2) return { ok: true, noetig: false };
+    const el = texte[0];
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(t));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, noetig: true };
+  }, text);
+  await warten(350);
+  return r;
+}
+
+async function ausgabeBuchen(page, g, paar, { menge, uebergabe = "direkt", notiz = null, abwGrund = null }) {
   const art = await qrReiter(page, QR.artikel);
   if (!art.ok) return { ok: false, grund: art.grund };
   await artikelSuche(page, paar.artikel);
@@ -1420,7 +1470,14 @@ async function ausgabeBuchen(page, g, paar, { menge, uebergabe = "direkt" }) {
     return { ok: false, blockiert: !!schritte.empfaenger.blockiert,
       grund: `Empfänger « ${paar.empfaenger} » : ${schritte.empfaenger.grund}`, offen: schritte.empfaenger.offen };
   }
-  schritte.notiz = await sheetFeld(page, "notiz", notizVon(g));
+  // 24.09.2026 — un destinataire HORS plan (lot material-4 : la remise d essai
+  // vers M01, l Ausgabe vers l homme de l Austritt) ouvre le champ Pflicht ;
+  // il recoit alors le motif de l appelant. Sans `abwGrund`, rien ne change.
+  if (abwGrund) {
+    schritte.abwGrund = await abwGrundSetzen(page, abwGrund);
+    if (!schritte.abwGrund.ok) { await sheetSchliessen(page); return { ok: false, grund: `motif « Warum NICHT ein Eingeplanter? » : ${schritte.abwGrund.grund}` }; }
+  }
+  schritte.notiz = await sheetFeld(page, "notiz", notiz || notizVon(g));
 
   // La serrure AVANT la photo : c est elle que la fiche du depot nomme
   // (« Fehlt: Foto des Ablageorts »), et c est un fait a relire.
@@ -2474,16 +2531,42 @@ export const GESTE = {
       (z) => z.aktion.startsWith("↩") && z.doku.includes(grundPosition(g)), 15);
 
     // --- B. la variante du Journal : UNE seule ecriture ---
+    //
+    // 24.09.2026 (tour 5, BLOCKED « aucune boite ne s est ouverte ») — LA LIGNE
+    // VISEE N ETAIT PAS LA REMISE QUI VENAIT D ETRE POSEE. `unsereZeilen` rend
+    // TOUTES les Ausgaben non stornees portant « BE-MAT2 <jour> », et le lu du
+    // tour 5 le montre : la ligne frappee etait la n° 10 (menge 1), une remise
+    // d un tour precedent dont plus rien n etait dehors depuis le Storno de la
+    // position, lue avant que la troisieme Ausgabe n ait paru au Journal.
+    // « ↩ Storno » calcule son plafond a la seconde du clic sur le stock de la
+    // POSITION (MaterialVerfolgung.jsx l.1441-1445) : a 0, il refuse AVANT la
+    // question, par le toast « Nichts mehr draußen — bereits zurückgebucht »
+    // (n°317) — le toast que material-storno-aufheben a ramasse ensuite. Ce n est
+    // pas un defaut de l app : la recette frappait la mauvaise ligne.
+    // On releve donc les signatures AVANT la troisieme Ausgabe, on ATTEND au
+    // Journal une ligne NOUVELLE (➡, notre Notiz, Menge 1, non stornee), et le
+    // clic la retrouve par son CONTENU dans le meme evaluate (`journalKnopf`,
+    // `sig`). Le toast eventuel du refus est rendu dans `lu`.
+    const sigVon = (z) => ({ wann: z.wann, menge: z.menge, baustelle: z.baustelle, empfaenger: z.empfaenger, doku: z.doku });
+    const sigText = (z) => JSON.stringify(sigVon(z));
+    const avantB = await unsereZeilen(page, g, { typ: "➡", storniert: false });
+    const bekanntB = new Set(((avantB.ok && avantB.unsere) || []).map(sigText));
     const dritte = await ausgabeBuchen(page, g, paar, { menge: 1, uebergabe: "direkt" });
-    let zeileB = null, boiteB = null, bestB = null, nachB = null;
+    let zeileB = null, boiteB = null, bestB = null, nachB = null, toastsB = [];
     if (dritte.ok) {
-      const offenB = await unsereZeilen(page, g, { typ: "➡", storniert: false });
-      zeileB = offenB.ok && offenB.unsere.length ? offenB.unsere[0] : null;
+      const jB = await qrReiter(page, QR.journal);
+      const neuB = jB.ok
+        ? await journalAbwarten(page, (z) => z.aktion.startsWith("➡") && z.doku.includes(notizVon(g)) && !z.storniert
+          && Number(String(z.menge).replace(",", ".")) === 1 && !bekanntB.has(sigText(z)), 30)
+        : { treffer: [] };
+      zeileB = neuB.treffer[0] || null;
       if (zeileB) {
-        const klickB = await journalKnopf(page, zeileB.i, "↩", notizVon(g));
+        await toastsHolen(page);
+        const klickB = await journalKnopf(page, zeileB.i, "↩", notizVon(g), sigVon(zeileB));
         if (klickB.ok) {
           boiteB = await modalAbwarten(page, 12);
           if (boiteB) bestB = await modalBestaetigen(page, { freitext: grundZeile(g), sekunden: 10 });
+          else toastsB = await toastsHolen(page);
         } else { bestB = { ok: false, grund: klickB.grund }; }
         if (bestB && bestB.ok) {
           await schreibungenAbwarten(page, 45);
@@ -2506,9 +2589,12 @@ export const GESTE = {
       stornierte_zeilen: gestorniert.treffer.map((z) => ({ menge: z.menge, marken: z.marken })),
       gegenbuchung: gegen.treffer[0] || null,
       gewartet_s: gestorniert.gewartet_s,
-      variante_journal: { dritte_ausgabe: dritte.ok, zeile: zeileB ? { i: zeileB.i, menge: zeileB.menge } : null,
+      variante_journal: { dritte_ausgabe: dritte.ok,
+        zeile: zeileB ? { i: zeileB.i, menge: zeileB.menge, wann: zeileB.wann } : null,
+        lignes_connues_avant: bekanntB.size,
         boite: boiteB ? { titel: boiteB.titel, text: boiteB.text, details: boiteB.details,
           wortVerlangt: boiteB.wortVerlangt } : null,
+        toasts_sans_boite: toastsB,
         bestaetigt: bestB ? bestB.ok : null,
         relu: nachB ? (nachB.treffer[0] || null) : null },
       karte_nachher: nochOffen || "la position n est plus dans RÜCKGABEN OFFEN" };
@@ -2533,10 +2619,11 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, grund: `la variante « ↩ Storno » du Journal n a pas pu etre jouee : impossible de poser la remise qu elle doit annuler (${dritte.grund})` };
     }
     if (!zeileB) {
-      return { statut: "BLOCKED", lu, grund: "la variante « ↩ Storno » du Journal n a pas pu etre jouee : la remise posee ne se relit pas au Journal" };
+      return { statut: "BLOCKED", lu, grund: "la variante « ↩ Storno » du Journal n a pas pu etre jouee : la remise posee (➡, Menge 1, notre Notiz) ne parait pas comme ligne NOUVELLE au Journal en 30 s" };
     }
     if (!bestB || !bestB.ok) {
-      return { statut: "BLOCKED", lu, grund: `la variante « ↩ Storno » du Journal n a pas abouti : ${(bestB && bestB.grund) || "aucune boite ne s est ouverte"}` };
+      return { statut: "BLOCKED", lu, grund: `la variante « ↩ Storno » du Journal n a pas abouti : ${(bestB && bestB.grund)
+        || `aucune boite ne s est ouverte${toastsB.length ? ` — l ecran a dit : ${toastsB.map((t) => `${t.typ}: ${t.text}`).join(" | ")}` : ""}`}` };
     }
     if (!nachB || !nachB.treffer.length) {
       return { statut: "FAIL", lu, grund: "la ligne visee par « ↩ Storno » ne porte pas la marque « storniert » avec le motif tape" };
@@ -2599,7 +2686,23 @@ export const GESTE = {
     //    toute ligne stornee du monde (MaterialVerfolgung.jsx l.1474-1476), et
     //    lever le Storno de quelqu un d autre remettrait dehors du materiel
     //    qu on avait volontairement annule.
-    const klick = await journalKnopf(page, ziel.i, "↺", notizVon(g));
+    // 24.09.2026 — la ligne se retrouve par son CONTENU au moment du clic, et
+    // c est ELLE, et elle seule, que la relecture juge ensuite : une ligne
+    // levee par un tour precedent porte deja une pastille « ↺ Storno
+    // aufgehoben » au MEME motif (« BE-MAT2 Aufhebung <jour> ») et suffisait,
+    // tant qu on cherchait « une ligne a nous levee », a faire un vert sans
+    // geste.
+    const zielSig = { wann: ziel.wann, menge: ziel.menge, baustelle: ziel.baustelle, empfaenger: ziel.empfaenger, doku: ziel.doku };
+    const dieselbe = (z) => z.wann === ziel.wann && z.menge === ziel.menge && z.baustelle === ziel.baustelle
+      && z.empfaenger === ziel.empfaenger && z.aktion.startsWith("➡");
+    // L horloge de la page repart a 10:00 a chaque lauf : une ligne d un tour
+    // precedent peut porter la MEME minute, la meme quantite et la meme pastille.
+    // On compte donc, AVANT le geste, les lignes de cette signature deja levees
+    // par notre motif ; la preuve est qu il y en a UNE DE PLUS apres.
+    const levee = (z) => dieselbe(z) && z.doku.includes(notizVon(g)) && !z.storniert
+      && z.chips.some((c) => c.titel.includes(grundAufheben(g)));
+    const leveesVorher = (await journalLesen(page) || []).filter(levee).length;
+    const klick = await journalKnopf(page, ziel.i, "↺", notizVon(g), zielSig);
     if (!klick.ok) {
       return { statut: "BLOCKED", lu: { paar, vorbereitung, zeile: ziel },
         grund: `la ligne stornee n offre pas « ↺ Storno aufheben » : ${klick.grund}` };
@@ -2617,10 +2720,21 @@ export const GESTE = {
     await schreibungenAbwarten(page, 45);
     const toasts = await toastsHolen(page);
 
-    // 3. la relecture.
-    const befreit = await journalAbwarten(page,
-      (z) => z.aktion.startsWith("➡") && z.doku.includes(notizVon(g)) && !z.storniert
-        && z.chips.some((c) => c.titel.includes(grundAufheben(g))), 25);
+    // 3. la relecture : UNE ligne levee de plus, a cette signature.
+    const befreit = { treffer: [], gewartet_s: null };
+    {
+      const t0 = Date.now();
+      for (;;) {
+        const alle = (await journalLesen(page)) || [];
+        const l = alle.filter(levee);
+        if (l.length > leveesVorher || Date.now() - t0 > 25000) {
+          befreit.treffer = l.length > leveesVorher ? l : [];
+          befreit.gewartet_s = Math.round((Date.now() - t0) / 100) / 10;
+          break;
+        }
+        await warten(1000);
+      }
+    }
     const alleZeilen = await journalLesen(page);
     const gegenNachher = (alleZeilen || [])
       .filter((z) => z.aktion.startsWith("↩") && (z.doku.includes(grundZeile(g)) || z.doku.includes(grundPosition(g)))).length;
@@ -2634,6 +2748,7 @@ export const GESTE = {
         motifVerlangt: boite.freitext },
       toasts, gewartet_s: befreit.gewartet_s,
       zeile_nachher: befreit.treffer[0] || null,
+      levees_de_cette_signature: { vorher: leveesVorher, nachher: befreit.treffer.length || leveesVorher },
       gegenbuchungen: { vorher: gegenVorher, nachher: gegenNachher },
       position_wieder_offen: karte || null,
       rest: `ce geste REMET le materiel dehors : ${ziel.menge} × ${paar.artikel} restent sur ${paar.baustelle} apres le lauf` };
@@ -2773,4 +2888,21 @@ export const SAAT = {
     }
     return { statut: "PASS", lu: { paar: paar.paar, menge, deposee: relu.treffer[0], vor_neuladen: treffer[0], schreibungen, toasts: gebucht.toasts } };
   },
+};
+
+// ============================================================
+//  24.09.2026 — LES PORTES DE LA FICHE D ACTION, PRETEES AU LOT material-4.
+//
+//  La remise « am Ausgabeort ablegen » (depot, photo Pflicht) n est ecrite
+//  qu ICI, et elle est prouvee par material-ausgeben-depot : le lot 4 ne la
+//  reecrit pas, il l emprunte — pour son semoir « ma-uebergabe-saat » (la
+//  remise d essai vers M01) et pour la fenetre de l Austritt (une Ausgabe a
+//  l homme que master-mitarbeiter-crud retire). `ausgabeBuchen` accepte pour
+//  cela deux options facultatives, `notiz` (la marque de l appelant, au lieu
+//  de « BE-MAT2 <jour> ») et `abwGrund` (le motif Pflicht d un destinataire
+//  hors plan) ; sans elles, rien ne change pour les ancres de ce lot.
+// ============================================================
+export {
+  zumQr, qrReiter, QR, QR_SEK, abwarten, artikelSuche, sheetOeffnen, sheetModus, sheetLesen,
+  sheetFeld, sheetSchliessen, empfaengerSetzen, ausgabeBuchen, journalLesen, journalAbwarten,
 };

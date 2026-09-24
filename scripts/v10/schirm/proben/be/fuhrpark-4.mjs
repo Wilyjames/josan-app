@@ -32,11 +32,28 @@
 //      avec `--spieler` :
 //
 //        node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark --spieler m15 \
-//          --anker fuhrpark-panne-melden-ma,fuhrpark-anfrage-ma,fuhrpark-qr-selfservice-ma
+//          --anker fuhrpark-anfrage-ma
+//        node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe
+//        node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark --spieler m02 \
+//          --anker fuhrpark-panne-melden-ma,fuhrpark-qr-selfservice-ma
+//        node scripts/v10/kampagne/be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-rueckgabe
 //
-//      Sous tout autre compte, chacune rend BLOCKED en nommant exactement la
-//      coquille manquante et la commande du rejeu. C est un resultat honnete,
-//      pas un echec.
+//      (le conducteur be-treiben joue ces quatre etapes dans cet ordre apres
+//      le profil fuhrpark : be-lauf.mjs, UMSPIELER.fuhrpark). Sous tout autre
+//      compte, chacune rend BLOCKED en nommant exactement la coquille
+//      manquante et la commande du rejeu. C est un resultat honnete, pas un
+//      echec.
+//
+//  24.09.2026 — CE QUI SUIT SUR M15 N EST PLUS VRAI QUE POUR L ANFRAGE. Le
+//  lot 1 ne choisit plus m15 (`fahrerWaehlen`, fuhrpark-1 : son austritt du
+//  2026-10-05 precede le jour du lauf) : il n a ni permis ni vehicule, et la
+//  Panne comme le QR rendaient BLOCKED sous lui au tour 5 (« aucun vehicule
+//  n est attribue a ce compte », « Kayıtlı ehliyet yok »). Ces deux ancres se
+//  jouent sous m02, le conducteur du lot 1, a qui le semoir
+//  `fp-pruefwagen-uebergabe` (lot 2) remet « BE-FP1 A » par un proces-verbal
+//  signe au pupitre du Fuhrpark ; `fp-pruefwagen-rueckgabe` la reprend apres.
+//  Le QR suit alors son chemin « le scanneur tient deja ce vehicule » :
+//  Rückgabe, puis Übernahme, sur le plancher que ce proces-verbal a ecrit.
 //
 //  POURQUOI M15 ET PAS M01 (fait lu dans le sol, jamais choisi par confort).
 //  Le monde VT2609 (`src/__tests__/vt2609/welt/datensatz.json`) attribue ses
@@ -324,6 +341,20 @@ const schaleLesen = (page) => page.evaluate(() => {
   };
 });
 
+/** 24.09.2026 — LE COMPTE QUI JOUE CHAQUE ANCRE DU SALARIE. La MEME table que
+ *  `UMSPIELER.fuhrpark` de scripts/v10/kampagne/be-lauf.mjs (le banc
+ *  v10.be-semoire les compare ; un lot n importe pas le lanceur, qui le
+ *  charge). m15 ne tient ni vehicule ni permis (austritt 2026-10-05 :
+ *  `fahrerWaehlen`, lot 1, ne lui en pose plus) : il garde la seule ancre qui
+ *  demande un compte SANS vehicule. La Panne et le QR se jouent sous m02, le
+ *  conducteur du lot 1, a qui le semoir `fp-pruefwagen-uebergabe` (lot 2)
+ *  remet « BE-FP1 A » par un proces-verbal avant le rejeu. */
+const SPIELER_FUER = {
+  "fuhrpark-anfrage-ma": "m15",
+  "fuhrpark-panne-melden-ma": "m02",
+  "fuhrpark-qr-selfservice-ma": "m02",
+};
+
 /** La phrase d un BLOCKED de coquille : elle nomme ce qui manque ET la
  *  commande du rejeu. Un refus exige son motif (09.08). */
 const fehlendeMaSchale = (schale, anker) =>
@@ -332,7 +363,8 @@ const fehlendeMaSchale = (schale, anker) =>
   + (schale.mvs ? ", qui offre bien « Mitarbeiter-Ansicht » — mais cette vue est `nurLesen` "
     + "(roles.js#maAnsichtSchreibrecht) et tout bouton de MEIN FAHRZEUG y est `disabled`" : "")
   + ". Cet ecran n appartient qu au salarie. Rejouer avec : "
-  + `be-lauf.mjs --profil fuhrpark --spieler m15 --anker ${anker}`;
+  + `be-lauf.mjs --profil fuhrpark --spieler ${SPIELER_FUER[anker] || "m02"} --anker ${anker}`
+  + (SPIELER_FUER[anker] === "m02" ? " (apres le semoir « be-lauf.mjs --profil fuhrpark --saat fp-pruefwagen-uebergabe »)" : "");
 
 /** Recharge la page et attend qu une des deux coquilles revienne. C est LUI
  *  qui fait la difference entre « React affiche » et « le serveur a garde ».
@@ -1264,8 +1296,15 @@ async function unterschreiben(page) {
 
 /** Remplit et SIGNE le proces-verbal ouvert, du cote `art`. Rend tout ce que
  *  la fiche a dit, refus compris. Ne clique JAMAIS un bouton ferme : son
- *  `title` devient le motif du verdict. */
-async function protokollSchreiben(page, { art, notiz, kmPlus = 7 }) {
+ *  `title` devient le motif du verdict.
+ *
+ *  24.09.2026 — deux options, pour le lot fuhrpark-2 SEUL (ses deux ancres du
+ *  proces-verbal et ses deux semoirs, sur « BE-FP1 A », vehicule que le lot 1
+ *  a fabrique) : `kmOhnePlancher`, le releve de DEPART que ce lot declare pour
+ *  sa propre voiture quand elle ne porte encore aucun proces-verbal valide
+ *  (jamais pour une autre : les ancres de ce lot-ci ne le passent pas), et
+ *  `maengel`, la ligne des defauts signee a la marque de l appelant. */
+async function protokollSchreiben(page, { art, notiz, kmPlus = 7, kmOhnePlancher = null, maengel = null }) {
   const out = { art };
   const seg = await sheetSegment(page, art === "uebernahme" ? 0 : 1);
   out.segment = seg;
@@ -1288,7 +1327,9 @@ async function protokollSchreiben(page, { art, notiz, kmPlus = 7 }) {
   // ecrit par la fiche, le geste s arrete AVANT de signer.
   const plancher = kmPlancher(sheet);
   out.km_plancher = plancher;
-  if (plancher == null) {
+  if (plancher == null && Number.isFinite(Number(kmOhnePlancher)) && kmOhnePlancher != null) {
+    out.km_depart_declare = Number(kmOhnePlancher);
+  } else if (plancher == null) {
     return { ...out, ok: false, gesperrt: true,
       grund: "la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte "
         + "aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un "
@@ -1296,11 +1337,11 @@ async function protokollSchreiben(page, { art, notiz, kmPlus = 7 }) {
         + "un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark "
         + "(ecran « Übergabe-Protokolle »)" };
   }
-  const km = plancher + kmPlus;
+  const km = plancher == null ? Number(kmOhnePlancher) : plancher + kmPlus;
   out.km = km;
   out.felder = await sheetFelder(page, {
     km: String(km), tank: "voll", zustand: notiz,
-    maengel: `${MARKE_MA} ${STEMPEL} — keine neuen Schäden festgestellt`,
+    maengel: maengel || `${MARKE_MA} ${STEMPEL} — keine neuen Schäden festgestellt`,
     checks: art === "uebernahme",
   });
   if (!out.felder.ok) return { ...out, ok: false, grund: out.felder.grund };
@@ -1842,7 +1883,9 @@ export const GESTE = {
       return { statut: "BLOCKED", lu,
         grund: "aucun vehicule n est attribue a ce compte : la fiche exige « un vehicule doit lui etre affecte » "
           + `et l ecran se comporte comme elle le dit (« ⚠ Panne melden » ${nurAnfrage ? "est bien absent" : "est POURTANT la"}). `
-          + "Rejouer sous un compte qui tient un vehicule, ou apres qu un Fuhrpark lui en a attribue un" };
+          + `Cette ancre se joue sous ${SPIELER_FUER["fuhrpark-panne-melden-ma"]}, APRES le semoir SAAT `
+          + "fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2) qui lui remet « BE-FP1 A » par un proces-verbal "
+          + "(be-lauf.mjs, UMSPIELER.fuhrpark) : son registre SAAT-BE-fuhrpark.jsonl dit s il a ete joue" };
     }
 
     const klick = await maFahrzeugKnopf(page, "⚠");
@@ -2232,8 +2275,9 @@ export const GESTE = {
         grund: `ce compte tient « ${meins} », une des huit voitures du monde VT2609 : signer sa Rückgabe `
           + "par le QR la retirerait a l homme que la campagne a mis dessus, et aucune porte de la coquille "
           + "du salarie ne permettrait de la lui rendre (l Übernahme y est fermee sans permis `fahrbereit`). "
-          + "Ce geste ne defait pas un objet trouve dans le monde. Rejouer avec --spieler m15, a qui le lot 1 "
-          + `du meme bloc fabrique le vehicule « BE-FP1 A » et pose un Führerschein valide` };
+          + "Ce geste ne defait pas un objet trouve dans le monde. Rejouer avec --spieler "
+          + `${SPIELER_FUER["fuhrpark-qr-selfservice-ma"]}, le conducteur du lot 1 (fahrerWaehlen : aucun vehicule du monde, `
+          + "un Führerschein pose par le lot), a qui le semoir fp-pruefwagen-uebergabe (lot 2) remet « BE-FP1 A »" };
     }
 
     let ziel = null;
@@ -2317,8 +2361,9 @@ export const GESTE = {
             + "faudrait inventer — et un nombre invente devient le plancher de tous les releves suivants — "
             + "et la preuve que la voiture n est dans la main de personne (une attribution posee par le "
             + "Fuhrpark sans proces-verbal ne se lit nulle part sur l ecran du salarie). Il manque un "
-            + "PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark "
-            + "(ecran « Übergabe-Protokolle »)" };
+            + "PREMIER proces-verbal portant le releve, pose sous le profil fuhrpark : c est le semoir SAAT "
+            + "fuhrpark:fp-pruefwagen-uebergabe (lot fuhrpark-2), joue par le conducteur juste avant ce rejeu "
+            + `sous ${SPIELER_FUER["fuhrpark-qr-selfservice-ma"]} (be-lauf.mjs, UMSPIELER.fuhrpark)` };
       }
       if (!startUebernahme || letzterVermerk.includes("➡")) {
         return { statut: "BLOCKED", lu,
@@ -2444,3 +2489,12 @@ export const GESTE = {
     return { statut: "PASS", lu };
   },
 };
+
+// ============================================================
+//  24.09.2026 — LA FICHE DU PROCES-VERBAL, PRETEE AU LOT fuhrpark-2 : ses
+//  deux ancres (S113 signer, S114 revoquer) et ses deux semoirs
+//  (fp-pruefwagen-uebergabe / -rueckgabe) signent sur « BE-FP1 A » avec les
+//  MEMES gestes que ce lot (segment, champs vises par leur type, signature au
+//  pointeur mesuree face a la fenetre, bouton jamais force). Un seul code.
+// ============================================================
+export { sheetLesen, sheetSegment, sheetFelder, kmPlancher, unterschreiben, protokollSchreiben, SPIELER_FUER };

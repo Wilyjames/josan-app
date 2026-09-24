@@ -145,6 +145,12 @@ const nachbestellName = (g) => `${PRAEFIX} Nachbestell-Probe ${tagVon(g)}`;
 const positionName = (g) => `${PRAEFIX} Position ${tagVon(g)}`;
 const saatName = (g) => `${PRAEFIX} Historie ${tagVon(g)}`;
 const kaskadeName = (g) => `${PRAEFIX} Storno ${tagVon(g)}`;
+/** 24.09.2026 — le Kasten VIDE au jour Storniert que le semoir SAAT
+ *  einsatzleiter:material-stornokasten (einsatzleiter-2) pose pour
+ *  material-kaskade-storno, et que son retrait (`material-stornokasten-abbau`)
+ *  supprime en fin de tour. MEME chaine que `STORNO_KASTEN` d einsatzleiter-2 :
+ *  le contrat de noms est ecrit deux fois, et le banc v10.be-semoire les compare. */
+export const STORNO_KASTEN_PRAEFIX = `${PRAEFIX} Stornokasten`;
 
 /** Les cinq onglets, dans l ordre du code. Le libelle est traduit, pas l index. */
 const REITER = { woche: 0, verlauf: 1, bestand: 2, verfolgung: 3, lage: 4 };
@@ -2302,9 +2308,17 @@ export const GESTE = {
             + "classe d une Schicht seulement KRITISCH, et `st-a` celle d un « Problem » : ni l une ni l autre "
             + "n est annulee au sens de `niemandVorOrt`, et le statut brut n est pas lisible a l ecran. Le profil "
             + "`material` ne peut pas poser ce statut (il appartient au Kasten, DISPO_PLAN_SCHREIBT). "
-            + "Precondition a fabriquer par le pupitre : un jour Storniert sur une Baustelle, pose par "
-            + "l Einsatzleitung" };
+            + `Precondition : le Kasten vide « ${STORNO_KASTEN_PRAEFIX} ${tagVon(g)} » au jour Storniert, pose par le `
+            + "semoir SAAT einsatzleiter:material-stornokasten (lot einsatzleiter-2, BE-SEMOIRE.json) en tete de tour" };
       }
+      // 24.09.2026 — LE KASTEN DU SEMOIR D ABORD. Le semoir SAAT
+      // einsatzleiter:material-stornokasten (einsatzleiter-2) pose un Kasten VIDE
+      // « BE-MAT1 Stornokasten <jour> » dont le jour est « Storniert » : aucun
+      // homme, aucune cloche, aucune paie ; c est la cible que ce geste doit
+      // preferer a toute Schicht stornee de la campagne (qu il ne toucherait
+      // pas, mais sur laquelle il poserait quand meme sa position).
+      const eigenStorno = (k) => (norm(k.titel).toUpperCase().startsWith(STORNO_KASTEN_PRAEFIX.toUpperCase()) ? 1 : 0);
+      kandidaten.sort((a, b) => eigenStorno(b) - eigenStorno(a));
 
       // ------------------------------------------------------------
       //  LE TITRE DE LA CARTE N EST PAS CELUI DU BLOC MATERIAL.
