@@ -59,7 +59,8 @@ async function abmelden(c) {
   ereignisse.length = 0;                       // l'INITIAL_SESSION du montage
   drapeau.gewollt = true;                      // « Abmelden » cliqué
   let fehler = null, jete = null;
-  try { const r = await c.auth.signOut(); fehler = (r && r.error) || null; }
+  // 24.09.2026 — l'écran passe la portée de l'appareil courant : le banc la passe aussi.
+  try { const r = await c.auth.signOut({ scope: "local" }); fehler = (r && r.error) || null; }
   catch (e) { jete = e; }
   sub.subscription.unsubscribe();
   return { drapeau, ereignisse, fehler, jete };
@@ -105,7 +106,7 @@ describe("REJEU · R23 — « un Abmelden qui échoue désarme le n°338 »", ()
     ereignisse.length = 0;
     kaputt = true;
     let jete = null;
-    try { await c.auth.signOut(); } catch (e) { jete = e; }
+    try { await c.auth.signOut({ scope: "local" }); } catch (e) { jete = e; }
     sub.subscription.unsubscribe();
     expect(jete, "la porte JETTE — le `await` de signOut s'arrête là").toBeTruthy();
     expect(ereignisse, "et personne n'apprend un départ").toEqual([]);
@@ -123,7 +124,7 @@ describe("REJEU · R23 — « un Abmelden qui échoue désarme le n°338 »", ()
   it("RÉPARÉ — signOut lit MAINTENANT les deux formes de l'échec : le rejet ET le { error } rendu", () => {
     const corps = GATE.slice(GATE.indexOf("const signOut = async () => {"), GATE.indexOf("const forgot = async () => {"));
     // 1) l'échec JETÉ (verrou d'un autre onglet, magasin refusé) ;
-    expect(corps, "l'appel est sous try/catch").toMatch(/try\s*\{[\s\S]*supabase\.auth\.signOut\(\)/);
+    expect(corps, "l'appel est sous try/catch").toMatch(/try\s*\{[\s\S]*supabase\.auth\.signOut\(\{ scope: "local" \}\)/);
     // 2) l'échec RENDU sans exception (jeton périmé + tunnel : mesuré
     //    ci-dessous — aucune exception, aucun SIGNED_OUT, session gardée) ;
     expect(corps, "le { error } rendu est lu, pas jeté à la poubelle").toMatch(/r\s*&&\s*r\.error/);

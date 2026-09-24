@@ -82,10 +82,11 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
   it("le drapeau EST bien armé avant l'appel réseau — c'est la mesure, pas la supposition", () => {
     const bloc = GATE.slice(GATE.indexOf("const signOut = async"), GATE.indexOf("const forgot ="));
     expect(bloc).toMatch(/abmeldungGewollt\.current\s*=\s*true/);
-    expect(bloc).toMatch(/await supabase\.auth\.signOut\(\)/);
+    // 24.09.2026 — le bouton porte sa portée : l'appareil courant (décision de Wilfrid).
+    expect(bloc).toMatch(/await supabase\.auth\.signOut\(\{ scope: "local" \}\)/);
     expect(bloc.indexOf("abmeldungGewollt.current = true"),
       "l'armement précède l'await : un échec le laisse derrière lui")
-      .toBeLessThan(bloc.indexOf("await supabase.auth.signOut()"));
+      .toBeLessThan(bloc.indexOf('await supabase.auth.signOut({ scope: "local" })'));
   });
 
   // ------------------------------------------------------------
@@ -140,7 +141,8 @@ describe("R23 · le drapeau « départ voulu » survit à l'échec de sa propre 
   it("①bis SAIN — les deux départs voulus partagent un unique point de désarmement", () => {
     const bloc = GATE.slice(GATE.indexOf("const setNewPassword = async"), GATE.indexOf("const loadingScreen"));
     expect(bloc).toContain("abmeldungGewollt.current = true");
-    expect(bloc).toMatch(/await supabase\.auth\.signOut\(\)/);
+    // 24.09.2026 — la sortie du nouveau mot de passe reste globale, et l'écrit.
+    expect(bloc).toMatch(/await supabase\.auth\.signOut\(\{ scope: "global" \}\)/);
     // Le drapeau s'arme en deux endroits (le bouton, la sortie du mode) et ne
     // se désarme QUE là où il est lu : deux consommateurs, pas un de plus.
     expect(GATE.match(/abmeldungGewollt\.current = true/g)).toHaveLength(2);

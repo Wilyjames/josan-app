@@ -531,6 +531,46 @@ export default function AuthGate() {
   //      événements émis : aucun.
   //  Même règle donc, pour le même fait dit d'une autre manière : une
   //  intention que la porte n'a pas honorée ne survit pas au geste.
+  // ============================================================
+  //  24.09.2026, DÉCISION DE WILFRID : « Abmelden » FERME L'APPAREIL
+  //  COURANT, PAS LE COMPTE.
+  //
+  //  L'appel partait sans argument. `@supabase/auth-js` 2.110.2 prend alors
+  //  la portée `global` (GoTrueClient `signOut(options = { scope: 'global' })`,
+  //  sa propre documentation le signale en avertissement) : le serveur
+  //  révoque TOUTES les sessions du compte, sur tous les appareils. Un clic
+  //  sur un téléphone de chantier mettait dehors le même compte au bureau ;
+  //  c'est ce qui a fait tomber la session master de la campagne du bloc BE
+  //  en plein tour.
+  //
+  //  `{ scope: "local" }` ne change rien d'autre, lu dans `_signOut` : la
+  //  requête part toujours (`POST /logout?scope=local`, le serveur révoque
+  //  CETTE session), puis `_removeSession()` retire les mêmes clés
+  //  (`sb-…-auth-token`, `-code-verifier`, `-user`) et émet le même
+  //  `SIGNED_OUT`, que le gestionnaire du n°338 consomme comme avant. Seule
+  //  la portée `others` saute ce retrait ; elle n'est employée nulle part.
+  //  Les échecs (401, 403 et 404 ignorés, rejet, `{ error }` rendu) suivent
+  //  le même chemin qu'en global : les filets ci-dessous restent justes.
+  //
+  //  Ce que « appareil courant » veut dire au juste : la SESSION de ce
+  //  navigateur (le `session_id` de son jeton). Deux onglets du même
+  //  navigateur la partagent et partent ensemble ; selon le système, l'app
+  //  installée et le navigateur d'un même téléphone la partagent ou en
+  //  tiennent deux. Et une session révoquée ne se voit pas tout de suite
+  //  dans la base : son jeton d'accès y reste accepté jusqu'à son échéance
+  //  (docstring de `signOut` dans auth-js ; une heure avec le réglage par
+  //  défaut du projet). Seul `GET /auth/v1/user` le dit sur-le-champ : 200
+  //  si la session vit, 403 `session_not_found` si elle a été révoquée.
+  //
+  //  Toutes les portes qui appellent cette fonction sont des départs de la
+  //  personne elle-même : « Abmelden » dans l'app (et `onHome` des écrans
+  //  sans retour), l'écran réseau, l'écran « Konto noch nicht
+  //  freigeschaltet » (compte sans rôle ou désactivé) et « Abbrechen » du
+  //  formulaire de mot de passe. La seule sortie globale de cet écran est
+  //  celle du nouveau mot de passe (`setNewPassword`), voulue telle. Aucune
+  //  « Auf allen Geräten abmelden » n'existe dans l'app.
+  //  Preuve : src/__tests__/abmelden-nur-dieses-geraet.test.js.
+  // ============================================================
   // 03.09.2026 — la valeur initiale n'est jamais lue (les deux branches
   // assignent) : on la déclare sans elle (no-useless-assignment).
   const signOut = async () => {
@@ -547,7 +587,7 @@ export default function AuthGate() {
       }
     } catch { /* sessionStorage indisponible : rien à nettoyer */ }
     let abmeldeFehler;
-    try { const r = await supabase.auth.signOut(); abmeldeFehler = (r && r.error) || null; }
+    try { const r = await supabase.auth.signOut({ scope: "local" }); abmeldeFehler = (r && r.error) || null; }
     catch (e) { abmeldeFehler = e || new Error("Abmelden fehlgeschlagen"); }
     if (abmeldeFehler) absichtFallenLassen(abmeldungGewollt);
     // ----------------------------------------------------------
@@ -604,6 +644,15 @@ export default function AuthGate() {
     // puis l'utilisateur se reconnecte normalement avec son nouveau mot de passe.
     setRecovery(false); setNp("");
     try { window.history.replaceState(null, "", window.location.pathname); } catch {}
+    // 24.09.2026, DÉCISION DE WILFRID (« Abmelden » : appareil courant) : CETTE
+    // SORTIE-CI RESTE GLOBALE, ET LE DIT. Ce n'est pas le bouton « Abmelden »,
+    // c'est la fin d'un changement de mot de passe (lien d'invitation ou de
+    // réinitialisation). Qui réinitialise son mot de passe l'a perdu, ou craint
+    // qu'un autre le connaisse : toute session ouverte avec l'ANCIEN mot de
+    // passe, sur n'importe quel appareil, doit tomber avec lui. La portée était
+    // déjà `global` (défaut de la bibliothèque) : rien ne change à l'effet, le
+    // choix est seulement écrit ici au lieu d'être hérité d'un défaut. Le
+    // rendre local serait une décision de droit, donc celle de Wilfrid.
     // n°338 — BALAYAGE DE FAMILLE : ce second départ est voulu lui aussi.
     // Sans ce drapeau, la personne qui vient de choisir son mot de passe
     // s'entendrait dire que sa session a expiré — alors qu'elle vient de
@@ -616,7 +665,7 @@ export default function AuthGate() {
     // jamais, et le drapeau restait levé pour la vie de la page. Même règle,
     // même lieu unique : une intention que la porte n'a pas honorée tombe.
     let sortFehler;
-    try { const r = await supabase.auth.signOut(); sortFehler = (r && r.error) || null; }
+    try { const r = await supabase.auth.signOut({ scope: "global" }); sortFehler = (r && r.error) || null; }
     catch (e) { sortFehler = e || new Error("Abmelden fehlgeschlagen"); }
     if (sortFehler) absichtFallenLassen(abmeldungGewollt);
     // S70 — BALAYAGE DE FAMILLE, suite : ce départ-ci non plus n'a pas lieu

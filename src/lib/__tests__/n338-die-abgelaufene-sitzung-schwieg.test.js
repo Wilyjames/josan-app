@@ -81,7 +81,10 @@ describe("n°338 — KETTE (sens 1) : l'écran appelle la règle, il ne la refai
   it("⑧ CHAQUE départ voulu arme le drapeau — balayage de famille", () => {
     // Il y a DEUX `signOut()` dans cet écran : le bouton « Abmelden » et la
     // sortie du mode recovery. En oublier un rendrait le mensonge n°2.
-    const sorties = [...GATE.matchAll(/supabase\.auth\.signOut\(\)/g)];
+    // 24.09.2026 — ils portent désormais leur portée (`{ scope: "local" }`
+    // pour le bouton, `{ scope: "global" }` pour le mot de passe) : on les
+    // compte à la parenthèse ouvrante, quel que soit l'argument.
+    const sorties = [...GATE.matchAll(/supabase\.auth\.signOut\(/g)];
     expect(sorties.length, "un nouveau signOut() est apparu : l'armer aussi").toBe(2);
     for (const m of sorties) {
       const avant = GATE.slice(0, m.index);
