@@ -141,6 +141,10 @@ const CSS = `
    souris, qui vise au pixel, n'en a pas besoin. */
 @media (pointer:fine){.jg-recht{min-height:30px;line-height:30px}}
 .jg-recht:hover{color:#fff}
+/* 24.09.2026 — la page d installation (public/download/index.html) : un lien de
+   plus au pied, comme les deux pages legales. Dans l app DEJA installee
+   (fenetre sans navigateur), il n a plus rien a offrir : il disparait. */
+@media (display-mode: standalone){.jg-app{display:none}}
 .jg-mobile-credit{display:none}
 .jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
   border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
@@ -784,11 +788,11 @@ export default function AuthGate() {
           <div style={{ color: "#C7D0DB", fontSize: "var(--fs-sm)", marginTop: 12, lineHeight: 1.5 }}>
             {tt("Anmeldung mit E-Mail und Passwort.")}
           </div>
-          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
+          <div className="jg-mobile-credit">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b><br /><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </form>
         <div className="jg-desktop-credit" style={{ color: "rgba(255,255,255,.55)", fontSize: "var(--fs-xs)", marginTop: 6, textAlign: "center", letterSpacing: ".02em", textShadow: "0 1px 8px rgba(0,0,0,.6)" }}>
           © {new Date().getFullYear()} · Entwickelt von <span style={{ color: "#D4BC85", fontWeight: 700 }}>Romuald Wilfrid Nya</span>
-          <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a></div>
+          <div><a className="jg-recht" href="/impressum">{tt("Impressum")}</a><a className="jg-recht" href="/datenschutz">{tt("Datenschutz")}</a><a className="jg-recht jg-app" href="/download/">{tt("App installieren")}</a></div>
         </div>
       </div>
     </div>

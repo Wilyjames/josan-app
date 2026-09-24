@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="titel">Josan Cockpit herunterladen · iPhone, Android, Windows, Mac</title>
+<meta name="description" data-t-content="beschreibung" content="Josan Cockpit für iPhone, Android, Windows und Mac installieren. In Sekunden, mit automatischen Updates.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://josan-cockpit.de/download/">
+<meta name="theme-color" content="#0A1523">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Josan Cockpit herunterladen">
+<meta property="og:description" content="Die App für iPhone, Android, Windows und Mac. In Sekunden installiert, immer auf dem neuesten Stand.">
+<meta property="og:image" content="https://josan-cockpit.de/icon-512.png">
+<meta property="og:url" content="https://josan-cockpit.de/download/">
+<!-- La page vit DANS la portée du manifeste : Chrome et Edge peuvent donc y
+     proposer l'installation en un clic (beforeinstallprompt), et l'app
+     installée s'ouvre sur start_url « / », jamais sur cette page. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Josan Cockpit">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/inter.css">
+<!-- CSP de la maison (public/_headers) : script-src 'self', aucun script en
+     ligne. Tout le comportement vit donc dans download.js. -->
+<script src="/download/download.js" defer></script>
+<style>
+:root{
+  --navy:#0A1523; --navy-2:#0D1A2B; --navy-3:#122338; --nacht:#060D17;
+  --ink:#F4F6FA; --text:#C9D3DF; --mute:#98A6B7; --faint:#728195;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.15);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --gold:#D4BC85; --gold-hell:#EBDAB0; --gold-tief:#B08F4C; --gold-ink:#12253D;
+  --gold-verlauf:linear-gradient(135deg,#F2E4BD 0%,#D8C08A 38%,#C0A060 70%,#A9873F 100%);
+  --gruen:#8FD9AE;
+  --r-xl:30px; --r-lg:24px; --r-md:16px;
+  --schatten:0 40px 90px -40px rgba(0,0,0,.8);
+  --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  /* La serif éditoriale de l'app (style « Atelier ») : grands titres seulement. */
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --breite:1180px;
+}
+*{box-sizing:border-box}
+/* Un `display:flex` d'auteur l'emporte sur l'attribut `hidden` du navigateur :
+   sans cette ligne, le bandeau vide, les badges « Dein Gerät » et la flèche de
+   la feuille s'affichaient alors que le script les avait cachés. */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100svh; color:var(--text); font-family:var(--jf); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background:
+    radial-gradient(1200px 700px at 110% 40%, rgba(46,108,196,.10), transparent 60%),
+    radial-gradient(1000px 700px at -10% 75%, rgba(212,188,133,.07), transparent 60%),
+    var(--navy);
+}
+/* Grain très fin sur toute la page : il ôte l'aspect « aplat numérique ». */
+body::before{
+  content:""; position:fixed; inset:0; z-index:100; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+img{max-width:100%}
+a{color:var(--gold); text-underline-offset:3px}
+a:hover{color:var(--ink)}
+b,strong{color:var(--ink); font-weight:700}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:8px}
+.vh{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.skip{position:absolute; left:16px; top:-60px; z-index:120; padding:10px 16px; border-radius:10px; background:var(--gold); color:var(--gold-ink); font-weight:800; text-decoration:none}
+.skip:focus{top:12px}
+.huelle{max-width:var(--breite); margin:0 auto; padding:0 clamp(16px,4vw,32px)}
+
+/* ---------- Boutons ---------- */
+.btn{
+  --h:48px; position:relative; overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:var(--h); padding:0 20px; border-radius:14px; border:1px solid transparent;
+  font:inherit; font-weight:750; font-size:15px; line-height:1.2; text-decoration:none; cursor:pointer;
+  transition:transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  -webkit-tap-highlight-color:transparent; text-align:left;
+}
+.btn svg{width:20px; height:20px; flex:none}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-gold{
+  color:var(--gold-ink); background:var(--gold-verlauf);
+  box-shadow:0 18px 40px -18px rgba(212,188,133,.75), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(120,90,30,.25);
+}
+/* Le reflet qui balaie le bouton doré au survol. */
+.btn-gold::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-130%); transition:transform .9s ease}
+.btn-gold:hover{color:var(--gold-ink); transform:translateY(-1px); box-shadow:0 22px 46px -18px rgba(212,188,133,.95), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(120,90,30,.25)}
+.btn-gold:hover::after{transform:translateX(130%)}
+.btn-glas{color:var(--ink); background:rgba(255,255,255,.06); border-color:var(--line-2); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.btn-glas:hover{color:var(--ink); background:rgba(255,255,255,.1); border-color:rgba(212,188,133,.45)}
+.btn-ghost{color:var(--text); background:rgba(255,255,255,.02); border-color:var(--line-2)}
+.btn-ghost:hover{color:var(--ink); border-color:rgba(212,188,133,.55); background:rgba(212,188,133,.07)}
+.btn-gross{--h:62px; padding:0 26px; font-size:16.5px; border-radius:17px}
+.btn-klein{--h:42px; padding:0 16px; font-size:14px; border-radius:12px}
+.btn-zeilen{display:flex; flex-direction:column; gap:2px; min-width:0}
+.btn-zeilen small{font-weight:600; font-size:12.5px; opacity:.72; letter-spacing:.01em}
+.btn-ic{display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:rgba(18,37,61,.12); box-shadow:inset 0 0 0 1px rgba(18,37,61,.1); flex:none}
+.btn-ic svg{width:19px; height:19px}
+
+/* ---------- En-tête ---------- */
+.kopf{position:sticky; top:0; z-index:40; background:rgba(8,16,28,.66); backdrop-filter:saturate(1.4) blur(18px); -webkit-backdrop-filter:saturate(1.4) blur(18px); border-bottom:1px solid rgba(255,255,255,.06)}
+.kopf::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:linear-gradient(90deg,transparent,rgba(212,188,133,.35),transparent)}
+.kopf-in{display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:72px; padding-top:env(safe-area-inset-top)}
+.marke{display:flex; align-items:center; gap:14px; text-decoration:none; min-width:0}
+.marke img{height:42px; width:auto; display:block}
+.marke-text{display:flex; flex-direction:column; line-height:1.1; padding-left:14px; border-left:1px solid var(--line-2)}
+.marke-text b{font-size:15px; font-weight:850; letter-spacing:.16em; text-transform:uppercase; color:var(--ink)}
+.marke-text i{font-style:normal; font-size:11.5px; font-weight:700; color:var(--gold); letter-spacing:.14em; text-transform:uppercase; margin-top:4px}
+.kopf-rechts{display:flex; align-items:center; gap:10px}
+
+/* Choix de la langue : drapeau rond, nom dans sa langue, panneau vitré */
+.sprache{position:relative}
+.sprache-knopf{
+  display:inline-flex; align-items:center; gap:10px; min-height:42px; padding:0 12px 0 8px; border-radius:999px;
+  border:1px solid var(--line-2); background:rgba(255,255,255,.05); color:var(--ink);
+  font:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:border-color .2s, background .2s;
+}
+.sprache-knopf:hover,.sprache-knopf[aria-expanded="true"]{border-color:rgba(212,188,133,.55); background:rgba(212,188,133,.08)}
+.sprache-knopf .pfeil{width:16px; height:16px; color:var(--mute); transition:transform .25s}
+.sprache-knopf[aria-expanded="true"] .pfeil{transform:rotate(180deg)}
+.flagge{display:inline-block; width:26px; height:26px; flex:none; border-radius:50%; overflow:hidden; box-shadow:0 0 0 1.5px rgba(255,255,255,.22), 0 4px 10px -4px rgba(0,0,0,.6)}
+.flagge svg{display:block; width:100%; height:100%}
+.sprache-menue{
+  position:absolute; right:0; top:calc(100% + 10px); z-index:50; width:260px; margin:0; padding:8px; list-style:none;
+  border-radius:20px; background:rgba(13,26,43,.94); border:1px solid var(--line-2);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  transform-origin:top right; animation:menue-auf .18s ease;
+}
+.sprache-menue::before{content:""; position:absolute; top:0; left:18px; right:18px; height:1px; background:linear-gradient(90deg,transparent,rgba(212,188,133,.5),transparent)}
+@keyframes menue-auf{from{opacity:0; transform:translateY(-6px) scale(.97)}to{opacity:1; transform:none}}
+.sprache-menue li{
+  display:flex; align-items:center; gap:12px; min-height:48px; padding:6px 12px 6px 8px; border-radius:13px;
+  color:var(--text); font-size:15px; font-weight:650; cursor:pointer; outline:none; transition:background .15s, color .15s;
+}
+.sprache-menue li .flagge{width:28px; height:28px}
+.sprache-menue li .name{flex:1}
+.sprache-menue li .kurz{font-size:11.5px; font-weight:800; letter-spacing:.12em; color:var(--faint)}
+.sprache-menue li .haken{width:18px; height:18px; color:var(--gold); opacity:0}
+.sprache-menue li:hover,.sprache-menue li:focus-visible{background:rgba(255,255,255,.07); color:var(--ink)}
+.sprache-menue li[aria-selected="true"]{background:linear-gradient(135deg,rgba(212,188,133,.16),rgba(212,188,133,.05)); color:var(--ink); box-shadow:inset 0 0 0 1px rgba(212,188,133,.3)}
+.sprache-menue li[aria-selected="true"] .haken{opacity:1}
+.sprache-menue li[aria-selected="true"] .kurz{display:none}
+
+/* ---------- Héros ---------- */
+.held{position:relative; isolation:isolate; overflow:hidden}
+/* Trois couches, dans cet ordre : le fond, la photo de la voie (comme sur
+   l'écran de connexion, désaturée), puis le voile qui la fond vers le bleu
+   nuit. Le voile DOIT passer par-dessus la photo : dessous, la photo
+   s'arrêtait net au bas du héros. */
+.held-bg{position:absolute; inset:0; z-index:-1; overflow:hidden; background:var(--navy)}
+.held-bg::before{content:""; position:absolute; inset:-20px; background:url("/rail-bg.jpg") center 62% / cover no-repeat; opacity:.5; filter:saturate(.5) contrast(1.05) blur(1.5px)}
+.held-bg::after{content:""; position:absolute; inset:0; background:
+    radial-gradient(900px 560px at 6% -10%, rgba(212,188,133,.24), transparent 62%),
+    radial-gradient(800px 600px at 96% 18%, rgba(46,108,196,.32), transparent 64%),
+    linear-gradient(180deg, rgba(8,16,28,.45) 0%, rgba(10,21,35,.74) 52%, var(--navy) 96%)}
+.held-in{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:center; padding-top:clamp(44px,7vw,92px); padding-bottom:clamp(56px,8vw,110px)}
+.eyebrow{display:inline-flex; align-items:center; gap:12px; margin:0 0 20px; font-size:12px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
+.eyebrow::before{content:""; width:32px; height:1px; background:linear-gradient(90deg,transparent,var(--gold))}
+.wortmarke{margin:0; font-size:clamp(48px,8.4vw,92px); line-height:.96; font-weight:900; letter-spacing:-.038em; color:var(--ink); text-shadow:0 24px 60px rgba(0,0,0,.35)}
+.wortmarke .gold{background:linear-gradient(135deg,#F4E6C1 0%,#D8C08A 42%,#B08F4C 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none}
+.lead{margin:24px 0 0; max-width:31em; font-size:clamp(17px,2vw,20px); line-height:1.6; color:var(--text)}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:36px}
+.erkannt{display:flex; align-items:center; gap:8px; margin:16px 0 0; font-size:13.5px; color:var(--mute)}
+.erkannt b{color:var(--text); font-weight:650}
+.punkt{width:8px; height:8px; border-radius:50%; background:var(--gruen); box-shadow:0 0 0 4px rgba(143,217,174,.16); animation:atmen 2.4s ease-in-out infinite}
+@keyframes atmen{0%,100%{box-shadow:0 0 0 4px rgba(143,217,174,.16)}50%{box-shadow:0 0 0 7px rgba(143,217,174,.06)}}
+.vertrauen{display:flex; flex-wrap:wrap; gap:10px 24px; list-style:none; margin:32px 0 0; padding:24px 0 0; border-top:1px solid var(--line)}
+.vertrauen li{display:flex; align-items:center; gap:9px; font-size:14px; font-weight:600; color:var(--text)}
+.vertrauen svg{width:18px; height:18px; color:var(--gold); flex:none}
+.hinweis-leiste{display:flex; gap:10px; align-items:flex-start; margin:18px 0 0; padding:12px 14px; border-radius:12px; background:rgba(212,188,133,.08); border:1px solid rgba(212,188,133,.28); color:var(--ink); font-size:14px}
+.hinweis-leiste svg{width:18px; height:18px; color:var(--gold); flex:none; margin-top:2px}
+.einblenden{animation:einblenden .9s cubic-bezier(.2,.7,.2,1) both}
+.einblenden.v1{animation-delay:.08s}.einblenden.v2{animation-delay:.16s}.einblenden.v3{animation-delay:.24s}.einblenden.v4{animation-delay:.32s}.einblenden.v5{animation-delay:.4s}
+@keyframes einblenden{from{opacity:0; transform:translateY(16px)}to{opacity:1; transform:none}}
+
+/* Composition : l'app sur un portable, le téléphone devant */
+.geraete{position:relative; width:100%; max-width:560px; aspect-ratio:560/500; justify-self:center}
+.halo{position:absolute; left:50%; top:48%; width:92%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(212,188,133,.24) 0%, rgba(212,188,133,.06) 42%, transparent 70%)}
+.laptop{position:absolute; left:0; top:13%; width:80%; animation:schweben 9s ease-in-out -2s infinite}
+.l-schirm{position:relative; aspect-ratio:16/10.2; padding:2.2%; border-radius:16px 16px 5px 5px; background:linear-gradient(160deg,#3B4452 0%,#151B24 45%,#0B0F16 100%); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 50px 100px -40px rgba(0,0,0,.95)}
+.l-schirm::before{content:""; position:absolute; top:1%; left:50%; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#2A3240}
+.l-app{height:100%; border-radius:6px; overflow:hidden; background:var(--navy)}
+.l-app img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
+.l-basis{position:relative; height:13px; margin:0 -7%; border-radius:2px 2px 16px 16px; background:linear-gradient(180deg,#5A6372 0%,#2A303A 55%,#161A21 100%); box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
+.l-basis::before{content:""; position:absolute; top:0; left:50%; width:18%; height:5px; margin-left:-9%; border-radius:0 0 8px 8px; background:#1E232C}
+.telefon{position:absolute; right:0; top:0; width:41%; aspect-ratio:272/560; padding:2.6%; border-radius:clamp(30px,17%,48px)/clamp(30px,8.2%,48px);
+  background:linear-gradient(150deg,#3B4556 0%,#161D28 38%,#0B1017 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14), 0 60px 110px -40px rgba(0,0,0,.95), 0 0 0 1px rgba(0,0,0,.6);
+  animation:schweben 7s ease-in-out infinite}
+.schirm{position:relative; height:100%; border-radius:clamp(22px,14%,38px)/clamp(22px,6.6%,38px); overflow:hidden; background:
+    radial-gradient(120% 70% at 18% 8%, rgba(212,188,133,.45), transparent 58%),
+    radial-gradient(110% 80% at 92% 96%, rgba(44,118,214,.62), transparent 60%),
+    linear-gradient(165deg,#1C2D48 0%,#0B1629 100%)}
+.insel{position:absolute; top:2.3%; left:50%; transform:translateX(-50%); width:34%; height:4.6%; border-radius:99px; background:#04070B; z-index:2}
+.status{display:flex; justify-content:space-between; align-items:center; padding:7% 11% 0 12%; font-size:11px; font-weight:700; color:#fff}
+.status-sym{display:flex; gap:3px; align-items:flex-end}
+.status-sym i{display:block; width:3px; border-radius:1px; background:#fff}
+.status-sym i:nth-child(1){height:4px}.status-sym i:nth-child(2){height:7px}.status-sym i:nth-child(3){height:10px}
+.status-sym em{display:block; width:19px; height:10px; margin-left:4px; border-radius:3px; border:1.5px solid rgba(255,255,255,.9); position:relative}
+.status-sym em::after{content:""; position:absolute; inset:1.5px 4px 1.5px 1.5px; border-radius:1px; background:#fff}
+.raster{display:grid; grid-template-columns:repeat(4,1fr); gap:16px 11%; padding:17% 8% 0; column-gap:7%}
+.app{display:flex; flex-direction:column; align-items:center; gap:5px}
+.app i{display:block; width:100%; aspect-ratio:1; border-radius:24%; background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.app u{display:block; width:70%; height:4px; border-radius:3px; background:rgba(255,255,255,.22)}
+.app.t1 i{background:linear-gradient(150deg,rgba(125,170,235,.55),rgba(60,100,170,.30))}
+.app.t2 i{background:linear-gradient(150deg,rgba(120,205,190,.45),rgba(40,120,120,.25))}
+.app.t3 i{background:linear-gradient(150deg,rgba(240,200,130,.45),rgba(180,120,50,.25))}
+.app.t4 i{background:linear-gradient(150deg,rgba(235,150,160,.40),rgba(160,70,90,.22))}
+.app.josan i{background:#fff url("/icon-192.png") center / cover no-repeat; box-shadow:0 0 0 2px var(--gold), 0 0 26px 6px rgba(212,188,133,.6)}
+.app.josan b{font-size:8.5px; font-weight:650; color:#fff; white-space:nowrap; line-height:1}
+.dock{position:absolute; left:5%; right:5%; bottom:2.6%; display:grid; grid-template-columns:repeat(4,1fr); gap:9%; padding:5% 6%; border-radius:26px; background:rgba(255,255,255,.14); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.dock span{aspect-ratio:1; border-radius:24%; background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.10))}
+.toast-deko{
+  position:absolute; left:6%; bottom:5%; display:flex; align-items:center; gap:12px; padding:13px 18px 13px 13px;
+  border-radius:18px; background:rgba(13,26,43,.88); border:1px solid var(--line-2); box-shadow:var(--schatten);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); animation:schweben 7s ease-in-out -3.5s infinite;
+}
+.toast-deko .ok{display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:rgba(143,217,174,.16); color:var(--gruen); flex:none}
+.toast-deko .ok svg{width:20px; height:20px}
+.toast-deko b{display:block; font-size:14px; color:var(--ink)}
+.toast-deko small{display:block; font-size:12.5px; color:var(--mute)}
+@keyframes schweben{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ---------- Bandeau des chiffres ---------- */
+.zahlen{position:relative; margin-top:-38px; z-index:2}
+.zahlen-in{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-radius:var(--r-lg); background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03)); border:1px solid var(--line-2); box-shadow:var(--schatten); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); overflow:hidden}
+.zahl{display:flex; align-items:baseline; justify-content:center; gap:14px; padding:26px 18px; text-align:center}
+.zahl + .zahl{border-left:1px solid var(--line)}
+.zahl b{font-family:var(--serif); font-size:clamp(34px,4.2vw,48px); font-weight:600; line-height:1; background:var(--gold-verlauf); -webkit-background-clip:text; background-clip:text; color:transparent; white-space:nowrap}
+.zahl span{font-size:12.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--text); text-align:left; line-height:1.35}
+
+/* ---------- Sections ---------- */
+.sektion{padding:clamp(72px,10vw,124px) 0 0}
+.s-kopf{max-width:760px; margin:0 0 clamp(30px,4vw,48px)}
+.s-kopf.mitte{margin-left:auto; margin-right:auto; text-align:center}
+.s-kopf.mitte .eyebrow{justify-content:center}
+.s-kopf.mitte .eyebrow::after{content:""; width:32px; height:1px; background:linear-gradient(90deg,var(--gold),transparent)}
+h2{margin:0; font-family:var(--serif); font-size:clamp(36px,5vw,56px); line-height:1.06; font-weight:600; letter-spacing:-.012em; color:var(--ink)}
+h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--gold-verlauf); -webkit-background-clip:text; background-clip:text; color:transparent}
+.s-lead{margin:16px 0 0; font-size:clamp(16px,1.8vw,18.5px); line-height:1.65; color:var(--mute)}
+
+/* ---------- Cartes des versions : une vitrine par appareil ---------- */
+.versionen{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px}
+.karte{
+  position:relative; display:flex; flex-direction:column; border-radius:var(--r-lg);
+  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.02) 100%);
+  border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+/* Anneau doré en dégradé, visible au survol et sur la carte de l'appareil. */
+.karte::before{
+  content:""; position:absolute; inset:-1px; z-index:2; border-radius:inherit; padding:1px; pointer-events:none;
+  background:linear-gradient(140deg,rgba(235,218,176,.95),rgba(212,188,133,.15) 35%,rgba(46,108,196,.3) 70%,rgba(212,188,133,.65));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity:0; transition:opacity .35s ease;
+}
+.karte:hover::before,.karte.dein::before{opacity:1}
+/* Plus spécifique que `.auf.da` (apparition au défilement), sinon le survol ne soulève plus rien. */
+.versionen .karte{transition:opacity .7s ease, transform .35s ease, box-shadow .35s ease}
+.versionen .karte:hover{transform:translateY(-6px); box-shadow:0 44px 90px -46px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06)}
+.karte.dein{box-shadow:0 48px 100px -50px rgba(212,188,133,.5), inset 0 1px 0 rgba(255,255,255,.08)}
+.karte > .chip{position:absolute; top:-13px; right:24px; z-index:3; box-shadow:0 10px 24px -8px rgba(212,188,133,.8)}
+.chip{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; font-size:11px; font-weight:850; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-ink); background:var(--gold-verlauf)}
+
+/* La scène : lumière dorée et bleue, l'appareil qui sort du bas du cadre */
+.buehne{
+  position:relative; height:250px; overflow:hidden; border-radius:var(--r-lg) var(--r-lg) 0 0;
+  display:flex; justify-content:center; align-items:flex-end;
+  background:
+    radial-gradient(60% 90% at 50% 100%, rgba(212,188,133,.26), transparent 70%),
+    radial-gradient(50% 70% at 12% 0%, rgba(46,108,196,.30), transparent 70%),
+    radial-gradient(40% 60% at 92% 10%, rgba(212,188,133,.14), transparent 70%),
+    linear-gradient(180deg,#0F2038 0%,#0B1829 100%);
+  border-bottom:1px solid var(--line);
+}
+.buehne::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size:32px 32px; -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 80%); mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 80%)}
+.buehne::after{content:""; position:absolute; left:0; right:0; bottom:0; height:46px; background:linear-gradient(180deg,transparent,rgba(11,24,41,.85)); pointer-events:none}
+.buehne > *{position:relative; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.karte:hover .buehne > *{transform:translateY(-8px)}
+.buehne img{display:block; width:100%; height:100%; object-fit:cover; object-position:center top}
+
+.g-telefon{width:132px; aspect-ratio:9/19.5; margin-bottom:-120px; padding:6px; border-radius:26px; background:linear-gradient(150deg,#46505F,#171D27 45%,#0B0F15); box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.16), 0 30px 60px -24px rgba(0,0,0,.95)}
+.g-telefon img{border-radius:20px}
+.g-insel{position:absolute; z-index:1; top:12px; left:50%; width:40px; height:12px; margin-left:-20px; border-radius:99px; background:#04070B}
+.g-android{border-radius:18px; background:linear-gradient(150deg,#3A4150,#151A22 45%,#0A0D12)}
+.g-android img{border-radius:13px}
+.g-kamera{position:absolute; z-index:1; top:13px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#04070B; box-shadow:0 0 0 1.5px rgba(255,255,255,.08)}
+
+.g-monitor{width:300px; margin-bottom:26px; padding:7px; border-radius:12px; background:linear-gradient(160deg,#3A4351,#141A23 50%,#0B0F15); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 34px 60px -26px rgba(0,0,0,.95)}
+.g-fenster{border-radius:6px; overflow:hidden; background:#0A1523}
+.g-titelleiste{display:flex; align-items:center; gap:6px; height:18px; padding:0 6px; background:#F3F3F3; color:#222}
+.g-titelleiste img{width:11px; height:11px; border-radius:3px; object-fit:cover}
+.g-titelleiste b{font-size:8.5px; font-weight:600; color:#222; letter-spacing:.01em}
+.g-knoepfe{display:flex; gap:9px; margin-left:auto}
+.g-knoepfe i{display:block; width:7px; height:7px; border:1px solid #666; border-radius:1px}
+.g-knoepfe i:first-child{height:0; border-width:1px 0 0; margin-top:3px}
+.g-fenster > img{aspect-ratio:16/9.4}
+.g-fuss{position:absolute; bottom:0; left:50%; width:84px; height:26px; margin-left:-42px; background:linear-gradient(180deg,#2A313C,#12171F); clip-path:polygon(34% 0,66% 0,74% 70%,100% 72%,100% 100%,0 100%,0 72%,26% 70%)}
+
+.g-macbook{width:330px; margin-bottom:22px}
+.g-mac-schirm{position:relative; aspect-ratio:16/10.3; padding:6px 6px 8px; border-radius:12px 12px 4px 4px; background:#0B0E13; box-shadow:inset 0 0 0 1.5px #3A414D, 0 34px 60px -26px rgba(0,0,0,.95)}
+.g-mac-schirm img{border-radius:4px}
+.g-notch{position:absolute; z-index:1; top:6px; left:50%; width:44px; height:8px; margin-left:-22px; border-radius:0 0 6px 6px; background:#0B0E13}
+.g-mac-basis{position:relative; height:10px; margin:0 -26px; border-radius:1px 1px 10px 10px; background:linear-gradient(180deg,#C8CDD5 0%,#8C939E 55%,#5B616B 100%)}
+.g-mac-basis::before{content:""; position:absolute; top:0; left:50%; width:56px; height:4px; margin-left:-28px; border-radius:0 0 6px 6px; background:#6E747E}
+
+.k-koerper{display:flex; flex:1; flex-direction:column; gap:10px; padding:26px 30px 24px}
+.k-zeile{display:flex; align-items:center; gap:12px; margin:0}
+.k-nr{font-family:var(--serif); font-size:15px; font-weight:600; font-style:italic; color:var(--gold); padding-right:12px; border-right:1px solid var(--line-2)}
+.k-meta{margin:0; font-size:13px; font-weight:700; color:var(--mute); letter-spacing:.04em; text-transform:uppercase}
+.karte h3{margin:2px 0 0; font-family:var(--serif); font-size:30px; font-weight:600; letter-spacing:-.008em; color:var(--ink); line-height:1.12}
+.k-text{margin:2px 0 12px; font-size:15px; line-height:1.65; color:var(--mute)}
+.k-aktionen{margin-top:auto; display:grid; gap:10px}
+.k-aktionen .btn{width:100%; min-height:56px; justify-content:center; text-align:center}
+.k-fuss{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; margin-top:8px; padding-top:16px; border-top:1px solid var(--line)}
+.k-link{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px; font-weight:750; color:var(--gold); text-decoration:none}
+.k-link svg{width:17px; height:17px; transition:transform .25s}
+.k-link:hover{color:var(--ink)}
+.k-link:hover svg{transform:translateX(4px)}
+.k-upd{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:650; color:var(--gruen)}
+.k-upd svg{width:17px; height:17px; flex:none}
+/* Icône de carte : encore utilisée par « Nach der Installation ». */
+.k-ic{position:relative; display:grid; place-items:center; flex:none; width:58px; height:58px; border-radius:18px; color:var(--gold);
+  background:linear-gradient(150deg,rgba(212,188,133,.26),rgba(212,188,133,.05) 70%); box-shadow:inset 0 0 0 1px rgba(212,188,133,.3), inset 0 1px 0 rgba(255,255,255,.18), 0 12px 26px -14px rgba(212,188,133,.5)}
+.k-ic svg{width:28px; height:28px}
+
+/* ---------- Mises à jour ---------- */
+.upd{position:relative; overflow:hidden; border-radius:var(--r-xl); padding:clamp(32px,5vw,64px); background:
+  radial-gradient(640px 320px at 0% 0%, rgba(212,188,133,.14), transparent 70%),
+  radial-gradient(640px 340px at 100% 100%, rgba(46,108,196,.18), transparent 70%),
+  linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.fluss{position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; list-style:none; margin:0; padding:0}
+.fluss::before{content:""; position:absolute; top:33px; left:calc(16.6% + 12px); right:calc(16.6% + 12px); height:2px; background:linear-gradient(90deg,rgba(212,188,133,.15),rgba(212,188,133,.8),rgba(143,217,174,.7)); box-shadow:0 0 18px rgba(212,188,133,.35)}
+.fluss li{position:relative; text-align:center; padding:0 6px}
+.fluss .f-ic{position:relative; display:grid; place-items:center; width:68px; height:68px; margin:0 auto 18px; border-radius:22px; background:linear-gradient(160deg,#16294A,#0E1C31); border:1px solid rgba(212,188,133,.45); color:var(--gold); box-shadow:0 0 0 8px rgba(13,26,43,.9), 0 18px 34px -16px rgba(212,188,133,.45)}
+.fluss li:last-child .f-ic{color:var(--gruen); border-color:rgba(143,217,174,.5); box-shadow:0 0 0 8px rgba(13,26,43,.9), 0 18px 34px -16px rgba(143,217,174,.45)}
+.fluss .f-ic svg{width:29px; height:29px}
+.fluss h3{margin:0 0 6px; font-family:var(--serif); font-size:21px; font-weight:600; color:var(--ink)}
+.fluss p{margin:0; font-size:14.5px; color:var(--mute)}
+.upd-details{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:clamp(30px,4vw,48px) 0 0; padding:0; list-style:none}
+.upd-details li{display:flex; gap:12px; padding:20px; border-radius:var(--r-md); background:rgba(6,13,23,.55); border:1px solid var(--line); font-size:14px; line-height:1.6; color:var(--mute)}
+.upd-details svg{width:20px; height:20px; color:var(--gold); flex:none; margin-top:2px}
+
+/* ---------- Pas à pas ---------- */
+.tabs{display:inline-flex; gap:4px; padding:6px; border-radius:18px; background:rgba(255,255,255,.05); border:1px solid var(--line); margin-bottom:24px; box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.tab{display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 20px; border:0; border-radius:13px; background:none; color:var(--mute); font:inherit; font-size:14.5px; font-weight:750; cursor:pointer; transition:background .2s, color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--gold-ink); background:var(--gold-verlauf); box-shadow:0 12px 26px -12px rgba(212,188,133,.8), inset 0 1px 0 rgba(255,255,255,.5)}
+.panel{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(24px,4vw,52px); align-items:center; padding:clamp(26px,4vw,48px); border-radius:var(--r-xl); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.schritte{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:20px}
+.schritte li{display:grid; grid-template-columns:42px minmax(0,1fr); gap:16px; align-items:start}
+.schritte .nr{display:grid; place-items:center; width:42px; height:42px; border-radius:14px; font-family:var(--serif); font-weight:700; font-size:19px; color:var(--gold-ink); background:var(--gold-verlauf); box-shadow:0 10px 22px -12px rgba(212,188,133,.8), inset 0 1px 0 rgba(255,255,255,.5)}
+.schritte p{margin:8px 0 0; font-size:16px; color:var(--text)}
+.glyph{display:inline-grid; place-items:center; width:26px; height:26px; margin:0 2px; border-radius:7px; vertical-align:-7px; background:rgba(255,255,255,.08); color:#6FA8FF}
+.glyph svg{width:17px; height:17px}
+.notiz{display:flex; gap:10px; margin:24px 0 0; padding:14px 16px; border-radius:14px; background:rgba(212,188,133,.07); border:1px solid rgba(212,188,133,.22); font-size:14.5px; color:var(--text)}
+.notiz svg{width:19px; height:19px; flex:none; color:var(--gold); margin-top:2px}
+.nebenweg{margin:18px 0 0; padding:18px; border-radius:16px; background:rgba(6,13,23,.5); border:1px solid var(--line)}
+.nebenweg h4{margin:0 0 6px; font-size:15.5px; color:var(--ink)}
+.nebenweg p{margin:0 0 14px; font-size:14.5px; color:var(--mute)}
+
+/* Petites maquettes d'écran : ce que la personne va voir, à l'endroit où elle doit toucher */
+.mock{justify-self:center; width:100%; max-width:340px; border-radius:22px; padding:16px; background:#F2F2F7; color:#111; box-shadow:0 34px 80px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06); font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif}
+.mock-titel{display:flex; align-items:center; gap:10px; padding:4px 6px 12px; font-size:13px; font-weight:600; color:#555}
+.mock-titel img{width:34px; height:34px; border-radius:9px; box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.mock-titel b{display:block; color:#111; font-size:14px}
+.mock-liste{border-radius:14px; background:#fff; overflow:hidden}
+.mock-zeile{display:flex; justify-content:space-between; align-items:center; padding:13px 14px; font-size:15px; border-top:1px solid #E5E5EA}
+.mock-zeile:first-child{border-top:0}
+.mock-zeile svg{width:20px; height:20px; color:#333}
+.mock-zeile.an{position:relative; background:#FFF8E6; font-weight:650; box-shadow:inset 0 0 0 2px #C9A45A; border-radius:10px}
+.mock-zeile.an::after{content:""; position:absolute; right:-10px; top:50%; width:14px; height:14px; margin-top:-7px; border-radius:50%; background:#C9A45A; box-shadow:0 0 0 6px rgba(201,164,90,.25); animation:puls 1.6s ease-in-out infinite}
+.mock-leiste{display:flex; justify-content:space-around; align-items:center; margin-top:12px; padding:10px 6px; border-radius:14px; background:#fff}
+.mock-leiste span{display:grid; place-items:center; width:36px; height:36px; border-radius:10px; color:#0A84FF}
+.mock-leiste span.an{background:#FFF1CC; box-shadow:0 0 0 2px #C9A45A}
+.mock-leiste svg{width:21px; height:21px}
+.mock.win{background:#fff; border-radius:12px; padding:0; overflow:hidden; font-family:'Segoe UI',system-ui,sans-serif}
+.mock.win .w-kopf{padding:18px 20px 14px; background:#0F5BC4; color:#fff}
+.mock.win .w-kopf b{display:block; font-size:18px; font-weight:600; color:#fff; line-height:1.25}
+.mock.win .w-kopf u{display:inline-block; margin-top:12px; font-size:13.5px; text-decoration:underline; color:#fff; padding:3px 6px; border-radius:6px; box-shadow:0 0 0 2px #F2C572}
+.mock.win .w-fuss{display:flex; justify-content:flex-end; gap:8px; padding:14px 16px; background:#F3F3F3}
+.mock.win .w-fuss span{padding:7px 14px; border-radius:5px; font-size:13px; background:#fff; border:1px solid #CFCFCF}
+.mock.win .w-fuss span.an{border-color:#C9A45A; box-shadow:0 0 0 2px #F2C572; font-weight:600}
+.mock.mac{background:#ECECEE; padding:10px}
+.mock.mac .m-menue{display:flex; gap:16px; padding:6px 10px; font-size:13.5px; font-weight:600; color:#222}
+.mock.mac .m-menue span.an{padding:0 8px; border-radius:5px; background:#0A64D8; color:#fff}
+.mock.mac .m-liste{margin:6px 0 0 44px; width:210px; border-radius:10px; background:#fff; box-shadow:0 12px 30px -10px rgba(0,0,0,.35); padding:5px}
+.mock.mac .m-liste div{padding:6px 10px; border-radius:6px; font-size:13.5px; color:#222}
+.mock.mac .m-liste div.an{background:#0A64D8; color:#fff; font-weight:600}
+.mock.mac .m-liste hr{border:0; border-top:1px solid #E3E3E6; margin:4px 6px}
+@keyframes puls{0%,100%{transform:scale(1); opacity:1}50%{transform:scale(1.25); opacity:.7}}
+
+/* ---------- Après l'installation ---------- */
+.danach{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.info{padding:28px; border-radius:var(--r-lg); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.info .k-ic{width:50px; height:50px; border-radius:15px; margin-bottom:18px}
+.info .k-ic svg{width:24px; height:24px}
+.info h3{margin:0 0 8px; font-family:var(--serif); font-size:21px; font-weight:600; color:var(--ink)}
+.info p{margin:0; font-size:14.5px; color:var(--mute)}
+
+/* ---------- Partager ---------- */
+.teilen{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(24px,5vw,64px); align-items:center; padding:clamp(30px,5vw,56px); border-radius:var(--r-xl); background:
+  radial-gradient(540px 280px at 100% 0%, rgba(212,188,133,.18), transparent 70%),
+  radial-gradient(540px 280px at 0% 100%, rgba(46,108,196,.14), transparent 70%),
+  linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02)); border:1px solid var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.teilen h2{font-size:clamp(30px,3.8vw,44px)}
+.teilen-knoepfe{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.qr{position:relative; display:flex; flex-direction:column; align-items:center; gap:12px; padding:22px 22px 16px; border-radius:26px; background:#fff; box-shadow:0 34px 80px -30px rgba(0,0,0,.9), 0 0 0 6px rgba(212,188,133,.18)}
+.qr svg{display:block; width:190px; height:190px}
+.qr span{font-size:14px; font-weight:750; color:var(--navy); letter-spacing:.01em}
+
+/* ---------- Questions ---------- */
+.faq{max-width:880px; margin:0 auto; display:flex; flex-direction:column; gap:12px}
+.faq details{border-radius:var(--r-md); background:rgba(255,255,255,.035); border:1px solid var(--line); transition:border-color .25s, background .25s}
+.faq details[open]{background:rgba(255,255,255,.055); border-color:rgba(212,188,133,.32)}
+.faq summary{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 22px; min-height:44px; cursor:pointer; list-style:none; font-size:16.5px; font-weight:700; color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:""; width:11px; height:11px; flex:none; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg) translate(-3px,-3px); transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{margin:0; padding:0 22px 22px; font-size:15px; line-height:1.7; color:var(--mute)}
+
+/* ---------- Pied ---------- */
+.fuss{margin-top:clamp(80px,10vw,128px); padding:40px 0 calc(40px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:linear-gradient(180deg,rgba(6,13,23,0),rgba(6,13,23,.6)); font-size:13.5px; color:var(--mute); position:relative}
+.fuss::before{content:""; position:absolute; top:-1px; left:50%; width:min(520px,70%); height:1px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(212,188,133,.55),transparent)}
+.fuss-in{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px}
+.fuss img{height:36px; width:auto; opacity:.92}
+.fuss-links{display:flex; flex-wrap:wrap; gap:4px 20px}
+.fuss-links a{color:var(--mute); font-weight:650; text-decoration:none; min-height:44px; display:inline-flex; align-items:center}
+.fuss-links a:hover{color:var(--ink)}
+.fuss .wer b{color:var(--gold)}
+
+/* ---------- Feuille d'installation (iPhone, repli des autres) ---------- */
+.blatt{width:min(580px, calc(100% - 24px)); max-height:calc(100svh - 24px); padding:0; border:1px solid var(--line-2); border-radius:28px; background:linear-gradient(180deg,#112239,#0B1829); color:var(--text); box-shadow:0 40px 120px -20px rgba(0,0,0,.95)}
+.blatt::backdrop{background:rgba(3,8,14,.74); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.blatt-in{padding:26px 26px 28px}
+.blatt-kopf{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px}
+.blatt-kopf h3{margin:0; font-family:var(--serif); font-size:26px; font-weight:600; color:var(--ink)}
+.blatt-zu{display:grid; place-items:center; width:44px; height:44px; border-radius:12px; border:1px solid var(--line-2); background:rgba(255,255,255,.05); color:var(--ink); cursor:pointer}
+.blatt-zu svg{width:20px; height:20px}
+.blatt .mock{margin-top:22px}
+.blatt-pfeil{display:flex; flex-direction:column; align-items:center; gap:4px; margin-top:18px; color:var(--gold); font-size:13px; font-weight:700; text-align:center}
+.blatt-pfeil svg{width:28px; height:28px; animation:nicken 1.4s ease-in-out infinite}
+@keyframes nicken{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Bandeau d'état (installé, lien copié…) */
+.meldung{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); z-index:110; transform:translate(-50%,20px); opacity:0; pointer-events:none; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:14px 20px; border-radius:16px; background:#F4F6FA; color:var(--navy); font-weight:700; font-size:14.5px; box-shadow:0 24px 60px -16px rgba(0,0,0,.85); transition:opacity .25s, transform .25s}
+.meldung.an{opacity:1; transform:translate(-50%,0)}
+.meldung svg{width:20px; height:20px; color:#1F8A55; flex:none}
+
+/* Apparition douce au défilement */
+.auf{opacity:0; transform:translateY(20px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.auf.da{opacity:1; transform:none}
+.ohne-js .auf{opacity:1; transform:none}
+
+/* ---------- Adaptation ---------- */
+@media (max-width:980px){
+  .held-in{grid-template-columns:1fr}
+  .geraete{max-width:520px}
+  .panel{grid-template-columns:1fr}
+  .upd-details{grid-template-columns:1fr}
+  .danach{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .geraete{display:none}
+  .zahlen{margin-top:0}
+  .zahlen-in{grid-template-columns:1fr}
+  .zahl{justify-content:flex-start; gap:12px; padding:18px 20px}
+  /* 320 px en polonais : « AUTOMATYCZNYCH » dépassait de 17 px. Le libellé se replie. */
+  .zahl span{min-width:0; letter-spacing:.1em; overflow-wrap:anywhere; hyphens:auto}
+  .zahl + .zahl{border-left:0; border-top:1px solid var(--line)}
+  .versionen{grid-template-columns:1fr}
+  .fluss{grid-template-columns:1fr; gap:22px}
+  .fluss::before{top:34px; bottom:34px; left:33px; right:auto; width:2px; height:auto; background:linear-gradient(180deg,rgba(212,188,133,.2),rgba(212,188,133,.8),rgba(143,217,174,.7))}
+  .fluss li{display:grid; grid-template-columns:68px minmax(0,1fr); gap:16px; text-align:left; padding:0}
+  .fluss .f-ic{margin:0}
+  .teilen{grid-template-columns:1fr}
+  .qr{justify-self:center}
+}
+@media (max-width:640px){
+  .buehne{height:210px}
+  .g-telefon{width:116px; margin-bottom:-110px}
+  .g-monitor{width:250px}
+  .g-macbook{width:262px}
+  .k-koerper{padding:24px 22px 22px}
+  .karte h3{font-size:27px}
+  .marke-text{display:none}
+  .marke img{height:38px}
+  .kopf-login{display:none}
+  .cta .btn{width:100%}
+  .tabs{display:grid; grid-template-columns:1fr 1fr; width:100%}
+  .tab{justify-content:center; padding:0 10px}
+  .wortmarke{font-size:clamp(46px,14.5vw,64px)}
+  .blatt{margin:auto auto 0; width:100%; max-width:none; border-radius:28px 28px 0 0; border-bottom:0}
+  .blatt-in{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .sprache-knopf .name{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+  .auf{opacity:1; transform:none}
+}
+</style>
+</head>
+<body class="ohne-js">
+<a class="skip" href="#inhalt" data-t="zum_inhalt">Zum Inhalt</a>
+
+<header class="kopf">
+  <div class="huelle kopf-in">
+    <a class="marke" href="/">
+      <img src="/logo.png" alt="Josan-Bahnbetrieb" width="169" height="96">
+      <span class="marke-text"><b>Cockpit</b><i data-t="kopf_sub">Download</i></span>
+    </a>
+    <div class="kopf-rechts">
+      <div class="sprache" id="sprache">
+        <button class="sprache-knopf" type="button" id="sprache-knopf" aria-haspopup="listbox" aria-expanded="false" aria-controls="sprache-menue">
+          <span class="flagge" id="sprache-flagge" aria-hidden="true"></span>
+          <span class="name" id="sprache-name">Deutsch</span>
+          <span class="vh" data-t="sprache">Sprache</span>
+          <svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="sprache-menue" id="sprache-menue" role="listbox" data-t-aria-label="sprache" aria-label="Sprache" hidden></ul>
+      </div>
+      <a class="btn btn-ghost btn-klein kopf-login" href="/" data-t="anmelden">Anmelden</a>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- ================= Héros ================= -->
+  <section class="held">
+    <div class="held-bg" aria-hidden="true"></div>
+    <div class="huelle held-in">
+      <div class="held-text">
+        <p class="eyebrow einblenden" data-t="hero_eyebrow">Download und Installation</p>
+        <h1 class="wortmarke einblenden v1"><span class="gold">Josan</span> Cockpit</h1>
+        <p class="lead einblenden v2" data-t="hero_lead">Die App für iPhone, Android, Windows und Mac. In Sekunden installiert und immer auf dem neuesten Stand.</p>
+        <p class="hinweis-leiste" id="hinweis-leiste" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+          <span id="hinweis-text"></span>
+        </p>
+        <div class="cta einblenden v3">
+          <a class="btn btn-gold btn-gross" id="cta" href="#versionen">
+            <span class="btn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span>
+            <span class="btn-zeilen"><span id="cta-text" data-t="cta_andere">Version auswählen</span><small id="cta-sub" hidden></small></span>
+          </a>
+          <a class="btn btn-glas btn-gross" href="#versionen">
+            <span data-t="alle_versionen">Alle Versionen</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+        </div>
+        <p class="erkannt einblenden v4" id="erkannt" hidden><span class="punkt" aria-hidden="true"></span><span data-t="erkannt">Erkannt:</span> <b id="erkannt-wert"></b></p>
+        <ul class="vertrauen einblenden v5">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="vertrauen_updates">Automatische Updates</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-t="vertrauen_frei">Kostenlos und ohne Werbung</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-t="vertrauen_quelle">Direkt von josan-cockpit.de</span></li>
+        </ul>
+      </div>
+
+      <div class="geraete einblenden v2" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="laptop">
+          <div class="l-schirm">
+            <div class="l-app"><img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" decoding="async"></div>
+          </div>
+          <div class="l-basis"></div>
+        </div>
+        <div class="telefon">
+          <div class="insel"></div>
+          <div class="schirm">
+            <div class="status"><span>9:41</span><span class="status-sym"><i></i><i></i><i></i><em></em></span></div>
+            <div class="raster">
+              <span class="app t1"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+              <span class="app t2"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+              <span class="app josan"><i></i><b>Josan Cockpit</b></span>
+              <span class="app t3"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+              <span class="app t4"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+              <span class="app t1"><i></i><u></u></span>
+              <span class="app"><i></i><u></u></span>
+            </div>
+            <div class="dock"><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="toast-deko">
+          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span><b data-t="toast_titel">Neue Version geladen</b><small data-t="toast_text">automatisch, ohne Zutun</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Les chiffres ================= -->
+  <section class="zahlen" aria-label="Josan Cockpit">
+    <div class="huelle">
+      <div class="zahlen-in auf">
+        <div class="zahl"><b>4</b><span data-t="z_plattformen">Plattformen</span></div>
+        <div class="zahl"><b>6</b><span data-t="z_sprachen">Sprachen</span></div>
+        <div class="zahl"><b>100&nbsp;%</b><span data-t="z_updates">automatische Updates</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Les versions ================= -->
+  <section class="sektion" id="versionen">
+    <div class="huelle">
+      <div class="s-kopf auf">
+        <p class="eyebrow" data-t="alle_versionen">Alle Versionen</p>
+        <h2 data-t="v_titel">Wähle dein <em>Gerät</em></h2>
+        <p class="s-lead" data-t="v_lead">Jede Version öffnet dieselbe App mit deinem Konto. Alle aktualisieren sich von selbst.</p>
+      </div>
+
+      <div class="versionen">
+        <article class="karte auf" id="k-ios">
+          <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
+          <div class="buehne" aria-hidden="true">
+            <div class="g-telefon g-iphone"><span class="g-insel"></span><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="k-koerper">
+            <p class="k-zeile"><span class="k-nr">01</span><span class="k-meta" data-t="ios_meta">Web-App · iOS 16.4 oder neuer</span></p>
+            <h3 data-t="ios_titel">iPhone und iPad</h3>
+            <p class="k-text" data-t="ios_text">Liegt auf dem Home-Bildschirm wie jede andere App und startet ohne Browserleiste. Die Installation dauert drei Fingertipps.</p>
+            <div class="k-aktionen">
+              <button class="btn btn-gold" type="button" data-aktion="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="installieren">Installieren</span></button>
+              <a class="btn btn-glas" href="#teilen" data-ausser="ios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M14 20h.01"/><path d="M17 20h3v-3"/></svg><span data-t="ios_qr">Per QR-Code aufs iPhone</span></a>
+            </div>
+            <div class="k-fuss">
+              <a class="k-link" href="#anleitung" data-tab="ios"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="karte auf" id="k-android">
+          <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
+          <div class="buehne" aria-hidden="true">
+            <div class="g-telefon g-android"><span class="g-kamera"></span><img src="/download/app-anmeldung-mobil.jpg" alt="" width="390" height="844" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="k-koerper">
+            <p class="k-zeile"><span class="k-nr">02</span><span class="k-meta" data-t="and_meta">Web-App über Chrome · oder APK</span></p>
+            <h3>Android</h3>
+            <p class="k-text" data-t="and_text">Ein Tipp genügt. Wer lieber eine Datei installiert, lädt die Android-App als APK herunter.</p>
+            <div class="k-aktionen">
+              <button class="btn btn-gold" type="button" data-aktion="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="app_installieren">App installieren</span></button>
+              <a class="btn btn-glas" href="/download/JosanCockpit.apk" download="JosanCockpit.apk" data-datei="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="btn-zeilen"><span data-t="apk_laden">APK herunterladen</span><small data-info="android">JosanCockpit.apk</small></span></a>
+            </div>
+            <div class="k-fuss">
+              <a class="k-link" href="#anleitung" data-tab="android"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="karte auf" id="k-windows">
+          <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
+          <div class="buehne" aria-hidden="true">
+            <div class="g-monitor">
+              <div class="g-fenster">
+                <div class="g-titelleiste"><img src="/icon-192.png" alt=""><b>Josan Cockpit</b><span class="g-knoepfe"><i></i><i></i><i></i></span></div>
+                <img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="g-fuss"></div>
+          </div>
+          <div class="k-koerper">
+            <p class="k-zeile"><span class="k-nr">03</span><span class="k-meta" data-t="win_meta">Programm für Windows 10 und 11</span></p>
+            <h3>Windows</h3>
+            <p class="k-text" data-t="win_text">Legt Josan Cockpit ins Startmenü und auf den Desktop, ohne Administratorrechte. Oder als Web-App direkt aus Edge oder Chrome.</p>
+            <div class="k-aktionen">
+              <a class="btn btn-gold" href="/download/JosanCockpit-Setup.exe" download="JosanCockpit-Setup.exe" data-datei="windows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="btn-zeilen"><span data-t="win_laden">Programm herunterladen</span><small data-info="windows">JosanCockpit-Setup.exe</small></span></a>
+              <button class="btn btn-glas" type="button" data-aktion="windows-web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="als_webapp">Als Web-App installieren</span></button>
+            </div>
+            <div class="k-fuss">
+              <a class="k-link" href="#anleitung" data-tab="windows"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="karte auf" id="k-mac">
+          <span class="chip" hidden data-t="dein_geraet">Dein Gerät</span>
+          <div class="buehne" aria-hidden="true">
+            <div class="g-macbook">
+              <div class="g-mac-schirm"><span class="g-notch"></span><img src="/download/app-anmeldung.jpg" alt="" width="1280" height="800" loading="lazy" decoding="async"></div>
+              <div class="g-mac-basis"></div>
+            </div>
+          </div>
+          <div class="k-koerper">
+            <p class="k-zeile"><span class="k-nr">04</span><span class="k-meta" data-t="mac_meta">App für macOS · Safari, Chrome oder Edge</span></p>
+            <h3>Mac</h3>
+            <p class="k-text" data-t="mac_text">Wird als eigene App angelegt: im Dock, im Programme-Ordner und in der Spotlight-Suche.</p>
+            <div class="k-aktionen">
+              <button class="btn btn-gold" type="button" data-aktion="mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg><span data-t="mac_installieren">Mac-App installieren</span></button>
+              <button class="btn btn-glas" type="button" data-aktion="mac-safari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span data-t="mac_safari">Mit Safari installieren</span></button>
+            </div>
+            <div class="k-fuss">
+              <a class="k-link" href="#anleitung" data-tab="mac"><span data-t="anleitung">Anleitung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+              <span class="k-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="auto_update">Aktualisiert sich automatisch</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Mises à jour ================= -->
+  <section class="sektion" id="updates">
+    <div class="huelle">
+      <div class="upd auf">
+        <div class="s-kopf mitte">
+          <p class="eyebrow" data-t="u_eyebrow">Immer aktuell</p>
+          <h2 data-t="u_titel">Updates kommen <em>von selbst</em></h2>
+          <p class="s-lead" data-t="u_lead">Du musst nie wieder etwas herunterladen oder bestätigen. Jede neue Version erreicht alle Geräte automatisch.</p>
+        </div>
+        <ol class="fluss">
+          <li>
+            <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M12 18v3"/><path d="M4.2 7.5l2.6 1.5"/><path d="M17.2 15l2.6 1.5"/><path d="M4.2 16.5l2.6-1.5"/><path d="M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></span>
+            <div><h3 data-t="u1_t">Neue Version veröffentlicht</h3><p data-t="u1_d">Josan stellt eine Verbesserung auf josan-cockpit.de bereit.</p></div>
+          </li>
+          <li>
+            <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></span>
+            <div><h3 data-t="u2_t">Dein Gerät lädt sie</h3><p data-t="u2_d">Beim Öffnen der App, und auch während sie läuft, im Hintergrund.</p></div>
+          </li>
+          <li>
+            <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><h3 data-t="u3_t">Du arbeitest weiter</h3><p data-t="u3_d">Mit der neuesten Version, auf allen Geräten gleichzeitig.</p></div>
+          </li>
+        </ol>
+        <ul class="upd-details">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span data-t="ud_web"><b>Web-App</b> auf iPhone, Android, Windows und Mac: lädt jede neue Version beim Öffnen und wechselt im laufenden Betrieb von selbst.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8"/><path d="M12 16.5v4"/></svg><span data-t="ud_win"><b>Windows-Programm</b>: öffnet bei jedem Start die aktuelle App und ersetzt sich im Hintergrund selbst, sobald eine neue Fassung erscheint. Jede Datei wird vor dem Austausch per Prüfsumme kontrolliert.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2.4"/><circle cx="12" cy="18.2" r=".9" fill="currentColor" stroke="none"/></svg><span data-t="ud_apk"><b>Android-APK</b>: lädt die App bei jedem Start direkt von josan-cockpit.de. Neue Funktionen kommen ohne neue APK.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Pas à pas ================= -->
+  <section class="sektion" id="anleitung">
+    <div class="huelle">
+      <div class="s-kopf auf">
+        <p class="eyebrow" data-t="a_eyebrow">Schritt für Schritt</p>
+        <h2 data-t="a_titel">So wird <em>installiert</em></h2>
+      </div>
+
+      <div class="tabs" role="tablist" data-t-aria-label="a_eyebrow" aria-label="Schritt für Schritt">
+        <button class="tab" role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone</button>
+        <button class="tab" role="tab" id="t-android" aria-controls="p-android" aria-selected="false" tabindex="-1">Android</button>
+        <button class="tab" role="tab" id="t-windows" aria-controls="p-windows" aria-selected="false" tabindex="-1">Windows</button>
+        <button class="tab" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Mac</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-ios" aria-labelledby="t-ios">
+        <div class="panel-inhalt">
+          <ol class="schritte">
+            <li><span class="nr">1</span><p data-t="ios_s1">Diese Seite in <b>Safari</b> öffnen.</p></li>
+            <li><span class="nr">2</span><p data-t="ios_s2">Auf das Teilen-Symbol {teilen} tippen. Es liegt unten in der Leiste, bei neueren iPhones hinter <b>···</b>.</p></li>
+            <li><span class="nr">3</span><p data-t="ios_s3"><b>Zum Home-Bildschirm</b> wählen, dann <b>Hinzufügen</b>.</p></li>
+          </ol>
+          <p class="notiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span data-t="ios_hinweis">Benachrichtigungen kommen nur an, wenn die App vom Home-Bildschirm aus geöffnet wird.</span></p>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-titel"><img src="/icon-180.png" alt=""><span><b>Josan Cockpit</b>josan-cockpit.de</span></div>
+          <div class="mock-liste">
+            <div class="mock-zeile"><span data-t="m_ios_kopieren">Kopieren</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div>
+            <div class="mock-zeile an"><span data-t="m_ios_home">Zum Home-Bildschirm</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8"/><path d="M8 12h8"/></svg></div>
+            <div class="mock-zeile"><span data-t="m_ios_lesezeichen">Lesezeichen hinzufügen</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></div>
+          </div>
+          <div class="mock-leiste">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            <span class="an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="11" height="11" rx="2"/><path d="M9 20h9a2 2 0 0 0 2-2V9"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-android" aria-labelledby="t-android" hidden>
+        <div class="panel-inhalt">
+          <ol class="schritte">
+            <li><span class="nr">1</span><p data-t="and_s1">Diese Seite in <b>Chrome</b> öffnen.</p></li>
+            <li><span class="nr">2</span><p data-t="and_s2">Auf <b>App installieren</b> tippen. Erscheint kein Fenster: oben rechts auf <b>⋮</b>, dann <b>App installieren</b>.</p></li>
+            <li><span class="nr">3</span><p data-t="and_s3">Mit <b>Installieren</b> bestätigen. Die App liegt jetzt auf dem Startbildschirm.</p></li>
+          </ol>
+          <p class="notiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg><span data-t="and_hinweis">Aus WhatsApp geöffnet? Erst über <b>⋮</b> die Seite <b>in Chrome öffnen</b>.</span></p>
+          <div class="nebenweg">
+            <h4 data-t="apk_titel">Lieber als APK-Datei?</h4>
+            <p data-t="apk_text">Herunterladen, öffnen und installieren. Android fragt einmal, ob der Browser Apps installieren darf: <b>Einstellungen</b>, dann <b>Zulassen</b>.</p>
+            <a class="btn btn-glas" href="/download/JosanCockpit.apk" download="JosanCockpit.apk" data-datei="android">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span class="btn-zeilen"><span data-t="apk_laden">APK herunterladen</span><small data-info="android">JosanCockpit.apk</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-titel"><img src="/icon-180.png" alt=""><span><b>Josan Cockpit</b>josan-cockpit.de</span></div>
+          <div class="mock-liste">
+            <div class="mock-zeile"><span data-t="m_and_tab">Neuer Tab</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
+            <div class="mock-zeile"><span data-t="m_and_teilen">Teilen…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4"/><path d="m8.2 13.2 7.6 4.4"/></svg></div>
+            <div class="mock-zeile an"><span data-t="m_and_install">App installieren</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-windows" aria-labelledby="t-windows" hidden>
+        <div class="panel-inhalt">
+          <ol class="schritte">
+            <li><span class="nr">1</span><p data-t="win_s1">Auf <b>Programm herunterladen</b> klicken.</p></li>
+            <li><span class="nr">2</span><p data-t="win_s2">Die Datei <b>JosanCockpit-Setup.exe</b> öffnen. Warnt Windows, auf <b>Weitere Informationen</b> und dann <b>Trotzdem ausführen</b> klicken.</p></li>
+            <li><span class="nr">3</span><p data-t="win_s3">Fertig: Josan Cockpit liegt im Startmenü und auf dem Desktop.</p></li>
+          </ol>
+          <p class="notiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg><span data-t="win_hinweis">Ohne Datei geht es auch: in Edge oder Chrome auf <b>Als Web-App installieren</b> klicken, oder rechts in der Adressleiste auf das Symbol <b>App installieren</b>.</span></p>
+          <div class="nebenweg">
+            <a class="btn btn-gold" href="/download/JosanCockpit-Setup.exe" download="JosanCockpit-Setup.exe" data-datei="windows">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              <span class="btn-zeilen"><span data-t="win_laden">Programm herunterladen</span><small data-info="windows">JosanCockpit-Setup.exe</small></span>
+            </a>
+          </div>
+        </div>
+        <div class="mock win" aria-hidden="true">
+          <div class="w-kopf"><b data-t="m_win_titel">Der Computer wurde durch Windows geschützt</b><u data-t="m_win_mehr">Weitere Informationen</u></div>
+          <div class="w-fuss"><span class="an" data-t="m_win_trotzdem">Trotzdem ausführen</span><span data-t="m_win_nicht">Nicht ausführen</span></div>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
+        <div class="panel-inhalt">
+          <ol class="schritte">
+            <li><span class="nr">1</span><p data-t="mac_s1">In <b>Chrome</b> oder <b>Edge</b>: auf <b>Mac-App installieren</b> klicken.</p></li>
+            <li><span class="nr">2</span><p data-t="mac_s2">Mit <b>Installieren</b> bestätigen. Die App öffnet sich in einem eigenen Fenster.</p></li>
+            <li><span class="nr">3</span><p data-t="mac_s3">In <b>Safari</b>: Menü <b>Ablage</b>, dann <b>Zum Dock hinzufügen</b>.</p></li>
+          </ol>
+          <p class="notiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span data-t="mac_hinweis">Die Mac-App lädt jede neue Version selbst, wie auf allen anderen Geräten.</span></p>
+        </div>
+        <div class="mock mac" aria-hidden="true">
+          <div class="m-menue"><span>Safari</span><span class="an" data-t="m_mac_ablage">Ablage</span><span data-t="m_mac_bearbeiten">Bearbeiten</span><span data-t="m_mac_darstellung">Darstellung</span></div>
+          <div class="m-liste">
+            <div data-t="m_mac_fenster">Neues Fenster</div>
+            <div data-t="m_mac_tab">Neuer Tab</div>
+            <hr>
+            <div class="an" data-t="m_mac_dock">Zum Dock hinzufügen …</div>
+            <div data-t="m_mac_teilen">Teilen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Après l'installation ================= -->
+  <section class="sektion" id="danach">
+    <div class="huelle">
+      <div class="s-kopf auf">
+        <h2 data-t="n_titel">Nach der <em>Installation</em></h2>
+      </div>
+      <div class="danach">
+        <div class="info auf">
+          <span class="k-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span>
+          <h3 data-t="anmelden">Anmelden</h3>
+          <p data-t="n1_d">Deine Zugangsdaten (E-Mail und Passwort) bekommst du von Josan per E-Mail. Passwort vergessen? Der Link dafür steht auf dem Anmeldebildschirm.</p>
+        </div>
+        <div class="info auf">
+          <span class="k-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <h3 data-t="n2_t">Benachrichtigungen erlauben</h3>
+          <p data-t="n2_d">Beim ersten Start fragt die App, ob sie Benachrichtigungen senden darf. „Erlauben“ antippen, sonst erfährst du nichts von neuen Schichten.</p>
+        </div>
+        <div class="info auf">
+          <span class="k-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h3 data-t="n3_t">Fragen?</h3>
+          <p data-t="n3_d">Die Disposition hilft dir weiter, auch bei der Installation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Partager ================= -->
+  <section class="sektion" id="teilen">
+    <div class="huelle">
+      <div class="teilen auf">
+        <div>
+          <p class="eyebrow" data-t="t_eyebrow">Weitergeben</p>
+          <h2 data-t="t_titel">Auf einem anderen Gerät <em>installieren</em></h2>
+          <p class="s-lead" data-t="t_text">Scanne den Code mit der Handykamera, oder schick dir den Link.</p>
+          <div class="teilen-knoepfe">
+            <button class="btn btn-glas" type="button" id="link-teilen" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>
+              <span data-t="t_teilen">Link teilen</span>
+            </button>
+            <button class="btn btn-ghost" type="button" id="link-kopieren">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+              <span data-t="t_kopieren">Link kopieren</span>
+            </button>
+          </div>
+        </div>
+        <div class="qr">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR-Code josan-cockpit.de/download"><path stroke="#0A1523" d="M0 0.5h7m1 0h1m6 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m2 0h4m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m5 0h2m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m3 0h1m3 0h2m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h4m2 0h2M0 8.5h1m1 0h2m1 0h3m2 0h2m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h2M0 9.5h3m2 0h1m3 0h1m1 0h2m2 0h10m3 0h1M0 10.5h1m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h2M2 11.5h2m1 0h1m2 0h1m3 0h4m2 0h2m8 0h1M1 12.5h3m2 0h1m1 0h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h2M0 13.5h1m1 0h1m1 0h1m2 0h1m4 0h2m3 0h1m1 0h1m2 0h1m3 0h3M0 14.5h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h3M0 15.5h4m3 0h1m1 0h2m2 0h1m1 0h2m1 0h1m5 0h1m2 0h1M0 16.5h2m2 0h1m1 0h1m3 0h3m5 0h1m2 0h1m2 0h2m1 0h1M1 17.5h1m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3M0 18.5h1m1 0h2m1 0h3m1 0h2m4 0h3m2 0h2m1 0h1m2 0h1M2 19.5h1m4 0h3m1 0h1m5 0h6m1 0h1m1 0h1M1 20.5h2m2 0h5m3 0h1m2 0h3m1 0h7M8 21.5h1m1 0h2m1 0h2m1 0h1m3 0h1m3 0h5M0 22.5h7m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h5m1 0h2M0 25.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m2 0h1m1 0h1m1 0h3m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h4m3 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M0 28.5h7m1 0h1m2 0h5m2 0h7m2 0h1"/></svg>
+          <span>josan-cockpit.de/download</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Questions ================= -->
+  <section class="sektion" id="fragen">
+    <div class="huelle">
+      <div class="s-kopf mitte auf">
+        <h2 data-t="f_titel">Häufige <em>Fragen</em></h2>
+      </div>
+      <div class="faq">
+        <details class="auf"><summary data-t="f1_q">Warum ist die App nicht im App Store?</summary><p data-t="f1_a">Josan Cockpit ist eine Web-App. Sie wird direkt von josan-cockpit.de installiert, verhält sich wie eine normale App und aktualisiert sich selbst. Ein Store ist dafür nicht nötig.</p></details>
+        <details class="auf"><summary data-t="f2_q">Muss ich Updates installieren?</summary><p data-t="f2_a">Nein. Jede Version holt sich Neuerungen automatisch, auch das Windows-Programm und die Android-APK.</p></details>
+        <details class="auf"><summary data-t="f3_q">Ich sehe keinen Knopf zum Installieren.</summary><p data-t="f3_a">Vielleicht ist die App schon installiert, oder der Browser kann es nicht. Auf dem iPhone Safari verwenden, auf Android Chrome, am Computer Edge oder Chrome. Die Anleitung oben zeigt jeden Schritt.</p></details>
+        <details class="auf"><summary data-t="f4_q">Windows warnt beim Öffnen der Datei. Ist das normal?</summary><p data-t="f4_a">Ja. Windows warnt bei Programmen, die es noch selten gesehen hat. Klicke auf <b>Weitere Informationen</b> und dann auf <b>Trotzdem ausführen</b>. Die Datei kommt direkt von josan-cockpit.de und braucht keine Administratorrechte.</p></details>
+        <details class="auf"><summary data-t="f6_q">Gibt es ein Installationsprogramm für den Mac?</summary><p data-t="f6_a">Nicht nötig. Die Mac-App wird mit einem Klick aus Chrome oder Edge installiert, in Safari über <b>Ablage</b> und <b>Zum Dock hinzufügen</b>. Sie liegt dann wie jede andere App im Dock und im Programme-Ordner.</p></details>
+        <details class="auf"><summary data-t="f5_q">Wie entferne ich die App?</summary><p data-t="f5_a">Wie jede andere App: auf dem Handy das Symbol lange drücken und entfernen, unter Windows über Einstellungen, Apps. Dein Konto und deine Daten bleiben erhalten.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="huelle fuss-in">
+    <img src="/logo.png" alt="Josan-Bahnbetrieb" width="169" height="96">
+    <span class="wer">© 2026 · Entwickelt von <b>Romuald Wilfrid Nya</b></span>
+    <nav class="fuss-links" aria-label="Josan Cockpit">
+      <a href="/" data-t="anmelden">Anmelden</a>
+      <a href="/impressum" data-t="impressum">Impressum</a>
+      <a href="/datenschutz" data-t="datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="blatt" id="blatt" aria-labelledby="blatt-titel">
+  <div class="blatt-in">
+    <div class="blatt-kopf">
+      <h3 id="blatt-titel"></h3>
+      <button class="blatt-zu" type="button" id="blatt-zu" data-t-aria-label="schliessen" aria-label="Schließen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="blatt-inhalt"></div>
+    <div class="blatt-pfeil" id="blatt-pfeil" hidden>
+      <span data-t="blatt_pfeil">Das Teilen-Symbol ist unten</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+    </div>
+  </div>
+</dialog>
+
+<div class="meldung" id="meldung" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="meldung-text"></span>
+</div>
+</body>
+</html>
