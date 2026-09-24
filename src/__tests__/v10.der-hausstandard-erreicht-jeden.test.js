@@ -108,14 +108,29 @@ describe("③ les trois étages gardent leur ordre", () => {
     // 13.09.2026 : le profil le plus nombreux de la maison en était privé — non
     // par une garde, mais par une absence. Les deux contrôles ne vivaient que
     // dans la barre latérale de la coquille Disposition, qu'il n'a pas.
-    const i = APP.indexOf('<header className="mahead">');
-    expect(i, "l'en-tête du Mitarbeiter doit exister").toBeGreaterThan(0);
-    const entete = APP.slice(i, i + 4200);
-    expect(entete, "les boutons de taille").toContain('className="fs-grp ma-fs"');
-    expect(entete, "le sélecteur de police").toContain('className="lang-sel schrift-sel ma-schrift"');
-    expect(entete, "le retour au standard de la maison").toContain('setUiWieImHaus("schrift")');
+    // 24.09.2026, ordre de Wilfrid : « la barre d'en haut doit être enlevée,
+    // et tous ces Einstellungen doivent aller dans le profil ». Les contrôles
+    // ont DÉMÉNAGÉ, le droit n'a pas bougé : ce banc suit les contrôles là où
+    // ils vivent, et il vérifie en plus qu'ils ont bien QUITTÉ l'en-tête —
+    // sinon un retour en arrière passerait inaperçu.
+    const i = APP.indexOf("function MaProfil(");
+    expect(i, "le Profil du Mitarbeiter doit exister").toBeGreaterThan(0);
+    const j = APP.indexOf("
+function ", i + 1);
+    const profil = APP.slice(i, j > 0 ? j : i + 40000);
+    expect(profil, "les boutons de taille").toContain('className="fs-grp ma-fs"');
+    expect(profil, "le sélecteur de police").toContain('schrift-sel ma-schrift"');
+    expect(profil, "le retour au standard de la maison").toContain('setUiWieImHaus("schrift")');
+    expect(profil, "le thème aussi").toContain('theme:ui.theme==="dunkel"?"hell":"dunkel"');
     // Et il n'écrit que chez lui : le seul chemin est `setUi`, devenu local.
-    expect(entete).not.toContain('spiegelSchreiben');
+    expect(profil).not.toContain('spiegelSchreiben');
+    // Le déménagement lui-même : l'en-tête ne porte plus aucun réglage d'affichage.
+    const k = APP.indexOf('<header className="mahead">');
+    expect(k, "l'en-tête du Mitarbeiter doit exister").toBeGreaterThan(0);
+    const entete = APP.slice(k, APP.indexOf("</header>", k));
+    expect(entete, "plus de taille dans l'en-tête").not.toContain("fs-grp");
+    expect(entete, "plus de police dans l'en-tête").not.toContain("schrift-sel");
+    expect(entete, "plus de thème dans l'en-tête").not.toContain('title={tt("Hell / Dunkel")}');
   });
 
   it("« Wie im Haus » est UN geste nommé, partagé par les deux écrans", () => {

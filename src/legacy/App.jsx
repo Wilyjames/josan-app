@@ -13695,39 +13695,30 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
             setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
           {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
-        <button className="iconbtn" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
         {/* ============================================================
-            13.09.2026, question de Wilfrid : « les autres utilisateurs
-            peuvent-ils changer la taille et la police localement ? ils doivent
-            pouvoir le faire uniquement localement ».
-            LE PROFIL LE PLUS NOMBREUX DE LA MAISON EN ETAIT PRIVE. Ces deux
-            reglages ne vivaient que dans la barre laterale de la coquille
-            Disposition ; le Mitarbeiter, qui n'a pas cette barre, n'avait que
-            le theme. Ce n'etait pas une garde de role — c'etait une absence,
-            et elle frappait precisement ceux qui lisent l'app sur un telephone,
-            au bord d'une voie.
-            Memes contrôles, memes classes, meme chemin : `setUi` n'ecrit plus
-            que `josan:anzeige`, le stockage de l'appareil. Rien ne descend chez
-            personne. La LANGUE, elle, n'est volontairement PAS ici : celle d'un
-            salarie vient de son dossier (ui-schrift.js l.160-163), pour qu'un
-            homme ne depende pas du navigateur sur lequel il tombe.
+            24.09.2026, ordre de Wilfrid, en regardant son telephone :
+            « regarde l ecran des mitarbeiter... est-ce normal ? tous ces
+            Einstellungen, mets cela dans le profil ».
+
+            CE QUI ETAIT LA. Le theme, la taille de la police et le choix de
+            la fonte occupaient une ligne entiere en haut de CHAQUE ecran du
+            salarie. Sur un telephone, cette barre mangeait le premier tiers
+            de la page : le plan de la semaine commencait sous une rangee de
+            reglages qu on touche une fois par an.
+
+            OU ILS SONT MAINTENANT. Dans le Profil, section ANZEIGE, avec le
+            mot qui dit ce qu ils font et la phrase qui dit ou ils vivent
+            (sur CET appareil, chez personne d autre). Le droit acquis le
+            13.09 ne bouge pas d un pouce : le salarie regle toujours sa
+            police et sa taille lui-meme, et toujours en local.
+
+            CE QUI RESTE ICI, et pourquoi : la loupe et la cloche sont des
+            ACTES, pas des reglages ; la langue reste parce qu un homme qui
+            tombe sur un ecran qu il ne lit pas doit pouvoir en changer sans
+            chercher un onglet (elle s efface d elle-meme sous 430 px) ; et la
+            sortie reste le dernier bouton de la barre, ce dont depend la
+            recette de la vue empruntee.
             ============================================================ */}
-        <div className="fs-grp ma-fs" role="group" aria-label={tt("Schriftgröße")}>
-          <button className="fs-btn" title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
-            disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
-            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}><span className="fs-zeichen moins" aria-hidden="true" /></button>
-          <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
-          <button className="fs-btn" title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
-            disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
-            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
-        </div>
-        <select className="lang-sel schrift-sel ma-schrift" value={ui.schrift||"standard"}
-          title={tt("Schriftart")} aria-label={tt("Schriftart")}
-          style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
-          onChange={e=>{const v=e.target.value;
-            if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
-          <option value="">{tt("Wie im Haus")}</option>
-          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select>
         {/* P2 : cloche unifiée du Mitarbeiter — le ziel ouvre l'onglet ET la partie concernée (Wortlaut 17.07) */}
         {/* n°302 : la cloche n'accuse une lecture que si c'est LUI qui lit
             (`roles.js#maAnsichtLesequittung`). Les actes de la cloche —
@@ -13861,7 +13852,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="antr"&&<MaStellungnahme me={me} toast={toast} nurLesen={nurLesen}/>}
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
-      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}/>}
+      {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
+      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
@@ -15154,7 +15146,8 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,nurLesen=false}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,nurLesen=false,
+  ui={},setUi=()=>{},setUiWieImHaus=()=>{}}){
   // n°303 · Wortlaut 162 — « pas de photo ni suppression de photo, pas de
   // modification d'adresse, de téléphone, de langue, de disponibilités, de
   // contact d'urgence ». L'écran dit lui-même « Startpunkt/Adresse und Telefon
@@ -15376,6 +15369,43 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             {z.notiz&&<span className="fns">{z.notiz}</span>}
           </div>))}
     </Sec>
+    {/* ============================================================
+        24.09.2026, ordre de Wilfrid : « la barre d en haut doit etre enlevee,
+        ou on einstellen la police etc., et tous ces Einstellungen doivent
+        aller dans le profil ».
+
+        Ils etaient en haut de CHAQUE ecran du salarie, sur une ligne entiere
+        qui mangeait le premier tiers d un telephone pour trois reglages qu on
+        touche une fois par an. Ils sont ici, nommes, avec la phrase qui dit ou
+        ils vivent. Le droit acquis le 13.09 ne bouge pas : le salarie regle sa
+        police et sa taille lui-meme, et rien ne descend chez personne.
+        ============================================================ */}
+    <Sec n="🎨" t="ANZEIGE"
+      sub="Nur auf DIESEM Gerät — dein Thema, deine Schriftgröße und deine Schriftart. Niemand sonst sieht davon etwas.">
+      <label className="lbl">{tt("Hell oder dunkel")}
+        <button type="button" className="btn-ghost" style={{width:"100%",justifyContent:"center"}}
+          title={tt("Hell / Dunkel")} aria-label={tt("Hell / Dunkel")}
+          onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>
+          {ui.theme==="dunkel"?"☀️ "+tt("Auf hell umschalten"):"🌙 "+tt("Auf dunkel umschalten")}</button></label>
+      <label className="lbl">{tt("Schriftgröße")}
+        <div className="fs-grp ma-fs" role="group" aria-label={tt("Schriftgröße")}>
+          <button className="fs-btn" title={tt("Schrift kleiner")} aria-label={tt("Schrift kleiner")}
+            disabled={(ui.fsProzent||100)<=SCHRIFT_STUFEN[0]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,-1)})}><span className="fs-zeichen moins" aria-hidden="true" /></button>
+          <span className="fs-wert" title={tt("Schriftgröße")}>{(ui.fsProzent||100)+" %"}</span>
+          <button className="fs-btn" title={tt("Schrift größer")} aria-label={tt("Schrift größer")}
+            disabled={(ui.fsProzent||100)>=SCHRIFT_STUFEN[SCHRIFT_STUFEN.length-1]}
+            onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
+        </div></label>
+      <label className="lbl">{tt("Schriftart")}
+        <select className="inp lang-sel schrift-sel ma-schrift" value={ui.schrift||"standard"}
+          title={tt("Schriftart")} aria-label={tt("Schriftart")}
+          style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
+          onChange={e=>{const v=e.target.value;
+            if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
+          <option value="">{tt("Wie im Haus")}</option>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select></label>
+      <div className="hint">{tt("Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.")}</div></Sec>
     <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
         <select className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
