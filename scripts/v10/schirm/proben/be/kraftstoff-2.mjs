@@ -1187,7 +1187,7 @@ async function zuordnenTun(page, karte, { ziel = null, note }) {
  *  „Leistungsnachweise“ nicht schreiben » : le volet « 🛠 Zuordnung » du
  *  Leitstand rend « ✓ Zuordnen », « ✓ Vorschlag übernehmen » et « 🛠 Doch
  *  einer Baustelle zuordnen » des qu il recoit `onZuordnen`
- *  (LeitstandZuordnung.jsx, `kannZuordnen`), et App.jsx le lui passe
+ *  (KraftstoffLeitstand.jsx, `kannZuordnen`), et App.jsx le lui passe
  *  (`tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`) ; mais la
  *  garde du depot (`torWache("ln", { je: … })`, managementRepository.js)
  *  ne met que `tankbelegAufheben` et les portes du Postfach sous `dateien` :
@@ -1195,14 +1195,27 @@ async function zuordnenTun(page, karte, { ziel = null, note }) {
  *  un geste que la porte refuse : c est un defaut de l application, et le
  *  sens de sa correction (ouvrir la porte au Kraftstoff, ou retirer les
  *  boutons) est une decision de droit, pas de recette. Le verdict reste FAIL
- *  et le dit. */
+ *  et le dit.
+ *
+ *  24.09.2026, LA DECISION EST PRISE (Wilfrid : « corrige et fait selon ton
+ *  vorschlag ») : la porte s ouvre, les boutons restent. `tankbelegZuordnen`
+ *  prend le domaine etroit `tankbeleg_zuordnung` (src/lib/roles.js : master,
+ *  chefin, lnb, kraftstoff ; managementRepository.js, `je`). Le garde-fou
+ *  reste : un refus de droit sur ce geste n est plus une question ouverte,
+ *  c est un ECART que le motif nomme — un paquet servi plus ancien que le
+ *  correctif, une surcharge des Stammdaten qui a retire le Kraftstoff du
+ *  domaine « Tankbeleg zuordnen », ou une regression. Toujours FAIL. */
 const istRechtsAbsage = (t) => /Keine Berechtigung/i.test(String(t || ""));
 const rechtsGrund = (fehler) => `la porte refuse le droit, mot pour mot : « ${fehler} ». `
   + "DEFAUT D APPLICATION, PAS DE RECETTE : le volet « 🛠 Zuordnung » offre le geste au profil kraftstoff "
-  + "(LeitstandZuordnung.jsx, `kannZuordnen` ; App.jsx, `tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`), "
-  + "mais la garde du depot (src/modules/ln/managementRepository.js, `torWache(\"ln\", { je: … })`) ne range sous `dateien` que "
-  + "`tankbelegAufheben` et les portes du Postfach : `tankbelegZuordnen` reste sous `ln` (master, chefin, lnb, src/lib/roles.js). "
-  + "Ouvrir la porte au Kraftstoff ou retirer les boutons du Leitstand est une decision de droit (Wilfrid)";
+  + "(KraftstoffLeitstand.jsx, `kannZuordnen` ; App.jsx, `tbZuordnen` → `lnManagementRepository.tankbelegZuordnen`), "
+  + "et depuis la decision de Wilfrid du 24.09 la porte le lui ouvre : `tankbelegZuordnen` est sous `tankbeleg_zuordnung` "
+  + "(master, chefin, lnb, kraftstoff ; src/lib/roles.js et src/modules/ln/managementRepository.js, `je`). "
+  + (/Leistungsnachweise/.test(String(fehler || ""))
+    ? "Le refus nomme encore « Leistungsnachweise » : le paquet servi est ANTERIEUR au correctif (comparer BE-BUILD.txt au commit)"
+    : /Tankbeleg zuordnen/.test(String(fehler || ""))
+      ? "Le refus nomme « Tankbeleg zuordnen » : la surcharge des Stammdaten (Schreibrechte) a retire le Kraftstoff de ce domaine, a relire au tableau des droits"
+      : "Le refus nomme un autre domaine : regression de la garde du depot, a relire dans managementRepository.js");
 
 /** Le geste « ✕ Zuordnung aufheben », boite comprise.
  *
@@ -2118,9 +2131,27 @@ export const GESTE = {
             aufheben_motiv: wegGrund, boite: weg.boite || null, toasts: toast },
           grund: `LE MONDE EST RESTE MODIFIE : le rattachement de fabrication a ete mesure, mais « ✕ Zuordnung aufheben » qui devait le defaire`
             + ` n a pas abouti (${weg.grund}). Le Tankbeleg de « ${cible.name} » (${cible.betragWort}) reste dans les Kosten de « ${r.gewaehlt} »` };
-      const zurueck = await warteAuf(async () => zuordVon(await zuordLesen(page), cible.schluessel),
-        (c) => !!c && zuordStatus(c) === status, { sekunden: 45 });
-      const toastWeg = await toastsWort(page);
+      // 24.09.2026 (relecture) — LE RETOUR PASSE PAR LA MEME FILE SERIELLE que
+      // la pose (`tankbelegAufheben`, meme depot LN_KEY) : 240 s juges par le
+      // fait, pas 45, et un toast « err » lu DANS la boucle arrete et se cite.
+      // Au rang 12.2 de la fenetre, un faux « LE MONDE EST RESTE MODIFIE »
+      // arreterait la sequence.
+      const vusWeg = [];
+      let fehlerWeg = null;
+      const zurueck = await warteAuf(async () => {
+        const l = await toastsHolen(page).catch(() => []);
+        for (const t of l || []) {
+          vusWeg.push(`${t.typ}: ${t.text}`);
+          if (!fehlerWeg && t.typ === "err") fehlerWeg = t.text;
+        }
+        return zuordVon(await zuordLesen(page), cible.schluessel);
+      }, (c) => !!fehlerWeg || (!!c && zuordStatus(c) === status), { sekunden: 240 });
+      const toastWeg = [vusWeg.join(" | "), await toastsWort(page)].filter(Boolean).join(" | ");
+      if (fehlerWeg && !(zurueck.wert && zuordStatus(zurueck.wert) === status))
+        return { statut: "FAIL", lu: { carte: r.karte.txt, status_vorher: status, baustellenkasten: r.gewaehlt, note_relue: note,
+            verweigert: fehlerWeg, dauer_s: zurueck.dauer_s, toasts: [toast, toastWeg].filter(Boolean).join(" || ") },
+          grund: `LE MONDE EST RESTE MODIFIE : « ✕ Zuordnung aufheben » a ete REFUSE apres ${zurueck.dauer_s} s, mot pour mot : « ${fehlerWeg} ».`
+            + ` Le Tankbeleg de « ${cible.name} » (${cible.betragWort}) reste dans les Kosten de « ${r.gewaehlt} »` };
       if (!zurueck.ok)
         return { statut: "FAIL", lu: { carte: r.karte.txt, status_vorher: status, baustellenkasten: r.gewaehlt, note_relue: note,
             gelesen: zurueck.wert ? `${zurueck.wert.farbe} (${zurueck.wert.chipWort})` : "carte absente", toasts: [toast, toastWeg].filter(Boolean).join(" || ") },
@@ -2222,14 +2253,40 @@ export const GESTE = {
         grund: "le nom du chantier propose ne se lit pas dans la ligne de la carte bleue (attendu « 🛠 <nom> — … ») :"
           + " sans lui, la reprise ne pourrait etre verifiee que sur la couleur, et un PASS ne dirait plus sur QUEL chantier l argent est alle" };
 
+    // 24.09.2026 (decision de Wilfrid) — LA MEME ATTENTE ET LE MEME GARDE-FOU
+    // QUE `zuordnenTun`. « ✓ Vorschlag übernehmen » passe par la MEME porte
+    // que « ✓ Zuordnen » (`onZuordnen` → App.jsx `tbZuordnen` →
+    // `lnManagementRepository.tankbelegZuordnen`) : sa confirmation traverse
+    // l ecriture puis le journal (240 s, pas 45 — 45 s coupaient avant le fait
+    // sur le geste frere), et un refus de droit se lit DANS la boucle, arrete
+    // tout de suite et se cite (`rechtsGrund`). Au rang 12.4 de la fenetre,
+    // un FAIL arrete la sequence : il doit etre juste, et dire pourquoi.
+    // La boite aux toasts se vide juste avant le clic decisif.
+    await toastsHolen(page).catch(() => null);
     const klick = await zuordKlick(page, cible.schluessel, ".kf-lt-akt.no-print > button.bst-ok", { text: "✓" });
     if (!klick.ok)
       return { statut: "BLOCKED", lu: { carte: cible.txt },
         grund: `le bouton « ✓ Vorschlag übernehmen » est introuvable ou ferme sur la carte (${klick.grund}${klick.gesehen ? " ; vus : " + JSON.stringify(klick.gesehen) : ""})` };
 
-    const apres = await warteAuf(async () => zuordVon(await zuordLesen(page), cible.schluessel),
-      (c) => !!c && zuordStatus(c) === "manuell" && c.zeile.includes(autoBaustelle), { sekunden: 45 });
-    const toast = await toastsWort(page);
+    const vus = [];
+    let fehler = null;
+    const apres = await warteAuf(async () => {
+      const l = await toastsHolen(page).catch(() => []);
+      for (const t of l || []) {
+        vus.push(`${t.typ}: ${t.text}`);
+        if (!fehler && t.typ === "err") fehler = t.text;
+      }
+      return zuordVon(await zuordLesen(page), cible.schluessel);
+    }, (c) => !!fehler || (!!c && zuordStatus(c) === "manuell" && c.zeile.includes(autoBaustelle)), { sekunden: 240 });
+    const toast = [vus.join(" | "), await toastsWort(page)].filter(Boolean).join(" | ");
+    if (fehler) {
+      const lu = { carte: cible.txt, vorschlag, vorgeschlagene_baustelle: autoBaustelle, verweigert: fehler,
+        dauer_s: apres.dauer_s, toasts: toast, rect: klick.rect };
+      if (istRechtsAbsage(fehler))
+        return { statut: "FAIL", lu: { ...lu, befund: "app" }, grund: rechtsGrund(fehler) };
+      return { statut: "FAIL", lu,
+        grund: `la porte a REFUSE la reprise du Vorschlag apres ${apres.dauer_s} s, mot pour mot : « ${fehler} »` };
+    }
     if (!apres.ok) {
       const vert = !!(apres.wert && zuordStatus(apres.wert) === "manuell");
       return { statut: "FAIL", lu: { carte: cible.txt, vorschlag, vorgeschlagene_baustelle: autoBaustelle,
@@ -2349,6 +2406,9 @@ export const GESTE = {
     // et du jour joue. Le motif se relit ensuite dans le Verlauf — c est par
     // lui qu un tour suivant reconnait SON propre detachement.
     const aufGrund = motiv(g, "Zuordnung aufgehoben");
+    // 24.09.2026 (relecture) — la boite aux toasts se vide avant le geste : un
+    // refus laisse par un geste precedent se lirait sinon comme sa reponse.
+    await toastsHolen(page).catch(() => null);
     const klick = await aufhebenTun(page, cible, aufGrund);
     if (!klick.ok)
       return { statut: heimatStatus ? "FAIL" : "BLOCKED",
@@ -2356,9 +2416,26 @@ export const GESTE = {
         grund: `« ✕ Zuordnung aufheben » n a pas abouti : ${klick.grund}`
           + `${heimatStatus ? ` — LE MONDE EST RESTE MODIFIE : le rattachement de fabrication tient toujours sur « ${manuellBaustelleAus(vorZeile)} »` : ""}` };
 
-    const apres = await warteAuf(async () => zuordVon(await zuordLesen(page), cible.schluessel),
-      (c) => !!c && zuordStatus(c) !== "manuell", { sekunden: 45 });
-    const toast = await toastsWort(page);
+    // 24.09.2026 (relecture) — MEME FILE SERIELLE que la pose (`tankbelegAufheben`,
+    // depot LN_KEY) : 240 s juges par le fait, pas 45, et un toast « err » lu
+    // DANS la boucle arrete et se cite. Au rang 12.3 de la fenetre, un faux FAIL
+    // arreterait la sequence.
+    const vus = [];
+    let fehler = null;
+    const apres = await warteAuf(async () => {
+      const l = await toastsHolen(page).catch(() => []);
+      for (const t of l || []) {
+        vus.push(`${t.typ}: ${t.text}`);
+        if (!fehler && t.typ === "err") fehler = t.text;
+      }
+      return zuordVon(await zuordLesen(page), cible.schluessel);
+    }, (c) => !!fehler || (!!c && zuordStatus(c) !== "manuell"), { sekunden: 240 });
+    const toast = [vus.join(" | "), await toastsWort(page)].filter(Boolean).join(" | ");
+    if (fehler && !(apres.wert && zuordStatus(apres.wert) !== "manuell"))
+      return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, verweigert: fehler, dauer_s: apres.dauer_s, toasts: toast,
+          aufheben_motiv: klick.motiv, boite: klick.boite || null, rect: klick.klick ? klick.klick.rect : null },
+        grund: `« ✕ Zuordnung aufheben » a ete REFUSE apres ${apres.dauer_s} s, mot pour mot : « ${fehler} »`
+          + `${heimatStatus ? ` — LE MONDE EST RESTE MODIFIE : le rattachement de fabrication tient toujours sur « ${manuellBaustelleAus(vorZeile)} »` : ""}` };
     if (!apres.ok)
       return { statut: "FAIL", lu: { vorbedingung, carte: cible.txt, gelesen: apres.wert ? apres.wert.txt : null, toasts: toast,
           aufheben_motiv: klick.motiv, boite: klick.boite || null, rect: klick.klick ? klick.klick.rect : null },

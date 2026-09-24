@@ -1009,8 +1009,35 @@ const _lnManagementRepositoryRoh = {
       von: akteur || "LN-Management", ts: new Date().toISOString() };
     const neu = { ...(z || {}), [belegId]: rec };
     await sSet(TANKBELEG_ZUORDNUNG_KEY, neu);
+    // 24.09.2026 (bloc BE, relecture des droits) — POSER, C EST AUSSI
+    // REMPLACER, ET SANS GRUND. La porte ecrase ce que le Beleg portait :
+    //  · une proposition de la machine (`belegAutoZuordnen`, automatisch +
+    //    « vorschlag ») devient une Zuordnung humaine, donc COMPTABLE, sans
+    //    passer par `tankbelegZuordnungFreigeben` (domaine `ln`), sans sa
+    //    trace `tankbeleg_zuordnung_freigegeben` ni sa cloche ;
+    //  · une Zuordnung du LN-Management change de chantier, l euro avec elle ;
+    //  · un rattachement multiple (`ziele`, Zeitraum ou A-Nr) est aplati sur
+    //    un seul chantier.
+    // Depuis que le Kraftstoff passe cette porte (domaine
+    // `tankbeleg_zuordnung`), le journal dit donc d ou part le Beleg
+    // (`vorher`), ou il va (`nachher`) et ce qui a ete remplace
+    // (`details.ersetzt` : auteur, note, proposition ou non, multiple ou non).
+    // La premiere pose ne change pas de forme. Refuser le remplacement a un
+    // profil hors `ln` serait une regle de droit : elle est posee a Wilfrid,
+    // la porte ne la tranche pas.
+    const ersetzt = altZu ? {
+      von: altZu.von || null, note: altZu.note || null,
+      automatisch: !!altZu.automatisch, status: altZu.status || null,
+      mehrfach: Array.isArray(altZu.ziele),
+    } : null;
+    const vorherZiel = !ersetzt ? null
+      : (ersetzt.mehrfach
+        ? altZu.ziele.filter(Boolean).map((x) => x.baustelle || x.baustelleKey).join(" + ")
+        : (altZu.baustelle || altZu.baustelleKey || ""))
+        + (ersetzt.automatisch && ersetzt.status !== "freigegeben" ? " (Vorschlag)" : "");
     await logEreignis({ aktion: "tankbeleg_zugeordnet", akteur, ref: belegId,
-      details: { baustelle, note, art: "tankbeleg" } });
+      vorher: vorherZiel, nachher: ersetzt ? (baustelle || baustelleKey) : null,
+      details: { baustelle, note, art: "tankbeleg", ...(ersetzt ? { ersetzt } : {}) } });
     try { queryClient.invalidateQueries({ queryKey: TANKBELEG_ZUORDNUNG_QK }); } catch { /* hors React */ }
     return { zuordnung: neu, rec };
   },
@@ -1079,8 +1106,16 @@ export const lnManagementRepository = seriellesRepository(LN_KEY, _lnManagementR
   // 17.09.2026 — domaine `ln`. LES SIX PORTES DU POSTFACH prennent `dateien` :
   // le Baustellen-Postfach y admet deja le Teamleiter et le Kraftstoff
   // (BaustellenPostfach.jsx : DARF_LN, DARF_TANK), que `ln` ne nomme pas.
+  // 24.09.2026 (bloc BE, tour 6c, decision de Wilfrid) — `tankbelegZuordnen`
+  // prend `tankbeleg_zuordnung` (roles.js) : `ln` + le Kraftstoff, qui pose
+  // depuis son Leitstand la Zuordnung qu il pouvait deja defaire. Les portes
+  // Freigeben/Verwerfen restent sous `ln`. MAIS POSER, C EST AUSSI REMPLACER
+  // (voir `tankbelegZuordnen`) : le Kraftstoff peut, sans Grund, rendre
+  // comptable une proposition de la machine, deplacer une Zuordnung du
+  // LN-Management, aplatir un rattachement multiple. Le journal le dit
+  // (`vorher`, `details.ersetzt`) ; le refuser est une question posee a Wilfrid.
   wache: torWache("ln", {
-    je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien" },
+    je: { lnHochladen: "dateien", boxManuellZuordnen: "dateien", dateiLoeschen: "dateien", tankbelegAufheben: "dateien", tankbelegDateiLoeschen: "dateien", tankbelegMehrfachZuordnen: "dateien", tankbelegZuordnen: "tankbeleg_zuordnung" },
     ohneWache: ["list", "tankbelegZuordnungList"],
   }),
 });

@@ -802,6 +802,55 @@ export const SCHREIB_BEREICHE = {
   // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de
   // carburant un jour où le Kraftstoff-Manager est absent. Elle y entre.
   kraftstoff: { label: "Kraftstoff", standard: ["master", "chefin", "kraftstoff"] },
+  // ------------------------------------------------------------
+  //  24.09.2026 · BLOC BE (tour 6c) · DECISION DE WILFRID (« corrige et fait
+  //  selon ton vorschlag ») — LE KRAFTSTOFF POSE LA ZUORDNUNG QUE SON
+  //  LEITSTAND LUI OFFRE. OUVRIR LA PORTE, PAS RETIRER LES BOUTONS.
+  //
+  //  CE QUI ETAIT MESURE (ancre kraftstoff-zuordnung-manuell) : le volet
+  //  « 🛠 Zuordnung » du Leitstand (LeitstandZuordnung.jsx) offre au profil
+  //  kraftstoff « ✓ Zuordnen », « ✓ Vorschlag übernehmen », « 🛠 Doch einer
+  //  Baustelle zuordnen » et « Alle automatischen Vorschläge übernehmen ». Les
+  //  quatre appellent UNE porte, `lnManagementRepository.tankbelegZuordnen`
+  //  (App.jsx, `tbZuordnen`), gardee par `torWache("ln")` : la porte
+  //  repondait « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich
+  //  „Leistungsnachweise“ nicht schreiben ». Le Kraftstoff pouvait DEFAIRE
+  //  une Zuordnung (`tankbelegAufheben`, domaine `dateien`) mais pas en POSER.
+  //
+  //  UN DOMAINE ETROIT PLUTOT QU UN DROIT LARGE — la construction du 23.09
+  //  (`entscheidung_vorschlag`). Deux voies plus courtes ont ete ecartees :
+  //   · `ln` + kraftstoff lui aurait donne TOUTE la famille LN (accepter,
+  //     refuser, reprendre un Nachweis, liberer un Vorschlag) ;
+  //   · `dateien`, le domaine de `tankbelegAufheben`, compte aussi le
+  //     Teamleiter, l Einsatzleitung, le Fuhrpark, la Verwaltung et la
+  //     Lohnbuchhaltung : la porte se serait ouverte a CINQ profils que la
+  //     decision ne nomme pas.
+  //  La liste est donc EXACTEMENT celle de `ln` (master, chefin, lnb : le
+  //  LN-Management garde son geste), plus le seul profil que la decision
+  //  nomme. Personne ne perd rien ; le Kraftstoff gagne CETTE porte et elle
+  //  seule : `tankbelegZuordnungFreigeben`/`Verwerfen` et tout le reste du LN
+  //  restent sous `ln`. Le libelle est celui que l ecran dit deja (« Tankbeleg
+  //  zuordnen », cinq langues dans i18n.auto.js). `unentziehbar` protege
+  //  master + chefin (Q9).
+  //
+  //  CE QUE « POSER » VEUT DIRE, SANS LE CACHER (relecture du meme jour) :
+  //  la porte REMPLACE aussi ce que le Beleg portait, sans Grund. Le Kraftstoff
+  //  peut donc rendre comptable une proposition de la machine (l effet d une
+  //  Freigabe, sans la porte `tankbelegZuordnungFreigeben` ni sa cloche),
+  //  deplacer une Zuordnung du LN-Management d un chantier a l autre, aplatir
+  //  un rattachement multiple. Le journal dit ce qui a ete remplace
+  //  (managementRepository.js, `tankbelegZuordnen` : `vorher`,
+  //  `details.ersetzt`). Le refuser a un profil hors `ln` est une decision de
+  //  droit, posee a Wilfrid.
+  //
+  //  ET UNE SURCHARGE DE `ln` NE SE REPORTE PAS ICI : le domaine part de sa
+  //  liste standard. Si les Stammdaten d un monde portent une surcharge
+  //  `schreibrechte.ln`, la meme liste plus kraftstoff doit etre posee sur
+  //  `tankbeleg_zuordnung` au tableau des droits, sinon un profil retire de
+  //  `ln` retrouve ce geste (ou un profil ajoute le perd). Staging lu le
+  //  24.09 : aucune surcharge `ln`.
+  // ------------------------------------------------------------
+  tankbeleg_zuordnung: { label: "Tankbeleg zuordnen", standard: ["master", "chefin", "lnb", "kraftstoff"] },
   // DÉCISION 08.08 : les deux modules ont désormais un profil qui en répond.
   // Sans cette ligne, il verrait son propre écran sans pouvoir rien y écrire —
   // le défaut le plus courant de cette campagne : un menu ouvert, une main liée.
