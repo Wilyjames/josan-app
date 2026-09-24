@@ -24,8 +24,11 @@ import { homedir } from "node:os";
 // src/lib/qr.js : la même fonction que l'app utilise pour ses vrais QR).
 import { schreibeY4M } from "./qr-video.mjs";
 import { matDeepLink } from "../../../src/lib/qr.js";
+import { REPO_WURZEL } from "../repo-wurzel.mjs";
 
-const REPO = "C:/Users/wilfr/josan-app";
+// 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
+// s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
+const REPO = REPO_WURZEL;
 const DREHBUCH = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json", "utf8"));
 const REGISTRE = REPO + "/docs/AUTOPILOT/VT2609";
 const URL = process.env.JOSAN_V10_URL || "https://josan-app-staging.josan-cockpit.workers.dev";

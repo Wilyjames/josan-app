@@ -60,9 +60,20 @@ export function kampagneKarteLesen(profil) {
 /** Le coffre des comptes de campagne est-il pose sur ce poste ? PRESENCE
  *  seule : rien n est ouvert, rien n est dechiffre, rien n est rendu. */
 export function kampagneCoffreVorhanden(datei = KAMPAGNE_COFFRE) {
+  // 24.09.2026 — DEUX COFFRES, UNE SEULE QUESTION. `geheimnisLesen` accepte
+  // depuis ce jour un second coffre pour les postes sans DPAPI : la variable
+  // d environnement JOSAN_V10_KAMPAGNE_PASSWORT. Cette porte-ci se posait la
+  // question du SEUL fichier Windows et refusait la connexion avant meme
+  // d essayer — la mesure disait « coffre absent » sur un poste qui en
+  // portait un. On dit lequel des deux repond ; on ne dit jamais ce qu il
+  // contient, pas meme sa longueur.
+  const ausUmgebung = String(process.env.JOSAN_V10_KAMPAGNE_PASSWORT || "").trim() !== "";
+  if (ausUmgebung) return { da: true, datei, art: "umgebung",
+    grund: "coffre des comptes de campagne present (JOSAN_V10_KAMPAGNE_PASSWORT)" };
   let da = false;
   try { da = existsSync(datei); } catch { da = false; }
-  return { da, datei, grund: da ? "coffre des comptes de campagne present" : `coffre des comptes de campagne absent (${datei})` };
+  return { da, datei, art: da ? "dpapi" : null,
+    grund: da ? "coffre des comptes de campagne present" : `coffre des comptes de campagne absent (${datei}, et JOSAN_V10_KAMPAGNE_PASSWORT non posee)` };
 }
 
 /** Qui a le droit d etre connecte ici, et pourquoi. Fonction PURE : elle ne

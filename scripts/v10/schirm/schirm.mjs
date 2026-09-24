@@ -93,7 +93,7 @@ import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 // logik.mjs, et la ronde derive le sien du nombre de sondes de proben/.
 import { RONDE_A_TAKT_MIN, SCHIRM_ECLUSE_WARTEN_MIN } from "../moteur/logik.mjs";
 import { kampagneKarteLesen, kampagneCoffreVorhanden, kampagneAnmeldungErlaubt, anmeldenVt2609ImFenster } from "../oeil/vt2609-anmeldung.mjs";
-import { chromePfad, ZAEHLER_QUELLE, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
+import { chromePfad, chromeSandkastenArgs, ZAEHLER_QUELLE, serveurLocal, sitzungAmSchirm, sitzungBefund, speicherSchluessel, konsoleSortieren, RAHMEN_KONSOLE_ERWARTET, couloirKarteLesen, anmeldungImFensterErlaubt, klickText, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
 // K-1715 §2 : le geste de connexion et la question « le coffre est-il
 // pose ? » vivent dans le module du coffre, jamais ici (le secret ne
 // traverse aucun autre fichier — n°379, Wortlaut 181).
@@ -650,7 +650,7 @@ try {
     protocolTimeout: Math.max(420, SITZUNG_SCHIRM_SEKUNDEN.mitJeton) * 1000,
     // Un profil de mesure est JETABLE : il ne doit rien telecharger ni rien
     // garder (29.08 — 66 Mo de composants Chrome par couloir neuf).
-    args: ["--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
+    args: [...chromeSandkastenArgs(), "--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu",
       "--disable-component-update", ...(KAMPAGNE ? [] : ["--disk-cache-size=1", "--media-cache-size=1"]),
       // 11.09.2026 — LA CAMÉRA DE TEST (VT2609) : rien de tout cela n'existe
       // quand KAMERA est vide (voir sa garde plus haut, à côté de uhrInstallieren).

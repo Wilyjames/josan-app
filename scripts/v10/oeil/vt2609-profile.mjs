@@ -18,7 +18,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { chromePfad } from "../gemeinsam.mjs";
+import { chromePfad, chromeSandkastenArgs } from "../gemeinsam.mjs";
 // 11.09.2026 — l'écluse PAR PROFIL : ce script ouvre Chrome sur le dossier de
 // profil d'un compte, et une recette de campagne peut vouloir le même au même
 // moment. Deux navigateurs sur un seul dossier de profil l'abîment. Même
@@ -46,7 +46,39 @@ export const KONTEN = [
  *  formulaire de connexion (K-1715). Une seule copie de cette lecture existe,
  *  ici ; le secret ne sort jamais vers une sortie, un fichier ou un rapport. */
 export function geheimnisLesen() {
-  if (!existsSync(COFFRE)) throw new Error(`coffre absent (${COFFRE}) : rollen-konten.mjs --staging le pose`);
+  // ----------------------------------------------------------
+  //  24.09.2026 — LE COFFRE D UN POSTE SANS DPAPI.
+  //
+  //  Le coffre DPAPI est un objet WINDOWS : il se lit par PowerShell, il
+  //  est chiffre pour l utilisateur de la machine, et il n existe pas
+  //  ailleurs. Depuis que la campagne se joue aussi depuis une machine de
+  //  travail Linux, cette fonction levait « coffre absent » et toute
+  //  connexion de campagne mourait la, avant le premier geste.
+  //
+  //  LE SECOND COFFRE EST LA VARIABLE D ENVIRONNEMENT
+  //  JOSAN_V10_KAMPAGNE_PASSWORT, posee dans les reglages de
+  //  l environnement (jamais dans le depot, jamais sur une ligne de
+  //  commande, jamais dans une conversation). Elle est essayee D ABORD
+  //  parce qu un poste qui la porte l a posee EXPRES ; sur le poste de
+  //  Wilfrid elle est absente et rien ne change : le coffre DPAPI reste
+  //  le chemin normal.
+  //
+  //  LES GARDES NE BOUGENT PAS : le secret ne quitte pas cette fonction
+  //  vers une sortie, un fichier, un registre ou un rapport, et l appelant
+  //  le remet a null des qu il l a tape (`anmeldenVt2609ImFenster`). On ne
+  //  dit jamais sa valeur, ni sa longueur : seulement qu il est vide ou
+  //  non, et par quel coffre il est venu.
+  // ----------------------------------------------------------
+  const ausUmgebung = String(process.env.JOSAN_V10_KAMPAGNE_PASSWORT || "");
+  if (ausUmgebung.trim()) return ausUmgebung.trim();
+  if (!existsSync(COFFRE)) {
+    throw new Error(process.platform === "win32"
+      ? `coffre absent (${COFFRE}) : rollen-konten.mjs --staging le pose`
+      : `aucun coffre sur ce poste : ni JOSAN_V10_KAMPAGNE_PASSWORT dans l environnement, ni ${COFFRE} (DPAPI, Windows seulement)`);
+  }
+  if (process.platform !== "win32") {
+    throw new Error(`le coffre DPAPI (${COFFRE}) ne se lit que sous Windows : poser JOSAN_V10_KAMPAGNE_PASSWORT dans l environnement de ce poste`);
+  }
   const pw = execFileSync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", `
     $c = Import-Clixml '${COFFRE}'
     $b = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($c.Password)
@@ -82,7 +114,7 @@ async function anmelden(konto, pw) {
 }
 
 async function anmeldenImProfil(konto, pw, pfad, t0) {
-  const nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: pfad, args: ["--no-first-run", "--window-size=1400,900"] });
+  const nav = await puppeteer.launch({ executablePath: chromePfad(), headless: true, userDataDir: pfad, args: [...chromeSandkastenArgs(), "--no-first-run", "--window-size=1400,900"] });
   try {
     const page = await nav.newPage();
     page.setDefaultNavigationTimeout(60000);

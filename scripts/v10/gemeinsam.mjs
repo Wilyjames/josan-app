@@ -60,14 +60,63 @@ export function profilPfad() {
   return range;
 }
 
+// ============================================================
+//  24.09.2026 — LE NAVIGATEUR SE DIT AUSSI AILLEURS QUE SOUS WINDOWS.
+//
+//  Les trois chemins ci-dessous sont ceux du poste de Wilfrid, et ils
+//  restent les PREMIERS essayes : rien ne change pour lui. Mais la
+//  campagne se joue desormais aussi depuis une machine de travail Linux
+//  (conteneur du depot), ou aucun de ces trois n existe et ou la fonction
+//  levait « Aucun navigateur trouve » avant le premier geste — c est
+//  a dire avant meme de savoir s il y avait quelque chose a mesurer.
+//
+//  DEUX AJOUTS, DANS CET ORDRE : la variable JOSAN_V10_CHROME, qui
+//  NOMME l executable et prime sur tout (un poste qui range son Chrome
+//  ailleurs n a plus a modifier ce fichier), puis les emplacements
+//  habituels de Linux et de macOS, Chromium compris. Le message d echec
+//  nomme desormais la variable : un outil qui refuse doit dire par ou on
+//  le repare.
+// ============================================================
 export function chromePfad() {
+  const genannt = (process.env.JOSAN_V10_CHROME || "").trim();
+  if (genannt) {
+    if (!existsSync(genannt)) throw new Error(`JOSAN_V10_CHROME nomme un fichier absent : ${genannt}`);
+    return genannt;
+  }
   const p = [
     "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
     "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "/opt/pw-browsers/chromium",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   ].find((x) => existsSync(x));
-  if (!p) throw new Error("Aucun navigateur trouve (Chrome/Edge).");
+  if (!p) throw new Error("Aucun navigateur trouve (Chrome/Chromium/Edge) — JOSAN_V10_CHROME peut le nommer.");
   return p;
+}
+
+// ============================================================
+//  24.09.2026 — LE BAC A SABLE DE CHROME ET L UTILISATEUR ROOT.
+//
+//  Chrome REFUSE de demarrer quand il tourne sous root sans
+//  `--no-sandbox` : « Running as root without --no-sandbox is not
+//  supported » (crbug 638180), code 1, avant la premiere page. Sur le
+//  poste de Wilfrid la question ne se pose pas ; dans un conteneur, ou
+//  l utilisateur EST root, tout lauf mourait la.
+//
+//  ON NE DESARME RIEN AILLEURS : la liste est VIDE partout sauf sous
+//  Linux-root, ou elle vaut exactement ce que Chrome exige pour demarrer,
+//  plus `--disable-dev-shm-usage` (le /dev/shm d un conteneur est trop
+//  petit pour Chrome et le fait tomber en cours de page). Trois lanceurs
+//  s en servent — schirm, le pool, la pose des profils — et c est ICI que
+//  la decision se prend, une fois.
+// ============================================================
+export function chromeSandkastenArgs() {
+  const istLinuxRoot = process.platform === "linux"
+    && typeof process.getuid === "function" && process.getuid() === 0;
+  return istLinuxRoot ? ["--no-sandbox", "--disable-dev-shm-usage"] : [];
 }
 
 // 03.09 — UNE ATTENTE SANS PLAFOND N'EST PAS UNE ATTENTE. `fetch` sans

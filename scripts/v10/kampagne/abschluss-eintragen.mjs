@@ -23,8 +23,11 @@
 // ============================================================
 import { readFileSync, appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { REPO_WURZEL } from "../repo-wurzel.mjs";
 
-const REPO = "C:/Users/wilfr/josan-app";
+// 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
+// s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
+const REPO = REPO_WURZEL;
 const ID = "2026-10-04|lohn|0";
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
 const DOSSIER = arg("--dossier", "");

@@ -29,13 +29,14 @@ import { writeFileSync, existsSync, readFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
-import { chromePfad, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
+import { chromePfad, chromeSandkastenArgs, SITZUNG_SCHIRM_SEKUNDEN } from "../gemeinsam.mjs";
 
 export const KARTE = join(homedir(), "JosanV10", "chrome-pool.json");
 const PORT = Number(process.env.JOSAN_V10_POOL_PORT || 47110);
 const browsers = new Map(); // profil → { browser, ws, kamera, seit, benutzt }
 
 const argsFuer = (kamera) => [
+  ...chromeSandkastenArgs(),
   "--no-first-run", "--disable-extensions", "--hide-scrollbars", "--disable-gpu", "--disable-component-update",
   ...(kamera ? ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", `--use-file-for-fake-video-capture=${kamera}`] : []),
 ];
