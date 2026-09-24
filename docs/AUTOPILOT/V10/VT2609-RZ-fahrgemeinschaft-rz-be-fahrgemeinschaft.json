@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:49:20.320Z",
+  "joue_le": "2026-09-24T11:38:01.819Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -20,14 +20,18 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "SAAT|fahrgemeinschaft|fg-reste-abbau · Semoir fg-reste-abbau (hors des 469) : PASS"
+          "ok": false,
+          "phrase": "BE|fahrgemeinschaft|fg-fahrer-wechseln · Vorschläge › 🔁 Fahrer wechseln : FAIL — le conducteur est passe a « M04 Oliver Grant », qui n a PAS de permis au dossier. La fiche annonce un refus categorique : la porte ne s est pas fermee (ET le conducteur d origine n a pas pu etre remis : l effet de « fahrer-wechseln » n est pas lu sur la carte apres 240.2 s) — ET la carte « VT2609-BE-FG1 2026-10-08 #1 » n a pas pu etre rendue au repos (l effet de « bestaetigung-zuruecknehmen » n est pas lu sur la carte apres 242.1 s) : RESIDU, elle n est pas au repos le 2026-10-08 (encore « Bestätigt », qui tient M01/M02, ou « Problem ») ; « ↩ Bestätigung zurücknehmen » (ou ⏹ depuis « Problem ») sur la carte au Treffpunkt « VT2609-BE-FG1 2026-10-08 #1 » l y rend"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,20 +43,35 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 1.3,
+          "s": 2.2,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxthwmqos6xd",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthywshba3g",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 6214,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "bloc-be": {
           "profil": "fahrgemeinschaft",
@@ -64,61 +83,205 @@
           "imGruppe": 2,
           "imMenu": 16
         },
-        "geste:SAAT|fahrgemeinschaft|fg-reste-abbau": {
-          "statut": "PASS",
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 5450,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|fahrgemeinschaft|fg-fahrer-wechseln": {
+          "statut": "FAIL",
           "lu": {
-            "fahrten_be_fg2": {
-              "ok": true,
-              "offen_avant": 0,
-              "retirees": 0,
-              "grund": ""
+            "tag": "2026-10-08",
+            "punkt": "VT2609-BE-FG1 2026-10-08 #1",
+            "vorbedingung": "carte de la recette « VT2609-BE-FG1 2026-10-08 #1 » reprise de « ÄNDERUNG ERFORDERLICH » par ses propres portes (wieder-aktivieren) ; la porte de retour est prouvee par le bouton ↺ lui meme (meme garde `darfIchSchreiben`, meme verrou du mois que ↩)",
+            "trouvee": {
+              "klasse": "wchip amber",
+              "text": "ÄNDERUNG ERFORDERLICH"
             },
-            "entschieden": {
-              "sektion": true,
-              "karten": 7,
-              "gelesen_nach_s": 0
-            },
-            "fg_b06": {
+            "alter_fahrer": "M01 Jonas Weber",
+            "mitfahrer": [
+              "M02 Emre Kaya"
+            ],
+            "kandidaten_moeglich": [
+              "M03 Camille Perrin",
+              "M09 Mehmet Yıldız",
+              "M11 Sarah Collins",
+              "M13 Piotr Zieliński",
+              "M01 Jonas Weber",
+              "M14 Stefan Huber",
+              "M05 Lukas Brandt",
+              "M07 Kamil Nowak"
+            ],
+            "ohne_schein_moeglich": [
+              "M02 Emre Kaya",
+              "M04 Oliver Grant",
+              "M06 Andrei Popescu",
+              "M08 Léa Martin",
+              "M10 Tobias Reim",
+              "M12 Ioana Dumitru",
+              "M15 Burak Şahin"
+            ],
+            "bord": {
+              "kandidat": "M04 Oliver Grant",
+              "geste": "fahrer-wechseln",
               "ok": true,
-              "deja_absente": true,
-              "wie": "section « ✓ » rendue (7 carte(s)), aucune « Bestätigt » au Treffpunkt « VT2609-BE-EL4 Treffpunkt » ni nommee « VT2609-B06 »"
+              "gespielt": true,
+              "dauer_s": 21.5,
+              "fehler": null,
+              "boites": [
+                "Neuer Fahrer? (Name aus der Stammliste)",
+                "Warum wechselt der Fahrer? (Pflicht)"
+              ],
+              "grund": "",
+              "karte": {
+                "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                "status": {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                "fahrer": "M04 Oliver Grant",
+                "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                "abfahrt": "08:00",
+                "personen": 2,
+                "warnzeilen": [],
+                "gesten": [
+                  "bestaetigung-zuruecknehmen",
+                  "fahrer-wechseln",
+                  "durchgefuehrt",
+                  "treffpunkt-aendern",
+                  "problem-melden",
+                  "beenden"
+                ]
+              },
+              "retour": {
+                "geste": "fahrer-wechseln",
+                "ok": false,
+                "gespielt": true,
+                "dauer_s": 240.2,
+                "fehler": null,
+                "boites": [
+                  "Neuer Fahrer? (Name aus der Stammliste)",
+                  "Warum wechselt der Fahrer? (Pflicht)"
+                ],
+                "grund": "l effet de « fahrer-wechseln » n est pas lu sur la carte apres 240.2 s",
+                "karte": {
+                  "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                  "status": {
+                    "klasse": "wchip green",
+                    "text": "BESTÄTIGT"
+                  },
+                  "fahrer": "M04 Oliver Grant",
+                  "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                  "abfahrt": "08:00",
+                  "personen": 2,
+                  "warnzeilen": [],
+                  "gesten": [
+                    "bestaetigung-zuruecknehmen",
+                    "fahrer-wechseln",
+                    "durchgefuehrt",
+                    "treffpunkt-aendern",
+                    "problem-melden",
+                    "beenden"
+                  ]
+                }
+              }
             },
-            "probleme_be": {
-              "ok": true,
-              "deja_absent": true,
-              "zeilen": 12,
-              "wie": "12 ligne(s) rendue(s), aucune OUVERTE a ce motif"
+            "repos": {
+              "ok": false,
+              "grund": "l effet de « bestaetigung-zuruecknehmen » n est pas lu sur la carte apres 242.1 s",
+              "schritte": [
+                {
+                  "geste": "bestaetigung-zuruecknehmen",
+                  "ok": false,
+                  "gespielt": true,
+                  "dauer_s": 242.1,
+                  "fehler": null,
+                  "boites": [
+                    "Bestätigung zurücknehmen — warum? (Pflicht)"
+                  ],
+                  "grund": "l effet de « bestaetigung-zuruecknehmen » n est pas lu sur la carte apres 242.1 s",
+                  "karte": {
+                    "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+                    "status": {
+                      "klasse": "wchip green",
+                      "text": "BESTÄTIGT"
+                    },
+                    "fahrer": "M04 Oliver Grant",
+                    "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+                    "abfahrt": "08:00",
+                    "personen": 2,
+                    "warnzeilen": [],
+                    "gesten": [
+                      "bestaetigung-zuruecknehmen",
+                      "fahrer-wechseln",
+                      "durchgefuehrt",
+                      "treffpunkt-aendern",
+                      "problem-melden",
+                      "beenden"
+                    ]
+                  }
+                }
+              ],
+              "zustand": null
             },
             "rechargement": {
+              "ok": true,
+              "grund": "",
               "schreibungen": {
                 "ok": true,
-                "sekunden": 11.6,
+                "sekunden": 19.9,
                 "inFlight": 0
               }
             },
             "nach_neuladen": {
-              "entschieden": {
-                "sektion": true,
-                "karten": 7,
-                "gelesen_nach_s": 0.1
+              "id": "e82e9cc1-5e15-45d6-bc22-4d8dc8734179",
+              "status": {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
               },
-              "probleme": {
-                "zeilen": 12,
-                "gesprochen": true,
-                "gelesen_nach_s": 0
-              }
-            },
-            "jour": "2026-10-07"
+              "fahrer": "M04 Oliver Grant",
+              "treffpunkt": "VT2609-BE-FG1 2026-10-08 #1",
+              "abfahrt": "08:00",
+              "personen": 2,
+              "warnzeilen": [],
+              "gesten": [
+                "bestaetigung-zuruecknehmen",
+                "fahrer-wechseln",
+                "durchgefuehrt",
+                "treffpunkt-aendern",
+                "problem-melden",
+                "beenden"
+              ]
+            }
           },
-          "grund": "",
-          "be": []
+          "grund": "le conducteur est passe a « M04 Oliver Grant », qui n a PAS de permis au dossier. La fiche annonce un refus categorique : la porte ne s est pas fermee (ET le conducteur d origine n a pas pu etre remis : l effet de « fahrer-wechseln » n est pas lu sur la carte apres 240.2 s) — ET la carte « VT2609-BE-FG1 2026-10-08 #1 » n a pas pu etre rendue au repos (l effet de « bestaetigung-zuruecknehmen » n est pas lu sur la carte apres 242.1 s) : RESIDU, elle n est pas au repos le 2026-10-08 (encore « Bestätigt », qui tient M01/M02, ou « Problem ») ; « ↩ Bestätigung zurücknehmen » (ou ⏹ depuis « Problem ») sur la carte au Treffpunkt « VT2609-BE-FG1 2026-10-08 #1 » l y rend",
+          "be": [
+            "fg-fahrer-wechseln"
+          ]
         }
       },
-      "console_erreurs": [],
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
       "ladungen": 3
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
@@ -127,7 +290,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 5.5,
+    "sekunden": 7.8,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -149,7 +312,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:49:41.000Z",
+    "echeance": "2026-09-24T12:38:14.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -164,7 +327,8 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {

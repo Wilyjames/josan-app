@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:25:49.903Z",
+  "joue_le": "2026-09-24T13:16:07.861Z",
   "rapport": "VT2609-RZ-m01-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-material",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil material)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -21,21 +21,17 @@
         },
         {
           "ok": true,
-          "phrase": "BE|material|material-ma-mitnehmen · Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre) : PASS"
-        },
-        {
-          "ok": true,
           "phrase": "BE|material|material-ma-rueckgabe-einreichen · Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringe : PASS"
         },
         {
-          "ok": false,
-          "phrase": "BE|material|material-ma-uebergabe-bestaetigen · Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles  : BLOCKED — la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311). Le semoir SAAT material:ma-uebergabe-saat (ce lot) la depose en tete de tour (Notiz « BE-MAT4-UEB 2026-10-07 ») quand cette ancre n est pas PASS : son registre SAAT-BE-material.jsonl dit s il a ete joue"
+          "ok": true,
+          "phrase": "BE|material|material-ma-uebergabe-bestaetigen · Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles  : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -47,129 +43,48 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.3,
+          "s": 0,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxthy3bhhvbr",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthufe1r0qw",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2708,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "material",
-          "gefragt": 3,
+          "gefragt": 2,
           "bekannt": 40
-        },
-        "geste:BE|material|material-ma-mitnehmen": {
-          "statut": "PASS",
-          "lu": {
-            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
-            "code": "M-D288C3",
-            "gescannt": "M-D288C3-001",
-            "einheit": "001",
-            "versuche": [
-              {
-                "code": "M-D288C3",
-                "angebot": {
-                  "da": false,
-                  "aus": false,
-                  "titel": ""
-                }
-              },
-              {
-                "code": "M-D288C3-001",
-                "titel": "📦 BE-MAT4 Verlustprobe 2026-10-07 · Einheit 1",
-                "angebot": {
-                  "da": true,
-                  "aus": false,
-                  "titel": ""
-                },
-                "code_relu": true
-              }
-            ],
-            "karteVor": {
-              "name": "BE-MAT4 Verlustprobe 2026-10-07",
-              "code": "M-D288C3",
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "menge": "2",
-              "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
-              "info": "",
-              "pruefung": false,
-              "pruefungText": "",
-              "zurueckKnopf": true,
-              "zurueckGesperrt": false,
-              "annehmenGesperrt": false
-            },
-            "baustelle": "BE-EL2 Probekasten 2026-10-07",
-            "notiz": "BE-MAT4-MITNEHMEN-MUFBUQB1",
-            "karteNochBeiMir": {
-              "name": "BE-MAT4 Verlustprobe 2026-10-07",
-              "code": "M-D288C3",
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "menge": "3",
-              "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
-              "info": "",
-              "pruefung": false,
-              "pruefungText": "",
-              "zurueckKnopf": true,
-              "zurueckGesperrt": false,
-              "annehmenGesperrt": false
-            },
-            "kacheln": [
-              {
-                "wert": "4",
-                "was": "offene Positionen"
-              },
-              {
-                "wert": "8",
-                "was": "Teile bei dir"
-              },
-              {
-                "wert": "3",
-                "was": "Baustellen"
-              },
-              {
-                "wert": "0",
-                "was": "in Prüfung"
-              }
-            ],
-            "verlaufZeile": {
-              "zeichen": "➡",
-              "name": "BE-MAT4 Verlustprobe 2026-10-07",
-              "text": "➡ BE-MAT4 Verlustprobe 2026-10-07 mitgenommen · BE-EL2 Probekasten 2026-10-07 Zustand: einsatzbereit · BE-MAT4-MITNEHMEN-MUFBUQB1 1 07.10.2026, 10:00",
-              "storno": false,
-              "pruefer": false,
-              "menge": "1",
-              "zeit": "07.10.2026, 10:00"
-            },
-            "verlaufVor": 20,
-            "verlaufNach": 21,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Mitgenommen · 1"
-              }
-            ]
-          },
-          "grund": "",
-          "be": [
-            "material-ma-mitnehmen"
-          ]
         },
         "geste:BE|material|material-ma-rueckgabe-einreichen": {
           "statut": "PASS",
           "lu": {
             "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
             "baustelle": "BE-EL2 Probekasten 2026-10-07",
-            "notiz": "BE-MAT4-RUECK-MUFBV3NW",
+            "notiz": "BE-MAT4-RUECK-MUFK2JW6",
             "bordOhneFoto": {
               "gesperrt": true,
               "titel": "Noch ein Foto des Materials — ohne Foto kann die Rückgabe nicht geprüft werden."
@@ -177,7 +92,7 @@
             "verlaufZeile": {
               "zeichen": "✓",
               "name": "BE-MAT4 Verlustprobe 2026-10-07",
-              "text": "✓ BE-MAT4 Verlustprobe 2026-10-07 Rückgabe in Prüfung · BE-EL2 Probekasten 2026-10-07 📎 vt2609-be-mat4-rueckgabe-1790241998726.png Zustand: einsatzbereit · BE-MAT4-RUECK-MUFBV3NW 1 07.10.2026, 10:00",
+              "text": "✓ BE-MAT4 Verlustprobe 2026-10-07 Rückgabe in Prüfung · BE-EL2 Probekasten 2026-10-07 📎 vt2609-be-mat4-rueckgabe-1790255783325.png Zustand: einsatzbereit · BE-MAT4-RUECK-MUFK2JW6 1 07.10.2026, 10:00",
               "storno": false,
               "pruefer": false,
               "menge": "1",
@@ -187,21 +102,21 @@
               "name": "BE-MAT4 Verlustprobe 2026-10-07",
               "code": "M-D288C3",
               "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "menge": "3",
+              "menge": "4",
               "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
               "info": "",
               "pruefung": true,
-              "pruefungText": "⏳ 1 zur Prüfung eingereicht — Bestand noch unverändert",
+              "pruefungText": "⏳ 2 zur Prüfung eingereicht — Bestand noch unverändert",
               "zurueckKnopf": true,
               "zurueckGesperrt": false,
               "annehmenGesperrt": false
             },
             "pruefungAufDerKarte": {
-              "vorher": 0,
-              "nachher": 1
+              "vorher": 1,
+              "nachher": 2
             },
-            "kachelInPruefungVor": 0,
-            "kachelInPruefungNach": 1,
+            "kachelInPruefungVor": 1,
+            "kachelInPruefungNach": 2,
             "bestandUnverändert": true,
             "toasts": [
               {
@@ -216,36 +131,48 @@
           ]
         },
         "geste:BE|material|material-ma-uebergabe-bestaetigen": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "kacheln": [
-              {
-                "wert": "4",
-                "was": "offene Positionen"
-              },
-              {
-                "wert": "8",
-                "was": "Teile bei dir"
-              },
-              {
-                "wert": "3",
-                "was": "Baustellen"
-              },
-              {
-                "wert": "1",
-                "was": "in Prüfung"
-              }
-            ],
-            "meine": 4,
-            "gefundeneUebergaben": []
+            "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "mengeNochDraussen": "1",
+            "uebergabeInfo": "Vom Lager übermittelt Zustand bei Ausgabe: einsatzbereit Nachricht: BE-MAT4-UEB 2026-10-07",
+            "feuille": {
+              "titel": "Material geprüft und ALLES erhalten?",
+              "text": "",
+              "details": "",
+              "etikett": "",
+              "wortVerlangt": null,
+              "freitext": false,
+              "freitextWert": null,
+              "okLabel": "Ja, alles erhalten",
+              "okGesperrt": false
+            },
+            "karteNochBeiMir": {
+              "name": "BE-MAT4 Verlustprobe 2026-10-07",
+              "code": "M-D288C3",
+              "baustelle": "BE-EL2 Probekasten 2026-10-07",
+              "menge": "4",
+              "meta": "🚧 BE-EL2 Probekasten 2026-10-07 🕒 seit 07.10.2026, 10:06",
+              "info": "",
+              "pruefung": true,
+              "pruefungText": "⏳ 2 zur Prüfung eingereicht — Bestand noch unverändert",
+              "zurueckKnopf": true,
+              "zurueckGesperrt": false,
+              "annehmenGesperrt": false
+            },
+            "uebergabenVor": 1,
+            "uebergabenNach": 0,
+            "verlaufNach": 24,
+            "toasts": []
           },
-          "grund": "la section « 📍 ÜBERGABE AM EINSATZORT BESTÄTIGEN » n est pas rendue : aucune remise n attend la reponse de ce salarie. Precondition a fabriquer d abord, sous le profil material : Material-QR › 📦 Artikel › « Ausgeben / Zurücknehmen » › Übergabeart = « Am Ausgabeort ablegen — spätere Bestätigung » (photo Pflicht), Empfänger = ce salarie, article « BE-MAT4 Verlustprobe 2026-10-07 ». `uebergabeNochUnterwegs` filtre les cartes : une remise deja rentree ne se propose plus (n°311). Le semoir SAAT material:ma-uebergabe-saat (ce lot) la depose en tete de tour (Notiz « BE-MAT4-UEB 2026-10-07 ») quand cette ancre n est pas PASS : son registre SAAT-BE-material.jsonl dit s il a ete joue",
+          "grund": "",
           "be": [
             "material-ma-uebergabe-bestaetigen"
           ]
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2.7,
+          "sekunden": 12.2,
           "noch_in_flug": 0
         }
       },
@@ -253,7 +180,7 @@
       "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
@@ -262,7 +189,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 4.8,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -284,7 +211,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:25:59.000Z",
+    "echeance": "2026-09-24T14:16:09.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -299,7 +226,8 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {

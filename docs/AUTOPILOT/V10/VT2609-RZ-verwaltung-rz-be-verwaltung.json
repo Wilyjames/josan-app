@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:08:45.185Z",
+  "joue_le": "2026-09-24T12:28:26.999Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,17 +21,13 @@
         },
         {
           "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
-        },
-        {
-          "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-dokument-entfernen-retour · Unterlagenkasten › 🗑 retirer et ↩ rendre un document : PASS"
+          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,24 +39,39 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.5,
+          "s": 0.6,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxthy9lf407v",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthzhhuv8d1",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 10494,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "bloc-be": {
           "profil": "verwaltung",
-          "gefragt": 2,
+          "gefragt": 1,
           "bekannt": 35
         },
         "geste:BE|verwaltung|verwaltung-sperrregel": {
@@ -99,67 +110,13 @@
               "wege": []
             }
           },
-          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus, et le retour ne calcule neuGesperrt que dans l autre sens : la liste revient vide, aucune cloche n est retiree, aucun chemin de la porte ne les reprend ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et reprend a la main les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
+          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
           "be": [
             "verwaltung-sperrregel"
           ]
         },
-        "navi_wahl_steuerung_monat_statistik": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 24
-        },
-        "navi_wahl_personal_kosten_dokumente_scheine": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 24
-        },
-        "be_vw2_dokument_gelegt": {
-          "typ": "BE-Probe Nachweis",
-          "zeile": "📄 BE-Probe Nachweis GÜLTIG ✎ 🗑 📅 ausgestellt: — ⏳ bis: 26.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig 📝 VT2609-BE-DOK"
-        },
-        "geste:BE|verwaltung|verwaltung-dokument-entfernen-retour": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M15 Burak Şahin",
-            "dokument_id": "f8a85cc4-f626-44f3-9234-a7b3910fa1b2",
-            "dokument_typ": "BE-Probe Nachweis",
-            "entfernt": {
-              "boite": {
-                "titel": "🗑 Dokument wirklich entfernen? ×",
-                "text": "BE-Probe Nachweis · M15 Burak Şahin · bis 26.11.27",
-                "details": "",
-                "eingabe": true,
-                "wort": null
-              },
-              "archiv_text": "🗃 BE-Probe Nachweis ENTFERNT · 07.10.2026, 10:00 ↩ Wiederherstellen 🗑 Endgültig löschen ⏳ bis: 26.11.27"
-            },
-            "zurueck": {
-              "boite": {
-                "titel": "? Dokument wiederherstellen — Grund ist Pflicht ×",
-                "text": "BE-Probe Nachweis · M15 Burak Şahin",
-                "details": "Das Dokument zählt wieder für die Planbarkeit des Mitarbeiters. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und die Verwaltung wird benachrichtigt.",
-                "eingabe": true,
-                "wort": null
-              },
-              "aktiv_text": "📄 BE-Probe Nachweis GÜLTIG ✎ 🗑 📅 ausgestellt: — ⏳ bis: 26.11.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig 📝 VT2609-BE-DOK",
-              "nach_s": 14
-            },
-            "hinweis": "les traces dokument_entfernt / dokument_wiederhergestellt et la cloche « dispo:verwaltung » ne sont pas relues au Verlauf par cette recette",
-            "aufraeumen": {
-              "versucht": true,
-              "archiviert": true,
-              "gereinigt": true,
-              "id": "f8a85cc4-f626-44f3-9234-a7b3910fa1b2"
-            }
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-dokument-entfernen-retour"
-          ]
-        },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2.1,
+          "sekunden": 10.3,
           "noch_in_flug": 0
         }
       },
@@ -176,7 +133,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.2,
+    "sekunden": 11.3,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -198,7 +155,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:08:52.000Z",
+    "echeance": "2026-09-24T13:28:30.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -213,7 +170,8 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {

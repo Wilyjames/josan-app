@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T10:14:15.214Z",
+  "joue_le": "2026-09-24T13:20:12.154Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,13 +21,13 @@
         },
         {
           "ok": true,
-          "phrase": "SAAT|teamleiter|aufgabe-gestern · Semoir aufgabe-gestern (hors des 469) : PASS"
+          "phrase": "SAAT|teamleiter|aufgabe-gestern-abbau · Semoir aufgabe-gestern-abbau (hors des 469) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,20 +39,35 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.2,
+          "s": 0.5,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muw9ruihnci5w",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthue52hrpd",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2228,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "bloc-be": {
           "profil": "teamleiter",
@@ -64,44 +79,47 @@
           "imGruppe": 4,
           "imMenu": 33
         },
-        "geste:SAAT|teamleiter|aufgabe-gestern": {
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 3499,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:SAAT|teamleiter|aufgabe-gestern-abbau": {
           "statut": "PASS",
           "lu": {
-            "tag": "2026-10-06",
-            "zeilen": [
-              {
-                "titel": "BE-TL eskal 2026-10-06 #002",
-                "roh": "📌 BE-TL eskal 2026-10-06 #002",
-                "zugewiesen": true,
-                "unberuehrt": true,
-                "status_klasse": "wchip amber",
-                "meta": "Zugewiesen · von Teamleiter · Wichtig"
-              },
-              {
-                "titel": "BE-TL eskal 2026-10-06 #003",
-                "roh": "📌 BE-TL eskal 2026-10-06 #003",
-                "zugewiesen": true,
-                "unberuehrt": true,
-                "status_klasse": "wchip amber",
-                "meta": "Zugewiesen · von Teamleiter · Wichtig"
-              },
-              {
-                "titel": "BE-TL eskal 2026-10-06 #001",
-                "roh": "📌 BE-TL eskal 2026-10-06 #001",
-                "zugewiesen": true,
-                "unberuehrt": true,
-                "status_klasse": "wchip amber",
-                "meta": "Zugewiesen · von Teamleiter · Wichtig"
-              }
+            "tag": "2026-10-07",
+            "retirees": [
+              "BE-TL eskal 2026-10-06 #002",
+              "BE-TL eskal 2026-10-06 #003",
+              "BE-TL eskal 2026-10-06 #001"
             ],
-            "wie": "3 ligne(s) « BE-TL eskal … » assignee(s) (📌) et encore ouverte(s) (pastille amber) : relue(s), rien d ecrit ; 3 lignes marquees en tout (residu des tours 5 et 6, ou la relecture ratait l icone) : aufgabe-gestern-abbau les retire toutes"
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            },
+            "retire": true
           },
           "grund": "",
           "be": []
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
-      "ladungen": 2
+      "ladungen": 3
     }
   ],
   "verdict": "VERT",
@@ -113,7 +131,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.1,
+    "sekunden": 2.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -135,7 +153,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:42:24.000Z",
+    "echeance": "2026-09-24T14:20:12.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -150,16 +168,17 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

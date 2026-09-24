@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T09:52:34.559Z",
+  "joue_le": "2026-09-24T10:31:39.228Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-unterkunft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -22,12 +22,16 @@
         {
           "ok": true,
           "phrase": "SAAT|unterkunft|uk-reste-abbau · Semoir uk-reste-abbau (hors des 469) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -36,23 +40,36 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": false,
-          "s": 0.7,
+          "navigiert": true,
+          "neu_geladen": true,
+          "s": 555.9,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxti3u9qwyi2",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxttsgsenfj6",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
+            "build": "CHFQuPkj",
+            "kontrolliert": true
+          },
+          "vorher": {
+            "seite": "CHFQuPkj",
+            "marke": "muxthw6cg6nw2",
+            "servi": null,
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": true,
             "build": "DhlQMt9P",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "grund": ""
         },
         "bloc-be": {
           "profil": "unterkunft",
@@ -90,11 +107,18 @@
           "be": []
         }
       },
-      "console_erreurs": [],
-      "ladungen": 3
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 5
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
@@ -103,7 +127,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.6,
+    "sekunden": 3.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -144,12 +168,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 6,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T10:17:20.008Z",
+  "joue_le": "2026-09-24T13:19:55.650Z",
   "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-lohn",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil lohn)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -21,17 +21,13 @@
         },
         {
           "ok": true,
-          "phrase": "SAAT|lohn|lohnabrechnung-m01 · Semoir lohnabrechnung-m01 (hors des 469) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "SAAT|lohn|lohnabrechnung-m01-zurueck · Semoir lohnabrechnung-m01-zurueck (hors des 469) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,20 +39,35 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.7,
+          "s": 0.1,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxti96k5636b",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthutt3urp5",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2425,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "bloc-be": {
           "profil": "lohn",
@@ -68,39 +79,47 @@
           "imGruppe": 4,
           "imMenu": 20
         },
-        "geste:SAAT|lohn|lohnabrechnung-m01": {
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 3073,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:SAAT|lohn|lohnabrechnung-m01-zurueck": {
           "statut": "PASS",
           "lu": {
-            "ausTourVorher": true,
-            "zeile": {
-              "monat": "Oktober 2026",
-              "datei": "BE-LOHN4-M01-Probe-2026-10.pdf",
-              "laden": true,
-              "kreuz": {
-                "da": true,
-                "aus": false
+            "geloescht": [
+              {
+                "datei": "BE-LOHN4-M01-Probe-2026-10.pdf",
+                "relu": true
               }
-            },
-            "hinweis": "bulletin d un tour precedent : rien n a ete redepose"
+            ],
+            "anzahl_vorher": 1,
+            "anzahl_nachher": 0,
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
           },
           "grund": "",
           "be": []
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 2.1,
-          "noch_in_flug": 0
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 2
+      "console_erreurs": [],
+      "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
@@ -109,7 +128,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 5.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -131,7 +150,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:19:56.000Z",
+    "echeance": "2026-09-24T14:10:49.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -146,16 +165,17 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

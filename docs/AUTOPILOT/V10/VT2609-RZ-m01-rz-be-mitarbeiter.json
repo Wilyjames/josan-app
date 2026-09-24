@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T10:20:34.852Z",
+  "joue_le": "2026-09-24T11:19:44.890Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -24,20 +24,16 @@
           "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : PASS"
         },
         {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-lohnabrechnung · Profil › Lohnabrechnungen herunterladen : PASS"
-        },
-        {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Geste de Wilfrid : une paire VAPID ; la clé PUBLIQUE dans .env (le build unique `npm run build` ne lit pas .env.staging, et il sert les deux mondes : elle partira aussi en production au prochain déploiement de production), puis `npm run deploy:staging` et BE-BUILD.txt refixé ; la clé privée, VAPID_PUBLIC_KEY, VAPID_SUBJECT et PUSH_DISPATCH_SECRET en secrets de l'Edge Function push-dispatch du projet Supabase du staging, fonction déployée (--no-verify-jwt). Aucune de ces clés n'existe aujourd'hui. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-passwort · Profil › Passwort ändern : BLOCKED — geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable"
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-passwort · Profil › Passwort ändern : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : FAIL — une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : FAIL — une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : 🙋 Fahrzeug anfragen : ni toast « ✓ » ni fermeture de la modale en 20 s (modale toujours ouverte) ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
         },
         {
           "ok": false,
@@ -54,8 +50,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "DhlQMt9P",
-          "seite": "DhlQMt9P",
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
           "nachgeladen": 0
         },
         "sprache": {
@@ -67,25 +63,40 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.2,
+          "s": 0.3,
           "stand": {
-            "seite": "DhlQMt9P",
-            "marke": "muxthwgov184f",
-            "servi": "DhlQMt9P",
+            "seite": "CHFQuPkj",
+            "marke": "muxthydz9cay9",
+            "servi": "CHFQuPkj",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "DhlQMt9P",
+            "build": "CHFQuPkj",
             "kontrolliert": true
           },
-          "servi": "DhlQMt9P",
-          "wie": "service worker au build de la page (DhlQMt9P)"
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 6019,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
         },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
-          "gefragt": 7,
+          "gefragt": 6,
           "bekannt": 45
         },
         "geste:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg": {
@@ -95,28 +106,15 @@
             "porte": "➕ Beleg nachreichen (n°249)",
             "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A",
             "betrag_nachtrag": "0,00 €",
-            "anhaenge_vorher": 2,
-            "anhaenge_nachher": 3,
-            "karte": "⭐ Besonderheit ANGENOMMEN 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 0,00 €📎 1📎 2📎 3 ↩ Prüfung wieder geöffnet · 0,00 € — BE-KS1 ",
+            "anhaenge_vorher": 3,
+            "anhaenge_nachher": 4,
+            "karte": "⭐ Besonderheit ANGENOMMEN 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ≈ 0 km ⇄ Vorschlag: 0,00 € ✓ Freigegeben: 0,00 € Gesendet: 0,00 € 💬 Nachrichten zum Tankbeleg (0) ▾ 🧾 Beleg: 0,00 €📎 1📎 2📎 3📎 4 ↩ Prüfung wieder geöffnet · 0,00 € — BE-",
             "hinweis": "0 € est le montant que l ecran lui-meme prescrit pour un second cliche du MEME ticket : il n ajoute ni argent ni dette",
             "anker": "mitarbeiter-kraftstoff-beleg"
           },
           "grund": "",
           "be": [
             "mitarbeiter-kraftstoff-beleg"
-          ]
-        },
-        "geste:BE|mitarbeiter|mitarbeiter-lohnabrechnung": {
-          "statut": "PASS",
-          "lu": {
-            "zeile": "Oktober 2026 BE-LOHN4-M01-Probe-2026-10.pdf Herunterladen",
-            "datei": "BE-LOHN4-M01-Probe-2026-10.pdf",
-            "datenlaenge": 572,
-            "zeilen": 1
-          },
-          "grund": "",
-          "be": [
-            "mitarbeiter-lohnabrechnung"
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-push": {
@@ -142,62 +140,145 @@
             "mitarbeiter-push"
           ]
         },
+        "passwort_ausnahme": {
+          "statut": "PASS",
+          "schritte": [
+            "alt_vorher_bewiesen",
+            "coffre_temp_geschrieben",
+            "neu_gesetzt",
+            "neu_bewiesen",
+            "alt_gesetzt",
+            "alt_bewiesen",
+            "coffre_temp_geloescht"
+          ],
+          "coffre_temp": "C:\\Users\\wilfr\\JosanV10\\passwort-probe-m01.credential.xml"
+        },
         "geste:BE|mitarbeiter|mitarbeiter-passwort": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
-            "felder_vorher": [
-              "password",
-              "password"
-            ],
-            "felder_sichtbar": [
-              "text",
-              "text"
-            ],
-            "felder_wieder": [
-              "password",
-              "password"
-            ],
-            "auge": {
-              "ok": true,
-              "text": "👁 Passwort anzeigen",
-              "sichtbar": true,
-              "rechteck": {
-                "x": 97,
-                "y": 442,
-                "b": 128,
-                "h": 16
+            "ausnahme": "JOSAN_BE_PASSWORT_AUSNAHME",
+            "schritte": [
+              {
+                "schritt": "alt_vorher_bewiesen",
+                "am": "2026-09-24T11:23:39.560Z",
+                "ergebnis": "angenommen"
+              },
+              {
+                "schritt": "coffre_temp_geschrieben",
+                "am": "2026-09-24T11:23:51.613Z",
+                "eintrag": "passwort-probe-m01"
+              },
+              {
+                "schritt": "neu_gesetzt",
+                "am": "2026-09-24T11:23:57.708Z",
+                "ergebnis": "gesetzt"
+              },
+              {
+                "schritt": "neu_bewiesen",
+                "am": "2026-09-24T11:24:21.222Z",
+                "ergebnis": "angenommen"
+              },
+              {
+                "schritt": "alt_gesetzt",
+                "am": "2026-09-24T11:24:29.818Z",
+                "ergebnis": "gesetzt"
+              },
+              {
+                "schritt": "alt_bewiesen",
+                "am": "2026-09-24T11:24:50.980Z",
+                "ergebnis": "angenommen"
+              },
+              {
+                "schritt": "coffre_temp_geloescht",
+                "am": "2026-09-24T11:24:50.991Z",
+                "weg": true
               }
+            ],
+            "tor": {
+              "code": "offen",
+              "host": "josan-app-staging.josan-cockpit.workers.dev"
             },
-            "auge_zurueck": {
-              "ok": true,
-              "text": "🙈 verbergen",
-              "sichtbar": true,
-              "rechteck": {
-                "x": 97,
-                "y": 442,
-                "b": 81,
-                "h": 16
-              }
+            "konto": "p-vt2609-m01@josan-test.invalid",
+            "coffre_temp": "C:\\Users\\wilfr\\JosanV10\\passwort-probe-m01.credential.xml",
+            "sitzung_konto": "p-vt2609-m01@josan-test.invalid",
+            "sektion": {
+              "felder": [
+                {
+                  "typ": "password",
+                  "laenge": 0,
+                  "aus": false
+                },
+                {
+                  "typ": "password",
+                  "laenge": 0,
+                  "aus": false
+                }
+              ],
+              "speichern": {
+                "da": true,
+                "aus": false
+              },
+              "auge": {
+                "da": true,
+                "picto": "👁"
+              },
+              "auge_geschlossen": false
             },
-            "zwei_passwortfelder": true,
-            "speichern_knopf": {
-              "text": "Passwort speichern",
-              "picto": "P",
-              "klasse": "btn-prim",
-              "aus": false
+            "beweis_alt_vorher": {
+              "ergebnis": "angenommen",
+              "zustand": "angemeldet_ma",
+              "konto_gleich": true,
+              "sekunden": 22.9
             },
-            "hinweis": "Mindestens 6 Zeichen. Ändert dein Login-Passwort.",
+            "wechsel": {
+              "ergebnis": "gesetzt",
+              "meldung": "Passwort geändert",
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Passwort geändert"
+                }
+              ],
+              "sekunden": 2.4
+            },
+            "beweis_neu": {
+              "ergebnis": "angenommen",
+              "zustand": "angemeldet_ma",
+              "konto_gleich": true,
+              "sekunden": 22.6
+            },
+            "ruhe_vor_zurueck": {
+              "ruhig": true,
+              "sekunden": 0.9
+            },
+            "zurueck": {
+              "ergebnis": "gesetzt",
+              "meldung": "Passwort geändert",
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Passwort geändert"
+                }
+              ],
+              "sekunden": 1.6
+            },
+            "beweis_alt": {
+              "ergebnis": "angenommen",
+              "zustand": "angemeldet_ma",
+              "konto_gleich": true,
+              "sekunden": 20.9
+            },
+            "coffre_temp_geloescht": true,
             "gespielt": [
-              "la section est atteinte et lue",
-              "le bouton 👁/🙈 bascule les deux champs password ↔ text et les ramène"
-            ],
-            "nicht_gespielt": [
-              "la frappe d'un mot de passe",
-              "les deux gardes (6 caractères, saisies identiques)",
-              "supabase.auth.updateUser"
+              "nouveau secret ecrit au coffre (entree temporaire) et relu AVANT l'ecran",
+              "« Passwort speichern » : champs vides et toast « ok »",
+              "connexion neuve avec le nouveau secret : session nee, compte identique",
+              "ancien secret remis par le meme ecran, dans la meme session",
+              "connexion neuve avec l'ancien secret : session nee, compte identique",
+              "entree temporaire effacee"
             ]
           },
-          "grund": "geste non jouable par une recette : REZEPTE §1.3 (« aucun mot de passe n'est jamais tapé, lu ni écrit par une recette ») et §4.3. `savePassword()` change le mot de passe du compte mNN de la campagne, dont les profils Chrome portent la session : le jouer casserait toute reconnexion ultérieure. La section, ses deux champs `type=password`, son bouton 👁 (basculé et remis, effet relu) et son bouton « Passwort speichern » sont relevés dans `lu`. À jouer à la main par le pupitre, sur un compte jetable",
+          "grund": "",
           "be": [
             "mitarbeiter-passwort"
           ]
@@ -222,14 +303,8 @@
             "anfrage_senden": {
               "ok": true
             },
-            "anfrage_toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich",
-                "zeit": 1791360057108
-              }
-            ],
-            "anfrage_modale_geschlossen": true,
+            "anfrage_toasts": [],
+            "anfrage_modale_geschlossen": false,
             "panne_frage": {
               "titel": "? Panne melden ×",
               "feld": true,
@@ -240,7 +315,13 @@
               "feld": true,
               "valide": true
             },
-            "panne_toasts": [],
+            "panne_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich",
+                "zeit": 1791360325668
+              }
+            ],
             "protokoll_sheet": {
               "kopf": "🚗 DA-VT 2605 · Transporter Darmstadt ×",
               "segmente": [
@@ -296,15 +377,15 @@
             "protokoll_nicht_unterschrieben": "acte SIGNÉ au doigt qui engage le salarié sur les dégâts et les amendes (FahrzeugProtokollSheet.jsx l.163-165) ; une Rückgabe sort le véhicule de la circulation (l.54-56). Une recette ne signe pas au nom d'un homme : la fiche est ouverte, lue et refermée",
             "protokoll_geschlossen": true,
             "gespielt": [
-              "🙋 Fahrzeug anfragen (toast ✓ et modale refermée par la porte)",
+              "⚠ Panne melden (toast ✓ relu)",
               "📝 Rückgabe / Protokoll (fiche ouverte et relue : deux segments ➡/↩, compteur, pavé de signature, bouton contraignant ; NON signée)"
             ],
             "nicht_gespielt": [
-              "⚠ Panne melden : aucun toast en 25 s après la validation du motif",
+              "🙋 Fahrzeug anfragen : ni toast « ✓ » ni fermeture de la modale en 20 s (modale toujours ouverte)",
               "📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
             ]
           },
-          "grund": "une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)",
+          "grund": "une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : 🙋 Fahrzeug anfragen : ni toast « ✓ » ni fermeture de la modale en 20 s (modale toujours ouverte) ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)",
           "be": [
             "mitarbeiter-fahrzeug"
           ]
@@ -368,13 +449,17 @@
               "email": null,
               "hint_adresse": false,
               "wortlaut_sprache": null,
-              "text": "M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Feste Breite Technisch Geometrisch Elegant Klassisch Buchschrift Zeitung Englische Antiqua "
+              "text": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. M Guten Morgen, M01 👋 M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 100 % Wie im Haus Standard System Gut lesbar Serif Schmal Fe"
             }
           },
           "grund": "le compte du joueur EST relié à une fiche Stammdaten : l'app rend son tabbar de Mitarbeiter (6 tuiles), jamais l'écran « Kein Mitarbeiter-Datensatz ». Cet écran demande un compte `profiles.role = \"mitarbeiter\"` dont NI `mitarbeiter_id` NI l'e-mail ne retrouvent une fiche (grep src/lib/profil-laden.js : `export function maStartZiel`, sortie `return { ziel: \"keine_akte\", name: null }` ; côté App.jsx, `const maOhneAkte=` le calcule et `tt(\"Kein Mitarbeiter-Datensatz\")` le rend), et il ne se rend QUE tant qu'aucune session n'est posée (`const maOhneAkte=!!account&&!session`) : une fois le routage fait, aucune navigation n'y ramène. CETTE PRÉCONDITION N'A AUCUNE CHAÎNE D'ÉCRAN, vérifié porte par porte : la seule porte de toute l'app qui crée un compte de rôle mitarbeiter est « einladen » des Stammdaten (grep App.jsx : `const inviteMA=`, sous isAdmin), et son `callAdmin({action:\"invite\",…})` attache TOUJOURS `mitarbeiter_id:m.id` d'une fiche existante ; produire l'orphelin exigerait de SUPPRIMER ensuite la fiche d'un compte invité, c'est-à-dire casser le monde de la campagne sur un objet qui n'est pas à nous (règle F). Aucun autre lot du balayage ne le sème. Reste l'écriture directe au pupitre (une ligne `profiles` de rôle mitarbeiter, `mitarbeiter_id` orphelin), hors de portée d'une recette. AUCUN NUMÉRO DE LIGNE dans ce motif : App.jsx est réécrit d'heure en heure par une autre fenêtre, les ancres ci-dessus se greppent.",
           "be": [
             "mitarbeiter-sans-fiche"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 3.1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
@@ -397,7 +482,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 6.1,
+    "sekunden": 7.1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -419,7 +504,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T10:25:59.000Z",
+    "echeance": "2026-09-24T12:06:44.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -434,7 +519,8 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {

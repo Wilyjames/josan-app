@@ -1,0 +1,542 @@
+{
+  "joue_le": "2026-09-24T12:59:02.655Z",
+  "rapport": "VT2609-RZ-m02-rz-be-fuhrpark.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-be-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-fuhrpark",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fuhrpark)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : FAIL — la boite s est refermee et l app n a rien dit : ni confirmation ni refus. Or la fermeture d une boite `frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : rien ne permet d affirmer que l Ereignis a ete ecrit"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — rueckgabe par le QR : la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "kontext_zerstoert": 1,
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": true,
+          "neu_geladen": true,
+          "s": 552.3,
+          "stand": {
+            "seite": "CHFQuPkj",
+            "marke": "muxtuduyb5irp",
+            "servi": "CHFQuPkj",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "CHFQuPkj",
+            "kontrolliert": true
+          },
+          "vorher": {
+            "seite": "CHFQuPkj",
+            "marke": "muxtijrnyo7pg",
+            "servi": null,
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": true,
+            "build": "Bc8aVToH",
+            "kontrolliert": true
+          },
+          "servi": "CHFQuPkj",
+          "grund": ""
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 311353,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "profil_einzig": "mitarbeiter",
+        "bloc-be": {
+          "profil": "fuhrpark",
+          "gefragt": 2,
+          "bekannt": 35
+        },
+        "geste:BE|fuhrpark|fuhrpark-panne-melden-ma": {
+          "statut": "FAIL",
+          "lu": {
+            "anker": "fuhrpark-panne-melden-ma",
+            "stempel": "JGJYT",
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 13",
+                "Malzeme 2",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": true,
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "chip": "BENİMLE",
+              "hinweis": "",
+              "knoepfe": [
+                {
+                  "text": "📝 Geri Dön/Günlük",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "⚠ Bir dökümü bildirin",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "klick": {
+              "ok": true,
+              "text": "⚠ Bir dökümü bildirin",
+              "im_fenster": true,
+              "rect": {
+                "x": 265,
+                "y": 432,
+                "b": 151,
+                "h": 36
+              }
+            },
+            "box": {
+              "titel": "Bir dökümü bildirin",
+              "text": "BE-FP1 A",
+              "details": "",
+              "ganz": "? Bir dökümü bildirin × BE-FP1 A Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+              "eingabe": {
+                "tag": "TEXTAREA",
+                "mehrzeilig": true,
+                "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                "wert": ""
+              },
+              "wort": null,
+              "felder": 1,
+              "okLabel": "Bildir",
+              "okGesperrt": true,
+              "okTitel": "Lütfen zorunlu alanı doldurun",
+              "gefahr": false,
+              "ic": "?"
+            },
+            "pflicht_bord": {
+              "ok_gesperrt_leer": true,
+              "titel": "Lütfen zorunlu alanı doldurun"
+            },
+            "box_nennt_fahrzeug": true,
+            "text": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
+            "box_nach_eingabe": {
+              "titel": "Bir dökümü bildirin",
+              "text": "BE-FP1 A",
+              "details": "",
+              "ganz": "? Bir dökümü bildirin × BE-FP1 A Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+              "eingabe": {
+                "tag": "TEXTAREA",
+                "mehrzeilig": true,
+                "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+              },
+              "wort": null,
+              "felder": 1,
+              "okLabel": "Bildir",
+              "okGesperrt": false,
+              "okTitel": "",
+              "gefahr": false,
+              "ic": "?"
+            },
+            "toasts_vorher_geleert": [],
+            "bestaetigt": {
+              "ok": true,
+              "gelesen": {
+                "titel": "Bir dökümü bildirin",
+                "text": "BE-FP1 A",
+                "details": "",
+                "ganz": "? Bir dökümü bildirin × BE-FP1 A Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+                "eingabe": {
+                  "tag": "TEXTAREA",
+                  "mehrzeilig": true,
+                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                  "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+                },
+                "wort": null,
+                "felder": 1,
+                "okLabel": "Bildir",
+                "okGesperrt": false,
+                "okTitel": "",
+                "gefahr": false,
+                "ic": "?"
+              },
+              "gefuellt": {
+                "ok": true,
+                "felder": 1,
+                "grund_feld": {
+                  "tag": "TEXTAREA",
+                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                  "vorher": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
+                  "geschrieben": false,
+                  "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+                },
+                "wort_feld": null
+              },
+              "rect": {
+                "x": 698,
+                "y": 584,
+                "b": 150,
+                "h": 45
+              }
+            },
+            "toasts": []
+          },
+          "grund": "la boite s est refermee et l app n a rien dit : ni confirmation ni refus. Or la fermeture d une boite `frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : rien ne permet d affirmer que l Ereignis a ete ecrit",
+          "be": [
+            "fuhrpark-panne-melden-ma"
+          ]
+        },
+        "geste:BE|fuhrpark|fuhrpark-qr-selfservice-ma": {
+          "statut": "BLOCKED",
+          "lu": {
+            "anker": "fuhrpark-qr-selfservice-ma",
+            "stempel": "JGJYT",
+            "welt_kennzeichen": [
+              "F-VT 2601",
+              "MA-VT 2602",
+              "KA-VT 2603",
+              "SB-VT 2604",
+              "DA-VT 2605",
+              "N-VT 2606",
+              "KL-VT 2607",
+              "AB-VT 2608"
+            ],
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 13",
+                "Malzeme 2",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug_vorher": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": true,
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "chip": "BENİMLE",
+              "hinweis": "",
+              "knoepfe": [
+                {
+                  "text": "📝 Geri Dön/Günlük",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "⚠ Bir dökümü bildirin",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "fahrzeugliste": {
+              "anzahl": 10,
+              "optionen": [
+                {
+                  "wert": "",
+                  "text": "- araç yok -"
+                },
+                {
+                  "wert": "vt2609-fz-08",
+                  "text": "AB-VT 2608 · Pritsche Aschaffenburg"
+                },
+                {
+                  "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+                  "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+                },
+                {
+                  "wert": "vt2609-fz-05",
+                  "text": "DA-VT 2605 · Transporter Darmstadt"
+                },
+                {
+                  "wert": "vt2609-fz-01",
+                  "text": "F-VT 2601 · Transporter Frankfurt"
+                },
+                {
+                  "wert": "vt2609-fz-03",
+                  "text": "KA-VT 2603 · Pritsche Karlsruhe"
+                },
+                {
+                  "wert": "vt2609-fz-07",
+                  "text": "KL-VT 2607 · Kombi Kaiserslautern"
+                },
+                {
+                  "wert": "vt2609-fz-02",
+                  "text": "MA-VT 2602 · Kombi Mannheim"
+                },
+                {
+                  "wert": "vt2609-fz-06",
+                  "text": "N-VT 2606 · Sprinter Nürnberg"
+                },
+                {
+                  "wert": "vt2609-fz-04",
+                  "text": "SB-VT 2604 · Kombi Saarbrücken"
+                }
+              ]
+            },
+            "box_abgebrochen": true,
+            "bord_unbekanntes_fahrzeug": {
+              "gescannt": "vt2609-be-fp4-kein-fahrzeug-JGJYT",
+              "sheet": false,
+              "toasts": [
+                {
+                  "typ": "err",
+                  "text": "Araç bulunamadı"
+                }
+              ],
+              "fehler_toast": true
+            },
+            "meins": "BE-FP1 A",
+            "weg": "rueckgabe-dann-uebernahme",
+            "ziel": {
+              "wert": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+              "text": "BE-FP1 A · BE-FP1 Prüfwagen"
+            },
+            "kennzeichen": "BE-FP1 A",
+            "scan": {
+              "ok": true,
+              "ziel": "https://josan-app-staging.josan-cockpit.workers.dev/?fz=8e4a0901-513f-4454-b242-e0d4b8abd35a",
+              "sheet": true,
+              "gewartet_s": 0
+            },
+            "sheet_beim_scan": {
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+              "seg": [
+                {
+                  "text": "➡ Devralma",
+                  "gewaehlt": false
+                },
+                {
+                  "text": "↩ Dönüş",
+                  "gewaehlt": true
+                }
+              ],
+              "ma_feld_da": false,
+              "okrows": [],
+              "km_plancher": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+              "checks": [],
+              "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
+              "knopf": {
+                "text": "✓ İade için bağlayıcı bir şekilde imzalayın",
+                "aus": false,
+                "titel": ""
+              },
+              "fehler": null
+            },
+            "selbstbedienung": {
+              "ohne_ma_feld": true,
+              "titel_traegt_kennzeichen": true
+            },
+            "ausgangslage": {
+              "start_segment_uebernahme": false,
+              "letzter_vermerk": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+              "hat_plancher": true
+            },
+            "segment_uebernahme": {
+              "ok": true,
+              "wie": "clic",
+              "text": "➡ Devralma"
+            },
+            "uebernahme_serrures": {
+              "okrows": [
+                {
+                  "text": "🪪 Ehliyet: geçerli",
+                  "warnt": false
+                }
+              ],
+              "knopf": {
+                "text": "✓ Devralmayı bağlayıcı bir şekilde imzalayın",
+                "aus": false,
+                "titel": ""
+              },
+              "tuev_zuerst": false,
+              "permis_zeile": "🪪 Ehliyet: geçerli"
+            },
+            "erste": {
+              "art": "rueckgabe",
+              "segment": {
+                "ok": true,
+                "wie": "clic",
+                "text": "↩ Dönüş"
+              },
+              "sheet_vorher": {
+                "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+                "seg": [
+                  {
+                    "text": "➡ Devralma",
+                    "gewaehlt": false
+                  },
+                  {
+                    "text": "↩ Dönüş",
+                    "gewaehlt": true
+                  }
+                ],
+                "ma_feld_da": false,
+                "okrows": [],
+                "km_plancher": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+                "checks": [],
+                "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
+                "knopf": {
+                  "text": "✓ İade için bağlayıcı bir şekilde imzalayın",
+                  "aus": false,
+                  "titel": ""
+                },
+                "fehler": null
+              },
+              "km_plancher": null,
+              "ok": false,
+              "gesperrt": true,
+              "grund": "la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
+            }
+          },
+          "grund": "rueckgabe par le QR : la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)",
+          "be": [
+            "fuhrpark-qr-selfservice-ma"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 6
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M02 👋 · M02 Emre Kaya"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-24T13:59:10.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 7,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 6,
+    "hochrechnung_je_tag": 56,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
