@@ -604,6 +604,105 @@ h2 em{font-style:italic; font-weight:500; padding-right:.08em; background:var(--
   .blatt{margin:auto auto 0; width:100%; max-width:none; border-radius:28px 28px 0 0; border-bottom:0}
   .blatt-in{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 }
+/* ---------- Raffinement téléphone (24.09 au soir) ----------
+   Wilfrid : « sur l'ordi c'est très beau, mais sur le téléphone ça a l'air
+   grossier, pas raffiné, trop serré ». Sur un petit écran, les mêmes graisses
+   et les mêmes tailles qu'au bureau deviennent lourdes. Ici tout descend d'un
+   cran : écriture plus fine et plus petite, plus d'air entre les blocs,
+   boutons moins massifs, cadres plus légers, sans toucher au bureau. */
+@media (max-width:640px){
+  .huelle{padding-left:22px; padding-right:22px}
+  .sektion{padding-top:76px}
+  .s-kopf{margin-bottom:22px}
+  .eyebrow{font-size:10.5px; letter-spacing:.24em; color:rgba(212,188,133,.85); margin-bottom:14px}
+  h2{font-size:clamp(27px,7.4vw,33px); font-weight:500; letter-spacing:-.008em}
+  .s-lead{font-size:14.5px; line-height:1.7; color:var(--mute)}
+  .kopf-in{min-height:64px}
+  .marke img{height:34px}
+  .sprache-knopf{min-height:38px; padding:0 10px 0 6px}
+  .flagge{width:22px; height:22px}
+  .held-in{padding-top:30px; padding-bottom:40px}
+  .wortmarke{font-size:9.6vw; font-weight:800; letter-spacing:-.03em}
+  .lead{margin-top:14px; font-size:15px; line-height:1.7; max-width:30em}
+  .cta{margin-top:22px}
+  .cta .btn-gold{--h:52px; font-size:15px; font-weight:700; border-radius:15px}
+  .btn-ic{width:30px; height:30px; border-radius:9px}
+  .btn-zeilen small{font-size:11.5px}
+  .cta .btn-glas{--h:40px; font-size:14px; font-weight:650}
+  .erkannt{font-size:12px; color:var(--faint); margin-top:6px}
+  .erkannt b{font-weight:600; color:var(--mute)}
+  .geraete{margin-top:22px}
+  .vertrauen{gap:8px 16px; margin-top:22px; padding-top:18px}
+  .vertrauen li{font-size:12.5px; font-weight:550; color:var(--mute)}
+  .vertrauen svg{width:15px; height:15px}
+  .zahlen-in{border-radius:20px}
+  .zahl{padding:16px 6px 14px; gap:4px}
+  .zahl b{font-size:25px; font-weight:500}
+  .zahl span{font-size:9.5px; letter-spacing:.08em; font-weight:700; color:var(--mute)}
+  .versionen{gap:18px}
+  .karte{border-radius:22px}
+  .karte > .chip{top:-11px; right:16px; padding:5px 10px; font-size:10px}
+  .buehne{height:192px; margin:8px 8px 0; padding:34px 12px 22px; border-radius:16px}
+  .buehne > .auto{top:9px; left:9px; padding:4px 8px; font-size:10px; font-weight:650}
+  .buehne > .auto svg{width:11px; height:11px}
+  .g-phone{width:68px; padding:3px; border-radius:15px}
+  .g-phone .g-glas{border-radius:12px}
+  .g-monitor{max-width:204px; padding:4px}
+  .g-macbook{max-width:208px}
+  .k-koerper{gap:6px; padding:20px 20px 22px}
+  .karte h3{font-size:22px; font-weight:500; letter-spacing:0}
+  .k-meta{font-size:12.5px; font-weight:600}
+  .k-text{margin:4px 0 12px; font-size:13.5px; line-height:1.65}
+  .k-aktionen{gap:10px}
+  .k-aktionen .btn{min-height:50px; font-size:14.5px; font-weight:700; border-radius:13px}
+  .k-aktionen .btn svg{width:18px; height:18px}
+  .k-link{font-size:13.5px; font-weight:700; min-height:36px}
+  .k-link small{font-size:12px}
+  .upd{padding:28px 18px 24px; border-radius:22px}
+  .fluss{gap:18px}
+  .fluss .f-ic{width:54px; height:54px; border-radius:17px}
+  .fluss .f-ic svg{width:24px; height:24px}
+  .fluss::before{left:26px}
+  .fluss li{grid-template-columns:54px minmax(0,1fr); gap:12px}
+  .fluss h3{font-size:17.5px; font-weight:500; margin-top:2px}
+  .fluss p{font-size:13.5px; line-height:1.6}
+  .upd-details{margin-top:22px}
+  .upd-details li{font-size:13.5px; line-height:1.65; padding:14px 2px}
+  .upd-details svg{width:18px; height:18px}
+  .tabs{padding:5px; border-radius:15px; margin-bottom:18px}
+  .tab{min-height:42px; font-size:13.5px; font-weight:700; border-radius:11px}
+  .panel{padding:22px 18px; border-radius:22px; gap:22px}
+  .schritte{gap:14px}
+  .schritte li{grid-template-columns:34px minmax(0,1fr); gap:12px}
+  .schritte .nr{width:34px; height:34px; border-radius:11px; font-size:16px}
+  .schritte p{margin-top:5px; font-size:14.5px; line-height:1.6}
+  .notiz{font-size:13.5px; padding:12px 14px; margin-top:18px}
+  .nebenweg h4{font-size:14.5px}
+  .nebenweg p{font-size:13.5px}
+  .mock{max-width:320px; padding:14px; border-radius:20px}
+  .danach{gap:10px}
+  .info{padding:16px; border-radius:18px; gap:2px 12px}
+  .info .k-ic{width:40px; height:40px; border-radius:12px}
+  .info .k-ic svg{width:19px; height:19px}
+  .info h3{font-size:16.5px; font-weight:500; margin:1px 0 3px}
+  .info p{font-size:13.5px; line-height:1.6}
+  .teilen{padding:28px 20px; border-radius:22px}
+  .teilen h2{font-size:clamp(24px,6.6vw,30px)}
+  .teilen-knoepfe{margin-top:20px}
+  .teilen-knoepfe .btn{--h:44px; font-size:14px; font-weight:650}
+  .qr{padding:14px 14px 10px; border-radius:20px}
+  .qr svg{width:148px; height:148px}
+  .qr span{font-size:12.5px}
+  .faq{gap:8px}
+  .faq details{border-radius:14px}
+  .faq summary{padding:14px 16px; font-size:14.5px; font-weight:600; line-height:1.4}
+  .faq summary::after{width:9px; height:9px}
+  .faq details p{padding:0 16px 16px; font-size:13.5px; line-height:1.65}
+  .fuss{margin-top:64px; padding-top:32px; font-size:12.5px}
+  .fuss img{height:30px}
+  .fuss-links a{font-size:12.5px; min-height:40px}
+  .meldung{font-size:13.5px; padding:12px 16px}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important; transition:none!important}
