@@ -7289,6 +7289,12 @@ export default {
     "Schon an letzter Stelle": "Déjà en dernière position",
     "Zuerst den Mitarbeiter wählen": "Choisir d'abord l'employé",
     "Zuerst den Dokumenttyp wählen": "Choisir d'abord le type de document",
+  // 24.09.2026 — VT2609, BE|lohn|lohn-buero-konditionen + lohn-stundenloehne.
+    "Kondition entfernen": "Retirer la condition",
+    "Büro-Kondition entfernen?": "Retirer la condition de bureau ?",
+    "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "L'employé retombe sur le salaire horaire (Grundlohn) : plus de salaire fixe, plus d'heures prévues.",
+    "Büro-Kondition entfernt": "Condition de bureau retirée",
+    "keine Funktion hinterlegt": "aucune fonction enregistrée",
   },
   "en": {
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
@@ -14574,6 +14580,12 @@ export default {
     "Schon an letzter Stelle": "Already in last place",
     "Zuerst den Mitarbeiter wählen": "Choose the employee first",
     "Zuerst den Dokumenttyp wählen": "Choose the document type first",
+  // 24.09.2026 — VT2609, BE|lohn|lohn-buero-konditionen + lohn-stundenloehne.
+    "Kondition entfernen": "Remove condition",
+    "Büro-Kondition entfernen?": "Remove the office condition?",
+    "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "The employee falls back to the hourly wage (Grundlohn): no fixed salary, no target hours.",
+    "Büro-Kondition entfernt": "Office condition removed",
+    "keine Funktion hinterlegt": "no role on file",
   },
   "tr": {
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
@@ -21859,6 +21871,12 @@ export default {
     "Schon an letzter Stelle": "Zaten son sırada",
     "Zuerst den Mitarbeiter wählen": "Önce çalışanı seçin",
     "Zuerst den Dokumenttyp wählen": "Önce belge türünü seçin",
+  // 24.09.2026 — VT2609, BE|lohn|lohn-buero-konditionen + lohn-stundenloehne.
+    "Kondition entfernen": "Koşulu kaldır",
+    "Büro-Kondition entfernen?": "Ofis koşulu kaldırılsın mı?",
+    "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Çalışan saatlik ücrete (Grundlohn) döner: sabit maaş yok, hedef saat yok.",
+    "Büro-Kondition entfernt": "Ofis koşulu kaldırıldı",
+    "keine Funktion hinterlegt": "kayıtlı görev yok",
   },
   "pl": {
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
@@ -29145,6 +29163,12 @@ export default {
     "Schon an letzter Stelle": "Już na ostatnim miejscu",
     "Zuerst den Mitarbeiter wählen": "Najpierw wybierz pracownika",
     "Zuerst den Dokumenttyp wählen": "Najpierw wybierz typ dokumentu",
+  // 24.09.2026 — VT2609, BE|lohn|lohn-buero-konditionen + lohn-stundenloehne.
+    "Kondition entfernen": "Usuń warunek",
+    "Büro-Kondition entfernen?": "Usunąć warunek biurowy?",
+    "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Pracownik wraca do stawki godzinowej (Grundlohn): bez stałego wynagrodzenia, bez celu godzinowego.",
+    "Büro-Kondition entfernt": "Warunek biurowy usunięty",
+    "keine Funktion hinterlegt": "brak zapisanej funkcji",
   },
   "ro": {
   // 24.09.2026 — Bloc BE, 100 % Seitenabdeckung : Tankbeleg-Vorschlag automatique — freigeben/verwerfen (Wortlaut 25.07, §34).
@@ -36430,5 +36454,11 @@ export default {
     "Schon an letzter Stelle": "Deja pe ultimul loc",
     "Zuerst den Mitarbeiter wählen": "Alege mai întâi angajatul",
     "Zuerst den Dokumenttyp wählen": "Alege mai întâi tipul documentului",
+  // 24.09.2026 — VT2609, BE|lohn|lohn-buero-konditionen + lohn-stundenloehne.
+    "Kondition entfernen": "Elimină condiția",
+    "Büro-Kondition entfernen?": "Elimini condiția de birou?",
+    "Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr.": "Angajatul revine la salariul orar (Grundlohn): fără salariu fix, fără țintă de ore.",
+    "Büro-Kondition entfernt": "Condiția de birou a fost eliminată",
+    "keine Funktion hinterlegt": "nicio funcție înregistrată",
   }
 };

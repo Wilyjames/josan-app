@@ -563,6 +563,22 @@ const kondiSpeichern = (page) => page.evaluate(new Function(`${BUERO_DOM}
   return { ok: true, text: n(b.innerText) };
 `));
 
+/** Le bouton neuf « ✕ Kondition entfernen » (24.09.2026, VT2609, BE|lohn|
+ *  lohn-buero-konditionen) : vise par son data-testid stable, jamais par son
+ *  texte traduit. Absent tant qu'aucune condition n'existe pour l'homme
+ *  choisi dans la carte (BueroTab.jsx), ou que le profil n'a pas le droit
+ *  d'ecrire dans le domaine « buero ». */
+const kondiEntfernenKlick = (page) => page.evaluate(new Function(`${BUERO_DOM}
+  const k = kondiKarte();
+  if (!k) return { ok: false, grund: "la carte des Büro-Konditionen est absente" };
+  const b = k.querySelector('[data-testid="buero-kondition-entfernen"]');
+  if (!b) return { ok: false, grund: "n'est pas rendu (aucune condition pour cet homme, ou droit refusé)" };
+  if (b.disabled) return { ok: false, grund: "est fermé" };
+  b.scrollIntoView({ block: "center", behavior: "instant" });
+  b.click();
+  return { ok: true, text: n(b.innerText) };
+`));
+
 // ------------------------------------------------------------
 //  L ONGLET NACHWEIS — les deux selects, le champ AZK, les deux documents.
 // ------------------------------------------------------------
@@ -1854,22 +1870,27 @@ export const GESTE = {
   //  qui redit le chiffre pose ; le geste REND ensuite la valeur d avant, et
   //  la relecture de ce retour fait partie de la preuve.
   //
-  //  POURQUOI CE GESTE REFUSE UN HOMME SANS CONDITION. `konditionSetzen`
-  //  (buero.js:434-438) fait `{ ...(vorher || {}), ...patch, von, ts }` :
-  //  devant un Mitarbeiter qui n'en portait AUCUNE, il en CRÉE une de toutes
-  //  pièces — modus « stunden », auteur et horodatage de la sonde. Aucune
-  //  porte de ce dépôt ne supprime une clé de `state:bueroKonfig` : le retour
-  //  ne peut que remettre le Soll à vide, et le ⚙ devant le nom
-  //  (BueroTab.jsx:423) comme la ligne « Zuletzt gesetzt » restent pour
-  //  toujours. Cette clé n'est pas décorative : elle nourrit le Soll du
-  //  document Büro (NachweisTab.jsx:101-106). Sur un homme qui en porte déjà
-  //  une, le geste ne crée rien — il rafraîchit le tampon « Zuletzt gesetzt »,
-  //  que le Verlauf garde en historique (trace buero_kondition, avant/après).
-  //  Sinon : BLOCKED.
+  //  SUR UN HOMME QUI EN PORTE DÉJÀ UNE, le geste ne crée rien — il
+  //  rafraîchit le tampon « Zuletzt gesetzt », que le Verlauf garde en
+  //  historique (trace buero_kondition, avant/après), puis REND le Soll
+  //  d'avant et relit ce retour.
+  //
+  //  24.09.2026 (VT2609) — SUR UN HOMME SANS CONDITION, LA PORTE
+  //  `konditionEntfernen` EXISTE DÉSORMAIS (buero.js) : `konditionSetzen`
+  //  (buero.js:434-438) fait `{ ...(vorher || {}), ...patch, von, ts }` — sur
+  //  un Mitarbeiter qui n'en portait AUCUNE, il en CRÉE une de toutes
+  //  pièces, modus « stunden », auteur et horodatage de la sonde — mais le
+  //  bouton neuf « ✕ Kondition entfernen » (data-testid, motif obligatoire
+  //  via frage()) la RETIRE : ce geste en pose une MARQUÉE, la relit dans la
+  //  ventilation, puis la retire PAR CE BOUTON et relit l'ABSENCE — la clé
+  //  ne reste plus pour toujours (le ⚙ devant le nom et la ligne « Zuletzt
+  //  gesetzt » disparaissent, la colonne « Büro-Soll » de la ventilation
+  //  revient à « — »).
   //
   //  ET UN RETOUR MANQUÉ N'EST PAS UN PASS. La doctrine du lot est que « le
-  //  retour fait partie de la preuve » : un Soll/Monat laissé derrière soi est
-  //  un réglage de paie changé, pas une courtoisie oubliée.
+  //  retour fait partie de la preuve » : un Soll/Monat ou une condition
+  //  laissés derrière soi sont un réglage de paie changé, pas une
+  //  courtoisie oubliée.
   // ----------------------------------------------------------
   "lohn-buero-konditionen": async (page, o, g) => {
     const lu = { mitarbeiter: maName(MA_BUERO), monat: BE_MONAT };
@@ -1895,8 +1916,84 @@ export const GESTE = {
     // (BueroTab.jsx:446-448) : c'est le signe qu'une condition est DÉJÀ là.
     lu.kondition_vorhanden = !!(vorher && vorher.zuletzt);
     if (!lu.kondition_vorhanden) {
-      return { statut: "BLOCKED", lu,
-        grund: `aucune condition Büro n'existe pour ${maName(MA_BUERO)} : en poser une en créerait une que la recette ne sait pas retirer (konditionSetzen crée la clé, buero.js:434-438, et aucune porte ne la supprime — le ⚙ devant son nom et l'auteur resteraient). Ce geste demande un homme qui en porte déjà une` };
+      // 24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — LA PORTE
+      // `konditionEntfernen` EXISTE : sur un homme SANS condition, on en
+      // pose une MARQUÉE, on la relit dans la ventilation, puis on la
+      // RETIRE par le bouton neuf « ✕ Kondition entfernen » (motif
+      // obligatoire, frage()) et on relit l'absence — voir l'en-tête de ce
+      // geste pour ce que chaque étape prouve.
+      const SOLL_MARQUE = "163";
+      const pose = await kondiFeld(page, "sollMonat", SOLL_MARQUE);
+      lu.pose = pose;
+      if (!pose.ok) return { statut: "BLOCKED", lu, grund: pose.grund };
+      await o.attendre(400);
+      const clic = await kondiSpeichern(page);
+      lu.klick_speichern = clic;
+      if (!clic.ok) return { statut: "BLOCKED", lu, grund: clic.grund };
+      const toasts = await toastsSammeln(page, { sekunden: 12, treffer: /Konditionen|geschlossen|Pflicht|wählen/i });
+      lu.toasts = toasts.map((t) => t.t);
+      const refus = toasts.find((t) => t.typ === "err");
+      if (refus) return { statut: "BLOCKED", lu, grund: `la porte refuse la condition : « ${refus.t} »` };
+
+      const nach = await aufFakt(async () => {
+        const v = await ventilationZeile(page, maName(MA_BUERO));
+        if (!v.tabelle || !v.zeile) return null;
+        return zahlDe(v.zeile[v.zeile.length - 1]) === zahlDe(SOLL_MARQUE) ? v : null;
+      }, 60, 1000);
+      lu.ventilation_apres_pose = nach.wert || (await ventilationZeile(page, maName(MA_BUERO)));
+      if (!nach.ok) {
+        return { statut: "FAIL", lu,
+          grund: `la colonne « Büro-Soll » de la ventilation ne redit pas le Soll/Monat posé (${SOLL_MARQUE}) 60 s après l'enregistrement (ligne lue : ${JSON.stringify((lu.ventilation_apres_pose || {}).zeile)})` };
+      }
+      lu.zuletzt_gesetzt_apres_pose = (await kondiLesen(page)).zuletzt;
+
+      // LA PORTE DE RETOUR, PAR SON BOUTON : sans elle, la clé posée ici
+      // resterait pour toujours — c'est exactement le défaut que ce geste
+      // mesurait hier. Motif obligatoire, comme le « × » du Papierkorb.
+      const ENTFERNEN_GRUND = `BE-LOHN KONDITION ENTFERNT ${LAUF}`;
+      const klickEntfernen = await kondiEntfernenKlick(page);
+      lu.klick_entfernen = klickEntfernen;
+      if (!klickEntfernen.ok) {
+        return { statut: "FAIL", lu,
+          grund: `la condition marquée (Soll/Monat ${SOLL_MARQUE}) reste posée sur ${maName(MA_BUERO)} : le bouton « Kondition entfernen » ${klickEntfernen.grund}, à retirer à la main` };
+      }
+      const frageBox = await frageLesen(page);
+      lu.frage_entfernen = frageBox;
+      if (!frageBox) {
+        return { statut: "FAIL", lu,
+          grund: `le bouton « Kondition entfernen » n'ouvre aucune question : la condition marquée (Soll/Monat ${SOLL_MARQUE}) reste posée sur ${maName(MA_BUERO)}, à retirer à la main` };
+      }
+      const reponse = await frageMitGrund(page, ENTFERNEN_GRUND);
+      lu.reponse_entfernen = reponse;
+      if (!reponse.ok) {
+        return { statut: "FAIL", lu,
+          grund: `la question « Kondition entfernen » n'a pas pu être confirmée (${reponse.grund}) : la condition marquée (Soll/Monat ${SOLL_MARQUE}) reste posée sur ${maName(MA_BUERO)}, à retirer à la main` };
+      }
+      const toastsEntfernen = await toastsSammeln(page, { sekunden: 12, treffer: /entfernt|Berechtigung|Pflicht|geschlossen/i });
+      lu.toasts_entfernen = toastsEntfernen.map((t) => t.t);
+      const refusEntfernen = toastsEntfernen.find((t) => t.typ === "err");
+      if (refusEntfernen) {
+        return { statut: "FAIL", lu,
+          grund: `la porte refuse le retrait : « ${refusEntfernen.t} » — la condition marquée (Soll/Monat ${SOLL_MARQUE}) reste posée sur ${maName(MA_BUERO)}, à retirer à la main` };
+      }
+
+      const apres = await aufFakt(async () => {
+        const l = await kondiLesen(page);
+        const v = await ventilationZeile(page, maName(MA_BUERO));
+        return (l.ok && !l.zuletzt) ? { l, v } : null;
+      }, 60, 1000);
+      lu.zuletzt_apres_retrait = apres.wert ? apres.wert.l.zuletzt : (await kondiLesen(page)).zuletzt;
+      lu.ventilation_apres_retrait = apres.wert ? apres.wert.v.zeile : (await ventilationZeile(page, maName(MA_BUERO))).zeile;
+      if (!apres.ok) {
+        return { statut: "FAIL", lu,
+          grund: `après « Kondition entfernen », la carte des Konditionen redit encore « Zuletzt gesetzt » (${JSON.stringify(lu.zuletzt_apres_retrait)}) pour ${maName(MA_BUERO)} : la porte n'a pas vraiment vidé la clé, ou l'écran ne l'a pas relue` };
+      }
+      const sollColonne = (lu.ventilation_apres_retrait || [])[(lu.ventilation_apres_retrait || []).length - 1];
+      if (sollColonne !== "—" && sollColonne !== undefined) {
+        return { statut: "FAIL", lu,
+          grund: `après « Kondition entfernen », la colonne « Büro-Soll » de la ventilation redit encore « ${sollColonne} » au lieu de « — » pour ${maName(MA_BUERO)} : le Soll marqué semble avoir survécu au retrait` };
+      }
+      return { statut: "PASS", lu };
     }
     const altSoll = String((vorher && vorher.sollMonat) || "");
     const neuSoll = zahlDe(altSoll) === 160 ? "168" : "160";

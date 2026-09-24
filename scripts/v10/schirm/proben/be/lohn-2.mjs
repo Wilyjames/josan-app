@@ -108,14 +108,21 @@
 //     la valeur ancienne qu on relirait accuserait l application d un geste de
 //     la sonde. Le choix de la valeur d essai est fait pour ne deplacer aucun
 //     euro pendant l aller-retour :
-//       · Stundenlöhne  → RIEN, et c est un BLOCKED. L ecran des Konditionen
-//                         montre les MEMES colonnes de fonction pour les
-//                         quinze hommes : il ne dit nulle part lesquelles CET
-//                         homme exerce. Poser un Festsatz sur une colonne
-//                         qu il exerce remplacerait son Grundlohn (satzHerkunft
-//                         rend alors art « fest », zusatz 0) pour chaque
-//                         Schicht de cette fonction. Le fichier du semis n est
-//                         pas le monde servi : on ne devine pas, on bloque.
+//       · Stundenlöhne  → 24.09.2026 (VT2609) : la cellule du nom porte
+//                         desormais les fonctions de l homme (LohnBereich.jsx,
+//                         funktionenVon) — on lit la table, on choisit un
+//                         homme du BLOC (m01 d abord) qui EXERCE au moins une
+//                         fonction, on prefere une colonne encore VIDE parmi
+//                         les siennes (la porte de retour prouve alors une
+//                         ABSENCE, pas la restauration d une vraie valeur de
+//                         paie), on y pose un Festsatz MARQUE (la valeur
+//                         d avant + 30,5), on le relit apres un rechargement,
+//                         puis on VIDE le champ (LohnBereich.jsx#setLohnSatz :
+//                         "" — jamais un mot "Standard" — fait retomber
+//                         satzHerkunft sur "zusammengesetzt") et on relit
+//                         cette absence. Si aucun homme de la table n exerce
+//                         aucune fonction, le geste rend toujours BLOCKED : il
+//                         ne devine pas une colonne sans preuve a l ecran.
 //       · Zuschlag      → le numero de Lohnart d une regle INACTIVE (le
 //                         Samstagszuschlag du monde) : une regle inactive ne
 //                         verse rien, et un numero DATEV ne se calcule pas.
@@ -1129,11 +1136,23 @@ async function mitFall(page, o, marke, arbeit) {
 const feldSetzen = (page, ziel, wert) => page.evaluate(({ ziel, wert }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sektionen = () => [...document.querySelectorAll(".kf-lt.stk section.sec")];
+  // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — la cellule du nom
+  // porte desormais aussi les fonctions de l homme (div.fn-liste, sous le
+  // nom) : le nom REEL d une cellule est son PREMIER noeud texte, jamais
+  // l innerText entier de la cellule, sous peine de comparer « Petra Ohm
+  // 100 SI, 325 BÜP » a « Petra Ohm » et de ne plus trouver la ligne.
+  const zellenName = (td) => {
+    if (!td) return "";
+    for (const node of td.childNodes) {
+      if (node.nodeType === 3 && n(node.textContent)) return n(node.textContent);
+    }
+    return n(td.innerText);
+  };
   const suchen = (d) => {
     if (d.art === "loehne") {
       const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
       if (!t) return null;
-      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText) === d.zeile);
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => zellenName(x.querySelector("td.b")) === d.zeile);
       return tr ? (tr.querySelectorAll("input.inp.cell.lohn")[d.index] || null) : null;
     }
     if (d.art === "zuschlag") {
@@ -1193,11 +1212,21 @@ const feldSetzen = (page, ziel, wert) => page.evaluate(({ ziel, wert }) => {
 const feldLesen = (page, ziel) => page.evaluate(({ ziel }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sektionen = () => [...document.querySelectorAll(".kf-lt.stk section.sec")];
+  // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — meme regle que dans
+  // `feldSetzen` : le nom REEL d une cellule est son PREMIER noeud texte,
+  // jamais l innerText entier (qui porte aussi le div.fn-liste desormais).
+  const zellenName = (td) => {
+    if (!td) return "";
+    for (const node of td.childNodes) {
+      if (node.nodeType === 3 && n(node.textContent)) return n(node.textContent);
+    }
+    return n(td.innerText);
+  };
   const suchen = (d) => {
     if (d.art === "loehne") {
       const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
       if (!t) return null;
-      const tr = [...t.querySelectorAll("tbody tr")].find((x) => n((x.querySelector("td.b") || {}).innerText) === d.zeile);
+      const tr = [...t.querySelectorAll("tbody tr")].find((x) => zellenName(x.querySelector("td.b")) === d.zeile);
       return tr ? (tr.querySelectorAll("input.inp.cell.lohn")[d.index] || null) : null;
     }
     if (d.art === "zuschlag") {
@@ -1777,83 +1806,163 @@ export const GESTE = {
   //  vers la cle serruree state:lohnsaetze. Trace a la PERTE DE FOCUS.
   //
   //  ============================================================
-  //  POURQUOI CE GESTE N ECRIT PLUS RIEN, ET RETIENT SON VERT.
+  //  24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — CE QUE L ECRAN DIT
+  //  DESORMAIS, ET CE QUE CE GESTE EN FAIT.
   //
-  //  Il posait un Festsatz de 12,50 €/h sur une colonne de fonction dite
-  //  « etrangere a cet homme ». Cette qualite-la ne venait pas de l ecran :
-  //  elle venait de `datensatz.json`, le SEMIS de la campagne. Le staging, lui,
-  //  a vecu quatorze jours : il suffit qu une fonction ait ete ajoutee a cet
-  //  homme entre-temps pour que la colonne jugee etrangere soit une fonction
-  //  qu il exerce vraiment — et que sa case soit vide PRECISEMENT parce qu il y
-  //  touche son Grundlohn. `setLohnSatz` y ecrit alors un taux explicite, et
-  //  `satzHerkunft` (lib/lohn.js) bascule de « zusammengesetzt » a « fest » :
-  //  12,50 €/h remplacent son Grundlohn — Funktionszusatz compris — pour CHAQUE
-  //  Schicht de cette fonction, dans tous les mois ouverts, et de la vers le
-  //  Lohn-Monat, le Nachweis, le DATEV, le bandeau de cout du plan et la
-  //  Statistik.
+  //  Il posait un Festsatz sur une colonne de fonction sans savoir si
+  //  l homme l exerce vraiment : `setLohnSatz` y ecrit alors un taux
+  //  explicite, et `satzHerkunft` (lib/lohn.js) bascule de « zusammengesetzt »
+  //  a « fest » — le Festsatz remplace son Grundlohn (Funktionszusatz compris)
+  //  pour CHAQUE Schicht de cette fonction, dans tous les mois ouverts, et de
+  //  la vers le Lohn-Monat, le Nachweis, le DATEV et la Statistik. Poser ce
+  //  Festsatz a l aveugle restait donc dangereux — mais la table des
+  //  Stundensätze rend maintenant, SOUS le nom de chaque homme, les fonctions
+  //  que `funktionenVon` (Verwaltung) lui connait (LohnBereich.jsx, div
+  //  `.fn-liste`) : ce geste les LIT, choisit un homme du BLOC (m01 d abord,
+  //  sinon le premier homme de la table qui en exerce au moins une) et POSE
+  //  sur une des SIENNES — jamais une colonne etrangere.
   //
-  //  ET L ECRAN NE SAIT PAS DIRE. La table « STUNDENSÄTZE » rend les MEMES
-  //  colonnes (FUNKTIONEN, le catalogue entier) pour les quinze hommes, et la
-  //  cellule du nom ne porte ni liste ni titre : aucune ligne de cet onglet ne
-  //  dit quelles fonctions CET homme exerce. Une case vide ne le dit pas non
-  //  plus — c est exactement l ambiguite qui rendait le geste dangereux.
-  //
-  //  Donc : on LIT (les colonnes, la ligne, le Grundlohn, l etat des cases),
-  //  on NOMME ce qui manque, et on rend BLOCKED. Un BLOCKED honnete vaut mieux
-  //  qu un vert paye par le Grundlohn d un homme de la campagne. Ce qu il
-  //  faudrait pour rouvrir ce geste est ecrit dans le motif, pour le pupitre.
+  //  LA COLONNE PRECISE, ET LA PORTE DE RETOUR. Parmi les fonctions de
+  //  l homme choisi, on prefere celle dont la case est encore VIDE : le
+  //  retrait redevient alors la preuve d une ABSENCE (satzHerkunft retombe
+  //  sur « zusammengesetzt »), jamais la restauration approximative d une
+  //  vraie valeur de paie. `LohnBereich.jsx#setLohnSatz` pose "" au vidage —
+  //  jamais un mot « Standard » — et c est exactement ce que ce geste relit.
+  //  S il n existe AUCUN homme qui exerce une fonction dans la table, le
+  //  geste rend BLOCKED : il ne devine toujours rien sans preuve a l ecran.
   //  ============================================================
   // ------------------------------------------------------------
   "lohn-stundenloehne": async (page, o) => {
     const nav = await zuKonditionen(page, o);
     if (!nav.ok) return { statut: "BLOCKED", lu: null, grund: nav.grund };
 
-    const zelle = await page.evaluate(({ nom }) => {
+    // Le nom REEL d une cellule : son PREMIER noeud texte — jamais le
+    // div.fn-liste qui le suit desormais dans la meme <td>, sous peine de
+    // comparer « Petra Ohm 100 SI, 325 BÜP » a « Petra Ohm ».
+    const tabelle = await page.evaluate(({ nomPrefere }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zellenName = (td) => {
+        if (!td) return "";
+        for (const node of td.childNodes) {
+          if (node.nodeType === 3 && n(node.textContent)) return n(node.textContent);
+        }
+        return n(td.innerText);
+      };
       const t = document.querySelector(".kf-lt.stk table.tbl.loehne");
       if (!t) return { ok: false, grund: "la table des Stundensätze (table.tbl.loehne) est absente" };
       const kopf = [...t.querySelectorAll("thead th")].map((th) => n(th.getAttribute("title") || th.innerText));
-      const zeilen = [...t.querySelectorAll("tbody tr")];
-      const zeile = zeilen.find((tr) => n((tr.querySelector("td.b") || {}).innerText) === n(nom))
-        || zeilen.find((tr) => n((tr.querySelector("td.b") || {}).innerText).startsWith(String(nom).split(" ")[0]));
-      if (!zeile) {
-        return { ok: false, grund: `aucune ligne pour ${nom} dans la table des Stundensätze`, namen: zeilen.slice(0, 5).map((tr) => n((tr.querySelector("td.b") || {}).innerText)) };
-      }
-      const nameZelle = zeile.querySelector("td.b");
-      const felder = [...zeile.querySelectorAll("input.inp.cell.lohn")];
-      // index 0 = « Std. » (le Grundlohn) ; les suivants sont les FONCTIONS,
-      // dans l ordre des en-tetes (th title = le libelle officiel).
+      // index 0 = « Mitarbeiter », index 1 = « Std. » (le Grundlohn) ; les
+      // suivants sont les FONCTIONS, dans l ordre des en-tetes.
       const fnKopf = kopf.slice(2);
-      // Ce qu on cherche, et qu on ne trouve pas : un endroit de CETTE ligne
-      // qui NOMME les fonctions de cet homme. Si la maison en pose un un jour
-      // (un title, un aria-label, une liste), il se lira ici.
-      const hinweis = n((nameZelle || {}).getAttribute ? (nameZelle.getAttribute("title")
-        || nameZelle.getAttribute("aria-label") || nameZelle.getAttribute("data-funktionen") || "") : "");
+      const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => {
+        const nameZelle = tr.querySelector("td.b");
+        const fnDiv = nameZelle && nameZelle.querySelector(".fn-liste");
+        const fnListe = fnDiv ? n(fnDiv.innerText).split(",").map((x) => x.trim()).filter(Boolean) : [];
+        const felder = [...tr.querySelectorAll("input.inp.cell.lohn")];
+        const exerces = fnListe
+          .map((code) => ({ code, index: fnKopf.indexOf(code) }))
+          .filter((x) => x.index >= 0)
+          .map((x) => ({ ...x, wert: String((felder[x.index + 1] || {}).value || "") }));
+        return { name: zellenName(nameZelle), funktionen: fnListe, exerces };
+      });
+      if (!zeilen.length) return { ok: false, grund: "aucune ligne dans la table des Stundensätze" };
+      const mitFonction = zeilen.filter((z) => z.exerces.length);
+      if (!mitFonction.length) {
+        return { ok: false,
+          grund: `aucun homme de la table (${zeilen.length} lignes) n exerce de fonction — impossible de choisir une colonne sans deviner`,
+          zeilen: zeilen.map((z) => ({ name: z.name, funktionen: z.funktionen })) };
+      }
+      // Le BLOC d abord (m01) ; a defaut, le premier homme qui exerce une
+      // fonction. Dans SES fonctions, on prefere celle dont la case est
+      // VIDE — voir l en-tete de ce geste pour le pourquoi de la preference.
+      const ordre = [...mitFonction].sort((a, b) => (a.name === nomPrefere ? -1 : b.name === nomPrefere ? 1 : 0));
+      let choix = null;
+      for (const z of ordre) {
+        const vide = z.exerces.find((e) => e.wert === "");
+        if (vide) { choix = { zeile: z, ...vide }; break; }
+      }
+      if (!choix) { const z = ordre[0]; choix = { zeile: z, ...z.exerces[0] }; }
       return {
         ok: true,
-        zeile: n((nameZelle || {}).innerText),
-        grundlohn: String((felder[0] || {}).value || ""),
-        spalten: fnKopf,
-        besetzte_spalten: fnKopf.map((label, i) => ({ spalte: label, wert: String((felder[i + 1] || {}).value || "") }))
-          .filter((x) => x.wert !== ""),
-        funktionen_am_schirm: hinweis || null,
+        zeile: choix.zeile.name,
+        du_bloc: choix.zeile.name === nomPrefere,
+        fonctions_de_cet_homme: choix.zeile.funktionen,
+        fonction_choisie: choix.code,
+        colonne: choix.index,
+        valeur_avant: choix.wert,
+        fnKopf,
         zeilen_im_bild: zeilen.length,
       };
-    }, { nom: MA_NOM });
-    if (!zelle.ok) return { statut: "BLOCKED", lu: zelle, grund: zelle.grund };
+    }, { nomPrefere: MA_NOM });
+    if (!tabelle.ok) return { statut: "BLOCKED", lu: tabelle, grund: tabelle.grund };
+
+    const holen = { art: "loehne", zeile: tabelle.zeile, index: tabelle.colonne + 1 };
+    const original = String(tabelle.valeur_avant || "");
+    const PROBE = String((Number(original) || 0) + 30.5);
+
+    const setzen = await feldSetzen(page, holen, PROBE);
+    if (!setzen.ok) return { statut: "BLOCKED", lu: { tabelle, original }, grund: `pose impossible : ${setzen.grund}` };
+    await warten(1200);
+    const toastsNachSetzen = await toastsLesen(page);
+
+    const wieder = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug = flugHindernis(wieder, "la survie du Festsatz au rechargement");
+    if (flug) return mitLu(flug, { tabelle, original, gesetzt: PROBE, toasts: toastsNachSetzen });
+    if (!wieder.zurueck.ok) return { statut: "BLOCKED", lu: { tabelle, original, setzen, toasts: toastsNachSetzen }, grund: `apres le rechargement : ${wieder.zurueck.grund}` };
+
+    const gelesen = await bisWahr(() => feldLesen(page, holen), (v) => v != null, 20);
+    const nachLaden = gelesen.wert;
+    if (Number(nachLaden) !== Number(PROBE)) {
+      const err = fehlerToast(toastsNachSetzen);
+      return {
+        statut: "FAIL",
+        lu: { tabelle, original, gesetzt: PROBE, nach_dem_neuladen: nachLaden, toasts_nach_dem_setzen: toastsNachSetzen },
+        grund: `le Festsatz pose sur « ${tabelle.zeile} » / « ${tabelle.fonction_choisie} » ne survit pas au rechargement : l ecran rend « ${nachLaden} » au lieu de « ${PROBE} »${err ? ` — l ecran avait dit : « ${err.text} »` : " — aucun toast d erreur au moment de la pose"}`,
+      };
+    }
+
+    // LA PORTE DE RETOUR : le champ retrouve sa valeur d avant — "" dans le
+    // cas prefere (une ABSENCE), sinon la vraie valeur qu il portait deja.
+    const zurueck = await feldSetzen(page, holen, original);
+    await warten(1200);
+    const toastsNachZurueck = await toastsLesen(page);
+    const wieder2 = await neuLadenUndZurueck(page, o, "konditionen");
+    const flug2 = flugHindernis(wieder2, "la relecture du retour");
+    if (flug2) return mitLu({ ...flug2, statut: "FAIL" },
+      { tabelle, original, gesetzt: PROBE, nach_dem_neuladen: nachLaden, wieder_gesetzt: zurueck.ok ? "appele" : `non repose : ${zurueck.grund}`, toasts_nach_dem_zuruecksetzen: toastsNachZurueck });
+    if (!zurueck.ok || !wieder2.zurueck.ok) {
+      return {
+        statut: "FAIL",
+        lu: { tabelle, original, gesetzt: PROBE, nach_dem_neuladen: nachLaden, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `le Festsatz d essai n a pas pu etre retire : ${zurueck.ok ? `l onglet n a pas ete regagne (${wieder2.zurueck.grund})` : zurueck.grund}. Reste dans le monde : « ${PROBE} » a la place de « ${original || "(vide)"} » sur « ${tabelle.zeile} » / « ${tabelle.fonction_choisie} », a remettre a la main`,
+      };
+    }
+    const g2 = await bisWahr(() => feldLesen(page, holen), (v) => v === original, 20);
+    if (!g2.ok) {
+      return {
+        statut: "FAIL",
+        lu: { tabelle, original, gesetzt: PROBE, nach_dem_neuladen: nachLaden, wieder_gelesen: g2.wert, toasts_nach_dem_zuruecksetzen: toastsNachZurueck },
+        grund: `le Festsatz d essai n est pas retire : l ecran rend « ${g2.wert} » au lieu de « ${original || "(vide, l absence attendue)"} ». Reste dans le monde : « ${g2.wert} » sur « ${tabelle.zeile} » / « ${tabelle.fonction_choisie} », a remettre a la main`,
+      };
+    }
 
     return {
-      statut: "BLOCKED",
+      statut: "PASS",
       lu: {
-        mitarbeiter: zelle.zeile,
-        grundlohn_gelesen: zelle.grundlohn,
-        spalten: zelle.spalten,
-        besetzte_spalten: zelle.besetzte_spalten,
-        funktionen_am_schirm: zelle.funktionen_am_schirm,
-        zeilen_im_bild: zelle.zeilen_im_bild,
-        gelesen_ohne_zu_beruehren: "aucune ecriture : la table a ete lue, rien n a ete pose",
+        mitarbeiter: tabelle.zeile,
+        mitarbeiter_du_bloc: tabelle.du_bloc,
+        fonctions_de_cet_homme: tabelle.fonctions_de_cet_homme,
+        fonction_choisie: tabelle.fonction_choisie,
+        valeur_avant: original,
+        gesetzt: PROBE,
+        nach_dem_neuladen: nachLaden,
+        wieder_gelesen_apres_retrait: g2.wert,
+        colonnes_de_la_table: tabelle.fnKopf,
+        lignes_dans_la_table: tabelle.zeilen_im_bild,
+        toasts_apres_pose: toastsNachSetzen,
+        toasts_apres_retrait: toastsNachZurueck,
       },
-      grund: `l onglet Konditionen ne dit pas quelles fonctions « ${zelle.zeile} » exerce : la table des Stundensätze rend les ${zelle.spalten.length} memes colonnes pour les ${zelle.zeilen_im_bild} hommes, et la cellule du nom ne porte aucune liste. Poser un Festsatz sur une colonne qu il exerce remplacerait son Grundlohn (satzHerkunft passerait de « zusammengesetzt » a « fest », Funktionszusatz compris) pour chacune de ses Schichten de ce code, dans tous les mois ouverts — donc dans le Lohn-Monat, le Nachweis, le DATEV et la Statistik. Ce geste n ecrit donc rien. Pour le rouvrir il faut que l ecran nomme les fonctions de l homme (fiche Personal lisible par ce profil, ou la liste posee sur la ligne)`,
+      grund: "",
     };
   },
 

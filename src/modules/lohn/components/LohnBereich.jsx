@@ -52,6 +52,14 @@ import { verwaltungRepository } from "../../verwaltung/repository.js";
 // (voir le bloc de `lohnSperren`). `nichtPlanbar` n'a plus de lecteur ici : il
 // jugeait l'homme AUJOURD'HUI, la paie juge le mois qui a ete fait.
 import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
+// 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) : la table des
+// Stundensätze (STUNDENSÄTZE JE MITARBEITER & FUNKTION) rendait les mêmes
+// treize colonnes pour tout le monde, et la cellule du nom ne disait jamais
+// lesquelles cet homme exerce : poser un Festsatz au hasard écraserait son
+// Grundlohn sur une fonction qu'il ne tient peut-être jamais. `funktionenVon`
+// porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
+// lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
+import { funktionenVon } from "../../verwaltung/logic.js";
 import { useLohnKonfig } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
@@ -1545,6 +1553,13 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
 const spurVorher = {};
 function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
   const konfig = kf.konfig;
+  // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — les fonctions que
+  // chaque homme exerce, pour les nommer sous son nom au tableau des
+  // Stundensätze. Même clé de cache que `VerlaufTab` plus haut dans ce
+  // fichier (`["verwaltung", "lohnsperre"]`) : les deux onglets partagent
+  // la même lecture, jamais un second aller réseau si l'un des deux est
+  // déjà monté.
+  const vwQ = useQuery({ queryKey: ["verwaltung", "lohnsperre"], queryFn: () => verwaltungRepository.uebersicht() });
   // n°226 (TEST 46, famille du n°134) : CE panneau décide de la paie de tous —
   // grille n°104, %-Sätze, Pausen, Regeln, Konfig. Mesuré en production : sept
   // Vertragsarten portaient « urlaub:false » sans auteur, sans date, sans
@@ -1856,7 +1871,15 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                 production en porte, elles restent lisibles pour toujours. */}
             <tbody>{sd.mitarbeiter.map((m) => {
               const L = (sd.loehne || {})[m.id] || {};
-              return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
+              // 24.09.2026 (VT2609, BE|lohn|lohn-stundenloehne) — la liste
+              // que la cellule du nom ne portait jamais : les fonctions que
+              // CET homme exerce (Verwaltung › Unterlagenkasten › «
+              // Funktionen »), pour savoir sur QUELLE colonne un Festsatz
+              // aurait un effet réel. Vide tant que `vwQ` n'a pas répondu ou
+              // que personne ne lui en a assigné — le tableau reste lisible.
+              const fn = funktionenVon(m, vwQ.data && vwQ.data.maFunktionen);
+              return (<tr key={m.id}><td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}
+                <div className="hint fn-liste">{fn.length ? fn.join(", ") : tt("keine Funktion hinterlegt")}</div></td>
                 <td className="r" data-lbl={tt("Std.")}><input className="inp cell lohn" type="number" step="0.5" value={L.std ?? ""}
                   placeholder="—" {...spur(`std|${m.id}`, "grundlohn_geaendert", { mitarbeiter: m.name, einheit: "EUR/h" })}
                   onChange={(e) => setLohnSatz(m.id, "std", e.target.value)} /></td>

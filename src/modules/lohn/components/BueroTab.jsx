@@ -379,6 +379,33 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
     } catch (e) { toast && toast(e.message, "err"); }
   };
 
+  // ============================================================
+  //  24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — LA PORTE DE
+  //  RETOUR DE LA CARTE « Büro-Konditionen ». `konditionSetzen` (plus haut)
+  //  crée une clé qu'aucun bouton ne retirait (buero.js#konditionEntfernen,
+  //  section « LA PORTE QUE konditionSetzen N'A JAMAIS EUE ») : le ⚙ devant
+  //  le nom et la ligne « Zuletzt gesetzt » restaient pour toujours. Même
+  //  question que le « × » de la corbeille plus bas dans cet écran (frage(),
+  //  motif obligatoire) : le clic n'écrit rien, il pose la question ; la
+  //  porte écrit, et son propre refus (droit, mois clos) revient tel quel
+  //  dans le toast.
+  // ============================================================
+  const konditionEntfernenKlick = async () => {
+    const km = (sd.mitarbeiter || []).find((x) => x.id === kForm.maId);
+    const a = await frage({ gefahr: true,
+      titel: tt("Büro-Kondition entfernen?"),
+      text: km ? km.name : kForm.maId,
+      details: tt("Der Mitarbeiter fällt auf den Stundenlohn (Grundlohn) zurück: kein Fixgehalt, keine Soll-Stunden mehr."),
+      okLabel: tt("Kondition entfernen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
+    if (!a || !a.ok) return;
+    try {
+      await bueroRepository.konditionEntfernen(kForm.maId, wer, a.text, monat);
+      setKForm({ maId: kForm.maId, modus: "stunden", fixgehalt: "", stundenTag: "", stundenWoche: "", stundenMonat: "", notiz: "" });
+      toast && toast(tt("Büro-Kondition entfernt"));
+    } catch (err) { toast && toast(err.message, "err"); }
+  };
+
   const kWahl = (maId) => {
     const k = bkonfig[maId] || {};
     setKForm({ maId, modus: k.modus || "stunden",
@@ -469,6 +496,12 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
                 <div className="fakt">
                   <button className="btn-mini" onClick={konditionSpeichern}>{tt("Speichern")}</button>
+                  {/* 24.09.2026 (VT2609, BE|lohn|lohn-buero-konditionen) — ne se
+                      rend que si une condition existe déjà pour cet homme : la
+                      question porte sur ce qui EST posé, jamais sur du vide. */}
+                  {kForm.maId && bkonfig[kForm.maId] &&
+                    <button className="btn-mini red" data-testid="buero-kondition-entfernen"
+                      onClick={konditionEntfernenKlick}>✕ {tt("Kondition entfernen")}</button>}
                 </div>
               </div>
               {kForm.maId && bkonfig[kForm.maId] &&

@@ -484,6 +484,9 @@ const _roh = {
   // COURANT — une condition posée aujourd'hui vaut pour aujourd'hui. On ne
   // ferme rien de plus : les mois passés déjà clos gardent leur PHOTO
   // (K-1675), c'est le mois vivant qu'on protège.
+  // @rueckweg konditionEntfernen — 24.09.2026 (VT2609, BE|lohn|
+  // lohn-buero-konditionen) : la clé posée ici ne restait pour toujours
+  // que faute d'une porte pour la retirer (Gate Sweep, RÜCKWEG).
   async konditionSetzen(maId, patch, akteur, monat = null) {
     if (!maId) throw new Error("Mitarbeiter ist Pflicht");
     const m = String(monat || "").trim() || laufenderMonat();
@@ -498,6 +501,44 @@ const _roh = {
       details: { stundenTag: neu.stundenTag, stundenWoche: neu.stundenWoche, stundenMonat: neu.stundenMonat } });
     try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
     return neu;
+  },
+
+  // ============================================================
+  //  24.09.2026 — LA PORTE QUE `konditionSetzen` N'A JAMAIS EUE (VT2609,
+  //  BE|lohn|lohn-buero-konditionen). `konditionSetzen` ne fait que fusionner
+  //  un patch dans `state:bueroKonfig` : posée sur un homme qui n'en portait
+  //  aucune, la clé y reste pour toujours — rien dans ce dépôt ne la retire
+  //  (le ⚙ devant son nom et la ligne « Zuletzt gesetzt » ne partent jamais).
+  //  Même verrou, même trace que les six écritures voisines de ce fichier :
+  //  `wennOffen` avant d'écrire, motif obligatoire (même garde que
+  //  `pruefungAufheben`), journal, cache invalidé. QUEL MOIS ? Celui où la
+  //  condition cesse de valoir — comme pour `konditionSetzen`, le mois
+  //  COURANT à défaut d'un mois nommé.
+  //
+  //  LE DROIT SE LIT COMME CELUI DE `konditionSetzen` : ni l'une ni l'autre
+  //  ne reçoit de `rolle`/`schreibRechte` en argument — les deux s'en
+  //  remettent à la garde de session posée sur TOUT ce dépôt (`wache:
+  //  torWache("buero")`, plus bas dans ce fichier), qui refuse déjà tout
+  //  profil hors du domaine « buero » avant que ce corps ne s'exécute.
+  //  Ajouter ici un second contrôle, différent de celui du frère qu'elle
+  //  défait, ferait diverger deux portes qui posent la MÊME matière.
+  // ============================================================
+  async konditionEntfernen(maId, akteur, grund, monat = null) {
+    if (!maId) throw new Error("Mitarbeiter ist Pflicht");
+    if (!grund || !String(grund).trim()) throw new Error(tt("Grund ist Pflicht"));
+    const m = String(monat || "").trim() || laufenderMonat();
+    await wennOffen(m);
+    const alt = await _roh.konfigListe();
+    const vorher = alt[maId] || null;
+    if (!vorher) throw new Error("Keine Kondition vorhanden");
+    const neu = { ...alt };
+    delete neu[maId];
+    await sSet(BUERO_KONFIG_KEY, neu);
+    await logEreignis({ domaene: "lohn", aktion: "buero_kondition_entfernt", akteur: akteur || "Lohnbüro",
+      ref: maId, grund: String(grund).trim(),
+      vorher: JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }), nachher: null });
+    try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
+    return true;
   },
 
   // ---------- Bloc 15 : « clôturer le mois » ----------
