@@ -126,7 +126,10 @@ describe("Audit §B · 🗑 Fahrt : une corbeille cesse d'être gardée comme du
   it("ce qui protège vraiment reste : rouge, motif obligatoire, Fahrt nommée", () => {
     expect(boite, "la gravité").toMatch(/gefahr: true/);
     expect(boite, "le motif obligatoire").toMatch(/pflicht: true/);
-    expect(boite, "l'objet nommé").toMatch(/text: `\$\{f\.datum \|\| ""\} · \$\{f\.fahrer \|\| f\.id\}`/);
+    // 24.09.2026 : l'ancienne forme `${f.fahrer || f.id}` rendait TOUJOURS
+    // l'UUID (`f.fahrer` n'existe pas sur la Fahrt de l'écran) — l'objet
+    // n'était nommé qu'en apparence. Il l'est maintenant comme sur sa carte.
+    expect(boite, "l'objet nommé").toMatch(/text: `\$\{f\.datum \|\| ""\} · \$\{f\.baustelle \|\| "—"\} · \$\{f\.fahrerName \|\| "—"\}`/);
     expect(boite, "n°145 — la boîte nomme son acte").toMatch(/okLabel: tt\("In den Papierkorb legen"\)/);
   });
 });

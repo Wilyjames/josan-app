@@ -394,9 +394,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                     }}>
                     ↩ {m.name || m.maId}</button>))}
                 <button className="btn-ghost sm" onClick={async () => {
+                  // 24.09.2026 — la boîte NOMME la Fahrt comme sa carte (Baustelle,
+                  // conducteur) : `f.fahrer` n'existe pas sur la Fahrt de l'écran,
+                  // elle retombait toujours sur l'UUID (mesuré sur le staging).
                   const a = await frage({
                     titel: tt("Fahrt wirklich löschen?"),
-                    text: `${f.datum || ""} · ${f.fahrer || f.id}`, gefahr: true,
+                    text: `${f.datum || ""} · ${f.baustelle || "—"} · ${f.fahrerName || "—"}`, gefahr: true,
                     // ============================================================
                     //  04.09.2026, règle (1) de Wilfrid · audit §B — LA
                     //  CORBEILLE ÉTAIT GARDÉE PLUS SÉVÈREMENT QUE LE DÉFINITIF.
