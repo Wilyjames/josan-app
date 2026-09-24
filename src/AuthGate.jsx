@@ -142,9 +142,10 @@ const CSS = `
 @media (pointer:fine){.jg-recht{min-height:30px;line-height:30px}}
 .jg-recht:hover{color:#fff}
 /* 24.09.2026 — la page d installation (public/download/index.html) : un lien de
-   plus au pied, comme les deux pages legales. Dans l app DEJA installee
-   (fenetre sans navigateur), il n a plus rien a offrir : il disparait. */
-@media (display-mode: standalone){.jg-app{display:none}}
+   plus au pied, comme les deux pages legales. Il reste visible AUSSI dans l app
+   deja installee (Wilfrid, 24.09 : « sur la version mobile je ne vois pas App
+   installieren ») : on y partage le lien et le QR code, on y prend le programme
+   pour le PC. La page reconnait l app installee et le dit. */
 .jg-mobile-credit{display:none}
 .jg-lang{position:absolute;top:14px;right:14px;z-index:3;min-height:44px;padding:6px 10px;border-radius:10px;
   border:1px solid rgba(255,255,255,.18);background:rgba(10,21,35,.55);color:#D9E1EA;
