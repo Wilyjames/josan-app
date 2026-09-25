@@ -112,6 +112,20 @@ async function sol() {
   dire(`racine   : ${REPO}`);
   if (!existsSync(BE_SCHLUSS)) stop(`be-schluss.mjs est introuvable sous ${REPO} : mauvaise racine de dépôt`);
 
+  //  25.09.2026 — UNE FUSION INACHEVÉE N'EST PAS UN ARBRE DE TRAVAIL. Un
+  //  `git pull` qui ouvre son éditeur et qu'on ferme laisse la fusion en
+  //  cours : les fichiers en conflit apparaissent dans `git status
+  //  --porcelain` comme les autres, et le pupitre les indexerait sans le
+  //  savoir. Il refuse donc avant de regarder quoi que ce soit, et nomme les
+  //  deux issues — terminer, ou abandonner.
+  for (const [marque, quoi] of [["MERGE_HEAD", "une fusion"], ["rebase-merge", "un rebase"],
+    ["rebase-apply", "un rebase"], ["CHERRY_PICK_HEAD", "un cherry-pick"], ["REVERT_HEAD", "un revert"]]) {
+    if (!existsSync(join(REPO, ".git", marque))) continue;
+    stop(`${quoi} est en cours dans ce dépôt : rien n'est indexé tant qu'elle n'est pas finie.\n`
+      + `        La terminer, SANS rouvrir l'éditeur :  git commit --no-edit\n`
+      + `        Ou l'abandonner entièrement :          git merge --abort`);
+  }
+
   const branche = git(["rev-parse", "--abbrev-ref", "HEAD"], { muet: true }).sortie.trim();
   dire(`branche  : ${branche}`);
 
