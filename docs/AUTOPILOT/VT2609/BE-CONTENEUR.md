@@ -193,7 +193,9 @@ comptes à poser sont donc **sept**, pas trois : `lohn,fuhrpark,material,m01,m02
 Le tour a été joué (`be-treiben --profile lohn,fuhrpark,material`, `138a100a`) : **405 → 408
 sur 469**. Cinq ont verdi — `lohn-buero-konditionen`, `material-annahme-korrigieren`,
 `material-etiketten-qr-einzel`, `fuhrpark-anfrage-beantworten`, `fuhrpark-qr-selfservice-ma`
-— huit sont restées rouges, et **deux PASS ont été perdus**. Solde : +3, pas +13.
+— huit sont restées rouges. L'écran affiche +3 et non +5 : deux PASS tombent dans le même
+commit, mais ils ne viennent pas de ce tour (voir plus bas — ce sont des lignes de la veille
+entrées par un `git add` en bloc). **Le tour lui-même : +5, aucune régression.**
 
 **LA LEÇON : UN TOUR ÉTROIT CASSE LES CHAÎNES DE SEMENCE.** Six des huit rouges ne sont pas
 des défauts, ce sont des préconditions, et elles nomment des profils qui n'étaient PAS du
@@ -211,14 +213,26 @@ ajoute « 2026-10 est OUVERT — rien à rouvrir, c'est l'état sain ». Elles n
 la fenêtre destructrice (étape 5). Les compter dans un lot de rejeu était une erreur de
 lecture : **un BLOCKED qui protège le monde n'est pas un rouge à reprendre.**
 
-**LES DEUX PASS PERDUS : LE PHÉNOMÈNE DE `a26e7f8c`, TROISIÈME FOIS.**
-`mitarbeiter-kraftstoff-beleg` (BLOCKED : « la semence de la chaîne A n'est pas déposée » —
-elle vient de `kraftstoff`, absent du tour) et `mitarbeiter-fahrzeug` (FAIL). Le conducteur les
-a rejouées pour SEMER `fuhrpark-anfrage-beantworten`, leur propre précondition manquait, et le
-verdict de semence a écrasé leur PASS. `a26e7f8c` (24.09, 22 h 05) nommait déjà ces deux ancres
-et prétendait l'empêcher ; **son correctif est sur la tête et n'a pas tenu.** Corollaire
-pratique : ne jouer un profil qu'accompagné des profils dont ses semences dépendent, ou
-accepter de payer des verts déjà acquis.
+**LES DEUX PASS PERDUS NE VIENNENT PAS DE CE TOUR — ET C'EST UN PIÈGE DE CONSIGNATION.**
+`mitarbeiter-kraftstoff-beleg` (BLOCKED) et `mitarbeiter-fahrzeug` (FAIL) ont l'air d'être
+tombés le 25.09. Ils n'y sont pour rien : le tour n'a joué que `lohn`, `fuhrpark` et
+`material`, et aucune liste `UMSPIELER` de ces trois-là ne nomme ces ancres. Leurs lignes
+portent `zeit: 2026-09-24T20:03:14Z` — le **tour 13** de la veille, celui que `a26e7f8c`
+(24.09, 22 h 05) décrit. Elles dormaient **non consignées** dans l'arbre de travail depuis
+deux heures, et un `git add docs/AUTOPILOT/VT2609/PROBE/` en bloc les a fait entrer dans le
+même commit que les nouvelles (cinq lignes au total : ces deux-là plus `mitarbeiter-push`,
+`mitarbeiter-erstlogin`, `mitarbeiter-sans-fiche`, déjà rouges).
+
+Donc `a26e7f8c` n'a pas failli : il a corrigé le CODE deux minutes après ces lignes, et un
+correctif de code ne répare pas une ligne déjà écrite sur le disque. **Le tour du 25.09 a rendu
++5 sans aucune régression** ; le −2 est comptable.
+
+Deux règles en sortent. D'abord : avant de consigner un tour, **regarder les `zeit` des lignes
+qu'on indexe** — un registre non consigné garde les verdicts de tous les tours précédents, et
+`git add` d'un dossier entier les publie sans le dire. Ensuite : ces deux ancres ne se réparent
+pas en retirant leurs lignes — le dernier verdict vaut, et personne ne corrige un taux en
+éditant un fichier. Elles attendent un vrai rejeu de `mitarbeiter`, que le garde de `a26e7f8c`
+protégera cette fois, ou le tour de confirmation qui rejoue les 469 sans `--nur-offen`.
 
 **ET UNE RECETTE SE TROMPE DE REMÈDE.** `fuhrpark-panne-melden-ma` (FAIL) conclut : « le paquet
 servi bat encore son titre sur `fz.modell` — déployer le correctif `fz.name` avant de rejouer ».
