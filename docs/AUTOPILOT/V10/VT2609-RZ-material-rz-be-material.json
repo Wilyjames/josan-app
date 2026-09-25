@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:05:01.491Z",
+  "joue_le": "2026-09-24T20:53:57.553Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,18 +20,14 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "SAAT|material|ma-uebergabe-saat · Semoir ma-uebergabe-saat (hors des 469) : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "10 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "SAAT|material|ma-uebergabe-saat-quittung · Semoir ma-uebergabe-saat-quittung (hors des 469) : BLOCKED — 1 remise(s) d essai « BE-MAT4-UEB 2026-10-07 » attendent encore la reponse de leur destinataire : la pose n est pas close"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,25 +39,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxti4659p8m6",
-            "servi": "CUeptk42",
+            "seite": "BnH6sHxA",
+            "marke": "muxthvkwewbc8",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CUeptk42",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 1887,
+          "seit_navigation_ms": 2588,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -78,83 +74,27 @@
           "gefragt": 1,
           "bekannt": 40
         },
-        "navi_wahl_planung_material": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 13
-        },
         "navi_wahl_planung_material_qr": {
           "wo": "data-view",
           "imGruppe": 7,
           "imMenu": 13
         },
-        "geste:SAAT|material|ma-uebergabe-saat": {
-          "statut": "PASS",
+        "geste:SAAT|material|ma-uebergabe-saat-quittung": {
+          "statut": "BLOCKED",
           "lu": {
-            "wiedergelesen": true,
-            "zeile": {
-              "i": 22,
-              "klasse": "",
-              "storniert": false,
-              "fehlgeschlagen": false,
-              "wann": "07.10.2026, 10:00",
-              "aktion": "➡ Ausgabe",
-              "marken": [],
-              "material": "BE-MAT4 Verlustprobe 2026-10-07",
-              "menge": "1",
-              "baustelle": "BE-EL2 Probekasten 2026-10-07",
-              "empfaenger": "M01 Jonas Weber",
-              "doku": "einsatzbereit · BE-MAT4-UEB 2026-10-07 erfasst von p-rolle-material@josan-test.invalid 📎 Foto öffnen",
-              "chips": [],
-              "knoepfe": [
-                {
-                  "text": "⚠ Nicht angekommen",
-                  "gesperrt": false
-                },
-                {
-                  "text": "↩ Storno",
-                  "gesperrt": false
-                },
-                {
-                  "text": "✎ Menge",
-                  "gesperrt": false
-                },
-                {
-                  "text": "✖ Verlust",
-                  "gesperrt": false
-                },
-                {
-                  "text": "💥 Schaden",
-                  "gesperrt": false
-                },
-                {
-                  "text": "🗑",
-                  "gesperrt": false
-                }
-              ]
-            },
-            "offen": 1
+            "offen": [
+              {
+                "wann": "07.10.2026, 10:00",
+                "baustelle": "BE-EL2 Probekasten 2026-10-07",
+                "empfaenger": "M01 Jonas Weber"
+              }
+            ]
           },
-          "grund": "",
+          "grund": "1 remise(s) d essai « BE-MAT4-UEB 2026-10-07 » attendent encore la reponse de leur destinataire : la pose n est pas close",
           "be": []
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 1.5,
-          "noch_in_flug": 0
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
+      "console_erreurs": [],
       "ladungen": 2
     }
   ],
@@ -167,7 +107,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.3,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -189,7 +129,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T18:59:12.000Z",
+    "echeance": "2026-09-24T21:51:53.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

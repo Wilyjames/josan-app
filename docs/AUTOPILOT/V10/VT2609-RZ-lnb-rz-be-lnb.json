@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:08:17.528Z",
+  "joue_le": "2026-09-24T20:04:18.370Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,7 +29,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : BLOCKED — quatre gestes de la fiche sont poses et relus (aufheben, Ein Kasten, Leistungszeitraum, Nach A-Nummer, chacun sur sa propre marque) ; TROIS ne se jouent pas HORS de la fenetre de la sequence finale, et l ancre ne se declare donc pas verte en tour ordinaire. ① « ✓ freigeben » et ② « ✕ verwerfen » (LnManagementView.jsx, « b.vorschlagOffen && darfFreigeben », depuis e95109a4) ne s offrent que sur une proposition MACHINE, que seule « belegPruefen » ecrit (src/modules/kraftstoff/repository.js, ancre « async function belegAutoZuordnen ») sur un Beleg sans Zuordnung : la faire naitre leve la Zuordnung d un Beleg de la campagne et rouvre sa Prüfung. ③ « 🗑 Datei löschen » rendrait la piece d essai injoignable. Les trois se jouent dans la fenetre (docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen), ou la restauration de la photo A est le retour."
+          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 14.8 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
         },
         {
           "ok": false,
@@ -37,13 +37,13 @@
         },
         {
           "ok": false,
-          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "10 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -57,23 +57,23 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxti5aka0dl8",
-            "servi": "CUeptk42",
+            "seite": "BnH6sHxA",
+            "marke": "muxti1nn4fkbr",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CUeptk42",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 8230,
+          "seit_navigation_ms": 6966,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -192,7 +192,7 @@
           "imMenu": 13
         },
         "geste:BE|lnb|lnb-tankbeleg": {
-          "statut": "BLOCKED",
+          "statut": "FAIL",
           "lu": {
             "vorbedingung": "Tankbeleg d essai cree au Baustellen-Postfach de « VT2609-B01 Frankfurt » (0,07 €, note « BE-LNB3 TB 2026-10-07 », 3 cible(s)) : ⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · LN-Management · 07.10.26 📎 öffnen 🗑",
             "aus_tour_vorher": false,
@@ -213,7 +213,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 1
+              "dauer_s": 5.9
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -232,11 +232,24 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 0.5
+              "dauer_s": 1.9
             },
-            "zeitraum": {
-              "knopf": "Zuordnen",
-              "angekuendigt": [
+            "fiche": {
+              "da": true,
+              "modus": "🗓 Leistungszeitraum",
+              "selects": [
+                {
+                  "i": 0,
+                  "gewaehlt": "Mo 05.10.26",
+                  "anzahl": 7
+                },
+                {
+                  "i": 1,
+                  "gewaehlt": "So 11.10.26",
+                  "anzahl": 7
+                }
+              ],
+              "betroffene": [
                 "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
                 "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
                 "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
@@ -270,119 +283,30 @@
                 "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
                 "🛠 BAUSTELLE 33 · 1 TAGE",
-                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
               ],
-              "kaesten": [
-                "🛠 Baustelle 33",
-                "🛠 BE-EL2 Anforderungskasten 2026-10-07",
-                "🛠 BE-EL2 LNB-Akzeptieren 2026-10-07",
-                "🛠 BE-EL2 LNB-Aufheben 2026-10-07",
-                "🛠 BE-EL2 LNB-Box-Quelle 2026-10-07",
-                "🛠 BE-EL2 LNB-Box-Ziel 2026-10-07",
-                "🛠 BE-EL2 LNB-Entkoppeln 2026-10-07",
-                "🛠 BE-EL2 LNB-Erhalten 2026-10-07",
-                "🛠 BE-EL2 LNB-Hochladen 2026-10-07",
-                "🛠 BE-EL2 LNB-Postfach 2026-10-07",
-                "🛠 BE-EL2 LNB-Rechnung 2026-10-07",
-                "🛠 BE-EL2 LNB-Tag-Quelle 2026-10-07",
-                "🛠 BE-EL2 LNB-Tag-Ziel 2026-10-07",
-                "🛠 BE-EL2 LNB-Zuruecknehmen 2026-10-07",
-                "🛠 BE-EL2 Probekasten 2026-10-07",
-                "🛠 BE-EL2 Zielkasten 2026-10-07",
-                "🛠 BE-S63-TL Probe-Kasten",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B02 Mannheim",
-                "🛠 VT2609-B02 Mannheim",
-                "🛠 VT2609-B02 Mannheim",
-                "🛠 VT2609-B02 Mannheim",
-                "🛠 VT2609-B03 Karlsruhe",
-                "🛠 VT2609-B03 Karlsruhe",
-                "🛠 VT2609-B03 Karlsruhe",
-                "🛠 VT2609-B03 Karlsruhe",
-                "🛠 VT2609-B04 Saarbrücken",
-                "🛠 VT2609-B04 Saarbrücken",
-                "🛠 VT2609-B04 Saarbrücken",
-                "🛠 VT2609-B04 Saarbrücken",
-                "🛠 VT2609-B05 Darmstadt",
-                "🛠 VT2609-B05 Darmstadt",
-                "🛠 VT2609-B05 Darmstadt",
-                "🛠 VT2609-B06 Nürnberg",
-                "🛠 VT2609-B06 Nürnberg",
-                "🛠 VT2609-B06 Nürnberg",
-                "🛠 VT2609-B07 Kaiserslautern",
-                "🛠 VT2609-B07 Kaiserslautern",
-                "🛠 VT2609-B07 Kaiserslautern"
-              ],
-              "notiz": "BE-LNB3 TB 2026-10-07 zeitraum",
-              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 zeitraum“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 0
+              "sendenText": "Zuordnen",
+              "sendenAus": false
             },
-            "anr": {
-              "knopf": "Zuordnen",
-              "a_nummer": "🔑 A-VT2609-9001 · 5 Baustellen",
-              "angekuendigt": [
-                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
-                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
-                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
-                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
-                "🛠 VT2609-B01 FRANKFURT · 1 TAGE"
-              ],
-              "kaesten": [
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt",
-                "🛠 VT2609-B01 Frankfurt"
-              ],
-              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 anr“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 0.5
-            },
-            "retrait_final": {
-              "knopf": "✕ aufheben",
-              "frage": "Zuordnung des Tankbelegs aufheben?",
-              "dauer_s": 0.5
-            },
-            "datei_loeschen": {
-              "gespielt": false,
-              "knopf_am_bildschirm": "🗑 Datei löschen",
-              "grund": "joue sur la piece d essai, « 🗑 Datei löschen » la rendrait injoignable (sans fichier elle quitte la liste du LN-Management, sans Zuordnung elle a deja quitte le dossier) : le lot ne pourrait plus la retirer et laisserait un Beleg orphelin dans state:fuelreq a chaque rejeu. Le retrait complet par le 🗑 du dossier appelle la MEME porte tankbelegDateiLoeschen en deuxieme maillon (BaustellenPostfach.jsx, chercher tankbelegDateiLoeschen), mais lui laisse la maison propre."
-            },
-            "verlauf": [
-              "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait final du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle-lnb@josan",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:01:02",
-              "⛽ Tankbeleg per Leistungszeitraum zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:57",
-              "⛽ Tankbeleg einem Baustellenkasten zugeordnet · VT2609-B01 Frankfurt „BE-LNB3 TB 2026-10-07 manuell“ · Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:",
-              "⛽ Tankbeleg-Zuordnung aufgehoben · VT2609-B01 Frankfurt Grund: BE-LNB3 lnb-tankbeleg retrait de la Zuordnung du Tankbeleg d essai 2026-10-07 · Tankbeleg p-rolle",
-              "⛽ Tankbeleg per A-Nummer zugeordnet Tankbeleg p-rolle-lnb@josan-test.invalid · 7.10.2026, 10:00:34"
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Tankbeleg per Zeitraum → 43 Baustellen ✓",
+                "zeit": 1791360113660
+              }
             ],
-            "freigeben_verwerfen": {
-              "am_bildschirm": "seulement sur une ligne « ⏳ » (proposition machine), jamais sur la piece d essai",
-              "beweis": "src/modules/ln/components/LnManagementView.jsx : « b.vorschlagOffen && darfFreigeben » ; src/modules/kraftstoff/repository.js : belegAutoZuordnen (automatisch: true, status « vorschlag »), appelee par belegPruefen",
-              "indiz_wortsuche": "« freigeb » / « verwerf » cherches dans les boutons de la carte — INDICE seulement, les libelles passent par tt()",
-              "knopfe_der_karte": [
-                "🛠 Baustellenkasten zuordnen",
-                "⬇ öffnen",
-                "🗑 Datei löschen"
-              ],
-              "gefunden": null,
-              "grund": "la proposition machine ne nait que de « ✓ Eingabe behalten » au Leitstand Kraftstoff, sur un Beleg sans Zuordnung dont l Anfrage porte une Schicht : la fabriquer touche un Beleg de la campagne, donc seulement dans la fenetre (BE-SCHLUSS.d/lnb.json)"
-            },
             "aufgeraeumt": "rerattachee au Kasten d essai, puis 🗑 du dossier confirme"
           },
-          "grund": "quatre gestes de la fiche sont poses et relus (aufheben, Ein Kasten, Leistungszeitraum, Nach A-Nummer, chacun sur sa propre marque) ; TROIS ne se jouent pas HORS de la fenetre de la sequence finale, et l ancre ne se declare donc pas verte en tour ordinaire. ① « ✓ freigeben » et ② « ✕ verwerfen » (LnManagementView.jsx, « b.vorschlagOffen && darfFreigeben », depuis e95109a4) ne s offrent que sur une proposition MACHINE, que seule « belegPruefen » ecrit (src/modules/kraftstoff/repository.js, ancre « async function belegAutoZuordnen ») sur un Beleg sans Zuordnung : la faire naitre leve la Zuordnung d un Beleg de la campagne et rouvre sa Prüfung. ③ « 🗑 Datei löschen » rendrait la piece d essai injoignable. Les trois se jouent dans la fenetre (docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen), ou la restauration de la photo A est le retour.",
+          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 14.8 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
           "be": [
             "lnb-tankbeleg"
           ]
@@ -463,6 +387,10 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
       "ladungen": 2
@@ -477,7 +405,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 1.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -499,7 +427,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T19:05:32.000Z",
+    "echeance": "2026-09-24T20:52:13.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T13:19:21.282Z",
+  "joue_le": "2026-09-24T20:52:46.004Z",
   "rapport": "VT2609-RZ-master-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-material",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil material)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,14 +20,14 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": false,
-          "phrase": "BE|material|material-etiketten-qr-einzel · QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je K : FAIL — l interrupteur n° 0 (« 🚧 Absperrung ») a ete allume par cette recette et N EST PAS revenu a false : le reglage du staging reste modifie pour la campagne (la mesure de la porte, elle, etait verte)"
+          "ok": true,
+          "phrase": "BE|material|material-etiketten-qr-einzel · QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je K : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -41,23 +41,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxthxeq0oei2",
-            "servi": "CHFQuPkj",
+            "seite": "BnH6sHxA",
+            "marke": "muxthxk5qxjsr",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CHFQuPkj",
-          "wie": "service worker au build de la page (CHFQuPkj)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4382,
+          "seit_navigation_ms": 3497,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -87,7 +87,22 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 4178,
+          "seit_navigation_ms": 18009,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_3": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 15366,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -100,7 +115,7 @@
           }
         },
         "geste:BE|material|material-etiketten-qr-einzel": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
             "etikettenKnopf": {
@@ -135,27 +150,140 @@
             "schalter": "🚧 Absperrung",
             "schalterVor": false,
             "schalterNachRechargement": true,
-            "schalterWiederhergestellt": {
-              "versucht": true,
-              "gelungen": false,
-              "gelesen": {
+            "ausgangslage": {
+              "schalter": "🚧 Absperrung",
+              "index": 0,
+              "alle": [
+                {
+                  "text": "🚧 Absperrung",
+                  "gehakt": false
+                },
+                {
+                  "text": "🚨 ATWS / Warnsysteme",
+                  "gehakt": false
+                },
+                {
+                  "text": "💻 IT & Technik",
+                  "gehakt": false
+                },
+                {
+                  "text": "🪑 Büromöbel & Ausstattung",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Sonstiges",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Sonstiges",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Sonstiges",
+                  "gehakt": false
+                },
+                {
+                  "text": "🚩 Signalmittel",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Sonstiges",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Sonstiges",
+                  "gehakt": false
+                },
+                {
+                  "text": "📦 Verbrauchsmaterial",
+                  "gehakt": false
+                },
+                {
+                  "text": "🔧 Werkzeug & Geräte",
+                  "gehakt": false
+                }
+              ],
+              "vorgefundenAn": []
+            },
+            "schalterAngeschaltet": {
+              "gewollt": true,
+              "schalter": "🚧 Absperrung",
+              "index": 0,
+              "budget_s": 180,
+              "versuche": 1,
+              "imFenster": {
+                "da": true,
+                "index": 0,
                 "text": "🚧 Absperrung",
-                "gehakt": true
+                "gehakt": true,
+                "an": true
               },
-              "grund": "l interrupteur n° 0 (« 🚧 Absperrung ») a ete allume par cette recette et N EST PAS revenu a false : le reglage du staging reste modifie pour la campagne"
-            }
+              "imFensterOk": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 2.1,
+                "inFlight": 0
+              },
+              "nachRechargement": {
+                "da": true,
+                "index": 0,
+                "text": "🚧 Absperrung",
+                "gehakt": true,
+                "an": true
+              },
+              "rang": 0,
+              "rangNachRechargement": 0,
+              "relesen": true,
+              "ok": true,
+              "grund": null,
+              "gewartet_s": 24.1
+            },
+            "schalterWiederhergestellt": {
+              "gewollt": false,
+              "schalter": "🚧 Absperrung",
+              "index": 0,
+              "budget_s": 240,
+              "versuche": 1,
+              "imFenster": {
+                "da": true,
+                "index": 0,
+                "text": "🚧 Absperrung",
+                "gehakt": false,
+                "an": false
+              },
+              "imFensterOk": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 2,
+                "inFlight": 0
+              },
+              "nachRechargement": {
+                "da": true,
+                "index": 0,
+                "text": "🚧 Absperrung",
+                "gehakt": false,
+                "an": false
+              },
+              "rang": 0,
+              "rangNachRechargement": 0,
+              "relesen": true,
+              "ok": true,
+              "grund": null,
+              "gewartet_s": 21.4
+            },
+            "hinweis": "l interrupteur a ete allume puis REMIS ETEINT, et les DEUX etats ont ete relus APRES RECHARGEMENT : cette decision change la facon dont tout un pan du Lager est compte"
           },
-          "grund": "l interrupteur n° 0 (« 🚧 Absperrung ») a ete allume par cette recette et N EST PAS revenu a false : le reglage du staging reste modifie pour la campagne (la mesure de la porte, elle, etait verte)",
+          "grund": "",
           "be": [
             "material-etiketten-qr-einzel"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 3
+      "ladungen": 4
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
@@ -164,7 +292,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.2,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -186,7 +314,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T14:19:22.000Z",
+    "echeance": "2026-09-24T21:26:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -206,12 +334,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

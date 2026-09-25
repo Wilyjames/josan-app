@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:07:19.611Z",
+  "joue_le": "2026-09-24T20:03:19.762Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -34,8 +34,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -49,23 +49,23 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxthz03jvbm9",
-            "servi": "CUeptk42",
+            "seite": "BnH6sHxA",
+            "marke": "muxti09c16aej",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CUeptk42",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 1603,
+          "seit_navigation_ms": 6074,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -227,7 +227,7 @@
               "relu_s": 0,
               "schreibungen": {
                 "ok": true,
-                "sekunden": 0,
+                "sekunden": 0.5,
                 "inFlight": 0
               },
               "ok": true
@@ -322,7 +322,7 @@
           },
           "schreibungen": {
             "ok": true,
-            "sekunden": 0,
+            "sekunden": 2.5,
             "inFlight": 0
           },
           "lu": {
@@ -431,7 +431,7 @@
           "fehlen": [],
           "ok": true,
           "grund": "",
-          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T180726), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
+          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260924T200324), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
         },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
           "statut": "BLOCKED",
@@ -502,7 +502,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 4.2,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -524,7 +524,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T18:49:42.000Z",
+    "echeance": "2026-09-24T20:35:24.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

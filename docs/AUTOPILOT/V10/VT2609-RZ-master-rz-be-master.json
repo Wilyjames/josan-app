@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:27:43.469Z",
+  "joue_le": "2026-09-24T20:26:03.163Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,16 +20,12 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|master|master-demo-globale-off · Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN : PASS"
+          "ok": false,
+          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — la porte est ouverte et lue (motif obligatoire, mot « WERKSRESET », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en dernier destructeur, photo A avant, restauration apres."
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-werksreset · Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine) : BLOCKED — la porte est ouverte et lue (motif obligatoire, mot « WERKSRESET », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet est ecrit et s arme par JOSAN_BE_WERKSRESET=1 : il demande son propre creneau, en dernier, decide par le pupitre."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264) — des lignes TROUVEES, que cette recette n a pas posees, et dont le nombre revient au milieu d une ligne de succes (altFormatBereinigt). La fiche ne promet l idempotence que des upserts. Le geste complet est ecrit et s arme par JOSAN_BE_BACKFILL=1, au creneau du pupitre, sur un staging dont il accepte l etat des tables."
+          "phrase": "BE|master|master-backfill-tables · Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : BLOCKED — l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264), et ecrit des tables de reference et le lien profiles.mitarbeiter_uuid : des lignes TROUVEES, que cette recette n a pas posees. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en premier destructeur, sous la photo A des tables, qui les rend apres la restauration de A."
         },
         {
           "ok": false,
@@ -93,7 +89,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : FAIL — la creation et le retrait ont bien eu lieu et survivent tous deux au rechargement, mais le journal ne porte pas leur trace : le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (2 avant, 2 apres, archive depliee : le compte est entier)"
+          "phrase": "BE|master|master-mitarbeiter-crud · Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter : FAIL — la creation et le retrait ont bien eu lieu et survivent tous deux au rechargement, mais le journal ne porte pas leur trace : le journal ne gagne que 0 ligne(s) « mitarbeiter_angelegt » au lieu de 1 (7 avant, 7 apres, archive depliee : le compte est entier) ; le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (3 avant, 3 apres, archive depliee : le compte est entier)"
         },
         {
           "ok": false,
@@ -105,7 +101,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — aucune ligne « personalakte_getrennt » neuve depuis 07.10.2026, 10:15 : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans `personalakteTrennen`, useEffect retire, promesse eteinte dans son .catch). CE QUI MANQUE pour un vert : un montage qui ait vraiment de la matiere sensible a deplacer — et il ne s en fabrique pas a l ecran, aucune porte n alimentant plus `state:verwaltung` en matiere sensible depuis le n°403"
+          "phrase": "BE|master|master-personalakte-trennen · Verwaltung › Personalakte trennen (migration automatique, PAS un bouto : BLOCKED — aucune ligne « personalakte_getrennt » neuve depuis 07.10.2026, 10:07 : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans `personalakteTrennen`, useEffect retire, promesse eteinte dans son .catch). CE QUI MANQUE pour un vert : un montage qui ait vraiment de la matiere sensible a deplacer — et il ne s en fabrique pas a l ecran, aucune porte n alimentant plus `state:verwaltung` en matiere sensible depuis le n°403"
         },
         {
           "ok": false,
@@ -114,8 +110,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -127,25 +123,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.6,
+          "s": 0,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxtoeok4wumc",
-            "servi": "CUeptk42",
+            "seite": "BnH6sHxA",
+            "marke": "muxti2ec6oy94",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CUeptk42",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3476,
+          "seit_navigation_ms": 10221,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -159,123 +155,13 @@
         },
         "bloc-be": {
           "profil": "master",
-          "gefragt": 22,
+          "gefragt": 21,
           "bekannt": 32
         },
         "navi_wahl_system_system_health": {
           "wo": "data-view",
           "imGruppe": 1,
           "imMenu": 62
-        },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 3786,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 62
-        },
-        "geste:BE|master|master-demo-globale-off": {
-          "statut": "PASS",
-          "lu": {
-            "vorbereitet": {
-              "demo_war_an": false,
-              "eingeschaltet_vorher": true
-            },
-            "keine_frage": true,
-            "demo_knopf_vorher": {
-              "text": "Demo AUSSCHALTEN",
-              "klassen": "btn-mini red",
-              "rot": true,
-              "aus": false,
-              "titel": null
-            },
-            "demo_knopf_nachher": {
-              "text": "Demo einschalten",
-              "klassen": "btn-mini",
-              "rot": false,
-              "aus": false,
-              "titel": null
-            },
-            "werksreset_wieder_offen": {
-              "text": "Werksreset ausführen",
-              "klassen": "btn-mini red",
-              "rot": true,
-              "aus": false,
-              "titel": null
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "Globale Demo AUS — alle sind zurück im echten Betrieb."
-              }
-            ],
-            "gewartet_s": 4.9,
-            "nach_neuladen": true,
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            },
-            "verlauf_gegenprobe": {
-              "wort": "zzz-BE-Lauf-master-Los-1-1790274937592",
-              "zahl": "0+ Einträge",
-              "zeilen": 0
-            },
-            "verlauf_an": {
-              "zahl": "2+ Einträge",
-              "label": "Demo-Modus eingeschaltet",
-              "zeilen": [
-                {
-                  "aktion": "Demo-Modus eingeschaltet",
-                  "zeit": "07.10.2026, 10:07",
-                  "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:07 ⚙ System Demo-Modus eingeschaltet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 🗑 ohne Namen — 149 Dateien ✎ Diese Eintragung richtigstellen"
-                },
-                {
-                  "aktion": "Demo-Modus eingeschaltet",
-                  "zeit": "07.10.2026, 10:03",
-                  "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:03 ⚙ System Demo-Modus eingeschaltet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 🗑 ohne Namen — 133 Dateien ✎ Diese Eintragung richtigstellen"
-                }
-              ]
-            },
-            "verlauf_aus": {
-              "zahl": "2+ Einträge",
-              "label": "Demo-Modus ausgeschaltet",
-              "zeilen": [
-                {
-                  "aktion": "Demo-Modus ausgeschaltet",
-                  "zeit": "07.10.2026, 10:07",
-                  "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:07 ⚙ System Demo-Modus ausgeschaltet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                },
-                {
-                  "aktion": "Demo-Modus ausgeschaltet",
-                  "zeit": "07.10.2026, 10:04",
-                  "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:04 ⚙ System Demo-Modus ausgeschaltet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                }
-              ]
-            },
-            "wieder_auf_diagnose": true
-          },
-          "grund": "",
-          "be": [
-            "master-demo-globale-off"
-          ]
         },
         "geste:BE|master|master-werksreset": {
           "statut": "BLOCKED",
@@ -311,9 +197,13 @@
             "vollbackup_zeile_vorher": "Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher: —",
             "vollbackup_zeile_nachher": "Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher: —",
             "nichts_bewegt": true,
-            "wie_scharf_stellen": "JOSAN_BE_WERKSRESET=1"
+            "wie_scharf_stellen": "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_WERKSRESET=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging",
+            "schluss": {
+              "phase": null,
+              "pupitre_arme": false
+            }
           },
-          "grund": "la porte est ouverte et lue (motif obligatoire, mot « WERKSRESET », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet est ecrit et s arme par JOSAN_BE_WERKSRESET=1 : il demande son propre creneau, en dernier, decide par le pupitre.",
+          "grund": "la porte est ouverte et lue (motif obligatoire, mot « WERKSRESET », ce qui reste, « Monat geschlossen → offen », la promesse du Vollbackup) puis ANNULEE : l executer effacerait le monde de la campagne VT2609 sur le staging (plan, Bestätigungen, LN, Belege, Chats, Protokolle et state:monatsabschluss — le septembre clos se rouvrirait), dont dependent les quatorze autres profils du bloc BE et l oracle. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en dernier destructeur, photo A avant, restauration apres.",
           "be": [
             "master-werksreset"
           ]
@@ -332,12 +222,21 @@
               "🩺 Bereitschaft prüfen",
               "🔎 v2-Rollen simulieren"
             ],
-            "wie_scharf_stellen": "JOSAN_BE_BACKFILL=1"
+            "wie_scharf_stellen": "dans la sequence finale seulement : be-schluss.mjs pose JOSAN_BE_BACKFILL=1 et JOSAN_V10_SCHLUSSSEQUENZ=spielen sur le staging, sous la photo A des tables",
+            "schluss": {
+              "phase": null,
+              "pupitre_arme": false
+            }
           },
-          "grund": "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264) — des lignes TROUVEES, que cette recette n a pas posees, et dont le nombre revient au milieu d une ligne de succes (altFormatBereinigt). La fiche ne promet l idempotence que des upserts. Le geste complet est ecrit et s arme par JOSAN_BE_BACKFILL=1, au creneau du pupitre, sur un staging dont il accepte l etat des tables.",
+          "grund": "l Edge Function « backfill » ne fait pas que des upserts : elle SUPPRIME les schichten de l ancien format (index.ts l.192-196), toutes les schichten d une semaine absentes du KV (l.290-296) et les zuweisungen de chaque Schicht (l.264), et ecrit des tables de reference et le lien profiles.mitarbeiter_uuid : des lignes TROUVEES, que cette recette n a pas posees. Le geste complet ne se joue que dans la sequence finale (decision de Wilfrid du 24.09, staging seulement) : be-schluss.mjs le place en premier destructeur, sous la photo A des tables, qui les rend apres la restauration de A.",
           "be": [
             "master-backfill-tables"
           ]
+        },
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 62
         },
         "geste:BE|master|master-backup-restaurer": {
           "statut": "BLOCKED",
@@ -364,11 +263,11 @@
               "♻ Aus Datei wiederherstellen"
             ],
             "karte_vorher": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen"
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt."
               ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "vorReset": null,
               "vorWiederherstellung": null,
               "rueckzeilen": [],
@@ -385,7 +284,7 @@
               "rueckzeilen": [],
               "anzahlRueckwege": 0
             },
-            "nichts_bewegt": false,
+            "nichts_bewegt": true,
             "nichts_bewegt_wie_gemessen": "relecture du MEME DOM, sans rechargement : elle etait deja vraie avant le geste — observation, pas preuve de non-destruction, et aucun verdict n en depend",
             "abbruchband": null,
             "ablehnungszweig": {
@@ -404,15 +303,15 @@
               "verlauf_zeilen": [
                 {
                   "aktion": "Wiederherstellung abgelehnt",
-                  "zeit": "07.10.2026, 10:08",
+                  "zeit": "07.10.2026, 10:00",
                   "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:08 ⚙ System Wiederherstellung abgelehnt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 💬 Datei ist kein gültiges JSON. ✎ Diese Eintragung richtigstellen"
+                  "ganz": "07.10.2026, 10:00 ⚙ System Wiederherstellung abgelehnt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 💬 Datei ist kein gültiges JSON. ✎ Diese Eintragung richtigstellen"
                 },
                 {
                   "aktion": "Wiederherstellung abgelehnt",
-                  "zeit": "07.10.2026, 10:07",
+                  "zeit": "07.10.2026, 10:08",
                   "bereich": "⚙ System",
-                  "ganz": "07.10.2026, 10:07 ⚙ System Wiederherstellung abgelehnt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 💬 Datei ist kein gültiges JSON. ✎ Diese Eintragung richtigstellen"
+                  "ganz": "07.10.2026, 10:08 ⚙ System Wiederherstellung abgelehnt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator 💬 Datei ist kein gültiges JSON. ✎ Diese Eintragung richtigstellen"
                 }
               ],
               "neue_zeile": true,
@@ -444,11 +343,11 @@
               "♻ Aus Datei wiederherstellen"
             ],
             "karte": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen"
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt."
               ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "vorReset": null,
               "vorWiederherstellung": null,
               "rueckzeilen": [],
@@ -481,11 +380,11 @@
               "♻ Aus Datei wiederherstellen"
             ],
             "karte": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen"
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt."
               ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
               "vorReset": null,
               "vorWiederherstellung": null,
               "rueckzeilen": [],
@@ -584,8 +483,8 @@
                 "marke": "LETZTES EREIGNIS"
               }
             ],
-            "karte_vorher": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
-            "karte_nachher": "💾 Letztes Vollbackup heruntergeladen: 10:06 · p-rolle-master@josan-test.invalid · 218 Einträge · 7 Wochen",
+            "karte_vorher": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+            "karte_nachher": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
             "nichts_bewegt": true,
             "nichts_bewegt_wie_gemessen": "relecture du MEME DOM, sans rechargement : elle etait deja vraie avant le geste — observation, pas preuve de non-destruction, et aucun verdict n en depend",
             "wie_scharf_stellen": "JOSAN_BE_DASHBOARDS_RESET=1"
@@ -833,30 +732,12 @@
             },
             "hinweise": [
               "Mehrere Profile für eine Person? Nicht dieselbe E-Mail erneut einladen (ein Konto pro E-Mail) — sondern unten beim Konto über „✎ Rollen“ mehrere Rollen zuweisen.",
-              "(du)",
+              "Lädt …",
               "Die Rolle wird sofort gespeichert. Wer die App gerade offen hat, sieht die Änderung beim nächsten Wechsel des Bildschirms."
             ],
-            "konten_kopf": [
-              "E-MAIL",
-              "ROLLE",
-              "STATUS",
-              ""
-            ],
-            "konten_anzahl": 25,
-            "konten_status": [
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "⏳ Eingeladen",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv",
-              "✓ Aktiv"
-            ],
+            "konten_kopf": null,
+            "konten_anzahl": null,
+            "konten_status": [],
             "wie_scharf_stellen": "JOSAN_BE_EINLADEN=1 et JOSAN_BE_EINLADEN_EMAIL=<adresse> (et, au choix, JOSAN_BE_EINLADEN_ROLLE=<code>)"
           },
           "grund": "la porte est atteinte et entierement lue (le champ e-mail, les 14 profils du selecteur — le master et tous les roles de Disposition que l app connait —, le bouton « Einladen », le hint qui interdit de reinviter une adresse, et la colonne Status de la liste des comptes) mais le geste n est PAS pose : inviter fait sortir un e-mail de la maison vers une adresse reelle, cree un compte permanent dans l Auth du staging avec un droit d entrer, et la fiche dit elle-meme qu une adresse deja invitee ne se reinvite jamais — la recette ne pourrait donc ni le reprendre ni le rejouer sans deposer un compte de plus a chaque passage, et le seul retour serait de SUPPRIMER un compte, ce que ce lot s interdit. Le geste complet est ecrit et s arme par JOSAN_BE_EINLADEN=1 avec JOSAN_BE_EINLADEN_EMAIL : c est au pupitre de choisir l adresse qu il accepte de bruler.",
@@ -1001,10 +882,41 @@
             "master-sperrregel"
           ]
         },
-        "ladewache_geschlossen_3": {
-          "geschlossen": true,
+        "sitzung_nachgeholt_1_nach_dem_neuladen": {
+          "noetig": true,
+          "lebt": true,
           "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 6774,
+          "s": 16.9,
+          "anzahl": 1,
+          "vorher": {
+            "zustand": "anmeldeformular",
+            "titel": "Deutsch · Français · English",
+            "magazin": {
+              "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+              "jeton_da": true,
+              "echeance": "2026-09-24T21:26:05.000Z",
+              "perime_a_l_heure_vraie": false,
+              "relevable": true,
+              "uhr": {
+                "seite": "2026-10-07T08:06:49.898Z",
+                "echt": "2026-09-24T20:32:58.359Z"
+              }
+            }
+          },
+          "zweite_chance": {
+            "versucht": true,
+            "lebt": true,
+            "grund": "session ouverte pour master (barre laterale a l'ecran apres 17 s)",
+            "sekunden": 16.8
+          },
+          "maison": "barre laterale",
+          "rolle": true,
+          "grund": ""
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 18522,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -1016,10 +928,10 @@
             "fenster": true
           }
         },
-        "ladewache_geschlossen_4": {
+        "ladewache_geschlossen_3": {
           "geschlossen": true,
           "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 6070,
+          "seit_navigation_ms": 2229,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -1042,17 +954,17 @@
             },
             "verlauf": {
               "angelegt": {
-                "ok": true,
+                "ok": false,
                 "wie": "ecart des compteurs (archive depliee)",
                 "mindest": 1,
-                "zuwachs": 1,
-                "neueKopf": 1,
+                "zuwachs": 0,
+                "neueKopf": 0,
                 "messbar": true,
                 "plafond": false,
-                "vorher": 5,
-                "nachher": 6,
+                "vorher": 7,
+                "nachher": 7,
                 "archivEntfaltet": true,
-                "grund": null
+                "grund": "le journal ne gagne que 0 ligne(s) « mitarbeiter_angelegt » au lieu de 1 (7 avant, 7 apres, archive depliee : le compte est entier)"
               },
               "entfernt": {
                 "ok": false,
@@ -1062,14 +974,14 @@
                 "neueKopf": 0,
                 "messbar": true,
                 "plafond": false,
-                "vorher": 2,
-                "nachher": 2,
+                "vorher": 3,
+                "nachher": 3,
                 "archivEntfaltet": true,
-                "grund": "le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (2 avant, 2 apres, archive depliee : le compte est entier)"
+                "grund": "le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (3 avant, 3 apres, archive depliee : le compte est entier)"
               }
             }
           },
-          "grund": "la creation et le retrait ont bien eu lieu et survivent tous deux au rechargement, mais le journal ne porte pas leur trace : le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (2 avant, 2 apres, archive depliee : le compte est entier)",
+          "grund": "la creation et le retrait ont bien eu lieu et survivent tous deux au rechargement, mais le journal ne porte pas leur trace : le journal ne gagne que 0 ligne(s) « mitarbeiter_angelegt » au lieu de 1 (7 avant, 7 apres, archive depliee : le compte est entier) ; le journal ne gagne que 0 ligne(s) « mitarbeiter_entfernt » au lieu de 1 (3 avant, 3 apres, archive depliee : le compte est entier)",
           "be": [
             "master-mitarbeiter-crud"
           ]
@@ -1109,12 +1021,12 @@
                   "zusatz": ""
                 },
                 {
-                  "wert": "127",
+                  "wert": "129",
                   "label": "DATEIEN AUS ANDEREN BEREICHEN",
                   "zusatz": "10.3 MB"
                 }
               ],
-              "gewartet_s": 18.2
+              "gewartet_s": 9.1
             },
             "wochen": [],
             "weitere": [
@@ -1278,7 +1190,7 @@
               "niemand_gewaehlt": false
             },
             "teil_wieder_zusammen": "1 piece(s) sur 1 portent une note (📝, elle vient de la Personalakte), 0 sont medicales (🔒)",
-            "bezugs_zeitpunkt": "07.10.2026, 10:15",
+            "bezugs_zeitpunkt": "07.10.2026, 10:07",
             "journal_vorher": {
               "zahl": 0,
               "text": "0+ Einträge",
@@ -1304,7 +1216,7 @@
             "nicht_am_bildschirm": "que `state:verwaltung` ne porte plus la part sensible (dateiId, fname, notiz, acces medicaux) ne se lit dans AUCUNE vue : aucune ecriture n en rend le contenu. Ce point reste au banc, il n est pas mesure ici",
             "warum_kein_verschoben_groesser_null_fabriziert": "aucune porte d ecran n alimente plus `state:verwaltung` en matiere sensible depuis le n°403 : `dokumentSpeichern` separe deja a l ecriture et `medizinischOeffnen` ecrit son journal directement dans la Personalakte. Fabriquer du travail pour la migration exigerait d ecrire dans la base, ce que le contrat interdit"
           },
-          "grund": "aucune ligne « personalakte_getrennt » neuve depuis 07.10.2026, 10:15 : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans `personalakteTrennen`, useEffect retire, promesse eteinte dans son .catch). CE QUI MANQUE pour un vert : un montage qui ait vraiment de la matiere sensible a deplacer — et il ne s en fabrique pas a l ecran, aucune porte n alimentant plus `state:verwaltung` en matiere sensible depuis le n°403",
+          "grund": "aucune ligne « personalakte_getrennt » neuve depuis 07.10.2026, 10:07 : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans `personalakteTrennen`, useEffect retire, promesse eteinte dans son .catch). CE QUI MANQUE pour un vert : un montage qui ait vraiment de la matiere sensible a deplacer — et il ne s en fabrique pas a l ecran, aucune porte n alimentant plus `state:verwaltung` en matiere sensible depuis le n°403",
           "be": [
             "master-personalakte-trennen"
           ]
@@ -1317,7 +1229,7 @@
         "Failed to load resource: the server responded with a status of 400 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/functions/v1/admin-accounts",
         "Failed to load resource: the server responded with a status of 400 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/functions/v1/admin-accounts"
       ],
-      "ladungen": 6
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -1329,7 +1241,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.3,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -1351,7 +1263,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T19:27:47.000Z",
+    "echeance": "2026-09-24T21:26:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -1371,12 +1283,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 7,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 6,
-    "hochrechnung_je_tag": 56,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

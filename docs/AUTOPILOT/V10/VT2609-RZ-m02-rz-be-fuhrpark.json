@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T12:59:02.655Z",
+  "joue_le": "2026-09-24T20:47:41.340Z",
   "rapport": "VT2609-RZ-m02-rz-be-fuhrpark.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-be-fuhrpark",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,17 +21,21 @@
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : FAIL — la boite s est refermee et l app n a rien dit : ni confirmation ni refus. Or la fermeture d une boite `frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : rien ne permet d affirmer que l Ereignis a ete ecrit"
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : FAIL — la boite de la panne ne nomme pas la voiture que la carte annonce : la carte dit « 🚗 BE-FP1 A · BE-FP1 Prüfwagen », et la cellule « .frage-t » de la boite ne porte le nom « BE-FP1 Prüfwagen » (elle dit « BE-FP1 A »). L homme confirme donc une reparation sur une voiture a moitie nommee. Si la moitie qui manque est le NOM, le paquet servi bat encore son titre sur `fz.modell` (App.jsx, MaFahrzeugPanel#panneMelden) — un champ absent du modele du Fuhrpark, dont le ternaire rend la chaine vide sans rien dire : deployer le correctif `fz.name` avant de rejouer"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|fuhrpark|fuhrpark-qr-selfservice-ma · (côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager : BLOCKED — rueckgabe par le QR : la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CHFQuPkj",
-          "seite": "CHFQuPkj",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -40,41 +44,28 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": true,
-          "neu_geladen": true,
-          "s": 552.3,
+          "navigiert": false,
+          "s": 0,
           "stand": {
-            "seite": "CHFQuPkj",
-            "marke": "muxtuduyb5irp",
-            "servi": "CHFQuPkj",
+            "seite": "BnH6sHxA",
+            "marke": "muxthxkjj4vxb",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CHFQuPkj",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "vorher": {
-            "seite": "CHFQuPkj",
-            "marke": "muxtijrnyo7pg",
-            "servi": null,
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": true,
-            "build": "Bc8aVToH",
-            "kontrolliert": true
-          },
-          "servi": "CHFQuPkj",
-          "grund": ""
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 311353,
+          "seit_navigation_ms": 2196,
           "geprueft": 2,
           "x": 6,
           "y": 450,
@@ -96,7 +87,7 @@
           "statut": "FAIL",
           "lu": {
             "anker": "fuhrpark-panne-melden-ma",
-            "stempel": "JGJYT",
+            "stempel": "0717D",
             "schale": {
               "dispo": false,
               "mitarbeiter": true,
@@ -178,80 +169,25 @@
               "ok_gesperrt_leer": true,
               "titel": "Lütfen zorunlu alanı doldurun"
             },
-            "box_nennt_fahrzeug": true,
-            "text": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
-            "box_nach_eingabe": {
-              "titel": "Bir dökümü bildirin",
-              "text": "BE-FP1 A",
-              "details": "",
-              "ganz": "? Bir dökümü bildirin × BE-FP1 A Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
-              "eingabe": {
-                "tag": "TEXTAREA",
-                "mehrzeilig": true,
-                "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
-                "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
-              },
-              "wort": null,
-              "felder": 1,
-              "okLabel": "Bildir",
-              "okGesperrt": false,
-              "okTitel": "",
-              "gefahr": false,
-              "ic": "?"
-            },
-            "toasts_vorher_geleert": [],
-            "bestaetigt": {
-              "ok": true,
-              "gelesen": {
-                "titel": "Bir dökümü bildirin",
-                "text": "BE-FP1 A",
-                "details": "",
-                "ganz": "? Bir dökümü bildirin × BE-FP1 A Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
-                "eingabe": {
-                  "tag": "TEXTAREA",
-                  "mehrzeilig": true,
-                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
-                  "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
-                },
-                "wort": null,
-                "felder": 1,
-                "okLabel": "Bildir",
-                "okGesperrt": false,
-                "okTitel": "",
-                "gefahr": false,
-                "ic": "?"
-              },
-              "gefuellt": {
-                "ok": true,
-                "felder": 1,
-                "grund_feld": {
-                  "tag": "TEXTAREA",
-                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
-                  "vorher": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
-                  "geschrieben": false,
-                  "wert": "VT2609-BE-FP4 JGJYT — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
-                },
-                "wort_feld": null
-              },
-              "rect": {
-                "x": 698,
-                "y": 584,
-                "b": 150,
-                "h": 45
-              }
-            },
-            "toasts": []
+            "box_nennt_fahrzeug": {
+              "karte": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "name_auf_der_karte": "BE-FP1 Prüfwagen",
+              "box_text": "BE-FP1 A",
+              "nennt_kennzeichen": true,
+              "nennt_name": false
+            }
           },
-          "grund": "la boite s est refermee et l app n a rien dit : ni confirmation ni refus. Or la fermeture d une boite `frage()` ne prouve rien (elle est demontee avant que la promesse soit resolue) : rien ne permet d affirmer que l Ereignis a ete ecrit",
+          "grund": "la boite de la panne ne nomme pas la voiture que la carte annonce : la carte dit « 🚗 BE-FP1 A · BE-FP1 Prüfwagen », et la cellule « .frage-t » de la boite ne porte le nom « BE-FP1 Prüfwagen » (elle dit « BE-FP1 A »). L homme confirme donc une reparation sur une voiture a moitie nommee. Si la moitie qui manque est le NOM, le paquet servi bat encore son titre sur `fz.modell` (App.jsx, MaFahrzeugPanel#panneMelden) — un champ absent du modele du Fuhrpark, dont le ternaire rend la chaine vide sans rien dire : deployer le correctif `fz.name` avant de rejouer",
           "be": [
             "fuhrpark-panne-melden-ma"
           ]
         },
         "geste:BE|fuhrpark|fuhrpark-qr-selfservice-ma": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "anker": "fuhrpark-qr-selfservice-ma",
-            "stempel": "JGJYT",
+            "stempel": "0717D",
             "welt_kennzeichen": [
               "F-VT 2601",
               "MA-VT 2602",
@@ -356,7 +292,7 @@
             },
             "box_abgebrochen": true,
             "bord_unbekanntes_fahrzeug": {
-              "gescannt": "vt2609-be-fp4-kein-fahrzeug-JGJYT",
+              "gescannt": "vt2609-be-fp4-kein-fahrzeug-0717D",
               "sheet": false,
               "toasts": [
                 {
@@ -393,7 +329,7 @@
               ],
               "ma_feld_da": false,
               "okrows": [],
-              "km_plancher": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+              "km_plancher": "📍 SON GİRİLEN: 10007 KM · ➡ DEVRALMA · 07.10.26",
               "checks": [],
               "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
               "knopf": {
@@ -409,7 +345,7 @@
             },
             "ausgangslage": {
               "start_segment_uebernahme": false,
-              "letzter_vermerk": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+              "letzter_vermerk": "📍 SON GİRİLEN: 10007 KM · ➡ DEVRALMA · 07.10.26",
               "hat_plancher": true
             },
             "segment_uebernahme": {
@@ -453,7 +389,7 @@
                 ],
                 "ma_feld_da": false,
                 "okrows": [],
-                "km_plancher": "📍 SON GİRİLEN: 10000 KM · ➡ DEVRALMA · 07.10.26",
+                "km_plancher": "📍 SON GİRİLEN: 10007 KM · ➡ DEVRALMA · 07.10.26",
                 "checks": [],
                 "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
                 "knopf": {
@@ -463,20 +399,258 @@
                 },
                 "fehler": null
               },
-              "km_plancher": null,
-              "ok": false,
-              "gesperrt": true,
-              "grund": "la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)"
-            }
+              "km_plancher": 10007,
+              "km": 10014,
+              "felder": {
+                "ok": true,
+                "checks": null
+              },
+              "signatur": {
+                "ok": true,
+                "fuss": "✓ imzalanmış Sil",
+                "rect": {
+                  "x": 435,
+                  "y": 516,
+                  "b": 410,
+                  "h": 150
+                }
+              },
+              "sheet_vor_klick": {
+                "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+                "seg": [
+                  {
+                    "text": "➡ Devralma",
+                    "gewaehlt": false
+                  },
+                  {
+                    "text": "↩ Dönüş",
+                    "gewaehlt": true
+                  }
+                ],
+                "ma_feld_da": false,
+                "okrows": [],
+                "km_plancher": "📍 SON GİRİLEN: 10007 KM · ➡ DEVRALMA · 07.10.26",
+                "checks": [],
+                "signatur_fuss": "✓ imzalanmış Sil",
+                "knopf": {
+                  "text": "✓ İade için bağlayıcı bir şekilde imzalayın",
+                  "aus": false,
+                  "titel": ""
+                },
+                "fehler": null
+              },
+              "klick": {
+                "ok": true,
+                "im_fenster": true,
+                "rect": {
+                  "x": 428,
+                  "y": 751,
+                  "b": 424,
+                  "h": 46
+                }
+              },
+              "sheet_zu": true,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Araç iade edildi - protokol imzalandı"
+                }
+              ],
+              "ok": true
+            },
+            "neu_geladen_1": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "mein_fahrzeug_nach_1": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": false,
+              "titel": null,
+              "kennzeichen": null,
+              "chip": null,
+              "hinweis": "Şu anda size atanmış bir araç yok; başvurmak için aracın üzerindeki QR kodunu tarayın.",
+              "knoepfe": [
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0.5
+            },
+            "scan_2": {
+              "ok": true,
+              "ziel": "https://josan-app-staging.josan-cockpit.workers.dev/?fz=8e4a0901-513f-4454-b242-e0d4b8abd35a",
+              "sheet": true,
+              "gewartet_s": 0.5
+            },
+            "zweite": {
+              "art": "uebernahme",
+              "segment": {
+                "ok": true,
+                "wie": "deja choisi",
+                "text": "➡ Devralma"
+              },
+              "sheet_vorher": {
+                "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+                "seg": [
+                  {
+                    "text": "➡ Devralma",
+                    "gewaehlt": true
+                  },
+                  {
+                    "text": "↩ Dönüş",
+                    "gewaehlt": false
+                  }
+                ],
+                "ma_feld_da": false,
+                "okrows": [
+                  {
+                    "text": "🪪 Ehliyet: geçerli",
+                    "warnt": false
+                  }
+                ],
+                "km_plancher": "📍 SON GİRİLEN: 10014 KM · ↩ DÖNÜŞ · 07.10.26",
+                "checks": [
+                  false,
+                  false
+                ],
+                "signatur_fuss": "✍ Burayı parmağınızla imzalayın Sil",
+                "knopf": {
+                  "text": "✓ Devralmayı bağlayıcı bir şekilde imzalayın",
+                  "aus": false,
+                  "titel": ""
+                },
+                "fehler": null
+              },
+              "km_plancher": 10014,
+              "km": 10023,
+              "felder": {
+                "ok": true,
+                "checks": [
+                  true,
+                  true
+                ]
+              },
+              "signatur": {
+                "ok": true,
+                "fuss": "✓ imzalanmış Sil",
+                "rect": {
+                  "x": 435,
+                  "y": 516,
+                  "b": 410,
+                  "h": 150
+                }
+              },
+              "sheet_vor_klick": {
+                "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen ×",
+                "seg": [
+                  {
+                    "text": "➡ Devralma",
+                    "gewaehlt": true
+                  },
+                  {
+                    "text": "↩ Dönüş",
+                    "gewaehlt": false
+                  }
+                ],
+                "ma_feld_da": false,
+                "okrows": [
+                  {
+                    "text": "🪪 Ehliyet: geçerli",
+                    "warnt": false
+                  }
+                ],
+                "km_plancher": "📍 SON GİRİLEN: 10014 KM · ↩ DÖNÜŞ · 07.10.26",
+                "checks": [
+                  true,
+                  true
+                ],
+                "signatur_fuss": "✓ imzalanmış Sil",
+                "knopf": {
+                  "text": "✓ Devralmayı bağlayıcı bir şekilde imzalayın",
+                  "aus": false,
+                  "titel": ""
+                },
+                "fehler": null
+              },
+              "klick": {
+                "ok": true,
+                "im_fenster": true,
+                "rect": {
+                  "x": 428,
+                  "y": 751,
+                  "b": 424,
+                  "h": 46
+                }
+              },
+              "sheet_zu": true,
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "✓ Araç teslim alındı, protokol imzalandı"
+                }
+              ],
+              "ok": true
+            },
+            "neu_geladen_2": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0.5,
+                "inFlight": 0
+              }
+            },
+            "mein_fahrzeug_nach_2": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": true,
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "chip": "BENİMLE",
+              "hinweis": "",
+              "knoepfe": [
+                {
+                  "text": "📝 Geri Dön/Günlük",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "⚠ Bir dökümü bildirin",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "parc_wie_vorher": true,
+            "relecture_grenze": "la marque « QR » (chip orange) et la cloche « — Protokoll prüfen » se relisent sous le profil fuhrpark, ecran « Übergabe-Protokolle » (ProtokollListe l.1099) : elles sont hors d atteinte sous le compte du salarie, qui n a que sa carte « MEIN FAHRZEUG »."
           },
-          "grund": "rueckgabe par le QR : la fiche n ecrit aucun plancher de compteur (`.fz-prot-kmvor` absent : ce vehicule ne porte aucun proces-verbal anterieur). Ce lot ne grave pas un kilometrage devine dans le dossier d un vehicule reel — un nombre invente y devient le plancher de tous les releves suivants. Il manque un PREMIER proces-verbal portant le vrai releve, pose au pupitre sous le profil fuhrpark (ecran « Übergabe-Protokolle »)",
+          "grund": "",
           "be": [
             "fuhrpark-qr-selfservice-ma"
           ]
         }
       },
-      "console_erreurs": [],
-      "ladungen": 6
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 7
     }
   ],
   "verdict": "ROUGE",
@@ -488,7 +662,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.1,
+    "sekunden": 2.4,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -510,7 +684,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T13:59:10.000Z",
+    "echeance": "2026-09-24T21:47:43.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -530,12 +704,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 7,
+    "app": 8,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 6,
-    "hochrechnung_je_tag": 56,
+    "je_sonde": 7,
+    "hochrechnung_je_tag": 64,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:21:36.694Z",
+  "joue_le": "2026-09-24T20:16:20.608Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -28,18 +28,14 @@
           "phrase": "BE|teamleiter|teamleiter-durchfuehrung-abschluss · Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall) : BLOCKED — aucune Schicht semee par ce lot : constater une Schicht trouvee ecrirait une decision de paie que personne n avait tranchee, et la defaire effacerait l auteur et la date du constat de la campagne (durchfuehrung/repository.js supprime l entree au lieu de la rouvrir). Il manque une Schicht a ce lot — elle ne se fabrique pas depuis cet ecran. Les lignes, leurs pastilles, le bandeau du mois clos, les six motifs de l Ausfall et la garde S-072 sont relus ci-dessus"
         },
         {
-          "ok": true,
-          "phrase": "BE|teamleiter|teamleiter-ln-anfordern · LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas déc : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "9 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "10 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -48,28 +44,41 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": false,
-          "s": 2,
+          "navigiert": true,
+          "neu_geladen": true,
+          "s": 553.4,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxthy6ro3g48",
-            "servi": null,
+            "seite": "BnH6sHxA",
+            "marke": "muxtttcjwkpvk",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
+            "build": "BnH6sHxA",
+            "kontrolliert": true
+          },
+          "vorher": {
+            "seite": "BnH6sHxA",
+            "marke": "muxthygarnnwg",
+            "servi": null,
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": true,
             "build": "CUeptk42",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "grund": ""
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 8240,
+          "seit_navigation_ms": 311747,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -83,32 +92,8 @@
         },
         "bloc-be": {
           "profil": "teamleiter",
-          "gefragt": 3,
+          "gefragt": 2,
           "bekannt": 32
-        },
-        "kontext_zerstoert": 1,
-        "navi_menu_parti_pendant_durchf_hrung": {
-          "grund": "entree « Durchführung » absente du groupe « KOMMUNIKATION »",
-          "ecran": "JOSAN COCKPIT WIRD GELADEN ⚠ STAGING · TEST"
-        },
-        "navi_menu_abgewartet_durchf_hrung": {
-          "s": 1.4,
-          "versuch": 1
-        },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "navi",
-          "seit_navigation_ms": 312158,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
         },
         "navi_wahl_kommunikation_durchf_hrung": {
           "wo": "data-view",
@@ -510,84 +495,11 @@
           "be": [
             "teamleiter-durchfuehrung-abschluss"
           ]
-        },
-        "navi_wahl_planung_leistungsnachweise": {
-          "wo": "data-view",
-          "imGruppe": 10,
-          "imMenu": 33
-        },
-        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 33
-        },
-        "geste:BE|teamleiter|teamleiter-ln-anfordern": {
-          "statut": "PASS",
-          "lu": {
-            "box": {
-              "idx": 36,
-              "roh_titel": "🛠 BE-EL2 Anforderungskasten 2026-10-07",
-              "titel": "BE-EL2 Anforderungskasten 2026-10-07",
-              "knopf": "📨 LN anfordern",
-              "panel_mit_depot": false,
-              "im_bild": null
-            },
-            "nadel": "BE-EL2 Anforderungskasten 2026-10-07",
-            "boite": "aucune boite (le clic agit directement)",
-            "klick": {
-              "im_bild": true,
-              "panel_mit_depot": false
-            },
-            "knopf_vorher": "📨 LN anfordern",
-            "knopf_nachher": "📨 Erneut erinnern",
-            "knopf_gewechselt": true,
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "LN angefordert → M02 Emre Kaya (ganzes Team)"
-              }
-            ],
-            "journal_filtre": {
-              "bereich": "ln",
-              "zeitraum": "Tag (jour de la page)",
-              "suche": "BE-EL2 Anforderungskasten 2026-10-07"
-            },
-            "journal_vorher": {
-              "zahl": 0,
-              "zahlText": "0+ Einträge",
-              "signaturen": []
-            },
-            "journal_nachher": {
-              "ok": true,
-              "zahl": 1,
-              "zahlText": "1+ Einträge",
-              "gedeckelt": false,
-              "signaturen": [
-                "#?|— → offen"
-              ]
-            },
-            "eigene_spur": {
-              "zeit": "07.10.2026, 10:05",
-              "aktion": "Leistungsnachweis angefordert",
-              "wer": "👤 P Rolle Teamleiterp-rolle-teamleiter@josan-test.invalid · Teamleiter",
-              "bezug": "key: 05.10-11.10.26|29|box · baustelle: BE-EL2 Anforderungskasten 2026-10-07 · von: 2026-10-09 · bis: 2026-10-09 · ganzesTeam: true · empfaenger: M02 Emre Kaya · #lwet4n6",
-              "wandel": "— → offen",
-              "grund": ""
-            },
-            "rueckweg": "reclamation ouverte sur « BE-EL2 Anforderungskasten » : elle ne se ferme qu a l ARRIVEE d un LN sur sa box, par la cloture `erledigen` (meme domaine etroit `ln_anforderung` depuis le 24.09 — ce profil la fermerait en deposant un Nachweis, ce que ce lot ne fait pas) ; la cascade du Kasten ne la retire pas non plus"
-          },
-          "grund": "",
-          "be": [
-            "teamleiter-ln-anfordern"
-          ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 4,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -597,7 +509,7 @@
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 3
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -631,7 +543,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T19:21:38.000Z",
+    "echeance": "2026-09-24T21:16:23.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -651,12 +563,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

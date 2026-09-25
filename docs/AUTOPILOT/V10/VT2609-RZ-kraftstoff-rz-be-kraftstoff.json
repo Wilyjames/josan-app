@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T18:11:08.939Z",
+  "joue_le": "2026-09-24T20:09:31.416Z",
   "rapport": "VT2609-RZ-kraftstoff-rz-be-kraftstoff.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff --filtre rz-be-kraftstoff",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,16 +20,16 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|kraftstoff|kraftstoff-annehmen · Leitstand › Anfragen › ✓ Annehmen : PASS"
+          "ok": false,
+          "phrase": "BE|kraftstoff|kraftstoff-annehmen · Leitstand › Anfragen › ✓ Annehmen : BLOCKED — aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 45 carte(s), dont 0 de cette chaine."
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehm : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (carte(s) de la chaine au volet Belege : M01 Jonas Weber · freigegeben ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
+          "phrase": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehm : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
         },
         {
           "ok": false,
-          "phrase": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · Leitstand › Belege › ↩ Prüfung wieder öffnen : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (carte(s) de la chaine au volet Belege : M01 Jonas Weber · freigegeben ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
+          "phrase": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · Leitstand › Belege › ↩ Prüfung wieder öffnen : BLOCKED — aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)"
         },
         {
           "ok": false,
@@ -65,13 +65,13 @@
         },
         {
           "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "CUeptk42",
-          "seite": "CUeptk42",
+          "serviert": "BnH6sHxA",
+          "seite": "BnH6sHxA",
           "nachgeladen": 0
         },
         "sprache": {
@@ -83,25 +83,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.1,
           "stand": {
-            "seite": "CUeptk42",
-            "marke": "muxthxdsfk2yi",
-            "servi": "CUeptk42",
+            "seite": "BnH6sHxA",
+            "marke": "muxti3rf9323w",
+            "servi": "BnH6sHxA",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "CUeptk42",
+            "build": "BnH6sHxA",
             "kontrolliert": true
           },
-          "servi": "CUeptk42",
-          "wie": "service worker au build de la page (CUeptk42)"
+          "servi": "BnH6sHxA",
+          "wie": "service worker au build de la page (BnH6sHxA)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 1351,
+          "seit_navigation_ms": 7291,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -119,27 +119,13 @@
           "bekannt": 28
         },
         "geste:BE|kraftstoff|kraftstoff-annehmen": {
-          "statut": "PASS",
+          "statut": "BLOCKED",
           "lu": {
-            "ausTourVorher": true,
-            "vorbedingung": "aucune : la semence « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » de « M01 Jonas Weber » avait deja ete liberee par CE geste a un tour precedent",
-            "mitarbeiter": "M01 Jonas Weber",
-            "mission": "⭐ Besonderheit: „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“",
-            "pastille": "gruen (ANGENOMMEN)",
-            "freigegeben_relu": "0,00 €",
-            "vorschlag": "0,00 €",
-            "notiz_relue": "📝 BE-KS1 Annahme dokumentiert 2026-10-07",
-            "signatur": "BE-KS1 Annahme dokumentiert",
-            "andere_seite": {
-              "gefunden": true,
-              "phase": "freigegeben",
-              "karte": "M01 Jonas Weber ⭐ Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A 10:00 Vorschlag: 0,00 € Freigegeben: 0,00 € Gesendet: 0,00 € 🧾 Beleg: 0,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neue Anfragen bleiben möglich. 💬 Chat zur Transaktion (0) ▾",
-              "gesendet": "0,00 €"
-            },
-            "keine_zweite_freigabe": "la fiche dit qu une Anfrage ACCEPTEE ne se reprend jamais (son argent est deja parti) : un rejeu qui en libererait une seconde ferait partir un second versement. On RELIT, on ne repose pas",
-            "karte": "M01 Jonas Weber ANGENOMMEN 10:00 ⭐ Besonderheit: „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A ◉ Rheinstr. 5, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 0,00 € 📝 BE-KS1 Annahme dokumentiert 2026-10-07 ↩ Korrigieren: 0,00 € → 1,00 € — BE-KS1 Korrektur hoch 2026-10-07 · Kraftstoff 10:01 ↩ Korrigieren: 1,00 € → 0,00 € — BE-KS1 Korrektur zurueck 2026-10-07 · Kraftstoff 10:01 ✎ Freigegeben — Korrigieren"
+            "karten": 45,
+            "markierte": 6,
+            "chaine_a": []
           },
-          "grund": "",
+          "grund": "aucune Anfrage de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » au statut « eingereicht » ni « abgelehnt » — ce lot ne joue ce geste que sur la semence de SA chaine, « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG », jamais sur un dossier de la campagne VT2609 ni sur la semence d une autre chaine. Elle est deposee cote Mitarbeiter (compte m01), par « 📦 Material abholen » a zero kilometre, par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs que le conducteur joue en tete de tour. Si la carte est la mais dans un autre statut, c est que la chaine l a deja menee plus loin : A est acceptee une fois pour toutes (la fiche : « son argent est deja parti »). Vu au volet Anfragen : 45 carte(s), dont 0 de cette chaine.",
           "be": [
             "kraftstoff-annehmen"
           ]
@@ -148,15 +134,9 @@
           "statut": "BLOCKED",
           "lu": {
             "karten": 30,
-            "der_kette": [
-              {
-                "name": "M01 Jonas Weber",
-                "phase": "freigegeben",
-                "pruefung_offen": false
-              }
-            ]
+            "der_kette": []
           },
-          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (carte(s) de la chaine au volet Belege : M01 Jonas Weber · freigegeben ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
+          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
           "be": [
             "kraftstoff-tankbeleg-pruefen"
           ]
@@ -165,15 +145,9 @@
           "statut": "BLOCKED",
           "lu": {
             "karten": 30,
-            "der_kette": [
-              {
-                "name": "M01 Jonas Weber",
-                "phase": "freigegeben",
-                "pruefung_offen": false
-              }
-            ]
+            "der_kette": []
           },
-          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A » a controler ni a rouvrir (carte(s) de la chaine au volet Belege : M01 Jonas Weber · freigegeben ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
+          "grund": "aucun Tankbeleg de la chaine « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » a controler ni a rouvrir (aucune carte de la chaine au volet Belege ; 0 Prüfung(en) ouverte(s) de la campagne a l ecran, que ce lot ne touche pas). LA PRECONDITION, DANS L ORDRE : (1) la semence deposee par le semoir `SAAT[\"kraftstoff-saat\"]` de be/mitarbeiter-2.mjs ; (2) liberee a 0 € par « kraftstoff-annehmen » ; (3) le Tankbeleg depose par l ancre « mitarbeiter-kraftstoff-beleg » (be/mitarbeiter-2.mjs), qui vise DESORMAIS cette marque et aucune autre carte, au montant exact verse. Le profil mitarbeiter joue avant kraftstoff dans le tour : (3) arrive donc au tour qui SUIT (2)",
           "be": [
             "kraftstoff-pruefung-wieder-oeffnen"
           ]
@@ -366,9 +340,15 @@
           "be": [
             "kraftstoff-whatsapp-bericht"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -386,7 +366,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 1.4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -408,7 +388,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T18:38:17.000Z",
+    "echeance": "2026-09-24T20:19:42.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
