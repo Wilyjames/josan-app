@@ -154,10 +154,25 @@ que les `VITE_*` scellées au build changent le condensat sans changer une ligne
 ### Les 13 du prochain rejeu, et sous quel compte
 
 Ces 13 (les 7 `lohn-*` et les 6 réparées) sont le gain le plus sûr : aucune n'attend de
-code neuf. Mais elles ne se jouent pas sous trois comptes, sous **cinq** — trois d'entre
-elles sont laissées au rejeu sous un autre compte (UMSPIELER), et seul
-`be-lauf --profil <nom> --liste` le dit, en première ligne de sa sortie. Les lancer sans
-poser les profils de m02 et de master, c'est les voir sauter en le disant.
+code neuf. Mais **elles ne se tirent pas à la main, une par une.** Trois sont laissées au
+rejeu sous un autre compte (UMSPIELER), et la table `UMSPIELER` de `be-lauf.mjs` n'est
+pas une correspondance, c'est une **liste ordonnée avec des semences** :
+
+- `fuhrpark` joue m15, puis le semoir `fp-pruefwagen-uebergabe` qui remet « BE-FP1 A » à
+  m02 par un procès-verbal signé au pupitre, PUIS les deux ancres sous m02, PUIS
+  `fp-pruefwagen-rueckgabe` qui reprend la voiture. Sans la première semence, m02 n'a ni
+  véhicule attribué ni plancher de compteur : les deux ancres rougissent exactement comme
+  au tour précédent. Sans la dernière, m02 reste avec une voiture qu'aucun autre profil
+  du tour ne devrait lui voir.
+- `material` joue m01 **avant** le profil (`vorher: true`) : `material-annahme-korrigieren`
+  relit la remise « BE-MAT4-UEB » que seul `material-ma-uebergabe-bestaetigen` peut
+  poser. Jouée après, la pièce arrive trop tard pour le tour.
+
+C'est donc le conducteur qui ouvre les portes dans l'ordre, jamais un `be-lauf --anker`
+choisi à la main : `be-treiben --profile lohn,fuhrpark,material`. Il ne rejoue que ce qui
+n'est pas déjà PASS, et il relit `BE-BUILD.txt` **après chaque profil** — un déploiement
+qui traverse un lauf le coupe, au lieu de lui laisser rendre moitié d'une vérité. Les
+comptes à poser sont donc **sept**, pas trois : `lohn,fuhrpark,material,m01,m02,m15,master`.
 
 | Compte | Ancres |
 |---|---|
