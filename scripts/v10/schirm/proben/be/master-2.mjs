@@ -798,7 +798,24 @@ const adminKnopfKlicken = (page, rang) => page.evaluate((rang) => {
  *  marge est partagee six fois sur la meme page, et un selecteur de classe
  *  rendait TOUJOURS le resume du plan d auto-reparation, jamais cette carte
  *  (S100 KONF2, DiagnoseView.jsx l.1086-1097). */
-const sicherungKarteLesen = (page) => page.evaluate(() => {
+/** 25.09.2026 — LA CARTE SE LIT QUAND ELLE A FINI DE SE LIRE.
+ *
+ *  MESURÉ (sequence de fin, passage 1 apres le filet en morceaux) : le toast
+ *  disait « ✓ Wiederhergestellt », aucun toast de filet perdu, le marqueur
+ *  ⚠ de 10:02 avait disparu de la carte — donc le filet ETAIT ecrit — et
+ *  pourtant la carte relue apres rechargement ne portait ni ↩ ni ⚠ : la
+ *  ligne 💾 seule. Or la 💾 est SYNCHRONE, et les lignes ↩ / ↶ / ⚠ viennent
+ *  d un effet de montage qui fait un aller-retour reseau chacun
+ *  (DiagnoseView.jsx:253-254). Lue tout de suite apres la navigation, la
+ *  carte est vraie et incomplete, et « incomplete » se lisait « pas de
+ *  chemin de retour » : un FAIL sur une maison rendue, avec son filet.
+ *
+ *  On relit donc jusqu a ce que deux lectures a 500 ms se repetent, apres
+ *  1,5 s au moins (le temps des effets), 8 s au plus. Une carte qui n a
+ *  vraiment que sa 💾 coute 2 s ; une carte qui a un retour a rendre est
+ *  attendue. Le meme principe que le compteur du Verlauf (codeZaehlen) :
+ *  un chiffre qui bouge encore n est pas un chiffre. */
+const sicherungKarteLesenEinmal = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const k = document.querySelector("[data-testid=dg-sicherung]");
   if (!k) return null;
@@ -821,6 +838,18 @@ const sicherungKarteLesen = (page) => page.evaluate(() => {
     anzahlRueckwege: zeilen.filter((z) => z.indexOf("↶") === 0 || z.indexOf("↩") === 0).length,
   };
 });
+async function sicherungKarteLesen(page) {
+  const t0 = Date.now();
+  let vorige = null, letzte = null;
+  while (Date.now() - t0 < 8000) {
+    letzte = await sicherungKarteLesenEinmal(page).catch(() => null);
+    const ganz = letzte ? String(letzte.ganz || "") : null;
+    if (vorige !== null && ganz === vorige && Date.now() - t0 >= 1500) return letzte;
+    vorige = ganz;
+    await warten(500);
+  }
+  return letzte;
+}
 
 /** LEQUEL DES « ↶ » EST CELUI DU MOIS ?
  *
