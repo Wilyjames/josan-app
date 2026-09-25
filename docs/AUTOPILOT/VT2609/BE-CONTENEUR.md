@@ -132,7 +132,13 @@ embarqué porte `erzeugtAm 2026-09-24T22:07:39.290Z`, il déclare `josan:push:in
 `lib/geraete-schluessel.js` (son domicile d'après `399b8523`), la queue de son
 `ERLAUBTE_PREFIXE` compte quatre clés au lieu de trois, et surtout un build local de la
 tête émet un fragment `App` au sha256 identique au servi une fois les condensats de
-fragments neutralisés. `BE-BUILD.txt` a été fixé en conséquence (`5c106e9d`).
+fragments neutralisés. `BE-BUILD.txt` a été fixé en conséquence.
+
+**Et le 25.09 au matin l'écran est monté à 408/469 (87,0 %)**, paquet `index-BKm7GcEu.js`,
+après le tour des 13 décrit plus bas (`138a100a`). Retenir la méthode plus que les
+chiffres : un condensat ne dit pas l'âge d'un paquet, il faut le LIRE — le registre qu'il
+embarque, le domicile d'un symbole, la longueur d'une liste, et au besoin un build local
+comparé au servi condensats neutralisés.
 
 Deux conséquences : les six rouges `fuhrpark` / `material` réparées le 24.09 à 21 h 46
 avaient été mesurées contre l'ancien paquet et doivent verdir au simple rejeu ; et un
@@ -181,6 +187,46 @@ comptes à poser sont donc **sept**, pas trois : `lohn,fuhrpark,material,m01,m02
 | **`m02`** | `fuhrpark-panne-melden-ma`, `fuhrpark-qr-selfservice-ma` |
 | `material` | `material-annahme-korrigieren` |
 | **`master`** | `material-etiketten-qr-einzel` |
+
+### Ce que ce tour a réellement rendu, le 25.09 — et pourquoi « le gain le plus sûr » était faux
+
+Le tour a été joué (`be-treiben --profile lohn,fuhrpark,material`, `138a100a`) : **405 → 408
+sur 469**. Cinq ont verdi — `lohn-buero-konditionen`, `material-annahme-korrigieren`,
+`material-etiketten-qr-einzel`, `fuhrpark-anfrage-beantworten`, `fuhrpark-qr-selfservice-ma`
+— huit sont restées rouges, et **deux PASS ont été perdus**. Solde : +3, pas +13.
+
+**LA LEÇON : UN TOUR ÉTROIT CASSE LES CHAÎNES DE SEMENCE.** Six des huit rouges ne sont pas
+des défauts, ce sont des préconditions, et elles nomment des profils qui n'étaient PAS du
+tour. `lohn-abzuege-kraftstoff-decide` : « les 6 retenues sont déjà tranchées — à jouer
+d'abord : `kraftstoff-lohnabzug-vorschlagen` ». `-storno` en dépend à son tour.
+`lohn-abzuege-vorschuss-storno` exige `lohn-abzuege-vorschuss` dans le MÊME lancement, lui-même
+semé par `gf:chefin-vorschuss`. `lohn-abschluss-schliessen` : 2026-10 porte quatre points
+ouverts, et « les points ouverts se traitent hors du Lohn — le pupitre fabrique la précondition ».
+
+**DEUX DE CES « ROUGES » N'ÉTAIENT JAMAIS DES CANDIDATES.** `lohn-abschluss-erzwungen` et
+`lohn-abschluss-oeffnen` rendent BLOCKED **par conception**, et leur motif le dit :
+fermer archive « endgueltig » le livre de chaque Abteilung
+(`dokumentationRepository.monatArchivieren`), et aucune réouverture ne le défait ; la seconde
+ajoute « 2026-10 est OUVERT — rien à rouvrir, c'est l'état sain ». Elles ne verdiront que dans
+la fenêtre destructrice (étape 5). Les compter dans un lot de rejeu était une erreur de
+lecture : **un BLOCKED qui protège le monde n'est pas un rouge à reprendre.**
+
+**LES DEUX PASS PERDUS : LE PHÉNOMÈNE DE `a26e7f8c`, TROISIÈME FOIS.**
+`mitarbeiter-kraftstoff-beleg` (BLOCKED : « la semence de la chaîne A n'est pas déposée » —
+elle vient de `kraftstoff`, absent du tour) et `mitarbeiter-fahrzeug` (FAIL). Le conducteur les
+a rejouées pour SEMER `fuhrpark-anfrage-beantworten`, leur propre précondition manquait, et le
+verdict de semence a écrasé leur PASS. `a26e7f8c` (24.09, 22 h 05) nommait déjà ces deux ancres
+et prétendait l'empêcher ; **son correctif est sur la tête et n'a pas tenu.** Corollaire
+pratique : ne jouer un profil qu'accompagné des profils dont ses semences dépendent, ou
+accepter de payer des verts déjà acquis.
+
+**ET UNE RECETTE SE TROMPE DE REMÈDE.** `fuhrpark-panne-melden-ma` (FAIL) conclut : « le paquet
+servi bat encore son titre sur `fz.modell` — déployer le correctif `fz.name` avant de rejouer ».
+C'est faux, et vérifié aux deux paquets : celui qui a joué (`index-CEsr82_1.js`) comme celui
+servi (`index-BKm7GcEu.js`) portent tous deux `n.name`, jamais `.modell`. Le correctif est en
+ligne depuis le 24.09. La moitié de nom qui manque à la boîte vient donc d'ailleurs — le même
+objet `meins` nourrit la carte ET la boîte, et la carte affichait bien « BE-FP1 A · BE-FP1
+Prüfwagen ». **Ne pas déployer ce correctif-là en croyant régler l'ancre : il y est déjà.**
 
 Deux rouges de `material` ne sont **pas** de ce lot et ne verdiront pas au rejeu :
 `material-vorschlaege-radar` et `material-mitarbeiter-entfernt` attendent autre chose.
