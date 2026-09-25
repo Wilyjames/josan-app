@@ -268,6 +268,50 @@ export const WIEDERHERSTELLUNG_ABBRUCH_KEY = "backup:wiederherstellung_abbruch";
  *  quelqu'un cherche son chemin de retour, il lit pourquoi il n'y en a pas.
  *  Elle ne REFUSE rien : c'est une mémoire, pas une garde. */
 export const RUECKWEG_VERLOREN_KEY = "backup:rueckweg_verloren";
+/** 25.09.2026 — LE FILET S ECRIT EN MORCEAUX, PARCE QU EN UN BLOC IL NE PASSE PAS.
+ *
+ *  MESURÉ sur le staging, à travers la ligne que la carte porte désormais :
+ *  « ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement
+ *  due to statement timeout ». Ni collision, ni quota : le DÉLAI de Postgres.
+ *  `sammleBackup()` rend la maison ENTIÈRE — état, semaines, et les blobs des
+ *  pièces —, et on la déposait en UNE ligne de `app_state`. Sur une maison de
+ *  campagne, cette écriture-là dépasse le délai, et tombe toujours.
+ *
+ *  LA RESTAURATION, ELLE, PASSE : elle écrit les mêmes données en ~265
+ *  écritures d une clé chacune. Le filet fait donc désormais pareil — une
+ *  ligne par clé, sous ce préfixe, puis l INDEX EN DERNIER. L ordre n est pas
+ *  un détail : c est la règle que la maison applique déjà aux blobs et à leur
+ *  index (« jamais une référence morte »). Un filet coupé au milieu n a pas
+ *  d index, donc il se lit comme ABSENT — et non comme un retour qui mentirait.
+ *
+ *  Les morceaux d un filet d avant qui ne sont plus nommés par l index ne
+ *  gênent pas : rien ne les lit. Ils seront réécrits au filet suivant. */
+const VOR_WH_TEIL = (k) => `backup:vor_wiederherstellung:t:${k}`;
+
+/** Dépose le filet en morceaux. JETTE si l index ne passe pas : sans index,
+ *  il n y a pas de filet, et l appelant doit le savoir. */
+async function vorWiederherstellungAblegen(bk) {
+  const keys = (bk && bk.keys) || {};
+  const noms = Object.keys(keys);
+  for (const k of noms) await sSet(VOR_WH_TEIL(k), keys[k] === undefined ? null : keys[k]);
+  const kopf = { ...(bk || {}) }; delete kopf.keys;   // l index ne porte pas la maison
+  await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...kopf, teile: noms });
+}
+
+/** LE FILET ENTIER, pour le retour. Lit l index, puis chaque morceau.
+ *  Un filet de l ANCIENNE forme (une seule ligne portant `keys`) se lit tel
+ *  quel : une maison déjà en service ne perd pas son chemin de retour parce
+ *  que la forme a changé. */
+export async function vorWiederherstellungVoll() {
+  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+  if (!b || typeof b !== "object") return null;
+  if (b.keys) return b;                                  // ancienne forme
+  if (!Array.isArray(b.teile)) return null;
+  const keys = {};
+  for (const k of b.teile) keys[k] = await sGet(VOR_WH_TEIL(k), null);
+  const kopf = { ...b }; delete kopf.teile;           // le tout rendu porte `keys`, pas la liste
+  return { ...kopf, keys };
+}
 // ============================================================
 //  05.09.2026 · DÉCISION n°24 (S39) — LA RESTAURATION EFFAÇAIT LA LIGNE QUI
 //  DIT CE QU'IL FAUT REJOUER.
@@ -946,9 +990,18 @@ export async function letztesResetBackup() {
 }
 
 /** La photo prise juste avant la dernière restauration — ou `null`. */
+/** La photo prise juste avant la dernière restauration — ou `null`.
+ *
+ *  25.09.2026 : elle rend L INDEX, pas la maison. L écran n a besoin que de la
+ *  DATE (`erstelltAm`) pour rendre sa ligne ↩ et son bouton ; assembler ~265
+ *  morceaux à chaque ouverture de la Diagnose serait payer la maison entière
+ *  pour afficher un horodatage. Le retour, lui, prend `vorWiederherstellungVoll`.
+ *  Les deux formes sont reconnues : `keys` (une seule ligne, avant ce jour) ou
+ *  `teile` (les morceaux). */
 export async function vorWiederherstellungBackup() {
   const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
-  return (b && typeof b === "object" && b.keys) ? b : null;
+  if (!b || typeof b !== "object") return null;
+  return (b.keys || Array.isArray(b.teile)) ? b : null;
 }
 
 /** S13 — LE FILET DE LA RÉOUVERTURE D'UN MOIS CLOS. Photographie la maison et
@@ -993,7 +1046,9 @@ export async function vorMonatOeffnenBackup() {
 export async function letzteWiederherstellungRueckgaengig({ wer, grund } = {}) {
   const g = String(grund || "").trim();
   if (!g) throw new Error("Grund ist Pflicht");
-  const backup = await vorWiederherstellungBackup();
+  // Le RETOUR prend le filet ENTIER (index plus morceaux), là où la carte se
+  // contente de l index : c est ici, et ici seulement, qu on paie la maison.
+  const backup = await vorWiederherstellungVoll();
   if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
   const r = await backupWiederherstellen(backup);
   try {
@@ -1310,7 +1365,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   let rueckwegVerloren = null;
   if (schnappschuss) {
     try {
-      await sSet(VOR_WIEDERHERSTELLUNG_KEY, await sammleBackup());
+      await vorWiederherstellungAblegen(await sammleBackup());
       // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
       // n'écrit que s'il y en avait un (même retenue que la coupure S94).
       try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }

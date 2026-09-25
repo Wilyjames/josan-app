@@ -735,3 +735,70 @@ Il ne reste donc, hors fenêtre, que ce que le compte du plan disait déjà : **
 dehors**, les 12 dominées par un seul réglage (le SMTP, six ancres) et par les clés VAPID
 (une). Le chemin des 100 % ne demande pas plus de code de ma part : il demande **une fenêtre
 qui tourne** et **deux réglages**.
+
+### LA CAUSE DU FILET PERDU, nommée par l'écran : `statement timeout`
+
+Le rejeu d'après le déploiement a rendu la ligne que ce mode d'emploi espérait :
+
+```
+carte : 💾 Letztes Vollbackup heruntergeladen: Noch keines — …
+        ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02
+          — canceling statement due to statement timeout
+```
+
+Deux choses d'un coup. **Le paquet servi porte bien les correctifs** : cette ligne n'existe que
+depuis ce jour, et elle est vivante. Et **la cause est nommée** : ni collision, ni magasin
+plein — le **délai de Postgres**.
+
+**Pourquoi.** `sammleBackup()` rend la maison ENTIÈRE — l'état, les semaines, et **les blobs
+des pièces** — et le filet la déposait en **UNE** ligne de `app_state`. Sur une maison de
+campagne, cette écriture-là dépasse le délai, et elle tombe **toujours**. Ce n'était donc
+jamais une malchance : c'était structurel.
+
+**Et ça explique `retours : 0` en entier** — pas seulement le `↩` manquant, mais l'absence des
+deux `↶` aussi. Les quatre filets de la maison écrivent le même bloc :
+
+| filet | ligne |
+|---|---|
+| avant un reset des tableaux | `backup.js:798` |
+| avant un Werksreset | `backup.js:1048` |
+| avant la réouverture d'un mois clos | `backup.js:969` |
+| avant une restauration | `backup.js:1313` |
+
+**Les trois gestes les plus destructeurs de l'application avaient perdu leur filet**, et
+jusqu'à ce jour en silence. C'est un défaut de produit, bien plus grand que les deux ancres
+qui l'ont révélé.
+
+#### Le bouton existe, il n'est simplement pas rendu
+
+À dire clairement, parce que la question se pose : **rien à construire dans l'écran.** Le
+bouton est écrit et il est conditionnel (`DiagnoseView.jsx:1178-1179`,
+`{vorWh && <button …>↩ …</button>}`). Il ne se rend pas parce que `vorWh` est vide. La recette
+l'a mesuré : `rueckweg_knopf: null`, `anzahlRueckwege: 0`.
+
+#### Le correctif : une ligne par clé, et l'index EN DERNIER
+
+La restauration écrit les mêmes données en ~265 écritures d'une clé chacune, **et elle
+passe**. Le filet fait donc désormais pareil : une ligne par clé sous
+`backup:vor_wiederherstellung:t:<clé>`, puis l'index sous la clé d'origine.
+
+**L'ordre n'est pas un détail.** C'est la règle que la maison applique déjà aux blobs et à leur
+index — « jamais une référence morte ». Un filet coupé au milieu n'a **pas** d'index, donc il
+se lit comme **absent**, et non comme un retour qui mentirait. Le banc le mesure en refusant
+un morceau : la perte est nommée, l'index n'existe pas, et la restauration, elle, a bien eu
+lieu.
+
+Deux lecteurs, et c'est voulu : la carte prend l'**index** seul
+(`vorWiederherstellungBackup`) — elle n'a besoin que de la date, et assembler la maison à
+chaque ouverture de la Diagnose serait payer cher un horodatage. Le retour prend le **tout**
+(`vorWiederherstellungVoll`), et c'est là, et là seulement, qu'on paie. L'**ancienne forme**
+(une ligne portant `keys`) se lit encore : une maison en service ne perd pas son chemin de
+retour parce que la forme a changé.
+
+#### Ce qui reste à faire, et qui n'est pas fait
+
+Les **trois autres filets** écrivent toujours en un bloc, par `sicherungAblegen`. Ils tombent
+donc encore, et pour la même raison. Je ne les ai pas touchés : leur règle est différente
+(« une photo plus pauvre n'écrase jamais une photo plus pleine », R26 ⒜⒝⒞), et la porter aux
+morceaux demande de décider ce que « plus pleine » veut dire quand la photo est éparpillée.
+C'est un geste à faire les yeux ouverts, pas dans la foulée.
