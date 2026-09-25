@@ -53,6 +53,21 @@ Le conteneur doit aussi pouvoir joindre `josan-app-staging.josan-cockpit.workers
 `josan-cockpit.de` et `*.supabase.co` : c'est le réglage d'accès réseau de
 l'environnement, et un refus s'y lit en 403 au proxy, jamais comme un défaut de l'app.
 
+**Joindre ne suffit pas : le navigateur doit pouvoir valider la chaîne TLS lui-même.**
+Les recettes sont pilotées par navigateur de bout en bout. Sur un conteneur dont la
+sortie HTTPS est ré-terminée par un proxy d'interception, le navigateur ne reconnaît pas
+l'autorité qui signe le certificat servi : chaque compte rend
+`net::ERR_CERT_AUTHORITY_INVALID`, `vt2609-profile.mjs` rend 0/N avant le premier geste,
+et rien n'est écrit dans le monde VT2609. Cela ne se confond avec rien d'autre : les
+hôtes répondent 200 en ligne de commande, et le navigateur seul, lancé en direct sur
+l'URL du staging, affiche « Privacy error ». Ce n'est donc ni un défaut de l'app, ni un
+refus de la politique réseau (qui, lui, se lit en 403), ni un manque de cette passation —
+le reste a été vérifié fonctionnel le 25.09 sur un tel conteneur : chemins Chrome,
+`--no-sandbox` sous Linux-root, racine du dépôt, coffre par variable, jeton SQL
+paresseux, `npm ci`, `dist/`, les bancs. C'est un réglage du poste, qui appartient à qui
+administre l'environnement. Tant qu'il n'est pas fait, ce conteneur peut tout faire du
+bloc BE SAUF jouer : lire, bâtir, mesurer les registres déjà écrits, tenir les bancs.
+
 ## L'ordre
 
 Chaque étape suppose la précédente rendue.
