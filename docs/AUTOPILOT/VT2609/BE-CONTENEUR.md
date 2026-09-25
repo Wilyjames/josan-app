@@ -802,3 +802,45 @@ donc encore, et pour la même raison. Je ne les ai pas touchés : leur règle es
 (« une photo plus pauvre n'écrase jamais une photo plus pleine », R26 ⒜⒝⒞), et la porter aux
 morceaux demande de décider ce que « plus pleine » veut dire quand la photo est éparpillée.
 C'est un geste à faire les yeux ouverts, pas dans la foulée.
+
+### Deux fichiers d'état : le piège de `--nur-restauration` lancé à nu
+
+Le pupitre a refusé sur *« la séquence a écrit après sa photo A … D'abord :
+`be-schluss.mjs --ja-ich-will <empreinte> --nur-restauration` »*. La commande recopiée à la
+lettre a répondu *« SEQUENZ-STAND.json ne dit pas qu'une fenêtre a écrit (`schluss.beruehrt`)
+: rien à restaurer »*. **Les deux disaient vrai, chacun sur son fichier.**
+
+| qui | dossier d'état | ce qu'il y trouve |
+|---|---|---|
+| le pupitre | `%USERPROFILE%\JosanV10\be-backup` — il pose `JOSAN_BE_BACKUP_ORDNER` lui-même (`pupitre-schluss.mjs:355-356`) et le transmet à ses enfants | la fenêtre, `beruehrt: true`, l'alarme |
+| la commande à nu | `%TEMP%\josan-be-backup` — le défaut de `_master-gemeinsam.mjs:67-68` | un état vide |
+
+**La règle :** toute commande du conducteur lancée hors du pupitre doit porter
+`JOSAN_BE_BACKUP_ORDNER` — sinon elle lit un autre fichier, et ce qu'elle en dit est vrai
+mais ne parle pas de la séquence. Depuis `4287a275`, le conseil imprimé par `offeneSequenz`
+porte la variable, et le refus de `--nur-restauration` va regarder dans `JosanV10\be-backup`
+et nomme la fenêtre qu'il y trouve.
+
+Une ligne qui lit d'abord l'état qu'elle va utiliser — pour ne plus jamais lancer sur le
+mauvais fichier :
+
+```
+$env:JOSAN_BE_BACKUP_ORDNER = "$env:USERPROFILE\JosanV10\be-backup"
+$st = Get-Content "$env:JOSAN_BE_BACKUP_ORDNER\SEQUENZ-STAND.json" -Raw | ConvertFrom-Json
+"beruehrt=$($st.schluss.beruehrt) restauriert=$($st.schluss.restauriert) tables_rendues=$($st.schluss.tabellen_zurueck)"
+```
+
+### Rectification : le mur des 311 s n'était pas la mémoire
+
+Plus haut, ce mode d'emploi attribue les « écran INDÉCIS après 311 s » aux sept gigaoctets.
+Deux mesures le contredisent : **311,6 s puis 311,9 s**, deux valeurs quasi identiques, la
+seconde avec **1,61 Go de libre** — trois fois le plancher documenté. Une famine ne rend pas
+deux fois le même chiffre à trois dixièmes près ; **un plafond, si.** C'est le budget du garde
+K-1713 qui est atteint parce que la page ne décide jamais — et le motif le disait : *« jeton
+périmé, mais son refresh… »*. La session du profil master était morte.
+
+Ce que la mémoire explique toujours : la cascade de ce matin à **0,81 Go et 9 Chrome**, sous le
+plancher. Ce qu'elle n'explique pas : un 311 s reproductible à la marge près. Devant ce motif,
+la première chose à regarder est la session (`vt2609-profile.mjs --nur master`), pas les
+gigaoctets. Le reposage a rendu `OK master · session déjà ouverte · 6,2 s`, et le §3 du
+pupitre est passé aussitôt.
