@@ -289,3 +289,28 @@ gestes préparatoires — et ils demandent un **vrai jeton `sbp_`** : la porte S
 « JWT could not be decoded » avec le `SUPABASE_ACCESS_TOKEN` posé dans l'environnement de ce
 conteneur, qui n'est ni un PAT `sbp_` ni un JWT. Les trois gestes sont donc au pupitre, sur un
 poste où `supabase login` a été joué.
+
+### L'ordre qui économise une fenêtre : le SMTP AVANT la séquence
+
+Vérifié sur le registre vivant du 25.09 (411 PASS, lu dans le paquet servi) : le plan prend
+bien **46** des 58, et **12** restent dehors. Mais `--liste` imprime, à l'étape 57 :
+
+```
+57  geste·hors  master  master-einladen  JOSAN_BE_EINLADEN=1
+    pupitre JOSAN_BE_EINLADEN_EMAIL : ABSENT, l etape sera sautee
+```
+
+`master-einladen` est donc **dans** la fenêtre, mais sautée faute d'adresse — et elle
+appartient à la même famille que les cinq ancres restées dehors (`master-rollen-editer`,
+`-passwort-reset`, `-aktivieren-deaktivieren`, `-compte-supprimer`, `-ma-konto-einladen`),
+toutes arrêtées par le même message : « Error sending invite email ». **Six ancres pour un
+seul réglage**, et l'une des six est à l'intérieur de la séquence.
+
+D'où l'ordre : **régler le SMTP du projet staging, poser `JOSAN_BE_EINLADEN_EMAIL`, PUIS
+jouer la séquence.** Dans l'autre sens, la fenêtre saute `master-einladen`, l'ancre reste
+rouge, et il faut rouvrir une fenêtre destructrice pour elle seule — le geste le plus coûteux
+de toute la campagne, pour une ligne de configuration.
+
+Et ne pas se contenter de poser l'adresse sans régler le SMTP : l'étape jouerait alors pour
+échouer, et **un FAIL arrête la fenêtre** (règle B). Sautée, elle ne coûte rien ; jouée sans
+SMTP, elle coûte la séquence.
