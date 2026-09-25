@@ -111,7 +111,25 @@ function outil(fichier, args, env = {}, { direct = false } = {}) {
   return { code: r.status, sortie };
 }
 
-const stop = (motif) => { console.error(`\nARRÊT — ${motif}\n`); process.exit(3); };
+/** 25.09.2026 — POURQUOI CE N EST PLUS `process.exit(3)`.
+ *
+ *  MESURÉ sur le poste de Wilfrid, au refus du sol : après le message utile,
+ *  la console rendait « Assertion failed: !(handle->flags & UV_HANDLE_CLOSING),
+ *  file src\win\async.c, line 94 ». C est libuv qui abandonne quand on sort du
+ *  processus pendant qu un de ses tuyaux se ferme encore — ceux de `spawnSync`,
+ *  juste au-dessus. Le message était juste ; la sortie ressemblait à un plantage.
+ *
+ *  ET ELLE EN AVAIT LES CONSÉQUENCES : une assertion ABANDONNE le processus, donc
+ *  le code de sortie n est plus 3 mais un code d abandon. Or le code de sortie du
+ *  pupitre est ce qui dit à l homme ce qui s est passé. Un refus lisible qui rend
+ *  un code illisible est un refus à moitié.
+ *
+ *  On ne sort donc plus de force : on JETTE un signal, le bas du fichier le
+ *  reconnaît, pose le code et laisse la boucle se vider d elle-même. */
+class Arret extends Error {}
+const stop = (motif) => { console.error(`\nARRÊT — ${motif}\n`); throw new Arret(motif); };
+/** Une fin VOULUE, qui n est pas un refus : même chemin, code 0. */
+class Fini extends Error {}
 
 /** Une question au pupitre. Sur une entrée FERMÉE (sortie redirigée, tâche
  *  planifiée, pipe), `question` ne rappelle jamais : sans ce `close`, le
@@ -383,9 +401,19 @@ async function plan() {
 }
 
 // ------------------------------------------------------------
-const { branche } = await sol();
-if (!drapeau("ohne-consigner")) await consigner(branche);
-if (drapeau("nur-consigner")) { titre("FINI — --nur-consigner"); process.exit(0); }
-sessionMaster();
-photoDesTables();
-await plan();
+//  LE DÉROULÉ. Un refus (`stop`) et une fin voulue (`Fini`) remontent ici par
+//  un signal : le code de sortie se pose, et le processus s éteint tout seul
+//  quand ses tuyaux sont fermés. Aucun `process.exit` sur ce chemin.
+// ------------------------------------------------------------
+try {
+  const { branche } = await sol();
+  if (!drapeau("ohne-consigner")) await consigner(branche);
+  if (drapeau("nur-consigner")) { titre("FINI — --nur-consigner"); throw new Fini(); }
+  sessionMaster();
+  photoDesTables();
+  await plan();
+} catch (x) {
+  if (x instanceof Fini) process.exitCode = 0;
+  else if (x instanceof Arret) process.exitCode = 3;
+  else throw x;                       // un vrai défaut garde sa trace entière
+}
