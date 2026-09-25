@@ -563,3 +563,46 @@ affiche sous le motif est une **ligne fixe de l'écran** (`DiagnoseView.jsx:1275
 pour toute coupure quelle qu'en soit la cause. Ce n'est pas un diagnostic, et elle ne dit
 rien d'un magasin plein. À ne pas lire comme une cause : sur ce rejeu-là, la cause est
 nommée juste avant, et c'est la collision.
+
+### Le mur du 25.09 n'est plus l'app : c'est les sept gigaoctets
+
+Trois fois dans la journée, le blocage a été la **machine** et non le code : la cascade
+d'« écran INDÉCIS » de la séquence, puis deux rejeux de `master-backup-restaurer` — le second
+à **311,6 s** sans mesure, verdict **BLOCKED**, recette jamais jouée (K-1713).
+
+Le conducteur le dit depuis le 11.09 (`scripts/v10/kampagne/be-treiben.mjs:8`) :
+
+> la machine n'a que sept gigaoctets : sous un demi-gigaoctet de libre, la page se fige puis
+> repart, et **un geste figé se lit comme un défaut de l'application alors que c'est un
+> défaut de la machine**.
+
+**K-1713 fait exactement son travail** en refusant de conclure : jeton vivant devant un écran
+indécis ⇒ SANS MESURE, jamais un rouge. Et comme chaque étape tourne avec
+`--register-nur PASS,FAIL`, un BLOCKED **n'écrit rien** : le registre ne bouge pas d'un pouce.
+Un rejeu qui bloque ne coûte que son temps.
+
+**Le geste sanctionné, et il n'est pas `taskkill`.** Sur Windows le lanceur emploie le Chrome
+du poste (`gemeinsam.mjs:87` — `C:/Program Files/Google/Chrome/…`), donc tuer `chrome.exe`
+emporterait aussi les fenêtres de l'homme. Le dépôt a son outil
+(`scripts/v10/schirm/chrome-pool.mjs`, 11.09) :
+
+```
+node scripts/v10/schirm/chrome-pool.mjs --liste              qui est ouvert
+node scripts/v10/schirm/chrome-pool.mjs --schliessen alle    tout refermer
+```
+
+Le pool garde UN Chrome par profil, ouvert entre les recettes, pour éviter quinze secondes de
+lancement par geste. À la fin d'une campagne il en reste autant que de profils joués — c'est
+là que partent les gigaoctets.
+
+**Et fermer le pool ne coûte AUCUNE session.** C'est la leçon du 14.09, écrite au même
+endroit : le lanceur crée lui-même sa session dans la fenêtre où il mesure
+(`oeil/vt2609-anmeldung.mjs`), justement parce qu'un navigateur ouvert « pour vérifier la
+session » dépensait le refresh token et laissait le formulaire de connexion au suivant — le
+lauf `gf` y a perdu trente-trois fonctions. Il n'y a donc rien à préserver en gardant le pool
+ouvert, et tout à gagner à le refermer.
+
+**La règle pratique avant tout rejeu :** refermer le pool, vérifier qu'il reste **plus de
+1,5 Go** de libre (trois fois le seuil de figement, pour que la marge tienne pendant la
+recette), et seulement alors lancer. Sous ce chiffre, ce n'est pas la peine : la mesure
+coûtera cinq minutes pour rendre un BLOCKED.
