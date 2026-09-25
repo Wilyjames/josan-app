@@ -40,7 +40,7 @@ import {
   sammleBackup, backupWiederherstellen, abgebrocheneWiederherstellung,
   wiederherstellungAbbruchQuittieren, WIEDERHERSTELLUNG_ABBRUCH_KEY, BACKUP_KEYS,
   // 25.09.2026 — le chemin de retour perdu, mesuré sur le staging.
-  verlorenerRueckweg, vorWiederherstellungBackup, VOR_WIEDERHERSTELLUNG_KEY,
+  verlorenerRueckweg, vorWiederherstellungBackup, vorWiederherstellungVoll, VOR_WIEDERHERSTELLUNG_KEY,
 } from "../backup.js";
 import { EVENTLOG_KEY } from "../verlauf.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -384,6 +384,54 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     const merker = await abgebrocheneWiederherstellung();
     expect(merker, "le bandeau est depose").toBeTruthy();
     expect(merker.schluessel).toBe("state:statistik");
+  });
+
+  // ------------------------------------------------------------
+  //  25.09.2026 — LE FILET EN MORCEAUX. En un bloc il ne passait pas : la carte
+  //  du staging a rendu « canceling statement due to statement timeout ». La
+  //  restauration, elle, ecrit les memes donnees en ~265 ecritures et passe.
+  // ------------------------------------------------------------
+  it("le filet s ecrit EN MORCEAUX : l index nomme les cles et ne porte pas la maison", async () => {
+    const photo = await sammleBackup();
+    await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+
+    const index = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+    expect(index, "l index existe").toBeTruthy();
+    expect(index.keys, "et il NE porte PAS la maison — c est tout le point").toBeUndefined();
+    expect(Array.isArray(index.teile), "il nomme ses morceaux").toBe(true);
+    expect(index.teile.length, "autant de morceaux que de cles de la photo").toBe(Object.keys(photo.keys).length);
+
+    // chaque morceau est une ligne a lui, sous son propre nom
+    for (const k of index.teile.slice(0, 5)) {
+      expect(LAGER.has("backup:vor_wiederherstellung:t:" + k), `le morceau « ${k} » est une ligne`).toBe(true);
+    }
+    // et le tout se relit
+    const voll = await vorWiederherstellungVoll();
+    expect(Object.keys(voll.keys).sort(), "le tout rendu porte les memes cles").toEqual(index.teile.slice().sort());
+  });
+
+  it("l index part EN DERNIER : un morceau refuse laisse un filet ABSENT, jamais un filet qui mentirait", async () => {
+    const photo = await sammleBackup();
+    // on refuse UN morceau, pas l index : sans la regle, l index serait ecrit
+    // quand meme et nommerait une cle qui n existe pas — une reference morte.
+    REFUS = "backup:vor_wiederherstellung:t:state:statistik"; REFUS_RESTE = 99;
+
+    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(r.rueckwegVerloren, "la perte est nommee").toBeTruthy();
+    expect(await vorWiederherstellungBackup(), "aucun index : le filet se lit ABSENT").toBe(null);
+    expect(await vorWiederherstellungVoll(), "et le tout ne rend rien non plus").toBe(null);
+    // la restauration, elle, a bien eu lieu : un filet manquant ne l annule pas
+    expect(r.geschrieben).toBeGreaterThan(0);
+  });
+
+  it("un filet de l ANCIENNE forme se lit encore — une maison en service ne perd pas son retour", async () => {
+    const photo = await sammleBackup();
+    await sSet(VOR_WIEDERHERSTELLUNG_KEY, { ...photo, erstelltAm: "2026-09-24T18:05:00.000Z" });
+    const kopf = await vorWiederherstellungBackup();
+    expect(kopf, "l index de l ancienne forme est reconnu").toBeTruthy();
+    expect(kopf.erstelltAm).toBe("2026-09-24T18:05:00.000Z");
+    const voll = await vorWiederherstellungVoll();
+    expect(voll.keys, "et le tout rend ses cles telles quelles").toEqual(photo.keys);
   });
 
   it("aucun refus : rien ne change, la restauration passe comme avant", async () => {
