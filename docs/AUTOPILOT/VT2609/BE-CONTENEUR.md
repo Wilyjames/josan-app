@@ -661,3 +661,31 @@ garde est réparée : `gemeinsam.mjs:340` lit `maApp: .maapp || nav.tabbar`, et 
 clair. La mesure du 11.09 reste écrite — une mesure ne s'efface pas —, mais l'en-tête porte
 désormais la date de sa réparation. Un contournement inutile cache les défauts que la garde
 attrape.
+
+#### Correction du même jour : le pool n'y était pour rien
+
+Mesuré une heure après avoir écrit la section ci-dessus, avant le rejeu suivant :
+
+```
+AVANT  libre 1.61 Go / 7.21 Go, chrome 0 processus
+{ "fehler": "TypeError: fetch failed" }        ← --liste
+{ "fehler": "TypeError: fetch failed" }        ← --schliessen alle
+APRES  libre 1.61 Go, chrome 0 processus
+```
+
+**Le serveur du pool ne tournait pas** (`fetch failed` sur la carte
+`~/JosanV10/chrome-pool.json`), et **aucun Chrome ne traînait**. Il n'y avait donc rien à
+refermer, et le BLOCKED de 311,6 s n'avait aucun coupable à fermer : la machine est
+simplement serrée à 1,61 Go sur 7,21, pris par le système et le reste.
+
+Ce qui reste vrai de la section ci-dessus : le seuil du conducteur, le fait qu'un geste figé
+se lise comme un défaut de l'app, le refus honnête de K-1713, et le fait qu'un BLOCKED
+n'écrit rien. Ce qui était trop rapide : faire du pool **la** cause. Quand il tourne il garde
+un Chrome par profil et pèse ; quand il ne tourne pas — et ce jour-là il ne tournait pas — il
+n'explique rien.
+
+**La vérification garde donc son ordre, mais pas sa conclusion :** mesurer d'abord
+(`chrome N processus` et `libre`), fermer le pool **s'il y a quelque chose à fermer**, et
+n'attribuer la famine à des navigateurs résiduels **que si le compte en montre**. Sinon, la
+seule marge à gagner est ailleurs : fermer ce que la personne a ouvert, ou accepter que sept
+gigaoctets laissent peu de place à un Chrome et à une campagne.
