@@ -689,3 +689,49 @@ n'explique rien.
 n'attribuer la famine à des navigateurs résiduels **que si le compte en montre**. Sinon, la
 seule marge à gagner est ailleurs : fermer ce que la personne a ouvert, ou accepter que sept
 gigaoctets laissent peu de place à un Chrome et à une campagne.
+
+### RETRACTATION, une heure plus tard : il n'y a pas de semoir à écrire, et pas de défaut structurel
+
+La section ci-dessus conclut qu'il manque un semoir Vorschuss « et qu'il n'existe nulle
+part ». **C'est faux.** J'avais lu le monde d'un tour ordinaire et pris son BLOCKED pour un
+manque du dispositif. Le plan de la séquence dit le contraire, dans ses propres `warum`
+(`BE-SCHLUSS.d/gf.json` et `lohn.json`) — la chaîne d'argent y est complète et numérotée :
+
+| rang | ancre | ce qu'elle fait |
+|---|---|---|
+| 29 | `mitarbeiter:mitarbeiter-vorschuss` | dépose un Vorschuss **NEUF** de 137 € sous une marque neuve, dès qu'aucun dépôt du lot n'attend une décision |
+| 30 | `gf:chefin-vorschuss` | l'accorde |
+| 31 | `lohn:lohn-abzuege-vorschuss` | le coupe au 15 |
+| 32 | `lohn:lohn-abzuege-vorschuss-storno` | reprend la coupe |
+
+Le dépôt du rang 29 est **exactement** le semoir que je croyais absent, et il ne s'arme que
+sous la variable de la fenêtre. Hors fenêtre, `chefin-vorschuss` n'a jamais de carte
+décidable — d'où le BLOCKED du tour, qui est la santé du dispositif et non son trou.
+
+**Et il n'y a pas non plus de défaut structurel de « lancement ».** J'avais trouvé dans
+`lohn-4.mjs:1104` un `const zustand = { vorschuss: null, ksAbzug: null }` en mémoire, avec le
+commentaire « cet état ne survit pas au lauf, et c'est voulu », et j'en ai conclu que les deux
+`-storno` étaient BLOCKED par construction puisque le conducteur lance un processus par
+étape. **Non.** Ce `zustand` est celui du **Kern**. Chaque étape de la fenêtre porte
+`env: { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" }`, qui allume l'**enveloppe**
+(`_schluss-fenster.mjs`) : elle écrit un **carnet** — `carnetPfad(anker)`,
+`scripts/v10/tmp/schluss-<ancre>.json` (`be-schluss.mjs:942-943`) — qui traverse les
+processus, et dont une note « appartenant à une autre photo » est refusée. La mémoire courte
+du Kern et la mémoire longue du carnet font deux, et la seconde est précisément ce qui relie
+le rang 20 au 21, le 31 au 32.
+
+J'étais à quatre modifications du conducteur — champ `mitAnker`, validateur, lecteur de
+verdict, plan — pour réparer quelque chose qui n'est pas cassé. Ce qui m'a arrêté est d'avoir
+lu **les données du plan** avant d'écrire le code : ses `warum` nommaient le carnet.
+
+**Ce qui change dans l'arithmétique, et dans le bon sens.** Trois lignes de mon compte du
+25.09 étaient comptées deux fois : les trois du Vorschuss, le « vrai défaut d'app »
+`lohn-abzuege-kraftstoff-storno` (qui n'en est pas un — sa chaîne est ordonnée 29→30→31) et
+`statistiker-alle-zuruecksetzen` (qui n'est pas « à instruire » : c'est l'étape **14** de la
+fenêtre, parce que le geste est GLOBAL — 28 décisions dont 27 du monde VT2609, sans variante
+sur une sélection). **Les trois sont DANS les 46.**
+
+Il ne reste donc, hors fenêtre, que ce que le compte du plan disait déjà : **46 dedans, 12
+dehors**, les 12 dominées par un seul réglage (le SMTP, six ancres) et par les clés VAPID
+(une). Le chemin des 100 % ne demande pas plus de code de ma part : il demande **une fenêtre
+qui tourne** et **deux réglages**.
