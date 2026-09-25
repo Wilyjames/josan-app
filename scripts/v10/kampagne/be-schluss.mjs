@@ -145,6 +145,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, appendFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { schonGespielt } from "./be-lauf.mjs";
@@ -927,8 +928,16 @@ export function offeneSequenz(stand) {
   const tabellenOffen = tabellenNichtZurueck(stand);
   if (s.restauriert && !tabellenOffen) return null;
   const was = !s.restauriert ? "la maison n a pas ete rendue" : "le magasin est rendu, mais PAS les tables (photo A des tables prise, pas rendue)";
+  // 25.09.2026 — LE CONSEIL NOMME LE DOSSIER. Ce message a ete suivi a la lettre
+  // et la commande a refuse : « rien a restaurer par ce chemin ». Le pupitre
+  // avait lu ce fichier d etat sous JOSAN_BE_BACKUP_ORDNER (JosanV10/be-backup),
+  // la commande recopiee sans cette variable a lu le dossier temporaire par
+  // defaut — un autre fichier, vide. Une commande qu on conseille doit porter
+  // tout ce qu il faut pour qu elle fasse ce qu on dit.
+  const ordner = process.env.JOSAN_BE_BACKUP_ORDNER ? `JOSAN_BE_BACKUP_ORDNER=${process.env.JOSAN_BE_BACKUP_ORDNER} ` : "";
   return `la sequence ${s.lauf || "?"} a ecrit apres sa photo A (${s.erster_schritt || "?"}, ${s.beruehrt_am || "?"}) et ${was}`
-    + `${s.alarm ? ` (alarme : ${s.alarm})` : ""}. D abord : node scripts/v10/kampagne/be-schluss.mjs --ja-ich-will <empreinte> --nur-restauration`;
+    + `${s.alarm ? ` (alarme : ${s.alarm})` : ""}. D abord : ${ordner}node scripts/v10/kampagne/be-schluss.mjs --ja-ich-will <empreinte> --nur-restauration`
+    + (ordner ? " (la variable fait partie de la commande : sans elle, un autre fichier d etat est lu)" : "");
 }
 
 /** La photo A des tables de la sequence est-elle prise et PAS rendue ? */
@@ -1590,7 +1599,22 @@ if (process.argv[1] && /be-schluss\.mjs$/.test(process.argv[1])) {
     if (offen) { console.error(`${offen}. Rien n est joue.`); process.exit(3); }
   }
   if (modus === "restauration") {
-    if (!schluss0.beruehrt) { console.error(`SEQUENZ-STAND.json (${mg.STAND_DATEI}) ne dit pas qu une fenetre a ecrit apres une photo A (schluss.beruehrt) : il n y a rien a restaurer par ce chemin. Rien n est joue.`); process.exit(3); }
+    if (!schluss0.beruehrt) {
+      // 25.09.2026 — le refus nomme la piste la plus probable : un fichier d etat
+      // lu dans le dossier temporaire par defaut alors que le pupitre travaille
+      // sous JosanV10/be-backup. On ne devine pas a sa place, on lui dit ou
+      // regarder — et on verifie si l autre dossier porte une fenetre ouverte.
+      let piste = "";
+      if (!process.env.JOSAN_BE_BACKUP_ORDNER) {
+        const autre = join(homedir(), "JosanV10", "be-backup", "SEQUENZ-STAND.json");
+        try {
+          const a = JSON.parse(readFileSync(autre, "utf8"));
+          if (a && a.schluss && a.schluss.beruehrt) piste = ` MAIS ${autre} porte une fenetre ouverte (${a.schluss.erster_schritt || "?"}, ${a.schluss.beruehrt_am || "?"}) : c est probablement lui. Relancer avec JOSAN_BE_BACKUP_ORDNER=${dirname(autre)}.`;
+        } catch { /* absent ou illisible : pas de piste */ }
+      }
+      console.error(`SEQUENZ-STAND.json (${mg.STAND_DATEI}) ne dit pas qu une fenetre a ecrit apres une photo A (schluss.beruehrt) : il n y a rien a restaurer par ce chemin.${piste} Rien n est joue.`);
+      process.exit(3);
+    }
     if (schluss0.restauriert && !tabellenNichtZurueck(stand0)) { console.log(`SEQUENZ-STAND.json dit la maison deja rendue (${schluss0.restauriert_am || "?"}), tables comprises : rien a faire.`); process.exit(0); }
     if (schluss0.restauriert) console.log(`SEQUENZ-STAND.json dit le magasin rendu (${schluss0.restauriert_am || "?"}) mais PAS les tables : seul leur retour se joue.`);
   }
