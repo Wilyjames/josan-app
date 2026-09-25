@@ -531,3 +531,207 @@ dit du filet.
 **L'ordre est donc, et cette fois sans ambiguïté :** `npm run deploy:staging`, puis le rejeu
 de l'ancre seule. Le déploiement porte les deux correctifs ; le rejeu dira si la collision
 revient, et si le filet nomme enfin sa cause.
+
+#### Précision : c'est la collision du SERVEUR, pas seulement la garde locale
+
+Le motif complet du bandeau, lu dans le fichier de sortie du rejeu, dit
+`Kollision: state:notifv2` — **sans** « (veraltet) ». Or les deux messages ne viennent pas
+du même endroit :
+
+- `Kollision (veraltet): <clé>` — la garde locale du n°428 (`src/lib/storage.js:459`) ;
+- `Kollision: <clé>` — le **refus du serveur** (`src/supabase.js:229-234`), un
+  compare-and-swap sur `app_state` dont la `version` attendue ne correspondait plus.
+
+C'est donc le second : un **autre écrivain a modifié `state:notifv2` entre la lecture de la
+page et l'écriture de la restauration**. Sur ce staging, la clé des cloches est chaude — 29
+comptes, des sentinelles qui émettent au chargement.
+
+Le correctif ne change pas de forme pour autant : la relecture rafraîchit précisément la
+`version` que le compare-and-swap exige, et la reprise gagne la course. Et l'argument tient
+même mieux ainsi — une restauration dont le travail est d'écraser ce que l'autre a écrit
+**doit** gagner cette course, c'est ce que le mot `WIEDERHERSTELLEN` a demandé.
+
+**Le budget reste à UNE reprise, délibérément.** Les trois passages de la séquence n'avaient
+pas coupé du tout ; seul ce rejeu-ci l'a fait. La course est donc occasionnelle, pas
+continue. Si un second rejeu coupe encore sur la même clé, le budget se relèvera **sur cette
+mesure-là**, pas sur une intuition.
+
+#### Ce que « Speicherplatz freigeben » ne dit pas
+
+La phrase « → Speicherplatz freigeben und dieselbe Datei erneut einlesen » que le bandeau
+affiche sous le motif est une **ligne fixe de l'écran** (`DiagnoseView.jsx:1275`), montrée
+pour toute coupure quelle qu'en soit la cause. Ce n'est pas un diagnostic, et elle ne dit
+rien d'un magasin plein. À ne pas lire comme une cause : sur ce rejeu-là, la cause est
+nommée juste avant, et c'est la collision.
+
+### Le mur du 25.09 n'est plus l'app : c'est les sept gigaoctets
+
+Trois fois dans la journée, le blocage a été la **machine** et non le code : la cascade
+d'« écran INDÉCIS » de la séquence, puis deux rejeux de `master-backup-restaurer` — le second
+à **311,6 s** sans mesure, verdict **BLOCKED**, recette jamais jouée (K-1713).
+
+Le conducteur le dit depuis le 11.09 (`scripts/v10/kampagne/be-treiben.mjs:8`) :
+
+> la machine n'a que sept gigaoctets : sous un demi-gigaoctet de libre, la page se fige puis
+> repart, et **un geste figé se lit comme un défaut de l'application alors que c'est un
+> défaut de la machine**.
+
+**K-1713 fait exactement son travail** en refusant de conclure : jeton vivant devant un écran
+indécis ⇒ SANS MESURE, jamais un rouge. Et comme chaque étape tourne avec
+`--register-nur PASS,FAIL`, un BLOCKED **n'écrit rien** : le registre ne bouge pas d'un pouce.
+Un rejeu qui bloque ne coûte que son temps.
+
+**Le geste sanctionné, et il n'est pas `taskkill`.** Sur Windows le lanceur emploie le Chrome
+du poste (`gemeinsam.mjs:87` — `C:/Program Files/Google/Chrome/…`), donc tuer `chrome.exe`
+emporterait aussi les fenêtres de l'homme. Le dépôt a son outil
+(`scripts/v10/schirm/chrome-pool.mjs`, 11.09) :
+
+```
+node scripts/v10/schirm/chrome-pool.mjs --liste              qui est ouvert
+node scripts/v10/schirm/chrome-pool.mjs --schliessen alle    tout refermer
+```
+
+Le pool garde UN Chrome par profil, ouvert entre les recettes, pour éviter quinze secondes de
+lancement par geste. À la fin d'une campagne il en reste autant que de profils joués — c'est
+là que partent les gigaoctets.
+
+**Et fermer le pool ne coûte AUCUNE session.** C'est la leçon du 14.09, écrite au même
+endroit : le lanceur crée lui-même sa session dans la fenêtre où il mesure
+(`oeil/vt2609-anmeldung.mjs`), justement parce qu'un navigateur ouvert « pour vérifier la
+session » dépensait le refresh token et laissait le formulaire de connexion au suivant — le
+lauf `gf` y a perdu trente-trois fonctions. Il n'y a donc rien à préserver en gardant le pool
+ouvert, et tout à gagner à le refermer.
+
+**La règle pratique avant tout rejeu :** refermer le pool, vérifier qu'il reste **plus de
+1,5 Go** de libre (trois fois le seuil de figement, pour que la marge tienne pendant la
+recette), et seulement alors lancer. Sous ce chiffre, ce n'est pas la peine : la mesure
+coûtera cinq minutes pour rendre un BLOCKED.
+
+### Les trois ancres du Vorschuss : ce qu'il NE faut pas faire, et la vraie voie
+
+**Ce qu'il ne faut pas faire : basculer le semoir en « prouvé ».** J'ai d'abord cru que les
+trois ancres étaient bloquées par un `statut: "à confirmer"` que `semoirAktiv`
+(`be-lauf.mjs:210-211`) rejette, et qu'il suffirait de le passer à `prouvé`. **Non.** La
+table dit ce que ce statut signifie, et ce n'est pas « en attente » :
+
+> « à confirmer » **documente une paire que le code ne prouve pas**
+
+Et la paire `mitarbeiter:mitarbeiter-vorschuss → gf:chefin-vorschuss` porte son propre motif :
+
+> `chefin-vorschuss` attend « un Vorschuss déposé sous un compte Mitarbeiter
+> (rz-ma-vorschuss) » : il **nomme la recette de campagne, pas l'ancre BE**, et prend
+> n'importe quelle carte décidable.
+
+Changer ce statut serait écrire dans la table une preuve que personne n'a faite — le « PASS de
+complaisance » que ce dépôt refuse partout ailleurs. La table resterait verte et le monde
+faux.
+
+**La vraie cause, et elle est nommée par la recette elle-même.** `gf-2.mjs:2035` :
+
+> « aucune carte Vorschuss n'est décidable au 07.10 (aucune au statut beantragt / in Prüfung /
+> Rückfrage). La recette NE ROUVRE PAS une décision déjà prise : rouvrir puis accorder
+> retournerait le refus prononcé sur un homme réel — une `abzugFaelligkeit` naîtrait et la
+> Lohnbuchhaltung verrait au 15 une coupe que l'oracle ne prévoit pas. **Précondition à
+> fabriquer par le pupitre** : un Vorschuss déposé sous un compte Mitarbeiter
+> (rz-ma-vorschuss) »
+
+Ce refus est **juste**, et il ne faut pas le contourner : une recette qui rouvrirait une
+décision pour se donner du travail falsifierait la paie d'un homme dans l'oracle.
+
+**Ce qui manque donc est un semoir, et il n'existe nulle part.** Vérifié : aucune des 26
+entrées `saat` de `BE-SEMOIRE.json` ne parle de Vorschuss. Rien dans le tour ne dépose de
+carte décidable, et le Vorspiel de `be-treiben` ne joue qu'une ancre
+(`chefin-monat-oeffnen`), pas un script de gestes.
+
+La recette pour le faire, elle, **existe** : `scripts/v10/schirm/proben/rz-ma-vorschuss.schirm.mjs`,
+jouée sous un compte `mNN` par le joueur officiel (`spielen.mjs`, dont la phrase
+« M01 demande un Vorschuss de 300 € » mène à `rz-ma-vorschuss`, `spielen.mjs:229-230`).
+
+**Reste à trancher, et ça ne se tranche pas sans la machine :** faut-il une entrée `saat`
+(un semoir du lot mitarbeiter, à écrire) ou un appel de `rz-ma-vorschuss` avant le tour de la
+GF ? Les deux sont défendables ; la seconde est ce que `gf-2.mjs` demande littéralement. À
+mesurer d'abord sur un seul geste, pas à automatiser d'emblée.
+
+#### Au passage : un en-tête qui décrivait un défaut réparé
+
+`rz-direkt.mjs` existe pour contourner une garde que son en-tête déclarait cassée —
+`schirmDeutung` ne reconnaissant « connecté » que par `nav.side-nav`, jamais par la coquille
+mobile du Mitarbeiter, ce qui faisait **sauter toute recette `mNN`** (mesure du 11.09). Or la
+garde est réparée : `gemeinsam.mjs:340` lit `maApp: .maapp || nav.tabbar`, et `:386` le dit en
+clair. La mesure du 11.09 reste écrite — une mesure ne s'efface pas —, mais l'en-tête porte
+désormais la date de sa réparation. Un contournement inutile cache les défauts que la garde
+attrape.
+
+#### Correction du même jour : le pool n'y était pour rien
+
+Mesuré une heure après avoir écrit la section ci-dessus, avant le rejeu suivant :
+
+```
+AVANT  libre 1.61 Go / 7.21 Go, chrome 0 processus
+{ "fehler": "TypeError: fetch failed" }        ← --liste
+{ "fehler": "TypeError: fetch failed" }        ← --schliessen alle
+APRES  libre 1.61 Go, chrome 0 processus
+```
+
+**Le serveur du pool ne tournait pas** (`fetch failed` sur la carte
+`~/JosanV10/chrome-pool.json`), et **aucun Chrome ne traînait**. Il n'y avait donc rien à
+refermer, et le BLOCKED de 311,6 s n'avait aucun coupable à fermer : la machine est
+simplement serrée à 1,61 Go sur 7,21, pris par le système et le reste.
+
+Ce qui reste vrai de la section ci-dessus : le seuil du conducteur, le fait qu'un geste figé
+se lise comme un défaut de l'app, le refus honnête de K-1713, et le fait qu'un BLOCKED
+n'écrit rien. Ce qui était trop rapide : faire du pool **la** cause. Quand il tourne il garde
+un Chrome par profil et pèse ; quand il ne tourne pas — et ce jour-là il ne tournait pas — il
+n'explique rien.
+
+**La vérification garde donc son ordre, mais pas sa conclusion :** mesurer d'abord
+(`chrome N processus` et `libre`), fermer le pool **s'il y a quelque chose à fermer**, et
+n'attribuer la famine à des navigateurs résiduels **que si le compte en montre**. Sinon, la
+seule marge à gagner est ailleurs : fermer ce que la personne a ouvert, ou accepter que sept
+gigaoctets laissent peu de place à un Chrome et à une campagne.
+
+### RETRACTATION, une heure plus tard : il n'y a pas de semoir à écrire, et pas de défaut structurel
+
+La section ci-dessus conclut qu'il manque un semoir Vorschuss « et qu'il n'existe nulle
+part ». **C'est faux.** J'avais lu le monde d'un tour ordinaire et pris son BLOCKED pour un
+manque du dispositif. Le plan de la séquence dit le contraire, dans ses propres `warum`
+(`BE-SCHLUSS.d/gf.json` et `lohn.json`) — la chaîne d'argent y est complète et numérotée :
+
+| rang | ancre | ce qu'elle fait |
+|---|---|---|
+| 29 | `mitarbeiter:mitarbeiter-vorschuss` | dépose un Vorschuss **NEUF** de 137 € sous une marque neuve, dès qu'aucun dépôt du lot n'attend une décision |
+| 30 | `gf:chefin-vorschuss` | l'accorde |
+| 31 | `lohn:lohn-abzuege-vorschuss` | le coupe au 15 |
+| 32 | `lohn:lohn-abzuege-vorschuss-storno` | reprend la coupe |
+
+Le dépôt du rang 29 est **exactement** le semoir que je croyais absent, et il ne s'arme que
+sous la variable de la fenêtre. Hors fenêtre, `chefin-vorschuss` n'a jamais de carte
+décidable — d'où le BLOCKED du tour, qui est la santé du dispositif et non son trou.
+
+**Et il n'y a pas non plus de défaut structurel de « lancement ».** J'avais trouvé dans
+`lohn-4.mjs:1104` un `const zustand = { vorschuss: null, ksAbzug: null }` en mémoire, avec le
+commentaire « cet état ne survit pas au lauf, et c'est voulu », et j'en ai conclu que les deux
+`-storno` étaient BLOCKED par construction puisque le conducteur lance un processus par
+étape. **Non.** Ce `zustand` est celui du **Kern**. Chaque étape de la fenêtre porte
+`env: { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" }`, qui allume l'**enveloppe**
+(`_schluss-fenster.mjs`) : elle écrit un **carnet** — `carnetPfad(anker)`,
+`scripts/v10/tmp/schluss-<ancre>.json` (`be-schluss.mjs:942-943`) — qui traverse les
+processus, et dont une note « appartenant à une autre photo » est refusée. La mémoire courte
+du Kern et la mémoire longue du carnet font deux, et la seconde est précisément ce qui relie
+le rang 20 au 21, le 31 au 32.
+
+J'étais à quatre modifications du conducteur — champ `mitAnker`, validateur, lecteur de
+verdict, plan — pour réparer quelque chose qui n'est pas cassé. Ce qui m'a arrêté est d'avoir
+lu **les données du plan** avant d'écrire le code : ses `warum` nommaient le carnet.
+
+**Ce qui change dans l'arithmétique, et dans le bon sens.** Trois lignes de mon compte du
+25.09 étaient comptées deux fois : les trois du Vorschuss, le « vrai défaut d'app »
+`lohn-abzuege-kraftstoff-storno` (qui n'en est pas un — sa chaîne est ordonnée 29→30→31) et
+`statistiker-alle-zuruecksetzen` (qui n'est pas « à instruire » : c'est l'étape **14** de la
+fenêtre, parce que le geste est GLOBAL — 28 décisions dont 27 du monde VT2609, sans variante
+sur une sélection). **Les trois sont DANS les 46.**
+
+Il ne reste donc, hors fenêtre, que ce que le compte du plan disait déjà : **46 dedans, 12
+dehors**, les 12 dominées par un seul réglage (le SMTP, six ancres) et par les clés VAPID
+(une). Le chemin des 100 % ne demande pas plus de code de ma part : il demande **une fenêtre
+qui tourne** et **deux réglages**.
