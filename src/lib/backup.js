@@ -68,7 +68,7 @@
 //  son audit nomme la PERSONNE — plus jamais « Administrator » par défaut,
 //  qui est un rôle et non quelqu'un (n°159). Voir `adminProtokolleLoeschen`.
 // ============================================================
-import { sGet, sSet, DEMO, istGlobalDemo } from "./storage.js";
+import { sGet, sSet, DEMO, istGlobalDemo, istKollision } from "./storage.js";
 // 03.09.2026 — WILFRID TRANCHE (Q3) : le « qui » de l'audit se mesure avec la
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
@@ -1429,7 +1429,49 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const geschriebeneKeys = [];
   for (const [k, v] of plan) {
     try { await sSet(k, v); }
-    catch (e) {
+    catch (e0) {
+      // ============================================================
+      //  25.09.2026 — UNE COLLISION SUR UNE CLÉ QUE LA PHOTO REMPLACE
+      //  N'EST PAS LA COLLISION QUE LE n°428 PROTÈGE.
+      //
+      //  MESURÉ sur le staging (rejeu de `master-backup-restaurer`, horloge
+      //  10:04) : « Wiederherstellung abgebrochen — state:notifv2, 171 von
+      //  265 Schlüsseln geschrieben, 94 ausstehend ». La clé des cloches.
+      //
+      //  LE MÉCANISME. Le n°428 (`storage.js:446`) refuse localement toute
+      //  écriture d'une clé que le serveur a déjà refusée et que RIEN n'a
+      //  relue depuis : écrire alors, c'est écrire un état périmé sans
+      //  condition. Seule une lecture lève la garde (`storage.js:313`). Et
+      //  `mitWiederholung` (`storage.js:1262-1272`) ne relit pas — il efface
+      //  la version, ce qui rend la garde VRAIE : ses dix reprises sont donc
+      //  toutes refusées d'avance. C'est voulu pour une saisie : elle attend
+      //  un geste (`ausstandBestaetigen`) plutôt que de passer par-dessus
+      //  l'autre onglet.
+      //
+      //  POURQUOI CE N'EST PAS LE CAS ICI, et pourquoi le n°428 ne bouge pas
+      //  d'un pouce ailleurs : une restauration ne FUSIONNE pas, elle
+      //  REMPLACE. La valeur qu'elle écrit n'est pas une saisie périmée, c'est
+      //  la photo — elle allait écraser ce que l'autre écrivain a mis, quoi
+      //  qu'il ait mis, et c'est précisément ce que l'humain a demandé avec le
+      //  mot WIEDERHERSTELLEN. Relire avant de réécrire ne perd donc rien que
+      //  la garde protégeait. La garde reste entière pour toutes les autres
+      //  écritures de la maison ; seule la restauration, inconditionnelle par
+      //  définition, la lève POUR SES PROPRES CLÉS.
+      //
+      //  ET C'EST BORNÉ : UNE relecture, UNE reprise, pour CETTE clé. Une
+      //  seconde collision coupe comme avant — le bandeau de S94 garde son
+      //  travail, et une clé que le serveur refuse deux fois n'est pas une
+      //  course, c'est un fait qu'il faut lire.
+      // ============================================================
+      let e = e0;
+      if (istKollision(e0)) {
+        try {
+          await sGet(k, null);          // la lecture lève la garde du n°428
+          await sSet(k, v);
+          e = null;
+        } catch (e2) { e = e2; }
+      }
+      if (e === null) { geschriebeneKeys.push(k); n++; continue; }
       const err = new Error(`Wiederherstellung bei „${k}“ abgebrochen — ${geschriebeneKeys.length} von ${plan.length} Schlüssel geschrieben. ${(e && e.message) || ""}`.trim());
       err.geschrieben = geschriebeneKeys.length; err.fehlgeschlagen = k;
       err.verbleibend = plan.length - geschriebeneKeys.length; err.keys = geschriebeneKeys.slice();

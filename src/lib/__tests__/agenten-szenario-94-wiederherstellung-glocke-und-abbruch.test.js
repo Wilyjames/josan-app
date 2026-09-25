@@ -297,3 +297,100 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     expect(BACKUP_KEYS).not.toContain(VOR_WIEDERHERSTELLUNG_KEY);
   });
 });
+
+// ------------------------------------------------------------
+//  25.09.2026 — C — LA COLLISION QUI COUPAIT UNE RESTAURATION SAINE.
+//
+//  MESURE sur le staging (rejeu de `master-backup-restaurer`, horloge 10:04) :
+//  « Wiederherstellung abgebrochen — state:notifv2, 171 von 265 Schlüsseln
+//  geschrieben, 94 ausstehend ». La clé des cloches, coupée en plein plan.
+//
+//  LE MECANISME : le n°428 (storage.js:446) refuse localement toute ecriture
+//  d une cle que le serveur a deja refusee et que RIEN n a relue depuis. Seule
+//  une lecture leve la garde (storage.js:313) — et `mitWiederholung` ne relit
+//  pas : ses dix reprises sont donc toutes refusees d avance.
+//
+//  CE QUE CE BANC PROTEGE : une restauration REMPLACE, elle ne fusionne pas.
+//  Elle relit la cle et reprend UNE fois. Deux refus coupent toujours — le
+//  bandeau de S94 garde son travail.
+// ------------------------------------------------------------
+describe("C · la restauration relit une cle refusee, une fois, et pas plus", () => {
+  let LAGER = new Map();
+  let REFUS = null;        // la cle refusee
+  let REFUS_RESTE = 0;     // combien de fois encore
+  let hatteWindow = false;
+
+  beforeEach(async () => {
+    setDemo(false);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    LAGER = new Map(); REFUS = null; REFUS_RESTE = 0;
+    hatteWindow = typeof globalThis.window !== "undefined";
+    if (!hatteWindow) globalThis.window = {};
+    globalThis.window.storage = {
+      async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      async set(key, json) {
+        if (REFUS && key === REFUS && REFUS_RESTE > 0) {
+          REFUS_RESTE -= 1;
+          const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e;
+        }
+        LAGER.set(key, json); return { version: 2 };
+      },
+    };
+    // La garde du n°428 (`nachKollision`) est un Set de MODULE : elle survit
+    // au test precedent, qui a fait refuser cette cle exprès. Une lecture la
+    // leve (storage.js:313) — meme geste que les deux `it` de la partie B.
+    // Sans elle, le `sSet` juste dessous serait refuse et le banc mentirait
+    // sur l ordre dans lequel il tourne.
+    await sGet("state:statistik", null);
+    await sSet("state:statistik", { eigeneKosten: [{ id: "x", betrag: 12, kategorie: "frei" }] });
+  });
+
+  afterEach(() => {
+    REFUS = null; REFUS_RESTE = 0;
+    if (globalThis.window) delete globalThis.window.storage;
+    if (!hatteWindow) delete globalThis.window;
+    setDemo(true);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+  });
+
+  // LA MESURE EST UNE COMPARAISON, pas un chiffre absolu : le plan n est pas
+  // exactement les cles de la photo (il remet `plan:index` en dernier, ajoute
+  // les semaines qui partent, saute les vides hors perimetre). Ce qui compte
+  // est qu UNE COLLISION NE COUTE RIEN : le meme nombre de cles passe.
+  it("UN refus : la cle est relue, la reprise passe, et la collision ne coute RIEN", async () => {
+    const photo = await sammleBackup();
+
+    // l etalon : la meme photo, sans aucun refus
+    const sans = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(sans.geschrieben, "l etalon ecrit quelque chose").toBeGreaterThan(0);
+
+    REFUS = "state:statistik"; REFUS_RESTE = 1;
+    const avec = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+
+    expect(REFUS_RESTE, "le refus a bien ete consomme : la collision a eu lieu").toBe(0);
+    expect(avec.geschrieben, "autant de cles qu un passage sans collision").toBe(sans.geschrieben);
+    expect(await abgebrocheneWiederherstellung(), "aucun bandeau : rien n a ete coupe").toBe(null);
+    // et la valeur de la PHOTO est en place, celle que la relecture aurait pu perdre
+    expect((await sGet("state:statistik", null)).eigeneKosten[0].betrag).toBe(12);
+  });
+
+  it("DEUX refus : elle coupe, et le bandeau nomme la cle — S94 garde son travail", async () => {
+    const photo = await sammleBackup();
+    REFUS = "state:statistik"; REFUS_RESTE = 99;
+
+    const err = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" }).then(() => null, (e) => e);
+    expect(err, "une cle refusee deux fois coupe").toBeTruthy();
+    expect(err.fehlgeschlagen).toBe("state:statistik");
+    const merker = await abgebrocheneWiederherstellung();
+    expect(merker, "le bandeau est depose").toBeTruthy();
+    expect(merker.schluessel).toBe("state:statistik");
+  });
+
+  it("aucun refus : rien ne change, la restauration passe comme avant", async () => {
+    const photo = await sammleBackup();
+    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(r.geschrieben, "le plan est ecrit").toBeGreaterThan(0);
+    expect(await abgebrocheneWiederherstellung()).toBe(null);
+    expect((await sGet("state:statistik", null)).eigeneKosten[0].betrag).toBe(12);
+  });
+});
