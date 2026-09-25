@@ -62,6 +62,8 @@ import {
   tabellenZaehlungLesen, photoAntwortLesen, tabellenPhotoUrteil, tabellenRueckUrteil, rechteUrteil, tabellenBewegung, tabellenNichtZurueck,
   STAGING_URL, STAGING_HOST, SCHLUSS_DATEI, FRAGMENT_ORDNER,
 } from "../../scripts/v10/kampagne/be-schluss.mjs";
+// 25.09.2026 — le compte hors ligne de la photo A, l autre moitie de la paire.
+import { logZaehlen } from "../../scripts/v10/schirm/proben/be/_master-gemeinsam.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1198,5 +1200,76 @@ describe("⑩ le deroule", () => {
     expect(bilanCode([{ rolle: "geste", schritt: k, statut: "BLOCKED" }, { rolle: "nachlesen", schritt: k, statut: "PASS" }], ALLE)).toBe(0);
     expect(bilanCode([{ rolle: "geste", schritt: k, statut: "BLOCKED" }, { rolle: "nachlesen", schritt: k, statut: "FAIL" }], ALLE)).toBe(1);
     expect(bilanCode([{ rolle: "geste", schritt: "master:master-sperrregel", statut: "BLOCKED" }], ALLE)).toBe(1);
+  });
+});
+
+// ============================================================
+//  25.09.2026 — LA REGLE DE PAIRE DU COMPTE DU VERLAUF.
+//
+//  MESURE : trois passages de `master-backup-restaurer` rendaient FAIL sur une
+//  maison pourtant rendue, parce que le compte lisait 2 la ou la recette en
+//  attendait 1. Un geste ecrit son evenement (domaine « system ») ET la trace
+//  de sa cloche (domaine « notifications », dont les `details` NOMMENT le
+//  code) ; les deux comptes — celui de l ecran et celui de la photo — cherchent
+//  par du TEXTE, et prenaient donc les deux lignes.
+//
+//  CE QUE CE BANC PROTEGE n est pas le filtre : c est la PAIRE. Les deux cotes
+//  d une soustraction se prennent de la meme facon. Un cote filtre face a un
+//  cote qui ne l est pas rend un ecart qui n existe pas — pire que le double
+//  compte d origine, qui au moins se compensait.
+// ============================================================
+describe("le compte du Verlauf : la trace d une cloche n est pas un geste", () => {
+  // Une maison ou UNE restauration a eu lieu : son evenement, et la trace de
+  // la cloche qu elle a fait sonner. Deux lignes, un seul geste.
+  const keys = {
+    "state:eventlog": [
+      { id: "e1", domaene: "system", aktion: "backup_wiederhergestellt", akteur: "Wilfrid",
+        details: { geschrieben: 42, wochen: 3 } },
+      { id: "e2", domaene: "notifications", aktion: "notification_gesendet", ref: "nx-1",
+        nachher: "Wiederherstellung", details: { typ: "backup_wiederhergestellt", an: "dispo:chefin", prioritaet: "wichtig" } },
+    ],
+    "state:eventlog_archiv": [],
+  };
+
+  it("sans domaine, il compte la cloche avec le geste — le defaut mesure du 25.09", () => {
+    expect(logZaehlen(keys, "backup_wiederhergestellt")).toBe(2);
+  });
+
+  it("dans « system », il compte les GESTES, et il y en a un", () => {
+    expect(logZaehlen(keys, "backup_wiederhergestellt", { bereich: "system" })).toBe(1);
+  });
+
+  it("l archive compte comme la fenetre vive, dans le domaine comme hors de lui", () => {
+    const avecArchiv = { ...keys, "state:eventlog_archiv": [
+      { id: "a1", domaene: "system", aktion: "backup_wiederhergestellt", details: { geschrieben: 7 } },
+    ] };
+    expect(logZaehlen(avecArchiv, "backup_wiederhergestellt", { bereich: "system" })).toBe(2);
+    expect(logZaehlen(avecArchiv, "backup_wiederhergestellt")).toBe(3);
+  });
+
+  it("une ligne sans domaine ne se glisse pas dans un domaine nomme", () => {
+    const sansDom = { "state:eventlog": [{ id: "x", aktion: "backup_wiederhergestellt" }], "state:eventlog_archiv": [] };
+    expect(logZaehlen(sansDom, "backup_wiederhergestellt", { bereich: "system" })).toBe(0);
+    expect(logZaehlen(sansDom, "backup_wiederhergestellt")).toBe(1);
+  });
+
+  // LA PAIRE, ecrite dans les deux fichiers. Si quelqu un retire le filtre d un
+  // cote, ce banc rougit avant que la sequence ne coute une fenetre.
+  it("les deux cotes de la soustraction nomment le MEME domaine", () => {
+    const gem = readFileSync(join(RACINE, "scripts", "v10", "schirm", "proben", "be", "_master-gemeinsam.mjs"), "utf8");
+    const m2 = readFileSync(join(RACINE, "scripts", "v10", "schirm", "proben", "be", "master-2.mjs"), "utf8");
+    // le compte de la photo A
+    expect(gem, "la photo A compte ses restaurations dans « system »")
+      .toContain('logZaehlen(keys, "backup_wiederhergestellt", { bereich: "system" })');
+    expect(gem, "et les annulations aussi")
+      .toContain('logZaehlen(keys, "backup_wiederherstellung_rueckgaengig", { bereich: "system" })');
+    // le compte de l ecran
+    expect(m2, "l ecran compte dans le meme domaine")
+      .toContain('codeZaehlen(page, CODE.wiederhergestellt, oeffnen, { bereich: "system" })');
+    expect(m2, "pour les deux codes")
+      .toContain('codeZaehlen(page, CODE.rueckgaengig, oeffnen, { bereich: "system" })');
+    // et le mois rouvert reste hors filtre DES DEUX COTES (master-4.mjs:842, 949)
+    expect(gem, "le mois rouvert ne se filtre d aucun cote")
+      .toContain('logZaehlen(keys, "lohn_monat_wieder_geoeffnet")');
   });
 });

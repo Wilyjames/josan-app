@@ -125,13 +125,29 @@ const heu = (e) => [e.aktion, e.akteur, e.rolle, e.text, e.grund, e.konsequenzen
   typeof e.ref === "string" ? e.ref : (e.ref ? JSON.stringify(e.ref) : ""),
   e.details ? JSON.stringify(e.details) : ""]
   .map((x) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().toLowerCase()).join(" ");
-export function logZaehlen(keys, code) {
+/** 25.09.2026 — `bereich` : LE MEME FILTRE QUE L ECRAN, OU AUCUN.
+ *
+ *  Ce compte hors ligne est le PENDANT du compte d ecran (`codeZaehlen`) :
+ *  l un dit ce que la photo portait, l autre ce que la maison porte apres le
+ *  geste, et une recette les soustrait. Or il cherche par le MEME moyen —
+ *  du texte, `heu(e)` — et il compte donc lui aussi la trace de cloche qui
+ *  NOMME le code dans ses `details`.
+ *
+ *  LA REGLE EST DONC UNE REGLE DE PAIRE, et elle vaut plus que chacun des
+ *  deux : les deux cotes d une soustraction se prennent de la MEME facon. Un
+ *  cote filtre face a un cote qui ne l est pas rend un ecart qui n existe pas,
+ *  et c est pire que le double compte d origine — celui-la, au moins, se
+ *  compensait. `backup_wiederhergestellt` et son annulation sont filtres sur
+ *  « system » des deux cotes depuis ce jour ; `lohn_monat_wieder_geoeffnet`
+ *  ne l est d AUCUN des deux (master-4.mjs:842, 949) et le reste. */
+export function logZaehlen(keys, code, { bereich = null } = {}) {
   const alle = [
     ...(Array.isArray(keys && keys["state:eventlog"]) ? keys["state:eventlog"] : []),
     ...(Array.isArray(keys && keys["state:eventlog_archiv"]) ? keys["state:eventlog_archiv"] : []),
   ];
   const q = String(code).toLowerCase();
-  return alle.filter((e) => e && heu(e).includes(q)).length;
+  const imBereich = (e) => !bereich || String((e && e.domaene) || "") === bereich;
+  return alle.filter((e) => e && imBereich(e) && heu(e).includes(q)).length;
 }
 
 /** Les chiffres de la photo de cloture d un mois, tels que le panneau
@@ -235,8 +251,10 @@ export function photoPruefen(datei) {
 
   const sept = monatsFoto(keys["state:monatsabschluss"], SEPT_MONAT);
   const zaehler = {
-    backup_wiederhergestellt: logZaehlen(keys, "backup_wiederhergestellt"),
-    backup_wiederherstellung_rueckgaengig: logZaehlen(keys, "backup_wiederherstellung_rueckgaengig"),
+    // Filtres sur « system », comme `sicherungsZaehler` l est a l ecran : les
+    // deux cotes de la soustraction se prennent de la meme facon.
+    backup_wiederhergestellt: logZaehlen(keys, "backup_wiederhergestellt", { bereich: "system" }),
+    backup_wiederherstellung_rueckgaengig: logZaehlen(keys, "backup_wiederherstellung_rueckgaengig", { bereich: "system" }),
     lohn_monat_wieder_geoeffnet: logZaehlen(keys, "lohn_monat_wieder_geoeffnet"),
   };
 
