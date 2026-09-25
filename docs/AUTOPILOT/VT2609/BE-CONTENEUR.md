@@ -476,3 +476,58 @@ besoin d'un passage sur le staging pour livrer sa cause. L'ordre est donc :
 
 Rejouer la séquence entière avant d'avoir ce motif, ce serait payer la fenêtre la plus
 coûteuse de la campagne pour relire un chiffre qu'un seul geste suffit à obtenir.
+
+### Le rejeu a nommé la cause : la collision du n°428 coupait une restauration saine
+
+Le rejeu de l'ancre seule — la chose exacte que la section ci-dessus recommandait — a rendu
+un FAIL **différent**, et bien plus utile :
+
+```
+⛔ Wiederherstellung abgebrochen — „state:notifv2" 10:04
+   171 von 265 Schlüsseln geschrieben, 94 ausstehend
+```
+
+Plus de silence : un bandeau persistant, une clé nommée, un rang dans le plan. C'est le
+chemin S94, et il a fait son travail.
+
+**Le mécanisme, lu dans le magasin.** Le n°428 (`src/lib/storage.js:446`) refuse
+**localement** toute écriture d'une clé que le serveur a déjà refusée et que **rien n'a relue
+depuis** : écrire alors, c'est écrire un état périmé sans condition. Seule une lecture lève
+la garde (`:313`). Et `mitWiederholung` (`:1262-1272`) — les dix reprises que le magasin
+s'accorde sur une collision — **ne relit pas** : il efface la version, ce qui rend la garde
+`nachKollision.has(key) && !versionen.has(key)` **vraie**. Ses dix reprises sont donc toutes
+refusées d'avance, sans même atteindre le serveur.
+
+Ce n'est pas un défaut du n°428 : c'est son intention, pour une **saisie**. Une frappe
+refusée attend un geste (`ausstandBestaetigen`) plutôt que de passer par-dessus l'écriture
+de l'autre onglet. Le fichier le dit mot pour mot.
+
+**Mais une restauration n'est pas une saisie.** Elle ne fusionne pas, elle **remplace**. La
+valeur qu'elle écrit n'est pas un état périmé, c'est la photo — elle allait écraser ce que
+l'autre écrivain a mis, quoi qu'il ait mis, et c'est exactement ce que l'humain a demandé en
+tapant `WIEDERHERSTELLEN`. Relire avant de réécrire ne perd donc **rien** de ce que la garde
+protège.
+
+D'où le correctif, et ses bornes : dans la boucle du plan
+(`src/lib/backup.js:1430-1474`), une collision déclenche **une** relecture de cette clé et
+**une** reprise de cette écriture. Rien d'autre ne change :
+
+- la garde reste entière pour **toutes** les autres écritures de la maison — seule la
+  restauration, inconditionnelle par définition, la lève, et seulement pour ses propres clés ;
+- **une seconde collision coupe comme avant.** Le bandeau de S94 garde son travail : une clé
+  que le serveur refuse deux fois n'est pas une course, c'est un fait qu'il faut lire ;
+- trois mesures au banc (partie C du fichier S94) : un refus et la restauration va au bout
+  **en écrivant autant de clés qu'un passage sans collision** (la mesure est une comparaison,
+  pas un chiffre absolu — le plan n'est pas exactement les clés de la photo) ; deux refus et
+  elle coupe en nommant la clé ; aucun refus et rien ne change.
+
+**Ce que ça n'explique pas encore.** Le `↩` manquant des trois passages de la séquence
+restait sans bandeau : aucune clé n'avait été refusée ce jour-là. Les deux causes sont donc
+distinctes, et celle du filet perdu se lira sur la carte au prochain passage — mais seulement
+**après un déploiement**, puisqu'elle vit dans le paquet servi. Le rejeu qui a trouvé la
+collision tournait avec la recette neuve contre l'app ancienne : c'est pourquoi il n'a rien
+dit du filet.
+
+**L'ordre est donc, et cette fois sans ambiguïté :** `npm run deploy:staging`, puis le rejeu
+de l'ancre seule. Le déploiement porte les deux correctifs ; le rejeu dira si la collision
+revient, et si le filet nomme enfin sa cause.
