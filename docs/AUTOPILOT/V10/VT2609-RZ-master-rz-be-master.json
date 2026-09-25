@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T17:29:22.754Z",
+  "joue_le": "2026-09-25T19:28:51.216Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,25 +9,265 @@
     {
       "nom": "rz-be-master",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil master)",
-      "verdict": "UEBERSPRUNGEN",
-      "assertions": [],
-      "mesures": {},
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "FfATYDj5",
+            "marke": "muxthw1zqbhnv",
+            "servi": "FfATYDj5",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FfATYDj5",
+            "kontrolliert": true
+          },
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 3485,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "master",
+          "gefragt": 1,
+          "bekannt": 32
+        },
+        "navi_wahl_system_system_health": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "nach_dem_neuladen",
+          "seit_navigation_ms": 3351,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|master|master-backup-restaurer": {
+          "statut": "PASS",
+          "lu": {
+            "demo": {
+              "noetig": false,
+              "gelesen": {
+                "da": true,
+                "an": false,
+                "text": "Demo einschalten",
+                "klassen": "btn-mini",
+                "aus": false
+              }
+            },
+            "vorgefundene_frage": null,
+            "photo": {
+              "datei": "C:\\Users\\wilfr\\JosanV10\\be-backup\\josan-backup_2026-10-07_1000.json",
+              "sha256": "0ba02f46f86c82955fa11bdba6d540901c2ef1c268b9c7cf53e4eb6be4a1f21a",
+              "erstelltAm": "2026-10-07T08:00:50.272Z"
+            },
+            "frage": {
+              "titel": "Backup wiederherstellen?",
+              "text": "Backup vom 7.10.2026, 10:00:50",
+              "details": "Bestehende Daten werden überschrieben.",
+              "wort": "WIEDERHERSTELLEN"
+            },
+            "arbeit": {
+              "ok": true,
+              "sahBusy": true,
+              "sekunden": 199,
+              "wie": "le libelle ♻ a perdu sa classe disabled"
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Wiederhergestellt (264 Einträge, 7 Wochen) — App wird neu geladen …"
+              }
+            ],
+            "karte_vorher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ↩ Stand vor letzter Wiederherstellung: 10:01",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+              "vorReset": null,
+              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "rueckzeilen": [
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "anzahlRueckwege": 1
+            },
+            "karte_nachher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ↩ Stand vor letzter Wiederherstellung: 10:01",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+              "vorReset": null,
+              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "rueckzeilen": [
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "anzahlRueckwege": 1
+            },
+            "rueckweg_knopf": {
+              "rang": 2,
+              "tag": "BUTTON",
+              "text": "↩ Letzte Wiederherstellung rückgängig",
+              "klassen": "btn-ghost",
+              "aus": false,
+              "hatDatei": false
+            },
+            "rueckweg_frisch": {
+              "frisch": true,
+              "zeile_vorher": null,
+              "zeile_nachher": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "minute_zeile": 202610071001,
+              "minute_klick": 202610071000,
+              "grund": null
+            },
+            "verlauf": {
+              "erwartet_wh": 1,
+              "wh_in_a": 0,
+              "vorher": {
+                "wh": 1,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "1 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:02",
+                        "ganz": "07.10.2026, 10:02 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              },
+              "nachher": {
+                "wh": 1,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "1 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:03",
+                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              }
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
+          },
+          "grund": "",
+          "be": [
+            "master-backup-restaurer"
+          ]
+        }
+      },
       "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-      "ohne_messung": true
+      "ladungen": 4
     }
   ],
-  "verdict": "OHNE MESSUNG",
+  "verdict": "VERT",
   "kamera": null,
-  "sitzung": "UNBEKANNT",
+  "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
   "sitzung_schirm": {
-    "gesetzt": false,
-    "lebt": false,
-    "zustand": "unentschieden",
-    "sekunden": 311.9,
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
     "gesehen": {
-      "seitenleiste": false,
+      "seitenleiste": true,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -35,23 +275,22 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
+      "titel": "? · Guten Morgen 👋 · ✕"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "lesefehler": null,
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": true,
-    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "ohneMessung": false,
+    "sprungGrund": null
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T15:02:10.000Z",
-    "perime": true,
+    "echeance": "2026-09-25T20:25:10.000Z",
+    "perime": false,
     "relevable": true,
-    "motif": "jeton perime, mais son refresh_token permet de le relever"
+    "motif": "jeton encore valide"
   },
   "anmeldung_im_fenster": {
     "ja": false,
@@ -66,24 +305,14 @@
     "durch_die_garde": false,
     "ladewache": null
   },
-  "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
-    "uebersprungen": 1,
-    "ohne_objekt": 0,
-    "ohne_objekt_sondes": [],
-    "daumen_ohne_zaehlung": [],
-    "gespielt": 0,
-    "geplant": 1,
-    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
-  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 2,
-    "garde": 2,
+    "app": 5,
+    "garde": 1,
     "fremd": 0,
-    "sondes_die_luden": 0,
-    "je_sonde": 0,
-    "hochrechnung_je_tag": 16,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
