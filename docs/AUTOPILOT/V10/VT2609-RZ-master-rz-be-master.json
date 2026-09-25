@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T07:28:59.312Z",
+  "joue_le": "2026-09-25T07:59:06.506Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -39,10 +39,10 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0,
           "stand": {
             "seite": "Do4oxwvt",
-            "marke": "muxthxxhkbpim",
+            "marke": "muxthxk4jjwez",
             "servi": "Do4oxwvt",
             "sw": "da",
             "aktiv": true,
@@ -57,7 +57,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3678,
+          "seit_navigation_ms": 3254,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -139,7 +139,7 @@
               "doppelt_gezeigt": 0,
               "ueberzaehlige_zeilen": 0
             },
-            "gewartet_s": 3.4
+            "gewartet_s": 5.1
           },
           "grund": "",
           "be": [
@@ -160,7 +160,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.1,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
