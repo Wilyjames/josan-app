@@ -89,13 +89,25 @@ function git(args, { muet = false } = {}) {
  *  le terminal affichait sa saisie, node avait déjà vu la fin de l'entrée.
  *  Aucun de ces outils ne lit l'entrée standard ; la leur fermer ne leur
  *  retire rien et rend au pupitre la sienne. */
-function outil(fichier, args, env = {}) {
+function outil(fichier, args, env = {}, { direct = false } = {}) {
+  //  `direct` : la sortie va DROIT au terminal, ligne apres ligne, et n est pas
+  //  rendue a l appelant.
+  //
+  //  25.09.2026 — POURQUOI CE MODE EXISTE. La sequence dure une heure et
+  //  davantage. Capturee, sa sortie ne s imprimait qu a la toute fin : le
+  //  pupitre a regarde un ecran muet pendant tout ce temps, sans savoir si la
+  //  fenetre avancait ou si la machine avait cale. C est le pire moment pour
+  //  douter, parce que la seule action qui abime vraiment quelque chose est de
+  //  fermer un navigateur qui restaure encore. Les etapes courtes restent
+  //  capturees — le pupitre LIT leur sortie pour decider — mais la sequence,
+  //  elle, parle en direct.
   const r = spawnSync(process.execPath, [fichier, ...args], {
-    cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
+    cwd: REPO, encoding: "utf8",
+    stdio: direct ? ["ignore", "inherit", "inherit"] : ["ignore", "pipe", "pipe"],
     env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024,
   });
   const sortie = `${r.stdout || ""}${r.stderr || ""}`;
-  if (sortie.trim()) console.log(sortie.trimEnd());
+  if (!direct && sortie.trim()) console.log(sortie.trimEnd());
   return { code: r.status, sortie };
 }
 
@@ -356,7 +368,7 @@ async function plan() {
   const args = ["--ja-ich-will", tape];
   if (!drapeau("ohne-weiter")) args.push("--weiter");
   titre(`LA SÉQUENCE — ${args.join(" ")}`);
-  const s = outil(BE_SCHLUSS, args, env);
+  const s = outil(BE_SCHLUSS, args, env, { direct: true });
   titre(`CODE DE SORTIE : ${s.code}`);
   const sens = {
     0: "séquence complète et tout PASS",
