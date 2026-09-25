@@ -20,6 +20,19 @@
 //  « angemeldet » dans schirmDeutung) revient au pupitre — scripts/v10/
 //  gemeinsam.mjs est hors du périmètre d'une recette (REZEPTE.md §4.6).
 //
+//  25.09.2026 — CETTE GARDE EST RÉPARÉE, ET CET EN-TÊTE LE DISAIT ENCORE
+//  CASSÉE. `schirmDeutung` reconnaît la coquille mobile du Mitarbeiter depuis
+//  (gemeinsam.mjs:340, `maApp: .maapp || nav.tabbar`, et :386 « la coquille du
+//  Mitarbeiter est rendue … : l'app ne se rend pas sans session »). Les
+//  familles ma-tag, ma-antrag, ma-vorschuss, ma-rueckgabe se jouent donc par
+//  le joueur officiel (spielen.mjs → schirm.mjs), comme le paragraphe suivant
+//  l'annonçait pour « le jour où la garde est réparée ». Ce jour est passé.
+//
+//  Le texte au-dessus reste, parce qu'il porte la MESURE du 11.09 et qu'une
+//  mesure ne s'efface pas ; mais il ne décrit plus le présent. Ne pas partir
+//  d'ici pour contourner une garde qui tient : un contournement inutile cache
+//  les défauts que la garde attrape.
+//
 //  CE SCRIPT NE REMPLACE PAS schirm.mjs : il sert UNIQUEMENT à la mise au
 //  point (contrat §3.3, gestes d'essai) tant que la garde n'est pas
 //  réparée. Il prend la MÊME écluse par profil (CHROME-<profil>) que

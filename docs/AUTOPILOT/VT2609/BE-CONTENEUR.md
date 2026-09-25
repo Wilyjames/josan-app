@@ -606,3 +606,58 @@ ouvert, et tout à gagner à le refermer.
 1,5 Go** de libre (trois fois le seuil de figement, pour que la marge tienne pendant la
 recette), et seulement alors lancer. Sous ce chiffre, ce n'est pas la peine : la mesure
 coûtera cinq minutes pour rendre un BLOCKED.
+
+### Les trois ancres du Vorschuss : ce qu'il NE faut pas faire, et la vraie voie
+
+**Ce qu'il ne faut pas faire : basculer le semoir en « prouvé ».** J'ai d'abord cru que les
+trois ancres étaient bloquées par un `statut: "à confirmer"` que `semoirAktiv`
+(`be-lauf.mjs:210-211`) rejette, et qu'il suffirait de le passer à `prouvé`. **Non.** La
+table dit ce que ce statut signifie, et ce n'est pas « en attente » :
+
+> « à confirmer » **documente une paire que le code ne prouve pas**
+
+Et la paire `mitarbeiter:mitarbeiter-vorschuss → gf:chefin-vorschuss` porte son propre motif :
+
+> `chefin-vorschuss` attend « un Vorschuss déposé sous un compte Mitarbeiter
+> (rz-ma-vorschuss) » : il **nomme la recette de campagne, pas l'ancre BE**, et prend
+> n'importe quelle carte décidable.
+
+Changer ce statut serait écrire dans la table une preuve que personne n'a faite — le « PASS de
+complaisance » que ce dépôt refuse partout ailleurs. La table resterait verte et le monde
+faux.
+
+**La vraie cause, et elle est nommée par la recette elle-même.** `gf-2.mjs:2035` :
+
+> « aucune carte Vorschuss n'est décidable au 07.10 (aucune au statut beantragt / in Prüfung /
+> Rückfrage). La recette NE ROUVRE PAS une décision déjà prise : rouvrir puis accorder
+> retournerait le refus prononcé sur un homme réel — une `abzugFaelligkeit` naîtrait et la
+> Lohnbuchhaltung verrait au 15 une coupe que l'oracle ne prévoit pas. **Précondition à
+> fabriquer par le pupitre** : un Vorschuss déposé sous un compte Mitarbeiter
+> (rz-ma-vorschuss) »
+
+Ce refus est **juste**, et il ne faut pas le contourner : une recette qui rouvrirait une
+décision pour se donner du travail falsifierait la paie d'un homme dans l'oracle.
+
+**Ce qui manque donc est un semoir, et il n'existe nulle part.** Vérifié : aucune des 26
+entrées `saat` de `BE-SEMOIRE.json` ne parle de Vorschuss. Rien dans le tour ne dépose de
+carte décidable, et le Vorspiel de `be-treiben` ne joue qu'une ancre
+(`chefin-monat-oeffnen`), pas un script de gestes.
+
+La recette pour le faire, elle, **existe** : `scripts/v10/schirm/proben/rz-ma-vorschuss.schirm.mjs`,
+jouée sous un compte `mNN` par le joueur officiel (`spielen.mjs`, dont la phrase
+« M01 demande un Vorschuss de 300 € » mène à `rz-ma-vorschuss`, `spielen.mjs:229-230`).
+
+**Reste à trancher, et ça ne se tranche pas sans la machine :** faut-il une entrée `saat`
+(un semoir du lot mitarbeiter, à écrire) ou un appel de `rz-ma-vorschuss` avant le tour de la
+GF ? Les deux sont défendables ; la seconde est ce que `gf-2.mjs` demande littéralement. À
+mesurer d'abord sur un seul geste, pas à automatiser d'emblée.
+
+#### Au passage : un en-tête qui décrivait un défaut réparé
+
+`rz-direkt.mjs` existe pour contourner une garde que son en-tête déclarait cassée —
+`schirmDeutung` ne reconnaissant « connecté » que par `nav.side-nav`, jamais par la coquille
+mobile du Mitarbeiter, ce qui faisait **sauter toute recette `mNN`** (mesure du 11.09). Or la
+garde est réparée : `gemeinsam.mjs:340` lit `maApp: .maapp || nav.tabbar`, et `:386` le dit en
+clair. La mesure du 11.09 reste écrite — une mesure ne s'efface pas —, mais l'en-tête porte
+désormais la date de sa réparation. Un contournement inutile cache les défauts que la garde
+attrape.
