@@ -244,6 +244,30 @@ export const VOR_WIEDERHERSTELLUNG_KEY = "backup:vor_wiederherstellung:latest";
  *  Diagnose la rend en bandeau jusqu'à ce qu'une restauration aboutisse.
  *  Elle ne REFUSE rien : c'est une mémoire, pas une garde. */
 export const WIEDERHERSTELLUNG_ABBRUCH_KEY = "backup:wiederherstellung_abbruch";
+/** 25.09.2026 — LE CHEMIN DE RETOUR PERDU EN SILENCE.
+ *
+ *  MESURÉ (séquence de fin du 25.09, trois passages de restauration sur le
+ *  staging) : aucun bouton « ↩ Letzte Wiederherstellung rückgängig » après le
+ *  geste, aux trois passages. Ce n'est pas la restauration qui l'efface —
+ *  `VOR_WIEDERHERSTELLUNG_KEY` est une clé `backup:*`, hors de `BACKUP_KEYS`,
+ *  donc l'instantané survit au geste — et l'écran ne désarme pas
+ *  `schnappschuss`. Il reste son écriture, qui dépose une photo ENTIÈRE de la
+ *  maison : elle tombait, et son échec ne se lisait que dans un
+ *  `console.warn`. La restauration continuait sans filet, sans un mot.
+ *
+ *  C'EST EXACTEMENT LE DÉFAUT QUE S94 A RÉPARÉ POUR SA SŒUR, la restauration
+ *  coupée : « un toast s'efface, et un F5 sur une maison à moitié restaurée ne
+ *  trouvait plus rien qui le dise ». Le raisonnement vaut ici mot pour mot, et
+ *  il valait plus encore : un filet absent ne se voit par AUCUN symptôme, le
+ *  bouton manquant étant précisément ce qui manque.
+ *
+ *  Le motif se dépose donc ici, sous une clé `backup:*` — hors de
+ *  `BACKUP_KEYS`, donc jamais photographiée ni restaurée, sinon une
+ *  restauration ressusciterait un marqueur périmé. La Diagnose le rend sur la
+ *  carte de la Datensicherung, à la place qu'aurait prise la ligne ↩ : là où
+ *  quelqu'un cherche son chemin de retour, il lit pourquoi il n'y en a pas.
+ *  Elle ne REFUSE rien : c'est une mémoire, pas une garde. */
+export const RUECKWEG_VERLOREN_KEY = "backup:rueckweg_verloren";
 // ============================================================
 //  05.09.2026 · DÉCISION n°24 (S39) — LA RESTAURATION EFFAÇAIT LA LIGNE QUI
 //  DIT CE QU'IL FAUT REJOUER.
@@ -1283,9 +1307,31 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // plus légère n'écrase pas une plus lourde » protège une sauvegarde de
   // secours, mais elle rendrait cet instantané-ci FAUX — l'annulation doit
   // ramener l'instant d'AVANT, fût-il plus maigre, pas un instant plus ancien.
+  let rueckwegVerloren = null;
   if (schnappschuss) {
-    try { await sSet(VOR_WIEDERHERSTELLUNG_KEY, await sammleBackup()); }
-    catch (e) { console.warn("[backup] Schnappschuss vor der Wiederherstellung", e); }
+    try {
+      await sSet(VOR_WIEDERHERSTELLUNG_KEY, await sammleBackup());
+      // Le filet est posé : un motif d'échec d'avant n'a plus rien à dire. On
+      // n'écrit que s'il y en avait un (même retenue que la coupure S94).
+      try { if (await sGet(RUECKWEG_VERLOREN_KEY, null)) await sSet(RUECKWEG_VERLOREN_KEY, null); }
+      catch { /* best effort */ }
+    } catch (e) {
+      const grund = String((e && e.message) || e).slice(0, 300);
+      rueckwegVerloren = grund;
+      console.warn("[backup] Schnappschuss vor der Wiederherstellung", e);
+      // La mémoire, puis la ligne. Les deux best-effort : un journal cassé ne
+      // transforme pas une restauration en panne — mais il ne l'efface pas non
+      // plus du dossier.
+      try { await sSet(RUECKWEG_VERLOREN_KEY, { grund, zeit: new Date().toISOString(), wer: String(wer || "").trim() || null }); }
+      catch { /* best effort */ }
+      // ET PAS SA LIGNE DE VERLAUF ICI. Le banc l'a montré tout de suite : une
+      // ligne écrite AVANT le plan est écrasée par le journal de la photo,
+      // quelques instants plus tard — c'est la doctrine de S94, « ce qui est né
+      // après la photo part », et c'est pourquoi la ligne de la restauration
+      // elle-même s'écrit APRÈS les clés. Celle-ci suit la même règle : elle
+      // part avec `backup_wiederhergestellt`, plus bas. La MÉMOIRE, elle, vit
+      // hors de la photo et n'a pas ce souci.
+    }
   }
   const keys = obj.keys || {};
   // Décision n°24 (S39) — CE QUE CETTE RESTAURATION VA DÉFAIRE, retenu AVANT
@@ -1425,6 +1471,16 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
       // rendrait celle qui compte illisible.
       ...(zuWiederholen.length ? { zuWiederholendeLoeschungen: zuWiederholen } : {}) } }); }
   catch { /* best effort */ }
+  // …et si le filet n'a pas pu être posé, SA ligne part maintenant, pour la
+  // même raison que celle du dessus : écrite plus tôt, le journal de la photo
+  // l'aurait effacée. Le dossier garde la trace, pas seulement l'écran.
+  if (rueckwegVerloren) {
+    try {
+      await logEreignis({ domaene: "system", aktion: "backup_rueckweg_verloren",
+        akteur: String(wer || "").trim() || null, grund: rueckwegVerloren,
+        details: { erstelltAm: obj.erstelltAm || null, welt: obj.welt || null } });
+    } catch { /* best effort */ }
+  }
   // La restauration a ABOUTI : la coupure d'avant n'a plus rien à dire. On ne
   // l'efface QUE si elle existe — une écriture inutile après `plan:index`
   // n'aurait rien à faire dans le témoin d'écriture d'une restauration saine.
@@ -1504,11 +1560,20 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   }
   // Le retour gagne un CHAMP, il n'en perd aucun : `geschrieben` est relu par
   // l'écran et mesuré par un banc.
-  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen };
+  // `rueckwegVerloren` voyage avec le resultat : l ecran qui vient de jouer le
+  // geste doit pouvoir le DIRE tout de suite, sans relire le magasin.
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren };
 }
 
 /** La coupure déposée par la dernière restauration interrompue — `null` quand
  *  la dernière restauration a abouti. Lue par la Diagnose (bandeau). */
+/** Le motif du chemin de retour perdu, ou `null`. Sœur de
+ *  `abgebrocheneWiederherstellung` : une mémoire, lue par la Diagnose. */
+export async function verlorenerRueckweg() {
+  const r = await sGet(RUECKWEG_VERLOREN_KEY, null);
+  return (r && typeof r === "object" && r.grund) ? r : null;
+}
+
 export async function abgebrocheneWiederherstellung() {
   const a = await sGet(WIEDERHERSTELLUNG_ABBRUCH_KEY, null);
   return (a && typeof a === "object") ? a : null;

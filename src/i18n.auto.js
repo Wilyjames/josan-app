@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
+    "Kein Rückweg zur letzten Wiederherstellung": "Aucun chemin de retour vers la dernière restauration",
+    "Rückweg zur Wiederherstellung verloren": "Chemin de retour vers la restauration perdu",
     "Auf dunkel umschalten": "Passer en sombre",
     "Auf hell umschalten": "Passer en clair",
     "Hell oder dunkel": "Clair ou sombre",
@@ -7311,6 +7314,9 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push désactivé sur cet appareil",
   },
   "en": {
+  // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
+    "Kein Rückweg zur letzten Wiederherstellung": "No way back to the last restore",
+    "Rückweg zur Wiederherstellung verloren": "Way back to the restore lost",
     "Auf dunkel umschalten": "Switch to dark",
     "Auf hell umschalten": "Switch to light",
     "Hell oder dunkel": "Light or dark",
@@ -14616,6 +14622,9 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push turned off for this device",
   },
   "tr": {
+  // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
+    "Kein Rückweg zur letzten Wiederherstellung": "Son geri yüklemeye dönüş yolu yok",
+    "Rückweg zur Wiederherstellung verloren": "Geri yüklemeye dönüş yolu kayboldu",
     "Auf dunkel umschalten": "Koyu moda geç",
     "Auf hell umschalten": "Açık moda geç",
     "Hell oder dunkel": "Açık veya koyu",
@@ -21921,6 +21930,9 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Bu cihazda anlık bildirim kapatıldı",
   },
   "pl": {
+  // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
+    "Kein Rückweg zur letzten Wiederherstellung": "Brak drogi powrotu do ostatniego przywrócenia",
+    "Rückweg zur Wiederherstellung verloren": "Utracono drogę powrotu do przywrócenia",
     "Auf dunkel umschalten": "Przełącz na ciemny",
     "Auf hell umschalten": "Przełącz na jasny",
     "Hell oder dunkel": "Jasny czy ciemny",
@@ -29227,6 +29239,9 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Wyłączono push na tym urządzeniu",
   },
   "ro": {
+  // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
+    "Kein Rückweg zur letzten Wiederherstellung": "Nicio cale de întoarcere la ultima restaurare",
+    "Rückweg zur Wiederherstellung verloren": "Calea de întoarcere la restaurare a fost pierdută",
     "Auf dunkel umschalten": "Comută pe întunecat",
     "Auf hell umschalten": "Comută pe luminos",
     "Hell oder dunkel": "Luminos sau întunecat",

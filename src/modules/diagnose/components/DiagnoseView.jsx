@@ -52,6 +52,10 @@ import { backupHerunterladen, backupWiederherstellen, backupPruefen, dashboardsZ
   vorWiederherstellungBackup, letzteWiederherstellungRueckgaengig,
   // 05.09.2026, S94 — la coupure d'une restauration se DIT encore après le toast.
   abgebrocheneWiederherstellung, wiederherstellungAbbruchQuittieren,
+  // 25.09.2026 — et le chemin de retour PERDU se dit, lui aussi : un filet
+  // absent ne se voit par aucun symptôme, le bouton manquant étant justement
+  // ce qui manque.
+  verlorenerRueckweg,
   // 05.09.2026, S13 — le point de restauration posé avant la réouverture d'un
   // mois de paie clos : le geste avait un filet neuf, il lui fallait un lecteur.
   vorMonatOeffnenBackup,
@@ -238,6 +242,7 @@ export default function DiagnoseView(props) {
   // le dise. Le bandeau ci-dessous la rend tant qu'aucune restauration n'a
   // abouti (lib/backup.js, WIEDERHERSTELLUNG_ABBRUCH_KEY).
   const [whAbbruch,setWhAbbruch]=useState(null);
+  const [vrWeg,setVrWeg]=useState(null);
   // 05.09.2026, S100 — LA PHOTO VOLONTAIRE ET SA DATE. Le tableau d'impact du
   // scenario lit ici « la DATE de la photo A, pas la clé » : la trace du geste
   // existait au Verlauf depuis la ronde ABC, elle n'avait pas de lecteur
@@ -251,6 +256,7 @@ export default function DiagnoseView(props) {
   const [vorMonat,setVorMonat]=useState(null);
   useEffect(()=>{dashboardResetAudit().then(setResetAudit);letztesResetBackup().then(setResetBackup);
     vorWiederherstellungBackup().then(setVorWh);abgebrocheneWiederherstellung().then(setWhAbbruch);
+    verlorenerRueckweg().then(setVrWeg).catch(()=>{});
     vorMonatOeffnenBackup().then(setVorMonat).catch(()=>{});
     letzteBackupSpur().then(setLetztesBk).catch(()=>{});},[]);
   const { week, lnState, mitarbeiter, antraege, toast } = props;
@@ -619,7 +625,16 @@ export default function DiagnoseView(props) {
         // voisin (`adminName`), pour la ligne de Verlauf et pour la cloche.
         const r = await backupWiederherstellen(obj, { wer: adminName() });
         setWhAbbruch(null);
+        try { setVrWeg(await verlorenerRueckweg()); } catch { /* noop */ }
         toast && toast("✓ " + tt("Wiederhergestellt") + " (" + r.geschrieben + " " + tt("Einträge") + ", " + r.wochen + " " + tt("Wochen") + ") — " + tt("App wird neu geladen …"));
+        // 25.09.2026 — LE GESTE A RÉUSSI SANS FILET : on le dit tout de suite,
+        // en plus de la ligne que la carte portera après le rechargement. Un
+        // second toast plutôt qu'un seul mêlé : le succès et la perte du
+        // chemin de retour sont deux faits, et le second n'annule pas le
+        // premier.
+        if (r.rueckwegVerloren) {
+          toast && toast("⚠ " + tt("Kein Rückweg zur letzten Wiederherstellung") + ": " + r.rueckwegVerloren, "err");
+        }
         setTimeout(() => { try { window.location.reload(); } catch { /* noop */ } }, 1200);
       } catch (e) {
         toast && toast(tt("Wiederherstellung fehlgeschlagen") + ": " + e.message, "err");
@@ -1209,6 +1224,11 @@ export default function DiagnoseView(props) {
             : tt("Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.")}</span>
           {resetBackup && <span>↶ {tt("Stand vor letztem Reset")}: {tsOderStrich(resetBackup.erstelltAm)}</span>}
           {vorWh && <span>↩ {tt("Stand vor letzter Wiederherstellung")}: {tsOderStrich(vorWh.erstelltAm)}</span>}
+          {/* 25.09.2026 — À LA PLACE QU'AURAIT PRISE LA LIGNE ↩. Là où
+              quelqu'un cherche son chemin de retour, il lit pourquoi il n'y en
+              a pas. Le motif est celui de l'écriture qui a échoué, mot pour
+              mot ; aucune clé technique n'est nommée (même règle que S100). */}
+          {!vorWh && vrWeg && <span>⚠ {tt("Kein Rückweg zur letzten Wiederherstellung")}: {tsOderStrich(vrWeg.zeit)} — {vrWeg.grund}</span>}
           {/* S13 : la DATE du point de restauration, le mois qu'il protège et
               le motif de la réouverture — jamais la clé technique. */}
           {vorMonat && <span>↶ {tt("Stand vor Monats-Wiedereröffnung")}: {tsOderStrich(vorMonat.erstelltAm)}

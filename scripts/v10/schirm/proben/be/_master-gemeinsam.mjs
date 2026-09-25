@@ -298,8 +298,34 @@ export function photoAusStand({ fuerZerstoerung = false } = {}) {
 // ------------------------------------------------------------
 /** `oeffnen` amene l ecran Verlauf (chaque lot a sa navigation) et rend
  *  { ok, grund }. Rend { ok, exakt, zahl, plafond, mitArchiv, zeilen, grund }.
- *  `exakt` : le nombre est un TOTAL (archive depliee ou vide, pas de « + »). */
-export async function codeZaehlen(page, code, oeffnen) {
+ *  `exakt` : le nombre est un TOTAL (archive depliee ou vide, pas de « + »).
+ *
+ *  25.09.2026 — `bereich` : LE DOMAINE, PARCE QUE CE COMPTE N EST PAS UN
+ *  COMPTE D ACTES.
+ *
+ *  MESURE (sequence de fin du 25.09, trois passages de
+ *  `master-backup-restaurer`) : une seule restauration faisait compter DEUX
+ *  lignes `backup_wiederhergestellt`, et le compte restait a 2 aux passages
+ *  suivants — un point fixe, donc deux lignes par geste, pas une derive.
+ *
+ *  LA CAUSE : la recherche du Verlauf ratisse les `details`
+ *  (`lib/konsequenzen.js:192-194`, `JSON.stringify(e.details)`). Un geste
+ *  ecrit son evenement (`domaene: "system"`, `aktion:
+ *  "backup_wiederhergestellt"`, `lib/backup.js:1417`) ET la trace de sa
+ *  cloche (`domaene: "notifications"`, `aktion: "notification_gesendet"`,
+ *  dont les `details` NOMMENT le type, `notifications/repository.js:860-865`).
+ *  Les deux portent la meme chaine ; la recherche les prend toutes les deux.
+ *  L app a raison : c est l attente « une entree par geste » qui a vieilli, le
+ *  jour ou le banc SPUR a donne un proces verbal aux cloches.
+ *
+ *  LE FILTRE PLUTOT QUE L ARITHMETIQUE : compter 2 au lieu de 1 graverait
+ *  l accident dans la recette — une cloche de plus, ou de moins, et le compte
+ *  redevient faux sans que personne ne sache pourquoi. Le domaine, lui, dit ce
+ *  qu on veut lire. L ecran l offre, et il en ecrit le contrat a l intention des
+ *  recettes (`VerlaufView.jsx:430-437` : « le premier <select> est toujours
+ *  celui des domaines »). Il se VERIFIE a chaque lecture : un filtre qui ne
+ *  prend pas ne rend pas un compte trop grand, il rend `ok: false`. */
+export async function codeZaehlen(page, code, oeffnen, { bereich = null } = {}) {
   const nav = await oeffnen();
   if (!nav || !nav.ok) return { ok: false, exakt: false, code, grund: `ecran Verlauf hors d atteinte : ${(nav && nav.grund) || "?"}` };
   for (let i = 0; i < 90; i++) {
@@ -319,6 +345,36 @@ export async function codeZaehlen(page, code, oeffnen) {
     }).catch(() => null);
     for (let i = 0; i < 40; i++) { await warten(500); k = await knopf(); if (k.an) break; }
   }
+  // Le domaine d abord : le filtre restreint la liste que le compteur resume.
+  if (bereich) {
+    const mis = await page.evaluate((b) => {
+      const sel = document.querySelector(".vlf-filter select");
+      if (!sel) return { ok: false, grund: "aucun <select> dans .vlf-filter" };
+      const valeurs = [...sel.options].map((o) => o.value);
+      // LE DOMAINE ABSENT DE LA LISTE N EST PAS UNE PANNE : c est un ZERO.
+      // L ecran batit cette liste sur `quelle` (VerlaufView.jsx:339-341), qui
+      // est la source ENTIERE — vive plus archive quand elle est depliee, sans
+      // filtre de periode ni de recherche (`:288-289`). Un domaine qui n y
+      // figure pas ne porte donc AUCUNE entree, et le compte d un code dans ce
+      // domaine vaut zero. Refuser ici rendrait BLOCKED une lecture dont la
+      // reponse est connue, et une ancre verte peut tenir a ce zero.
+      if (!valeurs.includes(b)) return { ok: true, leer: true, angeboten: valeurs.filter(Boolean) };
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, b);
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, leer: false };
+    }, bereich).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 120) }));
+    if (!mis.ok) return { ok: false, exakt: false, code, bereich, grund: `le domaine « ${bereich} » ne se pose pas au Verlauf : ${mis.grund}` };
+    if (mis.leer) {
+      // `exakt` dit la meme chose que partout ailleurs : le nombre est un
+      // TOTAL. Il l est si l archive est depliee, ou s il n y a pas d archive.
+      const exakt = !k.da || k.an;
+      return { ok: true, exakt, code, bereich, zahl: 0, roh: "0", plafond: false,
+        mitArchiv: k.an, archivKnopf: k.da, zeilen: [], angeboten: mis.angeboten,
+        grund: exakt ? null : "le compte « 0 » n est pas un total : l archive est repliee" };
+    }
+  }
   const pose = await page.evaluate((q) => {
     const el = document.querySelector("input.vlf-such");
     if (!el) return false;
@@ -329,35 +385,41 @@ export async function codeZaehlen(page, code, oeffnen) {
     return true;
   }, code).catch(() => false);
   if (!pose) return { ok: false, exakt: false, code, grund: "le champ de recherche du Verlauf (input.vlf-such) est introuvable" };
-  const lire = () => page.evaluate((q) => {
+  const lire = () => page.evaluate(({ q, b }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const feld = document.querySelector("input.vlf-such");
     const z = nu((document.querySelector(".vlf-zahl") || {}).innerText);
     const m = /-?\d+/.exec(z);
     const arch = document.querySelector(".vlf-filter button");
+    const sel = document.querySelector(".vlf-filter select");
     return {
+      // Le domaine se relit A CHAQUE TOUR : un rendu qui le remet a « alle
+      // Bereiche » rendrait un compte trop grand, et un compte trop grand est
+      // exactement le defaut que ce filtre repare.
+      bereichOk: !b || !!(sel && String(sel.value || "") === b), bereichLu: sel ? String(sel.value || "") : null,
       roh: z, passt: !!feld && String(feld.value || "") === q, zahl: m ? Number(m[0]) : null,
       plafond: /\d\s*\+/.test(z), archivKnopf: !!arch, mitArchiv: !!(arch && arch.classList.contains("on")),
       zeilen: [...document.querySelectorAll(".vlf-e")].slice(0, 6).map((e) => ({
         aktion: nu((e.querySelector(".vlf-akt") || {}).innerText), zeit: nu((e.querySelector(".vlf-zeit") || {}).innerText),
         ganz: nu(e.innerText).slice(0, 220) })),
     };
-  }, code).catch(() => null);
+  }, { q: code, b: bereich }).catch(() => null);
   let vorige = null, letzte = null;
   const t0 = Date.now();
   while (Date.now() - t0 < 30000) {
     const x = await lire();
     letzte = x;
-    const gut = !!(x && x.passt && x.zahl !== null);
+    const gut = !!(x && x.passt && x.bereichOk && x.zahl !== null);
     if (gut && vorige && vorige.zahl === x.zahl && vorige.roh === x.roh) {
       const exakt = !x.plafond && (x.mitArchiv || !x.archivKnopf);
-      return { ok: true, exakt, code, zahl: x.zahl, roh: x.roh, plafond: x.plafond, mitArchiv: x.mitArchiv, archivKnopf: x.archivKnopf, zeilen: x.zeilen,
+      return { ok: true, exakt, code, bereich, zahl: x.zahl, roh: x.roh, plafond: x.plafond, mitArchiv: x.mitArchiv, archivKnopf: x.archivKnopf, zeilen: x.zeilen,
         grund: exakt ? null : `le compte « ${x.roh} » n est pas un total (plancher « + » ou archive repliee)` };
     }
     vorige = gut ? x : null;
     await warten(700);
   }
-  return { ok: false, exakt: false, code, letzte, grund: `le compteur du Verlauf ne se stabilise pas pour « ${code} » en 30 s` };
+  return { ok: false, exakt: false, code, bereich, letzte,
+    grund: `le compteur du Verlauf ne se stabilise pas pour « ${code} »${bereich ? ` (domaine « ${bereich} », lu « ${(letzte && letzte.bereichLu) || "?"} »)` : ""} en 30 s` };
 }
 
 // ------------------------------------------------------------

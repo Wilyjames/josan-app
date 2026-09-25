@@ -228,7 +228,11 @@ describe("② tsLabel — RÉPARÉ : la trace porte son année et son fuseau", (
     // `tsOderStrich`. L'essentiel est tenu par les trois mesures au-dessus :
     // aucune homonyme declaree, une seule autorite importee, aucune option
     // d'affichage sans annee ni fuseau.
-    expect(appels.length, "toutes les surfaces de l'ecran, reprises par le formateur de la maison").toBe(10);
+    // 25.09.2026 — DE 10 A 11, ET LA REGLE NE BOUGE PAS DAVANTAGE. La carte
+    // de la Datensicherung porte une surface de plus : le motif du chemin de
+    // retour PERDU, a la place qu aurait prise la ligne ↩. Elle passe par le
+    // formateur de la maison comme les dix autres.
+    expect(appels.length, "toutes les surfaces de l'ecran, reprises par le formateur de la maison").toBe(11);
     expect(DIAGNOSE_SRC, "le Protokoll der Zuruecksetzungen en fait partie")
       .toContain("{tsOderStrich(a.ts)} · <b>{a.wer}</b>");
   });

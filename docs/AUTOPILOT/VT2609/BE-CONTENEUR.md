@@ -395,3 +395,84 @@ une fenêtre destructrice pour ces deux ancres.
 Le registre reste à **411 / 469**. Chaque étape de la séquence tourne avec
 `--register-nur PASS,FAIL` : la cascade de BLOCKED qui a suivi la fenêtre n'a rien pu
 abaisser, et les FAIL écrits l'ont été sur des ancres déjà rouges.
+
+### Les deux défauts, tranchés — et ce qu'il reste à savoir
+
+**② est résolu, et c'était la recette.** Un geste de restauration écrit **une** ligne
+d'événement (`domaene: "system"`, `aktion: "backup_wiederhergestellt"`,
+`src/lib/backup.js:1417`) et **une** trace de cloche (`domaene: "notifications"`,
+`aktion: "notification_gesendet"`, dont les `details` NOMMENT le type,
+`src/modules/notifications/repository.js:860-865`). Or la recherche du Verlauf ratisse les
+`details` :
+
+```js
+// src/lib/konsequenzen.js:192-194
+const heu = [e.aktion, e.akteur, e.rolle, e.text, e.grund, e.konsequenzen,
+  e.details ? JSON.stringify(e.details) : ""].map(n).join(" ");
+```
+
+Les deux lignes portent donc la même chaîne, et `codeZaehlen` — qui est une **recherche
+plein texte**, pas un compte d'actes — les prend toutes les deux. L'app a raison : c'est
+l'attente « une entrée par geste » qui a vieilli, le jour où le banc SPUR a donné un procès
+verbal aux cloches.
+
+**Le correctif est un filtre, pas une arithmétique.** Compter 2 au lieu de 1 graverait
+l'accident dans la recette : une cloche de plus, ou de moins, et le compte redevient faux
+sans que personne ne sache pourquoi. `codeZaehlen` prend désormais un `bereich` optionnel,
+pose le premier `<select>` de `.vlf-filter` — l'écran écrit ce contrat à l'intention des
+recettes (`VerlaufView.jsx:430-437`) — et **le relit à chaque tour** : un filtre qui ne
+prend pas ne rend pas un compte trop grand, il rend `ok: false`. `sicherungsZaehler` passe
+`{ bereich: "system" }`.
+
+Et `gelesen` **garde les lignes**, désormais. Le 25.09 il ne retenait que
+`{ roh, exakt, grund }` : quand le compte a surpris, la preuve qui l'aurait expliqué en un
+regard n'existait plus, et il a fallu relire le code de l'app pour retrouver la seconde
+ligne. Six lignes de journal pèsent moins qu'une fenêtre destructrice rouverte pour
+comprendre un chiffre.
+
+**Le même piège dort ailleurs, et il n'a pas été touché.** `backup_erstellt` a aussi sa
+cloche (`backup.js:406`), donc `verlaufZaehlen(page, o, CODE.erstellt)` compte double lui
+aussi. Les ancres qui l'emploient sont PASS aujourd'hui — leurs contrôles ne sont donc pas
+des « +1 » sur ce compte. **Ne pas leur appliquer le filtre sans l'avoir vérifié** : ici,
+un correctif à l'aveugle ferait rougir du vert. `backup_wiederherstellung_rueckgaengig` et
+`backup_wiederherstellung_abgelehnt`, eux, n'ont pas de cloche — leurs comptes étaient
+justes, et le `rg = 0` mesuré le confirme.
+
+**① n'est pas résolu, et sa cause ne se trouvera pas d'ici.** L'écriture du filet dépose une
+photo ENTIÈRE de la maison ; elle tombe sur le staging, et le banc prouve qu'elle passe en
+mémoire. Le magasin plein reste le candidat — S94 avait déjà son cas « la platte est
+pleine » — mais ce n'est pas établi, et ce n'est pas écrit ici comme si ça l'était.
+
+Ce qui **est** fait : la perte ne se tait plus. Elle se dépose sous
+`RUECKWEG_VERLOREN_KEY = "backup:rueckweg_verloren"` — une clé `backup:*`, hors de
+`BACKUP_KEYS`, sinon une restauration ressusciterait un marqueur périmé —, elle voyage dans
+le résultat (`rueckwegVerloren`), elle laisse **sa** ligne de Verlauf, et la Diagnose la
+rend **sur la carte de la Datensicherung, à la place qu'aurait prise la ligne ↩**. Ce
+dernier point est ce qui compte pour la campagne : `sicherungKarteLesen` lit déjà le texte
+entier de la carte, donc **le prochain passage nommera la cause dans son propre fichier de
+sortie, sans un mot de recette en plus.**
+
+Deux choses apprises en l'écrivant, et gardées :
+
+- **La ligne de Verlauf doit s'écrire APRÈS le plan.** Écrite dans le `catch`, au moment de
+  la perte, elle était effacée quelques instants plus tard par le journal de la photo. Le
+  banc l'a montré au premier essai. C'est la doctrine de S94, et c'est pourquoi la ligne de
+  la restauration elle-même s'écrit après les clés. La mémoire, elle, vit hors de la photo
+  et n'a pas ce souci.
+- **`schnappschuss: false` reste une porte légitime** (le banc du 04.09 la tient) : la perte
+  ne se signale que quand le filet était demandé et n'a pas pu être posé.
+
+### Ce que ça change pour les 46 de la fenêtre
+
+`master-backup-restaurer` tombe sur `if (!rueckweg)` **avant** le compte
+(`master-2.mjs:1822-1826`). Donc ② seul ne le fait pas passer : il faut ① aussi, et ① a
+besoin d'un passage sur le staging pour livrer sa cause. L'ordre est donc :
+
+1. **Déployer** (le correctif vit dans le paquet servi — sans déploiement, la carte ne dira
+   rien de neuf).
+2. Rejouer **`master-backup-restaurer` seul**, hors fenêtre destructrice : il ne détruit
+   rien que la photo A ne rende, et il rapportera le motif sur la carte.
+3. Alors seulement décider — et rouvrir la fenêtre une fois, pour les 46.
+
+Rejouer la séquence entière avant d'avoir ce motif, ce serait payer la fenêtre la plus
+coûteuse de la campagne pour relire un chiffre qu'un seul geste suffit à obtenir.
