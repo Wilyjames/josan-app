@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T06:26:16.524Z",
+  "joue_le": "2026-09-25T08:23:01.953Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": false,
-          "phrase": "SAAT|material|ma-uebergabe-saat-quittung · Semoir ma-uebergabe-saat-quittung (hors des 469) : BLOCKED — 1 remise(s) d essai « BE-MAT4-UEB 2026-10-07 » attendent encore la reponse de leur destinataire : la pose n est pas close"
+          "phrase": "BE|material|material-mitarbeiter-entfernt · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte d : BLOCKED — la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 260 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie"
         },
         {
           "ok": false,
@@ -30,8 +30,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BKm7GcEu",
-          "seite": "BKm7GcEu",
+          "serviert": "Do4oxwvt",
+          "seite": "Do4oxwvt",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,28 +43,28 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.5,
           "stand": {
-            "seite": "BKm7GcEu",
-            "marke": "muxthvfmqhdg4",
-            "servi": "BKm7GcEu",
+            "seite": "Do4oxwvt",
+            "marke": "muxthxvne6gai",
+            "servi": "Do4oxwvt",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BKm7GcEu",
+            "build": "Do4oxwvt",
             "kontrolliert": true
           },
-          "servi": "BKm7GcEu",
-          "wie": "service worker au build de la page (BKm7GcEu)"
+          "servi": "Do4oxwvt",
+          "wie": "service worker au build de la page (Do4oxwvt)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3223,
+          "seit_navigation_ms": 4459,
           "geprueft": 1,
           "x": 242,
-          "y": 75,
+          "y": 116,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -72,6 +72,11 @@
             "fokus": true,
             "fenster": true
           }
+        },
+        "warteschlange": {
+          "geleert": true,
+          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
+          "apres": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
         },
         "bloc-be": {
           "profil": "material",
@@ -83,25 +88,241 @@
           "imGruppe": 7,
           "imMenu": 13
         },
-        "geste:SAAT|material|ma-uebergabe-saat-quittung": {
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 3131,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_3": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2801,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_4": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2864,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_5": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2916,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_6": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 1714,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_7": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 4922,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_8": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2623,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_9": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2651,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_10": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 2756,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_11": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 1704,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|material|material-mitarbeiter-entfernt": {
           "statut": "BLOCKED",
           "lu": {
-            "offen": [
-              {
-                "wann": "07.10.2026, 10:00",
-                "baustelle": "BE-EL2 Probekasten 2026-10-07",
-                "empfaenger": "M01 Jonas Weber"
-              }
-            ]
+            "carnet": {
+              "empfaenger": "M14 Stefan Huber",
+              "baustelle": "VT2609-B06 Nürnberg",
+              "notiz": "BE-MAT4-AUSTRITT 2026-10-07 · 0ba02f46"
+            },
+            "position": {
+              "titel": "📦 BE-MAT4 Verlustprobe 2026-10-07",
+              "artikel": "BE-MAT4 Verlustprobe 2026-10-07",
+              "baustelle": "VT2609-B06 NÜRNBERG",
+              "chips": [
+                {
+                  "text": "🚧 VT2609-B06 NÜRNBERG",
+                  "rot": false,
+                  "orange": false,
+                  "blau": true
+                },
+                {
+                  "text": "📵 M14 STEFAN HUBER — KEINE KONTAKTDATEN HINTERLEGT",
+                  "rot": false,
+                  "orange": true,
+                  "blau": false
+                }
+              ],
+              "traeger": [
+                "M14 Stefan Huber"
+              ],
+              "text": "📦 BE-MAT4 Verlustprobe 2026-10-07 🚧 VT2609-B06 NÜRNBERG 1 draußen · seit 07.10.2026 👤 noch bei M14 Stefan Huber · 1 ↩ Zurücknehmen / Details ✕ Ganze Position stornieren ⇄ Transferieren 📵 M14 STEFAN HUBER — KEINE KONT"
+            },
+            "badge": null,
+            "ausgabe": {
+              "i": 22,
+              "klasse": "",
+              "storniert": false,
+              "fehlgeschlagen": false,
+              "wann": "07.10.2026, 10:00",
+              "aktion": "➡ Ausgabe",
+              "marken": [],
+              "material": "BE-MAT4 Verlustprobe 2026-10-07",
+              "menge": "1",
+              "baustelle": "VT2609-B06 Nürnberg",
+              "empfaenger": "M14 Stefan Huber",
+              "doku": "einsatzbereit · BE-MAT4-AUSTRITT 2026-10-07 · 0ba02f46 erfasst von p-rolle-material@josan-test.invalid",
+              "chips": [],
+              "knoepfe": [
+                {
+                  "text": "↩ Storno",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✎ Menge",
+                  "gesperrt": false
+                },
+                {
+                  "text": "✖ Verlust",
+                  "gesperrt": false
+                },
+                {
+                  "text": "💥 Schaden",
+                  "gesperrt": false
+                },
+                {
+                  "text": "🗑",
+                  "gesperrt": false
+                }
+              ]
+            },
+            "rueckgaben": {
+              "vorher": 0,
+              "nachher": 0
+            },
+            "gewartet_s": 260
           },
-          "grund": "1 remise(s) d essai « BE-MAT4-UEB 2026-10-07 » attendent encore la reponse de leur destinataire : la pose n est pas close",
-          "be": []
+          "grund": "la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 260 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie",
+          "be": [
+            "material-mitarbeiter-entfernt"
+          ]
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
       ],
-      "ladungen": 2
+      "ladungen": 12
     }
   ],
   "verdict": "ROUGE",
@@ -135,7 +356,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T06:50:21.000Z",
+    "echeance": "2026-09-25T09:16:30.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -155,12 +376,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 13,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 12,
+    "hochrechnung_je_tag": 104,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

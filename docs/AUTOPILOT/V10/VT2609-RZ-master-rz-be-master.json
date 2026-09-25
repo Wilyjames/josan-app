@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T07:59:06.506Z",
+  "joue_le": "2026-09-25T14:50:01.843Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-master",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil master)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -20,14 +20,18 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|master|master-lupe-datei · Diagnose › SYSTEM-LUPE › Datei-Integrität : PASS"
+          "ok": false,
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : FAIL — la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas"
+        },
+        {
+          "ok": false,
+          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "CfFYgnIz",
+          "seite": "CfFYgnIz",
           "nachgeladen": 0
         },
         "sprache": {
@@ -41,23 +45,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthxk4jjwez",
-            "servi": "Do4oxwvt",
+            "seite": "CfFYgnIz",
+            "marke": "muxthy0ung8ly",
+            "servi": "CfFYgnIz",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "CfFYgnIz",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "CfFYgnIz",
+          "wie": "service worker au build de la page (CfFYgnIz)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3254,
+          "seit_navigation_ms": 4900,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -79,8 +83,28 @@
           "imGruppe": 1,
           "imMenu": 62
         },
-        "geste:BE|master|master-lupe-datei": {
-          "statut": "PASS",
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "nach_dem_neuladen",
+          "seit_navigation_ms": 2151,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|master|master-backup-restaurer": {
+          "statut": "FAIL",
           "lu": {
             "demo": {
               "noetig": false,
@@ -93,65 +117,148 @@
               }
             },
             "vorgefundene_frage": null,
-            "titel": "DATEI-INTEGRITÄT",
-            "unter": null,
-            "ampel": {
-              "text": "🟠",
-              "klassen": "kf-chip orange"
+            "photo": {
+              "datei": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-be-backup\\josan-backup_2026-10-07_1006.json",
+              "sha256": "0ad380aeb7b5549e0d7a19eebf50336a59d19e7ca7716ecd3999c88ab2d0fcd3",
+              "erstelltAm": "2026-10-07T08:06:09.275Z"
             },
-            "zaehler": [
-              "Zeilen: 146",
-              "eindeutig: 146",
-              "Dateien vorhanden: 145"
-            ],
-            "zustand": "⚠ 1 Zeile(n) ohne Datei",
-            "nur_lesen": "ⓘ Diese Ansicht liest nur — nichts wird gelöscht oder repariert.",
-            "erster_sinn": {
-              "tote_zeilen": 1,
-              "titel": "Tote Zeilen (Datei fehlt)",
-              "beispiele": [
-                "swzn31d"
-              ]
+            "frage": {
+              "titel": "Backup wiederherstellen?",
+              "text": "Backup vom 7.10.2026, 10:06:09",
+              "details": "Bestehende Daten werden überschrieben.",
+              "wort": "WIEDERHERSTELLEN"
             },
-            "zweiter_sinn": [
+            "arbeit": {
+              "ok": true,
+              "sahBusy": true,
+              "sekunden": 263,
+              "wie": "le libelle ♻ a perdu sa classe disabled"
+            },
+            "toasts": [
               {
-                "titel": "Verwaiste Dateien (kein Leser mehr)",
-                "anzahl": 13,
-                "beispiele": [
-                  "12 verwaiste Datei(en)",
-                  "q7oihqq",
-                  "file-1791360277144-iryzxd",
-                  "file-1791360363787-5okgdt",
-                  "swzn31d",
-                  "auw0c4g",
-                  "jwavpuf",
-                  "bizu8ls"
-                ]
+                "typ": "ok",
+                "text": "✓ Wiederhergestellt (233 Einträge, 7 Wochen) — App wird neu geladen …"
+              },
+              {
+                "typ": "err",
+                "text": "⚠ Kein Rückweg zur letzten Wiederherstellung: canceling statement due to statement timeout"
               }
             ],
-            "abgleich": {
-              "zeilen": 146,
-              "eindeutig": 146,
-              "dateien": 145,
-              "tote_gezeigt": 1,
-              "gekappt": false,
-              "erwartet_tote": 1,
-              "doppelt_gezeigt": 0,
-              "ueberzaehlige_zeilen": 0
+            "karte_vorher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+                "⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+              "vorReset": null,
+              "vorWiederherstellung": null,
+              "rueckzeilen": [],
+              "anzahlRueckwege": 0
             },
-            "gewartet_s": 5.1
+            "karte_nachher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+                "⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
+              "vorReset": null,
+              "vorWiederherstellung": null,
+              "rueckzeilen": [],
+              "anzahlRueckwege": 0
+            },
+            "rueckweg_knopf": null,
+            "rueckweg_frisch": {
+              "frisch": false,
+              "zeile_vorher": null,
+              "zeile_nachher": null,
+              "minute_zeile": null,
+              "minute_klick": 202610071000,
+              "grund": "la carte ne porte aucune ligne « ↩ Stand vor letzter Wiederherstellung » apres le geste"
+            },
+            "verlauf": {
+              "erwartet_wh": 1,
+              "wh_in_a": 0,
+              "vorher": {
+                "wh": 1,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "1 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:03",
+                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              },
+              "nachher": {
+                "wh": 1,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "1 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:04",
+                        "ganz": "07.10.2026, 10:04 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              }
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 3,
+              "inFlight": 0
+            }
           },
-          "grund": "",
+          "grund": "la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas",
           "be": [
-            "master-lupe-datei"
+            "master-backup-restaurer"
           ]
         }
       },
-      "console_erreurs": [],
-      "ladungen": 2
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest"
+      ],
+      "ladungen": 4
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
@@ -160,7 +267,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 2.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -182,7 +289,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T08:03:03.000Z",
+    "echeance": "2026-09-25T15:02:10.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -202,12 +309,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T06:24:21.009Z",
+  "joue_le": "2026-09-25T09:46:33.145Z",
   "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,41 +21,17 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lohn|lohn-abzuege-vorschuss · Abzüge › couper un Vorschuss au 15 (abziehen) : BLOCKED — aucune ligne « genehmigt » ne porte le bouton « ✂ am 15. abgezogen » (button.btn-prim.sm) : la coupe du 15 n a pas d objet sur cet ecran. 6 coupe(s) deja ecrite(s) portent un bouton ↩, et cette recette N Y TOUCHE PAS : reprendre une coupe du monde rouvrirait l engagement ET reporterait l echeance au 15 du mois SUIVANT (antraege/repository.js, naechsteFaelligkeit), sans que l application permette de la remettre dans son mois d origine (vorschussAbzugFehler ③) — deux mois de paie de la campagne changeraient d Auszahlung. Precondition a fabriquer par le pupitre, et par une ancre qui CREE au lieu de defaire : un Antrag Vorschuss du Mitarbeiter accorde par la Geschäftsführung — ancre gf-antrag-vorschuss (profil chefin). Etat lu : [{\"n\":\"M01 Jonas Weber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M12 Ioana Dumitru\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M04 Oliver Grant\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M07 Kamil Nowak\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M01 Jonas Weber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M14 Stefan Huber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"}]"
+          "phrase": "BE|lohn|lohn-abschluss-oeffnen · Monatsabschluss › rouvrir le mois (motif, point de restauration) : FAIL — le panneau de 2026-10 porte toujours le cadenas 🔒 150 s apres « Öffnen » : le mois ne s est pas rouvert (etat INCONNU, pas « inchange ») — LE MOIS 2026-10 RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures datees de 2026-10 sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main (Lohn (automatisch) › Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »)."
         },
         {
           "ok": false,
-          "phrase": "BE|lohn|lohn-abzuege-vorschuss-storno · Abzüge › reprendre une coupe de Vorschuss (abzugStornieren) : BLOCKED — aucune coupe de Vorschuss n a ete posee par CE lauf, et cette recette ne reprend pas une coupe trouvee dans le monde : `abzugStornieren` retire la ligne de `abzuege`, rouvre le statut et REPORTE L ECHEANCE AU 15 SUIVANT, sans que l application permette de la remettre dans son mois d origine (vorschussAbzugFehler ③) — le mois de paie qui la porte changerait. Precondition : jouer lohn-abzuege-vorschuss dans le MEME lancement. 6 ligne(s) portent un bouton ↩ et ne sont pas touchees."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abzuege-kraftstoff-decide · Abzüge › décider une retenue carburant (bestätigen/ablehnen) : BLOCKED — les 6 retenue(s) de la section sont deja tranchees (pastilles : kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen) : aucune proposition « vorgeschlagen » a decider. A jouer d abord : kraftstoff-lohnabzug-vorschlagen (BE-PLAN p126, profil kraftstoff)."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abzuege-kraftstoff-storno · Abzüge › reprendre une retenue carburant confirmée (lohnabzugStorniere : BLOCKED — 6 retenue(s) confirmee(s) portent un bouton « ↩ Entscheidung zurücknehmen » et cette recette N Y TOUCHE PAS : aucune retenue n a ete confirmee par CE lauf. Reprendre une retenue du monde ferait sortir sa ligne 2000 du Lohn-Monat de la campagne et rouvrirait la dette carburant, sans que le profil Lohn puisse la reposer (reproposer exige le profil kraftstoff). Precondition : jouer lohn-abzuege-kraftstoff-decide dans le MEME lancement, qui a lui-meme besoin d une proposition « vorgeschlagen » (ancre kraftstoff-lohnabzug-vorschlagen, BE-PLAN p126)."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abschluss-schliessen · Monatsabschluss › fermer le mois (photo) : BLOCKED — aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). 2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt] — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen, meme politique de non-clôture). Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition. ET MEME UN MOIS PRET NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un mois « bereit » existe (archivage « endgueltig » de la Dokumentation, irreversible)."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abschluss-erzwungen · Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen : BLOCKED — 1 mois offre(nt) « 🔒 Trotzdem schließen » (2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt]), ET AUCUN N EST TOUCHE. (a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`), pose `erzwungen: true` et la note « ⚠ Beim Schließen waren noch N Punkte offen », et sonne deux cloches — `oeffnen` ne desarchive rien, ne retire pas la note de la photo gardee, et remet seulement le statut a « offen ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — la boite « Trotzdem schließen » ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif. (c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abschluss-oeffnen · Monatsabschluss › rouvrir le mois (motif, point de restauration) : BLOCKED — 2026-10 (mois de l horloge) est OUVERT (📋) — rien a rouvrir. C est l etat sain : « lohn-abschluss-schliessen » et « lohn-abschluss-erzwungen » reparent ce mois en tete de leur propre execution des qu elles le trouvent clos, et cette ancre ne ferme plus aucun mois pour se fabriquer sa propre precondition (fermer archive « endgueltig » le livre de chaque Abteilung — `dokumentationRepository.monatArchivieren`, abschluss/repository.js#schliessen — ce qu aucune reouverture ne defait). Mois clos par ailleurs : 2026-09 — ce n est PAS le mois de l horloge, leur clôture est un fait de la campagne (2026-09 est ferme par le Drehbuch et ne se rouvre pas) : cette ancre n y touche pas."
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BKm7GcEu",
-          "seite": "BKm7GcEu",
+          "serviert": "Do4oxwvt",
+          "seite": "Do4oxwvt",
           "nachgeladen": 0
         },
         "sprache": {
@@ -69,23 +45,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "BKm7GcEu",
-            "marke": "muxthzbwop1ns",
-            "servi": "BKm7GcEu",
+            "seite": "Do4oxwvt",
+            "marke": "muxthy1g44ol6",
+            "servi": "Do4oxwvt",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BKm7GcEu",
+            "build": "Do4oxwvt",
             "kontrolliert": true
           },
-          "servi": "BKm7GcEu",
-          "wie": "service worker au build de la page (BKm7GcEu)"
+          "servi": "Do4oxwvt",
+          "wie": "service worker au build de la page (Do4oxwvt)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3301,
+          "seit_navigation_ms": 2831,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -99,7 +75,7 @@
         },
         "bloc-be": {
           "profil": "lohn",
-          "gefragt": 7,
+          "gefragt": 1,
           "bekannt": 39
         },
         "navi_wahl_verwaltung_lohn_automatisch_": {
@@ -107,632 +83,8 @@
           "imGruppe": 4,
           "imMenu": 20
         },
-        "geste:BE|lohn|lohn-abzuege-vorschuss": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Abzüge",
-            "anfang": {
-              "kopf": "VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (6)",
-              "chips": [
-                {
-                  "text": "✂ ABGEZOGEN: 1437,00 €",
-                  "klasse": "kf-chip blau"
-                }
-              ],
-              "leer": null,
-              "zeilen": [
-                {
-                  "i": 0,
-                  "name": "M01 Jonas Weber",
-                  "betrag": "137,00 €",
-                  "beantragt": "10:07",
-                  "genehmigt": "10:08",
-                  "faellig": "2026-10-15",
-                  "grund": "Vorschuss-Grund BE-VORSCH-MU55GHEV",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 1,
-                  "name": "M12 Ioana Dumitru",
-                  "betrag": "150,00 €",
-                  "beantragt": "28.09.2026 06:00",
-                  "genehmigt": "28.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 2,
-                  "name": "M04 Oliver Grant",
-                  "betrag": "200,00 €",
-                  "beantragt": "25.09.2026 06:00",
-                  "genehmigt": "25.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 3,
-                  "name": "M07 Kamil Nowak",
-                  "betrag": "250,00 €",
-                  "beantragt": "25.09.2026 06:00",
-                  "genehmigt": "25.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 4,
-                  "name": "M01 Jonas Weber",
-                  "betrag": "300,00 €",
-                  "beantragt": "24.09.2026 06:00",
-                  "genehmigt": "24.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 5,
-                  "name": "M14 Stefan Huber",
-                  "betrag": "400,00 €",
-                  "beantragt": "24.09.2026 06:00",
-                  "genehmigt": "24.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                }
-              ]
-            },
-            "schritte": []
-          },
-          "grund": "aucune ligne « genehmigt » ne porte le bouton « ✂ am 15. abgezogen » (button.btn-prim.sm) : la coupe du 15 n a pas d objet sur cet ecran. 6 coupe(s) deja ecrite(s) portent un bouton ↩, et cette recette N Y TOUCHE PAS : reprendre une coupe du monde rouvrirait l engagement ET reporterait l echeance au 15 du mois SUIVANT (antraege/repository.js, naechsteFaelligkeit), sans que l application permette de la remettre dans son mois d origine (vorschussAbzugFehler ③) — deux mois de paie de la campagne changeraient d Auszahlung. Precondition a fabriquer par le pupitre, et par une ancre qui CREE au lieu de defaire : un Antrag Vorschuss du Mitarbeiter accorde par la Geschäftsführung — ancre gf-antrag-vorschuss (profil chefin). Etat lu : [{\"n\":\"M01 Jonas Weber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M12 Ioana Dumitru\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M04 Oliver Grant\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M07 Kamil Nowak\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M01 Jonas Weber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"},{\"n\":\"M14 Stefan Huber\",\"s\":\"✂ ABGEZOGEN · 2026-10\",\"k\":\"kf-chip blau\"}]",
-          "be": [
-            "lohn-abzuege-vorschuss"
-          ]
-        },
-        "geste:BE|lohn|lohn-abzuege-vorschuss-storno": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Abzüge",
-            "anfang": {
-              "kopf": "VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (6)",
-              "chips": [
-                {
-                  "text": "✂ ABGEZOGEN: 1437,00 €",
-                  "klasse": "kf-chip blau"
-                }
-              ],
-              "leer": null,
-              "zeilen": [
-                {
-                  "i": 0,
-                  "name": "M01 Jonas Weber",
-                  "betrag": "137,00 €",
-                  "beantragt": "10:07",
-                  "genehmigt": "10:08",
-                  "faellig": "2026-10-15",
-                  "grund": "Vorschuss-Grund BE-VORSCH-MU55GHEV",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 1,
-                  "name": "M12 Ioana Dumitru",
-                  "betrag": "150,00 €",
-                  "beantragt": "28.09.2026 06:00",
-                  "genehmigt": "28.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 2,
-                  "name": "M04 Oliver Grant",
-                  "betrag": "200,00 €",
-                  "beantragt": "25.09.2026 06:00",
-                  "genehmigt": "25.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 3,
-                  "name": "M07 Kamil Nowak",
-                  "betrag": "250,00 €",
-                  "beantragt": "25.09.2026 06:00",
-                  "genehmigt": "25.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 4,
-                  "name": "M01 Jonas Weber",
-                  "betrag": "300,00 €",
-                  "beantragt": "24.09.2026 06:00",
-                  "genehmigt": "24.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 5,
-                  "name": "M14 Stefan Huber",
-                  "betrag": "400,00 €",
-                  "beantragt": "24.09.2026 06:00",
-                  "genehmigt": "24.09.2026 06:00",
-                  "faellig": "2026-10-15",
-                  "grund": "—",
-                  "entschieden_von": "chefin",
-                  "status_text": "✂ ABGEZOGEN · 2026-10",
-                  "status_klasse": "kf-chip blau",
-                  "abziehbar": false,
-                  "storno_knoepfe": 1,
-                  "storno_zeilen": [],
-                  "recht_hinweis": null
-                }
-              ]
-            }
-          },
-          "grund": "aucune coupe de Vorschuss n a ete posee par CE lauf, et cette recette ne reprend pas une coupe trouvee dans le monde : `abzugStornieren` retire la ligne de `abzuege`, rouvre le statut et REPORTE L ECHEANCE AU 15 SUIVANT, sans que l application permette de la remettre dans son mois d origine (vorschussAbzugFehler ③) — le mois de paie qui la porte changerait. Precondition : jouer lohn-abzuege-vorschuss dans le MEME lancement. 6 ligne(s) portent un bouton ↩ et ne sont pas touchees.",
-          "be": [
-            "lohn-abzuege-vorschuss-storno"
-          ]
-        },
-        "geste:BE|lohn|lohn-abzuege-kraftstoff-decide": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Abzüge",
-            "anfang": {
-              "kopf": "KRAFTSTOFF-ABZÜGE (6)",
-              "chips": [
-                {
-                  "text": "✓ ABGEZOGEN: 290,00 €",
-                  "klasse": "kf-chip blau"
-                }
-              ],
-              "laedt": false,
-              "leer": null,
-              "zeilen": [
-                {
-                  "i": 0,
-                  "name": "M02 Emre Kaya",
-                  "betrag": "30,00 €",
-                  "monat": "2026-10",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 01.10.2026 06:00",
-                    "✓ Lohnbuchhaltung · 01.10.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 1,
-                  "name": "M11 Sarah Collins",
-                  "betrag": "35,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 29.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 29.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 2,
-                  "name": "M05 Lukas Brandt",
-                  "betrag": "25,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 3,
-                  "name": "M13 Piotr Zieliński",
-                  "betrag": "50,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 4,
-                  "name": "M09 Mehmet Yıldız",
-                  "betrag": "100,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 5,
-                  "name": "M03 Camille Perrin",
-                  "betrag": "50,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 27.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 27.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                }
-              ]
-            },
-            "entscheidungen": []
-          },
-          "grund": "les 6 retenue(s) de la section sont deja tranchees (pastilles : kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen, kf-chip gruen) : aucune proposition « vorgeschlagen » a decider. A jouer d abord : kraftstoff-lohnabzug-vorschlagen (BE-PLAN p126, profil kraftstoff).",
-          "be": [
-            "lohn-abzuege-kraftstoff-decide"
-          ]
-        },
-        "geste:BE|lohn|lohn-abzuege-kraftstoff-storno": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Abzüge",
-            "anfang": {
-              "kopf": "KRAFTSTOFF-ABZÜGE (6)",
-              "chips": [
-                {
-                  "text": "✓ ABGEZOGEN: 290,00 €",
-                  "klasse": "kf-chip blau"
-                }
-              ],
-              "laedt": false,
-              "leer": null,
-              "zeilen": [
-                {
-                  "i": 0,
-                  "name": "M02 Emre Kaya",
-                  "betrag": "30,00 €",
-                  "monat": "2026-10",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 01.10.2026 06:00",
-                    "✓ Lohnbuchhaltung · 01.10.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 1,
-                  "name": "M11 Sarah Collins",
-                  "betrag": "35,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 29.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 29.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 2,
-                  "name": "M05 Lukas Brandt",
-                  "betrag": "25,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 3,
-                  "name": "M13 Piotr Zieliński",
-                  "betrag": "50,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 4,
-                  "name": "M09 Mehmet Yıldız",
-                  "betrag": "100,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 28.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 28.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                },
-                {
-                  "i": 5,
-                  "name": "M03 Camille Perrin",
-                  "betrag": "50,00 €",
-                  "monat": "2026-09",
-                  "grund": "Tankbeleg-Differenz",
-                  "status_text": "✓ ABGEZOGEN",
-                  "status_klasse": "kf-chip gruen",
-                  "bestaetigen": false,
-                  "ghost_knoepfe": 1,
-                  "formular": false,
-                  "notizen": [],
-                  "spuren": [
-                    "vorgeschlagen von Kraftstoff · 27.09.2026 06:00",
-                    "✓ Lohnbuchhaltung · 27.09.2026 06:00"
-                  ],
-                  "recht_hinweis": null
-                }
-              ]
-            }
-          },
-          "grund": "6 retenue(s) confirmee(s) portent un bouton « ↩ Entscheidung zurücknehmen » et cette recette N Y TOUCHE PAS : aucune retenue n a ete confirmee par CE lauf. Reprendre une retenue du monde ferait sortir sa ligne 2000 du Lohn-Monat de la campagne et rouvrirait la dette carburant, sans que le profil Lohn puisse la reposer (reproposer exige le profil kraftstoff). Precondition : jouer lohn-abzuege-kraftstoff-decide dans le MEME lancement, qui a lui-meme besoin d une proposition « vorgeschlagen » (ancre kraftstoff-lohnabzug-vorschlagen, BE-PLAN p126).",
-          "be": [
-            "lohn-abzuege-kraftstoff-storno"
-          ]
-        },
-        "geste:BE|lohn|lohn-abschluss-schliessen": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Lohn-Monat",
-            "monate": [
-              {
-                "monat": "2026-09",
-                "label": "September 2026",
-                "panel": {
-                  "geschlossen": true,
-                  "offen_gesamt": 0,
-                  "offen_summe": 0,
-                  "offen_app": null,
-                  "bereit": false,
-                  "trotzdem": false,
-                  "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
-                  "offene_punkte": []
-                },
-                "ohne_panel": null
-              },
-              {
-                "monat": "2026-10",
-                "label": "Oktober 2026",
-                "panel": {
-                  "geschlossen": false,
-                  "offen_gesamt": 4,
-                  "offen_summe": 171,
-                  "offen_app": 171,
-                  "bereit": false,
-                  "trotzdem": true,
-                  "kopf_chip": "171 OFFEN",
-                  "offene_punkte": [
-                    "Alle Stunden bestätigt",
-                    "Leistungsnachweise vollständig",
-                    "Lohn ohne schwere Auffälligkeit",
-                    "Lohn-Klärungen erledigt"
-                  ]
-                },
-                "ohne_panel": null
-              },
-              {
-                "monat": "2026-11",
-                "label": "November 2026",
-                "panel": null,
-                "ohne_panel": {
-                  "grund": "aucune section 🔒/📋 sur ce mois apres 12 s d attente",
-                  "hinweise": [
-                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.",
-                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt."
-                  ]
-                }
-              }
-            ]
-          },
-          "grund": "aucun mois ouvert n est PRET : l ecran n offre nulle part « 🔒 Monat schließen » (.kf-beleg-row button.btn-prim). 2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt] — seul « Trotzdem schließen » est offert (ancre lohn-abschluss-erzwungen, meme politique de non-clôture). Les points ouverts se traitent hors du Lohn (Bestätigungen, Cockpit Ist-Zeiten, Kraftstoff, Leistungsnachweise, Kosten-Zuordnung) : le pupitre fabrique la precondition. ET MEME UN MOIS PRET NE SERAIT PAS FERME PAR CETTE ANCRE : voir le motif rendu quand un mois « bereit » existe (archivage « endgueltig » de la Dokumentation, irreversible).",
-          "be": [
-            "lohn-abschluss-schliessen"
-          ]
-        },
-        "geste:BE|lohn|lohn-abschluss-erzwungen": {
-          "statut": "BLOCKED",
-          "lu": {
-            "nav": "libelle actif",
-            "onglet": "Lohn-Monat",
-            "monate": [
-              {
-                "monat": "2026-09",
-                "label": "September 2026",
-                "panel": {
-                  "geschlossen": true,
-                  "offen_gesamt": 0,
-                  "offen_summe": 0,
-                  "offen_app": null,
-                  "bereit": false,
-                  "trotzdem": false,
-                  "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
-                  "offene_punkte": []
-                },
-                "ohne_panel": null
-              },
-              {
-                "monat": "2026-10",
-                "label": "Oktober 2026",
-                "panel": {
-                  "geschlossen": false,
-                  "offen_gesamt": 4,
-                  "offen_summe": 171,
-                  "offen_app": 171,
-                  "bereit": false,
-                  "trotzdem": true,
-                  "kopf_chip": "171 OFFEN",
-                  "offene_punkte": [
-                    "Alle Stunden bestätigt",
-                    "Leistungsnachweise vollständig",
-                    "Lohn ohne schwere Auffälligkeit",
-                    "Lohn-Klärungen erledigt"
-                  ]
-                },
-                "ohne_panel": null
-              },
-              {
-                "monat": "2026-11",
-                "label": "November 2026",
-                "panel": null,
-                "ohne_panel": {
-                  "grund": "aucune section 🔒/📋 sur ce mois apres 12 s d attente",
-                  "hinweise": [
-                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.",
-                    "🔒 Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt."
-                  ]
-                }
-              }
-            ]
-          },
-          "grund": "1 mois offre(nt) « 🔒 Trotzdem schließen » (2026-10 : 4 point(s) ouvert(s) [Alle Stunden bestätigt, Leistungsnachweise vollständig, Lohn ohne schwere Auffälligkeit, Lohn-Klärungen erledigt]), ET AUCUN N EST TOUCHE. (a) CE QUE LE « REFAIRE » ECRIRAIT DE NEUF : `abschluss/repository.js#schliessen` archive « endgueltig » le livre du mois de CHAQUE Abteilung (`dokumentationRepository.monatArchivieren`), pose `erzwungen: true` et la note « ⚠ Beim Schließen waren noch N Punkte offen », et sonne deux cloches — `oeffnen` ne desarchive rien, ne retire pas la note de la photo gardee, et remet seulement le statut a « offen ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE : un mois marque par ce lot dans un texte VISIBLE — la boite « Trotzdem schließen » ne demande que le mot « SCHLIESSEN » (MonatsAbschluss.jsx l.171-186), aucun motif. (c) QUI POSERAIT CETTE PRECONDITION : personne aujourd hui — decision de Wilfrid (docs/AUTOPILOT/VT2609/BE-BEFUNDE/offene-anker.json). RIEN N A ETE FERME PAR CETTE EXECUTION.",
-          "be": [
-            "lohn-abschluss-erzwungen"
-          ]
-        },
         "geste:BE|lohn|lohn-abschluss-oeffnen": {
-          "statut": "BLOCKED",
+          "statut": "FAIL",
           "lu": {
             "nav": "libelle actif",
             "onglet": "Lohn-Monat",
@@ -756,19 +108,14 @@
                 "monat": "2026-10",
                 "label": "Oktober 2026",
                 "panel": {
-                  "geschlossen": false,
-                  "offen_gesamt": 4,
-                  "offen_summe": 171,
-                  "offen_app": 171,
+                  "geschlossen": true,
+                  "offen_gesamt": 0,
+                  "offen_summe": 0,
+                  "offen_app": null,
                   "bereit": false,
-                  "trotzdem": true,
-                  "kopf_chip": "171 OFFEN",
-                  "offene_punkte": [
-                    "Alle Stunden bestätigt",
-                    "Leistungsnachweise vollständig",
-                    "Lohn ohne schwere Auffälligkeit",
-                    "Lohn-Klärungen erledigt"
-                  ]
+                  "trotzdem": false,
+                  "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+                  "offene_punkte": []
                 },
                 "ohne_panel": null
               },
@@ -784,9 +131,109 @@
                   ]
                 }
               }
-            ]
+            ],
+            "monat": "2026-10",
+            "monat_gestellt": {
+              "ok": true,
+              "ist": "2026-10",
+              "label": "Oktober 2026",
+              "besucht": [
+                "2026-11",
+                "2026-10"
+              ],
+              "grund": ""
+            },
+            "vorher": {
+              "da": true,
+              "geschlossen": true,
+              "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+              "offen_app": null,
+              "punkte": [],
+              "offen_gesamt": 0,
+              "offen_summe": 0,
+              "schliessen_bereit": false,
+              "schliessen_trotzdem": false,
+              "oeffnen_link": true,
+              "oeffnen_offen": false,
+              "foto": [
+                "MITARBEITER 15",
+                "NETTO-STUNDEN 708:46",
+                "BRUTTO 58615,12 €",
+                "AUSZAHLUNG € 57148,12 €"
+              ],
+              "hinweise": [
+                "🔒 Monat geschlossen: September 2026",
+                "⚠ Beim Schließen waren noch 173 Punkte offen.",
+                "✓ Unverändert seit dem Abschluss."
+              ],
+              "fns": [
+                "7 Einträge im Verlauf · zuletzt geöffnet: „VT2609 · bloc BE (gf) — Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn“",
+                "🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar."
+              ]
+            },
+            "ohne_grund": {
+              "ok_zu": true,
+              "texte_deja_present": null
+            },
+            "allumage": {
+              "ok": true,
+              "sekunden": 0
+            },
+            "frage": {
+              "titel": "🗑 Monat wieder öffnen ×",
+              "text": "Oktober 2026 · „BE2609 · bloc BE · lot lohn-4 · 2026-10-07 — Nachweis der Funktion an der Oberfläche (VT2609) — Monat 2026-10 wieder geöffnet“",
+              "details": "Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt.",
+              "bloecke": [],
+              "grundfeld": false,
+              "wortfeld": false,
+              "ok_zu_vor_eingabe": false,
+              "ok_titel_vor_eingabe": ""
+            },
+            "frage_felder": [],
+            "frage_nennt_grund": true,
+            "toasts": [],
+            "nachher": {
+              "da": true,
+              "geschlossen": true,
+              "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
+              "offen_app": null,
+              "punkte": [],
+              "offen_gesamt": 0,
+              "offen_summe": 0,
+              "schliessen_bereit": false,
+              "schliessen_trotzdem": false,
+              "oeffnen_link": false,
+              "oeffnen_offen": true,
+              "foto": [
+                "MITARBEITER 15",
+                "NETTO-STUNDEN 708:46",
+                "BRUTTO 58615,12 €",
+                "AUSZAHLUNG € 57148,12 €"
+              ],
+              "hinweise": [
+                "🔒 Monat geschlossen: September 2026",
+                "⚠ Beim Schließen waren noch 173 Punkte offen.",
+                "✓ Unverändert seit dem Abschluss."
+              ],
+              "fns": [
+                "7 Einträge im Verlauf · zuletzt geöffnet: „VT2609 · bloc BE (gf) — Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn“",
+                "🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar."
+              ]
+            },
+            "schluss": {
+              "phase": "spielen",
+              "schreibt": "state:monatsabschluss (reouverture : status offen, wiedergeoeffnetVon/Am/Grund, sicherungVorOeffnenVom), state:eventlog (lohn_monat_wieder_geoeffnet), state:notifv2 (cloches remplacees)",
+              "backup_keys": [
+                "state:monatsabschluss",
+                "state:eventlog",
+                "state:notifv2"
+              ],
+              "retrait": "aucun dans la recette : la restauration de la photo A (master-backup-restaurer) rend l etat d avant",
+              "nicht_rueckgaengig": "backup:vor_monat_oeffnen:latest (hors BACKUP_KEYS) : reecrit par cette reouverture, repris ensuite par master-mois-reouvrir"
+            },
+            "paire": "cloture « trotzdem » de 2026-10 jouee par lohn-abschluss-erzwungen dans la meme fenetre"
           },
-          "grund": "2026-10 (mois de l horloge) est OUVERT (📋) — rien a rouvrir. C est l etat sain : « lohn-abschluss-schliessen » et « lohn-abschluss-erzwungen » reparent ce mois en tete de leur propre execution des qu elles le trouvent clos, et cette ancre ne ferme plus aucun mois pour se fabriquer sa propre precondition (fermer archive « endgueltig » le livre de chaque Abteilung — `dokumentationRepository.monatArchivieren`, abschluss/repository.js#schliessen — ce qu aucune reouverture ne defait). Mois clos par ailleurs : 2026-09 — ce n est PAS le mois de l horloge, leur clôture est un fait de la campagne (2026-09 est ferme par le Drehbuch et ne se rouvre pas) : cette ancre n y touche pas.",
+          "grund": "le panneau de 2026-10 porte toujours le cadenas 🔒 150 s apres « Öffnen » : le mois ne s est pas rouvert (etat INCONNU, pas « inchange ») — LE MOIS 2026-10 RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures datees de 2026-10 sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main (Lohn (automatisch) › Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »).",
           "be": [
             "lohn-abschluss-oeffnen"
           ]
@@ -794,7 +241,8 @@
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version"
       ],
       "ladungen": 2
     }
@@ -808,7 +256,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -830,7 +278,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T06:28:23.000Z",
+    "echeance": "2026-09-25T09:53:52.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

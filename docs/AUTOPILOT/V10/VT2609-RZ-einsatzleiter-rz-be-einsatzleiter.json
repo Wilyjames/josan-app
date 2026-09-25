@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T05:52:21.495Z",
+  "joue_le": "2026-09-25T09:19:51.396Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-einsatzleiter",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil einsatzleiter)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,22 +20,14 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance : BLOCKED — DECISION DU PUPITRE n°1 (rapport de conception) : la porte de retour d une Ist-Zeit confirmee n existe pas pour l Einsatzleitung (Mitarbeiter-Ansicht = master/chefin) ; accepter le « × » du Kasten BE comme retrait, et une Schicht d essai payee de m01 pendant un tour, est a trancher par Wilfrid. le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil einsatzleiter est l un des trois que la garde accepte (ancre App.jsx `istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule `const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte (ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est `mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire `state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres `tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne `data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; (3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par « einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait."
-        },
-        {
-          "ok": false,
-          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : BLOCKED — « ⏰ Alle erinnern » relance l homme entier (erinnerText et rueckRepository.erinnern, UnbestaetigtBoard.jsx:164-168, 224) ; [\"M01 Jonas Weber\",\"M02 Emre Kaya\"] sont sur le Kasten du lot MAIS attendent aussi une Schicht de la campagne sur cette semaine (nom en rouge ou orange sur une autre carte du plan) : la relance porterait sur cette Schicht-la et monterait leur cran. Regle du 13.09 : le geste n est pas joue."
-        },
-        {
-          "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "ok": true,
+          "phrase": "BE|einsatzleiter|einsatzleiter-unbest-erinnern · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BKm7GcEu",
-          "seite": "BKm7GcEu",
+          "serviert": "Do4oxwvt",
+          "seite": "Do4oxwvt",
           "nachgeladen": 0
         },
         "sprache": {
@@ -47,25 +39,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0,
           "stand": {
-            "seite": "BKm7GcEu",
-            "marke": "muxthyarkjbqy",
-            "servi": "BKm7GcEu",
+            "seite": "Do4oxwvt",
+            "marke": "muxthuqqf0ccz",
+            "servi": "Do4oxwvt",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BKm7GcEu",
+            "build": "Do4oxwvt",
             "kontrolliert": true
           },
-          "servi": "BKm7GcEu",
-          "wie": "service worker au build de la page (BKm7GcEu)"
+          "servi": "Do4oxwvt",
+          "wie": "service worker au build de la page (Do4oxwvt)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4240,
+          "seit_navigation_ms": 2853,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -79,365 +71,13 @@
         },
         "bloc-be": {
           "profil": "einsatzleiter",
-          "gefragt": 2,
+          "gefragt": 1,
           "bekannt": 44
         },
-        "navi_wahl_steuerung_cockpit": {
-          "wo": "gruppe",
-          "imGruppe": 2,
-          "imMenu": 31
-        },
-        "geste:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten": {
-          "statut": "BLOCKED",
-          "lu": {
-            "da": false,
-            "abschnitte": [
-              "HEUTE IM EINSATZ",
-              "WARNUNGEN & KONFLIKTE",
-              "WOCHEN-ABSCHLUSS · 05.10-11.10.26",
-              "TREND — LETZTE 7 WOCHEN"
-            ],
-            "rolle_in_der_garde": "einsatzleiter — l un des trois roles acceptes par la garde du bloc, donc le droit passe",
-            "fehlende_bedingung": "istOffen.length > 0 (ancre `const istOffen=Object.entries(ist||{})`)"
-          },
-          "grund": "DECISION DU PUPITRE n°1 (rapport de conception) : la porte de retour d une Ist-Zeit confirmee n existe pas pour l Einsatzleitung (Mitarbeiter-Ansicht = master/chefin) ; accepter le « × » du Kasten BE comme retrait, et une Schicht d essai payee de m01 pendant un tour, est a trancher par Wilfrid. le bloc « IST-ZEITEN BESTÄTIGEN » n est pas rendu, et ce n est PAS un refus de droit : le profil einsatzleiter est l un des trois que la garde accepte (ancre App.jsx `istOffen.length>0&&[\"master\",\"chefin\",\"einsatzleiter\"].includes(drole||\"\")`), si bien que la seule condition qui manque est le compte — aucune entree de `state:ist` n est au statut « offen » (ancre `const istOffen=Object.entries(ist||{})`). QUI PEUT POSER « offen » : cinq chemins ecrivent `state:ist`, mais un seul le pose LIGNE PAR LIGNE a partir d un geste humain — `MaPlan#saveIst` (ancre `const saveIst=async(e,dd,von,bis)=>`), qui calcule `const st=Math.abs(istN-e.net)<=tol?\"ok\":\"offen\"` avec `const tol=+data.stammdaten.istToleranz||15`. Les autres ne sement pas, ils ECRASENT : `useDemo` (ancres `const useDemo=async()=>` et `setIst(S.ist||{})`) depose bien du « offen » — sa graine le porte, ancre `st:\"offen\"` dans src/lib/demoData.js — et il n est derriere aucun role (ancre `onDemo={useDemo}`, bouton « Demo laden » de l ecran de connexion), mais il remplace la totalite du monde et effacerait la campagne VT2609 : chemin INTERDIT par la consigne du 13.09, pas par un droit ; `tabellenWiederherstellen` (src/lib/backup.js) restaure `state:ist` depuis une photo, meme nature. Les deux derniers ne peuvent pas produire « offen » : la Praesenz-Kontrolle pose `st: \"ok\"` EN DUR (ancre `setIst && setIst({ ...ist,` dans PraesenzKontrolle.jsx) et le semis d usine aussi (ancre `quelle: \"saat\"` dans saat.js), dont le panneau exige master ET `?saat=1` (ancre `export function saatSichtbar(rolle, suche)`). Les deux boutons de ce bloc consomment le statut (ancres `setIst({...ist,[id]:{...r,st:\"ok\"}})` et `st:\"abgelehnt\",motiv:`) au lieu de le creer. Or `saveIst` vit dans la vue du Mitarbeiter, a laquelle ce compte n a pas acces : la Mitarbeiter-Ansicht empruntee exige `istAdmin(drole)` (ancre `onViewAsMa&&istAdmin(drole)`), qui ne rend vrai que pour master et chefin (ancre `export function istAdmin(drole){` dans src/lib/roles.js). PRECONDITION, SON PORTEUR ET SON GESTE : un compte mNN, sur son propre Plan, ligne « 🕒 Ist » de la carte (ancre `data-testid=\"mc-ln-ist\"`) puis le bouton `tt(\"Zeiten erfassen\")`, avec un couple von/bis ecarte de PLUS DE 15 MINUTES du plan. Le seul lot du balayage qui passe par cette porte est `mitarbeiter-1` (ancre « mitarbeiter-ist-zeit »), et il ne seme pas : il pose volontairement les heures DU PLAN (REZEPTE §7.2), donc un ecart nul, donc `st:\"ok\"`. LA CHAINE A MONTER, DANS CET ORDRE, car QUATRE conditions doivent tenir ensemble : (1) le mois de la Schicht doit etre OUVERT — sur un mois clos `saveIst` lit `abschlussRepository.istGeschlossen(mon)` et part sur une Klärung de paie (ancre `tt(\"Monat abgeschlossen — Korrektur anfragen?\")`) sans ecrire `state:ist` ; 2026-10 etant clos par accident, il faut que la chefin le rouvre (ancres `tt(\"Monat wieder öffnen\")` et `abschlussRepository.oeffnen({ monat, grund, rolle: drole` dans src/modules/abschluss/components/MonatsAbschluss.jsx, motif obligatoire) ; (2) la Schicht doit etre PASSEE ou du jour et COMPTEE (ancre `dd&&dd<=new Date()&&e.wirk.zaehlt`, qui ouvre la ligne `data-testid=\"mc-ln-ist\"`), sans quoi la ligne « 🕒 Ist » n existe pas sur la carte du Mitarbeiter — le Kasten « BE-EL2 Probekasten 2026-10-07 » ne convient donc pas, il est pose le JEUDI 08.10, donc dans le futur de l horloge de test, ET il porte la marque d un AUTRE lot, que la regle F ne couvre pas ici ; (3) la Schicht doit vivre sur un chantier MARQUE « BE-EL1 » pour que ce lot puisse la decider sans toucher la campagne (voir le garde-fou ci-dessous). Un chantier de ce lot conviendrait (« BE-EL1 Probebaustelle <tag> », pose par « einsatzleiter-plan-kasten-poser » et peuple par « einsatzleiter-plan-equipe-affecter »), mais il est DETRUIT par la derniere ancre du lot (`delB`, qui purge aussi `state:ist` — ancre `for (const key of [\"state:ist\", \"state:anwesen\", \"state:psaq\"])` dans src/lib/baustelleCascade.js) : la semence devrait donc etre plantee et consommee DANS LE MEME balayage, entre l affectation de l homme et la suppression de la Baustelle ; (4) et meme alors, la PORTE DE RETOUR devrait etre rendue a l ecran avant le clic — le groupe `.side-grp.mvs-grp` de la barre laterale (ancre `function MaViewSwitch({list,onPick})`, garde `onViewAsMa&&istAdmin(drole)`) —, parce que le chantier est a ce lot mais l homme et son mois de paie sont ceux de la campagne. Sans cette quatrieme condition l ancre reste BLOCKED meme quand le bloc apparait.",
-          "be": [
-            "einsatzleiter-cockpit-ist-zeiten"
-          ]
-        },
-        "navi_wahl_unterkunft_fahrten_unterkunft": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 31
-        },
-        "be_el2_hub": {
-          "titel": [
-            "BE-EL2 Probekasten 2026-10-07",
-            "BE-EL2 Zielkasten 2026-10-07",
-            "BE-EL2 Anforderungskasten 2026-10-07"
-          ],
-          "spalten": [
-            3,
-            4
-          ],
-          "schritte": {
-            "probekasten": {
-              "ok": true,
-              "grund": "",
-              "namen": [
-                "M01 Jonas Weber",
-                "M02 Emre Kaya",
-                "M03 Camille Perrin",
-                "M04 Oliver Grant",
-                "M05 Lukas Brandt"
-              ]
-            },
-            "m01_do": {
-              "ok": true,
-              "schon": true,
-              "name": "M01 Jonas Weber"
-            },
-            "m02_do": {
-              "ok": true,
-              "schon": true,
-              "name": "M02 Emre Kaya"
-            },
-            "m01_sakra": {
-              "ok": true,
-              "schon": true,
-              "funktion": "150 SA"
-            },
-            "anr": {
-              "schon": true
-            },
-            "freitag_puce": {
-              "ok": true,
-              "an": true
-            },
-            "freitag_anr": {
-              "schon": true
-            },
-            "m01_fr": {
-              "ok": true,
-              "schon": true,
-              "name": "M01 Jonas Weber"
-            },
-            "samstag_puce": {
-              "ok": true,
-              "an": true
-            },
-            "m01_sa": {
-              "ok": true,
-              "schon": true,
-              "name": "M01 Jonas Weber"
-            },
-            "zielkasten": {
-              "ok": true,
-              "neu": false,
-              "karte": {
-                "d": 4,
-                "i": 1,
-                "titel": "BE-EL2 Zielkasten 2026-10-07",
-                "uhrzeit": "08:00-16:00",
-                "namen": [],
-                "reihen": 0,
-                "bestaetigt": 0,
-                "benannt": 0,
-                "offen": 0
-              }
-            },
-            "anforderungskasten": {
-              "ok": true,
-              "neu": false,
-              "karte": {
-                "d": 4,
-                "i": 2,
-                "titel": "BE-EL2 Anforderungskasten 2026-10-07",
-                "uhrzeit": "08:00-16:00",
-                "namen": [
-                  "M02 Emre Kaya"
-                ],
-                "reihen": 1,
-                "bestaetigt": 1,
-                "benannt": 1,
-                "offen": 0
-              }
-            },
-            "anf_mann": {
-              "ok": true,
-              "schon": true,
-              "name": "M02 Emre Kaya"
-            },
-            "fg_unterkunft": {
-              "praefix": "BE-UK be-hub-fg 2026-10-07",
-              "tag": "2026-10-08",
-              "gaeste": {
-                "M01 Jonas Weber": {
-                  "schon": true,
-                  "von": "2026-10-08",
-                  "bis": "2026-10-08"
-                },
-                "M02 Emre Kaya": {
-                  "schon": true,
-                  "von": "2026-10-08",
-                  "bis": "2026-10-08"
-                }
-              },
-              "haus": "BE-UK be-hub-fg 2026-10-07 #1",
-              "relu_s": 0,
-              "schreibungen": {
-                "ok": true,
-                "sekunden": 0,
-                "inFlight": 0
-              },
-              "ok": true
-            }
-          },
-          "kundenstamm": {
-            "anzahl": 12,
-            "probe": [
-              "InfraGo",
-              "Fwd",
-              "DB Bahnbau",
-              "Spitzke",
-              "Leonhard Weiss",
-              "Sonstige",
-              "DB InfraGO · RB Mitte",
-              "DB InfraGO · RB Südwest",
-              "AVG Karlsruhe",
-              "Saarbahn GmbH",
-              "HEAG mobilo",
-              "DB InfraGO · RB Süd"
-            ]
-          },
-          "kunde": "deja pose",
-          "bestaetigung": {
-            "M01 Jonas Weber": {
-              "ok": true,
-              "schon": true,
-              "schritte": [
-                {
-                  "plaetze_vorher": [
-                    {
-                      "titel": "BE-EL2 Probekasten 2026-10-07",
-                      "d": 3,
-                      "tag": "Do",
-                      "farbe": "gruen",
-                      "samstag": false
-                    },
-                    {
-                      "titel": "BE-EL2 Probekasten 2026-10-07",
-                      "d": 4,
-                      "tag": "Fr",
-                      "farbe": "gruen",
-                      "samstag": false
-                    },
-                    {
-                      "titel": "BE-EL2 Probekasten 2026-10-07",
-                      "d": 5,
-                      "tag": "Sa",
-                      "farbe": "orange",
-                      "samstag": true
-                    }
-                  ]
-                },
-                {
-                  "uhr_zurueck": {
-                    "ok": true,
-                    "nichts": true
-                  }
-                }
-              ]
-            },
-            "M02 Emre Kaya": {
-              "ok": true,
-              "schon": true,
-              "schritte": [
-                {
-                  "plaetze_vorher": [
-                    {
-                      "titel": "BE-EL2 Probekasten 2026-10-07",
-                      "d": 3,
-                      "tag": "Do",
-                      "farbe": "gruen",
-                      "samstag": false
-                    },
-                    {
-                      "titel": "BE-EL2 Anforderungskasten 2026-10-07",
-                      "d": 4,
-                      "tag": "Fr",
-                      "farbe": "gruen",
-                      "samstag": false
-                    }
-                  ]
-                },
-                {
-                  "uhr_zurueck": {
-                    "ok": true,
-                    "nichts": true
-                  }
-                }
-              ]
-            }
-          },
-          "schreibungen": {
-            "ok": true,
-            "sekunden": 0,
-            "inFlight": 0
-          },
-          "lu": {
-            "probe_do": {
-              "namen": [
-                "M01 Jonas Weber",
-                "M02 Emre Kaya",
-                "M03 Camille Perrin",
-                "M04 Oliver Grant",
-                "M05 Lukas Brandt"
-              ],
-              "benannt": 5,
-              "bestaetigt": 4,
-              "uhrzeit": "08:00-16:00",
-              "anr": "BE-EL2-A1",
-              "kunde": "Fwd",
-              "crew": [
-                {
-                  "nm": "M01 Jonas Weber",
-                  "fn": "150 SA",
-                  "auto": true
-                },
-                {
-                  "nm": "M02 Emre Kaya",
-                  "fn": "100 SI",
-                  "auto": false
-                },
-                {
-                  "nm": "M03 Camille Perrin",
-                  "fn": "150 SA",
-                  "auto": false
-                },
-                {
-                  "nm": "M04 Oliver Grant",
-                  "fn": "175 SA W",
-                  "auto": false
-                },
-                {
-                  "nm": "M05 Lukas Brandt",
-                  "fn": "100 SI",
-                  "auto": false
-                }
-              ]
-            },
-            "probe_fr": {
-              "namen": [
-                "M01 Jonas Weber"
-              ],
-              "benannt": 1,
-              "bestaetigt": 1,
-              "uhrzeit": "08:00-16:00",
-              "anr": "BE-EL2-A1",
-              "kunde": "",
-              "crew": [
-                {
-                  "nm": "M01 Jonas Weber",
-                  "fn": "100 SI",
-                  "auto": false
-                }
-              ]
-            },
-            "ziel_fr": {
-              "namen": [],
-              "benannt": 0,
-              "bestaetigt": 0,
-              "uhrzeit": "08:00-16:00",
-              "anr": "",
-              "kunde": "",
-              "crew": []
-            },
-            "anf_fr": {
-              "namen": [
-                "M02 Emre Kaya"
-              ],
-              "benannt": 1,
-              "bestaetigt": 1,
-              "uhrzeit": "08:00-16:00",
-              "anr": "",
-              "kunde": "",
-              "crew": [
-                {
-                  "nm": "M02 Emre Kaya",
-                  "fn": "100 SI",
-                  "auto": false
-                }
-              ]
-            },
-            "probe_sa": {
-              "namen": [
-                "M01 Jonas Weber"
-              ],
-              "benannt": 1,
-              "bestaetigt": 0,
-              "uhrzeit": "08:00-16:00",
-              "anr": "",
-              "kunde": "",
-              "crew": [
-                {
-                  "nm": "M01 Jonas Weber",
-                  "fn": "100 SI",
-                  "auto": false
-                }
-              ]
-            }
-          },
-          "fehlen": [],
-          "ok": true,
-          "grund": "",
-          "laesst_im_monde": "trois Kästen « BE-EL2 … » (jeudi et vendredi de la semaine du geste ; le Probekasten aussi le samedi, m01 seul, pour la Freigabe-Probe), m01/m02 confirmes a leur place sur leurs Schichten du moyeu (source « telefon », motif VT2609 BE-EL2 · be-hub-bestaetigung · 2026-10-07 · Probe 20260925T055225), l A-Nummer BE-EL2-A1 (elle entre dans les « unbekannte Nummern » des Projekte tant que le Kasten vit), le Kunde « Fwd » sur le jeudi (un nom de KUNDEN_STANDARD : il fait naitre le groupe du Baustellen-Register que pm-baustellen-uebernehmen consomme, il s en va avec le Kasten, et il n ajoute RIEN au Kundenstamm), les cloches de nouvelle Schicht et de confirmation chez ces hommes. Retrait : `beHubAbbauen`, a la toute fin. Et la maison d essai « BE-UK be-hub-fg 2026-10-07 #n » (0 € par mois, aucun contrat, adresse Luisenplatz 1, 64283 Darmstadt) ou m01 et m02 sont loges le seul jeudi du Probekasten (depart commun de la Fahrgemeinschaft), avec la cloche « Unterkunft zugewiesen » chez chacun ; retiree par `beHubAbbauen` (🗑 de la maison, qui emporte ses sejours)."
-        },
         "geste:BE|einsatzleiter|einsatzleiter-unbest-erinnern": {
-          "statut": "BLOCKED",
+          "statut": "PASS",
           "lu": {
             "woche": {
-              "index": 4,
               "tage": [
                 5,
                 6,
@@ -447,49 +87,148 @@
                 10,
                 11
               ],
-              "kw": "KW 41",
-              "montag": "2026-10-05"
+              "kw": "KW 41"
             },
             "kasten": {
-              "titel": "BE-EL2 Probekasten 2026-10-07",
-              "namen": [
-                "M01 Jonas Weber",
-                "M02 Emre Kaya",
-                "M03 Camille Perrin",
-                "M04 Oliver Grant",
-                "M05 Lukas Brandt"
-              ]
+              "titel": null,
+              "namen": []
             },
-            "unsere": [
-              "M01 Jonas Weber",
-              "M02 Emre Kaya",
-              "M05 Lukas Brandt"
+            "sequence_finale": {
+              "photo_sha": "0ba02f46f86c8295",
+              "alter_h": 1.2,
+              "restauration": "crans d escalade (state:conf2), Mitteilungen (state:notifv2) et Verlauf (state:eventlog) de TOUT le board reviennent a la photo A"
+            },
+            "knopf": {
+              "ok": true,
+              "label": "⏰ Alle erinnern (3)",
+              "rechteck": {
+                "x": 1073,
+                "y": 94,
+                "w": 166,
+                "h": 39
+              }
+            },
+            "frage": {
+              "titel": "Unbestätigte erinnern?",
+              "text": "3 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
+              "details": "M01 Jonas Weber, M02 Emre Kaya, M05 Lukas Brandt",
+              "eingabe": false,
+              "eingabe_art": null,
+              "eingabe_label": "",
+              "eingabe_wert": null,
+              "wort_feld": false,
+              "wort": null,
+              "wort_wert": null,
+              "ok_label": "Erinnern",
+              "ok_gesperrt": false,
+              "ok_titel": ""
+            },
+            "frage_gefuellt": {
+              "vor": {
+                "titel": "Unbestätigte erinnern?",
+                "text": "3 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
+                "details": "M01 Jonas Weber, M02 Emre Kaya, M05 Lukas Brandt",
+                "eingabe": false,
+                "eingabe_art": null,
+                "eingabe_label": "",
+                "eingabe_wert": null,
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Erinnern",
+                "ok_gesperrt": false,
+                "ok_titel": ""
+              },
+              "grund_geschrieben": null,
+              "wort_geschrieben": null,
+              "wort_grund": null,
+              "nach": {
+                "titel": "Unbestätigte erinnern?",
+                "text": "3 Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.",
+                "details": "M01 Jonas Weber, M02 Emre Kaya, M05 Lukas Brandt",
+                "eingabe": false,
+                "eingabe_art": null,
+                "eingabe_label": "",
+                "eingabe_wert": null,
+                "wort_feld": false,
+                "wort": null,
+                "wort_wert": null,
+                "ok_label": "Erinnern",
+                "ok_gesperrt": false,
+                "ok_titel": ""
+              },
+              "ok": true
+            },
+            "motif_ecrit": null,
+            "bestaetigt": true,
+            "frage_geschlossen": true,
+            "toasts": [],
+            "wa_links": {
+              "anzahl": 0,
+              "beispiele": []
+            },
+            "vorher": [
+              {
+                "name": "M01 Jonas Weber",
+                "stufe": "Stufe 1",
+                "klasse": "ub-stufe s1",
+                "erinnert": 0
+              },
+              {
+                "name": "M02 Emre Kaya",
+                "stufe": "Stufe 1",
+                "klasse": "ub-stufe s1",
+                "erinnert": 0
+              },
+              {
+                "name": "M05 Lukas Brandt",
+                "stufe": "Stufe 1",
+                "klasse": "ub-stufe s1",
+                "erinnert": 0
+              }
             ],
-            "gemischt": [
-              "M01 Jonas Weber",
-              "M02 Emre Kaya"
+            "nachher": [
+              {
+                "name": "M01 Jonas Weber",
+                "stufe": "Stufe 2 · 1× erinnert",
+                "klasse": "ub-stufe s2",
+                "erinnert": 1
+              },
+              {
+                "name": "M02 Emre Kaya",
+                "stufe": "Stufe 2 · 1× erinnert",
+                "klasse": "ub-stufe s2",
+                "erinnert": 1
+              },
+              {
+                "name": "M05 Lukas Brandt",
+                "stufe": "Stufe 2 · 1× erinnert",
+                "klasse": "ub-stufe s2",
+                "erinnert": 1
+              }
             ],
-            "fremd_offen": [
-              "M01 Jonas Weber",
-              "M02 Emre Kaya"
-            ]
+            "gewartet_s": 6.4,
+            "stichprobe": {
+              "name": "M01 Jonas Weber",
+              "vorher": "ub-stufe s1",
+              "vorher_erinnert": 0,
+              "nachher": "ub-stufe s2",
+              "nachher_erinnert": 1
+            },
+            "toast_nicht_beweiskraeftig": "« Erinnerung gesendet » passe par tt() (UnbestaetigtBoard.jsx:190) : le toast est releve ici, il ne pese pas dans le verdict. La preuve est la montee du COMPTE de rappels, qui ne plafonne pas.",
+            "andere_seite": "chaque homme recoit une App-Mitteilung dans SA langue (ttFor) ; ce lauf ne joue pas les comptes Mitarbeiter, le fait est prouve ici par la montee du compte de rappels"
           },
-          "grund": "« ⏰ Alle erinnern » relance l homme entier (erinnerText et rueckRepository.erinnern, UnbestaetigtBoard.jsx:164-168, 224) ; [\"M01 Jonas Weber\",\"M02 Emre Kaya\"] sont sur le Kasten du lot MAIS attendent aussi une Schicht de la campagne sur cette semaine (nom en rouge ou orange sur une autre carte du plan) : la relance porterait sur cette Schicht-la et monterait leur cran. Regle du 13.09 : le geste n est pas joue.",
+          "grund": "",
           "be": [
             "einsatzleiter-unbest-erinnern"
           ]
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 3
+      "console_erreurs": [],
+      "ladungen": 2
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
@@ -520,7 +259,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T06:42:19.000Z",
+    "echeance": "2026-09-25T09:59:39.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -540,12 +279,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

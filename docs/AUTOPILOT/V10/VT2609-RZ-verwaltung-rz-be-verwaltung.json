@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T06:09:40.257Z",
+  "joue_le": "2026-09-25T08:15:26.766Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,14 +20,18 @@
           "phrase": "Administrator actif"
         },
         {
+          "ok": true,
+          "phrase": "BE|verwaltung|verwaltung-urlaub-vorlage · Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel : PASS"
+        },
+        {
           "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BKm7GcEu",
-          "seite": "BKm7GcEu",
+          "serviert": "Do4oxwvt",
+          "seite": "Do4oxwvt",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,25 +43,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 2,
+          "s": 0,
           "stand": {
-            "seite": "BKm7GcEu",
-            "marke": "muxthvi5wqs7b",
-            "servi": null,
+            "seite": "Do4oxwvt",
+            "marke": "muxthxup9tg8o",
+            "servi": "Do4oxwvt",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BKm7GcEu",
+            "build": "Do4oxwvt",
             "kontrolliert": true
           },
-          "servi": "BKm7GcEu",
-          "wie": "service worker au build de la page (BKm7GcEu)"
+          "servi": "Do4oxwvt",
+          "wie": "service worker au build de la page (Do4oxwvt)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4943,
+          "seit_navigation_ms": 3047,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -74,51 +78,292 @@
           "gefragt": 1,
           "bekannt": 35
         },
-        "kontext_zerstoert": 1,
-        "geste:BE|verwaltung|verwaltung-sperrregel": {
-          "statut": "BLOCKED",
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "data-view",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 4460,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_3": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 4921,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|verwaltung|verwaltung-urlaub-vorlage": {
+          "statut": "PASS",
           "lu": {
-            "regimes": [
-              "NUR ABGELAUFENE NACHWEISE SPERREN",
-              "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN"
-            ],
-            "regime_in_kraft": "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN",
-            "regime_index": 1,
-            "radios_gesperrt": [
-              false,
-              false
-            ],
-            "recht_da": true,
-            "frage_geoeffnet": true,
-            "frage_titel": "Sperrregel für die Planung ändern?",
-            "frage_text": "Nur abgelaufene Nachweise sperren",
-            "frage_details": "Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt.",
-            "frage_knopf": "Regel ändern",
-            "frage_gefahr": false,
-            "frage_piktogramm": "?",
-            "nein_wie": "Abbrechen",
-            "gefahr_erwartet": false,
-            "nichts_geschrieben": {
-              "regime_unveraendert": true,
-              "kein_toast": true,
-              "toasts": []
-            },
-            "gespielt": false,
-            "was_fehlt": "une maison d essai (ou une decision du pupitre) : la bascule ecrit sur le monde trouve, pour toute la maison a la fois",
-            "frage_geraeumt": {
+            "ecran": {
               "ok": true,
-              "geschlossen": 0,
-              "wege": []
+              "wie": "libelle actif",
+              "aktiv": "Urlaub"
+            },
+            "vorher": {
+              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
+              "vorlage_datei": null
+            },
+            "rueckweg_zeuge": "urlaubvorlage-entfernen",
+            "schluss_phase": "spielen",
+            "datei": "VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+            "gesetzt": {
+              "r": {
+                "knopf": "📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+                "zeile": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen"
+              },
+              "toasts": [],
+              "nach_s": 2
+            },
+            "nach_neuladen": {
+              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: 📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png · p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00 🗑 Vorlage entfernen 📤 Vorlage hochladen",
+              "vorlage_zeile_roh": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen",
+              "vorlage_datei": "📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+              "datei_feld": true,
+              "verfall_knopf": true,
+              "verfall_testid": "verfall-zurueck-2026",
+              "verfall_bandeau": "⚠ Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht · 07.10.2026, 10:07 ↩ Verfall aufheben",
+              "zeilen": [
+                {
+                  "i": 0,
+                  "mitarbeiter": "🏖 BE-Probe Verwaltung",
+                  "anspruch": "—",
+                  "anspruch_titel": "",
+                  "genommen": "0",
+                  "uebertrag": "0",
+                  "rest": "—",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 1,
+                  "mitarbeiter": "🏖 M01 Jonas Weber",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 2,
+                  "mitarbeiter": "🏖 M02 Emre Kaya",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 3,
+                  "mitarbeiter": "🏖 M03 Camille Perrin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 4,
+                  "mitarbeiter": "🏖 M04 Oliver Grant",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 5,
+                  "mitarbeiter": "🏖 M05 Lukas Brandt",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 6,
+                  "mitarbeiter": "🏖 M06 Andrei Popescu",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 7,
+                  "mitarbeiter": "🏖 M07 Kamil Nowak",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 8,
+                  "mitarbeiter": "🏖 M08 Léa Martin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 9,
+                  "mitarbeiter": "🏖 M09 Mehmet Yıldız",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 10,
+                  "mitarbeiter": "🏖 M10 Tobias Reim",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 11,
+                  "mitarbeiter": "🏖 M11 Sarah Collins",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 12,
+                  "mitarbeiter": "🏖 M12 Ioana Dumitru",
+                  "anspruch": "14",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "8",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 13,
+                  "mitarbeiter": "🏖 M13 Piotr Zieliński",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 14,
+                  "mitarbeiter": "🏖 M14 Stefan Huber",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "6",
+                  "uebertrag": "1VERFALLEN",
+                  "rest": "22",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                },
+                {
+                  "i": 15,
+                  "mitarbeiter": "🏖 M15 Burak Şahin",
+                  "anspruch": "28",
+                  "anspruch_titel": "",
+                  "genommen": "7",
+                  "uebertrag": "2VERFALLEN",
+                  "rest": "21",
+                  "verfaellt": "30.03.2026",
+                  "bearbeitbar": true,
+                  "in_bearbeitung": false
+                }
+              ]
+            },
+            "entfernt": {
+              "ok": true,
+              "boite": {
+                "titel": "🗑 Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht ×",
+                "text": "VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+                "details": "Die Mitarbeiter finden danach keine Vorlage mehr beim Urlaubsantrag, bis eine neue hochgeladen wird. Die Datei wird gelöscht; im Verlauf bleibt stehen, welche Vorlage entfernt wurde, durch wen und warum.",
+                "eingabe": true,
+                "wort": null
+              },
+              "zeile_vorher_neuladen": "📄 Urlaubsantrag-Vorlage:noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.📤 Vorlage hochladen",
+              "zeile_nachher": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
+              "gesagt": []
             }
           },
-          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
+          "grund": "",
           "be": [
-            "verwaltung-sperrregel"
+            "verwaltung-urlaub-vorlage"
           ]
         }
       },
-      "console_erreurs": [],
-      "ladungen": 3
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -152,7 +397,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T07:09:41.000Z",
+    "echeance": "2026-09-25T09:10:12.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -172,12 +417,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

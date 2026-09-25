@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T01:34:29.646Z",
+  "joue_le": "2026-09-25T08:34:32.042Z",
   "rapport": "VT2609-RZ-m02-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-mitarbeiter",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil mitarbeiter)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -20,14 +20,14 @@
           "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
         },
         {
-          "ok": true,
-          "phrase": "BE|mitarbeiter|mitarbeiter-tausch-antwort · Anträge › Répondre à une demande de Tausch d'un collègue : PASS"
+          "ok": false,
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft · Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht  : BLOCKED — aucune Fahrgemeinschaft du bloc BE sur l ecran de ce salarie (1 carte(s) de la campagne, JAMAIS touchees) : le panneau ne montre que les FG « Bestätigt » ou « Problem » datees d aujourd hui ou apres. PRECONDITION : l equipage BE-EL2 du 08.10 (M01 conducteur, M02 passager) confirme par le profil fahrgemeinschaft au Treffpunkt « VT2609 BE AUSSCHUSS 2026-10-08 », dans la sequence finale (fragment BE-SCHLUSS.d, etape de rang 5), joue sous --spieler m02"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Bc8aVToH",
-          "seite": "Bc8aVToH",
+          "serviert": "Do4oxwvt",
+          "seite": "Do4oxwvt",
           "nachgeladen": 0
         },
         "sprache": {
@@ -36,55 +36,77 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0,
+          "stand": {
+            "seite": "Do4oxwvt",
+            "marke": "muxthu9l5d5ha",
+            "servi": "Do4oxwvt",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "Do4oxwvt",
+            "kontrolliert": true
+          },
+          "servi": "Do4oxwvt",
+          "wie": "service worker au build de la page (Do4oxwvt)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 1992,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
         "profil_einzig": "mitarbeiter",
         "bloc-be": {
           "profil": "mitarbeiter",
           "gefragt": 1,
           "bekannt": 45
         },
-        "geste:BE|mitarbeiter|mitarbeiter-tausch-antwort": {
-          "statut": "PASS",
+        "geste:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft": {
+          "statut": "BLOCKED",
           "lu": {
-            "beantwortet": [
+            "karten": [
               {
-                "mark": "BE-TAUSCH-MU55FOK3",
-                "demandeur": "🔄 M01 Jonas Weber",
-                "schicht": "06.10.26 · VT2609-B01 Frankfurt · 08:00",
-                "antwort": "nein",
-                "motif": {
-                  "grund": "BE-TAUSCHNEIN-MUEV08Q2 · mitarbeiter-tausch-antwort · 2026-10-07 · Absage auf die Probe-Anfrage BE-TAUSCH-MU55FOK3 (Rücknahme der Semence)",
-                  "wort": null
+                "titel": "🚗 VT2609-B05 Darmstadt · 2026-10-07",
+                "chip": {
+                  "klasse": "kf-chip blau",
+                  "text": "SEN KATILIYORSUN"
                 },
-                "antwort_s": 2,
-                "toasts": []
+                "pictos": [
+                  "↩",
+                  "⚠",
+                  "✗"
+                ],
+                "bloc": false,
+                "rebut": false
               }
             ],
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 1.6,
-              "inFlight": 0
-            },
-            "file": {
-              "lesbar": true,
-              "serviert": 0,
-              "eintraege": []
-            },
-            "fremde_nicht_beruehrt": [
-              "🔄 M01 Jonas Weber24.09.26 · VT2609-B05 Darmstadt · 06:00Tausch — test VT2609 (geste libre)✓ Seninle"
-            ],
-            "rueckstand": "chaque demande du lot est « abgelehnt » avec le motif de M02 (elle reste lisible chez M01, fermee) ; M01 a recu la cloche « Dein Kollege sagt ab » ; la case du plan est liberee"
+            "fenster": "sequence finale (photo A)"
           },
-          "grund": "",
+          "grund": "aucune Fahrgemeinschaft du bloc BE sur l ecran de ce salarie (1 carte(s) de la campagne, JAMAIS touchees) : le panneau ne montre que les FG « Bestätigt » ou « Problem » datees d aujourd hui ou apres. PRECONDITION : l equipage BE-EL2 du 08.10 (M01 conducteur, M02 passager) confirme par le profil fahrgemeinschaft au Treffpunkt « VT2609 BE AUSSCHUSS 2026-10-08 », dans la sequence finale (fragment BE-SCHLUSS.d, etape de rang 5), joue sous --spieler m02",
           "be": [
-            "mitarbeiter-tausch-antwort"
+            "mitarbeiter-fahrgemeinschaft"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 3
+      "ladungen": 2
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02",
@@ -93,10 +115,11 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 2.1,
+    "sekunden": 3.4,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
+      "maOhneAkte": false,
       "profilwahl": false,
       "anmeldeformular": false,
       "neuesPasswort": false,
@@ -114,7 +137,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T02:34:32.000Z",
+    "echeance": "2026-09-25T09:34:34.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -129,16 +152,17 @@
     "name": "Administrator",
     "angetroffen": false,
     "durchschritten": false,
-    "durch_die_garde": false
+    "durch_die_garde": false,
+    "ladewache": null
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
