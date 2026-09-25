@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:48:56.524Z",
+  "joue_le": "2026-09-25T06:23:03.145Z",
   "rapport": "VT2609-RZ-fuhrpark-rz-be-fuhrpark.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-be-fuhrpark",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,13 +21,17 @@
         },
         {
           "ok": false,
-          "phrase": "SAAT|fuhrpark|fp-pruefwagen-rueckgabe · Semoir fp-pruefwagen-rueckgabe (hors des 469) : FAIL — apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10030 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
+          "phrase": "SAAT|fuhrpark|fp-pruefwagen-rueckgabe · Semoir fp-pruefwagen-rueckgabe (hors des 469) : FAIL — apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,25 +43,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.3,
+          "s": 0,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthw1iqntoo",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxthwvw4m0ah",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2073,
+          "seit_navigation_ms": 2760,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -82,10 +86,10 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 1853,
+          "seit_navigation_ms": 2701,
           "geprueft": 1,
           "x": 242,
-          "y": 106,
+          "y": 75,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -105,7 +109,7 @@
             "saat": "fp-pruefwagen-rueckgabe",
             "fahrzeug": "BE-FP1 A",
             "fahrer": "M02 Emre Kaya",
-            "stempel": "08MI1",
+            "stempel": "KQWHC",
             "vorher": {
               "fahrer_id": "m02",
               "fahrer": "M02 Emre Kaya"
@@ -113,8 +117,8 @@
             "pv": {
               "ok": true,
               "art": "rueckgabe",
-              "km": 10030,
-              "km_plancher": 10023,
+              "km": 10044,
+              "km_plancher": 10037,
               "toasts": [
                 {
                   "typ": "ok",
@@ -126,7 +130,7 @@
               "ok": false,
               "schreibungen": {
                 "ok": true,
-                "sekunden": 0,
+                "sekunden": 1,
                 "inFlight": 0
               },
               "zeile": {
@@ -152,14 +156,17 @@
                 "bietet_widerruf": true
               },
               "halter": null,
-              "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10030 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
+              "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)"
             }
           },
-          "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10030 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)",
+          "grund": "apres rechargement, la derniere ligne valide de « BE-FP1 A » n est pas celle signee (attendu ↩ · M02 Emre Kaya · 10044 km ; lu 07.10.26 | BE-FP1 A | ➡ ÜbernahmeQR | M02 Emre Kaya | 10023)",
           "be": []
         }
       },
-      "console_erreurs": [],
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
       "ladungen": 3
     }
   ],
@@ -172,7 +179,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.3,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -194,7 +201,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T21:40:28.000Z",
+    "echeance": "2026-09-25T07:15:08.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

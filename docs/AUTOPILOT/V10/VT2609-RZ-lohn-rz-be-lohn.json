@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:50:13.257Z",
+  "joue_le": "2026-09-25T06:24:21.009Z",
   "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -18,10 +18,6 @@
         {
           "ok": true,
           "phrase": "Administrator actif"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|lohn|lohn-buero-konditionen · Büro › régler la condition d'un homme (Fixgehalt/Soll) : PASS"
         },
         {
           "ok": false,
@@ -50,12 +46,16 @@
         {
           "ok": false,
           "phrase": "BE|lohn|lohn-abschluss-oeffnen · Monatsabschluss › rouvrir le mois (motif, point de restauration) : BLOCKED — 2026-10 (mois de l horloge) est OUVERT (📋) — rien a rouvrir. C est l etat sain : « lohn-abschluss-schliessen » et « lohn-abschluss-erzwungen » reparent ce mois en tete de leur propre execution des qu elles le trouvent clos, et cette ancre ne ferme plus aucun mois pour se fabriquer sa propre precondition (fermer archive « endgueltig » le livre de chaque Abteilung — `dokumentationRepository.monatArchivieren`, abschluss/repository.js#schliessen — ce qu aucune reouverture ne defait). Mois clos par ailleurs : 2026-09 — ce n est PAS le mois de l horloge, leur clôture est un fait de la campagne (2026-09 est ferme par le Drehbuch et ne se rouvre pas) : cette ancre n y touche pas."
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -67,25 +67,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthvnkg6upj",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxthzbwop1ns",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2707,
+          "seit_navigation_ms": 3301,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -99,93 +99,13 @@
         },
         "bloc-be": {
           "profil": "lohn",
-          "gefragt": 8,
+          "gefragt": 7,
           "bekannt": 39
         },
         "navi_wahl_verwaltung_lohn_automatisch_": {
           "wo": "data-view",
           "imGruppe": 4,
           "imMenu": 20
-        },
-        "geste:BE|lohn|lohn-buero-konditionen": {
-          "statut": "PASS",
-          "lu": {
-            "mitarbeiter": "M15 Burak Şahin",
-            "monat": "2026-10",
-            "wahl": {
-              "ok": true,
-              "gelesen": "m15",
-              "text": "M15 Burak Şahin ⚙"
-            },
-            "vorher": {
-              "ok": true,
-              "maId": "m15",
-              "modus": "stunden",
-              "fix": "",
-              "sollTag": "",
-              "sollWoche": "",
-              "sollMonat": "163",
-              "zuletzt": "Zuletzt gesetzt: Lohnbüro · 07.10.2026, 10:00"
-            },
-            "kondition_vorhanden": true,
-            "soll_alt": "163",
-            "soll_neu": "160",
-            "pose": {
-              "ok": true,
-              "gelesen": "160"
-            },
-            "klick_speichern": {
-              "ok": true,
-              "text": "Speichern"
-            },
-            "toasts": [
-              "Büro-Konditionen gespeichert ✓"
-            ],
-            "ventilation": {
-              "tabelle": true,
-              "kopf": [
-                "MITARBEITER",
-                "BAUSTELLE (H)",
-                "BAUSTELLE (€)",
-                "BÜRO (H)",
-                "BÜRO (€)",
-                "BÜRO-SOLL"
-              ],
-              "zeile": [
-                "M15 Burak Şahin",
-                "34,68",
-                "2374,84 €",
-                "4+5,25",
-                "172,80 €",
-                "160"
-              ]
-            },
-            "zuletzt_gesetzt": "Zuletzt gesetzt: Lohnbüro · 07.10.2026, 10:00",
-            "retour": {
-              "ok": true,
-              "gelesen": "163"
-            },
-            "klick_retour": {
-              "ok": true,
-              "text": "Speichern"
-            },
-            "toasts_retour": [
-              "Büro-Konditionen gespeichert ✓"
-            ],
-            "ventilation_retour": [
-              "M15 Burak Şahin",
-              "34,68",
-              "2374,84 €",
-              "4+5,25",
-              "172,80 €",
-              "163"
-            ],
-            "retour_gelesen": true
-          },
-          "grund": "",
-          "be": [
-            "lohn-buero-konditionen"
-          ]
         },
         "geste:BE|lohn|lohn-abzuege-vorschuss": {
           "statut": "BLOCKED",
@@ -872,7 +792,10 @@
           ]
         }
       },
-      "console_erreurs": [],
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
       "ladungen": 2
     }
   ],
@@ -885,7 +808,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -907,7 +830,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T21:50:14.000Z",
+    "echeance": "2026-09-25T06:28:23.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

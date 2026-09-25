@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:04:18.370Z",
+  "joue_le": "2026-09-25T05:53:18.608Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,7 +29,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 14.8 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
+          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 7.4 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
         },
         {
           "ok": false,
@@ -42,8 +42,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -57,23 +57,23 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxti1nn4fkbr",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxti0ir3inl4",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 6966,
+          "seit_navigation_ms": 6557,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -213,7 +213,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 5.9
+              "dauer_s": 3.1
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -232,7 +232,7 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.9
+              "dauer_s": 1.2
             },
             "fiche": {
               "da": true,
@@ -283,13 +283,13 @@
                 "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
                 "🛠 BAUSTELLE 33 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
@@ -301,12 +301,12 @@
               {
                 "typ": "ok",
                 "text": "Tankbeleg per Zeitraum → 43 Baustellen ✓",
-                "zeit": 1791360113660
+                "zeit": 1791360069004
               }
             ],
             "aufgeraeumt": "rerattachee au Kasten d essai, puis 🗑 du dossier confirme"
           },
-          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 14.8 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
+          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 7.4 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
           "be": [
             "lnb-tankbeleg"
           ]
@@ -405,7 +405,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.2,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -427,7 +427,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T20:52:13.000Z",
+    "echeance": "2026-09-25T06:29:05.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

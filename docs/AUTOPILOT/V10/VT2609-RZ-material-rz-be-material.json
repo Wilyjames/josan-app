@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:53:57.553Z",
+  "joue_le": "2026-09-25T06:26:16.524Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,12 +22,16 @@
         {
           "ok": false,
           "phrase": "SAAT|material|ma-uebergabe-saat-quittung · Semoir ma-uebergabe-saat-quittung (hors des 469) : BLOCKED — 1 remise(s) d essai « BE-MAT4-UEB 2026-10-07 » attendent encore la reponse de leur destinataire : la pose n est pas close"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -41,23 +45,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthvkwewbc8",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxthvfmqhdg4",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2588,
+          "seit_navigation_ms": 3223,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -94,7 +98,9 @@
           "be": []
         }
       },
-      "console_erreurs": [],
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+      ],
       "ladungen": 2
     }
   ],
@@ -129,7 +135,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T21:51:53.000Z",
+    "echeance": "2026-09-25T06:50:21.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

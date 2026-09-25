@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T19:29:40.038Z",
+  "joue_le": "2026-09-25T05:36:47.461Z",
   "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,8 +26,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,25 +39,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 2.1,
+          "s": 0,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthx65yeplc",
-            "servi": null,
+            "seite": "BKm7GcEu",
+            "marke": "muxtoh8x205jv",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 6024,
+          "seit_navigation_ms": 4535,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -74,15 +74,10 @@
           "gefragt": 1,
           "bekannt": 20
         },
-        "kontext_zerstoert": 1,
-        "navi_menu_abgewartet_unterkunft": {
-          "s": 1.1,
-          "versuch": 0
-        },
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 310682,
+          "seit_navigation_ms": 6207,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -98,21 +93,6 @@
           "wo": "data-view",
           "imGruppe": 2,
           "imMenu": 14
-        },
-        "ladewache_geschlossen_3": {
-          "geschlossen": true,
-          "wo": "navi",
-          "seit_navigation_ms": 6673,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
         },
         "geste:SAAT|unterkunft|uk-reste-abbau": {
           "statut": "PASS",
@@ -153,7 +133,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "sekunden": 1.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -175,7 +155,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T20:29:42.000Z",
+    "echeance": "2026-09-25T06:36:48.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

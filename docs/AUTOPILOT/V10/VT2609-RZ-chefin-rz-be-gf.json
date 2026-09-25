@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:34:08.245Z",
+  "joue_le": "2026-09-25T06:08:49.328Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -42,8 +42,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -55,25 +55,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.1,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthxlszzmyh",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxti0kvmsihj",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3317,
+          "seit_navigation_ms": 3290,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -478,7 +478,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 3.2,
+    "sekunden": 5.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -500,7 +500,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T21:34:09.000Z",
+    "echeance": "2026-09-25T06:28:03.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

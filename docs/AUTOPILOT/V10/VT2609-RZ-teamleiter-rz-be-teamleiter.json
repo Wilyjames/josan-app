@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:16:20.608Z",
+  "joue_le": "2026-09-25T06:00:30.406Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,13 +29,13 @@
         },
         {
           "ok": false,
-          "phrase": "10 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -44,41 +44,28 @@
           "nachher": "de",
           "grund": "déjà dans cette langue"
         },
-        "kontext_zerstoert": 1,
         "sw_ruhe": {
           "ok": true,
-          "navigiert": true,
-          "neu_geladen": true,
-          "s": 553.4,
+          "navigiert": false,
+          "s": 0.1,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxtttcjwkpvk",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxthumlh914t",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "vorher": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthygarnnwg",
-            "servi": null,
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": true,
-            "build": "CUeptk42",
-            "kontrolliert": true
-          },
-          "servi": "BnH6sHxA",
-          "grund": ""
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 311747,
+          "seit_navigation_ms": 2320,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -495,21 +482,17 @@
           "be": [
             "teamleiter-durchfuehrung-abschluss"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 6.1,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
-      "ladungen": 4
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -521,7 +504,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 6,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -543,10 +526,10 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T21:16:23.000Z",
-    "perime": false,
+    "echeance": "2026-09-25T02:31:22.000Z",
+    "perime": true,
     "relevable": true,
-    "motif": "jeton encore valide"
+    "motif": "jeton perime, mais son refresh_token permet de le relever"
   },
   "anmeldung_im_fenster": {
     "ja": false,
@@ -563,12 +546,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

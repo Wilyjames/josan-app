@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T20:01:45.039Z",
+  "joue_le": "2026-09-25T05:50:56.933Z",
   "rapport": "VT2609-RZ-m01-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,19 +21,19 @@
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — aucune carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » dans « Meine Anfragen » : la semence de la chaine A n est pas deposee (semoir SAAT[\"kraftstoff-saat\"] de ce fichier, joue par le conducteur). Aucune carte de la campagne n est prise a sa place"
+          "phrase": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg · Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen : BLOCKED — la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place"
         },
         {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-push · Profil › Benachrichtigungen (Push) : BLOCKED — PushOptIn a tranché et rend un message d'état, pas un geste : « Push ist auf diesem Server noch nicht eingerichtet — kommt mit dem neuen Server. ». État mesuré : kein_schluessel — le build servi par le staging n'embarque AUCUNE clé VITE_VAPID_PUBLIC_KEY (support complet, permission non refusée, service worker enregistré : il ne reste que la clé, lue par push.js dans `import.meta.env`). Et .env ne la porte pas non plus. Geste : `node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden` (paire VAPID générée dans le processus, secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT des deux mondes, clé PUBLIQUE dans .env), puis `npm run build`, déploiement, BE-BUILD.txt refixé. Le build est unique : la clé part aussi en production. L'application le dit correctement ; l'acte (s'abonner, puis se désabonner) ne se joue qu'une fois ce manque levé"
         },
         {
-          "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : FAIL — une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
+          "ok": true,
+          "phrase": "BE|mitarbeiter|mitarbeiter-fahrzeug · Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen : PASS"
         },
         {
           "ok": false,
-          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.2 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
+          "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.1 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu."
         },
         {
           "ok": false,
@@ -46,8 +46,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -59,25 +59,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.3,
+          "s": 0.5,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthy3l0wi4n",
-            "servi": "BnH6sHxA",
+            "seite": "BKm7GcEu",
+            "marke": "muxti0b0ldm9p",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2289,
+          "seit_navigation_ms": 5526,
           "geprueft": 2,
           "x": 6,
           "y": 450,
@@ -99,10 +99,18 @@
           "statut": "BLOCKED",
           "lu": {
             "marque": "BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG",
-            "carte_a": [],
-            "anzahl": 11
+            "carte_a": [
+              {
+                "eingereicht": true,
+                "belegFehlt": false,
+                "belegOk": false,
+                "nachreichen": false,
+                "texte": "⭐ Besonderheit EINGEREICHT 10:00 „Material abholen · BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG“ ● Rheinstr. 5, 64293 Darmstadt ○ Rheinstr. 5, 64293 Darmstadt — BE2609 mitarbeiter-kraftsto"
+              }
+            ],
+            "anzahl": 16
           },
-          "grund": "aucune carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » dans « Meine Anfragen » : la semence de la chaine A n est pas deposee (semoir SAAT[\"kraftstoff-saat\"] de ce fichier, joue par le conducteur). Aucune carte de la campagne n est prise a sa place",
+          "grund": "la carte « BE2609 mitarbeiter-kraftstoff-anfrage · BE-KS1-A-BELEG » est la, mais elle ne porte ni « 🧾 Tankbeleg fehlt » ni « ➕ Beleg nachreichen » : elle n est pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A), ou son Beleg est deja CONTROLE (le nachreichen se ferme a la Prüfung ; kraftstoff-pruefung-wieder-oeffnen le rouvre). Aucune carte de la campagne n est prise a sa place",
           "be": [
             "mitarbeiter-kraftstoff-beleg"
           ]
@@ -131,7 +139,7 @@
           ]
         },
         "geste:BE|mitarbeiter|mitarbeiter-fahrzeug": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "fahrzeug_zugeordnet": true,
             "karte": "🚗 MEIN FAHRZEUG Übernahme und Rückgabe finden im Betrieb statt — Protokoll in der App, Unterschrift auf dem Telefon. Ist der Fuhrpark-Manager nicht da: QR-Code am Fahrzeug scannen. 🚗 DA-VT 2605 · Transporter Darmstadt BEI MIR 📝 Rückgabe / Protokoll ⚠ Panne ",
@@ -154,7 +162,7 @@
               {
                 "typ": "ok",
                 "text": "✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich",
-                "zeit": 1791360035426
+                "zeit": 1791360031177
               }
             ],
             "anfrage_modale_geschlossen": true,
@@ -168,7 +176,13 @@
               "feld": true,
               "valide": true
             },
-            "panne_toasts": [],
+            "panne_toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Panne gemeldet — der Fuhrpark wurde benachrichtigt",
+                "zeit": 1791360056345
+              }
+            ],
             "protokoll_sheet": {
               "kopf": "🚗 DA-VT 2605 · Transporter Darmstadt ×",
               "segmente": [
@@ -225,14 +239,14 @@
             "protokoll_geschlossen": true,
             "gespielt": [
               "🙋 Fahrzeug anfragen (toast ✓ et modale refermée par la porte)",
+              "⚠ Panne melden (toast ✓ relu)",
               "📝 Rückgabe / Protokoll (fiche ouverte et relue : deux segments ➡/↩, compteur, pavé de signature, bouton contraignant ; NON signée)"
             ],
             "nicht_gespielt": [
-              "⚠ Panne melden : aucun toast en 25 s après la validation du motif",
               "📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)"
             ]
           },
-          "grund": "une seule des deux portes d'écriture a été posée et relue ; l'autre a échoué : ⚠ Panne melden : aucun toast en 25 s après la validation du motif ; 📝 Rückgabe / Protokoll : la signature et l'enregistrement du protocole ne sont pas posés (voir `protokoll_nicht_unterschrieben`)",
+          "grund": "",
           "be": [
             "mitarbeiter-fahrzeug"
           ]
@@ -243,7 +257,7 @@
             "assistent": {
               "da": false,
               "modale": 0,
-              "wartete_s": 8.2
+              "wartete_s": 8.1
             },
             "haus": {
               "tabbar": 6,
@@ -272,7 +286,7 @@
               "zurueck_auf_plan": true
             }
           },
-          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.2 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
+          "grund": "l'assistant de bienvenue n'est pas monté, et l'écran a été regardé 8.1 s : il ne s'ouvre que pour une fiche dont `setupOk` est ABSENT (grep src/legacy/App.jsx : `me&&!me.setupOk&&!nurLesen`), le semis de la campagne le pose à true sur les quinze fiches (grep src/modules/einsatzsteuerung/saat.js : l'unique `setupOk: true`), et l'assistant le repose lui-même en partant (grep App.jsx : `function FirstLogin`, son `const patch=(extra)=>`) — 1/7 champ(s) porté(s) par l'onglet Profil. AUCUNE porte de l'écran du Mitarbeiter ne remet setupOk à zéro : ses six tuiles (grep App.jsx : `<nav className=\"tabbar\">`) n'ouvrent ni les Stammdaten ni le mode démo. LA CHAÎNE EXISTE ET ELLE APPARTIENT AU PROFIL MASTER (ou chefin), entièrement jouable à l'écran et sans toucher le monde : Stammdaten → la section `t=\"DEMO-MODUS\"` (rendue sous isAdmin) → le bouton `tt(\"Demo-Modus starten\")` et sa question → `const setDemoMode=` → barre de démo → sélecteur → l'entrée `tt(\"Neuer Mitarbeiter (Einrichtung)\")` du DemoRolePicker → `const applyDemoRole=`, branche `if(v===\"new\")`, qui pose setupOk:false sur le premier Mitarbeiter des DONNÉES DE DÉMONSTRATION (grep src/lib/demoData.js) et ouvre l'assistant. Le mode démo coupe le magasin du vrai monde (grep src/lib/storage.js : `export function setDemo(v)`, `if(DEMO)return withFallback(MEM[key],fb)` pour la lecture, `if(DEMO){meldeSchreiben(key);return;}` pour l'écriture qui ne part pas) et la porte de retour est visible et active dans le même écran (le « ✕ » de la barre, grep App.jsx : `className=\"demo-exit\"`). L'autre chaîne, celle du monde réel (fiche neuve sans setupOk, grep `const neuerMitarbeiterMitSpur=`, puis « einladen », grep `const inviteMA=`), finit par une CONNEXION : une recette ne tape jamais de mot de passe (REZEPTE §1.3). Ce lot reste donc BLOCKED, la chaîne est à porter par un lot master-* ou gf-*. AUCUN NUMÉRO DE LIGNE dans ce motif : une autre fenêtre réécrit App.jsx d'heure en heure, et un numéro écrit ici serait faux avant d'être lu.",
           "be": [
             "mitarbeiter-erstlogin"
           ]
@@ -329,7 +343,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 1.1,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -351,7 +365,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T20:45:45.000Z",
+    "echeance": "2026-09-25T06:47:40.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

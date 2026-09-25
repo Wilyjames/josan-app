@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-24T19:14:00.339Z",
+  "joue_le": "2026-09-25T05:30:55.740Z",
   "rapport": "VT2609-RZ-fahrgemeinschaft-rz-be-fahrgemeinschaft.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-be-fahrgemeinschaft",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-fahrgemeinschaft",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fahrgemeinschaft)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -20,14 +20,14 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": false,
-          "phrase": "SAAT|fahrgemeinschaft|fg-reste-abbau · Semoir fg-reste-abbau (hors des 469) : BLOCKED — le segment « 🚗 Fahrten » n est pas offert par la barre"
+          "ok": true,
+          "phrase": "SAAT|fahrgemeinschaft|fg-reste-abbau · Semoir fg-reste-abbau (hors des 469) : PASS"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BnH6sHxA",
-          "seite": "BnH6sHxA",
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
           "nachgeladen": 0
         },
         "sprache": {
@@ -39,25 +39,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 6.3,
+          "s": 0.1,
           "stand": {
-            "seite": "BnH6sHxA",
-            "marke": "muxthz2z08kjx",
-            "servi": null,
+            "seite": "BKm7GcEu",
+            "marke": "muxthwrkomda6",
+            "servi": "BKm7GcEu",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BnH6sHxA",
+            "build": "BKm7GcEu",
             "kontrolliert": true
           },
-          "servi": "BnH6sHxA",
-          "wie": "service worker au build de la page (BnH6sHxA)"
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 8678,
+          "seit_navigation_ms": 3977,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -79,11 +79,68 @@
           "imGruppe": 2,
           "imMenu": 16
         },
-        "kontext_zerstoert": 1,
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 1747,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
         "geste:SAAT|fahrgemeinschaft|fg-reste-abbau": {
-          "statut": "BLOCKED",
-          "lu": null,
-          "grund": "le segment « 🚗 Fahrten » n est pas offert par la barre",
+          "statut": "PASS",
+          "lu": {
+            "fahrten_be_fg2": {
+              "ok": true,
+              "offen_avant": 0,
+              "retirees": 0,
+              "grund": ""
+            },
+            "entschieden": {
+              "sektion": true,
+              "karten": 7,
+              "gelesen_nach_s": 0
+            },
+            "fg_b06": {
+              "ok": true,
+              "deja_absente": true,
+              "wie": "section « ✓ » rendue (7 carte(s)), aucune « Bestätigt » au Treffpunkt « VT2609-BE-EL4 Treffpunkt » ni nommee « VT2609-B06 »"
+            },
+            "probleme_be": {
+              "ok": true,
+              "deja_absent": true,
+              "zeilen": 12,
+              "wie": "12 ligne(s) rendue(s), aucune OUVERTE a ce motif"
+            },
+            "rechargement": {
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "nach_neuladen": {
+              "entschieden": {
+                "sektion": true,
+                "karten": 7,
+                "gelesen_nach_s": 0
+              },
+              "probleme": {
+                "zeilen": 12,
+                "gesprochen": true,
+                "gelesen_nach_s": 0
+              }
+            },
+            "jour": "2026-10-07"
+          },
+          "grund": "",
           "be": []
         }
       },
@@ -91,7 +148,7 @@
       "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
@@ -100,7 +157,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2.2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -122,7 +179,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-24T20:14:03.000Z",
+    "echeance": "2026-09-25T06:29:26.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
