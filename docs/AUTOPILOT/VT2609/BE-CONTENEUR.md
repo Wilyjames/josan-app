@@ -40,6 +40,15 @@ commande, jamais dans une conversation) :
 Une variable n'est lue **qu'au démarrage** d'une session : la poser ne suffit pas, il
 faut ouvrir une session neuve.
 
+Ces trois-là suffisent pour **jouer**, pas pour **déployer**. Vite scelle les `VITE_*`
+au build, et `npm run deploy:staging` exige en plus `VITE_SUPABASE_KEY_STAGING` : sans
+elle le `dist/` produit porte une clé vide et l'app lève « Adresse oder Schlüssel fehlen
+im Build » dès qu'elle reconnaît l'hôte du staging. Vérifié le 25.09 sur un conteneur qui
+portait les trois variables et pas celle-là : le build passe, le paquet n'est pas
+déployable. C'est la raison exacte pour laquelle l'étape 2 dit « depuis un poste qui a
+les clés » — et pourquoi un poste sans cette clé ne peut pas, seul, faire monter le
+chiffre de l'écran (étape 6).
+
 Le conteneur doit aussi pouvoir joindre `josan-app-staging.josan-cockpit.workers.dev`,
 `josan-cockpit.de` et `*.supabase.co` : c'est le réglage d'accès réseau de
 l'environnement, et un refus s'y lit en 403 au proxy, jamais comme un défaut de l'app.
@@ -101,6 +110,20 @@ réécrit `src/diagnose/seiten-abdeckung.json` à partir des registres. L'écran
 le nouveau chiffre qu'après un **build et un déploiement** : au 24.09, le registre du
 dépôt disait 405/469 quand l'écran en ligne en disait encore 402.
 
+**Au 25.09 cet écart est fermé** : le staging sert la tête de `v2-socle`, et l'écran en
+ligne dit 405/469 (86,4 %), comme le registre du dépôt. Le paquet servi
+(`index-CEsr82_1.js`) l'a prouvé sans qu'il faille croire son condensat : son registre
+embarqué porte `erzeugtAm 2026-09-24T22:07:39.290Z`, il déclare `josan:push:inhaber` dans
+`lib/geraete-schluessel.js` (son domicile d'après `399b8523`), la queue de son
+`ERLAUBTE_PREFIXE` compte quatre clés au lieu de trois, et surtout un build local de la
+tête émet un fragment `App` au sha256 identique au servi une fois les condensats de
+fragments neutralisés. `BE-BUILD.txt` a été fixé en conséquence (`5c106e9d`).
+
+Deux conséquences : les six rouges `fuhrpark` / `material` réparées le 24.09 à 21 h 46
+avaient été mesurées contre l'ancien paquet et doivent verdir au simple rejeu ; et un
+condensat qui diffère ne dit pas qu'une source diffère — il faut lire le paquet, parce
+que les `VITE_*` scellées au build changent le condensat sans changer une ligne d'app.
+
 ## Ce qui, ce jour-là, n'était pas encore vert
 
 64 fonctions sur 469, et aucune n'attendait du code neuf :
@@ -112,6 +135,27 @@ dépôt disait 405/469 quand l'écran en ligne en disait encore 402.
   311 s : elles n'ont jamais été jouées, elles attendent un rejeu ;
 - **6** (fuhrpark, material) ont été diagnostiquées et réparées le 24.09 à 21 h 46,
   après le tour : le staging servait encore l'ancien paquet au moment de la mesure.
+
+### Les 13 du prochain rejeu, et sous quel compte
+
+Ces 13 (les 7 `lohn-*` et les 6 réparées) sont le gain le plus sûr : aucune n'attend de
+code neuf. Mais elles ne se jouent pas sous trois comptes, sous **cinq** — trois d'entre
+elles sont laissées au rejeu sous un autre compte (UMSPIELER), et seul
+`be-lauf --profil <nom> --liste` le dit, en première ligne de sa sortie. Les lancer sans
+poser les profils de m02 et de master, c'est les voir sauter en le disant.
+
+| Compte | Ancres |
+|---|---|
+| `lohn` | `lohn-buero-konditionen`, `lohn-abzuege-vorschuss-storno`, `lohn-abzuege-kraftstoff-decide`, `lohn-abzuege-kraftstoff-storno`, `lohn-abschluss-schliessen`, `lohn-abschluss-erzwungen`, `lohn-abschluss-oeffnen` |
+| `fuhrpark` | `fuhrpark-unnoetige-kosten`, `fuhrpark-anfrage-beantworten` |
+| **`m02`** | `fuhrpark-panne-melden-ma`, `fuhrpark-qr-selfservice-ma` |
+| `material` | `material-annahme-korrigieren` |
+| **`master`** | `material-etiketten-qr-einzel` |
+
+Deux rouges de `material` ne sont **pas** de ce lot et ne verdiront pas au rejeu :
+`material-vorschlaege-radar` et `material-mitarbeiter-entfernt` attendent autre chose.
+Le registre en compte quatre pour `material` et quatre pour `fuhrpark` ; les six réparées
+en couvrent les quatre de `fuhrpark` et seulement deux de `material`.
 
 C'est donc l'étape 2 qui décide du reste : un tour joué sur un build en retard refait
 rougir ce qui est déjà réparé.
