@@ -531,3 +531,35 @@ dit du filet.
 **L'ordre est donc, et cette fois sans ambiguïté :** `npm run deploy:staging`, puis le rejeu
 de l'ancre seule. Le déploiement porte les deux correctifs ; le rejeu dira si la collision
 revient, et si le filet nomme enfin sa cause.
+
+#### Précision : c'est la collision du SERVEUR, pas seulement la garde locale
+
+Le motif complet du bandeau, lu dans le fichier de sortie du rejeu, dit
+`Kollision: state:notifv2` — **sans** « (veraltet) ». Or les deux messages ne viennent pas
+du même endroit :
+
+- `Kollision (veraltet): <clé>` — la garde locale du n°428 (`src/lib/storage.js:459`) ;
+- `Kollision: <clé>` — le **refus du serveur** (`src/supabase.js:229-234`), un
+  compare-and-swap sur `app_state` dont la `version` attendue ne correspondait plus.
+
+C'est donc le second : un **autre écrivain a modifié `state:notifv2` entre la lecture de la
+page et l'écriture de la restauration**. Sur ce staging, la clé des cloches est chaude — 29
+comptes, des sentinelles qui émettent au chargement.
+
+Le correctif ne change pas de forme pour autant : la relecture rafraîchit précisément la
+`version` que le compare-and-swap exige, et la reprise gagne la course. Et l'argument tient
+même mieux ainsi — une restauration dont le travail est d'écraser ce que l'autre a écrit
+**doit** gagner cette course, c'est ce que le mot `WIEDERHERSTELLEN` a demandé.
+
+**Le budget reste à UNE reprise, délibérément.** Les trois passages de la séquence n'avaient
+pas coupé du tout ; seul ce rejeu-ci l'a fait. La course est donc occasionnelle, pas
+continue. Si un second rejeu coupe encore sur la même clé, le budget se relèvera **sur cette
+mesure-là**, pas sur une intuition.
+
+#### Ce que « Speicherplatz freigeben » ne dit pas
+
+La phrase « → Speicherplatz freigeben und dieselbe Datei erneut einlesen » que le bandeau
+affiche sous le motif est une **ligne fixe de l'écran** (`DiagnoseView.jsx:1275`), montrée
+pour toute coupure quelle qu'en soit la cause. Ce n'est pas un diagnostic, et elle ne dit
+rien d'un magasin plein. À ne pas lire comme une cause : sur ce rejeu-là, la cause est
+nommée juste avant, et c'est la collision.
