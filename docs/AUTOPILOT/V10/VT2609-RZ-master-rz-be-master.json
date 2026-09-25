@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T14:50:01.843Z",
+  "joue_le": "2026-09-25T17:29:22.754Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,267 +9,25 @@
     {
       "nom": "rz-be-master",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil master)",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : FAIL — la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas"
-        },
-        {
-          "ok": false,
-          "phrase": "4 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "CfFYgnIz",
-          "seite": "CfFYgnIz",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": true,
-          "navigiert": false,
-          "s": 0,
-          "stand": {
-            "seite": "CfFYgnIz",
-            "marke": "muxthy0ung8ly",
-            "servi": "CfFYgnIz",
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": false,
-            "build": "CfFYgnIz",
-            "kontrolliert": true
-          },
-          "servi": "CfFYgnIz",
-          "wie": "service worker au build de la page (CfFYgnIz)"
-        },
-        "ladewache_geschlossen": {
-          "geschlossen": true,
-          "wo": "anfang",
-          "seit_navigation_ms": 4900,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "bloc-be": {
-          "profil": "master",
-          "gefragt": 1,
-          "bekannt": 32
-        },
-        "navi_wahl_system_system_health": {
-          "wo": "data-view",
-          "imGruppe": 1,
-          "imMenu": 62
-        },
-        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
-          "wo": "data-view",
-          "imGruppe": 2,
-          "imMenu": 62
-        },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 2151,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "geste:BE|master|master-backup-restaurer": {
-          "statut": "FAIL",
-          "lu": {
-            "demo": {
-              "noetig": false,
-              "gelesen": {
-                "da": true,
-                "an": false,
-                "text": "Demo einschalten",
-                "klassen": "btn-mini",
-                "aus": false
-              }
-            },
-            "vorgefundene_frage": null,
-            "photo": {
-              "datei": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-be-backup\\josan-backup_2026-10-07_1006.json",
-              "sha256": "0ad380aeb7b5549e0d7a19eebf50336a59d19e7ca7716ecd3999c88ab2d0fcd3",
-              "erstelltAm": "2026-10-07T08:06:09.275Z"
-            },
-            "frage": {
-              "titel": "Backup wiederherstellen?",
-              "text": "Backup vom 7.10.2026, 10:06:09",
-              "details": "Bestehende Daten werden überschrieben.",
-              "wort": "WIEDERHERSTELLEN"
-            },
-            "arbeit": {
-              "ok": true,
-              "sahBusy": true,
-              "sekunden": 263,
-              "wie": "le libelle ♻ a perdu sa classe disabled"
-            },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Wiederhergestellt (233 Einträge, 7 Wochen) — App wird neu geladen …"
-              },
-              {
-                "typ": "err",
-                "text": "⚠ Kein Rückweg zur letzten Wiederherstellung: canceling statement due to statement timeout"
-              }
-            ],
-            "karte_vorher": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout",
-              "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-                "⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout"
-              ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-              "vorReset": null,
-              "vorWiederherstellung": null,
-              "rueckzeilen": [],
-              "anzahlRueckwege": 0
-            },
-            "karte_nachher": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout",
-              "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-                "⚠ Kein Rückweg zur letzten Wiederherstellung: 10:02 — canceling statement due to statement timeout"
-              ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-              "vorReset": null,
-              "vorWiederherstellung": null,
-              "rueckzeilen": [],
-              "anzahlRueckwege": 0
-            },
-            "rueckweg_knopf": null,
-            "rueckweg_frisch": {
-              "frisch": false,
-              "zeile_vorher": null,
-              "zeile_nachher": null,
-              "minute_zeile": null,
-              "minute_klick": 202610071000,
-              "grund": "la carte ne porte aucune ligne « ↩ Stand vor letzter Wiederherstellung » apres le geste"
-            },
-            "verlauf": {
-              "erwartet_wh": 1,
-              "wh_in_a": 0,
-              "vorher": {
-                "wh": 1,
-                "rg": 0,
-                "exakt": true,
-                "zurueck": true,
-                "gelesen": {
-                  "wh": {
-                    "roh": "1 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": [
-                      {
-                        "aktion": "Sicherung wiederhergestellt",
-                        "zeit": "07.10.2026, 10:03",
-                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                      }
-                    ]
-                  },
-                  "rg": {
-                    "roh": "0 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": []
-                  }
-                }
-              },
-              "nachher": {
-                "wh": 1,
-                "rg": 0,
-                "exakt": true,
-                "zurueck": true,
-                "gelesen": {
-                  "wh": {
-                    "roh": "1 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": [
-                      {
-                        "aktion": "Sicherung wiederhergestellt",
-                        "zeit": "07.10.2026, 10:04",
-                        "ganz": "07.10.2026, 10:04 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                      }
-                    ]
-                  },
-                  "rg": {
-                    "roh": "0 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": []
-                  }
-                }
-              }
-            },
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 3,
-              "inFlight": 0
-            }
-          },
-          "grund": "la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas",
-          "be": [
-            "master-backup-restaurer"
-          ]
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest",
-        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest",
-        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
-        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_wiederherstellung%3Alatest"
-      ],
-      "ladungen": 4
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 2.1,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 311.9,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -277,22 +35,23 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
     "echeance": "2026-09-25T15:02:10.000Z",
-    "perime": false,
+    "perime": true,
     "relevable": true,
-    "motif": "jeton encore valide"
+    "motif": "jeton perime, mais son refresh_token permet de le relever"
   },
   "anmeldung_im_fenster": {
     "ja": false,
@@ -307,14 +66,24 @@
     "durch_die_garde": false,
     "ladewache": null
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 311.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton perime, mais son refresh_token permet de le relever) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
