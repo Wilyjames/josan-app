@@ -844,3 +844,45 @@ plancher. Ce qu'elle n'explique pas : un 311 s reproductible à la marge près. 
 la première chose à regarder est la session (`vt2609-profile.mjs --nur master`), pas les
 gigaoctets. Le reposage a rendu `OK master · session déjà ouverte · 6,2 s`, et le §3 du
 pupitre est passé aussitôt.
+
+### 25.09, fin d'après-midi : le `↩` existe, et `master-backup-restaurer` rend PASS
+
+`--nur-restauration`, lancé avec le bon dossier d'état, a rendu :
+
+```
+FAIL   67. master-backup-restaurer (passage 1)   … le bouton ↩ n est pas sur la carte
+PASS   68. master-backup-restaurer (passage 2, reprise du premier)
+SAUTE  69. master-backup-rueckgaengig   le premier passage n a pas rendu PASS : le retour
+                                        ramenerait a la maison d apres ce passage incertain
+```
+
+**Premier PASS de cette ancre dans toute la campagne : 412 / 469.** La séquence ouverte depuis
+le matin est fermée, la maison est rendue à A.
+
+**Ce que les deux passages ont prouvé ensemble.** Au passage 1, le toast disait
+`✓ Wiederhergestellt (264 Einträge, 7 Wochen)`, **aucun** toast de filet perdu, et le marqueur
+⚠ de 10:02 avait disparu de la carte — donc le filet en morceaux **était écrit**. Et pourtant
+la carte relue après rechargement ne portait ni ↩ ni ⚠. Au passage 2, qui navigue à neuf
+**avant** de cliquer, la carte d'AVANT portait `↩ Stand vor letzter Wiederherstellung: 10:01`
+— **l'index était en base depuis le passage 1**. Le passage 1 avait lu la carte avant que ses
+lignes asynchrones (↩ / ↶ / ⚠, un aller-retour réseau chacune, `DiagnoseView.jsx:253-254`)
+soient rendues ; la ligne 💾, synchrone, l'était.
+
+D'où `101de3e4` : `sicherungKarteLesen` relit jusqu'à ce que deux lectures à 500 ms se
+répètent, après 1,5 s, 8 s au plus. Onze lectures passent par elle. Avec ce réglage le passage
+1 aurait rendu PASS, et le conducteur aurait joué le **retour** au lieu de le sauter — c'est
+pourquoi il faut la fusionner **avant** la fenêtre : dans la fenêtre, la restauration se joue
+en fin de séquence, et `master-backup-rueckgaengig` ne se prouve que si le premier passage
+passe.
+
+**La chaîne qui a mené là**, pour mémoire, parce qu'elle a duré une journée :
+
+1. le compte du Verlauf comptait la cloche (② — la recette) ;
+2. le filet perdu ne disait rien (① — l'app, rendu parlant) ;
+3. la collision du serveur coupait une restauration saine (relecture, une reprise) ;
+4. le filet dépassait le délai de Postgres en un bloc (morceaux, index en dernier) ;
+5. la carte se lisait avant d'avoir fini de se lire (la lecture qui attend).
+
+Cinq causes empilées derrière **un seul** motif de FAIL — « le bouton ↩ n'est pas sur la
+carte ». Aucune n'était visible depuis le motif ; chacune n'est apparue qu'une fois la
+précédente levée.
