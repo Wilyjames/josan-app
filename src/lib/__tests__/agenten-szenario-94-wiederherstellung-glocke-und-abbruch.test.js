@@ -39,6 +39,8 @@ import { MEM, setDemo, sGet, sSet } from "../storage.js";
 import {
   sammleBackup, backupWiederherstellen, abgebrocheneWiederherstellung,
   wiederherstellungAbbruchQuittieren, WIEDERHERSTELLUNG_ABBRUCH_KEY, BACKUP_KEYS,
+  // 25.09.2026 — le chemin de retour perdu, mesuré sur le staging.
+  verlorenerRueckweg, vorWiederherstellungBackup, VOR_WIEDERHERSTELLUNG_KEY,
 } from "../backup.js";
 import { EVENTLOG_KEY } from "../verlauf.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -230,5 +232,68 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     // …et la maison reste EXACTEMENT dans l'état où la coupure l'a laissée :
     // l'index refusé n'est toujours pas là. Quittancer n'est pas réparer.
     expect(await sGet("state:fileindex", null)).toBe(null);
+  });
+
+  // ------------------------------------------------------------
+  //  25.09.2026 — LE CHEMIN DE RETOUR PERDU EN SILENCE.
+  //
+  //  MESURÉ sur le staging, séquence de fin, TROIS passages de restauration :
+  //  aucun bouton « ↩ Letzte Wiederherstellung rückgängig » après le geste,
+  //  aux trois. Ce n'est pas la restauration qui l'efface (la clé est hors de
+  //  BACKUP_KEYS, l'instantané survit au geste) et l'écran ne désarme pas
+  //  `schnappschuss`. C'est son écriture qui tombait — elle dépose une photo
+  //  ENTIÈRE de la maison — et son échec ne vivait que dans un `console.warn`.
+  //
+  //  C'est la signature d'échec de S94, appliquée à sa sœur : un filet absent
+  //  ne se voit par AUCUN symptôme, le bouton manquant étant justement ce qui
+  //  manque. Il fallait donc que la perte se DISE.
+  // ------------------------------------------------------------
+  it("le filet qui n'a pas pu être posé se DIT — motif, ligne de Verlauf, et il s'efface quand il est posé", async () => {
+    const photo = await sammleBackup();
+    LAGER = new Map();
+    for (const k of Object.keys(MEM)) delete MEM[k];
+
+    // Le magasin refuse LA CLÉ DU FILET, et rien d'autre : la restauration
+    // elle-même aboutit. C'est le cas mesuré, et le plus traître.
+    VERWEIGERT = VOR_WIEDERHERSTELLUNG_KEY;
+    const r = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+
+    expect(r.geschrieben, "la restauration, elle, a bien abouti").toBeGreaterThan(0);
+    expect(await vorWiederherstellungBackup(), "et le filet n'est pas là").toBe(null);
+
+    // ① le résultat le porte : l'écran peut le dire à l'instant même.
+    expect(r.rueckwegVerloren, "le résultat nomme la perte").toBeTruthy();
+    expect(String(r.rueckwegVerloren)).toMatch(/Kollision|veraltet/);
+
+    // ② la mémoire le porte : un F5 ne l'efface pas, la carte la rendra.
+    const merker = await verlorenerRueckweg();
+    expect(merker, "la perte est déposée — l'écran ne reste pas muet").toBeTruthy();
+    expect(merker.grund).toMatch(/Kollision|veraltet/);
+    expect(merker.wer, "et la personne").toBe("Wilfrid Nya");
+    expect(merker.zeit, "et l'instant").toBeTruthy();
+
+    // ③ le Verlauf le porte : le dossier garde la trace, pas seulement l'écran.
+    const log = await sGet(EVENTLOG_KEY, []);
+    const ligne = (Array.isArray(log) ? log : []).find((e) => e && e.aktion === "backup_rueckweg_verloren");
+    expect(ligne, "la perte a sa ligne").toBeTruthy();
+    expect(ligne.akteur).toBe("Wilfrid Nya");
+    expect(ligne.grund).toMatch(/Kollision|veraltet/);
+
+    // ④ ET ELLE S'EFFACE D'ELLE-MÊME quand le filet se pose enfin — même
+    //    idempotence que le bandeau de coupure : une mémoire, pas une cicatrice.
+    VERWEIGERT = null;
+    await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);   // la lecture lève la garde de collision
+    const r2 = await backupWiederherstellen(photo, { wer: "Wilfrid Nya" });
+    expect(r2.rueckwegVerloren, "le second geste a son filet").toBe(null);
+    expect(await vorWiederherstellungBackup(), "et la photo d'avant est là").toBeTruthy();
+    expect(await verlorenerRueckweg(), "la perte n'a plus rien à dire").toBe(null);
+  });
+
+  // La clé du marqueur vit HORS de la photo : sinon une restauration
+  // ressusciterait un motif périmé, et la carte annoncerait une perte qui
+  // n'a pas eu lieu. Même règle que la mémoire de coupure de S94.
+  it("le marqueur de la perte n'est jamais photographié ni restauré", () => {
+    expect(BACKUP_KEYS).not.toContain("backup:rueckweg_verloren");
+    expect(BACKUP_KEYS).not.toContain(VOR_WIEDERHERSTELLUNG_KEY);
   });
 });

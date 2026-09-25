@@ -131,6 +131,13 @@ export const AKTION_LABEL = {
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
   backup_wiederherstellung_abgebrochen: "Wiederherstellung abgebrochen",
+  // 25.09.2026 — LE FILET QUI N A PAS PU ETRE POSE. Une restauration ecrit
+  // d abord une photo de la maison telle qu elle est, pour que le geste
+  // s annule ; quand cette ecriture tombe, la restauration aboutit SANS
+  // chemin de retour. Cela ne se voyait par AUCUN symptome — le bouton
+  // manquant etant justement ce qui manque. La ligne le dit ; le motif exact
+  // voyage dans `grund`.
+  backup_rueckweg_verloren: "Rückweg zur Wiederherstellung verloren",
   // 05.09.2026, S93 — le refus d'un fichier présenté à la porte d'entrée
   // (mauvais monde, mauvaise version, photo vide, JSON illisible). Le motif
   // exact voyage dans `grund` : la ligne dit QUOI, la colonne 💬 dit POURQUOI.

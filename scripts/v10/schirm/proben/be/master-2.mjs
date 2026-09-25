@@ -1064,14 +1064,29 @@ async function verlaufZaehlen(page, o, code) {
  *  Verlauf archive depliee (`codeZaehlen`), puis retour a la Diagnose.
  *  `backup_wiederhergestellt` s ecrit APRES le journal restaure : une
  *  restauration rend donc le compte de sa photo PLUS UN, et une annulation
- *  (qui restaure elle aussi) celui de la photo qu elle rend plus un. */
+ *  (qui restaure elle aussi) celui de la photo qu elle rend plus un.
+ *
+ *  25.09.2026 — ET CE COMPTE SE PREND DANS LE DOMAINE « system », SINON IL EN
+ *  COMPTE DEUX. La sequence de fin a mesure 2 la ou cette notice en attend 1,
+ *  aux TROIS passages de `master-backup-restaurer` : un point fixe, donc deux
+ *  lignes par geste. Le geste ecrit son evenement (`domaene: "system"`) et la
+ *  trace de sa cloche (`domaene: "notifications"`, dont les `details` nomment
+ *  le type) ; la recherche du Verlauf ratisse les `details` et prend les deux.
+ *  Le « PLUS UN » ci-dessus est juste — il l est dans le domaine du geste.
+ *
+ *  Et les LIGNES sont gardees, desormais. Le 25.09, `gelesen` ne retenait que
+ *  { roh, exakt, grund } : quand le compte a surpris, la preuve qui l aurait
+ *  explique en un regard n existait plus, et il a fallu relire le code de
+ *  l app pour retrouver la seconde ligne. Six lignes de journal pesent moins
+ *  qu une sequence destructrice rouverte pour comprendre un chiffre. */
 async function sicherungsZaehler(page, o) {
   const oeffnen = () => zumSchirm(page, o, SCHIRM.verlauf);
-  const wh = await codeZaehlen(page, CODE.wiederhergestellt, oeffnen);
-  const rg = await codeZaehlen(page, CODE.rueckgaengig, oeffnen);
+  const wh = await codeZaehlen(page, CODE.wiederhergestellt, oeffnen, { bereich: "system" });
+  const rg = await codeZaehlen(page, CODE.rueckgaengig, oeffnen, { bereich: "system" });
   const zurueck = await zumSchirm(page, o, SCHIRM.diagnose);
   return { wh: wh.zahl, rg: rg.zahl, exakt: !!(wh.exakt && rg.exakt), zurueck: zurueck.ok,
-    gelesen: { wh: { roh: wh.roh, exakt: wh.exakt, grund: wh.grund }, rg: { roh: rg.roh, exakt: rg.exakt, grund: rg.grund } } };
+    gelesen: { wh: { roh: wh.roh, exakt: wh.exakt, grund: wh.grund, bereichLu: wh.letzte ? wh.letzte.bereichLu : null, zeilen: wh.zeilen || null },
+      rg: { roh: rg.roh, exakt: rg.exakt, grund: rg.grund, bereichLu: rg.letzte ? rg.letzte.bereichLu : null, zeilen: rg.zeilen || null } } };
 }
 
 /** LE POINT DE RETOUR « ↩ » EST-IL CELUI DE CE GESTE ? Chaque restauration
