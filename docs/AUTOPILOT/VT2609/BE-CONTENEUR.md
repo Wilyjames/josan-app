@@ -249,3 +249,68 @@ en couvrent les quatre de `fuhrpark` et seulement deux de `material`.
 
 C'est donc l'étape 2 qui décide du reste : un tour joué sur un build en retard refait
 rougir ce qui est déjà réparé.
+
+## Le chemin des 100 %, compté le 25.09 — et l'étape 5 en prend 46
+
+Ce document a longtemps dit « ~20 attendent la fenêtre destructrice ». **C'est faux, et le
+chiffre est bien meilleur : 46.** Il ne se devine pas, il se compte — `be-schluss.mjs --liste`
+imprime le plan, et son croisement avec les non-PASS du registre le dit.
+
+Le plan ne porte plus vingt étapes mais **soixante-dix-sept** : les fragments des autres agents
+sont arrivés dans `BE-SCHLUSS.d/`, et ils prennent des ancres qu'aucun tour ordinaire ne peut
+jouer. Trois exemples qui renversent des conclusions écrites plus haut :
+
+- `mitarbeiter-erstlogin` et `mitarbeiter-sans-fiche` ne demandent PAS « un compte d'un autre
+  type ». Le fragment `BE-SCHLUSS.d/mitarbeiter.json` les joue sous m14, en détruisant puis
+  restaurant sa fiche (étapes 74 et 75, `JOSAN_BE_SCHLUSS_SPIELER=m14`).
+- `master-mitarbeiter-crud`, que j'avais classé « vrai défaut de code », a son second temps au
+  plan (étape 73) : son journal se relit APRÈS la restauration de A.
+- `material-mitarbeiter-entfernt` a un troisième temps (étape 72).
+
+Le compte exact, sur le registre à 411 : **le plan prend 46 des 58 rouges.** Douze restent
+dehors, et chacun a une cause nommée :
+
+| Ancres | Cause | Ce qu'il faut |
+|---|---|---|
+| `mitarbeiter-kraftstoff-beleg`, `kraftstoff-tankbeleg-pruefen`, `kraftstoff-pruefung-wieder-oeffnen` | la chaîne A se libère au tour SUIVANT | relancer le conducteur |
+| `master-einladen` (hors plan : `-rollen-editer`, `-passwort-reset`, `-aktivieren-deaktivieren`, `-compte-supprimer`, `-ma-konto-einladen`) | « Error sending invite email » | le SMTP du projet staging |
+| `mitarbeiter-push` | « kein_schluessel » | les clés VAPID du serveur |
+| `master-schreibrecht-case`, `-standard` | aucune ligne de la matrice ne porte la signature exigée | une précondition à fabriquer |
+| `master-personalakte-trennen` | la migration n'a rien eu à déplacer (`{verschoben:0}`) | un cas à semer |
+
+Soit, en additionnant : 411 → **457** par l'étape 5, → **460** par un second tour, → **465**
+par le SMTP, → **466** par les clés push, → **469** par les quatre derniers. **Les 100 % sont
+atteignables, et la fenêtre destructrice en est les trois quarts.**
+
+Deux choses vérifiées le 25.09 sur ce plan, depuis un conteneur : il **valide**
+(`--liste` sort 0, empreinte `e0099e584699`) et son banc est vert
+(`v10.be-schluss.test.js`, 105 bancs). Ce qui manque n'est pas le plan, ce sont ses trois
+gestes préparatoires — et ils demandent un **vrai jeton `sbp_`** : la porte SQL a répondu
+« JWT could not be decoded » avec le `SUPABASE_ACCESS_TOKEN` posé dans l'environnement de ce
+conteneur, qui n'est ni un PAT `sbp_` ni un JWT. Les trois gestes sont donc au pupitre, sur un
+poste où `supabase login` a été joué.
+
+### L'ordre qui économise une fenêtre : le SMTP AVANT la séquence
+
+Vérifié sur le registre vivant du 25.09 (411 PASS, lu dans le paquet servi) : le plan prend
+bien **46** des 58, et **12** restent dehors. Mais `--liste` imprime, à l'étape 57 :
+
+```
+57  geste·hors  master  master-einladen  JOSAN_BE_EINLADEN=1
+    pupitre JOSAN_BE_EINLADEN_EMAIL : ABSENT, l etape sera sautee
+```
+
+`master-einladen` est donc **dans** la fenêtre, mais sautée faute d'adresse — et elle
+appartient à la même famille que les cinq ancres restées dehors (`master-rollen-editer`,
+`-passwort-reset`, `-aktivieren-deaktivieren`, `-compte-supprimer`, `-ma-konto-einladen`),
+toutes arrêtées par le même message : « Error sending invite email ». **Six ancres pour un
+seul réglage**, et l'une des six est à l'intérieur de la séquence.
+
+D'où l'ordre : **régler le SMTP du projet staging, poser `JOSAN_BE_EINLADEN_EMAIL`, PUIS
+jouer la séquence.** Dans l'autre sens, la fenêtre saute `master-einladen`, l'ancre reste
+rouge, et il faut rouvrir une fenêtre destructrice pour elle seule — le geste le plus coûteux
+de toute la campagne, pour une ligne de configuration.
+
+Et ne pas se contenter de poser l'adresse sans régler le SMTP : l'étape jouerait alors pour
+échouer, et **un FAIL arrête la fenêtre** (règle B). Sautée, elle ne coûte rien ; jouée sans
+SMTP, elle coûte la séquence.
