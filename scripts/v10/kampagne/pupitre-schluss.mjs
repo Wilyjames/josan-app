@@ -62,6 +62,12 @@ const estDuTour = (chemin) => chemin === "src/diagnose/seiten-abdeckung.json"
   || /^docs\/AUTOPILOT\/V10\/VT2609-RZ-[^/]+\.json$/.test(chemin);
 
 const drapeau = (nom) => process.argv.includes(`--${nom}`);
+/** La valeur qui suit un argument, pour que le pupitre n'ait plus a poser une
+ *  variable d'environnement avant de lancer : tout tient sur la ligne. */
+const valeur = (nom) => {
+  const i = process.argv.indexOf(`--${nom}`);
+  return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : null;
+};
 const titre = (t) => console.log(`\n${"=".repeat(64)}\n  ${t}\n${"=".repeat(64)}`);
 const dire = (t) => console.log(`   ${t}`);
 
@@ -74,10 +80,18 @@ function git(args, { muet = false } = {}) {
   return { code: r.status, sortie };
 }
 
-/** Un outil de la campagne, sortie montrée en direct au pupitre. */
+/** Un outil de la campagne, sortie montrée en direct au pupitre.
+ *
+ *  L'ENTRÉE STANDARD EST FERMÉE AUX ENFANTS, et ce n'est pas un détail : sous
+ *  `stdio: ["inherit", …]`, un enfant qui referme l'entrée héritée la referme
+ *  POUR LE PUPITRE. Le 25.09 la dernière invite — celle qui demande
+ *  l'empreinte — a répondu « rien tapé » avant même que l'homme ait frappé :
+ *  le terminal affichait sa saisie, node avait déjà vu la fin de l'entrée.
+ *  Aucun de ces outils ne lit l'entrée standard ; la leur fermer ne leur
+ *  retire rien et rend au pupitre la sienne. */
 function outil(fichier, args, env = {}) {
   const r = spawnSync(process.execPath, [fichier, ...args], {
-    cwd: REPO, encoding: "utf8", stdio: ["inherit", "pipe", "pipe"],
+    cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
     env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024,
   });
   const sortie = `${r.stdout || ""}${r.stderr || ""}`;
@@ -91,13 +105,27 @@ const stop = (motif) => { console.error(`\nARRÊT — ${motif}\n`); process.exit
  *  planifiée, pipe), `question` ne rappelle jamais : sans ce `close`, le
  *  pupitre attendrait un homme qui n'est pas là, indéfiniment. Une entrée
  *  fermée vaut donc « rien tapé », c'est-à-dire « s'arrêter ici ». */
-const demander = (question) => new Promise((resoudre) => {
-  const rl = createInterface({ input: process.stdin, output: process.stdout });
-  let rendu = false;
-  const une = (v) => { if (!rendu) { rendu = true; resoudre(String(v || "").trim()); } };
-  rl.on("close", () => une(""));
-  rl.question(question, (rep) => { rl.close(); une(rep); });
-});
+const demander = (question) => {
+  //  Une entrée qui n'est pas un terminal ne portera JAMAIS de réponse : sortie
+  //  redirigée, tuyau, tâche planifiée. On le dit et on rend « rien tapé »,
+  //  plutôt que d'attendre un homme qui n'est pas là.
+  //
+  //  25.09.2026 — CE TEST A REMPLACÉ UN GARDE SUR `close`, QUI MANGEAIT LA
+  //  RÉPONSE. L'idée était la même — ne pas attendre indéfiniment — mais
+  //  `rl.on("close", …)` se déclenchait AVANT le rappel de `question`, si bien
+  //  que le pupitre lisait « rien tapé » pendant que le terminal affichait la
+  //  frappe. Mesuré sur la dernière invite, celle de l'empreinte : la séquence
+  //  ne partait pas et personne ne voyait pourquoi. Le test d'un terminal, lui,
+  //  se fait AVANT d'ouvrir readline : aucune course n'est possible.
+  if (!process.stdin.isTTY) {
+    console.log(`${question}(entrée non interactive : rien tapé)`);
+    return Promise.resolve("");
+  }
+  return new Promise((resoudre) => {
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    rl.question(question, (rep) => { rl.close(); resoudre(String(rep || "").trim()); });
+  });
+};
 
 // ------------------------------------------------------------
 //  1. LE SOL : où sommes-nous, et le staging sert-il le build attendu ?
@@ -298,9 +326,14 @@ async function plan() {
   env.JOSAN_BE_BACKUP_ORDNER = dossier;
   mkdirSync(dossier, { recursive: true });
   dire(`JOSAN_BE_BACKUP_ORDNER  : ${dossier}${process.env.JOSAN_BE_BACKUP_ORDNER ? "" : " (deviné)"}`);
-  if (process.env.JOSAN_BE_EINLADEN_EMAIL) {
-    env.JOSAN_BE_EINLADEN_EMAIL = process.env.JOSAN_BE_EINLADEN_EMAIL;
-    dire("JOSAN_BE_EINLADEN_EMAIL : posée — l'étape master-einladen JOUERA");
+  //  L'adresse d'invitation se donne sur la LIGNE (--einladen-email) ou au
+  //  shell. Elle ne vaut d'etre posee que si le SMTP du staging envoie : sans
+  //  lui l'etape 57 joue POUR echouer, et un FAIL arrete la fenetre (regle B).
+  //  Absente, l'etape est sautee et ne coute rien — une ancre rouge de plus.
+  const courriel = valeur("einladen-email") || process.env.JOSAN_BE_EINLADEN_EMAIL || null;
+  if (courriel) {
+    env.JOSAN_BE_EINLADEN_EMAIL = courriel;
+    dire(`JOSAN_BE_EINLADEN_EMAIL : ${courriel} — l'étape master-einladen JOUERA`);
   } else dire("JOSAN_BE_EINLADEN_EMAIL : absente — l'étape master-einladen sera sautée");
 
   const r = outil(BE_SCHLUSS, ["--liste"], env);
