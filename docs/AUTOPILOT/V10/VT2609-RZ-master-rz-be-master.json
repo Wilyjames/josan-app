@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-26T01:33:56.820Z",
+  "joue_le": "2026-09-26T01:57:55.566Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData"
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData"
         }
       ],
       "mesures": {
@@ -42,7 +42,7 @@
           "s": 0,
           "stand": {
             "seite": "FfATYDj5",
-            "marke": "muxthx97kq41d",
+            "marke": "muxthy6bf4zas",
             "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
@@ -57,7 +57,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3724,
+          "seit_navigation_ms": 3258,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -87,7 +87,7 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 3468,
+          "seit_navigation_ms": 2072,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -113,9 +113,12 @@
             "dateien_jetzt": [
               "josan-backup_2026-10-07_1000.json"
             ],
+            "seite_tot": null,
+            "ailleurs": [],
+            "en_cours": [],
             "karte_nach_neuladen": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen"
           },
-          "grund": "la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData",
+          "grund": "la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData",
           "be": [
             "master-backup-herunterladen"
           ]
@@ -134,7 +137,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 6.1,
+    "sekunden": 2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
