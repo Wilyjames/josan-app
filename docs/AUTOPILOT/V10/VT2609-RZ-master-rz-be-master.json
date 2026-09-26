@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-26T01:57:55.566Z",
+  "joue_le": "2026-09-26T02:15:06.076Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,7 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData"
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — writeFileSync is not defined"
         }
       ],
       "mesures": {
@@ -42,7 +42,7 @@
           "s": 0,
           "stand": {
             "seite": "FfATYDj5",
-            "marke": "muxthy6bf4zas",
+            "marke": "muxthwpabrdq3",
             "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
@@ -57,7 +57,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3258,
+          "seit_navigation_ms": 4135,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -84,48 +84,17 @@
           "imGruppe": 2,
           "imMenu": 62
         },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 2072,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
         "geste:BE|master|master-backup-herunterladen": {
           "statut": "FAIL",
-          "lu": {
-            "ablage": {
-              "ok": true,
-              "wie": "Page.setDownloadBehavior",
-              "ordner": "C:\\Users\\wilfr\\JosanV10\\be-backup"
-            },
-            "dateien_vorher": [
-              "josan-backup_2026-10-07_1000.json"
-            ],
-            "dateien_jetzt": [
-              "josan-backup_2026-10-07_1000.json"
-            ],
-            "seite_tot": null,
-            "ailleurs": [],
-            "en_cours": [],
-            "karte_nach_neuladen": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen"
-          },
-          "grund": "la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData",
+          "lu": null,
+          "grund": "writeFileSync is not defined",
           "be": [
             "master-backup-herunterladen"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 3
+      "ladungen": 2
     }
   ],
   "verdict": "ROUGE",
@@ -137,7 +106,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 2,
+    "sekunden": 1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -179,12 +148,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
+    "app": 3,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
