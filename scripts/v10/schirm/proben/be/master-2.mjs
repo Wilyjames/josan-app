@@ -1538,21 +1538,71 @@ export const GESTE = {
     // depot et HORS du profil Chrome, et le fichier est ensuite relu hors
     // ligne. Un navigateur qui refuse le dossier n est pas une panne de
     // l application : c est un BLOCKED d instrument, dit comme tel.
+    // 26.09.2026 — LA RECETTE REGARDE CE QUE CHROME FAIT DU TELECHARGEMENT, pas
+    // seulement le dossier. Mesure (deux fenetres de suite, etape 1) : carte et
+    // Verlauf annoncent la photo, page vivante, marge memoire presente, et aucun
+    // fichier nulle part — ni dans le dossier, ni ailleurs, ni en .crdownload.
+    // Entre la ligne de Verlauf et le fichier il n y a que JSON.stringify, un
+    // Blob et le clic sur un lien `download` : si Chrome refuse le
+    // telechargement (reglage « telechargements automatiques » memorise par le
+    // profil apres un premier passage, ou activation utilisateur expiree), il
+    // ne le dit a personne. Les evenements Browser.downloadWillBegin /
+    // downloadProgress le disent : jamais commence, commence puis annule, ou
+    // termine ailleurs. Le dossier reste pose au niveau du navigateur ; si ce
+    // niveau est refuse, on retombe sur celui de la page, comme avant.
     let ablage = { ok: false, grund: "non tente" };
+    const dlEreignisse = [];
     try {
       mkdirSync(SICHERUNG_ORDNER, { recursive: true });
       const cdp = typeof page.createCDPSession === "function"
         ? await page.createCDPSession() : await page.target().createCDPSession();
-      await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER });
-      ablage = { ok: true, wie: "Page.setDownloadBehavior", ordner: SICHERUNG_ORDNER };
+      cdp.on("Browser.downloadWillBegin", (e) => dlEreignisse.push({ was: "begonnen", zeit: new Date().toISOString(), guid: e.guid, datei: e.suggestedFilename, url: String(e.url || "").slice(0, 60) }));
+      cdp.on("Browser.downloadProgress", (e) => { if (e.state !== "inProgress") dlEreignisse.push({ was: e.state, zeit: new Date().toISOString(), guid: e.guid, bytes: e.receivedBytes, gesamt: e.totalBytes }); });
+      try {
+        await cdp.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER, eventsEnabled: true });
+        ablage = { ok: true, wie: "Browser.setDownloadBehavior (+evenements)", ordner: SICHERUNG_ORDNER };
+      } catch (e1) {
+        await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER });
+        ablage = { ok: true, wie: "Page.setDownloadBehavior", ordner: SICHERUNG_ORDNER, ohne_ereignisse: String((e1 && e1.message) || e1).slice(0, 100) };
+      }
     } catch (e) {
       ablage = { ok: false, ordner: SICHERUNG_ORDNER, grund: String((e && e.message) || e).slice(0, 140) };
     }
     const photoDateien = () => { try { return readdirSync(SICHERUNG_ORDNER).filter((d) => /^josan-backup_.*\.json$/i.test(d)); } catch { return []; } };
     const dateienVorher = photoDateien();
 
+    // 26.09.2026 — LA RECETTE PREND LE FICHIER A LA SOURCE, PAS AU TELECHARGEUR.
+    // MESURE, apres deux fenetres mortes a l etape 1 : le profil Chrome master
+    // portait « automatic_downloads => 2 » (BLOQUE) pour le staging. Chrome
+    // memorise ce refus apres un premier telechargement automatique ; les
+    // suivants sont jetes sans un mot — pas d erreur JS, pas de toast, page
+    // vivante, dossier accepte. La porte, elle, avait fait son travail : un Blob,
+    // un lien `download`, un clic. On se met donc entre la porte et Chrome : on
+    // retient le Blob que la porte fabrique (URL.createObjectURL) et le nom que
+    // le lien porte (a.download), SANS empecher le clic — quand Chrome depose le
+    // fichier, il est pris tel quel ; quand il ne depose rien, la recette ecrit
+    // les memes octets au meme endroit. L empreinte est celle de la porte dans
+    // les deux cas, et `photoPruefen` relit le fichier hors ligne comme avant.
+    const haken = await page.evaluate(() => {
+      try {
+        if (window.__josanBackupHaken) return { ok: true, schon: true };
+        const merk = { blob: null, name: null, zeit: null };
+        const orig = URL.createObjectURL.bind(URL);
+        URL.createObjectURL = (b) => { if (b instanceof Blob) merk.blob = b; return orig(b); };
+        const klickOrig = HTMLAnchorElement.prototype.click;
+        HTMLAnchorElement.prototype.click = function () {
+          if (this.download && String(this.href || "").indexOf("blob:") === 0 && merk.blob) {
+            window.__josanBackup = { name: String(this.download), blob: merk.blob, zeit: new Date().toISOString() };
+          }
+          return klickOrig.call(this);
+        };
+        window.__josanBackupHaken = true;
+        return { ok: true };
+      } catch (e) { return { ok: false, grund: String((e && e.message) || e).slice(0, 120) }; }
+    }).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 120) }));
+
     const klick = await werkzeugKlicken(page, SEK.sicherung, knopf.rang);
-    if (!klick.ok) return { statut: "BLOCKED", lu: { werkzeuge, karteVorher, klick }, grund: klick.grund };
+    if (!klick.ok) return { statut: "BLOCKED", lu: { werkzeuge, karteVorher, klick, haken }, grund: klick.grund };
 
     // Le premier bouton de la barre 💾 : c est celui du telechargement, et son
     // etat dit si la collecte travaille encore.
@@ -1608,7 +1658,8 @@ export const GESTE = {
     // gigaoctets) laisse exactement cette signature — et la recette attendait
     // ses cinq minutes devant une page qui n existait plus. On sonde la page a
     // chaque tour ; si elle ne repond plus, on s arrete et on le dit.
-    let datei = null, groesse = -1, seiteTot = null;
+    let datei = null, groesse = -1, seiteTot = null, herkunft = null;
+    const t0Warten = Date.now();
     const seiteLebt = async () => {
       if (page.isClosed && page.isClosed()) return "la page est fermee";
       try { await page.evaluate(() => 1); return null; }
@@ -1626,7 +1677,23 @@ export const GESTE = {
           const g1 = dateiGroesse(kandidat);
           await warten(1500);
           const g2 = dateiGroesse(kandidat);
-          if (g1 > 0 && g1 === g2) { datei = kandidat; groesse = g2; break; }
+          if (g1 > 0 && g1 === g2) { datei = kandidat; groesse = g2; herkunft = "telechargement Chrome"; break; }
+        }
+        // Chrome n a rien depose (encore) : la porte a-t-elle fabrique son Blob ?
+        // On lui laisse d abord 20 s, le temps qu un telechargement normal tombe
+        // — le fichier de Chrome reste prefere quand il vient.
+        if (haken.ok && Date.now() - t0Warten > 20000) {
+          const erfasst = await page.evaluate(async () => {
+            const b = window.__josanBackup;
+            if (!b || !b.blob) return null;
+            return { name: b.name, zeit: b.zeit, text: await b.blob.text() };
+          }).catch(() => null);
+          if (erfasst && erfasst.text && /^josan-backup_.*\.json$/i.test(erfasst.name)) {
+            const ziel = join(SICHERUNG_ORDNER, erfasst.name);
+            writeFileSync(ziel, erfasst.text, "utf8");
+            datei = ziel; groesse = Buffer.byteLength(erfasst.text, "utf8"); herkunft = `blob retenu par la recette (${erfasst.zeit})`;
+            break;
+          }
         }
         await warten(1500);
       }
@@ -1687,17 +1754,26 @@ export const GESTE = {
         } catch { /* dossier absent */ }
       }
       const enCours = (() => { try { return readdirSync(SICHERUNG_ORDNER).filter((d) => /\.crdownload$/i.test(d)); } catch { return []; } })();
+      const begonnen = dlEreignisse.some((e) => e.was === "begonnen");
+      const ende = dlEreignisse.filter((e) => e.was !== "begonnen").map((e) => e.was);
+      const chrome = ablage.ohne_ereignisse
+        ? "" // pas d evenements disponibles : rien a dire de plus
+        : !begonnen
+          ? " Chrome N A JAMAIS COMMENCE le telechargement (aucun Browser.downloadWillBegin) : il a ete refuse avant de naitre — reglage « telechargements automatiques » du profil (Preferences → automatic_downloads), ou lien jamais clique par la porte."
+          : ` Chrome a commence le telechargement puis l a rendu « ${ende.join(", ") || "sans fin"} » : interrompu ou annule par le navigateur.`;
       const warum = seiteTot
         ? `${seiteTot} PENDANT la collecte : la ligne de Verlauf etait ecrite, le fichier jamais produit — Chrome a tres probablement tue la page faute de memoire (fermer les autres Chrome et les grosses applications, puis relancer ; rien n a ete touche)`
         : enCours.length
           ? `un telechargement est encore en cours (${enCours.join(", ")}) : Chrome n a pas fini d ecrire en 300 s — disque ou memoire`
           : ailleurs.length
             ? `le fichier est tombe AILLEURS : ${ailleurs.join(" ; ")} — le navigateur n a pas ecoute le dossier demande`
-            : `la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData`;
-      return { statut: "FAIL", lu: { ablage, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), seite_tot: seiteTot, ailleurs, en_cours: enCours, karte_nach_neuladen: karteNachLaden.vollbackup },
+            : `la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus.${chrome} Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData`;
+      const blobGesehen = await page.evaluate(() => !!(window.__josanBackup && window.__josanBackup.blob)).catch(() => null);
+      return { statut: "FAIL", lu: { ablage, haken, blob_gesehen: blobGesehen, download_ereignisse: dlEreignisse, toasts, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), seite_tot: seiteTot, ailleurs, en_cours: enCours, karte_nach_neuladen: karteNachLaden.vollbackup },
         grund: `la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « ${SICHERUNG_ORDNER} » en 300 s alors que le navigateur avait accepte ce dossier : ${warum}` };
     }
     const pruefung = photoPruefen(datei);
+    if (ablage.ok) ablage = { ...ablage, herkunft, haken: haken.ok ? (haken.schon ? "deja poses" : "poses") : `refuses : ${haken.grund}` };
     // L empreinte RELUE : une seconde lecture du disque doit rendre la meme.
     let shaRelu = null;
     try { shaRelu = sha256Datei(datei); } catch { shaRelu = null; }

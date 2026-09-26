@@ -920,3 +920,37 @@ Deux correctifs, tous deux sur ce qui se **dit** :
 **Le coût, honnêtement** : ce FAIL est dans `BEWEIS-BE-master.jsonl`, et le dernier verdict
 vaut — `master-backup-herunterladen`, verte jusque-là, sera rouge à la prochaine régénération,
 jusqu'à la prochaine photo A réussie. C'est le prix d'une fenêtre lancée sans marge.
+
+### La cause de la photo A qui ne tombe plus : Chrome avait mémorisé « bloqué »
+
+Lu dans le profil Chrome master (`%USERPROFILE%\JosanV10\profil-vt2609-master\Default\Preferences`) :
+
+```
+profile.content_settings.exceptions.automatic_downloads
+  https://josan-app-staging.josan-cockpit.workers.dev:443,*  =>  setting 2      (2 = BLOQUÉ)
+```
+
+Chrome mémorise ce refus après un premier téléchargement « automatique » (un `<a download>`
+cliqué par script) : le premier passe, **les suivants sont jetés sans un mot** — pas d'erreur
+JS, pas de toast, page vivante, dossier accepté, ligne de Verlauf écrite. C'est exactement la
+signature des deux fenêtres mortes à l'étape 1. Le matin, un seul téléchargement : PASS. Puis
+trois photos A dans la journée dans le même profil : plus rien ne tombe. `Page.setDownloadBehavior`
+n'y change rien — il règle **où** déposer, pas **si** Chrome accepte.
+
+**Ce que la recette fait désormais** (`master-2.mjs`, `master-backup-herunterladen`) : elle se
+met **entre la porte et Chrome**. Avant le clic, elle retient le Blob que la porte fabrique
+(`URL.createObjectURL`) et le nom que le lien porte (`a.download`), sans empêcher le clic. Puis,
+pendant l'attente : si Chrome dépose le fichier, il est pris tel quel (préféré, 20 s de grâce) ;
+sinon, la recette écrit **les mêmes octets** sous **le même nom** dans le même dossier.
+L'empreinte est celle de la porte dans les deux cas, `photoPruefen` relit le fichier hors ligne
+comme avant, et `lu.ablage.herkunft` dit lequel des deux chemins a servi. Le FAIL, s'il
+revient, dit si les crochets étaient posés et si un Blob a été vu.
+
+**Réparer Chrome, si on veut retrouver le chemin natif** (facultatif, la recette n'en dépend
+plus) : profil master **fermé** (aucun Chrome dessus), dans `Preferences`, passer le
+`setting` de cette entrée de `2` à `1`, ou supprimer l'entrée. Chrome réécrit ce fichier à sa
+fermeture : l'éditer pendant qu'il tourne, c'est perdre l'édition.
+
+Ce qu'il fallait pour arriver là : réfuter la mémoire (page sondée, marge mesurée), écarter le
+code (diff vide, aucune erreur JS), et **lire le réglage** plutôt que rejouer une quatrième
+fois. Trois cinq-minutes perdues avant ; aucune après.
