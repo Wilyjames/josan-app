@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T19:28:51.216Z",
+  "joue_le": "2026-09-26T01:33:56.820Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-master",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil master)",
-      "verdict": "VERT",
+      "verdict": "ROUGE",
       "assertions": [
         {
           "ok": true,
@@ -20,8 +20,8 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : PASS"
+          "ok": false,
+          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData"
         }
       ],
       "mesures": {
@@ -39,10 +39,10 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.1,
+          "s": 0,
           "stand": {
             "seite": "FfATYDj5",
-            "marke": "muxthw1zqbhnv",
+            "marke": "muxthx97kq41d",
             "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
@@ -57,7 +57,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3485,
+          "seit_navigation_ms": 3724,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -87,7 +87,7 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "nach_dem_neuladen",
-          "seit_navigation_ms": 3351,
+          "seit_navigation_ms": 3468,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -99,164 +99,33 @@
             "fenster": true
           }
         },
-        "geste:BE|master|master-backup-restaurer": {
-          "statut": "PASS",
+        "geste:BE|master|master-backup-herunterladen": {
+          "statut": "FAIL",
           "lu": {
-            "demo": {
-              "noetig": false,
-              "gelesen": {
-                "da": true,
-                "an": false,
-                "text": "Demo einschalten",
-                "klassen": "btn-mini",
-                "aus": false
-              }
-            },
-            "vorgefundene_frage": null,
-            "photo": {
-              "datei": "C:\\Users\\wilfr\\JosanV10\\be-backup\\josan-backup_2026-10-07_1000.json",
-              "sha256": "0ba02f46f86c82955fa11bdba6d540901c2ef1c268b9c7cf53e4eb6be4a1f21a",
-              "erstelltAm": "2026-10-07T08:00:50.272Z"
-            },
-            "frage": {
-              "titel": "Backup wiederherstellen?",
-              "text": "Backup vom 7.10.2026, 10:00:50",
-              "details": "Bestehende Daten werden überschrieben.",
-              "wort": "WIEDERHERSTELLEN"
-            },
-            "arbeit": {
+            "ablage": {
               "ok": true,
-              "sahBusy": true,
-              "sekunden": 199,
-              "wie": "le libelle ♻ a perdu sa classe disabled"
+              "wie": "Page.setDownloadBehavior",
+              "ordner": "C:\\Users\\wilfr\\JosanV10\\be-backup"
             },
-            "toasts": [
-              {
-                "typ": "ok",
-                "text": "✓ Wiederhergestellt (264 Einträge, 7 Wochen) — App wird neu geladen …"
-              }
+            "dateien_vorher": [
+              "josan-backup_2026-10-07_1000.json"
             ],
-            "karte_vorher": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ↩ Stand vor letzter Wiederherstellung: 10:01",
-              "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-                "↩ Stand vor letzter Wiederherstellung: 10:01"
-              ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-              "vorReset": null,
-              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
-              "rueckzeilen": [
-                "↩ Stand vor letzter Wiederherstellung: 10:01"
-              ],
-              "anzahlRueckwege": 1
-            },
-            "karte_nachher": {
-              "ganz": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt. ↩ Stand vor letzter Wiederherstellung: 10:01",
-              "zeilen": [
-                "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-                "↩ Stand vor letzter Wiederherstellung: 10:01"
-              ],
-              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: Noch keines — die Kopie verlässt die App nur, wenn jemand sie herunterlädt.",
-              "vorReset": null,
-              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
-              "rueckzeilen": [
-                "↩ Stand vor letzter Wiederherstellung: 10:01"
-              ],
-              "anzahlRueckwege": 1
-            },
-            "rueckweg_knopf": {
-              "rang": 2,
-              "tag": "BUTTON",
-              "text": "↩ Letzte Wiederherstellung rückgängig",
-              "klassen": "btn-ghost",
-              "aus": false,
-              "hatDatei": false
-            },
-            "rueckweg_frisch": {
-              "frisch": true,
-              "zeile_vorher": null,
-              "zeile_nachher": "↩ Stand vor letzter Wiederherstellung: 10:01",
-              "minute_zeile": 202610071001,
-              "minute_klick": 202610071000,
-              "grund": null
-            },
-            "verlauf": {
-              "erwartet_wh": 1,
-              "wh_in_a": 0,
-              "vorher": {
-                "wh": 1,
-                "rg": 0,
-                "exakt": true,
-                "zurueck": true,
-                "gelesen": {
-                  "wh": {
-                    "roh": "1 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": [
-                      {
-                        "aktion": "Sicherung wiederhergestellt",
-                        "zeit": "07.10.2026, 10:02",
-                        "ganz": "07.10.2026, 10:02 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                      }
-                    ]
-                  },
-                  "rg": {
-                    "roh": "0 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": []
-                  }
-                }
-              },
-              "nachher": {
-                "wh": 1,
-                "rg": 0,
-                "exakt": true,
-                "zurueck": true,
-                "gelesen": {
-                  "wh": {
-                    "roh": "1 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": [
-                      {
-                        "aktion": "Sicherung wiederhergestellt",
-                        "zeit": "07.10.2026, 10:03",
-                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
-                      }
-                    ]
-                  },
-                  "rg": {
-                    "roh": "0 Einträge",
-                    "exakt": true,
-                    "grund": null,
-                    "bereichLu": null,
-                    "zeilen": []
-                  }
-                }
-              }
-            },
-            "schreibungen": {
-              "ok": true,
-              "sekunden": 0,
-              "inFlight": 0
-            }
+            "dateien_jetzt": [
+              "josan-backup_2026-10-07_1000.json"
+            ],
+            "karte_nach_neuladen": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen"
           },
-          "grund": "",
+          "grund": "la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « C:\\Users\\wilfr\\JosanV10\\be-backup » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData",
           "be": [
-            "master-backup-restaurer"
+            "master-backup-herunterladen"
           ]
         }
       },
       "console_erreurs": [],
-      "ladungen": 4
+      "ladungen": 3
     }
   ],
-  "verdict": "VERT",
+  "verdict": "ROUGE",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
@@ -265,7 +134,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 6.1,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -287,7 +156,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T20:25:10.000Z",
+    "echeance": "2026-09-26T02:33:58.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -307,12 +176,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
+    "app": 4,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
