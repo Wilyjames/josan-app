@@ -149,7 +149,7 @@
 //  ALLUME et a donc le droit de defaire ce qu il a fait ; au pupitre qui veut
 //  la confier a ce lot-ci, la variable `JOSAN_BE_DEMO_AUS=1`.
 // ============================================================
-import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
