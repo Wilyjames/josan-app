@@ -32,7 +32,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { homedir } from "node:os";
+import { homedir, freemem, totalmem } from "node:os";
 import { REPO_WURZEL as REPO } from "../repo-wurzel.mjs";
 
 const URL_STAGING = "https://josan-app-staging.josan-cockpit.workers.dev";
@@ -169,6 +169,23 @@ async function sol() {
   titre("1. LE SOL");
   dire(`racine   : ${REPO}`);
   if (!existsSync(BE_SCHLUSS)) stop(`be-schluss.mjs est introuvable sous ${REPO} : mauvaise racine de dépôt`);
+
+  //  26.09.2026 — LA MÉMOIRE SE MESURE AVANT LA PHOTO A, PAS APRÈS. Mesuré :
+  //  la fenêtre est partie sur une machine serrée et s est arrêtée à l étape 1,
+  //  la photo A — « la porte annonce la photo mais aucun fichier en 300 s » :
+  //  Chrome a tué la page pendant la collecte de la maison entière. Rien n avait
+  //  été touché, mais cinq minutes et une ancre verte rougie pour rien. Le
+  //  conducteur documente son plancher à un demi-gigaoctet (be-treiben.mjs:8) ;
+  //  ici on exige trois fois plus, parce que la marge doit tenir 77 étapes et
+  //  autant de Chrome. JOSAN_BE_SPEICHER_MIN_GO relève ou abaisse le seuil, en
+  //  connaissance de cause.
+  const freiGo = freemem() / 1073741824, gesamtGo = totalmem() / 1073741824;
+  const minGo = Number(process.env.JOSAN_BE_SPEICHER_MIN_GO || 1.5);
+  dire(`mémoire  : ${freiGo.toFixed(2)} Go libres sur ${gesamtGo.toFixed(2)} (plancher ${minGo} Go)`);
+  if (freiGo < minGo) {
+    stop(`${freiGo.toFixed(2)} Go libres : sous le plancher de ${minGo} Go. Une fenêtre lancée ainsi meurt à la photo A ou en plein tour.`
+      + `\n        Fermer les autres Chrome et les grosses applications, puis relancer ; ou poser JOSAN_BE_SPEICHER_MIN_GO en connaissance de cause.`);
+  }
 
   //  25.09.2026 — UNE FUSION INACHEVÉE N'EST PAS UN ARBRE DE TRAVAIL. Un
   //  `git pull` qui ouvre son éditeur et qu'on ferme laisse la fusion en

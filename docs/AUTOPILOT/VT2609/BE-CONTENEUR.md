@@ -886,3 +886,37 @@ passe.
 Cinq causes empilées derrière **un seul** motif de FAIL — « le bouton ↩ n'est pas sur la
 carte ». Aucune n'était visible depuis le motif ; chacune n'est apparue qu'une fois la
 précédente levée.
+
+### 26.09, la fenêtre est partie — et s'est arrêtée à l'étape 1, la photo A
+
+```
+FAIL  1. master-backup-herunterladen  la porte annonce la photo (carte et Verlauf) mais
+      aucun fichier josan-backup_*.json n est tombe dans « …\JosanV10\be-backup » en 300 s
+ABBRUCH · PAS DE PHOTO A, PAS DE SEQUENCE   (rien n avait ete touche)   CODE 4
+```
+
+**Rien de destructeur n'a joué** : la photo A est la première étape, et sans elle le conducteur
+refuse tout. Le même geste, dans le même dossier, avait réussi le matin. Le code du
+téléchargement (`backupHerunterladen` : `sammleBackup` → Blob → `<a download>`) n'a pas
+changé entre `43a15f53` et la tête — le déploiement n'y est pour rien.
+
+**La signature.** La ligne de Verlauf `backup_erstellt` s'écrit **avant** le `JSON.stringify`
+de la maison entière — blobs compris. Une page que Chrome tue faute de mémoire **entre les
+deux** laisse exactement « carte et Verlauf annoncent la photo, aucun fichier » : neuf Chrome
+sur sept gigaoctets, et la recette attendait cinq minutes devant une page qui n'existait plus.
+
+Deux correctifs, tous deux sur ce qui se **dit** :
+
+- **la recette sonde la page à chaque tour d'attente** (`master-2.mjs`, boucle des 300 s) : une
+  page fermée ou qui ne répond plus arrête l'attente et nomme la cause — « Chrome a très
+  probablement tué la page faute de mémoire ». À l'échéance, elle regarde aussi si le fichier
+  est tombé **ailleurs** (`%TEMP%\josan-be-backup`, `Downloads`) ou s'il est encore en
+  `.crdownload`, et le nomme. Un fichier égaré ne se prend pas ; il se montre ;
+- **le pupitre exige sa marge avant la photo A** : `os.freemem()` sous le plancher (1,5 Go par
+  défaut, trois fois le demi-gigaoctet du conducteur, `JOSAN_BE_SPEICHER_MIN_GO` pour le
+  changer en connaissance de cause) → ARRÊT au §1, avant de dépenser cinq minutes et une
+  ancre.
+
+**Le coût, honnêtement** : ce FAIL est dans `BEWEIS-BE-master.jsonl`, et le dernier verdict
+vaut — `master-backup-herunterladen`, verte jusque-là, sera rouge à la prochaine régénération,
+jusqu'à la prochaine photo A réussie. C'est le prix d'une fenêtre lancée sans marge.

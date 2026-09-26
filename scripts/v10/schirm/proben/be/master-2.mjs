@@ -149,7 +149,8 @@
 //  ALLUME et a donc le droit de defaire ce qu il a fait ; au pupitre qui veut
 //  la confier a ce lot-ci, la variable `JOSAN_BE_DEMO_AUS=1`.
 // ============================================================
-import { mkdirSync, readdirSync } from "node:fs";
+import { mkdirSync, readdirSync, statSync } from "node:fs";
+import { tmpdir, homedir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
@@ -1599,10 +1600,25 @@ export const GESTE = {
     // `download`). On attend qu il soit la, sans « .crdownload » a cote, et
     // que sa taille ne bouge plus entre deux releves — AVANT le rechargement,
     // qui couperait un telechargement en cours.
-    let datei = null, groesse = -1;
+    // 26.09.2026 — UNE PAGE MORTE PENDANT LA COLLECTE SE DIT, ELLE NE SE
+    // DEVINE PAS. Mesure (sequence de fin, etape 1) : « la porte annonce la
+    // photo (carte et Verlauf) mais aucun fichier … en 300 s ». La ligne de
+    // Verlauf s ecrit AVANT le JSON.stringify de la maison entiere ; une page
+    // que Chrome tue faute de memoire ENTRE les deux (neuf Chrome sur sept
+    // gigaoctets) laisse exactement cette signature — et la recette attendait
+    // ses cinq minutes devant une page qui n existait plus. On sonde la page a
+    // chaque tour ; si elle ne repond plus, on s arrete et on le dit.
+    let datei = null, groesse = -1, seiteTot = null;
+    const seiteLebt = async () => {
+      if (page.isClosed && page.isClosed()) return "la page est fermee";
+      try { await page.evaluate(() => 1); return null; }
+      catch (e) { return `la page ne repond plus : ${String((e && e.message) || e).slice(0, 120)}`; }
+    };
     if (ablage.ok) {
       const bis = Date.now() + 300000;
       while (Date.now() < bis) {
+        seiteTot = await seiteLebt();
+        if (seiteTot) break;
         const neu = photoDateien().filter((d) => !dateienVorher.includes(d));
         const enCours = (() => { try { return readdirSync(SICHERUNG_ORDNER).some((d) => /\.crdownload$/i.test(d)); } catch { return false; } })();
         if (neu.length && !enCours) {
@@ -1656,8 +1672,30 @@ export const GESTE = {
         grund: `la photo est prise et tracee (carte relue apres rechargement, Verlauf ${vorher} → ${nachher}), mais le navigateur a refuse le dossier de depot « ${SICHERUNG_ORDNER} » (${ablage.grund}) : le fichier n a pas pu etre capture ni relu, et sans lui la sequence de fin n a pas de filet` };
     }
     if (!datei) {
-      return { statut: "FAIL", lu: { ablage, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), karte_nach_neuladen: karteNachLaden.vollbackup },
-        grund: `la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « ${SICHERUNG_ORDNER} » en 300 s alors que le navigateur avait accepte ce dossier : la photo n est pas sortie de la maison. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData` };
+      // Le fichier est-il tombe AILLEURS ? On regarde ou Chrome depose quand il
+      // n ecoute pas le dossier demande : le dossier temporaire par defaut du
+      // depot, et les Téléchargements du poste. Un fichier egare se NOMME ; on
+      // ne le prend pas (ce n est pas le dossier de la sequence), on le montre.
+      const ailleurs = [];
+      for (const d of [join(tmpdir(), "josan-be-backup"), join(homedir(), "Downloads")]) {
+        try {
+          for (const f of readdirSync(d)) {
+            if (!/^josan-backup_.*\.json(\.crdownload)?$/i.test(f)) continue;
+            const p = join(d, f);
+            if (Date.now() - statSync(p).mtimeMs < 20 * 60000) ailleurs.push(p);
+          }
+        } catch { /* dossier absent */ }
+      }
+      const enCours = (() => { try { return readdirSync(SICHERUNG_ORDNER).filter((d) => /\.crdownload$/i.test(d)); } catch { return []; } })();
+      const warum = seiteTot
+        ? `${seiteTot} PENDANT la collecte : la ligne de Verlauf etait ecrite, le fichier jamais produit — Chrome a tres probablement tue la page faute de memoire (fermer les autres Chrome et les grosses applications, puis relancer ; rien n a ete touche)`
+        : enCours.length
+          ? `un telechargement est encore en cours (${enCours.join(", ")}) : Chrome n a pas fini d ecrire en 300 s — disque ou memoire`
+          : ailleurs.length
+            ? `le fichier est tombe AILLEURS : ${ailleurs.join(" ; ")} — le navigateur n a pas ecoute le dossier demande`
+            : `la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData`;
+      return { statut: "FAIL", lu: { ablage, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), seite_tot: seiteTot, ailleurs, en_cours: enCours, karte_nach_neuladen: karteNachLaden.vollbackup },
+        grund: `la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « ${SICHERUNG_ORDNER} » en 300 s alors que le navigateur avait accepte ce dossier : ${warum}` };
     }
     const pruefung = photoPruefen(datei);
     // L empreinte RELUE : une seconde lecture du disque doit rendre la meme.
