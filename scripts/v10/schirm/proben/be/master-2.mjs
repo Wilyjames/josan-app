@@ -1538,13 +1538,33 @@ export const GESTE = {
     // depot et HORS du profil Chrome, et le fichier est ensuite relu hors
     // ligne. Un navigateur qui refuse le dossier n est pas une panne de
     // l application : c est un BLOCKED d instrument, dit comme tel.
+    // 26.09.2026 — LA RECETTE REGARDE CE QUE CHROME FAIT DU TELECHARGEMENT, pas
+    // seulement le dossier. Mesure (deux fenetres de suite, etape 1) : carte et
+    // Verlauf annoncent la photo, page vivante, marge memoire presente, et aucun
+    // fichier nulle part — ni dans le dossier, ni ailleurs, ni en .crdownload.
+    // Entre la ligne de Verlauf et le fichier il n y a que JSON.stringify, un
+    // Blob et le clic sur un lien `download` : si Chrome refuse le
+    // telechargement (reglage « telechargements automatiques » memorise par le
+    // profil apres un premier passage, ou activation utilisateur expiree), il
+    // ne le dit a personne. Les evenements Browser.downloadWillBegin /
+    // downloadProgress le disent : jamais commence, commence puis annule, ou
+    // termine ailleurs. Le dossier reste pose au niveau du navigateur ; si ce
+    // niveau est refuse, on retombe sur celui de la page, comme avant.
     let ablage = { ok: false, grund: "non tente" };
+    const dlEreignisse = [];
     try {
       mkdirSync(SICHERUNG_ORDNER, { recursive: true });
       const cdp = typeof page.createCDPSession === "function"
         ? await page.createCDPSession() : await page.target().createCDPSession();
-      await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER });
-      ablage = { ok: true, wie: "Page.setDownloadBehavior", ordner: SICHERUNG_ORDNER };
+      cdp.on("Browser.downloadWillBegin", (e) => dlEreignisse.push({ was: "begonnen", zeit: new Date().toISOString(), guid: e.guid, datei: e.suggestedFilename, url: String(e.url || "").slice(0, 60) }));
+      cdp.on("Browser.downloadProgress", (e) => { if (e.state !== "inProgress") dlEreignisse.push({ was: e.state, zeit: new Date().toISOString(), guid: e.guid, bytes: e.receivedBytes, gesamt: e.totalBytes }); });
+      try {
+        await cdp.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER, eventsEnabled: true });
+        ablage = { ok: true, wie: "Browser.setDownloadBehavior (+evenements)", ordner: SICHERUNG_ORDNER };
+      } catch (e1) {
+        await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: SICHERUNG_ORDNER });
+        ablage = { ok: true, wie: "Page.setDownloadBehavior", ordner: SICHERUNG_ORDNER, ohne_ereignisse: String((e1 && e1.message) || e1).slice(0, 100) };
+      }
     } catch (e) {
       ablage = { ok: false, ordner: SICHERUNG_ORDNER, grund: String((e && e.message) || e).slice(0, 140) };
     }
@@ -1687,14 +1707,21 @@ export const GESTE = {
         } catch { /* dossier absent */ }
       }
       const enCours = (() => { try { return readdirSync(SICHERUNG_ORDNER).filter((d) => /\.crdownload$/i.test(d)); } catch { return []; } })();
+      const begonnen = dlEreignisse.some((e) => e.was === "begonnen");
+      const ende = dlEreignisse.filter((e) => e.was !== "begonnen").map((e) => e.was);
+      const chrome = ablage.ohne_ereignisse
+        ? "" // pas d evenements disponibles : rien a dire de plus
+        : !begonnen
+          ? " Chrome N A JAMAIS COMMENCE le telechargement (aucun Browser.downloadWillBegin) : il a ete refuse avant de naitre — reglage « telechargements automatiques » du profil (Preferences → automatic_downloads), ou lien jamais clique par la porte."
+          : ` Chrome a commence le telechargement puis l a rendu « ${ende.join(", ") || "sans fin"} » : interrompu ou annule par le navigateur.`;
       const warum = seiteTot
         ? `${seiteTot} PENDANT la collecte : la ligne de Verlauf etait ecrite, le fichier jamais produit — Chrome a tres probablement tue la page faute de memoire (fermer les autres Chrome et les grosses applications, puis relancer ; rien n a ete touche)`
         : enCours.length
           ? `un telechargement est encore en cours (${enCours.join(", ")}) : Chrome n a pas fini d ecrire en 300 s — disque ou memoire`
           : ailleurs.length
             ? `le fichier est tombe AILLEURS : ${ailleurs.join(" ; ")} — le navigateur n a pas ecoute le dossier demande`
-            : `la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus. Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData`;
-      return { statut: "FAIL", lu: { ablage, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), seite_tot: seiteTot, ailleurs, en_cours: enCours, karte_nach_neuladen: karteNachLaden.vollbackup },
+            : `la photo n est pas sortie de la maison, et aucun fichier n est tombe ailleurs non plus.${chrome} Si le lanceur et Chrome ne voient pas le meme %TEMP% (paquet MSIX), poser JOSAN_BE_BACKUP_ORDNER hors d AppData`;
+      return { statut: "FAIL", lu: { ablage, download_ereignisse: dlEreignisse, toasts, dateien_vorher: dateienVorher, dateien_jetzt: photoDateien(), seite_tot: seiteTot, ailleurs, en_cours: enCours, karte_nach_neuladen: karteNachLaden.vollbackup },
         grund: `la porte annonce la photo (carte et Verlauf) mais aucun fichier josan-backup_*.json n est tombe dans « ${SICHERUNG_ORDNER} » en 300 s alors que le navigateur avait accepte ce dossier : ${warum}` };
     }
     const pruefung = photoPruefen(datei);
