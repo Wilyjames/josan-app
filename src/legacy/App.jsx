@@ -139,7 +139,12 @@ import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
 import { maStartZiel } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
-import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, doppelfunktionOptionen, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor } from "../lib/woche.js";
+import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, doppelfunktionOptionen, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
+  // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
+  // les Box d'un ATWS. `lib/woche.js` ré-exporte `schichtId.js` et `atws.js` en
+  // entier : l'écran n'a qu'UNE porte à connaître, et le jour où la règle bouge
+  // elle bouge dans son module, pas dans ce monolithe.
+  blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige } from "../lib/woche.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -264,7 +269,11 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TA
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
 import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
-import { baustellenLoeschplan, baustelleSidecarsLoeschen } from "../lib/baustelleCascade.js";
+// F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
+// enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
+// cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
+import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
@@ -1679,7 +1688,17 @@ export default function App({account,onSignOut}={}){
     const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
       .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
         return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
-    const w={tag,monday:nmon.toISOString(),blocks};
+    // ============================================================
+    //  F1 · 28.09.2026 (clause 219) — LA COPIE EST UNE AUTRE SEMAINE.
+    //
+    //  `JSON.parse(JSON.stringify(...))` recopiait les `sid` de la source :
+    //  quatorze cellules auraient alors porté la MÊME identité que les
+    //  quatorze d'origine, et un Leistungsnachweis déposé sur la copie serait
+    //  retombé sur la semaine dont elle est née. `wocheMitNeuenSids` pose un
+    //  identifiant NEUF sur chaque cellule — une copie n'hérite pas du passé
+    //  de son modèle, elle n'hérite que de sa forme.
+    // ============================================================
+    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks});
     const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
     // S97 (05.09.2026) : « Woche kopiert → … » se disait quoi qu'il arrive,
     // y compris quand aucune des semaines n'avait atteint le serveur. Le toast
@@ -3890,6 +3909,19 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       team,...(()=>{const s=tagesSpanne(sp);
         return{multi:s.mehrtaegig,from:s.von,to:s.bis,tage:s.anzahl,durchgehend:s.durchgehend};})(),
       names:names.length,
+      // ============================================================
+      //  UPDATE 15 · 28.09.2026 (clause 220) — LA MOSAÏQUE DIT AUSSI LE
+      //  MATÉRIEL DU JOUR.
+      //
+      //  La carte portait l'équipe, l'heure, le client et les trois coches ;
+      //  du matériel, rien. Or c'est là que la Dispo regarde sa semaine, et
+      //  c'est un ATWS de 130 m en 4 Box qui décide d'un camion. Les positions
+      //  du JOUR de la carte, mises en mot par la même `matAnzeige` que la
+      //  cellule du Kasten : une position sans nom ne s'affiche pas — une
+      //  ligne vide n'est pas une information.
+      // ============================================================
+      mat:(b.mat||[]).filter(m=>(+(m.tag??0))===d&&clean(m&&m.name))
+        .map(m=>({name:clean(m.name),text:matAnzeige(m,{boxWort:tt("Box")})})),
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
         :names.filter(n=>conf&&conf[wKey(week.tag,n)]).length,
       ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
@@ -3940,6 +3972,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               {c.team.length>0&&<div className="wm-crew">{c.team.map((t,i)=>(
                 <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
                   <span className="wm-ci"><b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}</div>}
+              {/* Les puces ne portent aucune classe : la seule règle neuve de
+                  cette session est celle du conteneur, et `design.klassen-
+                  existieren` refuse à juste titre une classe qui ne fait rien. */}
+              {c.mat.length>0&&<div className="wm-mat">{c.mat.map((m,i)=>(
+                <span key={i}>🧰 {m.name}{m.text?" · "+m.text:""}</span>))}</div>}
               <div className="wm-foot">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
@@ -4998,7 +5035,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(nurLesen)return;
     const bTitel=clean(((week.blocks[bi]||{}).titles||[]).find(Boolean))||`${tt("Baustelle")} ${bi+1}`;
     if(!await frage({titel:tt("Baustellenkasten duplizieren?"),gefahr:true,text:bTitel,
-      details:tt("Die Kopie wird direkt daneben eingefügt. Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
+      // F1 · 28.09.2026 — LA BOÎTE NOMME CE QUI BOUGE VRAIMENT. Elle
+      // n'annonçait que les fils de discussion et les confirmations ; depuis
+      // aujourd'hui la réindexation emporte AUSSI les Leistungsnachweise, les
+      // affectations de facture, les photos de chantier, le suivi des pièces,
+      // les contrôles et les constats de Durchführung. Une boîte qui promet
+      // moins que l'acte redevient l'étalon n°326 à l'envers.
+      details:tt("Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich."),
       okLabel:tt("Duplizieren")}))return;
     let abgewiesen=[];
     mut(w=>{const cp=JSON.parse(JSON.stringify(w.blocks[bi]));
@@ -5017,7 +5060,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // pas effacer le travail à faire, seulement le nom que la porte refuse.
       pd.gemeldet="";pd.maId="";pd.auto="";}));
     abgewiesen=raus;
-    w.blocks.splice(bi+1,0,cp);});
+    // F1 · 28.09.2026 — LA COPIE EST UNE AUTRE SCHICHT. Ses sept cellules
+    // reçoivent des identifiants NEUFS : laisser ceux de l'original ferait
+    // pointer deux cellules sur un seul Leistungsnachweis.
+    w.blocks.splice(bi+1,0,blockMitNeuenSids(cp));});
     const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
       .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
         return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -5047,7 +5093,58 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // mensonges d'un seul geste : le clone que personne n'a confirmé passait
     // BESTÄTIGT, et le voisin réellement confirmé retombait à « offen ».
     // Même remède que le chat, au même endroit, tracé de la même façon.
-    bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));};
+    bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1).catch(e=>console.warn("[plan] conf2-verschub",e));
+    // ============================================================
+    //  F1 · 28.09.2026 (clause 219, décision 16 du concept) — ET LES CINQ
+    //  MAGASINS QUE PERSONNE NE DÉPLAÇAIT.
+    //
+    //  MESURÉ et écrit dans `docs/UPDATES-13/ECART-updates-9-13.md` : le chemin
+    //  de SUPPRESSION réindexe (`remapMap`, baustelleCascade.js), celui de la
+    //  DUPLICATION ne réindexait rien. Les deux lignes du dessus déplaçaient
+    //  le chat et les Bestätigungen, et RIEN d'autre : après un clic sur
+    //  « Duplizieren », les Leistungsnachweise, les affectations de facture,
+    //  les photos de chantier, le suivi des pièces, les contrôles et les
+    //  constats de Durchführung des Kästen suivants glissaient d'un cran —
+    //  un LN accepté qui change de chantier, un « nicht durchgeführt » qui
+    //  coupe la paie du mauvais homme.
+    //
+    //  `state:conf2` N'ENTRE PAS ICI, et c'est la seule finesse du branchement :
+    //  `bestaetigungRepository.bloeckeVerschieben` vient de le décaler à la
+    //  ligne du dessus, avec sa trace n°158. Le passer une seconde fois à
+    //  `nachDuplikationReindexieren` le décalerait de DEUX rangs. On retire
+    //  donc ce seul nom de la liste de A4 au lieu de recopier les autres :
+    //  une liste recopiée divergerait au premier magasin ajouté.
+    //
+    //  Best-effort et APRÈS le geste, comme ses deux voisines : une écriture
+    //  perdue laisse le magasin d'un cran en arrière, et l'écran le DIT — un
+    //  décalage muet serait exactement la faute qu'on répare.
+    // ============================================================
+    (async()=>{
+      const namen=[...DUPLIKATION_PIPE_SPEICHER,
+        ...DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")];
+      try{
+        const gelesen=await Promise.all(namen.map(async k=>[k,await sGet(k,{})]));
+        const neu=nachDuplikationReindexieren(
+          {weekTag:week.tag,speicher:Object.fromEntries(gelesen)},bi);
+        // Le couple clef/résultat se garde EXPLICITEMENT : retrouver le nom par
+        // l'indice supposerait que deux tableaux gardent le même ordre, et cette
+        // supposition-là finit toujours par nommer le mauvais magasin.
+        const paare=Object.entries(neu);
+        const erg=await Promise.allSettled(paare.map(([k,v])=>sSeriell(k,()=>sSet(k,v))));
+        const gefallen=paare.map(([k],i)=>[k,erg[i]])
+          .filter(([,r])=>r&&r.status==="rejected").map(([k])=>k);
+        if(gefallen.length){
+          console.warn("[plan] dup-reindex",gefallen,erg);
+          toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");
+          return;}
+        // Les deux états que CET écran tient en mémoire suivent l'écriture :
+        // sans eux, la table des LN et la porte de la Durchführung liraient
+        // encore les anciens index jusqu'au prochain chargement.
+        if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);
+        if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);
+      }catch(e){console.warn("[plan] dup-reindex",e);
+        toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}
+    })();};
   const delB=async(bi)=>{
     if(nurLesen)return;
     const block=week.blocks[bi];if(!block)return;
@@ -5885,8 +5982,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // sonner « Material gemeldet » pour une écriture qui n'aura pas lieu.
     if(matSperrt(matTagVon(bi,mi)))return;
     if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
-    mutMat(w=>{const m=w.blocks[bi].mat[mi];m[f]=v;
+    mutMat(w=>{const b=w.blocks[bi];const m=b.mat[mi];m[f]=v;
       if(f==="name"){const a=(planMat.inventar||[]).find(x=>clean(x.name).toLowerCase()===clean(v).toLowerCase());m.artikelId=a?a.id:"";}
+      // ============================================================
+      //  UPDATE 15 · 28.09.2026 (clause 220) — LA PORTE UNIQUE DES BOX.
+      //
+      //  `matNormalisieren` est la SEULE règle : elle garde `boxen` en entier
+      //  quand l'article est un ATWS, et elle EFFACE le champ sinon. Elle est
+      //  appelée à chaque frappe, pas seulement sur le champ Box, parce que
+      //  c'est le champ `name` qui décide : taper « 4 » sur un ATWS puis
+      //  renommer la ligne en « Erdungsgarnitur » laisserait autrement un
+      //  « 4 Box » sur un article qui n'en porte pas — un fait inventé, que le
+      //  concept interdit (F2).
+      // ============================================================
+      b.mat[mi]=matNormalisieren(m);
     });};
   // 04.09.2026, règle (1) — A1-38. Une ligne de matériel planifié partait sur
   // un « × » de 18 px, sans un mot. La boîte NOMME l'article et sa quantité.
@@ -6758,14 +6867,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
           {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
             return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
-              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Einheit")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              {/* UPDATE 15 · 28.09.2026 (clause 220) : « on doit pouvoir
+                  egalement mettre a cote le nombre de box.. uniquement pour les
+                  atws ». La colonne existe pour toute la table — une colonne qui
+                  apparaîtrait et disparaîtrait d'une ligne à l'autre casserait
+                  l'alignement ; c'est la CELLULE qui reste vide hors ATWS. */}
+              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Einheit")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
                 return(<tr key={mi}>
                 <td><input list="k2-matnames" className="k2-in cell" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
-                <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/></td>
+                {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m ·
+                    4 Box ». Le mot vient de l'écran (`tt("Box")`, cinq langues) :
+                    `matAnzeige` reste pure et ne tire pas i18n.js dans lib/.
+                    La légende n'apparaît que pour un ATWS : ailleurs elle
+                    répéterait mot pour mot les deux champs d'à côté, et une
+                    ligne qui répète est une ligne qu'on cesse de lire. */}
+                <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/>
+                  {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
                 {/* n°109 : l'UNITÉ à côté de la Menge — Meter, Kilo, Stück… */}
                 <td><input list="k2-einheiten" className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.einheit||""} placeholder={tt("Stück")} onChange={e=>setMat(bi,mi,"einheit",e.target.value)}/></td>
+                {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
+                    cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
+                    l'absence est une question (n°450). */}
+                <td>{istAtws(m)?<input className="k2-in cell mat-mg" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>
                 <td><select className="k2-in cell" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
@@ -7659,10 +7784,18 @@ function Bilanz({week,sd,drole}){
         <span className="grow fns">{e.baustelle}</span><span className="mono">{e.uhrzeit}</span><span className="pet mono">{fmtH(e.net)}</span></div>)}/></Sec>}
     {/* n°116 : le matériel d'un jour STORNIERT ou AUSFALL n'est plus « im
         Einsatz » — la sortie est annulée (le Material-Bereich le réclame). */}
+    {/* UPDATE 15 · 28.09.2026 : la quantité et les Box se lisent d'un seul mot,
+        par la MÊME fonction que la cellule du Kasten. Deux mises en forme pour
+        une seule position finissent toujours par diverger — la leçon du n°319.
+        `matAnzeige` rend "" quand il n'y a rien à dire ; l'ancien « Mg. – »
+        disait une quantité que personne n'a saisie.
+        Le commentaire est POSÉ ICI, au-dessus : dans un `=>( … )` il ferait
+        deux expressions collées et le fichier ne se parserait plus du tout
+        (S04, 05.09 — même piège, trois mille lignes plus haut). */}
     {showSec("06")&&(()=>{const matAktiv=week.blocks.flatMap(b=>b.mat.filter(m=>{
       const D=b.days&&b.days[m.tag??0];return !keinMaterialAusgang(D&&D.status);}));
       return<Sec n="06" t="MATERIAL IM EINSATZ">{matAktiv.length?<ByDay items={matAktiv} render={(m,i)=>(
-      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{tt("Mg.")} {m.menge||"–"}{m.einheit?" "+m.einheit:""}</span>
+      <div key={i} className="drow"><span className="b w150">{m.name}</span><span className="mono">{matAnzeige(m,{boxWort:tt("Box")})||"–"}</span>
         <span className="grow fns">{m.standort}</span><span>{m.status}</span></div>)}/>
       :<Empty>{tt("Kein Material erfasst.")}</Empty>}</Sec>;})()}
     {showSec("07")&&<Sec n="07" t="OHNE LEISTUNGSNACHWEIS (LN)"><Missing items={BD.filter(x=>!x.ln)}/></Sec>}

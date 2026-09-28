@@ -3,6 +3,9 @@ export default {
   "fr": {
   // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
     "Box": "Box",
+  // 28.09.2026 — F1 : la duplication d'un Kasten réindexe, et la boîte le dit.
+    "Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.": "La copie est insérée juste à côté. Justificatifs de prestation, affectations de facture, photos de chantier, statuts des pièces, contrôles, constats d'exécution, fils de discussion et confirmations des Kästen suivants avancent avec eux — ils gardent leur chantier, mais la numérotation change.",
+    "Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.": "La numérotation n'a pas pu être reportée partout — merci de recharger la page.",
     "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Le numéro de dossier est fixé : une pièce est déjà sortie.",
     "Diese Aktennummer gibt es nicht.": "Ce numéro de dossier n'existe pas.",
     "Diese Aktennummer ist schon vergeben.": "Ce numéro de dossier est déjà pris.",
@@ -7324,6 +7327,9 @@ export default {
   "en": {
   // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
     "Box": "Box",
+  // 28.09.2026 — F1 : la duplication d'un Kasten réindexe, et la boîte le dit.
+    "Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.": "The copy is inserted right next to it. Performance records, invoice assignments, site photos, file statuses, checks, execution records, chat threads and confirmations of the following boxes move along — they keep their site, but the numbering changes.",
+    "Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.": "The numbering could not be carried over everywhere — please reload the page.",
     "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "The file number is fixed: a document has already gone out.",
     "Diese Aktennummer gibt es nicht.": "This file number does not exist.",
     "Diese Aktennummer ist schon vergeben.": "This file number is already taken.",
@@ -14640,6 +14646,9 @@ export default {
   "tr": {
   // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
     "Box": "Box",
+  // 28.09.2026 — F1 : la duplication d'un Kasten réindexe, et la boîte le dit.
+    "Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.": "Kopya hemen yanına eklenir. Sonraki kutuların hizmet belgeleri, fatura eşleştirmeleri, şantiye fotoğrafları, dosya durumları, kontrolleri, uygulama kayıtları, sohbet konuları ve onayları birlikte kayar — şantiyeleri aynı kalır, ancak numaralandırma değişir.",
+    "Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.": "Numaralandırma her yerde güncellenemedi — lütfen sayfayı yeniden yükleyin.",
     "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Dosya numarası kesinleşti: bir belge şirketten çıktı.",
     "Diese Aktennummer gibt es nicht.": "Bu dosya numarası yok.",
     "Diese Aktennummer ist schon vergeben.": "Bu dosya numarası zaten kullanılıyor.",
@@ -21956,6 +21965,9 @@ export default {
   "pl": {
   // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
     "Box": "Box",
+  // 28.09.2026 — F1 : la duplication d'un Kasten réindexe, et la boîte le dit.
+    "Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.": "Kopia zostanie wstawiona bezpośrednio obok. Potwierdzenia wykonania, przypisania faktur, zdjęcia budowy, statusy plików, kontrole, potwierdzenia realizacji, wątki czatu i potwierdzenia kolejnych kart przesuwają się razem — zachowują swoją budowę, ale numeracja się zmienia.",
+    "Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.": "Nie udało się wszędzie zaktualizować numeracji — proszę odświeżyć stronę.",
     "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Numer akt jest ustalony: dokument już został wysłany.",
     "Diese Aktennummer gibt es nicht.": "Taki numer akt nie istnieje.",
     "Diese Aktennummer ist schon vergeben.": "Ten numer akt jest już zajęty.",
@@ -29273,6 +29285,9 @@ export default {
   "ro": {
   // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
     "Box": "Box",
+  // 28.09.2026 — F1 : la duplication d'un Kasten réindexe, et la boîte le dit.
+    "Die Kopie wird direkt daneben eingefügt. Leistungsnachweise, Rechnungszuordnungen, Baustellenfotos, Datei-Status, Kontrollen, Durchführungen, Chat-Threads und Bestätigungen der folgenden Kästen rücken mit — sie behalten ihre Baustelle, aber die Nummerierung ändert sich.": "Copia este inserată chiar alături. Dovezile de prestație, alocările de facturi, fotografiile de șantier, statusurile fișierelor, controalele, constatările de execuție, firele de discuție și confirmările casetelor următoare se deplasează odată cu ele — își păstrează șantierul, dar numerotarea se schimbă.",
+    "Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.": "Numerotarea nu a putut fi actualizată peste tot — vă rugăm să reîncărcați pagina.",
     "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Numărul dosarului este fixat: un document a ieșit deja.",
     "Diese Aktennummer gibt es nicht.": "Acest număr de dosar nu există.",
     "Diese Aktennummer ist schon vergeben.": "Acest număr de dosar este deja folosit.",
