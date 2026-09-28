@@ -303,14 +303,60 @@ function ausstandWert(key){
   return e.json;
 }
 
+// ============================================================
+//  28.09 · DÉFAUT n°460 ② — UNE LECTURE PARTIE AVANT NOTRE ÉCRITURE
+//  RAJEUNISSAIT LA VERSION D'HIER, ET L'ÉCRITURE SUIVANTE ÉTAIT REFUSÉE.
+//
+//  Le cycle temps réel relit une vingtaine de clés à chaque écho, et le filet
+//  les relit toutes les deux minutes. Une de ces lectures part AVANT que la
+//  personne enregistre et revient APRÈS : elle porte la version d'avant.
+//  `sGet` la posait sans condition dans `versionen` — et le geste suivant
+//  partait avec un numéro que le serveur avait déjà dépassé. Le serveur
+//  refusait, et l'écran annonçait « Ein anderes Gerät war schneller » alors
+//  qu'aucun autre appareil n'existait : l'autre appareil, c'était nous.
+//
+//  Le n°283 avait posé exactement cette garde pour la VALEUR
+//  (`antwortAnwenden`) ; la VERSION était restée dehors.
+//
+//  LA RÈGLE, et elle tient en une phrase : UNE LECTURE NE FAIT JAMAIS
+//  REDESCENDRE CE QUE L'ON SAIT. Un numéro plus HAUT vient forcément d'un
+//  autre écrivain — on le prend, c'est l'information même que le
+//  compare-and-swap attend. Un numéro plus BAS ne peut être que l'écho d'un
+//  état que nous avons nous-mêmes dépassé, et il n'apprend rien à personne.
+//
+//  CE QUE ÇA NE COUVRE PAS, et il faut le savoir : une ligne EFFACÉE puis
+//  recréée au serveur repart à la version 1. Cette lecture-là est acceptée
+//  (`da` retombe), parce que la disparition d'une ligne est un fait, pas un
+//  écho — et le chemin d'insertion reprend la main à l'écriture suivante.
+// ============================================================
+/** La version à retenir après une lecture, et si elle apprend quelque chose.
+ *  `losAm` : l'instant où la lecture est PARTIE (n°283, même doctrine). */
+function versionAusLesung(key,r,losAm){
+  const neu={da:!!r,v:r&&r.version!=null?r.version:null};
+  const alt=versionen.get(key);
+  if(!alt)return{stand:neu,frisch:true};            // rien de connu : la lecture fait foi
+  if(!neu.da)return{stand:neu,frisch:true};         // la ligne a disparu : c'est un fait
+  // Sans numéro des deux côtés, rien à comparer : on s'en remet à la garde du
+  // n°283 — notre propre saisie est-elle partie pendant l'aller-retour ?
+  if(alt.v==null||neu.v==null)
+    return seitherGeschrieben(key,losAm)?{stand:alt,frisch:false}:{stand:neu,frisch:true};
+  if(neu.v<alt.v)return{stand:alt,frisch:false};    // plus vieux que ce qu'on tient : écho
+  return{stand:neu,frisch:true};
+}
+
 export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlastenEntfernen();
   if(DEMO)return withFallback(MEM[key],fb);
   if(istTeamModus()){
+    const losAm=Date.now();   // n°460 ② — l'instant où CETTE lecture est partie
     try{const r=await window.storage.get(key,true);
       sitzungWiederDa();       // la lecture est passée : la session est vivante
-      versionen.set(key,{da:!!r,v:r&&r.version!=null?r.version:null});
-      spiegelStandMerken(key,versionen.get(key));   // S50 : le miroir est daté
-      nachKollision.delete(key);   // n°428 : l'état est frais, l'écriture rouvre
+      const {stand,frisch}=versionAusLesung(key,r,losAm);
+      versionen.set(key,stand);
+      spiegelStandMerken(key,stand);   // S50 : le miroir est daté
+      // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
+      // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
+      // elle porte l'état d'avant notre propre écriture.
+      if(frisch)nachKollision.delete(key);
       // 05.09.2026 (soir) · S10 — CE QUI ATTEND ENCORE DE PARTIR EST CE QUE
       // LA PERSONNE DOIT REVOIR. Sans cette ligne, la moitié de la promesse
       // P8 restait due : la frappe n'était plus PERDUE (elle est en file), et
@@ -381,6 +427,29 @@ export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
   return !!t&&(Date.now()-t)<fensterMs;
 }
 // ============================================================
+//  28.09 · DÉFAUT n°460 ③ — UNE COLLISION EN FABRIQUAIT D'AUTRES PENDANT
+//  DEUX MINUTES.
+//
+//  Après un refus, `sSet` oublie la version et marque la clé (`nachKollision`)
+//  : plus rien ne s'écrit dessus tant qu'une LECTURE n'a pas rapporté l'état
+//  frais. Juste — sauf que la garde anti-écho ci-dessus, elle, empêchait
+//  précisément cette lecture : la clé venait d'être écrite (l'horodatage est
+//  posé AVANT le réseau, donc même une écriture refusée le pose), et le cycle
+//  de rafraîchissement la SAUTAIT. La clé restait donc fermée jusqu'au filet
+//  des deux minutes ou au prochain écho d'un autre appareil — et d'ici là,
+//  CHAQUE geste de la personne recevait « deine Änderung wurde NICHT
+//  gespeichert ». Une collision en produisait vingt.
+//
+//  La garde anti-écho protège UNE SAISIE QUI A TENU. Une saisie que le
+//  serveur vient de refuser n'a rien à protéger : ce qu'il faut, c'est la
+//  relire. On retire donc la marque, et seulement dans ce cas-là.
+// ============================================================
+/** Oublier qu'on vient d'écrire cette clé — pour qu'une relecture immédiate
+ *  ne soit plus sautée par la garde anti-écho. */
+export function schreibMarkeVergessen(rohKey){
+  delete LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
+}
+// ============================================================
 //  20.08 · DÉFAUT n°283 — LA GARDE ÉTAIT JUGÉE AVANT L'ALLER-RETOUR.
 //
 //  `kuerzlichGeschrieben` répond à « vient-on d'écrire ? » MAINTENANT. Le
@@ -437,6 +506,46 @@ export function schreibAbsichtMerken(rohKey){
 let schreibBeobachter = null;
 export function setzeSchreibBeobachter(fn){ schreibBeobachter = typeof fn === "function" ? fn : null; }
 
+// ============================================================
+//  28.09 · DÉFAUT n°460 ① — DEUX GESTES RAPPROCHÉS SUR LA MÊME CLÉ SE
+//  REFUSAIENT L'UN L'AUTRE, ET L'ÉCRAN ACCUSAIT UN APPAREIL ABSENT.
+//
+//  LE FAIT (Wilfrid, 28.09.2026) : « a peine on change quelque choses dans
+//  l app il ya ce genre d erreur ».
+//
+//  `spiegelSchreiben` (App.jsx) écrit l'état React tel quel, hors de la file
+//  `sSeriell` — et c'est délibéré : sa valeur est déjà calculée, la rejouer
+//  réappliquerait un état périmé (n°119). Mais rien ne l'empêchait de PARTIR
+//  DEUX FOIS EN MÊME TEMPS sur la même clé. Les deux lisaient alors la même
+//  entrée de `versionen`, et le serveur refusait la seconde : la personne
+//  voyait « Ein anderes Gerät war schneller » à cause de son propre geste
+//  d'une demi-seconde plus tôt.
+//
+//  LE REMÈDE, et il ne décide à la place de personne : les écritures d'une
+//  MÊME clé se suivent au lieu de se chevaucher. La seconde lit la version
+//  que la première vient d'obtenir — le compare-and-swap voit alors la suite
+//  qu'il attend. Rien n'est rejoué, rien n'est fusionné, rien n'est deviné :
+//  c'est le même ordre qu'à l'écran, simplement tenu jusqu'au réseau.
+//
+//  POURQUOI UNE FILE À PART DE `sSeriell` : un repository tient déjà le
+//  maillon de `sSeriell` pendant que son corps appelle `sSet`. Partager la
+//  file, ce serait l'attendre soi-même. Celle-ci ne retient que la section
+//  réseau, que personne ne rappelle de l'intérieur.
+//
+//  CE QUE ÇA NE FAIT PAS : ça ne rend pas une collision RÉELLE silencieuse.
+//  Un autre appareil qui écrit entre-temps est refusé comme avant, dit comme
+//  avant, et sa valeur est préservée comme avant.
+// ============================================================
+const schreibSchlangen=new Map();
+function seriellSchreiben(key,fn){
+  const vorher=schreibSchlangen.get(key)||Promise.resolve();
+  const lauf=vorher.then(fn,fn);   // un échec précédent ne bloque jamais la file
+  // La file ne retient que l'ACHÈVEMENT, jamais l'erreur : sinon un rejet non
+  // capturé remonterait à chaque maillon suivant (même doctrine que sSeriell).
+  schreibSchlangen.set(key,lauf.then(()=>{},()=>{}));
+  return lauf;
+}
+
 export async function sSet(rohKey,val){const key=echteKey(rohKey);
   // n°428 : refusée par le serveur, et rien relu depuis — écrire maintenant,
   // c'est écrire l'état périmé SANS condition. On refuse, avec le même fait
@@ -465,6 +574,15 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
   if(DEMO){meldeSchreiben(key);return;}
   if(istTeamModus()){
     const json=JSON.stringify(val);
+    return seriellSchreiben(key,async()=>{
+    // n°460 ① — LE REFUS D'UNE ÉCRITURE PRÉCÉDENTE DE CETTE MÊME CLÉ N'EST
+    // CONNU QU'ICI. La garde du n°428 en tête de `sSet` se juge à l'entrée,
+    // donc AVANT que celle qui nous précède dans la file ait répondu. On la
+    // rejuge devant le réseau, sur l'état que la file vient de produire :
+    // même refus, même mise en file, même doctrine.
+    if(nachKollision.has(key)&&!versionen.has(key)){
+      ausstandMerken(key,json,"kollision");
+      const k=new Error("Kollision (veraltet): "+key);k.kollision=true;throw k;}
     try{const r=await window.storage.set(key,json,versionen.get(key));
       sitzungWiederDa();       // l'écriture est passée : la session est vivante
       // Notre écriture devient la nouvelle référence : deux écritures de suite
@@ -543,7 +661,7 @@ export async function sSet(rohKey,val){const key=echteKey(rohKey);
       // tenue : on le dit a l'appelant, comme pour un binaire (n°416).
       if(!gemerkt){console.warn("[storage] Warteschlange nicht auf der Platte — nur im Speicher:",key);meldeSchreiben(key);throw e;}
     }
-    meldeSchreiben(key);return;}
+    meldeSchreiben(key);});}
   // 03.09.2026, agents — MODE LOKAL, DISQUE PLEIN : `sSet` se terminait sans
   // erreur et la saisie n'existait NULLE PART (banc speicher-warteschlange ⑨) —
   // `MEM` la garde, mais `sGet` en mode local ne le consulte jamais quand
@@ -1087,7 +1205,10 @@ async function ausstandSendenIntern(){
       // pendant la coupure. Mesure : 18 lu, 20 saisi dans le tunnel, 19 accorde
       // au bureau — au retour du reseau, le 19 disparaissait sous le 20.
       // Une entree d'avant ce jour n'a pas d'`erw` : elle repart comme avant.
-      const r=await window.storage.set(key,o[key].json,o[key].erw);
+      // n°460 ① — le rejeu passe par la MÊME file que `sSet` : sans elle, une
+      // saisie de l'écran et le renvoi de la file partaient ensemble sur la
+      // même clé, avec la même version, et l'une des deux se faisait refuser.
+      const r=await seriellSchreiben(key,async()=>await window.storage.set(key,o[key].json,o[key].erw));
       // S50 (05.09) — le rejeu qui PASSE fait avancer la version du serveur.
       // Sans ce souvenir, une seconde saisie hors ligne sur la même clef
       // repartirait avec l'attente d'AVANT le rejeu et se ferait refuser pour

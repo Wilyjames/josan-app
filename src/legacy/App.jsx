@@ -56,7 +56,7 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
-import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
 import { schreibFehlerSatz, haltZeile, schluesselText, zeitText } from "../lib/kollisionsText.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
@@ -672,6 +672,12 @@ export default function App({account,onSignOut}={}){
   const[ui,setUiS]=useState(normUi({}));
   const[toasts,setToasts]=useState([]);
   const fileRef=useRef();const saveT=useRef({});
+  // n°460 ③ — LA POIGNÉE DU CYCLE DE RELECTURE. Le rafraîchissement vit dans
+  // l'effet du temps réel, et jusqu'ici personne d'autre ne pouvait le
+  // demander. Après un refus du serveur, il FAUT pouvoir rapatrier cette
+  // clé-là tout de suite : sans cela, la clé reste fermée jusqu'au filet des
+  // deux minutes et chaque geste suivant reçoit le même refus.
+  const frischLesen=useRef(null);
 
   // ============================================================
   //  03.09.2026 (soir) · K-1729 — LE POINT UNIQUE OÙ UN REFUS DEVIENT UN
@@ -1166,6 +1172,7 @@ export default function App({account,onSignOut}={}){
       queryClient.invalidateQueries();
     };
     const planifie=(change)=>{clearTimeout(rtTimer);rtTimer=setTimeout(()=>refresh(change),180);};
+    frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
     // 03.09.2026 — LE FILET DE SECURITE RECHARGEAIT TOUT LE MAGASIN TOUTES LES
     // QUINZE SECONDES, dans chaque onglet ouvert, visible ou non : mesure en
     // production, 6 relectures completes du plan et 261 requetes en 60 s pour
@@ -1224,6 +1231,14 @@ export default function App({account,onSignOut}={}){
       if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
       toast(tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."),"err");
       queryClient.invalidateQueries();
+      // n°460 ③ — « Die Ansicht wird aktualisiert » DOIT ÊTRE VRAI. Les clés
+      // brutes (`state:*`, `app:*`) ne sont pas des requêtes React Query :
+      // `invalidateQueries` ne les relit pas. Sans les deux lignes qui
+      // suivent, la clé refusée restait fermée jusqu'au filet des deux
+      // minutes, et CHAQUE geste suivant de la personne recevait le même
+      // refus — la collision d'une seconde en fabriquait vingt.
+      schreibMarkeVergessen(key);                       // la garde anti-écho lâche prise
+      try{if(frischLesen.current)frischLesen.current({key});}catch{/* le filet reste */}
       return false;
     }),[toast]);
   // Urlaub/Krank vivent dans state:antraege, qui n'a pas de repository : ce

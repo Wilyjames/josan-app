@@ -80,6 +80,32 @@ function stubHost(lager, { tot = false } = {}) {
 /** OUVRIR UNE PAGE. Les modules naissent neufs (comme après un F5) ; le disque
  *  et le serveur, eux, sont ceux qu'on lui passe. */
 async function seiteOeffnen(ls, host) {
+  // ----------------------------------------------------------
+  //  28.09.2026 (n°460) — UNE PAGE QUI S'EN VA EST PARTIE.
+  //
+  //  `vi.resetModules()` refait les modules, mais le contexte JavaScript, lui,
+  //  continue : une micro-tâche encore en vol dans la page MORTE s'exécutait
+  //  dans le monde de la page SUIVANTE. Elle y lisait `window.storage` à
+  //  l'instant où ce monde n'en avait pas encore, échouait, et son échec
+  //  déposait dans la file une entrée que la page 1 n'avait jamais produite —
+  //  la cellule « se revoyait » sans notaire, et ce banc mesurait un artefact
+  //  de banc, pas l'application. (Dans un vrai navigateur, `pagehide` emporte
+  //  la file de micro-tâches : rien ne reprend de l'autre côté.)
+  //
+  //  LE SAS. Avant de refaire les modules, l'ancien monde reçoit un magasin
+  //  qui NE RÉPOND JAMAIS, et on laisse passer un tour de boucle : ce qui
+  //  restait en vol rencontre le vide, comme dans la vie. Ce qui est mesuré
+  //  ensuite n'appartient qu'à la page qui vient de naître.
+  // ----------------------------------------------------------
+  if (typeof globalThis.window !== "undefined" && globalThis.window && globalThis.window.storage) {
+    globalThis.window.storage = {
+      kontoId() { return null; },
+      get() { return new Promise(() => {}); },
+      set() { return new Promise(() => {}); },
+      subscribe() { return () => {}; },
+    };
+    await new Promise((r) => setTimeout(r, 0));
+  }
   vi.resetModules();
   vi.stubGlobal("window", {});
   vi.stubGlobal("localStorage", ls);
