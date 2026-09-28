@@ -5091,3 +5091,64 @@ ouvertes, après ré-explication.)
    la grille aurait disparu de l'écran pendant que la table, elle, l'aurait
    gardée. Les deux ont donc été changés dans le même geste.]
 
+
+« 3 -Plus de fabrication de PDF (ordre du 17.09, précisé par toi : « tu peux tout faire mais ne fait plus de travail pour herstellen un pdf »). Les documents sortants sont des pages HTML imprimables par le navigateur et des fichiers déposés. Si tu veux des PDF pour les LNW et les checklists, c'est un ordre nouveau à donner ...cet ordre n est plus valable..tu peux fabriquer les pdfs. c etait dans un concept precis ce n est plus valable..tu peux fabriquer les pdfs » (28.09.2026, Wilfrid, CEO, en corrigeant le point 3 de la section 0 du concept docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md)
+
+[→ (218) LES PDF SONT DE NOUVEAU PERMIS. L'ordre du 17.09 visait un concept
+   précis, la Dokumentation et ses annexes ; il ne vaut pas comme règle
+   générale et il est levé. Les documents qui sortent de la maison (LNW FWD
+   et InfraGO, Baustellen-Checkliste, Interne Baustellenkontrolle,
+   Nachträge, Protokolle) se produisent en PDF fidèles au gabarit, paginés,
+   en-tête et zone de signature répétés, avec un aperçu à l'écran avant la
+   sortie. CE QUI NE CHANGE PAS : l'application ne fabrique jamais une
+   signature ni une case OK ; un PDF se mesure avant de s'écrire (n°452) et
+   se relit par pdfjs-dist comme un écran se relit dans le navigateur. Le
+   concept du 28.09 est corrigé en conséquence (section 0 point 3, F4,
+   section 5 point 4, décision 22, section 9) et entrera au Wortlaut comme
+   clause 219 une fois accepté.]
+
+« ok donne moi le concept final » puis « fait tout selon tn vorschlag » (28.09.2026, Wilfrid, CEO, après trois tours de corrections du concept : PDF de nouveau permis, tous les modules et leurs menus, correction visuelle, détails de l'esquisse repris clause par clause, référence aux onze pièces du dossier)
+
+[→ (219) LE CONCEPT DE PROFESSIONNALISATION COMPLÈTE EST ACCEPTÉ, ET CHAQUE
+   RECOMMANDATION DEVIENT UNE DÉCISION. Le texte de la clause est le fichier
+   docs/KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md, version finale du
+   28.09.2026, empreinte SHA-256 commençant par 4b792d76b2d5603b ; il vaut mot pour mot.
+   Ses sept fondations (F1 identité stable, F2 trois couches de vérité, F3
+   magasin par ligne, F4 objet Dokument, F5 file unique de décisions, F6
+   tâche colonne vertébrale, F7 registre comme définition du fini), ses
+   quatorze updates dans l'ordre des dépendances (phases A à F), ses menus
+   (4A), sa charte visuelle (4B), ses seize écrans neufs, sa recette
+   transversale finale et son annexe de traçabilité sont l'ordre.
+   « FAIT TOUT SELON TON VORSCHLAG » : les quarante-cinq points de la section
+   8 sont tranchés selon la recommandation écrite en face de chacun, comme
+   le 24.09 (clause « décide tout selon ton vorschlag » du 24.09). Les règles de la
+   maison que personne ne peut inventer (23 à 31, 42, 43) restent des
+   questions ouvertes : tant qu'elles ne sont pas dites, l'écran affiche
+   « Regel fehlt » ou laisse le champ à renseigner, il ne devine pas.
+   CE QUI NE CHANGE PAS : le n°60 (les menus existants restent ; la section
+   4A ajoute une entrée, « Entscheidungen », et n'en retire aucune ; les
+   retraits de la décision 7 ne sont exécutés que sur ordre séparé), la
+   clause 209 (compteurs), la clause 218 (PDF permis, jamais de signature ni
+   de OK fabriqués). L'ordre d'exécution est celui de la section 10 : phase
+   A avec l'update 14 en profondeur et la capture des 191 pages, puis B à F,
+   une bascule par phase, faite par moi, tests verts, build, staging,
+   revérification, production.]
+
+« lorsqu on planifie le atws comme materiel dans le wochenplann on doit pouvoir egalement mettre a cote le nombre de box..uniquement pour les atws..ajoute egalement ce update » (28.09.2026, Wilfrid, CEO, après l'acceptation du concept)
+
+[→ (220) ATWS : LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ, ET POUR LES ATWS
+   SEULEMENT. C'est l'update 15 du concept (clause 219), rangé en phase B
+   avec le Wochenplan. La ligne de matériel du Kasten porte déjà nom,
+   quantité, unité, statut, lieu et article ; elle reçoit un champ « Box »
+   qui n'apparaît, ne se saisit et ne se stocke que si l'article est un
+   ATWS (catalogue std-atws, catégorie ATWS, ou nom qui le dit). Les mètres
+   et les Box sont deux valeurs, jamais converties l'une dans l'autre.
+   Aller-retour sans perte dans le format compact des semaines, dans l'export
+   et l'import Excel, dans la copie de semaine et la duplication d'un
+   Kasten ; une semaine ancienne sans Box se lit sans changement. Les
+   lecteurs : la cellule et la mosaïque (« 130 m · 4 Box »), Material comme
+   demande, la Checkliste B.4.3 ATWS en SOLL, le mouvement de matériel de
+   l'update 12 pour les Box sorties et rendues, la Chronik et l'export à
+   plat. Cinq langues. Le classeur de Dispo écrit « 130m ATWS » et « 4TD »
+   côte à côte : ce que « TD » désigne reste à dire par la Dispo avant
+   qu'un import n'en fasse des Box.]
