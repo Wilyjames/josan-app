@@ -223,7 +223,23 @@ describe("S10-KONF2 · la cellule du Kasten après un rechargement immédiat (ch
     const depot = JSON.parse(JSON.parse(ls.getItem("ausstand:schreiben"))["plan:week:" + TAG].json);
     const attendu = packWeek({ ...kastenWoche() });
     attendu.blocks[0].p[1][0][1] = ZEUGE;                 // index 1 = `gemeldet`
-    expect(depot, "octet pour octet la forme de `kv.writeWeek`").toEqual(attendu);
+    // 28.09.2026 · F1 — POURQUOI CETTE ASSERTION A ÉTÉ RÉÉCRITE.
+    //  `kastenWoche()` est construit DEUX fois : une fois par le geste, une
+    //  fois ici pour l'attendu. Depuis F1, `emptyBlock` pose à chaque cellule
+    //  de jour un identifiant de Schicht NEUF (`sid`, index 13). Deux
+    //  constructions ne peuvent donc plus être égales sur ce champ, et le
+    //  comparer mesurerait deux tirages au sort, jamais la règle.
+    //  LA RÈGLE NE BOUGE PAS, et elle est mesurée en entier : la forme déposée
+    //  est celle de `kv.writeWeek`, champ pour champ — et elle PORTE bien
+    //  l'identifiant, ce qui est affirmé juste après au lieu d'être comparé à
+    //  un autre tirage. Sans cette seconde mesure, un `sid` perdu par le
+    //  dernier souffle passerait inaperçu.
+    const ohneSid = (p) => ({ ...p,
+      blocks: p.blocks.map((b) => ({ ...b, d: b.d.map((a) => a.slice(0, 13)) })) });
+    expect(ohneSid(depot), "octet pour octet la forme de `kv.writeWeek`").toEqual(ohneSid(attendu));
+    expect(depot.blocks[0].d.map((a) => a.length),
+      "chaque jour déposé porte son identifiant de Schicht").toEqual(Array(7).fill(14));
+    expect(depot.blocks[0].d.every((a) => typeof a[13] === "string" && a[13].length > 0)).toBe(true);
   });
 
   // ----------------------------------------------------------

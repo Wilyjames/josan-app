@@ -109,3 +109,78 @@ export function herkunftFelder(akteur, jetzt) {
     zugeordnetAm: jetzt || new Date().toISOString(),
   };
 }
+
+// ============================================================
+//  F2 · 28.09.2026 — TROIS COUCHES DE VÉRITÉ, JAMAIS MÉLANGÉES.
+//
+//  « Tout fait porte sa couche : Plan, Befund, Beleg. Toute valeur porte sa
+//  provenance : source, auteur, heure, version. Une couche n'écrase jamais une
+//  couche inférieure en silence, une couche supérieure ne se déduit jamais
+//  d'une inférieure. »
+//
+//  Ce que le diagnostic a mesuré, phrase trois : une croix au plan fabrique un
+//  LN `akzeptiert` sans document (`ln/logic.js:127`) ; un bouton accepte une
+//  photo jamais ouverte (`App.jsx:9580`) ; une sortie de stock vaut
+//  consommation. Chaque fois, une couche SUPÉRIEURE est déduite d'une
+//  INFÉRIEURE, et personne ne peut plus dire d'où le fait vient.
+//
+//  Ce que la phase A pose, et rien de plus : LA FORME, et la règle qui refuse
+//  une pose sans source ni auteur. Les écrans ne changent pas ici.
+//
+//  Attention au mot : `schicht` est la COUCHE (Plan / Befund / Beleg), pas la
+//  Schicht de travail. C'est le vocabulaire du concept, on ne le renomme pas.
+// ============================================================
+
+/** Les trois couches, de la plus basse à la plus haute. L'ordre EST la règle :
+ *  c'est lui qui dit ce qui se déduit de quoi (rien, vers le haut). */
+export const HERKUNFT_SCHICHTEN = ["plan", "befund", "beleg"];
+export const herkunftSchichtRang = (s) => HERKUNFT_SCHICHTEN.indexOf(String(s || "").toLowerCase());
+export const istHerkunftSchicht = (s) => herkunftSchichtRang(s) >= 0;
+
+export const HERKUNFT_OHNE_SCHICHT = "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.";
+export const HERKUNFT_OHNE_QUELLE = "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.";
+export const HERKUNFT_OHNE_AUTOR = "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.";
+
+/** La forme UNIQUE d'une provenance. Les champs absents restent vides : on ne
+ *  remplit ni l'auteur ni l'heure par déduction (n°450, « un inconnu montré
+ *  comme un fait »). */
+export function herkunftForm({ schicht = "", quelle = "", autor = "", zeit = "", version = "" } = {}) {
+  return {
+    schicht: String(schicht || "").toLowerCase(),
+    quelle: String(quelle || "").trim(),
+    autor: String(autor || "").trim(),
+    zeit: String(zeit || "").trim(),
+    version: String(version || "").trim(),
+  };
+}
+
+/**
+ *  LA PORTE. Rend `{ ok, grund }` — et un refus dit toujours son motif.
+ *
+ *  Ce qui est refusé : une valeur de couche SUPÉRIEURE (`befund`, `beleg`)
+ *  posée sans `quelle` ni `autor`. Un `plan` n'exige pas de source : le plan
+ *  est ce que la maison décide, il ne prouve rien et ne prétend rien prouver.
+ *  Un `befund` dit ce qui a eu lieu, un `beleg` le prouve : sans « qui l'a dit
+ *  et d'où », ce n'est pas un constat, c'est une supposition portant un nom de
+ *  constat — exactement ce que F2 ferme.
+ */
+export function herkunftPruefen(h) {
+  const f = herkunftForm(h || {});
+  if (!istHerkunftSchicht(f.schicht)) return { ok: false, grund: HERKUNFT_OHNE_SCHICHT };
+  if (f.schicht === "plan") return { ok: true, grund: "" };
+  if (!f.quelle) return { ok: false, grund: HERKUNFT_OHNE_QUELLE };
+  if (!f.autor) return { ok: false, grund: HERKUNFT_OHNE_AUTOR };
+  return { ok: true, grund: "" };
+}
+
+/** Cette pose écrase-t-elle une couche INFÉRIEURE en silence ? Rend `true`
+ *  quand la nouvelle couche est plus basse ou égale : l'appelant doit alors
+ *  montrer l'écart plutôt que de remplacer (Wortlaut 155, « tout écart doit
+ *  être VISIBLE, jamais résolu en silence »). Une couche inconnue ne décide
+ *  rien : la question ne se pose pas, on répond `false`. */
+export function herkunftUeberschreibtNachUnten(alt, neu) {
+  const a = herkunftSchichtRang(alt && alt.schicht);
+  const n = herkunftSchichtRang(neu && neu.schicht);
+  if (a < 0 || n < 0) return false;
+  return n <= a;
+}

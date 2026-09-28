@@ -4,6 +4,7 @@ import { clean, isX, normTel, slug, fmtH } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze } from "./woche.js";
+import { matNormalisieren } from "./atws.js";
 import { funktionAnzeige, funktionenTeilen } from "./funktionen.js";
 
 // ---------- Excel Import (liest auch A=Ansprechpartner, R=Treffpunkt) ----------
@@ -55,8 +56,16 @@ export function parseWorkbook(wb){
         cur.pers.push(row);}
       else if(cur&&mk==="A"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].ap=pickVal(ws,b,r,"Ansprechpartner");}}
       else if(cur&&mk==="R"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].tp=pickVal(ws,b,r,"Treffpunkt");}}
+      // Update 15 (28.09.2026, clause 220) : la ligne M gagne DEUX offsets
+      // libres — b+2 = nombre de Box (ATWS seulement), b+3 = unité. L'unité
+      // n'avait jamais été exportée : « 130 m » revenait « 130 » d'un
+      // aller-retour Excel, et la recette de l'update 15 demande que LES DEUX
+      // valeurs restent. `matNormalisieren` tranche la question « est-ce un
+      // ATWS ? » une seule fois — un « 4 Box » tapé sur une Erdungsgarnitur
+      // n'entre pas dans le modèle.
       else if(cur&&mk==="M"){for(let d=0;d<7;d++){const b=2+d*9;const nm=vv(ws,b,r);
-        if(nm)cur.mat.push({tag:d,name:nm,menge:vv(ws,b+1,r),status:vv(ws,b+4,r),standort:vv(ws,b+5,r)});}}
+        if(nm)cur.mat.push(matNormalisieren({tag:d,name:nm,menge:vv(ws,b+1,r),boxen:vv(ws,b+2,r),
+          einheit:vv(ws,b+3,r),status:vv(ws,b+4,r),standort:vv(ws,b+5,r)}));}}
       else if(cur&&mk==="G"){for(let d=0;d<7;d++){const b=2+d*9;const rv=pickVal(ws,b,r,"Rechnung / Ref.");
         if(rv&&!cur.rechnr)cur.rechnr=clean(rv);}}
       else if(cur&&mk==="S"){for(let d=0;d<7;d++){const b=2+d*9;
@@ -158,7 +167,13 @@ export function exportWorkbook(data){
       S(`A${r}`,"R");S(addr(2,r),"Treffpunkt");
       for(let d=0;d<7;d++){const D=b.days[d];if(D.tp)S(addr(2+d*9+4,r),D.tp);}r++;
       if(b.mat.length){S(`A${r}`,"MK");r++;
-        b.mat.forEach(mt=>{S(`A${r}`,"M");const c=2+mt.tag*9;S(addr(c,r),mt.name);S(addr(c+1,r),mt.menge);S(addr(c+4,r),mt.status);S(addr(c+5,r),mt.standort);r++;});}
+        // Update 15 : c+2 = Box (jamais écrit pour un article non ATWS, le
+        // modèle ne porte alors pas le champ), c+3 = unité. `S` n'écrit rien
+        // pour une valeur vide : une position ancienne produit la même ligne
+        // qu'avant, cellule pour cellule.
+        b.mat.forEach(mt=>{S(`A${r}`,"M");const c=2+mt.tag*9;S(addr(c,r),mt.name);S(addr(c+1,r),mt.menge);
+          S(addr(c+2,r),mt.boxen==null?"":mt.boxen);S(addr(c+3,r),mt.einheit||"");
+          S(addr(c+4,r),mt.status);S(addr(c+5,r),mt.standort);r++;});}
       S(`A${r}`,"G");S(addr(2,r),"Rechnung / Ref.");
       if(clean(b.rechnr||""))for(let d=0;d<7;d++){const D=b.days[d];
         if(D.uhrzeit||D.kunde||D.anr)S(addr(2+d*9+4,r),clean(b.rechnr));}r++;

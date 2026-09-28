@@ -24,6 +24,12 @@
 import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
+// F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
+// semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
+// une semaine passée par le backend tables ne doit pas perdre en silence ce
+// que la porte d'écriture vient de poser (la leçon de U0.1, l.180 plus bas).
+import { abgeleiteteSid } from "../../lib/schichtId.js";
+import { matNormalisieren, istAtws, boxenZahl } from "../../lib/atws.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -169,6 +175,15 @@ export function weekToRows(week) {
         notiz: JSON.stringify({ v2kv: {
           monday: week.monday, bi, t: d,
           addr: b.addr || "", rechnr: b.rechnr || "", titel,
+          // F1 : `sid` de CETTE Schicht, et `bsid` les sept identifiants du
+          // Kasten. Les tables ne modélisent que les jours OCCUPÉS ; sans
+          // `bsid`, un jour encore vide perdrait l'identité posée à la
+          // création, et la retrouverait neuve le jour où on le planifie —
+          // le contraire exact de ce que F1 demande. `bsid` est redondant
+          // d'une Schicht à l'autre du même Kasten, comme `addr` et `titel`
+          // le sont déjà.
+          sid: D.sid || "",
+          bsid: (b.days || []).map((x) => (x && x.sid) || ""),
           uhrzeit: D.uhrzeit || "", kunde: D.kunde || "", anr: D.anr || "",
           ln: D.ln || "", lo: D.lo || "", re: D.re || "",
           status: D.status || "", kritisch: D.kritisch || "",
@@ -187,7 +202,14 @@ export function weekToRows(week) {
             if (x.zweitfunktion) { while (a.length < 6) a.push(""); a.push(x.zweitfunktion); }
             return a;
           }),
-          m: matTag.map((m) => [m.name, m.menge, m.status, m.standort, m.einheit || ""]),
+          // Update 15 : index 5 = `boxen`, posé seulement pour un ATWS qui en
+          // porte — même doctrine que packWeek (index 9 du tableau `m`).
+          m: matTag.map((m) => {
+            const a = [m.name, m.menge, m.status, m.standort, m.einheit || ""];
+            const bx = istAtws(m) ? boxenZahl(m.boxen) : null;
+            if (bx != null) a.push(bx);
+            return a;
+          }),
         } }),
         // Dérivés pour zuweisungen / material (pas des colonnes de schichten) :
         _zuweisungen: persTag.map((pd, pi) => {
@@ -232,20 +254,32 @@ export function rowsToWeek(tag, schichtRows) {
   const monday = parsed.map((x) => x.monday).find(Boolean) || null;
   const blocks = [];
   for (const x of parsed) {
-    const b = (blocks[x.bi] = blocks[x.bi] || { ...emptyBlock(), pers: [], mat: [] });
+    const neu = !blocks[x.bi];
+    if (neu) blocks[x.bi] = { ...emptyBlock(), pers: [], mat: [] };
+    const b = blocks[x.bi];
+    // F1 : un Kasten reconstruit depuis les tables est DÉTERMINISTE. `emptyBlock`
+    // pose des identifiants neufs (c'est sa charge : une cellule qui naît) ;
+    // ici rien ne naît, on relit. Le pont de migration sert de base, `bsid` le
+    // recouvre quand la semaine en porte un.
+    if (neu) b.days = b.days.map((D, i) => ({ ...D, sid: abgeleiteteSid(tag, x.bi, i) }));
+    if (Array.isArray(x.bsid)) x.bsid.forEach((s, i) => { if (s && b.days[i]) b.days[i].sid = s; });
     b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
     b.titles[x.t] = x.titel || "";
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
       re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap,
-      pnr: x.pnr || "", shareId: x.shareId || "", sap: x.sap || "" };
+      pnr: x.pnr || "", shareId: x.shareId || "", sap: x.sap || "",
+      sid: x.sid || (b.days[x.t] && b.days[x.t].sid) || abgeleiteteSid(tag, x.bi, x.t) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
         abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "",
         zweitfunktion: row[6] || "" };
     });
-    (x.m || []).forEach((m) => b.mat.push({ tag: x.t, name: m[0], menge: m[1],
-      status: m[2], standort: m[3], einheit: m[4] || "" }));
+    (x.m || []).forEach((m) => b.mat.push(matNormalisieren({ tag: x.t, name: m[0], menge: m[1],
+      status: m[2], standort: m[3], einheit: m[4] || "",
+      // Update 15 : `boxen` n'est restitué que s'il a été enregistré, et
+      // `matNormalisieren` l'efface si l'article n'est pas un ATWS.
+      ...(m.length > 5 && m[5] !== "" && m[5] != null ? { boxen: m[5] } : {}) })));
   }
   // Les trous d'index de blocks (blocs sans aucun jour occupé) sont retirés.
   return { tag, monday, blocks: blocks.filter(Boolean) };
