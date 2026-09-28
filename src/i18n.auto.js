@@ -1,6 +1,20 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 28.09.2026 — UPDATE 14, n°461 (c) : le refus d'écriture nomme enfin la donnée (lib/kollisionsText.js).
+    "Finanzen": "Finances",
+    "Ist-Zeiten": "Heures réelles",
+    "Verfügbarkeit": "Disponibilité",
+    "Interne Post": "Courrier interne",
+    "Baustellen-Hinweise": "Consignes de chantier",
+    "PSA-Quittungen": "Quittances EPI",
+    "Rechnungsausgang-Register": "Registre des factures sortantes",
+    "Wochen-Bestätigung": "Confirmation de la semaine",
+    "Kraftstoff-Woche": "Carburant de la semaine",
+    "Disposition-Zugänge": "Accès dispatching",
+    "Nachweise & Qualifikationen": "Justificatifs & qualifications",
+    "Lesebestätigungen am Schwarzen Brett": "Accusés de lecture du tableau d'affichage",
+    "WhatsApp-Versand": "Envoi WhatsApp",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Aucun chemin de retour vers la dernière restauration",
     "Rückweg zur Wiederherstellung verloren": "Chemin de retour vers la restauration perdu",
@@ -7314,6 +7328,20 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push désactivé sur cet appareil",
   },
   "en": {
+  // 28.09.2026 — UPDATE 14, n°461 (c) : le refus d'écriture nomme enfin la donnée (lib/kollisionsText.js).
+    "Finanzen": "Finances",
+    "Ist-Zeiten": "Actual hours",
+    "Verfügbarkeit": "Availability",
+    "Interne Post": "Internal mail",
+    "Baustellen-Hinweise": "Site instructions",
+    "PSA-Quittungen": "PPE receipts",
+    "Rechnungsausgang-Register": "Outgoing invoice register",
+    "Wochen-Bestätigung": "Week confirmation",
+    "Kraftstoff-Woche": "Weekly fuel",
+    "Disposition-Zugänge": "Dispatch accounts",
+    "Nachweise & Qualifikationen": "Records & qualifications",
+    "Lesebestätigungen am Schwarzen Brett": "Read receipts on the notice board",
+    "WhatsApp-Versand": "WhatsApp dispatch",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "No way back to the last restore",
     "Rückweg zur Wiederherstellung verloren": "Way back to the restore lost",
@@ -14622,6 +14650,20 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push turned off for this device",
   },
   "tr": {
+  // 28.09.2026 — UPDATE 14, n°461 (c) : le refus d'écriture nomme enfin la donnée (lib/kollisionsText.js).
+    "Finanzen": "Finans",
+    "Ist-Zeiten": "Gerçekleşen saatler",
+    "Verfügbarkeit": "Uygunluk",
+    "Interne Post": "Kurum içi posta",
+    "Baustellen-Hinweise": "Şantiye talimatları",
+    "PSA-Quittungen": "KKD makbuzları",
+    "Rechnungsausgang-Register": "Giden fatura kaydı",
+    "Wochen-Bestätigung": "Hafta onayı",
+    "Kraftstoff-Woche": "Haftalık yakıt",
+    "Disposition-Zugänge": "Sevkiyat erişimleri",
+    "Nachweise & Qualifikationen": "Belgeler & yeterlilikler",
+    "Lesebestätigungen am Schwarzen Brett": "İlan panosu okundu bilgileri",
+    "WhatsApp-Versand": "WhatsApp gönderimi",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Son geri yüklemeye dönüş yolu yok",
     "Rückweg zur Wiederherstellung verloren": "Geri yüklemeye dönüş yolu kayboldu",
@@ -21930,6 +21972,20 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Bu cihazda anlık bildirim kapatıldı",
   },
   "pl": {
+  // 28.09.2026 — UPDATE 14, n°461 (c) : le refus d'écriture nomme enfin la donnée (lib/kollisionsText.js).
+    "Finanzen": "Finanse",
+    "Ist-Zeiten": "Godziny rzeczywiste",
+    "Verfügbarkeit": "Dostępność",
+    "Interne Post": "Poczta wewnętrzna",
+    "Baustellen-Hinweise": "Wskazówki dla budowy",
+    "PSA-Quittungen": "Pokwitowania ŚOI",
+    "Rechnungsausgang-Register": "Rejestr faktur wychodzących",
+    "Wochen-Bestätigung": "Potwierdzenie tygodnia",
+    "Kraftstoff-Woche": "Paliwo tygodnia",
+    "Disposition-Zugänge": "Dostępy dyspozycji",
+    "Nachweise & Qualifikationen": "Zaświadczenia & kwalifikacje",
+    "Lesebestätigungen am Schwarzen Brett": "Potwierdzenia przeczytania na tablicy ogłoszeń",
+    "WhatsApp-Versand": "Wysyłka WhatsApp",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Brak drogi powrotu do ostatniego przywrócenia",
     "Rückweg zur Wiederherstellung verloren": "Utracono drogę powrotu do przywrócenia",
@@ -29239,6 +29295,20 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Wyłączono push na tym urządzeniu",
   },
   "ro": {
+  // 28.09.2026 — UPDATE 14, n°461 (c) : le refus d'écriture nomme enfin la donnée (lib/kollisionsText.js).
+    "Finanzen": "Finanțe",
+    "Ist-Zeiten": "Ore efective",
+    "Verfügbarkeit": "Disponibilitate",
+    "Interne Post": "Poștă internă",
+    "Baustellen-Hinweise": "Indicații de șantier",
+    "PSA-Quittungen": "Chitanțe EIP",
+    "Rechnungsausgang-Register": "Registrul facturilor emise",
+    "Wochen-Bestätigung": "Confirmarea săptămânii",
+    "Kraftstoff-Woche": "Combustibil săptămânal",
+    "Disposition-Zugänge": "Accese dispecerat",
+    "Nachweise & Qualifikationen": "Documente & calificări",
+    "Lesebestätigungen am Schwarzen Brett": "Confirmări de citire la avizier",
+    "WhatsApp-Versand": "Trimitere WhatsApp",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Nicio cale de întoarcere la ultima restaurare",
     "Rückweg zur Wiederherstellung verloren": "Calea de întoarcere la restaurare a fost pierdută",

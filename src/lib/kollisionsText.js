@@ -67,6 +67,33 @@ const FESTE_SCHLUESSEL = {
   "state:dateien_status": "Dateien",
   "state:baustellenfotos": "Baustellen-Fotos",
   "state:anwesen": "Anwesenheit",
+  // 28.09.2026 · UPDATE 14, n°461 — LES VINGT CINQ CLEFS DU MIROIR ÉTAIENT
+  // MUETTES. `spiegelSchreiben` (App.jsx l. 1229) refusait vingt cinq clefs
+  // avec une seule et même phrase, qui n'en nommait aucune ; le relevé
+  // `docs/UPDATES-13/U14-blobs-contre-tables.md` (section 2) les liste. Cette
+  // table en connaissait sept. Les dix huit qui manquaient entrent ici, et
+  // AUCUNE N'EST INVENTÉE : chaque nom est celui que l'écran donne déjà à la
+  // donnée. La promesse du haut de table tient toujours — une clef hors table
+  // ne reçoit pas de nom, et le message se passe alors de nom (voir
+  // `kollisionsMeldung`), plutôt que de montrer « state:xyz ».
+  "state:msgs": "Nachrichten",
+  "state:ln": "Leistungsnachweise",
+  "state:finanzen": "Finanzen",
+  "state:qualis": "Nachweise & Qualifikationen",
+  "state:ist": "Ist-Zeiten",
+  "state:showroom": "Showroom",
+  "state:hinweise": "Baustellen-Hinweise",
+  "state:rechnreg": "Rechnungsausgang-Register",
+  "state:dispoprofiles": "Disposition-Zugänge",
+  "state:dispomsgs": "Interne Post",
+  "state:psaq": "PSA-Quittungen",
+  "state:verf": "Verfügbarkeit",
+  "state:wa": "WhatsApp-Versand",
+  "state:lohnabschluss": "Lohn-Freigabe",
+  "state:conf": "Wochen-Bestätigung",
+  "state:fuelwk": "Kraftstoff-Woche",
+  "state:brett": "Schwarzes Brett",
+  "state:brettack": "Lesebestätigungen am Schwarzen Brett",
 };
 
 /** Le nom lisible de ce qu'une entrée de la file contient. Rendu : `{text, roh}`
@@ -224,4 +251,34 @@ export function schreibFehlerSatz(fehler, basis) {
   const zusatz = fehler && fehler.serverStand ? serverStandSatz(fehler.serverStand) : "";
   if (!zusatz) return kopf;
   return kopf ? `${kopf} — ${zusatz}` : zusatz;
+}
+
+// ------------------------------------------------------------
+//  ⑥ LE REFUS DU MIROIR, QUI NOMME ENFIN LA DONNÉE.
+//
+//  28.09.2026 · UPDATE 14 (section 5, sixième point resté à trancher) ·
+//  n°461 (c).
+//
+//  CE QUI EXISTAIT. `spiegelSchreiben` (App.jsx l. 1229) porte vingt cinq
+//  clefs et sortait pour toutes la même phrase : « Ein anderes Gerät war
+//  schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird
+//  aktualisiert. » La personne apprenait qu'elle avait perdu quelque chose,
+//  sans jamais apprendre QUOI. Ce module savait déjà traduire une clef en
+//  nom (`schluesselText`, ci-dessus) et personne ne l'appelait là.
+//
+//  LA RÈGLE, la même que partout ici : on ne fabrique pas de nom. Une clef
+//  que la table ne connaît pas rend sa propre valeur brute — `schluesselText`
+//  le dit en rendant `text === roh`. Dans ce cas-là le message ne montre PAS
+//  « state:xyz », qui n'est pas une phrase : il reste exactement la phrase
+//  que la maison dit depuis le 06.08. Même convention que `schreibFehlerSatz`
+//  juste au-dessus : la phrase de base arrive déjà traduite, ce module ne la
+//  touche pas — deux bancs l'épinglent mot pour mot (n°428 l. 131).
+// ------------------------------------------------------------
+/** Le refus d'une écriture du miroir, la donnée nommée devant la phrase. */
+export function kollisionsMeldung(key, basis) {
+  const satz = String(basis == null ? "" : basis);
+  const s = schluesselText(key);
+  const benannt = !!s.roh && s.text !== s.roh;
+  if (!benannt) return satz;
+  return satz ? `„${s.text}“: ${satz}` : `„${s.text}“`;
 }

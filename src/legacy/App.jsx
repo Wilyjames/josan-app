@@ -58,7 +58,12 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
 import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
-import { schreibFehlerSatz, haltZeile, schluesselText, zeitText } from "../lib/kollisionsText.js";
+// 28.09.2026 · n°461 (c) — `kollisionsMeldung` entre EN TÊTE de cette liste :
+// le banc S97 (agenten-konf2-S97, l. 207) épingle la fin de cette ligne mot
+// pour mot, et c'est une règle — le miroir doit passer par le module pur.
+import { kollisionsMeldung, schreibFehlerSatz, haltZeile, schluesselText, zeitText } from "../lib/kollisionsText.js";
+// 28.09.2026 · UPDATE 14, n°461 — les deux clefs qui ne portent aucune saisie.
+import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 // 05.09.2026 · S10 — la file d'écriture qui se vide avant que la page ne meure.
 import { schreibFile } from "../lib/schreibfile.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
@@ -1226,10 +1231,63 @@ export default function App({account,onSignOut}={}){
   //  `spiegelSchreiben` RETOURNE désormais si l'écriture a tenu. Les appelants
   //  qui déclenchent quelque chose derrière peuvent — et doivent — attendre.
   // ============================================================
-  const spiegelSchreiben=useCallback((key,v)=>
+  // ============================================================
+  //  28.09.2026 · UPDATE 14 — DÉFAUT n°461 (a) : LE REFUS D'UNE PROJECTION
+  //  ANNONÇAIT UNE PERTE QUI N'AVAIT PAS EU LIEU.
+  //
+  //  Le relevé `docs/UPDATES-13/U14-blobs-contre-tables.md` (section 4, puis
+  //  section 5 rang 13) a compté les vingt cinq clefs du miroir : vingt et
+  //  une portent une saisie, deux n'en portent aucune. `state:conf` est
+  //  RECALCULÉE plus bas (l. 14358 à 14369) à partir de `state:conf2`,
+  //  `state:fuelwk` par `calcFuelWeek`. Elles partent SANS GESTE — la
+  //  première au seul affichage de la semaine — et un refus n'y perd rien.
+  //  Dire « deine Änderung wurde NICHT gespeichert » y était faux deux fois.
+  //
+  //  CE QUE FAIT LA RÉPARATION SILENCIEUSE : elle lâche la garde anti-écho,
+  //  relit la clef FRAÎCHE, repose dessus les seules entrées que ce
+  //  navigateur vient de changer (`projektionAufFrisch`, module pur), la
+  //  redépose, et remet l'état React sur la valeur réellement en magasin.
+  //  Aucun toast, une ligne `console.info`. Trois refus de suite et on
+  //  s'arrête : la projection se refera au prochain affichage, et un quatrième
+  //  essai ne serait plus une réparation mais une boucle.
+  //
+  //  Pour les vingt et une sources de vérité, RIEN NE CHANGE : toast,
+  //  `schreibMarkeVergessen`, relecture ciblée par `frischLesen` — c'est le
+  //  correctif n°460 du 28.09, que le banc n460 épingle.
+  // ============================================================
+  const projektionStillNeuLegen=useCallback(async(key,unser,opt)=>{
+    const o=opt||{};
+    for(let i=0;i<3;i++){
+      try{
+        schreibMarkeVergessen(key);                     // sans cela, la relecture serait sautée
+        const frisch=await sGet(key,{});
+        const neu=projektionAufFrisch(o.vorher,unser,frisch);
+        await sSet(key,neu);
+        if(o.anwenden)o.anwenden(neu);                  // l'écran montre ce qui est VRAIMENT en magasin
+        console.info("[projektion]",key,"— Kollision ohne Verlust: neu berechnet und still abgelegt");
+        return true;
+      }catch(e){
+        if(!istKollision(e)){console.warn("[projektion]",key,e);return false;}
+      }
+    }
+    console.warn("[projektion]",key,"— dreimal abgelehnt: wird bei der nächsten Anzeige neu berechnet");
+    schreibMarkeVergessen(key);
+    try{if(frischLesen.current)frischLesen.current({key});}catch{/* le filet des deux minutes reste */}
+    return false;
+  },[]);
+  const spiegelSchreiben=useCallback((key,v,opt)=>
     Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
       if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
-      toast(tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."),"err");
+      // n°461 (a) — une projection ne perd aucune saisie : elle se refait en
+      // silence, et la personne n'apprend pas une perte qui n'existe pas.
+      // Le `.catch` n'est pas décoratif : la réparation part sans être
+      // attendue, et une promesse rejetée sans preneur remonte en
+      // « unhandled rejection » — que la Diagnose compte comme une anomalie.
+      if(istProjektion(key)){projektionStillNeuLegen(key,v,opt).catch(x=>console.warn("[projektion]",key,x));return false;}
+      // n°461 (c) — et pour une vraie saisie, le refus NOMME la donnée. La
+      // phrase de la maison reste exactement celle du 06.08 ; `kollisionsMeldung`
+      // ne fait que poser le nom devant (module pur, banc n°461 ③).
+      toast(kollisionsMeldung(key,tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.")),"err");
       queryClient.invalidateQueries();
       // n°460 ③ — « Die Ansicht wird aktualisiert » DOIT ÊTRE VRAI. Les clés
       // brutes (`state:*`, `app:*`) ne sont pas des requêtes React Query :
@@ -1240,7 +1298,7 @@ export default function App({account,onSignOut}={}){
       schreibMarkeVergessen(key);                       // la garde anti-écho lâche prise
       try{if(frischLesen.current)frischLesen.current({key});}catch{/* le filet reste */}
       return false;
-    }),[toast]);
+    }),[toast,projektionStillNeuLegen]);
   // Urlaub/Krank vivent dans state:antraege, qui n'a pas de repository : ce
   // setter est leur SEUL écrivain. Sans invalidation ciblée ici, les écrans qui
   // les lisent (Lohn → « antraege », Verwaltung) attendaient le balayage global
@@ -1253,9 +1311,17 @@ export default function App({account,onSignOut}={}){
     const ok=spiegelSchreiben("state:antraege",v);
     queryClient.invalidateQueries({queryKey:["antraege"]});return ok;};
   const setHinweise=(v)=>{setHinweiseS(v);spiegelSchreiben("state:hinweise",v);};
-  const setConf=(v)=>{setConfS(v);spiegelSchreiben("state:conf",v);
+  // n°461 (a) — PROJECTION. `confAnwenden` est le geste d'affichage, séparé de
+  // l'écriture : la réparation silencieuse doit pouvoir le refaire sur la
+  // valeur que le magasin porte VRAIMENT, sans repasser par le réseau.
+  const confAnwenden=(v)=>{setConfS(v);
     setBestaetigungsTor({conf:v}); // la porte voit la projection v1 fraîche
     queryClient.invalidateQueries({queryKey:["bestaetigung"]});}; // P2 : tri-état à jour (Wochenboard/MA)
+  const setConf=(v)=>{confAnwenden(v);
+    // `conf` est la valeur sur laquelle cette projection-ci a été bâtie : sans
+    // elle, la réparation ne saurait pas distinguer ce que NOUS avons changé
+    // de ce qui traînait déjà (module `lib/projektionen.js`).
+    spiegelSchreiben("state:conf",v,{vorher:conf,anwenden:confAnwenden});};
   const setWaState=(v)=>{setWaStateS(v);spiegelSchreiben("state:wa",v);};
   const setMsgs=(v)=>{setMsgsS(v);spiegelSchreiben("state:msgs",v);};
   const setLohn=(v)=>{setLohnS(v);spiegelSchreiben("state:lohn",v);};
@@ -1264,7 +1330,10 @@ export default function App({account,onSignOut}={}){
   // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
   const setFin=(v)=>{setFinS(v);spiegelSchreiben("state:finanzen",v);
     queryClient.invalidateQueries({queryKey:["fin"]});};
-  const setFuelwk=(v)=>{setFuelwkS(v);spiegelSchreiben("state:fuelwk",v);};
+  // n°461 (a) — PROJECTION, même traitement : `calcFuelWeek` (lib/geld.js
+  // l. 429) la redéduit des relevés, donc un refus ne perd aucune saisie.
+  const setFuelwk=(v)=>{setFuelwkS(v);
+    spiegelSchreiben("state:fuelwk",v,{vorher:fuelwk,anwenden:setFuelwkS});};
   const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
   const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
   const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);};
@@ -1272,8 +1341,26 @@ export default function App({account,onSignOut}={}){
   const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
   const setIst=(v)=>{setIstS(v);spiegelSchreiben("state:ist",v);};
   const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
-  const setBrett=(v)=>{setBrettS(v);spiegelSchreiben("state:brett",v);};
-  const setBrettAck=(v)=>{setBrettAckS(v);spiegelSchreiben("state:brettack",v);};
+  // ============================================================
+  //  28.09.2026 · UPDATE 14 — n°461 (b) : DEUX VESTIGES QUI S'ÉCRIVAIENT
+  //  ENCORE.
+  //
+  //  `state:brett` et `state:brettack` sont l'ancien Schwarzes Brett. Plus
+  //  aucun écran de production ne les écrit : le relevé U14 (section 2, deux
+  //  dernières lignes, puis section 4) a compté UN seul écrivain, le semis de
+  //  démonstration, et UN seul lecteur, `migriereVomLegacy`
+  //  (modules/anschlaege/repository.js l. 342), qui les recopie une fois vers
+  //  `state:anschlaege` sans jamais les réécrire. La migration
+  //  `20260912230000` les déclare morts à sa ligne 41.
+  //
+  //  Ils sortent donc de la liste des miroirs : ces deux setters ne touchent
+  //  plus que l'état React. Le seul écrivain restant, le semis de démo, écrit
+  //  par `sSet` DIRECTEMENT et le dit sur place (`useDemo`, plus bas) — il en
+  //  a besoin parce que `migriereVomLegacy` relit la clef dans le magasin, pas
+  //  dans React.
+  // ============================================================
+  const setBrett=(v)=>{setBrettS(v);};
+  const setBrettAck=(v)=>{setBrettAckS(v);};
   const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
   const setAnwesen=(v)=>{setAnwesenS(v);spiegelSchreiben("state:anwesen",v);};
   // ============================================================
@@ -1792,7 +1879,16 @@ export default function App({account,onSignOut}={}){
     const nd={weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)};
     setData(nd);setWi(d.weeks.length>1?1:0);await persistAll(nd);
     const S=d.demoStates||{};
-    setAntraege(S.antraege||[]);setMsgs(S.msgs||[]);setBrett(S.brett||[]);setBrettAck(S.brettack||{});
+    setAntraege(S.antraege||[]);setMsgs(S.msgs||[]);
+    // n°461 (b) — LE SEMIS DE DÉMO EST LE DERNIER ÉCRIVAIN DES DEUX VESTIGES.
+    // `setBrett`/`setBrettAck` ne posent plus que l'état React (voir le bloc
+    // au-dessus d'eux, l. 1275). Or `migriereVomLegacy` relit ces deux clefs
+    // DANS LE MAGASIN : sans ces deux `sSet`, la démo du Schwarzes Brett
+    // n'aurait plus rien à migrer. C'est la seule écriture qui reste, et elle
+    // est ici, en clair, au lieu d'être cachée dans un miroir de production.
+    const dBrett=S.brett||[],dBrettAck=S.brettack||{};
+    setBrett(dBrett);setBrettAck(dBrettAck);
+    await sSet("state:brett",dBrett);await sSet("state:brettack",dBrettAck);
     setLnState(S.ln||{});setIst(S.ist||{});setVerf(S.verf||{});setAnwesen(S.anwesen||{});setPsaq(S.psaq||{});
     setQualis(S.qualis||[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
