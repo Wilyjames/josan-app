@@ -5249,3 +5249,25 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    marqué « vorläufig » à l'écran et dans les Stammdaten, avec date d'effet,
    jusqu'à ce que Wilfrid le confirme mot pour mot ; aucun de ces chiffres
    ne déclenche une réservation, qui reste exclue.]
+
+« les reponses peuvent se tromper..donc verifie au prealable » puis « correction : Proposition de départ, à valider par JOSAN : signaler un candidat dès 400 km ou 3h 00min aller simple, avec au moins deux jours consécutifs ; recommander le logement si son coût total est inférieur d'au moins 15 % aux trajets répétés. La distance déclenche un examen, pas une réservation. Chambre individuelle par défaut ; partage seulement après accord explicite et vérification des horaires/capacités. Aucun plafond officiel en €/nuit n'est présent dans les pièces : il doit être fixé par JOSAN avant toute réservation automatique, qui reste de toute façon exclue du concept. » (29.09.2026, Wilfrid, CEO)
+
+[→ (223 bis) LES RÉPONSES SE VÉRIFIENT AVANT DE DEVENIR DES RÈGLES, ET LE
+   SEUIL DU LOGEMENT EST CORRIGÉ. Vérification faite contre le dépôt et les
+   pièces, réponse par réponse. 23 : `betragVorschlag` existe
+   (kraftstoff/logic.js l. 305, la réponse citait 291) et l'état
+   « freigegeben » d'une demande de carburant existe : la règle « le Tankgeld
+   approuvé fait foi » est réalisable. 24 : la règle de pause vit à
+   lohn.js l. 614 (30 dès 5 h, 45 dès 9 h, 60 dès 10 h) : exact. 25, 26,
+   27, 29, 30 : conformes aux relevés D6-D11, D3 et D5. 28 : BAE = 250 et
+   BED = 400 sont déjà les paires que la Dispo écrivait (funktionen.js,
+   SA/BAE, SA/BED) : exact ; LA = Langsamfahrstelle est cohérent avec le
+   catalogue matériel (`lf_signale`, Set Lf-Signalisierung) mais reste une
+   lecture, à confirmer par la Dispo ; « Helfer » est AMBIGU dans la maison
+   elle-même (« HELFER FA » → 375 HIB dans les anciennes écritures, la paire
+   HELFER/BAE → 200 ARB) : la réponse a raison d'exiger la précision avant
+   codification et paie. 31 : règle de conduite, cohérente avec le relevé D1.
+   42 : exact mot pour mot, c'est la clause 55 du 04.08 et ln/logic.js
+   l. 71 à 75. 43 : valeurs proposées, corrigées par Wilfrid à 400 km ou
+   3 h 00 aller simple, deux jours consécutifs, 15 % ; elles entrent comme
+   réglages datés, marqués « vorläufig » jusqu'à confirmation explicite.]

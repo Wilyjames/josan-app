@@ -14,7 +14,17 @@
 //  ré-écrit `state:dokumentationen` avec `{ eintraege: [], zaehler }` pour que
 //  « la maison neuve ne puisse citer aucune pièce ancienne, et que le prochain
 //  numéro qu'elle émettra soit le suivant, jamais un déjà sorti » (clause 209).
-//  Le registre des Akten suit la même forme et attend le même traitement mixte.
+//  LE COMPTEUR VIT LÀ-BAS, PAS ICI (29.09.2026, gardes de la sortie d'usine).
+//  Un magasin mixte de plus aurait exigé une table « référence » de plus au
+//  second étage (banc wache2, « ce qui reste au premier étage a une maison au
+//  second »). Le carnet à souches des documentations EST cette maison : ses
+//  compteurs sont indexés par « <service>|<année> », survivent à la sortie
+//  d'usine et ont leur table (`dokumentation_nummernkreise`, classe
+//  référence). Le compteur des AKTE y entre donc sous « akte|<année> ». Le
+//  registre `state:akten` ne porte que des ENTRÉES (saisie, vidée en entier
+//  par la sortie d'usine). `aktenRegisterAus` et `aktenRegisterZurueck`, plus
+//  bas, font la couture entre les deux magasins ; le reste de ce fichier
+//  raisonne sur le registre recousu `{ eintraege, zaehler }`.
 //
 //  LA GRAPPE, ET POURQUOI JAMAIS LE KUNDE. `baustellenRegister`
 //  (modules/projekte/logic.js) fusionne deux entrées dès qu'elles partagent un
@@ -52,9 +62,43 @@ export const normAktenRegister = (r) => ({
  *  l'appelant ne l'écrit que s'il garde l'entrée. */
 export function naechsteAkteNummer(register, jahr) {
   const A = normAktenRegister(register);
-  const k = String(jahr || new Date().getFullYear());
+  const j = String(jahr || new Date().getFullYear());
+  const k = zaehlerSchluessel(j);
   const n = (Number(A.zaehler[k]) || 0) + 1;
-  return { nummer: `AKTE-${k}-${String(n).padStart(4, "0")}`, zaehlerKey: k, n };
+  return { nummer: `AKTE-${j}-${String(n).padStart(4, "0")}`, zaehlerKey: k, n };
+}
+
+/** La clé du compteur des AKTE dans le carnet à souches des documentations :
+ *  « akte|<année> », le même tiret vertical que « <service>|<année> ». */
+export const AKTE_ZAEHLER_DIENST = "akte";
+export const zaehlerSchluessel = (jahr) => `${AKTE_ZAEHLER_DIENST}|${String(jahr)}`;
+const istAkteZaehler = (k) => String(k).startsWith(AKTE_ZAEHLER_DIENST + "|");
+
+/**
+ *  LA COUTURE ENTRE LES DEUX MAGASINS (lecture). Rend le registre recousu
+ *  `{ eintraege, zaehler }` à partir de `state:akten` (les entrées) et du
+ *  carnet `state:dokumentationen` (dont on ne prend que les compteurs
+ *  « akte|… »). Pur : aucune I/O, c'est la porte qui lit les deux clés.
+ */
+export function aktenRegisterAus(aktenState, dokState) {
+  const eintraege = normAktenRegister(aktenState).eintraege;
+  const zaehler = {};
+  const dz = dokState && dokState.zaehler && typeof dokState.zaehler === "object" ? dokState.zaehler : {};
+  for (const [k, v] of Object.entries(dz)) if (istAkteZaehler(k)) zaehler[k] = v;
+  return { eintraege, zaehler };
+}
+
+/**
+ *  LA COUTURE (écriture). Rend ce que la porte doit écrire dans CHAQUE magasin :
+ *  `akten` = les entrées seules, `dok` = le carnet reçu avec les compteurs
+ *  « akte|… » du registre posés par-dessus, sans toucher aux autres services.
+ */
+export function aktenRegisterZurueck(register, dokState) {
+  const A = normAktenRegister(register);
+  const dok = dokState && typeof dokState === "object" ? dokState : {};
+  const zaehler = { ...(dok.zaehler && typeof dok.zaehler === "object" ? dok.zaehler : {}) };
+  for (const [k, v] of Object.entries(A.zaehler)) if (istAkteZaehler(k)) zaehler[k] = v;
+  return { akten: { eintraege: A.eintraege }, dok: { ...dok, eintraege: Array.isArray(dok.eintraege) ? dok.eintraege : [], zaehler } };
 }
 
 /**

@@ -53,7 +53,7 @@ describe("UNITÉ · le compteur est CELUI DE LA MAISON", () => {
     const leer = normAktenRegister(null);
     expect(leer).toEqual({ eintraege: [], zaehler: {} });
     const a = naechsteAkteNummer(leer, "2026");
-    expect(a).toEqual({ nummer: "AKTE-2026-0001", zaehlerKey: "2026", n: 1 });
+    expect(a).toEqual({ nummer: "AKTE-2026-0001", zaehlerKey: "akte|2026", n: 1 });
     // La forme rendue est LA MÊME que `naechsteNummer` de la Dokumentation —
     // c'est elle qu'on réutilise, pas une seconde arithmétique.
     const d = naechsteNummer(normArchiv(null), "lohn", "2026");
@@ -65,7 +65,7 @@ describe("UNITÉ · le compteur est CELUI DE LA MAISON", () => {
     const r1 = akteKonsolidieren(null, { gruppe: { baustelle: "A", anrs: ["A-1"] }, jetzt: JETZT }).register;
     const r2 = akteKonsolidieren(r1, { gruppe: { baustelle: "B", anrs: ["A-2"] }, jetzt: JETZT }).register;
     expect(r2.eintraege.map((e) => e.nummer)).toEqual(["AKTE-2026-0001", "AKTE-2026-0002"]);
-    expect(r2.zaehler).toEqual({ 2026: 2 });
+    expect(r2.zaehler).toEqual({ "akte|2026": 2 });
   });
 
   it("③ la clé de grappe est celle du registre — nom, A-Nr, Projekt-Nr, JAMAIS le Kunde", () => {
@@ -94,7 +94,7 @@ describe("UNITÉ · deux consolidations, un seul dossier", () => {
     const zwei = akteKonsolidieren(eins.register, { gruppe, kunde: "DB InfraGO", jetzt: JETZT });
     expect(zwei.neu).toBe(false);
     expect(zwei.eintrag.nummer).toBe(eins.eintrag.nummer);
-    expect(zwei.register.zaehler).toEqual({ 2026: 1 });
+    expect(zwei.register.zaehler).toEqual({ "akte|2026": 1 });
     expect(zwei.register.eintraege).toHaveLength(1);
   });
 
@@ -115,7 +115,7 @@ describe("UNITÉ · deux consolidations, un seul dossier", () => {
     expect(beide.mehrdeutig).toEqual(["AKTE-2026-0001", "AKTE-2026-0002"]);
     expect(beide.eintrag).toBeNull();
     expect(beide.register.eintraege).toHaveLength(2);
-    expect(beide.register.zaehler).toEqual({ 2026: 2 });
+    expect(beide.register.zaehler).toEqual({ "akte|2026": 2 });
   });
 
   it("⑧ akteKandidaten et akteFuerGruppe lisent sans rien écrire", () => {
@@ -135,7 +135,7 @@ describe("UNITÉ · corrigeable tant que rien n'est sorti", () => {
     expect(k.ok).toBe(true);
     expect(k.register.eintraege[0].nummer).toBe("AKTE-2026-0042");
     // Le compteur ne recule pas : le numéro abandonné ne se réémet jamais.
-    expect(k.register.zaehler).toEqual({ 2026: 1 });
+    expect(k.register.zaehler).toEqual({ "akte|2026": 1 });
   });
 
   it("⑩ une pièce sortie verrouille le numéro, et le refus DIT SON MOTIF", () => {
@@ -180,7 +180,32 @@ describe("CHAÎNE · depuis de vraies semaines, par le registre des chantiers", 
     for (const tour of [1, 2, 3]) {
       for (const g of gruppen) r = akteKonsolidieren(r, { gruppe: g, jetzt: JETZT }).register;
       expect(r.eintraege, `tour ${tour}`).toHaveLength(2);
-      expect(r.zaehler, `tour ${tour}`).toEqual({ 2026: 2 });
+      expect(r.zaehler, `tour ${tour}`).toEqual({ "akte|2026": 2 });
     }
+  });
+});
+
+// ------------------------------------------------------------
+//  29.09.2026 — LE COMPTEUR VIT DANS LE CARNET DES DOCUMENTATIONS.
+//  Les gardes de la sortie d'usine (wache2) exigent qu'un champ qui SURVIT au
+//  premier étage ait une maison au second. Un magasin mixte `state:akten`
+//  n'en avait pas ; le carnet `state:dokumentationen` en a une
+//  (`dokumentation_nummernkreise`, référence). Le compteur des AKTE y entre
+//  sous « akte|<année> », et `state:akten` ne porte plus que des entrées.
+// ------------------------------------------------------------
+describe("⑥ la couture entre state:akten (entrées) et state:dokumentationen (compteur)", () => {
+  it("lecture : les entrées viennent d'un magasin, les compteurs « akte|… » de l'autre, rien d'autre", async () => {
+    const { aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren } = await import("../akte.js");
+    const dok = { eintraege: [{ id: "DOK-2026-VW-0001-v1" }], zaehler: { "verwaltung|2026": 1, "akte|2026": 3 } };
+    const akten = { eintraege: [{ nummer: "AKTE-2026-0003", schluessel: ["n:x"] }], zaehler: { "akte|2026": 99 } };
+    const r = aktenRegisterAus(akten, dok);
+    expect(r).toEqual({ eintraege: [{ nummer: "AKTE-2026-0003", schluessel: ["n:x"] }], zaehler: { "akte|2026": 3 } });
+    // Le compteur de l'autre magasin (99) n'est PAS lu : la vérité est au carnet.
+    const k = akteKonsolidieren(r, { gruppe: { baustelle: "Neu", namen: [], anrs: ["A1"], pnrs: [] }, jetzt: new Date("2026-09-29T00:00:00.000Z") });
+    expect(k.eintrag.nummer).toBe("AKTE-2026-0004");
+    const z = aktenRegisterZurueck(k.register, dok);
+    expect(z.akten).toEqual({ eintraege: k.register.eintraege });
+    expect(z.dok.zaehler).toEqual({ "verwaltung|2026": 1, "akte|2026": 4 });
+    expect(z.dok.eintraege).toEqual(dok.eintraege);   // les documentations ne bougent pas
   });
 });

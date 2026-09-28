@@ -241,6 +241,9 @@ export async function globalDemoDeaktivieren(akteur, rolle) {
 //  · MIXTE    : garder la config DANS le magasin, vider ses opérations
 // ============================================================
 export const KOMPLETT_LEEREN = [
+  // 29.09.2026 — F1 : les dossiers AKTE sont de la saisie ; leur compteur vit
+  // dans `state:dokumentationen.zaehler` (clés « akte|<année> ») et survit là.
+  "state:akten",
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",
@@ -580,6 +583,14 @@ export async function werksReset(akteur, rolle, grund) {
   // ============================================================
   const dok = await sGet("state:dokumentationen", {});
   await sSet("state:dokumentationen", { eintraege: [], zaehler: (dok && dok.zaehler) || {} });
+  // 29.09.2026 — F1 (concept 219, décision 3) : le COMPTEUR des numéros de
+  //  dossier AKTE vit dans CE carnet à souches, sous les clés « akte|<année> »
+  //  (lib/akte.js) : il survit donc ici, avec ceux des documentations, et
+  //  aucune table neuve n'est à loger au second étage. Le registre
+  //  `state:akten`, lui, ne porte que des ENTRÉES : il est vidé en entier
+  //  (KOMPLETT_LEEREN). Un numéro d'AKTE sort de la maison sur une Checkliste,
+  //  une Kontrolle ou un LNW ; un compteur remis à zéro en redistribuerait un
+  //  déjà parti.
   // 12.09.2026 — DECISION DE WILFRID : « les forfaits de couts restent, les
   //  factures et les depenses partent ». Le tiroir des finances etait jusqu'ici
   //  vide EN ENTIER, et la grille des forfaits partait avec le reste — non
