@@ -23,6 +23,8 @@
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
+// 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
+import { backendFuer } from "../../data/backendFlag.js";
 import { herkunftFelder } from "../../lib/herkunft.js";
 import { isoDay, berlinDatum } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -278,13 +280,15 @@ export const VERWALTUNG_KEY = "state:verwaltung";
 // garde des documents que ce qui sert à planifier : type, dates, statut.
 export const PERSONALAKTE_KEY = "state:personalakte";
 
+// 28.09.2026 (F3) — CE LEVIER ETAIT UN LEVIER PEINT. Il rendait `"kv"` en dur,
+// donc `app_config.read_from.verwaltung` ne commandait rien : poser le domaine
+// à `tables` depuis System-Health n'avait aucun effet, et personne ne pouvait
+// le savoir en lisant l'écran. Il passe par `backendFuer`, comme chat,
+// kraftstoff, ln et notifications — défaut par défaut inchangé (`kv`), la
+// migration du 12.09 posant elle-même `verwaltung` à `kv` dans `app_config`.
 export function verwaltungBackend() {
   if (DEMO) return "kv";
-  try {
-    // Le drapeau LOCAL de recette est purgé au démarrage (backendFlag.js) :
-    // on ne le consulte plus ici, sinon la purge ne protégerait pas ce module.
-  } catch { /* localStorage indisponible */ }
-  return "kv";
+  return backendFuer("verwaltung");
 }
 
 const uid = () =>
