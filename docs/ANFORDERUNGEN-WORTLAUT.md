@@ -5271,3 +5271,24 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    l. 71 à 75. 43 : valeurs proposées, corrigées par Wilfrid à 400 km ou
    3 h 00 aller simple, deux jours consécutifs, 15 % ; elles entrent comme
    réglages datés, marqués « vorläufig » jusqu'à confirmation explicite.]
+
+« 1 - 200  td- c est un materiel ca veut tire tecknische detektion. ..3- 64 mitarbeiter c est bon 4-rolle kraftstoß . 5 selon ton vorschlag  6 - ton vorschlag » (29.09.2026, Wilfrid, CEO, réponses aux six questions de la phase A)
+
+[→ (224) SIX RÉPONSES, SIX RÈGLES. ① « Helfer » sans autre précision vaut
+   200 Arbeiter : l'ancienne écriture HELFER entre dans le catalogue des
+   fonctions (funktionen.js, ALTE_SCHREIBWEISEN) ; « HELFER FA » reste 375
+   comme avant, et la paire HELFER/BAE reste 200/250. ② « TD » est un
+   MATÉRIEL, la Technische Detektion : « 4TD » dans le classeur de Dispo est
+   une quantité de quatre unités de TD, rattachée aux articles TD du
+   catalogue (std-atws-zollner-td, std-atws-se-td), jamais un nombre de Box ;
+   les Box restent le champ propre des ATWS (clause 220), et la décision 46
+   du concept est close. ③ En production, la table `mitarbeiter` (64) fait
+   foi, pas le bloc `app:stammdaten` (86) : avant tout déversement des
+   Stammdaten, les vingt-deux fiches en trop du bloc sont listées, nommées
+   et tranchées par Wilfrid, jamais déversées d'office. ④ Le rôle Kraftstoff
+   approuve les paramètres du Tankgeld (consommation, prix, montant) avec
+   date d'effet ; la marque « vorläufig » de la clause 223 bis tombe pour ce
+   point. ⑤ Le numéro de dossier s'écrit AKTE-<année>-<0001>, l'année
+   dedans, un compteur par année. ⑥ Aucun plafond par nuit : le comparatif
+   du logement se fait sans plafond, et aucune réservation n'est jamais
+   automatique.]

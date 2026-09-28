@@ -222,6 +222,11 @@ const ALTE_SCHREIBWEISEN = {
   // rattachées à la ligne officielle la plus proche plutôt que jetées : les
   // Schichten qui les portent gardent un sens.
   "HELFER FA": "375", "SA-UV": "150", "SAUV": "150", "KOORDINATOR": "275",
+  // 29.09.2026, Wilfrid (Wortlaut 224 ①) : « Helfer » sans autre précision
+  // vaut 200 Arbeiter. Les 38 fiches réelles de la Checkliste écrivent
+  // « Helfer (9) » et la Dispo « HELFER/BAE » ; jusqu'ici le mot seul rendait
+  // null et la ligne disparaissait. « HELFER FA » reste 375, comme avant.
+  "HELFER": "200",
 };
 
 

@@ -333,7 +333,12 @@ Un cycle par phase, jamais deux phases en parallèle sur `App.jsx`. Avant chaque
 | 43 | Politique Unterkunft | Valeurs proposées, corrigées par toi le 29.09, réglages « vorläufig » datés jusqu'à ta confirmation : candidat dès 400 km ou 3 h 00 aller simple et deux jours consécutifs ; logement recommandé si coût total inférieur d'au moins 15 % ; distance = examen, jamais réservation ; chambre individuelle par défaut ; plafond par nuit absent, à fixer avant toute réservation, exclue |
 
 Vérification des réponses (clause 223 bis) : 23 exact sur le fond (`betragVorschlag` à la ligne 305, pas 291 ; état `freigegeben` existant) ; 24 exact (lohn.js l. 614) ; 25, 26, 27, 29, 30, 31 conformes aux relevés ; 28 : `BAE` = 250 et `BED` = 400 sont déjà les paires de la Dispo dans `funktionen.js`, `LA` = Langsamfahrstelle cohérent avec le catalogue `lf_signale` mais à confirmer par la Dispo, `Helfer` ambigu dans la maison même (« HELFER FA » → 375, paire HELFER/BAE → 200) donc à préciser avant codification ; 42 exact mot pour mot (clause 55, ln/logic.js l. 71 à 75).
-| 46 | Ce que `TD` désigne dans le classeur de Dispo (`130m ATWS` puis `4TD`) : des Box ATWS ou autre chose | Le sens, par la Dispo ; sans réponse l'import garde `4TD` en texte à classifier |
+| 46 | Ce que `TD` désigne dans le classeur de Dispo (`130m ATWS` puis `4TD`) | Tranché par toi le 29.09 (clause 224) : `TD` est un matériel, la Technische Detektion ; `4TD` = quatre unités de TD, rattachées aux articles TD du catalogue (`std-atws-zollner-td`, `std-atws-se-td`), jamais des Box |
+| 47 | `Helfer` sans précision dans la Dispo | Tranché (clause 224) : 200 Arbeiter ; « HELFER FA » reste 375 ; la paire HELFER/BAE reste 200/250 |
+| 48 | Production : 86 Mitarbeiter dans le bloc, 64 dans la table `mitarbeiter` | Tranché (clause 224) : la table fait foi ; les 22 fiches en trop du bloc sont listées et tranchées par toi avant tout déversement des Stammdaten |
+| 49 | Qui approuve les paramètres du Tankgeld | Tranché (clause 224) : le rôle Kraftstoff, avec date d'effet ; « vorläufig » tombe pour ce point |
+| 50 | Format du numéro de dossier | Tranché (clause 224) : `AKTE-<année>-<0001>`, un compteur par année |
+| 51 | Plafond par nuit pour le logement | Tranché (clause 224) : aucun ; comparatif sans plafond, aucune réservation automatique |
 
 ### Mesures qui restent à faire hors dépôt
 
