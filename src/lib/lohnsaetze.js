@@ -63,8 +63,17 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet, schreibAbsichtMerken } from "./storage.js";
+import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben } from "./storage.js";
 import { ansichtenVon, darfDokumentRegel } from "./roles.js";
+// 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
+// Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
+// depuis le n°370) : c'est donc ici, et nulle part ailleurs, que la lecture
+// choisit sa source et que l'écriture pose son miroir. `backendFuer` pour
+// lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
+// ln et notifications.
+import { backendFuer } from "../data/backendFlag.js";
+import { stammdatenTeilen, stammdatenFuegen, lohnsaetzeTeilen, lohnsaetzeFuegen,
+  stammdatenSatzLesen, stammdatenSatzSchreiben } from "../data/repositories/stammdatenTabellen.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -158,13 +167,53 @@ export async function lohnsaetzeLesen() {
   return lohnsaetzeMerken(await sGet(LOHNSAETZE_KEY, null));
 }
 
+// ============================================================
+//  28.09.2026 · F3 — LES DEUX LEVIERS DE LECTURE.
+//
+//  `app:stammdaten` relève du domaine `verwaltung`, `state:lohnsaetze` du
+//  domaine `lohn` : ce sont les deux noms que les migrations du 12.09 posent
+//  elles-mêmes à `kv` dans `app_config.read_from`
+//  (`20260912170000` pour `lohn`, `20260912210000` pour `verwaltung`). On
+//  reprend ces noms-là, sans en inventer un troisième.
+//
+//  DEFAUT PAR DEFAUT : `kv`. `backendFuer` rend `kv` dès que la carte
+//  d'équipe est absente, illisible ou muette (backendFlag.js l.96), et la
+//  démo ne sort jamais de la mémoire.
+// ============================================================
+export function stammdatenBackend() {
+  if (DEMO) return "kv";
+  return backendFuer("verwaltung");
+}
+export function lohnBackend() {
+  if (DEMO) return "kv";
+  return backendFuer("lohn");
+}
+
 /** LA LECTURE des Stammdaten complètes — blob + paie, fusionnés.
  *  Rend `null` comme avant quand il n'y a rien : les appelants s'appuient
- *  dessus (`normSd(null)`, `sdRoh || {mitarbeiter:[]}`). */
+ *  dessus (`normSd(null)`, `sdRoh || {mitarbeiter:[]}`).
+ *
+ *  28.09.2026 (F3) — EN MODE `tables`, LES LIGNES PASSENT PAR-DESSUS LE BLOB,
+ *  elles ne le remplacent pas encore. Le blob est lu de toute façon : il est
+ *  le seul à porter `personalnr`, `vertrag`, `steuerklasse` et `sprache`, que
+ *  la table `mitarbeiter` n'a pas de colonne pour recevoir, et le seul à dire
+ *  quels champs le magasin portait VRAIMENT (une colonne `not null` ne sait
+ *  pas dire « absent »). Un échec de la lecture des lignes ne prive donc
+ *  personne de ses Stammdaten : il est journalisé et le blob fait foi — le
+ *  contraire d'un écran vide, qui est ce que la purge du 24.07 a coûté. */
 export async function stammdatenLesen() {
   const [sd, ls] = await Promise.all([sGet(STAMMDATEN_KEY, null), lohnsaetzeLesen()]);
   letzterBlob = sd;                    // n°429 : ce que le magasin porte, brut
-  return verschmelzen(sd, ls);
+  const sdTab = stammdatenBackend() === "tables";
+  const lsTab = lohnBackend() === "tables";
+  if (!sdTab && !lsTab) return verschmelzen(sd, ls);
+  let satz = null;
+  try { satz = await stammdatenSatzLesen(); }
+  catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
+  if (!satz) return verschmelzen(sd, ls);
+  const sdAus = sdTab && sd ? stammdatenFuegen(stammdatenTeilen(sd).rest, satz) : sd;
+  const lsAus = lsTab && ls ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
+  return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
 }
 
 /** L'ÉCRITURE des Stammdaten complètes — la paie d'abord (garde-fou ②),
@@ -251,10 +300,57 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   }
   const blob = ohneLohnTeil(sd);
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
-  if (letzterBlob !== null && JSON.stringify(blob) === JSON.stringify(letzterBlob)) return true;
+  // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
+  // role `lohn` qui regle UN taux sans toucher aux fiches — la part paie a
+  // change, et un miroir qui ne partirait pas ferait vieillir
+  // `lohn_stundensaetze` en silence, precisement sur le geste le plus frequent.
+  if (letzterBlob !== null && JSON.stringify(blob) === JSON.stringify(letzterBlob)) {
+    await tabellenSpiegel(sd, drole);
+    return true;
+  }
   const ok = await schreiben(STAMMDATEN_KEY, blob);
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
   if (ok !== false) letzterBlob = blob;
+  if (ok !== false) await tabellenSpiegel(sd, drole);
   return ok;
+}
+
+// ============================================================
+//  28.09.2026 · F3 — LE MIROIR VERS LES TABLES, UNE LIGNE PAR PERSONNE.
+//
+//  Il ne part QUE derrière le drapeau existant `v2:write_to = "tables"`
+//  (`dualSchreiben`, storage.js l.1442), qui rend `false` par défaut : rien
+//  ne change pour personne tant que ce drapeau n'est pas posé. Ce module ne
+//  le lit pas lui-même ailleurs, et n'en invente aucun autre.
+//
+//  IL NE PART QU'APRES UN KV TENU. Le garde-fou ② de ce fichier dit l'ordre :
+//  la paie d'abord, le blob ensuite. Le miroir vient en TROISIEME, après le
+//  verdict du blob, et seulement s'il n'est pas un refus. Un miroir posé
+//  avant le KV écrirait dans les tables une saisie que la collision vient de
+//  rejeter — exactement l'inverse de ce que la bascule cherche.
+//
+//  IL N'EMPORTE JAMAIS LA SAISIE. Une ligne qui échoue est journalisée et
+//  nommée ; la saisie, elle, est déjà posée dans le KV, qui reste la source
+//  de vérité. C'est le même contrat que `tUpsert` chez verwaltung et que le
+//  miroir de kraftstoff : « best-effort, jamais bloquant ».
+//
+//  IL SUIT LE DROIT DEJA MESURE. La part paie ne part que si le profil peut
+//  régler les taux (garde-fou ①, `darfLohnsaetze`) — sinon la clé n'a pas été
+//  écrite non plus, et poser dans `lohn_stundensaetze` ce que le magasin n'a
+//  pas reçu ferait diverger les deux mondes dans le sens le plus coûteux.
+// ============================================================
+async function tabellenSpiegel(sd, drole) {
+  if (!dualSchreiben()) return null;
+  try {
+    const satz = stammdatenTeilen(sd).satz;
+    const lohnSatz = darfLohnsaetze(drole) ? lohnsaetzeTeilen(lohnTeil(sd)).satz : null;
+    const bericht = await stammdatenSatzSchreiben(satz, lohnSatz);
+    if (bericht && bericht.fehler.length)
+      console.warn("[stammdaten] Tabellen-Spiegel unvollständig:", bericht.fehler);
+    return bericht;
+  } catch (e) {
+    console.warn("[stammdaten] Tabellen-Spiegel", e && e.message);
+    return null;
+  }
 }

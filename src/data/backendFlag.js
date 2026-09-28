@@ -92,6 +92,37 @@ function purgeRezeptFlag() {
   } catch { /* localStorage indisponible */ }
 }
 
+// ---------------------------------------------------------------------------
+//  28.09.2026 (F3) — LES DOMAINES QUI ONT VRAIMENT UNE BRANCHE DE LECTURE.
+//
+//  Le relevé U14 du 28.09 (§3, troisième mesure) : « `backendFuer` … n'est
+//  appelé que par quatre repositories : chat, kraftstoff, ln, notifications.
+//  Les vingt et un autres domaines n'ont même pas de branche de lecture vers
+//  les tables. » Or System-Health offre de poser N'IMPORTE QUEL domaine à
+//  `tables` : un domaine sans branche accepterait la bascule, ne changerait
+//  rien de visible au premier coup d'œil, et laisserait croire que la
+//  migration est faite. C'est le piège de la purge du 24.07, vu de l'autre
+//  côté — « le code lisait simplement la mauvaise source ».
+//
+//  Cette liste est donc la liste du CABLE, et elle se lit comme un fait :
+//  un domaine n'y entre que le jour où son repository appelle `backendFuer`.
+//  Elle ne refuse rien par elle-même — elle donne à System-Health de quoi
+//  DIRE ce qu'une bascule ferait, au lieu de le laisser deviner.
+// ---------------------------------------------------------------------------
+export const VERDRAHTETE_DOMAENEN = [
+  "chat", "kraftstoff", "ln", "notifications",
+  // F3, 28.09.2026 : `verwaltung` (app:stammdaten) et `lohn` (state:lohnsaetze)
+  // par `data/repositories/stammdatenTabellen.js`. Câblés, PAS basculés : la
+  // lecture reste une surcouche du blob tant que quatre colonnes manquent à
+  // `mitarbeiter` (voir l'en-tête de ce module-là).
+  "verwaltung", "lohn",
+];
+
+/** Ce domaine a-t-il une branche de lecture vers ses tables ? */
+export function istVerdrahtet(domain) {
+  return VERDRAHTETE_DOMAENEN.includes(domain);
+}
+
 /** Backend de LECTURE d'un domaine : 'tables' ou 'kv'. */
 export function backendFuer(domain) {
   purgeRezeptFlag();
