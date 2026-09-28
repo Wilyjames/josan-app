@@ -5152,3 +5152,19 @@ ouvertes, après ré-explication.)
    plat. Cinq langues. Le classeur de Dispo écrit « 130m ATWS » et « 4TD »
    côte à côte : ce que « TD » désigne reste à dire par la Dispo avant
    qu'un import n'en fasse des Box.]
+
+« c est tres important que le staging et la production soit au meme niveau ..la meme version » (29.09.2026, Wilfrid, CEO, pendant les bascules de la phase A)
+
+[→ (221) LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES.
+   Réaffirmation de l'ordre du 24.09 (« ça ne doit plus diverger »), étendue
+   ici au-dessous de l'application. Ce que la chaîne fait déjà : un seul
+   build, déployé sur le staging puis sur la production dans le même geste,
+   trois lectures espacées des trois hôtes, comparaison octet pour octet du
+   paquet servi avec le paquet construit ; une divergence est un rouge qui
+   arrête tout. Ce qui s'y ajoute : une migration de base (schéma, catalogue
+   des classes, politiques, fonctions) ne s'applique jamais à un seul monde ;
+   elle va sur le staging, son effet est constaté dans le schéma (jamais dans
+   le seul registre des migrations, clause « le registre ment »), puis elle
+   va sur la production dans la même session, et l'effet y est constaté
+   pareil. Une migration écrite dans le dépôt et appliquée nulle part est
+   dite telle, avec son nom, jusqu'à ce qu'elle soit posée des deux côtés.]
