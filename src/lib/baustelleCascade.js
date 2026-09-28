@@ -251,6 +251,125 @@ function remapRefRecord(value, plan) {
   return value;
 }
 
+// ============================================================
+//  F1 · 28.09.2026 — LA DUPLICATION D'UN KASTEN RÉINDEXE, ELLE AUSSI.
+//
+//  Mesuré et écrit dans `docs/UPDATES-13/ECART-updates-9-13.md` (« La clé
+//  d'identification et ce qui arrive si un bloc bouge ») : le chemin de
+//  SUPPRESSION réindexe correctement (`remapMap`, l.731 plus bas), le chemin
+//  de DUPLICATION ne réindexe rien. `App.jsx` l.5020 fait
+//  `w.blocks.splice(bi+1,0,cp)` — l'insertion décale d'un rang TOUS les blocs
+//  d'indice supérieur à `bi`, et aucun remap ne l'accompagne. Résultat :
+//  après une duplication, les LN, les photos de chantier, les affectations de
+//  facture et les décisions de contrôle des Kästen suivants glissent d'un cran.
+//  La boîte de confirmation d'App.jsx l.5001 avertit sur les fils de discussion
+//  et les confirmations ; elle ne nomme même pas les Leistungsnachweise.
+//
+//  Décision 16 du concept : « Réindexer à la duplication — oui, avec banc. »
+//
+//  Cette fonction est PURE : elle ne lit ni n'écrit aucun magasin. `App.jsx`
+//  lui passe ce qu'il a lu, elle rend ce qu'il doit écrire. Le reste du
+//  fichier fait de l'I/O ; celle-ci n'en fait pas, pour être jouable au banc
+//  sans monde.
+//
+//  CE QU'ELLE NE FAIT PAS, et c'est voulu : rien ne vient se poser sur le
+//  Kasten NEUF. Une copie n'a ni LN, ni photo, ni facture — les lui donner
+//  fabriquerait des pièces que personne n'a déposées (F2). Ses cellules
+//  reçoivent de NOUVEAUX `sid` par `blockMitNeuenSids` (lib/schichtId.js),
+//  que l'appelant applique à la copie avant de l'insérer.
+// ============================================================
+
+/** Les magasins indexés par `tag|bi[|d]` — ceux que la suppression réindexe
+ *  déjà (l.731). Une clé de plus ici, et elle est réindexée des deux côtés. */
+export const DUPLIKATION_PIPE_SPEICHER = ["state:ln", "state:rechnungzuordnung",
+  "state:baustellenfotos", "state:dateien_status", "state:elkontrolle"];
+/** Les magasins indexés `<weekTag>_<name>` → `b<bi>:t<d>[:p<pi>]`.
+ *  `state:durchfuehrung` y est parce que le commentaire de la suppression le
+ *  dit déjà : « sans réindexation, un "nicht durchgeführt" GLISSERAIT sur le
+ *  chantier qui prend la place » — une paie coupée au mauvais homme. */
+export const DUPLIKATION_SCHICHT_SPEICHER = ["state:conf2", "state:durchfuehrung"];
+
+/** Le décalage d'une insertion en `bi+1` : ce qui est avant ou à `bi` ne bouge
+ *  pas, ce qui est après avance d'un rang. Écrit une seule fois. */
+const nachDuplikation = (oldBi, bi) => (Number(oldBi) > Number(bi) ? Number(oldBi) + 1 : Number(oldBi));
+
+/** Une clé `tag|bi` ou `tag|bi|d` de CETTE semaine, décalée. Les tags portent
+ *  eux-mêmes des points et des tirets : on part du tag exact, jamais d'un
+ *  découpage au premier séparateur. */
+function pipeKeyVerschieben(key, weekTag, bi) {
+  const m = String(key).match(/^(.+?)\|(\d+)(\|.*)?$/);
+  if (!m || m[1] !== weekTag) return key;
+  return `${weekTag}|${nachDuplikation(m[2], bi)}${m[3] || ""}`;
+}
+
+/** La valeur d'un enregistrement peut elle aussi NOMMER le Kasten
+ *  (`baustelleKey`, `kastenKey`, ou `tag` + `schichtKey`). `remapRefRecord`
+ *  le fait pour la suppression ; ici, le même travail pour le décalage. */
+function refRecordVerschieben(value, weekTag, bi) {
+  if (!value || typeof value !== "object") return value;
+  let out = value;
+  for (const feld of ["baustelleKey", "kastenKey"]) {
+    const k = out[feld];
+    if (k && /^.+\|\d+$/.test(String(k))) {
+      const nk = pipeKeyVerschieben(k, weekTag, bi);
+      if (nk !== k) out = { ...out, [feld]: nk };
+    }
+  }
+  const sk = String(out.schichtKey || "");
+  if (String(out.tag || "") === weekTag && /^b\d+:t\d+(?::p\d+)?$/.test(sk)) {
+    const alt = Number(sk.match(/^b(\d+)/)[1]);
+    const neu = nachDuplikation(alt, bi);
+    if (neu !== alt) out = { ...out, schichtKey: sk.replace(/^b\d+/, "b" + neu) };
+  }
+  return out;
+}
+
+/**
+ *  Les nouvelles clés des magasins, après duplication du Kasten `bi`.
+ *
+ *  @param plan  `{ weekTag, speicher }` — `weekTag` la semaine où la
+ *               duplication a eu lieu, `speicher` la valeur LUE de chaque
+ *               magasin, indexée par sa clé (`{"state:ln": {...}, …}`).
+ *               Un magasin absent de `speicher` n'est pas rendu.
+ *  @param bi    l'indice du Kasten dupliqué ; la copie est insérée en `bi+1`.
+ *  @returns     la même carte, avec les clés décalées — à réécrire telle
+ *               quelle. Les magasins inconnus sont rendus intacts : cette
+ *               fonction ne juge pas ce qu'elle ne connaît pas.
+ */
+export function nachDuplikationReindexieren(plan, bi) {
+  const weekTag = String((plan && plan.weekTag) || "");
+  const speicher = (plan && plan.speicher) || {};
+  const index = Number(bi);
+  const out = {};
+  if (!weekTag || !Number.isInteger(index) || index < 0) return { ...speicher };
+  for (const [name, wert] of Object.entries(speicher)) {
+    if (DUPLIKATION_PIPE_SPEICHER.includes(name)) {
+      const neu = {};
+      for (const [k, v] of Object.entries(wert || {}))
+        neu[pipeKeyVerschieben(k, weekTag, index)] = refRecordVerschieben(v, weekTag, index);
+      out[name] = neu;
+      continue;
+    }
+    if (DUPLIKATION_SCHICHT_SPEICHER.includes(name)) {
+      const neu = {};
+      for (const [wk, v] of Object.entries(wert || {})) {
+        if (!String(wk).startsWith(weekTag + "_") || !v || typeof v !== "object") { neu[wk] = v; continue; }
+        const schichten = {};
+        for (const [sk, sv] of Object.entries(v.schichten || {})) {
+          const m = String(sk).match(/^b(\d+)(:t\d+(?::p\d+)?)$/);
+          if (!m) { schichten[sk] = sv; continue; }
+          schichten[`b${nachDuplikation(m[1], index)}${m[2]}`] = sv;
+        }
+        neu[wk] = { ...v, schichten };
+      }
+      out[name] = neu;
+      continue;
+    }
+    out[name] = wert;
+  }
+  return out;
+}
+
 const filterListe = (list, plan, removed = []) => (Array.isArray(list) ? list : []).filter((x) => {
   const rx = remapRefRecord(x, plan);
   if (!rx || hatBaustellenFeld(x, plan)) { removed.push(x); return false; }

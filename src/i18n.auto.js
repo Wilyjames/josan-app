@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
+    "Box": "Box",
+    "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Le numéro de dossier est fixé : une pièce est déjà sortie.",
+    "Diese Aktennummer gibt es nicht.": "Ce numéro de dossier n'existe pas.",
+    "Diese Aktennummer ist schon vergeben.": "Ce numéro de dossier est déjà pris.",
+    "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Sans couche (plan, constat, preuve), l'indication n'est pas une provenance.",
+    "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Sans source, un constat ou une preuve ne peut pas être posé.",
+    "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Sans auteur, un constat ou une preuve ne peut pas être posé.",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Aucun chemin de retour vers la dernière restauration",
     "Rückweg zur Wiederherstellung verloren": "Chemin de retour vers la restauration perdu",
@@ -7314,6 +7322,14 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push désactivé sur cet appareil",
   },
   "en": {
+  // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
+    "Box": "Box",
+    "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "The file number is fixed: a document has already gone out.",
+    "Diese Aktennummer gibt es nicht.": "This file number does not exist.",
+    "Diese Aktennummer ist schon vergeben.": "This file number is already taken.",
+    "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Without a layer (plan, finding, proof) the entry is not a provenance.",
+    "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Without a source, a finding or proof cannot be recorded.",
+    "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Without an author, a finding or proof cannot be recorded.",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "No way back to the last restore",
     "Rückweg zur Wiederherstellung verloren": "Way back to the restore lost",
@@ -14622,6 +14638,14 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push turned off for this device",
   },
   "tr": {
+  // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
+    "Box": "Box",
+    "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Dosya numarası kesinleşti: bir belge şirketten çıktı.",
+    "Diese Aktennummer gibt es nicht.": "Bu dosya numarası yok.",
+    "Diese Aktennummer ist schon vergeben.": "Bu dosya numarası zaten kullanılıyor.",
+    "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Katman (plan, tespit, belge) olmadan bu kayıt bir kaynak değildir.",
+    "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Kaynak olmadan bir tespit veya belge kaydedilemez.",
+    "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Yazar olmadan bir tespit veya belge kaydedilemez.",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Son geri yüklemeye dönüş yolu yok",
     "Rückweg zur Wiederherstellung verloren": "Geri yüklemeye dönüş yolu kayboldu",
@@ -21930,6 +21954,14 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Bu cihazda anlık bildirim kapatıldı",
   },
   "pl": {
+  // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
+    "Box": "Box",
+    "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Numer akt jest ustalony: dokument już został wysłany.",
+    "Diese Aktennummer gibt es nicht.": "Taki numer akt nie istnieje.",
+    "Diese Aktennummer ist schon vergeben.": "Ten numer akt jest już zajęty.",
+    "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Bez warstwy (plan, ustalenie, dowód) wpis nie jest pochodzeniem.",
+    "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Bez źródła nie można zapisać ustalenia ani dowodu.",
+    "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Bez autora nie można zapisać ustalenia ani dowodu.",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Brak drogi powrotu do ostatniego przywrócenia",
     "Rückweg zur Wiederherstellung verloren": "Utracono drogę powrotu do przywrócenia",
@@ -29239,6 +29271,14 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Wyłączono push na tym urządzeniu",
   },
   "ro": {
+  // 28.09.2026 — Update 15 (Box des ATWS), F1 (numéro de dossier) et F2 (provenance).
+    "Box": "Box",
+    "Die Aktennummer ist vergeben: es ist bereits ein Dokument herausgegangen.": "Numărul dosarului este fixat: un document a ieșit deja.",
+    "Diese Aktennummer gibt es nicht.": "Acest număr de dosar nu există.",
+    "Diese Aktennummer ist schon vergeben.": "Acest număr de dosar este deja folosit.",
+    "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Fără strat (plan, constatare, dovadă), indicația nu este o proveniență.",
+    "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Fără sursă, o constatare sau o dovadă nu poate fi înregistrată.",
+    "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Fără autor, o constatare sau o dovadă nu poate fi înregistrată.",
   // 25.09.2026 — Bloc BE : le chemin de retour d'une restauration, perdu en silence.
     "Kein Rückweg zur letzten Wiederherstellung": "Nicio cale de întoarcere la ultima restaurare",
     "Rückweg zur Wiederherstellung verloren": "Calea de întoarcere la restaurare a fost pierdută",

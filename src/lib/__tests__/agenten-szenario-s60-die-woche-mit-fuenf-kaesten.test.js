@@ -28,6 +28,7 @@ import { describe, it, expect } from "vitest";
 import {
   packWeek, unpackWeek, emptyBlock, blockDays, weekEinsaetze, leererTag,
 } from "../woche.js";
+import { istAbgeleiteteSid } from "../schichtId.js";
 
 // La semaine TELLE QU'ELLE ÉTAIT EN STOCKAGE : un bloc dont `d` (les jours)
 // et `t` (les titres) s'arrêtent au mercredi. C'est la forme qu'un semis, un
@@ -64,11 +65,30 @@ describe("S60 · la relecture rend la forme que la maison promet", () => {
     expect(w.blocks[0].titles[2]).toBe("P-KETTE-BAHNHOF-NORD");
   });
 
+  // 28.09.2026 · F1 — CETTE ASSERTION A ÉTÉ RÉÉCRITE, ET VOICI POURQUOI.
+  //
+  //  Elle comparait la case complétée à `leererTag()` tout entier. Depuis F1,
+  //  `leererTag()` pose un identifiant de Schicht NEUF à chaque appel : deux
+  //  appels ne sont plus égaux, et la comparaison mesurait l'égalité de deux
+  //  identifiants tirés au hasard, jamais la règle.
+  //
+  //  LA RÈGLE QU'ELLE ÉPINGLE NE BOUGE PAS : une case ajoutée par la relecture
+  //  est VIDE — aucune donnée inventée. On la mesure donc champ par champ, sur
+  //  la forme promise moins l'identité. Et l'identité, elle, est mesurée juste
+  //  après, POSITIVEMENT : elle existe, c'est le pont de migration (`s0-`)
+  //  puisque le stockage n'en portait pas, et deux lectures de la même semaine
+  //  stockée rendent le même — sans quoi les clés `tag|bi|d` ne se
+  //  traduiraient pas pendant la bascule.
   it("③ les quatre cases ajoutées sont VIDES — la relecture n'invente rien", () => {
     const w = unpackWeek(gekuerzteSpeicherWoche());
+    const w2 = unpackWeek(gekuerzteSpeicherWoche());
+    const ohneSid = (D) => { const kopie = { ...D }; delete kopie.sid; return kopie; };
     for (const d of [3, 4, 5, 6]) {
-      expect(w.blocks[0].days[d], `jour ${d}`).toEqual(leererTag());
+      expect(ohneSid(w.blocks[0].days[d]), `jour ${d}`).toEqual(ohneSid(leererTag()));
       expect(w.blocks[0].titles[d]).toBe("");
+      expect(istAbgeleiteteSid(w.blocks[0].days[d].sid), `jour ${d} : pont de migration`).toBe(true);
+      expect(w2.blocks[0].days[d].sid, `jour ${d} : stable d'une lecture à l'autre`)
+        .toBe(w.blocks[0].days[d].sid);
     }
     // …et aucun Einsatz fantôme n'apparaît. Le stockage ne portait qu'UNE
     // cellule de personne (le lundi) : les jours complétés n'engagent

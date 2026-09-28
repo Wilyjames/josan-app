@@ -2,6 +2,15 @@ import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug
 import { revDate, dayDate, isoDay } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
+// F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
+// Les deux règles vivent hors d'ici parce qu'elles sont lues ailleurs (le
+// repository des tables P1, l'import Excel) ; deux copies auraient divergé au
+// premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
+import { neueSid, sidFuer } from "./schichtId.js";
+import { istAtws, boxenZahl } from "./atws.js";
+export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
+  schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
+export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
 
 // ---------- Durchführung : le constat de l'Einsatzplaner APRÈS la Schicht ----------
 // Wortlaut 24.07 : « le einsatzplaner doit pouvoir dire signifier a la fin si le
@@ -211,7 +220,14 @@ export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe i
 export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.toISOString()||null,
   blocks:((w&&w.blocks)||[]).filter(Boolean).map(b=>({a:b.addr||"",rn:b.rechnr||"",t:b.titles||Array(7).fill(""),
     // n°107 : indices 10-12 = Projekt-Nr · Share-ID (FWD) · SAP-Nr (FWD).
-    d:(b.days||[]).map(D=>[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""]),
+    // F1 (28.09.2026) : index 13 = `sid`, l'identifiant persistant de la
+    // Schicht. Posé seulement quand il existe — une semaine stockée sans sid
+    // garde exactement le volume qu'elle avait tant que personne ne la
+    // réécrit. Même doctrine que maId (index 4-5) et zweitfunktion (index 6).
+    // À la première écriture le pont de migration d'`unpackWeek` se FIGE ici,
+    // et l'identité cesse d'être la position.
+    d:(b.days||[]).map(D=>{const a=[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""];
+      if(D?.sid)a.push(D.sid);return a;}),
     // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
     // seulement quand ils existent — une semaine sans identifiant garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
@@ -224,10 +240,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       if(x?.zweitfunktion){while(a.length<6)a.push("");a.push(x.zweitfunktion);}
       return a;})),
     m:(b.mat||[]).filter(Boolean).map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
+      // Update 15 (28.09.2026, clause 220) : index 9 = `boxen`, et SEULEMENT
+      // pour un ATWS. La question se pose ici une fois, sous la règle du
+      // domaine (`istAtws`), pour qu'un « 4 Box » posé par erreur sur un autre
+      // article ne traverse aucun chemin d'écriture.
+      const bx=istAtws(m)?boxenZahl(m.boxen):null;
       // n°109 : l'UNITÉ (index 8) — les index 5-7 sont posés dès qu'un
       // champ au-delà existe, pour que la position reste stable.
-      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
-      if(m.einheit)a.push(m.einheit);return a;})}))};}
+      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
+      if(m.einheit||bx!=null)a.push(m.einheit||"");
+      if(bx!=null)a.push(bx);return a;})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -249,11 +271,15 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
 //  éteindre ») : la relecture rend la forme que la maison promet. On COMPLÈTE,
 //  jamais on ne tronque — une case en trop est une donnée, pas un défaut.
 // ============================================================
-export function leererTag(){return{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:""};}
-function sieben(liste,leer){const out=(liste||[]).slice();while(out.length<7)out.push(leer());return out;}
+// F1 (28.09.2026) : la forme vide porte un `sid`. Sans argument elle en pose un
+// NEUF — c'est une cellule qui naît (emptyBlock, une ligne ajoutée à l'écran).
+// `unpackWeek` lui passe le pont de migration, pour que deux lectures de la
+// même semaine stockée rendent le même identifiant.
+export function leererTag(sid){return{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:"",pnr:"",shareId:"",sap:"",sid:sid||neueSid()};}
+function sieben(liste,leer){const out=(liste||[]).slice();while(out.length<7)out.push(leer(out.length));return out;}
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
-  blocks:(x.blocks||[]).map(b=>({addr:b.a||"",rechnr:b.rn||"",titles:sieben(b.t,()=>""),
-    days:sieben(b.d,()=>null).map(a=>a?({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||""}):leererTag()),
+  blocks:(x.blocks||[]).map((b,bi)=>({addr:b.a||"",rechnr:b.rn||"",titles:sieben(b.t,()=>""),
+    days:sieben(b.d,()=>null).map((a,d)=>a?({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||"",sid:sidFuer(a[13],x.tag,bi,d)}):leererTag(sidFuer("",x.tag,bi,d))),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage
     // (invariant « aller-retour sans perte »). Une cellule ancienne n'a donc
@@ -285,10 +311,21 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{}),...((x&&x.length>6)?{zweitfunktion:normFunktion(x[6]||"")}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
-      m.einheit=a[8]||"";return m;})}))};}
+      m.einheit=a[8]||"";
+      // Update 15 : les Box ne sont RESTITUÉES que si elles ont été
+      // enregistrées ET que l'article est un ATWS. Une semaine ancienne n'a
+      // donc pas de champ `boxen` du tout — la relecture n'invente rien qui
+      // n'était pas dans le stockage (invariant « aller-retour sans perte »).
+      const bx=a.length>9?boxenZahl(a[9]):null;
+      if(bx!=null&&istAtws(m))m.boxen=bx;
+      return m;})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.
+// F1 : chacune des sept cellules naît avec son `sid` NEUF. Un Kasten dupliqué
+// qui passerait par ici recevrait donc de nouveaux identifiants, comme le veut
+// le concept — mais la duplication copie le bloc existant : c'est
+// `blockMitNeuenSids` (schichtId.js) qu'elle doit appeler, pas emptyBlock.
 export function emptyBlock(){return {addr:"",rechnr:"",titles:Array(7).fill(""),
   days:Array(7).fill(null).map(()=>leererTag()),pers:[],mat:[]};}
 export function blockHatEinsatz(block){
