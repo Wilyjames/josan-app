@@ -5168,3 +5168,84 @@ ouvertes, après ré-explication.)
    va sur la production dans la même session, et l'effet y est constaté
    pareil. Une migration écrite dans le dépôt et appliquée nulle part est
    dite telle, avec son nom, jusqu'à ce qu'elle soit posée des deux côtés.]
+
+« le lohn manager doit egalement avoir la possibilite de reajuster les heures de tout le monde. il doitavoir ce que le systeme propose et ce que lui il abrechnen aufinal..mais quand il s eloigne de ce que le systeme propose..il doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , teamleiter et l admin » (29.09.2026, Wilfrid, CEO, pendant la phase A)
+
+[→ (222) LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART
+   S'EXPLIQUE SOUS LE REGARD DE TROIS PERSONNES. C'est l'update 16 du
+   concept (clause 219), rangé en phase E avec l'update 10.
+   DEUX VALEURS, JAMAIS UNE. Pour chaque personne et chaque Schicht (ou
+   catégorie d'heures), l'écran de paie montre côte à côte ce que le SYSTÈME
+   propose (les heures issues du plan, de la confirmation et de la
+   Durchführung, calculées par le moteur unique) et ce que le Lohn-Manager
+   DÉCOMPTE au final. La proposition du système n'est jamais réécrite : le
+   décompte est une couche à part, avec son auteur, son heure et sa version
+   (F2, plan, constat, preuve). Le décompte commande la paie, le Nachweis, le
+   DATEV et l'export ; la proposition reste lisible à côté, et l'écart aussi.
+   L'ÉCART EXIGE SON MOTIF. Un décompte différent de la proposition sans
+   motif écrit est REFUSÉ à la porte, comme un refus sans motif l'est depuis
+   le 09.08. Le motif, l'écart en minutes et en euros, l'auteur et l'heure
+   entrent au Verlauf et dans la file unique de décisions (F5), sous les
+   yeux de la Geschäftsführung, du Teamleiter et de l'Administrator, qui
+   marquent chacun « gesehen », avec un commentaire possible. Ce regard ne
+   bloque pas la paie ; il la rend visible. La clôture du mois montre les
+   écarts que les trois n'ont pas encore vus ; un mois clos ne se corrige
+   plus (update 10).
+   QUI CORRIGE : le rôle Lohnbuchhaltung, la Geschäftsführung et
+   l'Administrator ; personne d'autre. Une correction se trace comme un acte
+   (commande à sept étapes), jamais comme une simple saisie.]
+
+« parcek le lohnmanager peut avoir des infos sur le terrain qui ne sont pas erfass par le systeme..pour quelque raison que ce soit il peut ajouter ou retirer des heures,,aux mitarbeiter..mais ca doit etre streng geregelt..il doit obligatoirement s expliquer.. » (29.09.2026, Wilfrid, CEO, précision de la clause 222)
+
+[→ (222 bis) LE POURQUOI, ET LA RÈGLE STRICTE. Le terrain porte des faits
+   que le système n'a pas saisis, pour quelque raison que ce soit ; le
+   Lohn-Manager peut donc AJOUTER ou RETIRER des heures à un Mitarbeiter.
+   Ce pouvoir est encadré sévèrement : chaque correction porte une CATÉGORIE
+   de motif (Einsatz nicht erfasst, Schicht vor Ort verlängert oder verkürzt,
+   Fehler im Plan, Sonstiges), un TEXTE libre obligatoire qui dit le fait du
+   terrain, une pièce facultative (photo, message, LN) qui l'appuie, le signe
+   et la taille de l'écart en minutes et en euros, l'auteur et l'heure. Sans
+   catégorie ou sans texte, la porte refuse. La correction est un acte du
+   journal, jamais une valeur retouchée en silence ; elle reste lisible à
+   côté de la proposition du système tant que le mois n'est pas clos, et
+   après, dans l'historique. Les trois regards de la clause 222 la voient et
+   la marquent « gesehen ».]
+
+« Voici les réponses à transmettre à Claude. Je distingue les règles déjà établies des valeurs proposées, qui ne doivent pas devenir une politique officielle sans ta validation.
+23 : Pour comparer les trajets au logement, utiliser le Tankgeld approuvé pour la Schicht. Avant approbation, afficher seulement une estimation km × consommation × prix du carburant, comme le fait déjà le module Kraftstoff. Ne pas ajouter un taux kilométrique en plus du Tankgeld. Le montant approuvé fait foi ; les paramètres de calcul doivent avoir une date d'effet. À valider : qui approuve ces paramètres et les montants dans l'organisation JOSAN.
+24 : Sur le LNW signé, inscrire la pause réellement déclarée et vérifiée, pas une pause inventée depuis le planning. Le brouillon peut proposer la règle configurable de l'application : 30 min dès 5 h, 45 dès 9 h, 60 dès 10 h, en la marquant « prévue ». L'exemple Lohr indique 45 min pour 21:00–09:45 : cette divergence avec la proposition de 60 doit être signalée et vérifiée, jamais corrigée silencieusement.
+25 : Ne rabattre aucun code vers un rôle approximatif. La légende FWD ne donne pas de correspondance exacte pour 175, 225, 275, 300, 425 ; F et V n'y figurent pas non plus (ils apparaissent dans la légende InfraGO). Conserver code et intitulé JOSAN dans le brouillon, marquer « correspondance FWD à confirmer », et bloquer la version finale jusqu'à validation du donneur d'ordre. Les lettres identiques ne signifient pas nécessairement le même rôle dans les deux modèles.
+26 : Prendre comme référence provisoire le modèle InfraGO vierge fourni, qui numérote 12 lignes. L'exemple Lohr en montre 15 : c'est un exemple rempli, pas la preuve qu'il remplace le modèle vierge. Au-delà de 12 salariés, ajouter une page de continuation lisible, sans supprimer de personne. Faire confirmer par le responsable du modèle si la version officielle est désormais celle à 15 lignes.
+27 : zur AAR Nummer reçoit uniquement la référence AAR communiquée par FWD ; Bündelmaßnahme zu reçoit la référence de la mesure groupée si elle est communiquée. Ces champs restent vides avec alerte « à compléter » sinon. Ne pas y recopier automatiquement l'A-Nr., la Projekt-Nr. ou la SAP-Nr. des exemples.
+28 : Dans ce contexte, LA renvoie à la La/Langsamfahrstelle, notamment sa pose ou sa dépose ; l'exemple de checkliste porte « LA ABBAU ». BAE = Bahnerder (250 BE dans l'application). BED désigne ici un Bediener, généralement ATWS-Bediener (400 ATWS B) ; vérifier la qualification sur la Schicht. Helfer = aide, pas automatiquement HIB ou Arbeiter : préciser le rôle avant codification et paie.
+29 : L'application ne coche jamais OK et ne fabrique jamais une signature. Elle prépare noms, dates et faits connus ; la personne compétente contrôle après la prestation et signe sur papier numérisé ou sur un support électronique accepté. Pour la checkliste, les emplacements sont Einsatzleitung, Sicherungsaufsicht et Lagerist ; pour la Kontrolle, Kontrolleur et Sicherungsaufsicht ; pour le LN, suivre les signataires du modèle client. Conserver auteur, date, support et version signée.
+30 : Ne pas déclarer V3.1 officielle pour l'instant. Le nom du fichier dit V3.1, mais son en-tête dit Version 2.0, Stand 01.06.2026. Le brouillon peut utiliser ce PDF en affichant sa version interne ; l'export officiel attend la confirmation du responsable QM/modèle.
+31 : À chaque import, l'utilisateur choisit date de début et date de fin ; par défaut, la semaine sélectionnée, jamais toute l'année sans choix. L'aperçu indique les jours et cellules retenus, ignorés ou ambigus. Une réimportation fusionne sans dupliquer et n'écrase pas une correction humaine plus récente.
+42 : La règle JOSAN déjà formulée est : Ausfallschicht bezahlt et unbezahlt restent dans le circuit LN/facturation ; seul Storniert en sort. Unbezahlt concerne la paie du salarié, pas automatiquement la facturation client. Aucune exception Kunde par Kunde n'est fournie ici : ne pas en inventer ; enregistrer une exception seulement à partir du contrat correspondant.
+43 : Proposition de départ, à valider par JOSAN : signaler un candidat dès 100 km ou 90 min aller simple, avec au moins deux jours consécutifs ; recommander le logement si son coût total est inférieur d'au moins 15 % aux trajets répétés. La distance déclenche un examen, pas une réservation. Chambre individuelle par défaut ; partage seulement après accord explicite et vérification des horaires/capacités. Aucun plafond officiel en €/nuit n'est présent dans les pièces : il doit être fixé par JOSAN avant toute réservation automatique, qui reste de toute façon exclue du concept.
+Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, CEO, en réponse aux onze règles ouvertes de la section 8 du concept)
+
+[→ (223) LES ONZE RÈGLES OUVERTES REÇOIVENT LEUR RÉPONSE. Ce qui est RÈGLE
+   entre tel quel dans le concept (clause 219, section 8) : 23 le Tankgeld
+   approuvé fait foi, jamais un taux kilométrique en plus, estimation avant
+   approbation ; 24 la pause du LNW signé est celle déclarée et vérifiée, le
+   brouillon propose la règle réglable marquée « prévue », un écart se
+   signale et ne se corrige jamais en silence ; 25 aucun code de rôle
+   rabattu, brouillon avec code et intitulé JOSAN, final bloqué jusqu'à la
+   validation du donneur d'ordre ; 26 InfraGO à douze lignes en référence
+   provisoire, page de continuation au-delà, confirmation du responsable du
+   modèle attendue ; 27 AAR et Bündelmaßnahme seulement si communiqués,
+   jamais recopiés d'un autre numéro ; 28 LA = Langsamfahrstelle, BAE = 250
+   BE, BED = Bediener à vérifier sur la Schicht (400 ATWS B en général),
+   Helfer à préciser avant codification et paie ; 29 jamais de OK ni de
+   signature fabriqués, emplacements de signature par document ; 30 la
+   Kontrolle affiche sa version interne 2.0, export officiel après
+   confirmation QM ; 31 import borné par dates, semaine sélectionnée par
+   défaut, réimport qui fusionne sans dupliquer ; 42 Ausfallschicht bezahlt
+   et unbezahlt restent dans le circuit LN et facturation, seul Storniert en
+   sort, aucune exception par Kunde sans contrat. Ce qui est VALEUR PROPOSÉE
+   (23 : qui approuve ; 43 : 100 km ou 90 min, deux jours, 15 %, chambre
+   individuelle, plafond par nuit absent) entre comme réglage par défaut
+   marqué « vorläufig » à l'écran et dans les Stammdaten, avec date d'effet,
+   jusqu'à ce que Wilfrid le confirme mot pour mot ; aucun de ces chiffres
+   ne déclenche une réservation, qui reste exclue.]
