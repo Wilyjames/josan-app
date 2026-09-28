@@ -39,11 +39,20 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { MEM, setDemo } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet, sSet, sSeriell } from "../../../lib/storage.js";
 import { setVerlaufAkteur, logEreignis, verlaufListe } from "../../../lib/verlauf.js";
 import { clean } from "../../../lib/format.js";
 import { revDate, weekTagFor, dateLabel, dayDate } from "../../../lib/dates.js";
-import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
+import { emptyBlock, weekEinsaetze, blockMitNeuenSids, wocheMitNeuenSids,
+  setDurchfuehrung } from "../../../lib/woche.js";
+// 28.09.2026 · A5 (F1, clause 219) — `dupB` REINDEXE desormais les magasins
+// que la suppression reindexait deja, et `copyWeek` pose des identites neuves.
+// Les deux fonctions de production ont donc gagne des dependances : sans
+// elles, la source levait « wocheMitNeuenSids is not defined » et les douze
+// cas de ce banc etaient rouges — le banc mesurait un code qu'il ne pouvait
+// plus executer. Aucune assertion n'est affaiblie ; le monde grandit.
+import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
+  DUPLIKATION_SCHICHT_SPEICHER } from "../../../lib/baustelleCascade.js";
 import { darfEingeplantWerden, sperrText } from "../logic.js";
 import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
@@ -142,6 +151,8 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
     const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
       setData: (fn) => { d = fn(d); },
       revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis,
+      // 28.09.2026 · A5 — la copie de semaine pose des `sid` NEUFS.
+      wocheMitNeuenSids,
       JAHR_MIN: 2000, JAHR_MAX: 2099,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),
@@ -253,6 +264,14 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // plus executer. La vraie porte du magasin est injectee telle quelle.
       week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console,
       bestaetigungRepository,
+      // 28.09.2026 · A5 (F1) — les sept cellules du clone recoivent des
+      // identites neuves, et les six magasins indexes par position sont
+      // reindexes par la MEME porte que la suppression. Le magasin en memoire
+      // du banc joue la chaine pour de vrai.
+      blockMitNeuenSids, nachDuplikationReindexieren,
+      DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER,
+      sGet, sSet, sSeriell, setDurchfuehrung,
+      setLnState: () => {},
       // 04.09.2026, ronde 7 — `dupB` a gagné DEUX dépendances de plus et il est
       // devenu ASYNC : la confirmation `frage()` réclamée par l'audit chat
       // (« la porte RENOMME des fils entiers et son déclencheur n'avait PAS de
@@ -362,6 +381,39 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
     expect(clone.length, "le clone porte bien des Schichten").toBeGreaterThan(0);
     for (const e of clone)
       expect((status.get(e.id) || { st: "offen" }).st, "aucun vert sur le clone").toBe("offen");
+  });
+
+  // ------------------------------------------------------------
+  //  28.09.2026 · A5 (F1, clause 219) — LE MEME GRIEF, UN ETAGE PLUS BAS :
+  //  LE LEISTUNGSNACHWEIS DU VOISIN.
+  //
+  //  Le 03.09 avait ferme les deux decalages visibles (chat, Bestaetigungen).
+  //  Les six autres magasins indexes par `tag|bi[|d]` ou `b<bi>:t<d>` — LN,
+  //  affectations de facture, photos, statut des pieces, controles,
+  //  Durchfuehrung — ne bougeaient toujours pas : apres une duplication, le LN
+  //  accepte du Kasten voisin se lisait sur le CLONE, et le « nicht
+  //  durchgefuehrt » d'un homme coupait la paie d'un autre. Mesure de bout en
+  //  bout, magasin compris : rien n'est lu dans le texte du fichier ici.
+  // ------------------------------------------------------------
+  it("SAIN — le LN et la Durchfuehrung du Kasten VOISIN suivent leur Kasten (F1)", async () => {
+    const b = bank(() => ({ erlaubt: true, gruende: [] }));
+    b.week.blocks.push(zweiterKasten());
+    const tag = b.week.tag;
+    // Le Kasten 0 et son voisin 1 portent chacun une piece, le mercredi.
+    await sSet("state:ln", { [`${tag}|0|2`]: { fileId: "f-quelle" },
+      [`${tag}|1|2`]: { fileId: "f-voisin" } });
+    await sSet("state:durchfuehrung", { [`${tag}_p-r08-ma-ok`]:
+      { schichten: { "b1:t2:p0": { st: "nein" } } } });
+    await b.dup(0);
+    await magasinAbwarten();
+    const ln = await sGet("state:ln", {});
+    expect(ln[`${tag}|0|2`], "la source ne bouge pas").toEqual({ fileId: "f-quelle" });
+    expect(ln[`${tag}|2|2`], "le LN du voisin a SUIVI son Kasten (1 → 2)")
+      .toEqual({ fileId: "f-voisin" });
+    expect(ln[`${tag}|1|2`], "et rien n'est pose sur le clone").toBeUndefined();
+    const df = (await sGet("state:durchfuehrung", {}))[`${tag}_p-r08-ma-ok`].schichten;
+    expect(df["b2:t2:p0"], "le constat a suivi lui aussi").toEqual({ st: "nein" });
+    expect(df["b1:t2:p0"], "le clone n'herite d'aucun constat").toBeUndefined();
   });
 
   it("n158 SAIN — le decalage des Bestaetigungen laisse sa trace au Verlauf", async () => {

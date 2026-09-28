@@ -1,0 +1,190 @@
+// ============================================================
+//  A5 · 28.09.2026 — L'ÉCRAN APPELLE ENFIN LES TROIS PORTES DE F1 ET DE
+//  L'UPDATE 15 (concept de professionnalisation, clauses 219 et 220).
+//
+//  CE QUI MANQUAIT. A4 a posé les règles dans `lib/schichtId.js`,
+//  `lib/baustelleCascade.js` et `lib/atws.js`, et ses bancs les jouent.
+//  Une règle juste que rien n'appelle quand le fait arrive ne change
+//  pourtant rien à l'application — c'est le défaut « le déclencheur
+//  manquant », et c'est exactement ce que ce banc mesure ici.
+//
+//  DEUX ÉTAGES, comme la maison l'exige.
+//   · UNITÉ — les fonctions pures, appelées EXACTEMENT comme `App.jsx` les
+//     appelle : la liste des magasins qu'il leur passe, la normalisation
+//     qu'il fait à chaque frappe, la copie de semaine qu'il fabrique.
+//   · CHAÎNE — le texte source de `src/legacy/App.jsx`, lu là où la maison
+//     le lit (n°460 ⑤, ronde responsive) : ces trois écrans ne sont pas
+//     exportés, ils vivent au milieu de douze mille lignes qui montent tout
+//     le contexte de l'application. Ce qu'on peut prouver, on le prouve :
+//     le BRANCHEMENT écrit dans le JSX.
+//
+//  LE PIÈGE QUE CE BANC GARDE, et c'est sa raison d'être principale :
+//  `state:conf2` est DÉJÀ décalé par `bestaetigungRepository.
+//  bloeckeVerschieben` (03.09, rejeu R08), deux lignes au-dessus du nouvel
+//  appel. Le passer aussi à `nachDuplikationReindexieren` le décalerait de
+//  DEUX rangs — un Kasten confirmé qui retombe sur le voisin du voisin. Le
+//  banc joue le double décalage pour montrer ce qu'il coûte, puis vérifie
+//  que l'écran retire ce seul nom de la liste de A4.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect } from "vitest";
+// Le chargement se paie avant la montre : l'arbre des modules est importé au
+// niveau du fichier, jamais dans un `it`.
+import { nachDuplikationReindexieren, DUPLIKATION_PIPE_SPEICHER,
+  DUPLIKATION_SCHICHT_SPEICHER } from "../baustelleCascade.js";
+import { istAtws, matNormalisieren, matAnzeige, wocheMitNeuenSids,
+  blockMitNeuenSids, istAbgeleiteteSid } from "../woche.js";
+
+const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+const TAG = "28.09-04.10.26";
+
+/** La liste EXACTE que `dupB` passe à la porte : les cinq magasins à clé
+ *  `tag|bi[|d]`, plus `state:durchfuehrung` — et jamais `state:conf2`. */
+const NAMEN_DES_SCHIRMS = [...DUPLIKATION_PIPE_SPEICHER,
+  ...DUPLIKATION_SCHICHT_SPEICHER.filter((k) => k !== "state:conf2")];
+
+describe("UNITÉ · les portes rendent ce que l'écran doit écrire", () => {
+  it("la duplication du Kasten 0 pousse les LN et la Durchführung des suivants d'un rang", () => {
+    const speicher = {
+      "state:ln": { [`${TAG}|0|1`]: { fileId: "f-quelle" }, [`${TAG}|1|1`]: { fileId: "f-nachbar" } },
+      "state:durchfuehrung": { [`${TAG}_muster`]: { schichten: { "b0:t1:p0": { st: "ja" }, "b1:t1:p0": { st: "nein" } } } },
+    };
+    const neu = nachDuplikationReindexieren({ weekTag: TAG, speicher }, 0);
+    // Le Kasten source ne bouge pas, le voisin avance d'un rang.
+    expect(neu["state:ln"][`${TAG}|0|1`]).toEqual({ fileId: "f-quelle" });
+    expect(neu["state:ln"][`${TAG}|2|1`]).toEqual({ fileId: "f-nachbar" });
+    // Et RIEN n'est posé sur le Kasten neuf : une copie n'a pas de LN.
+    expect(neu["state:ln"][`${TAG}|1|1`]).toBeUndefined();
+    const sch = neu["state:durchfuehrung"][`${TAG}_muster`].schichten;
+    expect(sch["b0:t1:p0"]).toEqual({ st: "ja" });
+    expect(sch["b2:t1:p0"]).toEqual({ st: "nein" });
+    expect(sch["b1:t1:p0"]).toBeUndefined();
+  });
+
+  it("la liste que l'écran passe ne contient PAS state:conf2 — sinon il se décale deux fois", () => {
+    expect(NAMEN_DES_SCHIRMS).not.toContain("state:conf2");
+    expect(NAMEN_DES_SCHIRMS).toContain("state:durchfuehrung");
+    for (const k of DUPLIKATION_PIPE_SPEICHER) expect(NAMEN_DES_SCHIRMS).toContain(k);
+    // Ce que coûterait l'oubli : le repository a déjà poussé b1 → b2 ; un
+    // second passage l'enverrait sur b3, deux Kästen plus loin que la copie.
+    const schonVerschoben = { "state:conf2": { [`${TAG}_muster`]: { schichten: { "b2:t1:p0": { st: "gruen" } } } } };
+    const zweimal = nachDuplikationReindexieren({ weekTag: TAG, speicher: schonVerschoben }, 0);
+    expect(zweimal["state:conf2"][`${TAG}_muster`].schichten["b3:t1:p0"]).toEqual({ st: "gruen" });
+  });
+
+  it("une autre semaine et un magasin inconnu sortent intacts", () => {
+    const speicher = {
+      "state:ln": { "21.09-27.09.26|3|0": { fileId: "andere-woche" } },
+      "state:lohn": { [`${TAG}|3`]: { brutto: 10 } },
+    };
+    const neu = nachDuplikationReindexieren({ weekTag: TAG, speicher }, 0);
+    expect(neu["state:ln"]["21.09-27.09.26|3|0"]).toEqual({ fileId: "andere-woche" });
+    expect(neu["state:lohn"]).toEqual({ [`${TAG}|3`]: { brutto: 10 } });
+  });
+
+  it("setMat normalise à chaque frappe : le Box ne survit pas au renommage", () => {
+    // Le geste de l'écran, ligne pour ligne : on pose la valeur, puis la porte.
+    const frappe = (mat, feld, wert) => matNormalisieren({ ...mat, [feld]: wert });
+    let m = { tag: 0, artikelId: "", name: "ATWS Zollner", menge: "130", einheit: "m", status: "", standort: "" };
+    expect(istAtws(m)).toBe(true);
+    m = frappe(m, "boxen", "4");
+    expect(m.boxen).toBe(4);
+    expect(matAnzeige(m, { boxWort: "Box" })).toBe("130 m · 4 Box");
+    // Renommé en article ordinaire : le champ n'existe plus. Pas 0 — absent.
+    m = frappe(m, "name", "Erdungsgarnitur");
+    expect(istAtws(m)).toBe(false);
+    expect("boxen" in m).toBe(false);
+    expect(matAnzeige(m, { boxWort: "Box" })).toBe("130 m");
+    // Vider le champ sur un ATWS l'efface aussi : "" n'est pas zéro Box.
+    let a = matNormalisieren({ name: "ATWS SE", menge: "80", einheit: "m", boxen: 3 });
+    expect(a.boxen).toBe(3);
+    a = frappe(a, "boxen", "");
+    expect("boxen" in a).toBe(false);
+  });
+
+  it("la copie de semaine ne recopie aucune identité de Schicht", () => {
+    const quelle = { tag: TAG, monday: "2026-09-28T00:00:00.000Z",
+      blocks: [{ titles: ["BS-1", "", "", "", "", "", ""],
+        days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: "", sid: `s1-quelle-${d}` })),
+        pers: [], mat: [] }] };
+    const kopie = wocheMitNeuenSids({ ...quelle, tag: "05.10-11.10.26" });
+    const alt = quelle.blocks[0].days.map((D) => D.sid);
+    const neu = kopie.blocks[0].days.map((D) => D.sid);
+    expect(neu.some((s) => alt.includes(s)), "une copie qui hérite d'un sid partage son LN").toBe(false);
+    expect(new Set(neu).size).toBe(7);
+    // Fonction pure : la semaine source n'a pas bougé.
+    expect(quelle.blocks[0].days[0].sid).toBe("s1-quelle-0");
+  });
+
+  it("le Kasten dupliqué reçoit sept identités neuves, et aucune n'est un pont de migration", () => {
+    const block = { titles: ["BS-1", "", "", "", "", "", ""],
+      days: Array.from({ length: 7 }, (_, d) => ({ uhrzeit: "", sid: `s1-quelle-${d}` })),
+      pers: [], mat: [] };
+    const kopie = blockMitNeuenSids(block);
+    expect(kopie.days.map((D) => D.sid)).not.toEqual(block.days.map((D) => D.sid));
+    expect(kopie.days.every((D) => !istAbgeleiteteSid(D.sid))).toBe(true);
+    // Fonction pure : l'original n'a pas bougé.
+    expect(block.days[0].sid).toBe("s1-quelle-0");
+  });
+});
+
+describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", () => {
+  it("les trois portes sont importées depuis leur module", () => {
+    expect(APP).toContain("nachDuplikationReindexieren,");
+    expect(APP).toContain("DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER }");
+    expect(APP).toMatch(/blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige \} from "\.\.\/lib\/woche\.js"/);
+  });
+
+  it("la duplication pose des identités neuves et réindexe les magasins", () => {
+    expect(APP).toContain("w.blocks.splice(bi+1,0,blockMitNeuenSids(cp));");
+    expect(APP).toContain("nachDuplikationReindexieren(");
+    // La liste passée à la porte retire `state:conf2`, et elle le retire en
+    // FILTRANT la liste de A4 : une liste recopiée divergerait au premier
+    // magasin ajouté là-bas.
+    expect(APP).toContain('DUPLIKATION_SCHICHT_SPEICHER.filter(k=>k!=="state:conf2")');
+    // Les deux décalages historiques restent en place au-dessus.
+    expect(APP).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");
+    expect(APP).toContain("bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1)");
+    // Les deux états que l'écran tient en mémoire suivent l'écriture.
+    expect(APP).toContain('if(setLnState&&neu["state:ln"])setLnState(neu["state:ln"]);');
+    expect(APP).toContain('if(neu["state:durchfuehrung"])setDurchfuehrung(neu["state:durchfuehrung"]);');
+  });
+
+  it("un décalage qui échoue se DIT — un magasin resté en arrière n'est jamais muet", () => {
+    expect(APP).toContain("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden.");
+  });
+
+  it("la boîte de confirmation nomme désormais les Leistungsnachweise", () => {
+    const frage = APP.match(/Die Kopie wird direkt daneben eingefügt\.[^"]*/);
+    expect(frage, "la boîte du duplicata a disparu ou changé de forme").toBeTruthy();
+    for (const mot of ["Leistungsnachweise", "Rechnungszuordnungen", "Baustellenfotos",
+      "Durchführungen", "Chat-Threads", "Bestätigungen"])
+      expect(frage[0], `la boîte tait « ${mot} » alors que l'acte le déplace`).toContain(mot);
+  });
+
+  it("la copie de semaine passe par wocheMitNeuenSids", () => {
+    expect(APP).toContain("const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks});");
+  });
+
+  it("la ligne de matériel du Wochenplan porte le champ Box, et lui seul pour un ATWS", () => {
+    // La colonne existe pour toute la table…
+    expect(APP).toContain('<th>{tt("Einheit")}</th><th>{tt("Box")}</th>');
+    // …et la CELLULE est vide hors ATWS : pas un « 0 » grisé.
+    expect(APP).toContain('<td>{istAtws(m)?<input className="k2-in cell mat-mg" inputMode="numeric"');
+    expect(APP).toContain('onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>');
+    // L'écriture passe par la porte unique, à chaque frappe.
+    expect(APP).toContain("b.mat[mi]=matNormalisieren(m);");
+  });
+
+  it("la cellule et la mosaïque disent la position par la même fonction", () => {
+    expect(APP).toContain('matAnzeige(m,{boxWort:tt("Box")})');
+    // La mosaïque, c'est `WochenboardGrid` (la maison l'appelle ainsi).
+    const debut = APP.search(/^function WochenboardGrid\s*\(/m);
+    expect(debut).toBeGreaterThan(-1);
+    const corps = APP.slice(debut, APP.indexOf("\nfunction ", debut + 10));
+    expect(corps).toContain('matAnzeige(m,{boxWort:tt("Box")})');
+    expect(corps).toContain('className="wm-mat"');
+  });
+});

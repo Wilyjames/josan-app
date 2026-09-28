@@ -1939,6 +1939,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-ci em{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9AA0A8;font-style:normal}
 .wm-car{margin-left:auto;font-size:var(--fs-sm);flex:0 0 auto}
 .wm-more{font-size:var(--fs-xxs);font-weight:700;color:#5F656F;padding-left:2px}
+/* Update 15 (28.09.2026) : le materiel du jour sur la carte du mosaique. Une
+   seule regle — les puces heritent la taille et la couleur du conteneur, pour
+   qu'aucun second reglage ne vieillisse a cote de celui-ci. */
+.wm-mat{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:var(--fs-3xs);font-weight:600;color:#5F656F;flex-shrink:0}
 .wm-foot{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:9px;border-top:1px solid #F0EBE0;flex-shrink:0}
 .wm-ticks{display:flex;gap:4px}
 .wm-tick{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.05em;color:#9AA0A8;border:1px solid #EAE5DB;border-radius:5px;padding:2px 5px;background:#FCFAF6}
