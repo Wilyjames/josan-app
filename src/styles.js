@@ -8394,7 +8394,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .gf>input,.gf>textarea{width:100%}
 .gf-refus{display:block;margin-top:4px;border-left:3px solid ${C.red};background:${C.redSoft};
  color:${C.red};padding:5px 8px;border-radius:6px;font-size:var(--fs-sm);font-weight:600;
- white-space:normal;overflow-wrap:anywhere}
+ white-space:normal;overflow-wrap:break-word}
 @media (max-width:430px){.gf-refus{font-size:var(--fs-xs)}}
 .kst-warn,.lnwv-warn{display:flex;flex-direction:column;gap:6px;border-left:3px solid ${C.amber};
  background:${C.amberSoft};color:${C.amber};padding:10px 12px;border-radius:8px;font-size:var(--fs-sm)}

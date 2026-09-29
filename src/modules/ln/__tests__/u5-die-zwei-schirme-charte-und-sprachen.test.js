@@ -279,10 +279,13 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
     // renvoie sa valeur : un `<input>` nu se ferait rattraper par l'écho
     // différé du temps réel et perdrait les dernières lettres (défaut du
     // 24.07). Trois champs libres, trois `StabilesFeld`.
-    expect(KST).toMatch(/import StabilesFeld from "\.\.\/\.\.\/\.\.\/components\/StabilesFeld\.jsx"/);
-    expect(KST).toMatch(/<StabilesFeld value=\{fiche\.vorlageVersion/);
-    expect(KST).toMatch(/<StabilesFeld className="kst-code-feld"/);
-    expect(KST).toMatch(/<StabilesFeld mehrzeilig rows=\{2\} value=\{fiche\.bemerkung/);
+    // Wortlaut 249 (30.09, W6) : le champ qui attend est désormais GeduldigesFeld —
+    // même écho du magasin (valeur locale pendant la frappe), et en plus le jugement
+    // au commit et le refus dit une fois. Le banc suit le champ, il ne l'affaiblit pas.
+    expect(KST).toMatch(/import GeduldigesFeld from "\.\.\/\.\.\/\.\.\/components\/GeduldigesFeld\.jsx"/);
+    expect(KST).toMatch(/<GeduldigesFeld value=\{fiche\.vorlageVersion/);
+    expect(KST).toMatch(/<GeduldigesFeld className="kst-code-feld"/);
+    expect(KST).toMatch(/<GeduldigesFeld mehrzeilig rows=\{2\} value=\{fiche\.bemerkung/);
   });
 
   it("la table des codes passe par la PORTE, jamais par un setState direct", () => {

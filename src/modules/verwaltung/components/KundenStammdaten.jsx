@@ -260,7 +260,7 @@ export default function KundenStammdaten({
               <span>{tt("Musterversion")}</span>
               <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
-                ankerName="kunden.version"
+                data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
                 onCommit={(v) => feldSetzen("vorlageVersion", v)} />
             </label>
@@ -340,7 +340,7 @@ export default function KundenStammdaten({
                             ? <GeduldigesFeld className="kst-code-feld" maxLength={3}
                               value={z.quelle === "kunde" ? z.code : ""}
                               placeholder={z.quelle === "muster" ? tt("aus dem Muster") : tt("Buchstabe")}
-                              ankerName="kunden.code-feld"
+                              data-anker="kunden.code-feld" ankerName="kunden.code-feld"
                               pruefen={(v) => codeUrteil(z.josanCode, v)}
                               onCommit={(v) => codeSetzen(z.josanCode, v)}
                               data-testid={"kst-code-feld-" + z.josanCode} />
@@ -362,7 +362,7 @@ export default function KundenStammdaten({
             <span>{tt("Bemerkung")}</span>
             <GeduldigesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
               placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
-              ankerName="kunden.bemerkung"
+              data-anker="kunden.bemerkung" ankerName="kunden.bemerkung"
               pruefen={(v) => feldUrteil("bemerkung", v)}
               onCommit={(v) => feldSetzen("bemerkung", v)} />
           </label>
