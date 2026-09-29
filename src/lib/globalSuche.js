@@ -17,6 +17,14 @@
 import { clean, euro } from "./format.js";
 import { registerNummern } from "./geld.js";
 import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../modules/material/logic.js";
+// 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — « la recherche globale
+// reste et couvre aussi les nouveaux objets : Akte, Dokument, Einweisung,
+// Fremdfirma ». Les quatre vivent déjà dans la maison ; ce qui leur manquait,
+// c'était la porte. Aucune autorité n'est recopiée ici : le registre des AKTE
+// est lu par sa forme (`normAktenRegister`), le Zusatz d'une Schicht par la
+// sienne (`zusatzNormalisieren`, qui rend `null` et jamais `{}`).
+import { normAktenRegister } from "./akte.js";
+import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER } from "../modules/einsatzsteuerung/zusatz.js";
 
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
@@ -29,7 +37,8 @@ const ersteErlaubte = (allow, ...kandidaten) =>
 
 /**
  * @param {string} q       texte tapé
- * @param {object} quellen { sd, weeks, material, antraege, rechnreg, fin, allow }
+ * @param {object} quellen { sd, weeks, material, antraege, rechnreg, fin, allow,
+ *                           akten, dokumente }
  * @returns {Array} [{ art, ic, titel, sub, view, ziel }]
  */
 export function sucheAlles(q, quellen = {}) {
@@ -153,5 +162,81 @@ export function sucheAlles(q, quellen = {}) {
       [r.baustelle, r.anr, euro(r.betrag), tt(r.bezahlt ? "bezahlt" : "offen")].filter(Boolean).join(" · "),
       ersteErlaubte(allow, "finanzen", "ln"));
   }
+  // ------------------------------------------------------------
+  //  30.09.2026 · D5 — LES QUATRE OBJETS NEUFS DE LA SECTION 4A.
+  //
+  //  UNE SOURCE ABSENTE N'EST PAS UNE SOURCE VIDE. Chacune des quatre familles
+  //  ci-dessous ne cherche QUE dans ce que l'appelant lui a donné. Un écran qui
+  //  n'a pas lu le registre des AKTE ne passe pas `akten` : la loupe ne trouve
+  //  simplement rien là où elle n'a rien à lire, et elle n'écrit surtout pas
+  //  « Nichts gefunden » au nom d'une lecture qui n'a pas eu lieu — c'est
+  //  l'appelant qui sait s'il a lu, et lui seul.
+  // ------------------------------------------------------------
+  // ① L'AKTE — le dossier d'une grappe de chantiers. Il s'ouvre depuis le
+  //    Baustellen-Postfach (concept, ligne PLANUNG) ; à défaut, Projekte.
+  for (const e of (normAktenRegister(q0.akten).eintraege)) {
+    if (!e) continue;
+    const hay = norm([e.nummer, e.baustelle, e.kunde].filter(Boolean).join(" "));
+    if (!hay.includes(query)) continue;
+    add(tt("Akte"), "🗂", clean(e.nummer) || tt("Akte"),
+      [e.baustelle, e.kunde, e.ausgegangen ? tt("ausgegangen") : null].filter(Boolean).join(" · "),
+      ersteErlaubte(allow, "postfach", "projekte", "datencenter"));
+  }
+  // ② LE DOKUMENT — Leistungsnachweis, Kontrolle, Checkliste, Nachtrag …
+  //    Le nom du gabarit est ce que l'homme a sous les yeux ; le numéro d'AKTE
+  //    et la Baustelle sont ce par quoi il le cherche.
+  for (const d of (q0.dokumente || [])) {
+    if (!d) continue;
+    const hay = norm([d.vorlage, d.akte, d.baustelle, d.id, d.erstelltVon].filter(Boolean).join(" "));
+    if (!hay.includes(query)) continue;
+    add(tt("Dokument"), "📄", clean(d.vorlage) || clean(d.id) || tt("Dokument"),
+      [d.akte, d.baustelle, d.zustand ? tt(String(d.zustand)) : null,
+        d.version > 1 ? `v${d.version}` : null].filter(Boolean).join(" · "),
+      ersteErlaubte(allow, "datencenter", "dokumente", "postfach"));
+  }
+  // ③ ④ L'EINWEISUNG ET LA FREMDFIRMA — deux faits du Zusatz d'une Schicht.
+  //    Ils n'ont pas d'écran à eux : ils se lisent dans le Schicht-Detail, qui
+  //    s'ouvre depuis le Wochenplan. Le deep-link porte donc la semaine et le
+  //    bloc, comme une Baustelle — et pas un mot de plus, parce qu'aucun
+  //    ciblage plus fin n'existe aujourd'hui (le promettre serait un saut qui
+  //    n'a pas lieu, n°300).
+  const gesehenZusatz = new Set();
+  weeks.forEach((w) => (w.blocks || []).forEach((b, bi) => {
+    const titel = (b.titles || []).find(Boolean) || "";
+    (b.days || []).forEach((tag) => {
+      const z = tag ? zusatzNormalisieren(tag.z) : null;
+      if (!z) return;
+      const ort = [titel, b.addr].filter(Boolean).join(" · ");
+      if (z.einweisung) {
+        const st = clean(z.einweisung.status);
+        const hay = norm(["einweisung", st, titel, b.addr].filter(Boolean).join(" "));
+        const key = "e|" + titel + "|" + (b.addr || "");
+        if (hay.includes(query) && !gesehenZusatz.has(key)) {
+          gesehenZusatz.add(key);
+          add(tt("Einweisung"), "📋", titel || tt("Einweisung"),
+            [ort, st ? tt(st) : tt("nicht gemessen"),
+              z.einweisung.pflicht ? tt("Pflicht") : null].filter(Boolean).join(" · "),
+            ersteErlaubte(allow, "plan"), { weekTag: w.tag, bi });
+        }
+      }
+      // « Fremdfirma » = ce qui, sur cette Schicht, n'appartient pas à Josan.
+      // Le mot vient du concept ; la valeur vient du Zusatz (`eigentum`), et
+      // seule la valeur FREMD compte — « unbekannt » n'est pas une firme
+      // étrangère, c'est une question sans réponse.
+      const fremd = z.eigentum
+        ? EIGENTUM_FELDER.filter((f) => z.eigentum[f] === EIGENTUM_WERT.FREMD)
+        : [];
+      if (fremd.length) {
+        const hay = norm(["fremdfirma fremd", titel, b.addr, ...fremd].filter(Boolean).join(" "));
+        const key = "f|" + titel + "|" + (b.addr || "");
+        if (hay.includes(query) && !gesehenZusatz.has(key)) {
+          gesehenZusatz.add(key);
+          add(tt("Fremdfirma"), "🏗", titel || tt("Fremdfirma"),
+            [ort, fremd.map((f) => tt(f)).join(", ")].filter(Boolean).join(" · "),
+            ersteErlaubte(allow, "plan"), { weekTag: w.tag, bi });
+        }
+      }
+    });
+  }));
   return out.slice(0, MAX_TREFFER);
 }

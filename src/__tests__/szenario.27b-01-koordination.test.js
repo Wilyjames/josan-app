@@ -412,7 +412,12 @@ describe("G · conditions réelles (volume, simultanéité)", () => {
     const b = await zuweisung({ titel: "B" });
     await Promise.all([
       repo.todoStatus({ id: a.id, status: "in_arbeit", wer: "fuhrpark" }),
-      repo.todoStatus({ id: b.id, status: "blockiert", wer: "fuhrpark" }),
+      // 30.09.2026 · D5 — LE MOTIF DU BLOCAGE EST DÛ ICI AUSSI. La règle de D2
+      // (`todo/aufgabe.js`, « Ohne Grund wird keine Aufgabe blockiert ») vaut
+      // pour tous les appelants ; ce banc-ci datait du 23.09 et bloquait sans
+      // un mot. C'est le BANC qui passe le motif — la garde ne s'affaiblit pas.
+      repo.todoStatus({ id: b.id, status: "blockiert", wer: "fuhrpark",
+        blockGrund: "Ersatzteil nicht geliefert" }),
     ]);
     const { todos } = await repo.uebersicht();
     expect(todos.find((x) => x.id === a.id).status).toBe("in_arbeit");

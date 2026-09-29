@@ -1,0 +1,332 @@
+// ============================================================
+//  D5 · 30.09.2026 (clause 219, section 4A) — LES SEPT RÈGLES DU MENU,
+//  ÉCRITES UNE FOIS, HORS DE L'ÉCRAN.
+//
+//  POURQUOI CE FICHIER EXISTE. Le menu vit dans `src/legacy/App.jsx` : soixante
+//  entrées, quinze groupes, un tableau littéral (`NAVG`) et un rendu de huit
+//  lignes. Tant que les règles du concept y vivaient aussi, personne ne pouvait
+//  les mesurer sans monter l'application entière — et une règle qu'aucun banc
+//  ne touche dérive au premier correctif. Les décisions de la section 4A sont
+//  donc ICI, en logique pure, sans React, sans DOM, sans magasin : App.jsx
+//  n'appelle plus que des fonctions nommées.
+//
+//  CE QUE CE FICHIER NE FAIT PAS. Il ne retire aucune entrée, n'en renomme
+//  aucune et ne touche pas à `NAVG` (menus sacrés, n°60). Il ORDONNE, il
+//  COMPTE, il REPLIE, et il dit « — » quand il ne sait pas.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  LES SEPT RÈGLES, ET CE QUE CHACUNE COÛTE ICI.
+//
+//  ① UN COMPTEUR VENU DE LA FILE UNIQUE (F5), un seul chiffre, une seule
+//    source → `menueZaehler`. La file (`lib/entscheidungen.js#zaehlerFuerMenue`)
+//    rend, pour chaque vue, le nombre de faits qui y attendent une décision, ou
+//    `null` quand toutes ses sources se sont tues. `null` N'EST PAS ZÉRO :
+//    l'entrée porte alors « — », jamais « 0 » (n°450, « un inconnu montré
+//    comme un fait »). Les badges d'avant (Anträge, Mitteilungen, LN,
+//    Bestätigungen, Kraftstoff, Postfach, Stammdaten) ne disparaissent pas :
+//    ils gardent les vues que la file ne couvre PAS. Là où la file parle, elle
+//    a le dernier mot — sinon deux chiffres diraient deux choses du même fait.
+//
+//  ② LES GROUPES SE REPLIENT, l'état est mémorisé PAR APPAREIL → `menueZu`,
+//    `menueZuSchalten`. Même doctrine que la police et la taille (Wortlaut 207) :
+//    `josan:anzeige`, jamais le magasin partagé. Personne ne replie le menu de
+//    quelqu'un d'autre.
+//
+//  ③ L'ORDRE DES GROUPES SUIT L'USAGE MESURÉ AU VERLAUF, par profil →
+//    `nutzungJeAnsicht`, `gruppenOrdnen`. Voir plus bas « CE QUE LE VERLAUF
+//    SAIT DIRE » : il ne porte pas les navigations (une lecture n'est pas un
+//    acte, Q8), il porte les ACTES et leur domaine. C'est cette mesure-là qui
+//    existe, et c'est elle qu'on emploie — en le disant.
+//
+//  ④ CHAQUE ÉCRAN A UNE ADRESSE → `go(v, {anker})` dans App.jsx, alimenté par
+//    `e.anker` de la file. Ce fichier n'en porte que la forme (`zielMitAnker`
+//    vit chez D4, `koordination/sichten.js`).
+//
+//  ⑤ SUR TÉLÉPHONE, QUATRE ENTRÉES PLUS « MEHR » → `mobbarAnsichten`.
+//
+//  ⑥ LES LIBELLÉS NOMMENT UN OBJET, SANS PARENTHÈSE D'EXPLICATION →
+//    `ohneKlammer`. La parenthèse n'est pas jetée : elle devient l'infobulle.
+//    « Lohn (automatisch) » se lit « Lohn », et le survol dit « automatisch ».
+//
+//  ⑦ LA RECHERCHE GLOBALE COUVRE LES OBJETS NEUFS → `lib/globalSuche.js`,
+//    étendue par D5 dans son propre fichier.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE QUE LE VERLAUF SAIT DIRE, ET CE QU'IL NE SAIT PAS.
+//
+//  Le concept demande « l'usage mesuré au Verlauf par profil ». Le Verlauf ne
+//  porte AUCUNE navigation réussie : `go()` n'écrit que ses REFUS
+//  (`zugriff_verweigert`), et c'est voulu — une ligne par écran ouvert serait
+//  exactement l'écriture muette que la règle n°158 interdit, et une lecture
+//  n'est pas un acte (Q8, tranché par Wilfrid).
+//
+//  Ce que le Verlauf porte vraiment, c'est chaque ACTE avec son `domaene` et la
+//  `rolle` de qui l'a posé. C'est une mesure d'usage plus étroite que le
+//  comptage des clics de menu — elle ne voit pas celui qui ne fait que
+//  regarder — mais elle est VRAIE, et elle est déjà là. `DOMAENE_ANSICHT`
+//  ci-dessous dit, domaine par domaine, quel écran le porte ; un domaine
+//  inconnu ne se range nulle part et ne pèse sur aucun groupe (il n'invente pas
+//  une place).
+//
+//  QUAND RIEN N'EST MESURÉ, l'ordre du code reste. Ce n'est pas un défaut
+//  muet : c'est l'ordre d'avant, celui que tout le monde connaît, et aucun
+//  chiffre n'est fabriqué pour le justifier.
+// ============================================================
+
+/** Le réglage du menu vit dans le champ `menue` de `josan:anzeige`. La clé,
+ *  elle, n'a qu'un propriétaire : `lib/ui-schrift.js` (« une file par clé :
+ *  tous les écrivains »). Ce fichier-ci ne touche jamais `localStorage`. */
+export const MENUE_FELD = "menue";
+
+/** Ce qu'un appareil qui n'a rien décidé vaut. Jamais `{}` nu : les deux
+ *  champs sont nommés, pour qu'un lecteur ne prenne pas une absence pour un
+ *  choix (« le garde-fou qui cache le manque »). */
+export const MENUE_STANDARD = Object.freeze({ zu: [], nachNutzung: true });
+
+const text = (s) => String(s == null ? "" : s).trim();
+
+/** Le réglage de menu d'un appareil, ramené à sa forme. Tout ce qui n'est pas
+ *  reconnu tombe — un champ inventé ne devient pas une décision. */
+export function menueAnsichtNorm(roh) {
+  const o = roh && typeof roh === "object" ? roh : {};
+  const zu = Array.isArray(o.zu) ? [...new Set(o.zu.map(text).filter(Boolean))].sort() : [];
+  // `nachNutzung` est vrai par défaut : la règle ③ est la règle, et l'appareil
+  // qui n'a rien dit la suit. Seul un `false` EXPLICITE la désactive.
+  const nachNutzung = o.nachNutzung === false ? false : true;
+  return { zu, nachNutzung };
+}
+
+/** Un groupe est-il replié sur cet appareil ? */
+export const istGruppeZu = (ansicht, grp) => menueAnsichtNorm(ansicht).zu.includes(text(grp));
+
+/** Le réglage APRÈS avoir replié ou déplié un groupe. Fonction pure : l'écriture
+ *  appartient à l'appelant (App.jsx → `menueAnsichtSchreiben`). */
+export function menueZuSchalten(ansicht, grp) {
+  const a = menueAnsichtNorm(ansicht);
+  const g = text(grp);
+  if (!g) return a;
+  const zu = a.zu.includes(g) ? a.zu.filter((x) => x !== g) : [...a.zu, g].sort();
+  return { ...a, zu };
+}
+
+// ------------------------------------------------------------
+//  ① LES COMPTEURS — UN SEUL CHIFFRE, UNE SEULE SOURCE.
+// ------------------------------------------------------------
+
+/** Le compteur d'une entrée de menu.
+ *  @param {string} ansicht  l'id de la vue (`gfcockpit`, `ln`, …)
+ *  @param {object} file     ce que rend `zaehlerFuerMenue(profil, welt)` :
+ *                           un nombre par vue, ou `null` quand toutes les
+ *                           sources de cette vue se sont tues.
+ *  @param {object} alt      les badges d'avant, par vue (nombres).
+ *  @returns {number|null}   `null` = « nicht gemessen », l'écran écrit « — ».
+ *                           `0` = mesuré et vide : rien ne s'affiche.
+ *
+ *  LA FILE A LE DERNIER MOT là où elle parle — y compris quand elle dit
+ *  `null`. Sans cette règle, une vue couverte par la file porterait DEUX
+ *  chiffres (le sien et l'ancien badge) et l'un des deux mentirait au premier
+ *  écart. Là où la file n'a rien à dire (la vue n'est dans aucune de ses
+ *  quinze règles), l'ancien badge reste, inchangé. */
+export function menueZaehler(ansicht, file, alt) {
+  const v = text(ansicht);
+  const f = file && typeof file === "object" ? file : {};
+  if (Object.prototype.hasOwnProperty.call(f, v)) {
+    const n = f[v];
+    return n == null ? null : Number(n) || 0;
+  }
+  const a = alt && typeof alt === "object" ? alt : {};
+  if (Object.prototype.hasOwnProperty.call(a, v)) {
+    const n = a[v];
+    return n == null ? null : Number(n) || 0;
+  }
+  // Ni la file ni les badges d'avant ne connaissent cette vue : il n'y a rien
+  // à compter, et « rien à compter » n'est pas « nicht gemessen ».
+  return 0;
+}
+
+/** Ce qui s'écrit dans la pastille. `null` → le texte à afficher à sa place ;
+ *  `0` → rien du tout (pas de pastille) ; sinon le nombre.
+ *  Le mot « — » n'est PAS traduit ici : il n'a pas de langue. L'infobulle,
+ *  elle, en a une, et elle vient de l'écran. */
+export const ZAEHLER_UNBEKANNT_ZEICHEN = "—";
+export function zaehlerAnzeige(n) {
+  if (n == null) return ZAEHLER_UNBEKANNT_ZEICHEN;
+  const z = Number(n) || 0;
+  return z > 0 ? String(z) : null;
+}
+
+/** Le compteur d'un GROUPE : la somme de ses entrées, et `null` dès qu'une
+ *  seule de ses entrées n'est pas mesurée ET qu'aucune autre n'a de chiffre.
+ *  Un groupe dont une partie est mesurée dit ce qu'il sait — et l'écran le
+ *  nomme « teilweise gemessen » par l'infobulle (zaehlerUnvollstaendig, D1). */
+export function gruppenZaehler(ansichten, file, alt) {
+  let summe = 0, gezaehlt = 0, stumm = 0;
+  for (const v of (ansichten || [])) {
+    const n = menueZaehler(v, file, alt);
+    if (n == null) { stumm++; continue; }
+    if (n > 0) { summe += n; gezaehlt++; }
+  }
+  if (gezaehlt === 0 && stumm > 0) return null;
+  return { summe, unvollstaendig: stumm > 0 };
+}
+
+// ------------------------------------------------------------
+//  ⑥ LES LIBELLÉS — UN OBJET, SANS PARENTHÈSE.
+// ------------------------------------------------------------
+
+/**
+ * Sépare le nom de l'objet de son explication entre parenthèses.
+ * « Lohn (automatisch) »              → { name:"Lohn", klammer:"automatisch" }
+ * « Verlauf (wer hat was getan) »     → { name:"Verlauf", klammer:"wer hat was getan" }
+ * « Auto ↔ Mitarbeiter »              → { name:"Auto ↔ Mitarbeiter", klammer:"" }
+ *
+ * RIEN N'EST JETÉ : ce que la parenthèse disait devient l'infobulle de
+ * l'entrée et le sous-titre de l'écran. Un nom qui SERAIT vide sans sa
+ * parenthèse la garde en entier — mieux vaut une parenthèse qu'un bouton sans
+ * nom (« Material-QR » n'a rien à perdre, « (Demo) » tout seul, si.
+ */
+export function ohneKlammer(label) {
+  const l = text(label);
+  const m = l.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  if (!m) return { name: l, klammer: "" };
+  const name = text(m[1]);
+  const klammer = text(m[2]);
+  if (!name) return { name: l, klammer: "" };
+  return { name, klammer };
+}
+
+// ------------------------------------------------------------
+//  ③ ⑤ L'USAGE MESURÉ — DOMAINE DU VERLAUF → ÉCRAN QUI LE PORTE.
+//
+//  UNE LIGNE PAR DOMAINE RÉELLEMENT ÉCRIT AU JOURNAL. Un domaine absent de
+//  cette table ne compte pour personne : il vaut mieux qu'un groupe garde sa
+//  place du code que de le monter sur une correspondance devinée. Les domaines
+//  qui n'ont pas d'écran à eux (`system`, `notifications`, `lesequittung`,
+//  `meldungen`) sont NOMMÉS ici avec `null` : leur absence est une décision,
+//  pas un oubli.
+// ------------------------------------------------------------
+export const DOMAENE_ANSICHT = Object.freeze({
+  plan: "plan",
+  planung: "plan",
+  bestaetigung: "unbest",
+  durchfuehrung: "durchfuehrung",
+  zeitbefund: "durchfuehrung",
+  einsatzsteuerung: "plan",
+  material: "material",
+  fuhrpark: "fzliste",
+  kraftstoff: "fuel",
+  ln: "ln",
+  lohn: "lohnauto",
+  koordination: "koord",
+  ziele: "ziele",
+  entscheidung: "koord",
+  entscheidung_vorschlag: "koord",
+  berichte_lesen: "berichte",
+  notation: "notation",
+  projekte: "projekte",
+  unterkunft: "unterkunft",
+  fahrgemeinschaft: "fahrgemeinschaft",
+  verwaltung: "dokumente",
+  dateien: "datencenter",
+  datencenter: "datencenter",
+  antraege: "antr",
+  abwesenheit: "abwesenheiten",
+  nachrichten: "msgs",
+  chat: "msgs",
+  anschlaege: "msgs",
+  statistik: "rentab",
+  kosten: "kosten",
+  dokumentation: "dokumentation",
+  verlauf: "verlauf",
+  sakra: "ln",
+  // Sans écran propre — dits à voix haute, pour qu'on ne les cherche pas.
+  system: null,
+  notifications: null,
+  meldungen: null,
+  lesequittung: null,
+});
+
+/**
+ * Combien d'ACTES chaque écran a-t-il portés, pour CE profil ?
+ * @param {Array} eintraege  les lignes du Verlauf (`verlaufListe()`).
+ * @param {string} profil    le `drole` dont on mesure l'usage.
+ * @returns {{gemessen:boolean, jeAnsicht:Object}} `gemessen:false` quand le
+ *   journal n'a rien à dire de ce profil — l'appelant garde alors l'ordre du
+ *   code et ne prétend pas avoir mesuré.
+ *
+ * LE PROFIL SE LIT SUR LA LIGNE, PAS SUR LA SESSION. Une ligne porte `rolle`
+ * (le profil qui a agi) ; les anciennes lignes, écrites avant que la rolle ne
+ * soit inscrite partout, n'en portent pas — elles ne comptent pour personne
+ * plutôt que pour tout le monde.
+ */
+export function nutzungJeAnsicht(eintraege, profil) {
+  const p = text(profil);
+  const jeAnsicht = {};
+  let gezaehlt = 0;
+  for (const e of (Array.isArray(eintraege) ? eintraege : [])) {
+    if (!e || typeof e !== "object") continue;
+    if (text(e.rolle) !== p) continue;
+    if (!Object.prototype.hasOwnProperty.call(DOMAENE_ANSICHT, text(e.domaene))) continue;
+    const v = DOMAENE_ANSICHT[text(e.domaene)];
+    if (!v) continue;
+    jeAnsicht[v] = (jeAnsicht[v] || 0) + 1;
+    gezaehlt++;
+  }
+  return { gemessen: gezaehlt > 0, jeAnsicht };
+}
+
+/**
+ * Les groupes, ordonnés par l'usage mesuré. Le NAV entre et ressort entier :
+ * aucun groupe ne se perd, aucune entrée ne bouge à l'intérieur de son groupe.
+ * @param {Array} nav        [[grp, [[id,label,ic],…]], …] déjà filtré par les droits.
+ * @param {object} nutzung   ce que rend `nutzungJeAnsicht`.
+ * @param {object} opt       { an:boolean } — la surcharge locale (règle ③).
+ */
+export function gruppenOrdnen(nav, nutzung, opt) {
+  const liste = Array.isArray(nav) ? nav : [];
+  const an = !opt || opt.an !== false;
+  const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
+  if (!an || !n.gemessen) return liste.slice();
+  const je = n.jeAnsicht || {};
+  const gewicht = (g) => (g[1] || []).reduce((s, it) => s + (je[it[0]] || 0), 0);
+  // Tri STABLE : à poids égal, l'ordre du code décide. Un tri instable ferait
+  // danser le menu d'un rendu à l'autre sans qu'aucun usage ait changé.
+  return liste
+    .map((g, i) => ({ g, i, w: gewicht(g) }))
+    .sort((a, b) => (b.w - a.w) || (a.i - b.i))
+    .map((x) => x.g);
+}
+
+/**
+ * ⑤ LA BARRE MOBILE : quatre entrées, choisies par l'usage, plus « Mehr ».
+ * @param {Array}  nav      le NAV déjà filtré par les droits (et déjà ordonné).
+ * @param {object} nutzung  ce que rend `nutzungJeAnsicht`.
+ * @param {object} opt      { aktuell, anzahl = 4 }
+ * @returns {Array} [[id,label,ic], …] — au plus `anzahl` entrées.
+ *
+ * LA VUE OUVERTE EN FAIT TOUJOURS PARTIE. Sans cette règle, la barre
+ * s'annoncerait sur « Mehr » pendant qu'un tout autre écran est affiché :
+ * c'est le faux vert du pictogramme, en bas de l'écran.
+ *
+ * SANS MESURE, LES QUATRE PREMIÈRES DU MENU. Ce n'est pas un chiffre inventé :
+ * c'est l'ordre que le profil a déjà, celui de `NAVG`.
+ */
+export function mobbarAnsichten(nav, nutzung, opt) {
+  const o = opt && typeof opt === "object" ? opt : {};
+  const anzahl = Math.max(1, Number(o.anzahl) || 4);
+  const aktuell = text(o.aktuell);
+  const alle = [];
+  for (const [, items] of (Array.isArray(nav) ? nav : [])) for (const it of (items || [])) alle.push(it);
+  if (!alle.length) return [];
+  const n = nutzung && typeof nutzung === "object" ? nutzung : { gemessen: false, jeAnsicht: {} };
+  const je = (n.gemessen && n.jeAnsicht) || {};
+  const rang = new Map(alle.map((it, i) => [it[0], i]));
+  const sortiert = n.gemessen
+    ? alle.slice().sort((a, b) => ((je[b[0]] || 0) - (je[a[0]] || 0)) || (rang.get(a[0]) - rang.get(b[0])))
+    : alle.slice();
+  const aus = [];
+  const nimm = (it) => { if (it && !aus.some((x) => x[0] === it[0])) aus.push(it); };
+  if (aktuell) nimm(alle.find((it) => it[0] === aktuell));
+  for (const it of sortiert) { if (aus.length >= anzahl) break; nimm(it); }
+  return aus.slice(0, anzahl);
+}
