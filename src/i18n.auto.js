@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nachgereichter Anhang zu einem Bericht": "Pièce jointe ajoutée après coup à un rapport",
   // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
   // dans les deux écrans. Le texte entier en paragraphes, les deux champs
   // neufs (Baustelle, Schicht), les pièces par DateiLink, le complément daté
@@ -8095,6 +8096,7 @@ export default {
     "enthält …": "contient …",
   },
   "en": {
+    "Nachgereichter Anhang zu einem Bericht": "Attachment submitted later for a report",
   // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
   // dans les deux écrans. Le texte entier en paragraphes, les deux champs
   // neufs (Baustelle, Schicht), les pièces par DateiLink, le complément daté
@@ -16180,6 +16182,7 @@ export default {
     "enthält …": "contains …",
   },
   "tr": {
+    "Nachgereichter Anhang zu einem Bericht": "Bir rapora sonradan eklenen ek",
   // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
   // dans les deux écrans. Le texte entier en paragraphes, les deux champs
   // neufs (Baustelle, Schicht), les pièces par DateiLink, le complément daté
@@ -24265,6 +24268,7 @@ export default {
     "enthält …": "içerir …",
   },
   "pl": {
+    "Nachgereichter Anhang zu einem Bericht": "Załącznik dołączony później do raportu",
   // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
   // dans les deux écrans. Le texte entier en paragraphes, les deux champs
   // neufs (Baustelle, Schicht), les pièces par DateiLink, le complément daté
@@ -32357,6 +32361,7 @@ export default {
     "enthält …": "zawiera …",
   },
   "ro": {
+    "Nachgereichter Anhang zu einem Bericht": "Atașament adăugat ulterior la un raport",
   // 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
   // dans les deux écrans. Le texte entier en paragraphes, les deux champs
   // neufs (Baustelle, Schicht), les pièces par DateiLink, le complément daté

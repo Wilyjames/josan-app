@@ -366,6 +366,28 @@ describe("⑥ La pièce qui arrive après le dépôt", () => {
       .toHaveLength(2);
   });
 
+  it("FERMER OU CORRIGER NE SUPPRIME PAS SES PREUVES", async () => {
+    const b = await anlegen();
+    await koordinationRepository.berichtAnlageNachreichen({
+      id: b.id, akteur: CHEF.name, rolle: "chefin",
+      anlage: { dateiId: "f-erfunden-3", dateiName: "tabelle.csv", typ: "text/csv", groesse: 512 },
+    });
+    // On CLÔT le rapport : les trois pièces restent.
+    await koordinationRepository.berichtStatusSetzen({
+      id: b.id, status: "erledigt", akteur: CHEF.name, rolle: "chefin" });
+    expect((await holen(b.id)).anlagen, "clore un rapport emportait ses pièces")
+      .toHaveLength(3);
+    // On CORRIGE son titre sans nommer les pièces : elles restent aussi.
+    await koordinationRepository.berichtSpeichern({
+      id: b.id, abteilung: ABT, titel: "Wochenbericht Erfunden (korrigiert)",
+      periode: "woche", datum: "2026-09-28" });
+    const nach = await holen(b.id);
+    expect(nach.anlagen, "corriger un titre emportait les pièces").toHaveLength(3);
+    // … et l'histoire de lecture n'est pas rejouée par la correction.
+    expect(nach.status, "une correction renvoyait le rapport dans la pile du lundi")
+      .toBe("erledigt");
+  });
+
   it("une Abteilung étrangère est refusée à la porte, pas seulement à l'écran", async () => {
     const b = await anlegen();
     await expect(koordinationRepository.berichtAnlageNachreichen({
