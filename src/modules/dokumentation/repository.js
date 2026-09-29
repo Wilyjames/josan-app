@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -52,7 +52,7 @@ import { allEinsaetze } from "../../lib/woche.js";
 import { normSd } from "../../lib/lohn.js";
 import { buildGeld, normFin } from "../../lib/geld.js";
 // Phase C (12.09.2026) : l'archive des pièces (⑮), l'Unternehmensbuch (⑫), « Mein Buch » (⑬).
-import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, mitNummer, archivFuer } from "./archiv.js";
+import { DOKUMENTATIONEN_KEY, normArchiv, archivEintragBauen, archivEintragEinfuegen, mitNummer, archivFuer } from "./archiv.js";
 import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
@@ -1015,7 +1015,31 @@ const _dokumentationRepositoryRoh = {
       dateiId = null;
     }
     const fertig = { ...eintrag, dateiId, dateiName, dateiFehler: dateiId ? null : "Datei nicht abgelegt" };
-    await sSet(DOKUMENTATIONEN_KEY, { ...archiv, eintraege: archiv.eintraege.map((e) => (e.id === eintrag.id ? fertig : e)) });
+    // 29.09.2026 — L'ÉCRITURE ENTRE DANS LA FILE DU CARNET. Ce carnet a un
+    // second écrivain, la porte des AKTE (projekte/repository.js), qui y
+    // monte ses compteurs « akte|… » dans `sSeriell(DOKUMENTATIONEN_KEY)`.
+    // Écrire ici hors de cette file, sur la lecture du DÉBUT, laissait dans un
+    // même onglet deux pertes possibles : notre écriture tombée entre sa
+    // lecture et la sienne disparaissait sous la sienne (la version connue de
+    // l'onglet était déjà la nôtre, le CAS passait), et la nôtre faisait
+    // reculer son compteur. L'écriture se fait donc dans la file, sur le
+    // carnet RELU (`archivEintragEinfuegen`) : ce que les autres ont écrit
+    // entre-temps reste. Entre deux appareils, une collision rejoue la
+    // lecture au lieu d'échouer. Le seul refus : un numéro ou une version
+    // qui a pu être donné entre-temps. Il se dit comme toute collision
+    // (§14.3), et rien n'est écrit ni tracé. Le PDF déjà déposé reste au
+    // magasin des fichiers, comme avant ce changement lors d'une collision.
+    const konflikt = await sSeriell(DOKUMENTATIONEN_KEY, async () => {
+      const r = archivEintragEinfuegen(await sGet(DOKUMENTATIONEN_KEY, null), { alt, archiv, eintrag: fertig });
+      if (!r.konflikt) await sSet(DOKUMENTATIONEN_KEY, r.archiv);
+      return r.konflikt;
+    });
+    if (konflikt) {
+      const e = new Error(KOLLISION_MELDUNG);
+      e.kollision = true;
+      e.grund = konflikt;
+      throw e;
+    }
     await spure({ aktion: "dokumentation_archiviert", akteur: clean(akteur) || null, rolle: ROLLEN_LABEL[drole] || drole || null,
       ref: fertig.nummer, dateien: dateiId ? [dateiId] : [],
       details: { abteilung: abteilung ? abteilung.label : abteilungId, zeitraum: spanne.label, nummer: fertig.nummer, version: fertig.version,

@@ -112,6 +112,44 @@ export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus
   return { neu: true, eintrag, archiv: { eintraege: [...A.eintraege, eintrag], zaehler } };
 }
 
+/**
+ *  29.09.2026 — L'ENTRÉE SE POSE SUR LE CARNET RELU. `archivieren` bâtit son
+ *  entrée sur la lecture du DÉBUT (le numéro doit être connu avant que la
+ *  pièce qui le porte ne soit dessinée), dépose le PDF, puis écrit. Entre les
+ *  deux, d'autres ont pu écrire ce carnet : la porte des AKTE et ses
+ *  compteurs « akte|… », une autre Abteilung, un autre appareil. L'entrée se
+ *  pose donc sur le carnet RELU, et ce que les autres y ont mis reste.
+ *
+ *  Un seul cas refuse : quand le numéro ou la version que l'entrée porte a pu
+ *  être donné entre-temps. Soit le compteur de SON service et de SON année a
+ *  bougé depuis la lecture du début, soit sa lignée a reçu une autre version.
+ *  Poser l'entrée donnerait alors deux fois le même numéro. Rend
+ *  `{ archiv, konflikt }` : `konflikt` nomme la cause (« zaehler:<clé> »,
+ *  « linie:<clé> », « doppelt:<id> ») et `archiv` est alors `null`.
+ *
+ *  @param frisch  le carnet relu, dans la file de sa clé ;
+ *  @param alt     le carnet de la lecture du début ;
+ *  @param archiv  ce que `archivEintragBauen` a rendu sur `alt` ;
+ *  @param eintrag l'entrée finie, avec sa pièce.
+ */
+export function archivEintragEinfuegen(frisch, { alt, archiv, eintrag } = {}) {
+  const F = normArchiv(frisch);
+  const A = normArchiv(alt);
+  const B = normArchiv(archiv);
+  const linie = eintrag && eintrag.schluesselLinie;
+  const vorher = letzteVersion(A, linie);
+  const jetzt = letzteVersion(F, linie);
+  if ((vorher ? vorher.id : null) !== (jetzt ? jetzt.id : null)) return { archiv: null, konflikt: "linie:" + linie };
+  const gezogen = Object.keys(B.zaehler).filter((k) => B.zaehler[k] !== A.zaehler[k]);
+  for (const k of gezogen) {
+    if ((Number(F.zaehler[k]) || 0) !== (Number(A.zaehler[k]) || 0)) return { archiv: null, konflikt: "zaehler:" + k };
+  }
+  if (F.eintraege.some((e) => e.id === eintrag.id)) return { archiv: null, konflikt: "doppelt:" + eintrag.id };
+  const zaehler = { ...F.zaehler };
+  for (const k of gezogen) zaehler[k] = B.zaehler[k];
+  return { archiv: { eintraege: [...F.eintraege, eintrag], zaehler }, konflikt: null };
+}
+
 /** Le document, avec son numéro et sa version dans le Kopf. */
 export function mitNummer(dok, eintrag) {
   if (!dok || !eintrag) return dok;

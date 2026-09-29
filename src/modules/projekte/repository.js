@@ -53,16 +53,15 @@ const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
  *  compteurs des services, et n'écrit que si l'un d'eux monte. Rend les
  *  compteurs « akte|… » tels qu'ils sont désormais au carnet.
  *
- *  CE QUE CETTE FILE NE COUVRE PAS (29.09.2026). La porte de la Dokumentation
- *  (`archivieren`) écrit ce même carnet HORS de cette file. Entre deux
- *  appareils, rien ne se perd : le CAS refuse la seconde écriture et la file
- *  rejoue la lecture. Dans un MÊME onglet, une archive dont l'écriture
- *  tomberait entre notre lecture et la nôtre serait écrasée par la nôtre
- *  (la version connue de l'onglet est déjà la sienne). L'inverse ne coûte
- *  qu'une montée du compteur, que le plancher des entrées rattrape
- *  (`naechsteAkteNummer`). Aucun écran n'appelle encore la consolidation ;
- *  avant qu'un écran ne le fasse, `archivieren` doit écrire par
- *  `sSeriell(DOKUMENTATIONEN_KEY)`, lecture comprise. */
+ *  LES DEUX ÉCRIVAINS DU CARNET PARTAGENT CETTE FILE (29.09.2026). La porte
+ *  de la Dokumentation (`archivieren`) y écrit aussi, sur une relecture
+ *  fraîche (`archivEintragEinfuegen`, dokumentation/archiv.js). Dans un même
+ *  onglet, aucune des deux écritures ne tombe plus entre la lecture et
+ *  l'écriture de l'autre ; entre deux appareils, le CAS refuse la seconde et
+ *  la file rejoue la lecture. Restent hors de la file la sortie d'usine et
+ *  la restauration, gestes du Master qui réécrivent le carnet en entier : le
+ *  plancher des entrées (`naechsteAkteNummer`) rattrape un compteur qu'elles
+ *  auraient fait reculer. */
 function akteZaehlerSchreiben(zaehler) {
   return sSeriell(DOKUMENTATIONEN_KEY, async () => {
     const dok = await sGet(DOKUMENTATIONEN_KEY, null);
