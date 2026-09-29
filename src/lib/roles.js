@@ -738,6 +738,37 @@ export const SCHREIB_BEREICHE = {
   // regarder le trou, elle le comble. C'est elle qui bute dessus au moment de
   // payer, et c'est elle que le Prüfassistent envoie ici.
   durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },
+  // ------------------------------------------------------------
+  //  29.09.2026 · UPDATE 17, CLAUSE 226 — LA SAISIE DES HEURES N'A PLUS
+  //  QU UNE REGLE DE DROITS.
+  //
+  //  CE QUI ETAIT MESURE. La meme journee du meme homme s ecrit dans QUATRE
+  //  magasins (`state:anwesen`, `state:ist`, `state:durchfuehrung`,
+  //  `state:antraege`) par CINQ ecrans, et un seul de ces gestes passait par
+  //  la matrice : le constat (`durchfuehrung`, la ligne au-dessus). La
+  //  presence, les heures reelles et les absences etaient gardees par ce que
+  //  chaque ecran voulait bien verifier — donc par rien du tout des qu on
+  //  poussait la porte par un autre chemin. Or ces trois faits commandent la
+  //  paie autant que le constat.
+  //
+  //  LA LISTE EST CELLE DE LA CLAUSE, MOT POUR MOT : « standard einsatzleiter,
+  //  teamleiter, lohn, lnb, chefin, master ». Elle ajoute `lnb` a la liste de
+  //  `durchfuehrung` — le LN-Management LIT la journee et la conteste
+  //  (Klaerung), et il doit pouvoir inscrire ce qu il constate sur son propre
+  //  Nachweis. Il n entre PAS pour autant dans le constat de Durchfuehrung :
+  //  cette porte-la garde son domaine, et `zeitbefund/repository.js` l appelle
+  //  au lieu de la recopier — un garde existant ne s affaiblit jamais.
+  //
+  //  LE SAKRA N EST PAS ICI, ET C EST VOULU. Il n a pas de profil de
+  //  Disposition : sa session porte `drole: "mitarbeiter"`, un mot qui ne
+  //  figure dans AUCUN domaine de la matrice, et devant lequel `torWache` se
+  //  tait (torwache.js, `istProfil`). Ses trois bornes — sa propre equipe, le
+  //  jour meme, sans qualifier — vivent en logique pure (`sakraFehler`), a la
+  //  porte et non a l ecran.
+  //
+  //  `unentziehbar("zeitbefund")` protege du coup master + chefin (Q9).
+  // ------------------------------------------------------------
+  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn", "lnb"] },
   // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
   nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
