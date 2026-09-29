@@ -8995,4 +8995,378 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
+
+/* ===================================================================
+   == ANKER-P2-PHASEC == LES SIX ECRANS DE LA PHASE C, RAFFINES
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept, posee sur
+   les jetons de P0.
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   la version telephone comme la version ordinateur doivent etre plus
+   raffinees, plus belles, plus premium, et cela vaut pour tout ce qui
+   a ete livre comme pour tout ce qui viendra.
+
+   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CE BLOC SOIT ECRIT, sur
+   la feuille construite, a 375 et a 1280 px, dans les deux themes :
+
+     1. LES SIX ECRANS DE LA PHASE C VIVENT DANS UN AUTRE SOMBRE QUE
+        TOUTE LA MAISON. .akt, .dka, .ckl, .kvb, .kst et .lnwv peignent
+        en theme sombre un bleu de coque, la ou .card, .sec et .modal
+        peignent la surface de carte. Ce sont les SEULS ecrans de l app
+        a le faire. Six ecrans qui parlent du meme dossier ne peuvent
+        pas avoir deux matieres, et une surface ecrite hors des jetons
+        est une surface qu un theme neuf n atteindra jamais.
+     2. LA FERMETURE DE DEUX PANNEAUX FAIT 36 PAR 36. .dka-x et .kvb-x
+        FIXENT width et height a 36 : le min-height de 44 pose ailleurs
+        ne rattrape rien, puisque la hauteur est figee. Deux cibles sous
+        la loi du pouce, mesurees a 375 px.
+     3. LE GESTE DE LA BANNIERE DES KUNDEN FAIT 32. .kst-tag est le
+        bouton que la banniere « Ohne LNW-Typ » propose pour ouvrir le
+        client fautif : c est l action de l alerte, et elle est sous la
+        loi du pouce.
+     4. LE CHOIX DE LA BAUSTELLE DE LA LNW N A AUCUNE HAUTEUR. La
+        selection de .lnw-wahl ne pose pas de min-height : au telephone
+        elle retombe a la hauteur de son texte.
+     5. L EN-TETE DES TABLEAUX EST UNE BANDE PRESQUE NOIRE DANS UNE
+        CARTE BLANCHE. .akt-tab, .dka-tab et .ckl-tab peignent, en
+        theme CLAIR, un fond de coque avec une encre d or. C est
+        lisible — le resolveur lit 9,65:1 — et c est etranger a la
+        carte qui le porte.
+     6. AUCUN DES TROIS TABLEAUX N A DE LIGNE SURVOLEE NI DE ZEBRAGE, et
+        les colonnes de nombres (.akt-num, .ckl-num) s alignent a droite
+        SANS chiffres tabulaires : les chiffres dansent d une ligne a
+        l autre, et l oeil ne peut plus comparer une colonne.
+     7. L EN-TETE D AUCUN PANNEAU NE COLLE. Un dossier long fait perdre
+        son titre ET sa fermeture des le premier ecran de defilement,
+        alors que le voile defile deja et offre un scrollport.
+     8. UN CHAMP DESACTIVE DES KUNDEN NE SE VOIT PAS. .kst-feld>input et
+        ses freres n ont, desactives, ni opacite, ni curseur, ni surface
+        propre : qui n a pas le droit d ecrire ne voit pas qu il ne peut
+        pas ecrire, et le champ ne dit pas pourquoi.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne renomme aucune classe, il n en
+   retire aucune, il n ecrit aucune couleur en dur, aucun !important,
+   aucun degrade : les trois plafonds du document restent ou ils sont.
+   Il ne touche pas aux regles posees plus haut — il les REPREND par la
+   cascade, a specificite egale et plus bas dans la feuille. La garde de
+   la charte 4B l accepte ici parce qu AUCUNE des regles reprises n est
+   illisible : elles sont seulement etrangeres a la maison, ce qui est
+   un defaut de rendu et non de contraste. La ou une regle est
+   ILLISIBLE, la doctrine de P0 reste la seule : on corrige a la source.
+
+   Un ecran de ce lot n est fini que dessine, aux deux tailles et dans
+   les deux themes. La preuve d ECRAN reste due : c est P4.
+
+   Gardes : src/__tests__/p2.phasec-premium.test.js (cascade, deux
+   etages) et src/modules/phasec/__tests__/p2.phasec-rendu.test.js
+   (rendu bureau et 375 px).
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+
+/* -- 1 · LA MATIERE DES SIX ECRANS, REPRISE SUR LES JETONS. Meme
+      surface, meme lisere, meme rayon, meme elevation, meme grille de
+      4 px que le reste de la maison. En clair rien ne bouge d un ton :
+      les jetons CITENT la palette. En sombre, la coque bleue devient la
+      surface de carte, et c est tout le sujet du point 1. -- */
+.akt,.dka,.ckl,.kvb,.kst,.lnwv{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);padding:var(--sp-4);gap:var(--sp-4);box-shadow:var(--sh-2)}
+[data-theme=dark] .akt,[data-theme=dark] .dka,[data-theme=dark] .ckl,
+[data-theme=dark] .kvb,[data-theme=dark] .kst,[data-theme=dark] .lnwv{
+ background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+/* L ENCRE CLAIRE DU SOMBRE, ELLE AUSSI SUR SON JETON. La feuille sert
+   une seule encre a toute la famille par une longue liste de selecteurs ;
+   on reprend la MEME liste, a la meme specificite, plus bas. Sans cela,
+   la surface aurait change et l encre serait restee celle d avant : deux
+   gris voisins cote a cote, ce qui se voit plus qu un seul gris juste. */
+[data-theme=dark] .akt,[data-theme=dark] .akt-kopf h3,[data-theme=dark] .akt-h4,
+[data-theme=dark] .akt-w,[data-theme=dark] .akt-e-label,[data-theme=dark] .akt-tab td,
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .akt-nr,[data-theme=dark] .akt-d-nr,
+[data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
+[data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .dka-hinweis,
+[data-theme=dark] .ckl,[data-theme=dark] .ckl-kopf h3,[data-theme=dark] .ckl-h4,
+[data-theme=dark] .ckl-w,[data-theme=dark] .ckl-e-label,[data-theme=dark] .ckl-tab td,
+[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte,
+[data-theme=dark] .kvb,[data-theme=dark] .kvb-titel,[data-theme=dark] .kvb-block h4,
+[data-theme=dark] .kvb-wert,[data-theme=dark] .kvb-e-label,[data-theme=dark] .kvb-hinweis,
+[data-theme=dark] .kst,[data-theme=dark] .kst-titel,[data-theme=dark] .kst-fiche h4,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-feld>span,
+[data-theme=dark] .lnwv,[data-theme=dark] .lnwv-titel,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .lnwv-hinweis{color:var(--tinte)}
+/* Les deux gris de service de la famille, eux aussi sur leur jeton :
+   l aide, le sous-titre, l etiquette d une paire, la source. */
+.akt-kopf-sub,.ckl-kopf-sub,.dka-meta,.kvb-meta,.kst-hinweis,.lnwv-hinweis,
+.akt-klein,.ckl-klein,.akt-e-grund,.ckl-e-grund,.dka-e-grund,.kvb-e-grund,
+.akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
+.akt-quelle,.ckl-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
+.akt-paar dt,.ckl-paar dt,.dka-label,.kvb-label{
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng)}
+.akt-paar dd,.ckl-paar dd{font-size:var(--t-text);line-height:var(--lh-text)}
+/* Les titres des six ecrans citent l echelle des six tailles, jamais une
+   douzieme valeur : celui qui agrandit la police depuis le pied de la
+   barre laterale les fait grandir tous. */
+.akt-kopf h3,.ckl-kopf h3,.kst-titel,.lnwv-titel,.dka-titel,.kvb-titel{
+ font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.akt-h4,.ckl-h4,.dka-block h4,.kvb-block h4,.kst-fiche h4{
+ font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+/* Une section d un panneau se separe par un filet, pas par un trait. */
+.akt-sek,.ckl-sek,.dka-block,.kvb-block,.kst-fiche{border-top-color:var(--linie-weich)}
+
+/* -- 2 · L EN-TETE DU PANNEAU COLLE, ET SA FERMETURE AVEC LUI. Le voile
+      est deja le scrollport (overflow-y:auto) : un sticky pose ici colle
+      donc vraiment, et le banc le mesure ensemble — un sticky sans
+      conteneur de defilement ne colle a rien.
+      Il est porte par .phc-panel>… et non par la classe seule : la
+      Dokument-Ansicht est AUSSI montee DANS la Kontrolle (.kvb-dok), et
+      deux en-tetes colles l un sur l autre se recouvriraient.
+      Les marges negatives rendent au fond la largeur de la carte, que le
+      rembourrage de .akt lui prenait ; le rembourrage les restitue en
+      espace. C est la seule facon de coller un en-tete DANS une carte
+      rembourree sans que le contenu passe a nu sous lui. -- */
+.phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
+.phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
+ position:sticky;top:0;z-index:3;background:var(--flaeche);
+ margin-top:calc(var(--sp-4) * -1);
+ margin-left:calc(var(--sp-4) * -1);
+ margin-right:calc(var(--sp-4) * -1);
+ padding-top:var(--sp-4);padding-bottom:var(--sp-3);
+ padding-left:var(--sp-4);
+ padding-right:calc(var(--sp-4) + var(--tap) + var(--sp-2));
+ border-bottom:1px solid var(--linie-weich)}
+.phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
+.phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
+ top:var(--sp-4);right:var(--sp-4)}
+
+/* -- 3 · LA FERMETURE, AU POUCE ET NORMEE. Quatre boutons pour un seul
+      geste, et deux d entre eux faisaient 36 (point 2). Ils prennent la
+      meme boite, la meme encre discrete, le meme survol et le MEME
+      anneau de focus que le reste de la maison : une fermeture ne crie
+      pas, mais elle se voit au clavier. -- */
+.akt-x,.dka-x,.ckl-x,.kvb-x,.phc-x{
+ width:var(--tap);height:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:var(--flaeche);color:var(--tx-muted);
+ border:1px solid var(--linie);border-radius:var(--r-s);
+ font-size:var(--t-titel);line-height:var(--lh-eng);cursor:pointer;
+ transition:background var(--tr-fix),color var(--tr-fix),border-color var(--tr-fix)}
+.akt-x:hover,.dka-x:hover,.ckl-x:hover,.kvb-x:hover,.phc-x:hover{
+ background:var(--flaeche-tief);color:var(--tinte);border-color:var(--linie-stark)}
+.akt-x:focus-visible,.dka-x:focus-visible,.ckl-x:focus-visible,
+.kvb-x:focus-visible,.phc-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+[data-theme=dark] .akt-x,[data-theme=dark] .phc-x,
+[data-theme=dark] .dka-x,[data-theme=dark] .ckl-x,[data-theme=dark] .kvb-x{
+ background:var(--flaeche);border-color:var(--linie);color:var(--tx-muted)}
+
+/* -- 4 · LES TROIS TABLEAUX DE LA PHASE C, AU LANGAGE DE LA MAISON.
+      L enveloppe defile et BORNE sa hauteur : sans borne, l en-tete
+      collant n a pas de scrollport a lui et colle au voile, donc a
+      l ecran entier. L en-tete cite la surface qui rentre, jamais un
+      fond de coque ; il porte une etiquette micro capitalisee, ce qui
+      est la facon de la maison de dire « ceci est une colonne ».
+      Le zebrage est discret et existe dans les deux themes ; la ligne
+      SURVOLEE gagne sur le zebrage, et c est la cascade qui le tranche
+      (meme specificite, regle posee apres), pas l ordre des lignes.
+      Une colonne de nombres s aligne a droite en chiffres tabulaires :
+      c est ce qui permet de comparer deux montants d un coup d oeil. -- */
+.akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche);max-height:52vh;overflow-y:auto}
+.akt-tab,.dka-tab,.ckl-tab,.kst-tab{font-size:var(--t-klein);line-height:var(--lh-text)}
+.akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th{
+ position:sticky;top:0;z-index:1;
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng);
+ padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie);white-space:nowrap}
+.akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{
+ padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie-weich);
+ color:var(--tinte);vertical-align:top}
+.akt-tab tbody tr:nth-child(even),.dka-tab tbody tr:nth-child(even),
+.ckl-tab tbody tr:nth-child(even),.kst-tab tbody tr:nth-child(even){background:var(--flaeche-tief)}
+.akt-tab tbody tr:hover,.dka-tab tbody tr:hover,
+.ckl-tab tbody tr:hover,.kst-tab tbody tr:hover{background:var(--akzent-weich)}
+.akt-num,.ckl-num,.kvb-num,.dka-num{text-align:right;font-variant-numeric:tabular-nums}
+.akt-nr,.ckl-nr,.dka-nr,.akt-nummern,.ckl-nummern,.akt-d-v,.dka-d-v{font-variant-numeric:tabular-nums}
+[data-theme=dark] .akt-tab td,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .ckl-tab td,[data-theme=dark] .kst-tab td{border-bottom-color:var(--linie-weich)}
+
+/* -- 5 · LES RANGEES D ACTIONS, NORMEES. Un pied d actions se separe du
+      corps par un filet, et ses boutons atteignent le pouce. Seule
+      .ckl-akt COLLE au bas : c est la seule des quatre qui soit
+      VRAIMENT la derniere chose de son ecran. Coller un pied qui n est
+      pas dernier recouvrirait ce qui le suit jusqu au bas du panneau, et
+      un pied qui cache un avertissement est pire qu un pied lointain. -- */
+.akt-akt,.dka-akt,.ckl-akt,.kvb-akt{
+ gap:var(--sp-2);align-items:center;
+ margin-top:var(--sp-2);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich)}
+.akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{min-height:var(--tap)}
+.phc-panel>.ckl>.ckl-akt{
+ position:sticky;bottom:0;z-index:2;background:var(--flaeche);
+ margin-left:calc(var(--sp-4) * -1);margin-right:calc(var(--sp-4) * -1);
+ margin-bottom:calc(var(--sp-4) * -1);
+ padding-left:var(--sp-4);padding-right:var(--sp-4);
+ padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+
+/* -- 6 · UN CHAMP DESACTIVE SE VOIT, ET IL RESTE LISIBLE. Pas d opacite :
+      l opacite baisse le contraste d un texte qu il faut encore LIRE.
+      Une surface qui rentre, une encre sourde et un liseret faible
+      disent « ceci ne s ecrit pas » sans rendre la valeur illisible —
+      4,99:1 en clair, 6,78:1 en sombre, mesures au banc. Le motif, lui,
+      n est pas du CSS : c est l ecran qui pose le title. -- */
+.kst-feld>input:disabled,.kst-feld>select:disabled,.kst-feld>textarea:disabled,
+.kst-code-feld:disabled{
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ border-color:var(--linie-weich);cursor:not-allowed}
+[data-theme=dark] .kst-feld>input:disabled,[data-theme=dark] .kst-feld>select:disabled,
+[data-theme=dark] .kst-feld>textarea:disabled,[data-theme=dark] .kst-code-feld:disabled{
+ background:var(--flaeche-tief);color:var(--tx-muted);border-color:var(--linie-weich)}
+
+/* -- 7 · LES KUNDEN : LA LISTE, LE GESTE DE LA BANNIERE, LA FICHE.
+      .kst-tag faisait 32 (point 3) ; c est le geste de l alerte, il
+      prend le pouce. La ligne de la liste gagne un survol court et le
+      meme anneau de focus que tout le reste. -- */
+.kst-tag,.lnwv-tag{min-height:var(--tap);border-radius:var(--r-voll);
+ padding:var(--sp-2) var(--sp-4);font-size:var(--t-klein);font-weight:var(--fw-stark);
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.kst-tag:hover,.lnwv-tag:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.kst-tag:focus-visible,.lnwv-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* LA LIGNE D UN KUNDE EST EN CREUX AU REPOS ET REMONTE AU SURVOL. Elle
+   partait d une valeur differente dans chaque theme (le fond de PAGE en
+   clair, la surface qui rentre en sombre) : deux matieres pour une seule
+   ligne. Une seule maintenant, et le survol la fait monter a la surface
+   de la carte au lieu de la creuser davantage. */
+.kst-zeile{border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3);
+ background:var(--flaeche-tief);border:1px solid var(--linie);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.kst-zeile:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+.kst-zeile.kst-aktiv{border-color:var(--akzent);background:var(--akzent-weich)}
+[data-theme=dark] .kst-zeile{background:var(--flaeche-tief);border-color:var(--linie)}
+[data-theme=dark] .kst-zeile:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+[data-theme=dark] .kst-zeile.kst-aktiv{border-color:var(--akzent);background:var(--akzent-weich)}
+.kst-name{font-size:var(--t-text);font-weight:var(--fw-stark)}
+.kst-liste{gap:var(--sp-1)}
+.kst-gitter{gap:var(--sp-3) var(--sp-5)}
+.kst-feld{gap:var(--sp-1)}
+.kst-feld>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea,.kst-code-feld{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie-stark);
+ border-radius:var(--r-s);font-size:var(--t-text)}
+.kst-feld>input:focus-visible,.kst-feld>select:focus-visible,
+.kst-feld>textarea:focus-visible,.kst-code-feld:focus-visible{
+ outline:2px solid var(--fokus);outline-offset:2px}
+[data-theme=dark] .kst-feld>input,[data-theme=dark] .kst-feld>select,
+[data-theme=dark] .kst-feld>textarea,[data-theme=dark] .kst-code-feld{
+ background:var(--flaeche-tief);border-color:var(--linie-stark);color:var(--tinte)}
+
+/* -- 8 · L ONGLET DE LA LNW-VORBEREITURG : sa selection prend le pouce
+      (point 4), son libelle devient l etiquette de la maison, et sa
+      ligne de choix passe en colonne au telephone sans deborder. -- */
+.lnw-tab{gap:var(--sp-4)}
+.lnw-wahl{gap:var(--sp-2)}
+.lnw-wahl>.lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.lnw-wahl>.inp{min-height:var(--tap);max-width:var(--lese)}
+
+/* -- 9 · LA LARGEUR DE LECTURE SUR ORDINATEUR. Le panneau fait 960 px ;
+      une phrase qui court sur 960 px se relit mal — l oeil perd le debut
+      de la ligne suivante. Les paragraphes de ces ecrans se bornent a la
+      mesure de la maison, les TABLEAUX non : une colonne se lit
+      autrement qu une phrase. -- */
+.akt-hinweis,.ckl-hinweis,.dka-hinweis,.kvb-hinweis,.kst-hinweis,.lnwv-hinweis,
+.akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
+.akt-warn,.ckl-warn,.dka-warn,.kvb-warn,.akt-kopf-sub,.ckl-kopf-sub{max-width:var(--lese)}
+.akt-hinweis,.ckl-hinweis,.dka-hinweis,.kvb-hinweis{
+ background:var(--flaeche-tief);color:var(--tx-body);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);line-height:var(--lh-text)}
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .ckl-hinweis,
+[data-theme=dark] .dka-hinweis,[data-theme=dark] .kvb-hinweis{
+ background:var(--flaeche-tief);color:var(--tx-body)}
+/* L avertissement et le refus lisent leurs deux jetons de statut : une
+   alerte n a pas de couleur a elle, elle a un STATUT. */
+.akt-warn,.ckl-warn,.dka-warn,.kvb-warn,.kst-warn,.lnwv-warn,.kst-warn-zeile,.lnwv-warn-zeile{
+ border-left-color:var(--st-warn);color:var(--st-warn)}
+.akt-fehler,.ckl-fehler,.dka-refus,.kvb-refus,.kst-refus,.lnwv-refus{
+ border-left-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border-radius:var(--r-s);line-height:var(--lh-text)}
+.akt-liste li.akt-pflicht,.ckl-liste li.ckl-pflicht,
+.dka-liste li.dka-pflicht,.kvb-liste li.kvb-pflicht{border-left-color:var(--st-gefahr)}
+/* L INCONNU GARDE SA COULEUR ET SON MOT. Le jeton d avertissement peint
+   ici du TEXTE sur la surface de carte : 6,42:1 en clair, 6,95:1 en
+   sombre — mesures, et bien au-dessus du seuil. */
+.akt-offen,.ckl-offen,.dka-wert.offen,.kvb-wert.offen{color:var(--st-warn)}
+
+/* -- 10 · L ETAT VIDE D UN PANNEAU DIT CE QUI MANQUE, ET IL PROPOSE UN
+      GESTE. Un panneau qui ne sait pas de quoi il parle affichait un
+      .empty nu au milieu d une boite sans surface. -- */
+.phc-panel>.empty,.phc-leer{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);box-shadow:var(--sh-2);
+ padding:var(--sp-6) var(--sp-4);text-align:center;max-width:var(--lese);
+ margin-left:auto;margin-right:auto}
+.phc-leer .empty-grund{max-width:var(--lese);margin-left:auto;margin-right:auto}
+
+/* -- 11 · LE VOILE ET SON PANNEAU. Le voile borne son defilement a
+      lui-meme (un panneau qui defile ne doit pas entrainer la page
+      derriere lui) et il respecte les zones sures du telephone. Le
+      rembourrage s AJOUTE a la hauteur sans border-box : les deux boites
+      le portent deja, on ne le defait pas. -- */
+.phc-voile{overscroll-behavior:contain;
+ padding-top:calc(var(--sp-5) + var(--sicher-oben));
+ padding-bottom:calc(var(--sp-5) + var(--sicher-unten));
+ padding-left:calc(var(--sp-3) + var(--sicher-links));
+ padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:430px){
+ /* La carte respire moins, mais elle respire — et l en-tete collant
+    suit le MEME rembourrage, sinon son fond ne couvre plus la carte. */
+ .akt,.dka,.ckl,.kvb,.kst,.lnwv{padding:var(--sp-3);border-radius:var(--r-s);gap:var(--sp-3)}
+ .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
+ .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc(var(--sp-3) * -1);
+  margin-right:calc(var(--sp-3) * -1);
+  padding-top:var(--sp-3);padding-left:var(--sp-3);
+  padding-right:calc(var(--sp-3) + var(--tap) + var(--sp-2))}
+ .phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
+ .phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
+  top:var(--sp-3);right:var(--sp-3)}
+ .phc-panel>.ckl>.ckl-akt{
+  margin-left:calc(var(--sp-3) * -1);margin-right:calc(var(--sp-3) * -1);
+  margin-bottom:calc(var(--sp-3) * -1);
+  padding-left:var(--sp-3);padding-right:var(--sp-3)}
+ /* UNE COLONNE, PARTOUT. Les grilles de paires et la fiche du Kunde
+    retombent sur une seule colonne : deux colonnes de 170 px coupent
+    chaque valeur en trois lignes. */
+ .akt-gitter,.ckl-gitter,.dka-gitter,.kvb-gitter,.kst-gitter{grid-template-columns:minmax(0,1fr)}
+ /* Les actions descendent au pouce, en colonne, pleine largeur. */
+ .akt-akt,.dka-akt,.ckl-akt,.kvb-akt{flex-direction:column;align-items:stretch}
+ .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{
+  width:100%;justify-content:center}
+ /* Le tableau garde sa sortie horizontale et rend un peu de hauteur :
+    a 375 px, 52 vh ne laissait presque rien au reste de l ecran. */
+ .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
+ .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
+ .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
+ /* La ligne d un Kunde et son geste prennent la largeur. */
+ .kst-neu{flex-direction:column;align-items:stretch}
+ .kst-neu .btn-ghost{width:100%;justify-content:center}
+ .kst-tags{gap:var(--sp-2)}
+ /* Le choix de la LNW prend toute la colonne. */
+ .lnw-wahl>.inp{max-width:100%}
+ /* Le voile serre ses marges : au telephone, chaque pixel de largeur
+    appartient au contenu, zones sures comprises. */
+ .phc-voile{padding-top:calc(var(--sp-2) + var(--sicher-oben));
+  padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
+  padding-left:calc(var(--sp-2) + var(--sicher-links));
+  padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
+}
+/* ---- fin ANKER-P2-PHASEC ---- */
 `;

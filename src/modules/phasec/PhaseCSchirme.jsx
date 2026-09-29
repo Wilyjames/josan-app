@@ -135,19 +135,38 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
   // tout seul, et il n'affiche pas un vide muet.
-  const leer = (text) => (
-    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}>
+  //
+  // 29.09.2026 · P2 — UN ÉTAT VIDE PORTE SON MOTIF ET UN GESTE. Il n'en
+  // portait aucun des deux : une phrase seule au milieu d'une boîte sans
+  // surface, et rien à faire ensuite que de deviner que le voile se ferme au
+  // clic. Le langage de la maison veut trois pièces : ce qui manque
+  // (`.empty`), POURQUOI ça manque (`.empty-grund`), et le geste qui sort de
+  // là (`.empty-tat`). Le voile se ferme aussi au clic à côté, comme le
+  // panneau plein — deux portes de sortie qui ne se contredisent pas.
+  const leer = (text, grund = "") => (
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
+      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel">
-        <div className="empty">{text}</div>
-        <button type="button" className="phc-x" onClick={zu} aria-label={tt("Schließen")}>{tt("×")}</button>
+        <div className="empty phc-leer">
+          {text}
+          {grund ? <span className="empty-grund">{grund}</span> : null}
+          <button type="button" className="btn-ghost empty-tat" onClick={zu}
+            title={tt("Schließen")}>{tt("Schließen")}</button>
+        </div>
+        <button type="button" className="phc-x" onClick={zu}
+          aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>
       </div>
     </div>
   );
 
   let inhalt = null;
   if (schirm === PHASEC_SCHIRME.DOKUMENT) {
-    if (alleDok === null) return leer(tt("Wird geladen — noch nichts gelesen."));
-    if (!dokument) return leer(tt("Dieses Dokument gibt es nicht mehr."));
+    if (alleDok === null) return leer(
+      tt("Wird geladen — noch nichts gelesen."),
+      tt("Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen."));
+    if (!dokument) return leer(
+      tt("Dieses Dokument gibt es nicht mehr."),
+      tt("Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt."));
     inhalt = (
       <DokumentAnsicht
         dokument={dokument} kette={kette} gabarit={dokument.gabarit || null}
@@ -163,7 +182,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   } else if (schirm === PHASEC_SCHIRME.AKTE) {
     inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} />;
   } else if (schirm === PHASEC_SCHIRME.CHECKLISTE) {
-    if (!gruppe) return leer(tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."));
+    if (!gruppe) return leer(
+      tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."),
+      tt("Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert."));
     inhalt = (
       <Checkliste
         weeks={weeks} gruppe={gruppe}
@@ -177,7 +198,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       />
     );
   } else if (schirm === PHASEC_SCHIRME.KONTROLLE) {
-    if (!week || !kasten) return leer(tt("Diese Baustelle gibt es in diesem Plan nicht mehr."));
+    if (!week || !kasten) return leer(
+      tt("Diese Baustelle gibt es in diesem Plan nicht mehr."),
+      tt("Der Plan wurde geändert, während dieses Fenster offen war."));
     inhalt = (
       <KontrolleVorbereiten
         week={week} bi={kasten.bi} startTag={ziel.tag}

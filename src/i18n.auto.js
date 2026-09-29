@@ -43,6 +43,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Sans chantier ni document, cet écran ne peut pas s'ouvrir.",
     "Tage ohne LN": "Jours sans LN",
     "Tage ohne Rechnung": "Jours sans facture",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "La bibliothèque de documents répond encore. Rien n'est vide — rien n'a simplement encore été lu.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Il a été retiré, ou la chaîne a été remplacée par une nouvelle version.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Le chantier ne figure dans aucun plan de ces semaines, ou sa clé a changé.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Le plan a été modifié pendant que cette fenêtre était ouverte.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Modifier les données de base des clients demande le droit sur l'administration.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "La préparation couvre ensuite tout le dossier, pas seulement cette semaine.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Le plan de cette semaine ne comporte aucune case avec un chantier.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Un dossier naît de la checklist de chantier ; sans elle, la période couverte par le justificatif manque.",
     "Wird geladen — noch nichts gelesen.": "Chargement — rien n'a encore été lu.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Choisissez le chantier pour lequel préparer le justificatif de prestation.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Ce chantier n'a pas de dossier — la checklist appartient à un dossier.",
@@ -7900,6 +7914,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Without a site or a document, this screen cannot be opened.",
     "Tage ohne LN": "Days without LN",
     "Tage ohne Rechnung": "Days without invoice",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "The document store is still answering. Nothing is empty — nothing has been read yet.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "It was removed, or the chain was replaced by a new version.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "The site appears in no plan of these weeks, or its key has changed.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "The plan was changed while this window was open.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Changing customer master data requires the administration permission.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "The preparation then covers the whole file, not just this week.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "This week's plan contains no box with a site.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "A file is created through the site checklist; without it the period the record covers is missing.",
     "Wird geladen — noch nichts gelesen.": "Loading — nothing read yet.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Choose the site for which the performance record should be prepared.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "This site has no case file — the checklist belongs to a case file.",
@@ -15748,6 +15776,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Şantiye veya belge olmadan bu ekran açılamaz.",
     "Tage ohne LN": "LN olmayan günler",
     "Tage ohne Rechnung": "Faturasız günler",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Belge deposu hâlâ yanıt veriyor. Hiçbir şey boş değil — henüz hiçbir şey okunmadı.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Kaldırıldı ya da zincir yeni bir sürümle değiştirildi.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Şantiye bu haftaların hiçbir planında yer almıyor ya da anahtarı değişti.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Bu pencere açıkken plan değiştirildi.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Müşteri ana verilerini değiştirmek için yönetim yetkisi gerekir.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Hazırlık daha sonra yalnızca bu haftayı değil, tüm dosyayı kapsar.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Bu haftanın planında şantiye içeren hiçbir kutu yok.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Dosya, şantiye kontrol listesi üzerinden oluşur; o olmadan belgenin kapsadığı dönem eksiktir.",
     "Wird geladen — noch nichts gelesen.": "Yükleniyor — henüz hiçbir şey okunmadı.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Hizmet belgesinin hazırlanacağı şantiyeyi seçin.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Bu şantiyenin dosyası yok — kontrol listesi bir dosyaya aittir.",
@@ -23596,6 +23638,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Bez budowy lub dokumentu tego ekranu nie można otworzyć.",
     "Tage ohne LN": "Dni bez LN",
     "Tage ohne Rechnung": "Dni bez faktury",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Repozytorium dokumentów jeszcze odpowiada. Nic nie jest puste — po prostu nic jeszcze nie odczytano.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Został usunięty albo łańcuch zastąpiono nową wersją.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Budowa nie występuje w żadnym planie tych tygodni albo zmienił się jej klucz.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Plan zmieniono, gdy to okno było otwarte.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Zmiana danych podstawowych klienta wymaga uprawnienia do administracji.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Przygotowanie obejmie potem całą teczkę, nie tylko ten tydzień.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Plan tego tygodnia nie zawiera żadnego pola z budową.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Teczka powstaje przez listę kontrolną budowy; bez niej brakuje okresu, który obejmuje dowód.",
     "Wird geladen — noch nichts gelesen.": "Wczytywanie — nic jeszcze nie odczytano.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Wybierz budowę, dla której ma zostać przygotowany dowód wykonania.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Ta budowa nie ma akt — lista kontrolna należy do akt.",
@@ -31451,6 +31507,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Fără șantier sau document, acest ecran nu poate fi deschis.",
     "Tage ohne LN": "Zile fără LN",
     "Tage ohne Rechnung": "Zile fără factură",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Depozitul de documente încă răspunde. Nimic nu este gol — doar că nimic nu a fost citit încă.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "A fost eliminat sau lanțul a fost înlocuit cu o versiune nouă.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Șantierul nu apare în niciun plan al acestor săptămâni sau cheia sa s-a schimbat.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Planul a fost modificat cât timp această fereastră a fost deschisă.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Modificarea datelor de bază ale clientului necesită dreptul de administrare.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Pregătirea acoperă apoi întregul dosar, nu doar această săptămână.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Planul acestei săptămâni nu conține nicio casetă cu un șantier.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Un dosar se creează prin lista de verificare a șantierului; fără ea lipsește perioada acoperită de dovadă.",
     "Wird geladen — noch nichts gelesen.": "Se încarcă — nimic citit încă.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Alegeți șantierul pentru care să se pregătească dovada prestației.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Acest șantier nu are dosar — lista de control aparține unui dosar.",
