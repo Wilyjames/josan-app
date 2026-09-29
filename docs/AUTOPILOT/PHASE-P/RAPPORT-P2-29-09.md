@@ -113,3 +113,13 @@ Le banc ne pouvait pas le voir : ses fixtures n'avaient aucune personne dans le 
 Au passage encore, trois boutons qui refusaient sans dire pourquoi portent leur motif.
 
 553 cas verts sur vingt bancs, eslint zéro, Gate Sweep 499 portes et 0 rouge. Rien n'est poussé, aucune migration n'est appliquée, src/legacy/App.jsx n'est pas touché et n'a aucune structure à changer pour ce lot. Un banc n'est pas un navigateur : la preuve d'écran reste due, c'est P4.
+
+## NACHTRAG de l'orchestrateur (29.09, 23h55) — trois câblages absents, mesurés par la session voisine sur la tête 405f0c07
+
+À l'intégrateur P5 : ces trois hôtes sont montés sans leurs fils ; le bouton fait alors rien, en silence, ce qui est un défaut de la maison (un geste se mesure par son effet). À câbler dans App.jsx / PhaseCSchirme.jsx, chacun sous son droit et avec son motif de refus :
+
+1. PhaseCSchirme, branche KONTROLLE : `KontrolleVorbereiten` est monté sans `onVorbereiten`, `onHerunterladen`, `onExport`, `aktuellesDokument` ni `kette`. Le bouton « Kontrollbogen vorbereiten » ne fait donc rien. Clause 236 : la Kontrolle naît sur Knopfdruck, UNE par chantier, datée par son Einsatzzeitraum ; noms des Mitarbeiter = personne effective « abgerechnet als » (clause 245, `effektivePerson` de W1 quand elle est dans ta base, sinon `abgerechnet || gemeldet`).
+2. `LnwTab` : `LnwVorbereitung` est monté sans `onEntwurfAnlegen`, `onSenden` ni `onOeffnen`. Clause 237 : UN Leistungsnachweis par Baustelle pour son Leistungszeitraum, par le moteur de L1 (`lnwVorbereiten`, `lnwPerioden`).
+3. `DokumentAnsicht` : « PDF erzeugen » range le PDF (`exportieren`) sans le donner à l'utilisateur ; « Drucken » n'a pas de fil (`onDrucken` non passé) ; « Versenden » passe l'état à « gesendet » sans rien envoyer. CE POINT 3 EST PRIS PAR LA SESSION VOISINE (branche claude/trusting-euler-f3cc45 : moteur de sortie unique `lib/dokument/teilen.js`, boutons « PDF herunterladen », « Drucken », « Per WhatsApp », « In der App senden », branche DOKUMENT de PhaseCSchirme) : n'y touche pas ; si sa branche est dans origin/v2-socle quand tu démarres, les hôtes 1 et 2 appellent son moteur pour télécharger et envoyer ; sinon, laisse `onHerunterladen`/`onSenden` nommés et dis-le dans offen.
+
+Ordre de Wilfrid (Wortlaut 248, écrit par la session voisine) : « tout les documnts , leistungsnachweis qui sont vorbereitet par l app , checkliste , baustelle kontrole doivent pouvoir etre tellecharger par pdf..ou envoyer par whassap ou par app aux concernées ».
