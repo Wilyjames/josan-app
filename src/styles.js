@@ -9419,5 +9419,111 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
  .side-foot .fs-wert{min-width:7ch}
 }
+
+/* ====================================================================
+   P3 · 29.09.2026, SECOND TOUR — LA LOUPE GLOBALE, ET LE NOM D UN GROUPE.
+   Toujours le bloc ANKER-P3-COQUE : aucun jeton de P0 n est renomme, et
+   rien ici n ecrit une couleur — tout cite la palette par son role.
+
+   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CES REGLES SOIENT ECRITES
+   (feuille construite, contextes 375 et 1280 px, themes clair et sombre) :
+
+   1. LA LIGNE CHOISIE AU CLAVIER NE SE VOYAIT NULLE PART. La loupe est un
+      role=combobox : les fleches haut/bas deplacent aktiv, Entree ouvre
+      le resultat choisi, et aria-activedescendant le nomme. Mesure sur la
+      ligne : AUCUNE propriete ne changeait entre aktiv et les autres — ni
+      fond, ni liseré, ni encre. Un lecteur d ecran savait donc ou il etait,
+      et l oeil ne le savait pas : on appuyait sur Entree pour ouvrir une
+      ligne qu on ne pouvait pas designer. C est le geste muet que la maison
+      refuse depuis le 11.08, pris par l autre bout — non pas un clic sans
+      effet, mais un effet sans rien qui l annonce.
+      .suche-zeile-aktiv peint le fond d accent DOUX et pose le liseré
+      d accent. Mesures : encre --tinte sur --akzent-weich = 12,72 en
+      clair et 13,08 en sombre ; le liseré --akzent sur --flaeche = 3,24
+      en clair et 8,63 en sombre, au-dessus des 3 exiges d un contour.
+      NOTE, et c est la raison d un choix qui surprendrait : --akzent-tinte
+      n est PAS l encre de --akzent-weich. C est celle de l accent PLEIN,
+      ou elle vaut 5,32 en clair et 9,29 en sombre. Posee sur --akzent-weich
+      elle rend 1,09 en sombre — elle ne s inverse pas avec le theme. La
+      ligne active porte donc --tinte, mesure dans les deux themes.
+
+   2. UN RESULTAT DE RECHERCHE S ECRIVAIT EN 11 px. La ligne emprunte
+      .team-pill — une pastille d etiquette : font-size:11px,
+      padding:3px 4px, border-radius:999px. Or elle porte DEUX lignes,
+      un titre et un sous-titre. Onze pixels n est meme pas une taille de la
+      maison : l echelle de P0 va de --t-mikro (10) a --t-display, et 11
+      n y figure pas. Et un rayon de 999 px sur une boite de deux lignes
+      rogne ses propres coins. La ligne prend donc --t-text pour le titre,
+      --t-klein pour le sous-titre, --r-m pour le rayon, et la cible du
+      pouce sur toute la largeur.
+
+   3. TROIS BORDS GAUCHES DANS LA MEME MODALE. Mesure a 375 px : le champ et
+      l indice sont a 12 px du bord (.modal>.inp,.modal>.hint, bloc
+      @media(max-width:560px)), la liste des resultats a 22 px — son
+      retrait etait ecrit EN LIGNE dans le JSX, donc insensible a la
+      fenetre. A 1280 px les trois valent 22. La liste suit desormais la
+      meme regle que ses voisins, et le retrait quitte le JSX.
+
+   4. L EN-TETE DE LA LOUPE S EN ALLAIT AVEC LE DEFILEMENT. .modal defile
+      (overflow-y:auto) et .modal-h est en position:relative : des que
+      la liste depasse, le titre ET la croix de fermeture sortent par le
+      haut. Clause 228 demande l en-tete collant ; il colle ici pour la
+      loupe SEULE (.suche-modal), parce que .modal sert toute la maison
+      et qu on ne change pas vingt ecrans par une regle ecrite pour un.
+      position:sticky, pas fixed : un ancetre a un transform ou un
+      filter recadrerait le fixed (defauts n°301 et n°438).
+
+   5. LE NOM D UN GROUPE N AVAIT PAS DE CLASSE. Il etait un <span> nu, donc
+      impossible a viser sans viser tous les <span> de la barre. Il en a
+      une, et elle ne fait qu une chose : lui permettre de RETRECIR
+      (min-width:0) pour que le chevron reste a sa place. Il ne prend ni
+      nowrap ni ellipse : un nom de groupe coupe sans title est
+      precisement ce que la charte interdit ; il passe donc a la ligne.
+   ==================================================================== */
+
+/* ---- 1 et 2 · la ligne de resultat, et celle qu on a choisie ---- */
+.suche-zeile{width:100%;box-sizing:border-box;min-height:var(--tap);
+ border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);
+ font-size:var(--t-text);font-weight:var(--fw-text)}
+.suche-zeile>span{min-width:0}
+.suche-zeile b{font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--tinte);line-height:var(--lh-eng)}
+.suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
+.suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
+.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+.suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
+.suche-zeile-aktiv .fns{color:var(--tx-body)}
+/* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
+   Ecrite d abord sur la seule classe, elle etait VERTE en clair et MUETTE
+   en sombre : la sonde lisait la meme couleur de fond sur la ligne choisie
+   et sur ses voisines. La cause est une regle de theme deja posee,
+   [data-theme=dark] .team-pill (0,2,0), plus specifique que .suche-zeile-aktiv
+   (0,1,0) — le defaut que ce bloc venait corriger se rouvrait donc tout
+   seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
+   egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
+   reecrit pas une couleur, on redit le role. */
+[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+/* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
+.suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
+
+/* ---- 3 · la liste suit le retrait de ses voisins ---- */
+.modal>.suche-treffer{margin-left:22px;margin-right:22px;
+ margin-top:var(--sp-2);margin-bottom:var(--sp-5)}
+
+/* ---- 4 · l en-tete de la loupe reste sous la main ---- */
+.suche-modal>.modal-h{position:sticky;top:0;z-index:3}
+
+/* ---- 5 · le nom d un groupe peut retrecir, il ne se coupe pas ---- */
+.side-grp-name{min-width:0;overflow-wrap:break-word}
+
+@media(max-width:560px){
+ /* Le meme retrait que .modal>.inp et .modal>.hint au meme endroit. */
+ .modal>.suche-treffer{margin-left:12px;margin-right:12px}
+}
+@media(max-width:430px){
+ /* Le pouce d abord : la ligne respire, et le sous-titre garde sa taille —
+    on ne retrecit pas un texte parce que l ecran retrecit. */
+ .suche-zeile{padding:var(--sp-3);gap:var(--sp-2)}
+}
 /* ---- fin ANKER-P3-COQUE ---- */
 `;

@@ -53,22 +53,42 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
 
   return (
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
-      <div className="modal" style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
+      {/* 29.09.2026 · P3, clause 228 (section 4C) et clause 232 — LA LOUPE
+          GLOBALE, RENDUE ET ANCRÉE.
+          La largeur, la hauteur et le défilement restent ICI, en ligne :
+          `.modal` sert toute la maison, et les lui imposer depuis la
+          feuille changerait vingt autres modales. Ce que P3 ajoute est
+          NOMMÉ (`suche-…`), donc adressable par la feuille et par une
+          recette — sans toucher à ce qui existe.
+          Les deux troncatures avec leur `title` (règle (4) du 04.09) ne
+          bougent pas d'un caractère : un banc les compte à l'unité
+          (`agenten-bauD-app-zusage-kachel-feld`), et les déplacer dans la
+          feuille aveuglerait la garde qui prouve qu'un texte coupé se
+          laisse lire. */}
+      <div className="modal suche-modal" data-anker="schale-suche"
+        style={{ maxWidth: 640, width: "94vw", maxHeight: "82vh", overflow: "auto" }}>
         <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🔎</span>
           <b>{tt("Suche in der ganzen App")}</b>
-          <button className="m-x" onClick={onClose}>{tt("×")}</button></div>
+          <button className="m-x" data-anker="schale-suche-schliessen" onClick={onClose}>{tt("×")}</button></div>
         {/* 04.09.2026, règle (3) : le placeholder disparaît à la frappe — il ne peut pas être la seule étiquette. */}
-        <input ref={inputRef} className="inp" aria-label={tt("Suche in der ganzen App")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
+        <input ref={inputRef} className="inp suche-feld" data-anker="schale-suche-feld"
+          aria-label={tt("Suche in der ganzen App")} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={tastatur}
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "gs-opt-" + aktiv : undefined}
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag …")} />
         {query.length >= MIN_ZEICHEN && !results.length &&
-          <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
+          <div className="hint suche-leer" data-anker="schale-suche-leer" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
         {query.length < MIN_ZEICHEN &&
-          <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
-        <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>
+          <div className="hint suche-hinweis" data-anker="schale-suche-hinweis" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
+        {/* Le retrait quitte le JSX : ecrit ici, il ne suivait pas la
+            fenetre, et la liste se tenait 10 px plus a droite que le champ
+            au-dessus d elle sur un telephone. La feuille le pose desormais
+            par la meme regle que `.modal>.inp` (bloc ANKER-P3-COQUE). */}
+        <div role="listbox" className="suche-treffer" data-anker="schale-suche-treffer"
+          style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {results.map((r, i) => (
             <button key={i} id={"gs-opt-" + i} role="option" aria-selected={i === aktiv}
-              className="team-pill" disabled={!r.view}
+              data-anker={"schale-suche-treffer-" + i}
+              className={"team-pill suche-zeile" + (i === aktiv ? " suche-zeile-aktiv" : "")} disabled={!r.view}
               /* S38 (11.09.2026) — une ligne de résultat éteinte laissait
                  croire à une panne. Elle n'en est pas une : ce résultat n'a
                  pas d'écran à lui, il ne sert qu'à situer. */
@@ -77,14 +97,25 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
                 }}
               onMouseEnter={() => setAktiv(i)}
               onClick={() => waehle(r)}>
-              <span style={{ fontSize: "var(--fs-2xl)", marginRight: 8 }}>{r.ic}</span>
+              {/* 29.09.2026 · P3 — LES COULEURS EN DUR SONT PARTIES D'ICI.
+                  `color: C.slate` et `fontSize: "var(--fs-2xl)"` étaient
+                  écrits en ligne, donc plus forts que toute feuille : le
+                  sous-titre et la flèche gardaient leur gris de thème CLAIR
+                  en thème sombre, et rien n'aurait pu les en sortir. Ils
+                  portent maintenant une classe, et la feuille les peint avec
+                  la palette (bloc ANKER-P3-COQUE). Ce qui RESTE en ligne y
+                  reste pour une raison : la troncature et son `title`
+                  (règle (4) du 04.09) sont comptées au caractère près par
+                  `agenten-bauD-app-zusage-kachel-feld`, et l'opacité dit
+                  l'état désactivé que le `title` explique déjà. */}
+              <span className="suche-ic" aria-hidden="true">{r.ic}</span>
               <span style={{ flex: 1, minWidth: 0 }}>
                 {/* 04.09.2026, règle (4) : on tronque — donc on donne le texte entier
                     au survol et au lecteur d'écran. Le modèle est DateiVorschau.jsx:51. */}
                 <b title={r.titel} style={{ display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.titel}</b>
-                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", color: C.slate, display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
+                <em className="fns" title={r.art + (r.sub ? " · " + r.sub : "")} style={{ fontStyle: "normal", display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{r.art}{r.sub ? " · " + r.sub : ""}</em>
               </span>
-              {r.view && <span style={{ color: C.slate }}>→</span>}
+              {r.view && <span className="suche-pfeil" aria-hidden="true">→</span>}
             </button>
           ))}
         </div>

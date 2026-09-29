@@ -40,9 +40,10 @@ export default function Mobbar({ drole, nav, file, view, onGo, onMehr }) {
   if (!bar.eintraege.length) return null;
   const mehr = bar.mehr;
   return (
-    <nav className="mobbar no-print" aria-label={tt("Menü")}>
+    <nav className="mobbar no-print" aria-label={tt("Menü")} data-anker="schale-mobbar">
       {bar.eintraege.map((e) => (
         <button key={e.id} type="button" data-view={e.id}
+          data-anker={`schale-mobbar-${e.id}`}
           className={e.aktiv ? "on" : ""} aria-current={e.aktiv ? "page" : undefined}
           title={e.pastille.unbekannt ? tt(e.pastille.titel) : tt(e.label)}
           onClick={() => onGo && onGo(e.id)}>
@@ -52,7 +53,7 @@ export default function Mobbar({ drole, nav, file, view, onGo, onMehr }) {
             && <i className="mobbar-n" title={e.pastille.titel} aria-label={e.pastille.titel}>{e.pastille.text}</i>}
         </button>
       ))}
-      <button type="button" className="mobbar-mehr"
+      <button type="button" className="mobbar-mehr" data-anker="schale-mobbar-mehr"
         title={mehr.pastille.unbekannt ? tt(mehr.pastille.titel) : tt("Das ganze Menü öffnen")}
         aria-haspopup="menu" onClick={() => onMehr && onMehr()}>
         <span className="mobbar-ic" aria-hidden="true">☰</span>

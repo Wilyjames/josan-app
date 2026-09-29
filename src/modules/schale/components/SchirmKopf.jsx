@@ -34,24 +34,30 @@ import { pastille } from "../zaehler.js";
  * @param {object} [p.zaehler]   {wert, grund} — ce qui attend une décision sur cet écran
  * @param {React.ReactNode} [p.aktionen] les boutons de l'écran
  * @param {string} [p.id]        pour `aria-labelledby` d'une région qui s'y rattache
+ * @param {string} [p.anker]     le nom court de l'écran, pour les ancres (clause 232).
+ *                               Absent = `schale-schirm` : une ancre générique plutôt
+ *                               qu'un nom inventé qui se lirait comme un écran nommé.
  */
-export default function SchirmKopf({ titel, sub, zaehler, aktionen, id }) {
+export default function SchirmKopf({ titel, sub, zaehler, aktionen, id, anker }) {
   const p = zaehler ? pastille(zaehler) : null;
+  const a = typeof anker === "string" && anker ? `schale-schirm-${anker}` : "schale-schirm";
   return (
-    <header className="schirm-kopf">
+    <header className="schirm-kopf" data-anker={a}>
       <div className="schirm-titel">
-        <h2 id={id} className="schirm-lese">
+        <h2 id={id} className="schirm-lese" data-anker={`${a}-titel`}>
           {tt(titel)}
           {p && p.zeigen
-            && <i className="schirm-n" title={p.titel} aria-label={p.titel}>{p.text}</i>}
+            && <i className="schirm-n" data-anker={`${a}-zaehler`}
+              title={p.titel} aria-label={p.titel}>{p.text}</i>}
           {/* Un compteur qu'on n'a pas pu lire ne se peint pas en zéro : il
               se DIT, à l'endroit même où le chiffre aurait été. */}
           {p && p.unbekannt
-            && <i className="schirm-n schirm-n-unbekannt" title={tt(p.titel)}>{tt("nicht gemessen")}</i>}
+            && <i className="schirm-n schirm-n-unbekannt" data-anker={`${a}-zaehler-unbekannt`}
+              title={tt(p.titel)}>{tt("nicht gemessen")}</i>}
         </h2>
-        {sub ? <p className="schirm-sub">{tt(sub)}</p> : null}
+        {sub ? <p className="schirm-sub" data-anker={`${a}-sub`}>{tt(sub)}</p> : null}
       </div>
-      {aktionen ? <div className="schirm-akt">{aktionen}</div> : null}
+      {aktionen ? <div className="schirm-akt" data-anker={`${a}-aktionen`}>{aktionen}</div> : null}
     </header>
   );
 }
