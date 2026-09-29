@@ -281,12 +281,26 @@ describe("C5 · CHAÎNE — charte 4B sur l'Akte et le panneau", () => {
   // phrase qui énonce la règle se compte comme une infraction. C'est
   // exactement le faux rouge que la fusion des quatre livraisons a produit
   // sur le sweep 4B, à l'échelle d'un seul bloc.
+  // 29.09.2026, P1 — ET ELLE S'ARRÊTE OÙ LE BLOC S'ARRÊTE. La tranche
+  // courait jusqu'à la FIN du gabarit : tout bloc écrit après celui de C5
+  // lui était imputé. La phase P a posé les siens à la suite (les jetons de
+  // rôle de P0, qui DÉCLARENT vingt-huit couleurs parce que c'est leur
+  // travail), et cette garde est devenue rouge pour des règles qui ne sont
+  // pas les siennes. Ce n'est pas un affaiblissement : la garde lit
+  // désormais exactement ce qu'elle dit lire, donc elle redevient capable
+  // de condamner le bloc de C5 — un faux rouge qui s'installe finit par
+  // être ignoré, et c'est ainsi qu'un vrai passe. La borne est le premier
+  // bloc nommé qui suit (`== ANKER-…`), et à défaut la fin du fichier.
   const titre = STYLES_SRC.indexOf("C5 · 29.09.2026 — L'AKTE");
   // 29.09 (après P0) : le bloc s'arrête où commence le premier bloc ANCRÉ qui
   // le suit (`== ANKER-… ==`) — sinon la tranche courait jusqu'au bout du
   // fichier et jugeait les jetons de P0 comme des couleurs en dur de l'Akte.
-  const blocEnde = STYLES_SRC.indexOf("== ANKER-", titre);
-  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre), blocEnde > -1 ? blocEnde : undefined);
+  // La borne est prise au COMMENTAIRE qui ouvre ce bloc ancré, pas au
+  // marqueur lui-même : sinon l'en-tête du voisin entrait dans la tranche.
+  const debut = STYLES_SRC.lastIndexOf("/*", titre);
+  const suivant = STYLES_SRC.indexOf("== ANKER-", titre);
+  const fin = suivant > -1 ? STYLES_SRC.lastIndexOf("/*", suivant) : STYLES_SRC.length;
+  const BLOC = STYLES_SRC.slice(debut, fin);
 
   it("aucune couleur écrite en dur dans le bloc de la livraison (point 1)", () => {
     const hex = BLOC.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
