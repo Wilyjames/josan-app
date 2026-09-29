@@ -9208,7 +9208,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    donc la largeur qui est bornee, et pas seulement la visibilite. */
 .nwahl-liste{position:absolute;top:100%;left:0;width:100%;max-width:100%;visibility:hidden;
  z-index:60;margin:var(--sp-1) 0 0;padding:var(--sp-1);
- list-style:none;background:var(--flaeche-hoch);border:1px solid var(--linie-stark);
+ list-style:none;background:var(--flaeche-hoch);
+ /* Le lisere s ecrit en TROIS proprietes et non en raccourci : le resolveur
+    de cascade hors ligne mesure des proprietes, et un raccourci lui cache
+    la couleur qu il doit prouver dans les deux themes. */
+ border-width:1px;border-style:solid;border-color:var(--linie-stark);
  border-radius:var(--r-m);box-shadow:var(--sh-3);overflow-y:auto;overflow-x:hidden;
  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .nwahl-liste.gemessen{visibility:visible;max-width:none}

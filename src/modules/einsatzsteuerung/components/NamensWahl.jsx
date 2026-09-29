@@ -88,11 +88,17 @@ export default function NamensWahl({
   const basis = useId().replace(/:/g, "");
   const listenId = `nw-l-${basis}`;
 
+  // DEUX CONTEXTES, ET CE N'EST PAS UN ORNEMENT. La liste ne dépend pas de
+  // la porte : un appelant qui passe `pruefe` en flèche anonyme (ce que fait
+  // une cellule de tableau à chaque rendu) referait sinon le classement de
+  // trois cents noms à chaque rendu du Kasten, pour rien. Le classement se
+  // refait quand le TEXTE change, et alors seulement.
+  const listenCtx = useMemo(() => ({ eintraege, max, allesZeigen }), [eintraege, max, allesZeigen]);
+  const liste = useMemo(() => sichtbareVorschlaege(z, listenCtx), [z, listenCtx]);
   const ctx = useMemo(
-    () => ({ eintraege, max, pruefe, aktuell: extern, allesZeigen, freieEingabe }),
-    [eintraege, max, pruefe, extern, allesZeigen, freieEingabe],
+    () => ({ ...listenCtx, pruefe, aktuell: extern, freieEingabe }),
+    [listenCtx, pruefe, extern, freieEingabe],
   );
-  const liste = useMemo(() => sichtbareVorschlaege(z, ctx), [z, ctx]);
 
   // S01 · la loi de StabilesFeld, inchangée : l'écho différé de notre propre
   // écriture ne touche pas la frappe ; la modification d'un collègue arrive.
@@ -121,8 +127,12 @@ export default function NamensWahl({
     setLage({ ...l, art, relLinks: l.links - r.left });
   }, []);
 
+  // La mesure se prend à l'OUVERTURE et se rejoue au défilement : une liste
+  // posée une fois resterait en l'air quand le Kasten défile sous elle. Elle
+  // s'efface, elle, dans le geste qui ferme (`anwenden`) et non dans un
+  // effet : fermer est un geste, pas une synchronisation.
   useEffect(() => {
-    if (!z.offen) { setLage(null); return undefined; }
+    if (!z.offen) return undefined;
     messen();
     if (typeof window === "undefined") return undefined;
     const auf = () => messen();
@@ -134,6 +144,10 @@ export default function NamensWahl({
   const anwenden = useCallback((geste) => {
     const { zustand, wirkung } = wahlSchritt(z, geste, ctx);
     setZ(zustand);
+    // Une mesure périmée ne survit pas à la fermeture : sans cela, la
+    // réouverture peindrait la liste, le temps d'une trame, à la place
+    // qu'elle occupait avant le défilement.
+    if (!zustand.offen) setLage(null);
     if (wirkung.art === WIRKUNG.SETZEN) {
       letzteEmission.current = wirkung.wert;
       if (onWahl) onWahl({ wert: wirkung.wert, name: wirkung.name, maId: wirkung.maId });
