@@ -246,8 +246,15 @@ describe("S05 KONF2 ③ — l'écran porte bien le nouvel ordre", () => {
 });
 
 describe("S05 KONF2 ④ — la troisième porte : la Meldung du Sakra", () => {
+  // 29.09.2026 · Z4 — LA FENÊTRE S'ÉLARGIT, L'EXIGENCE NE BOUGE PAS. Elle
+  // comptait 2 400 caractères ; le bloc du Sakra en a gagné huit lignes de
+  // commentaire (le troisième argument de `mutiereAnwesen`, qui donne enfin
+  // son équipe et son jour à `sakraFehler`), et la ligne cherchée est tombée
+  // hors du cadre. Une fenêtre trop courte ne prouve pas que le code est
+  // juste : elle interdit d'écrire un mot de plus. Les deux assertions qui
+  // suivent sont INCHANGÉES — c'est le cadre qui laisse voir le bloc entier.
   const TEAM = APP.slice(APP.indexOf("Team melden (Sakra):"),
-    APP.indexOf("Team melden (Sakra):") + 2400);
+    APP.indexOf("Team melden (Sakra):") + 4200);
 
   // 29.09.2026 · Z3 (clause 226) — LE FAIT PROUVÉ NE CHANGE PAS, LA PREUVE
   // DEVIENT MEILLEURE. Cette assertion épinglait la clé de `klaerung.js` par

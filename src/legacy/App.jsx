@@ -1519,8 +1519,13 @@ export default function App({account,onSignOut}={}){
     catch{/* le message d'origine reste le vrai */}
     toast(tt(schreibFehlerText(e)),"err");
   };
-  const setIst=(v)=>{
-    const einzeln=einzelneAenderung(ist,v);
+  //  `durchTor:false` EST DIT, JAMAIS DEVINÉ. Un semis de démonstration et une
+  //  restauration posent des cartes entières : la borne de l'unique case les
+  //  écarte déjà. Mais une démo à UNE SEULE journée y tomberait par accident,
+  //  et l'appelant qui SAIT qu'il restaure doit pouvoir le dire au lieu de
+  //  compter sur la forme de ses données.
+  const setIst=(v,opt)=>{
+    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(ist,v);
     setIstS(v);
     if(einzeln){
       const p=istDurchZeitbefund(einzeln.id,einzeln.wert);
@@ -1555,8 +1560,8 @@ export default function App({account,onSignOut}={}){
   // Z4 — MÊME RÈGLE QUE `setIst` ci-dessus, et pour la même raison : une case
   // touchée passe par la porte (droit, mois clos, Verlauf, provenance,
   // cloche) ; une carte entière est une restauration et garde sa plume.
-  const setAnwesen=(v)=>{
-    const einzeln=einzelneAenderung(anwesen,v);
+  const setAnwesen=(v,opt)=>{
+    const einzeln=(opt&&opt.durchTor===false)?null:einzelneAenderung(anwesen,v);
     setAnwesenS(v);
     if(einzeln){
       const p=anwesenDurchZeitbefund(einzeln.id,einzeln.wert);
@@ -2280,7 +2285,13 @@ export default function App({account,onSignOut}={}){
     const dBrett=S.brett||[],dBrettAck=S.brettack||{};
     setBrett(dBrett);setBrettAck(dBrettAck);
     await sSet("state:brett",dBrett);await sSet("state:brettack",dBrettAck);
-    setLnState(S.ln||{});setIst(S.ist||{});setVerf(S.verf||{});setAnwesen(S.anwesen||{});setPsaq(S.psaq||{});
+    // Z4 (clause 226) — UNE RESTAURATION N'EST PAS UNE SAISIE. Ces deux cartes
+    // arrivent entières ; les faire passer par les commandes du Zeitbefund
+    // écrirait une ligne de Verlauf par journée pour un geste qui n'en est pas
+    // un, et cognerait la serrure du mois sur des mois que personne n'a
+    // rouverts. On le DIT (`durchTor:false`) au lieu de compter sur la forme.
+    setLnState(S.ln||{});setIst(S.ist||{},{durchTor:false});setVerf(S.verf||{});
+    setAnwesen(S.anwesen||{},{durchTor:false});setPsaq(S.psaq||{});
     setQualis(S.qualis||[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
@@ -15803,8 +15814,17 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                               const vorher2=(a2&&typeof a2==="object")?a2:null;
                               // 24.09 : par la file, et par ENTREE. Deux Meldungen de
                               // suite tiennent desormais toutes les deux (mitarbeiter-sakra-team).
+                              // 29.09.2026 · Z4 (clause 226) — LE TROISIÈME
+                              // ARGUMENT REND LA GARDE RÉELLE. `sakraFehler`
+                              // ne juge que ce qu'elle SAIT : sans équipe ni
+                              // jour, elle se tait, et la porte laisserait
+                              // passer une Meldung de la veille ou d'un autre
+                              // chantier. On lui donne les deux, lus dans le
+                              // PLAN — l'écran n'est pas la seule porte
+                              // (S-072), et une garde inerte ne garde rien.
                               mutiereAnwesen(k2.id,{st:s,ts:new Date().toISOString(),name,von:"sakra",
-                                grund:(s==="abwesend"&&vorher2&&vorher2.grund)||null}).catch(()=>{});
+                                grund:(s==="abwesend"&&vorher2&&vorher2.grund)||null},
+                              {heute:isoDay(new Date()),melderTeam:e.baustelle||""}).catch(()=>{});
                               /* 06.09.2026 — decision 38 : chaque Meldung du Sakra laisse
                                  sa ligne de Verlauf (qui, quand, qui est absent). La regle
                                  vit a la porte du depot ; l ecran ne fait que l appeler,
