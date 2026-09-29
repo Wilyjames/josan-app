@@ -5469,3 +5469,19 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    4, mesures et installations planifiées) — et, avec elle, la Sakra-Mappe et
    la Checkliste là où elles nomment la prestation. Le LNW ne le porte pas.
    L'explication du champ dans le panneau (clause 231) le dit ainsi.]
+
+« n oublie pas que chaque baustelle doit erzeugen automatiquemet un baustelle checkliste.. le baustelle checkliste c est 1 par baustelle...si un baustellefait plusieur jour..c est tjrs 1 pour les plusieurs jours » (29.09.2026, Wilfrid, CEO)
+
+[→ (235) UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE
+   SEULE, POUR TOUS SES JOURS. Ce que Wilfrid rappelle : chaque chantier
+   doit produire de lui-même une Baustellen-Checkliste ; il y en a UNE par
+   chantier ; un chantier de plusieurs jours (ou de plusieurs semaines) n'en
+   a toujours qu'une, pour tous ses jours. Ce que je lis : la Checkliste
+   (update 3) n'attend pas un clic : à la naissance d'un chantier (Kasten
+   posé au Wochenplan, import de la Dispo, réconciliation de la grappe), le
+   dossier AKTE se consolide et son brouillon de Checkliste naît avec lui ;
+   les jours et semaines suivants du même chantier s'y AJOUTENT (recalcul),
+   jamais une seconde Checkliste ; la version exportée ou signée est figée
+   et une régénération crée une version reliée (F4). Le bouton « Akte
+   anlegen » reste un rattrapage pour un chantier ancien, pas le chemin
+   normal.]
