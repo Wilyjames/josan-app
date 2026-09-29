@@ -152,6 +152,9 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("checkliste.kopf", "le titre, le chantier et la version du gabarit suivi"),
       nachGeste(zone("checkliste.fehler", "le refus d'un geste, dit en toutes lettres"), "checkliste.entwurf-speichern"),
       zone("checkliste.abgleich", "le rapprochement AKTE / Baustelle et son état"),
+      // Wortlaut 246 : la section qui s'applique, et pourquoi — l'Auftrag de
+      // JOSAN (A), d'une Fremdfirma (B), ou l'endroit où trancher.
+      zone("checkliste.auftrag", "la section qui s'applique : A pour JOSAN, B pour une Fremdfirma, ou à trancher au Schicht-Detail"),
       zone("checkliste.listenkopf", "l'en-tête de la fiche"),
       zone("checkliste.teil-a", "partie A, ce que Josan GmbH doit faire"),
       zone("checkliste.teil-b", "partie B, ce qui revient aux entreprises tierces"),
@@ -169,6 +172,7 @@ export const PHASEC_SCHIRME_ANKER = [
     rezept: [
       "Depuis akte.checkliste-oeffnen : checkliste.abgleich porte une pastille d'état et, s'il existe, le numéro d'AKTE.",
       "Sans AKTE : checkliste.akte-anlegen existe ; le cliquer fait apparaître un numéro dans checkliste.abgleich.",
+      "Lire checkliste.auftrag : Auftrag de JOSAN, la partie checkliste.teil-a se remplit et checkliste.teil-b dit « entfällt » ; Fremdfirma, l'inverse ; inconnu, les deux restent ouvertes et la pastille est ambre.",
       "Rapprochement ambigu : checkliste.aktionen n'existe PAS — on ne pose pas un brouillon dans un dossier qu'on n'a pas su choisir.",
       "Lire checkliste.personal : une fonction dont le sigle n'a pas été reconnu porte la pastille « Kürzel roh » — jamais fondue en silence.",
       "Lire checkliste.offen : les manques obligatoires d'abord ; cliquer checkliste.alle-anzeigen déroule le reste et le bouton disparaît.",
@@ -272,13 +276,19 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("phasec.voile", "le voile qui porte le panneau"),
       zone("phasec.panel", "le panneau lui-même"),
       zone("phasec.leer", "l'état vide de l'hôte : ce qui manque, pourquoi, et le geste"),
+      // Wortlaut 246 : une Checkliste par A-Nummer — quand la grappe en porte
+      // plusieurs, l'hôte fait choisir, et ne choisit pas à la place.
+      zone("phasec.anr-wahl", "le choix de l'A-Nummer quand la grappe du chantier en porte plusieurs"),
+      geste("phasec.anr-waehlen", "choisir l'A-Nummer de la Checkliste", false),
       geste("phasec.leer-schliessen", "sortir de l'état vide"),
-      geste("phasec.schliessen", "fermer depuis l'état vide"),
+      geste("phasec.schliessen", "fermer depuis l'état vide, ou depuis le choix de l'A-Nummer"),
     ],
     rezept: [
       "Ouvrir un panneau de la phase C : phasec.voile porte role=dialog et aria-modal ; cliquer à côté du panneau le ferme.",
       "Ouvrir un document qui n'existe plus : phasec.leer dit ce qui manque ET pourquoi, et porte un geste de sortie.",
       "Cliquer phasec.leer-schliessen : le voile se ferme ; l'écran de dessous n'a pas bougé.",
+      "Ouvrir la Checkliste d'un chantier à plusieurs A-Nummern depuis le Postfach : phasec.anr-wahl paraît sans Checkliste ; cliquer un phasec.anr-waehlen fait paraître checkliste.schirm pour CETTE A-Nummer seule.",
+      "Ouvrir la Checkliste depuis une Schicht : l'A-Nummer du jour est choisie d'office, et phasec.anr-wahl la montre en surbrillance.",
       "À 375 px : phasec.voile respecte les zones sûres et ne fait défiler que lui-même.",
     ],
   },

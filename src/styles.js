@@ -9593,4 +9593,29 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
 }
 /* ---- fin ANKER-P2-PHASEC ---- */
+
+/* ---- F1-CHECKLISTE-ANR · 29.09.2026 · Wortlaut 246 et 247 : une Checkliste
+        par A-Nummer, la section de l Auftrag, et ce que le plan apporte mis
+        en avant. Jetons de P0 seulement : aucune couleur en dur, le mode
+        sombre suit les jetons. ---- */
+/* Le choix de l A-Nummer, au-dessus de la Checkliste : une carte comme les
+   autres panneaux, et la place du bouton de fermeture reservee a droite. */
+.phc-anr{position:relative;display:grid;gap:var(--sp-3);
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);box-shadow:var(--sh-2);margin-bottom:var(--sp-3);
+ padding:var(--sp-4);padding-right:calc(var(--sp-4) + var(--tap))}
+.phc-anr-t{font-size:var(--fs-sm);max-width:var(--lese)}
+.phc-anr-l{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.phc-anr-l>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+/* Le bandeau de la section qui s applique : pastille et firme sur une ligne. */
+.ckl-auftrag{flex-wrap:wrap;gap:var(--sp-2)}
+/* Le SOLL et le personnel planifies, en gras ; une section qui tombe se lit
+   « entfaellt », attenue — ce n est pas un manque, ce n est pas un fait. */
+.ckl-fett{font-weight:700}
+.ckl-entf{color:var(--st-neutral);font-style:italic}
+@media(max-width:430px){
+ .phc-anr{padding:var(--sp-3);padding-right:calc(var(--sp-3) + var(--tap))}
+ .phc-anr-l>.chip-pick{width:100%;justify-content:flex-start}
+}
+/* ---- fin F1-CHECKLISTE-ANR ---- */
 `;

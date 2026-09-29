@@ -106,6 +106,15 @@ export const EINWEISUNG_STATUS_FOLGE = Object.freeze([
 export const ZUSATZ_INDEX = 14;
 export const SID_INDEX = 13;
 
+/** Les champs de TEXTE que le Schicht-Detail écrit, dans son ordre. Le geste
+ *  qui écrit (`textFeldSetzen`) refuse tout autre nom. Chaque porte qui
+ *  RECONSTRUIT un Zusatz doit nommer chacun d'eux — le test de vide et la
+ *  normalisation ici, `lib/woche.js` (packWeek), `lib/dispoImport.js` (la
+ *  fusion d'un réimport) : un champ qu'une porte oublie disparaît en silence,
+ *  et c'est ce que la Betra (Wortlaut 247) risquait. Le banc
+ *  `f1-die-betra-steht-im-schicht-detail` fait passer chacun par les quatre. */
+export const ZUSATZ_TEXTFELDER = Object.freeze(["artDerArbeit", "betra", "sipla", "unterlagen"]);
+
 export const GELTUNG = Object.freeze({ SCHICHT: "schicht", BAUSTELLE: "baustelle" });
 export const GELTUNGEN = Object.freeze([GELTUNG.SCHICHT, GELTUNG.BAUSTELLE]);
 
@@ -177,6 +186,8 @@ export function geltungVon(v) {
 export function istLeererZusatz(z) {
   if (!z || typeof z !== "object") return true;
   if (liste(z.kontakte).length || liste(z.hinweise).length || liste(z.bemerkungen).length) return false;
+  // Wortlaut 247 : la Betra de la Baustelle garde la cellule, comme la SiPla.
+  if (txt(z.betra)) return false;
   if (txt(z.artDerArbeit) || txt(z.sipla) || txt(z.unterlagen)) return false;
   const ei = z.einweisung;
   if (ei && (ei.pflicht === true || txt(ei.status))) return false;
@@ -206,6 +217,7 @@ export function zusatzNormalisieren(z) {
   if (eg) n.eigentum = eg;
   const ei = einweisungNormalisieren(z.einweisung);
   if (ei) n.einweisung = ei;
+  if (txt(z.betra)) n.betra = txt(z.betra);   // Wortlaut 247
   for (const f of ["artDerArbeit", "sipla", "unterlagen"]) if (txt(z[f])) n[f] = txt(z[f]);
   return Object.keys(n).length ? n : null;
 }
@@ -473,7 +485,7 @@ export function kontaktEntfernen(z, index) {
 }
 
 export function textFeldSetzen(z, feld, wert) {
-  if (!["artDerArbeit", "sipla", "unterlagen"].includes(feld)) throw new Error("Unbekanntes Textfeld");
+  if (!ZUSATZ_TEXTFELDER.includes(feld)) throw new Error("Unbekanntes Textfeld");
   const n = kopie(z);
   if (txt(wert)) n[feld] = txt(wert); else delete n[feld];
   return n;

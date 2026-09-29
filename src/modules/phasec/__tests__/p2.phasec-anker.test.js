@@ -157,6 +157,18 @@ const PASSES = [
     ziel: { schirm: PHASEC_SCHIRME.AKTE, baustelleKey: BAUSTELLE_KEY },
     data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,
   })],
+  // Wortlaut 246 — le Kasten de la fixture porte TROIS A-Nummern (A-2091 à
+  // A-2093, une par jour) : ouvert depuis le Postfach, sans jour, l'hôte fait
+  // choisir et ne montre aucune Checkliste ; ouvert depuis une Schicht, le
+  // jour désigne son A-Nummer et la Checkliste paraît sous le choix.
+  ["Hôte · Checkliste, plusieurs A-Nummern à choisir", () => createElement(PhaseCSchirme, {
+    ziel: { schirm: PHASEC_SCHIRME.CHECKLISTE, baustelleKey: BAUSTELLE_KEY },
+    data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,
+  })],
+  ["Hôte · Checkliste ouverte depuis une Schicht", () => createElement(PhaseCSchirme, {
+    ziel: { schirm: PHASEC_SCHIRME.CHECKLISTE, baustelleKey: BAUSTELLE_KEY, tag: 0 },
+    data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,
+  })],
 ];
 
 /** Rend une passe et rend son HTML — ou l'exception, dite et non tue. */

@@ -7,6 +7,15 @@
 //  cela n'existe. Les pièces réelles (D1 à D11) restent HORS DÉPÔT, et les 38
 //  fiches de D4 portent des noms de personnes qui n'ont rien à faire ici.
 //
+//  29.09.2026 · Wortlaut 246 — LA SECTION EST CELLE DE L'AUFTRAG. Ce banc
+//  épinglait la règle d'avant : un article du catalogue en A, un jour
+//  « fremd » en B, ligne par ligne, si bien qu'une fiche remplissait les
+//  deux sections. Wilfrid l'a remplacée : « si le auftrag est de josan tu
+//  remplis le A … si le auftrag est d'une fremdfirma c'est le B ». Le
+//  chantier d'essai est une mesure ÉTRANGÈRE : c'est B qui se remplit, A
+//  dit « entfällt ». La grappe restreinte à une A-Nummer, la Betra et le nom
+//  « abgerechnet als » sont au banc f1-die-checkliste-einer-a-nummer.
+//
 //  CE QUE CE BANC MESURE : la logique pure de `lib/checkliste.js`. Le PDF, sa
 //  pagination et sa relecture par `pdfjs-dist` sont au second étage, dans
 //  `u3-die-checkliste-wird-gedruckt-und-zurueckgelesen.test.js`.
@@ -16,7 +25,7 @@ import { emptyBlock } from "../woche.js";
 import {
   CHECKLISTE_VORLAGE, CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, OK_KAESTEN_ANZAHL,
   SEKTION_A, SEKTION_B, MAT_SORTE, PERSONAL_STATUS, ABGLEICH,
-  datumsIntervalle, gabaritDatum, gabaritTag, materialSorte, materialSektion, istHausArtikel,
+  datumsIntervalle, gabaritDatum, gabaritTag, materialSorte, auftragSektion, AUFTRAG, ENTFAELLT,
   sollText, funktionAnzahlMax, personalAnlage, gruppenKaesten, postfachDerGruppe,
   checklisteEntwurf, checklisteAbgleich, checklisteGrappen, checklisteGabarit, hatFremdes,
 } from "../checkliste.js";
@@ -159,32 +168,29 @@ describe("U3 · le matériel : quelle ligne du gabarit, et quelle section", () =
     expect(materialSorte({ name: "LA Abbau" })).toBe(MAT_SORTE.LA);
   });
 
-  it("un article du CATALOGUE reste de la maison, même un jour marqué fremd", () => {
-    expect(istHausArtikel(SH2_JOSAN)).toBe(true);
-    const eig = { material: "fremd", tage: [] };
-    expect(materialSektion({ ...SH2_JOSAN, weekTag: "x", bi: 0, d: 1 }, eig).sektion).toBe("A");
+  // Wortlaut 246 : la section ne se décide plus ligne par ligne. C'est
+  // l'Auftrag — « Eigentum der Maßnahme » au Schicht-Detail — qui choisit.
+  it("l'Auftrag de JOSAN choisit A, celui d'une Fremdfirma choisit B", () => {
+    expect(auftragSektion({ massnahme: "josan" })).toEqual({ sektion: "A", auftrag: AUFTRAG.JOSAN, firma: "" });
+    expect(auftragSektion({ massnahme: "fremd", firmen: [FREMDFIRMA] }))
+      .toEqual({ sektion: "B", auftrag: AUFTRAG.FREMD, firma: FREMDFIRMA });
   });
 
-  it("une position hors catalogue, un jour dit fremd : elle passe en section B", () => {
-    const eig = { material: "fremd", tage: [{ weekTag: "x", bi: 0, tag: 0, material: "fremd" }] };
-    const r = materialSektion({ ...FA_FREMD, weekTag: "x", bi: 0, d: 0 }, eig);
-    expect(r.sektion).toBe("B");
-    expect(r.sicher, "le jour l'a dit : le rangement est sûr").toBe(true);
-  });
-
-  it("sans marque de propriété, la position va en A mais N'EST PAS SÛRE", () => {
-    const r = materialSektion({ name: "Unbekanntes Teil", weekTag: "x", bi: 0, d: 0 }, null);
-    expect(r.sektion).toBe("A");
-    expect(r.sicher, "un rangement non prouvé se dit non prouvé").toBe(false);
+  it("inconnu ou contradictoire : AUCUNE section — jamais JOSAN par habitude", () => {
+    expect(auftragSektion(null).sektion).toBeNull();
+    expect(auftragSektion({ massnahme: "unbekannt" }).auftrag).toBe(AUFTRAG.UNBEKANNT);
+    expect(auftragSektion({ massnahme: "gemischt" }).auftrag).toBe(AUFTRAG.GEMISCHT);
   });
 
   it("le matériel d'un jour ANNULÉ ne se réclame pas au Lagerist (n°116)", () => {
     // Le volet du Postfach garde la ligne visible et la marque `ohneAusgang` :
     // c'est juste pour un dossier, et faux pour un SOLL. Personne sur le
     // chantier, donc rien ne sort du Lager, donc rien n'était dû.
+    // Un Auftrag de JOSAN : c'est la section A qui porte le SOLL (Wortlaut 246).
     const w = woche("07.09-13.09.26", new Date(2026, 8, 7).toISOString(), [0, 1],
       { mat: [{ tag: 0, name: "FA Normal", artikelId: "std-fa-normal", menge: "600", einheit: "m" },
-        { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" }] });
+        { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" }],
+      eigentum: { massnahme: "josan" } });
     w.blocks[0].days[0].status = "Storniert";
     const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
     expect(b.material.length, "le dossier garde les deux lignes — il ne tait pas l'annulation").toBe(2);
@@ -316,9 +322,10 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
     ]);
   });
 
-  it("toutes les cellules IST sont NULLES, et la feuille dit pourquoi", () => {
+  it("les cellules IST de la section de l'Auftrag sont NULLES, et la feuille dit pourquoi", () => {
     const e = entwurf();
-    expect([...e.tabellen.a4, ...e.tabellen.b4].every((z) => z.ist === null)).toBe(true);
+    expect(e.tabellen.b4.every((z) => z.ist === null), "la section qui s'applique : à compléter").toBe(true);
+    expect(e.tabellen.a4.every((z) => z.ist === ENTFAELLT), "celle qui tombe : entfällt").toBe(true);
     const ist = e.zuErgaenzen.find((z) => z.feld === "ist");
     expect(ist.grund).toContain("Update 12");
     expect(ist.grund, "une sortie de stock n'est pas une consommation").toContain("Lagerausgabe");
@@ -342,16 +349,13 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
 });
 
 // ============================================================
-describe("U3 · sections A et B reflètent chaque objet", () => {
-  it("le FA d'une autre société est en B.4.1, le Sh2 de la maison en section A", () => {
+describe("U3 · la section de l'Auftrag se remplit, l'autre tombe (Wortlaut 246)", () => {
+  it("mesure étrangère : le FA en B.4.1, le Sh2 en B.4.5 — et A dit « entfällt »", () => {
     const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
-    const b41 = e.tabellen.b4.find((z) => z.nr === "B.4.1");
-    expect(b41.soll, "600 m de FA, chez le tiers").toBe("600 m");
-    const a44 = e.tabellen.a4.find((z) => z.nr === "A.4.4");
-    expect(a44.material, "la ligne libre porte le nom de l'article").toBe("SH2 Scheibe");
-    expect(a44.soll).toBe("6 Stk");
-    // …et le FA n'est PAS aussi en A.4.1 : un objet, une section.
-    expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll).toBeNull();
+    expect(e.sektion).toBe("B");
+    expect(e.tabellen.b4.find((z) => z.nr === "B.4.1").soll, "600 m de FA").toBe("600 m");
+    expect(e.tabellen.b4.find((z) => z.nr === "B.4.5").soll, "le Sh2 suit l'Auftrag, plus le catalogue").toBe("6 Stk");
+    expect(e.tabellen.a4.every((z) => z.soll === ENTFAELLT && z.entfaellt === true)).toBe(true);
   });
 
   it("la firme étrangère connue entre en B.2.1 ; inconnue, elle reste à renseigner", () => {
@@ -371,19 +375,20 @@ describe("U3 · sections A et B reflètent chaque objet", () => {
     expect(manque.pflicht, "une fiche qui tait le tiers ne sort pas").toBe(true);
   });
 
-  it("le personnel de JOSAN reste en section A, même sur une mesure étrangère", () => {
+  it("le personnel planifié reste à l'annexe ; le lieu se lit en B.2.2", () => {
     const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
-    expect(e.tabellen.a2.find((z) => z.nr === "A.2.1").angabe).toBe("Personal-Anlage");
+    expect(e.tabellen.a2.find((z) => z.nr === "A.2.1").angabe, "A tombe tout entière").toBe(ENTFAELLT);
     expect(e.tabellen.personal.length, "les trois salariés de la maison").toBe(3);
-    expect(e.tabellen.b2.find((z) => z.nr === "B.2.2").angabe,
-      "le lieu est commun aux deux entreprises").toBe(NAME);
+    expect(e.tabellen.b2.find((z) => z.nr === "B.2.2").angabe).toBe(NAME + " · Musterweg 1, 99999 Musterstadt");
   });
 
-  it("le SiPla du Zusatz alimente A.3.2 ; le LN écrit son ÉTAT, pas un numéro", () => {
+  it("le SiPla du Zusatz alimente B.3.2 ; le LN écrit son ÉTAT ; la Betra absente se dit", () => {
     const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
-    expect(e.tabellen.a3.find((z) => z.nr === "A.3.2").angabe).toBe("SIPLA-MUSTER-7");
-    expect(e.tabellen.a3.find((z) => z.nr === "A.3.3").angabe).toContain("fehlt");
-    expect(e.tabellen.a3.find((z) => z.nr === "A.3.1").angabe, "Betra n'a aucune source").toBeNull();
+    expect(e.tabellen.b3.find((z) => z.nr === "B.3.2").angabe).toBe("SIPLA-MUSTER-7");
+    expect(e.tabellen.b3.find((z) => z.nr === "B.3.3").angabe).toContain("fehlt");
+    expect(e.tabellen.b3.find((z) => z.nr === "B.3.1").angabe,
+      "la Betra vient du Schicht-Detail (247), et ce monde n'en porte pas").toBeNull();
+    expect(e.zuErgaenzen.find((z) => z.feld === "betra").label).toBe("B.3.1 Betra");
   });
 });
 

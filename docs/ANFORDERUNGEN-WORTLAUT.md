@@ -5614,3 +5614,36 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    le plan a changé, une version neuve se relie à la même chaîne ; si rien
    n'a changé, rien n'est écrit et l'écran le dit. Le geste appartient à qui
    écrit les documents (« dateien »).]
+
+« deja le checkliste ne se fait que sur unchantier qui a un A-nummer unique...puisque c est le meme baustelle qui peut aller sur un ou plusieurs jours..rappel toi tjrs un chekliste par baustelle dans son einsatzzeitraum. si le auftrag est de josan tu remplis le A) Von Josan Gmbh zu erledige...si le auftrag est d une fremdfirma c est le B... le soll doit tjrs etre übernemmen du wochenplan. le materiel et le personnel planifier c est lui qui est mi en exergue . Dans le panel schichtdetail , on doit pouvoir entrer le betra et le Sipla du baustelle. et la le checkliste pourra l übernehnem. le nom du mitarbeiter qui est mis la dedans c est le mitarbeiter qui est dans le spalte abgerechnet als. il en est de meme pour les leistungsnachweis..le nom qui doit etre dans les leistungsnachweis c est tjrs celui du spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+
+[→ (246) UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU
+   PROPRIÉTAIRE DE L'AUFTRAG. ① La Baustellen-Checkliste ne s'établit que
+   pour un chantier qui porte une A-Nummer unique. Une A-Nummer est une
+   Baustelle, sur un ou plusieurs jours : elle a UNE Checkliste pour tout son
+   Einsatzzeitraum. Sans A-Nummer, il n'y a pas de Checkliste, et l'écran dit
+   où la saisir. Quand la grappe d'un chantier en porte plusieurs, l'écran
+   fait choisir, une Checkliste par A-Nummer, et un jour sans A-Nummer
+   n'appartient à aucune et se nomme. ② Si l'Auftrag est de JOSAN
+   (Schicht-Detail, « Eigentum der Maßnahme »), la section A « Von Josan GmbH
+   zu erledigen » se remplit ; s'il est d'une Fremdfirma, c'est la section B.
+   L'autre section dit « entfällt ». Inconnu ou contradictoire, aucune
+   section ne se remplit et la liste « à compléter » dit où trancher : jamais
+   JOSAN par habitude. ③ Le SOLL vient toujours du Wochenplan ; le matériel
+   et le personnel planifiés sont mis en avant, en gras sur la feuille comme
+   à l'écran. ④ Betra et SiPla se saisissent au Schicht-Detail et la
+   Checkliste les reprend (clause 247). ⑤ Le nom d'un Mitarbeiter sur la
+   Checkliste, comme sur les Leistungsnachweise, est toujours celui de la
+   colonne « abgerechnet als » (clause 245).]
+
+« le betra doit tjrs ce prendre dans schicht detail » (29.09.2026, Wilfrid, CEO)
+
+[→ (247) LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le
+   Schicht-Detail porte un champ « Betra » dans sa section « Art der
+   Arbeit », avec la SiPla. Betra et SiPla sont ceux de la Baustelle : saisis
+   à une Schicht, la Checkliste les reprend pour tous les jours de la même
+   A-Nummer (A.3.1 et A.3.2, ou B.3.1 et B.3.2), chaque valeur distincte dans
+   l'ordre des jours. Aucune autre source ne remplit la Betra ; absente, la
+   ligne reste « zu ergänzen » et la liste dit où la saisir. La Betra
+   traverse la sauvegarde de la semaine et le réimport de la Dispo sans se
+   perdre.]

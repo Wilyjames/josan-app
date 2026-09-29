@@ -216,11 +216,15 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
       .toContain("Ein leeres Kästchen ist kein OK");
   });
 
-  it("A et B reflètent chaque objet : le FA du tiers, le Sh2 de la maison", async () => {
+  // 29.09.2026 · Wortlaut 246 — la section est celle de l'Auftrag : la mesure
+  // de ce monde est étrangère, tout le matériel planifié entre en B, rangé par
+  // sorte, et la section A s'imprime « entfällt ».
+  it("la section de l'Auftrag porte le plan : le FA et le Sh2 en B, A « entfällt »", async () => {
     const { gabarit, dok } = dossier();
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
-    expect(lu.items, "le Sh2 occupe une ligne libre de la section A").toContain("SH2 Scheibe");
+    expect(lu.items, "le Sh2 sur la ligne « Sh 2 » de la section B").toContain("Sh 2");
     expect(lu.items).toContain("6 Stk");
+    expect(lu.items, "la section qui tombe le dit sur la feuille").toContain("entfällt");
     expect(lu.items, "les 600 m de FA du tiers").toContain("600 m");
     expect(lu.text, "la firme étrangère est nommée, jamais « Josan »").toContain(FREMDFIRMA);
   });

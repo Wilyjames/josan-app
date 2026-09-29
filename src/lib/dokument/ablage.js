@@ -172,22 +172,27 @@ const _ablageRoh = {
    *  attendrait la file qu'elle tient déjà. C'est la porte que l'automatisme
    *  de la clause 235 appellera à la naissance d'un chantier.
    */
-  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
     const nein = wache("nachfuehren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
     const liste = await lies();
     const nummer = String(akte || "").trim();
+    // Wortlaut 246 : une Checkliste PAR A-NUMMER. Quand l'appelant nomme son
+    // A-Nummer, seule la chaîne de CETTE A-Nummer est la sienne — l'AKTE et les
+    // Kästen, communs aux A-Nummern d'une grappe, ne suffisent plus à la dire.
+    const nr = String(anr || "").trim().toLowerCase();
     const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
       .map((k) => String(k || "").trim()).filter(Boolean));
     const letzte = liste
-      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)))
+      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+        && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
       .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
       .pop() || null;
     const jetzt = new Date().toISOString();
     if (!letzte) {
       const dok = neuesDokument({
-        id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, baustelle, sids,
+        id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
         zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
       });
       await sSet(DOKUMENTE_KEY, setze(liste, dok));

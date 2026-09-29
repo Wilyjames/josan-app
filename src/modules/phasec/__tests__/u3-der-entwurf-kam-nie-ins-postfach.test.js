@@ -212,22 +212,28 @@ describe("UNITÉ · la pièce unique du dossier (dokumentAblage.nachfuehren)", (
 });
 
 describe("UNITÉ · l'hôte passe à la Checkliste SA chaîne, son geste et l'id à ouvrir", () => {
-  it("④ la chaîne est celle de CETTE Checkliste : ni les pièces d'un autre chantier, ni la Kontrolle du même", async () => {
-    const eigene = { id: "dok-a", vorlage: VORLAGE, baustelle: KEY, version: 1, zustand: "Entwurf" };
-    const andere = { id: "dok-b", vorlage: VORLAGE, baustelle: "05.01-11.01.99|3", version: 1, zustand: "Entwurf" };
-    const kontrolle = { id: "dok-c", vorlage: "baustellenkontrolle", baustelle: KEY, version: 1, zustand: "Entwurf" };
-    lesen({ dokumente: [andere, kontrolle, eigene] });
+  it("④ la chaîne est celle de CETTE Checkliste : ni les pièces d'un autre chantier, ni la Kontrolle du même, ni une autre A-Nummer", async () => {
+    // Wortlaut 246 : une Checkliste par A-NUMMER. Le Kasten est le même, l'AKTE
+    // aussi peut l'être — c'est l'A-Nummer qui dit à quelle chaîne une pièce
+    // appartient, et une pièce sans A-Nummer n'appartient à aucune.
+    const eigene = { id: "dok-a", vorlage: VORLAGE, baustelle: KEY, anr: "A-9999", version: 1, zustand: "Entwurf" };
+    const andere = { id: "dok-b", vorlage: VORLAGE, baustelle: "05.01-11.01.99|3", anr: "A-9999", version: 1, zustand: "Entwurf" };
+    const kontrolle = { id: "dok-c", vorlage: "baustellenkontrolle", baustelle: KEY, anr: "A-9999", version: 1, zustand: "Entwurf" };
+    const andereAnr = { id: "dok-d", vorlage: VORLAGE, baustelle: KEY, anr: "A-8888", version: 1, zustand: "Entwurf" };
+    const ohneAnr = { id: "dok-e", vorlage: VORLAGE, baustelle: KEY, version: 1, zustand: "Entwurf" };
+    lesen({ dokumente: [andere, kontrolle, andereAnr, ohneAnr, eigene] });
     const { props, html } = await checklisteRendern({ drole: "chefin" });
     expect(props.dokumente.map((d) => d.id)).toEqual(["dok-a"]);
+    expect(props.gruppe.nurAnr, "la Checkliste est celle de l'A-Nummer du Kasten").toBe("A-9999");
     expect(html, "la chaîne existe : le geste dit « nouvelle version »").toContain(VERSION_KNOPF);
-    lesen({ dokumente: [andere, kontrolle] });
+    lesen({ dokumente: [andere, kontrolle, andereAnr, ohneAnr] });
     const leer = await checklisteRendern({ drole: "chefin" });
     expect(leer.props.dokumente).toEqual([]);
     expect(leer.html, "aucune pièce de ce dossier : le geste dépose le premier brouillon").toContain(ENTWURF_KNOPF);
   });
 
   it("⑤ un clic sur une version ouvre CE document, par son id", async () => {
-    lesen({ dokumente: [{ id: "dok-a", vorlage: VORLAGE, baustelle: KEY, version: 1, zustand: "Entwurf" }] });
+    lesen({ dokumente: [{ id: "dok-a", vorlage: VORLAGE, baustelle: KEY, anr: "A-9999", version: 1, zustand: "Entwurf" }] });
     const { props } = await checklisteRendern({ drole: "chefin" });
     const phasec = await import("../../../lib/phasec.js");
     const gesehen = [];

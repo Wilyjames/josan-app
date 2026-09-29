@@ -274,9 +274,19 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
           const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
           const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
           const max = breiten[i] - 8;
-          const wortW = laengstesWort(doc, s, FS.wert);
+          // 29.09.2026 · Wortlaut 246 — CE QUE LE PLAN APPORTE SE MET EN AVANT.
+          // Une colonne (`hervorheben: true`) ou une cellule nommée par sa ligne
+          // (`hervorheben: ["angabe"]`) s'imprime en gras — mais jamais un
+          // « zu ergänzen » : un manque mis en gras se lirait comme un fait. Une
+          // ligne qui tombe (`entfaellt`) s'imprime atténuée, et jamais en gras.
+          // La mesure prend la graisse réelle : un mot gras est plus large, et
+          // un débordement mesuré en maigre serait un débordement caché.
+          const gedaempft = !!(r && r.entfaellt === true);
+          const fett = !gedaempft && s !== ZU_ERGAENZEN_TEXT && (c.hervorheben === true
+            || (!!r && Array.isArray(r.hervorheben) && r.hervorheben.includes(txt(c.feld))));
+          const wortW = laengstesWort(doc, s, FS.wert, fett);
           if (wortW > max) ueberlaeufe.push({ ort: "tabelle", feld: txt(c.feld), label: txt(c.label), text: s, breite: wortW, maxBreite: max });
-          return { text: s, zeilen: umbruch(doc, s, max, FS.wert), ausrichtung: txt(c.ausrichtung) || "left", unbekannt: s === ZU_ERGAENZEN_TEXT };
+          return { text: s, zeilen: umbruch(doc, s, max, FS.wert, fett), ausrichtung: txt(c.ausrichtung) || "left", unbekannt: s === ZU_ERGAENZEN_TEXT, fett, gedaempft };
         });
         const h = Math.max(...zellen.map((z) => z.zeilen.length), 1) * ZEILE + 5;
         // Une LIGNE de tableau ne se coupe jamais en deux pages : la même règle
@@ -490,7 +500,7 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
           x += b.breiten[i];
           return;
         }
-        setze(FS.wert, false, z.unbekannt ? FARBEN.amber : FARBEN.ink);
+        setze(FS.wert, !!z.fett, z.unbekannt ? FARBEN.amber : z.gedaempft ? FARBEN.slate : FARBEN.ink);
         const rechts = z.ausrichtung === "right";
         doc.text(z.zeilen, rechts ? x + b.breiten[i] - 4 : x + 4, b.y + 9, rechts ? { align: "right" } : undefined);
         x += b.breiten[i];
