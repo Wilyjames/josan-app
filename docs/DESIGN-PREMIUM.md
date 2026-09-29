@@ -201,7 +201,9 @@ Une pastille dit un état. **Un bouton n'en dit jamais** : c'est le point 6 de l
 
 ### Les modales et les panneaux
 
-`.modal` porte un en tête, un corps qui défile, et un pied d'actions **collant** : sur un long formulaire, le bouton qui valide était à 900 px du regard. `.modal-weit` est la largeur large. Une modale ne porte jamais de contenu long dans un `frage(...)` : c'est le point 5 de la charte 4B.
+`.modal` est elle même le conteneur qui défile : `overflow-y: auto`, et une hauteur bornée à 92 vh sur ordinateur, 90 dvh au téléphone. `.modal-b` est son corps, `.m-actions` son pied d'actions, **collant** à `bottom: 0` dans ce défilement là : sur un long formulaire, le bouton qui valide était à 900 px du regard. `.modal-weit` porte la largeur large, 880 px.
+
+Le pied collant et le conteneur qui défile se mesurent **ensemble**, jamais l'un sans l'autre. Un `position: sticky` sans conteneur de défilement ne colle à rien, et un banc qui ne mesurerait que le `sticky` serait vert pour une modale dont le bouton reste hors du regard. Une modale ne porte jamais de contenu long dans un `frage(...)` : c'est le point 5 de la charte 4B.
 
 Piège déjà payé deux fois par la maison (n°301, n°438) : un `transform` ou un `filter` sur un ancêtre recadre une modale `position: fixed`. Aucun composant de ce document n'en pose sur un ancêtre de modale.
 

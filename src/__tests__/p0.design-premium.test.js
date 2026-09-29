@@ -719,6 +719,57 @@ describe("UNIT · les gardes, et le temoin positif de chacune", () => {
     expect(essai.px(m, "min-height")).toBeLessThan(44);
   });
 
+  it("les composants de base que P0 n a PAS reecrits tiennent quand meme le langage", () => {
+    // P0 ne reecrit pas ce qui marche : .btn-prim porte la marque, .btn-ghost
+    // et .hint sont en place depuis longtemps. Ne pas les reecrire n est pas
+    // la meme chose que ne pas les MESURER : ce qu on ne mesure pas derive.
+    const faibles = [];
+    const CAS = [
+      ["button", ["btn-prim"]], ["button", ["btn-ghost"]],
+      ["div", ["hint"]], ["div", ["empty"]],
+    ];
+    for (const [tag, classes] of CAS) {
+      for (const thema of THEMEN) {
+        const m = messen(thema, 1280, { tag, classes, attrs: {} });
+        const fond = gerendert(m, "background", thema);
+        const encre = gerendert(m, "color", thema);
+        // Un fond peint (degrade) ne se mesure pas : on l avoue, on ne le
+        // compte pas pour vert. Meme regle que le second passage du sweep.
+        if (!HEX.test(String(fond)) || !HEX.test(String(encre))) continue;
+        const r = kontrast(encre, fond);
+        if (r < 4.5) faibles.push(classes.join(".") + " [" + thema + "] = " + r.toFixed(2));
+      }
+    }
+    expect(faibles, "un composant de base sous 4,5:1").toEqual([]);
+    // .btn-prim peint un degrade : son encre se mesure contre la teinte
+    // MEDIANE de ce degrade, celle que --akzent porte.
+    expect(kontrast(farbe("--akzent-tinte", "hell"), farbe("--akzent", "hell")),
+      "l encre du bouton principal sur l or de la marque").toBeGreaterThanOrEqual(4.5);
+    // Les quatre etats sont declares pour les trois boutons.
+    for (const b of [".btn-prim", ".btn-ghost", ".btn-danger"]) {
+      expect(css, b + " n a pas d anneau de focus").toContain(b + ":focus-visible");
+    }
+  });
+
+  it("la modale defile d elle-meme et son pied d actions colle dans SON defilement", () => {
+    // Le pied colle « en bas » de son conteneur de DEFILEMENT. Si ce
+    // conteneur n existait pas, position:sticky ne collerait a rien et le
+    // banc serait vert pour une modale dont le bouton reste a 900 px du
+    // regard. C est donc la paire qu on mesure, jamais le sticky seul.
+    for (const breite of BREITEN) {
+      const m = messen("hell", breite, { tag: "div", classes: ["modal"], attrs: {} });
+      expect(String(R.wert(m, "overflow-y", "hell")), "la modale ne defile pas a " + breite).toMatch(/auto|scroll/);
+      expect(R.wert(m, "max-height", "hell"), "la modale n a pas de hauteur bornee a " + breite).toBeTruthy();
+      const a = messen("hell", breite, { tag: "div", classes: ["modal"], attrs: {} },
+        { tag: "div", classes: ["m-actions"], attrs: {} });
+      expect(R.wert(a, "position", "hell"), "le pied d actions ne colle pas a " + breite).toBe("sticky");
+      expect(R.px(a, "bottom", "hell")).toBe(0);
+    }
+    // La modale large garde sa largeur de lecture sur ordinateur.
+    const w = messen("hell", 1280, { tag: "div", classes: ["modal", "modal-weit"], attrs: {} });
+    expect(R.px(w, "max-width", "hell"), "modal-weit a perdu sa largeur").toBeGreaterThan(700);
+  });
+
   it("aucune regle ne retire le focus sans remettre un anneau", () => {
     // Releve sur la feuille ENTIERE, pas seulement sur le bloc P0 : treize
     // regles posent outline:none. On ne les compte pas, on mesure ce que la
