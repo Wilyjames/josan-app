@@ -154,6 +154,14 @@ export const ZUSATZ_BACKUP_KEYS = [
   // `state:dokumentationen.zaehler` (clés « akte|<année> »), déjà sauvegardé
   // et déjà survivant à la sortie d'usine.
   "state:akten",
+  // 29.09.2026 — F4, LES DOCUMENTS QUI SORTENT DE LA MAISON
+  // (`lib/dokument/ablage.js`). Une Checkliste envoyée, un LNW revenu signé,
+  // une Kontrolle préparée : chaque fiche porte son état, sa version, son
+  // prédécesseur et le rapprochement de sa pièce de retour. Perdre cette
+  // clé, ce serait garder les OCTETS (les `file:*` sont indexés à part) et
+  // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
+  // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
+  "state:dokumente",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",

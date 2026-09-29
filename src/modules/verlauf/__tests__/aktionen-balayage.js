@@ -59,6 +59,14 @@ const EMETTEUR_POSITION = {
   // six langues. Le nom propre les rend visibles d'un coup. Même remède que
   // `freigabeSpur` pour lohn/repository.js.
   klaerungSpur: 0,      // 05.09 : lohn/klaerung.js — klaerungSpur(aktion, f, extra)
+  // 29.09.2026 · F4 — LA HUITIÈME PORTE : `dokumentSpur`.
+  // `lib/dokument/ablage.js` journalise les sept gestes d'un document sortant
+  // par une enveloppe qui porte le code au PREMIER rang —
+  // `dokumentSpur(aktion, dok, extra)`. Elle est nommée ICI dès sa naissance,
+  // et non après coup comme `klaerungSpur` : une enveloppe inconnue du
+  // balayage rend ses codes invisibles au banc K-1676, donc absents de
+  // `AKTION_LABEL`, donc rendus à l'écran en allemand bricolé hors tt().
+  dokumentSpur: 0,
 };
 
 /** Les commentaires portent des mots comme « journal (`grund`) » : on les

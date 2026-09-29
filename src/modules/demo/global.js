@@ -244,6 +244,12 @@ export const KOMPLETT_LEEREN = [
   // 29.09.2026 — F1 : les dossiers AKTE sont de la saisie ; leur compteur vit
   // dans `state:dokumentationen.zaehler` (clés « akte|<année> ») et survit là.
   "state:akten",
+  // 29.09.2026 — F4 : les documents sortants (`lib/dokument/ablage.js`) sont
+  // de la SAISIE. Une maison neuve ne doit citer aucune Checkliste, aucun LNW
+  // ni aucune Kontrolle d'avant — même raison que les AKTE juste au-dessus
+  // (clause 209). Leur NUMÉRO ne vient pas d'ici : c'est celui de l'AKTE, dont
+  // le compteur survit dans `state:dokumentationen.zaehler`.
+  "state:dokumente",
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",

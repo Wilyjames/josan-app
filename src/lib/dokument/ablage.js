@@ -88,7 +88,15 @@ const setze = (liste, dok) => {
   return kopie;
 };
 
-const spure = (aktion, dok, extra) => {
+// L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
+// Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
+// balayage de K-1676 ne connaît pas rend ses codes INVISIBLES au banc — ils
+// n'entrent donc jamais dans `AKTION_LABEL`, et l'écran Verlauf les rend en
+// allemand bricolé, hors tt(), pour les cinq langues. Le nom `dokumentSpur`
+// est inscrit dans `verlauf/__tests__/aktionen-balayage.js` (rang 0) ; il ne
+// s'appelle surtout PAS `spure`, que le balayage lirait comme un émetteur à
+// objet et sur lequel il ne récolterait rien, en silence.
+const dokumentSpur = (aktion, dok, extra) => {
   try {
     logEreignis({
       aktion, domaene: "dateien",
@@ -142,7 +150,7 @@ const _ablageRoh = {
     });
     await sSet(DOKUMENTE_KEY, setze(await lies(), dok));
     invalidateDokumente();
-    spure("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
+    dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
     return { dokument: dok };
   },
 
@@ -177,7 +185,7 @@ const _ablageRoh = {
     if (r.refus) return r;
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
     invalidateDokumente();
-    spure("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
+    dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
     return r;
   },
 
@@ -192,9 +200,9 @@ const _ablageRoh = {
     if (r.refus) return r;
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
     invalidateDokumente();
-    if (nach === Z_GESENDET) spure("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
-    else if (nach === Z_ABGELEHNT) spure("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
-    else spure("ausgangsdokument_zustand", r.dokument, { von: alt.zustand, nach, grund: grund || null });
+    if (nach === Z_GESENDET) dokumentSpur("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
+    else if (nach === Z_ABGELEHNT) dokumentSpur("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
+    else dokumentSpur("ausgangsdokument_zustand", r.dokument, { von: alt.zustand, nach, grund: grund || null });
     return r;
   },
 
@@ -225,7 +233,7 @@ const _ablageRoh = {
     const fertig = z.refus ? r.dokument : z.dokument;
     await sSet(DOKUMENTE_KEY, setze(liste, fertig));
     invalidateDokumente();
-    spure("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
+    dokumentSpur("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
     return { dokument: fertig, ...(z.refus ? { hinweis: z.refus } : {}) };
   },
 
@@ -252,7 +260,7 @@ const _ablageRoh = {
     };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
-    spure("ausgangsdokument_exportiert", neu, {
+    dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten,
       // Un débordement MESURÉ s'écrit au journal : une feuille partie avec un
       // texte tronqué doit pouvoir se retrouver, et personne ne le verra si

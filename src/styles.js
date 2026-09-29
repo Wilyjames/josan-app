@@ -7941,9 +7941,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    ecrite UNE fois, sur une seule liste de selecteurs : le theme n'a pas de
    jeton pour elle (les regles .dok-regeln du gabarit l'ecrivent deja en dur),
    et la repeter serait trois dettes la ou une seule est due. */
+/* 29.09.2026 · F4 — la Dokument-Ansicht (.dka-*) REJOINT cette liste au lieu
+   de reecrire la meme encre une quatrieme fois : le commentaire ci-dessus dit
+   exactement pourquoi (« la repeter serait trois dettes la ou une seule est
+   due »), et la charte 4B interdit une couleur en dur de plus. */
 [data-theme=dark] .sd,[data-theme=dark] .iv,
 [data-theme=dark] .sd-kopf h3,[data-theme=dark] .iv-kopf h3,[data-theme=dark] .sd-wert,
-[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie{color:#D8DEE6}
+[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie,
+[data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
+[data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .dka-hinweis{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -7955,4 +7962,83 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    est LE MEME que celui de .wchip.amber en sombre — une seule valeur. */
 [data-theme=dark] .sd-hinweis.kritisch{background:#2E1A19}
 [data-theme=dark] .iv-zeile.offen{background:#2E2213}
+
+/* ============================================================
+   F4 · 29.09.2026 — DOKUMENT-ANSICHT (.dka-*), ecran n°4 de la section 5.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE L'INCONNU, ici comme sur le papier : ce que le PDF imprime
+   « zu ergänzen », l'ecran le montre en ambre. Une seule grammaire visuelle
+   pour les deux surfaces — sinon l'ecran rassure et la feuille dement.
+   ============================================================ */
+.dka{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.dka-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.dka-titel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xl)}
+.dka-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm);width:100%}
+.dka-x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.dka-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.dka-akt{display:flex;gap:8px;flex-wrap:wrap}
+.dka-akt>button{min-height:44px}
+.dka-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.dka-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
+.dka-block{border-top:1px solid ${C.line};padding-top:12px}
+.dka-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
+.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.dka-leer{color:${C.slate};font-size:var(--fs-sm);margin:6px 0 0}
+/* La grille : deux colonnes au bureau, UNE seule sous 430 px (point 3). */
+.dka-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.dka-zeile{display:flex;gap:8px;align-items:baseline;min-width:0;border-bottom:1px solid ${C.lineSoft};padding:4px 0}
+.dka-label{flex:0 0 42%;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+.dka-wert{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-md);color:${C.ink}}
+.dka-wert.offen{color:${C.amber};font-style:italic}
+.dka-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dka-liste li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md);
+ border-left:3px solid ${C.lineSoft};padding-left:9px}
+.dka-liste li.dka-pflicht{border-left-color:${C.red}}
+.dka-e-label{font-weight:700;color:${C.ink}}
+.dka-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+/* Les cases du gabarit : VIDES, et elles le restent. */
+.dka-kaesten{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dka-kaesten li{display:flex;gap:9px;align-items:center;font-size:var(--fs-md)}
+.dka-box{flex:none;width:14px;height:14px;border:1.5px solid ${C.slate2};border-radius:3px;background:${C.card}}
+.dka-nr{flex:none;min-width:38px;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+.dka-tab-wrap{overflow-x:auto}
+.dka-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.dka-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
+.dka-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink}}
+/* Les zones de signature de l'apercu : le trait, le libelle, RIEN au-dessus. */
+.dka-sign{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.dka-sign-f{flex:1 1 180px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dka-sign-linie{display:block;height:28px;border-bottom:1px solid ${C.slate2}}
+.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}
+.dka-rueck{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.dka-upload{min-height:44px;margin-top:8px}
+.dka-datei{display:none}
+.dka-versionen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dka-v-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.dka-version.aktuell .dka-v-btn{border-color:${C.prim};background:${C.primPale}}
+@media(max-width:430px){
+  .dka{padding:12px;border-radius:var(--r)}
+  .dka-gitter{grid-template-columns:1fr}
+  .dka-zeile{flex-direction:column;align-items:stretch;gap:2px}
+  .dka-label{flex:1 1 auto}
+  .dka-akt{flex-direction:column;align-items:stretch}
+  .dka-akt>button,.dka-upload{width:100%;justify-content:center}
+  .dka-sign-f{flex:1 1 100%}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que le bloc .sd/.iv, et l'encre claire vient de la liste
+   commune plus haut — pas d'un quatrieme hex. */
+[data-theme=dark] .dka{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .dka-block,[data-theme=dark] .dka-zeile,[data-theme=dark] .dka-tab td{border-color:${C.shell3}}
+[data-theme=dark] .dka-x,[data-theme=dark] .dka-v-btn{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .dka-version.aktuell .dka-v-btn{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .dka-hinweis{background:${C.shell3};color:#D8DEE6}
+[data-theme=dark] .dka-box{background:${C.shell3};border-color:${C.slate2}}
+[data-theme=dark] .dka-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .dka-liste li.dka-pflicht{border-left-color:${C.red}}
 `;

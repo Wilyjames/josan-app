@@ -137,6 +137,19 @@ export const AKTION_LABEL = {
   rueckgabe_gebucht: "Material zurückgenommen",
   rueckgabe_eingereicht: "Rückgabe eingereicht",
   ausgabe_storniert: "Ausgabe storniert",
+  // 29.09.2026 · F4 — LES SEPT GESTES D'UN DOCUMENT QUI SORT DE LA MAISON.
+  // `lib/dokument/ablage.js` : F4 exige que « export et envoi soient
+  // auditables ». Sept codes, sept libellés, et leurs cinq traductions dans
+  // `i18n.auto.js` — sans quoi l'écran Verlauf retomberait sur le repli brut
+  // (K-1676). Le mot « Ausgangsdokument » les distingue des `dokument_*`
+  // voisins, qui nomment les pièces ENTRANTES du dossier d'un salarié.
+  ausgangsdokument_erzeugt: "Ausgangsdokument erzeugt",
+  ausgangsdokument_version: "Neue Version des Ausgangsdokuments",
+  ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
+  ausgangsdokument_gesendet: "Ausgangsdokument versendet",
+  ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
+  ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
+  ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
