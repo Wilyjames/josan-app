@@ -7,7 +7,9 @@ export default {
     // le reste — un refus laissé en allemand ne se lit pas.
     "Mehr": "Plus",
     "Das ganze Menü öffnen": "Ouvrir le menu complet",
-    "nicht gemessen": "non mesuré",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
     "Die Entscheidungsliste konnte nicht gelesen werden.": "La liste des décisions n'a pas pu être lue.",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
@@ -7980,7 +7982,9 @@ export default {
     // le reste — un refus laissé en allemand ne se lit pas.
     "Mehr": "More",
     "Das ganze Menü öffnen": "Open the full menu",
-    "nicht gemessen": "not measured",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
     "Die Entscheidungsliste konnte nicht gelesen werden.": "The decision list could not be read.",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
@@ -15944,7 +15948,9 @@ export default {
     // le reste — un refus laissé en allemand ne se lit pas.
     "Mehr": "Daha fazla",
     "Das ganze Menü öffnen": "Menünün tamamını aç",
-    "nicht gemessen": "ölçülmedi",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Karar listesi okunamadı.",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
@@ -23908,7 +23914,9 @@ export default {
     // le reste — un refus laissé en allemand ne se lit pas.
     "Mehr": "Więcej",
     "Das ganze Menü öffnen": "Otwórz całe menu",
-    "nicht gemessen": "nie zmierzono",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Nie udało się odczytać listy decyzji.",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
@@ -31879,7 +31887,9 @@ export default {
     // le reste — un refus laissé en allemand ne se lit pas.
     "Mehr": "Mai mult",
     "Das ganze Menü öffnen": "Deschide meniul complet",
-    "nicht gemessen": "nemăsurat",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Lista de decizii nu a putut fi citită.",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",

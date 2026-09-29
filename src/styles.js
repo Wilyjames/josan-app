@@ -9506,6 +9506,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
 .suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
 
+/* ---- 2 bis · LE CHAMP DE LA LOUPE N ETAIT PAS UNE CIBLE DECLAREE ----
+   La regle universelle des 44 px du bloc telephone nomme
+   button,[role=button],.btn,.chip … — pas un input. Mesure sur .inp a
+   375 px : aucun min-height. Sa hauteur REELLE vient de son rembourrage et
+   de sa taille de texte, donc d un calcul qu aucune garde ne tient : le
+   jour ou l un des deux bouge, la cible retrecit sans que rien ne le dise.
+   Le champ de la loupe la declare, et pour lui seul — .inp sert toute la
+   maison. */
+.suche-feld{min-height:var(--tap)}
+
 /* ---- 3 · la liste suit le retrait de ses voisins ---- */
 .modal>.suche-treffer{margin-left:22px;margin-right:22px;
  margin-top:var(--sp-2);margin-bottom:var(--sp-5)}

@@ -320,3 +320,43 @@ Les quatre citent la palette de la maison : aucune valeur neuve n'entre, et le p
 Trois règles complètent ce que le langage disait déjà. Le **repli des groupes** (règle 4A.2 du concept) : un groupe fermé porte `max-height: 0`, un groupe ouvert n'est jamais tronqué, et le chevron dit lequel des deux. La **barre mobile** de quatre entrées plus « Mehr » (règle 4A.5) : P0 avait posé `.mobbar`, P3 la remplit, et `--mobbar-raum` est la place que le contenu lui réserve sous lui. Les **compteurs** : ils peignent un statut en aplat et posent `--st-voll-tx` dessus, donc ils s'inversent d'eux mêmes, et un compteur qu'on n'a pas pu lire ne se peint pas en zéro.
 
 Ce que ce lot ne prouve pas davantage que le reste : si les quatre libellés de la barre mobile tiennent côte à côte sur un écran de 360 px, et si « 100 % » tient enfin dans son témoin. Cela ne se mesure pas sans navigateur, et cela reste dû au sweep de P4.
+
+## 13. Les ancres de la coque, et la loupe globale
+
+Cette section appartient à P3, second tour. Elle n'ajoute **aucun jeton** : tout ce qu'elle pose cite ceux de P0.
+
+### Les ancres (clause 232)
+
+Chaque pièce de la coque porte une ancre stable, et le rapport en donne la recette que l'intégrateur enregistre au registre des 191 pages. La forme est toujours `schale-<pièce>[-<détail>]`, en minuscules, sans signe. Trois règles la gouvernent, et chacune répare un défaut qu'on aurait fini par payer.
+
+**Une ancre se tire d'un nom, jamais d'un rang.** `schale-gruppe-planung`, pas `schale-gruppe-3`. Insérer un groupe au milieu du menu ne renomme alors aucune ancre voisine, et une recette enregistrée survit à un menu qui bouge.
+
+**Les signes allemands sont transcrits, pas effacés.** `BÜRO` donne `buero`. Les effacer ferait tomber `BURO` et `BÜRO` sur la même ancre, et une recette viserait au hasard entre deux groupes.
+
+**Une ancre n'est jamais vide.** Un groupe sans nom prend `ohne-namen`. `data-anker=""` ne se vise pas et se lirait pourtant comme une ancre posée.
+
+Une pièce n'en porte pas, et c'est mesuré, pas oublié : la pastille de la cloche, `i.nbell-badge`. Le banc `charte4b.sweep-29-09` lit cette ligne au caractère près pour prouver que son « 99+ » n'est pas une valeur inventée, et un attribut de confort ne casse pas une garde qui mesure.
+
+### Quatre défauts de la loupe globale, mesurés puis corrigés
+
+**La ligne choisie au clavier ne se voyait nulle part.** La loupe est un `role=combobox` : les flèches déplacent la sélection, Entrée ouvre, `aria-activedescendant` la nomme. Aucune propriété ne changeait entre la ligne choisie et ses voisines. Un lecteur d'écran savait donc où il était, et l'œil ne le savait pas : on appuyait sur Entrée pour ouvrir une ligne qu'on ne pouvait pas désigner. C'est le geste muet que la maison refuse depuis le 11.08, pris par l'autre bout — non pas un clic sans effet, mais un effet sans rien qui l'annonce.
+
+**Un résultat s'écrivait en 11 px.** La ligne emprunte `.team-pill`, une pastille d'étiquette : 11 px, `border-radius: 999px`, un rembourrage de 3 px. Elle porte pourtant deux lignes, un titre et un sous-titre. Onze pixels n'est même pas une taille de la maison : l'échelle va de `--t-mikro` (10) à `--t-display`, et 11 n'y figure pas. Un rayon de 999 px sur une boîte de deux lignes rogne ses propres coins.
+
+**Trois bords gauches dans la même modale.** À 375 px : le champ et l'indice à 12 px du bord, la liste des résultats à 22 px, parce que son retrait était écrit en ligne dans le JSX et ne suivait donc pas la fenêtre. Le retrait a quitté le JSX ; la liste suit désormais la même règle que ses voisins, mesurée à 375, 430, 560, 561 et 1280 px.
+
+**L'en-tête s'en allait avec le défilement.** `.modal` défile et `.modal-h` était en `position: relative` : dès que la liste dépassait, le titre et la croix de fermeture sortaient par le haut. L'en-tête colle pour la loupe seule — `.modal` sert toute la maison, et on ne change pas vingt écrans par une règle écrite pour un. `position: sticky`, jamais `fixed` : un ancêtre portant `transform` ou `filter` recadrerait le `fixed` (défauts n°301 et n°438).
+
+Un cinquième, plus petit, tient dans une ligne : le champ de la loupe n'était pas une **cible déclarée**. La règle des 44 px du bloc téléphone nomme les boutons, pas les `input` ; la hauteur réelle du champ venait de son rembourrage et de sa taille de texte, donc d'un calcul qu'aucune garde ne tenait. Il la déclare maintenant, pour lui seul.
+
+### Une paire de jetons qui ne va pas ensemble
+
+`--akzent-tinte` **n'est pas l'encre de** `--akzent-weich`. Elle vaut `#221A08` dans les deux thèmes — c'est l'encre de l'accent **plein**, où elle rend 5,32 en clair et 9,29 en sombre. Posée sur `--akzent-weich`, elle rend 14,52 en clair et **1,09 en sombre** : elle ne s'inverse pas avec le thème. Une surface d'accent douce porte donc `--tinte`, mesurée à 12,72 et 13,08. Le banc tient ce chiffre : le jour où quelqu'un « simplifierait » la règle en prenant l'encre qui porte le même mot, il rougirait.
+
+### Ce que la mesure a corrigé dans une règle de ce lot
+
+`.suche-zeile-aktiv` écrite sur la seule classe était verte en clair et **muette en sombre**. `[data-theme=dark] .team-pill` a une spécificité de (0,2,0), `.suche-zeile-aktiv` de (0,1,0) : le défaut que la règle corrigeait se rouvrait tout seul dès qu'on éteignait la lumière. Une règle de thème se répare par sa jumelle de thème, à spécificité égale et plus bas dans la feuille — jamais par un `!important`. Le plafond reste à 103, et aucune couleur littérale n'entre : le plafond de 1 765 ne bouge pas.
+
+### Ce que ce lot ne prouve pas
+
+Si l'en-tête collant de la loupe laisse assez de hauteur aux résultats sur un écran de 360 px, et si le liseré de la ligne choisie se distingue assez à l'œil sur un écran de chantier en plein soleil. Cela ne se mesure pas sans navigateur, et cela reste dû au sweep de P4.

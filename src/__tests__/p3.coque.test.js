@@ -31,8 +31,17 @@ import {
   zaehlerFuerAnsicht, zaehlerFuerGruppe, zaehlerFuerMenue, ausLegacyBadges, pastille,
 } from "../modules/schale/zaehler.js";
 import { mobbarAnsichten, mobbarBauen, MOBBAR_PLAETZE } from "../modules/schale/mobbar.js";
+import { gruppenAnker } from "../modules/schale/anker.js";
 import { lokaleAnzeige, lokaleAnzeigeSchreiben } from "../lib/ui-schrift.js";
 import { UI_LOKAL_KEY } from "../lib/geraete-schluessel.js";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/** Le TEXTE d'un écran, lu depuis le dépôt. Un banc qui rend le composant
+ *  prouverait qu'il rend ; celui-ci prouve ce qui est ÉCRIT — une ancre qui
+ *  disparaît d'un fichier disparaît d'un rendu, et l'inverse n'est pas vrai.
+ *  (Vitest tourne depuis la racine du dépôt, comme les n°299 et n°301.) */
+const quelle = (rel) => readFileSync(join("src", rel), "utf8");
 
 const R = resolveur(css);
 
@@ -742,5 +751,327 @@ describe("⑪ ce que la charte interdit, et que ce bloc respecte", () => {
     // n°60. P3 touche au RENDU du menu et à l'état de son repli, jamais à
     // la liste des entrées : `NAVG` n'est pas de ce lot.
     expect(ohneKommentare(BLOC)).not.toMatch(/NAVG|DISPO_ALLOW/);
+  });
+});
+
+// ============================================================
+//  SECOND TOUR (29.09.2026) — LES ANCRES, LA LOUPE, LE GROUPE RENDU.
+//  Clause 232 : « tout écran que tu livres porte des ancres stables
+//  (data-anker ou id sur chaque zone et chaque geste) ». Ce qui suit le
+//  MESURE sur les fichiers et sur la feuille, jamais sur une intention.
+// ============================================================
+
+const MOBBAR_JSX = quelle("modules/schale/components/Mobbar.jsx");
+const KOPF_JSX = quelle("modules/schale/components/SchirmKopf.jsx");
+const GRUPPE_JSX = quelle("modules/schale/components/SeitenGruppe.jsx");
+const GLOCKE_JSX = quelle("modules/notifications/components/NotificationBell.jsx");
+const LUPE_JSX = quelle("components/GlobalSearch.jsx");
+
+/** Le CODE d'un fichier, sa prose retirée. Sans cela un banc lit ses propres
+ *  commentaires : la première version de ces cas a échoué parce que
+ *  `SeitenGruppe.jsx` CITE dans son en-tête le `reduce(` qu'il remplace, et
+ *  que `GlobalSearch.jsx` cite le `color: C.slate` qu'il a retiré. Un banc
+ *  qui se fait berner par une phrase ne mesure pas du code. */
+const ohneJsKommentare = (src) => String(src)
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .split(/\r?\n/).filter((z) => !/^\s*\/\//.test(z)).join("\n");
+
+/** Les ancres LITTÉRALES d'un fichier : celles écrites en clair. */
+const ankerLiteral = (src) =>
+  [...String(src).matchAll(/data-anker="([^"]+)"/g)].map((m) => m[1]);
+/** Les RACINES d'ancre écrites en clair dans le code — entre guillemets ou
+ *  dans un gabarit. Une ancre composée (`schale-mobbar-${e.id}`,
+ *  `${a}-titel` où `a` vaut `schale-schirm-…`) n'a pas de valeur avant
+ *  l'exécution : ce qu'on peut lire, c'est sa partie FIXE, et c'est tout ce
+ *  que ce détecteur prétend rendre. Lui faire dire la valeur finale serait
+ *  inventer. */
+const ankerWurzel = (src) =>
+  [...new Set([...ohneJsKommentare(src).matchAll(/["'`]\$?\{?[^"'`]*?(schale-[a-z0-9-]*)/g)]
+    .map((m) => m[1]))];
+
+describe("⑫ les ancres de la coque (clause 232)", () => {
+  it("chaque pièce de la coque porte ses ancres, et toutes disent « schale- »", () => {
+    const literales = [];
+    for (const [nom, src] of [["Mobbar", MOBBAR_JSX], ["SchirmKopf", KOPF_JSX],
+      ["SeitenGruppe", GRUPPE_JSX], ["NotificationBell", GLOCKE_JSX], ["GlobalSearch", LUPE_JSX]]) {
+      expect(ohneJsKommentare(src), `${nom} ne pose aucun data-anker`).toMatch(/data-anker=/);
+      const w = ankerWurzel(src);
+      expect(w.length, `${nom} : aucune racine d'ancre lisible`).toBeGreaterThan(0);
+      for (const x of w) expect(x, `${nom} : « ${x} » ne dit pas la coque`).toMatch(/^schale-/);
+      literales.push(...ankerLiteral(src));
+    }
+    // Une ancre en double désignerait deux choses sous un seul nom : une
+    // recette viserait alors la première, et personne ne saurait laquelle.
+    // Seules les LITTÉRALES se comparent ainsi ; les composées portent l'id
+    // de leur vue, unique par construction (S02, 06.09).
+    const dubl = literales.filter((x, i) => literales.indexOf(x) !== i);
+    expect([...new Set(dubl)], "deux pièces se disputent une ancre").toEqual([]);
+    expect(literales.length, "et il y en a, de ces littérales").toBeGreaterThan(5);
+  });
+
+  it("les quatre zones de l'en-tête d'écran sont visables une par une", () => {
+    for (const bout of ["-titel", "-sub", "-aktionen", "-zaehler"]) {
+      expect(KOPF_JSX, `l'en-tête n'a pas d'ancre ${bout}`).toContain(`${bout}\`}`);
+    }
+    // Un écran qui ne se nomme pas n'invente pas un nom : il prend l'ancre
+    // générique. Une ancre inventée se lirait comme un écran nommé.
+    expect(KOPF_JSX).toContain('"schale-schirm"');
+  });
+
+  it("chaque GESTE de la barre mobile est visable, pas seulement la barre", () => {
+    expect(ankerLiteral(MOBBAR_JSX)).toContain("schale-mobbar");
+    expect(ankerLiteral(MOBBAR_JSX)).toContain("schale-mobbar-mehr");
+    expect(MOBBAR_JSX, "chaque entrée porte l'id de sa vue").toContain("`schale-mobbar-${e.id}`");
+  });
+
+  it("la pastille de la cloche n'a PAS d'ancre, et c'est mesuré, pas oublié", () => {
+    // `charte4b.sweep-29-09` (l.617) lit cette ligne au caractère près pour
+    // prouver que le « 99+ » n'est pas une valeur inventée. Un attribut de
+    // confort ne casse pas une garde qui mesure : la règle reste intacte,
+    // et ce cas-ci est la trace du choix.
+    expect(GLOCKE_JSX).toContain('<i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>');
+    expect(ankerLiteral(GLOCKE_JSX)).toEqual(
+      ["schale-glocke", "schale-glocke-knopf", "schale-glocke-panel"],
+    );
+  });
+
+  it("les gardes voisines de la loupe ne sont pas affaiblies", () => {
+    // `agenten-bauD-app-zusage-kachel-feld` compte DEUX troncatures et exige
+    // leurs deux `title`. P3 a retiré des couleurs en dur de ce JSX ; il n'a
+    // pas le droit d'emporter ce que la garde mesure avec elles.
+    expect((LUPE_JSX.match(/textOverflow: "ellipsis"/g) || []).length).toBe(2);
+    expect(LUPE_JSX).toContain("<b title={r.titel}");
+    expect(LUPE_JSX).toContain('title={r.art + (r.sub ? " · " + r.sub : "")}');
+    expect(LUPE_JSX, "le refus d'un résultat sans écran dit toujours pourquoi")
+      .toContain('tt("Dieser Treffer hat keine eigene Ansicht")');
+  });
+
+  it("l'ancre d'un groupe se tire de son NOM, jamais de son rang", () => {
+    expect(gruppenAnker("PLANUNG")).toBe("planung");
+    expect(gruppenAnker("PERSONAL & KOSTEN")).toBe("personal-kosten");
+    // Les signes allemands ne deviennent pas des tirets : « Büro » et
+    // « Bro » ne seraient plus le même mot, et deux groupes pourraient
+    // tomber sur la même ancre.
+    expect(gruppenAnker("BÜRO & MASS")).toBe("buero-mass");
+    expect(gruppenAnker("Größe")).toBe("groesse");
+    // Un groupe sans nom ne fabrique pas d'ancre vide : `data-anker=""` ne
+    // se vise pas, et il se lirait comme une ancre posée.
+    expect(gruppenAnker("")).toBe("ohne-namen");
+    expect(gruppenAnker(null)).toBe("ohne-namen");
+    // STABLE : le même nom rend toujours la même ancre.
+    expect(gruppenAnker("PLANUNG")).toBe(gruppenAnker(" planung "));
+    // UNIQUE : deux noms qui ne diffèrent que par un tréma ne se confondent
+    // pas. C'est la raison de la transcription — effacer le signe les
+    // ferait tomber sur la même ancre, et une recette viserait au hasard.
+    expect(gruppenAnker("BURO")).not.toBe(gruppenAnker("BÜRO"));
+  });
+
+  it("le nom d'ancre vit hors du composant : un nom se partage", () => {
+    // Le lint l'a exigé (`react-refresh/only-export-components`), et il a
+    // eu raison : le nom est aussi ce que la RECETTE vise, pas seulement ce
+    // que le rendu écrit. Un banc qui doit monter React pour lire un nom ne
+    // mesurerait plus un nom.
+    expect(GRUPPE_JSX).toContain('import { gruppenAnker } from "../anker.js"');
+    expect(ohneJsKommentare(GRUPPE_JSX), "le composant n'exporte que lui-même")
+      .not.toMatch(/export (function|const) gruppenAnker/);
+    expect(quelle("modules/schale/anker.js")).toContain("export function gruppenAnker");
+  });
+
+  it("TÉMOIN POSITIF · les deux lecteurs savent dire non, et ne lisent pas la prose", () => {
+    expect(ankerLiteral('<div className="zz" />')).toEqual([]);
+    expect(ankerWurzel("<div />")).toEqual([]);
+    expect(ankerLiteral('<i data-anker="schale-zz" />')).toEqual(["schale-zz"]);
+    expect(ankerWurzel("/* data-anker=\"schale-zz\" dans une phrase */")).toEqual([]);
+    expect(ohneJsKommentare("// color: C.slate\nconst a=1;"), "une ligne de prose s'efface")
+      .not.toMatch(/C\.slate/);
+  });
+});
+
+describe("⑬ la loupe globale — ce qu'on a choisi se voit enfin", () => {
+  const BGM = el("div", ["modal-bg"]);
+  const MODAL = el("div", ["modal", "suche-modal"]);
+  const LISTE = el("div", ["suche-treffer"]);
+  const zeile = (aktiv) => el("button",
+    aktiv ? ["team-pill", "suche-zeile", "suche-zeile-aktiv"] : ["team-pill", "suche-zeile"]);
+  const pile = (aktiv, ...suite) => [racine("hell"), BGM, MODAL, LISTE, zeile(aktiv), ...suite];
+  const pileT = (t, aktiv, ...suite) => [racine(t), BGM, MODAL, LISTE, zeile(aktiv), ...suite];
+
+  it("LE DÉFAUT · la ligne choisie au clavier se distingue, dans les DEUX thèmes", () => {
+    for (const t of ["hell", "dunkel"]) {
+      const repos = R.rechnen(pileT(t, false), { breite: 1280, thema: t });
+      const actif = R.rechnen(pileT(t, true), { breite: 1280, thema: t });
+      expect(farbe(actif, "background", t), `${t} : le fond de la ligne choisie`)
+        .not.toBe(farbe(repos, "background", t));
+      expect(farbe(actif, "border-color", t), `${t} : son liseré`)
+        .not.toBe(farbe(repos, "border-color", t));
+    }
+  });
+
+  it("TÉMOIN POSITIF · deux lignes au repos, elles, sont identiques", () => {
+    for (const t of ["hell", "dunkel"]) {
+      const a = R.rechnen(pileT(t, false), { breite: 1280, thema: t });
+      const b = R.rechnen(pileT(t, false), { breite: 1280, thema: t });
+      expect(farbe(a, "background", t)).toBe(farbe(b, "background", t));
+    }
+  });
+
+  it("MESURE · les quatre états se lisent, et le liseré tient les 3 d'un contour", () => {
+    for (const t of ["hell", "dunkel"]) {
+      for (const aktiv of [false, true]) {
+        const m = R.rechnen(pileT(t, aktiv), { breite: 1280, thema: t });
+        const fond = farbe(m, "background", t);
+        const titre = farbe(R.rechnen(pileT(t, aktiv, el("span", []), el("b", [])), { breite: 1280, thema: t }), "color", t);
+        const sous = farbe(R.rechnen(pileT(t, aktiv, el("span", []), el("em", ["fns"])), { breite: 1280, thema: t }), "color", t);
+        expect(kontrast(titre, fond), `${t} · actif=${aktiv} : le titre`).toBeGreaterThanOrEqual(4.5);
+        expect(kontrast(sous, fond), `${t} · actif=${aktiv} : le sous-titre`).toBeGreaterThanOrEqual(4.5);
+      }
+      const act = R.rechnen(pileT(t, true), { breite: 1280, thema: t });
+      const repos = R.rechnen(pileT(t, false), { breite: 1280, thema: t });
+      expect(kontrast(farbe(act, "border-color", t), farbe(repos, "background", t)),
+        `${t} : le liseré de la ligne choisie se voit sur la surface voisine`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("MESURE · `--akzent-tinte` n'est PAS l'encre de `--akzent-weich`", () => {
+    // La raison écrite dans le bloc, tenue par un chiffre : cette paire
+    // rendrait 1,09 en sombre. Le jour où quelqu'un « simplifierait » la
+    // règle en prenant l'encre qui porte le même mot, ce cas le dirait.
+    const encre = jetonTief("--akzent-tinte", "dunkel");
+    const doux = jetonTief("--akzent-weich", "dunkel");
+    expect(kontrast(encre, doux), "elle ne s'inverse pas avec le thème").toBeLessThan(4.5);
+    // Sur l'accent PLEIN, en revanche, elle est à sa place.
+    expect(kontrast(encre, jetonTief("--akzent", "dunkel"))).toBeGreaterThanOrEqual(4.5);
+    expect(kontrast(jetonTief("--akzent-tinte", "hell"), jetonTief("--akzent", "hell"))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("LE DÉFAUT · un résultat ne s'écrit plus en 11 px, et n'est plus une pastille", () => {
+    const m = R.rechnen(pile(false), { breite: 1280 });
+    expect(tief(m, "font-size", "hell"), "la taille vient de l'échelle")
+      .toBe(jetonTief("--t-text", "hell"));
+    expect(R.wert(m, "border-radius"), "le rayon d'une pastille rognait deux lignes")
+      .not.toBe("999px");
+    expect(tief(m, "border-radius", "hell")).toBe(jetonTief("--r-m", "hell"));
+    const b = R.rechnen(pile(false, el("span", []), el("b", [])), { breite: 1280 });
+    const f = R.rechnen(pile(false, el("span", []), el("em", ["fns"])), { breite: 1280 });
+    expect(tief(b, "font-size", "hell")).toBe(jetonTief("--t-text", "hell"));
+    expect(tief(f, "font-size", "hell")).toBe(jetonTief("--t-klein", "hell"));
+  });
+
+  it("la ligne est une cible au pouce à toute largeur, pas seulement au téléphone", () => {
+    for (const w of [375, 1280]) {
+      const m = R.rechnen(pile(false), { breite: w });
+      expect(tief(m, "min-height", "hell"), `@${w} px`).toBe(jetonTief("--tap", "hell"));
+    }
+  });
+
+  it("LE DÉFAUT · la liste suit le retrait de son champ, aux quatre largeurs", () => {
+    for (const w of [375, 430, 560, 561, 1280]) {
+      const liste = R.rechnen([racine("hell"), BGM, MODAL, LISTE], { breite: w });
+      const champ = R.rechnen([racine("hell"), BGM, MODAL, el("input", ["inp", "suche-feld"])], { breite: w });
+      expect(R.wert(liste, "margin-left"), `@${w} px : la liste et le champ n'ont pas le même bord`)
+        .toBe(R.wert(champ, "margin-left"));
+      expect(R.wert(liste, "margin-right")).toBe(R.wert(champ, "margin-right"));
+    }
+  });
+
+  it("le retrait a bien QUITTÉ le JSX : écrit là, il ne suivrait pas la fenêtre", () => {
+    expect(LUPE_JSX).not.toMatch(/margin:\s*"8px 22px 20px"/);
+    expect(LUPE_JSX, "la liste garde sa classe, qui la rend visable").toContain('className="suche-treffer"');
+  });
+
+  it("LE DÉFAUT · l'en-tête de la loupe, croix comprise, reste sous la main", () => {
+    const m = R.rechnen([racine("hell"), BGM, MODAL, el("div", ["modal-h"])], { breite: 375 });
+    expect(R.wert(m, "position"), "sticky, jamais fixed : un ancêtre transformé recadrerait le fixed (n°301, n°438)")
+      .toBe("sticky");
+    expect(R.wert(m, "top")).toBe("0");
+  });
+
+  it("TÉMOIN NÉGATIF · les autres modales de la maison n'ont pas bougé", () => {
+    const autre = R.rechnen([racine("hell"), BGM, el("div", ["modal"]), el("div", ["modal-h"])], { breite: 375 });
+    expect(R.wert(autre, "position"), "une règle écrite pour un écran n'en change pas vingt")
+      .not.toBe("sticky");
+  });
+
+  it("les couleurs en dur ont quitté le JSX de la loupe pour ces trois pièces", () => {
+    // Elles étaient EN LIGNE, donc plus fortes que toute feuille : le
+    // sous-titre et la flèche gardaient leur gris de thème clair en sombre.
+    expect(ohneJsKommentare(LUPE_JSX)).not.toMatch(/color:\s*C\.slate\b/);
+    expect(LUPE_JSX).toContain('className="suche-pfeil"');
+    expect(LUPE_JSX).toContain('className="suche-ic"');
+    for (const t of ["hell", "dunkel"]) {
+      const p = R.rechnen(pileT(t, false, el("span", ["suche-pfeil"])), { breite: 1280, thema: t });
+      const fond = farbe(R.rechnen(pileT(t, false), { breite: 1280, thema: t }), "background", t);
+      expect(kontrast(farbe(p, "color", t), fond), `${t} : la flèche se lit`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("les classes que la loupe écrit sont toutes déclarées dans la feuille", () => {
+    for (const cls of ["suche-modal", "suche-feld", "suche-treffer", "suche-zeile",
+      "suche-zeile-aktiv", "suche-ic", "suche-pfeil"]) {
+      expect(css, `.${cls} n'est déclarée nulle part`).toMatch(new RegExp(`\\.${cls}[\\s,.:{>]`));
+    }
+  });
+});
+
+describe("⑭ le groupe du menu, rendu : il dit enfin ce qu'il cache", () => {
+  it("LE DÉFAUT · le titre annonce son état et ce qu'il ouvre", () => {
+    // `.side-grp-h` d'App.jsx (l.3588) n'a ni `aria-expanded` ni
+    // `aria-controls` : le chevron tourne pour l'oeil, et un lecteur
+    // d'écran entend le même mot replié ou ouvert.
+    expect(GRUPPE_JSX).toContain("aria-expanded={!!offen}");
+    expect(GRUPPE_JSX).toContain("aria-controls={listeId}");
+    // Et ce qu'il annonce existe vraiment : la liste porte cet id.
+    expect(GRUPPE_JSX).toContain("id={listeId}");
+    expect(GRUPPE_JSX).toContain("const listeId = `side-grp-items-${anker}`");
+  });
+
+  it("LE DÉFAUT · un compteur inconnu ne se peint pas en zéro", () => {
+    // `{gb>0&&…}` : une file illisible rendait 0, donc aucune pastille,
+    // donc « rien n'attend ». La pastille ne se dessine toujours pas — mais
+    // le groupe le DIT, et son titre porte le motif.
+    expect(GRUPPE_JSX).toContain('data-zaehler={pg.unbekannt ? "unbekannt"');
+    expect(GRUPPE_JSX).toContain("title={pg.unbekannt ? tt(pg.titel) : \"\"}");
+    // Le chiffre vient de `zaehler.js`, pas d'une somme de sept sources.
+    // (Sur le CODE : l'en-tête du fichier CITE le `reduce(` qu'il remplace.)
+    expect(ohneJsKommentare(GRUPPE_JSX)).not.toMatch(/reduce\(\s*\(s\s*,/);
+    expect(GRUPPE_JSX, "et la prose dit toujours ce qu'elle remplace").toMatch(/reduce\(/);
+    // Et ce que `pastille` décide est bien ce que le rendu suit.
+    expect(pastille({ wert: null, grund: "zz-motif" })).toEqual(
+      { zeigen: false, text: "", titel: "zz-motif", unbekannt: true },
+    );
+    expect(pastille({ wert: 0, grund: null }).zeigen, "un zéro se tait").toBe(false);
+  });
+
+  it("chaque entrée reste visable par l'id de sa vue, jamais par son libellé", () => {
+    // S02 (06.09) : DEUX entrées portent le même libellé à la lettre.
+    expect(GRUPPE_JSX).toContain("data-view={id}");
+    expect(GRUPPE_JSX).toContain("`schale-eintrag-${id}`");
+    expect(GRUPPE_JSX).toContain('aria-current={view === id ? "page" : undefined}');
+  });
+
+  it("le nom d'un groupe peut rétrécir, il ne se coupe pas", () => {
+    const m = R.rechnen(
+      [racine("hell"), SIDE, NAVEL, el("div", ["side-grp"]), el("button", ["side-grp-h"]), el("span", ["side-grp-name"])],
+      { breite: 375 },
+    );
+    expect(R.wert(m, "min-width"), "sinon le chevron sort de la barre").toBe("0");
+    // Un texte coupé sans `title` est ce que la charte interdit : ce nom
+    // passe à la ligne au lieu d'être tronqué.
+    expect(R.wert(m, "text-overflow")).toBe(null);
+    expect(R.wert(m, "white-space")).not.toBe("nowrap");
+  });
+
+  it("les classes que le groupe écrit sont toutes déclarées dans la feuille", () => {
+    for (const cls of ["side-grp", "gopen", "side-grp-h", "side-grp-items",
+      "side-grp-name", "grp-caret", "grp-alert", "badge"]) {
+      expect(css, `.${cls} n'est déclarée nulle part`).toMatch(new RegExp(`\\.${cls}[\\s,.:{>]`));
+    }
+  });
+
+  it("il ne navigue pas lui-même : la garde de droit reste sur le chemin", () => {
+    // `go()` relit les droits (Q20) et refuse EN LE DISANT. Un `setView`
+    // nu contournerait la garde — c'est le trou (1) du 03.09.
+    expect(GRUPPE_JSX).toContain("onGo && onGo(id)");
+    expect(GRUPPE_JSX).not.toMatch(/setView\(/);
   });
 });

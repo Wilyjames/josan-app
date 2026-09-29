@@ -23,7 +23,6 @@
 //  absent ne devient pas zéro : `zaehler.js` rend `null`, et la pastille ne
 //  se dessine pas, motif dans le `title`.
 // ============================================================
-import React from "react";
 import { tt } from "../../../i18n.js";
 import { pastille } from "../zaehler.js";
 

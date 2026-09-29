@@ -40,24 +40,13 @@
 //  tiroir : c'est l'appelant qui décide, et seulement si l'écran s'est
 //  vraiment ouvert — `onGo` rend `true` dans ce cas.
 // ============================================================
-import React from "react";
 import { tt } from "../../../i18n.js";
 import { pastille } from "../zaehler.js";
-
-/** Le nom d'ancre d'un groupe. Il est tiré du NOM DU GROUPE, pas de son
- *  rang : insérer un groupe au milieu du menu ne doit pas renommer les
- *  ancres de tous ses voisins — une recette enregistrée au registre des
- *  191 pages (F7) survit donc à un menu qui bouge. Les signes qui ne sont
- *  pas des lettres deviennent des tirets, et la casse tombe : `PERSONAL &
- *  KOSTEN` donne `personal-kosten`. */
-export function gruppenAnker(grp) {
-  const s = String(grp == null ? "" : grp)
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return s || "ohne-namen";
-}
+// Le nom d'ancre vit dans `../anker.js` et non ici : un fichier qui exporte
+// un composant ET une fonction casse le rechargement à chaud, et le lint le
+// refuse. La règle range bien les choses — une ancre est un NOM, pas un
+// détail de rendu, et un nom se partage.
+import { gruppenAnker } from "../anker.js";
 
 /**
  * @param {object} p

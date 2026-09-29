@@ -22,7 +22,6 @@
 //  Une entrée dont la vue est refusée au profil n'est pas rendue du tout —
 //  `mobbarAnsichten` ne prend que ce que le menu filtré contient.
 // ============================================================
-import React from "react";
 import { tt } from "../../../i18n.js";
 import { mobbarBauen } from "../mobbar.js";
 
