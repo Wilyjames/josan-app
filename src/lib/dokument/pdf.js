@@ -105,6 +105,16 @@ export function normGabarit(g) {
     id: txt(g.id), version: txt(g.version), titel: txt(g.titel),
     untertitel: txt(g.untertitel) || null,
     quelle: txt(g.quelle) || null,
+    // 29.09.2026 — UPDATE 5 : L'ORIENTATION APPARTIENT AU GABARIT, pas à
+    // l'appelant. Les deux imprimés relevés le 28.09 sont des A4 PAYSAGE
+    // (842×595 pt, `docs/UPDATES-13/D6-D11-lnw-matrices.md` §0), et le FWD
+    // porte quinze colonnes : en portrait, chacune vaut 34 pt et la mesure ne
+    // rend que des débordements. Laisser l'orientation à l'option aurait voulu
+    // dire que `ablage.js#exportieren` — qui appelle `messeDokumentPdf(g, d)`
+    // sans option — tire toujours en portrait, et que l'aperçu de l'écran et
+    // la feuille exportée divergent. L'option passée explicitement garde la
+    // main ; sans elle, le gabarit décide.
+    querformat: g.querformat == null ? null : !!g.querformat,
     kopf: liste(g.kopf),
     abschnitte: liste(g.abschnitte),
     unterschriften: liste(g.unterschriften),
@@ -121,11 +131,13 @@ export function normGabarit(g) {
  *    place. Une liste VIDE est la preuve que rien ne débordera — c'est ce que
  *    le banc lit avant de laisser sortir un document.
  */
-export async function messeDokumentPdf(gabarit, dokument, { querformat = false } = {}) {
+export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
   const G = normGabarit(gabarit);
   const D = normDokument(dokument);
   if (!G || !G.titel) throw new Error("Kein gültiges Gabarit");
   if (!D) throw new Error("Kein gültiges Dokument");
+  // L'option explicite d'abord, le gabarit ensuite, portrait en dernier.
+  const querformat = opt.querformat == null ? !!G.querformat : !!opt.querformat;
 
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });

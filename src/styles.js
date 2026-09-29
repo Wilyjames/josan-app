@@ -8077,7 +8077,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    en dur supplementaire. */
 [data-theme=dark] .kvb,[data-theme=dark] .kvb-titel,[data-theme=dark] .kvb-block h4,
 [data-theme=dark] .kvb-wert,[data-theme=dark] .kvb-e-label,
-[data-theme=dark] .kvb-hinweis{color:#D8DEE6}
+[data-theme=dark] .kvb-hinweis,
+/* 29.09.2026 · update 5 — les Kundenstammdaten (.kst-*) et la LNW-Vorbereitung
+   (.lnwv-*) rejoignent la MEME liste, pour la meme raison qu'au-dessus. */
+[data-theme=dark] .kst,[data-theme=dark] .kst-titel,[data-theme=dark] .kst-fiche h4,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-feld>span,
+[data-theme=dark] .lnwv,[data-theme=dark] .lnwv-titel,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .lnwv-hinweis,[data-theme=dark] .lnwv-offen li b{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -8347,4 +8353,102 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .kvb-hinweis{background:${C.shell3}}
 [data-theme=dark] .kvb-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .kvb-liste li.kvb-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 5 · 29.09.2026 — KUNDENSTAMMDATEN (.kst-*) et LNW-VORBEREITUNG
+   (.lnwv-*), ecrans n°7 et n°6 de la section 5 du concept.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE CE QUI N'EST PAS REGLE, le ROUGE ce qui BLOQUE, et le statut
+   se lit dans sa pastille (.wchip) — jamais dans la couleur d'un bouton.
+   ============================================================ */
+.kst,.lnwv{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.kst-kopf,.lnwv-kopf{display:flex;flex-direction:column;gap:4px;position:relative;padding-right:40px}
+.kst-titel,.lnwv-titel{margin:0;font-size:var(--fs-xl)}
+.kst-hinweis,.lnwv-hinweis{margin:0;color:${C.body};font-size:var(--fs-sm)}
+.lnwv-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.kst-refus,.lnwv-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.kst-warn,.lnwv-warn{display:flex;flex-direction:column;gap:6px;border-left:3px solid ${C.amber};
+ background:${C.amberSoft};color:${C.amber};padding:10px 12px;border-radius:8px;font-size:var(--fs-sm)}
+.kst-warn-zeile,.lnwv-warn-zeile{margin:6px 0 0;border-left:3px solid ${C.amber};padding-left:10px;
+ color:${C.amber};font-size:var(--fs-sm)}
+.kst-tags,.lnwv-tags{display:flex;gap:6px;flex-wrap:wrap}
+.kst-tag,.lnwv-tag{background:${C.paper};border:1px solid ${C.line};border-radius:999px;
+ padding:5px 11px;min-height:32px;color:${C.ink};font-size:var(--fs-xs);font-family:inherit}
+.kst-liste{display:flex;flex-direction:column;gap:4px}
+.kst-zeile{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;min-height:44px;
+ text-align:left;background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:6px 12px;
+ color:${C.ink};font-family:inherit;font-size:var(--fs-md)}
+.kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.primPale}}
+.kst-name{min-width:0;overflow-wrap:break-word}
+.kst-leer,.lnwv-leer{color:${C.slate};font-size:var(--fs-sm);margin:0}
+.kst-neu{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.kst-neu .btn-ghost{min-height:44px}
+.kst-feld{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:var(--fs-sm);color:${C.slate}}
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea{min-height:44px;background:${C.paper};color:${C.ink};
+ border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
+.kst-feld>textarea{min-height:60px}
+.kst-fiche{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.kst-fiche h4{margin:0;font-size:var(--fs-lg)}
+.kst-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.kst-breit{grid-column:1 / -1}
+.kst-quelle,.lnwv-quelle{margin:0;color:${C.slate};font-size:var(--fs-sm)}
+.kst-codes{border-top:1px solid ${C.lineSoft};padding-top:10px}
+.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.kst-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.kst-tab th{text-align:left;color:${C.slate};font-size:var(--fs-xs);padding:4px 6px;
+ border-bottom:1px solid ${C.line};font-weight:700}
+.kst-tab td{padding:6px;border-bottom:1px solid ${C.lineSoft};vertical-align:top;color:${C.ink}}
+.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.kst-verboten{color:${C.red};font-weight:700;font-size:var(--fs-xs)}
+.kst-code-feld{width:64px;min-height:44px;text-align:center;text-transform:uppercase;
+ background:${C.paper};color:${C.ink};border:1px solid ${C.line};border-radius:10px;
+ font-family:${FONT_MONO};font-size:var(--fs-md)}
+.lnwv-empf{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;background:${C.lineSoft};
+ border-radius:8px;padding:9px 12px;font-size:var(--fs-md);color:${C.ink}}
+.lnwv-empf.lnwv-empf-offen{background:${C.amberSoft}}
+.lnwv-label{color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+.lnwv-fehlt{color:${C.amber};font-weight:700}
+.lnwv-perioden{display:flex;flex-direction:column;gap:10px}
+.lnwv-periode{border:1px solid ${C.line};border-radius:12px;padding:10px 12px;
+ display:flex;flex-direction:column;gap:6px;background:${C.paper};color:${C.ink}}
+.lnwv-p-kopf{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.lnwv-p-zahlen{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-offen{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.lnwv-offen li{border-left:3px solid ${C.red};padding-left:9px;font-size:var(--fs-sm)}
+.lnwv-offen li span{display:block;color:${C.slate};font-size:var(--fs-xs)}
+.lnwv-details summary{min-height:44px;display:flex;align-items:center;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.lnwv-akt>button{min-height:44px}
+@media(max-width:430px){
+  .kst,.lnwv{padding:12px;border-radius:var(--r)}
+  .kst-gitter{grid-template-columns:1fr}
+  .kst-neu,.lnwv-akt{flex-direction:column;align-items:stretch}
+  .kst-neu .btn-ghost,.lnwv-akt>button{width:100%;justify-content:center}
+  .kst-zeile{flex-direction:column;align-items:flex-start;gap:4px}
+  .kst-tab,.kst-tab tbody,.kst-tab tr,.kst-tab td{display:block;width:100%}
+  .kst-tab thead{display:none}
+  .kst-tab tr{border-bottom:1px solid ${C.line};padding:6px 0}
+  .kst-tab td{border-bottom:none;padding:2px 0}
+  .kst-code-feld{width:100%}
+  .lnwv-empf{flex-direction:column;align-items:flex-start}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que les blocs .sd/.iv/.dka, et l'encre claire vient de la
+   liste commune plus haut. */
+[data-theme=dark] .kst,[data-theme=dark] .lnwv{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .kst-fiche,[data-theme=dark] .kst-codes,[data-theme=dark] .kst-tab th,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .lnwv-periode{border-color:${C.shell3}}
+[data-theme=dark] .lnwv-x,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-tag,
+[data-theme=dark] .lnwv-tag,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .kst-feld>input,[data-theme=dark] .kst-feld>select,
+[data-theme=dark] .kst-feld>textarea,[data-theme=dark] .kst-code-feld{background:${C.shell3};
+ border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .lnwv-empf{background:${C.shell3}}
+[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
 `;

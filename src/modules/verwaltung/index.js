@@ -7,6 +7,10 @@
 //  planbar (J-30/J-7) est piloté ici.
 // ============================================================
 export { default as VerwaltungBereich } from "./components/VerwaltungBereich.jsx";
+// 29.09.2026 · update 5 — l'onglet « Kunden » des Stammdaten, écran n°7 de la
+// section 5 du concept. Entrée NEUVE : aucun onglet existant n'est retiré,
+// renommé ni fusionné (menus sacrés, n°60). C5 le câble dans `App.jsx`.
+export { default as KundenStammdaten } from "./components/KundenStammdaten.jsx";
 export { useVerwaltung } from "./hooks.js";
 export { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "./repository.js";
 export {
