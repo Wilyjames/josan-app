@@ -125,6 +125,12 @@ export default function KundenStammdaten({
   const offeneCodes = useMemo(() => (fiche ? offeneRollenCodes(fiche) : []), [fiche]);
   const per = fiche ? periodizitaetFuer(fiche) : null;
 
+  // LE MOTIF DU REFUS, ÉCRIT UNE FOIS. Vide quand rien ne refuse : une
+  // infobulle vide écrite en dur serait un motif inventé, et le banc
+  // `audit-knopf-ohne-grund` compte précisément cela.
+  const ohneRecht = darfSchreiben
+    ? "" : tt("Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.");
+
   return (
     <div className="kst" data-testid="kunden-stammdaten">
       <div className="kst-kopf">
@@ -180,10 +186,19 @@ export default function KundenStammdaten({
         <div className="kst-fiche" data-testid="kst-fiche">
           <h4>{fiche.name}</h4>
 
+          {/* 29.09.2026 · P2 — UN CHAMP QUI REFUSE DIT POURQUOI. Les six
+              contrôles de cette fiche se grisent quand le lecteur n'a pas le
+              droit d'écrire les Stammdaten, et aucun ne le disait : la sonde
+              de cascade a d'abord mesuré qu'un champ désactivé n'avait ici ni
+              surface, ni curseur, ni opacité — il se lisait comme un champ
+              ordinaire qui n'accepte simplement rien. La règle du 09.08 veut
+              le motif AU POINT DE REFUS ; `ohneRecht` le porte, et il vaut la
+              chaîne vide quand le droit est là, jamais une infobulle vide
+              écrite en dur. */}
           <div className="kst-gitter">
             <label className="kst-feld">
               <span>{tt("LNW-Typ")}</span>
-              <select value={fiche.lnwTyp || ""} disabled={!darfSchreiben}
+              <select value={fiche.lnwTyp || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("lnwTyp", e.target.value)} data-testid="kst-typ">
                 <option value="">{tt("zu ergänzen")}</option>
                 {LNW_TYPEN.map((t) => <option key={t} value={t}>{tt(LNW_TYP_LABEL[t])}</option>)}
@@ -192,20 +207,20 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <StabilesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
+              <StabilesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 onChange={(e) => feldSetzen("vorlageVersion", e.target.value)} />
             </label>
 
             <label className="kst-feld">
               <span>{tt("Gültig ab")}</span>
-              <DatumFeld className="inp" value={fiche.gueltigAb || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" value={fiche.gueltigAb || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("gueltigAb", e.target.value)} data-testid="kst-gueltig" />
             </label>
 
             <label className="kst-feld">
               <span>{tt("Periodizität")}</span>
-              <select value={fiche.periodizitaet || ""} disabled={!darfSchreiben}
+              <select value={fiche.periodizitaet || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("periodizitaet", e.target.value)} data-testid="kst-periode">
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
@@ -214,7 +229,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld kst-breit">
               <span>{tt("Ausfallschichten laut Vertrag")}</span>
-              <select value={fiche.ausfallRegel || ""} disabled={!darfSchreiben}
+              <select value={fiche.ausfallRegel || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("ausfallRegel", e.target.value)} data-testid="kst-ausfall">
                 <option value="">{tt("zu ergänzen")}</option>
                 {AUSFALL_REGELN.map((a) => <option key={a} value={a}>{tt(AUSFALL_REGEL_LABEL[a])}</option>)}
@@ -274,7 +289,13 @@ export default function KundenStammdaten({
                               placeholder={z.quelle === "muster" ? tt("aus dem Muster") : tt("Buchstabe")}
                               onChange={(e) => codeSetzen(z.josanCode, e.target.value)}
                               data-testid={"kst-code-feld-" + z.josanCode} />
-                            : <span className="kst-grund">{z.quelle ? tt(z.quelle === "kunde" ? "aus den Stammdaten" : "aus dem Muster") : "—"}</span>}
+                            /* 29.09.2026 · P2 — UN TIRET MUET N'EST PAS UNE
+                               VALEUR. Sans droit d'écriture et sans source
+                               connue, cette cellule écrivait « — » : le
+                               lecteur ne pouvait pas distinguer « pas encore
+                               réglé » de « rien à régler ». La maison a un
+                               mot pour l'inconnu, et c'est celui-là. */
+                            : <span className="kst-grund">{z.quelle ? tt(z.quelle === "kunde" ? "aus den Stammdaten" : "aus dem Muster") : tt("zu ergänzen")}</span>}
                       </td>
                     </tr>
                   ))}
@@ -285,6 +306,7 @@ export default function KundenStammdaten({
           <label className="kst-feld kst-breit">
             <span>{tt("Bemerkung")}</span>
             <StabilesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
+              title={ohneRecht}
               placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
               onChange={(e) => feldSetzen("bemerkung", e.target.value)} />
           </label>
