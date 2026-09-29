@@ -7987,6 +7987,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dka-block{border-top:1px solid ${C.line};padding-top:12px}
 .dka-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
 .dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}
+/* Une section du gabarit (« A. Leistung », « B. Prüfpunkte ») : elle groupe et
+   respire, elle ne redessine rien. Sans cette regle, la classe etait posee a
+   l'ecran sans exister dans la feuille — le banc de la livraison l'a vu. */
+.dka-abschnitt{margin-top:10px}
 .dka-leer{color:${C.slate};font-size:var(--fs-sm);margin:6px 0 0}
 /* La grille : deux colonnes au bureau, UNE seule sous 430 px (point 3). */
 .dka-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
@@ -8037,7 +8041,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .dka-block,[data-theme=dark] .dka-zeile,[data-theme=dark] .dka-tab td{border-color:${C.shell3}}
 [data-theme=dark] .dka-x,[data-theme=dark] .dka-v-btn{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .dka-version.aktuell .dka-v-btn{border-color:${C.prim};background:${C.shell}}
-[data-theme=dark] .dka-hinweis{background:${C.shell3};color:#D8DEE6}
+[data-theme=dark] .dka-hinweis{background:${C.shell3}}
 [data-theme=dark] .dka-box{background:${C.shell3};border-color:${C.slate2}}
 [data-theme=dark] .dka-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .dka-liste li.dka-pflicht{border-left-color:${C.red}}

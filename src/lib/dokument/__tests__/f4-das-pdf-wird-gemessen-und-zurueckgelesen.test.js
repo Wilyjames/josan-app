@@ -28,7 +28,10 @@ const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
  *  « legacy », mêmes options. Un second lecteur divergerait au premier
  *  correctif. */
 async function pdfLesen(bytes) {
-  const kopf = Buffer.from(bytes.slice(0, 5)).toString("latin1");
+  // Les cinq premiers octets, lus SANS interpréter quoi que ce soit — pour
+  // prouver « %PDF ». `String.fromCharCode` plutôt que `Buffer` : le banc ne
+  // réclame alors aucun global de Node, et la règle `no-undef` le voit ainsi.
+  const kopf = String.fromCharCode(...Array.from(bytes.slice(0, 5)));
   const doc = await pdfjs.getDocument({
     data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true,
   }).promise;

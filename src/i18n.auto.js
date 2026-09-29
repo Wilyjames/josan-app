@@ -6,7 +6,11 @@ export default {
   // les sept états, les neuf motifs de refus nommés et les textes de l'écran.
   // « zu ergänzen » est le mot que le PDF imprime là où la maison ne sait pas :
   // il se traduit comme tout le reste, sinon la feuille parle allemand à un
-  // lecteur qui ne le lit pas.
+  // lecteur qui ne le lit pas. Et « Rückgabe hinterlegt », le motif que la
+  // porte inscrit au Verlauf du document quand la pièce signée est déposée
+  // (lib/dokument/ablage.js) : né dans la logique, il finit à l'écran, et
+  // c'est le garde i18n.logik qui l'a vu.
+    "Rückgabe hinterlegt": "Retour déposé",
     "Aktion fehlgeschlagen": "Action échouée",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF créé — mais du texte déborde. Veuillez raccourcir les champs signalés.",
     "PDF erstellt.": "PDF créé.",
@@ -7510,7 +7514,11 @@ export default {
   // les sept états, les neuf motifs de refus nommés et les textes de l'écran.
   // « zu ergänzen » est le mot que le PDF imprime là où la maison ne sait pas :
   // il se traduit comme tout le reste, sinon la feuille parle allemand à un
-  // lecteur qui ne le lit pas.
+  // lecteur qui ne le lit pas. Et « Rückgabe hinterlegt », le motif que la
+  // porte inscrit au Verlauf du document quand la pièce signée est déposée
+  // (lib/dokument/ablage.js) : né dans la logique, il finit à l'écran, et
+  // c'est le garde i18n.logik qui l'a vu.
+    "Rückgabe hinterlegt": "Return filed",
     "Aktion fehlgeschlagen": "Action failed",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF created — but text overflows. Please shorten the reported fields.",
     "PDF erstellt.": "PDF created.",
@@ -15005,7 +15013,11 @@ export default {
   // les sept états, les neuf motifs de refus nommés et les textes de l'écran.
   // « zu ergänzen » est le mot que le PDF imprime là où la maison ne sait pas :
   // il se traduit comme tout le reste, sinon la feuille parle allemand à un
-  // lecteur qui ne le lit pas.
+  // lecteur qui ne le lit pas. Et « Rückgabe hinterlegt », le motif que la
+  // porte inscrit au Verlauf du document quand la pièce signée est déposée
+  // (lib/dokument/ablage.js) : né dans la logique, il finit à l'écran, et
+  // c'est le garde i18n.logik qui l'a vu.
+    "Rückgabe hinterlegt": "İade kaydedildi",
     "Aktion fehlgeschlagen": "İşlem başarısız",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF oluşturuldu — ancak metin taşıyor. Lütfen bildirilen alanları kısaltın.",
     "PDF erstellt.": "PDF oluşturuldu.",
@@ -22500,7 +22512,11 @@ export default {
   // les sept états, les neuf motifs de refus nommés et les textes de l'écran.
   // « zu ergänzen » est le mot que le PDF imprime là où la maison ne sait pas :
   // il se traduit comme tout le reste, sinon la feuille parle allemand à un
-  // lecteur qui ne le lit pas.
+  // lecteur qui ne le lit pas. Et « Rückgabe hinterlegt », le motif que la
+  // porte inscrit au Verlauf du document quand la pièce signée est déposée
+  // (lib/dokument/ablage.js) : né dans la logique, il finit à l'écran, et
+  // c'est le garde i18n.logik qui l'a vu.
+    "Rückgabe hinterlegt": "Zwrot złożony",
     "Aktion fehlgeschlagen": "Akcja nie powiodła się",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF utworzony — ale tekst wykracza poza ramkę. Skróć zgłoszone pola.",
     "PDF erstellt.": "PDF utworzony.",
@@ -30002,7 +30018,11 @@ export default {
   // les sept états, les neuf motifs de refus nommés et les textes de l'écran.
   // « zu ergänzen » est le mot que le PDF imprime là où la maison ne sait pas :
   // il se traduit comme tout le reste, sinon la feuille parle allemand à un
-  // lecteur qui ne le lit pas.
+  // lecteur qui ne le lit pas. Et « Rückgabe hinterlegt », le motif que la
+  // porte inscrit au Verlauf du document quand la pièce signée est déposée
+  // (lib/dokument/ablage.js) : né dans la logique, il finit à l'écran, et
+  // c'est le garde i18n.logik qui l'a vu.
+    "Rückgabe hinterlegt": "Retur depus",
     "Aktion fehlgeschlagen": "Acțiune eșuată",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF creat — dar textul depășește. Scurtați câmpurile semnalate.",
     "PDF erstellt.": "PDF creat.",

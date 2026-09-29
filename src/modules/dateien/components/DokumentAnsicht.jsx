@@ -119,13 +119,19 @@ export default function DokumentAnsicht({
     });
   };
 
-  const zustandSetzen = (nach, frageText) => mitLauf(async () => {
+  // `frageTitel` arrive DÉJÀ traduit, depuis le bouton qui l'appelle. Une
+  // chaîne allemande nue qui voyage en paramètre et ne rencontre `tt()` que
+  // plus bas est invisible au garde des cinq langues : il ne voit que les
+  // `tt("…")` littéraux. Le banc de la livraison l'a mesuré sur « Rückgabe als
+  // unterschrieben anerkennen ». Traduire au point d'appel rend la phrase
+  // visible à qui la cherche, et ne change rien au moment du rendu.
+  const zustandSetzen = (nach, frageTitel) => mitLauf(async () => {
     // Le refus est JUGÉ avant le clic : un bouton qui ouvre une question dont
     // la réponse est « non » fait perdre un geste (n°… « un bouton qui ouvre
     // une question », 24.09).
     const nein = uebergangPruefen(d.zustand, nach, d);
     if (nein) { setRefusText(nein.text); return; }
-    const a = await frage({ titel: tt(frageText), text: tt("Das wird im Verlauf festgehalten."), okLabel: tt("Bestätigen") });
+    const a = await frage({ titel: frageTitel, text: tt("Das wird im Verlauf festgehalten."), okLabel: tt("Bestätigen") });
     if (!a || !a.ok) return;
     melde(onZustand && await onZustand(d.id, nach, { grund: clean(a.text), von: akteur }));
   });
@@ -174,15 +180,15 @@ export default function DokumentAnsicht({
           data-testid="dka-drucken">🖨 {tt("Drucken")}</button>
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
           <button className="btn-ghost" disabled={laeuft} data-testid="dka-senden"
-            onClick={() => zustandSetzen(Z_GESENDET, "Dokument versenden")}>
+            onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
             📨 {tt("Versenden")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
           <button className="btn-prim" disabled={laeuft} data-testid="dka-unterschrieben"
-            onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, "Rückgabe als unterschrieben anerkennen")}>
+            onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, tt("Rückgabe als unterschrieben anerkennen"))}>
             ✓ {tt("Als unterschrieben anerkennen")}</button>}
         {darfSchreiben && d.zustand === Z_GESENDET &&
           <button className="btn-ghost" disabled={laeuft} data-testid="dka-abgelehnt"
-            onClick={() => zustandSetzen(Z_ABGELEHNT, "Dokument wurde abgelehnt")}>
+            onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
             ✕ {tt("Ablehnung erfassen")}</button>}
         {darfSchreiben && eingefroren &&
           <button className="btn-ghost" disabled={laeuft} data-testid="dka-neue-version"
