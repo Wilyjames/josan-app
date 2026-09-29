@@ -48,6 +48,9 @@ import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
 import { sGet } from "../../../lib/storage.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
+// une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 
 /** Un statut se lit dans sa PASTILLE, jamais dans la couleur d'un bouton
  *  (charte 4B point 6, et le faux vert du pictogramme mesuré par la maison). */
@@ -116,7 +119,7 @@ export default function AkteAnsicht({
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
   const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
-  const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet("state:dienste", null) });
+  const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
   const register = useMemo(
     () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),

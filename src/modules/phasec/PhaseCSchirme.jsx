@@ -26,6 +26,11 @@ import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phase
 import { darfSchreiben } from "../../lib/roles.js";
 import { sGet } from "../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
+// Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
+// lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
+// nulle part — lire une clé inconnue rendait « aucun numéro » comme un fait
+// (gardes R25 et backup-portee).
+import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
 import { checklisteAbgleich } from "../../lib/checkliste.js";
@@ -97,7 +102,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // afficher « sans Akte » pour une lecture NON FAITE — un inconnu rendu
   // comme un fait (n°450).
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null), enabled: !!schirm });
-  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet("state:dienste", null), enabled: !!schirm });
+  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null), enabled: !!schirm });
   const aktenRegister = useMemo(
     () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)),
     [aktenQ.data, diensteQ.data]);

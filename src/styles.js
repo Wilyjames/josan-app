@@ -8567,4 +8567,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .akt-hinweis{background:${C.shell3}}
 [data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .akt-liste li.akt-pflicht{border-left-color:${C.red}}
+
+/* 29.09.2026 · apres la fusion de la phase C — trois classes posees a l'ecran
+   sans regle dans la feuille (garde design.klassen-existieren) : l'onglet de la
+   LNW-Vorbereitung (.lnw-tab, .lnw-wahl) et l'avertissement du Postfach
+   (.ln-warn). Un texte affiche sans mise en forme, sans erreur, est un manque
+   muet. Variables du theme seulement, aucun !important. */
+.lnw-tab{display:flex;flex-direction:column;gap:12px}
+.lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.shell2};color:${C.red};font-size:13px}
+[data-theme=dark] .ln-warn{background:${C.shell3}}
+@media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
 `;
