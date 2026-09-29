@@ -9302,4 +9302,165 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .bk-summe{flex-direction:column;gap:var(--sp-2)}
 }
 /* ---- fin ANKER-Z5-BUEROKALENDER ---- */
+/* ============================================================
+   == ANKER-Z2-ZEITERFASSUNG == L ECRAN DE LA SAISIE DES HEURES (.ze-*)
+   29.09.2026 — Z2 de la phase C bis, clause 226 ; clause 228 et section 4C
+   pour le rendu.
+
+   CE BLOC NE POSE AUCUN JETON. Un seul agent ecrit les jetons de ce fichier
+   (P0, bloc ANKER-P0-SPRACHE) ; celui-ci ne fait que les CITER. Chaque
+   couleur vient donc d un role, et le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici : c est la regle 10.3 de docs/DESIGN-PREMIUM.md,
+   et c est ce qui distingue une regle corrigee d une regle recouverte.
+
+   CE QU IL TIENT, POINT PAR POINT (clause 228).
+    · Telephone (<= 430 px) : UNE colonne — le tableau se replie en CARTES,
+      une personne par carte, chaque cellule portant son intitule par
+      data-label ; en-tete et filtres COLLANTS ; actions de bas d ecran au
+      pouce ; cibles de 44 px (--tap) ; zones sures citees ; aucun
+      defilement horizontal de la page (c est l enveloppe .tbl-wrap qui
+      defile au bureau, et plus rien a replier au telephone).
+    · Ordinateur : largeur de lecture pour le texte suivi (--lese), densite
+      choisie (--sp-3 dans une carte, --sp-4 entre deux), survol court,
+      focus TOUJOURS visible — aucun outline:none n est pose ici.
+    · Les deux themes sont complets parce que les roles le sont.
+    · Un statut se lit dans sa PASTILLE (.wchip, deja normee par P0) ; aucune
+      regle de ce bloc ne peint un bouton selon un etat (charte 4B point 6).
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.ze{display:flex;flex-direction:column;gap:var(--sp-4);color:var(--tinte);
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.ze-kopf{gap:var(--sp-3)}
+.ze-kopf-t{min-width:0;flex:1 1 280px}
+.ze-akt{gap:var(--sp-2)}
+
+/* LES FILTRES COLLENT SOUS L EN-TETE. Sur un telephone, on descend une longue
+   liste et on doit pouvoir la resserrer sans remonter la page. */
+.ze-filter{position:sticky;top:0;z-index:4;display:flex;align-items:flex-end;
+ gap:var(--sp-2);flex-wrap:wrap;background:var(--grund);
+ border-bottom:1px solid var(--linie);padding:var(--sp-2) 0}
+.ze-f{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ padding:0 var(--sp-3);border:1px solid var(--linie-stark);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;
+ font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);
+ cursor:pointer;transition:border-color var(--tr-fix),background var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.ze-f:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.ze-f:active:not(:disabled){transform:translateY(0) scale(.985)}
+.ze-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ze-f:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.ze-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+/* Le COMPTE a sa propre pilule : il ne rentre pas dans la phrase, sinon la
+   phrase cesse d etre une cle de dictionnaire (S74, 05.09). */
+.ze-f-z{display:inline-flex;align-items:center;justify-content:center;min-width:22px;
+ padding:0 6px;border-radius:var(--r-voll);background:var(--flaeche-tief);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.ze-f-an .ze-f-z{background:var(--flaeche);color:var(--akzent-tx)}
+.ze-f-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:0 1 200px}
+.ze-f-feld .inp{min-height:var(--tap)}
+
+.ze-meldung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.ze-warnung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+.ze-gitter{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ze-gruppe{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ze-gruppe-kopf{gap:var(--sp-3);flex-wrap:wrap}
+.ze-gruppe-name{min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ overflow-wrap:break-word}
+.ze-kasten{display:flex;flex-direction:column;gap:var(--sp-2);
+ border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.ze-kasten-kopf{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.ze-kasten-tag{font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.ze-kasten-akt{margin-left:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+
+/* LA DENSITE EST CHOISIE, PAS SUBIE. Au bureau, chaque colonne a sa part :
+   c est ce qui fait qu un oeil retrouve la meme donnee d une ligne a l autre
+   sans la chercher. Les parts sont en POUR CENT et non en pixels — une
+   largeur fixe fabriquerait le defilement horizontal que la charte interdit.
+   Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
+.ze-tbl-wrap{min-width:0}
+.ze-tbl{width:100%;table-layout:auto}
+.ze-tbl th,.ze-tbl td{vertical-align:top}
+.ze-zeile{transition:background var(--tr-fix)}
+.ze-zeile-offen{background:var(--flaeche-tief)}
+.ze-person{text-align:left;min-width:0;width:16%}
+.ze-plan{min-width:0;width:12%}
+.ze-ist{min-width:0;width:22%}
+.ze-abw{min-width:0;width:10%}
+.ze-praesenz{min-width:0;width:18%}
+.ze-durch{min-width:0;width:16%}
+.ze-name{display:block;min-width:0;font-weight:var(--fw-stark);overflow-wrap:break-word}
+.ze-chip{margin-top:var(--sp-1)}
+.ze-funktion{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ text-transform:uppercase;letter-spacing:.04em}
+.ze-kanal{display:block;margin-top:var(--sp-1);font-size:var(--t-mikro);
+ color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em}
+/* « nicht gemessen » n est pas un tiret muet : il se lit, et il se distingue
+   d un zero (charte 4B point 9). */
+.ze-unbekannt{display:inline-block;font-size:var(--t-klein);color:var(--tx-muted);
+ font-style:italic}
+.ze-zeit{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ border-radius:var(--r-s);padding:2px}
+.ze-zeit:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* La case que le clavier VISE se voit — sinon les fleches deplacent un regard
+   que personne ne suit. Un lisere, jamais une couleur d etat. */
+.ze-zelle-an .ze-zeit{box-shadow:0 0 0 2px var(--fokus)}
+.ze-inp{min-height:var(--tap);min-width:0;flex:0 1 auto}
+.ze-mini{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein);
+ white-space:nowrap}
+.ze-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+ min-height:20px;margin-left:var(--sp-2);padding:0 5px;border-radius:var(--r-voll);
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.ze-mehr{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.ze-detail{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ width:100%;padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein);line-height:var(--lh-text)}
+.ze-detail-feld{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+.ze-historie{position:sticky;bottom:var(--sp-4);display:flex;flex-direction:column;
+ gap:var(--sp-2);max-height:60vh;overflow-y:auto}
+.ze-h4{margin:var(--sp-3) 0 0;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+.ze-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2);font-size:var(--t-klein);line-height:var(--lh-text);
+ max-width:var(--lese)}
+.ze-liste li{min-width:0;overflow-wrap:break-word}
+.ze-unten{gap:var(--sp-2)}
+
+/* -- LE TELEPHONE GARDE LE DERNIER MOT : les media queries en FIN de bloc. -- */
+@media(max-width:430px){
+ .ze{gap:var(--sp-3)}
+ .ze-filter{padding:var(--sp-2) 0;gap:var(--sp-2)}
+ .ze-f,.ze-f-feld{flex:1 1 100%}
+ .ze-kasten-akt{margin-left:0;width:100%}
+ .ze-kasten-akt>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
+ /* UNE COLONNE : le tableau devient une pile de cartes, une personne par
+    carte. L en-tete disparait — chaque cellule porte son intitule par
+    data-label — et plus rien ne depasse en largeur. */
+ .ze-tbl,.ze-tbl tbody,.ze-tbl tr,.ze-tbl th,.ze-tbl td{display:block;width:auto}
+ .ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);
+  background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);
+  margin-bottom:var(--sp-3)}
+ .ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}
+ .ze-tbl td[data-label]::before{content:attr(data-label);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}
+ .ze-tbl td.num{text-align:left}
+ .ze-zeit{width:100%}
+ .ze-inp{flex:1 1 100%;width:100%}
+ .ze-mini{width:100%;justify-content:center}
+ .ze-mehr{width:100%}
+ .ze-historie{position:static;max-height:none}
+ .ze-unten{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-Z2-ZEITERFASSUNG ---- */
 `;
