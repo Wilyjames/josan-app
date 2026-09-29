@@ -57,6 +57,31 @@ function anwesenLesen(roh) {
   return s ? { st: s, grund: "", ts: "", name: "", alsText: true } : null;
 }
 
+/**
+ *  LA BRANCHE `ist` D'UN ZEITBEFUND, depuis la case brute de `state:ist` —
+ *  `null` quand le magasin se tait, et `null` n'est pas `{von:null,bis:null}` :
+ *  « pas de relevé » et « un relevé vide » ne se paient pas pareil.
+ *
+ *  `abgleich` (le `st` du magasin) et `planNetto` (son `plan`) voyagent avec,
+ *  pour que le miroir puisse reposer la case SANS rien perdre : ce sont eux
+ *  que `istEinsatz` (lib/lohn.js) relit pour décider si la paie prend le réel.
+ *
+ *  29.09.2026 · Z3 — ELLE SORT DE LA BOUCLE, ET POUR UNE RAISON MESURÉE. La
+ *  clôture (`durchfuehrung/abschluss.js`) interroge des lignes qui n'ont pas
+ *  toujours de PERSONNE : une ligne sans nom n'a pas d'identité de Zeitbefund
+ *  (`zeitbefundId` rend ""), et pourtant ses HEURES existent — elles sont
+ *  rangées sous la clé de la CASE, qui, elle, est connue. Lui répondre « je ne
+ *  sais pas » parce qu'un nom manque aurait éteint l'Ampel des Ist-Zeiten en
+ *  silence, ce que le banc R10 · A5 a attrapé au premier tour.
+ */
+export function istBrancheVon(roh) {
+  if (!roh || typeof roh !== "object") return null;
+  return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
+    pause: roh.pause == null ? null : roh.pause,
+    abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
+    ts: clean(roh.ts) || null, quelle: null };
+}
+
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
  *  lundi exploitable (on ne fabrique pas une date sur du vide). */
 function tagVon(week, e) {
@@ -74,7 +99,113 @@ function sidVon(week, bi, d) {
 }
 
 // ------------------------------------------------------------
-//  LE SENS DE LA LECTURE.
+//  LE SENS DE LA LECTURE — UN EINSATZ.
+//
+//  29.09.2026 · Z3. Cette fonction ÉTAIT le corps de la boucle de
+//  `zeitbefundAus`. Elle en sort pour une raison précise : les lecteurs
+//  (paie, Nachweis, LNW, Klärung, clôture) ne travaillent PAS par semaine.
+//  La paie déplie un MOIS, le Nachweis un mois et un homme, la feuille LNW un
+//  seul Einsatz. Leur demander de reconstruire une `week` pour lire une case
+//  les aurait poussés à continuer d'indexer `ist[e.id]` à la main — c'est-à-
+//  dire à garder la quatrième porte ouverte.
+//
+//  ELLE N'EST PAS UNE SECONDE COMPOSITION : `zeitbefundAus` l'appelle, les
+//  lecteurs l'appellent, et il n'y a qu'un seul endroit où un champ se pose.
+//  Deux compositions pour un seul objet divergeraient au premier champ ajouté
+//  (doctrine S-072, et c'est exactement ce que l'en-tête de ce fichier dit de
+//  `weekEinsaetze`).
+// ------------------------------------------------------------
+/**
+ *  Le Zeitbefund d'UN Einsatz, depuis les magasins qu'on lui donne.
+ *
+ *  @param e        l'Einsatz déplié (`weekEinsaetze`) — `block`, `tag` (INDEX
+ *      de jour), `pi`, `name`, `von`, `bis`, `net`, `status`…
+ *  @param weekTag  le tag de la semaine — la première moitié des trois clés.
+ *  @param sid      l'identité F1 de la Schicht, "" quand le plan n'en a pas.
+ *  @param tagIso   le jour ISO. "" quand il n'est pas connu : la branche
+ *      `abwesenheit` vaut alors `null` — « pas mesuré », jamais « aucune ».
+ *  @returns {?object} le Zeitbefund, ou `null` si l'Einsatz n'a pas de nom.
+ */
+export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
+  anwesen = null, ist = null, durchfuehrung = null, conf = null,
+  antraege = null, zusatz = null } = {}) {
+  if (!e || !e.name) return null;
+  const A = anwesen && typeof anwesen === "object" ? anwesen : {};
+  const I = ist && typeof ist === "object" ? ist : {};
+  const D = durchfuehrung && typeof durchfuehrung === "object" ? durchfuehrung : {};
+  const C = conf && typeof conf === "object" ? conf : {};
+  const Z = zusatz && typeof zusatz === "object" ? zusatz : {};
+  const listeAntraege = Array.isArray(antraege) ? antraege : [];
+  const tag = String(tagIso || "").slice(0, 10);
+
+  const zb = leererZeitbefund({
+    sid,
+    tag,
+    person: { name: e.name, maId: null },
+    ort: { weekTag, bi: e.block, d: e.tag, pi: e.pi },
+  });
+
+  // ① LE PLAN — copie de lecture, jamais réécrite (règle ① de logic.js).
+  zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
+    netto: Number(e.net) || 0, funktion: clean(e.funktion) || null,
+    baustelle: clean(e.baustelle) || null, kunde: clean(e.kunde) || null,
+    status: clean(e.status) || null };
+
+  // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
+  //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
+  //    en-tête). Elle voyage à part, sous son propre nom.
+  const cw = C[wKey(weekTag, e.name)];
+  const cs = cw && cw.schichten ? cw.schichten[sKey(e)] : null;
+  zb.versprechen = cs
+    ? { st: clean(cs.st) || null, ts: clean(cs.ts) || null,
+      quelle: clean(cs.quelle) || null, grund: clean(cs.grund) || null }
+    : null;
+
+  // ③ LA PRÉSENCE — `state:anwesen`. Muet ⇒ `offen`. JAMAIS `anwesend`.
+  //
+  // LA CLÉ EST `e.id`, ET C'EST LUI QU'ON PREND QUAND IL EST LÀ. L'en-tête de
+  // ce fichier le dit déjà (`eKey` = `e.id`, lib/woche.js l. 620) : la
+  // recalculer quand l'Einsatz la porte, c'est se donner une SECONDE chance de
+  // se tromper de coordonnées pour rien. Elle ne se recalcule donc que pour
+  // une ligne reconstruite qui n'a pas d'`id` — le cas des listes de clôture
+  // et des bancs, où `block`/`tag`/`pi` sont tout ce qu'on a.
+  const k = clean(e.id) || eKey(weekTag, e.block, e.tag, e.pi);
+  const aw = anwesenLesen(A[k]);
+  if (aw && aw.st) {
+    zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
+      ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
+  } else {
+    zb.praesenz = { status: "offen", grund: null, quelle: null,
+      ts: null, name: null, alsText: false };
+  }
+
+  // ④ LES HEURES RÉELLES — `state:ist`. `abgleich` (le `st` du magasin) et
+  //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
+  //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
+  //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
+  zb.ist = istBrancheVon(I[k]);
+
+  // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
+  //    sa propre forme (`dwKey` → `schichten[dsKey]`).
+  const dw = D[dwKey(weekTag, e.name)];
+  const ds = dw && dw.schichten ? dw.schichten[dsKey(e)] : null;
+  zb.durchfuehrung = ds
+    ? { status: clean(ds.st) || "offen", grundId: clean(ds.grundId) || null,
+      notiz: clean(ds.notiz) || null, akteur: clean(ds.akteur) || null,
+      ts: clean(ds.ts) || null, maId: ds.maId || null, quelle: null }
+    : { status: "offen", grundId: null, notiz: null, akteur: null,
+      ts: null, maId: null, quelle: null };
+  if (zb.durchfuehrung.maId && !zb.person.maId) zb.person.maId = zb.durchfuehrung.maId;
+
+  // ⑥ L'ABSENCE APPROUVÉE qui recouvre ce jour — elle vient des Anträge et
+  //    n'est PAS une présence : elle explique pourquoi l'homme n'est pas là.
+  zb.abwesenheit = antragFuerTag(listeAntraege, e.name, tag);
+
+  return mitZusatz(zb, Z);
+}
+
+// ------------------------------------------------------------
+//  LE SENS DE LA LECTURE — UNE SEMAINE.
 // ------------------------------------------------------------
 /**
  *  Recompose les Zeitbefunde d'une semaine depuis les magasins d'aujourd'hui.
@@ -109,70 +240,11 @@ export function zeitbefundAus({ anwesen = null, ist = null, durchfuehrung = null
   for (const e of weekEinsaetze(week)) {
     if (!e || !e.name) continue;
     const tag = tagVon(week, e);
-    const zb = leererZeitbefund({
-      sid: sidVon(week, e.block, e.tag),
-      tag,
-      person: { name: e.name, maId: null },
-      ort: { weekTag: week.tag, bi: e.block, d: e.tag, pi: e.pi },
+    const zb = zeitbefundFuerEinsatz(e, {
+      weekTag: week.tag, sid: sidVon(week, e.block, e.tag), tagIso: tag,
+      anwesen: A, ist: I, durchfuehrung: D, conf: C, antraege: listeAntraege, zusatz: Z,
     });
-
-    // ① LE PLAN — copie de lecture, jamais réécrite (règle ① de logic.js).
-    zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
-      netto: Number(e.net) || 0, funktion: clean(e.funktion) || null,
-      baustelle: clean(e.baustelle) || null, kunde: clean(e.kunde) || null,
-      status: clean(e.status) || null };
-
-    // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
-    //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
-    //    en-tête). Elle voyage à part, sous son propre nom.
-    const cw = C[wKey(week.tag, e.name)];
-    const cs = cw && cw.schichten ? cw.schichten[sKey(e)] : null;
-    zb.versprechen = cs
-      ? { st: clean(cs.st) || null, ts: clean(cs.ts) || null,
-        quelle: clean(cs.quelle) || null, grund: clean(cs.grund) || null }
-      : null;
-
-    // ③ LA PRÉSENCE — `state:anwesen`. Muet ⇒ `offen`. JAMAIS `anwesend`.
-    const k = eKey(week.tag, e.block, e.tag, e.pi);
-    const aw = anwesenLesen(A[k]);
-    if (aw && aw.st) {
-      zb.praesenz = { status: aw.st, grund: aw.grund || null, quelle: null,
-        ts: aw.ts || null, name: aw.name || null, alsText: aw.alsText };
-    } else {
-      zb.praesenz = { status: "offen", grund: null, quelle: null,
-        ts: null, name: null, alsText: false };
-    }
-
-    // ④ LES HEURES RÉELLES — `state:ist`. `abgleich` (le `st` du magasin) et
-    //    `planNetto` (son `plan`) voyagent avec, pour que le miroir puisse
-    //    reposer la case SANS rien perdre : ce sont eux que `istEinsatz`
-    //    (lib/lohn.js l. 586) relit pour décider si la paie prend le réel.
-    const ir = I[k];
-    zb.ist = (ir && typeof ir === "object")
-      ? { von: clean(ir.von) || null, bis: clean(ir.bis) || null,
-        pause: ir.pause == null ? null : ir.pause,
-        abgleich: clean(ir.st) || null, planNetto: ir.plan == null ? null : ir.plan,
-        ts: clean(ir.ts) || null, quelle: null }
-      : null;
-
-    // ⑤ LE CONSTAT — `state:durchfuehrung`, la seule des quatre clés qui ait
-    //    sa propre forme (`dwKey` → `schichten[dsKey]`).
-    const dw = D[dwKey(week.tag, e.name)];
-    const ds = dw && dw.schichten ? dw.schichten[dsKey(e)] : null;
-    zb.durchfuehrung = ds
-      ? { status: clean(ds.st) || "offen", grundId: clean(ds.grundId) || null,
-        notiz: clean(ds.notiz) || null, akteur: clean(ds.akteur) || null,
-        ts: clean(ds.ts) || null, maId: ds.maId || null, quelle: null }
-      : { status: "offen", grundId: null, notiz: null, akteur: null,
-        ts: null, maId: null, quelle: null };
-    if (zb.durchfuehrung.maId && !zb.person.maId) zb.person.maId = zb.durchfuehrung.maId;
-
-    // ⑥ L'ABSENCE APPROUVÉE qui recouvre ce jour — elle vient des Anträge et
-    //    n'est PAS une présence : elle explique pourquoi l'homme n'est pas là.
-    const ab = antragFuer(listeAntraege, e.name, tag);
-    zb.abwesenheit = ab;
-
-    mitZusatz(zb, Z);
+    if (!zb) continue;
     out.push(zb);
     if (tag) gesehen.add(`${tag}|${namensSchluessel(e.name)}`);
   }
@@ -186,8 +258,8 @@ export function zeitbefundAus({ anwesen = null, ist = null, durchfuehrung = null
   // ------------------------------------------------------------
   for (const t of wochenTage(week)) {
     for (const a of listeAntraege) {
-      if (!a || a.status !== "genehmigt" || !a.name) continue;
-      if (!deckt(a, t)) continue;
+      if (!antragInKraft(a) || !a.name) continue;
+      if (!antragDecktTag(a, t)) continue;
       const marke = `${t}|${namensSchluessel(a.name)}`;
       if (gesehen.has(marke)) continue;
       gesehen.add(marke);
@@ -218,10 +290,26 @@ function wochenTage(week) {
 }
 
 const tagVonAntrag = (x) => String(x || "").slice(0, 10);
-const deckt = (a, t) => {
+
+/** LE SEUL MOT QUI METTE UN ANTRAG EN VIGUEUR. `abwesenheit/logic.js` portait
+ *  le même littéral dans quatre filtres (`ABW_IN_KRAFT`, `abwesenheitsListe`,
+ *  `krankOhneAU`, `urlaubstageImKrank`) ; un cinquième ici en aurait fait
+ *  cinq. Un jour où l'un d'eux aurait accepté « bestaetigt » et pas les
+ *  autres, la paie et le bandeau auraient dit deux choses du même homme. */
+export const antragInKraft = (a) => !!(a && a.status === "genehmigt");
+
+/** Cet Antrag recouvre-t-il CE jour ? Le statut n'est PAS jugé ici : la
+ *  question « est-il en vigueur » a son propre nom (`antragInKraft`), et deux
+ *  questions dans un seul prédicat ne se refusent plus séparément.
+ *  29.09 · Z3 : `abwesenheit/logic.js#periodenStatus` posait la MÊME question
+ *  sous une autre forme (« aktiv »). Les deux se rejoignent maintenant ici. */
+export const antragDecktTag = (a, t) => {
+  if (!a) return false;
   const v = tagVonAntrag(a.von), b = tagVonAntrag(a.bis || a.von);
-  return !!(v && t && v <= t && t <= b);
+  const x = String(t || "").slice(0, 10);
+  return !!(v && x && v <= x && x <= b);
 };
+
 
 /** Le libellé de la catégorie d'absence — `typ` de l'Antrag, tel quel. Les
  *  deux valeurs possibles sont celles de `ABWESENHEIT_TYPEN`
@@ -232,17 +320,23 @@ function antragEintrag(a, t) {
     status: clean(a.status) || null, tag: t };
 }
 
-function antragFuer(antraege, name, tag) {
+/** L'absence approuvée d'une personne un jour donné — `null` quand le jour
+ *  n'est pas connu (on ne répond pas « aucune » à une question qu'on n'a pas
+ *  pu poser : [[ein-unbekanntes-als-tatsache-zeigen]]). Exportée pour Z3 : les
+ *  lecteurs qui n'ont pas de Schicht sous la main (le bandeau des absences,
+ *  la clôture) posent la question par CE nom. */
+export function antragFuerTag(antraege, name, tag) {
   if (!tag) return null;
   const schl = namensSchluessel(name);
-  for (const a of antraege) {
-    if (!a || a.status !== "genehmigt") continue;
+  for (const a of (antraege || [])) {
+    if (!antragInKraft(a)) continue;
     if (namensSchluessel(a.name) !== schl) continue;
-    if (!deckt(a, tag)) continue;
+    if (!antragDecktTag(a, tag)) continue;
     return antragEintrag(a, tag);
   }
   return null;
 }
+
 
 /** Ce que le sidecar `state:zeitbefunde` ajoute — et RIEN d'autre : les
  *  provenances par valeur, les corrections, la référence au fil de Klärung.

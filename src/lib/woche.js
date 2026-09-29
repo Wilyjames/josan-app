@@ -29,7 +29,12 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];
   const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
   return (e&&e.st)||"offen";}
-const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
+// 29.09.2026 · Z3 — EXPORTÉE, et c'est tout ce qui change ici. Le Zeitbefund
+// doit pouvoir dire la MÊME Wirkung que cette ligne quand son constat vaut
+// `nicht_durchgefuehrt`. La recopier là-bas en aurait fait une seconde
+// autorité : le jour où `label` change ici, la paie et l'écran auraient nommé
+// le même fait de deux façons (doctrine S-072, et le n°323 l'a déjà payé).
+export const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
 
 // ---------- Bestätigungs-Tor (cahier §2 25.07 : « Un Mitarbeiter ne doit être
 // pris en compte que s'il a confirmé sa Schicht ») ----------
@@ -629,7 +634,17 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // n°107 : les numéros de facturation voyagent avec l'Einsatz.
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
         auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
-        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
+        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null,
+        // F1 · 29.09.2026 (Z3) — L'IDENTITÉ VOYAGE AVEC LE FAIT. La cellule
+        // porte son `sid` depuis le 28.09 (`leererTag`, `sidFuer`), mais il
+        // s'arrêtait ici : tout consommateur qui voulait l'identité de la
+        // Schicht devait retourner chercher `week.blocks[bi].days[d].sid` —
+        // une seconde traversée, et une occasion de plus de se tromper de
+        // coordonnées. Le Zeitbefund s'identifie PAR LUI (zeitbefundId) : sans
+        // cette ligne, la moitié des lecteurs se rabattait sur la clé de JOUR
+        // et ne retrouvait pas la provenance rangée sous la clé de Schicht.
+        // "" quand la semaine est antérieure à F1 — on n'en fabrique pas.
+        sid:clean(D.sid)};
       const dst=durchfuehrungStatus(week.tag,name,bi,d,pi);
       const nd=dst==="nicht_durchgefuehrt";
       // Test final 10.08 — LE CONSTAT POSITIF VOYAGE AVEC L'EINSATZ.
