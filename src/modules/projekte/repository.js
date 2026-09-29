@@ -13,7 +13,8 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
-import { AKTEN_KEY } from "../../lib/akte.js";
+import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
+import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 
@@ -26,26 +27,118 @@ export const PROJEKTE_QK = ["projekte"];
 //  Ce qui l'écrira passe par ici et par ici seulement : une écriture qui
 //  n'invaliderait pas sa racine laisserait l'écran attendre le balayage des
 //  15 s (garde interaktion.invalidation-clefs, n°39 : « immédiatement »).
+//
+//  LE COMPTEUR PASSE PAR LA PORTE (29.09.2026). Elle écrivait le registre
+//  ENTIER dans `state:akten`, compteur compris ; or les deux écrans ne lisent
+//  le compteur qu'au carnet des documentations (`aktenRegisterAus`). Un numéro
+//  tiré puis rangé là n'aurait jamais été relu, et le dossier suivant aurait
+//  repris AKTE-<année>-0001. La porte coud désormais les deux magasins
+//  elle-même, par `aktenRegisterZurueck` :
+//    · le COMPTEUR d'abord, au carnet, relu frais dans la file de SA clé (la
+//      Dokumentation y écrit aussi) ; il ne recule jamais, le plus haut
+//      l'emporte ;
+//    · les ENTRÉES ensuite, dans `state:akten`, sans compteur.
+//  L'ordre est voulu : une panne entre les deux laisse un numéro SAUTÉ, jamais
+//  un numéro donné DEUX FOIS (clause 209 : « le prochain numéro qu'elle
+//  émettra sera le suivant, jamais un déjà sorti »).
 // ---------------------------------------------------------------------------
 export const AKTEN_QK = ["akten"];
+
+const aktenRechtFehlt = (drole) => new Error(
+  "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
+const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
+
+/** Le compteur des AKTE, AU CARNET. Relit le carnet dans la file de sa clé,
+ *  y monte les compteurs « akte|… » sans toucher ni aux documentations ni aux
+ *  compteurs des services, et n'écrit que si l'un d'eux monte. Rend les
+ *  compteurs « akte|… » tels qu'ils sont désormais au carnet.
+ *
+ *  CE QUE CETTE FILE NE COUVRE PAS (29.09.2026). La porte de la Dokumentation
+ *  (`archivieren`) écrit ce même carnet HORS de cette file. Entre deux
+ *  appareils, rien ne se perd : le CAS refuse la seconde écriture et la file
+ *  rejoue la lecture. Dans un MÊME onglet, une archive dont l'écriture
+ *  tomberait entre notre lecture et la nôtre serait écrasée par la nôtre
+ *  (la version connue de l'onglet est déjà la sienne). L'inverse ne coûte
+ *  qu'une montée du compteur, que le plancher des entrées rattrape
+ *  (`naechsteAkteNummer`). Aucun écran n'appelle encore la consolidation ;
+ *  avant qu'un écran ne le fasse, `archivieren` doit écrire par
+ *  `sSeriell(DOKUMENTATIONEN_KEY)`, lecture comprise. */
+function akteZaehlerSchreiben(zaehler) {
+  return sSeriell(DOKUMENTATIONEN_KEY, async () => {
+    const dok = await sGet(DOKUMENTATIONEN_KEY, null);
+    const da = aktenRegisterAus(null, dok).zaehler;
+    const neu = { ...da };
+    for (const [k, v] of Object.entries(aktenRegisterAus(null, { zaehler }).zaehler)) {
+      if ((Number(v) || 0) > (Number(neu[k]) || 0)) neu[k] = Number(v);
+    }
+    if (Object.keys(neu).some((k) => neu[k] !== da[k])) {
+      await sSet(DOKUMENTATIONEN_KEY, aktenRegisterZurueck({ eintraege: [], zaehler: neu }, dok).dok);
+    }
+    return neu;
+  });
+}
+
+/** Les deux magasins, dans l'ordre qui ne donne jamais un numéro deux fois.
+ *  Appelé DANS la file de `state:akten`, après une lecture faite dans la même
+ *  file : une collision rejoue la lecture avec l'écriture (n°428). */
+async function aktenRegisterSchreiben(register) {
+  const R = normAktenRegister(register);
+  const zaehler = await akteZaehlerSchreiben(R.zaehler);
+  await sSet(AKTEN_KEY, { eintraege: R.eintraege });
+  return { eintraege: R.eintraege, zaehler };
+}
+
 export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
+  /** Le registre recousu `{ eintraege, zaehler }`, tel que les écrans le
+   *  lisent : les entrées de `state:akten`, les compteurs du carnet. */
+  async lesen() {
+    return aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
+  },
   /** Écrit le registre entier et laisse sa trace au Verlauf (n°158 : aucune
    *  écriture muette) : qui, combien d'entrées avant et après, pourquoi.
    *  Le droit se juge ICI, avant d'écrire (Gate Sweep, WRONG ACTOR) : le
    *  registre des AKTE appartient au domaine `projekte`, et la surcharge de
-   *  la Geschäftsführung (Schreibrechte) s'applique comme partout. */
+   *  la Geschäftsführung (Schreibrechte) s'applique comme partout. Le
+   *  compteur part au carnet, les entrées dans `state:akten` (voir plus haut) ;
+   *  la porte rend le registre tel qu'il est désormais écrit. */
   async setzen(register, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("projekte", drole, schreibRechte)) {
-      throw new Error("Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
-    }
-    const alt = await sGet(AKTEN_KEY, null);
-    const zaehl = (r) => (r && typeof r === "object" ? Object.keys(r.eintraege || r).length : 0);
-    await sSet(AKTEN_KEY, register);
+    if (!darfSchreiben("projekte", drole, schreibRechte)) throw aktenRechtFehlt(drole);
+    const { alt, neu } = await sSeriell(AKTEN_KEY, async () => {
+      const vorher = await sGet(AKTEN_KEY, null);
+      return { alt: vorher, neu: await aktenRegisterSchreiben(register) };
+    });
     await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
-      grund: clean(grund), vorher: String(zaehl(alt)), nachher: String(zaehl(register)) });
+      grund: clean(grund), vorher: String(zaehlEintraege(alt)), nachher: String(neu.eintraege.length) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
-    return register;
+    return neu;
+  },
+  /** LA CONSOLIDATION, PAR LA PORTE (décision 3 : « la maison, par son
+   *  compteur, à la première consolidation »). Relit les deux magasins dans
+   *  la file de `state:akten`, tire le numéro au compteur de la maison
+   *  (`akteKonsolidieren`), puis écrit le compteur et l'entrée. Rend
+   *  `{ neu, mehrdeutig, eintrag }`. N'écrit RIEN quand le dossier existe
+   *  déjà tel quel, ni quand deux dossiers sont touchés : là, l'écran pose la
+   *  question (`mehrdeutig` porte les numéros), aucun humain n'a tranché.
+   *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
+   *  partir d'elle, et sur deux lignes il ne lisait que la première (il
+   *  classait alors la porte « nur Lesen », sans un contrôle). */
+  async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
+    if (!darfSchreiben("projekte", drole, schreibRechte)) throw aktenRechtFehlt(drole);
+    const erg = await sSeriell(AKTEN_KEY, async () => {
+      const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
+      const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });
+      const aendert = k.neu || (!!k.eintrag && !vorher.eintraege.includes(k.eintrag));
+      if (aendert) await aktenRegisterSchreiben(k.register);
+      return { ...k, aendert, vorher: vorher.eintraege.length };
+    });
+    if (erg.aendert) {
+      await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
+        ref: erg.eintrag.nummer, grund: clean(grund),
+        vorher: String(erg.vorher), nachher: String(erg.register.eintraege.length) });
+      try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    }
+    return { neu: erg.neu, mehrdeutig: erg.mehrdeutig, eintrag: erg.eintrag };
   },
 };
 
