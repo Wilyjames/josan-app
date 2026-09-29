@@ -85,14 +85,46 @@ export const FUNKTIONS_KATALOG = EINGEBAUT.map((f) => ({ ...f }));
 const EIGENE_SCHREIBWEISEN = {};
 
 /** Une ligne de catalogue valable, ou `null`. Le code à trois chiffres est la
- *  condition (Wortlaut 04.08) ; un code officiel ne se redéfinit pas. */
-export function eigeneFunktionPruefen(f) {
+ *  condition (Wortlaut 04.08) ; un code officiel ne se redéfinit pas.
+ *
+ *  29.09.2026 — UPDATE 1 : un code déjà tenu par une COMBINAISON active n'est
+ *  pas libre non plus. Sans cette porte, `302` pouvait devenir une fonction
+ *  maison alors que `302 SAS/BE` désigne déjà une paire, et l'app aurait eu
+ *  deux sens pour un même code — dont l'un paie et l'autre non. Le motif du
+ *  refus se lit par `eigeneFunktionGrund` (un refus exige son motif). */
+export function eigeneFunktionPruefen(f, sd) {
+  const g = eigeneFunktionGrund(f, sd);
+  return g.ok ? g.wert : null;
+}
+
+/** Le même jugement, AVEC son motif : `{ ok, wert, grund, code, text }`.
+ *  `eigeneFunktionPruefen` garde sa forme d'avant (l'entrée ou `null`) parce
+ *  que quatre appels de `App.jsx` la lisent comme un booléen ; le motif est
+ *  donc une porte à côté, pas un changement de contrat. */
+export function eigeneFunktionGrund(f, sd) {
+  const code = clean(f && f.code);
+  const refus = (grund, text) => ({ ok: false, wert: null, grund, code, text });
+  const basis = eigeneFunktionBasis(f);
+  if (basis.grund) return refus(basis.grund, basis.text);
+  if (kombiCodesAktiv(sd).has(code))
+    return refus("kombination", "Dieser Code gehört schon zu einer Kombination.");
+  return { ok: true, wert: basis.wert, grund: "", code, text: "" };
+}
+
+/** Le jugement SANS la porte des combinaisons. C'est lui, et lui seul, que
+ *  `setEigeneFunktionen` emploie : au chargement, une fonction maison déjà
+ *  enregistrée ne doit pas disparaître parce que le catalogue préréglé porte
+ *  `302` (concept update 1 : « `302` existant n'est jamais écrasé »). C'est la
+ *  COMBINAISON qui cède — `normKombinationen` écarte un code devenu fonction —
+ *  et l'écran de l'administrateur montre la collision. */
+function eigeneFunktionBasis(f) {
   const code = clean(f && f.code);
   const kuerzel = clean(f && f.kuerzel);
-  if (!/^\d{3}$/.test(code)) return null;
-  if (EINGEBAUTE_CODES.includes(code)) return null;
-  if (!kuerzel) return null;
-  return { code, kuerzel, name: clean(f && f.name) || kuerzel };
+  if (!/^\d{3}$/.test(code)) return { grund: "code", text: "Ein Code hat genau drei Ziffern." };
+  if (EINGEBAUTE_CODES.includes(code))
+    return { grund: "eingebaut", text: "Dieser Code gehört zum Nachweis und lässt sich nicht neu belegen." };
+  if (!kuerzel) return { grund: "kuerzel", text: "Ohne Kürzel gibt es keine Funktion." };
+  return { grund: "", text: "", wert: { code, kuerzel, name: clean(f && f.name) || kuerzel } };
 }
 
 /** Pose les fonctions de la maison. Appelé par `normSd`, et par personne
@@ -100,7 +132,7 @@ export function eigeneFunktionPruefen(f) {
 export function setEigeneFunktionen(liste) {
   const parCode = new Map();
   for (const f of Array.isArray(liste) ? liste : []) {
-    const ok = eigeneFunktionPruefen(f);
+    const ok = eigeneFunktionBasis(f).wert;
     if (ok) parCode.set(ok.code, ok);
   }
   const alle = [...EINGEBAUT.map((f) => ({ ...f })), ...parCode.values()]
@@ -239,6 +271,13 @@ export function funktionsCode(fn) {
   // « 150 SA », « 150 », « 150-SA » : le nombre en tête fait foi.
   const m = s.match(/^(\d{3})\b/);
   if (m && FUNKTIONS_KATALOG.some((f) => f.code === m[1])) return m[1];
+  // 29.09.2026 — UPDATE 1 : UN CODE DE COMBINAISON N'EST PAS UNE FONCTION.
+  // Sans cette ligne, « 302 SAS/BE » tombait au dernier recours ci-dessous :
+  // le texte après le code inconnu (« SAS/BE ») ne rendait rien, mais une
+  // écriture voisine comme « 302 SAS » aurait rendu 300 — et une paie se
+  // serait calculée sous un code qui n'en porte aucune. Un code de
+  // combinaison rend donc `null`, franchement.
+  if (m && KOMBI_CODES.has(m[1])) return null;
   // Sinon on lit le libellé, ancien ou nouveau.
   if (ALTE_SCHREIBWEISEN[s]) return ALTE_SCHREIBWEISEN[s];
   // 14.09.2026 : le sigle d'une fonction réglée dans la maison se relit comme
@@ -322,6 +361,280 @@ export const doppelfunktionOptionen = (sd) => doppelfunktionenVon(sd).map(([a, b
   wert: funktionAnzeige(funktionsLabel(a), funktionsLabel(b)),
   kurz: `${funktionsKuerzel(a)}/${funktionsKuerzel(b)}`,
 }));
+
+// ============================================================
+//  29.09.2026 — UPDATE 1 : LE CATALOGUE DES COMBINAISONS (« 302 SAS/BE »).
+//
+//  Concept de professionnalisation, update 1 (Wortlaut 219) : « S'ajoute une
+//  entrée de combinaison au catalogue, DISTINCTE d'une fonction simple : code,
+//  libellé, code primaire, code secondaire, actif, date d'effet. 302 = SAS/BE
+//  est préréglé. »
+//
+//  CE QUI DISTINGUE UNE COMBINAISON D'UNE FONCTION, ET POURQUOI ÇA COMPTE.
+//  Une fonction PAIE : `rateFor` lit son code, `funktionsZusatz` y accroche
+//  des euros. Une combinaison ne paie RIEN : elle NOMME une paire déjà
+//  stockée en deux composantes. C'est pour cela que `funktionsCode("302
+//  SAS/BE")` rend `null` (voir la porte posée plus haut) : si le code combiné
+//  pouvait se résoudre en fonction, une paie se calculerait sous 302 — un
+//  salaire sous un code qui n'a pas de barème.
+//
+//  LE STOCKAGE NE CHANGE PAS. La cellule garde `funktion` et `zweitfunktion`,
+//  `packWeek` garde son index 6, le Nachweis garde ses deux codes. 302 est une
+//  LECTURE, jamais une écriture. Rien ici ne convertit une cellule.
+//
+//  L'ORDRE COMPTE. `SAS/BE` et `BE/SAS` ne fusionnent jamais : la première
+//  fonction est celle qui paie (`lohn.js` l. 597, `rateFor(..., e.funktion)`),
+//  donc deux paires inversées sont deux faits différents, pas deux écritures
+//  du même.
+//
+//  LES CINQ AUTRES PAIRES DE LA DISPO restent des `DOPPELFUNKTIONEN` sans
+//  code : la maison n'en a réglé aucune. Une paire sans code garde l'écriture
+//  courte d'avant (« SA/BE ») — un code inventé ici serait un fait inventé.
+// ============================================================
+/** La seule combinaison préréglée. Wortlaut 219 : « 302 = SAS/BE ». */
+export const KOMBINATIONEN_STANDARD = Object.freeze([
+  Object.freeze({ code: "302", kuerzel: "SAS/BE", name: "Sakra Selbstsicherung / Bahnerder",
+    erste: "300", zweite: "250", aktiv: true, gueltigAb: "" }),
+]);
+
+/** Les codes tenus par une combinaison, pour que `funktionsCode` les refuse.
+ *  Semé avec le standard : la porte doit tenir AVANT le premier `normSd`,
+ *  sinon un banc — ou le premier rendu — lirait « 302 SAS » comme du 300. */
+const KOMBI_CODES = new Set(KOMBINATIONEN_STANDARD.map((k) => k.code));
+
+/** Les combinaisons en vigueur pour le module, posées par `setKombinationen`.
+ *  Même doctrine que `FUNKTIONS_KATALOG` : le CONTENU change, jamais la
+ *  référence — les écrans qui la tiennent depuis leur premier rendu la
+ *  voient bouger. */
+export const KOMBINATIONEN = KOMBINATIONEN_STANDARD.map((k) => ({ ...k }));
+
+/** La date d'effet, normalisée : `""` (depuis toujours) ou `YYYY-MM-DD`.
+ *  Même doctrine que `gueltigAbVon` de `lohn.js` — recopiée et non importée,
+ *  `lohn.js` important déjà ce fichier. */
+const kombiGueltigAb = (k) => {
+  const s = clean(k && k.gueltigAb);
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+};
+
+/** Le JOUR nommé par l'appelant : une `Date`, `YYYY-MM-DD`, ou `YYYY-MM` (jugé
+ *  à son premier jour, comme la paie juge un mois). `null` = aucun jour nommé ;
+ *  `""` = un jour donné mais illisible. */
+const kombiTag = (d) => {
+  if (d == null || d === "") return null;
+  if (d instanceof Date) return isNaN(d.getTime()) ? ""
+    : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const s = clean(d);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  if (/^\d{4}-\d{2}$/.test(s)) return `${s}-01`;
+  return "";
+};
+
+/** Cette combinaison vaut-elle CE jour-là ? Sans date d'effet : toujours.
+ *  Aucun jour nommé : aujourd'hui — un menu qui ne dit pas de quel jour il
+ *  parle parle du jour même, et il ne doit pas proposer un code qui n'existe
+ *  pas encore. Un jour donné mais illisible ne vaut rien : on ne devine pas. */
+export function kombiGiltAm(k, datum) {
+  const ab = kombiGueltigAb(k);
+  if (!ab) return true;
+  const tag = kombiTag(datum);
+  if (tag === null) return kombiTag(new Date()) >= ab;
+  if (!tag) return false;
+  return tag >= ab;
+}
+
+/** La liste STRICTE. Une entrée entre si, et seulement si : son code a trois
+ *  chiffres, ce code n'est ni une fonction intégrée ni une fonction maison,
+ *  ses deux fonctions sont connues et différentes, elle porte un sigle, et son
+ *  code n'a pas déjà été pris par une entrée précédente de la même liste.
+ *  Tout le reste est écarté — silencieusement ici, avec son motif dans
+ *  `kombinationGrund`, qui est la porte de l'écran. */
+export const normKombinationen = (liste, sd) => {
+  const out = []; const gesehen = new Set();
+  for (const k of (Array.isArray(liste) ? liste : [])) {
+    const g = kombinationGrund(k, sd, gesehen);
+    if (!g.ok) continue;
+    gesehen.add(g.wert.code);
+    out.push(g.wert);
+  }
+  return out;
+};
+
+/** Le jugement d'UNE entrée, AVEC son motif : `{ ok, wert, grund, code, text }`.
+ *  `vergeben` (facultatif) porte les codes déjà pris par la liste en cours —
+ *  c'est LUI qui dit le doublon, et pas les Stammdaten : une entrée déjà
+ *  enregistrée doit pouvoir se relire sans se refuser elle-même.
+ *  `sd` sert aux fonctions MAISON, que `FUNKTIONS_KATALOG` porte déjà dès que
+ *  `normSd` est passé ; il reste au rang deux pour la symétrie avec
+ *  `eigeneFunktionGrund`. */
+export function kombinationGrund(k, sd, vergeben) {
+  const code = clean(k && k.code);
+  const refus = (grund, text) => ({ ok: false, wert: null, grund, code, text });
+  if (!/^\d{3}$/.test(code)) return refus("code", "Ein Code hat genau drei Ziffern.");
+  // 29.09.2026 — LES CODES DÉJÀ TENUS PAR UNE FONCTION. `FUNKTIONS_KATALOG`
+  // porte les intégrées et, dès que `normSd` est passé, les fonctions maison ;
+  // `sd` sert à juger AVANT ce passage, pour que l'écran des Stammdaten montre
+  // la collision à l'instant de la frappe et non au rechargement suivant.
+  // Une ligne de `sd.funktionen` est jugée par LA MÊME règle que
+  // `setEigeneFunktionen` (`eigeneFunktionBasis`) : une ligne encore incomplète
+  // ne tient aucun code. Sans cela, le « 302 » tapé dans une ligne de fonction
+  // sans sigle — une ligne qui ne deviendra jamais une fonction — faisait
+  // disparaître la combinaison 302 de l'écran, puis revenir : une collision
+  // inventée, et les deux listes du module se seraient contredites.
+  const funktionen = new Set(FUNKTIONS_KATALOG.map((f) => f.code));
+  if (Array.isArray(sd && sd.funktionen))
+    for (const f of sd.funktionen) {
+      const w = eigeneFunktionBasis(f).wert;
+      if (w) funktionen.add(w.code);
+    }
+  if (funktionen.has(code))
+    return refus("funktion", "Dieser Code gehört schon zu einer Funktion.");
+  if (vergeben && vergeben.has(code))
+    return refus("doppelt", "Dieser Code ist in der Liste schon vergeben.");
+  const erste = funktionsCode(k && k.erste), zweite = funktionsCode(k && k.zweite);
+  if (!erste || !zweite) return refus("unbekannt", "Beide Funktionen müssen im Funktionskatalog stehen.");
+  if (erste === zweite) return refus("gleich", "Erste und zweite Funktion müssen verschieden sein.");
+  const kuerzel = clean(k && k.kuerzel) || `${funktionsKuerzel(erste)}/${funktionsKuerzel(zweite)}`;
+  return { ok: true, grund: "", code, text: "", wert: {
+    code, kuerzel, erste, zweite,
+    name: clean(k && k.name) || `${funktionsName(erste)} / ${funktionsName(zweite)}`,
+    aktiv: (k && k.aktiv) !== false,
+    gueltigAb: kombiGueltigAb(k),
+  } };
+}
+
+/** L'entrée valable, ou `null`. Symétrique d'`eigeneFunktionPruefen`. */
+export function kombinationPruefen(k, sd) {
+  const g = kombinationGrund(k, sd);
+  return g.ok ? g.wert : null;
+}
+
+/** Pose les combinaisons de la maison. Appelé par `normSd`, et par personne
+ *  d'autre — comme `setEigeneFunktionen`, et APRÈS lui : une fonction maison
+ *  déjà enregistrée bat une combinaison préréglée qui voudrait son code. */
+export function setKombinationen(liste) {
+  // Le STANDARD passe lui aussi par la liste stricte : si la maison a déjà une
+  // fonction 302, la combinaison préréglée doit en sortir — sinon un même code
+  // désignerait à la fois une fonction qui paie et une paire qui ne paie pas.
+  const alle = normKombinationen(Array.isArray(liste) ? liste : KOMBINATIONEN_STANDARD);
+  KOMBINATIONEN.splice(0, KOMBINATIONEN.length, ...alle);
+  KOMBI_CODES.clear();
+  // Une combinaison DÉSACTIVÉE réserve encore son code à `funktionsCode` :
+  // « 302 SAS/BE » ne doit pas redevenir lisible comme du 300 le jour où
+  // quelqu'un décoche la case, sinon d'anciennes écritures changeraient de sens.
+  for (const k of alle) KOMBI_CODES.add(k.code);
+  return KOMBINATIONEN.length;
+}
+
+/** Les combinaisons en vigueur : celles des Stammdaten si la maison en a
+ *  réglé, sinon le standard. Une liste vide réglée = aucune combinaison. */
+export const kombinationenVon = (sd) =>
+  normKombinationen(Array.isArray(sd && sd.kombinationen) ? sd.kombinationen : KOMBINATIONEN_STANDARD, sd);
+
+/** Les codes qu'une combinaison ACTIVE tient — ce qu'`eigeneFunktionGrund`
+ *  refuse d'attribuer à une fonction. Une combinaison encore à venir
+ *  (`gueltigAb` future) réserve elle aussi son code : sinon la collision
+ *  éclaterait le jour de son entrée en vigueur, quand il serait trop tard. */
+const kombiCodesAktiv = (sd) =>
+  new Set((sd ? kombinationenVon(sd) : KOMBINATIONEN).filter((k) => k.aktiv).map((k) => k.code));
+
+/** L'entrée de catalogue qui nomme CETTE paire ORDONNÉE, ou `null`.
+ *  `BE/SAS` ne trouve pas l'entrée de `SAS/BE` : l'ordre est un fait. */
+export const kombiFuer = (funktion, zweitfunktion, sd, datum) => {
+  const a = funktionsCode(funktion), b = funktionsCode(zweitfunktion);
+  if (!a || !b || a === b) return null;
+  return kombinationenVon(sd).find((k) => k.erste === a && k.zweite === b && k.aktiv && kombiGiltAm(k, datum)) || null;
+};
+
+/** Ce que l'œil lit d'une paire : « 302 SAS/BE » quand un code existe et vaut
+ *  ce jour-là, sinon l'écriture courte d'avant (« SAS/BE », « 150 SA »).
+ *  Jamais une écriture vide : une paire sans code garde celle qu'elle avait. */
+export const kombiLabel = (funktion, zweitfunktion, sd, datum) => {
+  const k = kombiFuer(funktion, zweitfunktion, sd, datum);
+  return k ? `${k.code} ${k.kuerzel}` : funktionKurz(funktion, zweitfunktion);
+};
+
+/** LES ENTRÉES DU MENU DU WOCHENPLAN, NOMMÉES. Concept update 1 : « Dans le
+ *  Wochenplan, 302 SAS/BE se sélectionne EN UN GESTE. »
+ *
+ *  `doppelfunktionOptionen` reste intacte — quatre assertions du banc du 17.09
+ *  la tiennent à `{ erste, zweite, wert, kurz }` exactement, et une paire sans
+ *  code n'a rien de neuf à dire. Cette porte-ci est la MÊME liste avec deux
+ *  champs de plus : `code` (vide tant que la maison n'a rien réglé) et
+ *  `label`, qui est ce que l'œil doit lire. La VALEUR ne bouge pas : c'est
+ *  toujours « 300 SAS / 250 BE » que la cellule découpe en deux composantes,
+ *  parce que le code combiné n'entre JAMAIS dans une cellule.
+ *
+ *  Une combinaison réglée pour une paire absente des `Doppelfunktionen` n'a
+ *  pas d'entrée de menu : le menu est la liste des paires, pas celle des
+ *  codes. C'est l'écran des Stammdaten (B4) qui règle les deux ensemble. */
+export const kombiOptionen = (sd, datum) => doppelfunktionOptionen(sd).map((o) => {
+  const k = kombiFuer(o.erste, o.zweite, sd, datum);
+  return { ...o, code: k ? k.code : "", label: k ? `${k.code} ${k.kuerzel}` : o.kurz };
+});
+
+/** LA PHRASE DE LA PAIE, pour le bulletin et le Nachweis. Concept update 1 :
+ *  « La règle de paie de la fonction primaire reste jusqu'à décision
+ *  explicite ; elle s'affiche sur le bulletin et le Nachweis. » Sans
+ *  combinaison en vigueur, il n'y a rien à dire : chaîne vide, et l'écran
+ *  n'affiche pas une règle qui ne s'applique à personne. */
+export const kombiLohnHinweis = (sd) =>
+  kombinationenVon(sd).some((k) => k.aktiv)
+    ? "Bei einer Kombination zählt für den Lohn nur die erste Funktion; die zweite wird nicht vergütet."
+    : "";
+
+/** LE RATTACHEMENT DES PAIRES HISTORIQUES — jamais une conversion.
+ *  Concept update 1 : « les paires historiques 300 SAS + 250 BE sont
+ *  converties vers la nouvelle entrée SEULEMENT si la correspondance est sans
+ *  ambiguïté ; les deux composantes d'origine, les montants passés et les
+ *  codes de fonctions simples sont conservés. »
+ *
+ *  Ce que rend cette fonction n'écrit RIEN : `{ zuordnung, offen }`. Les
+ *  cellules stockées gardent leurs deux composantes ; ce qui change, c'est ce
+ *  que l'écran en dit. `offen` liste les paires laissées telles quelles — une
+ *  paire qu'on ne sait pas nommer reste visible, jamais absorbée en silence. */
+export function kombinationenMigrieren(sd, datum) {
+  const kombis = kombinationenVon(sd);
+  const zuordnung = [], offen = [];
+  for (const [a, b] of doppelfunktionenVon(sd)) {
+    const treffer = kombis.filter((k) => k.erste === a && k.zweite === b && k.aktiv && kombiGiltAm(k, datum));
+    if (treffer.length === 1) zuordnung.push({ erste: a, zweite: b, code: treffer[0].code, kuerzel: treffer[0].kuerzel });
+    else offen.push({ erste: a, zweite: b, kurz: `${funktionsKuerzel(a)}/${funktionsKuerzel(b)}`,
+      grund: treffer.length ? "mehrdeutig" : "kein_code" });
+  }
+  return { zuordnung, offen };
+}
+
+// ------------------------------------------------------------
+//  LES TROIS ACTES DU CATALOGUE, RENDUS COMME ENTRÉES DE JOURNAL.
+//
+//  Ils ne SONT PAS écrits ici : c'est l'écran qui les passe à `logEreignis`.
+//  Même geste que `modules/verlauf/baustellenName.js` (05.09.2026) — la règle
+//  sort du composant pour qu'un banc puisse la jouer, et le refus porte son
+//  motif au journal, sans quoi « refusé » ne dirait rien à celui qui relit.
+// ------------------------------------------------------------
+/** La combinaison est entrée au catalogue. */
+export const kombinationAngelegtEreignis = (k) => ({
+  aktion: "kombination_angelegt",
+  detail: `${k && k.code || ""} ${k && k.kuerzel || ""}`.trim(),
+  erste: (k && k.erste) || "", zweite: (k && k.zweite) || "", gueltigAb: (k && k.gueltigAb) || "",
+});
+
+/** La combinaison a quitté le catalogue. Les cellules, elles, ne bougent pas :
+ *  elles portaient deux composantes avant, elles les portent encore. */
+export const kombinationEntferntEreignis = (k) => ({
+  aktion: "kombination_entfernt",
+  detail: `${k && k.code || ""} ${k && k.kuerzel || ""}`.trim(),
+  erste: (k && k.erste) || "", zweite: (k && k.zweite) || "",
+});
+
+/** Le code demandé était pris. Le motif entre au journal AVEC le refus —
+ *  « un refus exige son motif » (09.08.2026). */
+export const kombinationKollisionEreignis = (g) => ({
+  aktion: "kombination_kollision_verweigert",
+  detail: (g && g.code) || "",
+  grund: (g && g.grund) || "",
+  text: (g && g.text) || "",
+});
 
 /** La fonction est-elle celle du Sakra ? Le Sakra porte la responsabilité de
  *  la sécurité du chantier : plusieurs écrans en dépendent, donc la question

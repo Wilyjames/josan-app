@@ -2,7 +2,7 @@ import { clean, gleicherName, parseHM } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
-import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen } from "./funktionen.js";
+import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
 import { zuschlaegeErlaubt, absenzBezahlt } from "./vertrag.js";
 // BEFUND LNS-005 : le numéro de la Lohnart VMA vit dans la table des Lohnarten
 // de la maison (lib/lohnarten.js), jamais dans la porte qui l'écrit — n°292.
@@ -639,6 +639,12 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // est posé AVANT `normMaFunktionen` et `normFnSchluessel` ci-dessous, sinon
   // `normFunktion` effacerait la fonction que la maison vient de créer.
   const eigene=((sd&&sd.funktionen)||[]);setEigeneFunktionen(eigene);
+  // 29.09.2026 — UPDATE 1 : le catalogue des COMBINAISONS entre juste APRÈS
+  // les fonctions, et nulle part ailleurs. L'ordre est la règle : une fonction
+  // maison déjà enregistrée garde son code, et c'est la combinaison préréglée
+  // qui cède (« 302 existant n'est jamais écrasé »). Posé AVANT les lectures
+  // ci-dessous, sinon `funktionsCode` lirait encore « 302 SAS » comme du 300.
+  setKombinationen(Array.isArray(sd&&sd.kombinationen)?sd.kombinationen:null);
   return{...sd,rollen:{...ROLLEN_DEF,...((sd&&sd.rollen)||{})},
   // On garde une ligne DÈS qu'elle porte quelque chose : celui qui tape le
   // code avant le sigle ne doit pas voir sa ligne disparaître au rechargement.
@@ -650,6 +656,16 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // (funktionen.js) est stricte. Absente = standard de la Dispo ; vide = aucune.
   ...(Array.isArray(sd&&sd.doppelfunktionen)?{doppelfunktionen:sd.doppelfunktionen
     .map(p=>({erste:String((p&&p.erste)||""),zweite:String((p&&p.zweite)||"")})).filter(p=>p.erste||p.zweite)}:{}),
+  // 29.09.2026 (update 1) : les COMBINAISONS du catalogue. Même doctrine que
+  // `funktionen` et `doppelfunktionen` juste au-dessus — une ligne incomplète
+  // RESTE pendant la saisie (celui qui tape le code avant le sigle ne doit pas
+  // voir sa ligne disparaître au rechargement) ; seule `normKombinationen`
+  // (funktionen.js) est stricte. Absente = le standard (302) ; vide = aucune.
+  ...(Array.isArray(sd&&sd.kombinationen)?{kombinationen:sd.kombinationen
+    .map(k=>({code:String((k&&k.code)||""),kuerzel:String((k&&k.kuerzel)||""),name:String((k&&k.name)||""),
+      erste:String((k&&k.erste)||""),zweite:String((k&&k.zweite)||""),
+      aktiv:(k&&k.aktiv)!==false,gueltigAb:String((k&&k.gueltigAb)||"")}))
+    .filter(k=>k.code||k.kuerzel||k.erste||k.zweite)}:{}),
   kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
