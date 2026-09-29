@@ -7515,6 +7515,7 @@ export default {
   // numero et ne passent pas par tt()) ; les libelles, les motifs de manque et
   // les phrases de l'ecran, eux, se lisent dans les cinq langues.
     "Abgedeckter Zeitraum": "Période couverte",
+    "nach:": "vers :",
     "Aktenzeichen": "Numéro de dossier",
     "Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)": "Annexe A — Personnel et qualifications (ne fait pas partie du modèle)",
     "Anlage B — Maßnahmen und Einrichtungen (nicht Teil der Vorlage)": "Annexe B — Mesures et installations (ne fait pas partie du modèle)",
@@ -15112,6 +15113,7 @@ export default {
   // numero et ne passent pas par tt()) ; les libelles, les motifs de manque et
   // les phrases de l'ecran, eux, se lisent dans les cinq langues.
     "Abgedeckter Zeitraum": "Period covered",
+    "nach:": "to:",
     "Aktenzeichen": "File number",
     "Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)": "Annex A — Staff and qualifications (not part of the template)",
     "Anlage B — Maßnahmen und Einrichtungen (nicht Teil der Vorlage)": "Annex B — Measures and installations (not part of the template)",
@@ -22709,6 +22711,7 @@ export default {
   // numero et ne passent pas par tt()) ; les libelles, les motifs de manque et
   // les phrases de l'ecran, eux, se lisent dans les cinq langues.
     "Abgedeckter Zeitraum": "Kapsanan dönem",
+    "nach:": "varış:",
     "Aktenzeichen": "Dosya numarası",
     "Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)": "Ek A — Personel ve yeterlilikler (şablonun parçası değil)",
     "Anlage B — Maßnahmen und Einrichtungen (nicht Teil der Vorlage)": "Ek B — Önlemler ve tesisler (şablonun parçası değil)",
@@ -30313,6 +30316,7 @@ export default {
   // numero et ne passent pas par tt()) ; les libelles, les motifs de manque et
   // les phrases de l'ecran, eux, se lisent dans les cinq langues.
     "Abgedeckter Zeitraum": "Objęty okres",
+    "nach:": "do:",
     "Aktenzeichen": "Numer akt",
     "Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)": "Załącznik A — Personel i kwalifikacje (nie jest częścią wzoru)",
     "Anlage B — Maßnahmen und Einrichtungen (nicht Teil der Vorlage)": "Załącznik B — Środki i urządzenia (nie jest częścią wzoru)",
@@ -37910,6 +37914,7 @@ export default {
   // numero et ne passent pas par tt()) ; les libelles, les motifs de manque et
   // les phrases de l'ecran, eux, se lisent dans les cinq langues.
     "Abgedeckter Zeitraum": "Perioada acoperită",
+    "nach:": "către:",
     "Aktenzeichen": "Număr de dosar",
     "Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)": "Anexa A — Personal și calificări (nu face parte din model)",
     "Anlage B — Maßnahmen und Einrichtungen (nicht Teil der Vorlage)": "Anexa B — Măsuri și instalații (nu face parte din model)",
