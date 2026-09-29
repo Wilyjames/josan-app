@@ -9213,6 +9213,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .w4a-x:hover{border-color:var(--linie-stark);color:var(--tinte)}
 .w4a-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 
+/* Les deux emplacements que le panneau ouvre a son appelant : la bande de
+   faits du jour, et le reglage du bareme. Ils portent la densite de la
+   maison et rien d autre — leur contenu est celui de l appelant. */
+.w4a-fakten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.w4a-barem{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
 .w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
 .w4a-filter .chip-pick{min-height:var(--tap)}
 .w4a-seg{margin-bottom:0}

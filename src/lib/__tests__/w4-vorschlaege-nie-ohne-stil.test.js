@@ -24,6 +24,7 @@ import { describe, it, expect } from "vitest";
 import { planungsstil } from "../planungsstil.js";
 import {
   vorschlaege, vorschlagSchluessel, VORSCHLAG_ART, HINDERNIS,
+  ablehnungMerken, abgelehnteFuer, ablehnungZuruecknehmen,
 } from "../planungsVorschlaege.js";
 import { planungsKontext, SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 
@@ -232,6 +233,28 @@ describe("W4 ④ — un refus se souvient, et sa cle est stable", () => {
     const reste = vorschlaege(neueWoche(), 1, STIL, { ...CTX, abgelehnt: [cible.schluessel] });
     expect(reste.map((x) => x.schluessel)).not.toContain(cible.schluessel);
     expect(reste.length).toBe(tous.length - 1);
+  });
+
+  it("la memoire est PAR SEMAINE, et elle se reprend", () => {
+    const tous = vorschlaege(neueWoche(), 1, STIL, CTX);
+    const cible = tous.find((x) => x.art === VORSCHLAG_ART.STAMMTEAM);
+    let z = {};
+    z = ablehnungMerken(z, cible);
+    expect(abgelehnteFuer(z, cible.weekTag)).toEqual([cible.schluessel]);
+    // Deux fois le meme refus n'entre qu'une fois.
+    z = ablehnungMerken(z, cible);
+    expect(abgelehnteFuer(z, cible.weekTag)).toHaveLength(1);
+    // Une AUTRE semaine n'herite de rien : une habitude refusee lundi peut
+    // etre la bonne la semaine suivante.
+    expect(abgelehnteFuer(z, "KW-2026-09-14")).toEqual([]);
+    // Et le refus se reprend — sinon ce serait la seule decision du panneau
+    // qu'on ne peut pas annuler.
+    z = ablehnungZuruecknehmen(z, cible);
+    expect(abgelehnteFuer(z, cible.weekTag)).toEqual([]);
+    // Rien ne tombe sur des entrees vides.
+    expect(ablehnungMerken(null, null)).toEqual({});
+    expect(abgelehnteFuer(null, "")).toEqual([]);
+    expect(ablehnungZuruecknehmen(null, cible)).toEqual({});
   });
 });
 

@@ -356,10 +356,33 @@ describe("W4 · chaine — l'ecran, ses ancres et ses trois sections", () => {
     expect(h).toContain("nicht begrenzt");
   });
 
+  it("les deux emplacements de l'appelant sont RENDUS, pas reimplementes", () => {
+    // La bande de faits du jour reste calculee par App.jsx ; le reglage du
+    // bareme reste `BaremEditor`. Le panneau leur fait une place, et c'est
+    // tout : une seconde version de l'un ou de l'autre serait la famille de
+    // pannes que U0.2 a fermee.
+    const h = lisbar(renderToStaticMarkup(basis({
+      kopfExtra: createElement("span", { "data-probe": "fakten" }, "Sakra ok"),
+      barem: createElement("span", { "data-probe": "barem" }, "Ausgewogen"),
+      sektionStart: "warum",
+    })));
+    expect(h).toContain('data-anker="w4-assistent-fakten"');
+    expect(h).toContain('data-probe="fakten"');
+    expect(h).toContain('data-anker="w4-warum-barem"');
+    expect(h).toContain('data-probe="barem"');
+    // Sans contenu, aucune boite vide ne se rend.
+    const nu = lisbar(renderToStaticMarkup(basis({ sektionStart: "warum" })));
+    expect(nu).not.toContain('data-anker="w4-assistent-fakten"');
+    expect(nu).not.toContain('data-anker="w4-warum-barem"');
+  });
+
   it("un etat vide DIT POURQUOI il est vide — jamais un tiret", () => {
     const h = lisbar(renderToStaticMarkup(basis({ vorschlaege: [], kandidaten: [] })));
     expect(h).toContain('data-anker="w4-vorschlaege-leer"');
     expect(h).not.toContain(">—<");
+    // Ce qui manque, puis POURQUOI — et l'etat du style n'est pas un motif.
+    expect(h).toContain("Der Assistent hat für diesen Tag nichts vorzuschlagen.");
+    expect(h).toContain("empty-grund");
     const k = lisbar(renderToStaticMarkup(basis({
       kandidaten: [], gesperrt: null, sektionStart: "kandidaten",
     })));
@@ -388,7 +411,7 @@ describe("W4 · chaine — l'ecran, ses ancres et ses trois sections", () => {
     // Les classes citees par l'ecran EXISTENT dans la feuille : une classe
     // declaree nulle part n'obtient rien, sans erreur et sans trace.
     for (const k of ["w4a", "w4a-kopf", "w4a-filter", "w4a-karte", "w4a-kandidat",
-      "w4a-gruende", "w4a-grund", "w4a-warum-z", "w4a-telefon"]) {
+      "w4a-gruende", "w4a-grund", "w4a-warum-z", "w4a-telefon", "w4a-fakten", "w4a-barem"]) {
       expect(feuille, `.${k} n'est declaree nulle part`).toContain(`.${k}`);
     }
     // La media query du telephone est bien dans CE bloc, en fin de bloc.

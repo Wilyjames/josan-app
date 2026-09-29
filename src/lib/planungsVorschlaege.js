@@ -406,6 +406,52 @@ function ueblicheFunktion(quelle, name) {
 }
 
 // ------------------------------------------------------------
+//  LA MEMOIRE DES REFUS — « aucune insistance »
+// ------------------------------------------------------------
+//  Un Einsatzleiter qui ecarte une proposition ne doit pas la revoir a
+//  chaque ouverture du panneau. La memoire est PAR SEMAINE : une habitude
+//  qu'on refuse le lundi d'une semaine peut etre la bonne la semaine
+//  suivante — un refus permanent serait une decision qu'on n'a pas prise.
+//
+//  CES DEUX FONCTIONS SONT PURES, ET C'EST DELIBERE. Ou l'etat VIT (memoire
+//  de session, stockage du navigateur, cle de magasin) est une decision
+//  d'integration, pas une decision de ce module : une cle de magasin ici
+//  ferait de ce fichier un ecrivain, avec la porte et la trace que cela
+//  exige. L'integrateur tient l'objet et le passe en `ctx.abgelehnt`.
+// ------------------------------------------------------------
+
+/** Ce que l'appelant garde : `{ [weekTag]: [schluessel…] }`. */
+export function ablehnungMerken(zustand, v, weekTag = null) {
+  const x = v || {};
+  const tag = clean(weekTag || x.weekTag);
+  const schl = x.schluessel || vorschlagSchluessel(x);
+  if (!tag || !schl) return zustand || {};
+  const alt = (zustand && Array.isArray(zustand[tag])) ? zustand[tag] : [];
+  if (alt.includes(schl)) return zustand || {};
+  return { ...(zustand || {}), [tag]: [...alt, schl] };
+}
+
+/** Ce qu'on repasse a `vorschlaege` pour cette semaine-la. Une semaine
+ *  inconnue rend `[]` — ici c'est juste : « rien n'a ete refuse » est un
+ *  fait, pas une lecture manquee. */
+export function abgelehnteFuer(zustand, weekTag) {
+  const tag = clean(weekTag);
+  const l = zustand && Array.isArray(zustand[tag]) ? zustand[tag] : [];
+  return l.slice();
+}
+
+/** Le refus se reprend : rien n'est definitif, et l'ecran doit pouvoir le
+ *  dire. Sans cette porte de retour, « ne plus proposer » serait la seule
+ *  decision de ce panneau qu'on ne peut pas annuler. */
+export function ablehnungZuruecknehmen(zustand, v, weekTag = null) {
+  const x = v || {};
+  const tag = clean(weekTag || x.weekTag);
+  const schl = x.schluessel || vorschlagSchluessel(x);
+  if (!tag || !schl || !zustand || !Array.isArray(zustand[tag])) return zustand || {};
+  return { ...zustand, [tag]: zustand[tag].filter((s) => s !== schl) };
+}
+
+// ------------------------------------------------------------
 //  CE QUE LE JOURNAL RETIENT
 // ------------------------------------------------------------
 /** La trace d'une proposition REPRISE. Elle s'ecrit au moment du clic, par

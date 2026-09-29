@@ -138,6 +138,16 @@ export default function AssistentPanel({
   // savoir ce qu'il lisait. Ils n'ont pas d'autre effet — l'etat reste
   // interne au panneau.
   sektionStart = "vorschlaege", offenStart = "",
+  // DEUX EMPLACEMENTS, ET PAS UNE SECONDE IMPLEMENTATION.
+  //  · `kopfExtra` : la bande de faits du jour que le panneau replie portait
+  //    deja (Sakra ok, cout de l'equipe, vehicules libres). Elle est calculee
+  //    par App.jsx et elle y reste — la refaire ici en serait une deuxieme
+  //    version, la famille de pannes que U0.2 a fermee.
+  //  · `barem` : le reglage des poids. `BaremEditor` existe depuis E7 et
+  //    `gewichteFuer`/`STRATEGIE` tiennent la regle. La section « Warum »
+  //    EXPLIQUE le bareme ; elle ne le reimplemente pas, elle lui fait une
+  //    place.
+  kopfExtra = null, barem = null,
 }) {
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
@@ -204,6 +214,9 @@ export default function AssistentPanel({
       </header>
 
       {/* ---------- LE FILTRE PAR FONCTION ---------- */}
+      {/* ---------- LA BANDE DE FAITS DU JOUR, telle que l'appelant la tient ---------- */}
+      {kopfExtra ? <div className="w4a-fakten" data-anker="w4-assistent-fakten">{kopfExtra}</div> : null}
+
       <div className="w4a-filter" data-anker="w4-assistent-filter" role="group"
         aria-label={tt("Nach Funktion filtern")}>
         <button type="button" className={"chip-pick" + (funktion ? "" : " on")}
@@ -242,10 +255,13 @@ export default function AssistentPanel({
       {sektion === "vorschlaege" && (
         <div className="w4a-liste" data-anker="w4-vorschlaege">
           {!gezeigteVorschlaege.length && (
+            // `.empty` dit CE QUI manque, `.empty-grund` dit POURQUOI. La
+            // premiere version mettait `stilText` a la place du motif : sur
+            // un style reconnu elle affichait « Stil aus 6 Wochen » comme
+            // raison d'un ecran vide, ce qui n'en est pas une.
             <div className="empty" data-anker="w4-vorschlaege-leer">
-              <div className="empty-grund">
-                {stilText || tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")}
-              </div>
+              {tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")}
+              {stilText ? <span className="empty-grund">{stilText}</span> : null}
             </div>
           )}
           {gezeigteVorschlaege.map((v) => {
@@ -398,6 +414,7 @@ export default function AssistentPanel({
           ============================================================ */}
       {sektion === "warum" && (
         <div className="w4a-liste" data-anker="w4-warum">
+          {barem ? <div className="w4a-barem" data-anker="w4-warum-barem">{barem}</div> : null}
           <p className="w4a-warum-kopf">
             {tt("Der Anteil wird nur über die begrenzten Kriterien gerechnet — die anderen haben keine Obergrenze.")}
           </p>
