@@ -33,6 +33,12 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+// Les champs libres sont des `StabilesFeld` : ils s'écrivent à chaque frappe
+// dans les Stammdaten, et le magasin RENVOIE sa valeur. Sans ce champ, l'écho
+// différé du temps réel ramènerait une version antérieure aux dernières
+// lettres — c'est le défaut du 24.07 (« les ecriture beugent »), et il ne
+// dépend pas de l'écran qui l'a subi le premier.
+import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import {
   LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
@@ -183,7 +189,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <input value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
+              <StabilesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 onChange={(e) => feldSetzen("vorlageVersion", e.target.value)} />
             </label>
@@ -260,7 +266,7 @@ export default function KundenStammdaten({
                         {z.verboten
                           ? <span className="kst-verboten">{tt("verboten")}</span>
                           : darfSchreiben
-                            ? <input className="kst-code-feld" maxLength={3}
+                            ? <StabilesFeld className="kst-code-feld" maxLength={3}
                               value={z.quelle === "kunde" ? z.code : ""}
                               placeholder={z.quelle === "muster" ? tt("aus dem Muster") : tt("Buchstabe")}
                               onChange={(e) => codeSetzen(z.josanCode, e.target.value)}
@@ -275,7 +281,7 @@ export default function KundenStammdaten({
 
           <label className="kst-feld kst-breit">
             <span>{tt("Bemerkung")}</span>
-            <textarea rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
+            <StabilesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
               placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
               onChange={(e) => feldSetzen("bemerkung", e.target.value)} />
           </label>

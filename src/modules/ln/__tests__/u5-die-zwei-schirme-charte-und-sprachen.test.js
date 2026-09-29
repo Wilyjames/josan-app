@@ -270,6 +270,17 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
     }
   });
 
+  it("les champs libres sont des `StabilesFeld` — l'écho du magasin ne mange pas les lettres", () => {
+    // Ces champs écrivent à CHAQUE frappe dans les Stammdaten, et le magasin
+    // renvoie sa valeur : un `<input>` nu se ferait rattraper par l'écho
+    // différé du temps réel et perdrait les dernières lettres (défaut du
+    // 24.07). Trois champs libres, trois `StabilesFeld`.
+    expect(KST).toMatch(/import StabilesFeld from "\.\.\/\.\.\/\.\.\/components\/StabilesFeld\.jsx"/);
+    expect(KST).toMatch(/<StabilesFeld value=\{fiche\.vorlageVersion/);
+    expect(KST).toMatch(/<StabilesFeld className="kst-code-feld"/);
+    expect(KST).toMatch(/<StabilesFeld mehrzeilig rows=\{2\} value=\{fiche\.bemerkung/);
+  });
+
   it("la table des codes passe par la PORTE, jamais par un setState direct", () => {
     // Sans cela, `300 → O` pourrait entrer côté FWD depuis un champ de saisie.
     expect(KST).toMatch(/const r = rollenCodeSetzen\(fiche, josanCode, buchstabe\)/);
