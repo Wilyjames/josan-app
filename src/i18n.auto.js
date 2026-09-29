@@ -8245,6 +8245,23 @@ export default {
   // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
   // dans ces clés : ils voyagent à côté.
     "enthält …": "contient …",
+  // 29.09.2026 — MISSION D4 (U7) : la Koordination comme poste de décision.
+  // Le radar, le Morgen-Digest et le tableau par Abteilung rendent la MÊME
+  // file ; ces clés sont celles de leur vue partagée, du filtre par Abteilung
+  // et des deux portes du registre des décisions.
+    "Nicht gemessen": "Non mesuré",
+    "Alle Entscheidungen": "Toutes les décisions",
+    "Filter aufheben": "Retirer le filtre",
+    "Nicht in der Warteschlange": "Hors de la file d'attente",
+    "Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.": "Cette règle n'a pas d'écran — il n'y a rien à ouvrir.",
+    "Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.": "La file d'attente n'a pas été lue — ce qui est ouvert ici n'est pas établi.",
+    "Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.": "Ouvrir toute la file d'attente — prendre en charge, déléguer, clore avec un motif.",
+    "Die Fakten dieser Abteilung aus der Warteschlange zeigen.": "Afficher les faits de ce service issus de la file d'attente.",
+    "Für diese Abteilung wartet kein gemessener Fakt.": "Aucun fait mesuré n'attend pour ce service.",
+    "Den Filter aufheben — wieder alle Abteilungen.": "Retirer le filtre — de nouveau tous les services.",
+    "Entscheidung wieder geöffnet": "Décision rouverte",
+    "Entscheidung geschlossen": "Décision close",
+    "Entscheidung wieder offen": "Décision de nouveau ouverte",
   },
   "en": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "This day writes no office hours — the statement carries it as an absence.",
@@ -16482,6 +16499,20 @@ export default {
   // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
   // dans ces clés : ils voyagent à côté.
     "enthält …": "contains …",
+  // 29.09.2026 — MISSION D4 (U7) : la Koordination comme poste de décision.
+    "Nicht gemessen": "Not measured",
+    "Alle Entscheidungen": "All decisions",
+    "Filter aufheben": "Clear filter",
+    "Nicht in der Warteschlange": "Not in the queue",
+    "Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.": "This rule has no screen — there is nothing to open.",
+    "Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.": "The queue has not been read — what is open here is not established.",
+    "Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.": "Open the whole queue — take over, delegate, close with a reason.",
+    "Die Fakten dieser Abteilung aus der Warteschlange zeigen.": "Show this department's facts from the queue.",
+    "Für diese Abteilung wartet kein gemessener Fakt.": "No measured fact is waiting for this department.",
+    "Den Filter aufheben — wieder alle Abteilungen.": "Clear the filter — all departments again.",
+    "Entscheidung wieder geöffnet": "Decision reopened",
+    "Entscheidung geschlossen": "Decision closed",
+    "Entscheidung wieder offen": "Decision open again",
   },
   "tr": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Bu gün hiçbir büro saati yazmaz — belge onu devamsızlık olarak taşır.",
@@ -24719,6 +24750,20 @@ export default {
   // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
   // dans ces clés : ils voyagent à côté.
     "enthält …": "içerir …",
+  // 29.09.2026 — MISSION D4 (U7) : la Koordination comme poste de décision.
+    "Nicht gemessen": "Ölçülmedi",
+    "Alle Entscheidungen": "Tüm kararlar",
+    "Filter aufheben": "Filtreyi kaldır",
+    "Nicht in der Warteschlange": "Kuyrukta değil",
+    "Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.": "Bu kuralın ekranı yok — açılacak bir şey yok.",
+    "Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.": "Kuyruk okunmadı — burada nelerin açık olduğu kesin değil.",
+    "Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.": "Tüm kuyruğu aç — üstlen, devret, gerekçeyle kapat.",
+    "Die Fakten dieser Abteilung aus der Warteschlange zeigen.": "Bu birimin kuyruktaki olgularını göster.",
+    "Für diese Abteilung wartet kein gemessener Fakt.": "Bu birim için ölçülmüş bir olgu beklemiyor.",
+    "Den Filter aufheben — wieder alle Abteilungen.": "Filtreyi kaldır — yeniden tüm birimler.",
+    "Entscheidung wieder geöffnet": "Karar yeniden açıldı",
+    "Entscheidung geschlossen": "Karar kapatıldı",
+    "Entscheidung wieder offen": "Karar yeniden açık",
   },
   "pl": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Ten dzień nie zapisuje godzin biurowych — zestawienie ujmuje go jako nieobecność.",
@@ -32963,6 +33008,20 @@ export default {
   // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
   // dans ces clés : ils voyagent à côté.
     "enthält …": "zawiera …",
+  // 29.09.2026 — MISSION D4 (U7) : la Koordination comme poste de décision.
+    "Nicht gemessen": "Nie zmierzono",
+    "Alle Entscheidungen": "Wszystkie decyzje",
+    "Filter aufheben": "Usuń filtr",
+    "Nicht in der Warteschlange": "Poza kolejką",
+    "Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.": "Ta reguła nie ma ekranu — nie ma czego otworzyć.",
+    "Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.": "Kolejka nie została odczytana — nie wiadomo, co jest tu otwarte.",
+    "Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.": "Otwórz całą kolejkę — przejmij, deleguj, zamknij z uzasadnieniem.",
+    "Die Fakten dieser Abteilung aus der Warteschlange zeigen.": "Pokaż fakty tego działu z kolejki.",
+    "Für diese Abteilung wartet kein gemessener Fakt.": "Dla tego działu nie czeka żaden zmierzony fakt.",
+    "Den Filter aufheben — wieder alle Abteilungen.": "Usuń filtr — znowu wszystkie działy.",
+    "Entscheidung wieder geöffnet": "Decyzja ponownie otwarta",
+    "Entscheidung geschlossen": "Decyzja zamknięta",
+    "Entscheidung wieder offen": "Decyzja znowu otwarta",
   },
   "ro": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Această zi nu scrie nicio oră de birou — documentul o poartă ca absență.",
@@ -41200,5 +41259,19 @@ export default {
   // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
   // dans ces clés : ils voyagent à côté.
     "enthält …": "conține …",
+  // 29.09.2026 — MISSION D4 (U7) : la Koordination comme poste de décision.
+    "Nicht gemessen": "Nemăsurat",
+    "Alle Entscheidungen": "Toate deciziile",
+    "Filter aufheben": "Elimină filtrul",
+    "Nicht in der Warteschlange": "În afara cozii",
+    "Diese Regel hat keinen Schirm — es gibt nichts zu öffnen.": "Această regulă nu are ecran — nu este nimic de deschis.",
+    "Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.": "Coada nu a fost citită — ce este deschis aici nu este stabilit.",
+    "Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.": "Deschide toată coada — preia, deleagă, închide cu motiv.",
+    "Die Fakten dieser Abteilung aus der Warteschlange zeigen.": "Arată faptele acestui departament din coadă.",
+    "Für diese Abteilung wartet kein gemessener Fakt.": "Pentru acest departament nu așteaptă niciun fapt măsurat.",
+    "Den Filter aufheben — wieder alle Abteilungen.": "Elimină filtrul — din nou toate departamentele.",
+    "Entscheidung wieder geöffnet": "Decizie redeschisă",
+    "Entscheidung geschlossen": "Decizie închisă",
+    "Entscheidung wieder offen": "Decizie din nou deschisă",
   }
 };

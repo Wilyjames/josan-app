@@ -1753,3 +1753,68 @@ export function schulungAngekuendigtNotif(schulung) {
     ziel: { tab: "profil" },
   };
 }
+
+// ============================================================
+//  29.09.2026 · D4 — LES DEUX CLOCHES DU REGISTRE DES DÉCISIONS (F5).
+//
+//  CE QU'ELLES FERMENT. Un fait de la file attend une Abteilung : celle que
+//  la règle nomme `besitzer`. Quand quelqu'un d'autre le ferme avec un motif
+//  — la Geschäftsführung, le Teamleiter —, cette Abteilung continuerait de
+//  chercher une anomalie déjà tranchée. Famille (iii), le déclencheur
+//  manquant : le fait est décidé, et rien ne le porte à qui l'attendait.
+//
+//  L'IDENTIFIANT EST DÉTERMINISTE. `entscheidung:<id>:geschlossen` — un même
+//  fait fermé deux fois (repris, puis refermé) remplace sa propre cloche au
+//  lieu d'en empiler une seconde ; la reprise porte l'autre suffixe, parce
+//  que ce n'est pas le même message.
+//
+//  LE MOTIF VOYAGE AVEC. Une cloche qui dirait « c'est clos » sans dire
+//  pourquoi serait le refus muet du 09.08, transporté par un autre canal.
+// ============================================================
+const entscheidungText = (text) => clean(text) || "Entscheidung";
+
+/** Le fait a été fermé par une décision nommée — l'Abteilung qui l'attendait
+ *  l'apprend, avec le motif et la main. */
+export function entscheidungGeschlossenNotif(besitzer, { id, text = null,
+  grund = null, wer = null, view = null } = {}) {
+  const an = clean(besitzer);
+  const kennung = clean(id);
+  if (!an || !kennung) return null;
+  const motiv = clean(grund);
+  const hand = clean(wer);
+  return {
+    id: `entscheidung:${kennung}:geschlossen`,
+    an: "dispo:" + an,
+    typ: "entscheidung_geschlossen",
+    prioritaet: "wichtig",
+    titel: "Entscheidung geschlossen",
+    text: `„${entscheidungText(text)}“ wurde mit Grund geschlossen`
+      + (hand ? ` von ${hand}` : "")
+      + (motiv ? `: ${motiv}` : "."),
+    // Le lecteur retrouve la file là où elle vit. `go()` filtre sur les
+    // droits du profil : une vue qu'il n'a pas est ignorée, jamais ouverte.
+    ziel: { view: clean(view) || "koord" },
+  };
+}
+
+/** La décision a été reprise — le fait redevient ouvert, et celui qui
+ *  l'attendait doit le savoir avant de le revoir apparaître. */
+export function entscheidungGeoeffnetNotif(besitzer, { id, text = null,
+  grund = null, wer = null, view = null } = {}) {
+  const an = clean(besitzer);
+  const kennung = clean(id);
+  if (!an || !kennung) return null;
+  const motiv = clean(grund);
+  const hand = clean(wer);
+  return {
+    id: `entscheidung:${kennung}:geoeffnet`,
+    an: "dispo:" + an,
+    typ: "entscheidung_geoeffnet",
+    prioritaet: "wichtig",
+    titel: "Entscheidung wieder offen",
+    text: `„${entscheidungText(text)}“ ist wieder offen`
+      + (hand ? ` — zurückgenommen von ${hand}` : "")
+      + (motiv ? `: ${motiv}` : "."),
+    ziel: { view: clean(view) || "koord" },
+  };
+}

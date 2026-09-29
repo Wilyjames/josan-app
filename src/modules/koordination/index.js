@@ -18,6 +18,19 @@ export { default as GfCockpit } from "./components/GfCockpit.jsx";
 export { default as BerichtLeser } from "./components/BerichtLeser.jsx";
 // 05.09.2026 · S74 — la sentinelle des Aufgaben restées sans réponse (24 h).
 export { default as KoordinationWaechter } from "./components/KoordinationWaechter.jsx";
+// 29.09.2026 · D1 — l'écran de la file unique (section 5, écran 9).
+export { default as Entscheidungsfeld } from "./components/Entscheidungsfeld.jsx";
+// 29.09.2026 · D4 — la vue PARTAGÉE de cette file : radar de la Koordination,
+// Morgen-Digest de la Geschäftsführung, filtre par Abteilung de l'Überwachung.
+// Un seul rendu, un seul identifiant de fait, les mêmes ancres.
+export { default as EntscheidungsSicht, EntscheidungsZeile } from "./components/EntscheidungsSicht.jsx";
+export {
+  D4_ANKER, BERICHT_ANKER_JE_PROFIL, berichtZielMitAnker, ESKALATION_REGEL,
+  zielMitAnker, weltFuerKoordination, BEKANNTE_QUELLEN, unbekannteQuellen,
+  fileGelesen, radarSicht, DIGEST_AUSSERHALB, digestSicht,
+  abteilungsSicht, faktenDerAbteilung,
+  KACHEL_REGEL, kachelRegel, faktenIds, ankerFuerRegel, faktenJeRegel,
+} from "./sichten.js";
 export { useKoordination } from "./hooks.js";
 export { koordinationRepository, koordinationBackend, seedeDemoKoordination, KOORD_KEY } from "./repository.js";
 export {

@@ -9789,4 +9789,106 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .blr-befehle button{width:100%}
 }
 /* ---- fin ANKER-D3-BERICHTLESER ---- */
+/* ============================================================
+   == ANKER-D4-SICHTEN == D4 · 29.09.2026 — LA FILE UNIQUE, VUE DE TROIS
+   ENDROITS (.d4-*). Radar de la Koordination, Morgen-Digest de la
+   Geschaeftsfuehrung, filtre par Abteilung de l Ueberwachung.
+
+   CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
+   ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE, ce
+   qui donne le theme sombre sans une seule seconde declaration. Aucune
+   couleur en dur, aucune cascade forcee de plus, le plafond de la maison
+   ne monte pas d une unite.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne pour la grille des sept, le
+      bouton d ouverture pleine largeur SOUS la carte, cibles de 44 px
+      (var(--tap)), aucun texte qui pousse la page de cote (chaque chaine
+      longue casse), marges sures par les jetons --sicher-*.
+    · Bureau : la grille passe a deux puis trois colonnes, la densite se
+      resserre, survol et focus restent VISIBLES.
+    · Un statut se lit dans sa PASTILLE : le bouton reste neutre.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.d4-zahl{display:inline-flex;align-items:center;justify-content:center;
+ min-width:22px;height:22px;margin-left:var(--sp-2);padding:0 6px;
+ border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.d4-objekte{display:flex;flex-wrap:wrap;gap:var(--sp-2);overflow-wrap:break-word}
+.d4-grund{margin:var(--sp-2) 0 0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tx-body);max-width:var(--lese);overflow-wrap:break-word}
+
+/* LES SEPT CHOSES QUE LE CONCEPT EXIGE, EN GRILLE. Une colonne au
+   telephone : deux etiquettes cote a cote sur 360 px se coupent au
+   milieu d un mot. */
+.d4-gitter{display:grid;grid-template-columns:1fr;gap:var(--sp-2) var(--sp-4);
+ margin:var(--sp-3) 0 0;padding:0}
+.d4-paar{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.d4-paar dt{flex:0 0 auto;min-width:7.5em;margin:0;
+ font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-paar dd{margin:0;min-width:0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tinte);overflow-wrap:break-word}
+.d4-w{font-weight:var(--fw-text)}
+/* CE QUI MANQUE S ECRIT. Une case vide se lirait comme une case sans objet. */
+.d4-offen{font-style:italic;color:var(--tx-muted)}
+.d4-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+ letter-spacing:.01em;overflow-wrap:anywhere}
+.d4-schicht{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-mikro);
+ font-weight:var(--fw-text)}
+
+/* UN INCONNU N EST PAS UNE ALARME — mais il ne disparait pas non plus. */
+.d4-stumm{opacity:.82}
+.d4-stummzeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px dashed var(--linie)}
+.d4-stumm-t{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-stumm-chip{max-width:100%;overflow-wrap:break-word}
+.d4-warn{line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-leer-warn{border-left:3px solid var(--st-warn)}
+
+/* LE DIGEST. La premiere ligne est celle que la FILE place en tete
+   (depart proche, impact, retard) — plus le plus grand nombre. */
+.d4-zuerst{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-ausser{margin-top:var(--sp-3);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich)}
+.d4-ausser-t{display:block;margin-bottom:var(--sp-2);font-size:var(--t-mikro);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+/* L UEBERWACHUNG : LE TABLEAU PAR ABTEILUNG DEVIENT UN FILTRE DE LA FILE. */
+.d4-filter{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);
+ min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:var(--r-voll);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums;
+ cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.d4-filter:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-1)}
+.d4-filter:disabled{opacity:.5;cursor:not-allowed}
+.d4-filter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.d4-filter-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.d4-abt{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.d4-abt-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ margin-bottom:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+.d4-kopf-akt{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto}
+
+@media(min-width:721px){
+ .d4-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1100px){
+ .d4-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .d4-gitter{grid-template-columns:1fr;gap:var(--sp-2)}
+ .d4-paar{flex-direction:column;gap:2px}
+ .d4-paar dt{min-width:0}
+ /* L action passe SOUS la carte et prend toute la largeur : un bouton de
+    5,5em coince a droite d un titre long n est pas une cible de 44 px. */
+ .esk-liste .kf-item-h{flex-wrap:wrap}
+ .esk-liste .kf-item-h .btn-ghost.sm{flex:1 1 100%;min-height:var(--tap);margin-top:var(--sp-2)}
+ .d4-filter{width:100%}
+ .d4-stummzeile{padding-bottom:var(--sicher-unten)}
+}
+/* ---- fin ANKER-D4-SICHTEN ---- */
 `;

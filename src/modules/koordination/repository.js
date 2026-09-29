@@ -94,7 +94,11 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
   // a pose, et le verdict qu il rend sur une Aufgabe.
   zielRueckmeldungNotif, aufgabeRueckmeldungNotif,
-  aufgabeUrteilNotif, aufgabePruefungAufgehobenNotif } from "../notifications/ereignisse.js";
+  aufgabeUrteilNotif, aufgabePruefungAufgehobenNotif,
+  // 29.09.2026 · D4 — l Abteilung qui attendait le fait apprend qu il a ete
+  // tranche, et par quel motif ; et elle apprend aussi qu on est revenu
+  // dessus. Une decision muette laisserait chercher une anomalie close.
+  entscheidungGeschlossenNotif, entscheidungGeoeffnetNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -133,7 +137,20 @@ const uid = () =>
     ? crypto.randomUUID()
     : "ko-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { todos: [], ziele: [], berichte: [] };
+// 29.09.2026 · D4 — LE REGISTRE DES DÉCISIONS NOMMÉES (F5).
+//
+// `entscheidungen` n'est PAS une liste d'anomalies : les faits sont produits
+// par les quinze règles de `lib/entscheidungen.js` et ne se stockent nulle
+// part. Ce registre ne garde QUE les décisions qu'un humain a nommées —
+// « ce fait est clos, et voici pourquoi ». C'est le `welt.akten` que la file
+// consulte pour savoir ce qui ne doit plus revenir, et la SEULE façon de
+// fermer un fait qui n'a pas disparu de lui-même.
+//
+// Un registre absent vaut liste vide, et c'est juste ICI — contrairement à
+// une mesure, ce magasin EST la source : s'il ne porte rien, c'est que
+// personne n'a rien décidé. Une source de mesure, elle, ne se remplit jamais
+// d'un zéro par défaut (n°450) — voir `weltFuerKoordination`, sichten.js.
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}) });
 const jetzt = () => new Date().toISOString();
 
@@ -191,7 +208,11 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const wer = clean(drole);
     return { todos: S.todos, ziele: S.ziele,
-      berichte: wer ? sichtbareBerichte(S.berichte, { drole: wer, akteur, schreibRechte }) : S.berichte };
+      berichte: wer ? sichtbareBerichte(S.berichte, { drole: wer, akteur, schreibRechte }) : S.berichte,
+      // 29.09.2026 · D4 — le registre des décisions nommées voyage avec le
+      // reste : sans lui, la file rouvrirait à chaque chargement un fait que
+      // quelqu'un a fermé hier, avec son motif.
+      entscheidungen: S.entscheidungen };
   },
 
   // ---------- TODOS ----------
@@ -1466,6 +1487,95 @@ const kv = {
         periode: b.periode || null, datum: b.datum || null } : { unbekannt: true } });
     return { id };
   },
+
+  // ============================================================
+  //  29.09.2026 · D4 — LES DEUX PORTES DU REGISTRE DES DÉCISIONS (F5).
+  //
+  //  POURQUOI ELLES EXISTENT. Un fait de la file se ferme de DEUX façons, et
+  //  de deux seulement (`lib/entscheidungen.js`) : ① le fait disparaît ET sa
+  //  source a répondu — personne n'a rien à écrire ; ② quelqu'un DÉCIDE que
+  //  ce fait est clos, et dit pourquoi. La seconde n'avait aucune porte :
+  //  l'écran de D1 rendait un bouton « Mit Grund schließen » que rien ne
+  //  pouvait enregistrer. Un geste sans porte est un geste qui n'existe pas.
+  //
+  //  LE MOTIF EST OBLIGATOIRE, À LA PORTE ET PAS SEULEMENT À L'ÉCRAN (règle
+  //  A1 : « l'écran refuse ce que la porte refuse » ; 09.08 : « un refus
+  //  exige son motif »). Fermer sans motif serait exactement le faux vert que
+  //  cette file existe pour empêcher : le fait disparaîtrait de l'écran sans
+  //  que personne sache par quelle main.
+  //
+  //  RIEN N'EST ÉCRASÉ. Une décision déjà inscrite ne se réécrit pas en
+  //  silence : `entscheidungSchliessen` REFUSE un identifiant déjà fermé, et
+  //  `entscheidungZuruecknehmen` est le seul chemin de retour — avec son
+  //  propre motif. La décision reprise ne s'efface pas non plus : elle rejoint
+  //  `verlauf`, parce que quelqu'un A décidé ce jour-là, et que c'est un fait
+  //  daté (même doctrine que `pruefungVerlauf`, 04.09).
+  // ============================================================
+  async entscheidungSchliessen({ id, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, ziel = null, text = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts geschlossen");
+    const S = norm(await sGet(KOORD_KEY, null));
+    if (S.entscheidungen.some((x) => x && clean(x.id) === kennung))
+      throw new Error("Diese Entscheidung ist bereits geschlossen");
+    const akte = {
+      id: kennung,
+      grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit: jetzt(),
+      regel: clean(regel) || null,
+      sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null,
+      besitzer: clean(besitzer) || null,
+      // Le libellé du fait au moment où on le ferme : la règle peut changer
+      // de phrase, la décision garde la sienne.
+      text: clean(text) || null,
+      verlauf: [],
+    };
+    await sSet(KOORD_KEY, { ...S, entscheidungen: [...S.entscheidungen, akte] });
+    await spure({ aktion: "entscheidung_geschlossen", akteur: akte.wer, ref: kennung,
+      grund: akte.grund, vorher: "offen", nachher: "entschieden",
+      details: { regel: akte.regel, sid: akte.sid, baustelle: akte.baustelle,
+        besitzer: akte.besitzer } });
+    // L'ABTEILUNG QUI ATTENDAIT L'APPREND. Le fait était chez elle ; il est
+    // clos par une main qui n'est pas forcément la sienne, et le motif part
+    // avec la cloche — sinon elle continue de chercher une anomalie que
+    // quelqu'un a déjà tranchée.
+    if (akte.besitzer)
+      await melde(entscheidungGeschlossenNotif(akte.besitzer,
+        { id: kennung, text: akte.text, grund: akte.grund, wer: akte.wer, view: clean(ziel) || null }));
+    return akte;
+  },
+
+  /** LE CHEMIN DE RETOUR. Le fait redevient ouvert : la file le reproduira au
+   *  prochain tour SI sa règle le produit encore — on ne ressuscite pas un
+   *  fait par décret, on retire seulement ce qui l'empêchait de revenir. */
+  async entscheidungZuruecknehmen({ id, grund, wer }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const alt = S.entscheidungen.find((x) => x && clean(x.id) === kennung);
+    if (!alt) throw new Error("Entscheidung nicht gefunden");
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    await sSet(KOORD_KEY, {
+      ...S,
+      entscheidungen: S.entscheidungen.filter((x) => clean(x.id) !== kennung),
+    });
+    await spure({ aktion: "entscheidung_wieder_geoeffnet", akteur: mich, ref: kennung,
+      grund: clean(grund), vorher: "entschieden", nachher: "offen",
+      details: { regel: alt.regel || null, sid: alt.sid || null,
+        baustelle: alt.baustelle || null, besitzer: alt.besitzer || null,
+        // CE QUI A ÉTÉ DÉCIDÉ NE S'EFFACE PAS : le motif d'hier et sa main
+        // restent lisibles au journal, même si le registre ne les porte plus.
+        frueherGrund: alt.grund || null, frueherWer: alt.wer || null,
+        frueherZeit: alt.zeit || null } });
+    if (alt.besitzer)
+      await melde(entscheidungGeoeffnetNotif(alt.besitzer,
+        { id: kennung, text: alt.text || null, grund: clean(grund), wer: mich }));
+    return { id: kennung };
+  },
 };
 
 // ============================================================
@@ -1504,6 +1614,12 @@ const _koordinationRepositoryRoh = {
   async berichtAlsGelesen(a) { return kv.berichtAlsGelesen(a); },
   async berichtAnlageNachreichen(a) { return kv.berichtAnlageNachreichen(a); },
   async berichtAnlageEntfernen(a) { return kv.berichtAnlageEntfernen(a); },
+  // 29.09.2026 · D4 — le registre des décisions nommées (F5) : fermer avec
+  // son motif, et le chemin de retour qui va avec. Rangées AVANT la porte de
+  // suppression, comme les autres portes d'écriture : `berichtLoeschen` est
+  // le seul geste irréversible de cette façade, et il ferme la liste.
+  async entscheidungSchliessen(a) { return kv.entscheidungSchliessen(a); },
+  async entscheidungZuruecknehmen(a) { return kv.entscheidungZuruecknehmen(a); },
   async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
