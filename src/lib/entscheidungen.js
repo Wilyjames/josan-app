@@ -251,7 +251,11 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   {
     regel: "kontrolle_offen", herkunft: "lücke",
     quellen: ["kontrolleOffen"],
-    schwere: "orange", ic: "🔍", impakt: "recht_ersatz_termin", schicht: "beleg",
+    // L'IMPACT EST « termin », ET C'EST UN CHOIX. Un contrôle inachevé
+    // retarde un dossier ; on aurait pu l'appeler « recht ». Le concept
+    // n'énumère que trois impacts — « sécurité ou financier, retard » — et
+    // ouvrir ici un quatrième mot serait un jugement que personne n'a posé.
+    schwere: "orange", ic: "🔍", impakt: "termin", schicht: "beleg",
     ziel: "dokumente", besitzer: "verwaltung",
     text: "Kontrolle zu vervollständigen",
     ursache: "Eine begonnene Kontrolle ist nicht abgeschlossen.",
@@ -307,8 +311,11 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
 // le ramène à `termin` (un contrôle inachevé retarde un dossier) plutôt que
 // d'ouvrir un quatrième mot que personne n'a décidé. Écrit ici, visible,
 // plutôt que caché dans la table.
-const IMPAKT_ERSATZ = Object.freeze({ recht_ersatz_termin: "termin" });
-const impaktVon = (r) => IMPAKT_ERSATZ[r.impakt] || (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
+/** L'impact d'une règle, ramené au vocabulaire fermé. Une règle qui
+ *  déclarerait un mot hors des trois retomberait sur « termin » — mais le
+ *  banc d'unité l'interdit d'abord : un impact inventé est un jugement, et
+ *  un repli silencieux le cacherait. */
+const impaktVon = (r) => (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
 
 /** La règle par son code — index construit une fois. */
 const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));

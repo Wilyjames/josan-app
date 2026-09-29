@@ -52,7 +52,7 @@ import { logEreignis } from "../../../lib/verlauf.js";
 import { KOORD_UEBER } from "../logic.js";
 import {
   entscheidungenFuer, zaehlerUnvollstaendig, uebernahmeAufgabe,
-  aufgabeZurEntscheidung, regelVon, NICHT_GEMESSEN,
+  aufgabeZurEntscheidung, NICHT_GEMESSEN,
 } from "../../../lib/entscheidungen.js";
 
 /** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
@@ -208,13 +208,17 @@ function Zeile({
   onOeffnen, onUebernehmen, onDelegieren, onSchliessen,
 }) {
   const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
-  const r = regelVon(e.regel);
   const box = offenBox === e.id ? "schliessen" : offenBox === `d:${e.id}` ? "delegieren" : "";
   const kannGehen = !e.nichtGemessen && erreichbar;
   const schonUebernommen = !!aufgabe;
 
   return (
-    <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}>
+    // L'IDENTIFIANT DU FAIT EST POSÉ SUR LA CARTE. C'est ce qui permet à une
+    // sonde d'écran — et à D4, quand le radar et le digest deviendront des
+    // vues de cette file — de prouver que les trois endroits montrent bien le
+    // MÊME fait, et non trois lignes qui se ressemblent.
+    <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}
+      data-entscheidung={e.id} data-regel={e.regel}>
       {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la
           phrase reste une clé de dictionnaire, le compte tient dans sa
           pastille, et les noms se lisent tels quels — un chantier ne se
@@ -346,7 +350,6 @@ function Zeile({
           />
         )
         : null}
-      {r ? <span className="ef-regel" data-regel={e.regel} data-id={e.id} /> : null}
     </li>
   );
 }

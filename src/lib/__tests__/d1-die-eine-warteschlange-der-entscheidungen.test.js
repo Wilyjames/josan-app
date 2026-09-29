@@ -38,13 +38,14 @@ import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 import {
   ENTSCHEIDUNG_REGELN, ENTSCHEIDUNG_ANKER, ENTSCHEIDUNG_AKTIONEN,
-  ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT,
+  ENTSCHEIDUNG_REF_TABELLE, ABSCHLUSS, NICHT_GEMESSEN, SCHLUESSEL_GESAMT, IMPAKT,
   entscheidungen, entscheidungenFuer, zaehlerFuerMenue, zaehlerUnvollstaendig,
   entscheidungAbgleich, entscheidungId, entscheidungRang, quelleLesen,
   uebernahmeAufgabe, aufgabeZurEntscheidung, regelVon, zielFuer,
 } from "../entscheidungen.js";
 import { eskalationen } from "../../modules/koordination/logic.js";
 import { ansichtenVon } from "../roles.js";
+import { HERKUNFT_SCHICHTEN } from "../herkunft.js";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
 import auto from "../../i18n.auto.js";
 
@@ -161,6 +162,17 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
       expect(typeof r.text, `${r.regel}.text n'est pas une chaîne`).toBe("string");
       expect(r.text, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
       expect(r.text, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
+    }
+  });
+
+  it("chaque règle déclare un impact du vocabulaire fermé, et une couche F2", () => {
+    // Un impact inventé serait un jugement que personne n'a posé — et un
+    // repli silencieux vers « termin » le cacherait. Il rougit ICI.
+    for (const r of ENTSCHEIDUNG_REGELN) {
+      expect(IMPAKT, `${r.regel} : impact « ${r.impakt} » hors vocabulaire`)
+        .toContain(r.impakt);
+      expect(HERKUNFT_SCHICHTEN, `${r.regel} : couche « ${r.schicht} » inconnue`)
+        .toContain(r.schicht);
     }
   });
 });

@@ -8663,7 +8663,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ef-offen{color:${C.amber};font-style:italic}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
-.ef-regel{display:none}
 
 .ef-hinweis{background:${C.lineSoft};border-radius:10px;padding:9px 12px;
  color:${C.body};font-size:var(--fs-sm)}
