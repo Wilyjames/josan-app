@@ -1055,7 +1055,10 @@ export default function LnManagementView(props) {
       {seg === "lnw" &&
         <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
-          <LnwTab data={data} week={week} akteur={akteur}
+          {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
+              brouillon retomberait sur le prévu et partirait à la signature
+              avec les heures du PLAN. */}
+          <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
             darfSchreiben={darfSchreiben("dateien", drole)} toast={toast}/>
         </Sec>}
 

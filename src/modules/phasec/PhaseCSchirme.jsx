@@ -33,6 +33,7 @@ import { checklisteAbgleich } from "../../lib/checkliste.js";
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
 import { gruppeAusBaustelleKey } from "./gruppe.js";
+import { projekteRepository } from "../projekte/repository.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
@@ -76,6 +77,20 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const alleDok = useMemo(
     () => (dokQ.data === undefined ? null : (dokQ.data || [])),
     [dokQ.data]);
+
+  // LES PROJETS, LUS À LEUR SOURCE. Premier jet : `data.projekte` — un champ
+  // QUI N'EXISTE PAS ; les projets vivent dans `state:projekte`, derrière
+  // `projekteRepository`. `checklisteAbgleich` ne regarde ses projets que
+  // sous `Array.isArray(...)` : un `undefined` ne l'aurait pas fait crier,
+  // il aurait simplement CESSÉ de vérifier, et le rapprochement « aucun
+  // projet connu » que l'update 3 exige ne serait jamais apparu. Un contrôle
+  // éteint est plus discret qu'une erreur, et coûte plus cher.
+  const projekteQ = useQuery({
+    queryKey: ["projekte"], queryFn: () => projekteRepository.liste(), enabled: !!schirm,
+  });
+  const projekte = useMemo(
+    () => (projekteQ.data === undefined ? null : (projekteQ.data || [])),
+    [projekteQ.data]);
 
   // Le registre des dossiers, pour la Checkliste : elle en tire le numéro
   // d'AKTE et l'état du rapprochement. Lui passer `null` l'aurait fait
@@ -147,7 +162,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     inhalt = (
       <Checkliste
         weeks={weeks} gruppe={gruppe}
-        aktenRegister={aktenRegister} projekte={(data && data.projekte) || null}
+        aktenRegister={aktenRegister} projekte={projekte}
         dokumente={alleDok} darfSchreiben={kannSchreiben}
         /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
            `setZiel` direct : une seconde entrée aurait échappé au contrôle
@@ -166,7 +181,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            quand il n'en connaît pas. Jamais un numéro fabriqué : le
            formulaire imprimerait un dossier qui n'existe pas. */
         akte={gruppe && aktenRegister
-          ? (checklisteAbgleich(aktenRegister, gruppe, (data && data.projekte) || null).akte || null)
+          ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null)
           : null}
         dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben}
         toast={toast} onSchliessen={zu}

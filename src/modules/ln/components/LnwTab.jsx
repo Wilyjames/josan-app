@@ -38,7 +38,21 @@ import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
 
 export default function LnwTab({
-  data, week = null, akteur = "", darfSchreiben = false, toast,
+  data, week = null,
+  //  LES HEURES RÉELLES ARRIVENT EN PROP, ET C'EST TOUT LE SUJET.
+  //
+  //  Premier jet : `data.ist`. CE CHAMP N'EXISTE PAS — `ist` est un état à
+  //  part, que `App.jsx` fait descendre en prop (`props.ist`). Et le silence
+  //  aurait été total : `lnwZeilen` lit `ist[e.id]` pour poser l'heure
+  //  VALIDÉE ; sans lui, il retombe sur le prévu et marque chaque ligne
+  //  `geplant`. Le justificatif serait parti à la signature avec les heures
+  //  du PLAN sous une mention que personne n'aurait relue — un faux qui ne
+  //  ressemble pas à une panne. Le concept le dit mot pour mot : « `von`,
+  //  `bis`, `Pause` depuis le réel validé (`istEinsatz`), sinon le prévu
+  //  MARQUÉ `geplant` » — les deux cas sont légitimes, les confondre ne
+  //  l'est pas.
+  ist = null,
+  akteur = "", darfSchreiben = false, toast,
 }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
@@ -117,7 +131,7 @@ export default function LnwTab({
           stammdaten={sd}
           kundeName={clean(gewaehlt.kunde)}
           einsaetze={einsaetze}
-          ist={(data && data.ist) || null}
+          ist={ist}
           kopf={kopf}
           baustelleKey={gewaehlt.key}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une

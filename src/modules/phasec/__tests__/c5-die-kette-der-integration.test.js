@@ -156,6 +156,26 @@ describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () =
     expect(LNW_TAB).toMatch(/dokQ\.data === undefined \? null : \(dokQ\.data \|\| \[\]\)/);
   });
 
+  it("AUCUN écran ne lit un champ qui N'EXISTE PAS sur `data`", () => {
+    // DEUX DÉFAUTS MESURÉS ICI, et tous deux MUETS.
+    //  · `data.projekte` n'existe pas — les projets vivent dans
+    //    `state:projekte`. `checklisteAbgleich` ne regarde ses projets que
+    //    sous `Array.isArray(...)` : il aurait simplement CESSÉ de vérifier,
+    //    et le rapprochement « aucun projet connu » ne serait jamais apparu.
+    //  · `data.ist` n'existe pas — `ist` descend en prop depuis App.jsx.
+    //    `lnwZeilen` serait retombé sur le prévu, et le justificatif serait
+    //    parti à la signature avec les heures du PLAN.
+    // Ni l'un ni l'autre n'aurait produit la moindre erreur à l'écran.
+    for (const [nom, src] of [["Akte", AKTE], ["hôte", HOTE], ["onglet LNW", LNW_TAB]]) {
+      expect(src, `${nom} lit data.projekte`).not.toMatch(/data\s*&&\s*data\.projekte/);
+      expect(src, `${nom} lit data.ist`).not.toMatch(/data\s*&&\s*data\.ist\b/);
+    }
+    // …et les deux lisent bien LEUR source.
+    expect(AKTE).toMatch(/projekteRepository\.liste\(\)/);
+    expect(HOTE).toMatch(/projekteRepository\.liste\(\)/);
+    expect(LN_VIEW).toMatch(/<LnwTab[\s\S]{0,120}ist=\{props\.ist\}/);
+  });
+
   it("un champ inconnu de l'Akte porte le MOT, pas seulement une couleur", () => {
     // « Une couleur seule ne se lit pas sur un écran en noir et blanc ni par
     // qui ne distingue pas l'ambre. »

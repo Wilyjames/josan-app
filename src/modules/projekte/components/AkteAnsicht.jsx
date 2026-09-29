@@ -33,6 +33,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, dateLabel } from "../../../lib/format.js";
 import { baustellenRegister } from "../logic.js";
+import { projekteRepository } from "../repository.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
   aktenRegisterAus, AKTEN_KEY, AKTE_UNBEKANNT,
@@ -117,9 +118,19 @@ export default function AkteAnsicht({
     () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
     [aktenQ.data, zaehlerQ.data]);
 
+  // LES PROJETS, LUS À LEUR SOURCE. Premier jet : `data.projekte` — un champ
+  // QUI N'EXISTE PAS. `checklisteAbgleich` ne teste ses projets que sous
+  // `Array.isArray(projekte)` : recevoir `undefined` ne l'aurait pas fait
+  // crier, il aurait simplement CESSÉ de vérifier, et le rapprochement
+  // « aucun projet connu » que le concept exige ne serait jamais apparu.
+  // C'est le garde-fou `x || {}` sur un champ absent, dans sa forme la plus
+  // discrète : pas une erreur, un contrôle éteint.
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const abgleich = useMemo(
-    () => (gruppe && register ? checklisteAbgleich(register, gruppe, (data && data.projekte) || null) : null),
-    [register, gruppe, data]);
+    () => (gruppe && register
+      ? checklisteAbgleich(register, gruppe, projekteQ.data === undefined ? null : (projekteQ.data || []))
+      : null),
+    [register, gruppe, projekteQ.data]);
 
   const bund = useMemo(() => (gruppe ? postfachDerGruppe(weeks, gruppe) : null), [weeks, gruppe]);
 
