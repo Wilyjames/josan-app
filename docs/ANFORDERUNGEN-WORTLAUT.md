@@ -5292,3 +5292,17 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    dedans, un compteur par année. ⑥ Aucun plafond par nuit : le comparatif
    du logement se fait sans plafond, et aucune réservation n'est jamais
    automatique.]
+
+« le bloc fait foi, les 10 de la table sont sortis » (29.09.2026, Wilfrid, CEO, après la mesure 48 : bloc app:stammdaten 86 fiches, table mitarbeiter 64, communes 54, seulement bloc 32, seulement table 10)
+
+[→ (225) LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE
+   SONT SORTIS. La clause 224 ③ disait « 64 c'est bon » ; la mesure a montré
+   que les deux listes ne se recouvrent qu'à 54, et que les 32 fiches
+   seulement dans le bloc sont des fiches vivantes de l'application. Wilfrid
+   tranche : le bloc est la vérité ; le déversement des Stammdaten va du
+   bloc vers la table, les 32 y entrent ; les 10 personnes que la table
+   porte seules ont quitté l'entreprise : elles sont marquées sorties,
+   inactives, sans date inventée (la date de sortie est inconnue et reste
+   vide), par une migration de données posée sur le staging puis sur la
+   production dans la même session (clause 221). Rien de ce qui est dans le
+   bloc n'est retiré. La liste nominative reste hors du dépôt.]
