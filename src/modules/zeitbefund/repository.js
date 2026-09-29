@@ -207,11 +207,17 @@ const _roh = {
   //  elle vit chez la Durchführung, et le miroir la respecte en ne touchant
   //  pas au motif quand l'homme reste absent.
   // ============================================================
-  async melden({ sid, tag, person, ort, status, melderTeam, schichtTeam,
+  //  `grund` EST DANS LA SIGNATURE, ET IL SERT À REFUSER. Le banc l'a mesuré :
+  //  sans lui, un motif passé à cette porte était IGNORÉ EN SILENCE — la
+  //  Meldung entrait, l'appelant croyait sa qualification rangée, et elle
+  //  n'existait nulle part. C'est le défaut le plus cher de la maison
+  //  ([[le-garde-fou-qui-cache-le-manque]]) : une garde qui accepte au lieu de
+  //  refuser. Elle refuse, et elle dit qui qualifie.
+  async melden({ sid, tag, person, ort, status, grund, melderTeam, schichtTeam,
     heute, melder, rolle } = {}) {
     const stFehler = praesenzStatusFehler(status);
     if (stFehler) throw new Error(stFehler);
-    const sf = sakraFehler({ melderTeam, schichtTeam, tag, heute });
+    const sf = sakraFehler({ melderTeam, schichtTeam, tag, heute, grund });
     if (sf) throw new Error(sf);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
@@ -229,10 +235,14 @@ const _roh = {
       vorher = A[k] || null;
     }
     const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
-    const grund = st === "abwesend" ? vorherGrund : "";
+    // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
+    // refuser tout motif venant du téléphone. Ce nom-là est distinct du
+    // paramètre `grund` pour que personne ne puisse les confondre en relisant.
+    const behaltenerGrund = st === "abwesend" ? vorherGrund : "";
     if (k) {
       await spiegelEintrag("state:anwesen", k, st === "offen" ? null
-        : { st, ...(grund ? { grund } : {}), ts, name: clean(person && person.name) });
+        : { st, ...(behaltenerGrund ? { grund: behaltenerGrund } : {}), ts,
+          name: clean(person && person.name) });
     }
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -242,12 +252,12 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_gemeldet",
       akteur: clean(melder) || null, rolle: rolle || null,
       vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
-      nachher: st, grund: grund || null,
+      nachher: st, grund: behaltenerGrund || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal: "sakra" } });
     invalidiere();
-    return { id, status: st, grund: grund || null, quelle };
+    return { id, status: st, grund: behaltenerGrund || null, quelle };
   },
 
   // ============================================================
@@ -391,9 +401,9 @@ const _roh = {
     for (const t of tageZwischen(v, b)) {
       const id = zeitbefundId({ tag: t, person: { name } });
       if (!id) continue;
-      // eslint-disable-next-line no-await-in-loop -- une file par clé : les
-      // écritures de ce magasin se sérialisent, les paralléliser ne gagnerait
-      // rien et perdrait l'ordre des jours au Verlauf.
+      // Un jour après l'autre, et c'est voulu : les écritures de ce magasin se
+      // sérialisent de toute façon (une file par clé), et les paralléliser
+      // perdrait l'ordre des jours sans rien gagner.
       await zusatzSchreiben(id, (alt) => {
         const z = leeresZusatz(alt, { tag: t, person: { name, maId } });
         z.quellen = { ...z.quellen, abwesenheit: quelle };
