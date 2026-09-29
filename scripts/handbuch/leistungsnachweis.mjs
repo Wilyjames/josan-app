@@ -184,6 +184,7 @@ function regelnSeite(mode, mat, gabarit) {
         <li>Die Materialmengen und der Status stehen <b>nur auf der Zeile der Sakra</b> (Verantwortlicher des Bautrupps).</li>
         <li>Die Materialspalten und die Bemerkung der anderen Mitarbeiter bleiben <b>leer</b>.</li>
         <li>Alle an diesem Tag genutzten oder bestellten Materialarten stehen auf der Sakra-Zeile, jede in ihrer Spalte, und alle zusammen mit dem Status in der Bemerkung.</li>
+        ${mat.ueberlauf ? "<li>Reichen die Materialspalten der Sakra-Zeile nicht aus, wird in der Spalte <b>Bemerkungen</b> weitergeschrieben, mit Menge und Status.</li>" : ""}
       </ul>
       <h3 style="margin-top:2mm">Allgemeine Regel für alle Nachweise</h3>
       ${allgemein}
@@ -327,20 +328,20 @@ function fwd(mode, firma, nr, farbe, titel) {
     <tr>
       <td rowspan="3" style="border-right:0.6pt solid #222;vertical-align:top">
         <div style="font-size:11pt;font-weight:700;line-height:1.2">Tagesnachweis/Protokoll<br>Personal</div>
-        <div style="margin:1.5mm 0 3mm;font-weight:700">Nr. &nbsp;<span class="feld leerf" style="min-width:24mm;height:8mm;vertical-align:middle">&nbsp;</span>${K(12)}</div>
+        <div style="margin:1.5mm 0 3mm;font-weight:700">Nr. &nbsp;<span class="feld leerf" style="min-width:24mm;height:8mm;vertical-align:middle">&nbsp;</span></div>
         <div style="margin-top:5mm"><span class="linie">A746331</span>${K(11)}<span class="lab">Baumaßnahme</span></div>
         <div style="margin-top:2.5mm"><span class="linie">Hanau</span>${K(11)}<span class="lab">Ort / Strecke, km</span></div>
       </td>
       <td colspan="2" style="vertical-align:top;padding-top:2mm">${kaest("", 12)}<span class="lab">zur AAR Nummer</span>
-        <div style="margin-top:2mm">${kaest("520126092267", 12)}${K(14)}<span class="lab">zur SAP / IH-Nummer</span></div></td>
+        <div style="margin-top:2mm">${kaest("520126092267", 12)}${K(13)}<span class="lab">zur SAP / IH-Nummer</span></div></td>
       <td colspan="2" style="vertical-align:top;padding-top:2mm">${kaest("", 6)} &nbsp;&nbsp; ${kaest("", 5)}<span class="lab">Bahnstelle &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rahmenkostenstelle</span>
-        <div style="margin-top:2mm">Bündelmaßnahme zu: &nbsp;<span class="linie" style="min-width:46mm;font-size:8.5pt">251208 76252295, SBR-2295</span>${K(14)}</div></td>
-      <td rowspan="3" style="border-left:0.6pt solid #222;border-right:0.6pt solid #222;font-size:7pt;vertical-align:top;position:relative">Auftraggeber<br>sachl. Richtig${K(13, "pos")}<br><br>________<br>OE, Datum<br><br><br>________<br>Name in Druckbuchstaben<br><br><br>________<br>Unterschrift, Funktion</td>
+        <div style="margin-top:2mm">Bündelmaßnahme zu: &nbsp;<span class="linie" style="min-width:46mm;font-size:8.5pt">&nbsp;</span></div></td>
+      <td rowspan="3" style="border-left:0.6pt solid #222;border-right:0.6pt solid #222;font-size:7pt;vertical-align:top;position:relative">Auftraggeber<br>sachl. Richtig${K(12, "pos")}<br><br>________<br>OE, Datum<br><br><br>________<br>Name in Druckbuchstaben<br><br><br>________<br>Unterschrift, Funktion</td>
       <td rowspan="3" style="font-size:7pt;vertical-align:top">Original<br>Niederlassung<br>FWD<br><br>1. Kopie<br>AZE<br><br>2. Kopie<br>Auftraggeber</td>
     </tr>
     <tr>
       <td colspan="2" style="padding-top:3mm">${kaest("062026", 6)}${K(11)}<span class="lab">Monat / Jahr der Ausführung</span></td>
-      <td colspan="2" style="padding-top:3mm">${kaest("4711", 10)}${K(14)}<span class="lab">interne Nr. / Objektnr.</span></td>
+      <td colspan="2" style="padding-top:3mm">${kaest("4711", 10)}${K(13)}<span class="lab">interne Nr. / Objektnr.</span></td>
     </tr>
     <tr>
       <td colspan="2"><span class="linie">15.06.2026</span>${K(11)}<span class="lab">Datum</span></td>
@@ -386,14 +387,13 @@ function fwd(mode, firma, nr, farbe, titel) {
     erk(9, "Leerzeile", T("Zwischen zwei Tagen immer eine Zeile frei lassen. Reicht der Platz für den nächsten Tag nicht, ein neues Blatt nehmen.", "Nach jedem Tag eine Leerzeile. Passt der nächste Tag nicht mehr ganz auf die 10 Zeilen, beginnt er auf einem neuen Blatt.")),
     erk(10, "Unterschrift Mitarbeiter", T("Jeder Mitarbeiter unterschreibt seine eigene Zeile.", "Bleibt leer: jeder Mitarbeiter unterschreibt seine Zeile von Hand.")),
     erk(11, "Kopf des Nachweises", T("Baumaßnahme = A-Nummer (A746331), Ort / Strecke = Baustelle (Hanau), Monat / Jahr der Ausführung, Datum, und als Auftragnehmer immer " + firma + ". Der Kopf wird nie verändert.", "Aus den Stammdaten der Baustelle: Baumaßnahme = A-Nummer, Ort / Strecke = Baustelle, Monat / Jahr, Datum = erster Tag des Blattes, Auftragnehmer = " + firma + ". Die Vorlage bleibt unverändert.")),
-    erk(12, "Nummer", T("Wird vom Büro vergeben. Nichts eintragen.", "Bleibt leer, das Büro vergibt sie.")),
-    erk(13, "Unterschrift des Bauüberwachers", T("Der Bauüberwacher unterschreibt nur hier, im Feld „Auftraggeber sachl. Richtig“, mit OE, Datum, Name und Unterschrift. Sonst nirgends.", "Bleibt leer: hier unterschreibt der Bauüberwacher mit OE, Datum, Name und Unterschrift.")),
-    erk(14, "Nummern des Auftraggebers", T("Die SAP / IH-Nummer und die interne Nr. / Objektnr. immer eintragen, so wie der Auftraggeber sie mitteilt. Alle weiteren Nummern, die er verlangt, bei „Bündelmaßnahme zu“ eintragen.", "Aus den Stammdaten der Baustelle: SAP / IH-Nummer und interne Nr. / Objektnr. Alle weiteren vom Auftraggeber gelieferten Nummern stehen bei „Bündelmaßnahme zu“. AAR Nummer, Bahnstelle, Rahmenkostenstelle nur, wenn sie bekannt sind.")),
+    erk(12, "Unterschrift des Bauüberwachers", T("Der Bauüberwacher unterschreibt nur hier, im Feld „Auftraggeber sachl. Richtig“, mit OE, Datum, Name und Unterschrift. Sonst nirgends.", "Bleibt leer: hier unterschreibt der Bauüberwacher mit OE, Datum, Name und Unterschrift.")),
+    erk(13, "Nummern des Auftraggebers", T("Die SAP / IH-Nummer und die interne Nr. / Objektnr. immer eintragen, so wie der Auftraggeber sie mitteilt. „Bündelmaßnahme zu“ bleibt leer (nicht wichtig). AAR Nummer, Bahnstelle, Rahmenkostenstelle nur, wenn sie bekannt sind.", "Aus den Stammdaten der Baustelle: SAP / IH-Nummer und interne Nr. / Objektnr. „Bündelmaßnahme zu“ bleibt leer (nicht wichtig). AAR Nummer, Bahnstelle, Rahmenkostenstelle nur, wenn sie bekannt sind.")),
   ];
   const legenden = "";
   const mat = { name: "Sh2-Scheiben", spalte: "Sh2 - Scheiben", spalten: "Betriebszeit MFW, Einschaltstellen, Handeinschalter, Baustellenlänge, Sh2-Scheiben, Warngeber", spaltenBsp: "Sh2: 2, Baustellenlänge: 350", zeilen: 10,
     ohneSpalte: "Erdungsgarnitur oder Warnsignalgeber", ohneSpalteBsp: "2 x EG, 1 x WGH", bemBsp: "2 x Sh2, 350 m FA, 2 x EG, 1 x WGH",
-    kopfExtra: ", SAP / IH-Nummer, interne Nr., Bündelmaßnahme", kopfRegel: `Auftragnehmer immer ${firma}; Baumaßnahme = A-Nummer; Ort / Strecke = Baustelle; Datum = erster Tag des Blattes.`, datumRegel: "Tag = Abkürzung und nur der Tag („MO 15“).",
+    ueberlauf: true, kopfExtra: ", SAP / IH-Nummer, interne Nr.", kopfRegel: `Auftragnehmer immer ${firma}; Baumaßnahme = A-Nummer; Ort / Strecke = Baustelle; Datum = erster Tag des Blattes.`, datumRegel: "Tag = Abkürzung und nur der Tag („MO 15“).",
     bueFeld: "„Auftraggeber sachl. Richtig“ mit OE, Datum, Name und Unterschrift" };
   return `<div class="seite"><div class="titel ${farbe}"><span>${nr}. ${titel} (Beispiel mit Erklärungen)</span><small>Beispiel: Hanau, A746331, Material bestellt vom 15. bis 17.06.2026</small></div>${form}</div>`
     + erklSeite(mode, titel, farbe, boxes, legenden) + regelnSeite(mode, mat, titel);

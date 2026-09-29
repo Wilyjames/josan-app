@@ -5516,3 +5516,66 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    s'il en traverse deux, les deux mois ; les manuels Cockpit sont corrigés
    sur ce point ; la version signée reste figée, une correction crée une
    version reliée (F4).]
+
+« Par rapport aux leistungsnachweis  du infrago. En bas, où tu vois là où il y a einsatzort . Tu as mis en bas rectangle, il faut que turetires . Et aussi sur le point 10. . Il faut retirer le point 10. Et retirer les valeurs que tu as mis dans dans le leistungsnachweis du infrago. Là où la colonne  SVS,et NK ca doit rester vide.. Partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça. Et aussi, euh, pour le matériel, tu dois, euh, le seul matériel à préciser, non, ce que tu dois retirer WGH et EB et le reste tu garde. et pour le  GSMR il a juste besoin de mettre le nombre dans sa colonne...et il ecrit juste le nombre de gsmr utiliser le jour la c est tout..qui se jumelle avec la ligne du sakra. le gsmr ne doit pas etre ecrit dans la lign du bemerkung.  Et aussi pour les FA. Donc les FA, c'est les Fest absperrung . il doit ecrire le nombre de metres de FA qui a ete ecrit sur le schicht et ajouter les bemerkung le nombre de FA , nombre de metre et preciser le statut ( vorhalent ..usw)  ettout les materiaux qui ont ete programmer pour le schicht doit se retrouver dans bemerkung. » (29.09.2026, Wilfrid, CEO, sur le manuel Cockpit InfraGO)
+
+[→ (238) LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne
+   pour le manuel Cockpit InfraGO et donc pour le moteur : ① le rectangle
+   ajouté en bas près de « Einsatzort » est retiré ; ② le point 10 des
+   explications (colonnes du bureau) est retiré, et les valeurs d'exemple
+   posées dans SVS et NK (8,00 ; 1,00) disparaissent : ces colonnes restent
+   VIDES partout ; ③ matériel : les colonnes WGH et EB sont retirées, le
+   reste est gardé (GSM-R, EG, Sh2) ; ④ GSM-R : seulement le NOMBRE de
+   terminaux utilisés ce jour-là, dans sa colonne, sur la ligne de la Sakra,
+   jamais dans la remarque ; ⑤ FA (feste Absperrung) : le nombre de mètres
+   saisi sur la Schicht ; la remarque porte le nombre de FA, les mètres et le
+   statut (Vorhaltung, etc.) ; ⑥ tous les matériaux programmés pour la
+   Schicht se retrouvent dans la remarque (sauf GSM-R, qui n'a que sa
+   colonne). Écriture de la remarque : « 2 x Sh2, 2 x EG, 1 x FA 350 m,
+   Vorhaltung ».]
+
+« pour FWD au point 2..si la ligne ou on doit remplir le materiel est saturer il peut continuer a remplir dansla colonne bemerkung.  A FWD sur l entete le numero bundesmaßnahme zu n est pas important. tu enleve ca..pareil pourfsg qui utilise le template de fwd... corrige stp » (29.09.2026, Wilfrid, CEO, sur les manuels Cockpit FWD et FSG)
+
+[→ (239) FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET
+   « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que Wilfrid dit : au point
+   2 des règles FWD (matériel sur la ligne de la Sakra), si la ligne où le
+   matériel se remplit est saturée, on continue dans la colonne
+   Bemerkungen ; dans l'en-tête FWD, le numéro « Bündelmaßnahme zu » n'est
+   pas important, il est retiré ; pareil pour FSG, qui utilise le gabarit
+   FWD. Ce que je lis : les manuels FWD et FSG et le moteur (L1) ne
+   remplissent plus « Bündelmaßnahme zu » (la case du gabarit reste vide) et
+   ne le nomment plus parmi les numéros du client ; les colonnes matériel de
+   la Sakra portent ce qu'elles peuvent, le reste se poursuit dans la
+   remarque, avec quantité et statut.]
+
+« corrige tout les document..et programme le system ..le point 12 pour fwd et fsg doivent etre enlever egalement » (29.09.2026, Wilfrid, CEO)
+
+[→ (240) LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS
+   SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. Le point 12 des
+   explications FWD/FSG (« Nummer — bleibt leer, das Büro vergibt sie ») et
+   son repère sur le gabarit sont retirés ; les points suivants se
+   renumérotent. Les corrections des clauses 238 (InfraGO) et 239 (FWD/FSG)
+   valent pour les six documents (Cockpit et Mitarbeiter) et pour le moteur
+   du Leistungsnachweis (mission L1) : le système se programme sur ces
+   manuels corrigés, pas sur leur version d'avant.]
+
+« il ya un probleme egalement dans la planification des schichts. ce n est du tout confortable. attention ce n est que les mitarbeiter qui sont sur abgerechnet als qui doivent recevoir la notification du schicht. En ce moment ce soit les mitarbeiter qui sont a gemeldet als qui recoivent les notifications  du systeme et c est falsch. c est les mitarbeiter de abgerechnet als qui recoivent les notification. Plusieur personne doivent pouvoir programmer le plan en meme temps sans qu il y ai collision . et meme le confort de planification doit etre optimiser..Quand on choisit le nom dans la liste deroulante en tapant le nom ca ne doit plus faire de fehler..en ecrivant ca doit proposer le nom correspondant dans la liste deroulante.. ..tu dois pouvoir corriger tout..et programmer tout pour le confort de la planification...et meme le plannung assistenz doit etre verbessern et optimiser...tout doit pouvoir etre expliquer au einsatzleiter et meme le systeme e fonction de son style doit pouvoir lui faire des propositions
+et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfrid, CEO)
+
+[→ (241) LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET
+   ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET
+   L'ASSISTANCE. Quatre exigences. ① La notification d'une Schicht va aux
+   Mitarbeiter inscrits sous « abgerechnet als » de la Schicht, et à eux
+   seuls ; qu'elle aille aujourd'hui aux « gemeldet als » est un défaut à
+   corriger. ② Plusieurs personnes planifient le même plan en même temps
+   sans collision : la sauvegarde d'un Kasten n'écrase pas celle d'un autre
+   planificateur, une collision réelle se résout au niveau du Kasten et se
+   voit. ③ Le confort de saisie : dans la liste déroulante des noms, taper
+   propose les noms correspondants et choisir un nom tapé ne produit plus
+   d'erreur ; tout ce qui gêne la planification se corrige. ④ La
+   Planungsassistenz est améliorée et optimisée : chaque proposition est
+   expliquée à l'Einsatzleiter, et le système lui fait des propositions
+   selon SON style (ce qu'il planifie d'habitude : équipes, personnes par
+   chantier et par client, fonctions). Les agents reprennent exactement où
+   le plafond les a coupés (Z2, Z3, D2, D4, L1, puis les intégrations),
+   avec ces quatre missions en plus.]
