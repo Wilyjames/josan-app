@@ -276,6 +276,24 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
     expect(platte).toContain(plat("QM-Freigabe der Vorlage"));
   });
 
+  it("la PORTÉE est imprimée : une Schicht dit une Schicht, une visite dit combien", async () => {
+    const a = await anlegen();
+    const ra = await dokumentAblage.exportieren(a.dok.id, a.gabarit);
+    const lueA = plat((await pdfLesen(Uint8Array.from(atob(ra.datei.data.split(",")[1]), (c) => c.charCodeAt(0)))).text);
+    expect(lueA).toContain(plat("Umfang der Kontrolle:"));
+    expect(lueA).toContain(plat("Eine Schicht"));
+
+    const v = kontrolleVorbereiten({ week: WOCHE, bi: 0, tage: [0, 1], umfang: UMFANG_BESUCH, sd: SD, akte: AKTE });
+    const b = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, von: "P-Dispo Muster" });
+    const rb = await dokumentAblage.exportieren(b.dokument.id, v.gabarit);
+    const lueB = plat((await pdfLesen(Uint8Array.from(atob(rb.datei.data.split(",")[1]), (c) => c.charCodeAt(0)))).text);
+    expect(lueB).toContain(plat("Besuch über mehrere Schichten (2)"));
+    expect(lueB).toContain(plat("28.09.2026 – 29.09.2026"));
+    // …et le champ `Datum:` de la section 1 reste vide sur la feuille d'une
+    // visite : le gabarit n'a qu'un datum, et personne n'a dit lequel il porte.
+    expect(lueB).toContain(plat("Der Bogen hat nur ein Datumsfeld"));
+  });
+
   it("SiPla absent : la feuille dit « zu ergänzen », jamais une référence d'exemple", async () => {
     const { dok, gabarit } = await anlegen();
     const r = await dokumentAblage.exportieren(dok.id, gabarit);
@@ -551,6 +569,22 @@ describe("U4 écran ③ · cinq langues, et aucun geste mort", () => {
     }
     expect(JSX).not.toMatch(/href="#"/);
     expect(JSX).not.toMatch(/href=""/);
+  });
+
+  it("LE BOUTON existe, et il mène au brouillon — pas à une boîte qui dira non", () => {
+    // Le geste de l'update 4 : « Depuis le chantier et depuis sa Schicht ;
+    // génère un brouillon à la demande. » Il est ici, et il est branché.
+    expect(JSX).toMatch(/data-testid="kvb-vorbereiten"[\s\S]{0,120}onClick=\{vorbereiten\}/);
+    expect(JSX).toMatch(/await onVorbereiten\(entwurf, \{ gabarit, umfang: vorbereitung\.umfang \}\)/);
+    // Et le refus est JUGÉ avant le clic : un bouton qui ouvre une question
+    // dont la réponse est « non » fait perdre un geste (mesure du 24.09).
+    expect(JSX).toMatch(/if \(vorbereitung\.refus\) \{ setRefusText/);
+    expect(JSX).toMatch(/disabled=\{laeuft \|\| !!vorbereitung\.refus\}/);
+    // Les deux portées sont offertes, et le téléchargement n'apparaît que
+    // lorsqu'il y a un document : un geste impossible n'est pas grisé, il
+    // n'est pas là.
+    expect(JSX).toMatch(/data-testid=\{"kvb-umfang-" \+ art\}/);
+    expect(JSX).toMatch(/aktuellesDokument && onHerunterladen &&/);
   });
 
   it("aucun garde-fou `|| {}` ni `|| []` : un champ absent se lit, il ne se comble pas", () => {
