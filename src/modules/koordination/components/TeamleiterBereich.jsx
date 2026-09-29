@@ -1449,19 +1449,28 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                     même ligne doivent rester distincts. */}
                 <td className="r" data-lbl={tt("Entscheidungen")}>
                   {abt.gelesen
-                    ? (
-                      <button type="button"
-                        className={"d4-filter no-print" + (fileRolle === r ? " d4-filter-an" : "")}
-                        aria-pressed={fileRolle === r}
-                        data-anker={`${D4_ANKER.abteilungen}-filter`}
-                        data-regel-rolle={r}
-                        title={(abt.jeRolle.get(r) && abt.jeRolle.get(r).fakten.length)
-                          ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
-                          : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
-                        onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
-                        {(abt.jeRolle.get(r) && abt.jeRolle.get(r).fakten.length) || 0}
-                      </button>
-                    )
+                    ? (() => {
+                      const eintrag = abt.jeRolle.get(r);
+                      const fakten = eintrag ? eintrag.fakten : [];
+                      return (
+                        <button type="button"
+                          className={"d4-filter no-print" + (fileRolle === r ? " d4-filter-an" : "")}
+                          aria-pressed={fileRolle === r}
+                          data-anker={`${D4_ANKER.abteilungen}-filter`}
+                          data-regel-rolle={r}
+                          /* LE COMPTE CITE LES FAITS QU'IL COMPTE. Sans cet
+                             attribut, ce nombre serait un chiffre de plus à
+                             côté de ceux du radar et du Zahlen-Cockpit, et
+                             rien ne prouverait que c'est le MÊME fait. */
+                          data-entscheidung={fakten.map((e) => e.id).sort().join(" ") || undefined}
+                          title={fakten.length
+                            ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
+                            : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
+                          onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
+                          {fakten.length}
+                        </button>
+                      );
+                    })()
                     /* La file n'a pas été lue : un tiret, jamais un zéro. */
                     : <span className="d4-offen">{tt("nicht gemessen")}</span>}
                 </td>
