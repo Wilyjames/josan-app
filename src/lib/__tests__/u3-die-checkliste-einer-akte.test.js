@@ -1,0 +1,466 @@
+// ============================================================
+//  BANC UPDATE 3 · PREMIER ÉTAGE (UNITÉ) — LA CHECKLISTE D'UNE AKTE.
+//  29.09.2026, mission C2 (Wortlaut 219, phase C ; relevé D3).
+//
+//  TOUTES LES FIXTURES SONT INVENTÉES, ET ELLES LE DISENT. « Musterstrecke
+//  Nord », « Fremdbau Muster GmbH », « Anna Muster », « A-MUSTER-1 » : rien de
+//  cela n'existe. Les pièces réelles (D1 à D11) restent HORS DÉPÔT, et les 38
+//  fiches de D4 portent des noms de personnes qui n'ont rien à faire ici.
+//
+//  CE QUE CE BANC MESURE : la logique pure de `lib/checkliste.js`. Le PDF, sa
+//  pagination et sa relecture par `pdfjs-dist` sont au second étage, dans
+//  `u3-die-checkliste-wird-gedruckt-und-zurueckgelesen.test.js`.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { emptyBlock } from "../woche.js";
+import {
+  CHECKLISTE_VORLAGE, CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, OK_KAESTEN_ANZAHL,
+  SEKTION_A, SEKTION_B, MAT_SORTE, PERSONAL_STATUS, ABGLEICH,
+  datumsIntervalle, gabaritDatum, gabaritTag, materialSorte, materialSektion, istHausArtikel,
+  sollText, funktionAnzahlMax, personalAnlage, gruppenKaesten, postfachDerGruppe,
+  checklisteEntwurf, checklisteAbgleich, checklisteGrappen, checklisteGabarit, hatFremdes,
+} from "../checkliste.js";
+import { akteKonsolidieren, normAktenRegister } from "../akte.js";
+
+// ------------------------------------------------------------
+//  LE MONDE D'ESSAI : UN CHANTIER EXTERNE SUR TROIS SEMAINES.
+//
+//  C'est la recette du concept, mot pour mot : « chantier externe avec 3
+//  salariés JOSAN, FA fourni par une autre société et Sh2 fourni par JOSAN ;
+//  un chantier de trois semaines a un seul dossier ».
+//
+//  Les trois semaines ne se touchent pas : la deuxième suit la première, la
+//  troisième saute une semaine. C'est voulu — l'annexe Personal des fiches
+//  réelles montre des intervalles DISCONTINUS (« 13.08. - 30.08., 07.09. -
+//  10.09. », D3 §2.1), et une fiche qui les recollerait mentirait.
+// ------------------------------------------------------------
+const NAME = "Musterstrecke Nord";
+const KUNDE = "Muster Infra AG";
+const ANR = "A-MUSTER-1";
+const FREMDFIRMA = "Fremdbau Muster GmbH";
+const LEUTE = [
+  { name: "Anna Muster", funktion: "150 SA", zweit: "" },
+  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BE" },
+  { name: "Cem Muster", funktion: "200 ARB", zweit: "" },
+];
+
+/** Une personne, sept jours, la même fonction les jours travaillés. */
+function person(p, tage) {
+  const perDay = Array(7).fill(null).map(() => ({}));
+  for (const d of tage) perDay[d] = { gemeldet: p.name, funktion: p.funktion, zweitfunktion: p.zweit };
+  return { perDay };
+}
+
+/**
+ *  Une semaine de la grappe. `tage` = les jours travaillés.
+ *  `eigentum` est posé sur CHAQUE jour travaillé : c'est bien ainsi que la
+ *  Dispo pose la marque — « par jour et par ligne de chantier », 112 cellules
+ *  sur huit feuilles (D3 §4.1), jamais une fois par chantier.
+ */
+function woche(tag, monday, tage, { mat = [], eigentum = null, titel = NAME } = {}) {
+  const b = emptyBlock();
+  b.addr = "Musterweg 1, 99999 Musterstadt";
+  for (const d of tage) {
+    b.titles[d] = titel;
+    b.days[d] = {
+      ...b.days[d], uhrzeit: "07:00-19:00", kunde: KUNDE, anr: ANR,
+      ap: "Muster Ansprech · 0000 000000", tp: "Treffpunkt Musterhalle",
+    };
+    if (eigentum) b.days[d].z = { eigentum, sipla: "SIPLA-MUSTER-7" };
+  }
+  b.pers = LEUTE.map((p) => person(p, tage));
+  b.mat = mat;
+  return { tag, monday, blocks: [b] };
+}
+
+// Le FA vient d'une AUTRE société : aucune `artikelId`, un nom hors catalogue.
+const FA_FREMD = { tag: 0, name: "FA Fremdbau 600", menge: "600", einheit: "m" };
+// Le Sh2 est de la maison : il pointe l'article du catalogue.
+const SH2_JOSAN = { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" };
+
+const EIGENTUM_FREMD = { massnahme: "fremd", material: "fremd", personal: "josan", firma: FREMDFIRMA };
+
+const WEEKS = [
+  woche("03.08-09.08.26", new Date(2026, 7, 3).toISOString(), [0, 1, 2],
+    { mat: [FA_FREMD, SH2_JOSAN], eigentum: EIGENTUM_FREMD }),
+  woche("10.08-16.08.26", new Date(2026, 7, 10).toISOString(), [0, 1, 2, 3, 4],
+    { eigentum: EIGENTUM_FREMD }),
+  // …puis un TROU d'une semaine, et la reprise.
+  woche("24.08-30.08.26", new Date(2026, 7, 24).toISOString(), [0, 1],
+    { eigentum: EIGENTUM_FREMD }),
+];
+
+const grappe = () => checklisteGrappen({ weeks: WEEKS })[0];
+const bund = () => postfachDerGruppe(WEEKS, grappe());
+
+// ============================================================
+describe("U3 · les intervalles de dates se compressent, et ne se recollent pas", () => {
+  it("regroupe les jours consécutifs et sépare les plages par un trou", () => {
+    const d = (m, j) => new Date(2026, m - 1, j);
+    const iv = datumsIntervalle([d(8, 3), d(8, 4), d(8, 5), d(8, 24), d(8, 25)]);
+    expect(iv.spannen.length, "deux plages, pas une").toBe(2);
+    expect(iv.text).toBe("03.08. - 05.08., 24.08. - 25.08.");
+  });
+
+  it("un jour isolé s'écrit seul, jamais « 03.08. - 03.08. »", () => {
+    expect(datumsIntervalle([new Date(2026, 7, 3)]).text).toBe("03.08.");
+  });
+
+  it("aucune date ne rend une chaîne VIDE, jamais un tiret ni une date du jour", () => {
+    expect(datumsIntervalle([]).text).toBe("");
+    expect(datumsIntervalle(null).spannen).toEqual([]);
+  });
+
+  it("les deux formats du gabarit : longue en en-tête, courte en annexe", () => {
+    expect(gabaritDatum(new Date(2026, 7, 3))).toBe("03.08.2026");
+    expect(gabaritTag(new Date(2026, 7, 3))).toBe("03.08.");
+    expect(gabaritDatum(null), "une non-date ne fabrique pas une date").toBe("");
+  });
+});
+
+// ============================================================
+describe("U3 · FUNKTION & ANZAHL (MAX.) est un maximum d'un jour", () => {
+  it("compte le maximum d'un même jour, pas le total de la période", () => {
+    const r = funktionAnzahlMax(bund());
+    const arb = r.zeilen.find((z) => z.funktion === "200 ARB");
+    // Deux ARB travaillent ensemble sur dix jours. Le total de personnes-jours
+    // vaut vingt ; le gabarit écrit « (MAX.) », donc deux.
+    expect(arb.max, "deux ARB le même jour").toBe(2);
+    expect(r.text).toContain("200 ARB (2)");
+  });
+
+  it("une personne à deux fonctions compte UNE fois, sous la première", () => {
+    const r = funktionAnzahlMax(bund());
+    const be = r.zeilen.find((z) => z.funktion === "250 BE");
+    expect(be, "la Zweitfunktion ne crée pas une ligne de compte").toBeUndefined();
+    const total = r.zeilen.reduce((s, z) => s + z.max, 0);
+    expect(total, "trois personnes sur le chantier, trois au compte").toBe(3);
+  });
+
+  it("un sigle que le catalogue ne reconnaît pas reste BRUT et se signale", () => {
+    const w = woche("31.08-06.09.26", new Date(2026, 7, 31).toISOString(), [0]);
+    w.blocks[0].pers = [person({ name: "Dora Muster", funktion: "ZZZ", zweit: "" }, [0])];
+    const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
+    const r = funktionAnzahlMax(b);
+    expect(r.unbekannte, "le sigle inconnu est nommé").toContain("ZZZ");
+    expect(r.text, "il s'écrit tel quel, il ne se rattache pas à une fonction voisine").toContain("ZZZ (1)");
+  });
+});
+
+// ============================================================
+describe("U3 · le matériel : quelle ligne du gabarit, et quelle section", () => {
+  it("TD se distingue d'ATWS — l'ordre des tests l'exige", () => {
+    expect(materialSorte({ name: "ATWS Zollner TD", artikelId: "std-atws-zollner-td" })).toBe(MAT_SORTE.TD);
+    expect(materialSorte({ name: "ATWS Zollner", artikelId: "std-atws-zollner" })).toBe(MAT_SORTE.ATWS);
+  });
+
+  it("« LA » ne se devine PAS depuis Lf-Signalisierung (clause 223 bis)", () => {
+    expect(materialSorte({ name: "Set Lf-Signalisierung", artikelId: "std-lf-set" })).toBe(MAT_SORTE.WEITERES);
+    expect(materialSorte({ name: "LA Abbau" })).toBe(MAT_SORTE.LA);
+  });
+
+  it("un article du CATALOGUE reste de la maison, même un jour marqué fremd", () => {
+    expect(istHausArtikel(SH2_JOSAN)).toBe(true);
+    const eig = { material: "fremd", tage: [] };
+    expect(materialSektion({ ...SH2_JOSAN, weekTag: "x", bi: 0, d: 1 }, eig).sektion).toBe("A");
+  });
+
+  it("une position hors catalogue, un jour dit fremd : elle passe en section B", () => {
+    const eig = { material: "fremd", tage: [{ weekTag: "x", bi: 0, tag: 0, material: "fremd" }] };
+    const r = materialSektion({ ...FA_FREMD, weekTag: "x", bi: 0, d: 0 }, eig);
+    expect(r.sektion).toBe("B");
+    expect(r.sicher, "le jour l'a dit : le rangement est sûr").toBe(true);
+  });
+
+  it("sans marque de propriété, la position va en A mais N'EST PAS SÛRE", () => {
+    const r = materialSektion({ name: "Unbekanntes Teil", weekTag: "x", bi: 0, d: 0 }, null);
+    expect(r.sektion).toBe("A");
+    expect(r.sicher, "un rangement non prouvé se dit non prouvé").toBe(false);
+  });
+
+  it("le matériel d'un jour ANNULÉ ne se réclame pas au Lagerist (n°116)", () => {
+    // Le volet du Postfach garde la ligne visible et la marque `ohneAusgang` :
+    // c'est juste pour un dossier, et faux pour un SOLL. Personne sur le
+    // chantier, donc rien ne sort du Lager, donc rien n'était dû.
+    const w = woche("07.09-13.09.26", new Date(2026, 8, 7).toISOString(), [0, 1],
+      { mat: [{ tag: 0, name: "FA Normal", artikelId: "std-fa-normal", menge: "600", einheit: "m" },
+        { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" }] });
+    w.blocks[0].days[0].status = "Storniert";
+    const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
+    expect(b.material.length, "le dossier garde les deux lignes — il ne tait pas l'annulation").toBe(2);
+    const e = checklisteEntwurf(b, { akte: "AKTE-2026-0003" });
+    expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll,
+      "les 600 m du jour annulé ne sont pas réclamés").toBeNull();
+    expect(e.tabellen.a4.find((z) => z.nr === "A.4.4").soll,
+      "le jour qui a eu lieu, lui, compte").toBe("6 Stk");
+    expect(e.tabellen.einsatzdetails.some((d) => String(d.angabe).includes("FA Normal")),
+      "et la ligne annulée n'entre pas non plus aux détails").toBe(false);
+  });
+
+  it("un SOLL absent vaut NULL, jamais zéro — et deux unités ne s'additionnent pas", () => {
+    expect(sollText([]), "rien de prévu ≠ zéro prévu").toBeNull();
+    expect(sollText([{ menge: "600", einheit: "m" }, { menge: "6", einheit: "Stk" }]))
+      .toBe("600 m · 6 Stk");
+  });
+});
+
+// ============================================================
+describe("U3 · trois semaines, un seul dossier", () => {
+  it("la grappe retrouve ses trois Kästen par nom, A-Nummer et Projekt-Nr", () => {
+    const paare = gruppenKaesten(WEEKS, grappe());
+    expect(paare.length, "les trois semaines, pas une de plus").toBe(3);
+    expect(paare.map((p) => p.kasten.key)).toEqual(
+      ["03.08-09.08.26|0", "10.08-16.08.26|0", "24.08-30.08.26|0"]);
+  });
+
+  it("une grappe SANS clé ne ramasse rien — surtout pas tous les Kästen", () => {
+    expect(gruppenKaesten(WEEKS, { baustelle: "", namen: [], anrs: [], pnrs: [] })).toEqual([]);
+  });
+
+  it("les volets de toutes les semaines sont recousus en un seul dossier", () => {
+    const b = bund();
+    expect(b.wochen.length).toBe(3);
+    expect(b.ln.tage.length, "3 + 5 + 2 jours au volet LN").toBe(10);
+    expect(b.team.map((p) => p.name)).toEqual(["Anna Muster", "Bodo Muster", "Cem Muster"]);
+    expect(b.einsaetze.length, "trois personnes sur dix jours").toBe(30);
+  });
+
+  it("la période va du premier au dernier jour travaillé, trou compris", () => {
+    const b = bund();
+    expect(gabaritDatum(b.zeitraum.von)).toBe("03.08.2026");
+    expect(gabaritDatum(b.zeitraum.bis)).toBe("25.08.2026");
+  });
+
+  it("la propriété de la mesure se consolide, et la firme étrangère est nommée", () => {
+    const b = bund();
+    expect(b.eigentum.massnahme).toBe("fremd");
+    expect(b.eigentum.personal).toBe("josan");
+    expect(b.eigentum.firmen).toContain(FREMDFIRMA);
+    expect(hatFremdes(b.eigentum)).toBe(true);
+  });
+
+  it("un chantier sans aucune marque n'a PAS d'objet eigentum — null, pas {}", () => {
+    const w = woche("07.09-13.09.26", new Date(2026, 8, 7).toISOString(), [0], { eigentum: null });
+    const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
+    expect(b.eigentum, "absence ≠ objet vide").toBeNull();
+    expect(hatFremdes(b.eigentum)).toBe(false);
+  });
+});
+
+// ============================================================
+describe("U3 · l'annexe Personal", () => {
+  it("une ligne par personne et par horaire, avec ses intervalles compressés", () => {
+    const zeilen = personalAnlage(bund());
+    const anna = zeilen.filter((z) => z.mitarbeiter === "Anna Muster");
+    expect(anna.length, "un seul horaire, donc une seule ligne").toBe(1);
+    expect(anna[0].uhrzeit).toBe("07:00 - 19:00");
+    expect(anna[0].einsatzdatum, "les trois plages, le trou respecté")
+      .toBe("03.08. - 05.08., 10.08. - 14.08., 24.08. - 25.08.");
+    expect(anna[0].anz).toBe(1);
+  });
+
+  it("la Zweitfunktion se VOIT dans l'annexe, même si elle ne compte pas", () => {
+    const bodo = personalAnlage(bund()).find((z) => z.mitarbeiter === "Bodo Muster");
+    expect(bodo.funktion).toBe("200 ARB / 250 BE");
+  });
+
+  it("une ligne planifiée et non confirmée est MARQUÉE comme telle", () => {
+    const b = bund();
+    // MESURÉ, PAS SUPPOSÉ : sans état de confirmation chargé, la porte de la
+    // maison (`torBestaetigt`, woche.js l.100 : « if(!TOR) return true »)
+    // compte la Schicht comme confirmée — « Bestand geschützt ». La marque se
+    // mesure donc sur une Schicht que la maison DIT non confirmée.
+    const offen = { ...b, einsaetze: b.einsaetze.map((e) => ({ ...e, unbestaetigt: true })) };
+    const zeilen = personalAnlage(offen);
+    expect(zeilen.every((z) => z.status === PERSONAL_STATUS.GEPLANT_UNBESTAETIGT)).toBe(true);
+    expect(zeilen[0].statusLabel).toBe("geplant · nicht bestätigt");
+  });
+
+  it("sans constat, l'état par défaut est « offen » — jamais « durchgeführt »", () => {
+    expect(personalAnlage(bund()).every((z) => z.status === PERSONAL_STATUS.OFFEN)).toBe(true);
+  });
+
+  it("un constat positif de la Durchführung se lit tel quel", () => {
+    const b = bund();
+    const fait = { ...b, einsaetze: b.einsaetze.map((e) => ({ ...e, durchgefuehrt: true })) };
+    expect(personalAnlage(fait).every((z) => z.statusLabel === "durchgeführt")).toBe(true);
+  });
+
+  it("deux états sur les mêmes dates font DEUX lignes, jamais une moyenne", () => {
+    const b = bund();
+    const durch = (e) => (e.tag === 0 ? PERSONAL_STATUS.DURCHGEFUEHRT : PERSONAL_STATUS.OFFEN);
+    const zeilen = personalAnlage({ ...b, durchStatus: durch });
+    const anna = zeilen.filter((z) => z.mitarbeiter === "Anna Muster");
+    expect(anna.length, "les lundis d'un côté, le reste de l'autre").toBe(2);
+    expect(anna.map((z) => z.status).sort())
+      .toEqual([PERSONAL_STATUS.DURCHGEFUEHRT, PERSONAL_STATUS.OFFEN].sort());
+  });
+});
+
+// ============================================================
+describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
+  const entwurf = () => checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+
+  it("les 29 lignes de contrôle existent, et pas une case n'est posée", () => {
+    const e = entwurf();
+    const lignes = [...e.tabellen.a1, ...e.tabellen.a2, ...e.tabellen.a3, ...e.tabellen.a4,
+      ...e.tabellen.b1, ...e.tabellen.b2, ...e.tabellen.b3, ...e.tabellen.b4];
+    expect(lignes.length, "13 en A, 16 en B").toBe(OK_KAESTEN_ANZAHL);
+    expect(OK_KAESTEN_ANZAHL).toBe(29);
+    // Aucune ligne ne porte de champ `ok` : la case est une COLONNE du
+    // gabarit, dessinée vide par le moteur, et jamais une donnée.
+    expect(lignes.some((z) => "ok" in z), "aucune ligne ne porte un OK").toBe(false);
+    expect(lignes.map((z) => z.nr)).toEqual([
+      ...SEKTION_A.a1, ...SEKTION_A.a2, ...SEKTION_A.a3, ...SEKTION_A.a4,
+      ...SEKTION_B.b1, ...SEKTION_B.b2, ...SEKTION_B.b3, ...SEKTION_B.b4,
+    ]);
+  });
+
+  it("toutes les cellules IST sont NULLES, et la feuille dit pourquoi", () => {
+    const e = entwurf();
+    expect([...e.tabellen.a4, ...e.tabellen.b4].every((z) => z.ist === null)).toBe(true);
+    const ist = e.zuErgaenzen.find((z) => z.feld === "ist");
+    expect(ist.grund).toContain("Update 12");
+    expect(ist.grund, "une sortie de stock n'est pas une consommation").toContain("Lagerausgabe");
+  });
+
+  it("le manque des cases et des signatures est NOMMÉ, pas tu", () => {
+    const e = entwurf();
+    expect(e.zuErgaenzen.find((z) => z.feld === "ok").label).toContain("29");
+    expect(e.zuErgaenzen.find((z) => z.feld === "unterschriften").grund)
+      .toContain("Die App unterschreibt nicht");
+  });
+
+  it("aucun nom de signataire n'est proposé comme un fait", () => {
+    const e = entwurf();
+    const texte = JSON.stringify(e.felder) + JSON.stringify(e.tabellen);
+    for (const p of LEUTE) {
+      expect(texte.includes(`Einsatzleitung: ${p.name}`)).toBe(false);
+    }
+    expect(Object.keys(e.felder)).not.toContain("unterschrift");
+  });
+});
+
+// ============================================================
+describe("U3 · sections A et B reflètent chaque objet", () => {
+  it("le FA d'une autre société est en B.4.1, le Sh2 de la maison en section A", () => {
+    const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+    const b41 = e.tabellen.b4.find((z) => z.nr === "B.4.1");
+    expect(b41.soll, "600 m de FA, chez le tiers").toBe("600 m");
+    const a44 = e.tabellen.a4.find((z) => z.nr === "A.4.4");
+    expect(a44.material, "la ligne libre porte le nom de l'article").toBe("SH2 Scheibe");
+    expect(a44.soll).toBe("6 Stk");
+    // …et le FA n'est PAS aussi en A.4.1 : un objet, une section.
+    expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll).toBeNull();
+  });
+
+  it("la firme étrangère connue entre en B.2.1 ; inconnue, elle reste à renseigner", () => {
+    const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+    expect(e.tabellen.b2.find((z) => z.nr === "B.2.1").angabe).toBe(FREMDFIRMA);
+
+    const sansNom = WEEKS.map((w) => {
+      const c = JSON.parse(JSON.stringify(w));
+      for (const d of c.blocks[0].days) if (d && d.z && d.z.eigentum) delete d.z.eigentum.firma;
+      return c;
+    });
+    const b2 = postfachDerGruppe(sansNom, checklisteGrappen({ weeks: sansNom })[0]);
+    const e2 = checklisteEntwurf(b2, { akte: "AKTE-2026-0002" });
+    expect(e2.tabellen.b2.find((z) => z.nr === "B.2.1").angabe,
+      "jamais « Josan » par défaut").toBeNull();
+    const manque = e2.zuErgaenzen.find((z) => z.label.includes("Fremdfirma"));
+    expect(manque.pflicht, "une fiche qui tait le tiers ne sort pas").toBe(true);
+  });
+
+  it("le personnel de JOSAN reste en section A, même sur une mesure étrangère", () => {
+    const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+    expect(e.tabellen.a2.find((z) => z.nr === "A.2.1").angabe).toBe("Personal-Anlage");
+    expect(e.tabellen.personal.length, "les trois salariés de la maison").toBe(3);
+    expect(e.tabellen.b2.find((z) => z.nr === "B.2.2").angabe,
+      "le lieu est commun aux deux entreprises").toBe(NAME);
+  });
+
+  it("le SiPla du Zusatz alimente A.3.2 ; le LN écrit son ÉTAT, pas un numéro", () => {
+    const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+    expect(e.tabellen.a3.find((z) => z.nr === "A.3.2").angabe).toBe("SIPLA-MUSTER-7");
+    expect(e.tabellen.a3.find((z) => z.nr === "A.3.3").angabe).toContain("fehlt");
+    expect(e.tabellen.a3.find((z) => z.nr === "A.3.1").angabe, "Betra n'a aucune source").toBeNull();
+  });
+});
+
+// ============================================================
+describe("U3 · le brouillon porte la version qu'il suit", () => {
+  it("le modèle, sa version et sa source sont dits — le PDF vierge, pas le DOCX", () => {
+    const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
+    expect(e.vorlage).toBe(CHECKLISTE_VORLAGE);
+    expect(e.vorlageVersion).toBe(CHECKLISTE_VORLAGE_VERSION);
+    expect(CHECKLISTE_QUELLE).toContain("TEMPLATE_LEER");
+    expect(checklisteGabarit().quelle).toBe(CHECKLISTE_QUELLE);
+  });
+
+  it("l'année de l'annexe se LIT des dates ; deux années n'en fabriquent pas une", () => {
+    expect(checklisteGabarit(2026).abschnitte.find((a) => a.tabelle === "personal")
+      .spalten.find((s) => s.feld === "einsatzdatum").label).toBe("Einsatzdatum 2026");
+    expect(checklisteGabarit(null).abschnitte.find((a) => a.tabelle === "personal")
+      .spalten.find((s) => s.feld === "einsatzdatum").label).toBe("Einsatzdatum");
+  });
+
+  it("la colonne OK du gabarit est une colonne de CASES", () => {
+    for (const a of checklisteGabarit().abschnitte.filter((x) => x.art === "tabelle" && /^[ab][1-4]$/.test(x.tabelle))) {
+      const ok = a.spalten[a.spalten.length - 1];
+      expect(ok.feld, a.tabelle).toBe("ok");
+      expect(ok.art, a.tabelle).toBe("kasten");
+    }
+  });
+});
+
+// ============================================================
+describe("U3 · le rapprochement se montre, il ne se tranche pas", () => {
+  it("sans dossier ouvert, l'état le dit — et aucune AKTE n'est inventée", () => {
+    const r = checklisteAbgleich(normAktenRegister(null), grappe());
+    expect(r.stand).toBe(ABGLEICH.OHNE_AKTE);
+    expect(r.akte).toBeNull();
+  });
+
+  it("un dossier consolidé se retrouve, et l'entrée du brouillon le porte", () => {
+    const k = akteKonsolidieren(normAktenRegister(null), { gruppe: grappe(), kunde: KUNDE, jahr: "2026" });
+    const r = checklisteAbgleich(k.register, grappe());
+    expect(r.stand).toBe(ABGLEICH.OK);
+    expect(r.akte.nummer).toBe("AKTE-2026-0001");
+    const e = checklisteEntwurf(bund(), { akte: r.akte.nummer });
+    expect(e.felder.akte.wert).toBe("AKTE-2026-0001");
+    expect(e.felder.akte.schicht, "un numéro opposable est une preuve, pas un plan").toBe("beleg");
+  });
+
+  it("deux dossiers touchés : le cas est rendu AMBIGU, rien n'est fusionné", () => {
+    let reg = normAktenRegister(null);
+    reg = akteKonsolidieren(reg, { gruppe: { baustelle: NAME, namen: [NAME] }, jahr: "2026" }).register;
+    reg = akteKonsolidieren(reg, { gruppe: { baustelle: "Andere", namen: ["Andere"], anrs: [ANR] }, jahr: "2026" }).register;
+    const r = checklisteAbgleich(reg, grappe());
+    expect(r.stand).toBe(ABGLEICH.MEHRDEUTIG);
+    expect(r.nummern.length).toBe(2);
+    expect(r.akte, "un rapprochement ambigu ne choisit pas").toBeNull();
+  });
+
+  it("« jamais consulté » et « consulté, rien trouvé » ne se confondent pas", () => {
+    const k = akteKonsolidieren(normAktenRegister(null), { gruppe: grappe(), jahr: "2026" });
+    expect(checklisteAbgleich(k.register, grappe(), null).projektBekannt,
+      "null : la liste des projets n'a pas été donnée").toBeNull();
+    expect(checklisteAbgleich(k.register, grappe(), []).stand,
+      "[] : elle l'a été, et le projet n'y est pas").toBe(ABGLEICH.OHNE_PROJEKT);
+    expect(checklisteAbgleich(k.register, grappe(), [{ pnr: "", anrs: [ANR] }]).stand).toBe(ABGLEICH.OK);
+  });
+});
+
+// ============================================================
+describe("U3 · un manque obligatoire ferme la porte de la sortie", () => {
+  it("sans titre de chantier, la fiche ne sort pas — et le motif est écrit", () => {
+    const w = woche("07.09-13.09.26", new Date(2026, 8, 7).toISOString(), [0], { titel: "" });
+    // Sans titre, le bloc garde son A-Nummer : la grappe existe encore.
+    const g = checklisteGrappen({ weeks: [w] })[0];
+    const e = checklisteEntwurf(postfachDerGruppe([w], g), { akte: null });
+    const pflicht = e.zuErgaenzen.filter((z) => z.pflicht).map((z) => z.feld);
+    expect(pflicht, "le nom du chantier").toContain("baustelle");
+    expect(pflicht, "le numéro de dossier").toContain("akte");
+    expect(e.zuErgaenzen.find((z) => z.feld === "baustelle").grund).toContain("Disposition");
+  });
+});

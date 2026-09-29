@@ -249,6 +249,16 @@ export async function messeDokumentPdf(gabarit, dokument, { querformat = false }
       }
       for (const r of zeilenRoh) {
         const zellen = spalten.map((c, i) => {
+          // 29.09.2026 · UPDATE 3 — LA COLONNE « OK » EST UNE COLONNE DE CASES.
+          // La Checkliste D3 porte 29 lignes de contrôle et une case par ligne.
+          // Sans cette porte, la cellule vide se lisait comme une valeur
+          // manquante et le moteur imprimait « zu ergänzen » 29 fois — un
+          // manque annoncé là où le gabarit demande un carré vide que SEUL un
+          // humain remplit, à la main, hors de l'application. La case ne porte
+          // donc aucun texte, ne déborde jamais, et rien ne la coche.
+          if (txt(c.art) === "kasten") {
+            return { text: "", zeilen: [""], ausrichtung: "left", unbekannt: false, kasten: true };
+          }
           const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
           const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
           const max = breiten[i] - 8;
@@ -459,6 +469,15 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
       doc.line(RAND, b.y + b.hoehe - 1, RAND + plan.inhaltW, b.y + b.hoehe - 1);
       let x = RAND;
       b.zellen.forEach((z, i) => {
+        if (z.kasten) {
+          // Le même carré vide que `art: "kasten"` plus haut, et la même
+          // règle : le trait, rien dedans.
+          doc.setDrawColor(...rgb(FARBEN.slate2));
+          doc.setLineWidth(0.7);
+          doc.rect(x + 4, b.y + 1, 9, 9);
+          x += b.breiten[i];
+          return;
+        }
         setze(FS.wert, false, z.unbekannt ? FARBEN.amber : FARBEN.ink);
         const rechts = z.ausrichtung === "right";
         doc.text(z.zeilen, rechts ? x + b.breiten[i] - 4 : x + 4, b.y + 9, rechts ? { align: "right" } : undefined);
