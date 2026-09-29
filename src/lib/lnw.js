@@ -79,7 +79,7 @@ import {
   LNW_FWD, LNW_INFRAGO, istMusterTyp,
   PERIODE_STANDARD, PERIODE_ISO_WOCHE, PERIODE_HALBMONAT,
   periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
-  AUSFALL_REGULAER, PERIODIZITAETEN,
+  AUSFALL_REGULAER, AUSFALL_ART_LABEL, PERIODIZITAETEN,
 } from "./kunden.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -115,6 +115,8 @@ export const LNW_REFUS = {
   kein_muster: "Für diesen LNW-Typ hinterlegt das Haus kein Muster",
   keine_tage: "Kein Zeitraum — ohne Datum gibt es keine Zeile",
   keine_zeilen: "Für diesen Zeitraum gibt es keine Einsätze",
+  kein_empfaenger: "Kein Sakra und keine benannte Verantwortung — bitte Empfänger wählen",
+  nicht_zum_auftraggeber: "Dieser Entwurf trägt geplante Zeiten und geht nicht an den Auftraggeber",
 };
 
 const refusLnw = (code, extra) => ({ code, text: LNW_REFUS[code] || LNW_REFUS.kein_muster, ...(extra || {}) });
@@ -329,7 +331,7 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null } 
 
   const bemerkung = [
     geplant ? "geplant" : "",
-    aus.art === AUSFALL_REGULAER ? "" : `Ausfall (${aus.art})`,
+    AUSFALL_ART_LABEL[aus.art] || "",
   ].filter(Boolean).join(" · ");
 
   return {
@@ -407,46 +409,55 @@ export function lnwDarfZumKunden(zeilen) {
 //  le papier (`Einschalt-` / `stellen`) est donc écrit ici AVEC sa coupure :
 //  c'est le Wortlaut de l'imprimé, et c'est aussi ce qui le fait tenir.
 // ------------------------------------------------------------
+//  LES POIDS SONT MESURÉS, PAS ESTIMÉS. Chacun vaut le plus long mot
+//  insécable de sa colonne — libellé en gras 8 pt ou contenu en 8,5 pt, le
+//  plus large des deux — plus les 8 pt de gouttière du moteur, puis un peu
+//  d'air. La somme des minima vaut 708 pt côté FWD et 732 pt côté InfraGO,
+//  pour 766 pt de largeur utile en A4 paysage : c'est serré, et c'est pour
+//  cela que `messeDokumentPdf` est jouée AVANT le tracé dans le banc de
+//  chaîne. Le premier essai a d'ailleurs rougi sur `Datum` — « 13.09.2026 »
+//  voulait 42,2 pt et n'en recevait que 35,1. C'est exactement le n°452, pris
+//  cette fois avant que la feuille parte.
 const FWD_SPALTEN = [
-  { feld: "tagFwd", label: "Tag\nDatum /\nAbkürz.", gewicht: 30 },
-  { feld: "name", label: "Mitarbeiter\n(Name, Vorname)\nin Druckbuchstaben", gewicht: 80 },
-  { feld: "personalnr", label: "Personal-\nnummer", gewicht: 52 },
-  { feld: "taetigkeit", label: "beschäftigt\nals", gewicht: 56 },
-  { feld: "von", label: "von\nUhrzeit", gewicht: 34 },
-  { feld: "bis", label: "bis\nUhrzeit", gewicht: 34 },
-  { feld: "pause", label: "Pause\nStd./Min", gewicht: 38, ausrichtung: "right" },
-  { feld: "mfw", label: "Betriebs-\nzeit MFW\nh", gewicht: 50, ausrichtung: "right" },
+  { feld: "tagFwd", label: "Tag\nDatum /\nAbkürz.", gewicht: 42 },
+  { feld: "name", label: "Mitarbeiter\n(Name, Vorname)\nin Druckbuchstaben", gewicht: 88 },
+  { feld: "personalnr", label: "Personal-\nnummer", gewicht: 48 },
+  { feld: "taetigkeit", label: "beschäftigt\nals", gewicht: 55 },
+  { feld: "von", label: "von\nUhrzeit", gewicht: 38 },
+  { feld: "bis", label: "bis\nUhrzeit", gewicht: 38 },
+  { feld: "pause", label: "Pause\nStd./Min", gewicht: 42, ausrichtung: "right" },
+  { feld: "mfw", label: "Betriebs-\nzeit MFW\nh", gewicht: 48, ausrichtung: "right" },
   { feld: "einschaltstellen", label: "Einschalt-\nstellen\nSt", gewicht: 50, ausrichtung: "right" },
-  { feld: "handeinschalter", label: "Handein-\nschalter\nSt", gewicht: 50, ausrichtung: "right" },
-  { feld: "baustellenlaenge", label: "Baustellen-\nlänge\nm", gewicht: 52, ausrichtung: "right" },
+  { feld: "handeinschalter", label: "Handein-\nschalter\nSt", gewicht: 48, ausrichtung: "right" },
+  { feld: "baustellenlaenge", label: "Baustellen-\nlänge\nm", gewicht: 55, ausrichtung: "right" },
   { feld: "sh2", label: "Sh2 -\nScheiben\nSt", gewicht: 48, ausrichtung: "right" },
-  { feld: "warngeber", label: "Warngeber\nSt", gewicht: 50, ausrichtung: "right" },
-  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 58 },
-  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 58 },
+  { feld: "warngeber", label: "Warngeber\nSt", gewicht: 54, ausrichtung: "right" },
+  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 66 },
+  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56 },
 ];
 
 const INFRAGO_SPALTEN = [
-  { feld: "nr", label: "Nr", gewicht: 16, ausrichtung: "right" },
-  { feld: "name", label: "Name /\nMitarbeiter", gewicht: 76 },
-  { feld: "datumLang", label: "Datum", gewicht: 44 },
-  { feld: "tag", label: "Tag", gewicht: 24 },
-  { feld: "von", label: "von\nStd. / Min.", gewicht: 34 },
-  { feld: "bis", label: "bis\nStd. / Min.", gewicht: 34 },
-  { feld: "pause", label: "Pause\nMin.", gewicht: 32, ausrichtung: "right" },
-  { feld: "taetigkeit", label: "Tätigkeit", gewicht: 48 },
-  { feld: "gsmr", label: "GSMR", gewicht: 48, ausrichtung: "right" },
-  { feld: "wgh", label: "WGH", gewicht: 48, ausrichtung: "right" },
-  { feld: "eg", label: "EG", gewicht: 48, ausrichtung: "right" },
-  { feld: "eb", label: "EB", gewicht: 48, ausrichtung: "right" },
-  { feld: "sh2", label: "Sh2", gewicht: 48, ausrichtung: "right" },
-  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 48, ausrichtung: "right" },
-  { feld: "svs", label: "SVS", gewicht: 22, ausrichtung: "right" },
-  { feld: "nk", label: "NK", gewicht: 22, ausrichtung: "right" },
-  { feld: "uez", label: "ÜZ", gewicht: 22, ausrichtung: "right" },
-  { feld: "nz", label: "NZ", gewicht: 22, ausrichtung: "right" },
-  { feld: "sz", label: "SZ", gewicht: 22, ausrichtung: "right" },
-  { feld: "fz", label: "FZ", gewicht: 22, ausrichtung: "right" },
-  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 54 },
+  { feld: "nr", label: "Nr", gewicht: 18, ausrichtung: "right" },
+  { feld: "name", label: "Name /\nMitarbeiter", gewicht: 80 },
+  { feld: "datumLang", label: "Datum", gewicht: 53 },
+  { feld: "tag", label: "Tag", gewicht: 23 },
+  { feld: "von", label: "von\nStd. / Min.", gewicht: 30 },
+  { feld: "bis", label: "bis\nStd. / Min.", gewicht: 30 },
+  { feld: "pause", label: "Pause\nMin.", gewicht: 33, ausrichtung: "right" },
+  { feld: "taetigkeit", label: "Tätigkeit", gewicht: 42 },
+  { feld: "gsmr", label: "GSMR", gewicht: 45, ausrichtung: "right" },
+  { feld: "wgh", label: "WGH", gewicht: 45, ausrichtung: "right" },
+  { feld: "eg", label: "EG", gewicht: 45, ausrichtung: "right" },
+  { feld: "eb", label: "EB", gewicht: 45, ausrichtung: "right" },
+  { feld: "sh2", label: "Sh2", gewicht: 45, ausrichtung: "right" },
+  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right" },
+  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right" },
+  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right" },
+  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right" },
+  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right" },
+  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right" },
+  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right" },
+  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 64 },
 ];
 
 /** Les champs de gestion répétés sur CHAQUE feuille (relevé §1.2 et §2.2).
@@ -788,6 +799,28 @@ export function lnwVorbereiten({
     vorbereitungen.push({ periode: p, ...r });
   }
   return { vorbereitungen, perioden, periodizitaet: per, refus: null };
+}
+
+/**
+ *  À QUI LA PRÉPARATION PART — et le refus quand personne n'est désigné.
+ *
+ *  Le concept : « absence du Sakra = aucune transmission silencieuse ». La
+ *  doctrine du LN-Management (§114 du Wortlaut) fait, elle, tomber un LN
+ *  manquant sur TOUTE l'équipe quand la Schicht n'a pas de Sakra — c'est bon
+ *  pour une relance, c'est faux pour un justificatif à faire signer : la
+ *  feuille partirait à cinq personnes dont aucune n'a mandat de la signer.
+ *  Ici, donc, un seul destinataire nommé, ou un refus qui demande à choisir.
+ *
+ *  Rend `{ ziele, quelle, refus }`. `quelle` vaut `"sakra"` ou `"benannt"` —
+ *  l'écran montre laquelle, pour que personne ne croie que l'application a
+ *  choisi à sa place.
+ */
+export function lnwEmpfaenger({ sakra = "", verantwortlich = "" } = {}) {
+  const benannt = txt(verantwortlich);
+  if (benannt) return { ziele: [benannt], quelle: "benannt", refus: null };
+  const s = txt(sakra);
+  if (s) return { ziele: [s], quelle: "sakra", refus: null };
+  return { ziele: [], quelle: null, refus: refusLnw("kein_empfaenger") };
 }
 
 export { ZU_ERGAENZEN_TEXT };

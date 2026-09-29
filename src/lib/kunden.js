@@ -429,6 +429,18 @@ export const AUSFALL_UNBEZAHLT = "ausfall_unbezahlt";
 export const AUSFALL_OFFEN = "ausfall_offen";
 export const AUSFALL_STORNIERT = "storniert";
 
+/** Ce qu'un DOCUMENT écrit — jamais le nom interne de l'état. Le mot que
+ *  `statusWirkung` (`lib/lohn.js`) emploie déjà à l'écran, pas `ausfall_bezahlt`
+ *  qui est une clé de code : une pièce contractuelle ne montre pas la
+ *  plomberie de l'application à son destinataire. */
+export const AUSFALL_ART_LABEL = {
+  [AUSFALL_REGULAER]: "",
+  [AUSFALL_BEZAHLT]: "Ausfall · bezahlt",
+  [AUSFALL_UNBEZAHLT]: "Ausfall · unbezahlt",
+  [AUSFALL_OFFEN]: "Ausfall · offen",
+  [AUSFALL_STORNIERT]: "Storniert",
+};
+
 /** La NATURE d'une journée, lue du statut de la Schicht tel que le plan
  *  l'écrit (`lib/lohn.js#statusWirkung` connaît les mêmes quatre chaînes). */
 export function ausfallArt(status) {
