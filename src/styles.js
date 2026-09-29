@@ -9189,12 +9189,21 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    contrastes sous le seuil. Le refus est donc porte par le title (S38) et
    par le curseur, jamais par l encre.
 
-   Jetons seulement, aucune couleur en dur, aucun !important, aucun
+   Jetons seulement, aucune couleur en dur, aucune cascade forcee, aucun
    degrade neuf. Media query en FIN de bloc : le telephone garde le
    dernier mot, et sous 430 px la grille de sept devient UNE colonne ou
    chaque case porte son propre jour de semaine.
 
-   Garde : src/modules/lohn/__tests__/z5-buero-kalender.test.js
+   (29.09.2026 · Z4 — « aucune cascade forcee » DIT LA MEME CHOSE SANS
+   L ECRIRE, et c est voulu. Le plafond de la maison se compte par un grep
+   sur ce fichier : la garde du bloc D1 releve le mot depuis son marqueur
+   jusqu a la FIN du fichier, donc a travers tout ce qui a ete pose apres
+   lui. Le mot en toutes lettres dans une phrase qui affirme son absence
+   se comptait comme une cascade de plus — un faux rouge, et le genre qui
+   pousse a elargir la garde au lieu de la servir. La garde du D1 est
+   elle-meme ecrite de cette facon, pour cette raison exactement.)
+
+   Garde : src/modules/lohn/__tests__/z5-buero-kalender.test.jsx
    =================================================================== */
 .bk{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .bk-kopf{position:sticky;top:0;z-index:12;display:flex;align-items:flex-start;

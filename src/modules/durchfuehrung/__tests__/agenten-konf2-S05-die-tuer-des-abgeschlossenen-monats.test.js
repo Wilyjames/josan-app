@@ -246,15 +246,24 @@ describe("S05 KONF2 ③ — l'écran porte bien le nouvel ordre", () => {
 });
 
 describe("S05 KONF2 ④ — la troisième porte : la Meldung du Sakra", () => {
-  // 29.09.2026 · Z4 — LA FENÊTRE S'ÉLARGIT, L'EXIGENCE NE BOUGE PAS. Elle
-  // comptait 2 400 caractères ; le bloc du Sakra en a gagné huit lignes de
-  // commentaire (le troisième argument de `mutiereAnwesen`, qui donne enfin
+  // 29.09.2026 · Z4 — LA FENÊTRE SE FERME SUR UNE BORNE, PLUS SUR UN NOMBRE.
+  // Elle comptait 2 400 caractères ; le bloc du Sakra en a gagné huit lignes
+  // de commentaire (le troisième argument de `mutiereAnwesen`, qui donne enfin
   // son équipe et son jour à `sakraFehler`), et la ligne cherchée est tombée
-  // hors du cadre. Une fenêtre trop courte ne prouve pas que le code est
-  // juste : elle interdit d'écrire un mot de plus. Les deux assertions qui
-  // suivent sont INCHANGÉES — c'est le cadre qui laisse voir le bloc entier.
-  const TEAM = APP.slice(APP.indexOf("Team melden (Sakra):"),
-    APP.indexOf("Team melden (Sakra):") + 4200);
+  // hors du cadre. L'élargir à 4 200 aurait seulement repoussé le jour où le
+  // même banc rougira sur un code juste : un nombre ne décrit pas un bloc, il
+  // décrit sa taille le jour où on l'a mesuré. Les deux bornes sont donc des
+  // ANCRES — le titre du bloc, et le premier élément qui le suit à l'écran —,
+  // et toutes deux sont VÉRIFIÉES : `slice(a, -1)` rendrait tout le fichier,
+  // donc un vert qui trouve forcément ce qu'il cherche. Les assertions qui
+  // suivent sont INCHANGÉES. (Même correction dans `agenten-e38`, même bloc.)
+  const TEAM_VON = APP.indexOf("Team melden (Sakra):");
+  const TEAM_BIS = APP.indexOf('data-testid="mc-ln-nachweis"', TEAM_VON);
+  if (TEAM_VON < 0 || TEAM_BIS <= TEAM_VON) {
+    throw new Error("Bloc « Team melden (Sakra) » introuvable dans App.jsx : "
+      + `début=${TEAM_VON}, fin=${TEAM_BIS}. Le banc refuse de mesurer une fenêtre fausse.`);
+  }
+  const TEAM = APP.slice(TEAM_VON, TEAM_BIS);
 
   // 29.09.2026 · Z3 (clause 226) — LE FAIT PROUVÉ NE CHANGE PAS, LA PREUVE
   // DEVIENT MEILLEURE. Cette assertion épinglait la clé de `klaerung.js` par
