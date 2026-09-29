@@ -51,6 +51,7 @@ import {
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../lib/woche.js";
 import { zusatzNormalisieren as zusatzNormalisierenModul, istLeererZusatz } from "../modules/einsatzsteuerung/zusatz.js";
 import { exportWorkbook, parseWorkbook } from "../lib/excel.js";
+import { weekToRows, rowsToWeek } from "../data/repositories/planung.js";
 
 // Le cas des manuels, mot pour mot : Hanau, A746331, materiel commande du 15
 // au 20.06.2026. Les fixtures sont INVENTEES et ne portent aucune donnee
@@ -650,7 +651,66 @@ describe("⑫ l'aller-retour Excel : le classeur porte les trois niveaux", () =>
   });
 });
 
-describe("⑬ l'aperçu de la ligne de la Sakra, et ce qu'il refuse de taire", () => {
+describe("⑬ l'aller-retour par les TABLES P1 : le second chemin ne perd rien", () => {
+  // LE CHEMIN QUE PERSONNE NE REGARDE. `packWeek` n'est pas le seul
+  // enregistrement de la semaine : les tables P1 ont leur PROPRE sidecar
+  // (`weekToRows` / `rowsToWeek`), et il recopie champ par champ. Un champ
+  // neuf ajouté au seul `packWeek` serait donc parti en silence dès qu'une
+  // semaine passe par le backend — le motif exact de la note « U0.1 » de ce
+  // fichier, qui raconte le même défaut sur `maId`.
+  const WOCHE = "15.06-21.06.26";
+  const welt = () => {
+    const b = emptyBlock();
+    b.titles = Array(7).fill("Hanau");
+    b.nachweis = nachweisNormalisieren({
+      kunde: "DB InfraGO AG", vorlage: VORLAGE.INFRAGO,
+      kopf: { anr: "A746331" }, material: [bestellung()],
+    });
+    b.days[0].uhrzeit = "22:00-06:30";
+    b.days[0].z = { lnw: { sakra: "p2", gemeldet: [{ artikel: "sh2", menge: 8 }] } };
+    b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (
+      d === 0 ? { funktion: "150 SA", gemeldet: "Beispiel, Chris", abgerechnet: "", auto: "", lnwBuchstabe: "C" }
+        : { funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+    return { tag: WOCHE, monday: "2026-06-15T00:00:00.000Z", blocks: [b] };
+  };
+
+  it("le Nachweis du Kasten, le lnw du jour et la lettre traversent les tables", () => {
+    const { schichten } = weekToRows(welt());
+    const w = rowsToWeek(WOCHE, schichten);
+    expect(w.blocks[0].nachweis).toMatchObject({
+      kunde: "DB InfraGO AG", vorlage: VORLAGE.INFRAGO,
+    });
+    expect(w.blocks[0].nachweis.material[0]).toMatchObject({ artikel: "sh2", menge: 2, von: VON });
+    expect(w.blocks[0].days[0].z.lnw).toMatchObject({ sakra: "p2", gemeldet: [{ artikel: "sh2", menge: 8 }] });
+    expect(w.blocks[0].pers[0].perDay[0].lnwBuchstabe).toBe("C");
+  });
+
+  it("une semaine SANS rien de tout cela écrit la même colonne `notiz` qu'avant", () => {
+    const d = welt();
+    delete d.blocks[0].nachweis;
+    delete d.blocks[0].days[0].z;
+    d.blocks[0].pers[0].perDay[0] = { funktion: "150 SA", gemeldet: "Beispiel, Chris", abgerechnet: "", auto: "" };
+    const { schichten } = weekToRows(d);
+    const sidecar = JSON.parse(schichten[0].notiz).v2kv;
+    expect(Object.prototype.hasOwnProperty.call(sidecar, "nw")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(sidecar, "z")).toBe(false);
+    expect(sidecar.p[0]).toHaveLength(4);
+    const w = rowsToWeek(WOCHE, schichten);
+    expect(w.blocks[0].nachweis).toBeUndefined();
+    expect(w.blocks[0].pers[0].perDay[0].lnwBuchstabe).toBeUndefined();
+  });
+
+  it("une lettre hors catalogue est EFFACÉE par les tables, pas rabattue", () => {
+    const { schichten } = weekToRows(welt());
+    const sidecar = JSON.parse(schichten[0].notiz).v2kv;
+    sidecar.p[0][7] = "CA";
+    schichten[0].notiz = JSON.stringify({ v2kv: sidecar });
+    const w = rowsToWeek(WOCHE, schichten);
+    expect(w.blocks[0].pers[0].perDay[0].lnwBuchstabe).toBeUndefined();
+  });
+});
+
+describe("⑭ l'aperçu de la ligne de la Sakra, et ce qu'il refuse de taire", () => {
   const n = nachweisNormalisieren({
     kunde: "DB InfraGO AG", vorlage: VORLAGE.INFRAGO,
     kopf: { anr: "A746331", ort: "Hanau" },
