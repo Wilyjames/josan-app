@@ -4142,7 +4142,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
      un bloc ≤1020px écrit PLUS BAS dans ce fichier la ramenait à
      42 : la cascade avait le dernier mot, pas l'intention). */
   .side-close{width:44px;height:44px}
-  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
+  /* 29.09.2026 — 52 et non 44 : ce sont les CONTENANTS de la cible, pas la
+     cible. Le bouton de taille fait 44, son boitier ajoute 3 px de
+     rembourrage et 1 px de liseré de chaque cote. Ecrire 44 ici laissait
+     la cible deborder de son cadre — et cette ligne-ci, ecrite plus BAS
+     que celle du bloc 820 px, avait le dernier mot (meme piege que le 42
+     signale quatre lignes plus haut). */
+  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:52px}
   .side-foot .lang-sel{min-height:44px}
   .side-foot .side-out{min-height:44px}
 
@@ -5899,7 +5905,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:820px){
  .demo-exit{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
  .side-close{width:44px;height:44px}
- .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
+ /* 29.09.2026 — 52 : voir la note du bloc precedent. Le contenant porte la
+    cible de 44 plus son rembourrage et ses lisères. */
+ .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:52px}
  .side-foot .lang-sel{min-height:44px}
  .side-foot .side-out{min-height:44px}
 }
