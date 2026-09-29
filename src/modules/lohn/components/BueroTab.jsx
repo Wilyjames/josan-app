@@ -542,7 +542,13 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
           {/* ---------- Le calendrier du mois (update 17 bis) ---------- */}
           {darfBuchen && !geschlossen && erfassungsArt === "kalender" &&
             <div className="uk-karte no-print" data-anker="buero-kalender-karte" style={{ marginTop: 10 }}>
-              <BueroKalender monat={monat} sd={sd} bkonfig={bkonfig} liste={liste}
+              {/* `null` ≠ `[]` : tant que la lecture n'a pas rendu, le
+                  calendrier ne doit pas croire que le mois est vierge — il
+                  reposerait une journée par-dessus celle qui existe. Le
+                  tableau d'en dessous, lui, rend légitimement une liste vide
+                  pendant ce temps : il MONTRE, il n'écrit pas. */}
+              <BueroKalender monat={monat} sd={sd} bkonfig={bkonfig}
+                liste={q.data ? liste : null}
                 geschlossen={geschlossen} darfBuchen={darfBuchen} wer={wer} toast={toast} />
             </div>}
 

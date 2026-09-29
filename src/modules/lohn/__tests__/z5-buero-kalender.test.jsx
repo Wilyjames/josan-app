@@ -650,6 +650,23 @@ describe("Z5 · KETTE ③ — l'écran", () => {
     expect(rendre({}, [])).toContain("bk-gitter");
   });
 
+  it("`null` ≠ `[]` — les Büro-Tage non lus : aucune grille, et la raison écrite", () => {
+    // LE SECOND PIÈGE DE LA MÊME FAMILLE, et le plus cher. Une liste vide lue
+    // comme « rien n'est saisi » ferait reposer une journée PAR-DESSUS celle
+    // qui existe : le mois porterait deux fois les mêmes heures.
+    const html = rendre({ liste: null });
+    expect(html, "on ne dessine pas un mois dont on ignore ce qu'il porte déjà")
+      .not.toContain("bk-gitter");
+    expect(html).toContain("empty-grund");
+    expect(html).toContain("doppelt geschrieben");
+    expect(html, "pas de porte sans mois").not.toContain('class="btn-prim"');
+    // TÉMOIN POSITIF : une VRAIE lecture qui ne rend rien dessine la grille —
+    // le banc distingue donc « pas encore lu » de « aucune écriture ».
+    const vide = rendre({ liste: [] });
+    expect(vide).toContain("bk-gitter");
+    expect(vide, "et les 22 jours ouvrés y sont proposés").toMatch(/Monat übernehmen/);
+  });
+
   it("un jour d'absence EXPLIQUE ses zéro heures au lieu de les laisser deviner", () => {
     const html = rendre();
     const feier = (html.match(/<button[^>]*data-datum="2026-10-05"[^>]*>/) || [])[0] || "";
@@ -870,6 +887,8 @@ describe("Z5 · KETTE ⑤ — chaque zone et chaque geste porte son ancre stable
   it("les états vides et les avertissements portent aussi leur ancre", () => {
     expect(ankerVon(rendre({}, null)).has("bk-leer-antraege"),
       "Anträge non lus : l'état vide se vise").toBe(true);
+    expect(ankerVon(rendre({ liste: null })).has("bk-leer-eintraege"),
+      "Büro-Tage non lus : l'état vide se vise aussi").toBe(true);
     expect(ankerVon(rendre({ sd: { mitarbeiter: [], zuschlaege: { feiertage: [] } }, bkonfig: {} }))
       .has("bk-leer-mitarbeiter"), "aucune personne choisie").toBe(true);
     expect(ankerVon(rendre({ bkonfig: { [MA]: { modus: "stunden" } } })).has("bk-fehlt-soll_pro_tag"),

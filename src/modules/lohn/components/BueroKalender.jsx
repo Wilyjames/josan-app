@@ -27,11 +27,18 @@
 //     contient. Ce qui colore la case, c'est le FOCUS et la sélection — des
 //     états d'interaction, pas des faits.
 //
-//  LE PIÈGE QUE CET ÉCRAN REFUSE DE TOMBER : `null` n'est pas `[]`. Tant que
-//  les Anträge n'ont pas été LUS, on ne sait pas si un jour est un Urlaub
-//  approuvé. Proposer « nach Vertrag » sur ce doute-là écrirait une journée
-//  de travail sur un congé. L'écran attend, il le dit, et sa porte reste
-//  fermée avec son motif.
+//  LE PIÈGE QUE CET ÉCRAN REFUSE DE TOMBER : `null` n'est pas `[]`. Il se
+//  présente DEUX fois, et les deux coûtent de l'argent.
+//   · Tant que les Anträge n'ont pas été LUS, on ne sait pas si un jour est
+//     un Urlaub approuvé. Proposer « nach Vertrag » sur ce doute-là écrirait
+//     une journée de travail sur un congé, et le jour serait payé deux fois.
+//   · Tant que les écritures `state:buero` du mois n'ont pas été LUES, on ne
+//     sait pas quels jours sont déjà saisis. Une liste vide lue comme « rien
+//     n'est saisi » ferait reposer une journée par-dessus celle qui existe,
+//     et le mois porterait deux fois les mêmes heures.
+//  Dans les deux cas l'écran attend, il DIT ce qu'il attend, et sa porte
+//  reste fermée avec son motif. `liste` vaut donc `null` par défaut : une
+//  valeur absente ne doit jamais réveiller un `[]` qui ment.
 //
 //  Mobile : une colonne sous 430 px (chaque case porte alors sa date en
 //  clair), en-tête collant, actions au pouce, cibles 44 px, aucun
@@ -71,7 +78,7 @@ const TON = {
 };
 
 
-export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
+export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
   geschlossen = false, darfBuchen = true, wer = "Lohnbüro", toast }) {
   const [maWahl, setMaWahl] = useState("");
   // Les clics de la session : `{ [datum]: { art, halb, grund } }`. Une case
@@ -86,6 +93,10 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   // pas s'il existe un Urlaub approuvé sur ce mois (voir l'en-tête).
   const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
   const antraege = Array.isArray(antraegeQ.data) ? antraegeQ.data : null;
+  // Le même refus pour les écritures du mois : un tableau, ou rien. Un
+  // `[]` fabriqué pendant la lecture dirait « aucun jour n'est saisi »
+  // alors qu'on ne sait pas encore — et la reprise doublerait ces jours.
+  const eintraege = Array.isArray(liste) ? liste : null;
 
   const mitarbeiter = useMemo(() => (sd && sd.mitarbeiter) || [], [sd]);
   // Quand UNE SEULE personne porte des Büro-Konditionen, il n'y a pas de
@@ -106,11 +117,11 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   //  n'est pas avalé : il est NOMMÉ et rendu à l'écran.
   // ------------------------------------------------------------
   const { kalender, verworfen, fehler } = useMemo(() => {
-    if (!ma || antraege == null) return { kalender: null, verworfen: [], fehler: null };
+    if (!ma || antraege == null || eintraege == null) return { kalender: null, verworfen: [], fehler: null };
     let k;
     try {
       k = kalenderVorschlag({ ma, konfigMa: bkonfig[ma.id] || null, monat,
-        feiertage, antraege, vorhandene: liste });
+        feiertage, antraege, vorhandene: eintraege });
     } catch (e) { return { kalender: null, verworfen: [], fehler: e.message }; }
     const weg = [];
     for (const [datum, a] of Object.entries(klicks)) {
@@ -118,7 +129,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
       catch (e) { weg.push(`${datum} — ${e.message}`); }
     }
     return { kalender: k, verworfen: weg, fehler: null };
-  }, [ma, antraege, bkonfig, monat, feiertage, liste, klicks]);
+  }, [ma, antraege, eintraege, bkonfig, monat, feiertage, klicks]);
 
   const bilanz = useMemo(() => (kalender ? kalenderBilanz(kalender) : null), [kalender]);
   const neue = useMemo(() => {
@@ -139,7 +150,8 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   const uebernahmeGrund = sperrgrund
     || (!ma ? tt("Mitarbeiter wählen")
       : antraege == null ? tt("Anträge noch nicht gelesen — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")
-        : fehler ? fehler
+        : eintraege == null ? tt("Erfasste Büro-Tage noch nicht gelesen — ohne sie könnte ein bereits erfasster Tag doppelt geschrieben werden.")
+          : fehler ? fehler
           : (kalender && kalender.fehlt.length) ? kalender.fehlt[0].text
             : !neue ? tt("Soll-Stunden je Tag oder je Woche sind für diesen Mitarbeiter nicht hinterlegt — der Kalender erfindet keine Stunden.")
               : !neue.length ? tt("Keine neuen Tage zu übernehmen — jeder Werktag ist entweder erfasst oder eine Abwesenheit.")
@@ -269,6 +281,9 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
       {!!ma && antraege == null &&
         <div className="empty" data-anker="bk-leer-antraege">{tt("Anträge werden gelesen …")}
           <span className="empty-grund">{tt("Anträge noch nicht gelesen — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")}</span></div>}
+      {!!ma && antraege != null && eintraege == null &&
+        <div className="empty" data-anker="bk-leer-eintraege">{tt("Erfasste Büro-Tage werden gelesen …")}
+          <span className="empty-grund">{tt("Erfasste Büro-Tage noch nicht gelesen — ohne sie könnte ein bereits erfasster Tag doppelt geschrieben werden.")}</span></div>}
       {!!fehler && <div className="bk-warn" data-anker="bk-fehler">{fehler}</div>}
       {!!kalender && kalender.fehlt.map((f) => (
         <div key={f.was} className="bk-warn" data-anker={"bk-fehlt-" + f.was}>{f.text}</div>))}
