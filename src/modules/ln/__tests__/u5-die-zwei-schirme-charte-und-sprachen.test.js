@@ -45,7 +45,11 @@ const BLOC = (() => {
   expect(marque, "le bloc .kst-*/.lnwv-* est introuvable dans styles.js").toBeGreaterThan(-1);
   const debut = STYLES_SRC.lastIndexOf("/*", marque);
   expect(debut, "l'en-tête du bloc n'est pas un commentaire").toBeGreaterThan(-1);
-  return STYLES_SRC.slice(debut);
+  // 29.09 (après P0) : le bloc s'arrête où commence le premier bloc ANCRÉ qui
+  // le suit (`== ANKER-… ==`) — sinon la tranche courait jusqu'au bout du
+  // fichier et jugeait les jetons de P0 comme des couleurs en dur de cet écran.
+  const ende = STYLES_SRC.indexOf("== ANKER-", debut);
+  return STYLES_SRC.slice(debut, ende > -1 ? ende : undefined);
 })();
 
 /** Les classes que le JSX pose réellement. Même récolte que le banc de C1 :

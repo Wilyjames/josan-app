@@ -274,7 +274,9 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // metiers qui n avaient AUCUN domaine ou ce droit puisse se lire ni se
     // retirer. Le chiffre monte parce que six droits deja exerces entrent dans
     // le tableau, pas parce qu on les a donnes.
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien",
+    // 29.09 (Z1, clause 226) : « zeitbefund », l'entrée UNIQUE de la saisie
+    // des heures de chantier, entre dans la matrice — juste après durchfuehrung.
+    expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination",
       "meldungen", "lesequittung"]);

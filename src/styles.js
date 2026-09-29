@@ -9065,7 +9065,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ef-objekte{display:flex;gap:6px;flex-wrap:wrap}
 .ef-obj{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:8px;
  background:${C.lineSoft};color:${C.body};font-size:var(--fs-xs);font-weight:600;
- max-width:100%;overflow-wrap:anywhere}
+ max-width:100%;overflow-wrap:break-word}
 .ef-grund{margin:0;font-size:var(--fs-md);color:${C.body};overflow-wrap:break-word}
 
 /* La grille des sept faits. Une colonne sur telephone, deux sur tablette,

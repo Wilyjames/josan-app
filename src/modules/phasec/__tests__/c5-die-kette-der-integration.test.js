@@ -282,7 +282,11 @@ describe("C5 · CHAÎNE — charte 4B sur l'Akte et le panneau", () => {
   // exactement le faux rouge que la fusion des quatre livraisons a produit
   // sur le sweep 4B, à l'échelle d'un seul bloc.
   const titre = STYLES_SRC.indexOf("C5 · 29.09.2026 — L'AKTE");
-  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre));
+  // 29.09 (après P0) : le bloc s'arrête où commence le premier bloc ANCRÉ qui
+  // le suit (`== ANKER-… ==`) — sinon la tranche courait jusqu'au bout du
+  // fichier et jugeait les jetons de P0 comme des couleurs en dur de l'Akte.
+  const blocEnde = STYLES_SRC.indexOf("== ANKER-", titre);
+  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre), blocEnde > -1 ? blocEnde : undefined);
 
   it("aucune couleur écrite en dur dans le bloc de la livraison (point 1)", () => {
     const hex = BLOC.match(/#[0-9a-fA-F]{3,8}\b/g) || [];

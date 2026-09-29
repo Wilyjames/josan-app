@@ -313,7 +313,13 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
     }
     expect(regel(".ef-e-t")).toContain("overflow-wrap:break-word");
     expect(regel(".ef-grund")).toContain("overflow-wrap:break-word");
-    expect(regel(".ef-obj")).toContain("overflow-wrap:anywhere");
+    // 29.09 (fusion) : `.ef-obj` porte des NOMS (`objekt.name` : un chantier,
+    // une personne), pas des jetons — la garde de la maison
+    // `v10.ein-wort-bricht-nicht-in-der-mitte` réserve « anywhere » aux douze
+    // règles à jeton insécable, et un mot ne se coupe pas au milieu.
+    // « break-word » avec `max-width:100%` tient la ligne sans couper un nom.
+    expect(regel(".ef-obj")).toContain("overflow-wrap:break-word");
+    expect(regel(".ef-obj")).toContain("max-width:100%");
   });
 
   it("le bureau a sa largeur de lecture, sa densité et son focus visible", () => {
