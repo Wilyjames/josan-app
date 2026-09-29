@@ -284,6 +284,57 @@ describe("REGISTRE · ② toute ancre PEINTE est déclarée", () => {
   });
 });
 
+describe("REGISTRE · ② bis tout geste PEINT porte une ancre", () => {
+  // LE SENS QUI MANQUAIT ENCORE. Les deux premiers croisent la liste et le
+  // rendu ; ni l'un ni l'autre ne dit qu'un bouton NEUF, posé demain sans
+  // ancre, serait vu. Il ne le serait pas : il n'est dans aucune des deux
+  // listes. Ce contrôle-ci part donc des GESTES peints — tout ce sur quoi un
+  // doigt se pose — et exige que chacun porte sa prise.
+  const TASTBAR = new Set(["button", "select", "textarea"]);
+
+  /** Chaque élément tactile d'un HTML, avec ses attributs utiles. */
+  function gestenVon(html) {
+    const out = [];
+    const re = /<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)\/?>/g;
+    let m;
+    while ((m = re.exec(String(html)))) {
+      const [, tag, attrs] = m;
+      if (!TASTBAR.has(tag) && tag !== "input") continue;
+      const mc = /class="([^"]*)"/.exec(attrs);
+      const ma = /data-anker="([^"]*)"/.exec(attrs);
+      const cl = mc ? mc[1] : "";
+      const anker = ma ? ma[1] : "";
+      const versteckt = /class="[^"]*\bdka-datei\b[^"]*"/.test(m[0]);
+      out.push({ tag, cl, anker, versteckt });
+    }
+    return out;
+  }
+
+  it("aucun bouton, champ ou liste peint ne reste sans ancre", () => {
+    const nus = [];
+    for (const p of PEINTS) {
+      for (const g of gestenVon(p.html)) {
+        // Le champ de fichier de la Dokument-Ansicht est `display:none` et
+        // c'est le bouton voisin, lui ancré, qui l'ouvre. Il est NOMMÉ ici,
+        // et il est le seul.
+        if (g.versteckt) continue;
+        if (!g.anker) {
+          const ligne = p.nom + " · <" + g.tag + (g.cl ? ' class="' + g.cl + '"' : "") + ">";
+          if (!nus.includes(ligne)) nus.push(ligne);
+        }
+      }
+    }
+    expect(nus, "un geste peint n a aucune prise pour une recette").toEqual([]);
+  });
+
+  it("TÉMOIN POSITIF — le récolteur de gestes voit un bouton sans ancre", () => {
+    const t = gestenVon('<button class="x">a</button><button data-anker="y.z">b</button><div>c</div>');
+    expect(t.length).toBe(2);
+    expect(t[0].anker).toBe("");
+    expect(t[1].anker).toBe("y.z");
+  });
+});
+
 describe("REGISTRE · ③ la forme d une ancre, et ce qu elle promet", () => {
   it("une ancre UNIQUE ne se peint jamais deux fois dans le même écran", () => {
     // `querySelector` en prendrait une au hasard : la recette serait vraie
