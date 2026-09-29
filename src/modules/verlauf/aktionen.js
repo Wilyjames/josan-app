@@ -149,6 +149,8 @@ export const AKTION_LABEL = {
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
+  // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
+  akten_register_gesetzt: "AKTE-Register geschrieben",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",

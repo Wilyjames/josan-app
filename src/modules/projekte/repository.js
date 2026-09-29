@@ -29,8 +29,14 @@ export const PROJEKTE_QK = ["projekte"];
 export const AKTEN_QK = ["akten"];
 export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
-  async setzen(register) {
+  /** Écrit le registre entier et laisse sa trace au Verlauf (n°158 : aucune
+   *  écriture muette) : qui, combien d'entrées avant et après, pourquoi. */
+  async setzen(register, { akteur = null, grund = "" } = {}) {
+    const alt = await sGet(AKTEN_KEY, null);
+    const zaehl = (r) => (r && typeof r === "object" ? Object.keys(r.eintraege || r).length : 0);
     await sSet(AKTEN_KEY, register);
+    await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
+      grund: clean(grund), vorher: String(zaehl(alt)), nachher: String(zaehl(register)) });
     try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
     return register;
   },

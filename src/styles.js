@@ -8575,7 +8575,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    muet. Variables du theme seulement, aucun !important. */
 .lnw-tab{display:flex;flex-direction:column;gap:12px}
 .lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.shell2};color:${C.red};font-size:13px}
-[data-theme=dark] .ln-warn{background:${C.shell3}}
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.redSoft};color:${C.red};font-size:var(--fs-md)}
+[data-theme=dark] .ln-warn{background:${C.shell3};color:${C.primSoft};border-left-color:${C.red}}
 @media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
 `;
