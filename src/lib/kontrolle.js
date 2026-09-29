@@ -90,11 +90,17 @@ import { zuErgaenzenEintrag } from "./dokument/objekt.js";
 // ------------------------------------------------------------
 export const KONTROLLE_VORLAGE_ID = "JOS-QM-FB-IBK-001";
 
+/** Le nom du fichier source, HORS DÉPÔT. Il vit dans sa propre constante et
+ *  non directement dans l'objet : un nom de fichier n'est pas un mot d'écran,
+ *  et le garde `i18n.logik` — qui lit toute paire `clé: "phrase"` d'un fichier
+ *  de logique — réclamerait sinon cinq traductions d'un nom de fichier. */
+const IBK_QUELLDATEI = "JOS-QM-FB-IBK-001_V3.1_Interne-Baustellenkontrolle_aktuel.pdf";
+
 /** Ce que le relevé D5 a LU dans le gabarit, et rien d'autre. Aucune de ces
  *  valeurs n'est déduite : elles viennent de la lecture par `pdfjs-dist`. */
 export const KONTROLLE_VERSIONSKONFLIKT = Object.freeze({
   vorlage: KONTROLLE_VORLAGE_ID,
-  dateiname: "JOS-QM-FB-IBK-001_V3.1_Interne-Baustellenkontrolle_aktuel.pdf",
+  dateiname: IBK_QUELLDATEI,
   dateinameVersion: "V3.1",
   kopfVersion: "2.0",
   kopfStand: "01.06.2026",
