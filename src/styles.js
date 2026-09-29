@@ -8994,7 +8994,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
-=======
 /* ============================================================
    D1 · 29.09.2026 — L'ENTSCHEIDUNGSFELD (.ef-*), la file unique (F5).
    Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
