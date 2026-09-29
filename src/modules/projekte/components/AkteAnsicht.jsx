@@ -36,7 +36,12 @@ import { clean } from "../../../lib/format.js";
 // `revDate` : `dateLabel` attend une Date ; une chaîne ISO lui ferait rendre
 // une date VIDE en silence (un format qui ne colle pas se lit comme une absence).
 import { dateLabel, revDate } from "../../../lib/dates.js";
-import { baustellenRegister } from "../logic.js";
+// La grappe d'un Kasten se lit par la fonction de la maison — une seule
+// règle pour l'Akte, la Checkliste et la LNW-Vorbereitung. Elle vit dans son
+// propre fichier : `PhaseCSchirme.jsx` exporte un composant, et un fichier
+// qui exporte à la fois un composant et une fonction perd le rechargement à
+// chaud (le lint de la maison le refuse).
+import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
 import { projekteRepository } from "../repository.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
@@ -102,23 +107,26 @@ export default function AkteAnsicht({
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
   // n'est pas une semaine, c'est un chantier sur toutes ses semaines.
   const kasten = useMemo(() => baustelleAusKey(weeks, baustelleKey), [weeks, baustelleKey]);
-  const gruppe = useMemo(() => {
-    if (!kasten) return null;
-    const reg = baustellenRegister({ weeks });
-    const eintraege = (reg && reg.eintraege) || [];
-    const norm = (x) => clean(x).toLowerCase();
-    const ziel = new Set([
-      ...(norm(kasten.title) ? ["n:" + norm(kasten.title)] : []),
-      ...(kasten.anrs || []).map((a) => "a:" + norm(a)).filter((k) => k !== "a:"),
-      ...(kasten.pnrs || []).map((p) => "p:" + norm(p)).filter((k) => k !== "p:"),
-    ]);
-    return eintraege.find((e) => [
-      ...(e.baustelle ? ["n:" + norm(e.baustelle)] : []),
-      ...(e.namen || []).map((n) => "n:" + norm(n)),
-      ...(e.anrs || []).map((a) => "a:" + norm(a)),
-      ...(e.pnrs || []).map((p) => "p:" + norm(p)),
-    ].some((k) => ziel.has(k))) || null;
-  }, [weeks, kasten]);
+  // ------------------------------------------------------------
+  //  29.09.2026 · P2 — LA GRAPPE SE LIT PAR LA FONCTION DE LA MAISON,
+  //  PLUS PAR UNE SECONDE RÈGLE ÉCRITE ICI.
+  //
+  //  Ce bloc recopiait à la main les clés d'identité d'`akteSchluessel`
+  //  (nom, A-Nummer, Projekt-Nr.) — et il lisait `reg.eintraege` sur ce que
+  //  `baustellenRegister` rend : un TABLEAU de groupes, un par Kunde, chacun
+  //  portant ses propres `eintraege` (logic.js l.470). `reg.eintraege` valait
+  //  donc `undefined`, le `|| []` le rattrapait en silence, et CET ÉCRAN NE
+  //  TROUVAIT JAMAIS SA GRAPPE. Tout ce qui en dépend — le Zeitraum, les
+  //  Kalenderwochen, les Schichten, les documents, les contrôles, le LN, le
+  //  matériel — se peignait vide, sans erreur et sans trace.
+  //
+  //  Deux écrans qui parlent du même objet ne peuvent pas avoir deux règles :
+  //  `gruppeAusBaustelleKey` est celle de la Checkliste et de la
+  //  LNW-Vorbereitung ; l'Akte lit désormais la même.
+  // ------------------------------------------------------------
+  const gruppe = useMemo(
+    () => (kasten ? gruppeAusBaustelleKey(weeks, baustelleKey) : null),
+    [weeks, baustelleKey, kasten]);
 
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.

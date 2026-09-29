@@ -20,6 +20,35 @@ export const JOUR = (n) => ({
   anr: "A-209" + n, pnr: "P-209" + n, sap: "", shareId: "",
 });
 
+/**
+ *  LES PERSONNES DU BLOC — ET POURQUOI ELLES SONT INDISPENSABLES.
+ *
+ *  Mesuré le 29.09 : sans elles, `weekEinsaetze` ne rend RIEN. Il n'émet un
+ *  Einsatz que par PERSONNE et par jour (woche.js l.612 : « (b.pers||[])
+ *  .forEach » puis « const name = ab||gm; if(!name) return; »). Un bloc sans
+ *  `pers` fait donc une semaine sans Schicht ; `baustellenRegister` rend un
+ *  registre vide ; l'Akte ne trouve aucune grappe ; `postfachDerGruppe` rend
+ *  `null` ; et l'écran se peint ENTIER dans ses états vides.
+ *
+ *  Le banc était vert là-dessus, et c'est tout le sujet : il mesurait la
+ *  racine d'un écran qui n'avait jamais rien eu à montrer. Ni le tableau des
+ *  Schichten, ni celui du matériel, ni un seul document ne pouvaient
+ *  paraître — donc aucune des règles que P2 a écrites pour eux n'était
+ *  atteinte. Deux personnes, trois jours : l'écran a enfin de la matière.
+ *
+ *  Les noms sont manifestement inventés, et aucune donnée personnelle
+ *  n'entre ici.
+ */
+const PERS = (nom, funktion) => ({
+  name: nom,
+  perDay: [
+    { gemeldet: nom, funktion },
+    { gemeldet: nom, funktion },
+    { gemeldet: nom, funktion },
+    {}, {}, {}, {},
+  ],
+});
+
 export const SEMAINE = {
   tag: "2099-KW01", monday: "2099-01-05",
   titles: ["Baustelle Musterstrecke Nord"],
@@ -28,6 +57,7 @@ export const SEMAINE = {
     addr: "Musterweg 1, 00000 Beispielstadt",
     rechnr: "",
     days: [JOUR(1), JOUR(2), JOUR(3), {}, {}, {}, {}],
+    pers: [PERS("Muster Person A", "SAS"), PERS("Beispiel Person B", "SIPO")],
   }],
 };
 

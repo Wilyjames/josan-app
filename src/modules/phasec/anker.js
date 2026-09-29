@@ -39,10 +39,31 @@
 /** Une zone : une région de l'écran qu'une recette doit pouvoir viser pour
  *  y LIRE quelque chose. `einmalig` vaut faux pour une zone qui se répète
  *  (une ligne de liste), vrai pour tout le reste. */
-const zone = (anker, was, einmalig = true) => ({ anker, art: "zone", was, einmalig });
+const zone = (anker, was, einmalig = true) => ({ anker, art: "zone", was, einmalig, durch: null });
 
 /** Un geste : ce sur quoi une recette CLIQUE, tape ou choisit. */
-const geste = (anker, was, einmalig = true) => ({ anker, art: "geste", was, einmalig });
+const geste = (anker, was, einmalig = true) => ({ anker, art: "geste", was, einmalig, durch: null });
+
+/**
+ *  CE QUE `durch` DIT, ET POURQUOI IL EXISTE.
+ *
+ *  Certaines ancres ne se peignent qu'APRÈS un geste : un refus s'écrit
+ *  quand une porte a refusé, la fiche d'un Kunde s'ouvre quand on a cliqué
+ *  sa ligne. Un banc de rendu statique (`renderToStaticMarkup`) ne clique
+ *  sur rien : il ne les atteindra jamais, quelle que soit la fixture.
+ *
+ *  Les taire aurait été le garde-fou qui cache le manque. Les déclarer sans
+ *  rien dire aurait laissé le banc rouge pour toujours. Elles portent donc
+ *  `durch` : LE NOM DU GESTE qui les dévoile. Le banc les prouve alors
+ *  autrement — elles existent en clair dans le fichier de leur écran — ET
+ *  il exige que le geste nommé, lui, soit vraiment peint. Sans cette
+ *  seconde moitié, une ancre pourrait dépendre d'un geste qui n'existe plus,
+ *  et personne ne le saurait.
+ *
+ *  Ce n'est pas une dispense : c'est une preuve de moindre force, nommée
+ *  comme telle. Que le geste MÈNE vraiment là se joue à l'écran — P4.
+ */
+const nachGeste = (e, durch) => ({ ...e, durch });
 
 /**
  *  LES SEPT ÉCRANS. `wurzel` est la classe de la racine — celle que le banc
@@ -70,7 +91,7 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("akte.entscheidungen", "ce que personne n'a encore tranché"),
       zone("akte.aktionen", "le pied de gestes de l'écran"),
       zone("akte.leer", "l'état vide : aucune Baustelle choisie"),
-      zone("akte.fehler", "le refus d'une porte, dit en toutes lettres"),
+      nachGeste(zone("akte.fehler", "le refus d'une porte, dit en toutes lettres"), "akte.checkliste-oeffnen"),
       geste("akte.schliessen", "fermer le panneau"),
       geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false),
       geste("akte.checkliste-oeffnen", "ouvrir la Baustellen-Checkliste de cette AKTE"),
@@ -95,7 +116,7 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("dokument.schirm", "le document entier"),
       zone("dokument.kopf", "le gabarit, sa pastille d'état, sa version et sa date"),
       zone("dokument.aktionen", "la rangée des gestes du document"),
-      zone("dokument.refus", "le refus d'une porte, dit en toutes lettres"),
+      nachGeste(zone("dokument.refus", "le refus d'une porte, dit en toutes lettres"), "dokument.versenden"),
       zone("dokument.offen", "ce qu'il manque, AVANT l'aperçu"),
       zone("dokument.vorschau", "l'aperçu, mot pour mot celui de la feuille"),
       zone("dokument.rueckgabe", "le retour signé et son rapprochement"),
@@ -129,7 +150,7 @@ export const PHASEC_SCHIRME_ANKER = [
     eintraege: [
       zone("checkliste.schirm", "la Checkliste entière"),
       zone("checkliste.kopf", "le titre, le chantier et la version du gabarit suivi"),
-      zone("checkliste.fehler", "le refus d'un geste, dit en toutes lettres"),
+      nachGeste(zone("checkliste.fehler", "le refus d'un geste, dit en toutes lettres"), "checkliste.entwurf-speichern"),
       zone("checkliste.abgleich", "le rapprochement AKTE / Baustelle et son état"),
       zone("checkliste.listenkopf", "l'en-tête de la fiche"),
       zone("checkliste.teil-a", "partie A, ce que Josan GmbH doit faire"),
@@ -163,7 +184,7 @@ export const PHASEC_SCHIRME_ANKER = [
     eintraege: [
       zone("kontrolle.schirm", "l'écran de préparation entier"),
       zone("kontrolle.kopf", "le titre, l'état de la version et ses méta"),
-      zone("kontrolle.refus", "le refus d'une porte, dit en toutes lettres"),
+      nachGeste(zone("kontrolle.refus", "le refus d'une porte, dit en toutes lettres"), "kontrolle.vorbereiten"),
       zone("kontrolle.konflikt", "les quatre versions du gabarit et leur désaccord"),
       zone("kontrolle.umfang", "l'étendue : un jour, la semaine, toute l'AKTE"),
       zone("kontrolle.tage", "les jours proposés au choix"),
@@ -214,23 +235,23 @@ export const PHASEC_SCHIRME_ANKER = [
     eintraege: [
       zone("kunden.schirm", "l'onglet entier"),
       zone("kunden.kopf", "le titre et ce que l'onglet règle"),
-      zone("kunden.refus", "le refus d'une porte, dit en toutes lettres"),
+      nachGeste(zone("kunden.refus", "le refus d'une porte, dit en toutes lettres"), "kunden.neu-anlegen"),
       zone("kunden.ungeregelt", "la bannière des clients sans gabarit de LNW"),
       zone("kunden.liste", "la liste des clients"),
       zone("kunden.neu", "la ligne qui crée un client"),
-      zone("kunden.fiche", "la fiche du client choisi"),
-      zone("kunden.codes", "la table des codes de fonction du client"),
+      nachGeste(zone("kunden.fiche", "la fiche du client choisi"), "kunden.waehlen"),
+      nachGeste(zone("kunden.codes", "la table des codes de fonction du client"), "kunden.waehlen"),
       geste("kunden.ungeregelt-oeffnen", "ouvrir un client sans gabarit depuis la bannière", false),
       geste("kunden.waehlen", "choisir un client dans la liste", false),
       geste("kunden.neu-name", "taper le nom du client neuf"),
       geste("kunden.neu-anlegen", "créer le client"),
-      geste("kunden.typ", "choisir le gabarit de LNW"),
-      geste("kunden.version", "saisir la version du gabarit"),
-      geste("kunden.gueltig-ab", "saisir la date de validité"),
-      geste("kunden.periode", "choisir la périodicité"),
-      geste("kunden.ausfall", "choisir la règle d'annulation"),
-      geste("kunden.bemerkung", "saisir la remarque"),
-      geste("kunden.code-feld", "saisir un code de fonction", false),
+      nachGeste(geste("kunden.typ", "choisir le gabarit de LNW"), "kunden.waehlen"),
+      nachGeste(geste("kunden.version", "saisir la version du gabarit"), "kunden.waehlen"),
+      nachGeste(geste("kunden.gueltig-ab", "saisir la date de validité"), "kunden.waehlen"),
+      nachGeste(geste("kunden.periode", "choisir la périodicité"), "kunden.waehlen"),
+      nachGeste(geste("kunden.ausfall", "choisir la règle d'annulation"), "kunden.waehlen"),
+      nachGeste(geste("kunden.bemerkung", "saisir la remarque"), "kunden.waehlen"),
+      nachGeste(geste("kunden.code-feld", "saisir un code de fonction", false), "kunden.waehlen"),
     ],
     rezept: [
       "Ouvrir les Stammdaten, onglet Kunden : kunden.ungeregelt nomme chaque client sans gabarit ; cliquer kunden.ungeregelt-oeffnen ouvre CE client.",
