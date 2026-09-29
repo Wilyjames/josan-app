@@ -35,7 +35,10 @@
      "weg": "PLANUNG > Leistungsnachweise > onglet « Praesenz »",
      "sicht": "ln",
      "wirt": "src/modules/ln/components/LnManagementView.jsx",
-     "anker": []
+     "anker": [
+      "ln-volet-praesenz",
+      "ln-praesenz-zeit"
+     ]
     },
     {
      "weg": "LOHN > Lohn-Monat > onglet « Zeiterfassung »",
@@ -278,7 +281,7 @@
      "titel": "Les cinq portes montrent la MEME journee",
      "gesten": [
       "Par df-volet-zeit, poser 06:00-14:40 sur une personne (ze-ist-von, ze-ist-bis, ze-ist-speichern)",
-      "Ouvrir la meme semaine par LN > Praesenz, puis par lm-volet-zeit, puis par abw-volet-zeit"
+      "Ouvrir la meme semaine par ln-volet-praesenz (la zone ln-praesenz-zeit), puis par lm-volet-zeit, puis par abw-volet-zeit"
      ],
      "lesen": [
       "les trois autres portes montrent 06:00-14:40 sur la meme ze-zeile, avec la meme ze-chip-praesenz et le meme ze-chip-abweichung",

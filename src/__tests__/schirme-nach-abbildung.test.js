@@ -125,6 +125,21 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
         if (!t.weg) fehlt.push(`${s.id} · une porte sans chemin`);
         if (!t.sicht) fehlt.push(`${s.id} · ${t.weg} sans vue`);
         if (!t.wirt) fehlt.push(`${s.id} · ${t.weg} sans hôte`);
+        // ============================================================
+        //  29.09.2026 · Z4 — UNE PORTE SANS ANCRE PASSAIT EN SILENCE.
+        //
+        //  La boucle d'en dessous ne juge que les ancres DÉCLARÉES : une
+        //  liste vide ne lui donne rien à refuser, et l'onglet « Präsenz »
+        //  du LN est resté enregistré avec `"anker": []` — une porte que le
+        //  registre annonce et qu'aucune recette ne peut viser. Le manque
+        //  s'écrivait dans le fichier même qui devait le dénoncer.
+        //
+        //  Le vide n'est pas une valeur ici : il ne dit pas « cette porte
+        //  n'a pas besoin d'ancre », il dit qu'on ne l'a pas posée
+        //  [[ein-unbekanntes-als-tatsache-zeigen]].
+        // ============================================================
+        if (!Array.isArray(t.anker) || !t.anker.length)
+          fehlt.push(`${s.id} · ${t.weg} · porte sans ancre : aucune recette ne peut l'ouvrir`);
         const src = quelle(t.wirt);
         if (!src) { fehlt.push(`${s.id} · hôte absent : ${t.wirt}`); continue; }
         for (const a of t.anker || []) if (!literalDa(src, a))
