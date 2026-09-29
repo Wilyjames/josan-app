@@ -260,6 +260,35 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
         y += h;
       }
       for (const r of zeilenRoh) {
+        // 29.09.2026 · MISSION L1 — LA TROISIÈME CASE : « LA MAISON N'A RIEN À
+        // ÉCRIRE ICI, PAR RÈGLE ».
+        //
+        // Ce moteur connaissait deux états de cellule : une valeur, ou un
+        // inconnu qui s'imprime « zu ergänzen » en ambre. Les trois formulaires
+        // du Leistungsnachweis en exigent un troisième, et il n'est ni l'un ni
+        // l'autre :
+        //  · les colonnes du bureau de l'InfraGO (SVS, NK, ÜZ, NZ, SZ, FZ,
+        //    PKW/km) — « *** Im Büro auszufüllen!!! *** », et clause 238 ② :
+        //    « ça doit rester vide … tu retires ça » ;
+        //  · les colonnes matériel et la remarque des salariés qui ne sont pas
+        //    la Sakra — « Die Materialspalten und die Bemerkung der anderen
+        //    Mitarbeiter bleiben leer » (règle 2 des trois manuels) ;
+        //  · la colonne « Unterschrift Mitarbeiter », que chacun signe de sa
+        //    main ;
+        //  · la LIGNE VIDE qui suit chaque jour (règle 4) : c'est une ligne du
+        //    formulaire, pas un oubli.
+        //
+        // Sans ce troisième état, une feuille InfraGO de dix lignes sortait
+        // avec soixante-dix « zu ergänzen » ambre dans des cases que personne
+        // ne doit remplir — un faux manque, qui bloque un envoi pour rien et
+        // fait douter le donneur d'ordre de tout le reste du document.
+        //
+        // La règle ne s'affaiblit pas pour autant : une cellule n'est blanche
+        // QUE si le gabarit l'a nommée (`art: "frei"` sur la colonne) ou si la
+        // ligne l'a nommée (`frei: ["sh2", …]`, ou `leer: true` pour la ligne
+        // entière). Tout ce qui n'est pas nommé reste un inconnu, et s'imprime.
+        const ganzLeer = !!(r && typeof r === "object" && r.leer);
+        const freiFelder = r && typeof r === "object" && Array.isArray(r.frei) ? r.frei.map(txt) : null;
         const zellen = spalten.map((c, i) => {
           // 29.09.2026 · UPDATE 3 — LA COLONNE « OK » EST UNE COLONNE DE CASES.
           // La Checkliste D3 porte 29 lignes de contrôle et une case par ligne.
@@ -272,6 +301,15 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
             return { text: "", zeilen: [""], ausrichtung: "left", unbekannt: false, kasten: true };
           }
           const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
+          // La troisième case, expliquée juste au-dessus : blanche, sans trait,
+          // et surtout sans « zu ergänzen ». Une LIGNE vide garde tout de même
+          // ce qu'elle porte vraiment — le formulaire InfraGO numérote ses dix
+          // rangs, et la ligne de séparation garde son numéro.
+          if (txt(c.art) === "frei"
+            || (freiFelder && freiFelder.includes(txt(c.feld)))
+            || (ganzLeer && (v == null || v === ""))) {
+            return { text: "", zeilen: [""], ausrichtung: txt(c.ausrichtung) || "left", unbekannt: false };
+          }
           const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
           const max = breiten[i] - 8;
           // 29.09.2026 · Wortlaut 246 — CE QUE LE PLAN APPORTE SE MET EN AVANT.

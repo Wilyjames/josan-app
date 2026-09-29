@@ -24,7 +24,7 @@
  *  le banc les mesure a part, sur un monde qui en porte. */
 export const NACHWEIS_ANKER = Object.freeze([
   "nw", "nw-kunde", "nw-kunde-f", "nw-vorlage-f", "nw-auftragnehmer",
-  "nw-kopf", "nw-kopf-buendel", "nw-material", "nw-material-tbl",
+  "nw-kopf", "nw-material", "nw-material-tbl",
   "nw-material-neu", "nw-material-add", "nw-team", "nw-team-tbl",
   "nw-meldung", "nw-meldung-bem", "nw-vorschau", "nw-vorschau-tbl",
   "nw-vorschau-sakra", "nw-vorschau-bemerkung", "nw-vorschau-kopf",

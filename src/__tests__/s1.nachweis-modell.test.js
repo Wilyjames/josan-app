@@ -175,11 +175,13 @@ describe("② les trois manuels : la Vorlage, l'Auftragnehmer, les colonnes", ()
     expect(spaltenVorlage(VORLAGE.FSG)).toEqual(spaltenVorlage(VORLAGE.FWD));
   });
 
-  it("les six colonnes du FWD et les cinq de l'InfraGO, dans l'ordre du formulaire", () => {
+  it("les six colonnes du FWD et les TROIS de l'InfraGO, dans l'ordre du formulaire", () => {
     expect(spaltenVorlage(VORLAGE.FWD).map((s) => s.id))
       .toEqual(["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]);
+    // CLAUSES 233 ET 238 (29.09) : « GS/SR » n'existe pas, la colonne est
+    // GSM-R ; les colonnes WGH et EB sont retirées, « le reste tu garde ».
     expect(spaltenVorlage(VORLAGE.INFRAGO).map((s) => s.id))
-      .toEqual(["gsr", "wgh", "eg", "eb", "sh2"]);
+      .toEqual(["gsmr", "eg", "sh2"]);
     // Un gabarit inconnu n'a AUCUNE colonne, et pas une colonne inventée.
     expect(spaltenVorlage("")).toEqual([]);
   });
@@ -192,21 +194,43 @@ describe("② les trois manuels : la Vorlage, l'Auftragnehmer, les colonnes", ()
     expect(artikelVon("eg").spalte[VORLAGE.FWD]).toBeNull();
     expect(artikelVon("wgh").spalte[VORLAGE.FWD]).toBeNull();
     expect(artikelVon("warngeber").spalte[VORLAGE.FWD]).toBe("warngeber");
-    // Sur l'InfraGO, EG et WGH ont bien leur colonne, et FA ne l'a pas.
+    // Sur l'InfraGO, EG garde sa colonne et FA n'en a pas. Clause 238 ③ : WGH
+    // et EB ont perdu la leur des DEUX côtés — l'article reste, le matériel
+    // existe et se commande, mais il part désormais en remarque seule.
     expect(artikelVon("eg").spalte[VORLAGE.INFRAGO]).toBe("eg");
+    expect(artikelVon("wgh").spalte[VORLAGE.INFRAGO]).toBeNull();
+    expect(artikelVon("eb").spalte[VORLAGE.INFRAGO]).toBeNull();
     expect(artikelVon("fa").spalte[VORLAGE.INFRAGO]).toBeNull();
     expect(artikelVon("fa").spalte[VORLAGE.FWD]).toBe("baustellenlaenge");
   });
 
-  it("« GS/SR » porte sa question ouverte, et rien ne s'y range tout seul", () => {
-    // Clause 230 : ce que recouvre l'abréviation reste ouvert chez Wilfrid.
-    const gsr = artikelVon("gsr");
-    expect(gsr.spalte[VORLAGE.INFRAGO]).toBe("gsr");
-    expect(String(gsr.offen)).toMatch(/Wilfrid/);
-    // Aucun AUTRE article du catalogue ne vise cette colonne : elle ne se
-    // remplit que par une commande nommée « GS/SR ».
-    const visent = ARTIKEL_KATALOG.filter((a) => a.spalte[VORLAGE.INFRAGO] === "gsr");
-    expect(visent.map((a) => a.id)).toEqual(["gsr"]);
+  it("« GS/SR » n'existe plus : la colonne est GSM-R, et sa question est close", () => {
+    // Clause 233, Wilfrid : « GS/SR -> c est GSMR..c est une erreur que tu as
+    // fait corrige ( LN Infrago) ». L'article `gsr` et sa question ouverte
+    // disparaissent ; `gsmr` prend sa place, en pièces, sans aucun « offen ».
+    expect(artikelVon("gsr")).toBeNull();
+    const gsmr = artikelVon("gsmr");
+    expect(gsmr.spalte[VORLAGE.INFRAGO]).toBe("gsmr");
+    expect(gsmr.kuerzel).toBe("GSM-R");
+    expect(gsmr.offen).toBeUndefined();
+    // Aucun AUTRE article du catalogue ne vise cette colonne.
+    const visent = ARTIKEL_KATALOG.filter((a) => a.spalte[VORLAGE.INFRAGO] === "gsmr");
+    expect(visent.map((a) => a.id)).toEqual(["gsmr"]);
+  });
+
+  it("GSM-R ne quitte JAMAIS sa colonne — pas même quand il est seul ce jour-là", () => {
+    // Clause 238 ④ : « le gsmr ne doit pas etre ecrit dans la ligne du
+    // bemerkung ». Il ne s'y écrit pas, et il n'y laisse pas non plus un
+    // statut orphelin : « Vorhaltung » sans rien devant se lirait comme une
+    // valeur dont on a perdu le sujet.
+    const mat = [bestellung({ artikel: "gsmr", menge: 1 })];
+    expect(vorschauBemerkung({ vorlage: VORLAGE.INFRAGO, material: mat, tag: "2026-06-17" })).toBe("");
+    const { spalten } = vorschauSpalten({ vorlage: VORLAGE.INFRAGO, material: mat, tag: "2026-06-17" });
+    expect(Object.fromEntries(spalten.map((s) => [s.id, s.wert])).gsmr).toBe(1);
+    // …et avec du matériel à côté, la remarque nomme l'autre et tait le GSM-R.
+    const mit = [...mat, bestellung({ artikel: "sh2", menge: 2 })];
+    expect(vorschauBemerkung({ vorlage: VORLAGE.INFRAGO, material: mit, tag: "2026-06-17" }))
+      .toBe("2 x Sh2, Vorhaltung");
   });
 
   it("la forme de l'interne Nr. attend Wilfrid, et le champ le DIT", () => {
@@ -339,9 +363,13 @@ describe("⑥ les colonnes remplies : ce qui a une colonne, et ce qui part en re
     expect(par.eg).toBe(2);
     // Une colonne vide vaut null, JAMAIS zéro : au donneur d'ordre, les deux
     // ne disent pas la même chose.
-    expect(par.gsr).toBeNull();
-    expect(par.wgh).toBeNull();
+    expect(par.gsmr).toBeNull();
+    // Clause 238 ③ : il n'y a plus de colonne WGH sur ce formulaire.
+    expect(par.wgh).toBeUndefined();
     expect(nurBemerkung.map((x) => x.artikel)).toEqual(["fa"]);
+    // …et chaque repli porte son MOTIF nommé : « ce gabarit n'a pas de colonne
+    // pour cet article », et non un silence.
+    expect(nurBemerkung.map((x) => x.grund)).toEqual(["ohne_spalte"]);
   });
 
   it("FWD : FA prend la Baustellenlänge, EG part en remarque", () => {

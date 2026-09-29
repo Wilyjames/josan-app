@@ -45,7 +45,7 @@ import {
   VORLAGE, VORLAGEN, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_MODI,
   KOPF_FELDER, ARTIKEL_KATALOG, artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren, materialZeileNormalisieren,
-  vorlageSetzen, kopfSetzen, buendelSetzen, materialSetzen, materialEntfernen,
+  vorlageSetzen, kopfSetzen, materialSetzen, materialEntfernen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
   vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
@@ -222,16 +222,14 @@ export default function NachweisPanel({
             <Erklaerung feld={f} />
           </label>
         ))}
-        <label className="field" data-anker="nw-kopf-buendel">
-          <span className="lbl">{tt("Bündelmaßnahme zu")}</span>
-          {lesen
-            ? <span className="nw-wert">{((n.kopf || {}).buendel || []).join(" · ") || tt(ZU_ERGAENZEN)}</span>
-            : <textarea className="inp" rows={2} aria-label={tt("Bündelmaßnahme zu")}
-              placeholder={tt("Eine Nummer je Zeile")}
-              value={((n.kopf || {}).buendel || []).join("\n")}
-              onChange={(e) => nwAendern(() => buendelSetzen(n, String(e.target.value).split("\n")))} />}
-          <Erklaerung feld="buendel" />
-        </label>
+        {/* « BÜNDELMASSNAHME ZU » A QUITTÉ CET ÉCRAN (clause 239, 29.09 :
+            « le numero bundesmaßnahme zu n est pas important. tu enleve ca »).
+            La case existe sur le gabarit FWD et elle reste VIDE : le moteur ne
+            l'écrit jamais, et elle ne se compte plus parmi les numéros du
+            donneur d'ordre. Les numéros déjà saisis se relisent encore
+            (`kopfNormalisieren`) — effacer ce que quelqu'un a tapé serait pire
+            que de ne pas l'imprimer — mais plus personne n'est invité à en
+            ajouter. */}
       </Sektion>
 
       {/* ---------------- MATERIAL DER BAUSTELLE ---------------- */}
@@ -277,11 +275,12 @@ export default function NachweisPanel({
                               : tt("nur in der Bemerkung"))
                             : tt("Vorlage fehlt")}
                         </span>
-                        {/* LA QUESTION OUVERTE SE MONTRE, elle ne dort pas dans
-                            un commentaire : « GS/SR » a une colonne sur le
-                            formulaire InfraGO, et ce qu'elle recouvre attend
-                            Wilfrid (clause 230). Le champ existe, son
-                            explication le dit, et rien ne s'y range tout seul. */}
+                        {/* UNE QUESTION OUVERTE SE MONTRE, elle ne dort pas
+                            dans un commentaire. Celle de « GS/SR » est close
+                            (clause 233 : la colonne est GSM-R), et aucun
+                            article ne porte plus de `offen` aujourd'hui — mais
+                            la porte reste, parce que le prochain matériel dont
+                            le sens est douteux devra se voir, pas se deviner. */}
                         {art && art.offen && (
                           <span className="nw-offen nw-mini" data-anker={"nw-material-offen" + i}>
                             {tt(art.offen)}

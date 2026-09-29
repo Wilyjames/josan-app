@@ -161,10 +161,25 @@ export default function LnwVorbereitung({
 
       {lage && !lage.refus &&
         <>
+          {/* CLAUSE 237 (29.09) : « c est 1 par baustelle...si le baustelle
+              est sur plusieurs jours..c est 1 leistungsnachweis ». La
+              périodicité réglée chez le Kunde ne découpe plus rien. Elle
+              reste MONTRÉE, parce qu'un réglage qu'on ignore en silence est
+              pire qu'un réglage qu'on refuse : celui qui l'a inscrit doit
+              apprendre ici qu'il n'agit plus, au lieu de croire qu'il agit. */}
           <p className="lnwv-quelle" data-testid="lnwv-periodizitaet">
-            {tt("Periodizität")}: {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
-            {" · "}
-            {lage.periodizitaet.herkunft === "kunde" ? tt("aus dem Vertrag") : tt("Standardregel des Hauses")}
+            {tt("Ein Nachweis je Baustelle, für den gesamten Leistungszeitraum")}
+            {lage.periodizitaet.herkunft === "kunde" && <>
+              {" · "}
+              <span className="lnwv-fehlt" data-testid="lnwv-periodizitaet-ohne-wirkung"
+                title={tt(lage.periodizitaet.hinweis)}>
+                {tt("Hinterlegte Periodizität")}
+                {": "}
+                {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
+                {" — "}
+                {tt("teilt den Nachweis nicht mehr auf")}
+              </span>
+            </>}
           </p>
 
           <div className="lnwv-perioden">

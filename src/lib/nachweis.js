@@ -92,165 +92,70 @@
 //  absent. Une valeur hors catalogue s'EFFACE, elle ne retombe pas sur un
 //  defaut (lecon du n°450 et de `dokumenttyp-kategorie-defaut`).
 //
-//  DEUX VALEURS RESTENT OUVERTES CHEZ WILFRID, et elles sont nommees comme
-//  telles dans le catalogue et dans les explications de l'ecran :
-//   · ce que recouvre « GS/SR » (colonne InfraGO) ;
-//   · la forme de l'« interne Nr. / Objektnr. » du gabarit FWD, qui « sera
-//     donnée dans le panneau du Wochenplan ».
-//  Le champ EXISTE, son explication dit qu'il attend Wilfrid, et il ne
-//  s'invente pas.
+//  UNE VALEUR RESTE OUVERTE CHEZ WILFRID, et elle est nommee comme telle dans
+//  les explications de l'ecran : la forme de l'« interne Nr. / Objektnr. » du
+//  gabarit FWD, qui « sera donnée dans le panneau du Wochenplan ». Le champ
+//  EXISTE, son explication dit qu'il attend Wilfrid, et il ne s'invente pas.
+//
+//  La seconde question ouverte — ce que recouvrait « GS/SR » — est CLOSE
+//  (clause 233, 29.09) : il n'y a pas de « GS/SR », la colonne InfraGO est
+//  GSM-R, le terminal radio, compte en pieces.
 // ============================================================
 
 // ------------------------------------------------------------
-//  LE VOCABULAIRE DU CONTRAT
+//  LE VOCABULAIRE DU CONTRAT — TENU PAR `lib/lnwMaterial.js`.
+//
+//  29.09.2026, mission L1 : le vocabulaire des gabarits et la regle du
+//  materiel ont quitte ce fichier pour `lib/lnwMaterial.js`, qui est PUR et
+//  n'importe rien. Le motif est celui que cet en-tete donne deja pour
+//  `lnwTagNormalisieren` : `lib/lnw.js` (le moteur des feuilles) et ce modele
+//  ont besoin des MEMES colonnes, du MEME catalogue et du MEME statut du jour.
+//  Deux copies auraient diverge au premier article ajoute.
+//
+//  Les noms restent exportes ICI : un lecteur de `nachweis.js` continue de
+//  tout trouver par `nachweis.js`, et rien de ce que S1 a livre ne change de
+//  porte. C'est une source unique, pas une porte de plus a connaitre.
+//
+//  CE QUE CE DEPLACEMENT A CORRIGE (clauses 233 et 238 du 29.09, posterieures
+//  a la redaction de ce fichier) : la colonne InfraGO « GS/SR » n'existe pas —
+//  c'est « GSM-R », le terminal radio, et sa question ouverte est close ; les
+//  colonnes InfraGO WGH et EB sont retirees ; la FA s'ecrit avec son nombre ET
+//  ses metres. `lib/lnwMaterial.js` porte la regle et son Wortlaut.
 // ------------------------------------------------------------
+import {
+  VORLAGE, VORLAGEN, AUFTRAGNEHMER, AUFTRAGGEBER_INFRAGO,
+  MATERIAL_MODUS, MATERIAL_MODI, MATERIAL_STATUS,
+  SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
+  artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
+  postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
+} from "./lnwMaterial.js";
 
-/** Les trois gabarits du Wortlaut (clause 230). `FSG` n'est pas un formulaire
- *  a part : c'est le gabarit FWD dont l'Auftragnehmer vaut « FSG GmbH » au
- *  lieu de « Josan GmbH » (manuel FSG, « Zuordnung der Felder »). Il porte donc
- *  les colonnes et la legende de FWD, et c'est `spaltenVorlage` qui le dit une
- *  fois pour toute la maison. */
-export const VORLAGE = Object.freeze({ INFRAGO: "InfraGO", FWD: "FWD", FSG: "FSG" });
-export const VORLAGEN = Object.freeze([VORLAGE.INFRAGO, VORLAGE.FWD, VORLAGE.FSG]);
-
-/** L'Auftragnehmer que chaque gabarit imprime. Ce n'est pas un reglage : les
- *  trois manuels l'ecrivent en toutes lettres dans « Zuordnung der Felder ». */
-export const AUFTRAGNEHMER = Object.freeze({
-  [VORLAGE.INFRAGO]: "Josan GmbH", [VORLAGE.FWD]: "Josan GmbH", [VORLAGE.FSG]: "FSG GmbH",
-});
-/** L'Auftraggeber imprime d'office par le gabarit InfraGO. Les deux autres le
- *  laissent au Kunde de la Baustelle. */
-export const AUFTRAGGEBER_INFRAGO = "DB Infrago AG";
-
-/** Les deux modes d'une commande de materiel (manuels, regle 1). `aufenthalt`
- *  = le materiel reste sur la Baustelle entre le premier et le dernier jour ;
- *  `taeglich` = il est monte et demonte chaque jour. Il n'y a pas de
- *  troisieme mode, et pas de mode par defaut. */
-export const MATERIAL_MODUS = Object.freeze({ AUFENTHALT: "aufenthalt", TAEGLICH: "taeglich" });
-export const MATERIAL_MODI = Object.freeze([MATERIAL_MODUS.AUFENTHALT, MATERIAL_MODUS.TAEGLICH]);
-
-/** Les quatre statuts qu'un jour peut porter, mot pour mot ceux des manuels.
- *  Ils ne se traduisent PAS : ils sont ecrits tels quels sur un formulaire
- *  allemand remis au donneur d'ordre. L'ecran les montre tels quels, et les
- *  cinq langues traduisent la PHRASE qui les entoure, jamais le jeton. */
-export const MATERIAL_STATUS = Object.freeze({
-  AUFBAU: "Aufbau", VORHALTUNG: "Vorhaltung", ABBAU: "Abbau",
-  AUFBAU_UND_ABBAU: "Aufbau und Abbau",
-});
+export {
+  VORLAGE, VORLAGEN, AUFTRAGNEHMER, AUFTRAGGEBER_INFRAGO,
+  MATERIAL_MODUS, MATERIAL_MODI, MATERIAL_STATUS,
+  SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
+  artikelVon, zahlSchreiben,
+};
 
 /** Les sept champs du Kopf, dans l'ordre ou les manuels les nomment.
- *  `buendel` est une LISTE : « Alle weiteren vom Auftraggeber gelieferten
- *  Nummern stehen bei "Bündelmaßnahme zu" » (manuel FWD, repere 14). */
+ *
+ *  « BÜNDELMASSNAHME ZU » N EN FAIT PLUS PARTIE (clause 239, 29.09 :
+ *  « le numero "Bündelmaßnahme zu" n'est pas important. tu enleve ca »). La
+ *  case existe sur le gabarit FWD et elle reste VIDE : le moteur ne l'ecrit
+ *  jamais, et les numeros du donneur d'ordre ne la nomment plus. Le champ
+ *  `buendel` d'un Kasten deja saisi se relit encore (voir `kopfNormalisieren`),
+ *  parce qu'effacer ce que quelqu'un a tape serait pire que de ne pas
+ *  l'imprimer. */
 export const KOPF_FELDER = Object.freeze([
   "anr", "ort", "sapIh", "interneNr", "aar", "bahnstelle", "rahmenkostenstelle",
 ]);
 
-/** Les colonnes de materiel, par gabarit, dans l'ordre du formulaire.
- *  `kuerzel` est ce qui s'imprime en tete de colonne ; `einheit` dit comment la
- *  quantite s'ecrit dans la remarque. */
-export const SPALTEN = Object.freeze({
-  [VORLAGE.FWD]: Object.freeze([
-    Object.freeze({ id: "mfw", kopf: "Betriebszeit MFW", einheit: "h" }),
-    Object.freeze({ id: "einschaltstellen", kopf: "Einschaltstellen", einheit: "st" }),
-    Object.freeze({ id: "handeinschalter", kopf: "Handeinschalter", einheit: "st" }),
-    Object.freeze({ id: "baustellenlaenge", kopf: "Baustellenlänge", einheit: "m" }),
-    Object.freeze({ id: "sh2", kopf: "Sh2-Scheiben", einheit: "st" }),
-    Object.freeze({ id: "warngeber", kopf: "Warngeber", einheit: "st" }),
-  ]),
-  [VORLAGE.INFRAGO]: Object.freeze([
-    Object.freeze({ id: "gsr", kopf: "GS/SR", einheit: "st" }),
-    Object.freeze({ id: "wgh", kopf: "WGH", einheit: "st" }),
-    Object.freeze({ id: "eg", kopf: "EG", einheit: "st" }),
-    Object.freeze({ id: "eb", kopf: "EB", einheit: "st" }),
-    Object.freeze({ id: "sh2", kopf: "Sh2", einheit: "st" }),
-  ]),
-});
-
-/**
- *  LE CATALOGUE DU MATERIEL, ET SA COLONNE PAR GABARIT.
- *
- *  `spalte` vaut `null` quand le gabarit n'a PAS de colonne pour cet article :
- *  il part alors dans la remarque seule, avec sa quantite et le statut du jour
- *  (« Allgemeine Regel für alle Nachweise », les trois manuels).
- *
- *  LE PIEGE QUI SE LIT DANS LE WORTLAUT ET PAS DANS LE FORMULAIRE. Le gabarit
- *  FWD porte une colonne « Warngeber », et le manuel FWD dit pourtant, repere
- *  8 : « Material, für das diese Vorlage keine Spalte hat (Erdungsgarnitur,
- *  Warnsignalgeber), steht nur hier ». Le WGH (Warnsignalgeber) ne va donc PAS
- *  dans la colonne « Warngeber » du FWD : ce sont deux choses, et le Wortlaut
- *  tranche. `wgh.spalte[FWD]` vaut `null`, et `warngeber` est un article a
- *  part, celui de la colonne.
- */
-export const ARTIKEL_KATALOG = Object.freeze([
-  Object.freeze({
-    id: "sh2", kuerzel: "Sh2", name: "Sh2-Scheiben", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: "sh2", [VORLAGE.INFRAGO]: "sh2" }),
-  }),
-  Object.freeze({
-    id: "fa", kuerzel: "FA", name: "Feste Absperrung", einheit: "m",
-    // FWD : la « Baustellenlänge » est en metres de feste Absperrung (manuel
-    // FWD, repere 7). InfraGO n'a pas de colonne : « 350 m FA » en remarque.
-    spalte: Object.freeze({ [VORLAGE.FWD]: "baustellenlaenge", [VORLAGE.INFRAGO]: null }),
-  }),
-  Object.freeze({
-    id: "eg", kuerzel: "EG", name: "Erdungsgarnitur", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: null, [VORLAGE.INFRAGO]: "eg" }),
-  }),
-  Object.freeze({
-    id: "wgh", kuerzel: "WGH", name: "Warnsignalgeber", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: null, [VORLAGE.INFRAGO]: "wgh" }),
-  }),
-  Object.freeze({
-    id: "eb", kuerzel: "EB", name: "Erdungsbesteck", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: null, [VORLAGE.INFRAGO]: "eb" }),
-  }),
-  Object.freeze({
-    id: "gsr", kuerzel: "GS/SR", name: "GS/SR", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: null, [VORLAGE.INFRAGO]: "gsr" }),
-    // OUVERT CHEZ WILFRID (clause 230) : la colonne existe sur le formulaire
-    // InfraGO, ce qu'elle recouvre n'est pas dit. Le champ est la, son
-    // explication le dit, et RIEN ne se range ici tout seul.
-    offen: "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären",
-  }),
-  Object.freeze({
-    id: "mfw", kuerzel: "MFW", name: "Betriebszeit MFW", einheit: "h",
-    spalte: Object.freeze({ [VORLAGE.FWD]: "mfw", [VORLAGE.INFRAGO]: null }),
-  }),
-  Object.freeze({
-    id: "einschaltstellen", kuerzel: "Einschaltstellen", name: "Einschaltstellen", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: "einschaltstellen", [VORLAGE.INFRAGO]: null }),
-  }),
-  Object.freeze({
-    id: "handeinschalter", kuerzel: "Handeinschalter", name: "Handeinschalter", einheit: "st",
-    spalte: Object.freeze({ [VORLAGE.FWD]: "handeinschalter", [VORLAGE.INFRAGO]: null }),
-  }),
-  Object.freeze({
-    id: "warngeber", kuerzel: "Warngeber", name: "Warngeber", einheit: "st",
-    // Voir le piege ci-dessus : la colonne « Warngeber » du FWD n'est PAS le
-    // Warnsignalgeber. InfraGO n'a pas cette colonne du tout.
-    spalte: Object.freeze({ [VORLAGE.FWD]: "warngeber", [VORLAGE.INFRAGO]: null }),
-  }),
-]);
-
-export const ARTIKEL_IDS = Object.freeze(ARTIKEL_KATALOG.map((a) => a.id));
-
-/** L'article du catalogue, ou `null`. Un article inconnu n'est JAMAIS
- *  rapproche d'un voisin : il reste inconnu et part dans la remarque avec le
- *  texte que quelqu'un a ecrit. */
-export function artikelVon(id) {
-  const s = String(id == null ? "" : id).trim().toLowerCase();
-  if (!s) return null;
-  return ARTIKEL_KATALOG.find((a) => a.id === s) || null;
-}
-
 /** Les colonnes du gabarit. FSG lit celles de FWD (manuels : meme formulaire,
  *  seul l'Auftragnehmer change). Un gabarit inconnu n'a pas de colonne — et
- *  pas une colonne inventee. */
-export function spaltenVorlage(vorlage) {
-  const v = vorlageVon(vorlage);
-  if (v === VORLAGE.FSG) return SPALTEN[VORLAGE.FWD];
-  return SPALTEN[v] || [];
-}
+ *  pas une colonne inventee. Le nom d'origine de S1 reste une porte valide ;
+ *  la regle, elle, vit desormais dans `lib/lnwMaterial.js#spaltenFuer`. */
+export const spaltenVorlage = spaltenFuer;
+export { spaltenFuer };
 
 // ------------------------------------------------------------
 //  OUTILS DE FORME — aucun repli, aucune valeur par defaut
@@ -340,6 +245,13 @@ export function materialZeileNormalisieren(m) {
   setzen(o, "artikel", art ? art.id : txt(m.artikel));
   const menge = zahlVon(m.menge);
   if (menge != null) o.menge = menge;
+  // LES METRES, A COTE DU NOMBRE (clause 238 ⑤, 29.09). La feste Absperrung
+  // porte DEUX quantites que rien ne deduit l'une de l'autre : combien de FA,
+  // et combien de metres. Le FWD compte les metres dans sa Baustellenlänge ;
+  // l'InfraGO n'a pas de colonne et ecrit « 1 x FA 350 m » dans la remarque.
+  // Un seul champ `menge` ne pouvait pas porter les deux.
+  const meter = zahlVon(m.meter);
+  if (meter != null) o.meter = meter;
   // L'unite suit le catalogue quand il connait l'article, sinon ce qui a ete
   // tape. Elle ne s'invente pas quand les deux manquent.
   setzen(o, "einheit", txt(m.einheit) || (art ? art.einheit : ""));
@@ -347,7 +259,7 @@ export function materialZeileNormalisieren(m) {
   if (von && bis && von > bis) { const t = von; von = bis; bis = t; }
   setzen(o, "von", von); setzen(o, "bis", bis);
   setzen(o, "modus", modusVon(m.modus));
-  return (o.artikel || o.menge != null) ? o : null;
+  return (o.artikel || o.menge != null || o.meter != null) ? o : null;
 }
 
 /**
@@ -389,6 +301,11 @@ export function gemeldetZeileNormalisieren(g) {
   setzen(o, "artikel", art ? art.id : txt(g.artikel));
   const menge = zahlVon(g.menge);
   if (menge != null) o.menge = menge;
+  // La Sakra declare aussi des METRES quand l'article en porte (la feste
+  // Absperrung) : « il doit ecrire le nombre de metres de FA qui a ete ecrit
+  // sur le schicht » (clause 238 ⑤).
+  const meter = zahlVon(g.meter);
+  if (meter != null) o.meter = meter;
   // Sans article, une quantite ne sait pas de quoi elle parle.
   return o.artikel ? o : null;
 }
@@ -614,214 +531,57 @@ export function lnwBuchstabeSetzen(zelle, buchstabe) {
 // ============================================================
 //  L APERCU — « SO STEHT ES AUF DEM NACHWEIS »
 //
-//  CE QUE C EST, ET CE QUE CE N EST PAS. Ces cinq fonctions sont PURES et
-//  n'ecrivent aucun document : elles montrent, dans le Schicht-Detail, la
-//  ligne que le MOTEUR (mission L1, `src/lib/lnwMaterial.js`) ecrira sur le
-//  formulaire. Elles portent le prefixe `vorschau` pour qu'aucune ne se prenne
-//  pour le moteur.
+//  CE QUE C EST, ET CE QUE CE N EST PAS. Ces fonctions sont PURES et n'ecrivent
+//  aucun document : elles montrent, dans le Schicht-Detail, la ligne que le
+//  MOTEUR ecrira sur le formulaire. Elles portent le prefixe `vorschau` pour
+//  qu'aucune ne se prenne pour le moteur.
 //
-//  QUAND L1 AURA LIVRE : `vorschauStatusAmTag`, `vorschauMengeAmTag`,
-//  `vorschauBemerkung` et `vorschauSpalten` deleguent a `materialStatusAmTag`,
-//  `mengeAmTag`, `bemerkungLnw` et `spaltenFuer` de `lib/lnwMaterial.js`, et
-//  leur corps disparait. Le banc de cet apercu devient alors le banc de
-//  concordance des deux — il porte deja, pour cela, les cas exacts des
-//  manuels. Tant que `lnwMaterial.js` n'existe pas dans cette base, ces corps
-//  SONT la regle, et ils sont ecrits contre les manuels, pas contre une idee.
+//  L1 A LIVRE, ET LEUR CORPS A DISPARU (29.09.2026). Ce que S1 avait ecrit
+//  contre les manuels en attendant le moteur delegue desormais, mot pour mot,
+//  a `lib/lnwMaterial.js` : `materialStatusAmTag`, `mengeAmTag`, `postenText`,
+//  `bemerkungBefund`, `spaltenAmTag`, `pauseMinuten`. L'apercu du panneau et
+//  la feuille imprimee lisent donc LA MEME regle — c'etait tout l'enjeu : un
+//  apercu qui montre autre chose que ce qui s'imprime est un faux vert, et le
+//  banc de concordance ne pourrait plus rien prouver.
+//
+//  LES NOMS `vorschau*` RESTENT DES PORTES VALIDES. Le panneau `NachweisPanel`
+//  et les bancs de S1 les appellent ; les renommer aurait casse des appelants
+//  pour un gain de vocabulaire. Ce qui compte est qu'il n'existe plus qu'UNE
+//  regle, pas qu'elle n'ait qu'un nom.
 // ============================================================
 
-/**
- *  LE STATUT DU MATERIEL A UN JOUR (manuels, regle 1).
- *
- *  « Der Status hängt am Tag, nicht an der Person: am ersten Tag der
- *  Bestellung "Aufbau", dazwischen "Vorhaltung", am letzten Tag "Abbau"; bei
- *  täglichem Auf- und Abbau jeden Tag "Aufbau und Abbau". »
- *
- *  Rend `null` quand le jour est hors periode, ou quand la periode ou le mode
- *  manquent : un statut suppose serait imprime sur un document facture.
- *
- *  LE JOUR UNIQUE EN MODE SEJOUR. `von === bis` veut dire que le materiel est
- *  pose et repris le meme jour, ce qui est mot pour mot la definition de
- *  « Aufbau und Abbau » des manuels (« Material wird am gleichen Tag montiert
- *  und demontiert »). Il ne rend donc ni « Aufbau » seul ni « Abbau » seul :
- *  aucun des deux ne serait vrai.
- */
+/** Le statut du materiel a un jour — `lib/lnwMaterial.js#materialStatusAmTag`. */
 export function vorschauStatusAmTag(bestellung, tag) {
-  const b = materialZeileNormalisieren(bestellung);
-  const t = tagVon(tag);
-  if (!b || !t) return null;
-  const von = txt(b.von), bis = txt(b.bis), modus = txt(b.modus);
-  if (!von || !bis || !modus) return null;
-  if (t < von || t > bis) return null;
-  if (modus === MATERIAL_MODUS.TAEGLICH) return MATERIAL_STATUS.AUFBAU_UND_ABBAU;
-  if (von === bis) return MATERIAL_STATUS.AUFBAU_UND_ABBAU;
-  if (t === von) return MATERIAL_STATUS.AUFBAU;
-  if (t === bis) return MATERIAL_STATUS.ABBAU;
-  return MATERIAL_STATUS.VORHALTUNG;
+  return materialStatusAmTag(materialZeileNormalisieren(bestellung), tag);
 }
 
-/**
- *  LA QUANTITE D UN JOUR (manuels, regle 3).
- *
- *  « Meldet die Sakra eine höhere genutzte Menge, ersetzt diese die bestellte
- *  (6 bestellt, 8 genutzt: 8) … Wird weniger genutzt als bestellt (4 bestellt,
- *  3 genutzt), bleibt die bestellte Menge stehen. »
- *
- *  Rend `{ menge, bestellt, gemeldet, zusatz }`. `zusatz` est la difference
- *  A EXPLIQUER dans la remarque, et vaut 0 quand il n'y a rien a expliquer.
- *  Rend `null` quand aucune des deux valeurs n'existe : « keine Menge wird
- *  gerundet oder ergänzt, die nicht aus Bestellung oder Meldung der Sakra
- *  kommt » — une quantite inconnue reste inconnue.
- */
-export function vorschauMengeAmTag(bestellt, gemeldet) {
-  const b = zahlVon(bestellt), g = zahlVon(gemeldet);
-  if (b == null && g == null) return null;
-  if (b == null) return { menge: g, bestellt: null, gemeldet: g, zusatz: 0 };
-  if (g == null || g <= b) return { menge: b, bestellt: b, gemeldet: g, zusatz: 0 };
-  return { menge: g, bestellt: b, gemeldet: g, zusatz: g - b };
+/** La quantite d'un jour — `lib/lnwMaterial.js#mengeAmTag`. */
+export const vorschauMengeAmTag = mengeAmTag;
+
+/** Un poste de la remarque — `lib/lnwMaterial.js#postenText`.
+ *  `vorlage` decide l'ecriture de la FA (« 350 m FA » cote FWD, « 1 x FA
+ *  350 m » cote InfraGO, clause 238 ⑤) ; sans gabarit, le poste sort dans
+ *  l'ecriture commune. */
+export function vorschauPosten(zeile, gemeldet, vorlage = "", gemeldetMeter = null) {
+  return postenText(materialZeileNormalisieren(zeile), { gemeldet, gemeldetMeter, vorlage });
 }
 
-/** Le nombre tel qu'il s'ecrit sur le formulaire : allemand, sans zero
- *  decimal inutile. « 350 », « 8,5 », jamais « 350.0 ». */
-export function zahlSchreiben(n) {
-  const v = zahlVon(n);
-  if (v == null) return "";
-  const s = Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100);
-  return s.replace(".", ",");
+/** La remarque de la ligne de la Sakra — `lib/lnwMaterial.js#bemerkungBefund`.
+ *  Rend le TEXTE seul ; `vorschauSakraZeile` porte, lui, ce qui manque. */
+export function vorschauBemerkung({ material, tag, gemeldet, freitext, vorlage } = {}) {
+  return bemerkungBefund({ vorlage, material, tag, gemeldet, freitext }).text;
 }
 
-/**
- *  UN POSTE DE LA REMARQUE : « 2 x Sh2 », « 350 m FA », « 8 x Sh2 (6 bestellt,
- *  2 zusätzlich) ».
- *
- *  L unite decide du separateur : `m` et `h` s'ecrivent avec leur symbole
- *  (« 350 m FA »), tout le reste avec le « x » du formulaire (« 2 x Sh2 »).
- *  C'est exactement ce que montrent les deux exemples des manuels.
- */
-export function vorschauPosten(zeile, gemeldet) {
-  const z = materialZeileNormalisieren(zeile);
-  if (!z) return "";
-  const art = artikelVon(z.artikel);
-  const kuerzel = art ? art.kuerzel : txt(z.artikel);
-  if (!kuerzel) return "";
-  const m = vorschauMengeAmTag(z.menge, gemeldet);
-  if (!m) return kuerzel;
-  const einheit = txt(z.einheit) || (art ? art.einheit : "");
-  const zahl = zahlSchreiben(m.menge);
-  const kern = (einheit === "m" || einheit === "h")
-    ? `${zahl} ${einheit} ${kuerzel}`
-    : `${zahl} x ${kuerzel}`;
-  if (!m.zusatz) return kern;
-  // « 8 x Sh2 (6 bestellt, 2 zusätzlich) » — la difference se NOMME, elle ne
-  // se devine pas : le Nachweis est facture tel quel.
-  return `${kern} (${zahlSchreiben(m.bestellt)} bestellt, ${zahlSchreiben(m.zusatz)} zusätzlich)`;
-}
-
-/**
- *  LA REMARQUE DE LA LIGNE DE LA SAKRA, POUR UN JOUR.
- *
- *  « 2 x Sh2, 350 m FA, 2 x EG, 1 x WGH, Vorhaltung » — tous les materiels
- *  PRESENTS ce jour-la, puis le texte libre de la Sakra s'il existe, puis le
- *  statut du jour, en dernier.
- *
- *  L ORDRE EST CELUI DE LA COMMANDE, et c'est une decision qui se dit : les
- *  deux manuels montrent deux ordres DIFFERENTS pour le meme materiel (FWD :
- *  « 2 x Sh2, 350 m FA, 2 x EG, 1 x WGH » ; InfraGO : « 1 x GS/SR, 1 x WGH,
- *  2 x EG, 1 x EB, 2 x Sh2, 350 m FA »). Aucun des deux ne suit l'ordre des
- *  colonnes de son propre formulaire. Faute d'une regle ecrite, l'apercu garde
- *  l'ordre dans lequel la commande a ete saisie : c'est le seul ordre que
- *  quelqu'un a reellement voulu, et il ne reorganise donc rien.
- *
- *  Rend « » quand aucun materiel n'est present : une ligne de Sakra sans
- *  materiel ce jour-la porte une remarque VIDE, pas le mot « Vorhaltung » tout
- *  seul.
- */
-export function vorschauBemerkung({ material, tag, gemeldet, freitext } = {}) {
-  const t = tagVon(tag);
-  const gem = new Map();
-  for (const g of liste(gemeldet).map(gemeldetZeileNormalisieren).filter(Boolean)) {
-    if (g.menge != null) gem.set(g.artikel, g.menge);
-  }
-  const posten = []; const statusse = [];
-  for (const roh of liste(material)) {
-    const z = materialZeileNormalisieren(roh);
-    if (!z) continue;
-    const st = vorschauStatusAmTag(z, t);
-    // Hors periode (ou periode inconnue) : ce materiel n'est PAS la ce jour-la,
-    // et il ne s'ecrit pas. Une ligne sans periode ne se glisse pas non plus
-    // dans le document « au cas ou ».
-    if (!st) continue;
-    const p = vorschauPosten(z, gem.has(z.artikel) ? gem.get(z.artikel) : null);
-    if (p) posten.push(p);
-    if (!statusse.includes(st)) statusse.push(st);
-  }
-  if (!posten.length) return "";
-  const ft = txt(freitext);
-  // Le statut vient EN DERNIER (manuels : « dann der Status des Tages »), et le
-  // texte libre s'insere juste avant lui. Deux statuts differents le meme jour
-  // (une commande en sejour et une autre en quotidien) s'ecrivent tous les
-  // deux : en taire un mentirait sur l'un des deux materiels.
-  return [...posten, ...(ft ? [ft] : []), ...statusse].join(", ");
-}
-
-/**
- *  LES COLONNES DU GABARIT, REMPLIES POUR UN JOUR.
- *
- *  Rend `{ spalten: [{ id, kopf, einheit, wert, artikel }], nurBemerkung: [...] }` :
- *  ce qui va dans une colonne, et ce qui n'a pas de colonne et part donc dans
- *  la seule remarque. `wert` vaut `null` quand la colonne reste vide — jamais
- *  zero : une colonne vide et une colonne a zero ne disent pas la meme chose
- *  au donneur d'ordre.
- *
- *  Un article HORS catalogue ne recoit jamais de colonne, meme si son texte
- *  ressemble a une en-tete : il part en remarque, ou un humain le lira.
- */
+/** Les colonnes du gabarit remplies pour un jour —
+ *  `lib/lnwMaterial.js#spaltenAmTag`. */
 export function vorschauSpalten({ vorlage, material, tag, gemeldet } = {}) {
-  const v = vorlageVon(vorlage);
-  const t = tagVon(tag);
-  const spalten = spaltenVorlage(v).map((s) => ({ ...s, wert: null, artikel: "" }));
-  const nurBemerkung = [];
-  const gem = new Map();
-  for (const g of liste(gemeldet).map(gemeldetZeileNormalisieren).filter(Boolean)) {
-    if (g.menge != null) gem.set(g.artikel, g.menge);
-  }
-  for (const roh of liste(material)) {
-    const z = materialZeileNormalisieren(roh);
-    if (!z) continue;
-    if (!vorschauStatusAmTag(z, t)) continue;
-    const art = artikelVon(z.artikel);
-    const m = vorschauMengeAmTag(z.menge, gem.has(z.artikel) ? gem.get(z.artikel) : null);
-    const spalteId = art && v ? (art.spalte[v === VORLAGE.FSG ? VORLAGE.FWD : v] || null) : null;
-    const ziel = spalteId ? spalten.find((s) => s.id === spalteId) : null;
-    if (ziel && m) { ziel.wert = m.menge; ziel.artikel = art.id; }
-    else nurBemerkung.push({ artikel: z.artikel, text: vorschauPosten(z, gem.get(z.artikel)) });
-  }
-  return { spalten, nurBemerkung };
+  return spaltenAmTag({ vorlage, material, tag, gemeldet });
 }
 
-/**
- *  LA PAUSE D UN JOUR, EN MINUTES (manuels : « Arbeitszeit bis 10 Std.:
- *  30 Min. Arbeitszeit über 10 Std.: 60 Min. »).
- *
- *  CE N EST PAS LA PAUSENREGEL DE LA PAIE, et c'est pour cela qu'elle est
- *  ecrite ici et pas empruntee : le Nachweis est un document remis au donneur
- *  d'ordre, la paie est un calcul interne, et les deux peuvent differer sans
- *  qu'aucun des deux ait tort. Rend `null` quand la duree est inconnue — une
- *  pause supposee serait une heure de travail supposee.
- *
- *  Les heures s'ecrivent « HH:MM ». Une fin AVANT le debut est une nuit
- *  (22:00 → 06:30), et elle se compte comme telle : c'est le cas courant du
- *  metier, pas une exception.
- */
-export function vorschauPause(von, bis) {
-  const lire = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); if (!m) return null;
-    const h = Number(m[1]), mi = Number(m[2]);
-    return (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) ? h * 60 + mi : null; };
-  const a = lire(von), b = lire(bis);
-  if (a == null || b == null) return null;
-  let dauer = b - a;
-  if (dauer <= 0) dauer += 24 * 60;
-  return dauer > 10 * 60 ? 60 : 30;
-}
+/** La pause du Nachweis, 30 ou 60 minutes — `lib/lnwMaterial.js#pauseMinuten`.
+ *  Ce n'est PAS la Pausenregel de la paie, et c'est pour cela qu'elle ne
+ *  l'emprunte pas. */
+export const vorschauPause = pauseMinuten;
 
 /**
  *  LA LIGNE DE LA SAKRA TELLE QU ELLE S IMPRIMERA — l'apercu que l'ecran
@@ -847,13 +607,12 @@ export function vorschauSakraZeile({
   if (!txt(n.kunde)) offen.push({ feld: "kunde", grund: "Der Kunde der Baustelle ist noch einzutragen" });
   if (!txt(sakraName)) offen.push({ feld: "sakra", grund: "Für diesen Tag ist keine Sakra benannt" });
   if (!t) offen.push({ feld: "tag", grund: "Ohne Datum lässt sich der Materialstatus nicht bestimmen" });
-  for (const roh of liste(n.material)) {
-    const z = materialZeileNormalisieren(roh);
-    if (!z) continue;
-    if (!z.von || !z.bis) offen.push({ feld: "material.zeitraum", artikel: z.artikel, grund: "Für diese Bestellung fehlt der Zeitraum" });
-    else if (!z.modus) offen.push({ feld: "material.modus", artikel: z.artikel, grund: "Für diese Bestellung fehlt die Art: Aufenthalt oder täglich" });
-  }
   const { spalten, nurBemerkung } = vorschauSpalten({ vorlage: v, material: n.material, tag: t, gemeldet: l.gemeldet });
+  // Ce qui manque AU MATERIEL est nomme par le moteur lui-meme (periode, mode,
+  // metres de la feste Absperrung) : une seconde liste ecrite ici aurait
+  // diverge de ce que la feuille constate vraiment.
+  const befund = bemerkungBefund({ vorlage: v, material: n.material, tag: t, gemeldet: l.gemeldet, freitext: l.bemerkung });
+  for (const o of befund.offen) offen.push(o);
   return {
     vorlage: v,
     auftragnehmer: v ? AUFTRAGNEHMER[v] : "",
@@ -869,7 +628,11 @@ export function vorschauSakraZeile({
     von: txt(von), bis: txt(bis),
     pause: vorschauPause(von, bis),
     spalten, nurBemerkung,
-    bemerkung: vorschauBemerkung({ material: n.material, tag: t, gemeldet: l.gemeldet, freitext: l.bemerkung }),
+    bemerkung: befund.text,
+    // Ce que la remarque ECARTE volontairement, et pourquoi : GSM-R ne quitte
+    // pas sa colonne (clause 238 ④). Sans cette liste, une remarque vide se
+    // lirait comme un oubli.
+    ausgelassen: befund.ausgelassen,
     offen,
   };
 }
@@ -911,10 +674,10 @@ export const FELD_ERKLAERUNG = Object.freeze({
     wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Ihre Form ist noch von Wilfrid zu klären: sie wird im Panel des Wochenplans angegeben.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
-  buendel: Object.freeze({
-    wozu: "Alle weiteren vom Auftraggeber gelieferten Nummern. Jede Nummer eine Zeile.",
-    landet: "LNW Kopf · Bündelmaßnahme zu",
-  }),
+  // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran
+  // (clause 239). `feldErklaerung("buendel")` rend donc `null`, comme pour
+  // tout champ inconnu : c'est exactement vrai, et il n'y a pas de raison
+  // d'expliquer une case que le système ne remplit jamais.
   aar: Object.freeze({
     wozu: "Die AAR-Nummer, nur wenn sie bekannt ist. Sie wird nie geraten.",
     landet: "LNW Kopf · zur AAR Nummer",
