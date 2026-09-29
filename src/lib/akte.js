@@ -120,7 +120,11 @@ export function aktenRegisterZurueck(register, dokState) {
  *  Les clés d'identité d'une grappe — LES MÊMES que `baustellenRegister` :
  *  nom (`n:`), A-Nummer (`a:`), Projekt-Nr (`p:`). Jamais le Kunde.
  *
- *  @param gruppe une entrée de `baustellenRegister().eintraege` :
+ *  @param gruppe une entrée des `eintraege` d'un des groupes que rend
+ *                `baustellenRegister()` : il rend une LISTE de
+ *                `{ kunde, eintraege }`, jamais un objet (29.09.2026 : lire
+ *                `.eintraege` sur la liste avait rendu la grappe introuvable
+ *                dans deux fichiers) ; l'entrée est
  *                `{ baustelle, namen[], anrs[], pnrs[], … }`.
  */
 export function akteSchluessel(gruppe) {

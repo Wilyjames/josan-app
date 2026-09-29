@@ -19,12 +19,13 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
 import { darfSchreiben } from "../../lib/roles.js";
-import { sGet } from "../../lib/storage.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js";
+import { clean } from "../../lib/format.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 // Les compteurs d'AKTE vivent au carnet des documentations (`akte|<année>`,
 // lib/akte.js l.14) : la clé « dienste » lue ici jusqu'au 29.09 n'existait
@@ -38,7 +39,7 @@ import { checklisteAbgleich } from "../../lib/checkliste.js";
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
 import { gruppeAusBaustelleKey } from "./gruppe.js";
-import { projekteRepository } from "../projekte/repository.js";
+import { projekteRepository, aktenRepository } from "../projekte/repository.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
@@ -131,6 +132,40 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
   const zu = () => phaseCSchliessen();
 
+  // 29.09.2026 — LA CONSOLIDATION, BRANCHÉE. La Checkliste n'écrit rien : elle
+  // rend son geste « Akte anlegen » à son appelant (en-tête de Checkliste.jsx),
+  // et l'intégration C5 ne le lui passait pas. Le bouton n'existait donc
+  // jamais à l'écran, et aucun dossier ne pouvait s'ouvrir. Le geste passe ici
+  // la porte du registre (`aktenRepository.konsolidieren`), qui tire le numéro
+  // au compteur de la maison et invalide la racine « akten » : la Checkliste
+  // se relit et montre le numéro. Trois choses se règlent ICI :
+  //   · le droit est celui de la porte, `projekte` ; sans lui, le geste n'est
+  //     pas offert (la Checkliste ne montre le bouton que si on le lui passe) ;
+  //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
+  //     et le refus se disent donc ici, par le toast, jamais en silence ;
+  //   · un second clic pendant l'écriture ne part pas.
+  const kannAkteAnlegen = darfSchreiben("projekte", drole, schreibRechte);
+  const akteLaeuft = useRef(false);
+  const akteAnlegen = (g) => {
+    if (akteLaeuft.current) return;
+    akteLaeuft.current = true;
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    aktenRepository.konsolidieren({ gruppe: g, kunde: kasten ? clean(kasten.kunde) : "" }, { drole, schreibRechte, akteur })
+      .then((r) => {
+        if (r.mehrdeutig && r.mehrdeutig.length) {
+          sag(`${tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")} ${r.mehrdeutig.join(" · ")}`, "warn");
+        } else if (!r.eintrag) {
+          sag(tt("Diese Baustelle hat weder Namen noch A-Nr. noch Projekt-Nr. — eine Akte braucht mindestens eines davon."), "warn");
+        } else if (r.neu) {
+          sag(`${tt("Akte angelegt")}: ${r.eintrag.nummer}`);
+        } else {
+          sag(`${tt("Diese Baustelle hat bereits eine Akte")}: ${r.eintrag.nummer}`);
+        }
+      })
+      .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
+      .finally(() => { akteLaeuft.current = false; });
+  };
+
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
@@ -169,6 +204,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         weeks={weeks} gruppe={gruppe}
         aktenRegister={aktenRegister} projekte={projekte}
         dokumente={alleDok} darfSchreiben={kannSchreiben}
+        onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
         /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
            `setZiel` direct : une seconde entrée aurait échappé au contrôle
            du descripteur, et un id vide aurait ouvert un panneau muet. */

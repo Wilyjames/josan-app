@@ -36,8 +36,8 @@ import { clean } from "../../../lib/format.js";
 // `revDate` : `dateLabel` attend une Date ; une chaîne ISO lui ferait rendre
 // une date VIDE en silence (un format qui ne colle pas se lit comme une absence).
 import { dateLabel, revDate } from "../../../lib/dates.js";
-import { baustellenRegister } from "../logic.js";
 import { projekteRepository } from "../repository.js";
+import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
   aktenRegisterAus, AKTEN_KEY, AKTE_UNBEKANNT,
@@ -96,24 +96,14 @@ export default function AkteAnsicht({
 
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
   // n'est pas une semaine, c'est un chantier sur toutes ses semaines.
+  //
+  // 29.09.2026 — LA GRAPPE PAR LA DÉRIVATION UNIQUE (phasec/gruppe.js). Une
+  // copie vivait ici et lisait `reg.eintraege` sur la LISTE que rend
+  // `baustellenRegister` : un tableau vide, donc aucune grappe, jamais, et un
+  // écran Akte qui ne rassemblait rien. La copie de gruppe.js avait le même
+  // défaut : deux copies, une seule faute, répétée. Il n'en reste qu'une.
   const kasten = useMemo(() => baustelleAusKey(weeks, baustelleKey), [weeks, baustelleKey]);
-  const gruppe = useMemo(() => {
-    if (!kasten) return null;
-    const reg = baustellenRegister({ weeks });
-    const eintraege = (reg && reg.eintraege) || [];
-    const norm = (x) => clean(x).toLowerCase();
-    const ziel = new Set([
-      ...(norm(kasten.title) ? ["n:" + norm(kasten.title)] : []),
-      ...(kasten.anrs || []).map((a) => "a:" + norm(a)).filter((k) => k !== "a:"),
-      ...(kasten.pnrs || []).map((p) => "p:" + norm(p)).filter((k) => k !== "p:"),
-    ]);
-    return eintraege.find((e) => [
-      ...(e.baustelle ? ["n:" + norm(e.baustelle)] : []),
-      ...(e.namen || []).map((n) => "n:" + norm(n)),
-      ...(e.anrs || []).map((a) => "a:" + norm(a)),
-      ...(e.pnrs || []).map((p) => "p:" + norm(p)),
-    ].some((k) => ziel.has(k))) || null;
-  }, [weeks, kasten]);
+  const gruppe = useMemo(() => gruppeAusBaustelleKey(weeks, baustelleKey), [weeks, baustelleKey]);
 
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
