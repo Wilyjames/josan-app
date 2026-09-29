@@ -1,0 +1,317 @@
+// ============================================================
+//  KontrolleVorbereiten — 29.09.2026 · UPDATE 4, écran n°5 de la section 5 du
+//  concept : « Kontrolle vorbereiten, avec choix de portée ».
+//  (Clause 219 du Wortlaut ; la règle de version est la clause 223 n°30.)
+//
+//  DEPUIS LE CHANTIER ET DEPUIS SA SCHICHT. Le même composant sert les deux :
+//  l'hôte passe `week` + `bi` (le chantier, tous ses jours proposés) et,
+//  quand on vient d'une cellule, `startTag` (la Schicht, déjà choisie). Un
+//  second écran pour le second chemin aurait divergé au premier correctif.
+//
+//  ============================================================
+//  CE QUE CET ÉCRAN NE FAIT PAS, ET C'EST LE CŒUR DE L'UPDATE 4.
+//
+//  · Il ne crée RIEN tout seul. « Aucun contrôle effectué n'est créé
+//    automatiquement parce qu'une Schicht est terminée » : il n'y a aucun
+//    effet, aucun minuteur, aucune lecture d'état de Schicht ici. Un contrôle
+//    naît d'un doigt sur un bouton, jamais d'une fin de service.
+//  · Il ne coche aucune case de constat, ne juge aucune conformité PSA, ne
+//    pose aucun défaut, aucune mesure corrective, aucune date de vérification
+//    réelle et aucune signature. Les sections 3 à 8 n'ont qu'un `Bemerkung:`
+//    chacune, et il reste vide.
+//  · Il ne tranche pas le conflit de version. Il le MONTRE — nom de fichier
+//    V3.1 contre en-tête et pied « Version: 2.0, Stand: 01.06.2026 » sur les
+//    deux pages — et il dit ce que cela interdit : pas de sortie officielle
+//    sans confirmation du QM. Le brouillon, lui, se prépare.
+//  · Il n'écrase aucun contrôle précédent : « nouveau contrôle = nouvel
+//    acte ». Quand une feuille existe déjà pour la même portée, il le DIT et
+//    laisse quand même préparer — c'est une information, pas une barrière.
+//
+//  ============================================================
+//  LA LISTE DES MANQUES EXISTE AVANT LE BROUILLON.
+//
+//  `kontrolleVorbereiten` est pure : l'écran la joue à chaque changement de
+//  portée et montre ce qui manquera AVANT le clic. On ne découvre pas un trou
+//  après avoir tiré deux pages — même raison que la liste « Noch zu ergänzen »
+//  placée avant l'aperçu dans `DokumentAnsicht`.
+//
+//  ============================================================
+//  LE DOCUMENT EST UN OBJET DOKUMENT (F4), ET C'EST PAR LUI QU'IL ENTRE AU
+//  POSTFACH. Rien n'est rangé ici : l'hôte reçoit `entwurf` et le donne à
+//  `dokumentAblage.entwurfAnlegen`, qui pose la clé `<wtag>|<bi>` du Kasten —
+//  la même que le Baustellen-Postfach, LN-Management et Kraftstoff emploient
+//  déjà. Aucun stockage parallèle, aucune seconde identité.
+//
+//  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.kvb-`),
+//  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
+//  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+// Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
+// liste — deux listes auraient divergé au premier correctif.
+import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
+import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx";
+import {
+  kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
+  KONTROLLE_UMFANG, UMFANG_SCHICHT, UMFANG_BESUCH, UMFANG_WORT,
+  KONTROLLE_VORLAGE_ID,
+} from "../../../lib/kontrolle.js";
+
+export default function KontrolleVorbereiten({
+  week = null, bi = null, startTag = null, sd = null, akte = null,
+  dokumente = null, aktuellesDokument = null, kette = null,
+  qualifikationen = null, freigabe = null,
+  akteur = "", darfSchreiben = false,
+  onVorbereiten, onHerunterladen, onExport, onDrucken,
+  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
+}) {
+  const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
+  const [gewaehlt, setGewaehlt] = useState(
+    Number.isInteger(Number(startTag)) && startTag != null ? [Number(startTag)] : []);
+  const [laeuft, setLaeuft] = useState(false);
+  const [refusText, setRefusText] = useState("");
+
+  const tage = useMemo(() => kontrollierbareTage(week, bi), [week, bi]);
+  const konflikt = useMemo(() => versionsKonflikt(freigabe), [freigabe]);
+
+  // La préparation est PURE : on peut la jouer à chaque rendu et montrer ce
+  // qui manquera, sans rien écrire et sans rien créer.
+  const vorbereitung = useMemo(() => kontrolleVorbereiten({
+    week, bi, tage: gewaehlt, umfang, sd, akte,
+    vorbereitetVon: akteur, qualifikationen, freigabe,
+  }), [week, bi, gewaehlt, umfang, sd, akte, akteur, qualifikationen, freigabe]);
+
+  const entwurf = vorbereitung.entwurf || null;
+  const gabarit = vorbereitung.gabarit || null;
+  const manko = entwurf && Array.isArray(entwurf.zuErgaenzen) ? entwurf.zuErgaenzen : [];
+  const pflicht = manko.filter((m) => m.pflicht);
+
+  const schonDa = useMemo(() => schonVorbereitet(dokumente, {
+    baustelle: entwurf ? entwurf.baustelle : "", tage: gewaehlt,
+  }), [dokumente, entwurf, gewaehlt]);
+
+  // Choisir « une Schicht » ramène à UN jour : le formulaire n'a qu'un
+  // `Datum:`, et laisser trois jours cochés sous ce mot serait un mensonge de
+  // portée. Le dernier jour touché reste, c'est celui qu'on vient de viser.
+  const umfangWaehlen = (art) => {
+    setUmfang(art);
+    setRefusText("");
+    if (art === UMFANG_SCHICHT && gewaehlt.length > 1) setGewaehlt([gewaehlt[gewaehlt.length - 1]]);
+  };
+
+  const tagUmschalten = (d) => {
+    setRefusText("");
+    setGewaehlt((alt) => {
+      if (umfang === UMFANG_SCHICHT) return alt.length === 1 && alt[0] === d ? [] : [d];
+      return alt.includes(d) ? alt.filter((x) => x !== d) : [...alt, d].sort((a, b) => a - b);
+    });
+  };
+
+  const vorbereiten = async () => {
+    // Le refus est JUGÉ avant le geste : un bouton qui ouvre une question dont
+    // la réponse est « non » fait perdre un geste (mesure du 24.09).
+    if (vorbereitung.refus) { setRefusText(vorbereitung.refus.text || ""); return; }
+    if (!onVorbereiten) return;
+    setLaeuft(true);
+    try {
+      const r = await onVorbereiten(entwurf, { gabarit, umfang: vorbereitung.umfang });
+      if (r && r.refus) { setRefusText(r.refus.text || ""); return; }
+      setRefusText("");
+      if (toast) toast(tt("Kontrollbogen vorbereitet — er liegt im Baustellen-Postfach."));
+    } catch (e) {
+      if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
+    } finally { setLaeuft(false); }
+  };
+
+  const herunterladen = async () => {
+    if (!onHerunterladen || !aktuellesDokument) return;
+    setLaeuft(true);
+    try {
+      const r = await onHerunterladen(aktuellesDokument.id);
+      if (r && r.refus) setRefusText(r.refus.text || "");
+    } catch (e) {
+      if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
+    } finally { setLaeuft(false); }
+  };
+
+  return (
+    <div className="kvb" data-testid="kontrolle-vorbereiten">
+      <div className="kvb-kopf">
+        <div className="kvb-titel">
+          <b>{tt("Baustellenkontrolle vorbereiten")}</b>
+          {/* UN STATUT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un
+              bouton (charte 4B point 6). Ambre tant que le QM n'a pas confirmé. */}
+          <span className={"wchip " + (konflikt.freigegeben ? "green" : "amber")} data-testid="kvb-version">
+            {tt("Vorlage")} {konflikt.anzeige}
+          </span>
+        </div>
+        <div className="kvb-meta">
+          <span>{KONTROLLE_VORLAGE_ID}</span>
+          {akte && <span>{clean(akte)}</span>}
+          {week && week.tag && <span>{tt("KW")} {clean(week.tag)}</span>}
+        </div>
+        {onSchliessen &&
+          <button className="kvb-x" onClick={() => onSchliessen()} aria-label={tt("Schließen")}>{tt("×")}</button>}
+      </div>
+
+      {refusText &&
+        <div className="kvb-refus" role="alert" data-testid="kvb-refus">{tt(refusText)}</div>}
+
+      {/* ---- le conflit de version, MESURÉ et montré ---- */}
+      <section className="kvb-block" data-testid="kvb-konflikt">
+        <h4>{tt("Vorlagenstand")}</h4>
+        <div className="kvb-gitter">
+          <div className="kvb-zeile">
+            <span className="kvb-label">{tt("Dateiname der Quelle")}</span>
+            <span className="kvb-wert">{konflikt.dateinameVersion}</span>
+          </div>
+          <div className="kvb-zeile">
+            <span className="kvb-label">{tt("Kopf und Fuß, beide Seiten")}</span>
+            <span className="kvb-wert">{tt("Version")} {konflikt.kopfVersion} · {tt("Stand")} {konflikt.kopfStand}</span>
+          </div>
+          <div className="kvb-zeile">
+            <span className="kvb-label">{tt("Intern gültig")}</span>
+            <span className="kvb-wert">{konflikt.interneVersion}</span>
+          </div>
+          <div className="kvb-zeile">
+            <span className="kvb-label">{tt("QM-Freigabe")}</span>
+            <span className={"kvb-wert" + (konflikt.freigegeben ? "" : " offen")}>
+              {konflikt.freigegeben
+                ? (konflikt.freigabe && konflikt.freigabe.am
+                  ? berlinDatum(konflikt.freigabe.am) : tt("freigegeben"))
+                : tt("offen")}
+            </span>
+          </div>
+        </div>
+        <p className="kvb-hinweis">
+          {konflikt.freigegeben
+            ? tt("Die Vorlage ist freigegeben. Der Entwurf kann offiziell hinausgehen.")
+            : tt("Der Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.")}
+        </p>
+      </section>
+
+      {/* ---- la portée : une Schicht, ou une visite couvrant plusieurs ---- */}
+      <section className="kvb-block" data-testid="kvb-umfang">
+        <h4>{tt("Umfang der Kontrolle")}</h4>
+        <div className="kvb-wahl">
+          {KONTROLLE_UMFANG.map((art) => (
+            <button key={art} type="button"
+              className={"chip-pick" + (umfang === art ? " on" : "")}
+              aria-pressed={umfang === art}
+              data-testid={"kvb-umfang-" + art}
+              onClick={() => umfangWaehlen(art)}>
+              {tt(art === UMFANG_SCHICHT ? UMFANG_WORT.schicht : UMFANG_WORT.besuch)}
+            </button>
+          ))}
+        </div>
+        <p className="kvb-leer">
+          {umfang === UMFANG_BESUCH
+            ? tt("Ein Besuch deckt mehrere Schichten ab. Der Zeitraum wird auf den Bogen gedruckt; das Feld Datum trägt der Kontrolleur ein.")
+            : tt("Eine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.")}
+        </p>
+
+        {!tage.length &&
+          <p className="kvb-leer" data-testid="kvb-keine-tage">
+            {tt("Für diese Baustelle ist in dieser Woche keine Schicht geplant — es gibt nichts zu kontrollieren.")}
+          </p>}
+        {!!tage.length &&
+          <div className="kvb-tage" data-testid="kvb-tage">
+            {tage.map((t) => (
+              <button key={"t-" + t.tag} type="button"
+                className={"kvb-tag" + (gewaehlt.includes(t.tag) ? " aktiv" : "")}
+                aria-pressed={gewaehlt.includes(t.tag)}
+                data-testid={"kvb-tag-" + t.tag}
+                onClick={() => tagUmschalten(t.tag)}>
+                <b>{tt(DAYS_S[t.tag])}</b>
+                <span>{t.datum}</span>
+                {t.uhrzeit && <small>{t.uhrzeit}</small>}
+              </button>
+            ))}
+          </div>}
+      </section>
+
+      {/* ---- ce qui manquera, AVANT le clic ---- */}
+      <section className="kvb-block" data-testid="kvb-manko">
+        <h4>{tt("Noch zu ergänzen")}{manko.length ? " · " + manko.length : ""}</h4>
+        {vorbereitung.refus &&
+          <p className="kvb-warn" data-testid="kvb-noch-nichts">{tt(vorbereitung.refus.text)}</p>}
+        {!vorbereitung.refus && !manko.length &&
+          <p className="kvb-leer">{tt("Nichts offen — alle vorbereitbaren Angaben sind belegt.")}</p>}
+        {!!manko.length &&
+          <ul className="kvb-liste">
+            {manko.map((m) => (
+              <li key={"m-" + m.feld} className={m.pflicht ? "kvb-pflicht" : ""}>
+                <span className="kvb-e-label">{tt(m.label)}</span>
+                {m.pflicht && <span className="wchip red">{tt("Pflicht")}</span>}
+                {m.grund && <span className="kvb-e-grund">{tt(m.grund)}</span>}
+              </li>
+            ))}
+          </ul>}
+        {!!pflicht.length &&
+          <p className="kvb-warn">{tt("Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus.")}</p>}
+        <p className="kvb-leer">
+          {tt("Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.")}
+        </p>
+      </section>
+
+      {/* ---- un contrôle déjà préparé sur la même portée : dit, pas bloqué ---- */}
+      {!!schonDa.length &&
+        <section className="kvb-block" data-testid="kvb-schon-da">
+          <h4>{tt("Für diesen Umfang gibt es schon einen Bogen")}</h4>
+          <ul className="kvb-liste">
+            {schonDa.map((d) => (
+              <li key={"s-" + d.id}>
+                <span className="kvb-e-label">{tt("Version")} {d.version}</span>
+                <span className="wchip slate">{tt(d.zustand)}</span>
+                {d.erstelltAm && <span className="kvb-e-grund">{berlinDatum(d.erstelltAm)}</span>}
+              </li>
+            ))}
+          </ul>
+          <p className="kvb-leer">
+            {tt("Eine neue Kontrolle ist ein neuer Vorgang — der bestehende Bogen bleibt unverändert.")}
+          </p>
+        </section>}
+
+      {/* ---- les gestes. Un geste impossible n'est pas grisé : il n'est pas là ---- */}
+      <div className="kvb-akt">
+        {darfSchreiben &&
+          <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus}
+            data-testid="kvb-vorbereiten" onClick={vorbereiten}>
+            📋 {tt("Kontrollbogen vorbereiten")}
+          </button>}
+        {aktuellesDokument && onHerunterladen &&
+          <button className="btn-ghost" type="button" disabled={laeuft}
+            data-testid="kvb-herunterladen" onClick={herunterladen}>
+            📥 {tt("Herunterladen")}
+          </button>}
+      </div>
+      {!darfSchreiben &&
+        <p className="kvb-leer" data-testid="kvb-ohne-recht">
+          {tt("Zum Vorbereiten eines Kontrollbogens fehlt die Berechtigung für Dateien und Postfach.")}
+        </p>}
+
+      {/* ---- le document lui-même : aperçu, PDF, impression, versions,
+              retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
+              lisent la même règle. ---- */}
+      {aktuellesDokument &&
+        <section className="kvb-block kvb-dok" data-testid="kvb-dokument">
+          <DokumentAnsicht
+            dokument={aktuellesDokument}
+            kette={Array.isArray(kette) ? kette : []}
+            gabarit={gabarit}
+            darfSchreiben={darfSchreiben}
+            akteur={akteur}
+            onVersion={onVersion}
+            onExport={onExport}
+            onDrucken={onDrucken}
+            onRueckgabe={onRueckgabe}
+            onZustand={onZustand}
+            onNeueVersion={onNeueVersion}
+            toast={toast}
+          />
+        </section>}
+    </div>
+  );
+}

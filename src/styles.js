@@ -8070,7 +8070,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    de plus, et la charte 4B interdit une couleur en dur supplementaire. */
 [data-theme=dark] .ckl,[data-theme=dark] .ckl-kopf h3,[data-theme=dark] .ckl-h4,
 [data-theme=dark] .ckl-w,[data-theme=dark] .ckl-e-label,[data-theme=dark] .ckl-tab td,
-[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte{color:#D8DEE6}
+[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte,
+/* 29.09.2026 · update 4 — la famille .kvb-* rejoint la MEME liste, pour la
+   meme raison : une quatrieme ecriture de la meme encre claire serait une
+   dette de plus la ou une seule est due, et la charte 4B interdit une couleur
+   en dur supplementaire. */
+[data-theme=dark] .kvb,[data-theme=dark] .kvb-titel,[data-theme=dark] .kvb-block h4,
+[data-theme=dark] .kvb-wert,[data-theme=dark] .kvb-e-label,
+[data-theme=dark] .kvb-hinweis{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -8265,4 +8272,79 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ckl-box{background:${C.shell3};border-color:${C.slate2}}
 [data-theme=dark] .ckl-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 4 · 29.09.2026 — KONTROLLE VORBEREITEN (.kvb-*), ecran n°5.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   MEME GRAMMAIRE QUE .dka-* : l'ambre marque l'inconnu, la pastille porte le
+   statut, le rouge porte l'obligation. Deux ecrans qui parlent du meme objet
+   (le Dokument) ne peuvent pas avoir deux langues visuelles.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer.
+   ============================================================ */
+.kvb{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.kvb-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.kvb-titel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xl)}
+.kvb-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm);width:100%}
+.kvb-x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.kvb-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.kvb-block{border-top:1px solid ${C.line};padding-top:12px}
+.kvb-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
+.kvb-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.kvb-zeile{display:flex;gap:8px;align-items:baseline;min-width:0;border-bottom:1px solid ${C.lineSoft};padding:4px 0}
+.kvb-label{flex:0 0 42%;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+/* break-word et non anywhere : un nom de chantier garde ses mots entiers
+   (banc « un mot ne se coupe pas en deux », 13.09). */
+.kvb-wert{flex:1 1 auto;min-width:0;overflow-wrap:break-word;font-size:var(--fs-md);color:${C.ink}}
+.kvb-wert.offen{color:${C.amber};font-style:italic}
+.kvb-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};
+ font-size:var(--fs-sm);margin:8px 0 0}
+.kvb-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
+.kvb-leer{color:${C.slate};font-size:var(--fs-sm);margin:6px 0 0}
+.kvb-wahl{display:flex;gap:8px;flex-wrap:wrap}
+.kvb-wahl .chip-pick{min-height:44px}
+/* Les jours proposes : une cible de 44 px chacun, et l'etat CHOISI se lit sur
+   la bordure et le fond, jamais sur la seule couleur du texte. */
+.kvb-tage{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kvb-tag{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;min-width:92px;
+ padding:7px 12px;border-radius:12px;border:1px solid ${C.line};background:${C.paper};color:${C.ink};
+ font-family:inherit;font-size:var(--fs-sm);text-align:left}
+.kvb-tag b{font-size:var(--fs-md)}
+.kvb-tag small{color:${C.slate};font-size:var(--fs-xs)}
+.kvb-tag.aktiv{border-color:${C.prim};background:${C.primPale}}
+.kvb-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.kvb-liste li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md);
+ border-left:3px solid ${C.lineSoft};padding-left:9px}
+.kvb-liste li.kvb-pflicht{border-left-color:${C.red}}
+.kvb-e-label{font-weight:700;color:${C.ink}}
+.kvb-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.kvb-akt{display:flex;gap:8px;flex-wrap:wrap}
+.kvb-akt>button{min-height:44px}
+/* L'apercu du document vit dans son propre cadre : .dka apporte deja le sien,
+   on ne lui en ajoute pas un second. */
+.kvb-dok{padding-top:14px}
+@media(max-width:430px){
+  .kvb{padding:12px;border-radius:var(--r)}
+  .kvb-gitter{grid-template-columns:1fr}
+  .kvb-zeile{flex-direction:column;align-items:stretch;gap:2px}
+  .kvb-label{flex:1 1 auto}
+  .kvb-akt,.kvb-wahl{flex-direction:column;align-items:stretch}
+  .kvb-akt>button,.kvb-wahl .chip-pick{width:100%;justify-content:center}
+  .kvb-tage{display:grid;grid-template-columns:1fr;gap:6px}
+  .kvb-tag{width:100%}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que .dka, et l'encre claire vient de la liste commune plus
+   haut, ou cette famille est nommee. */
+[data-theme=dark] .kvb{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .kvb-block,[data-theme=dark] .kvb-zeile{border-color:${C.shell3}}
+[data-theme=dark] .kvb-x,[data-theme=dark] .kvb-tag{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .kvb-tag.aktiv{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .kvb-hinweis{background:${C.shell3}}
+[data-theme=dark] .kvb-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .kvb-liste li.kvb-pflicht{border-left-color:${C.red}}
 `;
