@@ -9977,4 +9977,124 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
 }
 /* ---- fin ANKER-D5-MENUE ---- */
+/* ============================================================
+   == ANKER-D5-MAPPE == D5 - 30.09.2026 : LA SAKRA-MAPPE (.sm-*), l accueil
+   du jour du Mitarbeiter (section 5, ecran 16 ; Wortlaut 228 pour le rendu).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent. Aucune couleur
+   en dur, aucune cascade forcee, aucun degrade, aucune regle sombre ecrite a
+   la main : les jetons de P0 portent les deux themes.
+
+   UNE COLONNE, TOUJOURS. Cet ecran vit dans une poche, sur un chantier, et il
+   se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
+   il se contente de se borner a la mesure de lecture, et rien ne s etale.
+   ============================================================ */
+.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);margin:0 auto;
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2) 0}
+.sm-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-zahl);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.sm-datum{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--akzent-tx);
+ font-variant-numeric:tabular-nums}
+.sm-name{margin-left:auto;font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* -- LA JOURNEE LIBRE : un etat mesure, et il se lit comme tel. -- */
+.sm-frei{display:flex;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-4);border:1px dashed var(--linie);border-radius:var(--r-m);
+ color:var(--tx-muted);font-size:var(--t-text)}
+.sm-frei-ic{font-size:var(--t-kopf)}
+
+/* -- UNE SCHICHT : une carte, et ses neuf sections l une sous l autre. -- */
+.sm-schicht{display:flex;flex-direction:column;gap:var(--sp-3)}
+.sm-s-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.sm-s-titel{font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word;min-width:0}
+.sm-s-zeit{margin-left:auto;font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--akzent-tx);font-variant-numeric:tabular-nums}
+
+/* -- LES FAITS : deux colonnes au bureau, une au telephone. -- */
+.sm-fakten{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.sm-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.sm-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UNE SECTION. -- */
+.sm-abs{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-abs-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.sm-abs-b{font-size:var(--t-text);color:var(--tinte);line-height:var(--lh-text)}
+.sm-chip{min-width:18px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;text-align:center}
+
+.sm-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-liste>li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0;
+ overflow-wrap:break-word}
+.sm-sub{font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-leer{font-style:normal;color:var(--tx-muted)}
+.sm-warn{color:var(--st-gefahr)}
+.sm-kritisch{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+
+/* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
+.sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
+ padding:0 var(--sp-2);border-radius:var(--r-s);
+ color:var(--akzent-tx);font-weight:var(--fw-stark);text-decoration:none}
+.sm-tel:hover{background:var(--akzent-weich)}
+.sm-tel:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- LA PROPRIETE DE LA MESURE : quatre lignes, et ce qui n est pas de la
+      maison se voit. -- */
+.sm-eig{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sm-eig>li{display:flex;align-items:baseline;gap:var(--sp-2);
+ padding:4px var(--sp-2);border-radius:var(--r-s)}
+.sm-eig-f{font-size:var(--t-klein);color:var(--tx-muted);min-width:7em}
+.sm-eig-w{font-weight:var(--fw-stark);color:var(--tinte)}
+.sm-fremd{background:var(--st-warn-fl)}
+.sm-fremd .sm-eig-w{color:var(--st-warn)}
+
+/* -- L EINWEISUNG. -- */
+.sm-ein{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.sm-pille{padding:2px 10px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.sm-ein-offen .sm-pille{background:var(--st-warn-fl);color:var(--st-warn)}
+
+/* -- CE QUI N A PAS ETE MESURE. Meme forme partout : on ne deguise jamais un
+      inconnu en fait, et on ne le cache pas non plus. -- */
+.sm-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.sm-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.6px;text-transform:uppercase;color:var(--tx-muted)}
+.sm-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-stumm-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-mikro);color:var(--tx-muted)}
+.sm-stumm-punkt{padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl)}
+
+/* -- LES ACTIONS D UNE SECTION : au bureau une rangee a droite, au telephone
+      une colonne collee en bas de la section, sur la zone sure. La piece
+      vient de P0 (.aktionen-unten) ; ce bloc ne fait que la borner. -- */
+.sm-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .sm{gap:var(--sp-2)}
+ .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
+ .sm-fakten dd{margin-bottom:var(--sp-2)}
+ .sm-s-zeit{margin-left:0}
+ .sm-eig>li{flex-direction:column;gap:0}
+ .sm-eig-f{min-width:0}
+ .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-D5-MAPPE ---- */
 `;

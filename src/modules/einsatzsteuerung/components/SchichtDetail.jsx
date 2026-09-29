@@ -49,7 +49,7 @@ import { tt } from "../../../i18n.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
-  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL,
+  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
   kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
@@ -62,15 +62,6 @@ const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samsta
 
 // Les libelles allemands des jetons. Ils passent par tt() a l'usage ; cette
 // table ne fait que traduire une valeur stockee en une phrase montrable.
-const KONTAKT_LABEL = {
-  ansprechpartner: "Ansprechpartner", einweisung_sas: "Einweisung SAS",
-  einweisung_flapo: "Einweisung Flapo", einweisung_sonstige: "Einweisung sonstige",
-};
-const KATEGORIE_LABEL = {
-  sicherheit: "Sicherheit", dokumente: "Dokumente", material: "Material",
-  organisation: "Organisation", sonstiges: "Sonstiges",
-};
-const EIGENTUM_LABEL = { josan: "Josan", fremd: "Fremdfirma", unbekannt: "unbekannt" };
 // 30.09.2026 - D5 : EIGENTUM_FELD_LABEL et EINWEISUNG_LABEL ont demenage
 // dans zusatz.js, le vocabulaire du module, parce que la recherche globale les
 // lit aussi. Memes mots, memes cles de langue - seul le domicile change.

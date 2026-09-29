@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-29 23:40.
+Compile le 2026-09-30 01:16.
 
 ## Le compte
 
-232 entrees marquees dans le Wortlaut, dont 5 aux numeros
+235 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 207 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 20 n'en portent AUCUNE : la
+autres, 209 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 21 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -34,6 +34,7 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 240 : LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS
 241 : LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET
 242 : « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la
+245 : LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -197,7 +198,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 156 | LA CLÔTURE SUIT LE MOIS CALENDAIRE. Le Monatsabschluss se fait | R5 | 0 | — |
 | 157 | BÜRO — STANDARD, PUIS GRILLE. Deux choses, dans cet ordre. | R1 | 0 | — |
 | 158 | LE RÉGLAGE `ÜZ %` ET LA COLONNE `ÜZ` RESTENT — CE N'EST PAS DU | R1 | 0 | — |
-| 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | R1 | 7 | R01 |
+| 159 | LOHNART DATEV DES ZUSCHLÄGE — FIXES, SAISISSABLES, RANG PAR | R1 | 9 | R01 |
 | 160 | LE RÜCKGABE-RADAR TIENT LES DEUX PROMESSES DE SES ÉCRANS. | R11 | 11 | R11 |
 | 161 | LA GESCHÄFTSFÜHRUNG A VRAIMENT « VOLLER ZUGRIFF (WIE MASTER) ». | R6 | 7 | — |
 | 162 | LA MITARBEITER-ANSICHT REGARDE — ELLE N'AGIT JAMAIS AU NOM DU | R6 | 21 | R06 |
@@ -245,7 +246,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 204 | LES DEUX DÉFAUTS TROUVÉS PAR LA CONSOLE SONT CORRIGÉS. Ils n'ont été | — | 1 | — |
 | 205 | LA PORTE D'ENTRÉE : TROIS LIGNES, ET RIEN QUI ENCOMBRE. Une suite | — | 1 | — |
 | 206 | LE CHOIX DE LA POLICE SE VOIT, ET IL PORTE LE THÈME DE LA MAISON. | — | 1 | — |
-| 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | — | 2 | — |
+| 207 | LE RÉGLAGE D'AFFICHAGE NE DESCEND PLUS CHEZ TOUT LE MONDE. | — | 4 | — |
 | 208 | LA LANGUE SUIT LA MÊME RÈGLE QUE LA TAILLE ET LA POLICE. Le n°207 | — | 2 | — |
 | 209 | LA CAMPAGNE SE TERMINE : CE QUI N'A PAS ÉTÉ JOUÉ SE JOUE, CE QUI A | METHODE-v10 | 0 | — |
 | 210 | LE SOL DU STAGING EST REMIS À ZÉRO, SUR ORDRE DE WILFRID. C'est le | METHODE-v10 | 0 | — |
@@ -281,3 +282,6 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 240 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS | — | 0 | — |
 | 241 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET | — | 0 | — |
 | 242 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la | — | 0 | — |
+| 245 | LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE | — | 0 | — |
+| 249 | AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP. | — | 4 | — |
+| 250 | LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente | — | 2 | — |

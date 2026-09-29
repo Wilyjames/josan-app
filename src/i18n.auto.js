@@ -8278,6 +8278,29 @@ export default {
     "Das ganze Menü öffnen": "Ouvrir tout le menu",
     "ausgegangen": "sorti",
     "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Collaborateur, chantier, matériel/QR, client, n° A, facture, demande, dossier, document, instruction, entreprise extérieure …",
+    // 30.09.2026 — MISSION D5 (clause 219, section 5, écran 16) : la
+    // Sakra-Mappe, l'accueil du jour du Mitarbeiter. Un mot qui reste allemand
+    // sur un chantier ne se corrige pas : celui qui le lit ne sait pas ce qu'on
+    // attend de lui. Les NOMS et les NOMBRES ne sont pas dans ces clés.
+    "Der Plan wurde nicht gelesen": "Le plan n'a pas été lu",
+    "Für heute steht keine Schicht in deinem Plan.": "Aucune vacation n'est prévue aujourd'hui dans ton plan.",
+    "keine Nummer hinterlegt": "aucun numéro enregistré",
+    "Für diese Schicht ist kein Kontakt hinterlegt.": "Aucun contact n'est enregistré pour cette vacation.",
+    "Für diese Schicht ist kein Hinweis hinterlegt.": "Aucune consigne n'est enregistrée pour cette vacation.",
+    "Wem gehört diese Maßnahme": "À qui appartient cette mesure",
+    "Eigentum": "Propriété",
+    "Pflicht für diese Schicht": "Obligatoire pour cette vacation",
+    "Für diese Schicht ist keine Einweisung eingetragen.": "Aucune instruction n'est inscrite pour cette vacation.",
+    "Für diesen Tag wurde noch kein Nachweis eingereicht.": "Aucun justificatif n'a encore été déposé pour ce jour.",
+    "Zum Leistungsnachweis": "Vers le justificatif",
+    "Für diese Schicht erwartet": "Attendu pour cette vacation",
+    "Bei mir": "Chez moi",
+    "Für diese Schicht ist kein Material eingetragen.": "Aucun matériel n'est inscrit pour cette vacation.",
+    "Stück bei dir": "pièces chez toi",
+    "Du hast kein Material der Firma bei dir.": "Tu n'as aucun matériel de l'entreprise avec toi.",
+    "Zu meinem Material": "Vers mon matériel",
+    "Schicht-Chat": "Fil de la vacation",
+    "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "This day writes no office hours — the statement carries it as an absence.",
@@ -16545,6 +16568,29 @@ export default {
     "Das ganze Menü öffnen": "Open the whole menu",
     "ausgegangen": "issued",
     "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Employee, site, material/QR, customer, A no., invoice, request, file, document, briefing, outside company …",
+    // 30.09.2026 — MISSION D5 (clause 219, section 5, écran 16) : la
+    // Sakra-Mappe, l'accueil du jour du Mitarbeiter. Un mot qui reste allemand
+    // sur un chantier ne se corrige pas : celui qui le lit ne sait pas ce qu'on
+    // attend de lui. Les NOMS et les NOMBRES ne sont pas dans ces clés.
+    "Der Plan wurde nicht gelesen": "The plan has not been read",
+    "Für heute steht keine Schicht in deinem Plan.": "No shift is scheduled for you today.",
+    "keine Nummer hinterlegt": "no number on file",
+    "Für diese Schicht ist kein Kontakt hinterlegt.": "No contact is on file for this shift.",
+    "Für diese Schicht ist kein Hinweis hinterlegt.": "No note is on file for this shift.",
+    "Wem gehört diese Maßnahme": "Who owns this measure",
+    "Eigentum": "Ownership",
+    "Pflicht für diese Schicht": "Mandatory for this shift",
+    "Für diese Schicht ist keine Einweisung eingetragen.": "No briefing is recorded for this shift.",
+    "Für diesen Tag wurde noch kein Nachweis eingereicht.": "No proof has been submitted for this day yet.",
+    "Zum Leistungsnachweis": "To the proof of performance",
+    "Für diese Schicht erwartet": "Expected for this shift",
+    "Bei mir": "With me",
+    "Für diese Schicht ist kein Material eingetragen.": "No material is recorded for this shift.",
+    "Stück bei dir": "items with you",
+    "Du hast kein Material der Firma bei dir.": "You have no company material with you.",
+    "Zu meinem Material": "To my material",
+    "Schicht-Chat": "Shift chat",
+    "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Bu gün hiçbir büro saati yazmaz — belge onu devamsızlık olarak taşır.",
@@ -24812,6 +24858,29 @@ export default {
     "Das ganze Menü öffnen": "Menünün tamamını aç",
     "ausgegangen": "çıkmış",
     "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Çalışan, şantiye, malzeme/QR, müşteri, A no., fatura, talep, dosya, belge, eğitim, dış firma …",
+    // 30.09.2026 — MISSION D5 (clause 219, section 5, écran 16) : la
+    // Sakra-Mappe, l'accueil du jour du Mitarbeiter. Un mot qui reste allemand
+    // sur un chantier ne se corrige pas : celui qui le lit ne sait pas ce qu'on
+    // attend de lui. Les NOMS et les NOMBRES ne sont pas dans ces clés.
+    "Der Plan wurde nicht gelesen": "Plan okunmadı",
+    "Für heute steht keine Schicht in deinem Plan.": "Bugün için planında vardiya yok.",
+    "keine Nummer hinterlegt": "kayıtlı numara yok",
+    "Für diese Schicht ist kein Kontakt hinterlegt.": "Bu vardiya için kayıtlı kişi yok.",
+    "Für diese Schicht ist kein Hinweis hinterlegt.": "Bu vardiya için kayıtlı uyarı yok.",
+    "Wem gehört diese Maßnahme": "Bu tedbir kime ait",
+    "Eigentum": "Mülkiyet",
+    "Pflicht für diese Schicht": "Bu vardiya için zorunlu",
+    "Für diese Schicht ist keine Einweisung eingetragen.": "Bu vardiya için eğitim kaydı yok.",
+    "Für diesen Tag wurde noch kein Nachweis eingereicht.": "Bu gün için henüz belge sunulmadı.",
+    "Zum Leistungsnachweis": "Hizmet belgesine",
+    "Für diese Schicht erwartet": "Bu vardiya için beklenen",
+    "Bei mir": "Bende",
+    "Für diese Schicht ist kein Material eingetragen.": "Bu vardiya için malzeme kaydı yok.",
+    "Stück bei dir": "adet sende",
+    "Du hast kein Material der Firma bei dir.": "Yanında firmaya ait malzeme yok.",
+    "Zu meinem Material": "Malzememe",
+    "Schicht-Chat": "Vardiya sohbeti",
+    "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Ten dzień nie zapisuje godzin biurowych — zestawienie ujmuje go jako nieobecność.",
@@ -33086,6 +33155,29 @@ export default {
     "Das ganze Menü öffnen": "Otwórz całe menu",
     "ausgegangen": "wysłane",
     "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Pracownik, budowa, materiał/QR, klient, nr A, faktura, wniosek, akta, dokument, instruktaż, firma zewnętrzna …",
+    // 30.09.2026 — MISSION D5 (clause 219, section 5, écran 16) : la
+    // Sakra-Mappe, l'accueil du jour du Mitarbeiter. Un mot qui reste allemand
+    // sur un chantier ne se corrige pas : celui qui le lit ne sait pas ce qu'on
+    // attend de lui. Les NOMS et les NOMBRES ne sont pas dans ces clés.
+    "Der Plan wurde nicht gelesen": "Plan nie został odczytany",
+    "Für heute steht keine Schicht in deinem Plan.": "Na dziś nie masz zmiany w planie.",
+    "keine Nummer hinterlegt": "brak zapisanego numeru",
+    "Für diese Schicht ist kein Kontakt hinterlegt.": "Dla tej zmiany nie zapisano kontaktu.",
+    "Für diese Schicht ist kein Hinweis hinterlegt.": "Dla tej zmiany nie zapisano wskazówki.",
+    "Wem gehört diese Maßnahme": "Do kogo należy to działanie",
+    "Eigentum": "Własność",
+    "Pflicht für diese Schicht": "Obowiązkowe dla tej zmiany",
+    "Für diese Schicht ist keine Einweisung eingetragen.": "Dla tej zmiany nie wpisano instruktażu.",
+    "Für diesen Tag wurde noch kein Nachweis eingereicht.": "Za ten dzień nie złożono jeszcze dowodu.",
+    "Zum Leistungsnachweis": "Do potwierdzenia usługi",
+    "Für diese Schicht erwartet": "Oczekiwane na tę zmianę",
+    "Bei mir": "U mnie",
+    "Für diese Schicht ist kein Material eingetragen.": "Dla tej zmiany nie wpisano materiału.",
+    "Stück bei dir": "sztuk u ciebie",
+    "Du hast kein Material der Firma bei dir.": "Nie masz przy sobie materiału firmy.",
+    "Zu meinem Material": "Do mojego materiału",
+    "Schicht-Chat": "Czat zmiany",
+    "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Această zi nu scrie nicio oră de birou — documentul o poartă ca absență.",
@@ -41353,5 +41445,28 @@ export default {
     "Das ganze Menü öffnen": "Deschide tot meniul",
     "ausgegangen": "ieșit",
     "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Angajat, șantier, material/QR, client, nr. A, factură, cerere, dosar, document, instruire, firmă externă …",
+    // 30.09.2026 — MISSION D5 (clause 219, section 5, écran 16) : la
+    // Sakra-Mappe, l'accueil du jour du Mitarbeiter. Un mot qui reste allemand
+    // sur un chantier ne se corrige pas : celui qui le lit ne sait pas ce qu'on
+    // attend de lui. Les NOMS et les NOMBRES ne sont pas dans ces clés.
+    "Der Plan wurde nicht gelesen": "Planul nu a fost citit",
+    "Für heute steht keine Schicht in deinem Plan.": "Astăzi nu ai nicio tură în plan.",
+    "keine Nummer hinterlegt": "niciun număr înregistrat",
+    "Für diese Schicht ist kein Kontakt hinterlegt.": "Pentru această tură nu este înregistrat niciun contact.",
+    "Für diese Schicht ist kein Hinweis hinterlegt.": "Pentru această tură nu este înregistrată nicio indicație.",
+    "Wem gehört diese Maßnahme": "Cui aparține această măsură",
+    "Eigentum": "Proprietate",
+    "Pflicht für diese Schicht": "Obligatoriu pentru această tură",
+    "Für diese Schicht ist keine Einweisung eingetragen.": "Pentru această tură nu este înscrisă nicio instruire.",
+    "Für diesen Tag wurde noch kein Nachweis eingereicht.": "Pentru această zi nu a fost depusă încă nicio dovadă.",
+    "Zum Leistungsnachweis": "Către dovada prestației",
+    "Für diese Schicht erwartet": "Așteptat pentru această tură",
+    "Bei mir": "La mine",
+    "Für diese Schicht ist kein Material eingetragen.": "Pentru această tură nu este înscris niciun material.",
+    "Stück bei dir": "bucăți la tine",
+    "Du hast kein Material der Firma bei dir.": "Nu ai material al firmei la tine.",
+    "Zu meinem Material": "Către materialul meu",
+    "Schicht-Chat": "Chat-ul turei",
+    "Zum Schicht-Chat": "Către chat-ul turei",
   }
 };

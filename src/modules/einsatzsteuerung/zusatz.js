@@ -92,6 +92,20 @@ export const EIGENTUM_FELDER = Object.freeze(["massnahme", "personal", "material
 //  L ecran les importe desormais d ici ; pas une lettre ne bouge, donc pas une
 //  cle de langue.
 // ------------------------------------------------------------
+/** Le mot de chaque sorte de contact, en allemand. */
+export const KONTAKT_LABEL = Object.freeze({
+  ansprechpartner: "Ansprechpartner", einweisung_sas: "Einweisung SAS",
+  einweisung_flapo: "Einweisung Flapo", einweisung_sonstige: "Einweisung sonstige",
+});
+/** Le mot de chaque categorie de consigne, en allemand. */
+export const KATEGORIE_LABEL = Object.freeze({
+  sicherheit: "Sicherheit", dokumente: "Dokumente", material: "Material",
+  organisation: "Organisation", sonstiges: "Sonstiges",
+});
+/** Le mot de chaque valeur de propriete, en allemand. */
+export const EIGENTUM_LABEL = Object.freeze({
+  josan: "Josan", fremd: "Fremdfirma", unbekannt: "unbekannt",
+});
 /** Le mot de chaque champ de propriete, en allemand. */
 export const EIGENTUM_FELD_LABEL = Object.freeze({
   massnahme: "Maßnahme", personal: "Personal", material: "Material", leistung: "Leistung",

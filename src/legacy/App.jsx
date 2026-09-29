@@ -130,6 +130,11 @@ import DurchfuehrungBoard from "../modules/durchfuehrung/components/Durchfuehrun
 // ============================================================
 import Zeiterfassung from "../modules/zeitbefund/components/Zeiterfassung.jsx";
 import MaSearch from "../components/MaSearch.jsx";
+// 30.09.2026 · D5 (clause 219, section 5, écran 16) — l'accueil du jour du
+// Mitarbeiter. L'écran ne calcule rien : `lib/sakra-mappe.js` lui remet une
+// Mappe où chaque section dit elle-même si elle a été mesurée.
+import SakraMappe from "../components/SakraMappe.jsx";
+import { sakraMappe } from "../lib/sakra-mappe.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
@@ -14972,7 +14977,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
   durchfuehrung=null,conf2=null}){
-  const[tab,setTab]=useState("plan");
+  // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
+  // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
+  // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
+  // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
+  // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
+  const[tab,setTab]=useState("heute");
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
   // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
@@ -15250,7 +15260,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           return <button className="iconbtn" title={tt(a.titel)} onClick={onHome}>{I[a.ikone]}</button>;})()}
         </div></header>
     <nav className="tabbar">
-      {[["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
+      {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
         <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
@@ -15264,7 +15274,32 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <b>{tt("👁 Nur-Ansicht")}</b>
         <span>{tt("Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.")}</span>
       </div>}
+      {/* ============================================================
+          30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
+          « L'écran où toutes les fondations deviennent visibles pour celui
+          qui est sur la voie. »
+
+          ELLE NE CALCULE RIEN : `lib/sakra-mappe.js` lui remet une Mappe où
+          chaque section dit elle-même si elle a été MESURÉE. Les sources
+          qu'on lui passe sont celles que cet écran tient DÉJÀ dans ses mains
+          — le plan, le magasin des Nachweise, le matériel qui est chez lui.
+          La Checkliste par Baustelle (clause 235) n'existe encore nulle part :
+          on ne la passe pas, et la Mappe écrit « nicht gemessen » sous son
+          nom plutôt qu'une liste vide qui dirait « rien à cocher ».
+
+          ELLE N'ÉCRIT RIEN. Une lecture n'est pas un acte (Q8) : les gestes —
+          signer, déposer, répondre — restent aux onglets qui les portent, et
+          la Mappe y envoie par `onGehZu`. C'est le même `setTab` que la
+          cloche emploie déjà. */}
+      {tab==="heute"&&<SakraMappe name={name}
+        jetztText={dateLabel(isoDay(new Date()))}
+        mappe={sakraMappe(data,name,{jetzt:new Date(),lnState,
+          materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name)})}
+        onGehZu={(z)=>{if(!z)return;if(z.tab)setTab(z.tab);
+          if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}
+          if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
+      {tab==="heute"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
