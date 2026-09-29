@@ -92,7 +92,7 @@ describe("F3 — le levier de lecture", () => {
 
   it("aux tables, la ligne fait foi sur la colonne, et le blob sur ce qui n'en a pas", async () => {
     globalThis.__f3hSupabase = falscherSupabase({
-      mitarbeiter: [{ id: "uuid-h-01", source_key: "app:stammdaten|mitarbeiter|h-01",
+      mitarbeiter: [{ id: "uuid-h-01", source_key: "h-01",
         name: "H Adrian Kessler", tel: "+49 170 9999999", funktionen: ["100 SI"],
         aktiv: true, gesperrte_funktionen: [] }],
       lohn_stundensaetze: [{ id: "uuid-s1", source_key: "state:lohnsaetze|loehne|h-01|grundlohn",
@@ -110,7 +110,7 @@ describe("F3 — le levier de lecture", () => {
 
   it("un seul domaine basculé ne bascule pas l'autre", async () => {
     globalThis.__f3hSupabase = falscherSupabase({
-      mitarbeiter: [{ id: "uuid-h-01", source_key: "app:stammdaten|mitarbeiter|h-01",
+      mitarbeiter: [{ id: "uuid-h-01", source_key: "h-01",
         name: "H Adrian Kessler", tel: "+49 170 9999999", funktionen: ["100 SI"],
         aktiv: true, gesperrte_funktionen: [] }],
     });
@@ -173,7 +173,7 @@ describe("F3 — le miroir d'écriture", () => {
     await stammdatenSchreiben({ ...BLOB(), ...LS() }, { schreiben, drole: "master" });
     const w = globalThis.__f3hSupabase.welt;
     expect(w.mitarbeiter.length).toBe(1);
-    expect(w.mitarbeiter[0].source_key).toBe("app:stammdaten|mitarbeiter|h-01");
+    expect(w.mitarbeiter[0].source_key).toBe("h-01");
     expect(w.mitarbeiter[0].tel).toBe("+49 170 0000001");
     expect(w.lohn_stundensaetze.length).toBe(1);
     expect(Number(w.lohn_stundensaetze[0].satz)).toBe(44.4);

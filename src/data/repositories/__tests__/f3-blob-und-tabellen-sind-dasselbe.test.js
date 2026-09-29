@@ -25,7 +25,7 @@ import { falscherSupabase } from "./_falscher_supabase.js";
 import { normSd } from "../../../lib/lohn.js";
 import {
   stammdatenTeilen, stammdatenFuegen, lohnsaetzeTeilen, lohnsaetzeFuegen,
-  maZeileBauen, MA_SPALTEN, SEIT_IMMER,
+  maZeileBauen, MA_SPALTEN, SEIT_IMMER, ficheAusZeile, maQuelle,
   stammdatenSatzLesen, stammdatenSatzSchreiben,
   maFunktionenSchreiben, maFunktionenLesen,
   fuehrerscheinZeileSchreiben, fuehrerscheinLesen,
@@ -109,21 +109,60 @@ describe("F3 ① unité — partager puis recoller rend l'objet de départ", () 
     expect(lohnsaetzeFuegen(rest, satz)).toEqual(ls);
   });
 
-  // ③ LE MANQUE, MESURE. Quatre champs que la paie lit n'ont aucune colonne.
-  // Les voir dans le `rest` et PAS dans la ligne est ce qui prouve que la
-  // lecture « tables » est encore une surcouche, et non la source unique.
-  it("personalnr, vertrag, steuerklasse et sprache restent au blob — la table n'a pas la colonne", () => {
+  // ③ LE MANQUE, COMBLÉ LE 29.09 (migration 20260929004000). Les quatre
+  // champs que la paie lit ont leur colonne : ils voyagent par la ligne et ne
+  // restent PLUS au blob. Et une valeur d'un autre type que la colonne (une
+  // `steuerklasse` en nombre, un 30 février) ne part pas en colonne : elle
+  // reste au blob telle quelle, sinon l'aller-retour rendrait « 3 » pour 3.
+  it("personalnr, vertrag, steuerklasse et sprache voyagent par la ligne — la table a la colonne", () => {
     const { satz, rest } = stammdatenTeilen(BLOB());
     const zeile = satz.mitarbeiter.find((z) => z.ref === "f3-01");
     for (const feld of ["personalnr", "vertrag", "steuerklasse", "sprache"]) {
-      expect(zeile[feld], feld + " ne doit PAS voyager par la ligne").toBeUndefined();
-      expect(Object.keys(MA_SPALTEN)).not.toContain(feld);
+      expect(zeile[feld], feld + " doit voyager par la ligne").toBeDefined();
+      expect(Object.keys(MA_SPALTEN)).toContain(feld);
     }
     const restMa = rest.mitarbeiter.find((m) => m.id === "f3-01");
-    expect(restMa.personalnr).toBe("P-F3-01");
-    expect(restMa.vertrag).toBe("vollzeit_168");
-    expect(restMa.steuerklasse).toBe("3");
-    expect(restMa.sprache).toBe("de");
+    for (const feld of ["personalnr", "vertrag", "steuerklasse", "sprache"])
+      expect(Object.prototype.hasOwnProperty.call(restMa, feld), feld + " ne reste pas au blob").toBe(false);
+    expect(rest.tabellenFelder["f3-01"]).toContain("steuerklasse");
+  });
+
+  it("une valeur d'un autre type que sa colonne reste au blob, à l'identique, et l'aller-retour tient", () => {
+    const sd = BLOB();
+    sd.mitarbeiter[0].steuerklasse = 3;
+    sd.mitarbeiter[0].geburtstag = "2026-02-30";
+    const t = stammdatenTeilen(sd);
+    const z = t.satz.mitarbeiter.find((x) => x.ref === "f3-01");
+    expect(z.steuerklasse).toBeUndefined();
+    expect(z.geburtstag).toBeUndefined();
+    const r = t.rest.mitarbeiter.find((m) => m.id === "f3-01");
+    expect(r.steuerklasse).toBe(3);
+    expect(r.geburtstag).toBe("2026-02-30");
+    expect(stammdatenFuegen(t.rest, t.satz)).toEqual(sd);
+  });
+
+  // ④ LA FICHE ENTIÈRE DEPUIS SA LIGNE — ce que lira l'application le jour où
+  // la ligne est la source. La ligne du déversement dit ce que la fiche
+  // portait (`getragene_felder`) : une colonne not null à défaut
+  // (`funktionen` = []) ne devient pas un champ que la fiche n'avait pas.
+  it("ficheAusZeile rend la fiche que le déversement a reçue, weitere compris, sans champ inventé", () => {
+    const row = { id: "uuid-1", source_key: "f3-07", name: "F3 Nour Haddad", tel: null, email: null,
+      start_adresse: "Kaiserstraße 1, 60311 Frankfurt", geo: null, funktionen: [], eintritt: null, austritt: null,
+      aktiv: true, gesperrte_funktionen: [], personalnr: null, geburtstag: "1991-05-04", sprache: "de",
+      vertrag: null, steuerklasse: null, notfall_name: null, notfall_tel: null, urlaub_tage: "30", pin: null,
+      setup_ok: null, weitere: { steuerklasse: 3, spitzname: "Nou" },
+      getragene_felder: ["name", "start", "geburtstag", "sprache", "urlaubTage"] };
+    expect(ficheAusZeile(row)).toEqual({ id: "f3-07", name: "F3 Nour Haddad",
+      start: "Kaiserstraße 1, 60311 Frankfurt", geburtstag: "1991-05-04", sprache: "de", urlaubTage: 30,
+      steuerklasse: 3, spitzname: "Nou" });
+    // Une ligne sans la liste (semence du 17.07) se lit par ses colonnes non nulles.
+    const alt = { id: "uuid-2", source_key: "f3-08", name: "F3 Ali Demir", tel: "+49 170 0000008",
+      funktionen: ["100 SI"], aktiv: true, gesperrte_funktionen: [] };
+    expect(ficheAusZeile(alt)).toEqual({ id: "f3-08", name: "F3 Ali Demir", tel: "+49 170 0000008",
+      funktionen: ["100 SI"], aktiv: true, gesperrteFunktionen: [] });
+    expect(ficheAusZeile({ id: "uuid-3", name: "sans clé" })).toBeNull();
+    // La clé de pont est l'id du bloc, nu — celle que `ma_von_source` attend.
+    expect(maQuelle("f3-07")).toBe("f3-07");
   });
 
   it("un champ ABSENT le reste — la liste des champs portés voyage avec le reste", () => {
@@ -138,7 +177,7 @@ describe("F3 ① unité — partager puis recoller rend l'objet de départ", () 
     for (const spalte of ["funktionen", "aktiv", "gesperrte_funktionen"])
       expect(Object.prototype.hasOwnProperty.call(row, spalte), spalte).toBe(false);
     expect(row.tel).toBeNull();   // nullable : absent se dit `null`
-    expect(row.source_key).toBe("app:stammdaten|mitarbeiter|f3-02");
+    expect(row.source_key).toBe("f3-02");
   });
 
   it("un salarié sans nom n'entre pas dans une colonne not null sans défaut : la ligne refuse et le dit", () => {
@@ -266,7 +305,7 @@ describe("F3 ② chaîne — le jeu complet écrit par lignes se relit à l'iden
 
   it("et il refuse une colonne not null — sans ce refus le banc ne mesurerait rien", async () => {
     const { error } = await globalThis.__f3Supabase.from("mitarbeiter")
-      .upsert({ source_key: "app:stammdaten|mitarbeiter|f3-98", name: null }, { onConflict: "source_key" });
+      .upsert({ source_key: "f3-98", name: null }, { onConflict: "source_key" });
     expect(String(error && error.message)).toMatch(/23502/);
   });
 });

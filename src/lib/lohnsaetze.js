@@ -72,7 +72,7 @@ import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
 import { backendFuer } from "../data/backendFlag.js";
-import { stammdatenTeilen, stammdatenFuegen, lohnsaetzeTeilen, lohnsaetzeFuegen,
+import { stammdatenTeilen, stammdatenUeberlagern, lohnsaetzeTeilen, lohnsaetzeFuegen,
   stammdatenSatzLesen, stammdatenSatzSchreiben } from "../data/repositories/stammdatenTabellen.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
@@ -211,7 +211,9 @@ export async function stammdatenLesen() {
   try { satz = await stammdatenSatzLesen(); }
   catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
   if (!satz) return verschmelzen(sd, ls);
-  const sdAus = sdTab && sd ? stammdatenFuegen(stammdatenTeilen(sd).rest, satz) : sd;
+  // 29.09 : la surcouche part du blob ENTIER (une ligne qui n'a pas encore un
+  // champ ne l'efface pas), pas du reste du partage — voir stammdatenUeberlagern.
+  const sdAus = sdTab && sd ? stammdatenUeberlagern(sd, satz) : sd;
   const lsAus = lsTab && ls ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
   return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
 }

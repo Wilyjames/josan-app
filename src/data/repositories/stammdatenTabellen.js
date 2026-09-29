@@ -74,16 +74,24 @@ export const SEIT_IMMER = "1970-01-01";
 // ---------------------------------------------------------------------------
 //  Les clés de pont. Elles sont RECOPIEES des fonctions de déversement.
 // ---------------------------------------------------------------------------
-export const MA_QUELLE_PRAEFIX = "app:stammdaten|mitarbeiter|";
-export const maQuelle = (id) => MA_QUELLE_PRAEFIX + id;
+// 29.09.2026 : LA CLÉ EST L'ID DU BLOC, NU. C'est la convention que la semence
+// du 17.07 a posée (`source_key` = id) et que les ponts SQL de la maison
+// attendent (`ma_von_source`, `lohn_ma_uuid` : `source_key = <maId>`). Le
+// préfixe « app:stammdaten|mitarbeiter| » du 28.09 ne correspondait à AUCUNE
+// ligne — mesuré en production : 53 fiches retrouvées par l'id nu, 0 par le
+// préfixe. Le miroir aurait DOUBLÉ chaque salarié au lieu de le retrouver.
+// La constante reste exportée, vide, pour qui la lisait.
+export const MA_QUELLE_PRAEFIX = "";
+export const maQuelle = (id) => String(id);
 export const lohnsatzQuelle = (ref, art, funktion) =>
   "state:lohnsaetze|loehne|" + ref + "|" + art + (funktion ? "|" + funktion : "");
 export const funktionszusatzQuelle = (funktion) =>
   "state:lohnsaetze|funktionsZusaetze|" + funktion;
 
-/** Les champs du Mitarbeiter que la table PEUT porter, et leur colonne.
- *  Tout ce qui n'est pas ici reste dans le blob — `personalnr`, `vertrag`,
- *  `steuerklasse` et `sprache` en tête, faute de colonne. */
+/** Les champs du Mitarbeiter que la table porte, et leur colonne. Depuis le
+ *  29.09 (`20260929004000_mitarbeiter_traegt_die_ganze_fiche.sql`) la table
+ *  a une colonne pour chaque champ que la production porte ; ce qu'une fiche
+ *  aurait EN PLUS voyage dans la colonne `weitere` (jsonb), à l'identique. */
 export const MA_SPALTEN = {
   name: "name",
   tel: "tel",
@@ -95,8 +103,50 @@ export const MA_SPALTEN = {
   austritt: "austritt",
   aktiv: "aktiv",
   gesperrteFunktionen: "gesperrte_funktionen",
+  personalnr: "personalnr",
+  geburtstag: "geburtstag",
+  sprache: "sprache",
+  vertrag: "vertrag",
+  steuerklasse: "steuerklasse",
+  notfallName: "notfall_name",
+  notfallTel: "notfall_tel",
+  urlaubTage: "urlaub_tage",
+  pin: "pin",
+  setupOk: "setup_ok",
 };
 const MA_FELDER = Object.keys(MA_SPALTEN);
+
+/** Le type que chaque colonne exige. Une valeur d'un AUTRE type n'entre pas
+ *  dans la ligne : elle reste au blob telle quelle — exactement ce que le
+ *  déversement SQL fait (`sd_text` ne rabat pas un nombre en texte, `sd_datum`
+ *  refuse un 30 février). Sans cette garde, une `steuerklasse: 3` partirait
+ *  en colonne texte et reviendrait « 3 » : l'aller-retour ne rendrait plus
+ *  l'identique. */
+const MA_TYPEN = {
+  name: "text", tel: "text", email: "text", start: "text", geo: "objekt",
+  funktionen: "liste", eintritt: "datum", austritt: "datum", aktiv: "bool",
+  gesperrteFunktionen: "liste", personalnr: "text", geburtstag: "datum",
+  sprache: "text", vertrag: "text", steuerklasse: "text", notfallName: "text",
+  notfallTel: "text", urlaubTage: "zahl", pin: "text", setupOk: "bool",
+};
+/** Un jour nu AAAA-MM-JJ qui existe : le 30 février n'en est pas un. */
+export function istNackterTag(v) {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const [j, m, t] = v.split("-").map(Number);
+  const d = new Date(Date.UTC(j, m - 1, t));
+  return d.getUTCFullYear() === j && d.getUTCMonth() === m - 1 && d.getUTCDate() === t;
+}
+export function passtZurSpalte(feld, v) {
+  switch (MA_TYPEN[feld]) {
+    case "text": return typeof v === "string";
+    case "datum": return istNackterTag(v);
+    case "bool": return typeof v === "boolean";
+    case "zahl": return typeof v === "number" && Number.isFinite(v);
+    case "liste": return Array.isArray(v) && v.every((x) => typeof x === "string");
+    case "objekt": return !!v && typeof v === "object" && !Array.isArray(v);
+    default: return false;
+  }
+}
 
 /** Les colonnes `not null` qui ont un défaut : on les OMET quand le blob ne
  *  les porte pas. Y envoyer `null` ferait refuser la ligne entière par la
@@ -134,10 +184,13 @@ export function stammdatenTeilen(sd) {
       if (k === "id") continue;
       // `null` n'est PAS portable : la colonne le rendrait, mais la
       // reconstruction ne saurait pas distinguer « écrit null » de « absent ».
-      if (MA_FELDER.includes(k) && v !== null && v !== undefined) {
+      if (MA_FELDER.includes(k) && passtZurSpalte(k, v)) {
         zeile[k] = v; gehalten.push(k);
       } else { rest[k] = v; }
     }
+    // Ce que la fiche a EN PLUS voyage avec la ligne (colonne `weitere`) : la
+    // ligne porte ainsi la fiche entière, comme le déversement SQL la pose.
+    if (Object.keys(rest).length) zeile.weitere = { ...rest };
     zeilen.push(zeile);
     restListe.push(vorhanden(m, "id") ? { id: m.id, ...rest } : { ...rest });
     if (gehalten.length) tabellenFelder[ref] = gehalten;
@@ -173,6 +226,31 @@ export function stammdatenFuegen(rest, satz) {
     return out;
   });
   return sd;
+}
+
+/** LA SURCOUCHE DE LECTURE : le blob entier comme base, et par-dessus, pour
+ *  chaque salarié, les champs que SA LIGNE porte vraiment. C'est ce que
+ *  `stammdatenLesen` fait en mode `tables` tant que la ligne n'est pas la
+ *  source : une ligne qui n'a pas (encore) un champ ne l'efface pas — la
+ *  semence du 17.07 n'a ni `personalnr` ni `sprache`, et passer par
+ *  `stammdatenTeilen(sd).rest` aurait perdu ces valeurs, puisque le partage
+ *  les retire du reste dès qu'une colonne existe (mesuré au banc f3-hebel,
+ *  29.09). Ne modifie jamais ce qu'on lui donne. */
+export function stammdatenUeberlagern(sd, satz) {
+  if (!sd || !Array.isArray(sd.mitarbeiter)) return sd;
+  const parZeile = new Map();
+  for (const z of (satz && satz.mitarbeiter) || []) parZeile.set(String(z.ref), z);
+  return {
+    ...sd,
+    mitarbeiter: sd.mitarbeiter.map((m) => {
+      if (!m || typeof m !== "object") return m;
+      const z = parZeile.get(String(m.id == null ? "" : m.id));
+      if (!z) return m;
+      const out = { ...m };
+      for (const k of MA_FELDER) if (vorhanden(z, k)) out[k] = z[k];
+      return out;
+    }),
+  };
 }
 
 /** Coupe `state:lohnsaetze`. `zuschlaege` et `vma` ont leurs PROPRES tables
@@ -270,6 +348,10 @@ export function maZeileBauen(z) {
     if (vorhanden(z, feld)) { row[spalte] = z[feld]; continue; }
     if (!MA_NICHT_NULL.includes(feld)) row[spalte] = null;
   }
+  // La ligne dit ce que la fiche portait, et garde ce qui n'a pas de colonne :
+  // les deux colonnes de pont de la migration 20260929004000.
+  row.getragene_felder = MA_FELDER.filter((feld) => vorhanden(z, feld));
+  row.weitere = z.weitere && Object.keys(z.weitere).length ? z.weitere : null;
   return row;
 }
 
@@ -279,14 +361,41 @@ export function maZeileBauen(z) {
  *  `rest.tabellenFelder` (voir l'en-tête : une colonne `not null` ne sait pas
  *  dire « absent »). */
 export function maZeileLesen(row) {
-  const ref = String(row.source_key || "").startsWith(MA_QUELLE_PRAEFIX)
-    ? String(row.source_key).slice(MA_QUELLE_PRAEFIX.length)
-    : "";
+  const ref = String(row.source_key || "");
   const z = { ref, uuid: row.id || null };
   const felder = [];
-  for (const [feld, spalte] of Object.entries(MA_SPALTEN))
-    if (row[spalte] !== null && row[spalte] !== undefined) { z[feld] = row[spalte]; felder.push(feld); }
+  // Une ligne née du déversement dit quels champs la fiche portait
+  // (`getragene_felder`) : on ne prend que ceux-là, car `funktionen` ou `aktiv`
+  // rendent toujours une valeur. Une ligne sans cette liste (semence du 17.07,
+  // miroir d'avant) se lit par ses colonnes non nulles, comme avant.
+  const getragen = Array.isArray(row.getragene_felder) ? row.getragene_felder : null;
+  for (const [feld, spalte] of Object.entries(MA_SPALTEN)) {
+    if (getragen ? !getragen.includes(feld) : (row[spalte] === null || row[spalte] === undefined)) continue;
+    z[feld] = spalteLesen(feld, row[spalte]); felder.push(feld);
+  }
   return { zeile: z, felder };
+}
+
+/** Une colonne relue redevient la valeur que la fiche portait : un `numeric`
+ *  peut arriver en chaîne selon le client, un `date` arrive déjà en jour nu. */
+function spalteLesen(feld, v) {
+  if (MA_TYPEN[feld] === "zahl" && typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v)) return Number(v);
+  return v;
+}
+
+/** LA FICHE ENTIÈRE depuis sa ligne — ce que l'application lira le jour où
+ *  la ligne est la source : les colonnes que la fiche portait, puis `weitere`
+ *  (les champs sans colonne, à l'identique), et l'id = la clé. Rend `null`
+ *  pour une ligne sans clé : sans id il n'y a pas de fiche. */
+export function ficheAusZeile(row) {
+  if (!row || !row.source_key) return null;
+  const { zeile } = maZeileLesen(row);
+  const fiche = { id: String(row.source_key) };
+  for (const feld of MA_FELDER) if (vorhanden(zeile, feld)) fiche[feld] = zeile[feld];
+  const weitere = row.weitere;
+  if (weitere && typeof weitere === "object" && !Array.isArray(weitere))
+    for (const [k, v] of Object.entries(weitere)) if (k !== "id") fiche[k] = v;
+  return fiche;
 }
 
 export function lohnsatzZeileBauen(z) {
@@ -455,12 +564,13 @@ export async function funktionszusatzZeileSchreiben(z) {
  *  des uuid (le pont entre l'id du KV et la clé étrangère des tables). */
 export async function stammdatenSatzLesen({ heute = null } = {}) {
   const maRows = await tabelleLesen("mitarbeiter",
-    "id,source_key," + Object.values(MA_SPALTEN).join(","));
+    "id,source_key,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","));
   const mitarbeiter = [];
   const zeilenFelder = {};
   const uuids = {};
   for (const row of maRows) {
-    if (!String(row.source_key || "").startsWith(MA_QUELLE_PRAEFIX)) continue;
+    // Sans clé, pas de pont vers une fiche : la ligne n'est pas lue.
+    if (!row.source_key) continue;
     const { zeile, felder } = maZeileLesen(row);
     mitarbeiter.push(zeile);
     if (felder.length) zeilenFelder[zeile.ref] = felder;
@@ -503,13 +613,19 @@ export async function stammdatenSatzSchreiben(satz, lohnSatz) {
 }
 
 // ============================================================
-//  CE QU'IL FAUDRA POUR BASCULER — les trois pièces du §4 d'U14.
-//   ① Le déversement : compter d'abord les lignes en production (mesure 32),
-//      puis exécuter les fonctions de déversement par service_role. Tant que
-//      ce comptage n'est pas fait, l'état de remplissage reste INCONNU.
-//   ② Quatre colonnes manquantes sur `mitarbeiter` : `personalnr`, `vertrag`,
-//      `steuerklasse`, `sprache`. Sans elles la lecture « tables » reste une
-//      surcouche du blob.
-//   ③ Le drapeau : `app_config.read_from.verwaltung` et `.lohn` à `tables`,
+//  CE QU'IL FAUDRA POUR BASCULER — les pièces du §4 d'U14, mises à jour le 29.09.
+//   ① FAIT (mesure 32, A3) : aucune fonction n'avait jamais tourné, les douze
+//      tables cibles étaient vides. FAIT (29.09) : `uebernahme_stammdaten()`
+//      (migration 20260929004000) déverse fiches et registre des départs,
+//      une ligne par personne, clé = id du bloc, rejouable sans doubler.
+//   ② FAIT (29.09) : les colonnes manquantes sont posées, plus `weitere` et
+//      `getragene_felder`. `ficheAusZeile` reconstruit la fiche entière.
+//   ③ L'ÉCRITURE LIGNE PAR LIGNE D'ABORD : tant que l'application écrit le
+//      blob en premier et ne fait des lignes qu'un miroir, lire les lignes
+//      montrerait, au premier miroir en échec, la valeur d'AVANT la saisie.
+//      La bascule de lecture vient donc APRÈS le geste rows-first dans
+//      App.jsx (fenêtre suivante), avec `uebernahme_stammdaten()` rejouée
+//      juste avant.
+//   ④ Le drapeau : `app_config.read_from.verwaltung` et `.lohn` à `tables`,
 //      un domaine à la fois, chacun prouvé à l'écran avant le suivant.
 // ============================================================
