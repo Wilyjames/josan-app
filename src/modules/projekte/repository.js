@@ -14,6 +14,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY } from "../../lib/akte.js";
+import { darfSchreiben } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 
 export const PROJEKTE_QK = ["projekte"];
@@ -30,8 +31,14 @@ export const AKTEN_QK = ["akten"];
 export const aktenRepository = {
   async list() { return sGet(AKTEN_KEY, null); },
   /** Écrit le registre entier et laisse sa trace au Verlauf (n°158 : aucune
-   *  écriture muette) : qui, combien d'entrées avant et après, pourquoi. */
-  async setzen(register, { akteur = null, grund = "" } = {}) {
+   *  écriture muette) : qui, combien d'entrées avant et après, pourquoi.
+   *  Le droit se juge ICI, avant d'écrire (Gate Sweep, WRONG ACTOR) : le
+   *  registre des AKTE appartient au domaine `projekte`, et la surcharge de
+   *  la Geschäftsführung (Schreibrechte) s'applique comme partout. */
+  async setzen(register, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
+    if (!darfSchreiben("projekte", drole, schreibRechte)) {
+      throw new Error("Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
+    }
     const alt = await sGet(AKTEN_KEY, null);
     const zaehl = (r) => (r && typeof r === "object" ? Object.keys(r.eintraege || r).length : 0);
     await sSet(AKTEN_KEY, register);
