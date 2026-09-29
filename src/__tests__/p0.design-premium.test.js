@@ -48,7 +48,14 @@ const R = resolveur(css);
 const BLOC = (() => {
   const a = css.indexOf("== ANKER-P0-SPRACHE ==");
   const b = css.indexOf("---- fin ANKER-P0-SPRACHE ----");
-  return a > -1 && b > a ? css.slice(a, b) : "";
+  if (!(a > -1 && b > a)) return "";
+  // L ancre vit DANS le commentaire d en-tete. Couper dessus laisserait un
+  // commentaire sans son ouverture, et ohneKommentare() ne pourrait plus le
+  // retirer : le banc lirait alors les mots du commentaire comme des regles
+  // — il a d abord compte un !important qui n existe que dans une phrase
+  // disant qu il n y en a aucun. On recule donc jusqu au /* qui l ouvre.
+  const debut = css.lastIndexOf("/*", a);
+  return css.slice(debut > -1 ? debut : a, b);
 })();
 
 const HTML = { tag: "html", classes: [], attrs: {} };
@@ -71,7 +78,7 @@ const ROLLEN = [
   "--akzent", "--akzent-weich", "--akzent-tinte", "--akzent-tx", "--fokus",
   "--st-ok", "--st-ok-fl", "--st-warn", "--st-warn-fl",
   "--st-gefahr", "--st-gefahr-fl", "--st-info", "--st-info-fl",
-  "--st-neutral", "--st-neutral-fl",
+  "--st-neutral", "--st-neutral-fl", "--st-voll-tx",
 ];
 /** Les jetons que la maison avait DEJA. Aucun n a le droit de disparaitre
  *  ni de changer de nom : des centaines de regles les citent. */
@@ -92,6 +99,21 @@ const STATUS = [
   ["--st-neutral", "--st-neutral-fl"],
 ];
 const HEX = /^#[0-9a-fA-F]{3,8}$/;
+/** La valeur FIXE d un jeton : un jeton a le droit d en citer un autre
+ *  (--st-voll-tx vaut var(--grund) en sombre). On deroule, au plus trois
+ *  fois, pour qu une boucle d ecriture ne fasse pas tourner le banc. */
+const deroulen = (v, thema) => {
+  for (let i = 0; i < 3 && v && /^var\(--[\w-]+\)$/.test(String(v).trim()); i++) {
+    v = R.jeton(String(v).trim().slice(4, -1), thema);
+  }
+  return v;
+};
+const farbe = (nom, thema) => deroulen(R.jeton(nom, thema), thema);
+/** La valeur RENDUE, deroulee jusqu a une couleur fixe. R.wert ne resout
+ *  qu un seul niveau : --st-voll-tx vaut var(--grund) en sombre, donc une
+ *  mesure qui s arrete au premier renvoi compare deux ecritures et non
+ *  deux couleurs. */
+const gerendert = (m, prop, thema) => deroulen(R.wert(m, prop, thema), thema);
 
 // ============================================================
 //  ETAGE 1 — UNIT : la feuille seule.
@@ -536,14 +558,82 @@ describe("UNIT · les composants de base, resolus dans la cascade", () => {
     // C etait le ROUGE de la tete de branche : design.klassen-existieren
     // comptait .ln-warn, .lnw-tab et .lnw-wahl comme inconnues. Une classe
     // inventee ne casse rien, elle ne FAIT rien.
+    //
+    // CE QUE CE BANC MESURE MAINTENANT, ET POURQUOI IL A CHANGE. La tete de
+    // branche (4e311b13) a pose les trois classes de son cote, au meme
+    // moment. Les siennes sont GARDEES ; P0 ne mesure donc pas ses propres
+    // valeurs mais ce que la cascade REND une fois les deux blocs en place.
     const l = messen("hell", 1280, { tag: "section", classes: ["lnw-tab"], attrs: {} });
     expect(l.get("display").wert).toBe("flex");
+    expect(l.get("flex-direction").wert).toBe("column");
+    // La selection passe en colonne au telephone, et ne deborde jamais.
     const w = messen("hell", 375, { tag: "div", classes: ["lnw-wahl"], attrs: {} });
-    expect(w.get("max-width").wert, "la selection deborde au telephone").toBe("100%");
+    expect(w.get("flex-direction").wert, "la selection reste en ligne au telephone").toBe("column");
+    expect(w.get("min-width").wert, "la selection peut deborder de sa colonne").toBe("0");
     for (const thema of THEMEN) {
       const a = messen(thema, 1280, { tag: "div", classes: ["ln-warn"], attrs: {} });
       expect(R.wert(a, "background", thema)).toBe(R.jeton("--st-gefahr-fl", thema));
       expect(kontrast(R.wert(a, "color", thema), R.wert(a, "background", thema)), "alerte du Postfach, " + thema)
+        .toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("TEMOIN POSITIF · l alerte du Postfach etait vraiment illisible avant d etre relevee", () => {
+    // La regle d origine peint un rouge sombre sur un bleu de coque. On ne
+    // la croit pas sur parole : on remesure ses deux valeurs telles qu elle
+    // les ecrit. Si un jour quelqu un les corrigeait a la source, ce temoin
+    // rougirait — et ce serait la bonne nouvelle, pas un defaut.
+    expect(kontrast(C.red, C.shell2), "le clair d origine").toBeLessThan(4.5);
+    expect(kontrast(C.red, C.shell3), "le sombre d origine").toBeLessThan(4.5);
+    // Et la cascade ne rend PLUS ces valeurs-la.
+    const rendu = messen("hell", 1280, { tag: "div", classes: ["ln-warn"], attrs: {} });
+    expect(R.wert(rendu, "background", "hell")).not.toBe(C.shell2);
+  });
+
+  it("les trois classes que l Import-Vorschau ecrivait sans qu elles existent sont declarees", () => {
+    // Meme defaut, un ecran plus loin, trouve par l etage KETTE de ce banc.
+    for (const thema of THEMEN) {
+      const d = messen(thema, 1280, { tag: "div", classes: ["iv-zeile", "iv-dup"], attrs: {} });
+      expect(R.wert(d, "background", thema), "le doublon n a pas de fond").toBe(R.jeton("--st-neutral-fl", thema));
+      expect(kontrast(R.wert(d, "color", thema), R.wert(d, "background", thema)), "doublon, " + thema)
+        .toBeGreaterThanOrEqual(4.5);
+      // Decidee ou non, une ligne garde la MEME geometrie : sinon la liste
+      // saute sous le doigt au moment ou on la decide.
+      const offen = messen(thema, 1280, { tag: "div", classes: ["iv-zeile", "offen"], attrs: {} });
+      const ent = messen(thema, 1280, { tag: "div", classes: ["iv-zeile", "entschieden"], attrs: {} });
+      expect(R.px(ent, "padding-left", thema), "la ligne decidee se decale, " + thema)
+        .toBe(R.px(offen, "padding-left", thema));
+      expect(R.px(ent, "padding-top", thema)).toBe(R.px(offen, "padding-top", thema));
+    }
+    const c = messen("hell", 1280, { tag: "span", classes: ["iv-offen"], attrs: {} });
+    expect(c.get("font-variant-numeric").wert, "le compte danse d un rendu a l autre").toBe("tabular-nums");
+    // La porte de l ecran : au pouce au telephone, pleine largeur.
+    const p = messen("hell", 375, { tag: "button", classes: ["btn-prim", "iv-ok"], attrs: {} });
+    expect(R.wert(p, "min-height", "hell")).toBe(R.jeton("--tap", "hell"));
+    expect(p.get("width").wert).toBe("100%");
+  });
+
+  it("l encre d un statut PLEIN s inverse avec le theme, et elle est prouvee", () => {
+    // Une pastille peint son encre sur sa surface ; un COMPTEUR peint le
+    // statut en aplat et pose son texte dessus. Le blanc litteral que la
+    // premiere ecriture posait la devenait illisible des que le rouge
+    // sombre — qui est CLAIR — passait dessous.
+    for (const thema of THEMEN) {
+      const tx = farbe("--st-voll-tx", thema);
+      expect(HEX.test(tx), "--st-voll-tx manque ou ne resout pas en " + thema).toBe(true);
+      expect(kontrast(tx, farbe("--st-gefahr", thema)), "compteur, " + thema).toBeGreaterThanOrEqual(4.5);
+    }
+    // Et c est bien ce jeton que le compteur de la barre mobile ecrit : le
+    // selecteur est .mobbar button .mobbar-n, donc la pile porte ses trois
+    // etages. Mesure l EFFET, jamais la ligne de code.
+    for (const thema of THEMEN) {
+      const n = messen(thema, 375,
+        { tag: "nav", classes: ["mobbar"], attrs: {} },
+        { tag: "button", classes: [], attrs: {} },
+        { tag: "span", classes: ["mobbar-n"], attrs: {} });
+      expect(gerendert(n, "color", thema), "le compteur de la barre mobile, " + thema)
+        .toBe(farbe("--st-voll-tx", thema));
+      expect(kontrast(gerendert(n, "color", thema), gerendert(n, "background", thema)), "compteur rendu, " + thema)
         .toBeGreaterThanOrEqual(4.5);
     }
   });

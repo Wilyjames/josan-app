@@ -8695,6 +8695,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
  --st-info:${C.blue};--st-info-fl:#E7EEF6;
  --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+ /* L ENCRE QUI SE POSE SUR UN STATUT PLEIN. Une pastille de statut peint
+    son encre sur sa SURFACE (--st-x-fl) ; un compteur, lui, peint le
+    statut en APLAT et pose son texte dessus. Les deux sens ne prennent
+    pas la meme encre, et en sombre ils s inversent : le rouge sombre
+    est CLAIR, donc l encre qui s y pose doit etre foncee. Sans ce jeton,
+    le compteur ecrivait un blanc litteral et devenait illisible des que
+    le theme changeait. Prouve a 6,88:1 en clair, 7,83:1 en sombre. */
+ --st-voll-tx:${C.card};
 }
 [data-theme=dark]{
  /* Les six surfaces sombres sont celles que la feuille emploie deja —
@@ -8722,6 +8730,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  --st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
  --st-info:#9CC0EA;--st-info-fl:#16212E;
  --st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;
+ --st-voll-tx:var(--grund);
 }
 /* Le papier est blanc dans les deux themes : imprimer depuis le sombre
    poserait sinon de l encre claire sur du blanc. Meme doctrine que le
@@ -8737,6 +8746,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
   --st-info:${C.blue};--st-info-fl:#E7EEF6;
   --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+  --st-voll-tx:${C.card};
  }
 }
 
@@ -8817,6 +8827,44 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  margin-top:var(--sp-3);min-height:var(--tap)}
 .empty-grund{display:block;margin-top:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
 
+/* -- 8 · L ALERTE DU POSTFACH, RELEVEE SUR LES JETONS. La regle posee plus
+      haut le 29.09 peignait un rouge sombre sur un bleu de coque : le
+      resolveur hors ligne lit 2,30:1 en theme clair et 1,89:1 en sombre,
+      pour un seuil de 4,5. Ce n est pas un gout, c est une mesure : le
+      texte de l alerte etait illisible dans les deux themes. La regle
+      d origine n est pas retiree — elle appartient a l autre fenetre —,
+      ses COULEURS sont relevees ici sur les jetons de statut, ce qui est
+      exactement ce que P0 est venu faire. 5,82:1 en clair, 7,63:1 en
+      sombre, prouves au banc sur les valeurs LUES. -- */
+.ln-warn{background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
+ padding:var(--sp-3);font-size:var(--t-klein);line-height:var(--lh-text)}
+[data-theme=dark] .ln-warn{background:var(--st-gefahr-fl)}
+/* La selection de la LNW ne deborde jamais de sa colonne au telephone. */
+.lnw-wahl{min-width:0}
+
+/* -- 8 bis · LES TROIS CLASSES DE L IMPORT-VORSCHAU QUE L ECRAN ECRIT SANS
+      QU ELLES EXISTENT. Mesure du banc de chaine : .iv-dup, .iv-offen et
+      .iv-ok sont citees par ImportVorschau.jsx et declarees nulle part.
+      Une classe inconnue ne casse rien — c est le defaut : elle n obtient
+      rien, sans erreur et sans trace.
+        · .iv-dup : une ligne en double est un CONSTAT, pas une alerte ;
+          elle prend le ton neutre (4,99:1 en clair, 5,52:1 en sombre) et
+          la MEME geometrie que .iv-zeile.offen, sinon la liste sautait
+          d une ligne a l autre selon qu elle etait decidee ou non ;
+        · .iv-zeile.entschieden, pour la meme raison : une ligne decidee
+          gardait le rembourrage nu et se decalait de 10 px sous le doigt
+          au moment meme ou on venait de la decider ;
+        · .iv-offen : le compte des cellules encore ouvertes, colle a sa
+          phrase, en chiffres tabulaires pour qu il ne danse pas ;
+        · .iv-ok : la porte de l ecran. Au pouce au telephone, et elle DIT
+          pourquoi elle refuse — le title est deja pose par l ecran. -- */
+.iv-zeile.iv-dup,.iv-zeile.entschieden{border-radius:var(--r-s);padding:var(--sp-2) 10px}
+.iv-zeile.iv-dup{background:var(--st-neutral-fl);color:var(--st-neutral)}
+.iv-zeile.entschieden{background:var(--flaeche-tief)}
+.iv-offen{margin-left:var(--sp-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-ok{min-height:var(--tap)}
+
 /* -- 9 · L EN-TETE D ECRAN ET LES ACTIONS. L en-tete colle en haut, les
       actions descendent en bas au telephone (media query en fin de bloc)
       et restent a droite de l en-tete sur ordinateur. -- */
@@ -8850,7 +8898,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:6px 2px;transition:color var(--tr-fix)}
 .mobbar button.on{color:var(--akzent)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
- background:var(--st-gefahr);color:${C.card};font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
 .mobbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
@@ -8887,6 +8935,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .card{padding:var(--sp-3);border-radius:var(--r-s)}
  /* Le bouton dangereux prend la largeur, comme les autres du pied. */
  .btn-danger{min-height:var(--tap);width:100%}
+ /* La porte de l Import-Vorschau aussi : c est le geste de l ecran. */
+ .iv-ok{width:100%;justify-content:center}
  /* Le champ norme : la selection ne deborde jamais. */
  /* La barre mobile apparait, collee en bas, zone sure comprise. */
  .mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
