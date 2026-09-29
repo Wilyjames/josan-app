@@ -83,20 +83,29 @@ export function istBrancheVon(roh) {
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de
- *  lundi exploitable (on ne fabrique pas une date sur du vide). */
-function tagVon(week, e) {
+ *  lundi exploitable (on ne fabrique pas une date sur du vide).
+ *
+ *  29.09.2026 · Z4 — EXPORTÉE, ET C'EST UNE DÉCISION. L'intégrateur doit
+ *  reconstruire les coordonnées d'une case (`sid`, `tag`) à partir de la seule
+ *  clé que les écrans d'hier se passent (`e.id`). La recopier dans App.jsx en
+ *  ferait une SECONDE autorité sur la forme d'un jour : c'est le n°323, et il
+ *  a déjà coûté deux clés pour un seul fait. Une seule règle, deux appelants. */
+export function tagVonEinsatz(week, e) {
   const d = week && week.monday ? dayDate(week.monday, e.tag) : null;
   return d ? isoDay(d) : "";
 }
+const tagVon = tagVonEinsatz;
 
 /** Le `sid` de la Schicht (identité F1) tel que le plan le porte — `null`
  *  quand la cellule n'en a pas encore (semaines écrites avant F1). On ne le
- *  fabrique pas : un identifiant inventé se rangerait et ne retrouverait rien. */
-function sidVon(week, bi, d) {
+ *  fabrique pas : un identifiant inventé se rangerait et ne retrouverait rien.
+ *  Exportée pour la même raison que `tagVonEinsatz` (Z4). */
+export function sidVonZelle(week, bi, d) {
   const b = (week && week.blocks && week.blocks[bi]) || null;
   const jour = (b && b.days && b.days[d]) || null;
   return (jour && clean(jour.sid)) || "";
 }
+const sidVon = sidVonZelle;
 
 // ------------------------------------------------------------
 //  LE SENS DE LA LECTURE — UN EINSATZ.

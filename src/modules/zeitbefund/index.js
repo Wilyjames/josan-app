@@ -22,7 +22,23 @@ export {
 
 export { zeitbefundAus, zeitbefundFuerEinsatz, istBrancheVon,
   zurueckInAlteSchluessel, zeitbefundFinden, eKey,
+  tagVonEinsatz, sidVonZelle,
   antragInKraft, antragDecktTag, antragFuerTag } from "./adapter.js";
+
+// ------------------------------------------------------------
+//  Z4 — L'EMBRANCHEMENT DES VIEILLES PLUMES.
+//
+//  `setAnwesen`, `mutiereAnwesen` et `setIst` d'App.jsx tiennent une case par
+//  la seule clé `e.id`. Les commandes de Z1 demandent une identité complète.
+//  Ce module PUR fait la traduction, et nomme le motif quand il ne le peut
+//  pas : App.jsx n'y garde qu'un appel, jamais une règle.
+// ------------------------------------------------------------
+export {
+  einsatzFinden, ortAus, anwesenAuftrag, istAuftrag, anwesenWert,
+  karteUnterschied, einzelneAenderung,
+  FAHRT_STATUS,
+  OHNE_SCHLUESSEL, OHNE_WOCHEN, OHNE_EINSATZ, OHNE_ZEITBEFUND_STATUS, OHNE_WERT,
+} from "./einbindung.js";
 
 // Z3 — la porte de LECTURE des consommateurs (paie, Nachweis, LNW, Klärung,
 // clôture). Aucun d'eux n'indexe plus `state:ist` ni `state:anwesen` : ils

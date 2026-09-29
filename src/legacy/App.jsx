@@ -108,6 +108,17 @@ import StabilesFeld from "../components/StabilesFeld.jsx";
 import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
+// ============================================================
+//  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
+//
+//  Il n'est PAS exporté par `modules/zeitbefund/index.js`, et c'est une
+//  décision de Z2, pas un oubli : ce fichier-là est importé par les LECTEURS
+//  (la paie, le Nachweis, la feuille LNW, la fabrication de PDF) qui tournent
+//  aussi hors navigateur. Y exporter un `.jsx` tirerait React dans tout ce
+//  graphe — exactement ce que [[chargement-95-morceaux-eager]] a fait payer
+//  5 405 ko au démarrage. On l'importe donc par son chemin, comme le board.
+// ============================================================
+import Zeiterfassung from "../modules/zeitbefund/components/Zeiterfassung.jsx";
 import MaSearch from "../components/MaSearch.jsx";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
@@ -255,6 +266,20 @@ import { istAbweichung, istMeldung } from "../modules/durchfuehrung/differenz.js
 // 06.09.2026 — decision 38 : la Meldung du Sakra depuis le telephone laisse sa
 // ligne de Verlauf. La regle vit a la porte du depot, pas dans cet ecran.
 import { durchfuehrungRepository } from "../modules/durchfuehrung/repository.js";
+// ============================================================
+//  29.09.2026 · Z4, CLAUSE 226 — LES TROIS VIEILLES PLUMES PASSENT PAR LES
+//  COMMANDES DE Z1.
+//
+//  `setAnwesen`, `mutiereAnwesen` et `setIst` écrivaient `state:anwesen` et
+//  `state:ist` DIRECTEMENT : sans garde de droit nommée, sans ligne de
+//  Verlauf, sans la serrure du mois clos, et sans que personne sache d'OÙ
+//  venait la valeur. Elles appellent désormais les portes du Zeitbefund, qui
+//  tiennent les cinq. La traduction « une clé d'hier → une identité de Z1 »
+//  vit dans un module PUR (`einbindung.js`) et y est mesurée : une règle
+//  écrite dans ce fichier-ci n'aurait pas de banc, donc pas de preuve.
+// ============================================================
+import { zeitbefundRepository } from "../modules/zeitbefund/repository.js";
+import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbefund/einbindung.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
 // qui restaient vides au banc (Unterkunft, Fahrgemeinschaft, Büro, LN-Klärung).
@@ -723,10 +748,37 @@ export default function App({account,onSignOut}={}){
   // d'origine AU CHARGEMENT, une fois, avec re-ecriture. Le fait qui
   // justifie cette ecriture de montage n'est pas le montage : c'est la
   // presence d'une cle d'avant la loi, et elle disparait en s'ecrivant.
+  // ============================================================
+  //  29.09.2026 · Z4 — DEUX VALEURS QUE PERSONNE NE TENAIT, ET L'ÉCRAN DE
+  //  L'UPDATE 17 EN A BESOIN.
+  //
+  //  MESURE (rapport Z2, point 2). `state:durchfuehrung` — LE CONSTAT — n'a
+  //  jamais été un état React : il part de `dfGeladen` vers une variable de
+  //  MODULE (`lib/woche.js#setDurchfuehrung`), d'où `weekEinsaetze` le relit
+  //  pour enrichir chaque Einsatz. `state:conf2` — LA PROMESSE — fait pareil
+  //  par `setBestaetigungsTor`. Aucun composant ne pouvait donc les recevoir
+  //  en props, alors que `anwesen`, `ist` et `antraege`, eux, le sont depuis
+  //  toujours. Sans ces deux-là, la Zeiterfassung voit le constat et la
+  //  promesse comme MUETS : honnête, mais appauvri.
+  //
+  //  `null`, ET SURTOUT PAS `{}`. Tant que la vague de chargement n'a pas
+  //  rendu, personne n'a regardé : `{}` affirmerait que le constat est vide,
+  //  c'est-à-dire qu'aucune Schicht n'a été faite. C'est le n°450 en une
+  //  ligne, et [[le-garde-fou-qui-cache-le-manque]] en est la facture.
+  //  L'écran distingue les deux : quatre magasins à `null` donnent
+  //  « nicht gemessen », jamais une grille de « offen ».
+  //
+  //  LE CHEMIN D'HIER N'EST PAS RETIRÉ : `setDurchfuehrung` et
+  //  `setBestaetigungsTor` partent toujours, au même endroit et en premier.
+  //  Une projection React qui se substituerait à eux couperait `weekEinsaetze`
+  //  de sa source au milieu d'un rendu.
+  // ============================================================
+  const[durchfuehrung,setDurchfuehrungState]=useState(null);
+  const[conf2,setConf2State]=useState(null);
   const confGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf",n);setConfS(n);return n;};
   const waGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:wa",n);setWaStateS(n);return n;};
-  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf2",n);return n;};
-  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:durchfuehrung",n);setDurchfuehrung(n);return n;};
+  const conf2Geladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:conf2",n);setConf2State(n);return n;};
+  const dfGeladen=(v)=>{const n=schluesselKarteNormalisieren(v);if(n!==v)sSet("state:durchfuehrung",n);setDurchfuehrung(n);setDurchfuehrungState(n);return n;};
   const[waState,setWaStateS]=useState({});
   const[msgs,setMsgsS]=useState([]);
   const[lohn,setLohnS]=useState([]);
@@ -1411,7 +1463,73 @@ export default function App({account,onSignOut}={}){
   const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
-  const setIst=(v)=>{setIstS(v);spiegelSchreiben("state:ist",v);};
+  // ============================================================
+  //  29.09.2026 · Z4, CLAUSE 226 — LES DEUX CARTES PASSENT PAR LES PORTES.
+  //
+  //  CE QUI SE JOUAIT ICI. `setIst` et `setAnwesen` posaient l'objet ENTIER
+  //  par `sSet` nu : aucune garde de droit nommée, aucune ligne de Verlauf,
+  //  aucune serrure de mois clos, aucune provenance. Deux clés qui commandent
+  //  la paie s'écrivaient donc par la porte de service, pendant que les sept
+  //  commandes de Z1 tenaient les cinq règles sans que personne ne les
+  //  appelle — [[le-declencheur-manquant]], à la lettre.
+  //
+  //  LA BORNE EST VOLONTAIRE, ET C'EST LE CŒUR DE CETTE INTÉGRATION. Ne passe
+  //  par la porte QUE le geste qui touche UNE case (`einzelneAenderung`,
+  //  module pur, mesuré) : c'est ce que font les trois écrans de saisie
+  //  (Präsenz-Kontrolle, Ist-Zeiten, MaPlan), et c'est cela qu'un homme
+  //  appelle « saisir une heure ». Une carte qui change de vingt cases d'un
+  //  coup n'est PAS une saisie : c'est une restauration (`importSharePoint`,
+  //  l. ~2150) ou un semis de démonstration (`SaatPanel`). Les faire passer
+  //  par vingt commandes écrirait vingt lignes de Verlauf pour un geste qui
+  //  n'en est pas un, et cognerait vingt fois la garde du mois clos sur des
+  //  mois que personne n'a rouverts. Ces deux-là gardent leur plume, et le
+  //  motif est NOMMÉ dans la console — jamais un repli muet.
+  //
+  //  L'ÉTAT REACT RESTE OPTIMISTE, comme avant : c'est ce qui donne une app
+  //  vive. Ce qui change, c'est le refus — il revient de la porte avec SA
+  //  phrase (droit, mois clos, motif manquant), l'écran reprend la vérité du
+  //  magasin, et le bouton ne reste plus vert sur un serveur resté rouge
+  //  ([[faux-vert-picto-du-bouton]]).
+  // ============================================================
+  const zbAkteur=()=>{const a=verlaufAkteur();return (a&&a.name)||null;};
+  const zbRolle=()=>(session&&session.drole)||null;
+  /** La carte d'où l'on part pour savoir ce qui a changé. `null` quand on n'a
+   *  pas encore lu : `einzelneAenderung` rendra `null` et la plume d'hier
+   *  reprendra la main en le disant. */
+  const zbWochen=()=>(data&&Array.isArray(data.weeks)&&data.weeks.length?data.weeks:null);
+  /** L'ordre d'une case de présence, joué par sa porte. `null` = pas jouable,
+   *  et le motif est déjà nommé par le module pur. */
+  const anwesenDurchZeitbefund=(id,wert,kontext)=>{
+    const a=anwesenAuftrag({wochen:zbWochen(),id,wert,
+      akteur:zbAkteur(),rolle:zbRolle(),...(kontext||{})});
+    if(a.fehlt){console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
+    return zeitbefundRepository[a.befehl](a.args);
+  };
+  /** L'ordre d'une case d'heures réelles, joué par sa porte. */
+  const istDurchZeitbefund=(id,wert)=>{
+    const a=istAuftrag({wochen:zbWochen(),id,wert,akteur:zbAkteur(),rolle:zbRolle()});
+    if(a.fehlt){console.info("[zeitbefund] state:ist bleibt beim alten Schreiber —",a.fehlt,"·",id);return null;}
+    return zeitbefundRepository.istSetzen(a.args);
+  };
+  /** Le refus d'une porte : l'écran reprend ce que le magasin porte VRAIMENT,
+   *  et la phrase de la porte est celle qu'on montre — jamais une phrase de
+   *  la maison posée par-dessus, qui effacerait le motif ([[un-refus-exige-son-motif]]). */
+  const zbFehlschlag=async(key,setzer,e)=>{
+    try{const frisch=(await sGet(key,{}))||{};setzer(frisch);}
+    catch{/* le message d'origine reste le vrai */}
+    toast(tt(schreibFehlerText(e)),"err");
+  };
+  const setIst=(v)=>{
+    const einzeln=einzelneAenderung(ist,v);
+    setIstS(v);
+    if(einzeln){
+      const p=istDurchZeitbefund(einzeln.id,einzeln.wert);
+      // Le verdict a la MÊME forme que celui de `spiegelSchreiben` (n°119) :
+      // un appelant qui attend de savoir ne doit pas changer de langage selon
+      // la plume qui a servi.
+      if(p)return p.then(()=>true).catch(e=>{zbFehlschlag("state:ist",setIstS,e);return false;});
+    }
+    return spiegelSchreiben("state:ist",v);};
   const setVerf=(v)=>{setVerfS(v);spiegelSchreiben("state:verf",v);};
   // ============================================================
   //  28.09.2026 · UPDATE 14 — n°461 (b) : DEUX VESTIGES QUI S'ÉCRIVAIENT
@@ -1434,7 +1552,17 @@ export default function App({account,onSignOut}={}){
   const setBrett=(v)=>{setBrettS(v);};
   const setBrettAck=(v)=>{setBrettAckS(v);};
   const setPsaq=(v)=>{setPsaqS(v);spiegelSchreiben("state:psaq",v);};
-  const setAnwesen=(v)=>{setAnwesenS(v);spiegelSchreiben("state:anwesen",v);};
+  // Z4 — MÊME RÈGLE QUE `setIst` ci-dessus, et pour la même raison : une case
+  // touchée passe par la porte (droit, mois clos, Verlauf, provenance,
+  // cloche) ; une carte entière est une restauration et garde sa plume.
+  const setAnwesen=(v)=>{
+    const einzeln=einzelneAenderung(anwesen,v);
+    setAnwesenS(v);
+    if(einzeln){
+      const p=anwesenDurchZeitbefund(einzeln.id,einzeln.wert);
+      if(p)return p.then(()=>true).catch(e=>{zbFehlschlag("state:anwesen",setAnwesenS,e);return false;});
+    }
+    return spiegelSchreiben("state:anwesen",v);};
   // ============================================================
   //  24.09.2026 — DEUX MELDUNGEN DE SUITE, ET LA SECONDE DISPARAISSAIT.
   //
@@ -1459,9 +1587,53 @@ export default function App({account,onSignOut}={}){
   //  reposée. Si les dix reprises échouent, l'écran redevient la vérité du
   //  serveur (plus jamais un vert qui ment) et l'appelant reçoit l'erreur.
   // ============================================================
-  const mutiereAnwesen=useCallback((id,wert)=>{
+  // ============================================================
+  //  29.09.2026 · Z4, CLAUSE 226 — ET CELLE-CI PASSE PAR `melden` OU PAR
+  //  `qualifizieren`, SELON QUI ÉCRIT.
+  //
+  //  DEUX PORTES, ET LE CHOIX N'EST PAS DE CONFORT. Le Sakra MELDE : sa propre
+  //  équipe, le jour même, sans motif — et le motif déjà consigné par
+  //  l'Einsatzleitung survit à son pointage (S05, KONF2 ④). L'Einsatzleitung
+  //  QUALIFIE : le motif y est Pflicht (S05, 06:02). Router l'un vers l'autre
+  //  ferait refuser la Meldung pour un motif que le Sakra n'a pas le droit
+  //  d'écrire, ou effacerait la qualification. C'est `wert.von === "sakra"`
+  //  qui tranche, parce que c'est ce que l'écran écrit DÉJÀ dans le magasin ;
+  //  la règle elle-même vit dans `einbindung.js`, où un banc la joue.
+  //
+  //  TROIS STATUTS RESTENT À L'ANCIENNE PLUME, ET C'EST JUSTE :
+  //  `unterwegs`, `vorort`, `feierabend` sont l'état de DÉPLACEMENT du
+  //  téléphone. Ils vivent dans `state:anwesen` depuis bien avant l'update 17
+  //  et ne sont ni une présence ni une absence au sens de la clause 226 :
+  //  « unterwegs » ne dit pas qu'un homme a travaillé, il dit qu'il roule. Les
+  //  forcer dans `praesenzStatusFehler` inventerait un fait ; la porte les
+  //  refuserait, et le bouton du Mitarbeiter cesserait de marcher. Le module
+  //  pur les NOMME (`FAHRT_STATUS`, `OHNE_ZEITBEFUND_STATUS`) au lieu de les
+  //  laisser tomber en silence, et la file d'hier — qui tient déjà la leçon
+  //  du 24.09 — les écrit comme avant.
+  // ============================================================
+  const mutiereAnwesen=useCallback((id,wert,kontext)=>{
     const k=clean(id);
     if(!k)return Promise.reject(new TypeError("Anwesenheit ohne Schlüssel"));
+    const auftrag=anwesenAuftrag({wochen:(data&&Array.isArray(data.weeks)&&data.weeks.length?data.weeks:null),
+      id:k,wert,akteur:(verlaufAkteur()&&verlaufAkteur().name)||null,
+      rolle:(session&&session.drole)||null,...(kontext||{})});
+    if(!auftrag.fehlt){
+      setAnwesenS(a=>({...(a||{}),[k]:wert}));
+      return zeitbefundRepository[auftrag.befehl](auftrag.args)
+        .then(async()=>{
+          // La porte a reposé UNE case dans le magasin ; l'écran reprend ce
+          // qu'il porte VRAIMENT, parce que `melden` peut avoir reconduit un
+          // motif que l'appelant ne connaissait pas.
+          try{const frisch=(await sGet("state:anwesen",{}))||{};setAnwesenS(frisch||{});}
+          catch{/* l'optimisme du dessus reste, et le cycle de relecture rattrape */}
+          return true;})
+        .catch(async(e)=>{
+          try{const frisch=(await sGet("state:anwesen",{}))||{};setAnwesenS(frisch||{});}
+          catch{/* le message d'origine reste le vrai */}
+          toast(tt(schreibFehlerText(e)),"err");
+          throw e;});
+    }
+    console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",auftrag.fehlt,"·",k);
     setAnwesenS(a=>({...(a||{}),[k]:wert}));
     return sSeriell("state:anwesen",async()=>{
       const frisch=(await sGet("state:anwesen",{}))||{};
@@ -1475,7 +1647,11 @@ export default function App({account,onSignOut}={}){
       toast(tt(schreibFehlerText(e)),"err");
       throw e;
     });
-  },[toast]);
+    // `data` et `session` entrent dans les dépendances parce que l'ordre à
+    // passer à la porte en DÉPEND : sans eux, une semaine chargée après le
+    // premier rendu laisserait cette plume croire éternellement que la case
+    // n'est pas verrouillable — un faux « ancien écrivain » qui se figerait.
+  },[toast,data,session]);
   // ============================================================
   //  03.09.2026 (17 h) — R16 · A14, GARDE DU n°307 : « ZÉRO RÉ-ÉCRITURE AU
   //  REPOS, MESURABLE AU RÉSEAU ».
