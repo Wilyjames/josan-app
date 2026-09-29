@@ -243,7 +243,14 @@ export function felderLesen(quelle, datei, opt) {
     if (!oc || !getippt) {
       // Une valeur qui arrive complète (select, case, date native) ne peut pas
       // être refusée « pendant la frappe » : il n'y a pas de frappe.
-      zeile.urteil = getippt ? "ohne onChange" : "attend (valeur complète)";
+      //
+      // Et LA FORME SAINE de la clause 249 : un champ sans `onChange` du tout,
+      // qui porte `onCommit` (et le plus souvent `pruefen`), ne fait RIEN
+      // pendant la frappe — il garde le texte et remet le jugement au commit.
+      // C'est le `GeduldigesFeld`. Le reconnaître ici est ce qui rend le banc
+      // capable de dire « corrigé » au lieu de « pas lu ».
+      if (getippt && /\bonCommit\s*=/.test(tag)) zeile.urteil = "attend (jugement au commit)";
+      else zeile.urteil = getippt ? "ohne onChange" : "attend (valeur complète)";
       felder.push(zeile);
       continue;
     }

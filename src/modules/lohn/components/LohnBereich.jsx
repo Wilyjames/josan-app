@@ -32,6 +32,10 @@ import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFue
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
 import DatumFeld from "../../../components/DatumFeld.jsx";
+// Wortlaut 249 : le champ qui attend la fin du nombre au lieu de sauvegarder
+// (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
@@ -1840,10 +1844,27 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
                 <option value="euro">{tt("auf Euro")}</option>
               </select>
             </label>
+            {/* ============================================================
+                WORTLAUT 249 (29.09.2026) — CE CHAMP CRIAIT À CHAQUE TOUCHE.
+                `onChange` appelait `setKonfig` : une écriture au serveur ET
+                un « Konditionen gespeichert » PAR LETTRE (trois bulles pour
+                « 40 »), et un « Konditionen nicht gespeichert » par lettre
+                hors ligne. Pire : `+e.target.value` rendait 0 pour un champ
+                vidé — un zéro que personne n'a tapé, posé sur la règle qui
+                décide des heures cibles de la maison.
+                Le champ attend maintenant la fin du nombre : il garde le
+                texte, juge à la sortie (ou sur Entrée) et n'écrit qu'une
+                fois. Vidé, il reste vide (`zahlWert` rend "", jamais 0).
+                LA PORTE N'A PAS FAIBLI : un nombre négatif ou au-delà de 168
+                heures est refusé comme avant — une fois, avec son motif.
+                ============================================================ */}
             <label>{tt("Ziel-Wochenstunden")}
-              <input className="inp" type="number" step="1" value={konfig.zielStundenWoche}
-                {...spur("kz", "lohn_regel_geaendert", { regel: "Ziel-Wochenstunden" })}
-                onChange={(e) => setKonfig({ zielStundenWoche: +e.target.value })} />
+              <GeduldigesFeld className="inp" type="number" step="1" inputMode="numeric"
+                ankerName="lohn-ziel-wochenstunden"
+                value={konfig.zielStundenWoche ?? ""}
+                pruefen={(v) => zahlUrteil(v, { min: 0, max: 168, motiv: "Bitte eine Zahl eingeben — Stunden pro Woche" })}
+                onCommit={(v) => setKonfig({ zielStundenWoche: zahlWert(v) })}
+                {...spur("kz", "lohn_regel_geaendert", { regel: "Ziel-Wochenstunden" })} />
             </label>
           </div>
           <div className="hint">{tt("Ausfall (bezahlt) zählt die geplanten Stunden; storniert und Ausfall (unbezahlt/offen) zählen nicht.")}</div>
