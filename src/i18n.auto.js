@@ -8051,6 +8051,12 @@ export default {
     "Nach Plan": "Selon le plan",
     "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt": "Sans équipe connue, cette vue ne montre rien — le rattachement au chantier manque",
     "Ohne Tagesdatum zeigt diese Ansicht nichts — der Sakra meldet für heute": "Sans date du jour, cette vue ne montre rien — le Sakra signale pour aujourd'hui",
+  // 29.09.2026 — MISSION Z2, second lot : le fil de Klärung MONTRE dans la
+  // case ce que `modules/ln/klaerung.js` porte. Un statut lu et non traduit
+  // s'affiche en allemand au milieu d'une phrase française.
+    "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Les clarifications n'ont pas pu être lues — non mesuré, pas « aucune ».",
+    "abgeschlossen": "clos",
+    "Keine Klärung auf dieser Zelle.": "Aucune clarification sur cette case.",
   },
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
@@ -16094,6 +16100,12 @@ export default {
     "Nach Plan": "As planned",
     "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt": "Without a known team this view shows nothing — the site assignment is missing",
     "Ohne Tagesdatum zeigt diese Ansicht nichts — der Sakra meldet für heute": "Without today's date this view shows nothing — the Sakra reports for today",
+  // 29.09.2026 — MISSION Z2, second lot : le fil de Klärung MONTRE dans la
+  // case ce que `modules/ln/klaerung.js` porte. Un statut lu et non traduit
+  // s'affiche en allemand au milieu d'une phrase française.
+    "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "The clarifications could not be read — not measured, not \"none\".",
+    "abgeschlossen": "closed",
+    "Keine Klärung auf dieser Zelle.": "No clarification on this cell.",
   },
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
@@ -24137,6 +24149,12 @@ export default {
     "Nach Plan": "Plana göre",
     "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt": "Bilinen bir ekip olmadan bu görünüm hiçbir şey göstermez — şantiye ataması eksik",
     "Ohne Tagesdatum zeigt diese Ansicht nichts — der Sakra meldet für heute": "Günün tarihi olmadan bu görünüm hiçbir şey göstermez — Sakra bugün için bildirir",
+  // 29.09.2026 — MISSION Z2, second lot : le fil de Klärung MONTRE dans la
+  // case ce que `modules/ln/klaerung.js` porte. Un statut lu et non traduit
+  // s'affiche en allemand au milieu d'une phrase française.
+    "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Açıklamalar okunamadı — ölçülmedi, “yok” değil.",
+    "abgeschlossen": "kapatıldı",
+    "Keine Klärung auf dieser Zelle.": "Bu hücrede açıklama yok.",
   },
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
@@ -32187,6 +32205,12 @@ export default {
     "Nach Plan": "Według planu",
     "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt": "Bez znanego zespołu ten widok nic nie pokazuje — brakuje przypisania do budowy",
     "Ohne Tagesdatum zeigt diese Ansicht nichts — der Sakra meldet für heute": "Bez daty dnia ten widok nic nie pokazuje — Sakra zgłasza na dziś",
+  // 29.09.2026 — MISSION Z2, second lot : le fil de Klärung MONTRE dans la
+  // case ce que `modules/ln/klaerung.js` porte. Un statut lu et non traduit
+  // s'affiche en allemand au milieu d'une phrase française.
+    "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Nie udało się odczytać wyjaśnień — nie zmierzono, nie „brak”.",
+    "abgeschlossen": "zamknięte",
+    "Keine Klärung auf dieser Zelle.": "Brak wyjaśnień w tej komórce.",
   },
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
@@ -40230,5 +40254,11 @@ export default {
     "Nach Plan": "Conform planului",
     "Ohne bekanntes Team zeigt diese Ansicht nichts — die Zuordnung zur Baustelle fehlt": "Fără o echipă cunoscută această vizualizare nu arată nimic — lipsește atribuirea la șantier",
     "Ohne Tagesdatum zeigt diese Ansicht nichts — der Sakra meldet für heute": "Fără data zilei această vizualizare nu arată nimic — Sakra raportează pentru azi",
+  // 29.09.2026 — MISSION Z2, second lot : le fil de Klärung MONTRE dans la
+  // case ce que `modules/ln/klaerung.js` porte. Un statut lu et non traduit
+  // s'affiche en allemand au milieu d'une phrase française.
+    "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Clarificările nu au putut fi citite — nemăsurat, nu „niciuna”.",
+    "abgeschlossen": "închis",
+    "Keine Klärung auf dieser Zelle.": "Nicio clarificare pe această celulă.",
   }
 };

@@ -9192,6 +9192,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    ============================================================ */
 .ze{display:flex;flex-direction:column;gap:var(--sp-4);color:var(--tinte);
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.ze-kopf{gap:var(--sp-3)}
 .ze-kopf-t{min-width:0;flex:1 1 280px}
 .ze-akt{gap:var(--sp-2)}
 
@@ -9230,6 +9231,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 .ze-gitter{display:flex;flex-direction:column;gap:var(--sp-4)}
 .ze-gruppe{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ze-gruppe-kopf{gap:var(--sp-3);flex-wrap:wrap}
 .ze-gruppe-name{min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
  overflow-wrap:break-word}
 .ze-kasten{display:flex;flex-direction:column;gap:var(--sp-2);
@@ -9239,10 +9241,22 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  font-variant-numeric:tabular-nums;white-space:nowrap}
 .ze-kasten-akt{margin-left:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
 
-.ze-tbl{width:100%}
+/* LA DENSITE EST CHOISIE, PAS SUBIE. Au bureau, chaque colonne a sa part :
+   c est ce qui fait qu un oeil retrouve la meme donnee d une ligne a l autre
+   sans la chercher. Les parts sont en POUR CENT et non en pixels — une
+   largeur fixe fabriquerait le defilement horizontal que la charte interdit.
+   Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
+.ze-tbl-wrap{min-width:0}
+.ze-tbl{width:100%;table-layout:auto}
 .ze-tbl th,.ze-tbl td{vertical-align:top}
+.ze-zeile{transition:background var(--tr-fix)}
 .ze-zeile-offen{background:var(--flaeche-tief)}
-.ze-person{text-align:left;min-width:0}
+.ze-person{text-align:left;min-width:0;width:16%}
+.ze-plan{min-width:0;width:12%}
+.ze-ist{min-width:0;width:22%}
+.ze-abw{min-width:0;width:10%}
+.ze-praesenz{min-width:0;width:18%}
+.ze-durch{min-width:0;width:16%}
 .ze-name{display:block;min-width:0;font-weight:var(--fw-stark);overflow-wrap:break-word}
 .ze-chip{margin-top:var(--sp-1)}
 .ze-funktion{display:block;font-size:var(--t-mikro);color:var(--tx-muted);

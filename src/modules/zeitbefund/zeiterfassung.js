@@ -89,9 +89,18 @@ const OHNE_BAUSTELLE = "__ohne_baustelle__";
  *  la rangerait sous un chantier qui ne l'a jamais vue). */
 export const baustelleVon = (zb) => clean(zb && zb.plan && zb.plan.baustelle) || null;
 
-/** Les Klärungen qui portent sur la case d'une ligne. Rend `null` quand la
- *  ligne n'a pas de Schicht (aucun fil n'y est possible) — `null`, et non
- *  `{ anzahl: 0 }`, qui se lirait « on a regardé, il n'y en a pas ». */
+/** Les Klärungen qui portent sur la case d'une ligne, ET les fils eux-mêmes —
+ *  l'écran les MONTRE dans la case, il n'en ouvre pas une seconde copie : le
+ *  fil vit dans `modules/ln/klaerung.js` et une seconde version divergerait.
+ *
+ *  Rend `null` quand la ligne n'a pas de Schicht (aucun fil n'y est possible)
+ *  — `null`, et non `{ anzahl: 0 }`, qui se lirait « on a regardé, il n'y en
+ *  a pas ».
+ *
+ *  « OUVERT » EST UN MOT DU MODULE, PAS UNE DEVINETTE : `klaerung.js` ne
+ *  connaît que trois statuts, `offen`, `beantwortet` et `abgeschlossen`. Les
+ *  compter « par la négative » (tout ce qui n'est pas répondu) ferait entrer
+ *  les fils CLOS dans le compte des questions en attente. */
 function klaerungFuer(kl, ort) {
   if (!kl || !ort || ort.weekTag == null || ort.bi == null || ort.d == null) return null;
   // Les index voyagent tantôt en nombre, tantôt en chaîne (PraesenzKontrolle
@@ -100,8 +109,13 @@ function klaerungFuer(kl, ort) {
   const norm = (r) => refKey({ weekTag: r.weekTag, bi: Number(r.bi), tag: Number(r.tag) });
   const k = norm({ weekTag: ort.weekTag, bi: ort.bi, tag: ort.d });
   const treffer = kl.filter((x) => x && x.ref && norm(x.ref) === k);
-  return { anzahl: treffer.length,
-    offen: treffer.filter((x) => x.status !== "beantwortet" && x.status !== "erledigt").length };
+  return {
+    anzahl: treffer.length,
+    offen: treffer.filter((x) => clean(x.status) === "offen").length,
+    fils: treffer.map((x) => ({ id: x.id, status: clean(x.status) || null,
+      frage: clean(x.frage) || null, von: clean(x.von) || null,
+      antwort: clean(x.antwort) || null, antwortVon: clean(x.antwortVon) || null })),
+  };
 }
 
 /** Les canaux qui ont écrit sur cette journée, sans doublon et dans l'ordre
@@ -462,6 +476,10 @@ export function tastenZiel({ zeilen = [], aktuell = "", taste = "" } = {}) {
 // ------------------------------------------------------------
 export function historieVon(zeile, verlauf = null) {
   if (!zeile) return null;
+  // Le fil de Klärung est MONTRÉ ici, tel que le module le porte — jamais
+  // recopié : `klaerung.js` reste la seule autorité sur son état et sur ses
+  // écritures (clause 226, « référence au fil […], jamais une copie »).
+  const klaerung = zeile.klaerung || null;
   const quellen = [];
   const poser = (feld, q) => { if (q && q.kanal) quellen.push({ feld, ...q }); };
   poser("praesenz", zeile.praesenz.quelle);
@@ -474,7 +492,8 @@ export function historieVon(zeile, verlauf = null) {
     : verlauf.filter((e) => e && e.ref && e.ref.id === zeile.id)
       .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));
   return { quellen, korrekturen: zeile.korrekturen, verlauf: eintraege,
-    verlaufUnbekannt: verlauf == null };
+    verlaufUnbekannt: verlauf == null,
+    klaerung, klaerungUnbekannt: !!zeile.klaerungUnbekannt };
 }
 
 // ------------------------------------------------------------

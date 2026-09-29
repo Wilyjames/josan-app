@@ -832,6 +832,32 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
               ))}
             </ul>
           ) : <p className="ze-unbekannt">{tt("Keine Korrektur auf dieser Zelle.")}</p>}
+          {/* LE FIL DE KLÄRUNG EST MONTRÉ ICI, PAS RECOPIÉ. Les questions et
+              les réponses viennent de `modules/ln/klaerung.js` ; on les LIT
+              dans la case, et c'est son module qui les écrit — clause 226,
+              « référence au fil, jamais une copie ». */}
+          <h4 className="ze-h4">{tt("Klärung")}</h4>
+          {h.klaerungUnbekannt ? (
+            <p className="ze-unbekannt" data-anker="ze-klaerung-ungemessen">
+              {tt("Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.")}
+            </p>
+          ) : !h.klaerung ? (
+            <p className="ze-unbekannt">{tt("Ohne Schicht gibt es keinen Klärungsfaden.")}</p>
+          ) : h.klaerung.fils.length ? (
+            <ul className="ze-liste" data-anker="ze-klaerung-liste">
+              {h.klaerung.fils.map((f) => (
+                <li key={f.id}>
+                  <span className={`wchip ${f.status === "offen" ? "amber" : "slate"} ze-chip`}>
+                    {tt(f.status === "offen" ? "offen"
+                      : f.status === "beantwortet" ? "beantwortet" : "abgeschlossen")}
+                  </span>{" "}
+                  {f.frage}{f.von ? ` — ${f.von}` : ""}
+                  {f.antwort ? <div className="ze-unbekannt">{f.antwort}
+                    {f.antwortVon ? ` — ${f.antwortVon}` : ""}</div> : null}
+                </li>
+              ))}
+            </ul>
+          ) : <p className="ze-unbekannt">{tt("Keine Klärung auf dieser Zelle.")}</p>}
           <h4 className="ze-h4">{tt("Journal")}</h4>
           {h.verlaufUnbekannt ? (
             <p className="ze-unbekannt" data-anker="ze-journal-ungemessen">
