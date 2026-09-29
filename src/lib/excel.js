@@ -62,9 +62,18 @@ export function parseWorkbook(wb){
       // Une cellule ILLISIBLE n'est pas jetee : son texte devient une
       // bemerkung `roh`, et l'ecran la montre au lieu de la perdre en silence
       // (concept, update 2 : « pas de faux succes »).
-      else if(cur&&mk==="Z"){for(let d=0;d<7;d++){const b=2+d*9;const raw=vv(ws,b+4,r);
-        if(!raw)continue;
-        let z=null;
+      //
+      // 29.09.2026, CORRECTION : cette cellule se lit par `cellV`, PAS par
+      // `vv`. `vv` appelle `clean`, qui reduit toute suite d'espaces a une et
+      // rogne les bords — sur le JSON entier, donc A L'INTERIEUR des chaines.
+      // « ACHTUNG  MAßNAHME IST NICHT VON JOSAN » (deux espaces, 38
+      // caracteres, mesure D1) revenait d'un aller-retour Excel avec une
+      // espace et sans son espace finale : le `roh` cessait d'etre retrouvable
+      // dans le classeur, et c'est exactement ce que le contrat lui demande.
+      else if(cur&&mk==="Z"){for(let d=0;d<7;d++){const b=2+d*9;
+        const zelle=cellV(ws,addr(b+4,r));const raw=typeof zelle==="string"?zelle:String(zelle??"");
+        if(!raw.trim())continue;
+        let z;
         try{z=zusatzNormalisieren(JSON.parse(raw));}catch{z=null;}
         if(!z)z=zusatzNormalisieren({bemerkungen:[{text:raw,roh:raw,quelle:"import",kategorie:"sonstiges"}]});
         if(z)cur.days[d].z=z;}}

@@ -1,0 +1,987 @@
+// ============================================================
+//  UPDATE 2 · 29.09.2026 — L'ADAPTATEUR DE LA GRAMMAIRE DE LA DISPO.
+//
+//  Concept section 3 phase B, clause 219 : « L'importeur reçoit un adaptateur
+//  dédié à la grammaire mesurée de la Dispo ». Le relevé D1 du 28.09 a mesuré
+//  cette grammaire au caractère près, et il a mesuré aussi le verdict de
+//  l'importeur de la maison sur le vrai classeur : zéro semaine, zéro Kasten,
+//  zéro ligne. Pas une erreur, un SILENCE — `verbrauch` et `preis` revenaient
+//  même peuplés par les défauts du code.
+//
+//  CE FICHIER NE REMPLACE PAS `excel.js`. `parseWorkbook` relit l'export de la
+//  MAISON (marqueurs T/D/P/A/R/M/G/S en colonne A, groupes de neuf colonnes) ;
+//  ici on lit le classeur de la DISPO, qui n'a ni marqueurs ni groupes de neuf.
+//  Deux grammaires, deux lecteurs — les mélanger aurait fait un lecteur qui se
+//  trompe silencieusement sur les deux.
+//
+//  IL EST PUR. Il reçoit un classeur DÉJÀ lu par `xlsx` (un objet
+//  `{ SheetNames, Sheets }`), il rend des données, il n'écrit rien, il ne lit
+//  aucun fichier et il n'importe même pas `xlsx` : les adresses de cellules se
+//  fabriquent ici (`zellAdresse`). L'écriture est le geste de l'appelant,
+//  APRÈS l'aperçu et la sauvegarde que le concept exige.
+//
+//  CE QU'IL NE FAIT JAMAIS.
+//    · Il ne touche pas au PERSONNEL de la maison : il n'existe pas de feuille
+//      `Stammdaten` dans ce classeur (D1 §4, quatrième cause), et
+//      `Mitarbeiter-Liste` est une matrice de qualifications. Une lecture naïve
+//      de ses colonnes H, I et J produirait des fiches FAUSSES et non vides —
+//      « ce qui est pire » (D1). Les noms lus ici restent dans la Schicht et
+//      n'ouvrent aucune fiche.
+//    · Il ne pose jamais `einweisung.status`, ni `einweisung.pflicht` : une
+//      obligation et un état sont des couches SUPÉRIEURES de vérité, et une
+//      note importée est une couche inférieure. Seul un geste humain les pose.
+//    · Il ne pose jamais `days[].status` ni `days[].kritisch` depuis une note :
+//      « Abgesagt … » reste un avertissement sur SA cellule, il n'annule rien
+//      et surtout il n'annule aucun autre jour.
+//    · Il ne convertit jamais une quantité en Box : « 4TD » est une quantité de
+//      quatre unités des articles TD du catalogue (Wortlaut 224 ②), jamais un
+//      nombre de Box, qui reste le champ propre des ATWS (clause 220).
+//
+//  LA FENÊTRE EST OBLIGATOIRE (Wortlaut 223, règle 31 : « À chaque import,
+//  l'utilisateur choisit date de début et date de fin ; par défaut, la semaine
+//  sélectionnée, jamais toute l'année sans choix »). Sans `von` ni `bis`,
+//  `dispoLesen` ne rend AUCUNE semaine et le dit (`fenster.fehlt`). C'est le
+//  seul endroit où cette règle peut être tenue : un défaut « toutes les
+//  semaines » ici ferait entrer 54 onglets au premier clic distrait.
+// ============================================================
+import { clean, isX } from "./format.js";
+import { isoDay, revDate, weekTagFor } from "./dates.js";
+import { emptyBlock, zusatzNormalisieren } from "./woche.js";
+import { funktionsCode, funktionenTeilen, normFunktion } from "./funktionen.js";
+
+// ------------------------------------------------------------
+//  1. La grille mesurée (D1 §2.1)
+// ------------------------------------------------------------
+/** Le nom d'un onglet de semaine. Le filtre de `parseWorkbook`
+ *  (`/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/`) retenait ZÉRO onglet sur 67 : le
+ *  classeur écrit l'année aussi sur la date de DÉBUT. Ce motif-ci accepte les
+ *  deux écritures, et la séparation par une espace des deux formes
+ *  irrégulières mesurées (`29.12-04.01.2026`, `04.05.26 10.05.26`). Sur le
+ *  classeur réel il retient 54 onglets sur 67, et exactement les 54 onglets de
+ *  semaine : ni les sept listes de secteur, ni `Mitarbeiter-Liste`, ni les
+ *  cinq `TabelleN` vides. */
+export const DISPO_BLATT_MUSTER =
+  /^(\d{2})\.(\d{2})(?:\.(\d{2,4}))?(?:\s*[-–—]\s*|\s+)(\d{2})\.(\d{2})\.(\d{2,4})$/;
+/** Le jour occupe SIX colonnes, et les sept groupes commencent en A, G, M, S,
+ *  Y, AE, AK — mesuré sur les quatre onglets de septembre, trois preuves
+ *  indépendantes (D1 §2.1). La dernière colonne utile est AP, la 42e. */
+export const DISPO_SPALTEN_SCHRITT = 6;
+export const DISPO_TAG_SPALTEN = Object.freeze([1, 7, 13, 19, 25, 31, 37]);
+/** Les deux articles TD du catalogue (`MATERIAL_STAMMDATEN`). Wortlaut 224 ② :
+ *  « TD est un MATÉRIEL, la Technische Detektion ». Ils sont nommés ici et non
+ *  importés, pour la même raison qu'en tête d'`atws.js` : le catalogue vit dans
+ *  `modules/material/logic.js`, qui importe `lib/woche.js`, et le banc
+ *  confronte cette liste au catalogue RÉEL, article par article.
+ *  AUCUN identifiant n'est POSÉ à l'import : « 4TD » ne dit pas lequel des
+ *  deux, et choisir serait inventer (n°450). La position garde son nom. */
+export const DISPO_TD_ARTIKEL = Object.freeze(["std-atws-zollner-td", "std-atws-se-td"]);
+/** Les natures qu'une cellule peut recevoir dans l'aperçu. */
+export const DISPO_ARTEN = Object.freeze(["titel", "personal", "etikette", "material",
+  "hinweis", "warnung", "absenz", "kontakt", "unbekannt"]);
+/** Où la valeur atterrit dans le modèle : sur le Kasten, sur la cellule de
+ *  jour, dans le Zusatz de la cellule — ou nulle part. */
+export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
+/**
+ *  LES ÉCRITURES DE FONCTION PROPRES À LA DISPO, et seulement celles que le
+ *  Wortlaut a déjà TRANCHÉES.
+ *
+ *  Wortlaut 223, règle 28, confirmée mot pour mot par 223 bis : « BAE =
+ *  Bahnerder (250 BE dans l'application) ». `ALTE_SCHREIBWEISEN`
+ *  (`funktionen.js`) ne porte pas encore ce sigle ; mesuré le 29.09 sur le
+ *  vrai classeur, 110 lignes de personnel perdaient pour ce seul mot leur
+ *  fonction ET les deux noms de la ligne.
+ *
+ *  `BED` N'Y ENTRE PAS, bien qu'il coûte 41 lignes de plus. La même clause dit
+ *  « BED désigne ici un Bediener, GÉNÉRALEMENT ATWS-Bediener (400 ATWS B) ;
+ *  vérifier la qualification sur la Schicht ». Un « généralement » n'est pas
+ *  une correspondance : l'écrire ici ferait d'une lecture un fait, et
+ *  affecterait une qualification — donc une paie — que personne n'a confirmée.
+ *  Ces lignes sortent en « à classifier », avec leur texte, et la Dispo
+ *  tranchera.
+ *
+ *  La table est ici et non dans `funktionen.js` parce que c'est une règle de
+ *  LECTURE du classeur de la Dispo, pas une écriture de la maison ; le banc la
+ *  confronte au catalogue réel, sigle par sigle.
+ */
+export const DISPO_SCHREIBWEISEN = Object.freeze({ BAE: "BE" });
+const dispoFunktion = (t) => DISPO_SCHREIBWEISEN[clean(t).toUpperCase()] || clean(t);
+/** Les trois étiquettes mesurées en offset 0 d'une ligne d'étiquette. */
+const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit" };
+/** Le triplet qui reconnaît une ligne de titre, aux offsets 1, 2 et 3. */
+const TITEL_TRIPLET = ["ln", "lo", "re"];
+
+// ------------------------------------------------------------
+//  2. Lire une cellule sans dépendre de `xlsx`
+// ------------------------------------------------------------
+/** 1 → `A`, 27 → `AA`. */
+export function spalteName(c) {
+  let s = "", n = Math.trunc(c);
+  while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+/** (2, 34) → `B34`. */
+export const zellAdresse = (c, r) => `${spalteName(c)}${r}`;
+/** La valeur BRUTE d'une cellule — `v` d'abord, `w` (le texte formaté) à
+ *  défaut. Une cellule de type date rend un `Date`. */
+function zellWert(ws, c, r) {
+  const z = ws && ws[zellAdresse(c, r)];
+  if (!z) return "";
+  return z.v != null ? z.v : (z.w != null ? z.w : "");
+}
+/** Le TEXTE d'une cellule, SANS normalisation : `roh` doit rester lisible au
+ *  caractère près — D1 a mesuré « ACHTUNG  MAßNAHME … » avec ses deux espaces
+ *  et son espace finale, et les normaliser rendrait la preuve irretrouvable
+ *  dans le classeur. Une date rend une chaîne vide : ce n'est pas du texte. */
+function zellText(ws, c, r) {
+  const v = zellWert(ws, c, r);
+  if (v instanceof Date) return "";
+  return typeof v === "number" ? String(v) : String(v == null ? "" : v);
+}
+/**
+ *  LES FUSIONS VERTICALES, colonne par colonne.
+ *
+ *  D1 §2.3 : « les fusions sont nombreuses et verticales autant
+ *  qu'horizontales ; une fusion verticale comme AC66:AD67 fait qu'une même
+ *  valeur couvre deux lignes, et la valeur n'est stockée que dans la cellule
+ *  en haut à gauche ». Mesuré le 29.09 sur les quatre onglets de septembre :
+ *  207 fusions, dont 87 verticales.
+ *
+ *  Conséquence mesurée : une cellule de FONCTION fusionnée sur deux lignes
+ *  laisse la seconde ligne sans fonction, et ses noms — 350 cellules des
+ *  colonnes « Gemeldet als » et « Abgerechnet als » — repartaient en « à
+ *  classifier » alors que ce sont des noms, tout simplement.
+ *
+ *  La carte ne sert QU'À CELA : dire quelle ligne du dessus couvre une
+ *  cellule VIDE de la même colonne. La valeur, elle, n'est lue qu'une fois, à
+ *  son ancre — sinon une note fusionnée sur six colonnes deviendrait six
+ *  notes. Seules les fusions verticales PURES entrent (même colonne) : une
+ *  fusion horizontale comme `B34:F34` n'a rien à dire des colonnes voisines.
+ */
+function fusionKarte(ws) {
+  const karte = new Map();
+  for (const m of (ws && ws["!merges"]) || []) {
+    if (!m || !m.s || !m.e || m.s.c !== m.e.c || m.e.r <= m.s.r) continue;
+    for (let r = m.s.r + 1; r <= m.e.r; r++) karte.set(zellAdresse(m.s.c + 1, r + 1), m.s.r + 1);
+  }
+  return karte;
+}
+/** La dernière ligne écrite. `!ref` déborde souvent la plage réellement
+ *  remplie (D1 §1) — ce n'est pas grave en lecture, on s'arrête plus loin que
+ *  nécessaire ; l'absence de `!ref`, elle, se rattrape sur les adresses. */
+function blattMaxZeile(ws) {
+  const ref = ws && ws["!ref"];
+  const m = typeof ref === "string" ? /:[A-Z]+(\d+)$/.exec(ref) : null;
+  if (m) return Number(m[1]);
+  let max = 0;
+  for (const k in ws) { const a = /^[A-Z]+(\d+)$/.exec(k); if (a) max = Math.max(max, Number(a[1])); }
+  return max;
+}
+
+// ------------------------------------------------------------
+//  3. Le texte, normalisé pour la RECONNAISSANCE seulement
+// ------------------------------------------------------------
+/** Minuscules, `ß` → `ss`, accents retirés, espaces réduits. Sert UNIQUEMENT à
+ *  reconnaître ; la valeur gardée reste le texte d'origine. Sans le `ß`,
+ *  « MAßNAHME » ne se serait jamais reconnu. */
+const norm = (t) => String(t == null ? "" : t).toLowerCase().replace(/ß/g, "ss")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+
+/** `2026-09-28` \u2192 le 28 septembre \u00e0 MINUIT LOCAL. `revDate` passerait par
+ *  `new Date("2026-09-28")`, que la norme lit en UTC : \u00e0 l'ouest de Greenwich
+ *  le lundi serait devenu le dimanche, et toute la semaine avec lui. Les
+ *  bornes de la fen\u00eatre, elles, se comparent en cha\u00eenes ISO \u2014 un ordre exact
+ *  qui ne d\u00e9pend d'aucun fuseau. */
+const isoZuDatum = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso == null ? "" : iso).trim());
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : revDate(iso);
+};
+
+// ------------------------------------------------------------
+//  4. Le découpage du Kunde et de l'A-Nr (D1 §7, décision 1)
+// ------------------------------------------------------------
+//  Le classeur écrit Kunde et numéro d'affaire dans UNE seule cellule :
+//  « Infrago A719293 », « FWD  A822635 », mais aussi « Arge Stölting »,
+//  « Infrago Projekt FSG » et « FWD  » sans aucun numéro. Le modèle a deux
+//  champs. La règle retenue est la PREMIÈRE des deux voies proposées par D1 :
+//  couper sur le premier groupe qui ressemble à un numéro d'affaire, et
+//  laisser `anr` VIDE quand il n'y en a pas.
+//
+//  Elle est AFFICHABLE : `regel` nomme la forme reconnue, pour que l'aperçu
+//  dise POURQUOI il a coupé là. Et `verlustfrei` dit si le texte d'origine se
+//  reconstruit depuis les deux champs ; quand il ne se reconstruit pas, le
+//  brut est gardé à côté, parce que « le texte d'origine d'un import reste
+//  accessible à côté de ce qui en a été classé ».
+const ANR_FORMEN = [
+  ["A-Nummer", /\bA\d{4,}\b/],
+  ["SBR", /\bSBR\s*-\s*\d+\b/i],
+  ["STG", /\bSTG\s*-\s*\d+\b/i],
+  ["sechs Ziffern", /\b\d{6}\b/],
+];
+/** Le texte se reconstruit-il depuis les deux champs, aux espaces près ? Les
+ *  espaces ne comptent pas : le classeur écrit « FWD  A822635 » avec deux
+ *  espaces, et recoller « FWD A822635 » n'a rien perdu. */
+function istVerlustfrei(t, kunde, anr) {
+  const a = clean(t).toLowerCase();
+  return a === clean(`${kunde} ${anr}`).toLowerCase() || a === clean(`${anr} ${kunde}`).toLowerCase();
+}
+/**
+ *  « Infrago A719293 » → `{ kunde: "Infrago", anr: "A719293" }`.
+ *  Fonction PURE ; `roh` garde le texte d'origine.
+ */
+export function kundeAnrTeilen(text) {
+  const roh = String(text == null ? "" : text);
+  const t = clean(roh);
+  if (!t) return { kunde: "", anr: "", roh, regel: "leer", verlustfrei: true };
+  for (const [regel, muster] of ANR_FORMEN) {
+    const m = muster.exec(t);
+    if (!m) continue;
+    const anr = clean(m[0]);
+    const kunde = clean(`${t.slice(0, m.index)} ${t.slice(m.index + m[0].length)}`);
+    return { kunde, anr, regel, verlustfrei: istVerlustfrei(t, kunde, anr), roh };
+  }
+  return { kunde: t, anr: "", regel: "kein Aktenzeichen", verlustfrei: true, roh };
+}
+
+// ------------------------------------------------------------
+//  5. Le téléphone et le contact (D1 §6, « Téléphones et contacts »)
+// ------------------------------------------------------------
+//  Les numéros ne sont presque jamais isolés : ils sont collés au nom, sous la
+//  forme `<nom> : <numéro>`. Sur 269 valeurs d'Ansprechpartner mesurées, la
+//  très grande majorité porte un numéro.
+const TEL_MUSTER = /\+?\d[\d\s/\-().]{7,}\d/g;
+/** Au moins neuf chiffres : « 15H », « 4500 » ou « km 190,1 » ne sont pas des
+ *  téléphones, et les prendre pour tels aurait fabriqué des contacts vides. */
+const istTelefon = (s) => String(s).replace(/\D/g, "").length >= 9;
+/**
+ *  « T. Muster : 01512345678 » → `{ name: "T. Muster", tel: "01512345678" }`.
+ *  Fonction PURE ; le texte d'origine reste dans `roh` chez l'appelant.
+ *
+ *  `etikettSegmente` dit combien de segments de tête sont l'ÉTIQUETTE et non
+ *  le nom : « Einweisung SAS: T. Muster: 0151… » en a un (`Einweisung SAS`),
+ *  « T. Muster : 0151… » n'en a aucun.
+ */
+export function dispoKontaktLesen(text, etikettSegmente = 0) {
+  const roh = String(text == null ? "" : text);
+  const treffer = (roh.match(TEL_MUSTER) || []).filter(istTelefon);
+  let rest = roh;
+  for (const t of treffer) rest = rest.replace(t, " ");
+  const teile = rest.split(":");
+  const name = clean(teile.slice(etikettSegmente).join(" ")).replace(/^[\s:/,;-]+|[\s:/,;-]+$/g, "");
+  return { name: clean(name), tel: treffer.map((x) => clean(x)).join(" / ") };
+}
+
+// ------------------------------------------------------------
+//  6. Le matériel (D1 §7, décision 2)
+// ------------------------------------------------------------
+//  Le classeur écrit la quantité et l'article DANS LA MÊME cellule, sans
+//  aucune ligne d'en-tête : « 3 X Edungsgarnitur », « 6 X Sh2 », « 130m
+//  ATWS », « 4TD », « 5Sh2 Scheiben ». D1 pose la question du risque
+//  d'attraper une consigne ; la règle est donc ANCRÉE et étroite :
+//    · la cellule COMMENCE par un nombre ;
+//    · ce qui reste après le nombre, l'unité éventuelle et le `x` de
+//      multiplication COMMENCE PAR UNE LETTRE ;
+//    · l'article reste court — une phrase n'est pas un article.
+//  « hier wurde nur 100m aufgebaut », « Gleismagnet 1000 Hz » et
+//  « FA  70 M  + 30 WEICHE » ne commencent pas par un nombre : ils ne sont PAS
+//  reconnus, et ce silence est voulu — ils sortent en « à classifier » avec
+//  leur texte entier, jamais en matériel inventé.
+const EINHEITEN = ["m", "cm", "mm", "km", "meter", "stk", "st", "stck", "stueck", "satz", "set", "paar", "kg", "t", "l"];
+const MATERIAL_MAX = 40;
+/**
+ *  « 130m ATWS » → `{ menge: "130", einheit: "m", name: "ATWS" }`.
+ *  « 4TD »       → `{ menge: "4",   einheit: "",  name: "TD" }`.
+ *  Rend `null` quand la cellule n'est pas une quantité de matériel.
+ *  Fonction PURE.
+ */
+export function dispoMengeTeilen(text) {
+  const roh = String(text == null ? "" : text);
+  const t = clean(roh);
+  if (!t || t.length > 60) return null;
+  const m = /^(\d{1,4}(?:[.,]\d{1,2})?)\s*(.*)$/.exec(t);
+  if (!m) return null;
+  const menge = m[1];
+  let rest = m[2];
+  let einheit = "";
+  // L'unité colle au nombre (« 130m ») ou s'en détache (« 130 m ATWS ») ; elle
+  // ne se DEVINE jamais : « 4TD » n'a pas d'unité, et lui en poser une serait
+  // un fait inventé. `TD` est l'ARTICLE (Wortlaut 224 ②), pas une unité.
+  const e = /^([A-Za-zÄÖÜäöüß]{1,6})\b\s*(.*)$/.exec(rest);
+  if (e && EINHEITEN.includes(norm(e[1])) && clean(e[2])) { einheit = e[1]; rest = e[2]; }
+  rest = rest.replace(/^\s*[xX×]\s*/, "");   // « 3 X Edungsgarnitur »
+  const name = clean(rest);
+  if (!name || name.length > MATERIAL_MAX) return null;
+  if (!/^[A-Za-zÄÖÜäöüß]/.test(name)) return null;   // « 09:00-17:00 » n'est pas du matériel
+  if (/[.!?]\s/.test(name)) return null;             // une phrase non plus
+  return { menge, einheit, name, roh };
+}
+
+// ------------------------------------------------------------
+//  7. Le classement par le TEXTE (concept, update 2)
+// ------------------------------------------------------------
+//  « Une détection par mots-clés propose une classification et demande
+//  confirmation ; elle ne transforme jamais un avertissement en Treffpunkt, en
+//  propriété ou en fait confirmé. » Tout ce qui sort d'ici porte donc
+//  `klassifizierung: "vorgeschlagen"`.
+//
+//  L'ORDRE DE L'ÉCHELLE N'EST PAS DÉCORATIF, il tient trois des cinq faits de
+//  la recette D1 :
+//    ① la propriété AVANT la position — `28.09!B34` est en offset 1 d'une
+//       ligne dont l'offset 0 porte l'étiquette `Treffpunkt`. Sans cette
+//       priorité, l'avertissement DEVIENDRAIT le Treffpunkt, ce que le
+//       concept interdit mot pour mot.
+//    ② le contact d'Einweisung AVANT l'avertissement — « Einweisung Flapo … :
+//       0151… » n'est pas une alerte, c'est un contact.
+//    ③ l'avertissement AVANT le nom — la colonne « Gemeldet als » porte parfois
+//       un avertissement (`21.09!AC23`), et « une lecture qui prendrait tout ce
+//       qui est en offset 4 pour un nom fabriquerait deux faux Mitarbeiter ».
+const EIGENTUM_FREMD = /\bnicht von josan\b/;
+const WARNUNG_MUSTER = [
+  /^achtung\b/, /\babgesagt\b/, /\bausfall\b/, /\bbitte\b[\s\S]{0,30}\bbeachten\b/,
+  /\bvorsicht\b/, /\bgefahr\b/, /\bstorniert\b/,
+];
+/** Les mots qui PROPOSENT une catégorie. La catégorie retenue est celle dont
+ *  le mot apparaît le PLUS TÔT dans le texte : `28.09!G9` dit « Unterlagen »
+ *  au cinquième caractère et « PSA » au cent-onzième, c'est donc une consigne
+ *  DOCUMENTAIRE, comme la recette l'exige. */
+const KATEGORIE_WORTE = {
+  dokumente: ["unterlagen", "papierform", "dokument", "nachweis", "vorlage", "formular",
+    "archivieren", "unterschreiben", "unterschrift", "bescheinigung"],
+  sicherheit: ["sipla", "psa", "sicherheit", "warnweste", "absperr", "schutz", "erste hilfe"],
+  material: ["material", "atws", "sh2", "erdung", "magnet", "weiche", "signal"],
+  organisation: ["einweisung", "treffpunkt", "vor ort", "termin", "abstimmung", "anfahrt",
+    "meldung", "schicht", "uhrzeit"],
+};
+/** L'art d'un contact d'Einweisung, d'après le mot qui vient le plus tôt. */
+function einweisungArt(n) {
+  const f = n.indexOf("flapo");
+  const s = /\bsas\b/.exec(n);
+  const si = s ? s.index : -1;
+  if (f < 0 && si < 0) return "einweisung_sonstige";
+  if (f < 0) return "einweisung_sas";
+  if (si < 0) return "einweisung_flapo";
+  return f < si ? "einweisung_flapo" : "einweisung_sas";
+}
+function kategorieVorschlag(n) {
+  let beste = "", pos = Infinity;
+  for (const [kat, worte] of Object.entries(KATEGORIE_WORTE))
+    for (const w of worte) { const i = n.indexOf(w); if (i >= 0 && i < pos) { pos = i; beste = kat; } }
+  return beste;
+}
+/**
+ *  Ce qu'une cellule DIT, lu sur son seul texte. Fonction PURE, sans un mot
+ *  d'écran : elle rend des CODES, l'écran les traduit.
+ *
+ *  Rend `null` quand le texte ne déclenche aucune règle — la position reprend
+ *  alors la main, et si elle n'a rien à dire non plus, la cellule sort en
+ *  « à classifier » avec son texte entier.
+ */
+export function dispoTextErkennen(text) {
+  const roh = String(text == null ? "" : text);
+  const t = clean(roh);
+  if (!t) return null;
+  const n = norm(t);
+  // ① La propriété de la Maßnahme. Elle n'affirme QUE la mesure : le
+  //    personnel, le matériel et chaque prestation restent à renseigner —
+  //    « entreprise étrangère inconnue = champ à renseigner, jamais Josan ».
+  if (EIGENTUM_FREMD.test(n))
+    return { art: "warnung", regel: "eigentum-fremd", eigentum: "fremd", kategorie: "organisation", kritisch: true };
+  // ② Le contact d'Einweisung — il lui faut un VRAI numéro. « EINWEISUNG VOR
+  //    ORT » et « EINWEISUNG um 15H voer Ort : » n'en ont pas : ce sont des
+  //    consignes, et les prendre pour des contacts aurait fabriqué des
+  //    contacts sans personne ni téléphone.
+  if (/\beinweisung\b/.test(n) && istTelefon(t))
+    return { art: "kontakt", regel: "einweisung-kontakt", kontaktArt: einweisungArt(n) };
+  // ③ L'avertissement.
+  if (WARNUNG_MUSTER.some((m) => m.test(n)))
+    return { art: "warnung", regel: "warnung", kategorie: kategorieVorschlag(n) || "organisation", kritisch: true };
+  // ④ Le matériel.
+  const mat = dispoMengeTeilen(t);
+  if (mat) return { art: "material", regel: "menge-artikel", material: mat };
+  // ⑤ La consigne, quand un mot propose une catégorie.
+  const kat = kategorieVorschlag(n);
+  if (kat) return { art: "hinweis", regel: `kategorie:${kat}`, kategorie: kat };
+  return null;
+}
+
+// ------------------------------------------------------------
+//  8. Les absences de la colonne A (D1 §2.3 et §6)
+// ------------------------------------------------------------
+//  « <nom> : Von 14.09.2026 bis 25.09.2026 », neuf lignes sur les quatre
+//  onglets, sous un bandeau `Mitarbeiter Abwesendheit`. Elles n'appartiennent à
+//  aucun chantier et à aucun jour. D1 §7 décision 4 laisse à Wilfrid le choix
+//  de les faire entrer au module Urlaub ; tant qu'il n'a pas tranché, elles
+//  sont RENDUES À PART et rien ne les écrit — un rapprochement de noms fait
+//  ici poserait une absence sur la mauvaise personne.
+const ABSENZ_MUSTER = /^(.+?)\s*:\s*von\s+(\d{1,2}\.\d{1,2}\.\d{2,4})\s+bis\s+(\d{1,2}\.\d{1,2}\.\d{2,4})\s*$/i;
+const ABSENZ_BANNER = /^mitarbeiter\s*abwesend/;
+function deutschesDatum(s) {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/.exec(String(s || "").trim());
+  if (!m) return "";
+  const j = Number(m[3]);
+  return isoDay(new Date(j < 100 ? 2000 + j : j, Number(m[2]) - 1, Number(m[1])));
+}
+/** Une ligne d'absence, ou `null`. Le nom n'est PAS rapproché d'un
+ *  Mitarbeiter : c'est une décision humaine. Fonction PURE. */
+export function dispoAbsenzLesen(text) {
+  const roh = String(text == null ? "" : text);
+  const m = ABSENZ_MUSTER.exec(clean(roh));
+  if (!m) return null;
+  return { name: clean(m[1]), von: deutschesDatum(m[2]), bis: deutschesDatum(m[3]), roh };
+}
+
+// ------------------------------------------------------------
+//  9. Reconnaître les onglets de semaine
+// ------------------------------------------------------------
+/** Le lundi d'un nom d'onglet. Quand l'année manque sur la date de début
+ *  (`29.12-04.01.2026`), elle se déduit de la date de fin : un début dont le
+ *  mois est PLUS GRAND que celui de la fin appartient à l'année d'avant. */
+function montagVonName(name) {
+  const m = DISPO_BLATT_MUSTER.exec(String(name || "").trim());
+  if (!m) return null;
+  const jahrEnde = Number(m[6]) < 100 ? 2000 + Number(m[6]) : Number(m[6]);
+  const monatA = Number(m[2]), monatE = Number(m[5]);
+  const jahrA = m[3] ? (Number(m[3]) < 100 ? 2000 + Number(m[3]) : Number(m[3]))
+    : (monatA > monatE ? jahrEnde - 1 : jahrEnde);
+  const d = new Date(jahrA, monatA - 1, Number(m[1]));
+  return isNaN(d) ? null : d;
+}
+/**
+ *  Les onglets de semaine du classeur, avec leur lundi.
+ *
+ *  Le lundi se lit en `A1`, une VRAIE cellule de date (D1 §2.1) ; `C4`, où
+ *  `parseWorkbook` le cherche, est VIDE sur les quatre onglets mesurés. À
+ *  défaut, il se reconstruit depuis le nom de l'onglet.
+ *
+ *  Rend `[{ blatt, tag, montag, quelle }]` — `tag` est l'étiquette de semaine
+ *  de la MAISON (`14.09-20.09.26`), pour que la semaine importée retrouve la
+ *  semaine déjà à l'écran ; `blatt` garde le nom de l'onglet d'origine.
+ */
+export function dispoErkennen(workbook) {
+  const wb = workbook || {};
+  // `Sheets` vient de `xlsx`, pas de la maison. Un `|| {}` en ferait un
+  // classeur VIDE au lieu d'un classeur ILLISIBLE — c'est le silence exact
+  // que D1 a mesuré, et le banc « aucun garde-fou ne cache un manque » le
+  // refuse. Absent, on le dit en rendant une liste vide, sans rien lire.
+  const blaetter = wb.Sheets;
+  if (!blaetter || typeof blaetter !== "object") return [];
+  const namen = Array.isArray(wb.SheetNames) ? wb.SheetNames : Object.keys(blaetter);
+  const out = [];
+  for (const name of namen) {
+    if (!DISPO_BLATT_MUSTER.test(String(name).trim())) continue;
+    const ws = blaetter[name];
+    const a1 = ws ? zellWert(ws, 1, 1) : "";
+    const ausA1 = a1 instanceof Date && !isNaN(a1) ? a1 : null;
+    const montag = ausA1 || montagVonName(name);
+    if (!montag) continue;
+    out.push({ blatt: name, tag: weekTagFor(montag), montag: isoDay(montag), quelle: ausA1 ? "A1" : "blattname" });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  10. Lire une semaine
+// ------------------------------------------------------------
+/** L'enregistrement d'une cellule pour l'aperçu `cellule → chantier, date,
+ *  champ` que le concept exige AVANT toute écriture. */
+function zelleNotieren(zellen, e) {
+  zellen.push({ adresse: e.adresse, wert: e.wert, ziel: e.ziel || null, art: e.art,
+    klassifizierung: e.klassifizierung || "", tag: e.tag == null ? null : e.tag,
+    datum: e.datum || "", kasten: e.kasten == null ? null : e.kasten,
+    baustelle: e.baustelle || "", feld: e.feld || "", regel: e.regel || "" });
+}
+/** Le Zusatz d'une cellule de jour, créé À LA DEMANDE : une cellule sans note
+ *  ne doit pas recevoir un `z` vide — `packWeek` ne l'écrirait pas, mais le
+ *  modèle en mémoire porterait un champ que personne n'a rempli. */
+function zHolen(tagZelle) {
+  if (!tagZelle.z) tagZelle.z = {};
+  return tagZelle.z;
+}
+const zListe = (z, feld) => { if (!Array.isArray(z[feld])) z[feld] = []; return z[feld]; };
+
+/** Une ligne est-elle une ligne de TITRE pour ce groupe ? Le triplet `LN` /
+ *  `LO` / `RE` aux offsets 1, 2 et 3 — D1 §2.1, deuxième preuve. C'est une
+ *  reconnaissance STRUCTURELLE, la plus fiable des quatre, et c'est pour cela
+ *  qu'une ligne de titre est lue par la POSITION seule, sans classement par le
+ *  texte : l'horaire de l'offset 4 ressemblerait sinon à une quantité. */
+function istTitelGruppe(ws, b, r) {
+  return TITEL_TRIPLET.every((w, i) => norm(zellText(ws, b + 1 + i, r)) === w);
+}
+
+/** La ligne 1 : date, abréviation du jour, « Gemeldet als », « Abgerechnet
+ *  als ». C'est de la STRUCTURE, pas de la donnée (D1 §6). */
+function kopfZeile(ws, b, r, zellen, gemein) {
+  for (let o = 0; o <= 5; o++) {
+    const w = zellWert(ws, b + o, r);
+    if (w === "" || w == null) continue;
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r),
+      wert: w instanceof Date ? isoDay(w) : String(w), ziel: null, art: "etikette", regel: "kopfzeile" });
+  }
+}
+
+/** La ligne de titre : offset 0 = chantier, 1-3 = `LN`/`LO`/`RE`, 4 = horaire,
+ *  5 = Kunde ET A-Nr dans une seule cellule. */
+function titelZeile(ws, b, r, d, cur, zellen, gemein) {
+  if (!cur) return;
+  const adr = (o) => zellAdresse(b + o, r);
+  const titel = zellText(ws, b, r);
+  if (clean(titel)) {
+    cur.titles[d] = clean(titel);
+    zelleNotieren(zellen, { ...gemein, adresse: adr(0), wert: titel, ziel: "kasten", art: "titel",
+      feld: `titles[${d}]`, regel: "titelzeile", baustelle: clean(titel) });
+  }
+  for (let o = 1; o <= 3; o++) {
+    const v = zellText(ws, b + o, r);
+    if (clean(v)) zelleNotieren(zellen, { ...gemein, adresse: adr(o), wert: v, ziel: null, art: "etikette", regel: "ln-lo-re" });
+  }
+  const zeit = zellText(ws, b + 4, r);
+  if (clean(zeit)) {
+    cur.days[d].uhrzeit = clean(zeit);
+    zelleNotieren(zellen, { ...gemein, adresse: adr(4), wert: zeit, ziel: "tag", art: "titel", feld: "uhrzeit", regel: "titelzeile" });
+  }
+  const kunde = zellText(ws, b + 5, r);
+  if (clean(kunde)) {
+    const t = kundeAnrTeilen(kunde);
+    cur.days[d].kunde = t.kunde;
+    cur.days[d].anr = t.anr;
+    // « Le texte d'origine d'un import reste accessible à côté de ce qui en a
+    // été classé. » Quand la découpe se recolle sans perte, les deux champs
+    // SONT le texte d'origine et une copie n'ajouterait rien ; quand elle perd
+    // des caractères, le brut est gardé à côté, en clair.
+    if (!t.verlustfrei) {
+      zListe(zHolen(cur.days[d]), "bemerkungen").push({ id: `dispo:${adr(5)}`, text: clean(kunde),
+        kategorie: "organisation", geltung: "schicht", quelle: "import", roh: kunde });
+    }
+    zelleNotieren(zellen, { ...gemein, adresse: adr(5), wert: kunde, ziel: "tag", art: "titel",
+      feld: t.anr ? "kunde + anr" : "kunde", regel: `kunde-anr:${t.regel}` });
+  }
+}
+
+/** La valeur d'un `Ansprechpartner`, d'un `Treffpunkt` ou d'un `Art der
+ *  Arbeit`. D1 §2.3 : elle se pose en offset 1, 2 ou 4 selon les cas, c'est
+ *  pourquoi on balaye 1 à 5 (décision 6, voie du balayage). */
+function etikettWert(etikett, roh, adresse, d, cur, zellen, gemein) {
+  const tagZelle = cur.days[d];
+  if (etikett === "artDerArbeit") {
+    zHolen(tagZelle).artDerArbeit = clean(roh);
+    zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "feld", art: "etikette",
+      feld: "z.artDerArbeit", regel: "etikettwert" });
+    return;
+  }
+  tagZelle[etikett] = clean(roh);
+  // Un Ansprechpartner porte presque toujours un numéro collé au nom. Le champ
+  // `ap` garde l'écriture d'origine, comme avant ; le contact structuré vient
+  // EN PLUS, il ne le remplace pas — l'existant ne change ni de nom ni de sens.
+  if (etikett === "ap" && istTelefon(roh)) {
+    const k = dispoKontaktLesen(roh, 0);
+    zListe(zHolen(tagZelle), "kontakte").push({ id: `dispo:${adresse}`, art: "ansprechpartner",
+      name: k.name, tel: k.tel, geltung: "schicht", quelle: "import", roh });
+    zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "tag", art: "kontakt",
+      klassifizierung: "vorgeschlagen", feld: "ap + z.kontakte[]", regel: "ansprechpartner" });
+    return;
+  }
+  zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "tag", art: "etikette", feld: etikett, regel: "etikettwert" });
+}
+
+/** Poser ce que l'échelle du texte a reconnu. Tout ce qui sort d'ici porte
+ *  `klassifizierung: "vorgeschlagen"`, `quelle: "import"` et `geltung:
+ *  "schicht"` — une note importée vaut pour CE jour, pas pour la Baustelle :
+ *  « copier une note sur plusieurs jours exige une portée explicite ». */
+function textEintragen(erkannt, roh, adresse, d, cur, zellen, gemein) {
+  if (!cur) {
+    zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: null, art: erkannt.art,
+      klassifizierung: "vorgeschlagen", regel: `${erkannt.regel} (kein Kasten)` });
+    return;
+  }
+  const tagZelle = cur.days[d];
+  if (erkannt.art === "material") {
+    // Wortlaut 224 ② : la quantité et l'article, jamais des Box. `boxen` reste
+    // le champ propre des ATWS et ne se déduit d'aucune écriture de la Dispo.
+    cur.mat.push({ tag: d, name: erkannt.material.name, menge: erkannt.material.menge,
+      einheit: erkannt.material.einheit, status: "", standort: "" });
+    zListe(zHolen(tagZelle), "bemerkungen").push({ id: `dispo:${adresse}`, text: clean(roh),
+      kategorie: "material", geltung: "schicht", quelle: "import", roh });
+    zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "feld", art: "material",
+      klassifizierung: "vorgeschlagen", feld: "mat[]", regel: erkannt.regel });
+    return;
+  }
+  if (erkannt.art === "kontakt") {
+    const k = dispoKontaktLesen(roh, 1);
+    zListe(zHolen(tagZelle), "kontakte").push({ id: `dispo:${adresse}`, art: erkannt.kontaktArt,
+      name: k.name, tel: k.tel, geltung: "schicht", quelle: "import", roh });
+    zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "feld", art: "kontakt",
+      klassifizierung: "vorgeschlagen", feld: "z.kontakte[]", regel: erkannt.regel });
+    return;
+  }
+  // Un avertissement de propriété dit DEUX choses : que la mesure n'est pas de
+  // JOSAN, et le texte qui le dit. Les deux sont gardées — l'une se lit d'un
+  // coup d'œil dans la cellule, l'autre reste la preuve, mot pour mot.
+  if (erkannt.eigentum) {
+    const z = zHolen(tagZelle);
+    // `personal`, `material`, `leistung` et `firma` restent ABSENTS : la
+    // cellule ne dit rien d'eux, et « entreprise étrangère inconnue = champ à
+    // renseigner, jamais Josan ».
+    z.eigentum = { ...(z.eigentum || {}), massnahme: erkannt.eigentum, quelle: "import", roh };
+  }
+  const h = { id: `dispo:${adresse}`, text: clean(roh), geltung: "schicht", quelle: "import",
+    roh, klassifizierung: "vorgeschlagen" };
+  if (erkannt.kategorie) h.kategorie = erkannt.kategorie;
+  // `kritisch` n'est posé QUE pour un avertissement. Une consigne ne reçoit pas
+  // `false` : on ne sait pas qu'elle est anodine, et absent se lit « à
+  // renseigner » (n°450, « un inconnu montré comme un fait »).
+  if (erkannt.kritisch) h.kritisch = true;
+  zListe(zHolen(tagZelle), "hinweise").push(h);
+  zelleNotieren(zellen, { ...gemein, adresse, wert: roh, ziel: "feld", art: erkannt.art,
+    klassifizierung: "vorgeschlagen", regel: erkannt.regel,
+    feld: erkannt.eigentum ? "z.eigentum + z.hinweise[]" : "z.hinweise[]" });
+}
+
+/** La ligne de personnel du Kasten où poser ce jour-là. Une ligne est REMPLIE
+ *  avant qu'une autre s'ouvre : le classeur écrit une personne par ligne de
+ *  feuille, et sept jours par ligne du modèle. */
+function personalZeile(cur, d) {
+  const frei = cur.pers.find((p) => !clean(p.perDay[d].funktion)
+    && !clean(p.perDay[d].gemeldet) && !clean(p.perDay[d].abgerechnet));
+  if (frei) return frei;
+  const neu = { perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+  cur.pers.push(neu);
+  return neu;
+}
+
+/** Toutes les autres lignes : personnel, étiquettes, notes, matériel. */
+function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
+  const werte = [];
+  for (let o = 0; o <= 5; o++) werte.push(zellText(ws, b + o, r));
+  if (!werte.some((v) => clean(v))) return;
+  // La tête de ligne : la cellule elle-même, ou celle qui la COUVRE quand une
+  // fusion verticale descend jusqu'ici (voir `fusionKarte`). Elle sert à
+  // CLASSER la ligne, jamais à produire une valeur — la valeur reste à son
+  // ancre, qui l'a déjà enregistrée sur sa propre ligne.
+  const ankerZeile = clean(werte[0]) ? 0 : (karte ? karte.get(zellAdresse(b, r)) || 0 : 0);
+  const kopf = clean(werte[0]) || (ankerZeile ? zellText(ws, b, ankerZeile) : "");
+  const etikett = ETIKETTEN[norm(werte[0])] || "";
+  // D1 §2.2 : une ligne de personnel se reconnaît à DEUX choses ensemble — une
+  // fonction en offset 0 ET un nom en offset 4 ou 5 (ou une croix en 1 à 3).
+  // Exiger les deux évite d'ouvrir une ligne de personnel vide sur un mot qui
+  // ressemble à une fonction (« ATWS » est le code 400) ; un mot seul repart
+  // en « à classifier », où un humain le voit, plutôt qu'en fiche inventée.
+  // 17.09.2026 : « SAS/BAE » dans la cellule fonction = une personne, DEUX
+  // fonctions. La question se pose sur la PREMIÈRE composante — mesuré le
+  // 29.09 sur le vrai classeur : interroger la chaîne entière rendait `null`
+  // pour toutes les paires, et les noms de ces lignes repartaient en
+  // « à classifier » alors que la maison sait exactement les lire.
+  const fz = etikett ? { funktion: "", zweitfunktion: "" } : funktionenTeilen(clean(kopf));
+  const funktion = fz.funktion ? funktionsCode(dispoFunktion(fz.funktion)) : null;
+  const istPersonal = !!funktion && (!!clean(werte[4]) || !!clean(werte[5])
+    || [1, 2, 3].some((i) => isX(werte[i])));
+  const verbraucht = new Array(6).fill(false);
+
+  // L'ÉTIQUETTE elle-même est de la structure ; sa valeur se cherche ensuite.
+  if (etikett) {
+    verbraucht[0] = true;
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b, r), wert: werte[0], ziel: null,
+      art: "etikette", regel: `etikett:${etikett}` });
+  }
+  if (istPersonal && cur) {
+    // La cellule n'est enregistrée QUE si elle porte vraiment le texte : une
+    // ligne couverte par une fusion n'ajoute pas une seconde fois la fonction
+    // de l'ancre, elle en hérite seulement pour se faire reconnaître.
+    if (clean(werte[0])) {
+      verbraucht[0] = true;
+      zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b, r), wert: werte[0], ziel: "tag",
+        art: "personal", feld: "pers[].funktion", regel: `funktion:${funktion}` });
+    }
+    // Les croix `X` disent quel document la personne porte ce jour-là ; le
+    // modèle les tient sur le JOUR (D1 §6), pas sur la personne.
+    ["ln", "lo", "re"].forEach((f, i) => {
+      if (!clean(werte[i + 1])) return;
+      verbraucht[i + 1] = true;
+      cur.days[d][f] = clean(werte[i + 1]);
+      zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + i + 1, r), wert: werte[i + 1],
+        ziel: "tag", art: "personal", feld: f, regel: "kreuz" });
+    });
+  }
+
+  // L'échelle du texte passe AVANT la position pour tout ce qui reste : c'est
+  // elle qui tient les faits ①, ③ et ④ de la recette (voir la section 7).
+  for (let o = 0; o <= 5; o++) {
+    if (verbraucht[o] || !clean(werte[o])) continue;
+    const erkannt = dispoTextErkennen(werte[o]);
+    if (!erkannt) continue;
+    verbraucht[o] = true;
+    textEintragen(erkannt, werte[o], zellAdresse(b + o, r), d, cur, zellen, gemein);
+  }
+
+  // Ce qui reste : la valeur de l'étiquette, puis les noms du personnel.
+  if (etikett && cur) {
+    for (let o = 1; o <= 5; o++) {
+      if (verbraucht[o] || !clean(werte[o])) continue;
+      verbraucht[o] = true;
+      etikettWert(etikett, werte[o], zellAdresse(b + o, r), d, cur, zellen, gemein);
+      break;
+    }
+  }
+  if (istPersonal && cur) {
+    const zeile = personalZeile(cur, d);
+    for (const [feld, o] of [["gemeldet", 4], ["abgerechnet", 5]]) {
+      if (verbraucht[o] || !clean(werte[o])) continue;
+      verbraucht[o] = true;
+      zeile.perDay[d][feld] = clean(werte[o]);
+      zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r), wert: werte[o], ziel: "tag",
+        art: "personal", feld: `pers[].${feld}`, regel: "name" });
+    }
+    // L'écriture d'origine est GARDÉE telle quelle quand la maison sait déjà
+    // la relire (`unpackWeek` la normalise). Elle n'est TRADUITE que lorsque
+    // la maison ne la connaît pas : `normFunktion` efface une fonction sans
+    // code (Wortlaut 04.08), et « BAE » y serait mort en silence à la première
+    // relecture — la personne serait restée, sa fonction aurait disparu.
+    zeile.perDay[d].funktion = funktionsCode(fz.funktion) ? fz.funktion : normFunktion(dispoFunktion(fz.funktion));
+    const zw = fz.zweitfunktion;
+    if (zw) zeile.perDay[d].zweitfunktion = funktionsCode(zw) ? zw : (normFunktion(dispoFunktion(zw)) || zw);
+  }
+
+  // Et tout ce qui n'a trouvé ni règle ni place. Il n'est PAS jeté : « les
+  // notes ambiguës gardent leur texte brut en à classifier ». Sans catégorie
+  // proposée et sans `kritisch` : un inconnu ne se montre pas comme un fait.
+  for (let o = 0; o <= 5; o++) {
+    if (verbraucht[o] || !clean(werte[o])) continue;
+    const adresse = zellAdresse(b + o, r);
+    if (!cur) {
+      zelleNotieren(zellen, { ...gemein, adresse, wert: werte[o], ziel: null, art: "unbekannt",
+        klassifizierung: "vorgeschlagen", regel: "kein Kasten" });
+      continue;
+    }
+    zListe(zHolen(cur.days[d]), "hinweise").push({ id: `dispo:${adresse}`, text: clean(werte[o]),
+      geltung: "schicht", quelle: "import", roh: werte[o], klassifizierung: "vorgeschlagen" });
+    zelleNotieren(zellen, { ...gemein, adresse, wert: werte[o], ziel: "feld", art: "unbekannt",
+      klassifizierung: "vorgeschlagen", feld: "z.hinweise[]", regel: "zu klassifizieren" });
+  }
+}
+
+/** La semaine finie : les Zusatz normalisés une dernière fois (un `z` resté
+ *  vide s'EFFACE), et les comptes. */
+function fertig(blatt, week, zellen, absenzen) {
+  for (const b of week.blocks) for (const D of b.days) {
+    if (!D.z) continue;
+    const n = zusatzNormalisieren(D.z);
+    if (n) D.z = n; else delete D.z;
+  }
+  const statistik = { gelesen: zellen.length, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0 };
+  for (const z of zellen) {
+    if (z.ziel) statistik.zugeordnet++;
+    else if (z.art === "etikette") statistik.struktur++;
+    else statistik.ohneZiel++;
+    if (z.klassifizierung === "vorgeschlagen") statistik.vorgeschlagen++;
+    if (z.art === "unbekannt") statistik.unbekannt++;
+  }
+  return { blatt, tag: week.tag, montag: week.monday ? isoDay(revDate(week.monday)) : "",
+    week, zellen, statistik, absenzen };
+}
+
+function blattLesen(ws, erkannt) {
+  const zellen = [], absenzen = [];
+  const montag = isoZuDatum(erkannt.montag);
+  const week = { tag: erkannt.tag, monday: montag ? montag.toISOString() : null, blocks: [] };
+  if (!ws) return fertig(erkannt.blatt, week, zellen, absenzen);
+  const datumVon = (d) => (montag ? isoDay(new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + d)) : "");
+  const maxZeile = blattMaxZeile(ws);
+  const karte = fusionKarte(ws);
+  let cur = null, kastenNr = -1;
+
+  for (let r = 1; r <= maxZeile; r++) {
+    // La colonne A sert DEUX choses (D1 §2.3) : l'offset 0 du lundi, et le
+    // bandeau d'absences tout en haut de l'onglet. Les absences se lisent
+    // d'abord, sinon « X. Muster : Von … bis … » partirait en nom de chantier.
+    const aRoh = zellText(ws, 1, r);
+    if (aRoh) {
+      const abs = dispoAbsenzLesen(aRoh);
+      if (abs) {
+        absenzen.push(abs);
+        zelleNotieren(zellen, { adresse: zellAdresse(1, r), wert: aRoh, ziel: null, art: "absenz", regel: "abwesenheit" });
+        continue;
+      }
+      if (ABSENZ_BANNER.test(norm(aRoh))) {
+        zelleNotieren(zellen, { adresse: zellAdresse(1, r), wert: aRoh, ziel: null, art: "etikette", regel: "banner" });
+        continue;
+      }
+    }
+    // Une ligne de titre dans N'IMPORTE lequel des sept groupes ouvre un
+    // Kasten : le modèle de la maison porte sept jours par Kasten, et le
+    // classeur écrit le même chantier sur plusieurs colonnes de la même ligne.
+    const titelGruppen = DISPO_TAG_SPALTEN.map((b) => istTitelGruppe(ws, b, r));
+    if (titelGruppen.some(Boolean)) { cur = emptyBlock(); week.blocks.push(cur); kastenNr = week.blocks.length - 1; }
+
+    for (let d = 0; d < 7; d++) {
+      const b = DISPO_TAG_SPALTEN[d];
+      const gemein = { tag: d, datum: datumVon(d), kasten: cur ? kastenNr : null,
+        baustelle: cur ? clean(cur.titles[d] || cur.titles.find(Boolean) || "") : "" };
+      if (r === 1) { kopfZeile(ws, b, r, zellen, gemein); continue; }
+      if (titelGruppen[d]) { titelZeile(ws, b, r, d, cur, zellen, gemein); continue; }
+      inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte);
+    }
+  }
+  return fertig(erkannt.blatt, week, zellen, absenzen);
+}
+
+/**
+ *  Les semaines du classeur qui tombent dans la fenêtre, lues selon la
+ *  grammaire mesurée de la Dispo.
+ *
+ *  @param workbook un classeur déjà lu par `xlsx`.
+ *  @param fenster  `{ von, bis }`, deux dates (ISO ou `Date`). Une semaine
+ *                  entre si ses sept jours COUPENT la fenêtre.
+ *
+ *  Rend
+ *  `{ fenster, wochen: [{ blatt, tag, montag, week, zellen, statistik, absenzen }],
+ *     absenzen, statistik, uebersprungen }`.
+ *
+ *  L'INVARIANT DES COMPTES, vérifié par le banc :
+ *      `gelesen === zugeordnet + struktur + ohneZiel`.
+ *  `vorgeschlagen` et `unbekannt` sont des RECOUPES, pas des parts : une
+ *  cellule proposée est aussi une cellule attribuée, et c'est bien le but —
+ *  elle est dans le modèle ET elle attend une confirmation.
+ */
+export function dispoLesen(workbook, fenster = {}) {
+  const wb = workbook || {};
+  const von = revDate(fenster && fenster.von) || null;
+  const bis = revDate(fenster && fenster.bis) || null;
+  const rahmen = { von: von ? isoDay(von) : "", bis: bis ? isoDay(bis) : "", fehlt: !von && !bis };
+  const wochen = [], uebersprungen = [], absenzen = [];
+  for (const e of dispoErkennen(wb)) {
+    if (rahmen.fehlt) { uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "kein Zeitraum" }); continue; }
+    const mo = isoZuDatum(e.montag);
+    if (!mo || isNaN(mo)) { uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "kein Montag" }); continue; }
+    // Les bornes se comparent en CHAÎNES ISO : l'ordre y est exact et ne doit
+    // rien à un fuseau. Une semaine entre si ses sept jours COUPENT la fenêtre.
+    const sonntag = isoDay(new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + 6));
+    if ((rahmen.bis && e.montag > rahmen.bis) || (rahmen.von && sonntag < rahmen.von)) {
+      uebersprungen.push({ blatt: e.blatt, tag: e.tag, grund: "ausserhalb" }); continue;
+    }
+    const w = blattLesen(wb.Sheets ? wb.Sheets[e.blatt] : null, e);
+    wochen.push(w);
+    for (const a of w.absenzen) absenzen.push({ ...a, blatt: e.blatt });
+  }
+  const statistik = { gelesen: 0, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0 };
+  for (const w of wochen) for (const k of Object.keys(statistik)) statistik[k] += w.statistik[k];
+  return { fenster: rahmen, wochen, absenzen, statistik, uebersprungen };
+}
+
+// ------------------------------------------------------------
+//  11. La fusion d'un réimport (Wortlaut 223, règle 31)
+// ------------------------------------------------------------
+//  « Une réimportation fusionne sans dupliquer et n'écrase pas une correction
+//  humaine plus récente. »
+//
+//  L'IDENTITÉ D'UNE NOTE est son ADRESSE de cellule plus son texte d'origine.
+//  L'adresse vit dans `id` (`dispo:B34`) — le contrat du modèle n'a pas de
+//  champ `adresse`, et l'inventer aurait été renégocier le contrat. Deux
+//  imports du même classeur rendent la même paire : la note ne se dédouble
+//  pas. Un texte CHANGÉ dans le classeur à la même adresse est une note
+//  NOUVELLE, et c'est voulu — la Dispo a écrit autre chose.
+//
+//  CE QUE L'IMPORT NE TOUCHE JAMAIS : une valeur dont `quelle` vaut « hand »,
+//  une note dont `klassifizierung` vaut « bestaetigt », et un champ de base
+//  déjà rempli. Les champs de base (`uhrzeit`, `kunde`, `tp`, `ap`…) ne
+//  portent PAS de provenance ; faute de pouvoir distinguer une correction
+//  humaine d'un import précédent, la valeur en place est présumée humaine et
+//  reste. L'écart, lui, reste visible : l'aperçu de `dispoLesen` montre la
+//  cellule et ce qu'elle aurait écrit.
+const noteSchluessel = (x) => `${String((x && x.id) || "")}\u0000${String((x && x.roh) || "")}`;
+const vonHand = (x) => !!(x && (x.quelle === "hand" || x.klassifizierung === "bestaetigt"));
+
+function listeFusionieren(bestehendeListe, importierteListe) {
+  const out = (bestehendeListe || []).map((x) => ({ ...x }));
+  const bekannt = new Set(out.map(noteSchluessel));
+  for (const n of importierteListe || []) {
+    const k = noteSchluessel(n);
+    if (bekannt.has(k)) continue;
+    bekannt.add(k);
+    out.push({ ...n });
+  }
+  return out;
+}
+
+function zusatzFusionieren(bestehend, importiert) {
+  const a = bestehend && typeof bestehend === "object" ? bestehend : null;
+  const b = importiert && typeof importiert === "object" ? importiert : null;
+  if (!a && !b) return null;
+  const out = {};
+  for (const feld of ["kontakte", "hinweise", "bemerkungen"]) {
+    const l = listeFusionieren(a && a[feld], b && b[feld]);
+    if (l.length) out[feld] = l;
+  }
+  // `eigentum` : intouchable quand la main l'a posé. Sinon, chaque champ DÉJÀ
+  // rempli reste — l'import comble les trous, il ne contredit personne.
+  if (a && a.eigentum && vonHand(a.eigentum)) out.eigentum = { ...a.eigentum };
+  else if ((a && a.eigentum) || (b && b.eigentum)) out.eigentum = { ...((b && b.eigentum) || {}), ...((a && a.eigentum) || {}) };
+  // `einweisung` : l'import n'en produit JAMAIS (voir l'en-tête du fichier) ;
+  // celle de la maison passe telle quelle.
+  if (a && a.einweisung) out.einweisung = { ...a.einweisung };
+  else if (b && b.einweisung) out.einweisung = { ...b.einweisung };
+  for (const feld of ["artDerArbeit", "sipla", "unterlagen"]) {
+    const v = (a && a[feld]) || (b && b[feld]) || "";
+    if (v) out[feld] = v;
+  }
+  return zusatzNormalisieren(out);
+}
+
+/** La clé d'un Kasten : ses sept titres. Deux lectures du même onglet rendent
+ *  la même clé, ce qui rend le réimport IDEMPOTENT ; deux chantiers du même
+ *  nom dans la même semaine restent deux Kästen, consommés dans l'ordre. */
+const kastenSchluessel = (b) => ((b && b.titles) || []).map((t) => clean(t)).join("\u0001");
+
+function blockFusionieren(ziel, quelle) {
+  for (let d = 0; d < 7; d++) {
+    if (!clean(ziel.titles[d]) && clean((quelle.titles || [])[d])) ziel.titles[d] = quelle.titles[d];
+    const a = ziel.days[d], b = (quelle.days || [])[d];
+    if (!a || !b) continue;
+    // Un champ de base DÉJÀ rempli ne bouge pas (voir l'en-tête de la section).
+    for (const f of ["uhrzeit", "kunde", "anr", "ln", "lo", "re", "tp", "ap"])
+      if (!clean(a[f]) && clean(b[f])) a[f] = b[f];
+    const z = zusatzFusionieren(a.z, b.z);
+    if (z) a.z = z; else delete a.z;
+  }
+  // Le personnel : une ligne se reconnaît à la suite de ses fonctions et de ses
+  // noms sur les sept jours. Une ligne déjà là n'est pas redoublée.
+  const signatur = (p) => ((p && p.perDay) || []).map((x) =>
+    `${clean(x && x.funktion)}|${clean(x && x.gemeldet)}|${clean(x && x.abgerechnet)}`).join("\u0001");
+  const bekannt = new Set((ziel.pers || []).map(signatur));
+  for (const p of quelle.pers || []) {
+    const s = signatur(p);
+    if (bekannt.has(s)) continue;
+    bekannt.add(s);
+    ziel.pers.push(JSON.parse(JSON.stringify(p)));
+  }
+  const matSchluessel = (m) => `${m && m.tag}|${clean(m && m.name)}|${clean(m && m.menge)}|${clean(m && m.einheit)}`;
+  const matBekannt = new Set((ziel.mat || []).map(matSchluessel));
+  for (const m of quelle.mat || []) {
+    const s = matSchluessel(m);
+    if (matBekannt.has(s)) continue;
+    matBekannt.add(s);
+    ziel.mat.push({ ...m });
+  }
+}
+
+/**
+ *  Une semaine de la maison fusionnée avec une semaine importée. Fonction
+ *  PURE : elle rend une semaine NEUVE, aucune des deux entrées n'est touchée.
+ */
+export function dispoZusammenfuehren(bestehend, importiert) {
+  const alt = bestehend && typeof bestehend === "object" ? bestehend : null;
+  const neu = importiert && typeof importiert === "object" ? importiert : null;
+  if (!neu) return alt ? JSON.parse(JSON.stringify(alt)) : null;
+  if (!alt) return JSON.parse(JSON.stringify(neu));
+  const out = JSON.parse(JSON.stringify(alt));
+  out.blocks = Array.isArray(out.blocks) ? out.blocks : [];
+  const nachSchluessel = new Map();
+  out.blocks.forEach((b, i) => {
+    const k = kastenSchluessel(b);
+    if (!nachSchluessel.has(k)) nachSchluessel.set(k, []);
+    nachSchluessel.get(k).push(i);
+  });
+  for (const nb of neu.blocks || []) {
+    const frei = nachSchluessel.get(kastenSchluessel(nb));
+    if (frei && frei.length) { blockFusionieren(out.blocks[frei.shift()], nb); continue; }
+    out.blocks.push(JSON.parse(JSON.stringify(nb)));
+  }
+  return out;
+}
