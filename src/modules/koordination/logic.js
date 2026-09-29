@@ -789,12 +789,16 @@ export function berichtAnlagen(b) {
     typ: clean(a.typ) || null,
     ts: a.ts || null,
     von: clean(a.von) || null,
+    // 29.09.2026 (D3) : une piece deposee APRES coup le dit. Sans ce drapeau,
+    // la forme normalisee l ecrasait et le lecteur montrait le complement du
+    // mardi comme s il etait arrive avec le rapport du lundi.
+    nachgereicht: !!a.nachgereicht,
     archiviert: !!a.archiviert,
   }));
   if (!out.length && x.dateiId) {
     out.push({ id: x.dateiId, dateiId: x.dateiId, dateiName: clean(x.dateiName) || "Anhang",
       groesse: null, typ: null, ts: x.createdAt || null, von: clean(x.autor) || null,
-      archiviert: false });
+      nachgereicht: false, archiviert: false });
   }
   return out;
 }
@@ -988,6 +992,29 @@ export function berichtOrt(b) {
   return { baustelle, sid };
 }
 
+// ------------------------------------------------------------
+//  29.09.2026 (D3) — LE TEXTE D'UN RAPPORT GARDE SES LIGNES.
+//
+//  MESURÉ AU BANC DE CHAÎNE, le jour même : quatre paragraphes envoyés, UN
+//  SEUL rendu. La porte rangeait le texte par `clean` (format.js), qui écrase
+//  toute suite d'espaces — retours à la ligne COMPRIS — en un espace unique.
+//  Le rapport entrait donc dans le magasin en un bloc, et aucun lecteur, si
+//  bien écrit soit-il, ne pouvait plus retrouver ce que l'auteur avait séparé.
+//  Le défaut ne se voyait nulle part : le texte était bien là, entier, et
+//  seulement illisible.
+//
+//  CE NORMALISEUR FAIT CE QUE `clean` FAIT, MAIS LIGNE PAR LIGNE, et il ne
+//  laisse jamais plus d'une ligne vide entre deux paragraphes. Rien n'est
+//  perdu, rien n'est ajouté ; un texte vide rend `null`, comme avant.
+// ------------------------------------------------------------
+export function berichtText(x) {
+  const zeilen = String(x == null ? "" : x)
+    .split(/\r\n|\r|\n/)
+    .map((z) => z.replace(/[^\S\n]+/g, " ").trim());
+  const t = zeilen.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return t || null;
+}
+
 /** LE TEXTE ENTIER, en paragraphes — découpé sur la ligne vide, jamais
  *  tronqué. `[]` quand le rapport n'a pas de texte : certains n'ont QUE des
  *  Kennzahlen, et c'est l'écran qui le dit, pas un paragraphe inventé. */
@@ -1050,14 +1077,25 @@ export function berichtLeseHistorie(b) {
 }
 
 /** L'HISTORIQUE DE TRAITEMENT — chaque passage d'état, daté et signé.
- *  Même règle : un rapport déjà « erledigt » sans liste n'a pas d'histoire
- *  enregistrée, et `vollstaendig: false` le dit. */
+ *
+ *  DEUX FAÇONS D'ÊTRE INCOMPLET, et la porte ne peut en nommer qu'une seule :
+ *   · la liste n'existe PAS et le rapport montre déjà du travail — on le voit
+ *     d'ici, sans rien demander à personne ;
+ *   · la liste existe mais elle est NÉE TARD, sur un rapport déjà traité : la
+ *     transition d'avant n'a jamais été écrite, et cela ne se devine plus une
+ *     fois la liste commencée. C'est la porte qui l'a NOMMÉ, au moment où elle
+ *     l'a créée (`bearbeitungLueckenhaft`), et on le lit ici.
+ *  Dans les deux cas l'écran dit « nicht gemessen » au lieu de présenter une
+ *  histoire partielle comme entière. */
 export function berichtBearbeitungsHistorie(b) {
   const x = b || {};
   const roh = Array.isArray(x.bearbeitungsHistorie) ? x.bearbeitungsHistorie : null;
   const eintraege = (roh || []).map(histEintrag).filter(Boolean)
     .sort((p, q) => String(p.ts).localeCompare(String(q.ts)));
-  return { eintraege, vollstaendig: roh != null || !istBerichtBearbeitet(x) };
+  return {
+    eintraege,
+    vollstaendig: roh != null ? !x.bearbeitungLueckenhaft : !istBerichtBearbeitet(x),
+  };
 }
 
 // ------------------------------------------------------------
@@ -1070,8 +1108,10 @@ export function berichtBearbeitungsHistorie(b) {
  *  refuse au-delà de 3 400 000 signes de data-URL, soit environ 2,5 Mo de
  *  binaire : annoncer 10 Mo à l'écran et voir la porte des fichiers refuser
  *  à 2,5 serait un refus qui ne dit pas pourquoi. Le même chiffre à l'écran
- *  et à la porte — deux plafonds divergent au premier correctif. */
-export const BERICHT_ANLAGE_MAX = 2560 * 1024;
+ *  et à la porte — deux plafonds divergent au premier correctif. 2 Mo tient
+ *  sous ce plafond-là avec de la marge, et c'est un chiffre qu'un lecteur
+ *  reconnaît. */
+export const BERICHT_ANLAGE_MAX = 2 * 1024 * 1024;
 /** Ce qu'une Lage transporte vraiment : un PDF, une photo, un tableau. */
 export const BERICHT_ANLAGE_TYPEN = Object.freeze([
   "application/pdf",
@@ -1174,16 +1214,32 @@ export function leserBreiteSchreiben(n) {
   } catch { return false; }
 }
 
-/** LE RATTACHEMENT À UNE TÂCHE EXISTANTE — les trois seuls champs qui
- *  changent. Le titre, la description et l'état de la tâche ne sont pas
- *  touchés : on la relie, on ne la réécrit pas. */
-export function berichtAufgabeVerweis(b, aufgabeId) {
+/** LE RATTACHEMENT À UNE TÂCHE EXISTANTE — le renvoi, et rien d'autre.
+ *
+ *  POURQUOI LE TITRE ET LE PORTEUR SONT DANS LA CHARGE UTILE ALORS QU'ILS NE
+ *  CHANGENT PAS. `todoSpeichern` est un UPSERT : `todoFehler` refuse une
+ *  tâche sans titre et sans destinataire. On les repasse donc À L'IDENTIQUE —
+ *  c'est précisément ce qui garantit qu'un rattachement ne les réécrit pas.
+ *  Tout le reste (état, description, échéance, priorité) n'est pas nommé : la
+ *  règle de conservation du module le garde intact (« ce que l'appelant ne
+ *  NOMME pas est conservé »).
+ *
+ *  `null` quand on ne sait pas à QUOI rattacher, ou quand la tâche qu'on nous
+ *  passe n'a ni titre ni porteur : la porte la refuserait, et on ne fabrique
+ *  pas un renvoi qui ne passera pas. */
+export function berichtAufgabeVerweis(b, aufgabe) {
   const x = b || {};
-  const id = clean(aufgabeId);
-  if (!x.id || !id) return null;
+  const t = (typeof aufgabe === "string" ? { id: aufgabe } : aufgabe) || {};
+  const id = clean(t.id);
+  const titel = clean(t.titel);
+  if (!x.id || !id || !titel) return null;
+  if (!t.besitzerRolle && !t.besitzerId) return null;
   const ort = berichtOrt(x);
   return {
     id,
+    titel,
+    besitzerRolle: t.besitzerRolle || null,
+    besitzerId: t.besitzerId || null,
     refTabelle: "berichte",
     refId: x.id,
     ...(ort && ort.baustelle ? { baustelle: ort.baustelle } : {}),

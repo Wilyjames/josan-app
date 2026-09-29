@@ -48,7 +48,7 @@ export {
   // 29.09.2026 (D3) — ce que le lecteur unique montre : les deux champs
   // neufs, le texte entier en paragraphes, les deux histoires (lu ≠ traité),
   // la pièce refusée qui dit pourquoi et la tâche liée qui ne recopie rien.
-  BERICHT_FELDER_NEU, berichtOrt, berichtAbsaetze, berichtKennzahlen,
+  BERICHT_FELDER_NEU, berichtOrt, berichtText, berichtAbsaetze, berichtKennzahlen,
   istBerichtGelesen, istBerichtBearbeitet,
   berichtLeseHistorie, berichtBearbeitungsHistorie,
   BERICHT_ANLAGE_MAX, BERICHT_ANLAGE_TYPEN, anlageFehler, darfAnlageNachreichen,

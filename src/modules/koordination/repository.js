@@ -68,7 +68,7 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // 29.09.2026 - MISSION D3 (update 6) : les deux champs neufs du rapport
   // (Baustelle, Schicht), le complement date apres depot et sa cloche. La
   // porte ne recopie aucune de ces regles : elle les lit.
-  darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs,
+  darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
 } from "./logic.js";
 // ------------------------------------------------------------
 //  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
@@ -1072,7 +1072,9 @@ const kv = {
       : (alt && alt[feld] != null ? alt[feld] : null));
     const felder = {
       abteilung: b.abteilung, titel: clean(b.titel),
-      text: clean(b.text) || null, kennzahlen: b.kennzahlen || null,
+      // 29.09.2026 (D3) : `clean` ecrasait les retours a la ligne, donc les
+      // PARAGRAPHES. `berichtText` fait le meme nettoyage, ligne par ligne.
+      text: berichtText(b.text), kennzahlen: b.kennzahlen || null,
       periode: b.periode || "woche", datum: b.datum || isoDay(new Date()),
       autor: b.autor || null,
       baustelle: behalten("baustelle"), sid: behalten("sid"),

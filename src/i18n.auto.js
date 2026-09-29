@@ -23649,7 +23649,7 @@ export default {
     "kein Verschulden": "Kusur yok",
     "Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden": "İlgili çalışanlar — kusur daha sonra her biri için ayrı karara bağlanır",
     "Entscheidung und Note stimmen nicht überein": "Karar ile puan uyusmuyor",
-    "Schuldfrage entscheiden": "Kusuru karara bagla",
+    "Schuldfrage entscheiden": "Kusuru karara bağla",
     "Entscheidung zurücknehmen": "Kararı geri al",
     "Entscheidung zurückgenommen": "Karar geri alındı",
     "Begründung": "Gerekçe",

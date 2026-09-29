@@ -279,7 +279,10 @@ export default function BerichtLeser({
   };
   const aufgabeHaengen = async () => {
     if (!onAufgabeVerweis || !zielAufgabe) return;
-    const verweis = berichtAufgabeVerweis(b, zielAufgabe);
+    // La TÂCHE entière, pas son seul identifiant : `berichtAufgabeVerweis`
+    // repasse son titre tel quel, et c'est ce qui l'empêche d'être réécrit.
+    const ziel = (aufgaben || []).find((t) => t && t.id === zielAufgabe);
+    const verweis = berichtAufgabeVerweis(b, ziel);
     if (!verweis) return;
     try { await onAufgabeVerweis(verweis); setZielAufgabe(""); melde(""); }
     catch (e) { melde(tt(e && e.message ? e.message : "Keine Berechtigung")); }
