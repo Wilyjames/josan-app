@@ -410,6 +410,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur }) {
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
+                data-anker={`${D4_ANKER.koordination}-alle`}
                 title={tt("Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.")}>
                 {tt("Alle Entscheidungen")}</button>
             </div>}

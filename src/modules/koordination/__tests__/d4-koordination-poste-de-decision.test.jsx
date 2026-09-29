@@ -435,6 +435,14 @@ describe("⑤ le MÊME identifiant dans Koordination, Digest et Zahlen-Cockpit",
     expect(cockpit).toContain("Dokument(e) laufen ab oder sind abgelaufen");
   });
 
+  it("les deux zones du cockpit portent leur ancre du registre", () => {
+    const cockpit = rendreZahlenCockpit();
+    expect(cockpit).toContain(`data-anker="${D4_ANKER.digest}"`);
+    expect(cockpit).toContain(`data-anker="${D4_ANKER.kacheln}"`);
+    expect(cockpit).toContain(`data-anker="${D4_ANKER.digest}-zuerst"`);
+    expect(cockpit).toContain(`data-anker="${D4_ANKER.digest}-ausserhalb"`);
+  });
+
   it("monté sans monde, le cockpit dit que la file n'a pas été lue", () => {
     const html = rendreZahlenCockpit(null);
     expect(html).toContain("Die Warteschlange wurde nicht gelesen");

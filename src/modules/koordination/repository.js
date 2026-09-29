@@ -1314,11 +1314,13 @@ const _koordinationRepositoryRoh = {
   async berichtStatusSetzen(a) { return kv.berichtStatusSetzen(a); },
   async berichtGelesen(a) { return kv.berichtGelesen(a); },
   async berichtAnlageEntfernen(a) { return kv.berichtAnlageEntfernen(a); },
-  async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
   // 29.09.2026 · D4 — le registre des décisions nommées (F5) : fermer avec
-  // son motif, et le chemin de retour qui va avec.
+  // son motif, et le chemin de retour qui va avec. Rangées AVANT la porte de
+  // suppression, comme les autres portes d'écriture : `berichtLoeschen` est
+  // le seul geste irréversible de cette façade, et il ferme la liste.
   async entscheidungSchliessen(a) { return kv.entscheidungSchliessen(a); },
   async entscheidungZuruecknehmen(a) { return kv.entscheidungZuruecknehmen(a); },
+  async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.

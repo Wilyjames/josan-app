@@ -483,8 +483,11 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         </div>
       </section>
 
-      {/* Dashboards par Abteilung */}
-      <section className="sec">
+      {/* Dashboards par Abteilung.
+          29.09.2026 · D4 — l'ancre du registre de campagne est posée sur la
+          zone : une sonde d'écran ouvre cette section par son nom, pas par la
+          position d'un `nth-child`. */}
+      <section className="sec" data-anker={D4_ANKER.kacheln}>
         <div className="sec-h"><span className="sec-n">📊</span>
           <span className="sec-t">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
