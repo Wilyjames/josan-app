@@ -7861,6 +7861,11 @@ export default {
     // 29.09.2026 — Z1 · update 17 (clause 226) : les huit actes du Zeitbefund
     // au journal, les cinq catégories de correction, et le domaine de la matrice.
     "Anwesenheit vom Team gemeldet": "Présence signalée par l'équipe",
+    "Durchführung im Zeitbefund festgehalten": "Réalisation consignée dans le Zeitbefund",
+    "Qualifizierung der Anwesenheit zurückgenommen": "Qualification de la présence retirée",
+    "Abwesenheit zurückgenommen": "Absence retirée",
+    "Planzeiten als Ist zurückgenommen": "Heures du plan reprises comme réel, retirées",
+    "Anwesenheit gemeldet — bitte qualifizieren": "Présence signalée — à qualifier",
     "Anwesenheit qualifiziert": "Présence qualifiée",
     "Ist-Zeiten erfasst": "Heures réelles saisies",
     "Abwesenheit eingetragen": "Absence enregistrée",
@@ -15812,6 +15817,11 @@ export default {
     // 29.09.2026 — Z1 · update 17 (clause 226) : les huit actes du Zeitbefund
     // au journal, les cinq catégories de correction, et le domaine de la matrice.
     "Anwesenheit vom Team gemeldet": "Attendance reported by the team",
+    "Durchführung im Zeitbefund festgehalten": "Execution recorded in the Zeitbefund",
+    "Qualifizierung der Anwesenheit zurückgenommen": "Attendance qualification withdrawn",
+    "Abwesenheit zurückgenommen": "Absence withdrawn",
+    "Planzeiten als Ist zurückgenommen": "Planned times taken as actual, withdrawn",
+    "Anwesenheit gemeldet — bitte qualifizieren": "Attendance reported — please qualify",
     "Anwesenheit qualifiziert": "Attendance qualified",
     "Ist-Zeiten erfasst": "Actual hours recorded",
     "Abwesenheit eingetragen": "Absence recorded",
@@ -23763,6 +23773,11 @@ export default {
     // 29.09.2026 — Z1 · update 17 (clause 226) : les huit actes du Zeitbefund
     // au journal, les cinq catégories de correction, et le domaine de la matrice.
     "Anwesenheit vom Team gemeldet": "Ekip tarafından bildirilen mevcudiyet",
+    "Durchführung im Zeitbefund festgehalten": "Uygulama Zeitbefund'da kaydedildi",
+    "Qualifizierung der Anwesenheit zurückgenommen": "Mevcudiyet nitelendirmesi geri alındı",
+    "Abwesenheit zurückgenommen": "Devamsızlık geri alındı",
+    "Planzeiten als Ist zurückgenommen": "Plan saatlerinin gerçek olarak alınması geri alındı",
+    "Anwesenheit gemeldet — bitte qualifizieren": "Mevcudiyet bildirildi — lütfen nitelendirin",
     "Anwesenheit qualifiziert": "Mevcudiyet nitelendirildi",
     "Ist-Zeiten erfasst": "Gerçek saatler kaydedildi",
     "Abwesenheit eingetragen": "Devamsızlık kaydedildi",
@@ -31721,6 +31736,11 @@ export default {
     // 29.09.2026 — Z1 · update 17 (clause 226) : les huit actes du Zeitbefund
     // au journal, les cinq catégories de correction, et le domaine de la matrice.
     "Anwesenheit vom Team gemeldet": "Obecność zgłoszona przez zespół",
+    "Durchführung im Zeitbefund festgehalten": "Wykonanie zapisane w Zeitbefund",
+    "Qualifizierung der Anwesenheit zurückgenommen": "Kwalifikacja obecności wycofana",
+    "Abwesenheit zurückgenommen": "Nieobecność wycofana",
+    "Planzeiten als Ist zurückgenommen": "Godziny planu przyjęte jako rzeczywiste, wycofane",
+    "Anwesenheit gemeldet — bitte qualifizieren": "Obecność zgłoszona — proszę zakwalifikować",
     "Anwesenheit qualifiziert": "Obecność zakwalifikowana",
     "Ist-Zeiten erfasst": "Zapisano czas rzeczywisty",
     "Abwesenheit eingetragen": "Nieobecność zapisana",
@@ -39672,6 +39692,11 @@ export default {
     // 29.09.2026 — Z1 · update 17 (clause 226) : les huit actes du Zeitbefund
     // au journal, les cinq catégories de correction, et le domaine de la matrice.
     "Anwesenheit vom Team gemeldet": "Prezență raportată de echipă",
+    "Durchführung im Zeitbefund festgehalten": "Execuție consemnată în Zeitbefund",
+    "Qualifizierung der Anwesenheit zurückgenommen": "Calificarea prezenței retrasă",
+    "Abwesenheit zurückgenommen": "Absență retrasă",
+    "Planzeiten als Ist zurückgenommen": "Orele planificate preluate ca reale, retrase",
+    "Anwesenheit gemeldet — bitte qualifizieren": "Prezență raportată — vă rugăm să calificați",
     "Anwesenheit qualifiziert": "Prezență calificată",
     "Ist-Zeiten erfasst": "Ore reale înregistrate",
     "Abwesenheit eingetragen": "Absență înregistrată",

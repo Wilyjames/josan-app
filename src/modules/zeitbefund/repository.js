@@ -51,8 +51,12 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
+// 29.09 (Gate Sweep) : une Meldung d'absence est une décision qui attend sa
+// qualification — la cloche part vers l'Einsatzleitung, best-effort.
+import { notificationsRepository } from "../notifications/repository.js";
+import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
-import { ZEITBEFUND_KEY, ZEITBEFUND_QK, ZEITBEFUND_BEREICH, zeitbefundId,
+import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
 
@@ -256,6 +260,19 @@ const _roh = {
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal: "sakra" } });
+    // Une absence signalée attend sa qualification : l'Einsatzleitung reçoit
+    // la cloche (id déterministe : une seconde Meldung du même fait remplace
+    // la première). Best-effort — une cloche muette n'annule pas la Meldung.
+    if (st === "abwesend") {
+      try {
+        await notificationsRepository.sende({
+          an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig",
+          id: "zeitbefund:" + id,
+          titel: tt("Anwesenheit gemeldet — bitte qualifizieren"),
+          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+        });
+      } catch (e) { console.warn("[zeitbefund] notification", e); }
+    }
     invalidiere();
     return { id, status: st, grund: behaltenerGrund || null, quelle };
   },
@@ -453,6 +470,14 @@ const _roh = {
       z.quellen = { ...z.quellen, durchfuehrung: quelle };
       return z;
     });
+    // La porte appelée laisse SA ligne (domaine durchfuehrung) ; celle-ci
+    // laisse la sienne : la provenance du constat, que l'autre ne sait pas
+    // porter (n°158 : aucune écriture muette, même déléguée).
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_durchfuehrung",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: null, nachher: clean(status) || null, grund: clean(notiz) || null,
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null, name: name || null },
+      details: { kanal } });
     invalidiere();
     return { id, eintrag: ergebnis, quelle };
   },
@@ -501,7 +526,10 @@ const _roh = {
 
   /** Le « gesehen » d'une correction — chefin, teamleiter, master, et
    *  personne d'autre (clause 226). Un refus dit POURQUOI. */
-  async korrekturGesehen({ id, korrekturId, rolle, akteur } = {}) {
+  // Le nom dit ce que c'est : une MARQUE DE LECTURE (« als gelesen »), qui
+  // date ce qui est arrivé et ne décide rien — elle ne doit donc aucun chemin
+  // de retour (Gate Sweep, R5), et c'est au nom que le balayage le lit.
+  async korrekturAlsGelesen({ id, korrekturId, rolle, akteur } = {}) {
     const rFehler = gesehenFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     if (!id || !korrekturId) throw new Error(KORREKTUR_UNBEKANNT);
@@ -595,6 +623,123 @@ const _roh = {
     invalidiere();
     return { anzahl: gesetzt.length, gesetzt, uebersprungen };
   },
+
+  // ============================================================
+  //  LES CHEMINS DE RETOUR — Gate Sweep, contrôle RÜCKWEG (29.09.2026).
+  //  Ce qu'une porte POSE, une porte sœur le REPREND : avec un motif (une
+  //  rücknahme sans motif est une disparition), sous la même garde de droits
+  //  (`torWache("zeitbefund")`), la même serrure du mois clos, et sa propre
+  //  ligne de Verlauf. Rien n'est effacé en silence : ce qui est repris est
+  //  nommé dans le retour et au journal.
+  // ============================================================
+  /** Reprend une qualification : la case redevient « offen », sans motif —
+   *  la Meldung suivante repart de zéro, et le journal dit qui a repris. */
+  async qualifizierungZuruecknehmen({ sid, tag, person, ort, akteur, rolle, grund } = {}) {
+    if (!clean(grund)) throw new Error(RUECKNAHME_OHNE_GRUND);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
+    const k = ortSchluessel(ort);
+    let vorher = null;
+    if (k) {
+      const A = (await sGet("state:anwesen", {})) || {};
+      vorher = A[k] || null;
+      await spiegelEintrag("state:anwesen", k, null);
+    }
+    await zusatzSchreiben(id, (alt) => {
+      if (!alt) return null;
+      const z = { ...alt }; const q = { ...(z.quellen || {}) }; delete q.praesenz; z.quellen = q;
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifizierung_zurueck",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
+      nachher: "offen", grund: clean(grund),
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null },
+      details: null });
+    invalidiere();
+    return { id, status: "offen", vorher };
+  },
+
+  /** Reprend une absence posée par `abwesenheitEintragen` : l'Antrag du
+   *  bureau disparaît de la liste, les journées couvertes perdent leur
+   *  provenance. Un Antrag d'une AUTRE source (le circuit d'approbation) n'est
+   *  pas à cette porte : elle le refuse en le nommant. */
+  async abwesenheitZuruecknehmen({ antragId, akteur, rolle, grund } = {}) {
+    if (!clean(grund)) throw new Error(RUECKNAHME_OHNE_GRUND);
+    if (!antragId) throw new Error(ANTRAG_UNBEKANNT);
+    const listeVorher = await sGet("state:antraege", []);
+    const weg = (Array.isArray(listeVorher) ? listeVorher : [])
+      .find((a) => a && a.id === antragId && a.quelle === "buero") || null;
+    if (!weg) throw new Error(ANTRAG_UNBEKANNT);
+    await abschlussWachePruefen(await abschlussKontext({ tag: weg.von, rolle, grund }));
+    await sSeriell("state:antraege", async () => {
+      const frisch = await sGet("state:antraege", []);
+      const liste = Array.isArray(frisch) ? frisch : [];
+      await sSet("state:antraege", liste.filter((a) => !(a && a.id === antragId)));
+      return weg;
+    });
+    for (const t of tageZwischen(weg.von, weg.bis || weg.von)) {
+      const id = zeitbefundId({ tag: t, person: { name: weg.name } });
+      if (!id) continue;
+      await zusatzSchreiben(id, (alt) => {
+        if (!alt) return null;
+        const z = { ...alt }; const q = { ...(z.quellen || {}) }; delete q.abwesenheit; z.quellen = q;
+        return z;
+      });
+    }
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abwesenheit_zurueck",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: `${weg.typ} ${weg.von}–${weg.bis || weg.von}`, nachher: "—", grund: clean(grund),
+      ref: { name: weg.name, von: weg.von, bis: weg.bis || weg.von, antragId },
+      details: { art: weg.typ } });
+    invalidiere();
+    return weg;
+  },
+
+  /** Reprend des heures posées « nach Plan » — et SEULEMENT celles-là : une
+   *  Ist saisie par quelqu'un n'est jamais retirée par cette porte, elle est
+   *  nommée dans `uebersprungen`. */
+  async kastenNachPlanZuruecknehmen({ eintraege = [], akteur, rolle, grund } = {}) {
+    if (!clean(grund)) throw new Error(RUECKNAHME_OHNE_GRUND);
+    const liste = Array.isArray(eintraege) ? eintraege : [];
+    if (!liste.length) return { anzahl: 0, zurueck: [], uebersprungen: [] };
+    const Z = (await sGet(ZEITBEFUND_KEY, {})) || {};
+    const zurueck = [], uebersprungen = [];
+    for (const z of liste) {
+      if (!z || !z.ort) continue;
+      const name = clean(z.person && z.person.name);
+      const k = ortSchluessel(z.ort);
+      const id = zeitbefundId({ sid: z.sid, tag: z.tag, person: z.person });
+      const q = id && Z[id] && Z[id].quellen ? Z[id].quellen.ist : null;
+      if (!k || !q || q.kanal !== "nach_plan") {
+        uebersprungen.push({ name, grund: "nicht nach Plan gesetzt" });
+        continue;
+      }
+      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund });
+      if (kontext && !kontext.erlaubt) {
+        uebersprungen.push({ name, grund: kontext.fehler.join(" · ") });
+        continue;
+      }
+      await spiegelEintrag("state:ist", k, null);
+      await zusatzSchreiben(id, (alt) => {
+        if (!alt) return null;
+        const zz = { ...alt }; const qq = { ...(zz.quellen || {}) }; delete qq.ist; zz.quellen = qq;
+        return zz;
+      });
+      zurueck.push({ id, name });
+    }
+    if (zurueck.length) {
+      await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan_zurueck",
+        akteur: clean(akteur) || null, rolle: rolle || null,
+        vorher: String(zurueck.length), nachher: "—", grund: clean(grund),
+        ref: { anzahl: zurueck.length },
+        details: { uebersprungen: uebersprungen.length, namen: zurueck.map((g) => g.name) } });
+    }
+    invalidiere();
+    return { anzahl: zurueck.length, zurueck, uebersprungen };
+  },
 };
 
 /** Les jours ISO d'une période, bornes comprises. Plafonné à un an : une
@@ -623,6 +768,8 @@ export const ABWESENHEIT_VERDREHT =
 export const ABWESENHEIT_OHNE_ART =
   "Ohne Art ist die Abwesenheit nicht einzuordnen";
 export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
+export const RUECKNAHME_OHNE_GRUND = "Eine Rücknahme braucht einen Grund";
+export const ANTRAG_UNBEKANNT = "Diesen Abwesenheits-Eintrag des Büros gibt es nicht";
 
 // ------------------------------------------------------------
 //  LA PORTE. UNE SEULE entrée de matrice pour les sept commandes
@@ -632,5 +779,8 @@ export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
 // ------------------------------------------------------------
 export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
   nurLesen: ["list"],
-  wache: torWache(ZEITBEFUND_BEREICH),
+  // Le domaine s'écrit EN CLAIR : le Gate Sweep ne reconnaît la garde que par
+  // son littéral (`wachenVon`, scripts/v10/gardes/gate-sweep.mjs) — passé par
+  // la constante, huit portes se lisaient « sans contrôle de droit » (29.09).
+  wache: torWache("zeitbefund"),
 });

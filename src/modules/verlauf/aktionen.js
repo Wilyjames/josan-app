@@ -902,6 +902,12 @@ export const AKTION_LABEL = {
   zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
   zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
+  // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
+  // Zeitbefund, et les trois chemins de retour que les portes doivent.
+  zeitbefund_durchfuehrung: "Durchführung im Zeitbefund festgehalten",
+  zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
+  zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
+  zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

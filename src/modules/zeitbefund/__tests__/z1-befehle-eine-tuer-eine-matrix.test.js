@@ -283,10 +283,10 @@ describe("Z1 ③ une correction sans catégorie n'est pas une correction", () =>
     const id = zeitbefundId({ sid: SID, person: { name: NORA } });
     for (const r of ["lohn", "einsatzleiter", "lnb", "verwaltung"]) {
       // Un refus après l'autre, et l'ordre importe : chacun doit échouer seul.
-      await expect(zeitbefundRepository.korrekturGesehen({ id, korrekturId: korr.id,
+      await expect(zeitbefundRepository.korrekturAlsGelesen({ id, korrekturId: korr.id,
         rolle: r, akteur: r })).rejects.toThrow(/gesehen/);
     }
-    const vu = await zeitbefundRepository.korrekturGesehen({ id, korrekturId: korr.id,
+    const vu = await zeitbefundRepository.korrekturAlsGelesen({ id, korrekturId: korr.id,
       rolle: "teamleiter", akteur: "TL (erfunden)" });
     expect(vu.gesehen).toMatchObject({ von: "TL (erfunden)", rolle: "teamleiter" });
     const ligne = (await eventlog()).find((e) => e.aktion === "zeitbefund_korrektur_gesehen");
@@ -294,7 +294,7 @@ describe("Z1 ③ une correction sans catégorie n'est pas une correction", () =>
   });
 
   it("une correction inconnue est refusée — et rien n'est inventé pour la trouver", async () => {
-    await expect(zeitbefundRepository.korrekturGesehen({ id: "s:x|p:y",
+    await expect(zeitbefundRepository.korrekturAlsGelesen({ id: "s:x|p:y",
       korrekturId: "nie-gesehen", rolle: "master" })).rejects.toThrow(/Korrektur/);
   });
 });
@@ -453,10 +453,93 @@ describe("Z1 · index.js rend toute l'API nommée, et elle est complète", () =>
       "GESEHEN_ROLLEN", "ZEITBEFUND_QK"]) expect(Array.isArray(M[n]), n).toBe(true);
     for (const n of ["PRAESENZ_META", "ALTE_LESER", "zeitbefundRepository"])
       expect(M[n], n).toBeTypeOf("object");
-    // Les sept commandes de la clause 226, par leur nom.
+    // Les sept commandes de la clause 226, par leur nom — plus, depuis le
+    // 29.09 (Gate Sweep, RÜCKWEG), les trois chemins de retour et la marque de
+    // lecture sous son nom de marque (`korrekturAlsGelesen`).
     for (const p of ["melden", "qualifizieren", "istSetzen", "abwesenheitEintragen",
-      "durchfuehrungSetzen", "korrigieren", "kastenNachPlan", "korrekturGesehen", "list"])
+      "durchfuehrungSetzen", "korrigieren", "kastenNachPlan", "korrekturAlsGelesen", "list",
+      "qualifizierungZuruecknehmen", "abwesenheitZuruecknehmen", "kastenNachPlanZuruecknehmen"])
       expect(M.zeitbefundRepository[p], p).toBeTypeOf("function");
     expect(M.ZEITBEFUND_BEREICH, "le domaine de la matrice").toBe("zeitbefund");
+  });
+});
+
+// ============================================================
+//  29.09.2026 — LES CHEMINS DE RETOUR (Gate Sweep, contrôle RÜCKWEG).
+//  Ce qu'une porte pose, une porte sœur le reprend : avec un MOTIF, sous la
+//  même garde, et avec sa propre ligne. Mesuré par l'EFFET dans le magasin.
+// ============================================================
+describe("Z1 · ce qu'une porte pose, une porte sœur le reprend — avec motif", () => {
+  const AKTEUR = "Einsatzleitung (erfunden)";
+  const nachPlan = () => [
+    { sid: SID, tag: MONTAG_ISO, person: { name: NORA }, ort: ORT, von: "06:00", bis: "14:00", planNetto: 480 },
+    { sid: SID + "-2", tag: MONTAG_ISO, person: { name: TOMASZ }, ort: ORT2, von: "06:00", bis: "14:00", planNetto: 480 },
+  ];
+
+  it("une qualification reprise : la case redevient offen, la provenance tombe, la ligne dit qui et pourquoi", async () => {
+    await zeitbefundRepository.qualifizieren({ sid: SID, tag: MONTAG_ISO,
+      person: { name: NORA }, ort: ORT, status: "anwesend", akteur: AKTEUR });
+    expect((await anwesen())[K].st).toBe("anwesend");
+    // sans motif : refusé, et rien ne bouge
+    await expect(zeitbefundRepository.qualifizierungZuruecknehmen({ sid: SID, tag: MONTAG_ISO,
+      person: { name: NORA }, ort: ORT, akteur: AKTEUR })).rejects.toThrow(/Grund/);
+    expect((await anwesen())[K].st).toBe("anwesend");
+    const r = await zeitbefundRepository.qualifizierungZuruecknehmen({ sid: SID, tag: MONTAG_ISO,
+      person: { name: NORA }, ort: ORT, akteur: AKTEUR, grund: "Verwechslung der Person" });
+    expect(r.status).toBe("offen");
+    expect((await anwesen())[K]).toBeUndefined();
+    const id = zeitbefundId({ sid: SID, tag: MONTAG_ISO, person: { name: NORA } });
+    expect((await sidecar())[id].quellen.praesenz).toBeUndefined();
+    const ligne = (await eventlog()).find((e) => e.aktion === "zeitbefund_qualifizierung_zurueck");
+    expect(ligne).toMatchObject({ vorher: "anwesend", nachher: "offen", grund: "Verwechslung der Person" });
+  });
+
+  it("une absence reprise : l'Antrag du bureau disparaît, les journées perdent leur provenance, la ligne le dit", async () => {
+    await zeitbefundRepository.abwesenheitEintragen({ person: { name: NORA },
+      von: "2026-09-22", bis: "2026-09-24", art: "urlaub", akteur: AKTEUR, kanal: "lohn" });
+    const [antrag] = await sGet("state:antraege", []);
+    await expect(zeitbefundRepository.abwesenheitZuruecknehmen({ antragId: antrag.id, akteur: AKTEUR }))
+      .rejects.toThrow(/Grund/);
+    await expect(zeitbefundRepository.abwesenheitZuruecknehmen({ antragId: "gibt-es-nicht",
+      akteur: AKTEUR, grund: "falsch erfasst" })).rejects.toThrow(/gibt es nicht/);
+    const weg = await zeitbefundRepository.abwesenheitZuruecknehmen({ antragId: antrag.id,
+      akteur: AKTEUR, grund: "falsch erfasst" });
+    expect(weg.id).toBe(antrag.id);
+    expect(await sGet("state:antraege", [])).toEqual([]);
+    const S = await sidecar();
+    for (const t of ["2026-09-22", "2026-09-23", "2026-09-24"]) {
+      const id = zeitbefundId({ tag: t, person: { name: NORA } });
+      expect(S[id].quellen.abwesenheit, "le " + t).toBeUndefined();
+    }
+    const ligne = (await eventlog()).find((e) => e.aktion === "zeitbefund_abwesenheit_zurueck");
+    expect(ligne).toMatchObject({ vorher: "urlaub 2026-09-22–2026-09-24", nachher: "—", grund: "falsch erfasst" });
+  });
+
+  it("les heures reprises du plan se retirent — et SEULEMENT elles : une Ist saisie par quelqu'un reste", async () => {
+    await zeitbefundRepository.kastenNachPlan({ bestaetigt: true, eintraege: nachPlan(), akteur: AKTEUR });
+    expect(Object.keys(await istZeiten())).toHaveLength(2);
+    // Nora corrige sa journée à la main : ce n'est plus « nach Plan ».
+    await zeitbefundRepository.istSetzen({ sid: SID, tag: MONTAG_ISO,
+      person: { name: NORA }, ort: ORT, von: "06:00", bis: "15:20", akteur: AKTEUR });
+    await expect(zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: nachPlan(), akteur: AKTEUR }))
+      .rejects.toThrow(/Grund/);
+    const r = await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: nachPlan(),
+      akteur: AKTEUR, grund: "der Kasten fiel aus" });
+    expect(r.anzahl).toBe(1);
+    expect(r.uebersprungen).toEqual([{ name: NORA, grund: "nicht nach Plan gesetzt" }]);
+    const I = await istZeiten();
+    expect(I[K].bis, "la mesure de Nora a résisté").toBe("15:20");
+    expect(I[eKey(TAG, 0, 0, 1)], "les heures du plan de Tomasz sont reprises").toBeUndefined();
+    const S = await sidecar();
+    expect(S[zeitbefundId({ sid: SID + "-2", tag: MONTAG_ISO, person: { name: TOMASZ } })].quellen.ist).toBeUndefined();
+    expect(S[zeitbefundId({ sid: SID, tag: MONTAG_ISO, person: { name: NORA } })].quellen.ist.kanal).toBe("einsatzleiter");
+    const ligne = (await eventlog()).find((e) => e.aktion === "zeitbefund_nach_plan_zurueck");
+    expect(ligne).toMatchObject({ vorher: "1", nachher: "—", grund: "der Kasten fiel aus" });
+  });
+
+  it("les quatre codes d'action neufs portent leur libellé", () => {
+    for (const a of ["zeitbefund_durchfuehrung", "zeitbefund_qualifizierung_zurueck",
+      "zeitbefund_abwesenheit_zurueck", "zeitbefund_nach_plan_zurueck"])
+      expect(AKTION_LABEL[a], a).toBeTypeOf("string");
   });
 });
