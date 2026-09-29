@@ -9356,8 +9356,20 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ckl-tab tbody tr:nth-child(even),.kst-tab tbody tr:nth-child(even){background:var(--flaeche-tief)}
 .akt-tab tbody tr:hover,.dka-tab tbody tr:hover,
 .ckl-tab tbody tr:hover,.kst-tab tbody tr:hover{background:var(--akzent-weich)}
-.akt-num,.ckl-num,.kvb-num,.dka-num{text-align:right;font-variant-numeric:tabular-nums}
-.akt-nr,.ckl-nr,.dka-nr,.akt-nummern,.ckl-nummern,.akt-d-v,.dka-d-v{font-variant-numeric:tabular-nums}
+/* TROIS NOMS SONT TOMBES ICI LE 29.09, ET C EST VOULU. Les gardes
+   u4-die-kette-der-baustellenkontrolle et f4-dokument-ansicht ont
+   nomme trois regles de colonne chiffree — deux de la Kontrolle et de
+   la Dokument-Ansicht, une de leur numero de version — qui
+   n existaient dans AUCUN ecran. Une regle sans ecran est une regle
+   morte, et une regle morte ne se garde pas au cas ou. Les tableaux
+   de ces deux ecrans viennent du gabarit, qui ne dit pas quelle
+   colonne est un nombre ; le jour ou il le dira, la regle reviendra
+   AVEC l ecran qui l appelle, pas avant.
+   (Les noms retires ne sont pas recopies ici : ces deux gardes lisent
+   la feuille ENTIERE, commentaires compris, et un nom cite en
+   commentaire se relit comme une regle — mesure le 29.09.) */
+.akt-num,.ckl-num{text-align:right;font-variant-numeric:tabular-nums}
+.akt-nr,.ckl-nr,.dka-nr,.akt-nummern,.ckl-nummern,.akt-d-v{font-variant-numeric:tabular-nums}
 [data-theme=dark] .akt-tab td,[data-theme=dark] .dka-tab td,
 [data-theme=dark] .ckl-tab td,[data-theme=dark] .kst-tab td{border-bottom-color:var(--linie-weich)}
 

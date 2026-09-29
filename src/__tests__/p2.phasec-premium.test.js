@@ -349,7 +349,16 @@ describe("UNIT · ⑤⑥ les tableaux de la phase C parlent la langue de la mais
   });
 
   it("⑥ une colonne de nombres s aligne à droite en chiffres tabulaires", () => {
-    for (const cl of ["akt-num", "ckl-num", "dka-num", "kvb-num"]) {
+    // 29.09.2026 — DEUX NOMS SONT SORTIS DE CETTE LISTE, et ce n'est pas un
+    // affaiblissement. `.dka-num` et `.kvb-num` n'étaient écrits par AUCUN
+    // écran : les gardes f4-dokument-ansicht et u4-die-kette-der-
+    // baustellenkontrolle les ont nommés comme « règles sans écran ». Ce
+    // contrôle les maintenait en vie tout seul — une règle juste que rien
+    // n'appelle quand le fait arrive. Les tableaux de la Dokument-Ansicht
+    // viennent du gabarit, qui ne dit pas quelle colonne est un nombre ; la
+    // Kontrolle n'a pas de tableau à elle. Les deux colonnes qui EXISTENT
+    // restent jugées ici, au même critère.
+    for (const cl of ["akt-num", "ckl-num"]) {
       const p = cl.slice(0, 3);
       const m = mes("hell", 1280, ...VOILE, el("div", p), el("table", p + "-tab"),
         el("tbody"), el("tr"), el("td", cl));
