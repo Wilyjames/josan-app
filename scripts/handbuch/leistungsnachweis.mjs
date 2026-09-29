@@ -136,7 +136,7 @@ function regelnSeite(mode, mat, gabarit) {
     <table>
       <tr><th style="width:26%">Feld</th><th style="width:30%">Quelle</th><th>Regel</th></tr>
       <tr><td>Vorlage</td><td>Kunde der Baustelle</td><td>DB InfraGO AG → Vorlage Infrago. FWD oder FSG → Vorlage Tagesnachweis/Protokoll (FWD). Bei FSG steht als Auftragnehmer <b>FSG GmbH</b> statt Josan GmbH. Die Vorlage wird nie verändert: gleicher Kopf, gleiche Spalten, gleiche Legende.</td></tr>
-      <tr><td>Kopf (Baustelle, A-Nummer, Ort, Monat/Jahr${mat.kopfExtra})</td><td>Stammdaten der Baustelle</td><td>Ein Nachweis je Baustelle und Monat. ${mat.kopfRegel}</td></tr>
+      <tr><td>Kopf (Baustelle, A-Nummer, Ort, Monat/Jahr${mat.kopfExtra})</td><td>Stammdaten der Baustelle</td><td>Ein Nachweis je Baustelle, für ihren gesamten Leistungszeitraum (auch über mehrere Tage oder Wochen; Monat/Jahr = der Monat des Leistungszeitraums, bei zwei Monaten beide). ${mat.kopfRegel}</td></tr>
       <tr><td>Nachweis-Nr.</td><td>Büro</td><td>Bleibt leer, wird vom Büro vergeben.</td></tr>
       <tr><td>Tag, Datum, Mitarbeiter, Position</td><td>Bestätigte Schichten</td><td>Ein Mitarbeiter je Zeile, Sakra zuerst; ${mat.datumRegel}</td></tr>
       <tr><td>von, bis, Pause</td><td>Schicht (Beginn, Ende)</td><td>Pause 30 Min. bis 10 Std., 60 Min. darüber.</td></tr>
