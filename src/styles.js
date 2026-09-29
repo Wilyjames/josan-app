@@ -9201,8 +9201,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  list-style:none;user-select:none;border-bottom:1px solid transparent;
  transition:background var(--tr-fix),border-color var(--tr-fix)}
 .nw-sek-kopf::-webkit-details-marker{display:none}
+/* Le chevron prend currentColor et NON un jeton de texte : la charte 4B veut
+   qu un jeton de texte ne peigne que du texte, et ce triangle est peint par
+   des bordures. currentColor suit l encre de la tete, donc il suit aussi le
+   theme, sans qu une regle sombre ait a exister. */
 .nw-sek-kopf::before{content:"";flex:0 0 auto;width:0;height:0;
- border-left:5px solid var(--tx-muted);border-top:4px solid transparent;
+ border-left:5px solid currentColor;border-top:4px solid transparent;
  border-bottom:4px solid transparent;transition:transform var(--tr-fix)}
 .nw-sek[open]>.nw-sek-kopf::before{transform:rotate(90deg)}
 .nw-sek[open]>.nw-sek-kopf{border-bottom-color:var(--linie-weich)}
@@ -9263,7 +9267,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
  border-radius:var(--r-s);min-width:0}
 .nw-kopf-vor b{color:var(--tinte);font-weight:var(--fw-stark)}
-.nw-vor .nw-bem{white-space:normal;max-width:34ch;overflow-wrap:anywhere;
+/* La remarque revient a la ligne entre les MOTS (break-word) et non n importe
+   ou (anywhere) : « 8 x Sh2 (6 bestellt, 2 zusätzlich) » se lit, et le banc
+   v10.ein-wort-bricht-nicht-in-der-mitte reserve « anywhere » aux douze regles
+   qui portent un jeton insecable. */
+.nw-vor .nw-bem{white-space:normal;max-width:34ch;overflow-wrap:break-word;
  line-height:var(--lh-text)}
 .nw-offen-liste{margin:0;padding:0;list-style:none;display:flex;
  flex-direction:column;gap:var(--sp-1);min-width:0}
