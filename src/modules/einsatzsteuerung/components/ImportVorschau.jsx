@@ -189,6 +189,7 @@ export default function ImportVorschau({
           </div>
         )}
         <button className="btn-prim iv-ok" disabled={!bereit}
+          title={!bereit ? tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.") : ""}
           onClick={() => typeof onBestaetigen === "function" && onBestaetigen({ ...entscheidungen })}>
           {tt("Import bestätigen")}
         </button>
