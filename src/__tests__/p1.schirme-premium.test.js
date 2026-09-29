@@ -37,7 +37,12 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { css } from "../styles.js";
+// FS_SKALA : l echelle typographique de la maison, en pixels. Le resolveur
+// hors ligne ne lit pas `:root` (il n a pas d element racine a quoi
+// l accrocher), donc `var(--fs-sm)` lui reste tel quel. Comparer deux
+// tailles demande la table qui les definit, et c est celle-ci — la source
+// que la feuille elle-meme emploie, pas une copie ecrite dans le banc.
+import { css, FS_SKALA } from "../styles.js";
 import { resolveur, kontrast, ohneKommentare, HEX_SEUL } from "./_kaskade.js";
 
 const SRC = path.resolve(process.cwd(), "src");
@@ -449,6 +454,130 @@ describe("UNIT · ecran 3 — la PORTE de l Import-Vorschau", () => {
         expect(R.wert(m, "border-radius", t)).not.toBeNull();
       }
     }
+  });
+});
+
+// ------------------------------------------------------------------
+//  29.09.2026, reprise P1 — LES SEPT CLASSES QUE LE BANC DE RENDU A
+//  TROUVEES ECRITES ET NON DECLAREES. Les DECLARER ne suffit pas : une
+//  regle qui ne resout rien est la meme maladie que la classe absente,
+//  avec un nom rassurant en plus. Chacune est donc MESUREE ici, a la
+//  place exacte ou l ecran la pose, et chacune porte son temoin.
+// ------------------------------------------------------------------
+describe("UNIT · les sept classes qui n obtenaient rien (mesure 11)", () => {
+  const sdZeile = (cls, feuille) => [el("section", ["sd"]), el("div", ["sd-zeile", cls]), feuille];
+
+  it("une case de contact VIDE cesse de prendre sa gouttiere — et une case pleine la garde", () => {
+    for (const t of THEMEN) for (const b of BREITEN) {
+      const vide = messen(t, b, ...sdZeile("sd-kontakt", el("span", ["sd-wert"], ["empty"])));
+      const pleine = messen(t, b, ...sdZeile("sd-kontakt", el("span", ["sd-wert"])));
+      expect(R.wert(vide, "display", t), t + " " + b).toBe("none");
+      expect(R.wert(pleine, "display", t), "une case pleine reste visible").not.toBe("none");
+    }
+  });
+
+  it("la provenance et la portee ne se coupent plus au milieu d un mot", () => {
+    for (const t of THEMEN) for (const b of BREITEN) {
+      for (const cls of ["sd-quelle", "sd-geltung"]) {
+        const m = messen(t, b, el("section", ["sd"]), el("div", ["sd-zeile"]),
+          el("span", ["wchip", "slate", cls]));
+        expect(R.wert(m, "white-space", t), cls + " " + t + " " + b).toBe("nowrap");
+        expect(R.wert(m, "flex", t), cls).toBe("0 0 auto");
+      }
+    }
+  });
+
+  it("…et au telephone elles ne deviennent pas des bandeaux", () => {
+    // A cette largeur la ronde d origine passe la ligne en colonne et
+    // etire chacun de ses enfants (align-items:stretch). Une pastille de
+    // provenance sur 375 px de large se lit comme un titre.
+    for (const t of THEMEN) {
+      for (const cls of ["sd-quelle", "sd-geltung"]) {
+        const m = messen(t, 375, el("section", ["sd", "sd-telefon"]), el("div", ["sd-zeile"]),
+          el("span", ["wchip", "slate", cls]));
+        expect(R.wert(m, "align-self", t), cls + " " + t).toBe("flex-start");
+        expect(R.wert(m, "width", t), cls + " " + t).toBe("auto");
+      }
+      // TEMOIN : au bureau, la regle du telephone ne s applique pas.
+      const large = messen(t, 1280, el("section", ["sd"]), el("div", ["sd-zeile"]),
+        el("span", ["wchip", "slate", "sd-quelle"]));
+      expect(R.wert(large, "align-self", t)).toBeNull();
+    }
+  });
+
+  it("l heure et la personne d une Einweisung se lisent comme des notes, pas comme le statut", () => {
+    for (const t of THEMEN) for (const b of BREITEN) {
+      const m = messen(t, b, ...sdZeile("sd-einweisung", el("span", ["sd-wert"])));
+      // La mesure est en PIXELS, pas en nom de jeton : la feuille cite
+      // --t-klein, qui cite --fs-sm, et comparer des noms ferait rougir une
+      // regle qui gagne pourtant la cascade. Ce qui compte est que la note
+      // soit plus petite que le texte de la meme ligne, et de combien.
+      const taille = (v) => {
+        const n = /^var\((--fs-[\w-]+)\)$/.exec(String(v).trim());
+        return n ? FS_SKALA[n[1]] : null;
+      };
+      expect(R.durch(m, "font-size"), t + " " + b).toBe(".sd-einweisung .sd-wert");
+      const note = taille(R.wert(m, "font-size", t));
+      const texte = taille(R.wert(messen(t, b, ...sdZeile("sd-kontakt", el("span", ["sd-wert"]))),
+        "font-size", t));
+      expect(note, t + " " + b + " : la note doit etre mesurable").toBeGreaterThan(0);
+      expect(texte, t + " " + b + " : le texte aussi").toBeGreaterThan(0);
+      expect(note, t + " " + b + " note " + note + " px vs texte " + texte + " px").toBeLessThan(texte);
+      // …et elles restent LISIBLES : une note n est pas un texte efface.
+      const fond = R.wert(messen(t, b, el("section", ["sd"])), "background", t);
+      const encre = R.wert(m, "color", t);
+      expect(HEX_SEUL.test(fond) && HEX_SEUL.test(encre),
+        t + " fond " + fond + " encre " + encre).toBe(true);
+      expect(kontrast(encre, fond), t + " " + encre + " sur " + fond).toBeGreaterThanOrEqual(SEUIL);
+    }
+  });
+
+  it("les trois choix d une propriete gardent leur taille, quelle que soit la societe", () => {
+    for (const t of THEMEN) for (const b of BREITEN) {
+      const m = messen(t, b, ...sdZeile("sd-eigentum", el("button", ["chip-pick"])));
+      expect(R.wert(m, "flex", t), t + " " + b).toBe("0 0 auto");
+    }
+  });
+
+  it("l auteur et l heure d une remarque tiennent sur une ligne", () => {
+    for (const t of THEMEN) for (const b of BREITEN) {
+      const m = messen(t, b, ...sdZeile("sd-bemerkung", el("span", ["sd-wert", "sd-mini"])));
+      expect(R.wert(m, "white-space", t), t + " " + b).toBe("nowrap");
+      expect(R.wert(m, "flex", t)).toBe("0 0 auto");
+    }
+  });
+
+  it("« Ignorieren » prend le bout de la ligne au bureau, et rien au telephone", () => {
+    for (const t of THEMEN) {
+      const bureau = messen(t, 1280, el("section", ["iv"]), el("div", ["iv-zeile"]),
+        el("div", ["iv-ziele"]), el("button", ["chip-pick", "iv-ignorieren"]));
+      expect(R.wert(bureau, "margin-inline-start", t), t).toBe("auto");
+      // Au telephone les sept boutons sont deja en colonne : une marge
+      // automatique n y separe plus rien, elle decalerait sans rien dire.
+      const tel = messen(t, 375, el("section", ["iv", "iv-telefon"]), el("div", ["iv-zeile"]),
+        el("div", ["iv-ziele"]), el("button", ["chip-pick", "iv-ignorieren"]));
+      expect(R.wert(tel, "margin-inline-start", t), t).toBe("0");
+      // TEMOIN : un bouton de cible ORDINAIRE n a jamais cette marge.
+      const autre = messen(t, 1280, el("section", ["iv"]), el("div", ["iv-zeile"]),
+        el("div", ["iv-ziele"]), el("button", ["chip-pick"]));
+      expect(R.wert(autre, "margin-inline-start", t)).toBeNull();
+    }
+  });
+
+  it("l erreur de l Import-Vorschau se lit comme celle du panneau, dans les deux themes", () => {
+    const lus = {};
+    for (const t of THEMEN) {
+      const m = messen(t, 1280, el("section", ["iv"]), el("div", ["iv-fehler"]));
+      const fond = R.wert(m, "background", t);
+      const encre = R.wert(m, "color", t);
+      expect(HEX_SEUL.test(fond) && HEX_SEUL.test(encre), t).toBe(true);
+      expect(kontrast(encre, fond), t + " " + encre + " sur " + fond).toBeGreaterThanOrEqual(SEUIL);
+      expect(R.wert(m, "border-left", t)).toContain("var(--st-gefahr)");
+      lus[t] = fond + "/" + encre;
+    }
+    // Le theme traverse : les deux lectures DIFFERENT. C est tout le
+    // defaut que .sd-fehler portait, et .iv-fehler ne doit pas le reprendre.
+    expect(lus.hell).not.toBe(lus.dunkel);
   });
 });
 
