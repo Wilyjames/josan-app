@@ -3,6 +3,18 @@ export default {
   "fr": {
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
+  // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
+  // Vorschau — lecture en vol, lecture absente, classeur vide — et les
+  // trois motifs de refus du Schicht-Detail. Un motif qui reste allemand
+  // ne sert à rien : celui qui lit le refus est justement celui qui doit
+  // savoir quoi faire ensuite.
+    "Die Datei wird gelesen …": "Lecture du fichier en cours …",
+    "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Le fichier est encore en cours de lecture — d'ici là il n'y a rien à confirmer.",
+    "Ein Hinweis braucht einen Text.": "Une consigne demande un texte.",
+    "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Un contact demande au moins un nom ou un numéro de téléphone.",
+    "Eine Bemerkung braucht einen Text.": "Une remarque demande un texte.",
+    "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Aucun fichier lu pour l'instant — il n'y a rien à confirmer.",
+    "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Aucun fichier lu pour l'instant — rien n'est dit ici du classeur, parce que rien n'a encore été lu.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -7968,6 +7980,15 @@ export default {
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
+  // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
+  // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei wird gelesen …": "Reading the file …",
+    "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "The file is still being read — until then there is nothing to confirm.",
+    "Ein Hinweis braucht einen Text.": "A note needs a text.",
+    "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "A contact needs at least a name or a phone number.",
+    "Eine Bemerkung braucht einen Text.": "A remark needs a text.",
+    "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "No file read yet — there is nothing to confirm.",
+    "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "No file read yet — nothing is said here about the workbook, because nothing has been read yet.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -15924,6 +15945,15 @@ export default {
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
+  // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
+  // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei wird gelesen …": "Dosya okunuyor …",
+    "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Dosya hâlâ okunuyor — o zamana kadar onaylanacak bir şey yok.",
+    "Ein Hinweis braucht einen Text.": "Bir uyarı bir metin gerektirir.",
+    "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Bir kişi kaydı en az bir ad ya da bir telefon numarası gerektirir.",
+    "Eine Bemerkung braucht einen Text.": "Bir not bir metin gerektirir.",
+    "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Henüz hiçbir dosya okunmadı — onaylanacak bir şey yok.",
+    "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Henüz hiçbir dosya okunmadı — burada dosya hakkında bir şey yazmıyor, çünkü henüz hiçbir şey okunmadı.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -23880,6 +23910,15 @@ export default {
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
+  // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
+  // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei wird gelesen …": "Trwa wczytywanie pliku …",
+    "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Plik jest jeszcze wczytywany — do tego czasu nie ma czego potwierdzać.",
+    "Ein Hinweis braucht einen Text.": "Wskazówka wymaga treści.",
+    "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Kontakt wymaga co najmniej nazwiska albo numeru telefonu.",
+    "Eine Bemerkung braucht einen Text.": "Uwaga wymaga treści.",
+    "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Nie wczytano jeszcze żadnego pliku — nie ma czego potwierdzać.",
+    "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Nie wczytano jeszcze żadnego pliku — nie ma tu nic o skoroszycie, bo nic jeszcze nie zostało wczytane.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -31843,6 +31882,15 @@ export default {
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
+  // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
+  // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei wird gelesen …": "Fișierul se citește …",
+    "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Fișierul este încă în curs de citire — până atunci nu există nimic de confirmat.",
+    "Ein Hinweis braucht einen Text.": "O indicație are nevoie de un text.",
+    "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Un contact are nevoie cel puțin de un nume sau de un număr de telefon.",
+    "Eine Bemerkung braucht einen Text.": "O observație are nevoie de un text.",
+    "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Niciun fișier citit încă — nu există nimic de confirmat.",
+    "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Niciun fișier citit încă — aici nu se spune nimic despre registru, pentru că nu s-a citit încă nimic.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la

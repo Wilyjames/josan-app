@@ -9372,6 +9372,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    deux lignes ne font que la rendre insensible a l ordre de la feuille
    pour les deux tableaux de ce lot. */
 .iv-tbl td.num,.iv-tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+/* 3.6 · LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE. Le squelette de P0
+   (.skel-karte, .skel-z, et le balayage qui s arrete deja sous
+   prefers-reduced-motion) porte la carte, les barres et les deux themes ;
+   ces deux declarations ne font que lui donner sa place dans la colonne,
+   a l endroit exact ou le tableau des comptes apparaitra. Aucun jeton
+   neuf, aucune couleur : un ecran qui attend ne doit pas changer de
+   maison pendant qu il attend. */
+.iv-laedt{margin:var(--sp-3) 0;gap:var(--sp-2)}
+.iv-laedt .hint{margin-bottom:var(--sp-1)}
 
 /* -- 4 · MATERIAL ET SES BOX, KOMBINATIONEN — les tableaux de saisie
       (mesures 8, 9 et 10). -- */
@@ -9421,6 +9430,61 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .tbl td.c input[type=checkbox]{width:20px;height:20px;accent-color:var(--akzent);cursor:pointer}
 .tbl td.c input[type=checkbox]:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 
+/* -- 5 · LES SEPT CLASSES QUE CES DEUX PANNEAUX ECRIVENT ET QUE LA
+      FEUILLE NE DECLARAIT NULLE PART (mesure 11, trouvee par le banc de
+      RENDU du 29.09 — p1.schirme-rendu.test.js).
+
+   COMMENT ELLES SONT SORTIES DE L OMBRE. Le banc de cascade lit la
+   FEUILLE : il ne peut pas savoir qu une classe est ecrite quelque part.
+   Le banc de rendu resout les deux composants, ramasse toute classe
+   qu ils emettent aux deux largeurs et la confronte a la feuille. Sept
+   sont revenues sans declaration : .sd-kontakt, .sd-eigentum,
+   .sd-einweisung, .sd-bemerkung, .sd-geltung, .sd-quelle et
+   .iv-ignorieren — le meme defaut que .k2-zusatz (mesure 2), sept fois.
+   Une classe ecrite et non declaree ne rougit nulle part : l ecran
+   s affiche, rien ne casse, et le nom ment sur ce qu il fait.
+
+   CE QUE CHACUNE FAIT MAINTENANT, ET POURQUOI. Aucune n est une regle de
+   remplissage posee pour faire taire un banc : chacune repond a une chose
+   que la structure de l ecran produit vraiment. -- */
+/* 5.1 · UNE CASE VIDE NE PREND PLUS SA PLACE. La ligne de contact rend
+   quatre valeurs — nom, telephone, lieu, heure — et l ecran ecrit un
+   <span> MEME quand la valeur manque (le lieu, l heure). Dans une ligne en
+   flex avec une gouttiere, un span vide se paie quand meme : un contact
+   qui n a qu un nom et un numero porte deux trous de la largeur d une
+   gouttiere, et l oeil y cherche une colonne qui n existe pas. Rien n est
+   cache ici : un span vide ne porte aucune information. */
+.sd-kontakt .sd-wert:empty{display:none}
+/* 5.2 · LA PROVENANCE ET LA PORTEE SONT DES MARQUES, PAS DES VALEURS.
+   « Importiert » et « Nur diese Schicht » disent d ou vient la ligne et
+   jusqu ou elle porte ; elles ne se lisent qu apres le fait lui-meme.
+   Elles gardent la forme de pastille de la maison (aucun ton neuf, aucune
+   couleur ici) et cessent seulement de se couper en deux au milieu d un
+   mot et de s etirer comme une valeur. */
+.sd-quelle,.sd-geltung{flex:0 0 auto;white-space:nowrap}
+/* 5.3 · L HEURE ET LA PERSONNE SONT DES NOTES SUR LE STATUT. La ligne
+   d Einweisung porte sa pastille — c est elle qui NOMME l etat (4B.6) —
+   puis l heure et le nom de qui l a pose. Rendus a la taille et a l encre
+   du texte courant, ces deux-la pesaient autant que le statut. */
+.sd-einweisung .sd-wert{font-size:var(--t-klein);color:var(--tx-muted)}
+/* 5.4 · LES TROIS CHOIX D UNE PROPRIETE GARDENT LEUR TAILLE. La ligne
+   d Eigentum porte un libelle, une pastille et trois boutons de choix.
+   Sans cette ligne, les trois boutons heritent de la souplesse de la
+   ligne et changent de largeur selon la longueur du nom de la societe. */
+.sd-eigentum .chip-pick{flex:0 0 auto}
+/* 5.5 · L AUTEUR ET L HEURE D UNE REMARQUE TIENNENT SUR UNE LIGNE.
+   « EL · 10:00 » se coupait apres le point mediant des que la ligne
+   manquait de place. */
+.sd-bemerkung .sd-mini{flex:0 0 auto;white-space:nowrap}
+/* 5.6 · « IGNORIEREN » EST UNE DECISION, PAS UNE DESTINATION. Les sept
+   boutons d une cellule inconnue sont rendus d affilee, et le septieme
+   n envoie la cellule nulle part : il la jette. Colle aux six autres, il
+   se lit comme une septieme destination. Il prend le bout de la ligne, et
+   l espace qui l en separe dit ce que la couleur n a pas a dire.
+   (Au telephone la marge retombe a zero : voir la media query en fin de
+   bloc, ou les sept boutons passent en colonne.) */
+.iv-ignorieren{margin-inline-start:auto}
+
 /* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
         sont ici, apres toutes ses regles de bureau. ---- */
 @media(max-width:430px){
@@ -9467,6 +9531,18 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  /* Les cibles de suppression des deux tableaux prennent le pouce. */
  .tbl .edp-del,.k2-mat .edp-del{min-width:var(--tap);min-height:var(--tap)}
  .tbl td.c input[type=checkbox]{width:24px;height:24px}
+ /* LES DEUX MARQUES NE DEVIENNENT PAS DES BANDEAUX. A cette largeur la
+    ligne du panneau passe en colonne et etire chacun de ses enfants sur
+    toute la largeur (align-items:stretch, pose par la ronde d origine).
+    Une pastille de provenance etiree sur 375 px se lit comme un titre :
+    elle reprend la taille de son texte et se range a gauche. */
+ .sd-telefon .sd-quelle,.sd-telefon .sd-geltung{align-self:flex-start;width:auto}
+ /* « Ignorieren » perd sa marge automatique : les sept boutons sont deja
+    en colonne ici, et une marge automatique dans une grille d une seule
+    colonne ne separe plus rien — elle decalerait le bouton sans rien
+    dire. La separation du bureau n a plus d objet quand chaque bouton a
+    deja sa ligne. */
+ .iv-telefon .iv-ignorieren{margin-inline-start:0}
 }
 /* ---- fin ANKER-P1-SCHIRME ---- */
 `;

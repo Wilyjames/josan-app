@@ -23,6 +23,31 @@
 //  de `dispoLesen` — `{ week, zellen, statistik }` par semaine — et rend la
 //  selection a son appelant par `onBestaetigen(auswahl)`. La sauvegarde
 //  prealable et l'ecriture appartiennent a App.jsx (mission B4).
+//
+//  ------------------------------------------------------------------
+//  P1 · 29.09.2026 (clauses 228 et 232) — LES ANCRES ET LES TROIS ETATS.
+//
+//  LES ANCRES. Chaque zone et chaque geste de cet ecran porte un
+//  `data-anker` STABLE, de la forme `import-vorschau.<zone>[.<geste>]`.
+//  Elles ne dependent d'aucune donnee : une recette du registre des 191
+//  pages (clause 232) les vise par leur nom et non par une position, un
+//  texte traduit ou un ordre de colonnes. Le rapport de cette mission les
+//  liste zone par zone, avec la recette qui les joue.
+//
+//  LES TROIS ETATS, ET POURQUOI L'ECRAN EN COMPTAIT DEUX DE TROP EN UN.
+//  `wochenAus(null)` rend `[]`, exactement comme une lecture qui a
+//  vraiment rendu zero semaine. L'ecran disait donc « Nichts zu
+//  importieren — die gewaehlten Wochen enthalten keine einzige Zelle » —
+//  une PHRASE DE FAIT — alors qu'aucune lecture n'avait eu lieu, ou
+//  qu'elle avait echoue. C'est le defaut nomme « un inconnu montre comme
+//  un fait » : `null` n'est pas `[]`. Trois etats desormais distincts :
+//    · `laedt` vrai              → le squelette de P0, qui DIT la forme
+//                                  de ce qui arrive ;
+//    · `ergebnis` absent (null   → « noch nicht gelesen », qui ne parle
+//       ou undefined)              que de la lecture, jamais du contenu ;
+//    · `ergebnis` present, zero  → « nichts zu importieren », la seule
+//       semaine                    phrase qui affirme quelque chose sur
+//                                  le classeur, et la seule qui le peut.
 // ============================================================
 import { useState } from "react";
 // 29.09.2026, reprise B2 — meme correction que SchichtDetail : `tt` venait en
@@ -61,24 +86,48 @@ function wochenAus(ergebnis) {
 
 export default function ImportVorschau({
   ergebnis, von = "", bis = "",
+  // P1 · 29.09.2026 — l'appelant DIT que la lecture est en vol. Il vaut
+  // `false` par defaut : un appelant qui ne le passe pas (App.jsx, mission
+  // B4, ouvre l'ecran une fois `dispoLesen` rendu) garde exactement le
+  // comportement d'avant. Le defaut n'invente donc rien.
+  laedt = false,
   onBestaetigen, onAbbrechen,
 }) {
   const [entscheidungen, setEntscheidungen] = useState({});
 
+  // `null` n'est pas `[]` : une lecture qui n'a pas eu lieu ne se rend pas
+  // comme un classeur vide. La distinction est faite AVANT `wochenAus`,
+  // qui, lui, a le droit d'aplatir les trois emballages du contrat.
+  const ungelesen = ergebnis === null || ergebnis === undefined;
   const wochen = wochenAus(ergebnis);
   const telefon = istTelefon(fensterBreite());
   const { wochen: zeilen, summe } = vorschauZusammenfassung(wochen);
   const unbekannt = unbekannteZellen(wochen);
   const offen = unbekannteOhneEntscheidung(wochen, entscheidungen);
   const duplikate = duplikateZellen(wochen);
-  const bereit = darfBestaetigen(wochen, entscheidungen);
+  // P1 · 29.09.2026 — LA PORTE NE S OUVRE PAS SUR UNE LECTURE QUI N A PAS EU
+  // LIEU. `darfBestaetigen([], {})` rend `true` : sans semaine, il n'y a
+  // aucune cellule inconnue a decider, donc plus rien ne retient la porte.
+  // Le bouton « Import bestätigen » etait donc ACTIF tant que `ergebnis`
+  // manquait ou que la lecture etait en vol — un vert qui ne mesure rien.
+  // La garde de zusatz.js n'est pas affaiblie : elle est CONJOINTE a la
+  // condition de l'ecran, qui ne peut qu'ajouter un refus.
+  const bereit = darfBestaetigen(wochen, entscheidungen) && !ungelesen && !laedt;
+  // Le motif du refus, en un seul endroit : le `title` du bouton et la ligne
+  // d'avertissement disent LA MEME phrase, et jamais une phrase vide.
+  const grund = laedt
+    ? tt("Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.")
+    : ungelesen
+      ? tt("Noch keine Datei gelesen — es gibt nichts zu bestätigen.")
+      : tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.");
 
   const setzen = (schluessel, ziel) =>
     setEntscheidungen((e) => ({ ...e, [schluessel]: ziel }));
 
   return (
-    <section className={"iv" + (telefon ? " iv-telefon" : "")} aria-label={tt("Import-Vorschau")}>
-      <header className="iv-kopf">
+    <section className={"iv" + (telefon ? " iv-telefon" : "")} aria-label={tt("Import-Vorschau")}
+      data-anker="import-vorschau">
+      <header className="iv-kopf" data-anker="import-vorschau.kopf">
         <h3>{tt("Import-Vorschau")}</h3>
         <div className="iv-kopf-sub">
           {tt("Zeitraum")}{von || bis ? " · " + [von, bis].filter(Boolean).join(" – ") : ""}
@@ -86,8 +135,29 @@ export default function ImportVorschau({
         <div className="hint">{tt("Nichts wird geschrieben, bevor du bestätigst.")}</div>
       </header>
 
-      {zeilen.length === 0 && (
-        <div className="empty iv-leer">
+      {/* LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE — le squelette de P0,
+          jamais une roue qui tourne, et jamais une phrase de fait. */}
+      {laedt && (
+        <div className="iv-laedt skel-karte" data-anker="import-vorschau.laedt"
+          role="status" aria-busy="true">
+          <div className="hint">{tt("Die Datei wird gelesen …")}</div>
+          <div className="skel skel-z lang" />
+          <div className="skel skel-z mittel" />
+          <div className="skel skel-z kurz" />
+        </div>
+      )}
+
+      {/* AUCUNE LECTURE : l'ecran parle de la LECTURE, pas du classeur. */}
+      {!laedt && ungelesen && (
+        <div className="empty iv-leer" data-anker="import-vorschau.ungelesen">
+          {tt("Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.")}
+        </div>
+      )}
+
+      {/* LECTURE FAITE, ZERO SEMAINE : la seule phrase qui affirme quelque
+          chose sur le classeur, et la seule qui en ait le droit. */}
+      {!laedt && !ungelesen && zeilen.length === 0 && (
+        <div className="empty iv-leer" data-anker="import-vorschau.leer">
           {tt("Nichts zu importieren — die gewählten Wochen enthalten keine einzige Zelle.")}
         </div>
       )}
@@ -102,7 +172,7 @@ export default function ImportVorschau({
           classe que cette regle attend. La premiere colonne reste du texte,
           donc elle reste a gauche. */}
       {zeilen.length > 0 && (
-        <div className="tbl-wrap">
+        <div className="tbl-wrap" data-anker="import-vorschau.summe">
           <table className="tbl iv-tbl">
             <thead>
               <tr>
@@ -136,17 +206,18 @@ export default function ImportVorschau({
       )}
 
       {/* ---------------- LES CELLULES NON RECONNUES ---------------- */}
-      <div className="iv-sek">
+      <div className="iv-sek" data-anker="import-vorschau.unbekannt">
         <h4 className="iv-sek-h">{tt("Nicht erkannte Zellen")}</h4>
         {unbekannt.length === 0 && zeilen.length > 0 && (
-          <div className="empty iv-leer">
+          <div className="empty iv-leer" data-anker="import-vorschau.unbekannt.leer">
             {tt("Jede Zelle hat ein Ziel gefunden — hier bleibt nichts liegen.")}
           </div>
         )}
         {unbekannt.map((z) => {
           const gewaehlt = entscheidungen[z.schluessel] || "";
           return (
-            <div key={z.schluessel} className={"iv-zeile" + (gewaehlt ? " entschieden" : " offen")}>
+            <div key={z.schluessel} className={"iv-zeile" + (gewaehlt ? " entschieden" : " offen")}
+              data-anker="import-vorschau.unbekannt.zeile" data-zelle={z.schluessel}>
               <span className="wchip slate iv-adr">{z.wocheTag} · {z.adresse}</span>
               <span className="iv-roh">{z.roh}</span>
               <span className={"wchip " + (gewaehlt ? "slate" : "amber")}>
@@ -157,6 +228,7 @@ export default function ImportVorschau({
                   <button key={ziel}
                     className={"chip-pick" + (gewaehlt === ziel ? " on" : "") + (ziel === IMPORT_ZIEL.IGNORIEREN ? " iv-ignorieren" : "")}
                     aria-pressed={gewaehlt === ziel ? "true" : "false"}
+                    data-anker={"import-vorschau.unbekannt.ziel." + ziel}
                     onClick={() => setzen(z.schluessel, ziel)}>
                     {tt(ZIEL_LABEL[ziel])}
                   </button>
@@ -168,13 +240,16 @@ export default function ImportVorschau({
       </div>
 
       {/* ---------------- LES DOUBLONS ---------------- */}
-      <div className="iv-sek">
+      <div className="iv-sek" data-anker="import-vorschau.doppelt">
         <h4 className="iv-sek-h">{tt("Doppelte Zellen")}</h4>
         {duplikate.length === 0 && (
-          <div className="empty iv-leer">{tt("Kein Doppel gefunden — erneutes Einlesen vervielfacht nichts.")}</div>
+          <div className="empty iv-leer" data-anker="import-vorschau.doppelt.leer">
+            {tt("Kein Doppel gefunden — erneutes Einlesen vervielfacht nichts.")}
+          </div>
         )}
         {duplikate.map((d) => (
-          <div key={d.schluessel} className="iv-zeile iv-dup">
+          <div key={d.schluessel} className="iv-zeile iv-dup"
+            data-anker="import-vorschau.doppelt.zeile" data-zelle={d.schluessel}>
             <span className="wchip slate iv-adr">{d.wocheTag} · {d.adresse}</span>
             <span className="iv-roh">{d.roh}</span>
             <span className="wchip amber">{tt("Doppelt")}</span>
@@ -183,26 +258,36 @@ export default function ImportVorschau({
       </div>
 
       {/* ---------------- LA PORTE ---------------- */}
-      <footer className="iv-fuss">
+      <footer className="iv-fuss" data-anker="import-vorschau.fuss">
         {/* 29.09.2026, reprise B2 : le compte se rendait NU, colle a la
             phrase — « … oder „Ignorieren“. 7 ». Un nombre sans son nom est un
             format qui ne colle pas, et un format qui ne colle pas se lit
             comme une absence. Il porte desormais son libelle, dans les cinq
-            langues comme le reste. */}
+            langues comme le reste.
+            P1 · 29.09.2026 : la phrase est celle de `grund`, donc le motif
+            montre et le motif du `title` sont le MEME — trois refus
+            possibles, jamais deux textes pour un seul etat. Le compte des
+            cellules ouvertes ne se montre que lorsqu'il y a vraiment des
+            cellules : « Noch offen 0 » sur une lecture absente serait un
+            chiffre invente. */}
         {!bereit && (
-          <div className="hint iv-warnung" role="alert">
-            {tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.")}
-            <span className="wchip amber iv-offen">
-              {tt("Noch offen")} {offen.length}
-            </span>
+          <div className="hint iv-warnung" role="alert" data-anker="import-vorschau.fuss.warnung">
+            {grund}
+            {offen.length > 0 && (
+              <span className="wchip amber iv-offen">
+                {tt("Noch offen")} {offen.length}
+              </span>
+            )}
           </div>
         )}
         <button className="btn-prim iv-ok" disabled={!bereit}
-          title={!bereit ? tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.") : ""}
+          data-anker="import-vorschau.fuss.bestaetigen"
+          title={!bereit ? grund : ""}
           onClick={() => typeof onBestaetigen === "function" && onBestaetigen({ ...entscheidungen })}>
           {tt("Import bestätigen")}
         </button>
-        <button className="btn-ghost" onClick={() => typeof onAbbrechen === "function" && onAbbrechen()}>
+        <button className="btn-ghost" data-anker="import-vorschau.fuss.abbrechen"
+          onClick={() => typeof onAbbrechen === "function" && onAbbrechen()}>
           {tt("Abbrechen")}
         </button>
       </footer>
