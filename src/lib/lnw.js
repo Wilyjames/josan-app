@@ -417,6 +417,13 @@ export function sakraDesTages(einsaetzeDesTages, benannt = "") {
 export function lnwZeilen(einsaetze, opt = {}) {
   const alle = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => txt(e && e.datum));
   const sakraProTag = opt.sakraProTag && typeof opt.sakraProTag === "object" ? opt.sakraProTag : {};
+  // LA SAKRA MANQUANTE NE BLOQUE QUE S'IL Y A DU MATÉRIEL À POSER. Sa ligne
+  // est celle qui porte les colonnes et la remarque (règle 2) : sans matériel,
+  // il n'y a rien à y mettre, et exiger une Sakra serait un FAUX MANQUE — un
+  // blocage sans motif réel, qui retiendrait une feuille pour rien. Avec du
+  // matériel, en revanche, la feuille partirait avec des colonnes vides et
+  // donc fausse : là, le manque est vrai et il bloque.
+  const materialVorhanden = !!opt.materialVorhanden;
   const offen = [];
   const zeilen = [];
   const sakren = {};
@@ -431,10 +438,12 @@ export function lnwZeilen(einsaetze, opt = {}) {
     sakren[tag] = sakra || null;
     if (!sakra) {
       merke(zuErgaenzenEintrag({
-        feld: `sakra_${tag}`, label: `Sakra — ${datumDeutsch(tag)}`, pflicht: true,
-        grund: "Für diesen Tag ist keine Sakra benannt; ohne sie trägt keine Zeile das Material und die Bemerkung.",
+        feld: `sakra_${tag}`, label: `Sakra — ${datumDeutsch(tag)}`, pflicht: materialVorhanden,
+        grund: materialVorhanden
+          ? "Für diesen Tag ist keine Sakra benannt; ohne sie trägt keine Zeile das Material und die Bemerkung der Baustelle."
+          : "Für diesen Tag ist keine Sakra benannt. Ohne Material der Baustelle bleibt dadurch keine Spalte leer.",
       }));
-      blockiert = true;
+      if (materialVorhanden) blockiert = true;
     }
     const sortiert = desTages.slice().sort((a, b) => {
       const sa = txt(a && a.name) === sakra ? 0 : 1;
@@ -521,7 +530,10 @@ export function lnwEntwurf({
   if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
   if (!periode || !periode.von || !periode.bis) return { refus: refusLnw("keine_tage") };
 
-  const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, { kunde, ist, personalnummern, sakraProTag });
+  const materialVorhanden = Array.isArray(material) && material.length > 0;
+  const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
+    kunde, ist, personalnummern, sakraProTag, materialVorhanden,
+  });
   const blaetter = lnwBlaetter(typ, zeilen);
   const g = lnwGabarit(typ, {
     blaetter, vorlageVersion: kunde && kunde.vorlageVersion, material,
@@ -667,6 +679,19 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
     return s && s.wert != null ? zahlSchreiben(s.wert) : null;
   };
   const bemerkung = mat && mat.bemerkung ? mat.bemerkung : null;
+  // CE QUI RESTE BLANC PAR RÈGLE, SUR CETTE LIGNE-CI. « Die Materialspalten
+  // und die Bemerkung der anderen Mitarbeiter bleiben leer » (règle 2 des
+  // trois manuels). Sans cette liste, le moteur PDF imprimerait « zu ergänzen »
+  // dans des cases qui DOIVENT rester vides, et la feuille annoncerait des
+  // manques qui n'existent pas.
+  const materialSpalten = istFwd
+    ? ["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]
+    : ["gsmr", "eg", "sh2"];
+  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"];
+  // Une Sakra dont le jour ne porte AUCUN matériel n'a rien à écrire non plus :
+  // sa remarque reste blanche, et ce n'est pas un manque.
+  if (z.sakra && !bemerkung) frei.push("bemerkungen");
+  if (z.sakra) for (const id of materialSpalten) if (spalte(id) == null) frei.push(id);
 
   if (istFwd) {
     return {
@@ -676,23 +701,26 @@ function zeileFuerTabelle(typ, z, nr, materialProTag) {
       handeinschalter: spalte("handeinschalter"), baustellenlaenge: spalte("baustellenlaenge"),
       sh2: spalte("sh2"), warngeber: spalte("warngeber"),
       bemerkungen: bemerkung,
-      // Jamais un paraphe : chaque salarié signe sa ligne de sa main.
+      // Jamais un paraphe : chaque salarié signe sa ligne de sa main. La
+      // colonne porte déjà `art: "frei"` sur le gabarit.
       unterschrift: null,
+      // « Bleibt leer, es sei denn, der Auftraggeber hat dem Mitarbeiter eine
+      // Nummer gegeben » (repère 3) : sans numéro donné, la case reste blanche.
+      frei: z.personalnr ? frei : [...frei, "personalnr"],
     };
   }
   return {
     nr: String(nr), name: z.name, datumLang: z.tagInfrago, tag: z.tag,
     von: z.von, bis: z.bis, pause: z.pause, taetigkeit: z.taetigkeit,
     gsmr: spalte("gsmr"), eg: spalte("eg"), sh2: spalte("sh2"),
-    // `PKW / km` est une colonne du bureau elle aussi : la maison ne compte pas
-    // les kilomètres du salarié sur ce formulaire.
-    pkwKm: null,
-    // Zone bureau : « *** Im Büro auszufüllen!!! *** ». Clause 238 ② : les
-    // valeurs d'exemple (8,00 ; 1,00) disparaissent, ces colonnes restent
-    // VIDES partout. Et `null`, pas « — » : « — » dirait que la maison a
-    // regardé et qu'il n'y a rien, alors que la case appartient au bureau.
-    svs: null, nk: null, uez: null, nz: null, sz: null, fz: null,
+    // La zone bureau et `PKW / km` portent `art: "frei"` sur le gabarit :
+    // « *** Im Büro auszufüllen!!! *** ». Clause 238 ② : les valeurs d'exemple
+    // (8,00 ; 1,00) disparaissent, ces colonnes restent VIDES partout. Et
+    // `null`, pas « — » : « — » dirait que la maison a regardé et qu'il n'y a
+    // rien, alors que la case ne lui appartient pas.
+    pkwKm: null, svs: null, nk: null, uez: null, nz: null, sz: null, fz: null,
     bemerkungen: bemerkung,
+    frei,
   };
 }
 

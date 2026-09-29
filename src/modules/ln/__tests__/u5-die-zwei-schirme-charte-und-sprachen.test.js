@@ -209,13 +209,18 @@ describe("U5 écran ⑤ · les cinq langues, sur TOUT ce que les écrans montren
     }
   });
 
-  it("les menus des Stammdaten parlent cinq langues — sauf le NOM des deux imprimés", () => {
-    // Les deux premiers libellés portent le titre d'un formulaire tiers
-    // (`Tagesnachweis/-Protokoll Personal`, `Leistungsnachweis`) : un nom de
-    // document ne se traduit pas, et `tt()` le rend tel quel. Les deux autres
-    // sont du texte de la maison, et ils se traduisent.
-    expect(traduit(LNW_TYP_LABEL[LNW_TYPEN[2]])).toEqual([]);
-    expect(traduit(LNW_TYP_LABEL[LNW_TYPEN[3]])).toEqual([]);
+  it("les menus des Stammdaten parlent cinq langues — sauf le NOM des trois imprimés", () => {
+    // Les trois premiers libellés portent le titre d'un formulaire tiers
+    // (`Tagesnachweis/-Protokoll Personal` côté FWD et FSG, `Leistungsnachweis`
+    // côté InfraGO) : un nom de document ne se traduit pas, et `tt()` le rend
+    // tel quel. Les deux autres sont du texte de la maison.
+    //
+    // LES TYPES SE NOMMENT, ILS NE SE COMPTENT PAS. Ce banc lisait
+    // `LNW_TYPEN[2]` et `[3]` ; l'arrivée de FSG (clause 230) a décalé la
+    // liste et le banc mesurait soudain deux autres lignes sans rien dire.
+    expect(traduit(LNW_TYP_LABEL.andere)).toEqual([]);
+    expect(traduit(LNW_TYP_LABEL.manuell)).toEqual([]);
+    expect(LNW_TYPEN).toContain("FSG");
     for (const p of PERIODIZITAETEN) expect(traduit(PERIODIZITAET_LABEL[p]), p).toEqual([]);
     for (const a of AUSFALL_REGELN) expect(traduit(AUSFALL_REGEL_LABEL[a]), a).toEqual([]);
   });

@@ -306,6 +306,32 @@ export function bestellungLesen(z) {
   return out;
 }
 
+/**
+ *  LES DEUX QUANTITES D UN ARTICLE QUI SE COMPTE EN METRES (la FA).
+ *
+ *  LE PIEGE, ET POURQUOI IL EXISTE. Une commande peut porter ses metres de
+ *  DEUX facons, toutes deux vraies : dans `meter` (le champ neuf, clause
+ *  238 ⑤), ou dans `menge` avec l'unite `m` — c'est ainsi que la feste
+ *  Absperrung se saisissait avant que le nombre de FA soit demande, et c'est
+ *  ce que le manuel FWD montre toujours (« Baustellenlänge = Meter der festen
+ *  Absperrung (350) »). Lire `menge` comme un NOMBRE de FA dans ce cas
+ *  ecrirait « 350 x FA » : trois cent cinquante barrieres au lieu de trois
+ *  cent cinquante metres, sur un document facture.
+ *
+ *  L unite declaree tranche, et rien n'est devine : `einheit === "m"` veut
+ *  dire que `menge` compte des metres, point. Le nombre de FA reste alors
+ *  inconnu — et inconnu, pas « un ».
+ */
+export function faMengen(z, { gemeldet = null, gemeldetMeter = null } = {}) {
+  const inMetern = z.einheit === "m";
+  const meterRoh = z.meter != null ? z.meter : (inMetern ? z.menge : null);
+  const stueckRoh = inMetern ? null : z.menge;
+  return {
+    meter: mengeAmTag(meterRoh, gemeldetMeter),
+    stueck: mengeAmTag(stueckRoh, gemeldet),
+  };
+}
+
 // ------------------------------------------------------------
 //  ① LE STATUT DU MATERIEL A UN JOUR (manuels, regle 1).
 // ------------------------------------------------------------
@@ -425,17 +451,21 @@ export function postenText(bestellung, { gemeldet = null, gemeldetMeter = null, 
   const m = mengeAmTag(z.menge, gemeldet);
 
   if (art && art.meterFeld) {
-    const mt = mengeAmTag(z.meter, gemeldetMeter);
+    const { meter: mt, stueck: st } = faMengen(z, { gemeldet, gemeldetMeter });
     const meterText = mt ? `${zahlSchreiben(mt.menge)} m` : "";
-    // FWD et FSG : les metres suffisent, la colonne les porte deja.
+    // FWD et FSG : les metres suffisent, la colonne Baustellenlänge les porte
+    // deja — « 350 m FA ».
     if (spaltenGabarit(v) === VORLAGE.FWD) {
-      const kern = meterText ? `${meterText} ${kuerzel}` : (m ? `${zahlSchreiben(m.menge)} x ${kuerzel}` : kuerzel);
-      return mitZusatz(kern, mt && mt.zusatz ? mt : m);
+      const kern = meterText ? `${meterText} ${kuerzel}` : (st ? `${zahlSchreiben(st.menge)} x ${kuerzel}` : kuerzel);
+      return mitZusatz(kern, mt && mt.zusatz ? mt : st);
     }
-    // InfraGO : nombre ET metres, parce qu'aucune colonne ne les porte.
-    const stueck = m ? `${zahlSchreiben(m.menge)} x ${kuerzel}` : kuerzel;
-    const kern = meterText ? `${stueck} ${meterText}` : stueck;
-    return mitZusatz(kern, m && m.zusatz ? m : mt);
+    // InfraGO : nombre ET metres, parce qu'aucune colonne ne les porte —
+    // « 1 x FA 350 m ». Sans nombre saisi, les metres seuls s'ecrivent : un
+    // « 1 x » ajoute serait une barriere que personne n'a commandee.
+    const stueckText = st ? `${zahlSchreiben(st.menge)} x ${kuerzel}` : "";
+    const kern = stueckText && meterText ? `${stueckText} ${meterText}`
+      : stueckText || (meterText ? `${meterText} ${kuerzel}` : kuerzel);
+    return mitZusatz(kern, st && st.zusatz ? st : mt);
   }
 
   if (!m) return kuerzel;
@@ -492,7 +522,9 @@ export function spaltenAmTag({ vorlage, material, tag, gemeldet } = {}) {
     const ziel = spalteId ? spalten.find((s) => s.id === spalteId) : null;
     // La colonne se remplit de `menge` ou de `meter`, selon ce que le
     // formulaire compte dans cette case (la Baustellenlänge compte des metres).
-    const m = ziel && ziel.quelle === "meter" ? mengeAmTag(z.meter, gemM) : mengeAmTag(z.menge, gem);
+    const m = ziel && ziel.quelle === "meter"
+      ? faMengen(z, { gemeldet: gem, gemeldetMeter: gemM }).meter
+      : mengeAmTag(z.menge, gem);
 
     if (ziel && ziel.wert != null) {
       nurBemerkung.push({ artikel: z.artikel, grund: "spalte_belegt", spalte: ziel.id, text: postenText(z, { gemeldet: gem, gemeldetMeter: gemM, vorlage: v }) });
@@ -570,7 +602,8 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
       continue;
     }
     const art = artikelVon(z.artikel);
-    if (art && art.meterFeld && z.meter == null && !meter.has(z.artikel)) {
+    if (art && art.meterFeld
+      && !faMengen(z, { gemeldetMeter: meter.has(z.artikel) ? meter.get(z.artikel) : null }).meter) {
       offen.push({ feld: "material.meter", artikel: z.artikel, grund: "Für die feste Absperrung fehlen die auf der Schicht erfassten Meter" });
     }
     const p = postenText(z, {

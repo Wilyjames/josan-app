@@ -88,10 +88,25 @@ describe("① le rendu : aucun poison, et la recette des manuels se lit à l'éc
   });
 
   it("les colonnes de l'InfraGO sont là, et la FA n'en a pas", () => {
-    expect(html).toContain("GS/SR");
+    // CLAUSES 233 ET 238 (29.09) : la colonne se nomme GSM-R (« GS/SR » était
+    // une erreur de lecture du manuel), et les colonnes WGH et EB sont
+    // retirées. Il ne reste que GSM-R, EG et Sh2.
+    expect(html).toContain("GSM-R");
+    expect(html).not.toContain("GS/SR");
+    expect(html).toContain("nw-vorschau-sp-gsmr");
     expect(html).toContain("nw-vorschau-sp-sh2");
     expect(html).toContain("nw-vorschau-sp-eg");
+    expect(html).not.toContain("nw-vorschau-sp-wgh");
+    expect(html).not.toContain("nw-vorschau-sp-eb");
     expect(html).not.toContain("nw-vorschau-sp-baustellenlaenge");
+  });
+
+  it("« Bündelmaßnahme zu » a quitté l'écran — la case du gabarit reste vide", () => {
+    // Clause 239 : « le numero bundesmaßnahme zu n est pas important. tu
+    // enleve ca ». Plus personne n'est invité à remplir une case que le
+    // système n'imprimera jamais.
+    expect(html).not.toContain("nw-kopf-buendel");
+    expect(html).not.toContain("Bündelmaßnahme");
   });
 
   it("le formulaire FSG imprime « FSG GmbH » comme Auftragnehmer", () => {
@@ -255,7 +270,7 @@ describe("⑤ les cinq langues : chaque clef employée est traduite, avec ses si
   it("les signes survivent : « ä », « ü », « ß » et « · » passent par tt()", () => {
     // Digue n°337 : une traduction qui perd ses signes n'est pas une traduction.
     expect(ttFor("fr", "Material hinzufügen")).toMatch(/matériel/i);
-    expect(ttFor("ro", "Bündelmaßnahme zu")).toMatch(/grupată/);
+    expect(ttFor("ro", "Kunde der Baustelle")).toMatch(/șantier/);
     expect(ttFor("tr", "LNW Kopf · Auftraggeber")).toContain("·");
     expect(ttFor("pl", "Personalnummer")).toBe("Numer pracownika");
   });

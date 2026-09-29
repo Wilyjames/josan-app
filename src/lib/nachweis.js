@@ -92,13 +92,14 @@
 //  absent. Une valeur hors catalogue s'EFFACE, elle ne retombe pas sur un
 //  defaut (lecon du n°450 et de `dokumenttyp-kategorie-defaut`).
 //
-//  DEUX VALEURS RESTENT OUVERTES CHEZ WILFRID, et elles sont nommees comme
-//  telles dans le catalogue et dans les explications de l'ecran :
-//   · ce que recouvre « GS/SR » (colonne InfraGO) ;
-//   · la forme de l'« interne Nr. / Objektnr. » du gabarit FWD, qui « sera
-//     donnée dans le panneau du Wochenplan ».
-//  Le champ EXISTE, son explication dit qu'il attend Wilfrid, et il ne
-//  s'invente pas.
+//  UNE VALEUR RESTE OUVERTE CHEZ WILFRID, et elle est nommee comme telle dans
+//  les explications de l'ecran : la forme de l'« interne Nr. / Objektnr. » du
+//  gabarit FWD, qui « sera donnée dans le panneau du Wochenplan ». Le champ
+//  EXISTE, son explication dit qu'il attend Wilfrid, et il ne s'invente pas.
+//
+//  La seconde question ouverte — ce que recouvrait « GS/SR » — est CLOSE
+//  (clause 233, 29.09) : il n'y a pas de « GS/SR », la colonne InfraGO est
+//  GSM-R, le terminal radio, compte en pieces.
 // ============================================================
 
 // ------------------------------------------------------------
@@ -673,10 +674,10 @@ export const FELD_ERKLAERUNG = Object.freeze({
     wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Ihre Form ist noch von Wilfrid zu klären: sie wird im Panel des Wochenplans angegeben.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
-  buendel: Object.freeze({
-    wozu: "Alle weiteren vom Auftraggeber gelieferten Nummern. Jede Nummer eine Zeile.",
-    landet: "LNW Kopf · Bündelmaßnahme zu",
-  }),
+  // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran
+  // (clause 239). `feldErklaerung("buendel")` rend donc `null`, comme pour
+  // tout champ inconnu : c'est exactement vrai, et il n'y a pas de raison
+  // d'expliquer une case que le système ne remplit jamais.
   aar: Object.freeze({
     wozu: "Die AAR-Nummer, nur wenn sie bekannt ist. Sie wird nie geraten.",
     landet: "LNW Kopf · zur AAR Nummer",

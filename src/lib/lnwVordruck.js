@@ -117,7 +117,10 @@ export const FWD_SPALTEN = [
   { feld: "sh2", label: "Sh2 -\nScheiben\nSt", gewicht: 48, ausrichtung: "right" },
   { feld: "warngeber", label: "Warngeber\nSt", gewicht: 54, ausrichtung: "right" },
   { feld: "bemerkungen", label: "Bemerkungen", gewicht: 66 },
-  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56 },
+  // `art: "frei"` — la case reste BLANCHE, et jamais « zu ergänzen » : chaque
+  // salarié signe sa ligne de sa main (repère 10), le système n'y écrit rien
+  // et n'a rien à y compléter.
+  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56, art: "frei" },
 ];
 
 /** InfraGO. Les colonnes WGH et EB sont RETIRÉES (clause 238 ③) et la première
@@ -136,13 +139,18 @@ export const INFRAGO_SPALTEN = [
   { feld: "gsmr", label: "GSM-R", gewicht: 45, ausrichtung: "right" },
   { feld: "eg", label: "EG", gewicht: 45, ausrichtung: "right" },
   { feld: "sh2", label: "Sh2", gewicht: 45, ausrichtung: "right" },
-  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right" },
-  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right" },
-  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right" },
-  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right" },
-  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right" },
-  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right" },
-  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right" },
+  // LES SEPT COLONNES DU BUREAU — `art: "frei"`, donc BLANCHES. Le formulaire
+  // le crie lui-même : « *** Im Büro auszufüllen!!! *** ». Clause 238 ② :
+  // « là où la colonne SVS, et NK ça doit rester vide … tu retires ça ». Le
+  // système n'y écrit rien, et ne réclame rien non plus : ces cases ne lui
+  // appartiennent pas.
+  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right", art: "frei" },
+  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right", art: "frei" },
+  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right", art: "frei" },
+  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right", art: "frei" },
   { feld: "bemerkungen", label: "Bemerkungen", gewicht: 100 },
 ];
 
