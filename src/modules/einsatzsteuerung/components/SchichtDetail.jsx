@@ -47,6 +47,14 @@ import { tt } from "../../../i18n.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// PHASE S · 29.09.2026 (clause 231) — LA MOITIE DOCUMENTAIRE DU PANNEAU.
+// « Le Schicht-Detail est la source de tous les documents » : le Kunde et son
+// gabarit, les numeros du donneur d'ordre, la commande de materiel de la
+// Baustelle, la Sakra du jour et la lettre de chacun vivent desormais ICI, et
+// l'apercu montre la ligne que le moteur ecrira. Le panneau est un fichier a
+// part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
+// les deux illisibles.
+import NachweisPanel from "./NachweisPanel.jsx";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
@@ -133,6 +141,35 @@ export default function SchichtDetail({
   // vides ferme la porte a l'ecran plutot que de dater un acte au nom de
   // personne — et l'ecran le dit, il ne l'avale pas.
   akteur = "", jetzt = () => new Date().toISOString(),
+  // ============================================================
+  //  PHASE S · 29.09.2026 (clause 231) — CE QUE LE PANNEAU DOCUMENTAIRE
+  //  DEMANDE A L INTEGRATEUR, ET POURQUOI CHAQUE PIECE EST NECESSAIRE.
+  //
+  //  `nachweis`      : `block.nachweis`, le niveau KASTEN (Kunde, Vorlage,
+  //                    Kopf, commande de materiel). Absent = « zu ergänzen ».
+  //  `datum`         : la DATE ISO de ce jour (`AAAA-MM-JJ`). Sans elle, le
+  //                    statut du materiel ne se calcule pas — et l'apercu le
+  //                    DIT au lieu de supposer un « Vorhaltung ».
+  //  `wochentag`     : l'abreviation imprimee (« MO »), celle des manuels.
+  //  `von` / `bis`   : les heures de la Schicht, pour la pause du formulaire
+  //                    (30 min jusqu'a 10 h, 60 au-dela). Absentes, la pause
+  //                    reste « nicht gemessen », jamais zero.
+  //  `personen`      : les lignes de `block.pers` VISIBLES ce jour-la, sous la
+  //                    forme `{ index, id, name, funktion, personalnummer,
+  //                    lnwBuchstabe }`. `index` est la position dans
+  //                    `block.pers` : c'est elle que `onPersonAendern` rend.
+  //  `kunde`         : la fiche Kunden-Stammdaten (C4), pour la lettre du
+  //                    gabarit. Absente, la lettre reste ouverte AVEC son
+  //                    motif — jamais une lettre approchante.
+  //
+  //  AUCUNE DE CES PIECES N EST OBLIGATOIRE. Tant que l'integrateur ne les
+  //  passe pas, le panneau documentaire ne s'affiche pas du tout (voir plus
+  //  bas) : un panneau a moitie cable annoncerait « rien a remplir » pour un
+  //  Kasten qui a tout a remplir, et ce serait un faux vert de plus.
+  // ============================================================
+  nachweis = null, datum = "", wochentag = "", von = "", bis = "",
+  personen = null, kunde = null,
+  onNachweisAendern, onPersonAendern,
 }) {
   // PHASE C · 29.09.2026 — les deux portes de la Schicht. Le refus a SON
   // champ : `kopieFehler` a deja appris le 29.09 ce que coute un champ
@@ -474,6 +511,35 @@ export default function SchichtDetail({
           </div>
         ))}
       </div>
+
+      {/* ============================================================
+          PHASE S · 29.09.2026 (clause 231) — LE PANNEAU DOCUMENTAIRE.
+
+          IL NE S AFFICHE QUE QUAND IL EST CABLE. `personen` vaut `null` tant
+          que l'integrateur ne l'a pas passe, et c'est la difference qui compte :
+          `null` n'est pas `[]`. Une liste VIDE veut dire « personne n'est
+          inscrit ce jour-la », et le panneau le dit ; `null` veut dire « on ne
+          m'a rien donne a lire », et alors le panneau se tait au lieu
+          d'annoncer un Kasten sans materiel et sans equipe.
+
+          La porte d'ecriture reste celle du Zusatz : le volet documentaire du
+          jour vit DANS `z` (`z.lnw`), donc `onLnwAendern` est exactement
+          `onAendern`. Les deux autres niveaux ont leur propre sortie, parce
+          qu'ils touchent d'autres objets que cette cellule : le Kasten
+          (`onNachweisAendern`) et une ligne de personnel (`onPersonAendern`).
+          ============================================================ */}
+      {personen !== null && (
+        <div className="sd-sek sd-nachweis" data-anker="sd-nachweis">
+          <h4 className="sd-sek-h">{tt("Nachweis dieser Schicht")}</h4>
+          <NachweisPanel
+            nachweis={nachweis} lnw={zed.lnw || null}
+            tag={Number(tag)} datum={datum} wochentag={wochentag} von={von} bis={bis}
+            personen={personen} kunde={kunde} nurLesen={lesen}
+            onNachweisAendern={onNachweisAendern}
+            onLnwAendern={(zNeu) => aendern(() => zNeu)}
+            onPersonAendern={onPersonAendern} />
+        </div>
+      )}
 
       {/* ---------------- BEMERKUNGEN ---------------- */}
       <div className="sd-sek">
