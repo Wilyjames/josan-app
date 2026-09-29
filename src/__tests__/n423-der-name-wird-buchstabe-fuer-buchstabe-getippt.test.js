@@ -34,7 +34,10 @@ describe("n°423 — un nom en cours de frappe n'est pas un inconnu", () => {
   });
 
   it("② KETTE — setP laisse passer la frappe sans toast, et le champ garde son texte", () => {
-    expect(APP).toContain('if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
+    // Wortlaut 249 (29.09) : la garde vaut pour les DEUX colonnes de nom — « abgerechnet
+    // als » refusait encore lettre par lettre (mesuré KW 40, cinq toasts pour « Franck »).
+    expect(APP).toContain('if((f==="gemeldet"||f==="abgerechnet")&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
+    expect(APP).not.toContain('if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
     expect(APP, "le champ n'est plus un <input> contrôlé nu").toContain('<StabilesFeld list="k2-manames"');
     expect(APP).not.toContain('<input list="k2-manames" className={"k2-in cell"+(bstFarbe');
     expect(APP).toMatch(/istNamensPraefix,/);
