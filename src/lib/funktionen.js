@@ -470,10 +470,23 @@ export function kombinationGrund(k, sd, vergeben) {
   const code = clean(k && k.code);
   const refus = (grund, text) => ({ ok: false, wert: null, grund, code, text });
   if (!/^\d{3}$/.test(code)) return refus("code", "Ein Code hat genau drei Ziffern.");
-  const funktionen = Array.isArray(sd && sd.funktionen)
-    ? [...FUNKTIONS_KATALOG.map((f) => f.code), ...sd.funktionen.map((f) => clean(f && f.code))]
-    : FUNKTIONS_KATALOG.map((f) => f.code);
-  if (funktionen.includes(code))
+  // 29.09.2026 — LES CODES DÉJÀ TENUS PAR UNE FONCTION. `FUNKTIONS_KATALOG`
+  // porte les intégrées et, dès que `normSd` est passé, les fonctions maison ;
+  // `sd` sert à juger AVANT ce passage, pour que l'écran des Stammdaten montre
+  // la collision à l'instant de la frappe et non au rechargement suivant.
+  // Une ligne de `sd.funktionen` est jugée par LA MÊME règle que
+  // `setEigeneFunktionen` (`eigeneFunktionBasis`) : une ligne encore incomplète
+  // ne tient aucun code. Sans cela, le « 302 » tapé dans une ligne de fonction
+  // sans sigle — une ligne qui ne deviendra jamais une fonction — faisait
+  // disparaître la combinaison 302 de l'écran, puis revenir : une collision
+  // inventée, et les deux listes du module se seraient contredites.
+  const funktionen = new Set(FUNKTIONS_KATALOG.map((f) => f.code));
+  if (Array.isArray(sd && sd.funktionen))
+    for (const f of sd.funktionen) {
+      const w = eigeneFunktionBasis(f).wert;
+      if (w) funktionen.add(w.code);
+    }
+  if (funktionen.has(code))
     return refus("funktion", "Dieser Code gehört schon zu einer Funktion.");
   if (vergeben && vergeben.has(code))
     return refus("doppelt", "Dieser Code ist in der Liste schon vergeben.");
@@ -539,6 +552,25 @@ export const kombiLabel = (funktion, zweitfunktion, sd, datum) => {
   const k = kombiFuer(funktion, zweitfunktion, sd, datum);
   return k ? `${k.code} ${k.kuerzel}` : funktionKurz(funktion, zweitfunktion);
 };
+
+/** LES ENTRÉES DU MENU DU WOCHENPLAN, NOMMÉES. Concept update 1 : « Dans le
+ *  Wochenplan, 302 SAS/BE se sélectionne EN UN GESTE. »
+ *
+ *  `doppelfunktionOptionen` reste intacte — quatre assertions du banc du 17.09
+ *  la tiennent à `{ erste, zweite, wert, kurz }` exactement, et une paire sans
+ *  code n'a rien de neuf à dire. Cette porte-ci est la MÊME liste avec deux
+ *  champs de plus : `code` (vide tant que la maison n'a rien réglé) et
+ *  `label`, qui est ce que l'œil doit lire. La VALEUR ne bouge pas : c'est
+ *  toujours « 300 SAS / 250 BE » que la cellule découpe en deux composantes,
+ *  parce que le code combiné n'entre JAMAIS dans une cellule.
+ *
+ *  Une combinaison réglée pour une paire absente des `Doppelfunktionen` n'a
+ *  pas d'entrée de menu : le menu est la liste des paires, pas celle des
+ *  codes. C'est l'écran des Stammdaten (B4) qui règle les deux ensemble. */
+export const kombiOptionen = (sd, datum) => doppelfunktionOptionen(sd).map((o) => {
+  const k = kombiFuer(o.erste, o.zweite, sd, datum);
+  return { ...o, code: k ? k.code : "", label: k ? `${k.code} ${k.kuerzel}` : o.kurz };
+});
 
 /** LA PHRASE DE LA PAIE, pour le bulletin et le Nachweis. Concept update 1 :
  *  « La règle de paie de la fonction primaire reste jusqu'à décision
