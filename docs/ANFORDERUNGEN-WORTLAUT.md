@@ -5615,3 +5615,20 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    planification entière et pour toutes les saisies de l'app (noms, clients,
    matériel, unités, montants, dates, numéros) : relevé exhaustif, correction
    de chaque cas, banc qui interdit le retour du défaut.]
+
+« 1 oui, 2 oui, 6 oui, 7 oui, 8 oui , 3 texte libre..on va l ecrire pendant la planification  4.BED = Bedienner 5) tout le monde » (29.09.2026, Wilfrid, CEO, en réponse à la liste numérotée de l'assistant)
+
+[→ (250) LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente
+   (documents de sortie de C1, table zeitbefunde de Z1) s'appliquent sur le
+   staging maintenant et sur la production après la chaîne de tests verte.
+   (2) L'annulation Supabase du 01.10 est maintenue : sauvegarde complète des
+   deux mondes le 30.09 au soir. (3) L'interne Nr. / Objektnr. du FWD est un
+   TEXTE LIBRE, écrit pendant la planification (dans le Schicht-Detail).
+   (4) « BED » dans la Dispo signifie Bediener. (5) Le bouton de la
+   Baustellenkontrolle est ouvert à TOUT LE MONDE (tous les profils).
+   (6) L'Assistent part des habitudes de toute la maison, puis s'affine par
+   planificateur quand le plan porte son auteur. (7) WhatsApp = partage
+   simple (fenêtre de partage ou lien wa.me), sans compte Business.
+   (8) Tant que les captures premium ne sont pas revues, seul un correctif
+   bâti sur la version en ligne du matin se déploie ; la tête de v2-socle
+   attend.]
