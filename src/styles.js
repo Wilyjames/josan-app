@@ -9164,4 +9164,158 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+/* ============================================================
+   == ANKER-W4-ASSISTENT == LE PANNEAU DE LA PLANUNGSASSISTENZ
+   29.09.2026 — clauses 228 (rendu premium) et 241 ④ (l'assistant
+   explique, et propose selon le style).
+
+   BLOC NOMME. Il n'ecrit AUCUN jeton : P0 les tient, ce bloc les cite.
+   Aucune couleur en dur, aucun !important, aucun degrade neuf, aucune
+   ombre au-dela de --sh-3 — les quatre plafonds de la charte 4B restent
+   ou ils sont.
+
+   CE QU IL TIENT, SECTION 4C.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT (il cite
+      .schirm-kopf, qui passe deja en colonne), pied d'actions EN BAS et
+      pleine largeur par .aktionen-unten, cibles de 44 px (--tap) sur
+      chaque geste, aucun defilement horizontal (les noms et les motifs
+      cassent), zones sures par --sicher-*.
+    · Ordinateur : largeur de lecture bornee par --lese sur les phrases,
+      colonnes alignees pour que deux candidats se comparent LIGNE A
+      LIGNE (c'est tout l'objet d'une explication), survol court,
+      focus visible partout.
+
+   LA LIGNE D EXPLICATION EST UNE GRILLE, PAS UNE SUITE DE BOITES. Quatre
+   colonnes fixes — signe, critere, valeur, points — pour qu'un oeil
+   descende la colonne des points sans la chercher. Sous 620 px elle se
+   replie sur deux lignes : la valeur et les points restent COTE A COTE,
+   parce que c'est leur couple qui se lit.
+
+   UN TERME QUI NE PESE PAS garde sa ligne, en --tx-muted : le retirer
+   rendrait le total inexplicable (U2.1 F5).
+   =================================================================== */
+.w4a{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.w4a-kopf{background:var(--flaeche);gap:var(--sp-3)}
+.w4a-kopf-t{min-width:0;flex:1 1 auto}
+.w4a-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.w4a-sub{margin-top:2px;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:anywhere}
+.w4a-stil{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx)}
+.w4a-x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:none;border:1px solid var(--linie);border-radius:var(--r-knopf);
+ color:var(--tx-muted);font-size:var(--t-kopf);cursor:pointer;
+ transition:border-color var(--tr-fix),color var(--tr-fix)}
+.w4a-x:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.w4a-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+.w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
+.w4a-filter .chip-pick{min-height:var(--tap)}
+.w4a-seg{margin-bottom:0}
+
+.w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* ---- LES CARTES DE PROPOSITION ---- */
+.w4a-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.w4a-karte:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2)}
+.w4a-warnung{border-left:3px solid var(--st-warn)}
+.w4a-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-karte-t{font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ overflow-wrap:anywhere}
+.w4a-karte-namen{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:anywhere}
+.w4a-karte-e{margin:0;max-width:var(--lese);font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-lesen);overflow-wrap:anywhere}
+.w4a-karte-basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);min-width:0}
+.w4a-karte-basis .k{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ color:var(--tx-muted)}
+.w4a-karte-basis .v{font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.w4a-karte-basis .r{color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.w4a-karte-refus{margin-top:0}
+.w4a-karte-akt{margin-top:var(--sp-2);padding-top:var(--sp-2);justify-content:flex-start}
+.w4a-karte-akt .btn-prim{width:auto;padding:10px 18px;font-size:var(--t-text);min-height:var(--tap)}
+.w4a-karte-akt .btn-ghost{min-height:var(--tap)}
+
+/* ---- LES CANDIDATS ---- */
+.w4a-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.w4a-gruppe-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.w4a-hinweis{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.w4a-kandidat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.w4a-kandidat:last-child{border-bottom:none}
+.w4a-kandidat-gesperrt{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.w4a-kandidat-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:anywhere}
+.w4a-kandidat-m{font-size:var(--t-klein);color:var(--st-gefahr);line-height:var(--lh-text);
+ overflow-wrap:anywhere}
+.w4a-warum{margin-left:auto;min-height:var(--tap)}
+.w4a-einplanen{width:auto;padding:9px 16px;font-size:var(--t-klein);min-height:var(--tap)}
+
+/* ---- L EXPLICATION : QUATRE COLONNES, ALIGNEES ---- */
+.w4a-gruende{display:flex;flex-direction:column;gap:2px;
+ padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--akzent);
+ background:var(--flaeche-tief);border-radius:var(--r-s);min-width:0}
+.w4a-gruende-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);margin-bottom:var(--sp-1)}
+.w4a-gruende-kopf .num{margin-left:auto;font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.w4a-grund{display:grid;grid-template-columns:auto minmax(0,1fr) auto 4.5em;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);
+ line-height:var(--lh-text);min-width:0;padding:2px 0}
+.w4a-grund .wchip{justify-self:start}
+.w4a-grund-t{min-width:0;overflow-wrap:anywhere}
+.w4a-grund-w{color:var(--tx-muted);text-align:right;font-variant-numeric:tabular-nums;
+ overflow-wrap:anywhere}
+.w4a-grund-p{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-grund-m{grid-column:2 / -1;font-style:normal;font-size:var(--t-mikro);
+ color:var(--tx-muted);overflow-wrap:anywhere}
+.w4a-inert{color:var(--tx-muted)}
+
+/* ---- LA SECTION « WARUM » ---- */
+.w4a-warum-kopf{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ color:var(--tx-muted);line-height:var(--lh-lesen)}
+.w4a-warum-z{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);padding:var(--sp-1) 0;
+ border-bottom:1px solid var(--linie-weich);min-width:0}
+.w4a-warum-z:last-child{border-bottom:none}
+.w4a-warum-t{min-width:0;overflow-wrap:anywhere}
+.w4a-warum-a{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-warum-g{text-align:right;color:var(--tx-muted);font-variant-numeric:tabular-nums;
+ overflow-wrap:anywhere}
+
+/* Le chiffre de ce panneau s aligne en chiffres tabulaires meme hors
+   tableau : .tbl td.num ne vaut que dans une cellule. */
+.w4a .num{font-variant-numeric:tabular-nums}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:620px){
+ /* La ligne d explication se replie : le critere sur sa ligne, la valeur
+    et les points ENSEMBLE sur la suivante — c est leur couple qui se lit. */
+ .w4a-grund{grid-template-columns:auto minmax(0,1fr) auto}
+ .w4a-grund-w{grid-column:2}
+ .w4a-grund-p{grid-column:3}
+}
+@media(max-width:430px){
+ .w4a{gap:var(--sp-2);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ /* UNE colonne, partout, et rien ne depasse en largeur. */
+ .w4a-karte-kopf,.w4a-kandidat-kopf{flex-direction:column;align-items:flex-start}
+ .w4a-kandidat-gesperrt{flex-direction:column;align-items:flex-start}
+ .w4a-warum{margin-left:0;width:100%;justify-content:center}
+ .w4a-einplanen{width:100%;justify-content:center}
+ .w4a-karte-akt{flex-direction:column;align-items:stretch}
+ .w4a-karte-akt .btn-prim,.w4a-karte-akt .btn-ghost{width:100%;justify-content:center}
+ .w4a-filter .chip-pick{flex:1 1 auto;justify-content:center}
+ /* La section « Warum » perd sa troisieme colonne : la part suffit au
+    pouce, le poids par unite reste lisible dessous. */
+ .w4a-warum-z{grid-template-columns:minmax(0,1fr) auto}
+ .w4a-warum-g{grid-column:1 / -1;text-align:left}
+}
+/* ---- fin ANKER-W4-ASSISTENT ---- */
+
 `;

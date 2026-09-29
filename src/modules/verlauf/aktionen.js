@@ -464,6 +464,13 @@ export const AKTION_LABEL = {
   "pausenregel stufe entfernt": "Pausenstufe entfernt",
   "pausenregel stufe hinzugefuegt": "Pausenstufe hinzugefügt",
   personalakte_getrennt: "Personalakte getrennt",
+  // 29.09.2026 · W4 (clause 241 ④) — L'ASSISTANT PROPOSE, L'HUMAIN REPREND.
+  // La proposition n'est jamais posée par la machine : elle passe par la
+  // MÊME porte que la saisie, sur un clic. Ce code est celui du clic, et il
+  // garde avec lui la BASE de la proposition (« 7 von 9 Wochen ») — rejouer
+  // le style d'aujourd'hui dans six mois répondrait à une question qu'on
+  // n'a pas posée (même doctrine que `vorschlag_angenommen` pour le barème).
+  plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
