@@ -5385,3 +5385,50 @@ donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Wilfrid, CEO, 
    Nachweis, le bulletin, le DATEV et la LNW-Vorbereitung lisent la même
    règle. Une fonction inconnue du gabarit n'est jamais tue : le Nachweis la
    nomme comme manque au lieu de l'omettre.]
+
+« tu dois apprendre comment remplir les leistungsnachweis..tout est expliquer dans le pdf et pour voir tout ce qui a ete fait regarde le  ": commit 39acac5a sur v2-socle, en ligne sur origin (git status : à jour avec origin/v2-socle). Il contient scripts/handbuch/leistungsnachweis.mjs et le dossier docs/handbuch/leistungsnachweis/ (les six HTML, les six PDF, le logo découpé).
+
+Pour Cockpit, j'ai retenu la version Cockpit comme spécification du remplissage automatique (la page « Zuordnung der Felder » de chaque PDF : champ, source, règle) et je l'ai notée en mémoire avec les règles que tu as tranchées aujourd'hui, pour que le câblage dans l'app parte de là et non d'un résumé.
+
+Deux valeurs d'exemple restent à confirmer avant le câblage : ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de l'interne Nr./Objektnr. pour FWD sera donner dans le pannel duwochen plannung » (29.09.2026, Wilfrid, CEO, en transmettant les trois PDF Cockpit docs/handbuch/leistungsnachweis/lnw-fsg-cockpit.pdf, lnw-fwd-cockpit.pdf, lnw-infrago-cockpit.pdf, et le mot d'une autre de ses sessions)
+
+[→ (230) LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION
+   DU REMPLISSAGE AUTOMATIQUE. Ce que Wilfrid ordonne : apprendre à remplir
+   les Leistungsnachweise tels que les trois PDF Cockpit (FSG, FWD, InfraGO,
+   commit 39acac5a, docs/handbuch/leistungsnachweis/) l'expliquent — la page
+   « Zuordnung der Felder » de chacun (champ, source, règle) et les règles
+   d'aujourd'hui (statut du matériel par jour : Aufbau, Vorhaltung, Abbau,
+   Aufbau und Abbau ; matériel et remarque seulement sur la ligne de la
+   Sakra ; quantité commandée, remplacée par la quantité déclarée si elle est
+   plus grande, la différence expliquée ; jours croissants, Sakra d'abord,
+   une ligne vide après chaque jour, dix lignes par feuille, un jour jamais
+   coupé sur deux feuilles ; pause 30 min jusqu'à 10 h, 60 au-delà ; aucun
+   champ de signature ni de numéro du bureau rempli par le système). Le
+   câblage de l'update 5 (LNW-Vorbereitung) part de ces pages, pas d'un
+   résumé. Deux valeurs restent à confirmer par Wilfrid avant le câblage :
+   ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de
+   l'interne Nr./Objektnr. pour FWD, qui sera donnée dans le panneau du
+   Wochenplan.]
+
+« il faut donc que tu rebearbeiten lepanel "Schichtdetail" de tel en sorte que tout les angaben necessaire  pour preremplir le leistungsnachweis . le panel schichtdetail doit etre chic , premium , raffiné--sur ordi comme sur version mobile et surtout resonsive...a travers ce schichtdetail on doit avoir toutes les infos pour remplir automatiquement les leistungsnachweis et tout les protocoles, baustelle checkliste etc..et tout doit etre expliquer pour faciliter l planification
+lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
+
+[→ (231) LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que
+   Wilfrid ordonne : retravailler le panneau Schicht-Detail pour qu'il porte
+   TOUTES les données nécessaires au préremplissage du Leistungsnachweis
+   (selon les manuels de la clause 230) et de tous les protocoles (Baustellen-
+   kontrolle) et de la Baustellen-Checkliste ; chic, premium, raffiné, sur
+   ordinateur comme sur téléphone, responsive ; tout y est EXPLIQUÉ pour
+   faciliter la planification. Et : lancer les agents, continuer. Ce que je
+   lis : le Schicht-Detail (update 2, B2) devient l'écran de saisie de la
+   planification documentaire — au niveau du Kasten : client et gabarit
+   (InfraGO, FWD, FSG), A-Nummer, Ort/Strecke, SAP/IH, interne Nr./Objektnr.,
+   Bündelmaßnahme, AAR, Bahnstelle, Rahmenkostenstelle, la commande de
+   matériel avec ses jours et son mode (séjour ou montage/démontage
+   quotidien) ; au niveau du jour : la Sakra, les quantités déclarées, la
+   remarque ; au niveau de la personne : la lettre de fonction du gabarit ;
+   avec, pour chaque champ, une explication courte (à quoi il sert, où il
+   atterrit sur le document). L'update 5 relit ces données par le moteur du
+   manuel ; la Checkliste (update 3) et la Kontrolle (update 4) aussi. Les
+   agents sont relancés (P1, P2, P3, Z5 reprises ; S1 Schicht-Detail ; L1 le
+   moteur du LNW selon les manuels ; puis Z2, Z3, D2, D4 ; D3 ; Z4, D5, P5).]
