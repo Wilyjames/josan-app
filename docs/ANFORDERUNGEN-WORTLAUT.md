@@ -5458,3 +5458,14 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    Cockpit et Mitarbeiter), le générateur, le moteur du LNW (mission L1), le
    modèle du Schicht-Detail (mission S1) et le catalogue des articles le
    disent ainsi ; la valeur « ouverte » de la clause 230 est close.]
+
+« et dans le schicht detail panel que veux tu dire par art der arbeit? » / « c est quoi le but? » / « non ca a ete ecrit par rapport au baustelle kontrolleje compend » (29.09.2026, Wilfrid, CEO)
+
+[→ (234) « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN-
+   KONTROLLE. Le champ vient de la Dispo (étiquette « Art der Arbeit » à côté
+   d'un Kasten, relevé D1 ; importé par l'update 2 dans le Zusatz de la
+   cellule). Wilfrid confirme le but : il décrit la nature du travail du
+   client sur la voie ce jour-là et prérempli la Baustellenkontrolle (update
+   4, mesures et installations planifiées) — et, avec elle, la Sakra-Mappe et
+   la Checkliste là où elles nomment la prestation. Le LNW ne le porte pas.
+   L'explication du champ dans le panneau (clause 231) le dit ainsi.]
