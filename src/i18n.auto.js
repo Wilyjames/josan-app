@@ -7968,6 +7968,74 @@ export default {
   // NOMBRES ne sont pas dans ces clés : ils voyagent à côté, comme S74 l'a
   // posé le 05.09 — une clé qui porte un compte ne se retrouve jamais.
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Rien n'attend de décision — mais toutes les sources n'ont pas répondu.",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "ohne Termin": "sans échéance",
+    "Quelle der Aufgabe": "Source de la tâche",
+    "Aufgabe im Detail": "La tâche en détail",
+    "Gegeben von": "Donnée par",
+    "niemand — selbst gesetzt": "personne — prise pour soi",
+    "unbekannte Quelle": "source inconnue",
+    "Die Quelle dieser Aufgabe öffnen": "Ouvrir la source de cette tâche",
+    "Zur Quelle": "Vers la source",
+    "bei der Quelle:": "chez la source :",
+    "Hängt ab von": "Dépend de",
+    "nicht auffindbar": "introuvable",
+    "Blockiert weil": "Bloquée parce que",
+    "zu ergänzen — diese Aufgabe verlangt ihn": "à compléter — cette tâche l'exige",
+    "Ein Schreibvorgang läuft noch.": "Une écriture est encore en cours.",
+    "Ohne Abteilung geht die Aufgabe nirgendwohin.": "Sans service, la tâche ne va nulle part.",
+    "Nachweis der Erledigung": "Preuve de réalisation",
+    "In einem Satz, für den, der es später liest.": "En une phrase, pour celui qui le lira plus tard.",
+    "Abbrechen, ohne etwas zu schreiben.": "Annuler sans rien écrire.",
+    "ohne Datum": "sans date",
+    "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Aucun pas encore — la tâche est telle qu'elle a été donnée.",
+    "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "La porte des tâches n'est pas branchée sur cet écran — rien n'a été écrit.",
+    "Die Aufgabe wurde nicht geändert.": "La tâche n'a pas été modifiée.",
+    "Eine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.": "Une tâche, un état, une histoire — la même partout.",
+    "Titel, Baustelle, Verantwortlicher …": "Titre, chantier, responsable …",
+    "Aufgaben filtern": "Filtrer les tâches",
+    "Dieser Filter bleibt auf diesem Gerät gespeichert.": "Ce filtre reste enregistré sur cet appareil.",
+    "Die Aufgaben wurden nicht gelesen.": "Les tâches n'ont pas été lues.",
+    "Solange die Quelle nicht antwortet, steht hier keine Zahl — auch keine Null.": "Tant que la source ne répond pas, aucun chiffre ici — pas même zéro.",
+    "Kein Treffer für diese Filter.": "Aucun résultat pour ces filtres.",
+    "Keine Aufgabe.": "Aucune tâche.",
+    "Die Filter dieses Geräts schränken die Liste ein.": "Les filtres de cet appareil restreignent la liste.",
+    "Hier steht, was jemand zu tun übernommen hat — noch hat es niemand.": "Ici figure ce que quelqu'un s'est engagé à faire — personne encore.",
+    "Keine Aufgabe gewählt.": "Aucune tâche choisie.",
+    "Links eine Zeile wählen — sie öffnet sich hier in voller Breite.": "Choisir une ligne à gauche — elle s'ouvre ici en pleine largeur.",
+    "Blockieren": "Bloquer",
+    "Erledigen": "Terminer",
+    "Zur Nachbesserung": "Renvoyer pour correction",
+    "Unbekannter Status": "Statut inconnu",
+    "Ohne Grund wird keine Aufgabe blockiert": "Aucune tâche n'est bloquée sans motif",
+    "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst": "Qui a déclaré une tâche faite ne la vérifie pas lui-même",
+    "Diese Aufgabe verlangt einen Nachweis der Erledigung": "Cette tâche exige une preuve de réalisation",
+    "Die Aufgabe, von der diese abhängt, ist nicht auffindbar": "La tâche dont celle-ci dépend est introuvable",
+    "Zuerst die Aufgabe abschließen, von der diese abhängt": "Terminer d'abord la tâche dont celle-ci dépend",
+    "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Les pièces restent sur leur source — la tâche les référence",
+    "Keine Schreibrechte für Aufgaben & Berichte": "Aucun droit d'écriture sur Tâches et rapports",
+    "Grund der Rücknahme ist Pflicht": "Le motif du retrait est obligatoire",
+    "Mitarbeiter-Dokument": "Document du collaborateur",
+    "Kraftstoff-Anfrage": "Demande de carburant",
+    "Stellungnahme": "Prise de position",
+    "Aufgabe blockiert — mit Grund": "Tâche bloquée — avec motif",
+    "An fällige Aufgabe erinnert": "Rappel d'une tâche échue",
+    "Erinnerung zur Aufgabe zurückgenommen": "Rappel de la tâche retiré",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Aufgabe blockieren?": "Bloquer la tâche ?",
+    "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "La tâche s'arrête. Celui qui la porte et celui qui l'a donnée lisent le motif.",
+    "Warum ist sie blockiert?": "Pourquoi est-elle bloquée ?",
+    "Woran hängt es?": "À quoi cela tient-il ?",
   },
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
@@ -15928,6 +15996,74 @@ export default {
   // NOMBRES ne sont pas dans ces clés : ils voyagent à côté, comme S74 l'a
   // posé le 05.09 — une clé qui porte un compte ne se retrouve jamais.
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nothing is waiting for a decision — but not every source has answered.",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "ohne Termin": "no due date",
+    "Quelle der Aufgabe": "Source of the task",
+    "Aufgabe im Detail": "The task in detail",
+    "Gegeben von": "Given by",
+    "niemand — selbst gesetzt": "nobody — set by oneself",
+    "unbekannte Quelle": "unknown source",
+    "Die Quelle dieser Aufgabe öffnen": "Open the source of this task",
+    "Zur Quelle": "To the source",
+    "bei der Quelle:": "with the source:",
+    "Hängt ab von": "Depends on",
+    "nicht auffindbar": "not found",
+    "Blockiert weil": "Blocked because",
+    "zu ergänzen — diese Aufgabe verlangt ihn": "to be added — this task requires it",
+    "Ein Schreibvorgang läuft noch.": "A write is still running.",
+    "Ohne Abteilung geht die Aufgabe nirgendwohin.": "Without a department the task goes nowhere.",
+    "Nachweis der Erledigung": "Proof of completion",
+    "In einem Satz, für den, der es später liest.": "In one sentence, for whoever reads it later.",
+    "Abbrechen, ohne etwas zu schreiben.": "Cancel without writing anything.",
+    "ohne Datum": "without a date",
+    "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "No step yet — the task stands as it was given.",
+    "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "The tasks gate is not wired on this screen — nothing was written.",
+    "Die Aufgabe wurde nicht geändert.": "The task was not changed.",
+    "Eine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.": "One task, one state, one history — the same everywhere.",
+    "Titel, Baustelle, Verantwortlicher …": "Title, site, responsible …",
+    "Aufgaben filtern": "Filter tasks",
+    "Dieser Filter bleibt auf diesem Gerät gespeichert.": "This filter stays saved on this device.",
+    "Die Aufgaben wurden nicht gelesen.": "The tasks were not read.",
+    "Solange die Quelle nicht antwortet, steht hier keine Zahl — auch keine Null.": "As long as the source is silent, no number stands here — not even zero.",
+    "Kein Treffer für diese Filter.": "No match for these filters.",
+    "Keine Aufgabe.": "No task.",
+    "Die Filter dieses Geräts schränken die Liste ein.": "This device's filters narrow the list.",
+    "Hier steht, was jemand zu tun übernommen hat — noch hat es niemand.": "Here stands what someone has taken on — nobody yet.",
+    "Keine Aufgabe gewählt.": "No task chosen.",
+    "Links eine Zeile wählen — sie öffnet sich hier in voller Breite.": "Pick a row on the left — it opens here at full width.",
+    "Blockieren": "Block",
+    "Erledigen": "Complete",
+    "Zur Nachbesserung": "Send back for rework",
+    "Unbekannter Status": "Unknown status",
+    "Ohne Grund wird keine Aufgabe blockiert": "No task is blocked without a reason",
+    "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst": "Whoever reported a task done does not verify it themselves",
+    "Diese Aufgabe verlangt einen Nachweis der Erledigung": "This task requires proof of completion",
+    "Die Aufgabe, von der diese abhängt, ist nicht auffindbar": "The task this one depends on cannot be found",
+    "Zuerst die Aufgabe abschließen, von der diese abhängt": "First close the task this one depends on",
+    "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "The attachments stay with the source — the task refers to them",
+    "Keine Schreibrechte für Aufgaben & Berichte": "No write rights for Tasks & reports",
+    "Grund der Rücknahme ist Pflicht": "The reason for the withdrawal is mandatory",
+    "Mitarbeiter-Dokument": "Employee document",
+    "Kraftstoff-Anfrage": "Fuel request",
+    "Stellungnahme": "Statement",
+    "Aufgabe blockiert — mit Grund": "Task blocked — with reason",
+    "An fällige Aufgabe erinnert": "Reminded of a due task",
+    "Erinnerung zur Aufgabe zurückgenommen": "Task reminder withdrawn",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Aufgabe blockieren?": "Block the task?",
+    "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "The task stops. Whoever carries it and whoever gave it read the reason.",
+    "Warum ist sie blockiert?": "Why is it blocked?",
+    "Woran hängt es?": "What is it waiting on?",
   },
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
@@ -23888,6 +24024,74 @@ export default {
   // NOMBRES ne sont pas dans ces clés : ils voyagent à côté, comme S74 l'a
   // posé le 05.09 — une clé qui porte un compte ne se retrouve jamais.
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Hiçbir şey karar beklemiyor — ama her kaynak yanıt vermedi.",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "ohne Termin": "termin yok",
+    "Quelle der Aufgabe": "Görevin kaynağı",
+    "Aufgabe im Detail": "Görev ayrıntısı",
+    "Gegeben von": "Veren",
+    "niemand — selbst gesetzt": "kimse — kendine verilmiş",
+    "unbekannte Quelle": "bilinmeyen kaynak",
+    "Die Quelle dieser Aufgabe öffnen": "Bu görevin kaynağını aç",
+    "Zur Quelle": "Kaynağa",
+    "bei der Quelle:": "kaynakta:",
+    "Hängt ab von": "Şuna bağlı",
+    "nicht auffindbar": "bulunamadı",
+    "Blockiert weil": "Engellendi çünkü",
+    "zu ergänzen — diese Aufgabe verlangt ihn": "tamamlanacak — bu görev bunu istiyor",
+    "Ein Schreibvorgang läuft noch.": "Bir yazma işlemi sürüyor.",
+    "Ohne Abteilung geht die Aufgabe nirgendwohin.": "Birim olmadan görev hiçbir yere gitmez.",
+    "Nachweis der Erledigung": "Tamamlanma kanıtı",
+    "In einem Satz, für den, der es später liest.": "Sonradan okuyacak kişi için tek cümleyle.",
+    "Abbrechen, ohne etwas zu schreiben.": "Hiçbir şey yazmadan iptal et.",
+    "ohne Datum": "tarih yok",
+    "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Henüz adım yok — görev verildiği gibi duruyor.",
+    "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Görev kapısı bu ekranda bağlı değil — hiçbir şey yazılmadı.",
+    "Die Aufgabe wurde nicht geändert.": "Görev değiştirilmedi.",
+    "Eine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.": "Bir görev, bir durum, bir geçmiş — her yerde aynı.",
+    "Titel, Baustelle, Verantwortlicher …": "Başlık, şantiye, sorumlu …",
+    "Aufgaben filtern": "Görevleri filtrele",
+    "Dieser Filter bleibt auf diesem Gerät gespeichert.": "Bu filtre bu cihazda kayıtlı kalır.",
+    "Die Aufgaben wurden nicht gelesen.": "Görevler okunmadı.",
+    "Solange die Quelle nicht antwortet, steht hier keine Zahl — auch keine Null.": "Kaynak yanıt vermedikçe burada bir sayı yazmaz — sıfır da yazmaz.",
+    "Kein Treffer für diese Filter.": "Bu filtrelere uyan yok.",
+    "Keine Aufgabe.": "Görev yok.",
+    "Die Filter dieses Geräts schränken die Liste ein.": "Bu cihazın filtreleri listeyi daraltıyor.",
+    "Hier steht, was jemand zu tun übernommen hat — noch hat es niemand.": "Burada birinin üstlendiği iş yazar — henüz kimse üstlenmedi.",
+    "Keine Aufgabe gewählt.": "Seçili görev yok.",
+    "Links eine Zeile wählen — sie öffnet sich hier in voller Breite.": "Soldan bir satır seçin — burada tam genişlikte açılır.",
+    "Blockieren": "Engelle",
+    "Erledigen": "Tamamla",
+    "Zur Nachbesserung": "Düzeltmeye geri gönder",
+    "Unbekannter Status": "Bilinmeyen durum",
+    "Ohne Grund wird keine Aufgabe blockiert": "Hiçbir görev gerekçesiz engellenmez",
+    "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst": "Bir görevi bitti diye bildiren onu kendisi denetleyemez",
+    "Diese Aufgabe verlangt einen Nachweis der Erledigung": "Bu görev tamamlanma kanıtı ister",
+    "Die Aufgabe, von der diese abhängt, ist nicht auffindbar": "Bunun bağlı olduğu görev bulunamıyor",
+    "Zuerst die Aufgabe abschließen, von der diese abhängt": "Önce bunun bağlı olduğu görevi kapatın",
+    "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Ekler kaynağında kalır — görev onlara atıf yapar",
+    "Keine Schreibrechte für Aufgaben & Berichte": "Görevler ve raporlar için yazma yetkisi yok",
+    "Grund der Rücknahme ist Pflicht": "Geri alma gerekçesi zorunludur",
+    "Mitarbeiter-Dokument": "Çalışan belgesi",
+    "Kraftstoff-Anfrage": "Yakıt talebi",
+    "Stellungnahme": "Görüş",
+    "Aufgabe blockiert — mit Grund": "Görev engellendi — gerekçeli",
+    "An fällige Aufgabe erinnert": "Vadesi gelen göreve hatırlatma yapıldı",
+    "Erinnerung zur Aufgabe zurückgenommen": "Göreve dair hatırlatma geri alındı",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Aufgabe blockieren?": "Görev engellensin mi?",
+    "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Görev durur. Onu taşıyan ve veren kişi gerekçeyi okur.",
+    "Warum ist sie blockiert?": "Neden engellendi?",
+    "Woran hängt es?": "Neye takıldı?",
   },
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
@@ -31855,6 +32059,74 @@ export default {
   // NOMBRES ne sont pas dans ces clés : ils voyagent à côté, comme S74 l'a
   // posé le 05.09 — une clé qui porte un compte ne se retrouve jamais.
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nic nie czeka na decyzję — ale nie każde źródło odpowiedziało.",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "ohne Termin": "bez terminu",
+    "Quelle der Aufgabe": "Źródło zadania",
+    "Aufgabe im Detail": "Zadanie w szczegółach",
+    "Gegeben von": "Zlecone przez",
+    "niemand — selbst gesetzt": "nikt — zadanie własne",
+    "unbekannte Quelle": "nieznane źródło",
+    "Die Quelle dieser Aufgabe öffnen": "Otwórz źródło tego zadania",
+    "Zur Quelle": "Do źródła",
+    "bei der Quelle:": "przy źródle:",
+    "Hängt ab von": "Zależy od",
+    "nicht auffindbar": "nie do odnalezienia",
+    "Blockiert weil": "Zablokowane, ponieważ",
+    "zu ergänzen — diese Aufgabe verlangt ihn": "do uzupełnienia — to zadanie tego wymaga",
+    "Ein Schreibvorgang läuft noch.": "Trwa jeszcze zapis.",
+    "Ohne Abteilung geht die Aufgabe nirgendwohin.": "Bez działu zadanie nigdzie nie trafi.",
+    "Nachweis der Erledigung": "Dowód wykonania",
+    "In einem Satz, für den, der es später liest.": "Jednym zdaniem, dla tego, kto przeczyta to później.",
+    "Abbrechen, ohne etwas zu schreiben.": "Anuluj, nic nie zapisując.",
+    "ohne Datum": "bez daty",
+    "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Jeszcze żadnego kroku — zadanie jest takie, jak je zlecono.",
+    "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Brama zadań nie jest podłączona na tym ekranie — nic nie zapisano.",
+    "Die Aufgabe wurde nicht geändert.": "Zadanie nie zostało zmienione.",
+    "Eine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.": "Jedno zadanie, jeden stan, jedna historia — wszędzie ta sama.",
+    "Titel, Baustelle, Verantwortlicher …": "Tytuł, budowa, odpowiedzialny …",
+    "Aufgaben filtern": "Filtruj zadania",
+    "Dieser Filter bleibt auf diesem Gerät gespeichert.": "Ten filtr pozostaje zapisany na tym urządzeniu.",
+    "Die Aufgaben wurden nicht gelesen.": "Zadania nie zostały odczytane.",
+    "Solange die Quelle nicht antwortet, steht hier keine Zahl — auch keine Null.": "Dopóki źródło nie odpowie, nie ma tu żadnej liczby — także nie zera.",
+    "Kein Treffer für diese Filter.": "Brak wyników dla tych filtrów.",
+    "Keine Aufgabe.": "Brak zadań.",
+    "Die Filter dieses Geräts schränken die Liste ein.": "Filtry tego urządzenia zawężają listę.",
+    "Hier steht, was jemand zu tun übernommen hat — noch hat es niemand.": "Tu stoi to, czego ktoś się podjął — jeszcze nikt.",
+    "Keine Aufgabe gewählt.": "Nie wybrano zadania.",
+    "Links eine Zeile wählen — sie öffnet sich hier in voller Breite.": "Wybierz wiersz po lewej — otworzy się tu na pełną szerokość.",
+    "Blockieren": "Zablokuj",
+    "Erledigen": "Zakończ",
+    "Zur Nachbesserung": "Zwróć do poprawy",
+    "Unbekannter Status": "Nieznany status",
+    "Ohne Grund wird keine Aufgabe blockiert": "Żadne zadanie nie jest blokowane bez powodu",
+    "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst": "Kto zgłosił zadanie jako wykonane, sam go nie sprawdza",
+    "Diese Aufgabe verlangt einen Nachweis der Erledigung": "To zadanie wymaga dowodu wykonania",
+    "Die Aufgabe, von der diese abhängt, ist nicht auffindbar": "Zadanie, od którego to zależy, jest nie do odnalezienia",
+    "Zuerst die Aufgabe abschließen, von der diese abhängt": "Najpierw zamknij zadanie, od którego to zależy",
+    "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Załączniki zostają przy źródle — zadanie się do nich odwołuje",
+    "Keine Schreibrechte für Aufgaben & Berichte": "Brak praw zapisu dla Zadań i raportów",
+    "Grund der Rücknahme ist Pflicht": "Powód wycofania jest obowiązkowy",
+    "Mitarbeiter-Dokument": "Dokument pracownika",
+    "Kraftstoff-Anfrage": "Wniosek o paliwo",
+    "Stellungnahme": "Stanowisko",
+    "Aufgabe blockiert — mit Grund": "Zadanie zablokowane — z powodem",
+    "An fällige Aufgabe erinnert": "Przypomniano o zadaniu z terminem",
+    "Erinnerung zur Aufgabe zurückgenommen": "Przypomnienie o zadaniu wycofane",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Aufgabe blockieren?": "Zablokować zadanie?",
+    "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Zadanie staje. Ten, kto je niesie, i ten, kto je zlecił, czytają powód.",
+    "Warum ist sie blockiert?": "Dlaczego jest zablokowane?",
+    "Woran hängt es?": "Na czym to stoi?",
   },
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
@@ -39815,5 +40087,73 @@ export default {
   // NOMBRES ne sont pas dans ces clés : ils voyagent à côté, comme S74 l'a
   // posé le 05.09 — une clé qui porte un compte ne se retrouve jamais.
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nimic nu așteaptă o decizie — dar nu toate sursele au răspuns.",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "ohne Termin": "fără termen",
+    "Quelle der Aufgabe": "Sursa sarcinii",
+    "Aufgabe im Detail": "Sarcina în detaliu",
+    "Gegeben von": "Dată de",
+    "niemand — selbst gesetzt": "nimeni — luată pentru sine",
+    "unbekannte Quelle": "sursă necunoscută",
+    "Die Quelle dieser Aufgabe öffnen": "Deschide sursa acestei sarcini",
+    "Zur Quelle": "La sursă",
+    "bei der Quelle:": "la sursă:",
+    "Hängt ab von": "Depinde de",
+    "nicht auffindbar": "de negăsit",
+    "Blockiert weil": "Blocată pentru că",
+    "zu ergänzen — diese Aufgabe verlangt ihn": "de completat — această sarcină îl cere",
+    "Ein Schreibvorgang läuft noch.": "O scriere este încă în curs.",
+    "Ohne Abteilung geht die Aufgabe nirgendwohin.": "Fără departament, sarcina nu ajunge nicăieri.",
+    "Nachweis der Erledigung": "Dovada realizării",
+    "In einem Satz, für den, der es später liest.": "Într-o frază, pentru cel care o va citi mai târziu.",
+    "Abbrechen, ohne etwas zu schreiben.": "Anulează fără a scrie nimic.",
+    "ohne Datum": "fără dată",
+    "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Niciun pas încă — sarcina stă așa cum a fost dată.",
+    "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Poarta sarcinilor nu este conectată pe acest ecran — nu s-a scris nimic.",
+    "Die Aufgabe wurde nicht geändert.": "Sarcina nu a fost modificată.",
+    "Eine Aufgabe, ein Zustand, eine Geschichte — überall dieselbe.": "O sarcină, o stare, o istorie — aceeași peste tot.",
+    "Titel, Baustelle, Verantwortlicher …": "Titlu, șantier, responsabil …",
+    "Aufgaben filtern": "Filtrează sarcinile",
+    "Dieser Filter bleibt auf diesem Gerät gespeichert.": "Acest filtru rămâne salvat pe acest dispozitiv.",
+    "Die Aufgaben wurden nicht gelesen.": "Sarcinile nu au fost citite.",
+    "Solange die Quelle nicht antwortet, steht hier keine Zahl — auch keine Null.": "Cât timp sursa nu răspunde, aici nu stă nicio cifră — nici zero.",
+    "Kein Treffer für diese Filter.": "Niciun rezultat pentru aceste filtre.",
+    "Keine Aufgabe.": "Nicio sarcină.",
+    "Die Filter dieses Geräts schränken die Liste ein.": "Filtrele acestui dispozitiv restrâng lista.",
+    "Hier steht, was jemand zu tun übernommen hat — noch hat es niemand.": "Aici stă ce și-a asumat cineva — încă nimeni.",
+    "Keine Aufgabe gewählt.": "Nicio sarcină aleasă.",
+    "Links eine Zeile wählen — sie öffnet sich hier in voller Breite.": "Alege un rând în stânga — se deschide aici pe toată lățimea.",
+    "Blockieren": "Blochează",
+    "Erledigen": "Finalizează",
+    "Zur Nachbesserung": "Trimite spre corectare",
+    "Unbekannter Status": "Stare necunoscută",
+    "Ohne Grund wird keine Aufgabe blockiert": "Nicio sarcină nu se blochează fără motiv",
+    "Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst": "Cine a raportat o sarcină ca făcută nu o verifică el însuși",
+    "Diese Aufgabe verlangt einen Nachweis der Erledigung": "Această sarcină cere o dovadă a realizării",
+    "Die Aufgabe, von der diese abhängt, ist nicht auffindbar": "Sarcina de care depinde aceasta nu poate fi găsită",
+    "Zuerst die Aufgabe abschließen, von der diese abhängt": "Închide mai întâi sarcina de care depinde aceasta",
+    "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Anexele rămân la sursă — sarcina face trimitere la ele",
+    "Keine Schreibrechte für Aufgaben & Berichte": "Fără drept de scriere pentru Sarcini și rapoarte",
+    "Grund der Rücknahme ist Pflicht": "Motivul retragerii este obligatoriu",
+    "Mitarbeiter-Dokument": "Document al angajatului",
+    "Kraftstoff-Anfrage": "Cerere de carburant",
+    "Stellungnahme": "Punct de vedere",
+    "Aufgabe blockiert — mit Grund": "Sarcină blocată — cu motiv",
+    "An fällige Aufgabe erinnert": "S-a reamintit o sarcină scadentă",
+    "Erinnerung zur Aufgabe zurückgenommen": "Reamintirea sarcinii a fost retrasă",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Aufgabe blockieren?": "Blocați sarcina?",
+    "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Sarcina se oprește. Cel care o poartă și cel care a dat-o citesc motivul.",
+    "Warum ist sie blockiert?": "De ce este blocată?",
+    "Woran hängt es?": "De ce anume depinde?",
   }
 };

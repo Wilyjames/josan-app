@@ -505,6 +505,30 @@ export function aufgabeUnzureichendFrage(t) {
   });
 }
 
+// ------------------------------------------------------------
+//  29.09.2026 · MISSION D2 (F6), concept update 8 — LE BLOCAGE DIT POURQUOI.
+//
+//  CE QUI ÉTAIT MESURÉ : ce bouton posait `blockiert` d'un clic, sans un mot.
+//  Le porteur retrouvait sa tâche arrêtée et le poseur voyait « blockiert »
+//  dans sa liste — ni l'un ni l'autre ne savait sur QUOI. C'est exactement
+//  le tort que `unzureichend` a réparé le 04.09, de l'autre côté du cycle :
+//  « un refus exige son motif » (09.08) vaut aussi pour un arrêt.
+//
+//  La porte l'exige désormais (`aufgabeStatusFehler`) ; cette boîte est ce
+//  qui fait que l'écran le demande AVANT, au lieu d'essuyer un refus.
+// ------------------------------------------------------------
+export function aufgabeBlockierenFrage(t) {
+  return frage({
+    titel: tt("Aufgabe blockieren?"),
+    text: (t && t.titel) || "",
+    details: tt("Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund."),
+    eingabe: { label: tt("Warum ist sie blockiert?"), pflicht: true, mehrzeilig: true,
+      platzhalter: tt("Woran hängt es?") },
+    gefahr: false,
+    okLabel: tt("Blockieren"),
+  });
+}
+
 /** La LIGNE d'une tâche dans « Alle Aufgaben », côté poseur. Exportée depuis
  *  le 04.09 (20 h 00), même raison que `ZielBlock` : « deux réponses sur une
  *  tâche rendue » se mesure en la rendant, pas en lisant le fichier. */
@@ -565,6 +589,13 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     if (!antwort || !antwort.ok || !clean(antwort.text)) return;
     await setStatus("unzureichend", { nachbesserung: antwort.text });
   };
+  // 29.09.2026 — D2 : le blocage passe par sa boîte, comme le renvoi. Sans
+  // texte, la porte n'est pas appelée : on n'arrête pas une tâche en silence.
+  const blockieren = async () => {
+    const antwort = await aufgabeBlockierenFrage(t);
+    if (!antwort || !antwort.ok || !clean(antwort.text)) return;
+    await setStatus("blockiert", { blockGrund: antwort.text });
+  };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
   const unterSpeichern = async (liste) => {
     try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
@@ -614,6 +645,12 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           l'Überwachung ne demande pas deux fois la même chose. */}
       {t.status === "unzureichend" && t.nachbesserung &&
         <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+      {/* 29.09.2026 — D2 : le motif du blocage se lit LÀ OÙ la tâche est
+          arrêtée, comme la consigne de nachbesserung se lit là où elle est
+          rendue. Une tâche « blockiert » sans son motif sous les yeux du
+          poseur, c'est le même écran muet, un cran plus tôt dans le cycle. */}
+      {t.status === "blockiert" && t.blockGrund &&
+        <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
       {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
       {((t.unteraufgaben || []).length > 0) &&
         <div className="fns taa-det taa-unter">
@@ -642,7 +679,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           t.status !== "blockiert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
-          <button className="btn-ghost sm" onClick={() => setStatus("blockiert")}>⛔ {tt("Blockiert")}</button>}
+          <button className="btn-ghost sm" onClick={blockieren}>⛔ {tt("Blockiert")}</button>}
         {t.status === "blockiert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("Weiter")}</button>}
         {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&

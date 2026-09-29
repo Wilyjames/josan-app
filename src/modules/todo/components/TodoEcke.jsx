@@ -556,6 +556,9 @@ export function AufgabeKarte({ t, td, wer, toast }) {
           « Wieder öffnen » causait tout seul jusqu'à ce soir. */}
       {t.status === "unzureichend" && t.nachbesserung &&
         <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+      {/* 29.09.2026 — D2 : le porteur lit POURQUOI sa tâche est arrêtée. */}
+      {t.status === "blockiert" && t.blockGrund &&
+        <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
 
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
       {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&

@@ -51,7 +51,11 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // l Abteilung, puis Prufung de celui qui a pose (abschliessen ou rendre).
   ZIEL_URTEIL, ZIEL_MELDBAR, ZIEL_POSEUR_STANDARD, zielPoseur,
   darfZielMelden, darfZielPruefen,
-  aufgabePoseur, darfAufgabeMelden, darfAufgabePruefen,
+  // 29.09.2026 — D2 : `darfAufgabeMelden` et `darfAufgabePruefen` ne sont
+  // plus appelés ICI, mais ils n'ont pas bougé d'un mot : c'est
+  // `aufgabeStatusFehler` (todo/aufgabe.js) qui les consulte, avec les trois
+  // règles neuves, pour que l'écran et la porte lisent le MÊME juge.
+  aufgabePoseur,
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren,
@@ -61,6 +65,15 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // piece jointe. La porte ne recopie AUCUNE de ces regles : elle les lit.
   darfBerichteLesen, sichtbareBerichte, istBerichtStatus, berichtStatusRoh,
   berichtAnlagen, darfAnlageEntfernen, berichtGelesenNotif } from "./logic.js";
+// ------------------------------------------------------------
+//  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
+//  Le SENS de l'import : `todo/aufgabe.js` ne lit que `koordination/logic.js`
+//  (une feuille : elle n'importe aucun repository), donc aucun cycle ne se
+//  referme. La porte appelle les règles ; elle n'en recopie pas une seule,
+//  et le panneau de D2 appellera les mêmes pour poser ses `title`.
+// ------------------------------------------------------------
+import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
+  from "../todo/aufgabe.js";
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
@@ -155,6 +168,12 @@ const kv = {
   async todoSpeichern(t) {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
+    // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
+    // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
+    // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce
+    // divergent au premier retrait, et c'est celle du dossier qui fait foi.
+    const anlagen = anlagenVerbot(t);
+    if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
     // « Une correction de titre efface la delegation (quelle, zugewiesenVon,
@@ -203,6 +222,33 @@ const kv = {
       organisationDeadline: uebernehmen("organisationDeadline", null),
       refTabelle: t.refTabelle || null,
       refId: t.refId || null,
+      // ------------------------------------------------------------
+      //  29.09.2026 — MISSION D2 (F6), concept update 8. SIX CHAMPS QUE LA
+      //  PORTE JETAIT EN SILENCE.
+      //
+      //  `felder` est une liste BLANCHE : ce qu'elle ne nomme pas n'entre
+      //  pas dans le magasin, sans erreur et sans trace. D1 (la file unique)
+      //  passe déjà `baustelle` et `sid` à cette porte depuis le 29.09
+      //  (`uebernahmeAufgabe`) — les deux tombaient ici, et la tâche née
+      //  d'une décision arrivait chez son porteur sans dire de QUEL chantier
+      //  ni de quelle Schicht elle parle. C'est le tort le plus discret de
+      //  tous : la porte répond « enregistré » et la moitié du fait manque.
+      //
+      //  Les quatre autres sont ceux que le concept ajoute : le motif de
+      //  blocage, la dépendance, la preuve de réalisation, et le fait que le
+      //  poseur l'EXIGE ou non. Même règle de conservation que les voisins :
+      //  ce que l'appelant ne NOMME pas est conservé.
+      // ------------------------------------------------------------
+      baustelle: uebernehmen("baustelle", null),
+      sid: uebernehmen("sid", null),
+      blockGrund: uebernehmen("blockGrund", null),
+      abhaengigVon: uebernehmen("abhaengigVon", null),
+      nachweis: uebernehmen("nachweis", null),
+      // Un booléen ne passe pas par `uebernehmen` : `false || null` vaudrait
+      // `null`, et « le poseur a décidé que non » se lirait « il n'a rien dit ».
+      nachweisPflicht: t.nachweisPflicht !== undefined
+        ? !!t.nachweisPflicht
+        : !!(bisher && bisher.nachweisPflicht),
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
       // [{dateiId, name}] via le mécanisme file: existant. Bloc 26 : comme
       // les sous-tâches, préservées quand l'appelant ne les renvoie pas.
@@ -274,24 +320,58 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis }) {
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
-    const alsRolle = (rolle === undefined || rolle === null || rolle === "") ? null : String(rolle);
-    if (alsRolle) {
-      if (status === "erledigt" && !darfAufgabeMelden(t, alsRolle))
-        throw new Error("Nur die zuständige Abteilung kann diese Aufgabe melden");
-      if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, alsRolle))
-        throw new Error("Nur wer die Aufgabe gegeben hat, kann sie prüfen");
-    }
+    // ------------------------------------------------------------
+    //  29.09.2026 — MISSION D2 (F6), concept update 8 : « UN EXÉCUTANT NE
+    //  S'AUTO-VALIDE PAS ; LA GARDE DE RÔLE EST FERMÉE. »
+    //
+    //  ELLE NE L'ÉTAIT PAS, ET LE TROU AVAIT UN NOM : `if (alsRolle)`. Les
+    //  deux gardes du 04.09 ne se levaient que si l'appelant NOMMAIT sa
+    //  rolle — taire l'argument suffisait à passer. L'écran « Alle
+    //  Aufgaben » l'avait déjà payé une fois (17.09 : « les deux gardes
+    //  étaient dormantes ici »), et le correctif d'alors nommait la rolle
+    //  À L'ÉCRAN : il corrigeait UN appelant, pas la porte.
+    //
+    //  DEUX FERMETURES, DE NATURES DIFFÉRENTES (todo/aufgabe.js, ③) :
+    //   · la rolle se RÉSOUT — à défaut d'argument, celle de la SESSION
+    //     (`verlaufAkteur().drole`, posée au login). Hors session la garde se
+    //     tait, exactement comme `lib/torwache.js` : ajouter une garde ne
+    //     retire rien à un banc, à un semis ni à un rejeu serveur ;
+    //   · L'EXÉCUTANT NE SIGNE PAS SA PROPRE ENDABNAHME — et cette
+    //     fermeture-là ne demande AUCUN argument : elle lit l'histoire de la
+    //     tâche. Qui a rendu compte ne juge pas. Taire sa rolle ne contourne
+    //     donc plus rien.
+    //
+    //  UNE SEULE FONCTION DIT TOUS LES REFUS. Les quatre règles vivaient
+    //  ici, en ligne, et l'écran en recopiait des moitiés pour griser ses
+    //  boutons : le panneau de D2 appelle la MÊME fonction pour poser son
+    //  `title` — le motif affiché est celui que la porte rendra.
+    // ------------------------------------------------------------
+    const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
-    if (status === "unzureichend" && !nb)
-      throw new Error("Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück");
-    const eintrag = { von: t.status || "offen", nach: status, wer: wer || null, ts: jetzt() };
+    const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos });
+    if (verbot) throw new Error(verbot);
+    // La rolle entre dans l'histoire LOCALE : sans elle, « qui a rendu
+    // compte » n'est lisible que par le nom de la personne — et deux profils
+    // d'une même personne se confondraient. C'est cette ligne que relit
+    // `melderDerErledigung`, donc la garde ci-dessus.
+    const eintrag = { von: t.status || "offen", nach: status, wer: wer || null,
+      rolle: alsRolle || null, ts: jetzt() };
     const neu = { ...t, status, updatedAt: jetzt(),
       statusVerlauf: [...(t.statusVerlauf || []), eintrag],
+      // Le motif du blocage vit tant que la tâche est bloquée, et s'efface
+      // quand elle repart : un motif périmé sous les yeux du porteur vaudrait
+      // un écran qui ment (même règle que `nachbesserung`, 04.09).
+      ...(status === "blockiert"
+        ? { blockGrund: clean(blockGrund) || t.blockGrund || null, blockiertAm: jetzt() }
+        : { blockGrund: null, blockiertAm: null }),
+      // La preuve, elle, RESTE : elle est le fait, pas une consigne.
+      ...(status === "erledigt" && clean(nachweis) ? { nachweis: clean(nachweis) } : {}),
       erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
       // Ce qui reste à compléter vit sur la tâche tant qu'elle est rendue, et
       // s'efface dès qu'elle repart : une consigne périmée sous les yeux du
@@ -312,14 +392,27 @@ const kv = {
     // n°159 : `besitzerRolle` est l'Abteilung QUI PORTE la tâche, pas le rôle
     // de qui décide — elle reste dans `details` et ne prend jamais la colonne
     // « rôle », que `logEreignis` remplit avec le rôle de la SESSION.
-    await spure({ aktion: status === "unzureichend" ? "aufgabe_unzureichend" : "aufgabe_status_geaendert",
+    // 29.09.2026 — D2 : un BLOCAGE a son verbe et son motif. « Status der
+    // Aufgabe geändert » ne disait pas la seule chose qu'un lecteur cherche
+    // quand une tâche s'arrête : pourquoi. Le motif prend la colonne `grund`
+    // du journal, celle que `aufgabe_unzureichend` occupe déjà depuis le 04.09.
+    const blockG = clean(neu.blockGrund);
+    await spure({ aktion: status === "unzureichend" ? "aufgabe_unzureichend"
+      : (status === "blockiert" ? "aufgabe_blockiert" : "aufgabe_status_geaendert"),
       akteur: wer || null, ref: id,
       vorher: t.status || "offen", nachher: status,
       ...(status === "unzureichend" ? { grund: nb } : {}),
+      ...(status === "blockiert" ? { grund: blockG } : {}),
       details: { titel: t.titel || null, quelle: t.quelle || null,
         besitzerRolle: t.besitzerRolle || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
         gesetztVon: aufgabePoseur(t),
+        // Qui a poussé la porte, résolu (argument ou session) : sans lui, la
+        // garde « qui a rendu compte ne juge pas » serait invérifiable au
+        // journal — on lirait un refus possible sans savoir contre qui.
+        alsRolle: alsRolle || null,
+        ...(status === "blockiert" ? { blockGrund: blockG } : {}),
+        ...(status === "erledigt" && neu.nachweis ? { nachweis: clean(neu.nachweis) } : {}),
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}),
         ...(status === "geprueft" ? { geprueftVon: wer || null } : {}) } });
     // ------------------------------------------------------------
@@ -342,6 +435,12 @@ const kv = {
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }));
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
+    // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
+    // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
+    // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
+    // le fait est réglé. Best-effort, comme les deux autres.
+    if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
+      await ziehZurueck(erinnerungsId(id));
     return neu;
   },
 
@@ -614,6 +713,9 @@ const kv = {
     // appliquée aux Ziele depuis 16 h 35.
     await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     if (t.besitzerRolle) await ziehZurueck(`aufgabe:${id}:${t.besitzerRolle}:status`);
+    // 29.09.2026 — D2 : la TROISIÈME cloche du cycle part avec les deux
+    // autres. Un rappel qui ouvre une tâche effacée est le clic mort de §11.1.
+    await ziehZurueck(erinnerungsId(id));
     return { id };
   },
 
