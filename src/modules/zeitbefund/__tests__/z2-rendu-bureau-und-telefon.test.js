@@ -34,6 +34,15 @@ const SRC = path.resolve(process.cwd(), "src");
 const JSX = fs.readFileSync(path.join(SRC, "modules/zeitbefund/components/Zeiterfassung.jsx"), "utf8");
 const R = resolveur(css);
 
+// L'ÉCRAN EST IMPORTÉ POUR DE VRAI, et il l'est AU NIVEAU DU FICHIER.
+//
+// Une lecture de texte ne dit rien d'un import qui n'existe pas : le banc
+// resterait vert et l'écran tomberait au premier chargement. Cet import-là
+// résout tout son graphe de modules, et le paie au moment de la collecte —
+// dans un `it()`, l'arbre entier serait facturé aux 20 secondes du premier
+// essai ([[le-chargement-se-paie-avant-la-montre]]).
+const SCHIRM = await import("../components/Zeiterfassung.jsx");
+
 /** Le bloc de Z2, isolé par ses deux ancres. Tout ce que ce banc reproche à
  *  « mon bloc » se lit ici, jamais dans la feuille entière : les 1 765
  *  couleurs littérales d'avant P0 ne sont pas de ce lot. On recule jusqu'au
@@ -378,5 +387,14 @@ describe("Z2 ⑥ la limite de l'instrument est écrite, pas tue", () => {
   it("HEX_SEUL reste l'outil de mesure, et il sait reconnaître une couleur", () => {
     expect(HEX_SEUL.test("#A2332F")).toBe(true);
     expect(HEX_SEUL.test("var(--st-gefahr)")).toBe(false);
+  });
+
+  it("l'écran s'importe vraiment : son graphe de modules résout", () => {
+    // Ce que la lecture de texte ne peut pas voir : un import vers un nom qui
+    // n'existe plus. Le module a été chargé en tête de fichier ; ici on
+    // vérifie seulement qu'il rend bien un composant.
+    expect(typeof SCHIRM.default, "l'écran a un export par défaut").toBe("function");
+    expect(SCHIRM.default.length, "il prend ses props en un seul objet")
+      .toBeLessThanOrEqual(1);
   });
 });
