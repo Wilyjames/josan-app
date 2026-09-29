@@ -144,6 +144,14 @@ Recette D1, mot pour mot : `28.09!B34` devient une alerte de propriété ou cons
 
 **Ordre.** L'update 17 précède la phase E (les updates 10, 11 et 16 lisent le Zeitbefund) et l'update 5 y prend `istEinsatz`. Il se réalise en parallèle de la phase D (modules disjoints), l'intégration dans `App.jsx` restant sérialisée. L'update 17 bis ne dépend pas du Zeitbefund et se réalise avec lui.
 
+### Phase S. Le Schicht-Detail, source de tous les documents (clauses 230, 231 et 232 du 29.09)
+
+**Clause 230 : les trois manuels Cockpit du Leistungsnachweis sont la spécification.** `docs/handbuch/leistungsnachweis/lnw-{fsg,fwd,infrago}-cockpit.{html,pdf}` (commit 39acac5a) disent, champ par champ (« Zuordnung der Felder »), ce que Cockpit inscrit et d'où : un Nachweis par Baustelle et par mois pour les trois gabarits ; jours croissants, la Sakra d'abord, une ligne vide après chaque jour, dix lignes par feuille, un jour jamais coupé sur deux feuilles ; pause 30 min jusqu'à 10 h, 60 au-delà ; matériel et remarque seulement sur la ligne de la Sakra, à chaque jour où le matériel est là, quantité commandée remplacée par la quantité déclarée si plus grande (différence expliquée), statut du jour en fin de remarque (Aufbau, Vorhaltung, Abbau, « Aufbau und Abbau ») ; un matériel sans colonne seulement en remarque ; Kopf et légendes propres à chaque gabarit (FSG = gabarit FWD avec « FSG GmbH ») ; rien de signé, rien du bureau. Ce qui, dans l'update 5 livré (C4), contredit ces pages est réécrit (mission L1). Deux valeurs restent à Wilfrid : « GS/SR » et la forme de l'interne Nr./Objektnr. FWD.
+
+**Clause 231 : le Schicht-Detail porte toutes les données des documents.** Trois niveaux, tous « zu ergänzen » tant que vides : le Kasten (Kunde et gabarit, numéros du client, commande de matériel avec période et mode séjour/quotidien), le jour (Sakra, quantités déclarées, remarque), la personne (lettre du gabarit, Personalnummer du profil) ; chaque champ explique à quoi il sert et où il atterrit (LNW, Checkliste, Kontrolle) ; aperçu « So steht es auf dem Nachweis » ; premium sur téléphone et ordinateur (mission S1). L'update 5, la Checkliste et la Kontrolle relisent ce modèle.
+
+**Clause 232 : Gate Sweep et registre à 100 %.** Toute porte livrée passe les onze contrôles (zéro rouge, vérifié par l'agent avec `--tor` et `--rot`) ; tout écran livré porte des ancres et une recette, entre au registre par une source seconde déclarée (`src/diagnose/seiten-nach-abbildung.json`, écrans nés après l'Abbildung du 05.09), et le registre vise 100 % de PASS : les 42 FAIL se corrigent, les écrans neufs se jouent sur le staging avant la bascule.
+
 ### Phase D. Le poste de décision
 
 **F5 et F6, posées avant tout écran.**
