@@ -4,6 +4,9 @@ import { clean, isX, normTel, slug, fmtH } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
+// S1 (29.09.2026, clause 231) : la porte unique du niveau Kasten et la lettre
+// du gabarit. Citées, jamais recopiées.
+import { nachweisNormalisieren, buchstabeVon } from "./nachweis.js";
 import { matNormalisieren } from "./atws.js";
 import { funktionAnzeige, funktionenTeilen } from "./funktionen.js";
 
@@ -52,7 +55,12 @@ export function parseWorkbook(wb){
       else if(cur&&mk==="P"){const row={perDay:[]};
         // 17.09.2026 : « 300 SAS / 250 BE » dans la cellule fonction = une personne,
         // deux fonctions (Zweitfunktion). Une écriture simple reste simple.
-        for(let d=0;d<7;d++){const b=2+d*9;const fz=funktionenTeilen(vv(ws,b,r));row.perDay.push({funktion:fz.funktion,zweitfunktion:fz.zweitfunktion,gemeldet:vv(ws,b+4,r),abgerechnet:vv(ws,b+5,r),auto:vv(ws,b+7,r)});}
+        // S1 (29.09.2026, clause 231) : c+6 = `lnwBuchstabe`. Une valeur qui
+        // n'est pas une lettre du catalogue est EFFACÉE, pas rabattue sur une
+        // approchante : elle s'imprimerait sur un document facturé.
+        for(let d=0;d<7;d++){const b=2+d*9;const fz=funktionenTeilen(vv(ws,b,r));
+          const lb=buchstabeVon(vv(ws,b+6,r));
+          row.perDay.push({funktion:fz.funktion,zweitfunktion:fz.zweitfunktion,gemeldet:vv(ws,b+4,r),abgerechnet:vv(ws,b+5,r),auto:vv(ws,b+7,r),...(lb?{lnwBuchstabe:lb}:{})});}
         cur.pers.push(row);}
       else if(cur&&mk==="A"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].ap=pickVal(ws,b,r,"Ansprechpartner");}}
       else if(cur&&mk==="R"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].tp=pickVal(ws,b,r,"Treffpunkt");}}
@@ -77,6 +85,20 @@ export function parseWorkbook(wb){
         try{z=zusatzNormalisieren(JSON.parse(raw));}catch{z=null;}
         if(!z)z=zusatzNormalisieren({bemerkungen:[{text:raw,roh:raw,quelle:"import",kategorie:"sonstiges"}]});
         if(z)cur.days[d].z=z;}}
+      // S1 (29.09.2026, clause 231) : la ligne `N`, le Nachweis du KASTEN.
+      // Elle se lit par `cellV` et NON par `vv`, pour la même raison que la
+      // ligne `Z` : `vv` appelle `clean`, qui réduit les suites d'espaces À
+      // L'INTÉRIEUR des chaînes du JSON. Un Kopf contenant deux espaces
+      // reviendrait avec une seule.
+      // Une cellule ILLISIBLE n'est pas remplacée par un Nachweis vide : elle
+      // est IGNORÉE, et le Kasten se relit « zu ergänzen ». Un Nachweis vide
+      // affirmerait qu'aucun gabarit n'a jamais été choisi ; l'absence, elle,
+      // se lit comme ce qu'elle est.
+      else if(cur&&mk==="N"){const zelle=cellV(ws,addr(6,r));
+        const raw=typeof zelle==="string"?zelle:String(zelle??"");
+        if(raw.trim()){let nw=null;
+          try{nw=nachweisNormalisieren(JSON.parse(raw));}catch{nw=null;}
+          if(nw)cur.nachweis=nw;}}
       // Update 15 (28.09.2026, clause 220) : la ligne M gagne DEUX offsets
       // libres — b+2 = nombre de Box (ATWS seulement), b+3 = unité. L'unité
       // n'avait jamais été exportée : « 130 m » revenait « 130 » d'un
@@ -181,8 +203,13 @@ export function exportWorkbook(data){
       S(`A${r}`,"D");for(let d=0;d<7;d++){const D=b.days[d],c=2+d*9;
         S(addr(c+1,r),D.ln);S(addr(c+2,r),D.lo);S(addr(c+3,r),D.re);S(addr(c+4,r),D.uhrzeit);S(addr(c+5,r),D.kunde);S(addr(c+6,r),D.anr);}r++;
       S(`A${r}`,"F");r++;
+      // S1 (29.09.2026, clause 231) : c+6 = `lnwBuchstabe`, la surcharge de la
+      // lettre du gabarit. L'offset était libre (la ligne `P` employait 0, 4, 5
+      // et 7). `S` n'écrit rien pour une valeur vide : une ligne sans surcharge
+      // produit exactement la même cellule qu'avant.
       b.pers.forEach(p=>{S(`A${r}`,"P");for(let d=0;d<7;d++){const x=p.perDay[d],c=2+d*9;
-        S(addr(c,r),funktionAnzeige(x.funktion,x.zweitfunktion));S(addr(c+4,r),x.gemeldet);S(addr(c+5,r),x.abgerechnet);S(addr(c+7,r),x.auto);}r++;});
+        S(addr(c,r),funktionAnzeige(x.funktion,x.zweitfunktion));S(addr(c+4,r),x.gemeldet);S(addr(c+5,r),x.abgerechnet);
+        S(addr(c+6,r),x.lnwBuchstabe||"");S(addr(c+7,r),x.auto);}r++;});
       S(`A${r}`,"A");S(addr(2,r),"Ansprechpartner");
       for(let d=0;d<7;d++){const D=b.days[d];if(D.ap)S(addr(2+d*9+4,r),D.ap);}r++;
       S(`A${r}`,"R");S(addr(2,r),"Treffpunkt");
@@ -193,6 +220,13 @@ export function exportWorkbook(data){
       const zs=b.days.map(D=>zusatzNormalisieren(D&&D.z));
       if(zs.some(Boolean)){S(`A${r}`,"Z");S(addr(2,r),"Zusatz");
         for(let d=0;d<7;d++)if(zs[d])S(addr(2+d*9+4,r),JSON.stringify(zs[d]));r++;}
+      // S1 (29.09.2026, clause 231) : la ligne `N` porte le Nachweis du KASTEN
+      // (Kunde, Vorlage, Kopf, commande de matériel) — une seule cellule pour
+      // tout le bloc, en JSON, à l'offset du premier jour. Elle n'est ÉCRITE
+      // que lorsque le Kasten en a un : un Kasten sans Nachweis produit la même
+      // feuille qu'avant, cellule pour cellule.
+      const nw=nachweisNormalisieren(b.nachweis);
+      if(nw){S(`A${r}`,"N");S(addr(2,r),"Nachweis");S(addr(6,r),JSON.stringify(nw));r++;}
       if(b.mat.length){S(`A${r}`,"MK");r++;
         // Update 15 : c+2 = Box (jamais écrit pour un article non ATWS, le
         // modèle ne porte alors pas le champ), c+3 = unité. `S` n'écrit rien
