@@ -5615,6 +5615,17 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    n'a changé, rien n'est écrit et l'écran le dit. Le geste appartient à qui
    écrit les documents (« dateien »).]
 
+« les noms des mitarbeiter pour tout les template ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+
+[→ (245) LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE
+   « ABGERECHNET ALS ». Leistungsnachweis, Checkliste et Baustellenkontrolle
+   (et tout document engendré depuis le plan) écrivent le nom de la personne
+   effective de la ligne : la colonne « abgerechnet als » quand elle est
+   remplie, sinon « gemeldet als » (clause 242 : vide = wie gemeldet).
+   Jamais le « gemeldet als » quand les deux noms diffèrent. Même source que
+   la cloche (clause 241 ①) : une seule fonction de personne effective pour
+   tous les documents.]
+
 « deja le checkliste ne se fait que sur unchantier qui a un A-nummer unique...puisque c est le meme baustelle qui peut aller sur un ou plusieurs jours..rappel toi tjrs un chekliste par baustelle dans son einsatzzeitraum. si le auftrag est de josan tu remplis le A) Von Josan Gmbh zu erledige...si le auftrag est d une fremdfirma c est le B... le soll doit tjrs etre übernemmen du wochenplan. le materiel et le personnel planifier c est lui qui est mi en exergue . Dans le panel schichtdetail , on doit pouvoir entrer le betra et le Sipla du baustelle. et la le checkliste pourra l übernehnem. le nom du mitarbeiter qui est mis la dedans c est le mitarbeiter qui est dans le spalte abgerechnet als. il en est de meme pour les leistungsnachweis..le nom qui doit etre dans les leistungsnachweis c est tjrs celui du spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
 
 [→ (246) UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU
@@ -5665,3 +5676,35 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    l'app, et le bouton dit pourquoi ; télécharger et imprimer restent
    possibles. Un envoi réussi marque le document « gesendet », avec les
    noms.]
+
+« quand on veut ecrire un nom au spalte abgerechnet als ca met directement l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO, capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
+
+« et il ya bcp derreur de ce genre dans le planning et dans tout l app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+
+[→ (249) AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP.
+   Un champ qui reçoit un texte en cours de frappe garde le texte, propose
+   ce qui correspond (liste déroulante), et ne juge qu'une valeur COMPLÈTE :
+   au choix dans la liste, à la sortie du champ ou à la validation ; le refus,
+   quand il reste, se dit une fois avec son motif, jamais à chaque touche.
+   La colonne « abgerechnet als » du Wochenplan en est le cas mesuré (la
+   colonne « gemeldet als » attendait déjà) ; la règle vaut pour la
+   planification entière et pour toutes les saisies de l'app (noms, clients,
+   matériel, unités, montants, dates, numéros) : relevé exhaustif, correction
+   de chaque cas, banc qui interdit le retour du défaut.]
+
+« 1 oui, 2 oui, 6 oui, 7 oui, 8 oui , 3 texte libre..on va l ecrire pendant la planification  4.BED = Bedienner 5) tout le monde » (29.09.2026, Wilfrid, CEO, en réponse à la liste numérotée de l'assistant)
+
+[→ (250) LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente
+   (documents de sortie de C1, table zeitbefunde de Z1) s'appliquent sur le
+   staging maintenant et sur la production après la chaîne de tests verte.
+   (2) L'annulation Supabase du 01.10 est maintenue : sauvegarde complète des
+   deux mondes le 30.09 au soir. (3) L'interne Nr. / Objektnr. du FWD est un
+   TEXTE LIBRE, écrit pendant la planification (dans le Schicht-Detail).
+   (4) « BED » dans la Dispo signifie Bediener. (5) Le bouton de la
+   Baustellenkontrolle est ouvert à TOUT LE MONDE (tous les profils).
+   (6) L'Assistent part des habitudes de toute la maison, puis s'affine par
+   planificateur quand le plan porte son auteur. (7) WhatsApp = partage
+   simple (fenêtre de partage ou lien wa.me), sans compte Business.
+   (8) Tant que les captures premium ne sont pas revues, seul un correctif
+   bâti sur la version en ligne du matin se déploie ; la tête de v2-socle
+   attend.]

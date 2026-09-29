@@ -70,15 +70,21 @@ describe("S01 — le champ du plan ne ment plus, et le Kasten laisse une trace",
     // Et un inconnu franc : la porte le refuse en le nommant, pas cette garde.
     expect(istNamensPraefix(SD, "Zoltan Kiss")).toBe(false);
 
-    expect(APP, "la garde vit à côté de setP").toContain("const nameEntgangen=(bi,pi,d,rohwert)=>{");
+    // Wortlaut 249 (29.09) : la garde connaît sa colonne — « gemeldet als » ou « abgerechnet als ».
+    expect(APP, "la garde vit à côté de setP").toContain('const nameEntgangen=(bi,pi,d,rohwert,feld="gemeldet")=>{');
     const garde = APP.slice(APP.indexOf("const nameEntgangen="), APP.indexOf("const nameEntgangen=") + 700);
-    expect(garde, "silence si la cellule a bel et bien pris le nom").toContain("if(clean(zelle.gemeldet)===t)return;");
+    expect(garde, "silence si la cellule a bel et bien pris le nom").toContain("if(clean(zelle[feld])===t)return;");
     expect(garde, "silence si la porte a déjà parlé").toContain("if(!istNamensPraefix(data.stammdaten,t))return;");
     expect(garde, "les deux textes existent déjà dans les cinq langues").toContain('tt("kann nicht eingeplant werden")');
     expect(garde).toContain('tt("Kein Mitarbeiter mit diesem Namen")');
     // Le champ du plan la porte — et reste le StabilesFeld de n°423.
     expect(APP).toContain('onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}');
     expect(APP).toContain('<StabilesFeld list="k2-manames"');
+    // Wortlaut 249 : la colonne « abgerechnet als » est le MÊME champ stable, jugée
+    // à la sortie et par sa colonne — plus un <input> contrôlé nu qui refusait
+    // lettre par lettre (« f kann nicht eingeplant werden », mesuré KW 40).
+    expect(APP).toContain('<StabilesFeld list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value,"abgerechnet")}/>');
+    expect(APP).not.toContain('<input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""}');
   });
 
   it("④ le Kasten laisse une trace en NAISSANT, comme il en laisse une en mourant", () => {

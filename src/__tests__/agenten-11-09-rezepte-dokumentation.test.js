@@ -658,7 +658,9 @@ describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
     //  La cellule d'« Abgerechnet als » : un input NU (pas un StabilesFeld),
     //  branché sur la même liste que le gemeldet, sans onBlur — son onChange
     //  appelle `setP` directement.
-    expect(APP).toContain("<td><input list=\"k2-manames\" className=\"k2-in cell\" value={pd.abgerechnet||\"\"}");
+    // Wortlaut 249 (29.09) : la colonne « abgerechnet als » est un StabilesFeld,
+    // comme « gemeldet als » — elle ne refuse plus lettre par lettre.
+    expect(APP).toContain("<td><StabilesFeld list=\"k2-manames\" className=\"k2-in cell\" value={pd.abgerechnet||\"\"}");
     expect(APP).toContain("onChange={e=>setP(bi,pi,d,\"abgerechnet\",e.target.value)}");
     expect(EL).toContain("input.k2-in.cell");
     expect(EL).toContain("k2-manames");

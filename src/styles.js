@@ -8385,6 +8385,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
 .kst-refus,.lnwv-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
  padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+/* Wortlaut 249 : LE CHAMP QUI ATTEND LA FIN DU MOT (GeduldigesFeld).
+   Le motif du refus vit SOUS le champ, pas dans une bulle qui part a chaque
+   touche. Il prend la meme langue visuelle que .kst-refus (barre rouge,
+   fond doux) en plus petit, parce qu il parle d UN champ et non de l ecran.
+   Le champ garde toute sa largeur : la boite ne le retrecit pas. */
+.gf{display:block;width:100%}
+.gf>input,.gf>textarea{width:100%}
+.gf-refus{display:block;margin-top:4px;border-left:3px solid ${C.red};background:${C.redSoft};
+ color:${C.red};padding:5px 8px;border-radius:6px;font-size:var(--fs-sm);font-weight:600;
+ white-space:normal;overflow-wrap:anywhere}
+@media (max-width:430px){.gf-refus{font-size:var(--fs-xs)}}
 .kst-warn,.lnwv-warn{display:flex;flex-direction:column;gap:6px;border-left:3px solid ${C.amber};
  background:${C.amberSoft};color:${C.amber};padding:10px 12px;border-radius:8px;font-size:var(--fs-sm)}
 .kst-warn-zeile,.lnwv-warn-zeile{margin:6px 0 0;border-left:3px solid ${C.amber};padding-left:10px;

@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 30.09.2026 — WORTLAUT 249 : aucune saisie ne refuse lettre par lettre.
+  // Le champ qui attend (GeduldigesFeld) dit QUAND il jugera, pour que
+  // l'attente ne passe pas pour une panne, et le motif du refus se lit sous
+  // le champ. Deux chaînes, cinq langues, avec leurs signes.
+    "Wird geprüft, wenn das Feld verlassen wird": "Vérifié à la sortie du champ",
+    "Bitte eine Zahl eingeben — Stunden pro Woche": "Saisis un nombre — heures par semaine",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -8059,6 +8065,9 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Rien n'attend de décision — mais toutes les sources n'ont pas répondu.",
   },
   "en": {
+  // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
+    "Wird geprüft, wenn das Feld verlassen wird": "Checked when you leave the field",
+    "Bitte eine Zahl eingeben — Stunden pro Woche": "Enter a number — hours per week",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -16108,6 +16117,9 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nothing is waiting for a decision — but not every source has answered.",
   },
   "tr": {
+  // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
+    "Wird geprüft, wenn das Feld verlassen wird": "Alandan çıkınca denetlenir",
+    "Bitte eine Zahl eingeben — Stunden pro Woche": "Bir sayı gir — haftalık saat",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -24157,6 +24169,9 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Hiçbir şey karar beklemiyor — ama her kaynak yanıt vermedi.",
   },
   "pl": {
+  // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
+    "Wird geprüft, wenn das Feld verlassen wird": "Sprawdzane po opuszczeniu pola",
+    "Bitte eine Zahl eingeben — Stunden pro Woche": "Wpisz liczbę — godziny tygodniowo",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -32213,6 +32228,9 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nic nie czeka na decyzję — ale nie każde źródło odpowiedziało.",
   },
   "ro": {
+  // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
+    "Wird geprüft, wenn das Feld verlassen wird": "Verificat la ieșirea din câmp",
+    "Bitte eine Zahl eingeben — Stunden pro Woche": "Introdu un număr — ore pe săptămână",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
