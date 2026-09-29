@@ -30,8 +30,15 @@ export function gruppeAusBaustelleKey(weeks, baustelleKey) {
     baustelle: kasten.title, namen: [], anrs: kasten.anrs || [], pnrs: kasten.pnrs || [],
   }));
   if (!ziel.size) return null;
+  // 29.09.2026 — LA GRAPPE N'ÉTAIT JAMAIS TROUVÉE. `baustellenRegister` rend
+  // une LISTE de groupes `{ kunde, eintraege }` (un par Kunde). Ce fichier
+  // lisait `reg.eintraege` sur cette liste : un champ absent, replié sur
+  // `[]`, donc aucune grappe, jamais, pour aucun Kasten. La Checkliste de la
+  // phase C disait « keine Akte », l'écran Akte ne rassemblait rien, la
+  // Kontrolle recevait `akte: null`, et aucune erreur ne l'avait dit. On lit
+  // la liste telle qu'elle est.
   const reg = baustellenRegister({ weeks: weeks || [] });
-  return ((reg && reg.eintraege) || []).find(
-    (e) => akteSchluessel(e).some((k) => ziel.has(k)),
-  ) || null;
+  const eintraege = (Array.isArray(reg) ? reg : [])
+    .flatMap((g) => (g && Array.isArray(g.eintraege) ? g.eintraege : []));
+  return eintraege.find((e) => akteSchluessel(e).some((k) => ziel.has(k))) || null;
 }
