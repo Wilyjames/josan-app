@@ -178,6 +178,12 @@ import SchichtDetail from "../modules/einsatzsteuerung/components/SchichtDetail.
 // `jspdf`), et seulement lorsqu'un écran est demandé : les 95 morceaux du
 // démarrage ont déjà coûté 5,4 Mo une fois à cette maison.
 import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
+// SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
+// les documents dont une mention obligatoire reste à compléter, et les
+// clients dont le LNW-Typ n'est pas réglé.
+import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
+import { offenePflicht } from "../lib/dokument/objekt.js";
+import { kundenStammVon, normKunde } from "../lib/kunden.js";
 import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
@@ -3221,7 +3227,47 @@ function Dispo(props){
   // P3 : badge Kraftstoff (anfragen eingereicht + Belege zu prüfen) — seulement
   // pour les rôles qui traitent la file (gestionnaire, Master, Chefin).
   const kfBadge=useLeitstandBadge(allow.includes("fuel")&&["master","chefin","kraftstoff"].includes(drole||""));
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge:0;
+  // ============================================================
+  //  SECTION 4A · 29.09.2026 (clause 219) — LES COMPTEURS DE LA PHASE C.
+  //
+  //  « Chaque entrée porte un compteur venu de la file unique (F5) : ce qui
+  //  attend une décision dans ce module. Un seul chiffre, une seule source. »
+  //  La file unique est la phase D ; ce qui EXISTE aujourd'hui, ce sont les
+  //  objets de la phase C, et ils portent déjà leurs décisions ouvertes.
+  //
+  //  DEUX COMPTEURS, PAS DIX. On ne pose un chiffre que là où il a une source
+  //  MESURABLE aujourd'hui :
+  //
+  //   · `postfach` — les documents sortants dont une mention OBLIGATOIRE
+  //     reste à compléter. C'est `offenePflicht`, la liste que le document
+  //     déclare lui-même ; jamais une déduction sur son état.
+  //   · `stamm` — les clients dont le LNW-Typ n'est pas réglé. Update 5 :
+  //     « un Kunde non réglé produit une alerte de choix, jamais une
+  //     supposition fondée sur son nom. » Le compteur EST cette alerte.
+  //
+  //  AUCUNE ENTRÉE N'EST RETIRÉE, RENOMMÉE NI FONDUE (n°60). Deux chiffres
+  //  s'ajoutent sur deux entrées qui existaient déjà, et rien d'autre ne
+  //  bouge dans le menu.
+  //
+  //  UNE LECTURE NON FAITE NE COMPTE PAS ZÉRO — elle ne compte rien du tout.
+  //  `useQuery` rend `undefined` tant qu'il n'a pas lu ; un `|| []` ici
+  //  aurait peint un menu calme sur une lecture qui n'a pas eu lieu, et
+  //  c'est exactement le n°450.
+  // ============================================================
+  const dokBadgeQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
+  const dokOffen=dokBadgeQ.data===undefined?0
+    :(dokBadgeQ.data||[]).filter(d=>offenePflicht(d).length>0).length;
+  const kundenOffen=(()=>{
+    const sd=data&&data.stammdaten;if(!sd)return 0;
+    const fichen=kundenStammVon(sd)||[];
+    const namen=[...new Set([...(sd.kunden||[]),...fichen.map(k=>k&&k.name)]
+      .map(n=>String(n==null?"":n).trim()).filter(Boolean))];
+    return namen.filter(n=>{
+      const f=fichen.find(k=>k&&String(k.name||"").trim().toLowerCase()===n.toLowerCase());
+      const norm=f?normKunde(f):null;
+      return !norm||!norm.lnwTyp;}).length;})();
+  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge
+    :id==="postfach"&&dokOffen>0?dokOffen:id==="stamm"&&kundenOffen>0?kundenOffen:0;
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.

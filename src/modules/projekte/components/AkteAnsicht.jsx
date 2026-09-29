@@ -199,7 +199,7 @@ export default function AkteAnsicht({
           <div className="akt-kopf-sub">{clean(kasten.title)}{kasten.kunde ? ` · ${clean(kasten.kunde)}` : ""}</div>
         </div>
         {onSchliessen && (
-          <button type="button" className="akt-x" onClick={onSchliessen} aria-label={tt("Schließen")}>×</button>
+          <button type="button" className="akt-x" onClick={onSchliessen} aria-label={tt("Schließen")}>{tt("×")}</button>
         )}
       </header>
 

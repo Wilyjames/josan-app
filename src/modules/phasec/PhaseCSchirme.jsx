@@ -116,10 +116,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
   // tout seul, et il n'affiche pas un vide muet.
   const leer = (text) => (
-    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Phase C")}>
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}>
       <div className="phc-panel">
         <div className="empty">{text}</div>
-        <button type="button" className="phc-x" onClick={zu} aria-label={tt("Schließen")}>×</button>
+        <button type="button" className="phc-x" onClick={zu} aria-label={tt("Schließen")}>{tt("×")}</button>
       </div>
     </div>
   );
@@ -175,7 +175,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   }
 
   return (
-    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Phase C")}
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel">{inhalt}</div>
     </div>
