@@ -296,6 +296,11 @@ export const AKTION_LABEL = {
   entscheidung_status: "Status der Entscheidung geändert",
   entscheidung_uebernommen: "Entscheidung übernommen",
   entscheidung_vorgeschlagen: "Entscheidung vorgeschlagen",
+  // 29.09.2026 · D4 — LE CHEMIN DE RETOUR DU REGISTRE DES DÉCISIONS.
+  // Ce que la porte `entscheidungSchliessen` pose, `entscheidungZuruecknehmen`
+  // le reprend, avec son propre motif ; le code est nommé ici dès sa
+  // naissance, avec ses cinq langues.
+  entscheidung_wieder_geoeffnet: "Entscheidung wieder geöffnet",
   entscheidung_wirkung: "Wirkung der Entscheidung festgehalten",
   // 05.09.2026, K-1676 ②
   export_datev: "DATEV-Export erstellt",

@@ -912,11 +912,13 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   const welt = useMemo(() => weltFuerKoordination({
     ...zahlen.welt,
     jetzt: new Date().toISOString(),
+    // Les décisions NOMMÉES ferment leur entrée, et rien d'autre ne la ferme.
+    akten: ko.laedt ? undefined : ko.entscheidungen,
     todosUeberfaellig: ko.laedt ? undefined : (ko.todos || []).filter((t) => istUeberfaellig(t)).length,
     todosBlockiert: ko.laedt ? undefined : (ko.todos || [])
       .filter((t) => t && t.status === "blockiert")
       .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) })),
-  }), [zahlen.welt, ko.laedt, ko.todos]);
+  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {

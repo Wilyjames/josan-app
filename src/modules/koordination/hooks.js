@@ -9,7 +9,10 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { koordinationRepository } from "./repository.js";
 
-const LEER = { todos: [], ziele: [], berichte: [] };
+// 29.09.2026 · D4 — le registre des décisions nommées (F5) voyage avec le
+// reste : sans lui, la file rouvrirait à chaque chargement un fait que
+// quelqu'un a fermé hier, avec son motif.
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
 
 // ------------------------------------------------------------
 //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « les Berichte reçus ne peuvent
@@ -42,6 +45,10 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       todos: daten.todos || [],
       ziele: daten.ziele || [],
       berichte: daten.berichte || [],
+      // 29.09.2026 · D4 — les décisions NOMMÉES, telles que le magasin les
+      // porte. C'est le `welt.akten` que la file consulte pour savoir ce qui
+      // ne doit plus revenir (`lib/entscheidungen.js`).
+      entscheidungen: daten.entscheidungen || [],
       refresh,
       todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
@@ -69,6 +76,10 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       berichtGelesen: aktion((a) => koordinationRepository.berichtGelesen(a)),
       berichtAnlageEntfernen: aktion((a) => koordinationRepository.berichtAnlageEntfernen(a)),
       berichtLoeschen: aktion((a, grund) => koordinationRepository.berichtLoeschen(a, grund)),
+      // 29.09.2026 · D4 — fermer un fait par une décision nommée, et le
+      // chemin de retour qui va avec. Les deux portes exigent leur motif.
+      entscheidungSchliessen: aktion((a) => koordinationRepository.entscheidungSchliessen(a)),
+      entscheidungZuruecknehmen: aktion((a) => koordinationRepository.entscheidungZuruecknehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

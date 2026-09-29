@@ -1611,6 +1611,10 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // ============================================================
   const welt = useMemo(() => weltFuerKoordination({
     jetzt: new Date().toISOString(),
+    // LES DÉCISIONS NOMMÉES FERMENT LEUR ENTRÉE, ET RIEN D'AUTRE NE LA FERME
+    // (`lib/entscheidungen.js`). Sans ce registre, un fait tranché hier avec
+    // son motif reviendrait à chaque chargement.
+    akten: ko.laedt ? undefined : ko.entscheidungen,
     problemSchichten: kz.problemSchichten,
     lnFehlt: kz.lnFehlt,
     lnAbgelehnt2x: kz.lnAbgelehnt,
@@ -1620,7 +1624,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     maNichtPlanbar: kz.maNichtPlanbar,
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert,
-  }), [kz]);
+  }), [kz, ko.laedt, ko.entscheidungen]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {

@@ -285,19 +285,25 @@ export function faktenDerAbteilung(profil, welt, rolle) {
 //  LES CASES QUI N'ONT PAS DE RÈGLE N'EN REÇOIVENT PAS UNE FABRIQUÉE : TÜV,
 //  Doku, Material, Rentabilität, Lohn n'appartiennent à aucune des quinze, et
 //  les inscrire ici les ferait passer pour des faits de la file.
+//
+//  DEUX CASES ONT ÉTÉ ÉCARTÉES APRÈS MESURE, et il faut le dire, sinon
+//  quelqu'un les rajoutera demain en croyant réparer un oubli :
+//   · « LN-Management · N offen » compte des LIGNES (`mgmtBilanz.ohneLn`),
+//     la règle `ln_fehlt` compte des CHANTIERS distincts — cinq jours sans
+//     LN sur la même Baustelle font une alarme, pas cinq (S74, 05.09). Deux
+//     nombres justes, de deux populations : les apparier serait le mensonge,
+//     pas l'inverse.
+//   · « LN-Management · abgelehnt » compte TOUS les refus
+//     (`mgmtBilanz.abgelehnt`) ; la règle `ln_abgelehnt` ne retient que ceux
+//     qui ont franchi le seuil d'escalade (`eskalierteLn`, n°212). Même
+//     raison.
 // ------------------------------------------------------------
 export const KACHEL_REGEL = Object.freeze({
   "einsatzleiter|nicht bestätigt": "schicht_unbestaetigt",
   "kraftstoff|offene Anfragen": "kraftstoff_offen",
   "kraftstoff|Belege fehlen": "beleg_fehlt",
   "verwaltung|nicht planbar": "ma_nicht_planbar",
-  "lnb|abgelehnt": "ln_abgelehnt",
 });
-
-/** La règle de la file que porte le CHIFFRE PRINCIPAL d'une Kachel. Une seule
- *  aujourd'hui : « N offen » du LN-Management, qui compte les Baustellen sans
- *  Nachweis — la population même de `ln_fehlt`. */
-export const KACHEL_HAUPT_REGEL = Object.freeze({ lnb: "ln_fehlt" });
 
 export const kachelRegel = (rolle, label) =>
   KACHEL_REGEL[`${text(rolle)}|${text(label)}`] || null;
