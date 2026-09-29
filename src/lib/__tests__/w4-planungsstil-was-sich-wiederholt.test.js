@@ -25,7 +25,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  planungsstil, wochenFenster, stilFuer, stilText,
+  planungsstil, stilFenster, stilFuer, stilText,
   SCHWELLE_WOCHEN, SCHWELLE_ANTEIL, FENSTER_WOCHEN,
 } from "../planungsstil.js";
 
@@ -198,7 +198,7 @@ describe("W4 ⑤ — la fenetre est une mesure, pas une supposition", () => {
   });
 
   it("`fenster` garde les PLUS RECENTES, jamais les premieres venues", () => {
-    const r = wochenFenster(neunWochen(), { bis: BIS, fenster: 3 });
+    const r = stilFenster(neunWochen(), { bis: BIS, fenster: 3 });
     expect(r.wochen.map((x) => x.monday)).toEqual(["2026-08-17", "2026-08-24", "2026-08-31"]);
     expect(FENSTER_WOCHEN).toBe(12);
   });

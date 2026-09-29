@@ -97,8 +97,16 @@ function haeufigsteSchreibweise(e) {
  *  `fenster` plus recentes, de la plus ancienne a la plus recente.
  *
  *  `bis` absent = aujourd'hui. Une semaine sans lundi lisible est ECARTEE
- *  et comptee comme telle : on ne devine pas sa place dans le temps. */
-export function wochenFenster(wochen, { bis = null, fenster = FENSTER_WOCHEN } = {}) {
+ *  et comptee comme telle : on ne devine pas sa place dans le temps.
+ *
+ *  ELLE NE S'APPELLE PAS `wochenFenster`, ET C'EST VOULU. Ce nom-la existe
+ *  deja dans `lib/ladeplan.js` pour une tout autre question — QUELLES
+ *  semaines charger au demarrage (240 jours en arriere, 420 en avant) — et
+ *  App.jsx l'importe sous ce nom. Deux exports du meme nom dans deux modules
+ *  ne cassent rien tant que personne ne les importe ensemble ; le jour ou
+ *  l'integration les reunit, l'un des deux doit changer de nom sous la
+ *  pression, ce qui est le pire moment pour le faire. */
+export function stilFenster(wochen, { bis = null, fenster = FENSTER_WOCHEN } = {}) {
   const grenze = revDate(bis) || new Date();
   const g = isoDay(grenze);
   const mit = [], ohneDatum = [];
@@ -132,7 +140,7 @@ export function wochenFenster(wochen, { bis = null, fenster = FENSTER_WOCHEN } =
  *
  *  Le resultat est SERIALISABLE : aucune Date, aucun Set, aucune fonction. */
 export function planungsstil(wochen, { bis = null, fenster = FENSTER_WOCHEN, verlauf = null } = {}) {
-  const fen = wochenFenster(wochen, { bis, fenster });
+  const fen = stilFenster(wochen, { bis, fenster });
   const benutzte = fen.wochen;
 
   // Par Baustelle et par Kunde : les memes compteurs, deux cles.
