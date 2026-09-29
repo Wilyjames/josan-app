@@ -666,7 +666,28 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
       erste:String((k&&k.erste)||""),zweite:String((k&&k.zweite)||""),
       aktiv:(k&&k.aktiv)!==false,gueltigAb:String((k&&k.gueltigAb)||"")}))
     .filter(k=>k.code||k.kuerzel||k.erste||k.zweite)}:{}),
-  kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
+  kunden:(sd&&sd.kunden)||[],
+  // 29.09.2026 (update 5) : LES FICHES DES KUNDEN, à côté de la liste des NOMS
+  // et jamais à sa place. `kunden` est resté ce qu'il était depuis toujours —
+  // un tableau de chaînes que le menu du Wochenplan et l'import lisent tels
+  // quels ; le transformer en objets aurait fait disparaître tous les clients
+  // de tous les menus à la première lecture. La FICHE (LNW-Typ, version du
+  // modèle, date d'effet, périodicité, table de codes, règle des
+  // Ausfallschichten) vit donc dans `kundenStamm`, en parallèle.
+  // Même doctrine que `funktionen` / `kombinationen` ci-dessus : ABSENT reste
+  // absent (personne n'a jamais réglé), une liste VIDE reste vide (on a réglé,
+  // il n'y a rien), et une ligne incomplète RESTE pendant la saisie — seul
+  // `lib/kunden.js#normKunde` est strict, et c'est lui que les lecteurs
+  // appellent. Un `||[]` ici effacerait la différence (n°450, `null` ≠ `[]`).
+  ...(Array.isArray(sd&&sd.kundenStamm)?{kundenStamm:sd.kundenStamm
+    .map(k=>({name:String((k&&k.name)||""),lnwTyp:String((k&&k.lnwTyp)||""),
+      vorlageVersion:String((k&&k.vorlageVersion)||""),gueltigAb:String((k&&k.gueltigAb)||""),
+      periodizitaet:String((k&&k.periodizitaet)||""),ausfallRegel:String((k&&k.ausfallRegel)||""),
+      ausfallHinweis:String((k&&k.ausfallHinweis)||""),bemerkung:String((k&&k.bemerkung)||""),
+      ...(k&&k.rollenCodes&&typeof k.rollenCodes==="object"&&!Array.isArray(k.rollenCodes)
+        ?{rollenCodes:{...k.rollenCodes}}:{})}))
+    .filter(k=>k.name)}:{}),
+  mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
   funktionsZusaetze:(sd&&sd.funktionsZusaetze)||{},
