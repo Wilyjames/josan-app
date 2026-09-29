@@ -35,6 +35,7 @@
 //  semaine du 21.09.2026, trois noms de fantaisie. Rien de personnel n'entre.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { MEM, setDemo, setGlobalDemo, sGet, sSet } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { setSchreibRechteAktuell } from "../../../lib/roles.js";
@@ -375,5 +376,71 @@ describe("Z4 ⑥ la chaîne entière : carte d'hier → différence → porte �
       akteur: "Material (erfunden)", rolle: "material" });
     await expect(zeitbefundRepository.qualifizieren(a.args)).rejects.toThrow(/Berechtigung/);
     expect((await anwesen())[K_SELIN], "rien n'a traversé la garde").toBeUndefined();
+  });
+});
+
+// ============================================================
+//  Z4 ⑦ — LES CINQ PORTES PORTENT UNE ANCRE, ET LA RECETTE PEUT VISER.
+//
+//  Clause 232 : « tout écran que tu livres porte des ancres stables
+//  (data-anker ou id sur chaque zone et chaque geste) ». Les cinq entrées de
+//  la Zeiterfassung sont des GESTES : on clique un onglet pour l'ouvrir.
+//
+//  POURQUOI CE BANC EXISTE. Sans lui, les ancres vivent dans le JSX et rien
+//  ne les tient : la recette que l'intégrateur enregistre au registre des 191
+//  pages (F7) viserait un attribut que le prochain remaniement peut retirer
+//  sans un rouge. Une recette qui ne vise plus rien ne rougit pas — elle
+//  cesse de mesurer, ce qui est pire [[un-pass-qui-commente-le-desastre]].
+//
+//  ET ELLES NE SE VISENT PAS PAR LEUR LIBELLÉ. « Zeiterfassung », « Präsenz »
+//  passent par `tt()` : en turc ou en polonais le mot change, et une recette
+//  bâtie sur lui ne trouve plus son bouton. L'ancre, elle, ne se traduit pas
+//  (digue n°337, vue de l'autre côté).
+// ============================================================
+describe("Z4 ⑦ les cinq portes de la Zeiterfassung sont visables", () => {
+  const lire = (p) => readFileSync(new URL(p, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const APP = lire("../../../legacy/App.jsx");
+  const LNV = lire("../../ln/components/LnManagementView.jsx");
+
+  /** Chaque porte : son ancre, le fichier qui la porte, et son nom d'écran. */
+  const PORTES = [
+    { anker: "df-volet-zeit", src: () => APP, nom: "Durchführung" },
+    { anker: "abw-volet-zeit", src: () => APP, nom: "Abwesenheiten" },
+    { anker: "lm-volet-zeit", src: () => APP, nom: "Lohn-Monat" },
+    { anker: "ma-sakra-zeit", src: () => APP, nom: "Sakra-Mappe" },
+    { anker: "ln-volet-praesenz", src: () => LNV, nom: "LN · Präsenz" },
+  ];
+
+  it("l'instrument lit bien les deux écrans — sinon tout ce qui suit est vert pour rien", () => {
+    // Le garde-fou du garde-fou : deux fichiers vides rendraient les
+    // `toContain` ci-dessous faux, mais un `readFileSync` qui rend "" ne
+    // lèverait pas. On mesure d'abord qu'on a quelque chose à mesurer.
+    expect(APP.length).toBeGreaterThan(500000);
+    expect(LNV.length).toBeGreaterThan(10000);
+  });
+
+  it("chaque porte porte son ancre, écrite en clair", () => {
+    for (const p of PORTES) {
+      expect(p.src(),
+        `${p.nom} : l'ancre « ${p.anker} » a disparu — la recette du registre F7 ne vise plus rien`)
+        .toContain(`data-anker="${p.anker}"`);
+    }
+  });
+
+  it("les quatre vues de la clause 226 sont toutes montées", () => {
+    // Si l'une disparaissait, une famille entière perdrait la saisie
+    // centralisée sans qu'aucun autre banc ne le dise.
+    for (const sicht of ["durchfuehrung", "ln", "lohn", "sakra"]) {
+      const trouve = APP.includes(`sicht="${sicht}"`) || LNV.includes(`sicht="${sicht}"`);
+      expect(trouve, `aucun écran ne monte la Zeiterfassung avec sicht="${sicht}"`).toBe(true);
+    }
+  });
+
+  it("la ZONE de la Präsenz du LN est visable, pas seulement son onglet", () => {
+    // L'onglet ouvre ; l'ancre de la zone dit que l'écran est bien arrivé.
+    // Sans elle, une recette clique et ne peut pas lire ce qu'elle a ouvert.
+    expect(LNV).toContain('data-anker="ln-praesenz-zeit"');
+    expect(LNV, "la zone ancrée doit bien contenir la Zeiterfassung du LN")
+      .toMatch(/data-anker="ln-praesenz-zeit"[\s\S]{0,400}<Zeiterfassung week=\{week\} sicht="ln"/);
   });
 });

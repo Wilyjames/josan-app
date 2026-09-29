@@ -1020,7 +1020,14 @@ export default function LnManagementView(props) {
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
-          <button className={seg === "praesenz" ? "on" : ""} onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
+          {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
+              MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
+              une (`df-volet-zeit`, `abw-volet-zeit`, `lm-volet-zeit`,
+              `ma-sakra-zeit`) ; celle-ci se visait par son libellé, donc par
+              sa langue. Une recette qui vise un mot traduit ne mesure plus
+              rien dès qu'on ouvre l'écran en turc. */}
+          <button className={seg === "praesenz" ? "on" : ""} data-anker="ln-volet-praesenz"
+            onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
@@ -1106,14 +1113,16 @@ export default function LnManagementView(props) {
               `null` ≠ `{}` : les magasins traversent tels que l'hôte les
               tient, et quatre silences donnent « nicht gemessen ».
               ============================================================ */}
-          <Zeiterfassung week={week} sicht="ln" drole={drole}
-            schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
-            anwesen={props.anwesen != null ? props.anwesen : null}
-            ist={props.ist != null ? props.ist : null}
-            durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
-            antraege={props.antraege != null ? props.antraege : null}
-            conf={props.conf2 != null ? props.conf2 : null}
-            toast={toast}/>
+          <div data-anker="ln-praesenz-zeit">
+            <Zeiterfassung week={week} sicht="ln" drole={drole}
+              schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+              anwesen={props.anwesen != null ? props.anwesen : null}
+              ist={props.ist != null ? props.ist : null}
+              durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
+              antraege={props.antraege != null ? props.antraege : null}
+              conf={props.conf2 != null ? props.conf2 : null}
+              toast={toast}/>
+          </div>
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
