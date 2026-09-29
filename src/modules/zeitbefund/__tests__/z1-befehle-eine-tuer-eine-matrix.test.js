@@ -429,3 +429,34 @@ describe("Z1 · chaque acte a son nom au journal", () => {
       .toEqual(["einsatzleiter", "import", "lnb", "lohn", "nach_plan", "sakra"]);
   });
 });
+
+// ============================================================
+//  LA SURFACE PUBLIQUE — LA PORTE PAR LAQUELLE Z2, Z3 ET Z4 ENTRENT.
+//
+//  Trois missions vont importer ce module, et aucune ne doit aller chercher un
+//  chemin interne : un import profond fige la structure du dossier et se casse
+//  au premier déplacement. Ce banc mesure que `index.js` rend bien tout ce que
+//  l'écran (Z2), les lecteurs (Z3) et l'intégration (Z4) auront à demander —
+//  un export oublié ne se voit qu'au moment où quelqu'un en a besoin.
+// ============================================================
+describe("Z1 · index.js rend toute l'API nommée, et elle est complète", () => {
+  it("les vingt-huit portes de la surface existent et sont du bon type", async () => {
+    const M = await import("../index.js");
+    const FONKTIONEN = ["zeitbefundId", "idTeile", "leererZeitbefund", "quelleVon",
+      "quelleFehler", "praesenzStatusFehler", "praesenzGrundFehler", "praesenzMeta",
+      "sakraFehler", "korrekturKategorieLabel", "korrekturFehler", "gesehenFehler",
+      "nachPlanFehler", "wasFehlt", "offeneNamen", "zeitbefundAus",
+      "zurueckInAlteSchluessel", "zeitbefundFinden", "eKey", "spiegelNoetig"];
+    for (const n of FONKTIONEN) expect(M[n], n).toBeTypeOf("function");
+    for (const n of ["ZEITBEFUND_KEY", "ZEITBEFUND_BEREICH"]) expect(M[n], n).toBeTypeOf("string");
+    for (const n of ["KANAELE", "PRAESENZ_STATUS", "DURCH_STATUS", "KORREKTUR_KATEGORIEN",
+      "GESEHEN_ROLLEN", "ZEITBEFUND_QK"]) expect(Array.isArray(M[n]), n).toBe(true);
+    for (const n of ["PRAESENZ_META", "ALTE_LESER", "zeitbefundRepository"])
+      expect(M[n], n).toBeTypeOf("object");
+    // Les sept commandes de la clause 226, par leur nom.
+    for (const p of ["melden", "qualifizieren", "istSetzen", "abwesenheitEintragen",
+      "durchfuehrungSetzen", "korrigieren", "kastenNachPlan", "korrekturGesehen", "list"])
+      expect(M.zeitbefundRepository[p], p).toBeTypeOf("function");
+    expect(M.ZEITBEFUND_BEREICH, "le domaine de la matrice").toBe("zeitbefund");
+  });
+});
