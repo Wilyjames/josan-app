@@ -177,7 +177,12 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
 // ============================================================
 // Exporte (04.09.2026, 17 h 45) pour que le banc RENDE ce bloc : la periode
 // et sa date sont des faits d ecran. Ses donnees arrivent par `ko`.
-export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
+// 30.09.2026 · D5 — `person` porte le NOM de qui lit et de qui ajoute une
+// pièce ; `akteur` garde le PROFIL, et `drole` retombe dessus comme hier.
+// Sans `person`, « gelesen von … » nommait « Teamleiter » et non un homme
+// (n°159). Le repli reste le profil : taire le lecteur serait pire.
+export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }) {
+  const wer = person || akteur;
   const [alle, setAlle] = useState(false);
   const [archivOffen, setArchivOffen] = useState(false);
   // 05.09.2026 (09 h 05) — le classement de la boîte, à l'identique de la GF :
@@ -212,13 +217,13 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
     setOffenId(b.id);
     const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
     if (tor) {
-      try { await tor({ id: b.id, akteur, rolle: drole }); }
+      try { await tor({ id: b.id, akteur: wer, rolle: drole }); }
       catch { /* la lecture ne dépend pas de sa marque */ }
     }
   };
   const setzeStatus = async (b, status) => {
     try {
-      await ko.berichtStatusSetzen({ id: b.id, status, akteur, rolle: drole });
+      await ko.berichtStatusSetzen({ id: b.id, status, akteur: wer, rolle: drole });
       toast && toast("✓ " + tt("Bericht-Status geändert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -250,15 +255,15 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   if (offen) {
     return (
       <BerichtLeser
-        bericht={offen} akteur={akteur} drole={drole}
+        bericht={offen} akteur={wer} drole={drole}
         aufgaben={ko.todos || null}
         onSchliessen={() => setOffenId(null)}
         onStatus={setzeStatus}
         onAnlageNachreichen={ko.berichtAnlageNachreichen
-          ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur, rolle: drole })
+          ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur: wer, rolle: drole })
           : null}
         onAnlageEntfernen={ko.berichtAnlageEntfernen
-          ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole })
+          ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur: wer, rolle: drole })
           : null}
         onAufgabeNeu={ko.todoSpeichern ? (vorlage) => ko.todoSpeichern(vorlage) : null}
         onAufgabeVerweis={ko.todoSpeichern ? (verweis) => ko.todoSpeichern(verweis) : null}
@@ -349,7 +354,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   </>);
 }
 
-function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur }) {
+function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person = "" }) {
   const zTag = zielFortschritt(zieleDerPeriode(ko.ziele, "tag", new Date().toISOString()));
   const zWoche = zielFortschritt(zieleDerPeriode(ko.ziele, "woche", new Date().toISOString()));
   const tz = todoZusammenfassung(ko.todos);
@@ -464,7 +469,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur }) {
 
       {/* 04.09.2026 (14 h 25) — les rapports que les Abteilungen lui
           remontent : c'est l'écran vers lequel pointe sa cloche. */}
-      <BerichteBlock ko={ko} toast={toast} akteur={akteur} />
+      <BerichteBlock ko={ko} toast={toast} akteur={akteur} person={person} />
     </div>
   );
 }
@@ -1651,7 +1656,11 @@ function KoordSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {} }) {
+export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {},
+  // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
+  // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
+  // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
+  person = "" }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
@@ -1705,6 +1714,6 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
       istErreichbar={istErreichbar} welt={welt} goto={goto}
       onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} />;
+    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
   }
 }

@@ -82,6 +82,26 @@ export const EIGENTUM_WERTE = Object.freeze([EIGENTUM_WERT.JOSAN, EIGENTUM_WERT.
  *  `firma` n'en est pas : c'est le NOM de l'entreprise etrangere. */
 export const EIGENTUM_FELDER = Object.freeze(["massnahme", "personal", "material", "leistung"]);
 
+// ------------------------------------------------------------
+//  30.09.2026 - D5 : LES MOTS DE CES DEUX FAMILLES, A LEUR PLACE.
+//
+//  Ils vivaient dans SchichtDetail.jsx, l ecran qui les montre. La recherche
+//  globale (regle 7 de la section 4A : « la loupe couvre aussi Einweisung et
+//  Fremdfirma ») a besoin des MEMES mots - et un ecran n est pas un
+//  dictionnaire : deux copies auraient diverge au premier libelle change.
+//  L ecran les importe desormais d ici ; pas une lettre ne bouge, donc pas une
+//  cle de langue.
+// ------------------------------------------------------------
+/** Le mot de chaque champ de propriete, en allemand. */
+export const EIGENTUM_FELD_LABEL = Object.freeze({
+  massnahme: "Maßnahme", personal: "Personal", material: "Material", leistung: "Leistung",
+});
+/** Le mot de chaque etat d une Einweisung, en allemand. */
+export const EINWEISUNG_LABEL = Object.freeze({
+  zu_tun: "zu tun", geplant: "geplant", erfolgt: "erfolgt",
+  unterschrift_ausstehend: "Unterschrift ausstehend", nachweis_erhalten: "Nachweis erhalten",
+});
+
 export const EINWEISUNG_STATUS = Object.freeze({
   ZU_TUN: "zu_tun", GEPLANT: "geplant", ERFOLGT: "erfolgt",
   UNTERSCHRIFT_AUSSTEHEND: "unterschrift_ausstehend", NACHWEIS_ERHALTEN: "nachweis_erhalten",

@@ -113,61 +113,79 @@ export function menueZuSchalten(ansicht, grp) {
 //  ① LES COMPTEURS — UN SEUL CHIFFRE, UNE SEULE SOURCE.
 // ------------------------------------------------------------
 
-/** Le compteur d'une entrée de menu.
- *  @param {string} ansicht  l'id de la vue (`gfcockpit`, `ln`, …)
- *  @param {object} file     ce que rend `zaehlerFuerMenue(profil, welt)` :
- *                           un nombre par vue, ou `null` quand toutes les
- *                           sources de cette vue se sont tues.
- *  @param {object} alt      les badges d'avant, par vue (nombres).
- *  @returns {number|null}   `null` = « nicht gemessen », l'écran écrit « — ».
- *                           `0` = mesuré et vide : rien ne s'affiche.
+/** Le caractère que porte une pastille qui n'a RIEN mesuré. Il n'a pas de
+ *  langue — l'infobulle, qui en a une, vient de l'écran. */
+export const ZAEHLER_UNBEKANNT_ZEICHEN = "—";
+
+/**
+ * Le compteur d'une entrée de menu.
+ * @param {string} ansicht  l'id de la vue (`gfcockpit`, `ln`, …)
+ * @param {object} file     ce que rend `zaehlerFuerMenue(profil, welt)` : un
+ *                          nombre par vue, ou `null` quand TOUTES les sources
+ *                          de cette vue se sont tues.
+ * @param {object} alt      les badges d'avant, par vue (nombres mesurés).
+ * @returns {{zahl:number|null, quelle:"file"|"alt"|"keine", vollstaendig:boolean}}
  *
- *  LA FILE A LE DERNIER MOT là où elle parle — y compris quand elle dit
- *  `null`. Sans cette règle, une vue couverte par la file porterait DEUX
- *  chiffres (le sien et l'ancien badge) et l'un des deux mentirait au premier
- *  écart. Là où la file n'a rien à dire (la vue n'est dans aucune de ses
- *  quinze règles), l'ancien badge reste, inchangé. */
+ * TROIS CAS, ET AUCUN NE MENT.
+ *
+ *  ① LA FILE A UN CHIFFRE → c'est le chiffre, et c'est le seul. Un badge
+ *    d'avant qui dirait autre chose sur la même vue serait la seconde vérité
+ *    que la règle ① interdit.
+ *
+ *  ② LA FILE DIT `null` (elle connaît la vue mais aucune de ses sources n'a
+ *    répondu) → si un badge d'avant a VRAIMENT compté quelque chose, c'est lui
+ *    qu'on montre, et `vollstaendig:false` dit que la file, elle, n'a rien lu.
+ *    Jeter ce chiffre pour afficher « — » perdrait une mesure réelle ; le
+ *    montrer sans dire qu'il est partiel ferait croire le module au calme.
+ *
+ *  ③ NI L'UNE NI L'AUTRE → `zahl:null`, `quelle:"keine"` : l'écran écrit
+ *    « — », et jamais « 0 ». Un zéro qui signifie « pas compté » est un
+ *    inconnu montré comme un fait (n°450).
+ *
+ * UNE VUE QUE LA FILE NE CONNAÎT PAS (aucune de ses quinze règles ne la vise)
+ * n'est pas « non mesurée » : il n'y a simplement rien à y compter. Son badge
+ * d'avant reste, inchangé, et `vollstaendig` vaut vrai.
+ */
 export function menueZaehler(ansicht, file, alt) {
   const v = text(ansicht);
   const f = file && typeof file === "object" ? file : {};
+  const a = alt && typeof alt === "object" ? alt : {};
+  const altZahl = Object.prototype.hasOwnProperty.call(a, v) && a[v] != null
+    ? (Number(a[v]) || 0) : null;
   if (Object.prototype.hasOwnProperty.call(f, v)) {
     const n = f[v];
-    return n == null ? null : Number(n) || 0;
+    if (n != null) return { zahl: Number(n) || 0, quelle: "file", vollstaendig: true };
+    if (altZahl != null && altZahl > 0) return { zahl: altZahl, quelle: "alt", vollstaendig: false };
+    return { zahl: null, quelle: "keine", vollstaendig: false };
   }
-  const a = alt && typeof alt === "object" ? alt : {};
-  if (Object.prototype.hasOwnProperty.call(a, v)) {
-    const n = a[v];
-    return n == null ? null : Number(n) || 0;
-  }
-  // Ni la file ni les badges d'avant ne connaissent cette vue : il n'y a rien
-  // à compter, et « rien à compter » n'est pas « nicht gemessen ».
-  return 0;
+  if (altZahl != null) return { zahl: altZahl, quelle: "alt", vollstaendig: true };
+  return { zahl: 0, quelle: "keine", vollstaendig: true };
 }
 
-/** Ce qui s'écrit dans la pastille. `null` → le texte à afficher à sa place ;
- *  `0` → rien du tout (pas de pastille) ; sinon le nombre.
- *  Le mot « — » n'est PAS traduit ici : il n'a pas de langue. L'infobulle,
- *  elle, en a une, et elle vient de l'écran. */
-export const ZAEHLER_UNBEKANNT_ZEICHEN = "—";
-export function zaehlerAnzeige(n) {
-  if (n == null) return ZAEHLER_UNBEKANNT_ZEICHEN;
-  const z = Number(n) || 0;
-  return z > 0 ? String(z) : null;
+/** Ce qui s'écrit dans la pastille, ou `null` quand il n'y a pas de pastille.
+ *  `{zahl:null}` → « — » ; `{zahl:0}` → rien ; sinon le nombre. */
+export function zaehlerAnzeige(z) {
+  if (z == null) return null;
+  const o = typeof z === "object" ? z : { zahl: z };
+  if (o.zahl == null) return ZAEHLER_UNBEKANNT_ZEICHEN;
+  const n = Number(o.zahl) || 0;
+  return n > 0 ? String(n) : null;
 }
 
-/** Le compteur d'un GROUPE : la somme de ses entrées, et `null` dès qu'une
- *  seule de ses entrées n'est pas mesurée ET qu'aucune autre n'a de chiffre.
- *  Un groupe dont une partie est mesurée dit ce qu'il sait — et l'écran le
- *  nomme « teilweise gemessen » par l'infobulle (zaehlerUnvollstaendig, D1). */
+/** Le compteur d'un GROUPE : la somme de ce que ses entrées ont vraiment
+ *  compté. `zahl:null` quand AUCUNE n'a de chiffre et qu'au moins une n'est
+ *  pas mesurée — le groupe se tait sur ce qu'il ne sait pas plutôt que
+ *  d'annoncer zéro. `vollstaendig:false` dès qu'une entrée manque à l'appel. */
 export function gruppenZaehler(ansichten, file, alt) {
   let summe = 0, gezaehlt = 0, stumm = 0;
   for (const v of (ansichten || [])) {
-    const n = menueZaehler(v, file, alt);
-    if (n == null) { stumm++; continue; }
-    if (n > 0) { summe += n; gezaehlt++; }
+    const z = menueZaehler(v, file, alt);
+    if (!z.vollstaendig) stumm++;
+    if (z.zahl == null) continue;
+    if (z.zahl > 0) { summe += z.zahl; gezaehlt++; }
   }
-  if (gezaehlt === 0 && stumm > 0) return null;
-  return { summe, unvollstaendig: stumm > 0 };
+  if (gezaehlt === 0 && stumm > 0) return { zahl: null, quelle: "keine", vollstaendig: false };
+  return { zahl: summe, quelle: gezaehlt ? "file" : "keine", vollstaendig: stumm === 0 };
 }
 
 // ------------------------------------------------------------

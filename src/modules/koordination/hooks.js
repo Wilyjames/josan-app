@@ -42,6 +42,14 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
     };
     return {
       laedt: q.isLoading,
+      // 30.09.2026 · D5 — LA LECTURE A-T-ELLE EU LIEU ? `todos: []` répond
+      // « aucune » aussi bien quand le magasin est vide que quand la porte
+      // n'a rien rendu, et un écran ne peut pas distinguer les deux. Ce champ
+      // le dit, et il est le SEUL à le dire : les quinze appelants d'hier
+      // gardent leur repli `[]` et ne changent pas d'un caractère.
+      // `q.data === undefined` couvre les deux cas où rien n'est revenu — la
+      // première lecture et le refus (`q.isError`) — et ne ment dans aucun.
+      gelesen: q.data !== undefined,
       todos: daten.todos || [],
       ziele: daten.ziele || [],
       berichte: daten.berichte || [],

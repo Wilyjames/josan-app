@@ -23,6 +23,8 @@ import { computeWeek, problemSchichten } from "../../../lib/woche.js";
 import { useKoordination } from "../hooks.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
+// 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
+import Entscheidungsfeld from "./Entscheidungsfeld.jsx";
 import {
   weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
 } from "../sichten.js";
@@ -610,7 +612,13 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
 // `drole` retombe sur `akteur` : App.jsx passe le PROFIL sous ce nom depuis
 // toujours (`akteur={drole}`, l.2789) et les portes d'archive le lisent déjà
 // ainsi. On nomme la chose sans rien casser de l'appelant.
-export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
+// 30.09.2026 · D5 — `person` porte le NOM de qui lit et de qui ajoute une
+// pièce ; `akteur` garde le PROFIL, et `drole` retombe dessus comme hier.
+// Sans `person`, « gelesen von … » nommait « Geschäftsführung » et non un
+// homme (n°159) — le repli reste le profil, parce que taire le lecteur serait
+// pire que le nommer par son rôle.
+export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, person = "" }) {
+  const wer = person || akteur;
   // ------------------------------------------------------------
   //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « la boîte des Berichte reçus
   //  se classe : tri, filtre, recherche ».
@@ -660,14 +668,14 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
     setOffenId(b.id);
     const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
     if (tor) {
-      try { await tor({ id: b.id, akteur, rolle: drole }); }
+      try { await tor({ id: b.id, akteur: wer, rolle: drole }); }
       catch { /* la lecture ne dépend pas de sa marque */ }
     }
   };
   /** Le classement d'un rapport lu : « in Bearbeitung », « erledigt »… */
   const setzeStatus = async (b, status) => {
     try {
-      await ko.berichtStatusSetzen({ id: b.id, status, akteur, rolle: drole });
+      await ko.berichtStatusSetzen({ id: b.id, status, akteur: wer, rolle: drole });
       toast && toast("✓ " + tt("Bericht-Status geändert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -740,15 +748,15 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
     return (
       <div className="kf-lt">
         <BerichtLeser
-          bericht={offen} akteur={akteur} drole={drole}
+          bericht={offen} akteur={wer} drole={drole}
           aufgaben={ko.todos || null}
           onSchliessen={() => setOffenId(null)}
           onStatus={setzeStatus}
           onAnlageNachreichen={ko.berichtAnlageNachreichen
-            ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur, rolle: drole })
+            ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur: wer, rolle: drole })
             : null}
           onAnlageEntfernen={ko.berichtAnlageEntfernen
-            ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole })
+            ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur: wer, rolle: drole })
             : null}
           onAufgabeNeu={ko.todoSpeichern ? (vorlage) => ko.todoSpeichern(vorlage) : null}
           onAufgabeVerweis={ko.todoSpeichern ? (verweis) => ko.todoSpeichern(verweis) : null}
@@ -906,6 +914,16 @@ function CockpitSkelett() {
 //  Écran — routage par la prop `view`
 // ============================================================
 export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
+  // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159).
+  // `akteur` porte le PROFIL depuis toujours, et quinze endroits de ce fichier
+  // le lisent ainsi (`useKoordination({drole:akteur})`, `digestSicht(akteur,…)`,
+  // `profil={akteur}`). Le renommer d'un coup aurait changé le sens de chacun
+  // sans qu'aucun banc ne s'en aperçoive. `person` s'ajoute donc à côté, et
+  // elle est employée LÀ OÙ UN HOMME EST NOMMÉ : « gelesen von … », la pièce
+  // qu'on ajoute après coup, le changement d'état d'un rapport. Vide, on
+  // retombe sur le profil — dire « Geschäftsführung » vaut mieux que ne rien
+  // dire, mais c'est nommé ici pour qu'on sache que c'est un repli.
+  person = "",
   // 29.09.2026 · D4 — LE DROIT D'ATTEINDRE UN ÉCRAN, AU BORD DE L'ÉCRAN.
   // Cet écran ne connaît pas la matrice : `go()` filtre déjà et NOMME la vue
   // refusée (04.09, S83). Tant que l'intégrateur (D5) ne câble pas cette
@@ -942,7 +960,29 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {
-    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} />;
+    case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} person={person} />;
+    // ============================================================
+    //  30.09.2026 · D5 (clause 219) — LA FILE UNIQUE, SOUS SON PROPRE NOM.
+    //
+    //  ELLE EST RENDUE ICI, ET PAS DANS UN ÉCRAN À PART. Le monde
+    //  (`welt`) est bâti vingt lignes plus haut, à partir des mêmes sources
+    //  que les tuiles et le Digest, prises au même instant : c'est ce qui
+    //  garantit qu'une carte n'est jamais recopiée sous un autre titre (D4).
+    //  Un écran séparé aurait dû se refaire ce monde — un TROISIÈME jeu de
+    //  chiffres pour un seul fait, et le premier correctif les aurait fait
+    //  diverger. Le radar du Teamleiter, le Digest et cette file rendent
+    //  donc les MÊMES identifiants de fait.
+    //
+    //  `startFilter` reste « alle » : la file s'ouvre entière. Une cloche ou
+    //  une ancre qui viserait « mes décisions » posera son filtre par le
+    //  chemin d'ouverture, pas par un défaut qui choisirait pour l'homme.
+    // ============================================================
+    case "entscheidungen": return <Entscheidungsfeld
+      profil={akteur} welt={welt} todos={ko.gelesen ? ko.todos : null}
+      akteur={person || akteur} rollen={KOORD_ROLLEN}
+      istErreichbar={istErreichbar} onGoto={goto}
+      onAufgabe={ko.todoSpeichern} onEntscheidungSchliessen={ko.entscheidungSchliessen}
+      toast={toast} />;
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
   }

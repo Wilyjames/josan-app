@@ -5,7 +5,17 @@
 // ============================================================
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
-import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige } from "../lib/ui-schrift.js";
+import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
+// 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
+// La logique vit hors de l ecran (`lib/menue.js`) : App.jsx n appelle que des
+// fonctions nommees, et chacune est mesuree par un banc sans React.
+import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
+  gruppenZaehler, ohneKlammer, nutzungJeAnsicht, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js";
+// La file unique (F5, D1) : un chiffre par module, une seule source.
+import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js";
+// La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
+// absente y reste absente, et la file la rend « nicht gemessen ».
+import { weltFuerKoordination } from "../modules/koordination/sichten.js";
 import { wirdVomCacheGeleert } from "../lib/geraete-schluessel.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
@@ -19,7 +29,7 @@ import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag,
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
 // même source que le board des Bestätigungen (UnbestaetigtBoard l.130).
-import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson } from "../lib/verlauf.js";
+import { setVerlaufAkteur, logEreignis, verlaufAkteur, akteurPerson, verlaufListe } from "../lib/verlauf.js";
 import { schichtStatusSpur } from "../lib/planspur.js";
 // 05.09.2026 (nuit) · S18 KONF2 — NOMMER une Baustelle est un acte, et il
 // n'en restait aucune trace (sa suppression en laissait une, son baptême
@@ -387,6 +397,13 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
+// 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
+// DANS LA VUE « MEINE AUFGABEN ». Il est monté par `AufgabeSchirm`, qui lit le
+// magasin pour lui : le panneau ne lit rien, et c'est ce qui le rend mesurable.
+// La file unique (F5), elle, est rendue par `GfCockpit` — il est le seul à
+// bâtir le monde complet, et un second constructeur aurait fait diverger les
+// chiffres au premier correctif. Chargé à la demande comme tous les autres.
+const AufgabeSchirm=faul(()=>import("../modules/todo/components/AufgabeSchirm.jsx"));
 const StellungnahmeBereich=faul(()=>import("../modules/notation/components/StellungnahmeBereich.jsx"));
 const DiagnoseView=faul(()=>import("../modules/diagnose/components/DiagnoseView.jsx"));
 const VerlaufView=faul(()=>import("../modules/verlauf/components/VerlaufView.jsx")); // n°99
@@ -2677,7 +2694,11 @@ function WeekPicker({data,wi,setWi}){
 const NAVG=[
  // P5 (décision 18.07) : profil GESCHÄFTSFÜHRUNG refondu — Zahlen-Cockpit
  // (tous les chiffres de toutes les Abteilungen) + Berichte remontés.
- ["GESCHÄFTSFÜHRUNG",[["gfcockpit","Zahlen-Cockpit",I.chart],["berichte","Berichte",I.doc]]],
+ // 30.09.2026 · D5 (clause 219, section 4A) — « Ajouter Entscheidungen, la file
+ // unique, en première position ». C'est la SEULE entrée neuve de tout le
+ // concept, et elle n'en remplace aucune : Zahlen-Cockpit et Berichte gardent
+ // leur place à la lettre (menus sacrés, n°60).
+ ["GESCHÄFTSFÜHRUNG",[["entscheidungen","Entscheidungen",I.alert],["gfcockpit","Zahlen-Cockpit",I.chart],["berichte","Berichte",I.doc]]],
  // P5 : profil TEAMLEITER — coordination : todos de toutes les Abteilungen,
  // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
  ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
@@ -3362,6 +3383,57 @@ function Dispo(props){
     const u=new URL(window.location.href);u.searchParams.delete("fz");window.history.replaceState({},"",u.pathname+u.search+u.hash);
   }catch{/* noop */}},[]);
   const[openGrp,setOpenGrp]=useState(()=>{const v=startAnsicht(drole);return (NAVG.find(g=>g[1].some(it=>it[0]===v))||NAVG[0]||["",[]])[0];});
+  // ============================================================
+  //  30.09.2026 · D5 (clause 219, section 4A, règles ② et ③) — LE MENU DE CET
+  //  APPAREIL : CE QUI EST REPLIÉ, ET DANS QUEL ORDRE.
+  //
+  //  RÈGLE ② — LE REPLI EST MÉMORISÉ PAR APPAREIL. Même doctrine que la police
+  //  et la taille (Wortlaut 207) : `josan:anzeige`, jamais le magasin partagé.
+  //  Personne ne replie le menu de quelqu'un d'autre, et vider le cache ne
+  //  l'emporte pas (`wirdVomCacheGeleert` protège la clé entière).
+  //
+  //  LE GROUPE OUVERT (`openGrp`) N'EST PAS TOUCHÉ. Il existe depuis toujours,
+  //  il suit la vue en cours, et il est le dépliant du geste. Ce qui s'ajoute,
+  //  c'est un repli VOULU, qui survit au rechargement : un groupe que l'on a
+  //  fermé reste fermé même quand il porte la vue ouverte — et alors le nom de
+  //  l'écran reste lisible dans l'en-tête, personne ne se perd.
+  //
+  //  RÈGLE ③ — L'ORDRE SUIT L'USAGE MESURÉ AU VERLAUF, par profil. Ce que le
+  //  Verlauf porte, ce sont les ACTES et leur domaine ; il ne porte aucune
+  //  navigation, et c'est voulu (une lecture n'est pas un acte, Q8 ; une ligne
+  //  par écran ouvert serait l'écriture muette que la règle n°158 interdit).
+  //  `lib/menue.js` traduit le domaine en écran, et un domaine qu'il ne
+  //  connaît pas ne pèse sur personne. SANS MESURE, L'ORDRE DU CODE RESTE —
+  //  celui que tout le monde connaît, et aucun chiffre n'est fabriqué.
+  //  La surcharge locale est l'interrupteur du pied du tiroir.
+  // ============================================================
+  const[menueGeraet,setMenueGeraet]=useState(()=>menueAnsichtNorm(lokalesMenue()));
+  const menueSetzen=(m)=>{const n=menueAnsichtNorm(m);setMenueGeraet(n);lokalesMenueSchreiben(n);};
+  // Le journal n'est lu qu'une fois par session de menu, et il est lu comme
+  // tout le reste : `undefined` tant que la porte n'a pas répondu, et alors la
+  // mesure n'a PAS eu lieu — l'ordre du code tient, sans qu'on prétende
+  // l'avoir mesuré.
+  const verlaufQ=useQuery({queryKey:["verlauf","menue-nutzung"],queryFn:()=>verlaufListe(),
+    staleTime:5*60*1000});
+  const nutzung=useMemo(()=>(verlaufQ.data===undefined
+    ?{gemessen:false,jeAnsicht:{}}
+    :nutzungJeAnsicht(verlaufQ.data,drole)),[verlaufQ.data,drole]);
+  /** Le menu du profil, ordonné. `NAV` (l'ordre du code) n'est pas touché :
+   *  il reste la référence, et `NAVS` est ce que l'écran rend. */
+  //  `NAV` est un tableau NEUF à chaque rendu (il se construit plus haut), donc
+  //  cette mémoire se recalcule à chaque rendu — et c'est très bien : le tri
+  //  porte sur quinze groupes et il est STABLE, à poids égal l'ordre du code
+  //  décide. La mémoire est là pour que `MOBBAR`, qui en dépend, ne reçoive pas
+  //  une référence neuve sans raison ; la déclarer honnêtement vaut mieux
+  //  qu'une liste de dépendances tenue à la main qui dériverait en silence.
+  const NAVS=useMemo(()=>gruppenOrdnen(NAV,nutzung,{an:menueGeraet.nachNutzung}),
+    [NAV,nutzung,menueGeraet.nachNutzung]);
+  /** ⑤ La barre du téléphone : quatre entrées choisies par l'usage, plus
+   *  « Mehr » qui ouvre le tiroir complet. La vue ouverte en fait toujours
+   *  partie — sinon la barre s'annoncerait sur « Mehr » pendant qu'un autre
+   *  écran est affiché, et ce serait le faux vert du pictogramme, en bas. */
+  const MOBBAR=useMemo(()=>mobbarAnsichten(NAVS,nutzung,{aktuell:view,anzahl:4}),
+    [NAVS,nutzung,view]);
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
@@ -3491,8 +3563,59 @@ function Dispo(props){
       const f=fichen.find(k=>k&&String(k.name||"").trim().toLowerCase()===n.toLowerCase());
       const norm=f?normKunde(f):null;
       return !norm||!norm.lnwTyp;}).length;})();
-  const badge=(id)=>id==="antr"&&openA>0?openA:id==="msgs"&&unread>0?unread:id==="ln"&&lnOffen>0?lnOffen:id==="unbest"&&ubBadge>0?ubBadge:id==="fuel"&&kfBadge>0?kfBadge
-    :id==="postfach"&&dokOffen>0?dokOffen:id==="stamm"&&kundenOffen>0?kundenOffen:0;
+  // 30.09.2026 · D5 — `badge(id)` A CESSÉ D'EXISTER SOUS CE NOM, et pas une
+  // de ses sept sources n'est perdue : elles sont rangées telles quelles dans
+  // `altZaehler`, quelques lignes plus bas, et `menueZaehler` les rend
+  // exactement comme avant partout où la file n'a rien à dire. Le seul
+  // changement est qu'un chiffre ne peut plus venir de deux endroits pour la
+  // même entrée — c'est la règle ① de la section 4A.
+  // ============================================================
+  //  30.09.2026 · D5 (clause 219, section 4A, règle ①) — LE COMPTEUR VIENT DE
+  //  LA FILE UNIQUE, ET IL DIT CE QU'IL N'A PAS MESURÉ.
+  //
+  //  LE MONDE QUE CET ÉCRAN A MESURÉ, ET RIEN DE PLUS. `weltFuerKoordination`
+  //  n'écrit une source QUE si elle a vraiment été lue ici ; ce qui manque
+  //  reste ABSENT, et la file le rend « nicht gemessen ». La coque n'a pas les
+  //  hooks lourds des deux cockpits (ni le Leitstand, ni la Verwaltung, ni le
+  //  magasin des tâches) : elle ne les invente donc pas, et les entrées dont
+  //  toutes les sources se taisent portent un tiret gris au lieu d'un zéro.
+  //  C'est le n°450 appliqué au menu — un zéro qui signifie « pas compté » est
+  //  un inconnu montré comme un fait.
+  //
+  //  POURQUOI PAS UN TROISIÈME CONSTRUCTEUR DE MONDE. GfCockpit et
+  //  TeamleiterBereich bâtissent chacun le leur, avec leurs hooks, et leurs
+  //  bancs les mesurent. Recopier ici leurs quinze sources ferait un TROISIÈME
+  //  jeu de chiffres pour un seul fait, et le premier correctif les ferait
+  //  diverger. La coque mesure ce qu'elle tient déjà dans ses mains, elle le
+  //  DIT, et l'écran propriétaire reste l'endroit où le compte est complet.
+  // ============================================================
+  const menueWelt=useMemo(()=>weltFuerKoordination({
+    jetzt:new Date().toISOString(),
+    // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
+    // ce n'est pas « aucun défaut » : c'est « rien n'a été lu ».
+    problemSchichten:week?problemSchichten(week):undefined,
+    // `ub.badge` sans semaine ou pendant la lecture n'est pas un zéro mesuré.
+    bestaetigungOffen:(week&&!ub.laedt)?ub.badge:undefined,
+    // Les Nachweise manquants de la semaine ouverte : le même calcul que le
+    // badge `ln` d'avant, rendu à la file sous son nom.
+    lnFehlt:week?lnOffen:undefined,
+  }),[week,ub.laedt,ub.badge,lnOffen]);
+  const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
+  const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
+  // Les badges d'avant, sous forme de table : la file a le dernier mot là où
+  // elle parle, et ceux-ci gardent les vues qu'aucune de ses quinze règles ne
+  // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
+  const altZaehler=useMemo(()=>({antr:openA,msgs:unread,ln:lnOffen,unbest:ubBadge,
+    fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
+    [openA,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
+  /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
+  const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);
+  /** Le mot qui dit pourquoi une pastille est grise — vide quand tout va. */
+  const zaehlerWort=(id)=>{const z=zaehler(id);
+    if(z.zahl==null)return tt("Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.");
+    if(!z.vollstaendig||fileUnvollstaendig.includes(id))
+      return tt("Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.");
+    return z.zahl>0?tt("Wartet auf eine Entscheidung"):"";};
   const label=NAVG.flatMap(g=>g[1]).find(n=>n[0]===view)?.[1]||"";
   // ============================================================
 //  go — CHANGER DE VUE, ET DIRE POURQUOI QUAND ON NE PEUT PAS.
@@ -3524,7 +3647,33 @@ function Dispo(props){
   // React n'ait rejoué l'effet.
   const droleFrisch=props.droleList;
   const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);
-  const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}
+  // ============================================================
+  //  30.09.2026 · D5 (clause 219, section 4A, règle ④) — « CHAQUE ÉCRAN A UNE
+  //  ADRESSE : la file, les cloches et la recherche envoient à l'endroit
+  //  exact, jamais à un module qu'il faut ensuite parcourir. »
+  //
+  //  `go` ne prenait qu'une vue. La file de D4 passe déjà `(view, e, anker)` à
+  //  ses appelants, et les deux cockpits laissaient tomber l'ancre faute de
+  //  quelqu'un pour la porter. Elle est portée ici : la vue s'ouvre d'abord,
+  //  puis, une fois montée, l'ancre est amenée à l'écran.
+  //
+  //  LE DÉFILEMENT EST INSTANTANÉ, et ce n'est pas un détail de confort : un
+  //  défilement animé trompe la mesure (digue du 23.09), et une recette qui
+  //  lit la position pendant l'animation lit un écran qui n'est pas encore
+  //  arrivé. `requestAnimationFrame` attend le montage de la vue ; si l'ancre
+  //  n'existe pas (l'écran ne la porte pas, ou pas encore), RIEN ne se passe —
+  //  on n'écrit surtout pas un faux « on y est » : la vue est ouverte, c'est
+  //  déjà ce que l'homme voulait, et le reste ne se promet pas.
+  // ============================================================
+  const zumAnker=(anker)=>{const a=String(anker||"").trim();if(!a)return;
+    try{requestAnimationFrame(()=>{try{
+      const el=document.querySelector(`[data-anker="${a}"]`)||document.getElementById(a);
+      if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"instant",block:"start"});
+    }catch{/* un sélecteur refusé ne coûte jamais la navigation */}});}
+    catch{/* pas de rAF (banc, rendu serveur) : la vue est ouverte, cela suffit */}};
+  const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
+    if(ziel&&ziel.anker)zumAnker(ziel.anker);
+    return true;}
     if(!rechtNochDa()){props.toast&&props.toast(
       `${tt(DROLE_LABEL[drole]||drole)} — ${tt("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.")}`,"warn");
       return false;}
@@ -3809,8 +3958,36 @@ function Dispo(props){
       <div className="side-brand"><LogoChip h={44}/>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
-      {NAV.map(([grp,items])=>{const gopen=openGrp===grp;const gb=items.reduce((s,it)=>s+badge(it[0]),0);return(<div key={grp} className={"side-grp"+(gopen?" gopen":"")}>
-        <button className="side-grp-h" onClick={()=>setOpenGrp(gopen?null:grp)}><span>{tt(grp)}</span>{gb>0&&<i className="grp-alert">{gb}</i>}<i className="grp-caret">›</i></button>
+      {/* 30.09.2026 · D5 — LE MENU RENDU : l'ordre vient de `NAVS` (règle ③),
+          le repli de l'appareil (règle ②), le chiffre de la file (règle ①) et
+          le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
+          disparaît, aucune ne change de nom : `ohneKlammer` ne fait que
+          déplacer l'explication du bouton vers son infobulle. */}
+      {NAVS.map(([grp,items])=>{
+        const zugeklappt=istGruppeZu(menueGeraet,grp);
+        const gopen=!zugeklappt&&openGrp===grp;
+        const gz=gruppenZaehler(items.map(it=>it[0]),fileZaehler,altZaehler);
+        const gztext=zaehlerAnzeige(gz);
+        return(<div key={grp} data-anker={"menue-gruppe-"+grp} data-gruppe={grp}
+          className={"side-grp"+(gopen?" gopen":"")+(zugeklappt?" zu":"")}>
+        {/* Le chevron ouvre et ferme comme avant ; le cadenas, lui, est le
+            repli VOULU, et il est le seul à survivre au rechargement. Les deux
+            gestes sont séparés : refermer d'un clic n'a jamais rien mémorisé,
+            et le faire soudain mémoriser surprendrait tout le monde. */}
+        <button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}
+          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp}
+          onClick={()=>{if(zugeklappt)menueSetzen(menueZuSchalten(menueGeraet,grp));setOpenGrp(gopen?null:grp);}}>
+          <span>{tt(grp)}</span>
+          {gztext&&<i className={"grp-alert"+(gz.zahl==null?" grp-alert-stumm":"")}
+            title={gz.zahl==null?tt("Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen."):""}>{gztext}</i>}
+          <i className="grp-caret" aria-hidden="true">›</i></button>
+        <button className="side-grp-pin no-print" data-anker={"menue-gruppe-pin-"+grp}
+          aria-pressed={zugeklappt}
+          title={zugeklappt?tt("Gruppe wieder aufklappen — auf diesem Gerät"):tt("Gruppe zugeklappt lassen — auf diesem Gerät")}
+          aria-label={zugeklappt?tt("Gruppe wieder aufklappen — auf diesem Gerät"):tt("Gruppe zugeklappt lassen — auf diesem Gerät")}
+          onClick={(e)=>{e.stopPropagation();const n=menueZuSchalten(menueGeraet,grp);menueSetzen(n);
+            if(!istGruppeZu(n,grp))setOpenGrp(grp);else if(openGrp===grp)setOpenGrp(null);}}>
+          {zugeklappt?"▸":"▾"}</button>
         {/* 03.09.2026 (17 h) — R06 · A12, trou (1) : LE MENU PASSE PAR `go()`.
             Ces boutons appelaient `setView(id)` NU. C'est la surface de
             navigation la plus empruntée de l'app, et elle contournait la
@@ -3829,9 +4006,36 @@ function Dispo(props){
             lui, est unique par construction (`go(id)`, `view===id`) : on le
             descend dans le DOM. AUCUN rendu ne change — un attribut, pas un
             style, pas un mot, aucune clef de langue. */}
-        <div className="side-grp-items">{items.map(([id,lbl,ic])=>(<button key={id} data-view={id} className={view===id?"on":""} onClick={()=>{if(go(id))setMenuOpen(false);}}>
-          {ic}<span>{tt(lbl)}</span>{badge(id)>0&&<i className="badge">{badge(id)}</i>}</button>))}</div>
+        <div className="side-grp-items" id={"menue-gruppe-b-"+grp}>{items.map(([id,lbl,ic])=>{
+          // ⑥ « Les libellés nomment un objet, en allemand, sans parenthèse
+          //    d'explication ; l'explication vit dans l'infobulle. » Rien
+          //    n'est jeté : ce que la parenthèse disait devient le titre.
+          const{name,klammer}=ohneKlammer(lbl);
+          const z=zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
+          const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
+          return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}
+            className={view===id?"on":""} title={titel}
+            onClick={()=>{if(go(id))setMenuOpen(false);}}>
+          {ic}<span>{tt(name)}</span>
+          {ztext&&<i className={"badge"+(z.zahl==null?" badge-stumm":"")}>{ztext}</i>}</button>);})}</div>
       </div>);})}
+      {/* ③ LA SURCHARGE LOCALE de l'ordre par usage. Elle est ici, au bas du
+          menu qu'elle range, et elle ne vaut que pour CET appareil — comme la
+          police et la taille. Le mot dit ce qu'il fait, et ce qu'il ne mesure
+          pas : sans journal lu, il n'y a rien à suivre, et l'ordre du code
+          tient. Aucun chiffre n'est fabriqué pour le justifier. */}
+      <div className="side-ordnung no-print" data-anker="menue-ordnung">
+        <button className="side-ordnung-b" data-anker="menue-ordnung-schalter"
+          aria-pressed={menueGeraet.nachNutzung}
+          title={nutzung.gemessen
+            ?tt("Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.")
+            :tt("Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.")}
+          onClick={()=>menueSetzen({...menueGeraet,nachNutzung:!menueGeraet.nachNutzung})}>
+          <span>{menueGeraet.nachNutzung?"☑":"☐"}</span>
+          <span>{tt("Nach Nutzung ordnen")}</span></button>
+        {menueGeraet.nachNutzung&&!nutzung.gemessen&&
+          <em className="side-ordnung-h">{tt("nicht gemessen")}</em>}
+      </div>
       {onViewAsMa&&istAdmin(drole)&&(data?.stammdaten?.mitarbeiter?.length>0)&&
         <MaViewSwitch list={data.stammdaten.mitarbeiter} onPick={(name)=>{onViewAsMa(name);setMenuOpen(false);}}/>}
       </nav>
@@ -4276,13 +4480,38 @@ function Dispo(props){
             istErreichbar={(v)=>allow.includes(v)} goto={go}/>}
         {/* P5 : profil GESCHÄFTSFÜHRUNG — Zahlen-Cockpit (tous les chiffres) +
             Berichte. Réutilise buildGeld (mêmes chiffres que le Gewinn-Cockpit). */}
-        {["gfcockpit","berichte"].includes(view)&&
-          <GfCockpit view={view} toast={props.toast} akteur={drole}
+        {/* 30.09.2026 · D5 — TROIS CHOSES CHANGENT ICI, ET AUCUNE N'EST UN
+            AJOUT DE CONFORT.
+            ① `entscheidungen` est la file unique (F5). Elle est rendue PAR CE
+              COCKPIT, et c'est voulu : il est le seul à bâtir le monde complet
+              (`useGfZahlen` + le magasin des tâches). Un écran à part aurait
+              été un TROISIÈME jeu de chiffres pour un seul fait.
+            ② `istErreichbar` descend enfin (D4, point 1) : sans elle le bouton
+              « Öffnen » du Digest restait actif et c'est `go()` qui expliquait
+              le refus — un demi-clic, au lieu d'un bouton qui dit pourquoi.
+            ③ `person` porte le NOM de qui agit (n°159). `akteur` continue de
+              porter le PROFIL, comme depuis toujours : quinze endroits le
+              lisent ainsi. C'est là où un HOMME doit être nommé — la lecture
+              d'un rapport, la pièce qu'on ajoute — que `person` est employée,
+              et là seulement. */}
+        {["gfcockpit","berichte","entscheidungen"].includes(view)&&
+          <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
-            week={week} lnState={props.lnState} waState={props.waState} goto={go}/>}
-        {/* P5 (Wortlaut 18.07 §2.7) : coin todo du profil courant — calendrier,
-            3 sources, auto-recensement des anomalies, Organisation & messages. */}
+            week={week} lnState={props.lnState} waState={props.waState} goto={go}
+            istErreichbar={(v)=>allow.includes(v)}/>}
+        {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
+            AUFGABEN (F6, section 5 n°10). L'entrée de menu ne bouge pas d'une
+            lettre (n°60) : c'est le CONTENU de la vue qui change.
+            LE DÉPLIANT N'EST PAS PERDU. `TodoEcke` porte encore la création
+            d'une tâche (« selbst »), le calendrier et le fil d'organisation,
+            que le panneau ne sait pas faire (rapport D2, point 3). Il reste
+            donc SOUS le panneau, dans le même écran : rien ne disparaît, et
+            les deux lisent le même magasin. */}
+        {view==="todos"&&<AufgabeSchirm drole={drole} kontoId={emLow(props.account?.email)||null}
+          akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole}
+          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          toast={props.toast} onGoto={go}/>}
         {view==="todos"&&<TodoEcke drole={drole} kontoId={emLow(props.account?.email)||null} toast={props.toast}
           week={week} lnState={props.lnState} mitarbeiter={data.stammdaten.mitarbeiter}/>}
         {/* P5 (§2.6) : Notation & Stellungnahme — note objective (bestätigt-Quote +
@@ -4299,6 +4528,33 @@ function Dispo(props){
           showroom={props.showroom} setShowroom={props.setShowroom}/>}
       </div>
     </main>
+    {/* ============================================================
+        30.09.2026 · D5 (clause 219, section 4A, règle ⑤) — LA BARRE MOBILE :
+        QUATRE ENTRÉES PAR PROFIL, PLUS « MEHR ».
+
+        ELLE N'EXISTE QU'AU TÉLÉPHONE. La pièce est celle de P0 (`.mobbar`,
+        bloc ANKER-P0-SPRACHE) : `display:none` sur ordinateur, collée en bas
+        sous 430 px, zone sûre comprise, cibles à `--tap`. Aucun style neuf
+        n'est écrit ici — la coque REMPLIT la pièce, elle ne la refait pas.
+
+        ELLE N'ENLÈVE RIEN. Le tiroir ☰ reste entier et reste le seul endroit
+        où tout se trouve ; « Mehr » l'ouvre. Les quatre entrées sont choisies
+        par l'usage, et la vue ouverte en fait toujours partie (sinon la barre
+        s'annoncerait sur « Mehr » pendant qu'un autre écran est affiché).
+        ============================================================ */}
+    {MOBBAR.length>0&&<nav className="mobbar no-print" data-anker="mobbar" aria-label={tt("Schnellzugriff")}>
+      {MOBBAR.map(([id,lbl,ic])=>{const{name,klammer}=ohneKlammer(lbl);
+        const z=zaehler(id);const ztext=zaehlerAnzeige(z);
+        return(<button key={id} data-view={id} data-anker={"mobbar-"+id}
+          className={view===id?"on":""} aria-current={view===id?"page":undefined}
+          title={[klammer?tt(klammer):"",zaehlerWort(id)].filter(Boolean).join(" — ")}
+          onClick={()=>go(id)}>
+          {ic}<span>{tt(name)}</span>
+          {ztext&&<i className={"mobbar-n"+(z.zahl==null?" mobbar-n-stumm":"")}>{ztext}</i>}</button>);})}
+      <button data-anker="mobbar-mehr" className={menuOpen?"on":""}
+        title={tt("Das ganze Menü öffnen")} aria-expanded={menuOpen} aria-controls="side-nav"
+        onClick={()=>setMenuOpen(true)}>☰<span>{tt("Mehr")}</span></button>
+    </nav>}
     {pwModal&&<PasswordModal onClose={()=>setPwModal(false)} toast={props.toast}/>}
   </div>);
 }

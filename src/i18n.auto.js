@@ -8187,7 +8187,6 @@ export default {
     "Nachweis der Erledigung": "Preuve de réalisation",
     "In einem Satz, für den, der es später liest.": "En une phrase, pour celui qui le lira plus tard.",
     "Abbrechen, ohne etwas zu schreiben.": "Annuler sans rien écrire.",
-    "ohne Datum": "sans date",
     "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Aucun pas encore — la tâche est telle qu'elle a été donnée.",
     "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "La porte des tâches n'est pas branchée sur cet écran — rien n'a été écrit.",
     "Die Aufgabe wurde nicht geändert.": "La tâche n'a pas été modifiée.",
@@ -8262,6 +8261,23 @@ export default {
     "Entscheidung wieder geöffnet": "Décision rouverte",
     "Entscheidung geschlossen": "Décision close",
     "Entscheidung wieder offen": "Décision de nouveau ouverte",
+    // 30.09.2026 — MISSION D5 (clause 219, section 4A) : les sept règles du
+    // menu, la barre du téléphone et les quatre objets neufs de la recherche
+    // globale. Un mot qui reste allemand dans un menu ne se corrige pas : celui
+    // qui le lit ne sait pas où il va.
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.": "Non mesuré — cet écran n'a pas lu les sources de ce module.",
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen.": "Non mesuré — cet écran n'a pas lu les sources de ce groupe.",
+    "Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.": "Partiellement mesuré — au moins une source de ce module n'a pas répondu.",
+    "Wartet auf eine Entscheidung": "En attente d'une décision",
+    "Gruppe wieder aufklappen — auf diesem Gerät": "Déplier de nouveau le groupe — sur cet appareil",
+    "Gruppe zugeklappt lassen — auf diesem Gerät": "Garder le groupe replié — sur cet appareil",
+    "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.": "Les groupes suivent l'ordre de ton propre travail — sur cet appareil seulement.",
+    "Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.": "Rien de mesuré : le journal ne porte aucune action pour ce profil — l'ordre reste celui de la maison.",
+    "Nach Nutzung ordnen": "Ranger selon l'usage",
+    "Schnellzugriff": "Accès rapide",
+    "Das ganze Menü öffnen": "Ouvrir tout le menu",
+    "ausgegangen": "sorti",
+    "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Collaborateur, chantier, matériel/QR, client, n° A, facture, demande, dossier, document, instruction, entreprise extérieure …",
   },
   "en": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "This day writes no office hours — the statement carries it as an absence.",
@@ -16441,7 +16457,6 @@ export default {
     "Nachweis der Erledigung": "Proof of completion",
     "In einem Satz, für den, der es später liest.": "In one sentence, for whoever reads it later.",
     "Abbrechen, ohne etwas zu schreiben.": "Cancel without writing anything.",
-    "ohne Datum": "without a date",
     "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "No step yet — the task stands as it was given.",
     "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "The tasks gate is not wired on this screen — nothing was written.",
     "Die Aufgabe wurde nicht geändert.": "The task was not changed.",
@@ -16513,6 +16528,23 @@ export default {
     "Entscheidung wieder geöffnet": "Decision reopened",
     "Entscheidung geschlossen": "Decision closed",
     "Entscheidung wieder offen": "Decision open again",
+    // 30.09.2026 — MISSION D5 (clause 219, section 4A) : les sept règles du
+    // menu, la barre du téléphone et les quatre objets neufs de la recherche
+    // globale. Un mot qui reste allemand dans un menu ne se corrige pas : celui
+    // qui le lit ne sait pas où il va.
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.": "Not measured — this screen has not read this module's sources.",
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen.": "Not measured — this screen has not read this group's sources.",
+    "Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.": "Partly measured — at least one source of this module did not answer.",
+    "Wartet auf eine Entscheidung": "Waiting for a decision",
+    "Gruppe wieder aufklappen — auf diesem Gerät": "Expand the group again — on this device",
+    "Gruppe zugeklappt lassen — auf diesem Gerät": "Keep the group collapsed — on this device",
+    "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.": "The groups follow the order of your own work — on this device only.",
+    "Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.": "Nothing measured yet: the journal holds no action for this profile — the house order stands.",
+    "Nach Nutzung ordnen": "Order by use",
+    "Schnellzugriff": "Quick access",
+    "Das ganze Menü öffnen": "Open the whole menu",
+    "ausgegangen": "issued",
+    "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Employee, site, material/QR, customer, A no., invoice, request, file, document, briefing, outside company …",
   },
   "tr": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Bu gün hiçbir büro saati yazmaz — belge onu devamsızlık olarak taşır.",
@@ -24692,7 +24724,6 @@ export default {
     "Nachweis der Erledigung": "Tamamlanma kanıtı",
     "In einem Satz, für den, der es später liest.": "Sonradan okuyacak kişi için tek cümleyle.",
     "Abbrechen, ohne etwas zu schreiben.": "Hiçbir şey yazmadan iptal et.",
-    "ohne Datum": "tarih yok",
     "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Henüz adım yok — görev verildiği gibi duruyor.",
     "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Görev kapısı bu ekranda bağlı değil — hiçbir şey yazılmadı.",
     "Die Aufgabe wurde nicht geändert.": "Görev değiştirilmedi.",
@@ -24764,6 +24795,23 @@ export default {
     "Entscheidung wieder geöffnet": "Karar yeniden açıldı",
     "Entscheidung geschlossen": "Karar kapatıldı",
     "Entscheidung wieder offen": "Karar yeniden açık",
+    // 30.09.2026 — MISSION D5 (clause 219, section 4A) : les sept règles du
+    // menu, la barre du téléphone et les quatre objets neufs de la recherche
+    // globale. Un mot qui reste allemand dans un menu ne se corrige pas : celui
+    // qui le lit ne sait pas où il va.
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.": "Ölçülmedi — bu ekran bu modülün kaynaklarını okumadı.",
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen.": "Ölçülmedi — bu ekran bu grubun kaynaklarını okumadı.",
+    "Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.": "Kısmen ölçüldü — bu modülün en az bir kaynağı yanıt vermedi.",
+    "Wartet auf eine Entscheidung": "Bir karar bekliyor",
+    "Gruppe wieder aufklappen — auf diesem Gerät": "Grubu yeniden aç — bu cihazda",
+    "Gruppe zugeklappt lassen — auf diesem Gerät": "Grubu kapalı tut — bu cihazda",
+    "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.": "Gruplar kendi çalışmanın sırasına göre dizilir — yalnızca bu cihazda.",
+    "Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.": "Henüz ölçülmedi: günlük bu profil için hiçbir işlem taşımıyor — sıra evin sırası kalır.",
+    "Nach Nutzung ordnen": "Kullanıma göre sırala",
+    "Schnellzugriff": "Hızlı erişim",
+    "Das ganze Menü öffnen": "Menünün tamamını aç",
+    "ausgegangen": "çıkmış",
+    "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Çalışan, şantiye, malzeme/QR, müşteri, A no., fatura, talep, dosya, belge, eğitim, dış firma …",
   },
   "pl": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Ten dzień nie zapisuje godzin biurowych — zestawienie ujmuje go jako nieobecność.",
@@ -32950,7 +32998,6 @@ export default {
     "Nachweis der Erledigung": "Dowód wykonania",
     "In einem Satz, für den, der es später liest.": "Jednym zdaniem, dla tego, kto przeczyta to później.",
     "Abbrechen, ohne etwas zu schreiben.": "Anuluj, nic nie zapisując.",
-    "ohne Datum": "bez daty",
     "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Jeszcze żadnego kroku — zadanie jest takie, jak je zlecono.",
     "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Brama zadań nie jest podłączona na tym ekranie — nic nie zapisano.",
     "Die Aufgabe wurde nicht geändert.": "Zadanie nie zostało zmienione.",
@@ -33022,6 +33069,23 @@ export default {
     "Entscheidung wieder geöffnet": "Decyzja ponownie otwarta",
     "Entscheidung geschlossen": "Decyzja zamknięta",
     "Entscheidung wieder offen": "Decyzja znowu otwarta",
+    // 30.09.2026 — MISSION D5 (clause 219, section 4A) : les sept règles du
+    // menu, la barre du téléphone et les quatre objets neufs de la recherche
+    // globale. Un mot qui reste allemand dans un menu ne se corrige pas : celui
+    // qui le lit ne sait pas où il va.
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.": "Nie zmierzono — ten ekran nie odczytał źródeł tego modułu.",
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen.": "Nie zmierzono — ten ekran nie odczytał źródeł tej grupy.",
+    "Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.": "Częściowo zmierzono — co najmniej jedno źródło tego modułu nie odpowiedziało.",
+    "Wartet auf eine Entscheidung": "Czeka na decyzję",
+    "Gruppe wieder aufklappen — auf diesem Gerät": "Rozwiń grupę ponownie — na tym urządzeniu",
+    "Gruppe zugeklappt lassen — auf diesem Gerät": "Zostaw grupę zwiniętą — na tym urządzeniu",
+    "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.": "Grupy są ułożone według twojej własnej pracy — tylko na tym urządzeniu.",
+    "Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.": "Jeszcze nic nie zmierzono: dziennik nie zawiera żadnej czynności dla tego profilu — kolejność pozostaje domowa.",
+    "Nach Nutzung ordnen": "Uporządkuj według użycia",
+    "Schnellzugriff": "Szybki dostęp",
+    "Das ganze Menü öffnen": "Otwórz całe menu",
+    "ausgegangen": "wysłane",
+    "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Pracownik, budowa, materiał/QR, klient, nr A, faktura, wniosek, akta, dokument, instruktaż, firma zewnętrzna …",
   },
   "ro": {
     "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Această zi nu scrie nicio oră de birou — documentul o poartă ca absență.",
@@ -41201,7 +41265,6 @@ export default {
     "Nachweis der Erledigung": "Dovada realizării",
     "In einem Satz, für den, der es später liest.": "Într-o frază, pentru cel care o va citi mai târziu.",
     "Abbrechen, ohne etwas zu schreiben.": "Anulează fără a scrie nimic.",
-    "ohne Datum": "fără dată",
     "Noch kein Schritt — die Aufgabe steht, wie sie gegeben wurde.": "Niciun pas încă — sarcina stă așa cum a fost dată.",
     "Die Tür zu den Aufgaben ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben.": "Poarta sarcinilor nu este conectată pe acest ecran — nu s-a scris nimic.",
     "Die Aufgabe wurde nicht geändert.": "Sarcina nu a fost modificată.",
@@ -41273,5 +41336,22 @@ export default {
     "Entscheidung wieder geöffnet": "Decizie redeschisă",
     "Entscheidung geschlossen": "Decizie închisă",
     "Entscheidung wieder offen": "Decizie din nou deschisă",
+    // 30.09.2026 — MISSION D5 (clause 219, section 4A) : les sept règles du
+    // menu, la barre du téléphone et les quatre objets neufs de la recherche
+    // globale. Un mot qui reste allemand dans un menu ne se corrige pas : celui
+    // qui le lit ne sait pas où il va.
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen.": "Nemăsurat — acest ecran nu a citit sursele acestui modul.",
+    "Nicht gemessen — dieser Bildschirm hat die Quellen dieser Gruppe nicht gelesen.": "Nemăsurat — acest ecran nu a citit sursele acestui grup.",
+    "Teilweise gemessen — mindestens eine Quelle dieses Moduls hat nicht geantwortet.": "Măsurat parțial — cel puțin o sursă a acestui modul nu a răspuns.",
+    "Wartet auf eine Entscheidung": "Așteaptă o decizie",
+    "Gruppe wieder aufklappen — auf diesem Gerät": "Redeschide grupul — pe acest dispozitiv",
+    "Gruppe zugeklappt lassen — auf diesem Gerät": "Păstrează grupul închis — pe acest dispozitiv",
+    "Die Gruppen stehen in der Reihenfolge deiner eigenen Arbeit — nur auf diesem Gerät.": "Grupurile urmează ordinea muncii tale — doar pe acest dispozitiv.",
+    "Noch nichts gemessen: das Journal führt für dieses Profil keine Handlung — die Reihenfolge bleibt die des Hauses.": "Nimic măsurat: jurnalul nu poartă nicio acțiune pentru acest profil — ordinea rămâne cea a casei.",
+    "Nach Nutzung ordnen": "Ordonează după utilizare",
+    "Schnellzugriff": "Acces rapid",
+    "Das ganze Menü öffnen": "Deschide tot meniul",
+    "ausgegangen": "ieșit",
+    "Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …": "Angajat, șantier, material/QR, client, nr. A, factură, cerere, dosar, document, instruire, firmă externă …",
   }
 };

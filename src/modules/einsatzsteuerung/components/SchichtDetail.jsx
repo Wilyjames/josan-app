@@ -49,6 +49,7 @@ import { tt } from "../../../i18n.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
+  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
   kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
@@ -70,13 +71,9 @@ const KATEGORIE_LABEL = {
   organisation: "Organisation", sonstiges: "Sonstiges",
 };
 const EIGENTUM_LABEL = { josan: "Josan", fremd: "Fremdfirma", unbekannt: "unbekannt" };
-const EIGENTUM_FELD_LABEL = {
-  massnahme: "Maßnahme", personal: "Personal", material: "Material", leistung: "Leistung",
-};
-const EINWEISUNG_LABEL = {
-  zu_tun: "zu tun", geplant: "geplant", erfolgt: "erfolgt",
-  unterschrift_ausstehend: "Unterschrift ausstehend", nachweis_erhalten: "Nachweis erhalten",
-};
+// 30.09.2026 - D5 : EIGENTUM_FELD_LABEL et EINWEISUNG_LABEL ont demenage
+// dans zusatz.js, le vocabulaire du module, parce que la recherche globale les
+// lit aussi. Memes mots, memes cles de langue - seul le domicile change.
 const GELTUNG_LABEL = { schicht: "Nur diese Schicht", baustelle: "Ganze Baustelle" };
 const BADGE_LABEL = {
   kritisch: "Kritisch", hinweise: "Hinweise", vorgeschlagen: "Vorgeschlagen",

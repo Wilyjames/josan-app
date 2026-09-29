@@ -9891,4 +9891,83 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .d4-stummzeile{padding-bottom:var(--sicher-unten)}
 }
 /* ---- fin ANKER-D4-SICHTEN ---- */
+/* ============================================================
+   == ANKER-D5-MENUE == D5 · 30.09.2026 — LE MENU DE LA SECTION 4A (.side-grp-pin, .side-ordnung,
+   les pastilles muettes, la barre mobile remplie).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent deja. Aucune
+   couleur en dur, aucune cascade forcee, aucune regle sombre ecrite a la
+   main : les jetons de P0 portent les deux themes.
+
+   CE QUE CE BLOC AJOUTE, ET RIEN DE PLUS.
+    1. Le cadenas de repli d un groupe (.side-grp-pin) : un second geste a
+       cote du chevron. Le chevron ouvre et referme comme hier ; le cadenas
+       est le repli VOULU, celui qui survit au rechargement.
+    2. Le groupe replie (.side-grp.zu) : il se referme AUSSI sur ordinateur,
+       ou les groupes sont ouverts par defaut depuis toujours.
+    3. La pastille MUETTE (.badge-stumm, .grp-alert-stumm, .mobbar-n-stumm) :
+       elle porte le tiret de « nicht gemessen ». Elle ne peut pas ressembler
+       a un compte — meme forme, mais la teinte neutre, et jamais le rouge
+       qui veut dire « quelque chose attend ».
+    4. L interrupteur de l ordre par usage (.side-ordnung), au pied du menu
+       qu il range.
+   ============================================================ */
+/* -- 1 · LE CADENAS DE REPLI. Cible au pouce sur telephone, discrete sur
+      ordinateur ou elle ne parait qu au survol et au focus du groupe : un
+      menu de quinze groupes avec quinze petits triangles serait un tableau
+      de bord, pas un menu. -- */
+.side-grp{position:relative}
+.side-grp-pin{position:absolute;top:2px;right:2px;
+ min-width:var(--tap);min-height:var(--tap);
+ display:flex;align-items:center;justify-content:center;
+ background:none;border:none;cursor:pointer;font-family:inherit;
+ font-size:var(--t-klein);line-height:1;color:var(--tx-muted);
+ border-radius:var(--r-s);opacity:0;transition:opacity var(--tr-fix),color var(--tr-fix)}
+.side-grp:hover .side-grp-pin,.side-grp-pin:focus-visible,
+.side-grp-pin[aria-pressed=true]{opacity:1}
+.side-grp-pin:hover{color:var(--akzent)}
+.side-grp-pin:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* -- 2 · LE GROUPE REPLIE. La regle de bureau de la coque ouvre tous les
+      groupes (max-height:none) ; celle-ci la reprend pour les seuls groupes
+      que la personne a fermes sur SON appareil. Meme poids de selecteur plus
+      une classe : aucune cascade forcee n est necessaire. -- */
+.side-grp.zu .side-grp-items,
+.side-grp:not(.mvs-grp).zu .side-grp-items{max-height:0;overflow:hidden}
+.side-grp.zu .side-grp-h{opacity:.55}
+/* -- 3 · LA PASTILLE MUETTE : le tiret de « nicht gemessen ». Elle emprunte
+      la forme de la pastille de compte et rien d autre — ni sa teinte, ni son
+      poids : un inconnu ne se montre pas comme un fait. -- */
+.side-nav .badge.badge-stumm,.grp-alert.grp-alert-stumm,.mobbar button .mobbar-n-stumm{
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-weight:var(--fw-text);box-shadow:none;letter-spacing:0}
+/* -- 4 · L INTERRUPTEUR DE L ORDRE, au pied du menu. -- */
+.side-ordnung{padding:var(--sp-2) var(--sp-3) var(--sp-3);
+ display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.side-ordnung-b{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);width:100%;
+ background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ transition:color var(--tr-fix),background var(--tr-fix)}
+.side-ordnung-b:hover{color:var(--akzent)}
+.side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+ padding-left:var(--sp-2)}
+/* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
+      elle est display:none sur ordinateur et collee en bas sous 430 px,
+      zone sure comprise. Ce qui s ajoute ici, c est la place qu elle prend
+      au contenu (sinon la derniere ligne d un ecran dort sous la barre) et
+      le focus visible de ses boutons. -- */
+.mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mobbar button .mobbar-n{font-variant-numeric:tabular-nums}
+@media(max-width:430px){
+ /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
+ .main .content{padding-bottom:calc(64px + var(--sicher-unten))}
+ /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
+ .side-grp-pin{opacity:1}
+ .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-D5-MENUE ---- */
 `;

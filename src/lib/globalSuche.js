@@ -24,7 +24,8 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 // est lu par sa forme (`normAktenRegister`), le Zusatz d'une Schicht par la
 // sienne (`zusatzNormalisieren`, qui rend `null` et jamais `{}`).
 import { normAktenRegister } from "./akte.js";
-import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER } from "../modules/einsatzsteuerung/zusatz.js";
+import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
+  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
@@ -214,7 +215,7 @@ export function sucheAlles(q, quellen = {}) {
         if (hay.includes(query) && !gesehenZusatz.has(key)) {
           gesehenZusatz.add(key);
           add(tt("Einweisung"), "📋", titel || tt("Einweisung"),
-            [ort, st ? tt(st) : tt("nicht gemessen"),
+            [ort, st ? tt(EINWEISUNG_LABEL[st] || st) : tt("nicht gemessen"),
               z.einweisung.pflicht ? tt("Pflicht") : null].filter(Boolean).join(" · "),
             ersteErlaubte(allow, "plan"), { weekTag: w.tag, bi });
         }
@@ -232,7 +233,7 @@ export function sucheAlles(q, quellen = {}) {
         if (hay.includes(query) && !gesehenZusatz.has(key)) {
           gesehenZusatz.add(key);
           add(tt("Fremdfirma"), "🏗", titel || tt("Fremdfirma"),
-            [ort, fremd.map((f) => tt(f)).join(", ")].filter(Boolean).join(" · "),
+            [ort, fremd.map((f) => tt(EIGENTUM_FELD_LABEL[f] || f)).join(", ")].filter(Boolean).join(" · "),
             ersteErlaubte(allow, "plan"), { weekTag: w.tag, bi });
         }
       }
