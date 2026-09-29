@@ -51,6 +51,14 @@ const SRC = path.resolve(process.cwd(), "src");
 const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
 const racine = postcss.parse(css);
 
+/** 29.09.2026 · C5 — Enleve les commentaires CSS, et RIEN d autre. Compter
+ *  `!important` dans le texte brut revenait a compter le mot dans les
+ *  commentaires qui ENONCENT la regle : quatre blocs de la phase C ecrivent
+ *  « aucun !important » en tete, et le banc les lisait comme quatre
+ *  infractions. Le temoin positif plus bas prouve que ce filtre garde bien
+ *  la declaration et n avale pas tout. */
+const sansKommentare = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, "");
+
 // ------------------------------------------------------------------ WCAG
 /** Luminance relative (WCAG 2.1) d une couleur ecrite en hexadecimal. */
 function luminance(hex) {
@@ -529,7 +537,26 @@ describe("UNIT · ce que la charte interdit par ailleurs", () => {
   it("aucun !important neuf : le compte est celui de la tete de branche", () => {
     // 4B.7. Les existants se retirent un par un avec leur preuve de
     // cascade ; ce banc empeche seulement d en ajouter.
-    expect((css.match(/!important/g) || []).length).toBeLessThanOrEqual(113);
+    //
+    // 29.09.2026 · C5 — CE BANC COMPTAIT LE MOT, PAS LA DECLARATION. Les
+    // quatre livraisons de la phase C ecrivent chacune en tete de bloc
+    // « aucun !important » : quatre COMMENTAIRES qui disent la regle, et le
+    // banc les comptait comme quatre infractions (117 > 113). Mesure faite a
+    // la fusion : 105 declarations reelles au socle (d0394200), 105 apres la
+    // charte 4B, 105 apres l update 3, 105 ici — AUCUNE n a ete ajoutee.
+    // Le compte se fait donc hors commentaires, et le plafond descend de 113
+    // a 105 : la garde se resserre de huit, elle ne s affaiblit pas, et elle
+    // cesse de punir celui qui ECRIT la regle a cote de son bloc.
+    expect((sansKommentare(css).match(/!important/g) || []).length).toBeLessThanOrEqual(105);
+  });
+
+  it("TEMOIN POSITIF — le compteur voit une declaration et ignore le commentaire", () => {
+    // Sans ce temoin, un stripper qui effacerait TOUT rendrait le banc vert
+    // pour toujours : il faut prouver qu il enleve le commentaire ET garde
+    // la declaration.
+    const echantillon = "/* aucun !important ici */\n.x{color:red !important}";
+    expect(sansKommentare(echantillon)).not.toContain("/*");
+    expect((sansKommentare(echantillon).match(/!important/g) || []).length).toBe(1);
   });
 
   it("les couleurs de texte corrigees passent par le theme, pas par une valeur en dur", () => {

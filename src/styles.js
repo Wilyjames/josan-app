@@ -8256,7 +8256,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ckl-v-nr{font-weight:700}
 .ckl-v-zeit{color:${C.slate};font-size:var(--fs-sm)}
 .ckl-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ckl-akt-btn{min-height:44px;background:${C.prim};color:${C.card};border:1px solid ${C.primDeep};
+/* 29.09.2026 · C5 — L'ENCRE DE CE BOUTON ETAIT BLANCHE SUR L'OR : 3,24:1,
+   sous les 4,5:1 de la charte 4B (point 1), mesure par le banc de cascade a
+   la fusion des quatre livraisons de la phase C. L'or de la maison ne bouge
+   pas (C.prim est inchange, le banc de la charte l'exige) ; c'est l'encre
+   qui change, pour un JETON du theme et non une valeur en dur : C.ink donne
+   4,66:1. C'est aussi ce que fait .btn-prim de la maison depuis toujours —
+   une encre sombre sur l'or, jamais du blanc. */
+.ckl-akt-btn{min-height:44px;background:${C.prim};color:${C.ink};border:1px solid ${C.primDeep};
  border-radius:12px;padding:8px 16px;font-family:inherit;font-weight:700}
 .ckl-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
  border-radius:12px;padding:8px 14px;font-family:inherit;align-self:flex-start}
