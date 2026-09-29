@@ -660,6 +660,7 @@ const _planungRepositoryRoh = {
       // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
       await kv.writeWeek(tag, week);
       await queueTablesWrite(tag, week);
+      basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
       return;
     }
     await kv.writeWeek(tag, week);
@@ -790,50 +791,61 @@ const _planungRepositoryRoh = {
   //  AUCUNE DONNÉE HORS APP : le nom vient du profil de session
   //  (`verlaufAkteur`), l'identifiant d'onglet ne dit rien de personne.
   // ------------------------------------------------------------
+  //  JAMAIS BLOQUANTE, ET JAMAIS MUETTE : elle passe par la file de SA clé
+  //  (donc les dix reprises, et sa mutation RELIT), et si elle échoue quand
+  //  même, elle REND son échec au lieu de lever. Une pastille qui ne se pose
+  //  pas ne doit pas empêcher quelqu'un de planifier — mais l'appelant a le
+  //  droit de savoir qu'elle n'est pas posée.
   async praesenzSetzen(tag, kasten) {
     const sz = sitzungsKennung();
     const a = verlaufAkteur();
-    const jetzt = Date.now();
-    const alt = await sGet(praesenzKey(tag), {}) || {};
-    const vorher = alt[sz] || null;
-    const selberKasten = !!vorher && String(vorher.kasten || "") === String(kasten || "");
-    // Le battement qui ne dit rien de neuf n'écrit pas : sinon la clé partirait
-    // au réseau toutes les 30 s par onglet, pour rien.
-    if (selberKasten && Number(vorher.bis) > jetzt + PRAESENZ_TTL_MS / 3) {
-      return { gesetzt: false, unveraendert: true };
-    }
-    const lebend = {};
-    for (const e of praesenzLebend(alt, jetzt)) if (e.sitzung !== sz) lebend[e.sitzung] = alt[e.sitzung];
-    lebend[sz] = {
-      name: (a && a.name) || "", kasten: String(kasten || ""),
-      seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
-      bis: jetzt + PRAESENZ_TTL_MS,
-    };
-    await sSet(praesenzKey(tag), lebend);
-    if (!selberKasten) {
-      // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main. C'est
-      // lui qui, plus tard, donne un nom et une heure à la question « qui a
-      // écrit cela ? » quand la présence de 90 s aura expiré.
-      try {
-        await logEreignis({ domaene: "plan", aktion: "plan_kasten_uebernommen", ref: tag,
-          details: { tag, kasten: String(kasten || "") } });
-      } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
-    }
-    return { gesetzt: true, sitzung: sz };
+    return sSeriell(praesenzKey(tag), async () => {
+      const jetzt = Date.now();
+      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const vorher = alt[sz] || null;
+      const selberKasten = !!vorher && String(vorher.kasten || "") === String(kasten || "");
+      // Le battement qui ne dit rien de neuf n'écrit pas : sinon la clé
+      // partirait au réseau toutes les 30 s par onglet, pour rien.
+      if (selberKasten && Number(vorher.bis) > jetzt + PRAESENZ_TTL_MS / 3) {
+        return { gesetzt: false, unveraendert: true };
+      }
+      const lebend = {};
+      for (const e of praesenzLebend(alt, jetzt)) if (e.sitzung !== sz) lebend[e.sitzung] = alt[e.sitzung];
+      lebend[sz] = {
+        name: (a && a.name) || "", kasten: String(kasten || ""),
+        seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
+        bis: jetzt + PRAESENZ_TTL_MS,
+      };
+      try { await sSet(praesenzKey(tag), lebend); }
+      catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
+      if (!selberKasten) {
+        // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
+        // C'est lui qui, plus tard, donne un nom et une heure à la question
+        // « qui a écrit cela ? » quand la présence de 90 s aura expiré.
+        try {
+          await logEreignis({ domaene: "plan", aktion: "plan_kasten_uebernommen", ref: tag,
+            details: { tag, kasten: String(kasten || "") } });
+        } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
+      }
+      return { gesetzt: true, sitzung: sz };
+    });
   },
 
   /** Je quitte ce tag : ma pastille part tout de suite, sans attendre le TTL. */
   async praesenzVerlassen(tag) {
     const sz = sitzungsKennung();
-    const alt = await sGet(praesenzKey(tag), {}) || {};
-    if (!alt[sz]) return { gesetzt: false, unveraendert: true };
-    const rest = {};
-    for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
-    await sSet(praesenzKey(tag), rest);
-    try {
-      await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
-    } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
-    return { gesetzt: true };
+    return sSeriell(praesenzKey(tag), async () => {
+      const alt = await sGet(praesenzKey(tag), {}) || {};
+      if (!alt[sz]) return { gesetzt: false, unveraendert: true };
+      const rest = {};
+      for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
+      try { await sSet(praesenzKey(tag), rest); }
+      catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
+      try {
+        await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
+      } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
+      return { gesetzt: true };
+    });
   },
 
   /** Qui plante cette semaine, moi excepté. Lecture pure. */

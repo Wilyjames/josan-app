@@ -199,8 +199,13 @@ describe("W2 ⑥ le rendu est une exigence (clause 228)", () => {
   });
 
   it("aucune couleur en dur, aucun !important neuf dans le bloc de W2", () => {
-    const i = css.indexOf("== ANKER-W2-PLANKONFLIKTE ==");
-    const j = css.indexOf("\n/* ====", i + 10);
+    // On repart du `/*` QUI OUVRE l'en-tête : sinon le retrait des
+    // commentaires ne trouve pas son début, et la phrase « aucun !important
+    // n est ajoute » de l'en-tête se compte elle-même comme une infraction.
+    const anker = css.indexOf("== ANKER-W2-PLANKONFLIKTE ==");
+    expect(anker).toBeGreaterThan(-1);
+    const i = css.lastIndexOf("/*", anker);
+    const j = css.indexOf("\n/* ====", anker + 10);
     const bloc = css.slice(i, j < 0 ? undefined : j).replace(/\/\*[\s\S]*?\*\//g, "");
     expect(bloc).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(bloc).not.toMatch(/\brgba?\(/);
