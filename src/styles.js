@@ -8999,4 +8999,244 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
 }
 /* ---- fin ANKER-P0-SPRACHE ---- */
+
+/* ===================================================================
+   == ANKER-P1-SCHIRME == LES ECRANS DES PHASES A ET B, RAFFINES
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept, sur les
+   jetons que P0 vient de poser (ANKER-P0-SPRACHE, plus haut).
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   tout ce qui a ete livre en phases A, B et C doit etre mobile
+   responsive, raffine, beau, premium, sur telephone ET sur ordinateur.
+
+   CINQ ECRANS SONT DE CE LOT : la cellule du Wochenplan et ses badges de
+   Zusatz (.k2-zusatz), le Schicht-Detail (.sd-*), l Import-Vorschau
+   (.iv-*), la section Kombinationen des Stammdaten, Material et ses Box
+   (.k2-mat). Ce qui suit ne dit QUE ce que la mesure a trouve.
+
+   CE QUI A ETE MESURE AVANT D ECRIRE, resolveur de cascade hors ligne
+   (src/__tests__/_kaskade.js), aux deux largeurs et dans les deux themes :
+     1. .k2-strip n a AUCUN flex-wrap au-dessus de 430 px. La bande du
+        Zusatz porte jusqu a six pastilles plus le lien du panneau : sur
+        une seule ligne qui ne se replie pas, elles se compriment ou
+        sortent de la carte. Le repli n existait qu au telephone ;
+     2. .k2-zusatz n est declaree NULLE PART. C est un modificateur ecrit
+        par l ecran qui n obtient rien — sans erreur et sans trace, le
+        defaut exact que design.klassen-existieren a ete ecrit pour dire ;
+     3. .sd-fehler rend EXACTEMENT la meme chose dans les deux themes :
+        fond #F7E9E7, encre #A2332F. Les deux sont ecrits en dur, donc le
+        theme sombre ne les atteint jamais : l erreur d une Schicht est un
+        bloc creme au milieu d un ecran charbon. Le texte y reste lisible
+        (5,82:1), ce n est pas un defaut de contraste — c est une regle que
+        le theme ne traverse pas, et c est la section 0 de DESIGN-PREMIUM ;
+     4. .sd-kopf et .iv-kopf ne collent a rien, a aucune largeur. Sur un
+        telephone, le titre du panneau et sa croix de fermeture partent
+        avec le defilement des le premier bloc ;
+     5. .iv-fuss non plus. C est la PORTE de l ecran : le bouton qui
+        confirme l import vit apres la liste des cellules inconnues, donc
+        hors du regard des qu il y en a plus de trois ;
+     6. .iv-warnung est un .hint : fond de filet gris, encre secondaire.
+        Elle porte pourtant role=alert et elle dit ce qui BLOQUE la porte.
+        Un avertissement qui a l air d une aide ne se lit pas comme un
+        avertissement ;
+     7. .iv-tbl a font-variant-numeric mais AUCUN text-align : cinq
+        colonnes de comptes se lisent a gauche. (La mise a droite demande
+        une classe sur la cellule ; l ecran est a nous, il la porte.) ;
+     8. .mat-mg — la Box du Material, le code des Kombinationen — est
+        aligne a droite sur 74 px SANS chiffres tabulaires : les chiffres
+        dansent d une ligne a l autre ;
+     9. .k2-mat td .fns n a ni display ni taille : la legende « 130 m ·
+        4 Box » se colle a la droite du champ de Menge, sur sa ligne, a la
+        taille du texte courant. Une legende de la taille de sa valeur
+        n est plus une legende ;
+    10. .edp-del n a, au-dessus de 820 px, ni cible, ni rayon, ni survol.
+        C est le bouton qui SUPPRIME une ligne de Material ou une
+        Kombination, et rien ne repond sous le pointeur avant le clic.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne touche aucun jeton (P0 seul les
+   ecrit), il n en renomme aucun, il ne pose aucun !important (le plafond
+   de 105 ne monte pas), aucune couleur en dur, aucun degrade. Il ne
+   modifie pas src/legacy/App.jsx : les structures JSX a changer sont
+   NOMMEES a l integrateur dans le rapport, et ce qui en depend est dit
+   ouvertement plutot que suppose.
+   Il ne REECRIT pas non plus les regles d origine des ecrans (elles
+   appartiennent aux fenetres des phases A et B) : il les recouvre depuis
+   ce bloc, a specificite egale et plus bas dans la feuille. Aucune garde
+   de la maison ne reste rouge de ce fait — la seule qui lise la feuille
+   regle par regle est celle du couple fond opaque / encre sous 4,5:1, et
+   aucune des regles recouvertes ici n en fait partie.
+
+   background:inherit, ET POURQUOI. Un en-tete collant doit porter la
+   couleur du panneau sous lequel le contenu passe. Le panneau .sd vaut
+   #FFFFFF en clair et #13233A en sombre, et ce sombre-la n est AUCUN des
+   jetons de surface : l ecrire ici serait une couleur en dur de plus, et
+   citer --flaeche poserait un bandeau d une autre couleur que sa carte.
+   inherit prend la valeur du parent, quelle qu elle soit et dans les deux
+   themes, sans ajouter un seul ton a la maison.
+
+   Garde : src/__tests__/p1.schirme-premium.test.js
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+
+/* -- 1 · LA BANDE DE ZUSATZ DE LA CELLULE DU WOCHENPLAN. Elle se replie a
+      TOUTE largeur (mesure 1), et .k2-zusatz existe enfin (mesure 2). Le
+      concept la veut courte et scannable : c est la bande qui resume, le
+      panneau qui dit tout. -- */
+.k2-strip.k2-zusatz{flex-wrap:wrap;row-gap:var(--sp-1);column-gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-4);align-items:center}
+.k2-zusatz .k2-ic{line-height:1;align-self:center}
+/* La phrase de l etat vide prend sa ligne : serree entre l icone et le
+   lien, elle se coupait mot par mot dans une colonne de carte. Elle DIT
+   pourquoi la bande est vide — c est l etat vide de P0, pas un tiret. */
+.k2-zusatz>.fns{flex:1 1 220px;min-width:0;font-size:var(--t-klein);
+ line-height:var(--lh-text);color:var(--tx-muted)}
+/* Les pastilles gardent leur ton (4B.6 : un statut se lit dans sa
+   pastille) ; elles ne recoivent ici qu un interligne et une hauteur
+   commune, pour que six badges de hauteurs differentes ne fassent pas
+   danser la bande. */
+.k2-zusatz .wchip{line-height:var(--lh-eng);display:inline-flex;align-items:center}
+/* Le lien du panneau est la SEULE porte vers le Schicht-Detail : sur
+   ordinateur il devient un controle qui repond, au telephone il prend la
+   cible du pouce (la ronde responsive la lui donne deja a 430 px). */
+.k2-zusatz .linkbtn{display:inline-flex;align-items:center;justify-content:center;
+ padding:4px var(--sp-2);border-radius:var(--r-s);
+ transition:background var(--tr-fix),color var(--tr-fix)}
+.k2-zusatz .linkbtn:hover{background:var(--akzent-weich)}
+.k2-zusatz .linkbtn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 2 · LE PANNEAU : SCHICHT-DETAIL ET IMPORT-VORSCHAU. Meme squelette,
+      donc meme raffinement — c est deja la doctrine des regles d origine,
+      qui les nomment ensemble. -- */
+/* 2.1 · L en-tete colle (mesure 4). Il deborde le rembourrage du panneau
+   pour que rien ne passe dans la marge, et il reprend le rayon du haut. */
+.sd-kopf,.iv-kopf{position:sticky;top:0;z-index:3;background:inherit;
+ margin:calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
+ padding:var(--sp-4) var(--sp-4) var(--sp-2);
+ border-radius:var(--r-m) var(--r-m) 0 0;
+ border-bottom:1px solid var(--linie-weich)}
+.sd-kopf h3,.iv-kopf h3{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.sd-kopf-sub,.iv-kopf-sub{line-height:var(--lh-text);max-width:var(--lese)}
+/* 2.2 · La croix de fermeture : rayon de bouton, survol qui repond,
+   anneau de focus a sa propre specificite plutot qu emprunte. */
+.sd-x{border-radius:var(--r-knopf);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.sd-x:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.sd-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* 2.3 · L ERREUR DU PANNEAU, ENFIN DANS LES DEUX THEMES (mesure 3). Meme
+   forme que l alerte du Postfach : un filet a gauche, les jetons de
+   statut, la taille de l aide. 5,82:1 en clair, 7,63:1 en sombre. */
+.sd-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);
+ font-weight:var(--fw-stark);line-height:var(--lh-text)}
+/* 2.4 · Le rythme des sections : les titres citent l echelle, les filets
+   citent le liseret doux, l espacement vient de la grille de 4. */
+.sd-sek,.iv-sek{gap:var(--sp-2);padding-top:var(--sp-3);border-top-color:var(--linie-weich)}
+.sd-sek-h,.iv-sek-h{font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.sd-zeile,.iv-zeile{gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom-color:var(--linie-weich)}
+.sd-wert,.iv-roh{font-size:var(--t-text);line-height:var(--lh-text)}
+.sd-eigentum-f{font-weight:var(--fw-stark);color:var(--tx-body)}
+/* Une aide se lit sur une largeur de lecture, pas sur 1 200 px. */
+.sd .hint,.iv .hint{max-width:var(--lese)}
+.sd-leer,.iv-leer{padding:var(--sp-4);font-size:var(--t-klein);line-height:var(--lh-text)}
+
+/* -- 3 · LA PORTE DE L IMPORT-VORSCHAU (mesures 5, 6 et 7). -- */
+/* 3.1 · Le pied colle en bas a TOUTE largeur : c est le geste de l ecran,
+   et il vivait apres une liste qui peut compter des dizaines de lignes. */
+.iv-fuss{position:sticky;bottom:0;z-index:3;background:inherit;
+ gap:var(--sp-3);padding:var(--sp-3) 0;
+ border-top:1px solid var(--linie-weich);margin-top:var(--sp-1)}
+.iv-ok:disabled{cursor:not-allowed}
+/* 3.2 · L avertissement se lit comme un avertissement. Il garde sa
+   geometrie de .hint et prend les jetons du statut : 5,64:1 en clair,
+   6,74:1 en sombre, mesures sur les valeurs lues.
+   ET IL EST ECRIT .hint.iv-warnung, PAS .iv-warnung. Premier jet mesure :
+   sur .iv-warnung seul, le theme SOMBRE rendait encore le gris du filet
+   (#161C26 / #9AA6B4), parce que [data-theme=dark] .hint pese (0,2,0) et
+   la classe seule (0,1,0). Le correctif etait juste en clair et ne
+   traversait pas le theme — c est exactement le defaut que ce bloc vient
+   corriger ailleurs, et il se serait pose ici sans le resolveur. Deux
+   classes sur le meme element pesent (0,2,0) a leur tour, et ce bloc vient
+   plus bas dans la feuille : la cascade tranche, pas la chance. */
+.hint.iv-warnung{background:var(--st-warn-fl);color:var(--st-warn);
+ border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ font-weight:var(--fw-stark);line-height:var(--lh-text)}
+/* 3.3 · La ligne d apercu porte un filet de couleur a gauche : ce qui
+   attend une decision se voit sans lire, et ce qui est decide se voit
+   comme decide — pas comme un succes. Le fond pale ne changeait presque
+   rien sur un ecran de chantier en plein jour. La pastille de la ligne
+   reste ce qui NOMME l etat (4B.6) ; ce filet ne fait que le repeter. */
+.iv-zeile.offen{border-left:3px solid var(--st-warn)}
+.iv-zeile.entschieden{border-left:3px solid var(--st-neutral)}
+.iv-zeile.iv-dup{border-left:3px solid var(--st-neutral)}
+/* 3.4 · La ligne de total se lit comme un total. --tinte sur
+   --flaeche-tief : 12,82:1 en clair, 14,13:1 en sombre. */
+.iv-summe td{font-weight:var(--fw-zahl);border-top:2px solid var(--linie-stark);
+ background:var(--flaeche-tief);color:var(--tinte)}
+/* 3.5 · Une colonne de comptes s aligne a droite, en chiffres tabulaires
+   (mesure 7). La regle de P0 (.tbl td.num) porte la mise en forme ; ces
+   deux lignes ne font que la rendre insensible a l ordre de la feuille
+   pour les deux tableaux de ce lot. */
+.iv-tbl td.num,.iv-tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* -- 4 · MATERIAL ET SES BOX, KOMBINATIONEN — les tableaux de saisie
+      (mesures 8, 9 et 10). -- */
+/* 4.1 · Un chiffre se lit en chiffres tabulaires. .mat-mg porte la Box et
+   la Menge du Material et le code d une Kombination : trois colonnes de
+   chiffres alignees a droite qui dansaient en chasse variable. */
+.mat-mg{font-variant-numeric:tabular-nums}
+/* 4.2 · La legende de la position — « 130 m · 4 Box » — prend sa ligne,
+   sa taille et son encre. Collee a la droite du champ, a la taille du
+   texte courant, elle se lisait comme une seconde valeur. */
+.k2-mat td .fns{display:block;margin-top:2px;font-size:var(--t-klein);
+ line-height:var(--lh-text);font-variant-numeric:tabular-nums}
+.k2-mat td.c .wchip{margin-top:var(--sp-1)}
+/* 4.3 · Le bouton qui supprime repond avant le clic, a toute largeur, et
+   il porte l anneau de focus a sa propre specificite. Le motif du refus
+   reste au title que l ecran pose deja (audit-knopf-ohne-grund) : le CSS
+   ne peut pas le poser. */
+.tbl .edp-del,.k2-mat .edp-del{display:inline-flex;align-items:center;justify-content:center;
+ min-width:32px;min-height:32px;border-radius:var(--r-s);
+ transition:background var(--tr-fix),color var(--tr-fix)}
+.tbl .edp-del:hover,.k2-mat .edp-del:hover{background:var(--st-gefahr-fl)}
+.tbl .edp-del:focus-visible,.k2-mat .edp-del:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* 4.4 · La case a cocher d une table de saisie — « Aktiv » des
+   Kombinationen — etait la case du navigateur, a 13 px. Elle prend la
+   taille d une cible et l or de la maison. */
+.tbl td.c input[type=checkbox]{width:20px;height:20px;accent-color:var(--akzent);cursor:pointer}
+.tbl td.c input[type=checkbox]:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:430px){
+ /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
+    du panneau en dessous et pleine largeur, au pouce. */
+ .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
+ .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
+ /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
+    retire ses bords) : les zones sures deviennent donc son rembourrage,
+    sans quoi le texte passe sous l encoche et sous la barre du bas. */
+ .sd-telefon,.iv-telefon{
+  padding-left:calc(var(--sp-3) + var(--sicher-links));
+  padding-right:calc(var(--sp-3) + var(--sicher-rechts));
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .sd-kopf,.iv-kopf{
+  margin:calc(var(--sp-3) * -1) calc(var(--sp-3) * -1) 0;
+  padding:var(--sp-3) var(--sp-3) var(--sp-2);border-radius:0}
+ /* La porte descend au pouce, en colonne, sur la zone sure : c est la
+    forme de .aktionen-unten que P0 a normee, appliquee au pied qui
+    existait deja ici. */
+ .iv-fuss{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten))}
+ .iv-fuss>.btn-prim,.iv-fuss>.btn-ghost{width:100%;min-height:var(--tap);justify-content:center}
+ /* L avertissement passe au-dessus des deux boutons, et il garde sa place
+    dans la colonne. Meme poids que plus haut, pour la meme raison. */
+ .hint.iv-warnung{flex:1 1 auto;order:-1}
+ /* Les cibles de suppression des deux tableaux prennent le pouce. */
+ .tbl .edp-del,.k2-mat .edp-del{min-width:var(--tap);min-height:var(--tap)}
+ .tbl td.c input[type=checkbox]{width:24px;height:24px}
+}
+/* ---- fin ANKER-P1-SCHIRME ---- */
 `;

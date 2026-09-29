@@ -92,34 +92,43 @@ export default function ImportVorschau({
         </div>
       )}
 
+      {/* 29.09.2026, P1 (clause 228, section 4C) — QUATRE COLONNES DE COMPTES.
+          Mesure du resolveur de cascade avant d'y toucher : `.iv-tbl` posait
+          bien `font-variant-numeric: tabular-nums`, mais AUCUN `text-align`.
+          Quatre colonnes de nombres se lisaient donc alignees a gauche, et
+          l'oeil ne peut pas comparer une colonne de chiffres qui ne partage
+          pas son bord droit. La mise en forme vient de la regle normee de P0
+          (`.tbl td.num`, `.tbl th.num`) : l'ecran ne fait que porter la
+          classe que cette regle attend. La premiere colonne reste du texte,
+          donc elle reste a gauche. */}
       {zeilen.length > 0 && (
         <div className="tbl-wrap">
           <table className="tbl iv-tbl">
             <thead>
               <tr>
                 <th>{tt("Woche")}</th>
-                <th>{tt("Übernommen")}</th>
-                <th>{tt("Vorgeschlagen")}</th>
-                <th>{tt("Unbekannt")}</th>
-                <th>{tt("Doppelt")}</th>
+                <th className="num">{tt("Übernommen")}</th>
+                <th className="num">{tt("Vorgeschlagen")}</th>
+                <th className="num">{tt("Unbekannt")}</th>
+                <th className="num">{tt("Doppelt")}</th>
               </tr>
             </thead>
             <tbody>
               {zeilen.map((w, i) => (
                 <tr key={(w.tag || "kw") + "-" + i}>
                   <td>{w.tag}</td>
-                  <td>{w.uebernommen}</td>
-                  <td>{w.vorgeschlagen}</td>
-                  <td>{w.unbekannt}</td>
-                  <td>{w.duplikate}</td>
+                  <td className="num">{w.uebernommen}</td>
+                  <td className="num">{w.vorgeschlagen}</td>
+                  <td className="num">{w.unbekannt}</td>
+                  <td className="num">{w.duplikate}</td>
                 </tr>
               ))}
               <tr className="iv-summe">
                 <td>{tt("Gesamt")}</td>
-                <td>{summe.uebernommen}</td>
-                <td>{summe.vorgeschlagen}</td>
-                <td>{summe.unbekannt}</td>
-                <td>{summe.duplikate}</td>
+                <td className="num">{summe.uebernommen}</td>
+                <td className="num">{summe.vorgeschlagen}</td>
+                <td className="num">{summe.unbekannt}</td>
+                <td className="num">{summe.duplikate}</td>
               </tr>
             </tbody>
           </table>
