@@ -552,3 +552,62 @@ describe("CHAÎNE · dispoZusammenfuehren", () => {
     expect(dispoZusammenfuehren(maison, null).blocks).toHaveLength(0);
   });
 });
+
+// ============================================================
+//  29.09 · LES DOUBLONS SONT MESURÉS (B4, point 2). L'aperçu disait « Kein
+//  Doppel gefunden » sans que l'importeur ait jamais cherché un doublon : un
+//  inconnu montré comme un fait. Un doublon est une cellule qui redit, dans le
+//  même Kasten, le même jour, la même colonne et le même champ, le même texte
+//  qu'une cellule déjà lue sur une AUTRE ligne. Les étiquettes se répètent par
+//  construction et n'en sont jamais ; « Gemeldet als » et « Abgerechnet als »
+//  portent le même nom côte à côte par construction et n'en sont pas non plus.
+//  Le premier exemplaire reste, les suivants sont marqués.
+// ============================================================
+describe("CHAÎNE · les doublons sont mesurés, jamais supposés", () => {
+  const BLATT_05 = "05.10.26-11.10.26";
+  const FENSTER_05 = { von: "2026-10-05", bis: "2026-10-11" };
+  function klasseurMit(doppelt) {
+    const zellen = {
+      ...kopfzeile(new Date(2026, 9, 5)),
+      A3: " FSG   (Bf Musterdorf)", B3: "LN", C3: "LO", D3: "RE", E3: "22:00 - 05:00", F3: "FWD  900001",
+      A4: "SA", B4: "X", D4: "X", E4: "M. Mustermann", F4: "M. Mustermann",
+      A6: "130m ATWS", B6: "4TD",
+    };
+    if (doppelt) {
+      zellen.A5 = "SA"; zellen.B5 = "X"; zellen.D5 = "X"; zellen.E5 = "M. Mustermann"; zellen.F5 = "M. Mustermann";
+      zellen.A7 = "130m ATWS"; zellen.B7 = "4TD";
+    }
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, blatt(zellen, 10), BLATT_05);
+    return XLSX.read(XLSX.write(wb, { type: "buffer", bookType: "xlsx" }), { type: "buffer", cellDates: true });
+  }
+  const ligne = (a) => Number(String(a).replace(/^[A-Z]+/, ""));
+
+  it("㉗ sans répétition, zéro doublon — et le compte EXISTE, il ne manque pas", () => {
+    const e = dispoLesen(klasseurMit(false), FENSTER_05);
+    const w = e.wochen.find((x) => x.blatt === BLATT_05);
+    expect(w.statistik.duplikate).toBe(0);
+    expect(e.statistik.duplikate).toBe(0);
+    expect(w.zellen.some((z) => z.duplikat === true)).toBe(false);
+    // « Gemeldet als » et « Abgerechnet als » côte à côte ne sont pas un doublon.
+    expect(w.zellen.filter((z) => clean(z.wert) === "M. Mustermann")).toHaveLength(2);
+  });
+
+  it("㉘ la même personne et la même position redites sur une autre ligne sont marquées, la première reste", () => {
+    const e = dispoLesen(klasseurMit(true), FENSTER_05);
+    const w = e.wochen.find((x) => x.blatt === BLATT_05);
+    const doppel = w.zellen.filter((z) => z.duplikat === true);
+    expect(w.statistik.duplikate).toBeGreaterThan(0);
+    expect(w.statistik.duplikate).toBe(doppel.length);
+    expect(e.statistik.duplikate).toBe(doppel.length);
+    for (const z of doppel) { expect(z.ziel, z.adresse).toBeTruthy(); expect(z.art, z.adresse).not.toBe("etikette"); }
+    // La répétition est aux lignes 5 et 7 ; les lignes 4 et 6 restent telles quelles.
+    expect(doppel.every((z) => [5, 7].includes(ligne(z.adresse)))).toBe(true);
+    expect(w.zellen.filter((z) => [4, 6].includes(ligne(z.adresse))).some((z) => z.duplikat)).toBe(false);
+    expect(doppel.some((z) => clean(z.wert) === "M. Mustermann"), "le nom redit est vu").toBe(true);
+    expect(doppel.some((z) => /ATWS|TD/.test(String(z.wert))), "la position redite est vue").toBe(true);
+    // L'invariant de B1 tient toujours.
+    const s = w.statistik;
+    expect(s.gelesen).toBe(s.zugeordnet + s.struktur + s.ohneZiel);
+  });
+});

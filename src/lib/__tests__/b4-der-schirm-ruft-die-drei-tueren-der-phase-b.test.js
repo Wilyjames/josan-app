@@ -192,25 +192,32 @@ describe("UNITÉ · les portes rendent ce que l'écran doit montrer et écrire",
     expect("boxen" in umbenannt).toBe(false);
   });
 
-  it("⑦ SANS le pont, l'aperçu ne voit AUCUNE cellule inconnue — le faux succès mesuré", () => {
+  // 29.09, après B4 : le défaut que ⑦ mesurait (« sans le pont, zéro cellule
+  // montrée et la porte ouverte ») est fermé À LA SOURCE — `zusatz.js` lit le
+  // contrat de l'importeur lui-même (`art` nomme l'inconnue, `wert` porte le
+  // texte). Le pont d'App.jsx reste posé et inoffensif (⑯) ; il n'est plus
+  // ce qui tient l'écran debout. La mesure change donc de sens : sans le
+  // pont, l'aperçu doit voir la même chose qu'avec.
+  it("⑦ SANS le pont, l'aperçu voit les inconnues de l'importeur — le faux succès est fermé à la source", () => {
     const brut = dispoLesen(WB, FENSTER).wochen;
     expect(brut.length).toBeGreaterThan(0);
     // B1 NOMME l'inconnue : `art:"unbekannt"`, et sa statistique la compte.
     expect(brut[0].statistik.unbekannt).toBeGreaterThan(0);
-    // Le contrat de B1 nomme `wert` le texte ; B2 le cherche sous `roh`.
-    // Branchés tels quels : zéro cellule montrée, et la porte s'ouvre sans
-    // qu'on ait rien décidé. C'est le faux succès, mesuré.
-    expect(unbekannteZellen(brut)).toEqual([]);
-    expect(darfBestaetigen(brut, {})).toBe(true);
+    const vus = unbekannteZellen(brut);
+    expect(vus.some((z) => z.roh.includes("Zickzack")), "la vraie inconnue est vue, avec son texte").toBe(true);
+    expect(vus.some((z) => ["LN", "LO", "RE", "MO", "Gemeldet als"].includes(z.roh)), "aucune étiquette n'est une décision").toBe(false);
+    expect(darfBestaetigen(brut, {}), "la porte reste fermée").toBe(false);
+    // Et le même verdict qu'avec le pont, cellule pour cellule.
+    expect(vus.map((z) => z.schluessel)).toEqual(unbekannteZellen(LePont(brut)).map((z) => z.schluessel));
   });
 
-  it("⑦bis un pont qui déduirait l'inconnue de « pas de destination » se tromperait DEUX fois", () => {
-    // La déduction de B2 (`!ziel && hatText`). B1 ne laisse jamais une cellule
-    // sans destination : l'inconnue en a une (`feld`), et les étiquettes de
-    // structure n'en ont pas.
-    const naiv = dispoLesen(WB, FENSTER).wochen.map((w) => ({ ...w,
-      zellen: (w.zellen || []).map((z) => ({ ...z, roh: String(z.wert == null ? "" : z.wert) })) }));
-    const vus = unbekannteZellen(naiv);
+  it("⑦bis SANS `art`, l'ancienne déduction (pas de destination = inconnue) se tromperait encore DEUX fois — c'est pourquoi `art` fait foi", () => {
+    // La liste d'un importeur qui ne nommerait pas la nature de ses cellules :
+    // B1 ne laisse jamais une cellule sans destination (l'inconnue en a une,
+    // `feld`), et les étiquettes de structure n'en ont pas.
+    const ohneArt = dispoLesen(WB, FENSTER).wochen.map((w) => ({ ...w,
+      zellen: (w.zellen || []).map((z0) => { const z = { ...z0 }; delete z.art; return { ...z, roh: String(z.wert == null ? "" : z.wert) }; }) }));
+    const vus = unbekannteZellen(ohneArt);
     // ① elle MANQUE la vraie inconnue…
     expect(vus.some((z) => z.roh.includes("Zickzack"))).toBe(false);
     // ② …et elle réclame une décision pour les étiquettes de structure.
@@ -298,14 +305,14 @@ describe("RENDU · l'aperçu monté avec ce que l'écran lui passe", () => {
     expect(html).toMatch(/class="btn-prim iv-ok"[^>]*disabled/);
   });
 
-  it("le même aperçu SANS le pont s'ouvrirait vert — la preuve du défaut, montée", () => {
+  it("le même aperçu SANS le pont se comporte comme AVEC — le défaut du 29.09 est fermé à la source, montré", () => {
     const html = renderToStaticMarkup(createElement(ImportVorschau, {
       ergebnis: dispoLesen(WB, FENSTER).wochen,
       von: FENSTER.von, bis: FENSTER.bis,
       onBestaetigen: () => {}, onAbbrechen: () => {},
     }));
-    expect(html).not.toContain("Zickzack");
-    expect(html).not.toMatch(/class="btn-prim iv-ok"[^>]*disabled/);
+    expect(html).toContain("Zickzack");
+    expect(html).toMatch(/class="btn-prim iv-ok"[^>]*disabled/);
   });
 });
 

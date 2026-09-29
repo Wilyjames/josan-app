@@ -765,13 +765,33 @@ function fertig(blatt, week, zellen, absenzen) {
     const n = zusatzNormalisieren(D.z);
     if (n) D.z = n; else delete D.z;
   }
-  const statistik = { gelesen: zellen.length, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0 };
+  const statistik = { gelesen: zellen.length, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0, duplikate: 0 };
+  // LES DOUBLONS SONT MESURÉS, PAS SUPPOSÉS (29.09, B4 point 2 : l'aperçu
+  // disait « Kein Doppel gefunden » sans avoir rien mesuré — un inconnu montré
+  // comme un fait). Un doublon est une cellule qui redit, dans le MÊME Kasten
+  // et le MÊME jour, avec la même nature, exactement le même texte qu'une
+  // cellule déjà lue : la même personne deux fois sur un jour, la même
+  // position de matériel deux fois. Les étiquettes de structure se répètent
+  // par construction (chaque Kasten a son « LN », ses dates) et ne sont pas
+  // des doublons ; une cellule sans destination non plus. Et « Gemeldet als »
+  // à côté de « Abgerechnet als » portent le même nom sur la même ligne par
+  // construction : la clé tient donc la COLONNE et le champ, un doublon est
+  // une autre LIGNE. Le premier exemplaire reste tel quel, les suivants
+  // portent `duplikat: true` ; la fusion ne les écrit pas deux fois, mais
+  // l'aperçu doit le DIRE.
+  const gesehen = new Set();
   for (const z of zellen) {
     if (z.ziel) statistik.zugeordnet++;
     else if (z.art === "etikette") statistik.struktur++;
     else statistik.ohneZiel++;
     if (z.klassifizierung === "vorgeschlagen") statistik.vorgeschlagen++;
     if (z.art === "unbekannt") statistik.unbekannt++;
+    if (z.ziel && z.art !== "etikette") {
+      const spalte = String(z.adresse || "").replace(/\d+$/, "");
+      const schluessel = [z.kasten, z.tag, z.art, z.feld || "", spalte, clean(String(z.wert == null ? "" : z.wert)).toLowerCase()].join("|");
+      if (gesehen.has(schluessel)) { z.duplikat = true; statistik.duplikate++; }
+      else gesehen.add(schluessel);
+    }
   }
   return { blatt, tag: week.tag, montag: week.monday ? isoDay(revDate(week.monday)) : "",
     week, zellen, statistik, absenzen };
@@ -860,8 +880,8 @@ export function dispoLesen(workbook, fenster = {}) {
     wochen.push(w);
     for (const a of w.absenzen) absenzen.push({ ...a, blatt: e.blatt });
   }
-  const statistik = { gelesen: 0, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0 };
-  for (const w of wochen) for (const k of Object.keys(statistik)) statistik[k] += w.statistik[k];
+  const statistik = { gelesen: 0, zugeordnet: 0, vorgeschlagen: 0, unbekannt: 0, struktur: 0, ohneZiel: 0, duplikate: 0 };
+  for (const w of wochen) for (const k of Object.keys(statistik)) statistik[k] += w.statistik[k] || 0;
   return { fenster: rahmen, wochen, absenzen, statistik, uebersprungen };
 }
 

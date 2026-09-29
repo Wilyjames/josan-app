@@ -361,6 +361,40 @@ describe("⑥ l'apercu d'import ne connait pas le faux succes", () => {
     expect(d[0].roh, "la cause d'annulation reste lisible").toBe("abgesagt wegen Sperrpause");
   });
 
+  // 29.09, B4 point 1 : le contrat de `dispoLesen` (B1) nomme `wert` le texte
+  // et NOMME l'inconnue par `art:"unbekannt"` — avec une destination (elle
+  // entre en consigne « à classifier »), tandis que les étiquettes de
+  // structure n'en ont aucune sans être inconnues. Branché tel quel, l'aperçu
+  // ne voyait aucune cellule et son bouton s'allumait d'emblée ; ou comptait
+  // trente et une étiquettes comme autant de décisions. La règle lit
+  // désormais le contrat de l'importeur lui-même.
+  it("les cellules de l'importeur (B1) se lisent telles quelles : art nomme l'inconnue, wert porte le texte", () => {
+    const AUS_IMPORT = [{
+      week: { tag: "28.09-04.10.26", monday: "2026-09-28" },
+      statistik: { gelesen: 4, zugeordnet: 3, struktur: 1, ohneZiel: 0, unbekannt: 1, vorgeschlagen: 1, duplikate: 0 },
+      zellen: [
+        { adresse: "A3", wert: "LN", ziel: null, art: "etikette", klassifizierung: "", tag: 0 },
+        { adresse: "Q10", wert: "M. Mustermann", ziel: "tag", art: "personal", klassifizierung: "", tag: 2 },
+        { adresse: "S8", wert: "SIPLA FÜR VEGETATION BEACHTEN", ziel: "feld", art: "unbekannt",
+          klassifizierung: "vorgeschlagen", feld: "z.hinweise[]", regel: "zu klassifizieren", tag: 3 },
+        { adresse: "G12", wert: "Arge Musterfirma", ziel: "feld", art: "unbekannt",
+          klassifizierung: "vorgeschlagen", feld: "z.hinweise[]", regel: "zu klassifizieren", tag: 1 },
+      ],
+    }];
+    const u = unbekannteZellen(AUS_IMPORT);
+    expect(u.map((x) => x.adresse), "l'étiquette n'est pas une décision, la personne non plus").toEqual(["S8", "G12"]);
+    expect(u.map((x) => x.roh)).toEqual(["SIPLA FÜR VEGETATION BEACHTEN", "Arge Musterfirma"]);
+    expect(darfBestaetigen(AUS_IMPORT, {}), "deux inconnues attendent : la porte est fermée").toBe(false);
+    const { wochen } = vorschauZusammenfassung(AUS_IMPORT);
+    expect(wochen[0]).toMatchObject({ gesamt: 4, unbekannt: 2, duplikate: 0 });
+    // Un doublon MESURÉ par l'importeur se montre avec son texte, lu sous `wert`.
+    const MIT_DOPPEL = [{ ...AUS_IMPORT[0], zellen: [...AUS_IMPORT[0].zellen,
+      { adresse: "Q11", wert: "M. Mustermann", ziel: "tag", art: "personal", klassifizierung: "", tag: 2, duplikat: true }] }];
+    const d = duplikateZellen(MIT_DOPPEL);
+    expect(d.map((x) => [x.adresse, x.roh])).toEqual([["Q11", "M. Mustermann"]]);
+    expect(vorschauZusammenfassung([{ ...MIT_DOPPEL[0], statistik: undefined }]).wochen[0].duplikate).toBe(1);
+  });
+
   it("un apercu vide ne dit ni oui ni non — il ne trouve rien a decider", () => {
     expect(unbekannteZellen([])).toEqual([]);
     expect(unbekannteZellen(null)).toEqual([]);

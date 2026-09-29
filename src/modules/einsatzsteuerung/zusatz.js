@@ -602,10 +602,23 @@ export function zellenSchluessel(wocheTag, zelle) {
  *  et, s'il ne le dit pas, quand elle n'a aucune destination. Dans les deux
  *  cas il lui faut un texte : une cellule vide n'a rien a classer, et la
  *  compter ferait 182 decisions imaginaires sur le dos de la Dispo. */
+/** Le texte d'une cellule, quel que soit le contrat qui l'apporte : `roh`
+ *  (le Zusatz), `wert` (`dispoLesen`, B1), `text` (une fixture ancienne).
+ *  29.09, B4 point 1 : sans `wert`, l'aperçu ne voyait AUCUNE cellule de
+ *  l'importeur et son bouton s'allumait d'emblée. */
+const zellText = (z) => txt(z && (z.roh || z.wert || z.text));
+/** Une cellule non reconnue. Contrat de `dispoLesen` (B1) : la cellule porte
+ *  `art`, et l'inconnue est NOMMÉE `art:"unbekannt"` — elle a pourtant une
+ *  destination (elle entre en consigne « à classifier »), et les étiquettes
+ *  de structure (LN, LO, RE, les dates) n'en ont aucune sans être inconnues.
+ *  Déduire « inconnue » de « sans destination » se trompait donc dans les
+ *  deux sens à la fois (mesuré par B4, 29.09). Sans `art`, l'ancienne règle
+ *  tient pour les listes qui ne viennent pas de l'importeur. */
 const istUnbekannt = (z) => {
   if (!z) return false;
-  const hatText = !!txt(z.roh || z.text);
+  const hatText = !!zellText(z);
   if (typeof z.unbekannt === "boolean") return z.unbekannt && hatText;
+  if (typeof z.art === "string" && z.art) return z.art === "unbekannt" && hatText;
   return !txt(z.ziel) && hatText;
 };
 
@@ -622,7 +635,7 @@ export function unbekannteZellen(vorschau) {
         schluessel: zellenSchluessel(tag, z),
         wocheTag: tag,
         adresse: txt(z.adresse || z.zelle || z.id),
-        roh: txt(z.roh || z.text),
+        roh: zellText(z),
         tag: z.tag == null ? null : Number(z.tag),
       });
     }
@@ -679,7 +692,7 @@ export function duplikateZellen(vorschau) {
     for (const z of liste(w && w.zellen)) {
       if (!z || z.duplikat !== true) continue;
       out.push({ schluessel: zellenSchluessel(tag, z), wocheTag: tag,
-        adresse: txt(z.adresse || z.zelle || z.id), roh: txt(z.roh || z.text) });
+        adresse: txt(z.adresse || z.zelle || z.id), roh: zellText(z) });
     }
   }
   return out;
