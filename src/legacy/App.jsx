@@ -2095,7 +2095,25 @@ export default function App({account,onSignOut}={}){
         const mo=gewaehlt?revDate(gewaehlt.monday):null;
         const von=mo?isoDay(mo):"";
         const bis=mo?isoDay(new Date(mo.getFullYear(),mo.getMonth(),mo.getDate()+6)):"";
-        setDispoVorschau({ergebnis:dispoLesen(wb,{von,bis}),von,bis,datei:fnameRoh});
+        // ============================================================
+        //  30.09.2026 · P5 (rapport P1, point C2) — LA LECTURE SE DIT.
+        //
+        //  `dispoLesen` est pure, mais elle peut lever : un classeur dont
+        //  la grammaire est reconnue et le contenu illisible revenait ici
+        //  en EXCEPTION, et l'aperçu ne s'ouvrait pas du tout. Personne ne
+        //  savait ce qui s'était passé. L'écran s'ouvre donc AVANT la
+        //  lecture (`laedt`), et un échec y écrit son motif (`fehler`) au
+        //  lieu de disparaître. Aucun défaut muet.
+        // ============================================================
+        setDispoVorschau({ergebnis:null,laedt:true,fehler:"",von,bis,datei:fnameRoh});
+        try{
+          const gelesen=dispoLesen(wb,{von,bis});
+          setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:"",von,bis,datei:fnameRoh});
+        }catch(eLesen){
+          setDispoVorschau({ergebnis:null,laedt:false,
+            fehler:String((eLesen&&eLesen.message)||eLesen||"")||tt("Die Datei konnte nicht gelesen werden."),
+            von,bis,datei:fnameRoh});
+        }
         return;}
       const p=parseWorkbook(wb);if(!p.weeks.length)throw new Error("Keine Wochenblätter gefunden");
       const fname=(f&&f.name)||"Import";
@@ -2501,11 +2519,30 @@ export default function App({account,onSignOut}={}){
         ============================================================ */}
     {dispoVorschau&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setDispoVorschau(null)}>
       <div className="modal modal-weit"><div className="modal-b">
+        {/* ============================================================
+            30.09.2026 · P5 (clause 228 ; rapport P1, points C1 et C2) —
+            LE « ||[] » QUI RENDAIT UN ÉTAT INATTEIGNABLE.
+
+            Cette ligne aplatissait une lecture ABSENTE (ou sans `wochen`)
+            en tableau vide. L'écran ne pouvait donc jamais atteindre son
+            état « noch nicht gelesen » depuis l'application : il prononçait
+            « die gewählten Wochen enthalten keine einzige Zelle », une
+            phrase de FAIT sur un classeur qu'il n'avait pas lu. C'est la
+            mémoire « le garde-fou qui cache le manque », mot pour mot.
+
+            `null` n'est pas `[]` : quand `wochen` manque, on rend `null`
+            et l'écran dit lui-même qu'il n'a rien lu. Et `laedt`/`fehler`
+            sont désormais passés : le chemin d'import (voir plus haut)
+            ouvre l'écran AVANT de lire, puis nomme le motif de l'échec.
+            ============================================================ */}
         <ImportVorschau von={dispoVorschau.von} bis={dispoVorschau.bis}
-          ergebnis={(dispoVorschau.ergebnis&&dispoVorschau.ergebnis.wochen||[]).map(w=>({...w,
-            zellen:(w.zellen||[]).map(z=>({...z,
-              roh:z.roh==null?String(z.wert==null?"":z.wert):z.roh,
-              unbekannt:typeof z.unbekannt==="boolean"?z.unbekannt:z.art==="unbekannt"}))}))}
+          laedt={!!dispoVorschau.laedt} fehler={dispoVorschau.fehler||""}
+          ergebnis={(dispoVorschau.ergebnis&&dispoVorschau.ergebnis.wochen)
+            ?dispoVorschau.ergebnis.wochen.map(w=>({...w,
+              zellen:(w.zellen||[]).map(z=>({...z,
+                roh:z.roh==null?String(z.wert==null?"":z.wert):z.roh,
+                unbekannt:typeof z.unbekannt==="boolean"?z.unbekannt:z.art==="unbekannt"}))}))
+            :null}
           onBestaetigen={dispoSchreiben} onAbbrechen={()=>setDispoVorschau(null)}/>
       </div></div></div>}
     {/* S88 : la version neuve s'annonce et ATTEND le mot de la personne. */}
@@ -7351,20 +7388,38 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               qui est critique se lit dans SA pastille, jamais dans la couleur
               d'un bouton — le faux vert du pictogramme a été mesuré une fois.
               ============================================================ */}
+          {/* ============================================================
+              30.09.2026 · P5 (clause 228 ; rapport P1, point C3, et clause
+              232 pour les ancres) — LE STYLE EN LIGNE QUI BATTAIT LA FEUILLE.
+
+              `style={{marginLeft:"auto"}}` l'emportait sur TOUTE règle de la
+              feuille qui ne crie pas, et le bloc P1 ne crie jamais : les deux
+              règles déjà écrites et mesurées (`.k2-zusatz .linkbtn{margin-
+              left:auto}` au bureau ; `margin-left:0`, `width:100%` et
+              `min-height:var(--tap)` sous 430 px) restaient sans effet, et le
+              lien ne descendait pas au pouce sur téléphone. L'attribut est
+              retiré : la feuille gouverne seule.
+
+              ET LA BANDE PORTE SES ANCRES. Sans elles, la recette R-WP ne
+              peut viser qu'un nom de classe, c'est-à-dire un rapprochement de
+              mots. Le nom de la pastille vit dans `data-badge`, à côté de
+              l'ancre et jamais dedans : une ancre qui citerait un mot traduit
+              ne survivrait pas au premier lecteur turc.
+              ============================================================ */}
           {(()=>{const zz=zusatzZusammenfassen(D.z);
-            return(<div className="k2-strip k2-zusatz">
+            return(<div className="k2-strip k2-zusatz" data-anker="wochenplan.zelle.zusatz">
               <span className="k2-ic">🗒</span>
               {zz.leer
-                ?<span className="fns">{tt("Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.")}</span>
+                ?<span className="fns" data-anker="wochenplan.zelle.zusatz.leer">{tt("Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.")}</span>
                 :<>
-                  {zz.kritisch&&<span className="wchip red" title={tt("Kritischer Hinweis")}>⚠ {tt("Kritisch")}</span>}
-                  {zz.fremd&&<span className="wchip amber" title={tt("Maßnahme ist nicht von Josan")}>{tt("Fremd")}</span>}
-                  {zz.einweisungOffen&&<span className="wchip amber" title={tt("Einweisung ist Pflicht und noch nicht erfolgt")}>{tt("Einweisung offen")}</span>}
-                  {zz.zuKlaeren>0&&<span className="wchip amber" title={tt("Aus dem Import vorgeschlagen — bitte bestätigen")}>{tt("Zu klären")} {zz.zuKlaeren}</span>}
-                  {zz.kontakte>0&&<span className="wchip slate">{tt("Kontakte")} {zz.kontakte}</span>}
-                  {zz.notizen>0&&<span className="wchip slate">{tt("Notizen")} {zz.notizen}</span>}
+                  {zz.kritisch&&<span className="wchip red" data-badge="kritisch" title={tt("Kritischer Hinweis")}>⚠ {tt("Kritisch")}</span>}
+                  {zz.fremd&&<span className="wchip amber" data-badge="fremd" title={tt("Maßnahme ist nicht von Josan")}>{tt("Fremd")}</span>}
+                  {zz.einweisungOffen&&<span className="wchip amber" data-badge="einweisung-offen" title={tt("Einweisung ist Pflicht und noch nicht erfolgt")}>{tt("Einweisung offen")}</span>}
+                  {zz.zuKlaeren>0&&<span className="wchip amber" data-badge="zu-klaeren" title={tt("Aus dem Import vorgeschlagen — bitte bestätigen")}>{tt("Zu klären")} {zz.zuKlaeren}</span>}
+                  {zz.kontakte>0&&<span className="wchip slate" data-badge="kontakte">{tt("Kontakte")} {zz.kontakte}</span>}
+                  {zz.notizen>0&&<span className="wchip slate" data-badge="notizen">{tt("Notizen")} {zz.notizen}</span>}
                 </>}
-              <button className="linkbtn" style={{marginLeft:"auto"}}
+              <button className="linkbtn" data-anker="wochenplan.zelle.zusatz.detail"
                 title={tt("Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht")}
                 onClick={()=>setZDetail({bi,d})}>{tt("Schicht-Details")}</button>
             </div>);})()}
@@ -7949,40 +8004,47 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             })()}</div>
           <div className="k2-subh">🧰 <span>{tt("Material")}</span></div>
           {(()=>{const rows=b.mat.map((m,mi)=>({m,mi})).filter(({m})=>(+(m.tag??0))===d);
-            return rows.length?(<div className="k2-teamwrap"><table className="k2-team k2-mat"><thead><tr>
+            return rows.length?(<div className="k2-teamwrap" data-anker="wochenplan.material"><table className="k2-team k2-mat"><thead><tr>
               {/* UPDATE 15 · 28.09.2026 (clause 220) : « on doit pouvoir
                   egalement mettre a cote le nombre de box.. uniquement pour les
                   atws ». La colonne existe pour toute la table — une colonne qui
                   apparaîtrait et disparaîtrait d'une ligne à l'autre casserait
                   l'alignement ; c'est la CELLULE qui reste vide hors ATWS. */}
-              <th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Einheit")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
+              {/* 30.09.2026 · P5 (rapport P1, point C4) — LES TROIS COLONNES DE
+                  NOMBRES S'ALIGNENT ENFIN. Cette table n'est PAS une `.tbl` :
+                  la règle normée de P0 (`.tbl td.num`, `.tbl th.num`) ne
+                  l'atteignait pas, et les en-têtes Menge, Einheit et Box
+                  restaient à gauche pendant que leurs champs étaient à droite.
+                  `.k2-mat td.num` et `.k2-mat th.num` étaient écrites et
+                  attendaient une classe : elles l'ont. */}
+              <th>{tt("Material")}</th><th className="num">{tt("Menge")}</th><th className="num">{tt("Einheit")}</th><th className="num">{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th className="c"/></tr></thead>
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
-                return(<tr key={mi}>
-                <td><input list="k2-matnames" className="k2-in cell" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
+                return(<tr key={mi} data-anker="wochenplan.material.zeile">
+                <td><input list="k2-matnames" className="k2-in cell" data-anker="wochenplan.material.name" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
                 {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m ·
                     4 Box ». Le mot vient de l'écran (`tt("Box")`, cinq langues) :
                     `matAnzeige` reste pure et ne tire pas i18n.js dans lib/.
                     La légende n'apparaît que pour un ATWS : ailleurs elle
                     répéterait mot pour mot les deux champs d'à côté, et une
                     ligne qui répète est une ligne qu'on cesse de lire. */}
-                <td><input className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/>
+                <td className="num"><input className="k2-in cell mat-mg" data-anker="wochenplan.material.menge" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/>
                   {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
                 {/* n°109 : l'UNITÉ à côté de la Menge — Meter, Kilo, Stück… */}
-                <td><input list="k2-einheiten" className="k2-in cell mat-mg" readOnly={!kannMaterial} value={m.einheit||""} placeholder={tt("Stück")} onChange={e=>setMat(bi,mi,"einheit",e.target.value)}/></td>
+                <td className="num"><input list="k2-einheiten" className="k2-in cell mat-mg" data-anker="wochenplan.material.einheit" readOnly={!kannMaterial} value={m.einheit||""} placeholder={tt("Stück")} onChange={e=>setMat(bi,mi,"einheit",e.target.value)}/></td>
                 {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                     cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                     l'absence est une question (n°450). */}
-                <td>{istAtws(m)?<input className="k2-in cell mat-mg" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>
-                <td><select className="k2-in cell" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
+                <td className="num">{istAtws(m)?<input className="k2-in cell mat-mg" data-anker="wochenplan.material.box" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")} onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>
+                <td><select className="k2-in cell" data-anker="wochenplan.material.status" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
                   <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
-                <td><input className="k2-in cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
-                <td className="c">{kannMaterial&&<button className="edp-del" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>{tt("×")}</button>}
+                <td><input className="k2-in cell" data-anker="wochenplan.material.standort" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setMat(bi,mi,"standort",e.target.value)}/></td>
+                <td className="c">{kannMaterial&&<button className="edp-del" data-anker="wochenplan.material.loeschen" title={tt("Position löschen")} onClick={()=>delMat(bi,mi)}>{tt("×")}</button>}
                   {clean(m.name)&&!art&&<span className="wchip red">{tt("nicht im Bestand")}</span>}
                   {art&&mg>0&&st&&mg>st.imLager&&<span className="wchip red">{tt("fehlt")} {Math.round((mg-st.imLager)*100)/100}</span>}</td></tr>);})}
               </tbody></table></div>):null;})()}
-          {kannMaterial&&<button className="btn-addp" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
+          {kannMaterial&&<button className="btn-addp" data-anker="wochenplan.material.hinzufuegen" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
           <datalist id="k2-einheiten">{["Stück","Meter","Kilo","Liter","Paar","Rolle","Satz","Karton"].map(u=><option key={u} value={u}/>)}</datalist>
           <div className="k2-foot">
             {/* n°94 : « qu'il n'y ait pas une fonctionnalité qui tombe dans le
@@ -14674,8 +14736,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           return s;};
         const aktiveCodes=new Set(kombinationenVon(sd).map(k=>k.code));
         return(<>
-      <div className="table-scroll"><table className="tbl">
-        <thead><tr><th>{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Erste Funktion (zählt für den Lohn)")}</th>
+      {/* 30.09.2026 · P5 (rapport P1, point C5) — CETTE TABLE EST UNE `.tbl`,
+          donc la règle normée de P0 (`.tbl th.num`, `.tbl td.num`) l'atteint :
+          il suffisait de nommer la colonne. Le code s'aligne à droite, en
+          chiffres tabulaires, comme tout nombre de la maison. */}
+      <div className="table-scroll" data-anker="stammdaten.kombinationen"><table className="tbl">
+        <thead><tr><th className="num">{tt("Code")}</th><th>{tt("Kürzel")}</th><th>{tt("Erste Funktion (zählt für den Lohn)")}</th>
           <th>{tt("Zweite Funktion")}</th><th>{tt("Aktiv")}</th><th>{tt("Gültig ab")}</th><th>{tt("Im Menü")}</th><th/></tr></thead>
         <tbody>{zeilen.map((k,i)=>{
           const g=kombinationGrund(k,sd,vergebenBis(i));
@@ -14694,33 +14760,33 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           const wahl=(feld)=>(<select className="inp cell" value={funktionsCode(k[feld])?funktionsLabel(funktionsCode(k[feld])):""}
             onChange={e=>schreib({...k,[feld]:funktionsCode(e.target.value)||""})}>
             <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>);
-          return(<tr key={"kombi"+i}>
-            <td><input className="inp cell mat-mg" inputMode="numeric" value={k.code||""} placeholder="302"
+          return(<tr key={"kombi"+i} data-anker="stammdaten.kombinationen.zeile">
+            <td className="num"><input className="inp cell mat-mg" data-anker="stammdaten.kombinationen.code" inputMode="numeric" value={k.code||""} placeholder="302"
               onChange={e=>schreib({...k,code:e.target.value})}/></td>
-            <td><input className="inp cell" value={k.kuerzel||""} placeholder="SAS/BE"
+            <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
-            <td>{wahl("erste")}</td><td>{wahl("zweite")}</td>
-            <td className="c"><input type="checkbox" checked={k.aktiv!==false}
+            <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
+            <td className="c"><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
               onChange={e=>schreib({...k,aktiv:e.target.checked})}/></td>
-            <td><DatumFeld className="inp cell" value={k.gueltigAb||""}
+            <td><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
               onChange={e=>schreib({...k,gueltigAb:e.target.value})}/></td>
             {/* LE VERDICT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un
                 bouton — et un champ encore incomplet n'est pas une erreur : il
                 est EN COURS DE SAISIE, et il le dit. */}
-            <td><span className="fns">{g.ok
+            <td><span className="fns" data-anker="stammdaten.kombinationen.verdikt">{g.ok
               ?(aktiveCodes.has(g.wert.code)
                 ?<b>{g.wert.code} {g.wert.kuerzel}</b>
                 :<span className="wchip slate">{tt("nicht in Kraft")}</span>)
               :(g.grund==="unbekannt"||!clean(k.code)
                 ?tt("unvollständig — erscheint noch nicht im Menü")
                 :<span className="wchip red" title={tt(g.text)}>⚠ {tt(g.text)}</span>)}</span></td>
-            <td><button className="edp-del" title={tt("Kombination entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
+            <td><button className="edp-del" data-anker="stammdaten.kombinationen.entfernen" title={tt("Kombination entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
               if(g.ok){const e=kombinationEntferntEreignis(g.wert);
                 logEreignis({domaene:"stammdaten",aktion:e.aktion,ref:g.wert.code,
                   vorher:e.detail,nachher:"—",details:{erste:e.erste,zweite:e.zweite}}).catch(()=>{});}}}>{tt("×")}</button></td></tr>);})}
         </tbody></table></div>
       <div className="rowbtns" style={{marginTop:8}}>
-        <button className="btn-ghost" onClick={()=>schreibListe([...zeilen,{code:"",kuerzel:"",erste:"",zweite:"",aktiv:true,gueltigAb:""}])}>＋ {tt("Kombination hinzufügen")}</button></div>
+        <button className="btn-ghost" data-anker="stammdaten.kombinationen.hinzufuegen" onClick={()=>schreibListe([...zeilen,{code:"",kuerzel:"",erste:"",zweite:"",aktiv:true,gueltigAb:""}])}>＋ {tt("Kombination hinzufügen")}</button></div>
       <div className="hint" style={{marginTop:6}}>{tt("Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.")}</div></>);})()}</Sec>}
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque
