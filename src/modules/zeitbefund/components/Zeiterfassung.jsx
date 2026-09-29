@@ -227,13 +227,28 @@ export default function Zeiterfassung({
     sage(tt("Gespeichert."));
   });
 
+  // ------------------------------------------------------------
+  //  29.09.2026 · Z4, n°145 — CHAQUE BOÎTE NOMME SON ACTE.
+  //
+  //  `Bestaetigen.jsx` rend `okLabel || tt("OK, löschen")`. Sans `okLabel`,
+  //  les cinq boîtes de cet écran proposaient donc « OK, löschen » à
+  //  quelqu'un qui corrige une heure, pose une absence ou reprend un plan :
+  //  un bouton qui annonce une suppression qui n'a pas lieu. Celui qui hésite
+  //  lit le bouton, pas le titre — et il recule devant un geste inoffensif,
+  //  ou clique sur ce qu'il croit annuler.
+  //
+  //  Les libellés sont ceux de l'acte, et ils existent dans les cinq langues
+  //  (digue n°337) : un bouton qui reste allemand ne se corrige pas.
+  // ------------------------------------------------------------
   const korrigieren = (z) => mitLauf(async () => {
     const kat = await frage({ titel: tt("Korrektur"),
       text: tt("Welche Kategorie? Ohne Kategorie lässt sich die Korrektur später nicht einordnen."),
+      okLabel: tt("Weiter"),
       eingabe: { label: KORREKTUR_KATEGORIEN.map((k) => k.id).join(" · "), pflicht: true } });
     if (!kat || !kat.ok || !clean(kat.text)) return;
     const txt = await frage({ titel: tt("Korrektur"),
       text: tt("Die Kategorie sagt was, der Text sagt warum."),
+      okLabel: tt("Korrektur eintragen"),
       eingabe: { label: tt("Begründung"), pflicht: true, mehrzeilig: true } });
     if (!txt || !txt.ok || !clean(txt.text)) return;
     await zeitbefundRepository.korrigieren({ sid: z.sid, tag: z.tag, person: z.person,
@@ -247,14 +262,24 @@ export default function Zeiterfassung({
   //  masse qui avale ses exceptions en silence est exactement le défaut que
   //  [[le-garde-fou-qui-cache-le-manque]] a payé.
   // ------------------------------------------------------------
-  const bestaetige = async (titel, text, auftraege, uebersprungen) => {
+  //  LE LIBELLÉ DE L'ACTE EST UN PARAMÈTRE, et non un défaut maison : les
+  //  trois gestes de masse ne font PAS la même chose, et un bouton commun
+  //  (« Bestätigen ») rendrait « tous présents » et « reprendre le plan comme
+  //  réel » indiscernables au moment précis où on les confirme.
+  //
+  //  Il s'écrit `okLabel: tatLabel` et jamais en abrégé (`okLabel`). La garde
+  //  du n°145 LIT LE TEXTE du fichier : elle cherche `okLabel:` dans chaque
+  //  `frage({…})`. Un abrégé passerait le scan sans qu'aucun œil, ni humain
+  //  ni banc, ne puisse vérifier que la variable porte vraiment un mot — et
+  //  une garde statique ne doit pas avoir à deviner.
+  const bestaetige = async (titel, text, auftraege, uebersprungen, tatLabel) => {
     const details = [
       `${tt("Betroffen")}: ${auftraege.length}`,
       ...(uebersprungen.length
         ? [`${tt("Übersprungen")}: ${uebersprungen.map((u) => `${u.name} (${u.grund})`).join(" · ")}`]
         : []),
     ].join("\n");
-    return frage({ titel, text, details });
+    return frage({ titel, text, details, okLabel: tatLabel });
   };
 
   const kastenAnwesend = (k) => mitLauf(async () => {
@@ -266,7 +291,7 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
-      auftraege, uebersprungen)) return;
+      auftraege, uebersprungen, tt("Alle anwesend"))) return;
     for (const a of auftraege) await zeitbefundRepository.qualifizieren(a);
     // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
     // l'écran. Les sautées n'y entrent donc jamais, et une annulation ne peut
@@ -286,7 +311,7 @@ export default function Zeiterfassung({
     // jamais par défaut.
     if (!await bestaetige(tt("Planzeiten als Ist übernehmen"),
       tt("Planzeiten als Ist übernehmen ist eine Entscheidung — die Quelle heißt „nach Plan“."),
-      eintraege, uebersprungen)) return;
+      eintraege, uebersprungen, tt("Übernehmen"))) return;
     const r = await zeitbefundRepository.kastenNachPlan({ bestaetigt: true,
       eintraege, akteur, rolle: drole });
     if (r && r.anzahl) merkeRuecknahme({ art: "nach_plan", eintraege,
@@ -306,7 +331,7 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
-      auftraege, uebersprungen)) return;
+      auftraege, uebersprungen, tt("Befunden"))) return;
     for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(a);
     sage(`${tt("Befundet")}: ${auftraege.length}`);
   });
@@ -314,6 +339,7 @@ export default function Zeiterfassung({
   const abwesenheitEintragen = () => mitLauf(async () => {
     const p = await frage({ titel: tt("Abwesenheit über einen Zeitraum"),
       text: tt("Name, Art, von und bis — durch Semikolon getrennt."),
+      okLabel: tt("Abwesenheit eintragen"),
       eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true } });
     if (!p || !p.ok) return;
     const [name, art, von, bis] = String(p.text || "").split(";").map((x) => clean(x));
@@ -346,6 +372,7 @@ export default function Zeiterfassung({
   const zurueck = (e) => mitLauf(async () => {
     const g = await frage({ titel: tt("Rücknahme"),
       text: tt("Eine Rücknahme braucht einen Grund."),
+      okLabel: tt("Zurücknehmen"),
       eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } });
     if (!g || !g.ok || !clean(g.text)) {
       sage(tt("Eine Rücknahme braucht einen Grund."), "err");
