@@ -67,6 +67,12 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       // l'auteur, et la pièce jointe retirée sans être détruite.
       berichtStatusSetzen: aktion((a) => koordinationRepository.berichtStatusSetzen(a)),
       berichtGelesen: aktion((a) => koordinationRepository.berichtGelesen(a)),
+      // 29.09.2026 (D3, update 6) — la marque de lecture avec son historique
+      // complet, et la pièce qui arrive APRÈS le dépôt (datée, signée). Le
+      // lecteur unique est monté dans les deux écrans : les deux passent par
+      // ces deux portes-là, jamais par une copie locale.
+      berichtAlsGelesen: aktion((a) => koordinationRepository.berichtAlsGelesen(a)),
+      berichtAnlageNachreichen: aktion((a) => koordinationRepository.berichtAnlageNachreichen(a)),
       berichtAnlageEntfernen: aktion((a) => koordinationRepository.berichtAnlageEntfernen(a)),
       berichtLoeschen: aktion((a, grund) => koordinationRepository.berichtLoeschen(a, grund)),
     };

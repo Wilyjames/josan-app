@@ -207,30 +207,48 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     expect(TLBEREICH).toMatch(/berichteEingang, berichteZaehler, berichtStatus,/);
   });
 
-  it("la MEME boite de lecture que la GF : titre, Abteilung, date, texte entier, okLabel « Schließen »", () => {
+  it("LE MEME LECTEUR que la GF — et cette fois c est vrai : un composant, deux ecrans", () => {
     const bloc = TLBEREICH.slice(TLBEREICH.indexOf("function BerichteBlock("),
       TLBEREICH.indexOf("function KoordCockpit("));
+    // ------------------------------------------------------------
+    //  29.09.2026 · MISSION D3 (update 6) — CE BANC EST REECRIT AVEC L ECRAN,
+    //  ET IL NE S AFFAIBLIT PAS.
+    //
+    //  IL EXIGEAIT « la MEME boite de lecture que la GF » en exigeant deux
+    //  fois la MEME FORME LITTERALE — dans deux fichiers. C etait une COPIE
+    //  mesuree comme si elle etait une source unique : les deux `lesenText`
+    //  et les deux `kopf` avaient deja diverge d un commentaire. Le banc
+    //  garantissait la ressemblance, jamais l unicite.
+    //
+    //  IL EXIGE DESORMAIS L UNICITE ELLE-MEME : le composant `BerichtLeser`,
+    //  importe et monte ici comme chez la GF. Il n y a plus rien a recopier,
+    //  donc plus rien qui puisse diverger — et la boite de confirmation qui
+    //  servait de lecteur ne peut plus revenir, pas meme a moitie.
+    // ------------------------------------------------------------
+    expect(TLBEREICH).toMatch(/import BerichtLeser from "\.\/BerichtLeser\.jsx";/);
+    expect(bloc).toMatch(/<BerichtLeser\b/);
+    expect(bloc).toMatch(/bericht=\{offen\}/);
+    expect(bloc).toMatch(/onStatus=\{setzeStatus\}/);
+    expect(bloc).toMatch(/onSchliessen=\{\(\) => setOffenId\(null\)\}/);
+    expect(bloc, "le corps de l ancienne boite de lecture est encore la")
+      .not.toMatch(/const lesenText = /);
+    expect(bloc, "un rapport passe encore par frage\\(\\) pour se lire")
+      .not.toMatch(/details: lesenText\(b\)/);
+    expect(bloc, "le bouton « Schliessen » d une boite de lecture est encore la")
+      .not.toMatch(/okLabel: tt\("Schließen"\)/);
     // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
     // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
-    // lecture pose la marque AVANT d ouvrir la boite, donc `lesen` est passee
-    // `async`. Le banc se RESSERRE — il exige toujours la MEME boite (titre,
-    // en-tete, texte entier, okLabel), et EN PLUS la marque de lecture.
+    // lecture pose la marque a l ouverture, donc `lesen` reste `async`, et
+    // elle est BEST-EFFORT — une porte muette n empeche jamais de lire.
     expect(bloc).toMatch(/const lesen = async \(b\) => \{/);
+    expect(bloc, "ouvrir un rapport ne l ouvre pas").toMatch(/setOffenId\(b\.id\);/);
     expect(bloc, "ouvrir un rapport ne le marque pas lu")
-      .toMatch(/ko\.berichtGelesen\(\{ id: b\.id, akteur, rolle: drole \}\)/);
-    expect(bloc, "la marque de lecture se repose a chaque ouverture")
-      .toMatch(/!b\.gelesenAm/);
-    expect(bloc).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
-    // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
-    // soit journalier soit de la semaine ». L en-tete « Abteilung · date »
-    // n affichait, sur un rapport de semaine, que son LUNDI. Les DEUX
-    // lecteurs (GF et Teamleiter) passent desormais par `kopf`, qui nomme la
-    // periode et le temps couvert.
-    expect(bloc).toMatch(/text: kopf\(b\)/);
-    expect(bloc).toMatch(/const kopf = \(b\) => \{ const p = berichtPeriode\(b\); return `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tt\(p\.label\)\} · \$\{p\.zeitraum\}`; \};/);
-    expect(bloc).toMatch(/details: lesenText\(b\)/);
-    expect(bloc).toMatch(/okLabel: tt\("Schließen"\)/);
-    expect(bloc).toMatch(/tt\("Dieser Bericht hat keinen Text — nur Kennzahlen\."\)/);
+      .toMatch(/await tor\(\{ id: b\.id, akteur, rolle: drole \}\)/);
+    expect(bloc, "la marque n est plus posee par sa porte dediee")
+      .toMatch(/ko\.berichtAlsGelesen \|\| ko\.berichtGelesen/);
+    // Le retour n a qu un chemin, et il ne touche pas aux filtres de la boite.
+    expect((bloc.match(/setOffenId\(null\)/g) || []).length).toBe(1);
+    expect((bloc.match(/setF\(/g) || []), "fermer le panneau touche aux filtres").toEqual([]);
     expect(bloc, "le texte d un rapport est tronque").not.toMatch(/\.slice\(0, ?\d+\)/);
     expect(bloc).toMatch(/📖 \{tt\("Lesen"\)\}/);
   });

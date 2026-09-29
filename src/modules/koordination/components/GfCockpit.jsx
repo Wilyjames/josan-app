@@ -44,8 +44,10 @@ import {
   // ne sont plus appelées ICI — elles restent la source de `letzteBerichte`.
   klickbar,
   // 04.09.2026 (17 h 45) — « un rapport soit journalier soit de la semaine » :
-  // ce que COUVRE un rapport, lu par la seule autorité de la maison.
-  berichtPeriode,
+  // ce que COUVRE un rapport, lu par la seule autorité de la maison. Depuis
+  // le 29.09 (D3) l'en-tête de lecture vit dans `BerichtLeser`, qui appelle
+  // `berichtPeriode` lui-même : cet écran n'en a plus besoin, et `BerichtChips`
+  // porte toujours la paire période / temps couvert sur chaque ligne.
   // 05.09.2026 (09 h 05), ordre de Wilfrid — LA BOÎTE DES BERICHTE REÇUS :
   // elle se classe, se trie, se filtre et se cherche. Le tri et le filtre
   // vivent dans la logique (`berichteEingang`), l'écran ne fait que porter
@@ -55,6 +57,10 @@ import {
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
   from "./BerichtEingang.jsx";
+// 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE. La boîte de
+// confirmation qui servait de lecteur depuis le 04.09 tombe ici et dans
+// `TeamleiterBereich` le même jour : un seul composant, deux écrans.
+import BerichtLeser from "./BerichtLeser.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -501,56 +507,38 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
   const [archivOffen, setArchivOffen] = useState(false);
 
   // ------------------------------------------------------------
-  //  04.09.2026 (13 h 20) · CONSTAT DE WILFRID À L'ÉCRAN — « les Berichte
-  //  des Abteilungen ne sont pas lisibles, il n'y a pas de bouton pour les
-  //  lire ». La tuile ne montrait que le TITRE ; la ligne montrait le texte
-  //  en italique, coupé par la mise en page, et le seul bouton de l'écran
-  //  était le 🗑. Un rapport qu'on ne peut pas OUVRIR n'est pas un rapport.
+  //  29.09.2026 · MISSION D3 (update 6) — LE RAPPORT S'OUVRE DANS SON
+  //  LECTEUR, PLUS DANS UNE QUESTION.
   //
-  //  « 📖 Lesen » ouvre le rapport ENTIER dans la boîte de la maison —
-  //  texte complet ET Kennzahlen, une ligne par clé, parce que certains
-  //  rapports n'ont QUE des chiffres. `okLabel` est obligatoire (n145) :
-  //  sans lui la boîte proposerait « OK, löschen » sur une lecture.
+  //  CE QUI TOMBE ICI. `lesenText` et `kopf` construisaient à la main le
+  //  corps d'un `frage({ … })` : une boîte de CONFIRMATION détournée en
+  //  lecteur permanent. Elle n'a ni pièce jointe, ni historique, ni largeur
+  //  réglable, ni chemin de retour — et elle était écrite DEUX fois, une par
+  //  écran, déjà divergentes d'un commentaire. `BerichtLeser` les remplace
+  //  toutes les deux ; `frage` reste, à sa place, pour les deux questions de
+  //  cet onglet (effacer, restaurer), qui SONT des questions.
+  //
+  //  LES FILTRES NE BOUGENT PAS. Ouvrir un rapport ne touche pas à `f` :
+  //  « ← Zurück zur Liste » repose l'écran tel qu'on l'avait laissé, avec sa
+  //  recherche, son tri et son état — c'est la moitié de la recette.
+  //
+  //  OUVRIR, C'EST LIRE (05.09). La marque part AVANT le panneau, en
+  //  best-effort : un droit refusé ou une porte muette n'empêche jamais la
+  //  LECTURE — c'est l'écriture qui est gardée, pas le regard. Elle est
+  //  idempotente par personne (`berichtAlsGelesen`) : rouvrir n'écrit rien.
   // ------------------------------------------------------------
-  const lesenText = (b) => {
-    const roh = b.text == null ? "" : String(b.text).trim();
-    const zeilen = b.kennzahlen
-      ? Object.entries(b.kennzahlen).map(([kk, vv]) => `${kk} : ${typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}`)
-      : [];
-    const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
-    return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
-  };
-  // ------------------------------------------------------------
-  //  04.09.2026 (17 h 45) · WILFRID — « ça doit être un rapport soit
-  //  journalier soit de la semaine ». La ligne d'en-tête de la boîte disait
-  //  « Abteilung · date » : sur un Wochenbericht, elle n'affichait donc que
-  //  son LUNDI, sans un mot pour dire que c'était une semaine — la Lage de
-  //  sept jours se lisait comme celle du lundi matin. Elle nomme désormais la
-  //  PÉRIODE et le temps couvert, par l'autorité unique (`berichtPeriode`).
-  // ------------------------------------------------------------
-  const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
-  // ------------------------------------------------------------
-  //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « gelesen von <nom> le <date>
-  //  tracé, accusé visible chez l'auteur ». OUVRIR, C'EST LIRE : le rapport
-  //  passe de « neu » à « gelesen » au moment où la boîte s'ouvre, et l'auteur
-  //  reçoit son accusé. On ne demande pas au lecteur de cliquer un second
-  //  bouton pour déclarer qu'il vient de lire — il l'a fait.
-  //  La marque est POSÉE UNE FOIS (`berichtGelesen` est idempotent) : rouvrir
-  //  ne trace rien, ne re-sonne pas, et ne réécrit pas le premier lecteur.
-  //  Best-effort : un droit refusé ou une porte muette n'empêche jamais la
-  //  LECTURE — c'est l'écriture qui est gardée, pas le regard.
-  // ------------------------------------------------------------
+  const [offenId, setOffenId] = useState(null);
+  const offen = useMemo(
+    () => (ko.berichte || []).find((x) => x && x.id === offenId) || null,
+    [ko.berichte, offenId]);
+
   const lesen = async (b) => {
-    if (ko.berichtGelesen && !b.gelesenAm) {
-      try { await ko.berichtGelesen({ id: b.id, akteur, rolle: drole }); }
+    setOffenId(b.id);
+    const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
+    if (tor) {
+      try { await tor({ id: b.id, akteur, rolle: drole }); }
       catch { /* la lecture ne dépend pas de sa marque */ }
     }
-    return frage({
-      titel: b.titel || tt("Bericht"),
-      text: kopf(b),
-      details: lesenText(b),
-      okLabel: tt("Schließen"),
-    });
   };
   /** Le classement d'un rapport lu : « in Bearbeitung », « erledigt »… */
   const setzeStatus = async (b, status) => {
@@ -616,6 +604,35 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur }) {
       toast && toast("✓ " + tt("Bericht wiederhergestellt"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
+
+  // ------------------------------------------------------------
+  //  29.09.2026 (D3) — LE PANNEAU PREND L'ÉCRAN QUAND IL EST OUVERT.
+  //  Un lecteur coincé sous trois listes n'est pas un lecteur : le rapport
+  //  entier demande la page. Les listes restent MONTÉES à l'état, pas au
+  //  DOM — `f`, `archivOffen` et la position de lecture sont dans ce même
+  //  composant, donc le retour ne perd rien.
+  // ------------------------------------------------------------
+  if (offen) {
+    return (
+      <div className="kf-lt">
+        <BerichtLeser
+          bericht={offen} akteur={akteur} drole={drole}
+          aufgaben={ko.todos || null}
+          onSchliessen={() => setOffenId(null)}
+          onStatus={setzeStatus}
+          onAnlageNachreichen={ko.berichtAnlageNachreichen
+            ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur, rolle: drole })
+            : null}
+          onAnlageEntfernen={ko.berichtAnlageEntfernen
+            ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole })
+            : null}
+          onAufgabeNeu={ko.todoSpeichern ? (vorlage) => ko.todoSpeichern(vorlage) : null}
+          onAufgabeVerweis={ko.todoSpeichern ? (verweis) => ko.todoSpeichern(verweis) : null}
+          onFehler={(txt) => toast && txt && toast(txt, "err")}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="kf-lt">

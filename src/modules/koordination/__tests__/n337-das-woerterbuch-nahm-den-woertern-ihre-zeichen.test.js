@@ -1007,6 +1007,16 @@ const PORTEURS_L209 = [
 // sont devenus legitimes par les libelles turcs des ecrans neufs (voir ㉓).
 // fr, pl et ro ne montent pas : les sept valeurs neuves sans signes ont ete
 // corrigees a la source (generer, etablie, recalcule, wersje x3, iesi afara).
+// 29.09 (D3, le lecteur unique de Bericht) : LA DIGUE NE BOUGE PAS, ET IL A
+// FALLU UNE CORRECTION POUR ÇA. Les trente-sept clés du lecteur, traduites
+// avec leurs signes dans les cinq langues, ont fait monter le turc de 17 à 18
+// — non pas parce qu'une valeur neuve manquait ses signes, mais parce qu'une
+// valeur NEUVE et JUSTE (« Mevcut bir göreve bağla ») a enfin donné au
+// balayage le mot correctement écrit qui lui manquait. Il a aussitôt nommé
+// l'ancienne : « Schuldfrage entscheiden » se lisait « Kusuru karara bagla »,
+// et le verbe turc s'écrit « bağla ». Le défaut a été corrigé à la source,
+// pas plafonné : le compte turc revient à 17 de lui-même. La digue descend,
+// elle ne remonte pas — et ici elle est restée où elle était.
 const PLAFOND = { fr: 9, tr: 17, pl: 8, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");

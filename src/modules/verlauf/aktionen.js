@@ -113,6 +113,12 @@ export const AKTION_LABEL = {
   // l identifiant brut a la place d une phrase (n°336).
   bericht_status: "Bericht-Status geändert",
   bericht_anlage_archiviert: "Bericht-Anhang archiviert",
+  // 29.09.2026 · MISSION D3 (update 6) : le lecteur unique du Bericht. La
+  // marque de lecture a sa propre porte — elle nomme les LECTEURS, pas les
+  // ouvertures — et la piece qui arrive APRES le depot entre datee et signee.
+  // Deux codes neufs, deux libelles, cinq langues (K-1676).
+  bericht_gelesen_markiert: "Bericht als gelesen markiert",
+  bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",

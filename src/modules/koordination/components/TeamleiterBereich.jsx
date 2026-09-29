@@ -14,7 +14,7 @@
 import { useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
-import { clean, euro, prozent } from "../../../lib/format.js";
+import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
 import { frage } from "../../../lib/frage.js";
@@ -47,8 +47,10 @@ import {
   // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
   letzteBerichte, klickbar,
   // 04.09.2026 (17 h 45) - Wilfrid : « un rapport soit journalier soit de la
-  // semaine ». Ce que COUVRE un rapport se lit par la seule autorite.
-  berichtPeriode,
+  // semaine ». Ce que COUVRE un rapport se lit par la seule autorite - et
+  // depuis le 29.09 (D3) c est `BerichtLeser` qui l appelle, pas cet ecran :
+  // l en-tete de lecture ne s ecrit plus ici. `BerichtChips` porte toujours
+  // la paire periode / temps couvert sur chaque ligne de la liste.
   // 05.09.2026 (09 h 05), ordre de Wilfrid - LA BOITE DES BERICHTE RECUS se
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
@@ -63,6 +65,9 @@ import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
   from "./BerichtEingang.jsx";
+// 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE, le même qu'à la
+// Geschäftsführung. Ce qui était une copie devient un import.
+import BerichtLeser from "./BerichtLeser.jsx";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -148,35 +153,32 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
   const archiv = useMemo(() => berichteEingang(ko.berichte, { ...f, status: "", archiv: true }), [ko.berichte, f]);
 
-  // La MÊME boîte de lecture que `GfCockpit > Berichte` (construite ce matin,
-  // 13 h 20) : texte entier, jamais tronqué, et une ligne par Kennzahl —
-  // certains rapports n'ont QUE des chiffres. `okLabel` obligatoire (n145).
-  const lesenText = (b) => {
-    const roh = b.text == null ? "" : String(b.text).trim();
-    const zeilen = b.kennzahlen
-      ? Object.entries(b.kennzahlen).map(([kk, vv]) => `${kk} : ${typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}`)
-      : [];
-    const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
-    return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
-  };
-  // 04.09.2026 (17 h 45) — Wilfrid : « un rapport soit journalier soit de la
-  // semaine ». Même en-tête que la GF, et pour la même raison : « Abteilung ·
-  // date » sur un Wochenbericht n'affichait que son LUNDI, sans dire que
-  // c'était une semaine. `berichtPeriode` est l'autorité unique.
-  const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
-  // 05.09.2026 (09 h 05) — OUVRIR, C'EST LIRE : même geste que chez la GF, et
-  // le même accusé part chez l'auteur. Idempotent : rouvrir ne re-sonne pas.
+  // ------------------------------------------------------------
+  //  29.09.2026 · MISSION D3 (update 6) — LE MÊME LECTEUR QUE LA GF, ET
+  //  CETTE FOIS C'EST VRAI.
+  //
+  //  Le commentaire d'hier disait « la MÊME boîte de lecture que GfCockpit »
+  //  et c'était une COPIE : deux `lesenText`, deux `kopf`, déjà divergents
+  //  d'un commentaire, dans deux fichiers. Le composant `BerichtLeser` est
+  //  maintenant le seul lecteur de la maison, monté ici et là-bas ; il n'y a
+  //  plus rien à recopier, donc plus rien qui puisse diverger.
+  //
+  //  OUVRIR, C'EST LIRE (05.09) — la marque part en best-effort, avant le
+  //  panneau, et elle est idempotente par personne (`berichtAlsGelesen`).
+  //  Les filtres de la boîte ne bougent pas : `f`, `alle` et `archivOffen`
+  //  vivent dans ce composant, et le retour repose l'écran tel quel.
+  // ------------------------------------------------------------
+  const [offenId, setOffenId] = useState(null);
+  const offen = useMemo(
+    () => (ko.berichte || []).find((x) => x && x.id === offenId) || null,
+    [ko.berichte, offenId]);
   const lesen = async (b) => {
-    if (ko.berichtGelesen && !b.gelesenAm) {
-      try { await ko.berichtGelesen({ id: b.id, akteur, rolle: drole }); }
+    setOffenId(b.id);
+    const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
+    if (tor) {
+      try { await tor({ id: b.id, akteur, rolle: drole }); }
       catch { /* la lecture ne dépend pas de sa marque */ }
     }
-    return frage({
-      titel: b.titel || tt("Bericht"),
-      text: kopf(b),
-      details: lesenText(b),
-      okLabel: tt("Schließen"),
-    });
   };
   const setzeStatus = async (b, status) => {
     try {
@@ -206,6 +208,28 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   };
 
   const zeigen = alle ? liste : [...letzte.values()];
+  // 29.09.2026 (D3) — LE PANNEAU PREND LA PLACE DU BLOC. Un lecteur coincé
+  // sous deux listes n'est pas un lecteur ; et les listes restent montées à
+  // l'ÉTAT, pas au DOM, donc « ← Zurück zur Liste » ne perd aucun filtre.
+  if (offen) {
+    return (
+      <BerichtLeser
+        bericht={offen} akteur={akteur} drole={drole}
+        aufgaben={ko.todos || null}
+        onSchliessen={() => setOffenId(null)}
+        onStatus={setzeStatus}
+        onAnlageNachreichen={ko.berichtAnlageNachreichen
+          ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur, rolle: drole })
+          : null}
+        onAnlageEntfernen={ko.berichtAnlageEntfernen
+          ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur, rolle: drole })
+          : null}
+        onAufgabeNeu={ko.todoSpeichern ? (vorlage) => ko.todoSpeichern(vorlage) : null}
+        onAufgabeVerweis={ko.todoSpeichern ? (verweis) => ko.todoSpeichern(verweis) : null}
+        onFehler={(txt) => toast && txt && toast(txt, "err")}
+      />
+    );
+  }
   return (<>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📥</span>
