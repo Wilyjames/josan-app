@@ -44,6 +44,21 @@
 //  elle vit ici parce que c'est une regle, pas un format.
 // ============================================================
 
+// S1 (29.09.2026, clause 231) — LA SEULE CHOSE QUE CE FICHIER IMPORTE.
+//
+// L'en-tete ci-dessus dit qu'il n'importe rien de `lib/woche.js` : c'est une
+// regle contre le FORMAT compact, pour que la regle du Zusatz ne depende pas
+// de la facon dont on l'emballe. `lib/nachweis.js` est l'inverse d'un format :
+// c'est une REGLE pure, sans magasin et sans import, et c'est justement pour
+// qu'elle ne soit ecrite qu'UNE fois qu'elle vit dans `lib/` — les deux
+// normalisations du Zusatz (celle-ci et celle de `woche.js`) la CITENT au lieu
+// de la recopier. La recopier, c'est l'histoire que `woche.js` raconte
+// lui-meme : « deux copies d'une regle finissent toujours par diverger ».
+import {
+  lnwTagNormalisieren, sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen,
+} from "../../lib/nachweis.js";
+export { sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen };
+
 // ------------------------------------------------------------
 //  LE VOCABULAIRE DU CONTRAT
 // ------------------------------------------------------------
@@ -223,6 +238,12 @@ export function istLeererZusatz(z) {
   // Wortlaut 247 : la Betra de la Baustelle garde la cellule, comme la SiPla.
   if (txt(z.betra)) return false;
   if (txt(z.artDerArbeit) || txt(z.sipla) || txt(z.unterlagen)) return false;
+  // S1 (29.09.2026, clause 231) : un volet documentaire pose (Sakra du jour,
+  // quantites declarees, remarque du Nachweis) suffit a lui seul a garder la
+  // cellule. Sans cette ligne, `packWeek` aurait vu un Zusatz « vide » et
+  // n'aurait pose ni la case 14 ni son contenu : la Sakra du jour serait
+  // partie au premier enregistrement, sans une erreur.
+  if (lnwTagNormalisieren(z.lnw)) return false;
   const ei = z.einweisung;
   if (ei && (ei.pflicht === true || txt(ei.status))) return false;
   const eg = z.eigentum;
@@ -253,6 +274,11 @@ export function zusatzNormalisieren(z) {
   if (ei) n.einweisung = ei;
   if (txt(z.betra)) n.betra = txt(z.betra);   // Wortlaut 247
   for (const f of ["artDerArbeit", "sipla", "unterlagen"]) if (txt(z[f])) n[f] = txt(z[f]);
+  // S1 : le volet documentaire du jour. La regle est CITEE et non recopiee —
+  // `lib/woche.js` appelle la MEME fonction, et les deux normalisations du
+  // Zusatz ne peuvent donc pas en donner deux lectures.
+  const ln = lnwTagNormalisieren(z.lnw);
+  if (ln) n.lnw = ln;
   return Object.keys(n).length ? n : null;
 }
 
