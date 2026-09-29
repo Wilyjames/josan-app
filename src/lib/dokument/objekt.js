@@ -1,0 +1,408 @@
+// ============================================================
+//  F4 · 29.09.2026 — L'OBJET DOKUMENT, POUR TOUT CE QUI SORT DE LA MAISON.
+//  (Concept de professionnalisation du 28.09, clause 219 du Wortlaut, F4.)
+//
+//  LE FAIT MESURÉ, phrase cinq du diagnostic : « Les documents qui sortent de
+//  la maison n'ont pas d'objet dans l'application. La Baustellen-Checkliste
+//  porte 98 champs dont 67 sans source ; sur 38 fiches réelles, 0 case OK
+//  cochée sur 1 102, 0 signature, 0 valeur IST, section B jamais remplie. Le
+//  numéro AKTE n'existe nulle part. Les LNW n'ont ni objet, ni numéro, ni
+//  version, ni retour signé. »
+//
+//  CE FICHIER EST PUR. Aucune I/O, aucun import de module métier : il décrit
+//  ce QU'EST un document sortant, et rien de ce qui l'écrit. `ablage.js` est
+//  la porte qui lit et écrit, `pdf.js` le moteur qui l'imprime — même partage
+//  que `akte.js` / son repository, et que `schichtId.js` / `woche.js`.
+//
+//  LES QUATRE RÈGLES QUE CE MODÈLE REND IMPOSSIBLES À OUBLIER.
+//
+//  ① UN CHAMP INCONNU RESTE INCONNU. Il n'entre pas dans `felder` avec une
+//     valeur d'exemple, un zéro, un « OK » ni une date déduite : il entre dans
+//     `zuErgaenzen`, et le PDF imprime « zu ergänzen » à sa place (F2 : « un
+//     champ inconnu reste à renseigner, jamais OK, 0, fait, signé ou utilisé
+//     par déduction »). `dokumentFeld` rend donc TOUJOURS `{ bekannt, wert,
+//     schicht, herkunft }` : le lecteur ne peut pas confondre « vide » et
+//     « absent ». Et `null` n'est pas `[]` : `felder` absent (le document n'a
+//     jamais été alimenté) ne se lit pas comme `felder` vide (il l'a été, et
+//     rien n'est venu) — `normDokument` garde la différence.
+//
+//  ② TOUTE VALEUR PORTE SA COUCHE (F2 : plan, befund, beleg). Le plan prépare
+//     un document, il ne prouve pas la réalisation. Une valeur sans couche
+//     n'est pas acceptée comme certitude : `feldSetzen` refuse une couche
+//     inconnue, et `pdf.js` imprime la couche à côté de la valeur quand le
+//     gabarit le demande.
+//
+//  ③ L'APPLICATION NE FABRIQUE JAMAIS UNE SIGNATURE. L'état
+//     « unterschrieben » n'est atteignable QUE si une pièce de retour est
+//     déposée (`rueckgabe`) : le refus `keine_unterschrift_ohne_rueckgabe`
+//     existe pour ça, et il dit son motif. Les zones de signature du PDF
+//     sortent VIDES, toujours.
+//
+//  ④ APRÈS SIGNATURE OU ACCEPTATION, ON NE RÉÉCRIT PAS — ON RELIE. Un document
+//     figé (`istEingefroren`) refuse toute écriture ; la régénération passe par
+//     `neueVersion`, qui pose `vorgaenger` et garde `wurzel`. Une version déjà
+//     signée reste identique, mot pour mot (update 3 : « la version déjà signée
+//     reste identique »).
+//
+//  UN REFUS DIT SON MOTIF (règle de la maison du 09.08). Aucune fonction de ce
+//  fichier ne rend `false` nu : elle rend `null` quand c'est permis, et sinon
+//  un objet `{ code, text, ...détails }` dont le `code` est nommé dans
+//  `DOKUMENT_REFUS` et le `text` est de l'allemand d'écran.
+// ============================================================
+
+/** Version du MODÈLE (pas du gabarit) : elle change quand la forme de l'objet
+ *  change, pour qu'un document écrit par une version ancienne se reconnaisse. */
+export const DOKUMENT_MODELL_VERSION = 1;
+
+/** Ce que le PDF imprime là où la maison ne sait pas. Jamais un exemple. */
+export const ZU_ERGAENZEN_TEXT = "zu ergänzen";
+
+// ------------------------------------------------------------
+//  LES SEPT ÉTATS, DANS L'ORDRE EXACT DU CONCEPT (F4).
+// ------------------------------------------------------------
+export const Z_ENTWURF = "Entwurf";
+export const Z_ZU_ERGAENZEN = "zu ergänzen";
+export const Z_GESENDET = "gesendet";
+export const Z_ZURUECK = "zurück erhalten";
+export const Z_UNTERSCHRIEBEN = "unterschrieben";
+export const Z_ABGELEHNT = "abgelehnt";
+export const Z_ARCHIVIERT = "archiviert";
+
+export const DOKUMENT_ZUSTAENDE = [
+  Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
+  Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
+];
+
+/** Les états où plus RIEN ne se réécrit : la régénération crée une version. */
+export const EINGEFRORENE_ZUSTAENDE = [Z_UNTERSCHRIEBEN, Z_ARCHIVIERT];
+
+/** Les états d'où l'objet ne bouge plus du tout. */
+export const ENDZUSTAENDE = [Z_ARCHIVIERT];
+
+/**
+ *  LES TRANSITIONS AUTORISÉES, et elles seules.
+ *
+ *  Pourquoi « abgelehnt » ne revient pas à « Entwurf » : un document refusé a
+ *  déjà quitté la maison. Le corriger, c'est produire une version NEUVE reliée
+ *  (`neueVersion`), pas rajeunir celle qui est partie — sinon deux papiers
+ *  différents portent le même numéro et la même version chez deux lecteurs.
+ */
+export const DOKUMENT_UEBERGAENGE = {
+  [Z_ENTWURF]:        [Z_ZU_ERGAENZEN, Z_GESENDET, Z_ARCHIVIERT],
+  [Z_ZU_ERGAENZEN]:   [Z_ENTWURF, Z_GESENDET, Z_ARCHIVIERT],
+  [Z_GESENDET]:       [Z_ZURUECK, Z_ABGELEHNT, Z_ARCHIVIERT],
+  [Z_ZURUECK]:        [Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT],
+  [Z_UNTERSCHRIEBEN]: [Z_ARCHIVIERT],
+  [Z_ABGELEHNT]:      [Z_ARCHIVIERT],
+  [Z_ARCHIVIERT]:     [],
+};
+
+/** Les couches de vérité de F2. Une valeur sans couche n'est pas une preuve. */
+export const F2_SCHICHTEN = ["plan", "befund", "beleg"];
+
+// ------------------------------------------------------------
+//  LES MOTIFS DE REFUS. Chacun a son code et sa phrase allemande : un écran
+//  qui refuse montre la phrase, un banc qui mesure lit le code.
+// ------------------------------------------------------------
+export const DOKUMENT_REFUS = {
+  unbekannter_zustand:   "Unbekannter Zustand",
+  gleicher_zustand:      "Der Zustand ist bereits gesetzt",
+  endzustand:            "Das Dokument ist abgeschlossen und ändert sich nicht mehr",
+  kein_uebergang:        "Dieser Übergang ist nicht vorgesehen",
+  pflichtfelder_offen:   "Pflichtangaben fehlen — das Dokument kann so nicht hinausgehen",
+  keine_unterschrift_ohne_rueckgabe:
+    "Ohne hinterlegte Rückgabe wird keine Unterschrift angenommen",
+  eingefroren:           "Unterschriebene und archivierte Dokumente werden nicht überschrieben",
+  unbekannte_schicht:    "Unbekannte Wahrheitsschicht",
+  kein_feldname:         "Ohne Feldnamen",
+};
+
+/** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */
+export const refus = (code, extra) => ({
+  code,
+  text: DOKUMENT_REFUS[code] || String(code),
+  ...(extra && typeof extra === "object" ? extra : {}),
+});
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const istZustand = (z) => DOKUMENT_ZUSTAENDE.includes(z);
+
+// ------------------------------------------------------------
+//  LA FORME NORMALE D'UN DOKUMENT.
+//
+//  `normDokument` ne REMPLIT rien : elle range. Un champ absent reste absent
+//  (`null`), une liste absente reste `null`, une liste vide reste `[]` — la
+//  différence entre « on n'a jamais regardé » et « on a regardé, il n'y a
+//  rien » est le cœur de F2, et un repli `|| {}` l'effacerait (garde-fou qui
+//  cache le manque, mesuré le 24.09).
+// ------------------------------------------------------------
+const listeOderNull = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : null);
+const objektOderNull = (v) => (v && typeof v === "object" && !Array.isArray(v) ? { ...v } : null);
+
+export function normDokument(d) {
+  if (!d || typeof d !== "object") return null;
+  return {
+    id: txt(d.id),
+    wurzel: txt(d.wurzel) || txt(d.id),
+    vorgaenger: txt(d.vorgaenger) || null,
+    version: Number(d.version) > 0 ? Number(d.version) : 1,
+    modellVersion: Number(d.modellVersion) > 0 ? Number(d.modellVersion) : DOKUMENT_MODELL_VERSION,
+    vorlage: txt(d.vorlage),
+    vorlageVersion: txt(d.vorlageVersion),
+    akte: txt(d.akte) || null,
+    baustelle: txt(d.baustelle) || null,
+    sids: listeOderNull(d.sids),
+    zeitraum: objektOderNull(d.zeitraum),
+    felder: objektOderNull(d.felder),
+    tabellen: objektOderNull(d.tabellen),
+    zuErgaenzen: listeOderNull(d.zuErgaenzen),
+    zustand: istZustand(d.zustand) ? d.zustand : Z_ENTWURF,
+    erstelltAm: txt(d.erstelltAm) || null,
+    erstelltVon: txt(d.erstelltVon) || null,
+    geaendertAm: txt(d.geaendertAm) || null,
+    rueckgabe: objektOderNull(d.rueckgabe),
+    verlauf: listeOderNull(d.verlauf) || [],
+  };
+}
+
+/**
+ *  UN DOCUMENT NEUF. Rien n'est déduit : `jetzt` et `erstelltVon` viennent de
+ *  l'appelant (la porte), jamais d'un `new Date()` caché ici — un fichier pur
+ *  qui lit l'horloge rendrait ses bancs dépendants du jour (« bancs figés par
+ *  la date », 16.09).
+ */
+export function neuesDokument({
+  id, vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
+  zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null,
+  jetzt = null, erstelltVon = null,
+} = {}) {
+  const d = normDokument({
+    id, wurzel: id, vorgaenger: null, version: 1,
+    modellVersion: DOKUMENT_MODELL_VERSION,
+    vorlage, vorlageVersion, akte, baustelle, sids, zeitraum,
+    felder, tabellen, zuErgaenzen,
+    zustand: Z_ENTWURF,
+    erstelltAm: jetzt, erstelltVon, geaendertAm: jetzt,
+    rueckgabe: null, verlauf: [],
+  });
+  // L'état de départ SE LIT de la liste « à compléter », il ne se décrète pas :
+  // un brouillon dont il manque une pièce obligatoire s'annonce « zu ergänzen »
+  // dès sa naissance, avant que quiconque l'ouvre.
+  return { ...d, zustand: offenePflicht(d).length ? Z_ZU_ERGAENZEN : Z_ENTWURF };
+}
+
+// ------------------------------------------------------------
+//  LES CHAMPS, ET LEUR COUCHE.
+// ------------------------------------------------------------
+/**
+ *  Ce que la maison sait d'un champ. TOUJOURS la même forme, et `bekannt` dit
+ *  la vérité : un lecteur ne peut pas prendre un vide pour une valeur.
+ */
+export function dokumentFeld(dok, name) {
+  const inconnu = { bekannt: false, wert: null, schicht: null, herkunft: null };
+  const n = txt(name);
+  if (!n || !dok || typeof dok !== "object") return inconnu;
+  const F = dok.felder;
+  if (!F || typeof F !== "object") return inconnu;
+  const f = F[n];
+  if (f == null) return inconnu;
+  // Une valeur nue (le module a écrit `felder.akte = "AKTE-2026-0001"`) est
+  // acceptée, mais SANS couche : elle ne vaut pas preuve, et `schicht` le dit.
+  if (typeof f !== "object") {
+    const v = typeof f === "string" ? f.trim() : f;
+    return v === "" || v == null ? inconnu : { bekannt: true, wert: v, schicht: null, herkunft: null };
+  }
+  const v = typeof f.wert === "string" ? f.wert.trim() : f.wert;
+  if (v == null || v === "") return inconnu;
+  return {
+    bekannt: true, wert: v,
+    schicht: F2_SCHICHTEN.includes(f.schicht) ? f.schicht : null,
+    herkunft: f.herkunft == null ? null : f.herkunft,
+  };
+}
+
+/** Le texte à IMPRIMER pour un champ : sa valeur, ou « zu ergänzen ». */
+export function feldText(dok, name) {
+  const f = dokumentFeld(dok, name);
+  return f.bekannt ? String(f.wert) : ZU_ERGAENZEN_TEXT;
+}
+
+/**
+ *  Poser une valeur AVEC sa couche. Refus nommés : sans nom de champ, sans
+ *  couche connue, ou sur un document figé.
+ */
+export function feldSetzen(dok, name, wert, schicht, herkunft = null) {
+  const n = txt(name);
+  if (!n) return { refus: refus("kein_feldname") };
+  if (!F2_SCHICHTEN.includes(schicht)) {
+    return { refus: refus("unbekannte_schicht", { schicht: schicht == null ? null : String(schicht) }) };
+  }
+  const d = normDokument(dok);
+  if (!d) return { refus: refus("kein_feldname") };
+  if (istEingefroren(d)) return { refus: refus("eingefroren", { zustand: d.zustand }) };
+  const felder = { ...(d.felder || {}), [n]: { wert, schicht, herkunft } };
+  // Le champ renseigné sort de la liste « à compléter » : deux vérités sur la
+  // même page (« il manque X » en tête, X imprimé plus bas) est exactement le
+  // défaut du damier du Nachweis (09.08).
+  const reste = (d.zuErgaenzen || []).filter((z) => txt(z && z.feld) !== n);
+  return { dokument: { ...d, felder, zuErgaenzen: reste } };
+}
+
+// ------------------------------------------------------------
+//  « ZU ERGÄNZEN » — la liste de ce que la maison NE SAIT PAS.
+// ------------------------------------------------------------
+/** Une entrée de la liste : le champ, son libellé, s'il est obligatoire, et
+ *  POURQUOI il manque. Un manque sans motif ne se corrige pas. */
+export const zuErgaenzenEintrag = ({ feld, label, pflicht = false, grund = "" }) => ({
+  feld: txt(feld), label: txt(label) || txt(feld), pflicht: !!pflicht, grund: txt(grund),
+});
+
+/** Les manques encore ouverts, obligatoires d'abord. */
+export function offeneErgaenzungen(dok) {
+  const d = normDokument(dok);
+  if (!d || !d.zuErgaenzen) return [];
+  return d.zuErgaenzen
+    .map((z) => zuErgaenzenEintrag(z || {}))
+    .filter((z) => z.feld || z.label)
+    .sort((a, b) => (b.pflicht - a.pflicht) || a.label.localeCompare(b.label));
+}
+
+/** Ceux qui BLOQUENT la sortie. */
+export const offenePflicht = (dok) => offeneErgaenzungen(dok).filter((z) => z.pflicht);
+
+// ------------------------------------------------------------
+//  LES TRANSITIONS.
+// ------------------------------------------------------------
+export const istEingefroren = (dok) =>
+  !!dok && EINGEFRORENE_ZUSTAENDE.includes(normDokument(dok) ? normDokument(dok).zustand : null);
+
+/**
+ *  Peut-on passer de `von` à `nach` ? `null` = oui. Sinon un refus NOMMÉ.
+ *  `dok` est facultatif : sans lui on ne juge que la grammaire des états ;
+ *  avec lui on juge aussi les pièces (pflicht ouverts, rückgabe déposée).
+ */
+export function uebergangPruefen(von, nach, dok = null) {
+  if (!istZustand(von)) return refus("unbekannter_zustand", { zustand: von == null ? null : String(von) });
+  if (!istZustand(nach)) return refus("unbekannter_zustand", { zustand: nach == null ? null : String(nach) });
+  if (von === nach) return refus("gleicher_zustand", { zustand: von });
+  if (ENDZUSTAENDE.includes(von)) return refus("endzustand", { zustand: von });
+  if (!DOKUMENT_UEBERGAENGE[von].includes(nach)) return refus("kein_uebergang", { von, nach });
+
+  if (nach === Z_GESENDET) {
+    const offen = offenePflicht(dok);
+    if (offen.length) {
+      return refus("pflichtfelder_offen", { felder: offen.map((o) => o.label) });
+    }
+  }
+  // ③ : l'application ne fabrique jamais une signature.
+  if (nach === Z_UNTERSCHRIEBEN) {
+    const d = normDokument(dok);
+    const r = d && d.rueckgabe;
+    if (!r || !txt(r.dateiId)) return refus("keine_unterschrift_ohne_rueckgabe");
+  }
+  return null;
+}
+
+/** Applique la transition, ou rend le refus. Jamais les deux, jamais ni l'un
+ *  ni l'autre. L'horodatage et l'auteur viennent de l'appelant. */
+export function zustandSetzen(dok, nach, { jetzt = null, von = null, grund = "" } = {}) {
+  const d = normDokument(dok);
+  if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
+  const nein = uebergangPruefen(d.zustand, nach, d);
+  if (nein) return { refus: nein };
+  const schritt = {
+    von: d.zustand, nach, am: jetzt || null,
+    wer: txt(von) || null, grund: txt(grund) || null,
+  };
+  return { dokument: { ...d, zustand: nach, geaendertAm: jetzt || d.geaendertAm, verlauf: [...d.verlauf, schritt] } };
+}
+
+// ------------------------------------------------------------
+//  LE RETOUR SIGNÉ — une PIÈCE DÉPOSÉE, rapprochée.
+//
+//  F4 : « le retour signé est une pièce déposée, rapprochée au bon document, à
+//  la bonne semaine, à la bonne version ». Le triplet est donc obligatoire, et
+//  `rapprochungPasst` le vérifie AVANT que l'état bouge : une photo déposée sur
+//  la version 1 pendant que la version 2 circule ne signe pas la version 2.
+// ------------------------------------------------------------
+export const rueckgabeEintrag = ({ dateiId, name = "", woche = "", version = null, am = null, von = null }) => ({
+  dateiId: txt(dateiId), name: txt(name), woche: txt(woche),
+  version: Number(version) > 0 ? Number(version) : null,
+  am: txt(am) || null, von: txt(von) || null,
+});
+
+/** Le rapprochement colle-t-il ? `null` = oui, sinon un refus nommé. */
+export function rapprochungPasst(dok, eintrag) {
+  const d = normDokument(dok);
+  const e = rueckgabeEintrag(eintrag || {});
+  if (!d) return refus("unbekannter_zustand", { zustand: null });
+  if (!e.dateiId) return refus("keine_unterschrift_ohne_rueckgabe");
+  // La VERSION doit être dite et être celle du document : sans elle, la pièce
+  // se rapprocherait de n'importe quelle version de la chaîne.
+  if (e.version == null || e.version !== d.version) {
+    return refus("kein_uebergang", { von: `Version ${d.version}`, nach: `Version ${e.version == null ? ZU_ERGAENZEN_TEXT : e.version}` });
+  }
+  return null;
+}
+
+/** Dépose la pièce de retour. N'AVANCE PAS l'état : c'est un geste humain qui
+ *  décide ensuite « unterschrieben » ou « abgelehnt ». */
+export function rueckgabeHinterlegen(dok, eintrag, { jetzt = null } = {}) {
+  const nein = rapprochungPasst(dok, eintrag);
+  if (nein) return { refus: nein };
+  const d = normDokument(dok);
+  return { dokument: { ...d, rueckgabe: rueckgabeEintrag({ ...eintrag, am: eintrag.am || jetzt }), geaendertAm: jetzt || d.geaendertAm } };
+}
+
+// ------------------------------------------------------------
+//  LES VERSIONS CHAÎNÉES.
+// ------------------------------------------------------------
+/**
+ *  Une version NEUVE reliée à celle-ci. `wurzel` ne bouge jamais : c'est par
+ *  elle que la chaîne se retrouve, même si la version 1 est archivée.
+ *  La version de départ n'est PAS modifiée (F4 : « toute régénération crée une
+ *  version neuve reliée, jamais une réécriture »).
+ */
+export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", felder = null, tabellen = null, zuErgaenzen = null } = {}) {
+  const d = normDokument(dok);
+  if (!d) return { refus: refus("unbekannter_zustand", { zustand: null }) };
+  if (!txt(id)) return { refus: refus("kein_feldname") };
+  const neu = normDokument({
+    ...d,
+    id: txt(id),
+    wurzel: d.wurzel || d.id,
+    vorgaenger: d.id,
+    version: d.version + 1,
+    modellVersion: DOKUMENT_MODELL_VERSION,
+    felder: felder === null ? d.felder : felder,
+    tabellen: tabellen === null ? d.tabellen : tabellen,
+    zuErgaenzen: zuErgaenzen === null ? d.zuErgaenzen : zuErgaenzen,
+    zustand: Z_ENTWURF,
+    erstelltAm: jetzt, erstelltVon: txt(von) || null, geaendertAm: jetzt,
+    // Une version neuve n'hérite PAS de la pièce signée de la précédente :
+    // c'est un autre papier, il n'a pas encore été signé.
+    rueckgabe: null,
+    verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
+  });
+  return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };
+}
+
+/** La chaîne complète d'une racine, de la version 1 à la dernière. */
+export function versionsKette(liste, wurzel) {
+  const w = txt(wurzel);
+  if (!w || !Array.isArray(liste)) return [];
+  return liste
+    .map(normDokument).filter(Boolean)
+    .filter((d) => (d.wurzel || d.id) === w)
+    .sort((a, b) => a.version - b.version);
+}
+
+/** La version qui FAIT FOI aujourd'hui : la plus récente qui n'est ni
+ *  archivée ni refusée ; à défaut, la plus récente tout court (une chaîne
+ *  entièrement close a quand même un dernier mot). */
+export function aktuelleVersion(liste, wurzel) {
+  const kette = versionsKette(liste, wurzel);
+  if (!kette.length) return null;
+  const lebend = kette.filter((d) => d.zustand !== Z_ARCHIVIERT && d.zustand !== Z_ABGELEHNT);
+  return (lebend.length ? lebend : kette)[(lebend.length ? lebend : kette).length - 1];
+}
