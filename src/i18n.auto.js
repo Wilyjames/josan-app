@@ -1,6 +1,32 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 29.09.2026 — UPDATE 2 ET UPDATE 1, MISSION B4 : le branchement dans l'écran.
+  // Les badges du Zusatz dans la cellule du Wochenplan, l'import d'un classeur
+  // de Dispo, et la section KOMBINATIONEN des Stammdaten. « SiPla », « Josan »
+  // et les sigles de fonction restent tels quels.
+    "Dispo-Import": "Import Dispo",
+    "Zellen übernommen": "cellules reprises",
+    "Monat abgeschlossen — keine Änderung möglich": "Mois clôturé — aucune modification possible",
+    "Hinweis kopiert": "Consigne copiée",
+    "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.": "Aucune donnée complémentaire — contacts, consignes, Einweisung et propriété restent à renseigner.",
+    "Kritischer Hinweis": "Consigne critique",
+    "Maßnahme ist nicht von Josan": "La mesure n'est pas de Josan",
+    "Fremd": "Externe",
+    "Einweisung ist Pflicht und noch nicht erfolgt": "L'Einweisung est obligatoire et n'a pas encore eu lieu",
+    "Einweisung offen": "Einweisung en attente",
+    "Aus dem Import vorgeschlagen — bitte bestätigen": "Proposé par l'import — merci de confirmer",
+    "Zu klären": "À clarifier",
+    "Notizen": "Notes",
+    "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht": "Contacts, consignes, Einweisung, propriété, SiPla et documents de cette Schicht",
+    "Schicht-Details": "Détails de la Schicht",
+    "Gültig ab": "Valable à partir du",
+    "nicht in Kraft": "pas en vigueur",
+    "Kombination entfernen": "Retirer la combinaison",
+    "Kombination hinzufügen": "Ajouter une combinaison",
+    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "L'ordre compte : SAS/BE et BE/SAS ne sont pas la même chose. Une liste vide signifie : aucune combinaison — et non le standard.",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINAISONS — UN CODE PROPRE POUR UNE PAIRE",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Une paire peut recevoir son propre code à trois chiffres, par exemple 302 pour SAS/BE. Le code apparaît dans le menu du plan et dans les exports ; la paie suit toujours la première fonction. Si le code est déjà une fonction, la collision est nommée ici — la fonction existante reste intacte.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js), qui
   // s'affichent par tt(e.message). « Josan » et « Flapo » restent des noms propres.
@@ -2520,6 +2546,8 @@ export default {
     "Schicht geändert": "Vacation modifiée",
     "Status der Schicht geändert": "Statut de la vacation modifié",
     "Schicht zugewiesen": "Vacation attribuée",
+    "Zusatz-Angaben der Schicht geändert": "Données complémentaires de la Schicht modifiées",
+    "Hinweis auf weitere Tage kopiert": "Consigne copiée sur d'autres jours",
     "Schreibrechte geändert": "Droits d'écriture modifiés",
     "Schuldfrage entschieden": "Question de responsabilité tranchée",
     "Schulung angelegt": "Formation créée",
@@ -7420,6 +7448,29 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push désactivé sur cet appareil",
   },
   "en": {
+  // 29.09.2026 — update 2 and update 1, mission B4: the wiring in the screen.
+    "Dispo-Import": "Dispo import",
+    "Zellen übernommen": "cells taken over",
+    "Monat abgeschlossen — keine Änderung möglich": "Month closed — no change possible",
+    "Hinweis kopiert": "Note copied",
+    "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.": "No additional details — contacts, notes, briefing and ownership are still open.",
+    "Kritischer Hinweis": "Critical note",
+    "Maßnahme ist nicht von Josan": "The measure is not Josan's",
+    "Fremd": "External",
+    "Einweisung ist Pflicht und noch nicht erfolgt": "The briefing is mandatory and has not yet taken place",
+    "Einweisung offen": "Briefing open",
+    "Aus dem Import vorgeschlagen — bitte bestätigen": "Suggested by the import — please confirm",
+    "Zu klären": "To clarify",
+    "Notizen": "Notes",
+    "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht": "Contacts, notes, briefing, ownership, SiPla and documents for this shift",
+    "Schicht-Details": "Shift details",
+    "Gültig ab": "Valid from",
+    "nicht in Kraft": "not in force",
+    "Kombination entfernen": "Remove combination",
+    "Kombination hinzufügen": "Add combination",
+    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Order matters: SAS/BE and BE/SAS are not the same. An empty list means no combination — not the default.",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINATIONS — AN OWN CODE FOR A PAIR",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "A pair can be given its own three-digit code, for example 302 for SAS/BE. The code appears in the planning menu and in the exports; pay still follows the first function. If the code is already a function, the collision is named here — the existing function is left untouched.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Original text",
@@ -9936,6 +9987,8 @@ export default {
     "Schicht geändert": "Shift changed",
     "Status der Schicht geändert": "Shift status changed",
     "Schicht zugewiesen": "Shift assigned",
+    "Zusatz-Angaben der Schicht geändert": "Additional shift details changed",
+    "Hinweis auf weitere Tage kopiert": "Note copied to further days",
     "Schreibrechte geändert": "Write permissions changed",
     "Schuldfrage entschieden": "Question of fault decided",
     "Schulung angelegt": "Training created",
@@ -14833,6 +14886,29 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Push turned off for this device",
   },
   "tr": {
+  // 29.09.2026 — update 2 ve update 1, görev B4.
+    "Dispo-Import": "Dispo içe aktarma",
+    "Zellen übernommen": "hücre alındı",
+    "Monat abgeschlossen — keine Änderung möglich": "Ay kapatıldı — değişiklik mümkün değil",
+    "Hinweis kopiert": "Not kopyalandı",
+    "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.": "Ek bilgi yok — kişiler, notlar, eğitim ve mülkiyet hâlâ açık.",
+    "Kritischer Hinweis": "Kritik not",
+    "Maßnahme ist nicht von Josan": "Bu tedbir Josan'a ait değil",
+    "Fremd": "Yabancı",
+    "Einweisung ist Pflicht und noch nicht erfolgt": "Eğitim zorunlu ve henüz yapılmadı",
+    "Einweisung offen": "Eğitim açık",
+    "Aus dem Import vorgeschlagen — bitte bestätigen": "İçe aktarmadan önerildi — lütfen onaylayın",
+    "Zu klären": "Açıklanacak",
+    "Notizen": "Notlar",
+    "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht": "Bu vardiyanın kişileri, notları, eğitimi, mülkiyeti, SiPla ve belgeleri",
+    "Schicht-Details": "Vardiya ayrıntıları",
+    "Gültig ab": "Geçerlilik başlangıcı",
+    "nicht in Kraft": "yürürlükte değil",
+    "Kombination entfernen": "Kombinasyonu kaldır",
+    "Kombination hinzufügen": "Kombinasyon ekle",
+    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Sıra önemlidir: SAS/BE ile BE/SAS aynı değildir. Boş liste kombinasyon yok demektir — varsayılan değil.",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "KOMBİNASYONLAR — BİR ÇİFT İÇİN KENDİ KODU",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Bir çift kendi üç haneli kodunu alabilir, örneğin SAS/BE için 302. Kod plan menüsünde ve dışa aktarmalarda görünür; ücret yine ilk fonksiyona göre ödenir. Kod zaten bir fonksiyonsa çakışma burada belirtilir — mevcut fonksiyona dokunulmaz.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Özgün metin",
@@ -17349,6 +17425,8 @@ export default {
     "Schicht geändert": "Vardiya değiştirildi",
     "Status der Schicht geändert": "Vardiya durumu değiştirildi",
     "Schicht zugewiesen": "Vardiya atandı",
+    "Zusatz-Angaben der Schicht geändert": "Vardiyanın ek bilgileri değiştirildi",
+    "Hinweis auf weitere Tage kopiert": "Not başka günlere kopyalandı",
     "Schreibrechte geändert": "Yazma hakları değiştirildi",
     "Schuldfrage entschieden": "Kusur sorusu karara bağlandı",
     "Schulung angelegt": "Eğitim oluşturuldu",
@@ -22246,6 +22324,29 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Bu cihazda anlık bildirim kapatıldı",
   },
   "pl": {
+  // 29.09.2026 — update 2 i update 1, misja B4.
+    "Dispo-Import": "Import Dispo",
+    "Zellen übernommen": "komórek przejęto",
+    "Monat abgeschlossen — keine Änderung möglich": "Miesiąc zamknięty — zmiana niemożliwa",
+    "Hinweis kopiert": "Wskazówka skopiowana",
+    "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.": "Brak danych dodatkowych — kontakty, wskazówki, instruktaż i własność pozostają otwarte.",
+    "Kritischer Hinweis": "Wskazówka krytyczna",
+    "Maßnahme ist nicht von Josan": "Działanie nie należy do Josan",
+    "Fremd": "Obce",
+    "Einweisung ist Pflicht und noch nicht erfolgt": "Instruktaż jest obowiązkowy i jeszcze się nie odbył",
+    "Einweisung offen": "Instruktaż otwarty",
+    "Aus dem Import vorgeschlagen — bitte bestätigen": "Zaproponowano przy imporcie — proszę potwierdzić",
+    "Zu klären": "Do wyjaśnienia",
+    "Notizen": "Notatki",
+    "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht": "Kontakty, wskazówki, instruktaż, własność, SiPla i dokumenty tej zmiany",
+    "Schicht-Details": "Szczegóły zmiany",
+    "Gültig ab": "Obowiązuje od",
+    "nicht in Kraft": "nie obowiązuje",
+    "Kombination entfernen": "Usuń kombinację",
+    "Kombination hinzufügen": "Dodaj kombinację",
+    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Kolejność ma znaczenie: SAS/BE i BE/SAS to nie to samo. Pusta lista oznacza brak kombinacji — a nie standard.",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "KOMBINACJE — WŁASNY KOD DLA PARY",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Para może otrzymać własny trzycyfrowy kod, na przykład 302 dla SAS/BE. Kod pojawia się w menu planu i w eksportach; wynagrodzenie nadal idzie za pierwszą funkcją. Jeśli kod jest już funkcją, kolizja jest tu nazwana — istniejąca funkcja pozostaje nienaruszona.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Tekst oryginalny",
@@ -24762,6 +24863,8 @@ export default {
     "Schicht geändert": "Zmieniono zmianę",
     "Status der Schicht geändert": "Zmieniono status zmiany",
     "Schicht zugewiesen": "Przydzielono zmianę",
+    "Zusatz-Angaben der Schicht geändert": "Zmieniono dane dodatkowe zmiany",
+    "Hinweis auf weitere Tage kopiert": "Wskazówkę skopiowano na kolejne dni",
     "Schreibrechte geändert": "Zmieniono prawa zapisu",
     "Schuldfrage entschieden": "Rozstrzygnięto kwestię winy",
     "Schulung angelegt": "Utworzono szkolenie",
@@ -29493,7 +29596,13 @@ export default {
     "Was am häufigsten fehlt — wenn derselbe Punkt immer wiederkehrt, ist es kein Vergessen, sondern eine Lücke im Ablauf.": "Czego brakuje najczęściej — jeśli ten sam punkt wraca, to nie zapomnienie, lecz luka w procesie.",
     "Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte.": "Praca ponad uzgodnienia — to, co tu widnieje, nie jest jeszcze aneksem: to sygnał, że może być potrzebny.",
     "gemessen": "zmierzone",
-    "Hinweis": "wskazowka",
+    // 29.09.2026, mission B4 — « wskazowka » s'écrit « wskazówka ». Le mot nu
+    // dormait ici depuis toujours ; il n'était pas VU parce qu'aucune autre
+    // valeur polonaise ne portait son jumeau accentué. Les textes du Zusatz
+    // l'ont posé (« Wskazówka skopiowana »), et la digue du n°337 a nommé le
+    // mot nu sur-le-champ. On corrige la faute plutôt que de relever le
+    // plafond : le plafond compte ce qui reste dû, il n'autorise rien.
+    "Hinweis": "wskazówka",
     "Qualität": "Jakość",
     "Was am Dokument selbst nicht stimmt. Ein gedrehtes Blatt oder eine unsichere Texterkennung bleibt brauchbar — eine fehlende Seite nicht.": "Co jest nie tak z samym dokumentem. Obrócona strona lub niepewne rozpoznanie tekstu pozostaje użyteczne — brakująca strona nie.",
     "nicht verwendbar": "nie do użycia",
@@ -29660,6 +29769,29 @@ export default {
     "Push auf diesem Gerät ausgeschaltet": "Wyłączono push na tym urządzeniu",
   },
   "ro": {
+  // 29.09.2026 — update 2 și update 1, misiunea B4.
+    "Dispo-Import": "Import Dispo",
+    "Zellen übernommen": "celule preluate",
+    "Monat abgeschlossen — keine Änderung möglich": "Luna este închisă — nicio modificare posibilă",
+    "Hinweis kopiert": "Indicație copiată",
+    "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.": "Nicio informație suplimentară — contactele, indicațiile, instruirea și proprietatea rămân deschise.",
+    "Kritischer Hinweis": "Indicație critică",
+    "Maßnahme ist nicht von Josan": "Măsura nu aparține Josan",
+    "Fremd": "Extern",
+    "Einweisung ist Pflicht und noch nicht erfolgt": "Instruirea este obligatorie și nu a avut încă loc",
+    "Einweisung offen": "Instruire deschisă",
+    "Aus dem Import vorgeschlagen — bitte bestätigen": "Propus de import — vă rugăm să confirmați",
+    "Zu klären": "De clarificat",
+    "Notizen": "Notițe",
+    "Kontakte, Hinweise, Einweisung, Eigentum, SiPla und Unterlagen dieser Schicht": "Contactele, indicațiile, instruirea, proprietatea, SiPla și documentele acestei ture",
+    "Schicht-Details": "Detaliile turei",
+    "Gültig ab": "Valabil de la",
+    "nicht in Kraft": "nu este în vigoare",
+    "Kombination entfernen": "Elimină combinația",
+    "Kombination hinzufügen": "Adaugă combinație",
+    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Ordinea contează: SAS/BE și BE/SAS nu sunt același lucru. O listă goală înseamnă nicio combinație — nu standardul.",
+    "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINAȚII — UN COD PROPRIU PENTRU O PERECHE",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "O pereche poate primi propriul cod din trei cifre, de exemplu 302 pentru SAS/BE. Codul apare în meniul planului și în exporturi; plata urmează în continuare prima funcție. Dacă acel cod este deja o funcție, coliziunea este numită aici — funcția existentă rămâne neatinsă.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Text original",
@@ -32176,6 +32308,8 @@ export default {
     "Schicht geändert": "Tură modificată",
     "Status der Schicht geändert": "Status tură modificat",
     "Schicht zugewiesen": "Tură atribuită",
+    "Zusatz-Angaben der Schicht geändert": "Datele suplimentare ale turei au fost modificate",
+    "Hinweis auf weitere Tage kopiert": "Indicație copiată pe alte zile",
     "Schreibrechte geändert": "Drepturi de scriere modificate",
     "Schuldfrage entschieden": "Chestiunea vinovăției decisă",
     "Schulung angelegt": "Instruire creată",

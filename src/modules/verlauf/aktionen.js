@@ -483,6 +483,15 @@ export const AKTION_LABEL = {
   schicht_geloescht: "Schicht gelöscht",
   schicht_status_geaendert: "Status der Schicht geändert",
   schicht_zugewiesen: "Schicht zugewiesen",
+  // Update 2 · 29.09.2026 (clause 219) — les Zusatz-Angaben d'une cellule de
+  // jour : contacts, consignes, Einweisung, propriété de la mesure. La ligne
+  // porte les COMPTES et l'état, jamais les textes : une consigne peut nommer
+  // une personne et son téléphone, et le Verlauf se lit par des profils qui
+  // n'ont pas à les voir.
+  schicht_zusatz_geaendert: "Zusatz-Angaben der Schicht geändert",
+  // La copie d'une consigne sur d'autres jours est un acte À PART : elle
+  // touche d'autres cellules que celle qu'on avait sous les yeux.
+  schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
   schreibrechte_geaendert: "Schreibrechte geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",

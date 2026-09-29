@@ -12,7 +12,7 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js";
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
-import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN } from "../../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
@@ -448,6 +448,22 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
                     ============================================================ */}
                 {n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt &&
                   <div className="hint">{tt("Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.")}</div>}
+                {/* ============================================================
+                    UPDATE 1 · 29.09.2026 (clause 219) — LA RÈGLE DE LA
+                    COMBINAISON, SUR LE NACHWEIS.
+
+                    « La règle de paie de la fonction primaire reste jusqu'à
+                    décision explicite ; elle s'affiche sur le bulletin et le
+                    Nachweis. » Ce document part au Mitarbeiter et au
+                    Steuerberater : celui qui lit « 302 SAS/BE » dans le plan
+                    doit trouver ici pourquoi la seconde fonction n'apparaît
+                    dans aucune ligne d'argent.
+
+                    Elle ne s'affiche que si la maison a réglé une combinaison
+                    ACTIVE (`kombiLohnHinweis` rend "" sinon) — un document ne
+                    porte pas une règle qui ne s'applique à personne.
+                    ============================================================ */}
+                {kombiLohnHinweis(sd) && <div className="hint">{tt(kombiLohnHinweis(sd))}</div>}
               </div>
               <div className="ln-panel" style={{ flex: "0 1 260px" }}>
                 <div className="ln-panel-t">{tt("AZK")}</div>

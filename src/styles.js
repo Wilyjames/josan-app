@@ -746,6 +746,14 @@ td.r,th.r{white-space:nowrap}
 .prof-row span{color:${C.slate};font-weight:600}
 .modal-bg{position:fixed;inset:0;background:rgba(16,19,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;backdrop-filter:blur(3px);padding:14px;box-sizing:border-box}
 .modal{background:#fff;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:flIn .26s cubic-bezier(.2,.9,.3,1.15)}
+/* UPDATE 2 · 29.09.2026 (clause 219) — LA SEULE RÈGLE DE STYLE DE LA MISSION B4.
+   Le panneau de Schicht et l'aperçu d'import portent des tableaux et des
+   champs longs ; 520 px les coupait en colonnes d'un mot. Seule max-width
+   change : le width:100% d'au-dessus garde la pleine largeur du téléphone,
+   et .modal-bg garde sa gouttière de 14 px — sous 430 px rien ne déborde,
+   parce qu'aucune largeur EN PIXELS n'est imposée ici.
+   (Aucun accent grave dans ce fichier : il refermerait le gabarit.) */
+.modal.modal-weit{max-width:880px}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-xl)}
 .modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:${C.slate};line-height:1}

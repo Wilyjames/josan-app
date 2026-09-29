@@ -134,7 +134,26 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
   it("les trois portes sont importées depuis leur module", () => {
     expect(APP).toContain("nachDuplikationReindexieren,");
     expect(APP).toContain("DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER }");
-    expect(APP).toMatch(/blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige \} from "\.\.\/lib\/woche\.js"/);
+    // ============================================================
+    //  29.09.2026, MISSION B4 — LA FIN DE LIGNE N'EST PLUS ÉPINGLÉE.
+    //
+    //  Le motif exigeait que `matAnzeige` soit le DERNIER nom avant
+    //  `} from "../lib/woche.js"`. L'update 2 (clause 219) ajoute deux portes
+    //  au même import — `zusatzZusammenfassen` et `zusatzLeer`, le résumé du
+    //  Zusatz d'une cellule et la règle qui l'efface quand il est vide. Rien
+    //  de ce que A5 mesure ne change : les cinq noms de la phase A viennent
+    //  toujours de `lib/woche.js`, et c'est CELA la règle — l'écran n'a qu'une
+    //  porte à connaître. Une assertion qui interdit d'ajouter un nom à un
+    //  import n'épingle pas une règle, elle épingle une virgule.
+    //
+    //  On garde donc l'exigence, dans les deux sens : les cinq noms sont là,
+    //  ET ils sont sur la ligne qui vient de `lib/woche.js`.
+    // ============================================================
+    expect(APP).toMatch(/blockMitNeuenSids, wocheMitNeuenSids, istAtws, matNormalisieren, matAnzeige[\s\S]{0,600}?\} from "\.\.\/lib\/woche\.js"/);
+    // Et la règle des Box ne se prend PAS à sa source directe : l'écran passe
+    // par `lib/woche.js`, jamais par `lib/atws.js`. Deux portes pour une règle
+    // finissent toujours par diverger — c'est le motif de `leererTag`.
+    expect(APP).not.toContain('from "../lib/atws.js"');
   });
 
   it("la duplication pose des identités neuves et réindexe les magasins", () => {
