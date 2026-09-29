@@ -491,6 +491,44 @@ export function planZusammenfuehren(basis, meins, server) {
 }
 
 /**
+ * OÙ un conflit se trouve, en STRUCTURE et jamais en mots : l'écran seul sait
+ * nommer un Kasten et traduire un champ. Rend `{ art, bi, d, zeile, position,
+ * feld }` — les cases sans objet valent `null`, jamais `0` par défaut.
+ *
+ *  art : "woche" | "reihenfolge" | "kasten" | "kastenfeld" | "titel"
+ *      | "tag" | "zusatz" | "zeile" | "zelle" | "material" | "unbekannt"
+ */
+export function konfliktOrt(pfad) {
+  const leer = { art: "unbekannt", bi: null, d: null, zeile: null, position: null, feld: null };
+  const p = String(pfad || "");
+  if (!p) return leer;
+  if (p === PFAD_REIHENFOLGE) return { ...leer, art: "reihenfolge" };
+  if (p === "tag" || p === "monday") return { ...leer, art: "woche", feld: p };
+  const t = p.split(".");
+  if (t[0] !== "blocks" || !/^\d+$/.test(t[1] || "")) return leer;
+  const bi = Number(t[1]);
+  if (t.length === 2) return { ...leer, art: "kasten", bi };
+  if (t[2] === "addr" || t[2] === "rechnr") return { ...leer, art: "kastenfeld", bi, feld: t[2] };
+  if (t[2] === "titles") return { ...leer, art: "titel", bi, d: Number(t[3]) };
+  if (t[2] === "days" && /^\d+$/.test(t[3] || "")) {
+    const d = Number(t[3]);
+    if (t[4] === "z") return { ...leer, art: "zusatz", bi, d, feld: t.slice(5).join(".") || "z" };
+    return { ...leer, art: "tag", bi, d, feld: t[4] || null };
+  }
+  if (t[2] === "pers" && /^\d+$/.test(t[3] || "")) {
+    const zeile = Number(t[3]);
+    if (t[4] === "perDay" && /^\d+$/.test(t[5] || "")) {
+      return { ...leer, art: "zelle", bi, d: Number(t[5]), zeile, feld: t[6] || null };
+    }
+    return { ...leer, art: "zeile", bi, zeile };
+  }
+  if (t[2] === "mat" && /^\d+$/.test(t[3] || "")) {
+    return { ...leer, art: "material", bi, position: Number(t[3]), feld: t[4] || null };
+  }
+  return leer;
+}
+
+/**
  * Applique UNE décision de conflit sur une semaine : reposer MA valeur au
  * chemin que le conflit nomme. Pure, et volontairement étroite — elle ne
  * connaît que les chemins que `planZusammenfuehren` fabrique.

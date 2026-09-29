@@ -619,14 +619,13 @@ function basisZurueck(tag, week) {
 /** Qui plante ce tag en ce moment, d'après le magasin — les entrées périmées
  *  ne sont jamais rendues. Fonction pure sur l'objet lu, pour le banc. */
 export function praesenzLebend(roh, jetzt = Date.now()) {
-  const raus = [];
-  for (const [sz, e] of Object.entries(roh && typeof roh === "object" ? roh : {})) {
-    if (!e || typeof e !== "object") continue;
-    const bis = Number(e.bis) || 0;
-    if (bis <= jetzt) continue;
-    raus.push({ sitzung: sz, name: String(e.name || ""), kasten: String(e.kasten || ""), seit: e.seit || null });
-  }
-  return raus.sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")));
+  return Object.entries(roh && typeof roh === "object" ? roh : {})
+    .filter(([, e]) => e && typeof e === "object" && (Number(e.bis) || 0) > jetzt)
+    .map(([sz, e]) => ({
+      sitzung: sz, name: String(e.name || ""),
+      kasten: String(e.kasten || ""), seit: e.seit || null,
+    }))
+    .sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")));
 }
 
 const _planungRepositoryRoh = {
@@ -743,10 +742,13 @@ const _planungRepositoryRoh = {
   // ------------------------------------------------------------
   async planKonfliktWahlSetzen(tag, pfad, wahl, grund) {
     const offen = _konflikte.get(tag) || [];
-    const k = offen.find((x) => x && x.pfad === pfad);
+    // L'ADRESSE STABLE D'UN CONFLIT, C'EST SON CHEMIN : deux réponses au même
+    // conflit ne peuvent pas s'empiler, la seconde ne le trouve plus.
+    const wo = offen.findIndex((x) => x && x.pfad === pfad);
     // Un conflit qu'on ne connaît pas ne se tranche pas à l'aveugle — et le
     // second clic sur le même bouton retrouve exactement ce refus-là.
-    if (!k) return { gesetzt: false, grund: "unbekannter Pfad" };
+    if (wo < 0) return { gesetzt: false, grund: "unbekannter Pfad" };
+    const k = offen[wo];
     const bleibt = offen.filter((x) => x && x.pfad !== pfad);
     if (wahl !== "meins") {
       _konflikte.set(tag, bleibt);

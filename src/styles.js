@@ -9164,4 +9164,74 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* ============================================================
+   == ANKER-W2-PLANKONFLIKTE == LA QUESTION QUE LA FUSION NE TRANCHE PAS,
+   ET LA PASTILLE DE QUI PLANTE EN MEME TEMPS.
+   29.09.2026 — clause 241 (2) du Wortlaut, mission W2.
+
+   DEUX PIECES, ET AUCUNE COULEUR EN DUR. Tout vient des jetons de P0
+   (--flaeche, --tinte, --linie, --tx-muted, --st-*, --sp-*, --r-*, --t-*,
+   --tap, --lese). Le theme sombre suit sans qu une seule regle sombre soit
+   ecrite ici : c est le role du jeton, et c est la charte 4B.
+
+   LE RENDU EST UNE EXIGENCE (clause 228). Sur ordinateur, les deux cotes
+   d un conflit sont COTE A COTE, parce que c est une comparaison et qu une
+   comparaison se lit d un regard. Sous 430 px ils passent l un sous
+   l autre, en une colonne, cibles de 44 px, sans defilement horizontal :
+   un mot trop long se coupe (overflow-wrap) au lieu de pousser la boite.
+
+   UNE PASTILLE DE STATUT SE LIT DANS SA PASTILLE : .wchip porte deja ses
+   dix jetons, ce bloc ne repeint aucun statut et ne colore aucun bouton.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.pk-wrap{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pk-kopf{flex-wrap:wrap;gap:var(--sp-2)}
+.pk-titel{min-width:0;overflow-wrap:break-word}
+.pk-erklaerung{margin:0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.pk-leer{margin:0}
+.pk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pk-fall{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.pk-ort{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.pk-feld{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.pk-wo{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word;min-width:0}
+/* Les deux cotes : une comparaison, donc une grille de deux colonnes egales
+   qui ne descend jamais sous la largeur lisible d une valeur. */
+.pk-seiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-3);min-width:0}
+.pk-seite{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche)}
+.pk-quelle{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.pk-wert{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word;word-break:break-word}
+.pk-knopf{margin-top:auto;min-height:var(--tap);justify-content:center}
+.pk-gespeichert{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.pk-fehler{margin:0}
+.pk-fuss{margin-top:0}
+/* -- LA PASTILLE DE PRESENCE. Discrete a cote du nom du Kasten : elle
+      informe, elle ne reclame rien. Le point vit a l interieur de la
+      pastille et prend sa couleur, donc le theme sombre le suit. -- */
+.pp-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);
+ min-width:0;vertical-align:middle}
+.pp-chip{display:inline-flex;align-items:center;gap:var(--sp-1);max-width:14ch}
+.pp-punkt{flex:0 0 auto;width:7px;height:7px;border-radius:var(--r-voll);
+ background:currentColor}
+.pp-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){
+ /* Une colonne, et le pied d actions prend toute la largeur au pouce. */
+ .pk-seiten{grid-template-columns:1fr}
+ .pk-fall{padding:var(--sp-2)}
+ .pk-fuss .pk-knopf{width:100%}
+ .pp-chip{max-width:10ch}
+}
 `;
