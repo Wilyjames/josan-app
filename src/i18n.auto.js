@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Ce jour n'écrit aucune heure de bureau — le justificatif le porte comme absence.",
     // 29.09.2026 — UPDATE 17 BIS (Wortlaut 227) : le Büro-Kalender,
     // la saisie par exception. Un refus qui reste allemand ne se corrige
     // pas : celui qui le lit ne sait pas ce qu'on lui demande.
@@ -7903,6 +7904,7 @@ export default {
     "Zweitfunktion": "Seconde fonction",
   },
   "en": {
+    "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "This day writes no office hours — the statement carries it as an absence.",
     // 29.09.2026 — UPDATE 17 BIS (Wortlaut 227) : le Büro-Kalender,
     // la saisie par exception. Un refus qui reste allemand ne se corrige
     // pas : celui qui le lit ne sait pas ce qu'on lui demande.
@@ -15796,6 +15798,7 @@ export default {
     "Zweitfunktion": "Second function",
   },
   "tr": {
+    "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Bu gün hiçbir büro saati yazmaz — belge onu devamsızlık olarak taşır.",
     // 29.09.2026 — UPDATE 17 BIS (Wortlaut 227) : le Büro-Kalender,
     // la saisie par exception. Un refus qui reste allemand ne se corrige
     // pas : celui qui le lit ne sait pas ce qu'on lui demande.
@@ -23689,6 +23692,7 @@ export default {
     "Zweitfunktion": "İkinci görev",
   },
   "pl": {
+    "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Ten dzień nie zapisuje godzin biurowych — zestawienie ujmuje go jako nieobecność.",
     // 29.09.2026 — UPDATE 17 BIS (Wortlaut 227) : le Büro-Kalender,
     // la saisie par exception. Un refus qui reste allemand ne se corrige
     // pas : celui qui le lit ne sait pas ce qu'on lui demande.
@@ -31589,6 +31593,7 @@ export default {
     "Zweitfunktion": "Druga funkcja",
   },
   "ro": {
+    "Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.": "Această zi nu scrie nicio oră de birou — documentul o poartă ca absență.",
     // 29.09.2026 — UPDATE 17 BIS (Wortlaut 227) : le Büro-Kalender,
     // la saisie par exception. Un refus qui reste allemand ne se corrige
     // pas : celui qui le lit ne sait pas ce qu'on lui demande.

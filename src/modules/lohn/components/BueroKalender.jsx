@@ -62,7 +62,7 @@ const TON = {
 
 export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   geschlossen = false, darfBuchen = true, wer = "Lohnbüro", toast }) {
-  const [maId, setMaId] = useState("");
+  const [maWahl, setMaWahl] = useState("");
   // Les clics de la session : `{ [datum]: { art, halb, grund } }`. Une case
   // absente de cet objet vaut sa PROPOSITION — retirer une exception, c'est
   // retirer sa clé, et c'est l'annulation dans la session.
@@ -77,6 +77,15 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   const antraege = Array.isArray(antraegeQ.data) ? antraegeQ.data : null;
 
   const mitarbeiter = useMemo(() => (sd && sd.mitarbeiter) || [], [sd]);
+  // Quand UNE SEULE personne porte des Büro-Konditionen, il n'y a pas de
+  // choix à faire : l'écran s'ouvre sur elle. À deux, il ne devine plus —
+  // deviner reviendrait à montrer le mois de quelqu'un qu'on n'a pas nommé.
+  // Valeur DÉRIVÉE et non un état initial : `bkonfig` qui change se voit.
+  const maId = useMemo(() => {
+    if (maWahl) return maWahl;
+    const mit = mitarbeiter.filter((m) => bkonfig[m.id]);
+    return mit.length === 1 ? mit[0].id : "";
+  }, [maWahl, mitarbeiter, bkonfig]);
   const ma = useMemo(() => mitarbeiter.find((m) => m.id === maId) || null, [mitarbeiter, maId]);
   const feiertage = useMemo(() => (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [], [sd]);
 
@@ -209,7 +218,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
           <span className="bk-kopf-s">{tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}</span>
         </div>
         <div className="bk-kopf-a">
-          <select className="inp bk-ma" value={maId} onChange={(e) => { setMaId(e.target.value); zurueck(); }}
+          <select className="inp bk-ma" value={maId} onChange={(e) => { setMaWahl(e.target.value); zurueck(); }}
             aria-label={tt("Mitarbeiter")}>
             <option value="">{tt("— Mitarbeiter —")}</option>
             {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
@@ -266,10 +275,19 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
               const ton = TON[t.art] || "slate";
               const eigen = klicks[t.datum];
               const gesperrt = !!sperrgrund || !!(t.bestehend && t.bestehend.length) || !t.werktag;
+              // Le title porte d'abord le REFUS quand il y en a un (S38), et à
+              // défaut l'explication d'une case qui n'écrit rien : « 0 h » sur
+              // un jour férié pourrait laisser croire qu'il n'est pas payé,
+              // alors qu'il l'est — par le bulletin, jamais par une heure de
+              // bureau (n°143, n°272). Une case qui ne dit pas cela ment par
+              // omission au moment où l'on décide.
               const warum = sperrgrund
                 || (t.bestehend && t.bestehend.length
                   ? tt("Dieser Tag ist von Hand erfasst — der Kalender überschreibt ihn nicht.")
-                  : !t.werktag ? tt("Ein freier Tag trägt keine Ausnahme") : "");
+                  : !t.werktag ? tt("Ein freier Tag trägt keine Ausnahme")
+                    : (t.art !== "nach_vertrag" && !t.halb)
+                      ? tt("Dieser Tag schreibt keine Bürostunden — der Nachweis führt ihn als Abwesenheit.")
+                      : "");
               const quelleText = QUELLE_LABEL[t.quelle] ? tt(QUELLE_LABEL[t.quelle]) : "";
               return (
                 <button key={t.datum} type="button" role="gridcell" tabIndex={-1}
