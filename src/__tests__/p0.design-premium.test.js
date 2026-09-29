@@ -202,10 +202,18 @@ describe("UNIT · les jetons : ils existent, ils ne renomment rien, et la palett
       expect(R.jeton("--card", thema), "--card / --flaeche, " + thema).toBe(R.jeton("--flaeche", thema));
       expect(R.jeton("--green", thema), "--green / --st-ok, " + thema).toBe(R.jeton("--st-ok", thema));
     }
-    // --akzent-tx cite --tx-gold en clair : l or qui porte du TEXTE est
-    // celui que la feuille employait deja.
-    expect(R.jeton("--akzent-tx", "hell")).toBe("var(--tx-gold)");
+    // --akzent-tx VAUT --tx-gold en clair : l or qui porte du TEXTE est
+    // celui que la feuille employait deja. Il l ECRIT au lieu de le citer,
+    // parce que la garde de la charte 4B veut qu aucune declaration autre
+    // qu un color: ne cite un jeton de texte. L egalite se prouve donc
+    // ici, et cette ligne EST la raison pour laquelle le renvoi manque.
+    expect(R.jeton("--akzent-tx", "hell")).toBe(R.jeton("--tx-gold", "hell"));
     expect(R.jeton("--tx-gold", "hell")).toBe("#6F5926");
+    // Et aucune declaration du bloc ne cite un jeton de texte ailleurs que
+    // dans un color: — le temoin de la garde de la maison, chez nous.
+    for (const m of ohneKommentare(BLOC).matchAll(/([\w-]+)\s*:\s*[^;}]*var\(--tx-(?:body|muted|gold)\)/g)) {
+      expect(m[1].toLowerCase(), "un jeton de texte peint autre chose que du texte : " + m[0]).toBe("color");
+    }
   });
 
   it("la palette CLAIRE ne bouge pas : chaque jeton de role clair est une couleur de C", () => {
@@ -213,7 +221,11 @@ describe("UNIT · les jetons : ils existent, ils ne renomment rien, et la palett
     // deja employee par .btn-prim et par la pastille du jour courant) et
     // le lisere fort (#E2D9C8, deja employe par .btn-ghost). Le bleu pale
     // de la pastille d information (#E7EEF6) vient lui aussi de la feuille.
-    const AUS_DER_FEDER = new Set(["#221A08", "#E2D9C8", "#E7EEF6"]);
+    // #6F5926 est la quatrieme : c est --tx-gold, l or qui porte du texte,
+    // deja employe par la feuille ; --akzent-tx l ecrit au lieu de le citer
+    // pour ne pas faire peindre un jeton de texte par autre chose qu un
+    // color: (garde de la charte 4B).
+    const AUS_DER_FEDER = new Set(["#221A08", "#E2D9C8", "#E7EEF6", "#6F5926"]);
     const palette = new Set(Object.values(C).map((v) => String(v).toUpperCase()));
     const fremd = [];
     for (const nom of ROLLEN) {
@@ -815,5 +827,82 @@ describe("KETTE · l onglet LNW porte bien la chaine que P0 vient de declarer", 
   it(".ln-warn est bien rendu par le Baustellen-Postfach, et comme une alerte", () => {
     const pf = lire("modules/dateien/components/BaustellenPostfach.jsx");
     expect(pf).toMatch(/className="ln-warn" role="alert"/);
+  });
+});
+
+// ============================================================
+//  KETTE · LE DOCUMENT EST TENU PAR LA FEUILLE, PAS PAR LA MEMOIRE.
+//
+//  POURQUOI CE DERNIER ETAGE. docs/DESIGN-PREMIUM.md ENONCE des valeurs :
+//  vingt-quatre jetons dans deux themes, six tailles, sept espacements,
+//  un plafond de !important. Un document qui enonce un chiffre que
+//  personne ne remesure devient faux en silence le jour ou la feuille
+//  bouge, et il est alors PIRE que pas de document : on le croit.
+//  Ce bloc relit donc le document lui-meme et compare chaque valeur
+//  qu il annonce a celle que la feuille rend vraiment.
+// ============================================================
+describe("KETTE · docs/DESIGN-PREMIUM.md dit la feuille, et rien d autre", () => {
+  const DOC = fs.readFileSync(path.resolve(process.cwd(), "docs", "DESIGN-PREMIUM.md"), "utf8");
+
+  it("le document existe et porte ses onze sections", () => {
+    expect(DOC.length, "document trop court pour etre le langage de la maison").toBeGreaterThan(9000);
+    for (let n = 0; n <= 11; n++) {
+      expect(DOC, "section " + n + " absente").toMatch(new RegExp("^## " + n + "\\.", "m"));
+    }
+  });
+
+  it("chaque jeton de role annonce par le tableau du document vaut bien cela dans la feuille", () => {
+    // Les lignes de la forme : | `--x` | `#AAA` | `#BBB` | texte |
+    const lignes = [...DOC.matchAll(/^\|\s*`(--[\w-]+)`\s*\|\s*`(#[0-9A-Fa-f]{6})`\s*\|\s*`(#[0-9A-Fa-f]{6})`\s*\|/gm)];
+    expect(lignes.length, "le tableau des roles a disparu du document").toBeGreaterThanOrEqual(14);
+    const faux = [];
+    for (const [, nom, hell, dunkel] of lignes) {
+      const h = farbe(nom, "hell");
+      const d = farbe(nom, "dunkel");
+      if (String(h).toUpperCase() !== hell.toUpperCase()) faux.push(nom + " clair : dit " + hell + ", rend " + h);
+      if (String(d).toUpperCase() !== dunkel.toUpperCase()) faux.push(nom + " sombre : dit " + dunkel + ", rend " + d);
+    }
+    expect(faux, "le document annonce une couleur que la feuille ne rend pas").toEqual([]);
+  });
+
+  it("les six tailles et les sept espacements annonces sont ceux de la feuille", () => {
+    for (const [jeton, px] of [["--t-display", 22], ["--t-titel", 19], ["--t-kopf", 15],
+      ["--t-text", 13], ["--t-klein", 12], ["--t-mikro", 10]]) {
+      expect(DOC, jeton + " absent du tableau des tailles").toContain("`" + jeton + "`");
+      expect(DOC, jeton + " : le document annonce une autre taille").toMatch(
+        new RegExp("`" + jeton + "`[^\\n]*\\|\\s*" + px + " px\\s*\\|"));
+      const v = FS_SKALA[/^var\((--fs-[\w-]+)\)$/.exec(R.jeton(jeton, "hell"))[1]];
+      expect(parseInt(String(v), 10), jeton + " : la feuille rend " + v).toBe(px);
+    }
+    for (const [jeton, px] of [["--sp-1", 4], ["--sp-2", 8], ["--sp-3", 12], ["--sp-4", 16],
+      ["--sp-5", 24], ["--sp-6", 32], ["--sp-7", 48]]) {
+      expect(R.jeton(jeton, "hell"), jeton).toBe(px + "px");
+      expect(DOC, jeton + " absent du tableau des espacements").toContain("`" + jeton + "`");
+    }
+  });
+
+  it("le plafond de !important annonce par le document est celui qui est tenu", () => {
+    const m = /plafond du sweep est de \*\*(\d+)\*\*/.exec(DOC);
+    expect(m, "le document ne dit plus son plafond").toBeTruthy();
+    const compte = (ohneKommentare(css).match(/!important/g) || []).length;
+    expect(Number(m[1]), "le document annonce un plafond que la feuille ne tient pas").toBe(105);
+    expect(compte, "le plafond est depasse").toBeLessThanOrEqual(105);
+    expect(DOC, "le document annonce un compte qui n est plus le compte")
+      .toContain("tenu exactement à " + compte);
+  });
+
+  it("le document ne promet rien qu un banc ne mesure pas : il dit ce qu il ne peut pas prouver", () => {
+    // Regle de la maison : un banc n est pas un navigateur. Le document doit
+    // le DIRE, sinon il se lira comme une preuve d ecran.
+    expect(DOC).toMatch(/un banc n'est pas un navigateur/i);
+    expect(DOC).toMatch(/ne se mesure pas sans navigateur/i);
+    expect(DOC).toMatch(/P4/);
+  });
+
+  it("le document est ecrit sans tirets longs ni listes a tirets", () => {
+    // Regle de redaction de la maison.
+    expect(DOC.split("—").length - 1, "tiret long dans un document redige").toBe(0);
+    const puces = DOC.split(/\r?\n/).filter((l) => /^\s*-\s/.test(l));
+    expect(puces, "liste a tirets dans un document redige").toEqual([]);
   });
 });

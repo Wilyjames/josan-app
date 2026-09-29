@@ -8575,8 +8575,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    muet. Variables du theme seulement, aucun !important. */
 .lnw-tab{display:flex;flex-direction:column;gap:12px}
 .lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.shell2};color:${C.red};font-size:13px}
-[data-theme=dark] .ln-warn{background:${C.shell3}}
+/* 29.09.2026, P0 : les COULEURS de cette regle sont relevees sur les jetons
+   de statut, sa geometrie est celle que l autre fenetre a posee. Ecrites en
+   dur, elles peignaient un rouge sombre sur un bleu de coque : le resolveur
+   hors ligne lit 2,30:1 en clair et 1,89:1 en sombre, pour un seuil de 4,5.
+   Le texte de l alerte etait illisible dans les deux themes, et la garde de
+   la charte 4B le disait. Sur les jetons : 5,82:1 et 7,63:1. Le 13px allait
+   au meme endroit, hors de l echelle des six tailles. */
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+/* Le jeton bascule deja de lui-meme : cette ligne ne fait plus que le dire. */
+[data-theme=dark] .ln-warn{background:var(--st-gefahr-fl)}
 @media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
 
 /* ===================================================================
@@ -8684,8 +8692,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     que le sweep du 29.09 a releve a l ecran (ecart 2). --akzent peint
     donc des liseres, des filets et des fonds, jamais du texte sur une
     surface pale ; --akzent-tx est l or qui porte du TEXTE, et il vaut en
-    clair le meme --tx-gold que la feuille emploie deja. */
- --akzent-tx:var(--tx-gold);
+    clair la meme valeur que le --tx-gold que la feuille emploie deja.
+    Il l ECRIT au lieu de le citer, et c est voulu : la garde de la charte
+    4B veut qu un jeton de texte ne peigne que du texte, donc qu aucune
+    declaration autre qu un color: ne cite --tx-gold. L egalite des deux
+    valeurs est prouvee au banc plutot que portee par un renvoi. */
+ --akzent-tx:#6F5926;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
@@ -8737,6 +8749,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    retour deja pose pour --tx-body et --tx-muted. */
 @media print{
  :root,[data-theme=dark]{
+  /* Les deux encres de texte que la maison rendait deja au papier sont
+     REPOSEES ici : ce bloc vient apres l autre, et la garde de la charte
+     4B lit le DERNIER retour d impression. Un retour qui ne porterait que
+     les jetons neufs laisserait les anciens au theme de l ecran. */
+  --tx-body:${C.body};--tx-muted:${C.slate};
   --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
   --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
   --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
@@ -8835,11 +8852,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       d origine n est pas retiree — elle appartient a l autre fenetre —,
       ses COULEURS sont relevees ici sur les jetons de statut, ce qui est
       exactement ce que P0 est venu faire. 5,82:1 en clair, 7,63:1 en
-      sombre, prouves au banc sur les valeurs LUES. -- */
-.ln-warn{background:var(--st-gefahr-fl);color:var(--st-gefahr);
- border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
- padding:var(--sp-3);font-size:var(--t-klein);line-height:var(--lh-text)}
-[data-theme=dark] .ln-warn{background:var(--st-gefahr-fl)}
+      sombre, prouves au banc sur les valeurs LUES.
+      NOTE : la correction est faite A LA SOURCE, dans la regle posee plus
+      haut, et non par une regle qui la recouvrirait ici. Recouvrir aurait
+      rendu l ecran juste et laisse la garde de la charte 4B rouge, parce
+      qu elle lit la feuille REGLE PAR REGLE et non la cascade : une regle
+      illisible recouverte reste une regle illisible. Ne reste ici que la
+      ligne de lecture, que la regle d origine n avait pas. -- */
+.ln-warn{line-height:var(--lh-text)}
 /* La selection de la LNW ne deborde jamais de sa colonne au telephone. */
 .lnw-wahl{min-width:0}
 
