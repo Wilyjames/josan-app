@@ -43,6 +43,7 @@ import { clean } from "../../../lib/format.js";
 // règle du 24.07 ET attend la fin du mot pour juger, une seule fois, en disant
 // pourquoi. Il remplace ici les trois champs libres de l'écran.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import { vorschlaegeFiltern } from "../../../lib/feldVorschlaege.js";
 // Le champ de date de la maison : un champ de date natif nu affiche
 // « tt.mm.jjjj » à l'ouvrier (garde agenten-datumfeld).
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -202,8 +203,18 @@ export default function KundenStammdaten({
         <div className="kst-neu">
           <label className="kst-feld">
             <span>{tt("Neuer Kunde")}</span>
+            {/* Wortlaut 249, seconde moitié de la phrase : « et que ca propose
+                le dit nom sur sa liste deroulante ». Ce champ ne criait pas
+                (sa porte est au bouton « Anlegen », pas au `onChange`) — mais
+                il ne proposait rien non plus, et `kundeAnlegenPruefen` refuse
+                un nom déjà pris. Voir le nom APPARAÎTRE pendant la frappe vaut
+                mieux que l'apprendre après coup. */}
             <input value={neuerName} onChange={(e) => setNeuerName(e.target.value)}
+              list="kst-bekannte-namen"
               placeholder={tt("Name des Auftraggebers")} data-testid="kst-neu-name" />
+            <datalist id="kst-bekannte-namen">
+              {vorschlaegeFiltern(namen, neuerName).map((n) => <option key={n} value={n} />)}
+            </datalist>
           </label>
           <button className="btn-ghost" onClick={anlegen} data-testid="kst-neu-ok">{tt("Anlegen")}</button>
         </div>}

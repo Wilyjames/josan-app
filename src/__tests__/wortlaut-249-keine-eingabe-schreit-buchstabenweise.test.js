@@ -39,6 +39,10 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import GeduldigesFeld from "../components/GeduldigesFeld.jsx";
+import { css } from "../styles.js";
 
 import { felderLesen, schreiendeFelder, zeileText, kommentareTilgen, refusiertVorDemSchreiben, definitionen } from "../lib/eingabePorten.js";
 import { zahlUrteil, zahlWert, katalogUrteil, istPraefix } from "../lib/eingabeUrteil.js";
@@ -309,6 +313,58 @@ describe("KETTE — taper un nom entier (Wortlaut 249)", () => {
     expect(z.text).toBe("Fati");                    // la frappe est intouchable
     z = feldSchritt(z, { art: "aussen", wert: "Franck Mustermann", hatFokus: false }, opt);
     expect(z.text).toBe("Franck Mustermann");       // hors frappe, le magasin a raison
+  });
+});
+
+// ============================================================
+//  LE CHAMP RENDU — CE QUE L'ÉCRAN PORTE VRAIMENT
+//
+//  Pas de DOM ici : le rendu est une CHAÎNE (`renderToStaticMarkup`), comme
+//  partout dans cette suite. Ce n'est donc pas une quittance de comportement —
+//  un banc n'est pas un navigateur. C'est la preuve que la forme part bien à
+//  l'écran : l'ancre, le motif du refus, la liste des propositions.
+// ============================================================
+describe("LE CHAMP RENDU — GeduldigesFeld (Wortlaut 249)", () => {
+  it("porte son ancre, son titre d'attente et sa liste de propositions", () => {
+    const html = renderToStaticMarkup(createElement(GeduldigesFeld, {
+      value: "", vorschlaege: ["Franck Mustermann", "Alzey Nord"], ankerName: "essai-249",
+      pruefen: () => "", onCommit: () => {},
+    }));
+    expect(html).toContain('data-anker="essai-249"');
+    expect(html).toContain("<datalist");
+    expect(html).toContain("Franck Mustermann");
+    expect(html).toContain("title=");            // le champ dit QUAND il jugera
+  });
+
+  it("un refus venu du dehors s'écrit SOUS le champ, avec son motif — pas dans une bulle", () => {
+    const html = renderToStaticMarkup(createElement(GeduldigesFeld, {
+      value: "Zzz", refusAussen: "Kein Mitarbeiter mit diesem Namen",
+      pruefen: () => "", onCommit: () => {},
+    }));
+    expect(html).toContain("gf-refus");
+    expect(html).toContain("Kein Mitarbeiter mit diesem Namen");
+    expect(html).toContain('role="alert"');
+    expect(html).toContain('aria-invalid="true"');
+    // le texte tapé reste à l'écran, à côté de la raison
+    expect(html).toContain('value="Zzz"');
+  });
+
+  it("ses deux classes existent dans styles.js, sans couleur en dur ni !important (charte 4B)", () => {
+    // La feuille RENDUE porte des valeurs (`#A2332F`) : elles viennent des
+    // jetons de la maison. La charte 4B porte sur la SOURCE — c'est là qu'une
+    // couleur écrite à la main échappe au thème et au mode sombre.
+    expect(css).toContain(".gf{");
+    expect(css).toContain(".gf-refus{");
+    const quelle = readFileSync(path.join(WURZEL, "src", "styles.js"), "utf8");
+    const von = quelle.indexOf(".gf{display:block");
+    expect(von).toBeGreaterThan(0);
+    const bloc = quelle.slice(von, quelle.indexOf("@media (max-width:430px){.gf-refus", von) + 80);
+    expect(bloc).not.toMatch(/!important/);
+    expect(bloc).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+    expect(bloc).not.toMatch(/\brgba?\(/);
+    // les couleurs viennent des jetons, donc le mode sombre suit sans rien de plus
+    expect(bloc).toContain("${C.red}");
+    expect(bloc).toContain("${C.redSoft}");
   });
 });
 
