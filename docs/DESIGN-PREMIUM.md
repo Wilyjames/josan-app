@@ -256,7 +256,7 @@ Les media queries d'un bloc se posent **en fin de bloc**, après toutes ses règ
 Trois de ces neuf interdits sont des **plafonds** et non des zéros, et c'est délibéré. La maison n'est pas neuve : elle portait déjà ce qu'ils interdisent quand P0 est arrivé. Un interdit qui exigerait zéro tout de suite serait soit faux, soit un prétexte à réécrire six mille lignes d'un geste. Un plafond, lui, se tient dès aujourd'hui et ne monte jamais : le suivant n'entre pas, et l'existant se reprend écran par écran au fil de P1, P2 et P3.
 
 1. Une couleur écrite en dur dans une règle. Elle doit venir d'un jeton. Les déclarations de jetons elles mêmes ont le droit d'écrire une couleur : c'est leur travail. **Plafond**, à reprendre : 1 765 aujourd'hui, les vingt-quatre déclarations de jetons comprises, qui elles sont légitimes.
-2. Un `!important` neuf. **Plafond de 105** déclarations hors commentaires, celui du sweep. Il est tenu exactement à 105 aujourd'hui.
+2. Un `!important` neuf. **Plafond de 103** déclarations hors commentaires. Le sweep en avait compté 105 ; P3 en a retiré deux, et un plafond ne remonte pas derrière celui qui l'a fait descendre. Il est tenu exactement à 103 aujourd'hui. Les deux retirés gouvernaient le menu de la barre latérale : `.side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}` cachait le chevron d'un groupe, et `background:none!important` sur l'en-tête de groupe disait qu'il ne se cliquait pas. La règle 4A.2 veut l'inverse, et un `!important` ne se surcharge que par un autre : les deux se corrigent donc à leur source. Voir la section 12.
 3. Une ombre plus lourde que `--sh-3`.
 4. Un dégradé décoratif **neuf**. La feuille en porte **182** aujourd'hui, sur environ cent trente sélecteurs : `.app-bg` et son pendant sombre, le fond du bouton principal, la barre latérale, les cartes de la matrice du Wochenplan, les héros et les bannières. Deux d'entre eux ne sont pas décoratifs et restent : celui de `.app-bg`, dont `--grund` est la valeur plate qu'on mesure les contrastes contre, et celui de `.btn-prim`, qui est la marque. **Plafond de 182**, et le bloc P0 n'en pose aucun.
 5. Un texte coupé sans son `title`. Le sweep a compté 4 847 occurrences de texte que sa boîte coupe : `wm-name`, le nom de la Baustelle dans la matrice du Wochenplan, en fournit 840 à lui seul, dans une colonne de 40 px pour un texte qui en demande 142.
@@ -301,3 +301,22 @@ Ce qu'il prouve, sur les valeurs **lues** dans la feuille construite : que chaqu
 Ce qu'il ne peut pas prouver, et qui n'est donc **pas** vert tant qu'un œil ne l'a pas vu : un banc n'est pas un navigateur. Il ne rend aucun pixel, il ne connaît pas la largeur d'un glyphe, il ne sait pas si un texte tient dans sa boîte, il ne sait pas si un écran est beau, il ne voit ni la densité réelle ni l'alignement optique. Le résolveur ignore par ailleurs les combinateurs de frères, `~` et `+` : une règle ignorée ne peut que **rater** une mise en forme, jamais en inventer une, donc il peut crier à tort mais ne peut pas taire un défaut.
 
 La preuve d'écran reste due : c'est le sweep premium de P4, à 375, 768 et 1280 px, en clair et en sombre, écran par écran et profil par profil, relu à l'œil avant toute mise en ligne.
+
+## 12. La coque, et pourquoi la barre latérale ne suit pas le thème
+
+Cette section appartient à P3. Elle ne change aucun jeton de P0 : elle en ajoute quatre, tous préfixés `--coque-`, et elle dit la mesure qui les justifie.
+
+La barre latérale est un **navy dans les deux thèmes**. Son dégradé va de `#101722` à `#233350` et ne bascule pas. Une encre qui citerait `--tinte` y serait donc illisible en thème clair, puisque `--tinte` y vaut `#1A2738`, une encre sombre. La même raison vaut pour l'anneau de focus : `--fokus` vaut l'or de la marque `#B0893C` en thème clair, fait pour une surface claire, et il rend 5,56 puis 4,60 puis 3,91 sur les trois arrêts du navy. Il tient le seuil de 3 d'un anneau, mais pas le 4,5 d'un texte sur l'arrêt le plus clair. C'est exactement ce qui rendait le titre d'un groupe difficile à lire, avec en plus 62 % d'opacité qui le faisait tomber bien plus bas.
+
+| Jeton | Clair | Sombre | Ce que c'est |
+|---|---|---|---|
+| `--coque-tinte` | `#FFFFFF` | `#FFFFFF` | l'encre d'une entrée survolée, sur le navy |
+| `--coque-tinte-2` | `#9AA0A8` | `#9AA0A8` | l'encre secondaire, le chevron au repos |
+| `--coque-titel` | `#D4BC85` | `#D4BC85` | le titre d'un groupe, et le témoin de taille du pied |
+| `--coque-fokus` | `#D4BC85` | `#D4BC85` | l'anneau de focus **de la barre**, jamais celui de la page |
+
+Les quatre citent la palette de la maison : aucune valeur neuve n'entre, et le plafond des couleurs en dur reste à 1 765. Mesurés contre les trois arrêts du dégradé, ils rendent au pire 6,82. Le banc `src/__tests__/p3.coque.test.js` les remesure, et il vérifie aussi qu'aucun ne bascule avec le thème : le jour où l'un d'eux le ferait, il rougirait.
+
+Trois règles complètent ce que le langage disait déjà. Le **repli des groupes** (règle 4A.2 du concept) : un groupe fermé porte `max-height: 0`, un groupe ouvert n'est jamais tronqué, et le chevron dit lequel des deux. La **barre mobile** de quatre entrées plus « Mehr » (règle 4A.5) : P0 avait posé `.mobbar`, P3 la remplit, et `--mobbar-raum` est la place que le contenu lui réserve sous lui. Les **compteurs** : ils peignent un statut en aplat et posent `--st-voll-tx` dessus, donc ils s'inversent d'eux mêmes, et un compteur qu'on n'a pas pu lire ne se peint pas en zéro.
+
+Ce que ce lot ne prouve pas davantage que le reste : si les quatre libellés de la barre mobile tiennent côte à côte sur un écran de 360 px, et si « 100 % » tient enfin dans son témoin. Cela ne se mesure pas sans navigateur, et cela reste dû au sweep de P4.

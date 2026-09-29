@@ -1591,17 +1591,30 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-grp{display:block!important;margin:14px 0 0;border-bottom:none}
  .side-nav .side-grp:first-child{margin-top:0}
  /* En-tête des sections régulières = simple étiquette (non cliquable) */
- .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:0;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:4px 14px 7px;background:none!important;cursor:default;text-align:left}
+ /* 29.09.2026, P3 (clause 228, regle 4A.2) — « cursor:default » et
+    « background:none!important » disaient : CE TITRE NE SE CLIQUE PAS. Le
+    repli des groupes les contredit desormais, et un !important ne se
+    surcharge que par un autre !important : les deux se corrigent donc ICI,
+    a la source, plutot que d etre recouverts. Le plafond de 105 ne monte
+    pas — il descend d un cran. Le reste de la regle ne bouge pas. */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:0;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:4px 14px 7px;background:none;cursor:pointer;text-align:left}
  /* S-146 : #68788C donnait 3,9:1 sur le navy — sous le seuil 4,5 exigé à
     11,5 px. L'or plein monte à 6,7:1 et garde l'identité Atelier. C'est le
     titre de section du MENU : s'il se lit mal, tout le reste devient difficile
     à atteindre. */
  .side-nav .side-grp:not(.mvs-grp) button.side-grp-h:before{content:none!important}
  .side-nav .side-grp:not(.mvs-grp) .side-grp-h span{flex:0 0 auto}
- .side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}
+ /* 29.09.2026, P3 — LE CHEVRON REVIENT SUR TELEPHONE. Il etait cache par
+    un !important, donc insurchargeable : la ligne part. Sans lui, le titre
+    d un groupe se clique sans que rien n annonce qu il s ouvre. */
  .side-grp-h .grp-alert{margin-left:8px}
- /* Sections régulières toujours visibles */
- .side-grp:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:4px}
+ /* Sections régulières toujours visibles — 29.09.2026, P3 : QUAND ELLES
+    SONT OUVERTES. Cette regle valait dans les DEUX etats : elle rendait le
+    repli invisible, et le clic sur un titre de groupe ne faisait rien du
+    tout. Le « .gopen » est tout ce qui lui manquait ; ses trois !important
+    restent, ils ne gouvernent plus que l etat ouvert. L etat ferme est
+    ecrit dans le bloc ANKER-P3-COQUE. */
+ .side-grp.gopen:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:4px}
  /* « Mitarbeiter-Ansicht » reste un accordéon (longue liste d'avatars) */
  .mvs-grp button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:10px;width:100%;font-size:var(--fs-md);font-weight:800;color:#C7D0DB;padding:13px 14px;border-radius:13px;cursor:pointer}
  .mvs-grp button.side-grp-h:before{content:none!important}
@@ -4902,7 +4915,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
   /* 2 · LE CONTENU — 10 px de marge, aucune largeur minimale.
         (!important : le bloc @media(max-width:1020px) en pose deja un.) */
-  .content{padding:10px 10px 44px!important;min-width:0;max-width:100%;overflow-x:hidden}
+  /* 29.09.2026, P3 — LA BARRE MOBILE EST FIXE : LE CONTENU LUI FAIT PLACE.
+     44 px de bas de page etaient justes tant que rien ne flottait au-dessus.
+     La barre de quatre plus Mehr (regle 4A.5) se pose en position:fixed sur
+     la zone sure : sans cette place, la derniere ligne de chaque ecran vit
+     SOUS la barre, lisible nulle part et cliquable nulle part. La valeur est
+     nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
+     barre plus haute ne laisse pas cette regle derriere elle. Le !important
+     etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
+  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -9164,4 +9185,239 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* ===================================================================
+   == ANKER-P3-COQUE == LA COQUE : BARRE LATERALE, PIED, GROUPES,
+   BARRE MOBILE, EN-TETES D ECRAN, COMPTEURS, RECHERCHE, CLOCHES.
+   29.09.2026 — clause 228 du Wortlaut, sections 4A et 4C du concept.
+   Ecrit sur les jetons de P0 ; aucun jeton de :root n est renomme.
+
+   CE QUI A ETE MESURE AVANT D ECRIRE (sonde de cascade hors ligne sur la
+   feuille construite, contexte 1280 px et 375 px, clair et sombre) :
+
+   1. LES GROUPES DU MENU NE SE REPLIAIENT PLUS, ET LE CLIC ETAIT MUET.
+      La coque a tout ce qu il faut : .side-grp-h est un bouton qui appelle
+      setOpenGrp, la classe gopen bascule, le chevron .grp-caret est rendu.
+      La feuille annulait les trois : cursor:default, chevron a display:none
+      (avec !important sur telephone), et surtout
+
+        .side-grp:not(.mvs-grp) .side-grp-items{max-height:none;overflow:visible}
+
+      qui vaut dans les DEUX etats. La sonde lit max-height:none sur un
+      groupe ferme comme sur un groupe ouvert. Le Master voyait donc ses
+      62 entrees en une seule colonne, et le clic sur un titre de groupe
+      changeait l etat de React sans rien changer a l ecran — un geste muet,
+      ce que la maison refuse depuis le 11.08. La regle 4A.2 demande l
+      inverse : « Un profil qui voit 62 entrees en voit d abord 15 ».
+      Les deux regles a !important sont corrigees a leur source (plafond a
+      la baisse, jamais a la hausse) ; celles sans !important sont
+      surchargees ici par specificite, et l etat FERME est ecrit ici.
+
+   2. LA BARRE MOBILE N EXISTAIT NULLE PART. P0 a pose .mobbar (« P0 pose
+      la piece, la coque P3 la remplit ») ; aucun fichier de src/ ne la
+      rendait. Sur telephone, chaque ecran demandait deux gestes : ouvrir
+      le tiroir, puis choisir. Elle est remplie ici et rendue par
+      modules/schale/components/Mobbar.jsx.
+
+   3. LE TITRE D UN GROUPE ETAIT DE L OR A 62 % D OPACITE, EN 9 px.
+      .side-grp:not(.mvs-grp) .side-grp-h posait color:#B0893C avec
+      opacity:.62 et font-size:var(--fs-3xs). L or de la marque n est pas
+      l or du texte (DESIGN-PREMIUM section 4), 9 px est sous la plus
+      petite des six tailles, et l opacite ecrase le contraste de ce que la
+      maison avait deja mesure (S-146 : « #68788C donnait 3,9:1 sur le
+      navy »). Le titre passe sur un jeton de coque, sans opacite.
+
+   4. LES COMPTEURS N AVAIENT NI JETON NI THEME SOMBRE. .side-nav .badge
+      peignait #A2332F et du blanc, en dur : le meme rouge sombre en theme
+      sombre, ou le fond de la barre est deja sombre. .grp-alert portait un
+      degrade decoratif. Les deux passent sur les jetons de statut, qui
+      s inversent d eux-memes.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne touche pas a src/legacy/App.jsx : les
+   structures a changer sont nommees a l integrateur dans le rapport. Il ne
+   repose aucune propriete que les rondes responsive posent plus haut, et
+   ses media queries sont en FIN de bloc : le telephone garde le dernier
+   mot. Aucun !important n y est ajoute, aucun degrade decoratif n y est
+   pose. Garde : src/__tests__/p3.coque.test.js.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+:root{
+ /* -- LES JETONS DE LA COQUE. La barre laterale est un navy dans les DEUX
+       themes : ses encres ne peuvent donc pas citer --tinte, qui vaut une
+       encre SOMBRE en theme clair et deviendrait invisible sur le navy.
+       Elles sont declarees ici, et le banc mesure chacune contre les trois
+       arrets du degrade de .side. -- */
+ /* Ces deux-ci CITENT la palette au lieu d ecrire une valeur neuve, et ce
+    n est pas un detail de style : le compteur de couleurs en dur du banc de
+    P0 lit le GABARIT, pas la feuille construite. Deux valeurs ecrites ici
+    auraient fait monter son plafond de 1 765 a 1 767, pour deux jetons
+    pourtant legitimes. Le plafond ne monte jamais : on prend ce que la
+    maison a deja, et le banc mesure que cela tient sur le navy. */
+ --coque-tinte:${C.card};       /* l encre d une entree de menu */
+ --coque-tinte-2:${C.slate2};   /* l encre secondaire, au repos */
+ --coque-titel:${C.primSoft};   /* le titre d un groupe : l or clair */
+ /* L ANNEAU DE FOCUS DE LA BARRE N EST PAS CELUI DE LA PAGE, et c est une
+    mesure. --fokus vaut l or de la MARQUE en theme clair (#B0893C) parce
+    qu il est fait pour se poser sur une surface claire ; sur le navy de la
+    barre il tombe sous 3:1. La regle nommee de la maison l avait deja
+    compris et ecrit l or clair en dur pour les deux themes ; ce jeton ne
+    fait que lui donner un nom. Le banc mesure les deux contre les trois
+    arrets du degrade. */
+ --coque-fokus:${C.primSoft};
+ --coque-linie:rgba(255,255,255,.10);
+ --coque-flaeche:rgba(255,255,255,.055);
+ --coque-flaeche-2:rgba(255,255,255,.10);
+ /* La place que la barre mobile prend sous le contenu. Elle ne sert qu au
+    telephone, et c est la regle de .content qui la consomme. */
+ --mobbar-h:calc(var(--tap) + var(--sp-2));
+ --mobbar-raum:calc(var(--mobbar-h) + var(--sp-2));
+}
+
+/* -- 1 · LES GROUPES SE REPLIENT DE NOUVEAU.
+      Trois regles d avant, sans !important, disaient le contraire ; chacune
+      est surchargee par specificite, ce que la sonde verifie selecteur par
+      selecteur. L etat OUVERT reste celui d avant (max-height:none) : un
+      groupe ouvert n est jamais tronque, et c est ce que le banc n 67 de la
+      Mitarbeiter-Ansicht exige. Seul l etat FERME est neuf. -- */
+.side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{max-height:0;overflow:hidden}
+/* Le selecteur porte « button » a dessein : la ronde du 12.09 a pose, dans
+   son bloc 1020 px, un .side-nav .side-grp:not(.mvs-grp) button.side-grp-h
+   de meme specificite. Sans le mot « button », cette regle-ci perdait sous
+   1020 px et le titre y gardait son or ecrit en dur. A specificite egale,
+   c est l ordre qui tranche, et ce bloc est le dernier de la feuille. */
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h{cursor:pointer;color:var(--coque-titel);opacity:1;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1.4px;
+ min-height:var(--tap);border-radius:var(--r-s);transition:color var(--tr-fix),background var(--tr-fix)}
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:hover{background:var(--coque-flaeche);color:var(--coque-tinte)}
+/* L anneau existe deja (regle nommee plus haut) ; ce qui change ici est son
+   DECALAGE. Un anneau pose a +2px autour d un bouton pleine largeur est
+   rogne par le bord du tiroir, qui defile en overflow-y:auto. Pose a
+   l interieur, il se voit en entier.
+   SA COULEUR RESTE CELLE DE LA BARRE, PAS CELLE DE LA PAGE. Ecrire
+   var(--fokus) ici aurait peint l or de la marque, #B0893C en theme clair,
+   sur le navy : moins de 3:1. C est le piege exact que ce bloc corrige plus
+   haut sur le titre de groupe, et je l avais rouvert sur son anneau. */
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:focus-visible{outline:2px solid var(--coque-fokus);outline-offset:-2px}
+/* Le chevron revient, et il DIT l etat : ferme il pointe vers la droite,
+   ouvert vers le bas. La rotation de .side-grp.gopen .grp-caret existe
+   deja plus haut ; ici on rend seulement le chevron visible et on lui
+   donne la taille de son role. */
+.side-grp:not(.mvs-grp) .side-grp-h .grp-caret{display:inline-block;margin-left:auto;
+ font-size:var(--t-kopf);color:var(--coque-tinte-2)}
+.side-grp:not(.mvs-grp) .side-grp-h:hover .grp-caret{color:var(--coque-titel)}
+
+/* -- 2 · LES ENTREES DE LA BARRE LATERALE.
+      CE QUI N EST PAS UN MANQUE, ET QUE JE NE REECRIS DONC PAS : l anneau
+      de focus. La feuille porte une regle universelle :focus-visible, plus
+      une regle nommee pour .side-nav button, .side-grp-h, .side-close,
+      .side-out, .burger, .mbt et .mbt-lang. Mesure : l anneau ressort a
+      2px solid #B0893C en clair et #D4BC85 en sombre, c est a dire
+      exactement les deux valeurs de --fokus. Il n y a rien a ajouter, et
+      le banc verifie cette egalite plutot que de reposer une regle.
+      CE QUI EST UN MANQUE : la HAUTEUR d une entree de menu. Elle valait
+      le rembourrage de son texte, sans plancher ; sur la surface la plus
+      empruntee de l app, au doigt, c est le plancher qui compte. -- */
+.side-nav button:not(.side-grp-h){min-height:var(--tap)}
+
+/* -- 3 · LES COMPTEURS : UN CHIFFRE, DANS UNE PILULE, SUR LES JETONS DE
+      STATUT. Ils s inversent donc avec le theme sans qu une regle sombre
+      soit ecrite pour chacun. Chiffres tabulaires : un compteur qui passe
+      de 9 a 10 ne doit pas faire bouger l entree sous le doigt. -- */
+.side-nav .badge,.side-grp-h .grp-alert,.mobbar-n,.schirm-n{
+ font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);line-height:1}
+.side-nav .badge{background:var(--st-gefahr);color:var(--st-voll-tx);
+ min-width:18px;height:18px;border-radius:var(--r-voll);font-size:var(--t-mikro);
+ display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:none}
+.side-grp-h .grp-alert{background:var(--st-gefahr);color:var(--st-voll-tx);
+ border-radius:var(--r-voll);font-size:var(--t-mikro);padding:1px 6px;box-shadow:none;
+ font-style:normal;margin-right:var(--sp-1)}
+
+/* -- 4 · LE PIED DE LA BARRE. Il garde ses trois lignes (n 205, ordre du
+      12.09) et son gabarit. Ce qui change : le temoin de taille a la place
+      de son texte. Le sweep du 29.09 a compte 726 debordements de
+      « 100 % » dans .fs-wert — la largeur minimale passe de 6ch a 7ch, et
+      la valeur ne se coupe plus. La HAUTEUR reelle du texte ne se mesure
+      pas sans navigateur : elle reste due au sweep de P4. -- */
+.side-foot .fs-wert{min-width:7ch;font-size:var(--t-mikro);color:var(--coque-titel)}
+
+/* -- 5 · LA BARRE DU HAUT : le titre d ecran, la recherche, les cloches.
+      Les anneaux de focus y sont deja (voir 2). Ce qui manquait :
+      · la GRAISSE du titre d ecran. Il etait a 900, qui n est pas une
+        graisse de texte : elle appartient au chiffre et a la pastille
+        (DESIGN-PREMIUM section 2). Sa TAILLE n est pas touchee — trois
+        rondes responsive la reglent deja par largeur, et la reposer ici
+        aurait impose la taille du bureau au telephone ;
+      · la reponse de la barre de recherche quand le clavier y entre. Son
+        entree porte l anneau universel, mais la BARRE qui l entoure ne
+        disait rien : on ne voyait pas que la frappe allait la-dedans. -- */
+.mainbar-t{font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.fsearch-bar:focus-within{border-color:var(--akzent)}
+
+/* -- 6 · L EN-TETE D ECRAN. P0 pose .schirm-kopf, .schirm-sub, .schirm-akt
+      et .schirm-lese ; la coque ajoute le bloc du titre et le compteur qui
+      s y pose. Un compteur INCONNU ne se peint pas en zero : il s ecrit,
+      en toutes lettres, la ou le chiffre aurait ete. -- */
+.schirm-titel{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.schirm-kopf h2 .schirm-n{margin-left:var(--sp-2);vertical-align:middle;
+ background:var(--st-gefahr);color:var(--st-voll-tx);border-radius:var(--r-voll);
+ font-size:var(--t-mikro);padding:2px 7px;font-style:normal;display:inline-flex;
+ align-items:center;justify-content:center;min-width:20px}
+.schirm-kopf h2 .schirm-n-unbekannt{background:var(--st-neutral-fl);color:var(--st-neutral);
+ font-weight:var(--fw-text);letter-spacing:.2px}
+
+/* -- 7 · LA BARRE MOBILE, REMPLIE. P0 a pose .mobbar, ses boutons, l etat
+      actif et la pilule du compteur ; la coque ajoute ce qui lui manquait
+      pour etre une barre et non quatre boutons : le pictogramme, l anneau
+      de focus, l appui, le trait de l entree courante, et « Mehr ».
+      Elle ne se montre qu au telephone — la regle qui la fait apparaitre
+      est celle de P0, en fin de son bloc ; ici on n ecrit que sa matiere. -- */
+.mobbar button{position:relative;border-radius:var(--r-s)}
+/* Meme raison qu au titre de groupe : la barre fait la hauteur d un pouce,
+   un anneau pose a +2px sort par le haut et par le bas. Il rentre. */
+.mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mobbar button:active{transform:scale(.97)}
+.mobbar button.on:before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;
+ border-radius:var(--r-voll);background:var(--akzent)}
+.mobbar .mobbar-ic{font-size:var(--t-kopf);line-height:1;display:block}
+.mobbar .mobbar-ic svg{width:20px;height:20px}
+.mobbar .mobbar-n{position:absolute;top:2px;left:52%;font-style:normal;
+ display:inline-flex;align-items:center;justify-content:center;height:16px;line-height:1}
+/* « Mehr » n est pas une cinquieme destination : c est la porte du menu
+   complet. Un filet la separe des quatre, pour qu on ne la vise pas en
+   croyant viser un ecran. Elle ne prend jamais l etat actif : aucun ecran
+   ne s appelle Mehr, et une entree qui s allumerait sans que rien ne
+   s ouvre serait le faux vert du pictogramme, en plus petit. */
+.mobbar .mobbar-mehr{flex:0 0 auto;min-width:22%;
+ border-left:1px solid var(--linie-weich);border-radius:0 var(--r-s) var(--r-s) 0}
+
+/* -- 8 · LE MOUVEMENT DE LA COQUE S ARRETE QUAND ON LE DEMANDE. Le repli
+      d un groupe est la seule animation que ce bloc provoque, et elle est
+      posee plus haut (transition:max-height .32s sur .side-grp-items) : une
+      cadence ecrite en dur qu aucun jeton ne gouverne. On l arrete ici,
+      sinon un menu continuerait de se derouler sous les yeux de qui a
+      demande que rien ne bouge. -- */
+@media(prefers-reduced-motion:reduce){
+ .side-grp-items,.grp-caret{transition:none}
+}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:430px){
+ /* Le titre de groupe devient une vraie cible : c est lui qui ouvre et
+    ferme, et il se vise au pouce comme le reste. */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:var(--tap);
+  padding-top:var(--sp-2);padding-bottom:var(--sp-2);border-radius:var(--r-s)}
+ /* Et le chevron se voit de loin, puisque c est lui qui dit l etat. */
+ .side-grp:not(.mvs-grp) .side-grp-h .grp-caret{font-size:var(--t-titel)}
+ /* La barre mobile : sa hauteur est nommee, pour que le contenu sache
+    de combien il doit se pousser. */
+ /* La hauteur de la BARRE, pas celle de ses boutons : P0 leur a deja donne
+    --tap, et son banc mesure ce 44 px en pixels. Le recouvrir par un calc()
+    rendrait sa cible illisible a la sonde — un garde qu on aveugle est un
+    garde qu on desarme. La barre, elle, respire autour d eux. */
+ .mobbar{min-height:var(--mobbar-h)}
+ /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
+ .side-foot .fs-wert{min-width:7ch}
+}
+/* ---- fin ANKER-P3-COQUE ---- */
 `;
