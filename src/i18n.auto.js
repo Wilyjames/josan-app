@@ -43,6 +43,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Sans chantier ni document, cet écran ne peut pas s'ouvrir.",
     "Tage ohne LN": "Jours sans LN",
     "Tage ohne Rechnung": "Jours sans facture",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "La bibliothèque de documents répond encore. Rien n'est vide — rien n'a simplement encore été lu.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Il a été retiré, ou la chaîne a été remplacée par une nouvelle version.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Le chantier ne figure dans aucun plan de ces semaines, ou sa clé a changé.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Le plan a été modifié pendant que cette fenêtre était ouverte.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Modifier les données de base des clients demande le droit sur l'administration.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "La préparation couvre ensuite tout le dossier, pas seulement cette semaine.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Le plan de cette semaine ne comporte aucune case avec un chantier.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Un dossier naît de la checklist de chantier ; sans elle, la période couverte par le justificatif manque.",
     "Wird geladen — noch nichts gelesen.": "Chargement — rien n'a encore été lu.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Choisissez le chantier pour lequel préparer le justificatif de prestation.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Ce chantier n'a pas de dossier — la checklist appartient à un dossier.",
@@ -67,6 +81,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Ce chantier touche plusieurs dossiers. Rien n'est fusionné : c'est un humain qui tranche.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Aucun projet trouvé pour ce chantier. Le rattachement se propose et se confirme — il n'est pas supposé.",
     "Akte anlegen und Entwurf erzeugen": "Ouvrir le dossier et créer le brouillon",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Ouvrir cette version",
+    "Diesen Kunden öffnen": "Ouvrir ce client",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Ouvrir ce client et choisir le type de justificatif",
+    "Diesen Kunden schließen": "Fermer ce client",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Sans nom, aucun client ne peut être créé.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Autres graphies de ce nom dans le plan :",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Deux gabarits portent JOS-QM-CL-BAU-001 V1.0 avec des champs différents. Le PDF vierge fait foi (deux pages, annexe Personal) ; le DOCX (une page) n'est pas suivi.",
     "Kopf der Liste": "En-tête de la fiche",
@@ -8017,6 +8039,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Without a site or a document, this screen cannot be opened.",
     "Tage ohne LN": "Days without LN",
     "Tage ohne Rechnung": "Days without invoice",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "The document store is still answering. Nothing is empty — nothing has been read yet.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "It was removed, or the chain was replaced by a new version.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "The site appears in no plan of these weeks, or its key has changed.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "The plan was changed while this window was open.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Changing customer master data requires the administration permission.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "The preparation then covers the whole file, not just this week.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "This week's plan contains no box with a site.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "A file is created through the site checklist; without it the period the record covers is missing.",
     "Wird geladen — noch nichts gelesen.": "Loading — nothing read yet.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Choose the site for which the performance record should be prepared.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "This site has no case file — the checklist belongs to a case file.",
@@ -8041,6 +8077,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "This site touches several case files. Nothing is merged: a human decides.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "No project was found for this site. The link is proposed and confirmed — it is never assumed.",
     "Akte anlegen und Entwurf erzeugen": "Open the case file and create the draft",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Open this version",
+    "Diesen Kunden öffnen": "Open this customer",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Open this customer and choose the LNW type",
+    "Diesen Kunden schließen": "Close this customer",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Without a name, no customer can be created.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Other spellings of this name in the plan:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Two templates carry JOS-QM-CL-BAU-001 V1.0 with different fields. The blank PDF prevails (two pages, personnel annex); the DOCX (one page) is not followed.",
     "Kopf der Liste": "Header of the list",
@@ -15982,6 +16026,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Şantiye veya belge olmadan bu ekran açılamaz.",
     "Tage ohne LN": "LN olmayan günler",
     "Tage ohne Rechnung": "Faturasız günler",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Belge deposu hâlâ yanıt veriyor. Hiçbir şey boş değil — henüz hiçbir şey okunmadı.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Kaldırıldı ya da zincir yeni bir sürümle değiştirildi.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Şantiye bu haftaların hiçbir planında yer almıyor ya da anahtarı değişti.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Bu pencere açıkken plan değiştirildi.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Müşteri ana verilerini değiştirmek için yönetim yetkisi gerekir.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Hazırlık daha sonra yalnızca bu haftayı değil, tüm dosyayı kapsar.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Bu haftanın planında şantiye içeren hiçbir kutu yok.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Dosya, şantiye kontrol listesi üzerinden oluşur; o olmadan belgenin kapsadığı dönem eksiktir.",
     "Wird geladen — noch nichts gelesen.": "Yükleniyor — henüz hiçbir şey okunmadı.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Hizmet belgesinin hazırlanacağı şantiyeyi seçin.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Bu şantiyenin dosyası yok — kontrol listesi bir dosyaya aittir.",
@@ -16006,6 +16064,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Bu şantiye birden çok dosyaya değiyor. Hiçbir şey birleştirilmez: karar insana aittir.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Bu şantiye için proje bulunamadı. Eşleştirme önerilir ve onaylanır — varsayılmaz.",
     "Akte anlegen und Entwurf erzeugen": "Dosyayı aç ve taslağı oluştur",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Bu sürümü aç",
+    "Diesen Kunden öffnen": "Bu müşteriyi aç",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Bu müşteriyi aç ve LNW türünü seç",
+    "Diesen Kunden schließen": "Bu müşteriyi kapat",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "İsim olmadan müşteri oluşturulamaz.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Plandaki diğer yazımlar:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "İki şablon farklı alanlarla JOS-QM-CL-BAU-001 V1.0 taşıyor. Boş PDF esastır (iki sayfa, personel eki); DOCX (tek sayfa) izlenmez.",
     "Kopf der Liste": "Listenin başlığı",
@@ -23947,6 +24013,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Bez budowy lub dokumentu tego ekranu nie można otworzyć.",
     "Tage ohne LN": "Dni bez LN",
     "Tage ohne Rechnung": "Dni bez faktury",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Repozytorium dokumentów jeszcze odpowiada. Nic nie jest puste — po prostu nic jeszcze nie odczytano.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "Został usunięty albo łańcuch zastąpiono nową wersją.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Budowa nie występuje w żadnym planie tych tygodni albo zmienił się jej klucz.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Plan zmieniono, gdy to okno było otwarte.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Zmiana danych podstawowych klienta wymaga uprawnienia do administracji.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Przygotowanie obejmie potem całą teczkę, nie tylko ten tydzień.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Plan tego tygodnia nie zawiera żadnego pola z budową.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Teczka powstaje przez listę kontrolną budowy; bez niej brakuje okresu, który obejmuje dowód.",
     "Wird geladen — noch nichts gelesen.": "Wczytywanie — nic jeszcze nie odczytano.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Wybierz budowę, dla której ma zostać przygotowany dowód wykonania.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Ta budowa nie ma akt — lista kontrolna należy do akt.",
@@ -23971,6 +24051,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Ta budowa dotyczy kilku akt. Nic nie jest scalane: decyduje człowiek.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Nie znaleziono projektu dla tej budowy. Powiązanie jest proponowane i potwierdzane — nie jest zakładane.",
     "Akte anlegen und Entwurf erzeugen": "Załóż akta i utwórz szkic",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Otwórz tę wersję",
+    "Diesen Kunden öffnen": "Otwórz tego klienta",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Otwórz tego klienta i wybierz typ LNW",
+    "Diesen Kunden schließen": "Zamknij tego klienta",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Bez nazwy nie można założyć klienta.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Inne pisownie tej nazwy w planie:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Dwa wzory noszą JOS-QM-CL-BAU-001 V1.0 z różnymi polami. Obowiązuje pusty PDF (dwie strony, załącznik personelu); DOCX (jedna strona) nie jest stosowany.",
     "Kopf der Liste": "Nagłówek listy",
@@ -31919,6 +32007,20 @@ export default {
     "Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.": "Fără șantier sau document, acest ecran nu poate fi deschis.",
     "Tage ohne LN": "Zile fără LN",
     "Tage ohne Rechnung": "Zile fără factură",
+  // 29.09.2026 — P2 (clause 228, rendu premium des écrans de la phase C).
+  // Huit phrases neuves : les quatre MOTIFS que les états vides de l'hôte
+  // `PhaseCSchirme` doivent désormais dire, le motif du refus des champs
+  // de la fiche Kunde, et les trois motifs des états vides de l'onglet
+  // LNW. Un état vide qui ne dit pas d'où vient le manque se lit comme une
+  // panne de l'écran ; un champ grisé sans motif se lit comme un bug.
+    "Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen.": "Depozitul de documente încă răspunde. Nimic nu este gol — doar că nimic nu a fost citit încă.",
+    "Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt.": "A fost eliminat sau lanțul a fost înlocuit cu o versiune nouă.",
+    "Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert.": "Șantierul nu apare în niciun plan al acestor săptămâni sau cheia sa s-a schimbat.",
+    "Der Plan wurde geändert, während dieses Fenster offen war.": "Planul a fost modificat cât timp această fereastră a fost deschisă.",
+    "Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.": "Modificarea datelor de bază ale clientului necesită dreptul de administrare.",
+    "Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.": "Pregătirea acoperă apoi întregul dosar, nu doar această săptămână.",
+    "Der Plan dieser Woche enthält keinen Kasten mit einer Baustelle.": "Planul acestei săptămâni nu conține nicio casetă cu un șantier.",
+    "Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.": "Un dosar se creează prin lista de verificare a șantierului; fără ea lipsește perioada acoperită de dovadă.",
     "Wird geladen — noch nichts gelesen.": "Se încarcă — nimic citit încă.",
     "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.": "Alegeți șantierul pentru care să se pregătească dovada prestației.",
     "Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte.": "Acest șantier nu are dosar — lista de control aparține unui dosar.",
@@ -31943,6 +32045,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Acest șantier atinge mai multe dosare. Nimic nu se unifică: decide un om.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Nu s-a găsit niciun proiect pentru acest șantier. Asocierea se propune și se confirmă — nu se presupune.",
     "Akte anlegen und Entwurf erzeugen": "Deschide dosarul și creează ciorna",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Deschide această versiune",
+    "Diesen Kunden öffnen": "Deschide acest client",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Deschide acest client și alege tipul LNW",
+    "Diesen Kunden schließen": "Închide acest client",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Fără nume nu se poate crea niciun client.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Alte grafii ale acestui nume în plan:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Două modele poartă JOS-QM-CL-BAU-001 V1.0 cu câmpuri diferite. PDF-ul gol este cel valabil (două pagini, anexa de personal); DOCX-ul (o pagină) nu este urmat.",
     "Kopf der Liste": "Antetul listei",

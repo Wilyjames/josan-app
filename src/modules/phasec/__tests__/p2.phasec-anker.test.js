@@ -1,0 +1,427 @@
+// ============================================================
+//  BANC P2 · LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — clause 232.
+//
+//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
+//  Le registre des 191 pages (F7) ne prend un écran que s'il porte des
+//  ANCRES STABLES et une RECETTE.
+//
+//  POURQUOI CE BANC, ET PAS SEULEMENT LE FICHIER `anker.js`. C'est la leçon
+//  du « déclencheur manquant » : une règle juste que rien n'appelle ne vaut
+//  rien. Une liste d'ancres qu'aucun banc ne confronte à l'écran est un
+//  catalogue de promesses. Ce banc REND les sept écrans et croise les DEUX
+//  sens, parce qu'aucune des deux moitiés ne suffit seule :
+//
+//    ① toute ancre DÉCLARÉE est vraiment peinte. Sans ce sens, une entrée
+//       morte resterait au registre, et la recette viserait une prise qui
+//       n'existe pas — un FAIL que personne ne saurait expliquer.
+//    ② toute ancre PEINTE est déclarée. Sans ce sens, une ancre neuve
+//       entrerait dans le code sans jamais entrer au registre : la
+//       couverture monterait pendant que la matière échappe. C'est
+//       exactement la flatterie que le registre des pages refuse déjà pour
+//       ses mots-clefs.
+//
+//  ET LA FORME COMPTE. Une ancre unique qui se peint deux fois n'est plus
+//  une prise : `querySelector` en prendrait une au hasard, et la recette
+//  serait vraie un jour sur deux. Le banc le mesure aussi.
+//
+//  CE QU'IL NE PROUVE PAS. `renderToStaticMarkup` ne joue aucun `useEffect`,
+//  ne pose aucun pixel et ne clique sur rien. Une ancre est une PRISE, pas
+//  une preuve : que le geste marche se joue à l'écran, et la preuve d'écran
+//  reste due — c'est P4.
+//
+//  AUCUNE ÉCRITURE, AUCUN RÉSEAU, AUCUN NAVIGATEUR.
+// ============================================================
+import { describe, it, expect, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PHASEC_SCHIRME_ANKER, PHASEC_ANKER, schirmVonAnker } from "../anker.js";
+
+// Les écrans lisent : on leur rend du vide LU (`[]`) plutôt que du non-lu
+// (`undefined`), pour que leurs listes se peignent au lieu de rester sur
+// « wird geladen » — sinon la moitié des ancres ne serait jamais atteinte.
+//
+// ET LA DOUBLURE CONNAÎT LA CLÉ. Le banc de rendu rend `[]` à TOUTE requête :
+// l'Akte n'y montre alors jamais un document, donc jamais le geste qui
+// l'ouvre. Ici, la clé `["dokumente"]` rend les deux documents inventés — un
+// ordinaire et un Kontrollbogen —, ce qui fait paraître la liste des
+// documents, celle des contrôles, et les gestes qui en sortent. Toute autre
+// clé garde son `[]` : on ne nourrit que ce qu'on veut mesurer.
+vi.mock("@tanstack/react-query", () => {
+  const useQuery = (opts) => {
+    const o = opts || {};
+    const cle = Array.isArray(o.queryKey) ? o.queryKey[0] : o.queryKey;
+    const data = o.initialData !== undefined ? o.initialData
+      : cle === "dokumente" ? globalThis.__P2_DOKUMENTE__ || []
+        : [];
+    return { data, isLoading: false, isPending: false, isFetching: false, isError: false,
+      error: null, status: "success", isSuccess: true, refetch: async () => ({ data }) };
+  };
+  const useQueryClient = () => ({
+    invalidateQueries: () => {}, setQueryData: () => {}, getQueryData: () => undefined,
+    refetchQueries: async () => {}, removeQueries: () => {}, cancelQueries: async () => {},
+  });
+  class QueryClient {}
+  const QueryClientProvider = ({ children }) => children;
+  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+});
+
+const { default: AkteAnsicht } = await import("../../projekte/components/AkteAnsicht.jsx");
+const { default: DokumentAnsicht } = await import("../../dateien/components/DokumentAnsicht.jsx");
+const { default: Checkliste } = await import("../../projekte/components/Checkliste.jsx");
+const { default: KontrolleVorbereiten } = await import("../../projekte/components/KontrolleVorbereiten.jsx");
+const { default: LnwTab } = await import("../../ln/components/LnwTab.jsx");
+const { default: KundenStammdaten } = await import("../../verwaltung/components/KundenStammdaten.jsx");
+const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
+const { PHASEC_SCHIRME } = await import("../../../lib/phasec.js");
+const { ecransBauen, DATA, WEEKS, SEMAINE, DOKUMENT, GABARIT, BAUSTELLE_KEY, RIEN } =
+  await import("./_phasec-fixtures.js");
+
+// ------------------------------------------------------------
+//  CE QUI EST PEINT. Les six écrans de leur fixture ordinaire, plus les
+//  états et les droits qu'il faut traverser pour ATTEINDRE certaines
+//  ancres : un document figé (la version neuve), un document envoyé (le
+//  refus), un document avec retour signé (la reconnaissance), et l'hôte
+//  sur son état vide.
+// ------------------------------------------------------------
+const K = { AkteAnsicht, DokumentAnsicht, Checkliste, KontrolleVorbereiten, LnwTab, KundenStammdaten };
+
+/** Le Kontrollbogen inventé : même gabarit que celui de la Baustellen-
+ *  kontrolle (`KONTROLLE_VORLAGE_ID`), sans quoi ni la section « Kontrollen »
+ *  de l'Akte ni le « schon vorbereitet » de la Kontrolle ne le verraient. */
+const KONTROLLBOGEN = {
+  ...DOKUMENT, id: "muster-kontrolle-1", wurzel: "muster-kontrolle-1",
+  vorlage: "JOS-QM-FB-IBK-001", zustand: "Entwurf",
+  zeitraum: { tage: [0] },
+};
+globalThis.__P2_DOKUMENTE__ = [DOKUMENT, KONTROLLBOGEN];
+
+const DOK_GESENDET = { ...DOKUMENT, zustand: "gesendet" };
+const DOK_EINGEFROREN = { ...DOKUMENT, zustand: "unterschrieben" };
+/** Un retour signé n'est « hinterlegt » que s'il porte un `dateiId` :
+ *  `hatRueckgabe` le lit ainsi (DokumentAnsicht l.79). Un objet sans cet
+ *  identifiant aurait rendu l'écran comme s'il n'y avait AUCUN retour, et le
+ *  banc aurait cru mesurer un état qu'il n'avait jamais atteint. */
+const DOK_MIT_RUECKGABE = {
+  ...DOKUMENT, zustand: "zurück erhalten",
+  rueckgabe: { name: "muster-rueckgabe.pdf", dateiId: "muster-datei-1", version: 1,
+    woche: "2099-KW01", am: "2099-01-07T09:00:00.000Z" },
+};
+/** La trace des états : sans elle, la section « Verlauf » n'existe pas. */
+const DOK_MIT_VERLAUF = {
+  ...DOKUMENT,
+  verlauf: [{ von: "Entwurf", nach: "gesendet", am: "2099-01-07T10:00:00.000Z",
+    wer: "Beispiel Prüfer", grund: "" }],
+};
+const DOK_PROPS = (dokument) => ({
+  dokument, kette: [DOKUMENT, dokument], gabarit: GABARIT, darfSchreiben: true,
+  akteur: "Beispiel Prüfer", toast: RIEN,
+  onVersion: async () => ({ ok: true }), onExport: async () => ({ ok: true }),
+  onZustand: async () => ({ ok: true }), onRueckgabe: async () => ({ ok: true }),
+  onNeueVersion: async () => ({ ok: true }), onSchliessen: RIEN,
+});
+
+const PASSES = [
+  ...ecransBauen(createElement, K).map(([nom, fabrique]) => [nom, fabrique]),
+  ["Dokument-Ansicht · envoyé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_GESENDET))],
+  ["Dokument-Ansicht · figé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_EINGEFROREN))],
+  ["Dokument-Ansicht · retour signé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_MIT_RUECKGABE))],
+  ["Dokument-Ansicht · avec trace", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_MIT_VERLAUF))],
+  ["Akte · sans Baustelle", () => createElement(AkteAnsicht, {
+    data: DATA, baustelleKey: "", onSchliessen: RIEN,
+  })],
+  ["Checkliste · sans Baustelle", () => createElement(Checkliste, {
+    weeks: [], gruppe: null, aktenRegister: null, projekte: [], dokumente: [],
+    darfSchreiben: true, onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN,
+    onDokumentOeffnen: RIEN, onSchliessen: RIEN,
+  })],
+  ["Checkliste · avec chaîne de versions", () => createElement(Checkliste, {
+    weeks: WEEKS, gruppe: { baustelle: "Baustelle Musterstrecke Nord", namen: [], anrs: ["A-2091"], pnrs: ["P-2091"] },
+    aktenRegister: null, projekte: [], dokumente: [DOKUMENT], darfSchreiben: true,
+    onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN, onDokumentOeffnen: RIEN, onSchliessen: RIEN,
+  })],
+  ["Kontrolle · déjà préparée", () => createElement(KontrolleVorbereiten, {
+    week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: "2099/0001",
+    dokumente: [KONTROLLBOGEN], aktuellesDokument: KONTROLLBOGEN, kette: [KONTROLLBOGEN],
+    gabarit: GABARIT, akteur: "Beispiel Prüfer", darfSchreiben: true,
+    onVorbereiten: async () => ({ ok: true }), onHerunterladen: async () => ({ ok: true }),
+    onExport: async () => ({ ok: true }), onDrucken: async () => ({ ok: true }),
+    onRueckgabe: async () => ({ ok: true }), onZustand: async () => ({ ok: true }),
+    onVersion: async () => ({ ok: true }), onSchliessen: RIEN, toast: RIEN,
+  })],
+  ["Hôte · état vide", () => createElement(PhaseCSchirme, {
+    ziel: { schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: "gibt-es-nicht" },
+    data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,
+  })],
+  ["Hôte · panneau plein", () => createElement(PhaseCSchirme, {
+    ziel: { schirm: PHASEC_SCHIRME.AKTE, baustelleKey: BAUSTELLE_KEY },
+    data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,
+  })],
+];
+
+/** Rend une passe et rend son HTML — ou l'exception, dite et non tue. */
+function peindre(fabrique) {
+  try {
+    return { html: renderToStaticMarkup(fabrique()), tombe: null };
+  } catch (e) {
+    return { html: "", tombe: (e && e.message) || String(e) };
+  }
+}
+
+const PEINTS = PASSES.map(([nom, fabrique]) => ({ nom, ...peindre(fabrique) }));
+
+/** Les ancres écrites par un HTML, avec leur nombre d'occurrences. */
+function ankerVon(html) {
+  const out = new Map();
+  for (const [, nom] of String(html).matchAll(/data-anker="([^"]*)"/g)) {
+    out.set(nom, (out.get(nom) || 0) + 1);
+  }
+  return out;
+}
+
+/** Toutes les ancres peintes par l'ensemble des passes, et le plus grand
+ *  nombre d'occurrences vu dans UNE passe : deux passes sont deux écrans
+ *  différents, et compter à travers elles dirait « deux fois » d'une ancre
+ *  parfaitement unique à chaque écran. */
+const PEINTES = new Map();
+for (const p of PEINTS) {
+  for (const [nom, n] of ankerVon(p.html)) {
+    const alt = PEINTES.get(nom);
+    if (!alt || n > alt.n) PEINTES.set(nom, { n, passe: p.nom });
+  }
+}
+
+// ============================================================
+describe("CHAÎNE · les passes se peignent vraiment", () => {
+  it("aucune passe ne tombe au rendu", () => {
+    const tombes = PEINTS.filter((p) => p.tombe).map((p) => p.nom + " — " + p.tombe);
+    expect(tombes, "une passe des ancres ne se peint pas").toEqual([]);
+  });
+
+  it("la toile n est pas blanche : les passes écrivent ensemble des dizaines d ancres", () => {
+    expect(PEINTES.size, "trop peu d ancres peintes : le banc mesurerait du vide")
+      .toBeGreaterThan(50);
+  });
+});
+
+describe("REGISTRE · ① toute ancre DÉCLARÉE est vraiment peinte", () => {
+  // Une entrée morte au registre est pire qu'une entrée absente : elle
+  // promet une prise, et la recette échoue sur un écran qui va bien.
+  for (const schirm of PHASEC_SCHIRME_ANKER) {
+    it(schirm.schirm + " : chacune de ses ancres est peinte au moins une fois", () => {
+      const absentes = schirm.eintraege
+        .filter((e) => !e.durch && !PEINTES.has(e.anker))
+        .map((e) => e.anker + " (" + e.art + " : " + e.was + ")");
+      expect(absentes, "ancre déclarée au registre et peinte nulle part").toEqual([]);
+    });
+  }
+
+  it("le rendu statique atteint la GRANDE majorité des ancres, pas une poignée", () => {
+    // TÉMOIN DE L'INSTRUMENT. Si les fixtures cessaient de nourrir les
+    // écrans, presque tout basculerait derrière un `durch` et le banc
+    // resterait vert en ne mesurant plus rien. Le rapport des deux est donc
+    // lui-même sous garde.
+    const total = PHASEC_ANKER.size;
+    const directes = [...PHASEC_ANKER.values()].filter((e) => !e.durch).length;
+    expect(directes / total, directes + " ancres sur " + total + " atteintes par le rendu")
+      .toBeGreaterThan(0.8);
+  });
+});
+
+describe("REGISTRE · ① bis les ancres qu un rendu statique n atteint pas", () => {
+  // CE QUE CE BLOC MESURE, ET CE QU'IL NE MESURE PAS. Un refus s'écrit après
+  // qu'une porte a refusé ; la fiche d'un Kunde s'ouvre après un clic.
+  // `renderToStaticMarkup` ne clique sur rien. Ces ancres sont donc prouvées
+  // d'une force MOINDRE — elles existent en clair dans le fichier de leur
+  // écran — et la moindre force est dite, pas cachée. Ce qui n'est PAS
+  // moindre : le geste qui les dévoile, lui, doit être vraiment peint.
+  const PAR_GESTE = [...PHASEC_ANKER.values()].filter((e) => e.durch);
+
+  it("il y en a, et elles sont nommées une par une", () => {
+    expect(PAR_GESTE.length, "aucune ancre derrière un geste : le bloc mesurerait du vide")
+      .toBeGreaterThan(0);
+  });
+
+  for (const schirm of PHASEC_SCHIRME_ANKER) {
+    const derriere = schirm.eintraege.filter((e) => e.durch);
+    if (!derriere.length) continue;
+    it(schirm.schirm + " : chacune existe en clair dans " + schirm.datei, async () => {
+      const { readFileSync } = await import("node:fs");
+      const { join, dirname } = await import("node:path");
+      const { fileURLToPath } = await import("node:url");
+      const racine = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
+      const src = readFileSync(join(racine, schirm.datei), "utf8");
+      const absentes = derriere
+        .filter((e) => !src.includes('data-anker="' + e.anker + '"'))
+        .map((e) => e.anker);
+      expect(absentes, "ancre déclarée et écrite nulle part dans son écran").toEqual([]);
+    });
+  }
+
+  it("le geste qui dévoile une ancre est lui-même peint, et c est une ancre connue", () => {
+    const orphelines = [];
+    for (const e of PAR_GESTE) {
+      if (!PHASEC_ANKER.has(e.durch)) { orphelines.push(e.anker + " ← " + e.durch + " (inconnu)"); continue; }
+      if (!PEINTES.has(e.durch)) orphelines.push(e.anker + " ← " + e.durch + " (jamais peint)");
+    }
+    expect(orphelines, "une ancre dépend d un geste qu on n atteint pas").toEqual([]);
+  });
+
+  it("un geste qui dévoile est un GESTE, jamais une zone", () => {
+    const faux = PAR_GESTE
+      .filter((e) => PHASEC_ANKER.has(e.durch) && PHASEC_ANKER.get(e.durch).art !== "geste")
+      .map((e) => e.anker + " ← " + e.durch);
+    expect(faux, "une zone ne dévoile rien : seul un geste dévoile").toEqual([]);
+  });
+});
+
+describe("REGISTRE · ② toute ancre PEINTE est déclarée", () => {
+  it("aucune ancre n entre dans le code sans entrer au registre", () => {
+    const inconnues = [...PEINTES.entries()]
+      .filter(([nom]) => !PHASEC_ANKER.has(nom))
+      .map(([nom, v]) => nom + " (peinte par : " + v.passe + ")");
+    expect(inconnues, "ancre peinte à l écran et déclarée nulle part").toEqual([]);
+  });
+});
+
+describe("REGISTRE · ② bis tout geste PEINT porte une ancre", () => {
+  // LE SENS QUI MANQUAIT ENCORE. Les deux premiers croisent la liste et le
+  // rendu ; ni l'un ni l'autre ne dit qu'un bouton NEUF, posé demain sans
+  // ancre, serait vu. Il ne le serait pas : il n'est dans aucune des deux
+  // listes. Ce contrôle-ci part donc des GESTES peints — tout ce sur quoi un
+  // doigt se pose — et exige que chacun porte sa prise.
+  const TASTBAR = new Set(["button", "select", "textarea"]);
+
+  /** Chaque élément tactile d'un HTML, avec ses attributs utiles. */
+  function gestenVon(html) {
+    const out = [];
+    const re = /<([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)\/?>/g;
+    let m;
+    while ((m = re.exec(String(html)))) {
+      const [, tag, attrs] = m;
+      if (!TASTBAR.has(tag) && tag !== "input") continue;
+      const mc = /class="([^"]*)"/.exec(attrs);
+      const ma = /data-anker="([^"]*)"/.exec(attrs);
+      const cl = mc ? mc[1] : "";
+      const anker = ma ? ma[1] : "";
+      const versteckt = /class="[^"]*\bdka-datei\b[^"]*"/.test(m[0]);
+      out.push({ tag, cl, anker, versteckt });
+    }
+    return out;
+  }
+
+  it("aucun bouton, champ ou liste peint ne reste sans ancre", () => {
+    const nus = [];
+    for (const p of PEINTS) {
+      for (const g of gestenVon(p.html)) {
+        // Le champ de fichier de la Dokument-Ansicht est `display:none` et
+        // c'est le bouton voisin, lui ancré, qui l'ouvre. Il est NOMMÉ ici,
+        // et il est le seul.
+        if (g.versteckt) continue;
+        if (!g.anker) {
+          const ligne = p.nom + " · <" + g.tag + (g.cl ? ' class="' + g.cl + '"' : "") + ">";
+          if (!nus.includes(ligne)) nus.push(ligne);
+        }
+      }
+    }
+    expect(nus, "un geste peint n a aucune prise pour une recette").toEqual([]);
+  });
+
+  it("TÉMOIN POSITIF — le récolteur de gestes voit un bouton sans ancre", () => {
+    const t = gestenVon('<button class="x">a</button><button data-anker="y.z">b</button><div>c</div>');
+    expect(t.length).toBe(2);
+    expect(t[0].anker).toBe("");
+    expect(t[1].anker).toBe("y.z");
+  });
+});
+
+describe("REGISTRE · ③ la forme d une ancre, et ce qu elle promet", () => {
+  it("une ancre UNIQUE ne se peint jamais deux fois dans le même écran", () => {
+    // `querySelector` en prendrait une au hasard : la recette serait vraie
+    // un jour sur deux, et le FAIL ne se reproduirait pas à la demande.
+    const doubles = [];
+    for (const [nom, v] of PEINTES) {
+      const e = PHASEC_ANKER.get(nom);
+      if (e && e.einmalig && v.n > 1) doubles.push(nom + " × " + v.n + " (" + v.passe + ")");
+    }
+    expect(doubles, "une ancre unique se peint plusieurs fois").toEqual([]);
+  });
+
+  it("TÉMOIN POSITIF — le compteur d occurrences sait dire deux", () => {
+    // Sans ce témoin, un compteur cassé rendrait toujours 1 et le contrôle
+    // ci-dessus serait vert pour n'importe quoi.
+    const m = ankerVon('<a data-anker="x.y"></a><b data-anker="x.y"></b><i data-anker="z.w"></i>');
+    expect(m.get("x.y")).toBe(2);
+    expect(m.get("z.w")).toBe(1);
+  });
+
+  it("chaque nom suit la forme de la maison : <ecran>.<zone ou geste>", () => {
+    const mauvais = [...PHASEC_ANKER.keys()].filter((n) => !/^[a-z]+\.[a-z0-9-]+$/.test(n));
+    expect(mauvais, "un nom d ancre hors de la forme convenue").toEqual([]);
+  });
+
+  it("le préfixe d une ancre EST son écran, et un préfixe ne sert qu un écran", () => {
+    const parPrefix = new Map();
+    for (const s of PHASEC_SCHIRME_ANKER) {
+      for (const e of s.eintraege) {
+        const pre = e.anker.split(".")[0];
+        const alt = parPrefix.get(pre);
+        if (alt && alt !== s.schirm) {
+          throw new Error("le préfixe « " + pre + " » sert deux écrans : " + alt + " et " + s.schirm);
+        }
+        parPrefix.set(pre, s.schirm);
+      }
+    }
+    expect(parPrefix.size, "un préfixe par écran, sept écrans").toBe(PHASEC_SCHIRME_ANKER.length);
+  });
+
+  it("chaque écran déclare la racine qu il peint, et cette racine est une ancre", () => {
+    for (const s of PHASEC_SCHIRME_ANKER) {
+      expect(PHASEC_ANKER.has(s.anker), s.schirm + " : sa racine n est pas déclarée").toBe(true);
+      expect(PHASEC_ANKER.get(s.anker).art, s.schirm + " : sa racine n est pas une zone").toBe("zone");
+    }
+  });
+
+  it("`schirmVonAnker` nomme l écran, et rend null pour une ancre inconnue", () => {
+    expect(schirmVonAnker("akte.kopf")).toBe("Akte");
+    expect(schirmVonAnker("gibt.es-nicht")).toBeNull();
+  });
+});
+
+describe("REGISTRE · ④ la recette de chaque écran est utilisable", () => {
+  for (const s of PHASEC_SCHIRME_ANKER) {
+    it(s.schirm + " : sa recette a des étapes, et elles nomment ses ancres", () => {
+      expect(Array.isArray(s.rezept) && s.rezept.length >= 4,
+        s.schirm + " : une recette de moins de quatre étapes ne fait pas le tour d un écran").toBe(true);
+      // Une recette qui ne cite AUCUNE ancre de son écran viserait autre
+      // chose : du texte, une classe, une position. Elle se casserait au
+      // premier lot de rendu — c'est précisément ce qu'on évite.
+      const texte = s.rezept.join(" · ");
+      const citees = s.eintraege.filter((e) => texte.includes(e.anker));
+      expect(citees.length, s.schirm + " : sa recette ne cite aucune de ses ancres")
+        .toBeGreaterThanOrEqual(3);
+    });
+  }
+
+  it("le téléphone est joué, écran par écran : 375 px est une étape, pas une intention", () => {
+    const sans = PHASEC_SCHIRME_ANKER
+      .filter((s) => !s.rezept.some((z) => z.includes("375")))
+      .map((s) => s.schirm);
+    expect(sans, "une recette ne dit rien du téléphone").toEqual([]);
+  });
+
+  it("chaque écran nomme son fichier, et le fichier existe vraiment", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join, dirname } = await import("node:path");
+    const { fileURLToPath } = await import("node:url");
+    const racine = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
+    for (const s of PHASEC_SCHIRME_ANKER) {
+      const src = readFileSync(join(racine, s.datei), "utf8");
+      // Le fichier nommé est bien CELUI qui porte les ancres de cet écran :
+      // un chemin périmé se lirait comme un chemin juste.
+      const sienne = s.eintraege.find((e) => src.includes('data-anker="' + e.anker + '"'));
+      expect(sienne, s.schirm + " : " + s.datei + " ne porte aucune de ses ancres en clair")
+        .toBeTruthy();
+    }
+  });
+});
