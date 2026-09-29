@@ -502,7 +502,14 @@ export function vorlageSetzen(nachweis, { kunde, vorlage } = {}) {
 /** Un champ du Kopf. `buendel` passe par `buendelSetzen` : c'est une liste. */
 export function kopfSetzen(nachweis, feld, wert) {
   if (!KOPF_FELDER.includes(feld)) {
-    throw new Error("Unbekanntes Kopf-Feld: " + String(feld));
+    // LE MESSAGE EST TRADUISIBLE, LE NOM DU CHAMP VOYAGE A COTE. Concatener
+    // le nom dans le texte aurait fabrique une phrase differente a chaque
+    // appel : `tt()` n'aurait jamais trouve de clef, et l'ecran aurait montre
+    // de l'allemand a un lecteur turc. Le nom sert au developpeur, pas au
+    // lecteur — il est donc sur l'erreur, pas dans sa phrase.
+    const e = new Error("Dieses Feld gehört nicht zum Kopf des Nachweises");
+    e.feld = String(feld);
+    throw e;
   }
   const n = kopie(nachweisNormalisieren(nachweis) || {});
   const k = kopie(n.kopf || {});

@@ -533,7 +533,7 @@ export default function SchichtDetail({
           <h4 className="sd-sek-h">{tt("Nachweis dieser Schicht")}</h4>
           <NachweisPanel
             nachweis={nachweis} lnw={zed.lnw || null}
-            tag={Number(tag)} datum={datum} wochentag={wochentag} von={von} bis={bis}
+            datum={datum} wochentag={wochentag} von={von} bis={bis}
             personen={personen} kunde={kunde} nurLesen={lesen}
             onNachweisAendern={onNachweisAendern}
             onLnwAendern={(zNeu) => aendern(() => zNeu)}

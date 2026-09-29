@@ -96,7 +96,7 @@ export function parseWorkbook(wb){
       // se lit comme ce qu'elle est.
       else if(cur&&mk==="N"){const zelle=cellV(ws,addr(6,r));
         const raw=typeof zelle==="string"?zelle:String(zelle??"");
-        if(raw.trim()){let nw=null;
+        if(raw.trim()){let nw;
           try{nw=nachweisNormalisieren(JSON.parse(raw));}catch{nw=null;}
           if(nw)cur.nachweis=nw;}}
       // Update 15 (28.09.2026, clause 220) : la ligne M gagne DEUX offsets

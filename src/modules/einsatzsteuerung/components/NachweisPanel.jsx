@@ -47,7 +47,7 @@ import {
   nachweisNormalisieren, lnwTagNormalisieren, materialZeileNormalisieren,
   vorlageSetzen, kopfSetzen, buendelSetzen, materialSetzen, materialEntfernen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
-  sakraVorschlag, buchstabeFuer, buchstabeVon, zahlSchreiben,
+  sakraVorschlag, buchstabeFuer, zahlSchreiben,
   vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
 } from "../../../lib/nachweis.js";
 
@@ -107,9 +107,11 @@ export default function NachweisPanel({
   // (`day.z.lnw`). Les deux peuvent etre absents : absent se lit « zu
   // ergänzen », jamais un gabarit ni une Sakra supposes.
   nachweis = null, lnw = null,
-  // Le jour : son index dans la semaine (0 = lundi) et sa DATE ISO. Sans la
-  // date, le statut du materiel ne se calcule pas, et l'apercu le DIT.
-  tag = 0, datum = "", wochentag = "",
+  // Le jour, par sa DATE ISO. L'INDEX du jour dans la semaine n'est PAS pris :
+  // ce panneau ne parle qu'au document, et un formulaire ne connait ni lundi
+  // ni mardi, il connait le 17.06.2026. Sans la date, le statut du materiel ne
+  // se calcule pas, et l'apercu le DIT au lieu de supposer.
+  datum = "", wochentag = "",
   // Les heures de la Schicht, pour la pause du formulaire (30 min jusqu'a
   // 10 h, 60 au-dela). Absentes, la pause reste « nicht gemessen ».
   von = "", bis = "",
@@ -275,6 +277,16 @@ export default function NachweisPanel({
                               : tt("nur in der Bemerkung"))
                             : tt("Vorlage fehlt")}
                         </span>
+                        {/* LA QUESTION OUVERTE SE MONTRE, elle ne dort pas dans
+                            un commentaire : « GS/SR » a une colonne sur le
+                            formulaire InfraGO, et ce qu'elle recouvre attend
+                            Wilfrid (clause 230). Le champ existe, son
+                            explication le dit, et rien ne s'y range tout seul. */}
+                        {art && art.offen && (
+                          <span className="nw-offen nw-mini" data-anker={"nw-material-offen" + i}>
+                            {tt(art.offen)}
+                          </span>
+                        )}
                       </td>
                       <td className="num">
                         {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge) + (m.einheit === "m" ? " m" : m.einheit === "h" ? " h" : "")}
@@ -387,9 +399,33 @@ export default function NachweisPanel({
                 </tr>
               </thead>
               <tbody>
-                {personen.map((p) => {
+                {personen.map((p, i) => {
                   const pid = String(p.id || p.name || "");
                   const istSakra = pid && pid === sakraId;
+                  // ============================================================
+                  //  LA PLACE A L ECRAN ET LA PLACE DANS LE MAGASIN SONT DEUX
+                  //  CHOSES, ET CE DEFAUT L A PROUVE.
+                  //
+                  //  Mesure du 29.09 par l'audit de rendu hors ligne
+                  //  (`audit-schirm-rendu`) : le monde VT2609 passe des lignes
+                  //  de personnel SANS `index`, et l'ecran ecrivait alors
+                  //  `data-anker="nw-team-zundefined"` — quarante-cinq fois le
+                  //  mot « undefined » dans le HTML. Une recette du registre
+                  //  qui aurait vise cette ancre aurait vise du vide.
+                  //
+                  //  L ANCRE prend donc la place DANS LA LISTE (`i`) : elle est
+                  //  d'affichage, elle est toujours definie, et elle ne ment
+                  //  sur rien.
+                  //
+                  //  L ECRITURE, elle, exige la place dans `block.pers`
+                  //  (`p.index`). Sans elle, on ne sait pas QUELLE ligne
+                  //  corriger — et ecrire sur la place d'affichage poserait la
+                  //  lettre d'une personne sur la ligne d'une autre. Le champ
+                  //  se FERME donc, et il dit pourquoi. C'est la seule reponse
+                  //  juste : un garde-fou qui aurait rabattu `p.index` sur `i`
+                  //  aurait cache le manque et ecrit faux en silence.
+                  // ============================================================
+                  const schreibPlatz = Number.isInteger(p.index) ? p.index : null;
                   const vomKunden = kunde ? rollenCodeFuer(kunde, p.funktion) : null;
                   const b = buchstabeFuer({
                     ueberschrieben: p.lnwBuchstabe,
@@ -397,7 +433,7 @@ export default function NachweisPanel({
                     grund: vomKunden && vomKunden.refus ? (vomKunden.refus.grund || vomKunden.refus.text) : "",
                   });
                   return (
-                    <tr key={pid || p.index} data-anker={"nw-team-z" + p.index}>
+                    <tr key={pid || "z" + i} data-anker={"nw-team-z" + i}>
                       <td>
                         <span className="nw-name">{p.name || tt(ZU_ERGAENZEN)}</span>
                         <span className="nw-mini">{p.funktion || tt(ZU_ERGAENZEN)}</span>
@@ -406,7 +442,7 @@ export default function NachweisPanel({
                         {/* Un geste se mesure par son EFFET dans le magasin :
                             ce bouton pose `lnw.sakra`, et la pastille voisine le
                             relit. Le bouton, lui, ne dit aucun statut. */}
-                        <button type="button" data-anker={"nw-sakra-" + p.index}
+                        <button type="button" data-anker={"nw-sakra-" + i}
                           className={"chip-pick" + (istSakra ? " on" : "")}
                           aria-pressed={istSakra ? "true" : "false"} disabled={lesen || !pid}
                           title={!pid ? tt("Diese Zeile hat keinen Namen") : lesen ? tt("Dieser Monat ist abgeschlossen") : tt("Diese Person als Sakra des Tages setzen")}
@@ -423,12 +459,14 @@ export default function NachweisPanel({
                         {lesen
                           ? <span className="nw-wert">{b.buchstabe || tt(ZU_ERGAENZEN)}</span>
                           : <input className="inp nw-buchstabe" maxLength={1} value={p.lnwBuchstabe || ""}
-                            data-anker={"nw-buchstabe-" + p.index}
+                            data-anker={"nw-buchstabe-" + i}
                             aria-label={tt("Buchstabe")} placeholder={b.buchstabe || tt(ZU_ERGAENZEN)}
+                            disabled={schreibPlatz === null}
+                            title={schreibPlatz === null ? tt("Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin") : ""}
                             onChange={(e) => {
-                              if (typeof onPersonAendern !== "function" || lesen) return;
+                              if (typeof onPersonAendern !== "function" || lesen || schreibPlatz === null) return;
                               setFehler("");
-                              onPersonAendern(p.index, lnwBuchstabeSetzen(p, e.target.value));
+                              onPersonAendern(schreibPlatz, lnwBuchstabeSetzen(p, e.target.value));
                             }} />}
                         <span className="nw-mini">
                           {b.buchstabe
@@ -555,16 +593,3 @@ export default function NachweisPanel({
   );
 }
 
-/** Expose pour le banc et pour l'integrateur : la liste des ancres que cet
- *  ecran promet. Une recette qui vise un `data-anker` absent d'ici vise une
- *  position, et une position bouge. */
-export const NACHWEIS_ANKER = Object.freeze([
-  "nw", "nw-kunde", "nw-kunde-f", "nw-vorlage-f", "nw-auftragnehmer",
-  "nw-kopf", "nw-kopf-buendel", "nw-material", "nw-material-tbl",
-  "nw-material-neu", "nw-material-add", "nw-team", "nw-team-tbl",
-  "nw-meldung", "nw-meldung-bem", "nw-vorschau", "nw-vorschau-tbl",
-  "nw-vorschau-sakra", "nw-vorschau-bemerkung", "nw-vorschau-kopf",
-  "nw-vorschau-hinweis",
-]);
-
-export { buchstabeVon };

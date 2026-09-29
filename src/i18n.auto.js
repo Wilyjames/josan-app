@@ -1,6 +1,19 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
+  // une ligne de personnel sans position dans le Wochenplan ne peut pas
+  // recevoir de lettre, et le champ le dit au lieu d'écrire sur la ligne
+  // d'une autre personne.
+    "Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin": "Cette ligne n'a pas de position dans le plan hebdomadaire : la lettre ne saurait pas où aller",
+  // 29.09.2026 — MISSION S1 (clause 231), suite : les phrases nées dans la
+  // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
+  // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
+  // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
+    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR : ce que recouvre l'abréviation reste à clarifier par Wilfrid",
+    "Ohne Artikel lässt sich keine Menge melden": "Sans article, aucune quantité ne peut être déclarée",
+    "Diese Materialzeile gibt es nicht": "Cette ligne de matériel n'existe pas",
+    "Dieses Feld gehört nicht zum Kopf des Nachweises": "Ce champ n'appartient pas à l'en-tête du justificatif",
   // 29.09.2026 — MISSION S1 (clause 231) : le Schicht-Detail devient la
   // source de tous les documents. Les champs du Nachweis, leurs explications
   // (« Wozu » / « Landet auf ») et l'aperçu « So steht es auf dem Nachweis ».
@@ -8061,6 +8074,19 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Rien n'attend de décision — mais toutes les sources n'ont pas répondu.",
   },
   "en": {
+  // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
+  // une ligne de personnel sans position dans le Wochenplan ne peut pas
+  // recevoir de lettre, et le champ le dit au lieu d'écrire sur la ligne
+  // d'une autre personne.
+    "Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin": "This row has no position in the weekly plan, so the letter would not know where to go",
+  // 29.09.2026 — MISSION S1 (clause 231), suite : les phrases nées dans la
+  // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
+  // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
+  // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
+    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: what the abbreviation covers is still to be clarified by Wilfrid",
+    "Ohne Artikel lässt sich keine Menge melden": "Without an article no quantity can be reported",
+    "Diese Materialzeile gibt es nicht": "This material row does not exist",
+    "Dieses Feld gehört nicht zum Kopf des Nachweises": "This field does not belong to the proof's header",
   // 29.09.2026 — MISSION S1 (clause 231) : le Schicht-Detail devient la
   // source de tous les documents. Les champs du Nachweis, leurs explications
   // (« Wozu » / « Landet auf ») et l'aperçu « So steht es auf dem Nachweis ».
@@ -16112,6 +16138,19 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nothing is waiting for a decision — but not every source has answered.",
   },
   "tr": {
+  // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
+  // une ligne de personnel sans position dans le Wochenplan ne peut pas
+  // recevoir de lettre, et le champ le dit au lieu d'écrire sur la ligne
+  // d'une autre personne.
+    "Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin": "Bu satırın haftalık planda bir konumu yok: harf nereye gideceğini bilemez",
+  // 29.09.2026 — MISSION S1 (clause 231), suite : les phrases nées dans la
+  // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
+  // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
+  // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
+    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: kısaltmanın neyi kapsadığı Wilfrid tarafından netleştirilecek",
+    "Ohne Artikel lässt sich keine Menge melden": "Kalem olmadan miktar bildirilemez",
+    "Diese Materialzeile gibt es nicht": "Bu malzeme satırı mevcut değil",
+    "Dieses Feld gehört nicht zum Kopf des Nachweises": "Bu alan hakedişin başlığına ait değil",
   // 29.09.2026 — MISSION S1 (clause 231) : le Schicht-Detail devient la
   // source de tous les documents. Les champs du Nachweis, leurs explications
   // (« Wozu » / « Landet auf ») et l'aperçu « So steht es auf dem Nachweis ».
@@ -24163,6 +24202,19 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Hiçbir şey karar beklemiyor — ama her kaynak yanıt vermedi.",
   },
   "pl": {
+  // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
+  // une ligne de personnel sans position dans le Wochenplan ne peut pas
+  // recevoir de lettre, et le champ le dit au lieu d'écrire sur la ligne
+  // d'une autre personne.
+    "Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin": "Ten wiersz nie ma pozycji w planie tygodniowym: litera nie wiedziałaby, gdzie trafić",
+  // 29.09.2026 — MISSION S1 (clause 231), suite : les phrases nées dans la
+  // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
+  // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
+  // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
+    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: co obejmuje ten skrót, wymaga jeszcze wyjaśnienia przez Wilfrida",
+    "Ohne Artikel lässt sich keine Menge melden": "Bez pozycji nie można zgłosić ilości",
+    "Diese Materialzeile gibt es nicht": "Ten wiersz materiału nie istnieje",
+    "Dieses Feld gehört nicht zum Kopf des Nachweises": "To pole nie należy do nagłówka potwierdzenia",
   // 29.09.2026 — MISSION S1 (clause 231) : le Schicht-Detail devient la
   // source de tous les documents. Les champs du Nachweis, leurs explications
   // (« Wozu » / « Landet auf ») et l'aperçu « So steht es auf dem Nachweis ».
@@ -32221,6 +32273,19 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nic nie czeka na decyzję — ale nie każde źródło odpowiedziało.",
   },
   "ro": {
+  // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
+  // une ligne de personnel sans position dans le Wochenplan ne peut pas
+  // recevoir de lettre, et le champ le dit au lieu d'écrire sur la ligne
+  // d'une autre personne.
+    "Diese Zeile hat keine Position im Wochenplan — der Buchstabe wüsste nicht, wohin": "Acest rând nu are o poziție în planul săptămânal: litera nu ar ști unde să meargă",
+  // 29.09.2026 — MISSION S1 (clause 231), suite : les phrases nées dans la
+  // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
+  // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
+  // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
+    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: ce acoperă abrevierea urmează să fie clarificat de Wilfrid",
+    "Ohne Artikel lässt sich keine Menge melden": "Fără articol nu se poate raporta nicio cantitate",
+    "Diese Materialzeile gibt es nicht": "Acest rând de material nu există",
+    "Dieses Feld gehört nicht zum Kopf des Nachweises": "Acest câmp nu aparține antetului dovezii",
   // 29.09.2026 — MISSION S1 (clause 231) : le Schicht-Detail devient la
   // source de tous les documents. Les champs du Nachweis, leurs explications
   // (« Wozu » / « Landet auf ») et l'aperçu « So steht es auf dem Nachweis ».
