@@ -7950,7 +7950,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie,
 [data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
 [data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
-[data-theme=dark] .dka-hinweis{color:#D8DEE6}
+[data-theme=dark] .dka-hinweis,
+/* 29.09.2026 · UPDATE 3 — la Checkliste (.ckl-*) rejoint la MEME liste, pour
+   la meme raison : une cinquieme ecriture de la meme encre serait une dette
+   de plus, et la charte 4B interdit une couleur en dur supplementaire. */
+[data-theme=dark] .ckl,[data-theme=dark] .ckl-kopf h3,[data-theme=dark] .ckl-h4,
+[data-theme=dark] .ckl-w,[data-theme=dark] .ckl-e-label,[data-theme=dark] .ckl-tab td,
+[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -8055,4 +8061,94 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .dka-box{background:${C.shell3};border-color:${C.slate2}}
 [data-theme=dark] .dka-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .dka-liste li.dka-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 3 · 29.09.2026 — BAUSTELLEN-CHECKLISTE (.ckl-*), phase C.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE L'INCONNU, ici comme sur le papier : ce que le PDF imprime
+   « zu ergaenzen », l'ecran le montre en ambre. Meme grammaire que .dka-*,
+   parce que c'est le meme document vu de deux cotes.
+   LA CASE OK EST UN CARRE VIDE, et elle le reste : aucune regle de ce bloc ne
+   la remplit, aucun :checked, aucun contenu. Rien ne la coche.
+   ============================================================ */
+.ckl{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.ckl-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.ckl-kopf-t{min-width:0;flex:1 1 auto}
+.ckl-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.ink}}
+.ckl-kopf-sub{color:${C.slate};font-size:var(--fs-sm);overflow-wrap:break-word}
+.ckl-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.ckl-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.ckl-sek{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.ckl-h4{margin:0;font-size:var(--fs-lg);color:${C.ink}}
+.ckl-bandeau{padding:6px 10px;background:${C.shell};color:${C.primSoft};border-radius:8px}
+.ckl-zeile{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.ckl-akte{font-family:${FONT_MONO};font-weight:700;color:${C.ink}}
+.ckl-zeitraum{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-nummern{font-family:${FONT_MONO};font-size:var(--fs-sm);margin-top:4px}
+.ckl-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.ckl-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.ckl-klein{font-size:var(--fs-xs);color:${C.slate}}
+.ckl-quelle{font-family:${FONT_MONO};font-size:var(--fs-xs)}
+.ckl-leer{font-size:var(--fs-sm)}
+.ckl-mini{margin-left:6px}
+/* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
+.ckl-gitter{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.ckl-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ckl-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700}
+.ckl-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+/* L'inconnu porte sa couleur, la meme qu'au papier — et il est aussi ECRIT
+   (« zu ergaenzen ») : une couleur seule ne se lit pas sur un ecran en noir
+   et blanc ni par qui ne distingue pas l'ambre. */
+.ckl-w{color:${C.ink}}
+.ckl-offen{color:${C.amber};font-style:italic}
+.ckl-tab-wrap{overflow-x:auto}
+.ckl-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ckl-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700;
+ position:sticky;top:0}
+.ckl-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
+.ckl-nr{font-family:${FONT_MONO};color:${C.slate};white-space:nowrap}
+.ckl-num{text-align:right}
+.ckl-ok-sp{width:38px;text-align:center}
+/* LE CARRE VIDE. Il n'a ni contenu, ni etat, ni :checked — seul un humain le
+   remplit, sur le papier, apres avoir regarde. */
+.ckl-box{display:inline-block;width:14px;height:14px;border:1.5px solid ${C.slate2};
+ border-radius:3px;background:${C.card}}
+.ckl-block{display:flex;flex-direction:column;gap:6px}
+.ckl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ckl-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
+.ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
+.ckl-e-label{font-weight:700;color:${C.ink}}
+.ckl-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-versionen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ckl-v-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.ckl-v-nr{font-weight:700}
+.ckl-v-zeit{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ckl-akt-btn{min-height:44px;background:${C.prim};color:${C.card};border:1px solid ${C.primDeep};
+ border-radius:12px;padding:8px 16px;font-family:inherit;font-weight:700}
+.ckl-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit;align-self:flex-start}
+@media(max-width:430px){
+  .ckl{padding:12px;border-radius:var(--r)}
+  .ckl-gitter{grid-template-columns:1fr}
+  .ckl-akt{flex-direction:column;align-items:stretch}
+  .ckl-akt>button,.ckl-mehr{width:100%;justify-content:center}
+  .ckl-tab{font-size:var(--fs-xs)}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que les blocs .sd / .iv / .dka, et l'encre claire vient de la
+   liste commune plus haut — pas d'un hex de plus. */
+[data-theme=dark] .ckl{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ckl-sek,[data-theme=dark] .ckl-tab td{border-color:${C.shell3}}
+[data-theme=dark] .ckl-x,[data-theme=dark] .ckl-v-btn,[data-theme=dark] .ckl-mehr{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ckl-hinweis{background:${C.shell3}}
+[data-theme=dark] .ckl-box{background:${C.shell3};border-color:${C.slate2}}
+[data-theme=dark] .ckl-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
 `;

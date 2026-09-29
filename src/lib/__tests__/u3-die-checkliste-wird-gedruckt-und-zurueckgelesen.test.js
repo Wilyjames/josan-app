@@ -1,0 +1,317 @@
+// ============================================================
+//  BANC UPDATE 3 · SECOND ÉTAGE (CHAÎNE) — DE LA GRAPPE AU PDF RELU.
+//  29.09.2026, mission C2 (Wortlaut 219, phase C ; relevés D2/D3).
+//
+//  LA CHAÎNE JOUÉE ICI, EN ENTIER ET SANS FAUX :
+//    trois semaines de plan → `baustellenRegister` → une AKTE consolidée
+//    (`akteKonsolidieren`) → `postfachDerGruppe` → `checklisteEntwurf` →
+//    `neuesDokument` (l'objet F4 de C1) → `messeDokumentPdf` (la MESURE, avant
+//    qu'un trait soit tracé) → `dokumentPdfBytes` → `pdfjs-dist`.
+//
+//  Aucune assertion ne porte sur le code source : tout ce qui est affirmé plus
+//  bas a été LU dans le fichier produit. « Un banc n'est pas un navigateur » —
+//  ici c'est le PDF qui est relu, pas l'intention.
+//
+//  ============================================================
+//  LE CHARGEMENT SE PAIE AVANT LA MONTRE (leçon du 24.09). jsPDF et pdfjs-dist
+//  pèsent plusieurs secondes au premier `import()`. Facturés dans un `it`, ils
+//  mangeraient les 20 s du premier essai et le banc sortirait « timed out »
+//  SANS UNE SEULE ASSERTION. L'arbre des modules se paie donc ici.
+//
+//  ============================================================
+//  LES FIXTURES SONT INVENTÉES, ET ELLES LE DISENT. Les 38 fiches réelles
+//  (D4) et le gabarit vierge restent HORS DÉPÔT ; ce banc joue le monde
+//  « Musterstrecke Nord » de son frère d'unité. Ce qui est comparé aux pièces
+//  réelles, ce sont les LIBELLÉS relevés dans D2/D3, pas des données.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { emptyBlock } from "../woche.js";
+import { neuesDokument, neueVersion, zustandSetzen, offenePflicht, ZU_ERGAENZEN_TEXT, Z_GESENDET }
+  from "../dokument/objekt.js";
+import { messeDokumentPdf, dokumentPdfBytes, dokumentDateiName } from "../dokument/pdf.js";
+import { akteKonsolidieren, normAktenRegister } from "../akte.js";
+import {
+  postfachDerGruppe, checklisteEntwurf, checklisteGrappen, checklisteGabarit,
+  CHECKLISTE_VORLAGE_VERSION, OK_KAESTEN_ANZAHL,
+} from "../checkliste.js";
+
+await import("jspdf");
+const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+
+/** Relit des octets de PDF comme la sonde de la maison le fait — même build
+ *  « legacy », mêmes options que le banc F4 de C1. Un second lecteur
+ *  divergerait au premier correctif. */
+async function pdfLesen(bytes) {
+  const kopf = String.fromCharCode(...Array.from(bytes.slice(0, 5)));
+  const doc = await pdfjs.getDocument({
+    data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true,
+  }).promise;
+  const seiten = [];
+  for (let i = 1; i <= doc.numPages; i += 1) {
+    const tc = await (await doc.getPage(i)).getTextContent();
+    seiten.push(tc.items.map((x) => String(x.str || "")));
+  }
+  return {
+    kopf, seitenZahl: doc.numPages, seiten, items: seiten.flat(),
+    text: seiten.map((s) => s.join(" ")).join("\n").replace(/[ \t]+/g, " "),
+  };
+}
+
+// ------------------------------------------------------------
+//  LE MONDE : chantier externe, trois semaines discontinues, trois salariés
+//  JOSAN, un FA d'une autre société et un Sh2 de la maison.
+// ------------------------------------------------------------
+const NAME = "Musterstrecke Nord";
+const KUNDE = "Muster Infra AG";
+const ANR = "A-MUSTER-1";
+const FREMDFIRMA = "Fremdbau Muster GmbH";
+const LEUTE = [
+  { name: "Anna Muster", funktion: "150 SA", zweit: "" },
+  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BE" },
+  { name: "Cem Muster", funktion: "200 ARB", zweit: "" },
+];
+const EIGENTUM = { massnahme: "fremd", material: "fremd", personal: "josan", firma: FREMDFIRMA };
+
+function person(p, tage) {
+  const perDay = Array(7).fill(null).map(() => ({}));
+  for (const d of tage) perDay[d] = { gemeldet: p.name, funktion: p.funktion, zweitfunktion: p.zweit };
+  return { perDay };
+}
+function woche(tag, monday, tage, mat = []) {
+  const b = emptyBlock();
+  b.addr = "Musterweg 1, 99999 Musterstadt";
+  for (const d of tage) {
+    b.titles[d] = NAME;
+    b.days[d] = { ...b.days[d], uhrzeit: "07:00-19:00", kunde: KUNDE, anr: ANR,
+      ap: "Muster Ansprech · 0000 000000", z: { eigentum: EIGENTUM, sipla: "SIPLA-MUSTER-7" } };
+  }
+  b.pers = LEUTE.map((p) => person(p, tage));
+  b.mat = mat;
+  return { tag, monday, blocks: [b] };
+}
+const WEEKS = [
+  woche("03.08-09.08.26", new Date(2026, 7, 3).toISOString(), [0, 1, 2], [
+    { tag: 0, name: "FA Fremdbau 600", menge: "600", einheit: "m" },
+    { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" },
+  ]),
+  woche("10.08-16.08.26", new Date(2026, 7, 10).toISOString(), [0, 1, 2, 3, 4]),
+  woche("24.08-30.08.26", new Date(2026, 7, 24).toISOString(), [0, 1]),
+];
+
+/** La chaîne complète, jouée une fois, sans horloge cachée. */
+function dossier() {
+  const gruppe = checklisteGrappen({ weeks: WEEKS })[0];
+  const k = akteKonsolidieren(normAktenRegister(null), { gruppe, kunde: KUNDE, jahr: "2026" });
+  const bund = postfachDerGruppe(WEEKS, gruppe);
+  const entwurf = checklisteEntwurf(bund, { akte: k.eintrag.nummer });
+  const dok = neuesDokument({
+    id: "dok-u3-1", vorlage: entwurf.vorlage, vorlageVersion: entwurf.vorlageVersion,
+    akte: entwurf.akte, baustelle: entwurf.baustelle, zeitraum: entwurf.zeitraum,
+    felder: entwurf.felder, tabellen: entwurf.tabellen, zuErgaenzen: entwurf.zuErgaenzen,
+    jetzt: "2026-09-29T08:00:00.000Z", erstelltVon: "Prüfer",
+  });
+  return { gruppe, register: k.register, akte: k.eintrag, bund, entwurf, dok,
+    gabarit: checklisteGabarit(entwurf.jahr) };
+}
+
+// ============================================================
+describe("U3 chaîne · le PDF se MESURE avant de s'écrire", () => {
+  it("le plan nomme chaque bloc, sa page et son y — et RIEN ne déborde", async () => {
+    const { gabarit, dok } = dossier();
+    const plan = await messeDokumentPdf(gabarit, dok);
+    expect(plan.ueberlaeufe, "un débordement mesuré est un défaut, pas un détail")
+      .toEqual([]);
+    expect(plan.seiten, "une fiche de trois semaines tient sur plusieurs pages")
+      .toBeGreaterThanOrEqual(2);
+    for (const b of plan.bloecke) {
+      expect(Number.isFinite(b.y), b.art).toBe(true);
+      expect(b.seite, b.art).toBeGreaterThanOrEqual(1);
+      expect(b.seite, b.art).toBeLessThanOrEqual(plan.seiten);
+    }
+  });
+
+  it("la colonne OK ne porte AUCUN texte : 29 cases, 29 cellules muettes", async () => {
+    const { gabarit, dok } = dossier();
+    const plan = await messeDokumentPdf(gabarit, dok);
+    const kaesten = plan.bloecke
+      .filter((b) => b.art === "tabelleZeile")
+      .flatMap((b) => b.zellen.filter((z) => z.kasten));
+    expect(kaesten.length, "13 en A + 16 en B").toBe(OK_KAESTEN_ANZAHL);
+    expect(kaesten.every((z) => z.text === "" && !z.unbekannt),
+      "une case ne dit ni « zu ergänzen » ni « OK »").toBe(true);
+  });
+
+  it("un libellé trop long pour sa colonne SERAIT signalé — le garde vit", async () => {
+    const { gabarit, dok } = dossier();
+    // DEUX colonnes : avec une seule, le poids est relatif à lui-même et la
+    // colonne prend toute la largeur — le témoin n'aurait rien prouvé.
+    const abime = { ...gabarit, kopf: [{ feld: "baustelle", label: "X" }], abschnitte: [
+      { art: "tabelle", titel: "T", tabelle: "t", spalten: [
+        { feld: "a", label: "A", gewicht: 0.3 }, { feld: "b", label: "B", gewicht: 12 }] }] };
+    const dokAbime = { ...dok, tabellen: { t: [
+      { a: "Baustellenkontrollprotokollnummernkreisbezeichnung", b: "kurz" }] } };
+    const plan = await messeDokumentPdf(abime, dokAbime);
+    expect(plan.ueberlaeufe.length, "le témoin positif : la mesure voit un débordement")
+      .toBeGreaterThan(0);
+  });
+});
+
+// ============================================================
+describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
+  it("c'est bien un PDF, paginé, et il porte les libellés de D2/D3", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    expect(lu.kopf).toBe("%PDF-");
+    expect(lu.seitenZahl).toBeGreaterThanOrEqual(2);
+    // Les titres relevés fragment par fragment dans le gabarit vierge (D3 §1.2).
+    for (const t of ["BAUSTELLEN-CHECKLISTE", "A.1 LEISTUNGSUMFANG", "A.2 PERSONAL",
+      "A.3 DOKUMENTATION", "A.4 MATERIAL", "B.1 LEISTUNGSUMFANG", "B.2 PERSONAL",
+      "B.3 DOKUMENTATION", "B.4 MATERIAL", "PERSONAL-ANLAGE", "EINSATZDETAILS"]) {
+      expect(lu.text, t).toContain(t);
+    }
+    // Les colonnes, mot pour mot.
+    for (const c of ["Position", "Angabe", "Nr. / Stand", "Material", "SOLL", "IST", "OK",
+      "Funktion", "Mitarbeiter", "Uhrzeit", "Anz.", "Status", "Bezug", "Datum"]) {
+      expect(lu.items, c).toContain(c);
+    }
+    // Les numéros de ligne officiels, des deux bouts.
+    for (const nr of ["A.1.1", "A.4.5", "B.1.1", "B.4.8"]) expect(lu.items, nr).toContain(nr);
+  });
+
+  it("l'en-tête porte l'AKTE, la période et le donneur d'ordre — pas un exemple", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    expect(lu.text).toContain("AKTE-2026-0001");
+    expect(lu.text).toContain("03.08.2026 - 25.08.2026");
+    expect(lu.text).toContain(`${KUNDE} ${ANR}`);
+    expect(lu.text, "trois personnes, comptées au maximum d'un jour").toContain("200 ARB (2)");
+    expect(lu.text).toContain(NAME);
+  });
+
+  it("AUCUNE case cochée, AUCUNE signature, AUCUN nom de signataire", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    // Aucun glyphe de case cochée, sous aucune de ses formes.
+    for (const g of ["☑", "☒", "✓", "✔", "[x]", "[X]"]) {
+      expect(lu.text.includes(g), g).toBe(false);
+    }
+    // Les trois zones de signature existent, et rien n'est écrit dedans :
+    // le libellé sort SOUS le trait, et pas une date ne l'accompagne.
+    expect(lu.text).toContain("Einsatzleitung");
+    expect(lu.text).toContain("Sicherungsaufsicht (SA)");
+    expect(lu.text).toContain("Lagerist");
+    expect(/Einsatzleitung[^\n]{0,40}(Anna|Bodo|Cem) Muster/.test(lu.text),
+      "aucun nom n'est proposé comme signataire").toBe(false);
+    expect(lu.text.includes("unterschrieben am"), "aucune date de signature").toBe(false);
+  });
+
+  it("la colonne IST reste « zu ergänzen », et la feuille dit pourquoi", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    expect(lu.items).toContain(ZU_ERGAENZEN_TEXT);
+    expect(lu.text, "la liste « à compléter » est imprimée AVEC la feuille")
+      .toContain("Noch zu ergänzen");
+    expect(lu.text).toContain("Update 12");
+    expect(lu.text, "un carré vide n'est pas un OK, et la feuille l'écrit")
+      .toContain("Ein leeres Kästchen ist kein OK");
+  });
+
+  it("A et B reflètent chaque objet : le FA du tiers, le Sh2 de la maison", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    expect(lu.items, "le Sh2 occupe une ligne libre de la section A").toContain("SH2 Scheibe");
+    expect(lu.items).toContain("6 Stk");
+    expect(lu.items, "les 600 m de FA du tiers").toContain("600 m");
+    expect(lu.text, "la firme étrangère est nommée, jamais « Josan »").toContain(FREMDFIRMA);
+  });
+
+  it("l'annexe Personal porte les trois salariés et leurs intervalles", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    for (const p of LEUTE) expect(lu.text, p.name).toContain(p.name);
+    expect(lu.text, "les trois plages, le trou respecté")
+      .toContain("03.08. - 05.08., 10.08. - 14.08., 24.08. - 25.08.");
+    expect(lu.text, "la Zweitfunktion se voit ici, pas au compte").toContain("200 ARB / 250 BE");
+    expect(lu.text).toContain("07:00 - 19:00");
+  });
+
+  it("le pied porte la version SUIVIE — le PDF vierge, jamais le DOCX", async () => {
+    const { gabarit, dok } = dossier();
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    expect(lu.text).toContain(CHECKLISTE_VORLAGE_VERSION);
+    expect(dokumentDateiName(gabarit, dok)).toContain("AKTE-2026-0001");
+    expect(dokumentDateiName(gabarit, dok)).toMatch(/\.pdf$/);
+  });
+});
+
+// ============================================================
+describe("U3 chaîne · un seul dossier, une version actualisée, la signée figée", () => {
+  it("trois semaines ne font qu'UNE seule AKTE, et la seconde passe ne la double pas", () => {
+    const { gruppe, register } = dossier();
+    const zweite = akteKonsolidieren(register, { gruppe, kunde: KUNDE, jahr: "2026" });
+    expect(zweite.neu, "la grappe retrouve son dossier, elle n'en ouvre pas un second").toBe(false);
+    expect(zweite.register.eintraege.length).toBe(1);
+    expect(zweite.eintrag.nummer).toBe("AKTE-2026-0001");
+  });
+
+  it("une quatrième semaine actualise le brouillon sans changer de dossier", () => {
+    const { akte } = dossier();
+    const plus = [...WEEKS, woche("31.08-06.09.26", new Date(2026, 7, 31).toISOString(), [0, 1, 2])];
+    const gruppe2 = checklisteGrappen({ weeks: plus })[0];
+    const e2 = checklisteEntwurf(postfachDerGruppe(plus, gruppe2), { akte: akte.nummer });
+    expect(e2.felder.akte.wert, "le même dossier").toBe("AKTE-2026-0001");
+    expect(e2.felder.zeitraum.wert, "la période s'allonge").toContain("02.09.2026");
+    expect(e2.tabellen.personal[0].einsatzdatum, "une plage de plus")
+      .toContain("31.08. - 02.09.");
+    expect(gruppe2.wochen.length).toBe(4);
+  });
+
+  it("la version déjà signée reste identique, mot pour mot", async () => {
+    const { gabarit, dok, akte } = dossier();
+    // On fige la version 1 par la grammaire des états de C1 : sans pièce de
+    // retour, « unterschrieben » est REFUSÉ — l'app ne signe pas. On ne peut
+    // donc geler qu'en archivant, et c'est exactement le point : la version 1
+    // ne bouge plus.
+    const v1 = { ...dok, zustand: "unterschrieben",
+      rueckgabe: { dateiId: "datei-erfunden-1", name: "Rückläufer.pdf", woche: "03.08-09.08.26", version: 1 } };
+    const vorher = await pdfLesen(await dokumentPdfBytes(gabarit, v1));
+
+    // La quatrième semaine arrive : une version NEUVE, reliée.
+    const plus = [...WEEKS, woche("31.08-06.09.26", new Date(2026, 7, 31).toISOString(), [0, 1, 2])];
+    const e2 = checklisteEntwurf(postfachDerGruppe(plus, checklisteGrappen({ weeks: plus })[0]),
+      { akte: akte.nummer });
+    const r = neueVersion(v1, { id: "dok-u3-2", jetzt: "2026-09-30T08:00:00.000Z", von: "Prüfer",
+      felder: e2.felder, tabellen: e2.tabellen, zuErgaenzen: e2.zuErgaenzen });
+    expect(r.refus, "une version neuve ne se refuse pas").toBeUndefined();
+    expect(r.dokument.version).toBe(2);
+    expect(r.dokument.wurzel).toBe(v1.wurzel);
+    expect(r.dokument.rueckgabe, "un autre papier n'hérite pas de la pièce signée").toBeNull();
+
+    const nachher = await pdfLesen(await dokumentPdfBytes(gabarit, v1));
+    expect(nachher.text, "la version 1 n'a pas bougé d'un mot").toBe(vorher.text);
+    const neu = await pdfLesen(await dokumentPdfBytes(gabarit, r.dokument));
+    expect(neu.text).toContain("31.08. - 02.09.");
+    expect(vorher.text.includes("31.08. - 02.09."), "et elle ne l'a jamais porté").toBe(false);
+  });
+});
+
+// ============================================================
+describe("U3 chaîne · une fiche incomplète ne sort pas", () => {
+  it("sans Auftraggeber, la porte de l'envoi refuse et NOMME ce qui manque", () => {
+    const b = emptyBlock();
+    b.titles[0] = "Muster ohne Kunde";
+    b.days[0] = { ...b.days[0], uhrzeit: "07:00-19:00", anr: "A-MUSTER-9" };
+    b.pers = [person(LEUTE[0], [0])];
+    const w = { tag: "07.09-13.09.26", monday: new Date(2026, 8, 7).toISOString(), blocks: [b] };
+    const e = checklisteEntwurf(postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]),
+      { akte: "AKTE-2026-0009" });
+    const dok = neuesDokument({ id: "dok-u3-9", vorlage: e.vorlage, vorlageVersion: e.vorlageVersion,
+      akte: e.akte, felder: e.felder, tabellen: e.tabellen, zuErgaenzen: e.zuErgaenzen,
+      jetzt: "2026-09-29T08:00:00.000Z" });
+    expect(dok.zustand, "un brouillon incomplet s'annonce à sa naissance").toBe("zu ergänzen");
+    expect(offenePflicht(dok).map((o) => o.feld)).toContain("auftraggeber");
+    const r = zustandSetzen(dok, Z_GESENDET, { jetzt: "2026-09-29T09:00:00.000Z" });
+    expect(r.refus.code).toBe("pflichtfelder_offen");
+    expect(r.refus.felder.join(" "), "le refus dit son motif").toContain("Auftraggeber");
+  });
+});

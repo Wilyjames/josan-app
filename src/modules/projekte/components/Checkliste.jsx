@@ -1,0 +1,428 @@
+// ============================================================
+//  Checkliste — 29.09.2026 · UPDATE 3, phase C (clause 219 du Wortlaut).
+//  « Une Baustellen-Checkliste vivante par chantier » : un brouillon UNIQUE
+//  par AKTE, visible dans son dossier, consolidant toutes les semaines de la
+//  grappe — jamais une nouvelle checkliste chaque KW.
+//
+//  IL VIT DANS LE DOSSIER DU CHANTIER. D'où sa place dans
+//  `modules/projekte/components/`, à côté de `ProjekteBereich.jsx` : c'est là
+//  que la grappe (`baustellenRegister`) et l'AKTE (`lib/akte.js`) se lisent.
+//  Le DOCUMENT qui en sort, lui, vit dans le Baustellen-Postfach et se montre
+//  par `DokumentAnsicht` (C1) — cet écran-ci ne le redessine pas.
+//
+//  ============================================================
+//  CET ÉCRAN N'ÉCRIT RIEN. Aucun repository n'est importé, et c'est voulu :
+//  il rend ses gestes à son appelant (`onAkteAnlegen`, `onEntwurfSpeichern`,
+//  `onDokumentOeffnen`), et c'est l'intégration (C5) qui passe la porte à sept
+//  étapes. Un écran ne détient pas le droit d'écrire.
+//
+//  ============================================================
+//  CE QU'IL MONTRE, ET POURQUOI.
+//
+//  · LA VERSION QU'IL SUIT. Deux gabarits portent `JOS-QM-CL-BAU-001 V1.0`
+//    avec des champs différents (D3 §0). Le concept tranche : le PDF vierge
+//    fait foi sur le DOCX, « et l'écran affiche quelle version il suit ». Il
+//    est donc écrit en toutes lettres, en tête, avec le conflit à côté.
+//  · LE RAPPROCHEMENT À CONFIRMER. « Si le projet est absent ou l'identité
+//    ambiguë, le rapprochement à confirmer est affiché » (F1). Deux dossiers
+//    touchés : rien n'est fusionné, la question est posée.
+//  · POURQUOI `IST` EST VIDE. Le constat vient du consommé confirmé, donc de
+//    l'update 12, qui n'existe pas. L'écran le DIT — un vide muet se lirait
+//    comme un oubli.
+//  · CE QUE LA MAISON NE SAIT PAS. La liste « zu ergänzen » est montrée
+//    entière, obligatoires d'abord, chacun avec SON motif : un manque sans
+//    motif ne se corrige pas (09.08).
+//
+//  CE QU'IL NE FAIT JAMAIS : cocher une case, proposer un nom de signataire,
+//  écrire « Josan » là où l'entreprise étrangère est inconnue, ou remplir une
+//  cellule `IST`.
+//
+//  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.ckl-`),
+//  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
+//  de 44 px, mode sombre complet, chaque statut dans sa pastille. Chaque texte
+//  passe par `tt()` (cinq langues).
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
+import {
+  CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
+  OK_KAESTEN_ANZAHL, ABGLEICH, PERSONAL_STATUS,
+  postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum,
+} from "../../../lib/checkliste.js";
+// La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
+// elle n'a qu'un seul fabricant — celui que `SchichtDetail` emploie déjà. Une
+// seconde définition divergerait au premier réglage.
+import { istTelefon } from "../../einsatzsteuerung/zusatz.js";
+
+/** La largeur est LUE, pas supposée — la maison a déjà payé un clic hors
+ *  écran pour avoir supposé. Hors navigateur (bancs) elle vaut 0 et la mise
+ *  en page reste celle du bureau. */
+function fensterBreite() {
+  try {
+    return (typeof window !== "undefined" && window && Number(window.innerWidth)) || 0;
+  } catch { return 0; }
+}
+
+/** Un statut se lit dans sa pastille, jamais dans la couleur d'un bouton
+ *  (charte 4B point 6 — le faux vert du pictogramme a été mesuré une fois). */
+const ABGLEICH_CHIP = {
+  ok: "green", ohne_akte: "amber", mehrdeutig: "red", ohne_projekt: "amber",
+};
+const ABGLEICH_TEXT = {
+  ok: "Akte zugeordnet",
+  ohne_akte: "Noch keine Akte für diese Baustelle",
+  mehrdeutig: "Mehrdeutig: mehrere Akten betroffen",
+  ohne_projekt: "Kein Projekt zu dieser Baustelle gefunden",
+};
+const STATUS_CHIP = {
+  durchgefuehrt: "green", nicht_durchgefuehrt: "red",
+  geplant_unbestaetigt: "amber", offen: "slate",
+};
+
+/** La valeur d'une cellule, ou le mot que le PDF imprimera. L'écran et le
+ *  papier disent le MÊME mot : deux vocabulaires pour un seul manque feraient
+ *  deux vérités sur la même feuille. */
+function Wert({ v }) {
+  const vide = v == null || v === "";
+  return <span className={"ckl-w" + (vide ? " ckl-offen" : "")}>{vide ? tt(ZU_ERGAENZEN_TEXT) : String(v)}</span>;
+}
+
+/** Un tableau de lignes de contrôle. La colonne OK est une colonne de CASES,
+ *  dessinées VIDES — comme sur le papier. Rien ne les coche. */
+function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false }) {
+  return (
+    <div className="ckl-block">
+      <h4 className="ckl-h4">{tt(titel)}</h4>
+      <div className="ckl-tab-wrap">
+        <table className="ckl-tab">
+          <thead>
+            <tr>
+              <th scope="col">{tt("Position")}</th>
+              <th scope="col">{tt(mitSollIst ? "Material" : "Bezeichnung")}</th>
+              {mitSollIst
+                ? (<><th scope="col" className="ckl-num">{tt("SOLL")}</th>
+                  <th scope="col" className="ckl-num">{tt("IST")}</th></>)
+                : <th scope="col">{tt(wertLabel)}</th>}
+              <th scope="col" className="ckl-ok-sp">{tt("OK")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {zeilen.map((z) => (
+              <tr key={z.nr}>
+                <td className="ckl-nr">{z.nr}</td>
+                <td>{tt(mitSollIst ? z.material : z.position)}</td>
+                {mitSollIst
+                  ? (<><td className="ckl-num"><Wert v={z.soll} /></td>
+                    <td className="ckl-num"><Wert v={z.ist} /></td></>)
+                  : <td><Wert v={z.angabe} /></td>}
+                <td className="ckl-ok-sp">
+                  {/* Le carré vide. Il n'est pas un contrôle : rien ne le coche,
+                      ici pas plus que sur le papier. */}
+                  <span className="ckl-box" role="img" aria-label={tt("Nicht geprüft")} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+export default function Checkliste({
+  weeks = [], gruppe = null, aktenRegister = null, projekte = null,
+  quellen = null, dokumente = null, darfSchreiben = false,
+  onAkteAnlegen, onEntwurfSpeichern, onDokumentOeffnen, onSchliessen,
+}) {
+  const [zeigeAlles, setZeigeAlles] = useState(false);
+  const [fehler, setFehler] = useState("");
+
+  const abgleich = useMemo(
+    () => (gruppe ? checklisteAbgleich(aktenRegister, gruppe, projekte) : null),
+    [aktenRegister, gruppe, projekte]);
+  const bund = useMemo(() => (gruppe ? postfachDerGruppe(weeks, gruppe, quellen) : null),
+    [weeks, gruppe, quellen]);
+  const entwurf = useMemo(
+    () => (bund ? checklisteEntwurf(bund, { akte: abgleich && abgleich.akte ? abgleich.akte.nummer : null }) : null),
+    [bund, abgleich]);
+
+  const telefon = istTelefon(fensterBreite());
+
+  if (!gruppe || !entwurf) {
+    return (
+      <section className="ckl" aria-label={tt("Baustellen-Checkliste")}>
+        <div className="empty ckl-leer">
+          {tt("Keine Baustelle gewählt. Die Checkliste gehört zu einer Akte, nicht zu einer Kalenderwoche — wählen Sie die Baustelle im Register.")}
+        </div>
+      </section>
+    );
+  }
+
+  const pflicht = entwurf.zuErgaenzen.filter((z) => z.pflicht);
+  const offen = entwurf.zuErgaenzen.filter((z) => !z.pflicht);
+  // La largeur MESURÉE sert à quelque chose de réel : sur un téléphone de
+  // chantier, la liste des manques s'ouvre à deux entrées plutôt que quatre.
+  // Une classe `ckl-telefon` posée « au cas où », sans règle en face, aurait
+  // été une classe morte — et le banc de la charte les refuse.
+  const gezeigt = zeigeAlles ? offen : offen.slice(0, telefon ? 2 : 4);
+  const kette = Array.isArray(dokumente) ? dokumente : null;
+  const geschrieben = kette ? kette.filter((d) => d && d.zustand === "unterschrieben") : null;
+
+  const geste = (fn) => {
+    setFehler("");
+    try { fn(); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  };
+
+  return (
+    <section className="ckl" aria-label={tt("Baustellen-Checkliste")}>
+      <header className="ckl-kopf">
+        <div className="ckl-kopf-t">
+          <h3>{tt("Baustellen-Checkliste")}</h3>
+          <div className="ckl-kopf-sub">
+            {entwurf.felder.baustelle ? entwurf.felder.baustelle.wert : tt("Ohne Namen")}
+            {" · "}
+            {/* LA VERSION SUIVIE, en toutes lettres. */}
+            {tt("Vorlage")} {CHECKLISTE_VORLAGE_VERSION}
+          </div>
+        </div>
+        {onSchliessen && (
+          <button className="ckl-x" aria-label={tt("Schließen")} title={tt("Schließen")}
+            onClick={() => onSchliessen()}>✕</button>
+        )}
+      </header>
+
+      {fehler && <div className="ckl-fehler" role="alert">{fehler}</div>}
+
+      {/* ---------------- UN SEUL DOSSIER, ET SON RAPPROCHEMENT ---------------- */}
+      <div className="ckl-sek">
+        <div className="ckl-zeile">
+          <span className={"wchip " + (ABGLEICH_CHIP[abgleich.stand] || "slate")}>
+            {tt(ABGLEICH_TEXT[abgleich.stand] || abgleich.stand)}
+          </span>
+          {abgleich.akte && <span className="ckl-akte">{abgleich.akte.nummer}</span>}
+          <span className="wchip slate">
+            {(bund.wochen.length === 1
+              ? tt("1 Kalenderwoche")
+              : `${bund.wochen.length} ${tt("Kalenderwochen")}`)}
+          </span>
+          {bund.zeitraum && (
+            <span className="ckl-zeitraum">
+              {gabaritDatum(bund.zeitraum.von)} – {gabaritDatum(bund.zeitraum.bis)}
+            </span>
+          )}
+        </div>
+
+        {abgleich.stand === ABGLEICH.MEHRDEUTIG && (
+          <div className="ckl-hinweis ckl-warn" role="alert">
+            {tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")}
+            <div className="ckl-nummern">{abgleich.nummern.join(" · ")}</div>
+          </div>
+        )}
+        {abgleich.stand === ABGLEICH.OHNE_PROJEKT && (
+          <div className="ckl-hinweis">
+            {tt("Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.")}
+          </div>
+        )}
+        {abgleich.stand === ABGLEICH.OHNE_AKTE && darfSchreiben && onAkteAnlegen && (
+          <button className="ckl-akt-btn" onClick={() => geste(() => onAkteAnlegen(gruppe))}>
+            {tt("Akte anlegen und Entwurf erzeugen")}
+          </button>
+        )}
+
+        {/* Les graphies du nom restent visibles, jamais fondues en silence. */}
+        {bund.namen.length > 1 && (
+          <div className="ckl-hinweis">
+            {tt("Weitere Schreibweisen dieses Namens im Plan:")} {bund.namen.slice(1).join(" · ")}
+          </div>
+        )}
+        <div className="ckl-hinweis ckl-klein">{tt(CHECKLISTE_VERSIONSKONFLIKT)}
+          <span className="ckl-quelle"> {CHECKLISTE_QUELLE}</span></div>
+      </div>
+
+      {/* ---------------- L'EN-TÊTE DE LA FICHE ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4">{tt("Kopf der Liste")}</h4>
+        <dl className="ckl-gitter">
+          {[["akte", "AKTE"], ["zeitraum", "Zeitraum"], ["auftraggeber", "Auftraggeber / Auftrag"],
+            ["funktionAnzahl", "Funktion & Anzahl (max.)"]].map(([f, label]) => (
+            <div className="ckl-paar" key={f}>
+              <dt>{tt(label)}</dt>
+              <dd><Wert v={entwurf.felder[f] ? entwurf.felder[f].wert : null} /></dd>
+            </div>
+          ))}
+        </dl>
+        {entwurf.fnMax.unbekannte.length > 0 && (
+          <div className="ckl-hinweis ckl-warn">
+            {tt("Kürzel der Disposition ohne Funktionscode — sie stehen roh da und werden nicht geraten:")}
+            {" " + entwurf.fnMax.unbekannte.join(" · ")}
+          </div>
+        )}
+      </div>
+
+      {/* ---------------- SECTION A ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4 ckl-bandeau">{tt("A  Von Josan GmbH zu erledigen")}</h4>
+        <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe" />
+        <Kontrolltabelle titel="A.2 Personal" zeilen={entwurf.tabellen.a2} wertLabel="Angabe" />
+        <Kontrolltabelle titel="A.3 Dokumentation" zeilen={entwurf.tabellen.a3} wertLabel="Nr. / Stand" />
+        <Kontrolltabelle titel="A.4 Material" zeilen={entwurf.tabellen.a4} mitSollIst />
+      </div>
+
+      {/* ---------------- SECTION B ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4 ckl-bandeau">{tt("B  Von fremden Baufirmen")}</h4>
+        {!entwurf.fremd && (
+          <div className="ckl-hinweis">
+            {tt("Keine Schicht dieser Akte ist als « nicht von Josan » markiert. Abschnitt B bleibt offen — er wird nicht mit den Angaben aus A gefüllt.")}
+          </div>
+        )}
+        <Kontrolltabelle titel="B.1 Leistungsumfang" zeilen={entwurf.tabellen.b1} wertLabel="Angabe" />
+        <Kontrolltabelle titel="B.2 Personal" zeilen={entwurf.tabellen.b2} wertLabel="Angabe" />
+        <Kontrolltabelle titel="B.3 Dokumentation" zeilen={entwurf.tabellen.b3} wertLabel="Nr. / Stand" />
+        <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst />
+      </div>
+
+      {/* POURQUOI « IST » EST VIDE — dit une fois, clairement, à l'écran. */}
+      <div className="ckl-hinweis ckl-warn">
+        {tt("Die Spalte IST bleibt leer: sie kommt aus dem bestätigten Verbrauch (Update 12), den es noch nicht gibt. Eine Lagerausgabe ist kein Verbrauch.")}
+      </div>
+      <div className="ckl-hinweis">
+        {`${tt("Kein OK-Kästchen wird von der App gesetzt.")} (${OK_KAESTEN_ANZAHL}) `}
+        {tt("OK bezeugt eine Prüfung vor Ort; die Unterschriftsfelder bleiben leer, auch der Name.")}
+      </div>
+
+      {/* ---------------- PAGE 2 : PERSONAL-ANLAGE ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4 ckl-bandeau">{tt("Personal-Anlage")}</h4>
+        {entwurf.personal.length === 0 ? (
+          <div className="empty ckl-leer">
+            {tt("Keine Zeile in der Anlage. A.2.1 verweist auf « Personal-Anlage » — solange sie leer ist, zeigt der Verweis auf nichts und die Liste geht nicht hinaus.")}
+          </div>
+        ) : (
+          <div className="ckl-tab-wrap">
+            <table className="ckl-tab">
+              <thead>
+                <tr>
+                  <th scope="col">{tt("Funktion")}</th>
+                  <th scope="col">{tt("Mitarbeiter")}</th>
+                  <th scope="col">{entwurf.jahr ? `${tt("Einsatzdatum")} ${entwurf.jahr}` : tt("Einsatzdatum")}</th>
+                  <th scope="col">{tt("Uhrzeit")}</th>
+                  <th scope="col" className="ckl-num">{tt("Anz.")}</th>
+                  <th scope="col">{tt("Status")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entwurf.personal.map((p, i) => (
+                  <tr key={`${p.mitarbeiter}|${p.uhrzeit}|${p.status}|${i}`}>
+                    <td>
+                      {p.funktion}
+                      {p.unbekannteFunktion && <span className="wchip amber ckl-mini">{tt("Kürzel roh")}</span>}
+                    </td>
+                    <td>{p.mitarbeiter}</td>
+                    <td>{p.einsatzdatum}</td>
+                    <td>{p.uhrzeit}</td>
+                    <td className="ckl-num">{p.anz}</td>
+                    <td>
+                      <span className={"wchip " + (STATUS_CHIP[p.status] || "slate")}>
+                        {tt(p.statusLabel)}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {entwurf.personal.some((p) => p.status === PERSONAL_STATUS.GEPLANT_UNBESTAETIGT) && (
+          <div className="ckl-hinweis">
+            {tt("Geplante, noch nicht bestätigte Zeilen sind als solche markiert — eine Planung ist kein Einsatz.")}
+          </div>
+        )}
+      </div>
+
+      {/* ---------------- CE QUE LA MAISON NE SAIT PAS ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4">{tt("Noch zu ergänzen")}</h4>
+        {pflicht.length === 0 && offen.length === 0 ? (
+          <div className="empty ckl-leer">
+            {tt("Nichts offen — alle Angaben dieser Vorlage sind belegt.")}
+          </div>
+        ) : (
+          <ul className="ckl-liste">
+            {pflicht.map((z, i) => (
+              <li key={`p${i}`} className="ckl-pflicht">
+                <span className="ckl-e-label">{tt("Pflicht")} · {tt(z.label)}</span>
+                <span className="ckl-e-grund">{tt(z.grund)}</span>
+              </li>
+            ))}
+            {gezeigt.map((z, i) => (
+              <li key={`o${i}`}>
+                <span className="ckl-e-label">{tt(z.label)}</span>
+                <span className="ckl-e-grund">{tt(z.grund)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {offen.length > gezeigt.length && (
+          <button className="ckl-mehr" onClick={() => setZeigeAlles(true)}>
+            {`${tt("Alle anzeigen")} (${offen.length})`}
+          </button>
+        )}
+        {pflicht.length > 0 && (
+          <div className="ckl-hinweis ckl-warn">
+            {tt("Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus.")}
+          </div>
+        )}
+      </div>
+
+      {/* ---------------- LES VERSIONS DÉJÀ SORTIES ---------------- */}
+      <div className="ckl-sek">
+        <h4 className="ckl-h4">{tt("Versionen dieser Akte")}</h4>
+        {kette === null ? (
+          <div className="empty ckl-leer">
+            {/* `null` (jamais lu) et `[]` (lu, rien) ne disent pas la même chose. */}
+            {tt("Die Dokumente dieser Akte wurden nicht geladen.")}
+          </div>
+        ) : kette.length === 0 ? (
+          <div className="empty ckl-leer">
+            {tt("Noch keine Version dieser Liste ist herausgegangen.")}
+          </div>
+        ) : (
+          <ul className="ckl-versionen">
+            {kette.map((d) => (
+              <li key={d.id}>
+                <button className="ckl-v-btn"
+                  onClick={() => geste(() => onDokumentOeffnen && onDokumentOeffnen(d))}>
+                  <span className="ckl-v-nr">{tt("Version")} {d.version}</span>
+                  <span className="wchip slate">{tt(d.zustand)}</span>
+                  {d.geaendertAm && <span className="ckl-v-zeit">{d.geaendertAm.slice(0, 10)}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {geschrieben && geschrieben.length > 0 && (
+          <div className="ckl-hinweis">
+            {tt("Eine unterschriebene Version wird nie überschrieben: eine Änderung entsteht als neue, verkettete Version.")}
+          </div>
+        )}
+      </div>
+
+      {/* ---------------- LE GESTE ---------------- */}
+      {darfSchreiben && onEntwurfSpeichern && abgleich.stand !== ABGLEICH.MEHRDEUTIG && (
+        <div className="ckl-akt">
+          <button className="ckl-akt-btn"
+            onClick={() => geste(() => onEntwurfSpeichern(entwurf, abgleich.akte || null))}>
+            {kette && kette.length
+              ? tt("Neue Version aus dem aktuellen Plan erzeugen")
+              : tt("Entwurf in das Baustellen-Postfach legen")}
+          </button>
+          <span className="ckl-klein">
+            {tt("Der Entwurf rechnet sich mit dem Plan neu; eine herausgegangene Version bleibt, wie sie war.")}
+          </span>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -130,6 +130,11 @@ export const PSA_ZEILE_LABEL =
 export const PSA_ABWEICHUNG =
   "GSM-R steht nicht im PSA-Katalog der App; Funkgerät wird nicht damit gleichgesetzt.";
 
+/** La phrase que le PDF imprime sous les deux sections — la règle ① et la
+ *  règle ② dites à celui qui reçoit la feuille, sur la feuille elle-même. */
+export const CHECKLISTE_KASTEN_HINWEIS =
+  "Ein leeres Kästchen ist kein OK. Die Spalte IST bleibt leer, solange der bestätigte Verbrauch nicht erfasst wird; eine Lagerausgabe ist kein Verbrauch.";
+
 /** Les intitulés du gabarit, section par section. */
 const A_LABEL = { "A.1.1": "FA", "A.1.2": "LA",
   "A.2.1": "Personal / Funktion", "A.2.2": "Baustelle / Standort", "A.2.3": "Ansprechpartner",
@@ -490,6 +495,11 @@ export function einsatzDetails(bund) {
     const menge = [txt(m.menge), txt(m.einheit)].filter(Boolean).join(" ");
     out.push({ bezug: "Material / Leistung", angabe: [menge, txt(m.name)].filter(Boolean).join(" "), datum: m.dd || null });
   }
+  // La dotation PSA, par fonction. Elle n'a pas de DATE : c'est une exigence
+  // permanente, pas un fait daté — et une date déduite serait un faux.
+  for (const p of psaSollJeFunktion(bund)) {
+    out.push({ bezug: "Material / Leistung", angabe: `PSA-Soll ${p.funktion}: ${p.stuecke.join(" | ")}`, datum: null });
+  }
   return out;
 }
 
@@ -675,7 +685,15 @@ function sektionATabellen(bund, matNachSorte, offen) {
   const a4 = [
     a4zeile("A.4.1", A_LABEL["A.4.1"], MAT_SORTE.FA),
     a4zeile("A.4.2", A_LABEL["A.4.2"], MAT_SORTE.LA),
-    { nr: "A.4.3", material: A_LABEL["A.4.3"], soll: psaSoll(bund), ist: null },
+    // LA PSA N'A PAS DE QUANTITÉ AU PLAN, ET SA DOTATION NE TIENT PAS DANS LA
+    // COLONNE SOLL. Mesuré, pas supposé : `messeDokumentPdf` a signalé un
+    // débordement de 100,8 pt dans une colonne de 83,3 — « Qualifikations-
+    // nachweis » est insécable. La dotation par fonction part donc dans
+    // EINSATZDETAILS, qui est large et dont le `BEZUG` « Material / Leistung »
+    // est l'une des deux seules valeurs observées sur les 38 fiches (D3 §3.5).
+    // Y forcer la liste aurait rejoué le n°452 : un texte posé à une place
+    // fixe sans mesure.
+    { nr: "A.4.3", material: A_LABEL["A.4.3"], soll: null, ist: null },
     { nr: "A.4.4", material: frei[0] ? frei[0][0] : A_LABEL["A.4.4"], soll: frei[0] ? sollText(frei[0][1]) : null, ist: null },
     { nr: "A.4.5", material: frei[1] ? frei[1][0] : A_LABEL["A.4.5"], soll: frei[1] ? sollText(frei[1][1]) : null, ist: null },
   ];
@@ -690,18 +708,32 @@ function sektionATabellen(bund, matNachSorte, offen) {
       "Lf-Signalisierung ist im Plan vorhanden; ob « LA » dasselbe meint, ist nicht bestätigt (Disposition)."));
   }
   offen.push(manko("a4", PSA_ZEILE_LABEL, false, PSA_ABWEICHUNG));
+  // UN SEUL LITTÉRAL, comme le hinweis du gabarit : une phrase coupée en deux
+  // entre au dictionnaire amputée, donc fausse dans les quatre autres langues.
+  offen.push(manko("a4", "A.4.3 PSA · SOLL", false,
+    "Die App plant PSA nicht als Menge; psa.js ist ein Katalog von Vorgaben. Die Ausstattung je anwesender Funktion steht unter EINSATZDETAILS."));
   return { a1, a2, a3, a4 };
 }
 
-/** Le SOLL de la PSA : l'union des dotations des fonctions présentes.
- *  `psaFuer` sait déjà unir deux fonctions (Zweitfunktion, 17.09). */
-function psaSoll(bund) {
-  const stuecke = new Set();
-  for (const e of bund.einsaetze || []) {
+/**
+ *  LE SOLL DE LA PSA, PAR FONCTION PRÉSENTE. `psaFuer` sait déjà unir les
+ *  deux fonctions d'une même personne (Zweitfunktion, 17.09).
+ *
+ *  Rend une ligne par fonction — pas une union globale : l'équipement d'un SA
+ *  n'est pas celui d'un ARB, et les fondre ferait réclamer au Lagerist un
+ *  Sicherungsplan pour un aide.
+ */
+export function psaSollJeFunktion(bund) {
+  const proFn = new Map();
+  for (const e of (bund && bund.einsaetze) || []) {
+    const fn = funktionAnzeige(txt(e.funktion), txt(e.zweitfunktion));
     if (!txt(e.funktion)) continue;
-    for (const s of psaFuer(null, e.funktion, e.zweitfunktion)) stuecke.add(s);
+    if (!proFn.has(fn)) proFn.set(fn, new Set());
+    for (const s of psaFuer(null, e.funktion, e.zweitfunktion)) proFn.get(fn).add(s);
   }
-  return stuecke.size ? [...stuecke].sort().join(" | ") : null;
+  return [...proFn.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([funktion, stuecke]) => ({ funktion, stuecke: [...stuecke].sort() }));
 }
 
 /** Section B. Seize lignes, une seule source possible (B.2.2), et tout le
@@ -913,9 +945,12 @@ export function checklisteGabarit(jahr = null) {
       { art: "tabelle", titel: "B.2 PERSONAL", tabelle: "b2", spalten: posSpalten("Angabe") },
       { art: "tabelle", titel: "B.3 DOKUMENTATION", tabelle: "b3", spalten: posSpalten("Nr. / Stand") },
       { art: "tabelle", titel: "B.4 MATERIAL", tabelle: "b4", spalten: matSpalten },
-      { art: "hinweis",
-        text: "Ein leeres Kästchen ist kein OK. Die Spalte IST bleibt leer, solange der bestätigte "
-          + "Verbrauch nicht erfasst wird; eine Lagerausgabe ist kein Verbrauch." },
+      // UN SEUL LITTÉRAL, et c'est une règle et non un goût : le garde
+      // `i18n.logik` lit les sources et ne ramasse que le PREMIER morceau
+      // d'une concaténation. Coupée en deux, la phrase entrait au dictionnaire
+      // amputée — traduite à moitié, donc fausse dans les quatre autres
+      // langues, et personne ne l'aurait vu.
+      { art: "hinweis", text: CHECKLISTE_KASTEN_HINWEIS },
       { art: "tabelle", titel: "PERSONAL-ANLAGE", tabelle: "personal", spalten: [
         { feld: "funktion", label: "Funktion", gewicht: 2 },
         { feld: "mitarbeiter", label: "Mitarbeiter", gewicht: 2.6 },
