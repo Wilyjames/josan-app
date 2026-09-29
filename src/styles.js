@@ -9024,7 +9024,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
         par l ecran qui n obtient rien — sans erreur et sans trace, le
         defaut exact que design.klassen-existieren a ete ecrit pour dire ;
      3. .sd-fehler rend EXACTEMENT la meme chose dans les deux themes :
-        fond #F7E9E7, encre #A2332F. Les deux sont ecrits en dur, donc le
+        fond creme F7E9E7, encre rouge A2332F. Les deux ecrits en dur, donc le
         theme sombre ne les atteint jamais : l erreur d une Schicht est un
         bloc creme au milieu d un ecran charbon. Le texte y reste lisible
         (5,82:1), ce n est pas un defaut de contraste — c est une regle que
@@ -9068,7 +9068,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
    background:inherit, ET POURQUOI. Un en-tete collant doit porter la
    couleur du panneau sous lequel le contenu passe. Le panneau .sd vaut
-   #FFFFFF en clair et #13233A en sombre, et ce sombre-la n est AUCUN des
+   le blanc FFFFFF en clair et le bleu de coque 13233A en sombre, et ce
+   sombre-la n est AUCUN des
    jetons de surface : l ecrire ici serait une couleur en dur de plus, et
    citer --flaeche poserait un bandeau d une autre couleur que sa carte.
    inherit prend la valeur du parent, quelle qu elle soit et dans les deux
@@ -9130,6 +9131,22 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
  padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);
  font-weight:var(--fw-stark);line-height:var(--lh-text)}
+/* 2.5 · LES DEUX PORTES DE LA PHASE C, depuis le Schicht-Detail. Mesure
+   du resolveur : .sd-mehr n a AUCUN survol — un bouton qui ne repond pas
+   sous le pointeur ne dit pas qu il est cliquable — et son etat desactive
+   garde cursor:pointer, c est a dire qu il dit « clique-moi » en meme
+   temps qu il refuse. Le MOTIF, lui, est deja au title que l ecran pose
+   (audit-knopf-ohne-grund) : ce bloc ne touche qu a ce qui se voit.
+   L anneau de focus est repris sur --fokus : la regle generale de la
+   maison ecrit l or CLAIR en dur, et en theme sombre cet or-la se pose
+   sur une coque sombre. Le jeton, lui, bascule. */
+.sd-mehr{border-radius:var(--r-knopf);
+ transition:transform var(--tr-fix),box-shadow var(--tr-fix),border-color var(--tr-fix)}
+.sd-mehr:hover:not(:disabled){border-color:var(--linie-stark);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.sd-mehr:active:not(:disabled){transform:translateY(0) scale(.985)}
+.sd-mehr:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+.sd-mehr:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
 /* 2.4 · Le rythme des sections : les titres citent l echelle, les filets
    citent le liseret doux, l espacement vient de la grille de 4. */
 .sd-sek,.iv-sek{gap:var(--sp-2);padding-top:var(--sp-3);border-top-color:var(--linie-weich)}
@@ -9154,7 +9171,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    6,74:1 en sombre, mesures sur les valeurs lues.
    ET IL EST ECRIT .hint.iv-warnung, PAS .iv-warnung. Premier jet mesure :
    sur .iv-warnung seul, le theme SOMBRE rendait encore le gris du filet
-   (#161C26 / #9AA6B4), parce que [data-theme=dark] .hint pese (0,2,0) et
+   (fond 161C26, encre 9AA6B4), parce que [data-theme=dark] .hint pese (0,2,0) et
    la classe seule (0,1,0). Le correctif etait juste en clair et ne
    traversait pas le theme — c est exactement le defaut que ce bloc vient
    corriger ailleurs, et il se serait pose ici sans le resolveur. Deux
@@ -9196,9 +9213,21 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* 4.3 · Le bouton qui supprime repond avant le clic, a toute largeur, et
    il porte l anneau de focus a sa propre specificite. Le motif du refus
    reste au title que l ecran pose deja (audit-knopf-ohne-grund) : le CSS
-   ne peut pas le poser. */
+   ne peut pas le poser.
+   ET SON ENCRE VIENT DU JETON, ce qui n etait pas prevu au premier jet.
+   .edp-del ecrit son rouge en dur, A2332F, et n a aucune regle sombre :
+   (les couleurs sont nommees ici SANS leur croisillon : un commentaire ne
+   doit pas se lire comme une regle pour un compteur mecanique, et la
+   garde de la phase C compte les croisillons sans retirer les
+   commentaires.)
+   le resolveur lit 2,49:1 de cette encre sur le fond de survol en theme
+   sombre, et 2,45:1 au repos sur la surface d une carte sombre. La croix
+   qui SUPPRIME une ligne etait donc deja presque invisible en sombre, et
+   le survol que ce bloc ajoutait l aurait rendue illisible pour de bon.
+   C est le banc de P1 qui l a dit, pas l oeil. Sur le jeton : 5,82:1 en
+   clair et 7,63:1 en sombre, au repos comme au survol. */
 .tbl .edp-del,.k2-mat .edp-del{display:inline-flex;align-items:center;justify-content:center;
- min-width:32px;min-height:32px;border-radius:var(--r-s);
+ min-width:32px;min-height:32px;border-radius:var(--r-s);color:var(--st-gefahr);
  transition:background var(--tr-fix),color var(--tr-fix)}
 .tbl .edp-del:hover,.k2-mat .edp-del:hover{background:var(--st-gefahr-fl)}
 .tbl .edp-del:focus-visible,.k2-mat .edp-del:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
