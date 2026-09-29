@@ -5432,3 +5432,18 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    manuel ; la Checkliste (update 3) et la Kontrolle (update 4) aussi. Les
    agents sont relancés (P1, P2, P3, Z5 reprises ; S1 Schicht-Detail ; L1 le
    moteur du LNW selon les manuels ; puis Z2, Z3, D2, D4 ; D3 ; Z4, D5, P5).]
+
+« tout doit etre programmerde telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% » (29.09.2026, Wilfrid, CEO, en relançant les agents)
+
+[→ (232) LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST
+   PROGRAMMÉ. Ce que Wilfrid ordonne : tout doit être programmé de telle
+   sorte que le Gate Sweep et le registre des pages (Seitenabdeckung) soient
+   à 100 %. Ce que je lis : chaque porte livrée passe les onze contrôles du
+   Gate Sweep (acteur, droit en clair, mois clos, motif, version, double
+   clic, idempotence, trace, cloche, chemin de retour) — zéro rouge, et
+   aucun « sans mesure » là où le contrôle s'applique ; chaque écran livré
+   entre dans le registre des 191 pages avec ses ancres et sa recette, par
+   une source seconde déclarée pour les écrans nés après l'Abbildung du
+   05.09, et le registre vise 100 % de PASS : les 42 FAIL d'aujourd'hui se
+   corrigent, les écrans neufs se jouent sur le staging avant la bascule
+   (objectif du 23.09 réaffirmé). Un agent qui livre sans cela n'a pas fini.]
