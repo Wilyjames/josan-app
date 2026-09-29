@@ -281,8 +281,35 @@ describe("C5 · CHAÎNE — charte 4B sur l'Akte et le panneau", () => {
   // phrase qui énonce la règle se compte comme une infraction. C'est
   // exactement le faux rouge que la fusion des quatre livraisons a produit
   // sur le sweep 4B, à l'échelle d'un seul bloc.
+  //
+  //  29.09.2026 · P2 — ET LA TRANCHE SE FERME. Elle n'avait pas de FIN :
+  //  elle courait du titre de C5 jusqu'au bout du fichier. Tant que C5 était
+  //  le dernier bloc de la feuille, cela ne se voyait pas. Dès que P0 a posé
+  //  ses vingt-quatre jetons de rôle sous lui, cette garde a compté les
+  //  VALEURS DE CES JETONS comme vingt-huit couleurs en dur de la livraison
+  //  C5 — vingt-huit couleurs qu'aucune règle de C5 n'écrit, et que P0
+  //  écrit légitimement puisque déclarer un jeton, c'est écrire une couleur
+  //  une fois pour que plus personne n'ait à le faire.
+  //  Mesuré au commit de fusion, AVANT que P2 n'écrive une ligne : 28.
+  //  La tranche s'arrête donc au `/*` qui ouvre le bloc ancré suivant. Ce
+  //  n'est pas un affaiblissement : la garde retrouve exactement ce qu'elle
+  //  voulait juger — le bloc de SA livraison — au lieu de juger la feuille
+  //  entière. Les blocs ancrés ont chacun leur propre garde (P0 :
+  //  p0.design-premium ; P2 : p2.phasec-premium), qui les juge au même
+  //  critère et avec leur témoin positif.
   const titre = STYLES_SRC.indexOf("C5 · 29.09.2026 — L'AKTE");
-  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre));
+  const ancreSuivante = STYLES_SRC.indexOf("== ANKER-", titre);
+  const fin = ancreSuivante > -1 ? STYLES_SRC.lastIndexOf("/*", ancreSuivante) : STYLES_SRC.length;
+  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre), fin);
+
+  it("la tranche jugée EST celle de C5, et elle s'arrête au bloc suivant", () => {
+    // TÉMOIN DE L'INSTRUMENT. Une tranche sans fin jugerait tout ce qui
+    // vient après C5 dans la feuille ; une tranche vide ne jugerait rien.
+    expect(BLOC.length, "la tranche de C5 est vide ou introuvable").toBeGreaterThan(3000);
+    expect(BLOC, "la tranche ne contient pas la règle d'ouverture de C5").toContain(".phc-voile{");
+    expect(BLOC, "la tranche ne contient pas la dernière famille de C5").toContain(".akt-mehr{");
+    expect(BLOC, "la tranche déborde sur le bloc ancré suivant").not.toContain("== ANKER-");
+  });
 
   it("aucune couleur écrite en dur dans le bloc de la livraison (point 1)", () => {
     const hex = BLOC.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
