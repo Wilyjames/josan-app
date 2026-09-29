@@ -43,11 +43,33 @@ const dictionnaire = /^\s*[a-z_]+:\s*"([^"]{3,})",?\s*$/gm;
 // quelqu'un voudrait y ranger de l'ecran veritable.
 const SAAT_DATEIEN = ["saat.js", "SaatPanel.jsx"];
 const istSaatWerkzeug = (f) => SAAT_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE WORTLAUT D'UN IMPRIMÉ QUI N'EST PAS DE LA MAISON — 29.09.2026, update 5.
+//
+// `lib/lnwVordruck.js` ne contient QUE le texte imprimé sur deux formulaires
+// d'éditeurs tiers : le `Tagesnachweis/-Protokoll Personal` de DB
+// Fahrwegdienste (`FB B1-02-01`) et le `Leistungsnachweis` InfraGO (feuille
+// `SiLei`), relevés le 28.09 dans `docs/UPDATES-13/D6-D11-lnw-matrices.md`.
+//
+// Ce ne sont ni des libellés d'écran, ni des statuts, ni des motifs — les
+// trois choses que ce banc protège. Ce sont les CASES D'UN PAPIER
+// CONTRACTUEL. Écrire « Justificatif de prestation - n° : » à la place de
+// `Leistungsnachweis - Nr.:` sur une feuille qui part chez le donneur d'ordre
+// ne serait pas une traduction : ce serait un autre document, et le
+// destinataire ne retrouverait pas ses cases.
+//
+// L'exclusion est ÉTROITE par construction, et c'est la seule raison pour
+// laquelle elle est acceptable : un fichier entier dont l'en-tête dit, en
+// toutes lettres, qu'il ne porte rien d'autre que cette reproduction. Tout
+// texte que la MAISON adresse à quelqu'un — refus, manque, avertissement —
+// vit dans `lib/lnw.js` ou `lib/kunden.js` et reste sous ce banc.
+const VORDRUCK_DATEIEN = ["lnwVordruck.js"];
+const istFremderVordruck = (f) => VORDRUCK_DATEIEN.some((n) => String(f).endsWith(n));
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
-    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) ? [f] : [];
+    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f) ? [f] : [];
   });
 }
 

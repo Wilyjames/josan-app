@@ -50,6 +50,10 @@ import {
   postfachMaterial, postfachEreignisse, postfachTeam, zielBefund,
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
+// PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
+// ne contient AUCUN JSX : l'hôte est monté une fois par App.jsx, et ce
+// fichier ne fait que demander.
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE fois (koordination/logic.js) : une seconde copie
 // aurait divergé au premier correctif.
@@ -604,6 +608,14 @@ export default function BaustellenPostfach(props) {
     return berichteFuerBaustelle(kanalQ.data, kasten.title)
       .sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || ""))).slice(0, 20);
   }, [kanalQ.data, kasten]);
+  // PHASE C · 29.09.2026 — les trois portes du dossier. Un refus de la porte
+  // s'AFFICHE ; il ne se perd pas dans un clic muet (règle du 09.08).
+  const [phaseCFehler, setPhaseCFehler] = useState("");
+  const phaseCTor = (schirm) => {
+    setPhaseCFehler("");
+    const r = phaseCOeffnen({ schirm, baustelleKey: kasten && kasten.key });
+    if (r && r.refus) setPhaseCFehler(tt(r.refus.text));
+  };
   const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
@@ -1063,6 +1075,32 @@ export default function BaustellenPostfach(props) {
             <PostfachDownload art="baustelle" titel={kasten.title} akteur={akteur} drole={drole}
               toast={toast} stuecke={postfachStuecke} />
           </div>
+          {/* ============================================================
+              PHASE C · 29.09.2026 (clause 219) — LES TROIS PORTES DU DOSSIER.
+
+              Le concept ouvre l'Akte « depuis Baustellen-Postfach » (section
+              4A), et la Checkliste comme la Kontrolle « depuis le chantier »
+              (updates 3 et 4). C'est ici : la carte qui porte déjà le nom du
+              chantier, ses numéros et son archive.
+
+              CHAQUE GESTE DIT POURQUOI IL REFUSE. `phaseCOeffnen` rend un
+              refus nommé quand la clé manque, et le `title` porte le motif
+              AVANT le clic — c'est la règle du 09.08 et ce que le banc
+              `audit-knopf-ohne-grund` mesure. Un bouton grisé sans phrase est
+              le défaut que cette maison a fermé partout ailleurs.
+              ============================================================ */}
+          <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
+            <button type="button" className="btn-ghost" disabled={!kasten.key}
+              title={kasten.key ? tt("Akte dieser Baustelle öffnen") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+              onClick={() => phaseCTor(PHASEC_SCHIRME.AKTE)}>{tt("Akte")}</button>
+            <button type="button" className="btn-ghost" disabled={!kasten.key}
+              title={kasten.key ? tt("Baustellen-Checkliste dieser Akte öffnen") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+              onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE)}>{tt("Checkliste")}</button>
+            <button type="button" className="btn-ghost" disabled={!kasten.key}
+              title={kasten.key ? tt("Baustellenkontrolle für diese Baustelle vorbereiten") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+              onClick={() => phaseCTor(PHASEC_SCHIRME.KONTROLLE)}>{tt("Kontrolle vorbereiten")}</button>
+          </div>
+          {phaseCFehler && <div className="ln-warn" role="alert">{phaseCFehler}</div>}
           {/* n°107 : les numéros de FACTURATION — la Rechnung s'écrit sans
               chercher : A-Nr + Projekt-Nr (tous les clients), Share-ID +
               SAP-Nr (Projekte Fahrwegdienst/FWD). */}

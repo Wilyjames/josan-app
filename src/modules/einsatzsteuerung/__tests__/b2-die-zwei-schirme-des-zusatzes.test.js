@@ -295,7 +295,20 @@ describe("⑥ sous 430 px, une colonne — et le gabarit connait la classe", () 
     // les explique. Le premier essai de ce banc s'est fait avoir par sa
     // propre phrase, et c'est exactement le genre de vert (ou de rouge) qui
     // parle d'autre chose que de l'objet mesure.
-    const bloc = gabarit.slice(gabarit.indexOf(".sd,.iv{", entete));
+    // ET ON COUPE AUSSI À LA FIN. 29.09.2026 · C5 : cette tranche allait
+    // jusqu'au BOUT DU FICHIER. Tant que l'update 2 fermait le gabarit, cela
+    // ne se voyait pas ; la phase C a posé cinq blocs derrière lui (.dka-*,
+    // .ckl-*, .kvb-*, .kst-*/.lnwv-*, .akt-*/.phc-*), et ce banc s'est mis à
+    // mesurer LEURS règles sous le nom de l'update 2 — il rougissait sur le
+    // mot « !important » écrit dans LEUR commentaire. Un banc qui se trompe
+    // de tranche ne dit rien de l'objet qu'il prétend garder : il s'arrête
+    // désormais au bandeau du bloc suivant.
+    const debut = gabarit.indexOf(".sd,.iv{", entete);
+    const naechster = gabarit.indexOf("/* ============================================================", debut);
+    const bloc = gabarit.slice(debut, naechster > 0 ? naechster : undefined);
+    // TÉMOIN : la tranche doit être un vrai bloc, pas le fichier entier.
+    expect(bloc.length, "la tranche de l'update 2 doit être bornée").toBeLessThan(
+      gabarit.length - debut);
     expect(bloc).toContain("@media (max-width:430px)");
     expect(bloc).toContain(".sd-telefon");
     expect(bloc).toContain(".iv-telefon");

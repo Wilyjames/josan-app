@@ -11,6 +11,15 @@
 //  (state:dateien_status) : les statuts déjà saisis restent valables.
 // ============================================================
 export { default as BaustellenPostfach } from "./components/BaustellenPostfach.jsx";
+// 29.09.2026 · F4 — L'APERÇU D'UN DOCUMENT QUI SORT DE LA MAISON.
+// Le document vit dans le Postfach (F4 : « jamais dans un stockage
+// parallèle ») ; son écran vit donc ici, avec lui. Il ne se branche nulle part
+// tout seul : il reçoit `dokument`, `kette`, `gabarit` et ses rappels, et c'est
+// l'intégration (C5) qui le pose dans App.jsx — ce fichier-ci n'y touche pas.
+// La PORTE du magasin, elle, est `lib/dokument/ablage.js#dokumentAblage`, et
+// le MODÈLE `lib/dokument/objekt.js` : ni l'un ni l'autre ne passent par ce
+// module, ils ne dépendent d'aucun écran.
+export { default as DokumentAnsicht } from "./components/DokumentAnsicht.jsx";
 export { usePostfachSidecars } from "./hooks.js";
 export {
   dateienRepository, seedeDemoDateien,

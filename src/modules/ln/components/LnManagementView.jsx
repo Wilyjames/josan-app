@@ -41,6 +41,10 @@ import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
+// UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
+import LnwTab from "./LnwTab.jsx";
+// Le droit vient de la matrice de la maison, jamais d'une liste gravée ici.
+import { darfSchreiben } from "../../../lib/roles.js";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -1018,6 +1022,10 @@ export default function LnManagementView(props) {
           <button className={seg === "tankbelege" ? "on" : ""} onClick={() => setSeg("tankbelege")}>{tt("Tankbelege")}
             {tankbelege.filter((b) => !b.zugeordnet).length > 0 &&
               <span className="seg-badge">{tankbelege.filter((b) => !b.zugeordnet).length}</span>}</button>
+          {/* UPDATE 5 · 29.09.2026 (clause 219) — l'écran n°6 de la section 5.
+              Une entrée NEUVE dans le bandeau de cet écran ; aucune des neuf
+              existantes n'est retirée, renommée ni fondue (n°60). */}
+          <button className={seg === "lnw" ? "on" : ""} onClick={() => setSeg("lnw")}>{tt("LNW-Vorbereitung")}</button>
           <button className={seg === "kanal" ? "on" : ""} onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
           <button className={seg === "qualitaet" ? "on" : ""} onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
           <button className={seg === "dateien" ? "on" : ""} onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
@@ -1041,6 +1049,17 @@ export default function LnManagementView(props) {
               <summary className="fns">{tt("Bereits zugeordnete Boxen anzeigen")}</summary>
               {boxen.filter((b) => b.zaehlt && !b.needsLn).map((box) => BoxCard(box))}
             </details>}
+        </Sec>}
+
+      {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
+      {seg === "lnw" &&
+        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN"
+          sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
+          {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
+              brouillon retomberait sur le prévu et partirait à la signature
+              avec les heures du PLAN. */}
+          <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
+            darfSchreiben={darfSchreiben("dateien", drole)} toast={toast}/>
         </Sec>}
 
       {/* ---------- File de travail « ohne LN/RE » (par jour) ---------- */}

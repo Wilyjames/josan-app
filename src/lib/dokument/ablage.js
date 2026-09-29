@@ -1,0 +1,277 @@
+// ============================================================
+//  F4 · 29.09.2026 — OÙ VIT LE DOKUMENT, ET PAR QUELLE PORTE.
+//  (Concept du 28.09, clause 219, F4 : « Il vit dans le Baustellen-Postfach et
+//  le Datencenter, jamais dans un stockage parallèle. »)
+//
+//  ============================================================
+//  LE MAGASIN, ET POURQUOI UNE CLÉ NEUVE ÉTAIT INDISPENSABLE.
+//
+//  La consigne était de ranger l'objet dans les clés EXISTANTES du Postfach ou
+//  du Datencenter. Les deux ont été lues avant d'écrire une ligne :
+//
+//   · `state:baustellenfotos` (dateien/repository.js) est indexé par Kasten et
+//     porte des PHOTOS — `{ id, fileId, name, note, ts, von }`. Il n'a ni
+//     version, ni état, ni prédécesseur, ni couche F2 ; et `postfachBaustellen`
+//     comme `sammleDokumente` (catégorie « foto ») le rendent aux écrans
+//     COMME des photos. Y ranger un document sortant, ce serait appeler photo
+//     ce qui n'en est pas une, et le faire compter dans le volet Fotos.
+//   · `state:datencenter` ne porte QUE des réglages : le Datencenter est une
+//     PROJECTION (`sammleDokumente` relit les sidecars des autres modules).
+//     Il n'a pas de place où ranger quoi que ce soit.
+//   · `state:dokumentationen` est le carnet de la CHRONIQUE (livre de bord,
+//     décision ⑮ du 12.09), avec son propre cycle. Ses compteurs accueillent
+//     déjà l'AKTE ; ses ENTRÉES, non : une chronique n'est pas un document qui
+//     part chez un tiers et revient signé.
+//
+//  Donc une clé neuve, et les trois obligations qui vont avec sont tenues :
+//  `state:dokumente` est nommée dans `lib/backup.js` (la sauvegarde la prend),
+//  dans `modules/demo/global.js` (la sortie d'usine la vide : c'est de la
+//  SAISIE, classe `betrieb`) et par une migration `tabellen_klassen`
+//  (`20260929010000_dokumente_tabelle_und_klasse.sql`).
+//
+//  AUCUNE CLÉ DE BLOB NEUVE POUR LES OCTETS. Le PDF tiré et la pièce de retour
+//  déposée vont dans le magasin d'octets EXISTANT — `file:<id>`, par
+//  `lib/files.js#saveFile`, avec son index de sauvegarde. `state:dokumente` ne
+//  porte que des FICHES, jamais un data-URL.
+//
+//  ============================================================
+//  LES DROITS SUIVENT LA MATRICE EXISTANTE, sans en inventer une seconde.
+//  Le domaine est `dateien` (« Dateien & Postfach », lib/roles.js) : c'est déjà
+//  celui du Postfach où le document vit, et il couvre master, chefin,
+//  teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn.
+//  `torWache` juge chaque porte d'écriture, exactement comme pour `dateien`.
+//
+//  EXPORT ET ENVOI SONT AUDITABLES (F4). Cinq codes d'action neufs entrent au
+//  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
+//  cinq traductions (banc k1676).
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { torWache } from "../torwache.js";
+import { logEreignis } from "../verlauf.js";
+import { saveFile } from "../files.js";
+import { uid } from "../format.js";
+import { queryClient } from "../../data/queryClient.js";
+import {
+  normDokument, neuesDokument, neueVersion, zustandSetzen,
+  rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
+  versionsKette, aktuelleVersion, offenePflicht, refus,
+  Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
+} from "./objekt.js";
+import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
+
+export const DOKUMENTE_KEY = "state:dokumente";
+export const DOKUMENTE_QK = ["dokumente"];
+export const DOKUMENTE_BEREICH = "dateien";
+
+// n°250 — la clé d'invalidation est écrite EN TOUTES LETTRES ici, jamais par
+// variable : le garde-fou `interaktion.invalidation-clefs` lit les sources.
+function invalidateDokumente() {
+  try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
+}
+
+const wache = torWache(DOKUMENTE_BEREICH, { ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"] });
+
+/** La liste du magasin, toujours une LISTE (le magasin est un tableau de
+ *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
+ *  aucun document, pas « on ne sait pas ». */
+const lies = async () => {
+  const roh = await sGet(DOKUMENTE_KEY, []);
+  return Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
+};
+
+/** Remplace une fiche par son id, ou l'ajoute. Jamais deux fois le même id. */
+const setze = (liste, dok) => {
+  const i = liste.findIndex((d) => d.id === dok.id);
+  if (i < 0) return [...liste, dok];
+  const kopie = liste.slice();
+  kopie[i] = dok;
+  return kopie;
+};
+
+// L'ENVELOPPE PORTE LE CODE AU PREMIER RANG, ET ELLE EST NOMMÉE AU BALAYAGE.
+// Leçon de `klaerungSpur` (05.09, écart Abbildung) : une enveloppe que le
+// balayage de K-1676 ne connaît pas rend ses codes INVISIBLES au banc — ils
+// n'entrent donc jamais dans `AKTION_LABEL`, et l'écran Verlauf les rend en
+// allemand bricolé, hors tt(), pour les cinq langues. Le nom `dokumentSpur`
+// est inscrit dans `verlauf/__tests__/aktionen-balayage.js` (rang 0) ; il ne
+// s'appelle surtout PAS `spure`, que le balayage lirait comme un émetteur à
+// objet et sur lequel il ne récolterait rien, en silence.
+const dokumentSpur = (aktion, dok, extra) => {
+  try {
+    logEreignis({
+      aktion, domaene: "dateien",
+      ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
+      details: extra || null,
+    });
+  } catch { /* une trace qui échoue ne change pas le fait */ }
+};
+
+const _ablageRoh = {
+  // ---------------- lecture ----------------
+  async liste() { return lies(); },
+
+  /** La chaîne complète d'un document (version 1 → dernière). */
+  async kette(wurzel) { return versionsKette(await lies(), wurzel); },
+
+  /** La version qui fait foi aujourd'hui. */
+  async aktuell(wurzel) { return aktuelleVersion(await lies(), wurzel); },
+
+  /** Le volet « Dokumente » du Baustellen-Postfach : les documents d'UN Kasten.
+   *  `baustelle` est la clé `${week.tag}|${bi}` que le Postfach emploie déjà
+   *  partout (LN-Management, Kraftstoff, photos) — aucune seconde identité. */
+  async fuerBaustelle(baustelleKey) {
+    const k = String(baustelleKey || "").trim();
+    if (!k) return [];
+    return (await lies()).filter((d) => d.baustelle === k);
+  },
+
+  /** Le dossier d'un chantier : tout ce qui est sorti sous ce numéro d'AKTE. */
+  async fuerAkte(nummer) {
+    const n = String(nummer || "").trim();
+    if (!n) return [];
+    return (await lies()).filter((d) => d.akte === n);
+  },
+
+  // ---------------- écriture ----------------
+  /**
+   *  Pose un BROUILLON. Rien n'est déduit : le contenu (`felder`, `tabellen`,
+   *  `zuErgaenzen`) est composé par le module qui connaît le métier — la
+   *  Checkliste, la Kontrolle, le LNW — et cette porte ne fait que le ranger.
+   */
+  async entwurfAnlegen({ vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
+    zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null } = {}) {
+    const nein = wache("entwurfAnlegen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!vorlage) return { refus: refus("kein_feldname") };
+    const jetzt = new Date().toISOString();
+    const dok = neuesDokument({
+      id: "dok-" + uid(), vorlage, vorlageVersion, akte, baustelle, sids,
+      zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
+    });
+    await sSet(DOKUMENTE_KEY, setze(await lies(), dok));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
+    return { dokument: dok };
+  },
+
+  /** Range une fiche déjà composée (mise à jour d'un brouillon vivant). Refuse
+   *  un document FIGÉ : après signature, on relie une version, on ne réécrit
+   *  pas (F4). */
+  async speichern(dokument) {
+    const nein = wache("speichern");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const d = normDokument(dokument);
+    if (!d || !d.id) return { refus: refus("kein_feldname") };
+    const liste = await lies();
+    const alt = liste.find((x) => x.id === d.id);
+    if (alt && (alt.zustand === Z_UNTERSCHRIEBEN || alt.zustand === Z_ARCHIVIERT)) {
+      return { refus: refus("eingefroren", { zustand: alt.zustand }) };
+    }
+    const neu = { ...d, geaendertAm: new Date().toISOString() };
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    return { dokument: neu };
+  },
+
+  /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
+  async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
+    const nein = wache("versionAnlegen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const alt = liste.find((d) => d.id === String(id || "").trim());
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const jetzt = new Date().toISOString();
+    const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    if (r.refus) return r;
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_version", r.dokument, { vorgaenger: alt.id, vorgaengerVersion: alt.version, grund: grund || null });
+    return r;
+  },
+
+  /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran. */
+  async zustand(id, nach, { grund = "", von = null } = {}) {
+    const nein = wache("zustand");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const alt = liste.find((d) => d.id === String(id || "").trim());
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const r = zustandSetzen(alt, nach, { jetzt: new Date().toISOString(), von, grund });
+    if (r.refus) return r;
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    if (nach === Z_GESENDET) dokumentSpur("ausgangsdokument_gesendet", r.dokument, { grund: grund || null });
+    else if (nach === Z_ABGELEHNT) dokumentSpur("ausgangsdokument_abgelehnt", r.dokument, { grund: grund || null });
+    else dokumentSpur("ausgangsdokument_zustand", r.dokument, { von: alt.zustand, nach, grund: grund || null });
+    return r;
+  },
+
+  /**
+   *  LE RETOUR SIGNÉ. Une pièce DÉPOSÉE, rapprochée au triplet (document,
+   *  semaine, version). Elle ne fait PAS passer l'état à « unterschrieben » :
+   *  c'est un humain qui lit la pièce et décide — l'application ne fabrique
+   *  jamais une signature.
+   */
+  async rueckgabe(id, { datei, woche = "", version = null, von = null } = {}) {
+    const nein = wache("rueckgabe");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const alt = liste.find((d) => d.id === String(id || "").trim());
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!datei || !datei.data) return { refus: refus("keine_unterschrift_ohne_rueckgabe") };
+    const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von };
+    // Le rapprochement est jugé AVANT que l'octet parte au magasin : un
+    // fichier déposé sur une version qui ne circule plus resterait orphelin.
+    const passt = rapprochungPasst(alt, eintrag);
+    if (passt) return { refus: passt };
+    await saveFile(eintrag.dateiId, datei);
+    const jetzt = new Date().toISOString();
+    const r = rueckgabeAufObjekt(alt, eintrag, { jetzt });
+    if (r.refus) return r;
+    // La pièce est là : l'état peut maintenant dire « zurück erhalten ».
+    const z = zustandSetzen(r.dokument, "zurück erhalten", { jetzt, von, grund: "Rückgabe hinterlegt" });
+    const fertig = z.refus ? r.dokument : z.dokument;
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
+    return { dokument: fertig, ...(z.refus ? { hinweis: z.refus } : {}) };
+  },
+
+  /**
+   *  L'EXPORT. Mesure d'abord, écrit ensuite, journalise toujours. Le PDF part
+   *  dans le magasin d'octets existant (`file:<id>`) et sa fiche garde le
+   *  `dateiId` : la même pièce voyage au Postfach, au Datencenter et à la
+   *  cloche sans être rendue deux fois par deux moteurs.
+   */
+  async exportieren(id, gabarit, { von = null } = {}) {
+    const nein = wache("exportieren");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const plan = await messeDokumentPdf(gabarit, dok);
+    const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan });
+    const dateiId = "dokp-" + uid();
+    await saveFile(dateiId, datei);
+    const neu = {
+      ...dok,
+      ausgabe: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
+        seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
+    };
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_exportiert", neu, {
+      datei: datei.name, seiten: plan.seiten,
+      // Un débordement MESURÉ s'écrit au journal : une feuille partie avec un
+      // texte tronqué doit pouvoir se retrouver, et personne ne le verra si
+      // seul l'écran l'a dit (n°452).
+      ueberlaeufe: plan.ueberlaeufe.length,
+      offenePflicht: offenePflicht(neu).length,
+    });
+    return { dokument: neu, datei, plan };
+  },
+};
+
+export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
+  nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"],
+});

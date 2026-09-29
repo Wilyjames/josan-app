@@ -1,0 +1,244 @@
+// ============================================================
+//  LnwVorbereitung — 29.09.2026 · update 5, écran n°6 de la section 5 du
+//  concept : « par Kunde et période, blocage des codes sans correspondance,
+//  envoi au Sakra ».
+//
+//  ============================================================
+//  CE QUE CET ÉCRAN NE FAIT PAS — et c'est ce qui le définit.
+//
+//  · IL N'ENVOIE RIEN À L'EXTÉRIEUR. La préparation part au Sakra ou au
+//    responsable DÉSIGNÉ, par la communication et les rôles existants. Aucun
+//    contact du donneur d'ordre n'est joignable d'ici, et aucun envoi ne part
+//    sans un geste humain.
+//  · IL NE DIT JAMAIS « SIGNÉ » À L'ENVOI. L'état passe à `gesendet`, et rien
+//    d'autre. `unterschrieben` exige une pièce de retour déposée — la porte de
+//    C1 (`uebergangPruefen`) le refuse autrement, et ce refus est montré.
+//  · IL NE CHOISIT PAS UN DESTINATAIRE À LA PLACE DE QUELQU'UN. Sans Sakra et
+//    sans responsable désigné, `lnwEmpfaenger` rend un refus nommé : « absence
+//    du Sakra = aucune transmission silencieuse ». La doctrine du
+//    LN-Management, qui relance TOUTE l'équipe quand la Schicht n'a pas de
+//    Sakra (§114), est bonne pour une relance et fausse pour un justificatif à
+//    faire signer.
+//  · IL NE CACHE PAS UN BLOCAGE. Un code de fonction sans correspondance
+//    laisse sa case blanche, entre en PFLICHT dans la liste « zu ergänzen » et
+//    empêche l'envoi. L'écran montre lequel, pour qui, et pourquoi — le geste
+//    qui le lève est dans les Kunden-Stammdaten, et le lien y mène.
+//
+//  ============================================================
+//  UN BOUTON QUI NE PEUT PAS ABOUTIR N'EST PAS AFFICHÉ GRISÉ : il dit d'abord
+//  pourquoi il refuserait (« un bouton qui ouvre une question », 24.09). Le
+//  jugement passe par les portes pures — `lnwVorbereiten`, `lnwEmpfaenger`,
+//  `offenePflicht` — avant le clic, pas après.
+//
+//  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.lnwv-`),
+//  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
+//  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { frage } from "../../../lib/frage.js";
+import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
+import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS } from "../../../lib/lnw.js";
+import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
+
+export default function LnwVorbereitung({
+  stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
+  material = null, kopf = {}, akte = null, baustelleKey = null,
+  sakra = "", verantwortlich = "", dokumente = [],
+  darfSchreiben = false, akteur = "",
+  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
+}) {
+  const [laeuft, setLaeuft] = useState(false);
+  const [refusText, setRefusText] = useState("");
+
+  const entscheidung = useMemo(
+    () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
+    [stammdaten, kundeName, kopf],
+  );
+  const kunde = entscheidung.kunde;
+
+  const lage = useMemo(() => {
+    if (!entscheidung.geregelt || entscheidung.refus) return null;
+    return lnwVorbereiten({ kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf });
+  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf]);
+
+  const empfaenger = useMemo(() => lnwEmpfaenger({ sakra, verantwortlich }), [sakra, verantwortlich]);
+
+  const melde = (r) => {
+    if (r && r.refus) {
+      setRefusText((r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : r.refus.text) || "");
+      return true;
+    }
+    setRefusText("");
+    return false;
+  };
+
+  const mitLauf = async (fn) => {
+    setLaeuft(true);
+    try { return await fn(); }
+    catch (e) { toast && toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return null; }
+    finally { setLaeuft(false); }
+  };
+
+  /** Le brouillon d'UNE période entre au Postfach par la porte de C1. */
+  const anlegen = (v) => mitLauf(async () => {
+    const r = onEntwurfAnlegen && await onEntwurfAnlegen(v.entwurf, v.gabarit, v.periode);
+    if (melde(r)) return;
+    toast && toast(tt("Vorbereitung angelegt — sie ist kein angenommener Leistungsnachweis."));
+  });
+
+  /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
+  const senden = (dok) => mitLauf(async () => {
+    if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
+    const offen = offenePflicht(dok);
+    if (offen.length) {
+      setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
+      return;
+    }
+    const a = await frage({
+      titel: tt("Vorbereitung an den Sakra senden"),
+      text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
+      okLabel: tt("Senden"),
+    });
+    if (!a || !a.ok) return;
+    const r = onSenden && await onSenden(dok.id, {
+      ziele: empfaenger.ziele, grund: clean(a.text), von: akteur,
+    });
+    if (melde(r)) return;
+    toast && toast(`✓ ${empfaenger.ziele.join(", ")} · ${tt("Vorbereitung versendet")}`);
+  });
+
+  return (
+    <div className="lnwv" data-testid="lnw-vorbereitung">
+      <div className="lnwv-kopf">
+        <h3 className="lnwv-titel">{tt("LNW-Vorbereitung")}</h3>
+        <div className="lnwv-meta">
+          <span>{clean(kundeName) || tt("zu ergänzen")}</span>
+          {kunde && kunde.lnwTyp && <span className="wchip blue">{tt(LNW_TYP_LABEL[kunde.lnwTyp])}</span>}
+          {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
+        </div>
+        {onSchliessen &&
+          <button className="lnwv-x" onClick={() => onSchliessen()} aria-label={tt("Schließen")}>{tt("×")}</button>}
+      </div>
+
+      <p className="lnwv-hinweis">
+        {tt("Dieses Dokument ist eine Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis und kein Stundennachweis.")}
+      </p>
+
+      {refusText &&
+        <div className="lnwv-refus" role="alert" data-testid="lnwv-refus">{tt(refusText)}</div>}
+
+      {/* ---- le Kunde non réglé : une DÉCISION, pas un message d'erreur ---- */}
+      {entscheidung.refus &&
+        <div className="lnwv-warn" data-testid="lnwv-kunde-offen">
+          <b>{tt(entscheidung.refus.text)}</b>
+          <span>{tt("Der Name eines Kunden entscheidet nichts. Solange der Typ nicht gewählt ist, entsteht kein Nachweis.")}</span>
+          <div className="lnwv-tags">
+            {entscheidung.wahl.map((t) => <span key={t} className="lnwv-tag">{tt(LNW_TYP_LABEL[t])}</span>)}
+          </div>
+          {onZuStammdaten &&
+            <button className="btn-ghost" onClick={() => onZuStammdaten(clean(kundeName))}
+              data-testid="lnwv-zu-stammdaten">{tt("In den Kundenstammdaten wählen")}</button>}
+        </div>}
+
+      {/* ---- le destinataire ---- */}
+      <div className={"lnwv-empf" + (empfaenger.refus ? " lnwv-empf-offen" : "")} data-testid="lnwv-empfaenger">
+        <span className="lnwv-label">{tt("Empfänger")}</span>
+        {empfaenger.refus
+          ? <span className="lnwv-fehlt">{tt(empfaenger.refus.text)}</span>
+          : <span>
+            {empfaenger.ziele.join(", ")}
+            <span className="lnwv-quelle">
+              {empfaenger.quelle === "sakra" ? tt("Sakra der Schicht") : tt("benannte Verantwortung")}
+            </span>
+          </span>}
+      </div>
+
+      {/* ---- les périodes ---- */}
+      {lage && lage.refus &&
+        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}</div>}
+
+      {lage && !lage.refus &&
+        <>
+          <p className="lnwv-quelle" data-testid="lnwv-periodizitaet">
+            {tt("Periodizität")}: {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
+            {" · "}
+            {lage.periodizitaet.herkunft === "kunde" ? tt("aus dem Vertrag") : tt("Standardregel des Hauses")}
+          </p>
+
+          <div className="lnwv-perioden">
+            {lage.vorbereitungen.map((v) => {
+              const dok = neuesDokument({ id: "vorschau", ...v.entwurf });
+              const pflicht = offenePflicht(dok);
+              const offen = offeneErgaenzungen(dok);
+              const schon = dokumente.find((d) => d && d.zeitraum
+                && d.zeitraum.von === v.periode.von && d.zeitraum.bis === v.periode.bis);
+              return (
+                <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
+                  data-testid={"lnwv-periode-" + v.periode.von}>
+                  <div className="lnwv-p-kopf">
+                    <b>{v.periode.label}</b>
+                    <span className={"wchip " + (pflicht.length ? "red" : v.zumKunden.ok ? "green" : "amber")}>
+                      {pflicht.length ? tt("blockiert") : v.zumKunden.ok ? tt("bereit") : tt("geplant")}
+                    </span>
+                  </div>
+                  <div className="lnwv-p-zahlen">
+                    <span>{v.blaetter} {tt("Blatt")}</span>
+                    <span>{v.zeilen.length} {tt("Zeilen")}</span>
+                    {schon && <span className="wchip slate">{tt(schon.zustand)}</span>}
+                  </div>
+
+                  {!v.zumKunden.ok &&
+                    <p className="lnwv-warn-zeile" data-testid="lnwv-geplant">
+                      {tt(GEPLANT_HINWEIS)} ({v.zumKunden.betroffen})
+                    </p>}
+
+                  {pflicht.length > 0 &&
+                    <ul className="lnwv-offen" data-testid="lnwv-pflicht">
+                      {pflicht.map((o) => (
+                        <li key={o.feld}>
+                          <b>{tt(o.label)}</b>
+                          {o.grund && <span>{tt(o.grund)}</span>}
+                        </li>
+                      ))}
+                    </ul>}
+
+                  {offen.length > pflicht.length &&
+                    <details className="lnwv-details">
+                      <summary>{tt("Noch zu ergänzen")} ({offen.length - pflicht.length})</summary>
+                      <ul className="lnwv-offen">
+                        {offen.filter((o) => !o.pflicht).map((o) => (
+                          <li key={o.feld}>
+                            <b>{tt(o.label)}</b>
+                            {o.grund && <span>{tt(o.grund)}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>}
+
+                  <div className="lnwv-akt">
+                    {darfSchreiben && !schon &&
+                      <button className="btn-ghost" disabled={laeuft} onClick={() => anlegen(v)}
+                        data-testid={"lnwv-anlegen-" + v.periode.von}>
+                        {tt("Vorbereitung anlegen")}</button>}
+                    {schon && onOeffnen &&
+                      <button className="btn-ghost" disabled={laeuft}
+                        onClick={() => onOeffnen(schon, v.gabarit)}
+                        data-testid={"lnwv-oeffnen-" + v.periode.von}>
+                        {tt("Öffnen")}</button>}
+                    {darfSchreiben && schon && schon.zustand !== Z_GESENDET && !pflicht.length &&
+                      <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon)}
+                        data-testid={"lnwv-senden-" + v.periode.von}>
+                        {tt("An den Sakra senden")}</button>}
+                  </div>
+                </div>
+              );
+            })}
+            {!lage.vorbereitungen.length &&
+              <p className="lnwv-leer">{tt("Für diesen Zeitraum gibt es keine Einsätze.")}</p>}
+          </div>
+        </>}
+    </div>
+  );
+}

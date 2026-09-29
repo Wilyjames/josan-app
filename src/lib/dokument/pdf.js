@@ -1,0 +1,564 @@
+// ============================================================
+//  F4 · 29.09.2026 — LE MOTEUR PDF DES DOCUMENTS SORTANTS.
+//  (Concept du 28.09, clause 219, F4 et charte 4B point 9.)
+//
+//  POURQUOI UN SECOND MOTEUR À CÔTÉ DE `lib/export/pdf.js`. Celui-là rend le
+//  gabarit PREMIUM de la maison — bandeau navy, cartes KPI, tableaux zébrés —
+//  pour ce que la maison s'envoie à elle-même. Un document qui SORT doit au
+//  contraire être « fidèle aux libellés du gabarit » (F4) : la Checkliste D3,
+//  la Kontrolle D5, le LNW D7 ont leurs titres, leurs numéros de ligne et leurs
+//  cases, et l'update 3 le dit mot pour mot — « le PDF TEMPLATE_LEER fait foi ».
+//  Le gabarit est donc une DONNÉE passée en paramètre, pas du code.
+//
+//  CE QUE LES DEUX MOTEURS PARTAGENT : `export/brand.js`. Les couleurs, le
+//  logo, le nom de la maison et les formats de nombre viennent de là et de là
+//  seulement (charte 4B point 1 : « les couleurs viennent du thème et de lui
+//  seul »). Aucune couleur en dur n'est écrite ici.
+//
+//  ============================================================
+//  LA RÈGLE QUI A COÛTÉ LE n°452 : ON MESURE AVANT D'ÉCRIRE.
+//
+//  Le 24.09, l'en-tête du Stundenzettel entrait dans la case « Monat: » : un
+//  texte posé à une place fixe, sans mesure. Ici la composition se fait en
+//  DEUX temps, et le premier ne dessine rien :
+//
+//    ① `messeDokumentPdf(gabarit, dok)` construit un PLAN — chaque bloc, sa
+//       page, son y, ses lignes réellement découpées par la police du document,
+//       et la liste des DÉBORDEMENTS (`ueberlaeufe`) : un mot insécable plus
+//       large que sa colonne, une case d'en-tête trop courte pour son libellé.
+//       Elle ne trace pas un pixel ; elle peut donc être jouée dans un banc.
+//    ② `baueDokumentPdf` reçoit ce plan et le trace. Elle n'invente aucune
+//       position : ce qui a été mesuré est ce qui est écrit.
+//
+//  ============================================================
+//  LES TROIS INTERDITS DE F4, TENUS PAR CE FICHIER.
+//
+//  · UN INCONNU S'IMPRIME « zu ergänzen » (`ZU_ERGAENZEN_TEXT`), jamais un
+//    exemple, jamais un zéro, jamais une date déduite. C'est `feldText` de
+//    `objekt.js` qui décide — ce moteur ne lit jamais `dok.felder` lui-même.
+//  · LES ZONES DE SIGNATURE SORTENT VIDES. `zeichneUnterschriften` trace le
+//    trait et le libellé, et RIEN au-dessus : aucun nom, aucune date, aucune
+//    croix. Le banc le relit par pdfjs-dist.
+//  · AUCUNE CASE « OK » N'EST COCHÉE. Une case se dessine vide ; seul un
+//    contrôle humain la remplit, et il le fait hors de l'application.
+// ============================================================
+import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
+import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
+
+// Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
+export const RAND = 38;
+export const KOPF_H = 54;          // bandeau répété en tête de CHAQUE page
+export const FUSS_H = 34;          // pied réservé sur chaque page
+export const ZEILE = 11;           // interligne du corps
+export const FS = { titel: 13, abschnitt: 9.5, feld: 8, wert: 8.5, klein: 7 };
+
+const txt = (v) => String(v == null ? "" : v);
+
+// ------------------------------------------------------------
+//  OUTILS DE MESURE. Ils prennent le `doc` jsPDF parce que la largeur d'un
+//  texte dépend de la POLICE réellement embarquée : mesurer avec une règle
+//  approchée, c'est ne pas mesurer.
+// ------------------------------------------------------------
+function breite(doc, text, taille, fett = false) {
+  doc.setFont("helvetica", fett ? "bold" : "normal");
+  doc.setFontSize(taille);
+  return doc.getTextWidth(txt(text));
+}
+
+function umbruch(doc, text, maxBreite, taille, fett = false) {
+  doc.setFont("helvetica", fett ? "bold" : "normal");
+  doc.setFontSize(taille);
+  const zeilen = doc.splitTextToSize(txt(text), Math.max(1, maxBreite));
+  return zeilen.length ? zeilen : [""];
+}
+
+/** Le plus long mot INSÉCABLE d'un texte. C'est lui qui déborde : un texte
+ *  ordinaire se replie, un « Baustellenkontrollprotokoll-2026-0001 » non. */
+function laengstesWort(doc, text, taille, fett = false) {
+  const mots = txt(text).split(/\s+/).filter(Boolean);
+  let max = 0;
+  for (const m of mots) max = Math.max(max, breite(doc, m, taille, fett));
+  return max;
+}
+
+// ------------------------------------------------------------
+//  LE GABARIT. Une donnée, pas du code. Forme minimale attendue :
+//
+//    { id, version, titel, untertitel?,
+//      kopf:   [{ feld, label }],                       // la grille d'en-tête
+//      abschnitte: [
+//        { art: "felder",  titel, felder: [{ feld, label, schichtZeigen? }] },
+//        { art: "tabelle", titel, tabelle: "<clé de dok.tabellen>",
+//          spalten: [{ feld, label, ausrichtung?, gewicht? }] },
+//        { art: "hinweis", text },
+//        { art: "kaesten", titel, zeilen: [{ nr, label }] },   // cases à cocher, VIDES
+//      ],
+//      unterschriften: [{ label }] }
+//
+//  `normGabarit` ne remplit rien non plus : un gabarit sans `abschnitte` rend
+//  `null` là où un `|| []` aurait fait croire à un document vide mais valide.
+// ------------------------------------------------------------
+export function normGabarit(g) {
+  if (!g || typeof g !== "object") return null;
+  const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : null);
+  return {
+    id: txt(g.id), version: txt(g.version), titel: txt(g.titel),
+    untertitel: txt(g.untertitel) || null,
+    quelle: txt(g.quelle) || null,
+    // 29.09.2026 — UPDATE 5 : L'ORIENTATION APPARTIENT AU GABARIT, pas à
+    // l'appelant. Les deux imprimés relevés le 28.09 sont des A4 PAYSAGE
+    // (842×595 pt, `docs/UPDATES-13/D6-D11-lnw-matrices.md` §0), et le FWD
+    // porte quinze colonnes : en portrait, chacune vaut 34 pt et la mesure ne
+    // rend que des débordements. Laisser l'orientation à l'option aurait voulu
+    // dire que `ablage.js#exportieren` — qui appelle `messeDokumentPdf(g, d)`
+    // sans option — tire toujours en portrait, et que l'aperçu de l'écran et
+    // la feuille exportée divergent. L'option passée explicitement garde la
+    // main ; sans elle, le gabarit décide.
+    querformat: g.querformat == null ? null : !!g.querformat,
+    kopf: liste(g.kopf),
+    abschnitte: liste(g.abschnitte),
+    unterschriften: liste(g.unterschriften),
+  };
+}
+
+// ------------------------------------------------------------
+//  ① LA MESURE. Aucun trait n'est tracé ici.
+// ------------------------------------------------------------
+/**
+ *  Rend `{ seiten, bloecke, ueberlaeufe, kopfZellen, unterschriften }`.
+ *  · `bloecke[i].seite` / `.y` : où chaque bloc tombera, après pagination.
+ *  · `ueberlaeufe` : tout texte dont le plus long mot ne tient pas dans sa
+ *    place. Une liste VIDE est la preuve que rien ne débordera — c'est ce que
+ *    le banc lit avant de laisser sortir un document.
+ */
+export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
+  const G = normGabarit(gabarit);
+  const D = normDokument(dokument);
+  if (!G || !G.titel) throw new Error("Kein gültiges Gabarit");
+  if (!D) throw new Error("Kein gültiges Dokument");
+  // L'option explicite d'abord, le gabarit ensuite, portrait en dernier.
+  const querformat = opt.querformat == null ? !!G.querformat : !!opt.querformat;
+
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ orientation: querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const inhaltW = W - 2 * RAND;
+  const obenY = KOPF_H + 16;
+  const untenY = H - FUSS_H;
+
+  const ueberlaeufe = [];
+  const bloecke = [];
+  let seite = 1;
+  let y = obenY;
+
+  const neueSeite = () => { seite += 1; y = obenY; };
+  const platz = (h) => { if (y + h > untenY) neueSeite(); };
+
+  // --- la grille d'en-tête : deux colonnes de « Label : valeur » ---
+  // C'est LA place du n°452 : une case étroite, un texte qu'on y pose.
+  const kopfZellen = [];
+  if (G.kopf && G.kopf.length) {
+    const spalten = 2;
+    const zellW = (inhaltW - 12) / spalten;
+    G.kopf.forEach((k, i) => {
+      const label = txt(k.label || k.feld) + ":";
+      const wert = feldText(D, k.feld);
+      const labelW = breite(doc, label, FS.feld, true);
+      const wertMax = zellW - labelW - 6;
+      const zeilen = umbruch(doc, wert, wertMax, FS.wert);
+      const wortW = laengstesWort(doc, wert, FS.wert);
+      const ueberlauf = wortW > wertMax;
+      if (ueberlauf) {
+        ueberlaeufe.push({ ort: "kopf", feld: txt(k.feld), label, text: wert, breite: wortW, maxBreite: wertMax });
+      }
+      kopfZellen.push({
+        feld: txt(k.feld), label, labelW, wert, zeilen, ueberlauf,
+        spalte: i % spalten, reihe: Math.floor(i / spalten), zellW, wertMax,
+      });
+    });
+    const reihen = Math.ceil(kopfZellen.length / spalten);
+    const h = reihen * (ZEILE + 4) + 10;
+    platz(h);
+    bloecke.push({ art: "kopfgitter", seite, y, hoehe: h, zellen: kopfZellen, zellW, spalten });
+    y += h;
+  }
+
+  // --- les sections ---
+  for (const a of (G.abschnitte || [])) {
+    const art = txt(a.art);
+    if (art === "felder") {
+      const titelH = a.titel ? 20 : 0;
+      platz(titelH + ZEILE + 6);
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
+      const labelSpalte = Math.min(190, inhaltW * 0.42);
+      const wertMax = inhaltW - labelSpalte - 8;
+      for (const f of (a.felder || [])) {
+        const label = txt(f.label || f.feld);
+        const wert = feldText(D, f.feld);
+        const zeilen = umbruch(doc, wert, wertMax, FS.wert);
+        const labelZeilen = umbruch(doc, label, labelSpalte, FS.feld, true);
+        const h = Math.max(zeilen.length, labelZeilen.length) * ZEILE + 4;
+        platz(h);
+        const wortW = laengstesWort(doc, wert, FS.wert);
+        if (wortW > wertMax) {
+          ueberlaeufe.push({ ort: "feld", feld: txt(f.feld), label, text: wert, breite: wortW, maxBreite: wertMax });
+        }
+        const labelWortW = laengstesWort(doc, label, FS.feld, true);
+        if (labelWortW > labelSpalte) {
+          ueberlaeufe.push({ ort: "feldlabel", feld: txt(f.feld), label, text: label, breite: labelWortW, maxBreite: labelSpalte });
+        }
+        bloecke.push({ art: "feld", seite, y, hoehe: h, label, labelZeilen, zeilen, labelSpalte, unbekannt: wert === ZU_ERGAENZEN_TEXT });
+        y += h;
+      }
+      y += 6;
+    } else if (art === "kaesten") {
+      // Les cases à cocher du gabarit — DESSINÉES VIDES. Sur les 38 fiches
+      // réelles de D4, 0 case sur 1 102 était cochée : ce n'est pas un oubli à
+      // rattraper par l'application, c'est un geste humain qu'elle n'usurpe pas.
+      const titelH = a.titel ? 20 : 0;
+      platz(titelH + ZEILE + 6);
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
+      const labelMax = inhaltW - 64;
+      for (const z of (a.zeilen || [])) {
+        const nr = txt(z.nr);
+        const label = txt(z.label);
+        const zeilen = umbruch(doc, label, labelMax, FS.wert);
+        const h = zeilen.length * ZEILE + 5;
+        platz(h);
+        const wortW = laengstesWort(doc, label, FS.wert);
+        if (wortW > labelMax) ueberlaeufe.push({ ort: "kasten", feld: nr, label, text: label, breite: wortW, maxBreite: labelMax });
+        bloecke.push({ art: "kasten", seite, y, hoehe: h, nr, zeilen, labelMax });
+        y += h;
+      }
+      y += 6;
+    } else if (art === "tabelle") {
+      const titelH = a.titel ? 20 : 0;
+      platz(titelH + 30);
+      if (a.titel) { bloecke.push({ art: "abschnittTitel", seite, y, titel: txt(a.titel) }); y += titelH; }
+      const spalten = (a.spalten || []).filter(Boolean);
+      const gesamtGewicht = spalten.reduce((s, c) => s + (Number(c.gewicht) > 0 ? Number(c.gewicht) : 1), 0) || 1;
+      const breiten = spalten.map((c) => inhaltW * ((Number(c.gewicht) > 0 ? Number(c.gewicht) : 1) / gesamtGewicht));
+      // Les lignes viennent de `dok.tabellen[<clé>]` — `null` (jamais alimenté)
+      // et `[]` (alimenté, rien dedans) ne disent pas la même chose, et le PDF
+      // ne les confond pas : l'un s'imprime « zu ergänzen », l'autre « — ».
+      const roh = D.tabellen ? D.tabellen[txt(a.tabelle)] : undefined;
+      const nieGefuellt = roh == null;
+      const zeilenRoh = Array.isArray(roh) ? roh : [];
+      const kopfZeilen = spalten.map((c, i) => umbruch(doc, txt(c.label), breiten[i] - 8, FS.feld, true));
+      const kopfH = Math.max(...kopfZeilen.map((z) => z.length), 1) * ZEILE + 6;
+      platz(kopfH);
+      bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen });
+      y += kopfH;
+      if (nieGefuellt || !zeilenRoh.length) {
+        const h = ZEILE + 6;
+        platz(h);
+        bloecke.push({
+          art: "tabelleLeer", seite, y, hoehe: h, breiten,
+          text: nieGefuellt ? ZU_ERGAENZEN_TEXT : "—",
+        });
+        y += h;
+      }
+      for (const r of zeilenRoh) {
+        const zellen = spalten.map((c, i) => {
+          // 29.09.2026 · UPDATE 3 — LA COLONNE « OK » EST UNE COLONNE DE CASES.
+          // La Checkliste D3 porte 29 lignes de contrôle et une case par ligne.
+          // Sans cette porte, la cellule vide se lisait comme une valeur
+          // manquante et le moteur imprimait « zu ergänzen » 29 fois — un
+          // manque annoncé là où le gabarit demande un carré vide que SEUL un
+          // humain remplit, à la main, hors de l'application. La case ne porte
+          // donc aucun texte, ne déborde jamais, et rien ne la coche.
+          if (txt(c.art) === "kasten") {
+            return { text: "", zeilen: [""], ausrichtung: "left", unbekannt: false, kasten: true };
+          }
+          const v = r && typeof r === "object" ? r[txt(c.feld)] : null;
+          const s = v == null || v === "" ? ZU_ERGAENZEN_TEXT : String(v);
+          const max = breiten[i] - 8;
+          const wortW = laengstesWort(doc, s, FS.wert);
+          if (wortW > max) ueberlaeufe.push({ ort: "tabelle", feld: txt(c.feld), label: txt(c.label), text: s, breite: wortW, maxBreite: max });
+          return { text: s, zeilen: umbruch(doc, s, max, FS.wert), ausrichtung: txt(c.ausrichtung) || "left", unbekannt: s === ZU_ERGAENZEN_TEXT };
+        });
+        const h = Math.max(...zellen.map((z) => z.zeilen.length), 1) * ZEILE + 5;
+        // Une LIGNE de tableau ne se coupe jamais en deux pages : la même règle
+        // que les images du moteur premium (« jamais coupée en deux »). Quand
+        // elle change de page, l'en-tête du tableau la suit.
+        if (y + h > untenY) {
+          neueSeite();
+          platz(kopfH);
+          bloecke.push({ art: "tabelleKopf", seite, y, hoehe: kopfH, spalten, breiten, kopfZeilen, wiederholt: true });
+          y += kopfH;
+        }
+        bloecke.push({ art: "tabelleZeile", seite, y, hoehe: h, breiten, zellen });
+        y += h;
+      }
+      y += 8;
+    } else if (art === "hinweis") {
+      const zeilen = umbruch(doc, txt(a.text), inhaltW - 16, FS.wert);
+      const h = zeilen.length * ZEILE + 12;
+      platz(h);
+      bloecke.push({ art: "hinweis", seite, y, hoehe: h, zeilen });
+      y += h;
+    }
+  }
+
+  // --- la liste « zu ergänzen », imprimée AVEC le document ---
+  //  F4 : « Les valeurs incertaines figurent dans la liste à compléter, jamais
+  //  comme certitude dans le PDF. » Celui qui reçoit la feuille voit donc, sur
+  //  la feuille elle-même, ce que la maison ne savait pas au moment du tirage.
+  const offen = offeneErgaenzungen(D);
+  if (offen.length) {
+    platz(26);
+    bloecke.push({ art: "abschnittTitel", seite, y, titel: "Noch zu ergänzen" });
+    y += 20;
+    for (const o of offen) {
+      const text = `${o.pflicht ? "Pflicht · " : ""}${o.label}${o.grund ? " — " + o.grund : ""}`;
+      const zeilen = umbruch(doc, text, inhaltW - 14, FS.wert);
+      const h = zeilen.length * ZEILE + 3;
+      platz(h);
+      bloecke.push({ art: "ergaenzung", seite, y, hoehe: h, zeilen, pflicht: o.pflicht });
+      y += h;
+    }
+    y += 8;
+  }
+
+  // --- les zones de signature, VIDES ---
+  const unterschriften = [];
+  if (G.unterschriften && G.unterschriften.length) {
+    const n = G.unterschriften.length;
+    const gap = 18;
+    const zellW = (inhaltW - gap * (n - 1)) / n;
+    const h = 52;
+    platz(h + 10);
+    G.unterschriften.forEach((u, i) => {
+      const label = txt(u.label);
+      const wortW = laengstesWort(doc, label, FS.klein, false);
+      if (wortW > zellW) ueberlaeufe.push({ ort: "unterschrift", feld: label, label, text: label, breite: wortW, maxBreite: zellW });
+      unterschriften.push({ label, x: RAND + i * (zellW + gap), zellW });
+    });
+    bloecke.push({ art: "unterschriften", seite, y, hoehe: h, felder: unterschriften });
+    y += h;
+  }
+
+  return {
+    seiten: seite, bloecke, ueberlaeufe, kopfZellen, unterschriften,
+    inhaltW, obenY, untenY, seitenBreite: W, seitenHoehe: H, querformat: !!querformat,
+    gabarit: G, dokument: D,
+  };
+}
+
+// ------------------------------------------------------------
+//  ② LE TRACÉ. Il ne calcule rien : il suit le plan.
+// ------------------------------------------------------------
+function zeichneRahmen(doc, plan, seite, logoBild) {
+  const { seitenBreite: W, seitenHoehe: H, gabarit: G, dokument: D } = plan;
+
+  doc.setFillColor(...rgb(FARBEN.navy));
+  doc.rect(0, 0, W, KOPF_H, "F");
+  let textX = RAND;
+  if (logoBild) {
+    try {
+      const h = 26, w = h * (logoBild.width / logoBild.height);
+      doc.addImage(logoBild.data, "PNG", RAND, (KOPF_H - h) / 2, w, h);
+      textX = RAND + w + 12;
+    } catch { /* le logo est un ornement : son absence ne casse pas la pièce */ }
+  }
+  doc.setTextColor(...rgb(FARBEN.goldSoft));
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text(FIRMA.name.toUpperCase(), textX, 24);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(FS.klein);
+  doc.setTextColor(...rgb(FARBEN.goldPale));
+  doc.text(FIRMA.claim, textX, 38);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(FS.titel);
+  doc.setTextColor(...rgb(FARBEN.weiss));
+  doc.text(G.titel, W - RAND, 23, { align: "right" });
+  // LA VERSION DU GABARIT EST IMPRIMÉE. Update 4 : « l'écran affiche quelle
+  // version il suit », et le conflit D5 (nom de fichier V3.1, pied « 2.0 ») ne
+  // se tranche pas en silence — on montre ce qu'on suit.
+  const unter = [G.untertitel, G.version ? `Vorlage ${G.version}` : "", `Version ${D.version}`]
+    .filter(Boolean).join("  ·  ");
+  if (unter) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(FS.klein);
+    doc.setTextColor(...rgb(FARBEN.goldSoft));
+    doc.text(unter, W - RAND, 38, { align: "right" });
+  }
+  doc.setDrawColor(...rgb(FARBEN.gold));
+  doc.setLineWidth(1.2);
+  doc.line(0, KOPF_H, W, KOPF_H);
+
+  const fy = H - 16;
+  doc.setDrawColor(...rgb(FARBEN.line));
+  doc.setLineWidth(0.5);
+  doc.line(RAND, fy - 11, W - RAND, fy - 11);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(6.5);
+  doc.setTextColor(...rgb(FARBEN.slate2));
+  doc.text(FIRMA.fuss, RAND, fy, { maxWidth: W - 2 * RAND - 170 });
+  doc.setTextColor(...rgb(FARBEN.slate));
+  doc.text(`Seite ${seite} von ${plan.seiten}  ·  ${plan.erstelltAm}`, W - RAND, fy, { align: "right" });
+}
+
+/** Trace le plan mesuré et rend l'instance jsPDF, sans rien enregistrer. */
+export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
+  const plan = opt.plan || await messeDokumentPdf(gabarit, dokument, opt);
+  // L'horodatage du TIRAGE vient de l'appelant s'il le dit ; sinon c'est
+  // maintenant — c'est la seule date que ce fichier a le droit de produire,
+  // parce qu'elle décrit son propre geste et rien du métier.
+  plan.erstelltAm = txt(opt.erstelltAm) || exJetzt();
+
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ orientation: plan.querformat ? "landscape" : "portrait", unit: "pt", format: "a4" });
+  for (let s = 2; s <= plan.seiten; s++) doc.addPage();
+
+  let logoBild = null;
+  try {
+    const p = doc.getImageProperties(LOGO_GOLD);
+    logoBild = { data: LOGO_GOLD, width: p.width, height: p.height };
+  } catch { /* logo absent */ }
+
+  const setze = (taille, fett, farbe) => {
+    doc.setFont("helvetica", fett ? "bold" : "normal");
+    doc.setFontSize(taille);
+    doc.setTextColor(...rgb(farbe));
+  };
+
+  for (const b of plan.bloecke) {
+    doc.setPage(b.seite);
+    if (b.art === "kopfgitter") {
+      doc.setFillColor(...rgb(FARBEN.cream));
+      doc.setDrawColor(...rgb(FARBEN.line));
+      doc.setLineWidth(0.5);
+      doc.roundedRect(RAND, b.y, plan.inhaltW, b.hoehe - 6, 4, 4, "FD");
+      for (const z of b.zellen) {
+        const x = RAND + 8 + z.spalte * (b.zellW + 6);
+        const yy = b.y + 12 + z.reihe * (ZEILE + 4);
+        setze(FS.feld, true, FARBEN.slate);
+        doc.text(z.label, x, yy);
+        setze(FS.wert, false, z.wert === ZU_ERGAENZEN_TEXT ? FARBEN.amber : FARBEN.ink);
+        doc.text(z.zeilen, x + z.labelW + 5, yy, { maxWidth: z.wertMax });
+      }
+    } else if (b.art === "abschnittTitel") {
+      setze(FS.abschnitt, true, FARBEN.navy3);
+      doc.text(b.titel, RAND, b.y + 12);
+      doc.setDrawColor(...rgb(FARBEN.goldSoft));
+      doc.setLineWidth(0.7);
+      doc.line(RAND, b.y + 16, RAND + plan.inhaltW, b.y + 16);
+    } else if (b.art === "feld") {
+      setze(FS.feld, true, FARBEN.slate);
+      doc.text(b.labelZeilen, RAND, b.y + 9);
+      setze(FS.wert, false, b.unbekannt ? FARBEN.amber : FARBEN.ink);
+      doc.text(b.zeilen, RAND + b.labelSpalte + 8, b.y + 9);
+    } else if (b.art === "kasten") {
+      // La case : un carré VIDE. Rien ne la coche.
+      doc.setDrawColor(...rgb(FARBEN.slate2));
+      doc.setLineWidth(0.7);
+      doc.rect(RAND, b.y + 1, 9, 9);
+      if (b.nr) {
+        setze(FS.klein, true, FARBEN.slate);
+        doc.text(b.nr, RAND + 15, b.y + 9);
+      }
+      setze(FS.wert, false, FARBEN.ink);
+      doc.text(b.zeilen, RAND + 52, b.y + 9);
+    } else if (b.art === "tabelleKopf") {
+      doc.setFillColor(...rgb(FARBEN.navy));
+      doc.rect(RAND, b.y, plan.inhaltW, b.hoehe, "F");
+      let x = RAND;
+      b.kopfZeilen.forEach((zeilen, i) => {
+        setze(FS.feld, true, FARBEN.goldSoft);
+        doc.text(zeilen, x + 4, b.y + 10);
+        x += b.breiten[i];
+      });
+    } else if (b.art === "tabelleLeer") {
+      setze(FS.wert, false, b.text === ZU_ERGAENZEN_TEXT ? FARBEN.amber : FARBEN.slate);
+      doc.text(b.text, RAND + 4, b.y + 9);
+    } else if (b.art === "tabelleZeile") {
+      doc.setDrawColor(...rgb(FARBEN.line));
+      doc.setLineWidth(0.4);
+      doc.line(RAND, b.y + b.hoehe - 1, RAND + plan.inhaltW, b.y + b.hoehe - 1);
+      let x = RAND;
+      b.zellen.forEach((z, i) => {
+        if (z.kasten) {
+          // Le même carré vide que `art: "kasten"` plus haut, et la même
+          // règle : le trait, rien dedans.
+          doc.setDrawColor(...rgb(FARBEN.slate2));
+          doc.setLineWidth(0.7);
+          doc.rect(x + 4, b.y + 1, 9, 9);
+          x += b.breiten[i];
+          return;
+        }
+        setze(FS.wert, false, z.unbekannt ? FARBEN.amber : FARBEN.ink);
+        const rechts = z.ausrichtung === "right";
+        doc.text(z.zeilen, rechts ? x + b.breiten[i] - 4 : x + 4, b.y + 9, rechts ? { align: "right" } : undefined);
+        x += b.breiten[i];
+      });
+    } else if (b.art === "hinweis") {
+      doc.setFillColor(...rgb(FARBEN.lineSoft));
+      doc.roundedRect(RAND, b.y, plan.inhaltW, b.hoehe - 6, 4, 4, "F");
+      setze(FS.wert, false, FARBEN.body);
+      doc.text(b.zeilen, RAND + 8, b.y + 12);
+    } else if (b.art === "ergaenzung") {
+      setze(FS.wert, false, b.pflicht ? FARBEN.red : FARBEN.amber);
+      doc.text(b.zeilen, RAND + 10, b.y + 8);
+    } else if (b.art === "unterschriften") {
+      for (const u of b.felder) {
+        // LE TRAIT, PUIS LE LIBELLÉ SOUS LE TRAIT. Au-dessus : RIEN.
+        doc.setDrawColor(...rgb(FARBEN.slate2));
+        doc.setLineWidth(0.7);
+        doc.line(u.x, b.y + 34, u.x + u.zellW, b.y + 34);
+        setze(FS.klein, false, FARBEN.slate);
+        doc.text(u.label, u.x, b.y + 45, { maxWidth: u.zellW });
+      }
+    }
+  }
+
+  for (let s = 1; s <= plan.seiten; s++) {
+    doc.setPage(s);
+    zeichneRahmen(doc, plan, s, logoBild);
+  }
+  return { doc, plan };
+}
+
+/** Nom de fichier d'un document sortant : gabarit, numéro, version. */
+export function dokumentDateiName(gabarit, dokument) {
+  const G = normGabarit(gabarit) || { id: "Dokument" };
+  const D = normDokument(dokument) || { version: 1 };
+  const teil = [G.id || "Dokument", D.akte || D.id, "v" + D.version]
+    .filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
+  return `Josan_${teil}.pdf`;
+}
+
+/** Les octets — pour entrer dans le magasin ou une archive. */
+export async function dokumentPdfBytes(gabarit, dokument, opt = {}) {
+  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
+  return new Uint8Array(doc.output("arraybuffer"));
+}
+
+/** La pièce prête à déposer (`lib/files.js#saveFile`) ou à faire voyager. */
+export async function dokumentPdfDatenUrl(gabarit, dokument, opt = {}) {
+  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
+  return {
+    name: dokumentDateiName(gabarit, dokument),
+    type: "application/pdf",
+    data: doc.output("datauristring"),
+  };
+}
+
+/** Le téléchargement (navigateur). */
+export async function dokumentPdfHerunterladen(gabarit, dokument, opt = {}) {
+  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
+  doc.save(dokumentDateiName(gabarit, dokument));
+  return true;
+}
+
+/** L'impression : la même pièce, ouverte dans la fenêtre d'impression. */
+export async function dokumentPdfDrucken(gabarit, dokument, opt = {}) {
+  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
+  doc.autoPrint();
+  const url = doc.output("bloburl");
+  if (typeof window !== "undefined" && window.open) window.open(url, "_blank");
+  return true;
+}

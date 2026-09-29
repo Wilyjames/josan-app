@@ -44,6 +44,9 @@ import { useState } from "react";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
+// PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
+// l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
@@ -115,6 +118,11 @@ function QuellePastille({ wert }) {
 
 export default function SchichtDetail({
   z, tag = 0, kasten = null, nurLesen = false,
+  // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
+  // celle que le Postfach, le LN-Management et le carburant emploient deja.
+  // Absente, les deux portes de la phase C restent fermees ET DISENT POURQUOI :
+  // un panneau ouvert sans dossier ne saurait pas de quoi il parle.
+  baustelleKey = "",
   onAendern, onSchliessen,
   // La copie sur plusieurs jours ne rentre PAS dans `onAendern(zNeu)` : elle
   // touche d'autres cellules que celle-ci. Elle a donc sa propre sortie, et
@@ -126,6 +134,16 @@ export default function SchichtDetail({
   // personne — et l'ecran le dit, il ne l'avale pas.
   akteur = "", jetzt = () => new Date().toISOString(),
 }) {
+  // PHASE C · 29.09.2026 — les deux portes de la Schicht. Le refus a SON
+  // champ : `kopieFehler` a deja appris le 29.09 ce que coute un champ
+  // d'erreur partage — « annuler la copie » effacait un refus qui n'avait
+  // rien a voir avec elle.
+  const [phaseCFehler, setPhaseCFehler] = useState("");
+  const phaseCTor = (schirm, extra = {}) => {
+    setPhaseCFehler("");
+    const r = phaseCOeffnen({ schirm, baustelleKey, ...extra });
+    if (r && r.refus) setPhaseCFehler(tt(r.refus.text));
+  };
   const [neuerKontakt, setNeuerKontakt] = useState({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
   const [neuerHinweis, setNeuerHinweis] = useState({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
   const [neueBemerkung, setNeueBemerkung] = useState("");
@@ -189,6 +207,36 @@ export default function SchichtDetail({
         <button className="sd-x" aria-label={tt("Schließen")} title={tt("Schließen")}
           onClick={() => typeof onSchliessen === "function" && onSchliessen()}>✕</button>
       </header>
+
+      {/* ============================================================
+          PHASE C · 29.09.2026 (clause 219) — LES DEUX PORTES DE LA SCHICHT.
+
+          Les updates 3 et 4 demandent la Checkliste et la Kontrolle « depuis
+          le chantier ET depuis sa Schicht ». Le chantier les a dans le
+          Baustellen-Postfach ; les voici sur la Schicht.
+
+          LE JOUR VOYAGE AVEC LA DEMANDE, et c'est tout le prix de ce
+          deuxieme chemin : `tag` part avec la Kontrolle, qui ouvre donc sa
+          portee sur CE jour-la. Sans lui, l'ecran aurait ouvert une portee
+          vide et il aurait fallu recocher le jour qu'on venait de designer.
+
+          LE REFUS DIT SON MOTIF, avant le clic (`title`) et apres (la
+          ligne d'erreur) : sans cle de chantier, ce panneau ne sait pas de
+          quel dossier il parle, et il le dit plutot que de s'ouvrir vide.
+          ============================================================ */}
+      <div className="sd-sek sd-phasec no-print">
+        <button type="button" className="sd-mehr" disabled={!baustelleKey}
+          title={baustelleKey
+            ? tt("Baustellen-Checkliste dieser Akte öffnen")
+            : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+          onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE)}>{tt("Checkliste")}</button>
+        <button type="button" className="sd-mehr" disabled={!baustelleKey}
+          title={baustelleKey
+            ? tt("Baustellenkontrolle für diese Schicht vorbereiten")
+            : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+          onClick={() => phaseCTor(PHASEC_SCHIRME.KONTROLLE, { tag: Number(tag) })}>{tt("Kontrolle vorbereiten")}</button>
+        {phaseCFehler && <div className="sd-hinweis kritisch" role="alert">{phaseCFehler}</div>}
+      </div>
 
       {badges.length > 0 && (
         <div className="sd-badges">
