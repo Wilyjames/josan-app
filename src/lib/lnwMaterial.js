@@ -596,12 +596,17 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
     const st = materialStatusAmTag(z, t);
     // Hors periode : ce materiel n'est PAS la ce jour-la, et il ne s'ecrit pas.
     if (!st) continue;
-    if (NUR_SPALTE.includes(z.artikel)) {
-      // Clause 238 ④ : sa quantite ne quitte pas sa colonne — statut compris.
+    const art = artikelVon(z.artikel);
+    // Clause 238 ④ : la quantite du GSM-R ne quitte pas sa colonne, statut
+    // compris. MAIS SEULEMENT LA OU IL A UNE COLONNE. Le gabarit FWD n'en a
+    // pas : l'y taire ferait DISPARAITRE du document un materiel reellement
+    // commande, ce qui est bien pire que de le repeter. La regle generale
+    // reprend alors la main (« Jedes Material der Baustelle, für das die
+    // Vorlage keine Spalte hat, wird in die Bemerkung geschrieben »).
+    if (NUR_SPALTE.includes(z.artikel) && art && v && art.spalte[spaltenGabarit(v)]) {
       ausgelassen.push({ artikel: z.artikel, grund: "nur_spalte" });
       continue;
     }
-    const art = artikelVon(z.artikel);
     if (art && art.meterFeld
       && !faMengen(z, { gemeldetMeter: meter.has(z.artikel) ? meter.get(z.artikel) : null }).meter) {
       offen.push({ feld: "material.meter", artikel: z.artikel, grund: "Für die feste Absperrung fehlen die auf der Schicht erfassten Meter" });
