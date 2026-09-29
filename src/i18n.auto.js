@@ -106,6 +106,16 @@ export default {
     "Bericht-Anhang nachgereicht": "Pièce jointe du rapport ajoutée après coup",
     "Baustelle des Berichts": "Chantier du rapport",
     "Schicht des Berichts (SID)": "Vacation du rapport (SID)",
+    // 29.09.2026 — P3, la coque (clause 228, règle 4A.5). La barre mobile de
+    // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
+    // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
+    // le reste — un refus laissé en allemand ne se lit pas.
+    "Mehr": "Plus",
+    "Das ganze Menü öffnen": "Ouvrir le menu complet",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    "Die Entscheidungsliste konnte nicht gelesen werden.": "La liste des décisions n'a pas pu être lue.",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -8513,6 +8523,16 @@ export default {
     "Bericht-Anhang nachgereicht": "Report attachment submitted later",
     "Baustelle des Berichts": "Report site",
     "Schicht des Berichts (SID)": "Report shift (SID)",
+    // 29.09.2026 — P3, la coque (clause 228, règle 4A.5). La barre mobile de
+    // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
+    // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
+    // le reste — un refus laissé en allemand ne se lit pas.
+    "Mehr": "More",
+    "Das ganze Menü öffnen": "Open the full menu",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    "Die Entscheidungsliste konnte nicht gelesen werden.": "The decision list could not be read.",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -16905,6 +16925,16 @@ export default {
     "Bericht-Anhang nachgereicht": "Rapor eki sonradan eklendi",
     "Baustelle des Berichts": "Raporun şantiyesi",
     "Schicht des Berichts (SID)": "Raporun vardiyası (SID)",
+    // 29.09.2026 — P3, la coque (clause 228, règle 4A.5). La barre mobile de
+    // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
+    // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
+    // le reste — un refus laissé en allemand ne se lit pas.
+    "Mehr": "Daha fazla",
+    "Das ganze Menü öffnen": "Menünün tamamını aç",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    "Die Entscheidungsliste konnte nicht gelesen werden.": "Karar listesi okunamadı.",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -25297,6 +25327,16 @@ export default {
     "Bericht-Anhang nachgereicht": "Załącznik raportu dołączony później",
     "Baustelle des Berichts": "Budowa raportu",
     "Schicht des Berichts (SID)": "Zmiana raportu (SID)",
+    // 29.09.2026 — P3, la coque (clause 228, règle 4A.5). La barre mobile de
+    // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
+    // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
+    // le reste — un refus laissé en allemand ne se lit pas.
+    "Mehr": "Więcej",
+    "Das ganze Menü öffnen": "Otwórz całe menu",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    "Die Entscheidungsliste konnte nicht gelesen werden.": "Nie udało się odczytać listy decyzji.",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -33696,6 +33736,16 @@ export default {
     "Bericht-Anhang nachgereicht": "Atașament al raportului adăugat ulterior",
     "Baustelle des Berichts": "Șantierul raportului",
     "Schicht des Berichts (SID)": "Tura raportului (SID)",
+    // 29.09.2026 — P3, la coque (clause 228, règle 4A.5). La barre mobile de
+    // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
+    // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
+    // le reste — un refus laissé en allemand ne se lit pas.
+    "Mehr": "Mai mult",
+    "Das ganze Menü öffnen": "Deschide meniul complet",
+    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
+    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
+    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    "Die Entscheidungsliste konnte nicht gelesen werden.": "Lista de decizii nu a putut fi citită.",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-

@@ -132,7 +132,19 @@ describe("la barre du haut sur téléphone", () => {
 describe("le cadre du contenu", () => {
   const m560 = medien(560);
   it(".content : 10 px de marge, aucune largeur minimale", () => {
-    expect(m560).toMatch(/\.content\{padding:10px 10px 44px!important;min-width:0/);
+    // 29.09.2026, P3 — LE BAS DE PAGE A CHANGÉ DE NATURE, PAS DE RÔLE.
+    // Ce banc lisait « 44px » à la lettre. Ce nombre disait une seule chose :
+    // le contenu réserve de la place sous lui. Depuis que la barre mobile de
+    // quatre plus Mehr (règle 4A.5) se pose en `position:fixed` sur la zone
+    // sûre, cette place doit valoir la hauteur de la BARRE, sinon la dernière
+    // ligne de chaque écran vit dessous — lisible nulle part, cliquable nulle
+    // part. La valeur est donc nommée (`--mobbar-raum`) au lieu d'être
+    // recopiée. Ce que le banc prouve ne change pas : 10 px sur les côtés,
+    // aucune largeur minimale, et une réserve en bas — elle est seulement
+    // mesurée par son nom, et sa valeur est prouvée dans `p3.coque.test.js`.
+    expect(m560).toMatch(/\.content\{padding:10px 10px [^;]+!important;min-width:0/);
+    expect(m560, "la réserve du bas vaut la hauteur de la barre mobile")
+      .toMatch(/\.content\{padding:10px 10px calc\(var\(--mobbar-raum\) \+ var\(--sicher-unten\)\)!important/);
   });
   it(".sec / .sec-h replient, .sec-act reste au pouce", () => {
     expect(m560).toMatch(/\.sec-b\{padding:11px 12px\}/);

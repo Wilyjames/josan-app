@@ -195,16 +195,45 @@ export function lokaleAnzeige() {
  *  4A — « même doctrine que la taille et la police »), une bascule clair/sombre
  *  aurait déplié tous les groupes sans qu'un mot le dise. C'est le défaut
  *  « archive hors miroir, lecture fraîche » du 24.09, à l'échelle d'un poste :
- *  lire, fusionner, réécrire. */
+ *  lire, fusionner, réécrire.
+ *
+ *  30.09.2026 · P5 (fusion D5 + P3) — LES DEUX CONSTATS SE TIENNENT, ET LE
+ *  CORPS LES PORTE TOUS LES DEUX : la lecture fraîche est enveloppée dans son
+ *  propre `try` (une clé illisible ne fait pas perdre le geste en cours, D5),
+ *  et un champ ABSENT de `u` est retiré (P3), sans quoi
+ *  `lokaleAnzeigeLoeschen` ne rendrait plus la main au standard de la maison.
+ *
+ *  29.09.2026, P3 — CE QUE CETTE FONCTION EFFAÇAIT SANS LE DIRE. Elle
+ *  fabriquait un objet NEUF et l'écrivait par-dessus la clé entière. Tout ce
+ *  que `josan:anzeige` portait d'autre disparaissait donc au premier
+ *  changement de thème ou de police, en silence. Tant que la clé n'a porté
+ *  que ces cinq champs, personne ne pouvait le voir ; la règle 4A.2 y range
+ *  désormais le repli des groupes du menu (« l'état de repli est mémorisé
+ *  par appareil, josan:anzeige, même doctrine que la taille et la police »),
+ *  et le premier clic sur ☀️ l'aurait emporté.
+ *
+ *  Elle écrit donc ses cinq champs SUR une lecture fraîche, et laisse
+ *  intact ce qui ne lui appartient pas. La lecture fraîche, plutôt qu'un
+ *  objet gardé en mémoire, est la leçon « archive hors miroir » : un autre
+ *  écran a pu écrire entre-temps.
+ *
+ *  CE QUI NE CHANGE PAS : `lokaleAnzeige()` ne remonte toujours QUE
+ *  `UI_LOKALE_FELDER`, donc rien d'étranger n'entre dans l'objet `ui` ;
+ *  `ohneAnzeige()` retire toujours ces cinq champs de ce qui part au
+ *  magasin partagé. Aucun garde ne s'affaiblit. */
 export function lokaleAnzeigeSchreiben(u) {
   try {
     let o = {};
     try {
       const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
-      const vorher = roh ? JSON.parse(roh) : null;
-      if (vorher && typeof vorher === "object") o = { ...vorher };
+      const frisch = roh ? JSON.parse(roh) : null;
+      if (frisch && typeof frisch === "object" && !Array.isArray(frisch)) o = { ...frisch };
     } catch { /* une clé illisible ne fait pas perdre le geste en cours */ }
-    for (const k of UI_LOKALE_FELDER) if (u && u[k] != null) o[k] = u[k];
+    // Un champ absent de `u` est RETIRÉ, comme avant : c'est ainsi que
+    // `lokaleAnzeigeLoeschen` rend la main au standard de la maison.
+    for (const k of UI_LOKALE_FELDER) {
+      if (u && u[k] != null) o[k] = u[k]; else delete o[k];
+    }
     globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
     return true;
   } catch { return false; }
