@@ -9964,8 +9964,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mobbar button .mobbar-n{font-variant-numeric:tabular-nums}
 /* -- 6 - LA PLACE QUE LA BARRE PREND AU CONTENU. Elle est prise par un
       ELEMENT, pas par une regle sur .content : au-dessous de 1020 px, la
-      feuille pose deja la marge basse du contenu avec un !important, et la
-      charte 4B interdit d en ecrire un nouveau pour le battre. Un bloc vide
+      feuille pose deja la marge basse du contenu avec une cascade forcee, et
+      la charte 4B interdit d en ecrire une nouvelle pour la battre. Un bloc vide
       sous le contenu coute une ligne de JSX et ne dispute rien a personne.
       Il est aria-hidden : il n existe que pour la mise en page. -- */
 .mobbar-platz{display:none}
