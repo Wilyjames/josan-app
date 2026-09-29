@@ -5447,3 +5447,14 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    05.09, et le registre vise 100 % de PASS : les 42 FAIL d'aujourd'hui se
    corrigent, les écrans neufs se jouent sur le staging avant la bascule
    (objectif du 23.09 réaffirmé). Un agent qui livre sans cela n'a pas fini.]
+
+« GS/SR -> c est GSMR..c est une erreur que tu as fait corrige ( LN Infrago) » (29.09.2026, Wilfrid, CEO)
+
+[→ (233) « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST
+   « GSM-R » (le terminal radio GSM-R). La légende du manuel Cockpit InfraGO
+   (clause 230) portait « GS/SR » par erreur de lecture ; la colonne se
+   nomme GSM-R, se compte en pièces (St) comme WGH, EG, EB et Sh2, et entre
+   dans la remarque de la Sakra sous « 1 x GSM-R ». Le manuel (HTML et PDF,
+   Cockpit et Mitarbeiter), le générateur, le moteur du LNW (mission L1), le
+   modèle du Schicht-Detail (mission S1) et le catalogue des articles le
+   disent ainsi ; la valeur « ouverte » de la clause 230 est close.]

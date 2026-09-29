@@ -217,7 +217,7 @@ function erklSeite(mode, titel, farbe, boxes, legenden) {
 // ---------------------------------------------------------------- Infrago
 function infrago(mode) {
   const ma = mode === "ma";
-  const bem = (s) => `1 x GS/SR, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA, ${s}`;
+  const bem = (s) => `1 x GSM-R, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA, ${s}`;
   const Z = zeilen(bem);
   const rows = Z.map((z, i) => {
     if (!z) return `<tr><td class="c">${i + 1}</td><td colspan="20">${i === 3 ? K(9, "posl") : ""}</td></tr>`;
@@ -264,7 +264,7 @@ function infrago(mode) {
       <col style="width:9.5mm"><col style="width:9.5mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col style="width:8mm"><col></colgroup>
     <tr><th colspan="2">1</th><th colspan="3">2</th><th colspan="3">3</th><th>4</th><th colspan="6">5</th><th colspan="6">6</th><th>7</th></tr>
     <tr><th rowspan="3">Nr</th><th rowspan="3">Name / Mitarbeiter</th><th rowspan="3">Datum</th><th rowspan="3" colspan="2">Tag</th><th colspan="3">Arbeitszeit</th><th rowspan="3">Tätigkeit</th>
-      <th class="dreh" rowspan="3"><span>GS/SR</span></th><th class="dreh" rowspan="3"><span>WGH</span></th><th class="dreh" rowspan="3"><span>EG</span></th><th class="dreh" rowspan="3"><span>EB</span></th><th class="dreh" rowspan="3"><span>Sh2</span></th><th class="dreh" rowspan="3"><span>PKW / km</span></th>
+      <th class="dreh" rowspan="3"><span>GSM-R</span></th><th class="dreh" rowspan="3"><span>WGH</span></th><th class="dreh" rowspan="3"><span>EG</span></th><th class="dreh" rowspan="3"><span>EB</span></th><th class="dreh" rowspan="3"><span>Sh2</span></th><th class="dreh" rowspan="3"><span>PKW / km</span></th>
       <th colspan="6">Arbeitszeit<br><i>*** Im Büro auszufüllen!!! ***</i><br>*** LE ***</th><th rowspan="3">Bemerkungen</th></tr>
     <tr><th>von</th><th>bis</th><th>Pause</th><th rowspan="2">SVS</th><th rowspan="2">NK</th><th rowspan="2">ÜZ</th><th rowspan="2">NZ</th><th rowspan="2">SZ</th><th rowspan="2">FZ</th></tr>
     <tr><th colspan="2">Std. / Min.</th><th>Min.</th></tr>
@@ -278,8 +278,8 @@ function infrago(mode) {
     erk(4, "Uhrzeit von / bis", T("Beginn und Ende der Schicht, z. B. 22:00 bis 06:30.", "Beginn und Ende der bestätigten Schicht, z. B. 22:00 und 06:30.")),
     erk(5, "Pause in Minuten", T("30 Min. bei Arbeitszeit bis 10 Std., 60 Min. bei über 10 Std.", "Aus der Schichtdauer: 30 Min. bis 10 Std., 60 Min. darüber.")),
     erk(6, "Position (Tätigkeit)", T("Kürzel aus der Legende: C = Sakra, A = Sipo usw.", "Kürzel der Funktion in der Schicht nach der Legende der Vorlage: C = Sakra, A = Sipo usw.")),
-    erk(7, "Materialmengen, nur auf der Sakra-Zeile", T("In jeder Materialspalte (GS/SR, WGH, EG, EB, Sh2) die tatsächlich genutzte Stückzahl, an jedem Tag, an dem das Material da ist: hier 1 GS/SR, 1 WGH, 2 EG, 1 EB, 2 Sh2 am 15., 16. und 17. Die Zeilen der anderen Mitarbeiter bleiben leer.", "Aus der Materialbestellung der Baustelle: jede Materialart in ihrer Spalte (GS/SR, WGH, EG, EB, Sh2), die genutzte Stückzahl, auf der Sakra-Zeile jedes Tages, an dem das Material da ist. Die Zeilen der anderen Mitarbeiter bleiben leer.")),
-    erk(8, "Bemerkung: alle Materialien und der Status", T("Auf der Sakra-Zeile: jedes Material mit Menge, dann der Status des Tages: „1 x GS/SR, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA, Aufbau“, am nächsten Tag „Vorhaltung“, am letzten „Abbau“. Material ohne eigene Spalte (hier 350 m feste Absperrung) steht nur hier. Zusätzliches Material hier erklären.", "Auf der Sakra-Zeile: alle Materialien mit Menge, dann der Status des Tages (Aufbau, Vorhaltung, Abbau, Aufbau und Abbau). Material ohne Spalte in der Vorlage (hier 350 m FA) steht nur hier. Eine gemeldete Mehrmenge wird hier erklärt.")),
+    erk(7, "Materialmengen, nur auf der Sakra-Zeile", T("In jeder Materialspalte (GSM-R, WGH, EG, EB, Sh2) die tatsächlich genutzte Stückzahl, an jedem Tag, an dem das Material da ist: hier 1 GSM-R, 1 WGH, 2 EG, 1 EB, 2 Sh2 am 15., 16. und 17. Die Zeilen der anderen Mitarbeiter bleiben leer.", "Aus der Materialbestellung der Baustelle: jede Materialart in ihrer Spalte (GSM-R, WGH, EG, EB, Sh2), die genutzte Stückzahl, auf der Sakra-Zeile jedes Tages, an dem das Material da ist. Die Zeilen der anderen Mitarbeiter bleiben leer.")),
+    erk(8, "Bemerkung: alle Materialien und der Status", T("Auf der Sakra-Zeile: jedes Material mit Menge, dann der Status des Tages: „1 x GSM-R, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA, Aufbau“, am nächsten Tag „Vorhaltung“, am letzten „Abbau“. Material ohne eigene Spalte (hier 350 m feste Absperrung) steht nur hier. Zusätzliches Material hier erklären.", "Auf der Sakra-Zeile: alle Materialien mit Menge, dann der Status des Tages (Aufbau, Vorhaltung, Abbau, Aufbau und Abbau). Material ohne Spalte in der Vorlage (hier 350 m FA) steht nur hier. Eine gemeldete Mehrmenge wird hier erklärt.")),
     erk(9, "Leerzeile", T("Zwischen zwei Tagen immer eine Zeile frei lassen. Reicht der Platz für den nächsten Tag nicht, ein neues Blatt nehmen.", "Nach jedem Tag eine Leerzeile. Passt der nächste Tag nicht mehr ganz, beginnt er auf einem neuen Blatt.")),
     erk(10, "Bürospalten SVS, NK, ÜZ, NZ, SZ, FZ", T("Werden im Büro ausgefüllt, nicht vom Mitarbeiter. Nichts eintragen.", "Bleiben leer: das Büro trägt SVS (Stunden ohne Pause, z. B. 8,00) und NK (immer 1,00) ein. Im Beispiel grau gezeigt, damit man sieht, wo sie stehen.")),
     erk(11, "Kopf des Nachweises", T("Immer DB Infrago AG als Auftraggeber, die A-Nummer bei Projekt (A746331), der Name der Baustelle bei Einsatzort (Hanau), Monat und Jahr des Einsatzes, Jahr 2026 bei „Stand“. Der Kopf wird nie verändert.", "Aus den Stammdaten der Baustelle: Auftraggeber DB Infrago AG, Projekt = A-Nummer, Einsatzort = Baustelle, Monat und Jahr des Nachweises, „Stand“ = Jahr. Die Vorlage bleibt unverändert.")),
@@ -299,8 +299,8 @@ function infrago(mode) {
     <div class="leg"><h4>Abkürzungen in Spalten 5 und 6</h4>WGH : Warnsignalgeber<br>EG : Erdungsgarnitur<br>EB : Erdungsbesteck<br>LE : Leistungseinheit = NK + ÜZ<br>SVS : Stunden (ohne Pause)<br>NK : Nachkommastunden (immer 1,00)<br>ÜZ : Überzeit &nbsp;·&nbsp; NZ : Nachtzeit<br>SZ : Schichtzuschlag &nbsp;·&nbsp; FZ : Feiertagszuschlag<br>PKW / km : Gefahrene Kilometer mit PKW</div>
   </div>`;
   const titel = "Leistungsnachweis DB Infrago AG";
-  const mat = { name: "Erdungsgarnitur", spalte: "EG", spalten: "GS/SR, WGH, EG, EB, Sh2", spaltenBsp: "EG: 2, Sh2: 2, WGH: 1", zeilen: 10,
-    ohneSpalte: "die feste Absperrung", ohneSpalteBsp: "350 m FA", bemBsp: "1 x GS/SR, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA",
+  const mat = { name: "Erdungsgarnitur", spalte: "EG", spalten: "GSM-R, WGH, EG, EB, Sh2", spaltenBsp: "EG: 2, Sh2: 2, WGH: 1", zeilen: 10,
+    ohneSpalte: "die feste Absperrung", ohneSpalteBsp: "350 m FA", bemBsp: "1 x GSM-R, 1 x WGH, 2 x EG, 1 x EB, 2 x Sh2, 350 m FA",
     kopfExtra: ", Stand", kopfRegel: "Auftraggeber immer DB Infrago AG; Projekt = A-Nummer; Einsatzort = Baustelle.", datumRegel: "Datum = nur der Tag („15.“), Tag = Abkürzung.",
     bueFeld: "„Sachlich richtig durch Auftraggeber“" };
   return `<div class="seite"><div class="titel"><span>1. ${titel} (Beispiel mit Erklärungen)</span><small>Beispiel: Hanau, A746331, Material bestellt vom 15. bis 17.06.2026</small></div>${form}</div>`
