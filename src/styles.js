@@ -9164,4 +9164,161 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* == ANKER-D2-AUFGABE == l ecran Aufgabe-Panel (section 5, n 10 ; F6) ======
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici (« un jeton corrige ne corrige que ce qui le
+   cite »). Aucune cascade forcee (le mot ne s ecrit meme pas ici : les bancs
+   voisins comptent le texte BRUT de la feuille, commentaires compris, et une
+   phrase qui dit « il n y en a aucun » se compte comme un de plus — le piege
+   que P0 avait deja paye), aucun degrade, aucune ombre au-dela de --sh-3.
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.aufg{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-kopf{align-items:flex-end}
+.aufg-kopf-akt{align-items:flex-end}
+.aufg-suche{display:flex;flex-direction:column;gap:var(--sp-1);min-width:220px}
+.aufg-suche .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-suche .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
+      sa cible au pouce, et son compteur en chiffres tabulaires. -- */
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
+.aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);text-align:center}
+.aufg-filter .chip-pick.on .aufg-f-z{background:var(--flaeche);color:var(--tinte)}
+/* -- Les deux filtres qui se TAPENT : meme rangee, meme cible au pouce. -- */
+.aufg-tf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-tf .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ white-space:nowrap}
+.aufg-tf .inp{min-height:var(--tap);width:150px;border-radius:var(--r-s)}
+
+.aufg-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+/* -- LA GRILLE : la liste et le panneau, cote a cote sur ordinateur. -- */
+.aufg-raster{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);
+ gap:var(--sp-4);align-items:start;min-width:0}
+.aufg-liste-sp{min-width:0}
+.aufg-detail-sp{min-width:0}
+
+/* -- LA LIGNE : dense, et lisible d un coup. Le survol est court et ne
+      remplace aucune information ; le focus porte l anneau de la maison. -- */
+.aufg-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2)}
+.aufg-z{display:flex;flex-direction:column;gap:var(--sp-1);width:100%;
+ min-height:var(--tap);padding:var(--sp-3);text-align:left;cursor:pointer;
+ background:var(--flaeche);border:1px solid var(--linie);
+ border-left:3px solid var(--linie);border-radius:var(--r-m);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text);
+ box-shadow:var(--sh-1);transition:border-color var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.aufg-z:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.aufg-z:active{transform:translateY(0) scale(.985)}
+.aufg-z:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.aufg-z.an{border-left-color:var(--akzent);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-2)}
+.aufg-z.spaet{border-left-color:var(--st-gefahr)}
+.aufg-z-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-2);min-width:0}
+.aufg-z-titel{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.aufg-z-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.aufg-z-frist{font-variant-numeric:tabular-nums}
+.aufg-z-frist.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-rot{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-orange{color:var(--st-warn);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-grau{color:var(--tx-muted)}
+.aufg-z-bau{font-size:var(--t-klein);color:var(--akzent-tx);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* -- LE PANNEAU DE DETAIL : la tache entiere, en pleine largeur. -- */
+.aufg-detail{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-d-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-3);min-width:0}
+.aufg-d-titel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-d-titel h3{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.aufg-d-zu{flex:none;min-height:var(--tap)}
+.aufg-d-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.aufg-d-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aufg-d-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:anywhere}
+.aufg-d-fakten dd.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-d-text{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:anywhere}
+.aufg-d-etikett{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-quelle,.aufg-d-anlagen,.aufg-d-abh,.aufg-d-grund,.aufg-d-verlauf{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text)}
+.aufg-d-quelle .btn-ghost{min-height:var(--tap)}
+.aufg-d-ref{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:anywhere}
+.aufg-d-anlagen ul{list-style:disc;margin:0;padding-left:var(--sp-4)}
+.aufg-warn{border-color:var(--st-warn);background:var(--st-warn-fl);
+ color:var(--st-warn)}
+.aufg-d-verlauf{flex-direction:column;align-items:stretch}
+.aufg-d-verlauf ol{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.aufg-d-verlauf li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich)}
+.aufg-v-zeit{min-width:96px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.aufg-v-wer{color:var(--tx-muted)}
+
+/* -- LES SIX COMMANDES, et le champ de celle qui demande quelque chose. -- */
+.aufg-d-befehle{flex-wrap:wrap}
+.aufg-d-befehle button{min-height:var(--tap)}
+.aufg-d-form{margin-top:var(--sp-2)}
+.aufg-d-form-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.aufg-d-form-akt button{min-height:var(--tap)}
+
+.aufg-leer{text-align:left}
+.aufg-leer-detail{min-height:160px;display:flex;flex-direction:column;
+ justify-content:center}
+
+/* -- ENTRE 430 ET 1020 px : le detail passe sous la liste, les deux
+      respirent encore. -- */
+@media (max-width:1020px){
+ .aufg-raster{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, l en-tete colle, les actions au pouce.
+      Quand une tache est ouverte, la liste s efface : deux panneaux ecrases
+      dans 375 px ne se lisent ni l un ni l autre. -- */
+@media (max-width:430px){
+ .aufg{gap:var(--sp-2)}
+ .aufg-suche{min-width:0;width:100%}
+ .aufg-kopf-akt{width:100%}
+ .aufg-filter{overflow-x:auto;flex-wrap:nowrap;
+  padding-bottom:var(--sp-1);scrollbar-width:thin}
+ .aufg-filter .chip-pick,.aufg-tf{flex:none}
+ .aufg-tf .inp{width:120px}
+ .aufg-raster{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+ .aufg-offen .aufg-liste-sp{display:none}
+ .aufg-d-fakten{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-kopf{flex-direction:column;align-items:stretch}
+ .aufg-d-zu{width:100%}
+ .aufg-d-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .aufg-d-befehle button,.aufg-d-form-akt button{width:100%}
+ .aufg-v-zeit{min-width:0}
+}
+/* ---- fin ANKER-D2-AUFGABE ---- */
 `;

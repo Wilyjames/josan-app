@@ -120,6 +120,13 @@ export const AKTION_LABEL = {
   artikel_geloescht: "Artikel gelöscht",
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_angelegt: "Aufgabe angelegt",
+  // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
+  // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
+  // tâche s'arrête, QUAND on a relancé son porteur, et quand une relance
+  // devenue fausse a été retirée (avec son motif).
+  aufgabe_blockiert: "Aufgabe blockiert — mit Grund",
+  aufgabe_erinnert: "An fällige Aufgabe erinnert",
+  aufgabe_erinnerung_zurueckgenommen: "Erinnerung zur Aufgabe zurückgenommen",
   aufgabe_geaendert: "Aufgabe geändert",
   aufgabe_geloescht: "Aufgabe gelöscht",
   aufgabe_nachricht_gesendet: "Nachricht zur Aufgabe gesendet",
