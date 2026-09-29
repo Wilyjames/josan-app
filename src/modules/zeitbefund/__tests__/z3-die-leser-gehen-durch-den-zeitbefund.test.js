@@ -1,6 +1,6 @@
 // ============================================================
 //  Z3 — LES LECTEURS PASSENT PAR LE ZEITBEFUND.
-//  29.09.2026 · update 17, clause 226 ; phase C bis du concept (Wortlaut 219).
+//  29.09.2026 · update 17, Wortlaut 226 ; phase C bis du concept (Wortlaut 219).
 //
 //  CE QUE CE BANC MESURE, ET POURQUOI.
 //
@@ -49,6 +49,7 @@ import { nachweisMonat } from "../../lohn/nachweis.js";
 import { abwesenheitsListe, heuteAbwesend, periodenStatus } from "../../abwesenheit/logic.js";
 import { befundKarte } from "../leser.js";
 import { eKey, antragDecktTag, antragInKraft, istBrancheVon } from "../adapter.js";
+import { zeitbefundId } from "../logic.js";
 
 const TAG = "21.09-27.09.26";
 const MONTAG = new Date(2026, 8, 21).toISOString();   // lundi 21.09.2026
@@ -75,7 +76,6 @@ function woche() {
 }
 
 const W = woche();
-const SID_MO = W.blocks[0].days[0].sid;
 
 /** Les cinq magasins, remplis à la main.
  *  · Nora  : présente, relevé TRANCHÉ 07:00–15:30 (`st: "ok"`) — 8:30 h.
@@ -177,6 +177,33 @@ describe("Z3 ① un magasin absent n'est pas un magasin vide", () => {
 describe("Z3 ② la clé ne se fabrique plus à la main", () => {
   it("`eKey` rend exactement ce que `weekEinsaetze` pose dans `e.id`", () => {
     for (const e of EINS()) expect(e.id).toBe(eKey(TAG, e.block, e.tag, e.pi));
+  });
+
+  // 29.09.2026 · Z3 — CE QUE CETTE CLAUSE ÉPINGLE EST UN MANQUE MESURÉ, PAS
+  // UNE RÉUSSITE. Le `sid` (identité F1) vit dans la CELLULE du plan et ne
+  // voyage pas avec l'Einsatz ; un lecteur qui n'a que l'Einsatz identifie
+  // donc son Zeitbefund par le JOUR (`t:`) et non par la Schicht (`s:`).
+  // Tant que c'est vrai, la provenance rangée sous une clé `s:` ne se retrouve
+  // pas par cette porte. L'y ajouter n'est PAS une ligne de plus : `unpackWeek`
+  // dérive un `sid` pour les semaines d'avant F1, si bien que la même semaine
+  // n'a pas le même `sid` avant et après le magasin — vingt bancs d'aller-
+  // retour le prouvent. Le manque est donc ÉCRIT ici pour qu'il se voie, au
+  // lieu d'être corrigé de travers.
+  it("sans `sid` sur l'Einsatz, le Zeitbefund s'identifie par le JOUR — et le dit", () => {
+    const sidCellule = W.blocks[0].days[0].sid;
+    expect(sidCellule, "la cellule, elle, porte bien son identité").toBeTruthy();
+    expect(nora(EINS()).sid, "mais l'Einsatz ne la porte pas").toBeUndefined();
+    // L'identifiant se DEMANDE à `zeitbefundId` — le recopier ici en ferait
+    // une seconde écriture, et ce banc cesserait de mesurer la vraie.
+    const id = KARTE().fuerEinsatz(nora(EINS())).id;
+    expect(id.startsWith("t:")).toBe(true);
+    expect(id).toBe(zeitbefundId({ tag: MONTAG_ISO, person: { name: ERFUNDEN[0] } }));
+    // …et quand un appelant DONNE le sid, la porte s'en sert aussitôt — même
+    // carte, même case : le cache ne rend pas le premier à la place du second.
+    const karte = KARTE();
+    expect(karte.fuerEinsatz(nora(EINS())).id).toBe(id);
+    expect(karte.fuerEinsatz({ ...nora(EINS()), sid: sidCellule }).id)
+      .toBe(zeitbefundId({ sid: sidCellule, person: { name: ERFUNDEN[0] } }));
   });
 
   it("une ligne SANS personne garde ses heures — c'est la clôture qui demande", () => {

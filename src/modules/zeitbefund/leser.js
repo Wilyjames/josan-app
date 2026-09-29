@@ -1,8 +1,15 @@
 // ============================================================
 //  LA CARTE DES BEFUNDS — LA PORTE DE LECTURE DES CONSOMMATEURS.
-//  29.09.2026 · update 17, clause 226, mission Z3 : « les lecteurs lisent le
+//  29.09.2026 · update 17, Wortlaut 226, mission Z3 : « les lecteurs lisent le
 //  Zeitbefund par le repository ou l'adaptateur, plus jamais les quatre clés
 //  directement ».
+//
+//  (La citation s'écrit « Wortlaut 226 » et non « clause 226 » : c'est cette
+//  forme-là que `scripts/v10/loi/wortlaut-abdeckung.mjs` compte quand il
+//  demande quelle règle est portée par quel code. Une règle citée sous une
+//  graphie qu'aucun compteur ne lit reste « sans preuve » dans le document —
+//  et une couverture qui ne voit pas ce qui existe vaut un registre tenu à la
+//  main, ce que la loi vivante refuse justement d'être.)
 //
 //  CE QUI SE PASSAIT. Sept lecteurs écrivaient la même ligne, chacun à sa
 //  façon, chacun avec sa propre idée de ce qu'une case vide veut dire :
@@ -76,6 +83,14 @@ export function tagIsoVon(e) {
 const schluesselVon = (e) => (e && e.id)
   || (e ? eKey(e.weekTag, e.block, e.tag, e.pi) : "");
 
+/** La clé du CACHE — la case PLUS l'identité que l'appelant a donnée. Deux
+ *  appels sur la même case avec des `sid` différents décrivent deux Befunde
+ *  différents (`zeitbefundId` les distingue) ; les ranger sous une seule clé
+ *  ferait rendre le premier à la place du second, en silence. La journée ne
+ *  varie pas pour une même case, mais elle entre aussi : une clé de cache qui
+ *  ignore une partie de l'identité finit toujours par mentir. */
+const cacheSchluessel = (e) => `${schluesselVon(e)}|${(e && e.sid) || ""}|${tagIsoVon(e)}`;
+
 /**
  *  LA CARTE.
  *
@@ -101,13 +116,13 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
    *  n'y a alors personne dont ce serait la journée). */
   function fuerEinsatz(e) {
     if (!e || !e.name) return null;
-    const k = schluesselVon(e);
-    if (k && cache.has(k)) return cache.get(k);
+    const k = cacheSchluessel(e);
+    if (cache.has(k)) return cache.get(k);
     const zb = zeitbefundFuerEinsatz(e, {
       weekTag: e.weekTag, sid: e.sid || "", tagIso: tagIsoVon(e),
       anwesen, ist, durchfuehrung, conf, antraege, zusatz,
     });
-    if (k) cache.set(k, zb);
+    cache.set(k, zb);
     return zb;
   }
 

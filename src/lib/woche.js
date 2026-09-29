@@ -634,17 +634,17 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // n°107 : les numéros de facturation voyagent avec l'Einsatz.
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
         auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
-        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null,
-        // F1 · 29.09.2026 (Z3) — L'IDENTITÉ VOYAGE AVEC LE FAIT. La cellule
-        // porte son `sid` depuis le 28.09 (`leererTag`, `sidFuer`), mais il
-        // s'arrêtait ici : tout consommateur qui voulait l'identité de la
-        // Schicht devait retourner chercher `week.blocks[bi].days[d].sid` —
-        // une seconde traversée, et une occasion de plus de se tromper de
-        // coordonnées. Le Zeitbefund s'identifie PAR LUI (zeitbefundId) : sans
-        // cette ligne, la moitié des lecteurs se rabattait sur la clé de JOUR
-        // et ne retrouvait pas la provenance rangée sous la clé de Schicht.
-        // "" quand la semaine est antérieure à F1 — on n'en fabrique pas.
-        sid:clean(D.sid)};
+        status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
+      // F1 · 29.09.2026 (Z3) — MESURE, ET CE N'EST PAS UNE OMISSION.
+      // Le `sid` de la cellule NE voyage PAS avec l'Einsatz, et l'y mettre
+      // n'est pas une ligne à ajouter : `unpackWeek` en DÉRIVE un
+      // (`sidFuer("", tag, bi, d)`) pour toute semaine écrite avant F1, si
+      // bien qu'une semaine construite en mémoire et la MÊME semaine relue du
+      // magasin ne portent pas le même `sid`. Essayé le 29.09 : vingt bancs
+      // d'aller-retour (`lauf500.querschnitt`, `sollist.f01`) l'ont attrapé
+      // aussitôt — et ils avaient raison, la différence est réelle. La rendre
+      // muette en les modifiant aurait été affaiblir la seule mesure qui la
+      // voit. La question appartient à F1 ; elle est posée, pas tranchée ici.
       const dst=durchfuehrungStatus(week.tag,name,bi,d,pi);
       const nd=dst==="nicht_durchgefuehrt";
       // Test final 10.08 — LE CONSTAT POSITIF VOYAGE AVEC L'EINSATZ.
