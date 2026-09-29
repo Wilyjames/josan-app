@@ -1,0 +1,576 @@
+// ============================================================
+//  L'ÉCRAN ENTSCHEIDUNGSFELD — la file unique de décisions (section 5,
+//  écran 9 ; fondation F5 ; menu 4A, entrée « Entscheidungen », la SEULE
+//  entrée neuve de tout le concept).
+//
+//  CE QU'IL MONTRE, ET RIEN D'AUTRE. Chaque ligne est UN fait, produit par
+//  UNE règle de `lib/entscheidungen.js`, et elle porte les sept choses que le
+//  concept exige : la cause, le chantier ou la Schicht, la date limite, le
+//  responsable, la preuve source avec sa couche (F2), l'impact, et l'action
+//  directe vers l'écran propriétaire. Cet écran NE CALCULE RIEN : il rend ce
+//  que la file a produit. Une seconde règle écrite ici aurait divergé de la
+//  première au premier correctif.
+//
+//  TROIS GESTES, ET AUCUN QUATRIÈME.
+//    · ÖFFNEN — la porte vers l'écran où le fait se traite. C'est une
+//      navigation, elle ne change rien, elle ne se journalise pas.
+//    · ÜBERNEHMEN / DELEGIEREN — l'accusé de prise en charge passe par la
+//      TÂCHE EXISTANTE (F6) : l'écran rend un brouillon (`uebernahmeAufgabe`)
+//      et la porte du module todo l'enregistre. Une entrée déjà prise en
+//      charge ne l'est pas deux fois — le bouton REFUSE et DIT POURQUOI.
+//    · MIT GRUND SCHLIESSEN — la décision nommée. Motif OBLIGATOIRE : une
+//      fermeture sans motif serait un refus muet (09.08), et c'est la seule
+//      façon de fermer un fait qui n'a pas disparu.
+//
+//  RIEN NE S'AUTO-CLÔT ICI NON PLUS. L'écran n'efface jamais une ligne parce
+//  qu'elle a quitté la file : c'est `entscheidungAbgleich` qui dit si le fait
+//  est résolu (source mesurée) ou seulement invisible (source muette). Une
+//  ligne « nicht gemessen » reste à l'écran, grise, sans gestes — on ne
+//  décide pas sur un inconnu, et on ne le cache pas non plus.
+//
+//  UN STATUT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un bouton
+//  (charte 4B point 6). Les boutons de cet écran sont tous neutres.
+//
+//  LE RENDU (clause 228, section 4C). Sous 430 px : une colonne, l'en-tête
+//  collant avec ses filtres, les actions EN BAS de chaque carte et pleine
+//  largeur, cibles de 44 px, aucun défilement horizontal, marges sûres
+//  (`env(safe-area-inset-*)`). Au bureau : largeur de lecture bornée, grille
+//  de faits sur deux colonnes, densité choisie, survol et focus visibles. Les
+//  deux thèmes sont complets. Les styles vivent dans le bloc nommé
+//  « D1 · ENTSCHEIDUNGSFELD » de `src/styles.js`, sur les variables
+//  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
+//  encore dans cette base.
+// ============================================================
+import { useCallback, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { dateLabel } from "../../../lib/dates.js";
+import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
+import { logEreignis } from "../../../lib/verlauf.js";
+// `KOORD_UEBER` vit chez la coordination depuis le 04.09 (« le décideur ou
+// plus haut ») : on cite la table, on n'en écrit pas une seconde.
+import { KOORD_UEBER } from "../logic.js";
+import {
+  entscheidungenFuer, zaehlerUnvollstaendig, uebernahmeAufgabe,
+  aufgabeZurEntscheidung, NICHT_GEMESSEN,
+} from "../../../lib/entscheidungen.js";
+
+/** La pastille d'une sévérité. Le MOT y est écrit : une couleur seule ne se
+ *  lit ni en noir et blanc ni par qui ne distingue pas l'ambre. */
+const SCHWERE_CHIP = {
+  rot: { klasse: "ef-rot", label: "Kritisch" },
+  orange: { klasse: "ef-orange", label: "Offen" },
+  info: { klasse: "ef-grau", label: NICHT_GEMESSEN },
+};
+
+/** L'impact, dit en toutes lettres — c'est lui qui explique le rang. */
+const IMPAKT_LABEL = {
+  sicherheit: "Sicherheit",
+  geld: "Geld",
+  termin: "Termin",
+};
+
+/** Les trois couches de vérité (F2), nommées pour un humain. */
+const SCHICHT_LABEL = {
+  plan: "Plan",
+  befund: "Befund",
+  beleg: "Beleg",
+};
+
+const FILTER = [
+  { code: "alle", label: "Alle" },
+  { code: "rot", label: "Kritisch" },
+  { code: "meine", label: "Meine" },
+  { code: "stumm", label: NICHT_GEMESSEN },
+];
+
+const tagText = (iso) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
+};
+
+/** Une valeur absente s'ÉCRIT, elle ne se devine pas. */
+function Wert({ wert }) {
+  const v = clean(wert);
+  if (v) return <span className="ef-w">{v}</span>;
+  return <span className="ef-offen">{tt("zu ergänzen")}</span>;
+}
+
+function Paar({ dt, children }) {
+  return (
+    <div className="ef-paar">
+      <dt>{tt(dt)}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  LE PANNEAU DE FERMETURE — jamais une `frage(...)`.
+//  Charte 4B point 5 : « toute décision à plusieurs champs passe dans un
+//  panneau ». Fermer un fait qui n'a pas disparu EST une décision, et elle
+//  porte son motif.
+// ------------------------------------------------------------
+function SchliessBox({ eintrag, onAbbrechen, onSchliessen, busy }) {
+  const [grund, setGrund] = useState("");
+  const leer = !clean(grund);
+  return (
+    <div className="ef-box">
+      <label className="ef-box-l" htmlFor={`ef-grund-${eintrag.id}`}>
+        {tt("Warum wird dieser Fakt geschlossen?")}
+      </label>
+      <textarea
+        id={`ef-grund-${eintrag.id}`}
+        className="ef-box-f"
+        rows={3}
+        value={grund}
+        placeholder={tt("Grund — er bleibt im Verlauf stehen.")}
+        onChange={(e) => setGrund(e.target.value)}
+      />
+      <div className="ef-box-akt">
+        <button
+          type="button"
+          className="ef-btn"
+          onClick={onAbbrechen}
+          title={tt("Schließen abbrechen — der Fakt bleibt offen.")}
+        >
+          {tt("Abbrechen")}
+        </button>
+        <button
+          type="button"
+          className="ef-btn ef-btn-stark"
+          disabled={leer || busy}
+          title={leer
+            ? tt("Ohne Grund wird nichts geschlossen — ein Fakt verschwindet nicht stillschweigend.")
+            : tt("Diesen Fakt mit Grund schließen.")}
+          onClick={() => onSchliessen(clean(grund))}
+        >
+          {tt("Mit Grund schließen")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  LE PANNEAU DE DÉLÉGATION — à un rôle, nommé.
+// ------------------------------------------------------------
+function DelegierBox({ eintrag, rollen, onAbbrechen, onDelegieren, busy }) {
+  const [rolle, setRolle] = useState(eintrag.besitzer || "");
+  const leer = !clean(rolle);
+  return (
+    <div className="ef-box">
+      <label className="ef-box-l" htmlFor={`ef-rolle-${eintrag.id}`}>
+        {tt("An welche Abteilung geht die Aufgabe?")}
+      </label>
+      <select
+        id={`ef-rolle-${eintrag.id}`}
+        className="ef-box-f"
+        value={rolle}
+        onChange={(e) => setRolle(e.target.value)}
+      >
+        <option value="">{tt("Abteilung wählen …")}</option>
+        {rollen.map((r) => (
+          <option key={r} value={r}>{`${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r)}`.trim()}</option>
+        ))}
+      </select>
+      <div className="ef-box-akt">
+        <button
+          type="button"
+          className="ef-btn"
+          onClick={onAbbrechen}
+          title={tt("Delegieren abbrechen — es wird keine Aufgabe erstellt.")}
+        >
+          {tt("Abbrechen")}
+        </button>
+        <button
+          type="button"
+          className="ef-btn ef-btn-stark"
+          disabled={leer || busy}
+          title={leer
+            ? tt("Ohne Abteilung geht die Aufgabe an niemanden.")
+            : tt("Aufgabe an diese Abteilung geben.")}
+          onClick={() => onDelegieren(clean(rolle))}
+        >
+          {tt("Delegieren")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  UNE LIGNE DE LA FILE.
+// ------------------------------------------------------------
+function Zeile({
+  e, erreichbar, aufgabe, rollen, busy, offenBox, setOffenBox,
+  onOeffnen, onUebernehmen, onDelegieren, onSchliessen,
+}) {
+  const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
+  const box = offenBox === e.id ? "schliessen" : offenBox === `d:${e.id}` ? "delegieren" : "";
+  const kannGehen = !e.nichtGemessen && erreichbar;
+  const schonUebernommen = !!aufgabe;
+
+  return (
+    // L'IDENTIFIANT DU FAIT EST POSÉ SUR LA CARTE. C'est ce qui permet à une
+    // sonde d'écran — et à D4, quand le radar et le digest deviendront des
+    // vues de cette file — de prouver que les trois endroits montrent bien le
+    // MÊME fait, et non trois lignes qui se ressemblent.
+    <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}
+      data-entscheidung={e.id} data-regel={e.regel}>
+      {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la
+          phrase reste une clé de dictionnaire, le compte tient dans sa
+          pastille, et les noms se lisent tels quels — un chantier ne se
+          traduit pas. */}
+      <div className="ef-e-kopf">
+        <span className="ef-ic" aria-hidden="true">{e.ic}</span>
+        <b className="ef-e-t">{tt(e.text)}</b>
+        {e.anzahl > 1
+          ? <span className="ef-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
+          : null}
+        <span className={`ef-chip ${chip.klasse}`}>{tt(chip.label)}</span>
+      </div>
+
+      {e.objekte.length
+        ? (
+          <div className="ef-objekte">
+            {e.objekte.map((o) => <span key={o} className="ef-obj">{o}</span>)}
+          </div>
+        )
+        : null}
+
+      <p className="ef-grund">{tt(e.ursache)}</p>
+
+      <dl className="ef-gitter">
+        <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
+        <Paar dt="Schicht">
+          {e.sid
+            ? <span className="ef-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
+            : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
+        </Paar>
+        <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
+        <Paar dt="Verantwortlich">
+          <span className="ef-w">
+            {`${DROLE_IC[e.besitzer] || ""} ${tt(DROLE_LABEL[e.besitzer] || e.besitzer)}`.trim()}
+          </span>
+        </Paar>
+        <Paar dt="Nachweis">
+          {e.beleg && e.beleg.schicht
+            ? (
+              <span className="ef-w">
+                <span className="ef-schicht">{tt(SCHICHT_LABEL[e.beleg.schicht] || e.beleg.schicht)}</span>
+                {e.beleg.quelle ? <span className="ef-mono"> · {e.beleg.quelle}</span> : null}
+                {e.beleg.autor ? <span> · {e.beleg.autor}</span> : null}
+                {e.beleg.zeit ? <span> · {tagText(e.beleg.zeit)}</span> : null}
+              </span>
+            )
+            : <Wert wert="" />}
+        </Paar>
+        <Paar dt="Auswirkung">
+          <span className="ef-w">{tt(IMPAKT_LABEL[e.impakt] || e.impakt)}</span>
+        </Paar>
+      </dl>
+
+      {schonUebernommen
+        ? <div className="ef-hinweis">{tt("Bereits übernommen — die Aufgabe trägt diesen Fakt.")}</div>
+        : null}
+
+      <div className="ef-akt">
+        <button
+          type="button"
+          className="ef-btn"
+          disabled={!kannGehen}
+          title={e.nichtGemessen
+            ? tt("Nicht gemessen — die Quelle hat nicht geantwortet; hier ist nichts zu öffnen.")
+            : erreichbar
+              ? tt("Den Schirm öffnen, auf dem dieser Fakt bearbeitet wird.")
+              : tt("Dieser Schirm ist für dein Profil nicht freigegeben.")}
+          onClick={() => onOeffnen(e)}
+        >
+          {tt("Öffnen")}
+        </button>
+        <button
+          type="button"
+          className="ef-btn"
+          disabled={e.nichtGemessen || schonUebernommen || busy}
+          title={e.nichtGemessen
+            ? tt("Nicht gemessen — ein Unbekanntes wird nicht übernommen.")
+            : schonUebernommen
+              ? tt("Diese Entscheidung hat bereits eine Aufgabe.")
+              : tt("Übernehmen — es entsteht eine Aufgabe, die diesen Fakt trägt.")}
+          onClick={() => onUebernehmen(e)}
+        >
+          {tt("Übernehmen")}
+        </button>
+        <button
+          type="button"
+          className="ef-btn"
+          disabled={e.nichtGemessen || schonUebernommen || busy}
+          title={e.nichtGemessen
+            ? tt("Nicht gemessen — ein Unbekanntes wird nicht delegiert.")
+            : schonUebernommen
+              ? tt("Diese Entscheidung hat bereits eine Aufgabe.")
+              : tt("An eine Abteilung geben.")}
+          onClick={() => setOffenBox(box === "delegieren" ? "" : `d:${e.id}`)}
+        >
+          {tt("Delegieren")}
+        </button>
+        <button
+          type="button"
+          className="ef-btn"
+          disabled={e.nichtGemessen || busy}
+          title={e.nichtGemessen
+            ? tt("Nicht gemessen — es gibt hier nichts zu schließen.")
+            : tt("Mit Grund schließen — der Fakt bleibt sonst offen.")}
+          onClick={() => setOffenBox(box === "schliessen" ? "" : e.id)}
+        >
+          {tt("Schließen")}
+        </button>
+      </div>
+
+      {box === "schliessen"
+        ? (
+          <SchliessBox
+            eintrag={e}
+            busy={busy}
+            onAbbrechen={() => setOffenBox("")}
+            onSchliessen={(grund) => onSchliessen(e, grund)}
+          />
+        )
+        : null}
+      {box === "delegieren"
+        ? (
+          <DelegierBox
+            eintrag={e}
+            rollen={rollen}
+            busy={busy}
+            onAbbrechen={() => setOffenBox("")}
+            onDelegieren={(rolle) => onDelegieren(e, rolle)}
+          />
+        )
+        : null}
+    </li>
+  );
+}
+
+// ------------------------------------------------------------
+//  L'ÉCRAN.
+//
+//  PROPS, ET POURQUOI CELLES-LÀ.
+//   · `profil`  — le rôle actif. La file est filtrée par la MATRICE
+//     existante (`ansichtenVon`), pas par un second tableau de droits.
+//   · `welt`    — l'objet inert décrit dans `lib/entscheidungen.js`. Aucune
+//     de ses sections n'a de valeur par défaut : une source absente se lit
+//     « nicht gemessen », jamais zéro.
+//   · `todos`   — le magasin des tâches, pour savoir ce qui est déjà pris en
+//     charge. `null` = pas lu, et l'écran le dit.
+//   · `istErreichbar` — la même porte que le radar teste déjà pour son
+//     bouton « Öffnen ».
+//   · `onGoto`, `onAufgabe`, `onEntscheidungSchliessen` — les trois portes
+//     d'écriture. Elles vivent chez l'intégrateur (D4/D5) : cet écran ne
+//     connaît aucun magasin.
+// ------------------------------------------------------------
+export default function Entscheidungsfeld({
+  profil = "",
+  welt = null,
+  todos = null,
+  akteur = "",
+  rollen = null,
+  istErreichbar = () => true,
+  onGoto = () => {},
+  onAufgabe = null,
+  onEntscheidungSchliessen = null,
+  toast = null,
+  // Le filtre d'ouverture. Une cloche, un compteur de menu ou une ancre
+  // envoient sur CETTE file avec une question déjà posée (« mes décisions »,
+  // « les critiques », « ce qui n'a pas été mesuré ») ; sans ce paramètre,
+  // l'écran obligerait à re-poser la question à l'arrivée. Valeur inconnue
+  // ignorée : on n'ouvre pas sur un filtre qui n'existe pas.
+  startFilter = "alle",
+}) {
+  const [filter, setFilter] = useState(
+    () => (FILTER.some((f) => f.code === startFilter) ? startFilter : "alle"));
+  const [offenBox, setOffenBox] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [fehler, setFehler] = useState("");
+
+  const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt]);
+  const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);
+
+  const zaehler = useMemo(() => ({
+    alle: liste.filter((e) => !e.nichtGemessen).length,
+    rot: liste.filter((e) => !e.nichtGemessen && e.schwere === "rot").length,
+    meine: liste.filter((e) => !e.nichtGemessen && e.besitzer === profil).length,
+    stumm: liste.filter((e) => e.nichtGemessen).length,
+  }), [liste, profil]);
+
+  const sichtbar = useMemo(() => {
+    if (filter === "stumm") return liste.filter((e) => e.nichtGemessen);
+    const echt = liste.filter((e) => !e.nichtGemessen);
+    if (filter === "rot") return echt.filter((e) => e.schwere === "rot");
+    if (filter === "meine") return echt.filter((e) => e.besitzer === profil);
+    return echt;
+  }, [liste, filter, profil]);
+
+  const abteilungen = useMemo(() => {
+    if (Array.isArray(rollen) && rollen.length) return rollen;
+    // À défaut de liste passée, les rôles que la file elle-même nomme comme
+    // propriétaires : on n'invente pas un annuaire.
+    return [...new Set(liste.map((e) => e.besitzer).filter(Boolean))].sort();
+  }, [rollen, liste]);
+
+  const melden = useCallback((t) => {
+    if (typeof toast === "function") toast(t);
+    else setFehler(t);
+  }, [toast]);
+
+  const oeffnen = useCallback((e) => { onGoto(e.ziel, e); }, [onGoto]);
+
+  const aufgabeAnlegen = useCallback(async (e, rolle) => {
+    if (typeof onAufgabe !== "function") {
+      melden(tt("Die Aufgaben-Tür ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben."));
+      return;
+    }
+    const entwurf = uebernahmeAufgabe(e, akteur);
+    if (!entwurf) {
+      melden(tt("Dieser Fakt trägt keine gültige Kennung — es wurde keine Aufgabe erstellt."));
+      return;
+    }
+    if (rolle) entwurf.besitzerRolle = rolle;
+    setBusy(true);
+    try {
+      await onAufgabe(entwurf, e);
+      await logEreignis({
+        domaene: "koordination",
+        aktion: rolle ? "entscheidung_delegiert" : "entscheidung_uebernommen",
+        akteur,
+        ref: e.id,
+        details: { regel: e.regel, ziel: e.ziel, besitzer: entwurf.besitzerRolle, sid: e.sid },
+      });
+      setOffenBox("");
+      setFehler("");
+    } catch (err) {
+      // Un échec d'écriture se DIT. Une file qui avale son erreur montrerait
+      // un fait pris en charge qui ne l'est pas (doctrine B).
+      melden(`${tt("Die Aufgabe wurde nicht gespeichert.")} ${clean(err && err.message)}`.trim());
+    } finally {
+      setBusy(false);
+    }
+  }, [onAufgabe, akteur, melden]);
+
+  const schliessen = useCallback(async (e, grund) => {
+    if (typeof onEntscheidungSchliessen !== "function") {
+      melden(tt("Die Tür zum Entscheidungs-Register ist auf diesem Schirm nicht angeschlossen — nichts wurde geschrieben."));
+      return;
+    }
+    if (!clean(grund)) return;
+    setBusy(true);
+    try {
+      await onEntscheidungSchliessen({ id: e.id, grund: clean(grund), wer: akteur }, e);
+      await logEreignis({
+        domaene: "koordination",
+        aktion: "entscheidung_geschlossen",
+        akteur,
+        ref: e.id,
+        grund: clean(grund),
+        details: { regel: e.regel, sid: e.sid, baustelle: e.baustelle },
+      });
+      setOffenBox("");
+      setFehler("");
+    } catch (err) {
+      melden(`${tt("Der Fakt wurde nicht geschlossen.")} ${clean(err && err.message)}`.trim());
+    } finally {
+      setBusy(false);
+    }
+  }, [onEntscheidungSchliessen, akteur, melden]);
+
+  return (
+    <div className="ef">
+      <header className="ef-kopf">
+        <div className="ef-kopf-t">
+          <h3 className="ef-h3">{tt("Entscheidungen")}</h3>
+          <p className="ef-sub">
+            {tt("Ein Fakt, eine Regel, ein Besitzer — dieselbe Anomalie bleibt überall derselbe Fakt.")}
+          </p>
+        </div>
+        <nav className="ef-filter" aria-label={tt("Entscheidungen filtern")}>
+          {FILTER.map((f) => (
+            <button
+              key={f.code}
+              type="button"
+              className={`ef-f${filter === f.code ? " ef-f-an" : ""}`}
+              aria-pressed={filter === f.code}
+              onClick={() => setFilter(f.code)}
+              title={tt("Nur diese Fakten zeigen.")}
+            >
+              <span>{tt(f.label)}</span>
+              <span className="ef-f-z">{zaehler[f.code]}</span>
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      {fehler ? <div className="ef-fehler" role="alert">{fehler}</div> : null}
+
+      {todos === null
+        ? (
+          <div className="ef-hinweis ef-warn">
+            {tt("Die Aufgaben wurden nicht gelesen — ob ein Fakt schon übernommen ist, steht hier nicht fest.")}
+          </div>
+        )
+        : null}
+
+      {unvollstaendig.length
+        ? (
+          <div className="ef-hinweis ef-warn">
+            {`${tt("Unvollständig gezählt — mindestens eine Quelle schweigt:")} ${unvollstaendig.join(", ")}`}
+          </div>
+        )
+        : null}
+
+      {/* L'ÉTAT VIDE NE MENT PAS. Le premier jet écrivait « Nichts wartet auf
+          eine Entscheidung — und jede Quelle hat geantwortet » dès que la
+          liste visible était vide : sur un monde dont TOUTES les sources se
+          taisent, l'écran affirmait donc que tout allait bien. C'est le
+          défaut même que cette file ferme, commis par l'écran qui la montre ;
+          le banc de chaîne l'a trouvé. Un vide n'a le droit de se dire
+          rassurant que si aucune source ne s'est tue. */}
+      {sichtbar.length === 0
+        ? (
+          <div className={`ef-leer${filter !== "stumm" && zaehler.stumm > 0 ? " ef-warn" : ""}`}>
+            {filter === "stumm"
+              ? tt("Alle Quellen haben geantwortet.")
+              : zaehler.stumm > 0
+                ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
+                : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
+          </div>
+        )
+        : (
+          <ul className="ef-liste">
+            {sichtbar.map((e) => (
+              <Zeile
+                key={e.id}
+                e={e}
+                erreichbar={!!istErreichbar(e.ziel)}
+                aufgabe={aufgabeZurEntscheidung(todos, e.id)}
+                rollen={abteilungen}
+                busy={busy}
+                offenBox={offenBox}
+                setOffenBox={setOffenBox}
+                onOeffnen={oeffnen}
+                onUebernehmen={(x) => aufgabeAnlegen(x, "")}
+                onDelegieren={(x, rolle) => aufgabeAnlegen(x, rolle)}
+                onSchliessen={schliessen}
+              />
+            ))}
+          </ul>
+        )}
+
+      <footer className="ef-fuss">
+        {tt("Ein Fakt schließt sich durch das gelöste Ereignis oder durch eine benannte Entscheidung — nie dadurch, dass ein Zähler verschwindet.")}
+        {KOORD_UEBER.includes(profil) ? <span className="ef-fuss-r">{tt("Vollzugriff")}</span> : null}
+      </footer>
+    </div>
+  );
+}
