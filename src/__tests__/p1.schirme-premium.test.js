@@ -283,7 +283,7 @@ describe("UNIT · ecrans 2 et 3 — le panneau : Schicht-Detail et Import-Vorsch
   it("au telephone le panneau est a fond perdu : les zones sures deviennent son rembourrage", () => {
     for (const t of THEMEN) for (const cls of ["sd-telefon", "iv-telefon"]) {
       const m = messen(t, 375, el("section", [cls.slice(0, 2), cls]));
-      for (const [prop, jeton] of [["padding-left", "--sicher-links"], ["padding-right", "--sicher-rechts"], ["padding-bottom", "--sicher-unten"]]) {
+      for (const [prop, jeton] of [["padding-left", "--sicher-links"], ["padding-right", "--sicher-rechts"]]) {
         expect(R.wert(m, prop, t), cls + " " + prop).toContain("var(" + jeton + ")");
       }
     }
@@ -291,6 +291,32 @@ describe("UNIT · ecrans 2 et 3 — le panneau : Schicht-Detail et Import-Vorsch
     for (const t of THEMEN) {
       const m = messen(t, 1280, el("section", ["sd", "sd-telefon"]));
       expect(String(R.wert(m, "padding-left", t))).not.toContain("--sicher-");
+    }
+  });
+
+  it("la zone sure du BAS se porte une seule fois, et par la piece qui touche le bord", () => {
+    for (const t of THEMEN) {
+      // Le Schicht-Detail n a pas de pied collant : c est le panneau qui la porte.
+      const sd = messen(t, 375, el("section", ["sd", "sd-telefon"]));
+      expect(R.wert(sd, "padding-bottom", t), t).toContain("var(--sicher-unten)");
+      // L Import-Vorschau en a un : c est LUI qui se pose au bas du regard.
+      const iv = messen(t, 375, el("section", ["iv", "iv-telefon"]));
+      expect(String(R.wert(iv, "padding-bottom", t)), t).not.toContain("--sicher-");
+      const fuss = messen(t, 375, el("section", ["iv", "iv-telefon"]), el("footer", ["iv-fuss"]));
+      expect(R.wert(fuss, "padding-bottom", t)).toContain("var(--sicher-unten)");
+    }
+  });
+
+  it("l en-tete collant deborde le rembourrage ENTIER, zone sure comprise", () => {
+    for (const t of THEMEN) for (const cls of ["sd-kopf", "iv-kopf"]) {
+      const m = messen(t, 375, el("section", [cls.slice(0, 2), cls.slice(0, 2) + "-telefon"]), el("header", [cls]));
+      for (const [prop, jeton] of [["margin-left", "--sicher-links"], ["margin-right", "--sicher-rechts"]]) {
+        const v = String(R.wert(m, prop, t));
+        expect(v, cls + " " + prop).toContain("var(" + jeton + ")");
+        expect(v, cls + " " + prop + " doit etre NEGATIF").toContain("* -1");
+      }
+      // Et il n est plus arrondi : a cette largeur le panneau est a fond perdu.
+      expect(R.wert(m, "border-radius", t)).toBe("0");
     }
   });
 });
@@ -592,6 +618,70 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     // Le refus porte SON motif, et le verdict se lit dans une pastille.
     expect(bloc).toContain('className="wchip red"');
     expect(bloc).toContain("title={tt(g.text)}");
+  });
+
+  it("les deux panneaux vivent DANS une modale — c est elle qui porte le defilement", () => {
+    // Un position:sticky sans conteneur de defilement ne colle a rien, et un
+    // banc qui ne mesurerait que le sticky serait vert pour un en-tete qui
+    // part avec le texte. Les deux se mesurent ENSEMBLE (DESIGN-PREMIUM 5).
+    for (const [src, cls] of [[SD, "sd"], [IV, "iv"]]) {
+      expect(src).toContain('className={"' + cls);
+    }
+    for (const ancre of ["<ImportVorschau", "<SchichtDetail"]) {
+      const i = APP.indexOf(ancre);
+      expect(i, ancre + " n est plus monte").toBeGreaterThan(-1);
+      // Les deux vivent sous .modal-bg > .modal.modal-weit > .modal-b.
+      const avant = APP.slice(Math.max(0, i - 700), i);
+      expect(avant, ancre).toContain('className="modal-bg');
+      expect(avant, ancre).toContain('className="modal modal-weit"');
+      expect(avant, ancre).toContain('className="modal-b"');
+    }
+  });
+
+  it("ce conteneur de defilement EXISTE vraiment, aux deux largeurs — sinon rien ne colle", () => {
+    const bg = el("div", ["modal-bg"]);
+    const modal = el("div", ["modal", "modal-weit"]);
+    const corps = el("div", ["modal-b"]);
+    for (const t of THEMEN) {
+      // Sur ordinateur, c est la modale elle-meme qui defile, et sa hauteur
+      // est bornee : sans borne, rien ne depasse et rien ne colle.
+      const m = messen(t, 1280, bg, modal);
+      expect(R.wert(m, "overflow-y", t), t).toBe("auto");
+      expect(R.wert(m, "max-height", t)).not.toBeNull();
+      // Au telephone, c est le CORPS qui devient le scrollport : la modale
+      // passe en colonne bornee et le corps prend overflow-y avec min-height:0.
+      const c = messen(t, 375, bg, modal, corps);
+      expect(R.wert(c, "overflow-y", t), t).toBe("auto");
+      expect(R.px(c, "min-height", t)).toBe(0);
+      expect(R.wert(messen(t, 375, bg, modal), "max-height", t)).not.toBeNull();
+      // Et le pied colle bien DANS cette chaine-la, pas seulement isole.
+      const f = messen(t, 375, bg, modal, corps, el("section", ["iv", "iv-telefon"]), el("footer", ["iv-fuss"]));
+      expect(R.wert(f, "position", t), t).toBe("sticky");
+      const k = messen(t, 375, bg, modal, corps, el("section", ["sd", "sd-telefon"]), el("header", ["sd-kopf"]));
+      expect(R.wert(k, "position", t), t).toBe("sticky");
+    }
+  });
+
+  it("aucun ancetre de ces panneaux ne pose transform ni filter (n 301, n 438)", () => {
+    // Un transform ou un filter sur un ancetre recadre un position:fixed et
+    // deplace le referentiel d un sticky. La maison a paye ce piege deux fois.
+    // CE QUI EST BIEN LA, ET QUI NE COMPTE PAS : .modal-bg porte un
+    // backdrop-filter. Il recadre un position:fixed, comme transform ; il ne
+    // touche PAS au scrollport d un sticky, et aucune piece de ce lot n est
+    // en fixed. C est mesure ici plutot que suppose.
+    for (const t of THEMEN) {
+      expect(R.wert(messen(t, 1280, el("div", ["modal-bg"])), "backdrop-filter", t)).toContain("blur");
+    }
+    for (const t of THEMEN) for (const b of BREITEN) {
+      for (const anc of [[el("div", ["modal-bg"])],
+        [el("div", ["modal-bg"]), el("div", ["modal", "modal-weit"])],
+        [el("div", ["modal-bg"]), el("div", ["modal", "modal-weit"]), el("div", ["modal-b"])]]) {
+        const m = messen(t, b, ...anc);
+        const nom = anc[anc.length - 1].classes.join(".");
+        expect(R.wert(m, "transform", t), nom + " " + t + " " + b).toBeNull();
+        expect(R.wert(m, "filter", t), nom + " " + t + " " + b).toBeNull();
+      }
+    }
   });
 
   it("chaque classe ecrite par ces ecrans est declaree dans la feuille — aucune ne dessine dans le vide", () => {

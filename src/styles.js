@@ -9241,19 +9241,37 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
         sont ici, apres toutes ses regles de bureau. ---- */
 @media(max-width:430px){
  /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
-    du panneau en dessous et pleine largeur, au pouce. */
+    du panneau en dessous et pleine largeur, au pouce.
+    PAS DE margin-left:0 ICI, ET CE N EST PAS UN OUBLI. Le lien porte un
+    style={{marginLeft:"auto"}} EN LIGNE dans App.jsx, et un style en
+    ligne l emporte sur toute regle de feuille qui ne crie pas. La ligne
+    aurait donc ete morte, et une regle morte fait croire qu une chose est
+    reglee. Avec le repli et la pleine largeur, la marge automatique ne
+    trouve plus d espace libre et ne deplace rien : le resultat est le bon
+    sans qu on ait eu a lutter. Le retrait du style en ligne est NOMME a
+    l integrateur au rapport, il n est pas fait ici. */
  .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
- .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
+ .k2-zusatz .linkbtn{width:100%;min-height:var(--tap)}
  /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
     retire ses bords) : les zones sures deviennent donc son rembourrage,
-    sans quoi le texte passe sous l encoche et sous la barre du bas. */
+    sans quoi le texte passe sous l encoche et sous la barre du bas.
+    LE BAS N EST PAS LE MEME POUR LES DEUX. Le Schicht-Detail n a pas de
+    pied collant : c est le PANNEAU qui doit porter la zone sure du bas.
+    L Import-Vorschau en a un, et c est LUI qui se pose au bas du regard :
+    la porter aux deux endroits doublerait l ecart sous le dernier bouton. */
  .sd-telefon,.iv-telefon{
   padding-left:calc(var(--sp-3) + var(--sicher-links));
-  padding-right:calc(var(--sp-3) + var(--sicher-rechts));
-  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+ .sd-telefon{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ /* L en-tete deborde le rembourrage ENTIER, zone sure comprise : sinon il
+    reste en retrait de la largeur de l encoche et son filet ne va pas
+    jusqu au bord. */
  .sd-kopf,.iv-kopf{
-  margin:calc(var(--sp-3) * -1) calc(var(--sp-3) * -1) 0;
-  padding:var(--sp-3) var(--sp-3) var(--sp-2);border-radius:0}
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc((var(--sp-3) + var(--sicher-links)) * -1);
+  margin-right:calc((var(--sp-3) + var(--sicher-rechts)) * -1);
+  padding:var(--sp-3) calc(var(--sp-3) + var(--sicher-rechts)) var(--sp-2) calc(var(--sp-3) + var(--sicher-links));
+  border-radius:0}
  /* La porte descend au pouce, en colonne, sur la zone sure : c est la
     forme de .aktionen-unten que P0 a normee, appliquee au pied qui
     existait deja ici. */
