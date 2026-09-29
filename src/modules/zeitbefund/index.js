@@ -23,3 +23,27 @@ export {
 export { zeitbefundAus, zurueckInAlteSchluessel, zeitbefundFinden, eKey } from "./adapter.js";
 
 export { zeitbefundRepository, ALTE_LESER, spiegelNoetig } from "./repository.js";
+
+// ------------------------------------------------------------
+//  Z2 — LA MOITIÉ CALCULABLE DE L'ÉCRAN ZEITERFASSUNG.
+//
+//  ELLE EST ICI, LE COMPOSANT NE L'EST PAS — et c'est une décision, pas un
+//  oubli. Ce fichier est importé par les LECTEURS (Z3 : `lib/lohn.js`,
+//  `modules/ln/klaerung.js`, la paie), qui vivent aussi hors du navigateur :
+//  bancs, scripts, fabrication de PDF. Exporter ici un `.jsx` tirerait React
+//  dans tout ce graphe pour rien, et c'est exactement ce que
+//  [[chargement-95-morceaux-eager]] a fait payer en 5 405 ko au démarrage.
+//
+//  L'INTÉGRATEUR (Z4) importe donc l'écran par son chemin, comme App.jsx le
+//  fait déjà pour `DurchfuehrungBoard.jsx` :
+//      import Zeiterfassung from "../modules/zeitbefund/components/Zeiterfassung.jsx";
+// ------------------------------------------------------------
+export {
+  SICHTEN, SICHT_REGEL, sichtRegel, sichtHindernis,
+  zeilenAus, filtern, zaehler, filterWerte, gruppieren, flachAusGruppen,
+  FILTER_MARKEN, FILTER_MARKE_IDS,
+  SPALTEN, zellId, zellTeile, tastenZiel,
+  kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
+  abschlussHindernis, historieVon, baustelleVon,
+  fuerNachweis, fuerLnwVorbereitung,
+} from "./zeiterfassung.js";
