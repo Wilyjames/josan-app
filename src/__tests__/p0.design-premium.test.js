@@ -952,7 +952,7 @@ describe("KETTE · docs/DESIGN-PREMIUM.md dit la feuille, et rien d autre", () =
     };
     // Les trois nombres tels que le document les ecrit.
     const dits = {
-      "couleurs en dur": /\*\*Plafond\*\*, à reprendre : ([\d\s ]+) aujourd'hui/.exec(DOC),
+      "couleurs en dur": /\*\*Plafond\*\*, à reprendre : ([\d\s\u00a0]+) aujourd'hui/.exec(DOC),
       "!important": /\*\*Plafond de (\d+)\*\* déclarations hors commentaires/.exec(DOC),
       "degrades": /\*\*Plafond de (\d+)\*\*, et le bloc P0 n'en pose aucun/.exec(DOC),
     };
@@ -960,7 +960,7 @@ describe("KETTE · docs/DESIGN-PREMIUM.md dit la feuille, et rien d autre", () =
     for (const nom of Object.keys(compte)) {
       const m = dits[nom];
       if (!m) { faux.push(nom + " : le document ne dit plus son plafond"); continue; }
-      const dit = Number(String(m[1]).replace(/[\s ]/g, ""));
+      const dit = Number(String(m[1]).replace(/[\s\u00a0]/g, ""));
       if (compte[nom] > dit) faux.push(nom + " : plafond " + dit + " DEPASSE, la feuille en porte " + compte[nom]);
       if (compte[nom] !== dit) faux.push(nom + " : le document annonce " + dit + ", la feuille en porte " + compte[nom]);
     }
