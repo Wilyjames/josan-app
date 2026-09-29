@@ -419,6 +419,35 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
     }
   });
 
+  it("les deux regles qui ATTENDENT l integrateur sont declarees, et elles ne changent rien d ici la", () => {
+    // Elles ne sont pas mortes : elles sont ecrites d avance pour que le
+    // geste demande a l integrateur soit une ligne, pas un deplacement.
+    // Le rapport les nomme toutes les deux, et ce cas dit exactement ce
+    // qu elles valent aujourd hui — ni plus, ni moins.
+    for (const t of THEMEN) {
+      // 1 · l en-tete numerique de la table de Material, qui n est pas .tbl.
+      for (const balise of ["td", "th"]) {
+        const m = messen(t, 1280, el("table", ["k2-team", "k2-mat"]), el(balise, ["num"]));
+        expect(R.wert(m, "text-align", t), balise).toBe("right");
+        expect(R.durch(m, "text-align")).toContain("k2-mat");
+      }
+      // …et sans la classe, l en-tete reste bien a gauche : c est l ecart
+      // qu on repare, et il est encore la tant que l integrateur n a pas agi.
+      const sans = messen(t, 1280, el("table", ["k2-team", "k2-mat"]), el("th", []));
+      expect(R.wert(sans, "text-align", t)).toBe("left");
+      // 2 · la marge du lien de la bande, qu un style en ligne porte encore.
+      const l = messen(t, 1280, el("div", ["k2-strip", "k2-zusatz"]), el("button", ["linkbtn"]));
+      expect(R.wert(l, "margin-left", t)).toBe("auto");
+      const tel = messen(t, 375, el("div", ["k2-strip", "k2-zusatz"]), el("button", ["linkbtn"]));
+      expect(R.px(tel, "margin-left", t)).toBe(0);
+    }
+    // Le JSX porte bien ce style en ligne : c est ce qui rend la premiere
+    // regle inoperante aujourd hui, et c est une mesure, pas une supposition.
+    const app = lire("legacy/App.jsx");
+    const i = app.indexOf('className="k2-strip k2-zusatz"');
+    expect(app.slice(i, i + 1800)).toContain('style={{marginLeft:"auto"}}');
+  });
+
   it("la legende de la position prend sa ligne et sa taille — elle etait collee a la valeur", () => {
     for (const t of THEMEN) for (const b of BREITEN) {
       const m = messen(t, b, el("div", ["k2-teamwrap"]), el("table", ["k2-team", "k2-mat"]), el("td", []), el("span", ["fns"]));

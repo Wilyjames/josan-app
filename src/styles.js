@@ -9104,6 +9104,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  transition:background var(--tr-fix),color var(--tr-fix)}
 .k2-zusatz .linkbtn:hover{background:var(--akzent-weich)}
 .k2-zusatz .linkbtn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Le lien est pousse a droite par la feuille, et non plus par un style en
+   ligne. Aujourd hui le style={{marginLeft:"auto"}} d App.jsx l emporte
+   encore et cette declaration dit la MEME chose que lui : elle ne change
+   donc rien a l ecran. Elle est ecrite maintenant pour que le retrait de ce
+   style en ligne — nomme a l integrateur — soit une suppression d une ligne
+   et pas un deplacement du bouton. Le telephone la reprend plus bas. */
+.k2-zusatz .linkbtn{margin-left:auto}
 
 /* -- 2 · LE PANNEAU : SCHICHT-DETAIL ET IMPORT-VORSCHAU. Meme squelette,
       donc meme raffinement — c est deja la doctrine des regles d origine,
@@ -9210,6 +9217,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .k2-mat td .fns{display:block;margin-top:2px;font-size:var(--t-klein);
  line-height:var(--lh-text);font-variant-numeric:tabular-nums}
 .k2-mat td.c .wchip{margin-top:var(--sp-1)}
+/* Une colonne de chiffres partage son bord droit, en-tete compris. Les
+   champs de Menge et de Box sont deja alignes a droite par .mat-mg ; leur
+   EN-TETE, lui, reste a gauche (.k2-team th), donc le titre et les
+   chiffres ne tombent pas sur le meme bord. La table de Material n est pas
+   une .tbl : la regle normee de P0 ne l atteint pas, celle-ci la reprend
+   au meme mot pour la meme famille. Elle attend la classe num sur les
+   deux en-tetes et les deux cellules, NOMMEE a l integrateur au rapport :
+   d ici la, elle ne s applique a rien et ne change donc rien. */
+.k2-mat td.num,.k2-mat th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* 4.3 · Le bouton qui supprime repond avant le clic, a toute largeur, et
    il porte l anneau de focus a sa propre specificite. Le motif du refus
    reste au title que l ecran pose deja (audit-knopf-ohne-grund) : le CSS
@@ -9242,16 +9258,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:430px){
  /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
     du panneau en dessous et pleine largeur, au pouce.
-    PAS DE margin-left:0 ICI, ET CE N EST PAS UN OUBLI. Le lien porte un
+    LE margin-left:0 N AGIT PAS ENCORE, ET C EST DIT. Le lien porte un
     style={{marginLeft:"auto"}} EN LIGNE dans App.jsx, et un style en
-    ligne l emporte sur toute regle de feuille qui ne crie pas. La ligne
-    aurait donc ete morte, et une regle morte fait croire qu une chose est
-    reglee. Avec le repli et la pleine largeur, la marge automatique ne
-    trouve plus d espace libre et ne deplace rien : le resultat est le bon
-    sans qu on ait eu a lutter. Le retrait du style en ligne est NOMME a
-    l integrateur au rapport, il n est pas fait ici. */
+    ligne l emporte sur toute regle de feuille qui ne crie pas (et ce bloc
+    ne crie jamais : zero !important). Cette declaration attend donc le
+    retrait du style en ligne, qui est NOMME a l integrateur au rapport.
+    Rien n est casse en attendant : avec le repli et la pleine largeur, la
+    marge automatique ne trouve plus d espace libre et ne deplace rien. */
  .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
- .k2-zusatz .linkbtn{width:100%;min-height:var(--tap)}
+ .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
  /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
     retire ses bords) : les zones sures deviennent donc son rembourrage,
     sans quoi le texte passe sous l encoche et sous la barre du bas.
