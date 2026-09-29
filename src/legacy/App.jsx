@@ -6229,7 +6229,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // n°423 : un nom en cours de frappe (préfixe d'un nom connu) ne passe pas
     // la porte — il n'est pas encore quelqu'un. Le champ (StabilesFeld) garde
     // le texte tapé ; la porte juge le nom complet, une fois.
-    if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
+    // Wortlaut 249 (29.09) : la colonne « abgerechnet als » refusait LETTRE PAR
+    // LETTRE (« f kann nicht eingeplant werden … », mesuré KW 40) parce que seule
+    // « gemeldet als » avait cette garde ; les deux colonnes de nom l'ont.
+    if((f==="gemeldet"||f==="abgerechnet")&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
@@ -6299,10 +6302,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  pour ne jamais doubler ce message. Les deux textes existent déjà dans
   //  les cinq langues — aucune chaîne neuve n'entre ici.
   // ============================================================
-  const nameEntgangen=(bi,pi,d,rohwert)=>{
+  const nameEntgangen=(bi,pi,d,rohwert,feld="gemeldet")=>{
     const t=clean(rohwert);if(!t)return;
     const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
-    if(clean(zelle.gemeldet)===t)return;                // la cellule l'a pris : rien à dire
+    if(clean(zelle[feld])===t)return;                   // la cellule l'a pris : rien à dire
     if(!istNamensPraefix(data.stammdaten,t))return;     // la porte a déjà parlé
     toast(`⛔ ${t} ${tt("kann nicht eingeplant werden")} — ${tt("Kein Mitarbeiter mit diesem Namen")}`,"err");};
   // 03.09.2026, agents R8/A13 — LA CORBEILLE DE LA CELLULE LAISSE UNE TRACE.
@@ -7157,7 +7160,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       ?[{wert:aktuell,label:kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)},...paare]:paare;
                     return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
                 <td><StabilesFeld list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
-                <td><input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)}/></td>
+                <td><StabilesFeld list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value,"abgerechnet")}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
