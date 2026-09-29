@@ -583,8 +583,20 @@ export function zuschlaegeFuer(sd,e,date,rate){
  *  tout le reste de la Schicht est intact. Un relevé absent, encore ouvert,
  *  vide ou impossible (07:00-07:00, 25:99 — voir `netMinutes`) rend le PLAN
  *  tel quel : on ne devine jamais une durée. */
+// 29.09.2026 · Z3, clause 226 — DEUX GRAPHIES POUR UNE SEULE MARQUE.
+// La case brute de `state:ist` appelle `st` ce que la branche `ist` d'un
+// Zeitbefund appelle `abgleich` (zeitbefund/adapter.js l. 154, et le miroir le
+// remet sous `st` l. 305). C'est le MÊME champ, renommé pour ne pas se
+// confondre avec le `status` du plan. Cette fonction accepte donc les deux
+// formes — et elle est le seul endroit du dépôt qui le fasse, pour qu'aucun
+// appelant n'ait à choisir sa graphie (doctrine S-072).
+//
+// Ce n'est PAS un `x || {}` : les deux noms désignent un champ qui existe, on
+// ne fabrique rien sur une absence. Un relevé sans ni l'un ni l'autre rend ""
+// — ce qui n'est pas "ok", donc le plan reste, ce qui est exactement la règle.
+const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 export function istEinsatz(e,istRec){
-  if(e&&istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
+  if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
     const n=netMinutes(istRec.von,istRec.bis);
     if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
   return{e,ist:false};}

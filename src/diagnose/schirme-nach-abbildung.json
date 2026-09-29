@@ -1,0 +1,438 @@
+{
+ "erzeugtAm": "2026-09-29",
+ "quelle": "src/__tests__/schirme-nach-abbildung.test.js",
+ "warum": "Le registre des 191 pages (src/diagnose/seiten-abdeckung.json) est batî sur le jumeau HTML du 05.09.2026 : ses 469 blocs sont figes, et un ecran ne du 29.09 ne peut pas y entrer. La clause 232 exige pourtant que TOUT ecran livre porte ses ancres et sa recette. Ce fichier est cette seconde source. Il n'affaiblit pas la premiere : il la complete, et un banc verifie que chaque ancre citee EXISTE vraiment dans son fichier.",
+ "regel": "Chaque ecran ne apres l'Abbildung du 05.09 porte : son fichier, son profil, ses ancres litterales, ses ancres de gabarit (une par ligne, par jour, par categorie) et au moins une recette avec ses gestes et ce qui doit se LIRE.",
+ "schirme": [
+  {
+   "id": "zeiterfassung",
+   "titel": "Zeiterfassung — la saisie des heures, centralisee",
+   "geboren": "2026-09-29",
+   "klausel": "226 (update 17), 228 (le rendu est une exigence)",
+   "phase": "C bis · Z2 (l'ecran), Z4 (l'integration)",
+   "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+   "profile": [
+    "einsatzleiter",
+    "lnb",
+    "lohn",
+    "teamleiter",
+    "chefin",
+    "master",
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "KOMMUNIKATION > Durchfuehrung > volet « Zeiterfassung »",
+     "sicht": "durchfuehrung",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "df-volet",
+      "df-volet-board",
+      "df-volet-zeit"
+     ]
+    },
+    {
+     "weg": "PLANUNG > Leistungsnachweise > onglet « Praesenz »",
+     "sicht": "ln",
+     "wirt": "src/modules/ln/components/LnManagementView.jsx",
+     "anker": [
+      "ln-volet-praesenz",
+      "ln-praesenz-zeit"
+     ]
+    },
+    {
+     "weg": "LOHN > Lohn-Monat > onglet « Zeiterfassung »",
+     "sicht": "lohn",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "lm-volet-zeit"
+     ]
+    },
+    {
+     "weg": "KOMMUNIKATION > Abwesenheiten > volet « Zeiterfassung »",
+     "sicht": "lohn",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit"
+     ]
+    },
+    {
+     "weg": "Mitarbeiter > Plan (Sakra-Mappe du jour)",
+     "sicht": "sakra",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-sakra-zeit"
+     ]
+    }
+   ],
+   "anker": [
+    "ze-abschluss",
+    "ze-abwesenheit",
+    "ze-alle-anwesend",
+    "ze-chip-abweichung",
+    "ze-chip-abwesenheit",
+    "ze-chip-durchfuehrung",
+    "ze-chip-korrekturen",
+    "ze-chip-praesenz",
+    "ze-detail",
+    "ze-detail-ohne-quelle",
+    "ze-detail-quelle",
+    "ze-durch-grund",
+    "ze-durch-wahl",
+    "ze-export-lnw",
+    "ze-export-nachweis",
+    "ze-filter",
+    "ze-filter-baustelle",
+    "ze-filter-kanal",
+    "ze-filter-person",
+    "ze-gitter",
+    "ze-gruppe",
+    "ze-historie",
+    "ze-historie-tafel",
+    "ze-historie-zu",
+    "ze-ist-bis",
+    "ze-ist-speichern",
+    "ze-ist-von",
+    "ze-journal-ungemessen",
+    "ze-kanal",
+    "ze-kasten",
+    "ze-kasten-durchgefuehrt",
+    "ze-klaerung",
+    "ze-klaerung-liste",
+    "ze-klaerung-n",
+    "ze-klaerung-ungemessen",
+    "ze-kopf",
+    "ze-korrektur",
+    "ze-leer-filter",
+    "ze-leer-sicht",
+    "ze-leer-ungemessen",
+    "ze-meldung",
+    "ze-nach-plan",
+    "ze-ohne-befund",
+    "ze-praesenz-grund",
+    "ze-praesenz-wahl",
+    "ze-ruecknahme",
+    "ze-schirm",
+    "ze-unten",
+    "ze-zeile",
+    "ze-zelle-schliessen",
+    "ze-zusatz-fehlt"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "ze-filter-",
+     "beispiel": "ze-filter-vor_abschluss",
+     "was": "une ancre par marque de filtre (vor_abschluss, ohne_befund, abweichung, klaerung)"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "U-ZE-01",
+     "titel": "La grille, plan a cote du reel",
+     "gesten": [
+      "Ouvrir KOMMUNIKATION > Durchfuehrung sur une semaine a deux chantiers",
+      "Cliquer le volet « Zeiterfassung » (df-volet-zeit)"
+     ],
+     "lesen": [
+      "un ze-gruppe par chantier, « Ohne Baustelle (Abwesenheit) » EN DERNIER",
+      "un ze-kasten par jour, et sur chaque ze-zeile le plan a cote du reel",
+      "ze-chip-abweichung en clair (« +0:40 ») ; une ligne sans heures reelles porte « nicht gemessen », jamais « ±0:00 »"
+     ]
+    },
+    {
+     "id": "U-ZE-02",
+     "titel": "La pastille, jamais le bouton",
+     "gesten": [
+      "Passer ze-praesenz-wahl de « offen » a « abwesend »"
+     ],
+     "lesen": [
+      "ze-chip-praesenz passe de slate a red",
+      "ze-ohne-befund apparait (« Abwesend ohne Grund ist kein Befund. »)",
+      "le bouton d'a cote ne change PAS de couleur"
+     ]
+    },
+    {
+     "id": "U-ZE-03",
+     "titel": "Tous presents — ce qui est saute est nomme",
+     "gesten": [
+      "Sur un Kasten a une ligne muette, une presente et une absente qualifiee, cliquer ze-alle-anwesend puis confirmer"
+     ],
+     "lesen": [
+      "la confirmation nomme « Betroffen: 1 » et « Uebersprungen » avec les deux noms et leur motif",
+      "apres coup, seule la ligne muette a change ; l'horodatage de la presente et le motif de l'absente sont intacts"
+     ]
+    },
+    {
+     "id": "U-ZE-04",
+     "titel": "Heures du plan — une DECISION, pas un defaut",
+     "gesten": [
+      "Cliquer ze-nach-plan",
+      "Ouvrir ze-historie sur une ligne posee"
+     ],
+     "lesen": [
+      "la confirmation dit que c'est une DECISION et nomme la source « nach Plan »",
+      "la ligne deja saisie est nommee dans « Uebersprungen » et ses heures n'ont pas bouge",
+      "la provenance dit « Nach Plan »"
+     ]
+    },
+    {
+     "id": "U-ZE-05",
+     "titel": "Annulation dans la session",
+     "gesten": [
+      "Apres U-ZE-04, cliquer ze-ruecknahme en laissant le motif VIDE",
+      "Recommencer avec un motif"
+     ],
+     "lesen": [
+      "« Eine Ruecknahme braucht einen Grund. » et rien n'est retire",
+      "avec motif : seules les heures posees « nach Plan » partent, la mesure saisie reste et son nom apparait dans les sautees"
+     ]
+    },
+    {
+     "id": "U-ZE-06",
+     "titel": "La cloture refuse en NOMMANT",
+     "gesten": [
+      "Cliquer ze-abschluss sur un mois incomplet",
+      "Retirer le mois choisi"
+     ],
+     "lesen": [
+      "le bouton est desactive et son title dit « Noch offen: <les noms> »",
+      "sans mois : « Ohne Monat gibt es nichts abzuschliessen — den Monat waehlen. »",
+      "sans destination : « Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders. »"
+     ]
+    },
+    {
+     "id": "U-ZE-07",
+     "titel": "Clavier",
+     "gesten": [
+      "Cliquer une cellule, puis Fleche bas, Fleche droite, Entree, Echap"
+     ],
+     "lesen": [
+      "le focus descend d'une ligne en gardant la colonne, puis passe a la colonne suivante sans quitter la ligne",
+      "Entree ouvre ze-detail avec la provenance de la colonne, Echap le referme",
+      "dans un champ d'heure, les fleches deplacent le CURSEUR"
+     ]
+    },
+    {
+     "id": "U-ZE-08",
+     "titel": "Vue sakra — son equipe, son jour",
+     "gesten": [
+      "Ouvrir Mitarbeiter > Plan sous un Sakra du jour (ma-sakra-zeit)"
+     ],
+     "lesen": [
+      "seules les lignes de SON chantier et du JOUR",
+      "le champ de motif n'apparait pas (le Sakra signale, il ne qualifie pas)",
+      "sans equipe connue : ze-leer-sicht avec « Ohne bekanntes Team … »",
+      "les gestes d'ecriture sont desactives et leur title nomme le domaine « Zeiterfassung » (le profil mitarbeiter n'y est pas dans SCHREIB_BEREICHE)"
+     ]
+    },
+    {
+     "id": "U-ZE-09",
+     "titel": "Les trois vides ne se confondent pas",
+     "gesten": [
+      "Ouvrir sans semaine",
+      "Activer tous les filtres",
+      "Ouvrir une vue impossible"
+     ],
+     "lesen": [
+      "ze-leer-ungemessen (« Noch nicht gemessen. »)",
+      "ze-leer-filter (« Die Filter schliessen alles aus — einen davon loesen. »)",
+      "ze-leer-sicht"
+     ]
+    },
+    {
+     "id": "U-ZE-10",
+     "titel": "La case et son passe",
+     "gesten": [
+      "Cliquer ze-historie"
+     ],
+     "lesen": [
+      "quatre sections — Herkunft, Korrekturen, Klaerung, Journal",
+      "les fils de Klaerung avec leur statut, « offen » en ambre",
+      "chacune dit « nicht gemessen » quand elle n'a pas ete lue, jamais « keine »"
+     ]
+    },
+    {
+     "id": "U-ZE-11",
+     "titel": "Telephone, 375 px",
+     "gesten": [
+      "Ouvrir l'ecran a 375 px"
+     ],
+     "lesen": [
+      "une personne par carte, chaque valeur precedee de son intitule",
+      "aucun defilement horizontal, filtres colles en haut",
+      "ze-abwesenheit et ze-ruecknahme colles en bas au pouce, cibles a 44 px"
+     ]
+    },
+    {
+     "id": "U-ZE-12",
+     "titel": "Les deux sorties",
+     "gesten": [
+      "Cliquer ze-export-nachweis puis ze-export-lnw"
+     ],
+     "lesen": [
+      "« Uebergeben. » quand un hote les recoit",
+      "sans hote, le title « Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu uebergeben. »"
+     ]
+    },
+    {
+     "id": "U-ZE-13",
+     "titel": "Les cinq portes montrent la MEME journee",
+     "gesten": [
+      "Par df-volet-zeit, poser 06:00-14:40 sur une personne (ze-ist-von, ze-ist-bis, ze-ist-speichern)",
+      "Ouvrir la meme semaine par ln-volet-praesenz (la zone ln-praesenz-zeit), puis par lm-volet-zeit, puis par abw-volet-zeit"
+     ],
+     "lesen": [
+      "les trois autres portes montrent 06:00-14:40 sur la meme ze-zeile, avec la meme ze-chip-praesenz et le meme ze-chip-abweichung",
+      "aucune ne montre une valeur differente : une seule entree de matrice (« zeitbefund ») et les memes sept commandes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buero-kalender",
+   "titel": "Buero-Kalender — la saisie des heures de bureau par exception",
+   "geboren": "2026-09-29",
+   "klausel": "227 (update 17 bis), 228",
+   "phase": "P · Z5 (l'ecran), Z4 (le registre)",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "profile": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "LOHN > Buero > volet « Monatskalender »",
+     "sicht": "kalender",
+     "wirt": "src/modules/lohn/components/BueroTab.jsx",
+     "anker": [
+      "buero-erfassungsart",
+      "buero-erfassung-tag",
+      "buero-erfassung-kalender",
+      "buero-kalender-karte"
+     ]
+    }
+   ],
+   "anker": [
+    "bk",
+    "bk-aktionen",
+    "bk-fehler",
+    "bk-gitter",
+    "bk-halb",
+    "bk-hinweis",
+    "bk-hinweis-abwesenheit",
+    "bk-kopf",
+    "bk-leer-antraege",
+    "bk-leer-eintraege",
+    "bk-leer-mitarbeiter",
+    "bk-legende",
+    "bk-mitarbeiter",
+    "bk-summe",
+    "bk-summe-abwesend",
+    "bk-summe-erfasst",
+    "bk-summe-stunden",
+    "bk-summe-vertrag",
+    "bk-uebernehmen",
+    "bk-verworfen",
+    "bk-werkzeug",
+    "bk-wochentage",
+    "bk-zuruecknehmen"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "bk-tag-",
+     "beispiel": "bk-tag-2026-10-06",
+     "was": "une ancre par jour du mois, datee"
+    },
+    {
+     "praefix": "bk-art-",
+     "beispiel": "bk-art-urlaub",
+     "was": "une ancre par art d'exception (urlaub, krank, unbezahlt, feiertag, sonstiges)"
+    },
+    {
+     "praefix": "bk-lg-",
+     "beispiel": "bk-lg-nach_vertrag",
+     "was": "une ancre par case de legende"
+    },
+    {
+     "praefix": "bk-fehlt-",
+     "beispiel": "bk-fehlt-soll_pro_tag",
+     "was": "une ancre par manque nomme"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "U-BK-01",
+     "titel": "Le volet et la grille du mois",
+     "gesten": [
+      "Lohn > onglet Buero, choisir le mois, cliquer buero-erfassung-kalender",
+      "Choisir un salarie de bureau dans bk-mitarbeiter"
+     ],
+     "lesen": [
+      "la carte buero-kalender-karte et la zone bk apparaissent, la carte « Buero-Tag erfassen » se retire sans disparaitre du choix",
+      "bk-gitter dessine une case par jour du mois",
+      "bk-summe-vertrag donne le nombre de journees proposees et bk-summe-stunden leurs heures"
+     ]
+    },
+    {
+     "id": "U-BK-02",
+     "titel": "Ce qui se pose SANS clic",
+     "gesten": [
+      "Dans bk-gitter, lire la case bk-tag- d'un jour ferie de la maison",
+      "Lire la case bk-tag- d'un jour d'Urlaub deja approuve"
+     ],
+     "lesen": [
+      "pastille « Feiertag », « 0 h », source « Feiertag des Hauses », et son title dit que le Nachweis porte ce jour comme absence",
+      "pastille « Urlaub », source « aus dem Antrag », SANS aucun clic"
+     ]
+    },
+    {
+     "id": "U-BK-03",
+     "titel": "Le clic pose une ABSENCE",
+     "gesten": [
+      "Cliquer bk-art-krank puis trois cases ouvrees",
+      "Cliquer bk-art-unbezahlt puis une case, et annuler la question",
+      "Cliquer bk-halb puis bk-art-krank puis une case"
+     ],
+     "lesen": [
+      "les trois portent la pastille « Krank », bk-summe-abwesend monte de trois et bk-summe-vertrag baisse de trois",
+      "la question « Grund (Pflicht) » s'ouvre ; l'annuler ne change rien",
+      "la case porte « Krank ½ » et la moitie des heures du contrat"
+     ]
+    },
+    {
+     "id": "U-BK-04",
+     "titel": "La reprise du mois, et sa seconde passe",
+     "gesten": [
+      "Cliquer bk-zuruecknehmen",
+      "Cliquer bk-uebernehmen puis OK",
+      "Cliquer bk-uebernehmen une seconde fois"
+     ],
+     "lesen": [
+      "toutes les cases reviennent a leur proposition et le bouton se desactive avec son motif",
+      "la question dit le nombre de jours et le total d'heures ; apres OK ces jours portent « erfasst » et le volet « Tag fuer Tag » montre les memes lignes ; AUCUNE ligne sur un ferie, un Urlaub approuve ou un jour clique absent",
+      "la seconde passe est refusee et son title dit « Keine neuen Tage zu uebernehmen »"
+     ]
+    },
+    {
+     "id": "U-BK-05",
+     "titel": "Mois clos, droit retire, telephone",
+     "gesten": [
+      "Clore le mois puis le rouvrir",
+      "Ouvrir l'onglet sous un profil sans droit d'ecriture",
+      "Ouvrir a 375 px",
+      "Poser une ecriture a la main sur un jour, puis revenir au calendrier"
+     ],
+     "lesen": [
+      "le choix et les deux cartes se retirent au profit de « Monat geschlossen », et rouvrir les ramene",
+      "bk-uebernehmen est desactive et son title nomme la Lohnbuchhaltung",
+      "une colonne, chaque case porte son jour de semaine, cible 44 px, aucun defilement horizontal",
+      "la case porte « erfasst » avec ses heures, le clic dessus est refuse et son title dit pourquoi"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -58,6 +58,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { praesenzGrundFehler, praesenzAktion, praesenzWortlaut } from "../logic.js";
+// Z3 (clause 226) : l'autorité unique de la clé des trois anciennes cases.
+import { eKey } from "../../zeitbefund/adapter.js";
 
 const lies = (rel) =>
   readFileSync(new URL(rel, import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -244,14 +246,42 @@ describe("S05 KONF2 ③ — l'écran porte bien le nouvel ordre", () => {
 });
 
 describe("S05 KONF2 ④ — la troisième porte : la Meldung du Sakra", () => {
-  const TEAM = APP.slice(APP.indexOf("Team melden (Sakra):"),
-    APP.indexOf("Team melden (Sakra):") + 2400);
+  // 29.09.2026 · Z4 — LA FENÊTRE SE FERME SUR UNE BORNE, PLUS SUR UN NOMBRE.
+  // Elle comptait 2 400 caractères ; le bloc du Sakra en a gagné huit lignes
+  // de commentaire (le troisième argument de `mutiereAnwesen`, qui donne enfin
+  // son équipe et son jour à `sakraFehler`), et la ligne cherchée est tombée
+  // hors du cadre. L'élargir à 4 200 aurait seulement repoussé le jour où le
+  // même banc rougira sur un code juste : un nombre ne décrit pas un bloc, il
+  // décrit sa taille le jour où on l'a mesuré. Les deux bornes sont donc des
+  // ANCRES — le titre du bloc, et le premier élément qui le suit à l'écran —,
+  // et toutes deux sont VÉRIFIÉES : `slice(a, -1)` rendrait tout le fichier,
+  // donc un vert qui trouve forcément ce qu'il cherche. Les assertions qui
+  // suivent sont INCHANGÉES. (Même correction dans `agenten-e38`, même bloc.)
+  const TEAM_VON = APP.indexOf("Team melden (Sakra):");
+  const TEAM_BIS = APP.indexOf('data-testid="mc-ln-nachweis"', TEAM_VON);
+  if (TEAM_VON < 0 || TEAM_BIS <= TEAM_VON) {
+    throw new Error("Bloc « Team melden (Sakra) » introuvable dans App.jsx : "
+      + `début=${TEAM_VON}, fin=${TEAM_BIS}. Le banc refuse de mesurer une fenêtre fausse.`);
+  }
+  const TEAM = APP.slice(TEAM_VON, TEAM_BIS);
 
+  // 29.09.2026 · Z3 (clause 226) — LE FAIT PROUVÉ NE CHANGE PAS, LA PREUVE
+  // DEVIENT MEILLEURE. Cette assertion épinglait la clé de `klaerung.js` par
+  // un motif sur son template literal. Depuis Z3, `praesenzVergleich` ne
+  // fabrique plus sa clé : il la demande à `zeitbefund/adapter.js#eKey`, la
+  // seule autorité de la maison sur cette forme (n°323). On n'assouplit rien —
+  // on EXÉCUTE la formule au lieu de la relire, ce qu'un motif sur du texte ne
+  // saurait faire, et on épingle en plus que la lecture à la main a disparu.
   it("elle écrit bien la MÊME clé que la Präsenz-Kontrolle — donc elle écrase", () => {
-    // `praesenzVergleich` lit `anwesen[tag_bi_d_pi]` = `e.id` (klaerung.js) ;
-    // le Sakra écrit `anwesen[k2.id]`. Une seule et même case.
+    // Le Sakra écrit `anwesen[k2.id]` ; `e.id` de `weekEinsaetze` vaut
+    // `${week.tag}_${bi}_${d}_${pi}` (lib/woche.js). La Präsenz-Kontrolle lit
+    // désormais par `eKey(...)` — et c'est EXACTEMENT la même chaîne.
+    expect(eKey("KW37", 1, 2, 3)).toBe("KW37_1_2_3");
     const KL = lies("../../ln/klaerung.js");
-    expect(KL).toMatch(/const anw = anwesen\[`\$\{week\.tag\}_\$\{e\.block\}_\$\{e\.tag\}_\$\{e\.pi\}`\]/);
+    expect(KL, "la Klärung passe par la carte des Zeitbefunde")
+      .toMatch(/karteOder\(befund, \{ ist, anwesen, durchfuehrung, antraege \}\)/);
+    expect(KL, "et ne refabrique plus la clé à la main")
+      .not.toMatch(/anwesen\[`\$\{week\.tag\}/);
     // 24.09 (n°449) : même case, autre plume — `mutiereAnwesen(k2.id, …)`.
     expect(TEAM).toMatch(/mutiereAnwesen\(k2\.id,\{/);
   });
