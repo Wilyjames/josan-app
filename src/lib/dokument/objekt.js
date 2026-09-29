@@ -178,6 +178,11 @@ export function normDokument(d) {
     vorlage: txt(d.vorlage),
     vorlageVersion: txt(d.vorlageVersion),
     akte: txt(d.akte) || null,
+    // 29.09.2026 · Wortlaut 246 — L'A-NUMMER D'UNE CHECKLISTE. Une Checkliste
+    // appartient à UNE A-Nummer, et deux A-Nummern d'une même AKTE font deux
+    // chaînes. Le champ est NOMMÉ ici : un champ que cette fonction ne nomme
+    // pas disparaît à la première transition (voir `ausgabe` plus bas).
+    anr: txt(d.anr) || null,
     baustelle: txt(d.baustelle) || null,
     sids: listeOderNull(d.sids),
     zeitraum: objektOderNull(d.zeitraum),
@@ -208,14 +213,14 @@ export function normDokument(d) {
  *  la date », 16.09).
  */
 export function neuesDokument({
-  id, vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
+  id, vorlage, vorlageVersion, akte = null, anr = null, baustelle = null, sids = null,
   zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null,
   jetzt = null, erstelltVon = null,
 } = {}) {
   const d = normDokument({
     id, wurzel: id, vorgaenger: null, version: 1,
     modellVersion: DOKUMENT_MODELL_VERSION,
-    vorlage, vorlageVersion, akte, baustelle, sids, zeitraum,
+    vorlage, vorlageVersion, akte, anr, baustelle, sids, zeitraum,
     felder, tabellen, zuErgaenzen,
     zustand: Z_ENTWURF,
     erstelltAm: jetzt, erstelltVon, geaendertAm: jetzt,

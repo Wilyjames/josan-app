@@ -154,6 +154,68 @@ const _ablageRoh = {
     return { dokument: dok };
   },
 
+  /**
+   *  29.09.2026 — LA PIÈCE UNIQUE D'UN DOSSIER, TENUE À JOUR. Une Baustelle a
+   *  UNE Checkliste, une seule pour tous ses jours (Wortlaut 235) : poser un
+   *  brouillon à chaque geste en ouvrirait une seconde. Cette porte cherche
+   *  donc d'abord la chaîne du dossier, par le modèle et par le numéro d'AKTE
+   *  ou par l'une des clés de Kasten de la grappe (un brouillon posé avant
+   *  que le dossier n'ait son numéro porte la clé du Kasten), puis :
+   *    · aucune chaîne : le brouillon est posé, version 1 (`angelegt`) ;
+   *    · la dernière version porte déjà ce contenu : RIEN n'est écrit
+   *      (`unveraendert`), un second clic ou un second appel ne change rien ;
+   *    · sinon une version neuve se relie à la chaîne (`neue_version`), et la
+   *      précédente reste telle qu'elle était, sortie ou non.
+   *  La lecture de la chaîne et l'écriture tiennent dans la MÊME file de la
+   *  clé (seriellesRepository) : deux appels simultanés ne posent jamais deux
+   *  chaînes. Elle n'appelle aucune autre méthode de cette porte, qui
+   *  attendrait la file qu'elle tient déjà. C'est la porte que l'automatisme
+   *  de la clause 235 appellera à la naissance d'un chantier.
+   */
+  async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
+    const nein = wache("nachfuehren");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!vorlage) return { refus: refus("kein_feldname") };
+    const liste = await lies();
+    const nummer = String(akte || "").trim();
+    // Wortlaut 246 : une Checkliste PAR A-NUMMER. Quand l'appelant nomme son
+    // A-Nummer, seule la chaîne de CETTE A-Nummer est la sienne — l'AKTE et les
+    // Kästen, communs aux A-Nummern d'une grappe, ne suffisent plus à la dire.
+    const nr = String(anr || "").trim().toLowerCase();
+    const kaesten = new Set([baustelle, ...(Array.isArray(baustellen) ? baustellen : [])]
+      .map((k) => String(k || "").trim()).filter(Boolean));
+    const letzte = liste
+      .filter((d) => d.vorlage === vorlage && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+        && (!nr || String(d.anr || "").trim().toLowerCase() === nr))
+      .sort((a, b) => (a.version || 1) - (b.version || 1) || String(a.erstelltAm || "").localeCompare(String(b.erstelltAm || "")))
+      .pop() || null;
+    const jetzt = new Date().toISOString();
+    if (!letzte) {
+      const dok = neuesDokument({
+        id: "dok-" + uid(), vorlage, vorlageVersion, akte: nummer || null, anr: String(anr || "").trim() || null, baustelle, sids,
+        zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
+      });
+      await sSet(DOKUMENTE_KEY, setze(liste, dok));
+      invalidateDokumente();
+      dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
+      return { art: "angelegt", dokument: dok };
+    }
+    // Le contenu se compare sous la MÊME forme normale des deux côtés : un
+    // champ que `normDokument` complète ne doit pas passer pour un changement.
+    const inhalt = (d) => JSON.stringify([d.akte || null, d.zeitraum || null, d.felder, d.tabellen, d.zuErgaenzen]);
+    const kandidat = normDokument({ ...letzte, akte: nummer || letzte.akte || null, zeitraum, felder, tabellen, zuErgaenzen });
+    if (kandidat && inhalt(kandidat) === inhalt(letzte)) return { art: "unveraendert", dokument: letzte };
+    const r = neueVersion(letzte, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
+    if (r.refus) return r;
+    // Le numéro d'AKTE a pu naître après la version précédente : la version
+    // neuve le porte, et la période suit le plan.
+    const neu = { ...r.dokument, akte: nummer || r.dokument.akte || null, zeitraum: zeitraum || r.dokument.zeitraum || null };
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null });
+    return { art: "neue_version", dokument: neu };
+  },
+
   /** Range une fiche déjà composée (mise à jour d'un brouillon vivant). Refuse
    *  un document FIGÉ : après signature, on relie une version, on ne réécrit
    *  pas (F4). */

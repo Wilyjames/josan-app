@@ -137,8 +137,8 @@ export default function KontrolleVorbereiten({
   };
 
   return (
-    <div className="kvb" data-testid="kontrolle-vorbereiten">
-      <div className="kvb-kopf">
+    <div className="kvb" data-testid="kontrolle-vorbereiten" data-anker="kontrolle.schirm">
+      <div className="kvb-kopf" data-anker="kontrolle.kopf">
         <div className="kvb-titel">
           <b>{tt("Baustellenkontrolle vorbereiten")}</b>
           {/* UN STATUT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un
@@ -153,14 +153,15 @@ export default function KontrolleVorbereiten({
           {week && week.tag && <span>{tt("KW")} {clean(week.tag)}</span>}
         </div>
         {onSchliessen &&
-          <button className="kvb-x" onClick={() => onSchliessen()} aria-label={tt("Schließen")}>{tt("×")}</button>}
+          <button className="kvb-x" onClick={() => onSchliessen()} data-anker="kontrolle.schliessen"
+            aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>}
       </div>
 
       {refusText &&
-        <div className="kvb-refus" role="alert" data-testid="kvb-refus">{tt(refusText)}</div>}
+        <div className="kvb-refus" role="alert" data-testid="kvb-refus" data-anker="kontrolle.refus">{tt(refusText)}</div>}
 
       {/* ---- le conflit de version, MESURÉ et montré ---- */}
-      <section className="kvb-block" data-testid="kvb-konflikt">
+      <section className="kvb-block" data-testid="kvb-konflikt" data-anker="kontrolle.konflikt">
         <h4>{tt("Vorlagenstand")}</h4>
         <div className="kvb-gitter">
           <div className="kvb-zeile">
@@ -193,13 +194,14 @@ export default function KontrolleVorbereiten({
       </section>
 
       {/* ---- la portée : une Schicht, ou une visite couvrant plusieurs ---- */}
-      <section className="kvb-block" data-testid="kvb-umfang">
+      <section className="kvb-block" data-testid="kvb-umfang" data-anker="kontrolle.umfang">
         <h4>{tt("Umfang der Kontrolle")}</h4>
         <div className="kvb-wahl">
           {KONTROLLE_UMFANG.map((art) => (
             <button key={art} type="button"
               className={"chip-pick" + (umfang === art ? " on" : "")}
               aria-pressed={umfang === art}
+              data-anker="kontrolle.umfang-waehlen"
               data-testid={"kvb-umfang-" + art}
               onClick={() => umfangWaehlen(art)}>
               {tt(art === UMFANG_SCHICHT ? UMFANG_WORT.schicht : UMFANG_WORT.besuch)}
@@ -217,11 +219,12 @@ export default function KontrolleVorbereiten({
             {tt("Für diese Baustelle ist in dieser Woche keine Schicht geplant — es gibt nichts zu kontrollieren.")}
           </p>}
         {!!tage.length &&
-          <div className="kvb-tage" data-testid="kvb-tage">
+          <div className="kvb-tage" data-testid="kvb-tage" data-anker="kontrolle.tage">
             {tage.map((t) => (
               <button key={"t-" + t.tag} type="button"
                 className={"kvb-tag" + (gewaehlt.includes(t.tag) ? " aktiv" : "")}
                 aria-pressed={gewaehlt.includes(t.tag)}
+                data-anker="kontrolle.tag-waehlen"
                 data-testid={"kvb-tag-" + t.tag}
                 onClick={() => tagUmschalten(t.tag)}>
                 <b>{tt(DAYS_S[t.tag])}</b>
@@ -233,7 +236,7 @@ export default function KontrolleVorbereiten({
       </section>
 
       {/* ---- ce qui manquera, AVANT le clic ---- */}
-      <section className="kvb-block" data-testid="kvb-manko">
+      <section className="kvb-block" data-testid="kvb-manko" data-anker="kontrolle.manko">
         <h4>{tt("Noch zu ergänzen")}{manko.length ? " · " + manko.length : ""}</h4>
         {vorbereitung.refus &&
           <p className="kvb-warn" data-testid="kvb-noch-nichts">{tt(vorbereitung.refus.text)}</p>}
@@ -258,7 +261,7 @@ export default function KontrolleVorbereiten({
 
       {/* ---- un contrôle déjà préparé sur la même portée : dit, pas bloqué ---- */}
       {!!schonDa.length &&
-        <section className="kvb-block" data-testid="kvb-schon-da">
+        <section className="kvb-block" data-testid="kvb-schon-da" data-anker="kontrolle.schon-da">
           <h4>{tt("Für diesen Umfang gibt es schon einen Bogen")}</h4>
           <ul className="kvb-liste">
             {schonDa.map((d) => (
@@ -275,7 +278,7 @@ export default function KontrolleVorbereiten({
         </section>}
 
       {/* ---- les gestes. Un geste impossible n'est pas grisé : il n'est pas là ---- */}
-      <div className="kvb-akt">
+      <div className="kvb-akt" data-anker="kontrolle.aktionen">
         {darfSchreiben &&
           <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus}
             /* 29.09.2026 · C5 — CE BOUTON REFUSAIT SANS DIRE POURQUOI. Le
@@ -288,12 +291,16 @@ export default function KontrolleVorbereiten({
             title={vorbereitung.refus
               ? tt(vorbereitung.refus.text)
               : laeuft ? tt("Wird gerade vorbereitet …") : ""}
-            data-testid="kvb-vorbereiten" onClick={vorbereiten}>
+            data-anker="kontrolle.vorbereiten" data-testid="kvb-vorbereiten" onClick={vorbereiten}>
             📋 {tt("Kontrollbogen vorbereiten")}
           </button>}
         {aktuellesDokument && onHerunterladen &&
           <button className="btn-ghost" type="button" disabled={laeuft}
-            data-testid="kvb-herunterladen" onClick={herunterladen}>
+            /* MÊME RÈGLE QUE SON VOISIN : ce geste se grise pendant qu'un
+               travail court, et il ne le disait pas. Un refus muet est le
+               défaut du 09.08, qu'il vienne d'un droit ou d'une attente. */
+            title={laeuft ? tt("Wird gerade vorbereitet …") : ""}
+            data-anker="kontrolle.herunterladen" data-testid="kvb-herunterladen" onClick={herunterladen}>
             📥 {tt("Herunterladen")}
           </button>}
       </div>
@@ -306,7 +313,7 @@ export default function KontrolleVorbereiten({
               retour signé. Un seul moteur, celui de F4 — l'écran et la feuille
               lisent la même règle. ---- */}
       {aktuellesDokument &&
-        <section className="kvb-block kvb-dok" data-testid="kvb-dokument">
+        <section className="kvb-block kvb-dok" data-testid="kvb-dokument" data-anker="kontrolle.dokument">
           <DokumentAnsicht
             dokument={aktuellesDokument}
             kette={Array.isArray(kette) ? kette : []}

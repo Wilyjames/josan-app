@@ -276,9 +276,13 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // le tableau, pas parce qu on les a donnes.
     // 29.09 (Z1, clause 226) : « zeitbefund », l'entrée UNIQUE de la saisie
     // des heures de chantier, entre dans la matrice — juste après durchfuehrung.
+    // 29.09 (Wortlaut 243, décision de Wilfrid) : + « akte ». Ouvrir le
+    // dossier d'un chantier est un geste des quatorze profils (« le bouton
+    // doit s'afficher pour tout le monde »). Ici, le chiffre porté à Wilfrid
+    // monte d'un domaine parce que Wilfrid l'a DONNÉ, et c'est écrit.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
-      "antraege", "abwesenheit", "nachrichten", "koordination",
+      "antraege", "abwesenheit", "nachrichten", "koordination", "akte",
       "meldungen", "lesequittung"]);
   });
 

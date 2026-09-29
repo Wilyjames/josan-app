@@ -29,7 +29,7 @@
 //  projekte/logic, material/logic), jamais une porte.
 //
 //  ============================================================
-//  LES SIX RÈGLES QU'IL REND IMPOSSIBLES À OUBLIER.
+//  LES SEPT RÈGLES QU'IL REND IMPOSSIBLES À OUBLIER.
 //
 //  ① AUCUNE CASE « OK » N'EST COCHÉE, JAMAIS. Sur les 38 fiches réelles,
 //     0 case sur 1 102 était cochée et 0 signature déposée (D3 §2.2) : ce
@@ -49,15 +49,24 @@
 //     « rien de prévu », le vide dit « non renseigné » (D3 §3.2). Aucun
 //     garde-fou `x || {}` : un champ absent se lit absent.
 //
-//  ④ LA PROPRIÉTÉ DE LA MESURE ORIENTE, ELLE NE DÉCIDE PAS SEULE. Le Zusatz
-//     de la cellule (`z.eigentum`, update 2) porte `massnahme`, `personal`,
-//     `material`, `leistung` et le nom de la `firma`. Il ORIENTE le rangement
-//     en section A ou B. Le seul FAIT dur au niveau d'un objet est le
-//     rattachement d'une ligne de matériel au catalogue de la maison
-//     (`artikelId` / nom du catalogue) : un article de la maison reste de la
-//     maison, même un jour marqué « fremd ». Le reste est dit inconnu —
+//  ④ LE PROPRIÉTAIRE DE L'AUFTRAG CHOISIT LA SECTION — Wortlaut 246 : « si le
+//     auftrag est de josan tu remplis le A) Von Josan GmbH zu erledigen … si
+//     le auftrag est d'une fremdfirma c'est le B ». La marque est celle du
+//     Schicht-Detail, « Eigentum der Maßnahme » (`z.eigentum.massnahme`,
+//     update 2), consolidée sur les jours de l'A-Nummer. UNE section est
+//     remplie, l'autre dit « entfällt ». Inconnu ou contradictoire : AUCUNE
+//     section n'est remplie, et la liste « à compléter » dit où trancher —
 //     jamais « Josan » par déduction (`eigentumWert` retombe sur `unbekannt`,
-//     jamais sur `josan`).
+//     jamais sur `josan`). La règle d'avant rangeait ligne par ligne (article
+//     du catalogue en A, jour « fremd » en B) : Wilfrid l'a remplacée.
+//
+//  ⑦ UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS — Wortlaut 246 : « le
+//     checkliste ne se fait que sur un chantier qui a un A-Nummer unique ».
+//     La grappe restreinte (`gruppe.nurAnr`) ne garde que les jours de cette
+//     A-Nummer ; un jour sans A-Nummer n'appartient à aucune Checkliste et
+//     se nomme. Le SOLL, le matériel et le personnel viennent du Wochenplan ;
+//     Betra et SiPla, du Schicht-Detail (Wortlaut 247) ; le nom d'une
+//     personne, de la colonne « abgerechnet als » (Wortlaut 245).
 //
 //  ⑤ UNE ENTREPRISE ÉTRANGÈRE INCONNUE EST À RENSEIGNER. `z.eigentum.firma`
 //     vide et une mesure « fremd » ne donnent pas « Josan » : `B.2.1` reste
@@ -85,7 +94,6 @@ import { baustellenRegister } from "../modules/projekte/logic.js";
 import {
   postfachBaustellen, postfachLn, postfachMaterial, postfachEreignisse, postfachTeam,
 } from "../modules/dateien/logic.js";
-import { MATERIAL_STAMMDATEN } from "../modules/material/logic.js";
 
 const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
@@ -134,6 +142,17 @@ export const PSA_ABWEICHUNG =
  *  règle ② dites à celui qui reçoit la feuille, sur la feuille elle-même. */
 export const CHECKLISTE_KASTEN_HINWEIS =
   "Ein leeres Kästchen ist kein OK. Die Spalte IST bleibt leer, solange der bestätigte Verbrauch nicht erfasst wird; eine Lagerausgabe ist kein Verbrauch.";
+
+/** Le mot des cellules de la section qui NE S'APPLIQUE PAS (règle ④). Ni
+ *  « zu ergänzen » — il n'y a rien à compléter —, ni un vide, qui se lirait
+ *  comme un oubli : la section tombe, et la feuille le dit, cellule par
+ *  cellule, sur l'écran comme sur le papier. */
+export const ENTFAELLT = "entfällt";
+
+/** À qui est l'Auftrag, tel que le Schicht-Detail le dit (règle ④). */
+export const AUFTRAG = Object.freeze({
+  JOSAN: "josan", FREMD: "fremd", UNBEKANNT: "unbekannt", GEMISCHT: "gemischt",
+});
 
 /** Les intitulés du gabarit, section par section. */
 const A_LABEL = { "A.1.1": "FA", "A.1.2": "LA",
@@ -228,41 +247,89 @@ export function gruppenKaesten(weeks, gruppe) {
  *    adressen[]     les adresses de Kasten, dédupliquées
  *    ansprech[]     les interlocuteurs de chantier vus au plan
  *    siplas[]       les références SiPla vues au Zusatz (update 2)
+ *    betras[]       les Betra vues au Zusatz, dans l'ordre des jours (Wortlaut 247)
+ *    anr            l'A-Nummer de la Checkliste quand la grappe est restreinte, sinon null
+ *    ohneAnr[]      les jours travaillés SANS A-Nummer (grappe restreinte seulement)
+ *    andereAnrs[]   les autres A-Nummern de la grappe, qui ont leur propre Checkliste
+ *
+ *  LA GRAPPE RESTREINTE (Wortlaut 246). `gruppe.nurAnr` ne garde que les jours
+ *  dont la cellule porte CETTE A-Nummer : une A-Nummer est une Baustelle, sur
+ *  un ou plusieurs jours, et elle a sa Checkliste. Le nom, le Kunde et les
+ *  numéros se relisent alors DES JOURS retenus, pas du Kasten entier : un
+ *  Kasten peut porter deux Aufträge. Sans `nurAnr`, rien ne change — l'Akte et
+ *  la LNW-Vorbereitung lisent toujours le chantier entier.
  */
 export function postfachDerGruppe(weeks, gruppe, quellen = null) {
   const q = quellen && typeof quellen === "object" ? quellen : {};
   const paare = gruppenKaesten(weeks, gruppe);
+  const nur = norm(gruppe && gruppe.nurAnr);
   const leer = {
     gruppe: gruppe || null, kaesten: [], wochen: [], zeitraum: null,
     namen: [], kunde: "", anrs: [], pnrs: [], shareIds: [], saps: [],
     ln: null, material: [], ereignisse: [], team: [], einsaetze: [],
     eigentum: null, adressen: [], ansprech: [], siplas: [],
+    betras: [], anr: null, ohneAnr: [], andereAnrs: [],
   };
   if (!paare.length) return leer;
 
   const namen = new Map(), anrs = new Set(), pnrs = new Set(), shareIds = new Set(), saps = new Set();
-  const adressen = new Set(), ansprech = new Set(), siplas = new Set(), firmen = new Set();
+  const adressen = new Set(), ansprech = new Set(), siplas = new Set(), betras = new Set(), firmen = new Set();
   const kunden = new Map();
   const lnTage = [], material = [], ereignisse = [], einsaetze = [];
   const eigTage = [];
   const team = new Map();
+  const genommen = [], ohneAnr = [], andere = new Set(), anrSchrift = new Map();
   let ohneLn = 0, ohneRe = 0, gearbeitet = 0;
   let von = null, bis = null;
+  const zaehle = (m, k) => m.set(k, (m.get(k) || 0) + 1);
 
   for (const { kasten, week } of paare) {
     const bi = kasten.bi;
     const b = week.blocks[bi];
-    for (const t of (b && b.titles) || []) if (txt(t) && txt(t) !== "—") namen.set(txt(t), (namen.get(txt(t)) || 0) + 1);
-    for (const a of kasten.anrs || []) if (txt(a)) anrs.add(txt(a));
-    for (const p of kasten.pnrs || []) if (txt(p)) pnrs.add(txt(p));
-    for (const s of kasten.shareIds || []) if (txt(s)) shareIds.add(txt(s));
-    for (const s of kasten.saps || []) if (txt(s)) saps.add(txt(s));
-    if (txt(kasten.kunde)) kunden.set(txt(kasten.kunde), (kunden.get(txt(kasten.kunde)) || 0) + 1);
+    const tagD = (d) => (b && b.days && b.days[d]) || {};
+    // Ce jour appartient-il à la Checkliste ? Sans restriction, tous.
+    const zaehlt = (d) => !nur || norm(tagD(d).anr) === nur;
+
+    if (nur) {
+      // Le relevé se fait AVANT le tri : un jour d'une autre A-Nummer a sa
+      // propre Checkliste ; un jour travaillé sans A-Nummer n'en a aucune, et
+      // la liste « à compléter » le nommera plutôt que de le perdre en silence.
+      for (let d = 0; d < 7; d++) {
+        const D = tagD(d), a = norm(D.anr);
+        if (a && a !== nur) andere.add(txt(D.anr));
+        else if (!a && (txt(D.uhrzeit) || txt(D.kunde)) && txt(D.status) !== "Storniert") {
+          ohneAnr.push({ weekTag: week.tag, bi, d, dd: dayDate(week.monday, d) });
+        }
+      }
+      if (![0, 1, 2, 3, 4, 5, 6].some(zaehlt)) continue;
+      for (let d = 0; d < 7; d++) {
+        if (!zaehlt(d)) continue;
+        const D = tagD(d);
+        zaehle(anrSchrift, txt(D.anr));
+        // Le titre du jour, ou celui du bloc quand le jour n'en porte pas —
+        // la même règle que `weekEinsaetze` (« b.titles[d] || b.titles.find »).
+        const t = txt((b && b.titles && (b.titles[d] || b.titles.find(Boolean))) || "");
+        if (t && t !== "—") zaehle(namen, t);
+        if (txt(D.pnr)) pnrs.add(txt(D.pnr));
+        if (txt(D.shareId)) shareIds.add(txt(D.shareId));
+        if (txt(D.sap)) saps.add(txt(D.sap));
+        if (txt(D.kunde)) zaehle(kunden, txt(D.kunde));
+      }
+    } else {
+      for (const t of (b && b.titles) || []) if (txt(t) && txt(t) !== "—") zaehle(namen, txt(t));
+      for (const a of kasten.anrs || []) if (txt(a)) anrs.add(txt(a));
+      for (const p of kasten.pnrs || []) if (txt(p)) pnrs.add(txt(p));
+      for (const s of kasten.shareIds || []) if (txt(s)) shareIds.add(txt(s));
+      for (const s of kasten.saps || []) if (txt(s)) saps.add(txt(s));
+      if (txt(kasten.kunde)) zaehle(kunden, txt(kasten.kunde));
+    }
+    genommen.push(kasten);
     if (txt(kasten.addr)) adressen.add(txt(kasten.addr));
 
     // --- volet LN, jour par jour, avec sa semaine en plus ---
     const ln = postfachLn(week, bi, q.lnState || {});
     for (const t of ln.tage) {
+      if (!zaehlt(t.d)) continue;
       lnTage.push({ ...t, weekTag: week.tag, bi });
       if (t.storniert) continue;
       gearbeitet += 1;
@@ -277,15 +344,29 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     // --- volet matériel : les lignes de plan du Kasten ---
     for (const m of postfachMaterial(week, bi, {
       inventar: q.inventar || [], bewegungen: q.bewegungen || [], rueckgaben: q.rueckgaben || [],
-    })) material.push({ ...m, weekTag: week.tag, bi });
+    })) if (zaehlt(m.d)) material.push({ ...m, weekTag: week.tag, bi });
 
     // --- volet événements ---
-    for (const e of postfachEreignisse(week, bi, q.stellungnahmen || [])) {
-      ereignisse.push({ ...e, weekTag: week.tag, bi });
+    // Restreinte, la grappe ne garde que les événements DATÉS de ses jours ;
+    // les Stellungnahmen, qui ne portent pas de jour, entrent une seule fois
+    // après la boucle — pas une fois par Kasten.
+    if (nur) {
+      const zeiten = new Set([0, 1, 2, 3, 4, 5, 6].filter(zaehlt).map((d) => dayDate(week.monday, d).getTime()));
+      for (const e of postfachEreignisse(week, bi, [])) {
+        if (e.dd && zeiten.has(e.dd.getTime())) ereignisse.push({ ...e, weekTag: week.tag, bi });
+      }
+    } else {
+      for (const e of postfachEreignisse(week, bi, q.stellungnahmen || [])) {
+        ereignisse.push({ ...e, weekTag: week.tag, bi });
+      }
     }
 
     // --- Einsätze et équipe ---
-    const alle = weekEinsaetze(week);
+    // Le NOM de chaque Einsatz est déjà celui de la colonne « abgerechnet
+    // als », repli sur « gemeldet als » (weekEinsaetze : `name = ab || gm`) —
+    // Wortlaut 245. L'annexe Personal et le compte des fonctions le lisent tel
+    // quel ; aucun des deux ne relit la cellule.
+    const alle = weekEinsaetze(week).filter((e) => e.block !== bi || zaehlt(e.tag));
     for (const e of alle) {
       if (e.block !== bi) continue;
       if (txt(e.status) === "Storniert") continue;   // n°116
@@ -294,11 +375,12 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     }
     for (const p of postfachTeam(week, bi, alle)) if (!team.has(p.name)) team.set(p.name, p);
 
-    // --- le Zusatz de chaque jour : propriété de la mesure et SiPla ---
+    // --- le Zusatz de chaque jour : propriété de la mesure, Betra et SiPla ---
     for (let d = 0; d < 7; d++) {
-      const D = (b && b.days && b.days[d]) || {};
-      const z = zusatzNormalisieren(D.z);
+      if (!zaehlt(d)) continue;
+      const z = zusatzNormalisieren(tagD(d).z);
       if (!z) continue;
+      if (txt(z.betra)) betras.add(txt(z.betra));
       if (txt(z.sipla)) siplas.add(txt(z.sipla));
       if (z.eigentum) {
         if (txt(z.eigentum.firma)) firmen.add(txt(z.eigentum.firma));
@@ -306,26 +388,99 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
       }
     }
   }
+  if (!genommen.length) return { ...leer, ohneAnr, andereAnrs: [...andere].sort() };
+  if (nur) {
+    for (const e of postfachEreignisse(null, 0, q.stellungnahmen || [])) ereignisse.push(e);
+  }
 
-  const namenSortiert = [...namen.entries()].sort((a, c) => (c[1] - a[1]) || a[0].localeCompare(c[0])).map((x) => x[0]);
+  const haeufigste = (m) => [...m.entries()].sort((a, c) => (c[1] - a[1]) || a[0].localeCompare(c[0])).map((x) => x[0]);
+  const namenSortiert = haeufigste(namen);
   const kunde = [...kunden.entries()].sort((a, c) => c[1] - a[1]).map((x) => x[0])[0] || "";
+  // L'A-Nummer se garde dans SA graphie, celle que le plan écrit le plus.
+  const anr = nur ? (haeufigste(anrSchrift)[0] || txt(gruppe.nurAnr)) : null;
 
   return {
     gruppe: gruppe || null,
-    kaesten: paare.map(({ kasten }) => kasten),
-    wochen: [...new Set(paare.map(({ kasten }) => kasten.weekTag))],
+    kaesten: genommen,
+    wochen: [...new Set(genommen.map((k) => k.weekTag))],
     zeitraum: von ? { von, bis: bis || von } : null,
     namen: namenSortiert, kunde,
-    anrs: [...anrs].sort(), pnrs: [...pnrs].sort(), shareIds: [...shareIds].sort(), saps: [...saps].sort(),
+    anrs: nur ? [anr] : [...anrs].sort(),
+    pnrs: [...pnrs].sort(), shareIds: [...shareIds].sort(), saps: [...saps].sort(),
     // Le volet LN reste UN objet, comme celui de la semaine : le recoudre en
     // liste ferait deux formes pour un seul volet.
     ln: { tage: lnTage, ohneLn, ohneRe, komplett: gearbeitet > 0 && ohneLn === 0 && ohneRe === 0 },
     material, ereignisse: ereignisse.sort((a, c) => ((c.dd && c.dd.getTime()) || 0) - ((a.dd && a.dd.getTime()) || 0)),
     team: [...team.values()].sort((a, c) => a.name.localeCompare(c.name)),
-    einsaetze, adressen: [...adressen], ansprech: [...ansprech], siplas: [...siplas],
+    einsaetze, adressen: [...adressen], ansprech: [...ansprech], siplas: [...siplas], betras: [...betras],
     eigentum: eigTage.length ? eigentumBuendeln(eigTage, [...firmen]) : null,
     durchStatus: typeof q.durchStatus === "function" ? q.durchStatus : null,
+    anr, ohneAnr, andereAnrs: [...andere].sort(),
   };
+}
+
+/**
+ *  LES A-NUMMERN D'UNE GRAPPE, pour le choix de l'écran (Wortlaut 246). Une
+ *  A-Nummer est UNE Baustelle, sur un ou plusieurs jours : elle a sa
+ *  Checkliste. La grappe, elle, se forme par le nom aussi — elle peut donc en
+ *  porter plusieurs, et l'écran doit laisser choisir.
+ *
+ *  Rend `{ anrs: [{ anr, tage, von, bis, text }], vorgabe, ohneAnr }` :
+ *    anrs     triées par leur premier jour ; `tage` compte les jours du plan ;
+ *    vorgabe  l'A-Nummer que le geste désigne SANS AMBIGUÏTÉ : celle du jour
+ *             quand on vient d'une Schicht (`tag`), sinon l'unique du Kasten
+ *             cliqué, sinon l'unique de la grappe. `null` quand un humain doit
+ *             choisir — on ne choisit pas à sa place ;
+ *    ohneAnr  le nombre de jours travaillés qui n'en portent aucune.
+ */
+export function checklisteAnrWahl(weeks, gruppe, { baustelleKey = null, tag = null } = {}) {
+  const proAnr = new Map();
+  const imKasten = new Set();
+  let ohneAnr = 0, amTag = null;
+  for (const { kasten, week } of gruppenKaesten(weeks, gruppe)) {
+    const b = week.blocks[kasten.bi];
+    for (let d = 0; d < 7; d++) {
+      const D = (b && b.days && b.days[d]) || {};
+      const a = norm(D.anr);
+      if (!a) {
+        if ((txt(D.uhrzeit) || txt(D.kunde)) && txt(D.status) !== "Storniert") ohneAnr += 1;
+        continue;
+      }
+      if (!proAnr.has(a)) proAnr.set(a, { anr: txt(D.anr), daten: [] });
+      proAnr.get(a).daten.push(dayDate(week.monday, d));
+      if (baustelleKey && kasten.key === baustelleKey) {
+        imKasten.add(a);
+        if (tag !== null && tag !== undefined && Number(tag) === d) amTag = a;
+      }
+    }
+  }
+  const anrs = [...proAnr.entries()].map(([schluessel, v]) => {
+    const iv = datumsIntervalle(v.daten);
+    const von = iv.spannen.length ? iv.spannen[0].von : null;
+    const bis = iv.spannen.length ? iv.spannen[iv.spannen.length - 1].bis : null;
+    const tage = new Set(v.daten.filter((d) => d instanceof Date && !isNaN(d))
+      .map((d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime())).size;
+    return { schluessel, anr: v.anr, tage, von, bis, text: iv.text };
+  }).sort((x, y) => ((x.von && x.von.getTime()) || 0) - ((y.von && y.von.getTime()) || 0)
+    || x.anr.localeCompare(y.anr));
+  const vorgabe = amTag || (imKasten.size === 1 ? [...imKasten][0] : null)
+    || (anrs.length === 1 ? anrs[0].schluessel : null);
+  return {
+    anrs: anrs.map((a) => ({ anr: a.anr, tage: a.tage, von: a.von, bis: a.bis, text: a.text })),
+    vorgabe: vorgabe ? proAnr.get(vorgabe).anr : null,
+    ohneAnr,
+  };
+}
+
+/** Le choix de section d'une A-Nummer (règle ④). `firma` n'est rendue que
+ *  pour une Fremdfirma — jamais « Josan » là où le nom manque. */
+export function auftragSektion(eigentum) {
+  const m = txt(eigentum && eigentum.massnahme);
+  const firma = ((eigentum && eigentum.firmen) || [])[0] || "";
+  if (m === "josan") return { sektion: "A", auftrag: AUFTRAG.JOSAN, firma: "" };
+  if (m === "fremd") return { sektion: "B", auftrag: AUFTRAG.FREMD, firma };
+  if (m === "gemischt") return { sektion: null, auftrag: AUFTRAG.GEMISCHT, firma };
+  return { sektion: null, auftrag: AUFTRAG.UNBEKANNT, firma };
 }
 
 /** La propriété de la mesure, consolidée sur la grappe. Une valeur ne
@@ -504,13 +659,8 @@ export function einsatzDetails(bund) {
 }
 
 // ------------------------------------------------------------
-//  ⑥ LE MATÉRIEL : QUELLE LIGNE DU GABARIT, ET QUELLE SECTION.
+//  ⑥ LE MATÉRIEL : QUELLE LIGNE DU GABARIT. LA SECTION, C'EST L'AUFTRAG (④).
 // ------------------------------------------------------------
-// `MATERIAL_STAMMDATEN` est une liste d'OBJETS `{ id, name, … }` — le
-// littéral est écrit en tuples puis `.map()`é. Le lire comme des tuples rendait
-// deux ensembles pleins d'`undefined` : aucun article n'était plus de la
-// maison, et le Sh2 du chantier tombait chez l'entreprise étrangère. Mesuré
-// par le banc d'unité avant d'avoir atteint un écran.
 /**
  *  LES LIGNES DE PLAN QUI COMPTENT ENCORE.
  *
@@ -529,15 +679,6 @@ export function einsatzDetails(bund) {
  */
 export const geplantesMaterial = (bund) =>
   ((bund && bund.material) || []).filter((m) => m && !m.ohneAusgang);
-
-const KATALOG_IDS = new Set(MATERIAL_STAMMDATEN.map((a) => txt(a.id)).filter(Boolean));
-const KATALOG_NAMEN = new Set(MATERIAL_STAMMDATEN.map((a) => norm(a.name)).filter(Boolean));
-
-/** Cette ligne de plan pointe-t-elle un article DU CATALOGUE DE LA MAISON ?
- *  C'est le seul fait dur au niveau d'un objet : un article de la maison
- *  reste de la maison, même un jour marqué « fremd » (règle ④). */
-export const istHausArtikel = (m) =>
-  !!m && (KATALOG_IDS.has(txt(m.artikelId)) || KATALOG_NAMEN.has(norm(m.name)));
 
 export const MAT_SORTE = Object.freeze({
   FA: "fa", LA: "la", ATWS: "atws", TD: "td", SH2: "sh2", EL6: "el6",
@@ -566,26 +707,6 @@ export function materialSorte(m) {
   if (id.startsWith("std-el6") || /(^|[^a-z])el\s*6([^a-z0-9]|$)/.test(n)) return MAT_SORTE.EL6;
   if (id === "std-erdungsgarnitur" || /erdungsgarnitur|erdung/.test(n)) return MAT_SORTE.ERDUNG;
   return MAT_SORTE.WEITERES;
-}
-
-/**
- *  A ou B, ligne par ligne — jamais un drapeau global.
- *
- *    · un article du catalogue de la maison → A, toujours ;
- *    · sinon, le jour dit « fremd » pour le matériel → B ;
- *    · sinon, le jour dit « josan » → A ;
- *    · sinon (inconnu, ou aucun Zusatz) → A, et la ligne est SIGNALÉE :
- *      c'est le rangement qu'ont tenu les 38 fiches (« tout ce qui a été noté
- *      l'a été en section A », D3 §4.3), mais il n'est pas prouvé, et la liste
- *      « à compléter » le dit au lieu de le taire.
- */
-export function materialSektion(m, eigentum) {
-  if (istHausArtikel(m)) return { sektion: "A", sicher: true, grund: "katalog" };
-  const tag = (eigentum && (eigentum.tage || []).find((t) => t.weekTag === m.weekTag && t.bi === m.bi && t.tag === m.d)) || null;
-  const wert = txt(tag && tag.material) || txt(eigentum && eigentum.material);
-  if (wert === "fremd") return { sektion: "B", sicher: true, grund: "eigentum" };
-  if (wert === "josan") return { sektion: "A", sicher: true, grund: "eigentum" };
-  return { sektion: "A", sicher: false, grund: "unbekannt" };
 }
 
 /** Le SOLL d'un groupe de lignes : « 600 M », « 6 Stk », ou plusieurs unités
@@ -651,26 +772,63 @@ function kopfFelder(bund, akte, fnMax) {
   return { felder, offen };
 }
 
-/** Section A, ligne par ligne. Les treize lignes existent TOUJOURS : une
- *  ligne absente du tableau serait un contrôle silencieusement supprimé. */
-function sektionATabellen(bund, matNachSorte, offen) {
+/** L'état d'une section dans UNE Checkliste (règle ④) :
+ *    aktiv      c'est la section de l'Auftrag : elle se remplit ;
+ *    entfaellt  c'est l'autre : chaque cellule dit « entfällt » ;
+ *    offen      l'Auftrag n'est pas tranché : rien ne se remplit, et la liste
+ *               « à compléter » dit où trancher. */
+export const SEKTION_STAND = Object.freeze({ AKTIV: "aktiv", ENTFAELLT: "entfaellt", OFFEN: "offen" });
+const standVon = (sektion, sich) =>
+  (!sektion ? SEKTION_STAND.OFFEN : sektion === sich ? SEKTION_STAND.AKTIV : SEKTION_STAND.ENTFAELLT);
+
+/** Les lignes d'une section qui ne se remplit pas : les MÊMES numéros et les
+ *  mêmes libellés du gabarit — une ligne absente serait un contrôle supprimé
+ *  en silence —, et dans chaque cellule `entfällt` ou `null` selon l'état.
+ *  Une ligne qui tombe le porte (`entfaellt: true`) : le PDF l'imprime
+ *  atténuée, et jamais en gras. */
+function zeilenOhneInhalt(labels, nummern, stand, mitSollIst) {
+  const w = stand === SEKTION_STAND.ENTFAELLT ? ENTFAELLT : null;
+  const markiert = stand === SEKTION_STAND.ENTFAELLT ? { entfaellt: true } : {};
+  return nummern.map((nr) => (mitSollIst
+    ? { nr, material: labels[nr], soll: w, ist: w, ...markiert }
+    : { nr, position: labels[nr], angabe: w, ...markiert }));
+}
+
+/** A.2.1 — LE PERSONNEL PLANIFIÉ, MIS EN AVANT (Wortlaut 246 : « le materiel
+ *  et le personnel planifier c'est lui qui est mis en exergue »). La ligne
+ *  écrit les fonctions et leur maximum d'un jour, puis renvoie à l'annexe
+ *  qui nomme chacun. Sans Einsatz, elle ne renvoie qu'à l'annexe — et
+ *  l'annexe vide est un manque obligatoire, plus bas. */
+const personalAngabe = (fnMax) =>
+  (fnMax && fnMax.text ? `${fnMax.text} · Personal-Anlage` : "Personal-Anlage");
+
+/** L'état du LN sur les jours de la Checkliste — un ÉTAT, pas un numéro. */
+function lnStand(ln) {
+  if (!ln || !ln.tage.length) return null;
+  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)` : "vollständig";
+}
+
+/** Section A. Les treize lignes existent TOUJOURS. Elle ne se remplit que
+ *  pour un Auftrag de JOSAN (règle ④). */
+function sektionATabellen(bund, mat, offen, stand, fnMax, doku) {
+  if (stand !== SEKTION_STAND.AKTIV) {
+    return {
+      a1: zeilenOhneInhalt(A_LABEL, SEKTION_A.a1, stand, false),
+      a2: zeilenOhneInhalt(A_LABEL, SEKTION_A.a2, stand, false),
+      a3: zeilenOhneInhalt(A_LABEL, SEKTION_A.a3, stand, false),
+      a4: zeilenOhneInhalt(A_LABEL, SEKTION_A.a4, stand, true),
+    };
+  }
   const ap = (bund.ansprech || [])[0] || "";
   const standort = [(bund.namen || [])[0], (bund.adressen || [])[0]].filter(Boolean).join(" · ");
-  const sipla = (bund.siplas || [])[0] || "";
-  const ln = bund.ln;
-  const lnText = !ln || !ln.tage.length ? null
-    : ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)`
-      : "vollständig";
 
-  const a1 = [
-    { nr: "A.1.1", position: A_LABEL["A.1.1"], angabe: null },
-    { nr: "A.1.2", position: A_LABEL["A.1.2"], angabe: null },
-  ];
+  const a1 = SEKTION_A.a1.map((nr) => ({ nr, position: A_LABEL[nr], angabe: null }));
   offen.push(manko("a1", "A.1 Leistungsumfang", false,
     "Die App führt den Leistungsumfang nicht in Metern — von Hand einzutragen, nicht aus dem Material abgeleitet."));
 
   const a2 = [
-    { nr: "A.2.1", position: A_LABEL["A.2.1"], angabe: "Personal-Anlage" },
+    // Le personnel planifié est MIS EN AVANT : le PDF l'imprime en gras.
+    { nr: "A.2.1", position: A_LABEL["A.2.1"], angabe: personalAngabe(fnMax), hervorheben: ["angabe"] },
     { nr: "A.2.2", position: A_LABEL["A.2.2"], angabe: standort || null },
     { nr: "A.2.3", position: A_LABEL["A.2.3"], angabe: ap || null },
   ];
@@ -678,22 +836,14 @@ function sektionATabellen(bund, matNachSorte, offen) {
     "Im Plan ist kein Ansprechpartner der Baustelle hinterlegt; der Dispo-Kontakt von JOSAN gehört nicht hierher."));
 
   const a3 = [
-    { nr: "A.3.1", position: A_LABEL["A.3.1"], angabe: null },
-    { nr: "A.3.2", position: A_LABEL["A.3.2"], angabe: sipla || null },
-    { nr: "A.3.3", position: A_LABEL["A.3.3"], angabe: lnText },
+    { nr: "A.3.1", position: A_LABEL["A.3.1"], angabe: doku.betra },
+    { nr: "A.3.2", position: A_LABEL["A.3.2"], angabe: doku.sipla },
+    { nr: "A.3.3", position: A_LABEL["A.3.3"], angabe: doku.ln },
   ];
-  offen.push(manko("a3", "A.3.1 Betra", false, "Betra-Nummern führt die App nicht."));
-  if (!sipla) offen.push(manko("a3", "A.3.2 Sipla", false,
-    "Keine SiPla-Referenz im Zusatz der Schicht hinterlegt."));
 
-  const a4zeile = (nr, label, sorte) => {
-    const liste = (matNachSorte.A.get(sorte) || []);
-    return { nr, material: label, soll: sollText(liste), ist: null };
-  };
-  const weitere = [...(matNachSorte.A.get(MAT_SORTE.WEITERES) || []),
-    ...(matNachSorte.A.get(MAT_SORTE.ATWS) || []), ...(matNachSorte.A.get(MAT_SORTE.TD) || []),
-    ...(matNachSorte.A.get(MAT_SORTE.SH2) || []), ...(matNachSorte.A.get(MAT_SORTE.EL6) || []),
-    ...(matNachSorte.A.get(MAT_SORTE.ERDUNG) || [])];
+  const a4zeile = (nr, sorte) => ({ nr, material: A_LABEL[nr], soll: sollText(mat.get(sorte) || []), ist: null });
+  const weitere = [MAT_SORTE.WEITERES, MAT_SORTE.ATWS, MAT_SORTE.TD, MAT_SORTE.SH2, MAT_SORTE.EL6, MAT_SORTE.ERDUNG]
+    .flatMap((s) => mat.get(s) || []);
   const gruppiert = new Map();
   for (const m of weitere) {
     const k = txt(m.name);
@@ -702,16 +852,14 @@ function sektionATabellen(bund, matNachSorte, offen) {
   }
   const frei = [...gruppiert.entries()];
   const a4 = [
-    a4zeile("A.4.1", A_LABEL["A.4.1"], MAT_SORTE.FA),
-    a4zeile("A.4.2", A_LABEL["A.4.2"], MAT_SORTE.LA),
+    a4zeile("A.4.1", MAT_SORTE.FA),
+    a4zeile("A.4.2", MAT_SORTE.LA),
     // LA PSA N'A PAS DE QUANTITÉ AU PLAN, ET SA DOTATION NE TIENT PAS DANS LA
     // COLONNE SOLL. Mesuré, pas supposé : `messeDokumentPdf` a signalé un
     // débordement de 100,8 pt dans une colonne de 83,3 — « Qualifikations-
     // nachweis » est insécable. La dotation par fonction part donc dans
     // EINSATZDETAILS, qui est large et dont le `BEZUG` « Material / Leistung »
     // est l'une des deux seules valeurs observées sur les 38 fiches (D3 §3.5).
-    // Y forcer la liste aurait rejoué le n°452 : un texte posé à une place
-    // fixe sans mesure.
     { nr: "A.4.3", material: A_LABEL["A.4.3"], soll: null, ist: null },
     { nr: "A.4.4", material: frei[0] ? frei[0][0] : A_LABEL["A.4.4"], soll: frei[0] ? sollText(frei[0][1]) : null, ist: null },
     { nr: "A.4.5", material: frei[1] ? frei[1][0] : A_LABEL["A.4.5"], soll: frei[1] ? sollText(frei[1][1]) : null, ist: null },
@@ -722,11 +870,6 @@ function sektionATabellen(bund, matNachSorte, offen) {
     offen.push(manko("a4", `Weiteres Material: ${name}`, false,
       "Die Vorlage hat nur zwei freie Materialzeilen (A.4.4, A.4.5); diese Position passt nicht mehr hinein."));
   }
-  if (geplantesMaterial(bund).some((m) => norm(m.artikelId).startsWith("std-lf") || /lf-signal/.test(norm(m.name)))) {
-    offen.push(manko("a4", "A.4.2 LA", false,
-      "Lf-Signalisierung ist im Plan vorhanden; ob « LA » dasselbe meint, ist nicht bestätigt (Disposition)."));
-  }
-  offen.push(manko("a4", PSA_ZEILE_LABEL, false, PSA_ABWEICHUNG));
   // UN SEUL LITTÉRAL, comme le hinweis du gabarit : une phrase coupée en deux
   // entre au dictionnaire amputée, donc fausse dans les quatre autres langues.
   offen.push(manko("a4", "A.4.3 PSA · SOLL", false,
@@ -755,13 +898,20 @@ export function psaSollJeFunktion(bund) {
     .map(([funktion, stuecke]) => ({ funktion, stuecke: [...stuecke].sort() }));
 }
 
-/** Section B. Seize lignes, une seule source possible (B.2.2), et tout le
- *  reste « zu ergänzen » — c'est le constat de D3 §3.3, pas un oubli. */
-function sektionBTabellen(bund, matNachSorte, offen) {
-  const eig = bund.eigentum;
-  const fremd = hatFremdes(eig);
-  const firma = ((eig && eig.firmen) || [])[0] || "";
-  const standort = fremd ? ((bund.namen || [])[0] || "") : "";
+/** Section B. Seize lignes, TOUJOURS. Elle ne se remplit que pour l'Auftrag
+ *  d'une Fremdfirma (règle ④) — et alors TOUT le matériel planifié y entre,
+ *  rangé par sorte : c'est l'Auftrag qui décide, plus la ligne. */
+function sektionBTabellen(bund, mat, offen, stand, auftrag, doku) {
+  if (stand !== SEKTION_STAND.AKTIV) {
+    return {
+      b1: zeilenOhneInhalt(B_LABEL, SEKTION_B.b1, stand, false),
+      b2: zeilenOhneInhalt(B_LABEL, SEKTION_B.b2, stand, false),
+      b3: zeilenOhneInhalt(B_LABEL, SEKTION_B.b3, stand, false),
+      b4: zeilenOhneInhalt(B_LABEL, SEKTION_B.b4, stand, true),
+    };
+  }
+  const firma = txt(auftrag && auftrag.firma);
+  const standort = [(bund.namen || [])[0], (bund.adressen || [])[0]].filter(Boolean).join(" · ");
 
   const b1 = SEKTION_B.b1.map((nr) => ({ nr, position: B_LABEL[nr], angabe: null }));
   const b2 = [
@@ -769,31 +919,43 @@ function sektionBTabellen(bund, matNachSorte, offen) {
     { nr: "B.2.2", position: B_LABEL["B.2.2"], angabe: standort || null },
     { nr: "B.2.3", position: B_LABEL["B.2.3"], angabe: null },
   ];
-  const b3 = SEKTION_B.b3.map((nr) => ({ nr, position: B_LABEL[nr], angabe: null }));
+  const b3 = [
+    { nr: "B.3.1", position: B_LABEL["B.3.1"], angabe: doku.betra },
+    { nr: "B.3.2", position: B_LABEL["B.3.2"], angabe: doku.sipla },
+    { nr: "B.3.3", position: B_LABEL["B.3.3"], angabe: doku.ln },
+  ];
   const sorten = [MAT_SORTE.FA, MAT_SORTE.LA, MAT_SORTE.ATWS, MAT_SORTE.TD,
     MAT_SORTE.SH2, MAT_SORTE.EL6, MAT_SORTE.ERDUNG, MAT_SORTE.PSA];
   const b4 = SEKTION_B.b4.map((nr, i) => ({
-    nr, material: B_LABEL[nr], soll: sollText(matNachSorte.B.get(sorten[i]) || []), ist: null,
+    nr, material: B_LABEL[nr], soll: sollText(mat.get(sorten[i]) || []), ist: null,
   }));
 
-  if (fremd) {
-    if (!firma) {
-      offen.push(manko("b2", "B.2.1 Fremdfirma", true,
-        "Eine Maßnahme dieser Gruppe ist als « nicht von Josan » markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit « Josan » gefüllt."));
-    }
-    offen.push(manko("b1", "B.1 Leistungsumfang der Fremdfirma", false,
-      "Die App führt keine Fremdleistung; die Leistung von A.1 wird nicht hierher kopiert."));
-    offen.push(manko("b2", "B.2.3 Ansprechpartner der Fremdfirma", false,
-      "Das Feld « ap » des Plans ist der Ansprechpartner des Auftraggebers von JOSAN."));
-    offen.push(manko("b3", "B.3 Dokumentation der Fremdfirma", false, "Ohne Quelle in der App."));
+  if (!firma) {
+    offen.push(manko("b2", "B.2.1 Fremdfirma", true,
+      "Eine Maßnahme dieser Gruppe ist als « nicht von Josan » markiert, die Fremdfirma ist aber nicht benannt. Sie wird nicht mit « Josan » gefüllt."));
   }
-  return { b1, b2, b3, b4, fremd };
+  offen.push(manko("b1", "B.1 Leistungsumfang", false,
+    "Die App führt den Leistungsumfang nicht in Metern — von Hand einzutragen, nicht aus dem Material abgeleitet."));
+  offen.push(manko("b2", "B.2.3 Ansprechpartner der Fremdfirma", false,
+    "Das Feld « ap » des Plans ist der Ansprechpartner des Auftraggebers von JOSAN."));
+  // Abschnitt B n'a AUCUNE ligne libre : une position hors des huit sortes
+  // du gabarit n'y entre pas. Elle reste sous EINSATZDETAILS, et la liste le dit.
+  const weitere = [...new Set((mat.get(MAT_SORTE.WEITERES) || []).map((m) => txt(m.name)))];
+  for (const name of weitere) {
+    offen.push(manko("b4", `Weiteres Material: ${name}`, false,
+      "Abschnitt B hat keine freie Materialzeile; diese Position steht unter EINSATZDETAILS."));
+  }
+  return { b1, b2, b3, b4 };
 }
 
 /**
  *  LE BROUILLON COMPLET. Rend ce que `neuesDokument` (ou `neueVersion`)
- *  attend : `{ vorlage, vorlageVersion, akte, baustelle, sids, zeitraum,
- *  felder, tabellen, zuErgaenzen }`, plus `bund` et `hinweise` pour l'écran.
+ *  attend : `{ vorlage, vorlageVersion, akte, anr, baustelle, sids, zeitraum,
+ *  felder, tabellen, zuErgaenzen }`, plus, pour l'écran seulement, `bund`,
+ *  `fnMax`, `personal`, `jahr`, `sektion`, `auftrag`, `firma`, `andereAnrs`.
+ *
+ *  `anr` est L'IDENTITÉ de la Checkliste (Wortlaut 246) : la porte en fait
+ *  une chaîne par A-Nummer, jamais une par grappe.
  *
  *  Rien n'est écrit ici : la porte (`dokumentAblage`) en fait un document.
  */
@@ -803,26 +965,66 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
   const { felder, offen: kopfOffen } = kopfFelder(bund, akte, fnMax);
   offen.push(...kopfOffen);
 
-  // Le matériel, rangé par section puis par sorte. Une ligne sans nom n'est
-  // pas encore une position : elle ne se range nulle part.
-  const matNachSorte = { A: new Map(), B: new Map() };
-  const unsicher = [];
-  for (const m of geplantesMaterial(bund)) {
-    if (!txt(m.name)) continue;
-    const { sektion, sicher } = materialSektion(m, bund.eigentum);
-    const sorte = materialSorte(m);
-    const ziel = matNachSorte[sektion];
-    if (!ziel.has(sorte)) ziel.set(sorte, []);
-    ziel.get(sorte).push(m);
-    if (!sicher) unsicher.push(m);
+  // ⑦ UNE CHECKLISTE, UNE A-NUMMER. Aucune, ou plusieurs : la fiche ne sort pas.
+  const anrs = (bund && bund.anrs) || [];
+  if (!anrs.length) {
+    offen.push(manko("anr", "A-Nummer", true,
+      "Diese Baustelle trägt keine A-Nummer. Eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer — sie wird im Wochenplan am Tag der Schicht eingetragen."));
+  } else if (anrs.length > 1) {
+    offen.push(manko("anr", `A-Nummer (${anrs.join(", ")})`, true,
+      "Diese Auswahl umfasst mehrere A-Nummern. Je A-Nummer entsteht eine eigene Checkliste — die A-Nummer ist zu wählen."));
   }
-  for (const name of [...new Set(unsicher.map((m) => txt(m.name)))]) {
-    offen.push(manko("material", `Zuordnung: ${name}`, false,
-      "Diese Position gehört keinem Artikel des Hauskatalogs, und der Tag sagt nicht, wem das Material gehört. Sie steht vorläufig in Abschnitt A."));
+  const ohneAnr = (bund && bund.ohneAnr) || [];
+  if (ohneAnr.length) {
+    offen.push(manko("anr", `Tage ohne A-Nummer: ${datumsIntervalle(ohneAnr.map((t) => t.dd)).text}`, false,
+      "An diesen Tagen dieser Baustelle steht keine A-Nummer im Wochenplan. Sie gehören zu keiner Checkliste, bis die A-Nummer eingetragen ist."));
   }
 
-  const a = sektionATabellen(bund, matNachSorte, offen);
-  const b = sektionBTabellen(bund, matNachSorte, offen);
+  // ④ LA SECTION, C'EST L'AUFTRAG.
+  const auftrag = auftragSektion(bund && bund.eigentum);
+  if (auftrag.auftrag === AUFTRAG.UNBEKANNT) {
+    offen.push(manko("auftrag", "Eigentum der Maßnahme", true,
+      "Im Schicht-Detail ist nicht festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B ausgefüllt wird — es wird nicht geraten."));
+  } else if (auftrag.auftrag === AUFTRAG.GEMISCHT) {
+    offen.push(manko("auftrag", "Eigentum der Maßnahme", true,
+      "Die Tage dieser A-Nummer widersprechen sich: an einigen ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma. Eine Checkliste gehört zu einem Auftrag — der Widerspruch wird im Schicht-Detail aufgelöst."));
+  }
+
+  // Le matériel PLANIFIÉ, rangé par sorte. Une ligne sans nom n'est pas
+  // encore une position : elle ne se range nulle part.
+  const mat = new Map();
+  for (const m of geplantesMaterial(bund)) {
+    if (!txt(m.name)) continue;
+    const sorte = materialSorte(m);
+    if (!mat.has(sorte)) mat.set(sorte, []);
+    mat.get(sorte).push(m);
+  }
+
+  // La DOKUMENTATION est la même quelle que soit la section : Betra et SiPla
+  // viennent du Schicht-Detail (Wortlaut 247), toutes celles des jours de la
+  // Checkliste, dans l'ordre des jours — une seule aurait tu les autres.
+  const doku = {
+    betra: ((bund && bund.betras) || []).join(", ") || null,
+    sipla: ((bund && bund.siplas) || []).join(", ") || null,
+    ln: lnStand(bund && bund.ln),
+  };
+  const s = auftrag.sektion;
+  if (!doku.betra) {
+    offen.push(manko("betra", s ? `${s}.3.1 Betra` : "Betra", false,
+      "Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht dieser A-Nummer eingetragen."));
+  }
+  if (!doku.sipla) {
+    offen.push(manko("sipla", s ? `${s}.3.2 Sipla` : "Sipla", false,
+      "Keine SiPla-Referenz im Zusatz der Schicht hinterlegt."));
+  }
+  if (s && geplantesMaterial(bund).some((m) => norm(m.artikelId).startsWith("std-lf") || /lf-signal/.test(norm(m.name)))) {
+    offen.push(manko(s === "A" ? "a4" : "b4", `${s}.4.2 LA`, false,
+      "Lf-Signalisierung ist im Plan vorhanden; ob « LA » dasselbe meint, ist nicht bestätigt (Disposition)."));
+  }
+  if (s) offen.push(manko(s === "A" ? "a4" : "b4", PSA_ZEILE_LABEL, false, PSA_ABWEICHUNG));
+
+  const a = sektionATabellen(bund, mat, offen, standVon(s, "A"), fnMax, doku);
+  const b = sektionBTabellen(bund, mat, offen, standVon(s, "B"), auftrag, doku);
   const personal = personalAnlage(bund);
   if (!personal.length) {
     offen.push(manko("personal", "Personal-Anlage", true,
@@ -841,11 +1043,12 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
   }
 
-  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((s) => s.von.getFullYear()));
+  const jahre = new Set((personal.flatMap((p) => p.spannen)).map((x) => x.von.getFullYear()));
   return {
     vorlage: CHECKLISTE_VORLAGE,
     vorlageVersion: CHECKLISTE_VORLAGE_VERSION,
     akte: txt(akte) || null,
+    anr: anrs.length === 1 ? anrs[0] : null,
     // La clé du Kasten sert à RETROUVER le document dans le dossier du
     // chantier ; l'identité, ce sont l'`id` et la `wurzel` (F4). On pose le
     // premier Kasten de la grappe : la fiche vit dans le dossier où elle est née.
@@ -867,7 +1070,9 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
     },
     zuErgaenzen: offen,
     // Pour l'écran, jamais pour le PDF.
-    bund, fnMax, personal, jahr: jahre.size === 1 ? [...jahre][0] : null, fremd: b.fremd,
+    bund, fnMax, personal, jahr: jahre.size === 1 ? [...jahre][0] : null,
+    sektion: s, auftrag: auftrag.auftrag, firma: auftrag.firma, fremd: s === "B",
+    andereAnrs: (bund && bund.andereAnrs) || [],
   };
 }
 
@@ -932,7 +1137,9 @@ const posSpalten = (wertLabel) => [
 const matSpalten = [
   { feld: "nr", label: "Material", gewicht: 1 },
   { feld: "material", label: "", gewicht: 4.4 },
-  { feld: "soll", label: "SOLL", gewicht: 1.6, ausrichtung: "right" },
+  // Le SOLL vient du Wochenplan et il est MIS EN AVANT (Wortlaut 246) : le
+  // moteur l'imprime en gras dès qu'il porte une valeur — jamais « zu ergänzen ».
+  { feld: "soll", label: "SOLL", gewicht: 1.6, ausrichtung: "right", hervorheben: true },
   { feld: "ist", label: "IST", gewicht: 1.6, ausrichtung: "right" },
   OK_SPALTE,
 ];
@@ -971,8 +1178,9 @@ export function checklisteGabarit(jahr = null) {
       // langues, et personne ne l'aurait vu.
       { art: "hinweis", text: CHECKLISTE_KASTEN_HINWEIS },
       { art: "tabelle", titel: "PERSONAL-ANLAGE", tabelle: "personal", spalten: [
-        { feld: "funktion", label: "Funktion", gewicht: 2 },
-        { feld: "mitarbeiter", label: "Mitarbeiter", gewicht: 2.6 },
+        // Le personnel planifié, mis en avant comme le matériel (Wortlaut 246).
+        { feld: "funktion", label: "Funktion", gewicht: 2, hervorheben: true },
+        { feld: "mitarbeiter", label: "Mitarbeiter", gewicht: 2.6, hervorheben: true },
         { feld: "einsatzdatum", label: jahr ? `Einsatzdatum ${jahr}` : "Einsatzdatum", gewicht: 3.4 },
         { feld: "uhrzeit", label: "Uhrzeit", gewicht: 1.8 },
         { feld: "anz", label: "Anz.", gewicht: 0.7, ausrichtung: "right" },

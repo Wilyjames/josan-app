@@ -152,8 +152,8 @@ export default function DokumentAnsicht({
   const abschnitte = G.abschnitte || [];
 
   return (
-    <div className="dka" data-testid="dokument-ansicht">
-      <div className="dka-kopf">
+    <div className="dka" data-testid="dokument-ansicht" data-anker="dokument.schirm">
+      <div className="dka-kopf" data-anker="dokument.kopf">
         <div className="dka-titel">
           <b>{tt(G.titel)}</b>
           <span className={"wchip " + chipVon(d.zustand)} data-testid="dka-zustand">{tt(d.zustand)}</span>
@@ -165,33 +165,34 @@ export default function DokumentAnsicht({
           {d.erstelltAm && <span>{berlinDatum(d.erstelltAm)}</span>}
         </div>
         {onSchliessen &&
-          <button className="dka-x" onClick={() => onSchliessen()} aria-label={tt("Schließen")}>{tt("×")}</button>}
+          <button className="dka-x" onClick={() => onSchliessen()} data-anker="dokument.schliessen"
+            aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>}
       </div>
 
       {refusText &&
-        <div className="dka-refus" role="alert" data-testid="dka-refus">{tt(refusText)}</div>}
+        <div className="dka-refus" role="alert" data-testid="dka-refus" data-anker="dokument.refus">{tt(refusText)}</div>}
 
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
-      <div className="dka-akt">
+      <div className="dka-akt" data-anker="dokument.aktionen">
         <button className="btn-ghost" disabled={laeuft} onClick={exportieren}
-          data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>
+          data-anker="dokument.pdf" data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>
         <button className="btn-ghost" disabled={laeuft} onClick={drucken}
-          data-testid="dka-drucken">🖨 {tt("Drucken")}</button>
+          data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
-          <button className="btn-ghost" disabled={laeuft} data-testid="dka-senden"
+          <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
             📨 {tt("Versenden")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
-          <button className="btn-prim" disabled={laeuft} data-testid="dka-unterschrieben"
+          <button className="btn-prim" disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
             onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, tt("Rückgabe als unterschrieben anerkennen"))}>
             ✓ {tt("Als unterschrieben anerkennen")}</button>}
         {darfSchreiben && d.zustand === Z_GESENDET &&
-          <button className="btn-ghost" disabled={laeuft} data-testid="dka-abgelehnt"
+          <button className="btn-ghost" disabled={laeuft} data-anker="dokument.abgelehnt" data-testid="dka-abgelehnt"
             onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
             ✕ {tt("Ablehnung erfassen")}</button>}
         {darfSchreiben && eingefroren &&
-          <button className="btn-ghost" disabled={laeuft} data-testid="dka-neue-version"
+          <button className="btn-ghost" disabled={laeuft} data-anker="dokument.neue-version" data-testid="dka-neue-version"
             onClick={neueVersion}>＋ {tt("Neue Version anlegen")}</button>}
       </div>
 
@@ -202,7 +203,7 @@ export default function DokumentAnsicht({
 
       {/* ---- ce qu'il manque, AVANT l'aperçu : on ne découvre pas un trou
               après avoir lu deux pages ---- */}
-      <section className="dka-block">
+      <section className="dka-block" data-anker="dokument.offen">
         <h4>{tt("Noch zu ergänzen")}{offen.length ? " · " + offen.length : ""}</h4>
         {!offen.length &&
           <p className="dka-leer">{tt("Nichts offen — alle Angaben dieser Vorlage sind belegt.")}</p>}
@@ -221,7 +222,7 @@ export default function DokumentAnsicht({
       </section>
 
       {/* ---- l'aperçu ---- */}
-      <section className="dka-block">
+      <section className="dka-block" data-anker="dokument.vorschau">
         <h4>{tt("Vorschau")}</h4>
         {!!kopfZellen.length &&
           <div className="dka-gitter" data-testid="dka-kopf">
@@ -307,7 +308,7 @@ export default function DokumentAnsicht({
       </section>
 
       {/* ---- le retour signé, et son rapprochement ---- */}
-      <section className="dka-block">
+      <section className="dka-block" data-anker="dokument.rueckgabe">
         <h4>{tt("Unterschriebene Rückgabe")}</h4>
         {hatRueckgabe &&
           <div className="dka-rueck" data-testid="dka-rueckgabe">
@@ -323,7 +324,7 @@ export default function DokumentAnsicht({
           <p className="dka-leer">{tt("Noch keine Rückgabe hinterlegt. Die App erzeugt keine Unterschrift — die unterschriebene Datei wird hier abgelegt.")}</p>}
         {darfSchreiben && !eingefroren &&
           <>
-            <button className="btn-ghost dka-upload" disabled={laeuft} data-testid="dka-rueckgabe-waehlen"
+            <button className="btn-ghost dka-upload" disabled={laeuft} data-anker="dokument.rueckgabe-waehlen" data-testid="dka-rueckgabe-waehlen"
               onClick={() => dateiRef.current && dateiRef.current.click()}>
               📎 {tt("Unterschriebene Datei hinterlegen")}</button>
             <input ref={dateiRef} type="file" className="dka-datei" onChange={dateiGewaehlt}
@@ -334,13 +335,13 @@ export default function DokumentAnsicht({
       </section>
 
       {/* ---- les versions chaînées ---- */}
-      <section className="dka-block">
+      <section className="dka-block" data-anker="dokument.versionen">
         <h4>{tt("Versionen")}</h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
           {(kette.length ? kette : [d]).map((v) => (
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
               <button className="dka-v-btn" onClick={() => onVersion && onVersion(v.id)}
-                data-testid={"dka-version-" + v.version}>
+                data-anker="dokument.version-oeffnen" data-testid={"dka-version-" + v.version}>
                 <b>{tt("Version")} {v.version}</b>
                 <span className={"wchip " + chipVon(v.zustand)}>{tt(v.zustand)}</span>
                 {v.erstelltAm && <span className="dka-e-grund">{berlinDatum(v.erstelltAm)}</span>}
@@ -353,7 +354,7 @@ export default function DokumentAnsicht({
 
       {/* ---- la trace des états, pour que rien ne s'explique tout seul ---- */}
       {!!(d.verlauf || []).length &&
-        <section className="dka-block">
+        <section className="dka-block" data-anker="dokument.verlauf">
           <h4>{tt("Verlauf dieses Dokuments")}</h4>
           <ul className="dka-liste">
             {d.verlauf.map((s, i) => (

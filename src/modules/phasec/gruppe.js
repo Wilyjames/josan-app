@@ -30,13 +30,30 @@ export function gruppeAusBaustelleKey(weeks, baustelleKey) {
     baustelle: kasten.title, namen: [], anrs: kasten.anrs || [], pnrs: kasten.pnrs || [],
   }));
   if (!ziel.size) return null;
-  // 29.09.2026 — LA GRAPPE N'ÉTAIT JAMAIS TROUVÉE. `baustellenRegister` rend
-  // une LISTE de groupes `{ kunde, eintraege }` (un par Kunde). Ce fichier
-  // lisait `reg.eintraege` sur cette liste : un champ absent, replié sur
-  // `[]`, donc aucune grappe, jamais, pour aucun Kasten. La Checkliste de la
-  // phase C disait « keine Akte », l'écran Akte ne rassemblait rien, la
-  // Kontrolle recevait `akte: null`, et aucune erreur ne l'avait dit. On lit
-  // la liste telle qu'elle est.
+  // ------------------------------------------------------------
+  //  29.09.2026 · P2 — `baustellenRegister` NE REND PAS D'OBJET À
+  //  `eintraege`. Il rend un TABLEAU de groupes, un par Kunde, chacun
+  //  portant SES `eintraege` (logic.js l.470 : « [...jeKunde.entries()]
+  //  .map(([kunde, eintraege]) => ({ kunde, eintraege })) »). Lire
+  //  `reg.eintraege` sur un tableau rend `undefined` ; le `|| []` qui
+  //  suivait le rattrapait en silence, et cette fonction rendait `null`
+  //  POUR TOUTE BAUSTELLE, TOUJOURS.
+  //
+  //  Ce n'était pas une erreur : c'était un contrôle éteint — le garde-fou
+  //  `x || []` sur un champ absent, dans sa forme la plus discrète. Quatre
+  //  écrans en vivaient : la Checkliste retombait sur « Zu dieser Baustelle
+  //  gibt es keine Akte », la Kontrolle préparait toujours sans numéro
+  //  d'AKTE, et la LNW-Vorbereitung ne s'ouvrait JAMAIS sur un chantier.
+  //  `lib/checkliste.js` l.914 lit la même fonction correctement, par
+  //  `flatMap` — les deux lectures ne pouvaient pas être justes ensemble.
+  //
+  //  On aplatit donc les groupes. Un registre qui ne serait pas un tableau
+  //  rend une liste vide, et non une exception : la forme est vérifiée,
+  //  pas supposée.
+  // ------------------------------------------------------------
+  //  Les deux fenêtres ont trouvé ce défaut le même jour (P2, et 49bfc2b6) :
+  //  la fusion garde ce récit et la lecture qui VÉRIFIE chaque groupe — un
+  //  `eintraege` absent ou d'une autre forme ne passe pas par un `|| []`.
   const reg = baustellenRegister({ weeks: weeks || [] });
   const eintraege = (Array.isArray(reg) ? reg : [])
     .flatMap((g) => (g && Array.isArray(g.eintraege) ? g.eintraege : []));

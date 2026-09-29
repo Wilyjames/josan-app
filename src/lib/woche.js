@@ -341,6 +341,11 @@ export function zusatzNormalisieren(z) {
   }
   const eig = eigentumNormalisieren(z.eigentum); if (eig) out.eigentum = eig;
   const ein = einweisungNormalisieren(z.einweisung); if (ein) out.einweisung = ein;
+  // 29.09.2026 · Wortlaut 247 — la Betra de la Baustelle se saisit au Schicht-
+  // Detail comme la SiPla. Un champ que cette porte ne nomme pas DISPARAÎT à
+  // la première sauvegarde de la semaine (le banc f1-die-betra-steht-im-
+  // schicht-detail fait l'aller-retour par packWeek et unpackWeek).
+  zSetzen(out, "betra", clean(z.betra));
   for (const f of ["artDerArbeit", "sipla", "unterlagen"]) zSetzen(out, f, clean(z[f]));
   return Object.keys(out).length ? out : null;
 }

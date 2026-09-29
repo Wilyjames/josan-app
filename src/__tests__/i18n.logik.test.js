@@ -65,11 +65,28 @@ const istSaatWerkzeug = (f) => SAAT_DATEIEN.some((n) => String(f).endsWith(n));
 // vit dans `lib/lnw.js` ou `lib/kunden.js` et reste sous ce banc.
 const VORDRUCK_DATEIEN = ["lnwVordruck.js"];
 const istFremderVordruck = (f) => VORDRUCK_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE REGISTRE DES ANCRES DE LA PHASE C — 29.09.2026, mesuré à la fusion de P2.
+//
+// `modules/phasec/anker.js` est la liste des PRISES que les recettes du
+// registre F7 visent (clause 232) : un nom d'écran, une zone, une étape de
+// recette — écrits EN FRANÇAIS, pour le banc et pour qui lit le registre.
+// Aucun de ces textes ne passe par `tt()`, aucun n'est peint : l'écran peint
+// l'ancre `data-anker`, jamais sa description. Le banc les prenait pour des
+// libellés allemands (« LNW-Vorbereitung (onglet) », « L'hôte des panneaux de
+// la phase C ») parce que sa règle attrape toute clé minuscule suivie d'une
+// chaîne. Les traduire en cinq langues n'aurait rien protégé.
+//
+// Étroite comme les deux autres : UN fichier, nommé avec son dossier — un
+// autre « anker.js » de la maison resterait sous ce banc.
+const REGISTRE_DATEIEN = [path.join("phasec", "anker.js")];
+const istAnkerRegister = (f) => REGISTRE_DATEIEN.some((n) => String(f).endsWith(n));
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
-    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f) ? [f] : [];
+    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f)
+      && !istAnkerRegister(f) ? [f] : [];
   });
 }
 

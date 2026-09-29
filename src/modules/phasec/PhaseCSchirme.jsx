@@ -19,7 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
@@ -34,7 +34,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, gruppenKaesten, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -112,6 +112,28 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     () => (ziel && ziel.baustelleKey ? gruppeAusBaustelleKey(weeks, ziel.baustelleKey) : null),
     [weeks, ziel]);
 
+  // 29.09.2026 · Wortlaut 246 — UNE CHECKLISTE PAR A-NUMMER. « le checkliste
+  // ne se fait que sur un chantier qui a un A-Nummer unique ». La grappe se
+  // forme aussi par le NOM : elle peut porter plusieurs A-Nummern, donc
+  // plusieurs Baustellen. L'A-Nummer de la Checkliste est celle que le geste
+  // désigne sans ambiguïté (le jour de la Schicht, sinon l'unique du Kasten ou
+  // de la grappe) ; sinon, l'humain choisit — et rien n'est choisi pour lui.
+  // Le choix ne vaut que pour CE panneau : un autre descripteur le remet à zéro.
+  const [anrWahl, setAnrWahl] = useState(null);
+  const zielKennung = ziel
+    ? [ziel.schirm, ziel.baustelleKey || "", ziel.tag === null || ziel.tag === undefined ? "" : ziel.tag].join("|")
+    : "";
+  const anrAuswahl = useMemo(
+    () => (schirm === PHASEC_SCHIRME.CHECKLISTE && gruppe
+      ? checklisteAnrWahl(weeks, gruppe, { baustelleKey: ziel.baustelleKey, tag: ziel.tag })
+      : null),
+    [schirm, gruppe, weeks, ziel]);
+  const gewaehlteAnr = (anrWahl && anrWahl.fuer === zielKennung && anrWahl.anr)
+    || (anrAuswahl && anrAuswahl.vorgabe) || null;
+  const checklistenGruppe = useMemo(
+    () => (gruppe && gewaehlteAnr ? { ...gruppe, nurAnr: gewaehlteAnr } : null),
+    [gruppe, gewaehlteAnr]);
+
   const dokument = useMemo(() => {
     if (!ziel || !ziel.dokumentId || alleDok === null) return null;
     return alleDok.find((d) => d && d.id === ziel.dokumentId) || null;
@@ -139,12 +161,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // la porte du registre (`aktenRepository.konsolidieren`), qui tire le numéro
   // au compteur de la maison et invalide la racine « akten » : la Checkliste
   // se relit et montre le numéro. Trois choses se règlent ICI :
-  //   · le droit est celui de la porte, `projekte` ; sans lui, le geste n'est
-  //     pas offert (la Checkliste ne montre le bouton que si on le lui passe) ;
+  //   · le droit est celui de la porte, le domaine `akte`, ouvert aux
+  //     quatorze profils sur décision de Wilfrid (« le bouton doit s'afficher
+  //     pour tout le monde », 29.09, roles.js) ; sans lui, le geste n'est pas
+  //     offert (la Checkliste ne montre le bouton que si on le lui passe) ;
   //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
   //     et le refus se disent donc ici, par le toast, jamais en silence ;
   //   · un second clic pendant l'écriture ne part pas.
-  const kannAkteAnlegen = darfSchreiben("projekte", drole, schreibRechte);
+  const kannAkteAnlegen = darfSchreiben("akte", drole, schreibRechte);
   const akteLaeuft = useRef(false);
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;
@@ -166,23 +190,94 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       .finally(() => { akteLaeuft.current = false; });
   };
 
+  // 29.09.2026 — LE SECOND GESTE DE LA CHECKLISTE, BRANCHÉ (« fais le
+  // câblage », Wilfrid). « Entwurf in das Baustellen-Postfach legen » /
+  // « Neue Version aus dem aktuellen Plan erzeugen » n'avait, lui non plus,
+  // aucun fil. Il passe `dokumentAblage.nachfuehren`, qui tient UNE
+  // Checkliste par dossier (Wortlaut 235) : la chaîne est ouverte si elle
+  // n'existe pas, une version neuve se relie si le plan a changé, et rien
+  // n'est écrit si rien n'a changé. Le droit est celui de la porte des
+  // documents, `dateien`.
+  //
+  // LA CHAÎNE DE CETTE CHECKLISTE, ET ELLE SEULE. L'intégration C5 passait à
+  // la Checkliste TOUS les documents de la maison : elle listait comme ses
+  // versions les pièces des autres chantiers, et son bouton disait « nouvelle
+  // version » dès qu'un document existait n'importe où. Elle reçoit ici les
+  // seules pièces de son modèle, rattachées à son numéro d'AKTE ou à l'un des
+  // Kästen de sa grappe. `null` tant que rien n'est lu (n°450).
+  const kannEntwurfLegen = kannSchreiben;
+  const checklistenKaesten = useMemo(
+    () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
+    [weeks, gruppe]);
+  const checklistenKette = useMemo(() => {
+    if (!gruppe || !gewaehlteAnr || alleDok === null) return null;
+    const a = aktenRegister ? checklisteAbgleich(aktenRegister, gruppe, projekte).akte : null;
+    const nummer = a ? a.nummer : "";
+    const kaesten = new Set(checklistenKaesten);
+    // …et de CETTE A-Nummer : deux A-Nummern d'une même AKTE font deux chaînes.
+    const nr = clean(gewaehlteAnr).toLowerCase();
+    return alleDok
+      .filter((d) => d && d.vorlage === CHECKLISTE_VORLAGE && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+        && clean(d.anr).toLowerCase() === nr)
+      .sort((x, y) => (x.version || 1) - (y.version || 1));
+  }, [gruppe, gewaehlteAnr, alleDok, aktenRegister, projekte, checklistenKaesten]);
+  const entwurfLaeuft = useRef(false);
+  const entwurfLegen = (entwurf, akte) => {
+    if (entwurfLaeuft.current || !entwurf) return;
+    entwurfLaeuft.current = true;
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    dokumentAblage.nachfuehren({
+      ...entwurf, akte: entwurf.akte || (akte && akte.nummer) || null,
+      baustellen: checklistenKaesten, von: akteur, grund: "Aus dem aktuellen Plan neu erzeugt",
+    })
+      .then((r) => {
+        if (r && r.refus) sag(tt(r.refus.text), "err");
+        else if (r.art === "unveraendert") sag(tt("Keine Änderung seit der letzten Version — nichts neu erzeugt."));
+        else if (r.art === "neue_version") sag(`${tt("Neue Version der Checkliste angelegt")}: ${tt("Version")} ${r.dokument.version}`);
+        else sag(tt("Checkliste im Baustellen-Postfach abgelegt."));
+      })
+      .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
+      .finally(() => { entwurfLaeuft.current = false; });
+  };
+
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
   // tout seul, et il n'affiche pas un vide muet.
-  const leer = (text) => (
-    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}>
-      <div className="phc-panel">
-        <div className="empty">{text}</div>
-        <button type="button" className="phc-x" onClick={zu} aria-label={tt("Schließen")}>{tt("×")}</button>
+  //
+  // 29.09.2026 · P2 — UN ÉTAT VIDE PORTE SON MOTIF ET UN GESTE. Il n'en
+  // portait aucun des deux : une phrase seule au milieu d'une boîte sans
+  // surface, et rien à faire ensuite que de deviner que le voile se ferme au
+  // clic. Le langage de la maison veut trois pièces : ce qui manque
+  // (`.empty`), POURQUOI ça manque (`.empty-grund`), et le geste qui sort de
+  // là (`.empty-tat`). Le voile se ferme aussi au clic à côté, comme le
+  // panneau plein — deux portes de sortie qui ne se contredisent pas.
+  const leer = (text, grund = "") => (
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
+      data-anker="phasec.voile"
+      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      <div className="phc-panel" data-anker="phasec.panel">
+        <div className="empty phc-leer" data-anker="phasec.leer">
+          {text}
+          {grund ? <span className="empty-grund">{grund}</span> : null}
+          <button type="button" className="btn-ghost empty-tat" onClick={zu}
+            data-anker="phasec.leer-schliessen"
+            title={tt("Schließen")}>{tt("Schließen")}</button>
+        </div>
+        <button type="button" className="phc-x" onClick={zu} data-anker="phasec.schliessen"
+          aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>
       </div>
     </div>
   );
 
   let inhalt = null;
   if (schirm === PHASEC_SCHIRME.DOKUMENT) {
-    if (alleDok === null) return leer(tt("Wird geladen — noch nichts gelesen."));
-    if (!dokument) return leer(tt("Dieses Dokument gibt es nicht mehr."));
+    if (alleDok === null) return leer(
+      tt("Wird geladen — noch nichts gelesen."),
+      tt("Die Dokumentenablage antwortet noch. Nichts ist leer — es ist nur noch nichts gelesen."));
+    if (!dokument) return leer(
+      tt("Dieses Dokument gibt es nicht mehr."),
+      tt("Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt."));
     inhalt = (
       <DokumentAnsicht
         dokument={dokument} kette={kette} gabarit={dokument.gabarit || null}
@@ -198,22 +293,72 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   } else if (schirm === PHASEC_SCHIRME.AKTE) {
     inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} />;
   } else if (schirm === PHASEC_SCHIRME.CHECKLISTE) {
-    if (!gruppe) return leer(tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."));
+    if (!gruppe) return leer(
+      tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."),
+      tt("Die Baustelle steht in keinem Plan dieser Wochen, oder ihr Schlüssel hat sich geändert."));
+    // Sans A-Nummer, pas de Checkliste : le panneau le dit, avec l'endroit où
+    // la saisir — il n'ouvre pas une fiche qui ne pourrait jamais sortir.
+    if (!anrAuswahl || !anrAuswahl.anrs.length) return leer(
+      tt("Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer."),
+      tt("Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen."));
+    const anrWaehlbar = anrAuswahl.anrs.length > 1;
     inhalt = (
-      <Checkliste
-        weeks={weeks} gruppe={gruppe}
-        aktenRegister={aktenRegister} projekte={projekte}
-        dokumente={alleDok} darfSchreiben={kannSchreiben}
-        onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
-        /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
-           `setZiel` direct : une seconde entrée aurait échappé au contrôle
-           du descripteur, et un id vide aurait ouvert un panneau muet. */
-        onDokumentOeffnen={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
-        onSchliessen={zu}
-      />
+      <>
+        {anrWaehlbar && (
+          <div className="phc-anr" role="group" aria-label={tt("A-Nummer der Checkliste")} data-anker="phasec.anr-wahl">
+            <div className="phc-anr-t">
+              {gewaehlteAnr
+                ? tt("Diese Baustelle trägt mehrere A-Nummern — je A-Nummer eine Checkliste.")
+                : tt("Diese Baustelle trägt mehrere A-Nummern. Eine Checkliste gehört zu genau einer — bitte wählen.")}
+            </div>
+            <div className="phc-anr-l">
+              {anrAuswahl.anrs.map((a) => (
+                <button key={a.anr} type="button" data-anker="phasec.anr-waehlen"
+                  className={"chip-pick" + (a.anr === gewaehlteAnr ? " on" : "")}
+                  aria-pressed={a.anr === gewaehlteAnr ? "true" : "false"}
+                  title={`${tt("Checkliste für")} ${a.anr} · ${a.text}`}
+                  onClick={() => setAnrWahl({ fuer: zielKennung, anr: a.anr })}>
+                  <b>{a.anr}</b> <span>{a.text}</span>
+                </button>
+              ))}
+            </div>
+            {/* Tant qu'aucune A-Nummer n'est choisie, la Checkliste n'est pas là,
+                ni son bouton de fermeture : le choix porte donc le sien. */}
+            {!checklistenGruppe && (
+              <button type="button" className="phc-x" onClick={zu} data-anker="phasec.schliessen"
+                aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>
+            )}
+          </div>
+        )}
+        {checklistenGruppe && (
+          <Checkliste
+            weeks={weeks} gruppe={checklistenGruppe}
+            aktenRegister={aktenRegister} projekte={projekte}
+            /* `darfSchreiben` ne montre un geste que si on le lui PASSE (lignes
+               « darfSchreiben && onAkteAnlegen », « darfSchreiben &&
+               onEntwurfSpeichern ») : chaque geste est donc passé sous SON droit,
+               et `darfSchreiben` dit « au moins un geste ». Ainsi le bouton
+               « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
+               Postfach pour qui écrit les documents. */
+            dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen}
+            onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
+            onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}
+            /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
+               `setZiel` direct : une seconde entrée aurait échappé au contrôle
+               du descripteur, et un id vide aurait ouvert un panneau muet. La
+               Checkliste passe le DOCUMENT entier (Checkliste.jsx, liste des
+               versions) : la porte en recevait « [object Object] » et l'écran
+               disait « Dieses Dokument gibt es nicht mehr ». On passe son id. */
+            onDokumentOeffnen={(d) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: d && typeof d === "object" ? d.id : d })}
+            onSchliessen={zu}
+          />
+        )}
+      </>
     );
   } else if (schirm === PHASEC_SCHIRME.KONTROLLE) {
-    if (!week || !kasten) return leer(tt("Diese Baustelle gibt es in diesem Plan nicht mehr."));
+    if (!week || !kasten) return leer(
+      tt("Diese Baustelle gibt es in diesem Plan nicht mehr."),
+      tt("Der Plan wurde geändert, während dieses Fenster offen war."));
     inhalt = (
       <KontrolleVorbereiten
         week={week} bi={kasten.bi} startTag={ziel.tag}
@@ -232,8 +377,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
 
   return (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
+      data-anker="phasec.voile"
       onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
-      <div className="phc-panel">{inhalt}</div>
+      <div className="phc-panel" data-anker="phasec.panel">{inhalt}</div>
     </div>
   );
 }

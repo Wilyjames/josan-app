@@ -938,7 +938,9 @@ function zusatzFusionieren(bestehend, importiert) {
   // celle de la maison passe telle quelle.
   if (a && a.einweisung) out.einweisung = { ...a.einweisung };
   else if (b && b.einweisung) out.einweisung = { ...b.einweisung };
-  for (const feld of ["artDerArbeit", "sipla", "unterlagen"]) {
+  // « betra » (Wortlaut 247) : sans lui, un réimport effaçait la Betra saisie
+  // à la main au Schicht-Detail — la fusion ne garde que ce qu'elle nomme.
+  for (const feld of ["artDerArbeit", "betra", "sipla", "unterlagen"]) {
     const v = (a && a[feld]) || (b && b[feld]) || "";
     if (v) out[feld] = v;
   }

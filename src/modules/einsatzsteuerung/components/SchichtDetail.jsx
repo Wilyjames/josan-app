@@ -229,7 +229,9 @@ export default function SchichtDetail({
           title={baustelleKey
             ? tt("Baustellen-Checkliste dieser Akte öffnen")
             : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
-          onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE)}>{tt("Checkliste")}</button>
+          /* Le JOUR voyage avec le geste (Wortlaut 246) : la Checkliste s'ouvre
+             sur l'A-Nummer de CETTE Schicht, sans la faire choisir. */
+          onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE, { tag: Number(tag) })}>{tt("Checkliste")}</button>
         <button type="button" className="sd-mehr" disabled={!baustelleKey}
           title={baustelleKey
             ? tt("Baustellenkontrolle für diese Schicht vorbereiten")
@@ -473,6 +475,20 @@ export default function SchichtDetail({
                 onChange={(e) => aendern(() => textFeldSetzen(zed, feld, e.target.value))} />}
           </div>
         ))}
+        {/* 29.09.2026 · Wortlaut 247 — « le betra doit tjrs ce prendre dans
+            schicht detail ». Betra et SiPla sont ceux de la BAUSTELLE : saisis
+            à une Schicht, la Checkliste les reprend pour tous les jours de la
+            même A-Nummer, et la phrase le dit à qui saisit. La ligne porte la
+            même ancre que ses trois voisines (liste de P1). */}
+        <div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
+        <div className="sd-zeile" data-anker="schicht-detail.arbeit.feld" data-feld="betra">
+          <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
+          {lesen
+            ? <span className="sd-wert">{zed.betra || tt("noch einzutragen")}</span>
+            : <input className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
+              placeholder={tt("noch einzutragen")}
+              onChange={(e) => aendern(() => textFeldSetzen(zed, "betra", e.target.value))} />}
+        </div>
       </div>
 
       {/* ---------------- BEMERKUNGEN ---------------- */}
