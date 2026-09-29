@@ -278,6 +278,16 @@ export default function KontrolleVorbereiten({
       <div className="kvb-akt">
         {darfSchreiben &&
           <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus}
+            /* 29.09.2026 · C5 — CE BOUTON REFUSAIT SANS DIRE POURQUOI. Le
+               motif était bien À L'ÉCRAN (`kvb-noch-nichts`, l.239), mais pas
+               SUR LE BOUTON : qui survole le geste grisé n'obtient rien, et
+               qui l'a grisé reste à deviner. La règle du 09.08 veut le motif
+               AU POINT DE REFUS ; le banc `audit-knopf-ohne-grund` l'a mesuré
+               à la fusion des quatre livraisons de la phase C. Deux causes,
+               deux phrases — « ça travaille » n'est pas « il manque ceci ». */
+            title={vorbereitung.refus
+              ? tt(vorbereitung.refus.text)
+              : laeuft ? tt("Wird gerade vorbereitet …") : ""}
             data-testid="kvb-vorbereiten" onClick={vorbereiten}>
             📋 {tt("Kontrollbogen vorbereiten")}
           </button>}

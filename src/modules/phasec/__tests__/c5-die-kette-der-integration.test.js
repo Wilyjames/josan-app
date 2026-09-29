@@ -1,0 +1,317 @@
+// ============================================================
+//  BANC C5 · SECOND ÉTAGE (CHAÎNE) — L'INTÉGRATION DE LA PHASE C.
+//  29.09.2026, mission C5 (Wortlaut 219, phase C ; sections 4A, 4B, 5, 7).
+//
+//  ============================================================
+//  UN BANC N'EST PAS UN NAVIGATEUR, ET CE BANC LE DIT.
+//
+//  Le dépôt n'a ni jsdom ni @testing-library : aucun composant ne se rend
+//  ici. Ce banc fait ce que la maison fait déjà pour la cascade et pour les
+//  quatre livraisons de la phase C — il PINCE la règle dans la source et la
+//  CROISE avec ce qui doit la déclencher. C'est un fait mécanique
+//  vérifiable sans navigateur.
+//
+//  CE QU'IL MESURE VRAIMENT : que le FIL EXISTE. La leçon du 24.09 dit la
+//  chose à l'envers — « la règle était juste, mais rien ne l'appelait quand
+//  le fait arrivait ». C'est exactement le risque d'une mission
+//  d'intégration : cinq écrans parfaits, une porte parfaite, et aucun
+//  bouton qui la franchisse. Chaque assertion ci-dessous nomme UN fil et
+//  vérifie ses deux bouts.
+//
+//  CE QU'IL NE PROUVE PAS, et qui reste dû à une sonde d'écran : que le
+//  panneau s'ouvre vraiment au clic, qu'il tombe dans l'écran à 375 px, et
+//  qu'aucune règle d'un autre fichier n'écrase les siennes. Écrire « PASS ·
+//  écran vérifié » d'après ce banc serait un faux vert de plus.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { describe, it, expect } from "vitest";
+import { css } from "../../../styles.js";
+import auto from "../../../i18n.auto.js";
+import { PHASEC_SCHIRME, PHASEC_REFUS_TEXT } from "../../../lib/phasec.js";
+
+const SRC = path.resolve(process.cwd(), "src");
+const lire = (rel) => fs.readFileSync(path.join(SRC, rel), "utf8");
+
+const APP = lire("legacy/App.jsx");
+const TOR = lire("modules/phasec/PhaseCTor.jsx");
+const HOTE = lire("modules/phasec/PhaseCSchirme.jsx");
+const AKTE = lire("modules/projekte/components/AkteAnsicht.jsx");
+const POSTFACH = lire("modules/dateien/components/BaustellenPostfach.jsx");
+const DATENCENTER = lire("modules/datencenter/components/DatencenterView.jsx");
+const SCHICHT = lire("modules/einsatzsteuerung/components/SchichtDetail.jsx");
+const LNW_TAB = lire("modules/ln/components/LnwTab.jsx");
+const LN_VIEW = lire("modules/ln/components/LnManagementView.jsx");
+const STYLES_SRC = lire("styles.js");
+
+const LANGUES = ["fr", "en", "tr", "pl", "ro"];
+
+// ------------------------------------------------------------
+//  ① LE FIL EXISTE — six appelants franchissent vraiment la porte.
+// ------------------------------------------------------------
+describe("C5 · CHAÎNE — chaque écran a un déclencheur, pas seulement une règle", () => {
+  it("l'hôte est monté UNE fois, et par le tourniquet, pas par le gros fichier", () => {
+    // Deux montages feraient deux abonnés : le second écraserait le premier
+    // dans `phaseCHostSetzen`, et un panneau ouvert depuis l'un se
+    // fermerait chez l'autre.
+    expect(APP.match(/<PhaseCTor\b/g) || []).toHaveLength(1);
+    expect(APP).toMatch(/import PhaseCTor from "\.\.\/modules\/phasec\/PhaseCTor\.jsx"/);
+    // Le gros hôte n'est JAMAIS importé par App.jsx : il ne doit arriver
+    // qu'au premier clic.
+    expect(APP).not.toMatch(/PhaseCSchirme\.jsx/);
+  });
+
+  it("le tourniquet ne monte le gros hôte QUE lorsqu'un écran est demandé", () => {
+    // Sans ce `if`, `faul` rendrait son squelette de chargement dans la
+    // coquille à chaque ouverture de l'app, pour un panneau que personne
+    // n'a demandé.
+    expect(TOR).toMatch(/if \(!ziel\) return null;/);
+    expect(TOR).toMatch(/faul\(\(\) => import\("\.\/PhaseCSchirme\.jsx"\)\)/);
+    expect(TOR).toMatch(/phaseCHostSetzen\(setZiel\)/);
+  });
+
+  it("le Baustellen-Postfach ouvre les TROIS portes du dossier", () => {
+    expect(POSTFACH).toMatch(/phaseCOeffnen\(/);
+    for (const s of ["AKTE", "CHECKLISTE", "KONTROLLE"]) {
+      expect(POSTFACH, s).toContain(`PHASEC_SCHIRME.${s}`);
+    }
+    // Et la clé qui part est CELLE DU KASTEN — la même que le LN-Management,
+    // le carburant et les photos emploient déjà.
+    expect(POSTFACH).toMatch(/baustelleKey: kasten && kasten\.key/);
+  });
+
+  it("le Datencenter ouvre la Dokument-Ansicht — et seulement sur les lignes qui en ont une", () => {
+    expect(DATENCENTER).toContain("PHASEC_SCHIRME.DOKUMENT");
+    // `herkunft` portait « sert au clic ouvrir la source » depuis le 29.09 et
+    // personne ne l'appelait. Voici les deux bouts du fil.
+    expect(DATENCENTER).toMatch(/d\.herkunft && d\.herkunft\.view === "dokument"/);
+    expect(DATENCENTER).toMatch(/dokumentId: d && d\.herkunft && d\.herkunft\.id/);
+  });
+
+  it("le Schicht-Detail ouvre Checkliste et Kontrolle, et emporte SON jour", () => {
+    expect(SCHICHT).toContain("PHASEC_SCHIRME.CHECKLISTE");
+    expect(SCHICHT).toContain("PHASEC_SCHIRME.KONTROLLE");
+    // Tout le prix de ce deuxième chemin : sans `tag`, il faudrait recocher
+    // le jour qu'on vient de désigner.
+    expect(SCHICHT).toMatch(/PHASEC_SCHIRME\.KONTROLLE, \{ tag: Number\(tag\) \}/);
+    // Et App.jsx lui donne bien la clé, dans la graphie de la maison.
+    expect(APP).toMatch(/baustelleKey=\{`\$\{week\.tag\}\|\$\{zDetail\.bi\}`\}/);
+  });
+
+  it("les Stammdaten reçoivent l'onglet Kunden, et le module ln l'onglet LNW", () => {
+    expect(APP).toMatch(/<KundenStammdaten stammdaten=\{sd\}/);
+    expect(APP).toMatch(/KundenStammdaten=faul\(/);
+    expect(LN_VIEW).toMatch(/setSeg\("lnw"\)/);
+    expect(LN_VIEW).toMatch(/<LnwTab data=\{data\}/);
+  });
+
+  it("l'Akte elle-même rouvre un document et les deux écrans du dossier", () => {
+    expect(AKTE).toContain("PHASEC_SCHIRME.DOKUMENT");
+    expect(AKTE).toContain("PHASEC_SCHIRME.CHECKLISTE");
+    expect(AKTE).toContain("PHASEC_SCHIRME.KONTROLLE");
+  });
+
+  it("l'hôte sait rendre les QUATRE écrans que la porte sait ouvrir — aucun orphelin", () => {
+    // Un écran déclaré dans la porte et absent de l'hôte s'ouvrirait sur du
+    // vide ; l'inverse serait du code mort. On compte les deux sens.
+    for (const s of Object.keys(PHASEC_SCHIRME)) {
+      expect(HOTE, s).toContain(`PHASEC_SCHIRME.${s}`);
+    }
+    for (const c of ["DokumentAnsicht", "Checkliste", "KontrolleVorbereiten", "AkteAnsicht"]) {
+      expect(HOTE, c).toMatch(new RegExp(`<${c}\\b`));
+    }
+  });
+
+  it("l'hôte ne se donne PAS le droit d'écrire : il le lit dans la matrice", () => {
+    // Un panneau qui poserait `darfSchreiben={true}` serait la trentième
+    // fonction `security definer` de cette maison.
+    expect(HOTE).toMatch(/darfSchreiben\("dateien", drole, schreibRechte\)/);
+    expect(HOTE).not.toMatch(/darfSchreiben=\{true\}/);
+    expect(APP).toMatch(/schreibRechte=\{\(data&&data\.stammdaten&&data\.stammdaten\.schreibrechte\)\|\|null\}/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② CE QUI N'EST PAS LU NE VAUT PAS « AUCUN » (n°450).
+// ------------------------------------------------------------
+describe("C5 · CHAÎNE — un inconnu n'est jamais montré comme un fait", () => {
+  it("l'hôte distingue « pas encore lu » de « lu et vide »", () => {
+    expect(HOTE).toMatch(/dokQ\.data === undefined \? null : \(dokQ\.data \|\| \[\]\)/);
+  });
+
+  it("l'écran Akte le distingue aussi, pour les documents ET pour le registre", () => {
+    expect(AKTE).toMatch(/if \(dokQ\.data === undefined\) return null;/);
+    expect(AKTE).toMatch(/aktenQ\.data === undefined \? null : aktenRegisterAus/);
+    // Et une liste NON LUE se dit, au lieu de se taire.
+    expect(AKTE).toMatch(/eintraege === null[\s\S]{0,120}Wird geladen/);
+  });
+
+  it("l'écran Akte dit quand la LECTURE A ÉCHOUÉ — il ne montre pas « aucun »", () => {
+    expect(AKTE).toMatch(/dokQ\.isError &&/);
+    expect(AKTE).toContain("Die Dokumente konnten nicht gelesen werden.");
+  });
+
+  it("l'onglet LNW ne transforme pas une liste non lue en liste vide", () => {
+    expect(LNW_TAB).toMatch(/dokQ\.data === undefined \? null : \(dokQ\.data \|\| \[\]\)/);
+  });
+
+  it("un champ inconnu de l'Akte porte le MOT, pas seulement une couleur", () => {
+    // « Une couleur seule ne se lit pas sur un écran en noir et blanc ni par
+    // qui ne distingue pas l'ambre. »
+    expect(AKTE).toMatch(/const OFFEN = "zu ergänzen";/);
+    expect(AKTE).toMatch(/<span className="akt-offen">\{tt\(OFFEN\)\}<\/span>/);
+  });
+
+  it("le compteur de menu ne compte pas ZÉRO sur une lecture non faite", () => {
+    // Un `|| []` ici aurait peint un menu calme sur une lecture qui n'a pas
+    // eu lieu — et personne n'aurait su qu'il manquait quelque chose.
+    expect(APP).toMatch(/dokBadgeQ\.data===undefined\?0/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ UN REFUS PORTE SON MOTIF, AVANT ET APRÈS LE CLIC.
+// ------------------------------------------------------------
+describe("C5 · CHAÎNE — aucun geste ne refuse en silence", () => {
+  it("les deux textes de refus de la porte existent dans les cinq langues", () => {
+    for (const text of Object.values(PHASEC_REFUS_TEXT)) {
+      for (const l of LANGUES) expect(auto[l], `${l} · ${text}`).toHaveProperty(text);
+    }
+  });
+
+  it("chaque bouton de la phase C porte son motif AVANT le clic (title)", () => {
+    // Le banc `audit-knopf-ohne-grund` garde l'app entière ; celui-ci garde
+    // nommément les surfaces de cette mission, pour que le jour où l'un des
+    // six appelants perd son `title`, le rouge dise « C5 ».
+    for (const [nom, src] of [["Postfach", POSTFACH], ["Schicht-Detail", SCHICHT]]) {
+      const morceaux = src.split("phaseCTor(");
+      expect(morceaux.length, nom).toBeGreaterThan(1);
+      // Chaque bouton qui appelle la porte est précédé d'un `title` ternaire.
+      for (const m of morceaux.slice(1)) {
+        const avant = src.slice(0, src.indexOf(m));
+        expect(avant.slice(-600), nom).toMatch(/title=\{/);
+      }
+    }
+    expect(DATENCENTER).toMatch(/title=\{d\.herkunft\.id[\s\S]{0,200}\}/);
+  });
+
+  it("le refus s'affiche APRÈS le clic, dans un champ à lui", () => {
+    // Un champ d'erreur partagé efface le refus du voisin — leçon du 29.09
+    // sur `kopieFehler`.
+    expect(POSTFACH).toMatch(/setPhaseCFehler\(tt\(r\.refus\.text\)\)/);
+    expect(SCHICHT).toMatch(/setPhaseCFehler\(tt\(r\.refus\.text\)\)/);
+    expect(AKTE).toMatch(/setFehler\(tt\(r\.refus\.text\)\)/);
+    // Le Datencenter n'a pas de bandeau : il le dit par un toast.
+    expect(DATENCENTER).toMatch(/toast && toast\(tt\(r\.refus\.text\), "warn"\)/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ LES MENUS SONT SACRÉS (n°60), ET LES COMPTEURS ONT UNE SOURCE.
+// ------------------------------------------------------------
+describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajoutent", () => {
+  // La table du menu, bornée par son ouverture et sa fermeture. Le repère de
+  // fin est cherché À PARTIR de l'ouverture : « Multi-profils par compte »
+  // apparaît aussi l.783, bien avant, et une recherche depuis le début du
+  // fichier rendait une tranche VIDE — donc un banc vert qui ne mesurait
+  // rien. Un banc qui se trompe de tranche est pire qu'un banc absent.
+  const debut = APP.indexOf("const NAVG=[");
+  const NAVG = APP.slice(debut, APP.indexOf("// Multi-profils par compte", debut));
+
+  it("les quinze groupes et les soixante-deux entrées sont toujours là", () => {
+    const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
+    expect(groupes.length).toBe(15);
+    const entrees = NAVG.match(/\["[a-z0-9]+","[^"]+",I\.[a-z]+\]/g) || [];
+    expect(entrees.length).toBe(62);
+  });
+
+  it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {
+    // n°60 : « restaure les menu d avant … remets la version comme c etait ».
+    // Un compteur s'ajoute SUR l'entrée ; il ne la renomme pas.
+    expect(NAVG).toContain('["postfach","Baustellen-Postfach"');
+    expect(NAVG).toContain('["stamm","Stammdaten"');
+    expect(NAVG).toContain('["ln","Leistungsnachweise"');
+    expect(NAVG).toContain('["datencenter","Datencenter"');
+  });
+
+  it("les deux compteurs neufs lisent une source MESURABLE, pas une déduction", () => {
+    // `postfach` : ce que le document déclare lui-même comme obligatoire et
+    // manquant. `stamm` : le client dont le LNW-Typ n'est pas réglé.
+    expect(APP).toMatch(/id==="postfach"&&dokOffen>0\?dokOffen/);
+    expect(APP).toMatch(/id==="stamm"&&kundenOffen>0\?kundenOffen/);
+    expect(APP).toMatch(/offenePflicht\(d\)\.length>0/);
+    expect(APP).toMatch(/!norm\|\|!norm\.lnwTyp/);
+  });
+
+  it("les cinq badges d'avant sont intacts — aucun n'a été remplacé", () => {
+    for (const id of ["antr", "msgs", "ln", "unbest", "fuel"]) {
+      expect(APP, id).toMatch(new RegExp(`id==="${id}"&&`));
+    }
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑤ LA CHARTE 4B SUR LES DEUX FAMILLES NEUVES (.akt-*, .phc-*).
+// ------------------------------------------------------------
+describe("C5 · CHAÎNE — charte 4B sur l'Akte et le panneau", () => {
+  // La tranche commence AU `/*` qui ouvre le bloc, pas au titre : sinon le
+  // commentaire d'en-tête est amputé de son ouverture, le retrait des
+  // commentaires ne l'attrape plus, et le mot « !important » écrit DANS la
+  // phrase qui énonce la règle se compte comme une infraction. C'est
+  // exactement le faux rouge que la fusion des quatre livraisons a produit
+  // sur le sweep 4B, à l'échelle d'un seul bloc.
+  const titre = STYLES_SRC.indexOf("C5 · 29.09.2026 — L'AKTE");
+  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre));
+
+  it("aucune couleur écrite en dur dans le bloc de la livraison (point 1)", () => {
+    const hex = BLOC.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+    expect(hex, `couleurs en dur : ${hex.join(", ")}`).toEqual([]);
+    // …et la preuve que le bloc emploie bien les jetons du thème.
+    expect(BLOC).toMatch(/\$\{C\.line\}/);
+    expect(BLOC).toMatch(/\$\{C\.amber\}/);
+    expect(BLOC).toMatch(/\$\{C\.red\}/);
+  });
+
+  it("zéro !important neuf (point 7)", () => {
+    expect((BLOC.replace(/\/\*[\s\S]*?\*\//g, "").match(/!important/g) || []).length).toBe(0);
+  });
+
+  it("une colonne sous 430 px, et des cibles de 44 px (point 3)", () => {
+    expect(css).toMatch(/@media\(max-width:430px\)\{[\s\S]*?\.akt-gitter\{grid-template-columns:1fr\}/);
+    for (const klasse of [".akt-x", ".akt-d-btn", ".akt-mehr", ".phc-x", ".sd-mehr"]) {
+      const re = new RegExp(`\\${klasse}\\{[^}]*(min-height:44px|height:44px)`);
+      expect(css, klasse).toMatch(re);
+    }
+  });
+
+  it("le rembourrage n'ajoute rien à la hauteur : les deux boîtes sont en border-box", () => {
+    // Leçon mesurée : un rembourrage ajouté à `100svh` déborde.
+    expect(css).toMatch(/\.phc-voile\{[^}]*box-sizing:border-box/);
+    expect(css).toMatch(/\.phc-panel\{[^}]*box-sizing:border-box/);
+  });
+
+  it("le mode sombre est COMPLET, pas partiel (point 10)", () => {
+    for (const klasse of [".akt", ".akt-x", ".phc-x", ".akt-hinweis", ".akt-d-btn", ".sd-mehr"]) {
+      expect(css, klasse).toContain(`[data-theme=dark] ${klasse}`);
+    }
+  });
+
+  it("un statut se lit dans sa PASTILLE, jamais dans la couleur d'un bouton (point 6)", () => {
+    // L'écran Akte range ses états dans `wchip`, la pastille de la maison —
+    // et aucun bouton de l'écran ne prend une couleur d'état.
+    expect(AKTE).toMatch(/className=\{`wchip \$\{ZUSTAND_CHIP\[d\.zustand\] \|\| "slate"\}`\}/);
+    expect(AKTE).not.toMatch(/className="[^"]*akt-mehr[^"]*(green|red|amber)/);
+  });
+
+  it("SAIN — les classes posées dans le JSX existent vraiment dans le gabarit", () => {
+    // Une classe posée « au cas où », sans règle en face, est une classe
+    // morte : elle promet un style que personne n'écrira.
+    const posees = new Set();
+    for (const m of AKTE.matchAll(/className="([^"{}]+)"/g)) {
+      for (const c of m[1].split(/\s+/)) if (c.startsWith("akt-") || c === "akt") posees.add(c);
+    }
+    expect(posees.size).toBeGreaterThan(10);
+    for (const c of posees) expect(css, `.${c} sans règle`).toContain(`.${c}`);
+  });
+});

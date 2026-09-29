@@ -21,11 +21,18 @@
 //  l'écran demandé.
 //
 //  CE QUI VOYAGE ET CE QUI NE VOYAGE PAS. Le descripteur ne porte que des
-//  CLÉS — `baustelleKey`, `dokumentId`, `weekTag`, `bi`, `tag`. Jamais un
-//  objet de données, jamais un nœud React, jamais une fonction. L'hôte
-//  re-dérive tout depuis `data`, qui est la source unique : un descripteur
-//  qui transporterait une copie du chantier montrerait l'état d'AVANT dès
-//  que le plan bouge sous lui, et personne ne le verrait.
+//  CLÉS — `baustelleKey`, `dokumentId`, `tag`. Jamais un objet de données,
+//  jamais un nœud React, jamais une fonction. L'hôte re-dérive tout depuis
+//  `data`, qui est la source unique : un descripteur qui transporterait une
+//  copie du chantier montrerait l'état d'AVANT dès que le plan bouge sous
+//  lui, et personne ne le verrait.
+//
+//  ET TROIS CHAMPS DE MOINS QU'AU PREMIER JET. Le descripteur portait aussi
+//  `weekTag` et `bi`. PERSONNE NE LES LISAIT : l'hôte tire la semaine et le
+//  bloc du Kasten, qu'il retrouve par `baustelleKey` — laquelle S'ÉCRIT
+//  `${week.tag}|${bi}` et contient donc déjà les deux. Les garder aurait
+//  posé une SECONDE identité pour le même fait, celle qui diverge au premier
+//  correctif (F1). Le banc d'unité les a trouvés en comptant les champs.
 //
 //  UN REFUS EXIGE SON MOTIF (09.08). Un descripteur incomplet ne « ne fait
 //  rien » pas : il rend `{ refus: { code, text } }`, que l'appelant affiche.
@@ -85,13 +92,13 @@ export function phaseCHostSetzen(fn) {
 /**
  *  OUVRIR UN ÉCRAN DE LA PHASE C.
  *
- *  @param descr { schirm, baustelleKey?, dokumentId?, weekTag?, bi?, tag? }
+ *  @param descr { schirm, baustelleKey?, dokumentId?, tag? }
  *  @returns `null` quand c'est ouvert ; `{ refus: { code, text } }` sinon.
  *
- *  `weekTag`, `bi` et `tag` sont FACULTATIFS et ne servent qu'à viser plus
- *  fin : la Kontrolle ouverte depuis une Schicht arrive avec le jour déjà
- *  choisi. Absents, l'écran ouvre sa portée par défaut — il ne devine pas un
- *  jour à la place de qui a cliqué.
+ *  `tag` est FACULTATIF et ne sert qu'à viser plus fin : la Kontrolle ouverte
+ *  depuis une Schicht arrive avec le jour déjà choisi. Absent, l'écran ouvre
+ *  sa portée par défaut — il ne devine pas un jour à la place de qui a
+ *  cliqué.
  */
 export function phaseCOeffnen(descr = {}) {
   const schirm = sauber(descr && descr.schirm);
@@ -111,12 +118,12 @@ export function phaseCOeffnen(descr = {}) {
     schirm,
     baustelleKey: sauber(descr.baustelleKey) || null,
     dokumentId: sauber(descr.dokumentId) || null,
-    weekTag: sauber(descr.weekTag) || null,
-    // `bi` et `tag` sont des INDEX : `0` est une valeur, pas une absence.
-    // `sauber(0)` rendrait "0", et `|| null` l'aurait effacé — c'est le
-    // garde-fou `x || {}` sous une autre forme, et il ment de la même façon.
-    bi: Number.isInteger(Number(descr.bi)) && descr.bi !== null && descr.bi !== "" ? Number(descr.bi) : null,
-    tag: Number.isInteger(Number(descr.tag)) && descr.tag !== null && descr.tag !== "" ? Number(descr.tag) : null,
+    // `tag` est un INDEX : `0` est une valeur — le lundi —, pas une absence.
+    // Un `Number(x) || null` l'aurait effacé, et la Kontrolle ouverte depuis
+    // la Schicht du LUNDI aurait perdu son jour sans que rien ne le dise.
+    // C'est le garde-fou `x || {}` sous une autre forme, et il ment pareil.
+    tag: descr.tag !== null && descr.tag !== undefined && descr.tag !== ""
+      && Number.isInteger(Number(descr.tag)) ? Number(descr.tag) : null,
   };
   letzter = ziel;
   if (abonnent) abonnent(ziel); else warten = ziel;

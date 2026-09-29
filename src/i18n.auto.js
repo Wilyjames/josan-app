@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
+    "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -7855,6 +7857,8 @@ export default {
     "Zweitfunktion": "Seconde fonction",
   },
   "en": {
+    "Diesen Schirm gibt es nicht.": "This screen does not exist.",
+    "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -15700,6 +15704,8 @@ export default {
     "Zweitfunktion": "Second function",
   },
   "tr": {
+    "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
+    "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -23545,6 +23551,8 @@ export default {
     "Zweitfunktion": "İkinci görev",
   },
   "pl": {
+    "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
+    "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -31397,6 +31405,8 @@ export default {
     "Zweitfunktion": "Druga funkcja",
   },
   "ro": {
+    "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
+    "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
