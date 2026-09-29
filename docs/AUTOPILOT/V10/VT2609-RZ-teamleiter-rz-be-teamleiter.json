@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T09:16:34.181Z",
+  "joue_le": "2026-09-26T03:42:31.610Z",
   "rapport": "VT2609-RZ-teamleiter-rz-be-teamleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter --filtre rz-be-teamleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,7 +9,7 @@
     {
       "nom": "rz-be-teamleiter",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil teamleiter)",
-      "verdict": "ROUGE",
+      "verdict": "VERT",
       "assertions": [
         {
           "ok": true,
@@ -22,16 +22,12 @@
         {
           "ok": true,
           "phrase": "BE|teamleiter|teamleiter-durchfuehrung-abschluss · Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall) : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -45,26 +41,26 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthxmz2olil",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthujjetcs5",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4579,
+          "seit_navigation_ms": 2661,
           "geprueft": 1,
           "x": 242,
-          "y": 106,
+          "y": 116,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -72,6 +68,11 @@
             "fokus": true,
             "fenster": true
           }
+        },
+        "warteschlange": {
+          "geleert": true,
+          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
+          "apres": null
         },
         "bloc-be": {
           "profil": "teamleiter",
@@ -86,10 +87,10 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 4190,
+          "seit_navigation_ms": 2779,
           "geprueft": 1,
           "x": 242,
-          "y": 116,
+          "y": 75,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -102,8 +103,8 @@
           "statut": "PASS",
           "lu": {
             "fenster": {
-              "photo_sha": "0ba02f46f86c8295",
-              "alter_h": 1.1
+              "photo_sha": "0a73aa92865d964e",
+              "alter_h": 1.2
             },
             "schritte": [
               {
@@ -146,14 +147,11 @@
           ]
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
+      "console_erreurs": [],
       "ladungen": 3
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "VERT",
   "kamera": null,
   "sitzung": "VIVANTE",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
@@ -172,7 +170,7 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
     },
     "profilwahlDurchschritten": false,
     "lesefehler": null,
@@ -184,7 +182,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T10:13:58.000Z",
+    "echeance": "2026-09-26T04:36:50.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

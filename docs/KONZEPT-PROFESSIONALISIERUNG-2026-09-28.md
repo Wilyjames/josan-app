@@ -251,6 +251,15 @@ La charte, en dix points, dans l'esprit de ton exigence du 17.07 (« aussi profe
 
 La mesure qui accompagne la charte : un sweep visuel, frère du Gate Sweep. Les 191 pages, à trois largeurs et deux thèmes, capturées et comparées à la charte ; chaque écart enregistré comme un contrôle rouge, avec la même règle que le Gate Sweep : rien ne se corrige en affaiblissant la charte, et rien n'est vert sans preuve d'écran.
 
+## 4C. Le rendu premium (clause 228 du 29.09)
+
+Wilfrid n'est pas satisfait du design et du rendu de ce qui a été livré : tout ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la fin, doit être mobile responsive, bien dessiné, raffiné, sur téléphone et sur ordinateur, plus beau, plus premium, pour tous les updates. La charte 4B corrige des écarts mesurés ; elle ne fait pas un rendu. Ce qui entre :
+
+1. **Un langage de design écrit et outillé**, `docs/DESIGN-PREMIUM.md` et les jetons de `src/styles.js` : principes (calme, dense sans être serré, une hiérarchie lisible d'un coup, le fait avant l'ornement), échelle typographique (six tailles, deux graisses, interlignes), espacements sur une grille de 4 px, rayons, élévations, rôles de couleur clair et sombre (fond, surface, surface haute, encre, encre secondaire, liseré, accent, les cinq statuts) avec contrastes prouvés, composants normés (boutons primaires, secondaires, discrets, dangereux ; pastilles de statut ; cartes ; tableaux avec en-tête collant, zébrage discret, cellules numériques alignées ; formulaires avec libellés flottants et erreurs en ligne ; panneaux et modales avec en-tête, corps défilant, pied d'actions ; navigation latérale et barre mobile ; états vides, squelettes, chargement ; mouvement court et physique) ; téléphone : une colonne, en-têtes collants, actions en bas, cibles 44 px, zones sûres ; ordinateur : largeurs maximales, grille à 12 colonnes, densité choisie, survols et raccourcis.
+2. **L'application à chaque écran des phases A, B et C** (Wochenplan et sa cellule, Schicht-Detail, Import-Vorschau, Stammdaten avec Kombinationen et Kunden, Material et ses Box, Akte, Dokument-Ansicht, Checkliste, Kontrolle vorbereiten, LNW-Vorbereitung), puis à chaque update suivant AVANT sa bascule : un écran n'est fini que dessiné selon ce langage, sur les deux tailles et les deux thèmes.
+3. **La preuve** : captures à 375, 768 et 1280 px, en clair et en sombre, par écran et par profil concerné, relues par moi une à une et montrées à Wilfrid avant toute mise en ligne ; le sweep visuel (4B) reste la mesure mécanique, il ne remplace pas le regard.
+4. **La méthode** : un seul agent à la fois sur `src/styles.js` (le gabarit) ; le langage d'abord, seul ; puis les écrans par groupes, chacun dans son bloc de styles ; les gardes existants restent (zéro `!important` neuf, aucune couleur hors des variables, cascade hors ligne, contraste).
+
 ## 5. Les écrans qui n'existent pas encore
 
 1. **Schicht-Detail**, panneau plein depuis la cellule du Wochenplan : contacts typés, consignes ordonnées, propriété de la mesure, état d'Einweisung, Art der Arbeit, documents à emporter, remarques du jour, portée explicite pour copier.

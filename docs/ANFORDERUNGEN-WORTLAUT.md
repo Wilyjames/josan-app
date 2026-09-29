@@ -5343,3 +5343,21 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    (la même validation qu'aujourd'hui) ; l'Urlaub n'est jamais compté deux
    fois (n°143) ; un mois clos ne se corrige plus. Les deux options écrivent
    la même donnée (state:buero) et le même Nachweis de bureau.]
+
+« ET STP  TT CE QUE TU AS AJOUTER EN PHASE A B C ET TT CE QUE TU FERA  JUSQUA LA FIN DOIT ETRE MOBILE RESPONSIVE ; BIEN DESIGNER ET BIEN RAFINER  MEME LA VERSION ORDINATEUR:::JE NE SUIS PO SATISFAIT DU DESIGN ET DU RENDU:: LA VERSION MOBILE ET DEKSTOP DOIT ETRE PLUS RAFINEE ET PLUS BELLE PLUS PREMIUM::TU FAIS CA POUR TT LES UPDATES » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C)
+
+[→ (228) LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA.
+   Ce que Wilfrid dit : il n'est pas satisfait du design et du rendu ; tout
+   ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la
+   fin, doit être mobile responsive, bien dessiné, bien raffiné, sur
+   téléphone ET sur ordinateur, plus raffiné, plus beau, plus premium ; cela
+   vaut pour tous les updates. Ce que je lis : la charte 4B (corriger les
+   écarts mesurés) ne suffit pas ; il faut un LANGAGE DE DESIGN de la maison,
+   écrit et outillé (jetons, échelle typographique, espacements, rayons,
+   élévations, rôles de couleur clair et sombre, composants : boutons,
+   pastilles, cartes, tableaux, formulaires, panneaux, navigation, états
+   vides, mouvement), appliqué d'abord à chaque écran des phases A, B et C,
+   puis exigé de chaque update suivant AVANT sa bascule ; la preuve d'un
+   rendu n'est plus un banc seul : ce sont des captures à 375, 768 et 1280 px,
+   claires et sombres, relues par moi et montrées à Wilfrid avant toute mise
+   en ligne. Section 4C du concept.]

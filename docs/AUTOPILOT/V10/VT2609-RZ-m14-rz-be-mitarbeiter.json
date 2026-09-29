@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T08:29:02.517Z",
+  "joue_le": "2026-09-26T02:55:52.784Z",
   "rapport": "VT2609-RZ-m14-rz-be-mitarbeiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m14 --filtre rz-be-mitarbeiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -22,16 +22,12 @@
         {
           "ok": false,
           "phrase": "BE|mitarbeiter|mitarbeiter-erstlogin · FirstLogin — premier démarrage (assistant de bienvenue) : BLOCKED — SEQUENCE FINALE : la fiche neuve de m14 (be/master-3.mjs, master-mitarbeiter-crud sous JOSAN_V10_SCHLUSSSEQUENZ=spielen) n est pas inscrite au fichier d etat (phase lue : « aucune ») : l assistant ne se joue pas sur la fiche du monde, rien n a ete touche"
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,28 +39,28 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.3,
+          "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthw31107ff",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthtcmjahcp",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 1621,
+          "seit_navigation_ms": 1887,
           "geprueft": 2,
           "x": 6,
-          "y": 466,
+          "y": 450,
           "ziel": "DIV.maapp",
           "druck_auf": "DIV.maapp",
           "unveraendert": {
@@ -93,16 +89,9 @@
           "be": [
             "mitarbeiter-erstlogin"
           ]
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 2,
-          "noch_in_flug": 0
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
+      "console_erreurs": [],
       "ladungen": 2
     }
   ],
@@ -115,7 +104,7 @@
     "lebt": true,
     "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
     "zustand": "angemeldet_ma",
-    "sekunden": 0.2,
+    "sekunden": 1.2,
     "gesehen": {
       "seitenleiste": false,
       "maApp": true,
@@ -137,7 +126,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:27:42.000Z",
+    "echeance": "2026-09-26T03:44:20.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

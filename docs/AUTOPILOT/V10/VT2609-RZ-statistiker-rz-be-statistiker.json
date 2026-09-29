@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T08:29:16.457Z",
+  "joue_le": "2026-09-26T02:56:01.870Z",
   "rapport": "VT2609-RZ-statistiker-rz-be-statistiker.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-be-statistiker",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -13,7 +13,7 @@
       "assertions": [],
       "mesures": {},
       "console_erreurs": [],
-      "motif": "SANS MESURE : ecran INDECIS apres 311.6 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "motif": "SANS MESURE : ecran INDECIS apres 311.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
       "ohne_messung": true
     }
   ],
@@ -25,7 +25,7 @@
     "gesetzt": false,
     "lebt": false,
     "zustand": "unentschieden",
-    "sekunden": 311.6,
+    "sekunden": 311.7,
     "gesehen": {
       "seitenleiste": false,
       "maApp": false,
@@ -43,12 +43,12 @@
     "geplant_sekunden": 150,
     "ohneMessung": true,
     "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
-    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.6 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 311.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:29:17.000Z",
+    "echeance": "2026-09-26T03:56:02.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -67,7 +67,7 @@
     "ladewache": null
   },
   "ohne_messung": {
-    "warum": "SANS MESURE : ecran INDECIS apres 311.6 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "warum": "SANS MESURE : ecran INDECIS apres 311.7 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
     "uebersprungen": 1,
     "ohne_objekt": 0,
     "ohne_objekt_sondes": [],
