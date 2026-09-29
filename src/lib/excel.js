@@ -3,7 +3,7 @@ import { tt } from "../i18n.js";
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
 import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
-import { emptyBlock, weekEinsaetze } from "./woche.js";
+import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
 import { matNormalisieren } from "./atws.js";
 import { funktionAnzeige, funktionenTeilen } from "./funktionen.js";
 
@@ -56,6 +56,18 @@ export function parseWorkbook(wb){
         cur.pers.push(row);}
       else if(cur&&mk==="A"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].ap=pickVal(ws,b,r,"Ansprechpartner");}}
       else if(cur&&mk==="R"){for(let d=0;d<7;d++){const b=2+d*9;cur.days[d].tp=pickVal(ws,b,r,"Treffpunkt");}}
+      // Update 2 (29.09.2026) : la ligne `Z` porte le Zusatz de la cellule,
+      // en JSON, a l'offset b+4 — la meme place que les lignes `A` et `R`,
+      // parce que l'offset 0 du premier jour est deja pris par l'etiquette.
+      // Une cellule ILLISIBLE n'est pas jetee : son texte devient une
+      // bemerkung `roh`, et l'ecran la montre au lieu de la perdre en silence
+      // (concept, update 2 : « pas de faux succes »).
+      else if(cur&&mk==="Z"){for(let d=0;d<7;d++){const b=2+d*9;const raw=vv(ws,b+4,r);
+        if(!raw)continue;
+        let z=null;
+        try{z=zusatzNormalisieren(JSON.parse(raw));}catch{z=null;}
+        if(!z)z=zusatzNormalisieren({bemerkungen:[{text:raw,roh:raw,quelle:"import",kategorie:"sonstiges"}]});
+        if(z)cur.days[d].z=z;}}
       // Update 15 (28.09.2026, clause 220) : la ligne M gagne DEUX offsets
       // libres — b+2 = nombre de Box (ATWS seulement), b+3 = unité. L'unité
       // n'avait jamais été exportée : « 130 m » revenait « 130 » d'un
@@ -166,6 +178,12 @@ export function exportWorkbook(data){
       for(let d=0;d<7;d++){const D=b.days[d];if(D.ap)S(addr(2+d*9+4,r),D.ap);}r++;
       S(`A${r}`,"R");S(addr(2,r),"Treffpunkt");
       for(let d=0;d<7;d++){const D=b.days[d];if(D.tp)S(addr(2+d*9+4,r),D.tp);}r++;
+      // Update 2 : la ligne `Z` n'est ECRITE que si au moins un jour porte un
+      // Zusatz — un Kasten qui n'en a pas produit la meme feuille qu'avant,
+      // cellule pour cellule (recette de l'aller-retour Excel).
+      const zs=b.days.map(D=>zusatzNormalisieren(D&&D.z));
+      if(zs.some(Boolean)){S(`A${r}`,"Z");S(addr(2,r),"Zusatz");
+        for(let d=0;d<7;d++)if(zs[d])S(addr(2+d*9+4,r),JSON.stringify(zs[d]));r++;}
       if(b.mat.length){S(`A${r}`,"MK");r++;
         // Update 15 : c+2 = Box (jamais écrit pour un article non ATWS, le
         // modèle ne porte alors pas le champ), c+3 = unité. `S` n'écrit rien

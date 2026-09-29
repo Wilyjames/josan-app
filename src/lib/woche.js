@@ -210,6 +210,177 @@ export const MAT_STATUS=["","Ausgabe geplant","Ausgabe in Prüfung","Rückgabe i
   "reserviert","zugewiesen","auf Baustelle angekommen","vollständig angenommen","teilweise angenommen","Rückgabe ausstehend","zurück im Lager","umgebucht","Ausgabe fehlgeschlagen",
   // Bloc 22 : les statuts du cycle d'échec/annulation.
   "ausstehend","teilweise geliefert"];
+// ============================================================
+//  UPDATE 2 · 29.09.2026 — LE ZUSATZ D'UNE CELLULE DE JOUR (`z`).
+//
+//  Concept section 3 phase B, clause 219 : la saisie distingue six familles,
+//  et « chacune a sa place dans le modele ». Jusqu'ici la cellule de jour n'en
+//  portait que deux — `tp` (Treffpunkt) et `ap` (Ansprechpartner), un seul
+//  texte chacune. Le releve D1 l'a mesure : 82 cellules du classeur de la
+//  Dispo n'ont AUCUN champ ou aller, et 22 avertissements tombent dans un
+//  `kritisch` que rien n'alimente.
+//
+//  `z` est donc un objet FACULTATIF pose sur `block.days[d]`, et porte au
+//  format compact a l'INDEX 14 seulement quand il n'est pas vide — meme
+//  doctrine que `maId` (index 4-5), `zweitfunktion` (index 6), `sid`
+//  (index 13) et `boxen` du materiel (index 9) : une semaine qui n'en a pas
+//  garde exactement le volume qu'elle avait tant que personne ne la reecrit.
+//
+//  TROIS REGLES QUI NE SE NEGOCIENT PAS (concept, update 2) :
+//    · une valeur importee garde son texte d'origine dans `roh` ;
+//    · une detection par mots-cles pose `klassifizierung: "vorgeschlagen"` —
+//      elle ne transforme jamais un avertissement en Treffpunkt, en propriete
+//      ni en fait confirme ;
+//    · `einweisung.status` ne se pose JAMAIS a partir d'une note importee,
+//      seulement par un geste humain.
+//
+//  UNE VALEUR HORS CATALOGUE EST EFFACEE, JAMAIS REMPLACEE PAR UN DEFAUT.
+//  C'est la lecon du n°450 (« un inconnu montre comme un fait ») et de
+//  `dokumenttyp-kategorie-defaut` : un `status` inconnu rabattu sur `zu_tun`
+//  affirmerait qu'une Einweisung reste a faire alors que personne ne le sait.
+//  Le champ reste ABSENT — absent se lit « a renseigner ».
+// ============================================================
+export const ZUSATZ_KONTAKT_ARTEN = Object.freeze(
+  ["ansprechpartner", "einweisung_sas", "einweisung_flapo", "einweisung_sonstige"]);
+export const ZUSATZ_KATEGORIEN = Object.freeze(
+  ["sicherheit", "dokumente", "material", "organisation", "sonstiges"]);
+export const ZUSATZ_GELTUNG = Object.freeze(["schicht", "baustelle"]);
+export const ZUSATZ_QUELLEN = Object.freeze(["import", "hand"]);
+export const ZUSATZ_EIGENTUM = Object.freeze(["josan", "fremd", "unbekannt"]);
+export const ZUSATZ_EINWEISUNG_STATUS = Object.freeze(
+  ["zu_tun", "geplant", "erfolgt", "unterschrift_ausstehend", "nachweis_erhalten"]);
+export const ZUSATZ_KLASSIFIZIERUNG = Object.freeze(["vorgeschlagen", "bestaetigt"]);
+
+// `roh` garde le texte EXACT de la cellule d'origine : ni `clean()` ni trim.
+// D1 l'a mesure au caractere pres — « ACHTUNG  MAßNAHME IST NICHT VON JOSAN »
+// fait 38 caracteres, deux espaces apres ACHTUNG et une espace finale
+// comprises. Les normaliser rendrait la preuve irretrouvable dans le classeur.
+const zRoh = (v) => (v == null ? "" : String(v));
+// Une valeur hors catalogue s'efface (voir l'en-tete) : pas de repli.
+const zAus = (katalog, v) => { const s = String(v == null ? "" : v).trim(); return katalog.includes(s) ? s : ""; };
+const zBool = (v) => (typeof v === "boolean" ? v : null);
+/** Pose `champ` sur `o` seulement si `wert` n'est pas vide. */
+const zSetzen = (o, feld, wert) => { if (wert !== "" && wert != null) o[feld] = wert; };
+
+function kontaktNormalisieren(k) {
+  if (!k || typeof k !== "object") return null;
+  const o = {};
+  zSetzen(o, "art", zAus(ZUSATZ_KONTAKT_ARTEN, k.art));
+  for (const f of ["name", "tel", "ort", "zeit"]) zSetzen(o, f, clean(k[f]));
+  zSetzen(o, "geltung", zAus(ZUSATZ_GELTUNG, k.geltung));
+  zSetzen(o, "quelle", zAus(ZUSATZ_QUELLEN, k.quelle));
+  zSetzen(o, "roh", zRoh(k.roh));
+  // Un contact sans rien d'autre que sa source ne dit rien : on ne garde pas
+  // une coquille qui ferait croire a l'ecran qu'un contact existe.
+  return (o.name || o.tel || o.ort || o.roh) ? o : null;
+}
+function hinweisNormalisieren(h) {
+  if (!h || typeof h !== "object") return null;
+  const o = {};
+  zSetzen(o, "id", clean(h.id));
+  zSetzen(o, "kategorie", zAus(ZUSATZ_KATEGORIEN, h.kategorie));
+  const kr = zBool(h.kritisch); if (kr != null) o.kritisch = kr;
+  zSetzen(o, "text", clean(h.text));
+  for (const f of ["autor", "zeit"]) zSetzen(o, f, clean(h[f]));
+  zSetzen(o, "geltung", zAus(ZUSATZ_GELTUNG, h.geltung));
+  zSetzen(o, "quelle", zAus(ZUSATZ_QUELLEN, h.quelle));
+  zSetzen(o, "roh", zRoh(h.roh));
+  zSetzen(o, "klassifizierung", zAus(ZUSATZ_KLASSIFIZIERUNG, h.klassifizierung));
+  return (o.text || o.roh) ? o : null;
+}
+function bemerkungNormalisieren(b) {
+  if (!b || typeof b !== "object") return null;
+  const o = {};
+  zSetzen(o, "id", clean(b.id));
+  zSetzen(o, "text", clean(b.text));
+  for (const f of ["autor", "zeit"]) zSetzen(o, f, clean(b[f]));
+  zSetzen(o, "kategorie", zAus(ZUSATZ_KATEGORIEN, b.kategorie));
+  zSetzen(o, "geltung", zAus(ZUSATZ_GELTUNG, b.geltung));
+  zSetzen(o, "quelle", zAus(ZUSATZ_QUELLEN, b.quelle));
+  zSetzen(o, "roh", zRoh(b.roh));
+  return (o.text || o.roh) ? o : null;
+}
+function eigentumNormalisieren(e) {
+  if (!e || typeof e !== "object") return null;
+  const o = {};
+  for (const f of ["massnahme", "personal", "material", "leistung"])
+    zSetzen(o, f, zAus(ZUSATZ_EIGENTUM, e[f]));
+  zSetzen(o, "firma", clean(e.firma));
+  zSetzen(o, "quelle", zAus(ZUSATZ_QUELLEN, e.quelle));
+  zSetzen(o, "roh", zRoh(e.roh));
+  return Object.keys(o).length ? o : null;
+}
+function einweisungNormalisieren(e) {
+  if (!e || typeof e !== "object") return null;
+  const o = {};
+  const p = zBool(e.pflicht); if (p != null) o.pflicht = p;
+  // Le status ne se pose que par un geste humain (concept, update 2) ; un
+  // status hors catalogue s'efface au lieu de retomber sur « zu_tun ».
+  zSetzen(o, "status", zAus(ZUSATZ_EINWEISUNG_STATUS, e.status));
+  zSetzen(o, "quelle", zAus(ZUSATZ_QUELLEN, e.quelle));
+  zSetzen(o, "zeit", clean(e.zeit));
+  return Object.keys(o).length ? o : null;
+}
+/**
+ *  Le Zusatz d'une cellule, NORMALISE — ou `null` quand il ne reste rien.
+ *
+ *  C'est la porte unique : `packWeek`, `unpackWeek`, l'export et l'import
+ *  Excel de la maison, les tables P1 et l'adaptateur de la Dispo y passent
+ *  tous. Deux normalisations separees auraient diverge au premier champ
+ *  ajoute — c'est le motif exact de `leererTag` et de `matNormalisieren`.
+ *  Fonction PURE : elle rend un objet neuf, l'entree n'est jamais touchee.
+ */
+export function zusatzNormalisieren(z) {
+  if (!z || typeof z !== "object") return null;
+  const out = {};
+  const listen = [["kontakte", kontaktNormalisieren], ["hinweise", hinweisNormalisieren],
+    ["bemerkungen", bemerkungNormalisieren]];
+  for (const [feld, norm] of listen) {
+    const l = (Array.isArray(z[feld]) ? z[feld] : []).map(norm).filter(Boolean);
+    if (l.length) out[feld] = l;
+  }
+  const eig = eigentumNormalisieren(z.eigentum); if (eig) out.eigentum = eig;
+  const ein = einweisungNormalisieren(z.einweisung); if (ein) out.einweisung = ein;
+  for (const f of ["artDerArbeit", "sipla", "unterlagen"]) zSetzen(out, f, clean(z[f]));
+  return Object.keys(out).length ? out : null;
+}
+/** Le Zusatz est-il vide (donc a effacer) ? */
+export const zusatzLeer = (z) => zusatzNormalisieren(z) == null;
+/**
+ *  Les BADGES COURTS d'une cellule du Wochenplan : « le Wochenplan reste
+ *  scannable » (concept, update 2). Fonction pure, sans un seul mot d'ecran —
+ *  elle rend des COMPTES et des CODES, l'ecran les traduit. Une chaine
+ *  traduite ici obligerait `lib/` a tirer `i18n.js`, dont le demarrage est
+ *  mesure (banc « les 841 Ko ne partent plus au demarrage »).
+ *
+ *  `prioritaet` se lit ainsi : « kritisch » quand un avertissement critique
+ *  est pose ; « wichtig » quand la mesure n'est pas de JOSAN, qu'une
+ *  Einweisung due n'est pas faite ou qu'une classification attend une
+ *  confirmation ; « normal » sinon.
+ */
+export function zusatzZusammenfassen(z) {
+  const n = zusatzNormalisieren(z);
+  const hinweise = (n && n.hinweise) || [], bemerkungen = (n && n.bemerkungen) || [];
+  const kontakte = (n && n.kontakte) || [], einweisung = (n && n.einweisung) || null;
+  const kritisch = hinweise.some((h) => h.kritisch === true);
+  const fremd = !!(n && n.eigentum && n.eigentum.massnahme === "fremd");
+  // Une Einweisung DUE et pas encore faite. `pflicht !== true` ne se lit pas
+  // « pas d'obligation » : absent veut dire inconnu, et un inconnu ne declenche
+  // aucun badge — il ne se montre pas non plus comme un fait (n°450).
+  const einweisungOffen = !!(einweisung && einweisung.pflicht === true
+    && einweisung.status !== "erfolgt" && einweisung.status !== "nachweis_erhalten");
+  const zuKlaeren = hinweise.filter((h) => h.klassifizierung === "vorgeschlagen").length;
+  return {
+    leer: !n,
+    notizen: hinweise.length + bemerkungen.length,
+    hinweise: hinweise.length, bemerkungen: bemerkungen.length,
+    kontakte: kontakte.length, kontakt: kontakte.length > 0,
+    kritisch, fremd, alarm: kritisch || fremd, zuKlaeren,
+    einweisung: (einweisung && einweisung.status) || "", einweisungOffen,
+    prioritaet: kritisch ? "kritisch" : (fremd || einweisungOffen || zuKlaeren > 0) ? "wichtig" : "normal",
+  };
+}
+
 // ---------- Wochen-Serialisierung ----------
 // CORRECTION 08.08 (500 scenarios, famille 20 — suite) : le chemin de LECTURE
 // a ete durci ; celui-ci est le chemin d'ENREGISTREMENT, et il ne l'etait pas.
@@ -226,8 +397,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // réécrit. Même doctrine que maId (index 4-5) et zweitfunktion (index 6).
     // À la première écriture le pont de migration d'`unpackWeek` se FIGE ici,
     // et l'identité cesse d'être la position.
+    // Update 2 (29.09.2026) : index 14 = `z`, le Zusatz de la cellule. Il
+    // n'est ECRIT que lorsqu'il reste quelque chose apres normalisation — une
+    // semaine sans Zusatz garde son volume exact. Quand `z` existe sans `sid`
+    // (cellule batie a la main, hors `leererTag`), l'index 13 est COMPLETE a
+    // vide pour que la position reste stable : meme doctrine que
+    // `zweitfunktion`, qui complete 4-5 avant d'ecrire en 6.
     d:(b.days||[]).map(D=>{const a=[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""];
-      if(D?.sid)a.push(D.sid);return a;}),
+      const z=zusatzNormalisieren(D?.z);
+      if(D?.sid||z)a.push(D?.sid||"");
+      if(z)a.push(z);return a;}),
     // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
     // seulement quand ils existent — une semaine sans identifiant garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
@@ -279,7 +458,16 @@ export function leererTag(sid){return{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:
 function sieben(liste,leer){const out=(liste||[]).slice();while(out.length<7)out.push(leer(out.length));return out;}
 export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
   blocks:(x.blocks||[]).map((b,bi)=>({addr:b.a||"",rechnr:b.rn||"",titles:sieben(b.t,()=>""),
-    days:sieben(b.d,()=>null).map((a,d)=>a?({uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||"",sid:sidFuer(a[13],x.tag,bi,d)}):leererTag(sidFuer("",x.tag,bi,d))),
+    days:sieben(b.d,()=>null).map((a,d)=>{
+      if(!a)return leererTag(sidFuer("",x.tag,bi,d));
+      const T={uhrzeit:a[0]||"",kunde:a[1]||"",anr:a[2]||"",ln:a[3]||"",lo:a[4]||"",re:a[5]||"",status:a[6]||"",kritisch:a[7]||"",tp:a[8]||"",ap:a[9]||"",pnr:a[10]||"",shareId:a[11]||"",sap:a[12]||"",sid:sidFuer(a[13],x.tag,bi,d)};
+      // Update 2 : le Zusatz n'est RESTITUE que s'il a ete enregistre. Une
+      // cellule ancienne n'a donc pas de champ `z` du tout — la relecture
+      // n'invente rien qui n'etait pas dans le stockage (invariant
+      // « aller-retour sans perte »), meme regle que `maId` et `boxen`.
+      const z=zusatzNormalisieren(a[14]);
+      if(z)T.z=z;
+      return T;}),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage
     // (invariant « aller-retour sans perte »). Une cellule ancienne n'a donc
