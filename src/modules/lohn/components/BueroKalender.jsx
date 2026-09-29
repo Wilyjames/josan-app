@@ -37,6 +37,17 @@
 //  clair), en-tête collant, actions au pouce, cibles 44 px, aucun
 //  défilement horizontal. Bureau : sept colonnes, survols courts, focus
 //  visible. Jetons de `styles.js` seulement — bloc ANKER-Z5-BUEROKALENDER.
+//
+//  LES ANCRES (clause 232, 29.09.2026). Chaque zone et chaque geste porte un
+//  `data-anker` STABLE, préfixé `bk-`. Une classe habille et se refait au
+//  premier coup de peinture ; un texte se traduit en cinq langues ; ni l'une
+//  ni l'autre ne tient une recette. L'ancre, elle, ne change que si le geste
+//  change — c'est elle que le registre des 191 pages vise, et c'est par elle
+//  qu'une sonde d'écran mesure un EFFET plutôt qu'un clic. Les ancres des
+//  cases portent leur date (`bk-tag-2026-10-06`) : une recette nomme le jour
+//  qu'elle vise, jamais un rang dans une grille qui bouge avec le mois.
+//  Le banc de cet écran les compte, zone par zone et geste par geste — sans
+//  lui, une ancre retirée par distraction ne se verrait nulle part.
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -47,7 +58,7 @@ import { DAYS_S, monthLabel } from "../../../lib/dates.js";
 import { bueroRepository } from "../buero.js";
 import {
   kalenderVorschlag, ausnahmeSetzen, eintraegeAus, kalenderBilanz, tastaturZiel,
-  AUSNAHME_ARTEN, GRUND_PFLICHT, ART_LABEL, QUELLE_LABEL, LEGENDE,
+  klicksNachUebernahme, AUSNAHME_ARTEN, GRUND_PFLICHT, ART_LABEL, QUELLE_LABEL, LEGENDE,
 } from "../bueroKalender.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
@@ -186,15 +197,17 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
       okLabel: tt("Monat übernehmen"),
     });
     if (!a || !a.ok) return;
-    let ok = 0; const schlecht = [];
+    let ok = 0; const schlecht = []; const geschrieben = new Set();
     for (const e of neue) {
       try {
         await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
           stunden: e.stunden, notiz: e.notiz, akteur: wer, quelle: e.quelle });
-        ok++;
+        ok++; geschrieben.add(e.datum);
       } catch (err) { schlecht.push(`${e.datum}: ${err.message}`); }
     }
-    setKlicks({});
+    // CE QUI RESTE APRÈS LA REPRISE. La règle vit dans le module pur, avec
+    // son motif et son banc — `klicksNachUebernahme` ; l'écran s'y range.
+    setKlicks(klicksNachUebernahme(klicks, geschrieben));
     // Un échec partiel ne se tait jamais : il nomme le premier jour tombé et
     // combien d'autres ont suivi. Un « ✓ » sur une moitié de mois serait le
     // faux vert exact que la maison a déjà payé.
@@ -211,14 +224,15 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
   const fokusTag = fokus || (erster ? erster.datum : "");
 
   return (
-    <div className="bk">
-      <div className="bk-kopf">
+    <div className="bk" data-anker="bk">
+      <div className="bk-kopf" data-anker="bk-kopf">
         <div className="bk-kopf-t">
           <b>{tt("Monatskalender")} · {monthLabel(monat)}</b>
           <span className="bk-kopf-s">{tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}</span>
         </div>
         <div className="bk-kopf-a">
-          <select className="inp bk-ma" value={maId} onChange={(e) => { setMaWahl(e.target.value); zurueck(); }}
+          <select className="inp bk-ma" data-anker="bk-mitarbeiter" value={maId}
+            onChange={(e) => { setMaWahl(e.target.value); zurueck(); }}
             aria-label={tt("Mitarbeiter")}>
             <option value="">{tt("— Mitarbeiter —")}</option>
             {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
@@ -227,40 +241,44 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
       </div>
 
       {/* --------- l'outil : quelle exception un clic pose --------- */}
-      <div className="bk-werkzeug">
+      <div className="bk-werkzeug" data-anker="bk-werkzeug">
         <span className="bk-wz-t">{tt("Klick setzt")}</span>
         {AUSNAHME_ARTEN.map((a) => (
           <button key={a} type="button" className={"chip-pick" + (wahl === a ? " on" : "")}
+            data-anker={"bk-art-" + a}
             aria-pressed={wahl === a}
             title={GRUND_PFLICHT.includes(a) ? tt("Diese Ausnahme verlangt einen Grund") : ""}
             onClick={() => setWahl(a)}>{tt(ART_LABEL[a])}</button>
         ))}
         <button type="button" className={"chip-pick" + (halb ? " on" : "")} aria-pressed={halb}
+          data-anker="bk-halb"
           title={kalender && kalender.soll.proTag == null
             ? tt("Halber Tag ohne hinterlegte Soll-Stunden nicht möglich") : ""}
           disabled={!!kalender && kalender.soll.proTag == null}
           onClick={() => setHalb(!halb)}>½ {tt("halber Tag")}</button>
         <span className="grow" />
-        <button type="button" className="btn-ghost sm" disabled={!Object.keys(klicks).length}
+        <button type="button" className="btn-ghost sm" data-anker="bk-zuruecknehmen"
+          disabled={!Object.keys(klicks).length}
           title={Object.keys(klicks).length ? "" : tt("Es ist nichts zurückzunehmen")}
           onClick={zurueck}>↺ {tt("Klicks zurücknehmen")}</button>
       </div>
 
       {/* --------- ce que l'écran ne sait pas encore, dit franchement --------- */}
-      {!ma && <div className="empty">{tt("Wählen Sie einen Büro-Mitarbeiter.")}
+      {!ma && <div className="empty" data-anker="bk-leer-mitarbeiter">{tt("Wählen Sie einen Büro-Mitarbeiter.")}
         <span className="empty-grund">{tt("Der Kalender zeigt den Monat einer Person — Vertrag, Feiertage und genehmigte Anträge zusammen.")}</span></div>}
       {!!ma && antraege == null &&
-        <div className="empty">{tt("Anträge werden gelesen …")}
+        <div className="empty" data-anker="bk-leer-antraege">{tt("Anträge werden gelesen …")}
           <span className="empty-grund">{tt("Anträge noch nicht gelesen — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")}</span></div>}
-      {!!fehler && <div className="bk-warn">{fehler}</div>}
-      {!!kalender && kalender.fehlt.map((f) => <div key={f.was} className="bk-warn">{f.text}</div>)}
+      {!!fehler && <div className="bk-warn" data-anker="bk-fehler">{fehler}</div>}
+      {!!kalender && kalender.fehlt.map((f) => (
+        <div key={f.was} className="bk-warn" data-anker={"bk-fehlt-" + f.was}>{f.text}</div>))}
       {!!verworfen.length &&
-        <div className="bk-warn">{tt("Einige Klicks gelten nicht mehr")}: {verworfen.join(" · ")}</div>}
+        <div className="bk-warn" data-anker="bk-verworfen">{tt("Einige Klicks gelten nicht mehr")}: {verworfen.join(" · ")}</div>}
 
       {/* --------- la grille du mois --------- */}
       {!!kalender &&
         <>
-          <div className="bk-wtage" aria-hidden="true">
+          <div className="bk-wtage" data-anker="bk-wochentage" aria-hidden="true">
             {DAYS_S.map((d) => <span key={d} className="bk-wtag">{d}</span>)}
           </div>
           {/* La grille PORTE le clavier, et non chacune de ses cases : un
@@ -268,7 +286,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
               week-end l'est toujours. Un repère qui vit sur les cases
               serait donc perdu dès le premier mois qui commence un samedi.
               Le repère visible suit `fokus` par sa classe. */}
-          <div className="bk-gitter" role="grid" onKeyDown={taste} tabIndex={0}
+          <div className="bk-gitter" data-anker="bk-gitter" role="grid" onKeyDown={taste} tabIndex={0}
             aria-label={`${tt("Monatskalender")} ${monthLabel(monat)}`}>
             {Array.from({ length: luecken }, (_, i) => <span key={"l" + i} className="bk-luecke" aria-hidden="true" />)}
             {kalender.tage.map((t) => {
@@ -294,6 +312,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
                   className={"bk-tag" + (t.art === "frei" ? " bk-frei" : "")
                     + (eigen ? " bk-geklickt" : "") + (t.sollFehlt ? " bk-ohne-soll" : "")
                     + (t.datum === fokusTag ? " bk-fokus" : "")}
+                  data-anker={"bk-tag-" + t.datum}
                   data-art={t.art} data-quelle={t.quelle} data-datum={t.datum}
                   disabled={gesperrt}
                   title={warum}
@@ -316,23 +335,34 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = [],
           </div>
 
           {/* --------- la légende : un ton, un mot --------- */}
-          <div className="bk-legende">
+          <div className="bk-legende" data-anker="bk-legende">
             {LEGENDE.map((a) => (
-              <span key={a} className="bk-lg"><span className={"wchip " + (TON[a] || "slate")}>{tt(ART_LABEL[a])}</span></span>
+              <span key={a} className="bk-lg" data-anker={"bk-lg-" + a}>
+                <span className={"wchip " + (TON[a] || "slate")}>{tt(ART_LABEL[a])}</span></span>
             ))}
           </div>
 
           {/* --------- la balance du mois, et la porte --------- */}
           {!!bilanz &&
-            <div className="bk-summe">
-              <span className="bk-sz"><b>{bilanz.nachVertrag}</b> {tt("Tage nach Vertrag")}</span>
-              <span className="bk-sz"><b>{bilanz.erfasst}</b> {tt("bereits erfasst")}</span>
-              <span className="bk-sz"><b>{bilanz.feiertage + bilanz.antraege + bilanz.ausnahmen}</b> {tt("Abwesenheiten")}</span>
-              <span className="bk-sz"><b>{bilanz.stundenNeu == null ? tt("zu ergänzen") : fh(bilanz.stundenNeu)}</b> {tt("neue Stunden")}</span>
+            <div className="bk-summe" data-anker="bk-summe">
+              <span className="bk-sz" data-anker="bk-summe-vertrag"><b>{bilanz.nachVertrag}</b> {tt("Tage nach Vertrag")}</span>
+              <span className="bk-sz" data-anker="bk-summe-erfasst"><b>{bilanz.erfasst}</b> {tt("bereits erfasst")}</span>
+              <span className="bk-sz" data-anker="bk-summe-abwesend"><b>{bilanz.feiertage + bilanz.antraege + bilanz.ausnahmen}</b> {tt("Abwesenheiten")}</span>
+              <span className="bk-sz" data-anker="bk-summe-stunden"><b>{bilanz.stundenNeu == null ? tt("zu ergänzen") : fh(bilanz.stundenNeu)}</b> {tt("neue Stunden")}</span>
             </div>}
-          <div className="aktionen-unten">
-            <span className="bk-hinweis">{tt("Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.")}</span>
-            <button type="button" className="btn-prim" disabled={!!uebernahmeGrund}
+          <div className="aktionen-unten" data-anker="bk-aktionen">
+            <span className="bk-hinweis" data-anker="bk-hinweis">{tt("Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.")}</span>
+            {/* CE QU'UN CLIC D'ABSENCE EST, ET CE QU'IL N'EST PAS. Il empêche
+                une heure de bureau sur ce jour ; il ne CRÉE aucune absence.
+                Sur le Nachweis, la journée ne devient Urlaub, Krank ou
+                Feiertag que par un Antrag approuvé ou par la liste 🎌 de la
+                maison (n°143, n°111). Sans cette phrase, un Lohn-Manager
+                croirait avoir enregistré une maladie en cliquant, et le
+                bulletin le démentirait un mois plus tard. */}
+            <span className="bk-hinweis" data-anker="bk-hinweis-abwesenheit">
+              {tt("Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhindert nur eine Bürostunde. Als Urlaub, Krank oder Feiertag erscheint der Tag nur über einen genehmigten Antrag oder die Feiertagsliste.")}</span>
+            <button type="button" className="btn-prim" data-anker="bk-uebernehmen"
+              disabled={!!uebernahmeGrund}
               title={uebernahmeGrund} onClick={uebernehmen}>
               ✓ {tt("Monat übernehmen")}{neue && neue.length ? ` · ${neue.length}` : ""}
             </button>

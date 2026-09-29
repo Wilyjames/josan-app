@@ -337,6 +337,32 @@ export function eintraegeAus(kalender) {
   return out;
 }
 
+/**
+ *  LES CLICS QUI SURVIVENT À UNE REPRISE, ET POURQUOI IL EN SURVIT.
+ *
+ *  Le piège est exact, et il coûte de l'argent. Une absence pleine n'écrit
+ *  AUCUNE ligne (règle ① de l'en-tête). Si la reprise vidait les clics, les
+ *  trois jours qu'on venait de déclarer « Krank » redeviendraient, à la
+ *  seconde même, des journées « nach Vertrag » de huit heures — et la porte
+ *  rouvrirait sur elles. Le second « Monat übernehmen » paierait trois jours
+ *  de maladie comme des jours de bureau.
+ *
+ *  Ne se retire donc que ce qui a été CONSOMMÉ : les demi-journées dont
+ *  l'écriture est vraiment entrée dans le magasin — celles-là valent
+ *  désormais `erfasst`, et les reposer serait refusé. Une écriture qui a
+ *  échoué ne consomme rien : son clic reste, parce que le magasin n'a rien
+ *  reçu et que l'écran n'a rien à oublier.
+ *
+ *  @param klicks      `{ [datum]: { art, halb, grund } }` — les clics de la session
+ *  @param geschrieben les dates dont l'écriture est ENTRÉE (Set ou tableau)
+ */
+export function klicksNachUebernahme(klicks, geschrieben) {
+  const ein = geschrieben instanceof Set ? geschrieben : new Set(geschrieben || []);
+  const reste = {};
+  for (const [datum, a] of Object.entries(klicks || {})) if (!ein.has(datum)) reste[datum] = a;
+  return reste;
+}
+
 /** Le compte du mois, pour l'écran : ce qui s'écrira, ce qui était déjà là,
  *  ce qui ne compte pas. Aucune de ces valeurs n'est un défaut : chacune est
  *  comptée sur les cases, et `stundenNeu` reste `null` tant qu'une seule

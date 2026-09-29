@@ -46,8 +46,8 @@ import {
 import { kategorienAusDaten, nachweisMonat } from "../nachweis.js";
 import {
   kalenderVorschlag, ausnahmeSetzen, eintraegeAus, kalenderBilanz, tastaturZiel,
-  antragTage, sollProTag, AUSNAHME_ARTEN, GRUND_PFLICHT, EINTRAG_QUELLEN,
-  ART_LABEL, QUELLE_LABEL, LEGENDE,
+  klicksNachUebernahme, antragTage, sollProTag, AUSNAHME_ARTEN, GRUND_PFLICHT,
+  EINTRAG_QUELLEN, ART_LABEL, QUELLE_LABEL, LEGENDE,
 } from "../bueroKalender.js";
 import BueroKalender from "../components/BueroKalender.jsx";
 
@@ -324,6 +324,60 @@ describe("Z5 · UNIT ④ — une absence n'écrit rien, une journée pleine écr
   it("les trois sources sont celles que la PORTE accepte, pas une liste parallèle", () => {
     expect(EINTRAG_QUELLEN).toBe(BUERO_QUELLEN);
     expect(BUERO_QUELLEN).toEqual(["nach_vertrag", "ausnahme", "manuell"]);
+  });
+});
+
+// ============================================================
+//  UNIT ④ bis — CE QU'UNE REPRISE CONSOMME, ET CE QU'ELLE NE CONSOMME PAS
+//
+//  Le piège coûte de l'argent et il est silencieux : une absence pleine
+//  n'écrit RIEN, donc rien dans le magasin ne se souvient d'elle. Vider les
+//  clics après la reprise ferait redevenir « nach Vertrag », à la seconde
+//  même, les jours qu'on venait de déclarer absents — et la porte rouvrirait
+//  sur eux.
+// ============================================================
+describe("Z5 · UNIT ④ bis — un clic d'absence n'est pas consommé par la reprise", () => {
+  const KLICKS = { "2026-10-19": { art: "krank", halb: false, grund: "" },
+    "2026-10-20": { art: "krank", halb: false, grund: "" },
+    "2026-10-06": { art: "krank", halb: true, grund: "" } };
+
+  it("seule la demi-journée ENTRÉE dans le magasin quitte la session", () => {
+    const reste = klicksNachUebernahme(KLICKS, ["2026-10-06"]);
+    expect(Object.keys(reste).sort()).toEqual(["2026-10-19", "2026-10-20"]);
+  });
+
+  it("une écriture qui a ÉCHOUÉ ne consomme rien : son clic tient", () => {
+    expect(klicksNachUebernahme(KLICKS, [])).toEqual(KLICKS);
+    expect(klicksNachUebernahme(KLICKS, new Set())).toEqual(KLICKS);
+  });
+
+  it("TÉMOIN — vider les clics rouvrirait la porte sur les jours d'absence", async () => {
+    await sSet(BUERO_KEY, []);
+    const rechnen = async (klicks) => {
+      let k = kalenderVorschlag({ ma: SD.mitarbeiter[0], konfigMa: KONFIG, monat: MONAT,
+        feiertage: FEIERTAGE, antraege: ANTRAEGE, vorhandene: await bueroRepository.liste() });
+      for (const [d, a] of Object.entries(klicks)) k = ausnahmeSetzen(k, d, a.art, a);
+      return eintraegeAus(k).filter((x) => x.bestehend == null);
+    };
+    const klicks = { "2026-10-19": { art: "krank", halb: false, grund: "" },
+      "2026-10-20": { art: "krank", halb: false, grund: "" },
+      "2026-10-21": { art: "krank", halb: false, grund: "" } };
+    const geschrieben = new Set();
+    for (const e of await rechnen(klicks)) {
+      await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, stunden: e.stunden,
+        akteur: "Lohnbüro", quelle: e.quelle });
+      geschrieben.add(e.datum);
+    }
+    // Ce que la règle rend : les trois clics de maladie ont survécu…
+    const reste = klicksNachUebernahme(klicks, geschrieben);
+    expect(Object.keys(reste).length, "aucune absence n'a été consommée").toBe(3);
+    expect(await rechnen(reste), "…et un second tour n'a plus rien à poser").toEqual([]);
+    // …alors que sans eux, trois journées de huit heures seraient proposées
+    // sur trois jours de maladie. C'est la mesure du danger, pas une opinion.
+    const ohne = await rechnen({});
+    expect(ohne.map((e) => e.datum).sort(), "le témoin du piège")
+      .toEqual(["2026-10-19", "2026-10-20", "2026-10-21"]);
+    expect(ohne.every((e) => e.stunden === 8)).toBe(true);
   });
 });
 
@@ -753,5 +807,85 @@ describe("Z5 · KETTE ④ — le bloc de styles, résolu à 375 et à 1280 px", 
       "bk-legende", "bk-lg", "bk-summe", "bk-sz", "bk-hinweis"];
     const manque = KLASSEN.filter((k) => !new RegExp(`\\.${k}(?![\\w-])`).test(css));
     expect(manque, "une classe inconnue n'obtient rien, sans erreur et sans trace").toEqual([]);
+  });
+});
+
+// ============================================================
+//  KETTE ⑤ — LES ANCRES (clause 232 du Wortlaut, 29.09.2026)
+//
+//  « chaque écran livré entre dans le registre des 191 pages avec ses ancres
+//  et sa recette ». Une classe habille et se refait au premier coup de
+//  peinture ; un texte se traduit en cinq langues ; ni l'une ni l'autre ne
+//  tient une recette. L'ancre, elle, ne change que si le geste change.
+//
+//  CE BANC EXISTE PARCE QU'UNE ANCRE RETIRÉE NE SE VOIT NULLE PART. Elle ne
+//  casse aucun rendu, aucun style, aucun banc de logique : la recette du
+//  registre rougirait un mois plus tard, sur le staging, et personne ne
+//  saurait quel commit l'a emportée.
+// ============================================================
+const ankerVon = (html) => new Set([...html.matchAll(/data-anker="([^"]+)"/g)].map((m) => m[1]));
+
+describe("Z5 · KETTE ⑤ — chaque zone et chaque geste porte son ancre stable", () => {
+  /** Les zones et les gestes du plein écran, nommés un par un. Cette liste
+   *  EST la recette du registre : ce qui n'y est pas ne se joue pas. */
+  const ZONEN = ["bk", "bk-kopf", "bk-werkzeug", "bk-wochentage", "bk-gitter",
+    "bk-legende", "bk-summe", "bk-summe-vertrag", "bk-summe-erfasst",
+    "bk-summe-abwesend", "bk-summe-stunden", "bk-aktionen", "bk-hinweis",
+    "bk-hinweis-abwesenheit"];
+  const GESTEN = ["bk-mitarbeiter", "bk-art-urlaub", "bk-art-krank", "bk-art-unbezahlt",
+    "bk-art-feiertag", "bk-art-sonstiges", "bk-halb", "bk-zuruecknehmen", "bk-uebernehmen"];
+
+  it("les quatorze zones et les neuf gestes sont là, au nom près", () => {
+    const anker = ankerVon(rendre());
+    expect([...ZONEN, ...GESTEN].filter((a) => !anker.has(a)),
+      "une ancre qui manque, c'est une recette qui ne se joue plus").toEqual([]);
+  });
+
+  it("TÉMOIN POSITIF · le détecteur sait dire non", () => {
+    const anker = ankerVon('<div class="bk"><button data-anker="bk-uebernehmen">x</button></div>');
+    expect(anker.has("bk-uebernehmen")).toBe(true);
+    expect(["bk-gitter", "bk-summe"].filter((a) => !anker.has(a)).length,
+      "sans ce témoin, un détecteur muet serait vert").toBe(2);
+  });
+
+  it("chaque case porte SA date : une recette nomme le jour, pas un rang", () => {
+    const anker = ankerVon(rendre());
+    const cases = [...anker].filter((a) => a.startsWith("bk-tag-"));
+    expect(cases.length, "31 cases, 31 ancres").toBe(31);
+    expect(anker.has("bk-tag-2026-10-01"), "le jour déjà saisi à la main").toBe(true);
+    expect(anker.has("bk-tag-2026-10-05"), "le premier férié").toBe(true);
+    expect(anker.has("bk-tag-2026-10-12"), "le premier jour d'Urlaub approuvé").toBe(true);
+    expect(anker.has("bk-tag-2026-10-31"), "le dernier jour du mois").toBe(true);
+    // Et chaque ancre de case est portée par le bouton qui porte sa date :
+    // deux repères sur un même élément, jamais deux éléments pour un repère.
+    const b = (rendre().match(/<button[^>]*data-datum="2026-10-06"[^>]*>/) || [])[0] || "";
+    expect(b).toContain('data-anker="bk-tag-2026-10-06"');
+  });
+
+  it("chaque case de la légende porte son art", () => {
+    const anker = ankerVon(rendre());
+    expect(LEGENDE.filter((a) => !anker.has("bk-lg-" + a))).toEqual([]);
+  });
+
+  it("les états vides et les avertissements portent aussi leur ancre", () => {
+    expect(ankerVon(rendre({}, null)).has("bk-leer-antraege"),
+      "Anträge non lus : l'état vide se vise").toBe(true);
+    expect(ankerVon(rendre({ sd: { mitarbeiter: [], zuschlaege: { feiertage: [] } }, bkonfig: {} }))
+      .has("bk-leer-mitarbeiter"), "aucune personne choisie").toBe(true);
+    expect(ankerVon(rendre({ bkonfig: { [MA]: { modus: "stunden" } } })).has("bk-fehlt-soll_pro_tag"),
+      "le contrat muet nomme son manque, et ce manque se vise").toBe(true);
+  });
+
+  it("la phrase qui dit qu'un clic d'absence n'est PAS enregistré existe, en cinq langues", () => {
+    const html = rendre();
+    expect(html).toContain('data-anker="bk-hinweis-abwesenheit"');
+    expect(html, "elle dit d'où vient une absence sur le bulletin").toMatch(/Antrag|Feiertagsliste/);
+    const phrase = "Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhindert nur eine "
+      + "Bürostunde. Als Urlaub, Krank oder Feiertag erscheint der Tag nur über einen genehmigten "
+      + "Antrag oder die Feiertagsliste.";
+    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
+      const t = ttFor(l, phrase);
+      expect(t && t !== phrase, `${l} : la phrase reste allemande`).toBe(true);
+    }
   });
 });

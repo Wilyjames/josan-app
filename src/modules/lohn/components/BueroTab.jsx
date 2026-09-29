@@ -526,19 +526,22 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               les mêmes droits, le même verrou et la même validation. */}
           {darfBuchen && !geschlossen &&
             <div className="seg no-print" style={{ marginTop: 10 }} role="tablist"
+              data-anker="buero-erfassungsart"
               aria-label={tt("Art der Erfassung")}>
               <button role="tab" aria-selected={erfassungsArt === "tag"}
                 className={erfassungsArt === "tag" ? "on" : ""}
+                data-anker="buero-erfassung-tag"
                 onClick={() => setErfassungsArt("tag")}>🕐 {tt("Tag für Tag")}</button>
               <button role="tab" aria-selected={erfassungsArt === "kalender"}
                 className={erfassungsArt === "kalender" ? "on" : ""}
+                data-anker="buero-erfassung-kalender"
                 data-testid="buero-erfassung-kalender"
                 onClick={() => setErfassungsArt("kalender")}>🗓 {tt("Monatskalender")}</button>
             </div>}
 
           {/* ---------- Le calendrier du mois (update 17 bis) ---------- */}
           {darfBuchen && !geschlossen && erfassungsArt === "kalender" &&
-            <div className="uk-karte no-print" style={{ marginTop: 10 }}>
+            <div className="uk-karte no-print" data-anker="buero-kalender-karte" style={{ marginTop: 10 }}>
               <BueroKalender monat={monat} sd={sd} bkonfig={bkonfig} liste={liste}
                 geschlossen={geschlossen} darfBuchen={darfBuchen} wer={wer} toast={toast} />
             </div>}
