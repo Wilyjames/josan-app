@@ -5324,3 +5324,22 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    LN (update 5, 11) sont deux LECTEURS ; l'accès se règle par la matrice
    des droits, pas par des copies. La mesure de l'existant et le concept de
    l'update 17 suivent dans le concept (section « Update 17 »).]
+
+« pour erfassen les heures des mitarbeiter qui travaillent au bureau , pour le confort du lohn manager une autre option doit pouvoir lui etre proposer...cette a dire pour qu il soit plus efficient, il doit pouvoir avoir un panel visuel a sa disposition ou il choisie plutot les jour ou le mitarbeiter qui travaille au buro n etait pas la..comme ca c est plus rapide » (29.09.2026, Wilfrid, CEO, à la suite de la clause 226)
+
+[→ (227) UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que
+   Wilfrid ordonne : pour les heures des salariés de bureau, une AUTRE option
+   pour le Lohn-Manager, à côté de la saisie jour par jour qui existe
+   (« Büro-Tag erfassen », state:buero, cahier §6 : « le bureau suit ce que
+   le Lohnmanager saisit et valide, pas l'Einsatztabelle ») : un panneau
+   VISUEL où il choisit les jours où le salarié de bureau n'était PAS là ;
+   le reste vaut selon le contrat ; c'est plus rapide. Ce que je lis : le
+   calendrier du mois par salarié de bureau, prérempli par la règle du
+   contrat (bueroSoll : jours et heures ouvrés) et par les jours fériés de
+   la maison (lohn_feiertage), où chaque clic pose une EXCEPTION (Urlaub,
+   Krank, unbezahlt, Feiertag, sonstiges, demi-journée) ; les jours restants
+   sont proposés comme travaillés « nach Vertrag », marqués comme tels, et
+   ne comptent qu'après la validation explicite du mois par le Lohn-Manager
+   (la même validation qu'aujourd'hui) ; l'Urlaub n'est jamais compté deux
+   fois (n°143) ; un mois clos ne se corrige plus. Les deux options écrivent
+   la même donnée (state:buero) et le même Nachweis de bureau.]
