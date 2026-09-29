@@ -83,8 +83,7 @@ const { PHASEC_SCHIRME } = await import("../../../lib/phasec.js");
 //  ne connaît plus. Année 2099, « Beispiel », « Muster » : rien de tout
 //  cela n'existe, et aucune donnée personnelle n'entre ici.
 // ============================================================
-const { ecransBauen, DOKUMENT, GABARIT, STAMMDATEN, DATA, WEEKS, SEMAINE,
-  BAUSTELLE_KEY, RIEN, PROMESSE } = await import("./_phasec-fixtures.js");
+const { ecransBauen, STAMMDATEN, DATA, RIEN } = await import("./_phasec-fixtures.js");
 
 const ECRANS = ecransBauen(createElement, {
   AkteAnsicht, DokumentAnsicht, Checkliste, KontrolleVorbereiten, LnwTab, KundenStammdaten,
@@ -130,6 +129,49 @@ function tranche(html, klasse) {
     pos = f.index + 1;
   }
   return null;
+}
+
+/** Les balises qui n'ont pas de fermeture : les empiler ferait de tout ce
+ *  qui suit leur descendance, et la chaîne d'ancêtres serait fausse. */
+const OHNE_SCHLUSS = new Set(["br", "hr", "img", "input", "meta", "link", "source",
+  "area", "base", "col", "embed", "param", "track", "wbr"]);
+
+/** Les balises sur lesquelles un doigt se pose : boutons, champs, listes
+ *  déroulantes, liens. Chacune doit atteindre la loi du pouce. */
+const TASTBAR = new Set(["button", "input", "select", "textarea", "a"]);
+
+/**
+ *  CHAQUE ÉLÉMENT TACTILE D'UN HTML RENDU, AVEC SA VRAIE CHAÎNE D'ANCÊTRES.
+ *
+ *  Un simple relevé de classes ne suffit pas : `.akt-akt>button` et
+ *  `.phc-panel>.ckl>.ckl-akt` ne s'appliquent qu'à une profondeur donnée.
+ *  Mesurer un bouton sous un parent inventé rendrait une valeur que l'écran
+ *  ne rend pas — un vert qui ne prouve rien.
+ *
+ *  Rend `[{ el, kette }]`, `kette` de la racine vers le parent immédiat.
+ */
+function interaktiveVon(html) {
+  const out = [];
+  const pile = [];
+  const re = /<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g;
+  let m;
+  while ((m = re.exec(String(html)))) {
+    const [, fermante, tag, attrs, auto] = m;
+    if (fermante) {
+      for (let i = pile.length - 1; i >= 0; i--) {
+        if (pile[i].tag === tag) { pile.length = i; break; }
+      }
+      continue;
+    }
+    const trouve = /class="([^"]*)"/.exec(attrs);
+    const classes = (trouve ? trouve[1] : "").split(/\s+/).filter(Boolean);
+    const el = { tag, classes, attrs: {} };
+    // `disabled` compte pour la cascade : un champ refusé a sa propre règle.
+    if (/(^|\s)disabled(\s|=|$)/.test(attrs)) el.attrs.disabled = "";
+    if (TASTBAR.has(tag)) out.push({ el, kette: pile.slice() });
+    if (!OHNE_SCHLUSS.has(tag) && !auto) pile.push(el);
+  }
+  return out;
 }
 
 /** Toutes les classes écrites par un HTML rendu. */
@@ -325,27 +367,124 @@ describe("CHAÎNE · ② les structures dont les règles de ce lot dépendent", 
 });
 
 describe("CHAÎNE · ③ ce que la cascade rend à ces classes, aux deux largeurs et dans les deux thèmes", () => {
-  /** Les classes réellement peintes par les quatre panneaux, celles qui
-   *  portent une cible : chacune doit atteindre 44 px à 375 px. */
-  const CIBLES = ["akt-x", "akt-d-btn", "akt-mehr", "dka-x", "ckl-x", "kvb-x", "kst-tag"];
-
   it("chaque cible PEINTE atteint 44 px à 375 px, dans les deux thèmes", () => {
-    const toutes = new Set();
-    for (const p of PEINTS) for (const k of klassenVon(p.html)) toutes.add(k);
-    const jugees = CIBLES.filter((c) => toutes.has(c));
-    expect(jugees.length, "aucune cible de la liste n est peinte : le banc mesurerait du vide")
-      .toBeGreaterThan(3);
+    // ------------------------------------------------------------
+    //  29.09.2026 · P2 — LA LISTE DES CIBLES ÉTAIT ÉCRITE À LA MAIN, et
+    //  c'était le trou. Sept classes y figuraient ; les six écrans en
+    //  peignent bien davantage, et une cible neuve n'y entrait que si
+    //  quelqu'un y pensait. Un garde qui ne juge que ce qu'on lui a nommé
+    //  laisse passer tout le reste sans rien dire — le garde-fou qui cache
+    //  le manque, appliqué à un banc.
+    //
+    //  Les cibles sont donc RÉCOLTÉES dans le HTML rendu : chaque bouton,
+    //  chaque select, chaque champ, avec SA VRAIE CHAÎNE D'ANCÊTRES. La
+    //  chaîne n'est pas un détail : `.akt-akt>button` et
+    //  `.phc-panel>.ckl>.ckl-akt` ne s'appliquent qu'à cette profondeur-là,
+    //  et une mesure faite sur un parent inventé dirait autre chose que
+    //  l'écran.
+    // ------------------------------------------------------------
+    const cibles = [];
+    for (const p of PEINTS) {
+      // Les quatre panneaux vivent DANS le voile ; les deux onglets vivent
+      // dans leur module. Coiffer un onglet du voile activerait des règles
+      // qui ne le concernent pas.
+      const dessus = ["akt", "dka", "ckl", "kvb"].includes(p.racine) ? VOILE : [];
+      for (const c of interaktiveVon(p.html)) cibles.push({ ...c, dessus, ecran: p.nom });
+    }
+    expect(cibles.length, "aucune cible peinte : le banc mesurerait du vide").toBeGreaterThan(20);
+
     const sous = [];
+    const versteckt = new Set();
     for (const thema of ["hell", "dunkel"]) {
-      for (const cl of jugees) {
-        const m = mes(thema, 375, ...VOILE, el("div", cl.slice(0, 3)), el("button", cl));
+      for (const c of cibles) {
+        const m = R.rechnen(
+          [thema === "dunkel" ? HTML_D : HTML_C, INHALT, ...c.dessus, ...c.kette, c.el],
+          { thema, breite: 375 });
+        const nom = c.el.tag + (c.el.classes.length ? "." + c.el.classes.join(".") : "");
+        // CE QUE LA FEUILLE CACHE N'A PAS DE CIBLE, et on le MESURE plutôt
+        // que de le supposer : le champ de fichier de la Dokument-Ansicht
+        // est `display:none` et c'est le bouton à côté qui l'ouvre. Une
+        // exception écrite à la main aurait aussi couvert le jour où la
+        // règle disparaît.
+        if (String(R.wert(m, "display", thema) || "").trim() === "none") {
+          versteckt.add(nom);
+          continue;
+        }
         const h = R.px(m, "height", thema);
         const mh = R.px(m, "min-height", thema);
         const haut = h === null ? mh : h;
-        if (!(haut >= 44)) sous.push("." + cl + " (" + thema + ") : " + haut);
+        if (!(haut >= 44)) {
+          const ligne = c.ecran + " · " + nom + " (" + thema + ") : " + haut;
+          if (!sous.includes(ligne)) sous.push(ligne);
+        }
       }
     }
     expect(sous, "une cible peinte reste sous la loi du pouce").toEqual([]);
+    // Ce qui a été écarté est NOMMÉ, jamais tu : une liste qui grossirait en
+    // silence redeviendrait la liste écrite à la main qu'on vient de retirer.
+    expect([...versteckt].sort(), "la liste des cibles cachées a changé")
+      .toEqual(["input.dka-datei"]);
+  });
+
+  it("aucune cible PEINTE n éteint son anneau de focus", () => {
+    // CLAUSE 228 : « focus visible ». Au clavier, un geste qu'on ne voit pas
+    // recevoir le focus est un geste perdu — et c'est le seul chemin de
+    // celui qui ne se sert pas d'une souris.
+    //
+    // CE QUE CE CONTRÔLE MESURE VRAIMENT, ET CE QU'IL NE MESURE PAS. La
+    // feuille porte une règle NUE, `:focus-visible{outline:2px solid …}`
+    // (styles.js l.67, l.1028, l.5094) : tout élément en reçoit un. Ce
+    // contrôle ne prouve donc pas que quelqu'un a pensé au focus — il
+    // prouve qu'aucune règle plus précise ne l'ÉTEINT au passage. Le
+    // risque est réel et il existe déjà ailleurs dans cette feuille
+    // (`.td-karte-h:focus-visible{outline:none;…}`) : un `outline:none`
+    // écrit pour le style enlève le seul repère du clavier, et rien ne
+    // crie. Un remplacement par une ombre compte comme un signe ; un
+    // `outline:none` tout seul ne compte pas.
+    const sans = [];
+    for (const p of PEINTS) {
+      const dessus = ["akt", "dka", "ckl", "kvb"].includes(p.racine) ? VOILE : [];
+      for (const c of interaktiveVon(p.html)) {
+        const el = { ...c.el, etat: ["focus-visible"] };
+        const m = R.rechnen([HTML_C, INHALT, ...dessus, ...c.kette, el], { thema: "hell", breite: 1280 });
+        if (String(R.wert(m, "display", "hell") || "").trim() === "none") continue;
+        const anneau = String(R.wert(m, "outline", "hell") || "");
+        const ombre = String(R.wert(m, "box-shadow", "hell") || "");
+        if (!/\d+px\s+solid/.test(anneau) && !/\d/.test(ombre)) {
+          const nom = c.el.tag + (c.el.classes.length ? "." + c.el.classes.join(".") : "");
+          const ligne = p.nom + " · " + nom;
+          if (!sans.includes(ligne)) sans.push(ligne);
+        }
+      }
+    }
+    expect(sans, "une cible peinte ne montre pas son focus").toEqual([]);
+
+    // TÉMOIN POSITIF — LES DEUX BRANCHES DU DÉTECTEUR RÉAGISSENT. Sans ce
+    // témoin, une branche cassée rendrait le contrôle vert pour n'importe
+    // quoi. `.td-karte-h` est le cas réel qui existe déjà dans cette
+    // feuille : il ÉTEINT l'anneau (première branche : non) et le remplace
+    // par une ombre (seconde branche : oui).
+    const eteint = R.rechnen(
+      [HTML_C, INHALT, { tag: "div", classes: ["td-karte-h"], attrs: {}, etat: ["focus-visible"] }],
+      { thema: "hell", breite: 1280 });
+    expect(String(R.wert(eteint, "outline", "hell") || "").trim(),
+      "le cas témoin n éteint plus son anneau : le détecteur ne prouve plus rien").toBe("none");
+    expect(/\d/.test(String(R.wert(eteint, "box-shadow", "hell") || "")),
+      "le cas témoin ne remplace plus l anneau par une ombre").toBe(true);
+  });
+
+  it("TÉMOIN POSITIF — le récolteur voit la chaîne, pas seulement l élément", () => {
+    // Sans ce témoin, un récolteur cassé rendrait des chaînes vides et la
+    // mesure ci-dessus jugerait des boutons hors de tout contexte.
+    const trouve = interaktiveVon(
+      '<div class="a"><span class="b"><button class="c">x</button></span></div>');
+    expect(trouve.length).toBe(1);
+    expect(trouve[0].kette.map((x) => x.classes.join("."))).toEqual(["a", "b"]);
+    expect(trouve[0].el.classes).toEqual(["c"]);
+    // Une balise auto-fermante ne doit pas avaler ce qui la suit.
+    const deux = interaktiveVon('<div class="a"><input class="i"/><button class="c">x</button></div>');
+    expect(deux.map((x) => x.el.tag)).toEqual(["input", "button"]);
+    expect(deux[1].kette.map((x) => x.classes.join("."))).toEqual(["a"]);
   });
 
   it("les quatre panneaux PEINTS rendent la surface de la maison dans les deux thèmes", () => {
