@@ -31,7 +31,11 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { clean, dateLabel } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js";
+// `dateLabel` vit dans dates.js (voir LnwTab.jsx) : le build le refuse depuis format.js.
+// `revDate` : `dateLabel` attend une Date ; une chaîne ISO lui ferait rendre
+// une date VIDE en silence (un format qui ne colle pas se lit comme une absence).
+import { dateLabel, revDate } from "../../../lib/dates.js";
 import { baustellenRegister } from "../logic.js";
 import { projekteRepository } from "../repository.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
@@ -44,6 +48,9 @@ import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
 import { sGet } from "../../../lib/storage.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
+// une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 
 /** Un statut se lit dans sa PASTILLE, jamais dans la couleur d'un bouton
  *  (charte 4B point 6, et le faux vert du pictogramme mesuré par la maison). */
@@ -112,7 +119,7 @@ export default function AkteAnsicht({
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
   const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
-  const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet("state:dienste", null) });
+  const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
   const register = useMemo(
     () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
@@ -225,7 +232,7 @@ export default function AkteAnsicht({
           <div className="akt-paar">
             <dt>{tt("Zeitraum")}</dt>
             <dd>{zeitraum && zeitraum.von && zeitraum.bis
-              ? <span className="akt-w">{dateLabel(zeitraum.von)} – {dateLabel(zeitraum.bis)}</span>
+              ? <span className="akt-w">{dateLabel(revDate(zeitraum.von))} – {dateLabel(revDate(zeitraum.bis))}</span>
               : <span className="akt-offen">{tt(OFFEN)}</span>}</dd>
           </div>
           <div className="akt-paar">
@@ -256,7 +263,7 @@ export default function AkteAnsicht({
             <tbody>
               {((bund && bund.einsaetze) || []).slice(0, 60).map((e, i) => (
                 <tr key={`${e.weekTag || ""}|${e.bi}|${e.tag}|${i}`}>
-                  <td>{e.datum ? dateLabel(e.datum) : <span className="akt-offen">{tt(OFFEN)}</span>}</td>
+                  <td>{e.datum ? dateLabel(revDate(e.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td className="akt-nr">{clean(e.weekTag)}</td>
                   <td>{clean(e.uhrzeit) || <span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td>{clean(e.status) || <span className="akt-offen">{tt(OFFEN)}</span>}</td>
@@ -339,7 +346,7 @@ export default function AkteAnsicht({
             <tbody>
               {((bund && bund.material) || []).slice(0, 60).map((m, i) => (
                 <tr key={`${m.datum || ""}|${m.name || ""}|${i}`}>
-                  <td>{m.datum ? dateLabel(m.datum) : <span className="akt-offen">{tt(OFFEN)}</span>}</td>
+                  <td>{m.datum ? dateLabel(revDate(m.datum)) :<span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td>{clean(m.name) || <span className="akt-offen">{tt(OFFEN)}</span>}</td>
                   <td className="akt-num">{m.menge == null || m.menge === ""
                     ? <span className="akt-offen">{tt(OFFEN)}</span>

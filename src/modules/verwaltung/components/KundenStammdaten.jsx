@@ -39,6 +39,9 @@ import { clean } from "../../../lib/format.js";
 // lettres — c'est le défaut du 24.07 (« les ecriture beugent »), et il ne
 // dépend pas de l'écran qui l'a subi le premier.
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
+// Le champ de date de la maison : un champ de date natif nu affiche
+// « tt.mm.jjjj » à l'ouvrier (garde agenten-datumfeld).
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
   LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
@@ -196,7 +199,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Gültig ab")}</span>
-              <input type="date" value={fiche.gueltigAb || ""} disabled={!darfSchreiben}
+              <DatumFeld className="inp" value={fiche.gueltigAb || ""} disabled={!darfSchreiben}
                 onChange={(e) => feldSetzen("gueltigAb", e.target.value)} data-testid="kst-gueltig" />
             </label>
 

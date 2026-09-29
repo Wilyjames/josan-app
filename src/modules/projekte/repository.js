@@ -13,9 +13,41 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+import { AKTEN_KEY } from "../../lib/akte.js";
+import { darfSchreiben } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 
 export const PROJEKTE_QK = ["projekte"];
+
+// ---------------------------------------------------------------------------
+//  29.09.2026 · F1 — LA PORTE DU REGISTRE DES AKTE. `state:akten` ne porte que
+//  des entrées (le compteur vit au carnet des documentations, lib/akte.js) ;
+//  l'Akte et le panneau de la phase C le LISENT par useQuery (["akten", …]).
+//  Ce qui l'écrira passe par ici et par ici seulement : une écriture qui
+//  n'invaliderait pas sa racine laisserait l'écran attendre le balayage des
+//  15 s (garde interaktion.invalidation-clefs, n°39 : « immédiatement »).
+// ---------------------------------------------------------------------------
+export const AKTEN_QK = ["akten"];
+export const aktenRepository = {
+  async list() { return sGet(AKTEN_KEY, null); },
+  /** Écrit le registre entier et laisse sa trace au Verlauf (n°158 : aucune
+   *  écriture muette) : qui, combien d'entrées avant et après, pourquoi.
+   *  Le droit se juge ICI, avant d'écrire (Gate Sweep, WRONG ACTOR) : le
+   *  registre des AKTE appartient au domaine `projekte`, et la surcharge de
+   *  la Geschäftsführung (Schreibrechte) s'applique comme partout. */
+  async setzen(register, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
+    if (!darfSchreiben("projekte", drole, schreibRechte)) {
+      throw new Error("Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
+    }
+    const alt = await sGet(AKTEN_KEY, null);
+    const zaehl = (r) => (r && typeof r === "object" ? Object.keys(r.eintraege || r).length : 0);
+    await sSet(AKTEN_KEY, register);
+    await logEreignis({ domaene: "projekte", aktion: "akten_register_gesetzt", akteur,
+      grund: clean(grund), vorher: String(zaehl(alt)), nachher: String(zaehl(register)) });
+    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    return register;
+  },
+};
 
 // n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
 // Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la
@@ -25,7 +57,10 @@ export const PROJEKTE_QK = ["projekte"];
 export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
 export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: PROJEKTE_QK }); } catch { /* hors app */ } };
+// La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
+// première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
+// par useQuery — une constante ici la rendait invisible à la garde (29.09).
+const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
 const _projekteRepositoryRoh = {
