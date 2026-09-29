@@ -9164,4 +9164,142 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* ===================================================================
+   == ANKER-Z5-BUEROKALENDER == LE MOIS DU BUREAU, UNE CASE PAR JOUR
+   29.09.2026 — clause 227 du Wortlaut (update 17 bis), section 4C.
+
+   CE QUE CE BLOC HABILLE. La seconde option de saisie des heures de
+   bureau : le calendrier du mois d un salarie, prerempli par son contrat
+   et par les feries de la maison, ou un clic pose une ABSENCE.
+   (src/modules/lohn/components/BueroKalender.jsx)
+
+   CE QU IL NE FAIT PAS, ET C EST LA REGLE. Il ne peint AUCUN statut sur
+   une case. Une case est un bouton ; un bouton ne dit jamais un etat
+   (charte 4B.6, « faux vert du pictogramme »). Ce qu une case a de
+   colore, c est son FOCUS et son clic — des etats d interaction, pas des
+   faits. Le fait vit dans la pastille .wchip que la case contient, et
+   cette pastille lit les jetons de statut poses par P0.
+
+   POURQUOI UNE CASE DESACTIVEE NE PALIT PAS. La norme des boutons fait
+   tomber un controle desactive a opacity .45. Une case de week-end ou une
+   journee deja saisie a la main est desactivee — mais elle PORTE un fait
+   qu on doit lire : des heures, un nom d etat, une source. La faire palir
+   rendrait la moitie du mois illisible et baisserait au passage tous ses
+   contrastes sous le seuil. Le refus est donc porte par le title (S38) et
+   par le curseur, jamais par l encre.
+
+   Jetons seulement, aucune couleur en dur, aucun !important, aucun
+   degrade neuf. Media query en FIN de bloc : le telephone garde le
+   dernier mot, et sous 430 px la grille de sept devient UNE colonne ou
+   chaque case porte son propre jour de semaine.
+
+   Garde : src/modules/lohn/__tests__/z5-buero-kalender.test.js
+   =================================================================== */
+.bk{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.bk-kopf{position:sticky;top:0;z-index:12;display:flex;align-items:flex-start;
+ gap:var(--sp-3);padding:var(--sp-2) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.bk-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bk-kopf-t b{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.bk-kopf-s{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.bk-kopf-a{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.bk-ma{min-height:var(--tap);max-width:260px}
+
+/* L outil : ce qu un clic va poser. Une barre basse, pas une carte — elle
+   commande la grille, elle ne rivalise pas avec elle. */
+.bk-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
+ border:1px solid var(--linie-weich);border-radius:var(--r-m)}
+.bk-wz-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted)}
+.bk-werkzeug .chip-pick{min-height:var(--tap);padding-left:12px}
+
+/* Ce que l ecran ne sait pas encore, dit franchement — et lisible : ton de
+   statut sur sa propre surface, jamais une encre de statut sur une coque. */
+.bk-warn{display:flex;gap:var(--sp-2);margin:0;padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+.bk-wtage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);padding:0 2px}
+.bk-wtag{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted);text-align:center}
+
+/* La grille PORTE le clavier : un bouton desactive ne recoit pas le focus,
+   et une case de week-end l est toujours. Son anneau se voit donc. */
+.bk-gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);min-width:0}
+.bk-gitter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;
+ border-radius:var(--r-s)}
+.bk-luecke{min-height:0}
+
+.bk-tag{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ min-height:84px;min-width:0;padding:var(--sp-2);text-align:left;
+ background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie);border-radius:var(--r-s);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);
+ line-height:var(--lh-eng);cursor:pointer;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix),transform var(--tr-fix)}
+.bk-tag:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.bk-tag:active:not(:disabled){transform:translateY(0) scale(.985)}
+.bk-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-tag:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+/* Le repere du clavier suit le doigt, pas le fait. */
+.bk-fokus{border-color:var(--fokus);box-shadow:0 0 0 2px var(--akzent-weich)}
+/* Un jour sans travail rentre : surface basse, jamais une couleur d alerte. */
+.bk-frei{background:var(--flaeche-tief);color:var(--tx-muted)}
+/* Une case dont le contrat ne dit pas les heures porte un lisere — et elle
+   l ECRIT aussi dans .bk-tag-std : le lisere ne parle jamais tout seul. */
+.bk-ohne-soll{border-color:var(--st-warn)}
+/* Ce qui vient d un clic de cette session se distingue de ce qui vient du
+   magasin : un filet d accent, la marque de la maison, pas un statut. */
+.bk-geklickt{border-left:3px solid var(--akzent)}
+.bk-tag-kopf{display:flex;align-items:baseline;gap:6px;width:100%}
+.bk-tag-wt{display:none;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+.bk-tag-n{font-size:var(--t-text);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+.bk-tag .wchip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-tag-frei{font-size:var(--t-mikro);color:var(--tx-muted)}
+.bk-tag-std{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tx-body)}
+.bk-tag-q{font-size:var(--t-mikro);color:var(--tx-muted);max-width:100%;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bk-legende{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.bk-lg{display:inline-flex;min-width:0}
+.bk-summe{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3);
+ background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m)}
+.bk-sz{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.bk-sz b{font-size:var(--t-kopf);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte);margin-right:4px}
+.bk-hinweis{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:430px){
+ .bk-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ .bk-kopf-a{margin-left:0}
+ .bk-ma{max-width:none;width:100%}
+ .bk-werkzeug{padding:var(--sp-2)}
+ .bk-werkzeug .chip-pick{flex:1 1 auto;justify-content:center}
+ /* UNE COLONNE. La semaine ne se lit plus en grille : chaque case porte
+    donc son propre jour de semaine, et les cases vides disparaissent. */
+ .bk-wtage{display:none}
+ .bk-luecke{display:none}
+ .bk-gitter{grid-template-columns:minmax(0,1fr)}
+ .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;
+  min-height:var(--tap);gap:var(--sp-2)}
+ .bk-tag-kopf{width:auto}
+ .bk-tag-wt{display:inline}
+ .bk-tag-std{margin-left:auto}
+ .bk-tag-q{flex:1 1 100%}
+ .bk-summe{flex-direction:column;gap:var(--sp-2)}
+}
+/* ---- fin ANKER-Z5-BUEROKALENDER ---- */
 `;
