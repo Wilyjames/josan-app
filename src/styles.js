@@ -9301,11 +9301,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .sd-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 /* 2.3 · L ERREUR DU PANNEAU, ENFIN DANS LES DEUX THEMES (mesure 3). Meme
    forme que l alerte du Postfach : un filet a gauche, les jetons de
-   statut, la taille de l aide. 5,82:1 en clair, 7,63:1 en sombre. */
-.sd-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);
+   statut, la taille de l aide. 5,82:1 en clair, 7,63:1 en sombre.
+   L Import-Vorschau partage cette forme, et c est voulu : les deux
+   panneaux vivent dans la meme modale, souvent l un apres l autre. Une
+   lecture qui echoue et une porte qui refuse doivent se reconnaitre du
+   premier coup d oeil, sans qu on ait a lire pour savoir qu il s agit
+   d un ennui. Les deux contrastes mesures valent donc pour les deux. */
+.sd-fehler,.iv-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);
  border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
  padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);
  font-weight:var(--fw-stark);line-height:var(--lh-text)}
+.iv-fehler{margin:var(--sp-3) 0}
 /* 2.5 · LES DEUX PORTES DE LA PHASE C, depuis le Schicht-Detail. Mesure
    du resolveur : .sd-mehr n a AUCUN survol — un bouton qui ne repond pas
    sous le pointeur ne dit pas qu il est cliquable — et son etat desactive

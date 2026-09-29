@@ -116,6 +116,48 @@ describe("UNIT · le bloc P1 existe, et il ne prend rien a personne", () => {
     expect((sans.match(/(^|[;{\s])--[\w-]+\s*:/g) || []).length).toBe(1);
   });
 
+  it("AUCUNE PROSE HORS COMMENTAIRE — le second piege du gabarit, apres l accent grave", () => {
+    // 29.09.2026, reprise P1 — MESURE, PAS SUPPOSITION. Une reprise de ce
+    // bloc a ajoute du texte APRES le `*/` qui fermait un commentaire : la
+    // phrase est restee dans la feuille, en CSS cru, suivie d un second
+    // `*/` orphelin. `node --check` ne voit rien (c est dans un literal),
+    // le fichier s importe, la feuille se construit — et le navigateur
+    // avale la ligne entiere jusqu a l accolade suivante, ce qui a fait
+    // disparaitre la regle d erreur du panneau. Le banc de cascade l a
+    // dit, mais par un contraste nul, huit cas plus loin : une garde qui
+    // NOMME la cause vaut mieux qu un symptome.
+    //
+    // La regle : hors commentaire, toute ligne non vide du bloc est soit
+    // une ouverture ou fermeture d accolade, soit une declaration, soit un
+    // selecteur — donc elle se termine par `{`, `}`, `;` ou `,`. Une
+    // phrase francaise ne finit par aucun des quatre.
+    // La tranche du bloc s arrete AVANT le `*/` de sa propre marque de
+    // fin : le `/*` qui l ouvre est donc toujours pendant, et il ne prouve
+    // rien. On le retire par le nom de la marque, pas en jetant la
+    // derniere ligne — une garde qui jette une ligne au hasard finit par
+    // jeter la seule qui comptait.
+    const corps = ohneKommentare(BLOC).replace(/\/\*\s*$/, "");
+    const lignes = corps.split("\n").map((l) => l.trim()).filter(Boolean);
+    expect(lignes.length).toBeGreaterThan(40);
+    const suspectes = lignes.filter((l) => !/[{};,]$/.test(l));
+    expect(suspectes, "prose ou fragment hors commentaire : " + suspectes.join(" | ")).toEqual([]);
+    // …et aucun `*/` ne traine hors d un commentaire.
+    expect(corps).not.toContain("*/");
+  });
+
+  it("TEMOIN POSITIF — la garde de la prose sait reconnaitre le defaut qui l a fait naitre", () => {
+    const faux = "/* un commentaire. */\n   suite de phrase restee dehors. */\n.x{color:red}";
+    const sans = ohneKommentare(faux);
+    const suspectes = sans.split("\n").map((l) => l.trim()).filter(Boolean)
+      .filter((l) => !/[{};,]$/.test(l));
+    expect(suspectes.length, "la phrase orpheline doit etre vue").toBe(1);
+    // …et elle laisse passer une feuille saine, selecteurs groupes compris.
+    const sain = "/* c */\n.a,\n.b{color:red;\n background:blue}\n@media(max-width:430px){\n .a{top:0}\n}";
+    const propres = ohneKommentare(sain).split("\n").map((l) => l.trim()).filter(Boolean)
+      .filter((l) => !/[{};,]$/.test(l));
+    expect(propres, "une feuille saine ne doit rien declencher").toEqual([]);
+  });
+
   it("le telephone garde le dernier mot : les media queries du bloc sont en FIN de bloc", () => {
     const premiere = BLOC.indexOf("@media");
     expect(premiere).toBeGreaterThan(-1);
@@ -606,9 +648,33 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     const i = IV.indexOf('className="btn-prim iv-ok"');
     const bloc = IV.slice(i, i + 420);
     expect(bloc).toContain("disabled={!bereit}");
-    expect(bloc).toMatch(/title=\{!bereit \? tt\(/);
+    // 29.09.2026, reprise P1 — LE MOTIF A TROIS BRANCHES, ET C EST POUR CELA
+    // QU IL A UN NOM. Ce cas exigeait la forme litterale
+    // `title={!bereit ? tt(…)`. Elle ne valait que tant qu il n y avait
+    // qu un seul refus possible. Le banc de rendu du meme jour a montre
+    // qu il y en avait trois — lecture en vol, lecture absente, cellules
+    // encore ouvertes — et que la porte s ouvrait sur les deux premiers.
+    // Le motif vit donc dans `grund`, calcule une fois et rendu AU title
+    // ET a l ecran, pour qu on ne puisse pas les faire diverger. La garde
+    // ne s affaiblit pas : elle exige toujours que le title soit
+    // conditionne par le refus, elle exige EN PLUS que les trois branches
+    // du motif viennent du dictionnaire, et le banc de rendu mesure
+    // desormais la phrase elle-meme, ce que ce cas-ci n a jamais su faire.
+    expect(bloc).toMatch(/title=\{!bereit \? grund : ""\}/);
     // Et le motif est une phrase du dictionnaire, pas une chaine nue.
     expect(bloc).not.toMatch(/title="[^"]+"/);
+    const debut = IV.indexOf("const grund =");
+    expect(debut, "le motif nomme doit exister").toBeGreaterThan(-1);
+    const g = IV.slice(debut, IV.indexOf(";", IV.indexOf("Erst entscheiden", debut)));
+    // QUATRE refus, quatre phrases : lecture ratee, lecture en vol,
+    // lecture absente, cellules encore ouvertes. Le compte est exact et
+    // non « au moins » : une branche ajoutee sans phrase, ou une phrase
+    // ajoutee sans branche, doit faire rougir ce cas.
+    expect((g.match(/tt\(/g) || []).length,
+      "quatre refus, quatre phrases du dictionnaire : " + g).toBe(4);
+    expect((g.match(/\?/g) || []).length, "quatre refus, trois questions").toBe(3);
+    expect(g, "aucune branche du motif ne rend une chaine nue")
+      .not.toMatch(/[?:]\s*"/);
   });
 
   it("Material porte bien .k2-mat, ses champs .mat-mg et la legende .fns de la position", () => {

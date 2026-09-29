@@ -260,6 +260,35 @@ describe("RENDU · les etats de l Import-Vorschau : null n est pas []", () => {
     expect(h).toContain("die gewählten Wochen enthalten keine einzige Zelle");
   });
 
+  it("LECTURE ECHOUEE — le motif de l appelant, et AUCUNE des trois autres phrases", () => {
+    // Une lecture qui echoue n est pas une lecture qui n a pas eu lieu.
+    // Sans ce quatrieme etat, l ecran repondait « noch nicht gelesen » a
+    // un classeur illisible : vrai sur la forme, faux sur le fond.
+    const h = vorschau({ ergebnis: null, fehler: "Blatt KW39 fehlt" });
+    expect(ancren(h)).toContain("import-vorschau.fehler");
+    expect(h, "le motif de l appelant est montre tel quel").toContain("Blatt KW39 fehlt");
+    expect(ancren(h)).not.toContain("import-vorschau.ungelesen");
+    expect(ancren(h)).not.toContain("import-vorschau.leer");
+    expect(ancren(h)).not.toContain("import-vorschau.laedt");
+    // Il passe meme devant le chargement : rien ne se lit plus.
+    const h2 = vorschau({ ergebnis: null, laedt: true, fehler: "Blatt KW39 fehlt" });
+    expect(ancren(h2)).toContain("import-vorschau.fehler");
+    expect(ancren(h2)).not.toContain("import-vorschau.laedt");
+    // …et la porte est fermee, avec SON motif.
+    const b = knopfNachAnker(h, "import-vorschau.fuss.bestaetigen");
+    expect(b).toContain("disabled");
+    expect(b).toContain("Die Datei konnte nicht gelesen werden");
+    expect(deklariert("iv-fehler"), ".iv-fehler n est declaree nulle part").toBe(true);
+  });
+
+  it("un motif qui n est QUE des espaces n est pas un motif — l ecran ne l affiche pas", () => {
+    // Un champ d erreur rempli d espaces donnerait un bandeau rouge vide :
+    // l ecran dirait « ennui » sans jamais dire lequel.
+    const h = vorschau({ ergebnis: null, fehler: "   " });
+    expect(ancren(h)).not.toContain("import-vorschau.fehler");
+    expect(ancren(h)).toContain("import-vorschau.ungelesen");
+  });
+
   it("CHARGEMENT — le squelette de P0, et ses classes sont declarees", () => {
     const h = vorschau({ ergebnis: null, laedt: true });
     expect(ancren(h)).toContain("import-vorschau.laedt");
@@ -277,7 +306,8 @@ describe("RENDU · les etats de l Import-Vorschau : null n est pas []", () => {
     // inconnue ne retient la porte. Le bouton etait donc ACTIF tant que
     // `ergebnis` manquait — un vert qui ne mesure rien.
     for (const props of [{ ergebnis: null }, { ergebnis: undefined },
-      { ergebnis: null, laedt: true }]) {
+      { ergebnis: null, laedt: true }, { ergebnis: null, fehler: "Blatt KW39 fehlt" },
+      { ergebnis: [], fehler: "Blatt KW39 fehlt" }]) {
       const h = vorschau(props);
       const b = knopfNachAnker(h, "import-vorschau.fuss.bestaetigen");
       expect(b, JSON.stringify(Object.keys(props))).toContain("disabled");
@@ -285,8 +315,9 @@ describe("RENDU · les etats de l Import-Vorschau : null n est pas []", () => {
     }
   });
 
-  it("et le motif du refus est le MEME au title et a l ecran, pour les trois refus", () => {
+  it("et le motif du refus est le MEME au title et a l ecran, pour les quatre refus", () => {
     const faelle = [
+      [{ ergebnis: null, fehler: "Blatt KW39 fehlt" }, "Die Datei konnte nicht gelesen werden"],
       [{ ergebnis: null, laedt: true }, "Die Datei wird noch gelesen"],
       [{ ergebnis: null }, "Noch keine Datei gelesen — es gibt nichts zu bestätigen"],
       [{}, "Erst entscheiden"],
@@ -389,6 +420,7 @@ describe("RENDU · aucune classe ecrite par ces ecrans ne dessine dans le vide",
         vorschau({}, b), vorschau({ ergebnis: null }, b),
         vorschau({ ergebnis: null, laedt: true }, b), vorschau({ ergebnis: [] }, b),
         vorschau({ ergebnis: PROPRE }, b),
+        vorschau({ ergebnis: null, fehler: "Blatt KW39 fehlt" }, b),
       ]) for (const k of klassen(h)) tous.add(k);
     }
     expect(tous.size, "le banc doit avoir vu de quoi juger").toBeGreaterThan(25);

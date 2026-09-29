@@ -34,13 +34,16 @@
 //  texte traduit ou un ordre de colonnes. Le rapport de cette mission les
 //  liste zone par zone, avec la recette qui les joue.
 //
-//  LES TROIS ETATS, ET POURQUOI L'ECRAN EN COMPTAIT DEUX DE TROP EN UN.
+//  LES QUATRE ETATS, ET POURQUOI L'ECRAN EN COMPTAIT TROIS DE TROP EN UN.
 //  `wochenAus(null)` rend `[]`, exactement comme une lecture qui a
 //  vraiment rendu zero semaine. L'ecran disait donc « Nichts zu
 //  importieren — die gewaehlten Wochen enthalten keine einzige Zelle » —
 //  une PHRASE DE FAIT — alors qu'aucune lecture n'avait eu lieu, ou
 //  qu'elle avait echoue. C'est le defaut nomme « un inconnu montre comme
-//  un fait » : `null` n'est pas `[]`. Trois etats desormais distincts :
+//  un fait » : `null` n'est pas `[]`. Quatre etats desormais distincts :
+//    · `fehler` renseigne        → le motif de l'appelant, montre tel
+//                                  quel : la lecture a eu lieu et elle a
+//                                  echoue, ce qui n'est pas « rien lu » ;
 //    · `laedt` vrai              → le squelette de P0, qui DIT la forme
 //                                  de ce qui arrive ;
 //    · `ergebnis` absent (null   → « noch nicht gelesen », qui ne parle
@@ -48,6 +51,12 @@
 //    · `ergebnis` present, zero  → « nichts zu importieren », la seule
 //       semaine                    phrase qui affirme quelque chose sur
 //                                  le classeur, et la seule qui le peut.
+//
+//  ET LA PORTE SUIT LES QUATRE. `darfBestaetigen([], {})` rend `true` :
+//  sans semaine, aucune cellule inconnue ne retient la porte. Le bouton
+//  « Import bestätigen » etait donc ACTIF sur une lecture absente, en vol
+//  ou ratee — un vert qui ne mesure rien. La garde de zusatz.js n'est pas
+//  affaiblie : l'ecran lui AJOUTE ses trois refus, et chacun dit lequel.
 // ============================================================
 import { useState } from "react";
 // 29.09.2026, reprise B2 — meme correction que SchichtDetail : `tt` venait en
@@ -91,6 +100,13 @@ export default function ImportVorschau({
   // B4, ouvre l'ecran une fois `dispoLesen` rendu) garde exactement le
   // comportement d'avant. Le defaut n'invente donc rien.
   laedt = false,
+  // …et il DIT quand la lecture a echoue. Sans ce champ, un classeur
+  // illisible revenait ici comme `ergebnis` absent, donc comme « noch
+  // nicht gelesen » : vrai sur la forme, faux sur le fond — la lecture a
+  // bien eu lieu, elle a echoue, et c est ce qu il faut montrer a celui
+  // qui doit choisir un autre fichier. Vide par defaut : un appelant qui
+  // ne le passe pas ne change pas de comportement.
+  fehler = "",
   onBestaetigen, onAbbrechen,
 }) {
   const [entscheidungen, setEntscheidungen] = useState({});
@@ -112,14 +128,17 @@ export default function ImportVorschau({
   // manquait ou que la lecture etait en vol — un vert qui ne mesure rien.
   // La garde de zusatz.js n'est pas affaiblie : elle est CONJOINTE a la
   // condition de l'ecran, qui ne peut qu'ajouter un refus.
-  const bereit = darfBestaetigen(wochen, entscheidungen) && !ungelesen && !laedt;
+  const gescheitert = String(fehler || "").trim() !== "";
+  const bereit = darfBestaetigen(wochen, entscheidungen) && !ungelesen && !laedt && !gescheitert;
   // Le motif du refus, en un seul endroit : le `title` du bouton et la ligne
   // d'avertissement disent LA MEME phrase, et jamais une phrase vide.
-  const grund = laedt
-    ? tt("Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.")
-    : ungelesen
-      ? tt("Noch keine Datei gelesen — es gibt nichts zu bestätigen.")
-      : tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.");
+  const grund = gescheitert
+    ? tt("Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.")
+    : laedt
+      ? tt("Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.")
+      : ungelesen
+        ? tt("Noch keine Datei gelesen — es gibt nichts zu bestätigen.")
+        : tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.");
 
   const setzen = (schluessel, ziel) =>
     setEntscheidungen((e) => ({ ...e, [schluessel]: ziel }));
@@ -135,9 +154,18 @@ export default function ImportVorschau({
         <div className="hint">{tt("Nichts wird geschrieben, bevor du bestätigst.")}</div>
       </header>
 
+      {/* LA LECTURE A ECHOUE : le motif de l appelant, MONTRE tel quel. Il
+          passe avant tout le reste, parce qu aucune des trois autres
+          phrases ne serait vraie tant qu il est la. */}
+      {gescheitert && (
+        <div className="iv-fehler" role="alert" data-anker="import-vorschau.fehler">
+          {String(fehler)}
+        </div>
+      )}
+
       {/* LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE — le squelette de P0,
           jamais une roue qui tourne, et jamais une phrase de fait. */}
-      {laedt && (
+      {!gescheitert && laedt && (
         <div className="iv-laedt skel-karte" data-anker="import-vorschau.laedt"
           role="status" aria-busy="true">
           <div className="hint">{tt("Die Datei wird gelesen …")}</div>
@@ -148,7 +176,7 @@ export default function ImportVorschau({
       )}
 
       {/* AUCUNE LECTURE : l'ecran parle de la LECTURE, pas du classeur. */}
-      {!laedt && ungelesen && (
+      {!gescheitert && !laedt && ungelesen && (
         <div className="empty iv-leer" data-anker="import-vorschau.ungelesen">
           {tt("Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.")}
         </div>
@@ -156,7 +184,7 @@ export default function ImportVorschau({
 
       {/* LECTURE FAITE, ZERO SEMAINE : la seule phrase qui affirme quelque
           chose sur le classeur, et la seule qui en ait le droit. */}
-      {!laedt && !ungelesen && zeilen.length === 0 && (
+      {!gescheitert && !laedt && !ungelesen && zeilen.length === 0 && (
         <div className="empty iv-leer" data-anker="import-vorschau.leer">
           {tt("Nichts zu importieren — die gewählten Wochen enthalten keine einzige Zelle.")}
         </div>

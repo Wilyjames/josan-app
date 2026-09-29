@@ -8,6 +8,7 @@ export default {
   // trois motifs de refus du Schicht-Detail. Un motif qui reste allemand
   // ne sert à rien : celui qui lit le refus est justement celui qui doit
   // savoir quoi faire ensuite.
+    "Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.": "Le fichier n'a pas pu être lu — il n'y a rien à confirmer.",
     "Die Datei wird gelesen …": "Lecture du fichier en cours …",
     "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Le fichier est encore en cours de lecture — d'ici là il n'y a rien à confirmer.",
     "Ein Hinweis braucht einen Text.": "Une consigne demande un texte.",
@@ -7982,6 +7983,7 @@ export default {
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
   // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.": "The file could not be read — there is nothing to confirm.",
     "Die Datei wird gelesen …": "Reading the file …",
     "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "The file is still being read — until then there is nothing to confirm.",
     "Ein Hinweis braucht einen Text.": "A note needs a text.",
@@ -15947,6 +15949,7 @@ export default {
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
   // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.": "Dosya okunamadı — onaylanacak bir şey yok.",
     "Die Datei wird gelesen …": "Dosya okunuyor …",
     "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Dosya hâlâ okunuyor — o zamana kadar onaylanacak bir şey yok.",
     "Ein Hinweis braucht einen Text.": "Bir uyarı bir metin gerektirir.",
@@ -23912,6 +23915,7 @@ export default {
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
   // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.": "Nie udało się wczytać pliku — nie ma czego potwierdzać.",
     "Die Datei wird gelesen …": "Trwa wczytywanie pliku …",
     "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Plik jest jeszcze wczytywany — do tego czasu nie ma czego potwierdzać.",
     "Ein Hinweis braucht einen Text.": "Wskazówka wymaga treści.",
@@ -31884,6 +31888,7 @@ export default {
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
   // Vorschau et les trois motifs de refus du Schicht-Detail.
+    "Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen.": "Fișierul nu a putut fi citit — nu există nimic de confirmat.",
     "Die Datei wird gelesen …": "Fișierul se citește …",
     "Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.": "Fișierul este încă în curs de citire — până atunci nu există nimic de confirmat.",
     "Ein Hinweis braucht einen Text.": "O indicație are nevoie de un text.",
