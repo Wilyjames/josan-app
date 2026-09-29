@@ -5306,3 +5306,21 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    vide), par une migration de données posée sur le staging puis sur la
    production dans la même session (clause 221). Rien de ce qui est dans le
    bloc n'est retiré. La liste nominative reste hors du dépôt.]
+
+« le systeme pour erfassen les heures du baustelle auj est partager par le lohn manager et le leistungsnachweise manager... il ya  l onglet präzenz-plan dans le module leistungsnachweis , il ya le module durchführung , abwesenheit ,..ces modules doivent etre optimiser et erweitet..et ca ne doit pas etre comme maintenant ou il ya plusieurs copie avec des differents acces...ca doit etre centraliser...et now le lohnmanager et le leistungsnachweis bearbeiten cela de facon centraliser...ils doivent avoir tout les outils et tout les conforts necessaires pour mieux erfassen les abwesenheits , präzens et durchführung » (29.09.2026, Wilfrid, CEO, pendant la phase C du concept)
+
+[→ (226) UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce
+   que Wilfrid nomme : le système qui saisit les heures du chantier est
+   aujourd'hui PARTAGÉ entre le Lohn-Manager et le Leistungsnachweis-
+   Manager ; il vit en plusieurs copies (l'onglet Präsenz-Plan du module
+   Leistungsnachweise, le module Durchführung, le module Abwesenheit, et ce
+   que le Lohn relit) avec des accès différents. Ce qu'il ordonne : UNE
+   saisie centralisée des absences, des présences et de la Durchführung ;
+   le Lohn-Manager et le LN-Manager la travaillent ensemble, sur la même
+   donnée, sans copie ; ces modules sont optimisés et étendus ; les deux
+   rôles reçoivent tous les outils et tout le confort nécessaires pour mieux
+   saisir. Ce que je lis : c'est la couche « Befund » de F2 (ce qui s'est
+   passé sur la voie), une seule fois, dont le Lohn (update 10, 16) et le
+   LN (update 5, 11) sont deux LECTEURS ; l'accès se règle par la matrice
+   des droits, pas par des copies. La mesure de l'existant et le concept de
+   l'update 17 suivent dans le concept (section « Update 17 »).]
