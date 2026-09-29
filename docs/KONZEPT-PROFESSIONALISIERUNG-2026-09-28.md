@@ -76,6 +76,8 @@ Tout fait porte sa couche : Plan, Befund, Beleg. Toute valeur porte sa provenanc
 
 ### F3. Le magasin par ligne, pour finir ce que le 12.09 a commencé
 
+État au 29.09 pour `app:stammdaten` : la table `mitarbeiter` porte la fiche entière (migration `20260929004000` : colonnes manquantes, `weitere` jsonb jamais `{}` par défaut, `getragene_felder`), le déversement existe comme fonction rejouable `uebernahme_stammdaten()` (fiches et registre `austritte`, clé `source_key` = id du bloc, nu, celle que `ma_von_source` attend), prouvé sur le staging fiche par fiche (16/16, 9/9 départs) par le lecteur du dépôt `ficheAusZeile` ; les dix de la table inconnus du bloc sont sortis (clause 225, migration `20260929003000`, règle et non liste, posée sur les deux mondes). Ce qui manque encore avant le drapeau : l'écriture ligne par ligne dans `App.jsx` (une écriture au KV suivie d'un miroir en échec montrerait la valeur d'avant), puis rejouer le déversement, puis la preuve à l'écran, staging puis production.
+
 Ordre de bascule par risque mesuré : `app:stammdaten`, `state:msgs`, `state:ln`, puis `state:finanzen`, `state:qualis`, `state:ist`, puis le reste. Par domaine : déversement une fois par service_role, double écriture le temps de prouver l'égalité à l'écran, câblage sur `backendFuer`, puis `read_from = tables`, un domaine à la fois, prouvé sur staging. Les projections `state:conf` et `state:fuelwk` se recalculent en silence après un refus ; les vestiges `state:brett` et `state:brettack` cessent d'être écrits ; le message de collision nomme la clé par `kollisionsText.js`. Toute modification de donnée sensible et tout envoi à un destinataire écrivent leur ligne au Verlauf.
 
 ### F4. L'objet Dokument, pour tout ce qui sort de la maison
