@@ -358,7 +358,11 @@ export function rollenCodeFuer(kunde, funktion) {
     return { ...leer, refus: refusKunde("kein_funktionscode", { funktion: txt(funktion) || null }) };
   }
   const verboten = ROLLEN_VERBOTEN[`${typ}|${josan}`];
-  const tabelle = ROLLEN_MAPPING[typ] || {};
+  // Pas de `|| {}` ici : `istMusterTyp` vient de garantir que `typ` est l'un
+  // des deux modèles, donc la table EXISTE. Un repli sur `{}` serait un
+  // garde-fou qui cache le manque — il rendrait « aucun code connu » pour un
+  // type dont la table aurait disparu, au lieu de tomber franchement.
+  const tabelle = ROLLEN_MAPPING[typ];
   const zeile = tabelle[josan] || null;
 
   // ① l'interdit, avant tout le reste.
