@@ -21,6 +21,8 @@ import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { weekEinsaetze } from "../../lib/woche.js";
+// Z3 (clause 226) — la porte de lecture du Zeitbefund, pure.
+import { karteOder } from "../zeitbefund/leser.js";
 
 export const KLAERUNG_KEY = "state:lnklaerung";
 export const KLAERUNG_QK = ["ln", "klaerung"];
@@ -190,16 +192,39 @@ export async function seedeDemoLnKlaerung(weekTag = "", jetztD = new Date()) {
 //  `anwesen`  : { `${weekTag}_${bi}_${tag}_${pi}`: st } — constat sur place
 //  `durchfuehrung` déjà dans e.wirk (porte du Bloc 1).
 // ============================================================
-export function praesenzVergleich(week, { ist = {}, anwesen = {} } = {}) {
+export function praesenzVergleich(week, { ist = {}, anwesen = {},
+  durchfuehrung = null, antraege = null, befund = null } = {}) {
   if (!week) return [];
+  // 29.09.2026 · Z3, clause 226 — CET ÉCRAN FABRIQUAIT SA PROPRE CLÉ.
+  // `anwesen[\`${week.tag}_${e.block}_${e.tag}_${e.pi}\`]` était la CINQUIÈME
+  // écriture de la même clé dans le dépôt, à la main, en dur, dans un template
+  // literal. Le n°323 a déjà montré ce que coûtent deux fabricants d'une clé ;
+  // celui-ci en était un de plus, et il aurait survécu en silence à tout
+  // changement de forme. La carte pose la question par l'autorité unique
+  // (`zeitbefund/adapter.js#eKey`) et gère aussi les deux formes du magasin
+  // (objet depuis S05, chaîne nue dans les entrées anciennes).
+  const karte = karteOder(befund, { ist, anwesen, durchfuehrung, antraege });
   const je = new Map();
   for (const e of weekEinsaetze(week)) {
     if (!e.wirk.zaehlt && !e.unbestaetigt && e.wirk.label !== "Nicht durchgeführt") continue;
     const k = `${e.block}|${e.tag}`;
     if (!je.has(k)) je.set(k, { bi: e.block, tag: e.tag, baustelle: e.baustelle, personen: [] });
-    const anw = anwesen[`${week.tag}_${e.block}_${e.tag}_${e.pi}`];
-    const anwSt = anw && typeof anw === "object" ? anw.st : anw;
-    const istRec = ist[e.id] || null;
+    // L'Einsatz de `weekEinsaetze` porte son `weekTag` depuis S001 ; une
+    // semaine reconstruite à la main dans un banc peut ne pas l'avoir, et la
+    // carte chercherait alors sous une clé commençant par `undefined`. On le
+    // lui rend — sans jamais l'inventer : il vient de la semaine qu'on lit.
+    const eZb = e.weekTag ? e : { ...e, weekTag: week.tag };
+    const p = karte.praesenzFuer(eZb);
+    // `offen` est le SILENCE du magasin, pas un statut (adapter.js, ①). Cet
+    // écran a toujours rendu `null` dans ce cas, et il continue : sa bilan
+    // compte les `"abwesend"`, et un « offen » compté comme statut aurait
+    // fabriqué une absence que personne n'a constatée.
+    const anwSt = p && p.status !== "offen" ? p.status : null;
+    const zbIst = karte.istFuer(eZb);
+    // `abgleich` est le `st` du magasin sous son nom de Zeitbefund
+    // (adapter.js ④). L'écran garde `st` : c'est ce que son composant lit, et
+    // renommer une clé de sortie aurait été un changement muet de contrat.
+    const istRec = zbIst ? { von: zbIst.von, bis: zbIst.bis, st: zbIst.abgleich } : null;
     je.get(k).personen.push({
       // id/pi : la clé EXACTE de l'Einsatz (`tag_bi_d_pi`) — le panneau de
       // contrôle (Bloc 7) écrit anwesen/ist dessus, jamais par position.

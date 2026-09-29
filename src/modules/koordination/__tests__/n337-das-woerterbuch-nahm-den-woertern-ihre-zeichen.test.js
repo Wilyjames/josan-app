@@ -65,6 +65,9 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { eskalationen } from "../logic.js";
+// 29.09.2026 · D4 — le Morgen-Digest rend la phrase de la REGLE, plus une
+// seconde ecrite a la main : une seule cle pour un fait.
+import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
 
@@ -1007,6 +1010,16 @@ const PORTEURS_L209 = [
 // sont devenus legitimes par les libelles turcs des ecrans neufs (voir ㉓).
 // fr, pl et ro ne montent pas : les sept valeurs neuves sans signes ont ete
 // corrigees a la source (generer, etablie, recalcule, wersje x3, iesi afara).
+// 29.09 (D3, le lecteur unique de Bericht) : LA DIGUE NE BOUGE PAS, ET IL A
+// FALLU UNE CORRECTION POUR ÇA. Les trente-sept clés du lecteur, traduites
+// avec leurs signes dans les cinq langues, ont fait monter le turc de 17 à 18
+// — non pas parce qu'une valeur neuve manquait ses signes, mais parce qu'une
+// valeur NEUVE et JUSTE (« Mevcut bir göreve bağla ») a enfin donné au
+// balayage le mot correctement écrit qui lui manquait. Il a aussitôt nommé
+// l'ancienne : « Schuldfrage entscheiden » se lisait « Kusuru karara bagla »,
+// et le verbe turc s'écrit « bağla ». Le défaut a été corrigé à la source,
+// pas plafonné : le compte turc revient à 17 de lui-même. La digue descend,
+// elle ne remonte pas — et ici elle est restée où elle était.
 const PLAFOND = { fr: 9, tr: 17, pl: 8, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
@@ -1071,11 +1084,29 @@ describe("n°337 · KETTE — koordination → i18n → ecran, et retour", () =>
     expect(ttFor("ro", stem)).toBe("Angajat neplanificabil — dovada lipsește, a expirat sau nu este verificată");
   });
 
-  it("⑦ la ligne du Morgen-Digest du GF passe par la MEME cle courte", () => {
-    // Le cockpit range ses lignes dans un tableau puis rend `tt(p.text)` : la
-    // cle vient de la source, pas d'un litteral que le gardien saurait lire.
-    expect(GF_SOURCE).toMatch(/text:\s*"Mitarbeiter nicht planbar"/);
-    expect(GF_SOURCE).toMatch(/\{tt\(p\.text\)\}/);
+  it("⑦ le Morgen-Digest du GF passe par la MEME cle que le radar", () => {
+    // 29.09.2026 · D4 — CE BANC SUIT LE CODE LA OU IL A BOUGE, ET IL SERRE.
+    //
+    // Jusqu'ici, ce meme fait portait DEUX phrases : la longue au radar du
+    // Teamleiter (`eskalationen`), la courte au digest de la GF, ecrite a la
+    // main dans le cockpit. Deux cles pour un fait, c'est exactement la
+    // recopie sous un autre titre que la mission D4 ferme. Le digest est
+    // devenu une VUE de la file unique : il rend la phrase de la REGLE, donc
+    // la meme que le radar, avec le meme identifiant de fait.
+    //
+    // Ce que ce banc garde, et qui ne faiblit pas : la cle que l'ecran rend
+    // est celle que le dictionnaire porte, et ses traductions gardent leurs
+    // signes. Ce qu'il gagne : il n'y a plus qu'UNE cle a garder.
+    const regel = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "ma_nicht_planbar");
+    expect(regel, "la regle `nicht planbar` a disparu de la file").toBeTruthy();
+    expect(regel.text).toBe(STEM);
+    // le cockpit n'ecrit plus sa propre phrase pour ce fait
+    expect(GF_SOURCE).not.toMatch(/text:\s*"Mitarbeiter nicht planbar"/);
+    expect(GF_SOURCE, "le digest ne rend plus la file").toMatch(/digestSicht\(/);
+    // et les deux cles restent au dictionnaire, avec leurs signes — la courte
+    // n'a ete retiree de nulle part, elle a seulement cesse d'etre une
+    // SECONDE version du meme fait.
+    expect(ttFor("tr", STEM)).toBe("Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş");
     expect(ttFor("tr", COURT)).toBe("Planlanamayan çalışanlar");
     expect(ttFor("ro", COURT)).toBe("Angajați neplanificabili");
   });

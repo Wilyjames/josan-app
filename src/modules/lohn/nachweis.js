@@ -32,6 +32,9 @@ import { gleicherName } from "../../lib/format.js";
 import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
+// Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
+// réseau ; le Nachweis reste aussi calculable hors app qu'auparavant.
+import { karteOder } from "../zeitbefund/leser.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
 
@@ -241,7 +244,15 @@ const TAGE_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
  *  qu'alors il l'affirme, au lieu de le recopier. */
 export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = [],
   azkVormonat = 0, sollStunden = null, ohneEigenenSoll = false, ist = {},
-  vmaAusLohn = null }) {
+  vmaAusLohn = null, befund = null }) {
+  // 29.09.2026 · Z3, clause 226 — LE STUNDENZETTEL NE FOUILLE PLUS `state:ist`.
+  // `(ist || {})[e.id]` disait DEUX choses à la fois : « prends la case » et
+  // « s'il n'y a pas de magasin, fais comme s'il était vide ». La seconde est
+  // exactement le piège de [[le-garde-fou-qui-cache-le-manque]] — une feuille
+  // d'heures qui imprime le plan sans jamais dire qu'elle n'a pas vu le réel.
+  // La carte sépare les deux : `null` pour « pas de relevé », et
+  // `karte.magazine.ist` pour « personne ne m'a donné le magasin ».
+  const karte = karteOder(befund, { ist });
   const ma = maByName(sd, name) || { name };
   // Bloc 12 : le Soll vient du contrat, mais son VOLUME reste réglable
   // (sd.vertragStunden) — le catalogue ne fournit que les défauts.
@@ -275,7 +286,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
-    const { e: eff } = istEinsatz(e, (ist || {})[e.id]);
+    const { e: eff } = istEinsatz(e, karte.istFuer(e));
     // 29.09.2026 — WORTLAUT 229 : le code sous lequel la paie compte est celui
     // de la PREMIÈRE fonction, quelle que soit l'écriture (« 300 SAS »,
     // « 300 SAS / 250 BE », « SAS/BE », « 302 SAS/BE ») : `abrechnungsCode`.

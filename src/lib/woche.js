@@ -29,7 +29,12 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];
   const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
   return (e&&e.st)||"offen";}
-const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
+// 29.09.2026 · Z3 — EXPORTÉE, et c'est tout ce qui change ici. Le Zeitbefund
+// doit pouvoir dire la MÊME Wirkung que cette ligne quand son constat vaut
+// `nicht_durchgefuehrt`. La recopier là-bas en aurait fait une seconde
+// autorité : le jour où `label` change ici, la paie et l'écran auraient nommé
+// le même fait de deux façons (doctrine S-072, et le n°323 l'a déjà payé).
+export const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
 
 // ---------- Bestätigungs-Tor (cahier §2 25.07 : « Un Mitarbeiter ne doit être
 // pris en compte que s'il a confirmé sa Schicht ») ----------
@@ -635,6 +640,16 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
         auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
+      // F1 · 29.09.2026 (Z3) — MESURE, ET CE N'EST PAS UNE OMISSION.
+      // Le `sid` de la cellule NE voyage PAS avec l'Einsatz, et l'y mettre
+      // n'est pas une ligne à ajouter : `unpackWeek` en DÉRIVE un
+      // (`sidFuer("", tag, bi, d)`) pour toute semaine écrite avant F1, si
+      // bien qu'une semaine construite en mémoire et la MÊME semaine relue du
+      // magasin ne portent pas le même `sid`. Essayé le 29.09 : vingt bancs
+      // d'aller-retour (`lauf500.querschnitt`, `sollist.f01`) l'ont attrapé
+      // aussitôt — et ils avaient raison, la différence est réelle. La rendre
+      // muette en les modifiant aurait été affaiblir la seule mesure qui la
+      // voit. La question appartient à F1 ; elle est posée, pas tranchée ici.
       const dst=durchfuehrungStatus(week.tag,name,bi,d,pi);
       const nd=dst==="nicht_durchgefuehrt";
       // Test final 10.08 — LE CONSTAT POSITIF VOYAGE AVEC L'EINSATZ.

@@ -113,6 +113,13 @@ function BerichtBox({ drole, toast, akteur = "" }) {
       if (fehler) throw new Error(fehler);
       await ko.berichtSpeichern({ abteilung: drole, titel: f.titel, text: f.text, periode, datum,
         autor: akteur || null, clientRequestId: ruf(),
+        // 29.09.2026 · MISSION D3 (update 6) — D'OÙ PARLE CE RAPPORT. Le
+        // lecteur unique montre la Baustelle et la Schicht (`sid`) ; sans un
+        // endroit pour les ÉCRIRE, les deux champs resteraient vides à
+        // jamais — c'est le DÉCLENCHEUR MANQUANT, une règle juste que rien
+        // n'appelle quand le fait arrive. Les deux restent FACULTATIFS : une
+        // Lage d'Abteilung ne parle pas toujours d'un chantier.
+        baustelle: f.baustelle, sid: f.sid,
         // 05.09.2026 · ORDRE DE WILFRID — « tous les Berichte doivent pouvoir
         // porter un Anlage ». Le binaire est DÉJÀ dans `file:<id>` (déposé par
         // la porte de fichiers au moment du choix) : le rapport ne transporte
@@ -141,7 +148,7 @@ function BerichtBox({ drole, toast, akteur = "" }) {
         <span className="sec-t">{tt("BERICHT AN DIE LEITUNG")}</span>
         <span className="grow" />
         {!f && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
+          onClick={() => setF({ periode: "tag", datum: isoDay(new Date()), titel: "", text: "", baustelle: "", sid: "", anlagen: [] })}>＋ {tt("Bericht")}</button>}
       </div>
       {f && <div className="sec-b">
         <BerichtFormular f={f} patch={patch} onSenden={senden} onAbbrechen={() => setF(null)} toast={toast} />
@@ -242,6 +249,15 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast }) {
               : tt("z. B. Lage der Woche — alles im Plan")} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Text")}
           <textarea className="inp ta" rows={3} value={f.text} onChange={(e) => patch({ text: e.target.value })} /></label>
+        {/* 29.09.2026 (D3) — LES DEUX CHAMPS NEUFS, facultatifs et nommés.
+            Vides, ils n'écrivent rien : le lecteur dira « nicht angegeben »,
+            et non un chantier deviné. */}
+        <label className="lbl" data-anker="bericht-form-baustelle">{tt("Baustelle des Berichts")}
+          <input className="inp" value={f.baustelle || ""}
+            onChange={(e) => patch({ baustelle: e.target.value })} /></label>
+        <label className="lbl" data-anker="bericht-form-schicht">{tt("Schicht des Berichts (SID)")}
+          <input className="inp" value={f.sid || ""}
+            onChange={(e) => patch({ sid: e.target.value })} /></label>
       </div>
       <div className="hint">{f.periode === "woche"
         ? tt("Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt.")
@@ -556,6 +572,9 @@ export function AufgabeKarte({ t, td, wer, toast }) {
           « Wieder öffnen » causait tout seul jusqu'à ce soir. */}
       {t.status === "unzureichend" && t.nachbesserung &&
         <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+      {/* 29.09.2026 — D2 : le porteur lit POURQUOI sa tâche est arrêtée. */}
+      {t.status === "blockiert" && t.blockGrund &&
+        <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
 
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
       {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&

@@ -9642,4 +9642,935 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+   == ANKER-Z5-BUEROKALENDER == LE MOIS DU BUREAU, UNE CASE PAR JOUR
+   29.09.2026 — clause 227 du Wortlaut (update 17 bis), section 4C.
+
+   CE QUE CE BLOC HABILLE. La seconde option de saisie des heures de
+   bureau : le calendrier du mois d un salarie, prerempli par son contrat
+   et par les feries de la maison, ou un clic pose une ABSENCE.
+   (src/modules/lohn/components/BueroKalender.jsx)
+
+   CE QU IL NE FAIT PAS, ET C EST LA REGLE. Il ne peint AUCUN statut sur
+   une case. Une case est un bouton ; un bouton ne dit jamais un etat
+   (charte 4B.6, « faux vert du pictogramme »). Ce qu une case a de
+   colore, c est son FOCUS et son clic — des etats d interaction, pas des
+   faits. Le fait vit dans la pastille .wchip que la case contient, et
+   cette pastille lit les jetons de statut poses par P0.
+
+   POURQUOI UNE CASE DESACTIVEE NE PALIT PAS. La norme des boutons fait
+   tomber un controle desactive a opacity .45. Une case de week-end ou une
+   journee deja saisie a la main est desactivee — mais elle PORTE un fait
+   qu on doit lire : des heures, un nom d etat, une source. La faire palir
+   rendrait la moitie du mois illisible et baisserait au passage tous ses
+   contrastes sous le seuil. Le refus est donc porte par le title (S38) et
+   par le curseur, jamais par l encre.
+
+   Jetons seulement, aucune couleur en dur, aucune cascade forcee, aucun
+   degrade neuf. Media query en FIN de bloc : le telephone garde le
+   dernier mot, et sous 430 px la grille de sept devient UNE colonne ou
+   chaque case porte son propre jour de semaine.
+
+   (29.09.2026 · Z4 — « aucune cascade forcee » DIT LA MEME CHOSE SANS
+   L ECRIRE, et c est voulu. Le plafond de la maison se compte par un grep
+   sur ce fichier : la garde du bloc D1 releve le mot depuis son marqueur
+   jusqu a la FIN du fichier, donc a travers tout ce qui a ete pose apres
+   lui. Le mot en toutes lettres dans une phrase qui affirme son absence
+   se comptait comme une cascade de plus — un faux rouge, et le genre qui
+   pousse a elargir la garde au lieu de la servir. La garde du D1 est
+   elle-meme ecrite de cette facon, pour cette raison exactement.)
+
+   Garde : src/modules/lohn/__tests__/z5-buero-kalender.test.jsx
+   =================================================================== */
+.bk{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.bk-kopf{position:sticky;top:0;z-index:12;display:flex;align-items:flex-start;
+ gap:var(--sp-3);padding:var(--sp-2) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.bk-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bk-kopf-t b{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.bk-kopf-s{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.bk-kopf-a{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.bk-ma{min-height:var(--tap);max-width:260px}
+
+/* L outil : ce qu un clic va poser. Une barre basse, pas une carte — elle
+   commande la grille, elle ne rivalise pas avec elle. */
+.bk-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
+ border:1px solid var(--linie-weich);border-radius:var(--r-m)}
+.bk-wz-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted)}
+.bk-werkzeug .chip-pick{min-height:var(--tap);padding-left:12px}
+
+/* Ce que l ecran ne sait pas encore, dit franchement — et lisible : ton de
+   statut sur sa propre surface, jamais une encre de statut sur une coque. */
+.bk-warn{display:flex;gap:var(--sp-2);margin:0;padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+.bk-wtage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);padding:0 2px}
+.bk-wtag{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted);text-align:center}
+
+/* La grille PORTE le clavier : un bouton desactive ne recoit pas le focus,
+   et une case de week-end l est toujours. Son anneau se voit donc. */
+.bk-gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);min-width:0}
+.bk-gitter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;
+ border-radius:var(--r-s)}
+.bk-luecke{min-height:0}
+
+.bk-tag{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ min-height:84px;min-width:0;padding:var(--sp-2);text-align:left;
+ background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie);border-radius:var(--r-s);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);
+ line-height:var(--lh-eng);cursor:pointer;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix),transform var(--tr-fix)}
+.bk-tag:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.bk-tag:active:not(:disabled){transform:translateY(0) scale(.985)}
+.bk-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-tag:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+/* Le repere du clavier suit le doigt, pas le fait. */
+.bk-fokus{border-color:var(--fokus);box-shadow:0 0 0 2px var(--akzent-weich)}
+/* Un jour sans travail rentre : surface basse, jamais une couleur d alerte. */
+.bk-frei{background:var(--flaeche-tief);color:var(--tx-muted)}
+/* Une case dont le contrat ne dit pas les heures porte un lisere — et elle
+   l ECRIT aussi dans .bk-tag-std : le lisere ne parle jamais tout seul. */
+.bk-ohne-soll{border-color:var(--st-warn)}
+/* Ce qui vient d un clic de cette session se distingue de ce qui vient du
+   magasin : un filet d accent, la marque de la maison, pas un statut. */
+.bk-geklickt{border-left:3px solid var(--akzent)}
+.bk-tag-kopf{display:flex;align-items:baseline;gap:6px;width:100%}
+.bk-tag-wt{display:none;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+.bk-tag-n{font-size:var(--t-text);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+.bk-tag .wchip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-tag-frei{font-size:var(--t-mikro);color:var(--tx-muted)}
+.bk-tag-std{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tx-body)}
+.bk-tag-q{font-size:var(--t-mikro);color:var(--tx-muted);max-width:100%;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bk-legende{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.bk-lg{display:inline-flex;min-width:0}
+.bk-summe{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3);
+ background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m)}
+.bk-sz{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.bk-sz b{font-size:var(--t-kopf);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte);margin-right:4px}
+.bk-hinweis{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:430px){
+ .bk-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ .bk-kopf-a{margin-left:0}
+ .bk-ma{max-width:none;width:100%}
+ .bk-werkzeug{padding:var(--sp-2)}
+ .bk-werkzeug .chip-pick{flex:1 1 auto;justify-content:center}
+ /* UNE COLONNE. La semaine ne se lit plus en grille : chaque case porte
+    donc son propre jour de semaine, et les cases vides disparaissent. */
+ .bk-wtage{display:none}
+ .bk-luecke{display:none}
+ .bk-gitter{grid-template-columns:minmax(0,1fr)}
+ .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;
+  min-height:var(--tap);gap:var(--sp-2)}
+ .bk-tag-kopf{width:auto}
+ .bk-tag-wt{display:inline}
+ .bk-tag-std{margin-left:auto}
+ .bk-tag-q{flex:1 1 100%}
+ .bk-summe{flex-direction:column;gap:var(--sp-2)}
+}
+/* ---- fin ANKER-Z5-BUEROKALENDER ---- */
+/* ============================================================
+   == ANKER-Z2-ZEITERFASSUNG == L ECRAN DE LA SAISIE DES HEURES (.ze-*)
+   29.09.2026 — Z2 de la phase C bis, clause 226 ; clause 228 et section 4C
+   pour le rendu.
+
+   CE BLOC NE POSE AUCUN JETON. Un seul agent ecrit les jetons de ce fichier
+   (P0, bloc ANKER-P0-SPRACHE) ; celui-ci ne fait que les CITER. Chaque
+   couleur vient donc d un role, et le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici : c est la regle 10.3 de docs/DESIGN-PREMIUM.md,
+   et c est ce qui distingue une regle corrigee d une regle recouverte.
+
+   CE QU IL TIENT, POINT PAR POINT (clause 228).
+    · Telephone (<= 430 px) : UNE colonne — le tableau se replie en CARTES,
+      une personne par carte, chaque cellule portant son intitule par
+      data-label ; en-tete et filtres COLLANTS ; actions de bas d ecran au
+      pouce ; cibles de 44 px (--tap) ; zones sures citees ; aucun
+      defilement horizontal de la page (c est l enveloppe .tbl-wrap qui
+      defile au bureau, et plus rien a replier au telephone).
+    · Ordinateur : largeur de lecture pour le texte suivi (--lese), densite
+      choisie (--sp-3 dans une carte, --sp-4 entre deux), survol court,
+      focus TOUJOURS visible — aucun outline:none n est pose ici.
+    · Les deux themes sont complets parce que les roles le sont.
+    · Un statut se lit dans sa PASTILLE (.wchip, deja normee par P0) ; aucune
+      regle de ce bloc ne peint un bouton selon un etat (charte 4B point 6).
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.ze{display:flex;flex-direction:column;gap:var(--sp-4);color:var(--tinte);
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.ze-kopf{gap:var(--sp-3)}
+.ze-kopf-t{min-width:0;flex:1 1 280px}
+.ze-akt{gap:var(--sp-2)}
+
+/* LES FILTRES COLLENT SOUS L EN-TETE. Sur un telephone, on descend une longue
+   liste et on doit pouvoir la resserrer sans remonter la page. */
+.ze-filter{position:sticky;top:0;z-index:4;display:flex;align-items:flex-end;
+ gap:var(--sp-2);flex-wrap:wrap;background:var(--grund);
+ border-bottom:1px solid var(--linie);padding:var(--sp-2) 0}
+.ze-f{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ padding:0 var(--sp-3);border:1px solid var(--linie-stark);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;
+ font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);
+ cursor:pointer;transition:border-color var(--tr-fix),background var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.ze-f:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.ze-f:active:not(:disabled){transform:translateY(0) scale(.985)}
+.ze-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ze-f:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.ze-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+/* Le COMPTE a sa propre pilule : il ne rentre pas dans la phrase, sinon la
+   phrase cesse d etre une cle de dictionnaire (S74, 05.09). */
+.ze-f-z{display:inline-flex;align-items:center;justify-content:center;min-width:22px;
+ padding:0 6px;border-radius:var(--r-voll);background:var(--flaeche-tief);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.ze-f-an .ze-f-z{background:var(--flaeche);color:var(--akzent-tx)}
+.ze-f-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:0 1 200px}
+.ze-f-feld .inp{min-height:var(--tap)}
+
+.ze-meldung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.ze-warnung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+.ze-gitter{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ze-gruppe{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ze-gruppe-kopf{gap:var(--sp-3);flex-wrap:wrap}
+.ze-gruppe-name{min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ overflow-wrap:break-word}
+.ze-kasten{display:flex;flex-direction:column;gap:var(--sp-2);
+ border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.ze-kasten-kopf{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.ze-kasten-tag{font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.ze-kasten-akt{margin-left:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+
+/* LA DENSITE EST CHOISIE, PAS SUBIE. Au bureau, chaque colonne a sa part :
+   c est ce qui fait qu un oeil retrouve la meme donnee d une ligne a l autre
+   sans la chercher. Les parts sont en POUR CENT et non en pixels — une
+   largeur fixe fabriquerait le defilement horizontal que la charte interdit.
+   Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
+.ze-tbl-wrap{min-width:0}
+.ze-tbl{width:100%;table-layout:auto}
+.ze-tbl th,.ze-tbl td{vertical-align:top}
+.ze-zeile{transition:background var(--tr-fix)}
+.ze-zeile-offen{background:var(--flaeche-tief)}
+.ze-person{text-align:left;min-width:0;width:16%}
+.ze-plan{min-width:0;width:12%}
+.ze-ist{min-width:0;width:22%}
+.ze-abw{min-width:0;width:10%}
+.ze-praesenz{min-width:0;width:18%}
+.ze-durch{min-width:0;width:16%}
+.ze-name{display:block;min-width:0;font-weight:var(--fw-stark);overflow-wrap:break-word}
+.ze-chip{margin-top:var(--sp-1)}
+.ze-funktion{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ text-transform:uppercase;letter-spacing:.04em}
+.ze-kanal{display:block;margin-top:var(--sp-1);font-size:var(--t-mikro);
+ color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em}
+/* « nicht gemessen » n est pas un tiret muet : il se lit, et il se distingue
+   d un zero (charte 4B point 9). */
+.ze-unbekannt{display:inline-block;font-size:var(--t-klein);color:var(--tx-muted);
+ font-style:italic}
+.ze-zeit{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ border-radius:var(--r-s);padding:2px}
+.ze-zeit:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* La case que le clavier VISE se voit — sinon les fleches deplacent un regard
+   que personne ne suit. Un lisere, jamais une couleur d etat. */
+.ze-zelle-an .ze-zeit{box-shadow:0 0 0 2px var(--fokus)}
+.ze-inp{min-height:var(--tap);min-width:0;flex:0 1 auto}
+.ze-mini{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein);
+ white-space:nowrap}
+.ze-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+ min-height:20px;margin-left:var(--sp-2);padding:0 5px;border-radius:var(--r-voll);
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.ze-mehr{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.ze-detail{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ width:100%;padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein);line-height:var(--lh-text)}
+.ze-detail-feld{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+.ze-historie{position:sticky;bottom:var(--sp-4);display:flex;flex-direction:column;
+ gap:var(--sp-2);max-height:60vh;overflow-y:auto}
+.ze-h4{margin:var(--sp-3) 0 0;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+.ze-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2);font-size:var(--t-klein);line-height:var(--lh-text);
+ max-width:var(--lese)}
+.ze-liste li{min-width:0;overflow-wrap:break-word}
+.ze-unten{gap:var(--sp-2)}
+
+/* -- LE TELEPHONE GARDE LE DERNIER MOT : les media queries en FIN de bloc. -- */
+@media(max-width:430px){
+ .ze{gap:var(--sp-3)}
+ .ze-filter{padding:var(--sp-2) 0;gap:var(--sp-2)}
+ .ze-f,.ze-f-feld{flex:1 1 100%}
+ .ze-kasten-akt{margin-left:0;width:100%}
+ .ze-kasten-akt>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
+ /* UNE COLONNE : le tableau devient une pile de cartes, une personne par
+    carte. L en-tete disparait — chaque cellule porte son intitule par
+    data-label — et plus rien ne depasse en largeur. */
+ .ze-tbl,.ze-tbl tbody,.ze-tbl tr,.ze-tbl th,.ze-tbl td{display:block;width:auto}
+ .ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);
+  background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);
+  margin-bottom:var(--sp-3)}
+ .ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}
+ .ze-tbl td[data-label]::before{content:attr(data-label);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}
+ .ze-tbl td.num{text-align:left}
+ .ze-zeit{width:100%}
+ .ze-inp{flex:1 1 100%;width:100%}
+ .ze-mini{width:100%;justify-content:center}
+ .ze-mehr{width:100%}
+ .ze-historie{position:static;max-height:none}
+ .ze-unten{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-Z2-ZEITERFASSUNG ---- */
+/* == ANKER-D2-AUFGABE == l ecran Aufgabe-Panel (section 5, n 10 ; F6) ======
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici (« un jeton corrige ne corrige que ce qui le
+   cite »). Aucune cascade forcee (le mot ne s ecrit meme pas ici : les bancs
+   voisins comptent le texte BRUT de la feuille, commentaires compris, et une
+   phrase qui dit « il n y en a aucun » se compte comme un de plus — le piege
+   que P0 avait deja paye), aucun degrade, aucune ombre au-dela de --sh-3.
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.aufg{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-kopf{align-items:flex-end}
+.aufg-kopf-akt{align-items:flex-end}
+.aufg-suche{display:flex;flex-direction:column;gap:var(--sp-1);min-width:220px}
+.aufg-suche .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-suche .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
+      sa cible au pouce, et son compteur en chiffres tabulaires. -- */
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
+.aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);text-align:center}
+.aufg-filter .chip-pick.on .aufg-f-z{background:var(--flaeche);color:var(--tinte)}
+/* -- Les deux filtres qui se TAPENT : meme rangee, meme cible au pouce. -- */
+.aufg-tf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-tf .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ white-space:nowrap}
+.aufg-tf .inp{min-height:var(--tap);width:150px;border-radius:var(--r-s)}
+
+.aufg-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+/* -- LA GRILLE : la liste et le panneau, cote a cote sur ordinateur. -- */
+.aufg-raster{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);
+ gap:var(--sp-4);align-items:start;min-width:0}
+.aufg-liste-sp{min-width:0}
+.aufg-detail-sp{min-width:0}
+
+/* -- LA LIGNE : dense, et lisible d un coup. Le survol est court et ne
+      remplace aucune information ; le focus porte l anneau de la maison. -- */
+.aufg-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2)}
+.aufg-z{display:flex;flex-direction:column;gap:var(--sp-1);width:100%;
+ min-height:var(--tap);padding:var(--sp-3);text-align:left;cursor:pointer;
+ background:var(--flaeche);border:1px solid var(--linie);
+ border-left:3px solid var(--linie);border-radius:var(--r-m);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text);
+ box-shadow:var(--sh-1);transition:border-color var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.aufg-z:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.aufg-z:active{transform:translateY(0) scale(.985)}
+.aufg-z:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.aufg-z.an{border-left-color:var(--akzent);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-2)}
+.aufg-z.spaet{border-left-color:var(--st-gefahr)}
+.aufg-z-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-2);min-width:0}
+.aufg-z-titel{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.aufg-z-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.aufg-z-frist{font-variant-numeric:tabular-nums}
+.aufg-z-frist.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-rot{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-orange{color:var(--st-warn);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-grau{color:var(--tx-muted)}
+.aufg-z-bau{font-size:var(--t-klein);color:var(--akzent-tx);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* -- LE PANNEAU DE DETAIL : la tache entiere, en pleine largeur. -- */
+.aufg-detail{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-d-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-3);min-width:0}
+.aufg-d-titel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-d-titel h3{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.aufg-d-zu{flex:none;min-height:var(--tap)}
+.aufg-d-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.aufg-d-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aufg-d-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.aufg-d-fakten dd.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-d-text{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:break-word}
+.aufg-d-etikett{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-quelle,.aufg-d-anlagen,.aufg-d-abh,.aufg-d-grund,.aufg-d-verlauf{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text)}
+.aufg-d-quelle .btn-ghost{min-height:var(--tap)}
+.aufg-d-ref{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+.aufg-d-anlagen ul{list-style:disc;margin:0;padding-left:var(--sp-4)}
+.aufg-warn{border-color:var(--st-warn);background:var(--st-warn-fl);
+ color:var(--st-warn)}
+.aufg-d-verlauf{flex-direction:column;align-items:stretch}
+.aufg-d-verlauf ol{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.aufg-d-verlauf li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich)}
+.aufg-v-zeit{min-width:96px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.aufg-v-wer{color:var(--tx-muted)}
+
+/* -- LES SIX COMMANDES, et le champ de celle qui demande quelque chose. -- */
+.aufg-d-befehle{flex-wrap:wrap}
+.aufg-d-befehle button{min-height:var(--tap)}
+.aufg-d-form{margin-top:var(--sp-2)}
+.aufg-d-form-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.aufg-d-form-akt button{min-height:var(--tap)}
+
+.aufg-leer{text-align:left}
+.aufg-leer-detail{min-height:160px;display:flex;flex-direction:column;
+ justify-content:center}
+
+/* -- ENTRE 430 ET 1020 px : le detail passe sous la liste, les deux
+      respirent encore. -- */
+@media (max-width:1020px){
+ .aufg-raster{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, l en-tete colle, les actions au pouce.
+      Quand une tache est ouverte, la liste s efface : deux panneaux ecrases
+      dans 375 px ne se lisent ni l un ni l autre. -- */
+@media (max-width:430px){
+ .aufg{gap:var(--sp-2)}
+ .aufg-suche{min-width:0;width:100%}
+ .aufg-kopf-akt{width:100%}
+ .aufg-filter{overflow-x:auto;flex-wrap:nowrap;
+  padding-bottom:var(--sp-1);scrollbar-width:thin}
+ .aufg-filter .chip-pick,.aufg-tf{flex:none}
+ .aufg-tf .inp{width:120px}
+ .aufg-raster{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+ .aufg-offen .aufg-liste-sp{display:none}
+ .aufg-d-fakten{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-kopf{flex-direction:column;align-items:stretch}
+ .aufg-d-zu{width:100%}
+ .aufg-d-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .aufg-d-befehle button,.aufg-d-form-akt button{width:100%}
+ .aufg-v-zeit{min-width:0}
+}
+/* ---- fin ANKER-D2-AUFGABE ---- */
+
+/* == ANKER-D3-BERICHTLESER == le lecteur unique d un Bericht (update 6) ====
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici. Aucune cascade forcee, aucun degrade, aucune
+   ombre au-dela de --sh-3 (les bancs voisins comptent le texte BRUT de la
+   feuille, commentaires compris : une phrase qui nommerait la chose se
+   compterait comme une de plus, le piege que P0 a deja paye).
+
+   DEUX MESURES, ET UNE SEULE RAISON. Le panneau a une largeur REGLABLE que
+   l appareil retient (--blr-breite, posee par l ecran) ; la colonne de texte,
+   elle, reste bornee a --lese, la mesure de lecture de la maison. Elargir le
+   panneau montre plus de pieces et plus d histoire, jamais des lignes de
+   texte plus longues : une ligne de 140 signes se relit mal, et le reglage
+   ne doit pas pouvoir fabriquer ce defaut.
+
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.blr{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);
+ width:100%;max-width:var(--blr-breite,820px);min-width:0}
+.blr-kopf{align-items:flex-start;gap:var(--sp-3)}
+.blr-kopf-t{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;flex:1}
+.blr-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.blr-kopf-c{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.blr-kopf-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.blr-zu{min-height:var(--tap)}
+
+/* -- LES FAITS : d ou parle ce rapport. Deux colonnes sur ordinateur, une
+      au telephone ; une valeur absente s ecrit, elle ne se tait pas. -- */
+.blr-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.blr-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.blr-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+
+/* -- LE TEXTE ENTIER. Une colonne a la mesure de lecture, des paragraphes
+      qui respirent, et les retours a la ligne de l auteur conserves. -- */
+.blr-text{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);min-width:0}
+.blr-p{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:break-word}
+
+.blr-etikett{margin:0 0 var(--sp-2);font-size:var(--t-mikro);
+ font-weight:var(--fw-stark);letter-spacing:.04em;text-transform:uppercase;
+ color:var(--tx-muted)}
+.blr-leer{margin:0;color:var(--tx-muted)}
+.blr-hinweis{margin:0;color:var(--tx-muted);line-height:var(--lh-text)}
+
+/* -- LES CHIFFRES : une grille, et le nombre aligne a droite en chiffres
+      tabulaires (un montant qui danse d une ligne a l autre ne se compare
+      pas a l oeil). -- */
+.blr-kz,.blr-anl,.blr-aufg,.blr-hist{padding:var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.blr-kz-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-1) var(--sp-4);margin:0}
+.blr-kz-l>div{display:flex;align-items:baseline;justify-content:space-between;
+ gap:var(--sp-3);min-width:0;padding-top:var(--sp-1);
+ border-top:1px solid var(--linie-weich)}
+.blr-kz-l dt{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blr-kz-l dd{margin:0;font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+
+/* -- LES PIECES. Une ligne par piece, chargee a la demande. -- */
+.blr-anl-l,.blr-aufg-l,.blr-entwurf{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.blr-anl-l>li,.blr-entwurf>li{display:flex;flex-wrap:wrap;align-items:center;
+ gap:var(--sp-2);min-height:var(--tap);min-width:0;
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-aufg-l>li{font-size:var(--t-klein);color:var(--tx-body);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ overflow-wrap:break-word}
+.blr-anl-g{font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-anl-l .btn-ghost,.blr-entwurf .btn-ghost{min-height:var(--tap)}
+
+/* -- LE COMPLEMENT DEPOSE APRES COUP, et son brouillon. Une piece refusee
+      garde SA ligne et SA phrase : un bandeau unique dirait « une erreur »
+      sans dire laquelle. -- */
+.blr-neu{margin-top:var(--sp-3)}
+.blr-neu .inp[type=file]{min-height:var(--tap);padding:var(--sp-2)}
+.blr-entwurf{margin-top:var(--sp-2)}
+.blr-entwurf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap}
+.blr-nein{color:var(--st-gefahr)}
+.blr-grund{font-weight:var(--fw-stark);color:var(--st-gefahr)}
+.blr-neu-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-neu-akt button{min-height:var(--tap)}
+
+/* -- LA TACHE LIEE. -- */
+.blr-aufg-akt{display:flex;flex-wrap:wrap;align-items:flex-end;
+ gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-aufg-akt button{min-height:var(--tap)}
+.blr-aufg-wahl{display:flex;flex-direction:column;gap:var(--sp-1);
+ min-width:200px;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-aufg-wahl .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES DEUX HISTOIRES. L heure en chiffres tabulaires, la personne
+      ensuite, et le passage d etat a la fin. Ce que le magasin n a jamais
+      tenu se dit en toutes lettres, sur une ligne d avertissement. -- */
+.blr-hist-l{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.blr-hist-l>li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-hist-z{min-width:118px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-hist-w{color:var(--tinte)}
+.blr-hist-s{color:var(--tx-muted)}
+.blr-luecke{margin:0 0 var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-warn);background:var(--st-warn-fl);
+ border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-stark);
+ color:var(--st-warn);line-height:var(--lh-text)}
+.blr-akkusativ{margin:0;color:var(--tx-muted)}
+.blr-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+.blr-befehle{flex-wrap:wrap;align-items:center}
+.blr-befehle button{min-height:var(--tap)}
+
+/* -- LA POIGNEE DE LARGEUR. Discrete au repos, nette au survol, et VISIBLE
+      au clavier : une poignee qui n a pas d anneau de focus n existe que
+      pour la souris. -- */
+.blr-griff{position:absolute;top:var(--sp-4);right:calc(var(--sp-2) * -1);
+ width:10px;height:72px;border-radius:var(--r-voll);cursor:ew-resize;
+ background:var(--linie);transition:background var(--tr-fix)}
+.blr-griff:hover{background:var(--linie-stark)}
+.blr-griff:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- ENTRE 430 ET 900 px : les grilles a deux colonnes passent a une. -- */
+@media (max-width:900px){
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-kz-l{grid-template-columns:minmax(0,1fr)}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, la largeur utile et rien de plus. Le reglage
+      de largeur n a plus de sens au pouce : la poignee disparait, et le
+      panneau prend l ecran. Les commandes descendent au pouce, dans la zone
+      sure. Aucun defilement horizontal, aucun zoom a chercher. -- */
+@media (max-width:430px){
+ .blr{gap:var(--sp-2);max-width:100%}
+ .blr-kopf{flex-direction:column;align-items:stretch}
+ .blr-kopf-akt{width:100%}
+ .blr-zu{width:100%}
+ .blr-text{max-width:100%}
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-aufg-wahl{min-width:0;width:100%}
+ .blr-aufg-akt button{width:100%}
+ .blr-neu-akt button{width:100%}
+ .blr-hist-z{min-width:0}
+ .blr-griff{display:none}
+ .blr-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .blr-befehle button{width:100%}
+}
+/* ---- fin ANKER-D3-BERICHTLESER ---- */
+/* ============================================================
+   == ANKER-D4-SICHTEN == D4 · 29.09.2026 — LA FILE UNIQUE, VUE DE TROIS
+   ENDROITS (.d4-*). Radar de la Koordination, Morgen-Digest de la
+   Geschaeftsfuehrung, filtre par Abteilung de l Ueberwachung.
+
+   CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
+   ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE, ce
+   qui donne le theme sombre sans une seule seconde declaration. Aucune
+   couleur en dur, aucune cascade forcee de plus, le plafond de la maison
+   ne monte pas d une unite.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne pour la grille des sept, le
+      bouton d ouverture pleine largeur SOUS la carte, cibles de 44 px
+      (var(--tap)), aucun texte qui pousse la page de cote (chaque chaine
+      longue casse), marges sures par les jetons --sicher-*.
+    · Bureau : la grille passe a deux puis trois colonnes, la densite se
+      resserre, survol et focus restent VISIBLES.
+    · Un statut se lit dans sa PASTILLE : le bouton reste neutre.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.d4-zahl{display:inline-flex;align-items:center;justify-content:center;
+ min-width:22px;height:22px;margin-left:var(--sp-2);padding:0 6px;
+ border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.d4-objekte{display:flex;flex-wrap:wrap;gap:var(--sp-2);overflow-wrap:break-word}
+.d4-grund{margin:var(--sp-2) 0 0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tx-body);max-width:var(--lese);overflow-wrap:break-word}
+
+/* LES SEPT CHOSES QUE LE CONCEPT EXIGE, EN GRILLE. Une colonne au
+   telephone : deux etiquettes cote a cote sur 360 px se coupent au
+   milieu d un mot. */
+.d4-gitter{display:grid;grid-template-columns:1fr;gap:var(--sp-2) var(--sp-4);
+ margin:var(--sp-3) 0 0;padding:0}
+.d4-paar{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.d4-paar dt{flex:0 0 auto;min-width:7.5em;margin:0;
+ font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-paar dd{margin:0;min-width:0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tinte);overflow-wrap:break-word}
+.d4-w{font-weight:var(--fw-text)}
+/* CE QUI MANQUE S ECRIT. Une case vide se lirait comme une case sans objet. */
+.d4-offen{font-style:italic;color:var(--tx-muted)}
+.d4-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+ letter-spacing:.01em;overflow-wrap:anywhere}
+.d4-schicht{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-mikro);
+ font-weight:var(--fw-text)}
+
+/* UN INCONNU N EST PAS UNE ALARME — mais il ne disparait pas non plus. */
+.d4-stumm{opacity:.82}
+.d4-stummzeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px dashed var(--linie)}
+.d4-stumm-t{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-stumm-chip{max-width:100%;overflow-wrap:break-word}
+.d4-warn{line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-leer-warn{border-left:3px solid var(--st-warn)}
+
+/* LE DIGEST. La premiere ligne est celle que la FILE place en tete
+   (depart proche, impact, retard) — plus le plus grand nombre. */
+.d4-zuerst{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-ausser{margin-top:var(--sp-3);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich)}
+.d4-ausser-t{display:block;margin-bottom:var(--sp-2);font-size:var(--t-mikro);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+/* L UEBERWACHUNG : LE TABLEAU PAR ABTEILUNG DEVIENT UN FILTRE DE LA FILE. */
+.d4-filter{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);
+ min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:var(--r-voll);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums;
+ cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.d4-filter:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-1)}
+.d4-filter:disabled{opacity:.5;cursor:not-allowed}
+.d4-filter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.d4-filter-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.d4-abt{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.d4-abt-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ margin-bottom:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+.d4-kopf-akt{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto}
+
+@media(min-width:721px){
+ .d4-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1100px){
+ .d4-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .d4-gitter{grid-template-columns:1fr;gap:var(--sp-2)}
+ .d4-paar{flex-direction:column;gap:2px}
+ .d4-paar dt{min-width:0}
+ /* L action passe SOUS la carte et prend toute la largeur : un bouton de
+    5,5em coince a droite d un titre long n est pas une cible de 44 px. */
+ .esk-liste .kf-item-h{flex-wrap:wrap}
+ .esk-liste .kf-item-h .btn-ghost.sm{flex:1 1 100%;min-height:var(--tap);margin-top:var(--sp-2)}
+ .d4-filter{width:100%}
+ .d4-stummzeile{padding-bottom:var(--sicher-unten)}
+}
+/* ---- fin ANKER-D4-SICHTEN ---- */
+/* ============================================================
+   == ANKER-D5-MENUE == D5 · 30.09.2026 — LE MENU DE LA SECTION 4A (.side-grp-pin, .side-ordnung,
+   les pastilles muettes, la barre mobile remplie).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent deja. Aucune
+   couleur en dur, aucune cascade forcee, aucune regle sombre ecrite a la
+   main : les jetons de P0 portent les deux themes.
+
+   CE QUE CE BLOC AJOUTE, ET RIEN DE PLUS.
+    1. Le cadenas de repli d un groupe (.side-grp-pin) : un second geste a
+       cote du chevron. Le chevron ouvre et referme comme hier ; le cadenas
+       est le repli VOULU, celui qui survit au rechargement.
+    2. Le groupe replie (.side-grp.zu) : il se referme AUSSI sur ordinateur,
+       ou les groupes sont ouverts par defaut depuis toujours.
+    3. La pastille MUETTE (.badge-stumm, .grp-alert-stumm, .mobbar-n-stumm) :
+       elle porte le tiret de « nicht gemessen ». Elle ne peut pas ressembler
+       a un compte — meme forme, mais la teinte neutre, et jamais le rouge
+       qui veut dire « quelque chose attend ».
+    4. L interrupteur de l ordre par usage (.side-ordnung), au pied du menu
+       qu il range.
+   ============================================================ */
+/* -- 1 · LE CADENAS DE REPLI. Cible au pouce sur telephone, discrete sur
+      ordinateur ou elle ne parait qu au survol et au focus du groupe : un
+      menu de quinze groupes avec quinze petits triangles serait un tableau
+      de bord, pas un menu. -- */
+.side-grp{position:relative}
+.side-grp-pin{position:absolute;top:2px;right:2px;
+ min-width:var(--tap);min-height:var(--tap);
+ display:flex;align-items:center;justify-content:center;
+ background:none;border:none;cursor:pointer;font-family:inherit;
+ font-size:var(--t-klein);line-height:1;color:var(--tx-muted);
+ border-radius:var(--r-s);opacity:0;transition:opacity var(--tr-fix),color var(--tr-fix)}
+.side-grp:hover .side-grp-pin,.side-grp-pin:focus-visible,
+.side-grp-pin[aria-pressed=true]{opacity:1}
+.side-grp-pin:hover{color:var(--akzent)}
+.side-grp-pin:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* -- 2 · LE GROUPE REPLIE. La regle de bureau de la coque ouvre tous les
+      groupes (max-height:none) ; celle-ci la reprend pour les seuls groupes
+      que la personne a fermes sur SON appareil. Meme poids de selecteur plus
+      une classe : aucune cascade forcee n est necessaire. -- */
+.side-grp.zu .side-grp-items,
+.side-grp:not(.mvs-grp).zu .side-grp-items{max-height:0;overflow:hidden}
+.side-grp.zu .side-grp-h{opacity:.55}
+/* -- 3 · LA PASTILLE MUETTE : le tiret de « nicht gemessen ». Elle emprunte
+      la forme de la pastille de compte et rien d autre — ni sa teinte, ni son
+      poids : un inconnu ne se montre pas comme un fait. -- */
+.side-nav .badge.badge-stumm,.grp-alert.grp-alert-stumm,.mobbar button .mobbar-n-stumm{
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-weight:var(--fw-text);box-shadow:none;letter-spacing:0}
+/* -- 4 · L INTERRUPTEUR DE L ORDRE, au pied du menu. -- */
+.side-ordnung{padding:var(--sp-2) var(--sp-3) var(--sp-3);
+ display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.side-ordnung-b{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);width:100%;
+ background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ transition:color var(--tr-fix),background var(--tr-fix)}
+.side-ordnung-b:hover{color:var(--akzent)}
+.side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+ padding-left:var(--sp-2)}
+/* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
+      elle est display:none sur ordinateur et collee en bas sous 430 px,
+      zone sure comprise. Ce qui s ajoute ici, c est la place qu elle prend
+      au contenu (sinon la derniere ligne d un ecran dort sous la barre) et
+      le focus visible de ses boutons. -- */
+.mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mobbar button .mobbar-n{font-variant-numeric:tabular-nums}
+/* -- 6 - LA PLACE QUE LA BARRE PREND AU CONTENU. Elle est prise par un
+      ELEMENT, pas par une regle sur .content : au-dessous de 1020 px, la
+      feuille pose deja la marge basse du contenu avec une cascade forcee, et
+      la charte 4B interdit d en ecrire une nouvelle pour la battre. Un bloc vide
+      sous le contenu coute une ligne de JSX et ne dispute rien a personne.
+      Il est aria-hidden : il n existe que pour la mise en page. -- */
+.mobbar-platz{display:none}
+@media(max-width:430px){
+ /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
+ .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))}
+ /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
+ .side-grp-pin{opacity:1}
+ .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-D5-MENUE ---- */
+/* ============================================================
+   == ANKER-D5-MAPPE == D5 - 30.09.2026 : LA SAKRA-MAPPE (.sm-*), l accueil
+   du jour du Mitarbeiter (section 5, ecran 16 ; Wortlaut 228 pour le rendu).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent. Aucune couleur
+   en dur, aucune cascade forcee, aucun degrade, aucune regle sombre ecrite a
+   la main : les jetons de P0 portent les deux themes.
+
+   UNE COLONNE, TOUJOURS. Cet ecran vit dans une poche, sur un chantier, et il
+   se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
+   il se contente de se borner a la mesure de lecture, et rien ne s etale.
+   ============================================================ */
+.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);margin:0 auto;
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2) 0}
+.sm-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-zahl);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.sm-datum{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--akzent-tx);
+ font-variant-numeric:tabular-nums}
+.sm-name{margin-left:auto;font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* -- LA JOURNEE LIBRE : un etat mesure, et il se lit comme tel. -- */
+.sm-frei{display:flex;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-4);border:1px dashed var(--linie);border-radius:var(--r-m);
+ color:var(--tx-muted);font-size:var(--t-text)}
+.sm-frei-ic{font-size:var(--t-kopf)}
+
+/* -- UNE SCHICHT : une carte, et ses neuf sections l une sous l autre. -- */
+.sm-schicht{display:flex;flex-direction:column;gap:var(--sp-3)}
+.sm-s-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.sm-s-titel{font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word;min-width:0}
+.sm-s-zeit{margin-left:auto;font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--akzent-tx);font-variant-numeric:tabular-nums}
+
+/* -- LES FAITS : deux colonnes au bureau, une au telephone. -- */
+.sm-fakten{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.sm-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.sm-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UNE SECTION. -- */
+.sm-abs{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-abs-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.sm-abs-b{font-size:var(--t-text);color:var(--tinte);line-height:var(--lh-text)}
+.sm-chip{min-width:18px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;text-align:center}
+
+.sm-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-liste>li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0;
+ overflow-wrap:break-word}
+.sm-sub{font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-leer{font-style:normal;color:var(--tx-muted)}
+.sm-warn{color:var(--st-gefahr)}
+.sm-kritisch{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+
+/* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
+.sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
+ padding:0 var(--sp-2);border-radius:var(--r-s);
+ color:var(--akzent-tx);font-weight:var(--fw-stark);text-decoration:none}
+.sm-tel:hover{background:var(--akzent-weich)}
+.sm-tel:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- LA PROPRIETE DE LA MESURE : quatre lignes, et ce qui n est pas de la
+      maison se voit. -- */
+.sm-eig{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sm-eig>li{display:flex;align-items:baseline;gap:var(--sp-2);
+ padding:4px var(--sp-2);border-radius:var(--r-s)}
+.sm-eig-f{font-size:var(--t-klein);color:var(--tx-muted);min-width:7em}
+.sm-eig-w{font-weight:var(--fw-stark);color:var(--tinte)}
+.sm-fremd{background:var(--st-warn-fl)}
+.sm-fremd .sm-eig-w{color:var(--st-warn)}
+
+/* -- L EINWEISUNG. -- */
+.sm-ein{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.sm-pille{padding:2px 10px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.sm-ein-offen .sm-pille{background:var(--st-warn-fl);color:var(--st-warn)}
+
+/* -- CE QUI N A PAS ETE MESURE. Meme forme partout : on ne deguise jamais un
+      inconnu en fait, et on ne le cache pas non plus. -- */
+.sm-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.sm-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.6px;text-transform:uppercase;color:var(--tx-muted)}
+.sm-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-stumm-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-mikro);color:var(--tx-muted)}
+.sm-stumm-punkt{padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl)}
+
+/* -- LES ACTIONS D UNE SECTION : au bureau une rangee a droite, au telephone
+      une colonne collee en bas de la section, sur la zone sure. La piece
+      vient de P0 (.aktionen-unten) ; ce bloc ne fait que la borner. -- */
+.sm-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .sm{gap:var(--sp-2)}
+ .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
+ .sm-fakten dd{margin-bottom:var(--sp-2)}
+ .sm-s-zeit{margin-left:0}
+ .sm-eig>li{flex-direction:column;gap:0}
+ .sm-eig-f{min-width:0}
+ .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-D5-MAPPE ---- */
 `;

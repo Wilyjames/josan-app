@@ -43,6 +43,9 @@ import path from "node:path";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
 import { abteilungsKacheln } from "../logic.js";
+// 29.09.2026 · D4 — les quatre lignes du digest que la file unique ne porte
+// pas vivent desormais dans une table nommee, qui s'importe.
+import { DIGEST_AUSSERHALB } from "../sichten.js";
 import { laeuftAbListe, WARNUNG_STANDARD } from "../../verwaltung/logic.js";
 import { STUFE, anomalienKarten } from "../../diagnose/logic.js";
 import { ttFor } from "../../../i18n.js";
@@ -149,16 +152,26 @@ describe("n°335 · KETTE — verwaltung → koordination, et verwaltung → dia
 });
 
 describe("n°335 · la ligne du Morgen-Digest", () => {
-  // `digestPunkte` vit dans le corps du composant : il n'est pas exportable.
-  // On garde donc la SEULE chaine que l'ecran montre, sous sa forme de code
-  // (`text: "…"`) — la prose des commentaires ne peut pas la simuler.
+  // 29.09.2026 · D4 — CE BANC SUIT LE CODE LA OU IL A BOUGE.
+  // La ligne vivait dans un tableau ecrit au corps du composant, qu'on ne
+  // pouvait lire qu'en texte source (`text: "…"`). Depuis que le Morgen-Digest
+  // est une VUE de la file unique, les quatre lignes que la file ne porte pas
+  // — dont celle-ci — vivent dans `DIGEST_AUSSERHALB` (koordination/sichten.js),
+  // qui s'importe. Le banc lit donc la VALEUR au lieu d'une chaine de code :
+  // c'est strictement plus fort, une valeur ne peut pas etre un commentaire.
+  const dokZeile = DIGEST_AUSSERHALB.find((z) => z.schluessel === "dokAb");
+
   it("⑨ la ligne ne promet plus « bald ab » et nomme les deux etats", () => {
-    expect(GF_SOURCE).toMatch(/text:\s*"Dokument\(e\) laufen ab oder sind abgelaufen"/);
+    expect(dokZeile, "la ligne des documents a disparu du digest").toBeTruthy();
+    expect(dokZeile.text).toBe("Dokument(e) laufen ab oder sind abgelaufen");
+    for (const z of DIGEST_AUSSERHALB)
+      expect(z.text, z.schluessel).not.toMatch(/laufen bald ab/);
     expect(GF_SOURCE).not.toMatch(/text:\s*"Dokument\(e\) laufen bald ab"/);
   });
 
   it("⑩ et elle est lisible dans les cinq langues", () => {
-    const cle = "Dokument(e) laufen ab oder sind abgelaufen";
+    const cle = dokZeile.text;
+    expect(cle).toBe("Dokument(e) laufen ab oder sind abgelaufen");
     for (const l of LANGUES) expect(ttFor(l, cle), l).not.toBe(cle);
   });
 
