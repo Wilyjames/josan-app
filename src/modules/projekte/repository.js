@@ -13,9 +13,28 @@ import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+import { AKTEN_KEY } from "../../lib/akte.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
 
 export const PROJEKTE_QK = ["projekte"];
+
+// ---------------------------------------------------------------------------
+//  29.09.2026 · F1 — LA PORTE DU REGISTRE DES AKTE. `state:akten` ne porte que
+//  des entrées (le compteur vit au carnet des documentations, lib/akte.js) ;
+//  l'Akte et le panneau de la phase C le LISENT par useQuery (["akten", …]).
+//  Ce qui l'écrira passe par ici et par ici seulement : une écriture qui
+//  n'invaliderait pas sa racine laisserait l'écran attendre le balayage des
+//  15 s (garde interaktion.invalidation-clefs, n°39 : « immédiatement »).
+// ---------------------------------------------------------------------------
+export const AKTEN_QK = ["akten"];
+export const aktenRepository = {
+  async list() { return sGet(AKTEN_KEY, null); },
+  async setzen(register) {
+    await sSet(AKTEN_KEY, register);
+    try { queryClient.invalidateQueries({ queryKey: ["akten"] }); } catch { /* hors app */ }
+    return register;
+  },
+};
 
 // n°56 — les destinataires sont EXPORTES pour qu'un test puisse les lire.
 // Un Nachtrag eingereicht est une recette EN ATTENTE : elle change la
@@ -25,7 +44,10 @@ export const PROJEKTE_QK = ["projekte"];
 export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
 export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 
-const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: PROJEKTE_QK }); } catch { /* hors app */ } };
+// La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
+// première entrée littérale du queryKey, et l'Akte (phase C) lit ["projekte"]
+// par useQuery — une constante ici la rendait invisible à la garde (29.09).
+const invalidiere = () => { try { queryClient.invalidateQueries({ queryKey: ["projekte"] }); } catch { /* hors app */ } };
 const melde = (n) => notificationsRepository.sende(n).catch(() => {});
 
 const _projekteRepositoryRoh = {

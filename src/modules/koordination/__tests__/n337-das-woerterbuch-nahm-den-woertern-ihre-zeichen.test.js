@@ -1003,7 +1003,11 @@ const PORTEURS_L209 = [
 // koordination (« Grund der Löschung (Pflicht) » → « Silme gerekçesi
 // (zorunlu) ») ont déplacé la digue dans le bon sens : une valeur turque de
 // moins sans ses signes. La digue descend, elle ne remonte pas.
-const PLAFOND = { fr: 9, tr: 18, pl: 8, ro: 11 };
+// 29.09 (phase C) : tr 18 → 17 — « Fristen » n'est plus un candidat, ses mots
+// sont devenus legitimes par les libelles turcs des ecrans neufs (voir ㉓).
+// fr, pl et ro ne montent pas : les sept valeurs neuves sans signes ont ete
+// corrigees a la source (generer, etablie, recalcule, wersje x3, iesi afara).
+const PLAFOND = { fr: 9, tr: 17, pl: 8, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1274,7 +1278,11 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // Sa valeur reste pinnee ci-dessus ; seule la candidature est levee.
     // 04.09 (04 h 25) : meme levee pour « Pflicht — Klick hebt auf » (fr) — les libelles francais
     // poses a la ronde 6 ont rendu ses mots legitimes ; la valeur reste pinnee ci-dessus.
-    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf"]);
+    // 29.09 (phase C) : meme levee pour « Fristen » (tr) — les libelles turcs
+    // poses par les ecrans de la phase C ont rendu ses mots legitimes ; la
+    // valeur reste pinnee ci-dessus, seule la candidature est levee.
+    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf",
+      "tr" + "\u0000" + "Fristen"]);
     for (const [langue, cle] of INTACTS_L209) {
       if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);

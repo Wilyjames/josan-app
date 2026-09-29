@@ -29,8 +29,11 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { clean, dateLabel } from "../../../lib/format.js";
-import { isoDay } from "../../../lib/dates.js";
+import { clean } from "../../../lib/format.js";
+// `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
+// l'importer depuis format.js passait sous vitest (export absent lu comme
+// undefined) et cassait le build (rolldown : MISSING_EXPORT), mesuré 29.09.
+import { dateLabel, isoDay, revDate } from "../../../lib/dates.js";
 import { postfachBaustellen } from "../../dateien/logic.js";
 import { postfachDerGruppe } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
@@ -105,7 +108,7 @@ export default function LnwTab({
           {baustellen.map((b) => (
             <option key={b.key} value={b.key}>
               {clean(b.title)}{b.kunde ? ` · ${clean(b.kunde)}` : ""}
-              {b.von ? ` · ${dateLabel(b.von)}` : ""}
+              {b.von ? ` · ${dateLabel(revDate(b.von))}` : ""}
             </option>
           ))}
         </select>

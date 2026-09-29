@@ -8568,6 +8568,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .akt-liste li.akt-pflicht{border-left-color:${C.red}}
 
+/* 29.09.2026 · apres la fusion de la phase C — trois classes posees a l'ecran
+   sans regle dans la feuille (garde design.klassen-existieren) : l'onglet de la
+   LNW-Vorbereitung (.lnw-tab, .lnw-wahl) et l'avertissement du Postfach
+   (.ln-warn). Un texte affiche sans mise en forme, sans erreur, est un manque
+   muet. Variables du theme seulement, aucun !important. */
+.lnw-tab{display:flex;flex-direction:column;gap:12px}
+.lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.shell2};color:${C.red};font-size:13px}
+[data-theme=dark] .ln-warn{background:${C.shell3}}
+@media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
+
 /* ===================================================================
    == ANKER-P0-SPRACHE == LE LANGAGE DE DESIGN DE LA MAISON, EN JETONS
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept.
@@ -8806,16 +8817,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  margin-top:var(--sp-3);min-height:var(--tap)}
 .empty-grund{display:block;margin-top:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
 
-/* -- 8 · LES TROIS CLASSES DE LA PHASE C QUI N ETAIENT DECLAREES NULLE
-      PART. Un ecran qui cite une classe inconnue ne casse rien : il
-      n obtient rien, sans erreur et sans trace. -- */
-.lnw-tab{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
-.lnw-wahl{display:flex;flex-direction:column;gap:var(--sp-1);max-width:520px;min-width:0}
-.ln-warn{display:block;background:var(--st-gefahr-fl);color:var(--st-gefahr);
- border:1px solid var(--st-gefahr);border-radius:var(--r-s);
- padding:var(--sp-3);font-size:var(--t-klein);font-weight:var(--fw-stark);
- line-height:var(--lh-text);margin-top:var(--sp-2)}
-
 /* -- 9 · L EN-TETE D ECRAN ET LES ACTIONS. L en-tete colle en haut, les
       actions descendent en bas au telephone (media query en fin de bloc)
       et restent a droite de l en-tete sur ordinateur. -- */
@@ -8887,7 +8888,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  /* Le bouton dangereux prend la largeur, comme les autres du pied. */
  .btn-danger{min-height:var(--tap);width:100%}
  /* Le champ norme : la selection ne deborde jamais. */
- .lnw-wahl{max-width:100%}
  /* La barre mobile apparait, collee en bas, zone sure comprise. */
  .mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
   background:var(--flaeche);border-top:1px solid var(--linie);
