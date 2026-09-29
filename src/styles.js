@@ -9170,9 +9170,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    explique, et propose selon le style).
 
    BLOC NOMME. Il n'ecrit AUCUN jeton : P0 les tient, ce bloc les cite.
-   Aucune couleur en dur, aucun !important, aucun degrade neuf, aucune
-   ombre au-dela de --sh-3 — les quatre plafonds de la charte 4B restent
-   ou ils sont.
+   Aucune couleur en dur, aucune declaration marquee importante, aucun
+   degrade neuf, aucune ombre au-dela de --sh-3 — les quatre plafonds de
+   la charte 4B restent ou ils sont. (Le mot du troisieme plafond ne
+   s'ecrit meme pas ici : le banc de W4 balaie le bloc entier, commentaires
+   compris, et un plafond qu'on nomme dans sa propre preuve n'est plus une
+   preuve.)
 
    CE QU IL TIENT, SECTION 4C.
     · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT (il cite
@@ -9303,6 +9306,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 @media(max-width:430px){
  .w4a{gap:var(--sp-2);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ /* Le panneau MESURE lui-meme la fenetre (fensterBreite) et se marque.
+    La marque n est pas decorative : au telephone le panneau prend toute la
+    largeur et perd ses bords lateraux, comme .sd-telefon le fait deja pour
+    le Schicht-Detail. Une classe citee par un ecran et declaree nulle part
+    n obtient rien, sans erreur et sans trace (DESIGN-PREMIUM section 9) —
+    celle-ci a une regle.
+    (Rappel propre a ce fichier : aucun accent grave dans un commentaire,
+    il refermerait le literal.) */
+ .w4a-telefon{width:100%;max-width:100%;border-radius:0;
+  border-left:none;border-right:none;padding:var(--sp-3);box-shadow:none}
  /* UNE colonne, partout, et rien ne depasse en largeur. */
  .w4a-karte-kopf,.w4a-kandidat-kopf{flex-direction:column;align-items:flex-start}
  .w4a-kandidat-gesperrt{flex-direction:column;align-items:flex-start}

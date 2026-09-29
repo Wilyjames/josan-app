@@ -205,14 +205,25 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
 
     /** Ou poser un nom : la premiere ligne OUVERTE de cette fonction, sinon
      *  une ligne vide (la fonction s'y pose avec le nom), sinon une ligne
-     *  NEUVE — exactement ce que fait « 1-Klick einplanen ». */
+     *  NEUVE — exactement ce que fait « 1-Klick einplanen ».
+     *
+     *  `ref` EST LE CONTRAT DE LA LIGNE, et il a coute un banc rouge. Une
+     *  pose sur une ligne neuve tient DEUX ecritures (la fonction, puis le
+     *  nom) : sans un nom de ligne partage, l'integrateur voit deux fois
+     *  `pi: null` et cree DEUX lignes — la fonction sur l'une, le nom sur
+     *  l'autre, et personne n'est planifie. `zeileRef` est stable a
+     *  l'interieur d'une proposition : l'integrateur le resout UNE fois, en
+     *  creant la ligne au premier passage. */
     const platzFuer = (funktion, benutzt) => {
       const code = funktionsCode(funktion);
       const passend = offeneZeilen.find((z) => !benutzt.has(z.pi) && (!code || funktionsCode(z.funktion) === code));
-      if (passend) return { pi: passend.pi, neueZeile: false, funktionSetzen: false };
+      if (passend) return { pi: passend.pi, neueZeile: false, funktionSetzen: false, ref: `pi:${passend.pi}` };
       const leer = leereZeilen.find((z) => !benutzt.has(z.pi));
-      if (leer) return { pi: leer.pi, neueZeile: false, funktionSetzen: true };
-      return { pi: null, neueZeile: true, funktionSetzen: true };
+      if (leer) return { pi: leer.pi, neueZeile: false, funktionSetzen: true, ref: `pi:${leer.pi}` };
+      // Une ligne NEUVE n'a pas encore d'index : son nom se fabrique dans
+      // `aenderungenFuer`, a partir de la personne — unique dans une
+      // proposition, puisqu'une personne n'y figure qu'une fois.
+      return { pi: null, neueZeile: true, funktionSetzen: true, ref: "" };
     };
 
     /** Les ecritures d'une pose : la fonction quand la ligne ne l'a pas, puis
@@ -220,13 +231,14 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
      *  interroge la porte AVEC la fonction de la ligne. */
     const aenderungenFuer = (platz, funktion, name) => {
       const ma = maVon(sd, name);
+      const ref = platz.neueZeile ? `neu:${name}` : platz.ref;
       const a = [];
       if (platz.funktionSetzen && clean(funktion)) {
         a.push({ bi, pi: platz.pi, d, feld: "funktion", wert: normFunktion(funktion), maId: "",
-          neueZeile: platz.neueZeile });
+          neueZeile: platz.neueZeile, zeileRef: ref });
       }
       a.push({ bi, pi: platz.pi, d, feld: "gemeldet", wert: name, maId: (ma && ma.id) || "",
-        neueZeile: platz.neueZeile && !a.length });
+        neueZeile: platz.neueZeile, zeileRef: ref });
       return a;
     };
 
@@ -317,13 +329,27 @@ export function vorschlaege(week, tag, stil, ctx = {}) {
     const kern = ((quelle.stammteam && quelle.stammteam.namen) || [])
       .map((n) => (quelle.personen || []).find((p) => norm(p.name) === norm(n)))
       .filter(Boolean);
-    const fehlend = kern.filter((p) => !belegt.has(norm(p.name)) && !vorgeschlagen.has(norm(p.name)));
+    // CE QUI MANQUE SE MESURE SUR LE PLAN, PAS SUR LES CARTES DEJA POSEES.
+    // Premiere version : `fehlend` ecartait aussi ceux qu'une carte
+    // precedente proposait deja (le Sakra, un trou de fonction). Mesure au
+    // banc : « Stammteam übernehmen » rendait alors DEUX noms sur trois, et
+    // l'Einsatzleiter qui cliquait « reprendre l'équipe » n'obtenait pas
+    // l'equipe. Un geste qui promet un tout et livre une partie est pire
+    // qu'un geste absent.
+    //
+    // Les deux listes ne sont donc pas la meme : le GESTE GROUPE couvre tout
+    // ce qui manque au plan ; les CARTES INDIVIDUELLES ne doublent jamais une
+    // personne deja proposee ailleurs (elle a deja sa carte, avec son motif).
+    const fehlend = kern.filter((p) => !belegt.has(norm(p.name)));
 
     // …ET L'EQUIPE D'UN SEUL GESTE, quand il en manque au moins deux. A un
     // seul absent, la proposition groupee serait le doublon exact de la
     // proposition individuelle : deux cartes pour un meme geste.
     if (fehlend.length >= 2) {
-      const benutztGruppe = new Set(benutzt);
+      // Le geste groupe place SES lignes depuis zero : il s'applique seul,
+      // et reserver les lignes qu'une autre carte vise le pousserait a
+      // creer des lignes neuves pour rien.
+      const benutztGruppe = new Set();
       const aend = [];
       const gruendeGruppe = [];
       for (const p of fehlend) {

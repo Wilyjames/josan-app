@@ -132,9 +132,15 @@ export default function AssistentPanel({
   // Elles arrivent en fonction : ce panneau n'en recalcule aucune.
   pastillen = null,
   nurLesen = false,
+  // La section ouverte et le candidat deplie AU DEPART. Ce ne sont pas des
+  // commodites de banc : rouvrir le panneau sur la section qu'on venait de
+  // lire est ce que l'Einsatzleiter attend, et l'appelant est le seul a
+  // savoir ce qu'il lisait. Ils n'ont pas d'autre effet — l'etat reste
+  // interne au panneau.
+  sektionStart = "vorschlaege", offenStart = "",
 }) {
-  const [offen, setOffen] = useState("");        // le candidat deplie
-  const [sektion, setSektion] = useState("vorschlaege");
+  const [offen, setOffen] = useState(offenStart);        // le candidat deplie
+  const [sektion, setSektion] = useState(sektionStart);
   const breite = fensterBreite();
   const telefon = breite > 0 && breite <= TELEFON_BREITE;
   const lesen = nurLesen === true;
@@ -158,6 +164,22 @@ export default function AssistentPanel({
     if (!v.aenderungen || !v.aenderungen.length) teile.push(tt("Kein Vorschlag zum Übernehmen"));
     return teile.filter(Boolean).join(" · ");
   };
+
+  // LE FILTRE A UN EFFET ICI AUSSI, ET PAS SEULEMENT CHEZ L'APPELANT. Le
+  // classement des candidats depend de la fonction visee : c'est l'appelant
+  // qui le recalcule (`onFunktion`). Les PROPOSITIONS, elles, sont deja
+  // calculees — le filtre les reduit sur place. Un filtre qui ne changerait
+  // qu'une des deux listes se lirait comme s'il n'avait pas pris.
+  // Les AVERTISSEMENTS restent : ils disent ce qui manque, et un manque ne
+  // se filtre pas.
+  const filterCode = funktion ? funktionsCode(funktion) : null;
+  const gezeigteVorschlaege = !filterCode ? vorschlaege : vorschlaege.filter((v) => {
+    if (v.art === VORSCHLAG_ART.WARNUNG) return true;
+    const c = v.daten && v.daten.funktion ? funktionsCode(v.daten.funktion) : null;
+    // Une proposition SANS fonction connue reste visible : la cacher sur un
+    // filtre reviendrait a la faire disparaitre pour une valeur qu'on n'a pas.
+    return !c || c === filterCode;
+  });
 
   return (
     <section className={"w4a card" + (telefon ? " w4a-telefon" : "")}
@@ -202,7 +224,7 @@ export default function AssistentPanel({
 
       {/* ---------- LES TROIS SECTIONS ---------- */}
       <div className="w4a-seg seg" data-anker="w4-assistent-sektionen" role="tablist">
-        {[["vorschlaege", "Vorschläge", vorschlaege.length],
+        {[["vorschlaege", "Vorschläge", gezeigteVorschlaege.length],
           ["kandidaten", "Kandidaten", kandidaten.length],
           ["warum", "Warum", null]].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
@@ -219,14 +241,14 @@ export default function AssistentPanel({
           ============================================================ */}
       {sektion === "vorschlaege" && (
         <div className="w4a-liste" data-anker="w4-vorschlaege">
-          {!vorschlaege.length && (
+          {!gezeigteVorschlaege.length && (
             <div className="empty" data-anker="w4-vorschlaege-leer">
               <div className="empty-grund">
                 {stilText || tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")}
               </div>
             </div>
           )}
-          {vorschlaege.map((v) => {
+          {gezeigteVorschlaege.map((v) => {
             const warnung = v.art === VORSCHLAG_ART.WARNUNG;
             const refus = vorschlagSperrText(v);
             const kann = !lesen && v.anwendbar && !warnung;
@@ -305,7 +327,11 @@ export default function AssistentPanel({
               ))}
               {gesperrt && gesperrt.ohneGrund > 0 && (
                 <div className="w4a-hinweis" data-anker="w4-kandidaten-ohne-grund">
-                  {gesperrt.ohneGrund} × {tt("Grund wurde nicht genannt")}
+                  {/* Le compte est A COTE de la cle, jamais dedans (regle
+                      S74) — et aucun signe brut ne s'intercale : le multiplie
+                      « × » etait du texte JSX hors tt(), donc de l'allemand
+                      typographique dans les cinq langues. */}
+                  {gesperrt.ohneGrund} {tt("ohne genannten Grund")}
                 </div>
               )}
             </div>
