@@ -284,7 +284,15 @@ export const AKTION_LABEL = {
   eingestiegen: "In die Fahrgemeinschaft eingestiegen",
   eintrag_richtiggestellt: "Eintrag richtiggestellt",
   empfang_bestaetigt: "Empfang bestätigt",
+  // 29.09.2026 · D1 (F5) — LES TROIS GESTES DE LA FILE UNIQUE. Ils sont émis
+  // par `koordination/components/Entscheidungsfeld.jsx` : prise en charge,
+  // délégation à une Abteilung, fermeture par une décision nommée. Nommés ici
+  // dès leur naissance, avec leurs cinq langues, plutôt qu'après coup — un
+  // code sans libellé retombe sur le repli brut, hors de tt() (K-1676).
+  entscheidung_delegiert: "Entscheidung delegiert",
+  entscheidung_geschlossen: "Entscheidung mit Grund geschlossen",
   entscheidung_status: "Status der Entscheidung geändert",
+  entscheidung_uebernommen: "Entscheidung übernommen",
   entscheidung_vorgeschlagen: "Entscheidung vorgeschlagen",
   entscheidung_wirkung: "Wirkung der Entscheidung festgehalten",
   // 05.09.2026, K-1676 ②

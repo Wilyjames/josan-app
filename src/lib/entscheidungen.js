@@ -1,0 +1,779 @@
+// ============================================================
+//  F5 · D1 — LA FILE UNIQUE DE DÉCISIONS.
+//
+//  CE QUE LE CONCEPT DEMANDE (29.09.2026, clause 219, fondation F5, et la
+//  mission D1) : « Une anomalie transversale est un fait unique, produit par
+//  une seule règle, avec propriétaire, cause, chantier ou Schicht, date
+//  limite, preuve source, impact et action directe vers l'écran
+//  propriétaire. »
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE QUI ÉTAIT MESURÉ, ET QUE CE FICHIER REPREND SANS LE CHANGER.
+//
+//  `koordination/logic.js:1312` (`eskalationen`) produit HUIT sortes
+//  d'alertes. `docs/UPDATES-13/ECART-updates-6-7-8.md` §7.3 en mesure HUIT
+//  qui manquent. Les deux listes se recouvrent d'une case : « Schicht non
+//  confirmée » a sa règle depuis toujours (`logic.js:1341`) et ne sort
+//  JAMAIS, parce que le cockpit du Teamleiter lui passe un zéro écrit en dur
+//  (`TeamleiterBereich.jsx:297`, `bestaetigungOffen: 0`).
+//
+//  Le compte exact, pour que personne n'ait à le refaire :
+//    · 8 sortes reprises d'`eskalationen`, même population, même sévérité,
+//      même écran cible — `schicht_problem`, `ln_fehlt`, `ln_abgelehnt`,
+//      `schicht_unbestaetigt`, `kraftstoff_offen`, `beleg_fehlt`,
+//      `ma_nicht_planbar`, `aufgabe_ueberfaellig` ;
+//    · 8 manques du §7.3 fermés — `einweisung_fehlt`, `kontrolle_offen`,
+//      `abwesenheit_offen`, `material_nicht_bereit`, `unterkunft_fehlt`,
+//      `bericht_kritisch`, `aufgabe_blockiert`, et `schicht_unbestaetigt`
+//      qui cesse d'être câblé à zéro ;
+//    · le LN « à signer ou en retard » N'OUVRE PAS DE NEUVIÈME RÈGLE : il
+//      existe déjà, en deux entrées distinctes que la maison a voulues
+//      distinctes (n°212 : « un nouvel écart ouvre une alarme distincte, il
+//      ne réécrit pas le passé »). Une seule règle par fait, pas deux.
+//  Total : QUINZE règles, et le banc d'unité compte les trois nombres.
+//
+//  `eskalationen` N'EST PAS TOUCHÉE. Seize bancs lisent le texte source des
+//  écrans de coordination ; le radar et le digest deviennent des VUES de
+//  cette file en D4, pas avant. Un garde ne s'affaiblit jamais pour faire
+//  place à son successeur.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  LE ZÉRO QUI MENTAIT, ET LA FORME QUI L'EMPÊCHE.
+//
+//  `eskalationen({ bestaetigungOffen = 0 })` : la valeur par défaut est un
+//  ZÉRO. Un appelant qui ne compte pas obtient donc « aucune Schicht n'attend
+//  sa confirmation » — un inconnu rendu comme un fait, le n°450 exactement
+//  (« lecture REFUSÉE rendue comme aucun ; null ≠ [] »).
+//
+//  Ici, AUCUNE source n'a de valeur par défaut. Une source absente, nulle, ou
+//  d'un type qu'on ne sait pas lire vaut `stumm` : la file écrit
+//  « nicht gemessen » et NE COMPTE PAS zéro. C'est la seule façon d'empêcher
+//  le tort de revenir par un autre appelant. `quelleLesen` est la porte
+//  unique, et il n'y a nulle part dans ce fichier un `|| 0` ni un `|| {}`
+//  posé sur un champ absent.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  UN FAIT, UN IDENTIFIANT, PARTOUT LE MÊME.
+//
+//  « Une même anomalie affichée dans plusieurs modules reste un même fait
+//  (même id). » L'identifiant est DÉTERMINISTE : `<règle>:<clé>`, où la clé
+//  est la `sid` de la Schicht quand il y en a une (F1 : l'identité ne se
+//  dérive plus de la position), sinon l'identifiant propre de l'objet,
+//  sinon le nom du chantier normalisé. Une source qui ne rend qu'un COMPTE
+//  produit un fait d'ensemble, clé `gesamt` : c'est le même fait tant qu'il
+//  dure, et son nombre change sans que son identité change.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  RIEN NE S'AUTO-CLÔT PARCE QU'UN BADGE A DISPARU.
+//
+//  Une entrée se ferme de deux façons, et de deux seulement :
+//    ① le FAIT est résolu, ET la source a répondu ce tour-ci (`erledigt`) ;
+//    ② une DÉCISION NOMMÉE est inscrite au registre `welt.akten`
+//       (`entschieden`, avec son motif, son auteur et son heure).
+//  Si la source est muette et que le fait a disparu de la file, on ne sait
+//  rien : `entscheidungAbgleich` rend `unklar`, l'entrée RESTE ouverte. Un
+//  badge qui s'éteint parce qu'un `useMemo` n'a pas vu passer sa donnée
+//  n'est pas une résolution — c'est la neuvième forme du faux vert.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE FICHIER EST PUR. Aucune I/O, aucun React, aucun `Date.now()` implicite
+//  (l'instant arrive par `welt.jetzt`, et un banc peut donc le fixer). Il
+//  n'importe que deux tables déjà écrites : la matrice des droits
+//  (`roles.js`, jamais une seconde) et les trois couches de vérité
+//  (`herkunft.js`, F2).
+// ============================================================
+import { ansichtenVon, istProfil } from "./roles.js";
+import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
+
+const text = (v) => String(v == null ? "" : v).trim();
+const norm = (v) => text(v).toLowerCase();
+
+// ------------------------------------------------------------
+//  Le vocabulaire fermé de la file.
+// ------------------------------------------------------------
+
+/** Les trois sévérités, dans l'ordre où elles trient. `info` porte aussi les
+ *  entrées « nicht gemessen » : un inconnu n'est pas une alarme, mais il ne
+ *  disparaît pas non plus. */
+export const ENTSCHEIDUNG_SCHWERE = Object.freeze(["rot", "orange", "info"]);
+
+/** Les trois impacts que le concept nomme : « départ proche, impact sécurité
+ *  ou financier, retard ». Pas un de plus — un quatrième nom inventé ici
+ *  serait un jugement que personne n'a posé. */
+export const IMPAKT = Object.freeze(["sicherheit", "geld", "termin"]);
+
+/** Le mot exact que la file écrit quand la source n'a pas répondu. Il est
+ *  EXPORTÉ pour que l'écran et le banc citent la même chaîne, et pour qu'un
+ *  appelant puisse dire à voix haute « je ne compte pas ». */
+export const NICHT_GEMESSEN = "nicht gemessen";
+
+/** La clé d'un fait d'ensemble — une source qui ne rend qu'un compte. */
+export const SCHLUESSEL_GESAMT = "gesamt";
+
+// ------------------------------------------------------------
+//  LA PORTE UNIQUE DE LECTURE D'UNE SOURCE.
+//
+//  Trois états, jamais deux. Une source rend soit une LISTE d'objets nommés
+//  (le fait se décline alors par objet, avec son chantier et sa Schicht),
+//  soit un COMPTE (un fait d'ensemble), soit RIEN — et « rien » n'est pas
+//  zéro. C'est ici, et seulement ici, que le zéro de `bestaetigungOffen`
+//  devient impossible à reproduire.
+// ------------------------------------------------------------
+/** @returns {{art:"liste",liste:Array}|{art:"zahl",zahl:number}|{art:"stumm"}} */
+export function quelleLesen(v) {
+  if (v === undefined || v === null) return { art: "stumm" };
+  if (Array.isArray(v)) return { art: "liste", liste: v.filter((x) => x != null) };
+  if (typeof v === "number") {
+    // `NaN` et `Infinity` ne sont pas des comptes : les rendre `0` serait
+    // exactement le tort qu'on ferme.
+    if (!Number.isFinite(v)) return { art: "stumm" };
+    return { art: "zahl", zahl: Math.max(0, Math.trunc(v)) };
+  }
+  // Une chaîne, un booléen, un objet : on ne SAIT pas ce que ça compte.
+  return { art: "stumm" };
+}
+
+// ------------------------------------------------------------
+//  LES QUINZE RÈGLES.
+//
+//  Chaque règle déclare : d'où elle lit (`quellen`, dans l'ordre de
+//  préférence — la forme NOMMÉE d'abord, le simple compte ensuite), sa
+//  sévérité, son impact, la couche de vérité de sa preuve (F2), l'écran
+//  propriétaire (`ziel`, la clé que `goto()` attend déjà), le rôle
+//  propriétaire, et les deux phrases allemandes : le fait (`text`) et la
+//  cause (`ursache`).
+//
+//  LES DEUX PHRASES SONT NUES : ni nombre, ni nom de chantier. C'est la règle
+//  que la maison a écrite le 05.09 (S74, `TeamleiterBereich.jsx`) — « les noms
+//  voyagent hors du texte : un nom de chantier ne se traduit pas et n'a rien à
+//  faire dans une clé de dictionnaire ». Le NOMBRE tombe sous la même règle,
+//  et pour une raison mesurable : `tt()` cherche la clé entière, puis coupe
+//  sur « (…) », « · », « — », « : » — jamais sur un nombre de tête. Une phrase
+//  « 3 Schicht(en) nicht bestätigt » ne trouve donc aucune clé et sort en
+//  allemand dans les cinq autres langues, alors que
+//  « Schicht nicht bestätigt » est au dictionnaire depuis toujours. Le compte
+//  vit dans `anzahl`, les noms dans `objekte`, et l'écran les pose à côté.
+//
+//  Les phrases des huit reprises sont celles d'`eskalationen`, au mot près,
+//  le compte ôté — « sans en changer le sens » se mesure aussi dans ce qu'un
+//  homme lit.
+// ------------------------------------------------------------
+
+/** L'écran des rapports dépend du profil : la GF a `berichte`, le Teamleiter
+ *  lit dans son cockpit `koord` (`koordination/logic.js`, `BERICHT_ZIEL`).
+ *  On ne recopie pas la table — on la cite par sa forme, et le banc de chaîne
+ *  vérifie qu'elle dit la même chose que l'originale. */
+export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
+  chefin: "berichte", master: "berichte", teamleiter: "koord",
+});
+
+export const ENTSCHEIDUNG_REGELN = Object.freeze([
+  // ——— les huit sortes reprises d'`eskalationen` ———
+  {
+    regel: "schicht_problem", herkunft: "eskalationen",
+    quellen: ["problemSchichten"],
+    schwere: "rot", ic: "🚧", impakt: "termin", schicht: "befund",
+    ziel: "plan", besitzer: "teamleiter",
+    text: "Schicht auf Problem-Status — Ursache klären",
+    ursache: "Die Schicht ist als Problem markiert — die Ursache ist noch nicht geklärt.",
+  },
+  {
+    regel: "ln_fehlt", herkunft: "eskalationen",
+    quellen: ["lnFehlt"],
+    schwere: "rot", ic: "📄", impakt: "geld", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "LN fehlt",
+    ursache: "Für einen geschuldeten Tag liegt kein Leistungsnachweis vor.",
+  },
+  {
+    regel: "ln_abgelehnt", herkunft: "eskalationen",
+    quellen: ["lnAbgelehnt2x"],
+    schwere: "rot", ic: "✅", impakt: "geld", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "LN abgelehnt — Eskalation (Sakra nachfassen)",
+    ursache: "Der Nachweis wurde wiederholt abgelehnt — die Ablehnung ist nicht ausgeräumt.",
+  },
+  {
+    // LE ZÉRO CORRIGÉ. Deux formes pour UNE règle : la liste nommée quand la
+    // source sait nommer les Schichten (`useUnbestaetigt`), le simple compte
+    // quand elle ne rend qu'un badge. Deux règles auraient fait deux vérités.
+    regel: "schicht_unbestaetigt", herkunft: "eskalationen+lücke",
+    quellen: ["schichtUnbestaetigt", "bestaetigungOffen"],
+    schwere: "orange", ic: "🕒", impakt: "termin", schicht: "plan",
+    ziel: "unbest", besitzer: "einsatzleiter",
+    text: "Schicht nicht bestätigt",
+    ursache: "Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.",
+  },
+  {
+    regel: "kraftstoff_offen", herkunft: "eskalationen",
+    quellen: ["kraftstoffOffen"],
+    schwere: "orange", ic: "⛽", impakt: "geld", schicht: "beleg",
+    ziel: "fuel", besitzer: "kraftstoff",
+    text: "Kraftstoff-Anfrage offen",
+    ursache: "Eine eingereichte Kraftstoff-Anfrage wartet auf Entscheidung.",
+  },
+  {
+    regel: "beleg_fehlt", herkunft: "eskalationen",
+    quellen: ["belegeFehlen"],
+    schwere: "orange", ic: "🧾", impakt: "geld", schicht: "beleg",
+    ziel: "fuel", besitzer: "kraftstoff",
+    text: "Tankbeleg fehlt",
+    ursache: "Zur Betankung wurde kein Beleg nachgereicht.",
+  },
+  {
+    regel: "ma_nicht_planbar", herkunft: "eskalationen",
+    quellen: ["maNichtPlanbar"],
+    schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
+    ziel: "dokumente", besitzer: "verwaltung",
+    text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+    ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
+  },
+  {
+    regel: "aufgabe_ueberfaellig", herkunft: "eskalationen",
+    quellen: ["todosUeberfaellig"],
+    schwere: "rot", ic: "⏰", impakt: "termin", schicht: "befund",
+    ziel: "todosall", besitzer: "teamleiter",
+    text: "Aufgabe überfällig",
+    ursache: "Die maßgebliche Frist der Aufgabe ist verstrichen.",
+  },
+
+  // ——— les sept manques du §7.3 qui ouvrent une règle neuve ———
+  {
+    // §7.3, ligne 1 : « Aucune entrée d'`eskalationen` ne nomme une Einweisung
+    // ou une Unterweisung. » C'est la recette du concept : `21.09!AC23`.
+    regel: "einweisung_fehlt", herkunft: "lücke",
+    quellen: ["einweisungFehlt"],
+    schwere: "rot", ic: "🧯", impakt: "sicherheit", schicht: "plan",
+    ziel: "plan", besitzer: "einsatzleiter",
+    text: "Einweisung fehlt vor Schicht",
+    ursache: "Die Schicht beginnt, ohne dass die Einweisung unterschrieben vorliegt.",
+  },
+  {
+    regel: "kontrolle_offen", herkunft: "lücke",
+    quellen: ["kontrolleOffen"],
+    schwere: "orange", ic: "🔍", impakt: "recht_ersatz_termin", schicht: "beleg",
+    ziel: "dokumente", besitzer: "verwaltung",
+    text: "Kontrolle zu vervollständigen",
+    ursache: "Eine begonnene Kontrolle ist nicht abgeschlossen.",
+  },
+  {
+    // §7.3, ligne 4 : « Les absences pures ne sont pas nommées. » La
+    // qualification, elle, reste sur `ma_nicht_planbar` — une seule règle par
+    // fait.
+    regel: "abwesenheit_offen", herkunft: "lücke",
+    quellen: ["abwesenheitOffen"],
+    schwere: "orange", ic: "🌡", impakt: "termin", schicht: "befund",
+    ziel: "abwesenheiten", besitzer: "verwaltung",
+    text: "Abwesenheit ungeklärt",
+    ursache: "Eine Abwesenheit trifft auf eine geplante Schicht und ist nicht geklärt.",
+  },
+  {
+    regel: "material_nicht_bereit", herkunft: "lücke",
+    quellen: ["materialNichtBereit"],
+    schwere: "rot", ic: "📦", impakt: "termin", schicht: "befund",
+    ziel: "material", besitzer: "material",
+    text: "Material nicht bereit",
+    ursache: "Das für die Schicht geplante Material ist nicht bereitgestellt.",
+  },
+  {
+    regel: "unterkunft_fehlt", herkunft: "lücke",
+    quellen: ["unterkunftFehlt"],
+    schwere: "orange", ic: "🏠", impakt: "termin", schicht: "plan",
+    ziel: "unterkunft", besitzer: "unterkunft",
+    text: "Unterkunft nicht gebucht",
+    ursache: "Für die geplante Schicht ist keine Unterkunft reserviert.",
+  },
+  {
+    regel: "bericht_kritisch", herkunft: "lücke",
+    quellen: ["berichtKritisch"],
+    schwere: "rot", ic: "📣", impakt: "sicherheit", schicht: "befund",
+    ziel: "berichte", zielJeProfil: BERICHT_ZIEL_JE_PROFIL, besitzer: "chefin",
+    text: "Kritischer Bericht",
+    ursache: "Ein als kritisch gemeldeter Bericht ist nicht bearbeitet.",
+  },
+  {
+    // §7.3, ligne 8 : « Le radar compte les überfällig, jamais les blockiert,
+    // alors que TODO_STATUS porte cet état. »
+    regel: "aufgabe_blockiert", herkunft: "lücke",
+    quellen: ["todosBlockiert"],
+    schwere: "orange", ic: "⛓", impakt: "termin", schicht: "befund",
+    ziel: "todosall", besitzer: "teamleiter",
+    text: "Aufgabe blockiert",
+    ursache: "Die Aufgabe ist blockiert — der Grund wartet auf eine Entscheidung.",
+  },
+]);
+
+// `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on
+// le ramène à `termin` (un contrôle inachevé retarde un dossier) plutôt que
+// d'ouvrir un quatrième mot que personne n'a décidé. Écrit ici, visible,
+// plutôt que caché dans la table.
+const IMPAKT_ERSATZ = Object.freeze({ recht_ersatz_termin: "termin" });
+const impaktVon = (r) => IMPAKT_ERSATZ[r.impakt] || (IMPAKT.includes(r.impakt) ? r.impakt : "termin");
+
+/** La règle par son code — index construit une fois. */
+const REGEL_INDEX = new Map(ENTSCHEIDUNG_REGELN.map((r) => [r.regel, r]));
+export const regelVon = (code) => REGEL_INDEX.get(String(code || "")) || null;
+
+// ------------------------------------------------------------
+//  LES ANCRES DU REGISTRE (section 4A, règle 4 : « la file, les cloches et la
+//  recherche envoient à l'endroit exact »).
+//
+//  CE QUI N'EST PAS INVENTÉ ICI. Une ancre est une ligne du registre de
+//  campagne (`docs/AUTOPILOT/VT2609/BE-PLAN.json`) : elle existe ou elle
+//  n'existe pas. Les règles dont l'écran propriétaire n'a PAS encore d'ancre
+//  au registre n'en reçoivent pas une fabriquée — elles valent `null`, et
+//  l'écran retombe sur la vue (`ziel`), qui est réelle et que `goto()` sait
+//  ouvrir. Le banc d'unité relit le registre et refuse toute ancre que le
+//  registre ne porte pas : c'est la seule garantie qu'aucune n'a été écrite
+//  de mémoire.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_ANKER = Object.freeze({
+  schicht_unbestaetigt: "einsatzleiter-unbest-board-lecture",
+  ln_fehlt: "teamleiter-ln-anfordern",
+  ln_abgelehnt: "teamleiter-ln-anfordern",
+  kraftstoff_offen: "lohn-abzuege-kraftstoff-decide",
+  beleg_fehlt: "mitarbeiter-kraftstoff-beleg",
+  material_nicht_bereit: "material-engpass-avant-einsatz",
+  bericht_kritisch: "chefin-bericht-lesen",
+  aufgabe_blockiert: "teamleiter-aufgabe-statut",
+  aufgabe_ueberfaellig: "teamleiter-eskalation-aufgabe-fallige",
+  abwesenheit_offen: "verwaltung-abwesenheit-telefonisch",
+  unterkunft_fehlt: "verwaltung-unterkunft-vertrag",
+});
+
+// ------------------------------------------------------------
+//  LA LECTURE D'UN OBJET DE SOURCE.
+//
+//  Les huit listes existantes portent des formes différentes — des chaînes
+//  (`lnFehlt` rend des titres de chantier), des Schichten, des tâches. On lit
+//  les mêmes quatre noms que `eskalationsNamen` lit déjà (`title`,
+//  `baustelle`, `name`, `titel`) et rien de plus : un cinquième alias inventé
+//  ici diviserait la vérité en deux.
+// ------------------------------------------------------------
+const NAMENS_FELDER = ["title", "baustelle", "name", "titel"];
+
+function objektLesen(x) {
+  if (x == null) return null;
+  if (typeof x === "string" || typeof x === "number") {
+    const n = text(x);
+    // La MÊME forme complète que la branche objet : un lecteur qui reçoit
+    // parfois une forme courte et parfois une forme longue finit par lire un
+    // champ absent comme une absence de fait (le n°450).
+    return n ? {
+      name: n, sid: "", id: "", baustelle: "", tag: "", beginn: "",
+      autor: "", zeit: "", frist: "", person: "", grund: "",
+    } : null;
+  }
+  if (typeof x !== "object") return null;
+  let name = "";
+  for (const f of NAMENS_FELDER) { if (!name) name = text(x[f]); }
+  return {
+    name,
+    sid: text(x.sid),
+    id: text(x.id),
+    // Le chantier est SON champ quand il existe, jamais le nom d'affichage :
+    // « baustelle » sert de repli de nom, il ne devient pas le chantier.
+    baustelle: text(x.baustelle),
+    tag: text(x.tag),
+    beginn: text(x.beginn),
+    autor: text(x.autor),
+    zeit: text(x.zeit),
+    frist: text(x.frist),
+    person: text(x.person),
+    grund: text(x.grund),
+  };
+}
+
+/** La clé stable d'un objet : la `sid` d'abord (F1 — l'identité ne se dérive
+ *  plus de la position), puis son identifiant propre, puis son nom normalisé.
+ *  Un objet sans aucun des trois n'a pas d'identité : il rejoint le fait
+ *  d'ensemble plutôt que d'en fabriquer une. */
+export function objektSchluessel(o) {
+  if (!o) return "";
+  return o.sid || o.id || norm(o.name) || "";
+}
+
+/** `<règle>:<clé>` — le même fait porte le même identifiant dans tous les
+ *  modules qui l'affichent. */
+export const entscheidungId = (regel, schluessel) =>
+  `${text(regel)}:${text(schluessel) || SCHLUESSEL_GESAMT}`;
+
+// ------------------------------------------------------------
+//  LA PRIORITÉ, PAR URGENCE RÉELLE.
+//
+//  Le concept : « départ proche, impact sécurité ou financier, retard. »
+//  Trois termes, dans cet ordre de poids, et chacun se lit dans le nombre
+//  rendu — un rang n'est pas un avis, c'est une somme que l'écran peut
+//  expliquer ligne par ligne.
+// ------------------------------------------------------------
+export const RANG_ABFAHRT_LAEUFT = 1000;   // le départ est passé ou en cours
+export const RANG_ABFAHRT_24H = 900;       // dans les vingt-quatre heures
+export const RANG_ABFAHRT_72H = 500;       // dans les trois jours
+export const RANG_IMPAKT = Object.freeze({ sicherheit: 300, geld: 200, termin: 100 });
+export const RANG_VERZUG_JE_TAG = 8;
+export const RANG_VERZUG_MAX_TAGE = 30;
+export const RANG_SCHWERE = Object.freeze({ rot: 40, orange: 20, info: 0 });
+
+const STUNDE = 3600 * 1000;
+const TAG_MS = 24 * STUNDE;
+
+function alsZeit(v) {
+  if (!v) return null;
+  const d = v instanceof Date ? v : new Date(v);
+  const t = d.getTime();
+  return Number.isNaN(t) ? null : t;
+}
+
+/** Le rang d'une entrée, à un instant donné. Plus haut = plus urgent. */
+export function entscheidungRang(e, jetzt) {
+  const x = e || {};
+  const now = alsZeit(jetzt);
+  let rang = 0;
+
+  // ① LE DÉPART PROCHE. `beginn` est l'heure de prise de poste de la Schicht ;
+  //    à défaut, le jour de la Schicht. Une entrée qui ne porte ni l'un ni
+  //    l'autre ne gagne rien ici — elle n'invente pas une urgence.
+  const start = alsZeit(x.beginn) ?? alsZeit(x.tag);
+  if (now != null && start != null) {
+    const stunden = (start - now) / STUNDE;
+    if (stunden <= 0) rang += RANG_ABFAHRT_LAEUFT;
+    else if (stunden <= 24) rang += Math.round(RANG_ABFAHRT_24H - stunden * 10);
+    else if (stunden <= 72) rang += Math.round(RANG_ABFAHRT_72H - stunden);
+  }
+
+  // ② L'IMPACT.
+  rang += RANG_IMPAKT[x.impakt] || 0;
+
+  // ③ LE RETARD sur la date limite.
+  const frist = alsZeit(x.frist);
+  if (now != null && frist != null && frist < now) {
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    rang += tage * RANG_VERZUG_JE_TAG;
+  }
+
+  // ④ LA SÉVÉRITÉ, en dernier : elle départage, elle ne commande pas.
+  rang += RANG_SCHWERE[x.schwere] || 0;
+  return rang;
+}
+
+// ------------------------------------------------------------
+//  LA FABRIQUE D'UNE ENTRÉE.
+// ------------------------------------------------------------
+function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
+  const r = regel;
+  const objekt = o || null;
+  const sid = objekt ? objekt.sid : "";
+  const tag = objekt ? objekt.tag : "";
+  const beginn = objekt ? objekt.beginn : "";
+  // Le chantier : son champ propre d'abord ; à défaut le nom, mais SEULEMENT
+  // quand l'objet n'a pas de Schicht (un titre de chantier `lnFehlt` est un
+  // chantier ; le titre d'une tâche ne l'est pas).
+  const baustelle = objekt
+    ? (objekt.baustelle || (!sid && !objekt.id ? objekt.name : ""))
+    : "";
+  return {
+    id: entscheidungId(r.regel, schluessel),
+    regel: r.regel,
+    schwere: nichtGemessen ? "info" : r.schwere,
+    ic: r.ic,
+    impakt: impaktVon(r),
+    // LE NOMBRE ET LE NOM NE RENTRENT PAS DANS LA PHRASE. La maison l'a écrit
+    // en toutes lettres le 05.09 (S74, TeamleiterBereich) : « un nom de
+    // chantier ne se traduit pas et n'a rien à faire dans une clé de
+    // dictionnaire ». Le nombre non plus : « 3 Schicht(en) nicht bestätigt »
+    // ne trouve aucune clé, et sort donc en allemand dans les cinq autres
+    // langues. La phrase reste nue et traduisible ; `anzahl` et `objekte` la
+    // complètent à l'écran. Le suffixe « nicht gemessen » passe par le
+    // séparateur « — » que `tt()` sait déjà couper.
+    text: nichtGemessen ? `${r.text} — ${NICHT_GEMESSEN}` : r.text,
+    ursache: nichtGemessen
+      ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
+      : r.ursache,
+    besitzer: r.besitzer,
+    baustelle: baustelle || null,
+    sid: sid || null,
+    tag: tag || null,
+    beginn: beginn || null,
+    // La date limite vient de l'objet quand il en porte une ; sinon le départ
+    // de la Schicht fait foi (« départ proche »). Jamais une date calculée à
+    // partir de rien.
+    frist: (objekt && objekt.frist) || beginn || tag || null,
+    // LA PREUVE SOURCE (F2) : la couche de la règle, le module qui l'a
+    // produite, et l'auteur et l'heure UNIQUEMENT si l'objet les porte.
+    beleg: {
+      schicht: HERKUNFT_SCHICHTEN.includes(r.schicht) ? r.schicht : null,
+      quelle: r.quellenGelesen || null,
+      autor: (objekt && objekt.autor) || null,
+      zeit: (objekt && objekt.zeit) || null,
+    },
+    ziel: r.ziel,
+    anker: ENTSCHEIDUNG_ANKER[r.regel] || null,
+    anzahl: nichtGemessen ? null : n,
+    objekte: objekt ? [objekt.name].filter(Boolean) : [],
+    person: (objekt && objekt.person) || null,
+    grund: (objekt && objekt.grund) || null,
+    nichtGemessen: !!nichtGemessen,
+  };
+}
+
+// ------------------------------------------------------------
+//  LA FILE, POUR TOUT LE MONDE.
+// ------------------------------------------------------------
+/** La file BRUTE : tous les faits produits par les quinze règles, AVANT que
+ *  les décisions nommées n'en ferment. `entscheidungAbgleich` en a besoin
+ *  telle quelle — sinon une règle dont l'unique entrée « nicht gemessen » a
+ *  été fermée par une décision passerait pour une règle qui a répondu, et ses
+ *  anciens faits se clôtureraient tout seuls. C'est précisément le tort que
+ *  ce fichier ferme, et il ne rentre pas par la porte de service. */
+function roheFile(welt) {
+  const w = welt && typeof welt === "object" ? welt : {};
+  const out = [];
+
+  for (const r of ENTSCHEIDUNG_REGELN) {
+    // La première source qui a répondu gagne : la forme NOMMÉE passe devant
+    // le simple compte, parce qu'elle sait dire de quelle Schicht il s'agit.
+    let gelesen = { art: "stumm" };
+    let quelleName = null;
+    for (const q of r.quellen) {
+      const l = quelleLesen(w[q]);
+      if (l.art !== "stumm") { gelesen = l; quelleName = q; break; }
+    }
+    const regelMitQuelle = { ...r, quellenGelesen: quelleName || r.quellen[0] };
+
+    if (gelesen.art === "stumm") {
+      out.push(eintrag(regelMitQuelle, {
+        schluessel: SCHLUESSEL_GESAMT, o: null, n: null, nichtGemessen: true,
+      }));
+      continue;
+    }
+
+    if (gelesen.art === "zahl") {
+      if (gelesen.zahl > 0) {
+        out.push(eintrag(regelMitQuelle, {
+          schluessel: SCHLUESSEL_GESAMT, o: null, n: gelesen.zahl,
+        }));
+      }
+      continue;
+    }
+
+    // Une liste : un fait par objet nommé. Les objets illisibles (ni nom, ni
+    // sid, ni id) ne disparaissent pas — ils rejoignent un fait d'ensemble
+    // qui dit combien ils sont, plutôt que de mentir par omission.
+    const gelesene = gelesen.liste.map(objektLesen).filter(Boolean);
+    const gesehen = new Set();
+    let namenlos = 0;
+    for (const o of gelesene) {
+      const s = objektSchluessel(o);
+      if (!s) { namenlos++; continue; }
+      // Cinq jours sans LN sur la même Baustelle, c'est UN fait : la même
+      // leçon que `eskalationsNamen` (S74), et elle vaut pour l'identité.
+      if (gesehen.has(s)) continue;
+      gesehen.add(s);
+      out.push(eintrag(regelMitQuelle, { schluessel: s, o, n: 1 }));
+    }
+    if (namenlos > 0) {
+      out.push(eintrag(regelMitQuelle, {
+        schluessel: SCHLUESSEL_GESAMT, o: null, n: namenlos,
+      }));
+    }
+  }
+  return out;
+}
+
+/** Toute la file, tous profils confondus, triée par urgence réelle.
+ *  `welt` est INERTE : aucune de ses sections n'a de valeur par défaut, et
+ *  une section absente vaut « nicht gemessen », jamais zéro. */
+export function entscheidungen(welt) {
+  const w = welt && typeof welt === "object" ? welt : {};
+  const jetzt = w.jetzt ?? null;
+
+  // Les décisions NOMMÉES ferment leur entrée — et rien d'autre ne la ferme.
+  const akten = aktenIndex(w.akten);
+
+  return roheFile(w)
+    .filter((e) => !akten.has(e.id))
+    .map((e) => ({ ...e, rang: entscheidungRang(e, jetzt) }))
+    .sort((a, b) => (b.rang - a.rang)
+      || (ENTSCHEIDUNG_SCHWERE.indexOf(a.schwere) - ENTSCHEIDUNG_SCHWERE.indexOf(b.schwere))
+      || a.id.localeCompare(b.id));
+}
+
+/** Le registre des décisions nommées, indexé. Une entrée sans identifiant ou
+ *  sans motif N'EST PAS une décision : fermer sur un motif vide serait la
+ *  même faute qu'un refus muet (09.08). */
+function aktenIndex(akten) {
+  const m = new Map();
+  if (!Array.isArray(akten)) return m;
+  for (const a of akten) {
+    if (!a || typeof a !== "object") continue;
+    const id = text(a.id);
+    const grund = text(a.grund);
+    if (!id || !grund) continue;
+    m.set(id, { id, grund, wer: text(a.wer) || null, zeit: text(a.zeit) || null });
+  }
+  return m;
+}
+export { aktenIndex as entscheidungsAktenIndex };
+
+// ------------------------------------------------------------
+//  LA FILE D'UN PROFIL.
+//
+//  LA MATRICE DES DROITS N'EST PAS RÉÉCRITE ICI. Un profil voit une entrée
+//  s'il peut ATTEINDRE l'écran propriétaire (`ansichtenVon`, roles.js) — la
+//  même porte que le bouton « Öffnen » du radar teste déjà
+//  (`istErreichbar(e.ziel)`). Un second tableau de droits aurait divergé du
+//  premier au premier correctif ; c'est exactement ce que `KOORD_ROLLEN` a
+//  coûté à cette maison.
+// ------------------------------------------------------------
+/** Le `ziel` de cette règle POUR CE PROFIL (les rapports ne se lisent pas au
+ *  même endroit selon le rôle). L'identifiant du fait, lui, ne bouge pas. */
+export function zielFuer(regel, profil) {
+  const r = regelVon(regel);
+  if (!r) return null;
+  if (r.zielJeProfil) return r.zielJeProfil[text(profil)] || r.ziel;
+  return r.ziel;
+}
+
+export function entscheidungenFuer(profil, welt) {
+  const p = text(profil);
+  const alle = entscheidungen(welt);
+  if (!istProfil(p)) return [];
+  const erreichbar = new Set(ansichtenVon(p));
+  return alle
+    .map((e) => {
+      const ziel = zielFuer(e.regel, p);
+      return ziel === e.ziel ? e : { ...e, ziel };
+    })
+    .filter((e) => erreichbar.has(e.ziel));
+}
+
+// ------------------------------------------------------------
+//  LES COMPTEURS DE MENU (section 4A, règle 1 : « un seul chiffre, une seule
+//  source »).
+//
+//  `null` N'EST PAS ZÉRO. Quand TOUTES les sources qui alimentent un module
+//  sont muettes, le compteur vaut `null` et l'écran écrit « — », jamais « 0 ».
+//  Quand une partie seulement est muette, le chiffre dit ce qu'on sait et
+//  `zaehlerUnvollstaendig` nomme les modules dont le chiffre est incomplet :
+//  un compteur juste à moitié se dit, il ne se tait pas.
+// ------------------------------------------------------------
+export function zaehlerFuerMenue(profil, welt) {
+  const liste = entscheidungenFuer(profil, welt);
+  const zahl = new Map();
+  const stumm = new Map();
+  for (const e of liste) {
+    if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; }
+    zahl.set(e.ziel, (zahl.get(e.ziel) || 0) + 1);
+  }
+  const out = {};
+  for (const [ziel, n] of zahl) out[ziel] = n;
+  for (const [ziel] of stumm) if (!(ziel in out)) out[ziel] = null;
+  return out;
+}
+
+/** Les modules dont le chiffre est vrai mais INCOMPLET — au moins une source
+ *  muette derrière un compteur qui affiche pourtant un nombre. */
+export function zaehlerUnvollstaendig(profil, welt) {
+  const liste = entscheidungenFuer(profil, welt);
+  const mitZahl = new Set(liste.filter((e) => !e.nichtGemessen).map((e) => e.ziel));
+  const mitStumm = new Set(liste.filter((e) => e.nichtGemessen).map((e) => e.ziel));
+  return [...mitStumm].filter((z) => mitZahl.has(z)).sort();
+}
+
+// ------------------------------------------------------------
+//  L'ACCUSÉ DE PRISE EN CHARGE ET LA DÉLÉGATION — PAR LA TÂCHE EXISTANTE.
+//
+//  F6 : « l'objet tâche existant, ses neuf états et ses gardes RESTENT ». Ce
+//  fichier n'écrit donc pas une seconde mécanique de suivi : il rend le
+//  BROUILLON d'une tâche, que la porte du module todo valide et enregistre
+//  comme n'importe quelle autre (`todoFehler` la juge).
+//
+//  UNE ENTRÉE, UNE TÂCHE. Le lien est l'identifiant du fait (`refId`) : deux
+//  clics sur « übernehmen » ne font pas deux tâches, parce que
+//  `aufgabeZurEntscheidung` retrouve la première par ce même identifiant.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_REF_TABELLE = "entscheidungen";
+
+export function uebernahmeAufgabe(e, wer) {
+  const x = e || {};
+  const r = regelVon(x.regel);
+  if (!r || !text(x.id)) return null;
+  return {
+    titel: text(x.text),
+    beschreibung: text(x.ursache),
+    besitzerRolle: r.besitzer,
+    zugewiesenVon: text(wer) || null,
+    quelle: "zugewiesen",
+    prioritaet: x.schwere === "rot" ? "kritisch" : "wichtig",
+    status: "zugewiesen",
+    // La Frist de la tâche est celle du FAIT : la file et le calendrier ne
+    // peuvent pas porter deux dates pour la même urgence.
+    deadline: x.frist || null,
+    refTabelle: ENTSCHEIDUNG_REF_TABELLE,
+    refId: x.id,
+    baustelle: x.baustelle || null,
+    sid: x.sid || null,
+  };
+}
+
+/** La tâche déjà liée à cette entrée, s'il y en a une. Une seule, jamais
+ *  deux : la recette de D1 l'exige mot pour mot. */
+export function aufgabeZurEntscheidung(todos, id) {
+  if (!Array.isArray(todos)) return null;
+  const ziel = text(id);
+  if (!ziel) return null;
+  for (const t of todos) {
+    if (!t || typeof t !== "object") continue;
+    if (text(t.refTabelle) === ENTSCHEIDUNG_REF_TABELLE && text(t.refId) === ziel) return t;
+  }
+  return null;
+}
+
+// ------------------------------------------------------------
+//  LA FERMETURE — PAR LE FAIT MESURÉ, OU PAR UNE DÉCISION NOMMÉE.
+// ------------------------------------------------------------
+export const ABSCHLUSS = Object.freeze({
+  OFFEN: "offen",          // le fait est toujours produit
+  ERLEDIGT: "erledigt",    // le fait a disparu ET sa source a répondu
+  ENTSCHIEDEN: "entschieden", // une décision nommée l'a fermé
+  UNKLAR: "unklar",        // le fait a disparu, mais la source est muette
+});
+
+/** L'état de chaque identifiant déjà connu, face au monde d'aujourd'hui.
+ *  C'est LA fonction qui empêche l'auto-clôture : un fait absent d'une file
+ *  dont la source n'a pas répondu reste `unklar`, donc ouvert. */
+export function entscheidungAbgleich(vorherIds, welt) {
+  const ids = Array.isArray(vorherIds) ? vorherIds.map(text).filter(Boolean) : [];
+  const roh = roheFile(welt);
+  const akten = aktenIndex(welt && welt.akten);
+  const offen = new Set(roh.filter((e) => !akten.has(e.id)).map((e) => e.id));
+  // Quelles règles ont répondu ce tour-ci ? Une règle est « muette » quand sa
+  // seule entrée est un « nicht gemessen ». On lit la file BRUTE : une
+  // décision nommée sur l'entrée « nicht gemessen » ne rend pas la source
+  // bavarde pour autant.
+  const stumm = new Set(roh.filter((e) => e.nichtGemessen).map((e) => e.regel));
+
+  const out = {};
+  for (const id of ids) {
+    if (akten.has(id)) { out[id] = ABSCHLUSS.ENTSCHIEDEN; continue; }
+    if (offen.has(id)) { out[id] = ABSCHLUSS.OFFEN; continue; }
+    const regel = id.split(":")[0];
+    out[id] = stumm.has(regel) || !regelVon(regel) ? ABSCHLUSS.UNKLAR : ABSCHLUSS.ERLEDIGT;
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  LES TROIS CODES D'ACTION DU JOURNAL.
+//
+//  Ils sont ÉMIS par l'écran (`Entscheidungsfeld.jsx`), en clair, pour que le
+//  balayage de K-1676 les voie ; ils sont NOMMÉS ici pour que l'écran et le
+//  banc citent la même chaîne. Leur libellé allemand et leurs cinq langues
+//  vivent là où vivent tous les autres : `verlauf/aktionen.js` et
+//  `i18n.auto.js`.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_AKTIONEN = Object.freeze({
+  UEBERNOMMEN: "entscheidung_uebernommen",
+  DELEGIERT: "entscheidung_delegiert",
+  GESCHLOSSEN: "entscheidung_geschlossen",
+});

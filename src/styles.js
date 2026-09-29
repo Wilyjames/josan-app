@@ -8567,4 +8567,167 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .akt-hinweis{background:${C.shell3}}
 [data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
 [data-theme=dark] .akt-liste li.akt-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   D1 · 29.09.2026 — L'ENTSCHEIDUNGSFELD (.ef-*), la file unique (F5).
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n'ecrit que dans son bloc, sur les variables et la palette qui existent.
+   docs/DESIGN-PREMIUM.md n'est pas encore pose dans cette base — quand il le
+   sera, ces regles se rebranchent sur ses jetons sans changer de selecteurs.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT avec ses filtres,
+      actions de carte EN BAS et pleine largeur, cibles de 44 px, aucun
+      defilement horizontal (chaque texte long casse), marges sures par
+      env(safe-area-inset-*).
+    · Bureau : largeur de lecture bornee a 1080 px, grille de faits sur deux
+      puis trois colonnes, densite choisie, survol et focus VISIBLES.
+    · Les deux themes sont complets (charte 4B point 10).
+    · Aucune couleur hors de C.*, aucune cascade forcee de plus (point 7 : le
+      mot lui-meme n'est pas ecrit ici, parce que le plafond de la maison se
+      compte par un grep sur ce fichier et qu'un commentaire y compterait
+      comme une declaration), un statut se lit dans sa PASTILLE et jamais
+      dans la couleur d'un bouton (point 6).
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.ef{display:flex;flex-direction:column;gap:14px;max-width:1080px;margin:0 auto;
+ color:${C.ink};padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+/* L'en-tete COLLE : sur un telephone, les filtres et le compte restent sous
+   le pouce pendant qu'on descend la file. */
+.ef-kopf{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;
+ background:${C.paper};border-bottom:1px solid ${C.line};padding:12px 0 10px}
+.ef-kopf-t{min-width:0;flex:1 1 260px}
+.ef-h3{margin:0;font-size:var(--fs-2xl);letter-spacing:-.01em;color:${C.ink}}
+.ef-sub{margin:2px 0 0;font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.ef-filter{display:flex;gap:6px;flex-wrap:wrap}
+.ef-f{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
+ border:1px solid ${C.line};border-radius:999px;background:${C.card};color:${C.body};
+ font-family:inherit;font-size:var(--fs-sm);font-weight:600;transition:border-color .15s,background .15s}
+.ef-f:hover{border-color:${C.prim}}
+.ef-f:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.ef-f-an{border-color:${C.prim};background:${C.primPale};color:${C.ink}}
+.ef-f-z{font-family:${FONT_MONO};font-size:var(--fs-xs);color:${C.slate}}
+.ef-f-an .ef-f-z{color:${C.primDeep}}
+
+.ef-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+/* La carte d'un fait. Le liseré de gauche porte la gravité ; la PASTILLE, a
+   cote du titre, porte le mot. Jamais l'inverse. */
+.ef-e{background:${C.card};border:1px solid ${C.line};border-left:4px solid ${C.line};
+ border-radius:var(--r2);padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+ box-shadow:var(--sh);transition:box-shadow .15s,border-color .15s}
+.ef-e:hover{box-shadow:var(--sh2)}
+.ef-e-rot{border-left-color:${C.red}}
+.ef-e-orange{border-left-color:${C.amber}}
+.ef-e-info{border-left-color:${C.slate2}}
+.ef-e-stumm{background:${C.lineSoft}}
+.ef-e-kopf{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.ef-ic{font-size:var(--fs-xl);line-height:1.2}
+.ef-e-t{flex:1 1 220px;min-width:0;font-size:var(--fs-lg);font-weight:700;
+ color:${C.ink};overflow-wrap:break-word}
+.ef-chip{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;
+ font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
+.ef-rot{background:${C.redSoft};color:${C.red}}
+.ef-orange{background:${C.amberSoft};color:${C.amber}}
+.ef-grau{background:${C.lineSoft};color:${C.slate}}
+/* Le COMPTE a sa propre pastille : il ne rentre pas dans la phrase, sinon la
+   phrase cesse d'etre une cle de dictionnaire (S74, 05.09). Chiffres tabulaires
+   pour que deux cartes empilees alignent leurs nombres. */
+.ef-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:24px;
+ padding:0 7px;border-radius:999px;background:${C.shell};color:${C.primPale};
+ font-family:${FONT_MONO};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums}
+/* Les NOMS, tels quels : un chantier ne se traduit pas. */
+.ef-objekte{display:flex;gap:6px;flex-wrap:wrap}
+.ef-obj{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:8px;
+ background:${C.lineSoft};color:${C.body};font-size:var(--fs-xs);font-weight:600;
+ max-width:100%;overflow-wrap:anywhere}
+.ef-grund{margin:0;font-size:var(--fs-md);color:${C.body};overflow-wrap:break-word}
+
+/* La grille des sept faits. Une colonne sur telephone, deux sur tablette,
+   trois au bureau : la densite est CHOISIE, pas subie. */
+.ef-gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0}
+.ef-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+.ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+.ef-w{color:${C.ink}}
+.ef-offen{color:${C.amber};font-style:italic}
+.ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+.ef-schicht{font-weight:700;color:${C.primDeep}}
+.ef-regel{display:none}
+
+.ef-hinweis{background:${C.lineSoft};border-radius:10px;padding:9px 12px;
+ color:${C.body};font-size:var(--fs-sm)}
+.ef-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.ef-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:10px;font-size:var(--fs-md);font-weight:700}
+.ef-leer{background:${C.card};border:1px dashed ${C.line};border-radius:var(--r2);
+ padding:22px 16px;text-align:center;color:${C.slate};font-size:var(--fs-md)}
+
+.ef-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ef-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-family:inherit;font-size:var(--fs-sm);font-weight:600;
+ transition:border-color .15s,background .15s}
+.ef-btn:hover:not(:disabled){border-color:${C.prim};background:${C.card}}
+.ef-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.ef-btn:disabled{opacity:.45;cursor:not-allowed}
+/* L'encre de l'or est SOMBRE, jamais blanche (4,66:1 contre 3,24:1). */
+.ef-btn-stark{background:${C.primPale};border-color:${C.prim};color:${C.ink}}
+
+/* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
+   texte libre, une consequence. Charte 4B point 5. */
+.ef-box{display:flex;flex-direction:column;gap:8px;background:${C.paper};
+ border:1px solid ${C.line};border-radius:12px;padding:12px}
+.ef-box-l{font-size:var(--fs-sm);font-weight:700;color:${C.ink}}
+.ef-box-f{width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;
+ border:1px solid ${C.line};background:${C.card};color:${C.ink};font-family:inherit;font-size:var(--fs-md)}
+.ef-box-f:focus-visible{outline:2px solid ${C.prim};outline-offset:1px}
+.ef-box-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.ef-fuss{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+ border-top:1px solid ${C.line};padding-top:10px;color:${C.slate};font-size:var(--fs-xs)}
+.ef-fuss-r{margin-left:auto;font-weight:700;color:${C.primDeep}}
+
+@media(max-width:1020px){
+  .ef-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+  /* UNE colonne, et les actions EN BAS, pleine largeur : le pouce n'a plus a
+     viser. Aucun defilement horizontal — les cartes et la grille cassent. */
+  .ef{gap:12px}
+  .ef-kopf{padding:10px 0 8px;align-items:stretch}
+  .ef-h3{font-size:var(--fs-xl)}
+  .ef-filter{gap:6px}
+  .ef-f{flex:1 1 calc(50% - 3px);justify-content:center}
+  .ef-e{padding:12px;border-radius:var(--r)}
+  .ef-gitter{grid-template-columns:1fr;gap:8px}
+  .ef-akt{flex-direction:column;align-items:stretch}
+  .ef-akt>.ef-btn{width:100%}
+  .ef-box-akt{flex-direction:column-reverse;align-items:stretch}
+  .ef-box-akt>.ef-btn{width:100%}
+  .ef-fuss{padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* Le sombre, COMPLET (point 10) : chaque surface de ce bloc a ses deux
+   etats, et aucune valeur neuve — les memes jetons que .akt et .dka. */
+[data-theme=dark] .ef{color:${C.primSoft}}
+[data-theme=dark] .ef-kopf{background:${C.shell};border-bottom-color:${C.shell3}}
+[data-theme=dark] .ef-h3{color:${C.primSoft}}
+[data-theme=dark] .ef-sub,[data-theme=dark] .ef-paar dt,[data-theme=dark] .ef-fuss{color:${C.slate2}}
+[data-theme=dark] .ef-e{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ef-e-stumm{background:${C.shell}}
+[data-theme=dark] .ef-e-t,[data-theme=dark] .ef-w{color:${C.primSoft}}
+[data-theme=dark] .ef-grund,[data-theme=dark] .ef-hinweis{color:${C.sky}}
+[data-theme=dark] .ef-hinweis{background:${C.shell3}}
+[data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
+[data-theme=dark] .ef-leer{background:${C.shell2};border-color:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-f,[data-theme=dark] .ef-btn,[data-theme=dark] .ef-box-f{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ef-f-an,[data-theme=dark] .ef-btn-stark{
+ background:${C.shell};border-color:${C.prim};color:${C.primSoft}}
+[data-theme=dark] .ef-f-an .ef-f-z,[data-theme=dark] .ef-schicht,
+[data-theme=dark] .ef-fuss-r{color:${C.primSoft}}
+[data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ef-box-l{color:${C.primSoft}}
+[data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
 `;
