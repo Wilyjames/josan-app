@@ -16,8 +16,16 @@ import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { buildGeld, normFin } from "../../../lib/geld.js";
-import { computeWeek } from "../../../lib/woche.js";
+// 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
+// alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
+// une Schicht en défaut. Le fait est le même, il porte le même identifiant.
+import { computeWeek, problemSchichten } from "../../../lib/woche.js";
 import { useKoordination } from "../hooks.js";
+// 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
+import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
+import {
+  weltFuerKoordination, digestSicht, ankerFuerRegel, kachelRegel, D4_ANKER,
+} from "../sichten.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
@@ -25,7 +33,8 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { kfzKostenSumme, wartungFaellig } from "../../fuhrpark/logic.js";
 import { kostenSumme, nichtPlanbar, laeuftAbListe } from "../../verwaltung/logic.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
-import { lnManagementListe, mgmtBilanz } from "../../ln/management.js";
+import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
+import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
@@ -38,6 +47,9 @@ import {
   KOORD_ROLLEN, TODO_PRIO,
   gfKennzahlen, abteilungsKacheln, mitarbeiterDashboard,
   letzteBerichte, prioInfo,
+  // 29.09.2026 · D4 — la Frist OPPOSABLE (décision 22) et le retard qu'elle
+  // définit : la file, le calendrier et le radar ne portent qu'une date.
+  istUeberfaellig, massgeblicheFrist,
   // 04.09.2026 (14 h 32) — l'archive des rapports (Wilfrid). 05.09 : la liste
   // courante ET l'archive passent toutes deux par `berichteEingang` (elle
   // porte le drapeau `archiv`), donc `berichteVon` / `archivierteBerichte`
@@ -203,8 +215,39 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
       statistiker: { gewinn: kennzahlen.gewinn, plus, minus, ohneErloes },
     });
 
+    // ============================================================
+    //  29.09.2026 · D4 — LE MONDE QUE CE COCKPIT A MESURÉ.
+    //
+    //  Les sources sont celles-là MÊMES qui alimentent les tuiles et le
+    //  digest, prises au même instant, dans le même calcul : c'est ce qui
+    //  garantit qu'une carte n'est jamais recopiée sous un autre titre. Ce
+    //  qui n'est pas mesuré n'entre pas — `weltFuerKoordination` laisse la
+    //  clé absente, et la file écrit « nicht gemessen ».
+    //
+    //  DEUX SOURCES ENTRENT ICI POUR LA PREMIÈRE FOIS, et elles ne sont pas
+    //  neuves : les Schichten en défaut (`problemSchichten`, S-075) et les
+    //  Nachweise refusés au-delà du seuil (`eskalierteLn`, n°212) n'étaient
+    //  lues que par le cockpit du Teamleiter. Même fonction, même seuil,
+    //  même identifiant de fait — les deux écrans cessent de dire deux
+    //  choses du même défaut.
+    // ============================================================
+    const lnFehltNamen = lnListe
+      .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
+      .map((e) => e.title);
+    const welt = weltFuerKoordination({
+      // `ub.badge` sans semaine n'est pas un zéro mesuré : c'est le défaut
+      // par lequel la lecture n'a pas eu lieu (n°450).
+      bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
+      belegeFehlen,
+      kraftstoffOffen,
+      maNichtPlanbar: npl.length,
+      lnFehlt: lnFehltNamen,
+      lnAbgelehnt2x: eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE),
+      problemSchichten: week ? problemSchichten(week) : undefined,
+    });
+
     return {
-      kennzahlen, kacheln, stundenJeName, fuelModus,
+      kennzahlen, kacheln, stundenJeName, fuelModus, welt,
       digest: {
         unbestaetigt: ub.badge || 0, belegeFehlen, dokAb: dokAb.length,
         // n°334 : un seul nom pour ce fait, dans les DEUX cockpits — c'est
@@ -215,7 +258,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
-      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, mat.inventar, mat.bewegungen, mat.rueckgaben]);
+      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
@@ -285,7 +328,12 @@ function ZuweisenBox({ ko, akteur, toast }) {
 // d'un euro ne se prouve qu'en rendant l'écran qui porte les deux. Ce module
 // n'a ni jsdom ni testing-library ; `react-dom/server` suffit, à condition que
 // le composant soit atteignable. Aucun appelant de production ne change.
-export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne }) {
+export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzerVorname = "", toast, oeffne,
+  // 29.09.2026 · D4 — LE MONDE DE LA FILE. Il arrive par l'écran, et il peut
+  // MANQUER : un banc qui rend ce cockpit pour mesurer autre chose n'a pas à
+  // fabriquer un monde. Absent, la file n'est pas « vide », elle est NON LUE,
+  // et le digest l'écrit au lieu d'annoncer le calme plat.
+  welt = null, istErreichbar = () => true }) {
   const k = zahlen.kennzahlen;
   // Audit 23.07 : la Note vit dans stammdaten.noten (id → note) — le champ
   // m.note n'existe pas sur les Mitarbeiter, la colonne restait toujours vide.
@@ -294,23 +342,31 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
     noten: new Map(Object.entries(noten || {})),
   }), [mitarbeiter, zahlen.stundenJeName, noten]);
   const dg = zahlen.digest;
-  const digestPunkte = [
-    { n: dg.unbestaetigt, ic: "🕒", text: "Schicht(en) nicht bestätigt", ziel: "unbest" },
-    { n: dg.belegeFehlen, ic: "🧾", text: "Tankbeleg(e) fehlen", ziel: "fuel" },
-    // n°335 : `dokAb` est la LONGUEUR de `laeuftAbListe`, qui retient
-    // `status === "laeuft_ab"` ET `status === "abgelaufen"`. Un papier perime
-    // depuis 21 jours etait donc annonce au patron comme « laufen bald ab »,
-    // alors que l'ecran Diagnose, sur la MEME liste, le compte en
-    // « Abgelaufene Dokumente » et le classe KRITISCH. La ligne nomme les deux.
-    { n: dg.dokAb, ic: "📄", text: "Dokument(e) laufen ab oder sind abgelaufen", ziel: "dokumente" },
-    { n: dg.maNichtPlanbar, ic: "⛔", text: "Mitarbeiter nicht planbar", ziel: "dokumente" },
-    { n: dg.lnOffen, ic: "✅", text: "Baustelle(n) ohne LN", ziel: "ln" },
-    { n: dg.baustellenMinus, ic: "📉", text: "Baustelle(n) im Minus", ziel: "finanzen" },
-    // n°46 : chercher une facture n'est pas analyser un déficit — deux lignes,
-    // deux gestes. Le digest envoyait la direction au mauvais endroit.
-    { n: dg.baustellenOhneErloes, ic: "🧾", text: "Baustelle(n) ohne erfassten Erlös (Rechnung fehlt)", ziel: "finanzen" },
-    { n: dg.matUeberfaellig, ic: "📦", text: "Material überfällig (Rückgabe einfordern)", ziel: "matverfolgung" },
-  ].filter((p) => p.n > 0);
+  // ============================================================
+  //  29.09.2026 · D4 — LE MORGEN-DIGEST EST UNE VUE DE LA FILE UNIQUE.
+  //
+  //  CE QUI CHANGE. Quatre de ses huit lignes — Schicht nicht bestätigt,
+  //  Tankbeleg fehlt, Mitarbeiter nicht planbar, Baustelle ohne LN — étaient
+  //  écrites ici, à la main, avec leur propre phrase, leur propre compte et
+  //  leur propre vue. Ce sont des FAITS de la file : elles en viennent
+  //  désormais, avec l'identifiant qui les relie au radar du Teamleiter et à
+  //  la tuile du dashboard. C'est cela, « une carte n'est jamais recopiée
+  //  sous un autre titre » : ce n'est plus une recopie, c'est une citation.
+  //
+  //  CE QUI RESTE, ET POURQUOI. Les quatre autres — documents qui expirent,
+  //  chantiers dans le moins, chantiers sans facture, matériel en retard de
+  //  retour — ne correspondent à AUCUNE des quinze règles, et le concept
+  //  interdit de retirer une vue (« les retraits sont en section 8, sur ordre
+  //  seulement »). Elles gardent donc leur phrase et leur porte, sous leur
+  //  propre titre, et `DIGEST_AUSSERHALB` les nomme comme hors file : nul ne
+  //  les prendra pour une seconde version d'un fait de la file.
+  //
+  //  « HEUTE ZUERST » CHANGE DE RÈGLE. Il prenait le PLUS GRAND NOMBRE : huit
+  //  tankbelegs passaient devant une Schicht qui part dans deux heures. Il
+  //  prend maintenant le premier de la file — départ proche, impact sécurité
+  //  ou financier, retard. Le nombre n'est pas l'urgence.
+  // ============================================================
+  const digest = digestSicht(akteur, welt, dg);
 
   return (
     <div className="kf-lt">
@@ -348,38 +404,82 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
 
       {/* Digest matinal (bonus) */}
-      <section className="sec">
+      <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">🌅</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digestPunkte.length})</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
             const h = jetzt.getHours();
             const gruss = h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
             const datum = jetzt.toLocaleDateString(activeLocale(), { weekday: "long", day: "2-digit", month: "long" });
-            const prio = digestPunkte.slice().sort((a, b) => b.n - a.n)[0];
+            const z = digest.zuerst;
             return (
-              <div className="kf-item blau koo-digest">
+              <div className="kf-item blau koo-digest"
+                data-anker={`${D4_ANKER.digest}-zuerst`}
+                data-entscheidung={z ? z.id : undefined}
+                data-regel={z ? z.regel : undefined}>
                 <b>{tt(gruss)}{benutzerVorname ? ", " + benutzerVorname : ""} · {datum}</b>
-                <div className="fns koo-digest-z">
-                  {prio
-                    ? `${prio.ic} ${tt("Heute zuerst")}: ${prio.n} ${tt(prio.text)}`
-                    : "✓ " + tt("Alles im grünen Bereich — nichts Dringendes.")}
+                <div className="fns koo-digest-z d4-zuerst">
+                  {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74) :
+                      « 3 Schicht(en) nicht bestätigt » ne trouve aucune clé de
+                      dictionnaire et sortirait en allemand dans les cinq
+                      autres langues. La phrase reste nue, le compte la suit. */}
+                  {z
+                    ? (
+                      <>
+                        <span aria-hidden="true">{z.ic}</span>
+                        <span>{tt("Heute zuerst")}:</span>
+                        <b>{tt(z.text)}</b>
+                        {z.anzahl > 1 ? <span className="d4-zahl">{z.anzahl}</span> : null}
+                        {z.baustelle ? <span>{z.baustelle}</span> : null}
+                      </>
+                    )
+                    : !digest.gelesen
+                      ? tt("Die Warteschlange wurde nicht gelesen — was hier offen ist, steht nicht fest.")
+                      : digest.stumm.length
+                        ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
+                        : "✓ " + tt("Alles im grünen Bereich — nichts Dringendes.")}
                 </div>
               </div>
             );
           })()}
-          {!digestPunkte.length
-            ? <div className="okrow">✓ <span>{tt("Nichts Dringendes — ruhiger Start.")}</span></div>
-            : <div className="kf-liste">
-                {digestPunkte.map((p, i) => (
-                  <div key={i} className="warnrow koo-warn koo-warnzeile">
-                    <span>{p.ic} {p.n} {tt(p.text)}</span>
-                    <span className="grow" />
-                    <button className="btn-ghost sm no-print" onClick={() => oeffne(p.ziel)}>{tt("Öffnen")}</button>
-                  </div>
-                ))}
-              </div>}
+
+          {/* LES FAITS DE LA FILE — le même rendu, les mêmes identifiants et
+              les mêmes ancres que le radar du Teamleiter. */}
+          <EntscheidungsSicht
+            gelesen={digest.gelesen}
+            fakten={digest.fakten}
+            stumm={digest.stumm}
+            profil={akteur}
+            istErreichbar={istErreichbar}
+            onOeffnen={(view) => oeffne(view)}
+            listenKlasse="kf-liste esk-liste"
+            ankerBasis={D4_ANKER.digest}
+            kompakt
+            leerText="Nichts Dringendes — ruhiger Start."
+          />
+
+          {/* CE QUE LA FILE NE PORTE PAS — et qui ne disparaît pas pour
+              autant. Quatre lignes, sous leur propre titre, nommées hors file
+              dans `DIGEST_AUSSERHALB` (sichten.js). */}
+          {digest.ausserhalb.length
+            ? (
+              <div className="d4-ausser" data-anker={`${D4_ANKER.digest}-ausserhalb`}>
+                <span className="d4-ausser-t">{tt("Nicht in der Warteschlange")}</span>
+                <div className="kf-liste">
+                  {digest.ausserhalb.map((p) => (
+                    <div key={p.schluessel} className="warnrow koo-warn koo-warnzeile"
+                      data-ausserhalb={p.schluessel}>
+                      <span>{p.ic} {p.n} {tt(p.text)}</span>
+                      <span className="grow" />
+                      <button className="btn-ghost sm no-print" onClick={() => oeffne(p.ziel)}>{tt("Öffnen")}</button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )
+            : null}
         </div>
       </section>
 
@@ -407,11 +507,32 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                 {/* 05.09.2026 — l'alarme prend son rouge à la palette (C.red,
                     classe `gf-metrik.alarm`) : `var(--rot,#b3261e)` n'a jamais
                     existé comme jeton, le repli sortait un rouge étranger. */}
+                {/* ============================================================
+                    29.09.2026 · D4 — UNE CASE QUI MONTRE UN FAIT DE LA FILE LE
+                    CITE, ELLE NE LE RECOPIE PAS.
+                    Cinq des métriques de ce dashboard comptent EXACTEMENT ce
+                    que compte une règle de `lib/entscheidungen.js`, sur la
+                    même source : elles portent donc l'identifiant du ou des
+                    faits (`data-entscheidung`), le même que le radar du
+                    Teamleiter et le Morgen-Digest. Le banc compare les trois
+                    endroits ; s'ils ne citent pas les mêmes identifiants,
+                    c'est qu'un chiffre a été recopié sous un autre titre.
+                    LES AUTRES CASES N'EN REÇOIVENT PAS UNE FABRIQUÉE : TÜV,
+                    documents, matériel, rentabilité et paie n'appartiennent à
+                    aucune des quinze règles, et les marquer les ferait passer
+                    pour des faits de la file.
+                    ============================================================ */}
                 <div className="kf-item-z gf-kachel-metriken">
-                  {c.metriken.map((m, i) => (
-                    <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>
-                      {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
-                  ))}
+                  {c.metriken.map((m, i) => {
+                    const regel = kachelRegel(c.rolle, m.label);
+                    const ids = regel ? ankerFuerRegel(akteur, welt, regel) : "";
+                    return (
+                      <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}
+                        data-regel={regel || undefined}
+                        data-entscheidung={ids || undefined}>
+                        {m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>
+                    );
+                  })}
                 </div>
               </div>
             ))}
@@ -764,17 +885,43 @@ function CockpitSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {} }) {
+export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorname = "", mitarbeiter, data, fin, fuelwk, week, lnState, waState, goto = () => {},
+  // 29.09.2026 · D4 — LE DROIT D'ATTEINDRE UN ÉCRAN, AU BORD DE L'ÉCRAN.
+  // Cet écran ne connaît pas la matrice : `go()` filtre déjà et NOMME la vue
+  // refusée (04.09, S83). Tant que l'intégrateur (D5) ne câble pas cette
+  // prop — une seule ligne, `istErreichbar={(v)=>allow.includes(v)}` sur
+  // `<GfCockpit …>` dans App.jsx —, le bouton reste actif et c'est `go()` qui
+  // explique le refus. Le défaut est donc le comportement d'hier, pas un
+  // droit inventé ici.
+  istErreichbar = () => true }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : `berichte_lesen` garde la
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
   const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
+  // ============================================================
+  //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
+  //
+  //  `useGfZahlen` ne reçoit pas le magasin des tâches ; il est lu par
+  //  `useKoordination` à ce niveau-ci. Les deux sources qu'il porte —
+  //  overdue et bloquées — sont donc jointes au monde ici, avec la MÊME
+  //  Frist opposable que le calendrier et le retard (décision 22).
+  //  TANT QUE LE MAGASIN CHARGE, ON NE COMPTE PAS : `ko.todos` vaut `[]`
+  //  pendant la lecture, et en tirer « 0 en retard » serait le n°450.
+  // ============================================================
+  const welt = useMemo(() => weltFuerKoordination({
+    ...zahlen.welt,
+    jetzt: new Date().toISOString(),
+    todosUeberfaellig: ko.laedt ? undefined : (ko.todos || []).filter((t) => istUeberfaellig(t)).length,
+    todosBlockiert: ko.laedt ? undefined : (ko.todos || [])
+      .filter((t) => t && t.status === "blockiert")
+      .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) })),
+  }), [zahlen.welt, ko.laedt, ko.todos]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {
     case "berichte": return <BerichteTab ko={ko} toast={toast} akteur={akteur} />;
     case "gfcockpit":
-    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} />;
+    default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;
   }
 }
