@@ -8083,7 +8083,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .kst,[data-theme=dark] .kst-titel,[data-theme=dark] .kst-fiche h4,
 [data-theme=dark] .kst-tab td,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-feld>span,
 [data-theme=dark] .lnwv,[data-theme=dark] .lnwv-titel,[data-theme=dark] .lnwv-periode,
-[data-theme=dark] .lnwv-hinweis,[data-theme=dark] .lnwv-offen li b{color:#D8DEE6}
+[data-theme=dark] .lnwv-hinweis,[data-theme=dark] .lnwv-offen li b,
+/* 29.09.2026 · C5 — l'Akte (.akt-*) rejoint la MEME liste, pour la meme
+   raison qu'au-dessus : une ecriture de plus de la meme encre claire serait
+   une dette la ou une seule est due. */
+[data-theme=dark] .akt,[data-theme=dark] .akt-kopf h3,[data-theme=dark] .akt-h4,
+[data-theme=dark] .akt-w,[data-theme=dark] .akt-e-label,[data-theme=dark] .akt-tab td,
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .akt-nr,[data-theme=dark] .akt-d-nr{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -8458,4 +8464,100 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
 [data-theme=dark] .lnwv-empf{background:${C.shell3}}
 [data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
+
+/* ============================================================
+   C5 · 29.09.2026 — L'AKTE (.akt-*) et LE PANNEAU DE LA PHASE C (.phc-*).
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   MEME GRAMMAIRE que .dka-*, .ckl-* et .kvb-* : l'ambre marque l'inconnu, la
+   pastille porte le statut, le rouge porte l'obligation. Cinq ecrans qui
+   parlent du meme dossier ne peuvent pas avoir cinq langues visuelles.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer.
+
+   LE VOILE N'EST PAS UN position:fixed SEUL. n°301 et n°438 : un ancetre qui
+   porte transform ou filter RECADRE un enfant fixed sur lui-meme, et la
+   modale part hors ecran sans que rien ne le dise. Ce voile est donc pose
+   par l'hote monte au PREMIER niveau de l'app, hors de toute pile
+   transformee — et le banc de la charte le verifie par sa cascade.
+   ============================================================ */
+.phc-voile{position:fixed;inset:0;z-index:60;background:rgba(8,14,22,.6);
+ display:flex;align-items:flex-start;justify-content:center;
+ overflow-y:auto;padding:18px 14px;box-sizing:border-box}
+/* Le rembourrage s'AJOUTE a la hauteur sans border-box : c'est le defaut
+   mesure du 100svh qui deborde. Les deux boites le portent. */
+.phc-panel{width:100%;max-width:960px;box-sizing:border-box;position:relative}
+.phc-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:10px;
+ border:1px solid ${C.line};background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+
+.akt{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.akt-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:52px}
+.akt-kopf-t{min-width:0;flex:1 1 auto}
+.akt-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.ink}}
+.akt-kopf-sub{color:${C.slate};font-size:var(--fs-sm);overflow-wrap:break-word}
+.akt-nr{font-family:${FONT_MONO};font-weight:700}
+.akt-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.akt-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.akt-sek{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.akt-h4{margin:0;font-size:var(--fs-lg);color:${C.ink}}
+.akt-zeile{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.akt-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.akt-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.akt-klein{font-size:var(--fs-xs);color:${C.slate}}
+.akt-quelle{font-family:${FONT_MONO}}
+.akt-leer{font-size:var(--fs-sm)}
+.akt-nummern{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+/* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
+.akt-gitter{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.akt-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.akt-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700}
+.akt-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+/* L'inconnu porte sa couleur, ET il est ECRIT (« zu ergaenzen ») : une
+   couleur seule ne se lit ni en noir et blanc ni par qui ne distingue pas
+   l'ambre. */
+.akt-w{color:${C.ink}}
+.akt-offen{color:${C.amber};font-style:italic}
+.akt-tab-wrap{overflow-x:auto}
+.akt-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.akt-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
+.akt-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
+.akt-num{text-align:right}
+.akt-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.akt-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
+.akt-liste li.akt-pflicht{border-left-color:${C.red}}
+.akt-e-label{font-weight:700;color:${C.ink}}
+.akt-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.akt-dok{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.akt-d-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.akt-d-nr{font-weight:700}
+.akt-d-v{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+.akt-d-zeit,.akt-d-fix{color:${C.slate};font-size:var(--fs-sm)}
+.akt-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* L'encre de l'or est SOMBRE, jamais blanche : 4,66:1 contre 3,24:1 — la
+   meme lecon que .ckl-akt-btn a coutee a la fusion de la phase C. */
+.akt-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit}
+@media(max-width:430px){
+  .phc-voile{padding:10px 8px}
+  .akt{padding:12px;border-radius:var(--r)}
+  .akt-gitter{grid-template-columns:1fr}
+  .akt-akt{flex-direction:column;align-items:stretch}
+  .akt-akt>button{width:100%;justify-content:center}
+  .akt-tab{font-size:var(--fs-xs)}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que .dka / .ckl / .kvb, et l'encre claire vient de la liste
+   commune plus haut, ou ces deux familles sont nommees. */
+[data-theme=dark] .akt{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .akt-sek,[data-theme=dark] .akt-tab td{border-color:${C.shell3}}
+[data-theme=dark] .akt-x,[data-theme=dark] .phc-x,
+[data-theme=dark] .akt-d-btn,[data-theme=dark] .akt-mehr{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .akt-hinweis{background:${C.shell3}}
+[data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .akt-liste li.akt-pflicht{border-left-color:${C.red}}
 `;

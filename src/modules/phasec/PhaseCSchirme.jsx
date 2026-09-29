@@ -1,0 +1,186 @@
+// ============================================================
+//  L'HÔTE DES ÉCRANS DE LA PHASE C — monté UNE fois par `App.jsx`.
+//
+//  MÊME MÉCANIQUE QUE `FrageHost` : `lib/phasec.js` tient la porte et ne
+//  contient aucun JSX ; ce composant s'abonne et rend l'écran demandé. Six
+//  appelants (Postfach, Datencenter, chantier, Schicht, Akte, ln) écrivent
+//  une ligne chacun ; `App.jsx` gagne UN montage, pas six props.
+//
+//  CE QUI SE RE-DÉRIVE ICI, ET POURQUOI. Le descripteur ne porte que des
+//  clés. Le document, le chantier, la semaine et le jour sont relus à
+//  CHAQUE rendu depuis `data` et depuis le magasin des documents : un
+//  panneau qui garderait une copie montrerait l'état d'avant dès que le plan
+//  bouge sous lui — et c'est précisément le faux vert que la maison a
+//  mesuré neuf fois.
+//
+//  CE QUI N'EST PAS ICI. Les deux autres livraisons de la phase C — la
+//  LNW-Vorbereitung et les Kunden-Stammdaten — ne sont pas des panneaux
+//  flottants : le concept les demande en ONGLET, dans le module ln et dans
+//  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
+//  leur module.
+// ============================================================
+import React, { useEffect, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { tt } from "../../i18n.js";
+import { phaseCHostSetzen, phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
+import { darfSchreiben } from "../../lib/roles.js";
+import { sGet } from "../../lib/storage.js";
+import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
+import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
+import { baustelleAusKey } from "../dateien/logic.js";
+import { baustellenRegister } from "../projekte/logic.js";
+import { akteSchluessel } from "../../lib/akte.js";
+import { checklisteAbgleich } from "../../lib/checkliste.js";
+import { clean } from "../../lib/format.js";
+import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
+import Checkliste from "../projekte/components/Checkliste.jsx";
+import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
+import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
+
+/** La grappe (« Akte ») à laquelle appartient le Kasten cliqué. UNE seule
+ *  dérivation, partagée par les trois écrans qui en ont besoin : deux
+ *  copies de cette règle auraient fini par répondre deux choses. */
+export function gruppeAusBaustelleKey(weeks, baustelleKey) {
+  const kasten = baustelleAusKey(weeks || [], baustelleKey);
+  if (!kasten) return null;
+  const norm = (x) => clean(x).toLowerCase();
+  const ziel = new Set(akteSchluessel({
+    baustelle: kasten.title, namen: [], anrs: kasten.anrs || [], pnrs: kasten.pnrs || [],
+  }));
+  if (!ziel.size) return null;
+  const reg = baustellenRegister({ weeks: weeks || [] });
+  return ((reg && reg.eintraege) || []).find(
+    (e) => akteSchluessel(e).some((k) => ziel.has(k))
+      || [...ziel].some((k) => k.startsWith("n:") && norm(e.baustelle) === k.slice(2)),
+  ) || null;
+}
+
+export default function PhaseCSchirme({ data, drole = "", akteur = "", schreibRechte = null, toast }) {
+  const [ziel, setZiel] = useState(null);
+  const qc = useQueryClient();
+
+  useEffect(() => phaseCHostSetzen(setZiel), []);
+
+  const weeks = useMemo(() => (data && data.weeks) || [], [data]);
+  const schirm = ziel && ziel.schirm;
+
+  // LE DROIT VIENT DE LA MATRICE, jamais d'un `false` gravé ni d'un `true`
+  // que le panneau se donnerait. `dateien` est le domaine du Postfach et des
+  // documents — celui-là même que le Baustellen-Postfach consulte déjà, mot
+  // pour mot : deux écrans qui parlent du même objet ne peuvent pas avoir
+  // deux règles de droit.
+  const kannSchreiben = darfSchreiben("dateien", drole, schreibRechte);
+
+  // Le document n'est lu QUE quand un écran le demande : la liste entière
+  // n'a pas à traverser l'app pour un panneau fermé.
+  const dokQ = useQuery({
+    queryKey: DOKUMENTE_QK,
+    queryFn: () => dokumentAblage.liste(),
+    enabled: !!schirm,
+  });
+  const alleDok = dokQ.data === undefined ? null : (dokQ.data || []);
+
+  // Le registre des dossiers, pour la Checkliste : elle en tire le numéro
+  // d'AKTE et l'état du rapprochement. Lui passer `null` l'aurait fait
+  // afficher « sans Akte » pour une lecture NON FAITE — un inconnu rendu
+  // comme un fait (n°450).
+  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null), enabled: !!schirm });
+  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet("state:dienste", null), enabled: !!schirm });
+  const aktenRegister = useMemo(
+    () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)),
+    [aktenQ.data, diensteQ.data]);
+
+  const gruppe = useMemo(
+    () => (ziel && ziel.baustelleKey ? gruppeAusBaustelleKey(weeks, ziel.baustelleKey) : null),
+    [weeks, ziel]);
+
+  const dokument = useMemo(() => {
+    if (!ziel || !ziel.dokumentId || alleDok === null) return null;
+    return alleDok.find((d) => d && d.id === ziel.dokumentId) || null;
+  }, [ziel, alleDok]);
+
+  const kette = useMemo(() => {
+    if (!dokument || alleDok === null) return [];
+    const wurzel = dokument.wurzel || dokument.id;
+    return alleDok.filter((d) => (d.wurzel || d.id) === wurzel)
+      .sort((a, b) => (a.version || 1) - (b.version || 1));
+  }, [dokument, alleDok]);
+
+  const kasten = useMemo(
+    () => (ziel && ziel.baustelleKey ? baustelleAusKey(weeks, ziel.baustelleKey) : null),
+    [weeks, ziel]);
+  const week = kasten ? weeks[kasten.wi] || null : null;
+
+  const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
+  const zu = () => phaseCSchliessen();
+
+  if (!schirm) return null;
+
+  // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
+  // tout seul, et il n'affiche pas un vide muet.
+  const leer = (text) => (
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Phase C")}>
+      <div className="phc-panel">
+        <div className="empty">{text}</div>
+        <button type="button" className="phc-x" onClick={zu} aria-label={tt("Schließen")}>×</button>
+      </div>
+    </div>
+  );
+
+  let inhalt = null;
+  if (schirm === PHASEC_SCHIRME.DOKUMENT) {
+    if (alleDok === null) return leer(tt("Wird geladen — noch nichts gelesen."));
+    if (!dokument) return leer(tt("Dieses Dokument gibt es nicht mehr."));
+    inhalt = (
+      <DokumentAnsicht
+        dokument={dokument} kette={kette} gabarit={dokument.gabarit || null}
+        darfSchreiben={kannSchreiben} akteur={akteur} toast={toast}
+        onVersion={async (id) => { const r = await dokumentAblage.versionAnlegen(id, { von: akteur }); frisch(); return r; }}
+        onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokument.gabarit || null, { von: akteur }); frisch(); return r; }}
+        onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
+        onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
+        onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}
+        onSchliessen={zu}
+      />
+    );
+  } else if (schirm === PHASEC_SCHIRME.AKTE) {
+    inhalt = <AkteAnsicht data={data} baustelleKey={ziel.baustelleKey} onSchliessen={zu} />;
+  } else if (schirm === PHASEC_SCHIRME.CHECKLISTE) {
+    if (!gruppe) return leer(tt("Zu dieser Baustelle gibt es keine Akte — die Checkliste gehört zu einer Akte."));
+    inhalt = (
+      <Checkliste
+        weeks={weeks} gruppe={gruppe}
+        aktenRegister={aktenRegister} projekte={(data && data.projekte) || null}
+        dokumente={alleDok} darfSchreiben={kannSchreiben}
+        /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
+           `setZiel` direct : une seconde entrée aurait échappé au contrôle
+           du descripteur, et un id vide aurait ouvert un panneau muet. */
+        onDokumentOeffnen={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
+        onSchliessen={zu}
+      />
+    );
+  } else if (schirm === PHASEC_SCHIRME.KONTROLLE) {
+    if (!week || !kasten) return leer(tt("Diese Baustelle gibt es in diesem Plan nicht mehr."));
+    inhalt = (
+      <KontrolleVorbereiten
+        week={week} bi={kasten.bi} startTag={ziel.tag}
+        sd={(data && data.stammdaten) || null}
+        /* Le numéro d'AKTE, quand le registre en connaît un — et `null`
+           quand il n'en connaît pas. Jamais un numéro fabriqué : le
+           formulaire imprimerait un dossier qui n'existe pas. */
+        akte={gruppe && aktenRegister
+          ? (checklisteAbgleich(aktenRegister, gruppe, (data && data.projekte) || null).akte || null)
+          : null}
+        dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben}
+        toast={toast} onSchliessen={zu}
+      />
+    );
+  }
+
+  return (
+    <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Phase C")}
+      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      <div className="phc-panel">{inhalt}</div>
+    </div>
+  );
+}
