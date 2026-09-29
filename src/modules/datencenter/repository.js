@@ -157,7 +157,7 @@ const _datencenterRepositoryRoh = {
     // sources que seul l'Eingang lisait — sinon des pièces disparaîtraient
     // de l'app en supprimant cet écran.
     const [ln, fuelreq, fuhrpark, verwaltung, antraege, qualis, lohn, fotos, rechnungZuordnung, stamm,
-      anschlaege, koordination, lohnExporte, dateiArchiv, dokumentationen] =
+      anschlaege, koordination, lohnExporte, dateiArchiv, dokumentationen, ausgangsdokumente] =
       await Promise.all([
         sGet(LN_KEY, {}).catch(() => ({})),
         sGet(FUELREQ_KEY, null).catch(() => null),
@@ -209,6 +209,15 @@ const _datencenterRepositoryRoh = {
         //  pas le centre.
         dateienRepository.archivList().catch(() => ({})),
         sGet("state:dokumentationen", null).catch(() => null),
+        //  29.09.2026 · F4 — LES DOCUMENTS QUI SORTENT DE LA MAISON.
+        //  Clé LITTÉRALE, comme `state:anschlaege` et `state:koordination`
+        //  au-dessus, et pour la même raison : `lib/dokument/ablage.js`
+        //  importe `lib/files.js` et `lib/verlauf.js`, déjà dans le graphe de
+        //  ce module — un import de sa porte pour une seule lecture de blob
+        //  ferait un aller de plus sans rien ajouter. Lecture isolée comme ses
+        //  quatorze voisines : un magasin illisible fournit zéro pièce, il ne
+        //  vide pas le centre.
+        sGet("state:dokumente", []).catch(() => []),
       ]);
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
@@ -221,7 +230,11 @@ const _datencenterRepositoryRoh = {
       // S77 : le magasin est une MAP {id → pièce} ; le centre travaille en
       // listes. On la déroule ici, une seule fois, plutôt qu'à chaque rendu.
       archivierte: Object.values(dateiArchiv || {}),
-      dokumentationen: (dokumentationen && Array.isArray(dokumentationen.eintraege) ? dokumentationen.eintraege : []) };
+      dokumentationen: (dokumentationen && Array.isArray(dokumentationen.eintraege) ? dokumentationen.eintraege : []),
+      // F4 : le magasin est une LISTE de fiches ; ce qui n'en est pas une ne
+      // devient pas une liste vide en silence — `[]` dit « aucun document »,
+      // et c'est vrai quand le magasin n'a jamais été écrit.
+      ausgangsdokumente: Array.isArray(ausgangsdokumente) ? ausgangsdokumente : [] };
   },
 
   /** Cycle de vie d'une pièce (neu → in_bearbeitung → bearbeitet → archiviert).

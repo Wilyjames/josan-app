@@ -27,6 +27,8 @@ import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, EVENTLOG_KEY } from "../../../lib/verlauf.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { dokumentAblage, DOKUMENTE_KEY } from "../../../lib/dokument/ablage.js";
+import { sammleDokumente, kategorienFuer, katMeta } from "../../datencenter/logic.js";
+import { datencenterRepository } from "../../datencenter/repository.js";
 import {
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
@@ -114,10 +116,10 @@ describe("F4 chaîne ② · l'export mesure, dépose les octets et se journalise
     const r = await entwurf();
     const e = await dokumentAblage.exportieren(r.dokument.id, GABARIT, { von: "Anna Muster" });
     expect(e.refus).toBeUndefined();
-    expect(e.dokument.export.dateiId).toMatch(/^dokp-/);
+    expect(e.dokument.ausgabe.dateiId).toMatch(/^dokp-/);
     expect(e.plan.ueberlaeufe).toEqual([]);
 
-    const octets = await sGet("file:" + e.dokument.export.dateiId, null);
+    const octets = await sGet("file:" + e.dokument.ausgabe.dateiId, null);
     expect(octets, "le PDF n'est pas dans le magasin d'octets").toBeTruthy();
     expect(octets.type).toBe("application/pdf");
     expect(String(octets.data).slice(0, 20)).toContain("application/pdf");
@@ -143,6 +145,62 @@ describe("F4 chaîne ② · l'export mesure, dépose les octets et se journalise
     expect(ev.details.ueberlaeufe).toBe(0);
     expect(ev.details.offenePflicht).toBe(1);
     expect(ev.ref.version).toBe(1);
+  });
+});
+
+// ------------------------------------------------------------
+describe("F4 chaîne ②bis · le MÊME document se voit aussi au Datencenter", () => {
+  //  F4 : « Il vit dans le Baustellen-Postfach et le Datencenter, jamais dans
+  //  un stockage parallèle. » Le centre est une PROJECTION : il relit la source
+  //  et n'en garde aucune copie. Ce qui est mesuré ici, c'est donc qu'il la
+  //  relit vraiment — par sa VRAIE porte `quellen()`, pas par un objet fabriqué
+  //  pour la circonstance.
+  it("un brouillon jamais imprimé n'entre PAS : le centre est un centre de pièces", async () => {
+    await entwurf();
+    const quellen = await datencenterRepository.quellen();
+    expect(quellen.ausgangsdokumente.length, "la source ne remonte pas jusqu'au centre").toBe(1);
+    const centre = sammleDokumente({ weeks: [], ...quellen });
+    expect(centre.filter((d) => d.kategorie === "ausgangsdokument")).toEqual([]);
+  });
+
+  it("le PDF tiré entre, sous son AKTE et sa version", async () => {
+    const r = await entwurf();
+    await dokumentAblage.exportieren(r.dokument.id, GABARIT, { von: "Anna Muster" });
+    const centre = sammleDokumente({ weeks: [], ...(await datencenterRepository.quellen()) });
+    const mien = centre.filter((d) => d.kategorie === "ausgangsdokument");
+    expect(mien.length).toBe(1);
+    expect(mien[0].bezug).toContain(AKTE);
+    expect(mien[0].bezug).toContain("Version 1");
+    expect(mien[0].dateiId).toMatch(/^dokp-/);
+    expect(mien[0].herkunft).toEqual({ view: "dokument", id: r.dokument.id });
+  });
+
+  it("le papier PARTI et le papier REVENU font DEUX pièces — les fondre cacherait le retour", async () => {
+    const r = await entwurf();
+    const id = r.dokument.id;
+    await dokumentAblage.exportieren(id, GABARIT, { von: "Anna Muster" });
+    await dokumentAblage.zustand(id, Z_GESENDET, { von: "Anna Muster" });
+    await dokumentAblage.rueckgabe(id, { datei: SCAN, woche: "40", version: 1, von: "Anna Muster" });
+    const centre = sammleDokumente({ weeks: [], ...(await datencenterRepository.quellen()) });
+    const mien = centre.filter((d) => d.kategorie === "ausgangsdokument");
+    expect(mien.length).toBe(2);
+    expect(new Set(mien.map((d) => d.dateiId)).size, "deux pièces, un seul octet").toBe(2);
+    // La pièce revenue dit sa semaine : c'est le rapprochement, lisible.
+    expect(mien.some((d) => d.bezug.includes("KW 40"))).toBe(true);
+    // Et l'état de suivi SUIT l'état du document — on attend le retour.
+    expect(mien.every((d) => d.startStatus === "in_bearbeitung")).toBe(true);
+  });
+
+  it("la catégorie existe, elle a son libellé, et elle n'est pas confidentielle", () => {
+    expect(katMeta("ausgangsdokument").label).toBe("Ausgangsdokumente");
+    // Un profil sans domaine propre la voit (elle ne touche ni santé ni paie) ;
+    // les trois profils au droit de regard global la voient aussi.
+    expect(kategorienFuer("material")).toContain("ausgangsdokument");
+    expect(kategorienFuer("master")).toContain("ausgangsdokument");
+    // …et elle n'a pas volé sa corbeille « nur meine » à un service existant.
+    expect(kategorienFuer("verwaltung")).toEqual(["ma_dokument", "au"]);
+    expect(kategorienFuer("kraftstoff")).toEqual(["tankbeleg", "anfrage"]);
+    expect(kategorienFuer("lohn")).toEqual(["lohn"]);
   });
 });
 

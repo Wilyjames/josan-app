@@ -128,6 +128,27 @@ describe("F4 ② · un champ inconnu reste inconnu (F2)", () => {
     }
   });
 
+  it("LE TIRAGE ET LA PIÈCE SIGNÉE SURVIVENT AUX TRANSITIONS (défaut mesuré)", () => {
+    // `normDokument` reconstruit l'objet CHAMP PAR CHAMP : un champ qu'elle ne
+    // nomme pas disparaît à la première transition. C'est exactement ce qui est
+    // arrivé à `ausgabe` le 29.09 — le PDF tiré survivait à l'export et mourait
+    // à l'envoi. Les octets restaient dans le magasin, plus rien ne pointait
+    // dessus, et le Datencenter montrait un document parti sans papier. Le banc
+    // de la chaîne l'a vu en comptant les pièces du centre.
+    const avecPieces = {
+      ...brouillon(),
+      ausgabe: { dateiId: "dokp-1", name: "P-tirage.pdf", am: JETZT, seiten: 2, ueberlaeufe: 0 },
+      rueckgabe: { dateiId: "dokr-1", name: "P-scan.pdf", woche: "40", version: 1 },
+    };
+    const apres = zustandSetzen(avecPieces, Z_GESENDET, { jetzt: PLUS_TARD }).dokument;
+    expect(apres.ausgabe, "le tirage a disparu à la transition").toEqual(avecPieces.ausgabe);
+    expect(apres.rueckgabe.dateiId).toBe("dokr-1");
+    // Et une version NEUVE n'hérite d'aucun des deux : c'est un autre papier.
+    const v2 = neueVersion(apres, { id: "P-dok-9", jetzt: PLUS_TARD }).dokument;
+    expect(v2.ausgabe).toBeNull();
+    expect(v2.rueckgabe).toBeNull();
+  });
+
   it("`null` n'est PAS `[]` : jamais alimenté et alimenté-mais-vide restent deux faits", () => {
     const jamais = normDokument({ id: "P-a", vorlage: "v" });
     expect(jamais.tabellen).toBeNull();

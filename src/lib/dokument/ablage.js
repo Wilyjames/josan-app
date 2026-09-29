@@ -255,7 +255,7 @@ const _ablageRoh = {
     await saveFile(dateiId, datei);
     const neu = {
       ...dok,
-      export: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
+      ausgabe: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
         seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
     };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));

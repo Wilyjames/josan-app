@@ -12,6 +12,7 @@ export default {
   // c'est le garde i18n.logik qui l'a vu.
     "Keine Berechtigung für dieses Dokument": "Aucun droit sur ce document",
     "Dieses Dokument gibt es nicht": "Ce document n'existe pas",
+    "Ausgangsdokumente": "Documents sortants",
     "Rückgabe hinterlegt": "Retour déposé",
     "Aktion fehlgeschlagen": "Action échouée",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF créé — mais du texte déborde. Veuillez raccourcir les champs signalés.",
@@ -7522,6 +7523,7 @@ export default {
   // c'est le garde i18n.logik qui l'a vu.
     "Keine Berechtigung für dieses Dokument": "No permission for this document",
     "Dieses Dokument gibt es nicht": "This document does not exist",
+    "Ausgangsdokumente": "Outgoing documents",
     "Rückgabe hinterlegt": "Return filed",
     "Aktion fehlgeschlagen": "Action failed",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF created — but text overflows. Please shorten the reported fields.",
@@ -15023,6 +15025,7 @@ export default {
   // c'est le garde i18n.logik qui l'a vu.
     "Keine Berechtigung für dieses Dokument": "Bu belge için yetki yok",
     "Dieses Dokument gibt es nicht": "Bu belge yok",
+    "Ausgangsdokumente": "Giden belgeler",
     "Rückgabe hinterlegt": "İade kaydedildi",
     "Aktion fehlgeschlagen": "İşlem başarısız",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF oluşturuldu — ancak metin taşıyor. Lütfen bildirilen alanları kısaltın.",
@@ -22524,6 +22527,7 @@ export default {
   // c'est le garde i18n.logik qui l'a vu.
     "Keine Berechtigung für dieses Dokument": "Brak uprawnień do tego dokumentu",
     "Dieses Dokument gibt es nicht": "Ten dokument nie istnieje",
+    "Ausgangsdokumente": "Dokumenty wychodzące",
     "Rückgabe hinterlegt": "Zwrot złożony",
     "Aktion fehlgeschlagen": "Akcja nie powiodła się",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF utworzony — ale tekst wykracza poza ramkę. Skróć zgłoszone pola.",
@@ -30032,6 +30036,7 @@ export default {
   // c'est le garde i18n.logik qui l'a vu.
     "Keine Berechtigung für dieses Dokument": "Nicio permisiune pentru acest document",
     "Dieses Dokument gibt es nicht": "Acest document nu există",
+    "Ausgangsdokumente": "Documente de ieșire",
     "Rückgabe hinterlegt": "Retur depus",
     "Aktion fehlgeschlagen": "Acțiune eșuată",
     "PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen.": "PDF creat — dar textul depășește. Scurtați câmpurile semnalate.",

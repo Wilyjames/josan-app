@@ -14,6 +14,24 @@
 //  la porte qui lit et écrit, `pdf.js` le moteur qui l'imprime — même partage
 //  que `akte.js` / son repository, et que `schichtId.js` / `woche.js`.
 //
+//  CE QU'IL RATTACHE, ET À QUOI (F1). Le document porte trois amarres, et
+//  aucune n'est positionnelle :
+//   · `akte` — le numéro de dossier du chantier, celui que `lib/akte.js`
+//     émet (`AKTE-<année>-<0001>`, rattaché par nom / A-Nummer / Projekt-Nr,
+//     jamais par le Kunde). C'est la VALEUR qui entre ici, pas le module : un
+//     fichier pur qui importerait le registre des AKTE deviendrait un second
+//     émetteur de numéros, et deux compteurs redistribueraient un numéro déjà
+//     parti sur une Checkliste (clauses 209 et 217).
+//   · `sids` — les Schichten couvertes, par les identifiants persistants de
+//     `lib/schichtId.js` (`s1-…` posés à la création, `s0-…` dérivés tant
+//     qu'une semaine ancienne n'a pas été réécrite) et JAMAIS par
+//     `semaine|index du bloc|jour` : une duplication de Kasten décalerait
+//     alors le document d'un cran, comme elle décalait les LN et les photos.
+//   · `baustelle` — la clé `<wtag>|<bi>` du Kasten, celle que le Postfach,
+//     LN-Management et Kraftstoff emploient DÉJÀ. Elle sert à retrouver le
+//     document dans le dossier du chantier, pas à l'identifier : son identité,
+//     ce sont `id` et `wurzel`.
+//
 //  LES QUATRE RÈGLES QUE CE MODÈLE REND IMPOSSIBLES À OUBLIER.
 //
 //  ① UN CHAMP INCONNU RESTE INCONNU. Il n'entre pas dans `felder` avec une
@@ -171,6 +189,14 @@ export function normDokument(d) {
     erstelltVon: txt(d.erstelltVon) || null,
     geaendertAm: txt(d.geaendertAm) || null,
     rueckgabe: objektOderNull(d.rueckgabe),
+    // LE DERNIER TIRAGE : { dateiId, name, am, von, seiten, ueberlaeufe }.
+    // Il est dans le MODÈLE et non à côté, et c'est une correction payée par le
+    // banc : `normDokument` reconstruit l'objet champ par champ, et un champ
+    // qu'elle ne nomme pas DISPARAÎT à la première transition. Le PDF tiré
+    // survivait donc à l'export et mourait à l'envoi — la pièce restait dans
+    // le magasin d'octets, plus rien ne pointait dessus, et le Datencenter
+    // montrait un document parti sans papier.
+    ausgabe: objektOderNull(d.ausgabe),
     verlauf: listeOderNull(d.verlauf) || [],
   };
 }
@@ -389,9 +415,12 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     zuErgaenzen: zuErgaenzen === null ? d.zuErgaenzen : zuErgaenzen,
     zustand: Z_ENTWURF,
     erstelltAm: jetzt, erstelltVon: txt(von) || null, geaendertAm: jetzt,
-    // Une version neuve n'hérite PAS de la pièce signée de la précédente :
-    // c'est un autre papier, il n'a pas encore été signé.
+    // Une version neuve n'hérite NI de la pièce signée de la précédente NI de
+    // son tirage : c'est un autre papier, il n'a été ni imprimé ni signé. Lui
+    // laisser le PDF de la version d'avant ferait circuler l'ancien document
+    // sous le nouveau numéro de version.
     rueckgabe: null,
+    ausgabe: null,
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };

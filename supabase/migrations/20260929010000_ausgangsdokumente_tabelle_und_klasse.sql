@@ -62,6 +62,7 @@ create table if not exists public.ausgangsdokumente (
   erstellt_am     timestamptz,
   erstellt_von    text,
   geaendert_am    timestamptz,
+  ausgabe         jsonb,                                   -- le dernier tirage : { dateiId, name, am, von, seiten, ueberlaeufe }
   rueckgabe       jsonb,                                   -- la pièce signée déposée : { dateiId, name, woche, version, am, von }
   verlauf         jsonb not null default '[]'::jsonb,      -- les transitions, avec leur motif
   created_at      timestamptz not null default now(),
