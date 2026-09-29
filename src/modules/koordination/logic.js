@@ -918,6 +918,279 @@ export function berichteZaehler(berichte, sicht = {}) {
   return out;
 }
 
+// ============================================================
+//  29.09.2026 · MISSION D3 (update 6, clause 219) — UN SEUL LECTEUR DE
+//  BERICHT, ET CE QU'IL DOIT POUVOIR MONTRER.
+//
+//  CE QUI ÉTAIT MESURÉ. Le « lecteur » était une BOÎTE DE CONFIRMATION :
+//  `frage({ titel, text, details, okLabel })`, la même que celle qui demande
+//  « voulez-vous vraiment effacer ». Elle n'a ni pièces jointes, ni historique,
+//  ni largeur de lecture, ni retour vers la liste — et elle était écrite DEUX
+//  fois, une par écran (GfCockpit et TeamleiterBereich), avec deux `lesenText`
+//  et deux `kopf` déjà divergents d'un commentaire. Un rapport de semaine s'y
+//  lisait dans un paragraphe unique, sans un mot sur le chantier ni sur la
+//  Schicht dont il parle.
+//
+//  CE BLOC NE REND AUCUN PIXEL. Tout ce que le lecteur montre se décide ici,
+//  pour que le banc puisse le mesurer sans monter un DOM, et pour que les deux
+//  écrans ne puissent pas en appliquer trois versions. Six choses :
+//
+//   ① LES DEUX CHAMPS NEUFS — `baustelle` et `sid`. Un rapport dit d'où il
+//     parle ; sans eux, « 3 Baustellen ohne LN » ne dit pas lesquelles.
+//     `berichtOrt` rend `null` quand le rapport n'en porte aucun : JAMAIS un
+//     objet vide (« catégorie inconnue = fiche condamnée »), et jamais un
+//     tiret muet à la place d'un fait qu'on n'a pas.
+//
+//   ② LE TEXTE ENTIER, EN PARAGRAPHES. `berichtAbsaetze` découpe sur la ligne
+//     vide et ne coupe RIEN : aucune `.slice`, aucun « … ». Un rapport sans
+//     texte rend `[]` — l'écran dit alors « nur Kennzahlen », il n'invente pas
+//     un paragraphe.
+//
+//   ③ LU N'EST PAS TRAITÉ. `istBerichtGelesen` date un REGARD ;
+//     `istBerichtBearbeitet` date un TRAVAIL. Les deux étaient confondus dans
+//     le seul champ `status` : un rapport ouvert passait « gelesen », et rien
+//     ne distinguait « je l'ai vu » de « je m'en occupe ». Les deux histoires
+//     vivent désormais côte à côte, chacune datée.
+//
+//   ④ DEUX HISTORIQUES, ET CE QU'ILS NE SAVENT PAS. `leseHistorie` et
+//     `bearbeitungsHistorie` sont des LISTES tenues par la porte. Un rapport
+//     d'hier n'en porte aucune et garde pourtant `gelesenAm` : sa liste est
+//     donc `null`, pas `[]` — et `vollstaendig: false` le DIT à l'écran, au
+//     lieu de montrer « personne ne l'a lu » sur un rapport lu (n°450, « un
+//     inconnu montré comme un fait »). `[]` veut dire « tenue, et vide » ;
+//     `null` veut dire « jamais tenue ».
+//
+//   ⑤ LA PIÈCE REFUSÉE DIT POURQUOI. `anlageFehler` rend la phrase, jamais un
+//     silence : type, taille, fichier vide, nom manquant. Une taille que le
+//     navigateur ne donne pas ne se juge PAS (on ne refuse pas sur un chiffre
+//     qu'on n'a pas) — et les NOMBRES voyagent à côté de la clé, pour que les
+//     cinq langues aient quelque chose à traduire.
+//
+//   ⑥ LA TÂCHE LIÉE NE RECOPIE PAS LE TEXTE. `berichtAufgabeVorlage` rend une
+//     charge utile que `todoSpeichern` connaît champ pour champ, avec
+//     `refTabelle: "berichte"` et `refId` — et `beschreibung: null`. Deux
+//     copies d'un même texte divergent au premier correctif, et c'est le
+//     rapport qui fait foi (même doctrine que `anlagenVerbot`, D2).
+// ============================================================
+
+/** Les deux champs que D3 ajoute au rapport, nommés une fois : un écran qui
+ *  en oublie un se voit, et la porte sait ce qu'elle doit garder. */
+export const BERICHT_FELDER_NEU = Object.freeze(["baustelle", "sid"]);
+
+/** D'où parle ce rapport — `{ baustelle, sid }`, ou `null` quand il ne le dit
+ *  pas. Jamais `{}` : un objet vide se lit comme un fait mesuré et vide, et
+ *  l'écran ne peut plus distinguer « pas de chantier » de « pas renseigné ». */
+export function berichtOrt(b) {
+  const x = b || {};
+  const baustelle = clean(x.baustelle) || null;
+  const sid = clean(x.sid) || null;
+  if (!baustelle && !sid) return null;
+  return { baustelle, sid };
+}
+
+/** LE TEXTE ENTIER, en paragraphes — découpé sur la ligne vide, jamais
+ *  tronqué. `[]` quand le rapport n'a pas de texte : certains n'ont QUE des
+ *  Kennzahlen, et c'est l'écran qui le dit, pas un paragraphe inventé. */
+export function berichtAbsaetze(b) {
+  const x = b || {};
+  const roh = x.text == null ? "" : String(x.text);
+  if (!roh.trim()) return [];
+  return roh.split(/\r\n|\r|\n/).join("\n").split(/\n{2,}/)
+    .map((p) => p.trim()).filter(Boolean);
+}
+
+/** Les Kennzahlen d'un rapport, en lignes — `[]` quand il n'en porte pas.
+ *  Une clé sans valeur ne devient pas `0` : `wert` reste ce que la source a
+ *  écrit, et l'écran décide de son format. */
+export function berichtKennzahlen(b) {
+  const x = b || {};
+  const k = x.kennzahlen;
+  if (!k || typeof k !== "object" || Array.isArray(k)) return [];
+  return Object.keys(k).map((schluessel) => ({ schluessel, wert: k[schluessel] }));
+}
+
+/** Ce rapport a-t-il été REGARDÉ ? Un rapport d'avant le champ `status` se lit
+ *  « gelesen » (`berichtStatusRoh`) : il l'a été, même sans horodatage. */
+export function istBerichtGelesen(b) {
+  const x = b || {};
+  return !!x.gelesenAm || berichtStatusRoh(x) !== "neu";
+}
+
+/** Ce rapport est-il TRAITÉ ou en cours de traitement ? Lire n'est pas
+ *  traiter : la distinction est la raison d'être de ces deux fonctions. */
+export function istBerichtBearbeitet(b) {
+  const s = berichtStatusRoh(b);
+  return s === "in_bearbeitung" || s === "erledigt";
+}
+
+/** Une entrée d'historique, forme unique. Sans `ts`, elle n'existe pas : un
+ *  fait sans date n'est pas un fait daté. */
+function histEintrag(e) {
+  const x = e || {};
+  if (!x.ts) return null;
+  return {
+    ts: String(x.ts),
+    wer: clean(x.wer) || null,
+    rolle: clean(x.rolle) || null,
+    von: clean(x.von) || null,
+    nach: clean(x.nach) || null,
+  };
+}
+
+/** L'HISTORIQUE DE LECTURE — qui a ouvert ce rapport, et quand.
+ *  `vollstaendig: false` quand le rapport porte un `gelesenAm` sans liste :
+ *  il a été lu AVANT que cette liste existe, et l'écran doit le dire au lieu
+ *  de montrer une liste vide comme un fait (« nicht gemessen »). */
+export function berichtLeseHistorie(b) {
+  const x = b || {};
+  const roh = Array.isArray(x.leseHistorie) ? x.leseHistorie : null;
+  const eintraege = (roh || []).map(histEintrag).filter(Boolean)
+    .sort((p, q) => String(p.ts).localeCompare(String(q.ts)));
+  return { eintraege, vollstaendig: roh != null || !x.gelesenAm };
+}
+
+/** L'HISTORIQUE DE TRAITEMENT — chaque passage d'état, daté et signé.
+ *  Même règle : un rapport déjà « erledigt » sans liste n'a pas d'histoire
+ *  enregistrée, et `vollstaendig: false` le dit. */
+export function berichtBearbeitungsHistorie(b) {
+  const x = b || {};
+  const roh = Array.isArray(x.bearbeitungsHistorie) ? x.bearbeitungsHistorie : null;
+  const eintraege = (roh || []).map(histEintrag).filter(Boolean)
+    .sort((p, q) => String(p.ts).localeCompare(String(q.ts)));
+  return { eintraege, vollstaendig: roh != null || !istBerichtBearbeitet(x) };
+}
+
+// ------------------------------------------------------------
+//  LA PIÈCE JOINTE QU'ON REFUSE, ET QUI DIT POURQUOI (règle du 09.08 :
+//  « un refus exige son motif »). Les quatre phrases sont des CLÉS : le
+//  plafond et le type voyagent à côté, sinon les cinq langues n'auraient
+//  rien de stable à traduire.
+// ------------------------------------------------------------
+/** LE PLAFOND DE LA MAISON, PAS UN PLAFOND NEUF. `lib/files.js#prepFile`
+ *  refuse au-delà de 3 400 000 signes de data-URL, soit environ 2,5 Mo de
+ *  binaire : annoncer 10 Mo à l'écran et voir la porte des fichiers refuser
+ *  à 2,5 serait un refus qui ne dit pas pourquoi. Le même chiffre à l'écran
+ *  et à la porte — deux plafonds divergent au premier correctif. */
+export const BERICHT_ANLAGE_MAX = 2560 * 1024;
+/** Ce qu'une Lage transporte vraiment : un PDF, une photo, un tableau. */
+export const BERICHT_ANLAGE_TYPEN = Object.freeze([
+  "application/pdf",
+  "image/jpeg", "image/png", "image/webp", "image/heic",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.ms-excel", "text/csv",
+]);
+
+/** Le refus d'une pièce — la phrase, ou `null` quand elle passe. */
+export function anlageFehler(datei, { max = BERICHT_ANLAGE_MAX, typen = BERICHT_ANLAGE_TYPEN } = {}) {
+  const d = datei || {};
+  if (!clean(d.name) && !clean(d.dateiName)) return "Datei ohne Namen";
+  const roh = d.size != null ? d.size : d.groesse;
+  const groesse = Number(roh);
+  // UNE TAILLE QU'ON N'A PAS NE SE JUGE PAS. `null` n'est pas `0` : un
+  // navigateur qui ne donne pas la taille ne doit pas faire refuser la pièce
+  // comme « vide » (« le garde-fou qui cache le manque »).
+  if (roh != null && Number.isFinite(groesse)) {
+    if (groesse <= 0) return "Datei ist leer";
+    if (groesse > max) return "Datei zu groß";
+  }
+  const typ = clean(d.type) || clean(d.typ);
+  if (typ && !typen.includes(typ)) return "Dateityp nicht erlaubt";
+  return null;
+}
+
+/** LE COMPLÉMENT DATÉ APRÈS DÉPÔT. L'auteur (ou son Abteilung) complète son
+ *  propre rapport ; ceux qui ont le droit de LIRE la boîte y ajoutent la pièce
+ *  qui manquait — c'est le geste que Wilfrid décrit par « en complément daté
+ *  après dépôt ». Un rapport ARCHIVÉ ne se complète plus : ce qui est rangé
+ *  date un état, et on ne réécrit pas un état daté. */
+export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = null) {
+  const x = b || {};
+  if (!x.id) return false;
+  if (istArchiviert(x)) return false;
+  const a = clean(akteur);
+  if (a && clean(x.autor) && a === clean(x.autor)) return true;
+  if (drole && x.abteilung === drole) return true;
+  return darfBerichteLesen(drole, schreibRechte);
+}
+
+/** LA TÂCHE NÉE D'UN RAPPORT — la charge utile que `todoSpeichern` (D2)
+ *  connaît champ pour champ, et RIEN de plus. `beschreibung` reste nulle :
+ *  la tâche RENVOIE au rapport, elle ne le recopie pas. `null` quand le
+ *  rapport n'a pas d'identité — on ne fabrique pas une référence. */
+export function berichtAufgabeVorlage(b) {
+  const x = b || {};
+  if (!x.id) return null;
+  const ort = berichtOrt(x);
+  return {
+    titel: clean(x.titel) || "Bericht",
+    beschreibung: null,
+    refTabelle: "berichte",
+    refId: x.id,
+    baustelle: ort ? ort.baustelle : null,
+    sid: ort ? ort.sid : null,
+    quelle: "zugewiesen",
+  };
+}
+
+// ------------------------------------------------------------
+//  LA LARGEUR DU LECTEUR VIT SUR L'APPAREIL — même doctrine que la police,
+//  le thème et les filtres de l'écran des tâches : « l'affichage vit sur
+//  l'appareil », et la maison ne range pas un réglage d'écran au serveur.
+//
+//  TOUTE LECTURE ET TOUTE ÉCRITURE SONT SOUS `try`. En navigation privée,
+//  avec les données de site bloquées, dans un aperçu ou pendant une capture
+//  de vignette, l'accès JETTE : le lecteur doit rendre correctement sans
+//  cette clé, et c'est le standard qui répond alors.
+//
+//  Le préfixe `app:` est celui du cache de la maison (`geraete-schluessel.js`,
+//  `CACHE_PREFIXE`) : « vider le cache » emporte cette largeur, et c'est
+//  juste — ce n'est pas une décision, c'est un confort.
+// ------------------------------------------------------------
+export const LESER_BREITE_KEY = "app:berichtleser";
+export const LESER_BREITE_MIN = 480;
+export const LESER_BREITE_MAX = 1200;
+export const LESER_BREITE_STANDARD = 820;
+
+/** La largeur RAMENÉE dans ses bornes. Une valeur hors bornes venue du
+ *  magasin de l'appareil ne casse pas l'écran, elle est simplement bornée. */
+export function leserBreiteKlemmen(n) {
+  const x = Number(n);
+  if (!Number.isFinite(x)) return LESER_BREITE_STANDARD;
+  return Math.min(LESER_BREITE_MAX, Math.max(LESER_BREITE_MIN, Math.round(x)));
+}
+
+export function leserBreiteLesen() {
+  try {
+    const roh = globalThis.localStorage && globalThis.localStorage.getItem(LESER_BREITE_KEY);
+    const n = Number(roh);
+    return Number.isFinite(n) && n > 0 ? leserBreiteKlemmen(n) : LESER_BREITE_STANDARD;
+  } catch { return LESER_BREITE_STANDARD; }
+}
+
+export function leserBreiteSchreiben(n) {
+  try {
+    globalThis.localStorage.setItem(LESER_BREITE_KEY, String(leserBreiteKlemmen(n)));
+    return true;
+  } catch { return false; }
+}
+
+/** LE RATTACHEMENT À UNE TÂCHE EXISTANTE — les trois seuls champs qui
+ *  changent. Le titre, la description et l'état de la tâche ne sont pas
+ *  touchés : on la relie, on ne la réécrit pas. */
+export function berichtAufgabeVerweis(b, aufgabeId) {
+  const x = b || {};
+  const id = clean(aufgabeId);
+  if (!x.id || !id) return null;
+  const ort = berichtOrt(x);
+  return {
+    id,
+    refTabelle: "berichte",
+    refId: x.id,
+    ...(ort && ort.baustelle ? { baustelle: ort.baustelle } : {}),
+    ...(ort && ort.sid ? { sid: ort.sid } : {}),
+  };
+}
+
 // ------------------------------------------------------------
 //  04.09.2026 (14 h 25) · WILFRID — À QUI LE RAPPORT EST-IL REMONTÉ ?
 //  « au Teamleiter, à la Geschäftsführung ou à l'Admin ».
@@ -991,6 +1264,33 @@ export function berichtGemeldetNotifs(b, schreibRechte = null) {
     titel: "Neuer Bericht einer Abteilung",
     text: `${p.label} ${x.abteilung}, ${p.zeitraum}`
       + ` — ${clean(x.titel) || "Bericht"} — bitte lesen.`,
+    ziel: { view: BERICHT_ZIEL[r] || "berichte" },
+  }));
+}
+
+// ------------------------------------------------------------
+//  29.09.2026 · MISSION D3 — LA PIÈCE ARRIVÉE APRÈS COUP.
+//
+//  Un rapport lu la semaine dernière reçoit aujourd'hui le tableau qui lui
+//  manquait. Sans cloche, la pièce entre dans un rapport que plus personne
+//  n'ouvre : c'est le DÉCLENCHEUR MANQUANT, la même famille que le rapport
+//  déposé sans un mot le 04.09. L'`id` est DÉTERMINISTE et porte la PIÈCE
+//  (`bericht:<id>:anlage:<dateiId>:<rolle>`) : deux compléments font deux
+//  cloches, le même complément relancé n'en fait qu'une.
+// ------------------------------------------------------------
+export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null) {
+  const x = b || {};
+  const a = anlage || {};
+  if (!x.id || !x.abteilung || !a.dateiId) return [];
+  const p = berichtPeriode(x);
+  return berichtLeser(schreibRechte).map((r) => ({
+    id: `bericht:${x.id}:anlage:${a.dateiId}:${r}`,
+    an: "dispo:" + r,
+    typ: "bericht_anlage_nachgereicht",
+    prioritaet: "info",
+    titel: "Nachgereichter Anhang zu einem Bericht",
+    text: `${p.label} ${x.abteilung}, ${p.zeitraum}`
+      + ` — ${clean(x.titel) || "Bericht"} — ${clean(a.dateiName) || "Anhang"}.`,
     ziel: { view: BERICHT_ZIEL[r] || "berichte" },
   }));
 }

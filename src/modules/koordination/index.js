@@ -12,6 +12,10 @@
 // ============================================================
 export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
 export { default as GfCockpit } from "./components/GfCockpit.jsx";
+// 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
+// dans les DEUX écrans (Geschäftsführung et Teamleiter). Il prend le rapport
+// et ses gestes en PROP ; il ne connaît aucun magasin.
+export { default as BerichtLeser } from "./components/BerichtLeser.jsx";
 // 05.09.2026 · S74 — la sentinelle des Aufgaben restées sans réponse (24 h).
 export { default as KoordinationWaechter } from "./components/KoordinationWaechter.jsx";
 export { useKoordination } from "./hooks.js";
@@ -41,6 +45,17 @@ export {
   berichtGelesenText, berichtGelesenNotif,
   berichteEingang, berichteZaehler,
   berichtAnlagen, aktiveAnlagen, anlageGroesse, darfAnlageEntfernen,
+  // 29.09.2026 (D3) — ce que le lecteur unique montre : les deux champs
+  // neufs, le texte entier en paragraphes, les deux histoires (lu ≠ traité),
+  // la pièce refusée qui dit pourquoi et la tâche liée qui ne recopie rien.
+  BERICHT_FELDER_NEU, berichtOrt, berichtAbsaetze, berichtKennzahlen,
+  istBerichtGelesen, istBerichtBearbeitet,
+  berichtLeseHistorie, berichtBearbeitungsHistorie,
+  BERICHT_ANLAGE_MAX, BERICHT_ANLAGE_TYPEN, anlageFehler, darfAnlageNachreichen,
+  berichtAnlageNachgereichtNotifs,
+  berichtAufgabeVorlage, berichtAufgabeVerweis,
+  LESER_BREITE_KEY, LESER_BREITE_MIN, LESER_BREITE_MAX, LESER_BREITE_STANDARD,
+  leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   eskalationen, periodenKey, periodenLabel,
   // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des

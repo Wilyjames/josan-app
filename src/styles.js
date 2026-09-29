@@ -9321,4 +9321,165 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .aufg-v-zeit{min-width:0}
 }
 /* ---- fin ANKER-D2-AUFGABE ---- */
+
+/* == ANKER-D3-BERICHTLESER == le lecteur unique d un Bericht (update 6) ====
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici. Aucune cascade forcee, aucun degrade, aucune
+   ombre au-dela de --sh-3 (les bancs voisins comptent le texte BRUT de la
+   feuille, commentaires compris : une phrase qui nommerait la chose se
+   compterait comme une de plus, le piege que P0 a deja paye).
+
+   DEUX MESURES, ET UNE SEULE RAISON. Le panneau a une largeur REGLABLE que
+   l appareil retient (--blr-breite, posee par l ecran) ; la colonne de texte,
+   elle, reste bornee a --lese, la mesure de lecture de la maison. Elargir le
+   panneau montre plus de pieces et plus d histoire, jamais des lignes de
+   texte plus longues : une ligne de 140 signes se relit mal, et le reglage
+   ne doit pas pouvoir fabriquer ce defaut.
+
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.blr{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);
+ width:100%;max-width:var(--blr-breite,820px);min-width:0}
+.blr-kopf{align-items:flex-start;gap:var(--sp-3)}
+.blr-kopf-t{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;flex:1}
+.blr-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:anywhere}
+.blr-kopf-c{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.blr-kopf-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.blr-zu{min-height:var(--tap)}
+
+/* -- LES FAITS : d ou parle ce rapport. Deux colonnes sur ordinateur, une
+      au telephone ; une valeur absente s ecrit, elle ne se tait pas. -- */
+.blr-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.blr-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.blr-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:anywhere}
+
+/* -- LE TEXTE ENTIER. Une colonne a la mesure de lecture, des paragraphes
+      qui respirent, et les retours a la ligne de l auteur conserves. -- */
+.blr-text{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);min-width:0}
+.blr-p{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:anywhere}
+
+.blr-etikett{margin:0 0 var(--sp-2);font-size:var(--t-mikro);
+ font-weight:var(--fw-stark);letter-spacing:.04em;text-transform:uppercase;
+ color:var(--tx-muted)}
+.blr-leer{margin:0;color:var(--tx-muted)}
+.blr-hinweis{margin:0;color:var(--tx-muted);line-height:var(--lh-text)}
+
+/* -- LES CHIFFRES : une grille, et le nombre aligne a droite en chiffres
+      tabulaires (un montant qui danse d une ligne a l autre ne se compare
+      pas a l oeil). -- */
+.blr-kz,.blr-anl,.blr-aufg,.blr-hist{padding:var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.blr-kz-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-1) var(--sp-4);margin:0}
+.blr-kz-l>div{display:flex;align-items:baseline;justify-content:space-between;
+ gap:var(--sp-3);min-width:0;padding-top:var(--sp-1);
+ border-top:1px solid var(--linie-weich)}
+.blr-kz-l dt{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blr-kz-l dd{margin:0;font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+
+/* -- LES PIECES. Une ligne par piece, chargee a la demande. -- */
+.blr-anl-l,.blr-aufg-l,.blr-entwurf{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.blr-anl-l>li,.blr-entwurf>li{display:flex;flex-wrap:wrap;align-items:center;
+ gap:var(--sp-2);min-height:var(--tap);min-width:0;
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-aufg-l>li{font-size:var(--t-klein);color:var(--tx-body);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ overflow-wrap:anywhere}
+.blr-anl-g{font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-anl-l .btn-ghost,.blr-entwurf .btn-ghost{min-height:var(--tap)}
+
+/* -- LE COMPLEMENT DEPOSE APRES COUP, et son brouillon. Une piece refusee
+      garde SA ligne et SA phrase : un bandeau unique dirait « une erreur »
+      sans dire laquelle. -- */
+.blr-neu{margin-top:var(--sp-3)}
+.blr-neu .inp[type=file]{min-height:var(--tap);padding:var(--sp-2)}
+.blr-entwurf{margin-top:var(--sp-2)}
+.blr-entwurf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap}
+.blr-nein{color:var(--st-gefahr)}
+.blr-grund{font-weight:var(--fw-stark);color:var(--st-gefahr)}
+.blr-neu-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-neu-akt button{min-height:var(--tap)}
+
+/* -- LA TACHE LIEE. -- */
+.blr-aufg-akt{display:flex;flex-wrap:wrap;align-items:flex-end;
+ gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-aufg-akt button{min-height:var(--tap)}
+.blr-aufg-wahl{display:flex;flex-direction:column;gap:var(--sp-1);
+ min-width:200px;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-aufg-wahl .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES DEUX HISTOIRES. L heure en chiffres tabulaires, la personne
+      ensuite, et le passage d etat a la fin. Ce que le magasin n a jamais
+      tenu se dit en toutes lettres, sur une ligne d avertissement. -- */
+.blr-hist-l{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.blr-hist-l>li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-hist-z{min-width:118px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-hist-w{color:var(--tinte)}
+.blr-hist-s{color:var(--tx-muted)}
+.blr-luecke{margin:0 0 var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-warn);background:var(--st-warn-fl);
+ border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-stark);
+ color:var(--st-warn);line-height:var(--lh-text)}
+.blr-akkusativ{margin:0;color:var(--tx-muted)}
+.blr-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+.blr-befehle{flex-wrap:wrap;align-items:center}
+.blr-befehle button{min-height:var(--tap)}
+
+/* -- LA POIGNEE DE LARGEUR. Discrete au repos, nette au survol, et VISIBLE
+      au clavier : une poignee qui n a pas d anneau de focus n existe que
+      pour la souris. -- */
+.blr-griff{position:absolute;top:var(--sp-4);right:calc(var(--sp-2) * -1);
+ width:10px;height:72px;border-radius:var(--r-voll);cursor:ew-resize;
+ background:var(--linie);transition:background var(--tr-fix)}
+.blr-griff:hover{background:var(--linie-stark)}
+.blr-griff:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- ENTRE 430 ET 900 px : les grilles a deux colonnes passent a une. -- */
+@media (max-width:900px){
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-kz-l{grid-template-columns:minmax(0,1fr)}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, la largeur utile et rien de plus. Le reglage
+      de largeur n a plus de sens au pouce : la poignee disparait, et le
+      panneau prend l ecran. Les commandes descendent au pouce, dans la zone
+      sure. Aucun defilement horizontal, aucun zoom a chercher. -- */
+@media (max-width:430px){
+ .blr{gap:var(--sp-2);max-width:100%}
+ .blr-kopf{flex-direction:column;align-items:stretch}
+ .blr-kopf-akt{width:100%}
+ .blr-zu{width:100%}
+ .blr-text{max-width:100%}
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-aufg-wahl{min-width:0;width:100%}
+ .blr-aufg-akt button{width:100%}
+ .blr-neu-akt button{width:100%}
+ .blr-hist-z{min-width:0}
+ .blr-griff{display:none}
+ .blr-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .blr-befehle button{width:100%}
+}
+/* ---- fin ANKER-D3-BERICHTLESER ---- */
 `;
