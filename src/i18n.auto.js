@@ -3,6 +3,12 @@ export default {
   "fr": {
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Destinataire de la vacation modifié",
+    "Abgerechnet als geändert": "« Facturé comme » modifié",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Quelqu'un d'autre est inscrit en « facturé comme ».",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -7972,6 +7978,12 @@ export default {
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Shift recipient changed",
+    "Abgerechnet als geändert": "“Billed as” changed",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Someone else is entered as “billed as”.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -15932,6 +15944,12 @@ export default {
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Vardiyanın alıcısı değiştirildi",
+    "Abgerechnet als geändert": "„Şu şekilde faturalandırıldı“ değiştirildi",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "„Şu şekilde faturalandırıldı“ alanına başka biri kaydedilmiş.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -23892,6 +23910,12 @@ export default {
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Zmieniono odbiorcę zmiany",
+    "Abgerechnet als geändert": "Zmieniono „rozliczany jako“",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Ktoś inny jest wpisany jako „rozliczany jako“.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -31859,6 +31883,12 @@ export default {
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Destinatarul turei a fost schimbat",
+    "Abgerechnet als geändert": "„Facturat ca“ a fost modificat",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Altcineva este înregistrat ca „facturat ca“.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
