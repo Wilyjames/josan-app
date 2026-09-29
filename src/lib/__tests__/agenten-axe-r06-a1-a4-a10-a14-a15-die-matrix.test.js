@@ -222,6 +222,12 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       //  `lnb` entre par « ln », le `lohn` et l Einsatzleitung par
       //  « durchfuehrung » — la clause ci-dessous le verifie d elle-meme.
       zeitbefund: ["durchfuehrung", "ln", "lohnmonat", "abwesenheiten"],
+      // 29.09.2026, Wortlaut 243 — ouvrir le dossier d un chantier (AKTE), les
+      // quatorze profils. Le geste vit sur la Checkliste de la phase C, qui
+      // s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail du
+      // Wochenplan : deux ecrans que les quatorze voient, la clause ci-dessous
+      // le verifie d elle-meme.
+      akte: ["postfach", "plan"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -446,7 +452,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // (`durchfuehrung`) y etait. La liste standard est celle de la clause, mot
     // pour mot — et elle n elargit RIEN a l ecran : `durchfuehrung` garde son
     // domaine, et `zeitbefund/repository.js` l appelle au lieu de le recopier.
-    expect(BEREICHE.length).toBe(39);
+    // 29.09.2026 : quarante, + `akte` (Wortlaut 243). Cette fois le chiffre
+    // monte parce que Wilfrid a DONNE un droit, et c est ecrit : « le bouton
+    // doit s afficher pour tout le monde » — ouvrir le dossier d un chantier,
+    // pour les quatorze profils, retirable par la Geschaeftsfuehrung.
+    expect(BEREICHE.length).toBe(40);
+    expect(BEREICHE).toContain("akte");
     expect(BEREICHE).toContain("zeitbefund");
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
@@ -514,9 +525,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 24.09.2026 : trente-sept depuis `tankbeleg_zuordnung` — meme clause.
     // 24.09.2026 : trente-huit depuis `ln_anforderung` — meme clause.
     // 29.09.2026 : trente-neuf depuis `zeitbefund` (update 17) — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(39);
+    // 29.09.2026 : quarante depuis `akte` (Wortlaut 243) — meme clause.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(40);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 39).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 40).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -527,8 +539,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // hier. Le nombre monte d un parce qu un domaine est ne, pas parce qu un
     // droit a ete elargi : `durchfuehrung` garde ses cinq profils, et
     // `zeitbefund/repository.js` l appelle au lieu de le recopier.
+    // 29.09.2026, Wortlaut 243 : le Teamleiter passe de vingt-trois a
+    // vingt-quatre. `akte` est donne aux QUATORZE, master et chefin compris :
+    // tous montent d un, personne ne se rapproche des deux qui ecrivent
+    // partout, et la proportion ci-dessous tient (24 < 40 x 2/3).
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
-    expect(dritter).toBeLessThan(24);
+    expect(dritter).toBeLessThan(25);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

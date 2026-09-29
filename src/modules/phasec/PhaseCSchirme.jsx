@@ -34,7 +34,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich } from "../../lib/checkliste.js";
+import { checklisteAbgleich, gruppenKaesten, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -139,12 +139,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // la porte du registre (`aktenRepository.konsolidieren`), qui tire le numéro
   // au compteur de la maison et invalide la racine « akten » : la Checkliste
   // se relit et montre le numéro. Trois choses se règlent ICI :
-  //   · le droit est celui de la porte, `projekte` ; sans lui, le geste n'est
-  //     pas offert (la Checkliste ne montre le bouton que si on le lui passe) ;
+  //   · le droit est celui de la porte, le domaine `akte`, ouvert aux
+  //     quatorze profils sur décision de Wilfrid (« le bouton doit s'afficher
+  //     pour tout le monde », 29.09, roles.js) ; sans lui, le geste n'est pas
+  //     offert (la Checkliste ne montre le bouton que si on le lui passe) ;
   //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
   //     et le refus se disent donc ici, par le toast, jamais en silence ;
   //   · un second clic pendant l'écriture ne part pas.
-  const kannAkteAnlegen = darfSchreiben("projekte", drole, schreibRechte);
+  const kannAkteAnlegen = darfSchreiben("akte", drole, schreibRechte);
   const akteLaeuft = useRef(false);
   const akteAnlegen = (g) => {
     if (akteLaeuft.current) return;
@@ -164,6 +166,53 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
       .finally(() => { akteLaeuft.current = false; });
+  };
+
+  // 29.09.2026 — LE SECOND GESTE DE LA CHECKLISTE, BRANCHÉ (« fais le
+  // câblage », Wilfrid). « Entwurf in das Baustellen-Postfach legen » /
+  // « Neue Version aus dem aktuellen Plan erzeugen » n'avait, lui non plus,
+  // aucun fil. Il passe `dokumentAblage.nachfuehren`, qui tient UNE
+  // Checkliste par dossier (Wortlaut 235) : la chaîne est ouverte si elle
+  // n'existe pas, une version neuve se relie si le plan a changé, et rien
+  // n'est écrit si rien n'a changé. Le droit est celui de la porte des
+  // documents, `dateien`.
+  //
+  // LA CHAÎNE DE CETTE CHECKLISTE, ET ELLE SEULE. L'intégration C5 passait à
+  // la Checkliste TOUS les documents de la maison : elle listait comme ses
+  // versions les pièces des autres chantiers, et son bouton disait « nouvelle
+  // version » dès qu'un document existait n'importe où. Elle reçoit ici les
+  // seules pièces de son modèle, rattachées à son numéro d'AKTE ou à l'un des
+  // Kästen de sa grappe. `null` tant que rien n'est lu (n°450).
+  const kannEntwurfLegen = kannSchreiben;
+  const checklistenKaesten = useMemo(
+    () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
+    [weeks, gruppe]);
+  const checklistenKette = useMemo(() => {
+    if (!gruppe || alleDok === null) return null;
+    const a = aktenRegister ? checklisteAbgleich(aktenRegister, gruppe, projekte).akte : null;
+    const nummer = a ? a.nummer : "";
+    const kaesten = new Set(checklistenKaesten);
+    return alleDok
+      .filter((d) => d && d.vorlage === CHECKLISTE_VORLAGE && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)))
+      .sort((x, y) => (x.version || 1) - (y.version || 1));
+  }, [gruppe, alleDok, aktenRegister, projekte, checklistenKaesten]);
+  const entwurfLaeuft = useRef(false);
+  const entwurfLegen = (entwurf, akte) => {
+    if (entwurfLaeuft.current || !entwurf) return;
+    entwurfLaeuft.current = true;
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    dokumentAblage.nachfuehren({
+      ...entwurf, akte: entwurf.akte || (akte && akte.nummer) || null,
+      baustellen: checklistenKaesten, von: akteur, grund: "Aus dem aktuellen Plan neu erzeugt",
+    })
+      .then((r) => {
+        if (r && r.refus) sag(tt(r.refus.text), "err");
+        else if (r.art === "unveraendert") sag(tt("Keine Änderung seit der letzten Version — nichts neu erzeugt."));
+        else if (r.art === "neue_version") sag(`${tt("Neue Version der Checkliste angelegt")}: ${tt("Version")} ${r.dokument.version}`);
+        else sag(tt("Checkliste im Baustellen-Postfach abgelegt."));
+      })
+      .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
+      .finally(() => { entwurfLaeuft.current = false; });
   };
 
   if (!schirm) return null;
@@ -203,12 +252,22 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       <Checkliste
         weeks={weeks} gruppe={gruppe}
         aktenRegister={aktenRegister} projekte={projekte}
-        dokumente={alleDok} darfSchreiben={kannSchreiben}
+        /* `darfSchreiben` ne montre un geste que si on le lui PASSE (lignes
+           « darfSchreiben && onAkteAnlegen », « darfSchreiben &&
+           onEntwurfSpeichern ») : chaque geste est donc passé sous SON droit,
+           et `darfSchreiben` dit « au moins un geste ». Ainsi le bouton
+           « Akte anlegen » s'affiche pour les quatorze, et le dépôt au
+           Postfach pour qui écrit les documents. */
+        dokumente={checklistenKette} darfSchreiben={kannSchreiben || kannAkteAnlegen}
         onAkteAnlegen={kannAkteAnlegen ? akteAnlegen : undefined}
+        onEntwurfSpeichern={kannEntwurfLegen ? entwurfLegen : undefined}
         /* L'ouverture d'un document repasse PAR LA PORTE — jamais par un
            `setZiel` direct : une seconde entrée aurait échappé au contrôle
-           du descripteur, et un id vide aurait ouvert un panneau muet. */
-        onDokumentOeffnen={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
+           du descripteur, et un id vide aurait ouvert un panneau muet. La
+           Checkliste passe le DOCUMENT entier (Checkliste.jsx, liste des
+           versions) : la porte en recevait « [object Object] » et l'écran
+           disait « Dieses Dokument gibt es nicht mehr ». On passe son id. */
+        onDokumentOeffnen={(d) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: d && typeof d === "object" ? d.id : d })}
         onSchliessen={zu}
       />
     );

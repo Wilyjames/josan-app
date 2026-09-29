@@ -5589,3 +5589,28 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    seule, qui reçoit la notification de la Schicht. Le cas qui change est
    celui des deux noms différents : la cloche quitte le gemeldet pour aller
    à l'abgerechnet.]
+
+« le bouton doit safficher our tout le monde. » (29.09.2026, Wilfrid, CEO)
+
+[→ (243) LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de
+   Wilfrid à la question des droits : sur la Checkliste de la phase C, le
+   bouton « Akte anlegen und Entwurf erzeugen » ne s'affichait que pour les
+   profils qui écrivent à la fois les documents (« dateien ») et les projets
+   (« projekte »), soit master, chefin et teamleiter. Il s'affiche désormais
+   pour les quatorze profils, et le geste marche pour chacun : ouvrir le
+   dossier d'un chantier devient un domaine à lui dans la matrice des droits,
+   « akte », ouvert à tous par défaut, dont la Geschäftsführung peut retirer
+   un profil comme de tout autre domaine. Écrire le registre entier des AKTE
+   reste l'affaire de « projekte ».]
+
+« fait le cablage » (29.09.2026, Wilfrid, CEO)
+
+[→ (244) LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST
+   BRANCHÉ. Le second geste de la Checkliste (« Entwurf in das
+   Baustellen-Postfach legen », puis « Neue Version aus dem aktuellen Plan
+   erzeugen ») n'avait aucun fil. Il dépose la Checkliste au dossier du
+   chantier en tenant la règle de la clause 235 : une seule Checkliste par
+   Baustelle, pour tous ses jours. Si elle n'existe pas, elle est posée ; si
+   le plan a changé, une version neuve se relie à la même chaîne ; si rien
+   n'a changé, rien n'est écrit et l'écran le dit. Le geste appartient à qui
+   écrit les documents (« dateien »).]

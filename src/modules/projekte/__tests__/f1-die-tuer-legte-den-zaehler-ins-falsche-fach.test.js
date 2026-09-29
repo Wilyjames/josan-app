@@ -206,13 +206,19 @@ describe("UNITÉ · la porte range le compteur au carnet, et nulle part ailleurs
     expect(U.lies(CARNET).zaehler).toEqual({ "akte|2026": 2 });
   });
 
-  it("⑦ sans le droit « projekte », la porte refuse avec son motif et le serveur ne voit RIEN", async () => {
+  it("⑦ ouvrir un dossier est aux quatorze profils (domaine « akte », Wortlaut 243), écrire le registre entier reste à « projekte » ; un refus dit son motif et le serveur ne voit RIEN", async () => {
     const U = welt();
     const { gate } = await laden();
+    const { ALLE_PROFILE, darfSchreiben } = await import("../../../lib/roles.js");
+    for (const p of ALLE_PROFILE) expect(darfSchreiben("akte", p, null), p).toBe(true);
     await expect(gate.konsolidieren({ gruppe: G1, jetzt: JETZT }, { drole: "mitarbeiter", akteur: "MA" }))
-      .rejects.toThrow("Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (mitarbeiter)");
-    await expect(gate.setzen({ eintraege: [], zaehler: { "akte|2026": 9 } }, { drole: "mitarbeiter" }))
-      .rejects.toThrow("Keine Berechtigung");
+      .rejects.toThrow("Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (mitarbeiter)");
+    // La Geschäftsführung retire un profil du domaine comme de tout autre.
+    await expect(gate.konsolidieren({ gruppe: G1, jetzt: JETZT },
+      { drole: "einsatzleiter", schreibRechte: { akte: ["master", "chefin", "teamleiter"] } }))
+      .rejects.toThrow("(einsatzleiter)");
+    await expect(gate.setzen({ eintraege: [], zaehler: { "akte|2026": 9 } }, { drole: "einsatzleiter" }))
+      .rejects.toThrow("Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (einsatzleiter)");
     expect([...U.tisch.keys()]).toEqual([]);
   });
 

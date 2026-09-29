@@ -46,6 +46,8 @@ export const AKTEN_QK = ["akten"];
 
 const aktenRechtFehlt = (drole) => new Error(
   "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (" + String(drole || "ohne Rolle") + ")");
+const akteAnlegenRechtFehlt = (drole) => new Error(
+  "Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (" + String(drole || "ohne Rolle") + ")");
 const zaehlEintraege = (r) => normAktenRegister(r).eintraege.length;
 
 /** Le compteur des AKTE, AU CARNET. Relit le carnet dans la file de sa clé,
@@ -121,9 +123,11 @@ export const aktenRepository = {
    *  question (`mehrdeutig` porte les numéros), aucun humain n'a tranché.
    *  La signature tient sur UNE ligne : le Gate Sweep découpe la porte à
    *  partir d'elle, et sur deux lignes il ne lisait que la première (il
-   *  classait alors la porte « nur Lesen », sans un contrôle). */
+   *  classait alors la porte « nur Lesen », sans un contrôle).
+   *  Le droit est le domaine `akte`, ouvert aux quatorze profils sur décision
+   *  de Wilfrid du 29.09 (roles.js) ; `setzen`, plus haut, reste `projekte`. */
   async konsolidieren({ gruppe, kunde = "", jahr = null, jetzt = new Date() } = {}, { drole = null, schreibRechte = null, akteur = null, grund = "" } = {}) {
-    if (!darfSchreiben("projekte", drole, schreibRechte)) throw aktenRechtFehlt(drole);
+    if (!darfSchreiben("akte", drole, schreibRechte)) throw akteAnlegenRechtFehlt(drole);
     const erg = await sSeriell(AKTEN_KEY, async () => {
       const vorher = aktenRegisterAus(await sGet(AKTEN_KEY, null), await sGet(DOKUMENTATIONEN_KEY, null));
       const k = akteKonsolidieren(vorher, { gruppe, kunde, jahr, jetzt });

@@ -65,6 +65,7 @@ const AKTEN = "state:akten";
 const CARNET = "state:dokumentationen";
 const JAHR = String(new Date().getFullYear());
 const KNOPF = "Akte anlegen und Entwurf erzeugen";
+const ENTWURF_KNOPF = "Entwurf in das Baustellen-Postfach legen";
 
 const mkPers = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
 /** Une semaine, un chantier, un client, une personne affectée : de quoi faire
@@ -175,21 +176,25 @@ describe("UNITÉ · la grappe est retrouvée, et l'écran le montre", () => {
     expect(mit).not.toContain("Diese Baustelle hat noch keine Akte.");
   });
 
-  it("③ la Checkliste de la phase C offre le geste à qui a le droit « projekte » ET « dateien », et à personne d'autre", async () => {
+  it("③ « le bouton doit s'afficher pour tout le monde » (Wortlaut 243) : les quatorze profils voient « Akte anlegen » ; le dépôt au Postfach reste à qui écrit les documents", async () => {
+    const { ALLE_PROFILE, darfSchreiben } = await import("../../../lib/roles.js");
+    expect(ALLE_PROFILE).toHaveLength(14);
+    for (const p of ALLE_PROFILE) {
+      lesen();
+      const r = await checklisteRendern({ drole: p });
+      expect(r.html, `${p} : la grappe est trouvée, pas de panneau vide`).not.toContain("Zu dieser Baustelle gibt es keine Akte");
+      expect(r.html, `${p} voit le bouton`).toContain(KNOPF);
+      expect(typeof r.props.onAkteAnlegen, p).toBe("function");
+      // Le second geste suit SON droit, celui de la porte des documents.
+      const dateien = darfSchreiben("dateien", p, null);
+      expect(typeof r.props.onEntwurfSpeichern === "function", `${p} · dépôt`).toBe(dateien);
+      expect(r.html.includes(ENTWURF_KNOPF), `${p} · bouton du dépôt`).toBe(dateien);
+    }
+    // Un compte qui n'est pas un profil de la matrice ne reçoit aucun geste.
     lesen();
-    const chefin = await checklisteRendern({ drole: "chefin" });
-    expect(chefin.html, "la grappe est trouvée : pas de panneau vide").not.toContain("Zu dieser Baustelle gibt es keine Akte");
-    expect(chefin.html).toContain(KNOPF);
-    expect(typeof chefin.props.onAkteAnlegen).toBe("function");
-    // `einsatzleiter` écrit les documents, pas les projets : la porte le
-    // refuserait, le geste ne lui est donc pas offert.
-    const el = await checklisteRendern({ drole: "einsatzleiter" });
-    expect(el.props.onAkteAnlegen).toBeUndefined();
-    expect(el.html).not.toContain(KNOPF);
-    // `projektmanager` écrit les projets, pas les documents : la Checkliste
-    // ne montre aucun geste sans `darfSchreiben` (règle de la Checkliste).
-    const pm = await checklisteRendern({ drole: "projektmanager" });
-    expect(pm.html).not.toContain(KNOPF);
+    const fremd = await checklisteRendern({ drole: "mitarbeiter" });
+    expect(fremd.props.onAkteAnlegen).toBeUndefined();
+    expect(fremd.html).not.toContain(KNOPF);
   });
 
   it("④ les trois textes neufs parlent les cinq langues", () => {
@@ -260,8 +265,9 @@ describe("CHAÎNE · le geste passe la porte, et l'écran se relit", () => {
 
   it("⑧ SOURCE — l'hôte passe le geste sous le droit de la porte, l'écran Akte n'a plus de seconde dérivation, et aucun fichier ne relit `.eintraege` sur le registre", () => {
     const hote = ohneKommentare(readFileSync(new URL("../PhaseCSchirme.jsx", import.meta.url), "utf8"));
-    expect(hote).toMatch(/const kannAkteAnlegen = darfSchreiben\("projekte", drole, schreibRechte\);/);
+    expect(hote).toMatch(/const kannAkteAnlegen = darfSchreiben\("akte", drole, schreibRechte\);/);
     expect(hote).toMatch(/onAkteAnlegen=\{kannAkteAnlegen \? akteAnlegen : undefined\}/);
+    expect(hote).toMatch(/darfSchreiben=\{kannSchreiben \|\| kannAkteAnlegen\}/);
     expect(hote).toMatch(/aktenRepository\.konsolidieren\(/);
     const akte = ohneKommentare(readFileSync(new URL("../../projekte/components/AkteAnsicht.jsx", import.meta.url), "utf8"));
     expect(akte).toMatch(/gruppeAusBaustelleKey\(weeks, baustelleKey\)/);

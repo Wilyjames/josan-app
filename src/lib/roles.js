@@ -1182,6 +1182,17 @@ export const SCHREIB_BEREICHE = {
   //  vue « projekte » — projets, catalogues et Nachträge.
   projekte: { label: "Projekte & Kataloge",
     standard: ["master", "chefin", "teamleiter", "statistiker", "projektmanager"] },
+  //  29.09.2026 — OUVRIR LE DOSSIER D'UN CHANTIER (AKTE), les quatorze.
+  //  Décision de Wilfrid, sur la Checkliste de la phase C : « le bouton doit
+  //  s'afficher pour tout le monde ». Il ne s'affichait que pour qui écrivait
+  //  à la fois « dateien » et « projekte » (master, chefin, teamleiter). Ouvrir
+  //  un dossier ne décide rien et ne défait rien : la maison tire le numéro à
+  //  son compteur, un numéro n'est jamais réémis, et il se corrige tant que
+  //  rien n'est sorti (décision 3 du concept). Le geste a donc son domaine à
+  //  lui, ouvert à tous, et la Geschäftsführung peut en retirer un profil
+  //  comme de tout autre. Écrire le registre ENTIER (`aktenRepository.setzen`)
+  //  reste l'affaire de « projekte ».
+  akte: { label: "Akte anlegen", standard: ALLE_PROFILE },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
