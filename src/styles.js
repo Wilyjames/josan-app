@@ -9272,6 +9272,49 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
 .lnw-wahl>.inp{min-height:var(--tap);max-width:var(--lese)}
 
+/* -- 8 bis · LES LIGNES QU ON CLIQUE. Un document dans l Akte, une version
+      dans la Dokument-Ansicht ou la Checkliste, un jour dans la Kontrolle :
+      ce sont les gestes les plus frequents de ces ecrans, et ils n avaient
+      que trois etats sur quatre — un repos, un choix, et rien au survol ni
+      a l appui. Une ligne qui ne repond pas au survol ne se distingue pas
+      d un paragraphe, et sur un ecran tactile l appui ne se voit pas non
+      plus. Meme grammaire pour les cinq : en creux au repos, a la surface
+      au survol, l accent quand elle est choisie, et l appui qui s enfonce.
+      La ligne CHOISIE porte son accent sur son LISERET et son fond, jamais
+      sur la seule couleur du texte : un statut ne se lit pas dans une
+      teinte de police. -- */
+.akt-d-btn,.dka-v-btn,.ckl-v-btn,.ckl-mehr,.kvb-tag{
+ background:var(--flaeche-tief);color:var(--tinte);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-text);line-height:var(--lh-text);
+ transition:background var(--tr-fix),border-color var(--tr-fix),transform var(--tr-fix)}
+.akt-d-btn:hover,.dka-v-btn:hover,.ckl-v-btn:hover,.ckl-mehr:hover,.kvb-tag:hover{
+ background:var(--flaeche);border-color:var(--linie-stark)}
+.akt-d-btn:active,.dka-v-btn:active,.ckl-v-btn:active,
+.ckl-mehr:active,.kvb-tag:active{transform:translateY(0) scale(.985)}
+.akt-d-btn:focus-visible,.dka-v-btn:focus-visible,.ckl-v-btn:focus-visible,
+.ckl-mehr:focus-visible,.kvb-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dka-version.aktuell .dka-v-btn,.kvb-tag.aktiv{
+ border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+[data-theme=dark] .akt-d-btn,[data-theme=dark] .dka-v-btn,
+[data-theme=dark] .ckl-v-btn,[data-theme=dark] .ckl-mehr,[data-theme=dark] .kvb-tag{
+ background:var(--flaeche-tief);border-color:var(--linie);color:var(--tinte)}
+/* LE SURVOL DU SOMBRE A SA PROPRE REGLE, ET C EST UNE NECESSITE, pas une
+   redite. Mesure de la sonde : le repos du sombre pese autant que le survol
+   du clair — une classe et un attribut chacun — et il est ecrit APRES. Sans
+   cette ligne, la cascade rendait au survol EXACTEMENT le fond du repos :
+   cinq lignes cliquables sans aucune reponse au survol, en theme sombre
+   seulement. Un defaut qu aucune relecture ne voit et qu aucun banc ne
+   trouve s il ne mesure qu un seul theme. */
+[data-theme=dark] .akt-d-btn:hover,[data-theme=dark] .dka-v-btn:hover,
+[data-theme=dark] .ckl-v-btn:hover,[data-theme=dark] .ckl-mehr:hover,
+[data-theme=dark] .kvb-tag:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+[data-theme=dark] .dka-version.aktuell .dka-v-btn,[data-theme=dark] .kvb-tag.aktiv{
+ border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+/* Les deux gris de service de ces lignes suivent l encre sourde. */
+.akt-d-zeit,.akt-d-fix,.ckl-v-zeit,.kvb-tag small{color:var(--tx-muted);font-size:var(--t-klein)}
+.akt-d-nr,.ckl-v-nr,.kvb-tag b{font-weight:var(--fw-stark);font-size:var(--t-text)}
+
 /* -- 9 · LA LARGEUR DE LECTURE SUR ORDINATEUR. Le panneau fait 960 px ;
       une phrase qui court sur 960 px se relit mal — l oeil perd le debut
       de la ligne suivante. Les paragraphes de ces ecrans se bornent a la

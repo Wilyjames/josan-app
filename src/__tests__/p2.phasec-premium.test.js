@@ -613,6 +613,94 @@ describe("UNIT · le téléphone : une colonne, des actions au pouce, des zones 
   });
 });
 
+describe("UNIT · les lignes qu on clique répondent, dans LES DEUX thèmes", () => {
+  // CE QUE CE BLOC GARDE, ET IL L A DÉJÀ ATTRAPÉ UNE FOIS. Un survol écrit
+  // pour le thème clair ne vaut RIEN en sombre dès qu une règle
+  // `[data-theme=dark] .x` de même poids est écrite plus bas : la cascade
+  // rend alors au survol exactement le fond du repos. La sonde l a mesuré
+  // sur les cinq lignes de ce lot avant que la règle sombre du survol
+  // n existe. Un banc qui ne mesurerait qu un seul thème serait vert.
+  const LIGNES = [["akt", "akt-d-btn"], ["dka", "dka-v-btn"], ["ckl", "ckl-v-btn"],
+    ["ckl", "ckl-mehr"], ["kvb", "kvb-tag"]];
+
+  it("le survol DIFFÈRE du repos sur chaque ligne, en clair comme en sombre", () => {
+    const muettes = [];
+    for (const thema of THEMEN) {
+      for (const [p, cl] of LIGNES) {
+        const repos = fondVon(mes(thema, 1280, ...VOILE, el("div", p), el("button", cl)), thema);
+        const survol = fondVon(mes(thema, 1280, ...VOILE, el("div", p), elE("button", ["hover"], cl)), thema);
+        if (repos === survol) muettes.push("." + cl + " (" + thema + ") : " + repos);
+      }
+    }
+    expect(muettes, "une ligne cliquable ne répond pas au survol").toEqual([]);
+  });
+
+  it("la même grammaire pour les cinq : en creux au repos, à la surface au survol", () => {
+    for (const thema of THEMEN) {
+      for (const [p, cl] of LIGNES) {
+        const repos = fondVon(mes(thema, 1280, ...VOILE, el("div", p), el("button", cl)), thema);
+        const survol = fondVon(mes(thema, 1280, ...VOILE, el("div", p), elE("button", ["hover"], cl)), thema);
+        expect(repos, "." + cl + " au repos (" + thema + ")").toBe(jeton("--flaeche-tief", thema));
+        expect(survol, "." + cl + " au survol (" + thema + ")").toBe(jeton("--flaeche", thema));
+      }
+    }
+  });
+
+  it("chaque ligne tient 4,5:1 au repos ET au survol", () => {
+    const faibles = [];
+    for (const thema of THEMEN) {
+      for (const [p, cl] of LIGNES) {
+        const m = mes(thema, 1280, ...VOILE, el("div", p), el("button", cl));
+        const encre = rendu(m, "color", thema);
+        for (const fondNom of ["--flaeche-tief", "--flaeche", "--akzent-weich"]) {
+          const k = kontrast(encre, jeton(fondNom, thema));
+          if (k < 4.5) faibles.push("." + cl + " sur " + fondNom + " " + thema + " : " + k.toFixed(2));
+        }
+      }
+    }
+    expect(faibles).toEqual([]);
+  });
+
+  it("la ligne CHOISIE porte son accent sur son liseret et son fond, jamais sur son texte seul", () => {
+    // Charte 4B point 6 : un état ne se lit pas dans une teinte de police.
+    for (const thema of THEMEN) {
+      const cas = [
+        [mes(thema, 1280, ...VOILE, el("div", "dka"), el("li", "dka-version", "aktuell"), el("button", "dka-v-btn")),
+          ".dka-version.aktuell .dka-v-btn"],
+        [mes(thema, 1280, ...VOILE, el("div", "kvb"), el("button", "kvb-tag", "aktiv")), ".kvb-tag.aktiv"],
+        [mes(thema, 1280, el("div", "kst"), el("div", "kst-liste"), el("button", "kst-zeile", "kst-aktiv")), ".kst-zeile.kst-aktiv"],
+      ];
+      for (const [m, nom] of cas) {
+        expect(fondVon(m, thema), nom + " (" + thema + ") : pas de fond d accent")
+          .toBe(jeton("--akzent-weich", thema));
+        expect(rendu(m, "border-color", thema), nom + " : pas de liseret d accent")
+          .toBe(jeton("--akzent", thema));
+        // L encre reste l encre : l état est dans la boîte, pas dans le mot.
+        expect(rendu(m, "color", thema), nom + " : l état se lit dans la couleur du texte")
+          .toBe(jeton("--tinte", thema));
+      }
+    }
+  });
+
+  it("chaque ligne porte un anneau de focus et atteint le pouce", () => {
+    for (const [p, cl] of LIGNES) {
+      const f = mes("hell", 1280, ...VOILE, el("div", p), elE("button", ["focus-visible"], cl));
+      expect(R.wert(f, "outline", "hell"), "." + cl + " : aucun anneau").toMatch(/2px\s+solid/);
+      const m = mes("hell", 375, ...VOILE, el("div", p), el("button", cl));
+      expect(R.px(m, "min-height", "hell"), "." + cl + " : sous le pouce").toBeGreaterThanOrEqual(44);
+    }
+  });
+
+  it("TÉMOIN POSITIF — le détecteur de survol muet sait dire non", () => {
+    // Un élément sans règle de survol rend le même fond dans les deux cas :
+    // c est exactement ce que le contrôle ci-dessus refuse, et voici la
+    // preuve qu il sait le voir.
+    const repos = fondVon(mes("hell", 1280, ...VOILE, el("div", "akt"), el("span", "akt-klein")), "hell");
+    const survol = fondVon(mes("hell", 1280, ...VOILE, el("div", "akt"), elE("span", ["hover"], "akt-klein")), "hell");
+    expect(repos).toBe(survol);
+  });
+});
+
 describe("UNIT · l ordinateur : une largeur de lecture, une densité choisie", () => {
   it("les paragraphes de ces écrans se bornent à la mesure de lecture", () => {
     const lese = R.jeton("--lese", "hell");
