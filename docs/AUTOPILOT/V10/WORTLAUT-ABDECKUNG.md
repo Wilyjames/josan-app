@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-30 01:16.
+Compile le 2026-09-30 01:30.
 
 ## Le compte
 
 235 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 209 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 21 n'en portent AUCUNE : la
+autres, 210 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 20 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -20,7 +20,6 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 221 : LES DEUX MONDES AU MÊME NIVEAU, TOUJOURS, ET À TOUS LES ÉTAGES.
 222 : LE LOHN-MANAGER RÉAJUSTE LES HEURES DE TOUT LE MONDE, ET TOUT ÉCART
 225 : LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE
-228 : LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA.
 230 : LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION
 231 : LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que
 232 : LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST
@@ -267,7 +266,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 225 | LES STAMMDATEN DE PRODUCTION : LE BLOC FAIT FOI, LES DIX DE LA TABLE | — | 0 | — |
 | 226 | UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce | — | 2 | — |
 | 227 | UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que | — | 5 | — |
-| 228 | LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. | — | 0 | — |
+| 228 | LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA. | — | 3 | — |
 | 229 | LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À | — | 4 | — |
 | 230 | LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION | — | 0 | — |
 | 231 | LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que | — | 0 | — |
