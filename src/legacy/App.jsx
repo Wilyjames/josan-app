@@ -2325,7 +2325,13 @@ export default function App({account,onSignOut}={}){
   const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
-    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek};
+    brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,
+    // Z4 (clause 226) — LE CONSTAT ET LA PROMESSE DESCENDENT ENFIN. La
+    // Zeiterfassung recompose son Zeitbefund depuis QUATRE magasins ; sans ces
+    // deux-là elle n'en voit que deux, et écrit « nicht gemessen » sur les
+    // colonnes qu'elle ne peut pas lire. `null` tant que la vague de
+    // chargement n'a pas rendu — jamais `{}`.
+    durchfuehrung,conf2};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -3359,6 +3365,38 @@ function Dispo(props){
     setOpenGrp((NAVG.find(g=>g[1].some(it=>it[0]===d))||NAVG[0]||["",[]])[0]);}
   },[drole,(props.droleList||[]).join("|")]);
   const week=data.weeks[wi];
+  // ============================================================
+  //  29.09.2026 · Z4 (clause 226) — LE VOLET DE L'ENTRÉE « DURCHFÜHRUNG ».
+  //
+  //  Le board reste le DÉFAUT, et il n'est ni retiré ni renommé (menus sacrés,
+  //  n°60) : personne ne perd son geste en ouvrant l'écran. La Zeiterfassung
+  //  s'ouvre à côté, dans le même écran, comme le calendrier du bureau s'ouvre
+  //  à côté de la saisie jour par jour (update 17 bis).
+  // ============================================================
+  const[dfVolet,setDfVolet]=useState("board");
+  const[abwVolet,setAbwVolet]=useState("uebersicht");
+  // ============================================================
+  //  LE FIL DE KLÄRUNG S'OUVRE OÙ IL VIT, ET PAS AILLEURS.
+  //
+  //  La Zeiterfassung MONTRE les questions et les réponses dans la case, avec
+  //  leur statut, et remet la référence à son hôte : poser une question ou y
+  //  répondre reste chez `modules/ln/klaerung.js`, sinon ce serait une seconde
+  //  vérité pour un seul fil (rapport Z2, point 3).
+  //
+  //  CE QUE CE CHEMIN NE FAIT PAS ENCORE, ET IL LE DIT. `lnZiel` vise un
+  //  Leistungsnachweis par sa clé (`{key,weekTag,t}`, S-082) ; un fil de
+  //  Klärung n'en est pas un, et il n'existe aujourd'hui aucun ciblage pour
+  //  lui. On ouvre donc l'écran QUI LE PORTE et on nomme à voix haute la
+  //  personne et le jour qu'on y cherche — plutôt que de promettre un saut qui
+  //  n'aurait pas lieu, et de laisser quelqu'un chercher en silence.
+  // ============================================================
+  const zbKlaerungOeffnen=(ref)=>{
+    const nom=(ref&&clean(ref.name))||"";
+    const jour=(ref&&String(ref.tag||"").slice(0,10))||"";
+    go("ln");
+    if(nom||jour)props.toast&&props.toast(
+      `${tt("Klärung im LN-Management")}${nom?" · "+nom:""}${jour?" · "+jour:""}`,"info");
+  };
   // Badge « Anträge » : Tausch/Vorschuss ont leur propre section (P5) ; Lohn ne
   // traite que celle-ci → son badge legacy (Urlaub/Krank) reste à 0.
   const seesAntrag=(a)=>{
@@ -4010,9 +4048,31 @@ function Dispo(props){
             domaine `durchfuehrung` (Stammdaten → Schreibrechte), comme le
             board Unbestaetigt depuis S38 : sans ce fil, la Geschäftsführung
             ouvrait le domaine au Lohn et l'écran n'en savait rien. */}
-        {view==="durchfuehrung"&&(week?<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
-          ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
-          schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>:<KeineWoche go={go}/>)}
+        {/* ============================================================
+            29.09.2026 · Z4, CLAUSE 226 — L'ENTRÉE « DURCHFÜHRUNG » PORTE LA
+            ZEITERFASSUNG. Deux volets dans le MÊME écran : le board (défaut,
+            inchangé) et la saisie des heures. Rien n'est retiré, rien n'est
+            renommé — l'entrée de menu reste « Durchführung » (n°60).
+            ============================================================ */}
+        {view==="durchfuehrung"&&(week?<>
+          <div className="seg no-print" data-anker="df-volet" role="tablist"
+            aria-label={tt("Ansicht der Durchführung")} style={{marginBottom:10}}>
+            <button role="tab" aria-selected={dfVolet==="board"} data-anker="df-volet-board"
+              className={dfVolet==="board"?"on":""}
+              onClick={()=>setDfVolet("board")}>✅ {tt("Durchführungs-Board")}</button>
+            <button role="tab" aria-selected={dfVolet==="zeit"} data-anker="df-volet-zeit"
+              className={dfVolet==="zeit"?"on":""}
+              onClick={()=>setDfVolet("zeit")}>🕐 {tt("Zeiterfassung")}</button>
+          </div>
+          {dfVolet==="board"&&<DurchfuehrungBoard week={week} data={data} drole={drole} toast={props.toast}
+            ist={props.ist} anwesen={props.anwesen} setIst={props.setIst} setAnwesen={props.setAnwesen} mutiereAnwesen={props.mutiereAnwesen}
+            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
+          {dfVolet==="zeit"&&<Zeiterfassung week={week} sicht="durchfuehrung"
+            drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+            anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            onKlaerung={zbKlaerungOeffnen}/>}
+        </>:<KeineWoche go={go}/>)}
         {/* ============================================================
             04.09.2026, ronde ABC (liste A ①, S61) — LE FIL DE CHANTIER AVAIT
             UN SEUL CÔTÉ. Le Mitarbeiter ouvrait le fil de sa Schicht
@@ -4069,9 +4129,32 @@ function Dispo(props){
             nicht verfügbar), périodes von–bis, « heute abwesend » en tête. */}
         {/* n°213 : la porte du « nachreichen » a besoin de l'ECRIVAIN unique de
             state:antraege — `setAntraege` (n°119 : il rend son verdict). */}
-        {view==="abwesenheiten"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}
-          setAntraege={props.setAntraege} toast={props.toast}
-          drole={drole} akteur={DROLE_LABEL[drole]||"Einsatzleitung"}/>}
+        {view==="abwesenheiten"&&<>
+          {/* ============================================================
+              29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, ICI AUSSI.
+              L'Übersicht des absences reste le volet par DÉFAUT et n'est ni
+              retirée ni renommée (n°60). À côté d'elle, la Zeiterfassung
+              montre la semaine par la porte `lohn` : c'est là qu'une absence
+              se pose sur une période, et qu'un jour sans constat se voit.
+              ============================================================ */}
+          <div className="seg no-print" data-anker="abw-volet" role="tablist"
+            aria-label={tt("Ansicht der Abwesenheiten")} style={{marginBottom:10}}>
+            <button role="tab" aria-selected={abwVolet==="uebersicht"} data-anker="abw-volet-uebersicht"
+              className={abwVolet==="uebersicht"?"on":""}
+              onClick={()=>setAbwVolet("uebersicht")}>👥 {tt("Übersicht")}</button>
+            <button role="tab" aria-selected={abwVolet==="zeit"} data-anker="abw-volet-zeit"
+              className={abwVolet==="zeit"?"on":""}
+              onClick={()=>setAbwVolet("zeit")}>🕐 {tt("Zeiterfassung")}</button>
+          </div>
+          {abwVolet==="uebersicht"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}
+            setAntraege={props.setAntraege} toast={props.toast}
+            drole={drole} akteur={DROLE_LABEL[drole]||"Einsatzleitung"}/>}
+          {abwVolet==="zeit"&&(week?<Zeiterfassung week={week} sicht="lohn" drole={drole}
+            schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+            anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
+            antraege={props.antraege} conf={props.conf2} toast={props.toast}
+            onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
+        </>}
         {view==="lohn"&&<LohnView {...props}/>}
         {view==="lohnmonat"&&<LohnMonatView {...props}/>}
         {view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}
@@ -11742,7 +11825,12 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien){
   const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }
-function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole}){
+// 29.09.2026 · Z4 (clause 226) — `anwesen`, `durchfuehrung` et `conf2`
+// entrent dans la signature : la Zeiterfassung recompose son Zeitbefund
+// depuis QUATRE magasins, et cet écran n'en passait que deux. Ils arrivent
+// par `{...props}`, ils ne sont donc demandés à personne de plus.
+function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,
+  anwesen=null,durchfuehrung=null,conf2=null}){
   // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
   // que la Verwaltung n'a pas validé la situation. » (voir JOSAN-P1-047)
   const vwLohn=useVerwaltung();
@@ -11790,6 +11878,27 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const months=useMemo(()=>monatsLeiste(lohnMonateMitDaten,new Date()),[lohnMonateMitDaten]);
   const[mk,setMk]=useState(()=>{const c=monthKey(new Date());return lohnMonateMitDaten.includes(c)?c:(lohnMonateMitDaten[lohnMonateMitDaten.length-1]||c);});
   useEffect(()=>{if(months.length&&!months.includes(mk))setMk(months[months.length-1]);},[months.join("|")]);
+  // ============================================================
+  //  29.09.2026 · Z4 — LES SEMAINES QUI TOUCHENT LE MOIS AFFICHÉ.
+  //
+  //  Un mois de paie ne commence pas un lundi : ses bords tombent au milieu de
+  //  deux semaines, et la Zeiterfassung doit recevoir les DEUX pour ne pas
+  //  perdre le 1er et le 31. Le filtre du mois, lui, est fait par l'écran
+  //  (prop `monat`) — on lui donne la matière, pas une sélection déjà faite.
+  //
+  //  `null` QUAND AUCUNE SEMAINE NE TOUCHE CE MOIS, jamais `[]` : `[]` se
+  //  lirait « ce mois est vide », alors que la vérité est « le plan n'en
+  //  porte rien ». L'écran écrit « nicht gemessen », et c'est exact.
+  // ============================================================
+  const zeitWochen=useMemo(()=>{
+    const alle=(data&&Array.isArray(data.weeks))?data.weeks:null;
+    if(!alle||!alle.length)return null;
+    const treffer=alle.filter(w=>{
+      if(!w||!w.monday)return false;
+      for(let i=0;i<7;i++){const d=dayDate(w.monday,i);if(d&&monthKey(d)===mk)return true;}
+      return false;});
+    return treffer.length?treffer:null;
+  },[data,mk]);
   const[open,setOpen]=useState({});
   const[selMa,setSelMa]=useState(sd.mitarbeiter[0]?.name||"");
   // Bloc 11 (mission 48) : recherche globale par Mitarbeiter — aussi ici.
@@ -12124,7 +12233,13 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       <div className="seg2">
         <button className={seg==="alle"?"on":""} onClick={()=>setSeg("alle")}>{tt("Alle Mitarbeiter")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Mitarbeiter-Verlauf")}</button>
-        <button className={seg==="regeln"?"on":""} onClick={()=>setSeg("regeln")}>{tt("Zuschläge & Feiertage")}</button></div>
+        <button className={seg==="regeln"?"on":""} onClick={()=>setSeg("regeln")}>{tt("Zuschläge & Feiertage")}</button>
+        {/* 29.09.2026 · Z4, clause 226 — LE LOHN-MONAT OUVRE LE MÊME ÉCRAN.
+            Un onglet de plus, aucun de retiré : la paie saisissait ses heures
+            par sa propre porte, elle les saisit maintenant par celle du
+            Zeitbefund, avec la vue `lohn` et le mois affiché. */}
+        <button className={seg==="zeit"?"on":""} data-anker="lm-volet-zeit"
+          onClick={()=>setSeg("zeit")}>🕐 {tt("Zeiterfassung")}</button></div>
       {seg!=="regeln"&&mp}
       {seg==="alle"&&<label className="chk" style={{whiteSpace:"nowrap"}}>
         <input type="checkbox" checked={nurOk} onChange={e=>setNurOk(e.target.checked)}/>{tt("nur Erfolgreich / Ausfall bezahlt")}</label>}
@@ -12358,6 +12473,19 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<ZuschlagConfig sd={sd} setStammdaten={setStammdaten}/>}
+    {/* ============================================================
+        29.09.2026 · Z4, CLAUSE 226 — LA MÊME DONNÉE, LA PORTE `lohn`.
+        Le mois affiché commande : `wochen` porte les semaines qui le
+        touchent, `monat` le filtre et commande la clôture. `null` quand
+        aucune semaine ne le touche — l'écran écrit alors « nicht gemessen »
+        au lieu d'une grille vide qui se lirait « rien à saisir ».
+        ============================================================ */}
+    {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn"
+      drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
+      anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
+      durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
+      antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
+      toast={toast}/>}
   </div>);
 }
 
@@ -14548,7 +14676,11 @@ function MaGrosseWarnung({data,name,me}){
   </div>);
 }
 
-function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs}){
+function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,
+  // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
+  // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
+  // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
+  durchfuehrung=null,conf2=null}){
   const[tab,setTab]=useState("plan");
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
@@ -14846,7 +14978,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
-        anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}/>}
+        anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
+        antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2}/>}
       {tab==="stunden"&&<MaStunden data={data} name={name}/>}
       {tab==="chat"&&<MaChat data={data} name={name} me={me} msgs={msgs} setMsgs={setMsgs} toast={toast} viewAs={viewAs} nurLesen={nurLesen}/>}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
@@ -15226,7 +15359,9 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
 }
 
 // ---------- MA · PLAN ----------
-function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false}){
+function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs,setMsgs,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,mutiereAnwesen,schichtZiel,nurLesen=false,
+  // Z4 (clause 226) — les trois magasins qui manquaient a la vue sakra.
+  antraege=null,durchfuehrung=null,conf2=null}){
   // n°303 · Wortlaut 162 — l'onglet Plan portait 17 boutons ARMÉS et aucun
   // `disabled` (recensement du 20.08). Ils deviennent inertes ; la semaine,
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
@@ -15363,6 +15498,29 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   // `name` des Stammdaten (brut). Le banc n'aurait pas suffi — c'est le
   // rejeu à l'écran qui a montré que la famille n'était pas refermée.
   const eins=useMemo(()=>all.filter(e=>gleicherName(e.name,name)),[all,name]);
+  // ============================================================
+  //  29.09.2026 · Z4 — SUIS-JE SAKRA AUJOURD'HUI, ET SUR QUEL CHANTIER ?
+  //
+  //  La vue `sakra` de la Zeiterfassung a besoin des DEUX bornes de la clause
+  //  226 : le jour même, et sa propre équipe. On ne les DEVINE pas — on les
+  //  lit dans le plan, par `sakraOf`, qui est l'autorité de la maison sur
+  //  « qui tient le poste » (et qui sait déjà qu'un Sakra malade ne le tient
+  //  plus, n°341). `null` quand l'homme n'a pas de Schicht aujourd'hui ou
+  //  qu'il n'y est pas Sakra : l'écran ne se monte alors pas du tout, plutôt
+  //  que de se monter vide et de laisser croire qu'il n'y a personne.
+  // ============================================================
+  const sakraHeute=useMemo(()=>{
+    if(!week||!week.monday)return null;
+    const jetzt=new Date();
+    for(const e of eins){
+      const dd=dayDate(week.monday,e.tag);
+      if(!dd||dd.toDateString()!==jetzt.toDateString())continue;
+      const sak=sakraOf(week,e.block,e.tag,data.stammdaten,all);
+      if(!sak||!gleicherName(sak.name,name))continue;
+      return{tag:isoDay(dd),baustelle:clean(e.baustelle)||""};
+    }
+    return null;
+  },[week,eins,all,name,data]);
   // P2 : Bestätigung tri-état versionnée — remplace l'ancien bouton
   // « Wochenplan bestätigen » (state:conf reste la projection semaine :
   // l'entrée n'existe que si TOUTES les Schichten sont vertes).
@@ -15466,6 +15624,25 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
       <span className="ma-hsum">{eins.length} {tt("Einsätze ·")} {fmtH(total)} h</span></div>
+    {/* ============================================================
+        29.09.2026 · Z4, CLAUSE 226 — LA MAPPE DU SAKRA REÇOIT LA VUE DU JOUR.
+        « Le Sakra signale pour sa propre équipe et le jour même » : la vue
+        `sakra` de la Zeiterfassung borne l'écran à ces deux-là, et se TAIT en
+        nommant son obstacle quand l'équipe ou le jour manque, au lieu de
+        montrer la journée d'un autre. Le bloc « Team melden » des cartes ci-
+        dessous n'est PAS retiré : c'est le geste que l'homme connaît.
+        `eigenesTeam` = le chantier de SA Schicht d'aujourd'hui — pas de
+        Schicht aujourd'hui, pas d'équipe, et l'écran le dit lui-même.
+        ============================================================ */}
+    {sakraHeute&&<div className="uk-karte no-print" data-anker="ma-sakra-zeit" style={{marginBottom:10}}>
+      <Zeiterfassung week={week} sicht="sakra" heute={sakraHeute.tag}
+        eigenesTeam={sakraHeute.baustelle} drole="mitarbeiter"
+        schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+        anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
+        durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
+        antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
+        toast={toast}/>
+    </div>}
     {next&&(()=>{const diff=next.start-now;
       // ============================================================
       //  Test final 09.08 · S-077 (montage) — « IN 2 TAGEN » ET « In 3 Tagen »

@@ -50,6 +50,12 @@ export default {
     "von Hand erfasst": "saisi à la main",
     "geklickt": "cliqué",
     "Art der Erfassung": "Type de saisie",
+    // 29.09.2026 — Z4 de la phase C bis (clause 226) : les deux volets
+    // qui ouvrent la Zeiterfassung, et le renvoi vers le fil de Klärung.
+    "Ansicht der Durchführung": "Vue de l'exécution",
+    "Durchführungs-Board": "Tableau de l'exécution",
+    "Ansicht der Abwesenheiten": "Vue des absences",
+    "Klärung im LN-Management": "Clarification dans le LN-Management",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -8162,6 +8168,12 @@ export default {
     "von Hand erfasst": "entered by hand",
     "geklickt": "clicked",
     "Art der Erfassung": "Type of entry",
+    // 29.09.2026 — Z4 de la phase C bis (clause 226) : les deux volets
+    // qui ouvrent la Zeiterfassung, et le renvoi vers le fil de Klärung.
+    "Ansicht der Durchführung": "Execution view",
+    "Durchführungs-Board": "Execution board",
+    "Ansicht der Abwesenheiten": "Absences view",
+    "Klärung im LN-Management": "Clarification in LN management",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -16265,6 +16277,12 @@ export default {
     "von Hand erfasst": "elle girildi",
     "geklickt": "tıklandı",
     "Art der Erfassung": "Giriş türü",
+    // 29.09.2026 — Z4 de la phase C bis (clause 226) : les deux volets
+    // qui ouvrent la Zeiterfassung, et le renvoi vers le fil de Klärung.
+    "Ansicht der Durchführung": "Uygulama görünümü",
+    "Durchführungs-Board": "Uygulama panosu",
+    "Ansicht der Abwesenheiten": "Devamsızlık görünümü",
+    "Klärung im LN-Management": "LN yönetiminde açıklama",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -24368,6 +24386,12 @@ export default {
     "von Hand erfasst": "wprowadzony ręcznie",
     "geklickt": "kliknięty",
     "Art der Erfassung": "Rodzaj wprowadzania",
+    // 29.09.2026 — Z4 de la phase C bis (clause 226) : les deux volets
+    // qui ouvrent la Zeiterfassung, et le renvoi vers le fil de Klärung.
+    "Ansicht der Durchführung": "Widok realizacji",
+    "Durchführungs-Board": "Tablica realizacji",
+    "Ansicht der Abwesenheiten": "Widok nieobecności",
+    "Klärung im LN-Management": "Wyjaśnienie w zarządzaniu LN",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
@@ -32478,6 +32502,12 @@ export default {
     "von Hand erfasst": "introdus manual",
     "geklickt": "clicat",
     "Art der Erfassung": "Tipul înregistrării",
+    // 29.09.2026 — Z4 de la phase C bis (clause 226) : les deux volets
+    // qui ouvrent la Zeiterfassung, et le renvoi vers le fil de Klärung.
+    "Ansicht der Durchführung": "Vizualizarea execuției",
+    "Durchführungs-Board": "Panoul de execuție",
+    "Ansicht der Abwesenheiten": "Vizualizarea absențelor",
+    "Klärung im LN-Management": "Clarificare în managementul LN",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
