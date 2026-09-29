@@ -22,7 +22,7 @@ export {
   AUFGABE_URTEIL, urteilRolle, melderDerErledigung, poseurIstTraeger,
   aufgabeStatusFehler,
   erinnerungsId, erinnerungsFaellige, aufgabenErinnerungen,
-  AUFGABE_FILTER, BEFEHLE, befehlsNutzlast, FILTER_KEY,
+  AUFGABE_FILTER, FILTER_SCHALTER, FILTER_TEXT, BEFEHLE, befehlsNutzlast, FILTER_KEY,
   filterLesen, filterSchreiben, aufgabenFiltern,
 } from "./aufgabe.js";
 export {

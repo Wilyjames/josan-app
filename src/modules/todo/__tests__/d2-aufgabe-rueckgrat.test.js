@@ -24,7 +24,7 @@ import {
   AUFGABE_FELDER_NEU, nachweisPflichtig, abhaengigkeit,
   AUFGABE_URTEIL, urteilRolle, melderDerErledigung, poseurIstTraeger,
   aufgabeStatusFehler, erinnerungsId, erinnerungsFaellige, aufgabenErinnerungen,
-  AUFGABE_FILTER, BEFEHLE, befehlsNutzlast, FILTER_KEY,
+  AUFGABE_FILTER, FILTER_SCHALTER, FILTER_TEXT, BEFEHLE, befehlsNutzlast, FILTER_KEY,
   filterLesen, filterSchreiben, aufgabenFiltern,
 } from "../aufgabe.js";
 import { deadlineTag } from "../logic.js";
@@ -349,6 +349,21 @@ describe("⑥ les filtres du panneau", () => {
   it("les six sont ceux du concept, pas un de plus", () => {
     expect(AUFGABE_FILTER.map((f) => f.id))
       .toEqual(["meine", "ueberfaellig", "blockiert", "zu_pruefen", "baustelle", "verantwortlich"]);
+  });
+
+  it("QUATRE SE COCHENT, DEUX SE TAPENT — et l'écran doit le savoir", () => {
+    expect(FILTER_SCHALTER).toEqual(["meine", "ueberfaellig", "blockiert", "zu_pruefen"]);
+    expect(FILTER_TEXT).toEqual(["baustelle", "verantwortlich"]);
+  });
+
+  it("UNE BASCULE RANGÉE DANS UN FILTRE DE TEXTE NE VIDE PAS LA LISTE", () => {
+    // Le tort, mesuré sur le premier jet de l'écran : les deux filtres de
+    // texte étaient rendus en chips, `wahl.baustelle` valait `true`, et le
+    // filtre cherchait les chantiers contenant « true ». Zéro résultat, et
+    // aucune erreur pour le dire.
+    expect(aufgabenFiltern(welt, { baustelle: true }, { now: HEUTE })).toHaveLength(4);
+    expect(aufgabenFiltern(welt, { verantwortlich: true }, { now: HEUTE })).toHaveLength(4);
+    expect(aufgabenFiltern(welt, { suche: true }, { now: HEUTE })).toHaveLength(4);
   });
 
   it("« à moi » lit le rôle ET le compte", () => {

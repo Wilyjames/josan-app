@@ -217,9 +217,12 @@ describe("② deux ouvertures, un rappel", () => {
     const t = await faellig();
     await todoRepository.aufgabeErinnerungenSenden({ drole: POSEUR, now: JETZT });
     await expect(todoRepository.aufgabeErinnerungenZuruecknehmen({ aufgabeId: t.id, drole: POSEUR }))
-      .rejects.toThrow(/Grund der Rücknahme ist Pflicht/);
+      .rejects.toThrow(/Grund ist Pflicht/);
     await todoRepository.aufgabeErinnerungenZuruecknehmen({ aufgabeId: t.id, drole: POSEUR,
       grund: "Die Frist wurde verschoben." });
+    // UN SECOND CLIC LE DIT, il n'annonce pas un succès pour rien.
+    await expect(todoRepository.aufgabeErinnerungenZuruecknehmen({ aufgabeId: t.id, drole: POSEUR,
+      grund: "Nochmal." })).rejects.toThrow(/keine Erinnerung offen/);
     const bleibt = (await notificationsRepository.list({ art: "dispo", drole: TRAEGER }))
       .filter((n) => n.id === erinnerungsId(t.id));
     expect(bleibt).toEqual([]);
@@ -266,6 +269,22 @@ describe("③ le panneau rend la même tâche et la même histoire pour les troi
     }
     for (const f of ["meine", "ueberfaellig", "blockiert", "zu_pruefen", "baustelle", "verantwortlich"])
       expect(html).toContain(`data-anker="aufgabe-panel-filter-${f}"`);
+  });
+
+  it("LES DEUX FILTRES DE TEXTE SONT DES CHAMPS, pas des bascules", async () => {
+    await ausBericht();
+    const todos = (await koordinationRepository.uebersicht()).todos;
+    const html = rendern({ todos, profil: POSEUR });
+    for (const f of ["baustelle", "verantwortlich"]) {
+      const zone = new RegExp(`<label[^>]*data-anker="aufgabe-panel-filter-${f}"[^>]*>`).exec(html);
+      expect(zone, `« ${f} » est rendu en bascule : il chercherait un chantier nommé « true »`)
+        .toBeTruthy();
+    }
+    for (const f of ["meine", "ueberfaellig", "blockiert", "zu_pruefen"]) {
+      const zone = new RegExp(`<button[^>]*data-anker="aufgabe-panel-filter-${f}"[^>]*>`).exec(html);
+      expect(zone, `« ${f} » n'est pas un interrupteur`).toBeTruthy();
+      expect(zone[0]).toContain('aria-pressed');
+    }
   });
 
   it("LES TROIS PROFILS voient la même tâche, la même source et le même historique", async () => {

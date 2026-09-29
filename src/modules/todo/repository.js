@@ -134,9 +134,15 @@ export const todoRepository = {
       throw new Error("Keine Schreibrechte für Aufgaben & Berichte");
     const ziel = clean(aufgabeId);
     if (!ziel) throw new Error("Aufgabe nicht gefunden");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?");
     const motiv = clean(grund);
-    if (!motiv) throw new Error("Grund der Rücknahme ist Pflicht");
     const buch = { ...(await sGet(ERINNERUNG_KEY, null) || {}) };
+    // UN SECOND CLIC N'EST PAS UNE SECONDE RÉTRACTATION. Le registre est relu
+    // ICI, après la garde : si la relance a déjà été retirée, la porte le DIT
+    // au lieu d'annoncer un succès pour un geste qui n'a rien fait — c'est le
+    // tort que `todoLoeschen` a payé le 02.09 (« supprimer une Aufgabe qui
+    // n'existe pas répond "fait", et sans aucune trace »).
+    if (!(ziel in buch)) throw new Error("Für diese Aufgabe steht keine Erinnerung offen");
     delete buch[ziel];
     await sSet(ERINNERUNG_KEY, buch);
     try { await notificationsRepository.zurueckziehen(erinnerungsId(ziel)); }

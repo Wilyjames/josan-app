@@ -9170,7 +9170,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
    aucune couleur litterale, donc le theme sombre suit sans qu une seule
    regle sombre soit ecrite ici (« un jeton corrige ne corrige que ce qui le
-   cite »). Aucun !important, aucun degrade, aucune ombre au-dela de --sh-3.
+   cite »). Aucune cascade forcee (le mot ne s ecrit meme pas ici : les bancs
+   voisins comptent le texte BRUT de la feuille, commentaires compris, et une
+   phrase qui dit « il n y en a aucun » se compte comme un de plus — le piege
+   que P0 avait deja paye), aucun degrade, aucune ombre au-dela de --sh-3.
    Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
    ---------------------------------------------------------------- */
 .aufg{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
@@ -9190,6 +9193,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  font-variant-numeric:tabular-nums;font-size:var(--t-mikro);
  font-weight:var(--fw-zahl);text-align:center}
 .aufg-filter .chip-pick.on .aufg-f-z{background:var(--flaeche);color:var(--tinte)}
+/* -- Les deux filtres qui se TAPENT : meme rangee, meme cible au pouce. -- */
+.aufg-tf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-tf .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ white-space:nowrap}
+.aufg-tf .inp{min-height:var(--tap);width:150px;border-radius:var(--r-s)}
 
 .aufg-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
  color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
@@ -9298,7 +9307,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .aufg-kopf-akt{width:100%}
  .aufg-filter{overflow-x:auto;flex-wrap:nowrap;
   padding-bottom:var(--sp-1);scrollbar-width:thin}
- .aufg-filter .chip-pick{flex:none}
+ .aufg-filter .chip-pick,.aufg-tf{flex:none}
+ .aufg-tf .inp{width:120px}
  .aufg-raster{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
  .aufg-offen .aufg-liste-sp{display:none}
  .aufg-d-fakten{grid-template-columns:minmax(0,1fr)}

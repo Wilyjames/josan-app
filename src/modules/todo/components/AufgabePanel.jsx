@@ -57,7 +57,7 @@ import {
 // vivent dans `aufgabe.js` : un banc doit pouvoir les jouer sans rendre un
 // seul pixel, et l'écran ne doit pouvoir recopier aucune règle.
 import {
-  AUFGABE_FILTER, BEFEHLE, befehlsNutzlast, filterLesen, filterSchreiben,
+  AUFGABE_FILTER, FILTER_SCHALTER, BEFEHLE, befehlsNutzlast, filterLesen, filterSchreiben,
   aufgabenFiltern, aufgabeStatusFehler, aufgabeQuelle,
   aufgabeAnlagen, abhaengigkeit, nachweisPflichtig, urteilRolle,
 } from "../aufgabe.js";
@@ -377,11 +377,13 @@ export default function AufgabePanel({
     () => todosSortiert(aufgabenFiltern(alle, { ...wahl, suche }, { rolle: profil, id: kontoId, now })),
     [alle, wahl, suche, profil, kontoId, now]);
 
+  // LE COMPTE NE VAUT QUE POUR LES INTERRUPTEURS. Un filtre de TEXTE n'a pas
+  // de compte tant que personne n'a tapé : afficher le total du lot à côté de
+  // « Baustelle » ferait croire que tout le lot porte un chantier.
   const zaehler = useMemo(() => {
     const z = {};
-    for (const f of AUFGABE_FILTER) {
-      z[f.id] = aufgabenFiltern(alle, { [f.id]: f.id === "baustelle" || f.id === "verantwortlich" ? "" : true },
-        { rolle: profil, id: kontoId, now }).length;
+    for (const id of FILTER_SCHALTER) {
+      z[id] = aufgabenFiltern(alle, { [id]: true }, { rolle: profil, id: kontoId, now }).length;
     }
     return z;
   }, [alle, profil, kontoId, now]);
@@ -392,6 +394,15 @@ export default function AufgabePanel({
   const umschalten = useCallback((id) => {
     setWahl((w) => {
       const neu = { ...w, [id]: !w[id] };
+      filterSchreiben(neu);
+      return neu;
+    });
+  }, []);
+
+  /** Un filtre de TEXTE : ce qui est tapé est enregistré tel quel. */
+  const textFilter = useCallback((id, wert) => {
+    setWahl((w) => {
+      const neu = { ...w, [id]: String(wert || "") };
       filterSchreiben(neu);
       return neu;
     });
@@ -453,20 +464,37 @@ export default function AufgabePanel({
       </header>
 
       <nav className="aufg-filter" aria-label={tt("Aufgaben filtern")} data-anker="aufgabe-panel-filter">
-        {AUFGABE_FILTER.map((f) => (
-          <button
-            key={f.id}
-            type="button"
-            className={`chip-pick${wahl[f.id] ? " on" : ""}`}
-            data-anker={`aufgabe-panel-filter-${f.id}`}
-            aria-pressed={!!wahl[f.id]}
-            onClick={() => umschalten(f.id)}
-            title={tt("Dieser Filter bleibt auf diesem Gerät gespeichert.")}
-          >
-            <span>{tt(f.label)}</span>
-            <span className="aufg-f-z">{zaehler[f.id]}</span>
-          </button>
-        ))}
+        {AUFGABE_FILTER.map((f) => (f.art === "schalter"
+          ? (
+            <button
+              key={f.id}
+              type="button"
+              className={`chip-pick${wahl[f.id] ? " on" : ""}`}
+              data-anker={`aufgabe-panel-filter-${f.id}`}
+              aria-pressed={!!wahl[f.id]}
+              onClick={() => umschalten(f.id)}
+              title={tt("Dieser Filter bleibt auf diesem Gerät gespeichert.")}
+            >
+              <span>{tt(f.label)}</span>
+              <span className="aufg-f-z">{zaehler[f.id]}</span>
+            </button>
+          )
+          : (
+            // UN FILTRE DE TEXTE SE TAPE. Le rendre en bascule aurait rangé
+            // `true` dans le champ et cherché un chantier nommé « true » : la
+            // liste se vide, et rien ne dit pourquoi.
+            <label key={f.id} className="aufg-tf" data-anker={`aufgabe-panel-filter-${f.id}`}>
+              <span className="lbl">{tt(f.label)}</span>
+              <input
+                type="search"
+                className="inp"
+                value={typeof wahl[f.id] === "string" ? wahl[f.id] : ""}
+                onChange={(e) => textFilter(f.id, e.target.value)}
+                placeholder={tt("enthält …")}
+                title={tt("Dieser Filter bleibt auf diesem Gerät gespeichert.")}
+              />
+            </label>
+          )))}
       </nav>
 
       {fehler ? <div className="aufg-fehler" role="alert" data-anker="aufgabe-panel-fehler">{fehler}</div> : null}

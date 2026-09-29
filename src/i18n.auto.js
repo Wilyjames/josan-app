@@ -8019,7 +8019,6 @@ export default {
     "Zuerst die Aufgabe abschließen, von der diese abhängt": "Terminer d'abord la tâche dont celle-ci dépend",
     "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Les pièces restent sur leur source — la tâche les référence",
     "Keine Schreibrechte für Aufgaben & Berichte": "Aucun droit d'écriture sur Tâches et rapports",
-    "Grund der Rücknahme ist Pflicht": "Le motif du retrait est obligatoire",
     "Mitarbeiter-Dokument": "Document du collaborateur",
     "Kraftstoff-Anfrage": "Demande de carburant",
     "Stellungnahme": "Prise de position",
@@ -8036,6 +8035,21 @@ export default {
     "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "La tâche s'arrête. Celui qui la porte et celui qui l'a donnée lisent le motif.",
     "Warum ist sie blockiert?": "Pourquoi est-elle bloquée ?",
     "Woran hängt es?": "À quoi cela tient-il ?",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?": "Le motif est obligatoire : pourquoi le rappel est-il retiré ?",
+    "Für diese Aufgabe steht keine Erinnerung offen": "Aucun rappel n'est en cours pour cette tâche",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "enthält …": "contient …",
   },
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
@@ -16047,7 +16061,6 @@ export default {
     "Zuerst die Aufgabe abschließen, von der diese abhängt": "First close the task this one depends on",
     "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "The attachments stay with the source — the task refers to them",
     "Keine Schreibrechte für Aufgaben & Berichte": "No write rights for Tasks & reports",
-    "Grund der Rücknahme ist Pflicht": "The reason for the withdrawal is mandatory",
     "Mitarbeiter-Dokument": "Employee document",
     "Kraftstoff-Anfrage": "Fuel request",
     "Stellungnahme": "Statement",
@@ -16064,6 +16077,21 @@ export default {
     "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "The task stops. Whoever carries it and whoever gave it read the reason.",
     "Warum ist sie blockiert?": "Why is it blocked?",
     "Woran hängt es?": "What is it waiting on?",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?": "A reason is mandatory: why is the reminder withdrawn?",
+    "Für diese Aufgabe steht keine Erinnerung offen": "No reminder is open for this task",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "enthält …": "contains …",
   },
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
@@ -24075,7 +24103,6 @@ export default {
     "Zuerst die Aufgabe abschließen, von der diese abhängt": "Önce bunun bağlı olduğu görevi kapatın",
     "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Ekler kaynağında kalır — görev onlara atıf yapar",
     "Keine Schreibrechte für Aufgaben & Berichte": "Görevler ve raporlar için yazma yetkisi yok",
-    "Grund der Rücknahme ist Pflicht": "Geri alma gerekçesi zorunludur",
     "Mitarbeiter-Dokument": "Çalışan belgesi",
     "Kraftstoff-Anfrage": "Yakıt talebi",
     "Stellungnahme": "Görüş",
@@ -24092,6 +24119,21 @@ export default {
     "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Görev durur. Onu taşıyan ve veren kişi gerekçeyi okur.",
     "Warum ist sie blockiert?": "Neden engellendi?",
     "Woran hängt es?": "Neye takıldı?",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?": "Gerekçe zorunludur: hatırlatma neden geri alınıyor?",
+    "Für diese Aufgabe steht keine Erinnerung offen": "Bu görev için açık bir hatırlatma yok",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "enthält …": "içerir …",
   },
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
@@ -32110,7 +32152,6 @@ export default {
     "Zuerst die Aufgabe abschließen, von der diese abhängt": "Najpierw zamknij zadanie, od którego to zależy",
     "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Załączniki zostają przy źródle — zadanie się do nich odwołuje",
     "Keine Schreibrechte für Aufgaben & Berichte": "Brak praw zapisu dla Zadań i raportów",
-    "Grund der Rücknahme ist Pflicht": "Powód wycofania jest obowiązkowy",
     "Mitarbeiter-Dokument": "Dokument pracownika",
     "Kraftstoff-Anfrage": "Wniosek o paliwo",
     "Stellungnahme": "Stanowisko",
@@ -32127,6 +32168,21 @@ export default {
     "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Zadanie staje. Ten, kto je niesie, i ten, kto je zlecił, czytają powód.",
     "Warum ist sie blockiert?": "Dlaczego jest zablokowane?",
     "Woran hängt es?": "Na czym to stoi?",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?": "Powód jest obowiązkowy: dlaczego przypomnienie jest wycofywane?",
+    "Für diese Aufgabe steht keine Erinnerung offen": "Dla tego zadania nie ma otwartego przypomnienia",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "enthält …": "zawiera …",
   },
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
@@ -40138,7 +40194,6 @@ export default {
     "Zuerst die Aufgabe abschließen, von der diese abhängt": "Închide mai întâi sarcina de care depinde aceasta",
     "Die Anlagen bleiben bei der Quelle — die Aufgabe verweist darauf": "Anexele rămân la sursă — sarcina face trimitere la ele",
     "Keine Schreibrechte für Aufgaben & Berichte": "Fără drept de scriere pentru Sarcini și rapoarte",
-    "Grund der Rücknahme ist Pflicht": "Motivul retragerii este obligatoriu",
     "Mitarbeiter-Dokument": "Document al angajatului",
     "Kraftstoff-Anfrage": "Cerere de carburant",
     "Stellungnahme": "Punct de vedere",
@@ -40155,5 +40210,20 @@ export default {
     "Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund.": "Sarcina se oprește. Cel care o poartă și cel care a dat-o citesc motivul.",
     "Warum ist sie blockiert?": "De ce este blocată?",
     "Woran hängt es?": "De ce anume depinde?",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?": "Motivul este obligatoriu: de ce se retrage reamintirea?",
+    "Für diese Aufgabe steht keine Erinnerung offen": "Pentru această sarcină nu există nicio reamintire deschisă",
+  // 29.09.2026 — MISSION D2 (F6) : la tâche comme colonne vertébrale et
+  // l'écran Aufgabe-Panel (section 5, n°10). Les six commandes, les six
+  // filtres, le catalogue des sources, et les motifs de refus que la porte
+  // rend — un refus qui reste allemand ne se corrige pas : celui qui le lit
+  // ne sait pas ce qu'on lui demande. Les NOMS et les NOMBRES ne sont pas
+  // dans ces clés : ils voyagent à côté.
+    "enthält …": "conține …",
   }
 };

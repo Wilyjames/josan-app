@@ -351,14 +351,31 @@ export function aufgabenErinnerungen(todos, now = new Date()) {
 //  parce qu'un banc doit pouvoir les jouer sans rendre l'écran — et parce
 //  que le compteur du panneau et sa liste doivent lire la MÊME règle.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  LES SIX FILTRES DU CONCEPT — ET LEURS DEUX NATURES.
+//
+//  Quatre sont des INTERRUPTEURS : on les allume, ils retranchent. Deux sont
+//  des TEXTES : « chantier » et « responsable » ne se cochent pas, ils se
+//  tapent. Les confondre coûte cher et silencieusement — une bascule qui
+//  range `true` dans un filtre de texte cherche les tâches dont le chantier
+//  s'appelle « true », et l'écran répond « aucun résultat » sans mentir tout
+//  à fait : il a bien cherché, il a cherché le mauvais mot. `art` porte donc
+//  la nature, une fois, et l'écran comme le filtre la lisent ici.
+// ------------------------------------------------------------
 export const AUFGABE_FILTER = Object.freeze([
-  Object.freeze({ id: "meine", label: "Meine" }),
-  Object.freeze({ id: "ueberfaellig", label: "Überfällig" }),
-  Object.freeze({ id: "blockiert", label: "Blockiert" }),
-  Object.freeze({ id: "zu_pruefen", label: "Zu prüfen" }),
-  Object.freeze({ id: "baustelle", label: "Baustelle" }),
-  Object.freeze({ id: "verantwortlich", label: "Verantwortlich" }),
+  Object.freeze({ id: "meine", label: "Meine", art: "schalter" }),
+  Object.freeze({ id: "ueberfaellig", label: "Überfällig", art: "schalter" }),
+  Object.freeze({ id: "blockiert", label: "Blockiert", art: "schalter" }),
+  Object.freeze({ id: "zu_pruefen", label: "Zu prüfen", art: "schalter" }),
+  Object.freeze({ id: "baustelle", label: "Baustelle", art: "text" }),
+  Object.freeze({ id: "verantwortlich", label: "Verantwortlich", art: "text" }),
 ]);
+
+/** Les quatre qui se cochent, et les deux qui se tapent. */
+export const FILTER_SCHALTER = Object.freeze(
+  AUFGABE_FILTER.filter((f) => f.art === "schalter").map((f) => f.id));
+export const FILTER_TEXT = Object.freeze(
+  AUFGABE_FILTER.filter((f) => f.art === "text").map((f) => f.id));
 
 // ------------------------------------------------------------
 //  LES SIX COMMANDES DE L'ÉCRAN, DÉCLARÉES UNE FOIS — et ici, pas dans le
@@ -432,9 +449,14 @@ const OFFEN = ["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"];
  *  absent ne filtre rien ; aucun ne se combine par surprise. */
 export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = new Date() } = {}) {
   const jetzt = now instanceof Date ? now.getTime() : new Date(now).getTime();
-  const suche = text(wahl.suche).toLowerCase();
-  const bau = text(wahl.baustelle).toLowerCase();
-  const verant = text(wahl.verantwortlich).toLowerCase();
+  // UN FILTRE DE TEXTE NE LIT QUE DU TEXTE. Un booléen qui arriverait ici —
+  // une bascule d'écran branchée par erreur sur « chantier » — chercherait
+  // les tâches dont le chantier contient « true », et la liste se viderait
+  // sans qu'aucune erreur ne soit levée.
+  const alsText = (v) => (typeof v === "string" ? text(v).toLowerCase() : "");
+  const suche = alsText(wahl.suche);
+  const bau = alsText(wahl.baustelle);
+  const verant = alsText(wahl.verantwortlich);
   return (todos || []).filter((t) => {
     if (!t) return false;
     if (wahl.meine && !((rolle && t.besitzerRolle === rolle) || (id && t.besitzerId === id)))
