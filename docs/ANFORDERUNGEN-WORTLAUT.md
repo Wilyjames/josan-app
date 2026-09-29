@@ -5361,3 +5361,27 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    rendu n'est plus un banc seul : ce sont des captures à 375, 768 et 1280 px,
    claires et sombres, relues par moi et montrées à Wilfrid avant toute mise
    en ligne. Section 4C du concept.]
+
+« je ne suis pas satisfait de la programmation des fonctions..et toutes les fonctons doivent etre nachweisfest..il faut creer un nouveau tewmplate de nachweis qui est genau dans le fond et la forme la meme chosemais justeavec les nouvealles fonctions ajouter.... les doppelsfonction sont abgerechnet en fonction de la premiere fonction utiliser
+donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C et de l'update 1)
+
+[→ (229) LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À
+   L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. Ce que
+   Wilfrid dit : il n'est pas satisfait de la programmation des fonctions ;
+   toute fonction doit être nachweisfest (elle doit se retrouver sur le
+   Nachweis, avec son code, ses heures et son taux, sans qu'aucune tombe dans
+   un vide ou dans « autre ») ; il faut un nouveau gabarit de Nachweis,
+   exactement le même dans le fond et la forme que celui d'aujourd'hui, avec
+   pour seule différence les fonctions nouvellement ajoutées ; une double
+   fonction est décomptée (abgerechnet) selon la première fonction employée :
+   SAS/BE se décompte comme SAS. Ce que je lis : le gabarit actuel du
+   Nachweis porte une liste FIXE de fonctions ; ce qui a été ajouté depuis
+   (les fonctions maison, FLAPO 450, les Einweisungen 301/376/326, les
+   combinaisons de l'update 1 comme 302 SAS/BE) n'y a pas de place ; le
+   gabarit neuf reprend colonne pour colonne, libellé pour libellé, l'ancien,
+   et ajoute les fonctions manquantes ; la règle de la paire (« la première
+   seule pour le Lohn », 17.09) est confirmée et s'étend aux combinaisons :
+   302 SAS/BE n'a pas de taux propre, il se décompte comme 300 SAS ; le
+   Nachweis, le bulletin, le DATEV et la LNW-Vorbereitung lisent la même
+   règle. Une fonction inconnue du gabarit n'est jamais tue : le Nachweis la
+   nomme comme manque au lieu de l'omettre.]
