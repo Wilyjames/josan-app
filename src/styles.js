@@ -9164,4 +9164,134 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT
+   29.09.2026 — clause 231 du Wortlaut, clause 228 pour le rendu.
+
+   CE QU IL HABILLE : NachweisPanel.jsx, la moitie documentaire du
+   Schicht-Detail. Kunde et Vorlage, numeros du donneur d ordre,
+   commande de materiel, equipe du jour, meldung de la Sakra, et
+   l apercu « So steht es auf dem Nachweis ».
+
+   CE QU IL NE FAIT PAS. Il ne pose AUCUN jeton : ceux de P0
+   (== ANKER-P0-SPRACHE ==) suffisent, et un deuxieme jeu aurait
+   diverge au premier theme. Il n ecrit aucune couleur en dur, aucun
+   !important (le plafond de 105 ne monte pas), aucun degrade,
+   aucune ombre au dela de --sh-3. Il ne repose rien que les rondes
+   responsive posent plus haut, et ses media queries sont en FIN de
+   bloc : le telephone garde le dernier mot.
+
+   LE SOMBRE N A PAS UNE SEULE REGLE ICI, et c est voulu : chaque
+   declaration cite un jeton de role, et les jetons de role sont
+   deja basculees par P0. Une regle sombre ecrite a la main serait
+   exactement la dette que DESIGN-PREMIUM section 0 decrit — « un
+   jeton corrige ne corrige que ce qui le cite ».
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+.nw{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- LA SECTION REPLIABLE. C est un <details> natif : il se replie sans
+      un octet de JavaScript, il s ouvre au clavier, et le lecteur d ecran
+      l annonce. Le marqueur par defaut est retire et remplace par un
+      chevron qui tourne, pour que la cible reste une seule zone de 44 px
+      au lieu d un triangle de 10. -- */
+.nw-sek{padding:0;overflow:hidden}
+.nw-sek-kopf{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+ min-height:var(--tap);padding:var(--sp-2) var(--sp-3);margin:0;
+ list-style:none;user-select:none;border-bottom:1px solid transparent;
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.nw-sek-kopf::-webkit-details-marker{display:none}
+/* Le chevron prend currentColor et NON un jeton de texte : la charte 4B veut
+   qu un jeton de texte ne peigne que du texte, et ce triangle est peint par
+   des bordures. currentColor suit l encre de la tete, donc il suit aussi le
+   theme, sans qu une regle sombre ait a exister. */
+.nw-sek-kopf::before{content:"";flex:0 0 auto;width:0;height:0;
+ border-left:5px solid currentColor;border-top:4px solid transparent;
+ border-bottom:4px solid transparent;transition:transform var(--tr-fix)}
+.nw-sek[open]>.nw-sek-kopf::before{transform:rotate(90deg)}
+.nw-sek[open]>.nw-sek-kopf{border-bottom-color:var(--linie-weich)}
+.nw-sek-kopf:hover{background:var(--flaeche-tief)}
+.nw-sek-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.nw-sek-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);min-width:0;overflow-wrap:break-word}
+.nw-sek-b{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+
+/* -- L EXPLICATION DE CHAQUE CHAMP. Deux lignes sous le controle : a quoi
+      il sert, et OU il atterrit sur le document. La seconde porte l accent
+      de TEXTE (--akzent-tx), jamais l or de la marque (--akzent), qui ne
+      rend que 2,73 sur une surface pale : DESIGN-PREMIUM section 4. -- */
+.nw-erkl{display:flex;flex-direction:column;gap:2px;margin-top:var(--sp-1)}
+.nw-erkl-wozu{color:var(--tx-muted)}
+.nw-erkl-landet{color:var(--akzent-tx);font-weight:var(--fw-text)}
+
+/* -- LA VALEUR LUE, et ce qui reste a renseigner. Un champ non rempli
+      s ecrit, il ne se devine pas a un tiret : charte 4B point 4. -- */
+.nw-wert{display:block;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);min-width:0;overflow-wrap:break-word}
+.nw-offen{color:var(--st-warn);font-weight:var(--fw-text)}
+.nw-mini{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ line-height:var(--lh-text);margin-top:2px;overflow-wrap:break-word}
+.nw-folge{font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text)}
+.nw-fehler{margin-bottom:var(--sp-2)}
+
+/* -- LES RANGEES DE CHOIX. Chaque .chip-pick garde la cible du pouce, au
+      telephone comme au bureau : c est un formulaire, on y vise. -- */
+.nw-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.nw-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+
+/* -- LES TABLEAUX. Toujours dans leur .tbl-wrap : c est l enveloppe qui
+      defile et qui rend l en tete collant. Un tableau sans elle est hors
+      de portee au telephone, et le sweep l a mesure. -- */
+.nw-mat-wrap{max-width:100%}
+.nw-mat td,.nw-team-tbl td,.nw-vor td{vertical-align:top}
+.nw-art,.nw-name{display:block;font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.nw-weg{min-width:var(--tap);min-height:var(--tap);padding:0}
+.nw-buchstabe{width:4ch;text-align:center;text-transform:uppercase;
+ font-variant-numeric:tabular-nums}
+.nw-vorschlag{margin-left:var(--sp-1)}
+
+/* -- LE BLOC DE SAISIE D UNE LIGNE DE MATERIEL. Au bureau il se range en
+      colonnes auto ajustees ; au telephone la media query de fin le remet
+      en une seule. -- */
+.nw-neu{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr));
+ gap:0 var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);min-width:0}
+.nw-neu-akt{grid-column:1/-1}
+.nw-meld-z{margin-bottom:var(--sp-2)}
+
+/* -- L APERCU. Le Kopf en une ligne de paires, la ligne de la Sakra dans
+      son tableau, et la remarque qui a le droit de revenir a la ligne :
+      c est la seule cellule du document qui porte une phrase. -- */
+.nw-kopf-vor{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);
+ font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text);
+ padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
+ border-radius:var(--r-s);min-width:0}
+.nw-kopf-vor b{color:var(--tinte);font-weight:var(--fw-stark)}
+/* La remarque revient a la ligne entre les MOTS (break-word) et non n importe
+   ou (anywhere) : « 8 x Sh2 (6 bestellt, 2 zusätzlich) » se lit, et le banc
+   v10.ein-wort-bricht-nicht-in-der-mitte reserve « anywhere » aux douze regles
+   qui portent un jeton insecable. */
+.nw-vor .nw-bem{white-space:normal;max-width:34ch;overflow-wrap:break-word;
+ line-height:var(--lh-text)}
+.nw-offen-liste{margin:0;padding:0;list-style:none;display:flex;
+ flex-direction:column;gap:var(--sp-1);min-width:0}
+.nw-offen-liste>li{display:flex;align-items:flex-start;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.nw-hinweis{margin:var(--sp-1) 0 0}
+
+/* -- LA PLACE DU PANNEAU DANS LE SCHICHT-DETAIL. -- */
+.sd-nachweis{gap:var(--sp-3)}
+
+/* -- LE TELEPHONE, EN FIN DE BLOC (DESIGN-PREMIUM section 6) : une
+      colonne, les cibles au pouce, et aucun defilement en travers de la
+      page — les deux tableaux defilent dans LEUR enveloppe, pas la page. -- */
+@media(max-width:430px){
+ .nw-neu{grid-template-columns:minmax(0,1fr)}
+ .nw-sek-b{padding:var(--sp-2)}
+ .nw-kopf-vor{flex-direction:column;gap:var(--sp-1)}
+ .nw-vor .nw-bem{max-width:none}
+ .nw-wahl>.chip-pick{flex:1 1 auto;justify-content:center}
+ .nw-mat-wrap,.nw-sek .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* ---- fin ANKER-S1-NACHWEIS ---- */
 `;
