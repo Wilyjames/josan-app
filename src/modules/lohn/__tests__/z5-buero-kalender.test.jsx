@@ -262,6 +262,22 @@ describe("Z5 · UNIT ③ — une exception se pose, se reprend, et se refuse en 
       "la moitié d'un inconnu reste inconnue").toThrow();
   });
 
+  it("L'ORDRE DES REFUS : la case d'abord, le motif ensuite", () => {
+    // L'écran s'appuie sur cet ordre pour ne pas faire écrire un motif qu'il
+    // refusera de toute façon : il fait un essai à blanc avec un motif de
+    // convenance, et n'ouvre la question que si la CASE, elle, accepte. Si
+    // cet ordre s'inversait un jour, l'écran redemanderait un motif pour
+    // rien — et ce banc rougirait avant l'utilisateur.
+    const k = bau({ vorhandene: [VORHANDEN] });
+    expect(() => ausnahmeSetzen(k, "2026-10-01", "unbezahlt"),
+      "une journée saisie à la main se refuse par ELLE, pas par le motif").toThrow(/Hand/);
+    expect(() => ausnahmeSetzen(k, "2026-10-03", "unbezahlt"),
+      "un samedi aussi").toThrow(/freier Tag/);
+    // …et le motif de convenance ne fait passer que ce qui devait passer.
+    expect(() => ausnahmeSetzen(k, "2026-10-01", "unbezahlt", { grund: "?" })).toThrow(/Hand/);
+    expect(() => ausnahmeSetzen(k, "2026-10-06", "unbezahlt", { grund: "?" })).not.toThrow();
+  });
+
   it("le motif n'est exigé que là où le NOM ne dit pas la raison", () => {
     expect(GRUND_PFLICHT).toEqual(["unbezahlt", "sonstiges"]);
     const k = ausnahmeSetzen(bau(), "2026-10-06", "unbezahlt", { grund: "Elternzeit-Tag" });

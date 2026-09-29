@@ -165,6 +165,16 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       const reste = { ...klicks }; delete reste[t.datum];
       setKlicks(reste); return;
     }
+    // UN REFUS QUI TIENT À LA CASE SE DIT AVANT DE RÉCLAMER QUOI QUE CE SOIT.
+    // Le clavier atteint des cases que la souris ne peut pas atteindre (un
+    // bouton désactivé ne reçoit pas le clic, la grille reçoit la touche) :
+    // sans cet essai, une journée déjà saisie ou un samedi feraient d'abord
+    // écrire un motif, puis refuseraient — du travail demandé pour rien.
+    // L'essai porte un motif de convenance, jamais stocké : seul un refus
+    // qui ne tient PAS au motif peut donc en sortir, et la règle reste à un
+    // seul endroit, dans le module pur.
+    try { ausnahmeSetzen(kalender, t.datum, wahl, { halb, grund: "?" }); }
+    catch (e) { toast && toast(e.message, "err"); return; }
     let grund = "";
     if (GRUND_PFLICHT.includes(wahl)) {
       const a = await frage({
