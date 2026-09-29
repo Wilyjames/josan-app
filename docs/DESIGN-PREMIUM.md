@@ -339,23 +339,23 @@ Une pièce n'en porte pas, et c'est mesuré, pas oublié : la pastille de la clo
 
 ### Quatre défauts de la loupe globale, mesurés puis corrigés
 
-**La ligne choisie au clavier ne se voyait nulle part.** La loupe est un `role=combobox` : les flèches déplacent la sélection, Entrée ouvre, `aria-activedescendant` la nomme. Aucune propriété ne changeait entre la ligne choisie et ses voisines. Un lecteur d'écran savait donc où il était, et l'œil ne le savait pas : on appuyait sur Entrée pour ouvrir une ligne qu'on ne pouvait pas désigner. C'est le geste muet que la maison refuse depuis le 11.08, pris par l'autre bout — non pas un clic sans effet, mais un effet sans rien qui l'annonce.
+**La ligne choisie au clavier ne se voyait nulle part.** La loupe est un `role=combobox` : les flèches déplacent la sélection, Entrée ouvre, `aria-activedescendant` la nomme. Aucune propriété ne changeait entre la ligne choisie et ses voisines. Un lecteur d'écran savait donc où il était, et l'œil ne le savait pas : on appuyait sur Entrée pour ouvrir une ligne qu'on ne pouvait pas désigner. C'est le geste muet que la maison refuse depuis le 11.08, pris par l'autre bout : non pas un clic sans effet, mais un effet sans rien qui l'annonce.
 
 **Un résultat s'écrivait en 11 px.** La ligne emprunte `.team-pill`, une pastille d'étiquette : 11 px, `border-radius: 999px`, un rembourrage de 3 px. Elle porte pourtant deux lignes, un titre et un sous-titre. Onze pixels n'est même pas une taille de la maison : l'échelle va de `--t-mikro` (10) à `--t-display`, et 11 n'y figure pas. Un rayon de 999 px sur une boîte de deux lignes rogne ses propres coins.
 
 **Trois bords gauches dans la même modale.** À 375 px : le champ et l'indice à 12 px du bord, la liste des résultats à 22 px, parce que son retrait était écrit en ligne dans le JSX et ne suivait donc pas la fenêtre. Le retrait a quitté le JSX ; la liste suit désormais la même règle que ses voisins, mesurée à 375, 430, 560, 561 et 1280 px.
 
-**L'en-tête s'en allait avec le défilement.** `.modal` défile et `.modal-h` était en `position: relative` : dès que la liste dépassait, le titre et la croix de fermeture sortaient par le haut. L'en-tête colle pour la loupe seule — `.modal` sert toute la maison, et on ne change pas vingt écrans par une règle écrite pour un. `position: sticky`, jamais `fixed` : un ancêtre portant `transform` ou `filter` recadrerait le `fixed` (défauts n°301 et n°438).
+**L'en-tête s'en allait avec le défilement.** `.modal` défile et `.modal-h` était en `position: relative` : dès que la liste dépassait, le titre et la croix de fermeture sortaient par le haut. L'en-tête colle pour la loupe seule, et pour elle seule : `.modal` sert toute la maison, et on ne change pas vingt écrans par une règle écrite pour un. `position: sticky`, jamais `fixed` : un ancêtre portant `transform` ou `filter` recadrerait le `fixed` (défauts n°301 et n°438).
 
 Un cinquième, plus petit, tient dans une ligne : le champ de la loupe n'était pas une **cible déclarée**. La règle des 44 px du bloc téléphone nomme les boutons, pas les `input` ; la hauteur réelle du champ venait de son rembourrage et de sa taille de texte, donc d'un calcul qu'aucune garde ne tenait. Il la déclare maintenant, pour lui seul.
 
 ### Une paire de jetons qui ne va pas ensemble
 
-`--akzent-tinte` **n'est pas l'encre de** `--akzent-weich`. Elle vaut `#221A08` dans les deux thèmes — c'est l'encre de l'accent **plein**, où elle rend 5,32 en clair et 9,29 en sombre. Posée sur `--akzent-weich`, elle rend 14,52 en clair et **1,09 en sombre** : elle ne s'inverse pas avec le thème. Une surface d'accent douce porte donc `--tinte`, mesurée à 12,72 et 13,08. Le banc tient ce chiffre : le jour où quelqu'un « simplifierait » la règle en prenant l'encre qui porte le même mot, il rougirait.
+`--akzent-tinte` **n'est pas l'encre de** `--akzent-weich`. Elle vaut `#221A08` dans les deux thèmes, car c'est l'encre de l'accent **plein**, où elle rend 5,32 en clair et 9,29 en sombre. Posée sur `--akzent-weich`, elle rend 14,52 en clair et **1,09 en sombre** : elle ne s'inverse pas avec le thème. Une surface d'accent douce porte donc `--tinte`, mesurée à 12,72 et 13,08. Le banc tient ce chiffre : le jour où quelqu'un « simplifierait » la règle en prenant l'encre qui porte le même mot, il rougirait.
 
 ### Ce que la mesure a corrigé dans une règle de ce lot
 
-`.suche-zeile-aktiv` écrite sur la seule classe était verte en clair et **muette en sombre**. `[data-theme=dark] .team-pill` a une spécificité de (0,2,0), `.suche-zeile-aktiv` de (0,1,0) : le défaut que la règle corrigeait se rouvrait tout seul dès qu'on éteignait la lumière. Une règle de thème se répare par sa jumelle de thème, à spécificité égale et plus bas dans la feuille — jamais par un `!important`. Le plafond reste à 103, et aucune couleur littérale n'entre : le plafond de 1 765 ne bouge pas.
+`.suche-zeile-aktiv` écrite sur la seule classe était verte en clair et **muette en sombre**. `[data-theme=dark] .team-pill` a une spécificité de (0,2,0), `.suche-zeile-aktiv` de (0,1,0) : le défaut que la règle corrigeait se rouvrait tout seul dès qu'on éteignait la lumière. Une règle de thème se répare par sa jumelle de thème, à spécificité égale et plus bas dans la feuille, jamais par un `!important`. Le plafond reste à 103, et aucune couleur littérale n'entre : le plafond de 1 765 ne bouge pas.
 
 ### Ce que ce lot ne prouve pas
 
