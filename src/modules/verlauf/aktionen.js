@@ -867,6 +867,33 @@ export const AKTION_LABEL = {
   puenktlichkeit_storniert: "Pünktlichkeitsnote storniert",
   tankbeleg_wiederhergestellt: "Tankbeleg wiederhergestellt",
   zuordnung_wieder_geoeffnet: "Zuordnung wieder geöffnet",
+  // ------------------------------------------------------------
+  //  29.09.2026 · UPDATE 17, CLAUSE 226 — LES HUIT ACTES DU ZEITBEFUND.
+  //
+  //  La saisie des heures avait jusqu'ici DEUX codes pour quatre magasins :
+  //  `durchfuehrung_*` (le constat) et `praesenz_sakra_gemeldet` (le pointage
+  //  du téléphone). La présence qualifiée, les heures réelles, les absences
+  //  saisies au bureau, les corrections et la reprise des heures du plan
+  //  n'avaient AUCUN nom au journal — donc aucune ligne, ou une ligne sous le
+  //  nom d'un autre geste.
+  //
+  //  Chacun de ces huit codes est émis par `modules/zeitbefund/repository.js`,
+  //  et le banc K-1676 le vérifie en balayant le dépôt : un libellé sans
+  //  émetteur est un code mort, un émetteur sans libellé est de l'allemand
+  //  bricolé hors tt() dans les six langues.
+  //
+  //  `zeitbefund_korrigiert_nach_abschluss` porte son propre nom — §5.2 : une
+  //  correction sur un mois clos ne se noie pas dans les corrections
+  //  ordinaires, elle dit ce qu'elle fait bouger.
+  // ------------------------------------------------------------
+  zeitbefund_gemeldet: "Anwesenheit vom Team gemeldet",
+  zeitbefund_qualifiziert: "Anwesenheit qualifiziert",
+  zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
+  zeitbefund_abwesenheit: "Abwesenheit eingetragen",
+  zeitbefund_korrigiert: "Zeitbefund korrigiert",
+  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
+  zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
+  zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

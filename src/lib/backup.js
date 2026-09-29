@@ -162,6 +162,15 @@ export const ZUSATZ_BACKUP_KEYS = [
   // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
   // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
   "state:dokumente",
+  // 29.09.2026 — UPDATE 17 (clause 226), le sidecar du Zeitbefund
+  // (`modules/zeitbefund/repository.js`). Il ne porte AUCUN fait que les
+  // quatre clés d'hier portent déjà — il porte ce qu'elles ne savent pas
+  // dire : la PROVENANCE de chaque valeur (qui, quand, par quel canal) et les
+  // CORRECTIONS avec leur catégorie, leur texte et leur « gesehen ». Perdre
+  // cette clé, ce serait garder les heures et perdre qui les a déclarées :
+  // une présence sans auteur ne se conteste pas, et une correction sans
+  // catégorie ne se relit pas six mois plus tard.
+  "state:zeitbefunde",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",

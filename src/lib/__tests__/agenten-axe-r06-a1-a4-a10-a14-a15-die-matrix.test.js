@@ -208,6 +208,20 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // 24.09.2026, bloc BE (decision de Wilfrid, « droit etroit ») : reclamer
       // un LN. Un seul ecran le porte : le LN-Management (vue « ln »).
       ln_anforderung: ["ln"],
+      // ------------------------------------------------------------
+      //  29.09.2026, UPDATE 17 (clause 226) — LE DOMAINE DE LA SAISIE DES
+      //  HEURES. La journee d un homme s ecrivait dans QUATRE magasins par
+      //  CINQ ecrans, et seul le constat (`durchfuehrung`) passait par la
+      //  matrice : la presence, les heures reelles et les absences etaient
+      //  gardees par ce que chaque ecran voulait bien verifier. La liste est
+      //  celle de la clause, mot pour mot.
+      //
+      //  QUATRE ECRANS le porteront, et c est le point de l update : « l onglet
+      //  Praesenz du LN, l entree Durchfuehrung, le Lohn-Monat et Abwesenheiten
+      //  ouvrent LE MEME ecran, avec la meme donnee et les memes droits ». Le
+      //  `lnb` entre par « ln », le `lohn` et l Einsatzleitung par
+      //  « durchfuehrung » — la clause ci-dessous le verifie d elle-meme.
+      zeitbefund: ["durchfuehrung", "ln", "lohnmonat", "abwesenheiten"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -424,7 +438,16 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 23.09.2026 : trente-six, + `entscheidung_vorschlag` (bloc BE, proposer n est pas trancher).
     // 24.09.2026 : trente-sept, + `tankbeleg_zuordnung` (bloc BE, le Kraftstoff pose la Zuordnung de son Leitstand).
     // 24.09.2026 : trente-huit, + `ln_anforderung` (bloc BE, le Teamleiter reclame un LN, rien d autre du LN).
-    expect(BEREICHE.length).toBe(38);
+    // 29.09.2026 : trente-neuf, + `zeitbefund` (update 17, clause 226). Le
+    // chiffre monte parce que la SAISIE DES HEURES entre dans le tableau ou on
+    // la compte, pas parce qu un droit a ete donne : la presence, les heures
+    // reelles et les absences s ecrivaient deja, par cinq ecrans et quatre
+    // magasins, sans qu aucune ligne de la matrice ne le dise. Seul le constat
+    // (`durchfuehrung`) y etait. La liste standard est celle de la clause, mot
+    // pour mot — et elle n elargit RIEN a l ecran : `durchfuehrung` garde son
+    // domaine, et `zeitbefund/repository.js` l appelle au lieu de le recopier.
+    expect(BEREICHE.length).toBe(39);
+    expect(BEREICHE).toContain("zeitbefund");
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
@@ -490,11 +513,25 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // l ordre qui le veut. Ce que chacun documente reste borne par le catalogue.
     // 24.09.2026 : trente-sept depuis `tankbeleg_zuordnung` — meme clause.
     // 24.09.2026 : trente-huit depuis `ln_anforderung` — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(38);
+    // 29.09.2026 : trente-neuf depuis `zeitbefund` (update 17) — meme clause.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(39);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 38).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 39).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
-    expect(Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt))).toBeLessThan(23);
+    // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
+    // — `zeitbefund` est le domaine que la clause 226 lui donne, mot pour mot.
+    // LA CLAUSE NE SE DEPLACE PAS : ce qu elle garde, c est que personne ne
+    // S APPROCHE des deux qui ecrivent partout, et ceux-la sont a TRENTE-NEUF.
+    // Le troisieme reste a moins de deux tiers du premier, exactement comme
+    // hier. Le nombre monte d un parce qu un domaine est ne, pas parce qu un
+    // droit a ete elargi : `durchfuehrung` garde ses cinq profils, et
+    // `zeitbefund/repository.js` l appelle au lieu de le recopier.
+    const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
+    expect(dritter).toBeLessThan(24);
+    // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
+    // domaine neuf : le troisieme reste sous les deux tiers du premier.
+    expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")
+      .toBeLessThan((audit.find((a) => a.profil === "master").schreibt * 2) / 3);
   });
 });

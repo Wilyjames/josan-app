@@ -250,6 +250,12 @@ export const KOMPLETT_LEEREN = [
   // (clause 209). Leur NUMÉRO ne vient pas d'ici : c'est celui de l'AKTE, dont
   // le compteur survit dans `state:dokumentationen.zaehler`.
   "state:dokumente",
+  // 29.09.2026 — UPDATE 17 (clause 226) : le sidecar du Zeitbefund est de la
+  // SAISIE. Il porte la provenance des heures d'un mois et les corrections
+  // qu'on y a faites ; une maison neuve ne doit citer ni l'une ni l'autre —
+  // même raison que les AKTE et les documents juste au-dessus (clause 209).
+  // Aucun compteur ne vit ici : rien n'est à loger au second étage.
+  "state:zeitbefunde",
   "state:conf", "state:conf2", "state:warueck", "state:erinner", "state:wa",
   "state:ln", "state:ist", "state:anwesen", "state:psaq", "state:hinweise",
   "state:msgs", "state:dispomsgs", "state:antraege", "state:lohn",

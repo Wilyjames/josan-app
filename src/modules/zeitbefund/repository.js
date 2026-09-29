@@ -1,0 +1,636 @@
+// ============================================================
+//  LE REPOSITORY DU ZEITBEFUND — SEPT COMMANDES, UNE SEULE PORTE DE DROITS.
+//  29.09.2026 · update 17, clause 226 du Wortlaut ; phase C bis du concept
+//  (Wortlaut 219). Fondations F2 (trois couches, provenance par valeur) et F3
+//  (le magasin par ligne).
+//
+//  CE QUE CETTE PORTE CHANGE, ET CE QU'ELLE NE CHANGE PAS.
+//
+//  Elle ne remplace AUCUN magasin aujourd'hui. Les quatre clés d'hier
+//  (`state:anwesen`, `state:ist`, `state:durchfuehrung`, `state:antraege`)
+//  restent la vérité tant qu'un lecteur les lit — ils sont NOMMÉS plus bas,
+//  fichier par fichier, pour que le jour de la bascule (n°461) se décide sur
+//  une liste et pas sur une impression. Chaque commande écrit donc DEUX fois :
+//  la case d'hier par le miroir, et la provenance dans le sidecar du jour.
+//
+//  CE QU'ELLE APPORTE, ET QUI N'EXISTAIT NULLE PART :
+//   · UNE entrée de droits pour toute la saisie des heures (`zeitbefund`),
+//     là où cinq écrans jugeaient chacun le leur ;
+//   · la PROVENANCE de chaque valeur — qui, quand, par quel canal — que les
+//     quatre clés ne savent pas porter ;
+//   · les CORRECTIONS avec leur catégorie, leur texte et leur « gesehen » ;
+//   · la garde du MOIS CLOS sur TOUTES les portes, pas seulement celle de la
+//     Durchführung (§5.2 : après la clôture, corriger n'est plus corriger).
+//
+//  CE QU'ELLE NE FAIT PAS, ET POURQUOI C'EST VOULU.
+//
+//  `durchfuehrungSetzen` ne réécrit pas le constat : elle APPELLE
+//  `durchfuehrungRepository.setzen`. Ce constat traîne avec lui la cloche
+//  `kritisch` du Mitarbeiter, la note de fiabilité (−5, déduplication par
+//  Schicht), le conducteur de la Fahrgemeinschaft et la garde du mois clos —
+//  quatre retombées écrites, mesurées, et payées par S63 et le SCÉNARIO 1B.
+//  Les recopier ici en ferait une seconde version qui divergerait au premier
+//  correctif (doctrine S-072, la loi de `durchfuehrung/repository.js`).
+//
+//  CONSÉQUENCE ASSUMÉE, ET DITE : la porte interne garde SON domaine
+//  (`durchfuehrung`). Un profil `lnb` — que la clause 226 met dans
+//  `zeitbefund` — n'y écrit donc pas, et reçoit le refus NOMMÉ de cette porte.
+//  C'est juste : le LN-Management lit la journée, il ne décide pas si un homme
+//  a fait sa Schicht. Un garde existant ne s'affaiblit jamais
+//  ([[rouge-se-corrige-sans-demander]]).
+//
+//  DOCTRINE B (écriture échouée) : toutes les écritures passent par
+//  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
+//  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
+// ============================================================
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { queryClient } from "../../data/queryClient.js";
+import { clean } from "../../lib/format.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
+import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
+import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
+import { ZEITBEFUND_KEY, ZEITBEFUND_QK, ZEITBEFUND_BEREICH, zeitbefundId,
+  quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
+  korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
+
+// ------------------------------------------------------------
+//  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
+//
+//  Clause 226 : « les écritures […] sont miroitées vers les anciennes clés
+//  TANT QU'UN LECTEUR LES LIT ENCORE ». Le jour où une de ces listes devient
+//  vide, la clé correspondante peut devenir une projection (n°461) puis
+//  cesser. Tant qu'elle ne l'est pas, le miroir reste — et le rapport le dit.
+//
+//  Cette liste est une MESURE (balayage du dépôt le 29.09.2026), pas une
+//  impression. La sauvegarde, la sortie d'usine et la cascade de suppression
+//  n'y figurent pas : elles manipulent la clé sans lire la journée.
+// ------------------------------------------------------------
+export const ALTE_LESER = {
+  "state:anwesen": [
+    "src/modules/ln/klaerung.js#praesenzVergleich",
+    "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+    "src/legacy/App.jsx (Präsenz-Kontrolle, Sakra-Mappe)",
+  ],
+  "state:ist": [
+    "src/lib/lohn.js#istEinsatz (la paie)",
+    "src/lib/lnw.js",
+    "src/modules/durchfuehrung/abschluss.js#abschlussDatenJeSchicht",
+    "src/modules/dokumentation/buecher/einsatzleitung.js",
+    "src/legacy/App.jsx (Ist-Zeiten, Lohn-Monat)",
+  ],
+  "state:durchfuehrung": [
+    "src/lib/woche.js#durchfuehrungStatus (la source de toutes les listes d'Einsätze)",
+    "src/modules/durchfuehrung/*",
+    "src/modules/dokumentation/buecher/einsatzleitung.js",
+  ],
+};
+
+/** Vrai tant qu'au moins un lecteur nommé lit encore la clé. Le miroir se
+ *  décide par cette question, jamais par un drapeau posé à la main. */
+export const spiegelNoetig = (key) => ((ALTE_LESER[key] || []).length > 0);
+
+const invalidiere = () => {
+  try {
+    queryClient.invalidateQueries({ queryKey: ZEITBEFUND_QK });
+    queryClient.invalidateQueries({ queryKey: ["durchfuehrung"] });
+  } catch { /* hors React */ }
+};
+
+const jetztIso = () => new Date().toISOString();
+const monatVon = (tag) => String(tag || "").slice(0, 7);
+
+// ------------------------------------------------------------
+//  LA GARDE DU MOIS CLOS, POUR TOUTES LES PORTES.
+//
+//  Elle est calquée sur `korrekturKontext` (durchfuehrung/repository.js) et
+//  appelle la MÊME règle pure (`korrekturPruefen`, §5.2). Elle rend `null`
+//  quand la question ne se pose pas : mois ouvert, date inconnue, magasin
+//  illisible. L'absence de donnée n'est pas une preuve de faute.
+// ------------------------------------------------------------
+async function abschlussKontext({ tag, rolle, grund, betrifftGeld = true } = {}) {
+  const t = String(tag || "").slice(0, 10);
+  const monat = monatVon(t);
+  if (!/^\d{4}-\d{2}$/.test(monat)) return null;
+  let geschlossen;
+  try { geschlossen = await abschlussRepository.istGeschlossen(monat); }
+  catch { return null; }
+  if (!geschlossen) return null;
+  const bis = new Date(Date.UTC(+monat.slice(0, 4), +monat.slice(5, 7), 0))
+    .toISOString().slice(0, 10);
+  return korrekturPruefen({ rolle: clean(rolle).toLowerCase(), grund: clean(grund),
+    schichtDatum: t, monatsabschlussBis: bis, betrifftGeld });
+}
+
+/** Le refus du mois clos, levé — ou rien. Une seule forme pour les sept
+ *  portes : un refus qui change de mot selon la porte n'est plus une règle. */
+async function abschlussWachePruefen(kontext) {
+  if (kontext && !kontext.erlaubt) throw new Error(kontext.fehler.join(" · "));
+  return kontext;
+}
+
+// ------------------------------------------------------------
+//  LE SIDECAR — la provenance et les corrections, et RIEN d'autre.
+//
+//  Il ne porte AUCUN fait que les quatre clés portent déjà : deux vérités pour
+//  une journée, c'est exactement ce que l'update 17 supprime. Il porte ce
+//  qu'elles ne savent pas dire.
+// ------------------------------------------------------------
+async function zusatzSchreiben(id, mutation) {
+  if (!id) return null;
+  const S = await sGet(ZEITBEFUND_KEY, {});
+  const alt = S[id] || null;
+  const neu = mutation(alt ? { ...alt } : null);
+  if (!neu) return alt;
+  neu.ts = jetztIso();
+  await sSet(ZEITBEFUND_KEY, { ...S, [id]: neu });
+  return neu;
+}
+
+/** Le squelette d'une entrée de sidecar — jamais `{}` par défaut : chaque
+ *  champ absent vaut `null`, et `null` se lit « pas mesuré ». */
+const leeresZusatz = (alt, { sid, tag, person, ort }) => ({
+  sid: (alt && alt.sid) || clean(sid) || null,
+  tag: (alt && alt.tag) || (String(tag || "").slice(0, 10) || null),
+  person: { name: clean(person && person.name) || (alt && alt.person && alt.person.name) || "",
+    maId: (person && person.maId) || (alt && alt.person && alt.person.maId) || null },
+  ort: ort || (alt && alt.ort) || null,
+  quellen: (alt && alt.quellen) || {},
+  korrekturen: (alt && Array.isArray(alt.korrekturen)) ? alt.korrekturen : [],
+  klaerungRef: (alt && alt.klaerungRef) || null,
+});
+
+// ------------------------------------------------------------
+//  LES MIROIRS. Chaque écriture repose UNE case, jamais l'objet entier :
+//  c'est la leçon de `mutiereAnwesen` (App.jsx, campagne BE) — deux plumes sur
+//  le même magasin, et la seconde écrase la première au premier retard réseau.
+// ------------------------------------------------------------
+async function spiegelEintrag(key, schluessel, wert) {
+  if (!schluessel || !spiegelNoetig(key)) return null;
+  return sSeriell(key, async () => {
+    const frisch = (await sGet(key, {})) || {};
+    const neu = { ...frisch };
+    if (wert == null) delete neu[schluessel]; else neu[schluessel] = wert;
+    await sSet(key, neu);
+    return neu;
+  });
+}
+
+const rid = () => (typeof crypto !== "undefined" && crypto.randomUUID)
+  ? crypto.randomUUID()
+  : "zb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+
+/** Les coordonnées d'une case — les trois clés en une fois, par l'adaptateur,
+ *  qui est la SEULE autorité sur leur forme. */
+const ortSchluessel = (ort) => (ort && ort.weekTag != null && ort.bi != null
+  && ort.d != null && ort.pi != null)
+  ? eKey(ort.weekTag, ort.bi, ort.d, ort.pi) : "";
+
+const _roh = {
+  /** Le sidecar entier — lecture pure, jamais refusée par la matrice (le droit
+   *  de REGARDER vit dans les vues, pas dans la matrice d'écriture). */
+  async list() { return sGet(ZEITBEFUND_KEY, {}); },
+
+  // ============================================================
+  //  ① `melden` — LE SAKRA SIGNALE, IL NE QUALIFIE PAS.
+  //
+  //  Clause 226 : « le Sakra signale (présent, absent, heures) pour sa propre
+  //  équipe et le jour même, sans qualifier ». Les trois bornes sont dans
+  //  `sakraFehler` (logique pure) ; cette porte les APPELLE, et c'est la porte
+  //  — pas l'écran — qui les tient : le téléphone n'est pas la seule entrée.
+  //
+  //  La qualification déjà écrite par l'Einsatzleitung n'est JAMAIS effacée
+  //  par un pointage (réparé le 05.09, KONF2 ④) : `sakraGrund` est la règle,
+  //  elle vit chez la Durchführung, et le miroir la respecte en ne touchant
+  //  pas au motif quand l'homme reste absent.
+  // ============================================================
+  //  `grund` EST DANS LA SIGNATURE, ET IL SERT À REFUSER. Le banc l'a mesuré :
+  //  sans lui, un motif passé à cette porte était IGNORÉ EN SILENCE — la
+  //  Meldung entrait, l'appelant croyait sa qualification rangée, et elle
+  //  n'existait nulle part. C'est le défaut le plus cher de la maison
+  //  ([[le-garde-fou-qui-cache-le-manque]]) : une garde qui accepte au lieu de
+  //  refuser. Elle refuse, et elle dit qui qualifie.
+  async melden({ sid, tag, person, ort, status, grund, melderTeam, schichtTeam,
+    heute, melder, rolle } = {}) {
+    const stFehler = praesenzStatusFehler(status);
+    if (stFehler) throw new Error(stFehler);
+    const sf = sakraFehler({ melderTeam, schichtTeam, tag, heute, grund });
+    if (sf) throw new Error(sf);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: "" }));
+
+    const st = clean(status);
+    const ts = jetztIso();
+    const quelle = quelleVon({ wer: melder, wann: ts, kanal: "sakra" });
+    const k = ortSchluessel(ort);
+    // Le motif SURVIT à la Meldung tant que l'homme reste absent : on relit la
+    // case et on reconduit ce qui y est, au lieu de la réécrire à blanc.
+    let vorher = null;
+    if (k) {
+      const A = (await sGet("state:anwesen", {})) || {};
+      vorher = A[k] || null;
+    }
+    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
+    // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
+    // refuser tout motif venant du téléphone. Ce nom-là est distinct du
+    // paramètre `grund` pour que personne ne puisse les confondre en relisant.
+    const behaltenerGrund = st === "abwesend" ? vorherGrund : "";
+    if (k) {
+      await spiegelEintrag("state:anwesen", k, st === "offen" ? null
+        : { st, ...(behaltenerGrund ? { grund: behaltenerGrund } : {}), ts,
+          name: clean(person && person.name) });
+    }
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.quellen = { ...z.quellen, praesenz: quelle };
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_gemeldet",
+      akteur: clean(melder) || null, rolle: rolle || null,
+      vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
+      nachher: st, grund: behaltenerGrund || null,
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null },
+      details: { kanal: "sakra" } });
+    invalidiere();
+    return { id, status: st, grund: behaltenerGrund || null, quelle };
+  },
+
+  // ============================================================
+  //  ② `qualifizieren` — L'EINSATZLEITUNG TRANCHE, ET LE MOTIF EST PFLICHT.
+  //
+  //  L'autre moitié de la DÉCISION 38. `praesenzGrundFehler` (durchfuehrung/
+  //  logic.js, S05) est la règle : « une absence sans motif n'est pas un
+  //  constat ». Elle est APPELÉE, jamais recopiée — c'est ce motif, et lui
+  //  seul, qui distingue l'homme qu'on sanctionne de l'homme qu'on plaint.
+  // ============================================================
+  async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
+    kanal = "einsatzleiter" } = {}) {
+    const stFehler = praesenzStatusFehler(status);
+    if (stFehler) throw new Error(stFehler);
+    const gFehler = praesenzGrundFehler(status, grund);
+    if (gFehler) throw new Error(gFehler);
+    const kFehler = quelleFehler(kanal);
+    if (kFehler) throw new Error(kFehler);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
+
+    const st = clean(status), g = clean(grund);
+    const ts = jetztIso();
+    const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
+    const k = ortSchluessel(ort);
+    let vorher = null;
+    if (k) {
+      const A = (await sGet("state:anwesen", {})) || {};
+      vorher = A[k] || null;
+      await spiegelEintrag("state:anwesen", k, st === "offen" ? null
+        : { st, ...(g ? { grund: g } : {}), ts, name: clean(person && person.name) });
+    }
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.quellen = { ...z.quellen, praesenz: quelle };
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
+      nachher: st, grund: g || null,
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null },
+      details: { kanal } });
+    invalidiere();
+    return { id, status: st, grund: g || null, quelle };
+  },
+
+  // ============================================================
+  //  ③ `istSetzen` — LE RÉEL, À CÔTÉ DU PRÉVU, JAMAIS PAR-DESSUS.
+  //
+  //  Wortlaut, entrée 109 : « l'Ist se corrige À LA MAIN, il ne se déduit pas
+  //  du plan ». Le plan n'est pas touché d'une ligne ici — il vit dans la
+  //  semaine, et `zeitbefundAus` ne fait que le recopier en lecture.
+  //
+  //  `abgleich` (le `st` du magasin) reste à l'appelant : c'est lui que
+  //  `istEinsatz` (lib/lohn.js l. 586) relit pour décider si la paie prend le
+  //  réel. Le poser d'office ici déciderait de la paie à la place de
+  //  l'Einsatzleitung.
+  // ============================================================
+  async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter" } = {}) {
+    const kFehler = quelleFehler(kanal);
+    if (kFehler) throw new Error(kFehler);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    const k = ortSchluessel(ort);
+    if (!k) throw new Error(IST_OHNE_SCHICHT);
+    await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund: "" }));
+
+    const ts = jetztIso();
+    const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
+    const I = (await sGet("state:ist", {})) || {};
+    const vorher = I[k] || null;
+    const v = clean(von), b = clean(bis);
+    const wert = (!v && !b) ? null : {
+      ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
+      ...(abgleich ? { st: clean(abgleich) } : {}),
+      ts, ...(planNetto == null ? {} : { plan: planNetto }),
+      ...(pause == null ? {} : { pause }),
+    };
+    await spiegelEintrag("state:ist", k, wert);
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.quellen = { ...z.quellen, ist: quelle };
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_ist_gesetzt",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—",
+      nachher: wert ? `${v}–${b}` : "—",
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null },
+      details: { kanal, pause } });
+    invalidiere();
+    return { id, ist: wert, quelle };
+  },
+
+  // ============================================================
+  //  ④ `abwesenheitEintragen` — UNE PÉRIODE, PAS UN JOUR ISOLÉ.
+  //
+  //  Une absence couvre des jours où l'homme n'est PAS planifié : elle n'a
+  //  donc ni `sid` ni case dans les trois clés d'hier. Elle vit dans
+  //  `state:antraege`, où la Verwaltung et la Lohnbuchhaltung la lisent déjà,
+  //  et le Zeitbefund du JOUR la reflète (`zeitbefundAus`, second passage).
+  //
+  //  CE QUE CETTE PORTE NE FAIT PAS : décider. Elle enregistre une absence
+  //  DÉJÀ approuvée ou saisie au téléphone (`quelle: "buero"`, la voie que
+  //  `abwesenheitsListe` nomme « telefonisch erfasst »). Le circuit
+  //  d'approbation des Anträge reste le sien — il a ses propres règles de
+  //  chevauchement (`abwesenheitUeberschneidung`) et sa propre porte.
+  // ============================================================
+  async abwesenheitEintragen({ person, von, bis, art, grund = "", akteur, rolle,
+    kanal = "einsatzleiter", maId = null } = {}) {
+    const kFehler = quelleFehler(kanal);
+    if (kFehler) throw new Error(kFehler);
+    const name = clean(person && typeof person === "object" ? person.name : person);
+    if (!name) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    const v = String(von || "").slice(0, 10);
+    const b = String(bis || von || "").slice(0, 10);
+    if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
+    if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
+    const a = clean(art);
+    if (!a) throw new Error(ABWESENHEIT_OHNE_ART);
+    await abschlussWachePruefen(await abschlussKontext({ tag: v, rolle, grund }));
+
+    const ts = jetztIso();
+    const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
+    const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
+      status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts,
+      grund: clean(grund) || null };
+    await sSeriell("state:antraege", async () => {
+      const frisch = await sGet("state:antraege", []);
+      const liste = Array.isArray(frisch) ? frisch : [];
+      await sSet("state:antraege", [...liste, eintrag]);
+      return eintrag;
+    });
+    // Un Zeitbefund de JOUR par jour couvert : c'est là que la provenance se
+    // range, et c'est la seule clé qui sache nommer une journée sans Schicht.
+    for (const t of tageZwischen(v, b)) {
+      const id = zeitbefundId({ tag: t, person: { name } });
+      if (!id) continue;
+      // Un jour après l'autre, et c'est voulu : les écritures de ce magasin se
+      // sérialisent de toute façon (une file par clé), et les paralléliser
+      // perdrait l'ordre des jours sans rien gagner.
+      await zusatzSchreiben(id, (alt) => {
+        const z = leeresZusatz(alt, { tag: t, person: { name, maId } });
+        z.quellen = { ...z.quellen, abwesenheit: quelle };
+        return z;
+      });
+    }
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abwesenheit",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: "—", nachher: `${a} ${v}–${b}`, grund: clean(grund) || null,
+      ref: { name, von: v, bis: b, antragId: eintrag.id },
+      details: { kanal, art: a } });
+    invalidiere();
+    return eintrag;
+  },
+
+  // ============================================================
+  //  ⑤ `durchfuehrungSetzen` — LA PORTE QUI EN APPELLE UNE AUTRE.
+  //
+  //  Voir l'en-tête du fichier : le constat traîne quatre retombées écrites et
+  //  mesurées ; ce fichier ne les recopie pas. Ce qu'il AJOUTE, c'est la
+  //  provenance — le canal par lequel le constat est arrivé, que
+  //  `state:durchfuehrung` ne sait pas porter.
+  // ============================================================
+  async durchfuehrungSetzen({ sid, tag, person, ort, schichtDatum, status,
+    grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
+    kanal = "einsatzleiter" } = {}) {
+    const kFehler = quelleFehler(kanal);
+    if (kFehler) throw new Error(kFehler);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    if (!ort || ort.weekTag == null || ort.bi == null || ort.d == null || ort.pi == null)
+      throw new Error(DURCHFUEHRUNG_OHNE_SCHICHT);
+    const name = clean(person && person.name);
+    const zurueck = zurueckInAlteSchluessel({
+      person: { name }, ort,
+      durchfuehrung: { status: "durchgefuehrt" },   // seulement pour la CLÉ
+    });
+    const ergebnis = await durchfuehrungRepository.setzen({
+      tag: ort.weekTag, name, maId: maId || null,
+      schichtKey: zurueck.durchfuehrung.schichtSchluessel,
+      status, grundId, notiz, akteur, rolle, baustelle, datumLabel,
+      schichtDatum: schichtDatum || tag,
+    });
+    const quelle = quelleVon({ wer: akteur, wann: jetztIso(), kanal });
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.quellen = { ...z.quellen, durchfuehrung: quelle };
+      return z;
+    });
+    invalidiere();
+    return { id, eintrag: ergebnis, quelle };
+  },
+
+  // ============================================================
+  //  ⑥ `korrigieren` — RÈGLE DE L'UPDATE 16.
+  //
+  //  Catégorie ET texte (`korrekturFehler`), « gesehen » réservé à chefin,
+  //  teamleiter et master (`gesehenFehler`), mois clos refusé en NOMMANT ce
+  //  qui bloque (`korrekturPruefen`, §5.2). Une correction append-only : elle
+  //  s'ajoute à la liste, elle n'écrase jamais la précédente (garde n°158).
+  // ============================================================
+  async korrigieren({ sid, tag, person, ort, kategorie, text, akteur, rolle,
+    feld = null } = {}) {
+    const kFehler = korrekturFehler({ kategorie, text });
+    if (kFehler) throw new Error(kFehler);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    // Le motif de la correction EST le texte : la garde du mois clos le reçoit,
+    // et ne peut donc plus refuser « ohne Grund » sur une correction motivée.
+    const kontext = await abschlussKontext({ tag, rolle, grund: text });
+    await abschlussWachePruefen(kontext);
+
+    const eintrag = { id: rid(), kategorie: clean(kategorie), text: clean(text),
+      feld: clean(feld) || null, akteur: clean(akteur) || null,
+      rolle: clean(rolle) || null, ts: jetztIso(), gesehen: null };
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.korrekturen = [...z.korrekturen, eintrag];
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund",
+      aktion: kontext ? "zeitbefund_korrigiert_nach_abschluss" : "zeitbefund_korrigiert",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: null, nachher: korrekturKategorieLabel(kategorie),
+      grund: clean(text),
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null },
+      details: kontext
+        ? { art: kontext.art, wort: kontext.wort, wirktAuf: kontext.wirktAuf,
+          hinweis: kontext.hinweis, kategorie: clean(kategorie) }
+        : { kategorie: clean(kategorie) } });
+    invalidiere();
+    return eintrag;
+  },
+
+  /** Le « gesehen » d'une correction — chefin, teamleiter, master, et
+   *  personne d'autre (clause 226). Un refus dit POURQUOI. */
+  async korrekturGesehen({ id, korrekturId, rolle, akteur } = {}) {
+    const rFehler = gesehenFehler(rolle);
+    if (rFehler) throw new Error(rFehler);
+    if (!id || !korrekturId) throw new Error(KORREKTUR_UNBEKANNT);
+    let getroffen = null;
+    await zusatzSchreiben(id, (alt) => {
+      if (!alt) return null;
+      const z = { ...alt };
+      z.korrekturen = (z.korrekturen || []).map((k) => {
+        if (!k || k.id !== korrekturId) return k;
+        getroffen = { ...k, gesehen: { von: clean(akteur) || null,
+          rolle: clean(rolle).toLowerCase(), ts: jetztIso() } };
+        return getroffen;
+      });
+      return z;
+    });
+    if (!getroffen) throw new Error(KORREKTUR_UNBEKANNT);
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_korrektur_gesehen",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: null, nachher: korrekturKategorieLabel(getroffen.kategorie),
+      grund: getroffen.text || null,
+      ref: { id, korrekturId }, details: null });
+    invalidiere();
+    return getroffen;
+  },
+
+  // ============================================================
+  //  ⑦ `kastenNachPlan` — LE GESTE COMMODE, ET SA DOUBLE BORNE.
+  //
+  //  Reprendre les heures du plan comme heures réelles fabrique un Befund à
+  //  partir d'un Plan : exactement ce que F2 interdit en silence. Il reste
+  //  possible — c'est le cas courant du chantier où tout s'est passé comme
+  //  prévu — sous DEUX conditions qui ne se contournent pas :
+  //   · une confirmation EXPLICITE (`bestaetigt: true`, `nachPlanFehler`) ;
+  //   · le canal `nach_plan` inscrit sur CHAQUE valeur, si bien que l'écran
+  //     peut dire, ligne par ligne, laquelle vient d'un homme et laquelle
+  //     vient du plan. Jamais un défaut muet.
+  //
+  //  ET IL N'ÉCRASE RIEN. Une Ist déjà saisie par quelqu'un reste : le plan
+  //  ne recouvre pas une mesure ([[le-garde-fou-qui-cache-le-manque]]). Ce qui
+  //  est sauté est NOMMÉ dans le retour, jamais perdu en silence.
+  // ============================================================
+  async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle } = {}) {
+    const liste = Array.isArray(eintraege) ? eintraege : [];
+    if (!liste.length) return { anzahl: 0, uebersprungen: [], gesetzt: [] };
+    // La borne s'évalue sur la PREMIÈRE ligne : elle porte les heures du plan,
+    // et un Kasten sans heures n'a rien à reprendre.
+    const erste = liste[0] || {};
+    const nFehler = nachPlanFehler({ bestaetigt, von: erste.von, bis: erste.bis });
+    if (nFehler) throw new Error(nFehler);
+
+    const I = (await sGet("state:ist", {})) || {};
+    const uebersprungen = [], gesetzt = [];
+    for (const z of liste) {
+      if (!z || !z.ort) continue;
+      const k = ortSchluessel(z.ort);
+      const v = clean(z.von), b = clean(z.bis);
+      if (!k || !v || !b) { uebersprungen.push({ name: clean(z.person && z.person.name),
+        grund: "ohne Planzeit" }); continue; }
+      const vorhanden = I[k];
+      if (vorhanden && (clean(vorhanden.von) || clean(vorhanden.bis))) {
+        uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
+        continue;
+      }
+      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: "" });
+      if (kontext && !kontext.erlaubt) {
+        uebersprungen.push({ name: clean(z.person && z.person.name),
+          grund: kontext.fehler.join(" · ") });
+        continue;
+      }
+      const ts = jetztIso();
+      await spiegelEintrag("state:ist", k, { von: v, bis: b, ts,
+        ...(z.abgleich ? { st: clean(z.abgleich) } : {}),
+        ...(z.planNetto == null ? {} : { plan: z.planNetto }) });
+      const id = zeitbefundId({ sid: z.sid, tag: z.tag, person: z.person });
+      await zusatzSchreiben(id, (alt) => {
+        const zz = leeresZusatz(alt, { sid: z.sid, tag: z.tag, person: z.person, ort: z.ort });
+        zz.quellen = { ...zz.quellen,
+          ist: quelleVon({ wer: akteur, wann: ts, kanal: "nach_plan" }) };
+        return zz;
+      });
+      gesetzt.push({ id, name: clean(z.person && z.person.name), von: v, bis: b });
+    }
+    if (gesetzt.length) {
+      await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan",
+        akteur: clean(akteur) || null, rolle: rolle || null,
+        vorher: "—", nachher: String(gesetzt.length), grund: null,
+        ref: { anzahl: gesetzt.length },
+        details: { kanal: "nach_plan", uebersprungen: uebersprungen.length,
+          namen: gesetzt.map((g) => g.name) } });
+    }
+    invalidiere();
+    return { anzahl: gesetzt.length, gesetzt, uebersprungen };
+  },
+};
+
+/** Les jours ISO d'une période, bornes comprises. Plafonné à un an : une
+ *  période absurde (une faute de frappe sur l'année) ne doit pas fabriquer
+ *  cent mille entrées avant que quelqu'un s'en aperçoive. */
+function tageZwischen(von, bis) {
+  const out = [];
+  const a = new Date(`${von}T12:00:00`), b = new Date(`${bis}T12:00:00`);
+  if (isNaN(a) || isNaN(b)) return out;
+  for (let d = new Date(a); d <= b && out.length < 366; d.setDate(d.getDate() + 1)) {
+    out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+export const ZEITBEFUND_OHNE_IDENTITAET =
+  "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
+export const IST_OHNE_SCHICHT =
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden";
+export const DURCHFUEHRUNG_OHNE_SCHICHT =
+  "Ein Durchführungsbefund gehört zu einer Schicht";
+export const ABWESENHEIT_OHNE_ZEITRAUM =
+  "Eine Abwesenheit braucht einen Zeitraum — von und bis";
+export const ABWESENHEIT_VERDREHT =
+  "Das Ende liegt vor dem Anfang — den Zeitraum prüfen";
+export const ABWESENHEIT_OHNE_ART =
+  "Ohne Art ist die Abwesenheit nicht einzuordnen";
+export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
+
+// ------------------------------------------------------------
+//  LA PORTE. UNE SEULE entrée de matrice pour les sept commandes
+//  (clause 226). `list` est une LECTURE : elle ne se refuse pas — le droit de
+//  regarder vit dans les vues (`DISPO_ALLOW`), pas dans la matrice d'écriture,
+//  et un refus posé ici viderait des écrans entiers (torwache.js, `mitWache`).
+// ------------------------------------------------------------
+export const zeitbefundRepository = seriellesRepository(ZEITBEFUND_KEY, _roh, {
+  nurLesen: ["list"],
+  wache: torWache(ZEITBEFUND_BEREICH),
+});
