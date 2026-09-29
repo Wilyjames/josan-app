@@ -1,0 +1,98 @@
+// ============================================================
+//  LE GABARIT D'UN DOCUMENT RANGÉ — une seule table, par modèle.
+//  29.09.2026 · Wortlaut 248 (« tout les documents … doivent pouvoir être
+//  téléchargés par pdf … ou envoyés par whatsapp ou par app aux concernées »).
+//
+//  LE FAIT, mesuré sur 405f0c07. La branche DOKUMENT de PhaseCSchirme passait
+//  `dokument.gabarit` à DokumentAnsicht et à `exportieren` — un champ que
+//  `normDokument` ne NOMME PAS, donc qui n'existe sur aucun document rangé.
+//  Le gabarit valait toujours `null` : DokumentAnsicht rendait `null` (un
+//  panneau vide à l'ouverture d'une version de Checkliste), et le PDF n'avait
+//  rien à imprimer. Aucune erreur ne le disait.
+//
+//  POURQUOI UNE TABLE ET PAS UN CHAMP. Ranger le gabarit DANS chaque document
+//  aurait gonflé `state:dokumente` de quelques kilo-octets par version, pour
+//  une donnée que le code sait refaire. Le gabarit se RECONSTRUIT donc depuis
+//  ce que le document porte : son modèle (`vorlage`), sa version de modèle,
+//  son année, et, pour le Leistungsnachweis, ses feuilles.
+//
+//  CE QUE CETTE TABLE NE FAIT PAS. Elle ne devine aucun modèle : un modèle
+//  inconnu rend `null`, et l'écran dit pourquoi (« Für dieses Dokument ist
+//  keine Vorlage hinterlegt ») au lieu de peindre un document vide.
+//
+//  FICHIER PUR : aucune I/O, aucun repository. Il importe des LOGIQUES.
+// ============================================================
+import { CHECKLISTE_VORLAGE, checklisteGabarit } from "../checkliste.js";
+import { KONTROLLE_VORLAGE_ID, kontrolleGabarit } from "../kontrolle.js";
+import { lnwGabarit } from "../lnwVordruck.js";
+import { LNW_FWD, LNW_INFRAGO } from "../kunden.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** Les identifiants de gabarit que `lnwGabarit` pose (`LNW-FWD`,
+ *  `LNW-INFRAGO`), rendus à leur type de Kunde. */
+const LNW_TYP_VON_ID = Object.freeze({ "LNW-FWD": LNW_FWD, "LNW-INFRAGO": LNW_INFRAGO });
+
+/** L'année de l'annexe Personal : celle du Zeitraum quand il tient dans une
+ *  seule année — deux années n'en fabriquent pas une (checklisteGabarit). */
+function jahrDesZeitraums(dok) {
+  const z = dok && dok.zeitraum;
+  const von = z && z.von ? new Date(z.von) : null;
+  const bis = z && z.bis ? new Date(z.bis) : null;
+  if (!von || isNaN(von)) return null;
+  const j = von.getFullYear();
+  return !bis || isNaN(bis) || bis.getFullYear() === j ? j : null;
+}
+
+/**
+ *  LES FEUILLES D'UN LEISTUNGSNACHWEIS RANGÉ. Le gabarit du LNW est une
+ *  donnée qui dépend du nombre de feuilles (une table `blatt<n>` chacune) et,
+ *  pour le FWD, de la date de chaque feuille (champ `b<n>_datum`). Le document
+ *  porte les deux : on les relit, on n'en invente aucune.
+ */
+function lnwBlaetterAusDokument(dok) {
+  const tabellen = (dok && dok.tabellen) || {};
+  const felder = (dok && dok.felder) || {};
+  const nummern = Object.keys(tabellen)
+    .map((k) => /^blatt(\d+)$/.exec(k))
+    .filter(Boolean)
+    .map((m) => Number(m[1]))
+    .sort((a, b) => a - b);
+  return nummern.map((n) => {
+    const f = felder[`b${n}_datum`];
+    return { datum: f && typeof f === "object" ? txt(f.wert) || null : txt(f) || null, zeilen: [] };
+  });
+}
+
+/**
+ *  Le gabarit d'un document rangé, ou `null` quand son modèle n'est pas
+ *  connu ici. `null` n'est jamais remplacé par un gabarit « générique » :
+ *  un papier imprimé sur le mauvais modèle serait un autre document.
+ */
+export function gabaritFuerDokument(dok) {
+  const v = txt(dok && dok.vorlage);
+  if (!v) return null;
+  if (v === CHECKLISTE_VORLAGE) return checklisteGabarit(jahrDesZeitraums(dok));
+  if (v === KONTROLLE_VORLAGE_ID) return kontrolleGabarit(null);
+  const typ = LNW_TYP_VON_ID[v];
+  if (typ) {
+    const blaetter = lnwBlaetterAusDokument(dok);
+    if (!blaetter.length) return null;
+    const tabellen = (dok && dok.tabellen) || {};
+    const r = lnwGabarit(typ, {
+      blaetter,
+      vorlageVersion: txt(dok.vorlageVersion) || null,
+      material: Object.prototype.hasOwnProperty.call(tabellen, "material_geplant") ? [] : null,
+      // Les dates des feuilles sont DÉJÀ écrites à l'allemande dans le
+      // document : les réécrire ferait deux formats pour une seule feuille.
+      datumText: (x) => txt(x),
+    });
+    return r && r.gabarit ? r.gabarit : null;
+  }
+  return null;
+}
+
+/** Les modèles que cette table sait reconstruire — pour le banc et l'écran. */
+export const GABARIT_VORLAGEN = Object.freeze([
+  CHECKLISTE_VORLAGE, KONTROLLE_VORLAGE_ID, ...Object.keys(LNW_TYP_VON_ID),
+]);

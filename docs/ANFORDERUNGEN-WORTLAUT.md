@@ -5647,3 +5647,21 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    ligne reste « zu ergänzen » et la liste dit où la saisir. La Betra
    traverse la sauvegarde de la semaine et le réimport de la Dispo sans se
    perdre.]
+
+« tout les documnts , leistungsnachweis qui sont vorbereitet par l app , checkliste , baustelle kontrole doivent pouvoir etre tellecharger par pdf..ou envoyer par whassap ou par app aux concernées » (29.09.2026, Wilfrid, CEO)
+
+[→ (248) TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ,
+   PARTAGÉ PAR WHATSAPP OU ENVOYÉ DANS L'APP AUX CONCERNÉS. Leistungsnachweis,
+   Checkliste, Baustellenkontrolle et tout document rangé au
+   Baustellen-Postfach s'ouvrent sur leur modèle (le gabarit se reconstruit
+   depuis le document) et portent quatre gestes : « PDF herunterladen »,
+   « Drucken », « Per WhatsApp » et « In der App senden ». WhatsApp passe par
+   le partage simple (clause 250, point 7) : la fenêtre de partage du
+   téléphone, la pièce jointe ; sans elle, le PDF se télécharge et un lien
+   wa.me s'ouvre. L'envoi dans l'app dépose le PDF dans la cloche de chaque
+   personne concernée et cochée : les personnes des Schichten du document,
+   sous leur nom « abgerechnet als » (clause 245). Tant qu'une case
+   obligatoire est ouverte, le document ne part ni par WhatsApp ni par
+   l'app, et le bouton dit pourquoi ; télécharger et imprimer restent
+   possibles. Un envoi réussi marque le document « gesendet », avec les
+   noms.]

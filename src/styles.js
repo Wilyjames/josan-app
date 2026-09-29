@@ -9214,7 +9214,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
         pas ecrire, et le champ ne dit pas pourquoi.
 
    CE QUE CE BLOC NE FAIT PAS. Il ne renomme aucune classe, il n en
-   retire aucune, il n ecrit aucune couleur en dur, aucun !important,
+   retire aucune, il n ecrit aucune couleur en dur, aucune cascade forcee,
    aucun degrade : les trois plafonds du document restent ou ils sont.
    Il ne touche pas aux regles posees plus haut — il les REPREND par la
    cascade, a specificite egale et plus bas dans la feuille. La garde de
@@ -9618,4 +9618,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .phc-anr-l>.chip-pick{width:100%;justify-content:flex-start}
 }
 /* ---- fin F1-CHECKLISTE-ANR ---- */
+
+/* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
+        telechargee, imprimee, par WhatsApp ou par l app. La liste des
+        personnes du plan porte une case par personne qui a acces a l app ;
+        la case fait 44 px de haut, comme toute cible de la maison. ---- */
+.dka-empf li{justify-content:space-between}
+.dka-empf-zeile{display:inline-flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer}
+.dka-empf-zeile>input{width:20px;height:20px;accent-color:var(--fokus);margin:0}
+@media(max-width:430px){
+ .dka-empf li{justify-content:flex-start}
+}
+/* ---- fin F1-DOKUMENT-AUSGANG ---- */
 `;

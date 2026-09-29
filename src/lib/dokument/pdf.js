@@ -532,11 +532,14 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
   return { doc, plan };
 }
 
-/** Nom de fichier d'un document sortant : gabarit, numéro, version. */
+/** Nom de fichier d'un document sortant : gabarit, numéro, A-Nummer, version.
+ *  L'A-Nummer y entre (Wortlaut 246, 248) : deux Checklisten d'une même AKTE
+ *  descendaient sous le MÊME nom, et la seconde écrasait la première dans le
+ *  dossier de téléchargement. */
 export function dokumentDateiName(gabarit, dokument) {
   const G = normGabarit(gabarit) || { id: "Dokument" };
   const D = normDokument(dokument) || { version: 1 };
-  const teil = [G.id || "Dokument", D.akte || D.id, "v" + D.version]
+  const teil = [G.id || "Dokument", D.akte || D.id, D.anr, "v" + D.version]
     .filter(Boolean).join("_").replace(/[^\w.-]+/g, "-");
   return `Josan_${teil}.pdf`;
 }

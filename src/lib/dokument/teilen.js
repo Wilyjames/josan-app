@@ -1,0 +1,149 @@
+// ============================================================
+//  LA SORTIE D'UN DOCUMENT : TÉLÉCHARGER, WHATSAPP, L'APP.
+//  29.09.2026 · Wortlaut 248 : « tout les documents, leistungsnachweis qui
+//  sont vorbereitet par l'app, checkliste, baustelle kontrole doivent pouvoir
+//  être téléchargés par pdf .. ou envoyés par whatsapp ou par app aux
+//  concernées ». Et la réponse de Wilfrid du 29.09 (clause 250, point 7) :
+//  WhatsApp, c'est le partage simple — la fenêtre de partage du téléphone, ou
+//  un lien wa.me — sans compte Business.
+//
+//  CE FICHIER EST PUR. Il ne rend pas de PDF, n'écrit rien, n'envoie rien :
+//  il dit QUOI envoyer (le message, le nom du fichier), À QUI (les personnes
+//  que le document concerne), et S'IL PEUT partir. L'écran et la porte font
+//  le reste, chacun avec son droit.
+//
+//  TROIS RÈGLES.
+//  ① UN DOCUMENT QUI DOIT ENCORE ÊTRE COMPLÉTÉ NE PART PAS. C'est la règle du
+//     modèle (objekt.js, `uebergangPruefen` vers « gesendet ») : tant qu'une
+//     case obligatoire est ouverte, ni WhatsApp ni l'app ne l'envoient — et
+//     le refus dit lesquelles. Télécharger et imprimer restent possibles : la
+//     feuille imprime sa liste « à compléter » avec elle.
+//  ② LES CONCERNÉS VIENNENT DU PLAN, pas d'une saisie : ce sont les
+//     personnes des Schichten du document, sous le nom de la colonne
+//     « abgerechnet als » (Wortlaut 245), rapprochées de leur fiche. Une
+//     personne sans fiche reste NOMMÉE, sans adresse : on ne l'invente pas.
+//  ③ UN NUMÉRO QUI NE SE LIT PAS N'OUVRE PAS WHATSAPP. Sans numéro, le lien
+//     wa.me s'ouvre sans destinataire et WhatsApp fait choisir.
+// ============================================================
+import { clean, gleicherName } from "../format.js";
+import { waHref } from "../kontakt.js";
+import { normDokument, feldText, offenePflicht, ZU_ERGAENZEN_TEXT } from "./objekt.js";
+import { normGabarit, dokumentDateiName } from "./pdf.js";
+
+const txt = (v) => clean(v);
+
+/** Les trois sorties, et l'impression — des CODES ; l'écran les traduit. */
+export const AUSGANG = Object.freeze({ PDF: "pdf", DRUCKEN: "drucken", WHATSAPP: "whatsapp", APP: "app" });
+
+/** La valeur d'un champ, ou rien — jamais le mot « zu ergänzen » dans un message. */
+function wert(dok, feld) {
+  const w = feldText(dok, feld);
+  return w && w !== ZU_ERGAENZEN_TEXT ? txt(w) : "";
+}
+
+/** Le titre d'un document tel qu'il voyage : modèle · chantier · A-Nr. · version. */
+export function dokumentBetreff(dokument, gabarit) {
+  const D = normDokument(dokument);
+  if (!D) return "";
+  const G = normGabarit(gabarit);
+  const titel = (G && G.titel) || D.vorlage;
+  return [titel, wert(D, "baustelle"), D.anr, `Version ${D.version}`].filter(Boolean).join(" · ");
+}
+
+/** Le message qui accompagne la pièce. `mitDatei` : la pièce part JOINTE (la
+ *  fenêtre de partage) ; sinon le message nomme le fichier qui suit à part —
+ *  un lien wa.me ne porte pas de pièce jointe, et le taire tromperait. */
+export function teilenText(dokument, gabarit, { mitDatei = true } = {}) {
+  const D = normDokument(dokument);
+  if (!D) return "";
+  const zeilen = [dokumentBetreff(D, gabarit)];
+  const zeitraum = wert(D, "zeitraum");
+  if (zeitraum) zeilen.push(`Zeitraum: ${zeitraum}`);
+  zeilen.push(mitDatei
+    ? "Das Dokument ist als PDF angehängt."
+    : `Das PDF (${dokumentDateiName(gabarit, D)}) wird separat gesendet.`);
+  return zeilen.join("\n");
+}
+
+/** Le lien WhatsApp : vers une personne quand son numéro se lit, sinon sans
+ *  destinataire — WhatsApp fait alors choisir le contact (règle ③). */
+export function whatsappLink(text, tel = "") {
+  const mitNummer = tel ? waHref(tel, text) : "";
+  return mitNummer || `https://wa.me/?text=${encodeURIComponent(String(text || ""))}`;
+}
+
+/**
+ *  PEUT-IL PARTIR ? (règle ①). Rend `null` quand oui, sinon un refus NOMMÉ :
+ *  `{ code, text, felder[] }` — l'écran le dit au point de refus (title) et
+ *  après le geste, jamais un « geht nicht » sans motif (09.08).
+ */
+export function versandSperre(dokument) {
+  const D = normDokument(dokument);
+  if (!D) return { code: "kein_dokument", text: "Dieses Dokument gibt es nicht", felder: [] };
+  const offen = offenePflicht(D);
+  if (offen.length) {
+    return {
+      code: "pflichtfelder_offen",
+      text: "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus.",
+      felder: offen.map((o) => txt(o.label)).filter(Boolean),
+    };
+  }
+  return null;
+}
+
+/**
+ *  LES CONCERNÉS (règle ②). `einsaetze` : les Einsätze du document, tels que
+ *  `weekEinsaetze` les rend — `name` y est DÉJÀ la personne effective
+ *  (abgerechnet, repli gemeldet). `sd` : les Stammdaten, pour la fiche.
+ *
+ *  Rend une ligne par personne, dans l'ordre des noms :
+ *    { name, funktionen[], maId, tel, an }
+ *  `an` est l'adresse de la cloche (`ma:<id>`), ou `null` sans fiche.
+ */
+export function dokumentEmpfaenger(einsaetze, sd = null) {
+  const leute = new Map();
+  const mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
+  for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
+    const name = txt(e && e.name);
+    if (!name) continue;
+    const schluessel = name.toLowerCase();
+    if (!leute.has(schluessel)) {
+      const ma = mitarbeiter.find((m) => m && gleicherName(m.name, name)) || null;
+      leute.set(schluessel, {
+        name, funktionen: [],
+        maId: ma && txt(ma.id) ? txt(ma.id) : null,
+        tel: ma && txt(ma.tel) ? txt(ma.tel) : "",
+        an: ma && txt(ma.id) ? "ma:" + txt(ma.id) : null,
+      });
+    }
+    const f = txt(e.funktion);
+    const p = leute.get(schluessel);
+    if (f && !p.funktionen.includes(f)) p.funktionen.push(f);
+  }
+  return [...leute.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ *  LES CLOCHES DE L'APP — une par destinataire qui a une fiche. Le document
+ *  part avec son PDF (`dateiId`, la pièce que la porte a rangée) : la cloche
+ *  sait déjà montrer une pièce jointe (NotificationCenter, « 📎 Anhang »).
+ *  L'`id` est déterministe par document ET par personne : renvoyer la même
+ *  version à la même personne remplace la cloche au lieu de l'empiler.
+ */
+export function appMeldungen(dokument, gabarit, empfaenger, { dateiId = null, von = "" } = {}) {
+  const D = normDokument(dokument);
+  if (!D || !txt(dateiId)) return [];
+  const betreff = dokumentBetreff(D, gabarit);
+  return (Array.isArray(empfaenger) ? empfaenger : [])
+    .filter((p) => p && p.an)
+    .map((p) => ({
+      id: `dokument-${D.id}-${p.maId || p.an}`,
+      an: p.an,
+      typ: "dokument_gesendet",
+      prioritaet: "info",
+      titel: betreff,
+      text: txt(von) ? `Gesendet von ${txt(von)}. Das PDF ist angehängt.` : "Das PDF ist angehängt.",
+      dateiId: txt(dateiId),
+      dokumentId: D.id,
+    }));
+}

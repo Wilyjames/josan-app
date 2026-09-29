@@ -119,6 +119,15 @@ const DOK_PROPS = (dokument) => ({
   onVersion: async () => ({ ok: true }), onExport: async () => ({ ok: true }),
   onZustand: async () => ({ ok: true }), onRueckgabe: async () => ({ ok: true }),
   onNeueVersion: async () => ({ ok: true }), onSchliessen: RIEN,
+  // Wortlaut 248 — la sortie : chaque geste n'existe que câblé, et la liste
+  // des personnes vient du plan (une avec accès à l'app, une sans).
+  onHerunterladen: async () => ({ ok: true }), onDrucken: async () => ({ ok: true }),
+  onTeilen: async () => ({ art: "geteilt" }), onAppSenden: async () => ({ gesendet: 1 }),
+  darfSenden: true,
+  empfaenger: [
+    { name: "Muster Person A", funktionen: ["SAS"], maId: "ma-1", tel: "0900 000001", an: "ma:ma-1" },
+    { name: "Beispiel Person B", funktionen: ["SIPO"], maId: null, tel: "", an: null },
+  ],
 });
 
 const PASSES = [

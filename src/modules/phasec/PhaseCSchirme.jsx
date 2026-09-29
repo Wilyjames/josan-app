@@ -34,7 +34,17 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, gruppenKaesten, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+// Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
+// message et les destinataires (pur), et la porte de l'appareil.
+import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
+import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../../lib/dokument/pdf.js";
+import {
+  dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger, appMeldungen,
+} from "../../lib/dokument/teilen.js";
+import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
+import { Z_GESENDET, istEingefroren } from "../../lib/dokument/objekt.js";
+import { notificationsRepository } from "../notifications/repository.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -146,6 +156,41 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       .sort((a, b) => (a.version || 1) - (b.version || 1));
   }, [dokument, alleDok]);
 
+  // 29.09.2026 · Wortlaut 248 — LE GABARIT D'UN DOCUMENT RANGÉ SE RECONSTRUIT
+  // PAR SON MODÈLE. Cette branche passait `dokument.gabarit` : un champ que
+  // `normDokument` ne nomme pas, donc TOUJOURS `null` — DokumentAnsicht
+  // rendait un panneau vide, et le PDF n'avait rien à imprimer.
+  const dokGabarit = useMemo(() => (dokument ? gabaritFuerDokument(dokument) : null), [dokument]);
+
+  // LES CONCERNÉS D'UN DOCUMENT, lus au PLAN : les Schichten de son chantier
+  // (sa grappe, son A-Nummer quand il en porte une), bornées à sa période
+  // quand elle se lit, ou à ses jours de Kasten (Kontrolle). Le nom est celui
+  // de « abgerechnet als » (weekEinsaetze, Wortlaut 245). `null` tant que le
+  // document n'a pas de chantier : un inconnu n'est pas « personne ».
+  const dokEmpfaenger = useMemo(() => {
+    if (!dokument || !dokument.baustelle) return null;
+    const g = gruppeAusBaustelleKey(weeks, dokument.baustelle);
+    if (!g) return [];
+    const bund = postfachDerGruppe(weeks, dokument.anr ? { ...g, nurAnr: dokument.anr } : g);
+    const z = dokument.zeitraum || null;
+    const tagVon = (x) => {
+      if (!x) return "";
+      if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
+      const d = new Date(x);
+      if (isNaN(d)) return "";
+      return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+    };
+    const von = tagVon(z && z.von), bis = tagVon(z && z.bis);
+    const [wtag, biText] = String(dokument.baustelle).split("|");
+    const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
+    const eins = bund.einsaetze.filter((e) => {
+      if (tage) return e.weekTag === wtag && String(e.block) === String(biText) && tage.includes(e.tag);
+      const t = tagVon(e.datum);
+      return (!von || t >= von) && (!bis || t <= bis);
+    });
+    return dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
+  }, [dokument, weeks, data]);
+
   const kasten = useMemo(
     () => (ziel && ziel.baustelleKey ? baustelleAusKey(weeks, ziel.baustelleKey) : null),
     [weeks, ziel]);
@@ -240,6 +285,75 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       .finally(() => { entwurfLaeuft.current = false; });
   };
 
+  // ------------------------------------------------------------
+  //  29.09.2026 · Wortlaut 248 — LES GESTES DE LA SORTIE.
+  //  Télécharger, imprimer et partager N'ÉCRIVENT RIEN : la pièce se rend dans
+  //  l'appareil, à la volée, pour tous les profils qui voient le document.
+  //  L'envoi dans l'app, lui, RANGE la pièce (`exportieren`, domaine
+  //  « dateien ») pour que la cloche la porte, puis sonne chez chaque
+  //  destinataire (domaine « meldungen »), puis marque le document « gesendet »
+  //  avec les noms — trois portes, chacune avec son droit, et un refus dit.
+  // ------------------------------------------------------------
+  const dokVon = (id) => (alleDok || []).find((x) => x && x.id === id) || null;
+  const pdfErzeugen = async (dok) => {
+    const plan = await messeDokumentPdf(dokGabarit, dok);
+    const datei = await dokumentPdfDatenUrl(dokGabarit, dok, { plan });
+    return { plan, datei };
+  };
+  const alsGesendet = async (dok, grund) => {
+    if (!kannSchreiben || !dok || istEingefroren(dok) || dok.zustand === Z_GESENDET) return null;
+    const r = await dokumentAblage.zustand(dok.id, Z_GESENDET, { grund, von: akteur });
+    frisch();
+    return r;
+  };
+  const herunterladenGeste = async (id) => {
+    const dok = dokVon(id);
+    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok);
+    await pdfHerunterladen(datei);
+    return { plan };
+  };
+  const druckenGeste = async (id) => {
+    const dok = dokVon(id);
+    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    await dokumentPdfDrucken(dokGabarit, dok);
+    return null;
+  };
+  const teilenGeste = async (id, { tel = "" } = {}) => {
+    const dok = dokVon(id);
+    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const sperre = versandSperre(dok);
+    if (sperre) return { refus: sperre };
+    const { datei } = await pdfErzeugen(dok);
+    const r = await pdfTeilen(datei, { titel: dokumentBetreff(dok, dokGabarit), text: teilenText(dok, dokGabarit, { mitDatei: true }) });
+    if (r.art === "nicht_moeglich") {
+      // Le partage simple, sans fenêtre de partage : la pièce descend, et
+      // WhatsApp s'ouvre avec un message qui dit qu'elle suit à part.
+      await pdfHerunterladen(datei);
+      linkOeffnen(whatsappLink(teilenText(dok, dokGabarit, { mitDatei: false }), tel));
+      return { art: "wa_link" };
+    }
+    if (r.art === "geteilt") await alsGesendet(dok, "Über die Teilen-Funktion des Geräts geteilt");
+    return r;
+  };
+  const appSendenGeste = async (id, empfaenger) => {
+    const dok = dokVon(id);
+    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const sperre = versandSperre(dok);
+    if (sperre) return { refus: sperre };
+    const ex = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur });
+    frisch();
+    if (ex && ex.refus) return ex;
+    const meldungen = appMeldungen(ex.dokument, dokGabarit, empfaenger,
+      { dateiId: ex.dokument.ausgabe && ex.dokument.ausgabe.dateiId, von: akteur });
+    if (!meldungen.length) return { refus: { text: "Keine Person mit Zugang zur App ausgewählt." } };
+    await notificationsRepository.sendeAlle(meldungen);
+    const namen = (empfaenger || []).filter((x) => x && x.an).map((x) => x.name).join(", ");
+    const z = await alsGesendet(ex.dokument, `In der App gesendet an: ${namen}`);
+    if (z && z.refus) return z;
+    return { gesendet: meldungen.length };
+  };
+
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
@@ -278,12 +392,25 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!dokument) return leer(
       tt("Dieses Dokument gibt es nicht mehr."),
       tt("Es wurde entfernt, oder die Kette wurde durch eine neue Version ersetzt."));
+    // Un modèle inconnu ne se peint pas sur un gabarit « générique » : le
+    // panneau le dit, au lieu de se taire (il rendait un vide, Wortlaut 248).
+    if (!dokGabarit) return leer(
+      tt("Für dieses Dokument ist keine Vorlage hinterlegt."),
+      tt("Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben."));
     inhalt = (
       <DokumentAnsicht
-        dokument={dokument} kette={kette} gabarit={dokument.gabarit || null}
+        dokument={dokument} kette={kette} gabarit={dokGabarit}
         darfSchreiben={kannSchreiben} akteur={akteur} toast={toast}
-        onVersion={async (id) => { const r = await dokumentAblage.versionAnlegen(id, { von: akteur }); frisch(); return r; }}
-        onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokument.gabarit || null, { von: akteur }); frisch(); return r; }}
+        /* Un clic sur une version l'OUVRE. Il appelait `versionAnlegen` :
+           ouvrir une version en créait une nouvelle, à chaque clic. */
+        onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
+        onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
+        onHerunterladen={herunterladenGeste}
+        onDrucken={druckenGeste}
+        onTeilen={teilenGeste}
+        onAppSenden={appSendenGeste}
+        empfaenger={dokEmpfaenger}
+        darfSenden={kannSchreiben}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}

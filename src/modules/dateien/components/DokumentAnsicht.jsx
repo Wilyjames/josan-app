@@ -30,6 +30,23 @@
 //    son motif ; l'écran l'affiche tel quel (« un refus exige son motif »,
 //    09.08) au lieu du « Speichern fehlgeschlagen » qui ne dit rien.
 //
+//  ============================================================
+//  29.09.2026 · Wortlaut 248 — LA PIÈCE SORT : TÉLÉCHARGÉE, IMPRIMÉE, PAR
+//  WHATSAPP OU PAR L'APP. « PDF erzeugen » rangeait le PDF sans le donner à
+//  personne, « Drucken » n'avait pas de fil, et « Versenden » changeait l'état
+//  sans rien envoyer. Chaque geste est désormais celui qu'il dit être :
+//    · « PDF herunterladen » descend la pièce sur l'appareil ;
+//    · « Drucken » l'ouvre dans la fenêtre d'impression ;
+//    · « Per WhatsApp » la confie à la fenêtre de partage du téléphone (la
+//      pièce jointe), ou, sans elle, télécharge le PDF et ouvre wa.me — le
+//      partage simple, sans compte Business (clause 250, point 7) ;
+//    · « In der App senden » la dépose dans la cloche des personnes que le
+//      document concerne, PDF joint.
+//  Les deux envois respectent la règle du modèle : tant qu'une case
+//  obligatoire est ouverte, le document ne part pas — et le bouton dit
+//  pourquoi AVANT le clic. « Als gesendet markieren » reste pour une pièce
+//  partie hors de l'app (courriel, papier) : il le dit en toutes lettres.
+//
 //  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.dka-`),
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
@@ -46,6 +63,7 @@ import {
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit } from "../../../lib/dokument/pdf.js";
+import { versandSperre } from "../../../lib/dokument/teilen.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -63,10 +81,22 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 export default function DokumentAnsicht({
   dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
+  // Wortlaut 248 — la sortie. Chaque geste n'existe que si l'hôte le câble :
+  // un bouton sans fil serait un geste mort (audit des gestes morts).
+  //   onHerunterladen(id)          → { refus } | { plan }
+  //   onTeilen(id, { tel })        → { refus } | { art: "geteilt" | "abgebrochen" | "wa_link" }
+  //   onAppSenden(id, empfaenger)  → { refus } | { gesendet: n }
+  //   empfaenger : les personnes que le document concerne (teilen.js), ou
+  //   `null` tant que l'hôte ne les a pas lues — jamais `[]` par défaut.
+  onHerunterladen, onTeilen, onAppSenden, empfaenger = null, darfSenden = false,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState("");
+  // Le choix des destinataires de l'app. `null` = pas encore touché : TOUS
+  // ceux qui ont un accès à l'app sont proposés cochés — le choix est visible,
+  // et se défait case par case avant l'envoi.
+  const [abgewaehlt, setAbgewaehlt] = useState(() => new Set());
   const dateiRef = useRef(null);
 
   const G = useMemo(() => normGabarit(gabarit), [gabarit]);
@@ -77,6 +107,18 @@ export default function DokumentAnsicht({
   const d = dokument;
   const eingefroren = istEingefroren(d);
   const hatRueckgabe = !!(d.rueckgabe && d.rueckgabe.dateiId);
+  // La règle du modèle, JUGÉE AVANT le clic : le bouton porte le motif.
+  const sperre = versandSperre(d);
+  const sperreText = sperre
+    ? `${tt(sperre.text)}${sperre.felder.length ? " — " + sperre.felder.map((f) => tt(f)).join(", ") : ""}`
+    : "";
+  const leute = Array.isArray(empfaenger) ? empfaenger : null;
+  const gewaehlt = leute ? leute.filter((p) => p.an && !abgewaehlt.has(p.an)) : [];
+  const umschalten = (an) => setAbgewaehlt((alt) => {
+    const neu = new Set(alt);
+    if (neu.has(an)) neu.delete(an); else neu.add(an);
+    return neu;
+  });
 
   // Un refus remonté par une porte s'AFFICHE. `null` = pas de refus.
   const melde = (r) => {
@@ -104,6 +146,41 @@ export default function DokumentAnsicht({
   });
 
   const drucken = () => mitLauf(async () => { melde(onDrucken && await onDrucken(d.id)); });
+
+  const herunterladen = () => mitLauf(async () => {
+    const r = onHerunterladen && await onHerunterladen(d.id);
+    if (melde(r)) return;
+    if (r && r.plan && r.plan.ueberlaeufe && r.plan.ueberlaeufe.length) {
+      toast && toast(tt("PDF heruntergeladen — aber Text läuft über. Bitte die gemeldeten Felder kürzen."), "warn");
+      return;
+    }
+    toast && toast(tt("PDF heruntergeladen."));
+  });
+
+  const teilen = () => mitLauf(async () => {
+    if (sperre) { setRefusText(sperre.text); return; }
+    // Une seule personne cochée qui a un numéro : wa.me s'ouvre sur elle.
+    const mitTel = gewaehlt.filter((x) => x.tel);
+    const r = onTeilen && await onTeilen(d.id, { tel: mitTel.length === 1 ? mitTel[0].tel : "" });
+    if (melde(r)) return;
+    if (r && r.art === "geteilt") toast && toast(tt("Über die Teilen-Funktion des Geräts gesendet."));
+    else if (r && r.art === "abgebrochen") toast && toast(tt("Teilen abgebrochen — nichts wurde gesendet."), "warn");
+    else if (r && r.art === "wa_link") toast && toast(tt("PDF heruntergeladen und WhatsApp geöffnet — die Datei dort anhängen."), "warn");
+  });
+
+  const appSenden = () => mitLauf(async () => {
+    if (sperre) { setRefusText(sperre.text); return; }
+    if (!gewaehlt.length) { setRefusText("Keine Person mit Zugang zur App ausgewählt."); return; }
+    const a = await frage({
+      titel: tt("In der App senden"),
+      text: `${tt("Das PDF geht mit einer Benachrichtigung an:")} ${gewaehlt.map((x) => x.name).join(", ")}`,
+      okLabel: tt("Senden"),
+    });
+    if (!a || !a.ok) return;
+    const r = onAppSenden && await onAppSenden(d.id, gewaehlt);
+    if (melde(r)) return;
+    toast && toast(`${tt("In der App gesendet an")} ${(r && r.gesendet) || gewaehlt.length} ${tt("Personen")}`);
+  });
 
   const dateiGewaehlt = async (ev) => {
     const f = ev && ev.target && ev.target.files && ev.target.files[0];
@@ -175,14 +252,32 @@ export default function DokumentAnsicht({
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
       <div className="dka-akt" data-anker="dokument.aktionen">
-        <button className="btn-ghost" disabled={laeuft} onClick={exportieren}
-          data-anker="dokument.pdf" data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>
-        <button className="btn-ghost" disabled={laeuft} onClick={drucken}
-          data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>
+        {/* Le PDF qui DESCEND quand l'hôte sait le faire ; sinon celui qu'on
+            range (hôtes qui n'ont que `onExport`). Une seule prise. */}
+        {onHerunterladen
+          ? <button className="btn-ghost" disabled={laeuft} onClick={herunterladen}
+            data-anker="dokument.pdf" data-testid="dka-pdf">📥 {tt("PDF herunterladen")}</button>
+          : onExport && <button className="btn-ghost" disabled={laeuft} onClick={exportieren}
+            data-anker="dokument.pdf" data-testid="dka-pdf">📄 {tt("PDF erzeugen")}</button>}
+        {onDrucken &&
+          <button className="btn-ghost" disabled={laeuft} onClick={drucken}
+            data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
+        {onTeilen &&
+          <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}
+            title={sperre ? sperreText : tt("Über die Teilen-Funktion des Geräts, sonst als Link zu WhatsApp")}
+            data-anker="dokument.whatsapp" data-testid="dka-whatsapp">💬 {tt("Per WhatsApp")}</button>}
+        {onAppSenden && darfSenden &&
+          <button className="btn-prim" disabled={laeuft || !!sperre || !gewaehlt.length} onClick={appSenden}
+            title={sperre ? sperreText
+              : !gewaehlt.length ? tt("Keine Person mit Zugang zur App ausgewählt.")
+                : tt("Das PDF geht mit einer Benachrichtigung an die ausgewählten Personen.")}
+            data-anker="dokument.app-senden" data-testid="dka-app-senden">
+            📨 {tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
+            title={tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
-            📨 {tt("Versenden")}</button>}
+            ✉ {tt("Als gesendet markieren")}</button>}
         {darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN &&
           <button className="btn-prim" disabled={laeuft} data-anker="dokument.unterschrieben" data-testid="dka-unterschrieben"
             onClick={() => zustandSetzen(Z_UNTERSCHRIEBEN, tt("Rückgabe als unterschrieben anerkennen"))}>
@@ -200,6 +295,35 @@ export default function DokumentAnsicht({
         <div className="dka-hinweis">
           {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
         </div>}
+
+      {/* ---- À QUI LE DOCUMENT PART (Wortlaut 248). Les personnes viennent
+              du PLAN — les Schichten du document, sous leur nom « abgerechnet
+              als » —, jamais d'une saisie. Sans fiche, une personne reste
+              nommée, sans case : on n'invente pas une adresse. ---- */}
+      {leute && (onAppSenden || onTeilen) &&
+        <section className="dka-block" data-anker="dokument.empfaenger">
+          <h4>{tt("Senden an")}{leute.length ? " · " + leute.length : ""}</h4>
+          {!leute.length &&
+            <p className="dka-leer">{tt("Im Plan steht zu diesem Dokument keine Person.")}</p>}
+          {!!leute.length &&
+            <ul className="dka-liste dka-empf">
+              {leute.map((x) => (
+                <li key={x.an || x.name}>
+                  {x.an
+                    ? <label className="dka-empf-zeile">
+                      <input type="checkbox" checked={!abgewaehlt.has(x.an)} disabled={laeuft}
+                        data-anker="dokument.empfaenger-waehlen" onChange={() => umschalten(x.an)} />
+                      <span className="dka-e-label">{x.name}</span>
+                    </label>
+                    : <span className="dka-e-label">{x.name}</span>}
+                  {!!x.funktionen.length && <span className="dka-e-grund">{x.funktionen.join(" · ")}</span>}
+                  {!x.an && <span className="wchip amber">{tt("ohne Zugang zur App")}</span>}
+                </li>
+              ))}
+            </ul>}
+          {sperre &&
+            <p className="dka-warn" data-testid="dka-versandsperre">{sperreText}</p>}
+        </section>}
 
       {/* ---- ce qu'il manque, AVANT l'aperçu : on ne découvre pas un trou
               après avoir lu deux pages ---- */}
