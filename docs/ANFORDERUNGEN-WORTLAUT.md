@@ -5600,3 +5600,18 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    Jamais le « gemeldet als » quand les deux noms diffèrent. Même source que
    la cloche (clause 241 ①) : une seule fonction de personne effective pour
    tous les documents.]
+
+« quand on veut ecrire un nom au spalte abgerechnet als ca met directement l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO, capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
+
+« et il ya bcp derreur de ce genre dans le planning et dans tout l app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+
+[→ (249) AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP.
+   Un champ qui reçoit un texte en cours de frappe garde le texte, propose
+   ce qui correspond (liste déroulante), et ne juge qu'une valeur COMPLÈTE :
+   au choix dans la liste, à la sortie du champ ou à la validation ; le refus,
+   quand il reste, se dit une fois avec son motif, jamais à chaque touche.
+   La colonne « abgerechnet als » du Wochenplan en est le cas mesuré (la
+   colonne « gemeldet als » attendait déjà) ; la règle vaut pour la
+   planification entière et pour toutes les saisies de l'app (noms, clients,
+   matériel, unités, montants, dates, numéros) : relevé exhaustif, correction
+   de chaque cas, banc qui interdit le retour du défaut.]
