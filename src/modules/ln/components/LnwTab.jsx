@@ -100,10 +100,12 @@ export default function LnwTab({
   }), [gewaehlt]);
 
   return (
-    <section className="lnw-tab" aria-label={tt("LNW-Vorbereitung")}>
-      <div className="lnw-wahl">
+    <section className="lnw-tab" aria-label={tt("LNW-Vorbereitung")} data-anker="lnw.schirm">
+      <div className="lnw-wahl" data-anker="lnw.wahl">
         <label className="lbl" htmlFor="lnw-baustelle">{tt("Baustelle")}</label>
-        <select id="lnw-baustelle" className="inp" value={sel} onChange={(e) => setSel(e.target.value)}>
+        <select id="lnw-baustelle" className="inp" value={sel} data-anker="lnw.baustelle-waehlen"
+          title={baustellen.length ? "" : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
+          onChange={(e) => setSel(e.target.value)}>
           <option value="">{tt("— Baustelle wählen —")}</option>
           {baustellen.map((b) => (
             <option key={b.key} value={b.key}>
@@ -120,7 +122,7 @@ export default function LnwTab({
           d'où vient le manque. Sans la seconde, « aucune Baustelle » se lit
           comme un défaut de l'écran au lieu d'un fait de la semaine. */}
       {!gewaehlt && (
-        <div className="empty">
+        <div className="empty" data-anker="lnw.leer">
           {baustellen.length
             ? tt("Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.")
             : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
@@ -133,7 +135,7 @@ export default function LnwTab({
       )}
 
       {gewaehlt && !gruppe && (
-        <div className="empty">
+        <div className="empty" data-anker="lnw.leer">
           {tt("Zu dieser Baustelle gibt es keine Akte — ohne Akte lässt sich kein Leistungsnachweis vorbereiten.")}
           <span className="empty-grund">
             {tt("Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.")}

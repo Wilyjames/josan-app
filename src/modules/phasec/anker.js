@@ -1,0 +1,278 @@
+// ============================================================
+//  LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — clause 232 du Wortlaut.
+//
+//  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
+//  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».
+//  Le registre (F7) ne prend un écran que s'il porte des ANCRES STABLES et
+//  une RECETTE. Jusqu'ici, les sept écrans de la phase C n'en portaient
+//  aucune : ni `data-anker`, ni `id` de zone. Une recette ne pouvait donc
+//  viser que des classes de style — et une classe de style change dès qu'un
+//  lot de rendu passe (P2 vient d'en réécrire quatre cents lignes). Une
+//  recette assise sur une classe se casse en silence au premier raffinement.
+//
+//  D'OÙ CE FICHIER. Il est LA source du registre : chaque zone et chaque
+//  geste y porte son nom, ce qu'il est, et s'il est unique à l'écran. Les
+//  écrans écrivent ces mêmes noms en `data-anker="…"`, en toutes lettres,
+//  pour qu'un `grep` les retrouve depuis le JSX comme depuis ici.
+//
+//  ET LE DÉCLENCHEUR EXISTE, lui aussi — c'est tout le sujet du « déclencheur
+//  manquant » : une règle juste que rien n'appelle ne vaut rien.
+//  `src/modules/phasec/__tests__/p2.phasec-anker.test.js` REND les sept
+//  écrans et croise les deux sens :
+//    · toute ancre déclarée ici est vraiment peinte — sinon c'est une entrée
+//      morte, et le registre promettrait une prise qui n'existe pas ;
+//    · toute ancre peinte est déclarée ici — sinon une ancre neuve
+//      entrerait dans le code sans jamais entrer dans le registre, et la
+//      couverture serait une flatterie.
+//  Aucune des deux moitiés ne suffit seule.
+//
+//  CE QUE CE FICHIER N'EST PAS. Ce n'est pas un second modèle de l'écran :
+//  il ne dit ni l'ordre, ni la place, ni le style. Il ne dit pas non plus
+//  qu'un écran est beau ni qu'un geste marche — une ancre est une PRISE,
+//  pas une preuve. La preuve d'écran reste due : c'est P4.
+//
+//  LA FORME D'UN NOM : `<ecran>.<zone ou geste>`, en minuscules, séparé par
+//  un point. Le préfixe EST l'écran ; il ne change jamais, même si le
+//  fichier déménage.
+// ============================================================
+
+/** Une zone : une région de l'écran qu'une recette doit pouvoir viser pour
+ *  y LIRE quelque chose. `einmalig` vaut faux pour une zone qui se répète
+ *  (une ligne de liste), vrai pour tout le reste. */
+const zone = (anker, was, einmalig = true) => ({ anker, art: "zone", was, einmalig });
+
+/** Un geste : ce sur quoi une recette CLIQUE, tape ou choisit. */
+const geste = (anker, was, einmalig = true) => ({ anker, art: "geste", was, einmalig });
+
+/**
+ *  LES SEPT ÉCRANS. `wurzel` est la classe de la racine — celle que le banc
+ *  de rendu exige déjà ; `anker` est l'ancre de cette même racine.
+ *
+ *  `rezept` est la recette que l'intégrateur enregistre au registre des
+ *  191 pages : les gestes dans l'ordre, et CE QUI DOIT SE LIRE après. Une
+ *  recette ne dit jamais « ça marche » : elle dit ce qu'un œil doit voir.
+ */
+export const PHASEC_SCHIRME_ANKER = [
+  {
+    schirm: "Akte",
+    datei: "src/modules/projekte/components/AkteAnsicht.jsx",
+    wurzel: "akt",
+    anker: "akte.schirm",
+    eintraege: [
+      zone("akte.schirm", "le dossier entier"),
+      zone("akte.kopf", "le titre, le numéro d'AKTE et le sous-titre du chantier"),
+      zone("akte.identitaet", "numéro, Auftraggeber, Zeitraum, Kalenderwochen, A-Nr., Projekt-Nr."),
+      zone("akte.schichten", "le tableau des Schichten de la grappe"),
+      zone("akte.dokumente", "la liste des documents et de leurs versions"),
+      zone("akte.kontrollen", "les Baustellenkontrollen déjà préparées"),
+      zone("akte.ln", "l'état des Leistungsnachweise de l'AKTE"),
+      zone("akte.material", "le tableau des lignes de matériel"),
+      zone("akte.entscheidungen", "ce que personne n'a encore tranché"),
+      zone("akte.aktionen", "le pied de gestes de l'écran"),
+      zone("akte.leer", "l'état vide : aucune Baustelle choisie"),
+      zone("akte.fehler", "le refus d'une porte, dit en toutes lettres"),
+      geste("akte.schliessen", "fermer le panneau"),
+      geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false),
+      geste("akte.checkliste-oeffnen", "ouvrir la Baustellen-Checkliste de cette AKTE"),
+      geste("akte.kontrolle-vorbereiten", "préparer une Baustellenkontrolle"),
+    ],
+    rezept: [
+      "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide.",
+      "Lire akte.identitaet : six paires ; une valeur absente s'écrit « zu ergänzen », jamais 0 ni un tiret.",
+      "Lire akte.schichten : chaque ligne porte sa date, sa semaine, son horaire et son statut ; une colonne vide dit « zu ergänzen ».",
+      "Cliquer le premier akte.dokument-oeffnen : la Dokument-Ansicht s'ouvre sur CE document (dokument.kopf porte le même gabarit).",
+      "Revenir, cliquer akte.checkliste-oeffnen : checkliste.schirm apparaît ; puis akte.kontrolle-vorbereiten : kontrolle.schirm apparaît.",
+      "Lire akte.entscheidungen : soit la phrase « Nichts offen », soit une liste — jamais une liste vide sans phrase.",
+      "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal.",
+    ],
+  },
+  {
+    schirm: "Dokument-Ansicht",
+    datei: "src/modules/dateien/components/DokumentAnsicht.jsx",
+    wurzel: "dka",
+    anker: "dokument.schirm",
+    eintraege: [
+      zone("dokument.schirm", "le document entier"),
+      zone("dokument.kopf", "le gabarit, sa pastille d'état, sa version et sa date"),
+      zone("dokument.aktionen", "la rangée des gestes du document"),
+      zone("dokument.refus", "le refus d'une porte, dit en toutes lettres"),
+      zone("dokument.offen", "ce qu'il manque, AVANT l'aperçu"),
+      zone("dokument.vorschau", "l'aperçu, mot pour mot celui de la feuille"),
+      zone("dokument.rueckgabe", "le retour signé et son rapprochement"),
+      zone("dokument.versionen", "la chaîne des versions"),
+      zone("dokument.verlauf", "la trace des états de ce document"),
+      geste("dokument.schliessen", "fermer le panneau"),
+      geste("dokument.pdf", "produire le PDF"),
+      geste("dokument.drucken", "imprimer"),
+      geste("dokument.versenden", "marquer comme envoyé"),
+      geste("dokument.unterschrieben", "reconnaître le retour comme signé"),
+      geste("dokument.abgelehnt", "enregistrer un refus"),
+      geste("dokument.neue-version", "ouvrir une version neuve d'un document figé"),
+      geste("dokument.rueckgabe-waehlen", "déposer le fichier signé"),
+      geste("dokument.version-oeffnen", "ouvrir une version de la chaîne", false),
+    ],
+    rezept: [
+      "Depuis akte.dokument-oeffnen : dokument.kopf porte le titre du gabarit et une pastille d'état — l'état se lit dans la pastille, jamais dans la couleur d'un bouton.",
+      "Lire dokument.offen : chaque manque porte son libellé ; un manque obligatoire porte la pastille « Pflicht » et son motif.",
+      "Lire dokument.vorschau : une valeur absente s'écrit « zu ergänzen » ; les cases à cocher sont VIDES et aucune signature n'est dessinée.",
+      "Cliquer dokument.pdf : le PDF descend ; aucune signature ni numéro de bureau n'y est rempli.",
+      "Sur un document figé : dokument.versenden n'existe pas et dokument.neue-version existe — un geste impossible n'est pas grisé, il n'est pas là.",
+      "Cliquer le dernier dokument.version-oeffnen : le panneau bascule sur cette version ; dokument.versionen marque la courante.",
+      "À 375 px : dokument.aktionen passe en colonne, chaque geste fait au moins 44 px, aucun défilement horizontal.",
+    ],
+  },
+  {
+    schirm: "Baustellen-Checkliste",
+    datei: "src/modules/projekte/components/Checkliste.jsx",
+    wurzel: "ckl",
+    anker: "checkliste.schirm",
+    eintraege: [
+      zone("checkliste.schirm", "la Checkliste entière"),
+      zone("checkliste.kopf", "le titre, le chantier et la version du gabarit suivi"),
+      zone("checkliste.fehler", "le refus d'un geste, dit en toutes lettres"),
+      zone("checkliste.abgleich", "le rapprochement AKTE / Baustelle et son état"),
+      zone("checkliste.listenkopf", "l'en-tête de la fiche"),
+      zone("checkliste.teil-a", "partie A, ce que Josan GmbH doit faire"),
+      zone("checkliste.teil-b", "partie B, ce qui revient aux entreprises tierces"),
+      zone("checkliste.personal", "la Personal-Anlage et ses fonctions"),
+      zone("checkliste.offen", "ce qu'il reste à compléter"),
+      zone("checkliste.versionen", "les versions de cette AKTE"),
+      zone("checkliste.aktionen", "le pied de gestes de l'écran"),
+      zone("checkliste.leer", "l'état vide : aucune Baustelle choisie"),
+      geste("checkliste.schliessen", "fermer le panneau"),
+      geste("checkliste.akte-anlegen", "créer l'AKTE et son brouillon"),
+      geste("checkliste.alle-anzeigen", "dérouler tous les manques"),
+      geste("checkliste.version-oeffnen", "ouvrir une version de la chaîne", false),
+      geste("checkliste.entwurf-speichern", "poser le brouillon au Baustellen-Postfach"),
+    ],
+    rezept: [
+      "Depuis akte.checkliste-oeffnen : checkliste.abgleich porte une pastille d'état et, s'il existe, le numéro d'AKTE.",
+      "Sans AKTE : checkliste.akte-anlegen existe ; le cliquer fait apparaître un numéro dans checkliste.abgleich.",
+      "Rapprochement ambigu : checkliste.aktionen n'existe PAS — on ne pose pas un brouillon dans un dossier qu'on n'a pas su choisir.",
+      "Lire checkliste.personal : une fonction dont le sigle n'a pas été reconnu porte la pastille « Kürzel roh » — jamais fondue en silence.",
+      "Lire checkliste.offen : les manques obligatoires d'abord ; cliquer checkliste.alle-anzeigen déroule le reste et le bouton disparaît.",
+      "Cliquer checkliste.entwurf-speichern : une version paraît dans checkliste.versionen ; une version signée n'est jamais réécrite.",
+      "À 375 px : une colonne ; checkliste.aktionen colle au bas de l'écran, au-dessus de la zone sûre.",
+    ],
+  },
+  {
+    schirm: "Kontrolle vorbereiten",
+    datei: "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+    wurzel: "kvb",
+    anker: "kontrolle.schirm",
+    eintraege: [
+      zone("kontrolle.schirm", "l'écran de préparation entier"),
+      zone("kontrolle.kopf", "le titre, l'état de la version et ses méta"),
+      zone("kontrolle.refus", "le refus d'une porte, dit en toutes lettres"),
+      zone("kontrolle.konflikt", "les quatre versions du gabarit et leur désaccord"),
+      zone("kontrolle.umfang", "l'étendue : un jour, la semaine, toute l'AKTE"),
+      zone("kontrolle.tage", "les jours proposés au choix"),
+      zone("kontrolle.manko", "ce qui manque avant de préparer"),
+      zone("kontrolle.schon-da", "les contrôles déjà préparés"),
+      zone("kontrolle.aktionen", "le pied de gestes de l'écran"),
+      zone("kontrolle.dokument", "le document préparé, monté dans cet écran"),
+      geste("kontrolle.schliessen", "fermer le panneau"),
+      geste("kontrolle.umfang-waehlen", "choisir l'étendue", false),
+      geste("kontrolle.tag-waehlen", "choisir ou retirer un jour", false),
+      geste("kontrolle.vorbereiten", "préparer le document"),
+      geste("kontrolle.herunterladen", "descendre le document préparé"),
+    ],
+    rezept: [
+      "Depuis akte.kontrolle-vorbereiten : kontrolle.konflikt nomme les quatre versions du gabarit et dit laquelle fait foi.",
+      "Cliquer chaque kontrolle.umfang-waehlen : la liste de kontrolle.tage change ; aucune étendue ne sélectionne de jour toute seule.",
+      "Sans jour choisi : kontrolle.vorbereiten est refusé ET son title dit POURQUOI — un refus muet est un défaut.",
+      "Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten : un document paraît dans kontrolle.schon-da et dans kontrolle.dokument.",
+      "Lire kontrolle.manko : un manque obligatoire porte la pastille « Pflicht » ; tant qu'il reste, le document ne sort pas.",
+      "Sans droit d'écriture : kontrolle.aktionen n'a aucun geste et la phrase qui le remplace dit le droit manquant.",
+      "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal.",
+    ],
+  },
+  {
+    schirm: "LNW-Vorbereitung (onglet)",
+    datei: "src/modules/ln/components/LnwTab.jsx",
+    wurzel: "lnw-tab",
+    anker: "lnw.schirm",
+    eintraege: [
+      zone("lnw.schirm", "l'onglet entier"),
+      zone("lnw.wahl", "le choix de la Baustelle"),
+      zone("lnw.leer", "l'état vide, avec le motif du manque"),
+      geste("lnw.baustelle-waehlen", "choisir la Baustelle"),
+    ],
+    rezept: [
+      "Ouvrir le module LN, onglet LNW-Vorbereitung : lnw.leer dit ce qui manque ET pourquoi — deux phrases, jamais une.",
+      "Ouvrir lnw.baustelle-waehlen : la liste ne porte que les chantiers de la semaine affichée.",
+      "Choisir un chantier sans AKTE : lnw.leer dit que la préparation passe par la Checkliste — jamais un vide muet.",
+      "Choisir un chantier avec AKTE : la préparation paraît sous lnw.wahl et couvre TOUTE l'AKTE, pas la seule semaine.",
+      "À 375 px : lnw.baustelle-waehlen prend toute la colonne et fait au moins 44 px de haut.",
+    ],
+  },
+  {
+    schirm: "Kunden (onglet des Stammdaten)",
+    datei: "src/modules/verwaltung/components/KundenStammdaten.jsx",
+    wurzel: "kst",
+    anker: "kunden.schirm",
+    eintraege: [
+      zone("kunden.schirm", "l'onglet entier"),
+      zone("kunden.kopf", "le titre et ce que l'onglet règle"),
+      zone("kunden.refus", "le refus d'une porte, dit en toutes lettres"),
+      zone("kunden.ungeregelt", "la bannière des clients sans gabarit de LNW"),
+      zone("kunden.liste", "la liste des clients"),
+      zone("kunden.neu", "la ligne qui crée un client"),
+      zone("kunden.fiche", "la fiche du client choisi"),
+      zone("kunden.codes", "la table des codes de fonction du client"),
+      geste("kunden.ungeregelt-oeffnen", "ouvrir un client sans gabarit depuis la bannière", false),
+      geste("kunden.waehlen", "choisir un client dans la liste", false),
+      geste("kunden.neu-name", "taper le nom du client neuf"),
+      geste("kunden.neu-anlegen", "créer le client"),
+      geste("kunden.typ", "choisir le gabarit de LNW"),
+      geste("kunden.version", "saisir la version du gabarit"),
+      geste("kunden.gueltig-ab", "saisir la date de validité"),
+      geste("kunden.periode", "choisir la périodicité"),
+      geste("kunden.ausfall", "choisir la règle d'annulation"),
+      geste("kunden.bemerkung", "saisir la remarque"),
+      geste("kunden.code-feld", "saisir un code de fonction", false),
+    ],
+    rezept: [
+      "Ouvrir les Stammdaten, onglet Kunden : kunden.ungeregelt nomme chaque client sans gabarit ; cliquer kunden.ungeregelt-oeffnen ouvre CE client.",
+      "Cliquer un kunden.waehlen : kunden.fiche montre ce client ; la ligne choisie porte son accent sur son liseré et son fond, pas sur la couleur du texte.",
+      "Sans droit d'écriture : chaque champ de kunden.fiche est refusé ET porte le motif en title — le lecteur sait pourquoi il n'écrit pas.",
+      "Un champ vide affiche « zu ergänzen », jamais un tiret muet.",
+      "Lire kunden.codes : un code que le gabarit interdit dit « verboten » ; un code absent dit d'où il devrait venir.",
+      "Taper dans kunden.neu-name puis kunden.neu-anlegen : le client paraît dans kunden.liste et la bannière kunden.ungeregelt le compte.",
+      "À 375 px : kunden.fiche passe en une colonne, kunden.neu en colonne pleine largeur, aucun défilement horizontal.",
+    ],
+  },
+  {
+    schirm: "L'hôte des panneaux de la phase C",
+    datei: "src/modules/phasec/PhaseCSchirme.jsx",
+    wurzel: "phc-voile",
+    anker: "phasec.voile",
+    eintraege: [
+      zone("phasec.voile", "le voile qui porte le panneau"),
+      zone("phasec.panel", "le panneau lui-même"),
+      zone("phasec.leer", "l'état vide de l'hôte : ce qui manque, pourquoi, et le geste"),
+      geste("phasec.leer-schliessen", "sortir de l'état vide"),
+      geste("phasec.schliessen", "fermer depuis l'état vide"),
+    ],
+    rezept: [
+      "Ouvrir un panneau de la phase C : phasec.voile porte role=dialog et aria-modal ; cliquer à côté du panneau le ferme.",
+      "Ouvrir un document qui n'existe plus : phasec.leer dit ce qui manque ET pourquoi, et porte un geste de sortie.",
+      "Cliquer phasec.leer-schliessen : le voile se ferme ; l'écran de dessous n'a pas bougé.",
+      "À 375 px : phasec.voile respecte les zones sûres et ne fait défiler que lui-même.",
+    ],
+  },
+];
+
+/** Toutes les ancres déclarées, à plat — ce que le banc croise dans les
+ *  deux sens. Un `Map` plutôt qu'un `Set` : le banc doit savoir, pour une
+ *  ancre peinte deux fois, si elle avait le droit de l'être. */
+export const PHASEC_ANKER = new Map(
+  PHASEC_SCHIRME_ANKER.flatMap((s) => s.eintraege.map((e) => [e.anker, { ...e, schirm: s.schirm }])),
+);
+
+/** Le nom d'écran d'une ancre, par son préfixe. Rend `null` pour une ancre
+ *  inconnue — jamais un écran deviné. */
+export function schirmVonAnker(anker) {
+  const e = PHASEC_ANKER.get(String(anker));
+  return e ? e.schirm : null;
+}

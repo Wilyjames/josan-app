@@ -151,8 +151,8 @@ export default function Checkliste({
 
   if (!gruppe || !entwurf) {
     return (
-      <section className="ckl" aria-label={tt("Baustellen-Checkliste")}>
-        <div className="empty ckl-leer">
+      <section className="ckl" aria-label={tt("Baustellen-Checkliste")} data-anker="checkliste.schirm">
+        <div className="empty ckl-leer" data-anker="checkliste.leer">
           {tt("Keine Baustelle gewählt. Die Checkliste gehört zu einer Akte, nicht zu einer Kalenderwoche — wählen Sie die Baustelle im Register.")}
         </div>
       </section>
@@ -175,8 +175,8 @@ export default function Checkliste({
   };
 
   return (
-    <section className="ckl" aria-label={tt("Baustellen-Checkliste")}>
-      <header className="ckl-kopf">
+    <section className="ckl" aria-label={tt("Baustellen-Checkliste")} data-anker="checkliste.schirm">
+      <header className="ckl-kopf" data-anker="checkliste.kopf">
         <div className="ckl-kopf-t">
           <h3>{tt("Baustellen-Checkliste")}</h3>
           <div className="ckl-kopf-sub">
@@ -188,14 +188,14 @@ export default function Checkliste({
         </div>
         {onSchliessen && (
           <button className="ckl-x" aria-label={tt("Schließen")} title={tt("Schließen")}
-            onClick={() => onSchliessen()}>✕</button>
+            data-anker="checkliste.schliessen" onClick={() => onSchliessen()}>✕</button>
         )}
       </header>
 
-      {fehler && <div className="ckl-fehler" role="alert">{fehler}</div>}
+      {fehler && <div className="ckl-fehler" role="alert" data-anker="checkliste.fehler">{fehler}</div>}
 
       {/* ---------------- UN SEUL DOSSIER, ET SON RAPPROCHEMENT ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.abgleich">
         <div className="ckl-zeile">
           <span className={"wchip " + (ABGLEICH_CHIP[abgleich.stand] || "slate")}>
             {tt(ABGLEICH_TEXT[abgleich.stand] || abgleich.stand)}
@@ -225,7 +225,9 @@ export default function Checkliste({
           </div>
         )}
         {abgleich.stand === ABGLEICH.OHNE_AKTE && darfSchreiben && onAkteAnlegen && (
-          <button className="ckl-akt-btn" onClick={() => geste(() => onAkteAnlegen(gruppe))}>
+          <button className="ckl-akt-btn" type="button" data-anker="checkliste.akte-anlegen"
+            title={tt("Akte anlegen und Entwurf erzeugen")}
+            onClick={() => geste(() => onAkteAnlegen(gruppe))}>
             {tt("Akte anlegen und Entwurf erzeugen")}
           </button>
         )}
@@ -241,7 +243,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- L'EN-TÊTE DE LA FICHE ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.listenkopf">
         <h4 className="ckl-h4">{tt("Kopf der Liste")}</h4>
         <dl className="ckl-gitter">
           {[["akte", "AKTE"], ["zeitraum", "Zeitraum"], ["auftraggeber", "Auftraggeber / Auftrag"],
@@ -261,7 +263,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- SECTION A ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.teil-a">
         <h4 className="ckl-h4 ckl-bandeau">{tt("A  Von Josan GmbH zu erledigen")}</h4>
         <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe" />
         <Kontrolltabelle titel="A.2 Personal" zeilen={entwurf.tabellen.a2} wertLabel="Angabe" />
@@ -270,7 +272,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- SECTION B ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.teil-b">
         <h4 className="ckl-h4 ckl-bandeau">{tt("B  Von fremden Baufirmen")}</h4>
         {!entwurf.fremd && (
           <div className="ckl-hinweis">
@@ -293,7 +295,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- PAGE 2 : PERSONAL-ANLAGE ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.personal">
         <h4 className="ckl-h4 ckl-bandeau">{tt("Personal-Anlage")}</h4>
         {entwurf.personal.length === 0 ? (
           <div className="empty ckl-leer">
@@ -342,7 +344,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- CE QUE LA MAISON NE SAIT PAS ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.offen">
         <h4 className="ckl-h4">{tt("Noch zu ergänzen")}</h4>
         {pflicht.length === 0 && offen.length === 0 ? (
           <div className="empty ckl-leer">
@@ -365,7 +367,8 @@ export default function Checkliste({
           </ul>
         )}
         {offen.length > gezeigt.length && (
-          <button className="ckl-mehr" onClick={() => setZeigeAlles(true)}>
+          <button className="ckl-mehr" type="button" data-anker="checkliste.alle-anzeigen"
+            title={tt("Alle anzeigen")} onClick={() => setZeigeAlles(true)}>
             {`${tt("Alle anzeigen")} (${offen.length})`}
           </button>
         )}
@@ -377,7 +380,7 @@ export default function Checkliste({
       </div>
 
       {/* ---------------- LES VERSIONS DÉJÀ SORTIES ---------------- */}
-      <div className="ckl-sek">
+      <div className="ckl-sek" data-anker="checkliste.versionen">
         <h4 className="ckl-h4">{tt("Versionen dieser Akte")}</h4>
         {kette === null ? (
           <div className="empty ckl-leer">
@@ -392,7 +395,8 @@ export default function Checkliste({
           <ul className="ckl-versionen">
             {kette.map((d) => (
               <li key={d.id}>
-                <button className="ckl-v-btn"
+                <button className="ckl-v-btn" type="button" data-anker="checkliste.version-oeffnen"
+                  title={tt("Diese Version öffnen")}
                   onClick={() => geste(() => onDokumentOeffnen && onDokumentOeffnen(d))}>
                   <span className="ckl-v-nr">{tt("Version")} {d.version}</span>
                   <span className="wchip slate">{tt(d.zustand)}</span>
@@ -411,8 +415,11 @@ export default function Checkliste({
 
       {/* ---------------- LE GESTE ---------------- */}
       {darfSchreiben && onEntwurfSpeichern && abgleich.stand !== ABGLEICH.MEHRDEUTIG && (
-        <div className="ckl-akt">
-          <button className="ckl-akt-btn"
+        <div className="ckl-akt" data-anker="checkliste.aktionen">
+          <button className="ckl-akt-btn" type="button" data-anker="checkliste.entwurf-speichern"
+            title={kette && kette.length
+              ? tt("Neue Version aus dem aktuellen Plan erzeugen")
+              : tt("Entwurf in das Baustellen-Postfach legen")}
             onClick={() => geste(() => onEntwurfSpeichern(entwurf, abgleich.akte || null))}>
             {kette && kette.length
               ? tt("Neue Version aus dem aktuellen Plan erzeugen")

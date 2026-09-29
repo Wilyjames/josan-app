@@ -81,6 +81,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Ce chantier touche plusieurs dossiers. Rien n'est fusionné : c'est un humain qui tranche.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Aucun projet trouvé pour ce chantier. Le rattachement se propose et se confirme — il n'est pas supposé.",
     "Akte anlegen und Entwurf erzeugen": "Ouvrir le dossier et créer le brouillon",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Ouvrir cette version",
+    "Diesen Kunden öffnen": "Ouvrir ce client",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Ouvrir ce client et choisir le type de justificatif",
+    "Diesen Kunden schließen": "Fermer ce client",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Sans nom, aucun client ne peut être créé.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Autres graphies de ce nom dans le plan :",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Deux gabarits portent JOS-QM-CL-BAU-001 V1.0 avec des champs différents. Le PDF vierge fait foi (deux pages, annexe Personal) ; le DOCX (une page) n'est pas suivi.",
     "Kopf der Liste": "En-tête de la fiche",
@@ -8060,6 +8068,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "This site touches several case files. Nothing is merged: a human decides.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "No project was found for this site. The link is proposed and confirmed — it is never assumed.",
     "Akte anlegen und Entwurf erzeugen": "Open the case file and create the draft",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Open this version",
+    "Diesen Kunden öffnen": "Open this customer",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Open this customer and choose the LNW type",
+    "Diesen Kunden schließen": "Close this customer",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Without a name, no customer can be created.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Other spellings of this name in the plan:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Two templates carry JOS-QM-CL-BAU-001 V1.0 with different fields. The blank PDF prevails (two pages, personnel annex); the DOCX (one page) is not followed.",
     "Kopf der Liste": "Header of the list",
@@ -16030,6 +16046,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Bu şantiye birden çok dosyaya değiyor. Hiçbir şey birleştirilmez: karar insana aittir.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Bu şantiye için proje bulunamadı. Eşleştirme önerilir ve onaylanır — varsayılmaz.",
     "Akte anlegen und Entwurf erzeugen": "Dosyayı aç ve taslağı oluştur",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Bu sürümü aç",
+    "Diesen Kunden öffnen": "Bu müşteriyi aç",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Bu müşteriyi aç ve LNW türünü seç",
+    "Diesen Kunden schließen": "Bu müşteriyi kapat",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "İsim olmadan müşteri oluşturulamaz.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Plandaki diğer yazımlar:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "İki şablon farklı alanlarla JOS-QM-CL-BAU-001 V1.0 taşıyor. Boş PDF esastır (iki sayfa, personel eki); DOCX (tek sayfa) izlenmez.",
     "Kopf der Liste": "Listenin başlığı",
@@ -24000,6 +24024,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Ta budowa dotyczy kilku akt. Nic nie jest scalane: decyduje człowiek.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Nie znaleziono projektu dla tej budowy. Powiązanie jest proponowane i potwierdzane — nie jest zakładane.",
     "Akte anlegen und Entwurf erzeugen": "Załóż akta i utwórz szkic",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Otwórz tę wersję",
+    "Diesen Kunden öffnen": "Otwórz tego klienta",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Otwórz tego klienta i wybierz typ LNW",
+    "Diesen Kunden schließen": "Zamknij tego klienta",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Bez nazwy nie można założyć klienta.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Inne pisownie tej nazwy w planie:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Dwa wzory noszą JOS-QM-CL-BAU-001 V1.0 z różnymi polami. Obowiązuje pusty PDF (dwie strony, załącznik personelu); DOCX (jedna strona) nie jest stosowany.",
     "Kopf der Liste": "Nagłówek listy",
@@ -31977,6 +32009,14 @@ export default {
     "Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.": "Acest șantier atinge mai multe dosare. Nimic nu se unifică: decide un om.",
     "Zu dieser Baustelle wurde kein Projekt gefunden. Die Zuordnung ist vorzuschlagen und zu bestätigen — sie wird nicht angenommen.": "Nu s-a găsit niciun proiect pentru acest șantier. Asocierea se propune și se confirmă — nu se presupune.",
     "Akte anlegen und Entwurf erzeugen": "Deschide dosarul și creează ciorna",
+    // 29.09.2026 · P2 (clause 232) — les cinq phrases neuves des ancres :
+    // un geste de ligne dit desormais ce qu il fait, et le bouton qui
+    // refuse un client sans nom dit pourquoi.
+    "Diese Version öffnen": "Deschide această versiune",
+    "Diesen Kunden öffnen": "Deschide acest client",
+    "Diesen Kunden öffnen und den LNW-Typ wählen": "Deschide acest client și alege tipul LNW",
+    "Diesen Kunden schließen": "Închide acest client",
+    "Ohne Namen lässt sich kein Kunde anlegen.": "Fără nume nu se poate crea niciun client.",
     "Weitere Schreibweisen dieses Namens im Plan:": "Alte grafii ale acestui nume în plan:",
     "Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten, Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt.": "Două modele poartă JOS-QM-CL-BAU-001 V1.0 cu câmpuri diferite. PDF-ul gol este cel valabil (două pagini, anexa de personal); DOCX-ul (o pagină) nu este urmat.",
     "Kopf der Liste": "Antetul listei",

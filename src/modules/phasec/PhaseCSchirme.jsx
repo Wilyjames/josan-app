@@ -145,15 +145,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // panneau plein — deux portes de sortie qui ne se contredisent pas.
   const leer = (text, grund = "") => (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
+      data-anker="phasec.voile"
       onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
-      <div className="phc-panel">
-        <div className="empty phc-leer">
+      <div className="phc-panel" data-anker="phasec.panel">
+        <div className="empty phc-leer" data-anker="phasec.leer">
           {text}
           {grund ? <span className="empty-grund">{grund}</span> : null}
           <button type="button" className="btn-ghost empty-tat" onClick={zu}
+            data-anker="phasec.leer-schliessen"
             title={tt("Schließen")}>{tt("Schließen")}</button>
         </div>
-        <button type="button" className="phc-x" onClick={zu}
+        <button type="button" className="phc-x" onClick={zu} data-anker="phasec.schliessen"
           aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>
       </div>
     </div>
@@ -219,8 +221,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
 
   return (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
+      data-anker="phasec.voile"
       onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
-      <div className="phc-panel">{inhalt}</div>
+      <div className="phc-panel" data-anker="phasec.panel">{inhalt}</div>
     </div>
   );
 }

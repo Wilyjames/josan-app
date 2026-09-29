@@ -132,8 +132,8 @@ export default function KundenStammdaten({
     ? "" : tt("Zum Ändern der Kundenstammdaten fehlt die Berechtigung für die Verwaltung.");
 
   return (
-    <div className="kst" data-testid="kunden-stammdaten">
-      <div className="kst-kopf">
+    <div className="kst" data-testid="kunden-stammdaten" data-anker="kunden.schirm">
+      <div className="kst-kopf" data-anker="kunden.kopf">
         <h3 className="kst-titel">{tt("Kunden")}</h3>
         <p className="kst-hinweis">
           {tt("Je Kunde: LNW-Typ, Musterversion, Gültig ab, Periodizität, Rollencodes und die vertragliche Regel zu Ausfallschichten.")}
@@ -141,26 +141,31 @@ export default function KundenStammdaten({
       </div>
 
       {refusText &&
-        <div className="kst-refus" role="alert" data-testid="kst-refus">{tt(refusText)}</div>}
+        <div className="kst-refus" role="alert" data-testid="kst-refus" data-anker="kunden.refus">{tt(refusText)}</div>}
 
       {/* La bannière du manque. Elle compte, elle nomme, et elle ne se referme
           pas toute seule : c'est exactement l'alerte de choix du concept. */}
       {ungeregelt.length > 0 &&
-        <div className="kst-warn" data-testid="kst-ungeregelt">
+        <div className="kst-warn" data-testid="kst-ungeregelt" data-anker="kunden.ungeregelt">
           <b>{tt("Ohne LNW-Typ")}: {ungeregelt.length}</b>
           <span>{tt("Für diese Kunden entsteht kein Leistungsnachweis, solange niemand den Typ wählt. Der Name allein entscheidet nichts.")}</span>
           <div className="kst-tags">
             {ungeregelt.map((n) =>
-              <button key={n} className="kst-tag" onClick={() => setOffenerName(n)}>{n}</button>)}
+              <button key={n} type="button" className="kst-tag" data-anker="kunden.ungeregelt-oeffnen"
+                title={tt("Diesen Kunden öffnen und den LNW-Typ wählen")}
+                onClick={() => setOffenerName(n)}>{n}</button>)}
           </div>
         </div>}
 
-      <div className="kst-liste" data-testid="kst-liste">
+      <div className="kst-liste" data-testid="kst-liste" data-anker="kunden.liste">
         {namen.map((n) => {
           const f = normKunde(liste.find((k) => clean(k.name).toLowerCase() === n.toLowerCase()));
           const typ = f && f.lnwTyp;
           return (
-            <button key={n} className={"kst-zeile" + (clean(offenerName) === n ? " kst-aktiv" : "")}
+            <button key={n} type="button" data-anker="kunden.waehlen"
+              className={"kst-zeile" + (clean(offenerName) === n ? " kst-aktiv" : "")}
+              aria-pressed={clean(offenerName) === n}
+              title={clean(offenerName) === n ? tt("Diesen Kunden schließen") : tt("Diesen Kunden öffnen")}
               onClick={() => setOffenerName(clean(offenerName) === n ? "" : n)}>
               <span className="kst-name">{n}</span>
               <span className={"wchip " + (typ ? (istMusterTyp(typ) ? "green" : "slate") : "amber")}>
@@ -173,17 +178,20 @@ export default function KundenStammdaten({
       </div>
 
       {darfSchreiben &&
-        <div className="kst-neu">
+        <div className="kst-neu" data-anker="kunden.neu">
           <label className="kst-feld">
             <span>{tt("Neuer Kunde")}</span>
             <input value={neuerName} onChange={(e) => setNeuerName(e.target.value)}
-              placeholder={tt("Name des Auftraggebers")} data-testid="kst-neu-name" />
+              placeholder={tt("Name des Auftraggebers")}
+              data-anker="kunden.neu-name" data-testid="kst-neu-name" />
           </label>
-          <button className="btn-ghost" onClick={anlegen} data-testid="kst-neu-ok">{tt("Anlegen")}</button>
+          <button className="btn-ghost" type="button" onClick={anlegen}
+            data-anker="kunden.neu-anlegen" data-testid="kst-neu-ok"
+            title={clean(neuerName) ? tt("Anlegen") : tt("Ohne Namen lässt sich kein Kunde anlegen.")}>{tt("Anlegen")}</button>
         </div>}
 
       {fiche &&
-        <div className="kst-fiche" data-testid="kst-fiche">
+        <div className="kst-fiche" data-testid="kst-fiche" data-anker="kunden.fiche">
           <h4>{fiche.name}</h4>
 
           {/* 29.09.2026 · P2 — UN CHAMP QUI REFUSE DIT POURQUOI. Les six
@@ -199,7 +207,7 @@ export default function KundenStammdaten({
             <label className="kst-feld">
               <span>{tt("LNW-Typ")}</span>
               <select value={fiche.lnwTyp || ""} disabled={!darfSchreiben} title={ohneRecht}
-                onChange={(e) => feldSetzen("lnwTyp", e.target.value)} data-testid="kst-typ">
+                onChange={(e) => feldSetzen("lnwTyp", e.target.value)} data-anker="kunden.typ" data-testid="kst-typ">
                 <option value="">{tt("zu ergänzen")}</option>
                 {LNW_TYPEN.map((t) => <option key={t} value={t}>{tt(LNW_TYP_LABEL[t])}</option>)}
               </select>
@@ -208,20 +216,20 @@ export default function KundenStammdaten({
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
               <StabilesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={ohneRecht}
-                placeholder={tt("zu ergänzen")} data-testid="kst-version"
+                placeholder={tt("zu ergänzen")} data-anker="kunden.version" data-testid="kst-version"
                 onChange={(e) => feldSetzen("vorlageVersion", e.target.value)} />
             </label>
 
             <label className="kst-feld">
               <span>{tt("Gültig ab")}</span>
               <DatumFeld className="inp" value={fiche.gueltigAb || ""} disabled={!darfSchreiben} title={ohneRecht}
-                onChange={(e) => feldSetzen("gueltigAb", e.target.value)} data-testid="kst-gueltig" />
+                onChange={(e) => feldSetzen("gueltigAb", e.target.value)} data-anker="kunden.gueltig-ab" data-testid="kst-gueltig" />
             </label>
 
             <label className="kst-feld">
               <span>{tt("Periodizität")}</span>
               <select value={fiche.periodizitaet || ""} disabled={!darfSchreiben} title={ohneRecht}
-                onChange={(e) => feldSetzen("periodizitaet", e.target.value)} data-testid="kst-periode">
+                onChange={(e) => feldSetzen("periodizitaet", e.target.value)} data-anker="kunden.periode" data-testid="kst-periode">
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
               </select>
@@ -230,7 +238,7 @@ export default function KundenStammdaten({
             <label className="kst-feld kst-breit">
               <span>{tt("Ausfallschichten laut Vertrag")}</span>
               <select value={fiche.ausfallRegel || ""} disabled={!darfSchreiben} title={ohneRecht}
-                onChange={(e) => feldSetzen("ausfallRegel", e.target.value)} data-testid="kst-ausfall">
+                onChange={(e) => feldSetzen("ausfallRegel", e.target.value)} data-anker="kunden.ausfall" data-testid="kst-ausfall">
                 <option value="">{tt("zu ergänzen")}</option>
                 {AUSFALL_REGELN.map((a) => <option key={a} value={a}>{tt(AUSFALL_REGEL_LABEL[a])}</option>)}
               </select>
@@ -251,7 +259,7 @@ export default function KundenStammdaten({
             </p>}
 
           {istMusterTyp(fiche.lnwTyp) &&
-            <div className="kst-codes" data-testid="kst-codes">
+            <div className="kst-codes" data-testid="kst-codes" data-anker="kunden.codes">
               <h5>{tt("Rollencodes")} · {fiche.lnwTyp}</h5>
               {offeneCodes.length > 0 &&
                 <p className="kst-warn-zeile" data-testid="kst-codes-offen">
@@ -288,6 +296,7 @@ export default function KundenStammdaten({
                               value={z.quelle === "kunde" ? z.code : ""}
                               placeholder={z.quelle === "muster" ? tt("aus dem Muster") : tt("Buchstabe")}
                               onChange={(e) => codeSetzen(z.josanCode, e.target.value)}
+                              data-anker="kunden.code-feld"
                               data-testid={"kst-code-feld-" + z.josanCode} />
                             /* 29.09.2026 · P2 — UN TIRET MUET N'EST PAS UNE
                                VALEUR. Sans droit d'écriture et sans source
@@ -307,7 +316,7 @@ export default function KundenStammdaten({
             <span>{tt("Bemerkung")}</span>
             <StabilesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
               title={ohneRecht}
-              placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
+              placeholder={tt("zu ergänzen")} data-anker="kunden.bemerkung" data-testid="kst-bemerkung"
               onChange={(e) => feldSetzen("bemerkung", e.target.value)} />
           </label>
         </div>}

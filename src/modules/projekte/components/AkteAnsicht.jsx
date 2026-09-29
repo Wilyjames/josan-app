@@ -74,10 +74,15 @@ function Wert({ wert }) {
   return <span className="akt-offen">{tt(OFFEN)}</span>;
 }
 
-/** Une section qui n'a PAS été lue ne dit pas « aucun ». */
-function Liste({ titel, eintraege, leerText, children }) {
+/** Une section qui n'a PAS été lue ne dit pas « aucun ».
+ *
+ *  `anker` n'est pas décoratif : c'est la prise que la recette du registre
+ *  vise (clause 232). Il est OBLIGATOIRE ici — une section sans ancre
+ *  serait une zone que personne ne peut nommer, et le banc
+ *  `p2.phasec-anker` le dirait. */
+function Liste({ anker, titel, eintraege, leerText, children }) {
   return (
-    <section className="akt-sek">
+    <section className="akt-sek" data-anker={anker}>
       <h4 className="akt-h4">{titel}</h4>
       {eintraege === null
         ? <div className="akt-hinweis">{tt("Wird geladen — noch nichts gelesen.")}</div>
@@ -198,8 +203,8 @@ export default function AkteAnsicht({
 
   if (!baustelleKey || !kasten) {
     return (
-      <section className="akt" aria-label={tt("Akte")}>
-        <div className="empty akt-leer">
+      <section className="akt" aria-label={tt("Akte")} data-anker="akte.schirm">
+        <div className="empty akt-leer" data-anker="akte.leer">
           {tt("Keine Baustelle gewählt. Eine Akte gehört zu einer Baustelle, nicht zu einer Kalenderwoche.")}
         </div>
       </section>
@@ -210,21 +215,22 @@ export default function AkteAnsicht({
   const ln = bund && bund.ln;
 
   return (
-    <section className="akt" aria-label={tt("Akte")}>
-      <header className="akt-kopf">
+    <section className="akt" aria-label={tt("Akte")} data-anker="akte.schirm">
+      <header className="akt-kopf" data-anker="akte.kopf">
         <div className="akt-kopf-t">
           <h3>{tt("Akte")} <span className="akt-nr">{nummer || tt(OFFEN)}</span></h3>
           <div className="akt-kopf-sub">{clean(kasten.title)}{kasten.kunde ? ` · ${clean(kasten.kunde)}` : ""}</div>
         </div>
         {onSchliessen && (
-          <button type="button" className="akt-x" onClick={onSchliessen} aria-label={tt("Schließen")}>{tt("×")}</button>
+          <button type="button" className="akt-x" onClick={onSchliessen} data-anker="akte.schliessen"
+            aria-label={tt("Schließen")} title={tt("Schließen")}>{tt("×")}</button>
         )}
       </header>
 
-      {fehler && <div className="akt-fehler" role="alert">{fehler}</div>}
+      {fehler && <div className="akt-fehler" role="alert" data-anker="akte.fehler">{fehler}</div>}
 
       {/* ① IDENTITÉ · PÉRIODE · SEMAINES */}
-      <section className="akt-sek">
+      <section className="akt-sek" data-anker="akte.identitaet">
         <h4 className="akt-h4">{tt("Nummer, Zeitraum und Wochen")}</h4>
         <dl className="akt-gitter">
           <div className="akt-paar"><dt>{tt("Aktennummer")}</dt><dd><Wert wert={nummer} /></dd></div>
@@ -248,6 +254,7 @@ export default function AkteAnsicht({
 
       {/* ② SCHICHTEN */}
       <Liste
+        anker="akte.schichten"
         titel={`${tt("Schichten")}${bund && bund.einsaetze ? ` (${bund.einsaetze.length})` : ""}`}
         eintraege={bund ? bund.einsaetze || [] : null}
         leerText={tt("Keine Schicht in dieser Akte.")}
@@ -276,6 +283,7 @@ export default function AkteAnsicht({
 
       {/* ③ DOCUMENTS ET VERSIONS */}
       <Liste
+        anker="akte.dokumente"
         titel={tt("Dokumente und Versionen")}
         eintraege={dokumente}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
@@ -284,7 +292,7 @@ export default function AkteAnsicht({
           {(dokumente || []).map((d) => (
             <li key={d.id}>
               <button
-                type="button" className="akt-d-btn"
+                type="button" className="akt-d-btn" data-anker="akte.dokument-oeffnen"
                 onClick={() => oeffne(PHASEC_SCHIRME.DOKUMENT, { dokumentId: d.id })}
                 title={tt("Dokument-Ansicht öffnen")}
               >
@@ -301,6 +309,7 @@ export default function AkteAnsicht({
 
       {/* ④ CONTRÔLES */}
       <Liste
+        anker="akte.kontrollen"
         titel={tt("Kontrollen")}
         eintraege={kontrollen}
         leerText={tt("Noch keine Baustellenkontrolle vorbereitet.")}
@@ -316,7 +325,7 @@ export default function AkteAnsicht({
       </Liste>
 
       {/* ⑤ LN */}
-      <section className="akt-sek">
+      <section className="akt-sek" data-anker="akte.ln">
         <h4 className="akt-h4">{tt("Leistungsnachweise")}</h4>
         {!ln
           ? <div className="akt-hinweis">{tt("Wird geladen — noch nichts gelesen.")}</div>
@@ -336,6 +345,7 @@ export default function AkteAnsicht({
 
       {/* ⑥ MATÉRIEL */}
       <Liste
+        anker="akte.material"
         titel={tt("Material")}
         eintraege={bund ? bund.material || [] : null}
         leerText={tt("Keine Materialzeile in dieser Akte.")}
@@ -360,6 +370,7 @@ export default function AkteAnsicht({
 
       {/* ⑦ DÉCISIONS OUVERTES */}
       <Liste
+        anker="akte.entscheidungen"
         titel={tt("Offene Entscheidungen")}
         eintraege={entscheidungen}
         leerText={tt("Nichts offen — nichts, was jemand entscheiden müsste.")}
@@ -376,14 +387,14 @@ export default function AkteAnsicht({
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet
           est le défaut que le banc `audit-knopf-ohne-grund` traque. */}
-      <div className="akt-akt">
+      <div className="akt-akt" data-anker="akte.aktionen">
         <button
-          type="button" className="akt-mehr"
+          type="button" className="akt-mehr" data-anker="akte.checkliste-oeffnen"
           onClick={() => oeffne(PHASEC_SCHIRME.CHECKLISTE)}
           title={tt("Baustellen-Checkliste dieser Akte öffnen")}
         >{tt("Checkliste")}</button>
         <button
-          type="button" className="akt-mehr"
+          type="button" className="akt-mehr" data-anker="akte.kontrolle-vorbereiten"
           onClick={() => oeffne(PHASEC_SCHIRME.KONTROLLE)}
           title={tt("Baustellenkontrolle für diese Akte vorbereiten")}
         >{tt("Kontrolle vorbereiten")}</button>

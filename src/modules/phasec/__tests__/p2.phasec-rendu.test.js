@@ -76,106 +76,19 @@ const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
 const { PHASEC_SCHIRME } = await import("../../../lib/phasec.js");
 
 // ============================================================
-//  LES FIXTURES — INVENTÉES, ET DITES TELLES.
-//  Année 2099, « Beispiel », « Muster » : rien de ceci n'existe, ni ne
-//  ressemble à quoi que ce soit qui existe.
+//  LES FIXTURES VIENNENT DE `_phasec-fixtures.js`, ET C'EST VOULU.
+//  Le banc des ancres (`p2.phasec-anker`, clause 232) rend les MÊMES
+//  écrans. Deux copies des mêmes fixtures auraient divergé au premier
+//  champ ajouté, et l'un des deux bancs aurait mesuré un écran que l'autre
+//  ne connaît plus. Année 2099, « Beispiel », « Muster » : rien de tout
+//  cela n'existe, et aucune donnée personnelle n'entre ici.
 // ============================================================
-const JOUR = (n) => ({
-  uhrzeit: "06:00-14:00", kunde: "Beispiel Bahn AG",
-  anr: "A-209" + n, pnr: "P-209" + n, sap: "", shareId: "",
+const { ecransBauen, DOKUMENT, GABARIT, STAMMDATEN, DATA, WEEKS, SEMAINE,
+  BAUSTELLE_KEY, RIEN, PROMESSE } = await import("./_phasec-fixtures.js");
+
+const ECRANS = ecransBauen(createElement, {
+  AkteAnsicht, DokumentAnsicht, Checkliste, KontrolleVorbereiten, LnwTab, KundenStammdaten,
 });
-const SEMAINE = {
-  tag: "2099-KW01", monday: "2099-01-05",
-  titles: ["Baustelle Musterstrecke Nord"],
-  blocks: [{
-    titles: ["Baustelle Musterstrecke Nord"],
-    addr: "Musterweg 1, 00000 Beispielstadt",
-    rechnr: "",
-    days: [JOUR(1), JOUR(2), JOUR(3), {}, {}, {}, {}],
-  }],
-};
-const WEEKS = [SEMAINE];
-const BAUSTELLE_KEY = "2099-KW01|0";
-const DATA = { weeks: WEEKS, stammdaten: { kunden: [] }, ist: {} };
-
-const DOKUMENT = {
-  id: "muster-dok-1", wurzel: "muster-dok-1", version: 1,
-  vorlage: "MUSTER-BOGEN", akte: "2099/0001", baustelle: BAUSTELLE_KEY,
-  zustand: "entwurf", erstelltAm: "2099-01-06T08:00:00.000Z", von: "Beispiel Prüfer",
-  felder: { baustelle: "Baustelle Musterstrecke Nord", pruefer: "Beispiel Prüfer" },
-  tabellen: { positionen: [{ nr: "1", bezeichnung: "Musterposition", menge: "2" }] },
-  rueckgabe: null,
-};
-/** Le GABARIT est indispensable : sans lui, `DokumentAnsicht` rend `null`
- *  (`if (!dokument || !G) return null`). Un banc qui l'oublierait mesurerait
- *  une page blanche en croyant mesurer un écran. Celui-ci est inventé de
- *  bout en bout, et ses quatre sortes de section sont là pour que l'écran
- *  peigne vraiment sa grille, ses cases, son tableau et ses signatures. */
-const GABARIT = {
-  id: "MUSTER-BOGEN", version: "1", titel: "Musterbogen",
-  untertitel: "Erfundene Vorlage — nur für den Prüfstand",
-  kopf: [
-    { feld: "baustelle", label: "Baustelle" },
-    { feld: "pruefer", label: "Prüfer" },
-    { feld: "datum", label: "Datum" },
-  ],
-  abschnitte: [
-    { titel: "Felder", art: "felder", felder: [{ feld: "bemerkung", label: "Bemerkung" }] },
-    { titel: "Kästen", art: "kaesten", zeilen: [{ nr: "1", label: "Musterprüfpunkt" }] },
-    {
-      titel: "Positionen", art: "tabelle", tabelle: "positionen",
-      spalten: [
-        { feld: "nr", label: "Nr." },
-        { feld: "bezeichnung", label: "Bezeichnung" },
-        { feld: "menge", label: "Menge" },
-      ],
-    },
-  ],
-  unterschriften: [{ label: "Auftraggeber" }, { label: "Auftragnehmer" }],
-};
-/** `stammdaten.kunden` est une liste de NOMS, pas de fiches : c'est ce que
- *  `App.jsx` y met (« kunden:[...kundenStamm,n] »). Une liste d'objets
- *  passerait par `clean()` et peindrait « [object Object] » dans la bannière
- *  — mesuré au premier tour de ce banc, et c'est le banc qui avait tort. */
-const STAMMDATEN = {
-  kunden: ["Beispiel Bahn AG", "Muster Infra GmbH"],
-  kundenStammdaten: [
-    { name: "Beispiel Bahn AG", lnwTyp: "", vorlageVersion: "", gueltigAb: "", bemerkung: "" },
-  ],
-};
-
-const RIEN = () => {};
-const PROMESSE = async () => ({ ok: true });
-
-/** Chaque écran du lot, avec ses props inventées et la classe racine qu'il
- *  DOIT peindre. Si la racine n'apparaît pas, le banc le dit : un écran qui
- *  retombe sur son état vide ne prouve rien de ce qu'on lui demande. */
-const ECRANS = [
-  ["Akte", () => createElement(AkteAnsicht, {
-    data: DATA, baustelleKey: BAUSTELLE_KEY, onSchliessen: RIEN,
-  }), "akt"],
-  ["Dokument-Ansicht", () => createElement(DokumentAnsicht, {
-    dokument: DOKUMENT, kette: [DOKUMENT], gabarit: GABARIT, darfSchreiben: true,
-    akteur: "Beispiel Prüfer", toast: RIEN, onVersion: PROMESSE, onExport: PROMESSE,
-    onZustand: PROMESSE, onRueckgabe: PROMESSE, onNeueVersion: PROMESSE, onSchliessen: RIEN,
-  }), "dka"],
-  ["Checkliste", () => createElement(Checkliste, {
-    weeks: WEEKS, gruppe: { baustelle: "Baustelle Musterstrecke Nord", namen: [], anrs: ["A-2091"], pnrs: ["P-2091"] },
-    aktenRegister: null, projekte: [], dokumente: [], darfSchreiben: true,
-    onAkteAnlegen: RIEN, onEntwurfSpeichern: RIEN, onDokumentOeffnen: RIEN, onSchliessen: RIEN,
-  }), "ckl"],
-  ["Kontrolle vorbereiten", () => createElement(KontrolleVorbereiten, {
-    week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: null,
-    dokumente: [], akteur: "Beispiel Prüfer", darfSchreiben: true,
-    onVorbereiten: PROMESSE, onSchliessen: RIEN, toast: RIEN,
-  }), "kvb"],
-  ["LNW-Vorbereitung (onglet)", () => createElement(LnwTab, {
-    data: DATA, week: SEMAINE, ist: {}, akteur: "Beispiel Prüfer", darfSchreiben: true, toast: RIEN,
-  }), "lnw-tab"],
-  ["Kunden (onglet)", () => createElement(KundenStammdaten, {
-    stammdaten: STAMMDATEN, setStammdaten: RIEN, darfSchreiben: true, toast: RIEN,
-  }), "kst"],
-];
 
 /** Rend un écran et rend son HTML — ou l'exception, dite et non tue. */
 function peindre(fabrique) {
