@@ -91,19 +91,20 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
  *  vrai classeur, 110 lignes de personnel perdaient pour ce seul mot leur
  *  fonction ET les deux noms de la ligne.
  *
- *  `BED` N'Y ENTRE PAS, bien qu'il coûte 41 lignes de plus. La même clause dit
- *  « BED désigne ici un Bediener, GÉNÉRALEMENT ATWS-Bediener (400 ATWS B) ;
- *  vérifier la qualification sur la Schicht ». Un « généralement » n'est pas
- *  une correspondance : l'écrire ici ferait d'une lecture un fait, et
- *  affecterait une qualification — donc une paie — que personne n'a confirmée.
- *  Ces lignes sortent en « à classifier », avec leur texte, et la Dispo
- *  tranchera.
+ *  `BED` Y ENTRE DEPUIS LE 29.09 AU SOIR. Le Wortlaut 223 disait « BED désigne
+ *  ici un Bediener, GÉNÉRALEMENT ATWS-Bediener (400 ATWS B) ; vérifier la
+ *  qualification sur la Schicht », et un « généralement » n'était pas une
+ *  correspondance : 41 lignes sortaient en « à classifier ». Le Wortlaut 250
+ *  (4) tranche : « BED = Bedienner ». La maison n'a qu'une fonction « Bediener »
+ *  sans qualificatif, 400 ATWS B (375 HIB est le Hilfsbediener) : BED se lit
+ *  donc 400 ATWS B. La qualification reste jugée par la porte du plan, comme
+ *  pour toute fonction lue dans un classeur.
  *
  *  La table est ici et non dans `funktionen.js` parce que c'est une règle de
  *  LECTURE du classeur de la Dispo, pas une écriture de la maison ; le banc la
  *  confronte au catalogue réel, sigle par sigle.
  */
-export const DISPO_SCHREIBWEISEN = Object.freeze({ BAE: "BE" });
+export const DISPO_SCHREIBWEISEN = Object.freeze({ BAE: "BE", BED: "ATWS B" });
 const dispoFunktion = (t) => DISPO_SCHREIBWEISEN[clean(t).toUpperCase()] || clean(t);
 /** Les trois étiquettes mesurées en offset 0 d'une ligne d'étiquette. */
 const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit" };
