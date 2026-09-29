@@ -673,13 +673,16 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
   // quels ; le transformer en objets aurait fait disparaître tous les clients
   // de tous les menus à la première lecture. La FICHE (LNW-Typ, version du
   // modèle, date d'effet, périodicité, table de codes, règle des
-  // Ausfallschichten) vit donc dans `kundenStamm`, en parallèle.
+  // Ausfallschichten) vit donc dans `kundenStammdaten`, en parallèle. Le nom
+  // est long exprès : `App.jsx` appelle DÉJÀ `kundenStamm` sa liste locale de
+  // NOMS de clients (l.4456), et deux sens pour un mot dans le même fichier
+  // est la faute que la maison a déjà payée plus d'une fois.
   // Même doctrine que `funktionen` / `kombinationen` ci-dessus : ABSENT reste
   // absent (personne n'a jamais réglé), une liste VIDE reste vide (on a réglé,
   // il n'y a rien), et une ligne incomplète RESTE pendant la saisie — seul
   // `lib/kunden.js#normKunde` est strict, et c'est lui que les lecteurs
   // appellent. Un `||[]` ici effacerait la différence (n°450, `null` ≠ `[]`).
-  ...(Array.isArray(sd&&sd.kundenStamm)?{kundenStamm:sd.kundenStamm
+  ...(Array.isArray(sd&&sd.kundenStammdaten)?{kundenStammdaten:sd.kundenStammdaten
     .map(k=>({name:String((k&&k.name)||""),lnwTyp:String((k&&k.lnwTyp)||""),
       vorlageVersion:String((k&&k.vorlageVersion)||""),gueltigAb:String((k&&k.gueltigAb)||""),
       periodizitaet:String((k&&k.periodizitaet)||""),ausfallRegel:String((k&&k.ausfallRegel)||""),

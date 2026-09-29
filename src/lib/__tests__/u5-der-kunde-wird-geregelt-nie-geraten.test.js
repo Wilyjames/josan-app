@@ -40,7 +40,7 @@ describe("Le Kunde se règle, il ne se devine pas", () => {
   it("un nom qui ressemble à un modèle ne DONNE PAS ce modèle", () => {
     // Le piège : « InfraGo Test » porte le nom d'un modèle. Rien ne doit en
     // sortir tant qu'un humain n'a pas choisi.
-    const sd = normSd({ kundenStamm: [{ name: "InfraGo Test" }] });
+    const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }] });
     const e = kundeEntscheidung(sd, "InfraGo Test");
     expect(e.geregelt).toBe(false);
     expect(e.refus.code).toBe("kunde_nicht_geregelt");
@@ -58,14 +58,14 @@ describe("Le Kunde se règle, il ne se devine pas", () => {
   });
 
   it("un Kunde réglé sur « andere » est réglé, mais sans muster", () => {
-    const sd = normSd({ kundenStamm: [{ name: "Beta Gleisbau", lnwTyp: "andere" }] });
+    const sd = normSd({ kundenStammdaten: [{ name: "Beta Gleisbau", lnwTyp: "andere" }] });
     const e = kundeEntscheidung(sd, "Beta Gleisbau");
     expect(e.geregelt).toBe(true);
     expect(e.refus.code).toBe("kein_muster");
   });
 
   it("le rapprochement du nom est une ÉGALITÉ, pas une ressemblance", () => {
-    const sd = normSd({ kundenStamm: [FWD_KUNDE] });
+    const sd = normSd({ kundenStammdaten: [FWD_KUNDE] });
     expect(kundeFuer(sd, "muster bahn nord gmbh").lnwTyp).toBe(LNW_FWD);
     expect(kundeFuer(sd, "Muster Bahn Nord")).toBeNull();
   });
@@ -79,7 +79,7 @@ describe("null n'est pas [] dans la fiche d'un Kunde", () => {
 
   it("normKundenStamm rend null quand personne n'a jamais réglé", () => {
     expect(kundenStammVon({})).toBeNull();
-    expect(kundenStammVon({ kundenStamm: [] })).toEqual([]);
+    expect(kundenStammVon({ kundenStammdaten: [] })).toEqual([]);
   });
 
   it("une ligne incomplète RESTE pendant la saisie, une ligne sans nom non", () => {
@@ -89,22 +89,22 @@ describe("null n'est pas [] dans la fiche d'un Kunde", () => {
 });
 
 describe("L'aller-retour par normSd garde la fiche entière", () => {
-  it("kundenStamm survit à normSd, deux fois de suite, sans perte", () => {
-    const roh = { kundenStamm: [{ ...FWD_KUNDE, rollenCodes: { "350": "L" }, bemerkung: "erfunden" }] };
+  it("kundenStammdaten survit à normSd, deux fois de suite, sans perte", () => {
+    const roh = { kundenStammdaten: [{ ...FWD_KUNDE, rollenCodes: { "350": "L" }, bemerkung: "erfunden" }] };
     const a = normSd(roh);
     const b = normSd(a);
-    expect(b.kundenStamm).toEqual(a.kundenStamm);
-    expect(b.kundenStamm[0].rollenCodes).toEqual({ "350": "L" });
+    expect(b.kundenStammdaten).toEqual(a.kundenStammdaten);
+    expect(b.kundenStammdaten[0].rollenCodes).toEqual({ "350": "L" });
     expect(kundeFuer(b, FWD_KUNDE.name).vorlageVersion).toBe("FB B1-02-01 (erfunden)");
   });
 
   it("ABSENT reste absent — normSd n'invente pas un tableau vide", () => {
     const sd = normSd({ mitarbeiter: [] });
-    expect(Object.prototype.hasOwnProperty.call(sd, "kundenStamm")).toBe(false);
+    expect(Object.prototype.hasOwnProperty.call(sd, "kundenStammdaten")).toBe(false);
   });
 
   it("la liste des NOMS n'est pas touchée : le menu du plan garde ses clients", () => {
-    const sd = normSd({ kundenStamm: [FWD_KUNDE] });
+    const sd = normSd({ kundenStammdaten: [FWD_KUNDE] });
     expect(Array.isArray(sd.kunden)).toBe(true);
     expect(sd.kunden).toContain("InfraGo");
     expect(sd.kunden.every((k) => typeof k === "string")).toBe(true);

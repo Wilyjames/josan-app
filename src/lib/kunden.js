@@ -282,8 +282,10 @@ export function normKundenStamm(liste) {
   return out;
 }
 
-/** Les fiches des Stammdaten. `null` (jamais réglé) se lit comme tel. */
-export const kundenStammVon = (sd) => normKundenStamm(sd && sd.kundenStamm);
+/** Les fiches des Stammdaten. `null` (jamais réglé) se lit comme tel.
+ *  Le champ s'appelle `kundenStammdaten` et non `kundenStamm` : `App.jsx`
+ *  emploie déjà ce second nom pour sa liste locale de NOMS de clients. */
+export const kundenStammVon = (sd) => normKundenStamm(sd && sd.kundenStammdaten);
 
 /**
  *  LA FICHE D'UN NOM — par ÉGALITÉ du nom, jamais par ressemblance.

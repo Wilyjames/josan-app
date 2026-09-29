@@ -9,6 +9,10 @@ export { default as SakraLnBereich } from "./components/SakraLnBereich.jsx";
 export { default as LnManagementView } from "./components/LnManagementView.jsx";
 export { default as RechnungAbgleich } from "./components/RechnungAbgleich.jsx";
 export { default as SakraKanal } from "./components/SakraKanal.jsx";
+// 29.09.2026 · update 5 — l'écran n°6 de la section 5 du concept. Il s'AJOUTE,
+// il ne remplace rien : `SakraLnBereich` et `LnManagementView` gardent leur
+// place et leur nom (menus sacrés, n°60). C5 le câble dans `App.jsx`.
+export { default as LnwVorbereitung } from "./components/LnwVorbereitung.jsx";
 export { useSakraLn, useLnManagement, useSakraKanal } from "./hooks.js";
 export {
   rechnungAbgleich, baustellenDerWoche, istStorno, istGutschrift, rowAnrs,

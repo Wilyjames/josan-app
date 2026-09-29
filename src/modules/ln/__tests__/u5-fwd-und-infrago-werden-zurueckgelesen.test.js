@@ -203,7 +203,7 @@ describe("InfraGO — une nuit", () => {
 
 describe("Ce que la chaîne refuse de faire toute seule", () => {
   it("un Kunde non réglé rend une DÉCISION visible, pas un document", () => {
-    const sd = { kundenStamm: [{ name: "InfraGo Test" }] };
+    const sd = { kundenStammdaten: [{ name: "InfraGo Test" }] };
     const e = kundeEntscheidung(sd, "InfraGo Test");
     expect(e.geregelt).toBe(false);
     expect(e.wahl).toHaveLength(4);
