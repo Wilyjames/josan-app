@@ -711,6 +711,12 @@ export function uebernahmeAufgabe(e, wer) {
     deadline: x.frist || null,
     refTabelle: ENTSCHEIDUNG_REF_TABELLE,
     refId: x.id,
+    // LA CLEF D'APPEL EST L'IDENTIFIANT DU FAIT. `todoSpeichern` refuse déjà
+    // deux naissances sous la même `clientRequestId` (Gate Sweep ⑦, 23.09) :
+    // en lui donnant l'id du fait, « une entrée, une tâche » cesse d'être une
+    // politesse de l'écran et devient une garantie de la PORTE — deux clics,
+    // deux onglets, deux profils rendent la même tâche.
+    clientRequestId: x.id,
     baustelle: x.baustelle || null,
     sid: x.sid || null,
   };

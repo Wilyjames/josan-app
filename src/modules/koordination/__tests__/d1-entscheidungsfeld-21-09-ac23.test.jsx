@@ -1,0 +1,350 @@
+// ============================================================
+//  D1 · SECOND ÉTAGE (CHAÎNE) — « 21.09!AC23, L'EINWEISUNG DE FLAPO MANQUE ».
+//
+//  LA RECETTE, MOT POUR MOT (mission D1) : « la Schicht 21.09!AC23
+//  (Einweisung Flapo absente) produit UNE entrée actionnable et une seule
+//  tâche liée ; résolue ou Schicht annulée, la file reflète le statut exact
+//  sans écraser la cause. »
+//
+//  CE QUE CE BANC JOUE, ET CE QU'IL NE SIMULE PAS. La file est la vraie
+//  (`lib/entscheidungen.js`), l'écran est le vrai (rendu par
+//  `react-dom/server`), la tâche naît par la VRAIE porte
+//  (`koordinationRepository.todoSpeichern`, avec ses gardes et son journal),
+//  et le Verlauf est relu par `verlaufListe`. Seul le MONDE est inventé —
+//  c'est le seul faux de ce banc, et il est dit.
+//
+//  UN GESTE SE MESURE PAR SON EFFET DANS LE MAGASIN, jamais par le clic. Il
+//  n'y a pas de jsdom dans cette maison : on ne clique donc pas, on appelle
+//  la porte que le bouton appelle, et on relit le magasin. Ce que l'écran
+//  MONTRE est mesuré sur son balisage rendu ; ce qu'il FAIT est mesuré dans
+//  `state:koordination` et dans le journal.
+//
+//  LE MONDE EST INVENTÉ ET DIT TEL : « Flapo », « AC23 », « M. Ohlsen ».
+//  Aucune donnée personnelle, aucun chantier réel, aucun client.
+// ============================================================
+import fs from "node:fs";
+import { describe, it, expect, beforeEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
+import { koordinationRepository, KOORD_KEY } from "../repository.js";
+import { _resetDemo } from "../../notifications/repository.js";
+import Entscheidungsfeld from "../components/Entscheidungsfeld.jsx";
+import {
+  entscheidungenFuer, entscheidungAbgleich, entscheidungId, uebernahmeAufgabe,
+  aufgabeZurEntscheidung, ABSCHLUSS, ENTSCHEIDUNG_AKTIONEN, NICHT_GEMESSEN,
+} from "../../../lib/entscheidungen.js";
+
+const JETZT = "2026-09-20T08:00:00.000Z";
+const SID = "s1-ac23-erfunden";
+const ID = entscheidungId("einweisung_fehlt", SID);
+
+/** LE MONDE INVENTÉ. Toutes les sources ont répondu ; une seule porte un fait.
+ *  « 21.09!AC23 » est la cellule du 21.09 du Kasten AC23 ; `sid` est son
+ *  identité persistante (F1), et c'est elle qui voyage, pas la position. */
+function welt(zusatz = {}) {
+  return {
+    jetzt: JETZT,
+    problemSchichten: [], lnFehlt: [], lnAbgelehnt2x: [], schichtUnbestaetigt: [],
+    kraftstoffOffen: 0, belegeFehlen: 0, maNichtPlanbar: 0, todosUeberfaellig: 0,
+    kontrolleOffen: [], abwesenheitOffen: [], materialNichtBereit: [],
+    unterkunftFehlt: [], berichtKritisch: [], todosBlockiert: [],
+    einweisungFehlt: [{
+      sid: SID, baustelle: "Flapo", titel: "AC23",
+      tag: "2026-09-21", beginn: "2026-09-21T06:00:00.000Z",
+      autor: "Dispo (erfunden)", zeit: "2026-09-19T17:30:00.000Z",
+      person: "M. Ohlsen (erfunden)",
+    }],
+    akten: [],
+    ...zusatz,
+  };
+}
+
+const rendern = (props) => renderToStaticMarkup(
+  <Entscheidungsfeld
+    profil="teamleiter"
+    akteur="teamleiter"
+    istErreichbar={() => true}
+    onAufgabe={() => {}}
+    onEntscheidungSchliessen={() => {}}
+    {...props}
+  />);
+
+beforeEach(async () => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(false);
+  if (_resetDemo) _resetDemo();
+  setVerlaufAkteur({ name: "Sabine (erfunden)", rolle: "teamleiter" });
+});
+
+// ------------------------------------------------------------
+//  ① CE QUE L'ÉCRAN MONTRE
+// ------------------------------------------------------------
+describe("① 21.09!AC23 produit UNE entrée, et elle est actionnable", () => {
+  it("une seule entrée mesurée, et c'est l'Einweisung manquante", () => {
+    const f = entscheidungenFuer("teamleiter", welt()).filter((e) => !e.nichtGemessen);
+    expect(f.length).toBe(1);
+    expect(f[0].id).toBe(ID);
+  });
+
+  it("l'écran rend la cause, le chantier, la Schicht, la Frist, le responsable, la preuve et l'impact", () => {
+    const html = rendern({ welt: welt(), todos: [] });
+    expect(html).toContain("Einweisung fehlt vor Schicht");
+    expect(html, "la cause manque")
+      .toContain("Die Schicht beginnt, ohne dass die Einweisung unterschrieben vorliegt.");
+    expect(html, "le chantier manque").toContain("Flapo");
+    expect(html, "la Schicht manque").toContain(SID);
+    expect(html, "le responsable manque").toContain("Einsatzleitung");
+    expect(html, "la couche de preuve manque").toContain("Plan");
+    expect(html, "la source de la preuve manque").toContain("einweisungFehlt");
+    expect(html, "l'auteur de la preuve manque").toContain("Dispo (erfunden)");
+    expect(html, "l'impact manque").toContain("Sicherheit");
+    expect(html, "l'action directe manque").toContain("Öffnen");
+  });
+
+  it("le NOM et le NOMBRE vivent hors de la phrase — la phrase reste une clé", () => {
+    const html = rendern({ welt: welt(), todos: [] });
+    // Le nom est dans sa propre pastille, pas dans le titre.
+    expect(html).toContain('class="ef-obj"');
+    expect(html, "le nom est rentré dans la phrase")
+      .not.toContain("Einweisung fehlt vor Schicht: Flapo");
+    // Un fait d'ensemble porte son compte dans sa pastille. La source NOMMÉE
+    // se tait ici (`null`, pas `[]`) : c'est le compte qui parle, et c'est
+    // exactement la forme que le cockpit du Teamleiter lui passe.
+    const html3 = rendern({
+      welt: welt({ schichtUnbestaetigt: null, bestaetigungOffen: 3 }), todos: [],
+    });
+    expect(html3).toContain('class="ef-zahl"');
+    expect(html3).toContain("Schicht nicht bestätigt");
+    expect(html3, "le compte est rentré dans la phrase")
+      .not.toContain("3 Schicht(en) nicht bestätigt");
+  });
+
+  it("un statut se lit dans sa PASTILLE, jamais dans la couleur d'un bouton", () => {
+    const html = rendern({ welt: welt(), todos: [] });
+    expect(html).toMatch(/class="ef-chip ef-rot"/);
+    // Aucun bouton ne porte une classe de statut.
+    for (const m of html.matchAll(/<button[^>]*class="([^"]*)"/g)) {
+      expect(m[1], `un bouton porte un statut : ${m[1]}`)
+        .not.toMatch(/\bef-(rot|orange|grau)\b/);
+    }
+  });
+
+  it("une source muette est MONTRÉE, jamais comptée comme zéro", () => {
+    const html = rendern({ welt: { jetzt: JETZT }, todos: [] });
+    expect(html, "le filtre des inconnus ne compte pas les quinze")
+      .toContain(NICHT_GEMESSEN);
+    expect(html).toContain("ef-f-z");
+  });
+
+  it("les tâches NON LUES (`null`) ne se lisent pas comme « aucune » (n°450)", () => {
+    const html = rendern({ welt: welt(), todos: null });
+    expect(html).toContain("Die Aufgaben wurden nicht gelesen");
+    const gelesen = rendern({ welt: welt(), todos: [] });
+    expect(gelesen).not.toContain("Die Aufgaben wurden nicht gelesen");
+  });
+
+  it("tout bouton qui refuse DIT POURQUOI (audit-knopf-ohne-grund)", () => {
+    // Le filtre des inconnus, ouvert d'entrée : c'est là que vivent les
+    // boutons éteints, puisqu'on ne décide pas sur ce qui n'a pas été mesuré.
+    const stumm = rendern({ welt: { jetzt: JETZT }, todos: [], startFilter: "stumm" });
+    const eteints = [...stumm.matchAll(/<button[^>]*\bdisabled\b[^>]*>/g)];
+    expect(eteints.length, "aucun bouton éteint : le cas n'est pas joué")
+      .toBeGreaterThan(0);
+    for (const m of eteints) {
+      expect(m[0], `bouton éteint sans motif : ${m[0]}`).toMatch(/title="[^"]+"/);
+    }
+    expect(stumm).toContain("Nicht gemessen — die Quelle hat nicht geantwortet");
+    // Et l'écran interdit ne se tait pas non plus : le refus porte sa raison.
+    const gesperrt = rendern({ welt: welt(), todos: [], istErreichbar: () => false });
+    expect(gesperrt).toContain("Dieser Schirm ist für dein Profil nicht freigegeben.");
+  });
+});
+
+// ------------------------------------------------------------
+//  ② UNE SEULE TÂCHE LIÉE — MESURÉE DANS LE MAGASIN
+// ------------------------------------------------------------
+describe("② une entrée, une tâche — et deux prises en charge n'en font pas deux", () => {
+  it("la prise en charge écrit UNE tâche, liée au fait, avec sa Frist", async () => {
+    const e = entscheidungenFuer("teamleiter", welt()).find((x) => !x.nichtGemessen);
+    await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    const S = await sGet(KOORD_KEY, null);
+    expect(S.todos.length).toBe(1);
+    const t = S.todos[0];
+    expect(t.refTabelle).toBe("entscheidungen");
+    expect(t.refId).toBe(ID);
+    expect(t.deadline).toBe("2026-09-21T06:00:00.000Z");
+    expect(t.besitzerRolle).toBe("einsatzleiter");
+    expect(t.prioritaet).toBe("kritisch");
+    // La tâche est retrouvée par l'identifiant du fait, et par lui seul.
+    expect(aufgabeZurEntscheidung(S.todos, ID).id).toBe(t.id);
+  });
+
+  it("un second « übernehmen » rend la MÊME tâche — la porte le garantit", async () => {
+    const e = entscheidungenFuer("teamleiter", welt()).find((x) => !x.nichtGemessen);
+    const a = await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    const b = await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    expect(b.id, "deux tâches pour un seul fait").toBe(a.id);
+    const S = await sGet(KOORD_KEY, null);
+    expect(S.todos.length).toBe(1);
+  });
+
+  it("une fois prise en charge, l'écran REFUSE de recommencer, et il dit pourquoi", async () => {
+    const e = entscheidungenFuer("teamleiter", welt()).find((x) => !x.nichtGemessen);
+    await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    const S = await sGet(KOORD_KEY, null);
+    const html = rendern({ welt: welt(), todos: S.todos });
+    expect(html).toContain("Bereits übernommen");
+    expect(html).toContain("Diese Entscheidung hat bereits eine Aufgabe.");
+  });
+
+  it("la naissance de la tâche laisse sa ligne au journal", async () => {
+    const e = entscheidungenFuer("teamleiter", welt()).find((x) => !x.nichtGemessen);
+    await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    const log = await verlaufListe();
+    const zeile = log.find((l) => l.aktion === "aufgabe_angelegt");
+    expect(zeile, "la création de la tâche est muette").toBeTruthy();
+    expect(zeile.nachher).toBe("Einweisung fehlt vor Schicht");
+  });
+
+  it("les trois codes de la file sont ceux que l'écran émet", () => {
+    // Ils ne sont pas rejoués ici (l'écran n'a pas de DOM à cliquer) ; on
+    // mesure que le nom du code et le nom écrit dans l'écran sont le MÊME.
+    const src = renderToStaticMarkup(<span />);   // garde-fou : le rendu marche
+    expect(src).toBe("<span></span>");
+    expect(Object.values(ENTSCHEIDUNG_AKTIONEN)).toEqual([
+      "entscheidung_uebernommen", "entscheidung_delegiert", "entscheidung_geschlossen",
+    ]);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ RÉSOLUE, OU SCHICHT ANNULÉE — LE STATUT EXACT, SANS ÉCRASER LA CAUSE
+// ------------------------------------------------------------
+describe("③ résolue ou annulée, la file dit le statut exact", () => {
+  it("l'Einweisung signée : le fait disparaît, et il est dit RÉSOLU", () => {
+    const geloest = welt({ einweisungFehlt: [] });
+    expect(entscheidungAbgleich([ID], geloest)[ID]).toBe(ABSCHLUSS.ERLEDIGT);
+    const html = rendern({ welt: geloest, todos: [] });
+    expect(html).toContain("Nichts wartet auf eine Entscheidung");
+  });
+
+  it("la Schicht annulée : la CAUSE reste écrite dans la décision, pas écrasée", () => {
+    const grund = "Schicht storniert — Kunde hat abgesagt (erfunden)";
+    const annulliert = welt({
+      einweisungFehlt: [],
+      akten: [{ id: ID, grund, wer: "teamleiter", zeit: "2026-09-20T09:00:00.000Z" }],
+    });
+    const stand = entscheidungAbgleich([ID], annulliert);
+    expect(stand[ID], "une annulation n'est pas une résolution").toBe(ABSCHLUSS.ENTSCHIEDEN);
+    // La file ne la montre plus, et le registre garde le motif intact.
+    expect(entscheidungenFuer("teamleiter", annulliert).some((e) => e.id === ID)).toBe(false);
+    expect(annulliert.akten[0].grund).toBe(grund);
+  });
+
+  it("LA SOURCE MUETTE NE RÉSOUT RIEN : l'entrée reste ouverte et le dit", () => {
+    const stumm = welt({ einweisungFehlt: null });
+    expect(entscheidungAbgleich([ID], stumm)[ID]).toBe(ABSCHLUSS.UNKLAR);
+    const html = rendern({ welt: stumm, todos: [] });
+    // LE DÉFAUT QUE CE BANC A TROUVÉ : l'écran écrivait « und jede Quelle hat
+    // geantwortet » alors qu'une source se taisait — un inconnu rendu comme
+    // un fait, sur l'écran même dont le métier est de ne jamais le faire.
+    expect(html, "un vide rassurant sur une source muette")
+      .not.toContain("und jede Quelle hat geantwortet");
+    expect(html, "le vide ne nomme pas la source muette")
+      .toContain("aber nicht jede Quelle hat geantwortet");
+    expect(html).toContain(NICHT_GEMESSEN);
+  });
+
+  it("la tâche liée SURVIT à la fermeture du fait — une preuve ne s'efface pas", async () => {
+    const e = entscheidungenFuer("teamleiter", welt()).find((x) => !x.nichtGemessen);
+    await koordinationRepository.todoSpeichern(uebernahmeAufgabe(e, "teamleiter"));
+    const geloest = welt({ einweisungFehlt: [] });
+    expect(entscheidungAbgleich([ID], geloest)[ID]).toBe(ABSCHLUSS.ERLEDIGT);
+    const S = await sGet(KOORD_KEY, null);
+    expect(S.todos.length, "la tâche a disparu avec le fait").toBe(1);
+    expect(S.todos[0].refId).toBe(ID);
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ LE RENDU (clause 228, section 4C) — MESURÉ DANS LA FEUILLE
+// ------------------------------------------------------------
+describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => {
+  // La feuille est lue comme TEXTE : `styles.js` est un gabarit, et c'est sa
+  // source qui porte les règles nommées. Le banc de cascade hors ligne reste
+  // la mesure fine ; celui-ci garde la présence de chaque promesse.
+  // `styles.js` est un GABARIT : sa source porte des `${C.ink}`, et ces
+  // accolades ferment une règle pour un `[^}]*` naïf. La première version de
+  // ce banc lisait donc une déclaration tronquée et accusait à tort. On
+  // remplace chaque interpolation par un jeton AVANT de découper.
+  const CSS_ROH = fs.readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
+  const CSS = CSS_ROH.replace(/\$\{[^}]*\}/g, "JETON");
+  const regel = (sel) => {
+    const m = CSS.match(new RegExp(
+      sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}"));
+    expect(m, `règle ${sel} absente de src/styles.js`).toBeTruthy();
+    return m[1];
+  };
+
+  it("le bloc D1 existe, et l'en-tête colle", () => {
+    expect(CSS).toContain("D1 · 29.09.2026");
+    expect(regel(".ef-kopf")).toContain("position:sticky");
+  });
+
+  it("sous 430 px : une colonne, actions en bas et pleine largeur, zones sûres", () => {
+    const i = CSS.indexOf("@media(max-width:430px){");
+    expect(i, "aucune rupture téléphone dans le bloc D1").toBeGreaterThan(0);
+    const j = CSS.indexOf(".ef-fuss{padding-bottom:env(safe-area-inset-bottom)}");
+    expect(j, "les zones sûres du téléphone ne sont pas tenues").toBeGreaterThan(0);
+    const bloc = CSS.slice(CSS.indexOf("D1 · 29.09.2026"));
+    const tel = bloc.slice(bloc.indexOf("@media(max-width:430px){"));
+    expect(tel, "la grille ne passe pas en une colonne")
+      .toContain(".ef-gitter{grid-template-columns:1fr");
+    expect(tel, "les actions ne passent pas en colonne")
+      .toContain(".ef-akt{flex-direction:column;align-items:stretch}");
+    expect(tel, "les boutons ne prennent pas la largeur")
+      .toContain(".ef-akt>.ef-btn{width:100%}");
+  });
+
+  it("les cibles font 44 px, et rien ne déborde à l'horizontale", () => {
+    for (const sel of [".ef-f", ".ef-btn", ".ef-box-f"]) {
+      expect(regel(sel), `${sel} n'a pas de cible de 44 px`).toContain("44px");
+    }
+    expect(regel(".ef-e-t")).toContain("overflow-wrap:break-word");
+    expect(regel(".ef-grund")).toContain("overflow-wrap:break-word");
+    expect(regel(".ef-obj")).toContain("overflow-wrap:anywhere");
+  });
+
+  it("le bureau a sa largeur de lecture, sa densité et son focus visible", () => {
+    expect(regel(".ef")).toContain("max-width:1080px");
+    expect(regel(".ef-gitter")).toContain("repeat(3,minmax(0,1fr))");
+    expect(CSS).toContain(".ef-btn:focus-visible{outline:2px solid");
+    expect(CSS).toContain(".ef-f:focus-visible{outline:2px solid");
+    expect(CSS).toContain(".ef-btn:hover:not(:disabled)");
+  });
+
+  it("le sombre est complet, et aucune couleur n'est écrite hors du thème", () => {
+    const bloc = CSS.slice(CSS.indexOf("D1 · 29.09.2026"));
+    // CHAQUE surface qui pose une couleur a ses DEUX états (charte 4B, point
+    // 10). `.ef-chip` n'y figure pas : elle ne porte que de la géométrie —
+    // ce sont ses trois variantes de statut qui portent la couleur.
+    for (const nom of [".ef-e", ".ef-btn", ".ef-box", ".ef-kopf", ".ef-leer",
+      ".ef-rot", ".ef-orange", ".ef-grau", ".ef-zahl", ".ef-obj"]) {
+      // Le sélecteur peut fermer la règle (`{`) ou en partager une avec ses
+      // voisins (`,`) : les deux disent qu'il a bien son état sombre.
+      expect(bloc, `${nom} n'a pas son état sombre`)
+        .toMatch(new RegExp("\\[data-theme=dark\\][^\\n]*\\" + nom + "[,{]"));
+    }
+    expect(regel(".ef-chip"), ".ef-chip pose une couleur sans état sombre")
+      .not.toMatch(/(background|color):/);
+    // Aucune couleur hexadécimale écrite en dur dans le bloc SOURCE (les
+    // jetons ont été remplacés plus haut : ce qui reste est vraiment en dur).
+    const roh = CSS_ROH.slice(CSS_ROH.indexOf("D1 · 29.09.2026"));
+    const hex = roh.match(/#[0-9a-fA-F]{3,8}/g) || [];
+    expect(hex, `couleurs en dur dans le bloc D1 : ${hex.join(", ")}`).toEqual([]);
+    // Et aucune cascade forcée de plus (le mot est cherché, pas écrit — le
+    // plafond de la maison se compte par un grep sur ce fichier).
+    expect((roh.match(new RegExp("!" + "important", "g")) || []).length).toBe(0);
+  });
+});

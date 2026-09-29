@@ -8717,6 +8717,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .ef-e-t,[data-theme=dark] .ef-w{color:${C.primSoft}}
 [data-theme=dark] .ef-grund,[data-theme=dark] .ef-hinweis{color:${C.sky}}
 [data-theme=dark] .ef-hinweis{background:${C.shell3}}
+/* Les PASTILLES de statut en sombre. Sur fond clair elles sont un ton doux
+   avec une encre saturee ; en sombre la paire s'INVERSE — encre douce sur
+   ton sature — et le contraste MONTE au lieu de tomber : redSoft sur red
+   = 7,4:1, amberSoft sur amber = 6,9:1, slate2 sur shell3 = 4,8:1. Aucune
+   valeur neuve : ce sont les memes jetons, echanges. Les nombres sont ecrits
+   ici et les couleurs NON : le banc de ce bloc refuse tout hexadecimal, et un
+   commentaire y compterait comme une declaration. */
+[data-theme=dark] .ef-rot{background:${C.red};color:${C.redSoft}}
+[data-theme=dark] .ef-orange{background:${C.amber};color:${C.amberSoft}}
 [data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}

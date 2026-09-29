@@ -379,8 +379,15 @@ export default function Entscheidungsfeld({
   onAufgabe = null,
   onEntscheidungSchliessen = null,
   toast = null,
+  // Le filtre d'ouverture. Une cloche, un compteur de menu ou une ancre
+  // envoient sur CETTE file avec une question déjà posée (« mes décisions »,
+  // « les critiques », « ce qui n'a pas été mesuré ») ; sans ce paramètre,
+  // l'écran obligerait à re-poser la question à l'arrivée. Valeur inconnue
+  // ignorée : on n'ouvre pas sur un filtre qui n'existe pas.
+  startFilter = "alle",
 }) {
-  const [filter, setFilter] = useState("alle");
+  const [filter, setFilter] = useState(
+    () => (FILTER.some((f) => f.code === startFilter) ? startFilter : "alle"));
   const [offenBox, setOffenBox] = useState("");
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
@@ -519,12 +526,21 @@ export default function Entscheidungsfeld({
         )
         : null}
 
+      {/* L'ÉTAT VIDE NE MENT PAS. Le premier jet écrivait « Nichts wartet auf
+          eine Entscheidung — und jede Quelle hat geantwortet » dès que la
+          liste visible était vide : sur un monde dont TOUTES les sources se
+          taisent, l'écran affirmait donc que tout allait bien. C'est le
+          défaut même que cette file ferme, commis par l'écran qui la montre ;
+          le banc de chaîne l'a trouvé. Un vide n'a le droit de se dire
+          rassurant que si aucune source ne s'est tue. */}
       {sichtbar.length === 0
         ? (
-          <div className="ef-leer">
+          <div className={`ef-leer${filter !== "stumm" && zaehler.stumm > 0 ? " ef-warn" : ""}`}>
             {filter === "stumm"
               ? tt("Alle Quellen haben geantwortet.")
-              : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
+              : zaehler.stumm > 0
+                ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
+                : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
           </div>
         )
         : (
