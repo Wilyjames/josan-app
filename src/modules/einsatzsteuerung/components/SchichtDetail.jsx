@@ -35,6 +35,15 @@
 //  refuse `quelle: "import"`. Une note ne coche rien (F2).
 // ============================================================
 import { useState } from "react";
+// 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
+// Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
+// defauts dans une seule ligne : (i) le contrat de l'ecran (mission B2) ne
+// porte pas `tt`, donc App.jsx (B4) n'a aucune raison de le passer, et
+// l'ecran serait reste allemand pour les cinq langues ; (ii) un defaut qui
+// rend le mot allemand tel quel est un faux vert — l'ecran s'affiche, rien ne
+// rougit, et personne ne voit que la traduction n'a jamais ete demandee.
+// Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
+import { tt } from "../../../i18n.js";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
@@ -83,7 +92,7 @@ function fensterBreite() {
 
 /** Le texte d'origine, en repli. Il ne remplace jamais le texte classe : il
  *  se pose A COTE, ferme, et s'ouvre d'un geste. */
-function Roh({ wert, tt }) {
+function Roh({ wert }) {
   const roh = wert && wert.roh ? String(wert.roh) : "";
   if (!roh) return null;
   return (
@@ -94,11 +103,11 @@ function Roh({ wert, tt }) {
   );
 }
 
-function QuellePastille({ wert, tt }) {
+function QuellePastille({ wert }) {
   const q = wert && wert.quelle;
   if (q !== QUELLE.IMPORT && q !== QUELLE.HAND) return null;
   return (
-    <span className="wchip sd-quelle" title={tt("Quelle")}>
+    <span className="wchip slate sd-quelle" title={tt("Quelle")}>
       {q === QUELLE.IMPORT ? tt("Importiert") : tt("Von Hand")}
     </span>
   );
@@ -111,13 +120,21 @@ export default function SchichtDetail({
   // touche d'autres cellules que celle-ci. Elle a donc sa propre sortie, et
   // l'appelant (B4) reste seul a decider ce qu'il en fait.
   onKopieren,
-  tt = (s) => s, akteur = "", jetzt = () => new Date().toISOString(),
+  // `akteur` et `jetzt` ne sont pas du decor : `einweisungSetzen` et
+  // `klassifizierungBestaetigen` REFUSENT sans personne ni heure. Les laisser
+  // vides ferme la porte a l'ecran plutot que de dater un acte au nom de
+  // personne — et l'ecran le dit, il ne l'avale pas.
+  akteur = "", jetzt = () => new Date().toISOString(),
 }) {
   const [neuerKontakt, setNeuerKontakt] = useState({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
   const [neuerHinweis, setNeuerHinweis] = useState({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
   const [neueBemerkung, setNeueBemerkung] = useState("");
   const [kopie, setKopie] = useState(null); // { hinweisId, auswahl: number[] } — jamais preselectionne
-  const [kopieFehler, setKopieFehler] = useState("");
+  // 29.09.2026, reprise B2 : ce champ s'appelait `kopieFehler` et portait
+  // POURTANT tous les refus du panneau (statut sans personne, contact vide,
+  // champ inconnu). « Annuler la copie » effacait donc un refus qui n'avait
+  // rien a voir avec la copie. Un seul nom pour un seul role.
+  const [fehler, setFehler] = useState("");
 
   const breite = fensterBreite();
   const telefon = istTelefon(breite);
@@ -137,10 +154,11 @@ export default function SchichtDetail({
   // leve — le message est montre, pas avale.
   const aendern = (fn) => {
     if (lesen || typeof onAendern !== "function") return;
-    try { onAendern(fn()); } catch (e) { setKopieFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+    setFehler("");
+    try { onAendern(fn()); } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   };
 
-  const kopieStarten = (id) => { setKopieFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
+  const kopieStarten = (id) => { setFehler(""); setKopie({ hinweisId: id, auswahl: [] }); };
   const kopieUmschalten = (d) => setKopie((k) => {
     if (!k) return k;
     const an = k.auswahl.includes(d);
@@ -149,12 +167,12 @@ export default function SchichtDetail({
   const kopieBestaetigen = () => {
     if (!kopie) return;
     const h = hinweise.find((x) => x.id === kopie.hinweisId);
-    if (!h) { setKopieFehler(tt("Hinweis nicht gefunden")); return; }
+    if (!h) { setFehler(tt("Hinweis nicht gefunden")); return; }
     try {
       const plan = kopiePlan(h, { vonTag: Number(tag), auswahl: kopie.auswahl });
       if (typeof onKopieren === "function") onKopieren(plan);
-      setKopie(null); setKopieFehler("");
-    } catch (e) { setKopieFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+      setKopie(null); setFehler("");
+    } catch (e) { setFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   };
 
   return (
@@ -175,7 +193,7 @@ export default function SchichtDetail({
       {badges.length > 0 && (
         <div className="sd-badges">
           {badges.map((b) => (
-            <span key={b.id} className={"wchip" + (b.ton ? " " + b.ton : "")}>
+            <span key={b.id} className={"wchip " + (b.ton || "slate")}>
               {tt(BADGE_LABEL[b.id] || b.id)}
               {b.zahl != null ? " " + b.zahl : ""}
               {b.wert ? " · " + tt(EINWEISUNG_LABEL[b.wert] || EIGENTUM_LABEL[b.wert] || b.wert) : ""}
@@ -183,7 +201,7 @@ export default function SchichtDetail({
           ))}
         </div>
       )}
-      {kopieFehler && <div className="sd-fehler" role="alert">{kopieFehler}</div>}
+      {fehler && <div className="sd-fehler" role="alert">{fehler}</div>}
 
       {/* ---------------- KONTAKTE ---------------- */}
       <div className="sd-sek">
@@ -195,14 +213,14 @@ export default function SchichtDetail({
         )}
         {kontakte.map((k, i) => (
           <div key={k.art + "-" + i} className="sd-zeile sd-kontakt">
-            <span className="wchip">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
+            <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
             <span className="sd-wert sd-tel">{k.tel || ""}</span>
             <span className="sd-wert">{k.ort || ""}</span>
             <span className="sd-wert">{k.zeit || ""}</span>
-            <span className="wchip sd-geltung">{tt(GELTUNG_LABEL[k.geltung] || k.geltung)}</span>
-            <QuellePastille wert={k} tt={tt} />
-            <Roh wert={k} tt={tt} />
+            <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[k.geltung] || k.geltung)}</span>
+            <QuellePastille wert={k} />
+            <Roh wert={k} />
             {!lesen && (
               <button className="btn-ghost sm sd-weg" onClick={() => aendern(() => kontaktEntfernen(zed, i))}>
                 {tt("Entfernen")}
@@ -245,20 +263,20 @@ export default function SchichtDetail({
         )}
         {hinweise.map((h, i) => (
           <div key={(h.id || "h") + "-" + i} className={"sd-zeile sd-hinweis" + (h.kritisch ? " kritisch" : "")}>
-            <span className={"wchip" + (h.kritisch ? " red" : "")}>
+            <span className={"wchip " + (h.kritisch ? "red" : "slate")}>
               {tt(KATEGORIE_LABEL[h.kategorie] || h.kategorie)}
             </span>
             {h.kritisch && <span className="wchip red">{tt("Kritisch")}</span>}
             <span className="sd-wert sd-hinweis-t">{h.text}</span>
-            <span className="wchip sd-geltung">{tt(GELTUNG_LABEL[h.geltung] || h.geltung)}</span>
+            <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[h.geltung] || h.geltung)}</span>
             {h.klassifizierung === KLASSIFIZIERUNG.VORGESCHLAGEN && (
               <span className="wchip amber">{tt("Vorgeschlagen")}</span>
             )}
             {h.klassifizierung === KLASSIFIZIERUNG.BESTAETIGT && (
-              <span className="wchip">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + h.bestaetigtAm : ""}</span>
+              <span className="wchip slate">{tt("Bestätigt")}{h.bestaetigtAm ? " · " + h.bestaetigtAm : ""}</span>
             )}
-            <QuellePastille wert={h} tt={tt} />
-            <Roh wert={h} tt={tt} />
+            <QuellePastille wert={h} />
+            <Roh wert={h} />
             {!lesen && h.klassifizierung === KLASSIFIZIERUNG.VORGESCHLAGEN && (
               <button className="btn-prim sm"
                 onClick={() => aendern(() => klassifizierungBestaetigen(zed, h.id, { akteur, zeit: jetzt() }))}>
@@ -278,14 +296,14 @@ export default function SchichtDetail({
                 <div className="hint">{tt("Auf welche Tage? Bitte auswählen — es gibt keine Vorauswahl.")}</div>
                 <div className="sd-kopie-tage">
                   {TAGE.map((name, d) => d === Number(tag) ? null : (
-                    <button key={name} className={"chip-pick" + (kopie.auswahl.includes(d) ? " an" : "")}
+                    <button key={name} className={"chip-pick" + (kopie.auswahl.includes(d) ? " on" : "")}
                       aria-pressed={kopie.auswahl.includes(d) ? "true" : "false"}
                       onClick={() => kopieUmschalten(d)}>{tt(name)}</button>
                   ))}
                 </div>
                 <button className="btn-prim" disabled={kopie.auswahl.length === 0}
                   onClick={kopieBestaetigen}>{tt("Kopieren")}</button>
-                <button className="btn-ghost" onClick={() => { setKopie(null); setKopieFehler(""); }}>
+                <button className="btn-ghost" onClick={() => { setKopie(null); setFehler(""); }}>
                   {tt("Abbrechen")}
                 </button>
               </div>
@@ -301,6 +319,16 @@ export default function SchichtDetail({
               onChange={(e) => setNeuerHinweis({ ...neuerHinweis, kategorie: e.target.value })}>
               {HINWEIS_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(KATEGORIE_LABEL[k])}</option>)}
             </select>
+            {/* 29.09.2026, reprise B2 : `neuerHinweis.kritisch` existait, etait
+                lu a l'ecriture, et AUCUN geste ne pouvait le mettre a vrai —
+                un etat mort. Une consigne critique saisie a la main naissait
+                donc toujours non critique, et la pastille rouge du contrat
+                n'etait atteignable que par l'import. */}
+            <button className={"chip-pick" + (neuerHinweis.kritisch ? " on" : "")}
+              aria-pressed={neuerHinweis.kritisch ? "true" : "false"}
+              onClick={() => setNeuerHinweis({ ...neuerHinweis, kritisch: !neuerHinweis.kritisch })}>
+              {tt("Kritisch")}
+            </button>
             <button className="btn-prim" disabled={!String(neuerHinweis.text).trim()}
               onClick={() => {
                 aendern(() => hinweisSetzen(zed, {
@@ -325,11 +353,11 @@ export default function SchichtDetail({
           return (
             <div key={feld} className="sd-zeile sd-eigentum">
               <span className="sd-wert sd-eigentum-f">{tt(EIGENTUM_FELD_LABEL[feld])}</span>
-              <span className={"wchip" + (wert === EIGENTUM_WERT.UNBEKANNT ? " amber" : "")}>
+              <span className={"wchip " + (wert === EIGENTUM_WERT.UNBEKANNT ? "amber" : "slate")}>
                 {tt(EIGENTUM_LABEL[wert])}
               </span>
               {!lesen && EIGENTUM_WERTE.map((w) => (
-                <button key={w} className="chip-pick" aria-pressed={wert === w ? "true" : "false"}
+                <button key={w} className={"chip-pick" + (wert === w ? " on" : "")} aria-pressed={wert === w ? "true" : "false"}
                   onClick={() => aendern(() => eigentumSetzen(zed, feld, w))}>{tt(EIGENTUM_LABEL[w])}</button>
               ))}
             </div>
@@ -342,7 +370,7 @@ export default function SchichtDetail({
             : <input className="inp" aria-label={tt("Firma")} value={(eigentum && eigentum.firma) || ""}
               placeholder={tt("noch einzutragen")}
               onChange={(e) => aendern(() => eigentumSetzen(zed, "firma", e.target.value))} />}
-          <Roh wert={eigentum} tt={tt} />
+          <Roh wert={eigentum} />
         </div>
       </div>
 
@@ -352,11 +380,11 @@ export default function SchichtDetail({
         <div className="hint">{tt("Ein Status wird gesetzt, nie aus einer Notiz gelesen.")}</div>
         <div className="sd-zeile">
           <span className="sd-wert">{tt("Einweisung ist Pflicht")}</span>
-          <span className={"wchip" + (einweisung && einweisung.pflicht ? " amber" : "")}>
+          <span className={"wchip " + (einweisung && einweisung.pflicht ? "amber" : "slate")}>
             {einweisung && einweisung.pflicht ? tt("Ja") : tt("Nein")}
           </span>
           {!lesen && (
-            <button className="chip-pick"
+            <button className={"chip-pick" + (einweisung && einweisung.pflicht ? " on" : "")}
               aria-pressed={einweisung && einweisung.pflicht ? "true" : "false"}
               onClick={() => aendern(() => einweisungPflichtSetzen(zed, !(einweisung && einweisung.pflicht)))}>
               {tt("Umschalten")}
@@ -364,7 +392,7 @@ export default function SchichtDetail({
           )}
         </div>
         <div className="sd-zeile sd-einweisung">
-          <span className={"wchip" + (einweisung && einweisung.status === "nachweis_erhalten" ? "" : " amber")}>
+          <span className={"wchip " + (einweisung && einweisung.status === "nachweis_erhalten" ? "green" : "amber")}>
             {tt(EINWEISUNG_LABEL[(einweisung && einweisung.status) || "zu_tun"])}
           </span>
           {einweisung && einweisung.zeit && <span className="sd-wert">{einweisung.zeit}</span>}
@@ -373,7 +401,7 @@ export default function SchichtDetail({
         {!lesen && (
           <div className="sd-neu">
             {EINWEISUNG_STATUS_FOLGE.map((st) => (
-              <button key={st} className="chip-pick"
+              <button key={st} className={"chip-pick" + (einweisung && einweisung.status === st ? " on" : "")}
                 aria-pressed={einweisung && einweisung.status === st ? "true" : "false"}
                 onClick={() => aendern(() => einweisungSetzen(zed, { status: st, akteur, zeit: jetzt() }))}>
                 {tt(EINWEISUNG_LABEL[st])}
@@ -408,9 +436,9 @@ export default function SchichtDetail({
           <div key={(b.id || "b") + "-" + i} className="sd-zeile sd-bemerkung">
             <span className="sd-wert sd-bemerkung-t">{b.text}</span>
             <span className="sd-wert sd-mini">{[b.autor, b.zeit].filter(Boolean).join(" · ")}</span>
-            <span className="wchip sd-geltung">{tt(GELTUNG_LABEL[b.geltung] || b.geltung)}</span>
-            <QuellePastille wert={b} tt={tt} />
-            <Roh wert={b} tt={tt} />
+            <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[b.geltung] || b.geltung)}</span>
+            <QuellePastille wert={b} />
+            <Roh wert={b} />
           </div>
         ))}
         {!lesen && (

@@ -25,6 +25,10 @@
 //  prealable et l'ecriture appartiennent a App.jsx (mission B4).
 // ============================================================
 import { useState } from "react";
+// 29.09.2026, reprise B2 — meme correction que SchichtDetail : `tt` venait en
+// propriete avec `(s) => s` par defaut, donc l'ecran serait reste allemand
+// sans que rien ne rougisse. Il vient du dictionnaire.
+import { tt } from "../../../i18n.js";
 import {
   IMPORT_ZIELE, IMPORT_ZIEL,
   unbekannteZellen, unbekannteOhneEntscheidung, darfBestaetigen,
@@ -58,7 +62,6 @@ function wochenAus(ergebnis) {
 export default function ImportVorschau({
   ergebnis, von = "", bis = "",
   onBestaetigen, onAbbrechen,
-  tt = (s) => s,
 }) {
   const [entscheidungen, setEntscheidungen] = useState({});
 
@@ -135,15 +138,15 @@ export default function ImportVorschau({
           const gewaehlt = entscheidungen[z.schluessel] || "";
           return (
             <div key={z.schluessel} className={"iv-zeile" + (gewaehlt ? " entschieden" : " offen")}>
-              <span className="wchip iv-adr">{z.wocheTag} · {z.adresse}</span>
+              <span className="wchip slate iv-adr">{z.wocheTag} · {z.adresse}</span>
               <span className="iv-roh">{z.roh}</span>
-              <span className={"wchip" + (gewaehlt ? "" : " amber")}>
+              <span className={"wchip " + (gewaehlt ? "slate" : "amber")}>
                 {gewaehlt ? tt(ZIEL_LABEL[gewaehlt] || gewaehlt) : tt("Noch offen")}
               </span>
               <div className="iv-ziele">
                 {IMPORT_ZIELE.map((ziel) => (
                   <button key={ziel}
-                    className={"chip-pick" + (gewaehlt === ziel ? " an" : "") + (ziel === IMPORT_ZIEL.IGNORIEREN ? " iv-ignorieren" : "")}
+                    className={"chip-pick" + (gewaehlt === ziel ? " on" : "") + (ziel === IMPORT_ZIEL.IGNORIEREN ? " iv-ignorieren" : "")}
                     aria-pressed={gewaehlt === ziel ? "true" : "false"}
                     onClick={() => setzen(z.schluessel, ziel)}>
                     {tt(ZIEL_LABEL[ziel])}
@@ -163,7 +166,7 @@ export default function ImportVorschau({
         )}
         {duplikate.map((d) => (
           <div key={d.schluessel} className="iv-zeile iv-dup">
-            <span className="wchip iv-adr">{d.wocheTag} · {d.adresse}</span>
+            <span className="wchip slate iv-adr">{d.wocheTag} · {d.adresse}</span>
             <span className="iv-roh">{d.roh}</span>
             <span className="wchip amber">{tt("Doppelt")}</span>
           </div>
@@ -172,10 +175,17 @@ export default function ImportVorschau({
 
       {/* ---------------- LA PORTE ---------------- */}
       <footer className="iv-fuss">
+        {/* 29.09.2026, reprise B2 : le compte se rendait NU, colle a la
+            phrase — « … oder „Ignorieren“. 7 ». Un nombre sans son nom est un
+            format qui ne colle pas, et un format qui ne colle pas se lit
+            comme une absence. Il porte desormais son libelle, dans les cinq
+            langues comme le reste. */}
         {!bereit && (
           <div className="hint iv-warnung" role="alert">
             {tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.")}
-            {" "}{offen.length}
+            <span className="wchip amber iv-offen">
+              {tt("Noch offen")} {offen.length}
+            </span>
           </div>
         )}
         <button className="btn-prim iv-ok" disabled={!bereit}

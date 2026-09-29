@@ -91,6 +91,21 @@ export const EINWEISUNG_STATUS_FOLGE = Object.freeze([
   EINWEISUNG_STATUS.UNTERSCHRIFT_AUSSTEHEND, EINWEISUNG_STATUS.NACHWEIS_ERHALTEN,
 ]);
 
+/** L INDEX DU CONTRAT, NOMME UNE SEULE FOIS.
+ *  `z` est porte a l'index 14 de la cellule de jour compacte. Il est expose
+ *  ici pour que B1 (`lib/woche.js`) et B4 (`App.jsx`) citent un nom plutot
+ *  qu'un chiffre, et pour que le banc puisse epingler le contrat.
+ *
+ *  ATTENTION, 29.09.2026 — LE PIEGE MESURE SUR `packWeek`. L'index 13 (`sid`)
+ *  est pose par `a.push(D.sid)` : un `push` ne connait pas son index, il
+ *  connait la longueur. Une cellule SANS `sid` mais AVEC `z` verrait donc `z`
+ *  atterrir en 13 et se relire comme un `sid`. Qui ecrit l'emballage doit
+ *  poser une place vide pour `sid` avant de pousser `z` — ce fichier ne
+ *  touche pas a `woche.js`, mais il le DIT, parce qu'un contrat qu'on ne peut
+ *  pas tenir en silence doit etre ecrit la ou les deux cotes le lisent. */
+export const ZUSATZ_INDEX = 14;
+export const SID_INDEX = 13;
+
 export const GELTUNG = Object.freeze({ SCHICHT: "schicht", BAUSTELLE: "baustelle" });
 export const GELTUNGEN = Object.freeze([GELTUNG.SCHICHT, GELTUNG.BAUSTELLE]);
 
@@ -304,32 +319,42 @@ export function kontakteSortiert(kontakte) {
     .map((x) => x.k);
 }
 
+/** Les quatre tons d'une pastille, et ce sont EXACTEMENT les quatre classes
+ *  que `styles.js` porte deja (`.wchip.slate`, `.wchip.amber`, `.wchip.red`,
+ *  `.wchip.green`). 29.09.2026, reprise B2 : le premier jet rendait `ton: ""`
+ *  pour le ton neutre. Or `.wchip` NU n'a ni fond ni couleur dans le gabarit
+ *  (styles.js l.261 ne pose que la graisse et le rayon ; le fond arrive par
+ *  `.wchip.slate` l.2473) — une pastille neutre se serait donc rendue sans
+ *  pastille, et un statut qui ne se voit pas n'est pas lu dans sa pastille
+ *  (charte 4B, point 6). Le ton neutre est `slate`, nomme. */
+export const BADGE_TON = Object.freeze({ NEUTRAL: "slate", WARNUNG: "amber", KRITISCH: "red" });
+
 /** Les pastilles de la cellule du Wochenplan. Le composant traduit ; ici on
  *  ne rend que des JETONS — parce qu'un statut se lit dans sa pastille, et
- *  qu'une pastille se mesure (charte 4B, point 6). `ton` vaut "", "amber" ou
- *  "red" : les trois tons que `.wchip` connait deja. */
+ *  qu'une pastille se mesure (charte 4B, point 6). */
 export function zusatzBadges(z) {
   const b = [];
   if (istLeererZusatz(z)) return b;
   const hi = hinweiseSortiert(z.hinweise);
   const kritisch = hi.filter((h) => h.kritisch).length;
-  if (kritisch) b.push({ id: "kritisch", zahl: kritisch, ton: "red" });
-  if (hi.length) b.push({ id: "hinweise", zahl: hi.length, ton: "" });
+  if (kritisch) b.push({ id: "kritisch", zahl: kritisch, ton: BADGE_TON.KRITISCH });
+  if (hi.length) b.push({ id: "hinweise", zahl: hi.length, ton: BADGE_TON.NEUTRAL });
   const offen = hi.filter((h) => h.klassifizierung === KLASSIFIZIERUNG.VORGESCHLAGEN).length;
-  if (offen) b.push({ id: "vorgeschlagen", zahl: offen, ton: "amber" });
+  if (offen) b.push({ id: "vorgeschlagen", zahl: offen, ton: BADGE_TON.WARNUNG });
   const ko = kontakteSortiert(z.kontakte);
-  if (ko.length) b.push({ id: "kontakte", zahl: ko.length, ton: "" });
+  if (ko.length) b.push({ id: "kontakte", zahl: ko.length, ton: BADGE_TON.NEUTRAL });
   const ei = einweisungNormalisieren(z.einweisung);
   if (ei) {
     const fertig = ei.status === EINWEISUNG_STATUS.NACHWEIS_ERHALTEN;
-    b.push({ id: "einweisung", wert: ei.status || EINWEISUNG_STATUS.ZU_TUN, ton: fertig ? "" : "amber" });
+    b.push({ id: "einweisung", wert: ei.status || EINWEISUNG_STATUS.ZU_TUN,
+      ton: fertig ? BADGE_TON.NEUTRAL : BADGE_TON.WARNUNG });
   }
   const eg = eigentumNormalisieren(z.eigentum);
   if (eg && eg.massnahme && eg.massnahme !== EIGENTUM_WERT.JOSAN) {
-    b.push({ id: "eigentum", wert: eg.massnahme, ton: "amber" });
+    b.push({ id: "eigentum", wert: eg.massnahme, ton: BADGE_TON.WARNUNG });
   }
   const be = liste(z.bemerkungen).map(bemerkungNormalisieren).filter(Boolean);
-  if (be.length) b.push({ id: "bemerkungen", zahl: be.length, ton: "" });
+  if (be.length) b.push({ id: "bemerkungen", zahl: be.length, ton: BADGE_TON.NEUTRAL });
   return b;
 }
 

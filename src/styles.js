@@ -7836,4 +7836,115 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .dok-regeln{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
 [data-theme=dark] .dok-objekt.e1 h3{color:${C.primSoft}}
 [data-theme=dark] .dok-nav-links a{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+
+/* ============================================================
+   29.09.2026 — UPDATE 2, MISSION B2 : LES DEUX ECRANS DU ZUSATZ.
+   « Schicht-Detail » (panneau plein d'une cellule) et « Import-Vorschau »
+   (apercu avant ecriture) — concept section 5, ecrans 1 et 2.
+
+   POURQUOI CE BLOC EXISTE. Les deux composants etaient ecrits contre des
+   classes sd-* et iv-* qui n'etaient declarees NULLE PART : les ecrans se
+   rendaient, aucun banc ne rougissait, et la charte n'etait tenue sur aucun
+   point. Un style absent ne se voit pas dans un HTML, il se voit a l'ecran —
+   c'est la meme famille que le faux vert du pictogramme.
+
+   ET LE PIEGE DU GABARIT, PAYE UNE FOIS DE PLUS LE 29.09 : ce fichier est UN
+   SEUL literal entre accents graves. La premiere version de ce commentaire
+   citait les classes entre accents graves — le literal s'est referme au
+   milieu du commentaire et styles.js ne se chargeait plus du tout. On cite
+   donc sans accent grave, ici et partout sous ce fichier.
+
+   CE QU IL TIENT, POINT PAR POINT DE LA CHARTE 4B :
+    · point 1 — AUCUNE couleur en dur : tout vient de l'objet C et des
+      variables du theme, clair ET sombre (point 10, les deux etats) ;
+    · point 3 — trois largeurs, et sous 430 px (le telephone de chantier)
+      une SEULE colonne, des cibles de 44 px, et zero defilement
+      horizontal : min-width:0 sur chaque enfant de grille, le texte brut en
+      overflow-wrap:break-word, la table dans son .tbl-wrap — jamais la page.
+      break-word et PAS anywhere : le banc v10.ein-wort-bricht-nicht-in-der-
+      mitte a epingle le premier jet ici meme. anywhere rend la largeur
+      minimale d'une boite egale a UN CARACTERE, et une colonne etroite ecrit
+      alors « GESPERR / T FÜR / BÜP ». Douze regles de la maison gardent ce
+      droit parce qu'elles portent un jeton insecable ; les quatre d'ici
+      portent des MOTS, donc elles ne l'ont pas ;
+    · point 4 — l'etat vide est .empty, le composant nomme de la maison, et
+      il DIT POURQUOI (les phrases sont dans les composants) ;
+    · point 6 — un statut se lit dans sa pastille : ici aucune regle ne
+      colore un bouton selon un etat de donnee ; .chip-pick.on ne dit que
+      « ce choix est le choix courant » ;
+    · point 7 — zero !important neuf.
+   ============================================================ */
+.sd,.iv{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1.5px solid ${C.line};border-radius:var(--r);padding:16px;box-shadow:var(--sh);max-width:100%}
+.sd-kopf,.iv-kopf{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.sd-kopf-t{flex:1 1 200px;min-width:0}
+.sd-kopf h3,.iv-kopf h3{margin:0;font-size:var(--fs-lg);color:${C.ink}}
+.sd-kopf-sub,.iv-kopf-sub{font-size:var(--fs-sm);color:${C.slate};margin-top:2px;overflow-wrap:break-word}
+.sd-x{flex:0 0 auto;min-width:44px;min-height:44px;border:1.5px solid ${C.line};border-radius:12px;background:${C.card};color:${C.ink};font-size:var(--fs-lg);line-height:1;cursor:pointer}
+.sd-x:hover{border-color:${C.slate2}}
+.sd-badges{display:flex;flex-wrap:wrap;gap:6px}
+.sd-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
+.sd-sek,.iv-sek{border-top:1px solid ${C.lineSoft};padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sd-sek-h,.iv-sek-h{margin:0;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:${C.slate}}
+.sd-leer,.iv-leer{padding:16px;font-size:var(--fs-sm)}
+.sd-zeile,.iv-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:8px 0;border-bottom:1px solid ${C.lineSoft}}
+.sd-zeile:last-child,.iv-zeile:last-child{border-bottom:none}
+.sd-wert,.iv-roh{font-size:var(--fs-md);color:${C.ink};min-width:0;overflow-wrap:break-word}
+.sd-wert.sd-mini{font-size:var(--fs-xs);color:${C.slate}}
+.sd-tel{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sd-hinweis-t,.sd-bemerkung-t,.iv-roh{flex:1 1 220px}
+.sd-hinweis.kritisch{background:${C.redSoft};border-radius:10px;padding:8px 10px}
+.sd-eigentum-f{flex:0 0 auto;font-weight:800;min-width:11ch;color:${C.body}}
+.sd-weg{margin-left:auto}
+.sd-neu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;min-width:0}
+.sd-neu .inp{flex:1 1 160px;width:auto;min-width:0}
+.sd-neu .sd-kat{flex:0 1 180px}
+.sd-neu .btn-prim{width:auto;flex:0 0 auto;padding:12px 18px}
+.sd-kopie{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:${C.lineSoft};border-radius:10px;padding:10px;min-width:0}
+.sd-kopie .hint{flex:1 1 100%;margin-top:0;background:transparent;padding:0}
+.sd-kopie-tage{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.sd-kopie .btn-prim,.sd-kopie .btn-ghost{width:auto;flex:0 0 auto}
+.sd-roh{flex:1 1 100%;min-width:0;font-size:var(--fs-sm)}
+.sd-roh>summary{cursor:pointer;color:${C.slate};font-weight:700;list-style:revert}
+.sd-roh-t{margin-top:4px;padding:8px 10px;border-left:2px solid ${C.line};background:${C.lineSoft};color:${C.body};overflow-wrap:break-word;white-space:pre-wrap}
+.iv-tbl{width:100%}
+.iv-tbl td,.iv-tbl th{font-variant-numeric:tabular-nums}
+.iv-summe td{font-weight:900;border-top:2px solid ${C.line}}
+.iv-zeile.offen{background:${C.amberSoft};border-radius:10px;padding:8px 10px}
+.iv-adr{flex:0 0 auto;font-variant-numeric:tabular-nums}
+.iv-ziele{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.iv-fuss{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid ${C.lineSoft};padding-top:12px}
+.iv-warnung{flex:1 1 100%;margin-top:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.iv-fuss .btn-prim,.iv-fuss .btn-ghost{width:auto;flex:0 0 auto}
+/* Le telephone de chantier : 360 a 430 px. Une colonne, 44 px de cible,
+   et rien qui depasse en largeur — la page ne defile que vers le bas. */
+@media (max-width:430px){
+  .sd-telefon,.iv-telefon{width:100%;max-width:100%;border-radius:0;border-left:none;border-right:none;padding:12px;box-shadow:none}
+  .sd-telefon .sd-zeile,.iv-telefon .iv-zeile,.sd-telefon .sd-neu,.iv-telefon .iv-ziele{flex-direction:column;align-items:stretch}
+  .sd-telefon .sd-wert,.iv-telefon .iv-roh{flex:1 1 auto;width:100%}
+  .sd-telefon .sd-eigentum-f{min-width:0}
+  .sd-telefon .sd-weg{margin-left:0}
+  .sd-telefon .inp,.sd-telefon .btn-prim,.sd-telefon .btn-ghost,.sd-telefon .chip-pick,
+  .iv-telefon .btn-prim,.iv-telefon .btn-ghost,.iv-telefon .chip-pick{width:100%;min-height:44px}
+  .sd-telefon .sd-kopie-tage,.iv-telefon .iv-ziele{display:grid;grid-template-columns:1fr;gap:6px}
+  .sd-telefon .sd-kopie-tage .chip-pick{min-height:44px;justify-content:center}
+  .iv-telefon .iv-ziele .chip-pick{justify-content:center}
+}
+/* Le sombre, complet et non partiel (point 10). L'encre claire du sombre est
+   ecrite UNE fois, sur une seule liste de selecteurs : le theme n'a pas de
+   jeton pour elle (les regles .dok-regeln du gabarit l'ecrivent deja en dur),
+   et la repeter serait trois dettes la ou une seule est due. */
+[data-theme=dark] .sd,[data-theme=dark] .iv,
+[data-theme=dark] .sd-kopf h3,[data-theme=dark] .iv-kopf h3,[data-theme=dark] .sd-wert,
+[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie{color:#D8DEE6}
+[data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
+[data-theme=dark] .sd-zeile,[data-theme=dark] .iv-zeile{border-bottom-color:${C.shell3}}
+[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie{background:${C.shell3};border-left-color:${C.shell3}}
+/* Les deux fonds de statut du sombre. Le gabarit fait deja exactement cela
+   pour .wchip.amber et .wchip.green (l.4384-4385) : un ton de statut n'a pas
+   de jeton de theme, et le rouge doit rester rouge en sombre. Le fond ambre
+   est LE MEME que celui de .wchip.amber en sombre — une seule valeur. */
+[data-theme=dark] .sd-hinweis.kritisch{background:#2E1A19}
+[data-theme=dark] .iv-zeile.offen{background:#2E2213}
 `;
