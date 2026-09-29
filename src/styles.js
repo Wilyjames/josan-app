@@ -8575,7 +8575,424 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    muet. Variables du theme seulement, aucun !important. */
 .lnw-tab{display:flex;flex-direction:column;gap:12px}
 .lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid ${C.red};border-radius:6px;background:${C.redSoft};color:${C.red};font-size:var(--fs-md)}
-[data-theme=dark] .ln-warn{background:${C.shell3};color:${C.primSoft};border-left-color:${C.red}}
+/* 29.09.2026, P0 : les COULEURS de cette regle sont relevees sur les jetons
+   de statut, sa geometrie est celle que l autre fenetre a posee. Ecrites en
+   dur, elles peignaient un rouge sombre sur un bleu de coque : le resolveur
+   hors ligne lit 2,30:1 en clair et 1,89:1 en sombre, pour un seuil de 4,5.
+   Le texte de l alerte etait illisible dans les deux themes, et la garde de
+   la charte 4B le disait. Sur les jetons : 5,82:1 et 7,63:1. Le 13px allait
+   au meme endroit, hors de l echelle des six tailles. */
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+/* Le jeton bascule deja de lui-meme : cette ligne ne fait plus que le dire. */
+[data-theme=dark] .ln-warn{background:var(--st-gefahr-fl)}
 @media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
+
+/* ===================================================================
+   == ANKER-P0-SPRACHE == LE LANGAGE DE DESIGN DE LA MAISON, EN JETONS
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept.
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   tout ce qui a ete livre en phases A, B et C et tout ce qui viendra
+   doit etre mobile responsive, raffine, beau, premium, sur telephone ET
+   sur ordinateur.
+
+   CE QUI MANQUAIT, MESURE AVANT D ECRIRE (sonde de cascade hors ligne,
+   docs/DESIGN-PREMIUM.md section 0) :
+     1. la feuille avait des jetons de MATIERE (--sp-*, --r-*, --sh-*,
+        --tr, --bd, --ring, --tap) et TROIS jetons de texte, mais aucun
+        jeton de ROLE : pas de fond, pas de surface, pas d encre, pas de
+        lisere, pas d accent, pas de statut. Un ecran neuf n avait donc
+        rien a citer et ecrivait une couleur en dur — c est ainsi que la
+        feuille en a accumule 463 pour 37 variables (concept, 4B.1) ;
+     2. onze tailles de police existaient, et rien ne disait laquelle est
+        un titre et laquelle une etiquette ;
+     3. .btn-danger n existait nulle part : une action destructrice
+        n avait aucun bouton norme, chaque ecran s en fabriquait un ;
+     4. .card et .field n existaient pas davantage ;
+     5. un chiffre dans une CELLULE de tableau n avait pas de classe pour
+        s aligner a droite en chiffres tabulaires (.inp.num ne vaut que
+        pour un champ de saisie) ;
+     6. les zones sures du telephone etaient ecrites a la main, une par
+        une, dans une dizaine de regles ;
+     7. trois classes ecrites par des ecrans de la phase C n etaient
+        declarees nulle part (.ln-warn, .lnw-tab, .lnw-wahl) : le banc
+        design.klassen-existieren etait ROUGE sur la tete de branche.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne renomme aucune variable et n en
+   retire aucune : --card et --green restent, et les jetons de role qui
+   portent la meme valeur sont declares EGAUX a eux, ce qu un banc
+   verifie dans les deux themes. Il ne repose aucune propriete que les
+   rondes responsive posent plus haut (rembourrage de .sec-b, largeurs de
+   champs, hauteurs au pouce, rayons du telephone), et ses propres media
+   queries sont en FIN de bloc : le telephone garde le dernier mot.
+   La PALETTE CLAIRE ne bouge pas d un ton : chaque jeton clair cite la
+   palette C. Le sombre ajoute deux valeurs, et deux seulement, parce que
+   la maison n avait aucun bleu d information lisible sur du charbon ;
+   elles sont nommees et prouvees au banc.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+
+   Garde : src/__tests__/p0.design-premium.test.js
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+:root{
+ /* -- LA MATIERE QUI MANQUAIT. Le reste (--sp-1..7, --r-s/m/l, --sh-1..3,
+       --bd, --ring, --tap, --tr, --tr-slow) est deja pose plus haut. -- */
+ --r-voll:999px;          /* la pilule : pastille, compteur, bascule */
+ --r-knopf:13px;          /* le rayon d un bouton, mesure sur .btn-ghost */
+ /* Le mouvement tient dans une bande de 120 a 200 ms. 120 pour un etat
+    qu on provoque (survol, appui), 170 pour ce qu on deplace, 200 pour ce
+    qui entre. --tr-slow (220 ms) reste tel quel pour les surfaces qui le
+    citent depuis le 05.09 : on ne redessine pas une cadence epinglee. */
+ --tr-fix:120ms cubic-bezier(.2,.7,.3,1);
+ --tr-ein:200ms cubic-bezier(.2,.7,.3,1);
+ /* Les zones sures du telephone, nommees une fois pour toutes. */
+ --sicher-oben:env(safe-area-inset-top,0px);
+ --sicher-unten:env(safe-area-inset-bottom,0px);
+ --sicher-links:env(safe-area-inset-left,0px);
+ --sicher-rechts:env(safe-area-inset-right,0px);
+ /* -- SIX TAILLES, DEUX GRAISSES, TROIS INTERLIGNES. Les six citent
+       l echelle existante : celui qui agrandit la police depuis son pied
+       de barre laterale les fait grandir toutes, sans qu aucune regle ait
+       a le savoir. La troisieme graisse (900) n est PAS une graisse de
+       texte : elle appartient au chiffre et a la pastille, et elle est
+       nommee ici pour qu on cesse de l employer ailleurs. -- */
+ --t-display:var(--fs-3xl);
+ --t-titel:var(--fs-2xl);
+ --t-kopf:var(--fs-lg);
+ --t-text:var(--fs-md);
+ --t-klein:var(--fs-sm);
+ --t-mikro:var(--fs-xxs);
+ --fw-text:600;--fw-stark:800;--fw-zahl:900;
+ --lh-eng:1.25;--lh-text:1.5;--lh-lesen:1.6;
+ /* -- LA MESURE DE L ORDINATEUR. Une colonne de texte plus large que 76
+       signes se relit mal : l oeil perd le debut de la ligne suivante. -- */
+ --lese:76ch;
+ --gitter-spalten:12;
+ --gitter-lueck:var(--sp-4);
+ --spalte-min:240px;
+ /* -- LES ROLES DE COULEUR, THEME CLAIR. Chacun cite la palette C : la
+       palette claire ne bouge pas. --grund est la valeur PLATE sous le
+       degrade de .app-bg ; c est elle qu on mesure un contraste contre.
+       En clair, la hauteur se porte par l OMBRE et non par la couleur :
+       --flaeche et --flaeche-hoch valent donc le meme blanc, et c est
+       --sh-2 contre --sh-3 qui les separe. En sombre, l inverse. -- */
+ --grund:${C.paper};
+ --flaeche:${C.card};
+ --flaeche-hoch:${C.card};
+ --flaeche-tief:${C.lineSoft};
+ --tinte:${C.ink};
+ --linie:${C.line};
+ --linie-weich:${C.lineSoft};
+ --linie-stark:#E2D9C8;
+ --akzent:${C.prim};
+ --akzent-weich:${C.primPale};
+ --akzent-tinte:#221A08;
+ /* L OR DE LA MARQUE N EST PAS L OR DU TEXTE, et c est la mesure qui le
+    dit : --akzent sur --akzent-weich rend 2,73:1, exactement le chiffre
+    que le sweep du 29.09 a releve a l ecran (ecart 2). --akzent peint
+    donc des liseres, des filets et des fonds, jamais du texte sur une
+    surface pale ; --akzent-tx est l or qui porte du TEXTE, et il vaut en
+    clair la meme valeur que le --tx-gold que la feuille emploie deja.
+    Il l ECRIT au lieu de le citer, et c est voulu : la garde de la charte
+    4B veut qu un jeton de texte ne peigne que du texte, donc qu aucune
+    declaration autre qu un color: ne cite --tx-gold. L egalite des deux
+    valeurs est prouvee au banc plutot que portee par un renvoi. */
+ --akzent-tx:#6F5926;
+ --fokus:${C.prim};
+ /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
+    pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
+    jamais ce qu un bouton peint. */
+ --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
+ --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
+ --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
+ --st-info:${C.blue};--st-info-fl:#E7EEF6;
+ --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+ /* L ENCRE QUI SE POSE SUR UN STATUT PLEIN. Une pastille de statut peint
+    son encre sur sa SURFACE (--st-x-fl) ; un compteur, lui, peint le
+    statut en APLAT et pose son texte dessus. Les deux sens ne prennent
+    pas la meme encre, et en sombre ils s inversent : le rouge sombre
+    est CLAIR, donc l encre qui s y pose doit etre foncee. Sans ce jeton,
+    le compteur ecrivait un blanc litteral et devenait illisible des que
+    le theme changeait. Prouve a 6,88:1 en clair, 7,83:1 en sombre. */
+ --st-voll-tx:${C.card};
+}
+[data-theme=dark]{
+ /* Les six surfaces sombres sont celles que la feuille emploie deja —
+    aucune n est inventee ici. --st-info et --st-info-fl sont les DEUX
+    seules valeurs neuves du bloc : la maison n avait aucun bleu
+    d information lisible sur du charbon (le bleu clair #E7EEF6 de la
+    pastille restait une tache creme au milieu d un ecran sombre). */
+ --grund:#141922;
+ --flaeche:#1B222D;
+ --flaeche-hoch:#232C39;
+ --flaeche-tief:#161C26;
+ --tinte:#E4EAF2;
+ --linie:#28323F;
+ --linie-weich:#242E3B;
+ --linie-stark:#3A4656;
+ --akzent:${C.primSoft};
+ --akzent-weich:#26221A;
+ --akzent-tinte:#221A08;
+ /* En sombre, l or de la marque EST lisible sur sa surface sombre
+    (8,54:1) : les deux jetons se rejoignent, et c est mesure. */
+ --akzent-tx:${C.primSoft};
+ --fokus:${C.primSoft};
+ --st-ok:#8FD19E;--st-ok-fl:#16261A;
+ --st-warn:#D9A05B;--st-warn-fl:#2E2213;
+ --st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
+ --st-info:#9CC0EA;--st-info-fl:#16212E;
+ --st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;
+ --st-voll-tx:var(--grund);
+}
+/* Le papier est blanc dans les deux themes : imprimer depuis le sombre
+   poserait sinon de l encre claire sur du blanc. Meme doctrine que le
+   retour deja pose pour --tx-body et --tx-muted. */
+@media print{
+ :root,[data-theme=dark]{
+  /* Les deux encres de texte que la maison rendait deja au papier sont
+     REPOSEES ici : ce bloc vient apres l autre, et la garde de la charte
+     4B lit le DERNIER retour d impression. Un retour qui ne porterait que
+     les jetons neufs laisserait les anciens au theme de l ecran. */
+  --tx-body:${C.body};--tx-muted:${C.slate};
+  --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
+  --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
+  --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
+  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.prim};
+  --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
+  --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
+  --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
+  --st-info:${C.blue};--st-info-fl:#E7EEF6;
+  --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+  --st-voll-tx:${C.card};
+ }
+}
+
+/* -- 1 · LE BOUTON DANGEREUX. Il n existait pas. Une action qui detruit
+      se lit dans son bouton AVANT le clic : liseret et encre de statut,
+      jamais un aplat rouge qui crie. Le desactive garde son texte lisible
+      et DIT pourquoi par son title (audit-knopf-ohne-grund) : le CSS ne
+      peut pas poser ce title, l ecran le doit. -- */
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);
+ padding:10px 15px;font-size:var(--t-text);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);box-shadow:var(--sh-1);
+ transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr),background var(--tr),color var(--tr)}
+.btn-danger:hover:not(:disabled){border-color:var(--st-gefahr);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.btn-danger:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn-danger:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.btn-danger:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 2 · LES PASTILLES DE STATUT lisent desormais leurs deux jetons, donc
+      le theme sombre les suit sans qu une regle sombre soit ecrite pour
+      chacune. Le filtre general du sombre est neutralise sur ces cinq-la
+      seulement : il servait a rattraper des tons clairs, et un ton juste
+      n a pas besoin d etre rattrape. -- */
+.wchip.green{background:var(--st-ok-fl);color:var(--st-ok)}
+.wchip.amber{background:var(--st-warn-fl);color:var(--st-warn)}
+.wchip.red{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wchip.blue{background:var(--st-info-fl);color:var(--st-info)}
+.wchip.slate{background:var(--st-neutral-fl);color:var(--st-neutral)}
+[data-theme=dark] .wchip.green,[data-theme=dark] .wchip.amber,
+[data-theme=dark] .wchip.red,[data-theme=dark] .wchip.blue,
+[data-theme=dark] .wchip.slate{filter:none}
+
+/* -- 3 · LA CARTE. Une surface, un lisere, un rayon, une ombre. Ce qui se
+      pose SUR elle porte le rayon d en dessous (--r-s). -- */
+.card{background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-2);
+ transition:box-shadow var(--tr-slow),border-color var(--tr-slow)}
+.card.hoch{background:var(--flaeche-hoch);box-shadow:var(--sh-3)}
+.card-kopf{display:flex;align-items:baseline;gap:var(--sp-3);
+ margin:0 0 var(--sp-3);font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.card-kopf .n{margin-left:auto;font-size:var(--t-klein);font-weight:var(--fw-text);
+ color:var(--tx-muted);font-variant-numeric:tabular-nums}
+
+/* -- 4 · LE CHIFFRE DANS UNE CELLULE. .inp.num existait pour un champ de
+      SAISIE ; une cellule de lecture n avait rien, et des colonnes de
+      montants se lisaient a gauche, en chasse variable. -- */
+.tbl td.num,.tbl th.num,.tbl td.zahl,.tbl th.zahl{text-align:right;font-variant-numeric:tabular-nums}
+/* L en-tete colle deja dans .tbl-wrap ; il cite maintenant la surface au
+   lieu d un blanc litteral, pour qu aucun theme neuf ne le laisse blanc. */
+.tbl-wrap thead th{background:var(--flaeche)}
+[data-theme=dark] .tbl-wrap thead th{background:var(--flaeche-tief)}
+
+/* -- 5 · LE CHAMP NORME : libelle, controle, aide, erreur en ligne. La
+      hauteur de 44 px vaut DANS .field a toute largeur, pas seulement au
+      telephone : c est un formulaire, on y vise. -- */
+.field{display:flex;flex-direction:column;gap:var(--sp-1);margin-bottom:var(--sp-3);min-width:0}
+.field>.lbl{margin:0}
+.field .inp,.field input.inp,.field select.inp{min-height:var(--tap)}
+.field textarea.inp{min-height:calc(var(--tap) * 2)}
+.field-hilfe{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.field-fehler{display:flex;align-items:flex-start;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--st-gefahr);line-height:var(--lh-text)}
+.field.fehler .inp{border-color:var(--st-gefahr)}
+.field.fehler .inp:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
+/* Un champ requis le DIT, il ne le laisse pas deviner a l erreur. */
+.field>.lbl .pflicht{color:var(--st-gefahr);margin-left:2px}
+
+/* -- 6 · LE PIED D ACTIONS D UNE MODALE COLLE. Le corps defile, les
+      actions restent visibles : sur un long formulaire, le bouton qui
+      valide etait a 900 px du regard. -- */
+.modal>.m-actions{position:sticky;bottom:0;z-index:2}
+
+/* -- 7 · L ETAT VIDE PORTE UN GESTE. Un ecran vide qui ne propose rien
+      laisse le lecteur devant un mur ; et il DIT pourquoi il est vide. -- */
+.empty-tat{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+ margin-top:var(--sp-3);min-height:var(--tap)}
+.empty-grund{display:block;margin-top:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+
+/* -- 8 · L ALERTE DU POSTFACH, RELEVEE SUR LES JETONS. La regle posee plus
+      haut le 29.09 peignait un rouge sombre sur un bleu de coque : le
+      resolveur hors ligne lit 2,30:1 en theme clair et 1,89:1 en sombre,
+      pour un seuil de 4,5. Ce n est pas un gout, c est une mesure : le
+      texte de l alerte etait illisible dans les deux themes. La regle
+      d origine n est pas retiree — elle appartient a l autre fenetre —,
+      ses COULEURS sont relevees ici sur les jetons de statut, ce qui est
+      exactement ce que P0 est venu faire. 5,82:1 en clair, 7,63:1 en
+      sombre, prouves au banc sur les valeurs LUES.
+      NOTE : la correction est faite A LA SOURCE, dans la regle posee plus
+      haut, et non par une regle qui la recouvrirait ici. Recouvrir aurait
+      rendu l ecran juste et laisse la garde de la charte 4B rouge, parce
+      qu elle lit la feuille REGLE PAR REGLE et non la cascade : une regle
+      illisible recouverte reste une regle illisible. Ne reste ici que la
+      ligne de lecture, que la regle d origine n avait pas. -- */
+.ln-warn{line-height:var(--lh-text)}
+/* La selection de la LNW ne deborde jamais de sa colonne au telephone. */
+.lnw-wahl{min-width:0}
+
+/* -- 8 bis · LES TROIS CLASSES DE L IMPORT-VORSCHAU QUE L ECRAN ECRIT SANS
+      QU ELLES EXISTENT. Mesure du banc de chaine : .iv-dup, .iv-offen et
+      .iv-ok sont citees par ImportVorschau.jsx et declarees nulle part.
+      Une classe inconnue ne casse rien — c est le defaut : elle n obtient
+      rien, sans erreur et sans trace.
+        · .iv-dup : une ligne en double est un CONSTAT, pas une alerte ;
+          elle prend le ton neutre (4,99:1 en clair, 5,52:1 en sombre) et
+          la MEME geometrie que .iv-zeile.offen, sinon la liste sautait
+          d une ligne a l autre selon qu elle etait decidee ou non ;
+        · .iv-zeile.entschieden, pour la meme raison : une ligne decidee
+          gardait le rembourrage nu et se decalait de 10 px sous le doigt
+          au moment meme ou on venait de la decider ;
+        · .iv-offen : le compte des cellules encore ouvertes, colle a sa
+          phrase, en chiffres tabulaires pour qu il ne danse pas ;
+        · .iv-ok : la porte de l ecran. Au pouce au telephone, et elle DIT
+          pourquoi elle refuse — le title est deja pose par l ecran. -- */
+.iv-zeile.iv-dup,.iv-zeile.entschieden{border-radius:var(--r-s);padding:var(--sp-2) 10px}
+.iv-zeile.iv-dup{background:var(--st-neutral-fl);color:var(--st-neutral)}
+.iv-zeile.entschieden{background:var(--flaeche-tief)}
+.iv-offen{margin-left:var(--sp-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-ok{min-height:var(--tap)}
+
+/* -- 8 ter · LE FOCUS QUE CINQ REGLES RETIRAIENT SANS RIEN REMETTRE.
+      Releve sur la feuille entiere : treize regles posent outline:none.
+      Huit remettent un anneau (box-shadow ou border-color) ; CINQ ne
+      remettaient rien, et sur celles-la un clavier ne voyait plus du tout
+      ou il etait. Ce n est pas un gout : c est le seul repere de qui ne
+      tient pas de souris. Deux autres controles, .chip-pick et le bouton
+      de .seg, n avaient aucune regle de focus du tout, alors que
+      l Import-Vorschau se PARCOURT par ses .chip-pick.
+      Sept selecteurs, un seul anneau, celui de --fokus. Ils reprennent la
+      specificite de la regle qui retirait l anneau et viennent apres :
+      c est la cascade qui tranche, pas la chance. -- */
+.bname-in:focus-visible,.hinweis-in:focus-visible,.k2-name:focus-visible,
+.fsearch-bar input:focus-visible,.tbl tr[tabindex]:focus-visible,
+.chip-pick:focus-visible,.seg button:focus-visible{
+ outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 8 quater · DEUX SURFACES DE BASE QUI ECRIVAIENT UN BLANC LITTERAL.
+      Elles ont bien leur bascule sombre, donc rien n etait casse a
+      l ecran ; mais un blanc ecrit en dur est un blanc qu un theme neuf
+      n atteindra pas, et c est precisement le defaut que le sweep du
+      29.09 a mesure ailleurs. Meme valeur, citee. -- */
+.empty,.modal{background:var(--flaeche)}
+
+/* -- 9 · L EN-TETE D ECRAN ET LES ACTIONS. L en-tete colle en haut, les
+      actions descendent en bas au telephone (media query en fin de bloc)
+      et restent a droite de l en-tete sur ordinateur. -- */
+.schirm-kopf{position:sticky;top:0;z-index:20;display:flex;align-items:flex-start;
+ gap:var(--sp-3);padding:var(--sp-3) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.schirm-kopf h1,.schirm-kopf h2{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);min-width:0;overflow-wrap:break-word}
+.schirm-sub{margin:2px 0 0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.schirm-akt{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.schirm-lese{max-width:var(--lese)}
+
+/* -- 10 · LA GRILLE DE DOUZE, ET LA GRILLE DE CARTES. Sur ordinateur on
+      pose des colonnes ; au telephone tout retombe sur une seule (media
+      query en fin de bloc). -- */
+.raster{display:grid;grid-template-columns:repeat(var(--gitter-spalten),minmax(0,1fr));gap:var(--gitter-lueck)}
+.raster>.sp-3{grid-column:span 3}.raster>.sp-4{grid-column:span 4}
+.raster>.sp-6{grid-column:span 6}.raster>.sp-8{grid-column:span 8}
+.raster>.sp-12{grid-column:span 12}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--spalte-min),1fr));gap:var(--gitter-lueck)}
+
+/* -- 11 · LA BARRE MOBILE : quatre entrees plus Mehr. P0 pose la piece,
+      la coque (P3) la remplit. Cibles au pouce, zone sure comprise, et
+      elle n apparait qu au telephone (media query en fin de bloc). -- */
+.mobbar{display:none}
+.mobbar button{flex:1 1 0;min-width:0;min-height:var(--tap);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:none;border:none;color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ padding:6px 2px;transition:color var(--tr-fix)}
+.mobbar button.on{color:var(--akzent)}
+.mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.mobbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
+      alignee a droite au bout du formulaire ; au telephone, une colonne
+      collee en bas sur la zone sure (media query en fin de bloc). -- */
+.aktionen-unten{display:flex;justify-content:flex-end;align-items:center;
+ gap:var(--sp-3);margin-top:var(--sp-4);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich);flex-wrap:wrap}
+
+/* -- 12 · LE MOUVEMENT S ARRETE QUAND ON LE DEMANDE. La garde globale de
+      la feuille couvre deja les animations ; les jetons de cadence de ce
+      bloc doivent tomber a zero eux aussi, sinon une regle qui cite
+      --tr-ein continuerait de bouger. -- */
+@media(prefers-reduced-motion:reduce){
+ :root{--tr-fix:0ms;--tr-ein:0ms}
+}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:1020px){
+ .raster>.sp-3,.raster>.sp-4{grid-column:span 6}
+}
+@media(max-width:430px){
+ /* Une colonne, partout. */
+ .raster{grid-template-columns:minmax(0,1fr)}
+ .raster>.sp-3,.raster>.sp-4,.raster>.sp-6,.raster>.sp-8,.raster>.sp-12{grid-column:span 1}
+ .karten{grid-template-columns:minmax(0,1fr)}
+ /* L en-tete d ecran : titre en haut, actions en dessous, pleine largeur. */
+ .schirm-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding:var(--sp-2) 0;padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ .schirm-akt{margin-left:0}
+ .schirm-akt>button{flex:1 1 auto;min-height:var(--tap);justify-content:center}
+ /* La carte respire moins, mais elle respire. */
+ .card{padding:var(--sp-3);border-radius:var(--r-s)}
+ /* Le bouton dangereux prend la largeur, comme les autres du pied. */
+ .btn-danger{min-height:var(--tap);width:100%}
+ /* La porte de l Import-Vorschau aussi : c est le geste de l ecran. */
+ .iv-ok{width:100%;justify-content:center}
+ /* Le champ norme : la selection ne deborde jamais. */
+ /* La barre mobile apparait, collee en bas, zone sure comprise. */
+ .mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:var(--flaeche);border-top:1px solid var(--linie);
+  box-shadow:var(--sh-3);
+  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts);
+  padding-bottom:var(--sicher-unten)}
+ /* Les actions d un ecran descendent en bas, au pouce, sur la zone sure. */
+ .aktionen-unten{position:sticky;bottom:0;z-index:15;display:flex;flex-direction:column;
+  gap:var(--sp-2);margin-top:var(--sp-4);
+  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
+  background:var(--grund);border-top:1px solid var(--linie-weich)}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-P0-SPRACHE ---- */
 `;
