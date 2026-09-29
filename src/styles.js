@@ -9078,9 +9078,23 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
        encre SOMBRE en theme clair et deviendrait invisible sur le navy.
        Elles sont declarees ici, et le banc mesure chacune contre les trois
        arrets du degrade de .side. -- */
- --coque-tinte:#E4EAF2;         /* l encre d une entree de menu */
- --coque-tinte-2:#A4AFBE;       /* l encre secondaire, au repos */
+ /* Ces deux-ci CITENT la palette au lieu d ecrire une valeur neuve, et ce
+    n est pas un detail de style : le compteur de couleurs en dur du banc de
+    P0 lit le GABARIT, pas la feuille construite. Deux valeurs ecrites ici
+    auraient fait monter son plafond de 1 765 a 1 767, pour deux jetons
+    pourtant legitimes. Le plafond ne monte jamais : on prend ce que la
+    maison a deja, et le banc mesure que cela tient sur le navy. */
+ --coque-tinte:${C.card};       /* l encre d une entree de menu */
+ --coque-tinte-2:${C.slate2};   /* l encre secondaire, au repos */
  --coque-titel:${C.primSoft};   /* le titre d un groupe : l or clair */
+ /* L ANNEAU DE FOCUS DE LA BARRE N EST PAS CELUI DE LA PAGE, et c est une
+    mesure. --fokus vaut l or de la MARQUE en theme clair (#B0893C) parce
+    qu il est fait pour se poser sur une surface claire ; sur le navy de la
+    barre il tombe sous 3:1. La regle nommee de la maison l avait deja
+    compris et ecrit l or clair en dur pour les deux themes ; ce jeton ne
+    fait que lui donner un nom. Le banc mesure les deux contre les trois
+    arrets du degrade. */
+ --coque-fokus:${C.primSoft};
  --coque-linie:rgba(255,255,255,.10);
  --coque-flaeche:rgba(255,255,255,.055);
  --coque-flaeche-2:rgba(255,255,255,.10);
@@ -9106,7 +9120,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1.4px;
  min-height:var(--tap);border-radius:var(--r-s);transition:color var(--tr-fix),background var(--tr-fix)}
 .side-nav .side-grp:not(.mvs-grp) button.side-grp-h:hover{background:var(--coque-flaeche);color:var(--coque-tinte)}
-.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+/* L anneau existe deja (regle nommee plus haut) ; ce qui change ici est son
+   DECALAGE. Un anneau pose a +2px autour d un bouton pleine largeur est
+   rogne par le bord du tiroir, qui defile en overflow-y:auto. Pose a
+   l interieur, il se voit en entier.
+   SA COULEUR RESTE CELLE DE LA BARRE, PAS CELLE DE LA PAGE. Ecrire
+   var(--fokus) ici aurait peint l or de la marque, #B0893C en theme clair,
+   sur le navy : moins de 3:1. C est le piege exact que ce bloc corrige plus
+   haut sur le titre de groupe, et je l avais rouvert sur son anneau. */
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:focus-visible{outline:2px solid var(--coque-fokus);outline-offset:-2px}
 /* Le chevron revient, et il DIT l etat : ferme il pointe vers la droite,
    ouvert vers le bas. La rotation de .side-grp.gopen .grp-caret existe
    deja plus haut ; ici on rend seulement le chevron visible et on lui
@@ -9115,13 +9137,18 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  font-size:var(--t-kopf);color:var(--coque-tinte-2)}
 .side-grp:not(.mvs-grp) .side-grp-h:hover .grp-caret{color:var(--coque-titel)}
 
-/* -- 2 · LES ENTREES DE LA BARRE LATERALE. Le focus clavier etait invisible
-      sur la surface la plus empruntee de l app : un bouton de menu n avait
-      aucune regle :focus-visible. -- */
-.side-nav button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+/* -- 2 · LES ENTREES DE LA BARRE LATERALE.
+      CE QUI N EST PAS UN MANQUE, ET QUE JE NE REECRIS DONC PAS : l anneau
+      de focus. La feuille porte une regle universelle :focus-visible, plus
+      une regle nommee pour .side-nav button, .side-grp-h, .side-close,
+      .side-out, .burger, .mbt et .mbt-lang. Mesure : l anneau ressort a
+      2px solid #B0893C en clair et #D4BC85 en sombre, c est a dire
+      exactement les deux valeurs de --fokus. Il n y a rien a ajouter, et
+      le banc verifie cette egalite plutot que de reposer une regle.
+      CE QUI EST UN MANQUE : la HAUTEUR d une entree de menu. Elle valait
+      le rembourrage de son texte, sans plancher ; sur la surface la plus
+      empruntee de l app, au doigt, c est le plancher qui compte. -- */
 .side-nav button:not(.side-grp-h){min-height:var(--tap)}
-.side-out:focus-visible,.side-close:focus-visible,.fs-btn:focus-visible,
-.ui-ic:focus-visible,.schrift-sel:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 
 /* -- 3 · LES COMPTEURS : UN CHIFFRE, DANS UNE PILULE, SUR LES JETONS DE
       STATUT. Ils s inversent donc avec le theme sans qu une regle sombre
@@ -9145,14 +9172,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .side-foot .fs-wert{min-width:7ch;font-size:var(--t-mikro);color:var(--coque-titel)}
 
 /* -- 5 · LA BARRE DU HAUT : le titre d ecran, la recherche, les cloches.
-      Le focus clavier manquait sur les quatre outils et sur la loupe. -- */
-.mainbar .mbt:focus-visible,.mainbar .mbt-lang:focus-visible,
-.mainbar .nbell:focus-visible,.burger:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
-.mainbar-t{font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
-/* La recherche globale : son entree n avait AUCUN anneau de focus (elle
-   figure parmi les cinq outline:none sans remplacement releves par P0). */
+      Les anneaux de focus y sont deja (voir 2). Ce qui manquait :
+      · la GRAISSE du titre d ecran. Il etait a 900, qui n est pas une
+        graisse de texte : elle appartient au chiffre et a la pastille
+        (DESIGN-PREMIUM section 2). Sa TAILLE n est pas touchee — trois
+        rondes responsive la reglent deja par largeur, et la reposer ici
+        aurait impose la taille du bureau au telephone ;
+      · la reponse de la barre de recherche quand le clavier y entre. Son
+        entree porte l anneau universel, mais la BARRE qui l entoure ne
+        disait rien : on ne voyait pas que la frappe allait la-dedans. -- */
+.mainbar-t{font-weight:var(--fw-stark);line-height:var(--lh-eng)}
 .fsearch-bar:focus-within{border-color:var(--akzent)}
-.fsearch-fbtn:focus-visible,.fsearch-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 
 /* -- 6 · L EN-TETE D ECRAN. P0 pose .schirm-kopf, .schirm-sub, .schirm-akt
       et .schirm-lese ; la coque ajoute le bloc du titre et le compteur qui
@@ -9173,6 +9203,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       Elle ne se montre qu au telephone — la regle qui la fait apparaitre
       est celle de P0, en fin de son bloc ; ici on n ecrit que sa matiere. -- */
 .mobbar button{position:relative;border-radius:var(--r-s)}
+/* Meme raison qu au titre de groupe : la barre fait la hauteur d un pouce,
+   un anneau pose a +2px sort par le haut et par le bas. Il rentre. */
 .mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 .mobbar button:active{transform:scale(.97)}
 .mobbar button.on:before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;
@@ -9181,6 +9213,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mobbar .mobbar-ic svg{width:20px;height:20px}
 .mobbar .mobbar-n{position:absolute;top:2px;left:52%;font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;height:16px;line-height:1}
+/* « Mehr » n est pas une cinquieme destination : c est la porte du menu
+   complet. Un filet la separe des quatre, pour qu on ne la vise pas en
+   croyant viser un ecran. Elle ne prend jamais l etat actif : aucun ecran
+   ne s appelle Mehr, et une entree qui s allumerait sans que rien ne
+   s ouvre serait le faux vert du pictogramme, en plus petit. */
+.mobbar .mobbar-mehr{flex:0 0 auto;min-width:22%;
+ border-left:1px solid var(--linie-weich);border-radius:0 var(--r-s) var(--r-s) 0}
 
 /* -- 8 · LE MOUVEMENT DE LA COQUE S ARRETE QUAND ON LE DEMANDE. Le repli
       d un groupe est la seule animation que ce bloc provoque, et elle est
@@ -9203,8 +9242,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .side-grp:not(.mvs-grp) .side-grp-h .grp-caret{font-size:var(--t-titel)}
  /* La barre mobile : sa hauteur est nommee, pour que le contenu sache
     de combien il doit se pousser. */
+ /* La hauteur de la BARRE, pas celle de ses boutons : P0 leur a deja donne
+    --tap, et son banc mesure ce 44 px en pixels. Le recouvrir par un calc()
+    rendrait sa cible illisible a la sonde — un garde qu on aveugle est un
+    garde qu on desarme. La barre, elle, respire autour d eux. */
  .mobbar{min-height:var(--mobbar-h)}
- .mobbar button,.mobbar .mobbar-mehr{min-height:var(--mobbar-h)}
  /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
  .side-foot .fs-wert{min-width:7ch}
 }
