@@ -328,7 +328,29 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
   it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {
     expect(APP).toContain('<select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>');
     expect(APP).toContain('<optgroup label={tt("Doppelfunktionen")}>');
-    expect(APP).toContain('doppelfunktionOptionen(data.stammdaten)');
+    // ============================================================
+    //  29.09.2026, MISSION B4 — CETTE LIGNE EST RÉÉCRITE, ET VOICI POURQUOI.
+    //
+    //  Elle exigeait `doppelfunktionOptionen(data.stammdaten)` dans le menu.
+    //  L'update 1 (clause 219 du Wortlaut : « Dans le Wochenplan, 302 SAS/BE
+    //  se sélectionne en un geste ») demande que le menu montre le CODE quand
+    //  la maison en a réglé un. `doppelfunktionOptionen` ne porte pas de code
+    //  — quatre assertions du 17.09 la tiennent à `{erste, zweite, wert,
+    //  kurz}` et elle ne bouge pas. `kombiOptionen` est la MÊME liste, avec
+    //  `code` et `label` en plus, et la même valeur.
+    //
+    //  CE QUE LE BANC GARDE, MOT POUR MOT : la RÈGLE du 17.09 — un seul menu,
+    //  les paires en optgroup, la VALEUR reste la paire que la cellule
+    //  découpe. C'était cela le fait mesuré (« choisir la seconde en bas ne me
+    //  plaît pas »), pas le nom de la fonction qui remplit la liste. On pince
+    //  donc la valeur et le libellé séparément : un jour où quelqu'un ferait
+    //  entrer le code combiné DANS la cellule, cette ligne-ci rougirait.
+    // ============================================================
+    expect(APP).toContain('kombiOptionen(data.stammdaten,dd)');
+    expect(APP).toContain('<option key={p.wert} value={p.wert}>{p.label}</option>');
+    // Et le repli, quand la cellule porte une paire absente des réglages :
+    // elle garde son écriture, par la porte qui sait dire le code.
+    expect(APP).toContain('kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)');
     expect(APP).not.toContain('zf-details');
     expect(APP).not.toContain('setP(bi,pi,d,"zweitfunktion"');
     expect(STYLES).not.toContain('.k2-in.cell.zf');

@@ -84,6 +84,16 @@ export const AKTION_LABEL = {
   funktion_entfernt: "Funktion entfernt",
   doppelfunktion_angelegt: "Doppelfunktion angelegt",
   doppelfunktion_entfernt: "Doppelfunktion entfernt",
+  // 29.09.2026 · UPDATE 1 (Wortlaut 219) — LE CATALOGUE DES COMBINAISONS.
+  // Une combinaison (« 302 SAS/BE ») n'est pas une fonction : elle NOMME une
+  // paire, elle ne paie rien. Ses trois actes ont donc leurs propres codes —
+  // les confondre avec `funktion_angelegt` aurait fait croire au relecteur du
+  // Verlauf qu'un code de paie venait de naître. Le REFUS a son code à lui
+  // parce qu'un refus exige son motif (09.08.2026) : sans ligne, la collision
+  // de code ne laisserait aucune trace de ce qui a été tenté.
+  kombination_angelegt: "Kombination angelegt",
+  kombination_entfernt: "Kombination entfernt",
+  kombination_kollision_verweigert: "Kombination wegen Code-Kollision abgelehnt",
   notification_status_korrigiert: "Status der Benachrichtigung korrigiert",
   vorschuss_abzug_storniert: "Vorschuss-Abzug storniert",
   // 04.09.2026 (13 h), session — quatre codes de la ronde ABC sans libelle (superviseur) : la paie d un homme
@@ -473,6 +483,15 @@ export const AKTION_LABEL = {
   schicht_geloescht: "Schicht gelöscht",
   schicht_status_geaendert: "Status der Schicht geändert",
   schicht_zugewiesen: "Schicht zugewiesen",
+  // Update 2 · 29.09.2026 (clause 219) — les Zusatz-Angaben d'une cellule de
+  // jour : contacts, consignes, Einweisung, propriété de la mesure. La ligne
+  // porte les COMPTES et l'état, jamais les textes : une consigne peut nommer
+  // une personne et son téléphone, et le Verlauf se lit par des profils qui
+  // n'ont pas à les voir.
+  schicht_zusatz_geaendert: "Zusatz-Angaben der Schicht geändert",
+  // La copie d'une consigne sur d'autres jours est un acte À PART : elle
+  // touche d'autres cellules que celle qu'on avait sous les yeux.
+  schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
   schreibrechte_geaendert: "Schreibrechte geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",

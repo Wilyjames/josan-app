@@ -175,7 +175,17 @@ export function aktionenBalayen(wurzel) {
     // ci-dessus, et même remède : le fichier est nommé EN DUR. La règle est
     // sortie du composant précisément pour qu'un banc puisse la jouer ; il ne
     // faut pas que ce déménagement rende ses codes invisibles au balayage.
-    if (/(?:^|\/)(?:lib\/verlauf|modules\/verlauf\/baustellenName)\.js$/.test(rel(f))) {
+    // 29.09.2026 · UPDATE 1 — LE TROISIÈME FICHIER QUI NOMME SANS ÉCRIRE.
+    // `lib/funktionen.js` rend les trois entrées du catalogue des combinaisons
+    // (`kombinationAngelegtEreignis`, `…Entfernt…`, `…Kollision…`) et c'est
+    // l'écran des Stammdaten qui les passe à `logEreignis` — donc une VARIABLE
+    // dans la parenthèse de la porte, et aucun littéral à récolter. Même
+    // situation que `baustellenName.js` ci-dessus, même remède : le fichier est
+    // nommé EN DUR. La règle est sortie du composant précisément pour qu'un
+    // banc puisse la jouer ; ce déménagement ne doit pas rendre ses codes
+    // invisibles au balayage, sous peine de les déclarer morts alors que le
+    // Verlauf les recevra.
+    if (/(?:^|\/)(?:lib\/verlauf|lib\/funktionen|modules\/verlauf\/baustellenName)\.js$/.test(rel(f))) {
       for (const m of src.match(/aktion\s*:\s*["'][^"']+["']/g) || []) ernten(m, f);
     }
     for (const [nom, rang] of Object.entries(EMETTEUR_POSITION)) {

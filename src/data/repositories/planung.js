@@ -23,7 +23,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { packWeek, unpackWeek, emptyBlock } from "../../lib/woche.js";
+import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../../lib/woche.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -158,8 +158,14 @@ export function weekToRows(week) {
       const titel = (b.titles || [])[d] || "";
       const persTag = (b.pers || []).map((p) => (p.perDay || [])[d]);
       const matTag = (b.mat || []).filter((m) => m.tag === d);
+      // Update 2 (29.09.2026) : un jour qui ne porte QUE des notes est occupe.
+      // Sans cette question, un avertissement de propriete ou un contact
+      // d'Einweisung pose sur un jour encore sans horaire disparaissait en
+      // silence au passage par les tables — le contraire exact de ce que
+      // l'update 2 demande (« pas de faux succes »).
+      const zTag = zusatzNormalisieren(D.z);
       const belegt = D.uhrzeit || D.kunde || D.anr || titel ||
-        persTag.some((pd) => !persLeer(pd)) || matTag.length;
+        persTag.some((pd) => !persLeer(pd)) || matTag.length || zTag;
       if (!belegt) continue;
       const datum = isoDay(dayDate(week.monday, d));
       if (!datum) continue;
@@ -190,6 +196,10 @@ export function weekToRows(week) {
           tp: D.tp || "", ap: D.ap || "",
           // n°107 : les numéros de facturation traversent le sidecar tables.
           pnr: D.pnr || "", shareId: D.shareId || "", sap: D.sap || "",
+          // Update 2 : le Zusatz traverse le sidecar. `undefined` disparait de
+          // JSON.stringify — une Schicht sans note ecrit la meme colonne
+          // `notiz` qu'avant, octet pour octet.
+          ...(zTag ? { z: zTag } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -265,10 +275,14 @@ export function rowsToWeek(tag, schichtRows) {
     if (Array.isArray(x.bsid)) x.bsid.forEach((s, i) => { if (s && b.days[i]) b.days[i].sid = s; });
     b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
     b.titles[x.t] = x.titel || "";
+    const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
       re: x.re, status: x.status, kritisch: x.kritisch, tp: x.tp, ap: x.ap,
       pnr: x.pnr || "", shareId: x.shareId || "", sap: x.sap || "",
-      sid: x.sid || (b.days[x.t] && b.days[x.t].sid) || abgeleiteteSid(tag, x.bi, x.t) };
+      sid: x.sid || (b.days[x.t] && b.days[x.t].sid) || abgeleiteteSid(tag, x.bi, x.t),
+      // Update 2 : le Zusatz n'est restitue que s'il a ete enregistre — meme
+      // regle que `boxen` plus bas, la relecture n'invente pas un champ.
+      ...(zTag ? { z: zTag } : {}) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
