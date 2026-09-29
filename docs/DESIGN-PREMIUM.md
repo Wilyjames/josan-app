@@ -11,7 +11,7 @@ La sonde de cascade hors ligne (`src/__tests__/_kaskade.js`) a lu la feuille tel
 | Constat | Mesure |
 |---|---|
 | La feuille avait des jetons de **matière** (espacements, rayons, ombres, transitions, liseré, anneau, cible) et trois jetons de texte, mais **aucun jeton de rôle** : ni fond, ni surface, ni encre, ni liseré de rôle, ni accent, ni statut | 0 jeton de rôle |
-| Un écran neuf n'avait donc rien à citer et écrivait sa couleur en dur | 1 764 couleurs hexadécimales littérales dans le gabarit, contre 2 486 citations de jeton |
+| Un écran neuf n'avait donc rien à citer et écrivait sa couleur en dur | 1 764 couleurs hexadécimales littérales dans le gabarit, contre 2 486 citations de jeton. Mesure du 29.09 avant P0 |
 | Onze tailles de police existaient, et rien ne disait laquelle est un titre et laquelle une étiquette | 11 tailles, 0 rôle |
 | `.btn-danger` n'existait nulle part : une action destructrice n'avait aucun bouton normé | absent |
 | `.card` et `.field` n'existaient pas davantage | absents |
@@ -247,14 +247,16 @@ Les media queries d'un bloc se posent **en fin de bloc**, après toutes ses règ
 2. **Une grille de douze.** `.raster` et ses portées `.sp-3`, `.sp-4`, `.sp-6`, `.sp-8`, `.sp-12`. `.karten` remplit par colonnes d'au moins `--spalte-min`, 240 px.
 3. **La densité est choisie**, pas subie : `--sp-3` dans une carte, `--sp-4` entre deux cartes.
 4. **Le survol existe** et il est court, 120 ms. Il ne remplace jamais une information : ce qu'on ne voit qu'au survol n'est pas lu sur un écran tactile.
-5. **Le focus est visible** partout, et il n'est jamais retiré.
+5. **Le focus est visible** partout, et il n'est jamais retiré sans qu'un anneau le remplace. Treize règles de la feuille posent `outline: none`. Huit remettaient un anneau ; **cinq ne remettaient rien**, et sur celles là un clavier ne voyait plus du tout où il était : `.bname-in`, `.hinweis-in`, `.k2-name`, l'entrée de `.fsearch-bar` et la ligne parcourable de `.tbl`. Deux contrôles de plus, `.chip-pick` et le bouton de `.seg`, n'avaient aucune règle de focus du tout, alors que l'Import-Vorschau **se parcourt** par ses `.chip-pick`. Les sept portent désormais le même anneau, celui de `--fokus`, et le banc mesure ce que la cascade rend à chacun au focus clavier, dans les deux thèmes.
 
 ## 8. Ce qui est interdit
 
-1. Une couleur écrite en dur dans une règle. Elle doit venir d'un jeton. Les déclarations de jetons elles mêmes ont le droit d'écrire une couleur : c'est leur travail.
-2. Un `!important` neuf. Le plafond du sweep est de **105** déclarations hors commentaires, et il ne monte pas. Il est tenu exactement à 105 aujourd'hui.
+Trois de ces neuf interdits sont des **plafonds** et non des zéros, et c'est délibéré. La maison n'est pas neuve : elle portait déjà ce qu'ils interdisent quand P0 est arrivé. Un interdit qui exigerait zéro tout de suite serait soit faux, soit un prétexte à réécrire six mille lignes d'un geste. Un plafond, lui, se tient dès aujourd'hui et ne monte jamais : le suivant n'entre pas, et l'existant se reprend écran par écran au fil de P1, P2 et P3.
+
+1. Une couleur écrite en dur dans une règle. Elle doit venir d'un jeton. Les déclarations de jetons elles mêmes ont le droit d'écrire une couleur : c'est leur travail. **Plafond**, à reprendre : 1 765 aujourd'hui, les vingt-quatre déclarations de jetons comprises, qui elles sont légitimes.
+2. Un `!important` neuf. **Plafond de 105** déclarations hors commentaires, celui du sweep. Il est tenu exactement à 105 aujourd'hui.
 3. Une ombre plus lourde que `--sh-3`.
-4. Un dégradé décoratif. Le seul dégradé de la maison est celui de `.app-bg`, et `--grund` est sa valeur plate.
+4. Un dégradé décoratif **neuf**. La feuille en porte **182** aujourd'hui, sur environ cent trente sélecteurs : `.app-bg` et son pendant sombre, le fond du bouton principal, la barre latérale, les cartes de la matrice du Wochenplan, les héros et les bannières. Deux d'entre eux ne sont pas décoratifs et restent : celui de `.app-bg`, dont `--grund` est la valeur plate qu'on mesure les contrastes contre, et celui de `.btn-prim`, qui est la marque. **Plafond de 182**, et le bloc P0 n'en pose aucun.
 5. Un texte coupé sans son `title`. Le sweep a compté 4 847 occurrences de texte que sa boîte coupe : `wm-name`, le nom de la Baustelle dans la matrice du Wochenplan, en fournit 840 à lui seul, dans une colonne de 40 px pour un texte qui en demande 142.
 6. Un statut lu dans un bouton. Il se lit dans sa pastille.
 7. Un contrôle désactivé sans son motif.
@@ -286,7 +288,7 @@ Même famille sur l'Import-Vorschau : `.iv-zeile.offen` portait `border-radius` 
 3. **Aucune variable n'est renommée ni retirée.** `--card` et `--green` restent. Un jeton de rôle qui porte la même valeur qu'un ancien est déclaré **égal** à lui, et le banc le vérifie dans les deux thèmes.
 4. **Un bloc ne repose pas ce qu'une ronde responsive pose plus haut** : rembourrage de `.sec-b`, largeurs de champs, hauteurs au pouce, rayons du téléphone.
 5. **`src/styles.js` est un gabarit JS.** Un accent grave referme le literal. Après chaque écriture, on le réimporte et on mesure la longueur de `css` : c'est ainsi qu'on voit qu'il n'a pas été refermé en cours de route.
-6. **Reprendre une règle existante, c'est la faire citer un jeton.** Le gabarit porte encore 1 764 couleurs littérales. Chacune est une règle que le thème sombre n'atteint pas. Elles se reprennent par écran, au fil de P1, P2 et P3, jamais en un seul passage aveugle.
+6. **Reprendre une règle existante, c'est la faire citer un jeton.** Le gabarit porte encore 1 765 couleurs littérales. Chacune est une règle que le thème sombre n'atteint pas. Elles se reprennent par écran, au fil de P1, P2 et P3, jamais en un seul passage aveugle.
 
 ## 11. Ce que le banc prouve, et ce qu'il ne peut pas prouver
 

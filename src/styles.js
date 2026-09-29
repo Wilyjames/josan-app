@@ -8885,6 +8885,29 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .iv-offen{margin-left:var(--sp-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .iv-ok{min-height:var(--tap)}
 
+/* -- 8 ter · LE FOCUS QUE CINQ REGLES RETIRAIENT SANS RIEN REMETTRE.
+      Releve sur la feuille entiere : treize regles posent outline:none.
+      Huit remettent un anneau (box-shadow ou border-color) ; CINQ ne
+      remettaient rien, et sur celles-la un clavier ne voyait plus du tout
+      ou il etait. Ce n est pas un gout : c est le seul repere de qui ne
+      tient pas de souris. Deux autres controles, .chip-pick et le bouton
+      de .seg, n avaient aucune regle de focus du tout, alors que
+      l Import-Vorschau se PARCOURT par ses .chip-pick.
+      Sept selecteurs, un seul anneau, celui de --fokus. Ils reprennent la
+      specificite de la regle qui retirait l anneau et viennent apres :
+      c est la cascade qui tranche, pas la chance. -- */
+.bname-in:focus-visible,.hinweis-in:focus-visible,.k2-name:focus-visible,
+.fsearch-bar input:focus-visible,.tbl tr[tabindex]:focus-visible,
+.chip-pick:focus-visible,.seg button:focus-visible{
+ outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 8 quater · DEUX SURFACES DE BASE QUI ECRIVAIENT UN BLANC LITTERAL.
+      Elles ont bien leur bascule sombre, donc rien n etait casse a
+      l ecran ; mais un blanc ecrit en dur est un blanc qu un theme neuf
+      n atteindra pas, et c est precisement le defaut que le sweep du
+      29.09 a mesure ailleurs. Meme valeur, citee. -- */
+.empty,.modal{background:var(--flaeche)}
+
 /* -- 9 · L EN-TETE D ECRAN ET LES ACTIONS. L en-tete colle en haut, les
       actions descendent en bas au telephone (media query en fin de bloc)
       et restent a droite de l en-tete sur ordinateur. -- */

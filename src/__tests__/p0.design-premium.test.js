@@ -719,6 +719,61 @@ describe("UNIT · les gardes, et le temoin positif de chacune", () => {
     expect(essai.px(m, "min-height")).toBeLessThan(44);
   });
 
+  it("aucune regle ne retire le focus sans remettre un anneau", () => {
+    // Releve sur la feuille ENTIERE, pas seulement sur le bloc P0 : treize
+    // regles posent outline:none. On ne les compte pas, on mesure ce que la
+    // cascade rend a chacun des sept controles concernes quand il a le
+    // focus clavier. Un anneau, c est un outline, ou un box-shadow, ou un
+    // liseret qui change : on accepte les trois, on n accepte pas le vide.
+    const CLAVIER = [
+      ["input", ["bname-in"]], ["textarea", ["hinweis-in"]], ["input", ["k2-name"]],
+      ["tr", ["x"]], ["button", ["chip-pick"]], ["button", ["x"]], ["input", ["inp"]],
+    ];
+    const PILES = [
+      [{ tag: "input", classes: ["bname-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "textarea", classes: ["hinweis-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "input", classes: ["k2-name"], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "div", classes: ["fsearch-bar"], attrs: {} },
+        { tag: "input", classes: [], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "table", classes: ["tbl"], attrs: {} },
+        { tag: "tr", classes: [], attrs: { tabindex: "0" }, etat: ["focus", "focus-visible"] }],
+      [{ tag: "button", classes: ["chip-pick"], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "div", classes: ["seg"], attrs: {} },
+        { tag: "button", classes: [], attrs: {}, etat: ["focus", "focus-visible"] }],
+    ];
+    expect(CLAVIER.length).toBe(PILES.length);
+    const aveugles = [];
+    for (const els of PILES) {
+      const nom = els.map((e) => e.tag + (e.classes.length ? "." + e.classes.join(".") : "")).join(" ");
+      for (const thema of THEMEN) {
+        const m = messen(thema, 1280, ...els);
+        const o = m.get("outline");
+        const anneau = (o && !/^none$/i.test(String(o.wert).trim()))
+          || (m.get("box-shadow") && !/^none$/i.test(String(m.get("box-shadow").wert).trim()));
+        if (!anneau) aveugles.push(nom + " [" + thema + "]");
+      }
+    }
+    expect(aveugles, "focus retire sans anneau : au clavier, on ne sait plus ou on est").toEqual([]);
+  });
+
+  it("TEMOIN POSITIF · la mesure de l anneau sait voir un focus aveugle", () => {
+    // Fixture INVENTEE pour ce banc : elle ne decrit aucun ecran de la maison.
+    const faux = resolveur(".aveugle:focus-visible{outline:none}\n.voyant:focus-visible{outline:2px solid #000}");
+    const nu = (cl) => faux.rechnen([{ tag: "input", classes: [cl], attrs: {}, etat: ["focus-visible"] }]);
+    expect(String(nu("aveugle").get("outline").wert).trim()).toBe("none");
+    expect(String(nu("voyant").get("outline").wert).trim()).not.toBe("none");
+  });
+
+  it("le plafond des degrades ne monte pas : aucun degrade decoratif NEUF", () => {
+    // La maison en avait deja beaucoup quand P0 est arrive : on ne les
+    // retire pas d un geste, on interdit le suivant. Meme doctrine que le
+    // plafond de !important. Le bloc P0 n en pose aucun.
+    const total = (ohneKommentare(css).match(/(linear|radial|conic)-gradient/g) || []).length;
+    expect(total, "un degrade de plus : la regle est qu il n en entre plus").toBeLessThanOrEqual(182);
+    expect((ohneKommentare(BLOC).match(/(linear|radial|conic)-gradient/g) || []).length,
+      "le bloc P0 pose un degrade").toBe(0);
+  });
+
   it("le mouvement s arrete sous prefers-reduced-motion, jetons compris", () => {
     // La garde globale de la feuille coupe toute transition avec
     // !important ; les jetons de cadence de P0 tombent AUSSI a zero, pour
@@ -881,14 +936,38 @@ describe("KETTE · docs/DESIGN-PREMIUM.md dit la feuille, et rien d autre", () =
     }
   });
 
-  it("le plafond de !important annonce par le document est celui qui est tenu", () => {
-    const m = /plafond du sweep est de \*\*(\d+)\*\*/.exec(DOC);
-    expect(m, "le document ne dit plus son plafond").toBeTruthy();
-    const compte = (ohneKommentare(css).match(/!important/g) || []).length;
-    expect(Number(m[1]), "le document annonce un plafond que la feuille ne tient pas").toBe(105);
-    expect(compte, "le plafond est depasse").toBeLessThanOrEqual(105);
+  it("les TROIS plafonds annonces par le document sont ceux que la feuille tient", () => {
+    // Le document dit trois nombres, et ce sont trois promesses. Chacun est
+    // remesure ici sur la feuille. Un plafond enonce que personne ne
+    // remesure monte tout seul, et personne ne le voit monter.
+    const nu = ohneKommentare(css);
+    const compte = {
+      "couleurs en dur": (() => {
+        const g = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
+        const corps = g.slice(g.indexOf("export const css=")).replace(/\/\*[\s\S]*?\*\//g, "");
+        return (corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length;
+      })(),
+      "!important": (nu.match(/!important/g) || []).length,
+      "degrades": (nu.match(/(linear|radial|conic)-gradient/g) || []).length,
+    };
+    // Les trois nombres tels que le document les ecrit.
+    const dits = {
+      "couleurs en dur": /\*\*Plafond\*\*, à reprendre : ([\d\s ]+) aujourd'hui/.exec(DOC),
+      "!important": /\*\*Plafond de (\d+)\*\* déclarations hors commentaires/.exec(DOC),
+      "degrades": /\*\*Plafond de (\d+)\*\*, et le bloc P0 n'en pose aucun/.exec(DOC),
+    };
+    const faux = [];
+    for (const nom of Object.keys(compte)) {
+      const m = dits[nom];
+      if (!m) { faux.push(nom + " : le document ne dit plus son plafond"); continue; }
+      const dit = Number(String(m[1]).replace(/[\s ]/g, ""));
+      if (compte[nom] > dit) faux.push(nom + " : plafond " + dit + " DEPASSE, la feuille en porte " + compte[nom]);
+      if (compte[nom] !== dit) faux.push(nom + " : le document annonce " + dit + ", la feuille en porte " + compte[nom]);
+    }
+    expect(faux, "un plafond du document n est pas celui de la feuille").toEqual([]);
+    // Et le nombre repete en toutes lettres pour !important est le meme.
     expect(DOC, "le document annonce un compte qui n est plus le compte")
-      .toContain("tenu exactement à " + compte);
+      .toContain("tenu exactement à " + compte["!important"]);
   });
 
   it("le document ne promet rien qu un banc ne mesure pas : il dit ce qu il ne peut pas prouver", () => {
