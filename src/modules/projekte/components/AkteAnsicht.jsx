@@ -28,7 +28,7 @@
 //  vaut `[]` et se dit « aucun ». `null ≠ []` : c'est le n°450, et un « 0
 //  Dokumente » affiché sur une lecture refusée serait le même mensonge.
 // ============================================================
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, dateLabel } from "../../../lib/format.js";

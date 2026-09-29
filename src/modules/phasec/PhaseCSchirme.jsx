@@ -19,47 +19,37 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import React, { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
-import { phaseCHostSetzen, phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
+import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { sGet } from "../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { baustellenRegister } from "../projekte/logic.js";
-import { akteSchluessel } from "../../lib/akte.js";
 import { checklisteAbgleich } from "../../lib/checkliste.js";
-import { clean } from "../../lib/format.js";
+// La grappe derrière une clé de Kasten vit dans son propre fichier : un
+// fichier qui exporte à la fois un composant et une fonction perd le
+// rechargement à chaud, et le lint de la maison le refuse.
+import { gruppeAusBaustelleKey } from "./gruppe.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
 
-/** La grappe (« Akte ») à laquelle appartient le Kasten cliqué. UNE seule
- *  dérivation, partagée par les trois écrans qui en ont besoin : deux
- *  copies de cette règle auraient fini par répondre deux choses. */
-export function gruppeAusBaustelleKey(weeks, baustelleKey) {
-  const kasten = baustelleAusKey(weeks || [], baustelleKey);
-  if (!kasten) return null;
-  const norm = (x) => clean(x).toLowerCase();
-  const ziel = new Set(akteSchluessel({
-    baustelle: kasten.title, namen: [], anrs: kasten.anrs || [], pnrs: kasten.pnrs || [],
-  }));
-  if (!ziel.size) return null;
-  const reg = baustellenRegister({ weeks: weeks || [] });
-  return ((reg && reg.eintraege) || []).find(
-    (e) => akteSchluessel(e).some((k) => ziel.has(k))
-      || [...ziel].some((k) => k.startsWith("n:") && norm(e.baustelle) === k.slice(2)),
-  ) || null;
-}
-
-export default function PhaseCSchirme({ data, drole = "", akteur = "", schreibRechte = null, toast }) {
-  const [ziel, setZiel] = useState(null);
+/**
+ *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
+ *
+ *  Ce fichier tire quatre écrans, leur moteur PDF et `jspdf` : il est chargé
+ *  À LA DEMANDE. S'il portait lui-même l'abonnement, `App.jsx` devrait le
+ *  monter en permanence pour que l'abonnement existe — donc le charger au
+ *  démarrage, donc rendre le squelette de `faul` dans la coquille tant qu'il
+ *  arrive. C'est `PhaseCTor.jsx`, minuscule et synchrone, qui écoute ; il ne
+ *  monte celui-ci QUE lorsqu'un écran est demandé.
+ */
+export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast }) {
   const qc = useQueryClient();
-
-  useEffect(() => phaseCHostSetzen(setZiel), []);
 
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const schirm = ziel && ziel.schirm;
@@ -78,7 +68,14 @@ export default function PhaseCSchirme({ data, drole = "", akteur = "", schreibRe
     queryFn: () => dokumentAblage.liste(),
     enabled: !!schirm,
   });
-  const alleDok = dokQ.data === undefined ? null : (dokQ.data || []);
+  // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction est tout
+  // le n°450 : un « aucun document » affiché sur une lecture qui n'a pas eu
+  // lieu est un inconnu montré comme un fait. Le `useMemo` n'est pas du
+  // confort : sans lui, un `[]` NEUF à chaque rendu relancerait les deux
+  // mémos qui en dépendent à l'infini.
+  const alleDok = useMemo(
+    () => (dokQ.data === undefined ? null : (dokQ.data || [])),
+    [dokQ.data]);
 
   // Le registre des dossiers, pour la Checkliste : elle en tire le numéro
   // d'AKTE et l'état du rapprochement. Lui passer `null` l'aurait fait

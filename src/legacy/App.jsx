@@ -170,6 +170,14 @@ import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinat
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
 // c'est ICI que passe la porte du plan.
 import SchichtDetail from "../modules/einsatzsteuerung/components/SchichtDetail.jsx";
+// PHASE C · 29.09.2026 (clause 219) — le tourniquet des quatre écrans.
+// IMPORT DIRECT, et c'est voulu : il ne contient QUE l'abonnement à la porte,
+// et cet abonnement doit exister AVANT le premier clic — sinon le clic tombe
+// dans le vide, et c'est le défaut le plus silencieux qui soit. C'est lui qui
+// charge à la demande le gros hôte (quatre écrans, leur moteur PDF et
+// `jspdf`), et seulement lorsqu'un écran est demandé : les 95 morceaux du
+// démarrage ont déjà coûté 5,4 Mo une fois à cette maison.
+import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
@@ -339,6 +347,8 @@ const DispoPosteingang=faul(()=>import("../modules/chat/components/DispoPosteing
 const BaustellenPostfach=faul(()=>import("../modules/dateien/components/BaustellenPostfach.jsx"));
 const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBereich.jsx"));
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
+// UPDATE 5 · 29.09.2026 (clause 219) — l'onglet Kunden des Stammdaten.
+const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenStammdaten.jsx"));
 const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx"));
 const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
 const StatistikBereich=faul(()=>import("../modules/statistik/components/StatistikBereich.jsx"));
@@ -2217,6 +2227,31 @@ export default function App({account,onSignOut}={}){
         incapables de dire ce qu'on perd, et validées d'un geste distrait. */}
     <FrageHost/>
     {/* ============================================================
+        PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
+
+        Monté À LA RACINE, pour la même raison que `FrageHost` et l'aperçu de
+        l'import : quatre écrans (Akte, Dokument-Ansicht, Checkliste,
+        Kontrolle vorbereiten) s'ouvrent depuis SIX endroits — le Baustellen-
+        Postfach, le Datencenter, le chantier, sa Schicht, le module ln et
+        l'Akte elle-même — et aucun d'eux ne doit emporter le panneau en
+        mourant.
+
+        POURQUOI ICI ET PAS PLUS BAS. Le voile est `position:fixed`, et
+        n°301 / n°438 ont mesuré ce qu'un ancêtre porteur de `transform` ou
+        `filter` lui fait : il le recadre sur lui-même, et la modale part
+        hors de l'écran sans que rien ne le dise. Ce niveau-ci n'en porte
+        aucun ; un montage à l'intérieur d'une vue en aurait porté.
+
+        CE QUI NE PASSE PAS PAR LUI. Les deux autres livraisons de la phase C
+        sont des ONGLETS, pas des panneaux : Kunden-Stammdaten dans les
+        Stammdaten (section 4A, « Stammdaten reçoit l'onglet Kunden ») et
+        LNW-Vorbereitung dans le module ln. Les flotter ici les aurait
+        déracinées de leur module.
+        ============================================================ */}
+    {/* Le montage lui-même est plus bas, dans `Dispo` : `data` et `drole` n'y
+        existent pas encore ici, et un hôte qui les recevrait vides afficherait
+        un panneau sans chantier. */}
+    {/* ============================================================
         UPDATE 2 · 29.09.2026 (clause 219) — L'APERÇU DU CLASSEUR DE DISPO.
         Il est monté À LA RACINE, au-dessus des écrans, pour la même raison que
         `FrageHost` : l'import se déclenche depuis DEUX endroits (le bouton du
@@ -3462,6 +3497,34 @@ function Dispo(props){
       grund:tauschGrund, stellvertretend:true, erfasstVon:tauschErfasstVon,
     });};
   return(<div className="shell">
+    {/* ============================================================
+        PHASE C · 29.09.2026 (clause 219) — L'HÔTE DES QUATRE ÉCRANS.
+
+        Monté ICI, au premier enfant de `.shell`, et une seule fois. Quatre
+        écrans — Akte, Dokument-Ansicht, Baustellen-Checkliste, Kontrolle
+        vorbereiten — s'ouvrent depuis SIX endroits qui ne se connaissent
+        pas : le Baustellen-Postfach, le Datencenter, le chantier, sa Schicht
+        (SchichtDetail), le module ln et l'Akte elle-même. Faire descendre
+        six props jusqu'à eux est exactement ce que la section 7 du concept
+        interdit ; la porte `lib/phasec.js` reprend donc la mécanique de
+        `frage.js` — une file, un hôte, aucun JSX dans le module.
+
+        POURQUOI CE NIVEAU-CI. Le voile est `position:fixed`, et n°301 /
+        n°438 ont mesuré ce qu'un ancêtre porteur de `transform` ou `filter`
+        lui fait : il le recadre sur lui-même, et le panneau part hors de
+        l'écran sans que rien ne le dise. `.shell` n'en porte aucun ; une
+        vue, un tiroir ou une carte en portent.
+
+        CE QUI NE PASSE PAS PAR LUI. Les deux autres livraisons de la phase C
+        sont des ONGLETS, pas des panneaux : Kunden-Stammdaten dans les
+        Stammdaten (section 4A : « Stammdaten reçoit l'onglet Kunden ») et
+        LNW-Vorbereitung dans le module ln. Les flotter ici les aurait
+        déracinées de leur module.
+        ============================================================ */}
+    <PhaseCTor data={data} drole={drole}
+      akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition"}
+      schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
+      toast={props.toast}/>
     {/* Échap ferme depuis le tiroir lui-même — la garde `window` (l. ~2177)
         reste, celle-ci tient quand l'événement est arrêté en chemin. */}
     <aside ref={sideRef} className={"side no-print"+(menuOpen?" open":"")}
@@ -7394,6 +7457,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <div className="modal modal-weit"><div className="modal-b">
           <SchichtDetail z={D.z} tag={zDetail.d}
             kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
+            /* PHASE C · 29.09.2026 — la clé du chantier, `${week.tag}|${bi}`,
+               celle que le Postfach, le LN-Management, le carburant et les
+               photos emploient déjà. Elle ouvre les deux portes de la Schicht
+               (Checkliste, Kontrolle) ; une SECONDE identité les aurait fait
+               parler d'un autre dossier que le reste de la maison. */
+            baustelleKey={`${week.tag}|${zDetail.bi}`}
             nurLesen={nurLesen||monatSperrt(zDetail.d)}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"}
             jetzt={()=>new Date().toISOString()}
@@ -14020,6 +14089,32 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         `dokumentRegelSetzen` : question d'abord (elle peut bloquer tout un
         effectif), puis droit, écriture, cloches aux nouveaux bloqués, et une
         ligne au Verlauf — que le réglage n'a jamais laissée jusqu'ici. */}
+    {/* ============================================================
+        UPDATE 5 · 29.09.2026 (clause 219) — L'ONGLET KUNDEN.
+
+        Section 4A, mot pour mot : « Stammdaten reçoit l'onglet Kunden
+        (LNW-Typ, codes de rôle, périodicité, règles) ». Cet écran n'a pas
+        de bandeau d'onglets — il est fait de sections `Sec` empilées, et
+        une barre d'onglets pour une seule entrée neuve aurait redessiné
+        l'écran au lieu de l'enrichir. La section EST l'onglet, dans la
+        grammaire que cet écran parle déjà.
+
+        LE DROIT EST CELUI DES AUTRES RÈGLES D'EXPLOITATION. Un LNW-Typ mal
+        réglé produit un Leistungsnachweis au mauvais gabarit pour un client
+        entier : c'est la même portée que la Sperrregel et les Funktionen,
+        donc le même droit (`darfRegelnAendern`), lu au même endroit. Le
+        tableau reste LISIBLE pour les autres — on ne cache pas à la
+        Disposition ce qui explique le refus qu'elle voit.
+
+        AUCUNE SUPPOSITION SUR UN NOM. `kundeEntscheidung` refuse de deviner
+        un gabarit d'après le nom du client : un Kunde non réglé produit une
+        décision visible, jamais un « c'est sûrement du FWD ».
+        ============================================================ */}
+    <Sec n="🤝" t="KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT"
+      sub="Welches Leistungsnachweis-Muster gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt.">
+      <KundenStammdaten stammdaten={sd} setStammdaten={setStammdaten}
+        darfSchreiben={darfRegelnAendern} toast={toast}/>
+    </Sec>
     {darfDokRegel&&<Sec n="📋" t="NACHWEISE — SPERRREGEL FÜR DIE PLANUNG"
       sub="Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt.">
       {DOKUMENT_REGELN.map(r=>(

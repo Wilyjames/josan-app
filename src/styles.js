@@ -8537,6 +8537,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .akt-d-v{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .akt-d-zeit,.akt-d-fix{color:${C.slate};font-size:var(--fs-sm)}
 .akt-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Les deux portes de la phase C posees sur le Schicht-Detail. Elles vivent
+   dans une .sd-sek, donc elles heritent de sa bordure et de son espace ; il
+   ne manquait que la RANGEE et la cible de 44 px. */
+.sd-phasec{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+.sd-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit}
+.sd-mehr:disabled{opacity:.45}
 /* L'encre de l'or est SOMBRE, jamais blanche : 4,66:1 contre 3,24:1 — la
    meme lecon que .ckl-akt-btn a coutee a la fusion de la phase C. */
 .akt-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
@@ -8545,8 +8552,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   .phc-voile{padding:10px 8px}
   .akt{padding:12px;border-radius:var(--r)}
   .akt-gitter{grid-template-columns:1fr}
-  .akt-akt{flex-direction:column;align-items:stretch}
-  .akt-akt>button{width:100%;justify-content:center}
+  .akt-akt,.sd-phasec{flex-direction:column;align-items:stretch}
+  .akt-akt>button,.sd-phasec>button{width:100%;justify-content:center}
   .akt-tab{font-size:var(--fs-xs)}
 }
 /* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
@@ -8555,7 +8562,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 [data-theme=dark] .akt{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .akt-sek,[data-theme=dark] .akt-tab td{border-color:${C.shell3}}
 [data-theme=dark] .akt-x,[data-theme=dark] .phc-x,
-[data-theme=dark] .akt-d-btn,[data-theme=dark] .akt-mehr{
+[data-theme=dark] .akt-d-btn,[data-theme=dark] .akt-mehr,[data-theme=dark] .sd-mehr{
  background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .akt-hinweis{background:${C.shell3}}
 [data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
