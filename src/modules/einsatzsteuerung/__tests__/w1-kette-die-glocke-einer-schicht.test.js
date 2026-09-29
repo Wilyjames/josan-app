@@ -20,7 +20,8 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { effektivePerson, empfaengerWechsel, AKTION_EMPFAENGER_GEAENDERT } from "../personen.js";
+import { effektivePerson, empfaengerWechsel, entzugGrund, ENTZUG_GRUND,
+  AKTION_EMPFAENGER_GEAENDERT } from "../personen.js";
 import { zellenEntscheidung, leereZelle, leereZeile } from "../logic.js";
 import { schichtZuweisungNotif, stornoNotifikationen } from "../../notifications/ereignisse.js";
 
@@ -86,12 +87,10 @@ function pupitre(welt, { pi, d, feld, wert }) {
   // quelqu'un d'autre reçoive la même Schicht.
   for (const p of wechsel.entfallen) {
     if (!p.maId) continue;
+    // Un retrait exige son motif, comme un refus — et le motif vient de la
+    // maison (`entzugGrund`), jamais d'une chaîne recopiée ici.
     welt.glocken.push({ an: "ma:" + p.maId, typ: "schicht_entfernt",
-      // Un retrait exige son motif, comme un refus.
-      grund: wechsel.wegen === "abgerechnet"
-        ? "Jemand anderes ist als „abgerechnet als“ eingetragen."
-        : "Abgerechnet als geändert",
-      ziel });
+      grund: entzugGrund(wechsel), ziel });
     welt.bereitsBenachrichtigt.delete(`${WEEK_TAG}:0:${d}:${p.maId}`);
   }
 
@@ -142,7 +141,7 @@ describe("W1 · KETTE — la cloche d'une Schicht", () => {
     // …et X, qui avait été prévenu, apprend qu'il n'y va plus — avec le motif.
     expect(empfaenger(welt, "schicht_entfernt")).toEqual(["ma:K-X"]);
     expect(welt.glocken.find((g) => g.typ === "schicht_entfernt").grund)
-      .toBe("Jemand anderes ist als „abgerechnet als“ eingetragen.");
+      .toBe(ENTZUG_GRUND.abgerechnet);
     // La personne effective de la ligne, relue dans le magasin : Y.
     expect(effektivePerson(welt.week.blocks[0].pers[0].perDay[0], SD).maId).toBe("K-Y");
   });

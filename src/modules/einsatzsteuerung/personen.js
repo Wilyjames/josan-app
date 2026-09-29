@@ -49,6 +49,7 @@
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
 import { effektiveZelle } from "../../lib/woche.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { personDerZelle } from "./logic.js";
 
 /** La personne EFFECTIVE d'une cellule de jour, fiche comprise.
@@ -155,3 +156,66 @@ export function empfaengerWechsel(vorher, nachher, sd) {
  *  `AKTION_LABEL` (verlauf/aktionen.js) et les cinq langues dans
  *  `i18n.auto.js` — k1676. */
 export const AKTION_EMPFAENGER_GEAENDERT = "schicht_empfaenger_geaendert";
+
+/** Le motif que reçoit celui qu'on retire. Deux chaînes, traduites en cinq
+ *  langues : « un refus exige son motif » — un retrait aussi. Celui qui lit
+ *  « tu n'es plus planifié » a le droit de savoir ce qui l'a remplacé. */
+export const ENTZUG_GRUND = {
+  abgerechnet: "Jemand anderes ist als „abgerechnet als“ eingetragen.",
+  gemeldet: "Abgerechnet als geändert",
+};
+
+/** Le motif du retrait, pour un `wechsel` rendu par `empfaengerWechsel`. */
+export const entzugGrund = (wechsel) =>
+  ENTZUG_GRUND[(wechsel && wechsel.wegen) || ""] || ENTZUG_GRUND.gemeldet;
+
+// ============================================================
+//  LA TRACE — ET POURQUOI ELLE EST ICI, PAS DANS L'ÉCRAN.
+//
+//  Le reste de ce fichier est pur. Cette fonction ne l'est pas : elle écrit
+//  au journal. Elle est ici quand même, et c'est délibéré.
+//
+//  ① « Le déclencheur manquant » : une règle juste que rien n'appelle quand
+//     le fait arrive. Un libellé posé dans `AKTION_LABEL` sans émetteur est
+//     un code MORT — le banc K-1676 ⑨ le dit, et il a raison de le dire.
+//     L'émetteur naît donc avec la règle, pas six semaines après.
+//  ② Le contenu de la ligne — qui part, qui arrive, par quelle colonne — est
+//     exactement ce que `empfaengerWechsel` vient de calculer. Le laisser
+//     recomposer par l'écran, c'est rouvrir la porte par laquelle ce défaut
+//     est entré : deux endroits qui remontent la même chose, dont un se
+//     trompe.
+//
+//  Best-effort, comme toute cloche et toute trace de la maison : une ligne de
+//  journal qui échoue n'a JAMAIS le droit de manger la saisie (leçon du
+//  06.08). Elle rend sa promesse pour l'appelant qui veut l'attendre.
+// ============================================================
+/** La ligne de Verlauf d'un changement de destinataire. `ort` = où :
+ *  `{ woche, block, tag, baustelle }`. Rend la promesse de `logEreignis`.
+ *  N'écrit RIEN quand le destinataire n'a pas bougé. */
+export function empfaengerSpur(wechsel, ort = {}) {
+  const w = wechsel || {};
+  const neu = w.neu || [], entfallen = w.entfallen || [];
+  if (!neu.length && !entfallen.length) return Promise.resolve(null);
+  return logEreignis({
+    domaene: "plan",
+    aktion: "schicht_empfaenger_geaendert",
+    ref: clean(ort.woche) || null,
+    // `vorher` / `nachher` portent les NOMS — c'est ce que l'écran Verlauf
+    // affiche. `null` quand il n'y a personne : une chaîne vide se lirait
+    // comme un nom effacé, et « aucun » n'est pas « vide ».
+    vorher: entfallen.map((p) => p.name).join(", ") || null,
+    nachher: neu.map((p) => p.name).join(", ") || null,
+    details: {
+      woche: clean(ort.woche) || null,
+      block: ort.block ?? null,
+      tag: ort.tag ?? null,
+      baustelle: clean(ort.baustelle) || null,
+      // Par quelle colonne le destinataire a basculé — le motif du retrait.
+      wegen: clean(w.wegen) || null,
+      // Les identifiants voyagent à côté des noms : chez deux homonymes, un
+      // nom ne désigne personne (n°152).
+      neu: neu.map((p) => p.maId).filter(Boolean),
+      entfallen: entfallen.map((p) => p.maId).filter(Boolean),
+    },
+  }).catch(() => null);
+}

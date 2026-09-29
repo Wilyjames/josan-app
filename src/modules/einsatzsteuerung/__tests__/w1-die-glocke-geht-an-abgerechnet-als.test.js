@@ -21,9 +21,20 @@
 //  sans un mot. Aucune valeur n'est affirmée à la main : la personne
 //  effective est relue par `effektivePerson`, la même autorité que l'écran.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+
+// Le journal est la seule dépendance impure de `personen.js`. On le remplace
+// par un carnet, pour LIRE la ligne écrite plutôt que de croire qu'elle l'est.
+// Ni `logic.js` ni `woche.js` n'importent `verlauf.js` : le remplacement ne
+// touche donc rien d'autre que ce qu'on mesure.
+const carnet = vi.hoisted(() => ({ eintraege: [] }));
+vi.mock("../../../lib/verlauf.js", () => ({
+  logEreignis: (e) => { carnet.eintraege.push(e); return Promise.resolve(e); },
+}));
+
 import { effektiveZelle, weekEinsaetze } from "../../../lib/woche.js";
-import { effektivePerson, empfaengerWechsel, AKTION_EMPFAENGER_GEAENDERT } from "../personen.js";
+import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund,
+  ENTZUG_GRUND, AKTION_EMPFAENGER_GEAENDERT } from "../personen.js";
 import { zellenEntscheidung, leereZelle, leereZeile, namensListe, personDerZelle } from "../logic.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import i18n from "../../../i18n.auto.js";
@@ -260,6 +271,53 @@ describe("W1 ④ — `zellenEntscheidung` rend les deux états, et garde ses anc
     const w = empfaengerWechsel(e.zelleVorher, e.zelleNachher, SD);
     expect(w.neu.map((p) => p.maId)).toEqual(["W1-H2"]);
     expect(w.entfallen.map((p) => p.maId)).toEqual(["W1-H1"]);
+  });
+});
+
+// ------------------------------------------------------------
+describe("W1 ④bis — la trace : `empfaengerSpur` écrit la ligne, et elle seule", () => {
+  beforeEach(() => { carnet.eintraege.length = 0; });
+
+  const ORT = { woche: "2026-W40", block: 0, tag: 0, baustelle: "P-W1-MUSTER" };
+
+  it("un destinataire déplacé laisse UNE ligne, avec les noms ET les identifiants", async () => {
+    const w = empfaengerWechsel(
+      zelle({ gemeldet: "Xaver Prüfer", maId: "W1-X" }),
+      zelle({ gemeldet: "Xaver Prüfer", maId: "W1-X", abgerechnet: "Yvonne Probst", abMaId: "W1-Y" }), SD);
+    await empfaengerSpur(w, ORT);
+
+    expect(carnet.eintraege).toHaveLength(1);
+    expect(carnet.eintraege[0]).toMatchObject({
+      domaene: "plan", aktion: AKTION_EMPFAENGER_GEAENDERT, ref: "2026-W40",
+      vorher: "Xaver Prüfer", nachher: "Yvonne Probst",
+    });
+    expect(carnet.eintraege[0].details).toMatchObject({
+      woche: "2026-W40", block: 0, tag: 0, baustelle: "P-W1-MUSTER", wegen: "abgerechnet",
+      neu: ["W1-Y"], entfallen: ["W1-X"],
+    });
+  });
+
+  it("un destinataire INCHANGÉ n'écrit RIEN — le journal ne raconte pas de non-événement", async () => {
+    const w = empfaengerWechsel(
+      zelle({ gemeldet: "Xaver Prüfer", maId: "W1-X", abgerechnet: "Yvonne Probst", abMaId: "W1-Y" }),
+      zelle({ gemeldet: "Zeno Muster", maId: "W1-Z", abgerechnet: "Yvonne Probst", abMaId: "W1-Y" }), SD);
+    await empfaengerSpur(w, ORT);
+    expect(carnet.eintraege).toEqual([]);
+  });
+
+  it("« aucun » s'écrit `null`, jamais une chaîne vide (null ≠ \"\")", async () => {
+    const w = empfaengerWechsel(zelle({ gemeldet: "Xaver Prüfer", maId: "W1-X" }), zelle({}), SD);
+    await empfaengerSpur(w, ORT);
+    expect(carnet.eintraege[0].nachher).toBe(null);
+    expect(carnet.eintraege[0].vorher).toBe("Xaver Prüfer");
+  });
+
+  it("le motif du retrait vient de la colonne qui a fait basculer le destinataire", () => {
+    expect(entzugGrund({ wegen: "abgerechnet" })).toBe(ENTZUG_GRUND.abgerechnet);
+    expect(entzugGrund({ wegen: "gemeldet" })).toBe(ENTZUG_GRUND.gemeldet);
+    // Jamais un motif vide : un retrait sans motif est un retrait muet.
+    expect(entzugGrund({})).toBeTruthy();
+    expect(entzugGrund(null)).toBeTruthy();
   });
 });
 
