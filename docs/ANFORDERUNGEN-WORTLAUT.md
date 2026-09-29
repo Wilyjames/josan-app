@@ -5500,3 +5500,19 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    sur un chantier déjà doté ouvre la Kontrolle existante ou, si elle est
    figée (exportée, signée), en crée une version reliée (F4) — jamais deux
    Kontrollen vivantes pour un chantier.]
+
+« pareil pour les leistungsnachweis. c est 1 par baustelle...si le baustelle est sur plusieurs jours..c est 1 leistungsnachweis c est 1 par baustelle selon son leistungszeitraum » (29.09.2026, Wilfrid, CEO)
+
+[→ (237) UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce
+   que Wilfrid dit : comme la Kontrolle, le Leistungsnachweis est UN par
+   chantier ; un chantier de plusieurs jours n'en a qu'un, selon sa période
+   de prestation (Leistungszeitraum). Ce que je lis : la périodisation de
+   l'update 5 (une feuille par jour, ou un LN par semaine ISO, ou « par
+   Baustelle et par mois » dans les manuels de la clause 230) tombe : le
+   Nachweis couvre tout le Leistungszeitraum du chantier, en autant de
+   feuilles que ses jours demandent (dix lignes par feuille, la Sakra
+   d'abord, une ligne vide après chaque jour, un jour jamais coupé, en-tête
+   répété) ; l'en-tête Monat/Jahr porte le mois du Leistungszeitraum et,
+   s'il en traverse deux, les deux mois ; les manuels Cockpit sont corrigés
+   sur ce point ; la version signée reste figée, une correction crée une
+   version reliée (F4).]
