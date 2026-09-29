@@ -190,9 +190,15 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // 17.09.2026, ordre de Wilfrid (Gate Sweep) — douze domaines de plus, et
     // la clause gardee ici ne bouge toujours pas d'un mot : la boucle
     // ci-dessus prouve qu'aucun domaine PREEXISTANT n'a change de profil.
+    // 29.09.2026, update 17 (clause 226) — `zeitbefund` s'ajoute : la saisie
+    // des heures (presence, heures reelles, absences) quitte les cinq ecrans
+    // qui la gardaient chacun a sa facon pour une entree de matrice. La clause
+    // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
+    // qu'aucun domaine PREEXISTANT n'a change de profil — `durchfuehrung`
+    // compris, qui garde EXACTEMENT ses cinq profils.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09)")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
