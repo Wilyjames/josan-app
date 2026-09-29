@@ -5589,3 +5589,14 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    seule, qui reçoit la notification de la Schicht. Le cas qui change est
    celui des deux noms différents : la cloche quitte le gemeldet pour aller
    à l'abgerechnet.]
+
+« les noms des mitarbeiter pour tout les template ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+
+[→ (245) LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE
+   « ABGERECHNET ALS ». Leistungsnachweis, Checkliste et Baustellenkontrolle
+   (et tout document engendré depuis le plan) écrivent le nom de la personne
+   effective de la ligne : la colonne « abgerechnet als » quand elle est
+   remplie, sinon « gemeldet als » (clause 242 : vide = wie gemeldet).
+   Jamais le « gemeldet als » quand les deux noms diffèrent. Même source que
+   la cloche (clause 241 ①) : une seule fonction de personne effective pour
+   tous les documents.]
