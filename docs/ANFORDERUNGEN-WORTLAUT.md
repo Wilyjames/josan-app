@@ -5579,3 +5579,13 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    chantier et par client, fonctions). Les agents reprennent exactement où
    le plafond les a coupés (Z2, Z3, D2, D4, L1, puis les intégrations),
    avec ces quatre missions en plus.]
+
+« oui abgerechnet vide = wie gemeldet, continue » (29.09.2026, Wilfrid, CEO)
+
+[→ (242) « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la
+   convention de la maison pour la clause 241 ① : la personne effective
+   d'une ligne du plan est celle du champ « abgerechnet als » quand il est
+   rempli, sinon celle du champ « gemeldet als » ; c'est elle, et elle
+   seule, qui reçoit la notification de la Schicht. Le cas qui change est
+   celui des deux noms différents : la cloche quitte le gemeldet pour aller
+   à l'abgerechnet.]
