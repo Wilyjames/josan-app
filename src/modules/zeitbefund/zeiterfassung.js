@@ -405,6 +405,47 @@ export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
 //  la question ». Les noms viennent de `offeneNamen` (Z1), la règle vit là-bas
 //  et pas ici.
 // ------------------------------------------------------------
+export const ABSCHLUSS_OHNE_ZIEL =
+  "Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders.";
+export const ABSCHLUSS_OHNE_MONAT =
+  "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.";
+export const ABSCHLUSS_UNGEMESSEN =
+  "Noch nicht gemessen — es gibt nichts abzuschließen.";
+export const ABSCHLUSS_NOCH_OFFEN = "Noch offen";
+export const ABSCHLUSS_OHNE_RECHT = "Dieses Profil darf hier nicht schreiben";
+
+/**
+ *  LE REFUS DE LA CLÔTURE, EN UN SEUL ENDROIT ET EN QUATRE CAUSES DISTINCTES.
+ *
+ *  Il vit ici et pas dans le JSX pour une raison qui a déjà coûté : un `title`
+ *  écrit en ligne porte la moitié d'une règle, le `disabled` d'à côté en porte
+ *  l'autre, et les deux divergent au premier correctif — c'est ainsi qu'on
+ *  obtient un bouton grisé qui ne dit rien, ou un bouton vif qui refuse.
+ *  Une seule expression rend LE MOTIF ; le bouton se désactive s'il y en a un,
+ *  et l'affiche. Rendre "" veut dire « rien ne s'y oppose ».
+ *
+ *  Les quatre causes ne se confondent pas : pas de destination, pas de droit,
+ *  pas de mois, rien de mesuré — et, en dernier, les personnes qui restent.
+ *
+ *  IL REND UNE CLÉ ET DES NOMS À CÔTÉ, jamais une phrase déjà composée : une
+ *  clé qui porte un compte ou un nom ne se retrouve dans aucun dictionnaire
+ *  (S74, 05.09), et le refus resterait allemand pour quatre lecteurs sur cinq.
+ *  C'est l'écran qui traduit la clé puis accroche les noms.
+ *
+ *  @returns {{grund:string, namen:string[]}} — `grund: ""` veut dire « rien ne
+ *      s'y oppose », et c'est la seule valeur qui ouvre le bouton.
+ */
+export function abschlussSperrGrund({ hatZiel = false, darf = false, refus = "",
+  monat = "", hindernis = null } = {}) {
+  const nu = (grund) => ({ grund, namen: [] });
+  if (!hatZiel) return nu(ABSCHLUSS_OHNE_ZIEL);
+  if (!darf) return nu(clean(refus) || ABSCHLUSS_OHNE_RECHT);
+  if (!/^\d{4}-\d{2}$/.test(String(monat || "").slice(0, 7))) return nu(ABSCHLUSS_OHNE_MONAT);
+  if (!hindernis) return nu(ABSCHLUSS_UNGEMESSEN);
+  if (!hindernis.erlaubt) return { grund: ABSCHLUSS_NOCH_OFFEN, namen: hindernis.namen };
+  return nu("");
+}
+
 export function abschlussHindernis({ zeitbefunde = null, monat = "" } = {}) {
   if (zeitbefunde == null) return null;
   const m = String(monat || "").slice(0, 7);

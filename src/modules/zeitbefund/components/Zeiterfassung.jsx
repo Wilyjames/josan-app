@@ -50,7 +50,8 @@ import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
 import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
-  historieVon, abschlussHindernis, fuerNachweis, fuerLnwVorbereitung,
+  historieVon, abschlussHindernis, abschlussSperrGrund,
+  fuerNachweis, fuerLnwVorbereitung,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
 } from "../zeiterfassung.js";
 
@@ -134,6 +135,14 @@ export default function Zeiterfassung({
   const befunde = useMemo(() => {
     if (zeitbefunde != null) return zeitbefunde;
     if (!wochenListe || !wochenListe.length) return null;
+    // LES QUATRE MAGASINS TOUS MUETS, C'EST « PAS LU », PAS « RIEN ». Un
+    // magasin absent se lit `offen` par l'adaptateur — c'est juste, et c'est
+    // sa règle ②. Mais les QUATRE absents à la fois ne disent pas que la
+    // semaine est vide : ils disent que l'hôte n'a encore rien passé. Rendre
+    // une grille de « offen » sur ce silence-là serait le n°450 une seconde
+    // fois, à l'échelle d'un écran entier.
+    if (anwesen == null && ist == null && durchfuehrung == null && antraege == null)
+      return null;
     const zusatz = zusatzQ.data || null;
     const out = [];
     for (const w of wochenListe) {
@@ -308,6 +317,13 @@ export default function Zeiterfassung({
       eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true } });
     if (!p || !p.ok) return;
     const [name, art, von, bis] = String(p.text || "").split(";").map((x) => clean(x));
+    // CE QUI MANQUE SE DIT AVANT LA PORTE, ET SE NOMME. La porte refuserait
+    // elle aussi — c'est elle qui tient la règle — mais elle ne peut pas dire
+    // LAQUELLE des quatre parties a été oubliée dans une ligne saisie à la
+    // volée, et un refus qui ne nomme pas déplace la question (§5.2).
+    const fehlt = [!name && tt("Name"), !art && tt("Art"),
+      !von && tt("von"), !bis && tt("bis")].filter(Boolean);
+    if (fehlt.length) { sage(`${tt("Es fehlt")}: ${fehlt.join(", ")}`, "err"); return; }
     const e = await zeitbefundRepository.abwesenheitEintragen({ person: { name }, art,
       von, bis, akteur, rolle: drole, kanal: regel.kanal });
     if (e && e.id) merkeRuecknahme({ art: "abwesenheit", antragId: e.id,
@@ -360,6 +376,10 @@ export default function Zeiterfassung({
   //  pas une destination.
   // ------------------------------------------------------------
   const exportieren = (ziel) => {
+    if (!onExport) {
+      sage(tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben."), "err");
+      return;
+    }
     const daten = ziel === "nachweis"
       ? fuerNachweis(befunde, { monat })
       : fuerLnwVorbereitung(befunde);
@@ -368,12 +388,21 @@ export default function Zeiterfassung({
     sage(tt("Übergeben."));
   };
 
+  /** La clôture du mois. Le MOTIF du refus vient de la logique pure (quatre
+   *  causes distinctes, §5.2), et il sert au `disabled` comme au `title` : une
+   *  règle écrite deux fois finit par se contredire. On ne l'appelle jamais
+   *  sans mois — un `null` remis à l'hôte fermerait « le mois de personne ». */
+  const abschlussSperre = (() => {
+    const s = abschlussSperrGrund({ hatZiel: !!onMonatAbschliessen,
+      darf, refus, monat, hindernis: sperre });
+    if (!s.grund) return "";
+    // La clé se traduit, les NOMS s'accrochent après : une clé qui porterait
+    // les noms ne se retrouverait dans aucun dictionnaire (S74).
+    return s.namen.length ? `${tt(s.grund)}: ${s.namen.join(", ")}` : tt(s.grund);
+  })();
+
   const abschliessen = () => {
-    if (!sperre) { sage(tt("Noch nicht gemessen — es gibt nichts abzuschließen."), "err"); return; }
-    if (!sperre.erlaubt) {
-      sage(`${tt("Noch offen")}: ${sperre.namen.join(", ")}`, "err");
-      return;
-    }
+    if (abschlussSperre) { sage(abschlussSperre, "err"); return; }
     onMonatAbschliessen(sperre.monat);
   };
 
@@ -426,11 +455,7 @@ export default function Zeiterfassung({
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>
           <button type="button" className="btn-prim" data-anker="ze-abschluss"
-            disabled={!onMonatAbschliessen || !sperre || !sperre.erlaubt || !darf}
-            title={!onMonatAbschliessen ? tt("Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders.")
-              : !darf ? refus
-                : !sperre ? tt("Noch nicht gemessen — es gibt nichts abzuschließen.")
-                  : !sperre.erlaubt ? `${tt("Noch offen")}: ${sperre.namen.join(", ")}` : ""}
+            disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>
         </div>
       </header>

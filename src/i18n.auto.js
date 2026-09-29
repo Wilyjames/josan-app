@@ -8057,6 +8057,11 @@ export default {
     "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Les clarifications n'ont pas pu être lues — non mesuré, pas « aucune ».",
     "abgeschlossen": "clos",
     "Keine Klärung auf dieser Zelle.": "Aucune clarification sur cette case.",
+  // 29.09.2026 — MISSION Z2, troisième lot : deux refus nommés de plus, posés
+  // à la relecture. Un refus qui reste allemand ne se corrige pas : celui qui
+  // le lit ne sait pas ce qu'on lui demande.
+    "Es fehlt": "Il manque",
+    "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Sans mois, il n'y a rien à clore — choisir le mois.",
   },
   "en": {
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
@@ -16106,6 +16111,11 @@ export default {
     "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "The clarifications could not be read — not measured, not \"none\".",
     "abgeschlossen": "closed",
     "Keine Klärung auf dieser Zelle.": "No clarification on this cell.",
+  // 29.09.2026 — MISSION Z2, troisième lot : deux refus nommés de plus, posés
+  // à la relecture. Un refus qui reste allemand ne se corrige pas : celui qui
+  // le lit ne sait pas ce qu'on lui demande.
+    "Es fehlt": "Missing",
+    "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Without a month there is nothing to close — choose the month.",
   },
   "tr": {
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
@@ -24155,6 +24165,11 @@ export default {
     "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Açıklamalar okunamadı — ölçülmedi, “yok” değil.",
     "abgeschlossen": "kapatıldı",
     "Keine Klärung auf dieser Zelle.": "Bu hücrede açıklama yok.",
+  // 29.09.2026 — MISSION Z2, troisième lot : deux refus nommés de plus, posés
+  // à la relecture. Un refus qui reste allemand ne se corrige pas : celui qui
+  // le lit ne sait pas ce qu'on lui demande.
+    "Es fehlt": "Eksik",
+    "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Ay olmadan kapatılacak bir şey yok — ayı seçin.",
   },
   "pl": {
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
@@ -32211,6 +32226,11 @@ export default {
     "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Nie udało się odczytać wyjaśnień — nie zmierzono, nie „brak”.",
     "abgeschlossen": "zamknięte",
     "Keine Klärung auf dieser Zelle.": "Brak wyjaśnień w tej komórce.",
+  // 29.09.2026 — MISSION Z2, troisième lot : deux refus nommés de plus, posés
+  // à la relecture. Un refus qui reste allemand ne se corrige pas : celui qui
+  // le lit ne sait pas ce qu'on lui demande.
+    "Es fehlt": "Brakuje",
+    "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Bez miesiąca nie ma czego zamykać — wybierz miesiąc.",
   },
   "ro": {
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
@@ -40260,5 +40280,10 @@ export default {
     "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.": "Clarificările nu au putut fi citite — nemăsurat, nu „niciuna”.",
     "abgeschlossen": "închis",
     "Keine Klärung auf dieser Zelle.": "Nicio clarificare pe această celulă.",
+  // 29.09.2026 — MISSION Z2, troisième lot : deux refus nommés de plus, posés
+  // à la relecture. Un refus qui reste allemand ne se corrige pas : celui qui
+  // le lit ne sait pas ce qu'on lui demande.
+    "Es fehlt": "Lipsește",
+    "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Fără lună nu este nimic de închis — alegeți luna.",
   }
 };

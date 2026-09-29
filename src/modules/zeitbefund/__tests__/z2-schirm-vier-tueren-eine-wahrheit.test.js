@@ -43,7 +43,9 @@ import {
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
   SPRUNG_SCHON_QUALIFIZIERT, SPRUNG_SCHON_ERFASST, SPRUNG_OHNE_PLANZEIT,
   SPRUNG_SCHON_BEFUNDET, SPRUNG_OHNE_SCHICHT,
-  abschlussHindernis, historieVon, fuerNachweis, fuerLnwVorbereitung,
+  abschlussHindernis, abschlussSperrGrund, ABSCHLUSS_OHNE_ZIEL, ABSCHLUSS_OHNE_MONAT,
+  ABSCHLUSS_UNGEMESSEN, ABSCHLUSS_NOCH_OFFEN, ABSCHLUSS_OHNE_RECHT,
+  historieVon, fuerNachweis, fuerLnwVorbereitung,
   LNW_OHNE_IST, LNW_NICHT_FREIGEGEBEN,
 } from "../zeiterfassung.js";
 
@@ -458,6 +460,34 @@ describe("Z2 ⑦ la clôture du mois nomme les personnes encore offen", () => {
   it("un autre mois ne compte pas les journées de celui-ci", () => {
     const h = abschlussHindernis({ zeitbefunde: befunde(), monat: "2026-10" });
     expect(h).toMatchObject({ erlaubt: true, namen: [] });
+  });
+
+  it("le refus du bouton a QUATRE causes, et jamais un « non » nu", () => {
+    const ok = { hatZiel: true, darf: true, monat: "2026-09",
+      hindernis: { erlaubt: true, namen: [] } };
+    const g = (x) => abschlussSperrGrund(x).grund;
+    // ① pas de destination ② pas de droit ③ pas de mois ④ rien de mesuré
+    expect(g({ ...ok, hatZiel: false })).toBe(ABSCHLUSS_OHNE_ZIEL);
+    expect(g({ ...ok, darf: false, refus: "Profil X darf nicht" })).toBe("Profil X darf nicht");
+    expect(g({ ...ok, darf: false }), "sans texte de refus, un motif quand même")
+      .toBe(ABSCHLUSS_OHNE_RECHT);
+    expect(g({ ...ok, monat: "" })).toBe(ABSCHLUSS_OHNE_MONAT);
+    expect(g({ ...ok, monat: "2026" }), "un mois mal formé n'est pas un mois")
+      .toBe(ABSCHLUSS_OHNE_MONAT);
+    expect(g({ ...ok, hindernis: null })).toBe(ABSCHLUSS_UNGEMESSEN);
+    // ⑤ et, en dernier, les personnes — nommées À CÔTÉ de la clé, jamais
+    //   dedans : une clé qui porte un nom ne se traduit pas (S74).
+    const offen = abschlussSperrGrund({ ...ok,
+      hindernis: { erlaubt: false, namen: [NORA, SELIN] } });
+    expect(offen.grund).toBe(ABSCHLUSS_NOCH_OFFEN);
+    expect(offen.namen).toEqual([NORA, SELIN]);
+    for (const cause of [ABSCHLUSS_OHNE_ZIEL, ABSCHLUSS_OHNE_MONAT,
+      ABSCHLUSS_UNGEMESSEN, ABSCHLUSS_NOCH_OFFEN, ABSCHLUSS_OHNE_RECHT, ABSCHLUSS_OHNE_RECHT])
+      expect(cause, "aucune clé ne porte de nom ni de nombre").not.toMatch(/\d|:/);
+    // Rien ne s'y oppose : "" — et c'est la seule valeur qui ouvre le bouton.
+    expect(abschlussSperrGrund(ok)).toEqual({ grund: "", namen: [] });
+    // Un appel SANS rien ne rend jamais "" : le défaut est le refus.
+    expect(g()).toBe(ABSCHLUSS_OHNE_ZIEL);
   });
 });
 

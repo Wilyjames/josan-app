@@ -44,6 +44,8 @@ export {
   FILTER_MARKEN, FILTER_MARKE_IDS,
   SPALTEN, zellId, zellTeile, tastenZiel,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
-  abschlussHindernis, historieVon, baustelleVon,
+  abschlussHindernis, abschlussSperrGrund, historieVon, baustelleVon,
+  ABSCHLUSS_OHNE_ZIEL, ABSCHLUSS_OHNE_MONAT, ABSCHLUSS_UNGEMESSEN,
+  ABSCHLUSS_NOCH_OFFEN, ABSCHLUSS_OHNE_RECHT,
   fuerNachweis, fuerLnwVorbereitung,
 } from "./zeiterfassung.js";
