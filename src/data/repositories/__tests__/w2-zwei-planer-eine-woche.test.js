@@ -244,6 +244,30 @@ describe("W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte", () 
     expect(jetzt.blocks[1].d[2][1], "et la saisie de B est là").toBe("Tunnel Süd");
   });
 
+  it("⑥ bis la semaine FUSIONNÉE est RENDUE, et la sauvegarde suivante ne défait pas le collègue", async () => {
+    // LE PIÈGE, ET LA RAISON D'ÊTRE DE `woche` DANS LE COMPTE RENDU. Après une
+    // fusion, le magasin porte les deux saisies ; l'écran de B ne porte que la
+    // sienne. S'il garde son objet, sa PROCHAINE sauvegarde se compare à une
+    // base qui contient déjà le travail de A — et l'efface.
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].kunde = "Bahnbau Nord";
+    wb.blocks[1].days[2].kunde = "Tunnel Süd";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    const rb = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    expect(rb.woche, "la porte rend ce qu'elle a écrit").toBeTruthy();
+    expect(rb.woche.blocks[0].days[1].kunde).toBe("Bahnbau Nord");
+    // B REPOSE la semaine rendue dans son écran, puis tape encore.
+    const weiter = JSON.parse(JSON.stringify(rb.woche));
+    weiter.blocks[1].days[3].kunde = "Tunnel Süd Nacht";
+    await B.repo.writeWeekZusammengefuehrt(TAG, weiter);
+    const jetzt = w.lies(KEY);
+    expect(jetzt.blocks[0].d[1][1], "la saisie de A survit au second geste de B").toBe("Bahnbau Nord");
+    expect(jetzt.blocks[1].d[3][1]).toBe("Tunnel Süd Nacht");
+  });
+
   it("⑦ SANS BASE LUE, la porte retombe sur l'écriture d'avant — n°428 ne s'affaiblit pas", async () => {
     w.saeen(KEY, SAAT);
     const B = await sitzung();

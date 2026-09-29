@@ -676,9 +676,15 @@ const _planungRepositoryRoh = {
   //
   //  Rend, TOUJOURS, un compte rendu — jamais un `undefined` qui laisse
   //  croire que tout va bien :
-  //    { gespeichert, zusammengefuehrt, uebernommen, konflikte, hinweise }
-  //  `gespeichert:false` avec `konflikte` vide n'existe pas : ou bien la
-  //  semaine est partie, ou bien la porte a levé comme avant.
+  //    { gespeichert, zusammengefuehrt, woche, uebernommen, konflikte, hinweise }
+  //
+  //  `woche` N'EST PAS UN CONFORT, C'EST LA CONDITION DU GESTE SUIVANT.
+  //  Après une fusion, le magasin porte MA saisie ET celle du collègue ; mon
+  //  écran, lui, ne porte que la mienne. Si l'appelant garde son objet, sa
+  //  PROCHAINE sauvegarde se comparera à une base qui contient déjà le
+  //  travail du collègue — et tout ce qu'il a écrit passerait pour une
+  //  suppression de ma part. L'appelant DOIT donc reposer `woche` dans son
+  //  état dès qu'elle revient. C'est écrit ici, et le banc le mesure.
   // ------------------------------------------------------------
   async writeWeekZusammengefuehrt(tag, week) {
     // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
@@ -696,7 +702,7 @@ const _planungRepositoryRoh = {
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis) {
       await this.writeWeek(tag, week);
-      return { gespeichert: true, zusammengefuehrt: false, uebernommen: [], konflikte: [], hinweise: [] };
+      return { gespeichert: true, zusammengefuehrt: false, woche: week, uebernommen: [], konflikte: [], hinweise: [] };
     }
     return sSeriell("plan:week:" + tag, async () => {
       const server = await this.readWeek(tag);
@@ -704,7 +710,7 @@ const _planungRepositoryRoh = {
       // que consommer une version et réveiller le CAS du voisin (K1690).
       const unveraendert = gleichwertig(server, week);
       if (unveraendert) {
-        return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, uebernommen: [], konflikte: [], hinweise: [] };
+        return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
       const f = planZusammenfuehren(basis, week, server);
       try { await this.writeWeek(tag, f.ergebnis); }
@@ -722,7 +728,7 @@ const _planungRepositoryRoh = {
         } catch (e) { console.warn("[planung] Verlauf der Zusammenführung", e); }
       }
       return {
-        gespeichert: true, zusammengefuehrt: true,
+        gespeichert: true, zusammengefuehrt: true, woche: f.ergebnis,
         uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: f.hinweise,
       };
     });
@@ -774,7 +780,7 @@ const _planungRepositoryRoh = {
       domaene: "plan", aktion: "plan_konflikt_geloest", ref: tag,
       grund: grund || "meine Eingabe behalten", details: { tag, pfad, wahl: "meins" },
     });
-    return { gesetzt: true, wahl: "meins", offen: _konflikte.get(tag) };
+    return { gesetzt: true, wahl: "meins", woche: r.woche, offen: _konflikte.get(tag) };
   },
 
   // ------------------------------------------------------------
