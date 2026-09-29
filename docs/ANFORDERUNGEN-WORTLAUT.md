@@ -5485,3 +5485,18 @@ lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
    et une régénération crée une version reliée (F4). Le bouton « Akte
    anlegen » reste un rattrapage pour un chantier ancien, pas le chemin
    normal.]
+
+« pour le baustelle kontrolle c est sur knofdruck et ca erzeugen un baustellekontrolle sur un chantier...si le chantier fait plusieurs jours c est 1 par chantieret la date sera ce chantier dans son einsatzzeitraum » (29.09.2026, Wilfrid, CEO)
+
+[→ (236) LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR
+   CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que Wilfrid dit : la
+   Baustellenkontrolle n'est pas automatique (à la différence de la
+   Checkliste, clause 235) : c'est un bouton qui engendre UNE Kontrolle pour
+   un chantier ; un chantier de plusieurs jours n'en a qu'une, et sa date
+   est la période d'intervention du chantier (Einsatzzeitraum, du premier
+   au dernier jour), pas un jour. Ce que je lis pour l'update 4 : la portée
+   n'est plus « une Schicht ou une visite » mais LE CHANTIER (la grappe de
+   l'AKTE) ; la case date du gabarit porte « du … au … » ; un second appui
+   sur un chantier déjà doté ouvre la Kontrolle existante ou, si elle est
+   figée (exportée, signée), en crée une version reliée (F4) — jamais deux
+   Kontrollen vivantes pour un chantier.]
