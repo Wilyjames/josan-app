@@ -33,12 +33,17 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
-// Les champs libres sont des `StabilesFeld` : ils s'écrivent à chaque frappe
-// dans les Stammdaten, et le magasin RENVOIE sa valeur. Sans ce champ, l'écho
-// différé du temps réel ramènerait une version antérieure aux dernières
-// lettres — c'est le défaut du 24.07 (« les ecriture beugent »), et il ne
-// dépend pas de l'écran qui l'a subi le premier.
-import StabilesFeld from "../../../components/StabilesFeld.jsx";
+// Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
+// sans cette garde l'écho différé du temps réel ramènerait une version
+// antérieure aux dernières lettres — c'est le défaut du 24.07 (« les ecriture
+// beugent »), et il ne dépend pas de l'écran qui l'a subi le premier.
+//
+// Wortlaut 249 (29.09.2026) : le `StabilesFeld` gardait bien le texte, mais la
+// porte jugeait — et PARLAIT — à chaque touche. Le `GeduldigesFeld` tient la
+// règle du 24.07 ET attend la fin du mot pour juger, une seule fois, en disant
+// pourquoi. Il remplace ici les trois champs libres de l'écran.
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import { vorschlaegeFiltern } from "../../../lib/feldVorschlaege.js";
 // Le champ de date de la maison : un champ de date natif nu affiche
 // « tt.mm.jjjj » à l'ouvrier (garde agenten-datumfeld).
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -121,6 +126,34 @@ export default function KundenStammdaten({
     speichern(r.kunde);
   };
 
+  // ============================================================
+  //  WORTLAUT 249 (29.09.2026) — LES TROIS CHAMPS LIBRES DE CET ÉCRAN
+  //  PARLAIENT À CHAQUE TOUCHE.
+  //
+  //  MESURE (lecture de source, banc wortlaut-249) : `onChange` appelait
+  //  `feldSetzen` / `codeSetzen`, donc `speichern`, donc un toast
+  //  « ✓ Kunde · Kundenstammdaten gespeichert » PAR LETTRE — quinze bulles
+  //  pour « Version 2026-3 » — et, pour la case de code, un refus réaffiché
+  //  à chaque caractère.
+  //
+  //  LES PORTES NE BOUGENT PAS : `kundeSetzen` et `rollenCodeSetzen` jugent
+  //  exactement ce qu'elles jugeaient. Elles sont seulement appelées PURES
+  //  d'abord, pour rendre le motif, puis une seule fois pour écrire — à la
+  //  sortie du champ, sur Entrée, ou au choix dans la liste.
+  // ============================================================
+  const feldUrteil = (feld, wert) => {
+    if (!fiche) return "";
+    const r = kundeSetzen(liste, { ...fiche, [feld]: wert });
+    if (!r || !r.refus) return "";
+    return r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : (r.refus.text || "");
+  };
+  const codeUrteil = (josanCode, buchstabe) => {
+    if (!fiche) return "";
+    const r = rollenCodeSetzen(fiche, josanCode, buchstabe);
+    if (!r || !r.refus) return "";
+    return r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : (r.refus.text || "");
+  };
+
   const tabelle = useMemo(() => (fiche ? rollenTabelle(fiche) : []), [fiche]);
   const offeneCodes = useMemo(() => (fiche ? offeneRollenCodes(fiche) : []), [fiche]);
   const per = fiche ? periodizitaetFuer(fiche) : null;
@@ -181,9 +214,19 @@ export default function KundenStammdaten({
         <div className="kst-neu" data-anker="kunden.neu">
           <label className="kst-feld">
             <span>{tt("Neuer Kunde")}</span>
+            {/* Wortlaut 249, seconde moitié de la phrase : « et que ca propose
+                le dit nom sur sa liste deroulante ». Ce champ ne criait pas
+                (sa porte est au bouton « Anlegen », pas au `onChange`) — mais
+                il ne proposait rien non plus, et `kundeAnlegenPruefen` refuse
+                un nom déjà pris. Voir le nom APPARAÎTRE pendant la frappe vaut
+                mieux que l'apprendre après coup. */}
             <input value={neuerName} onChange={(e) => setNeuerName(e.target.value)}
+              list="kst-bekannte-namen"
               placeholder={tt("Name des Auftraggebers")}
               data-anker="kunden.neu-name" data-testid="kst-neu-name" />
+            <datalist id="kst-bekannte-namen">
+              {vorschlaegeFiltern(namen, neuerName).map((n) => <option key={n} value={n} />)}
+            </datalist>
           </label>
           <button className="btn-ghost" type="button" onClick={anlegen}
             data-anker="kunden.neu-anlegen" data-testid="kst-neu-ok"
@@ -215,9 +258,11 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <StabilesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={ohneRecht}
-                placeholder={tt("zu ergänzen")} data-anker="kunden.version" data-testid="kst-version"
-                onChange={(e) => feldSetzen("vorlageVersion", e.target.value)} />
+              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
+                placeholder={tt("zu ergänzen")} data-testid="kst-version"
+                ankerName="kunden.version"
+                pruefen={(v) => feldUrteil("vorlageVersion", v)}
+                onCommit={(v) => feldSetzen("vorlageVersion", v)} />
             </label>
 
             <label className="kst-feld">
@@ -292,11 +337,12 @@ export default function KundenStammdaten({
                         {z.verboten
                           ? <span className="kst-verboten">{tt("verboten")}</span>
                           : darfSchreiben
-                            ? <StabilesFeld className="kst-code-feld" maxLength={3}
+                            ? <GeduldigesFeld className="kst-code-feld" maxLength={3}
                               value={z.quelle === "kunde" ? z.code : ""}
                               placeholder={z.quelle === "muster" ? tt("aus dem Muster") : tt("Buchstabe")}
-                              onChange={(e) => codeSetzen(z.josanCode, e.target.value)}
-                              data-anker="kunden.code-feld"
+                              ankerName="kunden.code-feld"
+                              pruefen={(v) => codeUrteil(z.josanCode, v)}
+                              onCommit={(v) => codeSetzen(z.josanCode, v)}
                               data-testid={"kst-code-feld-" + z.josanCode} />
                             /* 29.09.2026 · P2 — UN TIRET MUET N'EST PAS UNE
                                VALEUR. Sans droit d'écriture et sans source
@@ -314,10 +360,11 @@ export default function KundenStammdaten({
 
           <label className="kst-feld kst-breit">
             <span>{tt("Bemerkung")}</span>
-            <StabilesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
-              title={ohneRecht}
-              placeholder={tt("zu ergänzen")} data-anker="kunden.bemerkung" data-testid="kst-bemerkung"
-              onChange={(e) => feldSetzen("bemerkung", e.target.value)} />
+            <GeduldigesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
+              placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
+              ankerName="kunden.bemerkung"
+              pruefen={(v) => feldUrteil("bemerkung", v)}
+              onCommit={(v) => feldSetzen("bemerkung", v)} />
           </label>
         </div>}
     </div>
