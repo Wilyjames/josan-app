@@ -35,6 +35,16 @@ Un compteur d'heures par code : `100 150 175 200 | 225 250 275 300 | 325 350 375
 Ce damier est la somme des lignes du tableau journalier : chaque heure du mois
 tombe dans EXACTEMENT un compteur (un code de fonction OU une catégorie).
 
+**29.09.2026, Wortlaut 229.** Les fonctions ajoutées dans la maison
+(Stammdaten › Funktionen, par exemple `450 FLAPO`, `301`, `376`, `326`) ont
+leur case au damier et leur ligne au panneau Lohnkosten TOUJOURS, comme les
+treize codes officiels, à zéro comme à dix heures. Le gabarit vierge se
+télécharge depuis l'onglet Nachweis (« Leere Vorlage (PDF) ») : la même page,
+sans valeurs, avec toutes les fonctions actives. Une double fonction se
+décompte selon la PREMIÈRE (« SAS/BE » comme `300 SAS`) ; un code de
+combinaison (`302 SAS/BE`) n'a pas de taux propre et se décompte comme sa
+première fonction ; la colonne `als` garde les deux fonctions.
+
 ## 3. Le tableau journalier (corps, page entière)
 
 Une ligne par jour travaillé (ou par Schicht si plusieurs le même jour) :

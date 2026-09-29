@@ -30,7 +30,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js";
 import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
-import { funktionsCode, funktionsLabel, funktionAnzeige, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 
 export const NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 };
@@ -276,11 +276,16 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
     const { e: eff } = istEinsatz(e, (ist || {})[e.id]);
-    const code = funktionsCode(e.funktion);
+    // 29.09.2026 — WORTLAUT 229 : le code sous lequel la paie compte est celui
+    // de la PREMIÈRE fonction, quelle que soit l'écriture (« 300 SAS »,
+    // « 300 SAS / 250 BE », « SAS/BE », « 302 SAS/BE ») : `abrechnungsCode`.
+    const code = abrechnungsCode(e.funktion);
     // 17.09.2026 (Zweitfunktion) : la colonne « als » écrit les DEUX fonctions,
     // « 300 SAS / 250 BE » ; les heures et le Zusatz se comptent sous `code`,
     // la première — décision de Wilfrid : « la première pour le Lohn ».
-    const zweitCode = funktionsCode(e.zweitfunktion);
+    // Une écriture d'un seul trait (« SAS/BE », « 302 SAS/BE ») porte sa
+    // seconde fonction en elle : elle se lit par `funktionenTeilen`.
+    const zweitCode = funktionsCode(e.zweitfunktion) || funktionsCode(funktionenTeilen(e.funktion).zweitfunktion);
     const als = funktionAnzeige(code ? funktionsLabel(code) : "",
       zweitCode && zweitCode !== code ? funktionsLabel(zweitCode) : "");
     // n°233 : le Stundenzettel lisait `e.wirk.zuschl` — toujours faux pour un

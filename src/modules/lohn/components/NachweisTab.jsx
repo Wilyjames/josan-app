@@ -274,6 +274,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
           {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
+          {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
+              avec une case et une ligne pour chaque fonction active — les
+              treize officielles et celles que la maison a ajoutées. */}
+          <button className="btn-ghost sm no-print" title={tt("Die leere Vorlage — dieselbe Seite, ohne Werte, mit allen aktiven Funktionen")}
+            onClick={async () => {
+              try { const { nachweisLeereVorlagePdf } = await import("../nachweisPdf.js");
+                await nachweisLeereVorlagePdf({});
+                toast && toast(tt("PDF erzeugt ✓"));
+              } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
+            }}>⬇ {tt("Leere Vorlage (PDF)")}</button>
         </div>
         <div className="sec-b">
           <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
