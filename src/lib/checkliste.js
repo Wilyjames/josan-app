@@ -490,7 +490,7 @@ export function personalAnlage(bund) {
 export function einsatzDetails(bund) {
   const out = [];
   for (const a of (bund && bund.ansprech) || []) out.push({ bezug: "Ansprechpartner", angabe: a, datum: null });
-  for (const m of (bund && bund.material) || []) {
+  for (const m of geplantesMaterial(bund)) {
     if (!txt(m.name)) continue;
     const menge = [txt(m.menge), txt(m.einheit)].filter(Boolean).join(" ");
     out.push({ bezug: "Material / Leistung", angabe: [menge, txt(m.name)].filter(Boolean).join(" "), datum: m.dd || null });
@@ -511,6 +511,25 @@ export function einsatzDetails(bund) {
 // deux ensembles pleins d'`undefined` : aucun article n'était plus de la
 // maison, et le Sh2 du chantier tombait chez l'entreprise étrangère. Mesuré
 // par le banc d'unité avant d'avoir atteint un écran.
+/**
+ *  LES LIGNES DE PLAN QUI COMPTENT ENCORE.
+ *
+ *  Le volet du Postfach rend AUSSI les positions des jours où personne n'est
+ *  allé : il ne cache pas la ligne, il la marque `ohneAusgang` et écrit le mot
+ *  brut du jour à la place du statut (n°259 — « le dossier ne tait plus
+ *  l'annulation »). C'est juste POUR UN DOSSIER, et faux pour un SOLL :
+ *  personne sur le chantier, donc rien ne sort du Lager, donc rien n'était dû.
+ *  Sans cette porte, 600 m de FA d'un jour annulé seraient réclamés au
+ *  Lagerist sur la feuille de contrôle.
+ *
+ *  La règle n'est pas réécrite ici : c'est `keinMaterialAusgang(dayStatus)`
+ *  que le volet a déjà appliquée, et qui gouverne déjà quatre autres lecteurs
+ *  (Wochenbilanz, `stornoMaterial`, la pré-saisie d'Ausgabe, la liste de
+ *  pénurie). On lit son verdict, on n'en fabrique pas un second.
+ */
+export const geplantesMaterial = (bund) =>
+  ((bund && bund.material) || []).filter((m) => m && !m.ohneAusgang);
+
 const KATALOG_IDS = new Set(MATERIAL_STAMMDATEN.map((a) => txt(a.id)).filter(Boolean));
 const KATALOG_NAMEN = new Set(MATERIAL_STAMMDATEN.map((a) => norm(a.name)).filter(Boolean));
 
@@ -703,7 +722,7 @@ function sektionATabellen(bund, matNachSorte, offen) {
     offen.push(manko("a4", `Weiteres Material: ${name}`, false,
       "Die Vorlage hat nur zwei freie Materialzeilen (A.4.4, A.4.5); diese Position passt nicht mehr hinein."));
   }
-  if (bund.material.some((m) => norm(m.artikelId).startsWith("std-lf") || /lf-signal/.test(norm(m.name)))) {
+  if (geplantesMaterial(bund).some((m) => norm(m.artikelId).startsWith("std-lf") || /lf-signal/.test(norm(m.name)))) {
     offen.push(manko("a4", "A.4.2 LA", false,
       "Lf-Signalisierung ist im Plan vorhanden; ob « LA » dasselbe meint, ist nicht bestätigt (Disposition)."));
   }
@@ -788,7 +807,7 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
   // pas encore une position : elle ne se range nulle part.
   const matNachSorte = { A: new Map(), B: new Map() };
   const unsicher = [];
-  for (const m of bund.material || []) {
+  for (const m of geplantesMaterial(bund)) {
     if (!txt(m.name)) continue;
     const { sektion, sicher } = materialSektion(m, bund.eigentum);
     const sorte = materialSorte(m);

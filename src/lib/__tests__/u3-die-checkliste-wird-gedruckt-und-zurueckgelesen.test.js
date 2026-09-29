@@ -235,6 +235,44 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     expect(lu.text).toContain("07:00 - 19:00");
   });
 
+  it("l'annexe s'ÉTEND : soixante personnes, aucune coupée, l'en-tête répété", async () => {
+    // « sans coupe au nombre de lignes imprimées » (update 3). La vraie
+    // question n'est pas « combien de lignes tient une page » mais « quelqu'un
+    // disparaît-il ». Soixante est volontairement AU-DELÀ du réel : à vingt,
+    // l'annexe tenait encore sur une page et l'assertion sur l'en-tête répété
+    // ne mesurait rien — un banc vert qui n'avait rien prouvé.
+    const viele = Array.from({ length: 60 }, (_, i) => ({
+      name: `Muster ${String(i + 1).padStart(2, "0")}`, funktion: "200 ARB", zweit: "",
+    }));
+    const b = emptyBlock();
+    b.addr = "Musterweg 1, 99999 Musterstadt";
+    for (const d of [0, 1, 2, 3, 4]) {
+      b.titles[d] = "Musterstrecke Breit";
+      b.days[d] = { ...b.days[d], uhrzeit: "07:00-19:00", kunde: KUNDE, anr: "A-MUSTER-20" };
+    }
+    b.pers = viele.map((p) => person(p, [0, 1, 2, 3, 4]));
+    const w = { tag: "14.09-20.09.26", monday: new Date(2026, 8, 14).toISOString(), blocks: [b] };
+    const bund = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
+    const e = checklisteEntwurf(bund, { akte: "AKTE-2026-0020" });
+    expect(e.tabellen.personal.length, "soixante lignes dans le modèle").toBe(60);
+
+    const dok = neuesDokument({ id: "dok-u3-20", vorlage: e.vorlage, vorlageVersion: e.vorlageVersion,
+      akte: e.akte, felder: e.felder, tabellen: e.tabellen, zuErgaenzen: e.zuErgaenzen,
+      jetzt: "2026-09-29T08:00:00.000Z" });
+    const gabarit = checklisteGabarit(e.jahr);
+    const plan = await messeDokumentPdf(gabarit, dok);
+    expect(plan.ueberlaeufe, "rien ne déborde non plus à soixante").toEqual([]);
+    // L'en-tête du tableau SUIT ses lignes quand elles changent de page.
+    const wiederholt = plan.bloecke.filter((x) => x.art === "tabelleKopf" && x.wiederholt);
+    expect(wiederholt.length, "l'en-tête n'est pas répété — des lignes flottent sans colonnes")
+      .toBeGreaterThan(0);
+
+    const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
+    for (const p of viele) expect(lu.text, p.name).toContain(p.name);
+    expect(lu.text).toContain("200 ARB (60)");
+    expect(lu.text).toContain("14.09. - 18.09.");
+  });
+
   it("le pied porte la version SUIVIE — le PDF vierge, jamais le DOCX", async () => {
     const { gabarit, dok } = dossier();
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));

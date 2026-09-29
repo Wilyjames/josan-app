@@ -178,6 +178,25 @@ describe("U3 · le matériel : quelle ligne du gabarit, et quelle section", () =
     expect(r.sicher, "un rangement non prouvé se dit non prouvé").toBe(false);
   });
 
+  it("le matériel d'un jour ANNULÉ ne se réclame pas au Lagerist (n°116)", () => {
+    // Le volet du Postfach garde la ligne visible et la marque `ohneAusgang` :
+    // c'est juste pour un dossier, et faux pour un SOLL. Personne sur le
+    // chantier, donc rien ne sort du Lager, donc rien n'était dû.
+    const w = woche("07.09-13.09.26", new Date(2026, 8, 7).toISOString(), [0, 1],
+      { mat: [{ tag: 0, name: "FA Normal", artikelId: "std-fa-normal", menge: "600", einheit: "m" },
+        { tag: 1, name: "SH2 Scheibe", artikelId: "std-sh2-scheibe", menge: "6", einheit: "Stk" }] });
+    w.blocks[0].days[0].status = "Storniert";
+    const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
+    expect(b.material.length, "le dossier garde les deux lignes — il ne tait pas l'annulation").toBe(2);
+    const e = checklisteEntwurf(b, { akte: "AKTE-2026-0003" });
+    expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll,
+      "les 600 m du jour annulé ne sont pas réclamés").toBeNull();
+    expect(e.tabellen.a4.find((z) => z.nr === "A.4.4").soll,
+      "le jour qui a eu lieu, lui, compte").toBe("6 Stk");
+    expect(e.tabellen.einsatzdetails.some((d) => String(d.angabe).includes("FA Normal")),
+      "et la ligne annulée n'entre pas non plus aux détails").toBe(false);
+  });
+
   it("un SOLL absent vaut NULL, jamais zéro — et deux unités ne s'additionnent pas", () => {
     expect(sollText([]), "rien de prévu ≠ zéro prévu").toBeNull();
     expect(sollText([{ menge: "600", einheit: "m" }, { menge: "6", einheit: "Stk" }]))
