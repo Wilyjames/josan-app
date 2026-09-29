@@ -42,7 +42,10 @@
 //    `e.anker` de la file. Ce fichier n'en porte que la forme (`zielMitAnker`
 //    vit chez D4, `koordination/sichten.js`).
 //
-//  ⑤ SUR TÉLÉPHONE, QUATRE ENTRÉES PLUS « MEHR » → `mobbarAnsichten`.
+//  ⑤ SUR TÉLÉPHONE, QUATRE ENTRÉES PLUS « MEHR » → `mobbarAnsichten`. Le
+//    rendu de cette barre suit le Wortlaut 228 (« le rendu premium, pour tout
+//    ce qui est livré ») : la pièce vient des jetons de P0, les cibles font
+//    44 px, la zone sûre est comprise, et rien n'apparaît sur ordinateur.
 //
 //  ⑥ LES LIBELLÉS NOMMENT UN OBJET, SANS PARENTHÈSE D'EXPLICATION →
 //    `ohneKlammer`. La parenthèse n'est pas jetée : elle devient l'infobulle.

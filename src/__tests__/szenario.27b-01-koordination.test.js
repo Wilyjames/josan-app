@@ -200,8 +200,13 @@ describe("C · les 7 statuts de la mission", () => {
       // neuvième statut, `unzureichend`, s'écrit comme les huit autres, mais
       // JAMAIS sans dire ce qu'il reste à compléter (« avec les choses à
       // compléter »). Le refus de la porte est épinglé juste en dessous.
+      // 30.09.2026 · D5 — et `blockiert` s'écrit comme les huit autres, mais
+      // JAMAIS sans son motif (règle de D2, `todo/aufgabe.js` : « Ohne Grund
+      // wird keine Aufgabe blockiert »). C'est le BANC qui passe le motif : la
+      // garde ne s'affaiblit pas pour lui faire place.
       const u = await repo.todoStatus({ id: t.id, status: s,
-        ...(s === "unzureichend" ? { nachbesserung: "Beleg fehlt" } : {}) });
+        ...(s === "unzureichend" ? { nachbesserung: "Beleg fehlt" } : {}),
+        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}) });
       expect(u.status).toBe(s);
     }
   });

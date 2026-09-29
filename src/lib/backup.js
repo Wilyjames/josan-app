@@ -171,6 +171,16 @@ export const ZUSATZ_BACKUP_KEYS = [
   // une présence sans auteur ne se conteste pas, et une correction sans
   // catégorie ne se relit pas six mois plus tard.
   "state:zeitbefunde",
+  // 30.09.2026 · D5 — LE REGISTRE DES RELANCES DE TÂCHES (F6, D2 :
+  // `modules/todo/repository.js`). Il ne porte aucune tâche : il porte ce qui
+  // a DÉJÀ été relancé, une ligne par tâche et par jour, et c'est la seule
+  // chose qui empêche une relance de repartir à chaque ouverture d'écran.
+  // Perdre cette clé, ce serait rendre toutes les relances neuves d'un coup :
+  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de
+  // toutes ses tâches en retard. Elle rejoint donc la sauvegarde — et la
+  // sauvegarde SEULE : un Werksreset a le droit de repartir de zéro, puisque
+  // les tâches, elles, partent avec lui.
+  "state:aufgabenerinnerung",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",

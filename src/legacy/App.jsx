@@ -3409,15 +3409,30 @@ function Dispo(props){
   // ============================================================
   const[menueGeraet,setMenueGeraet]=useState(()=>menueAnsichtNorm(lokalesMenue()));
   const menueSetzen=(m)=>{const n=menueAnsichtNorm(m);setMenueGeraet(n);lokalesMenueSchreiben(n);};
-  // Le journal n'est lu qu'une fois par session de menu, et il est lu comme
-  // tout le reste : `undefined` tant que la porte n'a pas répondu, et alors la
-  // mesure n'a PAS eu lieu — l'ordre du code tient, sans qu'on prétende
-  // l'avoir mesuré.
-  const verlaufQ=useQuery({queryKey:["verlauf","menue-nutzung"],queryFn:()=>verlaufListe(),
-    staleTime:5*60*1000});
-  const nutzung=useMemo(()=>(verlaufQ.data===undefined
+  // ------------------------------------------------------------
+  //  LE JOURNAL SE LIT À L'OUVERTURE DU MENU, ET PAS PAR LE CACHE.
+  //
+  //  Ce n'est pas un détail d'outillage. Le cache de la maison a une règle
+  //  (n°39) : toute racine interrogée doit avoir une invalidation CIBLÉE,
+  //  sinon l'écran attend le balayage des quinze secondes et personne ne le
+  //  sait. Le journal n'a pas d'écrivain unique à qui accrocher cette
+  //  invalidation — chaque module y écrit ses propres actes — et en inventer
+  //  une qui ne serait rappelée nulle part aurait été la forme la plus
+  //  discrète du faux vert : une racine « invalidable » que rien n'invalide.
+  //
+  //  L'usage se mesure donc À LA MAIN, au SEUL moment où l'ordre des groupes
+  //  compte : quand le menu s'ouvre. `null` tant que le journal n'a pas
+  //  répondu — et `null` n'est pas « aucun acte » : c'est « pas encore lu »,
+  //  et l'ordre du code tient sans qu'on prétende l'avoir mesuré.
+  // ------------------------------------------------------------
+  const[verlaufFuerMenue,setVerlaufFuerMenue]=useState(null);
+  useEffect(()=>{let lebt=true;
+    verlaufListe().then(l=>{if(lebt)setVerlaufFuerMenue(Array.isArray(l)?l:[]);})
+      .catch(e=>{console.warn("[menue] Verlauf",e);});
+    return()=>{lebt=false;};},[menuOpen,drole]);
+  const nutzung=useMemo(()=>(verlaufFuerMenue===null
     ?{gemessen:false,jeAnsicht:{}}
-    :nutzungJeAnsicht(verlaufQ.data,drole)),[verlaufQ.data,drole]);
+    :nutzungJeAnsicht(verlaufFuerMenue,drole)),[verlaufFuerMenue,drole]);
   /** Le menu du profil, ordonné. `NAV` (l'ordre du code) n'est pas touché :
    *  il reste la référence, et `NAVS` est ce que l'écran rend. */
   //  `NAV` est un tableau NEUF à chaque rendu (il se construit plus haut), donc
