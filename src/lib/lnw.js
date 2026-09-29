@@ -73,6 +73,9 @@
 import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
 import { parseHM } from "./format.js";
 import { istEinsatz, pauseMinFor } from "./lohn.js";
+// Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
+// ce fichier reste sans I/O, comme son en-tête le promet.
+import { karteOder } from "../modules/zeitbefund/leser.js";
 import { funktionsCode } from "./funktionen.js";
 import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
 import {
@@ -258,11 +261,17 @@ export function endeDatum(datum, von, bis) {
  *   · `offen` est la liste « zu ergänzen » que cette ligne ajoute au document ;
  *   · `blockiert` dit que la feuille ne peut pas partir tant que c'est là.
  */
-export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null } = {}) {
+export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
+  befund = null } = {}) {
   const e = einsatz || {};
   const datum = txt(e.datum);
   const offen = [];
-  const istRec = ist && typeof ist === "object" ? ist[e.id] : undefined;
+  // 29.09.2026 · Z3, clause 226 — la feuille pose sa question au Zeitbefund.
+  // `ist[e.id]` était la quatrième graphie de la même clé dans le dépôt ;
+  // c'est `zeitbefund/adapter.js#eKey` qui en est l'autorité depuis l'update
+  // 17, et elle seule (n°323 : deux fabricants d'une clé finissent toujours
+  // par diverger).
+  const istRec = karteOder(befund, { ist }).istFuer(e);
   const { e: eff, ist: istTranche } = istEinsatz(e, istRec);
 
   // — les heures —

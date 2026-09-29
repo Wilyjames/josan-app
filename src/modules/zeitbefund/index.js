@@ -20,7 +20,14 @@ export {
   wasFehlt, offeneNamen,
 } from "./logic.js";
 
-export { zeitbefundAus, zurueckInAlteSchluessel, zeitbefundFinden, eKey } from "./adapter.js";
+export { zeitbefundAus, zeitbefundFuerEinsatz, istBrancheVon,
+  zurueckInAlteSchluessel, zeitbefundFinden, eKey,
+  antragInKraft, antragDecktTag, antragFuerTag } from "./adapter.js";
+
+// Z3 — la porte de LECTURE des consommateurs (paie, Nachweis, LNW, Klärung,
+// clôture). Aucun d'eux n'indexe plus `state:ist` ni `state:anwesen` : ils
+// posent la question à une carte.
+export { befundKarte, karteOder, tagIsoVon, MAGAZINE } from "./leser.js";
 
 export { zeitbefundRepository, ALTE_LESER, spiegelNoetig } from "./repository.js";
 

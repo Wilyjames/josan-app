@@ -11,6 +11,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
+// Z3 (clause 226) — la porte de lecture du Zeitbefund, pure.
+import { karteOder } from "../zeitbefund/leser.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -249,7 +251,15 @@ export function abschlussUebersicht(schichten = []) {
  *  `durchgefuehrt` répond à SA question : reste-t-il une ligne non constatée ?
  *  `statusGesetzt` garde la sienne : le statut du jour est-il posé ?
  *  `zeitenErfasst` garde la sienne : le RÉEL a-t-il été saisi ? */
-export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten = {}) {
+export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten = {},
+  { befund = null } = {}) {
+  // 29.09.2026 · Z3, clause 226 — la clôture pose sa question au Zeitbefund.
+  // Cette ligne indexait `state:ist` à la main, comme quatre autres endroits
+  // du dépôt, chacun avec sa propre écriture de la même clé — le piège exact
+  // du n°323. Le troisième argument reste, et reste à sa place :
+  // c'est `DurchfuehrungBoard.jsx` qui le passe, et Z3 ne touche pas aux
+  // composants. Ce qui change, c'est QUI sait où la réponse est rangée.
+  const karte = karteOder(befund, { ist: istZeiten });
   const je = new Map();
   const offen = new Map();
   for (const z of liste || []) {
@@ -259,7 +269,7 @@ export function abschlussDatenJeSchicht(liste, statusVon = () => "", istZeiten =
     if (!je.has(k)) je.set(k, { z0: z, personen: 0, mitZeit: 0 });
     const g = je.get(k);
     g.personen += 1;
-    const rec = (istZeiten || {})[z.id];
+    const rec = karte.istFuer(z);
     if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;
   }
   return [...je.entries()].map(([k, { z0, personen, mitZeit }]) => {
