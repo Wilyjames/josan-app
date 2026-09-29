@@ -115,6 +115,16 @@ export const DOKUMENT_REFUS = {
   eingefroren:           "Unterschriebene und archivierte Dokumente werden nicht überschrieben",
   unbekannte_schicht:    "Unbekannte Wahrheitsschicht",
   kein_feldname:         "Ohne Feldnamen",
+  // Le refus de DROIT a son propre code : le confondre avec « eingefroren »
+  // dirait à un profil sans droit que le document est clos, ce qui est faux et
+  // l'enverrait chercher une version neuve au lieu d'une autorisation. Le
+  // message exact de la matrice (`torwache.js`, qui nomme le rôle et le
+  // domaine) voyage à côté, dans `grund` : il est fabriqué à l'exécution et ne
+  // peut donc pas être traduit d'avance, alors que cette phrase-ci l'est.
+  keine_berechtigung:    "Keine Berechtigung für dieses Dokument",
+  // Le document demandé n'est pas dans le magasin : ce n'est ni un droit ni un
+  // état, c'est une référence qui ne pointe sur rien.
+  unbekanntes_dokument:  "Dieses Dokument gibt es nicht",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */

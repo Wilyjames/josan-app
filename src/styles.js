@@ -7996,7 +7996,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dka-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
 .dka-zeile{display:flex;gap:8px;align-items:baseline;min-width:0;border-bottom:1px solid ${C.lineSoft};padding:4px 0}
 .dka-label{flex:0 0 42%;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
-.dka-wert{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-size:var(--fs-md);color:${C.ink}}
+/* « break-word » et NON « anywhere » (banc « un mot ne se coupe pas en deux »,
+   13.09) : « anywhere » ramene la largeur minimale de la boite a UN caractere,
+   et une valeur de document porte des MOTS — un nom de chantier, un Kunde,
+   une periode. Le premier jet de ce bloc ecrivait « anywhere » et le garde l'a
+   vu. « break-word » autorise la meme coupure de secours mais garde la largeur
+   du plus long mot : « Musterfeld » ne descend pas en colonne de lettres.
+   ET AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer. Ce meme
+   commentaire l'a fait une fois, a 07 h 27, et vingt-et-un ecrans sont tombes
+   d'un coup — dont dix-huit qui n'ont rien a voir avec cette livraison. */
+.dka-wert{flex:1 1 auto;min-width:0;overflow-wrap:break-word;font-size:var(--fs-md);color:${C.ink}}
 .dka-wert.offen{color:${C.amber};font-style:italic}
 .dka-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
 .dka-liste li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md);

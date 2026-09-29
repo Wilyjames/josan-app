@@ -160,8 +160,12 @@ describe("F4 écran ③ · le téléphone (≤ 430 px) et le bureau", () => {
     // Le tableau de l'aperçu vit BIEN dans ce cadre — sinon la règle ne
     // matcherait rien et la page entière déborderait au téléphone.
     expect(JSX).toMatch(/<div className="dka-tab-wrap">\s*<table className="dka-tab">/);
-    // Les valeurs longues se replient plutôt que de pousser la colonne.
-    expect(css).toMatch(/\.dka-wert\{[^}]*overflow-wrap:anywhere/);
+    // Les valeurs longues se replient plutôt que de pousser la colonne — mais
+    // en `break-word`, jamais en `anywhere` : le banc « un mot ne se coupe pas
+    // en deux » (13.09) tient une liste FERMÉE des douze règles autorisées à
+    // couper partout, et une valeur de document porte des mots.
+    expect(css).toMatch(/\.dka-wert\{[^}]*overflow-wrap:break-word/);
+    expect(css).not.toMatch(/\.dka-wert\{[^}]*overflow-wrap:anywhere/);
   });
 
   it("sous 430 px, les boutons prennent toute la largeur (pas de rangée coupée)", () => {

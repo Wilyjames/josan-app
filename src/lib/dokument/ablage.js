@@ -141,7 +141,7 @@ const _ablageRoh = {
   async entwurfAnlegen({ vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
     zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null } = {}) {
     const nein = wache("entwurfAnlegen");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
     const jetzt = new Date().toISOString();
     const dok = neuesDokument({
@@ -159,7 +159,7 @@ const _ablageRoh = {
    *  pas (F4). */
   async speichern(dokument) {
     const nein = wache("speichern");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const d = normDokument(dokument);
     if (!d || !d.id) return { refus: refus("kein_feldname") };
     const liste = await lies();
@@ -176,10 +176,10 @@ const _ablageRoh = {
   /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
   async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
     const nein = wache("versionAnlegen");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
     const alt = liste.find((d) => d.id === String(id || "").trim());
-    if (!alt) return { refus: refus("kein_feldname") };
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const jetzt = new Date().toISOString();
     const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
     if (r.refus) return r;
@@ -192,10 +192,10 @@ const _ablageRoh = {
   /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran. */
   async zustand(id, nach, { grund = "", von = null } = {}) {
     const nein = wache("zustand");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
     const alt = liste.find((d) => d.id === String(id || "").trim());
-    if (!alt) return { refus: refus("kein_feldname") };
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const r = zustandSetzen(alt, nach, { jetzt: new Date().toISOString(), von, grund });
     if (r.refus) return r;
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
@@ -214,10 +214,10 @@ const _ablageRoh = {
    */
   async rueckgabe(id, { datei, woche = "", version = null, von = null } = {}) {
     const nein = wache("rueckgabe");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
     const alt = liste.find((d) => d.id === String(id || "").trim());
-    if (!alt) return { refus: refus("kein_feldname") };
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!datei || !datei.data) return { refus: refus("keine_unterschrift_ohne_rueckgabe") };
     const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von };
     // Le rapprochement est jugé AVANT que l'octet parte au magasin : un
@@ -245,10 +245,10 @@ const _ablageRoh = {
    */
   async exportieren(id, gabarit, { von = null } = {}) {
     const nein = wache("exportieren");
-    if (nein) return { refus: refus("eingefroren", { grund: nein }) };
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
-    if (!dok) return { refus: refus("kein_feldname") };
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const plan = await messeDokumentPdf(gabarit, dok);
     const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan });
     const dateiId = "dokp-" + uid();

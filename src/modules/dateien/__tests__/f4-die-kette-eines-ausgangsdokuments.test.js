@@ -260,8 +260,13 @@ describe("F4 chaîne ⑤ · les droits sont ceux de la matrice, pas une seconde 
     setVerlaufAkteur({ name: "P-Statistiker", drole: "statistiker" });
     const r = await entwurf();
     expect(r.refus, "un profil sans droit a pu créer un document sortant").toBeTruthy();
-    expect(r.refus.code).toBe("eingefroren");
+    // Le DROIT a son propre code. Le confondre avec « eingefroren » dirait à
+    // ce profil que le document est clos — c'est faux, et il irait chercher une
+    // version neuve au lieu d'une autorisation.
+    expect(r.refus.code).toBe("keine_berechtigung");
+    // Et le message exact de la matrice voyage à côté : il nomme le rôle.
     expect(r.refus.grund, "le refus ne dit pas son motif").toMatch(/Berechtigung/);
+    expect(r.refus.grund).toMatch(/Statistik/);
     expect(await sGet(DOKUMENTE_KEY, [])).toEqual([]);
   });
 
@@ -269,5 +274,11 @@ describe("F4 chaîne ⑤ · les droits sont ceux de la matrice, pas une seconde 
     await entwurf();
     setVerlaufAkteur({ name: "P-Statistiker", drole: "statistiker" });
     expect((await dokumentAblage.fuerAkte(AKTE)).length).toBe(1);
+  });
+
+  it("un id qui ne pointe sur rien se refuse pour CE motif, pas pour un autre", async () => {
+    const nein = await dokumentAblage.zustand("dok-inexistant", Z_GESENDET, { von: "Anna Muster" });
+    expect(nein.refus.code).toBe("unbekanntes_dokument");
+    expect(nein.refus.id).toBe("dok-inexistant");
   });
 });

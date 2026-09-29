@@ -415,7 +415,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   });
 
   it("⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison", () => {
-    //  Ces quinze-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
+    //  Ces seize-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
     //  un Wächter sans alerte, un dialogue fermé, un bandeau sans avis, un lien
     //  sans fichier. Leur vide est juste — mais il ne prouve rien sur les
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
@@ -427,6 +427,13 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
+      // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document
+      // NI gabarit, l'aperçu n'a rien à montrer, et une feuille vide avec un
+      // bandeau ferait croire à un document qui n'existe pas. Même désaveu que
+      // `DokumentPruefDialog` juste en dessous. Cet écran PEINT dès qu'on lui
+      // passe les deux ; ses bancs de livraison le mesurent autrement
+      // (modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen).
+      "dateien/DokumentAnsicht",
       "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
       "datencenter/DokumentPruefung",      // aucun document à contrôler
       "fuhrpark/FuhrparkWaechter",         // les Wächter ne peignent que l'alerte
@@ -440,7 +447,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces quinze s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces seize s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {
