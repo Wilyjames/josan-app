@@ -42,8 +42,9 @@ import {
   entscheidungen, entscheidungenFuer, zaehlerFuerMenue, zaehlerUnvollstaendig,
   entscheidungAbgleich, entscheidungId, entscheidungRang, quelleLesen,
   uebernahmeAufgabe, aufgabeZurEntscheidung, regelVon, zielFuer,
+  BERICHT_ZIEL_JE_PROFIL,
 } from "../entscheidungen.js";
-import { eskalationen } from "../../modules/koordination/logic.js";
+import { eskalationen, BERICHT_ZIEL } from "../../modules/koordination/logic.js";
 import { ansichtenVon } from "../roles.js";
 import { HERKUNFT_SCHICHTEN } from "../herkunft.js";
 import { AKTION_LABEL } from "../../modules/verlauf/aktionen.js";
@@ -163,6 +164,16 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
       expect(r.text, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
       expect(r.text, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
     }
+  });
+
+  it("la table des écrans de rapport ne DIVERGE pas de l'originale", () => {
+    // `lib/` est la racine de presque tout : il n'importe pas un module métier
+    // (ce serait une boucle). `BERICHT_ZIEL_JE_PROFIL` est donc une COPIE de
+    // `koordination/logic.js#BERICHT_ZIEL` — et une copie diverge au premier
+    // correctif si personne ne la tient. C'est ce banc qui la tient ; le jour
+    // où l'une des deux bouge, il rougit et nomme l'écart. Même leçon que
+    // `KOORD_ROLLEN`, qui avait divergé de la matrice.
+    expect(BERICHT_ZIEL_JE_PROFIL).toEqual(BERICHT_ZIEL);
   });
 
   it("chaque règle déclare un impact du vocabulaire fermé, et une couche F2", () => {
