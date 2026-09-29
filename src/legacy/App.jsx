@@ -4542,6 +4542,12 @@ function Dispo(props){
         par l'usage, et la vue ouverte en fait toujours partie (sinon la barre
         s'annoncerait sur « Mehr » pendant qu'un autre écran est affiché).
         ============================================================ */}
+    {/* La place que la barre prend au contenu. Elle est prise par un ÉLÉMENT
+        et non par une règle sur `.content` : sous 1020 px la feuille pose déjà
+        la marge basse du contenu avec un `!important`, et la charte 4B interdit
+        d'en écrire un neuf pour le battre. Ce bloc n'existe que pour la mise en
+        page — il ne porte aucun mot, et le lecteur d'écran le saute. */}
+    {MOBBAR.length>0&&<div className="mobbar-platz no-print" aria-hidden="true"/>}
     {MOBBAR.length>0&&<nav className="mobbar no-print" data-anker="mobbar" aria-label={tt("Schnellzugriff")}>
       {MOBBAR.map(([id,lbl,ic])=>{const{name,klammer}=ohneKlammer(lbl);
         const z=zaehler(id);const ztext=zaehlerAnzeige(z);

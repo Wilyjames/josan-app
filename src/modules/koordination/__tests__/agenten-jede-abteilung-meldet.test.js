@@ -196,9 +196,16 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     // ce nom depuis toujours), parce que la lecture est desormais gardee par
     // `berichte_lesen` et que « gelesen von … » doit nommer quelqu un. Le banc
     // se RESSERRE : il exige les trois arguments d hier ET le quatrieme.
-    expect(TLBEREICH).toMatch(/function BerichteBlock\(\{ ko, toast, akteur, drole = akteur \}\)/);
+    // 30.09.2026 · D5 — LE BANC SE RESSERRE ENCORE : « gelesen von … » DOIT
+    // NOMMER UN HOMME. `akteur` porte le PROFIL depuis toujours (App.jsx passe
+    // `akteur={drole}`), et la phrase disait donc « Geschäftsführung » là où le
+    // Wortlaut n°159 veut un nom. La personne descend désormais sous `person`,
+    // et `wer = person || akteur` est ce que la porte reçoit — le repli reste
+    // le profil, parce que taire le lecteur serait pire que le nommer par son
+    // rôle. Le banc exige les DEUX : la personne d'abord, le profil ensuite.
+    expect(TLBEREICH).toMatch(/function BerichteBlock\(\{ ko, toast, akteur, drole = akteur, person = "" \}\)/);
     expect(TLBEREICH, "le bloc des Berichte n est monte nulle part")
-      .toMatch(/<BerichteBlock ko=\{ko\} toast=\{toast\} akteur=\{akteur\} \/>/);
+      .toMatch(/<BerichteBlock ko=\{ko\} toast=\{toast\} akteur=\{akteur\} person=\{person\} \/>/);
     // Il lit par les MEMES fonctions que la GF — et depuis le 05.09 la liste
     // courante ET l archive passent toutes deux par `berichteEingang` (elle
     // porte le drapeau `archiv`), la seule autorite de tri et de filtre des
@@ -242,8 +249,10 @@ describe("④ Les rapports sont LUS — GF, Administrator, Teamleiter", () => {
     // elle est BEST-EFFORT — une porte muette n empeche jamais de lire.
     expect(bloc).toMatch(/const lesen = async \(b\) => \{/);
     expect(bloc, "ouvrir un rapport ne l ouvre pas").toMatch(/setOffenId\(b\.id\);/);
+    expect(bloc, "le lecteur n est plus nomme par son nom")
+      .toMatch(/const wer = person \|\| akteur;/);
     expect(bloc, "ouvrir un rapport ne le marque pas lu")
-      .toMatch(/await tor\(\{ id: b\.id, akteur, rolle: drole \}\)/);
+      .toMatch(/await tor\(\{ id: b\.id, akteur: wer, rolle: drole \}\)/);
     expect(bloc, "la marque n est plus posee par sa porte dediee")
       .toMatch(/ko\.berichtAlsGelesen \|\| ko\.berichtGelesen/);
     // Le retour n a qu un chemin, et il ne touche pas aux filtres de la boite.

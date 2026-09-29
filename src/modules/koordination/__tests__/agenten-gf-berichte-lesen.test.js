@@ -76,8 +76,17 @@ describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
     // BEST-EFFORT, parce que c est l ecriture qui est gardee, pas le regard.
     expect(tab).toMatch(/const lesen = async \(b\) => \{/);
     expect(tab, "ouvrir un rapport ne l ouvre pas").toMatch(/setOffenId\(b\.id\);/);
+    // 30.09.2026 · D5 — LE BANC SE RESSERRE ENCORE : « gelesen von … » DOIT
+    // NOMMER UN HOMME. `akteur` porte le PROFIL depuis toujours (App.jsx passe
+    // `akteur={drole}`), et la phrase disait donc « Geschäftsführung » là où le
+    // Wortlaut n°159 veut un nom. La personne descend désormais sous `person`,
+    // et `wer = person || akteur` est ce que la porte reçoit — le repli reste
+    // le profil, parce que taire le lecteur serait pire que le nommer par son
+    // rôle. Le banc exige les DEUX : la personne d'abord, le profil ensuite.
+    expect(tab, "le lecteur n est plus nomme par son nom")
+      .toMatch(/const wer = person \|\| akteur;/);
     expect(tab, "ouvrir un rapport ne le marque pas lu")
-      .toMatch(/await tor\(\{ id: b\.id, akteur, rolle: drole \}\)/);
+      .toMatch(/await tor\(\{ id: b\.id, akteur: wer, rolle: drole \}\)/);
     expect(tab, "la marque de lecture n est plus posee par sa porte dediee")
       .toMatch(/ko\.berichtAlsGelesen \|\| ko\.berichtGelesen/);
     expect(tab, "une porte muette empeche desormais de lire").toMatch(/catch \{/);

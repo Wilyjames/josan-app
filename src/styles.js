@@ -9962,9 +9962,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       le focus visible de ses boutons. -- */
 .mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
 .mobbar button .mobbar-n{font-variant-numeric:tabular-nums}
+/* -- 6 - LA PLACE QUE LA BARRE PREND AU CONTENU. Elle est prise par un
+      ELEMENT, pas par une regle sur .content : au-dessous de 1020 px, la
+      feuille pose deja la marge basse du contenu avec un !important, et la
+      charte 4B interdit d en ecrire un nouveau pour le battre. Un bloc vide
+      sous le contenu coute une ligne de JSX et ne dispute rien a personne.
+      Il est aria-hidden : il n existe que pour la mise en page. -- */
+.mobbar-platz{display:none}
 @media(max-width:430px){
  /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
- .main .content{padding-bottom:calc(64px + var(--sicher-unten))}
+ .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))}
  /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
  .side-grp-pin{opacity:1}
  .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
