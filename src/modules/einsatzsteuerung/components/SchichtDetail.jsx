@@ -302,6 +302,7 @@ export default function SchichtDetail({
                   ))}
                 </div>
                 <button className="btn-prim" disabled={kopie.auswahl.length === 0}
+                  title={kopie.auswahl.length === 0 ? tt("Auf welche Tage? Bitte auswählen — es gibt keine Vorauswahl.") : ""}
                   onClick={kopieBestaetigen}>{tt("Kopieren")}</button>
                 <button className="btn-ghost" onClick={() => { setKopie(null); setFehler(""); }}>
                   {tt("Abbrechen")}
