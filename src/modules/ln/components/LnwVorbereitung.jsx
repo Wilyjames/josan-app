@@ -45,6 +45,14 @@ import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "..
 export default function LnwVorbereitung({
   stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
   material = null, kopf = {}, akte = null, baustelleKey = null,
+  // 30.09.2026 · P5 — CE QUE LE MOTEUR SAIT LIRE, ET QUE L'ÉCRAN NE LUI
+  // PASSAIT PAS. `lnwVorbereiten` accepte depuis L1 la Sakra du jour, les
+  // quantités DÉCLARÉES et la remarque du jour — les trois étages du modèle
+  // de S1 (`day.z.lnw`). Sans eux, la ligne de la Sakra sortait avec ses
+  // colonnes vides : juste, mais muet sur un document qui se facture. Ils
+  // valent `null` par défaut, donc un appelant qui ne les passe pas ne change
+  // pas de comportement.
+  sakraProTag = null, gemeldetProTag = null, bemerkungProTag = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
   onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
@@ -60,8 +68,13 @@ export default function LnwVorbereitung({
 
   const lage = useMemo(() => {
     if (!entscheidung.geregelt || entscheidung.refus) return null;
-    return lnwVorbereiten({ kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf });
-  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf]);
+    return lnwVorbereiten({
+      kunde, einsaetze, ist, personalnummern, material,
+      sakraProTag, gemeldetProTag, bemerkungProTag,
+      akte, baustelleKey, kopf,
+    });
+  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
 
   const empfaenger = useMemo(() => lnwEmpfaenger({ sakra, verantwortlich }), [sakra, verantwortlich]);
 

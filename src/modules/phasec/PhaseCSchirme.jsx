@@ -35,6 +35,11 @@ import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
 import { checklisteAbgleich, checklisteAnrWahl, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+// Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
+// par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
+// la recalculer ici ferait dater deux documents différemment le même chantier.
+import { KONTROLLE_VORLAGE_ID } from "../../lib/kontrolle.js";
+import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
 import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
@@ -286,6 +291,80 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
 
   // ------------------------------------------------------------
+  //  30.09.2026 · P5 (clause 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
+  //
+  //  UNE par chantier, datée de son Einsatzzeitraum. Les trois pièces que
+  //  l'écran attendait et que personne ne lui passait : le numéro d'AKTE, le
+  //  document déjà préparé pour CE chantier, et sa chaîne de versions.
+  //
+  //  `null` TANT QUE RIEN N'EST LU. `alleDok === null` veut dire « la
+  //  Dokumentenablage n'a pas encore répondu » — pas « il n'y a rien ». Rendre
+  //  `[]` ici ferait dire à l'écran qu'aucune Kontrolle n'existe pour ce
+  //  chantier, ce qui est un fait qu'il n'a pas mesuré (n°450).
+  // ------------------------------------------------------------
+  // Les Kästen de la grappe sont DÉJÀ calculés pour la Checkliste, et c'est
+  // la même grappe : en refaire un second calcul serait une seconde règle,
+  // qui finirait par diverger de la première.
+  const kontrollKaesten = checklistenKaesten;
+  const kontrollAkte = useMemo(
+    () => (gruppe && aktenRegister ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null) : null),
+    [gruppe, aktenRegister, projekte]);
+  const kontrollKette = useMemo(() => {
+    if (alleDok === null) return null;
+    const nummer = kontrollAkte ? kontrollAkte.nummer : "";
+    const kaesten = new Set(kontrollKaesten.length ? kontrollKaesten : [ziel && ziel.baustelleKey].filter(Boolean));
+    return alleDok
+      .filter((d) => d && d.vorlage === KONTROLLE_VORLAGE_ID
+        && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle)))
+      .sort((a, b) => (a.version || 1) - (b.version || 1));
+  }, [alleDok, kontrollAkte, kontrollKaesten, ziel]);
+  // La Kontrolle VIVANTE du chantier : la dernière de sa chaîne. Une chaîne
+  // vide rend `null`, et l'écran montre alors son seul bouton.
+  const kontrollDokument = useMemo(
+    () => (kontrollKette && kontrollKette.length ? kontrollKette[kontrollKette.length - 1] : null),
+    [kontrollKette]);
+  // L'EINSATZZEITRAUM DU CHANTIER, par la porte de L1 (`lnwPerioden`) : du
+  // premier au dernier jour de la grappe. `null` quand aucune borne ne se lit.
+  const kontrollZeitraum = useMemo(() => {
+    if (!gruppe) return null;
+    const tage = postfachDerGruppe(weeks, gruppe).einsaetze
+      .map((e) => clean(e.datum)).filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort();
+    if (!tage.length) return null;
+    const p = lnwPerioden({ von: tage[0], bis: tage[tage.length - 1] })[0] || null;
+    return p ? { von: p.von, bis: p.bis, label: p.label, monate: p.monate } : null;
+  }, [weeks, gruppe]);
+  const kontrollLaeuft = useRef(false);
+  const kontrolleVorbereitenGeste = async (entwurf) => {
+    if (kontrollLaeuft.current || !entwurf) return null;
+    kontrollLaeuft.current = true;
+    try {
+      // La période du CHANTIER remplace celle de la portée choisie à l'écran
+      // (clause 236 : « sa date est la période d'intervention du chantier »).
+      // Les jours restent, parce que c'est eux que l'écran a mesurés ; seules
+      // les bornes deviennent celles de la grappe entière.
+      const zeitraum = kontrollZeitraum
+        ? { ...(entwurf.zeitraum || {}), von: kontrollZeitraum.von, bis: kontrollZeitraum.bis,
+          monate: kontrollZeitraum.monate, art: "einsatzzeitraum" }
+        : (entwurf.zeitraum || null);
+      const r = await dokumentAblage.nachfuehren({
+        ...entwurf, zeitraum,
+        akte: entwurf.akte || (kontrollAkte && kontrollAkte.nummer) || null,
+        baustellen: kontrollKaesten, von: akteur,
+        grund: "Baustellenkontrolle aus dem aktuellen Plan erzeugt",
+      });
+      frisch();
+      if (r && r.refus) return r;
+      if (toast) {
+        if (r.art === "unveraendert") toast(tt("Keine Änderung seit der letzten Version — nichts neu erzeugt."));
+        else if (r.art === "neue_version") toast(`${tt("Neue Version des Kontrollbogens angelegt")}: ${tt("Version")} ${r.dokument.version}`);
+      }
+      return r;
+    } catch (e) {
+      return { refus: { text: schreibFehlerText(e) } };
+    } finally { kontrollLaeuft.current = false; }
+  };
+
+  // ------------------------------------------------------------
   //  29.09.2026 · Wortlaut 248 — LES GESTES DE LA SORTIE.
   //  Télécharger, imprimer et partager N'ÉCRIVENT RIEN : la pièce se rend dans
   //  l'appareil, à la volée, pour tous les profils qui voient le document.
@@ -295,9 +374,18 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  avec les noms — trois portes, chacune avec son droit, et un refus dit.
   // ------------------------------------------------------------
   const dokVon = (id) => (alleDok || []).find((x) => x && x.id === id) || null;
-  const pdfErzeugen = async (dok) => {
-    const plan = await messeDokumentPdf(dokGabarit, dok);
-    const datei = await dokumentPdfDatenUrl(dokGabarit, dok, { plan });
+  // 30.09.2026 · P5 (clause 248) — LE GABARIT VIENT DU DOCUMENT, PAS DE LA
+  // BRANCHE. Ces quatre gestes lisaient `dokGabarit`, c'est-à-dire le gabarit
+  // du document de la branche DOKUMENT : appelés depuis la Kontrolle ou le
+  // LNW, ils auraient imprimé le modèle d'un AUTRE document, ou refusé en
+  // disant « dieses Dokument gibt es nicht » alors qu'il existe. Le gabarit
+  // se relit donc par le modèle du document qu'on lui passe — pour la branche
+  // DOKUMENT c'est exactement `dokGabarit`, rien ne change pour elle.
+  const gabaritVon = (dok) => (dok ? gabaritFuerDokument(dok) : null);
+  const pdfErzeugen = async (dok, gab = null) => {
+    const g = gab || gabaritVon(dok);
+    const plan = await messeDokumentPdf(g, dok);
+    const datei = await dokumentPdfDatenUrl(g, dok, { plan });
     return { plan, datei };
   };
   const alsGesendet = async (dok, grund) => {
@@ -308,29 +396,32 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
   const herunterladenGeste = async (id) => {
     const dok = dokVon(id);
-    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const { plan, datei } = await pdfErzeugen(dok);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok, gab);
     await pdfHerunterladen(datei);
     return { plan };
   };
   const druckenGeste = async (id) => {
     const dok = dokVon(id);
-    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    await dokumentPdfDrucken(dokGabarit, dok);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    await dokumentPdfDrucken(gab, dok);
     return null;
   };
   const teilenGeste = async (id, { tel = "" } = {}) => {
     const dok = dokVon(id);
-    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const sperre = versandSperre(dok);
     if (sperre) return { refus: sperre };
-    const { datei } = await pdfErzeugen(dok);
-    const r = await pdfTeilen(datei, { titel: dokumentBetreff(dok, dokGabarit), text: teilenText(dok, dokGabarit, { mitDatei: true }) });
+    const { datei } = await pdfErzeugen(dok, gab);
+    const r = await pdfTeilen(datei, { titel: dokumentBetreff(dok, gab), text: teilenText(dok, gab, { mitDatei: true }) });
     if (r.art === "nicht_moeglich") {
       // Le partage simple, sans fenêtre de partage : la pièce descend, et
       // WhatsApp s'ouvre avec un message qui dit qu'elle suit à part.
       await pdfHerunterladen(datei);
-      linkOeffnen(whatsappLink(teilenText(dok, dokGabarit, { mitDatei: false }), tel));
+      linkOeffnen(whatsappLink(teilenText(dok, gab, { mitDatei: false }), tel));
       return { art: "wa_link" };
     }
     if (r.art === "geteilt") await alsGesendet(dok, "Über die Teilen-Funktion des Geräts geteilt");
@@ -338,13 +429,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
   const appSendenGeste = async (id, empfaenger) => {
     const dok = dokVon(id);
-    if (!dok || !dokGabarit) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const sperre = versandSperre(dok);
     if (sperre) return { refus: sperre };
-    const ex = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur });
+    const ex = await dokumentAblage.exportieren(id, gab, { von: akteur });
     frisch();
     if (ex && ex.refus) return ex;
-    const meldungen = appMeldungen(ex.dokument, dokGabarit, empfaenger,
+    const meldungen = appMeldungen(ex.dokument, gab, empfaenger,
       { dateiId: ex.dokument.ausgabe && ex.dokument.ausgabe.dateiId, von: akteur });
     if (!meldungen.length) return { refus: { text: "Keine Person mit Zugang zur App ausgewählt." } };
     await notificationsRepository.sendeAlle(meldungen);
@@ -352,6 +444,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const z = await alsGesendet(ex.dokument, `In der App gesendet an: ${namen}`);
     if (z && z.refus) return z;
     return { gesendet: meldungen.length };
+  };
+  const exportGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const r = await dokumentAblage.exportieren(id, gab, { von: akteur });
+    frisch();
+    return r;
   };
 
   if (!schirm) return null;
@@ -493,10 +593,43 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Le numéro d'AKTE, quand le registre en connaît un — et `null`
            quand il n'en connaît pas. Jamais un numéro fabriqué : le
            formulaire imprimerait un dossier qui n'existe pas. */
-        akte={gruppe && aktenRegister
-          ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null)
-          : null}
+        akte={kontrollAkte}
         dokumente={alleDok} akteur={akteur} darfSchreiben={kannSchreiben}
+        /* ============================================================
+           30.09.2026 · P5 (clauses 236 et 248 ; Nachtrag de P2, point 1) —
+           LE BOUTON QUI NE FAISAIT RIEN.
+
+           `KontrolleVorbereiten` était monté SANS `onVorbereiten`,
+           `onHerunterladen`, `onExport`, `aktuellesDokument` ni `kette` :
+           « Kontrollbogen vorbereiten » ouvrait une question dont la
+           réponse ne partait nulle part, en silence. Un geste se mesure
+           par son effet dans le magasin — là il n'y en avait aucun.
+
+           UNE PAR CHANTIER (clause 236). Le dépôt passe par
+           `dokumentAblage.nachfuehren`, la porte idempotente : elle
+           retrouve la chaîne du même modèle sur le même dossier (ou l'un
+           des Kästen de sa grappe), ne réécrit rien si rien n'a changé, et
+           relie une VERSION quand le plan a bougé. Un second appui n'ouvre
+           donc jamais une seconde Kontrolle vivante.
+
+           DATÉE DE SON EINSATZZEITRAUM (clause 236). La période n'est pas
+           recalculée ici : `lnwPerioden` est la porte de L1, et c'est
+           l'ordre qu'il a laissé — « qu'elles l'appellent plutôt que de
+           recalculer un min/max, sinon les deux documents dateront
+           différemment le même chantier ». Quand la grappe ne donne aucune
+           borne lisible, la période de l'écran reste telle quelle : on ne
+           fabrique pas une date pour un document qui se facture.
+           ============================================================ */
+        onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined}
+        aktuellesDokument={kontrollDokument}
+        kette={kontrollKette}
+        onHerunterladen={herunterladenGeste}
+        onDrucken={druckenGeste}
+        onExport={exportGeste}
+        onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
+        onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
+        onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
+        onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}
         toast={toast} onSchliessen={zu}
       />
     );

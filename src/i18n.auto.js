@@ -712,6 +712,7 @@ export default {
     "Checkliste im Baustellen-Postfach abgelegt.": "Checklist déposée dans le dossier du chantier.",
     "Neue Version der Checkliste angelegt": "Nouvelle version de la checklist créée",
     "Keine Änderung seit der letzten Version — nichts neu erzeugt.": "Aucun changement depuis la dernière version — rien de nouveau n'est créé.",
+    "Neue Version des Kontrollbogens angelegt": "Nouvelle version du formulaire de contrôle créée",
   // 29.09.2026 — Wortlaut 246 et 247 : la Checkliste par A-Nummer, la section de l'Auftrag, la Betra du Schicht-Detail.
     "Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer.": "Ce chantier ne porte aucun numéro A — une checklist n'est établie que pour un chantier ayant un numéro A unique.",
     "Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen.": "Le numéro A se saisit dans le planning hebdomadaire, au jour de la Schicht ; la checklist s'ouvre ensuite.",
@@ -9246,6 +9247,7 @@ export default {
     "Checkliste im Baustellen-Postfach abgelegt.": "Checklist placed in the site mailbox.",
     "Neue Version der Checkliste angelegt": "New checklist version created",
     "Keine Änderung seit der letzten Version — nichts neu erzeugt.": "No change since the last version — nothing new was created.",
+    "Neue Version des Kontrollbogens angelegt": "New version of the inspection form created",
   // 29.09.2026 — Wortlaut 246 et 247 : la Checkliste par A-Nummer, la section de l'Auftrag, la Betra du Schicht-Detail.
     "Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer.": "This site has no A-number — a checklist is only created for a site with a unique A-number.",
     "Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen.": "The A-number is entered in the weekly plan on the day of the shift; the checklist can then be opened.",
@@ -17772,6 +17774,7 @@ export default {
     "Checkliste im Baustellen-Postfach abgelegt.": "Kontrol listesi şantiye kutusuna kondu.",
     "Neue Version der Checkliste angelegt": "Kontrol listesinin yeni sürümü oluşturuldu",
     "Keine Änderung seit der letzten Version — nichts neu erzeugt.": "Son sürümden bu yana değişiklik yok — yeni bir şey oluşturulmadı.",
+    "Neue Version des Kontrollbogens angelegt": "Kontrol formunun yeni sürümü oluşturuldu",
   // 29.09.2026 — Wortlaut 246 et 247 : la Checkliste par A-Nummer, la section de l'Auftrag, la Betra du Schicht-Detail.
     "Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer.": "Bu şantiyenin A-Numarası yok — kontrol listesi yalnızca tek bir A-Numarası olan şantiye için oluşturulur.",
     "Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen.": "A-Numarası haftalık planda vardiyanın gününe girilir; ardından kontrol listesi açılabilir.",
@@ -26298,6 +26301,7 @@ export default {
     "Checkliste im Baustellen-Postfach abgelegt.": "Lista kontrolna umieszczona w skrzynce budowy.",
     "Neue Version der Checkliste angelegt": "Utworzono nową wersję listy kontrolnej",
     "Keine Änderung seit der letzten Version — nichts neu erzeugt.": "Brak zmian od ostatniej wersji — nic nowego nie utworzono.",
+    "Neue Version des Kontrollbogens angelegt": "Utworzono nową wersję formularza kontroli",
   // 29.09.2026 — Wortlaut 246 et 247 : la Checkliste par A-Nummer, la section de l'Auftrag, la Betra du Schicht-Detail.
     "Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer.": "Ta budowa nie ma numeru A — lista kontrolna powstaje tylko dla budowy z jednoznacznym numerem A.",
     "Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen.": "Numer A wpisuje się w planie tygodniowym w dniu zmiany; potem można otworzyć listę kontrolną.",
@@ -34831,6 +34835,7 @@ export default {
     "Checkliste im Baustellen-Postfach abgelegt.": "Lista de control a fost depusă în dosarul șantierului.",
     "Neue Version der Checkliste angelegt": "S-a creat o versiune nouă a listei de control",
     "Keine Änderung seit der letzten Version — nichts neu erzeugt.": "Nicio modificare de la ultima versiune — nu s-a creat nimic nou.",
+    "Neue Version des Kontrollbogens angelegt": "A fost creată o nouă versiune a formularului de control",
   // 29.09.2026 — Wortlaut 246 et 247 : la Checkliste par A-Nummer, la section de l'Auftrag, la Betra du Schicht-Detail.
     "Diese Baustelle trägt keine A-Nummer — eine Checkliste entsteht nur für eine Baustelle mit eindeutiger A-Nummer.": "Acest șantier nu are număr A — o listă de control se întocmește doar pentru un șantier cu număr A unic.",
     "Die A-Nummer wird im Wochenplan am Tag der Schicht eingetragen; danach lässt sich die Checkliste öffnen.": "Numărul A se introduce în planul săptămânal, în ziua turei; apoi lista de control se poate deschide.",

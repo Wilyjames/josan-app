@@ -26,18 +26,27 @@
 //  avec son motif, quand le Kunde n'est pas réglé ou qu'un code de rôle n'a
 //  pas de correspondance.
 // ============================================================
-import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMemo, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // `dateLabel` est LE formateur de date de la maison, et il vit dans dates.js :
 // l'importer depuis format.js passait sous vitest (export absent lu comme
 // undefined) et cassait le build (rolldown : MISSING_EXPORT), mesuré 29.09.
-import { dateLabel, isoDay, revDate } from "../../../lib/dates.js";
+import { dateLabel, isoDay, revDate, dayDate } from "../../../lib/dates.js";
 import { postfachBaustellen } from "../../dateien/logic.js";
-import { postfachDerGruppe } from "../../../lib/checkliste.js";
+import { postfachDerGruppe, gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+// 30.09.2026 · P5 (clauses 237 et 248 ; Nachtrag de P2, point 2) — le moteur
+// de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
+// gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
+import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js";
+import { dokumentEmpfaenger, appMeldungen, versandSperre } from "../../../lib/dokument/teilen.js";
+import { Z_GESENDET } from "../../../lib/dokument/objekt.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
 
 export default function LnwTab({
@@ -55,10 +64,15 @@ export default function LnwTab({
   //  MARQUÉ `geplant` » — les deux cas sont légitimes, les confondre ne
   //  l'est pas.
   ist = null,
+  // Le registre des dossiers, pour le numéro d'AKTE que le formulaire
+  // imprime. `null` tant que personne ne l'a lu : sans lui la préparation
+  // n'invente pas de numéro, elle dit « zu ergänzen ».
+  aktenRegister = null, projekte = null,
   akteur = "", darfSchreiben = false, toast,
 }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
+  const qc = useQueryClient();
 
   // Les chantiers de la SEMAINE affichée, comme partout ailleurs dans cet
   // écran — c'est là qu'on arrive, et c'est là qu'on cherche.
@@ -88,6 +102,121 @@ export default function LnwTab({
   })), [bund]);
 
   const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · P5 (clause 237 ; rapport L1, « ce que la phase suivante
+  //  devra faire ») — CE QUE LE MOTEUR ATTENDAIT ET QUE PERSONNE NE PASSAIT.
+  //
+  //  `lnwVorbereiten` sait lire le matériel commandé au Kasten, la Sakra du
+  //  jour, les quantités déclarées et la remarque du jour. L'appelant ne les
+  //  passait pas : le moteur rendait alors des colonnes VIDES — justes, mais
+  //  vides — sur un document qui se facture. Elles viennent du modèle de S1,
+  //  à ses trois étages exacts : `block.nachweis.material` au Kasten,
+  //  `day.z.lnw.{sakra,gemeldet,bemerkung}` au jour.
+  //
+  //  RIEN NE S'INVENTE. Un Kasten sans `nachweis` n'ajoute aucune ligne ; un
+  //  jour sans `z.lnw` n'écrit aucune clé. `null` quand la grappe elle-même
+  //  n'est pas lue — `{}` dirait « lu, et rien dedans ».
+  // ------------------------------------------------------------
+  const ausDemPlan = useMemo(() => {
+    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null };
+    const material = [];
+    const sakraProTag = {};
+    const gemeldetProTag = {};
+    const bemerkungProTag = {};
+    for (const { kasten, week: w } of gruppenKaesten(weeks, gruppe)) {
+      const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
+      if (!b) continue;
+      for (const z of (b.nachweis && Array.isArray(b.nachweis.material) ? b.nachweis.material : [])) material.push(z);
+      const tage = Array.isArray(b.days) ? b.days : [];
+      for (let d = 0; d < tage.length; d += 1) {
+        const lnw = tage[d] && tage[d].z && tage[d].z.lnw ? tage[d].z.lnw : null;
+        if (!lnw) continue;
+        const iso = isoDay(dayDate(w.monday, d));
+        if (!iso) continue;
+        if (clean(lnw.sakra)) sakraProTag[iso] = clean(lnw.sakra);
+        if (lnw.gemeldet && typeof lnw.gemeldet === "object") gemeldetProTag[iso] = lnw.gemeldet;
+        if (clean(lnw.bemerkung)) bemerkungProTag[iso] = clean(lnw.bemerkung);
+      }
+    }
+    return { material, sakraProTag, gemeldetProTag, bemerkungProTag };
+  }, [weeks, gruppe]);
+
+  // La table des Personalnummern, par NOM, depuis les Stammdaten — la seule
+  // source de la maison. `null` quand les Stammdaten ne sont pas lues : une
+  // table vide dirait « aucun n'a de numéro », et c'est un fait non mesuré.
+  const personalnummern = useMemo(() => {
+    const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
+    if (!liste) return null;
+    const t = {};
+    for (const m of liste) if (m && clean(m.name) && clean(m.personalnr)) t[clean(m.name)] = clean(m.personalnr);
+    return t;
+  }, [sd]);
+
+  const akte = useMemo(
+    () => (gruppe && aktenRegister ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null) : null),
+    [gruppe, aktenRegister, projekte]);
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · P5 (clause 237 ; Nachtrag de P2, point 2) — LES TROIS FILS
+  //  QUE L'ÉCRAN ATTENDAIT.
+  //
+  //  `LnwVorbereitung` était monté sans `onEntwurfAnlegen`, `onSenden` ni
+  //  `onOeffnen` : « Vorbereitung anlegen » et « An den Sakra senden » ne
+  //  faisaient rien, en silence, et l'écran annonçait pourtant un envoi.
+  //
+  //  UN PAR BAUSTELLE (clause 237). Le dépôt passe par `nachfuehren`, la
+  //  porte idempotente, avec les Kästen de la grappe : une seconde pression
+  //  ne fait pas un second Nachweis, elle relie une version quand le plan a
+  //  changé, et ne fait rien du tout quand rien n'a changé.
+  //
+  //  L'ENVOI ENVOIE VRAIMENT (clause 248). La pièce est RANGÉE
+  //  (`exportieren`, domaine « dateien »), chaque concerné reçoit sa cloche
+  //  avec le PDF, puis le document passe à « gesendet ». Trois portes,
+  //  chacune avec son droit et son refus dit — pas un état changé pour
+  //  faire croire à un envoi.
+  // ------------------------------------------------------------
+  const kaestenDerGruppe = useMemo(
+    () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
+    [weeks, gruppe]);
+  const anlegenLaeuft = useRef(false);
+  const entwurfAnlegen = async (entwurf) => {
+    if (anlegenLaeuft.current || !entwurf) return null;
+    anlegenLaeuft.current = true;
+    try {
+      const r = await dokumentAblage.nachfuehren({
+        ...entwurf,
+        akte: entwurf.akte || (akte && akte.nummer) || null,
+        baustellen: kaestenDerGruppe, von: akteur,
+        grund: "Leistungsnachweis aus dem aktuellen Plan erzeugt",
+      });
+      frisch();
+      return r;
+    } catch (e) {
+      return { refus: { text: schreibFehlerText(e) } };
+    } finally { anlegenLaeuft.current = false; }
+  };
+  const sendenGeste = async (id, { ziele = [], grund = "", von = "" } = {}) => {
+    const dok = (dokQ.data || []).find((d) => d && d.id === id) || null;
+    const gab = dok ? gabaritFuerDokument(dok) : null;
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const sperre = versandSperre(dok);
+    if (sperre) return { refus: sperre };
+    const wer = von || akteur;
+    const ex = await dokumentAblage.exportieren(id, gab, { von: wer });
+    frisch();
+    if (ex && ex.refus) return ex;
+    const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
+    const meldungen = appMeldungen(ex.dokument, gab, leute,
+      { dateiId: ex.dokument.ausgabe && ex.dokument.ausgabe.dateiId, von: wer });
+    if (!meldungen.length) return { refus: { text: "Keine Person mit Zugang zur App ausgewählt." } };
+    await notificationsRepository.sendeAlle(meldungen);
+    const r = await dokumentAblage.zustand(ex.dokument.id, Z_GESENDET,
+      { grund: clean(grund) || `An den Sakra gesendet: ${(ziele || []).join(", ")}`, von: wer });
+    frisch();
+    return r;
+  };
 
   const kopf = useMemo(() => (!gewaehlt ? {} : {
     auftraggeber: clean(gewaehlt.kunde),
@@ -150,6 +279,22 @@ export default function LnwTab({
           einsaetze={einsaetze}
           ist={ist}
           kopf={kopf}
+          akte={akte}
+          personalnummern={personalnummern}
+          material={ausDemPlan.material}
+          sakraProTag={ausDemPlan.sakraProTag}
+          gemeldetProTag={ausDemPlan.gemeldetProTag}
+          bemerkungProTag={ausDemPlan.bemerkungProTag}
+          onEntwurfAnlegen={darfSchreiben ? entwurfAnlegen : undefined}
+          onSenden={darfSchreiben ? sendenGeste : undefined}
+          /* L'écran passe le DOCUMENT entier, pas son id : la porte reçoit
+             son `id`, sinon le descripteur porterait « [object Object] » et
+             le panneau dirait « Dieses Dokument gibt es nicht mehr » — le
+             défaut que la Checkliste a déjà payé une fois. */
+          onOeffnen={(d) => phaseCOeffnen({
+            schirm: PHASEC_SCHIRME.DOKUMENT,
+            dokumentId: d && typeof d === "object" ? d.id : d,
+          })}
           baustelleKey={gewaehlt.key}
           /* `dokumente` vaut `[]` seulement quand la lecture a EU LIEU : une
              liste non lue reste `null`, et l'écran ne dira pas « aucun ». */

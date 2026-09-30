@@ -50,6 +50,12 @@ import LnPruefPanel from "./LnPruefPanel.jsx";
 import LnwTab from "./LnwTab.jsx";
 // Le droit vient de la matrice de la maison, jamais d'une liste gravée ici.
 import { darfSchreiben } from "../../../lib/roles.js";
+// 30.09.2026 · P5 (clause 237) — le registre des dossiers descend jusqu'à
+// l'onglet LNW : deux magasins, une seule couture (`aktenRegisterAus`).
+import { sGet } from "../../../lib/storage.js";
+import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+import { projekteRepository } from "../../projekte/repository.js";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -175,6 +181,14 @@ export default function LnManagementView(props) {
   const [korrKlaer, setKorrKlaer] = useState(null);
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const alleKlaerungen = klaerQ.data || [];
+  // 30.09.2026 · P5 (clause 237) — LE REGISTRE DES DOSSIERS, POUR L'ONGLET
+  // LNW. Mêmes clés et même couture que l'hôte des panneaux de la phase C :
+  // deux magasins, une seule règle (`aktenRegisterAus`). `undefined` veut dire
+  // « pas encore lu » et descend en `null` : la préparation n'affirme alors
+  // pas qu'il n'y a pas de dossier.
+  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const [schreibTxt, setSchreibTxt] = useState("");
   // P4-Korr : panneau « Manuell zuordnen » d'une Baustellenbox (édition période).
   const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
@@ -1070,7 +1084,14 @@ export default function LnManagementView(props) {
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
               brouillon retomberait sur le prévu et partirait à la signature
               avec les heures du PLAN. */}
+          {/* 30.09.2026 · P5 (clause 237) — LE REGISTRE DES DOSSIERS DESCEND
+              AVEC. Sans lui, la préparation ne connaît aucun numéro d'AKTE et
+              le formulaire l'imprime « zu ergänzen » alors que la maison le
+              sait. `null` tant que la lecture n'a pas eu lieu : un registre
+              non lu n'est pas un registre vide. */}
           <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
+            aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
+            projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
             darfSchreiben={darfSchreiben("dateien", drole)} toast={toast}/>
         </Sec>}
 
