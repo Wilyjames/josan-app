@@ -9,11 +9,12 @@
 //  ────────────────────────────────────────────────────────────────────
 //  LA RÈGLE DE CE FICHIER, ET IL N'EN A QU'UNE : ON NE FABRIQUE RIEN.
 //
-//  Neuf sections. Cinq existent vraiment aujourd'hui (la Schicht, les
-//  contacts, les consignes, la propriété, l'Einweisung — toutes dans le Zusatz
-//  de la cellule, posé par la phase B2) ; trois se lisent ailleurs (le
-//  Nachweis, le matériel, le fil de discussion) ; une n'existe PAS ENCORE
-//  (la Checkliste automatique par Baustelle, clause 235).
+//  Dix sections depuis le 30.09 (Wortlaut 260, 263 ④⑤⑥). Cinq existent
+//  vraiment dans le Zusatz de la cellule, posé par la phase B2 (la Schicht,
+//  les contacts, les consignes, la propriété, l'Einweisung) ; quatre se
+//  lisent ailleurs (le Nachweis, LES DOCUMENTS À SIGNER, le matériel, le fil
+//  de discussion) ; une n'existe PAS ENCORE (la Checkliste automatique par
+//  Baustelle, clause 235).
 //
 //  Chaque section rend donc l'un de TROIS états, et jamais autre chose :
 //    · `{ gemessen: true,  … }`  — la source a répondu, voici ce qu'elle dit ;
@@ -36,22 +37,34 @@
 // ============================================================
 import { clean, gleicherName, splitUhrzeit } from "./format.js";
 import { dayDate, isoDay } from "./dates.js";
-import { nextShifts } from "./woche.js";
+import { nextShifts, weekEinsaetze } from "./woche.js";
 import {
   zusatzNormalisieren, hinweiseSortiert, EIGENTUM_FELDER, EIGENTUM_WERT,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL, EIGENTUM_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL,
 } from "../modules/einsatzsteuerung/zusatz.js";
+// 30.09.2026 · Wortlaut 260 et 263 ④⑤⑥ — LA MAPPE MÈNE AU DOCUMENT SIGNABLE.
+// Les trois lectures viennent des fichiers qui font déjà foi ailleurs : la
+// version courante d'une chaîne (`aktuelleVersion`), les zones d'un gabarit et
+// le droit d'une personne sur une zone (`unterschrift.js`), le gabarit d'un
+// document rangé (`gabarite.js`). Refaire l'une des trois ici ferait deux
+// vérités pour une seule feuille — et la seconde finirait par mentir.
+import { aktuelleVersion, normDokument } from "./dokument/objekt.js";
+import { zonenVon, unterschriftenStand, darfZoneUnterschreiben } from "./dokument/unterschrift.js";
+import { gabaritFuerDokument } from "./dokument/gabarite.js";
+import { CHECKLISTE_VORLAGE } from "./checkliste.js";
+import { KONTROLLE_VORLAGE_ID } from "./kontrolle.js";
+import { istLnwVorlage } from "./lnwVordruck.js";
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
  *  par vouloir dire deux choses. */
 export const NICHT_GEMESSEN = "nicht gemessen";
 
-/** Les neuf sections, dans l'ordre où le concept les nomme. L'écran les rend
+/** Les dix sections, dans l'ordre où le concept les nomme. L'écran les rend
  *  dans cet ordre, et un banc peut vérifier qu'aucune n'a disparu. */
 export const MAPPE_ABSCHNITTE = Object.freeze([
   "schicht", "kontakte", "hinweise", "eigentum", "einweisung",
-  "checkliste", "nachweis", "material", "chat",
+  "checkliste", "nachweis", "dokumente", "material", "chat",
 ]);
 
 /** Le NOM de chaque section, en allemand. Un identifiant technique
@@ -60,7 +73,8 @@ export const MAPPE_ABSCHNITTE = Object.freeze([
 export const ABSCHNITT_LABEL = Object.freeze({
   schicht: "Schicht", kontakte: "Kontakte", hinweise: "Hinweise",
   eigentum: "Eigentum", einweisung: "Einweisung", checkliste: "Checkliste",
-  nachweis: "Leistungsnachweis", material: "Material", chat: "Schicht-Chat",
+  nachweis: "Leistungsnachweis", dokumente: "Dokumente",
+  material: "Material", chat: "Schicht-Chat",
 });
 
 const txt = (v) => clean(v == null ? "" : String(v));
@@ -205,6 +219,159 @@ export function nachweisDerSchicht(e, lnState) {
   return { gemessen: true, key, zustand: rec ? txt(rec.st) || "offen" : null, pflichtig: e.ln !== true };
 }
 
+// ------------------------------------------------------------
+//  ⑧ LES DOCUMENTS DE LA SCHICHT — 30.09.2026 · Wortlaut 260 et 263 ④⑤⑥.
+//
+//  « Le client peut signer sur l'appareil du Sakra » (260) ; « celui qui le
+//  reçoit … fait signer le Bauüberwacher dans l'app au n° 12 » et « sur le LN
+//  InfraGO … le Sakra signe lui-même à l'endroit indiqué » (263 ④⑤).
+//
+//  LE FAIT MESURÉ AVANT CETTE SECTION : les trois documents portaient déjà
+//  leurs zones signables, et DokumentAnsicht offrait déjà le pad — mais le
+//  seul hôte qui lui passait ses deux fils était celui de la DISPOSITION. La
+//  SA, la Sakra, le Mitarbeiter n'avaient AUCUN écran pour ouvrir un document
+//  qui les concerne : la règle était juste, et rien ne l'appelait. Cette
+//  section est le chemin qui manquait, et rien d'autre — elle ne signe pas,
+//  elle NOMME et elle ENVOIE.
+// ------------------------------------------------------------
+
+/** Un jour ISO, quelle que soit la forme reçue ; `""` quand rien ne se lit —
+ *  jamais la date du jour en repli, qui ferait passer un inconnu pour un fait. */
+function isoOderLeer(x) {
+  if (!x) return "";
+  if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
+  const d = new Date(x);
+  return isNaN(d) ? "" : isoDay(d);
+}
+
+/** Le jour d'un Einsatz. `weekEinsaetze` ne porte PAS de `datum` : il porte
+ *  l'INDEX du jour, et la date se compose du lundi de sa semaine. Lire un
+ *  `e.datum` inexistant rendrait `""` partout, donc « hors période » pour tous
+ *  — un filtre qui ne filtre rien mais qui écarte tout. */
+const tagDesEinsatzes = (week, e) => isoDay(dayDate(week.monday, e.tag));
+
+/**
+ *  LES EINSÄTZE DES SCHICHTEN D'UN DOCUMENT. Même lecture que `einsaetzeVon`
+ *  de PhaseCSchirme : la semaine et le bloc du Kasten viennent de la clé
+ *  `dok.baustelle` (« weekTag|bi »), les jours de `zeitraum.tage` quand le
+ *  document les nomme, sinon de la fourchette `von..bis`, et l'A-Nummer du
+ *  document borne encore (un Kasten peut porter deux Aufträge, Wortlaut 246).
+ *
+ *  `null` = ON N'A PAS PU LIRE (pas de plan, pas de document, pas de Kasten) ;
+ *  `[]` = on a lu, et cette semaine n'est pas dans le plan chargé. Les deux ne
+ *  disent pas la même chose, et `darfZoneUnterschreiben` ne doit jamais juger
+ *  une zone de fonction sur une liste vide prise pour une mesure.
+ */
+export function einsaetzeDesDokuments(data, dok) {
+  if (!data || !Array.isArray(data.weeks) || !dok || !txt(dok.baustelle)) return null;
+  const [wtag, biText] = txt(dok.baustelle).split("|");
+  const week = data.weeks.find((x) => x && x.tag === wtag);
+  if (!week) return [];
+  const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
+  const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
+  const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
+  const anr = txt(dok.anr).toUpperCase();
+  return weekEinsaetze(week).filter((e) => {
+    if (String(e.block) !== String(biText)) return false;
+    if (anr && txt(e.anr).toUpperCase() !== anr) return false;
+    if (tage) return tage.includes(e.tag);
+    const t = tagDesEinsatzes(week, e);
+    return (!von || t >= von) && (!bis || t <= bis);
+  });
+}
+
+/** Le MOT du modèle, celui que l'homme sur la voie lit. Un modèle que la
+ *  maison ne connaît pas ne reçoit pas un mot inventé : `null`, et l'écran
+ *  écrit « Dokument ». */
+export function wortDerVorlage(vorlage) {
+  const v = txt(vorlage);
+  if (v === CHECKLISTE_VORLAGE) return "Checkliste";
+  if (v === KONTROLLE_VORLAGE_ID) return "Kontrolle";
+  if (istLnwVorlage(v)) return "Leistungsnachweis";
+  return null;
+}
+
+/** L'ordre des trois : la Checkliste, la Kontrolle, le Leistungsnachweis ;
+ *  un modèle inconnu ferme la marche, il ne se glisse pas au milieu. */
+const WORT_RANG = { Checkliste: 0, Kontrolle: 1, Leistungsnachweis: 2 };
+
+/**
+ *  LES DOCUMENTS QUI CONCERNENT CETTE SCHICHT, et ce que CETTE personne peut
+ *  y signer.
+ *
+ *  `dokumente` non lu (tout ce qui n'est pas un tableau, `null` compris) rend
+ *  `{ gemessen: false }` : l'écran écrit « nicht gemessen » et ne rassure
+ *  personne. Un `[]` rendu pour une lecture qui n'a pas eu lieu serait le
+ *  n°450 — « pas de document à signer » affirmé sur rien.
+ *
+ *  UNE SEULE VERSION PAR CHAÎNE. La liste porte toutes les versions ; la
+ *  Mappe ne montre que celle qui FAIT FOI (`aktuelleVersion` : la plus récente
+ *  qui n'est ni archivée ni refusée). Montrer les archives ferait signer une
+ *  feuille que le plan a déjà remplacée.
+ *
+ *  `fuerMich` : les zones que cette personne-là peut signer, jugées par
+ *  `darfZoneUnterschreiben` — jamais par une règle recopiée ici. Le refus
+ *  `kunde_ohne_name` COMPTE comme un droit : c'est la zone du client, sur
+ *  l'appareil de la Sakra, et il ne manque que le nom qu'il tapera lui-même
+ *  (Wortlaut 260).
+ */
+export function dokumenteDerSchicht(data, e, dokumente, person) {
+  if (!Array.isArray(dokumente)) return nichtGemessen();
+  if (!data || !Array.isArray(data.weeks) || !e) return nichtGemessen();
+  const week = data.weeks.find((x) => x && x.tag === e.weekTag);
+  if (!week) return nichtGemessen();
+  const schluessel = `${e.weekTag}|${e.block}`;
+  const tagIso = tagDesEinsatzes(week, e);
+
+  const wurzeln = [];
+  for (const d of dokumente) {
+    const n = normDokument(d);
+    if (!n || !n.id) continue;
+    const w = n.wurzel || n.id;
+    if (!wurzeln.includes(w)) wurzeln.push(w);
+  }
+  const aktuelle = wurzeln.map((w) => aktuelleVersion(dokumente, w)).filter(Boolean);
+
+  const liste = [];
+  for (const dok of aktuelle) {
+    if (txt(dok.baustelle) !== schluessel) continue;
+    const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
+    const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
+    if (tage) { if (!tage.includes(e.tag)) continue; }
+    else {
+      const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
+      if (von && tagIso < von) continue;
+      if (bis && tagIso > bis) continue;
+    }
+    const gabarit = gabaritFuerDokument(dok);
+    const zonen = gabarit ? zonenVon(gabarit) : [];
+    const stand = unterschriftenStand(dok, zonen);
+    const einsaetze = einsaetzeDesDokuments(data, dok) || [];
+    const fuerMich = zonen.filter((zone) => {
+      const nein = darfZoneUnterschreiben(zone, person, dok, einsaetze);
+      return nein === null || (nein && nein.code === "kunde_ohne_name");
+    }).map((zone) => zone.id);
+    const wort = wortDerVorlage(dok.vorlage);
+    liste.push({
+      id: dok.id, wurzel: dok.wurzel || dok.id, vorlage: dok.vorlage, wort,
+      version: dok.version, zustand: dok.zustand,
+      // `zonen` = toutes les cases du bloc de signatures ; `imApp` = celles
+      // qu'un doigt peut signer ici (une case « Blockschrift » n'en est pas
+      // une). L'écran compte en `imApp`, comme DokumentAnsicht : deux comptes
+      // pour une feuille finiraient par se contredire.
+      zonen: stand.gesamt, imApp: stand.imApp,
+      unterschrieben: stand.unterschrieben, offen: stand.offenImApp,
+      fuerMich, gabarit: !!gabarit,
+    });
+  }
+  liste.sort((a, b) => {
+    const ra = WORT_RANG[a.wort] === undefined ? 3 : WORT_RANG[a.wort];
+    const rb = WORT_RANG[b.wort] === undefined ? 3 : WORT_RANG[b.wort];
+    return ra - rb || txt(a.id).localeCompare(txt(b.id));
+  });
+  return { gemessen: true, liste };
+}
+
 /**
  * LE MATÉRIEL ATTENDU. Ce que l'Einsatz nomme sur sa cellule et ce que le
  * magasin dit être chez cette personne : ce sont DEUX faits, et la Mappe ne
@@ -232,7 +399,8 @@ export function chatDerSchicht(e) {
  *
  * @param {object} data     `{ weeks, stammdaten }` — le plan.
  * @param {string} name     la personne.
- * @param {object} quellen  { jetzt, lnState, materialErwartet, materialBeiMir, checkliste }
+ * @param {object} quellen  { jetzt, lnState, materialErwartet, materialBeiMir,
+ *                            checkliste, dokumente, person }
  * @returns {{ tag, schichten, abschnitte: Array }}
  *
  * UNE SECTION PAR SCHICHT, PAS UNE SECTION POUR TOUTES. Deux chantiers dans la
@@ -263,6 +431,9 @@ export function sakraMappe(data, name, quellen = {}) {
       einweisung: einweisungDerSchicht(z),
       checkliste: checklisteDerBaustelle(q.checkliste),
       nachweis: nachweisDerSchicht(e, q.lnState),
+      // Wortlaut 260 et 263 ④⑤ — les documents de CETTE Schicht, avec ce que
+      // CETTE personne peut y signer. Sans magasin lu, la section se tait.
+      dokumente: dokumenteDerSchicht(data, e, q.dokumente, q.person),
       material: materialDerSchicht(q.materialErwartet, q.materialBeiMir),
       chat: chatDerSchicht(e),
     };

@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Ouvrir et signer",
+    "zu unterschreiben": "à signer",
+    "Für diese Schicht liegt kein Dokument vor.": "Aucun document n'est disponible pour cette vacation.",
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
     "An den LN-Manager zurück": "Renvoyer au gestionnaire LN",
@@ -9128,6 +9134,12 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Open and sign",
+    "zu unterschreiben": "to sign",
+    "Für diese Schicht liegt kein Dokument vor.": "No document is available for this shift.",
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
     "An den LN-Manager zurück": "Send back to the LN manager",
@@ -18237,6 +18249,12 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Aç ve imzala",
+    "zu unterschreiben": "imzalanacak",
+    "Für diese Schicht liegt kein Dokument vor.": "Bu vardiya için belge bulunmuyor.",
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
     "An den LN-Manager zurück": "LN yöneticisine geri gönder",
@@ -27346,6 +27364,12 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Otwórz i podpisz",
+    "zu unterschreiben": "do podpisania",
+    "Für diese Schicht liegt kein Dokument vor.": "Dla tej zmiany nie ma żadnego dokumentu.",
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
     "An den LN-Manager zurück": "Odeślij do menedżera LN",
@@ -36462,6 +36486,12 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Deschide și semnează",
+    "zu unterschreiben": "de semnat",
+    "Für diese Schicht liegt kein Dokument vor.": "Pentru această tură nu există niciun document.",
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
     "An den LN-Manager zurück": "Trimite înapoi managerului LN",
