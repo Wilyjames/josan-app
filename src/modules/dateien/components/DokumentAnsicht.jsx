@@ -66,6 +66,13 @@ import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
 // Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
 import { zonenVon, unterschriftenStand, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
+// Wortlaut 263 ② — la correction à la main du Leistungsnachweis-Manager. La
+// RÈGLE (ce qui se corrige) vit dans `lib/dokument/korrektur.js` ; l'écran de
+// saisie est celui du module LN, monté ici parce que c'est ici que le document
+// se lit — et seulement pour un Leistungsnachweis dont l'hôte câble la porte.
+import { korrekturPruefen } from "../../../lib/dokument/korrektur.js";
+import { istLnwVorlage } from "../../../lib/lnwVordruck.js";
+import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
@@ -108,6 +115,12 @@ export default function DokumentAnsicht({
   //   `darfZoneUnterschreiben` avec la personne connectée et les Einsätze du
   //   document. Sans eux, les zones se lisent, et ne se signent pas ici.
   onUnterschreiben, unterschriftPruefen,
+  // Wortlaut 263 ② — le Leistungsnachweis-Manager corrige à la main, AVANT
+  // l'envoi :
+  //   onKorrigieren(id, aenderungen, { von }) → { refus } | { geaendert: n }
+  // Sans ce fil, le mode « Bearbeiten » n'existe pas — un bouton sans porte
+  // serait un geste mort (audit des gestes morts).
+  onKorrigieren,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -118,6 +131,9 @@ export default function DokumentAnsicht({
   // Wortlaut 260 — la zone en cours de signature : { zone, bild, kundenName }.
   // Rien ne part tant que « Unterschrift speichern » n'est pas pressé.
   const [zeichnen, setZeichnen] = useState(null);
+  // Wortlaut 263 ② — le mode « Bearbeiten » est FERMÉ par défaut : on ouvre un
+  // document pour le lire, et on demande à le corriger.
+  const [bearbeiten, setBearbeiten] = useState(false);
   // Le choix des destinataires de l'app. `null` = pas encore touché : TOUS
   // ceux qui ont un accès à l'app sont proposés cochés — le choix est visible,
   // et se défait case par case avant l'envoi.
@@ -134,6 +150,18 @@ export default function DokumentAnsicht({
   const hatRueckgabe = !!(d.rueckgabe && d.rueckgabe.dateiId);
   // Wortlaut 260 — les zones du gabarit, et ce que CE document en porte.
   const stand = unterschriftenStand(d, zonenVon(G));
+  // Wortlaut 263 ② — la correction à la main : offerte seulement si l'hôte
+  // câble la porte, si le profil écrit les documents, et si la règle pure dit
+  // oui (un Leistungsnachweis, ni figé ni déjà attesté par une signature).
+  // Son refus n'est pas tu : il devient le motif du bouton (S38).
+  //
+  // LE BOUTON N'APPARAÎT QUE SUR UN LEISTUNGSNACHWEIS : sur une Checkliste,
+  // un « Bearbeiten » définitivement grisé qui répondrait « ce n'est pas un
+  // Leistungsnachweis » serait du bruit, pas un motif.
+  const istLnw = istLnwVorlage(G.id);
+  const korrekturNein = onKorrigieren && darfSchreiben && istLnw ? korrekturPruefen(G, d) : null;
+  const korrekturOffen = !!onKorrigieren && darfSchreiben && istLnw;
+  const kannKorrigieren = korrekturOffen && !korrekturNein;
   // La règle du modèle, JUGÉE AVANT le clic : le bouton porte le motif.
   const sperre = versandSperre(d);
   const sperreText = sperre
@@ -334,6 +362,19 @@ export default function DokumentAnsicht({
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
       <div className="dka-akt" data-anker="dokument.aktionen">
+        {/* Wortlaut 263 ② : LE MANAGER CORRIGE À LA MAIN, AVANT L'ENVOI. Le
+            geste existe tant que le document est un Leistungsnachweis ; quand
+            il ne peut pas aboutir (figé, déjà signé), il porte son MOTIF au
+            lieu de disparaître — c'est la différence entre « rien à faire »
+            et « une signature l'atteste déjà, faites-en une version ». */}
+        {korrekturOffen &&
+          <button className="btn-ghost" disabled={laeuft || !kannKorrigieren}
+            data-anker="dokument.bearbeiten" data-testid="dka-bearbeiten"
+            title={korrekturNein ? tt(korrekturNein.text)
+              : bearbeiten ? tt("Die Bearbeitung schließen")
+                : tt("Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen")}
+            onClick={() => { setRefusText(""); setBearbeiten((x) => !x); }}>
+            ✎ {bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
         {/* Wortlaut 258 : on VOIT le PDF avant de le télécharger. */}
         {onAnsehen &&
           <button className="btn-ghost" disabled={laeuft} onClick={ansehen}
@@ -382,6 +423,16 @@ export default function DokumentAnsicht({
         <div className="dka-hinweis">
           {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
         </div>}
+
+      {/* ---- Wortlaut 263 ② : LA CORRECTION À LA MAIN, dans le panneau même.
+              Elle ne s'ouvre que par le geste, et elle n'écrit qu'à la
+              demande : le lot passe par `onKorrigieren`, donc par la porte
+              `dokumentAblage.korrigieren` et sa garde. ---- */}
+      {bearbeiten && kannKorrigieren &&
+        <LnwBearbeiten
+          dokument={d} gabarit={G} akteur={akteur} toast={toast}
+          onKorrigieren={onKorrigieren}
+          onFertig={() => setBearbeiten(false)} />}
 
       {/* ---- Wortlaut 258 : LE VRAI PDF, dans le panneau même — ni onglet, ni
               voile fixe (un voile se recadre sur un ancêtre transformé,
@@ -520,16 +571,41 @@ export default function DokumentAnsicht({
                               ne disent pas la même chose — l'écran non plus. */}
                           {roh == null ? tt(ZU_ERGAENZEN_TEXT) : tt("Keine Zeilen")}
                         </td></tr>}
-                      {zeilen.map((r, ri) => (
-                        <tr key={"r-" + ri}>
-                          {spalten.map((c) => {
-                            const v = r && typeof r === "object" ? r[c.feld] : null;
-                            const leer = v == null || v === "";
-                            return <td key={"rc-" + c.feld} className={leer ? "dka-wert offen" : ""}>
-                              {leer ? tt(ZU_ERGAENZEN_TEXT) : String(v)}</td>;
-                          })}
-                        </tr>
-                      ))}
+                      {zeilen.map((r, ri) => {
+                        // 30.09.2026 · Wortlaut 263 — L'APERÇU DISAIT UN
+                        // MANQUE LÀ OÙ LA FEUILLE EST BLANCHE.
+                        //
+                        // L'en-tête de cet écran promet que « l'écran et le
+                        // papier lisent la MÊME règle ». Ce n'était pas vrai
+                        // des tableaux : le moteur PDF connaît TROIS états de
+                        // cellule — une valeur, un inconnu (« zu ergänzen »
+                        // ambre), et « la maison n'a rien à écrire ici, par
+                        // règle » (colonne `art: "frei"`, cellule nommée par
+                        // sa ligne `frei: [...]`, ligne vide du vordruck) —,
+                        // l'aperçu n'en connaissait que deux. Une feuille
+                        // InfraGO de dix lignes s'affichait donc avec des
+                        // dizaines de « zu ergänzen » ambre dans les colonnes
+                        // du bureau du donneur d'ordre, que personne ici ne
+                        // doit remplir : un faux manque, qui fait douter de
+                        // tout le reste du document.
+                        const ganzLeer = !!(r && typeof r === "object" && r.leer);
+                        const freiFelder = r && typeof r === "object" && Array.isArray(r.frei)
+                          ? r.frei.map((x) => String(x == null ? "" : x).trim()) : null;
+                        return (
+                          <tr key={"r-" + ri} className={ganzLeer ? "dka-zeile-leer" : ""}>
+                            {spalten.map((c) => {
+                              const v = r && typeof r === "object" ? r[c.feld] : null;
+                              const nichts = v == null || v === "";
+                              const frei = String(c.art || "") === "frei"
+                                || (freiFelder && freiFelder.includes(String(c.feld || "")))
+                                || (ganzLeer && nichts);
+                              if (frei) return <td key={"rc-" + c.feld} className="dka-frei" />;
+                              return <td key={"rc-" + c.feld} className={nichts ? "dka-wert offen" : ""}>
+                                {nichts ? tt(ZU_ERGAENZEN_TEXT) : String(v)}</td>;
+                            })}
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

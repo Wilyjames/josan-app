@@ -47,7 +47,7 @@ import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../..
 import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
-import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
+import { pdfTeilen, pdfHerunterladen, linkOeffnen, pdfAnsehen } from "../../lib/dokument/geraet.js";
 // Wortlaut 260 — la signature : la règle pure du droit d'une zone, et la
 // personne de la session telle que le Verlauf la nomme.
 import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
@@ -525,6 +525,38 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+  // 30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
+  // « ca doi etre pouvoir visible avant de tellecharger » « en pdf » « oui les
+  // lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
+  // tellechrgeable en pdf ». DokumentAnsicht porte le panneau d'aperçu depuis
+  // le 30.09, et `pdfAnsehen` (geraet.js) peint les pages ; il manquait le fil
+  // entre les deux : sans `onAnsehen`, le bouton « PDF ansehen » n'existait
+  // sur AUCUN hôte, et la clause restait une règle que rien n'appelait.
+  //
+  // LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET : `pdfAnsehen`
+  // rend un `herunterladen()` qui descend CETTE pièce-là, et l'écran l'appelle
+  // — jsPDF date chaque fabrication, deux tirages ne donnent jamais les mêmes
+  // octets.
+  const ansehenGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok, gab);
+    const r = await pdfAnsehen(datei);
+    return { ...r, plan };
+  };
+  // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN, PAR LA PORTE.
+  // L'écran compose un LOT et ne l'écrit pas : c'est
+  // `dokumentAblage.korrigieren` qui juge le droit (domaine « dateien »), la
+  // règle du modèle et l'état, puis écrit une fois et trace au Verlauf.
+  const korrigierenGeste = async (id, aenderungen) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const r = await dokumentAblage.korrigieren(id, gab, { aenderungen, von: akteur });
+    frisch();
+    return r;
+  };
   const exportGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -630,11 +662,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
         onHerunterladen={herunterladenGeste}
+        /* Wortlaut 258 : on VOIT la feuille avant de la télécharger. */
+        onAnsehen={ansehenGeste}
         onDrucken={druckenGeste}
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
         darfSenden={kannSenden}
+        /* Wortlaut 263 ② : le Leistungsnachweis-Manager corrige à la main
+           avant l'envoi. L'écran de saisie ne paraît que pour un
+           Leistungsnachweis, et la porte le rejuge. */
+        onKorrigieren={korrigierenGeste}
         /* Wortlaut 260 : les deux fils de la signature (`unterschriftFuer`). */
         unterschriftPruefen={dokUnterschrift.unterschriftPruefen}
         onUnterschreiben={dokUnterschrift.onUnterschreiben}

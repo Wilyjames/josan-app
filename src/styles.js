@@ -10466,6 +10466,55 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin F1-UNTERSCHRIFT ---- */
 
+/* ---- L2-LNW-BEARBEITEN · 30.09.2026 · Wortlaut 263 : le Leistungsnachweis
+        vorbereitet se corrige a la main avant l envoi. Une grille de champs
+        qui passe a une colonne sous 430 px, un tiroir par feuille, et des
+        cibles de 44 px. Une colonne que le bureau du donneur d ordre remplit
+        n est pas un champ grise : elle porte son motif a la place (S38).
+        Aucune couleur en dur : tout vient des jetons du theme. ---- */
+.lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnwb-gruppe h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnwb-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnwb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnwb-label{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-eingabe{display:flex;align-items:center;gap:var(--sp-1);min-width:0}
+.lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+.lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
+.lnwb-gesperrt{gap:var(--sp-1)}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
+.lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
+ font-size:var(--fs-sm);font-weight:600}
+.lnwb-zeile{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
+.lnwb-zeile-leer{background:${C.lineSoft}}
+.lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnwb-akt>button{min-height:44px}
+.lnwb-zu{gap:var(--sp-2)}
+@media(max-width:430px){
+ .lnwb-felder{grid-template-columns:1fr}
+ .lnwb-akt>button{width:100%}
+}
+/* La cellule que le vordruck laisse blanche par regle : elle n est pas un
+   manque, donc elle ne porte ni le mot ni la couleur du manque. */
+.dka-frei{background:${C.lineSoft}}
+.dka-zeile-leer td{background:${C.lineSoft}}
+/* ---- fin L2-LNW-BEARBEITEN ---- */
+
 /* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
         telechargee, imprimee, par WhatsApp ou par l app. La liste des
         personnes du plan porte une case par personne qui a acces a l app ;
