@@ -48,6 +48,10 @@ import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
 import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
+// Wortlaut 260 — la signature : la règle pure du droit d'une zone, et la
+// personne de la session telle que le Verlauf la nomme.
+import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
+import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -177,7 +181,12 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // aurait trouvé personne à qui envoyer et aurait refusé un document qui a
   // pourtant toute son équipe. La règle est tirée dans une fonction, et
   // chaque branche l'appelle avec SON document.
-  const empfaengerVon = useMemo(() => (dok) => {
+  //
+  // 30.09.2026 · Wortlaut 260 — LES MÊMES SCHICHTEN POUR SIGNER. Les Einsätze
+  // du document sont tirés dans leur propre fonction : la zone d'une Sakra ou
+  // d'une SA se juge sur les Schichten mêmes qui désignent les destinataires.
+  // Deux lectures du plan pour un même document finiraient par diverger.
+  const einsaetzeVon = useMemo(() => (dok) => {
     if (!dok || !dok.baustelle) return null;
     const g = gruppeAusBaustelleKey(weeks, dok.baustelle);
     if (!g) return [];
@@ -193,13 +202,16 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const von = tagVon(z && z.von), bis = tagVon(z && z.bis);
     const [wtag, biText] = String(dok.baustelle).split("|");
     const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
-    const eins = bund.einsaetze.filter((e) => {
+    return bund.einsaetze.filter((e) => {
       if (tage) return e.weekTag === wtag && String(e.block) === String(biText) && tage.includes(e.tag);
       const t = tagVon(e.datum);
       return (!von || t >= von) && (!bis || t <= bis);
     });
-    return dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
-  }, [weeks, data]);
+  }, [weeks]);
+  const empfaengerVon = useMemo(() => (dok) => {
+    const eins = einsaetzeVon(dok);
+    return eins === null ? null : dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
+  }, [einsaetzeVon, data]);
   const dokEmpfaenger = useMemo(() => empfaengerVon(dokument), [empfaengerVon, dokument]);
 
   const kasten = useMemo(
@@ -521,6 +533,43 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 260 — ON SIGNE DANS L'APP, DEPUIS CET HÔTE AUSSI.
+  //  DokumentAnsicht porte le pad de chaque zone depuis aa6ac6a4, mais aucun
+  //  hôte ne lui passait ses deux fils : sur la Checkliste, le LNW et la
+  //  Kontrolle, aucune zone ne se signait, nulle part. Les voici, pour la
+  //  branche DOKUMENT (le LNW rouvert par LnwTab y arrive) et pour la
+  //  Kontrolle.
+  //
+  //  QUI SIGNE : la personne de la session, telle que le Verlauf la nomme pour
+  //  tous ses gestes (App.jsx la déclare au login et à chaque changement de
+  //  profil), avec le profil de CETTE session. `akteurPerson` écarte un rôle :
+  //  un libellé de rôle ne signe pas, et la porte refuse alors en le disant
+  //  (« ohne_person »). Le droit suit la ZONE (`darfZoneUnterschreiben`) : il
+  //  se juge avant le clic, pour que la zone dise pourquoi elle refuse, puis
+  //  la porte le rejuge au moment du geste. Aucun domaine de la matrice.
+  //
+  //  SUR QUELLES SCHICHTEN : celles de l'envoi (`einsaetzeVon`). La Sakra qui
+  //  reçoit la feuille est celle sur l'appareil de qui le client signe.
+  // ------------------------------------------------------------
+  const unterzeichner = { name: akteurPerson(verlaufAkteur()) || "", maId: null, drole };
+  const unterschriftFuer = (dok) => {
+    const einsaetze = (dok && einsaetzeVon(dok)) || [];
+    return {
+      unterschriftPruefen: (zone, o) => darfZoneUnterschreiben(zone, unterzeichner, dok, einsaetze, o),
+      onUnterschreiben: async (id, { zone, bild, kundenName = "" } = {}) => {
+        const d = dokVon(id);
+        const gab = gabaritVon(d);
+        if (!d || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+        const r = await dokumentAblage.unterschreiben(id, gab, {
+          zone, bild, person: unterzeichner, kundenName, einsaetze: einsaetzeVon(d) || [],
+        });
+        frisch();
+        return r;
+      },
+    };
+  };
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
@@ -564,6 +613,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!dokGabarit) return leer(
       tt("Für dieses Dokument ist keine Vorlage hinterlegt."),
       tt("Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben."));
+    const dokUnterschrift = unterschriftFuer(dokument);
     inhalt = (
       <DokumentAnsicht
         dokument={dokument} kette={kette} gabarit={dokGabarit}
@@ -578,6 +628,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
         darfSenden={kannSenden}
+        /* Wortlaut 260 : les deux fils de la signature (`unterschriftFuer`). */
+        unterschriftPruefen={dokUnterschrift.unterschriftPruefen}
+        onUnterschreiben={dokUnterschrift.onUnterschreiben}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}
@@ -653,6 +706,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!week || !kasten) return leer(
       tt("Diese Baustelle gibt es in diesem Plan nicht mehr."),
       tt("Der Plan wurde geändert, während dieses Fenster offen war."));
+    const kontrollUnterschrift = unterschriftFuer(kontrollDokument);
     inhalt = (
       <KontrolleVorbereiten
         week={week} bi={kasten.bi} startTag={ziel.tag}
@@ -704,6 +758,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onTeilen={teilenGeste}
         empfaenger={empfaengerVon(kontrollDokument)}
         darfSenden={kannSenden}
+        /* Wortlaut 260 : le Kontrolleur (tout profil, clause 250 (5)) et la SA
+           planifiée signent ici leur zone. */
+        unterschriftPruefen={kontrollUnterschrift.unterschriftPruefen}
+        onUnterschreiben={kontrollUnterschrift.onUnterschreiben}
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
