@@ -12507,6 +12507,42 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG ---- */
 /* ============================================================
+   == ANKER-269-TANKGELD-ODER-UNTERKUNFT == LE CONTROLE AVANT L UEBERWEISUNG
+   30.09.2026 . Wortlaut 269, le message de la Chefin sur le Tankgeld.
+   Un encadre sur la carte de Freigabe : le Tank de la semaine, la route
+   tous les jours contre une Unterkunft plus un aller et un retour, le
+   prix de bascule, le repos. Il signale, il ne refuse rien : la couleur
+   dit l urgence, le bouton reste celui de la maison.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   =================================================================== */
+.kf-uk-pruef{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);border:1px solid var(--st-warn);
+ background:var(--st-warn-fl);color:var(--tinte);min-width:0}
+.kf-uk-pruef.hoch{border-color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.kf-uk-pruef-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:var(--t-klein)}
+.kf-uk-pruef-l{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.kf-uk-wahl{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;padding:var(--sp-2);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);min-width:0}
+.kf-uk-wahl>.chk{min-height:var(--tap);font-size:var(--t-klein)}
+/* La liste « Unterkunft-Bedarf prüfen » (concept du 30.09, paragraphe 3) :
+   filtres par orientation, candidat saisi a la main, motif, fiche de
+   recherche, etapes jusqu a la reservation. */
+.uke-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.uke-filter>.chip-pick{min-height:var(--tap)}
+.uke-neu{border:1px solid var(--linie-weich);border-radius:var(--r-s);padding:var(--sp-2);min-width:0}
+.uke-neu>summary{cursor:pointer;min-height:var(--tap);list-style:none}
+.uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
+.uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
+.uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
+.uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;font-family:var(--jf-mono);
+ font-size:var(--t-mikro);background:var(--flaeche-tief);border-radius:var(--r-s);
+ padding:var(--sp-2);margin:var(--sp-1) 0}
+.uke-schritte{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
+/* ---- fin ANKER-269-TANKGELD-ODER-UNTERKUNFT ---- */
+/* ============================================================
    == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)
 
    CE QU IL REMPLACE : la datalist native k2-manames et ses deux soeurs

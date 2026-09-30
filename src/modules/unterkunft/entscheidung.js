@@ -379,7 +379,8 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
 /** L'économie : trajets moins hébergement, avec le seuil qui la juge.
  *  Un montant manquant des deux côtés rend « pruefen » : on ne compare pas
  *  un chiffre à une absence. */
-export function ersparnisRechnen({ fahrtEuro = null, unterkunftEuro = null, regeln = null } = {}) {
+export function ersparnisRechnen({ fahrtEuro = null, unterkunftEuro = null,
+  anAbreiseEuro = null, regeln = null } = {}) {
   const P = parameterMitStandard(regeln);
   const schwelle = Number(P.empfehlungAbErsparnisProzent);
   const f = Number(fahrtEuro), u = Number(unterkunftEuro);
@@ -387,7 +388,15 @@ export function ersparnisRechnen({ fahrtEuro = null, unterkunftEuro = null, rege
     return { ersparnisEuro: null, ersparnisProzent: null, empfehlung: "pruefen",
       schwelleProzent: Number.isFinite(schwelle) ? schwelle : null,
       formel: "Fahrt oder Unterkunft unbekannt" };
-  const diff = rund2(f - u);
+  // WORTLAUT 269 — « lui prendre une Unterkunft et lui donner seulement le
+  // Tank pour l'aller au début et le retour à la fin ». Le logement ne
+  // supprime pas TOUTE la route : il en reste un aller et un retour, et ils
+  // se paient. Les oublier faisait paraître chaque Unterkunft moins chère
+  // qu'elle n'est. Absent (`null`), rien ne s'ajoute et la formule le tait.
+  const aa = Number(anAbreiseEuro);
+  const mitAnAbreise = anAbreiseEuro != null && Number.isFinite(aa) && aa > 0;
+  const seiteUnterkunft = mitAnAbreise ? rund2(u + aa) : u;
+  const diff = rund2(f - seiteUnterkunft);
   const proz = f > 0 ? Math.round((diff / f) * 1000) / 10 : null;
   const reicht = Number.isFinite(schwelle) && proz != null && proz >= schwelle;
   return {
@@ -395,7 +404,10 @@ export function ersparnisRechnen({ fahrtEuro = null, unterkunftEuro = null, rege
     ersparnisProzent: proz,
     schwelleProzent: Number.isFinite(schwelle) ? schwelle : null,
     empfehlung: reicht ? "unterkunft" : "fahrt",
-    formel: `${euro(f)} Fahrten − ${euro(u)} Unterkunft = ${euro(diff)}`
+    anAbreiseEuro: mitAnAbreise ? rund2(aa) : null,
+    formel: (mitAnAbreise
+      ? `${euro(f)} Fahrten − (${euro(u)} Unterkunft + ${euro(aa)} Hin- und Rückfahrt) = ${euro(diff)}`
+      : `${euro(f)} Fahrten − ${euro(u)} Unterkunft = ${euro(diff)}`)
       + (proz == null ? "" : ` (${String(proz).replace(".", ",")} %)`),
   };
 }
@@ -525,6 +537,86 @@ export function sucheVorlage({ ort = "", von = "", bis = "", personen = null, re
 }
 
 // ------------------------------------------------------------
+//  ⑤ bis LA RECHERCHE DU CONCEPT DU 30.09 (§4) : Booking et Airbnb.
+//
+//  Le concept nomme les deux plateformes « avec les paramètres effectivement
+//  acceptés par leurs liens ». On n'en met pas un de plus : destination,
+//  arrivée, départ, adultes, chambres. Les besoins pratiques (parking,
+//  arrivée tardive, cuisine, chambres individuelles) n'ont pas de paramètre
+//  public garanti : ils vont dans la FICHE à copier, pas dans l'URL.
+//  Le nom et l'adresse privée du Mitarbeiter n'ont pas de paramètre ici non
+//  plus : ce qui n'entre pas dans la fonction n'en sort pas.
+// ------------------------------------------------------------
+export const SUCH_DIENSTE = Object.freeze([
+  { key: "booking", name: "Booking" },
+  { key: "airbnb", name: "Airbnb" },
+]);
+
+/** L'arrivée et le départ du séjour : l'arrivée le premier jour (ou la
+ *  veille), le départ après la dernière nuit. Cinq jours de travail ne font
+ *  pas cinq nuits (concept §6) : on part des NUITS déjà calculées. */
+export function aufenthaltDaten({ von = "", naechte = 0, anreiseVorabend = false } = {}) {
+  const a = revDate(clean(von).slice(0, 10) + "T12:00:00");
+  const n = Math.trunc(Number(naechte)) || 0;
+  if (!a || n <= 0) return { anreise: "", abreise: "" };
+  if (anreiseVorabend) a.setDate(a.getDate() - 1);
+  const b = new Date(a);
+  b.setDate(b.getDate() + n);
+  return { anreise: isoDay(a), abreise: isoDay(b) };
+}
+
+export function suchLinks({ ort = "", anreise = "", abreise = "", personen = 1, zimmer = 1 } = {}) {
+  const ziel = clean(ort);
+  const ein = clean(anreise).slice(0, 10), aus = clean(abreise).slice(0, 10);
+  if (!ziel || !/^\d{4}-\d{2}-\d{2}$/.test(ein) || !/^\d{4}-\d{2}-\d{2}$/.test(aus) || aus <= ein)
+    return [];
+  const p = Math.max(1, Math.trunc(Number(personen)) || 1);
+  const z = Math.max(1, Math.trunc(Number(zimmer)) || 1);
+  const b = new URLSearchParams({ ss: ziel, checkin: ein, checkout: aus,
+    group_adults: String(p), no_rooms: String(z), group_children: "0" });
+  const a = new URLSearchParams({ checkin: ein, checkout: aus, adults: String(p) });
+  return [
+    { key: "booking", name: "Booking", url: `https://www.booking.com/searchresults.html?${b.toString()}` },
+    { key: "airbnb", name: "Airbnb", url: `https://www.airbnb.de/s/${encodeURIComponent(ziel)}/homes?${a.toString()}` },
+  ];
+}
+
+/** La fiche à copier : ce que la recherche demande, sans personne dedans. */
+export function suchFiche({ ort = "", anreise = "", abreise = "", naechte = 0, personen = 1,
+  zimmer = 1, budgetEuro = null, beduerfnisse = [] } = {}) {
+  const zeilen = [
+    `Ziel: ${clean(ort) || "unbekannt"}`,
+    `Anreise: ${clean(anreise) || "offen"} · Abreise: ${clean(abreise) || "offen"} · ${naechte} Nacht/Nächte`,
+    `Personen: ${personen} · Zimmer: ${zimmer}`,
+    budgetEuro != null && Number.isFinite(Number(budgetEuro)) && Number(budgetEuro) > 0
+      ? `Budget gesamt: bis ${euro(budgetEuro)} (darüber lohnt sich die tägliche Fahrt eher)`
+      : "Budget gesamt: offen",
+  ];
+  const b = (beduerfnisse || []).map((x) => clean(x)).filter(Boolean);
+  zeilen.push(`Bedürfnisse: ${b.length ? b.join(", ") : "keine angegeben"}`);
+  return zeilen.join("\n");
+}
+
+/** Concept §5 : la CHARGE DE CONDUITE, à part du montant. Tous les jours
+ *  aller et retour, contre l'aller du début et le retour de la fin (plus les
+ *  trajets locaux, s'ils sont connus). Un aller inconnu reste inconnu. */
+export function fahrLast({ kmEinfach = null, minutenEinfach = null, planTage = 0,
+  lokaleKmProTag = null } = {}) {
+  const t = Math.trunc(Number(planTage)) || 0;
+  const km = Number(kmEinfach), min = Number(minutenEinfach), lok = Number(lokaleKmProTag);
+  const kmOk = kmEinfach != null && Number.isFinite(km) && km > 0;
+  const minOk = minutenEinfach != null && Number.isFinite(min) && min > 0;
+  const lokOk = lokaleKmProTag != null && Number.isFinite(lok) && lok >= 0;
+  return {
+    taeglichKm: kmOk && t > 0 ? rund2(t * 2 * km) : null,
+    mitUnterkunftKm: kmOk && t > 0 ? rund2(2 * km + (lokOk ? t * lok : 0)) : null,
+    lokaleBekannt: lokOk,
+    taeglichStunden: minOk && t > 0 ? Math.round((t * 2 * min) / 6) / 10 : null,
+    mitUnterkunftStunden: minOk && t > 0 ? Math.round((2 * min) / 6) / 10 : null,
+  };
+}
+
+// ------------------------------------------------------------
 //  ⑥ LE DOSSIER COMPLET, PAR SALARIÉ ET PAR MISSION.
 // ------------------------------------------------------------
 /** Les états du dossier. Aucun n'est un verdict chiffré tant qu'il manque
@@ -544,7 +636,76 @@ export const ENTSCHEIDUNG_STAND = Object.freeze([
  *   3. les entrées suffisent-elles ? Sinon `pruefen`, sans verdict chiffré
  *      (recette : « adresse ou tarif manquant = prüfen »).
  *   4. seulement alors : candidat, économie, urgence. */
-export function entscheidungFuerMitarbeiter({
+// ------------------------------------------------------------
+//  ⑥ bis L'ORIENTATION DU CONCEPT DU 30.09 (§3), SUR LES ÉTATS EXISTANTS.
+//
+//  Le concept demande quatre orientations « à rapprocher des statuts
+//  existants » : on ne crée pas un second vocabulaire, on NOMME les états.
+//    Kein Prüfbedarf       ← kein_kandidat (et aucun signal)
+//    Unterkunft prüfen     ← kandidat, ou un signal Coût ou Repos (Wortlaut 269)
+//    Unterkunft vorhanden  ← vorhanden
+//    Angaben fehlen        ← pruefen, regel_fehlt, sans signal qui suffise
+//
+//  « Un signal important dans l'une des deux familles peut suffire » : un
+//  homme à 250 km qui fait la route cinq jours pour 437 € est un candidat,
+//  même sous le seuil des 400 km. Le prix d'une offre qui manque ne fait pas
+//  « Angaben fehlen » pour un candidat : la recherche COMMENCE après la
+//  qualification, elle n'en est pas la condition.
+// ------------------------------------------------------------
+export const ORIENTIERUNGEN = Object.freeze(["kein_pruefbedarf", "unterkunft_pruefen",
+  "unterkunft_vorhanden", "angaben_fehlen"]);
+export const ORIENTIERUNG_TEXT = Object.freeze({
+  kein_pruefbedarf: "Kein Prüfbedarf", unterkunft_pruefen: "Unterkunft prüfen",
+  unterkunft_vorhanden: "Unterkunft vorhanden", angaben_fehlen: "Angaben fehlen",
+});
+
+const FEHLT_TEXT = { entfernung: "Entfernung", preis_pro_nacht: "Preis pro Nacht",
+  fahrtRegel: "Fahrtkostenregel", kmSatzEuro: "Kilometersatz", verbrauchL100: "Verbrauch",
+  preisEurL: "Kraftstoffpreis" };
+
+/** L'orientation, le motif et la prochaine action d'un dossier. `signal`
+ *  vient de `planSignal` (tankgeld.js) : { aktiv, stark, gruende }. */
+export function orientierungVon(dossier, signal = null) {
+  const d = dossier || {};
+  const s = signal && signal.aktiv ? signal : null;
+  const signalGruende = s ? (s.gruende || []) : [];
+  if (d.stand === "vorhanden")
+    return { orientierung: "unterkunft_vorhanden", motiv: [d.grundText].filter(Boolean),
+      naechsteAktion: "Belegung prüfen: deckt sie den ganzen Einsatz?", signalStark: false };
+  if (d.stand === "kandidat" || s) {
+    const motiv = [...(d.stand === "kandidat" ? (d.kandidat && d.kandidat.gruende) || [] : []),
+      ...signalGruende];
+    return { orientierung: "unterkunft_pruefen", motiv,
+      naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten",
+      signalStark: !!(s && s.stark) || d.stand === "kandidat" };
+  }
+  if (d.stand === "pruefen" || d.stand === "regel_fehlt") {
+    const fehlt = (d.fehlt && d.fehlt.length ? d.fehlt
+      : ((d.regelStand && d.regelStand.fehlt) || [])).filter((f) => f !== "preis_pro_nacht");
+    // Seul le prix de l'offre manquait : ce n'est pas un manque de
+    // qualification. Sans signal ni seuil atteint, il n'y a rien à chercher.
+    if (!fehlt.length)
+      return { orientierung: "kein_pruefbedarf", motiv: [], naechsteAktion: "keine", signalStark: false };
+    return { orientierung: "angaben_fehlen",
+      motiv: [`fehlt: ${fehlt.map((f) => FEHLT_TEXT[f] || f).join(", ")}`],
+      naechsteAktion: fehlt.includes("entfernung") ? "Entfernung berechnen oder Startadresse ergänzen"
+        : "Fahrtkostenregel in den Parametern festlegen",
+      signalStark: false };
+  }
+  return { orientierung: "kein_pruefbedarf", motiv: [], naechsteAktion: "keine", signalStark: false };
+}
+
+export function entscheidungFuerMitarbeiter(args = {}) {
+  const d = entscheidungKern(args);
+  const o = orientierungVon(d, args.signal || null);
+  // Un candidat né du SIGNAL (et non de la distance) reçoit la même
+  // recommandation chiffrée que les autres, dès que l'économie est connue.
+  const empfehlung = o.orientierung === "unterkunft_pruefen" && d.stand === "kein_kandidat"
+    && d.ersparnis && d.ersparnis.empfehlung !== "pruefen" ? d.ersparnis.empfehlung : d.empfehlung;
+  return { ...d, ...o, empfehlung, signal: args.signal || null };
+}
+
+function entscheidungKern({
   mitarbeiterId = "", mitarbeiterName = "", baustelle = "",
   tage = [], nachtSchicht = false, anreiseVorabend = false, abreiseFolgetag = false,
   routeKm = null, routeMinuten = null, plzStufe = "",
@@ -580,11 +741,17 @@ export function entscheidungFuerMitarbeiter({
       suche: null, vorhandeneUnterkunft };
 
   // ② LA RÈGLE DU TRAJET. Sans elle, aucun euro de trajet : « Regel fehlt ».
+  // WORTLAUT 269 — l'homme qui n'a pas de lit « doit faire tous les jours la
+  // route aller-retour ». Sans indication contraire, c'est donc UN aller-retour
+  // PAR JOUR planifié, et non un seul pour toute la mission : compter un seul
+  // trajet comparait une semaine de logement à une journée de route.
   const fahrten = fahrtenProWoche == null
-    ? (folge.laenge > 0 ? 1 : 0)   // une mission, un aller-retour, sauf indication contraire
+    ? folge.laenge
     : Math.trunc(Number(fahrtenProWoche)) || 0;
-  const fahrt = fahrtKosten({ distanzKm: entfernung.km.bekannt ? entfernung.km.wert : null,
-    fahrten, regeln: P });
+  const distanz = entfernung.km.bekannt ? entfernung.km.wert : null;
+  const fahrt = fahrtKosten({ distanzKm: distanz, fahrten, regeln: P });
+  // …et, du côté du logement, l'aller du début et le retour de la fin.
+  const anAbreise = fahrtKosten({ distanzKm: distanz, fahrten: 1, regeln: P });
   const uk = unterkunftKosten({
     naechte: naechte.naechte,
     preisProNachtEuro: angebot && angebot.preisProNachtEuro != null ? angebot.preisProNachtEuro : null,
@@ -593,7 +760,8 @@ export function entscheidungFuerMitarbeiter({
     stornoEuro: angebot ? angebot.stornoEuro : 0,
     regeln: P,
   });
-  const ers = ersparnisRechnen({ fahrtEuro: fahrt.betrag, unterkunftEuro: uk.betrag, regeln: P });
+  const ers = ersparnisRechnen({ fahrtEuro: fahrt.betrag, unterkunftEuro: uk.betrag,
+    anAbreiseEuro: anAbreise.betrag, regeln: P });
   const kandidat = kandidatPruefen({ entfernung, tageInFolge: folge.laenge, regeln: P });
   const drg = dringlichkeit({ abfahrtDatum: folge.von, heute, tageInFolge: folge.laenge,
     entfernung, freiePlaetze, ersparnis: ers, regeln: P });
@@ -603,7 +771,7 @@ export function entscheidungFuerMitarbeiter({
   if (!basis.regelStand.bereit)
     return { ...basis, stand: "regel_fehlt", empfehlung: "keine",
       grundText: "Regel fehlt: die Fahrtkostenregel ist nicht gesagt",
-      fahrt, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
+      fahrt, anAbreise, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
       vorhandeneUnterkunft: null };
 
   // ③ UNE ENTRÉE MANQUE : on nomme laquelle, sans verdict chiffré.
@@ -613,7 +781,7 @@ export function entscheidungFuerMitarbeiter({
   if (fehlt.length)
     return { ...basis, stand: "pruefen", empfehlung: "keine", fehlt,
       grundText: `prüfen: ${fehlt.join(", ")}`,
-      fahrt, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
+      fahrt, anAbreise, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
       vorhandeneUnterkunft: null };
 
   return {
@@ -627,7 +795,7 @@ export function entscheidungFuerMitarbeiter({
     grundText: kandidat.kandidat
       ? [...kandidat.gruende, ers.formel].join(" ; ")
       : kandidat.gruende.join(" ; "),
-    fahrt, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
+    fahrt, anAbreise, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
     vorhandeneUnterkunft: null,
   };
 }
@@ -656,6 +824,51 @@ export function entscheidungenSortieren(dossiers = []) {
 // ------------------------------------------------------------
 export const ENTSCHEIDUNG_WAHL = Object.freeze(["unterkunft", "fahrt", "offen"]);
 
+/** Concept du 30.09, §6 : « Besoin confirmé → offre trouvée → solution
+ *  choisie → réservation confirmée → séjour terminé. » Des étapes DISTINCTES :
+ *  une offre choisie n'est pas un logement réservé. */
+export const UNTERKUNFT_SCHRITTE = Object.freeze(["bedarf_bestaetigt", "angebot_gefunden",
+  "gewaehlt", "gebucht", "beendet"]);
+export const SCHRITT_TEXT = Object.freeze({
+  bedarf_bestaetigt: "Bedarf bestätigt", angebot_gefunden: "Angebot gefunden",
+  gewaehlt: "Lösung gewählt", gebucht: "Buchung bestätigt", beendet: "Aufenthalt beendet",
+});
+
+/** Le refus d'un pas. Avancer est libre, dans l'ordre ; RECULER exige un
+ *  motif (la règle de toute porte de retour de la maison). */
+export function schrittFehler(alt, neu, grund = "") {
+  const ia = UNTERKUNFT_SCHRITTE.indexOf(clean(alt));
+  const ib = UNTERKUNFT_SCHRITTE.indexOf(clean(neu));
+  if (ib < 0) return "Unbekannter Schritt.";
+  if (ia >= 0 && ib < ia && !clean(grund)) return "Ein Schritt zurück braucht einen Grund.";
+  if (ia === ib) return "Dieser Schritt ist bereits gesetzt.";
+  return null;
+}
+
+/** Un candidat ajouté à la main (concept §3) : il faut savoir qui, où, quand. */
+export function kandidatFehler(k) {
+  const e = k || {};
+  if (!clean(e.mitarbeiterName) && !clean(e.mitarbeiterId)) return "Mitarbeiter ist Pflicht.";
+  if (!clean(e.baustelle)) return "Baustelle ist Pflicht.";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(clean(e.von).slice(0, 10)))
+    return "Beginn (von) ist Pflicht, Format JJJJ-MM-TT.";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(clean(e.bis).slice(0, 10)))
+    return "Ende (bis) ist Pflicht, Format JJJJ-MM-TT.";
+  if (clean(e.bis).slice(0, 10) < clean(e.von).slice(0, 10)) return "Ende liegt vor dem Beginn.";
+  return null;
+}
+
+/** Les jours ISO d'une période, bornes comprises (au plus 62 jours : un
+ *  candidat n'est pas un contrat à l'année). */
+export function tageZwischen(von, bis) {
+  const out = [];
+  const a = revDate(clean(von).slice(0, 10) + "T12:00:00");
+  const b = revDate(clean(bis).slice(0, 10) + "T12:00:00");
+  if (!a || !b || b < a) return out;
+  for (const d = new Date(a); d <= b && out.length < 62; d.setDate(d.getDate() + 1)) out.push(isoDay(d));
+  return out;
+}
+
 /** La règle de validité d'un enregistrement, LUE PAR LA PORTE.
  *  Rend le message de refus, ou `null`. Un refus dit toujours pourquoi. */
 export function entscheidungFehler(d) {
@@ -670,6 +883,10 @@ export function entscheidungFehler(d) {
   if (clean(e.bis) && clean(e.bis).slice(0, 10) < clean(e.von).slice(0, 10))
     return "Ende liegt vor dem Beginn.";
   if (!clean(e.entschiedenVon)) return "Wer entschieden hat, ist Pflicht.";
+  // Concept du 30.09, §3 : « Retenir les trajets quotidiens, avec motif
+  // lorsqu'un signal important subsiste. »
+  if (clean(e.wahl) === "fahrt" && e.signalStark && !clean(e.notiz))
+    return "Ein Grund ist Pflicht: das Signal (Kosten oder Ruhe) bleibt bestehen.";
   if (clean(e.wahl) === "unterkunft") {
     if (!clean(e.angebotName)) return "Das gewählte Angebot ist Pflicht.";
     if (!clean(e.quelle)) return "Die Quelle des Angebots ist Pflicht.";
