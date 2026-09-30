@@ -547,26 +547,6 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
-  // 30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
-  // « ca doi etre pouvoir visible avant de tellecharger » « en pdf » « oui les
-  // lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
-  // tellechrgeable en pdf ». DokumentAnsicht porte le panneau d'aperçu depuis
-  // le 30.09, et `pdfAnsehen` (geraet.js) peint les pages ; il manquait le fil
-  // entre les deux : sans `onAnsehen`, le bouton « PDF ansehen » n'existait
-  // sur AUCUN hôte, et la clause restait une règle que rien n'appelait.
-  //
-  // LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET : `pdfAnsehen`
-  // rend un `herunterladen()` qui descend CETTE pièce-là, et l'écran l'appelle
-  // — jsPDF date chaque fabrication, deux tirages ne donnent jamais les mêmes
-  // octets.
-  const ansehenGeste = async (id) => {
-    const dok = dokVon(id);
-    const gab = gabaritVon(dok);
-    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const { plan, datei } = await pdfErzeugen(dok, gab);
-    const r = await pdfAnsehen(datei);
-    return { ...r, plan };
-  };
   // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN, PAR LA PORTE.
   // L'écran compose un LOT et ne l'écrit pas : c'est
   // `dokumentAblage.korrigieren` qui juge le droit (domaine « dateien »), la
@@ -705,11 +685,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            ouvrir une version en créait une nouvelle, à chaque clic. */
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
-        /* Wortlaut 258 : on VOIT le PDF avant de le descendre. */
+        /* Wortlaut 258 : on VOIT le PDF avant de le descendre — la feuille
+           vue EST la feuille téléchargée, octet pour octet. */
         onAnsehen={ansehenGeste}
         onHerunterladen={herunterladenGeste}
-        /* Wortlaut 258 : on VOIT la feuille avant de la télécharger. */
-        onAnsehen={ansehenGeste}
         onDrucken={druckenGeste}
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
