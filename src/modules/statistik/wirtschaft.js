@@ -721,7 +721,11 @@ export function vollstaendigkeit({ luecken = [], basisGewicht = 12 } = {}) {
   const last = liste.reduce((s, l) => s + l.gewicht, 0);
   const prozent = Math.max(0, Math.round((1 - last / Math.max(basisGewicht, last || 1)) * 100));
   const sperrend = liste.filter((l) => l.sperrt);
-  const stufe = sperrend.length ? "unzureichend" : (prozent >= 90 ? "vollstaendig" : "teilweise");
+  // « VOLLSTÄNDIG » NE SE NÉGOCIE PAS AU POURCENTAGE. Une seule lacune, si
+  // légère soit-elle, suffit à ce que le tableau ne soit pas complet : un
+  // seuil (« au-dessus de 90 %, on dit complet ») rendrait invisible le
+  // Tankbeleg manquant et referait le zéro muet sous un autre nom.
+  const stufe = sperrend.length ? "unzureichend" : (liste.length ? "teilweise" : "vollstaendig");
   return { prozent, stufe, luecken: liste, sperrend,
     // LE VERROU DU MOT. Tant qu'il est faux, aucune surface n'écrit
     // « Defizit » : elle écrit « Defizit vermutet », et elle dit pourquoi.
@@ -1136,8 +1140,13 @@ export function aufgabeAusBefund(b) {
     ].filter(Boolean).join("\n"),
     besitzerRolle: clean(b.besitzerRolle),
     deadline: clean(b.frist) || null,
-    prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "normal",
-    quelle: "statistik_befund",
+    // LE VOCABULAIRE EST CELUI DE LA PORTE QUI REÇOIT, pas celui de la
+    // Statistik : `koordination/logic.js#TODO_PRIO` connaît trois mots
+    // (info, wichtig, kritisch) et `TODO_QUELLE` trois autres. Inventer
+    // « normal » ou « statistik_befund » ferait refuser la tâche par
+    // `todoFehler` — un lien mort de plus, et personne pour le voir.
+    prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "info",
+    quelle: "auto_vorschlag",
     vorschlagKey: `befund:${clean(b.id) || clean(b.baustelle) + ":" + clean(b.titel)}`,
     refTabelle: "statistik_befunde",
     refId: clean(b.id) || null,
