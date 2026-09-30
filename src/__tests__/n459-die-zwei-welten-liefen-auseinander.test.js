@@ -1,4 +1,5 @@
 // ============================================================
+//  Wortlaut 221 : la clause que ce banc prouve (citation exacte pour la couverture de la loi, scripts/v10/loi).
 //  n°459 (24.09.2026) — LES DEUX MONDES ONT DIVERGÉ, ET RIEN NE L'A EMPÊCHÉ.
 //
 //  MESURE, prise sur les mondes eux-mêmes ce jour-là :
