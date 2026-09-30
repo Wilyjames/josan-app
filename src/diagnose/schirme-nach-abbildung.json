@@ -1,0 +1,1904 @@
+{
+ "erzeugtAm": "2026-09-30",
+ "quelle": "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
+ "warum": "Le registre des 191 pages (src/diagnose/seiten-abdeckung.json) est batî sur le jumeau HTML du 05.09.2026 : ses 469 blocs sont figes, et un ecran ne du 29.09 ne peut pas y entrer. La clause 232 exige pourtant que TOUT ecran livre porte ses ancres et sa recette. Ce fichier est cette seconde source. Il n'affaiblit pas la premiere : il la complete, et un banc verifie que chaque ancre citee EXISTE vraiment dans son fichier.",
+ "regel": "Chaque ecran ne apres l'Abbildung du 05.09 porte : son fichier, son profil, ses ancres litterales, ses ancres de gabarit (une par ligne, par jour, par categorie) et au moins une recette avec ses gestes et ce qui doit se LIRE.",
+ "schirme": [
+  {
+   "id": "zeiterfassung",
+   "titel": "Zeiterfassung — la saisie des heures, centralisee",
+   "geboren": "2026-09-29",
+   "klausel": "226 (update 17), 228 (le rendu est une exigence)",
+   "phase": "C bis · Z2 (l'ecran), Z4 (l'integration)",
+   "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+   "profile": [
+    "einsatzleiter",
+    "lnb",
+    "lohn",
+    "teamleiter",
+    "chefin",
+    "master",
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "KOMMUNIKATION > Durchfuehrung > volet « Zeiterfassung »",
+     "sicht": "durchfuehrung",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "df-volet",
+      "df-volet-board",
+      "df-volet-zeit"
+     ]
+    },
+    {
+     "weg": "PLANUNG > Leistungsnachweise > onglet « Praesenz »",
+     "sicht": "ln",
+     "wirt": "src/modules/ln/components/LnManagementView.jsx",
+     "anker": [
+      "ln-volet-praesenz",
+      "ln-praesenz-zeit"
+     ]
+    },
+    {
+     "weg": "LOHN > Lohn-Monat > onglet « Zeiterfassung »",
+     "sicht": "lohn",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "lm-volet-zeit"
+     ]
+    },
+    {
+     "weg": "KOMMUNIKATION > Abwesenheiten > volet « Zeiterfassung »",
+     "sicht": "lohn",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit"
+     ]
+    },
+    {
+     "weg": "Mitarbeiter > Plan (Sakra-Mappe du jour)",
+     "sicht": "sakra",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-sakra-zeit"
+     ]
+    }
+   ],
+   "anker": [
+    "ze-abschluss",
+    "ze-abwesenheit",
+    "ze-alle-anwesend",
+    "ze-chip-abweichung",
+    "ze-chip-abwesenheit",
+    "ze-chip-durchfuehrung",
+    "ze-chip-korrekturen",
+    "ze-chip-praesenz",
+    "ze-detail",
+    "ze-detail-ohne-quelle",
+    "ze-detail-quelle",
+    "ze-durch-grund",
+    "ze-durch-wahl",
+    "ze-export-lnw",
+    "ze-export-nachweis",
+    "ze-filter",
+    "ze-filter-baustelle",
+    "ze-filter-kanal",
+    "ze-filter-person",
+    "ze-gitter",
+    "ze-gruppe",
+    "ze-historie",
+    "ze-historie-tafel",
+    "ze-historie-zu",
+    "ze-ist-bis",
+    "ze-ist-speichern",
+    "ze-ist-von",
+    "ze-journal-ungemessen",
+    "ze-kanal",
+    "ze-kasten",
+    "ze-kasten-durchgefuehrt",
+    "ze-klaerung",
+    "ze-klaerung-liste",
+    "ze-klaerung-n",
+    "ze-klaerung-ungemessen",
+    "ze-kopf",
+    "ze-korrektur",
+    "ze-leer-filter",
+    "ze-leer-sicht",
+    "ze-leer-ungemessen",
+    "ze-meldung",
+    "ze-nach-plan",
+    "ze-ohne-befund",
+    "ze-praesenz-grund",
+    "ze-praesenz-wahl",
+    "ze-ruecknahme",
+    "ze-schirm",
+    "ze-unten",
+    "ze-zeile",
+    "ze-zelle-schliessen",
+    "ze-zusatz-fehlt"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "ze-filter-",
+     "beispiel": "ze-filter-vor_abschluss",
+     "was": "une ancre par marque de filtre (vor_abschluss, ohne_befund, abweichung, klaerung)"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "U-ZE-01",
+     "titel": "La grille, plan a cote du reel",
+     "gesten": [
+      "Ouvrir KOMMUNIKATION > Durchfuehrung sur une semaine a deux chantiers",
+      "Cliquer le volet « Zeiterfassung » (df-volet-zeit)"
+     ],
+     "lesen": [
+      "un ze-gruppe par chantier, « Ohne Baustelle (Abwesenheit) » EN DERNIER",
+      "un ze-kasten par jour, et sur chaque ze-zeile le plan a cote du reel",
+      "ze-chip-abweichung en clair (« +0:40 ») ; une ligne sans heures reelles porte « nicht gemessen », jamais « ±0:00 »"
+     ]
+    },
+    {
+     "id": "U-ZE-02",
+     "titel": "La pastille, jamais le bouton",
+     "gesten": [
+      "Passer ze-praesenz-wahl de « offen » a « abwesend »"
+     ],
+     "lesen": [
+      "ze-chip-praesenz passe de slate a red",
+      "ze-ohne-befund apparait (« Abwesend ohne Grund ist kein Befund. »)",
+      "le bouton d'a cote ne change PAS de couleur"
+     ]
+    },
+    {
+     "id": "U-ZE-03",
+     "titel": "Tous presents — ce qui est saute est nomme",
+     "gesten": [
+      "Sur un Kasten a une ligne muette, une presente et une absente qualifiee, cliquer ze-alle-anwesend puis confirmer"
+     ],
+     "lesen": [
+      "la confirmation nomme « Betroffen: 1 » et « Uebersprungen » avec les deux noms et leur motif",
+      "apres coup, seule la ligne muette a change ; l'horodatage de la presente et le motif de l'absente sont intacts"
+     ]
+    },
+    {
+     "id": "U-ZE-04",
+     "titel": "Heures du plan — une DECISION, pas un defaut",
+     "gesten": [
+      "Cliquer ze-nach-plan",
+      "Ouvrir ze-historie sur une ligne posee"
+     ],
+     "lesen": [
+      "la confirmation dit que c'est une DECISION et nomme la source « nach Plan »",
+      "la ligne deja saisie est nommee dans « Uebersprungen » et ses heures n'ont pas bouge",
+      "la provenance dit « Nach Plan »"
+     ]
+    },
+    {
+     "id": "U-ZE-05",
+     "titel": "Annulation dans la session",
+     "gesten": [
+      "Apres U-ZE-04, cliquer ze-ruecknahme en laissant le motif VIDE",
+      "Recommencer avec un motif"
+     ],
+     "lesen": [
+      "« Eine Ruecknahme braucht einen Grund. » et rien n'est retire",
+      "avec motif : seules les heures posees « nach Plan » partent, la mesure saisie reste et son nom apparait dans les sautees"
+     ]
+    },
+    {
+     "id": "U-ZE-06",
+     "titel": "La cloture refuse en NOMMANT",
+     "gesten": [
+      "Cliquer ze-abschluss sur un mois incomplet",
+      "Retirer le mois choisi"
+     ],
+     "lesen": [
+      "le bouton est desactive et son title dit « Noch offen: <les noms> »",
+      "sans mois : « Ohne Monat gibt es nichts abzuschliessen — den Monat waehlen. »",
+      "sans destination : « Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders. »"
+     ]
+    },
+    {
+     "id": "U-ZE-07",
+     "titel": "Clavier",
+     "gesten": [
+      "Cliquer une cellule, puis Fleche bas, Fleche droite, Entree, Echap"
+     ],
+     "lesen": [
+      "le focus descend d'une ligne en gardant la colonne, puis passe a la colonne suivante sans quitter la ligne",
+      "Entree ouvre ze-detail avec la provenance de la colonne, Echap le referme",
+      "dans un champ d'heure, les fleches deplacent le CURSEUR"
+     ]
+    },
+    {
+     "id": "U-ZE-08",
+     "titel": "Vue sakra — son equipe, son jour",
+     "gesten": [
+      "Ouvrir Mitarbeiter > Plan sous un Sakra du jour (ma-sakra-zeit)"
+     ],
+     "lesen": [
+      "seules les lignes de SON chantier et du JOUR",
+      "le champ de motif n'apparait pas (le Sakra signale, il ne qualifie pas)",
+      "sans equipe connue : ze-leer-sicht avec « Ohne bekanntes Team … »",
+      "les gestes d'ecriture sont desactives et leur title nomme le domaine « Zeiterfassung » (le profil mitarbeiter n'y est pas dans SCHREIB_BEREICHE)"
+     ]
+    },
+    {
+     "id": "U-ZE-09",
+     "titel": "Les trois vides ne se confondent pas",
+     "gesten": [
+      "Ouvrir sans semaine",
+      "Activer tous les filtres",
+      "Ouvrir une vue impossible"
+     ],
+     "lesen": [
+      "ze-leer-ungemessen (« Noch nicht gemessen. »)",
+      "ze-leer-filter (« Die Filter schliessen alles aus — einen davon loesen. »)",
+      "ze-leer-sicht"
+     ]
+    },
+    {
+     "id": "U-ZE-10",
+     "titel": "La case et son passe",
+     "gesten": [
+      "Cliquer ze-historie"
+     ],
+     "lesen": [
+      "quatre sections — Herkunft, Korrekturen, Klaerung, Journal",
+      "les fils de Klaerung avec leur statut, « offen » en ambre",
+      "chacune dit « nicht gemessen » quand elle n'a pas ete lue, jamais « keine »"
+     ]
+    },
+    {
+     "id": "U-ZE-11",
+     "titel": "Telephone, 375 px",
+     "gesten": [
+      "Ouvrir l'ecran a 375 px"
+     ],
+     "lesen": [
+      "une personne par carte, chaque valeur precedee de son intitule",
+      "aucun defilement horizontal, filtres colles en haut",
+      "ze-abwesenheit et ze-ruecknahme colles en bas au pouce, cibles a 44 px"
+     ]
+    },
+    {
+     "id": "U-ZE-12",
+     "titel": "Les deux sorties",
+     "gesten": [
+      "Cliquer ze-export-nachweis puis ze-export-lnw"
+     ],
+     "lesen": [
+      "« Uebergeben. » quand un hote les recoit",
+      "sans hote, le title « Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu uebergeben. »"
+     ]
+    },
+    {
+     "id": "U-ZE-13",
+     "titel": "Les cinq portes montrent la MEME journee",
+     "gesten": [
+      "Par df-volet-zeit, poser 06:00-14:40 sur une personne (ze-ist-von, ze-ist-bis, ze-ist-speichern)",
+      "Ouvrir la meme semaine par ln-volet-praesenz (la zone ln-praesenz-zeit), puis par lm-volet-zeit, puis par abw-volet-zeit"
+     ],
+     "lesen": [
+      "les trois autres portes montrent 06:00-14:40 sur la meme ze-zeile, avec la meme ze-chip-praesenz et le meme ze-chip-abweichung",
+      "aucune ne montre une valeur differente : une seule entree de matrice (« zeitbefund ») et les memes sept commandes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buero-kalender",
+   "titel": "Buero-Kalender — la saisie des heures de bureau par exception",
+   "geboren": "2026-09-29",
+   "klausel": "227 (update 17 bis), 228",
+   "phase": "P · Z5 (l'ecran), Z4 (le registre)",
+   "datei": "src/modules/lohn/components/BueroKalender.jsx",
+   "profile": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "LOHN > Buero > volet « Monatskalender »",
+     "sicht": "kalender",
+     "wirt": "src/modules/lohn/components/BueroTab.jsx",
+     "anker": [
+      "buero-erfassungsart",
+      "buero-erfassung-tag",
+      "buero-erfassung-kalender",
+      "buero-kalender-karte"
+     ]
+    }
+   ],
+   "anker": [
+    "bk",
+    "bk-aktionen",
+    "bk-fehler",
+    "bk-gitter",
+    "bk-halb",
+    "bk-hinweis",
+    "bk-hinweis-abwesenheit",
+    "bk-kopf",
+    "bk-leer-antraege",
+    "bk-leer-eintraege",
+    "bk-leer-mitarbeiter",
+    "bk-legende",
+    "bk-mitarbeiter",
+    "bk-summe",
+    "bk-summe-abwesend",
+    "bk-summe-erfasst",
+    "bk-summe-stunden",
+    "bk-summe-vertrag",
+    "bk-uebernehmen",
+    "bk-verworfen",
+    "bk-werkzeug",
+    "bk-wochentage",
+    "bk-zuruecknehmen"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "bk-tag-",
+     "beispiel": "bk-tag-2026-10-06",
+     "was": "une ancre par jour du mois, datee"
+    },
+    {
+     "praefix": "bk-art-",
+     "beispiel": "bk-art-urlaub",
+     "was": "une ancre par art d'exception (urlaub, krank, unbezahlt, feiertag, sonstiges)"
+    },
+    {
+     "praefix": "bk-lg-",
+     "beispiel": "bk-lg-nach_vertrag",
+     "was": "une ancre par case de legende"
+    },
+    {
+     "praefix": "bk-fehlt-",
+     "beispiel": "bk-fehlt-soll_pro_tag",
+     "was": "une ancre par manque nomme"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "U-BK-01",
+     "titel": "Le volet et la grille du mois",
+     "gesten": [
+      "Lohn > onglet Buero, choisir le mois, cliquer buero-erfassung-kalender",
+      "Choisir un salarie de bureau dans bk-mitarbeiter"
+     ],
+     "lesen": [
+      "la carte buero-kalender-karte et la zone bk apparaissent, la carte « Buero-Tag erfassen » se retire sans disparaitre du choix",
+      "bk-gitter dessine une case par jour du mois",
+      "bk-summe-vertrag donne le nombre de journees proposees et bk-summe-stunden leurs heures"
+     ]
+    },
+    {
+     "id": "U-BK-02",
+     "titel": "Ce qui se pose SANS clic",
+     "gesten": [
+      "Dans bk-gitter, lire la case bk-tag- d'un jour ferie de la maison",
+      "Lire la case bk-tag- d'un jour d'Urlaub deja approuve"
+     ],
+     "lesen": [
+      "pastille « Feiertag », « 0 h », source « Feiertag des Hauses », et son title dit que le Nachweis porte ce jour comme absence",
+      "pastille « Urlaub », source « aus dem Antrag », SANS aucun clic"
+     ]
+    },
+    {
+     "id": "U-BK-03",
+     "titel": "Le clic pose une ABSENCE",
+     "gesten": [
+      "Cliquer bk-art-krank puis trois cases ouvrees",
+      "Cliquer bk-art-unbezahlt puis une case, et annuler la question",
+      "Cliquer bk-halb puis bk-art-krank puis une case"
+     ],
+     "lesen": [
+      "les trois portent la pastille « Krank », bk-summe-abwesend monte de trois et bk-summe-vertrag baisse de trois",
+      "la question « Grund (Pflicht) » s'ouvre ; l'annuler ne change rien",
+      "la case porte « Krank ½ » et la moitie des heures du contrat"
+     ]
+    },
+    {
+     "id": "U-BK-04",
+     "titel": "La reprise du mois, et sa seconde passe",
+     "gesten": [
+      "Cliquer bk-zuruecknehmen",
+      "Cliquer bk-uebernehmen puis OK",
+      "Cliquer bk-uebernehmen une seconde fois"
+     ],
+     "lesen": [
+      "toutes les cases reviennent a leur proposition et le bouton se desactive avec son motif",
+      "la question dit le nombre de jours et le total d'heures ; apres OK ces jours portent « erfasst » et le volet « Tag fuer Tag » montre les memes lignes ; AUCUNE ligne sur un ferie, un Urlaub approuve ou un jour clique absent",
+      "la seconde passe est refusee et son title dit « Keine neuen Tage zu uebernehmen »"
+     ]
+    },
+    {
+     "id": "U-BK-05",
+     "titel": "Mois clos, droit retire, telephone",
+     "gesten": [
+      "Clore le mois puis le rouvrir",
+      "Ouvrir l'onglet sous un profil sans droit d'ecriture",
+      "Ouvrir a 375 px",
+      "Poser une ecriture a la main sur un jour, puis revenir au calendrier"
+     ],
+     "lesen": [
+      "le choix et les deux cartes se retirent au profit de « Monat geschlossen », et rouvrir les ramene",
+      "bk-uebernehmen est desactive et son title nomme la Lohnbuchhaltung",
+      "une colonne, chaque case porte son jour de semaine, cible 44 px, aucun defilement horizontal",
+      "la case porte « erfasst » avec ses heures, le clic dessus est refuse et son title dit pourquoi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "akte",
+   "titel": "Akte",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details » > « Akte »",
+     "sicht": "plan",
+     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+     "anker": [
+      "phasec.voile",
+      "phasec.panel"
+     ]
+    }
+   ],
+   "anker": [
+    "akte.schirm",
+    "akte.kopf",
+    "akte.identitaet",
+    "akte.schichten",
+    "akte.dokumente",
+    "akte.kontrollen",
+    "akte.ln",
+    "akte.material",
+    "akte.entscheidungen",
+    "akte.aktionen",
+    "akte.leer",
+    "akte.fehler",
+    "akte.schliessen",
+    "akte.dokument-oeffnen",
+    "akte.checkliste-oeffnen",
+    "akte.kontrolle-vorbereiten"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "akte-r1",
+     "titel": "Ouvrir un Kasten du Wochenplan, puis « Akte »",
+     "gesten": [
+      "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide."
+     ],
+     "lesen": [
+      "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide."
+     ]
+    },
+    {
+     "id": "akte-r2",
+     "titel": "Lire akte.identitaet",
+     "gesten": [
+      "Lire akte.identitaet : six paires ; une valeur absente s'écrit « zu ergänzen », jamais 0 ni un tiret."
+     ],
+     "lesen": [
+      "Lire akte.identitaet : six paires ; une valeur absente s'écrit « zu ergänzen », jamais 0 ni un tiret."
+     ]
+    },
+    {
+     "id": "akte-r3",
+     "titel": "Lire akte.schichten",
+     "gesten": [
+      "Lire akte.schichten : chaque ligne porte sa date, sa semaine, son horaire et son statut ; une colonne vide dit « zu ergänzen »."
+     ],
+     "lesen": [
+      "Lire akte.schichten : chaque ligne porte sa date, sa semaine, son horaire et son statut ; une colonne vide dit « zu ergänzen »."
+     ]
+    },
+    {
+     "id": "akte-r4",
+     "titel": "Cliquer le premier akte.dokument-oeffnen",
+     "gesten": [
+      "Cliquer le premier akte.dokument-oeffnen : la Dokument-Ansicht s'ouvre sur CE document (dokument.kopf porte le même gabarit)."
+     ],
+     "lesen": [
+      "Cliquer le premier akte.dokument-oeffnen : la Dokument-Ansicht s'ouvre sur CE document (dokument.kopf porte le même gabarit)."
+     ]
+    },
+    {
+     "id": "akte-r5",
+     "titel": "Revenir, cliquer akte.checkliste-oeffnen",
+     "gesten": [
+      "Revenir, cliquer akte.checkliste-oeffnen : checkliste.schirm apparaît ; puis akte.kontrolle-vorbereiten : kontrolle.schirm apparaît."
+     ],
+     "lesen": [
+      "Revenir, cliquer akte.checkliste-oeffnen : checkliste.schirm apparaît ; puis akte.kontrolle-vorbereiten : kontrolle.schirm apparaît."
+     ]
+    },
+    {
+     "id": "akte-r6",
+     "titel": "Lire akte.entscheidungen",
+     "gesten": [
+      "Lire akte.entscheidungen : soit la phrase « Nichts offen », soit une liste — jamais une liste vide sans phrase."
+     ],
+     "lesen": [
+      "Lire akte.entscheidungen : soit la phrase « Nichts offen », soit une liste — jamais une liste vide sans phrase."
+     ]
+    },
+    {
+     "id": "akte-r7",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal."
+     ],
+     "lesen": [
+      "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dokument-ansicht",
+   "titel": "Dokument-Ansicht",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/dateien/components/DokumentAnsicht.jsx",
+   "profile": [
+    "einsatzleiter",
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "Akte > un document, ou DATEN > Datencenter > un document",
+     "sicht": "datencenter",
+     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+     "anker": [
+      "phasec.voile",
+      "phasec.panel"
+     ]
+    }
+   ],
+   "anker": [
+    "dokument.schirm",
+    "dokument.kopf",
+    "dokument.aktionen",
+    "dokument.refus",
+    "dokument.empfaenger",
+    "dokument.offen",
+    "dokument.vorschau",
+    "dokument.rueckgabe",
+    "dokument.versionen",
+    "dokument.verlauf",
+    "dokument.schliessen",
+    "dokument.pdf",
+    "dokument.drucken",
+    "dokument.whatsapp",
+    "dokument.app-senden",
+    "dokument.empfaenger-waehlen",
+    "dokument.versenden",
+    "dokument.unterschrieben",
+    "dokument.abgelehnt",
+    "dokument.neue-version",
+    "dokument.rueckgabe-waehlen",
+    "dokument.version-oeffnen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "dokument-ansicht-r1",
+     "titel": "Depuis akte.dokument-oeffnen",
+     "gesten": [
+      "Depuis akte.dokument-oeffnen : dokument.kopf porte le titre du gabarit et une pastille d'état — l'état se lit dans la pastille, jamais dans la couleur d'un bouton."
+     ],
+     "lesen": [
+      "Depuis akte.dokument-oeffnen : dokument.kopf porte le titre du gabarit et une pastille d'état — l'état se lit dans la pastille, jamais dans la couleur d'un bouton."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r2",
+     "titel": "Lire dokument.offen",
+     "gesten": [
+      "Lire dokument.offen : chaque manque porte son libellé ; un manque obligatoire porte la pastille « Pflicht » et son motif."
+     ],
+     "lesen": [
+      "Lire dokument.offen : chaque manque porte son libellé ; un manque obligatoire porte la pastille « Pflicht » et son motif."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r3",
+     "titel": "Lire dokument.vorschau",
+     "gesten": [
+      "Lire dokument.vorschau : une valeur absente s'écrit « zu ergänzen » ; les cases à cocher sont VIDES et aucune signature n'est dessinée."
+     ],
+     "lesen": [
+      "Lire dokument.vorschau : une valeur absente s'écrit « zu ergänzen » ; les cases à cocher sont VIDES et aucune signature n'est dessinée."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r4",
+     "titel": "Cliquer dokument.pdf",
+     "gesten": [
+      "Cliquer dokument.pdf : le PDF descend ; aucune signature ni numéro de bureau n'y est rempli."
+     ],
+     "lesen": [
+      "Cliquer dokument.pdf : le PDF descend ; aucune signature ni numéro de bureau n'y est rempli."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r5",
+     "titel": "Lire dokument.empfaenger",
+     "gesten": [
+      "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case."
+     ],
+     "lesen": [
+      "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r6",
+     "titel": "Avec une case obligatoire ouverte",
+     "gesten": [
+      "Avec une case obligatoire ouverte : dokument.whatsapp et dokument.app-senden sont refusés ET leur title dit pourquoi ; dokument.pdf reste offert."
+     ],
+     "lesen": [
+      "Avec une case obligatoire ouverte : dokument.whatsapp et dokument.app-senden sont refusés ET leur title dit pourquoi ; dokument.pdf reste offert."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r7",
+     "titel": "Décocher un dokument.empfaenger-waehlen",
+     "gesten": [
+      "Décocher un dokument.empfaenger-waehlen : le compte de dokument.app-senden baisse d'une personne ; cliquer dokument.app-senden : la cloche de chaque personne cochée porte le PDF, et l'état passe à « gesendet »."
+     ],
+     "lesen": [
+      "Décocher un dokument.empfaenger-waehlen : le compte de dokument.app-senden baisse d'une personne ; cliquer dokument.app-senden : la cloche de chaque personne cochée porte le PDF, et l'état passe à « gesendet »."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r8",
+     "titel": "Sur un document figé",
+     "gesten": [
+      "Sur un document figé : dokument.versenden n'existe pas et dokument.neue-version existe — un geste impossible n'est pas grisé, il n'est pas là."
+     ],
+     "lesen": [
+      "Sur un document figé : dokument.versenden n'existe pas et dokument.neue-version existe — un geste impossible n'est pas grisé, il n'est pas là."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r9",
+     "titel": "Cliquer le dernier dokument.version-oeffnen",
+     "gesten": [
+      "Cliquer le dernier dokument.version-oeffnen : le panneau bascule sur cette version ; dokument.versionen marque la courante."
+     ],
+     "lesen": [
+      "Cliquer le dernier dokument.version-oeffnen : le panneau bascule sur cette version ; dokument.versionen marque la courante."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r10",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : dokument.aktionen passe en colonne, chaque geste fait au moins 44 px, aucun défilement horizontal."
+     ],
+     "lesen": [
+      "À 375 px : dokument.aktionen passe en colonne, chaque geste fait au moins 44 px, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "baustellen-checkliste",
+   "titel": "Baustellen-Checkliste",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/projekte/components/Checkliste.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
+     "sicht": "plan",
+     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+     "anker": [
+      "phasec.anr-wahl",
+      "phasec.anr-waehlen"
+     ]
+    }
+   ],
+   "anker": [
+    "checkliste.schirm",
+    "checkliste.kopf",
+    "checkliste.fehler",
+    "checkliste.abgleich",
+    "checkliste.auftrag",
+    "checkliste.listenkopf",
+    "checkliste.teil-a",
+    "checkliste.teil-b",
+    "checkliste.personal",
+    "checkliste.offen",
+    "checkliste.versionen",
+    "checkliste.aktionen",
+    "checkliste.leer",
+    "checkliste.schliessen",
+    "checkliste.akte-anlegen",
+    "checkliste.alle-anzeigen",
+    "checkliste.version-oeffnen",
+    "checkliste.entwurf-speichern"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "baustellen-checkliste-r1",
+     "titel": "Depuis akte.checkliste-oeffnen",
+     "gesten": [
+      "Depuis akte.checkliste-oeffnen : checkliste.abgleich porte une pastille d'état et, s'il existe, le numéro d'AKTE."
+     ],
+     "lesen": [
+      "Depuis akte.checkliste-oeffnen : checkliste.abgleich porte une pastille d'état et, s'il existe, le numéro d'AKTE."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r2",
+     "titel": "Sans AKTE",
+     "gesten": [
+      "Sans AKTE : checkliste.akte-anlegen existe ; le cliquer fait apparaître un numéro dans checkliste.abgleich."
+     ],
+     "lesen": [
+      "Sans AKTE : checkliste.akte-anlegen existe ; le cliquer fait apparaître un numéro dans checkliste.abgleich."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r3",
+     "titel": "Lire checkliste.auftrag",
+     "gesten": [
+      "Lire checkliste.auftrag : Auftrag de JOSAN, la partie checkliste.teil-a se remplit et checkliste.teil-b dit « entfällt » ; Fremdfirma, l'inverse ; inconnu, les deux restent ouvertes et la pastille est ambre."
+     ],
+     "lesen": [
+      "Lire checkliste.auftrag : Auftrag de JOSAN, la partie checkliste.teil-a se remplit et checkliste.teil-b dit « entfällt » ; Fremdfirma, l'inverse ; inconnu, les deux restent ouvertes et la pastille est ambre."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r4",
+     "titel": "Rapprochement ambigu",
+     "gesten": [
+      "Rapprochement ambigu : checkliste.aktionen n'existe PAS — on ne pose pas un brouillon dans un dossier qu'on n'a pas su choisir."
+     ],
+     "lesen": [
+      "Rapprochement ambigu : checkliste.aktionen n'existe PAS — on ne pose pas un brouillon dans un dossier qu'on n'a pas su choisir."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r5",
+     "titel": "Lire checkliste.personal",
+     "gesten": [
+      "Lire checkliste.personal : une fonction dont le sigle n'a pas été reconnu porte la pastille « Kürzel roh » — jamais fondue en silence."
+     ],
+     "lesen": [
+      "Lire checkliste.personal : une fonction dont le sigle n'a pas été reconnu porte la pastille « Kürzel roh » — jamais fondue en silence."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r6",
+     "titel": "Lire checkliste.offen",
+     "gesten": [
+      "Lire checkliste.offen : les manques obligatoires d'abord ; cliquer checkliste.alle-anzeigen déroule le reste et le bouton disparaît."
+     ],
+     "lesen": [
+      "Lire checkliste.offen : les manques obligatoires d'abord ; cliquer checkliste.alle-anzeigen déroule le reste et le bouton disparaît."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r7",
+     "titel": "Cliquer checkliste.entwurf-speichern",
+     "gesten": [
+      "Cliquer checkliste.entwurf-speichern : une version paraît dans checkliste.versionen ; une version signée n'est jamais réécrite."
+     ],
+     "lesen": [
+      "Cliquer checkliste.entwurf-speichern : une version paraît dans checkliste.versionen ; une version signée n'est jamais réécrite."
+     ]
+    },
+    {
+     "id": "baustellen-checkliste-r8",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : une colonne ; checkliste.aktionen colle au bas de l'écran, au-dessus de la zone sûre."
+     ],
+     "lesen": [
+      "À 375 px : une colonne ; checkliste.aktionen colle au bas de l'écran, au-dessus de la zone sûre."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kontrolle-vorbereiten",
+   "titel": "Kontrolle vorbereiten",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+   "profile": [
+    "mitarbeiter",
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "Akte > « Kontrolle vorbereiten », ou Schicht-Detail > « Baustellenkontrolle »",
+     "sicht": "plan",
+     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+     "anker": [
+      "phasec.leer",
+      "phasec.leer-schliessen"
+     ]
+    }
+   ],
+   "anker": [
+    "kontrolle.schirm",
+    "kontrolle.kopf",
+    "kontrolle.refus",
+    "kontrolle.konflikt",
+    "kontrolle.umfang",
+    "kontrolle.tage",
+    "kontrolle.manko",
+    "kontrolle.schon-da",
+    "kontrolle.aktionen",
+    "kontrolle.dokument",
+    "kontrolle.schliessen",
+    "kontrolle.umfang-waehlen",
+    "kontrolle.tag-waehlen",
+    "kontrolle.vorbereiten",
+    "kontrolle.herunterladen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "kontrolle-vorbereiten-r1",
+     "titel": "Depuis akte.kontrolle-vorbereiten",
+     "gesten": [
+      "Depuis akte.kontrolle-vorbereiten : kontrolle.konflikt nomme les quatre versions du gabarit et dit laquelle fait foi."
+     ],
+     "lesen": [
+      "Depuis akte.kontrolle-vorbereiten : kontrolle.konflikt nomme les quatre versions du gabarit et dit laquelle fait foi."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r2",
+     "titel": "Cliquer chaque kontrolle.umfang-waehlen",
+     "gesten": [
+      "Cliquer chaque kontrolle.umfang-waehlen : la liste de kontrolle.tage change ; aucune étendue ne sélectionne de jour toute seule."
+     ],
+     "lesen": [
+      "Cliquer chaque kontrolle.umfang-waehlen : la liste de kontrolle.tage change ; aucune étendue ne sélectionne de jour toute seule."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r3",
+     "titel": "Sans jour choisi",
+     "gesten": [
+      "Sans jour choisi : kontrolle.vorbereiten est refusé ET son title dit POURQUOI — un refus muet est un défaut."
+     ],
+     "lesen": [
+      "Sans jour choisi : kontrolle.vorbereiten est refusé ET son title dit POURQUOI — un refus muet est un défaut."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r4",
+     "titel": "Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten",
+     "gesten": [
+      "Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten : un document paraît dans kontrolle.schon-da et dans kontrolle.dokument."
+     ],
+     "lesen": [
+      "Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten : un document paraît dans kontrolle.schon-da et dans kontrolle.dokument."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r5",
+     "titel": "Lire kontrolle.manko",
+     "gesten": [
+      "Lire kontrolle.manko : un manque obligatoire porte la pastille « Pflicht » ; tant qu'il reste, le document ne sort pas."
+     ],
+     "lesen": [
+      "Lire kontrolle.manko : un manque obligatoire porte la pastille « Pflicht » ; tant qu'il reste, le document ne sort pas."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r6",
+     "titel": "Sans droit d'écriture",
+     "gesten": [
+      "Sans droit d'écriture : kontrolle.aktionen n'a aucun geste et la phrase qui le remplace dit le droit manquant."
+     ],
+     "lesen": [
+      "Sans droit d'écriture : kontrolle.aktionen n'a aucun geste et la phrase qui le remplace dit le droit manquant."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r7",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal."
+     ],
+     "lesen": [
+      "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lnw-vorbereitung",
+   "titel": "LNW-Vorbereitung (onglet)",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/ln/components/LnwTab.jsx",
+   "profile": [
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung »",
+     "sicht": "ln",
+     "wirt": "src/modules/ln/components/LnManagementView.jsx",
+     "anker": [
+      "ln.lnw-vorbereitung"
+     ]
+    }
+   ],
+   "anker": [
+    "lnw.schirm",
+    "lnw.wahl",
+    "lnw.leer",
+    "lnw.baustelle-waehlen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "lnw-vorbereitung-r1",
+     "titel": "Ouvrir le module LN, onglet LNW-Vorbereitung",
+     "gesten": [
+      "Ouvrir le module LN, onglet LNW-Vorbereitung : lnw.leer dit ce qui manque ET pourquoi — deux phrases, jamais une."
+     ],
+     "lesen": [
+      "Ouvrir le module LN, onglet LNW-Vorbereitung : lnw.leer dit ce qui manque ET pourquoi — deux phrases, jamais une."
+     ]
+    },
+    {
+     "id": "lnw-vorbereitung-r2",
+     "titel": "Ouvrir lnw.baustelle-waehlen",
+     "gesten": [
+      "Ouvrir lnw.baustelle-waehlen : la liste ne porte que les chantiers de la semaine affichée."
+     ],
+     "lesen": [
+      "Ouvrir lnw.baustelle-waehlen : la liste ne porte que les chantiers de la semaine affichée."
+     ]
+    },
+    {
+     "id": "lnw-vorbereitung-r3",
+     "titel": "Choisir un chantier sans AKTE",
+     "gesten": [
+      "Choisir un chantier sans AKTE : lnw.leer dit que la préparation passe par la Checkliste — jamais un vide muet."
+     ],
+     "lesen": [
+      "Choisir un chantier sans AKTE : lnw.leer dit que la préparation passe par la Checkliste — jamais un vide muet."
+     ]
+    },
+    {
+     "id": "lnw-vorbereitung-r4",
+     "titel": "Choisir un chantier avec AKTE",
+     "gesten": [
+      "Choisir un chantier avec AKTE : la préparation paraît sous lnw.wahl et couvre TOUTE l'AKTE, pas la seule semaine."
+     ],
+     "lesen": [
+      "Choisir un chantier avec AKTE : la préparation paraît sous lnw.wahl et couvre TOUTE l'AKTE, pas la seule semaine."
+     ]
+    },
+    {
+     "id": "lnw-vorbereitung-r5",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : lnw.baustelle-waehlen prend toute la colonne et fait au moins 44 px de haut."
+     ],
+     "lesen": [
+      "À 375 px : lnw.baustelle-waehlen prend toute la colonne et fait au moins 44 px de haut."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kunden",
+   "titel": "Kunden (onglet des Stammdaten)",
+   "geboren": "2026-09-29",
+   "klausel": "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+   "phase": "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+   "datei": "src/modules/verwaltung/components/KundenStammdaten.jsx",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "VERWALTUNG > Stammdaten > section « KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT »",
+     "sicht": "stamm",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "stammdaten.kunden"
+     ]
+    }
+   ],
+   "anker": [
+    "kunden.schirm",
+    "kunden.kopf",
+    "kunden.refus",
+    "kunden.ungeregelt",
+    "kunden.liste",
+    "kunden.neu",
+    "kunden.fiche",
+    "kunden.codes",
+    "kunden.ungeregelt-oeffnen",
+    "kunden.waehlen",
+    "kunden.neu-name",
+    "kunden.neu-anlegen",
+    "kunden.typ",
+    "kunden.version",
+    "kunden.gueltig-ab",
+    "kunden.periode",
+    "kunden.ausfall",
+    "kunden.bemerkung",
+    "kunden.code-feld"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "kunden-r1",
+     "titel": "Ouvrir les Stammdaten, onglet Kunden",
+     "gesten": [
+      "Ouvrir les Stammdaten, onglet Kunden : kunden.ungeregelt nomme chaque client sans gabarit ; cliquer kunden.ungeregelt-oeffnen ouvre CE client."
+     ],
+     "lesen": [
+      "Ouvrir les Stammdaten, onglet Kunden : kunden.ungeregelt nomme chaque client sans gabarit ; cliquer kunden.ungeregelt-oeffnen ouvre CE client."
+     ]
+    },
+    {
+     "id": "kunden-r2",
+     "titel": "Cliquer un kunden.waehlen",
+     "gesten": [
+      "Cliquer un kunden.waehlen : kunden.fiche montre ce client ; la ligne choisie porte son accent sur son liseré et son fond, pas sur la couleur du texte."
+     ],
+     "lesen": [
+      "Cliquer un kunden.waehlen : kunden.fiche montre ce client ; la ligne choisie porte son accent sur son liseré et son fond, pas sur la couleur du texte."
+     ]
+    },
+    {
+     "id": "kunden-r3",
+     "titel": "Sans droit d'écriture",
+     "gesten": [
+      "Sans droit d'écriture : chaque champ de kunden.fiche est refusé ET porte le motif en title — le lecteur sait pourquoi il n'écrit pas."
+     ],
+     "lesen": [
+      "Sans droit d'écriture : chaque champ de kunden.fiche est refusé ET porte le motif en title — le lecteur sait pourquoi il n'écrit pas."
+     ]
+    },
+    {
+     "id": "kunden-r4",
+     "titel": "Dans kunden.fiche",
+     "gesten": [
+      "Dans kunden.fiche : Un champ vide affiche « zu ergänzen », jamais un tiret muet."
+     ],
+     "lesen": [
+      "Dans kunden.fiche : Un champ vide affiche « zu ergänzen », jamais un tiret muet."
+     ]
+    },
+    {
+     "id": "kunden-r5",
+     "titel": "Lire kunden.codes",
+     "gesten": [
+      "Lire kunden.codes : un code que le gabarit interdit dit « verboten » ; un code absent dit d'où il devrait venir."
+     ],
+     "lesen": [
+      "Lire kunden.codes : un code que le gabarit interdit dit « verboten » ; un code absent dit d'où il devrait venir."
+     ]
+    },
+    {
+     "id": "kunden-r6",
+     "titel": "Taper dans kunden.neu-name puis kunden.neu-anlegen",
+     "gesten": [
+      "Taper dans kunden.neu-name puis kunden.neu-anlegen : le client paraît dans kunden.liste et la bannière kunden.ungeregelt le compte."
+     ],
+     "lesen": [
+      "Taper dans kunden.neu-name puis kunden.neu-anlegen : le client paraît dans kunden.liste et la bannière kunden.ungeregelt le compte."
+     ]
+    },
+    {
+     "id": "kunden-r7",
+     "titel": "À 375 px",
+     "gesten": [
+      "À 375 px : kunden.fiche passe en une colonne, kunden.neu en colonne pleine largeur, aucun défilement horizontal."
+     ],
+     "lesen": [
+      "À 375 px : kunden.fiche passe en une colonne, kunden.neu en colonne pleine largeur, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "import-vorschau",
+   "titel": "Import-Vorschau — les quatre états d'une lecture de classeur",
+   "geboren": "2026-09-29",
+   "klausel": "223 (l'import dépose), 228 (le rendu), 232 (ancres et recette)",
+   "phase": "B4 (l'écran), P1 (le rendu et les quatre états), P5 (l'intégration)",
+   "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > « Excel laden » > un classeur à la grammaire de la Dispo",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "plan.import-vorschau"
+     ]
+    }
+   ],
+   "anker": [
+    "import-vorschau",
+    "import-vorschau.kopf",
+    "import-vorschau.summe",
+    "import-vorschau.unbekannt",
+    "import-vorschau.doppelt",
+    "import-vorschau.fuss",
+    "import-vorschau.laedt",
+    "import-vorschau.ungelesen",
+    "import-vorschau.leer",
+    "import-vorschau.fuss.bestaetigen",
+    "import-vorschau.fuss.abbrechen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "iv-r1",
+     "titel": "Les quatre états, un par écran",
+     "gesten": [
+      "Ouvrir import-vorschau avec fehler rempli, puis laedt, puis ergebnis nul, puis ergebnis vide."
+     ],
+     "lesen": [
+      "import-vorschau.fehler SEUL, puis import-vorschau.laedt, puis import-vorschau.ungelesen, puis import-vorschau.leer ; aucune des trois premières ne prononce « enthalten keine einzige Zelle »."
+     ]
+    },
+    {
+     "id": "iv-r2",
+     "titel": "La porte refuse et dit pourquoi",
+     "gesten": [
+      "Dans les trois premiers états, viser import-vorschau.fuss.bestaetigen."
+     ],
+     "lesen": [
+      "import-vorschau.fuss.bestaetigen est désactivé et son title porte le MÊME motif que import-vorschau.fuss.warnung."
+     ]
+    },
+    {
+     "id": "iv-r3",
+     "titel": "Les comptes s'alignent à droite",
+     "gesten": [
+      "Lire import-vorschau.summe après une lecture réussie."
+     ],
+     "lesen": [
+      "import-vorschau.summe rend quatre colonnes de nombres à droite en chiffres tabulaires, première colonne à gauche, ligne de total en gras."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "schicht-detail",
+   "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan",
+   "geboren": "2026-09-29",
+   "klausel": "219 (update 2), 228 (le rendu), 231 (la source de tous les documents), 232",
+   "phase": "B4 (l'écran), P1 (le rendu et les ancres), S1 (le Nachweis), P5 (l'intégration)",
+   "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "plan.schicht-detail",
+      "wochenplan.zelle.zusatz.detail"
+     ]
+    }
+   ],
+   "anker": [
+    "schicht-detail",
+    "schicht-detail.kopf",
+    "schicht-detail.phasec",
+    "schicht-detail.badges",
+    "schicht-detail.kontakte",
+    "schicht-detail.hinweise",
+    "schicht-detail.eigentum",
+    "schicht-detail.einweisung",
+    "schicht-detail.arbeit",
+    "schicht-detail.bemerkungen",
+    "schicht-detail.kopf.schliessen",
+    "schicht-detail.phasec.checkliste",
+    "schicht-detail.phasec.kontrolle"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "sd-r1",
+     "titel": "Ouvrir le panneau depuis une cellule",
+     "gesten": [
+      "Cliquer wochenplan.zelle.zusatz.detail sur une cellule du Wochenplan."
+     ],
+     "lesen": [
+      "schicht-detail.kopf porte le jour et le nom du Kasten ; schicht-detail.badges montre une pastille par famille renseignée ; sous 430 px la section porte « sd sd-telefon » et aucun défilement horizontal n'apparaît."
+     ]
+    },
+    {
+     "id": "sd-r2",
+     "titel": "Une consigne critique porte sa pastille",
+     "gesten": [
+      "Cliquer schicht-detail.hinweise.neu.kritisch, saisir un texte, cliquer schicht-detail.hinweise.hinzufuegen."
+     ],
+     "lesen": [
+      "La ligne porte la pastille rouge « Kritisch » ; sans texte le bouton est désactivé et son title dit « Ein Hinweis braucht einen Text. »"
+     ]
+    },
+    {
+     "id": "sd-r3",
+     "titel": "Sans chantier, les deux portes de la phase C refusent ET disent pourquoi",
+     "gesten": [
+      "Ouvrir le panneau d'un Kasten sans Baustelle, viser schicht-detail.phasec.checkliste et schicht-detail.phasec.kontrolle."
+     ],
+     "lesen": [
+      "Les deux sont désactivés et leur title dit « Ohne Baustelle lässt sich der Schirm nicht öffnen. »"
+     ]
+    },
+    {
+     "id": "sd-r4",
+     "titel": "Le panneau documentaire paraît quand il est câblé",
+     "gesten": [
+      "Ouvrir schicht-detail d'un Kasten dont le jour porte au moins une personne."
+     ],
+     "lesen": [
+      "La section « Nachweis dieser Schicht » existe sous schicht-detail.arbeit ; sans personne elle n'existe pas du tout — un panneau à moitié câblé annoncerait « rien à remplir »."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nachweis-panel",
+   "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents)",
+   "geboren": "2026-09-29",
+   "klausel": "230 (les trois manuels), 231 (le Schicht-Detail est la source), 232",
+   "phase": "S · S1 (le modèle et l'écran), L1 (le moteur), P5 (les deux portes d'écriture)",
+   "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "Schicht-Detail > section « Nachweis dieser Schicht »",
+     "sicht": "plan",
+     "wirt": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+     "anker": [
+      "sd-nachweis"
+     ]
+    }
+   ],
+   "anker": [
+    "nw",
+    "nw-kunde",
+    "nw-kunde-f",
+    "nw-vorlage-f",
+    "nw-auftragnehmer",
+    "nw-kopf",
+    "nw-material",
+    "nw-material-tbl",
+    "nw-material-neu",
+    "nw-material-add",
+    "nw-team",
+    "nw-team-tbl",
+    "nw-meldung",
+    "nw-meldung-bem",
+    "nw-vorschau",
+    "nw-vorschau-tbl",
+    "nw-vorschau-sakra",
+    "nw-vorschau-bemerkung",
+    "nw-vorschau-kopf",
+    "nw-vorschau-hinweis"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "nw-r1",
+     "titel": "Le statut du matériel en séjour",
+     "gesten": [
+      "Sur nw-material-neu, poser Sh2 ×2 du 15 au 20 en séjour, puis nw-material-add."
+     ],
+     "lesen": [
+      "nw-material-tbl porte la pastille « Vorhaltung » le 17 (« Aufbau » le 15, « Abbau » le 20) ; nw-vorschau-bemerkung porte « 2 x Sh2, Vorhaltung »."
+     ]
+    },
+    {
+     "id": "nw-r2",
+     "titel": "La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
+     "gesten": [
+      "Poser la Vorlage InfraGO, commander Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."
+     ],
+     "lesen": [
+      "nw-vorschau-tbl porte les en-têtes « GSM-R | EG | Sh2 » et rien d'autre ; nw-vorschau-bemerkung porte « 2 x Sh2, 2 x EG, 1 x FA 350 m, Vorhaltung » sans GSM-R ; aucune section ne montre « Bündelmaßnahme »."
+     ]
+    },
+    {
+     "id": "nw-r3",
+     "titel": "Le refus dit son motif",
+     "gesten": [
+      "Ouvrir nw-material-neu sans rien saisir, viser nw-material-add."
+     ],
+     "lesen": [
+      "nw-material-add est désactivé et son title dit « Ohne Material und ohne Menge gibt es nichts zu speichern »."
+     ]
+    },
+    {
+     "id": "nw-r4",
+     "titel": "Ce qui manque ne se tait pas",
+     "gesten": [
+      "Ouvrir nw sur un Kasten sans Vorlage, sans Kunde et sans période de matériel."
+     ],
+     "lesen": [
+      "nw-vorschau-hinweis liste les manques avec leur phrase ; la colonne « Pause » dit « nicht gemessen » et non « 0 » ; chaque champ vide dit « zu ergänzen » et jamais un tiret."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wochenplan-zelle-zusatz",
+   "titel": "Wochenplan — la bande du Zusatz d'une cellule",
+   "geboren": "2026-09-30",
+   "klausel": "219 (update 2), 228 (le rendu), 232 (ancres et recette)",
+   "phase": "P · P1 (les règles), P5 (les ancres et le retrait du style en ligne)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > une cellule de jour",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "wochenplan.zelle.zusatz"
+     ]
+    }
+   ],
+   "anker": [
+    "wochenplan.zelle.zusatz.leer"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "wp-r1",
+     "titel": "La bande se replie au pouce et le lien descend",
+     "gesten": [
+      "À 375 px, lire wochenplan.zelle.zusatz sur une cellule renseignée, puis sur une cellule vide."
+     ],
+     "lesen": [
+      "La bande porte six pastilles au plus (data-badge) et le lien wochenplan.zelle.zusatz.detail prend toute la largeur avec au moins 44 px ; sur une cellule vide, wochenplan.zelle.zusatz.leer prend sa ligne et dit ce qui reste ouvert."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wochenplan-material",
+   "titel": "Wochenplan — la table de Material d'un jour",
+   "geboren": "2026-09-30",
+   "klausel": "220 (update 15), 228 (le rendu), 232",
+   "phase": "P · P1 (la mesure), P5 (les classes num et les ancres)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "material",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "wochenplan.material"
+     ]
+    }
+   ],
+   "anker": [
+    "wochenplan.material.zeile",
+    "wochenplan.material.name",
+    "wochenplan.material.menge",
+    "wochenplan.material.einheit",
+    "wochenplan.material.box",
+    "wochenplan.material.status",
+    "wochenplan.material.standort",
+    "wochenplan.material.loeschen",
+    "wochenplan.material.hinzufuegen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "ma-r1",
+     "titel": "Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE",
+     "gesten": [
+      "Poser une ligne de matériel qui n'est pas un ATWS dans wochenplan.material, puis un ATWS."
+     ],
+     "lesen": [
+      "Les en-têtes Menge, Einheit et Box et leurs cellules sont à droite en chiffres tabulaires ; wochenplan.material.box n'existe pas hors ATWS — jamais un zéro grisé."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stammdaten-kombinationen",
+   "titel": "Stammdaten — les Kombinationen (un code propre pour une paire)",
+   "geboren": "2026-09-30",
+   "klausel": "219 (update 1), 223, 228 (le rendu), 232",
+   "phase": "P · P1 (la mesure), P5 (la colonne num et les ancres)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
+     "sicht": "stamm",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "stammdaten.kombinationen"
+     ]
+    }
+   ],
+   "anker": [
+    "stammdaten.kombinationen.zeile",
+    "stammdaten.kombinationen.code",
+    "stammdaten.kombinationen.kuerzel",
+    "stammdaten.kombinationen.erste",
+    "stammdaten.kombinationen.zweite",
+    "stammdaten.kombinationen.aktiv",
+    "stammdaten.kombinationen.gueltigab",
+    "stammdaten.kombinationen.verdikt",
+    "stammdaten.kombinationen.entfernen",
+    "stammdaten.kombinationen.hinzufuegen"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "ko-r1",
+     "titel": "Le code s'aligne à droite, et une collision se lit dans sa pastille",
+     "gesten": [
+      "Dans stammdaten.kombinationen, saisir un code déjà tenu par une fonction maison."
+     ],
+     "lesen": [
+      "stammdaten.kombinationen.code est aligné à droite en chiffres tabulaires ; stammdaten.kombinationen.verdikt porte une pastille rouge avec le motif en toutes lettres, et la fonction existante n'est pas touchée."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menue",
+   "titel": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file",
+   "geboren": "2026-09-30",
+   "klausel": "219 (section 4A, règles ① à ⑥), 228 (le rendu), 232 (ancres et recette)",
+   "phase": "D · D5 (l'intégration des menus 4A), P3 (la coque), P5 (la porte)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "mitarbeiter",
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "N'importe quel écran > le bouton ☰ de la barre du haut",
+     "sicht": "*",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "menue-oeffnen"
+     ]
+    }
+   ],
+   "anker": [
+    "menue-ordnung",
+    "menue-ordnung-schalter"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "menue-gruppe-",
+     "beispiel": "menue-gruppe-PLANUNG",
+     "was": "le groupe entier, un par titre du menu ; il porte aussi data-gruppe"
+    },
+    {
+     "praefix": "menue-gruppe-kopf-",
+     "beispiel": "menue-gruppe-kopf-PLANUNG",
+     "was": "le titre du groupe, le geste qui l'ouvre et le referme"
+    },
+    {
+     "praefix": "menue-gruppe-pin-",
+     "beispiel": "menue-gruppe-pin-PLANUNG",
+     "was": "le cadenas du repli VOULU, celui qui survit au rechargement"
+    },
+    {
+     "praefix": "menue-gruppe-b-",
+     "beispiel": "menue-gruppe-b-PLANUNG",
+     "was": "le corps du groupe, visé par aria-controls du titre"
+    },
+    {
+     "praefix": "menue-eintrag-",
+     "beispiel": "menue-eintrag-plan",
+     "was": "une entrée du menu, une par vue ; elle porte aussi data-view"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "menue-r1",
+     "titel": "Le repli VOULU survit au rechargement, et il n'est pas un accordéon",
+     "gesten": [
+      "Ouvrir menue-oeffnen, cliquer menue-gruppe-pin-PLANUNG, recharger la page, puis ouvrir un SECOND groupe par son menue-gruppe-kopf-…"
+     ],
+     "lesen": [
+      "Après le rechargement menue-gruppe-PLANUNG est TOUJOURS replié (▸) et aria-pressed du cadenas vaut true ; ouvrir un second groupe ne referme pas le premier."
+     ]
+    },
+    {
+     "id": "menue-r2",
+     "titel": "Un chiffre non mesuré se lit « — », jamais zéro",
+     "gesten": [
+      "Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler le compteur du groupe."
+     ],
+     "lesen": [
+      "Le compteur porte un tiret gris et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."
+     ]
+    },
+    {
+     "id": "menue-r3",
+     "titel": "L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré",
+     "gesten": [
+      "Au pied du tiroir, basculer menue-ordnung-schalter dans les deux sens."
+     ],
+     "lesen": [
+      "Éteint, les groupes reprennent l'ordre du code ; allumé sans journal lu, menue-ordnung porte le mot « nicht gemessen » et l'ordre ne bouge pas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mobbar",
+   "titel": "La barre mobile — quatre entrées et « Mehr », sous 430 px",
+   "geboren": "2026-09-30",
+   "klausel": "219 (section 4A, règle ⑤), 228 (le rendu au pouce), 232",
+   "phase": "D · D5 (l'intégration), P3 (la règle des quatre), P5 (la porte)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "mitarbeiter",
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "N'importe quel écran, fenêtre réduite sous 430 px",
+     "sicht": "*",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "mobbar-platz"
+     ]
+    }
+   ],
+   "anker": [
+    "mobbar",
+    "mobbar-mehr"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "mobbar-",
+     "beispiel": "mobbar-plan",
+     "was": "une entrée de la barre, une par vue retenue ; elle porte aussi data-view"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "mobbar-r1",
+     "titel": "Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
+     "gesten": [
+      "Réduire à 375 px, lire mobbar et mobbar-platz, puis élargir à 1280 px."
+     ],
+     "lesen": [
+      "À 375 px mobbar est collée en bas avec cinq boutons et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."
+     ]
+    },
+    {
+     "id": "mobbar-r2",
+     "titel": "L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir",
+     "gesten": [
+      "À 375 px sur l'écran « Plan », lire l'entrée de la barre qui lui correspond, puis toucher mobbar-mehr."
+     ],
+     "lesen": [
+      "L'entrée porte aria-current=\"page\" et la classe « on » ; mobbar-mehr ouvre le tiroir complet."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sakra-mappe",
+   "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",
+   "geboren": "2026-09-30",
+   "klausel": "219 (section 5, écran 16), 228 (le rendu), 232",
+   "phase": "D · D5 (l'écran et ses ancres), P5 (la porte)",
+   "datei": "src/components/SakraMappe.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Vue Mitarbeiter > onglet « Heute »",
+     "sicht": "ma",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-tabbar"
+     ]
+    }
+   ],
+   "anker": [
+    "sakra-mappe",
+    "sakra-mappe-kopf",
+    "sakra-mappe-datum",
+    "sakra-mappe-frei",
+    "sakra-mappe-schicht",
+    "sakra-mappe-schicht-kopf",
+    "sakra-mappe-zeit",
+    "sakra-mappe-fakten",
+    "sakra-mappe-treffpunkt",
+    "sakra-mappe-funktion",
+    "sakra-mappe-kunde",
+    "sakra-mappe-anr",
+    "sakra-mappe-kontakt",
+    "sakra-mappe-kontakte-leer",
+    "sakra-mappe-hinweis",
+    "sakra-mappe-hinweise-leer",
+    "sakra-mappe-eigentum-feld",
+    "sakra-mappe-einweisung-stand",
+    "sakra-mappe-einweisung-leer",
+    "sakra-mappe-checkliste-punkt",
+    "sakra-mappe-nachweis-stand",
+    "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-material-erwartet",
+    "sakra-mappe-material-beimir",
+    "sakra-mappe-material-oeffnen",
+    "sakra-mappe-chat-oeffnen",
+    "sakra-mappe-stumm-zeile"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "sm-r1",
+     "titel": "Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »",
+     "gesten": [
+      "Ouvrir ma-tabbar > « Heute » en profil Mitarbeiter, un jour où une vacation est planifiée, dont le point de rendez-vous n'est pas renseigné."
+     ],
+     "lesen": [
+      "sakra-mappe-schicht-kopf nomme le chantier, sakra-mappe-zeit l'heure, sakra-mappe-funktion la fonction, sakra-mappe-kunde le client et sakra-mappe-anr le n° A ; sakra-mappe-treffpunkt porte « nicht angegeben », jamais un tiret."
+     ]
+    },
+    {
+     "id": "sm-r2",
+     "titel": "Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »",
+     "gesten": [
+      "Sur la même carte, lire la section Checkliste et le pied de la carte."
+     ],
+     "lesen": [
+      "sakra-mappe-checkliste-punkt n'affirme aucune liste vide ; chaque section muette porte sa puce dans sakra-mappe-stumm-zeile, avec son data-abschnitt."
+     ]
+    },
+    {
+     "id": "sm-r3",
+     "titel": "Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
+     "gesten": [
+      "Ouvrir « Heute » un jour sans vacation, puis avec un plan que l'écran n'a pas lu."
+     ],
+     "lesen": [
+      "Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bericht-leser",
+   "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches",
+   "geboren": "2026-09-29",
+   "klausel": "219 (section 5, les rapports), 228 (le rendu), 232",
+   "phase": "D · D3 (le lecteur unique), D5 (l'intégration), P5 (la porte)",
+   "datei": "src/modules/koordination/components/BerichtLeser.jsx",
+   "profile": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "GESCHÄFTSFÜHRUNG > Berichte (ou Zahlen-Cockpit) > un rapport de la liste",
+     "sicht": "berichte",
+     "wirt": "src/modules/koordination/components/GfCockpit.jsx",
+     "anker": [
+      "gf-bericht-leser"
+     ]
+    }
+   ],
+   "anker": [
+    "bericht-leser",
+    "bericht-leser-kopf",
+    "bericht-leser-status",
+    "bericht-leser-fakten",
+    "bericht-leser-schicht",
+    "bericht-leser-baustelle",
+    "bericht-leser-kennzahlen",
+    "bericht-leser-text",
+    "bericht-leser-leer",
+    "bericht-leser-anlagen",
+    "bericht-leser-anlage",
+    "bericht-leser-anlage-neu",
+    "bericht-leser-anlage-waehlen",
+    "bericht-leser-anlage-senden",
+    "bericht-leser-anlage-verwerfen",
+    "bericht-leser-anlage-entfernen",
+    "bericht-leser-anlage-entwurf",
+    "bericht-leser-anlage-nachgereicht",
+    "bericht-leser-aufgabe",
+    "bericht-leser-aufgabe-neu",
+    "bericht-leser-aufgabe-wahl",
+    "bericht-leser-aufgabe-zeile",
+    "bericht-leser-aufgabe-verweis",
+    "bericht-leser-aufgabe-unbekannt",
+    "bericht-leser-befehle",
+    "bericht-leser-gelesen",
+    "bericht-leser-accuse",
+    "bericht-leser-bearbeitet",
+    "bericht-leser-fehler",
+    "bericht-leser-schliessen",
+    "bericht-leser-breite"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "bericht-leser-status-",
+     "beispiel": "bericht-leser-status-gelesen",
+     "was": "le geste d'un état, un par état atteignable depuis celui du rapport"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "bl-r1",
+     "titel": "Le lecteur prend la page, et « Zurück » ne perd aucun filtre",
+     "gesten": [
+      "Depuis gf-bericht-leser, ouvrir un rapport, puis viser bericht-leser-schliessen."
+     ],
+     "lesen": [
+      "bericht-leser occupe la page ; au retour la liste porte les mêmes filtres et la même position qu'avant."
+     ]
+    },
+    {
+     "id": "bl-r2",
+     "titel": "Une pièce se joint, se relit et se retire — et l'état le dit",
+     "gesten": [
+      "Dans bericht-leser-anlagen, viser bericht-leser-anlage-neu, choisir un fichier par bericht-leser-anlage-waehlen, envoyer par bericht-leser-anlage-senden, puis retirer par bericht-leser-anlage-entfernen."
+     ],
+     "lesen": [
+      "Avant l'envoi la pièce porte bericht-leser-anlage-entwurf ; après, elle porte bericht-leser-anlage-nachgereicht avec sa date ; un refus s'écrit dans bericht-leser-fehler, jamais en silence."
+     ]
+    },
+    {
+     "id": "bl-r3",
+     "titel": "Une tâche née du rapport garde son lien, et un lien mort le DIT",
+     "gesten": [
+      "Viser bericht-leser-aufgabe-neu, puis ouvrir bericht-leser-aufgabe-verweis d'une tâche dont la référence n'existe plus."
+     ],
+     "lesen": [
+      "La tâche paraît en bericht-leser-aufgabe-zeile avec son titre ; une référence perdue rend bericht-leser-aufgabe-unbekannt avec son motif, jamais une ligne vide."
+     ]
+    },
+    {
+     "id": "bl-r4",
+     "titel": "« Gelesen » est un accusé, pas un état inventé",
+     "gesten": [
+      "Viser bericht-leser-gelesen sur un rapport jamais lu."
+     ],
+     "lesen": [
+      "bericht-leser-accuse nomme QUI a accusé réception et QUAND ; bericht-leser-status suit, et rien ne passe à « bearbeitet » sans que quelqu'un l'ait posé."
+     ]
+    }
+   ]
+  }
+ ],
+ "gemeinsameWirtAnker": [
+  "phasec.voile",
+  "phasec.panel"
+ ]
+}

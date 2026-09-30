@@ -1,0 +1,255 @@
+// ============================================================
+//  D5 · 30.09.2026 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
+//
+//  L'ACCUEIL DU JOUR DU MITARBEITER. Neuf sections, dans l'ordre du concept :
+//  la Schicht du jour, les contacts, les consignes, la propriété de la mesure,
+//  l'Einweisung à faire signer, la checklist, le LNW à faire signer, le
+//  matériel attendu, le fil de la Schicht.
+//
+//  CE QU'IL N'INVENTE PAS. Ce composant ne calcule rien : `lib/sakra-mappe.js`
+//  lui remet une Mappe où chaque section dit elle-même si elle a été MESURÉE.
+//  L'écran ne fait que la rendre — et quand une section n'a pas été mesurée,
+//  il écrit « nicht gemessen » sous son nom, à la place d'un vide qui
+//  rassurerait. Sur la voie, un homme qui lit « aucune consigne » se comporte
+//  autrement que celui qui lit « les consignes n'ont pas été chargées ».
+//
+//  CE QU'IL NE DÉCIDE PAS. Aucune signature, aucun accusé, aucune écriture :
+//  une lecture n'est pas un acte (Q8). Signer l'Einweisung, déposer le
+//  Nachweis, répondre au fil — chacun de ces gestes appartient à l'écran qui
+//  le porte déjà, et la Mappe y ENVOIE (`onGehZu`). Elle est une porte, pas
+//  une seconde vérité.
+//
+//  LE RENDU (Wortlaut 228). Une colonne, toujours : cet écran vit dans une
+//  poche. Cartes sur les jetons de P0, cibles à `--tap`, zone sûre comprise,
+//  focus visible, aucune couleur en dur — donc le thème sombre est complet
+//  sans qu'une seule règle sombre soit écrite.
+// ============================================================
+import { tt } from "../i18n.js";
+import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte } from "../lib/sakra-mappe.js";
+
+/** Le bandeau d'une section qui n'a pas été lue. Il porte le NOM de la section
+ *  et le mot exact de la maison : deux formulations pour une idée finiraient
+ *  par vouloir dire deux choses. */
+function Stumm({ anker, titel }) {
+  return (
+    <div className="sm-stumm" data-anker={anker}>
+      <span className="sm-stumm-t">{tt(titel)}</span>
+      <em className="sm-stumm-w">{tt(NICHT_GEMESSEN)}</em>
+    </div>
+  );
+}
+
+function Abschnitt({ anker, titel, chip, children }) {
+  return (
+    <section className="sm-abs" data-anker={anker}>
+      <h3 className="sm-abs-h">
+        <span>{tt(titel)}</span>
+        {chip ? <span className="sm-chip">{chip}</span> : null}
+      </h3>
+      <div className="sm-abs-b">{children}</div>
+    </section>
+  );
+}
+
+/** Une valeur absente ne s'écrit pas avec un tiret muet : elle se nomme. */
+const Wert = ({ v }) => (v ? <>{v}</> : <em className="sm-leer">{tt("nicht angegeben")}</em>);
+
+export default function SakraMappe({
+  mappe = null, name = "", onGehZu = null, jetztText = "",
+}) {
+  // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
+  // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
+  if (!mappe || mappe.gemessen !== true) {
+    return (
+      <div className="sm" data-anker="sakra-mappe">
+        <div className="sm-kopf" data-anker="sakra-mappe-kopf">
+          <h2 className="sm-titel">{tt("Heute")}</h2>
+          {name ? <span className="sm-name">{name}</span> : null}
+        </div>
+        <Stumm anker="sakra-mappe-ungelesen" titel="Der Plan wurde nicht gelesen" />
+      </div>
+    );
+  }
+
+  const gehe = (ziel) => { if (typeof onGehZu === "function") onGehZu(ziel); };
+
+  return (
+    <div className="sm" data-anker="sakra-mappe">
+      <div className="sm-kopf" data-anker="sakra-mappe-kopf">
+        <h2 className="sm-titel">{tt("Heute")}</h2>
+        <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || mappe.tag}</span>
+        {name ? <span className="sm-name">{name}</span> : null}
+      </div>
+
+      {/* AUCUNE SCHICHT AUJOURD'HUI — et c'est MESURÉ. La phrase le dit, pour
+          qu'on ne la confonde pas avec un plan qui n'a pas été lu. */}
+      {!mappe.schichten.length &&
+        <div className="sm-frei" data-anker="sakra-mappe-frei">
+          <span className="sm-frei-ic" aria-hidden="true">🛌</span>
+          {tt("Für heute steht keine Schicht in deinem Plan.")}
+        </div>}
+
+      {mappe.schichten.map((s, i) => {
+        const e = s.einsatz;
+        const stumm = stummeAbschnitte(s);
+        return (
+          <article key={e.id || i} className="sm-schicht card" data-anker="sakra-mappe-schicht"
+            data-schicht={e.id}>
+            {/* ① LA SCHICHT DU JOUR */}
+            <header className="sm-s-kopf" data-anker="sakra-mappe-schicht-kopf">
+              <b className="sm-s-titel">{e.baustelle || tt("Baustelle")}</b>
+              <span className="sm-s-zeit" data-anker="sakra-mappe-zeit">
+                <Wert v={e.uhrzeit} />
+              </span>
+            </header>
+            <dl className="sm-fakten" data-anker="sakra-mappe-fakten">
+              <dt>{tt("Treffpunkt")}</dt><dd data-anker="sakra-mappe-treffpunkt"><Wert v={e.treffpunkt} /></dd>
+              <dt>{tt("Funktion")}</dt><dd data-anker="sakra-mappe-funktion">
+                <Wert v={[e.funktion, e.zweitfunktion].filter(Boolean).join(" / ")} /></dd>
+              <dt>{tt("Kunde")}</dt><dd data-anker="sakra-mappe-kunde"><Wert v={e.kunde} /></dd>
+              <dt>{tt("A-Nr.")}</dt><dd data-anker="sakra-mappe-anr"><Wert v={e.anr} /></dd>
+            </dl>
+
+            {/* ② LES CONTACTS */}
+            {s.kontakte.gemessen
+              ? <Abschnitt anker="sakra-mappe-kontakte" titel="Kontakte">
+                {s.kontakte.liste.length
+                  ? <ul className="sm-liste">
+                    {s.kontakte.liste.map((k, j) => (
+                      <li key={j} data-anker="sakra-mappe-kontakt">
+                        <b>{k.name || tt("ohne Namen")}</b>
+                        {k.label ? <span className="sm-sub"> · {tt(k.label)}</span> : null}
+                        {k.telefon
+                          ? <a className="sm-tel" href={`tel:${k.telefon.replace(/\s+/g, "")}`}>{k.telefon}</a>
+                          : <em className="sm-leer"> · {tt("keine Nummer hinterlegt")}</em>}
+                      </li>))}
+                  </ul>
+                  : <p className="sm-leer" data-anker="sakra-mappe-kontakte-leer">
+                    {tt("Für diese Schicht ist kein Kontakt hinterlegt.")}</p>}
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-kontakte-stumm" titel="Kontakte" />}
+
+            {/* ③ LES CONSIGNES */}
+            {s.hinweise.gemessen
+              ? <Abschnitt anker="sakra-mappe-hinweise" titel="Hinweise"
+                chip={s.hinweise.liste.length ? String(s.hinweise.liste.length) : ""}>
+                {s.hinweise.liste.length
+                  ? <ul className="sm-liste">
+                    {s.hinweise.liste.map((h, j) => (
+                      <li key={j} data-anker="sakra-mappe-hinweis"
+                        className={h.kritisch ? "sm-kritisch" : ""}>
+                        {h.kritisch ? <span className="sm-warn" aria-hidden="true">⚠ </span> : null}
+                        {h.text}
+                        {h.kategorieLabel ? <span className="sm-sub"> · {tt(h.kategorieLabel)}</span> : null}
+                      </li>))}
+                  </ul>
+                  : <p className="sm-leer" data-anker="sakra-mappe-hinweise-leer">
+                    {tt("Für diese Schicht ist kein Hinweis hinterlegt.")}</p>}
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-hinweise-stumm" titel="Hinweise" />}
+
+            {/* ④ LA PROPRIÉTÉ DE LA MESURE */}
+            {s.eigentum.gemessen
+              ? <Abschnitt anker="sakra-mappe-eigentum" titel="Wem gehört diese Maßnahme">
+                <ul className="sm-eig">
+                  {s.eigentum.liste.map((x) => (
+                    <li key={x.feld} data-anker="sakra-mappe-eigentum-feld" data-feld={x.feld}
+                      className={x.fremd ? "sm-fremd" : ""}>
+                      <span className="sm-eig-f">{tt(x.label)}</span>
+                      <span className="sm-eig-w">{tt(x.wertLabel)}</span>
+                    </li>))}
+                </ul>
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-eigentum-stumm" titel="Wem gehört diese Maßnahme" />}
+
+            {/* ⑤ L'EINWEISUNG À FAIRE SIGNER */}
+            {s.einweisung.gemessen
+              ? <Abschnitt anker="sakra-mappe-einweisung" titel="Einweisung">
+                {s.einweisung.einweisung
+                  ? <div className={"sm-ein" + (s.einweisung.einweisung.offen ? " sm-ein-offen" : "")}>
+                    <span className="sm-pille" data-anker="sakra-mappe-einweisung-stand">
+                      {tt(s.einweisung.einweisung.label || NICHT_GEMESSEN)}</span>
+                    {s.einweisung.einweisung.pflicht
+                      ? <span className="sm-sub">{tt("Pflicht für diese Schicht")}</span> : null}
+                  </div>
+                  : <p className="sm-leer" data-anker="sakra-mappe-einweisung-leer">
+                    {tt("Für diese Schicht ist keine Einweisung eingetragen.")}</p>}
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-einweisung-stumm" titel="Einweisung" />}
+
+            {/* ⑥ LA CHECKLISTE DE LA BAUSTELLE (clause 235) */}
+            {s.checkliste.gemessen
+              ? <Abschnitt anker="sakra-mappe-checkliste" titel="Checkliste"
+                chip={String(s.checkliste.offen)}>
+                <ul className="sm-liste">
+                  {s.checkliste.liste.map((p, j) => (
+                    <li key={j} data-anker="sakra-mappe-checkliste-punkt">
+                      {p && p.erledigt ? "☑ " : "☐ "}{(p && p.text) || ""}</li>))}
+                </ul>
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-checkliste-stumm" titel="Checkliste" />}
+
+            {/* ⑦ LE NACHWEIS À FAIRE SIGNER */}
+            {s.nachweis.gemessen
+              ? <Abschnitt anker="sakra-mappe-nachweis" titel="Leistungsnachweis">
+                <p data-anker="sakra-mappe-nachweis-stand">
+                  {s.nachweis.zustand
+                    ? tt(s.nachweis.zustand)
+                    : <em className="sm-leer">{tt("Für diesen Tag wurde noch kein Nachweis eingereicht.")}</em>}
+                </p>
+                <div className="aktionen-unten sm-akt">
+                  <button className="btn-ghost" data-anker="sakra-mappe-nachweis-oeffnen"
+                    onClick={() => gehe({ tab: "antr", teil: "ln", weekTag: e.weekTag, block: e.block, tag: e.tag })}>
+                    {tt("Zum Leistungsnachweis")}</button>
+                </div>
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-nachweis-stumm" titel="Leistungsnachweis" />}
+
+            {/* ⑧ LE MATÉRIEL ATTENDU */}
+            {s.material.gemessen
+              ? <Abschnitt anker="sakra-mappe-material" titel="Material">
+                {s.material.erwartet === null
+                  ? <Stumm anker="sakra-mappe-material-erwartet-stumm" titel="Für diese Schicht erwartet" />
+                  : <p data-anker="sakra-mappe-material-erwartet">
+                    {s.material.erwartet.length
+                      ? s.material.erwartet.join(" · ")
+                      : <em className="sm-leer">{tt("Für diese Schicht ist kein Material eingetragen.")}</em>}</p>}
+                {s.material.beiMir === null
+                  ? <Stumm anker="sakra-mappe-material-beimir-stumm" titel="Bei mir" />
+                  : <p data-anker="sakra-mappe-material-beimir">
+                    {s.material.beiMir.length
+                      ? `${s.material.beiMir.length} ${tt("Stück bei dir")}`
+                      : <em className="sm-leer">{tt("Du hast kein Material der Firma bei dir.")}</em>}</p>}
+                <div className="aktionen-unten sm-akt">
+                  <button className="btn-ghost" data-anker="sakra-mappe-material-oeffnen"
+                    onClick={() => gehe({ tab: "material" })}>{tt("Zu meinem Material")}</button>
+                </div>
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-material-stumm" titel="Material" />}
+
+            {/* ⑨ LE FIL DE LA SCHICHT */}
+            {s.chat.gemessen
+              ? <Abschnitt anker="sakra-mappe-chat" titel="Schicht-Chat">
+                <div className="aktionen-unten sm-akt">
+                  <button className="btn-prim" data-anker="sakra-mappe-chat-oeffnen"
+                    onClick={() => gehe({ tab: "chat", weekTag: e.weekTag, block: e.block, tag: e.tag })}>
+                    {tt("Zum Schicht-Chat")}</button>
+                </div>
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-chat-stumm" titel="Schicht-Chat" />}
+
+            {/* CE QUE CET ÉCRAN N'A PAS PU LIRE, NOMMÉ EN UNE LIGNE. Chaque
+                section le dit déjà à sa place ; cette rangée est là pour qu'on
+                le voie sans faire défiler la page entière. */}
+            {stumm.length > 0 &&
+              <footer className="sm-stumm-zeile" data-anker="sakra-mappe-stumm-zeile">
+                <span>{tt("Nicht gemessen")}:</span>
+                {stumm.map((a) => <span key={a} className="sm-stumm-punkt" data-abschnitt={a}>
+                  {tt(ABSCHNITT_LABEL[a] || a)}</span>)}
+              </footer>}
+          </article>
+        );
+      })}
+    </div>
+  );
+}

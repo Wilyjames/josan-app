@@ -19,6 +19,10 @@ import {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
   todosSortiert, todosFiltern, todoZusammenfassung,
+  // 29.09.2026 — D2 : la Frist OPPOSABLE (décision 22 du 05.09). Le
+  // calendrier de ce module la lisait encore par `t.deadline` ; voir
+  // `deadlineTag` plus bas.
+  massgeblicheFrist,
   // Les trois Bereiche du profil (Wortlaut 18.07) — définis chez koordination,
   // ré-exportés ici comme tout le reste : une seule source de vérité.
   bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
@@ -27,7 +31,7 @@ import {
 export {
   TODO_STATUS, TODO_QUELLE, TODO_PRIO, ORG_STATUS,
   statusInfo, quelleInfo, prioInfo, todoFehler, istUeberfaellig,
-  todosSortiert, todosFiltern, todoZusammenfassung,
+  todosSortiert, todosFiltern, todoZusammenfassung, massgeblicheFrist,
   // Les trois Bereiche du profil (Wortlaut 18.07) — définis chez koordination,
   // ré-exportés ici comme tout le reste : une seule source de vérité.
   bereichZaehler, meinArbeitstag, offeneFristen, BEREICHE,
@@ -48,11 +52,34 @@ export function meineTodos(todos, { rolle, id } = {}) {
 }
 
 // ---------- Deadline → jour (clé de calendrier) ----------
+// ============================================================
+//  29.09.2026 — MISSION D2 (F6) : « LE CALENDRIER LIT LA FRIST OPPOSABLE ».
+//
+//  CE QUI ÉTAIT MESURÉ. La décision 22 de Wilfrid (05.09, S64) a tranché
+//  qu'une Aufgabe porte DEUX dates — celle que le demandeur a écrite et
+//  celle que le porteur a proposée et que le demandeur a ACCEPTÉE — et que
+//  c'est la seconde qui est opposable « aux compteurs et au tri ». Elle l'est
+//  depuis, partout : `istUeberfaellig`, `todosSortiert`, `meinArbeitstag`,
+//  `offeneFristen`, `bereichZaehler` lisent tous `massgeblicheFrist`.
+//
+//  LE CALENDRIER, LUI, RANGEAIT ENCORE LA TÂCHE SUR `t.deadline`. Une tâche
+//  demandée pour le 22 et engagée au 21 tombait donc sur la case du 22, et
+//  la case du 21 — celle sur laquelle les deux parties se sont mises
+//  d'accord — restait vide. Pire : la case comptait ses « offen » et ses
+//  « überfällig » avec `todoZusammenfassung`, qui lit la Frist opposable.
+//  La grille rangeait donc avec une date et comptait avec l'autre : la case
+//  du 22 pouvait afficher « 1 tâche · 1 en retard » un 21 au soir, sans que
+//  rien n'explique pourquoi.
+//
+//  UNE SEULE AUTORITÉ. Le jour reste LOCAL (`isoDay`), comme depuis le n°252.
+// ============================================================
 /** Jour (ISO yyyy-mm-dd) sur lequel tombe une tâche dans le calendrier =
- *  celui de sa deadline. null = pas de terme (bac « ohne Termin »). */
+ *  celui de sa Frist OPPOSABLE (décision 22). null = pas de terme (bac
+ *  « ohne Termin »). */
 export function deadlineTag(t) {
-  if (!t || !t.deadline) return null;
-  const d = new Date(t.deadline);
+  const frist = massgeblicheFrist(t);
+  if (!frist) return null;
+  const d = new Date(frist);
   return Number.isNaN(d.getTime()) ? null : isoDay(d);
 }
 

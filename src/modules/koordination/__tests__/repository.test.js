@@ -66,7 +66,12 @@ describe("Bloc 26 — Aufgabenverwaltung", () => {
   it("chaque changement de statut alimente l'HISTORIQUE (von → nach, wer, ts)", async () => {
     const t = await koordinationRepository.todoSpeichern({ besitzerRolle: "lohn", titel: "A" });
     await koordinationRepository.todoStatus({ id: t.id, status: "zugewiesen", wer: "teamleiter" });
-    await koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "lohn" });
+    // 29.09.2026 — D2 (concept update 8) : un blocage porte son MOTIF. La
+    // porte l'exige désormais, comme `unzureichend` exige le sien depuis le
+    // 04.09 — ce banc le NOMME au lieu de l'omettre ; il ne mesure rien de
+    // moins qu'avant, il mesure une règle de plus.
+    await koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "lohn",
+      blockGrund: "Das Material ist nicht da." });
     const e = await koordinationRepository.todoStatus({ id: t.id, status: "in_arbeit" });
     expect(e.statusVerlauf).toHaveLength(3);
     expect(e.statusVerlauf[0]).toMatchObject({ von: "offen", nach: "zugewiesen", wer: "teamleiter" });

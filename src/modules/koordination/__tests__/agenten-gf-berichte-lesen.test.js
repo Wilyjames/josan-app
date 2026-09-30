@@ -4,14 +4,39 @@
 //  bouton pour les lire ». GfCockpit > Berichte : la tuile « dernier rapport
 //  par Abteilung » ne montrait que le titre, et aucune ligne de la liste ne
 //  portait un bouton d ouverture — le texte d un rapport n avait pas de
-//  porte de lecture. Desormais : « 📖 Lesen » sur la tuile ET sur la ligne,
-//  qui ouvre le rapport entier dans la boite de la maison (frage), en lecture
-//  seule, avec un okLabel qui nomme l acte (n145).
+//  porte de lecture. Desormais : « 📖 Lesen » sur la tuile ET sur la ligne.
 //
 //  04.09.2026 (13 h 30) — REGLE DE WILFRID : « avant d effacer quelque chose
 //  on doit pouvoir lui demander s il est sur, et dire que c est irreversible ».
 //  Le 🗑 de cette liste effacait au PREMIER clic. Quatrieme it() ci-dessous :
 //  la question de la maison, en danger, passe avant `berichtLoeschen`.
+//
+//  29.09.2026 · MISSION D3 (update 6) — CE BANC EST REECRIT AVEC L ECRAN,
+//  ET IL NE S AFFAIBLIT PAS.
+//
+//  CE QU IL EXIGEAIT, ET QUI N A PLUS DE SENS : la forme LITTERALE de
+//  `frage({ titel, text: kopf(b), details: lesenText(b), okLabel })`. Cette
+//  boite est une QUESTION de la maison — celle qui demande « voulez-vous
+//  vraiment effacer » — et elle servait de lecteur permanent. Elle n a ni
+//  piece jointe, ni historique, ni largeur de lecture, ni chemin de retour,
+//  et elle etait ecrite deux fois, une par ecran. Exiger sa forme, c etait
+//  graver le defaut dans la garde.
+//
+//  CE QU IL EXIGE DESORMAIS, ET QUI EST PLUS STRICT :
+//   · la boite de lecture a DISPARU des deux moities (le corps `lesenText`
+//     ET l appel) — la garde nomme les deux, pour qu on ne puisse pas la
+//     ramener a moitie ;
+//   · `lesen(b)` OUVRE le panneau (`setOffenId`) et marque la lecture par la
+//     porte dediee, en best-effort : une porte muette n empeche pas de lire ;
+//   · le composant `BerichtLeser` est IMPORTE et MONTE, avec ses gestes ;
+//   · le retour n a qu un chemin, et il ne touche pas aux filtres.
+//  Ce que le banc ne mesure pas ici, un autre le mesure : le texte entier en
+//  paragraphes, les pieces, les deux histoires et le rendu sont joues dans
+//  `d3-bericht-leser-kette.test.jsx`, qui REND le composant.
+//
+//  ET `frage` RESTE, A SA PLACE : les deux questions de cet onglet — effacer
+//  et restaurer — SONT des questions, et leurs quatre it() ci-dessous n ont
+//  pas bouge d une lettre.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -26,34 +51,57 @@ const berichteTab = () => {
 };
 
 describe("GfCockpit · Berichte — un rapport d Abteilung se LIT", () => {
-  it("la boite de lecture existe : lesen(b) ouvre frage() avec le titre, l Abteilung, la date, le texte entier et un okLabel", () => {
+  it("le rapport s ouvre dans SON lecteur : lesen(b) monte le panneau et marque la lecture", () => {
     const tab = berichteTab();
-    expect(SRC).toMatch(/import \{ frage \} from "\.\.\/\.\.\/\.\.\/lib\/frage\.js";/);
+    // 29.09.2026 (D3) — LA BOITE DE CONFIRMATION N EST PLUS UN LECTEUR.
+    // Les DEUX moities sont nommees : le corps qui la fabriquait, et l appel
+    // qui la posait. Une seule des deux suffirait a la ramener a moitie.
+    expect(tab, "le corps de l ancienne boite de lecture est encore la")
+      .not.toMatch(/const lesenText = /);
+    expect(tab, "un rapport passe encore par frage\\(\\) pour se lire")
+      .not.toMatch(/details: lesenText\(b\)/);
+    expect(tab, "le bouton « Schliessen » d une boite de lecture est encore la")
+      .not.toMatch(/okLabel: tt\("Schließen"\)/);
+    // LE LECTEUR UNIQUE, importe et MONTE — avec ses gestes. Un panneau sans
+    // porte serait une page morte.
+    expect(SRC).toMatch(/import BerichtLeser from "\.\/BerichtLeser\.jsx";/);
+    expect(tab).toMatch(/<BerichtLeser\b/);
+    expect(tab).toMatch(/bericht=\{offen\}/);
+    expect(tab).toMatch(/onStatus=\{setzeStatus\}/);
+    expect(tab).toMatch(/onAnlageNachreichen=\{ko\.berichtAnlageNachreichen/);
+    expect(tab).toMatch(/onAufgabeNeu=\{ko\.todoSpeichern/);
     // 05.09.2026 (09 h 05) · ORDRE DE WILFRID — « “gelesen von <nom> le
     // <date>” trace, accuse visible chez l auteur ». OUVRIR, C EST LIRE : la
-    // marque se pose AVANT la boite, donc `lesen` est passee `async`. Le banc
-    // se RESSERRE : la MEME boite (titre, en-tete, texte entier, okLabel) et
-    // EN PLUS la marque de lecture, posee une seule fois.
+    // marque se pose a l ouverture, donc `lesen` reste `async` — et elle est
+    // BEST-EFFORT, parce que c est l ecriture qui est gardee, pas le regard.
     expect(tab).toMatch(/const lesen = async \(b\) => \{/);
+    expect(tab, "ouvrir un rapport ne l ouvre pas").toMatch(/setOffenId\(b\.id\);/);
+    // 30.09.2026 · D5 — LE BANC SE RESSERRE ENCORE : « gelesen von … » DOIT
+    // NOMMER UN HOMME. `akteur` porte le PROFIL depuis toujours (App.jsx passe
+    // `akteur={drole}`), et la phrase disait donc « Geschäftsführung » là où le
+    // Wortlaut n°159 veut un nom. La personne descend désormais sous `person`,
+    // et `wer = person || akteur` est ce que la porte reçoit — le repli reste
+    // le profil, parce que taire le lecteur serait pire que le nommer par son
+    // rôle. Le banc exige les DEUX : la personne d'abord, le profil ensuite.
+    expect(tab, "le lecteur n est plus nomme par son nom")
+      .toMatch(/const wer = person \|\| akteur;/);
     expect(tab, "ouvrir un rapport ne le marque pas lu")
-      .toMatch(/ko\.berichtGelesen\(\{ id: b\.id, akteur, rolle: drole \}\)/);
-    expect(tab, "la marque de lecture se repose a chaque ouverture").toMatch(/!b\.gelesenAm/);
-    expect(tab).toMatch(/titel: b\.titel \|\| tt\("Bericht"\)/);
-    // 04.09.2026 (17 h 45) · DECISION DE WILFRID — « ca doit etre un rapport
-    // soit journalier soit de la semaine ». Cette ligne disait « Abteilung ·
-    // date » : sur un Wochenbericht elle n affichait que son LUNDI, sans un
-    // mot pour dire que c etait une semaine. Elle passe donc par `kopf`, qui
-    // nomme la PERIODE et le temps couvert (`berichtPeriode`, logic.js).
-    expect(tab).toMatch(/text: kopf\(b\)/);
-    expect(tab).toMatch(/const kopf = \(b\) => \{ const p = berichtPeriode\(b\); return `\$\{rolleLabel\(b\.abteilung\)\} · \$\{tt\(p\.label\)\} · \$\{p\.zeitraum\}`; \};/);
-    expect(tab).toMatch(/details: lesenText\(b\)/);
-    expect(tab).toMatch(/okLabel: tt\("Schließen"\)/);
-    // Le texte ENTIER, jamais tronque — et les Kennzahlen, une ligne par cle,
-    // parce qu un rapport peut n avoir QUE des chiffres.
-    expect(tab).toMatch(/const lesenText = \(b\) => \{/);
-    expect(tab).toMatch(/tt\("Dieser Bericht hat keinen Text — nur Kennzahlen\."\)/);
-    expect(tab).toMatch(/Object\.entries\(b\.kennzahlen\)\.map/);
+      .toMatch(/await tor\(\{ id: b\.id, akteur: wer, rolle: drole \}\)/);
+    expect(tab, "la marque de lecture n est plus posee par sa porte dediee")
+      .toMatch(/ko\.berichtAlsGelesen \|\| ko\.berichtGelesen/);
+    expect(tab, "une porte muette empeche desormais de lire").toMatch(/catch \{/);
+    // LE RETOUR N A QU UN CHEMIN, et il ne touche pas aux filtres : `f` et
+    // `offenId` vivent dans le meme composant, et `setF` n est appele nulle
+    // part dans ce morceau.
+    expect(tab).toMatch(/const \[offenId, setOffenId\] = useState\(null\);/);
+    expect((tab.match(/setOffenId\(null\)/g) || []).length).toBe(1);
+    expect((tab.match(/setF\(/g) || []), "fermer le panneau touche aux filtres").toEqual([]);
+    expect(tab).toMatch(/<BerichtFilterLeiste f=\{f\} setF=\{setF\}/);
+    // Le texte ENTIER, jamais tronque — la garde d hier, gardee telle quelle.
     expect(tab).not.toMatch(/\.slice\(0, ?\d+\)/);
+    // `frage` RESTE importee : les deux questions de cet onglet SONT des
+    // questions, et les quatre it() suivants les mesurent.
+    expect(SRC).toMatch(/import \{ frage \} from "\.\.\/\.\.\/\.\.\/lib\/frage\.js";/);
   });
   it("la TUILE « dernier rapport par Abteilung » porte le bouton « 📖 Lesen »", () => {
     const tab = berichteTab();

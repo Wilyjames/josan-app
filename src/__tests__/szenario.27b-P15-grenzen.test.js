@@ -524,7 +524,13 @@ describe("G · Koordination aux limites", () => {
     const folge = ["zugewiesen", "in_arbeit", "blockiert", "in_arbeit", "erledigt", "offen",
       "in_arbeit", "erledigt", "geprueft", "offen", "zugewiesen", "in_arbeit", "blockiert",
       "in_arbeit", "erledigt", "offen", "in_arbeit", "blockiert", "in_arbeit", "erledigt"];
-    for (const s of folge) await koordinationRepository.todoStatus({ id: t.id, status: s });
+    // 30.09.2026 · D5 — chaque `blockiert` porte son motif (règle de D2,
+    // `todo/aufgabe.js` : « Ohne Grund wird keine Aufgabe blockiert »). Le banc
+    // passe le motif ; la garde ne s'affaiblit pas pour lui faire place.
+    for (const s of folge) {
+      await koordinationRepository.todoStatus({ id: t.id, status: s,
+        ...(s === "blockiert" ? { blockGrund: "Zufahrt gesperrt" } : {}) });
+    }
     const neu = (await koordinationRepository.uebersicht()).todos[0];
     expect(neu.statusVerlauf).toHaveLength(20);
     expect(neu.statusVerlauf[19].nach).toBe("erledigt");

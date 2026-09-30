@@ -145,9 +145,18 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   } : null;
 
   return (
-    <div className="nbell-wrap" ref={wrapRef}>
+    <div className="nbell-wrap" ref={wrapRef} data-anker="schale-glocke">
+      {/* 29.09.2026 · P3, clause 232 — LES ANCRES DE LA CLOCHE.
+          Trois ancres, et pas une quatrième : l'enveloppe, le geste qui
+          ouvre, le panneau qui s'ouvre. La PASTILLE (`i.nbell-badge`) n'en
+          porte AUCUNE, et c'est voulu : le banc `charte4b.sweep-29-09`
+          (l.617) lit cette ligne au caractère près pour prouver que le
+          « 99+ » n'est pas une valeur inventée. Un attribut de confort ne
+          casse pas une garde qui mesure. Le chiffre reste lisible par le
+          panneau, qui le porte déjà dans son `aria-label`. */}
       <button
         className={"nbell" + (anzahl > 0 ? " has" : "")}
+        data-anker="schale-glocke-knopf"
         title={tt("Benachrichtigungen")}
         aria-label={tt("Benachrichtigungen") + (anzahl ? ` (${anzahl})` : "")}
         aria-expanded={open}
@@ -169,7 +178,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className="nbell-panel">
+          <div className="nbell-panel" data-anker="schale-glocke-panel">
             <NotificationCenter
               list={list} laedt={laedt}
               onOeffnen={oeffne}

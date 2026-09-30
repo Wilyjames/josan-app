@@ -1,15 +1,22 @@
 // ============================================================
-//  UPDATE 5 · 29.09.2026 — LE WORTLAUT DES DEUX IMPRIMÉS, REPRODUIT.
+//  LE WORTLAUT DES TROIS IMPRIMÉS, REPRODUIT.
+//
+//  UPDATE 5 · 28.09.2026, puis REPRIS LE 29.09.2026 (mission L1) SUR LES
+//  MANUELS COCKPIT CORRIGÉS PAR WILFRID — clauses 233, 237, 238, 239 et 240 du
+//  Wortlaut, documents régénérés au commit 3fd8085b :
+//  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
+//  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`. Une version antérieure de
+//  ces manuels ne fait plus foi (clause 240).
 //
 //  ============================================================
 //  CE FICHIER NE SE TRADUIT PAS, ET C'EST LA RAISON DE SON EXISTENCE.
 //
-//  Tout ce qui est écrit ici est le texte IMPRIMÉ sur deux formulaires qui
+//  Tout ce qui est écrit ici est le texte IMPRIMÉ sur des formulaires qui
 //  n'appartiennent pas à la maison : le `Tagesnachweis/-Protokoll Personal` de
-//  DB Fahrwegdienste GmbH (`FB B1-02-01`, `Gültig ab: 01.01.2024`) et le
-//  `Leistungsnachweis` InfraGO (feuille `SiLei`). Ce ne sont ni des libellés
-//  d'écran, ni des statuts, ni des motifs : ce sont les cases d'un papier
-//  contractuel, relevées le 28.09 dans `docs/UPDATES-13/D6-D11-lnw-matrices.md`.
+//  DB Fahrwegdienste GmbH (`FB B1-02-01`, `Gültig ab: 01.01.2024`), le même
+//  imprimé au nom de FSG GmbH, et le `Leistungsnachweis` InfraGO. Ce ne sont
+//  ni des libellés d'écran, ni des statuts, ni des motifs : ce sont les cases
+//  d'un papier contractuel.
 //
 //  Écrire « Justificatif de prestation - n° : » à la place de
 //  `Leistungsnachweis - Nr.:` sur une feuille qui part chez le donneur
@@ -22,45 +29,71 @@
 //  reproduites telles quelles : `Firma  und Name` porte DEUX espaces, et
 //  `Sh2 - Scheiben` son tiret entouré d'espaces. Le Wortlaut fait foi.
 //
-//  Les coupures de mot (`Einschalt-` / `stellen`) sont celles du papier. Elles
-//  ne sont pas un choix de mise en page : c'est ainsi que le libellé est
-//  imprimé, et c'est aussi ce qui le fait tenir dans sa colonne.
+//  Les coupures de mot (`Einschalt-` / `stellen`) sont celles du papier.
 //
 //  ============================================================
 //  À CAUSE DE CELA, `src/__tests__/i18n.logik.test.js` EXCLUT CE FICHIER,
 //  nommément et avec ce motif. L'exclusion est étroite par construction : ce
-//  fichier ne contient QUE la reproduction des deux imprimés et la fabrique du
+//  fichier ne contient QUE la reproduction des imprimés et la fabrique du
 //  gabarit qui les dispose. Tout texte que la MAISON adresse à quelqu'un — un
 //  refus, un manque, un avertissement d'écran — vit dans `lib/lnw.js` ou
 //  `lib/kunden.js`, et se traduit en cinq langues comme le reste.
 //
-//  Les trois `hinweis` ci-dessous sont à la frontière, et ils sont ici à
-//  dessein : ils s'impriment SUR la feuille, à côté des cases qu'ils
-//  expliquent, et une feuille contractuelle se lit dans la langue de son
-//  formulaire.
+//  ============================================================
+//  CE QUE LE 29.09 A CHANGÉ ICI, ET POURQUOI.
+//
+//  ① DIX LIGNES PAR FEUILLE, POUR LES TROIS. Les trois manuels écrivent la
+//     même phrase : « Ein Blatt hat 10 Zeilen, so wie die Vorlage ». Les douze
+//     lignes provisoires du côté InfraGO (clause 223) tombent avec elles, et
+//     l'avertissement qui les portait disparaît : il n'y a plus de question
+//     ouverte à afficher.
+//
+//  ② LA FEUILLE N'EST PLUS UNE JOURNÉE. Le FWD tirait UNE feuille par jour,
+//     parce que son en-tête porte un `Datum` au singulier. Clause 237 : « UN
+//     Leistungsnachweis par Baustelle, pour son Leistungszeitraum ». Le
+//     `Datum` de l'en-tête devient donc, comme les manuels le disent
+//     désormais, « erster Tag des Blattes » — le premier jour de CETTE
+//     feuille, pas le seul jour du document.
+//
+//  ③ UNE LIGNE VIDE APRÈS CHAQUE JOUR, ET UN JOUR JAMAIS COUPÉ. C'est la
+//     règle 4 des trois manuels, et elle décide la pagination : voir
+//     `lnwBlaetter`.
+//
+//  ④ DEUX CASES QUITTENT LES CHAMPS EXPLIQUÉS. Le `Nr.` du FWD (clause 240 :
+//     le point 12 est retiré) et `Bündelmaßnahme zu:` (clause 239 : « n'est
+//     pas important. tu enleve ca »). Les deux cases EXISTENT sur le papier et
+//     restent vides ; la maison ne les nomme plus parmi les numéros du client
+//     et n'y écrit jamais rien.
+//
+//  ⑤ LES COLONNES DE MATÉRIEL VIENNENT DE `lib/lnwMaterial.js`. InfraGO n'a
+//     plus WGH ni EB (clause 238 ③), et sa première colonne se nomme GSM-R et
+//     non « GS/SR » (clause 233). Les en-têtes imprimés restent ici, avec leur
+//     mise en page ; la RÈGLE de ce qui les remplit est au moteur, une fois.
+//
+//  CE FICHIER PORTE Wortlaut 233 — la colonne InfraGO est GSM-R, et « GS/SR »
+//  n'existe nulle part dans ses en-têtes — et Wortlaut 239 : la case
+//  « Bündelmaßnahme zu: » a quitté les champs expliqués et reste vide.
 // ============================================================
-import { LNW_FWD, LNW_INFRAGO, istMusterTyp, refusKunde } from "./kunden.js";
+import { LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon, refusKunde } from "./kunden.js";
+import { AUFTRAGNEHMER, ZEILEN_PRO_BLATT } from "./lnwMaterial.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Dix rangs imprimés sur le gabarit FWD comme sur l'exemple manuscrit
- *  (relevé §2.4, vérifié sur les deux pièces). */
-export const FWD_ZEILEN_PRO_BLATT = 10;
-
-/** Douze rangs numérotés sur `Vorlage LNW _Infrago-Josan_leer.xls`, lignes 26
- *  à 37 de la feuille `SiLei` (relevé §1.5). L'exemple `Lohr am Main_13.09`
- *  en porte QUINZE : le gabarit fourni ne peut pas produire l'exemple fourni.
- *  Douze est donc PROVISOIRE (clause 223) et la feuille l'affiche. */
-export const INFRAGO_ZEILEN_PRO_BLATT = 12;
-
-export const INFRAGO_ZEILEN_HINWEIS =
-  "Vorläufig zwölf Zeilen je Blatt: die Vorlage zeigt zwölf, das vorliegende Beispiel fünfzehn. Die maßgebliche Fassung ist noch von der Musterverantwortung zu bestätigen.";
+/** Dix rangs par feuille — « Ein Blatt hat 10 Zeilen, so wie die Vorlage »,
+ *  écrit dans les trois manuels. Le nombre vit dans `lib/lnwMaterial.js` : il
+ *  décide une pagination, donc il appartient au moteur. */
+export const FWD_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
+export const INFRAGO_ZEILEN_PRO_BLATT = ZEILEN_PRO_BLATT;
 
 export const INFRAGO_BUERO_HINWEIS =
-  "Spalten SVS, NK, ÜZ, NZ, SZ, FZ: *** Im Büro auszufüllen!!! *** — nicht vom Sakra. LE: Leistungseinheit = NK + ÜZ.";
+  "Spalten SVS, NK, ÜZ, NZ, SZ, FZ und PKW / km: *** Im Büro auszufüllen!!! *** — nicht vom Sakra, und vom System nie gefüllt. LE: Leistungseinheit = NK + ÜZ.";
 
 export const MATERIAL_HINWEIS =
-  "Die Materialspalten bleiben leer: das Haus kennt heute nur Ausgabe und Rückgabe, keinen bestätigten Verbrauch. Eine Lagerausgabe ist kein Nachweis.";
+  "Materialspalten und Bemerkung stehen nur auf der Zeile der Sakra, an jedem Tag, an dem das Material da ist. Grundlage ist die Bestellung der Baustelle; eine höhere von der Sakra gemeldete Menge ersetzt sie und wird in der Bemerkung erklärt.";
+
+/** Les jours, tels que le pied des imprimés les abrège. */
+export const TAGE_HINWEIS =
+  "MO = Montag · DI = Dienstag · MI = Mittwoch · DO = Donnerstag · FR = Freitag · SA = Samstag · SO = Sonntag";
 
 // ------------------------------------------------------------
 //  LES COLONNES.
@@ -68,12 +101,10 @@ export const MATERIAL_HINWEIS =
 //  LES POIDS SONT MESURÉS, PAS ESTIMÉS. Chacun vaut le plus long mot
 //  insécable de sa colonne — libellé en gras 8 pt ou contenu en 8,5 pt, le
 //  plus large des deux — plus les 8 pt de gouttière du moteur, puis un peu
-//  d'air. La somme des minima vaut 708 pt côté FWD et 732 pt côté InfraGO,
-//  pour 766 pt de largeur utile en A4 paysage : c'est serré, et c'est pour
-//  cela que `messeDokumentPdf` est jouée AVANT le tracé dans le banc de
-//  chaîne. Le premier essai a d'ailleurs rougi sur `Datum` — « 13.09.2026 »
-//  voulait 42,2 pt et n'en recevait que 35,1. C'est exactement le n°452, pris
-//  cette fois avant que la feuille parte.
+//  d'air. C'est pour cela que `messeDokumentPdf` est jouée AVANT le tracé dans
+//  le banc de chaîne. Le premier essai avait d'ailleurs rougi sur `Datum` —
+//  « 13.09.2026 » voulait 42,2 pt et n'en recevait que 35,1. C'est exactement
+//  le n°452, pris cette fois avant que la feuille parte.
 // ------------------------------------------------------------
 export const FWD_SPALTEN = [
   { feld: "tagFwd", label: "Tag\nDatum /\nAbkürz.", gewicht: 42 },
@@ -90,9 +121,16 @@ export const FWD_SPALTEN = [
   { feld: "sh2", label: "Sh2 -\nScheiben\nSt", gewicht: 48, ausrichtung: "right" },
   { feld: "warngeber", label: "Warngeber\nSt", gewicht: 54, ausrichtung: "right" },
   { feld: "bemerkungen", label: "Bemerkungen", gewicht: 66 },
-  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56 },
+  // `art: "frei"` — la case reste BLANCHE, et jamais « zu ergänzen » : chaque
+  // salarié signe sa ligne de sa main (repère 10), le système n'y écrit rien
+  // et n'a rien à y compléter.
+  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56, art: "frei" },
 ];
 
+/** InfraGO. Les colonnes WGH et EB sont RETIRÉES (clause 238 ③) et la première
+ *  colonne de matériel se nomme GSM-R (clause 233) ; les trois colonnes
+ *  gagnées vont à `Bemerkungen`, qui en a besoin puisqu'elle porte désormais
+ *  tout le matériel de la Schicht sauf le GSM-R. */
 export const INFRAGO_SPALTEN = [
   { feld: "nr", label: "Nr", gewicht: 18, ausrichtung: "right" },
   { feld: "name", label: "Name /\nMitarbeiter", gewicht: 80 },
@@ -102,29 +140,35 @@ export const INFRAGO_SPALTEN = [
   { feld: "bis", label: "bis\nStd. / Min.", gewicht: 30 },
   { feld: "pause", label: "Pause\nMin.", gewicht: 33, ausrichtung: "right" },
   { feld: "taetigkeit", label: "Tätigkeit", gewicht: 42 },
-  { feld: "gsmr", label: "GSMR", gewicht: 45, ausrichtung: "right" },
-  { feld: "wgh", label: "WGH", gewicht: 45, ausrichtung: "right" },
+  { feld: "gsmr", label: "GSM-R", gewicht: 45, ausrichtung: "right" },
   { feld: "eg", label: "EG", gewicht: 45, ausrichtung: "right" },
-  { feld: "eb", label: "EB", gewicht: 45, ausrichtung: "right" },
   { feld: "sh2", label: "Sh2", gewicht: 45, ausrichtung: "right" },
-  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right" },
-  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right" },
-  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right" },
-  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right" },
-  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right" },
-  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right" },
-  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right" },
-  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 64 },
+  // LES SEPT COLONNES DU BUREAU — `art: "frei"`, donc BLANCHES. Le formulaire
+  // le crie lui-même : « *** Im Büro auszufüllen!!! *** ». Clause 238 ② :
+  // « là où la colonne SVS, et NK ça doit rester vide … tu retires ça ». Le
+  // système n'y écrit rien, et ne réclame rien non plus : ces cases ne lui
+  // appartiennent pas.
+  { feld: "pkwKm", label: "PKW /\nkm", gewicht: 45, ausrichtung: "right", art: "frei" },
+  { feld: "svs", label: "SVS", gewicht: 25, ausrichtung: "right", art: "frei" },
+  { feld: "nk", label: "NK", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "uez", label: "ÜZ", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "nz", label: "NZ", gewicht: 20, ausrichtung: "right", art: "frei" },
+  { feld: "sz", label: "SZ", gewicht: 19, ausrichtung: "right", art: "frei" },
+  { feld: "fz", label: "FZ", gewicht: 19, ausrichtung: "right", art: "frei" },
+  { feld: "bemerkungen", label: "Bemerkungen", gewicht: 100 },
 ];
 
-/** Les champs de gestion répétés sur CHAQUE feuille (relevé §1.2 et §2.2). */
+/** Les champs de gestion répétés sur CHAQUE feuille.
+ *
+ *  `Tagesnachweis/-Protokoll Personal Nr.` et `Bündelmaßnahme zu:` NE SONT
+ *  PLUS LÀ (clauses 239 et 240). Les deux cases sont imprimées sur le papier
+ *  et restent vides : le système ne les remplit jamais et ne les nomme plus
+ *  parmi les numéros du donneur d'ordre. */
 export const FWD_KOPFFELDER = [
-  { schluessel: "nr", label: "Tagesnachweis/-Protokoll Personal Nr." },
   { schluessel: "aar", label: "zur AAR Nummer" },
   { schluessel: "sap", label: "zur SAP / IH-Nummer" },
   { schluessel: "bahnstelle", label: "Bahnstelle" },
   { schluessel: "rahmenkostenstelle", label: "Rahmenkostenstelle" },
-  { schluessel: "buendel", label: "Bündelmaßnahme zu:" },
   { schluessel: "baumassnahme", label: "Baumaßnahme" },
   { schluessel: "monatJahr", label: "Monat / Jahr der Ausführung" },
   { schluessel: "interneNr", label: "interne Nr. / Objektnr." },
@@ -135,6 +179,7 @@ export const FWD_KOPFFELDER = [
 
 export const INFRAGO_KOPFFELDER = [
   { schluessel: "lnNr", label: "Leistungsnachweis - Nr.:" },
+  { schluessel: "stand", label: "Stand:" },
   { schluessel: "monat", label: "Monat" },
   { schluessel: "jahr", label: "Jahr" },
   { schluessel: "objektNr", label: "Objekt-Nr.:" },
@@ -159,42 +204,119 @@ export const INFRAGO_UNTERSCHRIFTEN = [
   { label: "Firma  und Name des Auftraggebers in Blockschrift" },
 ];
 
-export const LNW_SPALTEN = { [LNW_FWD]: FWD_SPALTEN, [LNW_INFRAGO]: INFRAGO_SPALTEN };
-export const LNW_KOPFFELDER = { [LNW_FWD]: FWD_KOPFFELDER, [LNW_INFRAGO]: INFRAGO_KOPFFELDER };
-export const LNW_ZEILEN_PRO_BLATT = { [LNW_FWD]: FWD_ZEILEN_PRO_BLATT, [LNW_INFRAGO]: INFRAGO_ZEILEN_PRO_BLATT };
+/** LES DEUX LÉGENDES, telles qu'elles s'impriment au pied de leur formulaire.
+ *  Elles ne sont pas décoratives : `lib/kunden.js#ROLLEN_MAPPING` s'y adosse,
+ *  et un lecteur doit pouvoir vérifier une lettre sans ouvrir le PDF. */
+export const FWD_LEGENDE = [
+  "A = Sicherungsposten / Absperrposten", "C = Sicherungsaufsicht",
+  "G = Helfer im Bahnbetrieb", "H = Arbeiter", "K = Bahnübergangsposten",
+  "L = Hilfsposten", "M = Bahnerder", "O = Schaltantragsteller",
+  "U = AWS - Bediener", "W = AWS - Monteur", "X = Planprüfer",
+  "Z = Projektant / Techn. Funktionsabnahmeberechtigter",
+];
 
-/** Le découpage en FEUILLES.
- *  · FWD : une feuille par JOUR (l'en-tête porte UN `Datum`), dix lignes par
- *    feuille, feuilles supplémentaires au-delà.
- *  · InfraGO : douze lignes par feuille, sur toute la période. */
-export function lnwBlaetter(typ, zeilen) {
-  const liste = Array.isArray(zeilen) ? zeilen : [];
-  const max = LNW_ZEILEN_PRO_BLATT[txt(typ)] || liste.length || 1;
-  const out = [];
-  if (txt(typ) === LNW_FWD) {
-    const tage = [...new Set(liste.map((z) => z.datum))].sort();
-    for (const t of tage) {
-      const desTages = liste.filter((z) => z.datum === t);
-      for (let i = 0; i < desTages.length; i += max) {
-        out.push({ datum: t, zeilen: desTages.slice(i, i + max) });
-      }
-    }
-    // Une période sans une seule ligne garde UNE feuille : le brouillon existe
-    // et dit ce qui manque, au lieu de rendre un gabarit sans sections que
-    // personne ne saurait lire.
-    return out.length ? out : [{ datum: null, zeilen: [] }];
-  }
-  for (let i = 0; i < liste.length; i += max) {
-    out.push({ datum: null, zeilen: liste.slice(i, i + max) });
-  }
-  return out.length ? out : [{ datum: null, zeilen: [] }];
-}
+export const INFRAGO_LEGENDE = [
+  "A : Sipo (Sicherungsposten)", "C : Sakra (Sicherungskraft)",
+  "D : Azf (Auszubildender)", "F : HIB (Hilfsbediener)", "H : Arbeiter",
+  "K : BüP (Bauüberwacher)", "L : HIBüP (Hilfsbauüberwacher)",
+  "M : Bahnerder", "O : SAS (Sicherungs- und Aufsichtskraft)",
+  "P : Raumkraft", "Q : Monteur Lf-Signale", "U : Bediener ATWS",
+  "V : HFE-Bediener ATWS", "W : ServiceTechniker",
+];
+
+export const LNW_SPALTEN = {
+  [LNW_FWD]: FWD_SPALTEN, [LNW_FSG]: FWD_SPALTEN, [LNW_INFRAGO]: INFRAGO_SPALTEN,
+};
+export const LNW_KOPFFELDER = {
+  [LNW_FWD]: FWD_KOPFFELDER, [LNW_FSG]: FWD_KOPFFELDER, [LNW_INFRAGO]: INFRAGO_KOPFFELDER,
+};
+export const LNW_ZEILEN_PRO_BLATT = {
+  [LNW_FWD]: ZEILEN_PRO_BLATT, [LNW_FSG]: ZEILEN_PRO_BLATT, [LNW_INFRAGO]: ZEILEN_PRO_BLATT,
+};
+export const LNW_LEGENDE = {
+  [LNW_FWD]: FWD_LEGENDE, [LNW_FSG]: FWD_LEGENDE, [LNW_INFRAGO]: INFRAGO_LEGENDE,
+};
+
+/** La ligne VIDE qui suit chaque jour. C'est une ligne du formulaire, pas un
+ *  blanc de mise en page : elle compte dans les dix, et elle se relit comme
+ *  telle dans le PDF. `leer: true` la distingue d'une ligne dont les valeurs
+ *  seraient inconnues — la maison n'a RIEN à y écrire, ce n'est pas un manque. */
+export const LEERZEILE = Object.freeze({ leer: true });
 
 /**
- *  LE GABARIT D'UNE PÉRIODE — construit à partir des feuilles réellement
+ *  LE DÉCOUPAGE EN FEUILLES — règle 4 des trois manuels, et elle est la même
+ *  des trois côtés depuis la clause 237.
+ *
+ *  « Die Tage werden aufsteigend gesetzt, innerhalb eines Tages zuerst die
+ *  Sakra, dann die anderen Mitarbeiter. Nach jedem Tag folgt eine Leerzeile.
+ *  Passt der nächste Tag (alle seine Zeilen) nicht mehr auf das Blatt, beginnt
+ *  er auf einem neuen Blatt mit demselben Kopf. Ein Tag wird nie auf zwei
+ *  Blätter verteilt. Ein Blatt hat 10 Zeilen. »
+ *
+ *  L'ORDRE DES LIGNES D'UN JOUR N'EST PAS RETRIÉ ICI : l'appelant
+ *  (`lib/lnw.js#lnwZeilen`) a déjà mis la Sakra en tête, parce que lui seul
+ *  sait qui elle est. Retrier ici, sans le savoir, la ferait descendre.
+ *
+ *  LE CAS QUE LA RÈGLE NE PEUT PAS TENIR, ET QUI SE DIT. Un jour de plus de
+ *  dix lignes — vingt salariés sur un même chantier — ne TIENT pas sur une
+ *  feuille de dix : « jamais coupé » devient physiquement impossible. La
+ *  feuille ne ment pas pour autant : ce jour commence sur une feuille neuve,
+ *  se poursuit sur la suivante, et `ueberlauf` le NOMME pour que l'écran et le
+ *  PDF le disent. Un débordement silencieux serait un faux vert.
+ *
+ *  Rend `[{ datum, zeilen, tage, ueberlauf }]` — `datum` est le PREMIER jour
+ *  de la feuille (l'en-tête du FWD porte « Datum = erster Tag des Blattes »).
+ */
+export function lnwBlaetter(typ, zeilen) {
+  const liste = Array.isArray(zeilen) ? zeilen : [];
+  const max = LNW_ZEILEN_PRO_BLATT[txt(typ)] || ZEILEN_PRO_BLATT;
+  const leer = () => [{ datum: null, zeilen: [], tage: [], ueberlauf: [] }];
+  if (!liste.length) return leer();
+
+  // Les jours, croissants. Un jour sans date ne s'invente pas de place : il
+  // passe en fin, dans son propre bloc, et reste visible.
+  const tage = [...new Set(liste.map((z) => txt(z && z.datum)))].sort();
+  const bloecke = tage.map((t) => ({
+    datum: t,
+    // Le bloc d'un jour = ses lignes PUIS sa ligne vide (règle 4).
+    zeilen: [...liste.filter((z) => txt(z && z.datum) === t), LEERZEILE],
+  }));
+
+  const out = [];
+  let akt = null;
+  const neuesBlatt = () => { akt = { datum: null, zeilen: [], tage: [], ueberlauf: [] }; out.push(akt); return akt; };
+
+  for (const b of bloecke) {
+    const passt = akt && akt.zeilen.length + b.zeilen.length <= max;
+    if (!passt) neuesBlatt();
+    if (b.zeilen.length <= max) {
+      if (!akt.datum) akt.datum = b.datum;
+      akt.tage.push(b.datum);
+      akt.zeilen.push(...b.zeilen);
+      continue;
+    }
+    // Le jour dépasse une feuille entière : il la remplit, puis déborde — et
+    // chaque feuille qu'il occupe le dit.
+    for (let i = 0; i < b.zeilen.length; i += max) {
+      if (i > 0 || akt.zeilen.length) neuesBlatt();
+      if (!akt.datum) akt.datum = b.datum;
+      if (!akt.tage.includes(b.datum)) akt.tage.push(b.datum);
+      akt.zeilen.push(...b.zeilen.slice(i, i + max));
+      akt.ueberlauf.push(b.datum);
+    }
+  }
+  return out.length ? out : leer();
+}
+
+/** Le texte que porte une feuille dont un jour déborde. Il s'IMPRIME, donc il
+ *  reste dans la langue du formulaire, comme les trois autres `hinweis`. */
+export const UEBERLAUF_HINWEIS = (tage) =>
+  `Achtung: der Tag ${tage.join(", ")} hat mehr Zeilen, als ein Blatt fasst (${ZEILEN_PRO_BLATT}). Er läuft auf das nächste Blatt weiter; die Regel „ein Tag wird nie auf zwei Blätter verteilt“ lässt sich hier nicht einhalten.`;
+
+/**
+ *  LE GABARIT D'UN NACHWEIS — construit à partir des feuilles réellement
  *  nécessaires. Le gabarit est une DONNÉE (C1) : le nombre de feuilles en fait
- *  donc partie, et chaque feuille porte son en-tête de gestion COMPLET, comme
- *  les exemplaires de carnet qu'elle remplace.
+ *  donc partie, et chaque feuille porte son en-tête de gestion COMPLET.
  *
  *  `datumText` est passé par l'appelant (`lib/lnw.js`) : ce fichier reproduit
  *  un papier, il ne sait pas formater une date.
@@ -202,55 +324,61 @@ export function lnwBlaetter(typ, zeilen) {
 export function lnwGabarit(typ, { blaetter = [], vorlageVersion = null, material = null, datumText = null } = {}) {
   const t = txt(typ);
   if (!istMusterTyp(t)) return { refus: refusKunde("kein_muster", { lnwTyp: t || null }) };
-  const istFwd = t === LNW_FWD;
+  const vordruck = vordruckVon(t);
+  const istFwd = vordruck === LNW_FWD;
   const kopffelder = LNW_KOPFFELDER[t];
   const spalten = LNW_SPALTEN[t];
   const datum = typeof datumText === "function" ? datumText : (x) => txt(x);
   const abschnitte = [];
+  const ueberlauf = [];
 
   blaetter.forEach((bl, i) => {
     const n = i + 1;
-    const titel = istFwd && bl.datum
-      ? `Blatt ${n} von ${blaetter.length} · ${datum(bl.datum)}`
+    const titel = bl.datum
+      ? `Blatt ${n} von ${blaetter.length} · ab ${datum(bl.datum)}`
       : `Blatt ${n} von ${blaetter.length}`;
     abschnitte.push({
       art: "felder", titel,
       felder: kopffelder.map((k) => ({ feld: `b${n}_${k.schluessel}`, label: k.label })),
     });
     abschnitte.push({ art: "tabelle", titel: "Arbeitszeit und Personal", tabelle: `blatt${n}`, spalten });
+    for (const d of bl.ueberlauf || []) if (!ueberlauf.includes(d)) ueberlauf.push(d);
   });
 
   if (!istFwd) abschnitte.push({ art: "hinweis", text: INFRAGO_BUERO_HINWEIS });
-  if (!istFwd) abschnitte.push({ art: "hinweis", text: INFRAGO_ZEILEN_HINWEIS });
   abschnitte.push({ art: "hinweis", text: MATERIAL_HINWEIS });
+  abschnitte.push({ art: "hinweis", text: TAGE_HINWEIS });
+  abschnitte.push({ art: "hinweis", text: (LNW_LEGENDE[t] || []).join(" · ") });
+  if (ueberlauf.length) abschnitte.push({ art: "hinweis", text: UEBERLAUF_HINWEIS(ueberlauf.map(datum)) });
   if (material != null) {
     abschnitte.push({
-      art: "tabelle", titel: "Material — geplant, nicht bestätigt", tabelle: "material_geplant",
+      art: "tabelle", titel: "Material der Baustelle", tabelle: "material_bestellt",
       spalten: [
         { feld: "artikel", label: "Artikel", gewicht: 4 },
         { feld: "menge", label: "Menge", gewicht: 1, ausrichtung: "right" },
         { feld: "einheit", label: "Einheit", gewicht: 1 },
-        { feld: "boxen", label: "Box", gewicht: 1, ausrichtung: "right" },
-        { feld: "lage", label: "Lage", gewicht: 1 },
+        { feld: "zeitraum", label: "Zeitraum", gewicht: 2 },
+        { feld: "modus", label: "Art", gewicht: 1 },
       ],
     });
   }
 
   return {
     gabarit: {
-      id: istFwd ? "LNW-FWD" : "LNW-INFRAGO",
+      id: `LNW-${t.toUpperCase()}`,
       version: txt(vorlageVersion) || "ohne Musterversion",
       titel: istFwd ? "Tagesnachweis/-Protokoll Personal" : "Leistungsnachweis",
       untertitel: "Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis",
+      auftragnehmer: AUFTRAGNEHMER[t] || "",
       quelle: istFwd
-        ? "DB Fahrwegdienste GmbH · FB B1-02-01"
+        ? (t === LNW_FSG ? "FSG GmbH · Vordruck DB Fahrwegdienste FB B1-02-01" : "DB Fahrwegdienste GmbH · FB B1-02-01")
         : "Vorlage LNW InfraGO / Josan · Blatt SiLei",
-      // Les deux imprimés relevés sont des A4 PAYSAGE (842 × 595 pt).
+      // Les imprimés relevés sont des A4 PAYSAGE (842 × 595 pt).
       querformat: true,
       kopf: [
         { feld: "auftraggeber", label: "Auftraggeber" },
         { feld: "baustelle", label: "Baustelle" },
-        { feld: "zeitraum", label: "Zeitraum" },
+        { feld: "zeitraum", label: "Leistungszeitraum" },
         { feld: "anr", label: "A-Nr." },
       ],
       abschnitte,

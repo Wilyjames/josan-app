@@ -12,8 +12,25 @@
 // ============================================================
 export { default as TeamleiterBereich } from "./components/TeamleiterBereich.jsx";
 export { default as GfCockpit } from "./components/GfCockpit.jsx";
+// 29.09.2026 — MISSION D3 (update 6) : UN SEUL lecteur de Bericht, monté
+// dans les DEUX écrans (Geschäftsführung et Teamleiter). Il prend le rapport
+// et ses gestes en PROP ; il ne connaît aucun magasin.
+export { default as BerichtLeser } from "./components/BerichtLeser.jsx";
 // 05.09.2026 · S74 — la sentinelle des Aufgaben restées sans réponse (24 h).
 export { default as KoordinationWaechter } from "./components/KoordinationWaechter.jsx";
+// 29.09.2026 · D1 — l'écran de la file unique (section 5, écran 9).
+export { default as Entscheidungsfeld } from "./components/Entscheidungsfeld.jsx";
+// 29.09.2026 · D4 — la vue PARTAGÉE de cette file : radar de la Koordination,
+// Morgen-Digest de la Geschäftsführung, filtre par Abteilung de l'Überwachung.
+// Un seul rendu, un seul identifiant de fait, les mêmes ancres.
+export { default as EntscheidungsSicht, EntscheidungsZeile } from "./components/EntscheidungsSicht.jsx";
+export {
+  D4_ANKER, BERICHT_ANKER_JE_PROFIL, berichtZielMitAnker, ESKALATION_REGEL,
+  zielMitAnker, weltFuerKoordination, BEKANNTE_QUELLEN, unbekannteQuellen,
+  fileGelesen, radarSicht, DIGEST_AUSSERHALB, digestSicht,
+  abteilungsSicht, faktenDerAbteilung,
+  KACHEL_REGEL, kachelRegel, faktenIds, ankerFuerRegel, faktenJeRegel,
+} from "./sichten.js";
 export { useKoordination } from "./hooks.js";
 export { koordinationRepository, koordinationBackend, seedeDemoKoordination, KOORD_KEY } from "./repository.js";
 export {
@@ -41,6 +58,17 @@ export {
   berichtGelesenText, berichtGelesenNotif,
   berichteEingang, berichteZaehler,
   berichtAnlagen, aktiveAnlagen, anlageGroesse, darfAnlageEntfernen,
+  // 29.09.2026 (D3) — ce que le lecteur unique montre : les deux champs
+  // neufs, le texte entier en paragraphes, les deux histoires (lu ≠ traité),
+  // la pièce refusée qui dit pourquoi et la tâche liée qui ne recopie rien.
+  BERICHT_FELDER_NEU, berichtOrt, berichtText, berichtAbsaetze, berichtKennzahlen,
+  istBerichtGelesen, istBerichtBearbeitet,
+  berichtLeseHistorie, berichtBearbeitungsHistorie,
+  BERICHT_ANLAGE_MAX, BERICHT_ANLAGE_TYPEN, anlageFehler, darfAnlageNachreichen,
+  berichtAnlageNachgereichtNotifs,
+  berichtAufgabeVorlage, berichtAufgabeVerweis,
+  LESER_BREITE_KEY, LESER_BREITE_MIN, LESER_BREITE_MAX, LESER_BREITE_STANDARD,
+  leserBreiteKlemmen, leserBreiteLesen, leserBreiteSchreiben,
   gfKennzahlen, abteilungIc, abteilungsKacheln, mitarbeiterDashboard,
   eskalationen, periodenKey, periodenLabel,
   // 05.09.2026 · S74 — l'alarme qui nomme son objet, et l'escalade des

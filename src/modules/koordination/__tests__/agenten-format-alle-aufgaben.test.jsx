@@ -307,7 +307,14 @@ describe("ALLE AUFGABEN · les lois du territoire", () => {
   });
 
   it("les chiffres passent par format.js et les dates par dateLabel", () => {
-    expect(TL).toContain('import { clean, euro, prozent } from "../../../lib/format.js";');
+    // 29.09.2026 (D3) — `euro` a quitté cette ligne d'import, et c'est le
+    // signe d'un défaut réparé, pas d'une règle affaiblie : le seul appel
+    // d'`euro` de ce fichier vivait dans `lesenText`, le corps de la boîte de
+    // confirmation qui servait de lecteur de Bericht. Le lecteur unique
+    // (`BerichtLeser.jsx`) formate ses Kennzahlen par `euro`, chez lui. La
+    // règle mesurée ici ne bouge pas : les chiffres de CET écran passent par
+    // format.js, et aucun `toFixed` nu n'y entre.
+    expect(TL).toContain('import { clean, prozent } from "../../../lib/format.js";');
     expect(CODE, "prozent, pas toFixed").toContain("prozent(");
     expect(CODE, "toFixed nu interdit").not.toContain("toFixed(");
     expect(CODE, "la date d'une ligne passe par tagLbl → dateLabel").toContain("tagLbl(t.deadline)");

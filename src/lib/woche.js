@@ -8,6 +8,12 @@ import { psaFor, safeFor } from "./psa.js";
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
+// S1 (29.09.2026, clause 231) : le modele documentaire de la Schicht. Il est
+// CITE et non recopie — c'est tout l'interet de l'avoir pose dans `lib/`. Le
+// Zusatz d'ici et celui de `modules/einsatzsteuerung/zusatz.js` appellent la
+// MEME `lnwTagNormalisieren`, et `nachweisNormalisieren` est la porte unique du
+// niveau Kasten (cle `n` du bloc compact).
+import { nachweisNormalisieren, lnwTagNormalisieren, buchstabeVon } from "./nachweis.js";
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
@@ -29,7 +35,12 @@ export function durchfuehrungStatus(weekTag,name,block,tag,pi){
   const w=DURCHFUEHRUNG[`${weekTag}_${namensSchluessel(name)}`];
   const e=w&&w.schichten&&w.schichten[`b${block}:t${tag}:p${pi}`];
   return (e&&e.st)||"offen";}
-const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
+// 29.09.2026 · Z3 — EXPORTÉE, et c'est tout ce qui change ici. Le Zeitbefund
+// doit pouvoir dire la MÊME Wirkung que cette ligne quand son constat vaut
+// `nicht_durchgefuehrt`. La recopier là-bas en aurait fait une seconde
+// autorité : le jour où `label` change ici, la paie et l'écran auraient nommé
+// le même fait de deux façons (doctrine S-072, et le n°323 l'a déjà payé).
+export const NICHT_DURCHGEFUEHRT={zaehlt:false,lohn:false,zuschl:false,fuel:false,pending:false,label:"Nicht durchgeführt"};
 
 // ---------- Bestätigungs-Tor (cahier §2 25.07 : « Un Mitarbeiter ne doit être
 // pris en compte que s'il a confirmé sa Schicht ») ----------
@@ -347,6 +358,20 @@ export function zusatzNormalisieren(z) {
   // schicht-detail fait l'aller-retour par packWeek et unpackWeek).
   zSetzen(out, "betra", clean(z.betra));
   for (const f of ["artDerArbeit", "sipla", "unterlagen"]) zSetzen(out, f, clean(z[f]));
+  // S1 (29.09.2026, clause 231) — LE VOLET DOCUMENTAIRE DU JOUR, `z.lnw`.
+  //
+  // Il vit DANS `z` et pas a un index 15, et le motif est mesure : l'index 13
+  // (`sid`) est pose par un `push`, qui ne connait pas son index mais la
+  // longueur. Un troisieme etage sur ce meme equilibre se casserait en silence.
+  // `z` traverse deja packWeek, unpackWeek, la ligne `Z` de l'export Excel et
+  // les tables P1 d'un seul tenant : un champ pose ici herite de ce chemin.
+  //
+  // ET C EST LE POINT QUI SE CASSAIT SANS BRUIT : cette fonction JETTE ce
+  // qu'elle ne connait pas. Un `lnw` pose par l'ecran et absent d'ici serait
+  // parti au premier enregistrement, sans une erreur. La regle est CITEE
+  // (`lib/nachweis.js`) et non recopiee, pour que la jumelle de `zusatz.js`
+  // n'en donne jamais une autre lecture.
+  const lnw = lnwTagNormalisieren(z.lnw); if (lnw) out.lnw = lnw;
   return Object.keys(out).length ? out : null;
 }
 /** Le Zusatz est-il vide (donc a effacer) ? */
@@ -422,6 +447,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       // même jour). Posé seulement quand il existe, les index 4-5 étant alors
       // complétés pour que la position reste stable — même doctrine que maId.
       if(x?.zweitfunktion){while(a.length<6)a.push("");a.push(x.zweitfunktion);}
+      // S1 (29.09.2026, clause 231) : index 7 = `lnwBuchstabe`, la SURCHARGE de
+      // la lettre du gabarit pour cette personne ce jour-là. Posé seulement
+      // quand il existe, les index 4 à 6 étant alors complétés à vide pour que
+      // la position reste stable — exactement la doctrine de `zweitfunktion`,
+      // qui complète 4-5 avant d'écrire en 6.
+      // Une lettre VIDE n'est pas écrite : absente, la personne retombe sur le
+      // mapping du Kunde (C4), ce qui est le comportement normal. L'écrire à
+      // vide figerait une surcharge que personne n'a demandée.
+      {const lb=buchstabeVon(x?.lnwBuchstabe);
+       if(lb){while(a.length<7)a.push("");a.push(lb);}}
       return a;})),
     m:(b.mat||[]).filter(Boolean).map(m=>{const a=[m.tag,m.name,m.menge,m.status,m.standort];
       // Update 15 (28.09.2026, clause 220) : index 9 = `boxen`, et SEULEMENT
@@ -433,7 +468,16 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       // champ au-delà existe, pour que la position reste stable.
       if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
       if(m.einheit||bx!=null)a.push(m.einheit||"");
-      if(bx!=null)a.push(bx);return a;})}))};}
+      if(bx!=null)a.push(bx);return a;}),
+    // S1 (29.09.2026, clause 231) — LE NACHWEIS DU KASTEN, clé `n`.
+    //
+    // POURQUOI UNE CLÉ ET PAS UN INDEX. Le bloc compact est un OBJET
+    // (`{a, rn, t, d, p, m}`), pas un tableau : il n'a aucune position à tenir,
+    // donc aucun piège de `push`. La clé n'est POSÉE que lorsqu'il reste
+    // quelque chose après normalisation — une semaine sans Nachweis garde
+    // exactement le volume qu'elle avait, et une semaine ancienne se relit
+    // sans rien perdre. Même invariant d'aller-retour que `sid`, `boxen` et `z`.
+    ...(nachweisNormalisieren(b.nachweis)?{n:nachweisNormalisieren(b.nachweis)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -501,7 +545,12 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     //  forme exacte qu'`unpackWeek` restitue pour une cellule ancienne, pour
     //  que l'aller-retour n'invente rien qui n'était pas stocké.
     // ============================================================
-    pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{}),...((x&&x.length>6)?{zweitfunktion:normFunktion(x[6]||"")}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
+    // S1 : `lnwBuchstabe` (index 7) n'est RESTITUÉ que s'il a été enregistré ET
+    // qu'il est une lettre du catalogue. Une semaine ancienne n'a donc pas ce
+    // champ du tout — la relecture n'invente rien qui n'était pas dans le
+    // stockage (invariant « aller-retour sans perte »), même règle que `maId`,
+    // `zweitfunktion` et `boxen`.
+    pers:(b.p||[]).map(r=>({perDay:sieben((r||[]).map(x=>({funktion:normFunktion((x&&x[0])||""),gemeldet:(x&&x[1])||"",abgerechnet:(x&&x[2])||"",auto:(x&&x[3])||"",...((x&&x.length>4)?{maId:x[4]||"",abMaId:x[5]||""}:{}),...((x&&x.length>6)?{zweitfunktion:normFunktion(x[6]||"")}:{}),...((x&&x.length>7&&buchstabeVon(x[7]))?{lnwBuchstabe:buchstabeVon(x[7])}:{})})),()=>({funktion:"",gemeldet:"",abgerechnet:"",auto:""}))})),
     mat:(b.m||[]).map(a=>{const m={tag:a[0],name:a[1],menge:a[2],status:a[3],standort:a[4]};
       if(a.length>5){m.artikelId=a[5]||"";m.empfaengerId=a[6]||"";m.empfaenger=a[7]||"";}
       m.einheit=a[8]||"";
@@ -511,7 +560,11 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // n'était pas dans le stockage (invariant « aller-retour sans perte »).
       const bx=a.length>9?boxenZahl(a[9]):null;
       if(bx!=null&&istAtws(m))m.boxen=bx;
-      return m;})}))};}
+      return m;}),
+    // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
+    // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu
+    // ergänzen » — jamais un gabarit ni un Kunde supposés.
+    ...(nachweisNormalisieren(b.n)?{nachweis:nachweisNormalisieren(b.n)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.
@@ -635,6 +688,16 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
         auto:isX(pd.auto),ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
         status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi,pi,uhrzeit:D.uhrzeit,wirk:null};
+      // F1 · 29.09.2026 (Z3) — MESURE, ET CE N'EST PAS UNE OMISSION.
+      // Le `sid` de la cellule NE voyage PAS avec l'Einsatz, et l'y mettre
+      // n'est pas une ligne à ajouter : `unpackWeek` en DÉRIVE un
+      // (`sidFuer("", tag, bi, d)`) pour toute semaine écrite avant F1, si
+      // bien qu'une semaine construite en mémoire et la MÊME semaine relue du
+      // magasin ne portent pas le même `sid`. Essayé le 29.09 : vingt bancs
+      // d'aller-retour (`lauf500.querschnitt`, `sollist.f01`) l'ont attrapé
+      // aussitôt — et ils avaient raison, la différence est réelle. La rendre
+      // muette en les modifiant aurait été affaiblir la seule mesure qui la
+      // voit. La question appartient à F1 ; elle est posée, pas tranchée ici.
       const dst=durchfuehrungStatus(week.tag,name,bi,d,pi);
       const nd=dst==="nicht_durchgefuehrt";
       // Test final 10.08 — LE CONSTAT POSITIF VOYAGE AVEC L'EINSATZ.
