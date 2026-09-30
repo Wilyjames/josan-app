@@ -357,6 +357,19 @@ describe("Wortlaut 260 · l'écran de la Mappe — un bouton n'existe que s'il m
       .not.toContain("Für diese Schicht liegt kein Dokument vor.");
   });
 
+  it("SANS MODÈLE, la ligne ne compte aucune zone — elle dit ce qui manque", () => {
+    const ohne = normDokument({ ...lnw("x-1"), vorlage: "ein-modell-das-es-nicht-gibt" });
+    const mappe = sakraMappe(DATA, BERTA.name, { jetzt: HEUTE, dokumente: [ohne], person: BERTA });
+    const d = mappe.schichten[0].dokumente.liste[0];
+    expect(d.gabarit).toBe(false);
+    expect(d.wort, "un modèle inconnu ne reçoit pas un mot fabriqué").toBeNull();
+    const h = rendre({ mappe, name: BERTA.name, onDokument: () => {} });
+    expect(h).toContain("Für dieses Dokument ist keine Vorlage hinterlegt.");
+    expect(h, "un compte de zones sur une feuille qu'on ne sait pas peindre")
+      .not.toContain("0/0");
+    expect(h).toContain("Dokument");
+  });
+
   it("qui n'a rien à signer lit « Öffnen », pas « Öffnen und unterschreiben »", () => {
     const mappe = sakraMappe(DATA, CEM.name, {
       jetzt: HEUTE, dokumente: [lnw()], person: CEM,

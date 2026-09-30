@@ -233,8 +233,13 @@ export default function SakraMappe({
                         <b>{tt(d.wort || "Dokument")}</b>
                         <span className="sm-sub">
                           {` · ${tt("Version")} ${d.version} · ${tt(d.zustand)}`}
-                          {` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}`}
-                          {d.fuerMich.length
+                          {/* SANS MODÈLE, AUCUNE ZONE N'EST MESURÉE : écrire
+                              « 0/0 unterschrieben » donnerait un compte à une
+                              feuille qu'on ne sait même pas peindre. La ligne
+                              d'à côté dit alors ce qui manque, et elle seule. */}
+                          {d.gabarit
+                            ? ` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}` : ""}
+                          {d.gabarit && d.fuerMich.length
                             ? ` · ${d.fuerMich.length} ${tt("zu unterschreiben")}` : ""}
                         </span>
                         {/* Sans gabarit, la feuille ne se peint pas : on le dit
