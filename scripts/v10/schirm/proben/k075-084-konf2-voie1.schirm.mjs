@@ -200,7 +200,9 @@ async function creerBaustelle(page, o, titre, { semaineIdx = 0 } = {}) {
 }
 
 // Active TOUS les jours (.daychip), ajoute UNE ligne « + Mitarbeiter » et
-// remplit CHAQUE colonne « Gemeldet als » (input[list=k2-manames]) trouvee
+// remplit CHAQUE colonne « Gemeldet als » trouvee. 30.09.2026 · W3 : la
+// datalist native a disparu avec le passage a NamensWahl ; la colonne se
+// vise par son ancre, input[data-anker="k2-gemeldet-feld"].
 // avec `nomParJour(i)`. Rend le detail par jour pour verification ulterieure.
 async function remplirTousLesJours(page, o, nomParJour) {
   const chips = await page.evaluate(() => document.querySelectorAll(".k2-days .daychip").length);
@@ -211,12 +213,12 @@ async function remplirTousLesJours(page, o, nomParJour) {
   await o.attendre(500);
   let ajoute = await page.evaluate(() => { const b = [...document.querySelectorAll("button.btn-addp")].find((x) => /Mitarbeiter/.test(x.innerText || "")); if (!b) return false; b.click(); return true; });
   await o.attendre(1000);
-  const champs = await page.evaluate(() => [...document.querySelectorAll('input[list="k2-manames"]')].map((c, i) => { const r = c.getBoundingClientRect(); return { i, x: Math.round(r.x), valeur: c.value }; }));
+  const champs = await page.evaluate(() => [...document.querySelectorAll('input[data-anker="k2-gemeldet-feld"]')].map((c, i) => { const r = c.getBoundingClientRect(); return { i, x: Math.round(r.x), valeur: c.value }; }));
   const parX = [...champs].sort((a, b) => a.x - b.x);
   const resultat = [];
   for (let i = 0; i < parX.length; i++) {
     const nom = nomParJour(i);
-    const sel = `input[list="k2-manames"]`;
+    const sel = `input[data-anker="k2-gemeldet-feld"]`;
     const ok = await page.evaluate((sel2, idxParX, xVoulu, nomVal) => {
       const els = [...document.querySelectorAll(sel2)];
       const el = els.find((e) => Math.round(e.getBoundingClientRect().x) === xVoulu);
@@ -236,7 +238,7 @@ async function remplirTousLesJours(page, o, nomParJour) {
   return { chips, ajoute, champsAvant: champs, resultat };
 }
 async function lireTousLesJours(page) {
-  const champs = await page.evaluate(() => [...document.querySelectorAll('input[list="k2-manames"]')].map((c) => { const r = c.getBoundingClientRect(); return { x: Math.round(r.x), valeur: c.value }; }));
+  const champs = await page.evaluate(() => [...document.querySelectorAll('input[data-anker="k2-gemeldet-feld"]')].map((c) => { const r = c.getBoundingClientRect(); return { x: Math.round(r.x), valeur: c.value }; }));
   return champs.sort((a, b) => a.x - b.x);
 }
 async function ouvrirKasten(page, o, titre) {
@@ -326,7 +328,7 @@ export const probe = {
       const nbRevenu = Array.isArray(k075Apres) ? k075Apres.filter((c) => /^P-KETTE-K75-D\d+-/.test(c.valeur || "")).length : 0;
       const toutesVides = Array.isArray(k075Apres) && k075Apres.length > 0 && nbRevenu === 0;
       noter("K075", "S02/S03 — LE CHAMP « GEMELDET ALS » QUI REVENAIT VIDE : unpackWeek#perDay complete a SEPT (`sieben`) ; la cause (App.jsx `setP` -> `Object.assign(perDay[d], patch)` sur une ligne plus courte que 7) ne peut plus lever d'exception",
-        "PLANUNG > Wochenplan > detail du Kasten, colonnes « Gemeldet als » (input[list=k2-manames]), avant/apres F5", "input Gemeldet als (toutes colonnes de jour actives)",
+        "PLANUNG > Wochenplan > detail du Kasten, colonnes « Gemeldet als » (input[data-anker=k2-gemeldet-feld]), avant/apres F5", "input Gemeldet als (toutes colonnes de jour actives)",
         { chips: remp.chips, poses: remp.resultat, apresF5: k075Apres, nbAttendu, nbRevenu },
         (rouvert && nbRevenu >= 1 && nbRevenu === nbAttendu) ? `VERT — ${nbRevenu}/${nbAttendu} colonnes relisent leur nom exact apres F5, aucune revenue vide`
           : (rouvert ? `ROUGE — seules ${nbRevenu}/${nbAttendu} colonnes relisent leur nom apres F5 (${toutesVides ? "TOUTES vides" : "partiel"})` : "ROUGE — Kasten introuvable apres F5, colonnes non relues"));
