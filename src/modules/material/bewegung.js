@@ -810,6 +810,6 @@ export function verbrauchFehler({ artikelId, name, menge, schicht, akteur } = {}
 
 /** Le refus d'une reprise sans motif. La clause 232 le veut sur tout chemin
  *  de retour : un mouvement retiré sans motif ne s'explique plus. */
-export function stornoFehler({ grund } = {}) {
+export function stornoGrundFehler({ grund } = {}) {
   return txt(grund) ? null : STORNO_OHNE_GRUND;
 }

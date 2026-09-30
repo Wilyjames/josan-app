@@ -110,6 +110,13 @@ import { baustellenRegister } from "../modules/projekte/logic.js";
 import {
   postfachBaustellen, postfachLn, postfachMaterial, postfachEreignisse, postfachTeam,
 } from "../modules/dateien/logic.js";
+// 30.09.2026 · F1 (update 12, Wortlaut 219) — L'IST A ENFIN UNE SOURCE. La
+// règle ② de cette fiche disait « l'IST vient des consommations confirmées,
+// donc de l'update 12, qui n'existe pas ». Il existe : `istFuer` lit le FAIT
+// CONFIRMÉ et rien d'autre — jamais une sortie de stock, jamais une arrivée.
+// `modules/material/bewegung.js` n'importe que `lib/format.js` et
+// `lib/atws.js` : aucune boucle ESM n'est créée par cette ligne.
+import { istFuer } from "../modules/material/bewegung.js";
 
 const txt = (v) => clean(v);
 const norm = (v) => txt(v).toLowerCase();
@@ -822,19 +829,37 @@ const SORTEN_REIHE = [MAT_SORTE.FA, MAT_SORTE.LA, MAT_SORTE.ATWS, MAT_SORTE.TD,
  *  numérotent à la suite : `A.4.1`, `A.4.2`… Le nom est celui que le plan
  *  écrit en premier, dans l'ordre des jours.
  */
-export function materialZeilen(bund, prefix) {
+/**
+ *  30.09.2026 · F1, UPDATE 12 — `verbrauchIndex` EST FACULTATIF, ET SON
+ *  ABSENCE N'EST PAS UN ZÉRO.
+ *
+ *  Sans index, chaque `ist` reste `null` : exactement ce que la fiche faisait
+ *  hier, et la liste « à compléter » dit toujours pourquoi. Avec l'index
+ *  (`istJeArtikel(schichtBilanz(…))`, modules/material/bewegung.js), la
+ *  cellule porte LE FAIT CONFIRMÉ — jamais la quantité sortie du Lager, qui
+ *  n'est pas une consommation. Les clés de groupe sont les mêmes des deux
+ *  côtés (article du catalogue quand il est pointé, sinon le nom) : aucun
+ *  rapprochement par graphie, aucune conversion.
+ */
+export function materialZeilen(bund, prefix, verbrauchIndex = null) {
   const gruppen = new Map();
   for (const m of geplantesMaterial(bund)) {
     const name = txt(m.name);
     if (!name) continue;   // une ligne sans nom n'est pas encore une position
     const k = norm(m.artikelId) ? "a:" + norm(m.artikelId) : "n:" + norm(name);
-    if (!gruppen.has(k)) gruppen.set(k, { name, sorte: materialSorte(m), zeilen: [] });
+    if (!gruppen.has(k)) {
+      gruppen.set(k, { name, artikelId: txt(m.artikelId) || null, sorte: materialSorte(m), zeilen: [] });
+    }
     gruppen.get(k).zeilen.push(m);
   }
   return [...gruppen.values()]
     .sort((a, b) => (SORTEN_REIHE.indexOf(a.sorte) - SORTEN_REIHE.indexOf(b.sorte))
       || a.name.localeCompare(b.name))
-    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, material: g.name, soll: sollText(g.zeilen), ist: null }));
+    .map((g, i) => ({ nr: `${prefix}.4.${i + 1}`, material: g.name, soll: sollText(g.zeilen),
+      // `istFuer` rend toujours un objet ; sa valeur vaut `null` tant que
+      // personne n'a confirmé. `null` ≠ `0`, et la cellule vide garde son
+      // motif dans la liste « zu ergänzen ».
+      ist: verbrauchIndex ? istFuer(verbrauchIndex, { artikelId: g.artikelId, name: g.name }).wert : null }));
 }
 
 /** La table de matériel d'une section qui ne se remplit pas : UNE ligne, qui
@@ -928,7 +953,7 @@ function lnStand(ln) {
 /** Section A. Ses huit lignes de contrôle existent TOUJOURS, son matériel est
  *  celui du plan (Wortlaut 254). Elle ne se remplit que pour un Auftrag de
  *  JOSAN (règle ④). */
-function sektionATabellen(bund, offen, stand, fnMax, doku) {
+function sektionATabellen(bund, offen, stand, fnMax, doku, verbrauchIndex = null) {
   if (stand !== SEKTION_STAND.AKTIV) {
     return {
       a1: zeilenOhneInhalt(A_LABEL, SEKTION_A.a1, stand, false),
@@ -961,7 +986,7 @@ function sektionATabellen(bund, offen, stand, fnMax, doku) {
 
   // Le matériel planifié, une ligne par article (Wortlaut 254). Une table vide
   // n'est pas un oubli : le plan n'a rien prévu, et la liste le dit.
-  const a4 = materialZeilen(bund, "A");
+  const a4 = materialZeilen(bund, "A", verbrauchIndex);
   if (!a4.length) offen.push(manko("a4", "A.4 Material", false, KEIN_MATERIAL_GEPLANT));
   return { a1, a2, a3, a4 };
 }
@@ -991,7 +1016,7 @@ export function psaSollJeFunktion(bund) {
  *  (Wortlaut 254). Elle ne se remplit que pour l'Auftrag d'une Fremdfirma
  *  (règle ④) — et alors TOUT le matériel planifié y entre : c'est l'Auftrag
  *  qui décide, plus la ligne. */
-function sektionBTabellen(bund, offen, stand, auftrag, doku) {
+function sektionBTabellen(bund, offen, stand, auftrag, doku, verbrauchIndex = null) {
   if (stand !== SEKTION_STAND.AKTIV) {
     return {
       b1: zeilenOhneInhalt(B_LABEL, SEKTION_B.b1, stand, false),
@@ -1014,7 +1039,7 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku) {
     { nr: "B.3.2", position: B_LABEL["B.3.2"], angabe: doku.sipla },
     { nr: "B.3.3", position: B_LABEL["B.3.3"], angabe: doku.ln },
   ];
-  const b4 = materialZeilen(bund, "B");
+  const b4 = materialZeilen(bund, "B", verbrauchIndex);
   if (!b4.length) offen.push(manko("b4", "B.4 Material", false, KEIN_MATERIAL_GEPLANT));
 
   if (!firma) {
@@ -1039,7 +1064,7 @@ function sektionBTabellen(bund, offen, stand, auftrag, doku) {
  *
  *  Rien n'est écrit ici : la porte (`dokumentAblage`) en fait un document.
  */
-export function checklisteEntwurf(bund, { akte = null } = {}) {
+export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } = {}) {
   const offen = [];
   const fnMax = funktionAnzahlMax(bund);
   const { felder, offen: kopfOffen } = kopfFelder(bund, akte, fnMax);
@@ -1099,16 +1124,30 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
       "Die App plant PSA nicht als Menge; psa.js ist ein Katalog von Vorgaben. Die Ausstattung je anwesender Funktion steht unter EINSATZDETAILS."));
   }
 
-  const a = sektionATabellen(bund, offen, standVon(s, "A"), fnMax, doku);
-  const b = sektionBTabellen(bund, offen, standVon(s, "B"), auftrag, doku);
+  const a = sektionATabellen(bund, offen, standVon(s, "A"), fnMax, doku, verbrauchIndex);
+  const b = sektionBTabellen(bund, offen, standVon(s, "B"), auftrag, doku, verbrauchIndex);
   const personal = personalAnlage(bund);
   if (!personal.length) {
     offen.push(manko("personal", "Personal-Anlage", true,
       "Ohne Zeilen in der Anlage zeigt A.2.1 « Personal-Anlage » auf nichts — die Liste geht so nicht hinaus."));
   }
-  // ② L'IST attend l'update 12, et la feuille le dit au lieu de le taire.
-  offen.push(manko("ist", "Spalte IST (A.4, B.4)", false,
-    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12). Diesen Vorgang gibt es noch nicht; eine Lagerausgabe ist kein Verbrauch."));
+  // ② L'IST VIENT DU FAIT CONFIRMÉ, ET LA FEUILLE DIT CE QUI LUI MANQUE.
+  //
+  // 30.09.2026 · F1 — la règle ② disait « cet update n'existe pas ». Il
+  // existe (`modules/material/bewegung.js`), et la phrase serait devenue
+  // fausse : ce n'est plus le PROCÉDÉ qui manque, c'est LA CONFIRMATION de
+  // telle ligne. La note ne se dit donc plus d'office ; elle se dit quand une
+  // ligne de matériel reste sans consommation confirmée, et elle NOMME ces
+  // lignes. Une note posée sur une feuille complète apprendrait le contraire
+  // de la vérité.
+  const ohneIst = [...(a.a4 || []), ...(b.b4 || [])]
+    .filter((z) => z && z.material && !z.entfaellt && z.soll !== ENTFAELLT && z.ist == null);
+  if (ohneIst.length) {
+    offen.push(manko("ist", `Spalte IST (${ohneIst.map((z) => z.nr).join(", ")})`, false,
+      "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12): "
+      + ohneIst.map((z) => z.material).join(", ")
+      + " — für dieses Material ist noch kein Verbrauch bestätigt; eine Lagerausgabe ist kein Verbrauch."));
+  }
   // ① Les cases et les trois signatures : un geste humain, nommé. Le compte
   // est celui de CETTE feuille — ses lignes de matériel varient avec le plan.
   const okKaesten = okKaestenAnzahl({ ...a, ...b });

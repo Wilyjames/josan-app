@@ -48,7 +48,7 @@ import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMat
 // juste au-dessus). Les motifs de refus vivent avec le juge, et non ici, pour
 // que l'écran puisse les montrer AVANT le clic.
 import {
-  bewegungLesen, ereignisSchluessel, verbrauchFehler, stornoFehler,
+  bewegungLesen, ereignisSchluessel, verbrauchFehler, stornoGrundFehler,
   VERBRAUCH_OHNE_RECHT, VERBRAUCH_UNBEKANNT,
 } from "./bewegung.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -326,7 +326,7 @@ const kv = {
   async verbrauchZuruecknehmen(id, grund, wer, { rolle, schreibRechte } = {}) {
     if (!darfSchreiben("material", clean(rolle), schreibRechte))
       throw new Error(VERBRAUCH_OHNE_RECHT);
-    const gFehler = stornoFehler({ grund });
+    const gFehler = stornoGrundFehler({ grund });
     if (gFehler) throw new Error(gFehler);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = (S.verbrauch || []).find((v) => v && v.id === id);

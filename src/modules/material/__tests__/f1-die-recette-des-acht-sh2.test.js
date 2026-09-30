@@ -25,7 +25,7 @@ import {
   TYP, bewegungLesen, bewegungenLesen, bewegungenEntdoppeln, ereignisSchluessel,
   planBedarf, REGEL, REGEL_QUELLE, schichtBilanz, dominanterZustand,
   istWert, istJeArtikel, istFuer, IST_OHNE_VERBRAUCH,
-  verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoFehler,
+  verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoGrundFehler,
   VERBRAUCH_OHNE_MENGE, VERBRAUCH_OHNE_SCHICHT, VERBRAUCH_UEBER_AUSGABE,
   STORNO_OHNE_GRUND, mengeZahl,
 } from "../bewegung.js";
@@ -337,8 +337,8 @@ describe("F1 ⑤ — l'annulation", () => {
   });
 
   it("une reprise sans motif se refuse, et elle dit pourquoi", () => {
-    expect(stornoFehler({ grund: "" })).toBe(STORNO_OHNE_GRUND);
-    expect(stornoFehler({ grund: "Doppelt erfasst" })).toBeNull();
+    expect(stornoGrundFehler({ grund: "" })).toBe(STORNO_OHNE_GRUND);
+    expect(stornoGrundFehler({ grund: "Doppelt erfasst" })).toBeNull();
   });
 });
 
