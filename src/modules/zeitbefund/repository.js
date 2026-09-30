@@ -71,18 +71,38 @@ import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
 //  Cette liste est une MESURE (balayage du dépôt le 29.09.2026), pas une
 //  impression. La sauvegarde, la sortie d'usine et la cascade de suppression
 //  n'y figurent pas : elles manipulent la clé sans lire la journée.
+//
+//  29.09.2026 · APRÈS Z3 — ATTENTION, NE VIDEZ PAS CETTE LISTE. Les lecteurs
+//  nommés ci-dessous n'indexent plus les anciennes clés à la main : ils
+//  passent par la carte (`leser.js`) et par l'adaptateur. Il serait tentant
+//  d'en conclure qu'ils « ne lisent plus » et de retirer leur ligne.
+//
+//  CE SERAIT FAUX, ET CHER. Les FAITS vivent toujours dans les anciennes
+//  clés : l'adaptateur les RELIT, il ne les remplace pas. Tant que le
+//  déversement n'a pas eu lieu, `state:anwesen`, `state:ist` et
+//  `state:durchfuehrung` restent la vérité, et `spiegelNoetig` est ce qui
+//  garantit qu'une écriture par les commandes y arrive. Une liste vidée par
+//  erreur arrêterait le miroir sans arrêter les lectures : les écrans
+//  continueraient d'afficher l'ancien état pendant que les commandes
+//  écriraient dans le vide — un faux vert de plus, et le pire de tous.
+//
+//  Ce que Z3 a changé, c'est le CHEMIN : un seul, nommé, mesurable. Ce que la
+//  liste dit reste vrai jusqu'au déversement, et c'est LUI qui la videra.
 // ------------------------------------------------------------
 export const ALTE_LESER = {
   "state:anwesen": [
-    "src/modules/ln/klaerung.js#praesenzVergleich",
+    // Z3 : par la carte (`leser.js`) — le fait, lui, est toujours ici.
+    "src/modules/ln/klaerung.js#praesenzVergleich (par la carte, depuis Z3)",
     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
     "src/legacy/App.jsx (Präsenz-Kontrolle, Sakra-Mappe)",
   ],
   "state:ist": [
-    "src/lib/lohn.js#istEinsatz (la paie)",
-    "src/lib/lnw.js",
-    "src/modules/durchfuehrung/abschluss.js#abschlussDatenJeSchicht",
+    "src/modules/lohn/logic.js (la paie : mois, Verlauf, détail — par la carte, depuis Z3)",
+    "src/modules/lohn/nachweis.js#nachweisMonat (le Stundenzettel — par la carte, depuis Z3)",
+    "src/lib/lnw.js#lnwZeile (la feuille client — par la carte, depuis Z3)",
+    "src/modules/durchfuehrung/abschluss.js#abschlussDatenJeSchicht (par la carte, depuis Z3)",
+    "src/lib/lohn.js#istEinsatz (l'autorité des heures retenues : lit ce qu'on lui donne)",
     "src/modules/dokumentation/buecher/einsatzleitung.js",
     "src/legacy/App.jsx (Ist-Zeiten, Lohn-Monat)",
   ],
