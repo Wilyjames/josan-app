@@ -346,6 +346,38 @@ export function blickStand(eintrag) {
 }
 
 // ------------------------------------------------------------
+//  ⑧ bis · LES SEMAINES QUI PORTENT UN DÉCOMPTE — 30.09.2026, mission I1.
+//
+//  POURQUOI CETTE FONCTION EXISTE. `ungeseheneAbrechnungen` et
+//  `entscheidungsQuelleAbrechnung` lisent des ZEITBEFUNDE COMPOSÉS
+//  (`zeitbefundAus`), parce qu'un écart se dit avec la personne, le chantier
+//  et la proposition du système à côté — le sidecar seul n'a ni l'un ni
+//  l'autre. Or composer TOUTES les semaines du plan pour trouver les deux ou
+//  trois journées décomptées ferait payer à chaque rendu un travail dont on
+//  sait d'avance qu'il ne rendra rien ([[tout-en-fonction-de-la-ram]]).
+//
+//  Le sidecar SAIT déjà où regarder : chaque entrée porte son `ort.weekTag`.
+//  Cette fonction rend donc les semaines à composer, et elles seules.
+//
+//  `null` ENTRE, `null` SORT. Un sidecar non lu n'est pas un sidecar vide :
+//  rendre `[]` ferait écrire « aucun décompte » à qui n'a rien regardé
+//  ([[ein-unbekanntes-als-tatsache-zeigen]]). Une entrée REPRISE ne compte
+//  plus (`letzteAbrechnung` l'écarte) : sa semaine sort de la liste dès que
+//  plus rien n'y est décompté.
+// ------------------------------------------------------------
+export function wochenMitAbrechnung(zusatz) {
+  if (zusatz == null) return null;
+  const werte = Array.isArray(zusatz) ? zusatz : Object.values(zusatz);
+  const tags = [];
+  for (const z of werte) {
+    if (!z || !letzteAbrechnung(z.korrekturen)) continue;
+    const tag = clean(z.ort && z.ort.weekTag);
+    if (tag && !tags.includes(tag)) tags.push(tag);
+  }
+  return tags;
+}
+
+// ------------------------------------------------------------
 //  ⑨ CE QUE LA CLÔTURE DOIT LISTER, ET CE QUE LA FILE DOIT PORTER.
 //
 //  Le concept : « la clôture du mois liste les écarts non vus ». Une même

@@ -1050,7 +1050,16 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             {abw.minuten === 0 ? tt("keine Abweichung")
               : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten)}`}
           </span>
-          <span data-anker="ze-abr-euro">
+          {/* 30.09.2026 · I1 — L'EURO DIT SUR QUOI IL EST CALCULÉ.
+              `satzFuer` n'indexe que par `maId` : UN taux par personne. Or le
+              barème de la maison se compose (Grundlohn individuel + Zusatz du
+              code de la Schicht, cahier §6) et le code appartient à la
+              JOURNÉE. Le montant est donc calculé sur le Grundlohn. Le taire
+              ferait lire ce chiffre comme un total — faux pour tout homme qui
+              porte un Zusatz. Le title le nomme ; le chiffre reste. */}
+          <span data-anker="ze-abr-euro"
+            title={abw.euroCent == null ? undefined
+              : tt("Berechnet auf dem Grundlohn aus den Stammdaten — Funktionszuschläge sind nicht enthalten.")}>
             {abw.euroCent == null
               ? <span className="ze-unbekannt">{tt("unbekannt")}</span>
               : `${abw.euroCent > 0 ? "+" : abw.euroCent < 0 ? "−" : ""} ${euro(Math.abs(abw.euroCent) / 100)}`}
