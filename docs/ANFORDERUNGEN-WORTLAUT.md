@@ -5719,3 +5719,17 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    fenêtre voisine : domaine « dokument-senden » (standard ALLE_PROFILE),
    porte dokumentAblage.versenden sous ce seul domaine, darfSenden pour tous
    dans la branche DOKUMENT, bancs de la matrice et du 248 à jour.]
+
+« oui ouvre l'envoi à tout le monde » (30.09.2026, Wilfrid, CEO, à la question posée dans la fenêtre de la Checkliste : l'envoi d'un document dans l'app doit-il être ouvert à tous ceux qui voient le document ?)
+
+[→ (252) L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES.
+   Confirmation directe de la clause 251 : l'envoi d'un document préparé par
+   l'app aux concernés est ouvert aux quatorze profils. Le partage par la
+   fenêtre de partage du téléphone (« Per WhatsApp »), mené à son terme, se
+   consigne lui aussi pour tous : le document passe « gesendet » sous le même
+   domaine « dokument-senden », alors qu'il ne l'était que pour les profils
+   qui écrivent les documents (« dateien »). Si la Geschäftsführung retire ce
+   droit à un profil, le partage reste possible (il n'écrit rien), mais il ne
+   se consigne plus. « Als gesendet markieren », qui déclare partie hors de
+   l'app une pièce que l'app n'a pas vue partir, reste un changement d'état à
+   la main, sous « dateien ».]

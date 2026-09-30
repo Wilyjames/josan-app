@@ -73,13 +73,13 @@ function invalidateDokumente() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
 }
 
-// Toutes les portes sont jugées sous « dateien », SAUF l'envoi dans l'app,
-// qui l'est sous le sien seul (Wortlaut 251) : un profil sans « dateien » peut
-// envoyer un document, il ne peut ni le ranger, ni le versionner, ni changer
-// son état à la main.
+// Toutes les portes sont jugées sous « dateien », SAUF l'envoi — dans l'app
+// (Wortlaut 251) et par la fenêtre de partage (Wortlaut 252) —, jugé sous le
+// sien seul : un profil sans « dateien » peut envoyer un document, il ne peut
+// ni le ranger, ni le versionner, ni changer son état à la main.
 const wache = torWache(DOKUMENTE_BEREICH, {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"],
-  je: { versenden: VERSAND_BEREICH },
+  je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH },
 });
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
@@ -406,6 +406,47 @@ const _ablageRoh = {
     });
     dokumentSpur("ausgangsdokument_gesendet", neu, { weg: "app", an: namen, meldungen: meldungen.length, grund });
     return { dokument: neu, gesendet: meldungen.length, datei, plan };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 252 — « oui ouvre l'envoi à tout le monde ».
+   *
+   *  LE PARTAGE MENÉ À SON TERME SE CONSIGNE, POUR TOUS. La fenêtre de partage
+   *  du téléphone a emporté le PDF (« Per WhatsApp ») : la fiche le dit —
+   *  « gesendet », et le chemin au Verlauf —, sous le MÊME domaine que l'envoi
+   *  dans l'app. L'hôte le faisait par `zustand`, donc sous « dateien » : un
+   *  Statistiker partageait, et son document restait « Entwurf ».
+   *
+   *  Rien n'est tiré ni rangé ici : le partage n'a rien écrit, cette porte
+   *  n'écrit que le constat. Elle ne refuse qu'à trois motifs — le droit, un
+   *  document inconnu, une case obligatoire ouverte (que l'hôte a déjà jugée
+   *  avant de partager). Un état qui ne peut pas devenir « gesendet » (déjà
+   *  envoyé, figé) reste ce qu'il est, et le Verlauf porte le partage : la
+   *  pièce est partie, le constat ne le taira pas.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden` et `nachfuehren`.
+   */
+  async geteilt(id, { von = null } = {}) {
+    const nein = wache("geteilt");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const sperre = versandSperre(dok);
+    if (sperre) return { refus: refus("pflichtfelder_offen", { felder: sperre.felder }) };
+    const grund = "Über die Teilen-Funktion des Geräts geteilt";
+    let neu = dok;
+    const z = dok.zustand === Z_GESENDET ? null
+      : zustandSetzen(dok, Z_GESENDET, { jetzt: new Date().toISOString(), von, grund });
+    if (z && !z.refus) {
+      neu = z.dokument;
+      await sSet(DOKUMENTE_KEY, setze(liste, neu));
+      invalidateDokumente();
+    }
+    dokumentSpur("ausgangsdokument_gesendet", neu, {
+      weg: "teilen", grund, zustandBleibt: z && z.refus ? z.refus.code : null,
+    });
+    return { dokument: neu };
   },
 };
 

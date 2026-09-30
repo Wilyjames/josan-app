@@ -532,6 +532,8 @@ export default {
     "Das PDF ist angehängt.": "Le PDF est joint.",
   // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
     "Dokumente in der App senden": "Envoyer des documents dans l'app",
+  // 30.09.2026 — Wortlaut 252 : le partage mené à son terme se consigne pour tous.
+    "Über die Teilen-Funktion des Geräts geteilt": "Partagé par la fonction de partage de l'appareil",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Sans couche (plan, constat, preuve), l'indication n'est pas une provenance.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Sans source, un constat ou une preuve ne peut pas être posé.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Sans auteur, un constat ou une preuve ne peut pas être posé.",
@@ -8591,6 +8593,8 @@ export default {
     "Das PDF ist angehängt.": "The PDF is attached.",
   // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
     "Dokumente in der App senden": "Send documents in the app",
+  // 30.09.2026 — Wortlaut 252 : le partage mené à son terme se consigne pour tous.
+    "Über die Teilen-Funktion des Geräts geteilt": "Shared via the device's share function",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Without a layer (plan, finding, proof) the entry is not a provenance.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Without a source, a finding or proof cannot be recorded.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Without an author, a finding or proof cannot be recorded.",
@@ -16645,6 +16649,8 @@ export default {
     "Das PDF ist angehängt.": "PDF ektedir.",
   // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
     "Dokumente in der App senden": "Belgeleri uygulamada gönder",
+  // 30.09.2026 — Wortlaut 252 : le partage mené à son terme se consigne pour tous.
+    "Über die Teilen-Funktion des Geräts geteilt": "Cihazın paylaşım işleviyle paylaşıldı",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Katman (plan, tespit, belge) olmadan bu kayıt bir kaynak değildir.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Kaynak olmadan bir tespit veya belge kaydedilemez.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Yazar olmadan bir tespit veya belge kaydedilemez.",
@@ -24699,6 +24705,8 @@ export default {
     "Das PDF ist angehängt.": "PDF jest załączony.",
   // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
     "Dokumente in der App senden": "Wysyłanie dokumentów w aplikacji",
+  // 30.09.2026 — Wortlaut 252 : le partage mené à son terme se consigne pour tous.
+    "Über die Teilen-Funktion des Geräts geteilt": "Udostępniono przez funkcję udostępniania urządzenia",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Bez warstwy (plan, ustalenie, dowód) wpis nie jest pochodzeniem.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Bez źródła nie można zapisać ustalenia ani dowodu.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Bez autora nie można zapisać ustalenia ani dowodu.",
@@ -32760,6 +32768,8 @@ export default {
     "Das PDF ist angehängt.": "PDF-ul este atașat.",
   // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
     "Dokumente in der App senden": "Trimiterea documentelor în aplicație",
+  // 30.09.2026 — Wortlaut 252 : le partage mené à son terme se consigne pour tous.
+    "Über die Teilen-Funktion des Geräts geteilt": "Partajat prin funcția de partajare a dispozitivului",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Fără strat (plan, constatare, dovadă), indicația nu este o proveniență.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Fără sursă, o constatare sau o dovadă nu poate fi înregistrată.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Fără autor, o constatare sau o dovadă nu poate fi înregistrată.",

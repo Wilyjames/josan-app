@@ -43,7 +43,6 @@ import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
 import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
-import { Z_GESENDET, istEingefroren } from "../../lib/dokument/objekt.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -293,17 +292,15 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  pièce, sonne chez chaque destinataire et marque « gesendet » avec les
   //  noms. Un profil sans « dateien » envoie ; il ne range ni ne versionne.
   // ------------------------------------------------------------
+  // Le droit d'envoyer se lit dans la matrice, sous son domaine à lui
+  // (Wortlaut 251, 252) : il couvre l'envoi dans l'app et le constat d'un
+  // partage mené à son terme.
+  const kannSenden = darfSchreiben("dokument-senden", drole, schreibRechte);
   const dokVon = (id) => (alleDok || []).find((x) => x && x.id === id) || null;
   const pdfErzeugen = async (dok) => {
     const plan = await messeDokumentPdf(dokGabarit, dok);
     const datei = await dokumentPdfDatenUrl(dokGabarit, dok, { plan });
     return { plan, datei };
-  };
-  const alsGesendet = async (dok, grund) => {
-    if (!kannSchreiben || !dok || istEingefroren(dok) || dok.zustand === Z_GESENDET) return null;
-    const r = await dokumentAblage.zustand(dok.id, Z_GESENDET, { grund, von: akteur });
-    frisch();
-    return r;
   };
   const herunterladenGeste = async (id) => {
     const dok = dokVon(id);
@@ -332,7 +329,13 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       linkOeffnen(whatsappLink(teilenText(dok, dokGabarit, { mitDatei: false }), tel));
       return { art: "wa_link" };
     }
-    if (r.art === "geteilt") await alsGesendet(dok, "Über die Teilen-Funktion des Geräts geteilt");
+    // Wortlaut 252 (« oui ouvre l'envoi à tout le monde ») : le partage mené
+    // à son terme se consigne pour TOUT profil qui a le droit d'envoyer, par
+    // la porte de l'envoi — il ne l'était que pour qui écrit « dateien ».
+    if (r.art === "geteilt" && kannSenden) {
+      await dokumentAblage.geteilt(id, { von: akteur });
+      frisch();
+    }
     return r;
   };
   const appSendenGeste = async (id, empfaenger) => {
@@ -344,9 +347,6 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
-  // Le droit d'envoyer se lit dans la matrice, sous son domaine à lui.
-  const kannSenden = darfSchreiben("dokument-senden", drole, schreibRechte);
-
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas

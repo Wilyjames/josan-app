@@ -455,6 +455,59 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
     } finally { setVerlaufAkteur(null); setSchreibRechteAktuell(null); }
   });
 
+  // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 252 — « oui ouvre l'envoi à tout le monde ».
+  //  Le partage mené à son terme se consignait par `zustand`, donc sous
+  //  « dateien » : le Statistiker partageait, et son document restait
+  //  « Entwurf ». Il se consigne désormais sous « dokument-senden », comme
+  //  l'envoi dans l'app — par la porte `geteilt`.
+  // ------------------------------------------------------------
+  it("⑫ le partage du Statistiker se CONSIGNE : le document passe « gesendet », le chemin au Verlauf", async () => {
+    const U = welt();
+    vi.stubGlobal("navigator", { canShare: () => true, share: async () => {} });
+    const dok = await checklisteRangen();
+    lesen([dok]);
+    const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+    const { props } = await ansichtRendern(dok.id, { drole: "statistiker" });
+    setVerlaufAkteur({ name: "Beispiel Statistik", drole: "statistiker" });
+    try {
+      const r = await props.onTeilen(dok.id, {});
+      expect(r.art).toBe("geteilt");
+      const jetzt = U.lies(DOKUMENTE).find((x) => x.id === dok.id);
+      expect(jetzt.zustand, "le partage d'un profil sans « dateien » se consigne").toBe("gesendet");
+      expect(jetzt.verlauf[jetzt.verlauf.length - 1].grund).toBe("Über die Teilen-Funktion des Geräts geteilt");
+    } finally { setVerlaufAkteur(null); }
+  });
+
+  it("⑬ le droit retiré par la GF : le partage part encore (il n'écrit rien), mais ne se consigne pas", async () => {
+    const U = welt();
+    vi.stubGlobal("navigator", { canShare: () => true, share: async () => {} });
+    const dok = await checklisteRangen();
+    lesen([dok]);
+    const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+    const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
+    const ohne = { "dokument-senden": ["chefin", "teamleiter"] };
+    const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
+    Q.ansicht = null;
+    renderToStaticMarkup(createElement(PhaseCSchirme, {
+      ziel: { schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: dok.id },
+      data: { weeks: wochen(), stammdaten: STAMMDATEN }, drole: "statistiker", akteur: "Beispiel Statistik",
+      schreibRechte: ohne, toast: () => {},
+    }));
+    setVerlaufAkteur({ name: "Beispiel Statistik", drole: "statistiker" });
+    setSchreibRechteAktuell(ohne);
+    try {
+      const vorher = U.version(DOKUMENTE);
+      expect((await Q.ansicht.onTeilen(dok.id, {})).art).toBe("geteilt");
+      expect(U.version(DOKUMENTE), "sans le droit d'envoyer, rien ne se consigne").toBe(vorher);
+      // …et la porte elle-même refuse AVEC le domaine nommé, si on l'appelle.
+      const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
+      const r = await dokumentAblage.geteilt(dok.id, { von: "Beispiel Statistik" });
+      expect(r.refus.code).toBe("keine_berechtigung");
+      expect(r.refus.grund).toContain("Dokumente in der App senden");
+    } finally { setVerlaufAkteur(null); setSchreibRechteAktuell(null); }
+  });
+
   it("⑪ la porte refuse aussi sans personne à qui envoyer, et le dit", async () => {
     welt();
     const dok = await checklisteRangen();
