@@ -203,7 +203,7 @@ export default function KundenStammdaten({
               onClick={() => setOffenerName(clean(offenerName) === n ? "" : n)}>
               <span className="kst-name">{n}</span>
               <span className={"wchip " + (typ ? (istMusterTyp(typ) ? "green" : "slate") : "amber")}
-                title={ded.quelle === "name" && !(f && f.lnwTyp) ? tt("aus dem Kundennamen abgeleitet") : ""}>
+                title={ded.quelle === "name" && !(f && f.lnwTyp) ? tt("aus dem Kundennamen abgeleitet") : undefined}>
                 {typ ? tt(LNW_TYP_LABEL[typ]) : tt("zu ergänzen")}{ded.quelle === "name" && !(f && f.lnwTyp) ? " ·" : ""}
               </span>
             </button>
