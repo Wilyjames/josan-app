@@ -171,12 +171,19 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // quand elle se lit, ou à ses jours de Kasten (Kontrolle). Le nom est celui
   // de « abgerechnet als » (weekEinsaetze, Wortlaut 245). `null` tant que le
   // document n'a pas de chantier : un inconnu n'est pas « personne ».
-  const dokEmpfaenger = useMemo(() => {
-    if (!dokument || !dokument.baustelle) return null;
-    const g = gruppeAusBaustelleKey(weeks, dokument.baustelle);
+  //
+  // 30.09.2026 · P5 (Wortlaut 251) — LE CALCUL EST LE MÊME POUR TOUT DOCUMENT.
+  // Il ne lisait que celui de la branche DOKUMENT ; la Kontrolle montait le
+  // même panneau SANS destinataires, si bien que « In der App senden » n'y
+  // aurait trouvé personne à qui envoyer et aurait refusé un document qui a
+  // pourtant toute son équipe. La règle est tirée dans une fonction, et
+  // chaque branche l'appelle avec SON document.
+  const empfaengerVon = useMemo(() => (dok) => {
+    if (!dok || !dok.baustelle) return null;
+    const g = gruppeAusBaustelleKey(weeks, dok.baustelle);
     if (!g) return [];
-    const bund = postfachDerGruppe(weeks, dokument.anr ? { ...g, nurAnr: dokument.anr } : g);
-    const z = dokument.zeitraum || null;
+    const bund = postfachDerGruppe(weeks, dok.anr ? { ...g, nurAnr: dok.anr } : g);
+    const z = dok.zeitraum || null;
     const tagVon = (x) => {
       if (!x) return "";
       if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
@@ -185,7 +192,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
     };
     const von = tagVon(z && z.von), bis = tagVon(z && z.bis);
-    const [wtag, biText] = String(dokument.baustelle).split("|");
+    const [wtag, biText] = String(dok.baustelle).split("|");
     const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
     const eins = bund.einsaetze.filter((e) => {
       if (tage) return e.weekTag === wtag && String(e.block) === String(biText) && tage.includes(e.tag);
@@ -193,7 +200,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       return (!von || t >= von) && (!bis || t <= bis);
     });
     return dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
-  }, [dokument, weeks, data]);
+  }, [weeks, data]);
+  const dokEmpfaenger = useMemo(() => empfaengerVon(dokument), [empfaengerVon, dokument]);
 
   const kasten = useMemo(
     () => (ziel && ziel.baustelleKey ? baustelleAusKey(weeks, ziel.baustelleKey) : null),
@@ -627,6 +635,16 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onHerunterladen={herunterladenGeste}
         onDrucken={druckenGeste}
         onExport={exportGeste}
+        /* 30.09.2026 · P5 (Wortlaut 251) — « IN DER APP SENDEN » VIT ICI
+           AUSSI. Le Kontrollbogen se descendait, s'imprimait et se rangeait,
+           mais ne pouvait pas partir dans l'app : le seul écran qui le
+           proposait était la branche DOKUMENT. C'est la MÊME porte
+           (`dokumentAblage.versenden`) et le MÊME droit, sous le domaine
+           « dokument-senden » — un profil sans « dateien » envoie le
+           Kontrollbogen sans pouvoir le ranger. */
+        onAppSenden={appSendenGeste}
+        empfaenger={empfaengerVon(kontrollDokument)}
+        darfSenden={kannSenden}
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}

@@ -171,12 +171,18 @@ export default function DokumentAnsicht({
   const appSenden = () => mitLauf(async () => {
     if (sperre) { setRefusText(sperre.text); return; }
     if (!gewaehlt.length) { setRefusText("Keine Person mit Zugang zur App ausgewählt."); return; }
-    const a = await frage({
+    // 30.09.2026 · P5 — SANS `eingabe`, `frage` REND UN BOOLÉEN. La réponse
+    // était lue comme un objet : `true.ok` vaut `undefined`, donc `!a.ok` est
+    // VRAI même quand la personne a dit oui. Le geste sortait toujours par le
+    // `return`, sans un mot — « Senden » ouvrait une question dont la réponse
+    // ne partait nulle part. Cette question ne demande aucun texte : sa
+    // réponse se lit telle qu'elle est.
+    const ja = await frage({
       titel: tt("In der App senden"),
       text: `${tt("Das PDF geht mit einer Benachrichtigung an:")} ${gewaehlt.map((x) => x.name).join(", ")}`,
       okLabel: tt("Senden"),
     });
-    if (!a || !a.ok) return;
+    if (!ja) return;
     const r = onAppSenden && await onAppSenden(d.id, gewaehlt);
     if (melde(r)) return;
     toast && toast(`${tt("In der App gesendet an")} ${(r && r.gesendet) || gewaehlt.length} ${tt("Personen")}`);
@@ -208,7 +214,21 @@ export default function DokumentAnsicht({
     // une question », 24.09).
     const nein = uebergangPruefen(d.zustand, nach, d);
     if (nein) { setRefusText(nein.text); return; }
-    const a = await frage({ titel: frageTitel, text: tt("Das wird im Verlauf festgehalten."), okLabel: tt("Bestätigen") });
+    // 30.09.2026 · P5 — LA QUESTION DEMANDAIT UN TEXTE QU'ELLE N'OFFRAIT PAS.
+    // Elle lisait `a.text` et jugeait `a.ok` alors qu'elle était posée SANS
+    // `eingabe` : `frage` rendait donc un booléen, `a.ok` valait `undefined`,
+    // et aucun changement d'état ne partait jamais — ni « versendet », ni
+    // « unterschrieben », ni « abgelehnt ». La boîte porte désormais son champ
+    // de motif, et le motif est OBLIGATOIRE pour un rejet : un refus dit
+    // pourquoi (règle du 09.08), et le Verlauf le garde.
+    const a = await frage({
+      titel: frageTitel,
+      text: tt("Das wird im Verlauf festgehalten."),
+      okLabel: tt("Bestätigen"),
+      eingabe: nach === Z_ABGELEHNT
+        ? { label: tt("Grund der Ablehnung (Pflicht)"), pflicht: true, mehrzeilig: true }
+        : { label: tt("Grund (optional)") },
+    });
     if (!a || !a.ok) return;
     melde(onZustand && await onZustand(d.id, nach, { grund: clean(a.text), von: akteur }));
   });

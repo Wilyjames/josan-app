@@ -1095,7 +1095,14 @@ export default function LnManagementView(props) {
           <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
             aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
             projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
-            darfSchreiben={darfSchreiben("dateien", drole)} toast={toast}/>
+            darfSchreiben={darfSchreiben("dateien", drole)}
+            /* 30.09.2026 · P5 (Wortlaut 251) — le rôle et les droits d'écriture
+               descendent, pour que l'onglet lise LUI-MÊME le domaine
+               « dokument-senden » : l'envoi est ouvert aux quatorze profils,
+               l'écriture ne l'est pas. */
+            drole={drole}
+            schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+            toast={toast}/>
         </Sec>}
 
       {/* ---------- File de travail « ohne LN/RE » (par jour) ---------- */}

@@ -212,13 +212,17 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
   const uebernehmen = async () => {
     if (uebernahmeGrund || !neue || !neue.length) return;
     const summe = neue.reduce((s, e) => s + (+e.stunden || 0), 0);
-    const a = await frage({
+    // 30.09.2026 · P5 — SANS `eingabe`, LA RÉPONSE EST UN BOOLÉEN. Elle était
+    // lue comme un objet : `true.ok` vaut `undefined`, donc le geste sortait
+    // par le `return` même après un oui, sans un mot. « Monat übernehmen »
+    // n'écrivait rien, jamais.
+    const ja = await frage({
       titel: tt("Monat übernehmen?"),
       text: `${kalender.name} · ${monthLabel(monat)}`,
       details: `${neue.length} ${tt("Tage")} · ${fh(summe)} h — ${tt("Abwesenheiten schreiben nichts, bereits erfasste Tage bleiben unverändert. Die Stunden zählen erst nach der Prüfung.")}`,
       okLabel: tt("Monat übernehmen"),
     });
-    if (!a || !a.ok) return;
+    if (!ja) return;
     let ok = 0; const schlecht = []; const geschrieben = new Set();
     for (const e of neue) {
       try {

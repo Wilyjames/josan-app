@@ -109,15 +109,18 @@ export default function LnwVorbereitung({
       setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
       return;
     }
-    const a = await frage({
+    // 30.09.2026 · P5 — POSÉE SANS `eingabe`, CETTE QUESTION REND UN BOOLÉEN.
+    // Sa réponse était lue comme un objet (`a.ok`), qui vaut `undefined` sur
+    // `true` : « An den Sakra senden » sortait TOUJOURS par le `return`, en
+    // silence, même après un oui. Le motif n'a pas de raison d'être demandé
+    // ici — c'est la porte qui nomme les destinataires dans le Verlauf.
+    const ja = await frage({
       titel: tt("Vorbereitung an den Sakra senden"),
       text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
       okLabel: tt("Senden"),
     });
-    if (!a || !a.ok) return;
-    const r = onSenden && await onSenden(dok.id, {
-      ziele: empfaenger.ziele, grund: clean(a.text), von: akteur,
-    });
+    if (!ja) return;
+    const r = onSenden && await onSenden(dok.id, { ziele: empfaenger.ziele, von: akteur });
     if (melde(r)) return;
     toast && toast(`✓ ${empfaenger.ziele.join(", ")} · ${tt("Vorbereitung versendet")}`);
   });

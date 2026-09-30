@@ -42,9 +42,8 @@ import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 // de sortie de la maison, celui-là même que la branche DOKUMENT emploie : le
 // gabarit par le modèle, la pièce rangée, la cloche à chaque concerné.
 import { gabaritFuerDokument } from "../../../lib/dokument/gabarite.js";
-import { dokumentEmpfaenger, appMeldungen, versandSperre } from "../../../lib/dokument/teilen.js";
-import { Z_GESENDET } from "../../../lib/dokument/objekt.js";
-import { notificationsRepository } from "../../notifications/repository.js";
+import { dokumentEmpfaenger } from "../../../lib/dokument/teilen.js";
+import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
@@ -68,8 +67,17 @@ export default function LnwTab({
   // imprime. `null` tant que personne ne l'a lu : sans lui la préparation
   // n'invente pas de numéro, elle dit « zu ergänzen ».
   aktenRegister = null, projekte = null,
-  akteur = "", darfSchreiben = false, toast,
+  // 30.09.2026 · P5 (Wortlaut 251) — LE DROIT D'ENVOYER N'EST PAS CELUI
+  // D'ÉCRIRE. `darfSchreiben` dit « dateien » : poser la préparation, la
+  // versionner. L'envoi dans l'app a son domaine à lui, ouvert aux quatorze
+  // profils, et il se lit dans la matrice — d'où le rôle et les droits
+  // d'écriture de la maison, qui descendent maintenant jusqu'ici.
+  akteur = "", darfSchreiben = false, drole = "", schreibRechte = null, toast,
 }) {
+  // Le nom de la prop `darfSchreiben` occupe déjà le mot : la fonction de la
+  // matrice entre sous le sien, `darfBereich`, pour qu'aucune des deux ne
+  // masque l'autre en silence.
+  const kannSenden = darfBereich("dokument-senden", drole, schreibRechte);
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const qc = useQueryClient();
@@ -197,23 +205,23 @@ export default function LnwTab({
       return { refus: { text: schreibFehlerText(e) } };
     } finally { anlegenLaeuft.current = false; }
   };
-  const sendenGeste = async (id, { ziele = [], grund = "", von = "" } = {}) => {
+  // 30.09.2026 · P5 (Wortlaut 251) — UNE SEULE PORTE POUR L'ENVOI.
+  //
+  // Cet écran faisait l'acte à la main, en trois écritures : ranger, sonner,
+  // puis poser « gesendet ». Rien ne les tenait ensemble — une cloche qui ne
+  // partait pas laissait derrière elle une fiche qui disait pourtant
+  // « envoyé », et le Verlauf portait un envoi que personne n'avait reçu.
+  // `dokumentAblage.versenden` est LA porte : elle juge son droit sous le
+  // domaine « dokument-senden », tire le PDF, sonne D'ABORD, pose la fiche
+  // ENSUITE, et trace les deux. Le motif de l'écran (« An den Sakra … ») ne
+  // se perd pas : il part dans le Verlauf de la porte, qui nomme les
+  // destinataires.
+  const sendenGeste = async (id, { ziele = [], von = "" } = {}) => {
     const dok = (dokQ.data || []).find((d) => d && d.id === id) || null;
     const gab = dok ? gabaritFuerDokument(dok) : null;
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const sperre = versandSperre(dok);
-    if (sperre) return { refus: sperre };
-    const wer = von || akteur;
-    const ex = await dokumentAblage.exportieren(id, gab, { von: wer });
-    frisch();
-    if (ex && ex.refus) return ex;
     const leute = dokumentEmpfaenger((Array.isArray(ziele) ? ziele : []).map((n) => ({ name: n })), sd);
-    const meldungen = appMeldungen(ex.dokument, gab, leute,
-      { dateiId: ex.dokument.ausgabe && ex.dokument.ausgabe.dateiId, von: wer });
-    if (!meldungen.length) return { refus: { text: "Keine Person mit Zugang zur App ausgewählt." } };
-    await notificationsRepository.sendeAlle(meldungen);
-    const r = await dokumentAblage.zustand(ex.dokument.id, Z_GESENDET,
-      { grund: clean(grund) || `An den Sakra gesendet: ${(ziele || []).join(", ")}`, von: wer });
+    const r = await dokumentAblage.versenden(id, gab, { empfaenger: leute, von: von || akteur });
     frisch();
     return r;
   };
@@ -286,7 +294,8 @@ export default function LnwTab({
           gemeldetProTag={ausDemPlan.gemeldetProTag}
           bemerkungProTag={ausDemPlan.bemerkungProTag}
           onEntwurfAnlegen={darfSchreiben ? entwurfAnlegen : undefined}
-          onSenden={darfSchreiben ? sendenGeste : undefined}
+          /* L'envoi suit SON droit, pas celui d'écrire (Wortlaut 251). */
+          onSenden={kannSenden ? sendenGeste : undefined}
           /* L'écran passe le DOCUMENT entier, pas son id : la porte reçoit
              son `id`, sinon le descripteur porterait « [object Object] » et
              le panneau dirait « Dieses Dokument gibt es nicht mehr » — le
