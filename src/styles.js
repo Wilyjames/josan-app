@@ -9699,6 +9699,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ===================================================================
    == ANKER-Z5-BUEROKALENDER == LE MOIS DU BUREAU, UNE CASE PAR JOUR
    29.09.2026 — clause 227 du Wortlaut (update 17 bis), section 4C.
 

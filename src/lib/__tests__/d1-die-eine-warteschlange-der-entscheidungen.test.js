@@ -96,6 +96,11 @@ function weltAC23(zusatz = {}) {
     unterkunftFehlt: [],
     berichtKritisch: [],
     todosBlockiert: [],
+    // 30.09.2026 · E4 — LA SEIZIÈME SOURCE. « Un monde entièrement mesuré »
+    // veut dire que TOUTES les sources ont répondu ; une source oubliée ici
+    // rendrait « nicht gemessen » et le banc du tri le dirait aussitôt. Une
+    // liste vide EST une réponse : personne n'a décompté d'heures.
+    lohnAbrechnungUngesehen: [],
     akten: [],
     ...zusatz,
   };

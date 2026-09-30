@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr": "Le mois est clos : les heures décomptées ne changent plus après cela",
   // 30.09.2026 — UPDATE 16 (clauses 222 et 223) : le decompte du
   // Lohn-Manager. Ce que le systeme propose, ce que lui il abrechnen,
   // l ecart en minutes et en euros, et les trois regards. Un refus qui
@@ -8314,6 +8315,7 @@ export default {
     "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Sans mois, il n'y a rien à clore — choisir le mois.",
   },
   "en": {
+    "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr": "The month is closed — settled hours no longer change after that",
   // 30.09.2026 — UPDATE 16 (clauses 222 et 223) : le decompte du
   // Lohn-Manager. Ce que le systeme propose, ce que lui il abrechnen,
   // l ecart en minutes et en euros, et les trois regards. Un refus qui
@@ -16615,6 +16617,7 @@ export default {
     "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Without a month there is nothing to close — choose the month.",
   },
   "tr": {
+    "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr": "Ay kapandı — kesinleştirilen saatler bundan sonra değişmez",
   // 30.09.2026 — UPDATE 16 (clauses 222 et 223) : le decompte du
   // Lohn-Manager. Ce que le systeme propose, ce que lui il abrechnen,
   // l ecart en minutes et en euros, et les trois regards. Un refus qui
@@ -24916,6 +24919,7 @@ export default {
     "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Ay olmadan kapatılacak bir şey yok — ayı seçin.",
   },
   "pl": {
+    "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr": "Miesiąc jest zamknięty — rozliczone godziny już się nie zmieniają",
   // 30.09.2026 — UPDATE 16 (clauses 222 et 223) : le decompte du
   // Lohn-Manager. Ce que le systeme propose, ce que lui il abrechnen,
   // l ecart en minutes et en euros, et les trois regards. Un refus qui
@@ -33224,6 +33228,7 @@ export default {
     "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.": "Bez miesiąca nie ma czego zamykać — wybierz miesiąc.",
   },
   "ro": {
+    "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr": "Luna este închisă — orele decontate nu se mai schimbă după aceea",
   // 30.09.2026 — UPDATE 16 (clauses 222 et 223) : le decompte du
   // Lohn-Manager. Ce que le systeme propose, ce que lui il abrechnen,
   // l ecart en minutes et en euros, et les trois regards. Un refus qui

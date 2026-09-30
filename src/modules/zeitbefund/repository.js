@@ -635,6 +635,15 @@ const _roh = {
     // refuse, c'est le mois lui-même — et elle le nomme.
     const kontext = await abschlussKontext({ tag, rolle, grund: text });
     await abschlussWachePruefen(kontext);
+    // ET LA SERRURE SE FERME PLUS FORT ICI QU'AU §5.2 — C'EST VOULU, ET DIT.
+    // `korrekturPruefen` laisse passer une correction MOTIVÉE d'un profil
+    // autorisé après la clôture : c'est juste pour une NOTE, qui n'ajoute pas
+    // d'euro. Un décompte, lui, commande la paie ; le concept de l'update 16
+    // tranche en une phrase, « un mois clos ne se corrige plus ». La garde
+    // existante n'est pas affaiblie — elle parle la première et nomme le
+    // profil ou le motif manquant ; celle-ci ferme ce qu'elle laissait.
+    if (kontext && kontext.nachMonatsabschluss)
+      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
 
     const abr = minutenZahl(minuten);
     const vor = minutenZahl(vorschlagMinuten);
@@ -663,8 +672,7 @@ const _roh = {
       z.korrekturen = [...z.korrekturen, eintrag];
       return z;
     });
-    await logEreignis({ domaene: "zeitbefund",
-      aktion: kontext ? "zeitbefund_abgerechnet_nach_abschluss" : "zeitbefund_abgerechnet",
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abgerechnet",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: vor == null ? null : String(vor), nachher: String(abr),
       grund: clean(text),
@@ -675,17 +683,19 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: beleg ? (clean(beleg.name) || clean(beleg.id) || "Beleg") : null,
-        ...(kontext ? { art: kontext.art, wort: kontext.wort,
-          wirktAuf: kontext.wirktAuf, hinweis: kontext.hinweis } : {}) } });
+        beleg: beleg ? (clean(beleg.name) || clean(beleg.id) || "Beleg") : null } });
     // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
     // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
     // passé — la trace ne dépend pas du réseau.
-    for (const ziel of BLICK_ZIELE) {
+    for (const an of BLICK_ZIELE) {
       try {
         await notificationsRepository.sende({
-          an: ziel, typ: "zeitbefund_abgerechnet", prioritaet: "wichtig",
-          id: "zeitbefund-abrechnung:" + eintrag.id,
+          an, typ: "zeitbefund_abgerechnet", prioritaet: "wichtig",
+          // L'IDENTIFIANT PORTE LE DESTINATAIRE, ET C'EST INDISPENSABLE.
+          // `sende` remplace une entrée de MÊME identifiant : trois cloches
+          // sous un seul id n'en auraient laissé qu'une, et deux des trois
+          // regards que la clause 222 nomme n'auraient jamais sonné.
+          id: `zeitbefund-abrechnung:${eintrag.id}:${an}`,
           titel: tt("Lohn-Manager hat Stunden abgerechnet — bitte ansehen"),
           text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
         });
@@ -712,8 +722,12 @@ const _roh = {
         && artVon(k) === ABRECHNUNG_ART && !k.zurueckgenommen)
       : null;
     if (!ziel) throw new Error(ABRECHNUNG_UNBEKANNT);
-    await abschlussWachePruefen(
-      await abschlussKontext({ tag: vorhanden.tag, rolle, grund }));
+    const kontext = await abschlussKontext({ tag: vorhanden.tag, rolle, grund });
+    await abschlussWachePruefen(kontext);
+    // La même serrure qu'à l'aller : reprendre un décompte change la paie
+    // autant que le poser, et un mois clos ne se corrige plus.
+    if (kontext && kontext.nachMonatsabschluss)
+      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
 
     let genommen = null;
     await zusatzSchreiben(id, (alt) => {
@@ -952,6 +966,8 @@ export const ABWESENHEIT_OHNE_ART =
 export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
 export const ABRECHNUNG_UNBEKANNT =
   "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen";
+export const ABRECHNUNG_NACH_ABSCHLUSS =
+  "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr";
 export const RUECKNAHME_OHNE_GRUND = "Eine Rücknahme braucht einen Grund";
 export const ANTRAG_UNBEKANNT = "Diesen Abwesenheits-Eintrag des Büros gibt es nicht";
 

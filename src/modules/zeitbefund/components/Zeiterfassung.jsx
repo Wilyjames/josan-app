@@ -1006,6 +1006,15 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
   const formFehler = abrechnungFehler({ kategorie, text, minuten });
+  // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
+  // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
+  // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
+  // premier « > » et ne verrait plus le `title` qui suit. Un motif qui
+  // existe mais qu'aucun banc ne voit est un motif qui disparaîtra.
+  const eigene = clean(eigeneRolle).toLowerCase();
+  const schonGesehen = !!(blick && blick.gesehen.some((x) => x.rolle === eigene));
+  const blickSperre = !darfSehen ? refusSehen
+    : schonGesehen ? tt("Von diesem Profil bereits als gesehen markiert.") : "";
 
   const speichern = () => {
     if (formFehler || !onAbrechnen) return;
@@ -1087,10 +1096,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             );
           })}
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-gesehen"
-            disabled={!darfSehen || laeuft || blick.gesehen.some((x) => x.rolle === clean(eigeneRolle).toLowerCase())}
-            title={!darfSehen ? refusSehen
-              : blick.gesehen.some((x) => x.rolle === clean(eigeneRolle).toLowerCase())
-                ? tt("Von diesem Profil bereits als gesehen markiert.") : ""}
+            disabled={!!blickSperre || laeuft} title={blickSperre}
             onClick={() => onGesehen && onGesehen(z)}>{tt("Gesehen")}</button>
         </div>
       ) : null}
@@ -1120,7 +1126,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               title={formFehler ? tt(formFehler) : ""}
               onClick={speichern}>{tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
-              onClick={() => setOffen(false)} title="">{tt("Schließen")}</button>
+              title="" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
           </div>
         </div>
       ) : (
