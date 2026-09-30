@@ -37,6 +37,7 @@ import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { wKey, sKey } from "../bestaetigung/logic.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { leererZeitbefund, zeitbefundId, quelleVon } from "./logic.js";
+import { abrechnungVon } from "./abrechnung.js";
 
 /** La clé de `state:anwesen` ET de `state:ist` — la MÊME, et c'est `e.id`
  *  (lib/woche.js l. 620). Une seule forme, écrite une seule fois : le n°323 a
@@ -363,6 +364,13 @@ function mitZusatz(zb, Z) {
     if (q.abwesenheit && zb.abwesenheit) zb.abwesenheit.quelle = quelleVon(q.abwesenheit);
   }
   zb.korrekturen = Array.isArray(z.korrekturen) ? z.korrekturen : [];
+  // 30.09.2026 · UPDATE 16 (clauses 222 et 223) — LE DÉCOMPTE, À CÔTÉ DE LA
+  // PROPOSITION ET JAMAIS À SA PLACE. `zb.ist` reste ce que le terrain a
+  // saisi, `zb.plan` reste le plan ; le décompte du Lohn-Manager voyage sous
+  // son propre nom, et `null` veut dire qu'il n'a rien décompté ce jour-là.
+  // Il est DÉRIVÉ de la liste des corrections, pas stocké deux fois : une
+  // seconde copie aurait divergé au premier retour en arrière.
+  zb.abrechnung = abrechnungVon(zb);
   zb.klaerungRef = z.klaerungRef || null;
   if (z.person && z.person.maId && !zb.person.maId) zb.person.maId = z.person.maId;
   return zb;

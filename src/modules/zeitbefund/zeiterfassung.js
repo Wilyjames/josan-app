@@ -34,6 +34,20 @@ import { durchMeta } from "../durchfuehrung/logic.js";
 import { refKey } from "../ln/klaerung.js";
 import { praesenzMeta, wasFehlt, offeneNamen, KANAELE } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
+import { doppelwert } from "./abrechnung.js";
+
+/** Le taux horaire, en centimes, de la personne d'un Zeitbefund — `null`
+ *  quand la table n'a pas été donnée, ou quand elle ne connaît pas cette
+ *  personne. Les deux se lisent « unbekannt », et JAMAIS « 0 » : un écart
+ *  chiffré à 0,00 € se lirait « ça ne coûte rien », ce qui est un mensonge
+ *  quand la vérité est « on ne sait pas encore ». */
+export function satzFuer(saetzeCent, zb) {
+  if (!saetzeCent || typeof saetzeCent !== "object") return null;
+  const maId = zb && zb.person ? zb.person.maId : null;
+  if (!maId) return null;
+  const v = saetzeCent[maId];
+  return (typeof v === "number" && Number.isFinite(v) && v >= 0) ? v : null;
+}
 
 // ------------------------------------------------------------
 //  LES QUATRE PORTES, ET LA MÊME DONNÉE DERRIÈRE CHACUNE.
@@ -143,7 +157,7 @@ function kanaeleVon(zb) {
  *  @returns {?object[]} `null` quand la lecture n'a pas eu lieu.
  */
 export function zeilenAus({ zeitbefunde = null, klaerungen = null,
-  sicht = "durchfuehrung", heute = "", eigenesTeam = "" } = {}) {
+  sicht = "durchfuehrung", heute = "", eigenesTeam = "", saetzeCent = null } = {}) {
   if (zeitbefunde == null) return null;
   const regel = sichtRegel(sicht);
   const kl = Array.isArray(klaerungen) ? klaerungen : null;
@@ -199,6 +213,12 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
         kanal: (zb.durchfuehrung && zb.durchfuehrung.quelle
           && zb.durchfuehrung.quelle.kanal) || null },
       abwesenheit: zb.abwesenheit || null,
+      // 30.09.2026 · UPDATE 16 (clauses 222 et 223) — LA DOUBLE VALEUR.
+      // Ce que le système propose, ce que le Lohn-Manager décompte, et
+      // l'écart entre les deux. L'écran ne recalcule rien : il met en page.
+      // Sans taux connu, `abweichung.euroCent` vaut `null` et la case écrit
+      // « unbekannt » — jamais « 0,00 € », qui se lirait « ça ne coûte rien ».
+      doppel: doppelwert(zb, { satzCentProStunde: satzFuer(saetzeCent, zb) }),
       korrekturen: Array.isArray(zb.korrekturen) ? zb.korrekturen : [],
       fehlt: wasFehlt(zb),
       klaerung: kl == null ? null : klaerungFuer(kl, zb.ort),

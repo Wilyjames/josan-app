@@ -215,6 +215,15 @@ export const KORREKTUR_KATEGORIEN = [
   { id: "zeit_falsch", label: "Uhrzeit war falsch erfasst" },
   { id: "nachgemeldet", label: "Später nachgemeldet" },
   { id: "abwesenheit_falsch", label: "Abwesenheit falsch eingeordnet" },
+  // 30.09.2026 — UPDATE 16, clauses 222 et 223. Les motifs du TERRAIN, ceux
+  // du décompte du Lohn-Manager. Ils s'ajoutent au catalogue au lieu d'ouvrir
+  // une seconde liste : un motif est un motif, et `korrekturKategorieLabel`
+  // doit savoir nommer TOUTES les lignes du Verlauf, y compris les siennes.
+  // Le quatrième motif du concept est `sonstiges` : il existe déjà ci-dessous,
+  // et le dédoubler aurait fait deux identifiants pour un seul mot.
+  { id: "einsatz_nicht_erfasst", label: "Einsatz nicht erfasst" },
+  { id: "schicht_vor_ort_geaendert", label: "Schicht vor Ort verlängert oder verkürzt" },
+  { id: "fehler_im_plan", label: "Fehler im Plan" },
   { id: "sonstiges", label: "Sonstiges" },
 ];
 export const korrekturKategorieLabel = (id) =>
@@ -300,6 +309,11 @@ export function leererZeitbefund({ sid = "", tag = "", person = null, ort = null
     durchfuehrung: { status: "offen", grundId: null, notiz: null, quelle: null },
     abwesenheit: null,
     korrekturen: [],
+    // 30.09.2026 · update 16 — le décompte du Lohn-Manager. `null` veut dire
+    // qu'il n'a rien décompté : ce n'est PAS zéro heure, c'est « il n'a pas
+    // repris cette journée ». Il est DÉRIVÉ de `korrekturen` (abrechnung.js)
+    // et ne se pose jamais à la main sur ce squelette.
+    abrechnung: null,
     // Le fil de Klärung est RÉFÉRENCÉ, jamais copié (clause 226) : il vit
     // dans `modules/ln/klaerung.js` et une seconde copie divergerait.
     klaerungRef: null,

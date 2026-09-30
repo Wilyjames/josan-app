@@ -48,6 +48,7 @@ import { isoDay, dayDate } from "../../lib/dates.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { NICHT_DURCHGEFUEHRT } from "../../lib/woche.js";
 import { zeitbefundFuerEinsatz, istBrancheVon, antragFuerTag, eKey } from "./adapter.js";
+import { istMitAbrechnung } from "./abrechnung.js";
 
 /** Les cinq magasins que la carte sait lire. Nommés ici une fois, pour que
  *  `magazine` ne devienne pas une liste écrite à la main dans six endroits. */
@@ -141,9 +142,18 @@ export function befundKarte({ anwesen = null, ist = null, durchfuehrung = null,
    *  pour sujet. Mesuré : sans cette branche, l'Ampel des Ist-Zeiten passait
    *  au rouge en silence (banc R10 · A5, ①).
    */
+  //  30.09.2026 · UPDATE 16 (clauses 222 et 223) — ET LE DÉCOMPTE COMMANDE.
+  //  « ce que le systeme propose et ce que lui il abrechnen aufinal ». Le
+  //  décompte du Lohn-Manager passe PAR ICI, et par nulle part ailleurs :
+  //  c'est le point unique que Z3 a ouvert, donc Lohn, Lohn-Monat, Nachweis,
+  //  la feuille LNW et les exports le reçoivent tous par construction, sans
+  //  qu'aucun d'eux ait à connaître l'update 16. Un branchement par écran
+  //  aurait fait cinq vérités pour un seul mois de paie.
+  //  LA PROPOSITION N'EST PAS RÉÉCRITE : elle repart sous `vorschlag`,
+  //  intacte, `null` compris (`istMitAbrechnung`).
   function istFuer(e) {
     const zb = fuerEinsatz(e);
-    if (zb) return zb.ist;
+    if (zb) return istMitAbrechnung(zb.ist, zb.abrechnung);
     const k = schluesselVon(e);
     return k && ist && typeof ist === "object" ? istBrancheVon(ist[k]) : null;
   }
