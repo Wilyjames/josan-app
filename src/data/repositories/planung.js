@@ -24,6 +24,11 @@
 import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../../lib/woche.js";
+// S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
+// lettre du gabarit. Les tables sont le SECOND chemin d'enregistrement de la
+// semaine ; sans ces deux-là, ce que la porte d'écriture vient de poser
+// partirait en silence dès qu'une semaine passe par le backend.
+import { nachweisNormalisieren, buchstabeVon } from "../../lib/nachweis.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -200,6 +205,20 @@ export function weekToRows(week) {
           // JSON.stringify — une Schicht sans note ecrit la meme colonne
           // `notiz` qu'avant, octet pour octet.
           ...(zTag ? { z: zTag } : {}),
+          // S1 (29.09.2026, clause 231) : le Nachweis du KASTEN voyage ici,
+          // redondant d'une Schicht à l'autre du même Kasten — exactement
+          // comme `addr`, `titel` et `bsid`, et pour la même raison : les
+          // tables ne modélisent que les JOURS, et un Kasten n'y a pas de
+          // ligne à lui.
+          //
+          // CE QUE CELA NE RATTRAPE PAS, ET QUI SE DIT : un Kasten dont AUCUN
+          // jour n'est occupé n'atteint pas les tables du tout — `weekToRows`
+          // ne lui écrit aucune ligne, et `rowsToWeek` retire ses trous
+          // d'index. Son `addr`, son `rechnr` et ses `bsid` s'y perdaient déjà
+          // avant ce champ ; le Nachweis ne fait pas exception. Ce n'est pas
+          // une régression, c'est une limite du chemin des tables, et le
+          // chemin KV (`packWeek`) la couvre.
+          ...(nachweisNormalisieren(b.nachweis) ? { nw: nachweisNormalisieren(b.nachweis) } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -210,6 +229,13 @@ export function weekToRows(week) {
             if (x.maId || x.abMaId) a.push(x.maId || "", x.abMaId || "");
             // 17.09.2026 : index 6 = Zweitfunktion, même doctrine que packWeek.
             if (x.zweitfunktion) { while (a.length < 6) a.push(""); a.push(x.zweitfunktion); }
+            // S1 : index 7 = `lnwBuchstabe`, la surcharge de la lettre du
+            // gabarit. Même doctrine encore : posé seulement quand il existe,
+            // les places d'avant comblées à vide pour que la position reste
+            // stable. Une ligne sans surcharge écrit la même colonne `notiz`
+            // qu'avant, octet pour octet.
+            const lb = buchstabeVon(x.lnwBuchstabe);
+            if (lb) { while (a.length < 7) a.push(""); a.push(lb); }
             return a;
           }),
           // Update 15 : index 5 = `boxen`, posé seulement pour un ATWS qui en
@@ -274,6 +300,12 @@ export function rowsToWeek(tag, schichtRows) {
     if (neu) b.days = b.days.map((D, i) => ({ ...D, sid: abgeleiteteSid(tag, x.bi, i) }));
     if (Array.isArray(x.bsid)) x.bsid.forEach((s, i) => { if (s && b.days[i]) b.days[i].sid = s; });
     b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
+    // S1 : le Nachweis du Kasten. Il n'est RESTITUÉ que s'il a été enregistré
+    // — un Kasten ancien n'a donc pas ce champ du tout et se relit « zu
+    // ergänzen », jamais un gabarit ni un Kunde supposés. Le premier jour qui
+    // en porte un fixe la valeur : elle est la même sur toutes les Schichten
+    // du Kasten, puisqu'elle y est écrite redondante.
+    if (!b.nachweis) { const nw = nachweisNormalisieren(x.nw); if (nw) b.nachweis = nw; }
     b.titles[x.t] = x.titel || "";
     const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
@@ -285,9 +317,15 @@ export function rowsToWeek(tag, schichtRows) {
       ...(zTag ? { z: zTag } : {}) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
+      // S1 : la lettre du gabarit n'est restituée que si elle a été
+      // enregistrée ET qu'elle est bien une lettre — même règle que `z` et
+      // `boxen`, la relecture n'invente pas un champ. Une valeur qui n'est
+      // pas une lettre du catalogue est EFFACÉE et non rabattue : elle
+      // s'imprimerait sur un document facturé.
+      const lb = buchstabeVon(row[7]);
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
         abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "",
-        zweitfunktion: row[6] || "" };
+        zweitfunktion: row[6] || "", ...(lb ? { lnwBuchstabe: lb } : {}) };
     });
     (x.m || []).forEach((m) => b.mat.push(matNormalisieren({ tag: x.t, name: m[0], menge: m[1],
       status: m[2], standort: m[3], einheit: m[4] || "",

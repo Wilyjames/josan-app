@@ -364,7 +364,22 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(iErkennen).toBeLessThan(iParse);
     // La fenêtre par défaut est la semaine SÉLECTIONNÉE (clause 223, 31).
     expect(corps).toContain("const gewaehlt=data&&data.weeks&&data.weeks[wi];");
-    expect(corps).toContain("setDispoVorschau({ergebnis:dispoLesen(wb,{von,bis}),von,bis,datei:fnameRoh});");
+    // 30.09.2026 · P5 — LA LECTURE A TROIS ÉTATS, ET LE CAS LES COMPTE.
+    // Il citait l'appel d'une seule ligne : `dispoLesen` est pure mais elle
+    // PEUT lever, et l'aperçu ne s'ouvrait alors pas du tout — personne ne
+    // savait ce qui s'était passé. L'écran s'ouvre donc AVANT la lecture
+    // (`laedt`), un échec y écrit son motif (`fehler`), et la réussite pose
+    // l'ergebnis. Le cas exige désormais les TROIS, dans cet ordre : il
+    // mesure plus qu'avant, et il interdit qu'on revienne à l'appel nu.
+    expect(corps).toContain("setDispoVorschau({ergebnis:null,laedt:true,fehler:\"\",von,bis,datei:fnameRoh});");
+    expect(corps).toContain("const gelesen=dispoLesen(wb,{von,bis});");
+    expect(corps).toContain("setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:\"\",von,bis,datei:fnameRoh});");
+    expect(corps, "un échec de lecture doit écrire son motif, jamais disparaître")
+      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:String\(/);
+    const iLaedt = corps.indexOf("laedt:true");
+    const iLesen = corps.indexOf("const gelesen=dispoLesen(");
+    expect(iLaedt, "l'écran s'ouvre AVANT la lecture").toBeGreaterThan(0);
+    expect(iLaedt).toBeLessThan(iLesen);
     // Et un classeur au format de la maison suit l'ANCIEN chemin, inchangé.
     expect(corps).toContain("stammdatenZusammenfuehren(oldSd,p.stammdaten,");
   });

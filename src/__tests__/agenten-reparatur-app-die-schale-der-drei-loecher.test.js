@@ -237,7 +237,14 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
     expect(APP).not.toContain("onClick={()=>{setView(id);setMenuOpen(false);}}");
     // La garde de Q20 est toujours là, et c'est bien elle que `go` consulte.
     expect(APP).toContain("const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);");
-    expect(APP).toContain("const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}");
+    // 30.09.2026 · D5 — `go()` prend une ANCRE en second argument (section 4A,
+    // règle ④ : « la file, les cloches et la recherche envoient à l'endroit
+    // exact »). La garde de Q20 ne bouge pas d'une lettre — elle est relue
+    // AVANT le changement d'écran, comme hier — et le banc exige en plus que
+    // l'ancre soit portée, et portée SANS animation (la digue du 23.09).
+    expect(APP).toContain("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);");
+    expect(APP).toContain("if(ziel&&ziel.anker)zumAnker(ziel.anker);");
+    expect(APP).toContain('behavior:"instant"');
   });
 
   it("SOURCE — TROUS (2) et (3) : menu et écran RENDUS viennent de la dérivation", () => {

@@ -45,6 +45,14 @@ import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "..
 export default function LnwVorbereitung({
   stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
   material = null, kopf = {}, akte = null, baustelleKey = null,
+  // 30.09.2026 · P5 — CE QUE LE MOTEUR SAIT LIRE, ET QUE L'ÉCRAN NE LUI
+  // PASSAIT PAS. `lnwVorbereiten` accepte depuis L1 la Sakra du jour, les
+  // quantités DÉCLARÉES et la remarque du jour — les trois étages du modèle
+  // de S1 (`day.z.lnw`). Sans eux, la ligne de la Sakra sortait avec ses
+  // colonnes vides : juste, mais muet sur un document qui se facture. Ils
+  // valent `null` par défaut, donc un appelant qui ne les passe pas ne change
+  // pas de comportement.
+  sakraProTag = null, gemeldetProTag = null, bemerkungProTag = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
   onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
@@ -60,8 +68,13 @@ export default function LnwVorbereitung({
 
   const lage = useMemo(() => {
     if (!entscheidung.geregelt || entscheidung.refus) return null;
-    return lnwVorbereiten({ kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf });
-  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material, akte, baustelleKey, kopf]);
+    return lnwVorbereiten({
+      kunde, einsaetze, ist, personalnummern, material,
+      sakraProTag, gemeldetProTag, bemerkungProTag,
+      akte, baustelleKey, kopf,
+    });
+  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
 
   const empfaenger = useMemo(() => lnwEmpfaenger({ sakra, verantwortlich }), [sakra, verantwortlich]);
 
@@ -96,15 +109,18 @@ export default function LnwVorbereitung({
       setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
       return;
     }
-    const a = await frage({
+    // 30.09.2026 · P5 — POSÉE SANS `eingabe`, CETTE QUESTION REND UN BOOLÉEN.
+    // Sa réponse était lue comme un objet (`a.ok`), qui vaut `undefined` sur
+    // `true` : « An den Sakra senden » sortait TOUJOURS par le `return`, en
+    // silence, même après un oui. Le motif n'a pas de raison d'être demandé
+    // ici — c'est la porte qui nomme les destinataires dans le Verlauf.
+    const ja = await frage({
       titel: tt("Vorbereitung an den Sakra senden"),
       text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
       okLabel: tt("Senden"),
     });
-    if (!a || !a.ok) return;
-    const r = onSenden && await onSenden(dok.id, {
-      ziele: empfaenger.ziele, grund: clean(a.text), von: akteur,
-    });
+    if (!ja) return;
+    const r = onSenden && await onSenden(dok.id, { ziele: empfaenger.ziele, von: akteur });
     if (melde(r)) return;
     toast && toast(`✓ ${empfaenger.ziele.join(", ")} · ${tt("Vorbereitung versendet")}`);
   });
@@ -161,10 +177,25 @@ export default function LnwVorbereitung({
 
       {lage && !lage.refus &&
         <>
+          {/* CLAUSE 237 (29.09) : « c est 1 par baustelle...si le baustelle
+              est sur plusieurs jours..c est 1 leistungsnachweis ». La
+              périodicité réglée chez le Kunde ne découpe plus rien. Elle
+              reste MONTRÉE, parce qu'un réglage qu'on ignore en silence est
+              pire qu'un réglage qu'on refuse : celui qui l'a inscrit doit
+              apprendre ici qu'il n'agit plus, au lieu de croire qu'il agit. */}
           <p className="lnwv-quelle" data-testid="lnwv-periodizitaet">
-            {tt("Periodizität")}: {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
-            {" · "}
-            {lage.periodizitaet.herkunft === "kunde" ? tt("aus dem Vertrag") : tt("Standardregel des Hauses")}
+            {tt("Ein Nachweis je Baustelle, für den gesamten Leistungszeitraum")}
+            {lage.periodizitaet.herkunft === "kunde" && <>
+              {" · "}
+              <span className="lnwv-fehlt" data-testid="lnwv-periodizitaet-ohne-wirkung"
+                title={tt(lage.periodizitaet.hinweis)}>
+                {tt("Hinterlegte Periodizität")}
+                {": "}
+                {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
+                {" — "}
+                {tt("teilt den Nachweis nicht mehr auf")}
+              </span>
+            </>}
           </p>
 
           <div className="lnwv-perioden">

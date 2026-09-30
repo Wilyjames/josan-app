@@ -123,7 +123,14 @@ describe("S02 ① — le menu porte DEUX FOIS le même nom : la cause mécanique
   });
 
   it("les deux sortent du MÊME `items.map` : le libellé seul ne peut pas les séparer", () => {
-    expect(APP).toMatch(/<div className="side-grp-items">\{items\.map\(\(\[id,lbl,ic\]\)=>\(<button key=\{id\}/);
+    // 30.09.2026 · P5 — LE FAIT EST LA BOUCLE UNIQUE, PAS LA PONCTUATION DE
+    // SA BALISE. Ce cas citait le `<div>` au caractère près : le corps du
+    // groupe porte désormais un `id` (c'est lui que l'`aria-controls` du
+    // titre vise, menus 4A) et le cas rougissait alors que la boucle est
+    // toujours la même, et toujours unique.
+    expect(APP).toMatch(/<div className="side-grp-items"[^>]*>\{items\.map\(\(\[id,lbl,ic\]\)=>\{/);
+    expect((APP.match(/\{items\.map\(\(\[id,lbl,ic\]\)=>/g) || []).length,
+      "une seule boucle rend les entrées du menu").toBe(1);
     // …et le groupe « Mitarbeiter-Ansicht » emprunte la MÊME classe : ses
     // entrées sont des NOMS DE SALARIÉS, jamais des entrées de navigation.
     expect(APP).toMatch(/<div className=\{"side-grp mvs-grp"\+\(open\?" gopen":""\)\}/);
@@ -140,7 +147,13 @@ describe("S02 ① — le menu porte DEUX FOIS le même nom : la cause mécanique
 
 describe("S02 ② — `data-view` : le seul nom unique de ce menu (posé le 06.09)", () => {
   it("chaque entrée de nav descend son id de vue dans le DOM", () => {
-    expect(APP).toMatch(/\{items\.map\(\(\[id,lbl,ic\]\)=>\(<button key=\{id\} data-view=\{id\} className=\{view===id\?"on":""\}/);
+    // 30.09.2026 · P5 — la boucle rend désormais un corps (`=>{ … return`)
+    // pour calculer le libellé sans parenthèse et son chiffre ; le bouton
+    // porte en plus son ancre. CE QUE CE CAS TIENT n'a pas bougé d'un mot :
+    // `data-view={id}` est là, sur le bouton de l'entrée, et c'est le SEUL
+    // nom unique de ce menu.
+    expect(APP).toMatch(/\{items\.map\(\(\[id,lbl,ic\]\)=>\{[\s\S]{0,800}?<button key=\{id\} data-view=\{id\}/);
+    expect(APP).toMatch(/<button key=\{id\} data-view=\{id\}[\s\S]{0,200}?className=\{view===id\?"on":""\}/);
   });
 
   it("rien d'autre ne bouge sur ce bouton : même classe active, même `go(id)`", () => {

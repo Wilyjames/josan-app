@@ -571,7 +571,11 @@ describe("F · la coordination du Teamleiter", () => {
   it("F7 · la tâche bloquée le dit TOUT DE SUITE — et repart quand ça se débloque", async () => {
     const t = await koordinationRepository.todoSpeichern({
       besitzerRolle: "material", titel: "A", quelle: "zugewiesen", zugewiesenVon: "teamleiter" });
-    await koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "material" });
+    // 30.09.2026 · D5 — LE MOTIF DU BLOCAGE EST DÛ ICI AUSSI (règle de D2,
+    // `todo/aufgabe.js` : « Ohne Grund wird keine Aufgabe blockiert »). Le banc
+    // passe le motif ; la garde ne s'affaiblit pas pour lui faire place.
+    await koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "material",
+      blockGrund: "Lieferung steht aus" });
     const wieder = await koordinationRepository.todoStatus({ id: t.id, status: "in_arbeit", wer: "material" });
     expect(wieder.statusVerlauf.map((x) => x.nach)).toEqual(["blockiert", "in_arbeit"]);
   });

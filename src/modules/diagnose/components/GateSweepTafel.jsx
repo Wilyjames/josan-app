@@ -176,13 +176,25 @@ export function SeitenAbdeckung() {
   const quote = String(s.quote).replace(".", ",");
   const offen = detail ? ABDECKUNG.zeilen.find((z) => z.anker === detail) : null;
 
+  // 30.09.2026 · P5 (clause 232) — LE REGISTRE A DEUX SOURCES, ET IL LE DIT.
+  // Le document du 05.09 porte 469 fonctions ; les écrans nés après lui ne
+  // peuvent pas y entrer, et leur seconde source déclarée
+  // (src/diagnose/schirme-nach-abbildung.json) apporte le reste. Ne montrer
+  // que « 191 Seiten » ferait lire un total pour l'autre.
   return (
-    <Sec n="📘" t="SEITEN-ABDECKUNG · 191 SEITEN"
-      sub="Eine Zeile je Funktion des Abbildungs-PDF. Das Ergebnis kommt aus den Registern der Kampagne; dieser Bildschirm rechnet nichts, er zeigt nur an."
+    <Sec n="📘" t="SEITEN-ABDECKUNG · ZWEI QUELLEN"
+      sub="Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis kommt aus den Registern der Kampagne; dieser Bildschirm rechnet nichts, er zeigt nur an."
       kopf={<span className="fns">{tt("Erzeugt am")} {ts(ABDECKUNG.erzeugtAm)}</span>}>
       <div className="kf-item-z">
         <span>{tt("Seiten")}: <b>{s.seiten}</b></span>
         <span>{tt("Funktionen")}: <b>{s.funktionen}</b></span>
+        {s.ausDokument != null && (
+          <span title={tt("Aus dem Abbildungs-PDF vom 05.09.2026")}>
+            {tt("aus der Abbildung")}: <b>{s.ausDokument}</b></span>)}
+        {s.ausZweiterQuelle != null && (
+          <span title={tt("Rezepte der Schirme, die nach der Abbildung entstanden sind — sie werden auf dem Staging gespielt, nicht hier.")}>
+            {tt("nach der Abbildung")}: <b>{s.ausZweiterQuelle}</b>
+            {s.schirmeNachAbbildung ? ` (${s.schirmeNachAbbildung} ${tt("Schirme")})` : ""}</span>)}
         <span>{PASS_WORT}: <b>{s.pass}</b></span>
         <span>{tt("Abdeckung")}: <b>{quote} %</b></span>
         <span>{tt("nicht gespielt")}: <b>{s.nichtGespielt}</b></span>
@@ -203,7 +215,12 @@ export function SeitenAbdeckung() {
       {offen && (
         <div className="kf-item">
           <div className="kf-item-h"><b className="kf-item-t">{offen.funktion}</b>
-            <span className="fns">{tt("Seite")} {offen.pdf} · {offen.profil}</span></div>
+            {/* Une ligne de la seconde source n'a PAS de page, et le dire est
+                plus juste que de laisser un vide qui se lit comme un manque. */}
+            <span className="fns">
+              {offen.pdf ? `${tt("Seite")} ${offen.pdf}` : tt("ohne Seite — nach der Abbildung entstanden")}
+              {" · "}{offen.profil}
+              {offen.datei ? ` · ${offen.datei}` : ""}</span></div>
           <div className="kf-item-z"><span>{tt("Szenario")}</span><span className="fns">{offen.szenario || "—"}</span></div>
           <div className="kf-item-z"><span>{tt("Eingabe")}</span><span className="fns">{offen.input || "—"}</span></div>
           <div className="kf-item-z"><span>{tt("Vorlauf")}</span><span className="fns">{offen.upstream || "—"}</span></div>
@@ -232,7 +249,12 @@ export function SeitenAbdeckung() {
             <tbody>
               {gefiltert.slice(0, MAX_ZEILEN).map((z) => (
                 <tr key={z.anker} onClick={() => setDetail(detail === z.anker ? null : z.anker)}>
-                  <td>{z.pdf}</td>
+                  {/* Une case vide se lirait comme « on ne sait pas ». Ces
+                      lignes-là n'ont pas de page PARCE QUE leur écran est né
+                      après l'Abbildung du 05.09 : le mot le dit. */}
+                  <td className="num">{z.pdf
+                    ? z.pdf
+                    : <span className="fns" title={tt("Dieser Schirm entstand nach der Abbildung vom 05.09.2026 — er hat keine Seite im Dokument.")}>{tt("n. Abb.")}</span>}</td>
                   <td>{z.profil}</td>
                   <td><b>{z.funktion}</b></td>
                   <td className="fns">{tt(z.rueckweg)}</td>
