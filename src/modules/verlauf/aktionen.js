@@ -148,6 +148,8 @@ export const AKTION_LABEL = {
   ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
   ausgangsdokument_gesendet: "Ausgangsdokument versendet",
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
+  // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",

@@ -59,11 +59,14 @@ import { berlinDatum } from "../../../lib/dates.js";
 import { prepFile } from "../../../lib/files.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
-  istEingefroren, uebergangPruefen,
+  istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
-import { normGabarit } from "../../../lib/dokument/pdf.js";
+import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
+// Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
+import { zonenVon, unterschriftenStand, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
+import SignaturPad from "../../../components/SignaturPad.jsx";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -77,6 +80,11 @@ const ZUSTAND_CHIP = {
   "archiviert": "slate",
 };
 const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
+
+/** La mention d'une signature du client, traduite : « auf dem Gerät des Sakra »
+ *  suivi du NOM de la Sakra, qui, lui, ne se traduit pas (Wortlaut 260). */
+const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
+  ? tt(GERAET_DES_SAKRA) + String(g).slice(GERAET_DES_SAKRA.length) : String(g || ""));
 
 export default function DokumentAnsicht({
   dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
@@ -94,6 +102,12 @@ export default function DokumentAnsicht({
   //   rend ; `herunterladen()` descend la pièce MÊME qu'on vient de voir.
   onHerunterladen, onTeilen, onAppSenden, empfaenger = null, darfSenden = false,
   onAnsehen,
+  // Wortlaut 260 — on signe dans l'app, et toujours aussi sur le papier :
+  //   onUnterschreiben(id, { zone, bild, kundenName }) → { refus } | { dokument, vollstaendig }
+  //   unterschriftPruefen(zone, { kundenName }) → refus | null — l'hôte y pose
+  //   `darfZoneUnterschreiben` avec la personne connectée et les Einsätze du
+  //   document. Sans eux, les zones se lisent, et ne se signent pas ici.
+  onUnterschreiben, unterschriftPruefen,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -101,6 +115,9 @@ export default function DokumentAnsicht({
   // L'aperçu du PDF : `null` tant qu'on ne l'a pas demandé. Il ne s'ouvre que
   // par le geste, et se ferme par le sien — il n'écrit rien.
   const [ansicht, setAnsicht] = useState(null);
+  // Wortlaut 260 — la zone en cours de signature : { zone, bild, kundenName }.
+  // Rien ne part tant que « Unterschrift speichern » n'est pas pressé.
+  const [zeichnen, setZeichnen] = useState(null);
   // Le choix des destinataires de l'app. `null` = pas encore touché : TOUS
   // ceux qui ont un accès à l'app sont proposés cochés — le choix est visible,
   // et se défait case par case avant l'envoi.
@@ -115,6 +132,8 @@ export default function DokumentAnsicht({
   const d = dokument;
   const eingefroren = istEingefroren(d);
   const hatRueckgabe = !!(d.rueckgabe && d.rueckgabe.dateiId);
+  // Wortlaut 260 — les zones du gabarit, et ce que CE document en porte.
+  const stand = unterschriftenStand(d, zonenVon(G));
   // La règle du modèle, JUGÉE AVANT le clic : le bouton porte le motif.
   const sperre = versandSperre(d);
   const sperreText = sperre
@@ -171,6 +190,19 @@ export default function DokumentAnsicht({
     if (!ansicht || typeof ansicht.herunterladen !== "function") return;
     await ansicht.herunterladen();
     toast && toast(tt("PDF heruntergeladen."));
+  });
+
+  // Wortlaut 260 — une zone signée par sa personne. Le trait vient du pad ;
+  // le nom, l'heure et le droit, c'est la porte qui les pose et les juge.
+  const unterschriftSpeichern = () => mitLauf(async () => {
+    if (!zeichnen || !zeichnen.bild) { setRefusText(DOKUMENT_REFUS.ohne_strich); return; }
+    const r = onUnterschreiben && await onUnterschreiben(d.id,
+      { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName });
+    if (melde(r)) return;
+    setZeichnen(null);
+    toast && toast(r && r.vollstaendig
+      ? tt("Alle Zonen unterschrieben — das Dokument ist abgeschlossen.")
+      : tt("Unterschrift gespeichert."));
   });
 
   const herunterladen = () => mitLauf(async () => {
@@ -260,6 +292,10 @@ export default function DokumentAnsicht({
         <div className="dka-titel">
           <b>{tt(G.titel)}</b>
           <span className={"wchip " + chipVon(d.zustand)} data-testid="dka-zustand">{tt(d.zustand)}</span>
+          {/* Wortlaut 260 — une fiche à moitié signée le dit dans SA pastille. */}
+          {stand.unterschrieben > 0 && !stand.vollstaendig &&
+            <span className="wchip blue" data-testid="dka-teilweise">
+              {`${stand.unterschrieben} / ${stand.gesamt} ${tt("unterschrieben")}`}</span>}
         </div>
         <div className="dka-meta">
           <span>{tt("Vorlage")} {G.version || tt(ZU_ERGAENZEN_TEXT)}</span>
@@ -484,15 +520,86 @@ export default function DokumentAnsicht({
         ))}
         {!!(G.unterschriften || []).length &&
           <div className="dka-sign" data-testid="dka-sign">
-            {(G.unterschriften || []).map((u, i) => (
-              <div className="dka-sign-f" key={"u-" + i}>
+            {stand.zonen.map((z) => (
+              <div className="dka-sign-f" key={"u-" + z.id}>
+                {/* Wortlaut 260 — au-dessus du trait, RIEN que la signature
+                    d'une personne : son trait, son nom, l'heure de son geste. */}
+                {z.unterschrift &&
+                  <img className="dka-sign-bild" src={z.unterschrift.bild}
+                    alt={`${tt("Unterschrift")} · ${z.unterschrift.name}`} />}
+                {z.unterschrift &&
+                  <small className="dka-sign-wer">
+                    {z.unterschrift.geraet ? `${geraetText(z.unterschrift.geraet)} · ` : ""}{unterschriftZeile(z.unterschrift)}
+                  </small>}
                 <span className="dka-sign-linie" aria-hidden="true" />
-                <small>{tt(u.label)}</small>
+                <small>{tt(z.label)}</small>
               </div>
             ))}
-            <p className="dka-leer">{tt("Unterschriftsfelder bleiben leer — die App unterschreibt nicht.")}</p>
+            <p className="dka-leer">{tt("Eine Zone trägt nur die Unterschrift ihrer Person — in der App oder auf dem Papier.")}</p>
           </div>}
       </section>
+
+      {/* ---- Wortlaut 260 : ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE
+              PAPIER. Chaque zone dit qui la signe ; la personne connectée ne
+              signe que la sienne. Le client signe sur l'appareil de la Sakra,
+              son nom tapé. Une zone que l'on ne peut pas signer ici DIT
+              pourquoi (règle du 09.08), elle ne se grise pas en silence. ---- */}
+      {stand.gesamt > 0 &&
+        <section className="dka-block" data-anker="dokument.unterschriften">
+          <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.gesamt}`}</h4>
+          <ul className="dka-liste">
+            {stand.zonen.map((z) => {
+              const kunde = !!(z.recht && z.recht.art === RECHT_ART.KUNDE);
+              // Le nom du client se tape DANS le pad : son absence n'empêche pas
+              // d'ouvrir le pad, elle empêche d'enregistrer (bouton, puis porte).
+              const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
+                ? unterschriftPruefen(z, { kundenName: "" }) : null;
+              const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
+              const kann = !z.unterschrift && !z.papier && !nein && typeof onUnterschreiben === "function";
+              const hier = zeichnen && zeichnen.zone === z.id;
+              return (
+                <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
+                  <span className="dka-e-label">{tt(z.label)}</span>
+                  {z.unterschrift
+                    ? <span className="wchip green">{tt("unterschrieben")}</span>
+                    : <span className="wchip amber">{tt("offen")}</span>}
+                  {z.unterschrift &&
+                    <span className="dka-e-grund">
+                      {z.unterschrift.geraet ? `${geraetText(z.unterschrift.geraet)} · ` : ""}{unterschriftZeile(z.unterschrift)}
+                    </span>}
+                  {!z.unterschrift && z.papier &&
+                    <span className="dka-e-grund">{tt("Diese Zone wird auf dem Papier unterschrieben.")}</span>}
+                  {!z.unterschrift && nein &&
+                    <span className="dka-e-grund">
+                      {tt(nein.text)}{Array.isArray(nein.personen) && nein.personen.length ? ` (${nein.personen.join(", ")})` : ""}
+                    </span>}
+                  {kann && !hier &&
+                    <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-oeffnen"
+                      onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
+                      ✍ {kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
+                  {kann && hier &&
+                    <div className="dka-pad" data-anker="dokument.unterschrift-pad">
+                      {kunde &&
+                        <label className="dka-pad-name">
+                          <span>{tt("Name des Unterzeichners beim Kunden")}</span>
+                          <input className="inp" value={zeichnen.kundenName} aria-label={tt("Name des Unterzeichners beim Kunden")}
+                            onChange={(e) => { const v = e.target.value; setZeichnen((alt) => (alt ? { ...alt, kundenName: v } : alt)); }} />
+                        </label>}
+                      <SignaturPad onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
+                      <div className="dka-pad-akt">
+                        <button className="btn-prim" disabled={laeuft || !zeichnen.bild || (kunde && !clean(zeichnen.kundenName))}
+                          data-anker="dokument.unterschrift-speichern" onClick={unterschriftSpeichern}>
+                          {tt("Unterschrift speichern")}</button>
+                        <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-abbrechen"
+                          onClick={() => setZeichnen(null)}>{tt("Abbrechen")}</button>
+                      </div>
+                    </div>}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="dka-leer">{tt("Auch auf dem Papier: das PDF drucken, von Hand unterschreiben und unten als unterschriebene Rückgabe hinterlegen.")}</p>
+        </section>}
 
       {/* ---- le retour signé, et son rapprochement ---- */}
       <section className="dka-block" data-anker="dokument.rueckgabe">

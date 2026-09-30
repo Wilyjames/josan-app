@@ -373,7 +373,8 @@ export default function Checkliste({
       <div className="ckl-hinweis">
         {/* Le compte de CETTE feuille : ses lignes de matériel suivent le plan. */}
         {`${tt("Kein OK-Kästchen wird von der App gesetzt.")} (${entwurf.okKaesten}) `}
-        {tt("OK bezeugt eine Prüfung vor Ort; die Unterschriftsfelder bleiben leer, auch der Name.")}
+        {/* Wortlaut 260 : on signe au document déposé, chacun sa zone, dans l'app ou sur le papier. */}
+        {tt("OK bezeugt eine Prüfung vor Ort. Unterschrieben wird am abgelegten Dokument: jede Person ihre eigene Zone, in der App oder auf dem Papier.")}
       </div>
 
       {/* ---------------- PAGE 2 : PERSONAL-ANLAGE ---------------- */}

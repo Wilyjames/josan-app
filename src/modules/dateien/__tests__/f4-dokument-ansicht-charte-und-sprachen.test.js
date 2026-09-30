@@ -261,7 +261,8 @@ describe("F4 écran ⑥ · l'écran ne fabrique rien et ne tait aucun refus", ()
 
   it("la zone de signature porte son trait et son libellé, rien d'autre", () => {
     expect(JSX).toMatch(/<span className="dka-sign-linie" aria-hidden="true" \/>/);
-    expect(JSX).toContain('tt("Unterschriftsfelder bleiben leer — die App unterschreibt nicht.")');
+    // Wortlaut 260 : au-dessus du trait, RIEN que la signature d'une personne.
+    expect(JSX).toContain('tt("Eine Zone trägt nur die Unterschrift ihrer Person — in der App oder auf dem Papier.")');
   });
 
   it("un refus remonté par une porte est AFFICHÉ, avec son texte (règle du 09.08)", () => {

@@ -342,7 +342,7 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
     const e = entwurf();
     expect(e.zuErgaenzen.find((z) => z.feld === "ok").label).toBe("OK-Kästchen (19)");
     expect(e.zuErgaenzen.find((z) => z.feld === "unterschriften").grund)
-      .toContain("Die App unterschreibt nicht");
+      .toContain("Die App unterschreibt an niemandes Stelle");   // Wortlaut 260
   });
 
   it("aucun nom de signataire n'est proposé comme un fait", () => {

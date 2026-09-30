@@ -1114,8 +1114,9 @@ export function checklisteEntwurf(bund, { akte = null } = {}) {
   const okKaesten = okKaestenAnzahl({ ...a, ...b });
   offen.push(manko("ok", `OK-Kästchen (${okKaesten})`, false,
     "Kein Kästchen wird von der App gesetzt. OK bezeugt eine menschliche Prüfung vor Ort."));
+  // Wortlaut 260 : on signe dans l'app ET sur le papier — jamais à la place de quelqu'un.
   offen.push(manko("unterschriften", "Unterschriften (Einsatzleitung, SA, Lagerist)", false,
-    "Die App unterschreibt nicht. Die Felder bleiben leer, auch der Name."));
+    "Die App unterschreibt an niemandes Stelle: jede Zone unterschreibt ihre Person selbst, am abgelegten Dokument in der App oder auf dem Papier."));
   if ((bund.wochen || []).length > 1) {
     offen.push(manko("sa", "Sicherungsaufsicht (SA)", false,
       `Die Vorlage hat eine SA-Zeile, der Zeitraum umfasst ${bund.wochen.length} Wochen — mehrere SA lösen einander ab.`));
@@ -1270,10 +1271,18 @@ export function checklisteGabarit(jahr = null) {
         { feld: "datum", label: "Datum", gewicht: 1.6 },
       ] },
     ],
+    // 30.09.2026 · Wortlaut 260 — CHAQUE ZONE NOMME SA PERSONNE. L'Einsatzleitung
+    // et le Lagerist signent depuis leur compte (profils `einsatzleiter` et
+    // `material`) ; la SA, c'est la personne planifiée en SA (150, 175) sur les
+    // Schichten de CETTE Checkliste, sous son nom « abgerechnet als ». Personne
+    // ne signe la zone d'un autre, et le papier reste possible pour toutes.
     unterschriften: [
-      { label: "Einsatzleitung — Name, Datum / Ort, Unterschrift" },
-      { label: "Sicherungsaufsicht (SA) — Name, Datum / Ort, Unterschrift" },
-      { label: "Lagerist — Name, Datum / Ort, Unterschrift" },
+      { id: "einsatzleitung", label: "Einsatzleitung — Name, Datum / Ort, Unterschrift",
+        recht: { art: "profil", drolen: ["einsatzleiter"] } },
+      { id: "sa", label: "Sicherungsaufsicht (SA) — Name, Datum / Ort, Unterschrift",
+        recht: { art: "funktion", codes: ["150", "175"] } },
+      { id: "lagerist", label: "Lagerist — Name, Datum / Ort, Unterschrift",
+        recht: { art: "profil", drolen: ["material"] } },
     ],
   };
 }

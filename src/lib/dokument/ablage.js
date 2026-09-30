@@ -59,6 +59,7 @@ import {
 } from "./objekt.js";
 import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
 import { versandSperre, appMeldungen } from "./teilen.js";
+import { zonenVon, unterschreiben as unterschreibenAufObjekt } from "./unterschrift.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 export const DOKUMENTE_KEY = "state:dokumente";
@@ -77,8 +78,13 @@ function invalidateDokumente() {
 // (Wortlaut 251) et par la fenêtre de partage (Wortlaut 252) —, jugé sous le
 // sien seul : un profil sans « dateien » peut envoyer un document, il ne peut
 // ni le ranger, ni le versionner, ni changer son état à la main.
+// Wortlaut 260 — LA SIGNATURE N'A PAS DE DOMAINE : son droit suit la ZONE
+// (`darfZoneUnterschreiben`, unterschrift.js), accord avec la fenêtre
+// voisine. La SA de ces Schichten signe la zone SA, le compte Material la zone
+// Lagerist ; un domaine de la matrice ouvrirait toutes les zones à un profil.
+// La porte ne passe donc pas par la garde de domaine : elle juge elle-même.
 const wache = torWache(DOKUMENTE_BEREICH, {
-  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"],
+  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "unterschreiben"],
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH },
 });
 
@@ -239,6 +245,11 @@ const _ablageRoh = {
     const alt = liste.find((x) => x.id === d.id);
     if (alt && (alt.zustand === Z_UNTERSCHRIEBEN || alt.zustand === Z_ARCHIVIERT)) {
       return { refus: refus("eingefroren", { zustand: alt.zustand }) };
+    }
+    // Wortlaut 260 : une zone signée atteste CE contenu — il ne se réécrit pas.
+    const altNorm = alt ? normDokument(alt) : null;
+    if (altNorm && altNorm.unterschriften.length) {
+      return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
     }
     const neu = { ...d, geaendertAm: new Date().toISOString() };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
@@ -447,6 +458,42 @@ const _ablageRoh = {
       weg: "teilen", grund, zustandBleibt: z && z.refus ? z.refus.code : null,
     });
     return { dokument: neu };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 260 — « Oui, tous », puis « mais on doit aussi
+   *  pouvoir signer sur la version papier ».
+   *
+   *  UNE ZONE SIGNÉE DANS L'APP, PAR SA PERSONNE. `gabarit` porte les zones
+   *  (`{ id, label, recht }`) ; `person` est le compte connecté ({ name, maId,
+   *  drole }) ; `einsaetze` les Einsätze des Schichten du document, pour juger
+   *  une zone de fonction (la SA, la Sakra) ; `kundenName` le nom tapé du
+   *  client sur l'appareil de la Sakra. Le droit, c'est `darfZoneUnterschreiben`
+   *  qui le juge — il n'y a pas de domaine de la matrice pour signer.
+   *
+   *  Le trait vient du pad, l'heure de l'appareil AU MOMENT du geste, le nom du
+   *  compte : rien n'est fabriqué. La dernière zone signée fait passer le
+   *  document « unterschrieben ». Le Verlauf porte chaque signature, sans le
+   *  trait (le trait vit dans la fiche, jamais dans la trace).
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
+   *  `nachfuehren` : il n'énumère que les `…Repository`.
+   */
+  async unterschreiben(id, gabarit, { zone, bild, person = null, kundenName = "", einsaetze = [] } = {}) {
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
+      zone, person, bild, kundenName, einsaetze, zeit: new Date().toISOString(),
+    });
+    if (r.refus) return r;
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    const u = r.dokument.unterschriften[r.dokument.unterschriften.length - 1];
+    dokumentSpur("ausgangsdokument_unterschrieben", r.dokument, {
+      zone: u.zone, name: u.name, geraet: u.geraet, von: u.von, vollstaendig: r.vollstaendig,
+    });
+    return { dokument: r.dokument, vollstaendig: r.vollstaendig };
   },
 };
 

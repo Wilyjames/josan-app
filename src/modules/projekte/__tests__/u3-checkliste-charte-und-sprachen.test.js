@@ -268,7 +268,8 @@ describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait
   });
 
   it("aucune zone de signature n'est remplie : l'écran n'en propose même pas", () => {
-    expect(JSX).toContain('tt("OK bezeugt eine Prüfung vor Ort; die Unterschriftsfelder bleiben leer, auch der Name.")');
+    // Wortlaut 260 : la zone se signe au document déposé, par sa personne — jamais ici.
+    expect(JSX).toContain('tt("OK bezeugt eine Prüfung vor Ort. Unterschrieben wird am abgelegten Dokument: jede Person ihre eigene Zone, in der App oder auf dem Papier.")');
     expect(JSX, "aucun champ de saisie de signature").not.toMatch(/unterschrift.*<input/i);
   });
 

@@ -50,11 +50,18 @@
 //     inconnue, et `pdf.js` imprime la couche à côté de la valeur quand le
 //     gabarit le demande.
 //
-//  ③ L'APPLICATION NE FABRIQUE JAMAIS UNE SIGNATURE. L'état
-//     « unterschrieben » n'est atteignable QUE si une pièce de retour est
-//     déposée (`rueckgabe`) : le refus `keine_unterschrift_ohne_rueckgabe`
-//     existe pour ça, et il dit son motif. Les zones de signature du PDF
-//     sortent VIDES, toujours.
+//  ③ L'APPLICATION NE FABRIQUE JAMAIS UNE SIGNATURE. Par le geste manuel,
+//     l'état « unterschrieben » n'est atteignable QUE si une pièce de retour
+//     est déposée (`rueckgabe`) : le refus `keine_unterschrift_ohne_rueckgabe`
+//     existe pour ça, et il dit son motif.
+//     30.09.2026 · Wortlaut 260 — « Oui, tous », puis « mais on doit aussi
+//     pouvoir signer sur la version papier ». Une SECONDE route mène à
+//     « unterschrieben » : chaque zone du gabarit signée DANS L'APP par SA
+//     personne, d'un trait tracé par elle, à l'heure de son geste
+//     (`unterschriften[]`, `lib/dokument/unterschrift.js`). La règle ne
+//     faiblit pas : l'app ne signe toujours à la place de personne. Une zone
+//     que personne n'a signée sort VIDE du PDF ; le papier reste un chemin
+//     entier (imprimer, signer, déposer la pièce de retour).
 //
 //  ④ APRÈS SIGNATURE OU ACCEPTATION, ON NE RÉÉCRIT PAS — ON RELIE. Un document
 //     figé (`istEingefroren`) refuse toute écriture ; la régénération passe par
@@ -146,6 +153,18 @@ export const DOKUMENT_REFUS = {
   // Wortlaut 248 : un envoi dans l'app sans personne qui ait accès à l'app
   // n'est pas un envoi — il se refuse, et il le dit.
   keine_empfaenger:      "Keine Person mit Zugang zur App ausgewählt.",
+  // Wortlaut 260 : la signature dans l'app. Chaque refus nomme ce qui manque
+  // — une zone, un trait, une personne, son droit sur CE document.
+  zone_unbekannt:        "Diese Unterschriftszone gibt es auf diesem Dokument nicht.",
+  zone_nur_papier:       "Diese Zone wird auf dem Papier unterschrieben.",
+  zone_schon_unterschrieben: "Diese Zone ist bereits unterschrieben.",
+  ohne_person:           "Ohne angemeldete Person wird nicht unterschrieben.",
+  ohne_strich:           "Ohne gezeichnete Unterschrift wird nichts gespeichert.",
+  nicht_zustaendig:      "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft.",
+  kunde_ohne_name:       "Für die Unterschrift des Kunden fehlt sein Name.",
+  pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
+  nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
+  inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */
@@ -169,6 +188,26 @@ const istZustand = (z) => DOKUMENT_ZUSTAENDE.includes(z);
 // ------------------------------------------------------------
 const listeOderNull = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : null);
 const objektOderNull = (v) => (v && typeof v === "object" && !Array.isArray(v) ? { ...v } : null);
+
+/**
+ *  30.09.2026 · Wortlaut 260 — UNE SIGNATURE DONNÉE DANS L'APP.
+ *    { zone, name, maId, zeit, bild, geraet, von }
+ *  `bild` est le trait lui-même (PNG en data URL, tel que SignaturPad le rend) ;
+ *  `zeit` l'heure du geste ; `name` celui du compte connecté, ou le nom TAPÉ du
+ *  client quand il signe sur l'appareil de la Sakra — `geraet` le dit alors, et
+ *  `von` nomme le compte qui tenait l'appareil. Une entrée sans zone, sans nom,
+ *  sans heure ou sans trait n'est pas une signature : elle ne se garde pas.
+ */
+export function unterschriftEintrag(u) {
+  if (!u || typeof u !== "object") return null;
+  const bild = txt(u.bild);
+  const e = {
+    zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null,
+    zeit: txt(u.zeit), bild: bild.startsWith("data:image/") ? bild : "",
+    geraet: txt(u.geraet) || null, von: txt(u.von) || null,
+  };
+  return e.zone && e.name && e.zeit && e.bild ? e : null;
+}
 
 export function normDokument(d) {
   if (!d || typeof d !== "object") return null;
@@ -205,9 +244,21 @@ export function normDokument(d) {
     // le magasin d'octets, plus rien ne pointait dessus, et le Datencenter
     // montrait un document parti sans papier.
     ausgabe: objektOderNull(d.ausgabe),
+    // Wortlaut 260 — les signatures données dans l'app. NOMMÉES ici, sinon
+    // elles disparaîtraient à la première transition, comme `ausgabe` l'a fait.
+    unterschriften: (Array.isArray(d.unterschriften) ? d.unterschriften : [])
+      .map(unterschriftEintrag).filter(Boolean),
     verlauf: listeOderNull(d.verlauf) || [],
   };
 }
+
+/** Le contenu est-il attesté ? Dès qu'une zone est signée, la fiche ne se
+ *  réécrit plus : une signature porte sur CE contenu-là (Wortlaut 260). Les
+ *  zones encore ouvertes, elles, se signent toujours. */
+export const inhaltGesperrt = (dok) => {
+  const d = normDokument(dok);
+  return !!d && (EINGEFRORENE_ZUSTAENDE.includes(d.zustand) || d.unterschriften.length > 0);
+};
 
 /**
  *  UN DOCUMENT NEUF. Rien n'est déduit : `jetzt` et `erstelltVon` viennent de
@@ -284,6 +335,8 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null) {
   const d = normDokument(dok);
   if (!d) return { refus: refus("kein_feldname") };
   if (istEingefroren(d)) return { refus: refus("eingefroren", { zustand: d.zustand }) };
+  // Wortlaut 260 : une zone signée atteste CE contenu — il ne bouge plus.
+  if (inhaltGesperrt(d)) return { refus: refus("inhalt_unterschrieben", { unterschriften: d.unterschriften.length }) };
   const felder = { ...(d.felder || {}), [n]: { wert, schicht, herkunft } };
   // Le champ renseigné sort de la liste « à compléter » : deux vérités sur la
   // même page (« il manque X » en tête, X imprimé plus bas) est exactement le
@@ -429,6 +482,8 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     // sous le nouveau numéro de version.
     rueckgabe: null,
     ausgabe: null,
+    // …ni de ses signatures (Wortlaut 260) : elles portaient sur l'autre contenu.
+    unterschriften: [],
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };

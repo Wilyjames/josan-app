@@ -36,9 +36,13 @@
 //  · UN INCONNU S'IMPRIME « zu ergänzen » (`ZU_ERGAENZEN_TEXT`), jamais un
 //    exemple, jamais un zéro, jamais une date déduite. C'est `feldText` de
 //    `objekt.js` qui décide — ce moteur ne lit jamais `dok.felder` lui-même.
-//  · LES ZONES DE SIGNATURE SORTENT VIDES. `zeichneUnterschriften` trace le
-//    trait et le libellé, et RIEN au-dessus : aucun nom, aucune date, aucune
-//    croix. Le banc le relit par pdfjs-dist.
+//  · LES ZONES DE SIGNATURE SORTENT VIDES tant que personne ne les a signées.
+//    Le moteur trace le trait et le libellé, et RIEN au-dessus : aucun nom,
+//    aucune date, aucune croix. Le banc le relit par pdfjs-dist.
+//    30.09.2026 · Wortlaut 260 — une zone SIGNÉE DANS L'APP porte, au-dessus
+//    du trait, le trait de SA personne, son nom et l'heure de son geste (et,
+//    pour le client, « auf dem Gerät des Sakra … »). Rien d'autre : une zone
+//    ouverte reste vide, et la feuille à moitié signée se complète à la main.
 //  · AUCUNE CASE « OK » N'EST COCHÉE. Une case se dessine vide ; seul un
 //    contrôle humain la remplit, et il le fait hors de l'application.
 // ============================================================
@@ -93,7 +97,7 @@ function laengstesWort(doc, text, taille, fett = false) {
 //        { art: "hinweis", text },
 //        { art: "kaesten", titel, zeilen: [{ nr, label }] },   // cases à cocher, VIDES
 //      ],
-//      unterschriften: [{ label }] }
+//      unterschriften: [{ label, id?, recht? }] }       // id + recht : signable dans l'app (Wortlaut 260)
 //
 //  `normGabarit` ne remplit rien non plus : un gabarit sans `abschnitte` rend
 //  `null` là où un `|| []` aurait fait croire à un document vide mais valide.
@@ -119,6 +123,16 @@ export function normGabarit(g) {
     abschnitte: liste(g.abschnitte),
     unterschriften: liste(g.unterschriften),
   };
+}
+
+/** La ligne qui dit qui a signé une zone, et quand — l'heure de BERLIN, celle
+ *  du chantier, jamais celle d'un serveur (Wortlaut 260). */
+export function unterschriftZeile(s) {
+  const d = new Date(txt(s && s.zeit));
+  const wann = isNaN(d) ? "" : d.toLocaleString("de-DE", {
+    timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+  return [txt(s && s.name), wann].filter(Boolean).join(" · ");
 }
 
 // ------------------------------------------------------------
@@ -331,7 +345,8 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     y += 8;
   }
 
-  // --- les zones de signature, VIDES ---
+  // --- les zones de signature : VIDES, sauf celles qu'une personne a signées
+  //     elle-même dans l'app (Wortlaut 260) ---
   const unterschriften = [];
   if (G.unterschriften && G.unterschriften.length) {
     const n = G.unterschriften.length;
@@ -339,11 +354,16 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
     const zellW = (inhaltW - gap * (n - 1)) / n;
     const h = 52;
     platz(h + 10);
+    const signiert = new Map(((D && D.unterschriften) || []).map((s) => [s.zone, s]));
     G.unterschriften.forEach((u, i) => {
       const label = txt(u.label);
       const wortW = laengstesWort(doc, label, FS.klein, false);
       if (wortW > zellW) ueberlaeufe.push({ ort: "unterschrift", feld: label, label, text: label, breite: wortW, maxBreite: zellW });
-      unterschriften.push({ label, x: RAND + i * (zellW + gap), zellW });
+      const s = txt(u.id) ? signiert.get(txt(u.id)) || null : null;
+      unterschriften.push({
+        label, x: RAND + i * (zellW + gap), zellW,
+        unterschrift: s ? { name: s.name, zeit: s.zeit, geraet: s.geraet, bild: s.bild, zeile: unterschriftZeile(s) } : null,
+      });
     });
     bloecke.push({ art: "unterschriften", seite, y, hoehe: h, felder: unterschriften });
     y += h;
@@ -515,7 +535,23 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
       doc.text(b.zeilen, RAND + 10, b.y + 8);
     } else if (b.art === "unterschriften") {
       for (const u of b.felder) {
-        // LE TRAIT, PUIS LE LIBELLÉ SOUS LE TRAIT. Au-dessus : RIEN.
+        // Wortlaut 260 — une zone signée dans l'app : le trait de SA personne
+        // dans sa proportion, puis qui et quand. Un trait illisible ne
+        // s'invente pas : la ligne du nom dit seule qui a signé.
+        const s = u.unterschrift;
+        if (s) {
+          try {
+            const p = doc.getImageProperties(s.bild);
+            const hMax = 22;
+            const k = Math.min(hMax / p.height, u.zellW / p.width);
+            doc.addImage(s.bild, "PNG", u.x, b.y + 1 + (hMax - p.height * k), p.width * k, p.height * k);
+          } catch { /* la ligne du nom reste */ }
+          setze(6.5, false, FARBEN.body);
+          if (s.geraet) doc.text(s.geraet, u.x, b.y + 26, { maxWidth: u.zellW });
+          doc.text(s.zeile, u.x, b.y + 31.5, { maxWidth: u.zellW });
+        }
+        // LE TRAIT, PUIS LE LIBELLÉ SOUS LE TRAIT. Au-dessus : RIEN que la
+        // signature d'une personne.
         doc.setDrawColor(...rgb(FARBEN.slate2));
         doc.setLineWidth(0.7);
         doc.line(u.x, b.y + 34, u.x + u.zellW, b.y + 34);

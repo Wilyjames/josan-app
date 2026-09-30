@@ -124,6 +124,9 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("dokument.rueckgabe", "le retour signé et son rapprochement"),
       zone("dokument.versionen", "la chaîne des versions"),
       zone("dokument.verlauf", "la trace des états de ce document"),
+      // Wortlaut 260 — on signe dans l'app, et toujours aussi sur le papier.
+      zone("dokument.unterschriften", "les zones de signature : qui signe chacune, dans l'app ou sur le papier"),
+      zone("dokument.unterschrift-zone", "une zone : son état, sa signature, ou le motif qui empêche de la signer ici", false),
       geste("dokument.schliessen", "fermer le panneau"),
       geste("dokument.pdf", "télécharger le PDF (ou le produire, chez un hôte qui ne sait que le ranger)"),
       geste("dokument.drucken", "imprimer"),

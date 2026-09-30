@@ -9667,6 +9667,26 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin F1-PDF-ANSICHT ---- */
 
+/* ---- F1-UNTERSCHRIFT · 30.09.2026 · Wortlaut 260 : on signe dans l app, et
+        toujours aussi sur le papier. Au-dessus de la ligne, le trait d une
+        personne, son nom et l heure ; un pad par zone, ses gestes a 44 px.
+        Le trait est fonce sur fond transparent : en mode sombre il s inverse,
+        sinon il disparaitrait dans le fond. ---- */
+.dka-sign-bild{display:block;max-width:100%;height:auto;max-height:64px;object-fit:contain}
+[data-theme=dark] .dka-sign-bild{filter:invert(1)}
+.dka-sign-wer{display:block;color:${C.body};overflow-wrap:break-word}
+.dka-zone{flex-wrap:wrap;gap:var(--sp-2)}
+.dka-zone>button{min-height:44px}
+.dka-pad{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.dka-pad-name{display:flex;flex-direction:column;gap:var(--sp-1)}
+.dka-pad-name .inp{min-height:var(--tap)}
+.dka-pad-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.dka-pad-akt>button{min-height:44px}
+@media(max-width:430px){
+ .dka-zone>button,.dka-pad-akt>button{width:100%}
+}
+/* ---- fin F1-UNTERSCHRIFT ---- */
+
 /* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
         telechargee, imprimee, par WhatsApp ou par l app. La liste des
         personnes du plan porte une case par personne qui a acces a l app ;
