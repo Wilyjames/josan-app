@@ -6049,6 +6049,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
    le 30.09 (compter le trajet en heures payées) est donc sans objet.]
 
+« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Wilfrid, CEO)
+
+[→ (273) QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON
+   LA PROPOSITION. ① LES SEUILS sont confirmés : alerte dès 150 € de Tank
+   sur au moins 2 jours, urgence dès 400 € dans la semaine, repos signalé
+   dès 5 jours d'affilée de route aller et retour. Ils ne portent plus la
+   marque « Vorschlag » ; JOSAN peut toujours les changer par les
+   paramètres. ② LA RÈGLE DE TRAJET est le Tankgeld : kilomètres ×
+   consommation × prix du litre, avec les valeurs que le module Kraftstoff
+   utilise déjà (consommation des réglages Fuhrpark, sinon des Stammdaten ;
+   prix du litre des Stammdaten). Une seule source, aucun second calcul ; un
+   prix du litre absent reste « Regel fehlt ». ③ LA PUBLICATION DU PLANNING
+   N'EST PAS BLOQUÉE par un dossier signalé : le planning prévient, et le
+   contrôle obligatoire reste à la Freigabe, là où l'argent part (clause
+   269 ③). ④ AUCUN PLAFOND FIXE PAR NUIT : la limite de chaque dossier est
+   son prix de bascule, celui au-delà duquel l'Unterkunft coûterait plus que
+   la route ; une Unterkunft au-dessus de cette limite reste possible, pour
+   le repos par exemple, avec un motif obligatoire.]
+
 « non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Wilfrid, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
 
 [→ (274) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept

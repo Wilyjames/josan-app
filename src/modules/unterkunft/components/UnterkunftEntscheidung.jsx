@@ -71,7 +71,7 @@ import {
   unterkunftKosten, ersparnisRechnen, PARAMETER_MARKE, QUELLE_LABEL,
   ENTSCHEIDUNG_WAHL, zuordnungAusEntscheidung, ORIENTIERUNG_TEXT, ORIENTIERUNGEN,
   suchLinks, suchFiche, aufenthaltDaten, fahrLast, SCHRITT_TEXT, UNTERKUNFT_SCHRITTE,
-  kandidatFehler,
+  kandidatFehler, regelMitKraftstoff, wirtschaftlichkeitsGrenze,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
 import { planSignal, tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
@@ -150,6 +150,7 @@ export default function UnterkunftEntscheidung({
   akteur = "Verwaltung", geladen = true,
   mitarbeiterNamen = [], baustellenNamen = [],
   baustellenAdr = {}, tankAnfragen = null, weeks = [],
+  kraftstoffWerte = null,
 }) {
   const [rueckblicke, setRueckblicke] = useState({});
   const [filter, setFilter] = useState("alle");
@@ -170,7 +171,9 @@ export default function UnterkunftEntscheidung({
   // `null` N'EST PAS `[]`. Tant que la lecture n'a pas abouti, on ne dit pas
   // « aucune décision enregistrée » : on ne dit rien.
   const entscheidungen = qE.isSuccess && Array.isArray(qE.data) ? qE.data : null;
-  const regeln = qP.isSuccess ? qP.data : null;
+  // WORTLAUT 273 ② : sans règle dite dans les paramètres, le Tankgeld avec
+  // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
+  const regeln = qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null;
 
   const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
@@ -241,9 +244,12 @@ export default function UnterkunftEntscheidung({
     const hinUndZurueck = d.tank && d.tank.bekannt ? d.tank.anAbreiseEuro
       : (d.anAbreise && d.anAbreise.betrag != null ? d.anAbreise.betrag : null);
     const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100;
+    const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
+      preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
     try {
       await unterkunftEntscheidungRepository.entscheidungFesthalten({
         signalStark: d.signalStark === true, notiz: clean(gruende[k + "|wahl"]),
+        ueberGrenze: wahl === "unterkunft" && grenze.ueber, grenzeProNacht: grenze.grenzeProNacht,
         prognose: prognoseAusDossier(d, wahl === "unterkunft" && d.unterkunft ? d.unterkunft.betrag : null),
         lien: clean(ang.lien), kapazitaet: zahlOderNull(ang.kapazitaet),
         stornoBedingungen: clean(ang.stornoBedingungen), geprueftAm: clean(ang.geprueftAm),
@@ -368,7 +374,7 @@ export default function UnterkunftEntscheidung({
               <li key={m.feld} data-anker={"unterkunft-entscheidung.parameter." + m.feld}>
                 <span className="uke-param-name">{tt(PARAM_TEXT[m.feld] || TANK_PARAM_TEXT[m.feld] || m.feld)}</span>
                 <span className="uke-param-wert">
-                  {m.wert == null ? tt("kein Deckel — von JOSAN festzulegen")
+                  {m.wert == null ? tt("kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)")
                     : (typeof m.wert === "boolean" ? tt(m.wert ? "ja" : "nein") : String(m.wert))}
                 </span>
                 <span className={"wchip " + (m.marke === "bestaetigt" ? "green" : "amber")}>{tt(m.text)}</span>
@@ -399,6 +405,11 @@ export default function UnterkunftEntscheidung({
 
       {/* La règle de trajet est UN réglage de la maison : dite une fois ici,
           et non dans chaque dossier (mesure du 30.09). */}
+      {regeln && regeln.regelQuelle === "kraftstoff" && (
+        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-kraftstoff">
+          {`${tt("Fahrtregel: Tankgeld mit den Werten aus Kraftstoff")} (${regeln.verbrauchL100 != null ? `${regeln.verbrauchL100} l/100 km` : tt("Verbrauch fehlt")} × ${regeln.preisEurL != null ? `${euro(regeln.preisEurL)}/l` : tt("Literpreis fehlt")}) · Wortlaut 273`}
+        </div>
+      )}
       {dossiers.some((d) => d.stand === "regel_fehlt") && (
         <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-fehlt">
           {tt("Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.")}
@@ -480,6 +491,8 @@ export default function UnterkunftEntscheidung({
             stornoEuro: zahlOderNull(ang.storno) || 0,
             regeln,
           });
+          const grenze = wirtschaftlichkeitsGrenze({ budgetEuro: budgetVon(d), naechte: d.naechte.naechte,
+            preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte) });
           const ers = ersparnisRechnen({ fahrtEuro: d.fahrt && d.fahrt.betrag,
             unterkunftEuro: ukNeu.betrag,
             anAbreiseEuro: d.anAbreise ? d.anAbreise.betrag : null, regeln });
@@ -489,7 +502,10 @@ export default function UnterkunftEntscheidung({
               : (wahl === "unterkunft" && !clean(ang.quelle) ? tt("Die Quelle des Angebots ist Pflicht.")
                 : (wahl === "unterkunft" && ukNeu.betrag == null ? tt("Die Kosten des Angebots sind Pflicht.")
                   : (wahl === "fahrt" && d.signalStark && !clean(gruende[k + "|wahl"])
-                    ? tt("Ein Grund ist Pflicht: das Signal (Kosten oder Ruhe) bleibt bestehen.") : ""))));
+                    ? tt("Ein Grund ist Pflicht: das Signal (Kosten oder Ruhe) bleibt bestehen.")
+                    : (wahl === "unterkunft" && grenze.ueber && !clean(gruende[k + "|wahl"])
+                      ? tt("Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).")
+                      : "")))));
           const aufenthalt = aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte });
           const links = suchLinks({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise });
           const bed = beduerfnisse[k] || {};
@@ -623,9 +639,18 @@ export default function UnterkunftEntscheidung({
                     {/* TROIS ÉTATS, et jamais un quatrième par défaut : sans
                         plafond fixé (clause 224 ⑥) on le DIT, et sans prix à
                         comparer on ne prétend pas être dans la limite. */}
+                    {/* WORTLAUT 273 ④ : la limite de CE dossier, son prix de
+                        bascule. Pas de plafond fixe ; au-dessus, un motif. */}
+                    {grenze.bekannt && (
+                      <span className={"hint" + (grenze.ueber ? " uke-ueber" : "")}
+                        data-anker="unterkunft-entscheidung.fall.grenze">
+                        {`${tt("Wirtschaftlichkeitsgrenze")}: ${euro(grenze.grenzeProNacht)} ${tt("pro Nacht")}`}
+                        {grenze.ueber ? ` · ${tt("darüber: nur mit Grund (z. B. Ruhe)")}` : ""}
+                      </span>
+                    )}
                     <span className="hint">
                       {ukNeu.deckelStand === "kein_deckel"
-                        ? tt("kein Deckel — von JOSAN festzulegen")
+                        ? tt("kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)")
                         : (ukNeu.deckelStand === "ueber" ? tt("über dem hinterlegten Deckel")
                           : (ukNeu.deckelStand === "innerhalb" ? tt("innerhalb des Deckels")
                             : tt("Deckel: nicht prüfbar, Preis unbekannt")))}

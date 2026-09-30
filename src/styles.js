@@ -12638,6 +12638,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
  overflow-wrap:break-word}
 .uke-bekannt-z>.btn-ghost{min-height:var(--tap)}
 .uke-rueckblick{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* Wortlaut 273 : au-dessus de la limite de Wirtschaftlichkeit du dossier. */
+.uke-ueber{color:var(--st-gefahr);font-weight:var(--fw-stark)}
 /* ---- fin ANKER-269-TANKGELD-ODER-UNTERKUNFT ---- */
 /* ============================================================
    == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)

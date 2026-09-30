@@ -1750,6 +1750,11 @@ const _entscheidungen = {
       // qui reste permis avec un lit (Anreise, lokale Fahrten, Abreise) est
       // ce que la Freigabe relira. `null` = non dit, jamais zéro.
       signalStark: daten.signalStark === true,
+      // Wortlaut 273 ④ : la limite du dossier au moment du choix, et si le
+      // choix la dépassait (alors le motif est dans `notiz`).
+      ueberGrenze: daten.ueberGrenze === true,
+      grenzeProNacht: daten.grenzeProNacht == null || !Number.isFinite(+daten.grenzeProNacht)
+        ? null : +daten.grenzeProNacht,
       lien: clean(daten.lien),
       kapazitaet: daten.kapazitaet == null || daten.kapazitaet === "" ? null : +daten.kapazitaet,
       stornoBedingungen: clean(daten.stornoBedingungen),

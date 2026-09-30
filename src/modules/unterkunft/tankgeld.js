@@ -46,7 +46,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
   GENEHMIGT_STATUS } from "../kraftstoff/logic.js";
-import { tageInFolge, naechteRechnen, istNachtschicht, PARAMETER_MARKE } from "./entscheidung.js";
+import { tageInFolge, naechteRechnen, istNachtschicht } from "./entscheidung.js";
 
 /** Les seuils, tirés des exemples de la Chefin (Wortlaut 269) :
  *  « 2 jours 150 € » est déjà un cas qui doit attirer l'attention ; « 400 ou
@@ -84,18 +84,27 @@ export function tankParameter(regeln) {
   return out;
 }
 
-/** Chaque seuil avec sa marque : « Vorschlag » tant que JOSAN n'a pas
- *  confirmé les règles (même confirmation que la clause 224). */
+/** Chaque seuil avec sa marque (clause 273 : tranchés par Wilfrid ; une
+ *  confirmation de JOSAN par les paramètres se dit par-dessus). */
 export function tankParameterMarken(regeln) {
   const P = tankParameter(regeln);
   const wann = clean(regeln && regeln.bestaetigtAm);
   const wer = clean(regeln && regeln.bestaetigtVon);
+  // WORTLAUT 273 : Wilfrid a tranché ces quatre seuils le 30.09 (« tu
+  // tranches selon ton Vorschlag »). Ils ne sont plus une proposition ; une
+  // confirmation de JOSAN plus récente, posée par les paramètres, se dit
+  // par-dessus. La marque « Vorschlag » reste celle des seuils de la clause
+  // 224, qui ne sont pas tranchés ici.
+  const E = TANK_SCHWELLEN_ENTSCHIEDEN;
   return TANK_PRUEFUNG_FELDER.map((feld) => ({
     feld, wert: P[feld],
-    marke: wann ? "bestaetigt" : "vorschlag",
-    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}` : PARAMETER_MARKE,
+    marke: "bestaetigt",
+    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}`
+      : `Entschieden von ${E.von} am ${E.am} (Wortlaut ${E.klausel})`,
   }));
 }
+
+export const TANK_SCHWELLEN_ENTSCHIEDEN = Object.freeze({ am: "30.09.2026", von: "Wilfrid", klausel: 273 });
 
 // ------------------------------------------------------------
 //  ① LES FAITS : le jour d'une demande, la Baustelle, l'homme.
