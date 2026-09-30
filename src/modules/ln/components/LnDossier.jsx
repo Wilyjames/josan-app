@@ -488,8 +488,13 @@ export default function LnDossier({
                 </label>
                 <label className="lnd-feld lnd-feld-weit">
                   <span className="lbl">{tt("Grund")}</span>
-                  {/* Clause 249 : jugé à la sortie du champ, pas à chaque lettre. */}
-                  <GeduldigesFeld className="inp" data-anker="lnd-grund"
+                  {/* Clause 249 : jugé à la sortie du champ, pas à chaque lettre.
+                      L'ancre passe par `ankerName` et NON par un attribut de
+                      plus : `GeduldigesFeld` pose lui-même `data-anker` APRÈS
+                      avoir étalé le reste, donc un `data-anker` glissé dans les
+                      props serait écrasé par `undefined` et l'ancre
+                      disparaîtrait de la page sans que rien ne le dise. */}
+                  <GeduldigesFeld className="inp" ankerName="lnd-grund"
                     value={grund} mehrzeilig
                     pruefen={(v) => (clean(v).length >= 3 || !clean(v)
                       ? null : "Ein Grund von weniger als drei Zeichen erklärt nichts")}

@@ -18,6 +18,7 @@
 //   ⑤ la table étapes ↔ statuts est RENDUE, comme le concept l'exige ;
 //   ⑥ la lecture du PDF ne part pas toute seule au chargement.
 // ============================================================
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -80,6 +81,32 @@ describe("E3 rendu ① · les ancres de la recette (registre F7)", () => {
   it("la file porte au moins une entrée ancrée pour la Baustelle du monde", () => {
     expect(html).toContain('data-anker="lnd-file-eintrag"');
     expect(html).toContain("Probebau Nord");
+  });
+});
+
+describe("E3 rendu ①bis · les ancres du dossier ouvert", () => {
+  // Le dossier ne se monte qu'après un choix. Le rendu serveur ne clique pas :
+  // on mesure donc ce que l'écran rend AVANT le choix (l'état vide, nommé), et
+  // ce banc-ci nomme les ancres qui n'existent qu'après — pour qu'un jour où
+  // elles disparaîtraient, la liste soit au moins écrite quelque part.
+  const NACH_WAHL = ["lnd-dossier-kopf", "lnd-dossier-status", "lnd-checkliste",
+    "lnd-tage", "lnd-versionen", "lnd-leser", "lnd-entscheidung",
+    "lnd-phase-wahl", "lnd-grund", "lnd-phase-setzen", "lnd-phase-zurueck"];
+
+  it("l'écran sans choix montre son état vide ancré, et rien du dossier", () => {
+    const html = rendre({ weeks: [WOCHE], lnState: LN_STATE });
+    expect(html).toContain('data-anker="lnd-dossier-leer"');
+    for (const a of NACH_WAHL) expect(html).not.toContain(`data-anker="${a}"`);
+  });
+
+  it("le champ du motif passe son ancre par `ankerName` — sinon elle est écrasée", () => {
+    // `GeduldigesFeld` pose `data-anker` APRÈS avoir étalé le reste de ses
+    // props : un `data-anker="…"` glissé dans les props serait remplacé par
+    // `undefined` et l'ancre quitterait la page en silence. Mesuré ici sur la
+    // SOURCE, faute de pouvoir cliquer en rendu serveur.
+    const src = readFileSync(new URL("../components/LnDossier.jsx", import.meta.url), "utf8");
+    expect(src).toContain('ankerName="lnd-grund"');
+    expect(src).not.toContain('<GeduldigesFeld className="inp" data-anker');
   });
 });
 
