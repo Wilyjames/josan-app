@@ -9642,4 +9642,25 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ---- F1-BAUSTELLE-EIGENTUM · 30.09.2026 · Wortlaut 254 : le Baustellenkasten
+        dit a qui est la Massnahme, pour tous ses jours. L etat se lit dans sa
+        pastille ; les trois choix et le champ de la firme font 44 px de haut,
+        et la firme passe sous son libelle sur un telephone. ---- */
+.bei{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.bei-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.bei-titel{font-weight:800;color:var(--tx-body)}
+.bei-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.bei-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+.bei-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.bei-label{flex:0 0 auto;font-weight:800;min-width:11ch;color:var(--tx-body)}
+.bei-wert{min-width:0;overflow-wrap:break-word}
+.bei-zeile .gf{flex:1 1 180px;min-width:0}
+.bei-zeile .inp{min-height:var(--tap)}
+.bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
+@media(max-width:430px){
+ .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
+ .bei-zeile .gf{flex-basis:100%}
+}
+/* ---- fin F1-BAUSTELLE-EIGENTUM ---- */
 `;

@@ -299,10 +299,17 @@ export default function DokumentAnsicht({
       {/* ---- À QUI LE DOCUMENT PART (Wortlaut 248). Les personnes viennent
               du PLAN — les Schichten du document, sous leur nom « abgerechnet
               als » —, jamais d'une saisie. Sans fiche, une personne reste
-              nommée, sans case : on n'invente pas une adresse. ---- */}
+              nommée, sans case : on n'invente pas une adresse.
+              Wortlaut 255 — « juste au sakra du schicht ou a qui de droit ..
+              comme pour les leistungsnachweis » : ce sont les Sakras de
+              chaque Schicht, et l'équipe d'une Schicht qui n'en a pas. La
+              pastille dit pourquoi chacun est là. ---- */}
       {leute && (onAppSenden || onTeilen) &&
         <section className="dka-block" data-anker="dokument.empfaenger">
           <h4>{tt("Senden an")}{leute.length ? " · " + leute.length : ""}</h4>
+          <p className="dka-hinweis">
+            {tt("Wie beim Leistungsnachweis: an die Sakra jeder Schicht; hat eine Schicht keine Sakra, an ihr ganzes Team.")}
+          </p>
           {!leute.length &&
             <p className="dka-leer">{tt("Im Plan steht zu diesem Dokument keine Person.")}</p>}
           {!!leute.length &&
@@ -317,6 +324,8 @@ export default function DokumentAnsicht({
                     </label>
                     : <span className="dka-e-label">{x.name}</span>}
                   {!!x.funktionen.length && <span className="dka-e-grund">{x.funktionen.join(" · ")}</span>}
+                  {x.grund === "sakra" && <span className="wchip blue">{tt("Sakra der Schicht")}</span>}
+                  {x.grund === "team" && <span className="wchip slate">{tt("Team ohne Sakra")}</span>}
                   {!x.an && <span className="wchip amber">{tt("ohne Zugang zur App")}</span>}
                 </li>
               ))}

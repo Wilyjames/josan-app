@@ -22,11 +22,19 @@
 //     personnes des Schichten du document, sous le nom de la colonne
 //     « abgerechnet als » (Wortlaut 245), rapprochées de leur fiche. Une
 //     personne sans fiche reste NOMMÉE, sans adresse : on ne l'invente pas.
+//     Wortlaut 255 : « on doit juste senden au sakra du schicht ou a qui de
+//     droit..comme pour les leistungsnachweis ». Les concernés ne sont plus
+//     toute l'équipe : ce sont ceux qui répondent du Nachweis de chaque
+//     Schicht, par LA règle du LN (24.07) — ses Sakras, tous, et sans Sakra
+//     toute l'équipe de cette Schicht.
 //  ③ UN NUMÉRO QUI NE SE LIT PAS N'OUVRE PAS WHATSAPP. Sans numéro, le lien
 //     wa.me s'ouvre sans destinataire et WhatsApp fait choisir.
 // ============================================================
 import { clean, gleicherName } from "../format.js";
 import { waHref } from "../kontakt.js";
+// La règle du LN (Wortlaut 24.07, n°94) : qui répond du Nachweis d'une Schicht.
+// Elle a UNE définition côté client ; l'envoi la lit, il ne la recopie pas.
+import { sakrasDesTeams } from "../../modules/ln/logic.js";
 import { normDokument, feldText, offenePflicht, ZU_ERGAENZEN_TEXT } from "./objekt.js";
 import { normGabarit, dokumentDateiName } from "./pdf.js";
 
@@ -91,34 +99,65 @@ export function versandSperre(dokument) {
   return null;
 }
 
+/** Pourquoi une personne reçoit le document (Wortlaut 255) : elle est la
+ *  Sakra d'une Schicht, ou elle est de l'équipe d'une Schicht sans Sakra. */
+export const EMPFANG_GRUND = Object.freeze({ SAKRA: "sakra", TEAM: "team" });
+
 /**
  *  LES CONCERNÉS (règle ②). `einsaetze` : les Einsätze du document, tels que
  *  `weekEinsaetze` les rend — `name` y est DÉJÀ la personne effective
  *  (abgerechnet, repli gemeldet). `sd` : les Stammdaten, pour la fiche.
  *
+ *  30.09.2026 · Wortlaut 255 — « on doit juste senden au sakra du schicht ou
+ *  a qui de droit..comme pour les leistungsnachweis ». La liste proposait
+ *  TOUTE l'équipe du chantier, cochée : une Checkliste partait au Helfer du
+ *  mardi comme au Sakra. La règle est celle du LN, et elle n'est pas
+ *  réécrite ici : `sakrasDesTeams` (modules/ln/logic.js) est sa seule
+ *  définition côté client, miroir de `ln_zustaendig()` en base. Schicht par
+ *  Schicht (semaine, Kasten, jour) : ses Sakras répondent — tous, BÜP compris
+ *  (n°94) — et une Schicht sans Sakra fait répondre toute son équipe.
+ *
  *  Rend une ligne par personne, dans l'ordre des noms :
- *    { name, funktionen[], maId, tel, an }
- *  `an` est l'adresse de la cloche (`ma:<id>`), ou `null` sans fiche.
+ *    { name, funktionen[], maId, tel, an, grund, schichten }
+ *  `an` est l'adresse de la cloche (`ma:<id>`), ou `null` sans fiche ;
+ *  `grund` vaut « sakra » dès qu'elle est Sakra d'UNE Schicht, sinon « team » ;
+ *  `schichten` compte les Schichten où elle répond.
  */
 export function dokumentEmpfaenger(einsaetze, sd = null) {
-  const leute = new Map();
   const mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
+  const proSchicht = new Map();
   for (const e of Array.isArray(einsaetze) ? einsaetze : []) {
-    const name = txt(e && e.name);
-    if (!name) continue;
-    const schluessel = name.toLowerCase();
-    if (!leute.has(schluessel)) {
-      const ma = mitarbeiter.find((m) => m && gleicherName(m.name, name)) || null;
-      leute.set(schluessel, {
-        name, funktionen: [],
-        maId: ma && txt(ma.id) ? txt(ma.id) : null,
-        tel: ma && txt(ma.tel) ? txt(ma.tel) : "",
-        an: ma && txt(ma.id) ? "ma:" + txt(ma.id) : null,
-      });
+    if (!txt(e && e.name)) continue;
+    const k = `${txt(e.weekTag)}|${e.block}|${e.tag}`;
+    if (!proSchicht.has(k)) proSchicht.set(k, []);
+    proSchicht.get(k).push(e);
+  }
+  const leute = new Map();
+  for (const team of proSchicht.values()) {
+    const sakras = sakrasDesTeams(team);
+    const grund = sakras.length ? EMPFANG_GRUND.SAKRA : EMPFANG_GRUND.TEAM;
+    const gezaehlt = new Set();
+    for (const e of sakras.length ? sakras : team) {
+      const name = txt(e.name);
+      const schluessel = name.toLowerCase();
+      if (!leute.has(schluessel)) {
+        const ma = mitarbeiter.find((m) => m && gleicherName(m.name, name)) || null;
+        leute.set(schluessel, {
+          name, funktionen: [],
+          maId: ma && txt(ma.id) ? txt(ma.id) : null,
+          tel: ma && txt(ma.tel) ? txt(ma.tel) : "",
+          an: ma && txt(ma.id) ? "ma:" + txt(ma.id) : null,
+          grund, schichten: 0,
+        });
+      }
+      const p = leute.get(schluessel);
+      // Sakra d'une Schicht, elle l'est pour le document : le motif le plus
+      // fort l'emporte, il ne se dilue pas dans les jours sans Sakra.
+      if (grund === EMPFANG_GRUND.SAKRA) p.grund = EMPFANG_GRUND.SAKRA;
+      if (!gezaehlt.has(schluessel)) { p.schichten += 1; gezaehlt.add(schluessel); }
+      const f = txt(e.funktion);
+      if (f && !p.funktionen.includes(f)) p.funktionen.push(f);
     }
-    const f = txt(e.funktion);
-    const p = leute.get(schluessel);
-    if (f && !p.funktionen.includes(f)) p.funktionen.push(f);
   }
   return [...leute.values()].sort((a, b) => a.name.localeCompare(b.name));
 }

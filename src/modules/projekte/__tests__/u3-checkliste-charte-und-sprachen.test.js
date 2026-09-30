@@ -25,7 +25,7 @@ import auto from "../../../i18n.auto.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
   PERSONAL_STATUS_LABEL, CHECKLISTE_VERSIONSKONFLIKT, CHECKLISTE_KASTEN_HINWEIS,
-  PSA_ZEILE_LABEL, PSA_ABWEICHUNG, OK_KAESTEN_ANZAHL,
+  KEIN_MATERIAL_GEPLANT, okKaestenAnzahl,
 } from "../../../lib/checkliste.js";
 
 const SRC = path.resolve(process.cwd(), "src");
@@ -231,8 +231,11 @@ describe("U3 écran ⑤ · les cinq langues, sur TOUT ce que l'écran montre", (
   });
 
   it("les phrases qui NAISSENT dans la logique se disent aussi en cinq langues", () => {
+    // 30.09.2026 · Wortlaut 254 : le libellé PSA imprimé d'avance et son écart
+    // GSM-R sont partis avec les lignes fixes ; le motif d'une table de
+    // matériel vide est né à leur place.
     for (const phrase of [CHECKLISTE_VERSIONSKONFLIKT, CHECKLISTE_KASTEN_HINWEIS,
-      PSA_ZEILE_LABEL, PSA_ABWEICHUNG]) {
+      KEIN_MATERIAL_GEPLANT]) {
       expect(traduit(phrase), `« ${phrase.slice(0, 50)}… » manque en : ${traduit(phrase).join(", ")}`).toEqual([]);
     }
   });
@@ -280,9 +283,22 @@ describe("U3 écran ⑥ · l'écran ne fabrique rien, et il dit ce qu'il ne sait
     expect(JSX).toMatch(/tt\(CHECKLISTE_VERSIONSKONFLIKT\)/);
   });
 
+  // 30.09.2026 · Wortlaut 254 — le nombre est celui de CETTE feuille : ses
+  // lignes de matériel suivent le plan, ses cases avec elles.
   it("il montre le nombre exact de cases que l'application ne coche pas", () => {
-    expect(JSX).toContain("OK_KAESTEN_ANZAHL");
-    expect(OK_KAESTEN_ANZAHL).toBe(29);
+    expect(JSX).toContain("entwurf.okKaesten");
+    expect(JSX, "plus de nombre figé").not.toContain("OK_KAESTEN_ANZAHL");
+    const zeilen = (n) => Array.from({ length: n }, (_, i) => ({ nr: String(i) }));
+    expect(okKaestenAnzahl({ a1: zeilen(2), a2: zeilen(3), a3: zeilen(3), a4: zeilen(1),
+      b1: zeilen(2), b2: zeilen(3), b3: zeilen(3), b4: zeilen(4) })).toBe(21);
+    expect(okKaestenAnzahl({ personal: zeilen(9) }), "l'annexe n'a pas de case OK").toBe(0);
+  });
+
+  it("une table de matériel vide DIT pourquoi, avec la phrase de la liste « zu ergänzen »", () => {
+    expect(JSX).toMatch(/leer=\{KEIN_MATERIAL_GEPLANT\}/);
+    expect(JSX).toContain("tt(leer || KEIN_MATERIAL_GEPLANT)");
+    expect(LOGIK).toContain('manko("a4", "A.4 Material", false, KEIN_MATERIAL_GEPLANT)');
+    expect(LOGIK).toContain('manko("b4", "B.4 Material", false, KEIN_MATERIAL_GEPLANT)');
   });
 
   it("`null` et `[]` ne se confondent pas non plus à l'écran", () => {

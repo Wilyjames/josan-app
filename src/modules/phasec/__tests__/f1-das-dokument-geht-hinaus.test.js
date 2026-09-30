@@ -235,18 +235,70 @@ describe("UNITÉ · le message, le lien, la règle, les concernés", () => {
     expect(T.versandSperre({ id: "d3", vorlage: "v", zuErgaenzen: [{ feld: "ist", label: "IST", pflicht: false }] })).toBeNull();
   });
 
+  // 30.09.2026 · Wortlaut 255 — « on doit juste senden au sakra du schicht ou
+  // a qui de droit..comme pour les leistungsnachweis ». Les concernés ne sont
+  // plus toute l'équipe : ce sont, Schicht par Schicht, ceux qui répondent du
+  // Nachweis (règle du 24.07, n°94).
+  const S = (tag, name, funktion) => ({ weekTag: "KW-Beispiel", block: 0, tag, name, funktion });
+
   it("les concernés viennent du plan : nom effectif, fiche, adresse de la cloche — et personne n'est inventé", async () => {
     const T = await import("../../../lib/dokument/teilen.js");
     const leute = T.dokumentEmpfaenger([
-      { name: "Anna Beispiel", funktion: "150 SA" }, { name: "Berta Beispiel", funktion: "150 SA" },
-      { name: "Cem Beispiel", funktion: "200 ARB" }, { name: "Cem Beispiel", funktion: "250 BE" },
+      S(0, "Anna Beispiel", "150 SA"), S(0, "Cem Beispiel", "200 ARB"),
+      S(1, "Berta Beispiel", "150 SA"), S(1, "Cem Beispiel", "200 ARB"),
+      // mercredi et jeudi, pas de Sakra : l'équipe répond, et Cem y a deux fonctions
+      S(2, "Cem Beispiel", "200 ARB"), S(3, "Cem Beispiel", "250 BE"),
     ], STAMMDATEN);
-    expect(leute.map((p) => [p.name, p.an, p.tel])).toEqual([
-      ["Anna Beispiel", "ma:ma-anna", "0170 1234567"],
-      ["Berta Beispiel", "ma:ma-berta", ""],
-      ["Cem Beispiel", null, ""],
+    expect(leute.map((p) => [p.name, p.an, p.tel, p.grund])).toEqual([
+      ["Anna Beispiel", "ma:ma-anna", "0170 1234567", "sakra"],
+      ["Berta Beispiel", "ma:ma-berta", "", "sakra"],
+      ["Cem Beispiel", null, "", "team"],
     ]);
     expect(leute[2].funktionen, "une personne, ses deux fonctions").toEqual(["200 ARB", "250 BE"]);
+    expect(leute[2].schichten, "Cem ne répond que des deux Schichten sans Sakra").toBe(2);
+  });
+
+  it("Wortlaut 255 · une Schicht qui a sa Sakra n'envoie qu'à elle — à toutes, quand elles sont deux", async () => {
+    const T = await import("../../../lib/dokument/teilen.js");
+    const eine = T.dokumentEmpfaenger([S(0, "Anna Beispiel", "150 SA"), S(0, "Cem Beispiel", "200 ARB"),
+      S(0, "Dora Beispiel", "250 BE")], STAMMDATEN);
+    expect(eine.map((p) => p.name), "le Helfer ne reçoit pas la feuille du Sakra").toEqual(["Anna Beispiel"]);
+    const zwei = T.dokumentEmpfaenger([S(0, "Anna Beispiel", "150 SA"), S(0, "Berta Beispiel", "175 HSA"),
+      S(0, "Cem Beispiel", "200 ARB")], STAMMDATEN);
+    expect(zwei.map((p) => p.name), "« 2 Sakras, alors les 2 sont responsables »").toEqual(["Anna Beispiel", "Berta Beispiel"]);
+  });
+
+  it("Wortlaut 255 · le BÜP répond du Nachweis comme la Sakra (n°94) ; sans aucun des deux, toute l'équipe", async () => {
+    const T = await import("../../../lib/dokument/teilen.js");
+    const buep = T.dokumentEmpfaenger([S(0, "Emil Beispiel", "325 BÜP"), S(0, "Cem Beispiel", "200 ARB")], STAMMDATEN);
+    expect(buep.map((p) => [p.name, p.grund])).toEqual([["Emil Beispiel", "sakra"]]);
+    const team = T.dokumentEmpfaenger([S(0, "Cem Beispiel", "200 ARB"), S(0, "Dora Beispiel", "250 BE")], STAMMDATEN);
+    expect(team.map((p) => [p.name, p.grund]), "à qui de droit : l'équipe entière")
+      .toEqual([["Cem Beispiel", "team"], ["Dora Beispiel", "team"]]);
+  });
+
+  it("Wortlaut 255 · la règle est CELLE du Leistungsnachweis — la même fonction, pas une copie", async () => {
+    const T = await import("../../../lib/dokument/teilen.js");
+    const { istLnZustaendig } = await import("../../ln/logic.js");
+    const schichten = [
+      [S(0, "Anna Beispiel", "150 SA"), S(0, "Cem Beispiel", "200 ARB")],
+      [S(1, "Cem Beispiel", "200 ARB"), S(1, "Dora Beispiel", "250 BE")],
+      [S(2, "Emil Beispiel", "350 HBÜP"), S(2, "Berta Beispiel", "175 HSA"), S(2, "Dora Beispiel", "250 BE")],
+    ];
+    for (const team of schichten) {
+      const erwartet = team.filter((e) => istLnZustaendig(team, e.name)).map((e) => e.name).sort();
+      expect(T.dokumentEmpfaenger(team, STAMMDATEN).map((p) => p.name), JSON.stringify(team.map((e) => e.funktion)))
+        .toEqual(erwartet);
+    }
+  });
+
+  it("Wortlaut 255 · Sakra d'une Schicht, équipière d'une autre : elle est « Sakra der Schicht » pour le document", async () => {
+    const T = await import("../../../lib/dokument/teilen.js");
+    const leute = T.dokumentEmpfaenger([S(0, "Anna Beispiel", "150 SA"), S(0, "Cem Beispiel", "200 ARB"),
+      S(1, "Anna Beispiel", "200 ARB"), S(1, "Cem Beispiel", "200 ARB")], STAMMDATEN);
+    expect(leute.map((p) => [p.name, p.grund, p.schichten])).toEqual([
+      ["Anna Beispiel", "sakra", 2], ["Cem Beispiel", "team", 1],
+    ]);
   });
 
   it("une cloche par personne qui a une fiche, la pièce jointe, un id stable", async () => {
@@ -279,9 +331,34 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
     for (const mot of ["PDF herunterladen", "Drucken", "Per WhatsApp", "In der App senden (2)", "Senden an"]) {
       expect(html, mot).toContain(mot);
     }
-    expect(html, "Cem n'a pas de fiche : nommé, sans case").toContain("ohne Zugang zur App");
-    expect(props.empfaenger.map((p) => p.name), "Berta, l'abgerechnet du mardi, est concernée")
-      .toEqual(["Anna Beispiel", "Berta Beispiel", "Cem Beispiel"]);
+    // Wortlaut 255 : les deux jours ont leur Sakra (Anna le lundi, Berta,
+    // l'abgerechnet du mardi) ; Cem, l'ARB, ne reçoit pas la feuille.
+    expect(props.empfaenger.map((p) => [p.name, p.grund]), "Berta, l'abgerechnet du mardi, est la Sakra du mardi")
+      .toEqual([["Anna Beispiel", "sakra"], ["Berta Beispiel", "sakra"]]);
+    // La section « Senden an » seule : l'aperçu, plus bas, imprime l'annexe
+    // Personal, où Cem figure à bon droit.
+    const senden = html.slice(html.indexOf('data-anker="dokument.empfaenger"'), html.indexOf('data-anker="dokument.offen"'));
+    expect(senden.length, "la section « Senden an » est rendue").toBeGreaterThan(100);
+    expect(senden, "chacun dit pourquoi il est là").toContain("Sakra der Schicht");
+    expect(senden).toContain("Wie beim Leistungsnachweis: an die Sakra jeder Schicht; hat eine Schicht keine Sakra, an ihr ganzes Team.");
+    expect(senden.includes("Cem Beispiel"), "le Helfer n'est plus proposé").toBe(false);
+  });
+
+  it("① bis · Wortlaut 255 — une Sakra sans fiche reste nommée, sans case, et ne se remplace pas par l'équipe", async () => {
+    welt();
+    const dok = await checklisteRangen();
+    lesen([dok]);
+    const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
+    Q.ansicht = null;
+    const ohneBerta = { mitarbeiter: STAMMDATEN.mitarbeiter.filter((m) => m.id !== "ma-berta") };
+    const html = renderToStaticMarkup(createElement(PhaseCSchirme, {
+      ziel: { schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: dok.id },
+      data: { weeks: wochen(), stammdaten: ohneBerta }, drole: "chefin", akteur: "Beispiel Chefin",
+      schreibRechte: null, toast: () => {},
+    }));
+    expect(Q.ansicht.empfaenger.map((p) => [p.name, p.an])).toEqual([["Anna Beispiel", "ma:ma-anna"], ["Berta Beispiel", null]]);
+    expect(html, "nommée, sans case").toContain("ohne Zugang zur App");
+    expect(html).toContain("In der App senden (1)");
   });
 
   it("② un clic sur une version l'OUVRE, et n'en crée aucune", async () => {

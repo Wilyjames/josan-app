@@ -162,9 +162,11 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     const e = entwurf(A10);
     expect(e.sektion).toBe("A");
     expect(e.auftrag).toBe(L.AUFTRAG.JOSAN);
-    expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll, "le SOLL vient du plan").toBe("600 m");
+    // Wortlaut 254 : la ligne EST l'article planifié, et son SOLL la quantité du plan.
+    expect(e.tabellen.a4, "une ligne par article planifié, rien de plus")
+      .toEqual([{ nr: "A.4.1", material: "FA Muster 600", soll: "600 m", ist: null }]);
     const b = [...e.tabellen.b1, ...e.tabellen.b2, ...e.tabellen.b3, ...e.tabellen.b4];
-    expect(b.length, "les seize lignes de B existent toujours").toBe(16);
+    expect(b.length, "les huit lignes de contrôle de B existent toujours, et UNE ligne de matériel").toBe(9);
     expect(b.every((z) => z.entfaellt === true)).toBe(true);
     expect(b.every((z) => ("soll" in z ? z.soll === L.ENTFAELLT && z.ist === L.ENTFAELLT : z.angabe === L.ENTFAELLT))).toBe(true);
   });
@@ -173,9 +175,10 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     const e = entwurf(A20);
     expect(e.sektion).toBe("B");
     expect(e.tabellen.b2.find((z) => z.nr === "B.2.1").angabe).toBe(FREMDFIRMA);
-    expect(e.tabellen.b4.find((z) => z.nr === "B.4.5").soll, "le Sh2 de la maison suit l'Auftrag").toBe("6 Stk");
+    expect(e.tabellen.b4, "le Sh2 de la maison suit l'Auftrag, sur SA ligne")
+      .toEqual([{ nr: "B.4.1", material: "SH2 Scheibe", soll: "6 Stk", ist: null }]);
     const a = [...e.tabellen.a1, ...e.tabellen.a2, ...e.tabellen.a3, ...e.tabellen.a4];
-    expect(a.length, "les treize lignes de A existent toujours").toBe(13);
+    expect(a.length, "les huit lignes de contrôle de A existent toujours, et UNE ligne de matériel").toBe(9);
     expect(a.every((z) => z.entfaellt === true)).toBe(true);
   });
 
@@ -186,10 +189,12 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     expect(e.sektion).toBeNull();
     expect(e.auftrag).toBe(L.AUFTRAG.UNBEKANNT);
     const alle = [...e.tabellen.a4, ...e.tabellen.b4];
+    expect(alle.map((z) => z.nr), "une ligne par section, pas le matériel recopié deux fois").toEqual(["A.4", "B.4"]);
     expect(alle.every((z) => z.soll === null && z.entfaellt !== true), "ni rempli, ni « entfällt » : à compléter").toBe(true);
     const m = e.zuErgaenzen.find((z) => z.feld === "auftrag");
     expect(m.pflicht, "jamais JOSAN par habitude").toBe(true);
     expect(m.grund).toContain("Schicht-Detail");
+    expect(m.grund, "Wortlaut 254 : le motif nomme aussi le Baustellenkasten").toContain("Baustellenkasten");
   });
 
   it("des jours qui se contredisent ne choisissent pas non plus", () => {

@@ -433,6 +433,48 @@ export function eigentumSetzen(z, feld, wert) {
   return n;
 }
 
+// ------------------------------------------------------------
+//  30.09.2026 · Wortlaut 254 — LA MARQUE DU BAUSTELLENKASTEN.
+//
+//  « le eigentum du maßnahme se lit egalement dans le panel du baustelle
+//  (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de
+//  josan ou si c est d une fremdfirma...tu prend tout ces infos la bas ».
+//
+//  `block.eigentum = { massnahme, firma }` : la MÊME règle que celle du jour
+//  — inconnu reste inconnu, jamais « Josan » par habitude —, sur deux champs
+//  seulement. Le Kasten dit à qui est la Maßnahme et quelle firme la porte ;
+//  qui fournit le personnel, le matériel et la prestation se dit au jour. Le
+//  jour, quand il tranche, prime sur le Kasten (`tagEigentum`, checkliste.js).
+//  Ce fichier tient la règle ; l'écran du Kasten la montre, et c'est App.jsx
+//  qui écrit.
+// ------------------------------------------------------------
+
+/** La marque du Kasten, propre, ou `null` quand il n'y a rien à garder : un
+ *  `unbekannt` muet ne s'écrit pas, il dit ce que l'absence dit déjà. */
+export function kastenEigentumNormalisieren(e) {
+  if (!e || typeof e !== "object") return null;
+  const n = {};
+  const m = eigentumWert(e.massnahme);
+  if (txt(e.massnahme) && m !== EIGENTUM_WERT.UNBEKANNT) n.massnahme = m;
+  if (txt(e.firma)) n.firma = txt(e.firma);
+  return Object.keys(n).length ? n : null;
+}
+
+/** Le geste du Kasten, champ par champ. Rend la marque NEUVE (ou `null`),
+ *  jamais en place ; `unbekannt` et une firme vidée EFFACENT — c'est un geste,
+ *  pas une absence. */
+export function kastenEigentumSetzen(e, feld, wert) {
+  if (feld !== "massnahme" && feld !== "firma") throw new Error("Unbekanntes Eigentums-Feld");
+  const n = { ...(kastenEigentumNormalisieren(e) || {}) };
+  if (feld === "firma") {
+    if (txt(wert)) n.firma = txt(wert); else delete n.firma;
+  } else {
+    const w = eigentumWert(wert);
+    if (w === EIGENTUM_WERT.UNBEKANNT) delete n.massnahme; else n.massnahme = w;
+  }
+  return kastenEigentumNormalisieren(n);
+}
+
 /** CONFIRMER UNE CLASSIFICATION, ET DATER LA CONFIRMATION.
  *  Un `vorgeschlagen` est une lecture de machine. Le passer a `bestaetigt`
  *  est un acte humain : il porte son auteur et son heure, et `roh` reste —

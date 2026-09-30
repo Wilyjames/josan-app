@@ -23,7 +23,7 @@
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../woche.js";
 import {
-  CHECKLISTE_VORLAGE, CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, OK_KAESTEN_ANZAHL,
+  CHECKLISTE_VORLAGE, CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, okKaestenAnzahl,
   SEKTION_A, SEKTION_B, MAT_SORTE, PERSONAL_STATUS, ABGLEICH,
   datumsIntervalle, gabaritDatum, gabaritTag, materialSorte, auftragSektion, AUFTRAG, ENTFAELLT,
   sollText, funktionAnzahlMax, personalAnlage, gruppenKaesten, postfachDerGruppe,
@@ -195,9 +195,11 @@ describe("U3 · le matériel : quelle ligne du gabarit, et quelle section", () =
     const b = postfachDerGruppe([w], checklisteGrappen({ weeks: [w] })[0]);
     expect(b.material.length, "le dossier garde les deux lignes — il ne tait pas l'annulation").toBe(2);
     const e = checklisteEntwurf(b, { akte: "AKTE-2026-0003" });
+    // Wortlaut 254 : une ligne par article planifié. Le FA du jour annulé
+    // n'a pas de ligne du tout — il n'était pas dû.
+    expect(e.tabellen.a4.map((z) => z.material),
+      "les 600 m du jour annulé ne sont pas réclamés").toEqual(["SH2 Scheibe"]);
     expect(e.tabellen.a4.find((z) => z.nr === "A.4.1").soll,
-      "les 600 m du jour annulé ne sont pas réclamés").toBeNull();
-    expect(e.tabellen.a4.find((z) => z.nr === "A.4.4").soll,
       "le jour qui a eu lieu, lui, compte").toBe("6 Stk");
     expect(e.tabellen.einsatzdetails.some((d) => String(d.angabe).includes("FA Normal")),
       "et la ligne annulée n'entre pas non plus aux détails").toBe(false);
@@ -307,18 +309,23 @@ describe("U3 · l'annexe Personal", () => {
 describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
   const entwurf = () => checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
 
-  it("les 29 lignes de contrôle existent, et pas une case n'est posée", () => {
+  // 30.09.2026 · Wortlaut 254 — le gabarit imprimait 29 cases quel que soit le
+  // chantier ; le matériel suit désormais le plan. Ce chantier étranger porte
+  // DEUX articles (le FA de la Fremdfirma, le Sh2 de la maison) : B.4 a deux
+  // lignes, A.4 une seule, qui dit « entfällt ». 8 + 1 + 8 + 2 = 19 cases.
+  it("les lignes de contrôle existent, le matériel est celui du plan, et pas une case n'est posée", () => {
     const e = entwurf();
     const lignes = [...e.tabellen.a1, ...e.tabellen.a2, ...e.tabellen.a3, ...e.tabellen.a4,
       ...e.tabellen.b1, ...e.tabellen.b2, ...e.tabellen.b3, ...e.tabellen.b4];
-    expect(lignes.length, "13 en A, 16 en B").toBe(OK_KAESTEN_ANZAHL);
-    expect(OK_KAESTEN_ANZAHL).toBe(29);
+    expect(lignes.length, "8 + 1 en A, 8 + 2 en B").toBe(19);
+    expect(okKaestenAnzahl(e.tabellen), "le compte est celui de CETTE feuille").toBe(19);
+    expect(e.okKaesten).toBe(19);
     // Aucune ligne ne porte de champ `ok` : la case est une COLONNE du
     // gabarit, dessinée vide par le moteur, et jamais une donnée.
     expect(lignes.some((z) => "ok" in z), "aucune ligne ne porte un OK").toBe(false);
     expect(lignes.map((z) => z.nr)).toEqual([
-      ...SEKTION_A.a1, ...SEKTION_A.a2, ...SEKTION_A.a3, ...SEKTION_A.a4,
-      ...SEKTION_B.b1, ...SEKTION_B.b2, ...SEKTION_B.b3, ...SEKTION_B.b4,
+      ...SEKTION_A.a1, ...SEKTION_A.a2, ...SEKTION_A.a3, "A.4",
+      ...SEKTION_B.b1, ...SEKTION_B.b2, ...SEKTION_B.b3, "B.4.1", "B.4.2",
     ]);
   });
 
@@ -333,7 +340,7 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
 
   it("le manque des cases et des signatures est NOMMÉ, pas tu", () => {
     const e = entwurf();
-    expect(e.zuErgaenzen.find((z) => z.feld === "ok").label).toContain("29");
+    expect(e.zuErgaenzen.find((z) => z.feld === "ok").label).toBe("OK-Kästchen (19)");
     expect(e.zuErgaenzen.find((z) => z.feld === "unterschriften").grund)
       .toContain("Die App unterschreibt nicht");
   });
@@ -350,11 +357,15 @@ describe("U3 · le brouillon ne fabrique ni OK, ni signature, ni IST", () => {
 
 // ============================================================
 describe("U3 · la section de l'Auftrag se remplit, l'autre tombe (Wortlaut 246)", () => {
-  it("mesure étrangère : le FA en B.4.1, le Sh2 en B.4.5 — et A dit « entfällt »", () => {
+  it("mesure étrangère : le FA en B.4.1, le Sh2 en B.4.2 — et A dit « entfällt »", () => {
     const e = checklisteEntwurf(bund(), { akte: "AKTE-2026-0001" });
     expect(e.sektion).toBe("B");
-    expect(e.tabellen.b4.find((z) => z.nr === "B.4.1").soll, "600 m de FA").toBe("600 m");
-    expect(e.tabellen.b4.find((z) => z.nr === "B.4.5").soll, "le Sh2 suit l'Auftrag, plus le catalogue").toBe("6 Stk");
+    // Wortlaut 254 : les lignes SONT les articles planifiés, rangés dans
+    // l'ordre des sortes du gabarit (FA avant Sh 2), le SOLL est leur quantité.
+    expect(e.tabellen.b4.map((z) => [z.nr, z.material, z.soll])).toEqual([
+      ["B.4.1", "FA Fremdbau 600", "600 m"],
+      ["B.4.2", "SH2 Scheibe", "6 Stk"],
+    ]);
     expect(e.tabellen.a4.every((z) => z.soll === ENTFAELLT && z.entfaellt === true)).toBe(true);
   });
 

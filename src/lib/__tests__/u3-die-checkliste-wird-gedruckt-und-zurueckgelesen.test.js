@@ -32,7 +32,7 @@ import { messeDokumentPdf, dokumentPdfBytes, dokumentDateiName } from "../dokume
 import { akteKonsolidieren, normAktenRegister } from "../akte.js";
 import {
   postfachDerGruppe, checklisteEntwurf, checklisteGrappen, checklisteGabarit,
-  CHECKLISTE_VORLAGE_VERSION, OK_KAESTEN_ANZAHL,
+  CHECKLISTE_VORLAGE_VERSION, okKaestenAnzahl,
 } from "../checkliste.js";
 
 await import("jspdf");
@@ -130,13 +130,18 @@ describe("U3 chaîne · le PDF se MESURE avant de s'écrire", () => {
     }
   });
 
-  it("la colonne OK ne porte AUCUN texte : 29 cases, 29 cellules muettes", async () => {
-    const { gabarit, dok } = dossier();
+  // 30.09.2026 · Wortlaut 254 — une case par ligne de CETTE feuille : seize
+  // lignes de contrôle, plus une par ligne de matériel (deux articles planifiés
+  // en B, la ligne « entfällt » de A). Le PDF en dessine exactement autant.
+  it("la colonne OK ne porte AUCUN texte : une case muette par ligne de contrôle", async () => {
+    const { gabarit, dok, entwurf } = dossier();
     const plan = await messeDokumentPdf(gabarit, dok);
     const kaesten = plan.bloecke
       .filter((b) => b.art === "tabelleZeile")
       .flatMap((b) => b.zellen.filter((z) => z.kasten));
-    expect(kaesten.length, "13 en A + 16 en B").toBe(OK_KAESTEN_ANZAHL);
+    expect(entwurf.okKaesten, "16 + 1 en A + 2 en B").toBe(19);
+    expect(kaesten.length, "le PDF dessine les cases de SES lignes").toBe(okKaestenAnzahl(dok.tabellen));
+    expect(kaesten.length).toBe(entwurf.okKaesten);
     expect(kaesten.every((z) => z.text === "" && !z.unbekannt),
       "une case ne dit ni « zu ergänzen » ni « OK »").toBe(true);
   });
@@ -174,8 +179,10 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
       "Funktion", "Mitarbeiter", "Uhrzeit", "Anz.", "Status", "Bezug", "Datum"]) {
       expect(lu.items, c).toContain(c);
     }
-    // Les numéros de ligne officiels, des deux bouts.
-    for (const nr of ["A.1.1", "A.4.5", "B.1.1", "B.4.8"]) expect(lu.items, nr).toContain(nr);
+    // Les numéros de ligne officiels, des deux bouts — et ceux du matériel,
+    // qui suivent le plan (Wortlaut 254) : la ligne unique de A, les deux de B.
+    for (const nr of ["A.1.1", "A.4", "B.1.1", "B.4.1", "B.4.2"]) expect(lu.items, nr).toContain(nr);
+    expect(lu.items, "plus aucune ligne imprimée d'avance").not.toContain("B.4.8");
   });
 
   it("l'en-tête porte l'AKTE, la période et le donneur d'ordre — pas un exemple", async () => {
@@ -222,7 +229,11 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
   it("la section de l'Auftrag porte le plan : le FA et le Sh2 en B, A « entfällt »", async () => {
     const { gabarit, dok } = dossier();
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
-    expect(lu.items, "le Sh2 sur la ligne « Sh 2 » de la section B").toContain("Sh 2");
+    // Wortlaut 254 : la ligne porte le NOM de l'article planifié, pas un
+    // intitulé imprimé d'avance.
+    expect(lu.items, "le Sh2 sur SA ligne, sous son nom du plan").toContain("SH2 Scheibe");
+    expect(lu.items, "le FA du tiers, sous son nom du plan").toContain("FA Fremdbau 600");
+    expect(lu.items, "l'ancien intitulé fixe a disparu").not.toContain("Sh 2");
     expect(lu.items).toContain("6 Stk");
     expect(lu.items, "la section qui tombe le dit sur la feuille").toContain("entfällt");
     expect(lu.items, "les 600 m de FA du tiers").toContain("600 m");

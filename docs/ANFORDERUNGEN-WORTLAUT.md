@@ -5733,3 +5733,67 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    se consigne plus. « Als gesendet markieren », qui déclare partie hors de
    l'app une pièce que l'app n'a pas vue partir, reste un changement d'état à
    la main, sous « dateien ».]
+
+« on peut unterschreiben sur l app egalement nor? » (30.09.2026 07h08, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+
+« la liste du materiel varie..elle n est pas fixe..il s agit du materiel qui a ete planifier pour le chantier » (30.09.2026 07h10, Wilfrid, CEO)
+
+« le personnel c est le personnel qui travaillesur ce bustelle pendant le einsatzzeitraum » (30.09.2026 07h11, Wilfrid, CEO)
+
+« Betra
+Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht dieser A-Nummer eingetragen. je t ai dit que on doit pouvoir eintragen le betra dans le panel schichtsdetail. et  c est ce betra qui ressort ici » (30.09.2026 07h12, Wilfrid, CEO, en citant la liste « zu ergänzen » de la Checkliste)
+
+« le sipla  c est pareil..il doit pouvoir etre eingetragen dans le panel schicht detail » (30.09.2026 07h12, Wilfrid, CEO)
+
+« les sollwert sont les numero (nombre de materiel plannifier) » (30.09.2026 07h13, Wilfrid, CEO)
+
+« le eigentum du maßnahme se lit egalement dans le panel du baustelle (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de josan ou si c est d une fremdfirma...tu prend tout ces infos la bas » (30.09.2026 07h14, Wilfrid, CEO)
+
+[→ (254) LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI
+   EST L'AUFTRAG. ① Signer dans l'app est une QUESTION, pas un ordre. L'app
+   ne signe pas et ne coche aucune case (clause 223) ; une signature tracée,
+   horodatée, par la personne connectée, serait une fonction neuve. Elle est
+   posée à Wilfrid (quels documents, quels signataires) ; en attendant, rien
+   n'est signé ni coché à la place de quelqu'un. ② et ⑥ Le matériel de la
+   Checkliste n'a plus de lignes imprimées d'avance : A.4 et B.4 portent une
+   ligne par article planifié pour la A-Nummer sur son Einsatzzeitraum, sous
+   son nom du plan, numérotée à la suite (A.4.1, A.4.2…), et son SOLL est la
+   quantité planifiée, unité par unité. Un article sans quantité reste « zu
+   ergänzen », un jour annulé ne compte pas, une table sans article dit
+   qu'aucun matériel n'est planifié. Le nombre de cases OK suit les lignes de
+   la feuille. ③ Le personnel est celui qui travaille sur cette Baustelle
+   pendant l'Einsatzzeitraum : l'annexe Personal lit les Schichten de la
+   A-Nummer, sous le nom « abgerechnet als » (clause 245), et A.2.1 en donne
+   les fonctions au maximum d'un jour. ④ et ⑤ Betra et SiPla se saisissent
+   dans le Schicht-Detail, section « Art der Arbeit », champs « Betra » et
+   « SiPla » (clause 247) ; la Checkliste les reprend pour tous les jours de
+   la A-Nummer, et le motif de la liste « zu ergänzen » dit désormais où et
+   dans quel champ. ⑦ L'Eigentum der Maßnahme se pose aussi au
+   Baustellenkasten du Wochenplan, pour tout le chantier : Josan, Fremdfirma
+   ou unbekannt, et la firme. Pour chaque jour, le Schicht-Detail prime quand
+   il tranche, sinon le Kasten parle ; deux jours qui se contredisent restent
+   « gemischt ». La Checkliste choisit sa section, A ou B, par ce résultat.]
+
+« on doit juste senden au sakra du schicht ou a qui de droit..comme pour les leistungsnachweis » (30.09.2026 07h27, Wilfrid, CEO, dans la fenêtre de la Checkliste, sur la liste « Senden an » d'un document)
+
+[→ (255) UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME
+   LE LEISTUNGSNACHWEIS. La liste « Senden an » proposait toute l'équipe du
+   chantier. Elle applique désormais, Schicht par Schicht, la règle de
+   responsabilité du Leistungsnachweis (24.07, n°94) : les Sakras de la
+   Schicht, tous, BÜP et HBÜP compris ; une Schicht sans Sakra fait répondre
+   toute son équipe. Chaque personne proposée dit pourquoi elle l'est
+   (« Sakra der Schicht » ou « Team ohne Sakra ») ; les cases restent à
+   décocher, et une personne sans fiche reste nommée sans case. La règle vaut
+   pour tout document préparé par l'app : la Checkliste et la
+   Baustellenkontrolle la lisent déjà, la LNW-Vorbereitung la prendra de la
+   même fonction.]
+
+« PERSONAL-ANLAGE
+doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronologik.. » (30.09.2026 07h30, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+
+[→ (256) L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les
+   personnes qui ont travaillé sur les Schichten de la Checkliste, sous le
+   nom « abgerechnet als », et se range par le premier jour de chaque ligne,
+   puis par l'heure de début, la fonction et le nom : l'ordre dans lequel le
+   chantier a vu arriver ses gens. Elle se rangeait par nom. Une ligne garde
+   ses intervalles de dates compressés, comme les fiches réelles.]

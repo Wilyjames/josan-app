@@ -47,7 +47,7 @@ import { tt } from "../../../i18n.js";
 import { ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import {
   CHECKLISTE_VORLAGE_VERSION, CHECKLISTE_QUELLE, CHECKLISTE_VERSIONSKONFLIKT,
-  OK_KAESTEN_ANZAHL, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
+  KEIN_MATERIAL_GEPLANT, ABGLEICH, PERSONAL_STATUS, ENTFAELLT, AUFTRAG,
   postfachDerGruppe, checklisteEntwurf, checklisteAbgleich, gabaritDatum,
 } from "../../../lib/checkliste.js";
 // La borne du téléphone est celle de la maison (430 px, charte 4B point 3) et
@@ -85,10 +85,12 @@ const AUFTRAG_TEXT = {
   unbekannt: "Eigentum der Maßnahme unbekannt",
   gemischt: "Eigentum der Maßnahme widersprüchlich",
 };
+// 30.09.2026 · Wortlaut 254 — la marque se pose aussi au Baustellenkasten du
+// Wochenplan, pour tout le chantier : le bandeau dit les deux endroits.
 const AUFTRAG_HINWEIS = {
   josan: "Abschnitt A wird aus dem Wochenplan ausgefüllt; Abschnitt B entfällt.",
   fremd: "Abschnitt B wird aus dem Wochenplan ausgefüllt; Abschnitt A entfällt.",
-  unbekannt: "Im Schicht-Detail festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist — erst dann füllt die Checkliste Abschnitt A oder B.",
+  unbekannt: "Im Baustellenkasten des Wochenplans (für die ganze Baustelle) oder im Schicht-Detail (für einen Tag) festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist — erst dann füllt die Checkliste Abschnitt A oder B.",
   gemischt: "An einigen Tagen dieser A-Nummer ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma — im Schicht-Detail auflösen.",
 };
 const STATUS_CHIP = {
@@ -117,8 +119,21 @@ function Wert({ v, fett = false }) {
 }
 
 /** Un tableau de lignes de contrôle. La colonne OK est une colonne de CASES,
- *  dessinées VIDES — comme sur le papier. Rien ne les coche. */
-function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false }) {
+ *  dessinées VIDES — comme sur le papier. Rien ne les coche.
+ *
+ *  30.09.2026 · Wortlaut 254 — le matériel varie avec le plan, et une table
+ *  peut donc n'avoir aucune ligne. Elle ne s'affiche pas en en-tête muet : elle
+ *  dit pourquoi elle est vide (`leer`), avec la même phrase que la liste
+ *  « zu ergänzen ». */
+function Kontrolltabelle({ titel, zeilen, wertLabel, mitSollIst = false, leer = "" }) {
+  if (!zeilen.length) {
+    return (
+      <div className="ckl-block">
+        <h4 className="ckl-h4">{tt(titel)}</h4>
+        <div className="ckl-hinweis">{tt(leer || KEIN_MATERIAL_GEPLANT)}</div>
+      </div>
+    );
+  }
   return (
     <div className="ckl-block">
       <h4 className="ckl-h4">{tt(titel)}</h4>
@@ -324,13 +339,14 @@ export default function Checkliste({
         )}
         {!entwurf.sektion && (
           <div className="ckl-hinweis ckl-warn">
-            {tt("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Schicht-Detail festgelegt ist.")}
+            {tt("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten oder im Schicht-Detail festgelegt ist.")}
           </div>
         )}
         <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe" />
         <Kontrolltabelle titel="A.2 Personal" zeilen={entwurf.tabellen.a2} wertLabel="Angabe" />
         <Kontrolltabelle titel="A.3 Dokumentation" zeilen={entwurf.tabellen.a3} wertLabel="Nr. / Stand" />
-        <Kontrolltabelle titel="A.4 Material" zeilen={entwurf.tabellen.a4} mitSollIst />
+        {/* Une ligne par article planifié, son SOLL = la quantité du plan (Wortlaut 254). */}
+        <Kontrolltabelle titel="A.4 Material" zeilen={entwurf.tabellen.a4} mitSollIst leer={KEIN_MATERIAL_GEPLANT} />
       </div>
 
       {/* ---------------- SECTION B ---------------- */}
@@ -341,13 +357,13 @@ export default function Checkliste({
         )}
         {!entwurf.sektion && (
           <div className="ckl-hinweis ckl-warn">
-            {tt("Abschnitt B bleibt offen, bis das Eigentum der Maßnahme im Schicht-Detail festgelegt ist.")}
+            {tt("Abschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten oder im Schicht-Detail festgelegt ist.")}
           </div>
         )}
         <Kontrolltabelle titel="B.1 Leistungsumfang" zeilen={entwurf.tabellen.b1} wertLabel="Angabe" />
         <Kontrolltabelle titel="B.2 Personal" zeilen={entwurf.tabellen.b2} wertLabel="Angabe" />
         <Kontrolltabelle titel="B.3 Dokumentation" zeilen={entwurf.tabellen.b3} wertLabel="Nr. / Stand" />
-        <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst />
+        <Kontrolltabelle titel="B.4 Material" zeilen={entwurf.tabellen.b4} mitSollIst leer={KEIN_MATERIAL_GEPLANT} />
       </div>
 
       {/* POURQUOI « IST » EST VIDE — dit une fois, clairement, à l'écran. */}
@@ -355,7 +371,8 @@ export default function Checkliste({
         {tt("Die Spalte IST bleibt leer: sie kommt aus dem bestätigten Verbrauch (Update 12), den es noch nicht gibt. Eine Lagerausgabe ist kein Verbrauch.")}
       </div>
       <div className="ckl-hinweis">
-        {`${tt("Kein OK-Kästchen wird von der App gesetzt.")} (${OK_KAESTEN_ANZAHL}) `}
+        {/* Le compte de CETTE feuille : ses lignes de matériel suivent le plan. */}
+        {`${tt("Kein OK-Kästchen wird von der App gesetzt.")} (${entwurf.okKaesten}) `}
         {tt("OK bezeugt eine Prüfung vor Ort; die Unterschriftsfelder bleiben leer, auch der Name.")}
       </div>
 
