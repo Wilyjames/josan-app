@@ -9902,6 +9902,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    (Au telephone la marge retombe a zero : voir la media query en fin de
    bloc, ou les sept boutons passent en colonne.) */
 .iv-ignorieren{margin-inline-start:auto}
+
+/* ===================================================================
    == ANKER-P3-COQUE == LA COQUE : BARRE LATERALE, PIED, GROUPES,
    BARRE MOBILE, EN-TETES D ECRAN, COMPTEURS, RECHERCHE, CLOCHES.
    29.09.2026 — clause 228 du Wortlaut, sections 4A et 4C du concept.
@@ -10201,6 +10203,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ===================================================================
    == ANKER-Z5-BUEROKALENDER == LE MOIS DU BUREAU, UNE CASE PAR JOUR
    29.09.2026 — clause 227 du Wortlaut (update 17 bis), section 4C.
 
@@ -11132,6 +11136,16 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
 }
 /* ---- fin ANKER-D5-MAPPE ---- */
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ----
+   30.09.2026 · P5 — CETTE OUVERTURE AVAIT DISPARU A LA FUSION. L union de
+   deux etats a garde le CONTENU de la ronde et son accolade fermante, et
+   perdu son @media : les regles de telephone de P1 s appliquaient donc a
+   TOUTE largeur, et l accolade en trop cassait la feuille au premier
+   parseur. node --check ne voit rien — c est le troisieme piege du
+   gabarit, apres l accent grave et le texte pose hors commentaire. ---- */
+@media(max-width:430px){
  /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
     du panneau en dessous et pleine largeur, au pouce.
     LE margin-left:0 N AGIT PAS ENCORE, ET C EST DIT. Le lien porte un
@@ -11189,6 +11203,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .iv-telefon .iv-ignorieren{margin-inline-start:0}
 }
 /* ---- fin ANKER-P1-SCHIRME ---- */
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. (Meme perte de fusion
+        que la ronde ci-dessus, meme reparation.) ---- */
+@media(max-width:430px){
  /* Le titre de groupe devient une vraie cible : c est lui qui ouvre et
     ferme, et il se vise au pouce comme le reste. */
  .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:var(--tap);

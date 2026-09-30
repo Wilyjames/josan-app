@@ -239,11 +239,19 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
   const debut = APP.indexOf("const NAVG=[");
   const NAVG = APP.slice(debut, APP.indexOf("// Multi-profils par compte", debut));
 
-  it("les quinze groupes et les soixante-deux entrées sont toujours là", () => {
+  // 30.09.2026 · P5 — LE COMPTE MONTE À 63, ET C'EST UN AJOUT DÉCLARÉ.
+  // D5 a posé l'écran « Entscheidungen » (la file unique, clause 219 règle
+  // ①). La règle n°60 dit qu'aucune entrée ne DISPARAÎT ni ne change de nom ;
+  // elle n'interdit pas d'en ajouter une. Le banc mesure donc les deux sens :
+  // le compte exact, ET l'ajout nommé — sans quoi un retrait compensé par un
+  // ajout passerait sans bruit.
+  it("les quinze groupes et les soixante-trois entrées sont toujours là", () => {
     const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
     expect(groupes.length).toBe(15);
     const entrees = NAVG.match(/\["[a-z0-9]+","[^"]+",I\.[a-z]+\]/g) || [];
-    expect(entrees.length).toBe(62);
+    expect(entrees.length).toBe(63);
+    // La soixante-troisième, nommée : la file unique de D5.
+    expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
   });
 
   it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {
@@ -255,18 +263,29 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     expect(NAVG).toContain('["datencenter","Datencenter"');
   });
 
+  // 30.09.2026 · P5 — LA FORME A CHANGÉ, LA SOURCE NON. `badge(id)` était
+  // une chaîne de ternaires `id==="x"&&…` ; D5 l'a remplacée par la table
+  // `altZaehler`, que `menueZaehler` lit. Ce que ce banc mesurait — « le
+  // chiffre vient d'une source mesurable, pas d'une déduction » — se mesure
+  // exactement pareil sur la table. Ce n'est pas un assouplissement : les
+  // deux CALCULS eux-mêmes (`offenePflicht`, `lnwTyp`) sont toujours exigés
+  // mot pour mot, et c'est eux qui portent la mesure.
   it("les deux compteurs neufs lisent une source MESURABLE, pas une déduction", () => {
     // `postfach` : ce que le document déclare lui-même comme obligatoire et
     // manquant. `stamm` : le client dont le LNW-Typ n'est pas réglé.
-    expect(APP).toMatch(/id==="postfach"&&dokOffen>0\?dokOffen/);
-    expect(APP).toMatch(/id==="stamm"&&kundenOffen>0\?kundenOffen/);
+    expect(APP).toMatch(/postfach:dokOffen/);
+    expect(APP).toMatch(/stamm:kundenOffen/);
     expect(APP).toMatch(/offenePflicht\(d\)\.length>0/);
     expect(APP).toMatch(/!norm\|\|!norm\.lnwTyp/);
   });
 
   it("les cinq badges d'avant sont intacts — aucun n'a été remplacé", () => {
-    for (const id of ["antr", "msgs", "ln", "unbest", "fuel"]) {
-      expect(APP, id).toMatch(new RegExp(`id==="${id}"&&`));
+    // Les cinq sources d'avant sont rangées telles quelles dans la table, et
+    // le banc les y lit avec LEUR variable : `msgs:unread` ne peut pas passer
+    // pour `msgs:0`. Une entrée retirée de la table rougit ici.
+    const quelle = { antr: "openA", msgs: "unread", ln: "lnOffen", unbest: "ubBadge", fuel: "kfBadge" };
+    for (const [id, v] of Object.entries(quelle)) {
+      expect(APP, id).toMatch(new RegExp(`${id}:${v}\\b`));
     }
   });
 });
