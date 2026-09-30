@@ -5797,3 +5797,25 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    puis par l'heure de début, la fonction et le nom : l'ordre dans lequel le
    chantier a vu arriver ses gens. Elle se rangeait par nom. Une ligne garde
    ses intervalles de dates compressés, comme les fiches réelles.]
+
+« pour le type des leistungsnachweis .. quand c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour l instant » (30.09.2026, 07h54, Wilfrid, CEO, dans la fenêtre voisine, qui m'a transmis ses mots ; « synchronise toi avec l autre fenetre..parcek c est son travail »)
+
+[→ (257) LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT
+   PARMI LES TROIS. Un chantier InfraGO produit le Leistungsnachweis InfraGO,
+   un chantier FWD le Leistungsnachweis FWD, un chantier FSG le
+   Leistungsnachweis FSG (le gabarit FWD au nom de FSG GmbH, clause 230).
+   Pour tout autre Kunde, le planificateur choisit parmi ces trois gabarits,
+   et seulement ces trois « pour l'instant » : plus de type « andere » ni
+   « manuell » à choisir. Le nom du Kunde décide donc du gabarit, ce qui
+   remplace la règle inverse écrite dans kunden.js.]
+
+« ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Wilfrid, CEO, même fenêtre)
+
+« oui les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et tellechrgeable en pdf » (30.09.2026, 07h56, Wilfrid, CEO, même fenêtre, en précision de ce qui précède)
+
+[→ (258) TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE
+   TÉLÉCHARGÉ. Leistungsnachweis, Checkliste, Baustellenkontrolle : un aperçu
+   du VRAI PDF (celui qui sera téléchargé ou envoyé, clause 248), ouvert dans
+   l'appareil sans rien écrire, avant le bouton de téléchargement ; l'aperçu
+   HTML ne suffit pas. Précision de 07h56 : une LNW-Vorbereitung déposée
+   s'OUVRE dans l'app (en PDF) et se télécharge en PDF.]
