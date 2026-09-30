@@ -15,6 +15,8 @@
 //  précis : il prouve que la pièce a quitté l'app par le geste de quelqu'un.
 // ============================================================
 
+import { pdfjsLaden } from "../pdfjsLaden.js";
+
 /** La pièce `{ name, type, data }` (data URL) rendue en `Blob`. */
 async function alsBlob(datei) {
   if (!datei || !datei.data) throw new Error("Keine PDF-Datei erzeugt");
@@ -104,9 +106,9 @@ export function pdfOctets(datei) {
  */
 export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
   const octets = pdfOctets(datei);
-  const pdfjs = await import("pdfjs-dist");
-  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
-  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  // Le worker se pose par la règle de la maison : en développement, le `?url`
+  // de Vite 8 ne rend pas d'adresse (mesuré au navigateur, lib/pdfjsLaden.js).
+  const pdfjs = await pdfjsLaden();
   // pdf.js 6 libère par la TÂCHE de chargement, pas par le document : c'est
   // elle qui tient le worker (mesuré au banc : `doc.destroy` n'existe plus).
   const aufgabe = pdfjs.getDocument({ data: octets });
@@ -120,7 +122,12 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(vp.width);
       canvas.height = Math.round(vp.height);
-      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas }).promise;
+      // `intent: "print"` : la feuille telle qu'elle s'imprime, et une peinture
+      // qui ne s'arrête pas quand l'onglet passe derrière. En « display »,
+      // pdf.js peint par requestAnimationFrame (`useRequestAnimationFrame:
+      // !intentPrint`), que le navigateur suspend dans un onglet caché —
+      // mesuré au navigateur : l'aperçu restait figé sur « malt ».
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas, intent: "print" }).promise;
       seiten.push({ nr, bild: canvas.toDataURL("image/png"), breite: canvas.width, hoehe: canvas.height });
     }
   } finally {

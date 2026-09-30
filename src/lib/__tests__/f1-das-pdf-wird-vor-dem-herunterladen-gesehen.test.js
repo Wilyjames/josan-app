@@ -32,7 +32,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { emptyBlock } from "../woche.js";
 
-const Q = vi.hoisted(() => ({ gelesen: [], viewports: [] }));
+const Q = vi.hoisted(() => ({ gelesen: [], viewports: [], absichten: [] }));
 
 // pdf.js, la VRAIE bibliothèque (build legacy, celle que node sait lire) :
 // seule la peinture est doublée, parce qu'il n'y a pas de canvas hors
@@ -53,7 +53,7 @@ vi.mock("pdfjs-dist", async () => {
             const page = await doc.getPage(n);
             return {
               getViewport: (o) => { const v = page.getViewport(o); Q.viewports.push(Math.round(v.width)); return v; },
-              render: () => ({ promise: Promise.resolve() }),
+              render: (o) => { Q.absichten.push(o && o.intent); return { promise: Promise.resolve() }; },
             };
           },
         })),
@@ -70,7 +70,7 @@ await import("../../modules/dateien/components/DokumentAnsicht.jsx");
 
 const G = await import("../dokument/geraet.js");
 
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); Q.gelesen = []; Q.viewports = []; Q.befreit = 0; });
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); Q.gelesen = []; Q.viewports = []; Q.absichten = []; Q.befreit = 0; });
 
 /** Une vraie Checkliste, de la grappe au document. */
 async function checkliste() {
@@ -158,6 +158,9 @@ describe("CHAÎNE · Wortlaut 258 — la pièce du vrai moteur, lue par pdf.js, 
     expect(Q.viewports.filter((w) => w === 900).length, "chaque page peinte à la largeur demandée").toBe(r.anzahl);
     expect(A.heruntergeladen, "voir ne télécharge rien").toEqual([]);
     expect(Q.befreit, "la tâche de pdf.js est libérée : le worker ne reste pas").toBe(1);
+    // Mesuré au navigateur : en « display », pdf.js peint par
+    // requestAnimationFrame, suspendu dans un onglet caché — l'aperçu restait figé.
+    expect(Q.absichten, "chaque page peinte pour l'impression, jamais suspendue").toEqual(Array(r.anzahl).fill("print"));
   });
 
   it("« Diese Datei herunterladen » descend la pièce VUE — mêmes octets, même nom", async () => {
