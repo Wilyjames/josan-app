@@ -442,6 +442,10 @@ const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/Krafts
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
+// 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — l'hôte du document chez le
+// Mitarbeiter. À la demande : il tire DokumentAnsicht, jspdf et le pad ; il n'a
+// rien à faire dans le démarrage du téléphone.
+const MaDokument=faul(()=>import("../components/MaDokument.jsx"));
 const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
 const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx"));
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
@@ -15695,6 +15699,17 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // n°322 : la vue MITARBEITER compare déjà ses Einsätze par `gleicherName`
   // (l. 9004) ; son propre dossier, lui, se cherchait à l'octet près.
   const me=maByName(data.stammdaten,name);
+  // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LES DOCUMENTS DE LA JOURNÉE.
+  // `undefined` = PAS ENCORE LU ; `[]` = lu et vide. La distinction voyage
+  // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
+  // eu lieu est un inconnu montré comme un fait (n°450).
+  const maDokQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
+  const maDokumente=maDokQ.data===undefined?null:(maDokQ.data||[]);
+  // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
+  // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
+  const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);
+  // Le document ouvert depuis la Mappe. `null` = la Mappe est à l'écran.
+  const[maDokId,setMaDokId]=useState(null);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
   const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
@@ -15996,15 +16011,28 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           signer, déposer, répondre — restent aux onglets qui les portent, et
           la Mappe y envoie par `onGehZu`. C'est le même `setTab` que la
           cloche emploie déjà. */}
-      {tab==="heute"&&<SakraMappe name={name}
+      {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
         mappe={sakraMappe(data,name,{jetzt:new Date(),lnState,
-          materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name)})}
+          materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),
+          dokumente:maDokumente,person:maPerson})}
+        onDokument={setMaDokId}
         onGehZu={(z)=>{if(!z)return;if(z.tab)setTab(z.tab);
           if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
+      {/* 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LE DOCUMENT OUVERT PREND LA
+          PLACE DE LA MAPPE. Sur un téléphone, deux écrans empilés font deux
+          défilements et un pad qu'on perd de vue : la Mappe se retire pendant
+          qu'on signe, et revient par « Schließen ».
+          `ma-dokument-tor` est la PORTE que le registre des écrans vise
+          (scripts/v10/register-schirme-p5.mjs) : sans elle, ma-dokument
+          n'entre pas au registre. */}
+      {tab==="heute"&&maDokId&&<div data-anker="ma-dokument-tor">
+        <MaDokument id={maDokId} dokumente={maDokumente} data={data} person={maPerson}
+          nurLesen={nurLesen} toast={toast}
+          onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
-      {tab==="heute"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
+      {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaGrosseWarnung data={data} name={name} me={me}/>}
       {tab==="plan"&&<MaPlan data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgs} setMsgs={setMsgs}

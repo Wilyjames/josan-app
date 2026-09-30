@@ -2234,6 +2234,77 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ma-dokument",
+   "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+   "geboren": "2026-09-30",
+   "klausel": "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+   "phase": "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+   "datei": "src/components/MaDokument.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+     "sicht": "ma",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-dokument-tor"
+     ]
+    }
+   ],
+   "anker": [
+    "ma-dokument",
+    "ma-dokument-zurueck",
+    "ma-dokument-ungelesen",
+    "ma-dokument-weg",
+    "ma-dokument-ohne-vorlage"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "mad-r1",
+     "titel": "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+     "gesten": [
+      "En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."
+     ],
+     "lesen": [
+      "ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."
+     ]
+    },
+    {
+     "id": "mad-r2",
+     "titel": "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+     "gesten": [
+      "Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."
+     ],
+     "lesen": [
+      "Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."
+     ]
+    },
+    {
+     "id": "mad-r3",
+     "titel": "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+     "gesten": [
+      "Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."
+     ],
+     "lesen": [
+      "Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
+     ]
+    },
+    {
+     "id": "mad-r4",
+     "titel": "Trois manques, trois phrases — et jamais un panneau vide",
+     "gesten": [
+      "Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."
+     ],
+     "lesen": [
+      "ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."
+     ]
+    }
+   ]
   }
  ],
  "gemeinsameWirtAnker": [
