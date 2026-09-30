@@ -790,7 +790,13 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     const gabarit = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
     const corps = gabarit.slice(gabarit.indexOf("export const css=")).replace(/\/\*[\s\S]*?\*\//g, "");
     expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1765);
-    expect((nu.match(/!important/g) || []).length, "!important").toBe(105);
+    // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103, et
+    // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
+    // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
+    // descend ne s'assouplit pas : il interdit deux `!important` de plus que
+    // la veille. Il est remesuré ici plutôt que promis, parce qu'un plafond
+    // que personne ne remesure monte tout seul.
+    expect((nu.match(/!important/g) || []).length, "!important").toBe(103);
     expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(182);
   });
 

@@ -590,11 +590,16 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
     }
   });
 
-  it("les deux regles qui ATTENDENT l integrateur sont declarees, et elles ne changent rien d ici la", () => {
-    // Elles ne sont pas mortes : elles sont ecrites d avance pour que le
-    // geste demande a l integrateur soit une ligne, pas un deplacement.
-    // Le rapport les nomme toutes les deux, et ce cas dit exactement ce
-    // qu elles valent aujourd hui — ni plus, ni moins.
+  // 30.09.2026 · P5 — L INTEGRATEUR A AGI, ET LE CAS CHANGE DE SENS.
+  // P1 avait ecrit ces deux regles d avance et mesure qu elles ne valaient
+  // RIEN tant que le JSX ne bougeait pas : la table de Material n etait pas
+  // une `.tbl` et n avait aucune classe `num`, et le lien de la bande portait
+  // `style={{marginLeft:"auto"}}` en ligne, qui bat toute regle de feuille
+  // qui ne crie pas. Les deux gestes sont faits (rapport P1, points C3 et
+  // C4). Le cas ne mesure donc plus « elles ne changent rien » mais
+  // « elles agissent » — et il garde son ecart temoin, sans quoi il ne
+  // dirait plus s il mesure quelque chose.
+  it("les deux regles que P1 attendait AGISSENT : le JSX a ete change", () => {
     for (const t of THEMEN) {
       // 1 · l en-tete numerique de la table de Material, qui n est pas .tbl.
       for (const balise of ["td", "th"]) {
@@ -602,21 +607,36 @@ describe("UNIT · ecrans 4 et 5 — Material, ses Box, et la table des Kombinati
         expect(R.wert(m, "text-align", t), balise).toBe("right");
         expect(R.durch(m, "text-align")).toContain("k2-mat");
       }
-      // …et sans la classe, l en-tete reste bien a gauche : c est l ecart
-      // qu on repare, et il est encore la tant que l integrateur n a pas agi.
+      // …et sans la classe, l en-tete reste bien a gauche : c est L ECART que
+      // la classe `num` repare, et c est le temoin de l instrument — sans lui
+      // un resolveur qui rendrait « right » partout serait vert pour rien.
       const sans = messen(t, 1280, el("table", ["k2-team", "k2-mat"]), el("th", []));
       expect(R.wert(sans, "text-align", t)).toBe("left");
-      // 2 · la marge du lien de la bande, qu un style en ligne porte encore.
+      // 2 · la marge du lien de la bande, que la feuille gouverne desormais
+      // seule : a droite au bureau, a zero et pleine largeur au pouce.
       const l = messen(t, 1280, el("div", ["k2-strip", "k2-zusatz"]), el("button", ["linkbtn"]));
       expect(R.wert(l, "margin-left", t)).toBe("auto");
       const tel = messen(t, 375, el("div", ["k2-strip", "k2-zusatz"]), el("button", ["linkbtn"]));
       expect(R.px(tel, "margin-left", t)).toBe(0);
     }
-    // Le JSX porte bien ce style en ligne : c est ce qui rend la premiere
-    // regle inoperante aujourd hui, et c est une mesure, pas une supposition.
     const app = lire("legacy/App.jsx");
     const i = app.indexOf('className="k2-strip k2-zusatz"');
-    expect(app.slice(i, i + 1800)).toContain('style={{marginLeft:"auto"}}');
+    const bande = app.slice(i, i + 1800);
+    // LE STYLE EN LIGNE EST PARTI. Tant qu il etait la, la regle de telephone
+    // n avait aucun effet : un style en ligne l emporte sur toute regle de
+    // feuille qui ne crie pas, et ce bloc ne crie jamais.
+    expect(bande, "le style en ligne est revenu : la regle de telephone redevient muette")
+      .not.toContain('style={{marginLeft:"auto"}}');
+    // …et la bande porte son ancre, sans quoi la recette du registre viserait
+    // un nom de classe au lieu d un point nomme (clause 232).
+    expect(bande).toContain('data-anker="wochenplan.zelle.zusatz"');
+    expect(bande).toContain('data-anker="wochenplan.zelle.zusatz.detail"');
+    // La table de Material porte bien ses trois colonnes de nombres.
+    const j = app.indexOf('className="k2-team k2-mat"');
+    const mat = app.slice(j, j + 2600);
+    expect(mat).toContain('<th className="num">{tt("Menge")}</th>');
+    expect(mat).toContain('<th className="num">{tt("Einheit")}</th>');
+    expect(mat).toContain('<th className="num">{tt("Box")}</th>');
   });
 
   it("la legende de la position prend sa ligne et sa taille — elle etait collee a la valeur", () => {
@@ -810,7 +830,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     expect(APP).toContain('className="k2-team k2-mat"');
     expect(APP).toContain('className="k2-in cell mat-mg"');
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 3600);
+    const bloc = APP.slice(i, i + 5200);
     expect(bloc).toContain('boxWort:tt("Box")');
     expect(bloc).toContain('className="fns"');
     expect(bloc).toContain('className="edp-del"');
@@ -818,7 +838,7 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
 
   it("la Box reste vide hors ATWS — un zero grise serait un fait invente (n 450)", () => {
     const i = APP.indexOf('className="k2-team k2-mat"');
-    const bloc = APP.slice(i, i + 3600);
+    const bloc = APP.slice(i, i + 5200);
     // Le champ n EXISTE que pour un ATWS, et l alternative est null : ni un
     // zero grise, ni un tiret. Une absence est une question, pas un fait.
     const j = bloc.indexOf("istAtws(m)?<input");
@@ -855,7 +875,11 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
       const i = APP.indexOf(ancre);
       expect(i, ancre + " n est plus monte").toBeGreaterThan(-1);
       // Les deux vivent sous .modal-bg > .modal.modal-weit > .modal-b.
-      const avant = APP.slice(Math.max(0, i - 700), i);
+      // 30.09.2026 · P5 : la fenetre passe de 700 a 2000 caracteres. Elle ne
+      // mesurait pas une distance, elle cherchait trois enveloppes ; le
+      // commentaire qui explique le « ||[] » retire (point C1 du rapport P1)
+      // les avait poussees dehors, et le cas rougissait pour du texte.
+      const avant = APP.slice(Math.max(0, i - 2000), i);
       expect(avant, ancre).toContain('className="modal-bg');
       expect(avant, ancre).toContain('className="modal modal-weit"');
       expect(avant, ancre).toContain('className="modal-b"');

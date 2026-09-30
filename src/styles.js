@@ -9580,6 +9580,54 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding-bottom:calc(var(--sp-5) + var(--sicher-unten));
  padding-left:calc(var(--sp-3) + var(--sicher-links));
  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:430px){
+ /* La carte respire moins, mais elle respire — et l en-tete collant
+    suit le MEME rembourrage, sinon son fond ne couvre plus la carte. */
+ .akt,.dka,.ckl,.kvb,.kst,.lnwv{padding:var(--sp-3);border-radius:var(--r-s);gap:var(--sp-3)}
+ .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
+ .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc(var(--sp-3) * -1);
+  margin-right:calc(var(--sp-3) * -1);
+  padding-top:var(--sp-3);padding-left:var(--sp-3);
+  padding-right:calc(var(--sp-3) + var(--tap) + var(--sp-2))}
+ .phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
+ .phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
+  top:var(--sp-3);right:var(--sp-3)}
+ .phc-panel>.ckl>.ckl-akt{
+  margin-left:calc(var(--sp-3) * -1);margin-right:calc(var(--sp-3) * -1);
+  margin-bottom:calc(var(--sp-3) * -1);
+  padding-left:var(--sp-3);padding-right:var(--sp-3)}
+ /* UNE COLONNE, PARTOUT. Les grilles de paires et la fiche du Kunde
+    retombent sur une seule colonne : deux colonnes de 170 px coupent
+    chaque valeur en trois lignes. */
+ .akt-gitter,.ckl-gitter,.dka-gitter,.kvb-gitter,.kst-gitter{grid-template-columns:minmax(0,1fr)}
+ /* Les actions descendent au pouce, en colonne, pleine largeur. */
+ .akt-akt,.dka-akt,.ckl-akt,.kvb-akt{flex-direction:column;align-items:stretch}
+ .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{
+  width:100%;justify-content:center}
+ /* Le tableau garde sa sortie horizontale et rend un peu de hauteur :
+    a 375 px, 52 vh ne laissait presque rien au reste de l ecran. */
+ .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
+ .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
+ .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
+ /* La ligne d un Kunde et son geste prennent la largeur. */
+ .kst-neu{flex-direction:column;align-items:stretch}
+ .kst-neu .btn-ghost{width:100%;justify-content:center}
+ .kst-tags{gap:var(--sp-2)}
+ /* Le choix de la LNW prend toute la colonne. */
+ .lnw-wahl>.inp{max-width:100%}
+ /* Le voile serre ses marges : au telephone, chaque pixel de largeur
+    appartient au contenu, zones sures comprises. */
+ .phc-voile{padding-top:calc(var(--sp-2) + var(--sicher-oben));
+  padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
+  padding-left:calc(var(--sp-2) + var(--sicher-links));
+  padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
+}
+/* ---- fin ANKER-P2-PHASEC ---- */
 /* ===================================================================
    == ANKER-P1-SCHIRME == LES ECRANS DES PHASES A ET B, RAFFINES
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept, sur les
@@ -9903,6 +9951,72 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    bloc, ou les sept boutons passent en colonne.) */
 .iv-ignorieren{margin-inline-start:auto}
 
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ----
+   30.09.2026 · P5 — CETTE OUVERTURE AVAIT DISPARU A LA FUSION. L union de
+   deux etats a garde le CONTENU de la ronde et son accolade fermante, et
+   perdu son @media : les regles de telephone de P1 s appliquaient donc a
+   TOUTE largeur, et l accolade en trop cassait la feuille au premier
+   parseur. node --check ne voit rien — c est le troisieme piege du
+   gabarit, apres l accent grave et le texte pose hors commentaire. ---- */
+@media(max-width:430px){
+ /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
+    du panneau en dessous et pleine largeur, au pouce.
+    LE margin-left:0 N AGIT PAS ENCORE, ET C EST DIT. Le lien porte un
+    style={{marginLeft:"auto"}} EN LIGNE dans App.jsx, et un style en
+    ligne l emporte sur toute regle de feuille qui ne crie pas (et ce bloc
+    ne crie jamais : zero !important). Cette declaration attend donc le
+    retrait du style en ligne, qui est NOMME a l integrateur au rapport.
+    Rien n est casse en attendant : avec le repli et la pleine largeur, la
+    marge automatique ne trouve plus d espace libre et ne deplace rien. */
+ .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
+ .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
+ /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
+    retire ses bords) : les zones sures deviennent donc son rembourrage,
+    sans quoi le texte passe sous l encoche et sous la barre du bas.
+    LE BAS N EST PAS LE MEME POUR LES DEUX. Le Schicht-Detail n a pas de
+    pied collant : c est le PANNEAU qui doit porter la zone sure du bas.
+    L Import-Vorschau en a un, et c est LUI qui se pose au bas du regard :
+    la porter aux deux endroits doublerait l ecart sous le dernier bouton. */
+ .sd-telefon,.iv-telefon{
+  padding-left:calc(var(--sp-3) + var(--sicher-links));
+  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+ .sd-telefon{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ /* L en-tete deborde le rembourrage ENTIER, zone sure comprise : sinon il
+    reste en retrait de la largeur de l encoche et son filet ne va pas
+    jusqu au bord. */
+ .sd-kopf,.iv-kopf{
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc((var(--sp-3) + var(--sicher-links)) * -1);
+  margin-right:calc((var(--sp-3) + var(--sicher-rechts)) * -1);
+  padding:var(--sp-3) calc(var(--sp-3) + var(--sicher-rechts)) var(--sp-2) calc(var(--sp-3) + var(--sicher-links));
+  border-radius:0}
+ /* La porte descend au pouce, en colonne, sur la zone sure : c est la
+    forme de .aktionen-unten que P0 a normee, appliquee au pied qui
+    existait deja ici. */
+ .iv-fuss{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten))}
+ .iv-fuss>.btn-prim,.iv-fuss>.btn-ghost{width:100%;min-height:var(--tap);justify-content:center}
+ /* L avertissement passe au-dessus des deux boutons, et il garde sa place
+    dans la colonne. Meme poids que plus haut, pour la meme raison. */
+ .hint.iv-warnung{flex:1 1 auto;order:-1}
+ /* Les cibles de suppression des deux tableaux prennent le pouce. */
+ .tbl .edp-del,.k2-mat .edp-del{min-width:var(--tap);min-height:var(--tap)}
+ .tbl td.c input[type=checkbox]{width:24px;height:24px}
+ /* LES DEUX MARQUES NE DEVIENNENT PAS DES BANDEAUX. A cette largeur la
+    ligne du panneau passe en colonne et etire chacun de ses enfants sur
+    toute la largeur (align-items:stretch, pose par la ronde d origine).
+    Une pastille de provenance etiree sur 375 px se lit comme un titre :
+    elle reprend la taille de son texte et se range a gauche. */
+ .sd-telefon .sd-quelle,.sd-telefon .sd-geltung{align-self:flex-start;width:auto}
+ /* « Ignorieren » perd sa marge automatique : les sept boutons sont deja
+    en colonne ici, et une marge automatique dans une grille d une seule
+    colonne ne separe plus rien — elle decalerait le bouton sans rien
+    dire. La separation du bureau n a plus d objet quand chaque bouton a
+    deja sa ligne. */
+ .iv-telefon .iv-ignorieren{margin-inline-start:0}
+}
+/* ---- fin ANKER-P1-SCHIRME ---- */
 /* ===================================================================
    == ANKER-P3-COQUE == LA COQUE : BARRE LATERALE, PIED, GROUPES,
    BARRE MOBILE, EN-TETES D ECRAN, COMPTEURS, RECHERCHE, CLOCHES.
@@ -10118,53 +10232,142 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 
 /* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
-        sont ici, apres toutes ses regles de bureau. ---- */
+        sont ici, apres toutes ses regles de bureau. (Meme perte de fusion
+        que la ronde ci-dessus, meme reparation.) ---- */
 @media(max-width:430px){
- /* La carte respire moins, mais elle respire — et l en-tete collant
-    suit le MEME rembourrage, sinon son fond ne couvre plus la carte. */
- .akt,.dka,.ckl,.kvb,.kst,.lnwv{padding:var(--sp-3);border-radius:var(--r-s);gap:var(--sp-3)}
- .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
- .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
-  margin-top:calc(var(--sp-3) * -1);
-  margin-left:calc(var(--sp-3) * -1);
-  margin-right:calc(var(--sp-3) * -1);
-  padding-top:var(--sp-3);padding-left:var(--sp-3);
-  padding-right:calc(var(--sp-3) + var(--tap) + var(--sp-2))}
- .phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
- .phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
-  top:var(--sp-3);right:var(--sp-3)}
- .phc-panel>.ckl>.ckl-akt{
-  margin-left:calc(var(--sp-3) * -1);margin-right:calc(var(--sp-3) * -1);
-  margin-bottom:calc(var(--sp-3) * -1);
-  padding-left:var(--sp-3);padding-right:var(--sp-3)}
- /* UNE COLONNE, PARTOUT. Les grilles de paires et la fiche du Kunde
-    retombent sur une seule colonne : deux colonnes de 170 px coupent
-    chaque valeur en trois lignes. */
- .akt-gitter,.ckl-gitter,.dka-gitter,.kvb-gitter,.kst-gitter{grid-template-columns:minmax(0,1fr)}
- /* Les actions descendent au pouce, en colonne, pleine largeur. */
- .akt-akt,.dka-akt,.ckl-akt,.kvb-akt{flex-direction:column;align-items:stretch}
- .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{
-  width:100%;justify-content:center}
- /* Le tableau garde sa sortie horizontale et rend un peu de hauteur :
-    a 375 px, 52 vh ne laissait presque rien au reste de l ecran. */
- .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
- .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
- .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
- /* La ligne d un Kunde et son geste prennent la largeur. */
- .kst-neu{flex-direction:column;align-items:stretch}
- .kst-neu .btn-ghost{width:100%;justify-content:center}
- .kst-tags{gap:var(--sp-2)}
- /* Le choix de la LNW prend toute la colonne. */
- .lnw-wahl>.inp{max-width:100%}
- /* Le voile serre ses marges : au telephone, chaque pixel de largeur
-    appartient au contenu, zones sures comprises. */
- .phc-voile{padding-top:calc(var(--sp-2) + var(--sicher-oben));
-  padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
-  padding-left:calc(var(--sp-2) + var(--sicher-links));
-  padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
- .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
+ /* Le titre de groupe devient une vraie cible : c est lui qui ouvre et
+    ferme, et il se vise au pouce comme le reste. */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:var(--tap);
+  padding-top:var(--sp-2);padding-bottom:var(--sp-2);border-radius:var(--r-s)}
+ /* Et le chevron se voit de loin, puisque c est lui qui dit l etat. */
+ .side-grp:not(.mvs-grp) .side-grp-h .grp-caret{font-size:var(--t-titel)}
+ /* La barre mobile : sa hauteur est nommee, pour que le contenu sache
+    de combien il doit se pousser. */
+ /* La hauteur de la BARRE, pas celle de ses boutons : P0 leur a deja donne
+    --tap, et son banc mesure ce 44 px en pixels. Le recouvrir par un calc()
+    rendrait sa cible illisible a la sonde — un garde qu on aveugle est un
+    garde qu on desarme. La barre, elle, respire autour d eux. */
+ .mobbar{min-height:var(--mobbar-h)}
+ /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
+ .side-foot .fs-wert{min-width:7ch}
 }
-/* ---- fin ANKER-P2-PHASEC ---- */
+
+/* ====================================================================
+   P3 · 29.09.2026, SECOND TOUR — LA LOUPE GLOBALE, ET LE NOM D UN GROUPE.
+   Toujours le bloc ANKER-P3-COQUE : aucun jeton de P0 n est renomme, et
+   rien ici n ecrit une couleur — tout cite la palette par son role.
+
+   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CES REGLES SOIENT ECRITES
+   (feuille construite, contextes 375 et 1280 px, themes clair et sombre) :
+
+   1. LA LIGNE CHOISIE AU CLAVIER NE SE VOYAIT NULLE PART. La loupe est un
+      role=combobox : les fleches haut/bas deplacent aktiv, Entree ouvre
+      le resultat choisi, et aria-activedescendant le nomme. Mesure sur la
+      ligne : AUCUNE propriete ne changeait entre aktiv et les autres — ni
+      fond, ni liseré, ni encre. Un lecteur d ecran savait donc ou il etait,
+      et l oeil ne le savait pas : on appuyait sur Entree pour ouvrir une
+      ligne qu on ne pouvait pas designer. C est le geste muet que la maison
+      refuse depuis le 11.08, pris par l autre bout — non pas un clic sans
+      effet, mais un effet sans rien qui l annonce.
+      .suche-zeile-aktiv peint le fond d accent DOUX et pose le liseré
+      d accent. Mesures : encre --tinte sur --akzent-weich = 12,72 en
+      clair et 13,08 en sombre ; le liseré --akzent sur --flaeche = 3,24
+      en clair et 8,63 en sombre, au-dessus des 3 exiges d un contour.
+      NOTE, et c est la raison d un choix qui surprendrait : --akzent-tinte
+      n est PAS l encre de --akzent-weich. C est celle de l accent PLEIN,
+      ou elle vaut 5,32 en clair et 9,29 en sombre. Posee sur --akzent-weich
+      elle rend 1,09 en sombre — elle ne s inverse pas avec le theme. La
+      ligne active porte donc --tinte, mesure dans les deux themes.
+
+   2. UN RESULTAT DE RECHERCHE S ECRIVAIT EN 11 px. La ligne emprunte
+      .team-pill — une pastille d etiquette : font-size:11px,
+      padding:3px 4px, border-radius:999px. Or elle porte DEUX lignes,
+      un titre et un sous-titre. Onze pixels n est meme pas une taille de la
+      maison : l echelle de P0 va de --t-mikro (10) a --t-display, et 11
+      n y figure pas. Et un rayon de 999 px sur une boite de deux lignes
+      rogne ses propres coins. La ligne prend donc --t-text pour le titre,
+      --t-klein pour le sous-titre, --r-m pour le rayon, et la cible du
+      pouce sur toute la largeur.
+
+   3. TROIS BORDS GAUCHES DANS LA MEME MODALE. Mesure a 375 px : le champ et
+      l indice sont a 12 px du bord (.modal>.inp,.modal>.hint, bloc
+      @media(max-width:560px)), la liste des resultats a 22 px — son
+      retrait etait ecrit EN LIGNE dans le JSX, donc insensible a la
+      fenetre. A 1280 px les trois valent 22. La liste suit desormais la
+      meme regle que ses voisins, et le retrait quitte le JSX.
+
+   4. L EN-TETE DE LA LOUPE S EN ALLAIT AVEC LE DEFILEMENT. .modal defile
+      (overflow-y:auto) et .modal-h est en position:relative : des que
+      la liste depasse, le titre ET la croix de fermeture sortent par le
+      haut. Clause 228 demande l en-tete collant ; il colle ici pour la
+      loupe SEULE (.suche-modal), parce que .modal sert toute la maison
+      et qu on ne change pas vingt ecrans par une regle ecrite pour un.
+      position:sticky, pas fixed : un ancetre a un transform ou un
+      filter recadrerait le fixed (defauts n°301 et n°438).
+
+   5. LE NOM D UN GROUPE N AVAIT PAS DE CLASSE. Il etait un <span> nu, donc
+      impossible a viser sans viser tous les <span> de la barre. Il en a
+      une, et elle ne fait qu une chose : lui permettre de RETRECIR
+      (min-width:0) pour que le chevron reste a sa place. Il ne prend ni
+      nowrap ni ellipse : un nom de groupe coupe sans title est
+      precisement ce que la charte interdit ; il passe donc a la ligne.
+   ==================================================================== */
+
+/* ---- 1 et 2 · la ligne de resultat, et celle qu on a choisie ---- */
+.suche-zeile{width:100%;box-sizing:border-box;min-height:var(--tap);
+ border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);
+ font-size:var(--t-text);font-weight:var(--fw-text)}
+.suche-zeile>span{min-width:0}
+.suche-zeile b{font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--tinte);line-height:var(--lh-eng)}
+.suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
+.suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
+.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+.suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
+.suche-zeile-aktiv .fns{color:var(--tx-body)}
+/* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
+   Ecrite d abord sur la seule classe, elle etait VERTE en clair et MUETTE
+   en sombre : la sonde lisait la meme couleur de fond sur la ligne choisie
+   et sur ses voisines. La cause est une regle de theme deja posee,
+   [data-theme=dark] .team-pill (0,2,0), plus specifique que .suche-zeile-aktiv
+   (0,1,0) — le defaut que ce bloc venait corriger se rouvrait donc tout
+   seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
+   egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
+   reecrit pas une couleur, on redit le role. */
+[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+/* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
+.suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
+
+/* ---- 2 bis · LE CHAMP DE LA LOUPE N ETAIT PAS UNE CIBLE DECLAREE ----
+   La regle universelle des 44 px du bloc telephone nomme
+   button,[role=button],.btn,.chip … — pas un input. Mesure sur .inp a
+   375 px : aucun min-height. Sa hauteur REELLE vient de son rembourrage et
+   de sa taille de texte, donc d un calcul qu aucune garde ne tient : le
+   jour ou l un des deux bouge, la cible retrecit sans que rien ne le dise.
+   Le champ de la loupe la declare, et pour lui seul — .inp sert toute la
+   maison. */
+.suche-feld{min-height:var(--tap)}
+
+/* ---- 3 · la liste suit le retrait de ses voisins ---- */
+.modal>.suche-treffer{margin-left:22px;margin-right:22px;
+ margin-top:var(--sp-2);margin-bottom:var(--sp-5)}
+
+/* ---- 4 · l en-tete de la loupe reste sous la main ---- */
+.suche-modal>.modal-h{position:sticky;top:0;z-index:3}
+
+/* ---- 5 · le nom d un groupe peut retrecir, il ne se coupe pas ---- */
+.side-grp-name{min-width:0;overflow-wrap:break-word}
+
+@media(max-width:560px){
+ /* Le meme retrait que .modal>.inp et .modal>.hint au meme endroit. */
+ .modal>.suche-treffer{margin-left:12px;margin-right:12px}
+}
+@media(max-width:430px){
+ /* Le pouce d abord : la ligne respire, et le sous-titre garde sa taille —
+    on ne retrecit pas un texte parce que l ecran retrecit. */
+ .suche-zeile{padding:var(--sp-3);gap:var(--sp-2)}
+}
+/* ---- fin ANKER-P3-COQUE ---- */
 
 /* ---- F1-CHECKLISTE-ANR · 29.09.2026 · Wortlaut 246 et 247 : une Checkliste
         par A-Nummer, la section de l Auftrag, et ce que le plan apporte mis
@@ -11137,210 +11340,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin ANKER-D5-MAPPE ---- */
 
-/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
-        sont ici, apres toutes ses regles de bureau. ----
-   30.09.2026 · P5 — CETTE OUVERTURE AVAIT DISPARU A LA FUSION. L union de
-   deux etats a garde le CONTENU de la ronde et son accolade fermante, et
-   perdu son @media : les regles de telephone de P1 s appliquaient donc a
-   TOUTE largeur, et l accolade en trop cassait la feuille au premier
-   parseur. node --check ne voit rien — c est le troisieme piege du
-   gabarit, apres l accent grave et le texte pose hors commentaire. ---- */
-@media(max-width:430px){
- /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
-    du panneau en dessous et pleine largeur, au pouce.
-    LE margin-left:0 N AGIT PAS ENCORE, ET C EST DIT. Le lien porte un
-    style={{marginLeft:"auto"}} EN LIGNE dans App.jsx, et un style en
-    ligne l emporte sur toute regle de feuille qui ne crie pas (et ce bloc
-    ne crie jamais : zero !important). Cette declaration attend donc le
-    retrait du style en ligne, qui est NOMME a l integrateur au rapport.
-    Rien n est casse en attendant : avec le repli et la pleine largeur, la
-    marge automatique ne trouve plus d espace libre et ne deplace rien. */
- .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
- .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
- /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
-    retire ses bords) : les zones sures deviennent donc son rembourrage,
-    sans quoi le texte passe sous l encoche et sous la barre du bas.
-    LE BAS N EST PAS LE MEME POUR LES DEUX. Le Schicht-Detail n a pas de
-    pied collant : c est le PANNEAU qui doit porter la zone sure du bas.
-    L Import-Vorschau en a un, et c est LUI qui se pose au bas du regard :
-    la porter aux deux endroits doublerait l ecart sous le dernier bouton. */
- .sd-telefon,.iv-telefon{
-  padding-left:calc(var(--sp-3) + var(--sicher-links));
-  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
- .sd-telefon{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
- /* L en-tete deborde le rembourrage ENTIER, zone sure comprise : sinon il
-    reste en retrait de la largeur de l encoche et son filet ne va pas
-    jusqu au bord. */
- .sd-kopf,.iv-kopf{
-  margin-top:calc(var(--sp-3) * -1);
-  margin-left:calc((var(--sp-3) + var(--sicher-links)) * -1);
-  margin-right:calc((var(--sp-3) + var(--sicher-rechts)) * -1);
-  padding:var(--sp-3) calc(var(--sp-3) + var(--sicher-rechts)) var(--sp-2) calc(var(--sp-3) + var(--sicher-links));
-  border-radius:0}
- /* La porte descend au pouce, en colonne, sur la zone sure : c est la
-    forme de .aktionen-unten que P0 a normee, appliquee au pied qui
-    existait deja ici. */
- .iv-fuss{flex-direction:column;align-items:stretch;gap:var(--sp-2);
-  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten))}
- .iv-fuss>.btn-prim,.iv-fuss>.btn-ghost{width:100%;min-height:var(--tap);justify-content:center}
- /* L avertissement passe au-dessus des deux boutons, et il garde sa place
-    dans la colonne. Meme poids que plus haut, pour la meme raison. */
- .hint.iv-warnung{flex:1 1 auto;order:-1}
- /* Les cibles de suppression des deux tableaux prennent le pouce. */
- .tbl .edp-del,.k2-mat .edp-del{min-width:var(--tap);min-height:var(--tap)}
- .tbl td.c input[type=checkbox]{width:24px;height:24px}
- /* LES DEUX MARQUES NE DEVIENNENT PAS DES BANDEAUX. A cette largeur la
-    ligne du panneau passe en colonne et etire chacun de ses enfants sur
-    toute la largeur (align-items:stretch, pose par la ronde d origine).
-    Une pastille de provenance etiree sur 375 px se lit comme un titre :
-    elle reprend la taille de son texte et se range a gauche. */
- .sd-telefon .sd-quelle,.sd-telefon .sd-geltung{align-self:flex-start;width:auto}
- /* « Ignorieren » perd sa marge automatique : les sept boutons sont deja
-    en colonne ici, et une marge automatique dans une grille d une seule
-    colonne ne separe plus rien — elle decalerait le bouton sans rien
-    dire. La separation du bureau n a plus d objet quand chaque bouton a
-    deja sa ligne. */
- .iv-telefon .iv-ignorieren{margin-inline-start:0}
-}
-/* ---- fin ANKER-P1-SCHIRME ---- */
-
-/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
-        sont ici, apres toutes ses regles de bureau. (Meme perte de fusion
-        que la ronde ci-dessus, meme reparation.) ---- */
-@media(max-width:430px){
- /* Le titre de groupe devient une vraie cible : c est lui qui ouvre et
-    ferme, et il se vise au pouce comme le reste. */
- .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:var(--tap);
-  padding-top:var(--sp-2);padding-bottom:var(--sp-2);border-radius:var(--r-s)}
- /* Et le chevron se voit de loin, puisque c est lui qui dit l etat. */
- .side-grp:not(.mvs-grp) .side-grp-h .grp-caret{font-size:var(--t-titel)}
- /* La barre mobile : sa hauteur est nommee, pour que le contenu sache
-    de combien il doit se pousser. */
- /* La hauteur de la BARRE, pas celle de ses boutons : P0 leur a deja donne
-    --tap, et son banc mesure ce 44 px en pixels. Le recouvrir par un calc()
-    rendrait sa cible illisible a la sonde — un garde qu on aveugle est un
-    garde qu on desarme. La barre, elle, respire autour d eux. */
- .mobbar{min-height:var(--mobbar-h)}
- /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
- .side-foot .fs-wert{min-width:7ch}
-}
-
-/* ====================================================================
-   P3 · 29.09.2026, SECOND TOUR — LA LOUPE GLOBALE, ET LE NOM D UN GROUPE.
-   Toujours le bloc ANKER-P3-COQUE : aucun jeton de P0 n est renomme, et
-   rien ici n ecrit une couleur — tout cite la palette par son role.
-
-   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CES REGLES SOIENT ECRITES
-   (feuille construite, contextes 375 et 1280 px, themes clair et sombre) :
-
-   1. LA LIGNE CHOISIE AU CLAVIER NE SE VOYAIT NULLE PART. La loupe est un
-      role=combobox : les fleches haut/bas deplacent aktiv, Entree ouvre
-      le resultat choisi, et aria-activedescendant le nomme. Mesure sur la
-      ligne : AUCUNE propriete ne changeait entre aktiv et les autres — ni
-      fond, ni liseré, ni encre. Un lecteur d ecran savait donc ou il etait,
-      et l oeil ne le savait pas : on appuyait sur Entree pour ouvrir une
-      ligne qu on ne pouvait pas designer. C est le geste muet que la maison
-      refuse depuis le 11.08, pris par l autre bout — non pas un clic sans
-      effet, mais un effet sans rien qui l annonce.
-      .suche-zeile-aktiv peint le fond d accent DOUX et pose le liseré
-      d accent. Mesures : encre --tinte sur --akzent-weich = 12,72 en
-      clair et 13,08 en sombre ; le liseré --akzent sur --flaeche = 3,24
-      en clair et 8,63 en sombre, au-dessus des 3 exiges d un contour.
-      NOTE, et c est la raison d un choix qui surprendrait : --akzent-tinte
-      n est PAS l encre de --akzent-weich. C est celle de l accent PLEIN,
-      ou elle vaut 5,32 en clair et 9,29 en sombre. Posee sur --akzent-weich
-      elle rend 1,09 en sombre — elle ne s inverse pas avec le theme. La
-      ligne active porte donc --tinte, mesure dans les deux themes.
-
-   2. UN RESULTAT DE RECHERCHE S ECRIVAIT EN 11 px. La ligne emprunte
-      .team-pill — une pastille d etiquette : font-size:11px,
-      padding:3px 4px, border-radius:999px. Or elle porte DEUX lignes,
-      un titre et un sous-titre. Onze pixels n est meme pas une taille de la
-      maison : l echelle de P0 va de --t-mikro (10) a --t-display, et 11
-      n y figure pas. Et un rayon de 999 px sur une boite de deux lignes
-      rogne ses propres coins. La ligne prend donc --t-text pour le titre,
-      --t-klein pour le sous-titre, --r-m pour le rayon, et la cible du
-      pouce sur toute la largeur.
-
-   3. TROIS BORDS GAUCHES DANS LA MEME MODALE. Mesure a 375 px : le champ et
-      l indice sont a 12 px du bord (.modal>.inp,.modal>.hint, bloc
-      @media(max-width:560px)), la liste des resultats a 22 px — son
-      retrait etait ecrit EN LIGNE dans le JSX, donc insensible a la
-      fenetre. A 1280 px les trois valent 22. La liste suit desormais la
-      meme regle que ses voisins, et le retrait quitte le JSX.
-
-   4. L EN-TETE DE LA LOUPE S EN ALLAIT AVEC LE DEFILEMENT. .modal defile
-      (overflow-y:auto) et .modal-h est en position:relative : des que
-      la liste depasse, le titre ET la croix de fermeture sortent par le
-      haut. Clause 228 demande l en-tete collant ; il colle ici pour la
-      loupe SEULE (.suche-modal), parce que .modal sert toute la maison
-      et qu on ne change pas vingt ecrans par une regle ecrite pour un.
-      position:sticky, pas fixed : un ancetre a un transform ou un
-      filter recadrerait le fixed (defauts n°301 et n°438).
-
-   5. LE NOM D UN GROUPE N AVAIT PAS DE CLASSE. Il etait un <span> nu, donc
-      impossible a viser sans viser tous les <span> de la barre. Il en a
-      une, et elle ne fait qu une chose : lui permettre de RETRECIR
-      (min-width:0) pour que le chevron reste a sa place. Il ne prend ni
-      nowrap ni ellipse : un nom de groupe coupe sans title est
-      precisement ce que la charte interdit ; il passe donc a la ligne.
-   ==================================================================== */
-
-/* ---- 1 et 2 · la ligne de resultat, et celle qu on a choisie ---- */
-.suche-zeile{width:100%;box-sizing:border-box;min-height:var(--tap);
- border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);
- font-size:var(--t-text);font-weight:var(--fw-text)}
-.suche-zeile>span{min-width:0}
-.suche-zeile b{font-size:var(--t-text);font-weight:var(--fw-stark);
- color:var(--tinte);line-height:var(--lh-eng)}
-.suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
-.suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
-.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
-.suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
-.suche-zeile-aktiv .fns{color:var(--tx-body)}
-/* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
-   Ecrite d abord sur la seule classe, elle etait VERTE en clair et MUETTE
-   en sombre : la sonde lisait la meme couleur de fond sur la ligne choisie
-   et sur ses voisines. La cause est une regle de theme deja posee,
-   [data-theme=dark] .team-pill (0,2,0), plus specifique que .suche-zeile-aktiv
-   (0,1,0) — le defaut que ce bloc venait corriger se rouvrait donc tout
-   seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
-   egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
-   reecrit pas une couleur, on redit le role. */
-[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
-/* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
-.suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
-
-/* ---- 2 bis · LE CHAMP DE LA LOUPE N ETAIT PAS UNE CIBLE DECLAREE ----
-   La regle universelle des 44 px du bloc telephone nomme
-   button,[role=button],.btn,.chip … — pas un input. Mesure sur .inp a
-   375 px : aucun min-height. Sa hauteur REELLE vient de son rembourrage et
-   de sa taille de texte, donc d un calcul qu aucune garde ne tient : le
-   jour ou l un des deux bouge, la cible retrecit sans que rien ne le dise.
-   Le champ de la loupe la declare, et pour lui seul — .inp sert toute la
-   maison. */
-.suche-feld{min-height:var(--tap)}
-
-/* ---- 3 · la liste suit le retrait de ses voisins ---- */
-.modal>.suche-treffer{margin-left:22px;margin-right:22px;
- margin-top:var(--sp-2);margin-bottom:var(--sp-5)}
-
-/* ---- 4 · l en-tete de la loupe reste sous la main ---- */
-.suche-modal>.modal-h{position:sticky;top:0;z-index:3}
-
-/* ---- 5 · le nom d un groupe peut retrecir, il ne se coupe pas ---- */
-.side-grp-name{min-width:0;overflow-wrap:break-word}
-
-@media(max-width:560px){
- /* Le meme retrait que .modal>.inp et .modal>.hint au meme endroit. */
- .modal>.suche-treffer{margin-left:12px;margin-right:12px}
-}
-@media(max-width:430px){
- /* Le pouce d abord : la ligne respire, et le sous-titre garde sa taille —
-    on ne retrecit pas un texte parce que l ecran retrecit. */
- .suche-zeile{padding:var(--sp-3);gap:var(--sp-2)}
-}
-/* ---- fin ANKER-P3-COQUE ---- */
 /* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT
    29.09.2026 — clause 231 du Wortlaut, clause 228 pour le rendu.
 
