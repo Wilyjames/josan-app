@@ -9679,4 +9679,91 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ============================================================
+   == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)
+
+   CE QU IL REMPLACE : la datalist native k2-manames et ses deux soeurs
+   (k2-kunden, k2-matnames). Une datalist n est pas stylable, ne s ouvre
+   pas au doigt, et ne filtre que par prefixe de la chaine entiere.
+
+   CE BLOC N ECRIT AUCUNE COULEUR. Tout vient des jetons de role de P0 :
+   il suit donc le theme sombre et l impression sans qu une seule regle
+   sombre soit ecrite ici. Aucun !important : le plafond de 105 ne monte
+   pas d un cran.
+
+   LA LISTE EST POSEE EN JS, PAS EN CSS, et pour une raison mesuree :
+   .k2-teamwrap porte overflow-x:auto (l.558) et coupe donc les deux axes.
+   Le composant choisit entre absolute et fixed selon ce que ses ancetres
+   font vraiment (namenKern.js, lageArt) — le piege n301 / n438 dit
+   qu un transform sur un ancetre recadre un fixed. Les deux poses sont
+   stylees ci-dessous, et seules les coordonnees viennent du JS.
+
+   Garde : les bancs w3-* de src/modules/einsatzsteuerung/__tests__.
+   =================================================================== */
+.nwahl{position:relative;display:block}
+.nwahl-feld{position:relative;display:block}
+.nwahl-in{width:100%;box-sizing:border-box}
+.nwahl-in:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Un champ dont la saisie a ete refusee le DIT — liseré et anneau de
+   statut, jamais un simple silence. Le motif, lui, est ecrit en clair
+   dans .nwahl-refus ET dans le title du champ (clause 228, principe 5). */
+.nwahl.abgelehnt .nwahl-in{border-color:var(--st-gefahr)}
+.nwahl.abgelehnt .nwahl-in:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
+.nwahl-refus{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);
+ line-height:var(--lh-text);font-weight:var(--fw-stark);color:var(--st-gefahr);
+ overflow-wrap:break-word}
+
+/* LA LISTE NE SE PEINT QU UNE FOIS MESUREE, et sa pose d attente est
+   exactement celle de son ancre : left:0, width:100%. Une liste peinte
+   d avance a sa largeur naturelle, sur un champ pres du bord droit d un
+   telephone, EST un defilement horizontal de la page — le seul point de
+   la charte 4B que le sweep du 29.09 a trouve tenu partout (0 sur 741).
+   Le debordement vient de la MISE EN PAGE, pas de la peinture : c est
+   donc la largeur qui est bornee, et pas seulement la visibilite. */
+.nwahl-liste{position:absolute;top:100%;left:0;width:100%;max-width:100%;visibility:hidden;
+ z-index:60;margin:var(--sp-1) 0 0;padding:var(--sp-1);
+ list-style:none;background:var(--flaeche-hoch);
+ /* Le lisere s ecrit en TROIS proprietes et non en raccourci : le resolveur
+    de cascade hors ligne mesure des proprietes, et un raccourci lui cache
+    la couleur qu il doit prouver dans les deux themes. */
+ border-width:1px;border-style:solid;border-color:var(--linie-stark);
+ border-radius:var(--r-m);box-shadow:var(--sh-3);overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nwahl-liste.gemessen{visibility:visible;max-width:none}
+.nwahl-liste.nach-oben{top:auto;bottom:100%;margin:0 0 var(--sp-1)}
+.nwahl-liste.fest{top:auto;bottom:auto;margin:var(--sp-1) 0}
+
+.nwahl-zeile{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ box-sizing:border-box;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);cursor:pointer;
+ color:var(--tinte);font-size:var(--t-text);line-height:var(--lh-eng);font-weight:var(--fw-text);
+ transition:background var(--tr-fix),box-shadow var(--tr-fix)}
+.nwahl-zeile+.nwahl-zeile{margin-top:2px}
+/* Le survol et la fleche disent LA MEME chose : la ligne qu Entree prendra.
+   Deux marques differentes pour un seul fait rendraient deux verites. */
+.nwahl-zeile.markiert{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--akzent)}
+.nwahl-nam{flex:1 1 auto;min-width:0;font-weight:var(--fw-stark);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Le discriminant d un homonyme (la commune, ou un rang neutre). Il n est
+   PAS le nom : il se lit en petit, en or de TEXTE — jamais en --akzent,
+   qui ne rend que 2,73 sur ce fond (DESIGN-PREMIUM section 4). */
+.nwahl-zus{flex:0 0 auto;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--akzent-tx);background:var(--akzent-weich);
+ padding:2px var(--sp-1);border-radius:var(--r-voll);white-space:nowrap}
+.nwahl-chips{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.nwahl-leer{padding:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT — la media query est en fin de bloc.
+   Sous 430 px la liste prend la largeur (le composant la calcule), la
+   ligne monte a la cible du pouce, et le nom passe a la ligne au lieu de
+   se couper : sur un telephone, un nom tronque ne se survole pas. */
+@media (max-width:430px){
+ .nwahl-in{min-height:var(--tap)}
+ .nwahl-liste{padding:var(--sp-2);border-radius:var(--r-l)}
+ .nwahl-zeile{padding:var(--sp-2);gap:var(--sp-1);flex-wrap:wrap}
+ .nwahl-zeile+.nwahl-zeile{margin-top:var(--sp-1)}
+ .nwahl-nam{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;flex:1 1 100%}
+ .nwahl-refus{font-size:var(--t-klein)}
+}
+/* ---- fin ANKER-W3-NAMENSWAHL ---- */
 `;
