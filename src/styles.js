@@ -9699,4 +9699,240 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+/* ============================================================
+   == ANKER-E1-WIRTSCHAFT == L ECRAN WIRTSCHAFT (30.09.2026)
+   Update 9 du concept de professionnalisation du 28.09, Wortlaut 219,
+   clause 228 (rendu premium et responsive) et charte 4B.
+
+   CE QUE CE BLOC NE FAIT PAS. Il n ecrit pas une seule couleur en dur :
+   les quatre etats de montant, les trois niveaux d Erloes et les trois
+   verdicts citent les jetons de statut de P0 (--st-ok, --st-warn,
+   --st-gefahr, --st-info, --st-neutral et leurs aplats), qui portent
+   deja leurs deux themes. Il n ajoute aucun !important : le plafond de
+   105 ne monte pas. Il ne repose aucune propriete des rondes responsive.
+
+   LA REGLE DE LECTURE DE CET ECRAN. Ce qui est MESURE se lit en chiffres
+   tabulaires, sombre et aligne a droite ; ce qui est OUVERT (inconnu, non
+   affecte, facture en attente) se lit en encre attenuee et en italique.
+   L oeil doit distinguer les deux AVANT de lire le mot : c est la moitie
+   visuelle de la regle du moteur, et c est pour cela que la classe
+   .wis-offen existe.
+
+   Garde : src/modules/statistik/__tests__/e1-der-schirm-wirtschaft.test.jsx
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =========================================================== */
+.wis{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- L EN-TETE COLLANT. Le choix du chantier, la completude et le verdict
+      restent sous les yeux pendant qu on descend dans les preuves : c est
+      la seule facon de ne pas lire un chiffre en ayant oublie combien du
+      tableau est ferme. -- */
+.wis-kopf{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;
+ gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--flaeche-hoch);border:1px solid var(--linie);box-shadow:var(--sh-2)}
+.wis-kopf-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3)}
+.wis-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-wahl{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 240px;min-width:0}
+.wis-wahl-w{font-size:var(--t-klein);color:var(--tx-muted);white-space:nowrap}
+.wis-wahl .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+
+/* -- LA COMPLETUDE, AVANT TOUT MOT DE DEFICIT. Trois tons, trois jetons.
+      Une lacune BLOQUANTE porte son signe : elle est la raison pour
+      laquelle le verdict d a cote dit vermutet et non bestaetigt. -- */
+.wis-voll{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--st-neutral);background:var(--st-neutral-fl)}
+.wis-voll-zahl{font-size:var(--t-kopf);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.wis-voll-wort{font-size:var(--t-klein);font-weight:var(--fw-text)}
+.wis-voll-vollstaendig{border-left-color:var(--st-ok);background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-voll-teilweise{border-left-color:var(--st-warn);background:var(--st-warn-fl);color:var(--st-warn)}
+.wis-voll-unzureichend{border-left-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wis-luecken{flex:1 1 100%;margin:var(--sp-1) 0 0;padding:0;list-style:none;
+ display:flex;flex-direction:column;gap:2px;font-size:var(--t-klein)}
+.wis-luecken li{color:var(--tx-body)}
+.wis-luecken .wis-sperrt{font-weight:var(--fw-stark)}
+
+/* -- LE VERDICT. Quatre mots, quatre tons, et jamais un score nu. -- */
+.wis-urteil{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ font-size:var(--t-text);line-height:var(--lh-text);
+ border:1px solid var(--linie);background:var(--flaeche)}
+.wis-urteil b{margin-right:var(--sp-2)}
+.wis-rot{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wis-orange{border-color:var(--st-warn);background:var(--st-warn-fl);color:var(--st-warn)}
+.wis-gruen{border-color:var(--st-ok);background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-grau{border-color:var(--st-neutral);background:var(--st-neutral-fl);color:var(--st-neutral)}
+.wis-rot-t{color:var(--st-gefahr)}
+.wis-gruen-t{color:var(--st-ok)}
+
+.wis-h3{margin:0 0 var(--sp-2);font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-hinweis{margin:0 0 var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);line-height:var(--lh-lesen)}
+.wis-leer{padding:var(--sp-3);border-radius:var(--r-s);border:1px dashed var(--linie-stark);
+ color:var(--tx-muted);font-size:var(--t-klein);text-align:center}
+
+/* -- LES TROIS NIVEAUX D ERLOES. Trois cartes de meme poids : aucune n est
+      le vrai chiffre, et c est justement ce que l ecran doit dire. -- */
+.wis-stufen{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-stufe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche);
+ border:1px solid var(--linie);box-shadow:var(--sh-1);
+ transition:box-shadow var(--tr-fix),transform var(--tr-fix)}
+.wis-stufe:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.wis-stufe-eins{border-top:3px solid var(--akzent)}
+.wis-stufe-zwei{border-top:3px solid var(--st-ok)}
+.wis-stufe-drei{border-top:3px solid var(--st-info)}
+.wis-stufe-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wis-stufe-titel{font-size:var(--t-klein);color:var(--tx-muted);font-weight:var(--fw-text)}
+.wis-stufe-zahl{font-size:var(--t-titel);font-weight:var(--fw-zahl);color:var(--tinte);
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wis-schaetzung{font-size:var(--t-klein);color:var(--st-info)}
+.wis-vorbehalt{font-size:var(--t-klein);color:var(--st-warn);
+ padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);background:var(--st-warn-fl)}
+
+/* -- LA DESCENTE PAR IDENTIFIANTS. Le triangle ouvre les actes source. Un
+      acte SANS identifiant se montre attenue : il ne se clique pas, et on
+      ne fabrique pas un lien mort pour faire joli. -- */
+.wis-mehr{align-self:flex-start;min-height:var(--tap);padding:0 var(--sp-2);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);background:transparent;
+ color:var(--tx-body);font-size:var(--t-klein);cursor:pointer;
+ transition:border-color var(--tr-fix),background var(--tr-fix)}
+.wis-mehr:hover{border-color:var(--akzent);background:var(--akzent-weich)}
+.wis-belege{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;
+ gap:var(--sp-1);font-size:var(--t-klein)}
+.wis-belege li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich);min-width:0}
+.wis-beleg-art{text-transform:uppercase;letter-spacing:.04em;font-size:var(--t-mikro);
+ color:var(--tx-muted)}
+.wis-beleg-id{font-family:var(--jf-mono);color:var(--tinte);
+ overflow-wrap:anywhere}
+.wis-beleg-label{flex:1 1 120px;color:var(--tx-body);min-width:0;overflow-wrap:anywhere}
+.wis-ohne-id{opacity:.72;font-style:italic}
+.wis-formel{color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
+
+/* -- LE MONTANT QUI SAIT CE QU IL EST. Mesure : chiffres tabulaires,
+      encre pleine. Ouvert : encre attenuee et italique, pour que l oeil
+      distingue AVANT de lire le mot. -- */
+.wis-betrag{font-variant-numeric:tabular-nums;color:var(--tinte);white-space:nowrap}
+.wis-offen{color:var(--tx-muted);font-style:italic;white-space:normal}
+
+.wis-gegen{display:grid;gap:var(--sp-1) var(--sp-3);margin-top:var(--sp-3);
+ grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:baseline;
+ font-size:var(--t-text)}
+.wis-gegen span{color:var(--tx-muted);font-size:var(--t-klein)}
+.wis-gegen b{font-variant-numeric:tabular-nums;color:var(--tinte)}
+
+/* -- QUI PESE. Chaque ligne porte la NATURE de sa cause : une hypothese ne
+      se lit pas comme une certitude, et un contributeur deja couvert par un
+      levier plus grand reste visible, attenue, avec son motif. -- */
+.wis-rang{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-rang-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
+ border:1px solid var(--linie)}
+.wis-stumm{opacity:.68}
+.wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:anywhere}
+.wis-rang-b{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-rang-h{flex:1 1 100%;font-size:var(--t-klein);color:var(--tx-muted)}
+.wis-art{padding:2px var(--sp-2);border-radius:var(--r-voll);font-size:var(--t-mikro);
+ font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.wis-art-bestaetigt{background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-art-hypothese{background:var(--st-info-fl);color:var(--st-info)}
+.wis-art-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ grid-column:1 / -1}
+.wis-ungedeckt{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+
+.wis-nenner{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-3)}
+.wis-chip{min-height:var(--tap)}
+.wis-vergleich{display:grid;gap:var(--sp-2);
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.wis-vergleich>div{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2);
+ border-radius:var(--r-s);background:var(--flaeche-tief)}
+.wis-vergleich span{font-size:var(--t-klein);color:var(--tx-muted)}
+.wis-vergleich b{font-size:var(--t-kopf);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.wis-vergleich .wis-formel{grid-column:1 / -1;margin:0;font-size:var(--t-klein)}
+
+/* -- LE TABLEAU DES SERIES. Sur telephone il defile DANS son cadre, jamais
+      la page : un defilement horizontal de page casse la lecture de tout
+      l ecran (clause 228). -- */
+.wis-tabelle-halt{overflow-x:auto;-webkit-overflow-scrolling:touch;
+ border:1px solid var(--linie);border-radius:var(--r-s)}
+.wis-tabelle{width:100%;border-collapse:collapse;font-size:var(--t-klein)}
+.wis-tabelle th,.wis-tabelle td{padding:var(--sp-2);text-align:left;
+ border-bottom:1px solid var(--linie-weich);white-space:nowrap}
+.wis-tabelle th{position:sticky;top:0;background:var(--flaeche-hoch);color:var(--tx-muted);
+ font-weight:var(--fw-text)}
+.wis-tabelle .num{text-align:right;font-variant-numeric:tabular-nums}
+.wis-tabelle tbody tr:hover{background:var(--flaeche-tief)}
+
+/* -- LE SIMULATEUR. Trois groupes nommes, et la phrase du contrat au-dessus :
+      rien n est comptabilise. Les champs gardent leur texte pendant la
+      frappe (clause 249) ; le calcul ne part qu au bouton. -- */
+.wis-sim{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-sim-g{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.wis-sim-g legend{padding:0 var(--sp-2);font-size:var(--t-klein);
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.wis-sim-g .inp{min-height:var(--tap)}
+.wis-sim-out{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--st-info-fl);border:1px solid var(--st-info);
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-sim-out>div{display:flex;justify-content:space-between;gap:var(--sp-3)}
+.wis-sim-out b{font-variant-numeric:tabular-nums}
+
+/* -- LES BEFUNDE. Le formulaire d abord, la liste ensuite ; la barre d action
+      colle en bas sur telephone, parce que le pouce y est deja. -- */
+.wis-form{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-breit{grid-column:1 / -1}
+.wis-form .inp,.wis-form .datum-feld input{min-height:var(--tap);width:100%}
+.wis-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.wis-knopf{min-height:var(--tap)}
+.wis-befunde{margin:var(--sp-3) 0 0;padding:0;list-style:none;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-befund{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche);
+ border:1px solid var(--linie);border-left:3px solid var(--st-neutral)}
+.wis-b-offen{border-left-color:var(--st-warn)}
+.wis-b-in_arbeit{border-left-color:var(--st-info)}
+.wis-b-abgeschlossen{border-left-color:var(--st-ok)}
+.wis-b-zurueckgenommen{border-left-color:var(--st-neutral);opacity:.7}
+.wis-befund-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.wis-befund-kopf b{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:anywhere}
+.wis-befund-st{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.wis-befund-zeile{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--t-klein);color:var(--tx-body)}
+.wis-wirkung{padding:var(--sp-2);border-radius:var(--r-s);background:var(--st-ok-fl);
+ color:var(--st-ok);font-size:var(--t-klein)}
+.wis-befund-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.wis-nachher{max-width:180px;min-height:var(--tap)}
+
+/* -- LE TELEPHONE A LE DERNIER MOT (clause 228) : une colonne, une gouttiere
+      de 16 px, la barre d action en bas dans la zone sure, et aucune cible
+      sous 44 px. -- */
+@media(max-width:430px){
+ .wis{gap:var(--sp-2);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+ .wis-kopf{padding:var(--sp-2);border-radius:var(--r-s)}
+ .wis-kopf-zeile{gap:var(--sp-2)}
+ .wis-titel{font-size:var(--t-kopf)}
+ .wis-wahl{flex:1 1 100%}
+ .wis-stufen,.wis-sim,.wis-form,.wis-vergleich{grid-template-columns:1fr}
+ .wis-gegen{grid-template-columns:auto 1fr}
+ .wis-aktionen{position:sticky;bottom:0;z-index:2;flex-direction:column;
+  padding:var(--sp-2) 0 calc(var(--sp-2) + var(--sicher-unten));
+  background:var(--grund);border-top:1px solid var(--linie)}
+ .wis-aktionen>button,.wis-befund-akt>button{width:100%}
+ .wis-nachher{max-width:none;width:100%}
+ .wis-tabelle th,.wis-tabelle td{padding:var(--sp-1) var(--sp-2)}
+}
+@media(prefers-reduced-motion:reduce){
+ .wis-stufe,.wis-mehr{transition:none}
+ .wis-stufe:hover{transform:none}
+}
+/* ---- fin ANKER-E1-WIRTSCHAFT ---- */
+
 `;

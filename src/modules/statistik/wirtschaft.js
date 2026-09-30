@@ -1174,3 +1174,85 @@ export function abschlussBild({ vorher = null, nachher = null } = {}) {
   return { vorher: v, nachher: n, veraenderung: R2(n - v), messbar: true,
     satz: `Vorher ${euro(v)} → nachher ${euro(n)} (${n - v >= 0 ? "+" : ""}${euro(R2(n - v))}).` };
 }
+
+/* ------------------------------------------------------------
+ *  ⑫ LES TROIS NIVEAUX POUR UNE LIGNE DE RENTABILITÉ.
+ *
+ *  Règle 19 du concept du 07.08 : on ne recompte rien. `buildGeld` a déjà
+ *  réparti l'ENCAISSÉ sur les Baustellen (par Rechnungs-Nr au Kasten, par
+ *  A-Nummer, par lien manuel, par nom) et mis de côté les créances. Cette
+ *  fonction ne refait pas ce travail : elle l'HABILLE des quatre états, de
+ *  sorte que l'écran n'ait plus une seule addition à faire lui-même.
+ *
+ *  C'est ici que le libellé faux se répare. Ce que le cockpit appelle
+ *  « Erlöse fakturiert » est `zeile.erloes`, c'est-à-dire l'ENCAISSÉ : il
+ *  devient la stufe 2, et la stufe 1 reçoit enfin son vrai contenu.
+ * ---------------------------------------------------------- */
+export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [] } = {}) {
+  const z = zeile || {};
+  const name = clean(z.baustelle);
+  const eingPosten = [betragPosten({
+    wert: z.erloes == null || z.erloes === "" ? null : +z.erloes,
+    art: "rentabilitaet", id: name || null, quelle: "geld.erloes",
+    label: "Zugeordnete Zahlungseingänge",
+    grund: z.erloes == null ? "kein Erlös zugeordnet" : "" })];
+  const fordPosten = (Array.isArray(forderungen) ? forderungen : [])
+    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase())
+    .map((f) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : +f.offen,
+      art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
+      label: `${clean(f.nr) || "Rechnung"} offen`,
+      grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
+  // Stufe 3 — ce qui est fait et pas encore facturé. Sans liste fournie, on
+  // n'INVENTE pas : quand la ligne dit elle-même qu'aucun Erlös n'existe en
+  // face de ses coûts (`erloesFehlt`), on pose UN état « facture en attente »
+  // au montant inconnu. C'est un état, pas un zéro, et surtout pas une
+  // estimation fabriquée à partir des coûts.
+  const erbPosten = (Array.isArray(erbracht) ? erbracht : [])
+    .filter((e) => e && (!clean(e.baustelle) || clean(e.baustelle).toLowerCase() === name.toLowerCase()))
+    .map((e) => betragPosten({ zustand: "rechnung_offen",
+      schaetzwert: e.betrag == null || e.betrag === "" ? null : +e.betrag,
+      art: clean(e.lnId) ? "ln" : (clean(e.schichtId) ? "schicht" : "ln"),
+      id: clean(e.id) || clean(e.lnId) || clean(e.schichtId) || null,
+      label: clean(e.label) || "Leistung", quelle: clean(e.quelle) || "ln" }));
+  if (!erbPosten.length && z.erloesFehlt)
+    erbPosten.push(betragPosten({ zustand: "rechnung_offen", art: "baustelle",
+      id: name || null, quelle: "rentabilitaet",
+      label: "Leistung erbracht, keine Rechnung zugeordnet",
+      grund: "Rechnung ausstehend — Betrag unbekannt" }));
+  return {
+    fakturiert: betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
+      formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
+    eingegangen: betragSumme(eingPosten, { titel: "Erlöse eingegangen",
+      formel: "was der Geld-Motor dieser Baustelle an Zahlungseingängen zugeordnet hat" }),
+    erbrachtOffen: betragSumme(erbPosten, { titel: "Erbracht, noch nicht fakturiert",
+      formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" }),
+    forderung: betragSumme(fordPosten, { titel: "Offene Forderungen",
+      formel: "Summe der offenen Beträge im Rechnungsregister" }),
+  };
+}
+
+/* ------------------------------------------------------------
+ *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
+ *  L'écran ne décide pas de ce qui manque : il relit ce que les trois
+ *  niveaux et la ligne disent déjà. Sans cette fonction, chaque surface
+ *  fabriquerait sa propre liste, et deux écrans donneraient deux verdicts
+ *  sur le même chantier.
+ * ---------------------------------------------------------- */
+export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null } = {}) {
+  const z = zeile || {};
+  const out = [];
+  const s = stufen || erloesStufenJeBaustelle({ zeile: z });
+  if (s.erbrachtOffen.teile.length)
+    out.push({ art: "rechnung_fehlt", ref: clean(z.baustelle) || null,
+      text: `${s.erbrachtOffen.teile.length}× Leistung ohne Rechnung` });
+  for (const p of s.fakturiert.unbekannt)
+    out.push({ art: "betrag_unbekannt", ref: p.id,
+      text: `${p.label || p.id || "Position"}: ${p.grund || "Betrag unbekannt"}` });
+  if (+z.pauschalUmlage > 0 && +z.kosten > 0 && +z.pauschalUmlage >= 0.15 * +z.kosten)
+    out.push({ art: "nicht_zugeordnet", ref: clean(z.baustelle) || null,
+      text: `${euro(z.pauschalUmlage)} Kosten sind nur pauschal umgelegt, nicht direkt zugeordnet` });
+  if (vergleich && vergleich.vergleichbar === false)
+    out.push({ art: "regel_fehlt", ref: null,
+      text: `Kein belastbarer Vergleich: ${vergleich.grund}` });
+  return out;
+}
