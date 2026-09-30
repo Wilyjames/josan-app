@@ -128,7 +128,9 @@ export function konditionFehler(k) {
   // version ne sait pas de quel côté d'une frontière d'argent elle tombe, et
   // la maison a déjà tranché qu'on ne devine jamais (lib/lohn.js, 05.09).
   if (!clean(x.gueltigAb)) return "Gültig ab ist Pflicht";
-  if (!gueltigAbVon(x)) return "Gültig ab muss ein Tag sein (JJJJ-MM-TT)";
+  // La FORME (gueltigAbVon) et le JOUR (istEchterTag) : « 2026-13-45 » a la
+  // forme et n'est pas un jour. Voir le bloc de `istEchterTag`.
+  if (!gueltigAbVon(x) || !istEchterTag(x.gueltigAb)) return "Gültig ab muss ein Tag sein (JJJJ-MM-TT)";
   return "";
 }
 
@@ -232,6 +234,27 @@ export function konditionHistorie(liste, schluessel, datum) {
       stand: jetzt && jetzt.id === k.id ? "inKraft" : (tag && k.gueltigAb > tag ? "kuenftig" : "abgeloest"),
     };
   });
+}
+
+/** CE JOUR EXISTE-T-IL VRAIMENT ?
+ *
+ *  Mesuré au banc le 30.09 : `gueltigAbVon` (lib/lohn.js, 05.09) ne juge que
+ *  la FORME — `^\d{4}-\d{2}-\d{2}$`. « 2026-13-45 » la passe, et ce n'est pas
+ *  un jour. Pour une règle de Zuschlag c'était sans conséquence visible ;
+ *  pour un TAUX, cela ouvre deux trous : la serrure du mois compare
+ *  « 2026-13 » à un Monatsabschluss qui n'existera jamais, donc elle ne
+ *  refuse rien, et la version se range dans l'ordre lexical à une place que
+ *  personne ne peut atteindre.
+ *
+ *  On ne touche PAS à `gueltigAbVon` — c'est un garde existant, partagé avec
+ *  les Zuschläge et le VMA, et l'affaiblir ou le durcir sous d'autres portes
+ *  n'appartient pas à cette mission. On ajoute la question ici, à la porte
+ *  qui en a besoin : le jour reconstruit doit se relire identique. */
+export function istEchterTag(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(iso));
+  if (!m) return false;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return isoDay(d) === m[0];
 }
 
 /** La veille d'un jour ISO, en heure LOCALE. Une frontière d'argent ne se
