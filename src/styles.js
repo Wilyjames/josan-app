@@ -12591,9 +12591,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .w4a-kopf-t{min-width:0;flex:1 1 auto}
 .w4a-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
 .w4a-sub{margin-top:2px;font-size:var(--t-klein);color:var(--tx-muted);
- line-height:var(--lh-text);overflow-wrap:anywhere}
+ line-height:var(--lh-text);overflow-wrap:break-word}
+/* La ligne du style porte depuis la clause 250 (6) le NOM du planificateur :
+   un nom composé ne sort donc plus de la colonne au téléphone. */
 .w4a-stil{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-stark);
- letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx)}
+ letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx);
+ overflow-wrap:break-word;min-width:0}
 .w4a-x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);
  display:inline-flex;align-items:center;justify-content:center;
  background:none;border:1px solid var(--linie);border-radius:var(--r-knopf);
@@ -12622,11 +12625,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .w4a-warnung{border-left:3px solid var(--st-warn)}
 .w4a-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .w4a-karte-t{font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);
- overflow-wrap:anywhere}
+ overflow-wrap:break-word}
 .w4a-karte-namen{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
- line-height:var(--lh-text);overflow-wrap:anywhere}
+ line-height:var(--lh-text);overflow-wrap:break-word}
 .w4a-karte-e{margin:0;max-width:var(--lese);font-size:var(--t-klein);color:var(--tx-muted);
- line-height:var(--lh-lesen);overflow-wrap:anywhere}
+ line-height:var(--lh-lesen);overflow-wrap:break-word}
 .w4a-karte-basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
  font-size:var(--t-klein);min-width:0}
 .w4a-karte-basis .k{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
@@ -12650,9 +12653,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .w4a-kandidat:last-child{border-bottom:none}
 .w4a-kandidat-gesperrt{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
 .w4a-kandidat-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
-.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:anywhere}
+.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
 .w4a-kandidat-m{font-size:var(--t-klein);color:var(--st-gefahr);line-height:var(--lh-text);
- overflow-wrap:anywhere}
+ overflow-wrap:break-word}
 .w4a-warum{margin-left:auto;min-height:var(--tap)}
 .w4a-einplanen{width:auto;padding:9px 16px;font-size:var(--t-klein);min-height:var(--tap)}
 
@@ -12668,12 +12671,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);
  line-height:var(--lh-text);min-width:0;padding:2px 0}
 .w4a-grund .wchip{justify-self:start}
-.w4a-grund-t{min-width:0;overflow-wrap:anywhere}
+.w4a-grund-t{min-width:0;overflow-wrap:break-word}
 .w4a-grund-w{color:var(--tx-muted);text-align:right;font-variant-numeric:tabular-nums;
- overflow-wrap:anywhere}
+ overflow-wrap:break-word}
 .w4a-grund-p{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
 .w4a-grund-m{grid-column:2 / -1;font-style:normal;font-size:var(--t-mikro);
- color:var(--tx-muted);overflow-wrap:anywhere}
+ color:var(--tx-muted);overflow-wrap:break-word}
 .w4a-inert{color:var(--tx-muted)}
 
 /* ---- LA SECTION « WARUM » ---- */
@@ -12683,10 +12686,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);padding:var(--sp-1) 0;
  border-bottom:1px solid var(--linie-weich);min-width:0}
 .w4a-warum-z:last-child{border-bottom:none}
-.w4a-warum-t{min-width:0;overflow-wrap:anywhere}
+.w4a-warum-t{min-width:0;overflow-wrap:break-word}
 .w4a-warum-a{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
 .w4a-warum-g{text-align:right;color:var(--tx-muted);font-variant-numeric:tabular-nums;
- overflow-wrap:anywhere}
+ overflow-wrap:break-word}
 
 /* Le chiffre de ce panneau s aligne en chiffres tabulaires meme hors
    tableau : .tbl td.num ne vaut que dans une cellule. */
