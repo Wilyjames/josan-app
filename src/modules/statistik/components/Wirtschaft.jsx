@@ -117,7 +117,17 @@ function StufenKarte({ summe, anker, ton }) {
   );
 }
 
+/** La garde de l'hôte : sans contexte (la Rentabilität pas encore construite),
+ *  l'écran ÉCRIT qu'il n'a pas mesuré, au lieu de tomber avec la page. Les
+ *  hooks de l'écran restent dans WirtschaftInhalt, donc inconditionnels. */
 export default function Wirtschaft({ ctx }) {
+  if (!ctx || !ctx.rentab || !ctx.rentab.res || !ctx.rentab.geld) {
+    return <div className="wis-leer" data-anker="wirtschaft.ungelesen">{tt("nicht gemessen")}</div>;
+  }
+  return <WirtschaftInhalt ctx={ctx} />;
+}
+
+function WirtschaftInhalt({ ctx }) {
   const { rentab, toast, drole } = ctx;
   const { geld, res } = rentab;
   // `Array.isArray` et non `res.zeilen || []` : un repli muet transforme une

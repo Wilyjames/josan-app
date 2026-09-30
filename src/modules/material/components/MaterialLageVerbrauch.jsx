@@ -240,7 +240,7 @@ export default function MaterialLageVerbrauch({
       {/* LE BUREAU — un tableau dans son enveloppe défilante. */}
       {bilanz.zeilen.length > 0 && (
         <div className="tbl-wrap mlv-tbl-wrap" data-anker="mlv-tbl-wrap">
-          <table className="tbl mlv-tbl" data-anker="mlv-tbl">
+          <div className="table-scroll"><table className="tbl mlv-tbl" data-anker="mlv-tbl">
             <thead>
               <tr>
                 <th>{tt("Artikel")}</th>
@@ -279,7 +279,7 @@ export default function MaterialLageVerbrauch({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
 
@@ -367,7 +367,7 @@ export default function MaterialLageVerbrauch({
           pas : il reste lisible, barré de son motif. */}
       {verbrauchZeilen.length > 0 && (
         <div className="tbl-wrap" data-anker="mlv-verbrauch-wrap">
-          <table className="tbl" data-anker="mlv-verbrauch-tbl">
+          <div className="table-scroll"><table className="tbl" data-anker="mlv-verbrauch-tbl">
             <thead>
               <tr>
                 <th>{tt("Bestätigter Verbrauch")}</th>
@@ -420,7 +420,7 @@ export default function MaterialLageVerbrauch({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </section>

@@ -87,7 +87,14 @@ vi.mock("@tanstack/react-query", () => {
   });
   class QueryClient {}
   const QueryClientProvider = ({ children }) => children;
-  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+  // 30.09.2026 — E2 (KonditionenGueltigAb) écrit par useMutation : le double
+  // rend un objet inerte, comme useQueryClient ; l'audit ne mesure que le rendu.
+  const useMutation = (opts) => {
+    const o = opts || {};
+    return { mutate: () => {}, mutateAsync: async (v) => (o.mutationFn ? o.mutationFn(v) : undefined),
+      isPending: false, isLoading: false, isError: false, isSuccess: false, error: null, data: undefined, reset: () => {} };
+  };
+  return { useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider };
 });
 
 // ------------------------------------------------------------

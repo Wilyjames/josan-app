@@ -79,6 +79,8 @@ export function dispoVorname(email,dispoProfiles){
   const p=(dispoProfiles||{})[emLow(email)];
   const n=(p&&p.name||"").trim();
   return n?n.split(/\s+/)[0]:"";}
+// 30.09.2026 . Wortlaut 260 : le NOM COMPLET de qui signe dans la Dispo (le profil, sinon son e-mail) ; jamais un libelle de role, jamais un tiret : une signature nomme une personne ou rien.
+export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];return String((p&&p.name)||email||"").trim();}
 // Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
 export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
 // ============================================================
@@ -220,7 +222,7 @@ export const DISPO_ALLOW={
  // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
- einsatzleiter:["cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten

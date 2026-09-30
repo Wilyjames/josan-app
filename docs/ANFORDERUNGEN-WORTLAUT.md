@@ -5874,3 +5874,42 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    Leistungsnachweis écrit ce statut dans la remarque de la ligne de la
    Sakra (clauses 238 et 239), et la Checkliste et la Kontrolle lisent le
    même statut.]
+
+« on va egalement faire un  update par rapport au LN-vorbereitung. on veut egalement pouvoir appreter la signature digitale du Leistungsnachweis par le bauüberwacher sur l application.  donc apres le leistungsnachweis soit vorbeireiten dans l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a qui de droit ) peut le modifier manuellement ou l ajuster selon la realite sur le terrain. une fois que tout est fait selon sa modification il envoie au sakra ou a qui de droit qui peut le recevoir dans son profil ( dans l app) ou via wiassap. . Le Sakra ou ceux qui recoivent le leistungsnachweis doivent pouvoir signer le leistungsnachweis . le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de LN infrago , FWD ou Fsg).  donc tu dois rendre cette partie du LN signable de l app. Le sakra ne signe que sur le LN de infrago. La ou il doit signer je l upload ( l endroit ou il doit signer dans le LN infrago.  pour les 2 autres type le Sakra ne signe pas... donc au numero 12 de chaque type de LN et ce que je te t ai envoyer de infrago ca doit etre signable. signable dans le panel de celui qui recoit le leistungsnachweis vorbereitet ( sakra usw). une fois que leleistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager peut modifier manuellement toutes les infos..ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via l app et via whassap..le Leistungsnachweis vorbereitet conforme doit egalement etre tellecharger... une fois que le sakra ou celui qui doit recevoir  ..le Leistungsnachweis conforme..il doit pouvoir via l app le fairesigner par le bauüberwacher au point 12..et s il s agit de infrago le sakra ou celui qui recoit doit signer lui meme a l endroit indiquer..Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement renvoyer par pdf au leistungsnachweis manager... ... c est ici le LN digital..tout les ln ne se feront pas signer digitalement mais c est une alternative qui doit etre possible..parcek tout les bauüberwacher n accepte ps la signature digital » (30.09.2026, vers 17h40, Wilfrid, CEO, avec une capture de la zone « Sachlich richtig durch SAKRA : Datum, Unterschrift : Josan GmbH, Firma und Name des SAKRA in Blockschrift » du LN InfraGO, gardée sous docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png)
+
+« lance les agent et programme cela » « programme egalement ce qui te reste a faire pour tout programmerles updates » (30.09.2026, même message)
+
+[→ (263) LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA
+   MAIN, S'ENVOIE, SE FAIT SIGNER DANS L'APP ET REVIENT SIGNÉ. Six pas.
+   ① L'app prépare le Leistungsnachweis (LN-Vorbereitung, clauses 230, 237,
+   257). ② Le Leistungsnachweis-Manager, AVANT l'envoi, peut modifier à la
+   main toutes les informations du LN vorbereitet et l'ajuster à la réalité
+   du terrain. ③ Le LN conforme s'envoie au Sakra ou à qui de droit, par
+   l'app (il le reçoit dans son profil) et par WhatsApp, et se télécharge.
+   ④ Celui qui le reçoit (le Sakra ou qui de droit) fait signer le
+   Bauüberwacher dans l'app au n° 12, quel que soit le type de LN (InfraGO,
+   FWD, FSG) ; c'est cette partie du LN qui devient signable dans l'app,
+   dans le panneau de celui qui reçoit le LN vorbereitet. ⑤ Sur le LN
+   InfraGO seulement, le Sakra (ou celui qui reçoit) signe lui-même à
+   l'endroit indiqué par la capture (« Sachlich richtig durch SAKRA ») ; sur
+   le FWD et le FSG le Sakra ne signe pas. ⑥ Le LN signé se télécharge en
+   PDF et revient par PDF au Leistungsnachweis-Manager. Tous les LN ne se
+   signeront pas digitalement : c'est une alternative qui doit exister,
+   parce que tous les Bauüberwacher n'acceptent pas la signature digitale ;
+   le papier reste (clause 260).]
+
+« le Einsaztleiter doit avoir acces a tout ce qui concerne le material » (30.09.2026, vers 17h55, Wilfrid, CEO, en réponse à la question : l'Einsatzleiter reçoit-il la vue Material, ou la notification du Verbrauch va-t-elle à la Materialverwaltung ?)
+
+[→ (264) L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes
+   les vues du matériel (Material, Material-QR, la Material-Lage et le
+   Verbrauch, ce qui en dépend) entrent dans le menu de l'Einsatzleiter ;
+   les notifications du matériel qui lui sont adressées s'ouvrent donc chez
+   lui. Les notifications de F1 gardent leur destinataire.]
+
+« tout ce qui a deja ete fait doit etre deployer en production » « tout doit etre dans le stagin et en production » « tout ce qui a deja ete fait jusquici qui est vert doit etre deployer en production et dans le stain » « staging » (30.09.2026, vers 17h55, Wilfrid, CEO)
+
+[→ (265) TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION,
+   MAINTENANT. La tête de v2-socle, chaîne verte (bancs, build, Gate Sweep),
+   part dans les deux mondes ; l'attente de la clause 228 (revue des captures
+   premium avant tout déploiement) est levée par cette décision. Ce qui
+   n'est pas vert ne part pas.]

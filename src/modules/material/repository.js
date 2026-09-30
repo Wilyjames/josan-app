@@ -304,7 +304,7 @@ const kv = {
         titel: "Verbrauch weicht vom Plan ab",
         text: `${neu.name} · ${neu.menge} ${neu.einheit || ""} / ${geplant} · `
           + `${neu.schicht.baustelle || ""} ${neu.schicht.tag || ""}`,
-        ziel: { view: "materiallage" } });
+        ziel: { view: "material" } });
     }
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;
@@ -355,7 +355,7 @@ const kv = {
       typ: "material_verbrauch_zurueckgenommen", prioritaet: "wichtig",
       titel: "Bestätigter Verbrauch zurückgenommen",
       text: `${alt.name} · ${alt.menge} ${alt.einheit || ""} · ${clean(grund)}`,
-      ziel: { view: "materiallage" } });
+      ziel: { view: "material" } });
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;
   },

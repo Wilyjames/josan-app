@@ -367,7 +367,10 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       "kontrolleOffen", "abwesenheitOffen", "materialNichtBereit", "unterkunftFehlt",
       "berichtKritisch", "todosBlockiert"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
-      "maNichtPlanbar", "todosUeberfaellig"]) tout[q] = 0;
+      "maNichtPlanbar", "todosUeberfaellig",
+      // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager
+      // non encore regardé est une source de la file comme les autres.
+      "lohnAbrechnungUngesehen"]) tout[q] = 0;
     expect(rendreRadar("teamleiter", tout)).toContain("Keine Eskalation");
     // Une seule source muette, et le vide cesse d'être rassurant.
     const teilweise = { ...tout };

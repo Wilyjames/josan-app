@@ -52,7 +52,7 @@
 //  sort jamais (Wilfrid, update 13 : « Ne pas exposer l'adresse privée du
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { isoDay, revDate } from "../../lib/dates.js";
 // LA RÈGLE DU TANKGELD NE SE RECOPIE PAS. `betragVorschlag` est la seule
 // écriture de la maison pour « km × consommation × prix », et le rôle
@@ -260,14 +260,14 @@ export function fahrtRegelStand(regeln) {
   if (r === "km_satz") {
     const ok = Number(P.kmSatzEuro) > 0;
     return { regel: "km_satz", bereit: ok, fehlt: ok ? [] : ["kmSatzEuro"],
-      text: ok ? `Kilometersatz ${P.kmSatzEuro} €/km` : "Regel fehlt" };
+      text: ok ? `Kilometersatz ${euro(P.kmSatzEuro)}/km` : "Regel fehlt" };
   }
   const fehlt = [];
   if (!(Number(P.verbrauchL100) > 0)) fehlt.push("verbrauchL100");
   if (!(Number(P.preisEurL) > 0)) fehlt.push("preisEurL");
   return { regel: "tankgeld", bereit: !fehlt.length, fehlt,
     text: fehlt.length ? "Regel fehlt"
-      : `Tankgeld ${P.verbrauchL100} l/100 km × ${P.preisEurL} €/l` };
+      : `Tankgeld ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l` };
 }
 
 /** Le coût des trajets répétés, avec sa formule et ses hypothèses.
@@ -301,14 +301,14 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
     ? rund2(kmGesamt * Number(P.kmSatzEuro))
     : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
   let formel = nachKm
-    ? `${kmGesamt} km × ${P.kmSatzEuro} €/km`
-    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${P.preisEurL} €/l`;
+    ? `${kmGesamt} km × ${euro(P.kmSatzEuro)}/km`
+    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };
   const zusatz = Number.isFinite(weitere) && weitere > 0 ? rund2(weitere) : 0;
   if (zusatz > 0) {
-    formel += ` + ${zusatz} € weitere Fahrtkosten`;
+    formel += ` + ${euro(zusatz)} weitere Fahrtkosten`;
     annahmen.push("weitere zulässige Fahrtkosten laut Spesenpolitik");
   }
   // « Tankgeld ODER coût kilométrique, jamais les deux » : une seule des deux
@@ -350,7 +350,7 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
   if (preisProNachtEuro == null || !Number.isFinite(preis) || preis <= 0)
     return ohneUrteil("preis_unbekannt", "Preis pro Nacht unbekannt");
   const grund = rund2(n * preis);
-  teile.push({ was: "Nächte", formel: `${n} × ${preis} €`, betrag: grund });
+  teile.push({ was: "Nächte", formel: `${n} × ${euro(preis)}`, betrag: grund });
   let summe = grund;
   for (const [text, wert] of [
     ["Fixkosten", fixkostenEuro],
@@ -359,7 +359,7 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
   ]) {
     const v = Number(wert);
     if (!Number.isFinite(v) || v <= 0) continue;
-    teile.push({ was: text, formel: `+ ${rund2(v)} €`, betrag: rund2(v) });
+    teile.push({ was: text, formel: `+ ${euro(v)}`, betrag: rund2(v) });
     summe = rund2(summe + v);
   }
   // LE PLAFOND N'EXISTE PAS ENCORE (clause 224 ⑥). Tant que `maxProNachtEuro`
@@ -395,7 +395,7 @@ export function ersparnisRechnen({ fahrtEuro = null, unterkunftEuro = null, rege
     ersparnisProzent: proz,
     schwelleProzent: Number.isFinite(schwelle) ? schwelle : null,
     empfehlung: reicht ? "unterkunft" : "fahrt",
-    formel: `${f} € Fahrten − ${u} € Unterkunft = ${diff} €`
+    formel: `${euro(f)} Fahrten − ${euro(u)} Unterkunft = ${euro(diff)}`
       + (proz == null ? "" : ` (${String(proz).replace(".", ",")} %)`),
   };
 }
@@ -462,7 +462,7 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
   const ers = ersparnis && ersparnis.empfehlung === "unterkunft" ? ersparnis : null;
-  if (ers) gruende.push(`Ersparnis ${ers.ersparnisEuro} € (${ers.ersparnisProzent} %)`);
+  if (ers) gruende.push(`Ersparnis ${euro(ers.ersparnisEuro)} (${ers.ersparnisProzent} %)`);
   const nah = tageBis <= vorlauf;
   const stufe = !gruende.length ? "keine"
     : (nah && gruende.length >= 3 ? "hoch" : (gruende.length >= 2 ? "mittel" : "niedrig"));

@@ -521,7 +521,7 @@ export default function LnDossier({
           ------------------------------------------------------------ */}
       <details className="lnd-tabelle" data-anker="lnd-schritte">
         <summary>{tt("Schritte und Status")}</summary>
-        <table className="tbl">
+        <div className="table-scroll"><table className="tbl">
           <thead><tr>
             <th>{tt("Schritt")}</th><th>{tt("Von")}</th><th>{tt("Nach")}</th>
             <th>{tt("Tor")}</th><th>{tt("Beweis")}</th>
@@ -538,7 +538,7 @@ export default function LnDossier({
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         {ohneTor.length ? (
           <p className="lnd-offen" data-anker="lnd-schritte-ohne-tor">
             {ohneTor.length} {tt("Schritt(e) ohne Tor — erkannt, noch nicht geschrieben.")}

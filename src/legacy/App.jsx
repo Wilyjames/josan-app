@@ -141,7 +141,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -2763,7 +2763,7 @@ const NAVG=[
  // rentabilité par chantier automatique (+ Pauschal-Umlage carburant),
  // Kostenmodell flexible, analyse de déficit (mesures + chiffres). Ces vues
  // n'apparaissent que pour statistiker (+ GF/Admin), filtrées par `allow`.
- ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Defizit-Analyse",I.alert]]],
+ ["STATISTIK",[["rentab","Rentabilität je Baustelle",I.chart],["statzuord","Kosten-Zuordnung",I.inbox],["statkosten","Kostenmodell",I.euro],["defizit","Wirtschaft",I.euro]]],
  // Cahier §13 (Bloc 5.3) : menus consolidés — « Material » est LE module
  // complet (l'ancienne mosaïque semaine s'édite dans le Wochenplan, #10).
  // n°60 (04.08) : « restaure les menu d avant..Material /material qr..remets la
@@ -4014,6 +4014,11 @@ function Dispo(props){
         ============================================================ */}
     <PhaseCTor data={data} drole={drole}
       akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition"}
+      /* Wortlaut 260 : qui signe, par son nom complet (le profil Dispo, sinon
+         l'e-mail) et le Mitarbeiter rattaché au compte — jamais un prénom seul,
+         jamais un libellé de rôle. */
+      unterzeichner={{name:unterzeichnerName(props.account?.email,props.dispoProfiles),
+        maId:props.account?.mitarbeiter_id||null,drole}}
       schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
       toast={props.toast}/>
     {/* Échap ferme depuis le tiroir lui-même — la garde `window` (l. ~2177)
@@ -8254,7 +8259,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 return{index:x.index,id:x.maId||x.abMaId||nm,name:nm,funktion:x.funktion,
                   personalnummer:(ma&&clean(ma.personalnr))||"",
                   lnwBuchstabe:x.lnwBuchstabe||""};})}
-            kunde={kundenStammVon(data.stammdaten).find(k=>gleicherName(k.name,D.kunde))||null}
+            kunde={(kundenStammVon(data.stammdaten)||[]).find(k=>gleicherName(k.name,D.kunde))||null}
             onNachweisAendern={(nNeu)=>setNachweis(zDetail.bi,zDetail.d,nNeu)}
             onPersonAendern={(pi,zelleNeu)=>setPersonLnw(zDetail.bi,pi,zDetail.d,zelleNeu)}
             onSchliessen={()=>setZDetail(null)}/>

@@ -376,10 +376,10 @@ describe("F2 · UNIT — la recette écrite du concept, mot pour mot", () => {
     expect(d.empfehlung).toBe("unterkunft");
     expect(d.dringlichkeit.stufe).toBe("hoch");
     // AUDITABLE : la formule et les hypothèses sortent avec le chiffre.
-    expect(d.fahrt.formel).toContain("4000 km × 0.3 €/km");
+    expect(d.fahrt.formel).toContain("4000 km × 0,30 €/km");
     expect(d.fahrt.annahmen[0]).toContain("5 Hin- und Rückfahrten");
-    expect(d.unterkunft.formel).toContain("4 × 70 €");
-    expect(d.ersparnis.formel).toContain("1200 € Fahrten − 315 € Unterkunft");
+    expect(d.unterkunft.formel).toContain("4 × 70,00 €");
+    expect(d.ersparnis.formel).toContain("1200,00 € Fahrten − 315,00 € Unterkunft");
     expect(d.dringlichkeit.entscheidenBis).toBe("2026-10-02");
   });
 

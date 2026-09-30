@@ -105,6 +105,10 @@ export const STATE_KEYS = [
   "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
   "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
+  // 30.09.2026 — phases E et F du concept (clause 219) : les Befunde de la
+  // Wirtschaft (E1) et les décisions de logement (F2) sont des SAISIES : elles
+  // se sauvegardent et partent à la sortie d'usine, comme les Anträge.
+  "state:statistik_befunde", "state:unterkunft_entscheidungen",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -162,6 +166,11 @@ export const ZUSATZ_BACKUP_KEYS = [
   // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
   // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
   "state:dokumente",
+  // 30.09.2026 — phases E et F (clause 219) : les Konditionen datées du Lohn
+  // (E2, update 10) et les sept paramètres de la décision de logement (F2,
+  // clause 224) sont des RÉGLAGES de la maison : ils se sauvegardent et
+  // survivent à la sortie d'usine, comme les seuils de la Dokumentation.
+  "state:lohnkonditionen", "state:unterkunft_entscheidung_regeln",
   // 29.09.2026 — UPDATE 17 (clause 226), le sidecar du Zeitbefund
   // (`modules/zeitbefund/repository.js`). Il ne porte AUCUN fait que les
   // quatre clés d'hier portent déjà — il porte ce qu'elles ne savent pas

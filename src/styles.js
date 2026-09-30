@@ -11655,7 +11655,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich);min-width:0}
 .lnd-tag-d{font-weight:var(--fw-text)}
 .lnd-tag-k{font-size:var(--t-mikro);color:var(--tx-muted)}
-.lnd-versionen li{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:anywhere}
+.lnd-versionen li{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
 
 /* LE LECTEUR DE PDF. Le defilement vit DANS son enveloppe : une page de
    2000 px de large ne pousse pas la page entiere de cote. */
@@ -12047,7 +12047,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  color:var(--tx-muted)}
 .wis-beleg-id{font-family:var(--jf-mono);color:var(--tinte);
  overflow-wrap:anywhere}
-.wis-beleg-label{flex:1 1 120px;color:var(--tx-body);min-width:0;overflow-wrap:anywhere}
+.wis-beleg-label{flex:1 1 120px;color:var(--tx-body);min-width:0;overflow-wrap:break-word}
 .wis-ohne-id{opacity:.72;font-style:italic}
 .wis-formel{color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
 
@@ -12071,7 +12071,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
  border:1px solid var(--linie)}
 .wis-stumm{opacity:.68}
-.wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:anywhere}
+.wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
 .wis-rang-b{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tinte)}
 .wis-rang-h{flex:1 1 100%;font-size:var(--t-klein);color:var(--tx-muted)}
 .wis-art{padding:2px var(--sp-2);border-radius:var(--r-voll);font-size:var(--t-mikro);
@@ -12141,7 +12141,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .wis-b-abgeschlossen{border-left-color:var(--st-ok)}
 .wis-b-zurueckgenommen{border-left-color:var(--st-neutral);opacity:.7}
 .wis-befund-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
-.wis-befund-kopf b{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:anywhere}
+.wis-befund-kopf b{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
 .wis-befund-st{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
  color:var(--tx-muted)}
 .wis-befund-zeile{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
@@ -12239,7 +12239,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  font-size:var(--t-text);font-weight:var(--fw-text);text-align:left;cursor:pointer;
  transition:background var(--tr-fix)}
 .kge-serie-kopf:hover{background:var(--flaeche-tief)}
-.kge-serie-titel{min-width:0;overflow-wrap:anywhere}
+.kge-serie-titel{min-width:0;overflow-wrap:break-word}
 .kge-serie-zahl{flex:none;min-width:26px;padding:2px 8px;border-radius:var(--r-voll);
  background:var(--akzent-weich);color:var(--akzent-tx);
  font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;text-align:center}
@@ -12250,7 +12250,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
 .kge-betrag{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
 .kge-spanne{font-size:var(--t-klein);color:var(--tinte);white-space:nowrap}
-.kge-notiz{min-width:0;font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:anywhere}
+.kge-notiz{min-width:0;font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
 .kge-zurueck{min-height:var(--tap)}
 .kge-ruecknahme{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);
  border-color:var(--st-gefahr)}

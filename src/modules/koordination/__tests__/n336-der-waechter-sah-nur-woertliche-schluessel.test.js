@@ -164,7 +164,9 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
 
   it("⑥ chaque ligne du Morgen-Digest est traduite dans les cinq langues", () => {
     const etiketten = digestEtiketten();
-    expect(etiketten.length, "le digest a perdu des lignes").toBe(19);
+    // 30.09.2026 · E4 (update 16) : la vingtième ligne, « Stunden vom
+    // Lohn-Manager abgerechnet — noch nicht angesehen ».
+    expect(etiketten.length, "le digest a perdu des lignes").toBe(20);
     // Les cinq lignes que l'ecran du 22.08 a rendues en allemand. Trois
     // d'entre elles sont devenues des FAITS de la file unique (D4) : leur
     // phrase a perdu son compte entre parentheses, parce que le nombre voyage

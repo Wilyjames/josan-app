@@ -72,7 +72,7 @@ import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
  *  arrive. C'est `PhaseCTor.jsx`, minuscule et synchrone, qui écoute ; il ne
  *  monte celui-ci QUE lorsqu'un écran est demandé.
  */
-export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast }) {
+export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = "", schreibRechte = null, toast, unterzeichner: unterzeichnerVonOben = null }) {
   const qc = useQueryClient();
 
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
@@ -553,7 +553,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  SUR QUELLES SCHICHTEN : celles de l'envoi (`einsaetzeVon`). La Sakra qui
   //  reçoit la feuille est celle sur l'appareil de qui le client signe.
   // ------------------------------------------------------------
-  const unterzeichner = { name: akteurPerson(verlaufAkteur()) || "", maId: null, drole };
+  //  SON NOM COMPLET. L'acteur de session de la Dispo est un PRÉNOM (App.jsx,
+  //  « Guten Morgen ») : une signature « Egon · 30.09.2026 » ne nommerait
+  //  personne. App.jsx passe donc `unterzeichner` (le nom du profil Dispo,
+  //  sinon l'e-mail, et le Mitarbeiter rattaché au compte) ; la personne de la
+  //  session reste le repli quand l'hôte ne le passe pas.
+  const unterzeichner = unterzeichnerVonOben && clean(unterzeichnerVonOben.name)
+    ? { name: clean(unterzeichnerVonOben.name), maId: unterzeichnerVonOben.maId || null, drole: clean(unterzeichnerVonOben.drole) || drole }
+    : { name: akteurPerson(verlaufAkteur()) || "", maId: null, drole };
   const unterschriftFuer = (dok) => {
     const einsaetze = (dok && einsaetzeVon(dok)) || [];
     return {

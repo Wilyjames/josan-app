@@ -159,7 +159,7 @@ const _befunde = {
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
         + (b.betrag == null ? "Betrag unbekannt" : euro(b.betrag))
         + ` · Frist ${b.frist} · Nachweis: ${b.nachweis}`,
-      ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+      ziel: { view: "defizit", baustelle: b.baustelle } });
     return b;
   },
 
@@ -183,7 +183,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Befund zurückgenommen: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+      ziel: { view: "defizit", baustelle: b.baustelle } });
     return neu;
   },
 
@@ -223,7 +223,7 @@ const _befunde = {
       await melde({ an: "dispo:" + an, typ: "statistik_befund", prioritaet: "info",
         titel: `Befund abgeschlossen: ${b.titel}`,
         text: `${b.baustelle} — ${bild.satz}`,
-        ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+        ziel: { view: "defizit", baustelle: b.baustelle } });
     }
     return neu;
   },
@@ -250,7 +250,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Befund wieder offen: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+      ziel: { view: "defizit", baustelle: b.baustelle } });
     return neu;
   },
 
@@ -282,7 +282,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "wichtig",
       titel: `Aufgabe: ${b.titel}`,
       text: `${b.baustelle} — Frist ${b.frist} · Nachweis: ${b.nachweis}`,
-      ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+      ziel: { view: "defizit", baustelle: b.baustelle } });
     return neu;
   },
 
@@ -309,7 +309,7 @@ const _befunde = {
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Aufgabe getrennt: ${b.titel}`,
       text: `${b.baustelle} — ${clean(grund)}`,
-      ziel: { view: "wirtschaft", baustelle: b.baustelle } });
+      ziel: { view: "defizit", baustelle: b.baustelle } });
     return neu;
   },
 };
