@@ -12264,6 +12264,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .kge-aktionen>button,.kge-zurueck{width:100%}
 }
 /* ---- fin ANKER-E2-KONDITIONEN ---- */
+/* ===================================================================
    == ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG == L ECRAN QUI MONTRE LE CALCUL
    30.09.2026 . F2, update 13 du concept (Wortlaut 219), clause 224 pour
    les parametres, clause 228 pour le rendu.
