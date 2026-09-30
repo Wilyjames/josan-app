@@ -1,0 +1,326 @@
+// ============================================================
+//  W7 · FunktionsListe — LA LISTE DE TOUS LES MITARBEITER, CLASSÉS PAR
+//  FONCTION (Wortlaut 259 · rendu premium clause 228 · saisie clause 249)
+//
+//  LE WORTLAUT, mot pour mot (Wilfrid, 30.09.2026) : « oui mais les noms ne
+//  sont pas encore classé..il va falloir une liste de tout les mitarbeiter
+//  classée avec leur fonction..c est pas encore le cas ». Cet écran EST
+//  cette liste, et il ne fait rien d'autre.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE QU'IL MONTRE, ET POURQUOI CHAQUE COLONNE EXISTE.
+//
+//  ① LE COMPTE EN TÊTE. « 86 Mitarbeiter · 31 nicht eingeordnet » : le
+//    manque se VOIT au lieu de se découvrir le jour où la cellule du plan
+//    ne propose personne. C'est la même doctrine que la bannière des
+//    clients sans LNW-Typ (KundenStammdaten) : un manque compté est un
+//    manque qu'on referme.
+//  ② LES FONCTIONS CONFIRMÉES, en pastilles. Un statut se lit dans sa
+//    pastille, jamais dans la couleur d'un bouton (charte 4B point 6).
+//  ③ LES PROPOSITIONS DU SYSTÈME, avec LEUR SOURCE ET LEUR PREUVE. Une
+//    proposition n'est jamais une confirmation : rien ne s'écrit sans le
+//    bouton « Übernehmen », et la preuve est écrite à côté du bouton —
+//    « Schein „SAKRA-Schein“ gültig bis 31.03.2027 », « 14 Schichten,
+//    zuletzt am 12.09.2026 », « 3 geplante Schichten laut Dispo ».
+//    Personne ne clique sur une proposition dont il ne lit pas le motif.
+//  ④ CELUI DONT PERSONNE NE SAIT RIEN le dit tel quel : ni fiche, ni
+//    Schein, ni Schicht, ni Dispo. L'écran ne lui invente pas une fonction
+//    pour remplir sa ligne (défaut n°449, « un inconnu montré comme un
+//    fait »).
+//
+//  CE QU'IL NE FAIT PAS. Il ne calcule RIEN : `funktionslisteBauen` et
+//  `zeilenFiltern` (lib/funktionsliste.js) sont purs et sont la seule
+//  autorité — un second tri dans le composant donnerait deux ordres pour
+//  une seule liste. Il ne juge aucun droit : `darfSchreiben` arrive en
+//  prop et le refus DIT pourquoi par son `title` (règle du 09.08 ; le banc
+//  `audit-knopf-ohne-grund` compte les infobulles vides).
+//
+//  LA SAISIE N'EST PAS REFUSÉE LETTRE PAR LETTRE (clause 249) : la
+//  recherche passe par `GeduldigesFeld`, qui garde le texte tapé et dit
+//  QUAND il jugera. Elle ne juge d'ailleurs rien du tout — elle filtre.
+//
+//  CHARTE 4B : classes déclarées dans `src/styles.js` (bloc
+//  ANKER-W7-FUNKTIONSLISTE, préfixe `.fnl-`), aucune couleur en dur,
+//  aucun `!important`, une colonne sous 430 px, cibles de 44 px, sombre
+//  complet. Chaque texte passe par `tt()`.
+//
+//  Gardes : src/modules/verwaltung/__tests__/w7-funktionsliste-schirm.test.jsx
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { berlinDatum } from "../../../lib/dates.js";
+import { funktionsCode, funktionsName } from "../../../lib/funktionen.js";
+import { QUELLE_LABEL, belegSatzMit, funktionslisteBauen, zeilenFiltern } from "../../../lib/funktionsliste.js";
+// Clause 249 : aucune saisie ne refuse lettre par lettre. Le champ garde le
+// texte tapé même quand le magasin renvoie sa valeur (règle du 24.07).
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+
+/** La pastille d'une source. Le papier est un fait établi (vert), la
+ *  Schicht passée un constat (bleu d'information), la Dispo une intention
+ *  (ambre). Aucune n'est rouge : une proposition n'est pas une faute. */
+const QUELLE_CHIP = Object.freeze({ schein: "green", schicht: "blue", dispo: "amber" });
+
+/** La preuve, dans la langue du lecteur. La composition vit dans le noyau
+ *  (`belegSatzMit`, funktionsliste.js) : le banc la joue sans rendre, et
+ *  ce fichier n'exporte que son composant (règle du rafraîchissement à
+ *  chaud — une constante exportée ici casserait le Fast Refresh). */
+const belegSatz = (v) => belegSatzMit(v, tt);
+
+/** Le libellé complet d'un code, pour l'infobulle : « 300 SAS ·
+ *  Selbstsicherung ». Le sigle seul ne dit rien à qui arrive. */
+const codeTitel = (code) => {
+  // `funktionsName` veut le NUMÉRO, pas l'écriture officielle : elle rend ""
+  // pour « 150 SA » et « Sakra » pour « 150 ». Mesuré au banc ⑤, premier
+  // rendu — sans `funktionsCode`, chaque pastille portait son propre sigle
+  // en guise d'explication, c'est-à-dire rien.
+  const n = clean(funktionsName(funktionsCode(code)));
+  return n ? `${code} · ${n}` : String(code);
+};
+
+export default function FunktionsListe({
+  stammdaten = null,
+  qualis = null,
+  wochen = null,
+  maFunktionen = null,
+  heute = null,
+  darfSchreiben = false,
+  onUebernehmen = null,
+  onZuruecknehmen = null,
+  toast = null,
+}) {
+  const [suche, setSuche] = useState("");
+  const [funktion, setFunktion] = useState("");
+  const [zuerst, setZuerst] = useState(true);
+  const [refusText, setRefusText] = useState("");
+  const [laeuft, setLaeuft] = useState("");
+  const [offenerRueckweg, setOffenerRueckweg] = useState("");
+  const [grund, setGrund] = useState("");
+
+  const liste = useMemo(
+    () => funktionslisteBauen({ sd: stammdaten, wochen, qualis, heute, maFunktionen }),
+    [stammdaten, wochen, qualis, heute, maFunktionen],
+  );
+  const zeilen = useMemo(
+    () => zeilenFiltern(liste.zeilen, { suche, funktion, nichtEingeordnetZuerst: zuerst }),
+    [liste, suche, funktion, zuerst],
+  );
+
+  // LE MOTIF DU REFUS, ÉCRIT UNE FOIS, et VIDE quand rien ne refuse : une
+  // infobulle vide écrite en dur serait un motif inventé.
+  const ohneRecht = darfSchreiben
+    ? "" : tt("Zum Einordnen der Mitarbeiter fehlt die Berechtigung für die Verwaltung.");
+
+  const rufen = async (was, args) => {
+    setRefusText("");
+    setLaeuft(`${args.maId}|${(args.codes || []).join(",")}`);
+    try {
+      const f = was === "zurueck" ? onZuruecknehmen : onUebernehmen;
+      if (typeof f !== "function") {
+        // Aucun chemin d'écriture branché : on le DIT, on ne fait pas
+        // semblant d'avoir écrit (« un PASS qui commente le désastre »).
+        setRefusText(tt("Dieser Schirm ist noch nicht mit der Tür verbunden — nichts wurde geschrieben."));
+        return;
+      }
+      await f(args);
+      if (was === "zurueck") { setOffenerRueckweg(""); setGrund(""); }
+      toast && toast(`✓ ${tt(was === "zurueck" ? "Funktionen zurückgenommen" : "Funktion übernommen")}`);
+    } catch (e) {
+      setRefusText(tt((e && e.message) || "Nicht möglich"));
+    } finally {
+      setLaeuft("");
+    }
+  };
+
+  const uebernehmen = (z, v) =>
+    rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, v.code] });
+
+  const zuruecknehmen = (z) =>
+    rufen("zurueck", { maId: z.maId, codes: null, grund: clean(grund) });
+
+  const kopfZahl = `${liste.zahl.gesamt} ${tt("Mitarbeiter")} · ${liste.zahl.nichtEingeordnet} ${tt("nicht eingeordnet")}`;
+
+  return (
+    <div className="fnl" data-testid="funktionsliste" data-anker="funktionsliste">
+      <div className="schirm-kopf fnl-kopf" data-anker="funktionsliste.kopf">
+        <div className="fnl-kopf-text">
+          <h2>{tt("Funktionen der Mitarbeiter")}</h2>
+          {/* « Wozu » : la raison d'être de l'écran, en une phrase. Sans
+              elle, personne ne sait pourquoi il faudrait classer 86 fiches. */}
+          <p className="fnl-wozu" data-anker="funktionsliste.wozu">
+            {tt("Wozu: Die Planung schlägt nur eingeordnete Namen zuerst vor. Wer hier keine Funktion trägt, erscheint in der Zelle zwar weiterhin, aber markiert.")}
+          </p>
+        </div>
+        <div className="fnl-zahlen" data-testid="fnl-zahlen" data-anker="funktionsliste.zahlen">
+          <span className="wchip slate">{liste.zahl.gesamt} {tt("Mitarbeiter")}</span>
+          <span className={"wchip " + (liste.zahl.nichtEingeordnet ? "amber" : "green")}
+            title={kopfZahl}>
+            {liste.zahl.nichtEingeordnet} {tt("nicht eingeordnet")}
+          </span>
+        </div>
+      </div>
+
+      {/* CE QU'ON N'A PAS LU SE DIT. Un magasin absent ne vaut pas « rien
+          dedans » : sans cette ligne, l'écran promettrait « aucun Schein »
+          à qui n'a simplement pas encore chargé `state:qualis` (n°450). */}
+      {(!liste.quellenGelesen.schein || !liste.quellenGelesen.plan) &&
+        <p className="fnl-unbekannt" data-testid="fnl-unbekannt" data-anker="funktionsliste.unbekannt">
+          {!liste.quellenGelesen.schein ? tt("Die Scheine sind nicht geladen — aus dieser Quelle kommt hier kein Vorschlag.") : ""}
+          {!liste.quellenGelesen.schein && !liste.quellenGelesen.plan ? " " : ""}
+          {!liste.quellenGelesen.plan ? tt("Der Plan ist nicht geladen — aus Schichten und Dispo kommt hier kein Vorschlag.") : ""}
+        </p>}
+
+      <div className="fnl-filter" data-testid="fnl-filter" data-anker="funktionsliste.filter">
+        <label className="field fnl-feld">
+          <span>{tt("Suche")}</span>
+          <GeduldigesFeld value={suche} placeholder={tt("Name")}
+            data-testid="fnl-suche" data-anker="funktionsliste.suche" ankerName="funktionsliste.suche"
+            onCommit={(v) => setSuche(v)} />
+        </label>
+        <label className="field fnl-feld">
+          <span>{tt("Funktion")}</span>
+          <select value={funktion} onChange={(e) => setFunktion(e.target.value)}
+            data-testid="fnl-funktion" data-anker="funktionsliste.funktion">
+            <option value="">{tt("Alle Funktionen")}</option>
+            {liste.funktionen.map((f) =>
+              <option key={f} value={f}>{codeTitel(f)}</option>)}
+          </select>
+        </label>
+        <label className="fnl-schalter" data-anker="funktionsliste.sortierung">
+          <input type="checkbox" checked={zuerst} onChange={(e) => setZuerst(e.target.checked)}
+            data-testid="fnl-zuerst" />
+          <span>{tt("Nicht eingeordnete zuerst")}</span>
+        </label>
+      </div>
+
+      {refusText &&
+        <div className="fnl-refus" role="alert" data-testid="fnl-refus" data-anker="funktionsliste.refus">{refusText}</div>}
+
+      <div className="fnl-liste" data-testid="fnl-liste" data-anker="funktionsliste.liste">
+        {zeilen.map((z) => (
+          <div key={z.maId || z.name} className={"card fnl-zeile" + (z.nichtEingeordnet ? " fnl-offen" : "")}
+            data-testid={"fnl-zeile-" + (z.maId || z.name)} data-anker="funktionsliste.zeile">
+            <div className="fnl-kopfzeile">
+              <span className="fnl-name">{z.name}</span>
+              {z.nichtEingeordnet
+                ? <span className="wchip amber" data-anker="funktionsliste.nicht-eingeordnet"
+                  data-testid={"fnl-offen-" + (z.maId || z.name)}
+                  title={tt("Für diesen Mitarbeiter ist keine Funktion hinterlegt.")}>
+                  {tt("nicht eingeordnet")}
+                </span>
+                : <span className="fnl-chips" data-anker="funktionsliste.bestaetigt">
+                  {z.bestaetigt.map((c) =>
+                    <span key={c} className="wchip green" title={codeTitel(c)}>{c}</span>)}
+                </span>}
+            </div>
+
+            {/* La provenance de ce qui est confirmé. La Zuordnung de la
+                Verwaltung COUVRE la fiche (`funktionenVon`) : taire laquelle
+                a parlé enverrait corriger au mauvais endroit. */}
+            {!z.nichtEingeordnet && z.quelleBestaetigt &&
+              <p className="fnl-quelle" data-testid={"fnl-quelle-" + (z.maId || z.name)}>
+                {z.quelleBestaetigt === "verwaltung"
+                  ? tt("Zuordnung der Verwaltung")
+                  : tt("Aus der Personalakte")}
+              </p>}
+
+            {z.vorgeschlagen.length > 0 &&
+              <div className="fnl-vorschlaege" data-anker="funktionsliste.vorschlaege">
+                <h4 className="fnl-titel">{tt("Vorschläge des Systems")}</h4>
+                {z.vorgeschlagen.map((v) => (
+                  <div key={v.code} className="fnl-vorschlag" data-anker="funktionsliste.vorschlag"
+                    data-testid={"fnl-vorschlag-" + (z.maId || z.name) + "-" + v.code}>
+                    <span className={"wchip " + (QUELLE_CHIP[v.quelle] || "slate")} title={codeTitel(v.code)}>
+                      {v.code}
+                    </span>
+                    <span className="fnl-beleg">
+                      <b>{tt(QUELLE_LABEL[v.quelle] || v.quelle)}</b>
+                      <span className="fnl-beleg-text">{belegSatz(v)}</span>
+                      {(v.weitereBelege || []).map((w, i) =>
+                        <span key={i} className="fnl-beleg-mehr">
+                          {tt(QUELLE_LABEL[w.quelle] || w.quelle)} · {belegSatz(w)}
+                        </span>)}
+                    </span>
+                    <button type="button" className="btn-ghost fnl-uebernehmen"
+                      data-anker="funktionsliste.uebernehmen"
+                      data-testid={"fnl-uebernehmen-" + (z.maId || z.name) + "-" + v.code}
+                      disabled={!darfSchreiben || laeuft !== ""}
+                      title={ohneRecht || tt("Diese Funktion in die Personalakte übernehmen")}
+                      onClick={() => uebernehmen(z, v)}>
+                      {tt("Übernehmen")}
+                    </button>
+                  </div>
+                ))}
+              </div>}
+
+            {z.ohneHinweis &&
+              <p className="fnl-nichts" data-testid={"fnl-nichts-" + (z.maId || z.name)}>
+                {tt("Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person.")}
+              </p>}
+
+            {/* LE CHEMIN DE RETOUR, AVEC SON MOTIF. Retirer « 150 SA » sort
+                un homme de ses Schichten : le bouton reste mort tant que le
+                motif est vide, et il dit pourquoi. */}
+            {!z.nichtEingeordnet && darfSchreiben &&
+              (offenerRueckweg === z.maId
+                ? <div className="fnl-rueckweg" data-anker="funktionsliste.rueckweg">
+                  <label className="field fnl-feld fnl-breit">
+                    <span>{tt("Grund")}</span>
+                    <input value={grund} onChange={(e) => setGrund(e.target.value)}
+                      placeholder={tt("Warum wird die Einordnung zurückgenommen?")}
+                      data-testid={"fnl-grund-" + z.maId} data-anker="funktionsliste.grund" />
+                  </label>
+                  <div className="aktionen-unten">
+                    <button type="button" className="btn-ghost"
+                      onClick={() => { setOffenerRueckweg(""); setGrund(""); }}
+                      title={tt("Abbrechen")}>{tt("Abbrechen")}</button>
+                    <button type="button" className="btn-danger"
+                      data-anker="funktionsliste.zuruecknehmen"
+                      data-testid={"fnl-zurueck-ok-" + z.maId}
+                      disabled={!clean(grund) || laeuft !== ""}
+                      title={clean(grund) ? tt("Einordnung zurücknehmen") : tt("Ohne Grund wird nichts zurückgenommen.")}
+                      onClick={() => zuruecknehmen(z)}>
+                      {tt("Zurücknehmen")}
+                    </button>
+                  </div>
+                </div>
+                : <button type="button" className="fnl-rueckweg-auf"
+                  data-anker="funktionsliste.rueckweg-auf"
+                  data-testid={"fnl-zurueck-" + z.maId}
+                  title={tt("Einordnung dieses Mitarbeiters zurücknehmen")}
+                  onClick={() => { setOffenerRueckweg(z.maId); setGrund(""); }}>
+                  {tt("Einordnung zurücknehmen")}
+                </button>)}
+          </div>
+        ))}
+        {!zeilen.length &&
+          <p className="fnl-leer" data-testid="fnl-leer">
+            {clean(suche) || clean(funktion)
+              ? tt("Kein Mitarbeiter passt zu dieser Suche.")
+              : tt("Noch kein Mitarbeiter in den Stammdaten.")}
+          </p>}
+      </div>
+
+      {/* LES SORTIS, À PART ET MARQUÉS. Leur fiche n'existe plus : on ne
+          leur invente aucune fonction, on montre ce que le plan garde
+          d'eux — et ils ne comptent pas dans le total du haut. */}
+      {liste.ausgetretene.length > 0 &&
+        <details className="fnl-aus" data-testid="fnl-ausgetretene" data-anker="funktionsliste.ausgetretene">
+          <summary>{liste.ausgetretene.length} {tt("ausgeschiedene Mitarbeiter")}</summary>
+          <p className="fnl-wozu">{tt("Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.")}</p>
+          {liste.ausgetretene.map((z) => (
+            <div key={z.maId} className="fnl-zeile fnl-zeile-aus" data-testid={"fnl-aus-" + z.maId}>
+              <span className="fnl-name">{z.name}</span>
+              <span className="wchip slate">
+                {tt("ausgeschieden")}{z.austrittAm ? ` · ${berlinDatum(z.austrittAm) || z.austrittAm}` : ""}
+              </span>
+              <span className="fnl-chips">
+                {z.vorgeschlagen.map((v) =>
+                  <span key={v.code} className="wchip slate" title={belegSatz(v)}>{v.code}</span>)}
+              </span>
+            </div>
+          ))}
+        </details>}
+    </div>
+  );
+}
