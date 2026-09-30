@@ -5833,3 +5833,30 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    du plan propose d'abord les noms qualifiés pour la fonction de la ligne ;
    les autres restent visibles mais marqués (clause 372, confirmée par le
    « oui »).]
+
+« Oui, tous (Recommandé) » (30.09.2026 08h44, Wilfrid, CEO, choix parmi trois à la question posée dans la fenêtre de la Checkliste : « Tu demandais « on peut unterschreiben sur l app egalement nor? ». Aujourd'hui l'app ne signe rien : elle prépare le document, on le signe sur papier, puis on dépose la pièce signée. Veux-tu que les signataires signent directement dans l'app ? La signature serait tracée au doigt ou à la souris, datée, par la personne connectée elle-même, et la version signée serait figée. » ; l'option choisie disait : « Checkliste, Kontrolle et LNW. Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur compte. Le client peut signer sur l'appareil du Sakra ; le papier et la pièce de retour restent possibles. »)
+
+« mais on doit aussi pouvoir signer sur la version papier » (30.09.2026 08h45, Wilfrid, CEO, même fenêtre)
+
+[→ (260) ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à
+   la remarque ① de la clause 254. La Baustellen-Checkliste, la
+   Baustellenkontrolle et le Leistungsnachweis se signent dans l'app : chaque
+   signataire (Einsatzleitung, SA, Lagerist, Sakra) signe depuis son propre
+   compte, d'un trait au doigt ou à la souris, daté ; le client peut signer
+   sur l'appareil du Sakra. Une version dont toutes les zones sont signées
+   est figée ; un changement du plan fait une version neuve, non signée. Le
+   papier reste un chemin entier : la feuille s'imprime, vierge ou à moitié
+   signée, se signe à la main, et la pièce signée se dépose en retour. Rien
+   n'est jamais signé à la place de quelqu'un : ni nom, ni date, ni trait.]
+
+« pause et commit la sauvegarde finaleent on ne va pas annuler  l abonnement demain a supbase..ca va continuer » « on continuera la sauvegarde pluttard » « n anulle pas la sauvegarde..pause la » (30.09.2026, 09h00, Wilfrid, CEO)
+
+[→ (261) L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE,
+   PAS ANNULÉE ; LE TRAVAIL EST MIS EN PAUSE ET TOUT EST COMMITÉ. Trois
+   décisions. ① L'annulation Supabase prévue au 01.10 n'a plus lieu :
+   l'abonnement continue, la clause 250 (2) tombe sur ce point. ② La
+   sauvegarde complète des deux mondes n'est pas annulée : elle est en pause
+   et se fera plus tard, sur le mot de Wilfrid ; le minuteur du 30.09 au soir
+   est retiré, la tâche reste notée. ③ L'assistant met son travail en pause :
+   tout ce qui est fait est commité et poussé ; les agents déjà lancés
+   terminent leur course, rien de neuf ne part avant le mot « continue ».]
