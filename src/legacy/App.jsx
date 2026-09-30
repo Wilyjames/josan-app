@@ -568,7 +568,12 @@ function Spark({values,color=C.prim,h=44,fmt}){const max=Math.max(1,...values);c
     {values.map((v,i)=><rect key={i} x={i*bw+bw*0.15} width={bw*0.7} y={40-(v/max)*36-2} height={(v/max)*36+2} rx="1.5" fill={color} opacity={0.35+0.65*(v/max)}>
       <title>{fmt?fmt(v,i):String(Math.round(v*10)/10)}</title></rect>)}
   </svg>);}
-function Sec({n,t,sub,children,actions}){return(<section className="sec">
+// 30.09.2026 · P5 (clause 232) — UNE SECTION PEUT PORTER SON ANCRE. Le
+// registre des pages exige qu'une recette puisse viser la PORTE d'un écran,
+// pas seulement son contenu ; et les onglets de Stammdaten (Kunden) comme
+// ceux du module ln sont montés dans une `Sec`. L'attribut est facultatif :
+// une section qui n'en passe pas rend exactement ce qu'elle rendait.
+function Sec({n,t,sub,children,actions,anker}){return(<section className="sec" data-anker={anker||undefined}>
   <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
     {actions&&<span className="sec-act">{actions}</span>}</div>
   {sub&&<div className="sec-sub">{tt(sub)}</div>}<div className="sec-b">{children}</div></section>);}
@@ -2521,7 +2526,7 @@ export default function App({account,onSignOut}={}){
         aligne la donnée au passage, avec la règle de B1 lui-même, et les deux
         défauts sont nommés au rapport et gardés par le banc B4.
         ============================================================ */}
-    {dispoVorschau&&<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&setDispoVorschau(null)}>
+    {dispoVorschau&&<div className="modal-bg" data-anker="plan.import-vorschau" onClick={e=>e.target===e.currentTarget&&setDispoVorschau(null)}>
       <div className="modal modal-weit"><div className="modal-b">
         {/* ============================================================
             30.09.2026 · P5 (clause 228 ; rapport P1, points C1 et C2) —
@@ -8186,7 +8191,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         ============================================================ */}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
       if(!D)return null;
-      return(<div className="modal-bg no-print" onClick={e=>e.target===e.currentTarget&&setZDetail(null)}>
+      return(<div className="modal-bg no-print" data-anker="plan.schicht-detail" onClick={e=>e.target===e.currentTarget&&setZDetail(null)}>
         <div className="modal modal-weit"><div className="modal-b">
           <SchichtDetail z={D.z} tag={zDetail.d}
             kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
@@ -14928,7 +14933,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         un gabarit d'après le nom du client : un Kunde non réglé produit une
         décision visible, jamais un « c'est sûrement du FWD ».
         ============================================================ */}
-    <Sec n="🤝" t="KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT"
+    <Sec n="🤝" t="KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT" anker="stammdaten.kunden"
       sub="Welches Leistungsnachweis-Muster gilt je Kunde, mit welcher Version, welcher Periodizität und welchen Regeln für Ausfallschichten. Ein ungeregelter Kunde wird nicht geraten — er wird gefragt.">
       <KundenStammdaten stammdaten={sd} setStammdaten={setStammdaten}
         darfSchreiben={darfRegelnAendern} toast={toast}/>

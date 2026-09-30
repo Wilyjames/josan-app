@@ -61,9 +61,12 @@ import { projekteRepository } from "../../projekte/repository.js";
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
 
 // --- Mini-présentiels (mêmes classes que le legacy, module découplé) ---
-function Sec({ n, t, sub, actions, children }) {
+// 30.09.2026 · P5 (clause 232) — une section peut porter son ancre, pour que
+// le registre des pages vise la PORTE d'un onglet et pas seulement son
+// contenu. Facultatif : sans `anker`, la section rend ce qu'elle rendait.
+function Sec({ n, t, sub, actions, children, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -1079,7 +1082,7 @@ export default function LnManagementView(props) {
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
       {seg === "lnw" &&
-        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN"
+        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN" anker="ln.lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
               brouillon retomberait sur le prévu et partirait à la signature

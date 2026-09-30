@@ -51,9 +51,14 @@ const quelle = (rel) => {
 };
 
 /** Une ancre LITTÉRALE est présente quand le JSX la pose telle quelle — par
- *  `data-anker` (la forme de la maison) ou par `id` (les zones anciennes). */
+ *  `data-anker` (la forme de la maison), par `id` (les zones anciennes), ou
+ *  par la propriété `anker` d'un composant de la maison qui la repose en
+ *  `data-anker` (les sections `Sec` d'App.jsx et du module ln, 30.09.2026).
+ *  Les trois écritures POSENT la même chose ; n'en reconnaître qu'une ferait
+ *  lire une ancre bien posée comme une ancre absente. */
 const literalDa = (src, anker) =>
-  src.includes(`data-anker="${anker}"`) || src.includes(`id="${anker}"`);
+  src.includes(`data-anker="${anker}"`) || src.includes(`id="${anker}"`)
+  || src.includes(`anker="${anker}"`);
 
 /** Une ancre de GABARIT est présente quand le JSX construit le préfixe — les
  *  deux écritures de la maison, mesurées le 29.09 :
@@ -155,6 +160,21 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
       // Le nom du composant, tel que son fichier le nomme.
       const bauteil = String(s.datei).split("/").pop().replace(/\.jsx?$/, "");
       for (const t of s.tueren || []) {
+        // ============================================================
+        //  30.09.2026 · P5 — UN ÉCRAN PEUT VIVRE DANS SON PROPRE HÔTE.
+        //
+        //  Trois zones livrées le 30.09 (la bande du Zusatz d'une cellule, la
+        //  table de Material, les Kombinationen) n'ont pas de fichier à
+        //  elles : elles sont écrites DANS `src/legacy/App.jsx`, le fichier
+        //  réservé aux intégrateurs. Chercher « <App » dans App.jsx aurait
+        //  rougi pour une raison qui n'est pas un défaut.
+        //
+        //  Ce n'est pas une dispense : la règle devient « l'écran est monté
+        //  par son hôte, OU il EST son hôte », et le second cas se déclare en
+        //  écrivant le même fichier des deux côtés — donc il se voit dans le
+        //  registre, il ne se devine pas.
+        // ============================================================
+        if (t.wirt === s.datei) continue;
         const src = quelle(t.wirt);
         if (!src.includes(`<${bauteil}`))
           fehlt.push(`${s.id} · ${t.wirt} ne monte pas <${bauteil}>`);
@@ -240,10 +260,49 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · pas de collision avec 
       .toEqual([]);
   });
 
-  it("aucune ancre n'est citée deux fois dans la seconde source", () => {
-    const alle = SCHIRME.flatMap((s) => [...(s.anker || []),
-      ...(s.tueren || []).flatMap((t) => t.anker || [])]);
+  // ============================================================
+  //  30.09.2026 · P5 — CE QUE « DEUX FOIS » VEUT DIRE, ET CE QU'IL NE VEUT
+  //  PAS DIRE.
+  //
+  //  L'ANCRE D'UN ÉCRAN (`anker`) ne peut appartenir qu'à un écran : deux
+  //  écrans sous une seule ancre, et le registre montrerait l'un pour
+  //  l'autre. Cette règle ne bouge pas, et elle est mesurée seule ci-dessous.
+  //
+  //  L'ANCRE D'UNE PORTE (`tueren[].anker`), elle, appartient à l'HÔTE, pas
+  //  à l'écran. Quatre panneaux de la phase C sont montés par un seul hôte
+  //  (`PhaseCSchirme.jsx`) : `phasec.voile` et `phasec.panel` sont ce que
+  //  toute recette lit pour savoir qu'un panneau s'est ouvert, quel qu'il
+  //  soit. Interdire le partage obligerait à inventer une ancre par panneau
+  //  dans un hôte qui n'en a qu'une — c'est-à-dire à écrire une ancre pour
+  //  satisfaire un banc, jamais pour viser quelque chose.
+  //
+  //  Le partage se DÉCLARE (`REG.gemeinsameWirtAnker`) : une ancre de porte
+  //  répétée sans être déclarée reste un défaut, et le banc la nomme.
+  // ============================================================
+  it("aucune ancre d'ÉCRAN n'est citée deux fois", () => {
+    const alle = SCHIRME.flatMap((s) => s.anker || []);
     const doppelt = alle.filter((x, i) => alle.indexOf(x) !== i);
     expect([...new Set(doppelt)]).toEqual([]);
+  });
+
+  it("une ancre de PORTE partagée par deux écrans est DÉCLARÉE comme telle", () => {
+    const geteilt = new Set(Array.isArray(REG.gemeinsameWirtAnker) ? REG.gemeinsameWirtAnker : []);
+    const alle = SCHIRME.flatMap((s) => (s.tueren || []).flatMap((t) => t.anker || []));
+    const doppelt = [...new Set(alle.filter((x, i) => alle.indexOf(x) !== i))];
+    const unerklaert = doppelt.filter((a) => !geteilt.has(a));
+    expect(unerklaert,
+      `ancres de porte répétées sans être déclarées communes : ${unerklaert.join(", ")}`).toEqual([]);
+    // …et l'inverse : une ancre DÉCLARÉE commune qui ne l'est plus ment aussi.
+    const nieGeteilt = [...geteilt].filter((a) => !doppelt.includes(a));
+    expect(nieGeteilt,
+      `déclarées communes mais employées une seule fois : ${nieGeteilt.join(", ")}`).toEqual([]);
+  });
+
+  it("une ancre d'écran ne sert jamais aussi d'ancre de porte", () => {
+    // Les deux listes disent deux choses : ce que l'écran POSE, et ce que son
+    // hôte pose pour l'ouvrir. Les confondre ferait juger l'un par l'autre.
+    const eigen = new Set(SCHIRME.flatMap((s) => s.anker || []));
+    const tuer = SCHIRME.flatMap((s) => (s.tueren || []).flatMap((t) => t.anker || []));
+    expect(tuer.filter((a) => eigen.has(a))).toEqual([]);
   });
 });
