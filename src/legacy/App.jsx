@@ -5235,11 +5235,37 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // ============================================================
   const[assistFn,setAssistFn]=useState({});
   const[vorschlagAbgelehnt,setVorschlagAbgelehnt]=useState({});
+  // ============================================================
+  //  W5 · 30.09.2026, clause 250 (6) — « L'ASSISTENT PART DES HABITUDES DE
+  //  TOUTE LA MAISON, PUIS S'AFFINE PAR PLANIFICATEUR QUAND LE PLAN PORTE
+  //  SON AUTEUR. »
+  //
+  //  LA MAISON D'ABORD : `planungsstil` lit TOUTES les semaines passées, et
+  //  c'est ce qui classe les propositions. Cela ne change pas.
+  //  L'AUTEUR ENSUITE : `logEreignis` pose déjà `akteur` sur chaque écriture
+  //  du plan, mais la lecture du journal est ASYNCHRONE — `planungsstil`
+  //  reste pure et reçoit ce qui a été lu. Tant qu'elle n'a rien reçu, elle
+  //  rend `autor: null`, et l'écran ne dit RIEN de l'auteur : `null` n'est
+  //  pas `[]`, et « je n'ai pas lu le journal » n'est pas « personne n'a
+  //  rien posé ».
+  //
+  //  UNE SEULE LECTURE, AU MONTAGE. Le journal du domaine « plan » ne sert
+  //  ici qu'à NOMMER la provenance du style ; le relire à chaque frappe
+  //  paierait un magasin entier pour une phrase. La liste du menu
+  //  (`verlaufFuerMenue`) n'est pas réemployée : elle est liée à l'ouverture
+  //  du menu, et le style se serait tu tant que personne ne l'aurait ouvert.
+  // ============================================================
+  const[planVerlauf,setPlanVerlauf]=useState(null);
+  useEffect(()=>{let lebt=true;
+    verlaufListe("plan").then(l=>{if(lebt)setPlanVerlauf(Array.isArray(l)?l:[]);})
+      .catch(e=>{console.warn("[plan] Verlauf für den Stil nicht gelesen",e);});
+    return()=>{lebt=false;};},[]);
   // LE STYLE DE LA MAISON, MÉMOÏSÉ — voir le bloc « LE STYLE » plus bas, près
   // de `befundFor`. Il est ici parce qu'un hook ne se déclare jamais sous une
   // condition : `PlanEdit` rend « Noch keine Woche vorhanden » plus bas.
   const planStil=useMemo(()=>planungsstil(data.weeks,
-    {bis:week&&week.monday?dayDate(week.monday,0):null}),[data.weeks,week]);
+    {bis:week&&week.monday?dayDate(week.monday,0):null,verlauf:planVerlauf}),
+  [data.weeks,week,planVerlauf]);
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
   // ============================================================

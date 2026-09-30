@@ -334,14 +334,49 @@ function autorProfil(verlauf, benutzte) {
 // ------------------------------------------------------------
 //  CE QUE L'ECRAN DIT DU STYLE
 // ------------------------------------------------------------
+/**
+ *  DE QUI CES HABITUDES SONT FAITES — clause 250 (6), 29.09.2026 : « L'Assistent
+ *  part des habitudes de TOUTE LA MAISON, puis s'affine par planificateur quand
+ *  le plan porte son auteur ».
+ *
+ *  TROIS ETATS, TROIS PHRASES, et ils ne se confondent pas.
+ *   · `autor === null` — le journal n'a pas ete LU. On ne dit RIEN : preter a
+ *     la maison un auteur qu'on n'a pas mesure serait un fait invente.
+ *   · `autor.akteure` VIDE — le journal a ete lu, et aucune ecriture de plan
+ *     ne porte de nom. Cela se DIT, parce que c'est une mesure, pas un
+ *     silence (`null` n'est pas `[]`).
+ *   · un ou plusieurs noms — le premier est nomme, avec sa PART, chiffres
+ *     hors de la cle de traduction (S74 : une cle qui porte un compte ne se
+ *     retrouve jamais).
+ *
+ *  CE QUE CETTE PHRASE NE FAIT PAS : elle ne CHANGE aucune proposition. Le
+ *  classement reste celui de la maison entiere. Affiner le POIDS par
+ *  planificateur demande une regle que personne n'a encore ecrite (combien de
+ *  semaines de lui avant de le suivre ? que faire quand deux planificateurs se
+ *  partagent la meme semaine ?) — et une regle de ce genre se decide, elle ne
+ *  se devine pas. Tant qu'elle manque, l'ecran dit d'ou vient le style au lieu
+ *  de laisser croire qu'il est deja le votre.
+ */
+function autorZusatz(s, t) {
+  const a = s.autor;
+  if (!a || !Array.isArray(a.akteure)) return "";            // pas lu : on se tait
+  if (!a.akteure.length) return ` · ${t("kein Planer im Verlauf")}`;
+  const erste = a.akteure[0];
+  const gesamt = a.akteure.reduce((x, e) => x + ((e && e.anzahl) || 0), 0);
+  if (a.akteure.length === 1) return ` · ${t("geplant von")} ${erste.akteur}`;
+  return ` · ${t("überwiegend geplant von")} ${erste.akteur} (${erste.anzahl}/${gesamt})`;
+}
+
 /** La phrase d'etat du style, avec ses nombres A COTE de la cle (S74 :
  *  une cle qui porte un compte ne se retrouve jamais). */
 export function stilText(stil, tt = (x) => x) {
   const t = typeof tt === "function" ? tt : (x) => x;
   const s = stil || {};
   const n = (s.stichprobe && s.stichprobe.wochen) || 0;
-  if (!s.erkannt) return `${t("Kein Stil erkennbar")} (${n} ${t("Wochen")})`;
-  return `${t("Stil aus")} ${n} ${t("Wochen")}`;
+  const basis = s.erkannt
+    ? `${t("Stil aus")} ${n} ${t("Wochen")}`
+    : `${t("Kein Stil erkennbar")} (${n} ${t("Wochen")})`;
+  return basis + autorZusatz(s, t);
 }
 
 /** Le style d'UNE Baustelle (ou d'un Kunde), par son titre brut. Rend `null`

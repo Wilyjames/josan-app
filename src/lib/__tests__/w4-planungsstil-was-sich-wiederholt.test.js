@@ -236,4 +236,56 @@ describe("W4 ⑥⑦ — serialisable, et `null` n'est pas `[]`", () => {
     expect(a.akteure[0]).toEqual({ akteur: "Dispo Nord", anzahl: 2 });
     expect(a.akteure.map((x) => x.akteur)).not.toContain("");
   });
+
+  // ============================================================
+  //  W5 · 30.09.2026, clause 250 (6) — LA PHRASE DIT DE QUI LE STYLE EST
+  //  FAIT, ET ELLE DISTINGUE LES TROIS ETATS.
+  //
+  //  « L'Assistent part des habitudes de toute la maison, puis s'affine par
+  //  planificateur quand le plan porte son auteur. » La maison d'abord : le
+  //  classement ne change pas. L'auteur ensuite : il se DIT. Et le silence
+  //  du journal non lu ne se deguise pas en « personne ».
+  // ============================================================
+  it("sans Verlauf lu, la phrase ne dit RIEN de l'auteur", () => {
+    const s = planungsstil(neunWochen(), { bis: BIS });
+    const txt = stilText(s);
+    expect(txt).toContain("Stil aus");
+    expect(txt, "un auteur non mesure ne se montre pas comme un fait").not.toContain("geplant von");
+    expect(txt).not.toContain("kein Planer im Verlauf");
+  });
+
+  it("journal LU et vide : cela se dit — `null` n'est pas `[]`", () => {
+    const s = planungsstil(neunWochen(), { bis: BIS, verlauf: [] });
+    expect(s.autor).not.toBeNull();
+    expect(s.autor.akteure).toEqual([]);
+    expect(stilText(s)).toContain("kein Planer im Verlauf");
+  });
+
+  it("un seul planificateur : il est nomme, sans part inutile", () => {
+    const verlauf = [{ akteur: "Dispo Nord", ref: "KW-2026-08-31:0:1" }];
+    const txt = stilText(planungsstil(neunWochen(), { bis: BIS, verlauf }));
+    expect(txt).toContain("geplant von Dispo Nord");
+    expect(txt).not.toContain("überwiegend");
+  });
+
+  it("plusieurs planificateurs : le premier est nomme AVEC sa part, chiffres hors de la cle", () => {
+    // S74 : une cle de traduction qui porte un compte ne se retrouve jamais.
+    const verlauf = [
+      { akteur: "Dispo Nord", ref: "KW-2026-08-31:0:1" },
+      { akteur: "Dispo Nord", ref: "KW-2026-08-24:0:1" },
+      { akteur: "Dispo Süd", ref: "KW-2026-08-17:0:1" },
+    ];
+    const txt = stilText(planungsstil(neunWochen(), { bis: BIS, verlauf }));
+    expect(txt).toContain("überwiegend geplant von Dispo Nord (2/3)");
+  });
+
+  it("la phrase EXPLIQUE, elle ne classe pas : les propositions restent celles de la maison", () => {
+    // Le jour ou le poids s'affinera par planificateur, c'est `planungsstil`
+    // qui changera de sortie — pas seulement sa phrase. Tant que la regle du
+    // poids n'est pas ecrite, les deux profils sont IDENTIQUES hors `autor`.
+    const verlauf = [{ akteur: "Dispo Nord", ref: "KW-2026-08-31:0:1" }];
+    const ohne = planungsstil(neunWochen(), { bis: BIS });
+    const mit = planungsstil(neunWochen(), { bis: BIS, verlauf });
+    expect({ ...mit, autor: null }).toEqual({ ...ohne, autor: null });
+  });
 });
