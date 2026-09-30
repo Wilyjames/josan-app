@@ -1143,10 +1143,13 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   const ohneIst = [...(a.a4 || []), ...(b.b4 || [])]
     .filter((z) => z && z.material && !z.entfaellt && z.soll !== ENTFAELLT && z.ist == null);
   if (ohneIst.length) {
+    // LE MOTIF EST UNE PHRASE ENTIÈRE, ET LES NOMS VIENNENT APRÈS. Une phrase
+    // coupée en morceaux autour de sa donnée ne se traduit pas : le balayage
+    // des cinq langues ne verrait qu'un fragment, et un fragment traduit ne
+    // fait pas une phrase (banc `u3-checkliste-charte-und-sprachen`).
     offen.push(manko("ist", `Spalte IST (${ohneIst.map((z) => z.nr).join(", ")})`, false,
-      "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12): "
-      + ohneIst.map((z) => z.material).join(", ")
-      + " — für dieses Material ist noch kein Verbrauch bestätigt; eine Lagerausgabe ist kein Verbrauch."));
+      "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch."
+      + " " + ohneIst.map((z) => z.material).join(", ")));
   }
   // ① Les cases et les trois signatures : un geste humain, nommé. Le compte
   // est celui de CETTE feuille — ses lignes de matériel varient avec le plan.

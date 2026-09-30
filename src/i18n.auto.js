@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "La valeur IST vient de la consommation confirmée (update 12) ; aucune n'est encore enregistrée pour ce matériel — une sortie de stock n'est pas une consommation.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
   // confirmee que lisent l IST de la Checkliste et la remarque du
@@ -8656,6 +8657,7 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "The IST value comes from the confirmed consumption (update 12); none is recorded yet for this material — a stock issue is not a consumption.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
   // confirmee que lisent l IST de la Checkliste et la remarque du
@@ -17293,6 +17295,7 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "IST değeri onaylanmış tüketimden gelir (güncelleme 12); bu malzeme için henüz kaydedilmemiştir — depo çıkışı tüketim değildir.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
   // confirmee que lisent l IST de la Checkliste et la remarque du
@@ -25930,6 +25933,7 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "Wartość IST pochodzi z potwierdzonego zużycia (aktualizacja 12); dla tego materiału nie zapisano jeszcze żadnego — wydanie z magazynu to nie zużycie.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
   // confirmee que lisent l IST de la Checkliste et la remarque du
@@ -34574,6 +34578,7 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+    "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "Valoarea IST provine din consumul confirmat (actualizarea 12); pentru acest material nu este încă înregistrat niciunul — o eliberare din depozit nu este un consum.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
   // confirmee que lisent l IST de la Checkliste et la remarque du
