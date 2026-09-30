@@ -158,6 +158,12 @@ export const ZUSTAND_AUS_TYP = Object.freeze({
  *  canal, est précisément ce que la preuve doit dire. */
 export const QUELLEN = Object.freeze(["scan", "hand", "import", "plan"]);
 export const quelleVon = (v) => (QUELLEN.includes(norm(v)) ? norm(v) : null);
+/** Le mot allemand de chaque source. Un CODE ne s'affiche pas : « scan » en
+ *  minuscules au milieu d'une phrase allemande n'est ni de l'allemand ni du
+ *  français, et `tt()` n'a rien à en faire. L'écran lit cette table. */
+export const QUELLE_WORT = Object.freeze({
+  scan: "Scan", hand: "Von Hand", import: "Import", plan: "Aus dem Plan",
+});
 
 // ------------------------------------------------------------
 //  ③ LA SCHICHT D'UN MOUVEMENT — SA CLÉ, ET RIEN DE PLUS.
@@ -181,15 +187,61 @@ export function schichtSchluessel(s) {
 }
 
 /** La Schicht d'une ligne de mouvement, quelle que soit la façon dont
- *  l'appelant l'a rangée : objet `schicht`, ou champs à plat. */
+ *  l'appelant l'a rangée : objet `schicht`, ou champs à plat.
+ *
+ *  LE JOUR PEUT VENIR DE L'HEURE, ET ALORS ON LE DIT. Les mouvements déjà
+ *  en base (`ausgabe`, `rueckgabe`, `transfer`) ne portent PAS de jour : ils
+ *  portent une Baustelle et un `ts`. Sans cette lecture, aucun d'eux
+ *  n'entrerait dans un bilan de Schicht, et l'écran montrerait un plan sans
+ *  geste — un faux vert de plus. Le jour lu de l'heure est marqué
+ *  `tagAusZeit`, pour que le rapprochement reste vérifiable et qu'une Schicht
+ *  de nuit ne se range pas en silence du mauvais côté de minuit. */
 function schichtVon(roh) {
   const o = (roh && typeof roh === "object") ? roh : {};
   const s = (o.schicht && typeof o.schicht === "object") ? o.schicht : o;
+  const gesetzt = txt(s.tag || s.datum).slice(0, 10);
+  const ausZeit = txt(o.zeit || o.ts).slice(0, 10);
   return {
     sid: txt(s.sid) || null,
     baustelle: txt(s.baustelle) || null,
-    tag: txt(s.tag || s.datum).slice(0, 10) || null,
+    tag: gesetzt || ausZeit || null,
+    tagAusZeit: !gesetzt && !!ausZeit,
   };
+}
+
+/**
+ *  `gehoertZu(bewegung, schicht)` — ce mouvement appartient-il à cette
+ *  Schicht ?
+ *
+ *  DEUX VOIES, DANS L'ORDRE DE LA CERTITUDE.
+ *   ① L'IDENTITÉ. Quand les deux portent un `sid`, c'est lui qui tranche, et
+ *      lui seul : deux Schichten du même jour sur la même Baustelle existent
+ *      (une équipe de jour, une de nuit), et les confondre mélangerait leurs
+ *      consommations.
+ *   ② LA BAUSTELLE ET LE JOUR. C'est le seul rapprochement possible pour les
+ *      mouvements déjà en base, qui n'ont jamais porté de `sid`.
+ *
+ *  LA NUIT NE SE DEVINE PAS. Une Schicht 22:00 → 06:30 touche deux jours du
+ *  calendrier, et l'application ne peut pas l'inventer. L'appelant le DIT, en
+ *  passant `tage: ["…", "…"]` sur la Schicht ; sans cela, seul `tag` compte.
+ *  Une fenêtre élargie d'office rangerait le matériel du lendemain dans la
+ *  nuit d'avant, sur toutes les Schichten de la maison.
+ */
+export function gehoertZu(bewegung, schicht) {
+  const sk = schichtSchluessel(schicht);
+  if (!sk) return true;               // aucun filtre de Schicht demandé
+  const b = (bewegung && bewegung.schicht) ? bewegung.schicht : {};
+  const s = (schicht && typeof schicht === "object") ? schicht : {};
+  const bSid = txt(b.sid), sSid = txt(s.sid);
+  if (bSid && sSid) return bSid === sSid;
+  const bOrt = norm(b.baustelle), sOrt = norm(s.baustelle);
+  if (!bOrt || !sOrt || bOrt !== sOrt) return false;
+  const bTag = txt(b.tag).slice(0, 10);
+  if (!bTag) return false;
+  const tage = Array.isArray(s.tage) && s.tage.length
+    ? s.tage.map((t) => txt(t).slice(0, 10))
+    : [txt(s.tag).slice(0, 10)];
+  return tage.includes(bTag);
 }
 
 // ------------------------------------------------------------
@@ -365,6 +417,9 @@ export function bewegungenEntdoppeln(bewegungen) {
  */
 export const REGEL = Object.freeze({ VORHALTUNG: "vorhaltung", TAEGLICH: "taeglich" });
 export const REGEL_QUELLE = Object.freeze({ GESETZT: "gesetzt", KONZEPT: "konzept" });
+/** Le mot allemand des deux régimes, pour l'écran. Même raison que
+ *  `QUELLE_WORT` : un code n'est pas une langue. */
+export const REGEL_WORT = Object.freeze({ vorhaltung: "Vorhaltung", taeglich: "Täglich" });
 
 /** Le mode d'une ligne de plan, rangé sous les deux régimes. Les mots des
  *  manuels (`aufenthalt`, `taeglich`) sont acceptés tels quels. */
@@ -539,7 +594,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
   }
 
   for (const b of eindeutig) {
-    if (sk && schichtSchluessel(b.schicht) !== sk) continue;
+    if (!gehoertZu(b, schicht)) continue;
     const z = nimm(b.schluessel, b.artikelId, b.name);
     if (b.einheit) z.einheiten.add(b.einheit);
     z.ereignisse += 1;
@@ -560,6 +615,10 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
     z.herkunft.push({
       feld: b.zustand, quelle: b.quelle, wer: b.akteur, wann: b.zeit,
       beleg: b.beleg, scans: b.scans || 1, ereignisId: b.ereignisId,
+      // Le rapprochement se dit : ce mouvement a été rangé sous cette Schicht
+      // par son heure, faute de jour écrit. C'est vérifiable, donc ce n'est
+      // pas une invention — mais ça ne se tait pas non plus.
+      tagAusZeit: !!(b.schicht && b.schicht.tagAusZeit),
       text: b.menge == null ? null : `${b.menge}${b.einheit ? " " + b.einheit : ""}`,
     });
   }

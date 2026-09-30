@@ -35,7 +35,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
-  ZUSTAND_WORT, REGEL_QUELLE, schichtBilanz, istWert, stornoWirkung,
+  ZUSTAND_WORT, REGEL_QUELLE, REGEL_WORT, QUELLE_WORT, schichtBilanz, istWert, stornoWirkung,
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
 } from "../bewegung.js";
 
@@ -79,7 +79,7 @@ function Herkunft({ zeile }) {
               h.text,
               h.wer,
               h.wann ? String(h.wann).slice(0, 16).replace("T", " ") : null,
-              h.quelle ? tt(h.quelle) : tt("unbekannt"),
+              h.quelle ? tt(QUELLE_WORT[h.quelle] || h.quelle) : tt("Quelle unbekannt"),
               h.beleg ? (h.beleg.name || tt("Beleg")) : null,
             ].filter(Boolean).join(" · ")}
           </li>
@@ -121,7 +121,7 @@ function PlanZelle({ zeile }) {
           {p.wiederholungen + " " + tt("Zeilen")}
           {p.regelQuelle === REGEL_QUELLE.KONZEPT
             ? " · " + tt("als Vorhaltung gelesen")
-            : " · " + tt(p.regel)}
+            : " · " + tt(REGEL_WORT[p.regel] || p.regel)}
         </span>
       )}
       {p.einheitKonflikt && (

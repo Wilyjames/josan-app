@@ -29,6 +29,7 @@ export {
 export {
   ZUSTAND, ZUSTAENDE, ZUSTAND_WORT, ZUSTAND_AUS_LAGE, ZUSTAND_AUS_TYP, zustandAusLage,
   TYP, TYPEN, QUELLEN, quelleVon, REGEL, REGEL_QUELLE,
+  QUELLE_WORT, REGEL_WORT, gehoertZu,
   schichtSchluessel, bewegungLesen, bewegungenLesen, bewegungenEntdoppeln,
   ereignisSchluessel, planBedarf, schichtBilanz, dominanterZustand,
   istWert, istJeArtikel, istFuer, IST_UNBEKANNT, IST_OHNE_VERBRAUCH,

@@ -25,7 +25,7 @@ import {
   TYP, bewegungLesen, bewegungenLesen, bewegungenEntdoppeln, ereignisSchluessel,
   planBedarf, REGEL, REGEL_QUELLE, schichtBilanz, dominanterZustand,
   istWert, istJeArtikel, istFuer, IST_OHNE_VERBRAUCH,
-  verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoGrundFehler,
+  verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoGrundFehler, gehoertZu,
   VERBRAUCH_OHNE_MENGE, VERBRAUCH_OHNE_SCHICHT, VERBRAUCH_UEBER_AUSGABE,
   STORNO_OHNE_GRUND, mengeZahl,
 } from "../bewegung.js";
@@ -442,5 +442,46 @@ describe("F1 ⑧ — l'index de lecture de la Checkliste", () => {
 
   it("sans index du tout, le lecteur dit la même chose — il n'invente pas", () => {
     expect(istFuer(null, { artikelId: "std-sh2" }).grund).toBe(IST_OHNE_VERBRAUCH);
+  });
+});
+
+// ============================================================
+//  ⑨ QUEL MOUVEMENT APPARTIENT À QUELLE SCHICHT.
+//
+//  Les mouvements déjà en base n'ont jamais porté de `sid` : ils portent une
+//  Baustelle et un `ts`. Sans le rapprochement par la Baustelle et le jour,
+//  le bilan montrerait un plan sans aucun geste — un écran vert qui ne prouve
+//  rien.
+// ============================================================
+describe("F1 ⑨ — le rapprochement d'un mouvement et d'une Schicht", () => {
+  const legacy = { id: "alt-1", typ: "ausgabe", artikelId: "std-sh2", menge: 8,
+    baustelle: "Musterstrecke Nord", ts: "2026-10-05T04:00:00.000Z" };
+
+  it("une ligne d'hier (Baustelle + heure, sans sid) entre dans le bilan", () => {
+    const b = bewegungLesen(legacy);
+    expect(b.schicht).toMatchObject({ baustelle: "Musterstrecke Nord", tag: "2026-10-05" });
+    expect(b.schicht.tagAusZeit).toBe(true);
+    expect(gehoertZu(b, SCHICHT)).toBe(true);
+    const bilanz = schichtBilanz({ bedarf: [], bewegungen: [b], schicht: SCHICHT });
+    expect(bilanz.zeilen[0].ausgegeben).toBe(8);
+    // Et le rapprochement se DIT : le jour vient de l'heure, pas d'un champ.
+    expect(bilanz.zeilen[0].herkunft[0].tagAusZeit).toBe(true);
+  });
+
+  it("le sid tranche quand les deux l'ont — deux équipes du même jour ne se mélangent pas", () => {
+    const nacht = bewegungLesen({ ...legacy, schicht: { sid: "sh-muster-nacht",
+      baustelle: "Musterstrecke Nord", tag: "2026-10-05" } });
+    expect(gehoertZu(nacht, SCHICHT)).toBe(false);
+  });
+
+  it("un autre jour n'entre pas — et la nuit ne s'invente pas, elle se déclare", () => {
+    const lendemain = bewegungLesen({ ...legacy, ts: "2026-10-06T02:00:00.000Z" });
+    expect(gehoertZu(lendemain, SCHICHT)).toBe(false);
+    expect(gehoertZu(lendemain, { ...SCHICHT, sid: null,
+      tage: ["2026-10-05", "2026-10-06"] })).toBe(true);
+  });
+
+  it("sans Schicht demandée, aucun mouvement n'est écarté", () => {
+    expect(gehoertZu(bewegungLesen(legacy), null)).toBe(true);
   });
 });

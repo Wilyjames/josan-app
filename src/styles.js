@@ -11554,10 +11554,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    reste jamais blanche, parce qu une case blanche se lit « oublie ».
 
    CE QU IL NE FAIT PAS. Il ne pose AUCUN jeton : ceux de P0
-   (== ANKER-P0-SPRACHE ==) suffisent. Aucune couleur en dur, aucun
-   !important (le plafond de 105 ne monte pas), aucune regle sombre
+   (== ANKER-P0-SPRACHE ==) suffisent. Aucune couleur en dur, aucune
+   regle forcee (le plafond de 105 ne monte pas), aucune regle sombre
    ecrite a la main — chaque declaration cite un jeton de role, et
-   les jetons de role sont deja basculees par P0.
+   les jetons de role sont deja basculees par P0. Le mot de la cascade
+   forcee ne s ecrit pas ici, meme en commentaire : il a deja fait
+   rougir le banc de D1 le 29.09.
 
    LE TABLEAU EST UN TABLEAU AU BUREAU ET UNE PILE DE FICHES AU
    TELEPHONE, et c est la seule facon honnete : sept nombres sur
