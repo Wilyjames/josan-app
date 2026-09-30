@@ -482,6 +482,14 @@ export const AKTION_LABEL = {
   "pausenregel stufe entfernt": "Pausenstufe entfernt",
   "pausenregel stufe hinzugefuegt": "Pausenstufe hinzugefügt",
   personalakte_getrennt: "Personalakte getrennt",
+  // 29.09.2026 · W2 (clause 241 ②) — plusieurs planificateurs sur la même
+  // semaine. Quatre codes, et chacun nomme un fait entre DEUX personnes :
+  // deux saisies réunies, une réponse à un conflit, un Kasten pris en main,
+  // le même relâché. Aucun ne se pose au fil de la frappe.
+  plan_kasten_freigegeben: "Kasten wieder freigegeben",
+  plan_kasten_uebernommen: "Kasten zur Planung übernommen",
+  plan_konflikt_geloest: "Planungskonflikt gelöst",
+  plan_zusammengefuehrt: "Plan zusammengeführt",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
