@@ -61,25 +61,37 @@ const gross = (v) => txt(v).toUpperCase();
 //  LES QUATRE TYPES DE LNW.
 // ------------------------------------------------------------
 export const LNW_FWD = "FWD";
+export const LNW_FSG = "FSG";
 export const LNW_INFRAGO = "InfraGO";
 export const LNW_ANDERE = "andere";
 export const LNW_MANUELL = "manuell";
 
-/** Les quatre valeurs que `lnwTyp` accepte, et elles seules. */
-export const LNW_TYPEN = [LNW_FWD, LNW_INFRAGO, LNW_ANDERE, LNW_MANUELL];
+/** Les cinq valeurs que `lnwTyp` accepte, et elles seules. */
+export const LNW_TYPEN = [LNW_FWD, LNW_FSG, LNW_INFRAGO, LNW_ANDERE, LNW_MANUELL];
 
 /** Ce que l'écran met dans le menu. Allemand d'écran — `tt()` le traduit. */
 export const LNW_TYP_LABEL = {
   [LNW_FWD]: "FWD — Tagesnachweis/-Protokoll Personal",
+  [LNW_FSG]: "FSG — Tagesnachweis/-Protokoll Personal (FSG GmbH)",
   [LNW_INFRAGO]: "InfraGO — Leistungsnachweis",
   [LNW_ANDERE]: "Anderes Muster des Kunden",
   [LNW_MANUELL]: "Manuell — kein Muster hinterlegt",
 };
 
-/** Les deux types pour lesquels la maison SAIT composer une feuille. Les deux
- *  autres se règlent, s'affichent, et n'autorisent aucun tirage automatique. */
-export const LNW_TYPEN_MIT_MUSTER = [LNW_FWD, LNW_INFRAGO];
+/** Les trois types pour lesquels la maison SAIT composer une feuille (clause
+ *  230 : les TROIS manuels Cockpit). Les deux autres se règlent, s'affichent,
+ *  et n'autorisent aucun tirage automatique. */
+export const LNW_TYPEN_MIT_MUSTER = [LNW_FWD, LNW_FSG, LNW_INFRAGO];
 export const istMusterTyp = (t) => LNW_TYPEN_MIT_MUSTER.includes(txt(t));
+
+/** LE GABARIT DONT UN TYPE EMPRUNTE LE FORMULAIRE. FSG n'est pas un imprimé à
+ *  part : c'est le `Tagesnachweis/-Protokoll Personal` du FWD, avec « FSG
+ *  GmbH » comme Auftragnehmer (manuel FSG, « Zuordnung der Felder »). Mêmes
+ *  colonnes, même légende, même en-tête — et donc la même table de codes. */
+export const VORDRUCK_VON = Object.freeze({
+  [LNW_FWD]: LNW_FWD, [LNW_FSG]: LNW_FWD, [LNW_INFRAGO]: LNW_INFRAGO,
+});
+export const vordruckVon = (t) => VORDRUCK_VON[txt(t)] || "";
 
 // ------------------------------------------------------------
 //  LA PÉRIODICITÉ.
@@ -144,22 +156,27 @@ const S = (code) => ({ code, sicherheit: "sicher", grund: "" });
 const U = (code, grund) => ({ code, sicherheit: "unsicher", grund });
 const K = (grund) => ({ code: null, sicherheit: "keine", grund });
 
+const MAPPING_FWD = Object.freeze({
+  "100": S("A"),
+  "150": S("C"),
+  "175": K("Keine Weichen-Variante auf dem FWD-Vordruck (Legende: zwölf Buchstaben)"),
+  "200": S("H"),
+  "225": K("Keine Weichen-Variante auf dem FWD-Vordruck"),
+  "250": S("M"),
+  "275": K("FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer"),
+  "300": K("„O“ heißt auf dem FWD „Schaltantragsteller“ — nicht Sakra Selbstsicherung"),
+  "325": S("K"),
+  "350": U("L", "FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt"),
+  "375": U("G", "FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten"),
+  "400": S("U"),
+  "425": K("Kein Buchstabe im FWD-Vordruck; „V“ wurde nur handschriftlich ergänzt"),
+});
+
 export const ROLLEN_MAPPING = Object.freeze({
-  [LNW_FWD]: Object.freeze({
-    "100": S("A"),
-    "150": S("C"),
-    "175": K("Keine Weichen-Variante auf dem FWD-Vordruck (Legende: zwölf Buchstaben)"),
-    "200": S("H"),
-    "225": K("Keine Weichen-Variante auf dem FWD-Vordruck"),
-    "250": S("M"),
-    "275": K("FWD kennt nur „W = AWS-Monteur“ — das ist kein Lokführer"),
-    "300": K("„O“ heißt auf dem FWD „Schaltantragsteller“ — nicht Sakra Selbstsicherung"),
-    "325": S("K"),
-    "350": U("L", "FWD sagt „Hilfsposten“, ohne Bahnübergang — nicht belegt"),
-    "375": U("G", "FWD sagt „Helfer im Bahnbetrieb“; InfraGO setzt dafür „F“ — zwei Kandidaten"),
-    "400": S("U"),
-    "425": K("Kein Buchstabe im FWD-Vordruck; „V“ wurde nur handschriftlich ergänzt"),
-  }),
+  [LNW_FWD]: MAPPING_FWD,
+  // FSG imprime le formulaire du FWD, donc sa légende : la même table, pas
+  // une seconde qui pourrait dériver.
+  [LNW_FSG]: MAPPING_FWD,
   [LNW_INFRAGO]: Object.freeze({
     "100": S("A"),
     "150": S("C"),
@@ -180,12 +197,20 @@ export const ROLLEN_MAPPING = Object.freeze({
 /**
  *  L'INTERDIT QUI SURVIT À UN RÉGLAGE. Consulté AVANT la table du Kunde.
  *  Clé : `<typ>|<code JOSAN>` ; valeur : la lettre interdite et son motif.
+ *
+ *  L'interdit du FWD vaut AUSSI pour le FSG, et ce n'est pas une copie de
+ *  confort : le FSG imprime le formulaire du FWD, donc sa légende, donc le
+ *  même contresens. Une interdiction qui ne suivrait pas le formulaire se
+ *  contournerait en changeant le type du Kunde.
  */
+const VERBOT_300_FWD = Object.freeze({
+  buchstabe: "O",
+  grund: "„O“ bedeutet auf dem FWD-Vordruck „Schaltantragsteller“. Für 300 SAS wäre das eine falsche Berufsangabe gegenüber dem Auftraggeber.",
+});
+
 export const ROLLEN_VERBOTEN = Object.freeze({
-  [`${LNW_FWD}|300`]: Object.freeze({
-    buchstabe: "O",
-    grund: "„O“ bedeutet auf dem FWD-Vordruck „Schaltantragsteller“. Für 300 SAS wäre das eine falsche Berufsangabe gegenüber dem Auftraggeber.",
-  }),
+  [`${LNW_FWD}|300`]: VERBOT_300_FWD,
+  [`${LNW_FSG}|300`]: VERBOT_300_FWD,
 });
 
 export const KUNDEN_REFUS = {

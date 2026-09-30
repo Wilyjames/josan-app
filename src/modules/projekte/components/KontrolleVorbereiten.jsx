@@ -65,6 +65,11 @@ export default function KontrolleVorbereiten({
   qualifikationen = null, freigabe = null,
   akteur = "", darfSchreiben = false,
   onVorbereiten, onHerunterladen, onExport, onDrucken,
+  // 30.09.2026 · P5 (Wortlaut 251) — L'ENVOI DANS L'APP PASSE PAR CET ÉCRAN.
+  // Ces trois-là descendent sans être lus ici : c'est `DokumentAnsicht` qui
+  // porte le geste, et son droit vient du domaine « dokument-senden », pas
+  // de `darfSchreiben` — un profil qui ne range pas peut envoyer.
+  onAppSenden, onTeilen, empfaenger = null, darfSenden = false,
   onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
@@ -323,6 +328,10 @@ export default function KontrolleVorbereiten({
             onVersion={onVersion}
             onExport={onExport}
             onDrucken={onDrucken}
+            onAppSenden={onAppSenden}
+            onTeilen={onTeilen}
+            empfaenger={empfaenger}
+            darfSenden={darfSenden}
             onRueckgabe={onRueckgabe}
             onZustand={onZustand}
             onNeueVersion={onNeueVersion}

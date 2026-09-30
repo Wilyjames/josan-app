@@ -77,6 +77,11 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
       // porteur, elle ne le forge pas. Meme entree que sa soeur d acceptation.
       organisationZurueckgezogenNotif: "material",
       aufgabeGeloeschtNotif: "material",
+      // 29.09.2026 · D4 — les deux cloches du registre des decisions (F5)
+      // appartiennent a la MEME famille : elles RECOIVENT l Abteilung que la
+      // regle nomme proprietaire du fait, elles ne la forgent pas.
+      entscheidungGeschlossenNotif: "material",
+      entscheidungGeoeffnetNotif: "material",
     };
     const inconnues = [];
     for (const [nom, fn] of fabriques) {

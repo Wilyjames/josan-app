@@ -276,9 +276,85 @@ function zeileVon(fiche) {
   };
 }
 
-const ZEILEN = FICHEN.map(zeileVon);
+// ------------------------------------------------------------
+//  30.09.2026 · P5 (clause 232) — LA SECONDE SOURCE ENTRE DANS LE COMPTE.
+//
+//  Le document du 05.09 est FIGÉ : ses 469 blocs sont ce qu'ils sont, et un
+//  écran né le 29 ou le 30 septembre ne peut pas y entrer. Z4 a posé pour eux
+//  une seconde source DÉCLARÉE (`src/diagnose/schirme-nach-abbildung.json`,
+//  son banc `schirme-nach-abbildung.test.js`), qui vérifie que chaque ancre
+//  citée est vraiment posée dans le fichier qu'elle nomme.
+//
+//  Jusqu'ici elle existait À CÔTÉ du compte : le registre disait 469
+//  fonctions, et les quatorze écrans nés après n'y pesaient rien. Le total
+//  annoncé était donc juste pour le document et faux pour l'application —
+//  « 100 % du registre » aurait pu se dire en laissant quatorze écrans hors
+//  du registre.
+//
+//  CE QUI N'EST PAS FAIT ICI. Ces lignes ne prennent AUCUN verdict : leur
+//  `result` vaut « nicht gespielt » tant que le Gate Sweep n'a pas joué leurs
+//  recettes sur le staging. C'est exactement ce que la clause 232 prévoit —
+//  « les recettes se jouent ensuite sur le staging par le Gate Sweep ». Un
+//  PASS écrit ici serait un PASS fabriqué.
+//
+//  Une recette de la seconde source = UNE fonction. C'est l'unité du
+//  document (un bloc `article.fn` = un geste nommé), et c'est celle qu'un
+//  joueur peut jouer.
+// ------------------------------------------------------------
+const ZWEITE_PFAD = join(RACINE, "src", "diagnose", "schirme-nach-abbildung.json");
+const ZWEITE = existsSync(ZWEITE_PFAD) ? JSON.parse(readFileSync(ZWEITE_PFAD, "utf8")) : null;
+
+/** Une ligne par RECETTE de la seconde source, au même format que les 469.
+ *  Les colonnes que le document porte et qu'un écran neuf ne porte pas encore
+ *  (la page du PDF, l'oracle) restent VIDES — jamais remplies au hasard. */
+function zeilenAusZweiterQuelle(reg) {
+  if (!reg || !Array.isArray(reg.schirme)) return [];
+  const raus = [];
+  for (const s of reg.schirme) {
+    for (const r of s.rezepte || []) {
+      const nachAnker = GESTEN_NACH_ANKER.get(r.id) || [];
+      const bestanden = nachAnker.filter((g) => g.statut === "PASS");
+      raus.push({
+        // Pas de page : cet écran n'est pas dans le document des 191 pages,
+        // et lui en inventer une serait un renvoi qui ne mène nulle part.
+        pdf: null,
+        profil: (s.profile && s.profile[0]) || "unbekannt",
+        funktion: `${s.titel} › ${r.titel}`,
+        szenario: nachAnker.slice(0, 3).map((g) => g.id).join(" · "),
+        input: kurz((r.gesten || []).join(" · ")),
+        upstream: kurz((s.tueren || []).map((t) => t.weg).join(" · ")),
+        downstream: kurz((r.lesen || []).join(" · ")),
+        wrongRole: kurz((s.profile || []).join(", ")),
+        rueckweg: "nicht gemessen",
+        monatLock: "nicht gemessen",
+        notification: "nicht gemessen",
+        verlauf: "nicht gemessen",
+        orakel: orakelVon(bestanden[0] || nachAnker[0] || null),
+        result: bestanden.length ? "PASS" : (nachAnker.length ? "FAIL" : "nicht gespielt"),
+        anker: r.id,
+        kanal: nachAnker.length ? "anker" : "",
+        schluessel: [],
+        gesten: nachAnker.length,
+        // Ce qui distingue ces lignes des 469 : leur source, en clair.
+        quelle: "schirme-nach-abbildung",
+        schirm: s.id,
+        datei: s.datei,
+      });
+    }
+  }
+  return raus;
+}
+
+const ZEILEN_DOKUMENT = FICHEN.map(zeileVon);
+const ZEILEN_NEU = zeilenAusZweiterQuelle(ZWEITE);
+const ZEILEN = [...ZEILEN_DOKUMENT, ...ZEILEN_NEU];
 const SUMME = {
   funktionen: ZEILEN.length,
+  // Les deux sources, nommées : 469 du document du 05.09, et ce que les
+  // écrans nés après ajoutent. Le total ne se lit pas sans elles.
+  ausDokument: ZEILEN_DOKUMENT.length,
+  ausZweiterQuelle: ZEILEN_NEU.length,
+  schirmeNachAbbildung: ZWEITE && Array.isArray(ZWEITE.schirme) ? ZWEITE.schirme.length : 0,
   pass: ZEILEN.filter((z) => z.result === "PASS").length,
   fail: ZEILEN.filter((z) => z.result === "FAIL").length,
   nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
@@ -315,11 +391,60 @@ describe("SEITEN-ABDECKUNG · le document des 191 pages", () => {
   });
 
   it("GARDE — aucune fonction sans page : si le document bouge, la table se régénère", () => {
-    const ohneSeite = ZEILEN.filter((z) => !z.pdf).map((z) => z.anker);
+    // 30.09.2026 · P5 — CETTE GARDE NE JUGE QUE LE DOCUMENT. Les lignes de la
+    // seconde source n'ont PAS de page, et c'est un fait, pas un manque : ces
+    // écrans sont nés après l'Abbildung du 05.09. Leur inventer un numéro de
+    // page serait un renvoi qui ne mène nulle part.
+    const ohneSeite = ZEILEN_DOKUMENT.filter((z) => !z.pdf).map((z) => z.anker);
     expect(ohneSeite,
       `fonctions sans page : ${ohneSeite.slice(0, 8).join(", ")} — rejouer scripts/v10/abbildung-seiten.mjs`).toEqual([]);
-    for (const z of ZEILEN) expect(z.pdf).toBeGreaterThanOrEqual(1);
-    for (const z of ZEILEN) expect(z.pdf).toBeLessThanOrEqual(191);
+    for (const z of ZEILEN_DOKUMENT) expect(z.pdf).toBeGreaterThanOrEqual(1);
+    for (const z of ZEILEN_DOKUMENT) expect(z.pdf).toBeLessThanOrEqual(191);
+    // …et l'inverse, pour que le partage des deux sources reste lisible :
+    // AUCUNE ligne de la seconde source ne porte de page.
+    expect(ZEILEN_NEU.filter((z) => z.pdf)).toEqual([]);
+  });
+});
+
+// ------------------------------------------------------------
+//  ① bis · LA SECONDE SOURCE — elle compte, et elle dit d'où elle vient.
+//  30.09.2026 · P5, clause 232.
+// ------------------------------------------------------------
+describe("SEITEN-ABDECKUNG · la seconde source entre dans le compte", () => {
+  it("le registre des écrans nés après l'Abbildung existe et porte des écrans", () => {
+    expect(ZWEITE, "src/diagnose/schirme-nach-abbildung.json manque").toBeTruthy();
+    expect(SUMME.schirmeNachAbbildung, "un registre vide n'est pas un registre").toBeGreaterThan(0);
+    expect(SUMME.ausZweiterQuelle, "des écrans sans une seule recette ne se jouent pas").toBeGreaterThan(0);
+  });
+
+  it("le total est la SOMME des deux sources, et chacune se lit à part", () => {
+    expect(SUMME.funktionen).toBe(SUMME.ausDokument + SUMME.ausZweiterQuelle);
+    expect(SUMME.ausDokument, "le document du 05.09 porte 469 fonctions").toBe(FICHEN.length);
+  });
+
+  it("chaque ligne de la seconde source nomme son écran, son fichier et sa source", () => {
+    for (const z of ZEILEN_NEU) {
+      expect(z.quelle).toBe("schirme-nach-abbildung");
+      expect(z.schirm, `${z.anker} sans écran`).toBeTruthy();
+      expect(z.datei, `${z.anker} sans fichier`).toBeTruthy();
+    }
+  });
+
+  it("aucun PASS n'est fabriqué : une recette non jouée reste « nicht gespielt »", () => {
+    // Les recettes de ces écrans se JOUENT sur le staging, par le Gate Sweep,
+    // et pas ici. Une ligne verte sans un geste serait un vert acheté.
+    for (const z of ZEILEN_NEU) {
+      if (z.result !== "nicht gespielt") expect(z.gesten).toBeGreaterThan(0);
+      else { expect(z.gesten).toBe(0); expect(z.szenario).toBe(""); }
+    }
+  });
+
+  it("les identifiants des deux sources ne se marchent pas dessus", () => {
+    const ausDok = new Set(ZEILEN_DOKUMENT.map((z) => z.anker));
+    const kollision = ZEILEN_NEU.filter((z) => ausDok.has(z.anker)).map((z) => z.anker);
+    expect(kollision, `identifiants portés par les deux sources : ${kollision.join(", ")}`).toEqual([]);
+    const alle = ZEILEN.map((z) => z.anker);
+    expect(alle.length - new Set(alle).size, "deux lignes sous un seul identifiant").toBe(0);
   });
 });
 
@@ -402,7 +527,14 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
       pdf: KARTE.pdf,
       // La règle se lit À L'ÉCRAN, sous les filtres : elle est donc écrite en
       // allemand comme tout libellé de la maison (REZEPTE §4.7).
-      regel: `Schlüsselwort in höchstens ${SELTEN_IN_TITELN} der ${ZEILEN.length} Titel und in höchstens ${Math.round(SELTEN_IN_GESTEN * 100)} % der Gesten des Profils.`,
+      regel: `Schlüsselwort in höchstens ${SELTEN_IN_TITELN} der ${ZEILEN_DOKUMENT.length} Titel und in höchstens ${Math.round(SELTEN_IN_GESTEN * 100)} % der Gesten des Profils. Schirme nach der Abbildung (${SUMME.ausZweiterQuelle} Rezepte): Deckung nur über die von der Rezeptur genannte Ankerkennung.`,
+      // Les deux sources, nommées dans le fichier que l'écran lit : un lecteur
+      // doit pouvoir dire d'où vient chaque ligne sans lire ce banc.
+      quellen: [
+        { id: "abbildung-05-09", was: "le document des 191 pages", funktionen: SUMME.ausDokument },
+        { id: "schirme-nach-abbildung", was: "les écrans nés après l'Abbildung",
+          schirme: SUMME.schirmeNachAbbildung, funktionen: SUMME.ausZweiterQuelle },
+      ],
       summe: SUMME,
       zeilen: ZEILEN,
     };

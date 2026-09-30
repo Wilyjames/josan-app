@@ -467,15 +467,23 @@ export default function Entscheidungsfeld({
     if (!clean(grund)) return;
     setBusy(true);
     try {
-      await onEntscheidungSchliessen({ id: e.id, grund: clean(grund), wer: akteur }, e);
-      await logEreignis({
-        domaene: "koordination",
-        aktion: "entscheidung_geschlossen",
-        akteur,
-        ref: e.id,
-        grund: clean(grund),
-        details: { regel: e.regel, sid: e.sid, baustelle: e.baustelle },
-      });
+      // 29.09.2026 · D4 — LA TRACE APPARTIENT À LA PORTE, PAS À L'ÉCRAN.
+      // Jusqu'ici, cet écran écrivait lui-même `entscheidung_geschlossen`.
+      // Depuis que `koordinationRepository.entscheidungSchliessen` existe, la
+      // porte l'écrit APRÈS l'écriture réussie — et elle l'écrit pour TOUS
+      // ses appelants, pas seulement pour cet écran. Garder les deux ferait
+      // deux lignes au journal pour un seul geste. Les deux autres gestes
+      // (prise en charge, délégation) gardent la leur : leur porte est
+      // `todoSpeichern`, dont la trace dit « une tâche est née », pas « qui a
+      // pris en charge quelle décision ».
+      await onEntscheidungSchliessen({
+        id: e.id, grund: clean(grund), wer: akteur,
+        // La porte range la décision avec ce qui permet de la relire plus
+        // tard : la règle, la Schicht, le chantier, l'Abteilung qui
+        // attendait, et la phrase du fait au moment où on l'a fermé.
+        regel: e.regel, sid: e.sid, baustelle: e.baustelle,
+        besitzer: e.besitzer, ziel: e.ziel, text: e.text,
+      }, e);
       setOffenBox("");
       setFehler("");
     } catch (err) {

@@ -123,7 +123,15 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
 
   it("la barre Mitarbeiter (nav.tabbar) est deja fixe en bas — verifiee, pas seulement supposee", () => {
     expect(styles).toMatch(/\.tabbar\{position:fixed;bottom:0;left:50%;transform:translateX\(-50%\)/);
-    expect(app).toMatch(/<nav className="tabbar">/);
+    // 30.09.2026 · P5 — CE CAS MESURE L'ELEMENT, PAS SA PONCTUATION. Il
+    // exigeait le chevron fermant tout de suite apres la classe : poser une
+    // ancre `data-anker` sur la meme balise — ce que la clause 232 demande
+    // pour toute zone — le rendait rouge sans que rien de ce qu'il mesure ait
+    // bouge. La barre est toujours un `nav.tabbar` ; elle porte en plus son
+    // nom. Le temoin ci-dessous garde les dents de l'assertion.
+    expect(app).toMatch(/<nav className="tabbar"[\s>]/);
+    expect(/<nav className="tabbar"[\s>]/.test('<nav className="tabbarX">'),
+      "la garde ne confond pas .tabbar avec une classe qui commence pareil").toBe(false);
   });
 
   it("le menu lateral porte bien les groupes attendus (STEUERUNG, PLANUNG, KOMMUNIKATION), et sa coquille DOM est nav#side-nav", () => {

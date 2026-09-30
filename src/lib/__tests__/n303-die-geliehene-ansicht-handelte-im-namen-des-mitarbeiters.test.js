@@ -140,7 +140,31 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
   });
 
   it("⑩ PLAN — Bestätigung, Anwesenheit, Ist-Zeiten, LN, PSA, GPS", () => {
-    expect(APP).toMatch(/function MaPlan\(\{[^}]*nurLesen=false\}\)/);
+    // ============================================================
+    //  29.09.2026 · Z4 — ON ÉPINGLE LE FAIT, PLUS LA PLACE DANS LA LISTE.
+    //
+    //  Cette assertion demandait `nurLesen=false}` : le drapeau devait être le
+    //  DERNIER paramètre de `MaPlan`, collé à l'accolade. Ce n'est pas ce que
+    //  le n°303 protège — il protège que la vue empruntée arrive avec son
+    //  drapeau, et que son défaut soit `false`. Épingler la place interdisait
+    //  d'ajouter un paramètre : Z4 en a ajouté trois (les magasins que la vue
+    //  `sakra` de la Zeiterfassung recompose), et le banc a rougi sur un code
+    //  juste.
+    //
+    //  LA SIGNATURE EST DÉCOUPÉE, PAS DEVINÉE. Un `[^}]*` s'arrête au premier
+    //  `}` et un `[^)]*` au premier `)` — or la signature porte maintenant un
+    //  commentaire qui contient « (clause 226) ». On prend donc le texte entre
+    //  `function MaPlan({` et le `}){` qui le ferme, et on refuse si on ne le
+    //  trouve pas : une borne manquante rendrait une fenêtre fausse, donc un
+    //  vert qui ne mesure rien.
+    // ============================================================
+    const SIG_VON = APP.indexOf("function MaPlan({");
+    const SIG_BIS = APP.indexOf("}){", SIG_VON);
+    expect(SIG_VON, "`MaPlan` n'existe plus sous ce nom").toBeGreaterThan(-1);
+    expect(SIG_BIS, "la signature de `MaPlan` ne se referme pas").toBeGreaterThan(SIG_VON);
+    const SIG = APP.slice(SIG_VON, SIG_BIS);
+    expect(SIG, "`MaPlan` ne reçoit plus `nurLesen`, ou son défaut a changé")
+      .toMatch(/[,{]\s*(\/\/[^\n]*\n\s*)*nurLesen=false\s*[,}]?/);
     expect(APP).toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen\} onAntwort=\{antworte\}\/>/);
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);

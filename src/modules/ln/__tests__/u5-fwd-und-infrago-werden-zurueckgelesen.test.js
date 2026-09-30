@@ -24,7 +24,7 @@ import {
 } from "../../../lib/kunden.js";
 import {
   lnwVorbereiten, lnwEmpfaenger, lnwDarfZumKunden,
-  INFRAGO_ZEILEN_HINWEIS, MATERIAL_HINWEIS, INFRAGO_BUERO_HINWEIS,
+  MATERIAL_HINWEIS, INFRAGO_BUERO_HINWEIS, TAGE_HINWEIS,
 } from "../../../lib/lnw.js";
 import {
   neuesDokument, neueVersion, zustandSetzen, rueckgabeHinterlegen,
@@ -91,14 +91,22 @@ const istAlle = (einsaetze) => Object.fromEntries(
 beforeEach(() => { setPausenregel(PAUSE_DEF()); });
 
 describe("FWD — trois jours, vingt salariés", () => {
-  it("six feuilles, soixante lignes, et AUCUN débordement mesuré", async () => {
+  // CLAUSE 237 : un SEUL Nachweis pour le chantier, quel que soit le nombre de
+  // jours. Ce banc mesurait six feuilles parce que le FWD en tirait une par
+  // jour ; il en mesure neuf aujourd'hui, pour une seule préparation — vingt
+  // salariés et leur ligne vide font vingt et un rangs, et une feuille en
+  // porte dix.
+  it("neuf feuilles, soixante lignes, une seule préparation, et AUCUN débordement mesuré", async () => {
     const einsaetze = dreiTageZwanzig();
     const r = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF, akte: "AKTE-2026-0001" });
     expect(r.refus).toBeNull();
     expect(r.vorbereitungen).toHaveLength(1);
     const v = r.vorbereitungen[0];
-    expect(v.blaetter).toBe(6);
+    expect(v.blaetter).toBe(9);
     expect(v.zeilen).toHaveLength(60);
+    expect(v.periode.art).toBe("leistungszeitraum");
+    expect(v.periode.von).toBe("2026-09-28");
+    expect(v.periode.bis).toBe("2026-09-30");
 
     const dok = neuesDokument({ id: "dok-p-fwd", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
     const plan = await messeDokumentPdf(v.gabarit, dok);
@@ -108,15 +116,16 @@ describe("FWD — trois jours, vingt salariés", () => {
     expect(plan.seiten).toBeGreaterThan(1);
   }, 60000);
 
-  it("le PDF relu porte les six en-têtes, les soixante noms, et AUCUNE signature", async () => {
+  it("le PDF relu porte les neuf en-têtes, les soixante noms, et AUCUNE signature", async () => {
     const einsaetze = dreiTageZwanzig();
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF }).vorbereitungen[0];
     const dok = neuesDokument({ id: "dok-p-fwd2", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "30.09.2026" }));
 
-    // L'en-tête de gestion est répété : six blocs « Blatt n von 6 ».
-    for (let n = 1; n <= 6; n += 1) expect(gelesen.text).toContain(`Blatt ${n} von 6`);
-    // Les trois dates couvertes, chacune sur sa feuille.
+    // L'en-tête de gestion est répété sur CHAQUE feuille : neuf blocs.
+    for (let n = 1; n <= 9; n += 1) expect(gelesen.text).toContain(`Blatt ${n} von 9`);
+    // Les trois dates couvertes ; chaque feuille porte le PREMIER jour qu'elle
+    // contient (« Datum = erster Tag des Blattes », manuels corrigés).
     for (const d of ["28.09.2026", "29.09.2026", "30.09.2026"]) expect(gelesen.text).toContain(d);
     // Les vingt salariés, en capitales, chacun sur chaque date travaillée.
     for (const n of ["P-01 MUSTER", "P-10 MUSTER", "P-20 MUSTER"]) expect(gelesen.text).toContain(n);
@@ -157,26 +166,44 @@ describe("InfraGO — une nuit", () => {
     expect(v.zeilen).toHaveLength(1);
     expect(v.zeilen[0].datum).toBe("2026-09-13");
     expect(v.zeilen[0].endeDatum).toBe("2026-09-14");
-    expect(v.entwurf.tabellen.blatt1).toHaveLength(1);
-    expect(v.entwurf.tabellen.blatt1[0].datumLang).toBe("13.09.2026");
+    // Une ligne, PUIS la ligne vide qui suit chaque jour (règle 4 des manuels).
+    expect(v.entwurf.tabellen.blatt1).toHaveLength(2);
+    expect(v.entwurf.tabellen.blatt1[1].leer).toBe(true);
+    // La colonne `Datum` de l'InfraGO ne porte que le QUANTIÈME (repère 2 :
+    // « Nur der Tag der Schicht, z. B. „15.“ ») : le mois et l'année sont dans
+    // l'en-tête. Écrire « 13.09.2026 » débordait la colonne — le n°452, mesuré
+    // sur ce formulaire même.
+    expect(v.entwurf.tabellen.blatt1[0].datumLang).toBe("13.");
     expect(v.entwurf.tabellen.blatt1[0].tag).toBe("SO");
   });
 
-  it("la pause n'est pas inventée : elle vient de la règle, et elle est dite", () => {
+  it("la pause du Nachweis est celle des manuels, et PAS la Pausenregel de la paie", () => {
     const v = lnwVorbereiten({
       kunde: INFRA, einsaetze: nacht, kopf: KOPF,
       ist: { N1: { st: "ok", von: "21:00", bis: "09:45" } },
     }).vorbereitungen[0];
-    // 12 h 45 brut, règle par défaut → 60 minutes. Ce n'est PAS la valeur de
-    // la pièce mesurée (45) : l'écart est une question au contrat, pas une
-    // valeur que l'application devine. La règle réglée fait foi.
+    // 12 h 45 brut : au-delà de dix heures, les trois manuels écrivent 60 min
+    // (« Arbeitszeit über 10 Std.: 60 Min. »).
     expect(v.entwurf.tabellen.blatt1[0].pause).toBe("60");
+    // ET LA RÈGLE DE LA PAIE N'Y TOUCHE PLUS. C'est la correction : le
+    // Nachweis est un document remis au donneur d'ordre, la Pausenregel est un
+    // calcul interne, et les deux peuvent différer sans qu'aucun ait tort.
+    // Les confondre faisait facturer au client une pause réglée pour la paie.
     setPausenregel([{ h: 5, min: 30 }, { h: 9, min: 45 }]);
     const v2 = lnwVorbereiten({
       kunde: INFRA, einsaetze: nacht, kopf: KOPF,
       ist: { N1: { st: "ok", von: "21:00", bis: "09:45" } },
     }).vorbereitungen[0];
-    expect(v2.entwurf.tabellen.blatt1[0].pause).toBe("45");
+    expect(v2.entwurf.tabellen.blatt1[0].pause).toBe("60");
+  });
+
+  it("jusqu'à dix heures, la pause vaut 30 minutes", () => {
+    const tag = [{ ...nacht[0], id: "T1", von: "07:00", bis: "15:30" }];
+    const v = lnwVorbereiten({
+      kunde: INFRA, einsaetze: tag, kopf: KOPF,
+      ist: { T1: { st: "ok", von: "07:00", bis: "15:30" } },
+    }).vorbereitungen[0];
+    expect(v.entwurf.tabellen.blatt1[0].pause).toBe("30");
   });
 
   it("le PDF relu porte l'en-tête InfraGO, ses colonnes, et ses deux avertissements", async () => {
@@ -193,8 +220,15 @@ describe("InfraGO — une nuit", () => {
     expect(gelesen.text).toContain("Einsatzort:");
     // La zone bureau est là, et elle dit à qui elle appartient.
     expect(gelesen.text).toContain(INFRAGO_BUERO_HINWEIS.slice(0, 45));
-    // Les douze lignes sont PROVISOIRES, et la feuille le dit (clause 223).
-    expect(gelesen.text).toContain(INFRAGO_ZEILEN_HINWEIS.slice(0, 45));
+    // Les douze lignes provisoires de la clause 223 sont TOMBÉES : les trois
+    // manuels écrivent « Ein Blatt hat 10 Zeilen », et il n'y a plus de
+    // question ouverte à afficher.
+    expect(gelesen.text).not.toMatch(/zwölf Zeilen/);
+    expect(gelesen.text).toContain(TAGE_HINWEIS.slice(0, 20));
+    // Clause 233 et 238 ③ : la colonne se nomme GSM-R, et WGH et EB ont
+    // disparu du formulaire.
+    expect(gelesen.text).toContain("GSM-R");
+    expect(gelesen.text).not.toContain("GS/SR");
     // Aucun libellé du FWD ne s'est glissé sur la feuille InfraGO.
     expect(gelesen.text).not.toContain("Tagesnachweis");
     expect(gelesen.text).not.toContain("Unterschrift Mitarbeiter");
@@ -206,7 +240,10 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
     const sd = { kundenStammdaten: [{ name: "InfraGo Test" }] };
     const e = kundeEntscheidung(sd, "InfraGo Test");
     expect(e.geregelt).toBe(false);
-    expect(e.wahl).toHaveLength(4);
+    // CINQ choix depuis la clause 230 : FSG est un gabarit à part entière (le
+    // formulaire du FWD avec « FSG GmbH » comme Auftragnehmer).
+    expect(e.wahl).toHaveLength(5);
+    expect(e.wahl).toContain("FSG");
     const r = lnwVorbereiten({ kunde: e.kunde, einsaetze: dreiTageZwanzig() });
     expect(r.vorbereitungen).toEqual([]);
     expect(r.refus.code).toBe("kein_muster");
