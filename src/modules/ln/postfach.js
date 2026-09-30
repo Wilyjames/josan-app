@@ -39,7 +39,8 @@
 // ============================================================
 import { isoWeek } from "../../lib/dates.js";
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
-import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, istLnwVorlage } from "../../lib/lnwVordruck.js";
+import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE,
+  istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
 import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
@@ -374,6 +375,10 @@ function dossierAusDokument(kette, { kastenIdx }) {
     revision: dok.geaendertAm || dok.erstelltAm || null,
     nummer: felderNummer || null,
     modell, modellBekannt: modell !== MODELL_UNBEKANNT,
+    // Le Papier-LN se distingue d'un modèle simplement non reconnu : son
+    // vordruck DIT qu'il attend une confirmation humaine (§4), et l'écran
+    // propose alors le geste qui la donne.
+    modellZuBestaetigen: dok.vorlage === LNW_PAPIER_VORLAGE,
     vorlage: dok.vorlage,
     baustelleKey: dok.baustelle,
     baustelle: kasten ? txt(kasten.titel) || null
@@ -446,7 +451,7 @@ function dossierAusKlassisch(e) {
     nummer: null,
     // Un dépôt du flux classique ne dit PAS son vordruck : le modèle reste
     // inconnu jusqu'à ce qu'un humain le confirme (concept §4).
-    modell: MODELL_UNBEKANNT, modellBekannt: false, vorlage: null,
+    modell: MODELL_UNBEKANNT, modellBekannt: false, modellZuBestaetigen: true, vorlage: null,
     baustelleKey: e.kastenKey,
     baustelle: e.titel,
     anr: e.anr,
@@ -610,7 +615,13 @@ export function postfachLesen({ dokumente = null, klassisch = null, kaesten = nu
   const dossiers = [];
 
   if (dokGelesen) {
-    const lnwe = dokumente.map(normDokument).filter(Boolean).filter((d) => istLnwVorlage(d.vorlage));
+    // CE QUI EST UN LEISTUNGSNACHWEIS ICI. Les trois vordrucks, ET le
+    // Papier-LN dont le modèle n'est pas encore identifié : c'est le
+    // Postfach, et un scan reçu s'y range avant d'être reconnu (§2 point 3).
+    // Ce qui n'est PAS un Leistungsnachweis (une Checkliste, une Kontrolle)
+    // n'entre pas : le Postfach est une vue spécialisée, pas le Datencenter.
+    const lnwe = dokumente.map(normDokument).filter(Boolean)
+      .filter((d) => istLeistungsnachweisVorlage(d.vorlage));
     const wurzeln = [...new Set(lnwe.map((d) => txt(d.wurzel) || txt(d.id)))];
     for (const w of wurzeln) {
       const kette = versionsKette(lnwe, w);
