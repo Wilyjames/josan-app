@@ -322,6 +322,18 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
 export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+/** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
+ *
+ *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au
+ *  Leistungsnachweis-Manager ». La maison n'a pas de profil qui s'appelle
+ *  ainsi : le Leistungsnachweis-Manager, ce sont les comptes dont le MENU
+ *  porte la vue « ln ». Recopier leur liste ailleurs la ferait diverger au
+ *  premier profil ajouté ou retiré ; on la LIT donc à la matrice, et le jour
+ *  où la Geschäftsführung ouvre la vue à un quinzième profil, la cloche part
+ *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
+ *  et l'appelant doit alors le dire, jamais l'avaler. */
+export const profileMitAnsicht = (ansicht) =>
+  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.

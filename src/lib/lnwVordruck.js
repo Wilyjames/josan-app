@@ -200,25 +200,66 @@ export const INFRAGO_KOPFFELDER = [
  *
  *  FWD / FSG : le CLIENT signe « sachlich richtig » (zone kunde) ; le supérieur de
  *  la maison signe « firmenintern geprüft » (profils Einsatzleitung, Teamleiter,
- *  Geschäftsführung). Chaque Mitarbeiter signe SA ligne sur le papier. */
+ *  Geschäftsführung). Chaque Mitarbeiter signe SA ligne sur le papier.
+ *
+ *  ============================================================
+ *  30.09.2026 · Wortlaut 263 ④ — LE N° 12, ET D'OÙ IL VIENT.
+ *
+ *  « le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de
+ *  LN infrago , FWD ou Fsg) » (Wilfrid). Ce numéro n'est PAS imprimé sur les
+ *  formulaires : ce sont les manuels Cockpit qui numérotent les repères posés
+ *  sur l'image du vordruck (`scripts/handbuch/leistungsnachweis.mjs`, appels
+ *  `K(n)`), et c'est de ces manuels — corrigés par la clause 240, où le
+ *  point 12 « Nummer, le bureau la vend » a été RETIRÉ du FWD et du FSG, et
+ *  les points suivants renumérotés — que le 12 est lu :
+ *    · FWD et FSG, repère 12 = « Unterschrift des Bauüberwachers », posé sur
+ *      la case « Auftraggeber sachl. Richtig » (OE, Datum, Name, Unterschrift) ;
+ *    · InfraGO, repère 12 = « Unterschrift des Bauüberwachers », posé sur la
+ *      case « Sachlich richtig durch Auftraggeber ».
+ *  Les trois désignent donc la MÊME zone, celle que le gabarit nomme déjà
+ *  `auftraggeber`. Le libellé porte le numéro tel que le manuel l'écrit : ni
+ *  inventé, ni déplacé. Une version antérieure des manuels ne fait plus foi.
+ *  ============================================================ */
 export const FWD_UNTERSCHRIFTEN = [
   { label: "Auftraggeber · sachl. richtig — OE, Datum" },
   { label: "Name in Druckbuchstaben" },
-  { id: "auftraggeber", label: "Unterschrift, Funktion", recht: { art: "kunde" } },
+  { id: "auftraggeber", label: "Nr. 12 · Unterschrift, Funktion — Bauüberwacher", recht: { art: "kunde" } },
   { id: "vorgesetzter", label: "Firmenintern geprüft; sachlich richtig — Datum, Unterschrift Vorgesetzter",
     recht: { art: "profil", drolen: ["einsatzleiter", "teamleiter", "chefin"] } },
 ];
 
 /** InfraGO : la SAKRA de la Schicht (150, 175, 325, 350) signe « sachlich richtig durch
  *  SAKRA » ; le Bauüberwacher du client signe « sachlich richtig durch Auftraggeber »
- *  sur l'appareil de la Sakra. Les deux noms en Blockschrift restent au papier. */
+ *  sur l'appareil de la Sakra (repère 12 du manuel, Wortlaut 263 ④).
+ *
+ *  30.09.2026 · Wortlaut 263 ⑤ — LA CASE « Firma und Name des SAKRA in
+ *  Blockschrift », telle que la capture de Wilfrid la montre
+ *  (`docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png` : « Sachlich
+ *  richtig durch SAKRA : / Datum, Unterschrift : / Josan GmbH / Firma und Name
+ *  des SAKRA in Blockschrift : »). Elle ne se SIGNE pas — elle porte le nom en
+ *  lettres, sous la signature. `blockschrift` dit au moteur PDF de l'écrire
+ *  APRÈS que la zone `sakra` a été signée dans l'app, et jamais avant : la
+ *  firme (l'Auftragnehmer du vordruck) et le NOM que la signature porte, tel
+ *  qu'elle le porte. Aucun autre nom, aucune date fabriquée. Tant que
+ *  personne n'a signé, la case sort VIDE et se remplit à la main. */
 export const INFRAGO_UNTERSCHRIFTEN = [
   { id: "sakra", label: "Sachlich richtig durch SAKRA — Datum, Unterschrift",
     recht: { art: "funktion", codes: ["150", "175", "325", "350"] } },
-  { label: "Firma  und Name des SAKRA in Blockschrift" },
-  { id: "auftraggeber", label: "Sachlich richtig durch Auftraggeber — Datum, Unterschrift", recht: { art: "kunde" } },
+  { label: "Firma  und Name des SAKRA in Blockschrift",
+    blockschrift: { vonZone: "sakra", firma: AUFTRAGNEHMER[LNW_INFRAGO] } },
+  { id: "auftraggeber", label: "Nr. 12 · Sachlich richtig durch Auftraggeber — Datum, Unterschrift", recht: { art: "kunde" } },
   { label: "Firma  und Name des Auftraggebers in Blockschrift" },
 ];
+
+/** L'identifiant de gabarit d'un Leistungsnachweis, écrit UNE fois : c'est lui
+ *  que `normDokument` garde sous `vorlage`, et par lui que `gabarite.js`
+ *  reconstruit la feuille. Le composer ailleurs en ferait une seconde règle. */
+export const LNW_VORLAGE_ID = (typ) => `LNW-${txt(typ).toUpperCase()}`;
+export const LNW_VORLAGEN = Object.freeze([LNW_FWD, LNW_FSG, LNW_INFRAGO].map(LNW_VORLAGE_ID));
+/** Ce document est-il un Leistungsnachweis ? La question que la correction du
+ *  manager (Wortlaut 263 ②) et le retour au manager (263 ⑥) posent avant
+ *  d'agir : ni la Checkliste ni la Kontrolle ne reviennent au LN-Manager. */
+export const istLnwVorlage = (v) => LNW_VORLAGEN.includes(txt(v));
 
 /** LES DEUX LÉGENDES, telles qu'elles s'impriment au pied de leur formulaire.
  *  Elles ne sont pas décoratives : `lib/kunden.js#ROLLEN_MAPPING` s'y adosse,
@@ -381,7 +422,7 @@ export function lnwGabarit(typ, { blaetter = [], vorlageVersion = null, material
 
   return {
     gabarit: {
-      id: `LNW-${t.toUpperCase()}`,
+      id: LNW_VORLAGE_ID(t),
       version: txt(vorlageVersion) || "ohne Musterversion",
       titel: istFwd ? "Tagesnachweis/-Protokoll Personal" : "Leistungsnachweis",
       untertitel: "Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis",
