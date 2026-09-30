@@ -1,6 +1,6 @@
 {
  "erzeugtAm": "2026-09-30",
- "quelle": "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
+ "quelle": "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs · W5 (30.09.2026) : les quatre écrans de la phase W",
  "warum": "Le registre des 191 pages (src/diagnose/seiten-abdeckung.json) est batî sur le jumeau HTML du 05.09.2026 : ses 469 blocs sont figes, et un ecran ne du 29.09 ne peut pas y entrer. La clause 232 exige pourtant que TOUT ecran livre porte ses ancres et sa recette. Ce fichier est cette seconde source. Il n'affaiblit pas la premiere : il la complete, et un banc verifie que chaque ancre citee EXISTE vraiment dans son fichier.",
  "regel": "Chaque ecran ne apres l'Abbildung du 05.09 porte : son fichier, son profil, ses ancres litterales, ses ancres de gabarit (une par ligne, par jour, par categorie) et au moins une recette avec ses gestes et ce qui doit se LIRE.",
  "schirme": [
@@ -1892,6 +1892,314 @@
      ],
      "lesen": [
       "bericht-leser-accuse nomme QUI a accusé réception et QUAND ; bericht-leser-status suit, et rien ne passe à « bearbeitet » sans que quelqu'un l'ait posé."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan-konflikte",
+   "titel": "Plan-Konflikte — ce que la fusion ne tranche pas",
+   "geboren": "2026-09-29",
+   "klausel": "241 ② (mehrere Planer ohne Kollision), 228 (le rendu est une exigence)",
+   "phase": "W · W2 (l'écran et la porte), W5 (l'intégration)",
+   "datei": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "anker": [
+    "plan-konflikte",
+    "plan-konflikte-kopf",
+    "plan-konflikte-pastille",
+    "plan-konflikte-leer",
+    "plan-konflikte-fehler",
+    "plan-konflikte-schliessen"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "plan-konflikt-",
+     "beispiel": "plan-konflikt-0",
+     "was": "une ancre par conflit réel, et quatre par conflit : -meins, -server, -nimm-meins, -nimm-server"
+    }
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan — il paraît TOUT SEUL quand la fusion rend un conflit réel",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "plan-konflikte-tuer"
+     ]
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "w2-r1",
+     "titel": "Deux planificateurs changent la même heure — la question est posée, jamais tranchée en silence",
+     "gesten": [
+      "Ouvrir la MÊME semaine dans deux sessions (deux navigateurs, deux profils de planification).",
+      "Dans les deux, changer l'Uhrzeit du mardi du MÊME Kasten : « 06:00 » dans l'une, « 22:00 » dans l'autre.",
+      "Enregistrer l'une, puis l'autre.",
+      "Dans la seconde, cliquer [data-anker=\"plan-konflikt-0-nimm-meins\"]."
+     ],
+     "lesen": [
+      "[data-anker=\"plan-konflikte-tuer\"] apparaît, et [data-anker=\"plan-konflikte\"] avec lui.",
+      "[data-anker=\"plan-konflikte-pastille\"] lit « Zu entscheiden » (ambre).",
+      "[data-anker=\"plan-konflikt-0\"] nomme « Uhrzeit », le nom du Kasten et « Dienstag ».",
+      "[data-anker=\"plan-konflikt-0-meins\"] lit 22:00 et [data-anker=\"plan-konflikt-0-server\"] lit 06:00, sous « Eingabe von <collègue> » ou « Eingabe aus einer anderen Sitzung ».",
+      "Après le clic : la CELLULE du Kasten porte 22:00 (mesuré dans le magasin, pas sur le bouton), [data-anker=\"plan-konflikt-0\"] disparaît, et le Verlauf porte plan_konflikt_geloest avec son motif.",
+      "Sans conflit : [data-anker=\"plan-konflikte-leer\"] lit « Kein offener Konflikt. » et [data-anker=\"plan-konflikte-schliessen\"] est ouvert ; AVEC conflit, ce bouton est fermé et son title lit « Erst entscheiden — sonst bleibt deine Eingabe ungespeichert. ».",
+      "À 375 px : les deux côtés l'un SOUS l'autre, boutons à 44 px, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan-praesenz",
+   "titel": "Plan-Präsenz — qui planifie ce Kasten en ce moment",
+   "geboren": "2026-09-29",
+   "klausel": "241 ② (mehrere Planer ohne Kollision)",
+   "phase": "W · W2 (l'écran et les deux portes), W5 (le battement)",
+   "datei": "src/modules/einsatzsteuerung/components/PlanPraesenz.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "anker": [
+    "plan-praesenz",
+    "plan-praesenz-mehr"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "plan-praesenz-",
+     "beispiel": "plan-praesenz-0",
+     "was": "une pastille par collègue présent sur CE Kasten, au plus trois, le reste sous -mehr"
+    }
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > en-tête d'un Kasten",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "plan-praesenz-tuer"
+     ]
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "w2-r2",
+     "titel": "Le collègue qui tient un Kasten se voit, et seulement sur CE Kasten",
+     "gesten": [
+      "Ouvrir la même semaine dans deux sessions ; dans la seconde, ouvrir le Kasten « Nordstrecke ».",
+      "Attendre au plus 30 s (le battement) et regarder l'en-tête de CE Kasten dans la première session.",
+      "Fermer l'onglet du collègue."
+     ],
+     "lesen": [
+      "[data-anker=\"plan-praesenz-0\"] paraît sous [data-anker=\"plan-praesenz-tuer\"] du Kasten « Nordstrecke », et de CELUI-LÀ seulement : une pastille bleue portant le nom de profil du collègue.",
+      "Son title lit « <nom> bearbeitet diesen Kasten · seit HH:MM ».",
+      "Au-delà de trois collègues : [data-anker=\"plan-praesenz-mehr\"] lit « +n ».",
+      "SEUL sur la semaine : RIEN n'est rendu — pas de pastille « personne », parce que « mesuré et personne » et « pas encore mesuré » ne se confondent pas.",
+      "Après la fermeture : la pastille part tout de suite si praesenzVerlassen a pu partir, au plus tard après 90 s (le TTL)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "planungs-assistent",
+   "titel": "Planungs-Assistent — il explique son classement et propose selon le style",
+   "geboren": "2026-09-29",
+   "klausel": "241 ④ (alles muss dem Einsatzleiter erklärt werden), 228",
+   "phase": "W · W4 (l'écran et les trois libs), W5 (l'intégration)",
+   "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "anker": [
+    "w4-assistent",
+    "w4-assistent-kopf",
+    "w4-assistent-stil",
+    "w4-assistent-fakten",
+    "w4-assistent-filter",
+    "w4-assistent-sektionen",
+    "w4-assistent-schliessen",
+    "w4-vorschlaege",
+    "w4-vorschlaege-leer",
+    "w4-kandidaten",
+    "w4-kandidaten-leer",
+    "w4-kandidaten-gesperrt",
+    "w4-kandidaten-ohne-grund",
+    "w4-warum",
+    "w4-warum-barem",
+    "w4-filter-alle"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "w4-sektion-",
+     "beispiel": "w4-sektion-vorschlaege",
+     "was": "un onglet par section : vorschlaege, kandidaten, warum"
+    },
+    {
+     "praefix": "w4-filter-",
+     "beispiel": "w4-filter-150",
+     "was": "un bouton par fonction ouverte du jour"
+    },
+    {
+     "praefix": "w4-vorschlag-",
+     "beispiel": "w4-vorschlag-stammteam",
+     "was": "une carte par proposition, plus ses -namen-, -basis-, -refus-, -uebernehmen-, -ablehnen-"
+    },
+    {
+     "praefix": "w4-kandidat-",
+     "beispiel": "w4-kandidat-warum",
+     "was": "une ligne par candidat, plus son dépliant -warum-, -gruende-, -grund-<i> et son geste -einplanen-"
+    },
+    {
+     "praefix": "w4-warum-",
+     "beispiel": "w4-warum-schein",
+     "was": "une ligne par critère du barème"
+    }
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > Kasten > un jour > bouton « 🧠 Assistent »",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "plan-assistent-knopf"
+     ]
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "w4-r1",
+     "titel": "L'assistant explique un rang — et la somme des raisons retombe sur le score",
+     "gesten": [
+      "PLANUNG > Wochenplan, ouvrir un Kasten sur un jour planifié.",
+      "Cliquer [data-anker=\"plan-assistent-knopf\"], puis [data-anker=\"w4-sektion-kandidaten\"], puis [data-anker=\"w4-kandidat-warum-<nom>\"]."
+     ],
+     "lesen": [
+      "[data-anker=\"w4-kandidat-gruende-<nom>\"] s'ouvre : une ligne par critère, [data-anker=\"w4-kandidat-grund-<nom>-0\"] et suivantes.",
+      "Les ⛔ de la porte sont EN TÊTE, chacun avec son motif daté.",
+      "« Gesamt » est égal au score du classement, au point près.",
+      "Toute valeur absente s'écrit « nicht bekannt » et chiffre 0 — jamais « 0 EUR », qui se lirait « le moins cher »."
+     ]
+    },
+    {
+     "id": "w4-r2",
+     "titel": "L'assistant propose selon le style, et la proposition se pose par la porte de la saisie",
+     "gesten": [
+      "Même bouton, puis [data-anker=\"w4-sektion-vorschlaege\"].",
+      "Cliquer [data-anker=\"w4-vorschlag-uebernehmen-<clé>\"] sur une carte « Stammteam »."
+     ],
+     "lesen": [
+      "Chaque carte porte sa pastille de type, son titre, son explication, et [data-anker=\"w4-vorschlag-basis-<clé>\"] lit « x von y Wochen » plus la confiance en %.",
+      "Après le clic : les lignes du Kasten portent les noms ET leurs identifiants, et le Verlauf porte plan_vorschlag_uebernommen avec sa base.",
+      "Sur un chantier de moins de trois semaines d'historique : [data-anker=\"w4-assistent-stil\"] lit « Kein Stil erkennbar (n Wochen) » et [data-anker=\"w4-vorschlaege-leer\"] paraît — aucune carte, aucun bouton Übernehmen.",
+      "Poser un congé approuvé sur une personne proposée : sa carte reste VISIBLE, [data-anker=\"w4-vorschlag-refus-<clé>\"] porte « Urlaub genehmigt · <dates> » et le bouton Übernehmen est fermé avec ce motif dans son title."
+     ]
+    },
+    {
+     "id": "w4-r3",
+     "titel": "Le barème s'explique, le filtre reclasse vraiment, le pouce tient",
+     "gesten": [
+      "Même bouton, puis [data-anker=\"w4-sektion-warum\"].",
+      "Revenir sur [data-anker=\"w4-sektion-kandidaten\"] et cliquer [data-anker=\"w4-filter-150\"].",
+      "Réduire la fenêtre à 375 px."
+     ],
+     "lesen": [
+      "[data-anker=\"w4-warum-schein\"] et les autres : une ligne par critère, un pourcentage SEULEMENT sur les critères bornés, « nicht begrenzt » sur les autres.",
+      "Après le filtre : le CLASSEMENT change, pas seulement les cartes — le premier candidat n'est plus le même quand la fonction visée change.",
+      "Sous 430 px : une colonne, aucun défilement horizontal, chaque bouton pleine largeur et au moins 44 px."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "namenswahl",
+   "titel": "NamensWahl — le champ qui propose au lieu de refuser",
+   "geboren": "2026-09-29",
+   "klausel": "241 ③ (das darf keinen Fehler mehr machen), 249, 228",
+   "phase": "W · W3 (le noyau et le champ), W5 (les cinq instances)",
+   "datei": "src/modules/einsatzsteuerung/components/NamensWahl.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "anker": [],
+   "ankerGabarit": [],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan > Kasten — cinq champs : « Gemeldet als », « Abgerechnet als », « Kunde », « Material », « Einheit »",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "k2-gemeldet",
+      "k2-abgerechnet",
+      "k2-kunde",
+      "k2-material",
+      "k2-einheit"
+     ]
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "w3-r1",
+     "titel": "« mul » trouve « Müller », et un inconnu se refuse SOUS le champ sans un toast",
+     "gesten": [
+      "PLANUNG > Wochenplan, semaine ouverte (mois NON clos), un Kasten avec une ligne libre ; un Mitarbeiter enregistré dont le nom porte un tréma.",
+      "Cliquer la cellule « Gemeldet als » (k2-gemeldet) et taper « mul » — trois lettres, SANS tréma.",
+      "↓ puis ↓, puis Entrée.",
+      "Dans une autre cellule, taper « Zzz Qqq » puis cliquer ailleurs.",
+      "Échap sur une liste ouverte."
+     ],
+     "lesen": [
+      "[data-anker=\"k2-gemeldet-liste\"] paraît sous le champ et contient au moins une ligne portant « Müller » (sur l'ancienne datalist : rien).",
+      "Après les flèches : la 2e [data-anker=\"k2-gemeldet-zeile\"] porte aria-selected=\"true\" et la classe markiert ; la 1re ne les porte plus.",
+      "Après Entrée : la liste disparaît, le champ montre le nom complet, la pastille de Bestätigung prend sa couleur ; après F5 le nom est toujours là.",
+      "Pour « Zzz Qqq » : AUCUN toast. [data-anker=\"k2-gemeldet-refus\"] s'affiche sous le champ (« ⛔ Zzz Qqq kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen »), le champ garde le texte, la zone porte la classe abgelehnt, et après F5 la cellule du plan est VIDE.",
+      "Après Échap : la liste se ferme et le texte tapé RESTE dans le champ.",
+      "À 375 px : la liste prend la largeur de l'écran moins 8 px de chaque côté, chaque ligne mesure au moins 44 px, la page ne défile PAS horizontalement."
+     ]
+    },
+    {
+     "id": "w3-r2",
+     "titel": "Un homonyme demande à choisir, l'ordre inversé se pose sans un mot, le mois clos dit son motif",
+     "gesten": [
+      "Taper le nom complet d'un homonyme dans k2-gemeldet et cliquer ailleurs ; cliquer la seconde fiche.",
+      "Taper « nom prénom » dans l'ordre inversé d'une personne connue, cliquer ailleurs.",
+      "Sur un mois CLÔTURÉ : taper un nom connu et quitter le champ.",
+      "Vider le champ « Abgerechnet als » (k2-abgerechnet) et quitter."
+     ],
+     "lesen": [
+      "Homonyme : aucune erreur ; [data-anker=\"k2-gemeldet-liste\"] RESTE ouverte avec les deux fiches, chacune suivie de son discriminant. Après le clic, la cellule porte le nom et le Verlauf du plan porte son maId.",
+      "Ordre inversé : le nom se pose, sans un mot.",
+      "Mois clos : [data-anker=\"k2-gemeldet-refus\"] lit « <Mois> — Monat abgeschlossen: keine Änderung mehr möglich. » et la cellule est inchangée après F5.",
+      "k2-abgerechnet vidé : la cellule redevient vide (« wie gemeldet ») et le plan lit de nouveau le « gemeldet als »."
+     ]
+    },
+    {
+     "id": "w3-r3",
+     "titel": "Kunde, Material et Einheit proposent aussi — et la saisie libre reste libre",
+     "gesten": [
+      "Prendre le focus sur le champ « Kunde » (k2-kunde) VIDE.",
+      "Taper les premières lettres d'un client existant, puis quitter ; puis taper un nom neuf et quitter.",
+      "Même chose sur « Material » (k2-material) et « Einheit » (k2-einheit)."
+     ],
+     "lesen": [
+      "Le focus sur k2-kunde vide ouvre le catalogue ENTIER ([data-anker=\"k2-kunde-liste\"]).",
+      "Le client existant est posé avec SON orthographe ; un nom neuf est posé tel quel, sans refus.",
+      "k2-einheit ouvre ses huit unités au focus ; k2-material propose le catalogue et accepte un article neuf.",
+      "Sur une ligne de matériel d'un mois CLOS : [data-anker=\"k2-material-refus\"] nomme le mois, et rien ne s'écrit."
      ]
     }
    ]

@@ -7521,7 +7521,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             best-effort, jamais bloquant : `null` tant que rien n'a été
             mesuré, et le composant ne rend alors RIEN — une pastille
             « personne » serait une affirmation qu'on n'a pas faite. */}
-        <PlanPraesenz eintraege={planPraesenz} kasten={title}/>
+        <span data-anker="plan-praesenz-tuer"><PlanPraesenz eintraege={planPraesenz} kasten={title}/></span>
         {/* NOTATION §3.4 — une Stellungnahme OUVERTE sur ce chantier se dit
             au planificateur, à l'endroit où il replanifie. `hatOffeneStellungnahme`
             et `verursacherFuerBaustelle` existaient et n'étaient appelées par
@@ -7793,7 +7793,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 le panneau. Le compte des bloqués s'affiche donc À CÔTÉ du zéro,
                 sans l'ouvrir : c'est le seul endroit où il change une décision. */}
             {(()=>{const bf=befundFor(bi,d,b.addr);const gs=bf.gesperrt||{anzahl:0};
-              return<button className="linkbtn" style={{marginLeft:nurLesen?"auto":undefined}}
+              return<button className="linkbtn" data-anker="plan-assistent-knopf" style={{marginLeft:nurLesen?"auto":undefined}}
                 title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")
                   +(gs.anzahl>0?" · "+gs.anzahl+" "+tt("von der Planungs-Tür gesperrt — Gründe im Assistenten"):"")}
                 onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {bf.kandidaten.length}
@@ -8466,7 +8466,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
                 return(<tr key={mi} data-anker="wochenplan.material.zeile">
-                <td><NamensWahl anker="k2-material" className="k2-in cell" wert={m.name||""} eintraege={matEintraege} tt={tt}
+                <td data-anker="wochenplan.material.name"><NamensWahl anker="k2-material" className="k2-in cell" wert={m.name||""} eintraege={matEintraege} tt={tt}
                   platzhalter={tt("Material")} readOnly={!kannMaterial} freieEingabe
                   pruefe={()=>{const g=matUrteil(matTagVon(bi,mi));return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
                   onWahl={({wert})=>setMat(bi,mi,"name",wert)}
@@ -8480,7 +8480,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <td className="num"><input className="k2-in cell mat-mg" data-anker="wochenplan.material.menge" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/>
                   {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
                 {/* n°109 : l'UNITÉ à côté de la Menge — Meter, Kilo, Stück… */}
-                <td className="num"><NamensWahl anker="k2-einheit" className="k2-in cell mat-mg" wert={m.einheit||""} eintraege={einheitEintraege} tt={tt}
+                <td className="num" data-anker="wochenplan.material.einheit"><NamensWahl anker="k2-einheit" className="k2-in cell mat-mg" wert={m.einheit||""} eintraege={einheitEintraege} tt={tt}
                   platzhalter={tt("Stück")} readOnly={!kannMaterial} allesZeigen freieEingabe
                   pruefe={()=>{const g=matUrteil(matTagVon(bi,mi));return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
                   onWahl={({wert})=>setMat(bi,mi,"einheit",wert)}
@@ -9390,13 +9390,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         d'écriture) : il cesse simplement d'être la réponse normale à deux
         planificateurs. Ici, une question posée, deux réponses possibles, et
         JAMAIS un choix par défaut muet. */}
-    {planKonflikte&&planKonflikte.tag===week.tag&&<PlanKonflikte konflikte={planKonflikte.liste} woche={week}
+    {planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker="plan-konflikte-tuer"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}
       praesenz={planPraesenz}
       onWahl={(pfad,wahl,grund)=>planungRepository.planKonfliktWahlSetzen(week.tag,pfad,wahl,grund).then(r=>{
         if(r&&r.woche)updateWeek(wi,w=>{Object.assign(w,r.woche);});
         setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
-      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/>}
+      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState||{}} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
