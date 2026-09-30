@@ -66,6 +66,11 @@ import { normFunktion, funktionsCode, FUNKTIONEN } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { weekEinsaetze } from "./woche.js";
 import { austritte } from "./stammdaten.js";
+// LA PRIORITÉ DES DEUX MAGASINS N'EST PAS RECOPIÉE ICI. `funktionenVon`
+// (verwaltung/logic.js l.436) est l'autorité depuis toujours : la Zuordnung
+// de la Verwaltung d'abord, la fiche ensuite. Deux lectures divergeraient, et
+// celle qui perdrait serait toujours celle qu'on n'a pas relue.
+import { funktionenVon } from "../modules/verwaltung/logic.js";
 
 /** Les trois sources d'une proposition, et RIEN d'autre. */
 export const QUELLEN = Object.freeze(["schein", "schicht", "dispo"]);
@@ -92,12 +97,15 @@ const ALLE_FUNKTIONEN = () => FUNKTIONEN.slice();
 export function bestaetigteFunktionen(ma, maFunktionen) {
   const id = clean(ma && ma.id);
   const karte = maFunktionen && typeof maFunktionen === "object" ? maFunktionen : null;
+  // LA VALEUR vient de `funktionenVon` — une seule autorité. Seule la
+  // PROVENANCE se décide ici, et l'écran en a besoin : taire laquelle des
+  // deux a parlé enverrait corriger au mauvais endroit.
+  const codes = normCodes(funktionenVon(ma, karte));
   const ausKarte = karte && id && Object.prototype.hasOwnProperty.call(karte, id)
     ? karte[id] : undefined;
-  if (Array.isArray(ausKarte)) return { codes: normCodes(ausKarte), quelle: "verwaltung" };
-  const ausFiche = ma && ma.funktionen;
-  if (Array.isArray(ausFiche)) return { codes: normCodes(ausFiche), quelle: "fiche" };
-  return { codes: [], quelle: null };
+  if (Array.isArray(ausKarte)) return { codes, quelle: "verwaltung" };
+  if (Array.isArray(ma && ma.funktionen)) return { codes, quelle: "fiche" };
+  return { codes, quelle: null };
 }
 
 /** Des écritures quelconques vers des codes officiels, dédoublonnés et triés.
@@ -241,9 +249,14 @@ export function dispoSatz(anzahl, naechsterTag) {
 function vorschlaegeFuer({ ma, bestaetigt, qualis, zaehler, heuteIso }) {
   const schon = new Set(bestaetigt);
   const proCode = new Map();
-  const legen = (code, quelle, beleg, anzahl) => {
+  // `beleg` EST la phrase allemande (clé de `tt()` nulle part : elle porte un
+  // nombre et une date). `belegDaten` porte les MÊMES faits en pièces
+  // détachées, pour que l'écran compose la phrase dans les cinq langues au
+  // lieu de traduire une chaîne qui n'existe qu'une fois. Les deux viennent
+  // du même calcul : aucune ne peut mentir sans l'autre.
+  const legen = (code, quelle, beleg, anzahl, belegDaten) => {
     if (!code || schon.has(code)) return;
-    const neu = { code, quelle, beleg, staerke: staerkeVon(quelle, anzahl) };
+    const neu = { code, quelle, beleg, belegDaten: belegDaten || null, staerke: staerkeVon(quelle, anzahl) };
     const alt = proCode.get(code);
     if (!alt) { proCode.set(code, { ...neu, weitereBelege: [] }); return; }
     // LE PLUS FORT PARLE, LES AUTRES RESTENT VISIBLES. Deux preuves pour un
@@ -251,9 +264,10 @@ function vorschlaegeFuer({ ma, bestaetigt, qualis, zaehler, heuteIso }) {
     // la preuve la plus faible ne se jette pas : c'est elle qui explique
     // pourquoi le système insiste.
     if (neu.staerke > alt.staerke) {
-      proCode.set(code, { ...neu, weitereBelege: [...alt.weitereBelege, { quelle: alt.quelle, beleg: alt.beleg }] });
+      proCode.set(code, { ...neu,
+        weitereBelege: [...alt.weitereBelege, { quelle: alt.quelle, beleg: alt.beleg, belegDaten: alt.belegDaten }] });
     } else {
-      alt.weitereBelege.push({ quelle: neu.quelle, beleg: neu.beleg });
+      alt.weitereBelege.push({ quelle: neu.quelle, beleg: neu.beleg, belegDaten: neu.belegDaten });
     }
   };
 
@@ -271,7 +285,8 @@ function vorschlaegeFuer({ ma, bestaetigt, qualis, zaehler, heuteIso }) {
       if (urteil !== "ja") continue;
       const beleg = scheinBeleg(qualis, ma, code);
       if (!beleg) continue;
-      legen(code, "schein", scheinSatz(beleg), 1);
+      legen(code, "schein", scheinSatz(beleg), 1,
+        { scheinName: beleg.name, ablauf: beleg.ablauf });
     }
   }
 
@@ -279,8 +294,12 @@ function vorschlaegeFuer({ ma, bestaetigt, qualis, zaehler, heuteIso }) {
   const proMa = zaehler.get(faltName(ma && ma.name));
   if (proMa) {
     for (const [code, z] of proMa) {
-      if (z.vergangen > 0) legen(code, "schicht", schichtSatz(z.vergangen, z.letzter), z.vergangen);
-      if (z.geplant > 0) legen(code, "dispo", dispoSatz(z.geplant, z.naechster), z.geplant);
+      if (z.vergangen > 0)
+        legen(code, "schicht", schichtSatz(z.vergangen, z.letzter), z.vergangen,
+          { anzahl: z.vergangen, tag: z.letzter });
+      if (z.geplant > 0)
+        legen(code, "dispo", dispoSatz(z.geplant, z.naechster), z.geplant,
+          { anzahl: z.geplant, tag: z.naechster });
     }
   }
 
@@ -374,6 +393,45 @@ export function funktionslisteBauen({ sd, wochen, qualis, heute, maFunktionen } 
       zuordnung: !!(maFunktionen && typeof maFunktionen === "object"),
     },
   };
+}
+
+/** Le nom de chaque source, en allemand (clé de `tt()`). Trois mots, et pas
+ *  un de plus : c'est ce que l'œil lit AVANT la preuve. */
+export const QUELLE_LABEL = Object.freeze({
+  schein: "Schein",
+  schicht: "Geleistete Schichten",
+  dispo: "Laut Dispo",
+});
+
+/** LA PREUVE, RECOMPOSÉE DANS LA LANGUE DU LECTEUR.
+ *
+ *  `beleg` est la phrase ALLEMANDE, et c'est elle qui part au Verlauf :
+ *  une trace se relit dans la langue de la maison. Mais une phrase qui
+ *  porte un nombre et une date ne peut pas être une clé de traduction —
+ *  « 14 Schichten … zuletzt am 12.09.2026 » n'entrera jamais dans
+ *  `i18n.auto.js`. On recompose donc les MÊMES faits (`belegDaten`) à
+ *  partir de morceaux traduisibles.
+ *
+ *  `tt` arrive en ARGUMENT : ce fichier reste pur, le banc joue la
+ *  composition avec une fausse traduction et prouve qu'aucun morceau
+ *  n'échappe à `tt()` — c'est la mesure de K-1676, appliquée ici.
+ *  Sans `belegDaten` (un appelant plus ancien), la phrase allemande passe
+ *  telle quelle : mieux vaut l'allemand que le vide. */
+export function belegSatzMit(v, tt = (x) => x) {
+  const d = v && v.belegDaten;
+  if (!d) return clean(v && v.beleg);
+  if (v.quelle === "schein") {
+    const wie = d.scheinName ? ` „${d.scheinName}“` : "";
+    return d.ablauf
+      ? `${tt("Schein")}${wie} — ${tt("gültig bis")} ${berlinDatum(d.ablauf) || d.ablauf}`
+      : `${tt("Schein")}${wie} — ${tt("ohne Ablaufdatum")}`;
+  }
+  const wann = d.tag
+    ? ` — ${tt(v.quelle === "dispo" ? "nächste am" : "zuletzt am")} ${berlinDatum(d.tag) || d.tag}` : "";
+  const wort = v.quelle === "dispo"
+    ? tt(d.anzahl === 1 ? "geplante Schicht laut Dispo" : "geplante Schichten laut Dispo")
+    : tt(d.anzahl === 1 ? "Schicht in dieser Funktion" : "Schichten in dieser Funktion");
+  return `${d.anzahl} ${wort}${wann}`;
 }
 
 /** Une ligne, filtrée et triée comme l'écran le demande. Pure aussi : le

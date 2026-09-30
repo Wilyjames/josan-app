@@ -245,11 +245,24 @@ export default function NamensWahl({
                 data-art={e.art}
                 role="option"
                 aria-selected={i === z.markiert}
-                className={`nwahl-zeile${i === z.markiert ? " markiert" : ""}`}
+                className={`nwahl-zeile${i === z.markiert ? " markiert" : ""}${e.passt === false ? " nwahl-fremd" : ""}`}
+                /* W7 · Wortlaut 372 et 259 : celui qui ne tient pas la
+                   fonction de la ligne reste ATTEIGNABLE — il est seulement
+                   marqué, et le motif est lisible au survol comme au
+                   lecteur d'écran. Le retirer viderait la cellule tant que
+                   la maison n'a pas fini de classer. */
+                title={e.passt === false && e.hinweis
+                  ? `${tt(e.hinweis)}${e.hinweisFunktion ? ` · ${e.hinweisFunktion}` : ""}` : undefined}
                 onMouseEnter={() => setZ((a) => ({ ...a, markiert: i }))}
                 onClick={() => anwenden({ art: "waehlen", index: i })}>
                 <span className="nwahl-nam">{e.name || e.wert}</span>
                 {e.zusatz ? <span className="nwahl-zus">{e.zusatz}</span> : null}
+                {e.passt === false ? (
+                  <span className="nwahl-marke" data-anker={`${anker}-marke`}
+                    data-grund={e.hinweisGrund || "andere_funktion"}>
+                    {tt(e.hinweis || "nicht für diese Funktion eingetragen")}
+                  </span>
+                ) : null}
                 {zeileChips ? <span className="nwahl-chips">{zeileChips(e)}</span> : null}
               </li>
             ))}

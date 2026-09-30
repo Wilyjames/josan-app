@@ -9766,4 +9766,130 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .nwahl-refus{font-size:var(--t-klein)}
 }
 /* ---- fin ANKER-W3-NAMENSWAHL ---- */
+
+/* ===================================================================
+   == ANKER-W7-FUNKTIONSLISTE == LA LISTE DE TOUS LES MITARBEITER,
+   CLASSES PAR FONCTION (Wortlaut 259, rendu 228)
+
+   CE QU ELLE MONTRE : une ligne par personne, les fonctions confirmees
+   en pastilles, les propositions du systeme avec LEUR SOURCE ET LEUR
+   PREUVE, et un bouton par proposition. Le compte du manque est en
+   tete, colle (schirm-kopf), pour qu il ne defile pas hors de vue.
+
+   CE BLOC N ECRIT AUCUNE COULEUR. Tout vient des jetons de role de P0 :
+   il suit donc le theme sombre et l impression sans qu une seule regle
+   sombre soit ecrite ici. Aucun !important : le plafond de 105 ne monte
+   pas d un cran.
+
+   LE TELEPHONE : sous 430 px la ligne passe en UNE colonne, la preuve
+   se met sous la pastille au lieu de pousser le bouton hors de l ecran,
+   et le bouton prend toute la largeur a la cible du pouce. Rien ne
+   deborde en largeur — ni la liste, ni un nom long, ni une preuve qui
+   cite un intitule de Schein.
+
+   Gardes : les bancs w7-* de src/lib/__tests__ et de
+   src/modules/verwaltung/__tests__.
+   =================================================================== */
+.fnl{display:block;min-width:0}
+.fnl-kopf{gap:var(--sp-3);flex-wrap:wrap}
+.fnl-kopf-text{flex:1 1 320px;min-width:0}
+/* La raison d etre de l ecran. Elle se LIT : largeur de lecture bornee,
+   interligne de lecture, encre sourde — ce n est pas un titre. */
+.fnl-wozu{margin:var(--sp-1) 0 0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.fnl-zahlen{flex:0 0 auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+/* Ce qu on n a PAS lu se dit, et se lit comme une reserve, pas comme une
+   faute : surface d information, jamais de danger. */
+.fnl-unbekannt{margin:var(--sp-2) 0 0;padding:var(--sp-2);border-radius:var(--r-m);
+ background:var(--st-info-fl);color:var(--st-info);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+.fnl-filter{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ margin:var(--sp-3) 0}
+.fnl-feld{flex:1 1 220px;min-width:0;margin-bottom:0}
+.fnl-breit{flex:1 1 100%}
+.fnl-schalter{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-body);cursor:pointer}
+.fnl-schalter input{width:18px;height:18px}
+
+.fnl-refus{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text);
+ overflow-wrap:break-word}
+
+.fnl-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.fnl-zeile{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* Celui qui n est pas classe porte un filet ambre A GAUCHE. Le statut se
+   lit dans sa pastille (charte 4B point 6) ; ce filet ne fait que rendre
+   la ligne reperable dans une liste de quatre-vingt-six. */
+.fnl-zeile.fnl-offen{border-left-width:3px;border-left-color:var(--st-warn)}
+.fnl-kopfzeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.fnl-name{flex:1 1 200px;min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ color:var(--tinte);overflow-wrap:break-word}
+.fnl-chips{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;min-width:0}
+.fnl-quelle{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+.fnl-vorschlaege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.fnl-titel{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+/* UNE PROPOSITION, SA PREUVE, SON BOUTON. La preuve prend la place qui
+   reste et se replie ; le bouton ne se comprime jamais sous sa cible. */
+.fnl-vorschlag{display:flex;align-items:flex-start;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.fnl-beleg{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:2px;
+ font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-body);
+ overflow-wrap:break-word}
+.fnl-beleg-text{color:var(--tx-muted)}
+.fnl-beleg-mehr{font-size:var(--t-mikro);color:var(--tx-muted)}
+.fnl-uebernehmen{flex:0 0 auto;min-height:var(--tap)}
+.fnl-nichts{margin:0;font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-muted);
+ overflow-wrap:break-word}
+.fnl-leer{margin:0;padding:var(--sp-3);font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* LE CHEMIN DE RETOUR. Il ne s ouvre que si on le demande, et son bouton
+   reste mort tant que le motif est vide (le title dit pourquoi). */
+.fnl-rueckweg-auf{align-self:flex-start;min-height:var(--tap);padding:0;
+ background:none;border:none;cursor:pointer;
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--st-gefahr);
+ text-decoration:underline;text-underline-offset:3px}
+.fnl-rueckweg{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+
+.fnl-aus{margin-top:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--flaeche-tief);color:var(--tinte)}
+.fnl-aus>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.fnl-zeile-aus{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--sp-2);
+ padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+
+/* LA MARQUE DE LA CELLULE DU PLAN (Wortlaut 372 et 259). Celui qui ne
+   tient pas la fonction de la ligne descend en bas de la liste et porte
+   ce mot — il n en est JAMAIS retire, et il reste cliquable. La marque
+   est donc SOURDE : encre eteinte, jamais un rouge de danger, parce que
+   ce n est pas une faute mais un renseignement. Elle vit dans le bloc W7
+   et non dans celui de W3 : c est W7 qui l a posee. */
+.nwahl-zeile.nwahl-fremd .nwahl-nam{color:var(--tx-muted);font-weight:var(--fw-text)}
+.nwahl-marke{flex:0 0 auto;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted);background:var(--flaeche-tief);
+ padding:2px var(--sp-1);border-radius:var(--r-voll);white-space:nowrap}
+/* Celui que PERSONNE n a encore classe se distingue de celui qui tient
+   d autres fonctions : le premier attend la FunktionsListe, le second la
+   planification. Deux gestes differents, donc deux surfaces. */
+.nwahl-marke[data-grund="nicht_eingeordnet"]{background:var(--st-warn-fl);color:var(--st-warn)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT — la media query est en fin de bloc. */
+@media (max-width:430px){
+ .nwahl-marke{white-space:normal;overflow-wrap:break-word;flex:1 1 100%}
+ .fnl-filter{flex-direction:column;align-items:stretch;gap:var(--sp-2)}
+ .fnl-feld{flex:1 1 100%}
+ .fnl-kopfzeile{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
+ .fnl-name{flex:1 1 100%;font-size:var(--t-text)}
+ .fnl-vorschlag{flex-direction:column;align-items:stretch;gap:var(--sp-1)}
+ .fnl-beleg{flex:1 1 100%}
+ .fnl-uebernehmen{width:100%;justify-content:center}
+ .fnl-rueckweg-auf{align-self:stretch;text-align:left}
+ .fnl-zeile-aus{flex-direction:column;align-items:flex-start}
+}
+/* ---- fin ANKER-W7-FUNKTIONSLISTE ---- */
 `;

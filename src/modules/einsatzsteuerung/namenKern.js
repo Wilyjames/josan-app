@@ -169,10 +169,36 @@ export function treffer(eintrag, text) {
   return null;
 }
 
-/** Tri stable et sans locale : le rang d'abord, puis le nom plié, puis la
- *  valeur. Une comparaison par `localeCompare` dépendrait de la langue
- *  active et rendrait deux ordres pour la même liste. */
+// ------------------------------------------------------------
+//  W7 · LA FONCTION DE LA LIGNE PASSE DEVANT — MAIS NE RETIRE PERSONNE.
+//
+//  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent etre
+//  ceux qui match avec la fonction voulu..par exemple dans la planification ».
+//  Wortlaut 259, la réponse de Wilfrid à « les autres visibles mais
+//  marqués ? » : « oui mais les noms ne sont pas encore classé.. ».
+//
+//  LES DEUX PHRASES ENSEMBLE DONNENT UNE SEULE RÈGLE : les qualifiés
+//  D'ABORD, les autres MARQUÉS — jamais retirés. Et c'est la seconde
+//  phrase qui l'exige : tant que la maison n'a pas fini de classer, un
+//  filtre qui retire viderait la liste de ceux dont on ne sait rien
+//  encore, et l'Einsatzleitung ne pourrait plus planifier du tout.
+//
+//  `passt` N'EST PAS UN BOOLÉEN À TROIS ÉTATS PAR HASARD. `undefined` =
+//  « personne n'a posé la question » (aucune fonction demandée, ou un
+//  appelant qui n'a pas marqué) ; `true` = la fiche porte la fonction ;
+//  `false` = elle ne la porte pas, et le `hinweis` dit laquelle des deux
+//  raisons. Confondre `undefined` et `false` ferait descendre TOUTE la
+//  maison au bas de la liste le jour où un appelant oublie de marquer.
+// ------------------------------------------------------------
+const nichtPassend = (e) => (e && e.passt === false ? 1 : 0);
+
+/** Tri stable et sans locale : ce qui CONVIENT d'abord, puis le rang, puis
+ *  le nom plié, puis la valeur. Une comparaison par `localeCompare`
+ *  dépendrait de la langue active et rendrait deux ordres pour la même
+ *  liste. */
 function vergleichen(a, b) {
+  const pa = nichtPassend(a), pb = nichtPassend(b);
+  if (pa !== pb) return pa - pb;
   if (a.rang !== b.rang) return a.rang - b.rang;
   const an = falten(a.name || a.wert), bn = falten(b.name || b.wert);
   if (an !== bn) return an < bn ? -1 : 1;
