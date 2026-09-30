@@ -5747,8 +5747,11 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
 
 « ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Wilfrid, CEO, même fenêtre)
 
+« oui les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et tellechrgeable en pdf » (30.09.2026, 07h56, Wilfrid, CEO, même fenêtre, en précision de ce qui précède)
+
 [→ (258) TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE
    TÉLÉCHARGÉ. Leistungsnachweis, Checkliste, Baustellenkontrolle : un aperçu
    du VRAI PDF (celui qui sera téléchargé ou envoyé, clause 248), ouvert dans
    l'appareil sans rien écrire, avant le bouton de téléchargement ; l'aperçu
-   HTML ne suffit pas.]
+   HTML ne suffit pas. Précision de 07h56 : une LNW-Vorbereitung déposée
+   s'OUVRE dans l'app (en PDF) et se télécharge en PDF.]
