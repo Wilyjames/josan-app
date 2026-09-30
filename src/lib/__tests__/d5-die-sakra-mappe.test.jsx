@@ -1,7 +1,8 @@
 // ============================================================
 //  D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE, DEUX ÉTAGES.
 //
-//  PREMIER ÉTAGE, la logique : neuf sections, et chacune dit elle-même si elle
+//  PREMIER ÉTAGE, la logique : dix sections depuis le 30.09 (Wortlaut 260 et
+//  263 ④⑤, la section « Dokumente »), et chacune dit elle-même si elle
 //  a été MESURÉE. C'est tout l'objet de cet écran — un homme sur la voie qui
 //  lit « aucune consigne » ne se comporte pas comme celui qui lit « les
 //  consignes n'ont pas été chargées », et la différence entre les deux est la
@@ -93,11 +94,25 @@ describe("D5 — chaque section dit si elle a été mesurée, et jamais l'invers
   const m = sakraMappe(welt(), NAME, { jetzt: HEUTE });
   const s = m.schichten[0];
 
-  it("les neuf sections du concept sont là, et dans son ordre", () => {
+  // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤) — LA DIXIÈME SECTION. « Dokumente »
+  // entre APRÈS « nachweis » : c'est là que la SA, la Sakra ouvre la feuille
+  // qui la concerne et signe sa zone. Le banc n'est pas affaibli — il compte
+  // une section de plus, et il vérifie qu'elle se tait quand rien n'est lu.
+  it("les dix sections du concept sont là, et dans son ordre", () => {
     expect(MAPPE_ABSCHNITTE).toEqual([
       "schicht", "kontakte", "hinweise", "eigentum", "einweisung",
-      "checkliste", "nachweis", "material", "chat"]);
+      "checkliste", "nachweis", "dokumente", "material", "chat"]);
     for (const a of MAPPE_ABSCHNITTE) if (a !== "schicht") expect(s[a], a).toBeTruthy();
+  });
+
+  it("DOKUMENTE : sans magasin lu, la Mappe ne dit pas « rien à signer »", () => {
+    expect(s.dokumente, "une source non lue rendue comme une absence de document")
+      .toEqual({ gemessen: false });
+    expect(stummeAbschnitte(s), "et le manque se NOMME au pied de la carte").toContain("dokumente");
+    // Une source LUE et vide, elle, est mesurée — et ce n'est pas la même chose.
+    const mitDok = sakraMappe(welt(), NAME, { jetzt: HEUTE, dokumente: [], person: { name: NAME } });
+    expect(mitDok.schichten[0].dokumente).toEqual({ gemessen: true, liste: [] });
+    expect(stummeAbschnitte(mitDok.schichten[0])).not.toContain("dokumente");
   });
 
   it("CONTACTS : celui du Kasten ET ceux du Zusatz, et la sorte porte son MOT", () => {
@@ -166,7 +181,7 @@ describe("D5 — chaque section dit si elle a été mesurée, et jamais l'invers
     // Les contacts, eux, restent mesurés : le Kasten porte l'Ansprechpartner.
     expect(s2.kontakte.gemessen).toBe(true);
     expect(stummeAbschnitte(s2).sort())
-      .toEqual(["checkliste", "eigentum", "einweisung", "hinweise", "material", "nachweis"]);
+      .toEqual(["checkliste", "dokumente", "eigentum", "einweisung", "hinweise", "material", "nachweis"]);
   });
 
   it("chaque section a un NOM en allemand — jamais un jeton de code à l'écran", () => {

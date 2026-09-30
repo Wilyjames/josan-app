@@ -28,6 +28,12 @@ export default {
     "Ein Rückblick gibt es nur für eine Unterkunft.": "Un bilan n'existe que pour un hébergement.",
     "Rückblick erst nach „Aufenthalt beendet“.": "Le bilan seulement après « Séjour terminé ».",
     "Tatsächliche Kosten: Zahl ab 0.": "Coût réel : nombre à partir de 0.",
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Ouvrir et signer",
+    "zu unterschreiben": "à signer",
+    "Für diese Schicht liegt kein Dokument vor.": "Aucun document n'est disponible pour cette vacation.",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Aucun examen nécessaire",
@@ -9390,6 +9396,12 @@ export default {
     "Ein Rückblick gibt es nur für eine Unterkunft.": "A review only exists for accommodation.",
     "Rückblick erst nach „Aufenthalt beendet“.": "Review only after “Stay ended”.",
     "Tatsächliche Kosten: Zahl ab 0.": "Actual cost: number from 0.",
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Open and sign",
+    "zu unterschreiben": "to sign",
+    "Für diese Schicht liegt kein Dokument vor.": "No document is available for this shift.",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "No check needed",
@@ -18734,6 +18746,12 @@ export default {
     "Ein Rückblick gibt es nur für eine Unterkunft.": "Değerlendirme yalnızca konaklama için vardır.",
     "Rückblick erst nach „Aufenthalt beendet“.": "Değerlendirme ancak « Konaklama bitti » sonrası.",
     "Tatsächliche Kosten: Zahl ab 0.": "Gerçek maliyet: 0'dan büyük sayı.",
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Aç ve imzala",
+    "zu unterschreiben": "imzalanacak",
+    "Für diese Schicht liegt kein Dokument vor.": "Bu vardiya için belge bulunmuyor.",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Kontrol gerekmiyor",
@@ -28078,6 +28096,12 @@ export default {
     "Ein Rückblick gibt es nur für eine Unterkunft.": "Podsumowanie istnieje tylko dla noclegu.",
     "Rückblick erst nach „Aufenthalt beendet“.": "Podsumowanie dopiero po „Pobyt zakończony”.",
     "Tatsächliche Kosten: Zahl ab 0.": "Rzeczywisty koszt: liczba od 0.",
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Otwórz i podpisz",
+    "zu unterschreiben": "do podpisania",
+    "Für diese Schicht liegt kein Dokument vor.": "Dla tej zmiany nie ma żadnego dokumentu.",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Kontrola niepotrzebna",
@@ -37429,6 +37453,12 @@ export default {
     "Ein Rückblick gibt es nur für eine Unterkunft.": "Un bilanț există doar pentru o cazare.",
     "Rückblick erst nach „Aufenthalt beendet“.": "Bilanțul doar după „Șederea s-a încheiat”.",
     "Tatsächliche Kosten: Zahl ab 0.": "Cost real: număr de la 0.",
+  // 30.09.2026 · Wortlaut 260 et 263 ④⑤ (mission M1) — LA SAKRA OUVRE ET
+  // SIGNE LE DOCUMENT DEPUIS SA MAPPE : les trois mots que la section
+  // « Dokumente » ajoute à l'écran du Mitarbeiter.
+    "Öffnen und unterschreiben": "Deschide și semnează",
+    "zu unterschreiben": "de semnat",
+    "Für diese Schicht liegt kein Dokument vor.": "Pentru această tură nu există niciun document.",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Nu necesită verificare",
