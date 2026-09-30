@@ -5860,3 +5860,17 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    est retiré, la tâche reste notée. ③ L'assistant met son travail en pause :
    tout ce qui est fait est commité et poussé ; les agents déjà lancés
    terminent leur course, rien de neuf ne part avant le mot « continue ».]
+
+« le statut des materiel est ce dans le schicht detail? ( abbau , aufbau ,vorhalten)  usw... la precision du statut  c est pour les FA( Feste absperrung) , ATWS,  sh2 Scheiben , Lf signae , EL6 , TD( Technische Detektion) ..du coup  dans le pannel du wochen plannung lorsqu on programme ces materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans les LN » (30.09.2026, 10h50, Wilfrid, CEO)
+
+[→ (262) LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET
+   RESSORT DANS LE LEISTUNGSNACHWEIS. Quand l'Einsatzleiter programme dans le
+   Schicht-Detail (panneau du Wochenplan) une FA (feste Absperrung), un ATWS,
+   des Sh2-Scheiben, des Lf-Signale, un EL6 ou un TD (technische Detektion),
+   il peut poser le STATUT du matériel pour le jour : Aufbau, Vorhaltung,
+   Abbau, Aufbau und Abbau, ou aucun ; le statut posé prime sur celui que le
+   moteur déduit de la période (premier jour Aufbau, entre Vorhaltung,
+   dernier Abbau, clause 230) ; sans statut posé, la déduction reste. Le
+   Leistungsnachweis écrit ce statut dans la remarque de la ligne de la
+   Sakra (clauses 238 et 239), et la Checkliste et la Kontrolle lisent le
+   même statut.]
