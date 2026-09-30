@@ -6023,3 +6023,34 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    montant et la Dispo qui planifie la voient, chacun à son geste. La règle
    de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
    l'humain décide et son choix se trace.]
+
+« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Wilfrid, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
+
+[→ (270) LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois
+   premiers points, la revue n'avait écrit que le constat : la proposition
+   est formulée sur ce que la maison fait déjà, puis appliquée.
+   ① LES ONGLETS DES LEISTUNGSNACHWEISE. Au téléphone (sous 430 px), une
+   seule ligne qui défile dans son cadre, comme les filtres des Aufgaben ;
+   l'onglet ouvert est ramené dans le cadre quand il change, par un doigt,
+   par la cloche ou par un lien de l'écran, et seule la rangée défile, jamais
+   la page. Au bureau, rien ne change.
+   ② LE CHAMP DE FICHIER DU BERICHT-LESER. Un bouton de la maison
+   (« Dateien wählen ») ouvre le champ du navigateur, qui reste caché pour
+   recevoir les fichiers ; les fichiers choisis se lisent dessous, chacun
+   avec son nom, et un refus dit toujours son motif.
+   ③ LES LIBELLÉS DE LA BARRE MOBILE. Le libellé entier, sur deux lignes au
+   plus, coupé à la césure de la langue de l'app, sans points de
+   suspension. La règle n°60 interdit de raccourcir un libellé du menu : il
+   n'est donc pas raccourci. Les deux lignes restent réservées, pour que la
+   barre garde sa hauteur quelle que soit la vue ouverte.
+   ④ LA QM-FREIGABE DU MODÈLE DE KONTROLLE est donnée par le Teamleiter, la
+   Geschäftsführung et l'Administrator (le domaine « qm_freigabe » de la
+   matrice, que la Geschäftsführung règle comme les autres). Elle
+   s'enregistre dans l'app, dans l'écran de la Kontrolle, pour UNE version
+   du modèle, avec le jour et la personne ; elle se retire avec un motif ;
+   les deux gestes passent au Verlauf et sonnent chez la Geschäftsführung et
+   le Teamleiter. Un Kontrollbogen préparé après elle n'a plus le manque
+   obligatoire « QM-Freigabe der Vorlage » : il part dans l'app et s'y
+   signe ; un bogen préparé avant elle se prépare à nouveau. C'est la
+   première pièce du processus « Freigabe » du registre QM que le concept DB
+   nomme (R11 et R14).]
