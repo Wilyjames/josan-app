@@ -85,12 +85,26 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
   // DÉFAUT : l'Ampel lisait `z.von` / `z.bis`, les heures du PLAN. Elle
   // épingle désormais la règle qui les remplace — l'Ampel va chercher le
   // relevé RÉEL dans `istZeiten`, à la clé `Einsatz.id`.
+  //
+  // 29.09.2026 · Z3 (clause 226) — LA QUESTION EST LA MÊME, CELUI QUI SAIT OÙ
+  // EST LA RÉPONSE A CHANGÉ. Elle ne s'indexe plus à la main
+  // (`(istZeiten || {})[z.id]`, l'une des cinq écritures de la même clé dans
+  // le dépôt) : elle passe par la carte des Zeitbefunde, dont l'adaptateur est
+  // la seule autorité sur la forme de cette clé (n°323).
+  //
+  // L'ASSERTION N'EST PAS AFFAIBLIE : elle épingle toujours que l'Ampel
+  // regarde le RÉEL et jamais le plan, et elle épingle en plus que la lecture
+  // à la main a DISPARU — c'est-à-dire exactement ce que Z3 promet.
   it("et l'Ampel pose sa question du réel au dossier des Ist-Zeiten", () => {
     const src = lies("../abschluss.js");
-    expect(src).toContain("const rec = (istZeiten || {})[z.id];");
+    expect(src).toContain("const rec = karte.istFuer(z);");
+    expect(src, "la carte du Zeitbefund est la porte, et elle est nommée")
+      .toContain('import { karteOder } from "../zeitbefund/leser.js";');
     expect(src).toContain('if (rec && String(rec.von || "").trim() && String(rec.bis || "").trim()) g.mitZeit += 1;');
     expect(src, "l'ancienne lecture du plan a bien disparu du calcul")
       .not.toContain('if (String(z.von || "").trim() && String(z.bis || "").trim()) g.mitZeit += 1;');
+    expect(src, "et l'indexation à la main de `state:ist` aussi (Z3)")
+      .not.toContain("(istZeiten || {})[z.id]");
     expect(src).toContain("Ist-Zeiten fehlen");
   });
 

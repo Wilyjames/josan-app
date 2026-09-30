@@ -75,6 +75,30 @@ export const BUERO_KONFIG_KEY = "state:buerokonfig";
 // Bloc 15 : la CLÔTURE du mois Büro — { "YYYY-MM": { von, ts } }.
 export const BUERO_ABSCHLUSS_KEY = "state:bueroabschluss";
 
+// ============================================================
+//  29.09.2026 — WORTLAUT 227 (update 17 bis). D'OÙ VIENT UNE ÉCRITURE.
+//
+//  Le Büro reçoit une SECONDE option de saisie — le calendrier du mois, où
+//  le Lohn-Manager clique les absences et où le reste vaut « nach Vertrag »
+//  (`bueroKalender.js`). Les deux options écrivent le MÊME `state:buero` par
+//  la MÊME porte : `eintragen`, avec ses gardes, son verrou de mois clos, sa
+//  `freigabeSperre`, son Verlauf. Une seule chose devait s'ajouter : la
+//  SOURCE. La clause l'exige en toutes lettres — « les jours restants sont
+//  proposés comme travaillés nach Vertrag et marqués ainsi dans chaque
+//  entrée (source visible, jamais un défaut muet) ».
+//
+//  Trois sources, et trois seulement. `manuell` est la saisie jour par jour
+//  d'hier ; `nach_vertrag` la journée pleine que le calendrier propose ;
+//  `ausnahme` la demi-journée qui reste travaillée après un clic.
+//
+//  LE CHAMP EST FACULTATIF, ET C'EST VOULU : une écriture d'avant ce matin
+//  n'en porte pas, et lui en inventer un ferait dire au magasin qu'on sait
+//  d'où elle vient. `quelle` absent veut dire « on ne sait pas », et c'est
+//  la vérité. L'écran le lit comme tel, il n'écrit jamais « manuell » à la
+//  place d'un silence.
+// ============================================================
+export const BUERO_QUELLEN = ["nach_vertrag", "ausnahme", "manuell"];
+
 const rid = () =>
   (typeof crypto !== "undefined" && crypto.randomUUID)
     ? crypto.randomUUID()
@@ -181,8 +205,12 @@ const _roh = {
   /** Saisie du Lohn-Managers. Heures : soit von/bis (net, avec Pausenregel),
    *  soit un nombre d'heures direct. */
   /** @rueckweg loeschen — une heure de bureau saisie se retire (corbeille). */
-  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur }) {
+  async eintragen({ maId, datum, von = "", bis = "", stunden = null, notiz = "", akteur, quelle = null }) {
     if (!maId || !datum) throw new Error("Mitarbeiter und Datum sind Pflicht.");
+    // Wortlaut 227 : une source qu'on ne connaît pas ne s'invente pas, et une
+    // source qu'on ne reconnaît pas ne se range pas non plus en douce.
+    if (quelle != null && !BUERO_QUELLEN.includes(quelle))
+      throw new Error(tt("Unbekannte Quelle"));
     await wennOffen(String(datum).slice(0, 7));
     // 04.09.2026 — CE QUE LA FREIGABE VERROUILLE (S24/S40). Une fois la paie
     // de cet homme libérée sur ce mois, ses heures ne se complètent plus « en
@@ -197,6 +225,10 @@ const _roh = {
       : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
     if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben.");
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
+    // forme exacte qu'elle avait hier, et le magasin ne porte pas un « on ne
+    // sait pas » déguisé en valeur.
+    if (quelle != null) ein.quelle = quelle;
     const alt = await _roh.liste();
     await sSet(BUERO_KEY, [...alt, ein]);
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,

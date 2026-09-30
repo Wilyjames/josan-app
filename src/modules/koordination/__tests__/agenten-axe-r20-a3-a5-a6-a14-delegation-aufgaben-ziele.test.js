@@ -298,7 +298,9 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
     const t = await zugewiesen();
     await Promise.all([
       koordinationRepository.todoStatus({ id: t.id, status: "in_arbeit", wer: "P-lohn" }),
-      koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "P-teamleiter" }),
+      // 29.09.2026 — D2 : un blocage porte son motif (concept update 8).
+      koordinationRepository.todoStatus({ id: t.id, status: "blockiert", wer: "P-teamleiter",
+        blockGrund: "Wartet auf die Freigabe." }),
     ]);
     const nach = todos()[0];
     expect(["in_arbeit", "blockiert"], "un etat REEL, pas un melange").toContain(nach.status);
@@ -322,9 +324,13 @@ describe("R20 · TRANSVERSAL koordination — concurrence, integrite, panne, rep
     // 04.09.2026 (20 h 00), WILFRID — « le meme cycle de suivi » : le neuvieme
     // statut, `unzureichend`, ne s'ecrit pas sans ce qu'il y a a completer.
     // La porte l'accepte comme les huit autres, mais motive.
+    // 29.09.2026 — D2 : `blockiert` rejoint `unzureichend` du côté des pas
+    // qui EXIGENT leur motif (concept update 8). Le catalogue reste celui du
+    // module ; ce banc nomme simplement ce que la porte demande.
     for (const s of TODO_STATUS)
       await expect(koordinationRepository.todoStatus({ id: t.id, status: s,
-        ...(s === "unzureichend" ? { nachbesserung: "Foto fehlt" } : {}) })).resolves.toBeTruthy();
+        ...(s === "unzureichend" ? { nachbesserung: "Foto fehlt" } : {}),
+        ...(s === "blockiert" ? { blockGrund: "Material fehlt" } : {}) })).resolves.toBeTruthy();
     await expect(koordinationRepository.todoStatus({ id: t.id, status: "unzureichend" }))
       .rejects.toThrow(/nachzubessern/);
   });

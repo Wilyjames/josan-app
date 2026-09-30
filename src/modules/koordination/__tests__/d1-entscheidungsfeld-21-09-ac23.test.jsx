@@ -280,6 +280,23 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
   // remplace chaque interpolation par un jeton AVANT de découper.
   const CSS_ROH = fs.readFileSync(new URL("../../../styles.js", import.meta.url), "utf8");
   const CSS = CSS_ROH.replace(/\$\{[^}]*\}/g, "JETON");
+  // ============================================================
+  //  30.09.2026 · P5 — LE BLOC S'ARRÊTE OÙ LE SUIVANT COMMENCE.
+  //
+  //  Ce banc découpait « du titre D1 jusqu'à la FIN de la feuille » : tant que
+  //  D1 était le dernier bloc, cela revenait au même. Les blocs de P1, P2 et
+  //  P3 sont arrivés derrière lui, et la garde des couleurs en dur s'est mise
+  //  à juger VINGT-HUIT couleurs qui ne sont pas de D1 — le défaut que P1 et
+  //  P3 ont déjà payé, à l'identique. Un bloc se juge sur son bloc : la coupe
+  //  s'arrête à l'en-tête nommé suivant (« == ANKER- »), et quand il n'y en a
+  //  plus, à la fin de la feuille, qui est alors la vraie fin du bloc.
+  // ============================================================
+  const bisNaechsterBlock = (src) => {
+    const a = src.indexOf("D1 · 29.09.2026");
+    if (a < 0) return "";
+    const b = src.indexOf("== ANKER-", a);
+    return b > a ? src.slice(a, b) : src.slice(a);
+  };
   const regel = (sel) => {
     const m = CSS.match(new RegExp(
       sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}"));
@@ -297,7 +314,7 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
     expect(i, "aucune rupture téléphone dans le bloc D1").toBeGreaterThan(0);
     const j = CSS.indexOf(".ef-fuss{padding-bottom:env(safe-area-inset-bottom)}");
     expect(j, "les zones sûres du téléphone ne sont pas tenues").toBeGreaterThan(0);
-    const bloc = CSS.slice(CSS.indexOf("D1 · 29.09.2026"));
+    const bloc = bisNaechsterBlock(CSS);
     const tel = bloc.slice(bloc.indexOf("@media(max-width:430px){"));
     expect(tel, "la grille ne passe pas en une colonne")
       .toContain(".ef-gitter{grid-template-columns:1fr");
@@ -331,7 +348,7 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
   });
 
   it("le sombre est complet, et aucune couleur n'est écrite hors du thème", () => {
-    const bloc = CSS.slice(CSS.indexOf("D1 · 29.09.2026"));
+    const bloc = bisNaechsterBlock(CSS);
     // CHAQUE surface qui pose une couleur a ses DEUX états (charte 4B, point
     // 10). `.ef-chip` n'y figure pas : elle ne porte que de la géométrie —
     // ce sont ses trois variantes de statut qui portent la couleur.
@@ -346,7 +363,7 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
       .not.toMatch(/(background|color):/);
     // Aucune couleur hexadécimale écrite en dur dans le bloc SOURCE (les
     // jetons ont été remplacés plus haut : ce qui reste est vraiment en dur).
-    const roh = CSS_ROH.slice(CSS_ROH.indexOf("D1 · 29.09.2026"));
+    const roh = bisNaechsterBlock(CSS_ROH);
     const hex = roh.match(/#[0-9a-fA-F]{3,8}/g) || [];
     expect(hex, `couleurs en dur dans le bloc D1 : ${hex.join(", ")}`).toEqual([]);
     // Et aucune cascade forcée de plus (le mot est cherché, pas écrit — le

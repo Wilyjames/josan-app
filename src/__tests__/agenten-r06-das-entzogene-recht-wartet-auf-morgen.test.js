@@ -373,7 +373,14 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     // (3) `go()` relit AVANT le changement d'ecran
     expect(APP).toContain("const droleFrisch=props.droleList;");
     expect(APP).toContain("const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);");
-    expect(APP).toContain("const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}");
+    // 30.09.2026 · D5 — `go()` prend une ANCRE en second argument (section 4A,
+    // règle ④ : « la file, les cloches et la recherche envoient à l'endroit
+    // exact »). La garde de Q20 ne bouge pas d'une lettre — elle est relue
+    // AVANT le changement d'écran, comme hier — et le banc exige en plus que
+    // l'ancre soit portée, et portée SANS animation (la digue du 23.09).
+    expect(APP).toContain("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);");
+    expect(APP).toContain("if(ziel&&ziel.anker)zumAnker(ziel.anker);");
+    expect(APP).toContain('behavior:"instant"');
     // (4) et le refus n'est pas muet — decision du 11.08, « plus de clic en silence »
     expect(APP).toContain("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.");
   });

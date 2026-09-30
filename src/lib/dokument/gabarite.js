@@ -82,7 +82,15 @@ export function gabaritFuerDokument(dok) {
     const r = lnwGabarit(typ, {
       blaetter,
       vorlageVersion: txt(dok.vorlageVersion) || null,
-      material: Object.prototype.hasOwnProperty.call(tabellen, "material_geplant") ? [] : null,
+      // 30.09.2026 · P5 — LE NOM DE LA TABLE N'ÉTAIT PAS CELUI QUE LE
+      // DOCUMENT PORTE. Cette ligne cherchait `material_geplant` : un nom qui
+      // n'existe nulle part dans un Leistungsnachweis (c'est le type d'une
+      // CLOCHE du module Material). `lnw.js` écrit `material_bestellt`, et
+      // lui seul. La table était donc TOUJOURS absente à la relecture : un
+      // LNW rangé avec son matériel se réimprimait sans sa dernière section,
+      // et rien ne le disait — un format qui ne colle pas se lit comme une
+      // absence. Le banc f1 l'a nommé dès que L1 a été fusionné.
+      material: Object.prototype.hasOwnProperty.call(tabellen, "material_bestellt") ? [] : null,
       // Les dates des feuilles sont DÉJÀ écrites à l'allemande dans le
       // document : les réécrire ferait deux formats pour une seule feuille.
       datumText: (x) => txt(x),

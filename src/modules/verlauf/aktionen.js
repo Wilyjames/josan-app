@@ -113,6 +113,12 @@ export const AKTION_LABEL = {
   // l identifiant brut a la place d une phrase (n°336).
   bericht_status: "Bericht-Status geändert",
   bericht_anlage_archiviert: "Bericht-Anhang archiviert",
+  // 29.09.2026 · MISSION D3 (update 6) : le lecteur unique du Bericht. La
+  // marque de lecture a sa propre porte — elle nomme les LECTEURS, pas les
+  // ouvertures — et la piece qui arrive APRES le depot entre datee et signee.
+  // Deux codes neufs, deux libelles, cinq langues (K-1676).
+  bericht_gelesen_markiert: "Bericht als gelesen markiert",
+  bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -120,6 +126,13 @@ export const AKTION_LABEL = {
   artikel_geloescht: "Artikel gelöscht",
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_angelegt: "Aufgabe angelegt",
+  // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
+  // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
+  // tâche s'arrête, QUAND on a relancé son porteur, et quand une relance
+  // devenue fausse a été retirée (avec son motif).
+  aufgabe_blockiert: "Aufgabe blockiert — mit Grund",
+  aufgabe_erinnert: "An fällige Aufgabe erinnert",
+  aufgabe_erinnerung_zurueckgenommen: "Erinnerung zur Aufgabe zurückgenommen",
   aufgabe_geaendert: "Aufgabe geändert",
   aufgabe_geloescht: "Aufgabe gelöscht",
   aufgabe_nachricht_gesendet: "Nachricht zur Aufgabe gesendet",
@@ -296,6 +309,11 @@ export const AKTION_LABEL = {
   entscheidung_status: "Status der Entscheidung geändert",
   entscheidung_uebernommen: "Entscheidung übernommen",
   entscheidung_vorgeschlagen: "Entscheidung vorgeschlagen",
+  // 29.09.2026 · D4 — LE CHEMIN DE RETOUR DU REGISTRE DES DÉCISIONS.
+  // Ce que la porte `entscheidungSchliessen` pose, `entscheidungZuruecknehmen`
+  // le reprend, avec son propre motif ; le code est nommé ici dès sa
+  // naissance, avec ses cinq langues.
+  entscheidung_wieder_geoeffnet: "Entscheidung wieder geöffnet",
   entscheidung_wirkung: "Wirkung der Entscheidung festgehalten",
   // 05.09.2026, K-1676 ②
   export_datev: "DATEV-Export erstellt",
@@ -512,6 +530,18 @@ export const AKTION_LABEL = {
   // une personne et son téléphone, et le Verlauf se lit par des profils qui
   // n'ont pas à les voir.
   schicht_zusatz_geaendert: "Zusatz-Angaben der Schicht geändert",
+  // Phase S · 30.09.2026 (clause 231) — LE NACHWEIS DE LA SCHICHT. Le
+  // Schicht-Detail est la source de tous les documents : ce qu'on pose ici
+  // (Kunde, Vorlage, Kopf, commande de matériel) s'imprime sur le
+  // Leistungsnachweis, donc cela se trace. La ligne porte la Vorlage et le
+  // NOMBRE de positions de matériel, jamais un nom de contact ni un texte
+  // libre — même règle que la ligne du Zusatz juste au-dessus.
+  schicht_nachweis_geaendert: "Nachweis-Angaben der Schicht geändert",
+  // …et la LETTRE du gabarit d'une personne. C'est une surcharge : elle dit
+  // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
+  // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
+  // se lit par des profils qui n'ont pas à voir qui était là).
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",

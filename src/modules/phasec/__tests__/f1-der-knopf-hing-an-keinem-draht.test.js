@@ -63,6 +63,9 @@ vi.resetModules();
 
 const AKTEN = "state:akten";
 const CARNET = "state:dokumentationen";
+// Le magasin des documents : depuis la clause 235, la Checkliste du chantier
+// naît avec l'AKTE, et ce cas la compte au lieu de la supposer.
+const DOKUMENTE = "state:dokumente";
 const JAHR = String(new Date().getFullYear());
 const KNOPF = "Akte anlegen und Entwurf erzeugen";
 const ENTWURF_KNOPF = "Entwurf in das Baustellen-Postfach legen";
@@ -236,14 +239,28 @@ describe("CHAÎNE · le geste passe la porte, et l'écran se relit", () => {
     const { props } = await checklisteRendern({ drole: "chefin", toast });
     props.onAkteAnlegen(props.gruppe);
     props.onAkteAnlegen(props.gruppe);
-    expect(await warteBis(() => toast.mock.calls.length > 0)).toBe(true);
-    await pause(30);
-    expect(toast.mock.calls.map((c) => c[0])).toEqual([`Akte angelegt: AKTE-${JAHR}-0001`]);
-    expect(U.lies(AKTEN).eintraege).toHaveLength(1);
-    props.onAkteAnlegen(props.gruppe);
     expect(await warteBis(() => toast.mock.calls.length > 1)).toBe(true);
-    expect(toast.mock.calls[1][0]).toBe(`Diese Baustelle hat bereits eine Akte: AKTE-${JAHR}-0001`);
+    await pause(30);
+    // 30.09.2026 · P5 (clause 235) — LA CHECKLISTE NAÎT AVEC LE DOSSIER.
+    // Le cas mesurait UN seul mot ; il en mesure deux, parce que le geste
+    // fait désormais deux choses : ouvrir l'AKTE et engendrer la Checkliste
+    // du chantier. Le double clic reste tenu — une seule AKTE, une seule
+    // Checkliste — et c'est cela que le cas garde.
+    expect(toast.mock.calls.map((c) => c[0])).toEqual([
+      `Akte angelegt: AKTE-${JAHR}-0001`,
+      "Checkliste im Baustellen-Postfach abgelegt.",
+    ]);
+    expect(U.lies(AKTEN).eintraege).toHaveLength(1);
+    expect(U.lies(DOKUMENTE), "une seule Checkliste pour ce chantier").toHaveLength(1);
+    props.onAkteAnlegen(props.gruppe);
+    expect(await warteBis(() => toast.mock.calls.length > 2)).toBe(true);
+    await pause(30);
+    expect(toast.mock.calls[2][0]).toBe(`Diese Baustelle hat bereits eine Akte: AKTE-${JAHR}-0001`);
     expect(U.lies(AKTEN).eintraege, "rien de neuf n'est écrit").toHaveLength(1);
+    // ET AUCUNE VERSION MUETTE. Un second appui ne relie pas une version
+    // neuve : la naissance a eu lieu, le recalcul a son propre bouton.
+    expect(toast.mock.calls, "aucun mot de plus").toHaveLength(3);
+    expect(U.lies(DOKUMENTE), "toujours une seule Checkliste").toHaveLength(1);
   });
 
   it("⑦ un refus du serveur se dit par le toast, jamais en silence, et le geste se rejoue ensuite", async () => {

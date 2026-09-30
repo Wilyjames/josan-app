@@ -179,6 +179,10 @@ describe("n°163 · KETTE — de la cloche au dictionnaire", () => {
     const GABARIT = new Set(["JOS-QM-CL-BAU-001",
       "A.2 PERSONAL", "A.4 MATERIAL", "B.2 PERSONAL", "B.4 MATERIAL",
       "Arbeitszeit und Personal",
+      // 30.09.2026 · P5 — la section du matériel commandé, dans le MÊME
+      // formulaire que « Arbeitszeit und Personal » (src/lib/lnwVordruck.js) :
+      // un titre de gabarit qui s'imprime tel quel, jamais une cloche.
+      "Material der Baustelle",
       "Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis"]);
     const neuStumm = [...alle].filter((t) =>
       SPRACHEN.some((l) => wieAmSchirm(l, t) === t) && !RESTE.has(t) && !GABARIT.has(t));

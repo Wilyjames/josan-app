@@ -71,6 +71,15 @@ const JETONS_INSECABLES = {
   ".vlf-liste .vlf-wandel": "avant → après, des données",
   ".dok-meta b": "le nom du fichier produit",
   ".dok-meta>span": "la ligne qui porte ce nom de fichier",
+  // 30.09.2026 · D5, LA TREIZIÈME, ET ELLE SE JUSTIFIE ICI comme le demande
+  // l'en-tête. `.d4-mono` (bloc ANKER-D4-SICHTEN) ne porte AUCUN mot : elle
+  // porte la `sid` d'une Schicht et la source de la preuve d'un fait de la
+  // file — des identifiants à chasse fixe, exactement la matière de
+  // `.dg-mono`. Les SEPT autres règles arrivées avec les phases D2 et D3
+  // portaient, elles, du texte de lecture (un titre de rapport, ses
+  // paragraphes, le texte d'une tâche) : elles sont passées à « break-word »
+  // dans le même commit, parce que c'est la règle et non l'exception.
+  ".d4-mono": "une sid de Schicht et la source d'une preuve",
 };
 
 describe("aucune règle de mots ne coupe n'importe où", () => {
