@@ -31,9 +31,14 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { namenEintraege, namenVorschlaege } from "../namen.js";
 
-const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+// La racine se déduit de CE fichier, pas du dossier d'où on lance le banc :
+// `process.cwd()` n'existe pas pour le lint du navigateur, et il ment dès
+// qu'on joue le banc depuis un sous-dossier.
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const APP = fs.readFileSync(path.resolve(HIER, "..", "..", "..", "legacy", "App.jsx"), "utf8");
 
 // ------------------------------------------------------------
 //  LE MONDE. Deux hommes portent la fonction de la ligne, deux ne la

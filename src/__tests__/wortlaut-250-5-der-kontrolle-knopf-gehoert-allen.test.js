@@ -26,7 +26,13 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { SCHREIB_BEREICHE, ALLE_PROFILE } from "../lib/roles.js";
+
+/** La racine se déduit de CE fichier : le dossier d où on lance le banc
+ *  n est pas une preuve, et il change d une machine à l autre. */
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 /** Les trois hotes du geste, par leur fichier. */
 const HOTES = [
@@ -38,7 +44,7 @@ const HOTES = [
 /** Les mots par lesquels un droit entre dans du JSX, dans cette maison. */
 const RECHT = /\bdarf[A-Z]?\w*|\bkann[A-Z]\w*|\bschreibRechte\b|\bdrole\b|\bnurLesen\b|\bprofil\b/;
 
-const quelle = (p) => readFileSync(p, "utf8");
+const quelle = (p) => readFileSync(join(WURZEL, ...p.split("/")), "utf8");
 
 /** Le `<button …>…</button>` ENTIER qui porte l ouverture de la Kontrolle.
  *  Trouve par son `onClick`, puis borne par son propre element : lire la
