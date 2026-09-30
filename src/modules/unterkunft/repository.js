@@ -1582,6 +1582,11 @@ const _entscheidungen = {
       bis: clean(daten.bis).slice(0, 10),
       wahl: clean(daten.wahl),
       angebotName: clean(daten.angebotName),
+      // L'offre est-elle UNE DE NOS MAISONS ? Si oui, la Zuordnung se
+      // prépare toute seule (`zuordnungAusEntscheidung`) et personne ne
+      // retape la période. Si non, ce champ reste `null` : une offre externe
+      // n'est pas une maison, et ce n'est pas ici qu'on en fabrique une.
+      unterkunftId: clean(daten.unterkunftId) || null,
       // La SOURCE de l'offre : d'où vient le prix. Sans elle, un chiffre n'a
       // pas d'auteur, et personne ne peut le revérifier.
       quelle: clean(daten.quelle),

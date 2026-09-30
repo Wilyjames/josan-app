@@ -212,8 +212,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         </div>}
 
       {alleGeladen && seg === "entscheidung" &&
-        <UnterkunftEntscheidung faelle={faelle} messen={messen} toast={toast}
-          akteur={akteur} geladen={alleGeladen} />}
+        <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
+          messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}

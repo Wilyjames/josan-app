@@ -32,14 +32,14 @@ import {
   fahrtRegelStand, fahrtKosten, unterkunftKosten, ersparnisRechnen,
   kandidatPruefen, dringlichkeit, zimmerTeilenPruefen, sucheVorlage,
   entscheidungFuerMitarbeiter, entscheidungenSortieren,
-  entscheidungFehler, entscheidungMonat,
+  entscheidungFehler, entscheidungMonat, zuordnungAusEntscheidung,
 } from "../entscheidung.js";
 // KETTE — le vrai dépôt, le vrai journal, le vrai magasin (en mémoire).
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
-  unterkunftVertragRepository, unterkunftRepository,
+  unterkunftVertragRepository, unterkunftRepository, unterkunftZuordnungRepository,
   UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER,
 } from "../repository.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
@@ -190,6 +190,30 @@ describe("F2 · UNIT — le coût de l'offre, le plafond absent, l'économie", (
       regeln: { maxProNachtEuro: 120 } });
     expect(mit.deckelStand).toBe("ueber");
     expect(mit.ueberDeckel).toBe(true);
+    expect(unterkunftKosten({ naechte: 2, preisProNachtEuro: 80,
+      regeln: { maxProNachtEuro: 120 } }).deckelStand).toBe("innerhalb");
+  });
+
+  it("⑬ bis · DÉFAUT TROUVÉ AU BANC DE RENDU : une sortie anticipée disait « innerhalb »", () => {
+    // Les deux sorties anticipées ne portaient pas `deckelStand` : l'écran
+    // lisait `undefined` et écrivait « innerhalb des Deckels » pour un
+    // dossier SANS PRIX et SANS PLAFOND. Un inconnu montré comme un fait.
+    for (const cas of [
+      { naechte: 0, preisProNachtEuro: 70 },
+      { naechte: 4, preisProNachtEuro: null },
+    ]) {
+      const ohne = unterkunftKosten(cas);
+      expect(ohne.deckelStand, JSON.stringify(cas)).toBe("kein_deckel");
+      expect(ohne.ueberDeckel).toBe(false);
+      const mit = unterkunftKosten({ ...cas, regeln: { maxProNachtEuro: 120 } });
+      expect(mit.deckelStand, "un plafond sans prix ne se juge pas").toBe("unbekannt");
+      expect(mit.deckel).toBe(120);
+    }
+    // Aucune sortie ne laisse le champ absent : un `undefined` retomberait
+    // dans la dernière branche de l'écran.
+    for (const cas of [{ naechte: 0 }, { naechte: 4, preisProNachtEuro: null },
+      { naechte: 4, preisProNachtEuro: 70 }])
+      expect(unterkunftKosten(cas).deckelStand, JSON.stringify(cas)).toBeTruthy();
   });
 
   it("⑭ l'économie compare, et refuse de comparer un chiffre à une absence", () => {
@@ -513,6 +537,36 @@ describe("F2 · KETTE — la porte d'enregistrement tient ses refus", () => {
     const lebend = (await unterkunftEntscheidungRepository.liste())
       .filter((x) => !x.zurueckgenommen);
     expect(lebend, "une seule décision vivante").toHaveLength(1);
+  });
+});
+
+describe("F2 · KETTE — le Wochenplan se met à jour SANS double saisie", () => {
+  it("㉞ bis · la Zuordnung se remplit avec ce que la décision porte déjà", async () => {
+    const haus = await unterkunftRepository.anlegen({ name: "P-F2-HAUS-ZU", typ: "Wohnung",
+      plaetze: 3, baustelle: "P-F2-BAUSTELLE-FERN" }, AKTEUR);
+    const e = await unterkunftEntscheidungRepository.entscheidungFesthalten({
+      ...BASIS, unterkunftId: haus.id, angebotName: "P-F2-HAUS-ZU",
+      quelle: "Eigene Unterkunft" }, AKTEUR);
+    const daten = zuordnungAusEntscheidung(e);
+    expect(daten).toMatchObject({ unterkunftId: haus.id, baustelle: "P-F2-BAUSTELLE-FERN",
+      von: "2026-10-05", bis: "2026-10-09", geplant: 1, quelle: "einsatzplanung" });
+    expect(daten.notiz, "la Zuordnung dit d'où elle vient").toContain("Unterkunft-Entscheidung");
+    // …et c'est la porte EXISTANTE qui écrit : ses gardes ne se recopient pas.
+    const z = await unterkunftZuordnungRepository.anlegen(daten, AKTEUR);
+    expect(z.unterkunftId).toBe(haus.id);
+    expect((await unterkunftZuordnungRepository.liste())).toHaveLength(1);
+  });
+
+  it("㉞ ter · rien ne se propose quand il n'y a rien d'honnête à remplir", async () => {
+    // La route choisie, une offre EXTERNE, une décision reprise : aucune des
+    // trois n'a de Zuordnung, et on n'en fabrique pas une.
+    expect(zuordnungAusEntscheidung({ wahl: "fahrt", unterkunftId: "u1", von: "2026-10-05" })).toBeNull();
+    expect(zuordnungAusEntscheidung({ wahl: "unterkunft", unterkunftId: "", von: "2026-10-05" }),
+      "une offre externe n'est pas une de nos maisons").toBeNull();
+    expect(zuordnungAusEntscheidung({ wahl: "unterkunft", unterkunftId: "u1",
+      von: "2026-10-05", zurueckgenommen: true })).toBeNull();
+    expect(zuordnungAusEntscheidung({ wahl: "unterkunft", unterkunftId: "u1", von: "" })).toBeNull();
+    expect(zuordnungAusEntscheidung(null)).toBeNull();
   });
 });
 

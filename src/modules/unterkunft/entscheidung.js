@@ -326,11 +326,29 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
   const n = Math.trunc(Number(naechte));
   const preis = Number(preisProNachtEuro);
   const teile = [];
-  if (!Number.isFinite(n) || n <= 0)
-    return { betrag: null, grund: "keine_naechte", formel: "0 Nächte", teile, ueberDeckel: false };
+  // ============================================================
+  //  LE PLAFOND SE JUGE UNE SEULE FOIS, ET IL SORT DE CHAQUE RETOUR.
+  //
+  //  DÉFAUT MESURÉ AU BANC DE RENDU (30.09) : les deux sorties anticipées
+  //  ci-dessous ne portaient PAS `deckelStand`. L'écran lisait donc
+  //  `undefined`, tombait dans sa dernière branche et écrivait « innerhalb
+  //  des Deckels » pour un dossier SANS PRIX et SANS PLAFOND. Un inconnu
+  //  montré comme un fait, exactement ce que la maison interdit.
+  //
+  //  Trois états, et le troisième n'est pas le premier : « kein_deckel »
+  //  dit qu'aucun plafond n'a été fixé (clause 224 ⑥) ; « unbekannt » dit
+  //  qu'un plafond existe mais qu'il n'y a pas de prix à lui comparer.
+  // ============================================================
+  const deckelWert = Number(P.maxProNachtEuro);
+  const hatDeckel = P.maxProNachtEuro != null && Number.isFinite(deckelWert) && deckelWert > 0;
+  const deckel = hatDeckel ? deckelWert : null;
+  const ohneUrteil = (grundWort, formel) => ({
+    betrag: null, grund: grundWort, formel, teile, deckel,
+    deckelStand: hatDeckel ? "unbekannt" : "kein_deckel", ueberDeckel: false,
+  });
+  if (!Number.isFinite(n) || n <= 0) return ohneUrteil("keine_naechte", "0 Nächte");
   if (preisProNachtEuro == null || !Number.isFinite(preis) || preis <= 0)
-    return { betrag: null, grund: "preis_unbekannt", formel: "Preis pro Nacht unbekannt",
-      teile, ueberDeckel: false };
+    return ohneUrteil("preis_unbekannt", "Preis pro Nacht unbekannt");
   const grund = rund2(n * preis);
   teile.push({ was: "Nächte", formel: `${n} × ${preis} €`, betrag: grund });
   let summe = grund;
@@ -347,14 +365,12 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
   // LE PLAFOND N'EXISTE PAS ENCORE (clause 224 ⑥). Tant que `maxProNachtEuro`
   // vaut `null`, on ne dit pas « dans le budget » : on dit que la limite est
   // à fixer. Un plafond absent n'est pas un plafond infini.
-  const deckel = Number(P.maxProNachtEuro);
-  const hatDeckel = P.maxProNachtEuro != null && Number.isFinite(deckel) && deckel > 0;
   return {
     betrag: summe,
     grund: null,
     formel: teile.map((t) => t.formel).join(" "),
     teile,
-    deckel: hatDeckel ? deckel : null,
+    deckel,
     deckelStand: hatDeckel ? (preis > deckel ? "ueber" : "innerhalb") : "kein_deckel",
     ueberDeckel: hatDeckel && preis > deckel,
   };
@@ -667,3 +683,38 @@ export function entscheidungFehler(d) {
 /** Le mois que cet enregistrement touche : celui de son début. Le verrou du
  *  mois clos se pose dessus (clause 232). */
 export const entscheidungMonat = (d) => clean(d && d.von).slice(0, 7);
+
+/** LA ZUORDNUNG QUE CETTE DÉCISION DEMANDE, SANS DOUBLE SAISIE.
+ *
+ *  Le concept l'exige : « Wochenplan et affectation des coûts mis à jour
+ *  sans double saisie ». La Zuordnung est ce qui relie une maison, une
+ *  Baustelle et une période ; c'est elle que le Wochenplan et le compteur de
+ *  coûts (`kostenJeKopf`, `statistik/sammler.js`) lisent. Retaper la même
+ *  période dans un second formulaire serait exactement la double saisie que
+ *  le concept refuse.
+ *
+ *  CE QUE CETTE FONCTION N'INVENTE PAS. Elle rend `null` dès qu'il manque de
+ *  quoi remplir honnêtement : une décision qui a choisi la route, une
+ *  décision reprise, ou une offre EXTERNE (aucune de nos maisons, donc aucun
+ *  `unterkunftId`) n'ont pas de Zuordnung à proposer. Une offre externe
+ *  devient d'abord une Unterkunft par sa propre porte ; la fabriquer ici
+ *  reviendrait à créer une maison que personne n'a décidée. */
+export function zuordnungAusEntscheidung(e) {
+  const d = e || {};
+  if (d.zurueckgenommen) return null;
+  if (clean(d.wahl) !== "unterkunft") return null;
+  const unterkunftId = clean(d.unterkunftId);
+  if (!unterkunftId) return null;
+  const von = clean(d.von).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
+  return {
+    unterkunftId,
+    baustelle: clean(d.baustelle),
+    von,
+    bis: clean(d.bis).slice(0, 10),
+    geplant: 1,
+    quelle: "einsatzplanung",
+    notiz: `Aus Unterkunft-Entscheidung vom ${clean(d.entschiedenAm) || von}`
+      + ` (${clean(d.entschiedenVon) || "unbekannt"})`,
+  };
+}

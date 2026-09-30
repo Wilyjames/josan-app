@@ -48,11 +48,12 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
+  unterkunftZuordnungRepository,
 } from "../repository.js";
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
   unterkunftKosten, ersparnisRechnen, PARAMETER_MARKE, QUELLE_LABEL,
-  ENTSCHEIDUNG_WAHL,
+  ENTSCHEIDUNG_WAHL, zuordnungAusEntscheidung,
 } from "../entscheidung.js";
 
 /** La pastille de chaque état du dossier. L'état se lit dans SA pastille,
@@ -95,7 +96,8 @@ function zahlOderNull(v) {
 }
 
 export default function UnterkunftEntscheidung({
-  faelle = [], messen = null, toast, akteur = "Verwaltung", geladen = true,
+  faelle = [], unterkuenfte = [], messen = null, toast,
+  akteur = "Verwaltung", geladen = true,
 }) {
   const [angebote, setAngebote] = useState({});
   const [wahlen, setWahlen] = useState({});
@@ -166,6 +168,7 @@ export default function UnterkunftEntscheidung({
         mitarbeiterId: d.mitarbeiterId, mitarbeiterName: d.mitarbeiterName,
         baustelle: d.baustelle, von: d.tageInFolge.von, bis: d.tageInFolge.bis,
         wahl, angebotName: clean(ang.name), quelle: clean(ang.quelle),
+        unterkunftId: clean(ang.unterkunftId),
         kostenEuro: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.betrag) : (d.fahrt && d.fahrt.betrag),
         naechte: d.naechte.naechte,
         formel: wahl === "unterkunft" ? (d.unterkunft && d.unterkunft.formel) : (d.fahrt && d.fahrt.formel),
@@ -174,6 +177,21 @@ export default function UnterkunftEntscheidung({
       }, akteur);
       await qE.refetch();
       if (toast) toast(tt("Entscheidung festgehalten."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  /** SANS DOUBLE SAISIE. La Zuordnung se remplit avec ce que la décision
+   *  porte déjà ; personne ne retape la maison, la Baustelle ni la période.
+   *  C'est la porte EXISTANTE du module qui écrit : celle-ci a ses gardes,
+   *  sa trace et sa cloche, et rien de tout cela ne se recopie. */
+  async function zuordnungAnlegen(d, eintrag) {
+    const k = d.schluessel;
+    sage(k, "");
+    const daten = zuordnungAusEntscheidung(eintrag);
+    if (!daten) { sage(k, tt("Diese Entscheidung nennt keine eigene Unterkunft.")); return; }
+    try {
+      await unterkunftZuordnungRepository.anlegen(daten, akteur);
+      if (toast) toast(tt("Zuordnung aus der Entscheidung angelegt."));
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   }
 
@@ -320,10 +338,15 @@ export default function UnterkunftEntscheidung({
                   <dd>
                     <span className="num">{geldOder(ukNeu.betrag, "prüfen")}</span>
                     <span className="uke-formel">{ukNeu.formel}</span>
+                    {/* TROIS ÉTATS, et jamais un quatrième par défaut : sans
+                        plafond fixé (clause 224 ⑥) on le DIT, et sans prix à
+                        comparer on ne prétend pas être dans la limite. */}
                     <span className="hint">
                       {ukNeu.deckelStand === "kein_deckel"
                         ? tt("kein Deckel — von JOSAN festzulegen")
-                        : (ukNeu.ueberDeckel ? tt("über dem hinterlegten Deckel") : tt("innerhalb des Deckels"))}
+                        : (ukNeu.deckelStand === "ueber" ? tt("über dem hinterlegten Deckel")
+                          : (ukNeu.deckelStand === "innerhalb" ? tt("innerhalb des Deckels")
+                            : tt("Deckel: nicht prüfbar, Preis unbekannt")))}
                     </span>
                   </dd>
                 </div>
@@ -372,6 +395,27 @@ export default function UnterkunftEntscheidung({
                   pendant la frappe, le jugement vient à la sortie du champ. */}
               {!eintrag && (
                 <div className="uke-angebot">
+                  {/* UNE DE NOS MAISONS, OU UNE OFFRE EXTERNE. Choisir une
+                      maison remplit l'offre ET prépare la Zuordnung : c'est
+                      la fin de la double saisie. Le choix vide reste
+                      possible : toutes les offres ne sont pas à nous. */}
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.haus">
+                    <span>{tt("Eigene Unterkunft")}</span>
+                    <select className="inp" value={ang.unterkunftId || ""}
+                      onChange={(ev) => {
+                        const id = ev.target.value;
+                        const u = (unterkuenfte || []).find((x) => x && x.id === id) || null;
+                        setAngebote((a) => ({ ...a, [k]: { ...(a[k] || {}),
+                          unterkunftId: id,
+                          name: u ? u.name : (a[k] || {}).name || "",
+                          quelle: u ? tt("Eigene Unterkunft") : (a[k] || {}).quelle || "" } }));
+                      }}>
+                      <option value="">{tt("externes Angebot")}</option>
+                      {(unterkuenfte || []).map((u) => (
+                        <option key={u.id} value={u.id}>{u.name}</option>
+                      ))}
+                    </select>
+                  </label>
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.name">
                     <span>{tt("Angebot")}</span>
                     <GeduldigesFeld className="inp" value={ang.name || ""}
@@ -450,11 +494,21 @@ export default function UnterkunftEntscheidung({
                     data-anker="unterkunft-entscheidung.fall.festhalten"
                     disabled={!!warumNicht} title={warumNicht || ""}
                     onClick={() => festhalten(d)}>{tt("Entscheidung festhalten")}</button>
-                  : <button type="button" className="btn-danger"
-                    data-anker="unterkunft-entscheidung.fall.zuruecknehmen"
-                    disabled={!clean(gruende[k])}
-                    title={!clean(gruende[k]) ? tt("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.") : ""}
-                    onClick={() => zuruecknehmen(d, eintrag)}>{tt("Zurücknehmen")}</button>}
+                  : <>
+                    <button type="button" className="btn-ghost uke-zuordnen"
+                      data-anker="unterkunft-entscheidung.fall.zuordnen"
+                      disabled={!zuordnungAusEntscheidung(eintrag)}
+                      title={zuordnungAusEntscheidung(eintrag) ? ""
+                        : tt("Diese Entscheidung nennt keine eigene Unterkunft.")}
+                      onClick={() => zuordnungAnlegen(d, eintrag)}>
+                      {tt("Zuordnung anlegen")}
+                    </button>
+                    <button type="button" className="btn-danger"
+                      data-anker="unterkunft-entscheidung.fall.zuruecknehmen"
+                      disabled={!clean(gruende[k])}
+                      title={!clean(gruende[k]) ? tt("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.") : ""}
+                      onClick={() => zuruecknehmen(d, eintrag)}>{tt("Zurücknehmen")}</button>
+                  </>}
               </footer>
 
               {fehler[k] && (

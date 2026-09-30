@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Eigene Unterkunft": "Logement de la maison",
+    "externes Angebot": "offre externe",
+    "Zuordnung anlegen": "Créer l'affectation",
+    "Zuordnung aus der Entscheidung angelegt.": "Affectation créée à partir de la décision.",
+    "Diese Entscheidung nennt keine eigene Unterkunft.": "Cette décision ne nomme aucun logement de la maison.",
+    "Deckel: nicht prüfbar, Preis unbekannt": "Plafond : non vérifiable, prix inconnu",
   // 30.09.2026 — F2, UPDATE 13 DU CONCEPT (Wortlaut 219) : l'écran
   // Unterkunft-Entscheidung, ses paramètres de la clause 224 et les refus de
   // ses deux portes. Un refus qui reste allemand ne se corrige pas : celui
@@ -8185,6 +8191,12 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Rien n'attend de décision — mais toutes les sources n'ont pas répondu.",
   },
   "en": {
+    "Eigene Unterkunft": "Own accommodation",
+    "externes Angebot": "external offer",
+    "Zuordnung anlegen": "Create assignment",
+    "Zuordnung aus der Entscheidung angelegt.": "Assignment created from the decision.",
+    "Diese Entscheidung nennt keine eigene Unterkunft.": "This decision names no own accommodation.",
+    "Deckel: nicht prüfbar, Preis unbekannt": "Cap: not checkable, price unknown",
   // 30.09.2026 — F2, UPDATE 13 DU CONCEPT (Wortlaut 219) : l'écran
   // Unterkunft-Entscheidung, ses paramètres de la clause 224 et les refus de
   // ses deux portes. Un refus qui reste allemand ne se corrige pas : celui
@@ -16357,6 +16369,12 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nothing is waiting for a decision — but not every source has answered.",
   },
   "tr": {
+    "Eigene Unterkunft": "Kendi konaklamamız",
+    "externes Angebot": "harici teklif",
+    "Zuordnung anlegen": "Atama oluştur",
+    "Zuordnung aus der Entscheidung angelegt.": "Karardan atama oluşturuldu.",
+    "Diese Entscheidung nennt keine eigene Unterkunft.": "Bu karar kendi konaklamamızı belirtmiyor.",
+    "Deckel: nicht prüfbar, Preis unbekannt": "Üst sınır: denetlenemiyor, fiyat bilinmiyor",
   // 30.09.2026 — F2, UPDATE 13 DU CONCEPT (Wortlaut 219) : l'écran
   // Unterkunft-Entscheidung, ses paramètres de la clause 224 et les refus de
   // ses deux portes. Un refus qui reste allemand ne se corrige pas : celui
@@ -24529,6 +24547,12 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Hiçbir şey karar beklemiyor — ama her kaynak yanıt vermedi.",
   },
   "pl": {
+    "Eigene Unterkunft": "Własne zakwaterowanie",
+    "externes Angebot": "oferta zewnętrzna",
+    "Zuordnung anlegen": "Utwórz przypisanie",
+    "Zuordnung aus der Entscheidung angelegt.": "Przypisanie utworzone z decyzji.",
+    "Diese Entscheidung nennt keine eigene Unterkunft.": "Ta decyzja nie wskazuje własnego zakwaterowania.",
+    "Deckel: nicht prüfbar, Preis unbekannt": "Limit: nie do sprawdzenia, cena nieznana",
   // 30.09.2026 — F2, UPDATE 13 DU CONCEPT (Wortlaut 219) : l'écran
   // Unterkunft-Entscheidung, ses paramètres de la clause 224 et les refus de
   // ses deux portes. Un refus qui reste allemand ne se corrige pas : celui
@@ -32708,6 +32732,12 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nic nie czeka na decyzję — ale nie każde źródło odpowiedziało.",
   },
   "ro": {
+    "Eigene Unterkunft": "Cazare proprie",
+    "externes Angebot": "ofertă externă",
+    "Zuordnung anlegen": "Creează alocarea",
+    "Zuordnung aus der Entscheidung angelegt.": "Alocare creată din decizie.",
+    "Diese Entscheidung nennt keine eigene Unterkunft.": "Această decizie nu indică o cazare proprie.",
+    "Deckel: nicht prüfbar, Preis unbekannt": "Plafon: neverificabil, preț necunoscut",
   // 30.09.2026 — F2, UPDATE 13 DU CONCEPT (Wortlaut 219) : l'écran
   // Unterkunft-Entscheidung, ses paramètres de la clause 224 et les refus de
   // ses deux portes. Un refus qui reste allemand ne se corrige pas : celui

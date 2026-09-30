@@ -9799,7 +9799,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .uke-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
 .uke-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
 .uke-akt>.btn-prim{width:auto;min-height:var(--tap);padding-left:var(--sp-5);padding-right:var(--sp-5)}
-.uke-akt>.btn-danger{min-height:var(--tap)}
+.uke-akt>.btn-danger,.uke-zuordnen{min-height:var(--tap)}
+.uke-feld>select.inp{min-height:var(--tap)}
 .uke-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);border-radius:var(--r-s);
  padding:var(--sp-3);font-size:var(--t-klein);font-weight:var(--fw-stark);overflow-wrap:break-word}
 
@@ -9811,7 +9812,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .uke-suche>.btn-ghost{width:100%;justify-content:center}
  .uke-wahl{width:100%}
  .uke-wahl>.chip-pick{width:100%;justify-content:flex-start}
- .uke-akt>.btn-prim,.uke-akt>.btn-danger{width:100%}
+ .uke-akt>.btn-prim,.uke-akt>.btn-danger,.uke-zuordnen{width:100%}
 }
 /* ---- fin ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG ---- */
 `;
