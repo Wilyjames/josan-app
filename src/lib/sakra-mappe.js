@@ -323,14 +323,26 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
   const schluessel = `${e.weekTag}|${e.block}`;
   const tagIso = tagDesEinsatzes(week, e);
 
-  const wurzeln = [];
+  // LA CHAÎNE SE GROUPE UNE FOIS, ET LA RÈGLE RESTE CELLE D'`objekt.js`.
+  //
+  // Premier jet : `wurzeln.map((w) => aktuelleVersion(dokumente, w))`. Il
+  // rendait le bon résultat et coûtait un carré : `aktuelleVersion` normalise
+  // la LISTE ENTIÈRE à chaque appel, une fois par chaîne — sur un magasin de
+  // deux mille pièces, c'est plus d'un million de `normDokument` à CHAQUE
+  // rendu de la Mappe, sur un téléphone, pour trois documents affichés. La
+  // liste se groupe donc en un passage, et `aktuelleVersion` ne voit que la
+  // chaîne dont elle juge : la règle (« la plus récente qui n'est ni archivée
+  // ni refusée ») n'est pas recopiée ici, elle reçoit simplement moins.
+  const gruppen = new Map();
   for (const d of dokumente) {
     const n = normDokument(d);
     if (!n || !n.id) continue;
     const w = n.wurzel || n.id;
-    if (!wurzeln.includes(w)) wurzeln.push(w);
+    if (!gruppen.has(w)) gruppen.set(w, []);
+    gruppen.get(w).push(n);
   }
-  const aktuelle = wurzeln.map((w) => aktuelleVersion(dokumente, w)).filter(Boolean);
+  const aktuelle = [...gruppen.entries()]
+    .map(([w, kette]) => aktuelleVersion(kette, w)).filter(Boolean);
 
   const liste = [];
   for (const dok of aktuelle) {

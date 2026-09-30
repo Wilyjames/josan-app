@@ -259,6 +259,26 @@ describe("Wortlaut 260 et 263 ④⑤ · les documents de la Schicht, et ce que C
     expect(d.offen.sort()).toEqual(["auftraggeber", "sakra"]);
   });
 
+  it("UN MAGASIN PLEIN ne change ni le résultat ni la règle", () => {
+    // La Mappe se recalcule à chaque rendu, sur un téléphone. Le premier jet
+    // demandait `aktuelleVersion(LISTE ENTIÈRE, wurzel)` une fois par chaîne :
+    // juste, et carré. La liste se groupe désormais en un passage. Ce banc ne
+    // regarde pas la montre — une montre sur une machine chargée ment — il
+    // vérifie que le tri reste EXACT quand le magasin est plein.
+    const fremd = [];
+    for (let i = 0; i < 400; i++) {
+      const w = `fremd-${i}`;
+      for (let v = 1; v <= 3; v++) {
+        fremd.push(normDokument({
+          ...checkliste(w), id: `${w}-v${v}`, wurzel: w, version: v,
+          baustelle: `KW-${i}|0`,
+        }));
+      }
+    }
+    const r = dokumenteDerSchicht(DATA, e, [...fremd, checkliste(), kontrolle(), lnw()], BERTA);
+    expect(r.liste.map((d) => d.wort)).toEqual(["Checkliste", "Kontrolle", "Leistungsnachweis"]);
+  });
+
   it("le MOT d'un modèle inconnu ne s'invente pas", () => {
     expect(wortDerVorlage("baustellen-checkliste")).toBe("Checkliste");
     expect(wortDerVorlage("JOS-QM-FB-IBK-001")).toBe("Kontrolle");
