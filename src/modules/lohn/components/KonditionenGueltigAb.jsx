@@ -43,7 +43,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfLohnsaetze } from "../../../lib/lohnsaetze.js";
 import {
   KONDITION_ARTEN, KONDITION_ART_LABEL,
-  konditionFehler, konditionSchluessel, konditionHistorie, konditionSerien,
+  konditionFehler, konditionHistorie, konditionSerien,
   konditionenBefund, satzAm, konditionTag,
 } from "../konditionen.js";
 import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js";
@@ -302,5 +302,3 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
     </section>
   );
 }
-
-export { serieTitel, konditionSchluessel };

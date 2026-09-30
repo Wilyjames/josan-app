@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 30.09.2026 — MISSION E2 (Wortlaut 219), second passage : les titres des
+  // quatre entrées de paie et le code d'action du taux daté (K-1676).
+    "Lohn (automatisch)": "Paie (automatique)",
+    "Stundenlöhne": "Taux horaires",
+    "Kondition gesetzt": "Condition posée",
   // 30.09.2026 — MISSION E2 (Wortlaut 219) : le prix de l'heure a une date
   // d'effet. Les versions datées du barème, leur écran, leurs deux portes et
   // les motifs de leurs refus. Un refus qui reste allemand ne se corrige pas :
@@ -8168,6 +8173,11 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Rien n'attend de décision — mais toutes les sources n'ont pas répondu.",
   },
   "en": {
+  // 30.09.2026 — MISSION E2 (Wortlaut 219), second passage : les titres des
+  // quatre entrées de paie et le code d'action du taux daté (K-1676).
+    "Lohn (automatisch)": "Payroll (automatic)",
+    "Stundenlöhne": "Hourly rates",
+    "Kondition gesetzt": "Condition set",
   // 30.09.2026 — MISSION E2 (Wortlaut 219) : le prix de l'heure a une date
   // d'effet. Les versions datées du barème, leur écran, leurs deux portes et
   // les motifs de leurs refus. Un refus qui reste allemand ne se corrige pas :
@@ -16323,6 +16333,11 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nothing is waiting for a decision — but not every source has answered.",
   },
   "tr": {
+  // 30.09.2026 — MISSION E2 (Wortlaut 219), second passage : les titres des
+  // quatre entrées de paie et le code d'action du taux daté (K-1676).
+    "Lohn (automatisch)": "Bordro (otomatik)",
+    "Stundenlöhne": "Saatlik ücretler",
+    "Kondition gesetzt": "Koşul belirlendi",
   // 30.09.2026 — MISSION E2 (Wortlaut 219) : le prix de l'heure a une date
   // d'effet. Les versions datées du barème, leur écran, leurs deux portes et
   // les motifs de leurs refus. Un refus qui reste allemand ne se corrige pas :
@@ -24478,6 +24493,11 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Hiçbir şey karar beklemiyor — ama her kaynak yanıt vermedi.",
   },
   "pl": {
+  // 30.09.2026 — MISSION E2 (Wortlaut 219), second passage : les titres des
+  // quatre entrées de paie et le code d'action du taux daté (K-1676).
+    "Lohn (automatisch)": "Płace (automatyczne)",
+    "Stundenlöhne": "Stawki godzinowe",
+    "Kondition gesetzt": "Warunek ustawiony",
   // 30.09.2026 — MISSION E2 (Wortlaut 219) : le prix de l'heure a une date
   // d'effet. Les versions datées du barème, leur écran, leurs deux portes et
   // les motifs de leurs refus. Un refus qui reste allemand ne se corrige pas :
@@ -32640,6 +32660,11 @@ export default {
     "Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.": "Nic nie czeka na decyzję — ale nie każde źródło odpowiedziało.",
   },
   "ro": {
+  // 30.09.2026 — MISSION E2 (Wortlaut 219), second passage : les titres des
+  // quatre entrées de paie et le code d'action du taux daté (K-1676).
+    "Lohn (automatisch)": "Salarizare (automat)",
+    "Stundenlöhne": "Tarife orare",
+    "Kondition gesetzt": "Condiție stabilită",
   // 30.09.2026 — MISSION E2 (Wortlaut 219) : le prix de l'heure a une date
   // d'effet. Les versions datées du barème, leur écran, leurs deux portes et
   // les motifs de leurs refus. Un refus qui reste allemand ne se corrige pas :

@@ -9733,6 +9733,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  align-items:flex-end;justify-content:space-between;gap:var(--sp-3);
  padding:var(--sp-3) 0;background:var(--grund);
  border-bottom:1px solid var(--linie-weich)}
+.kge-kopf-text{min-width:0}
 .kge-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
 .kge-unter{margin:2px 0 0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese)}
 .kge-stichtag{display:flex;flex-direction:column;gap:4px;min-width:200px}
