@@ -746,7 +746,11 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
   // ------------------------------------------------------------
   if (offen) {
     return (
-      <div className="kf-lt">
+      // 30.09.2026 · P5 (clause 232, F7) — LA PAGE DU LECTEUR PORTE SON NOM.
+      // Le lecteur de rapport a trente-six ancres à lui ; l'endroit d'où il
+      // s'ouvre n'en avait aucune, et sa recette ne pouvait donc pas dire
+      // qu'elle y était arrivée.
+      <div className="kf-lt" data-anker="gf-bericht-leser">
         <BerichtLeser
           bericht={offen} akteur={wer} drole={drole}
           aufgaben={ko.todos || null}

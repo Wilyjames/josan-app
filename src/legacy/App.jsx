@@ -4229,7 +4229,14 @@ function Dispo(props){
       <header className="mainbar no-print">
         {/* 44×44 par la classe `.burger` (loi du pouce L2) ; le nom est TRADUIT —
             un lecteur d'écran turc ou polonais lisait « Menu » en allemand. */}
+        {/* 30.09.2026 · P5 (clause 232, F7) — LA PORTE DU MENU PORTE SON NOM.
+            Le registre exige, pour chaque écran, par où on l'ouvre ET une
+            ancre que la recette puisse viser pour savoir qu'il s'est ouvert.
+            Le tiroir avait ses ancres à l'intérieur ; le geste qui l'ouvre
+            n'en avait aucune, et la recette du menu n'avait donc pas de
+            première main. */}
         <button className="burger no-print" ref={burgerRef} onClick={()=>setMenuOpen(true)}
+          data-anker="menue-oeffnen"
           aria-label={tt("Menü")} aria-expanded={menuOpen} aria-controls="side-nav">☰</button>
         {/* 30.09.2026 · P5 (clause 228 ; rapport P3, point 4) — LE TITRE
             TRONQUÉ QUE PERSONNE NE POUVAIT LIRE. Mesuré par la sonde de
@@ -4626,7 +4633,10 @@ function Dispo(props){
         la marge basse du contenu avec un `!important`, et la charte 4B interdit
         d'en écrire un neuf pour le battre. Ce bloc n'existe que pour la mise en
         page — il ne porte aucun mot, et le lecteur d'écran le saute. */}
-    {MOBBAR.length>0&&<div className="mobbar-platz no-print" aria-hidden="true"/>}
+    {/* La PLACE réservée sous le contenu porte son nom : c'est elle qu'une
+        recette vise pour dire que la dernière ligne ne dort pas sous la barre
+        (clause 232, F7). Sans ancre, la règle ne se mesurait nulle part. */}
+    {MOBBAR.length>0&&<div className="mobbar-platz no-print" data-anker="mobbar-platz" aria-hidden="true"/>}
     {MOBBAR.length>0&&<nav className="mobbar no-print" data-anker="mobbar" aria-label={tt("Schnellzugriff")}>
       {MOBBAR.map(([id,lbl,ic])=>{const{name,klammer}=ohneKlammer(lbl);
         const z=zaehler(id);const ztext=zaehlerAnzeige(z);
@@ -15441,9 +15451,14 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         {(()=>{const a=maAnsichtAustritt(viewAs);
           return <button className="iconbtn" title={tt(a.titel)} onClick={onHome}>{I[a.ikone]}</button>;})()}
         </div></header>
-    <nav className="tabbar">
+    {/* 30.09.2026 · P5 (clause 232, F7) — CHAQUE ONGLET PORTE SON NOM. La
+        Sakra-Mappe est l'accueil du Mitarbeiter, et sa recette commence par
+        « ouvrir l'onglet Heute » : sans ancre sur l'onglet, ce premier geste
+        ne visait rien. L'ancre vient de l'ID de l'onglet, jamais de son
+        libellé, qui change avec la langue. */}
+    <nav className="tabbar" data-anker="ma-tabbar">
       {[["heute",tt("Heute"),I.check],["plan",tt("Plan"),I.plan],["stunden",tt("Stunden"),I.clock],["chat",tt("Chat"),I.chat],["material",tt("Material"),I.box],["antr",tt("Anträge"),I.inbox],["profil",tt("Profil"),I.user]].map(([id,l,ic])=>(
-        <button key={id} className={tab===id?"on":""} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
+        <button key={id} className={tab===id?"on":""} data-anker={"ma-tab-"+id} onClick={()=>setTab(id)}>{ic}<span>{l}</span>
           {id==="chat"&&dispoUnread>0&&<i className="tab-badge">{dispoUnread}</i>}
           {id==="material"&&maMatOffen>0&&<i className="tab-badge">{maMatOffen}</i>}</button>))}
     </nav>

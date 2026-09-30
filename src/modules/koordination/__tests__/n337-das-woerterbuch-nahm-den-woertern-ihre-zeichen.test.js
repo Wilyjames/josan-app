@@ -841,6 +841,11 @@ const LOT_L209 = {
 // re-accentueur automatique vienne les « corriger ».
 const INTACTS_L209 = [
   ["tr", "Datencenter", "Veri merkezi"], // NEUF — `merkezi` est le turc juste ; `merkezî` est une autre graphie, plus ancienne
+  // 30.09 (P5) : NEUF — nominatif polonais, juste et sans signe. Le detecteur
+  // le nomme depuis qu une explication neuve des ecrans du Nachweis emploie
+  // l instrumental « wykonawcą ». Les deux formes sont correctes ; c est une
+  // innocente de plus, pas une valeur dont on aurait retire les signes.
+  ["pl", "Auftragnehmer", "Wykonawca"],
   ["tr", "Optimierbar", "Optimize edilebilir"], // NEUF — le detecteur voit la MAJUSCULE `OPTİMİZE` ailleurs ; `optimize` minuscule est juste
   ["tr", "Nicht optimiert", "Optimize edilmedi"], // NEUF — meme raison
   ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
@@ -1020,7 +1025,21 @@ const PORTEURS_L209 = [
 // et le verbe turc s'écrit « bağla ». Le défaut a été corrigé à la source,
 // pas plafonné : le compte turc revient à 17 de lui-même. La digue descend,
 // elle ne remonte pas — et ici elle est restée où elle était.
-const PLAFOND = { fr: 9, tr: 17, pl: 8, ro: 11 };
+// 30.09 (P5, l'intégration des phases P, C bis, D, S et Z) : tr 17 → 16,
+// pl 8 → 9. DEUX MOUVEMENTS, ET AUCUN N'EST UNE VALEUR SANS SES SIGNES.
+//   · LE TURC DESCEND. « Datencenter » (« Veri merkezi ») n'est plus un
+//     candidat : les libellés turcs des écrans neufs écrivent « merkezi » nu
+//     dans des phrases qui, elles, portent leurs signes — le mot est devenu
+//     légitime, exactement comme « Fristen » le 29.09. Sa valeur reste pinnée
+//     aux innocentes ; seule sa candidature est levée (voir ㉓).
+//   · LE POLONAIS MONTE D'UN, ET C'EST UNE INNOCENTE. « Auftragnehmer » se
+//     dit « Wykonawca » au nominatif, sans aucun signe, et c'est juste. Le
+//     balayage le nomme parce qu'une explication neuve des écrans du Nachweis
+//     emploie l'instrumental « wykonawcą ». Rien n'a perdu ses signes : c'est
+//     le dictionnaire qui a grandi et donné au détecteur une forme fléchie
+//     qu'il n'avait pas. La valeur entre aux innocentes, et le plafond dit la
+//     mesure plutôt que de la maquiller.
+const PLAFOND = { fr: 9, tr: 16, pl: 9, ro: 11 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1312,8 +1331,12 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // 29.09 (phase C) : meme levee pour « Fristen » (tr) — les libelles turcs
     // poses par les ecrans de la phase C ont rendu ses mots legitimes ; la
     // valeur reste pinnee ci-dessus, seule la candidature est levee.
+    // 30.09 (P5) : meme levee pour « Datencenter » (tr) — « merkezi » est
+    // desormais ecrit nu dans des phrases turques qui portent leurs signes,
+    // posees par les ecrans des phases P, C bis, D et S. La valeur reste
+    // pinnee ci-dessus ; seule la candidature est levee (voir PLAFOND).
     const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf",
-      "tr" + "\u0000" + "Fristen"]);
+      "tr" + "\u0000" + "Fristen", "tr" + "\u0000" + "Datencenter"]);
     for (const [langue, cle] of INTACTS_L209) {
       if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);

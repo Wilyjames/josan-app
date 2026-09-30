@@ -64,9 +64,17 @@ const literalDa = (src, anker) =>
  *  deux écritures de la maison, mesurées le 29.09 :
  *     data-anker={`ze-filter-${f.id}`}      (littéral de gabarit)
  *     data-anker={"bk-art-" + a}            (concaténation)
- *  On ne cherche PAS l'ancre complète : elle n'existe qu'à l'exécution. */
+ *  On ne cherche PAS l'ancre complète : elle n'existe qu'à l'exécution.
+ *
+ *  30.09.2026 · P5 — ET PAR `id`, COMME SA JUMELLE LITTÉRALE. `literalDa`
+ *  reconnaît depuis toujours `id="…"` : les zones anciennes posent leur ancre
+ *  ainsi, et le corps d'un groupe du menu est visé par `aria-controls`, donc
+ *  il DOIT être un id. Ce contrôle-là ne reconnaissait que `data-anker` : un
+ *  id construit se lisait comme une ancre absente, alors qu'il est posé. Les
+ *  deux moitiés de la même règle jugent maintenant les mêmes écritures. */
 const gabaritDa = (src, praefix) =>
-  src.includes("data-anker={`" + praefix) || src.includes(`data-anker={"${praefix}"`);
+  src.includes("data-anker={`" + praefix) || src.includes(`data-anker={"${praefix}"`)
+  || src.includes("id={`" + praefix) || src.includes(`id={"${praefix}"`);
 
 describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · la forme", () => {
   it("le fichier existe, et il porte au moins un écran", () => {
@@ -191,6 +199,15 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
     expect(literalDa(src, "ze-diese-anker-gibt-es-nicht-29-09"),
       "…et l'ancre inventée ne l'est pas").toBe(false);
     expect(gabaritDa(src, "zz-kein-gabarit-"), "un gabarit inventé non plus").toBe(false);
+    // 30.09.2026 · P5 — LES QUATRE ÉCRITURES D'UN GABARIT, ET LEUR TÉMOIN.
+    // Élargir un détecteur sans le mesurer, c'est ouvrir une porte sans
+    // savoir sur quoi. Les quatre formes sont donc jouées sur un texte
+    // inventé, et une cinquième — le mot posé en dur — ne passe pas.
+    const probe = "data-anker={`zz-a-${x}`} data-anker={\"zz-b-\" + x} "
+      + "id={`zz-c-${x}`} id={\"zz-d-\" + x} data-anker=\"zz-e-fest\"";
+    for (const p of ["zz-a-", "zz-b-", "zz-c-", "zz-d-"])
+      expect(gabaritDa(probe, p), `${p} est reconnu comme gabarit`).toBe(true);
+    expect(gabaritDa(probe, "zz-e-"), "une ancre écrite en dur n'est pas un gabarit").toBe(false);
   });
 });
 

@@ -354,6 +354,214 @@ schirme.push({
   }],
 });
 
+// ============================================================
+//  30.09.2026 · P5 (clause 232, F7) — LES QUATRE ÉCRANS DE LA PHASE D.
+//
+//  D5 les a livrés le 30.09 avec leurs ancres et leurs recettes, et son
+//  rapport dit ce qu'il n'a pas fait : « LE REGISTRE DES 191 PAGES N'EST PAS
+//  ÉCRIT … c'est un geste à faire d'un seul mouvement, et pas au milieu d'une
+//  intégration ». C'est ce mouvement-ci.
+//
+//  CE QUI MANQUAIT POUR LES INSCRIRE : une PORTE avec une ancre. Les quatre
+//  écrans avaient leurs ancres à l'intérieur ; l'endroit d'où on les ouvre
+//  n'en avait aucune, et le registre refuse une porte que nulle recette ne
+//  peut viser. Quatre attributs ont été posés pour cela, un par porte —
+//  `menue-oeffnen`, `mobbar-platz`, `ma-tabbar`, `gf-bericht-leser` — et
+//  aucun ne change une structure ni un style.
+//
+//  DEUX ÉCRANS NÉS APRÈS L'ABBILDUNG N'Y SONT PAS, ET C'EST MESURÉ :
+//    · « Entscheidungen » (la file unique) est rendue par le Zahlen-Cockpit
+//      sous l'ancre `chefin-digest`, que le document du 05.09 porte DÉJÀ
+//      parmi ses 469 : l'inscrire ici compterait deux fois la même fonction.
+//    · l'Aufgabe-Panel est monté par `AufgabeSchirm`, un composant qui n'est
+//      qu'un passage — il n'a aucun élément à lui pour porter l'ancre de sa
+//      porte. Lui en donner un voudrait dire encadrer l'écran d'un autre, et
+//      cette hauteur-là ne se mesure pas sans navigateur.
+// ============================================================
+schirme.push({
+  id: "menue",
+  titel: "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file",
+  geboren: "2026-09-30",
+  klausel: "219 (section 4A, règles ① à ⑥), 228 (le rendu), 232 (ancres et recette)",
+  phase: "D · D5 (l'intégration des menus 4A), P3 (la coque), P5 (la porte)",
+  datei: "src/legacy/App.jsx",
+  profile: ["mitarbeiter", "einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > le bouton ☰ de la barre du haut",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["menue-oeffnen"],
+  }],
+  anker: ["menue-ordnung", "menue-ordnung-schalter"],
+  ankerGabarit: [
+    { praefix: "menue-gruppe-", beispiel: "menue-gruppe-PLANUNG", was: "le groupe entier, un par titre du menu ; il porte aussi data-gruppe" },
+    { praefix: "menue-gruppe-kopf-", beispiel: "menue-gruppe-kopf-PLANUNG", was: "le titre du groupe, le geste qui l'ouvre et le referme" },
+    { praefix: "menue-gruppe-pin-", beispiel: "menue-gruppe-pin-PLANUNG", was: "le cadenas du repli VOULU, celui qui survit au rechargement" },
+    { praefix: "menue-gruppe-b-", beispiel: "menue-gruppe-b-PLANUNG", was: "le corps du groupe, visé par aria-controls du titre" },
+    { praefix: "menue-eintrag-", beispiel: "menue-eintrag-plan", was: "une entrée du menu, une par vue ; elle porte aussi data-view" },
+  ],
+  rezepte: [
+    {
+      id: "menue-r1",
+      titel: "Le repli VOULU survit au rechargement, et il n'est pas un accordéon",
+      gesten: ["Ouvrir menue-oeffnen, cliquer menue-gruppe-pin-PLANUNG, recharger la page, puis ouvrir un SECOND groupe par son menue-gruppe-kopf-…"],
+      lesen: ["Après le rechargement menue-gruppe-PLANUNG est TOUJOURS replié (▸) et aria-pressed du cadenas vaut true ; ouvrir un second groupe ne referme pas le premier."],
+    },
+    {
+      id: "menue-r2",
+      titel: "Un chiffre non mesuré se lit « — », jamais zéro",
+      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler le compteur du groupe."],
+      lesen: ["Le compteur porte un tiret gris et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
+    },
+    {
+      id: "menue-r3",
+      titel: "L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré",
+      gesten: ["Au pied du tiroir, basculer menue-ordnung-schalter dans les deux sens."],
+      lesen: ["Éteint, les groupes reprennent l'ordre du code ; allumé sans journal lu, menue-ordnung porte le mot « nicht gemessen » et l'ordre ne bouge pas."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "mobbar",
+  titel: "La barre mobile — quatre entrées et « Mehr », sous 430 px",
+  geboren: "2026-09-30",
+  klausel: "219 (section 4A, règle ⑤), 228 (le rendu au pouce), 232",
+  phase: "D · D5 (l'intégration), P3 (la règle des quatre), P5 (la porte)",
+  datei: "src/legacy/App.jsx",
+  profile: ["mitarbeiter", "einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran, fenêtre réduite sous 430 px",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["mobbar-platz"],
+  }],
+  anker: ["mobbar", "mobbar-mehr"],
+  ankerGabarit: [
+    { praefix: "mobbar-", beispiel: "mobbar-plan", was: "une entrée de la barre, une par vue retenue ; elle porte aussi data-view" },
+  ],
+  rezepte: [
+    {
+      id: "mobbar-r1",
+      titel: "Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
+      gesten: ["Réduire à 375 px, lire mobbar et mobbar-platz, puis élargir à 1280 px."],
+      lesen: ["À 375 px mobbar est collée en bas avec cinq boutons et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
+    },
+    {
+      id: "mobbar-r2",
+      titel: "L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir",
+      gesten: ["À 375 px sur l'écran « Plan », lire l'entrée de la barre qui lui correspond, puis toucher mobbar-mehr."],
+      lesen: ["L'entrée porte aria-current=\"page\" et la classe « on » ; mobbar-mehr ouvre le tiroir complet."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "sakra-mappe",
+  titel: "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",
+  geboren: "2026-09-30",
+  klausel: "219 (section 5, écran 16), 228 (le rendu), 232",
+  phase: "D · D5 (l'écran et ses ancres), P5 (la porte)",
+  datei: "src/components/SakraMappe.jsx",
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Vue Mitarbeiter > onglet « Heute »",
+    sicht: "ma", wirt: "src/legacy/App.jsx", anker: ["ma-tabbar"],
+  }],
+  anker: [
+    "sakra-mappe", "sakra-mappe-kopf", "sakra-mappe-datum", "sakra-mappe-frei",
+    "sakra-mappe-schicht", "sakra-mappe-schicht-kopf", "sakra-mappe-zeit",
+    "sakra-mappe-fakten", "sakra-mappe-treffpunkt", "sakra-mappe-funktion",
+    "sakra-mappe-kunde", "sakra-mappe-anr", "sakra-mappe-kontakt",
+    "sakra-mappe-kontakte-leer", "sakra-mappe-hinweis", "sakra-mappe-hinweise-leer",
+    "sakra-mappe-eigentum-feld", "sakra-mappe-einweisung-stand",
+    "sakra-mappe-einweisung-leer", "sakra-mappe-checkliste-punkt",
+    "sakra-mappe-nachweis-stand", "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
+    "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
+    "sakra-mappe-stumm-zeile",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "sm-r1",
+      titel: "Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »",
+      gesten: ["Ouvrir ma-tabbar > « Heute » en profil Mitarbeiter, un jour où une vacation est planifiée, dont le point de rendez-vous n'est pas renseigné."],
+      lesen: ["sakra-mappe-schicht-kopf nomme le chantier, sakra-mappe-zeit l'heure, sakra-mappe-funktion la fonction, sakra-mappe-kunde le client et sakra-mappe-anr le n° A ; sakra-mappe-treffpunkt porte « nicht angegeben », jamais un tiret."],
+    },
+    {
+      id: "sm-r2",
+      titel: "Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »",
+      gesten: ["Sur la même carte, lire la section Checkliste et le pied de la carte."],
+      lesen: ["sakra-mappe-checkliste-punkt n'affirme aucune liste vide ; chaque section muette porte sa puce dans sakra-mappe-stumm-zeile, avec son data-abschnitt."],
+    },
+    {
+      id: "sm-r3",
+      titel: "Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
+      gesten: ["Ouvrir « Heute » un jour sans vacation, puis avec un plan que l'écran n'a pas lu."],
+      lesen: ["Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "bericht-leser",
+  titel: "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches",
+  geboren: "2026-09-29",
+  klausel: "219 (section 5, les rapports), 228 (le rendu), 232",
+  phase: "D · D3 (le lecteur unique), D5 (l'intégration), P5 (la porte)",
+  datei: "src/modules/koordination/components/BerichtLeser.jsx",
+  profile: ["teamleiter", "chefin", "master"],
+  tueren: [{
+    weg: "GESCHÄFTSFÜHRUNG > Berichte (ou Zahlen-Cockpit) > un rapport de la liste",
+    sicht: "berichte", wirt: "src/modules/koordination/components/GfCockpit.jsx",
+    anker: ["gf-bericht-leser"],
+  }],
+  anker: [
+    "bericht-leser", "bericht-leser-kopf", "bericht-leser-status",
+    "bericht-leser-fakten", "bericht-leser-schicht", "bericht-leser-baustelle",
+    "bericht-leser-kennzahlen", "bericht-leser-text", "bericht-leser-leer",
+    "bericht-leser-anlagen", "bericht-leser-anlage", "bericht-leser-anlage-neu",
+    "bericht-leser-anlage-waehlen", "bericht-leser-anlage-senden",
+    "bericht-leser-anlage-verwerfen", "bericht-leser-anlage-entfernen",
+    "bericht-leser-anlage-entwurf", "bericht-leser-anlage-nachgereicht",
+    "bericht-leser-aufgabe", "bericht-leser-aufgabe-neu", "bericht-leser-aufgabe-wahl",
+    "bericht-leser-aufgabe-zeile", "bericht-leser-aufgabe-verweis",
+    "bericht-leser-aufgabe-unbekannt", "bericht-leser-befehle",
+    "bericht-leser-gelesen", "bericht-leser-accuse", "bericht-leser-bearbeitet",
+    "bericht-leser-fehler", "bericht-leser-schliessen", "bericht-leser-breite",
+  ],
+  ankerGabarit: [
+    { praefix: "bericht-leser-status-", beispiel: "bericht-leser-status-gelesen", was: "le geste d'un état, un par état atteignable depuis celui du rapport" },
+  ],
+  rezepte: [
+    {
+      id: "bl-r1",
+      titel: "Le lecteur prend la page, et « Zurück » ne perd aucun filtre",
+      gesten: ["Depuis gf-bericht-leser, ouvrir un rapport, puis viser bericht-leser-schliessen."],
+      lesen: ["bericht-leser occupe la page ; au retour la liste porte les mêmes filtres et la même position qu'avant."],
+    },
+    {
+      id: "bl-r2",
+      titel: "Une pièce se joint, se relit et se retire — et l'état le dit",
+      gesten: ["Dans bericht-leser-anlagen, viser bericht-leser-anlage-neu, choisir un fichier par bericht-leser-anlage-waehlen, envoyer par bericht-leser-anlage-senden, puis retirer par bericht-leser-anlage-entfernen."],
+      lesen: ["Avant l'envoi la pièce porte bericht-leser-anlage-entwurf ; après, elle porte bericht-leser-anlage-nachgereicht avec sa date ; un refus s'écrit dans bericht-leser-fehler, jamais en silence."],
+    },
+    {
+      id: "bl-r3",
+      titel: "Une tâche née du rapport garde son lien, et un lien mort le DIT",
+      gesten: ["Viser bericht-leser-aufgabe-neu, puis ouvrir bericht-leser-aufgabe-verweis d'une tâche dont la référence n'existe plus."],
+      lesen: ["La tâche paraît en bericht-leser-aufgabe-zeile avec son titre ; une référence perdue rend bericht-leser-aufgabe-unbekannt avec son motif, jamais une ligne vide."],
+    },
+    {
+      id: "bl-r4",
+      titel: "« Gelesen » est un accusé, pas un état inventé",
+      gesten: ["Viser bericht-leser-gelesen sur un rapport jamais lu."],
+      lesen: ["bericht-leser-accuse nomme QUI a accusé réception et QUAND ; bericht-leser-status suit, et rien ne passe à « bearbeitet » sans que quelqu'un l'ait posé."],
+    },
+  ],
+});
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
