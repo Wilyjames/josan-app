@@ -657,6 +657,47 @@ export function istLetzteSchicht(block,tag){
   if(!days.length||!Number.isInteger(d))return false;
   return !days.some((x,i)=>i!==d&&tagHatDaten(block,i));
 }
+// ============================================================
+//  W1 · 29.09.2026 — LA PERSONNE EFFECTIVE D'UNE LIGNE, EN UN SEUL ENDROIT.
+//
+//  Wortlaut (241) : « attention ce n est que les mitarbeiter qui sont sur
+//  abgerechnet als qui doivent recevoir la notification du schicht. En ce
+//  moment ce soit les mitarbeiter qui sont a gemeldet als qui recoivent les
+//  notifications du systeme et c est falsch. »
+//
+//  La regle elle-meme n'est pas neuve : `weekEinsaetze` ecrivait deja
+//  `ab||gm`, `teamHatSakra` (l. 966) la redisait mot pour mot, et
+//  `personDerZelle` (einsatzsteuerung/logic.js, NAMENSFELDER) la redisait une
+//  troisieme fois. Trois copies d'une regle, c'est trois endroits ou la
+//  corriger — et le defaut de la clause 241 vit justement dans un QUATRIEME
+//  chemin (la cloche) qui ne la disait pas du tout.
+//
+//  Cette fonction est donc le SEUL endroit ou « abgerechnet prime sur
+//  gemeldet » est ecrit. Elle est volontairement sans Stammdaten : elle lit
+//  la CELLULE, rien d'autre — ce qui la rend appelable depuis `woche.js`
+//  sans importer `einsatzsteuerung/logic.js` (qui, lui, importe
+//  `weekEinsaetze` : le cycle serait immediat). La resolution par les
+//  Stammdaten — l'homonyme, la fiche disparue — est la couche du dessus :
+//  `effektivePerson` (modules/einsatzsteuerung/personen.js), qui APPELLE
+//  celle-ci et n'en recopie pas la regle.
+//
+//  `quelle` dit d'OU vient la personne, et c'est ce que la cloche doit
+//  savoir : `"abgerechnet"` (quelqu'un a ete substitue), `"gemeldet"`
+//  (« wie gemeldet » — la colonne abgerechnet vide est son placeholder, pas
+//  une absence de personne), `null` (la ligne ne porte personne ce jour-la).
+//  Jamais `""` pour dire « on ne sait pas » : une ligne vide est une ligne
+//  vide, et elle le dit.
+// ============================================================
+/** La personne EFFECTIVE d'une cellule de jour : `{ name, maId, quelle }`.
+ *  `quelle` ∈ "abgerechnet" | "gemeldet" | null. */
+export function effektiveZelle(pd){
+  const z=pd||{};
+  const ab=clean(z.abgerechnet);
+  if(ab)return{name:ab,maId:clean(z.abMaId),quelle:"abgerechnet"};
+  const gm=clean(z.gemeldet);
+  if(gm)return{name:gm,maId:clean(z.maId),quelle:"gemeldet"};
+  return{name:"",maId:"",quelle:null};
+}
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
 // CORRECTION 08.08 (500 scenarios, famille 20) : la garde s'arretait a
 // `if(!week)`. Une semaine SANS blocs — donnee legacy, semaine a peine creee,
@@ -669,13 +710,26 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
     (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
-      const name=ab||gm;if(!name)return;
+      // W1 (29.09.2026) : la regle « abgerechnet prime » n'est plus ecrite
+      // ici — elle est dans `effektiveZelle`, seule. `name` vaut exactement
+      // ce qu'il valait (`ab||gm`) ; ce qui s'AJOUTE, c'est l'identifiant
+      // effectif, que `stornoNotifikationen` lisait deja sous le nom `e.maId`
+      // et que PERSONNE ne posait : la cloche d'une annulation retombait donc
+      // toujours sur la resolution par le nom, donc sur le premier homonyme.
+      const eff=effektiveZelle(pd);
+      const name=eff.name;if(!name)return;
       // CORRECTION 08.08 (S001) : `weekTag` MANQUAIT sur l'Einsatz. La clé d'un
       // Leistungsnachweis est `tag|bloc|jour` — sans le tag de semaine, tout
       // consommateur devait le deviner. abschlussPruefung se rabattait sur
       // `e.tag`, un INDEX DE JOUR : la clé valait « 0|0|0 » au lieu de
       // « KW33|0|0 », et aucun LN déposé n'était jamais retrouvé.
-      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),
+      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,
+        // W1 : l'identifiant de la personne EFFECTIVE (`abMaId` si quelqu'un
+        // est substitue, `maId` sinon) et d'ou il vient. Une semaine ancienne
+        // n'en porte pas : le champ vaut "" et l'appelant retombe sur le nom,
+        // comme partout ailleurs (U0.1). Jamais `null` pour dire « vide ».
+        maId:eff.maId,personQuelle:eff.quelle,
+        funktion:normFunktion(pd.funktion),
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
@@ -1050,7 +1104,9 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
     const pd=(p&&p.perDay&&p.perDay[d])||{};
     if(!isSakraFn(pd.funktion))return false;
     // Le remplaçant prime sur le remplacé : c'est LUI qui sera là.
-    const name=clean(pd.abgerechnet)||clean(pd.gemeldet);
+    // W1 (29.09.2026) : la troisième copie de la règle est retirée — c'est
+    // `effektiveZelle` qui la porte, et elle seule.
+    const name=effektiveZelle(pd).name;
     if(!name||!abs||!datum)return true;      // sans nom ni absences connues, la fonction fait foi
     return !isAbsent(abs,name,datum);
   });

@@ -519,6 +519,11 @@ export const AKTION_LABEL = {
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
+  // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
+  // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
+  // ligne dit laquelle des deux colonnes a fait basculer le destinataire.
+  schicht_empfaenger_geaendert: "Empfänger der Schicht geändert",
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",

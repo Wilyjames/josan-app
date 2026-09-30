@@ -241,6 +241,12 @@ export default {
     "Eine Bemerkung braucht einen Text.": "Une remarque demande un texte.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Aucun fichier lu pour l'instant — il n'y a rien à confirmer.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Aucun fichier lu pour l'instant — rien n'est dit ici du classeur, parce que rien n'a encore été lu.",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Destinataire de la vacation modifié",
+    "Abgerechnet als geändert": "« Facturé comme » modifié",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Quelqu'un d'autre est inscrit en « facturé comme ».",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -8812,6 +8818,12 @@ export default {
     "Eine Bemerkung braucht einen Text.": "A remark needs a text.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "No file read yet — there is nothing to confirm.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "No file read yet — nothing is said here about the workbook, because nothing has been read yet.",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Shift recipient changed",
+    "Abgerechnet als geändert": "“Billed as” changed",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Someone else is entered as “billed as”.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -17371,6 +17383,12 @@ export default {
     "Eine Bemerkung braucht einen Text.": "Bir not bir metin gerektirir.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Henüz hiçbir dosya okunmadı — onaylanacak bir şey yok.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Henüz hiçbir dosya okunmadı — burada dosya hakkında bir şey yazmıyor, çünkü henüz hiçbir şey okunmadı.",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Vardiyanın alıcısı değiştirildi",
+    "Abgerechnet als geändert": "„Şu şekilde faturalandırıldı“ değiştirildi",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "„Şu şekilde faturalandırıldı“ alanına başka biri kaydedilmiş.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -25930,6 +25948,12 @@ export default {
     "Eine Bemerkung braucht einen Text.": "Uwaga wymaga treści.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Nie wczytano jeszcze żadnego pliku — nie ma czego potwierdzać.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Nie wczytano jeszcze żadnego pliku — nie ma tu nic o skoroszycie, bo nic jeszcze nie zostało wczytane.",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Zmieniono odbiorcę zmiany",
+    "Abgerechnet als geändert": "Zmieniono „rozliczany jako“",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Ktoś inny jest wpisany jako „rozliczany jako“.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
@@ -34496,6 +34520,12 @@ export default {
     "Eine Bemerkung braucht einen Text.": "O observație are nevoie de un text.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Niciun fișier citit încă — nu există nimic de confirmat.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Niciun fișier citit încă — aici nu se spune nimic despre registru, pentru că nu s-a citit încă nimic.",
+  // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
+  // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
+  // reçoit celui qu'on retire — un retrait exige son motif autant qu'un refus.
+    "Empfänger der Schicht geändert": "Destinatarul turei a fost schimbat",
+    "Abgerechnet als geändert": "„Facturat ca“ a fost modificat",
+    "Jemand anderes ist als „abgerechnet als“ eingetragen.": "Altcineva este înregistrat ca „facturat ca“.",
   // 29.09.2026 — MISSION C5 : l'intégration de la phase C dans App.jsx et
   // les menus. L'écran Akte (section 5, n°3), l'hôte des quatre panneaux,
   // les trois portes du Baustellen-Postfach, les deux du Schicht-Detail, la
