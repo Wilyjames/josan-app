@@ -823,7 +823,7 @@ if (maDokumentGemountet) {
       {
         id: "mad-r3",
         titel: "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
-        gesten: ["Sur le même écran, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."],
+        gesten: ["Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."],
         lesen: ["Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."],
       },
       {
@@ -840,7 +840,12 @@ if (maDokumentGemountet) {
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
 const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
-const neuIds = new Set(schirme.map((s) => s.id));
+/** Les écrans que CE script écrit SOUS CONDITION. Ils sortent du registre à
+ *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
+ *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
+ *  registre affirmerait une porte qui n'existe plus. */
+const BEDINGTE_IDS = ["ma-dokument"];
+const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
   erzeugtAm: "2026-09-30",
