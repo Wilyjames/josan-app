@@ -5819,3 +5819,17 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    l'appareil sans rien écrire, avant le bouton de téléchargement ; l'aperçu
    HTML ne suffit pas. Précision de 07h56 : une LNW-Vorbereitung déposée
    s'OUVRE dans l'app (en PDF) et se télécharge en PDF.]
+
+« oui mais les noms ne sont pas encore classé..il va falloir une liste de tout les mitarbeiter classée avec leur fonction..c est pas encore le cas » (30.09.2026, Wilfrid, CEO, en réponse à la question : la liste déroulante de la cellule doit-elle ne proposer que les noms qualifiés pour la fonction de la ligne, les autres visibles mais marqués ?)
+
+[→ (259) UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA
+   LISTE DÉROULANTE FILTRE PAR LA FONCTION. Deux temps. ① La maison n'a pas
+   encore de classement fiable : il faut une liste de TOUS les Mitarbeiter
+   avec leurs fonctions, tenue dans les Stammdaten, proposée par le système
+   (Scheine et qualifications, fonctions réellement tenues dans les Schichten
+   passées, import Dispo) et confirmée par l'Einsatzleitung, jamais inventée :
+   un Mitarbeiter sans fonction confirmée est montré comme « nicht
+   eingeordnet », pas classé au hasard. ② Une fois la liste tenue, la cellule
+   du plan propose d'abord les noms qualifiés pour la fonction de la ligne ;
+   les autres restent visibles mais marqués (clause 372, confirmée par le
+   « oui »).]
