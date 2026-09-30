@@ -50,7 +50,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { funktionsName } from "../../../lib/funktionen.js";
+import { funktionsCode, funktionsName } from "../../../lib/funktionen.js";
 import { QUELLE_LABEL, belegSatzMit, funktionslisteBauen, zeilenFiltern } from "../../../lib/funktionsliste.js";
 // Clause 249 : aucune saisie ne refuse lettre par lettre. Le champ garde le
 // texte tapé même quand le magasin renvoie sa valeur (règle du 24.07).
@@ -70,7 +70,11 @@ const belegSatz = (v) => belegSatzMit(v, tt);
 /** Le libellé complet d'un code, pour l'infobulle : « 300 SAS ·
  *  Selbstsicherung ». Le sigle seul ne dit rien à qui arrive. */
 const codeTitel = (code) => {
-  const n = clean(funktionsName(code));
+  // `funktionsName` veut le NUMÉRO, pas l'écriture officielle : elle rend ""
+  // pour « 150 SA » et « Sakra » pour « 150 ». Mesuré au banc ⑤, premier
+  // rendu — sans `funktionsCode`, chaque pastille portait son propre sigle
+  // en guise d'explication, c'est-à-dire rien.
+  const n = clean(funktionsName(funktionsCode(code)));
   return n ? `${code} · ${n}` : String(code);
 };
 
