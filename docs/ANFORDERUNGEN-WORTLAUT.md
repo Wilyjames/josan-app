@@ -6038,3 +6038,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    réel de l'Unterkunft, pour chaque dossier et en bilan, afin que les seuils
    s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
    seuil d'elle-même.]
+
+« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Wilfrid, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
+
+[→ (272) LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La
+   comparaison entre la route tous les jours et une Unterkunft ne compte
+   donc aucun coût de salaire pour les heures de volant : elle reste le
+   carburant (Tankgeld ou indemnité kilométrique) contre l'Unterkunft avec
+   son aller et son retour. Le temps de volant garde sa place comme raison
+   de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
+   le 30.09 (compter le trajet en heures payées) est donc sans objet.]
