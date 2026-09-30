@@ -379,8 +379,19 @@ describe("F2 · UNIT — la recette écrite du concept, mot pour mot", () => {
     expect(d.fahrt.formel).toContain("4000 km × 0,30 €/km");
     expect(d.fahrt.annahmen[0]).toContain("5 Hin- und Rückfahrten");
     expect(d.unterkunft.formel).toContain("4 × 70,00 €");
-    expect(d.ersparnis.formel).toContain("1200,00 € Fahrten − 315,00 € Unterkunft");
+    // WORTLAUT 269 — « lui donner seulement le Tank pour l'aller au début et
+    // le retour à la fin » : le logement garde UN aller-retour (2 × 400 km ×
+    // 0,30 € = 240 €). L'ancienne formule l'oubliait et flattait l'Unterkunft.
+    expect(d.anAbreise.betrag).toBe(240);
+    expect(d.ersparnis.formel).toContain("1200,00 € Fahrten − (315,00 € Unterkunft + 240,00 € Hin- und Rückfahrt) = 645,00 €");
+    expect(d.ersparnis.ersparnisEuro).toBe(645);
     expect(d.dringlichkeit.entscheidenBis).toBe("2026-10-02");
+  });
+
+  it("㉔ bis (Wortlaut 269) : sans nombre de trajets donné, l'homme sans lit fait la route TOUS LES JOURS", () => {
+    const d = entscheidungFuerMitarbeiter({ ...FERN });
+    expect(d.fahrt.annahmen[0], "cinq jours planifiés = cinq allers-retours").toContain("5 Hin- und Rückfahrten");
+    expect(d.fahrt.betrag).toBe(1200);
   });
 
   it("㉕ mission proche d'un jour : pas d'alerte, et le motif est nommé", () => {
