@@ -190,6 +190,16 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
+  // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
+  // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
+  // langues, comme tout ce que le journal montre (K-1676 ①).
+  befund_abgeschlossen: "Befund abgeschlossen",
+  befund_angelegt: "Befund angelegt",
+  befund_aufgabe_getrennt: "Aufgabe vom Befund getrennt",
+  befund_aufgabe_verknuepft: "Aufgabe mit Befund verknüpft",
+  befund_wiedereroeffnet: "Befund wieder eröffnet",
+  befund_zurueckgenommen: "Befund zurückgenommen",
   bericht_erstellt: "Bericht erstellt",
   bericht_geaendert: "Bericht geändert",
   bericht_geloescht: "Bericht gelöscht",
