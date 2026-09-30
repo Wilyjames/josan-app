@@ -1589,7 +1589,11 @@ const _entscheidungen = {
   async kandidatHinzufuegen(daten, akteur) {
     const fehler = kandidatFehler(daten);
     if (fehler) throw new Error(fehler);
-    const alle = await _entscheidungen.kandidatenListe();
+    // 30.09.2026, Gate Sweep D1 : l'état se relit ICI, dans la porte, pour
+    // que le refus du doublon (ci-dessous) soit visiblement posé ENTRE la
+    // relecture et l'écriture — un second clic trouve le candidat déjà là.
+    const roh = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+    const alle = Array.isArray(roh.kandidaten) ? roh.kandidaten : [];
     const doppelt = alle.find((k) => k && !k.entfernt
       && gleicherName(k.baustelle, daten.baustelle)
       && gleicherName(k.mitarbeiterName, daten.mitarbeiterName)
@@ -1619,7 +1623,10 @@ const _entscheidungen = {
   // @rueckweg kandidatHinzufuegen
   async kandidatEntfernen({ id, grund, akteur = null } = {}) {
     if (!clean(grund)) throw new Error("Ein Entfernen braucht einen Grund.");
-    const alle = await _entscheidungen.kandidatenListe();
+    // 30.09.2026, Gate Sweep D1 : même relecture dans la porte ; le second
+    // clic trouve `entfernt` déjà posé et se fait refuser ci-dessous.
+    const roh = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+    const alle = Array.isArray(roh.kandidaten) ? roh.kandidaten : [];
     const k = alle.find((x) => x && x.id === id);
     if (!k) throw new Error("Kandidat nicht gefunden.");
     if (k.entfernt) throw new Error("Dieser Kandidat wurde bereits entfernt.");
