@@ -117,6 +117,8 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  rien — ses deux gestes sortent et repassent par la porte de la saisie
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 import AssistentPanel from "../modules/einsatzsteuerung/components/AssistentPanel.jsx";
+// 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -263,7 +265,8 @@ import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorscha
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
 // se lirait ici comme une fonction de ce fichier.
-import { hinweisSetzen as zusatzHinweisSetzen } from "../modules/einsatzsteuerung/zusatz.js";
+import { hinweisSetzen as zusatzHinweisSetzen,
+  EIGENTUM_LABEL, kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
 // n°64 : le Treffpunkt est un champ libre — parfois une adresse, parfois un
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
@@ -6988,6 +6991,38 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         baustelle:(b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—",
         vorlage:(nNeu&&nNeu.vorlage)||null,
         positionen:((nNeu&&nNeu.material)||[]).length}}).catch(()=>{});};
+  // ============================================================
+  //  30.09.2026 · Wortlaut 254 — À QUI EST LA MASSNAHME DE CE CHANTIER.
+  //
+  //  « le eigentum du maßnahme se lit egalement dans le panel du baustelle
+  //  (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de
+  //  josan ou si c est d une fremdfirma...tu prend tout ces infos la bas ».
+  //
+  //  LA SERRURE DU MOIS SE LIT SUR UN JOUR, et cette marque est du KASTEN :
+  //  on juge sur le PREMIER JOUR ACTIF, celui que la personne a sous les yeux
+  //  quand elle ouvre le panneau — jamais le lundi par défaut, qui ouvrirait
+  //  un mois clos par la porte de derrière (la leçon de `setNachweis`). Un
+  //  Kasten sans jour actif n'engage aucune paie : rien ne le ferme.
+  //
+  //  LE COMPOSANT N'ÉCRIT PAS. Il rend la marque neuve (ou `null` quand elle
+  //  redevient inconnue) ; c'est cette porte-ci qui la pose et qui la trace.
+  const setKastenEigentum=(bi,d,eNeu)=>{
+    if(d!=null&&monatSperrt(d))return;
+    if(nurLesen)return;
+    const b=week.blocks[bi];if(!b)return;
+    const vorher=kastenEigentumNormalisieren(b.eigentum);
+    const nachher=kastenEigentumNormalisieren(eNeu);
+    mut(w=>{if(nachher)w.blocks[bi].eigentum=nachher;else delete w.blocks[bi].eigentum;});
+    // Le mot de la marque, en allemand comme tout le Verlauf ; une marque
+    // absente se DIT « unbekannt » et ne se déguise pas en « Josan ».
+    const wort=(e)=>(e&&e.massnahme?EIGENTUM_LABEL[e.massnahme]:EIGENTUM_LABEL.unbekannt)
+      +(e&&e.firma?" · "+e.firma:"");
+    logEreignis({domaene:"plan",aktion:"plan_eigentum_geaendert",ref:week.tag,
+      vorher:wort(vorher),nachher:wort(nachher),
+      details:{woche:week.tag,block:bi,
+        baustelle:(b.titles&&b.titles.find(Boolean))||"—",
+        massnahme:(nachher&&nachher.massnahme)||null,
+        firma:(nachher&&nachher.firma)||null}}).catch(()=>{});};
   // La LETTRE du gabarit d'une personne. `pi` est la position dans
   // `block.pers` — la place dans le magasin, jamais la place à l'écran : les
   // rabattre l'une sur l'autre poserait la lettre d'une personne sur la ligne
@@ -7607,6 +7642,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return<span className="wchip red k2-rechnr-doppelt"
             title={tt("Dieselbe Rechnung liegt auch auf:")+" "+andere.join(", ")}>
             ⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {andere.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>;})()}</div>
+      {/* 30.09.2026 · Wortlaut 254 — À QUI EST LA MASSNAHME DE CE CHANTIER.
+          Un chantier de trois semaines demandait quinze gestes au Schicht-
+          Detail, et un seul jour oublié laissait la Checkliste sans section.
+          Le Kasten porte donc la marque pour TOUS ses jours ; un jour que le
+          Schicht-Detail tranche autrement garde la sienne (`tagEigentum`).
+          La serrure du mois se lit sur le premier jour actif du Kasten. */}
+      {(()=>{const dEig=act.length?act[0]:null;
+        const zu=nurLesen||(dEig!=null&&tagGesperrt(dEig));
+        return<div className="k2-strip" style={{alignItems:"flex-start"}}><span className="k2-ic">🏗</span>
+          <BaustelleEigentum eigentum={b.eigentum||null} nurLesen={zu}
+            onChange={zu?undefined:(eNeu)=>setKastenEigentum(bi,dEig,eNeu)}/></div>;})()}
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
       <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
       {/* Material-QR ↔ Wochenplanung : matériel actuellement SORTI sur cette

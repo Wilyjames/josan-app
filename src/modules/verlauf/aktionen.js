@@ -488,6 +488,10 @@ export const AKTION_LABEL = {
   // semaine. Quatre codes, et chacun nomme un fait entre DEUX personnes :
   // deux saisies réunies, une réponse à un conflit, un Kasten pris en main,
   // le même relâché. Aucun ne se pose au fil de la frappe.
+  // 30.09.2026 · Wortlaut 254 — à qui est la Maßnahme de ce chantier. Le
+  // Kasten porte la marque pour tous ses jours, et la Checkliste choisit sa
+  // section avec. Une marque qui bascule change un document : elle se trace.
+  plan_eigentum_geaendert: "Eigentum der Maßnahme geändert",
   plan_kasten_freigegeben: "Kasten wieder freigegeben",
   plan_kasten_uebernommen: "Kasten zur Planung übernommen",
   plan_konflikt_geloest: "Planungskonflikt gelöst",

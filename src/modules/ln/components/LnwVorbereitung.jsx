@@ -40,6 +40,8 @@ import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
 import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS } from "../../../lib/lnw.js";
+// Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js";
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 
 export default function LnwVorbereitung({
@@ -76,7 +78,39 @@ export default function LnwVorbereitung({
   }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
     sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
 
-  const empfaenger = useMemo(() => lnwEmpfaenger({ sakra, verantwortlich }), [sakra, verantwortlich]);
+  // ============================================================
+  //  30.09.2026 · Wortlaut 255 — LE NACHWEIS PART À LA SAKRA DE LA SCHICHT.
+  //
+  //  LE TROU MESURÉ (P5, tip f76324ae) : `LnwTab` monte cet écran SANS `sakra`
+  //  ni `verantwortlich`. `lnwEmpfaenger({sakra:"",verantwortlich:""})` rend
+  //  donc toujours le refus « kein_empfaenger », et « An den Sakra senden »
+  //  n'est jamais parti — sur un écran qui affiche pourtant l'équipe entière.
+  //  Un hôte qui oublie une prop ne doit pas éteindre un geste en silence.
+  //
+  //  LA RÈGLE, ET UNE SEULE : celle du LN, `dokumentEmpfaenger` (teilen.js),
+  //  qui lit `sakrasDesTeams` Schicht par Schicht — les Sakras répondent (SA,
+  //  HSA, BÜP, HBÜP, n°94), et une Schicht sans Sakra fait répondre son
+  //  équipe. Elle n'est pas réécrite ici ; elle est appelée.
+  //
+  //  L'ORDRE DE CONSULTATION. Une responsabilité NOMMÉE par l'hôte prime
+  //  (c'est un geste humain) ; sinon les Einsätze du document décident. Un
+  //  document sans une seule personne garde le refus nommé : « jamais
+  //  kein_empfaenger quand la Schicht a des personnes » — et toujours quand
+  //  elle n'en a aucune.
+  // ============================================================
+  const empfaenger = useMemo(() => {
+    const benannt = lnwEmpfaenger({ sakra, verantwortlich });
+    if (!benannt.refus) return benannt;
+    const leute = dokumentEmpfaenger(einsaetze, stammdaten);
+    if (!leute.length) return benannt;
+    const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA);
+    const genommen = sakras.length ? sakras : leute;
+    return {
+      ziele: genommen.map((p) => p.name),
+      quelle: sakras.length ? "sakra" : "team",
+      refus: null,
+    };
+  }, [sakra, verantwortlich, einsaetze, stammdaten]);
 
   const melde = (r) => {
     if (r && r.refus) {
@@ -131,7 +165,21 @@ export default function LnwVorbereitung({
         <h3 className="lnwv-titel">{tt("LNW-Vorbereitung")}</h3>
         <div className="lnwv-meta">
           <span>{clean(kundeName) || tt("zu ergänzen")}</span>
-          {kunde && kunde.lnwTyp && <span className="wchip blue">{tt(LNW_TYP_LABEL[kunde.lnwTyp])}</span>}
+          {/* 30.09.2026 · Wortlaut 257 — LE GABARIT, ET D'OÙ IL VIENT.
+              Un gabarit DÉDUIT du nom du Kunde ne se montre pas comme un
+              réglage : la pastille le dit (« aus dem Kundennamen »), et le
+              titre nomme la règle. Sans cela, personne ne saurait qu'il n'y
+              a pas de fiche derrière — et le jour où la déduction se trompe,
+              on chercherait le réglage qui n'existe pas. */}
+          {kunde && kunde.lnwTyp &&
+            <span className={"wchip " + (entscheidung.typQuelle === "name" ? "amber" : "blue")}
+              data-anker="lnwv.vorlage" data-quelle={entscheidung.typQuelle || ""}
+              title={entscheidung.typQuelle === "name"
+                ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
+                : tt("Vorlage in den Kundenstammdaten gewählt")}>
+              {tt(LNW_TYP_LABEL[kunde.lnwTyp])}
+              {entscheidung.typQuelle === "name" && <> · {tt("aus dem Kundennamen")}</>}
+            </span>}
           {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
         </div>
         {onSchliessen &&
@@ -149,7 +197,11 @@ export default function LnwVorbereitung({
       {entscheidung.refus &&
         <div className="lnwv-warn" data-testid="lnwv-kunde-offen">
           <b>{tt(entscheidung.refus.text)}</b>
-          <span>{tt("Der Name eines Kunden entscheidet nichts. Solange der Typ nicht gewählt ist, entsteht kein Nachweis.")}</span>
+          {/* 30.09.2026 · Wortlaut 257 — la phrase d'avant disait l'inverse de
+              la règle d'aujourd'hui (« Der Name eines Kunden entscheidet
+              nichts »). Le nom décide, pour InfraGO, FWD et FSG ; quand il ne
+              dit rien, on choisit parmi CES TROIS gabarits et eux seuls. */}
+          <span>{tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")}</span>
           <div className="lnwv-tags">
             {entscheidung.wahl.map((t) => <span key={t} className="lnwv-tag">{tt(LNW_TYP_LABEL[t])}</span>)}
           </div>
@@ -166,7 +218,12 @@ export default function LnwVorbereitung({
           : <span>
             {empfaenger.ziele.join(", ")}
             <span className="lnwv-quelle">
-              {empfaenger.quelle === "sakra" ? tt("Sakra der Schicht") : tt("benannte Verantwortung")}
+              {/* Wortlaut 255 : trois provenances, et chacune se dit. Une
+                  équipe entière prévenue parce que la Schicht n'a pas de
+                  Sakra n'est pas la même chose qu'une Sakra désignée. */}
+              {empfaenger.quelle === "sakra" ? tt("Sakra der Schicht")
+                : empfaenger.quelle === "team" ? tt("Team der Schicht — keine Sakra eingeplant")
+                  : tt("benannte Verantwortung")}
             </span>
           </span>}
       </div>

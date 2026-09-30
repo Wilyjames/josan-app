@@ -14,6 +14,14 @@ import { istAtws, boxenZahl } from "./atws.js";
 // MEME `lnwTagNormalisieren`, et `nachweisNormalisieren` est la porte unique du
 // niveau Kasten (cle `n` du bloc compact).
 import { nachweisNormalisieren, lnwTagNormalisieren, buchstabeVon } from "./nachweis.js";
+// 30.09.2026 · Wortlaut 254 — LA MARQUE « EIGENTUM DER MASSNAHME » DU KASTEN.
+// Meme doctrine que `nachweisNormalisieren` : la regle vit ailleurs (la fenetre
+// voisine l'a posee dans `modules/einsatzsteuerung/zusatz.js`, et `checkliste.js`
+// la lit deja de la), elle est CITEE et jamais recopiee. Deux normalisations du
+// meme champ auraient diverge au premier mot ajoute — c'est l'histoire que ce
+// fichier raconte lui-meme a propos du Zusatz. `zusatz.js` n'importe rien de
+// `woche.js` (son en-tete le promet) : aucun cycle.
+import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
@@ -477,7 +485,15 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // quelque chose après normalisation — une semaine sans Nachweis garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
     // sans rien perdre. Même invariant d'aller-retour que `sid`, `boxen` et `z`.
-    ...(nachweisNormalisieren(b.nachweis)?{n:nachweisNormalisieren(b.nachweis)}:{})}))};}
+    ...(nachweisNormalisieren(b.nachweis)?{n:nachweisNormalisieren(b.nachweis)}:{}),
+    // Wortlaut 254 — L'EIGENTUM DU KASTEN, clé `e`, à côté de `n`.
+    //
+    // Même invariant d'aller-retour que `n` : la clé n'est POSÉE que lorsqu'il
+    // reste quelque chose après normalisation. Un Kasten sans marque garde
+    // exactement le volume qu'il avait, et une semaine ancienne se relit sans
+    // rien perdre ni rien gagner — surtout pas un « Josan » par habitude, que
+    // personne n'a posé (« un inconnu ne se montre pas comme un fait », n°450).
+    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -564,7 +580,11 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu
     // ergänzen » — jamais un gabarit ni un Kunde supposés.
-    ...(nachweisNormalisieren(b.n)?{nachweis:nachweisNormalisieren(b.n)}:{})}))};}
+    ...(nachweisNormalisieren(b.n)?{nachweis:nachweisNormalisieren(b.n)}:{}),
+    // Wortlaut 254 : la marque du Kasten n'est RESTITUÉE que si elle a été
+    // enregistrée. Un Kasten ancien n'a donc pas de champ `eigentum` du tout,
+    // et la Checkliste le lit « unbekannt » — jamais une propriété supposée.
+    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.

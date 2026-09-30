@@ -65,6 +65,11 @@ export default function KontrolleVorbereiten({
   qualifikationen = null, freigabe = null,
   akteur = "", darfSchreiben = false,
   onVorbereiten, onHerunterladen, onExport, onDrucken,
+  // 30.09.2026 · Wortlaut 258 — « ca doi etre pouvoir visible avant de
+  // tellecharger » « en pdf ». Elle descend sans être lue ici : c'est
+  // `DokumentAnsicht` qui porte le bouton « PDF ansehen », et l'hôte
+  // (PhaseCSchirme) fabrique EXACTEMENT la pièce qui se télécharge.
+  onAnsehen,
   // 30.09.2026 · P5 (Wortlaut 251) — L'ENVOI DANS L'APP PASSE PAR CET ÉCRAN.
   // Ces trois-là descendent sans être lus ici : c'est `DokumentAnsicht` qui
   // porte le geste, et son droit vient du domaine « dokument-senden », pas
@@ -327,6 +332,7 @@ export default function KontrolleVorbereiten({
             akteur={akteur}
             onVersion={onVersion}
             onExport={onExport}
+            onAnsehen={onAnsehen}
             onDrucken={onDrucken}
             onAppSenden={onAppSenden}
             onTeilen={onTeilen}

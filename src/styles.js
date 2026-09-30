@@ -9575,11 +9575,27 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       derriere lui) et il respecte les zones sures du telephone. Le
       rembourrage s AJOUTE a la hauteur sans border-box : les deux boites
       le portent deja, on ne le defait pas. -- */
+/* -- 30.09.2026 · LE REMBOURRAGE DU HAUT APPARTIENT AU CONTENU, PAS AU VOILE.
+      DEFAUT MESURE AU NAVIGATEUR (Nachtrag du 30.09, 08h12) : le voile
+      portait 24 px de padding-top, et l en-tete collant (.ckl-kopf, .kvb-kopf,
+      .akt-kopf, .dka-kopf : sticky, top 0) se fixait A 24 PX du bord. Le
+      contenu defilait alors dans la bande laissee au-dessus de lui : des
+      lignes de la Checkliste passaient A NU sur le voile, au-dessus de leur
+      propre en-tete.
+      LA CAUSE : le voile EST le conteneur de defilement, et `top: 0` se lit
+      par rapport a sa zone visible. Tant que le rembourrage est SUR LE VOILE,
+      il ne defile pas et l en-tete ne peut pas monter plus haut que lui.
+      LE REMEDE : le haut du voile vaut la zone sure et rien de plus ; l espace
+      passe au PANNEAU (`margin-top`), donc il defile avec le contenu et
+      l en-tete se colle au bord. Les trois autres cotes ne bougent pas :
+      eux n ont jamais gene personne, et un voile sans marge laterale collerait
+      la carte au bord de l ecran. -- */
 .phc-voile{overscroll-behavior:contain;
- padding-top:calc(var(--sp-5) + var(--sicher-oben));
+ padding-top:var(--sicher-oben);
  padding-bottom:calc(var(--sp-5) + var(--sicher-unten));
  padding-left:calc(var(--sp-3) + var(--sicher-links));
  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+.phc-voile>.phc-panel{margin-top:var(--sp-5)}
 /* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
         sont ici, apres toutes ses regles de bureau. ---- */
 @media(max-width:430px){
@@ -9621,10 +9637,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .lnw-wahl>.inp{max-width:100%}
  /* Le voile serre ses marges : au telephone, chaque pixel de largeur
     appartient au contenu, zones sures comprises. */
- .phc-voile{padding-top:calc(var(--sp-2) + var(--sicher-oben));
+ /* Meme regle qu au bureau : le haut appartient au contenu, sinon l en-tete
+    collant se fixe sous une bande dans laquelle le contenu defile. */
+ .phc-voile{padding-top:var(--sicher-oben);
   padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
   padding-left:calc(var(--sp-2) + var(--sicher-links));
   padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-voile>.phc-panel{margin-top:var(--sp-2)}
  .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
 }
 /* ---- fin ANKER-P2-PHASEC ---- */

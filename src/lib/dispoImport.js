@@ -47,6 +47,8 @@
 import { clean, isX } from "./format.js";
 import { isoDay, revDate, weekTagFor } from "./dates.js";
 import { emptyBlock, zusatzNormalisieren } from "./woche.js";
+// Wortlaut 254 : la marque du Kasten a UNE règle, celle de `zusatz.js`.
+import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
 import { funktionsCode, funktionenTeilen, normFunktion } from "./funktionen.js";
 
 // ------------------------------------------------------------
@@ -973,6 +975,14 @@ function blockFusionieren(ziel, quelle) {
     if (bekannt.has(s)) continue;
     bekannt.add(s);
     ziel.pers.push(JSON.parse(JSON.stringify(p)));
+  }
+  // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten
+  // suit la règle des champs de base : une marque DÉJÀ posée ne bouge pas, une
+  // case vide prend celle de l'import. La Dispo ne la pose jamais elle-même ;
+  // ce chemin existe pour qu'une fusion ne l'efface pas le jour où elle le fera.
+  if (!kastenEigentumNormalisieren(ziel.eigentum)) {
+    const eig = kastenEigentumNormalisieren(quelle && quelle.eigentum);
+    if (eig) ziel.eigentum = eig; else delete ziel.eigentum;
   }
   const matSchluessel = (m) => `${m && m.tag}|${clean(m && m.name)}|${clean(m && m.menge)}|${clean(m && m.einheit)}`;
   const matBekannt = new Set((ziel.mat || []).map(matSchluessel));

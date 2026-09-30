@@ -47,7 +47,8 @@ import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../..
 import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
-import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
+// Wortlaut 258 : `pdfAnsehen` rend LE fichier à l'appareil, sans rien écrire.
+import { pdfTeilen, pdfHerunterladen, pdfAnsehen, linkOeffnen } from "../../lib/dokument/geraet.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -464,6 +465,27 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     await pdfHerunterladen(datei);
     return { plan };
   };
+  // ============================================================
+  //  30.09.2026 · WORTLAUT 258 — LE PDF SE VOIT AVANT DE DESCENDRE.
+  //
+  //  « ca doi etre pouvoir visible avant de tellecharger » « en pdf ». Le
+  //  panneau montrait un aperçu HTML ; Wilfrid demande LE fichier, celui qui
+  //  part. Le geste fabrique donc exactement la même pièce que
+  //  `herunterladenGeste` — MÊME `pdfErzeugen`, même gabarit, même plan — et
+  //  la rend à l'appareil sans rien écrire (`pdfAnsehen`, geraet.js).
+  //
+  //  ET C'EST LA PIÈCE VUE QUI DESCEND. `pdfAnsehen` rend `herunterladen()` :
+  //  le panneau ne refabrique pas la pièce après l'avoir montrée. jsPDF DATE
+  //  chaque tirage — deux fabrications donnent deux fichiers différents, et
+  //  « le PDF vu = le PDF téléchargé, octet pour octet » deviendrait faux.
+  // ============================================================
+  const ansehenGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok, gab);
+    return { ...(await pdfAnsehen(datei)), plan };
+  };
   const druckenGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -572,6 +594,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            ouvrir une version en créait une nouvelle, à chaque clic. */
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
+        /* Wortlaut 258 : on VOIT le PDF avant de le descendre. */
+        onAnsehen={ansehenGeste}
         onHerunterladen={herunterladenGeste}
         onDrucken={druckenGeste}
         onTeilen={teilenGeste}
@@ -690,6 +714,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined}
         aktuellesDokument={kontrollDokument}
         kette={kontrollKette}
+        /* Wortlaut 258 : le Kontrollbogen aussi se VOIT en PDF avant de
+           descendre — c'est le même geste et la même pièce. */
+        onAnsehen={ansehenGeste}
         onHerunterladen={herunterladenGeste}
         onDrucken={druckenGeste}
         onExport={exportGeste}

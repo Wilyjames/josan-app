@@ -5,15 +5,35 @@
 //
 //  CE QUE CE FICHIER DÉCIDE, ET CE QU'IL REFUSE DE DÉCIDER.
 //
-//  Le concept l'écrit mot pour mot : « Un Kunde non réglé produit une alerte
-//  de choix, jamais une supposition fondée sur son nom. » C'est la règle
-//  entière de ce fichier. « InfraGo » figure dans `KUNDEN_STANDARD` depuis
-//  toujours (`lib/stammdaten.js`) et l'un des deux modèles s'appelle InfraGO :
-//  il serait donc d'une facilité redoutable de conclure « ce Kunde s'appelle
-//  InfraGo, donc son LNW est un InfraGO ». Ce serait déduire un ENGAGEMENT
-//  CONTRACTUEL d'une chaîne de caractères saisie à la main dans un classeur.
-//  `kundeEntscheidung` rend donc un refus NOMMÉ tant qu'un humain n'a pas
-//  choisi, et aucune fonction d'ici ne lit le nom pour en tirer un type.
+//  ============================================================
+//  RENVERSÉ LE 30.09.2026 PAR LE WORTLAUT 257 — ET LA RÈGLE D'AVANT RESTE
+//  ÉCRITE, POUR QU'ON SACHE CE QUI A CHANGÉ ET POURQUOI.
+//
+//  LA RÈGLE D'AVANT (concept du 28.09, mot pour mot) : « Un Kunde non réglé
+//  produit une alerte de choix, jamais une supposition fondée sur son nom. »
+//  Le motif était bon : « InfraGo » figure dans `KUNDEN_STANDARD` depuis
+//  toujours (`lib/stammdaten.js`) et l'un des deux modèles s'appelle InfraGO ;
+//  conclure « ce Kunde s'appelle InfraGo, donc son LNW est un InfraGO »
+//  revenait à déduire un ENGAGEMENT CONTRACTUEL d'une chaîne saisie à la main.
+//
+//  LA RÈGLE D'AUJOURD'HUI (Wilfrid, 30.09, 07h54, clause 257) : « Un chantier
+//  InfraGO produit le Leistungsnachweis InfraGO, un chantier FWD le
+//  Leistungsnachweis FWD, un chantier FSG le Leistungsnachweis FSG […] Le nom
+//  du Kunde décide donc du gabarit, ce qui remplace la règle inverse écrite
+//  dans kunden.js. » Le Wortlaut fait foi : la déduction existe.
+//
+//  CE QUI N'A PAS CHANGÉ, ET CE QUI LE TIENT :
+//   · la déduction est SÉPARÉE (`lnwTypFuerKunde`) et se DIT (`herkunft:
+//     "name"`) : l'écran montre d'où vient le gabarit, il ne le présente
+//     jamais comme un réglage que quelqu'un aurait fait ;
+//   · un réglage HUMAIN (`kunde.lnwTyp`) prime toujours sur le nom — une
+//     fiche réglée n'est pas rouverte par une ressemblance de chaîne ;
+//   · le nom se reconnaît par ÉGALITÉ NORMALISÉE ou par un mot entier de la
+//     liste, jamais par ressemblance floue : « InfraGo Bau Süd » désigne bien
+//     InfraGO, « Infragosch GmbH » non ;
+//   · un nom qui ne dit rien rend `null` — et `null` n'est pas un type :
+//     l'humain choisit, parmi LES TROIS gabarits et eux seuls (257).
+//  ============================================================
 //
 //  ============================================================
 //  LA TABLE DES CODES DE RÔLE : TROIS DEGRÉS, PAS DEUX.
@@ -83,6 +103,75 @@ export const LNW_TYP_LABEL = {
  *  et n'autorisent aucun tirage automatique. */
 export const LNW_TYPEN_MIT_MUSTER = [LNW_FWD, LNW_FSG, LNW_INFRAGO];
 export const istMusterTyp = (t) => LNW_TYPEN_MIT_MUSTER.includes(txt(t));
+
+// ------------------------------------------------------------
+//  30.09.2026 · WORTLAUT 257 — LE NOM DU KUNDE DÉSIGNE SON GABARIT.
+//
+//  Les mots qui désignent chacun des trois. Ils sont ÉCRITS ici, un par un,
+//  et non devinés par une distance entre chaînes : une liste se lit, se
+//  discute et s'allonge d'un geste ; une heuristique, personne ne sait ce
+//  qu'elle range où. Le jour où un quatrième donneur d'ordre arrive, c'est
+//  une ligne à ajouter, pas un seuil à régler.
+//
+//  « FSG » AVANT « FWD » N'EST PAS UN HASARD : FSG emprunte le formulaire du
+//  FWD (`VORDRUCK_VON`), et son nom complet cite souvent les deux. Le mot le
+//  plus spécifique gagne, sinon un « FSG GmbH (Fahrwegdienste) » sortirait au
+//  nom du FWD — le client verrait le nom d'une autre société sur sa feuille.
+// ------------------------------------------------------------
+const LNW_NAMENS_MARKEN = Object.freeze([
+  [LNW_FSG, ["FSG"]],
+  [LNW_INFRAGO, ["INFRAGO", "INFRAGO BAU", "DB INFRAGO"]],
+  [LNW_FWD, ["FWD", "FAHRWEGDIENST", "FAHRWEGDIENSTE"]],
+]);
+
+/** Les mots d'un nom, sans ponctuation : « InfraGo Bau Süd » → trois mots.
+ *  Un mot ENTIER, jamais un morceau : « Infragosch » ne contient pas le mot
+ *  « InfraGO », et la ressemblance de chaîne ne décide de rien ici. */
+const worte = (name) => gross(name).split(/[^A-ZÄÖÜß0-9]+/u).filter(Boolean);
+
+/**
+ *  LE GABARIT QUE LE NOM DU KUNDE DÉSIGNE — ou `null`.
+ *
+ *  Wortlaut 257 : « Un chantier InfraGO produit le Leistungsnachweis InfraGO,
+ *  un chantier FWD le Leistungsnachweis FWD, un chantier FSG le
+ *  Leistungsnachweis FSG […] Pour tout autre Kunde, le planificateur choisit
+ *  parmi ces trois gabarits. »
+ *
+ *  Rend `{ typ, herkunft, kunde }` :
+ *   · `typ` — l'un des TROIS gabarits, ou `null` quand le nom ne dit rien.
+ *     `null` n'est pas un type : c'est « l'humain choisit », et l'écran le
+ *     montre comme une question, jamais comme une valeur (n°450).
+ *   · `herkunft` — `"kunde"` quand un humain l'a réglé dans la fiche (il
+ *     prime), `"name"` quand c'est le nom qui l'a désigné, `null` sinon.
+ *
+ *  Fonction PURE : ni horloge, ni magasin. `sd` sert seulement à retrouver la
+ *  fiche du nom ; un appel sans `sd` juge le nom seul, et c'est voulu — le
+ *  panneau de S1 n'a pas toujours les Stammdaten sous la main.
+ */
+export function lnwTypFuerKunde(kunde, sd = null) {
+  // Le Kunde arrive soit comme fiche (un objet des Stammdaten), soit comme
+  // nom. Les deux se lisent ici, pour qu'aucun appelant n'ait à choisir.
+  const alsObjekt = kunde && typeof kunde === "object" ? kunde : null;
+  const name = txt(alsObjekt ? alsObjekt.name : kunde);
+  const fiche = alsObjekt || (sd ? kundeFuer(sd, name) : null);
+  // ① LE RÉGLAGE HUMAIN PRIME. Une fiche réglée ne se rouvre pas par une
+  //    ressemblance de nom — c'est la seule part de la règle d'avant qui
+  //    devait survivre au renversement.
+  const geregelt = txt(fiche && fiche.lnwTyp);
+  if (istMusterTyp(geregelt)) return { typ: geregelt, herkunft: "kunde", kunde: fiche };
+  // ② LE NOM. Un mot entier de la liste, le plus spécifique d'abord.
+  const w = new Set(worte(name));
+  if (w.size) {
+    for (const [typ, marken] of LNW_NAMENS_MARKEN) {
+      for (const m of marken) {
+        const teile = m.split(" ");
+        if (teile.every((t) => w.has(t))) return { typ, herkunft: "name", kunde: fiche };
+      }
+    }
+  }
+  // ③ RIEN. L'humain choisit parmi les trois, et l'écran dit qu'il choisit.
+  return { typ: null, herkunft: null, kunde: fiche };
+}
 
 /** LE GABARIT DONT UN TYPE EMPRUNTE LE FORMULAIRE. FSG n'est pas un imprimé à
  *  part : c'est le `Tagesnachweis/-Protokoll Personal` du FWD, avec « FSG
@@ -340,21 +429,44 @@ export function kundeFuer(sd, name) {
  */
 export function kundeEntscheidung(sd, name) {
   const n = txt(name);
-  if (!n) return { geregelt: false, kunde: null, wahl: LNW_TYPEN.slice(), refus: refusKunde("kein_kunde") };
+  // 30.09.2026 · Wortlaut 257 — LE CHOIX N'EST PLUS QUE DE TROIS. « plus de
+  // type « andere » ni « manuell » à choisir ». `LNW_TYPEN` reste à cinq : il
+  // dit ce qu'une fiche ancienne peut PORTER, et une fiche réglée « andere »
+  // se relit telle quelle. Ce qu'on PROPOSE, lui, se réduit aux trois
+  // gabarits que la maison sait composer — proposer un type sans imprimé,
+  // c'est offrir un geste qu'on refusera ensuite.
+  const wahl = LNW_TYPEN_MIT_MUSTER.slice();
+  if (!n) return { geregelt: false, kunde: null, wahl, typQuelle: null, refus: refusKunde("kein_kunde") };
   const k = kundeFuer(sd, n);
+  // 257 : le nom du Kunde DÉSIGNE son gabarit quand personne ne l'a réglé.
+  // La décision dit d'où elle vient (`typQuelle`), pour que l'écran montre
+  // une déduction comme une déduction et un réglage comme un réglage.
+  const abgeleitet = lnwTypFuerKunde(k || n, sd);
   if (!k || !k.lnwTyp) {
+    if (abgeleitet.typ) {
+      // La fiche rendue PORTE le gabarit déduit, pour que `lnwVorbereiten` et
+      // `rollenCodeFuer` n'aient pas deux chemins à connaître. Elle passe par
+      // `normKunde`, donc `rollenCodes` vaut `null` — « on n'a jamais
+      // regardé » —, jamais `{}` : le nom désigne un imprimé, il ne remplit
+      // pas la table des codes de rôle, et rien ici ne fait semblant.
+      // `typQuelle: "name"` est ce que l'écran lit pour dire d'où ça vient.
+      return {
+        geregelt: true, kunde: normKunde({ ...(k || {}), name: n, lnwTyp: abgeleitet.typ }),
+        wahl, lnwTyp: abgeleitet.typ, typQuelle: "name", refus: null,
+      };
+    }
     return {
-      geregelt: false, kunde: k, wahl: LNW_TYPEN.slice(),
+      geregelt: false, kunde: k, wahl, typQuelle: null,
       refus: refusKunde("kunde_nicht_geregelt", { kunde: n }),
     };
   }
   if (!istMusterTyp(k.lnwTyp)) {
     return {
-      geregelt: true, kunde: k, wahl: LNW_TYPEN.slice(),
+      geregelt: true, kunde: k, wahl, lnwTyp: k.lnwTyp, typQuelle: "kunde",
       refus: refusKunde("kein_muster", { kunde: n, lnwTyp: k.lnwTyp }),
     };
   }
-  return { geregelt: true, kunde: k, wahl: LNW_TYPEN.slice(), refus: null };
+  return { geregelt: true, kunde: k, wahl, lnwTyp: k.lnwTyp, typQuelle: "kunde", refus: null };
 }
 
 // ------------------------------------------------------------
