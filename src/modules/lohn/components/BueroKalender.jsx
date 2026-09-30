@@ -61,7 +61,9 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { sGet } from "../../../lib/storage.js";
-import { DAYS_S, monthLabel } from "../../../lib/dates.js";
+// 30.09.2026 : le jour montré à la personne s'écrit « 28.09.2026 » (berlinDatum,
+// comme le reste du Lohn) ; la clé ISO reste dans les attributs et le magasin.
+import { DAYS_S, monthLabel, berlinDatum } from "../../../lib/dates.js";
 import { bueroRepository } from "../buero.js";
 import {
   kalenderVorschlag, ausnahmeSetzen, eintraegeAus, kalenderBilanz, tastaturZiel,
@@ -179,7 +181,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
     if (GRUND_PFLICHT.includes(wahl)) {
       const a = await frage({
         titel: tt("Ausnahme begründen"),
-        text: `${t.datum} · ${tt(ART_LABEL[wahl])}`,
+        text: `${berlinDatum(t.datum)} · ${tt(ART_LABEL[wahl])}`,
         details: tt("Ohne Grund wird diese Ausnahme nicht gesetzt — eine Abwesenheit ohne Motiv lässt sich später nicht mehr erklären."),
         okLabel: tt("Ausnahme setzen"),
         eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
@@ -229,7 +231,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
         await bueroRepository.eintragen({ maId: e.maId, datum: e.datum, von: e.von, bis: e.bis,
           stunden: e.stunden, notiz: e.notiz, akteur: wer, quelle: e.quelle });
         ok++; geschrieben.add(e.datum);
-      } catch (err) { schlecht.push(`${e.datum}: ${err.message}`); }
+      } catch (err) { schlecht.push(`${berlinDatum(e.datum)}: ${err.message}`); }
     }
     // CE QUI RESTE APRÈS LA REPRISE. La règle vit dans le module pur, avec
     // son motif et son banc — `klicksNachUebernahme` ; l'écran s'y range.
