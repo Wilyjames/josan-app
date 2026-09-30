@@ -375,6 +375,11 @@ export function versionenVon(tage = [], boxRec = null) {
 /** La date limite. `fristTage` absent → `null` : « unbekannt » est un état,
  *  et une échéance inventée ferait rougir un dossier qui n'est pas en retard. */
 export function fristVon(zeitraum, fristTage) {
+  // `Number(null)` vaut 0, et 0 est fini : sans ce refus explicite, un délai
+  // ABSENT fabriquait une échéance « le dernier jour du chantier » et le
+  // dossier passait en retard tout seul. Mesuré au banc UNIT — c'est
+  // exactement le zéro muet que le concept interdit.
+  if (fristTage == null || fristTage === "") return null;
   const n = Number(fristTage);
   if (!zeitraum || !zeitraum.bis || !Number.isFinite(n)) return null;
   const d = revDate(zeitraum.bis);
