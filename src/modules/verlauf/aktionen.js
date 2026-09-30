@@ -338,6 +338,12 @@ export const AKTION_LABEL = {
   haus_doppelt_belegt: "Haus doppelt belegt",
   fuehrerschein_gesetzt: "Führerschein hinterlegt",
   funktionen_gesetzt: "Funktionen gesetzt",
+  // 30.09.2026, W7 (Wortlaut 259) — LA CLASSIFICATION DE LA FICHE. Deux
+  // actes distincts de `funktionen_gesetzt` : celui-là écrit la FICHE du
+  // Mitarbeiter (`app:stammdaten`) et tire la Zuordnung derrière lui, avec
+  // la preuve qui l'a motivé. Le retour porte son motif obligatoire.
+  funktionen_bestaetigt: "Funktionen bestätigt",
+  funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
