@@ -88,11 +88,19 @@ export default function DokumentAnsicht({
   //   onAppSenden(id, empfaenger)  → { refus } | { gesendet: n }
   //   empfaenger : les personnes que le document concerne (teilen.js), ou
   //   `null` tant que l'hôte ne les a pas lues — jamais `[]` par défaut.
+  // Wortlaut 258 — le vrai PDF, vu avant d'être téléchargé :
+  //   onAnsehen(id) → { refus } | { anzahl, seiten: [{ nr, bild, breite,
+  //   hoehe }], herunterladen?, plan? } — ce que `pdfAnsehen` (geraet.js)
+  //   rend ; `herunterladen()` descend la pièce MÊME qu'on vient de voir.
   onHerunterladen, onTeilen, onAppSenden, empfaenger = null, darfSenden = false,
+  onAnsehen,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState("");
+  // L'aperçu du PDF : `null` tant qu'on ne l'a pas demandé. Il ne s'ouvre que
+  // par le geste, et se ferme par le sien — il n'écrit rien.
+  const [ansicht, setAnsicht] = useState(null);
   // Le choix des destinataires de l'app. `null` = pas encore touché : TOUS
   // ceux qui ont un accès à l'app sont proposés cochés — le choix est visible,
   // et se défait case par case avant l'envoi.
@@ -146,6 +154,24 @@ export default function DokumentAnsicht({
   });
 
   const drucken = () => mitLauf(async () => { melde(onDrucken && await onDrucken(d.id)); });
+
+  // Wortlaut 258 — les pages du VRAI PDF, peintes dans le panneau. Un
+  // débordement mesuré se dit ici aussi : on le voit avant de télécharger.
+  const ansehen = () => mitLauf(async () => {
+    const r = onAnsehen && await onAnsehen(d.id);
+    if (melde(r)) return;
+    if (!r || !Array.isArray(r.seiten)) return;
+    setAnsicht(r);
+    if (r.plan && r.plan.ueberlaeufe && r.plan.ueberlaeufe.length) {
+      toast && toast(tt("PDF erstellt — aber Text läuft über. Bitte die gemeldeten Felder kürzen."), "warn");
+    }
+  });
+  // La pièce vue descend, elle-même — pas une seconde fabriquée après coup.
+  const ansichtHerunterladen = () => mitLauf(async () => {
+    if (!ansicht || typeof ansicht.herunterladen !== "function") return;
+    await ansicht.herunterladen();
+    toast && toast(tt("PDF heruntergeladen."));
+  });
 
   const herunterladen = () => mitLauf(async () => {
     const r = onHerunterladen && await onHerunterladen(d.id);
@@ -252,6 +278,11 @@ export default function DokumentAnsicht({
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
       <div className="dka-akt" data-anker="dokument.aktionen">
+        {/* Wortlaut 258 : on VOIT le PDF avant de le télécharger. */}
+        {onAnsehen &&
+          <button className="btn-ghost" disabled={laeuft} onClick={ansehen}
+            title={tt("Das PDF so ansehen, wie es heruntergeladen oder gesendet wird")}
+            data-anker="dokument.pdf-ansehen" data-testid="dka-pdf-ansehen">👁 {tt("PDF ansehen")}</button>}
         {/* Le PDF qui DESCEND quand l'hôte sait le faire ; sinon celui qu'on
             range (hôtes qui n'ont que `onExport`). Une seule prise. */}
         {onHerunterladen
@@ -295,6 +326,29 @@ export default function DokumentAnsicht({
         <div className="dka-hinweis">
           {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
         </div>}
+
+      {/* ---- Wortlaut 258 : LE VRAI PDF, dans le panneau même — ni onglet, ni
+              voile fixe (un voile se recadre sur un ancêtre transformé,
+              n°301). Chaque page est une image peinte par pdf.js depuis la
+              pièce que « Diese Datei herunterladen » descend. ---- */}
+      {ansicht &&
+        <section className="dka-block dka-pdf" data-anker="dokument.pdf-ansicht" aria-label={tt("PDF-Ansicht")}>
+          <div className="dka-pdf-kopf">
+            <h4>{tt("PDF-Ansicht")} · {ansicht.anzahl} {tt(ansicht.anzahl === 1 ? "Seite" : "Seiten")}</h4>
+            {typeof ansicht.herunterladen === "function" &&
+              <button className="btn-prim" disabled={laeuft} onClick={ansichtHerunterladen}
+                data-anker="dokument.pdf-ansicht.herunterladen">📥 {tt("Diese Datei herunterladen")}</button>}
+            <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
+              data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
+          </div>
+          <p className="dka-hinweis">{tt("So sieht die Datei aus, die heruntergeladen oder gesendet wird.")}</p>
+          <div className="dka-pdf-seiten">
+            {ansicht.seiten.map((s) => (
+              <img key={s.nr} className="dka-pdf-seite" src={s.bild} width={s.breite} height={s.hoehe}
+                alt={`${tt("Seite")} ${s.nr}`} />
+            ))}
+          </div>
+        </section>}
 
       {/* ---- À QUI LE DOCUMENT PART (Wortlaut 248). Les personnes viennent
               du PLAN — les Schichten du document, sous leur nom « abgerechnet

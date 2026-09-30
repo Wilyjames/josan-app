@@ -65,6 +65,70 @@ export async function pdfHerunterladen(datei) {
   return true;
 }
 
+// ------------------------------------------------------------
+//  30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
+//  « ca doi etre pouvoir visible avant de tellecharger » « en pdf », et
+//  « les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
+//  tellechrgeable en pdf ».
+//
+//  L'aperçu HTML de DokumentAnsicht dit ce que le document CONTIENT ; il ne
+//  montre pas la FEUILLE. Ici, les pages du PDF lui-même sont peintes par
+//  pdf.js, dans l'app : ni onglet, ni visionneuse de l'appareil — un téléphone
+//  Android n'en a pas pour un PDF, et le fichier y descendrait au lieu de
+//  s'afficher.
+//
+//  LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET. jsPDF date chaque
+//  pièce qu'il fabrique : deux fabrications ne donnent jamais les mêmes
+//  octets. `herunterladen` descend donc CETTE pièce-là, celle que l'on vient
+//  de voir, et jamais une seconde fabriquée après coup.
+//
+//  RIEN N'EST ÉCRIT, RIEN NE DESCEND tant qu'on ne le demande pas. pdf.js se
+//  charge à la demande, comme pour la lecture des tickets de carburant
+//  (kraftstoff/ocr.js) : il n'entre pas au démarrage.
+// ------------------------------------------------------------
+
+/** Les octets de la pièce, lus de sa data URL. Une copie à chaque appel :
+ *  pdf.js transfère son tampon au worker et le laisse vide derrière lui. */
+export function pdfOctets(datei) {
+  const data = String((datei && datei.data) || "");
+  const b64 = data.includes(",") ? data.slice(data.indexOf(",") + 1) : "";
+  if (!b64) throw new Error("Keine PDF-Datei erzeugt");
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+/**
+ *  Les pages du PDF, peintes en images. Rend
+ *    { anzahl, seiten: [{ nr, bild, breite, hoehe }], datei, herunterladen }
+ *  où `herunterladen()` descend la MÊME pièce. `breite` est la largeur peinte
+ *  en pixels : assez pour lire une case sur un téléphone, sans peser plus.
+ */
+export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
+  const octets = pdfOctets(datei);
+  const pdfjs = await import("pdfjs-dist");
+  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  // pdf.js 6 libère par la TÂCHE de chargement, pas par le document : c'est
+  // elle qui tient le worker (mesuré au banc : `doc.destroy` n'existe plus).
+  const aufgabe = pdfjs.getDocument({ data: octets });
+  const doc = await aufgabe.promise;
+  const seiten = [];
+  try {
+    for (let nr = 1; nr <= doc.numPages; nr += 1) {
+      const page = await doc.getPage(nr);
+      const eins = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: breite / eins.width });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas }).promise;
+      seiten.push({ nr, bild: canvas.toDataURL("image/png"), breite: canvas.width, hoehe: canvas.height });
+    }
+  } finally {
+    if (aufgabe && typeof aufgabe.destroy === "function") await aufgabe.destroy();
+  }
+  return { anzahl: seiten.length, seiten, datei, herunterladen: () => pdfHerunterladen(datei) };
+}
+
 /** Le lien WhatsApp, ouvert dans un nouvel onglet (ou dans l'app WhatsApp
  *  sur un téléphone). Avec `noopener`, `window.open` rend `null` même quand
  *  la fenêtre s'ouvre : un blocage ne se MESURE donc pas ici, et l'écran dit

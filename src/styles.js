@@ -9651,6 +9651,22 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin F1-BAUSTELLE-EIGENTUM ---- */
 
+/* ---- F1-PDF-ANSICHT · 30.09.2026 · Wortlaut 258 : les pages du vrai PDF,
+        peintes dans le panneau avant le telechargement. Une page prend la
+        largeur du panneau, jamais plus ; les deux gestes font 44 px, et
+        passent l un sous l autre sur un telephone. ---- */
+.dka-pdf{display:flex;flex-direction:column;gap:var(--sp-2)}
+.dka-pdf-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.dka-pdf-kopf>h4{flex:1 1 200px;margin:0}
+.dka-pdf-kopf>button{min-height:44px}
+.dka-pdf-seiten{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2);background:${C.lineSoft};border-radius:10px}
+.dka-pdf-seite{display:block;width:100%;max-width:100%;height:auto;background:${C.card};border:1px solid ${C.line};border-radius:4px}
+@media(max-width:430px){
+ .dka-pdf-kopf>button{width:100%}
+ .dka-pdf-seiten{padding:0}
+}
+/* ---- fin F1-PDF-ANSICHT ---- */
+
 /* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
         telechargee, imprimee, par WhatsApp ou par l app. La liste des
         personnes du plan porte une case par personne qui a acces a l app ;
