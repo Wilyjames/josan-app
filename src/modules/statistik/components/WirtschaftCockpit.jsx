@@ -18,7 +18,10 @@ import { entscheidungRepository, wirtschaftRegelnRepository } from "../entscheid
 import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   verwaltungsPauschale, doppelVerdacht, WIRTSCHAFT_REGELN_STANDARD,
   // n°92 : le rattachement projet → Baustellen, testable hors du composant.
-  projektZeitraeume } from "../wirtschaft.js";
+  projektZeitraeume,
+  // 30.09.2026 · E1 (update 9) : les trois niveaux d'Erlös d'une ligne — le
+  // payé, le facturé, l'ouvert — calculés au même endroit que l'écran neuf.
+  erloesStufenJeBaustelle } from "../wirtschaft.js";
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -406,6 +409,7 @@ export default function WirtschaftCockpit({ ctx }) {
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
           schreibRechte={schreibRechte}
+          forderungen={geld.forderungen}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
       })()}
@@ -467,7 +471,14 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0, schreibRechte = null }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null }) {
+  // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
+  // le Geld-Motor a rattachés à la Baustelle. Il se lisait « fakturiert », et
+  // « offene Forderungen » lisait un champ que personne ne remplissait. Les
+  // trois niveaux viennent d'une seule fonction ; sans registre lu, on l'écrit.
+  const forderungenGelesen = Array.isArray(forderungen);
+  const stufen = erloesStufenJeBaustelle({ zeile: row, forderungen: forderungenGelesen ? forderungen : [] });
+  const betragWort = (s, gelesen = true) => (!gelesen ? tt("nicht gemessen") : (s.fest ? euro(s.wert) : tt("unbekannt")));
   const [neuForm, setNeuForm] = useState(null);
   const [massnahmen, setMassnahmen] = useState([]);
   const [simForm, setSimForm] = useState({ label: "", betrag: "", art: "kosten" });
@@ -656,11 +667,11 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                     <td className="r" data-lbl={tt("Abweichung")}>—</td></tr>}
               </tbody></table>
             </div>}
-          {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec l'ouvert. */}
-          <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
-            <span>💰 {tt("Erlöse fakturiert")}: <b>{euro(row.erloes)}</b></span>
-            <span>✅ {tt("davon eingegangen")}: <b>{euro(R2(row.erloes - (row.erloesOffen || 0)))}</b></span>
-            <span>⏳ {tt("offene Forderungen")}: <b>{euro(row.erloesOffen || 0)}</b></span>
+          {/* §F : les niveaux d'Erlös — le payé n'est jamais confondu avec le facturé ni avec l'ouvert (E1). */}
+          <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }} data-anker="wirtschaft-cockpit.erloes-stufen">
+            <span>✅ {tt("Erlöse eingegangen")}: <b>{betragWort(stufen.eingegangen)}</b></span>
+            <span>⏳ {tt("offene Forderungen")}: <b>{betragWort(stufen.forderung, forderungenGelesen)}</b></span>
+            <span>💰 {tt("Erlöse fakturiert")}: <b>{betragWort(stufen.fakturiert, forderungenGelesen)}</b></span>
             {row.prognose && <span>🔮 {tt("Prognose")}: <b>{euro(row.prognose.ergebnis)}</b> <span className="fns">({tt("geschätzt")})</span></span>}
           </div>
         </div>
