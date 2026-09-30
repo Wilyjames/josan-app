@@ -11541,4 +11541,177 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .nw-mat-wrap,.nw-sek .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 /* ---- fin ANKER-S1-NACHWEIS ---- */
+
+/* ============================================================
+   == ANKER-E3-LNDOSSIER == E3 · 30.09.2026 — LE LN-DOSSIER (.lnd-*),
+   l ecran n 13 de la section 5 : une FILE a gauche, un DOSSIER a droite,
+   la lecture du PDF dedans, et la table etapes vers statuts au pied.
+   Update 11 du concept, clause 237 (un Nachweis par Baustelle).
+
+   CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
+   ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE.
+   Aucune couleur en dur, aucune cascade FORCEE de plus (le mot lui-meme
+   n est pas ecrit ici : un garde qui compte les occurrences compterait ce
+   commentaire), le plafond de la maison ne monte pas d une unite.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne — la file passe AU-DESSUS du
+      dossier, la barre de decision COLLE en bas (c est elle qu on cherche
+      apres avoir lu huit pages), cibles de 44 px (var(--tap)), aucun
+      defilement en travers de la page (les pages du PDF defilent dans
+      LEUR enveloppe), marges sures par --sicher-unten.
+    · Bureau : deux colonnes, la file collante a gauche, le dossier qui
+      defile ; survol et focus restent VISIBLES.
+    · Un statut se lit dans sa PASTILLE (.lnd-chip) : le bouton de la file
+      reste NEUTRE, quel que soit l etat de son dossier.
+   ============================================================ */
+.lnd{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lnd-kopf-t{min-width:0}
+.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* LA BALANCE DE LA FILE. Chaque marque montre ce qu elle retiendrait
+   SEULE ; un etat inconnu se compte a part, jamais range dans un voisin. */
+.lnd-filter{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ gap:var(--sp-2);padding:var(--sp-2) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.lnd-f{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);
+ min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:var(--r-voll);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums;
+ cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.lnd-f:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-1)}
+.lnd-f:disabled{opacity:.5;cursor:not-allowed}
+.lnd-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.lnd-f-z{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+ padding:0 5px;border-radius:var(--r-voll);background:var(--st-neutral-fl);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+
+/* LA PASTILLE DU STATUT — et elle seule porte la couleur (charte 4B.6). */
+.lnd-chip{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ font-size:var(--t-mikro);font-weight:var(--fw-text);overflow-wrap:break-word}
+.lnd-chip-gruen{background:var(--st-ok-fl);color:var(--st-ok)}
+.lnd-chip-orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.lnd-chip-rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.lnd-chip-blau{background:var(--st-info-fl);color:var(--st-info)}
+.lnd-chip-grau{background:var(--st-neutral-fl);color:var(--tx-muted)}
+
+/* LES DEUX ESPACES. Au telephone ils s empilent ; au bureau la file tient
+   sa colonne et le dossier defile a cote d elle. */
+.lnd-raum{display:grid;grid-template-columns:1fr;gap:var(--sp-3);min-width:0}
+.lnd-file{min-width:0}
+.lnd-file-liste{display:flex;flex-direction:column;gap:var(--sp-2);
+ margin:0;padding:0;list-style:none}
+.lnd-karte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);
+ width:100%;min-height:var(--tap);padding:var(--sp-3);text-align:left;
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ color:var(--tinte);cursor:pointer;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.lnd-karte:hover{border-color:var(--akzent);box-shadow:var(--sh-1)}
+.lnd-karte:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-karte-an{border-color:var(--akzent);background:var(--akzent-weich)}
+.lnd-karte-t{font-weight:var(--fw-stark);line-height:var(--lh-eng);overflow-wrap:break-word}
+.lnd-karte-z{font-size:var(--t-klein);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.lnd-karte-f{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.lnd-karte-n{font-size:var(--t-mikro);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums}
+
+/* LE DOSSIER. Onze cases, dans l ordre ou l on decide. */
+.lnd-dossier{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lnd-d-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.lnd-d-kopf h3{margin:0;min-width:0;overflow-wrap:break-word}
+.lnd-satz{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ line-height:var(--lh-text);color:var(--tx-body);overflow-wrap:break-word}
+.lnd-gitter{display:grid;grid-template-columns:1fr;gap:var(--sp-2) var(--sp-4);margin:0;padding:0}
+.lnd-paar{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.lnd-paar dt{flex:0 0 auto;min-width:8.5em;margin:0;font-size:var(--t-mikro);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+.lnd-paar dd{margin:0;min-width:0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tinte);overflow-wrap:break-word}
+/* CE QUI MANQUE S ECRIT. Une case vide se lirait comme une case sans objet. */
+.lnd-offen{font-style:italic;color:var(--tx-muted)}
+.lnd-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+ letter-spacing:.01em;overflow-wrap:anywhere}
+.lnd-warn{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--st-warn);
+ background:var(--st-warn-fl);color:var(--tinte);border-radius:var(--r-s);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.lnd-ok{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.lnd-grund{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+
+/* LA CHECKLIST, LES TAGES, LES FASSUNGEN — trois listes sobres. */
+.lnd-check h4,.lnd-tage h4,.lnd-versionen h4{margin:0 0 var(--sp-2);
+ font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.lnd-check ul,.lnd-tage ul,.lnd-versionen ol{display:flex;flex-direction:column;
+ gap:var(--sp-2);margin:0;padding:0 0 0 var(--sp-4)}
+.lnd-check ul{padding-left:0;list-style:none}
+.lnd-check li{font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.lnd-check-sperrt{color:var(--tinte)}
+.lnd-check-hinweis{color:var(--tx-body)}
+.lnd-tage ul{list-style:none;padding-left:0}
+.lnd-tage li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich);min-width:0}
+.lnd-tag-d{font-weight:var(--fw-text)}
+.lnd-tag-k{font-size:var(--t-mikro);color:var(--tx-muted)}
+.lnd-versionen li{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:anywhere}
+
+/* LE LECTEUR DE PDF. Le defilement vit DANS son enveloppe : une page de
+   2000 px de large ne pousse pas la page entiere de cote. */
+.lnd-leser{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnd-leser-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnd-seiten{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-height:70vh;overflow:auto;-webkit-overflow-scrolling:touch;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.lnd-seiten-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2)}
+.lnd-seite{display:block;width:100%;height:auto;border-radius:var(--r-s);
+ box-shadow:var(--sh-1)}
+
+/* LA DECISION. Elle reste ACCESSIBLE pendant la lecture. */
+.lnd-entscheidung{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.lnd-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:0 1 14em}
+.lnd-feld-weit{flex:1 1 20em}
+.lnd-entscheidung-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-left:auto}
+
+/* LA TABLE ETAPES VERS STATUTS, au pied — repliee par defaut. */
+.lnd-tabelle{border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.lnd-tabelle summary{min-height:var(--tap);display:flex;align-items:center;
+ cursor:pointer;font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tinte)}
+.lnd-tabelle summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-tabelle .tbl{width:100%}
+
+@media(min-width:900px){
+ .lnd-raum{grid-template-columns:minmax(18rem,22rem) minmax(0,1fr)}
+ .lnd-file{position:sticky;top:calc(var(--tap) + var(--sp-3));align-self:start;
+  max-height:calc(100vh - 8rem);overflow:auto}
+ .lnd-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+ .lnd-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .lnd-raum{grid-template-columns:1fr}
+ .lnd-gitter{grid-template-columns:1fr;gap:var(--sp-2)}
+ .lnd-paar{flex-direction:column;gap:2px}
+ .lnd-paar dt{min-width:0}
+ .lnd-f{flex:1 1 100%}
+ .lnd-seiten{max-height:60vh}
+ .lnd-seiten-paar{grid-template-columns:1fr}
+ .lnd-feld,.lnd-feld-weit{flex:1 1 100%}
+ /* CE QU ON CHERCHE APRES HUIT PAGES : le bouton de decision. Il colle
+    en bas, pleine largeur, au-dessus de la barre du systeme. */
+ .lnd-entscheidung{position:sticky;bottom:0;z-index:3;
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten));
+  box-shadow:0 -1px 0 var(--linie)}
+ .lnd-entscheidung-akt{margin-left:0;width:100%}
+ .lnd-entscheidung-akt>button{flex:1 1 100%;min-height:var(--tap)}
+ .lnd-tabelle .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* ---- fin ANKER-E3-LNDOSSIER ---- */
 `;

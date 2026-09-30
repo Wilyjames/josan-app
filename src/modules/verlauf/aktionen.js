@@ -399,6 +399,13 @@ export const AKTION_LABEL = {
   ln_hochgeladen: "Leistungsnachweis hochgeladen",
   ln_korrigiert: "Leistungsnachweis korrigiert",
   ln_neu_zugeordnet: "Leistungsnachweis neu zugeordnet",
+  // 30.09.2026 · E3 (update 11, Wortlaut 219) — LES DEUX PORTES DU DOSSIER.
+  // La phase porte les quatre états ajoutés (`entwurf`, `rueckgabe_erhalten`,
+  // `in_korrektur`, `archiviert`) ; le journal doit les nommer AVANT qu'on
+  // les lise dans un rapport, sans quoi le repli brut (« ln phase gesetzt »)
+  // sortirait de tt() et resterait allemand pour cinq langues sur six.
+  ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
+  ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
