@@ -3,6 +3,10 @@ export default {
   "fr": {
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
+    "An den LN-Manager zurück": "Renvoyer au gestionnaire LN",
+    "Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.": "Le PDF signé repart vers les personnes qui tiennent les justificatifs de prestation.",
+    "An den Leistungsnachweis-Manager zurückgemeldet.": "Renvoyé au gestionnaire des justificatifs de prestation.",
+    "An den Leistungsnachweis-Manager zurückgemeldet": "Renvoyé au gestionnaire des justificatifs de prestation",
     "Leistungsnachweis bearbeiten": "Modifier le justificatif de prestation",
     "offene Änderungen": "modifications en attente",
     "Alle Angaben lassen sich von Hand an die Wirklichkeit auf der Baustelle anpassen. Jede geänderte Angabe trägt ihre Herkunft: von Hand, durch den Leistungsnachweis-Manager.": "Toutes les informations peuvent être ajustées à la main à la réalité du chantier. Chaque information modifiée porte son origine : à la main, par le gestionnaire du justificatif de prestation.",
@@ -9126,6 +9130,10 @@ export default {
   "en": {
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
+    "An den LN-Manager zurück": "Send back to the LN manager",
+    "Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.": "The signed PDF goes back to the people who keep the proofs of performance.",
+    "An den Leistungsnachweis-Manager zurückgemeldet.": "Sent back to the proof-of-performance manager.",
+    "An den Leistungsnachweis-Manager zurückgemeldet": "Sent back to the proof-of-performance manager",
     "Leistungsnachweis bearbeiten": "Edit the proof of performance",
     "offene Änderungen": "pending changes",
     "Alle Angaben lassen sich von Hand an die Wirklichkeit auf der Baustelle anpassen. Jede geänderte Angabe trägt ihre Herkunft: von Hand, durch den Leistungsnachweis-Manager.": "Every entry can be adjusted by hand to the reality on site. Each changed entry carries its origin: by hand, by the proof-of-performance manager.",
@@ -18231,6 +18239,10 @@ export default {
   "tr": {
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
+    "An den LN-Manager zurück": "LN yöneticisine geri gönder",
+    "Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.": "İmzalanan PDF, performans kanıtlarını tutan kişilere geri gider.",
+    "An den Leistungsnachweis-Manager zurückgemeldet.": "Performans kanıtı yöneticisine geri bildirildi.",
+    "An den Leistungsnachweis-Manager zurückgemeldet": "Performans kanıtı yöneticisine geri bildirildi",
     "Leistungsnachweis bearbeiten": "Performans kanıtını düzenle",
     "offene Änderungen": "bekleyen değişiklik",
     "Alle Angaben lassen sich von Hand an die Wirklichkeit auf der Baustelle anpassen. Jede geänderte Angabe trägt ihre Herkunft: von Hand, durch den Leistungsnachweis-Manager.": "Tüm bilgiler şantiyedeki gerçeğe göre elle düzeltilebilir. Değiştirilen her bilgi kaynağını taşır: elle, performans kanıtı yöneticisi tarafından.",
@@ -27336,6 +27348,10 @@ export default {
   "pl": {
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
+    "An den LN-Manager zurück": "Odeślij do menedżera LN",
+    "Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.": "Podpisany PDF wraca do osób, które prowadzą dowody wydajności.",
+    "An den Leistungsnachweis-Manager zurückgemeldet.": "Odesłano do menedżera dowodów wydajności.",
+    "An den Leistungsnachweis-Manager zurückgemeldet": "Odesłano do menedżera dowodów wydajności",
     "Leistungsnachweis bearbeiten": "Edytuj dowód wydajności",
     "offene Änderungen": "oczekujące zmiany",
     "Alle Angaben lassen sich von Hand an die Wirklichkeit auf der Baustelle anpassen. Jede geänderte Angabe trägt ihre Herkunft: von Hand, durch den Leistungsnachweis-Manager.": "Wszystkie dane można ręcznie dopasować do rzeczywistości na budowie. Każda zmieniona dana nosi swoje pochodzenie: ręcznie, przez menedżera dowodu wydajności.",
@@ -36448,6 +36464,10 @@ export default {
   "ro": {
   // 30.09.2026 · Wortlaut 263 (mission L2) — LE LN DIGITAL : la correction à la main
   // du Leistungsnachweis-Manager, ses refus nommés, et le retour du LN signé.
+    "An den LN-Manager zurück": "Trimite înapoi managerului LN",
+    "Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.": "PDF-ul semnat se întoarce la persoanele care țin dovezile de performanță.",
+    "An den Leistungsnachweis-Manager zurückgemeldet.": "Retrimis managerului dovezilor de performanță.",
+    "An den Leistungsnachweis-Manager zurückgemeldet": "Retrimis managerului dovezilor de performanță",
     "Leistungsnachweis bearbeiten": "Editați dovada performanței",
     "offene Änderungen": "modificări în așteptare",
     "Alle Angaben lassen sich von Hand an die Wirklichkeit auf der Baustelle anpassen. Jede geänderte Angabe trägt ihre Herkunft: von Hand, durch den Leistungsnachweis-Manager.": "Toate informațiile pot fi ajustate manual la realitatea de pe șantier. Fiecare informație modificată își poartă originea: manual, de către managerul dovezii de performanță.",

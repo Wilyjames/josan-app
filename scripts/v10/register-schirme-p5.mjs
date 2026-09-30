@@ -76,6 +76,55 @@ const PROFILE = {
   "Kunden (onglet des Stammdaten)": ["verwaltung", "chefin", "master"],
 };
 
+/**
+ *  30.09.2026 · Wortlaut 258, 260 et 263 — LES ANCRES QUE `anker.js` NE PORTE
+ *  PAS, ET POURQUOI ELLES ENTRENT ICI.
+ *
+ *  `src/modules/phasec/anker.js` est le registre du banc P2, et ce banc juge
+ *  par un RENDU STATIQUE des passes de la phase C : une ancre qu'il déclare
+ *  doit être peinte par ce rendu (ou nommée derrière le geste qui la dévoile).
+ *  Trois vagues ont depuis posé des prises que ce rendu n'atteint pas, parce
+ *  qu'elles dépendent de ce que l'HÔTE câble et de CE QUE PORTE le document :
+ *  l'aperçu du vrai PDF (258), le pad de signature par zone (260) et le retour
+ *  du LN signé au Leistungsnachweis-Manager (263 ⑥). Les déclarer dans
+ *  `anker.js` sans geste qui les dévoile rendrait le banc P2 rouge sur une
+ *  vérité — et lui inventer un `durch` serait un mensonge.
+ *
+ *  ELLES EXISTENT POURTANT, EN CLAIR, dans le fichier de leur écran, et c'est
+ *  exactement la force que CETTE seconde source demande et vérifie. Les
+ *  laisser dehors ferait un registre plus court que l'écran : une recette qui
+ *  vise « dokument.zurueck-an-manager » le lirait comme une ancre inconnue.
+ *  Le premier registre n'est pas affaibli — il n'est pas touché ; le second
+ *  s'étend.
+ *
+ *  `dokument.bearbeiten` N'EST PAS DANS CETTE LISTE : c'est la PORTE de
+ *  l'écran `lnw-bearbeiten`, et « une ancre d'écran ne sert jamais aussi
+ *  d'ancre de porte ».
+ */
+const ZUSATZ_ANKER = {
+  "Dokument-Ansicht": [
+    // Wortlaut 258 — le vrai PDF, vu avant d'être téléchargé.
+    "dokument.pdf-ansehen", "dokument.pdf-ansicht",
+    "dokument.pdf-ansicht.herunterladen", "dokument.pdf-ansicht.schliessen",
+    // Wortlaut 260 — la signature d'une zone, sur l'appareil.
+    "dokument.unterschrift-oeffnen", "dokument.unterschrift-pad",
+    "dokument.unterschrift-speichern", "dokument.unterschrift-abbrechen",
+    // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
+    "dokument.zurueck-an-manager",
+  ],
+};
+
+/** Les phrases de recette que les vagues 258, 260 et 263 ajoutent à un écran
+ *  déjà inscrit : une recette ne se joue que si elle vise une ancre, et les
+ *  ancres ci-dessus n'en avaient aucune. */
+const ZUSATZ_REZEPT = {
+  "Dokument-Ansicht": [
+    "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
+    "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
+    "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
+  ],
+};
+
 const ID = {
   Akte: "akte",
   "Dokument-Ansicht": "dokument-ansicht",
@@ -108,6 +157,12 @@ const rezeptVon = (id, phrases) => phrases.map((p, i) => {
   };
 });
 
+/** Ce que la table ajoute pour CET écran, ou rien. Une clé absente est un
+ *  fait ; une clé mal orthographiée reste une liste vide, et le banc du
+ *  registre le dit alors par l'ancre qu'il ne retrouve pas. */
+const plus = (tabelle, schirm) =>
+  (Object.prototype.hasOwnProperty.call(tabelle, schirm) ? tabelle[schirm] : []);
+
 const schirme = [];
 for (const s of PHASEC_SCHIRME_ANKER) {
   if (!TUEREN[s.schirm]) continue;          // l'hôte lui-même n'est pas un écran
@@ -126,9 +181,13 @@ for (const s of PHASEC_SCHIRME_ANKER) {
     // CLAIR dans le fichier de l'écran, et c'est ce que le banc vérifie. En
     // garder une partie ferait un registre plus court que la réalité, donc
     // une recette qui vise une ancre « inconnue » alors qu'elle existe.
-    anker: s.eintraege.map((e) => e.anker),
+    // Les deux tables ci-dessus sont écrites À LA MAIN dans ce fichier : une
+    // clé absente veut dire « cet écran n'a rien en plus », un fait connu et
+    // non une mesure manquante. On le dit par `hasOwnProperty` plutôt que par
+    // un `|| []`, qui, lui, avalerait aussi une faute de frappe.
+    anker: [...s.eintraege.map((e) => e.anker), ...plus(ZUSATZ_ANKER, s.schirm)],
     ankerGabarit: [],
-    rezepte: rezeptVon(id, s.rezept),
+    rezepte: rezeptVon(id, [...s.rezept, ...plus(ZUSATZ_REZEPT, s.schirm)]),
   });
 }
 
@@ -629,6 +688,62 @@ schirme.push({
       titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
       gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
       lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "lnw-bearbeiten",
+  titel: "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②)",
+  geboren: "2026-09-30",
+  klausel: "263 ② (toutes les informations se modifient à la main), 238 ② (les colonnes du bureau restent vides), 230 (la ligne vide après chaque jour), 260 (un contenu attesté passe par une version), 232 (ancres et recette)",
+  phase: "L · L2 (l'écran, la porte, la règle pure), C5 (l'hôte qui le monte)",
+  datei: "src/modules/ln/components/LnwBearbeiten.jsx",
+  profile: ["lnb", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "Akte > un Leistungsnachweis, ou DATEN > Datencenter > un Leistungsnachweis > « Bearbeiten »",
+    sicht: "datencenter", wirt: "src/modules/dateien/components/DokumentAnsicht.jsx",
+    anker: ["dokument.bearbeiten"],
+  }],
+  anker: [
+    "lnw-bearbeiten", "lnw-bearbeiten.gesperrt", "lnw-bearbeiten.refus",
+    "lnw-bearbeiten.feld", "lnw-bearbeiten.feld-zuruecksetzen",
+    "lnw-bearbeiten.tabelle-oeffnen", "lnw-bearbeiten.zeile",
+    "lnw-bearbeiten.zelle", "lnw-bearbeiten.zelle-zuruecksetzen",
+    "lnw-bearbeiten.speichern", "lnw-bearbeiten.verwerfen",
+    "lnw-bearbeiten.schliessen",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "lnwb-r1",
+      titel: "Toutes les informations se corrigent, et chaque correction porte son origine",
+      gesten: [
+        "Ouvrir un Leistungsnachweis vorbereitet (InfraGO) par dokument.bearbeiten ; changer une valeur dans lnw-bearbeiten.feld (tête) et deux dans lnw-bearbeiten.zelle (heure et remarque d'une ligne), puis lnw-bearbeiten.speichern.",
+      ],
+      lesen: [
+        "Le compteur de lnw-bearbeiten passe à trois modifications en attente puis à zéro ; chaque case corrigée porte la pastille « von Hand » ; l'aperçu dokument.vorschau montre les nouvelles valeurs, et le Verlauf porte « Leistungsnachweis von Hand korrigiert » avec le nombre de champs et de cellules.",
+      ],
+    },
+    {
+      id: "lnwb-r2",
+      titel: "Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas",
+      gesten: [
+        "Sur la même feuille, chercher une colonne du bureau du donneur d'ordre (SVS, NK) dans lnw-bearbeiten.zelle, puis une lnw-bearbeiten.zeile marquée « Leerzeile des Vordrucks » ; enfin rouvrir l'écran et presser lnw-bearbeiten.speichern sans rien changer.",
+      ],
+      lesen: [
+        "La colonne du bureau n'offre AUCUN champ : elle porte à la place « Diese Spalte füllt das Büro des Auftraggebers aus … » ; la ligne vide dit qu'elle appartient au formulaire et reste vide ; lnw-bearbeiten.speichern est grisé ET son title dit « Noch nichts geändert — es gibt nichts zu speichern. » (S38).",
+      ],
+    },
+    {
+      id: "lnwb-r3",
+      titel: "Une signature gèle le contenu : la correction passe par une version neuve",
+      gesten: [
+        "Faire signer une zone du même Leistungsnachweis (dokument.unterschrift-speichern), puis rouvrir dokument.bearbeiten.",
+      ],
+      lesen: [
+        "lnw-bearbeiten.gesperrt paraît à la place des champs et dit « Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version. » ; aucune lnw-bearbeiten.zelle n'est offerte, et dokument.bearbeiten porte le même motif dans son title.",
+      ],
     },
   ],
 });

@@ -121,6 +121,12 @@ export default function DokumentAnsicht({
   // Sans ce fil, le mode « Bearbeiten » n'existe pas — un bouton sans porte
   // serait un geste mort (audit des gestes morts).
   onKorrigieren,
+  // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager :
+  //   onZurueckAnManager(id, { von }) → { refus } | { dateiId, gemeldet }
+  // C'est le geste EXPLICITE du receveur ; le retour automatique de la
+  // dernière signature vit dans la porte, pas ici. Sans ce fil, le bouton
+  // n'existe pas — un geste sans porte serait un geste mort.
+  onZurueckAnManager,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -162,6 +168,29 @@ export default function DokumentAnsicht({
   const korrekturNein = onKorrigieren && darfSchreiben && istLnw ? korrekturPruefen(G, d) : null;
   const korrekturOffen = !!onKorrigieren && darfSchreiben && istLnw;
   const kannKorrigieren = korrekturOffen && !korrekturNein;
+  // ------------------------------------------------------------
+  //  Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU LEISTUNGSNACHWEIS-MANAGER.
+  //
+  //  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
+  //  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid,
+  //  30.09). Le retour part DÉJÀ tout seul quand la dernière zone signable
+  //  est signée (`ablage.js#unterschreiben`). Ce bouton-ci est l'autre
+  //  chemin, celui de la clause : le geste EXPLICITE de celui qui a reçu le
+  //  document — la Sakra, un Mitarbeiter, un profil de la Disposition qui ne
+  //  tient pas les Leistungsnachweise — quand le retour automatique n'a pas
+  //  abouti (appareil hors ligne) ou quand le Bauüberwacher a refusé la
+  //  signature digitale et qu'il faut rendre ce qui EST signé.
+  //
+  //  POURQUOI GRISÉ ET NON ABSENT, ICI (S38). La rangée cache les gestes
+  //  impossibles ; celui-ci fait exception, et pour une raison : tant que
+  //  rien n'est signé, son motif ENSEIGNE la marche à suivre — « sans
+  //  signature, rien ne repart au Leistungsnachweis-Manager ». Le cacher
+  //  laisserait le receveur chercher un bouton qui n'existe pas encore. Le
+  //  motif est celui de la porte, mot pour mot : l'écran ne réécrit pas le
+  //  refus qu'il annonce.
+  // ------------------------------------------------------------
+  const rueckwegOffen = !!onZurueckAnManager && istLnw;
+  const rueckwegGrund = stand.unterschrieben > 0 ? "" : DOKUMENT_REFUS.ohne_unterschrift_kein_rueckweg;
   // La règle du modèle, JUGÉE AVANT le clic : le bouton porte le motif.
   const sperre = versandSperre(d);
   const sperreText = sperre
@@ -231,6 +260,19 @@ export default function DokumentAnsicht({
     toast && toast(r && r.vollstaendig
       ? tt("Alle Zonen unterschrieben — das Dokument ist abgeschlossen.")
       : tt("Unterschrift gespeichert."));
+  });
+
+  // Wortlaut 263 ⑥ — le geste explicite du receveur. La porte tire le PDF
+  // SIGNÉ, le range et sonne chez chaque profil qui tient les
+  // Leistungsnachweise ; l'écran ne compte rien lui-même — il dit ce que la
+  // porte a fait (`gemeldet`), et son refus quand elle refuse.
+  const zurueckAnManager = () => mitLauf(async () => {
+    const r = onZurueckAnManager && await onZurueckAnManager(d.id, { von: akteur });
+    if (melde(r)) return;
+    const n = r && typeof r.gemeldet === "number" ? r.gemeldet : null;
+    toast && toast(n === null
+      ? tt("An den Leistungsnachweis-Manager zurückgemeldet.")
+      : `${tt("An den Leistungsnachweis-Manager zurückgemeldet")} · ${n} ${tt("Benachrichtigungen")}`);
   });
 
   const herunterladen = () => mitLauf(async () => {
@@ -401,6 +443,15 @@ export default function DokumentAnsicht({
                 : tt("Das PDF geht mit einer Benachrichtigung an die ausgewählten Personen.")}
             data-anker="dokument.app-senden" data-testid="dka-app-senden">
             📨 {tt("In der App senden")}{gewaehlt.length ? ` (${gewaehlt.length})` : ""}</button>}
+        {/* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au
+            Leistungsnachweis-Manager. Grisé tant que rien n'est signé, avec
+            le motif de la porte (S38) — voir l'en-tête du calcul. */}
+        {rueckwegOffen &&
+          <button className="btn-ghost" disabled={laeuft || !!rueckwegGrund} onClick={zurueckAnManager}
+            data-anker="dokument.zurueck-an-manager" data-testid="dka-zurueck-manager"
+            title={rueckwegGrund ? tt(rueckwegGrund)
+              : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
+            ↩ {tt("An den LN-Manager zurück")}</button>}
         {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.versenden" data-testid="dka-senden"
             title={tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}

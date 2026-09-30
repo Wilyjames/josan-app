@@ -557,6 +557,28 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+  // 30.09.2026 · Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU MANAGER, À LA
+  // DEMANDE DU RECEVEUR.
+  //
+  // POURQUOI CE GESTE VIT AUSSI ICI, ET PAS SEULEMENT CHEZ LE MITARBEITER.
+  // Quatre profils tiennent la vue « ln » (master, chefin, teamleiter, lnb) ;
+  // les dix autres ouvrent pourtant les documents par le Datencenter.
+  // L'Einsatzleiter, la Verwaltung, le Projektmanager REÇOIVENT donc des
+  // Leistungsnachweise sans être le Leistungsnachweis-Manager : « au Sakra ou
+  // à qui de droit » les nomme aussi. Le geste leur revient donc, ici, au
+  // même titre qu'à la Sakra dans sa Mappe.
+  //
+  // La porte n'a pas de domaine de la matrice (le receveur n'en porte aucun
+  // de la Disposition) : c'est le FAIT qui fait le droit, et elle le
+  // vérifie — sans une signature sur ce document, elle refuse en le disant.
+  const zurueckAnManagerGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const r = await dokumentAblage.anManagerZurueck(id, gab, { von: akteur });
+    frisch();
+    return r;
+  };
   const exportGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -673,6 +695,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            avant l'envoi. L'écran de saisie ne paraît que pour un
            Leistungsnachweis, et la porte le rejuge. */
         onKorrigieren={korrigierenGeste}
+        /* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au
+           Leistungsnachweis-Manager, avec son PDF. */
+        onZurueckAnManager={zurueckAnManagerGeste}
         /* Wortlaut 260 : les deux fils de la signature (`unterschriftFuer`). */
         unterschriftPruefen={dokUnterschrift.unterschriftPruefen}
         onUnterschreiben={dokUnterschrift.onUnterschreiben}
