@@ -783,6 +783,8 @@ export default {
     "Für dieses Dokument ist keine Vorlage hinterlegt.": "Aucun modèle n'est enregistré pour ce document.",
     "Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben.": "Sans modèle, il ne peut ni s'afficher ni sortir en PDF.",
     "Das PDF ist angehängt.": "Le PDF est joint.",
+  // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
+    "Dokumente in der App senden": "Envoyer des documents dans l'app",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Sans couche (plan, constat, preuve), l'indication n'est pas une provenance.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Sans source, un constat ou une preuve ne peut pas être posé.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Sans auteur, un constat ou une preuve ne peut pas être posé.",
@@ -9326,6 +9328,8 @@ export default {
     "Für dieses Dokument ist keine Vorlage hinterlegt.": "No template is stored for this document.",
     "Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben.": "Without a template it can neither be displayed nor output as PDF.",
     "Das PDF ist angehängt.": "The PDF is attached.",
+  // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
+    "Dokumente in der App senden": "Send documents in the app",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Without a layer (plan, finding, proof) the entry is not a provenance.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Without a source, a finding or proof cannot be recorded.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Without an author, a finding or proof cannot be recorded.",
@@ -17861,6 +17865,8 @@ export default {
     "Für dieses Dokument ist keine Vorlage hinterlegt.": "Bu belge için kayıtlı bir şablon yok.",
     "Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben.": "Şablon olmadan ne gösterilebilir ne de PDF olarak çıkarılabilir.",
     "Das PDF ist angehängt.": "PDF ektedir.",
+  // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
+    "Dokumente in der App senden": "Belgeleri uygulamada gönder",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Katman (plan, tespit, belge) olmadan bu kayıt bir kaynak değildir.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Kaynak olmadan bir tespit veya belge kaydedilemez.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Yazar olmadan bir tespit veya belge kaydedilemez.",
@@ -26396,6 +26402,8 @@ export default {
     "Für dieses Dokument ist keine Vorlage hinterlegt.": "Dla tego dokumentu nie zapisano żadnego szablonu.",
     "Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben.": "Bez szablonu nie można go ani wyświetlić, ani zapisać jako PDF.",
     "Das PDF ist angehängt.": "PDF jest załączony.",
+  // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
+    "Dokumente in der App senden": "Wysyłanie dokumentów w aplikacji",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Bez warstwy (plan, ustalenie, dowód) wpis nie jest pochodzeniem.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Bez źródła nie można zapisać ustalenia ani dowodu.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Bez autora nie można zapisać ustalenia ani dowodu.",
@@ -34938,6 +34946,8 @@ export default {
     "Für dieses Dokument ist keine Vorlage hinterlegt.": "Pentru acest document nu este înregistrat niciun șablon.",
     "Ohne Vorlage lässt es sich weder anzeigen noch als PDF ausgeben.": "Fără șablon nu poate fi nici afișat, nici exportat ca PDF.",
     "Das PDF ist angehängt.": "PDF-ul este atașat.",
+  // 30.09.2026 — Wortlaut 251 : le domaine « dokument-senden », ouvert aux quatorze.
+    "Dokumente in der App senden": "Trimiterea documentelor în aplicație",
     "Ohne Schicht (plan, befund, beleg) ist die Angabe keine Herkunft.": "Fără strat (plan, constatare, dovadă), indicația nu este o proveniență.",
     "Ohne Quelle darf ein Befund oder Beleg nicht gesetzt werden.": "Fără sursă, o constatare sau o dovadă nu poate fi înregistrată.",
     "Ohne Autor darf ein Befund oder Beleg nicht gesetzt werden.": "Fără autor, o constatare sau o dovadă nu poate fi înregistrată.",

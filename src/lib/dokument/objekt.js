@@ -143,6 +143,9 @@ export const DOKUMENT_REFUS = {
   // Le document demandé n'est pas dans le magasin : ce n'est ni un droit ni un
   // état, c'est une référence qui ne pointe sur rien.
   unbekanntes_dokument:  "Dieses Dokument gibt es nicht",
+  // Wortlaut 248 : un envoi dans l'app sans personne qui ait accès à l'app
+  // n'est pas un envoi — il se refuse, et il le dit.
+  keine_empfaenger:      "Keine Person mit Zugang zur App ausgewählt.",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */

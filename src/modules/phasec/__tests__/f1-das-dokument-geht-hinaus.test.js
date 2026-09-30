@@ -399,6 +399,73 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
     expect((await props.onHerunterladen(dok.id)).plan).toBeTruthy();
   });
 
+  // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 251 — « oui pour tous les profils, continue ».
+  //  L'envoi dans l'app a SON domaine, « dokument-senden », ouvert aux
+  //  quatorze ; la porte `versenden` ne juge que lui. Le Statistiker n'écrit
+  //  pas les documents (« dateien ») : il envoie quand même, et ne range rien
+  //  d'autre. La Geschäftsführung peut lui retirer le droit.
+  // ------------------------------------------------------------
+  it("⑨ un profil sans « dateien » ENVOIE dans l'app — la porte ne juge que « dokument-senden »", async () => {
+    const U = welt();
+    const dok = await checklisteRangen();
+    lesen([dok]);
+    const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+    const { darfSchreiben } = await import("../../../lib/roles.js");
+    expect(darfSchreiben("dateien", "statistiker", null), "le Statistiker n'écrit pas les documents").toBe(false);
+    const { html, props } = await ansichtRendern(dok.id, { drole: "statistiker" });
+    expect(props.darfSenden).toBe(true);
+    expect(html).toContain("In der App senden (2)");
+    setVerlaufAkteur({ name: "Beispiel Statistik", drole: "statistiker" });
+    try {
+      const r = await props.onAppSenden(dok.id, props.empfaenger.filter((p) => p.an));
+      expect(r.gesendet, JSON.stringify(r.refus || null)).toBe(2);
+      expect(U.lies(DOKUMENTE).find((x) => x.id === dok.id).zustand).toBe("gesendet");
+    } finally { setVerlaufAkteur(null); }
+  });
+
+  it("⑩ la Geschäftsführung retire le droit : le geste disparaît, et la porte refuse AVEC son motif", async () => {
+    const U = welt();
+    const dok = await checklisteRangen();
+    lesen([dok]);
+    const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+    const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
+    const ohne = { "dokument-senden": ["chefin", "teamleiter"] };
+    const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
+    Q.ansicht = null;
+    const html = renderToStaticMarkup(createElement(PhaseCSchirme, {
+      ziel: { schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: dok.id },
+      data: { weeks: wochen(), stammdaten: STAMMDATEN }, drole: "statistiker", akteur: "Beispiel Statistik",
+      schreibRechte: ohne, toast: () => {},
+    }));
+    expect(Q.ansicht.darfSenden).toBe(false);
+    expect(html.includes('data-anker="dokument.app-senden"'), "un geste retiré n'est pas grisé : il n'est pas là").toBe(false);
+    setVerlaufAkteur({ name: "Beispiel Statistik", drole: "statistiker" });
+    setSchreibRechteAktuell(ohne);
+    try {
+      const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
+      const { gabaritFuerDokument } = await import("../../../lib/dokument/gabarite.js");
+      const vorher = U.version(DOKUMENTE);
+      const r = await dokumentAblage.versenden(dok.id, gabaritFuerDokument(dok),
+        { empfaenger: [{ name: "Anna Beispiel", an: "ma:ma-anna", maId: "ma-anna" }], von: "Beispiel Statistik" });
+      expect(r.refus && r.refus.code).toBe("keine_berechtigung");
+      expect(r.refus.grund, "le refus nomme le domaine retiré").toContain("Dokumente in der App senden");
+      expect(U.version(DOKUMENTE), "rien n'est écrit").toBe(vorher);
+      expect(U.lies(NOTIF), "aucune cloche").toBeNull();
+    } finally { setVerlaufAkteur(null); setSchreibRechteAktuell(null); }
+  });
+
+  it("⑪ la porte refuse aussi sans personne à qui envoyer, et le dit", async () => {
+    welt();
+    const dok = await checklisteRangen();
+    const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
+    const { gabaritFuerDokument } = await import("../../../lib/dokument/gabarite.js");
+    const r = await dokumentAblage.versenden(dok.id, gabaritFuerDokument(dok),
+      { empfaenger: [{ name: "Cem Beispiel", an: null }] });
+    expect(r.refus.code).toBe("keine_empfaenger");
+    expect(r.refus.text).toBe("Keine Person mit Zugang zur App ausgewählt.");
+  });
+
   it("⑧ un modèle inconnu : le panneau le DIT, au lieu de se peindre vide", async () => {
     welt();
     lesen([{ id: "dok-x", vorlage: "unbekannt-xyz", version: 1, zustand: "Entwurf" }]);

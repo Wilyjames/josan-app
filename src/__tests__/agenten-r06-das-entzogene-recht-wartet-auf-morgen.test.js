@@ -280,9 +280,12 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // dossier d'un chantier est un geste des quatorze profils (« le bouton
     // doit s'afficher pour tout le monde »). Ici, le chiffre porté à Wilfrid
     // monte d'un domaine parce que Wilfrid l'a DONNÉ, et c'est écrit.
+    // 30.09 (Wortlaut 251, « oui pour tous les profils, continue ») : +
+    // « dokument-senden ». Envoyer un document dans l'app, PDF joint, aux
+    // concernés : un droit DONNÉ aux quatorze, retirable par la GF.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
-      "antraege", "abwesenheit", "nachrichten", "koordination", "akte",
+      "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
       "meldungen", "lesequittung"]);
   });
 

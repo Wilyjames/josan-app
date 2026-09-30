@@ -45,11 +45,10 @@ import { lnwPerioden } from "../../lib/lnw.js";
 import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../../lib/dokument/pdf.js";
 import {
-  dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger, appMeldungen,
+  dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
 import { pdfTeilen, pdfHerunterladen, linkOeffnen } from "../../lib/dokument/geraet.js";
 import { Z_GESENDET, istEingefroren } from "../../lib/dokument/objekt.js";
-import { notificationsRepository } from "../notifications/repository.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
 // rechargement à chaud, et le lint de la maison le refuse.
@@ -368,10 +367,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //  29.09.2026 · Wortlaut 248 — LES GESTES DE LA SORTIE.
   //  Télécharger, imprimer et partager N'ÉCRIVENT RIEN : la pièce se rend dans
   //  l'appareil, à la volée, pour tous les profils qui voient le document.
-  //  L'envoi dans l'app, lui, RANGE la pièce (`exportieren`, domaine
-  //  « dateien ») pour que la cloche la porte, puis sonne chez chaque
-  //  destinataire (domaine « meldungen »), puis marque le document « gesendet »
-  //  avec les noms — trois portes, chacune avec son droit, et un refus dit.
+  //  L'envoi dans l'app est UN acte, sous SON domaine (Wortlaut 251 :
+  //  « oui pour tous les profils ») : `dokumentAblage.versenden` range la
+  //  pièce, sonne chez chaque destinataire et marque « gesendet » avec les
+  //  noms. Un profil sans « dateien » envoie ; il ne range ni ne versionne.
   // ------------------------------------------------------------
   const dokVon = (id) => (alleDok || []).find((x) => x && x.id === id) || null;
   // 30.09.2026 · P5 (clause 248) — LE GABARIT VIENT DU DOCUMENT, PAS DE LA
@@ -433,17 +432,17 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
     const sperre = versandSperre(dok);
     if (sperre) return { refus: sperre };
-    const ex = await dokumentAblage.exportieren(id, gab, { von: akteur });
+    // 30.09.2026 · P5 — L'ENVOI PASSE PAR LA PORTE, PAS PAR TROIS GESTES
+    // RECOLLÉS. Le panneau rangeait lui-même la pièce, sonnait lui-même, puis
+    // marquait lui-même « gesendet » : trois écritures qu'aucune garde ne
+    // tenait ensemble, et dont la deuxième pouvait manquer sans que la
+    // première se reprenne. `dokumentAblage.versenden` (Wortlaut 251) est LA
+    // porte : elle porte sa garde de droit, sa trace et sa cloche. Le gabarit
+    // reste celui DU document envoyé, pour que la Kontrolle et le LNW
+    // envoient le leur et non celui de la branche DOKUMENT.
+    const r = await dokumentAblage.versenden(id, gab, { empfaenger, von: akteur });
     frisch();
-    if (ex && ex.refus) return ex;
-    const meldungen = appMeldungen(ex.dokument, gab, empfaenger,
-      { dateiId: ex.dokument.ausgabe && ex.dokument.ausgabe.dateiId, von: akteur });
-    if (!meldungen.length) return { refus: { text: "Keine Person mit Zugang zur App ausgewählt." } };
-    await notificationsRepository.sendeAlle(meldungen);
-    const namen = (empfaenger || []).filter((x) => x && x.an).map((x) => x.name).join(", ");
-    const z = await alsGesendet(ex.dokument, `In der App gesendet an: ${namen}`);
-    if (z && z.refus) return z;
-    return { gesendet: meldungen.length };
+    return r;
   };
   const exportGeste = async (id) => {
     const dok = dokVon(id);
@@ -453,6 +452,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+  // Le droit d'envoyer se lit dans la matrice, sous son domaine à lui.
+  const kannSenden = darfSchreiben("dokument-senden", drole, schreibRechte);
 
   if (!schirm) return null;
 
@@ -510,7 +511,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
-        darfSenden={kannSchreiben}
+        darfSenden={kannSenden}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}

@@ -228,6 +228,12 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // Wochenplan : deux ecrans que les quatorze voient, la clause ci-dessous
       // le verifie d elle-meme.
       akte: ["postfach", "plan"],
+      // 30.09.2026, Wortlaut 251 — envoyer un document dans l app, les
+      // quatorze profils. Le geste vit dans la Dokument-Ansicht de la phase C,
+      // qui s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail
+      // du Wochenplan : les deux memes ecrans que « akte », que les quatorze
+      // voient.
+      "dokument-senden": ["postfach", "plan"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -456,8 +462,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // monte parce que Wilfrid a DONNE un droit, et c est ecrit : « le bouton
     // doit s afficher pour tout le monde » — ouvrir le dossier d un chantier,
     // pour les quatorze profils, retirable par la Geschaeftsfuehrung.
-    expect(BEREICHE.length).toBe(40);
+    // 30.09.2026 : quarante et un, + `dokument-senden` (Wortlaut 251). Le
+    // chiffre monte parce que Wilfrid a DONNE un droit, et c est ecrit : « oui
+    // pour tous les profils, continue » — envoyer un document dans l app,
+    // retirable par la Geschaeftsfuehrung.
+    expect(BEREICHE.length).toBe(41);
     expect(BEREICHE).toContain("akte");
+    expect(BEREICHE).toContain("dokument-senden");
     expect(BEREICHE).toContain("zeitbefund");
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
@@ -526,9 +537,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 24.09.2026 : trente-huit depuis `ln_anforderung` — meme clause.
     // 29.09.2026 : trente-neuf depuis `zeitbefund` (update 17) — meme clause.
     // 29.09.2026 : quarante depuis `akte` (Wortlaut 243) — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(40);
+    // 30.09.2026 : quarante et un depuis `dokument-senden` (Wortlaut 251).
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(41);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 40).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 41).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -543,8 +555,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // vingt-quatre. `akte` est donne aux QUATORZE, master et chefin compris :
     // tous montent d un, personne ne se rapproche des deux qui ecrivent
     // partout, et la proportion ci-dessous tient (24 < 40 x 2/3).
+    // 30.09.2026, Wortlaut 251 : le Teamleiter passe de vingt-quatre a
+    // vingt-cinq. `dokument-senden` est DONNE aux quatorze, master et chefin
+    // compris : tous montent d un encore, personne ne se rapproche, et la
+    // proportion tient (25 < 41 x 2/3). La borne suit le don, la proportion
+    // reste la garde.
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
-    expect(dritter).toBeLessThan(25);
+    expect(dritter).toBeLessThan(26);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

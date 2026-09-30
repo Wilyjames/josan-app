@@ -5708,3 +5708,14 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    (8) Tant que les captures premium ne sont pas revues, seul un correctif
    bâti sur la version en ligne du matin se déploie ; la tête de v2-socle
    attend.]
+
+« oui pour tous les profils, continue » (30.09.2026, Wilfrid, CEO, à la question : l'envoi d'un document dans l'app, « In der App senden », suit-il le droit « dateien » ou est-il ouvert à tous les profils comme « Akte anlegen » ?)
+
+[→ (251) « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un
+   document préparé par l'app (clause 248) aux concernés par la cloche est
+   ouvert aux quatorze profils, comme télécharger, imprimer et WhatsApp le
+   sont déjà pour tous ceux qui voient le document ; la Geschäftsführung peut
+   retirer ce droit à un profil comme pour tout domaine. Mise en œuvre par la
+   fenêtre voisine : domaine « dokument-senden » (standard ALLE_PROFILE),
+   porte dokumentAblage.versenden sous ce seul domaine, darfSenden pour tous
+   dans la branche DOKUMENT, bancs de la matrice et du 248 à jour.]
