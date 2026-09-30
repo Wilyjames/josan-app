@@ -587,7 +587,12 @@ export default function DokumentAnsicht({
                         </label>}
                       <SignaturPad onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">
+                        {/* S38 : un bouton qui refuse dit POURQUOI, une phrase par cause. */}
                         <button className="btn-prim" disabled={laeuft || !zeichnen.bild || (kunde && !clean(zeichnen.kundenName))}
+                          title={laeuft ? tt("Wird gespeichert …")
+                            : !zeichnen.bild ? tt("Zuerst im Feld darüber unterschreiben.")
+                              : kunde && !clean(zeichnen.kundenName) ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.")
+                                : tt("Die Unterschrift für diese Zone speichern.")}
                           data-anker="dokument.unterschrift-speichern" onClick={unterschriftSpeichern}>
                           {tt("Unterschrift speichern")}</button>
                         <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-abbrechen"
