@@ -35,6 +35,13 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 // là où l'écran la lit. Une seule autorité pour un fait critique.
 import { abschlussVermerk, VERMERK_SPALTEN, vermerkFelder } from "../abschluss/logic.js";
 import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG } from "../../lib/lohnarten.js";
+// 29.09.2026 · Z3, clause 226 — LA PAIE NE LIT PLUS `state:ist` À LA MAIN.
+// `ist[e.id]` apparaissait trois fois dans ce fichier, chaque fois écrit
+// autrement. Les trois posent maintenant la même question à la même carte, et
+// c'est l'adaptateur du Zeitbefund qui sait où la réponse est rangée.
+// `leser.js` est PUR : il n'ouvre ni magasin, ni réseau, ni React — ce fichier
+// reste exactement aussi calculable qu'avant.
+import { karteOder } from "../zeitbefund/leser.js";
 
 // ---------- Arrondi ----------
 export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -245,8 +252,12 @@ export const lohnZeitraum = (e, L) =>
  *  payées reçoit sa ligne : sinon il est payé par le Nachweis et invisible à
  *  la porte du Steuerberater (la leçon du n°143, encore). `grund` reste les
  *  seuls Einsätze — le DATEV sépare les Lohnarten, l'écran sépare les puces. */
-export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null } = {}) {
+export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat, statusMap = null, kategorienJeMa = null, befund = null } = {}) {
   const K = normLohnKonfig(konfig);
+  // Z3 : `befund` est la carte des Zeitbefunde. Quand l'appelant n'en donne
+  // pas (App.jsx, qui ne bouge qu'en Z4), on en fabrique une sur le seul
+  // magasin qu'il a passé — et `karte.magazine` dit qu'elle n'en porte qu'un.
+  const karte = karteOder(befund, { ist });
   const map = {};
   // 03.09.2026, agents (banc « LOHNKERN · le nom qui porte l'argent ») —
   // LA LIGNE DE PAIE PORTAIT LA CLÉ, PAS L'HOMME. Le n°321 a fait passer la
@@ -289,7 +300,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (!e || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    const L = lohnEinsatz(sd, K, e, ist[e.id]);
+    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
     // n°321 — DEUX PORTES REMPLISSENT CETTE CARTE, ET ELLES NE POSAIENT PAS LA
     // MÊME CLÉ. Ici le nom de la CELLULE du plan (déjà `clean`é par
     // weekEinsaetze) ; vingt lignes plus bas, celui des STAMMDATEN, qui ne
@@ -460,8 +471,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
  *  l'argent a été coupé à cet homme : l'ENDROIT, jamais le montant — celui-ci
  *  reste l'affaire de `abzuegeJeKey`, une seule autorité par centime. */
 export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode = "monat",
-  statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null } = {}) {
+  statusMap = null, abzuegeJeKey = null, kategorien = null, abzugMonate = null,
+  befund = null } = {}) {
   const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
   const groups = {};
   // 05.09.2026 · DÉCISION 27 — LES MOIS QU'UNE RANGÉE TOUCHE.
   //  La Freigabe se donne par MOIS et par homme (`state:lohnfreigabe`) ; une
@@ -484,7 +497,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     const key = periodenKey(e.date, periode);
     if (key == null) continue;
     merkeMonat(key, monthKey(e.date));
-    const L = lohnEinsatz(sd, K, e, ist[e.id]);
+    const L = lohnEinsatz(sd, K, e, karte.istFuer(e));
     const g = groups[key] || (groups[key] = {
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
@@ -614,15 +627,17 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
 }
 
 /** Détail Einsatz par Einsatz d'un MA sur un mois — pour le PDF/l'aperçu. */
-export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, monat, statusMap = null } = {}) {
+export function maMonatDetail({ einsaetze = [], sd, konfig, ist = {}, name, monat,
+  statusMap = null, befund = null } = {}) {
   const K = normLohnKonfig(konfig);
+  const karte = karteOder(befund, { ist });   // Z3 — voir `berechneLohnMonat`
   const rows = [];
   for (const e of einsaetze) {
     // n°321 : idem — le détail du PDF ne peut pas voir moins que le Verlauf.
     if (!e || !gleicherName(e.name, name) || !e.date) continue;
     if (monat && monthKey(e.date) !== monat) continue;
     if (!zaehltMit(e, K, statusMap)) continue;
-    rows.push({ ...e, L: lohnEinsatz(sd, K, e, ist[e.id]) });
+    rows.push({ ...e, L: lohnEinsatz(sd, K, e, karte.istFuer(e)) });
   }
   rows.sort((a, b) => a.date - b.date);
   return rows;

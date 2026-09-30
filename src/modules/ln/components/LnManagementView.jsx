@@ -39,6 +39,11 @@ import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
+// 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
+// la Durchführung, le Lohn-Monat, les Abwesenheiten et la Sakra-Mappe, avec
+// sa vue `ln`. Import par le chemin du composant : `modules/zeitbefund/
+// index.js` est lu par des lecteurs qui tournent hors navigateur (Z2).
+import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
@@ -1015,7 +1020,14 @@ export default function LnManagementView(props) {
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
-          <button className={seg === "praesenz" ? "on" : ""} onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
+          {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
+              MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
+              une (`df-volet-zeit`, `abw-volet-zeit`, `lm-volet-zeit`,
+              `ma-sakra-zeit`) ; celle-ci se visait par son libellé, donc par
+              sa langue. Une recette qui vise un mot traduit ne mesure plus
+              rien dès qu'on ouvre l'écran en turc. */}
+          <button className={seg === "praesenz" ? "on" : ""} data-anker="ln-volet-praesenz"
+            onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
@@ -1091,6 +1103,26 @@ export default function LnManagementView(props) {
               même réglage de domaine que la Durchführung. */}
           <PraesenzKontrolle week={week} drole={drole} ist={props.ist || {}} anwesen={props.anwesen || {}} toast={toast}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}/>
+          {/* ============================================================
+              29.09.2026 · Z4, CLAUSE 226 — LE MÊME ÉCRAN, LA MÊME DONNÉE.
+              La Präsenz-Kontrolle ci-dessus reste là où elle est (rien n'est
+              retiré). Sous elle, la Zeiterfassung montre la MÊME semaine par
+              la porte `ln` : mêmes Zeitbefunde, même entrée de matrice
+              (« zeitbefund »), mêmes sept commandes. Cinq écrans saisissaient
+              la même journée ; ils en partagent maintenant une seule.
+              `null` ≠ `{}` : les magasins traversent tels que l'hôte les
+              tient, et quatre silences donnent « nicht gemessen ».
+              ============================================================ */}
+          <div data-anker="ln-praesenz-zeit">
+            <Zeiterfassung week={week} sicht="ln" drole={drole}
+              schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+              anwesen={props.anwesen != null ? props.anwesen : null}
+              ist={props.ist != null ? props.ist : null}
+              durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
+              antraege={props.antraege != null ? props.antraege : null}
+              conf={props.conf2 != null ? props.conf2 : null}
+              toast={toast}/>
+          </div>
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}

@@ -22,16 +22,29 @@ import { isoDay, dateLabel, istTagesDatum, berlinDatum } from "../../lib/dates.j
 // Urlaub »). On l'IMPORTE plutôt que d'en réécrire un second ici : deux
 // barèmes pour une même question, c'est exactement le piège du SINGLE_SOURCE.
 import { KATEGORIE_VORRANG } from "../lohn/nachweis.js";
+// 29.09.2026 · Z3, clause 226 — le Zeitbefund et ce fichier posaient la MÊME
+// question (un Antrag en vigueur recouvre-t-il ce jour ?) avec deux écritures
+// différentes. Une seule vit désormais, dans l'adaptateur, et les deux la
+// lisent. `adapter.js` est pur : ce fichier reste sans I/O.
+import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
 
-/** Statut temporel d'une période par rapport à aujourd'hui. */
+/** Statut temporel d'une période par rapport à aujourd'hui.
+ *
+ *  29.09.2026 · Z3, clause 226 — « CETTE PÉRIODE RECOUVRE-T-ELLE CE JOUR ? »
+ *  N'A QU'UNE RÉPONSE. Elle s'écrivait ici (`v > h` / `b < h`) et une seconde
+ *  fois dans l'adaptateur du Zeitbefund (`deckt`). Deux écritures d'un seul
+ *  encadrement de dates : le jour où l'une traite `bis` absent autrement que
+ *  l'autre, le bandeau des absences et la journée que la paie compte cessent
+ *  de parler du même homme — c'est le n°111 tout entier. La question passe
+ *  donc par `antragDecktTag` ; ce qui reste ici, ce sont les DEUX AUTRES
+ *  réponses (avant, après), que le Zeitbefund n'a jamais eu à donner. */
 export function periodenStatus(von, bis, heuteIso) {
   const h = tag(heuteIso), v = tag(von), b = tag(bis || von);
   if (!v) return "unbekannt";
-  if (b < h) return "vorbei";
-  if (v > h) return "kommend";
-  return "aktiv";
+  if (antragDecktTag({ von: v, bis: b }, h)) return "aktiv";
+  return b < h ? "vorbei" : "kommend";
 }
 
 /** Jours « nein » d'un Mitarbeiter (state:verf), regroupés en périodes
@@ -65,7 +78,10 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     quelle: a.quelle === "buero" ? "telefonisch erfasst" : "vom Mitarbeiter beantragt",
     fileId: a.fileId || null, antragId: a.id,
   });
-  const genehmigt = antraege.filter((a) => a && a.status === "genehmigt" && a.von);
+  // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et
+  // c'est celui que le Zeitbefund lit. Le littéral « genehmigt » vivait ici en
+  // quatre exemplaires ; celui-ci était le premier que la paie croise.
+  const genehmigt = antraege.filter((a) => antragInKraft(a) && a.von);
   const urlaub = genehmigt.filter((a) => a.typ === "urlaub").map((a) => mach(a, "Urlaub"));
   const krank = genehmigt.filter((a) => a.typ === "krank").map((a) => mach(a, "Krank"));
   const nameVon = new Map((mitarbeiter || []).map((m) => [m.id, m.name]));
@@ -143,7 +159,7 @@ export function urlaubstageImKrank(antraege, krank) {
   if (!n || !von) return [];
   const tage = new Set();
   for (const u of antraege || []) {
-    if (!u || u.typ !== "urlaub" || u.status !== "genehmigt") continue;
+    if (!u || u.typ !== "urlaub" || !antragInKraft(u)) continue;   // Z3 — un seul mot
     if (String(u.name || "").trim().toLowerCase() !== n || !u.von) continue;
     const uVon = tag(u.von), uBis = tag(u.bis || u.von);
     const d0 = von > uVon ? von : uVon;
@@ -274,7 +290,7 @@ export const AU_ABSCHLUSS_GRUND = "AU nie erhalten";
 export function krankOhneAU(antraege, heute = new Date()) {
   const h = heute instanceof Date ? heute : new Date(heute);
   return (antraege || [])
-    .filter((a) => a && a.typ === "krank" && a.status === "genehmigt" && !a.fileId && a.von)
+    .filter((a) => a && a.typ === "krank" && antragInKraft(a) && !a.fileId && a.von)   // Z3
     .map((a) => {
       const ab = new Date(tag(a.von) + "T00:00:00");
       const tage = isNaN(ab) ? 0 : Math.max(0, Math.floor((h - ab) / 86400000));
