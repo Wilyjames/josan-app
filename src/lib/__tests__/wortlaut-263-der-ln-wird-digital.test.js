@@ -280,6 +280,23 @@ describe("UNITÉ · Wortlaut 263 ④ — le n° 12 est la signature du Bauüberw
     }
   });
 
+  it("« est-ce un Leistungsnachweis ? » s'écrit UNE fois, et couvre les trois types, eux seuls", () => {
+    // La question que la correction du manager (②) et le retour au manager
+    // (⑥) posent avant d'agir. Composer l'identifiant ailleurs en ferait une
+    // seconde règle, qui divergerait au premier type ajouté.
+    expect(V.LNW_VORLAGEN).toEqual(["LNW-FWD", "LNW-FSG", "LNW-INFRAGO"]);
+    for (const typ of [LNW_FWD, LNW_FSG, LNW_INFRAGO]) {
+      const { dok, gabarit } = lnw(typ, "v-" + typ);
+      expect(V.LNW_VORLAGE_ID(typ), typ).toBe(gabarit.id);
+      expect(dok.vorlage, typ + " : le document garde cet identifiant").toBe(gabarit.id);
+      expect(V.istLnwVorlage(dok.vorlage), typ).toBe(true);
+    }
+    // Ni la Checkliste, ni un modèle inconnu, ni le vide.
+    expect(V.istLnwVorlage(C.checklisteGabarit(2026).id)).toBe(false);
+    expect(V.istLnwVorlage("JOS-QM-FB-D3")).toBe(false);
+    expect(V.istLnwVorlage(null)).toBe(false);
+  });
+
   it("la Sakra ne signe que sur l'InfraGO ; le FWD et le FSG ont le supérieur de la maison à la place", () => {
     const ids = (typ) => lnw(typ, "z-" + typ).gabarit.unterschriften.map((u) => u.id || null);
     expect(ids(LNW_INFRAGO)).toEqual(["sakra", null, "auftraggeber", null]);
@@ -846,5 +863,64 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — le receveur rend le LN signé, et le b
       onZurueckAnManager: async () => ({ dateiId: "dokp-muster", gemeldet: 4 }),
     }));
     expect(html.includes('data-anker="dokument.zurueck-an-manager"')).toBe(false);
+  });
+});
+
+// ============================================================
+//  Wortlaut 263 (fin) et 260 — LE PAPIER RESTE.
+//
+//  « Tous les LN ne se signeront pas digitalement : c'est une alternative qui
+//  doit exister, parce que tous les Bauüberwacher n'acceptent pas la
+//  signature digitale ; le papier reste (clause 260). »
+//
+//  CE BLOC EST UN GARDE, PAS UNE POSE. Il ne construit rien : il vérifie que
+//  ce que la mission L2 a ajouté — la correction à la main, le retour au
+//  manager, la case Blockschrift — n'a RETIRÉ ni l'impression, ni la
+//  signature à la main, ni la pièce de retour. Le jour où l'un des trois
+//  disparaîtrait d'un écran, c'est ici que cela se dirait.
+// ============================================================
+describe("CHAÎNE · Wortlaut 263 ⑤ / 260 — le papier reste : imprimer, signer à la main, rendre la pièce", () => {
+  const rendre = (el) => renderToStaticMarkup(el)
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&#x2F;/g, "/");
+
+  it("le gabarit d'un LNW garde ses zones de PAPIER, et elles ne comptent pas pour la signature dans l'app", async () => {
+    const U = await import("../dokument/unterschrift.js");
+    for (const typ of [LNW_INFRAGO, LNW_FWD, LNW_FSG]) {
+      const { dok, gabarit } = lnw(typ, "lnw-papier-" + typ);
+      const zonen = U.zonenVon(gabarit);
+      const stand = U.unterschriftenStand(dok, zonen);
+      // `gesamt` reste le nombre de cases du bloc — l'écran les montre toutes,
+      // chacune avec son motif ; `imApp` est celui des zones signables ici.
+      expect(stand.gesamt, typ + " : toutes les cases du bloc").toBe(zonen.length);
+      expect(stand.imApp, typ + " : au moins une zone signable dans l'app").toBeGreaterThan(0);
+      expect(stand.imApp, typ + " : et jamais plus que le bloc entier").toBeLessThanOrEqual(stand.gesamt);
+      // La règle ne faiblit pas : rien de signé, rien de complet.
+      expect(stand.vollstaendig, typ + " : sans une signature, rien n'est complet").toBe(false);
+    }
+    // InfraGO : la case Blockschrift est une case de PAPIER, et le reste.
+    const { gabarit } = lnw(LNW_INFRAGO, "lnw-papier-bs");
+    const bs = U.zonenVon(gabarit).find((z) => z.label.includes("Name des SAKRA in Blockschrift"));
+    expect(bs, "la case Blockschrift existe").toBeTruthy();
+    expect(bs.papier, "elle ne se signe pas dans l'app").toBe(true);
+  });
+
+  it("l'écran garde l'impression et la pièce de retour, à côté des gestes neufs de la clause 263", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO, "lnw-papier-schirm");
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: dok, gabarit, darfSchreiben: true, darfSenden: true,
+      onDrucken: async () => ({}), onRueckgabe: async () => ({}),
+      onKorrigieren: async () => ({ geaendert: 1 }),
+      onZurueckAnManager: async () => ({ dateiId: "dokp-muster", gemeldet: 4 }),
+    }));
+    // LE PAPIER : on imprime, et on dépose la feuille signée à la main.
+    expect(html, "l'impression est restée").toContain('data-anker="dokument.drucken"');
+    expect(html, "la pièce de retour est restée").toContain('data-anker="dokument.rueckgabe-waehlen"');
+    // LE NUMÉRIQUE : les deux gestes de la clause 263 sont là aussi. Les deux
+    // chemins coexistent — c'est exactement ce que la clause demande.
+    expect(html).toContain('data-anker="dokument.bearbeiten"');
+    expect(html).toContain('data-anker="dokument.zurueck-an-manager"');
+    // Et chaque zone du bloc de signature est montrée, papier comprise.
+    expect(html).toContain('data-anker="dokument.unterschrift-zone"');
   });
 });
