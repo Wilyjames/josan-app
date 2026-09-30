@@ -5913,3 +5913,52 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    part dans les deux mondes ; l'attente de la clause 228 (revue des captures
    premium avant tout déploiement) est levée par cette décision. Ce qui
    n'est pas vert ne part pas.]
+
+« les lnachweissignerdigitalement ou sur papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app par kalenderwoche...donc il faut creer une sorte de leistungsnachweis postfach » « qui sera naturellement lier au baustelle postfach » « donc sort un concept pour ce nouveau module » « non pas seulement par kalenderwoche..le sortierung pourra se faire pro tag , pro woche , pro monat ou pro jahr » « et cadoit etre completemnt lier au baustellepostfach...si le zuordnung  est fait ds l un des 2 module..le sortierung se fait automatiquement dans lautre » (30.09.2026, entre 19h25 et 19h45, Wilfrid, CEO)
+
+[→ (266) UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU
+   ANNÉE, COMPLÈTEMENT LIÉ AU BAUSTELLEN-POSTFACH — SUR CONCEPT. Les
+   Leistungsnachweise signés, digitalement (clause 263) ou sur papier (le
+   formulaire signé, scanné et téléversé), et envoyés au
+   Leistungsnachweis-Manager, se rangent dans l'app : une sorte de
+   Leistungsnachweis-Postfach, où chaque LN se retrouve avec son état
+   (vorbereitet, envoyé, signé, revenu), sa pièce signée et son PDF, et
+   s'ouvre de là. Le tri ne se fait pas seulement par Kalenderwoche : pro
+   Tag, pro Woche, pro Monat ou pro Jahr. Les LN du flux classique (papier
+   téléversé) y figurent comme les digitaux : un seul endroit. Ce Postfach est
+   COMPLÈTEMENT lié au Baustellen-Postfach : une seule source ; si la
+   Zuordnung (à quel chantier, à quelle période) est faite dans l'un des deux
+   modules, le rangement se fait automatiquement dans l'autre, sans double
+   saisie. Wilfrid demande un CONCEPT pour ce nouveau module avant sa
+   construction (docs/KONZEPT-LEISTUNGSNACHWEIS-POSTFACH-2026-09-30.md).]
+
+« optimise egalement le datacenter de l app .. qui est la source de tout les document de tout les abteilung..chaque autre abteilung n ont plus a faire des copie particulier mais pointe juste leur zeiger dans le document sur le datencenter ....le data center doit etre mieux programmer , mieux optimiser , moderniser , tres tres intelligent » (30.09.2026, vers 20h05, Wilfrid, CEO)
+
+[→ (267) LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES
+   LES ABTEILUNGEN, ET IL DEVIENT INTELLIGENT. Chaque document de la maison
+   (LN, Checkliste, Kontrolle, Belege, Nachweise, Zertifikate, Berichte,
+   Protokolle, pièces des Mitarbeiter, des chantiers, des véhicules, des
+   logements) vit UNE fois, dans le Datencenter ; les autres Abteilungen ne
+   font plus de copies particulières : elles pointent leur Zeiger sur le
+   document du Datencenter (une référence, jamais une copie), et le
+   Datencenter sait pour chaque document qui pointe dessus, d'où il vient,
+   ce qu'il prouve, où il manque. Le Datencenter doit être mieux programmé,
+   mieux optimisé, modernisé et « très très intelligent » : recherche,
+   classement, liens, manques, échéances, doublons, et ce qu'il propose de
+   lui-même. Concept à écrire, avec le Leistungsnachweis-Postfach (266), qui
+   en est une vue.]
+
+« l app entiere doit etre rendu smart..l app doit mitdenken avec l usager..relechir en profondeur sur toutes les problematiques , assister l usager dans tout les domma domaines...le mindset de l app doit etre verbessern , rendu plus smart..ca ne doit pas seulement etre une app qui reagit a cequi est defini mais une app qui sur la base de ce qui est la peut prevoir , reflechir , mitdenken , proposer les solutions de facon proactive , prevenir , reflechir,,,oriente l application dans ce sens » « l application doit etre orienter smart » (30.09.2026, vers 20h05 et 20h10, Wilfrid, CEO)
+
+[→ (268) L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC
+   L'USAGER. Ce n'est plus seulement une app qui réagit à ce qui est défini :
+   sur la base de ce qui est là (le plan, les Nachweise, les échéances, les
+   Befunde, l'historique), elle prévoit, réfléchit, mitdenkt, propose des
+   solutions de façon proactive, prévient, et assiste l'usager dans tous les
+   domaines. Le « mindset » de l'app est à améliorer dans ce sens, en
+   profondeur, sur toutes les problématiques ; l'application entière est à
+   orienter ainsi. Concept à écrire : où l'app pense déjà (Planungsassistent,
+   file de décision, radar, Wirtschaft, Unterkunft-Entscheidung), ce qu'elle
+   doit apprendre à prévoir et à proposer, domaine par domaine, et la règle
+   qui ne change pas : elle propose et prévient, l'humain décide, rien n'est
+   inventé.]
