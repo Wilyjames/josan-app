@@ -783,6 +783,15 @@ export const AKTION_LABEL = {
   //  avec l'ancien régime et le nouveau en toutes lettres.
   // ----------------------------------------------------------
   vma_regel_geaendert: "VMA-Regel geändert",
+  // ----------------------------------------------------------
+  //  30.09.2026 · MISSION E2 (Wortlaut 219) — LE PRIX DE L'HEURE, DATÉ.
+  //  Le geste par lequel un Grundlohn, un taux fixe par fonction ou un
+  //  Funktions-Zusatz individuel change À PARTIR D'UN JOUR, et celui par
+  //  lequel on reprend cette version. `lohn/repository.js` les émet, avec
+  //  l'ancienne ligne et la nouvelle en toutes lettres.
+  // ----------------------------------------------------------
+  lohn_kondition_gesetzt: "Kondition gesetzt",
+  lohn_kondition_zurueckgenommen: "Kondition zurückgenommen",
   // La forme à espace du Nachweissatz n'avait aucun libellé : elle n'est émise
   // que par un `spur(…)`, porte que le balayage ne voit pas. Elle en a un.
   "nachweis-satz geaendert": "Nachweissatz geändert",

@@ -12175,4 +12175,93 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin ANKER-E1-WIRTSCHAFT ---- */
 
+/* ============================================================
+   == ANKER-E2-KONDITIONEN == LE PRIX DE L HEURE, AVEC SA DATE
+   30.09.2026 — phase E, mission E2, update 10 du concept, Wortlaut 219 ;
+   clause 228 (rendu premium) et charte 4B, posees sur les jetons de P0.
+
+   CE QUE CET ECRAN MONTRE, et pourquoi il a besoin de ses propres regles :
+   une serie de versions datees d un meme nombre. Trois choses doivent se
+   lire d un coup d oeil, et aucune classe de la maison ne les portait
+   ensemble : le montant (chiffres tabulaires, aligne a droite), la plage
+   de validite (une date, puis bis, puis une date ou bis heute), et l etat
+   de la version (sa pastille, jamais la couleur d un bouton).
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne declare aucune couleur en dur : tout
+   cite les jetons de role de P0 (--flaeche, --tinte, --linie, --linie-weich,
+   --akzent, --st-warn, --tx-muted) et les pastilles restent .wchip, deja
+   posees et deja prouvees dans les deux themes. Aucun !important n est
+   ajoute ; le plafond de 105 ne monte pas. Aucune regle posee plus haut
+   n est reecrite : .card, .inp, .btn-prim, .btn-ghost, .btn-danger et
+   .wchip gardent ce qu elles ont.
+
+   LE TELEPHONE A LE DERNIER MOT. Sous 430 px : une seule colonne, l en tete
+   colle, les actions passent en bas et prennent toute la largeur, chaque
+   cible garde ses 44 px, et la ligne d une version se replie au lieu de
+   pousser une barre de defilement horizontale.
+
+   Garde : src/modules/lohn/__tests__/e2-konditionen-schirm-charte.test.js
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.kge{display:flex;flex-direction:column;gap:var(--sp-4)}
+.kge-kopf{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ align-items:flex-end;justify-content:space-between;gap:var(--sp-3);
+ padding:var(--sp-3) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.kge-kopf-text{min-width:0}
+.kge-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
+.kge-unter{margin:2px 0 0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese)}
+.kge-stichtag{display:flex;flex-direction:column;gap:4px;min-width:200px}
+.kge-stichtag>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.3px;color:var(--tx-muted)}
+.kge-leer,.kge-warn{margin:0;padding:var(--sp-3);border-radius:var(--r-m);
+ font-size:var(--t-klein);border:1px solid var(--linie-weich);
+ background:var(--flaeche-tief);color:var(--tx-muted)}
+.kge-warn{border-color:var(--st-warn);color:var(--tinte)}
+.kge-neu{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4)}
+.kge-gitter{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.kge-feld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.kge-feld>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.3px;color:var(--tx-muted)}
+.kge-feld-breit{grid-column:1/-1}
+.kge-probe{margin:0;padding:var(--sp-3);border-radius:var(--r-m);
+ border:1px solid var(--linie-weich);background:var(--flaeche-tief);
+ font-size:var(--t-text);color:var(--tinte)}
+.kge-quelle{color:var(--tx-muted);font-size:var(--t-klein)}
+.kge-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.kge-aktionen>button{min-height:var(--tap)}
+.kge-serien{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.kge-serie{padding:0;overflow:hidden}
+.kge-serie-kopf{display:flex;align-items:center;justify-content:space-between;
+ gap:var(--sp-3);width:100%;min-height:var(--tap);padding:var(--sp-3) var(--sp-4);
+ background:transparent;border:none;color:var(--tinte);font-family:inherit;
+ font-size:var(--t-text);font-weight:var(--fw-text);text-align:left;cursor:pointer;
+ transition:background var(--tr-fix)}
+.kge-serie-kopf:hover{background:var(--flaeche-tief)}
+.kge-serie-titel{min-width:0;overflow-wrap:anywhere}
+.kge-serie-zahl{flex:none;min-width:26px;padding:2px 8px;border-radius:var(--r-voll);
+ background:var(--akzent-weich);color:var(--akzent-tx);
+ font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;text-align:center}
+.kge-verlauf{list-style:none;margin:0;padding:0 var(--sp-4) var(--sp-3);
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.kge-version{display:grid;align-items:center;gap:var(--sp-2);
+ grid-template-columns:auto auto 1fr auto auto;
+ padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+.kge-betrag{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+.kge-spanne{font-size:var(--t-klein);color:var(--tinte);white-space:nowrap}
+.kge-notiz{min-width:0;font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:anywhere}
+.kge-zurueck{min-height:var(--tap)}
+.kge-ruecknahme{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);
+ border-color:var(--st-gefahr)}
+@media(max-width:430px){
+ .kge-kopf{align-items:stretch;flex-direction:column}
+ .kge-stichtag{min-width:0}
+ .kge-gitter{grid-template-columns:1fr}
+ .kge-version{grid-template-columns:1fr;gap:4px}
+ .kge-spanne{white-space:normal}
+ .kge-aktionen{justify-content:stretch}
+ .kge-aktionen>button,.kge-zurueck{width:100%}
+}
+/* ---- fin ANKER-E2-KONDITIONEN ---- */
 `;
