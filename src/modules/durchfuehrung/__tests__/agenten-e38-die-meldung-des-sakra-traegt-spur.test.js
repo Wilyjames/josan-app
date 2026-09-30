@@ -42,9 +42,35 @@ import { AKTION_LABEL, aktionLabel } from "../../verlauf/aktionen.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8")
   .replace(/\r\n/g, "\n");
+// ============================================================
+//  29.09.2026 · Z4 — LA FENÊTRE SE FERME SUR UNE BORNE, PLUS SUR UN NOMBRE.
+//
+//  Elle comptait 3 400 caractères depuis le titre du bloc. Ce nombre n'a
+//  jamais décrit le bloc : il décrivait sa longueur le jour où quelqu'un l'a
+//  mesurée. Huit lignes de commentaire ajoutées dans le bloc (le troisième
+//  argument de `mutiereAnwesen`, qui donne enfin son équipe et son jour à
+//  `sakraFehler`) ont poussé l'appel à `sakraMeldung` HORS du cadre, et le
+//  banc a rougi sur un code juste. Une fenêtre trop courte ne prouve rien :
+//  elle interdit d'écrire un mot de plus dans le bloc qu'elle surveille.
+//
+//  Les deux bornes sont désormais des ANCRES du fichier : le titre du bloc,
+//  et le premier élément qui le suit à l'écran (le Leistungsnachweis, qui
+//  porte son `data-testid`). Le cadre suit donc le bloc quand il grandit.
+//
+//  ET LES DEUX SONT VÉRIFIÉES. `indexOf` rend -1 quand il ne trouve pas, et
+//  `slice(a, -1)` ne rend pas « rien » : il rend TOUT LE FICHIER moins un
+//  caractère. Une borne disparue transformerait ce banc en un vert qui lit
+//  seize mille lignes et trouve forcément ce qu'il cherche
+//  [[un-pass-qui-commente-le-desastre]]. On refuse au lieu de mesurer faux.
+// ============================================================
+const TEAM_VON = APP.indexOf("Team melden (Sakra):");
+const TEAM_BIS = APP.indexOf('data-testid="mc-ln-nachweis"', TEAM_VON);
+if (TEAM_VON < 0 || TEAM_BIS <= TEAM_VON) {
+  throw new Error("Bloc « Team melden (Sakra) » introuvable dans App.jsx : "
+    + `début=${TEAM_VON}, fin=${TEAM_BIS}. Le banc refuse de mesurer une fenêtre fausse.`);
+}
 /** Le bloc « ⭐ Team melden (Sakra) » seul — on ne juge pas le reste de l'écran. */
-const TEAM = APP.slice(APP.indexOf("Team melden (Sakra):"),
-  APP.indexOf("Team melden (Sakra):") + 3400);
+const TEAM = APP.slice(TEAM_VON, TEAM_BIS);
 
 const WOCHE = "P-E38-WOCHE";
 const SAKRA = "P-E38 Kevin Braun";

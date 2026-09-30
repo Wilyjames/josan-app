@@ -39,20 +39,34 @@ import { useLnManagement } from "../hooks.js";
 import RechnungAbgleich from "./RechnungAbgleich.jsx";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
+// 29.09.2026 · Z4 (clause 226) — l'onglet « Präsenz » ouvre le MÊME écran que
+// la Durchführung, le Lohn-Monat, les Abwesenheiten et la Sakra-Mappe, avec
+// sa vue `ln`. Import par le chemin du composant : `modules/zeitbefund/
+// index.js` est lu par des lecteurs qui tournent hors navigateur (Z2).
+import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
 import LnwTab from "./LnwTab.jsx";
 // Le droit vient de la matrice de la maison, jamais d'une liste gravée ici.
 import { darfSchreiben } from "../../../lib/roles.js";
+// 30.09.2026 · P5 (clause 237) — le registre des dossiers descend jusqu'à
+// l'onglet LNW : deux magasins, une seule couture (`aktenRegisterAus`).
+import { sGet } from "../../../lib/storage.js";
+import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+import { projekteRepository } from "../../projekte/repository.js";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
 
 // --- Mini-présentiels (mêmes classes que le legacy, module découplé) ---
-function Sec({ n, t, sub, actions, children }) {
+// 30.09.2026 · P5 (clause 232) — une section peut porter son ancre, pour que
+// le registre des pages vise la PORTE d'un onglet et pas seulement son
+// contenu. Facultatif : sans `anker`, la section rend ce qu'elle rendait.
+function Sec({ n, t, sub, actions, children, anker }) {
   return (
-    <section className="sec">
+    <section className="sec" data-anker={anker || undefined}>
       <div className="sec-h"><span className="sec-n">{n}</span><span className="sec-t">{tt(t)}</span>
         {actions && <span className="sec-act">{actions}</span>}</div>
       {sub && <div className="sec-sub">{tt(sub)}</div>}
@@ -170,6 +184,14 @@ export default function LnManagementView(props) {
   const [korrKlaer, setKorrKlaer] = useState(null);
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const alleKlaerungen = klaerQ.data || [];
+  // 30.09.2026 · P5 (clause 237) — LE REGISTRE DES DOSSIERS, POUR L'ONGLET
+  // LNW. Mêmes clés et même couture que l'hôte des panneaux de la phase C :
+  // deux magasins, une seule règle (`aktenRegisterAus`). `undefined` veut dire
+  // « pas encore lu » et descend en `null` : la préparation n'affirme alors
+  // pas qu'il n'y a pas de dossier.
+  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
   const [schreibTxt, setSchreibTxt] = useState("");
   // P4-Korr : panneau « Manuell zuordnen » d'une Baustellenbox (édition période).
   const [zeitraumZiel, setZeitraumZiel] = useState(null); // box.key ciblée
@@ -1015,7 +1037,14 @@ export default function LnManagementView(props) {
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>
-          <button className={seg === "praesenz" ? "on" : ""} onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
+          {/* 29.09.2026 · Z4, clause 232 — L'ANCRE, PARCE QUE CETTE PORTE EST
+              MESURÉE. Les quatre autres entrées de la Zeiterfassung en portent
+              une (`df-volet-zeit`, `abw-volet-zeit`, `lm-volet-zeit`,
+              `ma-sakra-zeit`) ; celle-ci se visait par son libellé, donc par
+              sa langue. Une recette qui vise un mot traduit ne mesure plus
+              rien dès qu'on ouvre l'écran en turc. */}
+          <button className={seg === "praesenz" ? "on" : ""} data-anker="ln-volet-praesenz"
+            onClick={() => setSeg("praesenz")}>{tt("Präsenz")}</button>
           <button className={seg === "rechnung" ? "on" : ""} onClick={() => setSeg("rechnung")}>{tt("Rechnungen")}
             {(rgBilanz.vorschlag > 0 || rgBilanz.manuell > 0) &&
               <span className="seg-badge">{(rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0)}</span>}</button>
@@ -1053,13 +1082,27 @@ export default function LnManagementView(props) {
 
       {/* ---------- UPDATE 5 : préparer le LNW FWD / InfraGO ---------- */}
       {seg === "lnw" &&
-        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN"
+        <Sec n="LNW" t="LEISTUNGSNACHWEIS VORBEREITEN" anker="ln.lnw-vorbereitung"
           sub="Nach Kunde und Periode, aus dem Muster des Kunden. Die Vorbereitung ist KEIN angenommener Leistungsnachweis und kein Stundennachweis: sie geht zur Unterschrift. Ein Kunde ohne geregelten LNW-Typ wird gefragt, nie geraten; ein Rollencode ohne Zuordnung blockiert die Finalisierung und bleibt sichtbar.">
           {/* `props.ist` — les heures RÉELLES validées. Sans elles, le
               brouillon retomberait sur le prévu et partirait à la signature
               avec les heures du PLAN. */}
+          {/* 30.09.2026 · P5 (clause 237) — LE REGISTRE DES DOSSIERS DESCEND
+              AVEC. Sans lui, la préparation ne connaît aucun numéro d'AKTE et
+              le formulaire l'imprime « zu ergänzen » alors que la maison le
+              sait. `null` tant que la lecture n'a pas eu lieu : un registre
+              non lu n'est pas un registre vide. */}
           <LnwTab data={data} week={week} ist={props.ist} akteur={akteur}
-            darfSchreiben={darfSchreiben("dateien", drole)} toast={toast}/>
+            aktenRegister={aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)}
+            projekte={projekteQ.data === undefined ? null : (projekteQ.data || [])}
+            darfSchreiben={darfSchreiben("dateien", drole)}
+            /* 30.09.2026 · P5 (Wortlaut 251) — le rôle et les droits d'écriture
+               descendent, pour que l'onglet lise LUI-MÊME le domaine
+               « dokument-senden » : l'envoi est ouvert aux quatorze profils,
+               l'écriture ne l'est pas. */
+            drole={drole}
+            schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+            toast={toast}/>
         </Sec>}
 
       {/* ---------- File de travail « ohne LN/RE » (par jour) ---------- */}
@@ -1091,6 +1134,26 @@ export default function LnManagementView(props) {
               même réglage de domaine que la Durchführung. */}
           <PraesenzKontrolle week={week} drole={drole} ist={props.ist || {}} anwesen={props.anwesen || {}} toast={toast}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}/>
+          {/* ============================================================
+              29.09.2026 · Z4, CLAUSE 226 — LE MÊME ÉCRAN, LA MÊME DONNÉE.
+              La Präsenz-Kontrolle ci-dessus reste là où elle est (rien n'est
+              retiré). Sous elle, la Zeiterfassung montre la MÊME semaine par
+              la porte `ln` : mêmes Zeitbefunde, même entrée de matrice
+              (« zeitbefund »), mêmes sept commandes. Cinq écrans saisissaient
+              la même journée ; ils en partagent maintenant une seule.
+              `null` ≠ `{}` : les magasins traversent tels que l'hôte les
+              tient, et quatre silences donnent « nicht gemessen ».
+              ============================================================ */}
+          <div data-anker="ln-praesenz-zeit">
+            <Zeiterfassung week={week} sicht="ln" drole={drole}
+              schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+              anwesen={props.anwesen != null ? props.anwesen : null}
+              ist={props.ist != null ? props.ist : null}
+              durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
+              antraege={props.antraege != null ? props.antraege : null}
+              conf={props.conf2 != null ? props.conf2 : null}
+              toast={toast}/>
+          </div>
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}

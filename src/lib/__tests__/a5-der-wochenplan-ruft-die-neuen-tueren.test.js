@@ -189,9 +189,17 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
 
   it("la ligne de matériel du Wochenplan porte le champ Box, et lui seul pour un ATWS", () => {
     // La colonne existe pour toute la table…
-    expect(APP).toContain('<th>{tt("Einheit")}</th><th>{tt("Box")}</th>');
+    //
+    // 30.09.2026 · P5 — CE CAS MESURE LES COLONNES, PAS LEURS ATTRIBUTS. Il
+    // citait les deux en-têtes au caractère près : depuis que « Menge »,
+    // « Einheit » et « Box » s'alignent à droite en chiffres tabulaires
+    // (clause 228, la table n'était pas une `.tbl`), ils portent `className
+    // ="num"` et le cas rougissait sans qu'aucune colonne ait bougé. Il
+    // nomme les deux en-têtes dans leur ORDRE, et exige en plus l'alignement
+    // — il mesure donc plus qu'avant, pas moins.
+    expect(APP).toMatch(/<th className="num">\{tt\("Einheit"\)\}<\/th><th className="num">\{tt\("Box"\)\}<\/th>/);
     // …et la CELLULE est vide hors ATWS : pas un « 0 » grisé.
-    expect(APP).toContain('<td>{istAtws(m)?<input className="k2-in cell mat-mg" inputMode="numeric"');
+    expect(APP).toMatch(/<td className="num">\{istAtws\(m\)\?<input className="k2-in cell mat-mg"/);
     expect(APP).toContain('onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>');
     // L'écriture passe par la porte unique, à chaque frappe.
     expect(APP).toContain("b.mat[mi]=matNormalisieren(m);");

@@ -24,7 +24,7 @@ import {
 import {
   lnwPerioden, lnwZeile, lnwZeilen, lnwBlaetter, lnwGabarit, lnwEntwurf,
   lnwVorbereiten, lnwDarfZumKunden, bruttoMinuten, endeDatum,
-  fwdTagSchreibweise, datumDeutsch, NICHTS_ZU_MELDEN,
+  fwdTagSchreibweise, datumDeutsch, sakraDesTages,
   FWD_ZEILEN_PRO_BLATT, INFRAGO_ZEILEN_PRO_BLATT,
 } from "../lnw.js";
 
@@ -47,47 +47,47 @@ const e = (o) => ({
 beforeEach(() => { setPausenregel(PAUSE_DEF()); });
 
 describe("La périodisation", () => {
-  it("1 à 7 jours = UN brouillon exact, même à cheval sur deux KW", () => {
+  // CLAUSE 237 (29.09) : « c est 1 par baustelle...si le baustelle est sur
+  // plusieurs jours..c est 1 leistungsnachweis c est 1 par baustelle selon son
+  // leistungszeitraum ». Les quatre bancs qui tenaient ici mesuraient la
+  // découpe de l'update 5 — un brouillon par mission courte, un LN par semaine
+  // ISO au-delà, une périodicité réglable chez le Kunde. Cette découpe N'EXISTE
+  // PLUS, et ces bancs mesurent maintenant qu'elle a bien disparu : un banc qui
+  // garderait l'ancienne règle empêcherait la nouvelle d'exister.
+  it("trois jours à cheval sur deux KW = UN Nachweis, pour tout le Leistungszeitraum", () => {
     // 26.09.2026 est un samedi (KW 39), 28.09 un lundi (KW 40).
     const p = lnwPerioden({ von: "2026-09-26", bis: "2026-09-28" });
     expect(p).toHaveLength(1);
     expect(p[0].von).toBe("2026-09-26");
     expect(p[0].bis).toBe("2026-09-28");
-    expect(p[0].art).toBe("einsatz");
+    expect(p[0].art).toBe("leistungszeitraum");
     expect(p[0].tage).toBe(3);
   });
 
-  it("plus de 7 jours = un LN par semaine ISO, partielles comprises", () => {
+  it("huit jours à cheval sur deux mois restent UN SEUL Nachweis, et il porte les deux mois", () => {
     const p = lnwPerioden({ von: "2026-09-26", bis: "2026-10-03" });
-    expect(p.map((x) => [x.von, x.bis])).toEqual([
-      ["2026-09-26", "2026-09-27"],
-      ["2026-09-28", "2026-10-03"],
-    ]);
-    expect(p.every((x) => x.art === "iso_woche")).toBe(true);
+    expect(p.map((x) => [x.von, x.bis])).toEqual([["2026-09-26", "2026-10-03"]]);
+    // « l'en-tête Monat/Jahr porte le mois du Leistungszeitraum et, s'il en
+    // traverse deux, les deux mois » (clause 237).
+    expect(p[0].monate).toEqual(["09/2026", "10/2026"]);
   });
 
-  it("un chantier d'un MOIS donne quatre ou cinq LN", () => {
+  it("un chantier d'un MOIS ne donne toujours qu'UN Nachweis", () => {
     const p = lnwPerioden({ von: "2026-09-01", bis: "2026-09-30" });
-    expect(p.length).toBeGreaterThanOrEqual(4);
-    expect(p.length).toBeLessThanOrEqual(5);
+    expect(p).toHaveLength(1);
     expect(p[0].von).toBe("2026-09-01");
-    expect(p[p.length - 1].bis).toBe("2026-09-30");
-    // Aucun trou, aucun recouvrement : les périodes se touchent bout à bout.
-    for (let i = 1; i < p.length; i += 1) {
-      const vorTag = new Date(p[i].von);
-      vorTag.setDate(vorTag.getDate() - 1);
-      expect(vorTag.toISOString().slice(0, 10)).toBe(p[i - 1].bis);
-    }
+    expect(p[0].bis).toBe("2026-09-30");
+    expect(p[0].tage).toBe(30);
+    expect(p[0].monate).toEqual(["09/2026"]);
   });
 
-  it("une périodicité réglée par le client prend la main sur la règle du Haus", () => {
-    const p = lnwPerioden({ von: "2026-09-26", bis: "2026-09-28", periodizitaet: PERIODE_ISO_WOCHE });
-    expect(p).toHaveLength(2);
-    const m = lnwPerioden({ von: "2026-09-26", bis: "2026-10-03", periodizitaet: PERIODE_MONAT });
-    expect(m.map((x) => [x.von, x.bis])).toEqual([
-      ["2026-09-26", "2026-09-30"],
-      ["2026-10-01", "2026-10-03"],
-    ]);
+  it("une périodicité réglée chez le client ne découpe PLUS rien — et ce n'est pas silencieux", () => {
+    // Le réglage se relit (personne n'efface ce qu'un humain a inscrit), mais
+    // il n'agit plus : un réglage ignoré en silence est pire qu'un réglage
+    // refusé, alors la porte le DIT.
+    expect(lnwPerioden({ von: "2026-09-26", bis: "2026-09-28", periodizitaet: PERIODE_ISO_WOCHE })).toHaveLength(1);
+    expect(lnwPerioden({ von: "2026-09-26", bis: "2026-10-03", periodizitaet: PERIODE_MONAT })
+      .map((x) => [x.von, x.bis])).toEqual([["2026-09-26", "2026-10-03"]]);
   });
 
   it("sans dates, aucune période — et pas une période inventée", () => {
@@ -133,7 +133,12 @@ describe("Le réel tranché, et le prévu marqué", () => {
   it("sans Ist-Zeit, la ligne sort marquée geplant et n'ira pas au client", () => {
     const r = lnwZeile(e({ datum: "2026-09-28", name: "Cäsar Probe" }), { kunde: INFRA });
     expect(r.zeile.geplant).toBe(true);
-    expect(r.zeile.bemerkungen).toMatch(/geplant/);
+    // LA MARQUE DE LA MAISON A SON PROPRE CHAMP. « geplant » et un Ausfall
+    // nommé sont des avertissements INTERNES ; la colonne `Bemerkungen` du
+    // formulaire, elle, ne parle que du matériel de la Sakra (règle 2 des
+    // trois manuels). Les mélanger aurait envoyé « geplant » au donneur
+    // d'ordre au milieu de « 2 x Sh2, 350 m FA, Vorhaltung ».
+    expect(r.zeile.marke).toMatch(/geplant/);
     expect(lnwDarfZumKunden([r.zeile]).ok).toBe(false);
   });
 
@@ -199,7 +204,7 @@ describe("Les journées tombées", () => {
     expect(bez.zeile.von).toBeNull();
     expect(bez.zeile.bis).toBeNull();
     expect(bez.zeile.pause).toBeNull();
-    expect(bez.zeile.bemerkungen).toMatch(/Ausfall/);
+    expect(bez.zeile.marke).toMatch(/Ausfall/);
     const un = lnwZeile(e({ datum: "2026-09-28", name: "Gerd Muster", status: "Ausfallschicht unbezahlt" }), { kunde: FWD });
     expect(un.zeile.aufnehmen).toBe(false);
   });
@@ -215,7 +220,12 @@ describe("Les journées tombées", () => {
       e({ datum: "2026-09-28", name: "Gerd Muster", status: "Ausfallschicht unbezahlt" }),
       e({ datum: "2026-09-28", name: "Hanna Probe" }),
     ], { kunde: FWD });
-    expect(r.zeilen.map((z) => z.name)).toEqual(["HANNA PROBE"]);
+    // Le nom se porte tel que la maison l'a inscrit ; `nameGross` est la
+    // version « in Druckbuchstaben » que le FWD et le FSG exigent, et
+    // l'InfraGO ne demande pas. Une seule majuscule imposée partout aurait
+    // fait écrire à l'InfraGO ce que son manuel ne demande pas.
+    expect(r.zeilen.map((z) => z.name)).toEqual(["Hanna Probe"]);
+    expect(r.zeilen.map((z) => z.nameGross)).toEqual(["HANNA PROBE"]);
   });
 });
 
@@ -223,24 +233,83 @@ describe("Les feuilles : chacune sa loi", () => {
   const drei = ["2026-09-28", "2026-09-29", "2026-09-30"];
   const zwanzig = [];
   for (const d of drei) for (let i = 0; i < 20; i += 1) zwanzig.push(e({ datum: d, name: `P-${String(i).padStart(2, "0")} Muster`, funktion: "100 SI" }));
+  // Aucun des vingt n'est Sakra : le jour la NOMME, et c'est ce que le modèle
+  // S1 range dans `z.lnw.sakra`. Sans elle, le jour n'a pas de ligne pour son
+  // matériel, et la feuille le dirait.
+  const sakraDrei = Object.fromEntries(drei.map((d) => [d, "P-00 Muster"]));
 
-  it("FWD : une feuille par JOUR, dix lignes — vingt salariés sur trois jours = six feuilles", () => {
-    const { zeilen } = lnwZeilen(zwanzig, { kunde: FWD });
-    expect(zeilen).toHaveLength(60);
-    const bl = lnwBlaetter(LNW_FWD, zeilen);
-    expect(bl).toHaveLength(6);
-    expect(bl.every((b) => b.zeilen.length <= FWD_ZEILEN_PRO_BLATT)).toBe(true);
-    // Chaque feuille ne porte qu'UNE date : c'est ce que l'en-tête impose.
-    expect(bl.every((b) => new Set(b.zeilen.map((z) => z.datum)).size === 1)).toBe(true);
-    expect([...new Set(bl.map((b) => b.datum))]).toEqual(drei);
+  // CLAUSE 237 : le FWD ne tire PLUS une feuille par jour. Son en-tête porte
+  // un `Datum` au singulier, d'où l'ancienne déduction ; les manuels corrigés
+  // disent « Datum = erster Tag des Blattes ». Les deux imprimés paginent donc
+  // pareil : dix lignes, une ligne vide après chaque jour, un jour jamais
+  // coupé tant qu'il TIENT.
+  it("dix lignes par feuille des DEUX côtés — les douze de l'InfraGO sont tombées", () => {
+    expect(FWD_ZEILEN_PRO_BLATT).toBe(10);
+    expect(INFRAGO_ZEILEN_PRO_BLATT).toBe(10);
   });
 
-  it("InfraGO : douze lignes par feuille, sur toute la période", () => {
-    const { zeilen } = lnwZeilen(zwanzig, { kunde: INFRA });
+  it("vingt salariés sur trois jours : un jour ne tient pas sur dix lignes, et la feuille le DIT", () => {
+    const { zeilen } = lnwZeilen(zwanzig, { kunde: FWD, sakraProTag: sakraDrei });
+    expect(zeilen).toHaveLength(60);
+    const bl = lnwBlaetter(LNW_FWD, zeilen);
+    expect(bl.every((b) => b.zeilen.length <= FWD_ZEILEN_PRO_BLATT)).toBe(true);
+    // 21 lignes par jour (20 salariés + la ligne vide) : trois jours en
+    // demandent neuf. « Jamais coupé » est ici physiquement impossible, et le
+    // banc exige que ce soit NOMMÉ plutôt que subi en silence.
+    expect(bl).toHaveLength(9);
+    const gemeldet = [...new Set(bl.flatMap((b) => b.ueberlauf))].sort();
+    expect(gemeldet).toEqual(drei);
+    // Chaque jour COMMENCE bien sur une feuille neuve.
+    expect(bl.filter((b) => b.datum === drei[0])).toHaveLength(3);
+  });
+
+  it("la Sakra du jour est celle que le jour NOMME, sinon la première fonction Sakra/SAS", () => {
+    const desTages = [
+      { name: "Bea Muster", funktion: "100 SI" },
+      { name: "Anna Muster", funktion: "150 SAKRA" },
+      { name: "Cara Muster", funktion: "300 SAS" },
+    ];
+    // Sans nom posé : la 150 avant la 300, dans cet ordre, et pas « la
+    // première de la liste ».
+    expect(sakraDesTages(desTages)).toBe("Anna Muster");
+    // Un nom posé par le jour (modèle S1, `z.lnw.sakra`) prend la main.
+    expect(sakraDesTages(desTages, "Bea Muster")).toBe("Bea Muster");
+    // Personne de qualifié, et personne de nommé : « », jamais un repli sur
+    // le premier venu — ce serait poser un responsable que personne n'a choisi.
+    expect(sakraDesTages([{ name: "Bea Muster", funktion: "100 SI" }])).toBe("");
+  });
+
+  it("une ligne VIDE suit chaque jour, et elle n'est pas un manque", () => {
+    const zeilen = lnwZeilen([
+      e({ datum: "2026-09-28", name: "Anna Muster", funktion: "150 SAKRA" }),
+      e({ datum: "2026-09-28", name: "Bea Muster" }),
+      e({ datum: "2026-09-29", name: "Anna Muster", funktion: "150 SAKRA" }),
+    ], { kunde: INFRA, sakraProTag: {} }).zeilen;
     const bl = lnwBlaetter(LNW_INFRAGO, zeilen);
-    expect(bl).toHaveLength(Math.ceil(60 / INFRAGO_ZEILEN_PRO_BLATT));
-    // …et une feuille d'InfraGO peut porter plusieurs dates, elle.
-    expect(bl.some((b) => new Set(b.zeilen.map((z) => z.datum)).size > 1)).toBe(true);
+    expect(bl).toHaveLength(1);
+    // 2 + vide + 1 + vide = cinq rangs.
+    expect(bl[0].zeilen).toHaveLength(5);
+    expect(bl[0].zeilen[2].leer).toBe(true);
+    expect(bl[0].zeilen[4].leer).toBe(true);
+    // …et la Sakra passe DEVANT, dans son jour (règle 4).
+    expect(bl[0].zeilen[0].name).toBe("Anna Muster");
+    expect(bl[0].zeilen[0].sakra).toBe(true);
+    expect(bl[0].zeilen[1].sakra).toBe(false);
+  });
+
+  it("un jour qui ne tient plus sur la feuille en cours COMMENCE sur la suivante", () => {
+    // Trois salariés le 28 (4 rangs avec la ligne vide), puis huit le 29
+    // (9 rangs) : les neuf ne rentrent pas dans les six restants.
+    const einsaetze = [];
+    for (let i = 0; i < 3; i += 1) einsaetze.push(e({ datum: "2026-09-28", name: `A-${i} Muster`, funktion: i ? "100 SI" : "150 SAKRA" }));
+    for (let i = 0; i < 8; i += 1) einsaetze.push(e({ datum: "2026-09-29", name: `B-${i} Muster`, funktion: i ? "100 SI" : "150 SAKRA" }));
+    const { zeilen } = lnwZeilen(einsaetze, { kunde: INFRA });
+    const bl = lnwBlaetter(LNW_INFRAGO, zeilen);
+    expect(bl).toHaveLength(2);
+    expect(bl[0].tage).toEqual(["2026-09-28"]);
+    expect(bl[1].tage).toEqual(["2026-09-29"]);
+    // Aucun jour n'a débordé : le report a suffi.
+    expect(bl.flatMap((b) => b.ueberlauf)).toEqual([]);
   });
 
   it("une période sans une seule ligne garde quand même une feuille", () => {
@@ -296,47 +365,88 @@ describe("Le brouillon d'une période", () => {
     expect(r.entwurf.felder.b1_sap.wert).toBe("133000001");
   });
 
-  it("les champs sans source du Haus entrent dans « zu ergänzen » AVEC leur motif", () => {
+  it("les numéros connus du client s'écrivent, et les inconnus se réclament AVEC leur motif", () => {
     const r = lnwEntwurf({ kunde: FWD, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
       einsaetze: [e({ datum: "2026-09-28", name: "Ida Muster" })], kopf });
     const feld = (n) => r.entwurf.zuErgaenzen.find((z) => z.feld === n);
-    expect(feld("b1_aar").grund).toMatch(/nicht belegt/);
-    expect(feld("b1_bahnstelle")).toBeTruthy();
-    expect(feld("b1_interneNr")).toBeTruthy();
-    // …et AUCUN d'eux n'est écrit dans les champs.
-    expect(r.entwurf.felder.b1_aar).toBeUndefined();
-    expect(r.entwurf.felder.b1_bahnstelle).toBeUndefined();
+    // « AAR Nummer, Bahnstelle, Rahmenkostenstelle nur, wenn sie bekannt sind »
+    // (repère 13) : une case FACULTATIVE ne se réclame pas. Elle se réclamait,
+    // et c'était un faux manque.
+    expect(feld("b1_aar")).toBeUndefined();
+    expect(feld("b1_bahnstelle")).toBeUndefined();
+    // La SAP/IH et l'interne Nr., elles, sont attendues du donneur d'ordre.
+    expect(feld("b1_interneNr").grund).toMatch(/Auftraggeber/);
+    // CLAUSES 239 ET 240 : ces deux cases ne se réclament plus DU TOUT, et ne
+    // s'écrivent jamais. Le papier les porte, elles restent vides.
+    expect(feld("b1_nr")).toBeUndefined();
+    expect(feld("b1_buendel")).toBeUndefined();
+    expect(r.entwurf.felder.b1_nr).toBeUndefined();
+    expect(r.entwurf.felder.b1_buendel).toBeUndefined();
+    // …et un numéro CONNU s'écrit, au lieu de se réclamer.
+    const mit = lnwEntwurf({ kunde: FWD, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
+      einsaetze: [e({ datum: "2026-09-28", name: "Ida Muster" })],
+      kopf: { ...kopf, aar: "520126092267", interneNr: "4711" } });
+    expect(mit.entwurf.felder.b1_aar.wert).toBe("520126092267");
+    expect(mit.entwurf.felder.b1_interneNr.wert).toBe("4711");
   });
 
-  it("InfraGO : un Monat qui couvre deux mois reste VIDE et le dit", () => {
-    const p = lnwPerioden({ von: "2026-09-28", bis: "2026-10-04", periodizitaet: PERIODE_ISO_WOCHE })[0];
+  it("InfraGO : un Leistungszeitraum sur deux mois porte LES DEUX, il ne reste plus vide", () => {
+    // Avant la clause 237, un tel chantier était découpé et l'en-tête restait
+    // vide faute de savoir quel mois écrire. Maintenant le Nachweis couvre les
+    // deux, et l'en-tête le dit : c'est la vérité, pas un inconnu.
+    const p = lnwPerioden({ von: "2026-09-28", bis: "2026-10-04" })[0];
     const r = lnwEntwurf({ kunde: INFRA, periode: p,
       einsaetze: [e({ datum: "2026-09-28", name: "Jonas Muster" }), e({ datum: "2026-10-02", name: "Jonas Muster" })], kopf });
-    expect(r.entwurf.felder.b1_monat).toBeUndefined();
-    expect(r.entwurf.zuErgaenzen.some((z) => /zwei Kalendermonaten/.test(z.grund))).toBe(true);
-    // La ligne, elle, porte le DATE complet : rien n'est perdu.
-    expect(r.entwurf.tabellen.blatt1[0].datumLang).toBe("28.09.2026");
+    expect(r.entwurf.felder.b1_monat.wert).toBe("09 / 10");
+    expect(r.entwurf.felder.b1_jahr.wert).toBe("2026");
+    // La ligne ne porte que le QUANTIÈME (repère 2) ; le mois est dans le Kopf.
+    expect(r.entwurf.tabellen.blatt1[0].datumLang).toBe("28.");
   });
 
-  it("la zone bureau de l'InfraGO n'est pas au Sakra — et elle ne dit pas « zu ergänzen »", () => {
+  it("la zone bureau de l'InfraGO reste VIDE partout, et jamais « zu ergänzen »", () => {
+    // Clause 238 ② : « là où la colonne SVS, et NK ça doit rester vide …
+    // partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça ». `null` ET
+    // la colonne nommée `frei` sur la ligne : le moteur PDF n'y écrit rien.
     const r = lnwEntwurf({ kunde: INFRA, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
-      einsaetze: [e({ datum: "2026-09-28", name: "Karl Muster" })], kopf });
+      einsaetze: [e({ datum: "2026-09-28", name: "Karl Muster", funktion: "150 SAKRA" })], kopf });
     const z = r.entwurf.tabellen.blatt1[0];
-    for (const c of ["svs", "nk", "uez", "nz", "sz", "fz"]) expect(z[c]).toBe(NICHTS_ZU_MELDEN);
-    // Les colonnes matériel, elles, sont VRAIMENT inconnues : `null`.
-    for (const c of ["gsmr", "wgh", "eg", "eb", "sh2", "pkwKm"]) expect(z[c]).toBeNull();
+    for (const c of ["svs", "nk", "uez", "nz", "sz", "fz", "pkwKm"]) expect(z[c]).toBeNull();
+    // Clause 238 ③ : les colonnes WGH et EB n'existent plus du tout.
+    expect(Object.keys(z)).not.toContain("wgh");
+    expect(Object.keys(z)).not.toContain("eb");
+    // Clause 233 : la première colonne de matériel se nomme GSM-R.
+    expect(Object.keys(z)).toContain("gsmr");
+    expect(Object.keys(z)).not.toContain("gsr");
   });
 
-  it("le matériel seulement planifié va dans un encart nommé, jamais dans les colonnes comptées", () => {
+  it("le matériel de la Baustelle remplit les colonnes de la SAKRA, et personne d'autre", () => {
+    // La règle 2 des trois manuels, mesurée : la Sakra porte les colonnes et
+    // la remarque, les autres lignes restent blanches — et « blanches » veut
+    // dire nommées `frei`, pas « zu ergänzen ».
+    const material = [
+      { artikel: "sh2", menge: 2, von: "2026-09-28", bis: "2026-09-28", modus: "aufenthalt" },
+      { artikel: "fa", menge: 1, meter: 350, von: "2026-09-28", bis: "2026-09-28", modus: "aufenthalt" },
+    ];
     const r = lnwEntwurf({ kunde: FWD, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
-      einsaetze: [e({ datum: "2026-09-28", name: "Lena Muster" })], kopf,
-      material: [{ name: "P-ATWS", menge: "130", einheit: "m", boxen: "4" }] });
-    expect(r.entwurf.tabellen.material_geplant[0].lage).toBe("geplant");
-    expect(r.entwurf.tabellen.blatt1[0].sh2).toBeNull();
-    // Matériel jamais regardé (`null`) ≠ regardé et vide (`[]`).
+      einsaetze: [
+        e({ datum: "2026-09-28", name: "Lena Muster", funktion: "150 SAKRA" }),
+        e({ datum: "2026-09-28", name: "Zoe Muster" }),
+      ], kopf, material });
+    const [sakra, andere] = r.entwurf.tabellen.blatt1;
+    expect(sakra.sh2).toBe("2");
+    expect(sakra.baustellenlaenge).toBe("350");
+    // Un seul jour, posé et repris : « Aufbau und Abbau », mot pour mot.
+    expect(sakra.bemerkungen).toBe("2 x Sh2, 350 m FA, Aufbau und Abbau");
+    expect(andere.sh2).toBeNull();
+    expect(andere.bemerkungen).toBeNull();
+    expect(andere.frei).toContain("sh2");
+    expect(andere.frei).toContain("bemerkungen");
+    // La commande entière reste en annexe. Jamais regardée (`null`) ≠ regardée
+    // et vide (`[]`).
+    expect(r.entwurf.tabellen.material_bestellt).toHaveLength(2);
     const ohne = lnwEntwurf({ kunde: FWD, periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
-      einsaetze: [e({ datum: "2026-09-28", name: "Lena Muster" })], kopf });
-    expect(ohne.entwurf.tabellen.material_geplant).toBeUndefined();
+      einsaetze: [e({ datum: "2026-09-28", name: "Lena Muster", funktion: "150 SAKRA" })], kopf });
+    expect(ohne.entwurf.tabellen.material_bestellt).toBeUndefined();
   });
 
   it("la signature du salarié reste null — le PDF n'aura rien à recopier", () => {
@@ -349,23 +459,27 @@ describe("Le brouillon d'une période", () => {
 });
 
 describe("La porte unique : d'une mission à ses brouillons", () => {
-  it("un mois de mission donne quatre ou cinq préparations, chacune datée", () => {
+  it("un mois de mission donne UNE préparation, et le réglage du client n'y change rien", () => {
     const einsaetze = [];
     for (let j = 1; j <= 30; j += 1) {
-      einsaetze.push(e({ datum: `2026-09-${String(j).padStart(2, "0")}`, name: "Nora Muster" }));
+      einsaetze.push(e({ datum: `2026-09-${String(j).padStart(2, "0")}`, name: "Nora Muster", funktion: "150 SAKRA" }));
     }
     const r = lnwVorbereiten({ kunde: INFRA, einsaetze, kopf: { baustelle: "P-Bahnhof Musterstadt" } });
     expect(r.refus).toBeNull();
-    expect(r.vorbereitungen.length).toBeGreaterThanOrEqual(4);
-    expect(r.vorbereitungen.length).toBeLessThanOrEqual(5);
-    expect(r.vorbereitungen[0].entwurf.zeitraum.label).toMatch(/KW \d+/);
-    // Ce Kunde n'a PAS réglé de périodicité : c'est la règle de la maison qui
-    // s'applique, et la porte le dit au lieu de la faire passer pour une
-    // clause du contrat.
+    expect(r.vorbereitungen).toHaveLength(1);
+    expect(r.vorbereitungen[0].entwurf.zeitraum.label).toBe("01.09.2026 – 30.09.2026");
+    expect(r.vorbereitungen[0].entwurf.zeitraum.art).toBe("leistungszeitraum");
+    // Le réglage du Kunde se LIT toujours — personne n'efface ce qu'un humain
+    // a inscrit — mais il n'agit plus, et la porte le DIT : un réglage ignoré
+    // en silence est pire qu'un réglage refusé.
     expect(r.periodizitaet.herkunft).toBe("haus");
+    expect(r.periodizitaet.wirkt).toBe(false);
+    expect(r.periodizitaet.hinweis).toMatch(/gesamten Leistungszeitraum/);
     const geregelt = normKunde({ ...INFRA, periodizitaet: PERIODE_MONAT });
     const m = lnwVorbereiten({ kunde: geregelt, einsaetze, kopf: { baustelle: "P-Bahnhof Musterstadt" } });
-    expect(m.periodizitaet).toEqual({ wert: PERIODE_MONAT, herkunft: "kunde" });
+    expect(m.periodizitaet.wert).toBe(PERIODE_MONAT);
+    expect(m.periodizitaet.herkunft).toBe("kunde");
+    expect(m.periodizitaet.wirkt).toBe(false);
     expect(m.vorbereitungen).toHaveLength(1);
   });
 
@@ -381,6 +495,7 @@ describe("La porte unique : d'une mission à ses brouillons", () => {
 
   it("l'écriture allemande de la date est fixe, quelle que soit la langue de l'écran", () => {
     expect(datumDeutsch("2026-02-22")).toBe("22.02.2026");
-    expect(fwdTagSchreibweise("2026-02-22")).toBe("SO. 22");
+    // « MO 15 », sans point : le manuel corrigé l'écrit ainsi (repère 2).
+    expect(fwdTagSchreibweise("2026-02-22")).toBe("SO 22");
   });
 });

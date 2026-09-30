@@ -186,11 +186,100 @@ export function lokaleAnzeige() {
   } catch { return {}; }
 }
 
-/** Range le réglage d'affichage sur CET appareil. Rend false si le navigateur refuse. */
+/** Range le réglage d'affichage sur CET appareil. Rend false si le navigateur refuse.
+ *
+ *  30.09.2026 · D5 — ON RELIT AVANT D'ÉCRIRE, ET CE QU'ON NE CONNAÎT PAS RESTE.
+ *  Cette fonction repartait d'un objet VIDE : tout champ de la clé qui n'était
+ *  pas dans `UI_LOKALE_FELDER` disparaissait au premier clic sur le thème. Le
+ *  jour où le menu a posé son repli dans la même clé (règle ② de la section
+ *  4A — « même doctrine que la taille et la police »), une bascule clair/sombre
+ *  aurait déplié tous les groupes sans qu'un mot le dise. C'est le défaut
+ *  « archive hors miroir, lecture fraîche » du 24.09, à l'échelle d'un poste :
+ *  lire, fusionner, réécrire.
+ *
+ *  30.09.2026 · P5 (fusion D5 + P3) — LES DEUX CONSTATS SE TIENNENT, ET LE
+ *  CORPS LES PORTE TOUS LES DEUX : la lecture fraîche est enveloppée dans son
+ *  propre `try` (une clé illisible ne fait pas perdre le geste en cours, D5),
+ *  et un champ ABSENT de `u` est retiré (P3), sans quoi
+ *  `lokaleAnzeigeLoeschen` ne rendrait plus la main au standard de la maison.
+ *
+ *  29.09.2026, P3 — CE QUE CETTE FONCTION EFFAÇAIT SANS LE DIRE. Elle
+ *  fabriquait un objet NEUF et l'écrivait par-dessus la clé entière. Tout ce
+ *  que `josan:anzeige` portait d'autre disparaissait donc au premier
+ *  changement de thème ou de police, en silence. Tant que la clé n'a porté
+ *  que ces cinq champs, personne ne pouvait le voir ; la règle 4A.2 y range
+ *  désormais le repli des groupes du menu (« l'état de repli est mémorisé
+ *  par appareil, josan:anzeige, même doctrine que la taille et la police »),
+ *  et le premier clic sur ☀️ l'aurait emporté.
+ *
+ *  Elle écrit donc ses cinq champs SUR une lecture fraîche, et laisse
+ *  intact ce qui ne lui appartient pas. La lecture fraîche, plutôt qu'un
+ *  objet gardé en mémoire, est la leçon « archive hors miroir » : un autre
+ *  écran a pu écrire entre-temps.
+ *
+ *  CE QUI NE CHANGE PAS : `lokaleAnzeige()` ne remonte toujours QUE
+ *  `UI_LOKALE_FELDER`, donc rien d'étranger n'entre dans l'objet `ui` ;
+ *  `ohneAnzeige()` retire toujours ces cinq champs de ce qui part au
+ *  magasin partagé. Aucun garde ne s'affaiblit. */
 export function lokaleAnzeigeSchreiben(u) {
   try {
-    const o = {};
-    for (const k of UI_LOKALE_FELDER) if (u && u[k] != null) o[k] = u[k];
+    let o = {};
+    try {
+      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
+      const frisch = roh ? JSON.parse(roh) : null;
+      if (frisch && typeof frisch === "object" && !Array.isArray(frisch)) o = { ...frisch };
+    } catch { /* une clé illisible ne fait pas perdre le geste en cours */ }
+    // Un champ absent de `u` est RETIRÉ, comme avant : c'est ainsi que
+    // `lokaleAnzeigeLoeschen` rend la main au standard de la maison.
+    for (const k of UI_LOKALE_FELDER) {
+      if (u && u[k] != null) o[k] = u[k]; else delete o[k];
+    }
+    globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
+    return true;
+  } catch { return false; }
+}
+
+// ------------------------------------------------------------
+//  30.09.2026 · D5 (clause 219, section 4A, règle ②) — LE MENU DE CET APPAREIL.
+//
+//  Le repli des groupes et l'ordre par usage sont des DÉCISIONS d'affichage,
+//  exactement comme la police et la taille (Wortlaut 207) : ils ne voyagent
+//  pas, personne d'autre ne les garde, et vider le cache ne les emporte pas
+//  (`wirdVomCacheGeleert` protège la clé entière).
+//
+//  ILS VIVENT DANS LA MÊME CLÉ, ET ELLE N'A QU'UN PROPRIÉTAIRE. `josan:anzeige`
+//  est écrite ici et nulle part ailleurs — « une file par clé : tous les
+//  écrivains ». La FORME du réglage, elle, appartient à `lib/menue.js`
+//  (`menueAnsichtNorm`) ; ce fichier-ci ne fait que ranger et relire, sans rien
+//  juger : deux autorités sur la même forme divergeraient au premier champ neuf.
+// ------------------------------------------------------------
+/** Le champ de `josan:anzeige` qui porte le réglage du menu. */
+export const UI_MENUE_FELD = "menue";
+
+/** Le réglage de menu de CET appareil, BRUT. `null` quand rien n'a été décidé
+ *  — et `null` n'est pas `{}` : l'appelant sait la différence entre « cet
+ *  appareil n'a rien choisi » et « il a choisi de ne rien replier ». */
+export function lokalesMenue() {
+  try {
+    const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
+    const o = roh ? JSON.parse(roh) : null;
+    if (!o || typeof o !== "object") return null;
+    const m = o[UI_MENUE_FELD];
+    return m && typeof m === "object" ? m : null;
+  } catch { return null; }
+}
+
+/** Range le réglage de menu sur CET appareil, sans toucher au reste de la clé. */
+export function lokalesMenueSchreiben(m) {
+  try {
+    let o = {};
+    try {
+      const roh = globalThis.localStorage && globalThis.localStorage.getItem(UI_LOKAL_KEY);
+      const vorher = roh ? JSON.parse(roh) : null;
+      if (vorher && typeof vorher === "object") o = { ...vorher };
+    } catch { /* idem : une clé illisible ne coûte pas le geste */ }
+    if (m && typeof m === "object") o[UI_MENUE_FELD] = m;
+    else delete o[UI_MENUE_FELD];
     globalThis.localStorage.setItem(UI_LOKAL_KEY, JSON.stringify(o));
     return true;
   } catch { return false; }

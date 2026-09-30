@@ -239,11 +239,19 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
   const debut = APP.indexOf("const NAVG=[");
   const NAVG = APP.slice(debut, APP.indexOf("// Multi-profils par compte", debut));
 
-  it("les quinze groupes et les soixante-deux entrées sont toujours là", () => {
+  // 30.09.2026 · P5 — LE COMPTE MONTE À 63, ET C'EST UN AJOUT DÉCLARÉ.
+  // D5 a posé l'écran « Entscheidungen » (la file unique, clause 219 règle
+  // ①). La règle n°60 dit qu'aucune entrée ne DISPARAÎT ni ne change de nom ;
+  // elle n'interdit pas d'en ajouter une. Le banc mesure donc les deux sens :
+  // le compte exact, ET l'ajout nommé — sans quoi un retrait compensé par un
+  // ajout passerait sans bruit.
+  it("les quinze groupes et les soixante-trois entrées sont toujours là", () => {
     const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
     expect(groupes.length).toBe(15);
     const entrees = NAVG.match(/\["[a-z0-9]+","[^"]+",I\.[a-z]+\]/g) || [];
-    expect(entrees.length).toBe(62);
+    expect(entrees.length).toBe(63);
+    // La soixante-troisième, nommée : la file unique de D5.
+    expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
   });
 
   it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {
@@ -255,18 +263,29 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     expect(NAVG).toContain('["datencenter","Datencenter"');
   });
 
+  // 30.09.2026 · P5 — LA FORME A CHANGÉ, LA SOURCE NON. `badge(id)` était
+  // une chaîne de ternaires `id==="x"&&…` ; D5 l'a remplacée par la table
+  // `altZaehler`, que `menueZaehler` lit. Ce que ce banc mesurait — « le
+  // chiffre vient d'une source mesurable, pas d'une déduction » — se mesure
+  // exactement pareil sur la table. Ce n'est pas un assouplissement : les
+  // deux CALCULS eux-mêmes (`offenePflicht`, `lnwTyp`) sont toujours exigés
+  // mot pour mot, et c'est eux qui portent la mesure.
   it("les deux compteurs neufs lisent une source MESURABLE, pas une déduction", () => {
     // `postfach` : ce que le document déclare lui-même comme obligatoire et
     // manquant. `stamm` : le client dont le LNW-Typ n'est pas réglé.
-    expect(APP).toMatch(/id==="postfach"&&dokOffen>0\?dokOffen/);
-    expect(APP).toMatch(/id==="stamm"&&kundenOffen>0\?kundenOffen/);
+    expect(APP).toMatch(/postfach:dokOffen/);
+    expect(APP).toMatch(/stamm:kundenOffen/);
     expect(APP).toMatch(/offenePflicht\(d\)\.length>0/);
     expect(APP).toMatch(/!norm\|\|!norm\.lnwTyp/);
   });
 
   it("les cinq badges d'avant sont intacts — aucun n'a été remplacé", () => {
-    for (const id of ["antr", "msgs", "ln", "unbest", "fuel"]) {
-      expect(APP, id).toMatch(new RegExp(`id==="${id}"&&`));
+    // Les cinq sources d'avant sont rangées telles quelles dans la table, et
+    // le banc les y lit avec LEUR variable : `msgs:unread` ne peut pas passer
+    // pour `msgs:0`. Une entrée retirée de la table rougit ici.
+    const quelle = { antr: "openA", msgs: "unread", ln: "lnOffen", unbest: "ubBadge", fuel: "kfBadge" };
+    for (const [id, v] of Object.entries(quelle)) {
+      expect(APP, id).toMatch(new RegExp(`${id}:${v}\\b`));
     }
   });
 });
@@ -297,10 +316,26 @@ describe("C5 · CHAÎNE — charte 4B sur l'Akte et le panneau", () => {
   //  entière. Les blocs ancrés ont chacun leur propre garde (P0 :
   //  p0.design-premium ; P2 : p2.phasec-premium), qui les juge au même
   //  critère et avec leur témoin positif.
+  // 29.09.2026, P1 — ET ELLE S'ARRÊTE OÙ LE BLOC S'ARRÊTE. La tranche
+  // courait jusqu'à la FIN du gabarit : tout bloc écrit après celui de C5
+  // lui était imputé. La phase P a posé les siens à la suite (les jetons de
+  // rôle de P0, qui DÉCLARENT vingt-huit couleurs parce que c'est leur
+  // travail), et cette garde est devenue rouge pour des règles qui ne sont
+  // pas les siennes. Ce n'est pas un affaiblissement : la garde lit
+  // désormais exactement ce qu'elle dit lire, donc elle redevient capable
+  // de condamner le bloc de C5 — un faux rouge qui s'installe finit par
+  // être ignoré, et c'est ainsi qu'un vrai passe. La borne est le premier
+  // bloc nommé qui suit (`== ANKER-…`), et à défaut la fin du fichier.
   const titre = STYLES_SRC.indexOf("C5 · 29.09.2026 — L'AKTE");
-  const ancreSuivante = STYLES_SRC.indexOf("== ANKER-", titre);
-  const fin = ancreSuivante > -1 ? STYLES_SRC.lastIndexOf("/*", ancreSuivante) : STYLES_SRC.length;
-  const BLOC = STYLES_SRC.slice(STYLES_SRC.lastIndexOf("/*", titre), fin);
+  // 29.09 (après P0) : le bloc s'arrête où commence le premier bloc ANCRÉ qui
+  // le suit (`== ANKER-… ==`) — sinon la tranche courait jusqu'au bout du
+  // fichier et jugeait les jetons de P0 comme des couleurs en dur de l'Akte.
+  // La borne est prise au COMMENTAIRE qui ouvre ce bloc ancré, pas au
+  // marqueur lui-même : sinon l'en-tête du voisin entrait dans la tranche.
+  const debut = STYLES_SRC.lastIndexOf("/*", titre);
+  const suivant = STYLES_SRC.indexOf("== ANKER-", titre);
+  const fin = suivant > -1 ? STYLES_SRC.lastIndexOf("/*", suivant) : STYLES_SRC.length;
+  const BLOC = STYLES_SRC.slice(debut, fin);
 
   it("la tranche jugée EST celle de C5, et elle s'arrête au bloc suivant", () => {
     // TÉMOIN DE L'INSTRUMENT. Une tranche sans fin jugerait tout ce qui
