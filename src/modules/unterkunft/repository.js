@@ -13,7 +13,8 @@ import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard,
-  FAHRT_REGELN } from "./entscheidung.js";
+  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
+import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung,
@@ -1548,10 +1549,104 @@ export const unterkunftRegelnRepository =
  *  les Stammdaten et le coût, celui qui a envoyé l'homme sur le chantier. */
 export const UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
 
+// 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) — LA CLÉ PORTE
+// DEUX LISTES : les décisions et les candidats ajoutés à la main. Toute
+// écriture repart de l'objet ENTIER relu, sinon écrire l'une effacerait
+// l'autre (la leçon de l'import Excel qui écrasait le blob).
+async function entscheidungRoh() {
+  const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+  return s && typeof s === "object" ? s : {};
+}
+async function entscheidungSchreiben(patch) {
+  const alt = await entscheidungRoh();
+  await sSet(UNTERKUNFT_ENTSCHEIDUNG_KEY, { ...alt, ...patch });
+}
+
 const _entscheidungen = {
   async liste() {
     const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
     return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
+  },
+
+  /** Les candidats ajoutés à la main (concept §3), retirés compris : un
+   *  retrait garde son motif, il ne s'efface pas. */
+  async kandidatenListe() {
+    const s = await entscheidungRoh();
+    return Array.isArray(s.kandidaten) ? s.kandidaten : [];
+  },
+
+  async kandidatHinzufuegen(daten, akteur) {
+    const fehler = kandidatFehler(daten);
+    if (fehler) throw new Error(fehler);
+    const alle = await _entscheidungen.kandidatenListe();
+    const doppelt = alle.find((k) => k && !k.entfernt
+      && gleicherName(k.baustelle, daten.baustelle)
+      && gleicherName(k.mitarbeiterName, daten.mitarbeiterName)
+      && clean(k.von) === clean(daten.von).slice(0, 10));
+    if (doppelt) throw new Error("Dieser Kandidat ist bereits eingetragen.");
+    const k = {
+      id: rid(),
+      mitarbeiterId: clean(daten.mitarbeiterId) || null,
+      mitarbeiterName: clean(daten.mitarbeiterName),
+      baustelle: clean(daten.baustelle),
+      von: clean(daten.von).slice(0, 10),
+      bis: clean(daten.bis).slice(0, 10),
+      grund: clean(daten.grund),
+      angelegtVon: clean(akteur) || null,
+      angelegtAm: isoDay(new Date()),
+      entfernt: false,
+    };
+    await entscheidungSchreiben({ kandidaten: [...alle, k] });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_kandidat_angelegt",
+      akteur, ref: k.id,
+      details: { baustelle: k.baustelle, person: k.mitarbeiterName, von: k.von, bis: k.bis,
+        grund: k.grund || "ohne Grund" } });
+    invalidiere();
+    return k;
+  },
+
+  // @rueckweg kandidatHinzufuegen
+  async kandidatEntfernen({ id, grund, akteur = null } = {}) {
+    if (!clean(grund)) throw new Error("Ein Entfernen braucht einen Grund.");
+    const alle = await _entscheidungen.kandidatenListe();
+    const k = alle.find((x) => x && x.id === id);
+    if (!k) throw new Error("Kandidat nicht gefunden.");
+    if (k.entfernt) throw new Error("Dieser Kandidat wurde bereits entfernt.");
+    const neu = { ...k, entfernt: true, entferntGrund: clean(grund), entferntVon: akteur || null,
+      entferntAm: new Date().toISOString() };
+    await entscheidungSchreiben({ kandidaten: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_kandidat_entfernt",
+      akteur, ref: id, grund: clean(grund),
+      details: { baustelle: k.baustelle, person: k.mitarbeiterName, von: k.von } });
+    invalidiere();
+    return neu;
+  },
+
+  /** Concept §6 : une étape à la fois, datée, et le retour avec motif. La
+   *  réservation n'est « erfolgt » qu'à l'étape « gebucht » : une offre
+   *  choisie n'est pas un lit réservé. */
+  async schrittSetzen({ id, schritt, grund = "", akteur = null } = {}) {
+    const alle = await _entscheidungen.liste();
+    const e = alle.find((x) => x && x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.zurueckgenommen) throw new Error("Diese Entscheidung wurde zurückgenommen.");
+    if (clean(e.wahl) !== "unterkunft") throw new Error("Schritte gibt es nur für eine Unterkunft.");
+    const f = schrittFehler(e.schritt, schritt, grund);
+    if (f) throw new Error(f);
+    await monatSperrePruefen(entscheidungMonat(e), "Unterkunft-Schritt setzen");
+    const jetzt = new Date().toISOString();
+    const iNeu = UNTERKUNFT_SCHRITTE.indexOf(schritt);
+    const neu = { ...e, schritt,
+      gebucht: iNeu >= UNTERKUNFT_SCHRITTE.indexOf("gebucht") ? true : (e.gebucht === true ? null : e.gebucht),
+      schritte: [...(Array.isArray(e.schritte) ? e.schritte : []),
+        { schritt, am: jetzt, von: akteur || null, grund: clean(grund) || null }] };
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_schritt_gesetzt",
+      akteur, ref: id, vorher: e.schritt || "ohne", nachher: schritt, grund: clean(grund) || undefined,
+      details: { baustelle: e.baustelle, person: e.mitarbeiterName,
+        schritt: SCHRITT_TEXT[schritt] || schritt } });
+    invalidiere();
+    return neu;
   },
 
   async entscheidungFesthalten(daten, akteur) {
@@ -1603,10 +1698,28 @@ const _entscheidungen = {
       entschiedenVon: clean(daten.entschiedenVon),
       entschiedenAm: clean(daten.entschiedenAm) || isoDay(new Date()),
       notiz: clean(daten.notiz),
+      // Concept du 30.09 (§5, §6, §7) : l'offre se relit (lien, capacité,
+      // annulation, date de vérification), le budget se garde, et le Tank
+      // qui reste permis avec un lit (Anreise, lokale Fahrten, Abreise) est
+      // ce que la Freigabe relira. `null` = non dit, jamais zéro.
+      signalStark: daten.signalStark === true,
+      lien: clean(daten.lien),
+      kapazitaet: daten.kapazitaet == null || daten.kapazitaet === "" ? null : +daten.kapazitaet,
+      stornoBedingungen: clean(daten.stornoBedingungen),
+      geprueftAm: clean(daten.geprueftAm).slice(0, 10),
+      budgetEuro: daten.budgetEuro == null || daten.budgetEuro === "" ? null : +daten.budgetEuro,
+      tankBudget: daten.tankBudget && typeof daten.tankBudget === "object" ? {
+        anreiseEuro: daten.tankBudget.anreiseEuro == null ? null : +daten.tankBudget.anreiseEuro,
+        lokaleFahrtenEuro: daten.tankBudget.lokaleFahrtenEuro == null ? null : +daten.tankBudget.lokaleFahrtenEuro,
+        abreiseEuro: daten.tankBudget.abreiseEuro == null ? null : +daten.tankBudget.abreiseEuro,
+      } : null,
+      schritt: clean(daten.wahl) === "unterkunft"
+        ? (UNTERKUNFT_SCHRITTE.includes(clean(daten.schritt)) ? clean(daten.schritt) : "gewaehlt") : null,
+      schritte: [],
       zurueckgenommen: false,
       ts: jetztIso,
     };
-    await sSet(UNTERKUNFT_ENTSCHEIDUNG_KEY, { entscheidungen: [...alle, e] });
+    await entscheidungSchreiben({ entscheidungen: [...alle, e] });
     await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_entscheidung_festgehalten",
       akteur, ref: e.id,
       details: { baustelle: e.baustelle, person: e.mitarbeiterName, wahl: e.wahl,
@@ -1643,8 +1756,7 @@ const _entscheidungen = {
     // lecture suivante, parce qu'ils ne sont stockés nulle part.
     const neu = { ...e, zurueckgenommen: true, ruecknahmeGrund: clean(grund),
       ruecknahmeVon: akteur || null, ruecknahmeAm: jetztIso };
-    await sSet(UNTERKUNFT_ENTSCHEIDUNG_KEY,
-      { entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_entscheidung_zurueckgenommen",
       akteur, ref: id, vorher: e.wahl, nachher: "zurueckgenommen", grund: clean(grund),
       details: { baustelle: e.baustelle, person: e.mitarbeiterName, von: e.von } });
@@ -1659,7 +1771,7 @@ const _entscheidungen = {
   },
 };
 export const unterkunftEntscheidungRepository =
-  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste"],
+  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste", "kandidatenListe"],
   wache: torWache("unterkunft"),
 });
 
@@ -1690,6 +1802,8 @@ const _entscheidungRegeln = {
     };
     positiv("kandidatAbKm"); positiv("kandidatAbMinuten");
     positiv("mindestTageInFolge"); positiv("entscheidungsVorlaufTage");
+    // Wortlaut 269 : les seuils Tankgeld et Repos, même règle.
+    for (const f of TANK_PRUEFUNG_FELDER) positiv(f);
     if (p.empfehlungAbErsparnisProzent != null
       && !(+p.empfehlungAbErsparnisProzent >= 0 && +p.empfehlungAbErsparnisProzent <= 100))
       throw new Error("empfehlungAbErsparnisProzent: Wert zwischen 0 und 100.");

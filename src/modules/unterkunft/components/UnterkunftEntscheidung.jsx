@@ -33,13 +33,27 @@
 //  CLAUSE 249 : aucune saisie ne refuse lettre par lettre. Les quatre champs
 //  de l'offre et le motif de reprise passent par `GeduldigesFeld`.
 //
+//  CONCEPT DU 30.09 (docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md, Wortlaut
+//  269), classé dans le document ABGLEICH du même jour. Cet écran devient la
+//  liste « Unterkunft-Bedarf prüfen » : chaque dossier porte son orientation
+//  (Kein Prüfbedarf, Unterkunft prüfen, Unterkunft vorhanden, Angaben
+//  fehlen), son motif et sa prochaine action ; un signal Tankgeld ou Repos
+//  suffit à faire un candidat ; on peut en ajouter un à la main ; la recherche
+//  ouvre Booking et Airbnb avec leurs seuls paramètres publics et une fiche à
+//  copier ; l'offre garde lien, capacité, annulation et date de vérification ;
+//  la charge de conduite se lit à part du montant ; une Unterkunft choisie
+//  avance par étapes jusqu'à « Buchung bestätigt ».
+//
 //  LES ANCRES, dans la forme de P1 (`<zone>[.<geste>]`) :
 //    unterkunft-entscheidung, .parameter, .parameter.<feld>, .liste, .leer,
 //    .fall, .fall.stand, .fall.entfernung, .fall.naechte, .fall.fahrt,
 //    .fall.unterkunft, .fall.ersparnis, .fall.dringlichkeit, .fall.suche,
 //    .fall.angebot.<preis|fix|lokal|storno>, .fall.wahl.<unterkunft|fahrt|offen>,
 //    .fall.festhalten, .fall.grund, .fall.zuruecknehmen, .fall.fehler,
-//    .fall.festgehalten
+//    .fall.festgehalten, .filter.<orientierung>, .kandidat-neu(.anlegen),
+//    .fall.motiv, .fall.aktion, .fall.manuell, .fall.tankgeld, .fall.fahrlast,
+//    .fall.suche.<booking|airbnb>, .fall.suche.fiche, .fall.fahrt-grund,
+//    .fall.schritt, .fall.schritt.weiter, .fall.schritt.zurueck
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -53,8 +67,12 @@ import {
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
   unterkunftKosten, ersparnisRechnen, PARAMETER_MARKE, QUELLE_LABEL,
-  ENTSCHEIDUNG_WAHL, zuordnungAusEntscheidung,
+  ENTSCHEIDUNG_WAHL, zuordnungAusEntscheidung, ORIENTIERUNG_TEXT, ORIENTIERUNGEN,
+  suchLinks, suchFiche, aufenthaltDaten, fahrLast, SCHRITT_TEXT, UNTERKUNFT_SCHRITTE,
+  kandidatFehler,
 } from "../entscheidung.js";
+// WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
+import { planSignal, tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 
 /** La pastille de chaque état du dossier. L'état se lit dans SA pastille,
  *  jamais dans la couleur d'un bouton (charte 4B.6). */
@@ -66,6 +84,12 @@ const STAND_TEXT = {
   vorhanden: "Unterkunft vorhanden", kandidat: "Kandidat — prüfen und entscheiden",
   kein_kandidat: "Kein Kandidat", pruefen: "prüfen", regel_fehlt: "Regel fehlt",
 };
+/** Concept §3 : les quatre orientations, chacune dans sa pastille. */
+const ORIENT_CHIP = { kein_pruefbedarf: "slate", unterkunft_pruefen: "amber",
+  unterkunft_vorhanden: "green", angaben_fehlen: "blue" };
+const ORIENT_RANG = { unterkunft_pruefen: 0, angaben_fehlen: 1, unterkunft_vorhanden: 2, kein_pruefbedarf: 3 };
+/** Les besoins pratiques du concept §4 : ils vont dans la fiche, pas dans l'URL. */
+const BEDUERFNISSE = ["Parkplatz", "späte Anreise", "Küche", "Einzelzimmer"];
 const DRING_CHIP = { hoch: "red", mittel: "amber", niedrig: "blue", keine: "slate", unbekannt: "slate" };
 const DRING_TEXT = { hoch: "hoch", mittel: "mittel", niedrig: "niedrig", keine: "keine", unbekannt: "unbekannt" };
 const WAHL_TEXT = { unterkunft: "Unterkunft", fahrt: "Fahrt", offen: "offen" };
@@ -95,10 +119,37 @@ function zahlOderNull(v) {
   return Number.isFinite(n) ? n : null;
 }
 
+/** Le prix par nuit de l'offre : saisi tel quel, ou tiré du PRIX TOTAL
+ *  (concept §5 : « prix total ») divisé par les nuits. Sans l'un ni l'autre,
+ *  `null` : « prüfen », jamais zéro. */
+function preisJeNacht(ang, tage, nacht, naechteBekannt = null) {
+  const p = zahlOderNull(ang && ang.preis);
+  if (p != null) return p;
+  const g = zahlOderNull(ang && ang.gesamt);
+  const n = naechteBekannt != null ? naechteBekannt : (nacht ? tage : tage - 1);
+  return g != null && n > 0 ? Math.round((g / n) * 100) / 100 : null;
+}
+
+/** Le budget du séjour (concept §4) : jusqu'où une Unterkunft vaut mieux que
+ *  la route tous les jours. Du Tank réel s'il est connu, sinon de la règle
+ *  de trajet ; sinon `null`, et la fiche dit « offen ». */
+function budgetVon(d) {
+  if (d && d.tank && d.tank.bekannt && d.tank.lohntBisEuro > 0) return d.tank.lohntBisEuro;
+  const f = d && d.fahrt && d.fahrt.betrag, a = d && d.anAbreise && d.anAbreise.betrag;
+  if (f != null && a != null && f - a > 0) return Math.round((f - a) * 100) / 100;
+  return null;
+}
+
 export default function UnterkunftEntscheidung({
   faelle = [], unterkuenfte = [], messen = null, toast,
   akteur = "Verwaltung", geladen = true,
+  mitarbeiterNamen = [], baustellenNamen = [],
 }) {
+  const [filter, setFilter] = useState("alle");
+  const [neu, setNeu] = useState({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
+  const [neuFehler, setNeuFehler] = useState("");
+  const [beduerfnisse, setBeduerfnisse] = useState({});
+  const [schrittGruende, setSchrittGruende] = useState({});
   const [angebote, setAngebote] = useState({});
   const [wahlen, setWahlen] = useState({});
   const [gruende, setGruende] = useState({});
@@ -114,7 +165,7 @@ export default function UnterkunftEntscheidung({
   const entscheidungen = qE.isSuccess && Array.isArray(qE.data) ? qE.data : null;
   const regeln = qP.isSuccess ? qP.data : null;
 
-  const marken = useMemo(() => parameterMarken(regeln), [regeln]);
+  const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
 
   /** La clé d'un cas : la personne, le chantier et le début. C'est la même
@@ -125,13 +176,19 @@ export default function UnterkunftEntscheidung({
     if (!regeln) return null;
     const gerechnet = (faelle || []).map((f) => {
       const ang = angebote[schluessel(f)] || {};
+      // Concept §2 : « Un signal important dans l'une des deux familles peut
+      // suffire. » Coût (le Tank d'un jour appris du passé × les jours
+      // planifiés) et Repos (les jours d'affilée), avec les seuils marqués.
+      const signal = planSignal({ proTag: f.tankProTag, planTage: (f.tage || []).length,
+        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null, regeln });
       const dossier = entscheidungFuerMitarbeiter({
+        signal,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
         baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
         fahrtenProWoche: f.fahrtenProWoche,
         angebot: {
-          preisProNachtEuro: zahlOderNull(ang.preis),
+          preisProNachtEuro: preisJeNacht(ang, (f.tage || []).length, f.nachtSchicht === true),
           fixkostenEuro: zahlOderNull(ang.fix) || 0,
           lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
           stornoEuro: zahlOderNull(ang.storno) || 0,
@@ -140,9 +197,18 @@ export default function UnterkunftEntscheidung({
         freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
         heute: f.heute || "", regeln,
       });
-      return { ...dossier, schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
+      // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
+      // des demandes de Tank passées (jamais deviné), comparé aux jours
+      // planifiés : « Avant de faire le Plan, on doit regarder ».
+      const tank = f.tankProTag != null ? signal.vergleich : null;
+      return { ...dossier, tank, tankTage: f.tankTage || 0, manuell: f.manuell || null,
+        ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
+        schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
     });
-    return entscheidungenSortieren(gerechnet);
+    // L'ordre du concept : ce qui est à examiner d'abord, puis ce qui manque,
+    // puis ce qui est couvert ; à rang égal, l'urgence puis l'économie.
+    return entscheidungenSortieren(gerechnet).sort((a, b) =>
+      (ORIENT_RANG[a.orientierung] ?? 9) - (ORIENT_RANG[b.orientierung] ?? 9));
   }, [faelle, angebote, regeln]);
 
   const setzeAngebot = (k, feld, wert) =>
@@ -163,8 +229,19 @@ export default function UnterkunftEntscheidung({
     sage(k, "");
     const ang = angebote[k] || {};
     const wahl = wahlen[k] || "";
+    // Le Tank qui reste permis avec un lit (concept §7) : un aller, les
+    // trajets locaux, un retour. Un aller = la moitié d'un aller-retour.
+    const hinUndZurueck = d.tank && d.tank.bekannt ? d.tank.anAbreiseEuro
+      : (d.anAbreise && d.anAbreise.betrag != null ? d.anAbreise.betrag : null);
+    const einfach = hinUndZurueck == null ? null : Math.round(hinUndZurueck * 50) / 100;
     try {
       await unterkunftEntscheidungRepository.entscheidungFesthalten({
+        signalStark: d.signalStark === true, notiz: clean(gruende[k + "|wahl"]),
+        lien: clean(ang.lien), kapazitaet: zahlOderNull(ang.kapazitaet),
+        stornoBedingungen: clean(ang.stornoBedingungen), geprueftAm: clean(ang.geprueftAm),
+        budgetEuro: budgetVon(d),
+        tankBudget: wahl === "unterkunft" ? { anreiseEuro: einfach,
+          lokaleFahrtenEuro: zahlOderNull(ang.lokal), abreiseEuro: einfach } : null,
         mitarbeiterId: d.mitarbeiterId, mitarbeiterName: d.mitarbeiterName,
         baustelle: d.baustelle, von: d.tageInFolge.von, bis: d.tageInFolge.bis,
         wahl, angebotName: clean(ang.name), quelle: clean(ang.quelle),
@@ -192,6 +269,38 @@ export default function UnterkunftEntscheidung({
     try {
       await unterkunftZuordnungRepository.anlegen(daten, akteur);
       if (toast) toast(tt("Zuordnung aus der Entscheidung angelegt."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function kandidatAnlegen() {
+    setNeuFehler("");
+    const f = kandidatFehler(neu);
+    if (f) { setNeuFehler(tt(f)); return; }
+    try {
+      await unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur);
+      setNeu({ mitarbeiterName: "", baustelle: "", von: "", bis: "", grund: "" });
+      if (toast) toast(tt("Kandidat eingetragen."));
+    } catch (e) { setNeuFehler(tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function kandidatEntfernen(d) {
+    const k = d.schluessel;
+    sage(k, "");
+    try {
+      await unterkunftEntscheidungRepository.kandidatEntfernen({ id: d.manuell.id,
+        grund: gruende[k + "|kand"] || "", akteur });
+      if (toast) toast(tt("Kandidat entfernt."));
+    } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
+  }
+
+  async function schritt(d, eintrag, ziel) {
+    const k = d.schluessel;
+    sage(k, "");
+    try {
+      await unterkunftEntscheidungRepository.schrittSetzen({ id: eintrag.id, schritt: ziel,
+        grund: schrittGruende[k] || "", akteur });
+      await qE.refetch();
+      if (toast) toast(tt(SCHRITT_TEXT[ziel] || ziel));
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
   }
 
@@ -248,6 +357,61 @@ export default function UnterkunftEntscheidung({
         )}
       </section>
 
+      {/* CONCEPT §3 — LA LISTE « Unterkunft-Bedarf prüfen », filtrable par
+          orientation. Le compte de chaque pastille est l'indicateur simple. */}
+      <div className="uke-filter" role="group" aria-label={tt("Unterkunft-Bedarf prüfen")}>
+        {["alle", ...ORIENTIERUNGEN].map((o) => {
+          const n = o === "alle" ? dossiers.length : dossiers.filter((d) => d.orientierung === o).length;
+          return (
+            <button key={o} type="button" className={"chip-pick" + (filter === o ? " on" : "")}
+              aria-pressed={filter === o ? "true" : "false"}
+              data-anker={"unterkunft-entscheidung.filter." + o}
+              onClick={() => setFilter(o)}>
+              {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {n}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* CONCEPT §3 — « Ajouter manuellement un candidat ». */}
+      <details className="uke-neu" data-anker="unterkunft-entscheidung.kandidat-neu">
+        <summary className="chip-pick">{tt("Kandidat von Hand eintragen")}</summary>
+        <div className="uke-angebot">
+          <label className="uke-feld">
+            <span>{tt("Mitarbeiter")}</span>
+            <GeduldigesFeld className="inp" value={neu.mitarbeiterName} list="uke-ma-namen"
+              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, mitarbeiterName: v }))} />
+            <datalist id="uke-ma-namen">{(mitarbeiterNamen || []).map((m) => <option key={m} value={m} />)}</datalist>
+          </label>
+          <label className="uke-feld">
+            <span>{tt("Baustelle")}</span>
+            <GeduldigesFeld className="inp" value={neu.baustelle} list="uke-bs-namen"
+              placeholder={tt("Pflicht")} onCommit={(v) => setNeu((n) => ({ ...n, baustelle: v }))} />
+            <datalist id="uke-bs-namen">{(baustellenNamen || []).map((b) => <option key={b} value={b} />)}</datalist>
+          </label>
+          <label className="uke-feld">
+            <span>{tt("von")}</span>
+            <input className="inp" type="date" value={neu.von}
+              onChange={(ev) => setNeu((n) => ({ ...n, von: ev.target.value }))} />
+          </label>
+          <label className="uke-feld">
+            <span>{tt("bis")}</span>
+            <input className="inp" type="date" value={neu.bis}
+              onChange={(ev) => setNeu((n) => ({ ...n, bis: ev.target.value }))} />
+          </label>
+          <label className="uke-feld">
+            <span>{tt("Grund")}</span>
+            <GeduldigesFeld className="inp" value={neu.grund} placeholder={tt("optional")}
+              onCommit={(v) => setNeu((n) => ({ ...n, grund: v }))} />
+          </label>
+        </div>
+        <div className="uke-akt">
+          <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.kandidat-neu.anlegen"
+            onClick={kandidatAnlegen}>{tt("Kandidat eintragen")}</button>
+        </div>
+        {neuFehler && <div className="uke-fehler" role="alert">{neuFehler}</div>}
+      </details>
+
       {!dossiers.length && (
         <div className="empty" data-anker="unterkunft-entscheidung.leer">
           {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
@@ -255,36 +419,66 @@ export default function UnterkunftEntscheidung({
       )}
 
       <div className="uke-liste" data-anker="unterkunft-entscheidung.liste">
-        {dossiers.map((d) => {
+        {dossiers.filter((d) => filter === "alle" || d.orientierung === filter).map((d) => {
           const k = d.schluessel;
           const ang = angebote[k] || {};
           const eintrag = festgehaltenFuer(d);
           const wahl = wahlen[k] || "";
           const ukNeu = unterkunftKosten({
             naechte: d.naechte.naechte,
-            preisProNachtEuro: zahlOderNull(ang.preis),
+            preisProNachtEuro: preisJeNacht(ang, d.tageInFolge.laenge, false, d.naechte.naechte),
             fixkostenEuro: zahlOderNull(ang.fix) || 0,
             lokaleFahrtenEuro: zahlOderNull(ang.lokal) || 0,
             stornoEuro: zahlOderNull(ang.storno) || 0,
             regeln,
           });
           const ers = ersparnisRechnen({ fahrtEuro: d.fahrt && d.fahrt.betrag,
-            unterkunftEuro: ukNeu.betrag, regeln });
+            unterkunftEuro: ukNeu.betrag,
+            anAbreiseEuro: d.anAbreise ? d.anAbreise.betrag : null, regeln });
           // Le refus dit pourquoi, et le `title` le porte (règle de la maison).
           const warumNicht = !wahl ? tt("Zuerst die Entscheidung wählen")
             : (wahl === "unterkunft" && !clean(ang.name) ? tt("Das gewählte Angebot ist Pflicht.")
               : (wahl === "unterkunft" && !clean(ang.quelle) ? tt("Die Quelle des Angebots ist Pflicht.")
-                : (wahl === "unterkunft" && ukNeu.betrag == null ? tt("Die Kosten des Angebots sind Pflicht.") : "")));
+                : (wahl === "unterkunft" && ukNeu.betrag == null ? tt("Die Kosten des Angebots sind Pflicht.")
+                  : (wahl === "fahrt" && d.signalStark && !clean(gruende[k + "|wahl"])
+                    ? tt("Ein Grund ist Pflicht: das Signal (Kosten oder Ruhe) bleibt bestehen.") : ""))));
+          const aufenthalt = aufenthaltDaten({ von: d.tageInFolge.von, naechte: d.naechte.naechte });
+          const links = suchLinks({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise });
+          const bed = beduerfnisse[k] || {};
+          const fiche = suchFiche({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise,
+            naechte: d.naechte.naechte, budgetEuro: budgetVon(d),
+            beduerfnisse: BEDUERFNISSE.filter((b) => bed[b]).map((b) => tt(b)) });
+          const last = fahrLast({ kmEinfach: d.entfernung.km.bekannt ? d.entfernung.km.wert : null,
+            minutenEinfach: d.entfernung.minuten.bekannt ? d.entfernung.minuten.wert : null,
+            planTage: d.tageInFolge.laenge });
+          const schrittIndex = eintrag ? UNTERKUNFT_SCHRITTE.indexOf(clean(eintrag.schritt)) : -1;
+          const naechsterSchritt = eintrag && clean(eintrag.wahl) === "unterkunft"
+            ? UNTERKUNFT_SCHRITTE[schrittIndex + 1] || null : null;
           return (
             <article key={k} className="uke-fall card" data-anker="unterkunft-entscheidung.fall">
               <header className="uke-fall-kopf">
                 <span className="uke-fall-wer">{d.mitarbeiterName || tt("unbekannt")}</span>
                 <span className="uke-fall-wo">{d.baustelle || tt("unbekannt")}</span>
-                <span className={"wchip " + (STAND_CHIP[d.stand] || "slate")}
-                  data-anker="unterkunft-entscheidung.fall.stand">
-                  {tt(STAND_TEXT[d.stand] || d.stand)}
+                <span className={"wchip " + (d.orientierung === "unterkunft_pruefen" && d.signalStark
+                  ? "red" : (ORIENT_CHIP[d.orientierung] || STAND_CHIP[d.stand] || "slate"))}
+                  data-anker="unterkunft-entscheidung.fall.stand" title={tt(STAND_TEXT[d.stand] || d.stand)}>
+                  {tt(ORIENTIERUNG_TEXT[d.orientierung] || STAND_TEXT[d.stand] || d.stand)}
                 </span>
+                {d.manuell && (
+                  <span className="wchip slate" data-anker="unterkunft-entscheidung.fall.manuell"
+                    title={d.manuell.grund || ""}>{tt("von Hand")}</span>
+                )}
               </header>
+              {d.motiv && d.motiv.length > 0 && (
+                <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
+                  {d.motiv.map((m) => <li key={m}>{m}</li>)}
+                </ul>
+              )}
+              {d.naechsteAktion && d.naechsteAktion !== "keine" && (
+                <div className="hint" data-anker="unterkunft-entscheidung.fall.aktion">
+                  {`${tt("Nächste Aktion")}: ${tt(d.naechsteAktion)}`}
+                </div>
+              )}
 
               <dl className="uke-fakten">
                 <div data-anker="unterkunft-entscheidung.fall.entfernung">
@@ -311,6 +505,23 @@ export default function UnterkunftEntscheidung({
                     )}
                   </dd>
                 </div>
+                <div data-anker="unterkunft-entscheidung.fall.fahrlast">
+                  <dt>{tt("Fahrbelastung")}</dt>
+                  <dd>
+                    {last.taeglichKm != null
+                      ? <>
+                        <span className="num">{`${last.taeglichKm} km`}</span>
+                        <span className="uke-formel">
+                          {`${tt("täglich hin und zurück")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftKm} km`
+                            + (last.lokaleBekannt ? "" : ` ${tt("(ohne lokale Fahrten)")}`)}
+                        </span>
+                        {last.taeglichStunden != null && (
+                          <span className="hint">{`${last.taeglichStunden} h ${tt("am Steuer")} · ${tt("mit Unterkunft")}: ${last.mitUnterkunftStunden} h`}</span>
+                        )}
+                      </>
+                      : <span className="hint">{tt("unbekannt")}</span>}
+                  </dd>
+                </div>
                 <div data-anker="unterkunft-entscheidung.fall.naechte">
                   <dt>{tt("Nächte")}</dt>
                   <dd>
@@ -331,6 +542,29 @@ export default function UnterkunftEntscheidung({
                     {(d.fahrt && d.fahrt.annahmen || []).map((a) => (
                       <span className="hint" key={a}>{a}</span>
                     ))}
+                  </dd>
+                </div>
+                {/* WORTLAUT 269 — le Tank réel de cette ligne. Sans demande
+                    passée, on le dit : « kein Tank-Verlauf », jamais un zéro. */}
+                <div data-anker="unterkunft-entscheidung.fall.tankgeld">
+                  <dt>{tt("Tankgeld (Kraftstoff)")}</dt>
+                  <dd>
+                    {d.tank && d.tank.bekannt
+                      ? <>
+                        <span className="num">{euro(d.tank.pendelnEuro)}</span>
+                        <span className="uke-formel">{d.tank.formel}</span>
+                        {d.tank.lohntBisEuro > 0 && (
+                          <span className="hint">
+                            {`${tt("Unterkunft lohnt sich bis")} ${euro(d.tank.lohntBisEuro)}`}
+                            {d.tank.lohntBisProNacht != null
+                              ? ` · ${euro(d.tank.lohntBisProNacht)} ${tt("pro Nacht")}` : ""}
+                          </span>
+                        )}
+                        <span className="hint">
+                          {`${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
+                        </span>
+                      </>
+                      : <span className="hint">{tt("kein Tank-Verlauf für diese Strecke")}</span>}
                   </dd>
                 </div>
                 <div data-anker="unterkunft-entscheidung.fall.unterkunft">
@@ -389,6 +623,33 @@ export default function UnterkunftEntscheidung({
                     {tt("Suche öffnen")}</a>
                   : <span className="hint">{tt(d.suche ? d.suche.text : "Zielort unbekannt")}</span>}
                 <span className="hint">{tt("Die Privatadresse des Mitarbeiters wird nie mitgegeben.")}</span>
+                {links.map((l) => (
+                  <a key={l.key} className="btn-ghost" href={l.url} target="_blank" rel="noreferrer noopener"
+                    data-anker={"unterkunft-entscheidung.fall.suche." + l.key}>
+                    {`${tt("Suchen bei")} ${l.name}`}</a>
+                ))}
+                {!links.length && <span className="hint">{tt("Suche braucht Ziel und mindestens eine Nacht.")}</span>}
+                <div className="uke-beduerfnisse" role="group" aria-label={tt("Bedürfnisse")}>
+                  {BEDUERFNISSE.map((b) => (
+                    <label key={b} className="chk">
+                      <input type="checkbox" checked={!!bed[b]}
+                        onChange={() => setBeduerfnisse((x) => ({ ...x, [k]: { ...(x[k] || {}), [b]: !bed[b] } }))} />
+                      {tt(b)}
+                    </label>
+                  ))}
+                </div>
+                <details data-anker="unterkunft-entscheidung.fall.suche.fiche">
+                  <summary>{tt("Suchfiche")}</summary>
+                  <pre className="uke-fiche">{fiche}</pre>
+                  <button type="button" className="btn-ghost"
+                    onClick={() => {
+                      try {
+                        navigator.clipboard.writeText(fiche)
+                          .then(() => toast && toast(tt("Suchfiche kopiert.")))
+                          .catch(() => toast && toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")));
+                      } catch { if (toast) toast(tt("Kopieren nicht möglich — bitte markieren und kopieren.")); }
+                    }}>{tt("Suchfiche kopieren")}</button>
+                </details>
               </div>
 
               {/* L'OFFRE. Quatre champs patients (clause 249) : aucun refus
@@ -428,6 +689,21 @@ export default function UnterkunftEntscheidung({
                       placeholder={tt("noch einzutragen")}
                       onCommit={(v) => setzeAngebot(k, "quelle", v)} />
                   </label>
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.lien">
+                    <span>{tt("Link")}</span>
+                    <GeduldigesFeld className="inp" value={ang.lien || ""} placeholder={tt("optional")}
+                      onCommit={(v) => setzeAngebot(k, "lien", v)} />
+                  </label>
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.kapazitaet">
+                    <span>{tt("Plätze")}</span>
+                    <GeduldigesFeld className="inp num" inputMode="numeric" value={ang.kapazitaet || ""}
+                      placeholder={tt("unbekannt")} onCommit={(v) => setzeAngebot(k, "kapazitaet", v)} />
+                  </label>
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.gesamt">
+                    <span>{tt("Preis gesamt")}</span>
+                    <GeduldigesFeld className="inp num" inputMode="decimal" value={ang.gesamt || ""}
+                      placeholder={tt("oder pro Nacht")} onCommit={(v) => setzeAngebot(k, "gesamt", v)} />
+                  </label>
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.preis">
                     <span>{tt("Preis pro Nacht")}</span>
                     <GeduldigesFeld className="inp num" inputMode="decimal" value={ang.preis || ""}
@@ -449,6 +725,32 @@ export default function UnterkunftEntscheidung({
                     <GeduldigesFeld className="inp num" inputMode="decimal" value={ang.storno || ""}
                       placeholder="0" onCommit={(v) => setzeAngebot(k, "storno", v)} />
                   </label>
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.storno-bedingungen">
+                    <span>{tt("Stornobedingungen")}</span>
+                    <GeduldigesFeld className="inp" value={ang.stornoBedingungen || ""} placeholder={tt("optional")}
+                      onCommit={(v) => setzeAngebot(k, "stornoBedingungen", v)} />
+                  </label>
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.geprueft">
+                    <span>{tt("Geprüft am")}</span>
+                    <input className="inp" type="date" value={ang.geprueftAm || ""}
+                      onChange={(ev) => setzeAngebot(k, "geprueftAm", ev.target.value)} />
+                  </label>
+                  {/* Le motif du choix (concept §3 et §5) : obligatoire si
+                      la route est gardée malgré un signal fort ; utile aussi
+                      pour une Unterkunft retenue pour le repos. */}
+                  <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.fahrt-grund">
+                    <span>{tt(d.signalStark ? "Grund der Entscheidung (Pflicht bei Fahrt)" : "Grund der Entscheidung")}</span>
+                    <GeduldigesFeld className="inp" value={gruende[k + "|wahl"] || ""}
+                      placeholder={tt(d.signalStark ? "Pflicht" : "optional")}
+                      onCommit={(v) => setGruende((g) => ({ ...g, [k + "|wahl"]: v }))} />
+                  </label>
+                  {d.manuell && (
+                    <label className="uke-feld">
+                      <span>{tt("Grund zum Entfernen des Kandidaten")}</span>
+                      <GeduldigesFeld className="inp" value={gruende[k + "|kand"] || ""} placeholder={tt("Pflicht")}
+                        onCommit={(v) => setGruende((g) => ({ ...g, [k + "|kand"]: v }))} />
+                    </label>
+                  )}
                 </div>
               )}
 
@@ -466,6 +768,20 @@ export default function UnterkunftEntscheidung({
                     {eintrag.gebucht == null ? tt("Buchung: unbekannt")
                       : tt(eintrag.gebucht ? "Buchung: erfolgt" : "Buchung: nicht erfolgt")}
                   </span>
+                  {clean(eintrag.wahl) === "unterkunft" && (
+                    <div className="uke-schritte" data-anker="unterkunft-entscheidung.fall.schritt">
+                      {UNTERKUNFT_SCHRITTE.map((st, i) => (
+                        <span key={st} className={"wchip " + (i <= schrittIndex ? "green" : "slate")}>
+                          {tt(SCHRITT_TEXT[st])}</span>
+                      ))}
+                      <label className="uke-feld">
+                        <span>{tt("Grund (für einen Schritt zurück)")}</span>
+                        <GeduldigesFeld className="inp" value={schrittGruende[k] || ""} placeholder={tt("optional")}
+                          onCommit={(v) => setSchrittGruende((g) => ({ ...g, [k]: v }))} />
+                      </label>
+                    </div>
+                  )}
+                  {eintrag.notiz && <span className="hint">{`${tt("Grund")}: ${eintrag.notiz}`}</span>}
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.grund">
                     <span>{tt("Grund der Rücknahme")}</span>
                     <GeduldigesFeld className="inp" value={gruende[k] || ""}
@@ -476,6 +792,11 @@ export default function UnterkunftEntscheidung({
               )}
 
               <footer className="uke-akt">
+                {!eintrag && d.manuell && (
+                  <button type="button" className="btn-ghost" disabled={!clean(gruende[k + "|kand"])}
+                    title={clean(gruende[k + "|kand"]) ? "" : tt("Ein Entfernen braucht einen Grund.")}
+                    onClick={() => kandidatEntfernen(d)}>{tt("Kandidat entfernen")}</button>
+                )}
                 {!eintrag && (
                   <div className="uke-wahl" role="group" aria-label={tt("Entscheidung")}>
                     {ENTSCHEIDUNG_WAHL.map((w) => (
@@ -495,6 +816,20 @@ export default function UnterkunftEntscheidung({
                     disabled={!!warumNicht} title={warumNicht || ""}
                     onClick={() => festhalten(d)}>{tt("Entscheidung festhalten")}</button>
                   : <>
+                    {naechsterSchritt && (
+                      <button type="button" className="btn-prim" data-anker="unterkunft-entscheidung.fall.schritt.weiter"
+                        onClick={() => schritt(d, eintrag, naechsterSchritt)}>
+                        {`${tt("Nächster Schritt")}: ${tt(SCHRITT_TEXT[naechsterSchritt])}`}
+                      </button>
+                    )}
+                    {clean(eintrag.wahl) === "unterkunft" && schrittIndex > 0 && (
+                      <button type="button" className="btn-ghost" data-anker="unterkunft-entscheidung.fall.schritt.zurueck"
+                        disabled={!clean(schrittGruende[k])}
+                        title={clean(schrittGruende[k]) ? "" : tt("Ein Schritt zurück braucht einen Grund.")}
+                        onClick={() => schritt(d, eintrag, UNTERKUNFT_SCHRITTE[schrittIndex - 1])}>
+                        {`${tt("Schritt zurück")}: ${tt(SCHRITT_TEXT[UNTERKUNFT_SCHRITTE[schrittIndex - 1]])}`}
+                      </button>
+                    )}
                     <button type="button" className="btn-ghost uke-zuordnen"
                       data-anker="unterkunft-entscheidung.fall.zuordnen"
                       disabled={!zuordnungAusEntscheidung(eintrag)}
