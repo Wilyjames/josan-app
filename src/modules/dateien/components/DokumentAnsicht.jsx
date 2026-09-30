@@ -343,7 +343,7 @@ export default function DokumentAnsicht({
           {/* Wortlaut 260 — une fiche à moitié signée le dit dans SA pastille. */}
           {stand.unterschrieben > 0 && !stand.vollstaendig &&
             <span className="wchip blue" data-testid="dka-teilweise">
-              {`${stand.unterschrieben} / ${stand.gesamt} ${tt("unterschrieben")}`}</span>}
+              {`${stand.unterschrieben} / ${stand.imApp} ${tt("unterschrieben")}`}</span>}
         </div>
         <div className="dka-meta">
           <span>{tt("Vorlage")} {G.version || tt(ZU_ERGAENZEN_TEXT)}</span>
@@ -642,7 +642,7 @@ export default function DokumentAnsicht({
               pourquoi (règle du 09.08), elle ne se grise pas en silence. ---- */}
       {stand.gesamt > 0 &&
         <section className="dka-block" data-anker="dokument.unterschriften">
-          <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.gesamt}`}</h4>
+          <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.imApp}`}</h4>
           <ul className="dka-liste">
             {stand.zonen.map((z) => {
               const kunde = !!(z.recht && z.recht.art === RECHT_ART.KUNDE);

@@ -1,0 +1,604 @@
+// ============================================================
+//  Wortlaut 263 (30.09.2026) — LE LN DIGITAL : LE LEISTUNGSNACHWEIS
+//  VORBEREITET SE CORRIGE À LA MAIN, S'ENVOIE, SE FAIT SIGNER DANS L'APP ET
+//  REVIENT SIGNÉ.
+//
+//  CE QUE WILFRID A DIT (30.09.2026, vers 17h40) : « une fois que le
+//  leistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager
+//  peut modifier manuellement toutes les infos..ensuite le Ln conforme doit
+//  etre envoyer au sakra ou a kide droit via l app et via whassap..le
+//  Leistungsnachweis vorbereitet conforme doit egalement etre tellecharger…
+//  le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de LN
+//  infrago , FWD ou Fsg)… Ensuite le ln signer doit pouvoir etre tellecharger
+//  en pdf, et egalement renvoyer par pdf au leistungsnachweis manager ».
+//
+//  LE FAIT, mesuré sur e21fc26c. Rien ne se corrigeait à la main : la seule
+//  écriture sur un document rangé était `speichern`, qui remplace la fiche
+//  ENTIÈRE sans couche ni origine, et aucun écran ne l'appelait. Le n° 12
+//  n'était nommé nulle part dans le code. La case « Firma und Name des SAKRA
+//  in Blockschrift » sortait vide même une fois la Sakra signée. Et rien ne
+//  revenait au Leistungsnachweis-Manager : aucune porte, aucune cloche.
+//
+//  DEUX ÉTAGES.
+//    UNITÉ  — les fonctions pures : la cellule et ses trois gestes (une
+//             valeur, `null` qui rend à l'inconnu, la chaîne vide qui déclare
+//             la case blanche par règle) ; les refus nommés ; ce qui se
+//             corrige et ce qui ne se corrige pas ; le repère 12 des manuels ;
+//             la case Blockschrift, mesurée par le plan du moteur PDF ; les
+//             destinataires du retour, lus à la matrice.
+//    CHAÎNE — la vraie porte contre le VRAI storage.js en mémoire : un LNW
+//             InfraGO rangé, corrigé case par case, relu au magasin avec sa
+//             couche et son origine ; un lot qui ne change rien n'écrit rien ;
+//             les deux zones signées font partir le retour au manager, et la
+//             cloche de chaque profil qui tient la vue « ln » porte le PDF ;
+//             le VRAI moteur PDF écrit « Josan GmbH » et le nom de la Sakra
+//             dans la case Blockschrift, et pdf.js les relit ; l'écran rendu
+//             offre la correction et dit pourquoi il refuse une colonne du
+//             bureau.
+//
+//  CE QUE CE BANC NE PROUVE PAS. UN BANC N'EST PAS UN NAVIGATEUR :
+//  `renderToStaticMarkup` ne clique sur rien et ne pose aucun pixel. Que le
+//  champ reçoive vraiment la frappe et que le lot parte au clic se voit à
+//  l'écran, par une recette. La cloche est DOUBLÉE (ses envois sont relus,
+//  un par un) ; le magasin des documents, lui, est le vrai.
+//
+//  DONNÉES INVENTÉES : « Musterstrecke Süd », « Berta Muster », « Cem
+//  Muster », « Herr Beispiel, Bauüberwacher ». Aucun nom réel.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { PAUSE_DEF, setPausenregel } from "../lohn.js";
+
+vi.mock("../../supabase.js", () => ({
+  supabase: null, IST_STAGING: false, UMGEBUNG: "test",
+  sitzungOertlichSchliessen: () => {},
+}));
+
+// LA CLOCHE EST DOUBLÉE, ET SES ENVOIS SONT GARDÉS. Le magasin des documents
+// reste le vrai (storage.js) ; ce qui est doublé, c'est le module voisin qui
+// distribue les avis — le banc lit alors EXACTEMENT ce que la porte lui a
+// remis, adresse par adresse.
+const GLOCKE = vi.hoisted(() => ({ lots: [] }));
+vi.mock("../../modules/notifications/repository.js", () => ({
+  notificationsRepository: {
+    async sendeAlle(liste) { GLOCKE.lots.push(liste); return liste; },
+    async sende(n) { GLOCKE.lots.push([n]); return n; },
+  },
+}));
+
+// LE CHARGEMENT SE PAIE AVANT LA MONTRE (jspdf, pdf.js, les écrans).
+await import("../dokument/ablage.js");
+await import("../dokument/pdf.js");
+await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+vi.resetModules();
+
+const O = await import("../dokument/objekt.js");
+const K = await import("../dokument/korrektur.js");
+const V = await import("../lnwVordruck.js");
+const T = await import("../dokument/teilen.js");
+const R = await import("../roles.js");
+const { normKunde, LNW_FWD, LNW_FSG, LNW_INFRAGO } = await import("../kunden.js");
+const { lnwEntwurf, lnwPerioden } = await import("../lnw.js");
+const C = await import("../checkliste.js");
+const { emptyBlock } = await import("../woche.js");
+
+/** Un vrai PNG de 1 × 1 : jsPDF le lit comme un trait. */
+const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+const JETZT = "2026-10-07T08:00:00.000Z";
+
+beforeEach(() => { setPausenregel(PAUSE_DEF()); GLOCKE.lots.length = 0; });
+afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+// ------------------------------------------------------------
+//  LE MONDE DU LEISTUNGSNACHWEIS : deux jours, Berta Muster en 150 SA (la
+//  Sakra du jour), Cem Muster en 100 SI. La forme des Einsätze est celle de la
+//  matrice (`lnwZeilen`).
+// ------------------------------------------------------------
+const e = (o) => ({
+  id: `${o.datum}-${o.name}`, datum: o.datum, name: o.name,
+  funktion: o.funktion || "100 SI", zweitfunktion: "",
+  von: "07:00", bis: "15:30", status: "", sid: null,
+});
+const EINS = () => [
+  e({ datum: "2026-10-05", name: "Berta Muster", funktion: "150 SA" }),
+  e({ datum: "2026-10-05", name: "Cem Muster" }),
+  e({ datum: "2026-10-06", name: "Berta Muster", funktion: "150 SA" }),
+  e({ datum: "2026-10-06", name: "Cem Muster" }),
+];
+const KUNDEN = {
+  [LNW_FWD]: normKunde({ name: "Beispiel Bahn GmbH", lnwTyp: LNW_FWD }),
+  [LNW_FSG]: normKunde({ name: "FSG GmbH", lnwTyp: LNW_FSG }),
+  [LNW_INFRAGO]: normKunde({ name: "DB InfraGO AG", lnwTyp: LNW_INFRAGO }),
+};
+const KOPF = { baustelle: "Musterstrecke Süd", anr: "A-MUSTER-263" };
+const periode = () => lnwPerioden({ von: "2026-10-05", bis: "2026-10-06" })[0];
+
+/** Le brouillon réel d'un LNW de ce type, et son document né. */
+function lnw(typ, id = "lnw-263") {
+  const r = lnwEntwurf({ kunde: KUNDEN[typ], periode: periode(), einsaetze: EINS(), kopf: KOPF });
+  expect(r.refus, `lnwEntwurf ${typ}`).toBeUndefined();
+  return { r, gabarit: r.gabarit, dok: O.neuesDokument({ id, ...r.entwurf, jetzt: JETZT }) };
+}
+
+const BERTA = { name: "Berta Muster", maId: "ma-berta", drole: "mitarbeiter" };
+const KUNDE_NAME = "Herr Beispiel, Bauüberwacher";
+
+// ============================================================
+//  UNITÉ — les fonctions pures.
+// ============================================================
+describe("UNITÉ · Wortlaut 263 ② — une cellule se pose à la main, avec sa couche et son origine", () => {
+  it("une valeur entre dans la cellule ; la couche et l'origine se relisent", () => {
+    const { dok } = lnw(LNW_INFRAGO);
+    const r = O.zelleSetzen(dok, "blatt1", 0, "bemerkungen", "2 x EG, 1 x FA 350 m, Aufbau", "befund", "ln-manager");
+    expect(r.refus).toBeUndefined();
+    const z = O.dokumentZelle(r.dokument, "blatt1", 0, "bemerkungen");
+    expect([z.bekannt, z.wert, z.schicht, z.herkunft, z.frei])
+      .toEqual([true, "2 x EG, 1 x FA 350 m, Aufbau", "befund", "ln-manager"].concat([false]));
+    // LA VALEUR RESTE NUE DANS LA LIGNE : le moteur PDF lit `r[c.feld]`, et un
+    // objet y imprimerait « [object Object] » sur une feuille contractuelle.
+    expect(r.dokument.tabellen.blatt1[0].bemerkungen).toBe("2 x EG, 1 x FA 350 m, Aufbau");
+    expect(r.dokument.tabellen.blatt1[0].quellen.bemerkungen).toEqual({ schicht: "befund", herkunft: "ln-manager" });
+    // La version de départ n'a pas bougé : les fonctions pures ne mutent rien.
+    expect(O.dokumentZelle(dok, "blatt1", 0, "bemerkungen").bekannt).toBe(false);
+  });
+
+  it("la chaîne VIDE déclare la case blanche par règle ; elle entre dans `frei` et ne dit plus « zu ergänzen »", () => {
+    const { dok } = lnw(LNW_INFRAGO);
+    const mit = O.zelleSetzen(dok, "blatt1", 0, "bemerkungen", "Aufbau", "befund", "ln-manager").dokument;
+    const leer = O.zelleSetzen(mit, "blatt1", 0, "bemerkungen", "", "befund", "ln-manager");
+    expect(leer.refus).toBeUndefined();
+    const z = O.dokumentZelle(leer.dokument, "blatt1", 0, "bemerkungen");
+    expect([z.bekannt, z.frei, z.herkunft], "vide PAR RÈGLE, pas inconnue").toEqual([false, true, "ln-manager"]);
+    expect(leer.dokument.tabellen.blatt1[0].frei).toContain("bemerkungen");
+  });
+
+  it("`null` rend la case à l'inconnu et efface sa provenance", () => {
+    const { dok } = lnw(LNW_INFRAGO);
+    const mit = O.zelleSetzen(dok, "blatt1", 0, "bemerkungen", "Aufbau", "befund", "ln-manager").dokument;
+    const zurueck = O.zelleSetzen(mit, "blatt1", 0, "bemerkungen", null, "befund", "ln-manager");
+    const z = O.dokumentZelle(zurueck.dokument, "blatt1", 0, "bemerkungen");
+    expect([z.bekannt, z.frei, z.herkunft]).toEqual([false, false, null]);
+    expect(Object.prototype.hasOwnProperty.call(zurueck.dokument.tabellen.blatt1[0], "bemerkungen")).toBe(false);
+  });
+
+  it("chaque refus porte son motif : table, ligne, ligne vide du vordruck, couche", () => {
+    const { dok } = lnw(LNW_INFRAGO);
+    const co = (r) => r.refus && r.refus.code;
+    expect(co(O.zelleSetzen(dok, "blatt9", 0, "bemerkungen", "x", "befund"))).toBe("unbekannte_tabelle");
+    expect(co(O.zelleSetzen(dok, "blatt1", 99, "bemerkungen", "x", "befund"))).toBe("unbekannte_zeile");
+    expect(co(O.zelleSetzen(dok, "blatt1", 0, "bemerkungen", "x", "vermutung"))).toBe("unbekannte_schicht");
+    expect(co(O.zelleSetzen(dok, "blatt1", 0, "", "x", "befund"))).toBe("kein_feldname");
+    // La ligne vide qui suit chaque jour (règle 4 des trois manuels) : elle
+    // appartient au vordruck, elle ne se remplit pas.
+    const leerZeile = dok.tabellen.blatt1.findIndex((z) => z && z.leer === true);
+    expect(leerZeile, "le LNW pose bien une ligne vide après le jour").toBeGreaterThan(0);
+    expect(co(O.zelleSetzen(dok, "blatt1", leerZeile, "bemerkungen", "x", "befund"))).toBe("leerzeile_bleibt_leer");
+    // Chaque refus rend une PHRASE allemande, jamais son code nu.
+    for (const code of ["unbekannte_tabelle", "unbekannte_zeile", "leerzeile_bleibt_leer"]) {
+      expect(O.DOKUMENT_REFUS[code], code).toMatch(/[a-zäöüß]/);
+    }
+  });
+
+  it("un contenu déjà attesté par une signature ne se réécrit pas : la correction passe par une version", () => {
+    const { dok } = lnw(LNW_INFRAGO);
+    const signiert = O.normDokument({ ...dok, unterschriften: [
+      { zone: "sakra", name: "Berta Muster", zeit: JETZT, bild: STRICH },
+    ] });
+    expect(signiert.unterschriften).toHaveLength(1);
+    const r = O.zelleSetzen(signiert, "blatt1", 0, "bemerkungen", "x", "befund", "ln-manager");
+    expect(r.refus.code).toBe("inhalt_unterschrieben");
+    const figee = { ...dok, zustand: "archiviert" };
+    expect(O.zelleSetzen(figee, "blatt1", 0, "bemerkungen", "x", "befund").refus.code).toBe("eingefroren");
+  });
+});
+
+describe("UNITÉ · Wortlaut 263 ② — ce qui se corrige, et ce qui ne se corrige pas", () => {
+  it("les colonnes du bureau du donneur d'ordre et la signature du salarié ne se corrigent pas ; la remarque, oui", () => {
+    const { gabarit } = lnw(LNW_INFRAGO);
+    for (const feld of ["svs", "nk", "uez", "nz", "sz", "fz", "pkwKm"]) {
+      const nein = K.darfZelleAendern(gabarit, "blatt1", feld);
+      expect(nein && nein.code, feld).toBe("spalte_nicht_korrigierbar");
+    }
+    expect(K.darfZelleAendern(gabarit, "blatt1", "bemerkungen")).toBeNull();
+    expect(K.darfZelleAendern(gabarit, "blatt1", "pause")).toBeNull();
+    expect(K.darfZelleAendern(gabarit, "blatt1", "gsmr")).toBeNull();
+    expect(K.darfZelleAendern(gabarit, "blatt1", "gibtsnicht").code).toBe("unbekannte_spalte");
+    expect(K.darfZelleAendern(gabarit, "blatt7", "bemerkungen").code).toBe("unbekannte_tabelle");
+    // FWD : la colonne que chaque salarié signe de sa main (repère 10).
+    const fwd = lnw(LNW_FWD, "lnw-263-fwd");
+    expect(K.darfZelleAendern(fwd.gabarit, "blatt1", "unterschrift").code).toBe("spalte_nicht_korrigierbar");
+  });
+
+  it("seul un Leistungsnachweis se corrige ici — pas la Checkliste", () => {
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    expect(K.korrekturPruefen(gabarit, dok)).toBeNull();
+    const checkliste = C.checklisteGabarit(2026);
+    const nein = K.korrekturPruefen(checkliste, { ...dok, vorlage: "JOS-QM-FB-D3" });
+    expect(nein.code).toBe("kein_leistungsnachweis");
+  });
+
+  it("un lot qui ne change rien n'écrit rien, et le dit ; un ordre impossible arrête tout le lot", () => {
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const wie = dok.tabellen.blatt1[0].bemerkungen;
+    // Le même contenu qu'aujourd'hui : rien à écrire.
+    const gleich = K.korrekturPruefenAlle(gabarit, dok, [
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: wie == null ? null : String(wie) },
+    ]);
+    expect(gleich.refus.code).toBe("keine_aenderung");
+    expect(K.korrekturPruefenAlle(gabarit, dok, []).refus.code).toBe("keine_aenderung");
+    // Un ordre impossible au MILIEU du lot : tout tombe, rien n'est appliqué.
+    const kaputt = K.korrekturPruefenAlle(gabarit, dok, [
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" },
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "svs", wert: "8,00" },
+    ]);
+    expect(kaputt.refus.code).toBe("spalte_nicht_korrigierbar");
+    expect(kaputt.aenderungen).toBeUndefined();
+    // Un lot juste : normalisé, dans l'ordre reçu.
+    const gut = K.korrekturPruefenAlle(gabarit, dok, [
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" },
+      { art: "feld", feld: "baustelle", wert: "Musterstrecke Süd — km 4,2" },
+    ]);
+    expect(gut.aenderungen.map((a) => a.art)).toEqual(["zelle", "feld"]);
+  });
+
+  it("la couche d'une correction est « befund », son origine « ln-manager » — et la couche est l'une des trois de F2", () => {
+    expect(K.korrekturHerkunft).toEqual({ schicht: "befund", herkunft: "ln-manager" });
+    expect(K.KORREKTUR_SCHICHT_GUELTIG).toBe(true);
+    expect(O.F2_SCHICHTEN).toContain(K.KORREKTUR_SCHICHT);
+  });
+});
+
+describe("UNITÉ · Wortlaut 263 ④ — le n° 12 est la signature du Bauüberwacher, sur les trois types", () => {
+  it("pour InfraGO, FWD et FSG, « 12 » est porté par la zone `auftraggeber`, et par elle seule", () => {
+    for (const typ of [LNW_INFRAGO, LNW_FWD, LNW_FSG]) {
+      const { gabarit } = lnw(typ, "lnw-263-" + typ);
+      const mitZwoelf = gabarit.unterschriften.filter((u) => /\bNr\. 12\b/.test(String(u.label)));
+      expect(mitZwoelf.map((u) => u.id), typ).toEqual(["auftraggeber"]);
+      // Et cette zone est bien celle du CLIENT, signée sur l'appareil de qui
+      // reçoit la feuille — jamais un compte de la maison.
+      const zone = gabarit.unterschriften.find((u) => u.id === "auftraggeber");
+      expect(zone.recht, typ).toEqual({ art: "kunde" });
+    }
+  });
+
+  it("la Sakra ne signe que sur l'InfraGO ; le FWD et le FSG ont le supérieur de la maison à la place", () => {
+    const ids = (typ) => lnw(typ, "z-" + typ).gabarit.unterschriften.map((u) => u.id || null);
+    expect(ids(LNW_INFRAGO)).toEqual(["sakra", null, "auftraggeber", null]);
+    expect(ids(LNW_FWD)).toEqual([null, null, "auftraggeber", "vorgesetzter"]);
+    expect(ids(LNW_FSG)).toEqual([null, null, "auftraggeber", "vorgesetzter"]);
+  });
+});
+
+describe("UNITÉ · Wortlaut 263 ⑤ — « Firma und Name des SAKRA in Blockschrift »", () => {
+  it("la case le déclare, et elle reste une zone de PAPIER : personne ne la signe", () => {
+    const { gabarit } = lnw(LNW_INFRAGO);
+    const bs = gabarit.unterschriften.find((u) => u.blockschrift);
+    expect(bs.label).toBe("Firma  und Name des SAKRA in Blockschrift");
+    expect(bs.blockschrift).toEqual({ vonZone: "sakra", firma: "Josan GmbH" });
+    expect(bs.id, "aucune signature ne s'y pose").toBeUndefined();
+  });
+
+  it("le plan du moteur PDF n'y écrit RIEN avant la signature, et la firme et le nom après", async () => {
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const { messeDokumentPdf } = await import("../dokument/pdf.js");
+    const avant = await messeDokumentPdf(gabarit, dok);
+    expect(avant.unterschriften.map((u) => u.blockschrift)).toEqual([null, null, null, null]);
+    const signiert = O.normDokument({ ...dok, unterschriften: [
+      { zone: "sakra", name: "Berta Muster", zeit: JETZT, bild: STRICH },
+    ] });
+    const apres = await messeDokumentPdf(gabarit, signiert);
+    expect(apres.unterschriften[1].blockschrift).toEqual({ firma: "Josan GmbH", name: "Berta Muster" });
+    // Le nom est celui que la SIGNATURE porte, sans retouche de casse : la
+    // maison ne réécrit pas un nom.
+    expect(apres.unterschriften[1].blockschrift.name).toBe("Berta Muster");
+    // Et aucune autre zone ne se remplit toute seule.
+    expect(apres.unterschriften[3].blockschrift).toBeNull();
+  });
+});
+
+describe("UNITÉ · Wortlaut 263 ⑥ — à qui le LN signé revient", () => {
+  it("le Leistungsnachweis-Manager, ce sont les profils dont le MENU porte la vue « ln »", () => {
+    expect(R.profileMitAnsicht("ln")).toEqual(["master", "chefin", "teamleiter", "lnb"]);
+    // La liste se LIT à la matrice : elle n'est recopiée nulle part.
+    for (const drole of R.profileMitAnsicht("ln")) expect(R.ansichtenVon(drole)).toContain("ln");
+    expect(R.profileMitAnsicht("gibtsnicht"), "une vue inconnue ne rend personne").toEqual([]);
+  });
+
+  it("une cloche par profil, avec le PDF, la vue « ln » pour cible, et un id qui remplace au lieu d'empiler", () => {
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const drolen = R.profileMitAnsicht("ln");
+    const m = T.managerMeldungen(dok, gabarit, drolen, {
+      dateiId: "dokp-muster", von: "Berta Muster", unterzeichner: ["Berta Muster", KUNDE_NAME],
+    });
+    expect(m.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb"]);
+    expect(m[0].ziel).toEqual({ view: "ln" });
+    expect(m[0].dateiId).toBe("dokp-muster");
+    expect(m[0].id).toBe("dokument-zurueck-lnw-263-master");
+    expect(m[0].text).toContain("Berta Muster");
+    // Sans pièce, pas de cloche : une cloche sans PDF serait un retour annoncé.
+    expect(T.managerMeldungen(dok, gabarit, drolen, { dateiId: "" })).toEqual([]);
+  });
+});
+
+// ============================================================
+//  CHAÎNE — la vraie porte, le vrai storage.js, le vrai moteur PDF.
+// ============================================================
+function welt() {
+  const tisch = new Map();
+  vi.stubGlobal("localStorage", { getItem: () => null, setItem: () => {}, removeItem: () => {} });
+  vi.stubGlobal("window", {
+    addEventListener: () => {},
+    atob: (s) => globalThis.atob(s),
+    btoa: (s) => globalThis.btoa(s),
+    storage: {
+      async get(key) { const r = tisch.get(key); return r ? { value: r.value, version: r.version, da: true } : null; },
+      async set(key, value, erwartung) {
+        const r = tisch.get(key);
+        if (erwartung && erwartung.v != null && erwartung.da) {
+          if (!r || r.version !== erwartung.v) { const k = new Error("Kollision: " + key); k.kollision = true; throw k; }
+          tisch.set(key, { value, version: r.version + 1 });
+          return { version: r.version + 1 };
+        }
+        const v = (r ? r.version : 0) + 1;
+        tisch.set(key, { value, version: v });
+        return { version: v };
+      },
+      subscribe() { return () => {}; },
+    },
+  });
+  return {
+    lies: (key) => { const r = tisch.get(key); return r ? JSON.parse(r.value) : null; },
+    version: (key) => { const r = tisch.get(key); return r ? r.version : 0; },
+  };
+}
+
+/** Un LNW InfraGO réellement rangé par la porte, et son gabarit reconstruit
+ *  depuis le document — celui-là même que l'hôte passe aux portes. */
+async function abgelegt() {
+  const { dokumentAblage } = await import("../dokument/ablage.js");
+  const { lnwEntwurf: LE, lnwPerioden: LP } = await import("../lnw.js");
+  const { normKunde: NK, LNW_INFRAGO: IG } = await import("../kunden.js");
+  const { gabaritFuerDokument } = await import("../dokument/gabarite.js");
+  const r = LE({
+    kunde: NK({ name: "DB InfraGO AG", lnwTyp: IG }),
+    periode: LP({ von: "2026-10-05", bis: "2026-10-06" })[0],
+    einsaetze: EINS(), kopf: KOPF,
+  });
+  const a = await dokumentAblage.entwurfAnlegen({ ...r.entwurf, von: "Beispiel" });
+  expect(a.refus, "la porte range le brouillon").toBeUndefined();
+  return { dokumentAblage, dok: a.dokument, gabarit: gabaritFuerDokument(a.dokument), einsaetze: EINS() };
+}
+
+describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois, et se relit au magasin", () => {
+  it("deux cellules et un champ de tête ; la couche et l'origine sont rangées avec la valeur", async () => {
+    const W = welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit } = await abgelegt();
+    expect(gabarit, "le gabarit se reconstruit depuis le document rangé").toBeTruthy();
+    const r = await dokumentAblage.korrigieren(dok.id, gabarit, {
+      aenderungen: [
+        { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "2 x EG, 1 x FA 350 m, Aufbau" },
+        { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "pause", wert: "45" },
+        { art: "feld", feld: "baustelle", wert: "Musterstrecke Süd — km 4,2" },
+      ],
+      von: "Frida Muster",
+    });
+    expect(r.refus).toBeUndefined();
+    expect(r.geaendert).toBe(3);
+    const gespeichert = W.lies("state:dokumente").find((x) => x.id === dok.id);
+    expect(gespeichert.tabellen.blatt1[0].bemerkungen).toBe("2 x EG, 1 x FA 350 m, Aufbau");
+    expect(gespeichert.tabellen.blatt1[0].pause).toBe("45");
+    expect(gespeichert.tabellen.blatt1[0].quellen.pause).toEqual({ schicht: "befund", herkunft: "ln-manager" });
+    expect(gespeichert.felder.baustelle).toEqual({ wert: "Musterstrecke Süd — km 4,2", schicht: "befund", herkunft: "ln-manager" });
+  });
+
+  it("un lot qui ne change rien n'écrit RIEN ; une colonne du bureau est refusée et n'écrit rien non plus", async () => {
+    const W = welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit } = await abgelegt();
+    await dokumentAblage.korrigieren(dok.id, gabarit, {
+      aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" }],
+    });
+    const nach = W.version("state:dokumente");
+    const wieder = await dokumentAblage.korrigieren(dok.id, gabarit, {
+      aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" }],
+    });
+    expect(wieder.refus.code).toBe("keine_aenderung");
+    expect(W.version("state:dokumente"), "un second clic n'écrit pas").toBe(nach);
+    const buero = await dokumentAblage.korrigieren(dok.id, gabarit, {
+      aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "svs", wert: "8,00" }],
+    });
+    expect(buero.refus.code).toBe("spalte_nicht_korrigierbar");
+    expect(W.version("state:dokumente")).toBe(nach);
+    expect(W.lies("state:dokumente").find((x) => x.id === dok.id).tabellen.blatt1[0].svs).toBeUndefined();
+  });
+});
+
+describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au manager", () => {
+  it("les deux zones signées : le retour part seul, la cloche de chaque profil « ln » porte le PDF", async () => {
+    const W = welt();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-07T09:00:00.000Z"));
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const a = await dokumentAblage.unterschreiben(dok.id, gabarit,
+      { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
+    expect([a.vollstaendig, a.rueckmeldung]).toEqual([false, undefined]);
+    expect(GLOCKE.lots, "rien ne remonte tant que tout n'est pas signé").toEqual([]);
+    const b = await dokumentAblage.unterschreiben(dok.id, gabarit,
+      { zone: "auftraggeber", bild: STRICH, person: BERTA, kundenName: KUNDE_NAME, einsaetze });
+    expect(b.vollstaendig).toBe(true);
+    expect(b.rueckmeldung.gemeldet).toBe(4);
+    expect(b.rueckmeldung.an).toEqual(["master", "chefin", "teamleiter", "lnb"]);
+    const lot = GLOCKE.lots[GLOCKE.lots.length - 1];
+    expect(lot.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb"]);
+    expect(lot[0].ziel).toEqual({ view: "ln" });
+    expect(lot[0].dateiId).toBe(b.dokument.ausgabe.dateiId);
+    expect(lot[0].text).toContain("Berta Muster");
+    expect(lot[0].text).toContain(KUNDE_NAME);
+    // Le magasin porte l'état signé ET la pièce rendue, en une seule écriture.
+    const gespeichert = W.lies("state:dokumente").find((x) => x.id === dok.id);
+    expect(gespeichert.zustand).toBe("unterschrieben");
+    expect(gespeichert.ausgabe.dateiId).toBe(b.dokument.ausgabe.dateiId);
+    expect(gespeichert.unterschriften.map((u) => [u.zone, u.name])).toEqual([
+      ["sakra", "Berta Muster"], ["auftraggeber", KUNDE_NAME],
+    ]);
+  });
+
+  it("le geste explicite du receveur rejoue le retour ; sans signature, un refus nommé", async () => {
+    welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const ohne = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
+    expect(ohne.refus.code).toBe("ohne_unterschrift_kein_rueckweg");
+    expect(GLOCKE.lots).toEqual([]);
+    await dokumentAblage.unterschreiben(dok.id, gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
+    const r = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
+    expect(r.refus).toBeUndefined();
+    expect([r.gemeldet, typeof r.dateiId]).toEqual([4, "string"]);
+    // L'id d'une cloche est déterministe : un second retour REMPLACE le premier.
+    const premier = GLOCKE.lots[GLOCKE.lots.length - 1].map((x) => x.id);
+    await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
+    expect(GLOCKE.lots[GLOCKE.lots.length - 1].map((x) => x.id)).toEqual(premier);
+  });
+
+  it("une Checkliste entièrement signée ne revient PAS au Leistungsnachweis-Manager", async () => {
+    welt();
+    vi.resetModules();
+    const { dokumentAblage } = await import("../dokument/ablage.js");
+    const CC = await import("../checkliste.js");
+    const b = emptyBlock();
+    b.titles[0] = "Musterstrecke Süd";
+    b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "Muster Bahn AG", anr: "A-MUSTER-263C",
+      z: { eigentum: { massnahme: "josan" } } };
+    const p = () => ({ perDay: Array(7).fill(null).map(() => ({})) });
+    b.pers = [p()];
+    b.pers[0].perDay[0] = { gemeldet: "Berta Muster", funktion: "150 SA" };
+    const weeks = [{ tag: "05.10-11.10.26", monday: new Date(2026, 9, 5).toISOString(), blocks: [b] }];
+    const gruppe = { ...CC.checklisteGrappen({ weeks })[0], nurAnr: "A-MUSTER-263C" };
+    const entwurf = CC.checklisteEntwurf(CC.postfachDerGruppe(weeks, gruppe), { akte: "AKTE-2026-0263" });
+    const r = await dokumentAblage.nachfuehren({ ...entwurf, baustellen: ["05.10-11.10.26|0"], von: "Beispiel" });
+    const gab = CC.checklisteGabarit(entwurf.jahr);
+    const eins = CC.postfachDerGruppe(weeks, gruppe).einsaetze;
+    await dokumentAblage.unterschreiben(r.dokument.id, gab, { zone: "sa", bild: STRICH, person: BERTA, einsaetze: eins });
+    await dokumentAblage.unterschreiben(r.dokument.id, gab, { zone: "einsatzleitung", bild: STRICH,
+      person: { name: "Egon Muster", drole: "einsatzleiter" }, einsaetze: eins });
+    const letzte = await dokumentAblage.unterschreiben(r.dokument.id, gab, { zone: "lagerist", bild: STRICH,
+      person: { name: "Lina Muster", drole: "material" }, einsaetze: eins });
+    expect(letzte.vollstaendig).toBe(true);
+    expect(letzte.rueckmeldung, "la Checkliste n'est pas un Leistungsnachweis").toBeUndefined();
+    expect(GLOCKE.lots).toEqual([]);
+    // Et la porte explicite le dit aussi, avec son motif.
+    const nein = await dokumentAblage.anManagerZurueck(r.dokument.id, gab, { von: "Berta Muster" });
+    expect(nein.refus.code).toBe("kein_leistungsnachweis");
+  });
+});
+
+describe("CHAÎNE · Wortlaut 263 ⑤ — le vrai moteur PDF écrit la Blockschrift, et pdf.js la relit", () => {
+  it("avant la signature la case est vide ; après, elle porte « Josan GmbH » et le nom de la Sakra", async () => {
+    welt();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-10-07T09:00:00.000Z"));
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { dokumentPdfBytes, messeDokumentPdf } = await import("../dokument/pdf.js");
+    const lies = async (d) => {
+      const bytes = await dokumentPdfBytes(gabarit, d);
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false,
+        isEvalSupported: false, disableFontFace: true }).promise;
+      let text = "";
+      for (let i = 1; i <= doc.numPages; i++) {
+        text += (await (await doc.getPage(i)).getTextContent()).items.map((x) => x.str).join(" ") + "\n";
+      }
+      return text;
+    };
+    expect(/Berta Muster/.test(await lies(dok)), "personne n'a signé : aucun nom sur la feuille").toBe(false);
+    const r = await dokumentAblage.unterschreiben(dok.id, gabarit,
+      { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
+    const plan = await messeDokumentPdf(gabarit, r.dokument);
+    expect(plan.ueberlaeufe, "rien ne déborde des cases").toEqual([]);
+    const text = await lies(r.dokument);
+    expect(text).toContain("Josan GmbH");
+    expect(text).toContain("Berta Muster");
+    // La zone du Bauüberwacher, elle, reste vide : rien n'est fabriqué.
+    expect(text).not.toContain(KUNDE_NAME);
+  });
+});
+
+describe("CHAÎNE · Wortlaut 263 ② — l'écran rendu offre la correction, et dit ce qu'il refuse", () => {
+  const rendre = (el) => renderToStaticMarkup(el)
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&#x2F;/g, "/");
+
+  it("le mode « Bearbeiten » n'existe que pour un Leistungsnachweis dont la porte est câblée", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const ohne = rendre(createElement(DokumentAnsicht, { dokument: dok, gabarit, darfSchreiben: true }));
+    expect(ohne.includes('data-anker="dokument.bearbeiten"'), "sans porte, aucun bouton").toBe(false);
+    const mit = rendre(createElement(DokumentAnsicht, {
+      dokument: dok, gabarit, darfSchreiben: true, onKorrigieren: async () => ({ geaendert: 1 }),
+    }));
+    expect(mit).toContain('data-anker="dokument.bearbeiten"');
+    // Une Checkliste ne montre pas ce geste, même la porte câblée.
+    const chk = rendre(createElement(DokumentAnsicht, {
+      dokument: { ...dok, vorlage: "JOS-QM-FB-D3" }, gabarit: C.checklisteGabarit(2026),
+      darfSchreiben: true, onKorrigieren: async () => ({ geaendert: 1 }),
+    }));
+    expect(chk.includes('data-anker="dokument.bearbeiten"')).toBe(false);
+  });
+
+  it("l'écran de saisie : un champ par case corrigeable, le MOTIF à la place d'une colonne du bureau", async () => {
+    const { default: LnwBearbeiten } = await import("../../modules/ln/components/LnwBearbeiten.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const html = rendre(createElement(LnwBearbeiten, {
+      dokument: dok, gabarit, akteur: "Frida Muster", onKorrigieren: async () => ({ geaendert: 1 }),
+    }));
+    expect(html).toContain('data-anker="lnw-bearbeiten"');
+    expect(html).toContain('data-anker="lnw-bearbeiten.zelle"');
+    expect(html).toContain('data-anker="lnw-bearbeiten.feld"');
+    // S38 — la colonne du bureau ne se grise pas en silence : elle dit pourquoi.
+    expect(html).toContain("Diese Spalte füllt das Büro des Auftraggebers aus");
+    // Le bouton d'enregistrement refuse AVANT le clic, et porte son motif.
+    expect(html).toMatch(/data-anker="lnw-bearbeiten\.speichern"[^>]*disabled/);
+    expect(html).toContain("Noch nichts geändert");
+    // La ligne vide du vordruck le dit, au lieu d'offrir des champs.
+    expect(html).toContain("Sie gehört zum Vordruck und bleibt leer");
+  });
+
+  it("chaque geste peint porte son ancre, et chaque ancre appartient au registre de cet écran", async () => {
+    const { default: LnwBearbeiten } = await import("../../modules/ln/components/LnwBearbeiten.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const html = rendre(createElement(LnwBearbeiten, {
+      dokument: dok, gabarit, akteur: "Frida Muster", onKorrigieren: async () => ({ geaendert: 1 }),
+      onFertig: () => {},
+    }));
+    const DECLARE = new Set([
+      "lnw-bearbeiten", "lnw-bearbeiten.refus", "lnw-bearbeiten.feld",
+      "lnw-bearbeiten.feld-zuruecksetzen", "lnw-bearbeiten.tabelle-oeffnen",
+      "lnw-bearbeiten.zeile", "lnw-bearbeiten.zelle", "lnw-bearbeiten.zelle-zuruecksetzen",
+      "lnw-bearbeiten.speichern", "lnw-bearbeiten.verwerfen", "lnw-bearbeiten.schliessen",
+      "lnw-bearbeiten.gesperrt",
+    ]);
+    const peintes = [...html.matchAll(/data-anker="([^"]*)"/g)].map((m) => m[1]);
+    expect([...new Set(peintes)].filter((a) => !DECLARE.has(a)), "ancre peinte hors du registre").toEqual([]);
+    // Et aucun bouton ni champ peint ne reste sans prise (sens ② bis de P2).
+    const nus = [...html.matchAll(/<(button|input|select|textarea)((?:"[^"]*"|[^>"])*?)\/?>/g)]
+      .filter((m) => !/data-anker="/.test(m[2])).map((m) => m[0]);
+    expect(nus, "un geste peint sans ancre").toEqual([]);
+  });
+
+  it("un document déjà signé n'offre pas la saisie : il dit que la correction passe par une version", async () => {
+    const { default: LnwBearbeiten } = await import("../../modules/ln/components/LnwBearbeiten.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const signiert = O.normDokument({ ...dok, unterschriften: [
+      { zone: "sakra", name: "Berta Muster", zeit: JETZT, bild: STRICH },
+    ] });
+    const html = rendre(createElement(LnwBearbeiten, {
+      dokument: signiert, gabarit, onKorrigieren: async () => ({ geaendert: 1 }), onFertig: () => {},
+    }));
+    expect(html).toContain('data-anker="lnw-bearbeiten.gesperrt"');
+    expect(html).toContain("neue, verkettete Version");
+    expect(html.includes('data-anker="lnw-bearbeiten.zelle"'), "aucun champ n'est offert").toBe(false);
+  });
+});
