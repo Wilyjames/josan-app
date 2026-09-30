@@ -222,6 +222,7 @@ export const DISPO_ALLOW={
  // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
+ // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
  einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
