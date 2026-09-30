@@ -14,7 +14,7 @@ Le Planungsassistent avec son « Warum dieser Vorschlag ? », la file unique de 
 4. L'humain décide, l'app se souvient : acceptée, refusée ou reportée avec son motif, tracée ; l'app apprend les habitudes de la maison et ne répète pas un refus sans raison neuve.
 5. Rien n'est inventé : ce qui n'est pas mesuré se dit « nicht gemessen » ; une prévision porte son horizon et son incertitude ; aucune règle de droit ou d'argent ne se déduit d'une corrélation ; aucune décision sur une personne n'est prise par l'app seule.
 
-## 3. Les sept dimensions
+## 3. Les sept premières dimensions (gardées par Wilfrid le 30.09 : « c est bien c est trop top je garde les 7 »)
 
 ### Dimension 1 · Le jumeau numérique de Josan (« Zwilling »)
 
@@ -44,7 +44,49 @@ Aujourd'hui une absence déposée déclenche une alerte ; l'usager fait ensuite 
 
 Les exigences de la DB et du QMS (concept DB, R1 à R17) deviennent un radar permanent : une préparation à l'audit lisible à tout moment (score, manques, preuves prêtes), une « Audit-Probe » que l'app se joue elle-même (elle contrôle un chantier au hasard comme un auditeur le ferait et nomme ce qu'il trouverait), la prévention avant l'infraction (les portes ArbZG et qualifications), et la rédaction assistée des communications (Meldung an den Auftraggeber, réponses d'audit, déclaration). Et la boucle fermée : chaque proposition de l'app est suivie jusqu'à son résultat (acceptée, a-t-elle évité le problème ? refusée, le problème est-il arrivé ?), ce qui donne la seule mesure honnête de l'intelligence de l'app, celle que la Managementbewertung lit, et ce qui fait évoluer le catalogue des règles.
 
-## 4. L'architecture qui porte les sept dimensions
+## 3 bis. Dix dimensions de plus (30.09, 21h15 : « je garde les 7… mais ajoute d'autres »)
+
+### Dimension 8 · La situation en temps réel (« Echtzeit-Lage »)
+
+L'app suit la journée pendant qu'elle se passe, plus seulement avant et après. Sur le téléphone, la personne dit « Ich bin da » (un geste, avec sa position si elle y consent) ; l'Einsatzleiter voit sur une seule vue qui est arrivé, qui est en retard (trajet et heure de départ prévus), quelle Schicht a commencé sans son Einweisung, sans GSM-R, sans sa Sakra ; la Sakra a son échelle d'escalade (qui appeler, dans quel ordre, avec les numéros du Kasten) et un bouton « Notfall » qui ouvre les contacts du chantier, le plan de sécurité et prévient la Dispo. Le germe existe : la Bestätigung, la Sakra-Mappe, les contacts du Zusatz, le chat de la Schicht. Garde-fou : la position ne se lit qu'avec consentement, à l'heure de la Schicht, et ne se garde pas au-delà de la journée.
+
+### Dimension 9 · Le savoir sur le téléphone (« Wissen »)
+
+L'app porte le savoir de la maison et le donne au bon moment : la veille d'une Schicht de Bahnübergang, deux minutes de rappel sur la BÜ-Sicherung ; avant une première Schicht avec GSM-R, le geste à faire ; à chaque écran, « Was ist das, was muss ich tun » ; les quatorze Unterweisungen et les manuels de la JOSAN Academy relus à la demande, dans la langue de la personne, avec un contrôle de compréhension qui vaut comme trace d'Unterweisung (renouvellement compris). Le germe existe : les Unterweisungen, les manuels, les rappels PSA et sécurité par fonction. Ce que ça apporte face à la DB : « unterwiesene Mitarbeiter », prouvé par la trace, et moins d'incidents « on ne savait pas ».
+
+### Dimension 10 · Le pont des langues (« Sprach-Brücke »)
+
+Une équipe qui parle allemand, français, anglais, turc, polonais, roumain, et des clients qui écrivent en allemand : l'app rédige et traduit. Elle prépare le message WhatsApp à la Sakra dans sa langue avec le plan joint, résume un fil de chat de quarante messages en trois lignes, signale une question restée sans réponse depuis deux heures, traduit à la volée dans le chat de la Schicht, lit un courrier client entrant (les scans CAYA) et propose son rangement au Datencenter et sa réponse. Le germe existe : les cinq langues de l'app, le chat, le partage WhatsApp, la lecture CAYA. Garde-fou : une traduction porte sa mention ; un message n'est envoyé que par l'humain.
+
+### Dimension 11 · Le radar des clients et des Aufträge (« Kunden-Radar »)
+
+Par client : ses règles et ses gabarits, son comportement de paiement (délais, retards, litiges), ses refus de LN et leurs motifs, ses réclamations, sa part du chiffre, les personnes qu'il connaît et apprécie ; par Auftrag : un chiffrage depuis l'histoire (marge par client et par type de prestation, coûts réels de trajet et de logement), le contrôle de capacité (dimension 1), les pièces exigées, le risque. L'app dit avant d'accepter : « ce client paie à 62 jours, cette prestation a une marge de 4 %, il manque deux BÜP qualifiés cette semaine-là ». Le germe existe : les Kunden-Stammdaten, la Wirtschaft, le registre des factures, le rapprochement. Ce que ça apporte : ne plus découvrir la marge après coup.
+
+### Dimension 12 · Le soin des personnes (« Fürsorge »)
+
+L'app veille sur ceux qui font le travail : la répartition équitable des nuits, des week-ends et des longs trajets (elle le montre et le propose) ; la fatigue et le repos avant qu'ils ne deviennent un dépassement ; la reconnaissance (les Bewertungen positives, dites) ; les chemins de développement (qui peut devenir Sakra, quelle qualification manque, quelle formation la donne, quand) ; les signes de départ (refus répétés, heures non payées, absences) ; la transparence pour la personne elle-même sur son téléphone (ses heures, son compte, sa paie, ses papiers, ses formations). Le germe existe : la Notation, la Zeiterfassung, la Personalakte, la Sakra-Mappe. Garde-fou : la personne voit ce que l'app sait d'elle ; aucun score caché, aucune décision automatique sur une personne.
+
+### Dimension 13 · Le compas de l'argent (« Finanz-Kompass »)
+
+La Wirtschaft regarde le passé ; le Finanz-Kompass regarde devant : la trésorerie prévue (factures dues, paiements attendus d'après le comportement des clients, paie et charges, carburant, logements, échéances), les alertes de liquidité avant qu'elles ne mordent, les relances proposées et rédigées, la marge d'un Auftrag avant de l'accepter, les postes qui dérivent (carburant, heures supplémentaires, logements) avec leur cause probable et la mesure proposée, et le lien avec le Finanzportal. Le germe existe : la Wirtschaft (E1), les niveaux d'Erlös, le registre des factures, la Lohn. Garde-fou : une prévision d'argent porte son incertitude et ne fabrique aucun chiffre ; un paiement attendu n'est pas un paiement reçu.
+
+### Dimension 14 · La résilience (« Resilienz »)
+
+L'app reste utile quand tout casse : le plan de la journée et les contacts sont gardés sur le téléphone et se lisent sans réseau (ce soir, deux pannes réseau ont coupé les agents ; un Sakra sur la voie ne doit pas subir la même chose) ; les gestes faits hors ligne se posent en file et se synchronisent, avec leur heure vraie ; un mode « Notfallbetrieb » réduit mais fiable ; des scénarios écrits pour les crises (une personne clé absente, un client en litige, un audit surprise, une panne d'infrastructure) avec ce que l'app fait et ce que la maison fait ; et la résilience des données (sauvegardes reprises, journal inaltérable, restauration essayée). Le germe existe : la PWA et son Service Worker, la sauvegarde, la sortie d'usine, System-Health.
+
+### Dimension 15 · L'hygiène des données (« Datenhygiene »)
+
+L'app se nettoie elle-même, avec confirmation : les doublons de personnes et de chantiers (deux orthographes d'un nom), les Stammdaten manquants ou périmés, les Schichten sans A-Nummer, les noms du plan qui ne sont dans aucune fiche (les vingt-deux noms inconnus de l'import), les Zeiger orphelins, les états contradictoires (un LN accepté sur une Schicht annulée) ; chaque trouvaille vient avec sa preuve et son geste de correction ; un score de qualité des données par Abteilung, lu par la Managementbewertung. Le germe existe : System-Health, la complétude des documents, le journal de la cascade, le Datencenter. Garde-fou : aucune fusion ni correction sans confirmation ; tout est réversible et tracé.
+
+### Dimension 16 · La maison connectée (« Vernetzung »)
+
+Une saisie, plusieurs sorties, et l'inverse : DATEV et Lexware (existent), le courrier scanné CAYA lu et rangé, la banque (les paiements reçus rapprochés des factures, les virements de paie préparés), les portails des clients quand ils en ont (dépôt des LN et des factures), le calendrier et le courriel de la maison (une Schicht dans l'agenda, un rappel), WhatsApp (existe), la boutique Google Play (existe). Le principe : l'app est le centre, elle ne ressaisit rien et ne laisse rien ressaisir. Garde-fou : chaque connexion externe est déclarée (quelles données sortent, vers qui, pourquoi) et coupable d'un geste.
+
+### Dimension 17 · La durabilité (« Nachhaltigkeit »)
+
+Le client DB évalue la durabilité de ses fournisseurs (le contrat de Nachhaltigkeitsbewertung du 01.07.2026) ; l'app la mesure et la propose : les Fahrgemeinschaften optimisées (qui part d'où, qui peut prendre qui, existe en germe), les logements près du chantier plutôt que les trajets, le carburant par chantier et par véhicule, les kilomètres évités, le CO2 estimé par période, et le rapport de durabilité prêt pour le client et pour le QMS. Garde-fou : une estimation dit sa méthode ; ce qui n'est pas mesuré (un plein sans Beleg) se dit tel quel.
+
+## 4. L'architecture qui porte les dix-sept dimensions
 
 1. Les faits (le monde) : ce que la file unique lit déjà, étendu à toute la maison, en un modèle unique (dimension 1) ; une clé absente est « nicht gemessen ».
 2. Le catalogue des règles « Mitdenken » : prévision, proposition, chaîne, chacune pure, testée sur des mondes inventés, avec sa source, son horizon, sa cible, son explication, ses issues, son propriétaire, son Wortlaut ; listé et lisible par Wilfrid.
@@ -59,8 +101,8 @@ La transparence (rien ne se décide dans l'ombre : chaque proposition, chaque ch
 
 ## 6. Le chemin
 
-Vague 1 (le socle) : le catalogue des règles et la composante « Vorschlag », planification et personnes, la mémoire des décisions, la boucle fermée (mesure). Vague 2 : les horizons et la Frühwarnung, la Bedarfsprognose, le compas de chaque rôle. Vague 3 : les chaînes (absence, nouveau chantier, fin de chantier, onboarding, audit). Vague 4 : le jumeau et ses simulations « Was wäre, wenn ». Vague 5 : l'assistant qui parle (Faktenraum d'abord, puis le formulateur selon ta décision sur la frontière des données, puis la voix). Vague 6 : la mémoire d'expérience et le Compliance-Radar complet. Chaque vague : bancs à deux étages, Gate Sweep, chaîne, staging, captures, et la mesure de ce que l'intelligence a évité.
+Vague 1 (le socle) : le catalogue des règles et la composante « Vorschlag », planification et personnes, la mémoire des décisions, la boucle fermée (mesure). Vague 2 : les horizons et la Frühwarnung, la Bedarfsprognose, le compas de chaque rôle. Vague 3 : les chaînes (absence, nouveau chantier, fin de chantier, onboarding, audit). Vague 4 : le jumeau et ses simulations « Was wäre, wenn ». Vague 5 : l'assistant qui parle (Faktenraum d'abord, puis le formulateur selon ta décision sur la frontière des données, puis la voix). Vague 6 : la mémoire d'expérience et le Compliance-Radar complet. Vague 7 : la situation en temps réel et la résilience (le plan hors ligne d'abord, puis « Ich bin da », l'escalade et le Notfall). Vague 8 : le savoir sur le téléphone, le pont des langues, le soin des personnes. Vague 9 : le radar des clients et des Aufträge et le compas de l'argent. Vague 10 : l'hygiène des données, la maison connectée (la banque et le courrier scanné d'abord), la durabilité et son rapport. Chaque vague : bancs à deux étages, Gate Sweep, chaîne, staging, captures, et la mesure de ce que l'intelligence a évité.
 
 ## 7. Ce que Wilfrid décide
 
-L'ordre des dimensions ; la frontière des données de l'assistant (modèle externe avec faits anonymisés, modèle hébergé, ou pas de modèle) ; la voix sur le téléphone ; l'horizon par défaut (trente jours ?) ; si une proposition refusée trois fois se tait ; le mot à l'écran (Vorschlag, Hinweis, Mitdenken) ; et quelles chaînes ont droit à un seul « oui ».
+L'ordre des dimensions ; la frontière des données de l'assistant (modèle externe avec faits anonymisés, modèle hébergé, ou pas de modèle) ; la voix sur le téléphone ; l'horizon par défaut (trente jours ?) ; si une proposition refusée trois fois se tait ; le mot à l'écran (Vorschlag, Hinweis, Mitdenken) ; et quelles chaînes ont droit à un seul « oui » ; pour les dix dimensions de plus : le consentement et la durée de la position en temps réel, l'ordre des connexions externes (banque, CAYA, portails clients), si le rapport de durabilité part au client, et si le contrôle de compréhension d'un rappel vaut comme trace d'Unterweisung.
