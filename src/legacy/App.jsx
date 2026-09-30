@@ -100,9 +100,21 @@ import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssiste
 // ============================================================
 import { effektivePerson, empfaengerWechsel, empfaengerSpur, entzugGrund }
   from "../modules/einsatzsteuerung/personen.js";
+//  W3 (clause 241 ③) : le champ des noms PROPOSE au lieu de refuser. Il tient
+//  la frappe lui-même (la loi d'écho de StabilesFeld), ne pose que des valeurs
+//  RÉSOLUES, et rend le refus SOUS le champ au lieu de le crier par un toast.
+//  La cellule ne reçoit donc plus jamais un préfixe : le retour muet de `setP`
+//  et `nameEntgangen` n'ont plus d'objet.
+import NamensWahl from "../modules/einsatzsteuerung/components/NamensWahl.jsx";
+import { namenEintraege, texteEintraege } from "../modules/einsatzsteuerung/namen.js";
+//  W2 (clause 241 ②) : plusieurs planificateurs sur la même semaine. La
+//  question que la fusion ne tranche pas va à l'écran, jamais au hasard ; la
+//  pastille dit qui tient un Kasten en ce moment.
+import PlanKonflikte from "../modules/einsatzsteuerung/components/PlanKonflikte.jsx";
+import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.jsx";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { namensListe, personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, istNamensPraefix, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
+import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , scoreBeitraege , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
   // S33 (05.09.2026) — la branche Wochenplan de la cascade de l'Austritt :
   // la règle est pure et vit dans le module, cet écran applique et trace.
   , austrittSchichten, austrittZelleLeeren, AUSTRITT_PLAN_GRUND
@@ -1873,8 +1885,39 @@ export default function App({account,onSignOut}={}){
   //  branche le dernier souffle plus bas. La voix de l'échec du §14.3 ne
   //  bouge pas : elle devient le `aufFehler` de la file.
   // ============================================================
+  // ============================================================
+  //  W5 · 30.09.2026, clause 241 ② — PLUSIEURS PLANIFICATEURS, UNE SEMAINE.
+  //
+  //  Une semaine entière est UN blob : deux Einsatzleiter qui travaillent la
+  //  même semaine écrivaient la même clef, le compare-and-swap refusait le
+  //  second (n°428) et l'un des deux perdait sa saisie.
+  //  La porte fusionnante (W2) relit le serveur, fusionne AU NIVEAU DES
+  //  CHEMINS ce que chacun a changé, et ne rend « conflit » que le MÊME champ
+  //  changé des deux côtés. Elle ne remplace pas n°428 : la fusion EST la
+  //  condition qui autorise à réécrire.
+  //
+  //  DEUX CHOSES SONT OBLIGATOIRES ICI, et non un confort (clause ⑥ bis du
+  //  banc de chaîne de W2) :
+  //   ① REPOSER `r.woche` dans `data.weeks`. Sans cela, la sauvegarde
+  //      SUIVANTE part d'un état qui ignore le travail du collègue et
+  //      l'efface — la fusion aurait servi une fois, pour rien.
+  //   ② RENDRE les conflits à l'écran. Un conflit qu'on tranche en silence
+  //      est une saisie perdue avec l'air d'avoir été enregistrée.
+  // ============================================================
+  const[planKonflikte,setPlanKonflikte]=useState(null);
   if(!saveT.current||!saveT.current.plane)saveT.current=schreibFile({
-    schreiben:(tag,w)=>planungRepository.writeWeek(tag,w),
+    schreiben:async(tag,w)=>{
+      const r=await planungRepository.writeWeekZusammengefuehrt(tag,w);
+      // ① La semaine FUSIONNÉE redevient la vérité de l'écran. `setData` est
+      //    un setter de `useState` : stable, donc sûr dans cette fermeture
+      //    née au premier rendu.
+      if(r&&r.woche)setData(d=>{if(!d||!d.weeks)return d;
+        const i=d.weeks.findIndex(x=>x&&x.tag===tag);
+        if(i<0)return d;
+        const weeks=d.weeks.slice();weeks[i]=r.woche;return{...d,weeks};});
+      // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
+      setPlanKonflikte(r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null);
+      return r;},
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,
     // dépose en synchrone dans la file hors-ligne (P8) : ce qui n'a pas eu le
@@ -2420,6 +2463,10 @@ export default function App({account,onSignOut}={}){
     // deux-là elle n'en voit que deux, et écrit « nicht gemessen » sur les
     // colonnes qu'elle ne peut pas lire. `null` tant que la vague de
     // chargement n'a pas rendu — jamais `{}`.
+    // W5 (30.09.2026, clause 241 ②) — les conflits de fusion naissent dans la
+    // FILE d'écriture, qui vit ici ; ils se décident dans le Wochenplan, qui
+    // vit plus bas. L'état traverse donc, comme tous les autres.
+    planKonflikte,setPlanKonflikte,
     durchfuehrung,conf2};
 
   setActiveLang((screen==="ma"&&session?.name)
@@ -5131,7 +5178,9 @@ const VU_KANDIDATEN=10;
 //  legacy n'aient rien à changer.
 // ============================================================
 export { ISTZEIT_PFLICHT_AB };
-function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis}){
+function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis,
+  // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
+  planKonflikte,setPlanKonflikte}){
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
   // `${week.tag}:${bi}:${pi}:${d}`. Depuis Q25 la ligne neuve est entierement
   // vide, et le corps de la table ne montre que ce qui porte quelque chose CE
@@ -5153,6 +5202,43 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const[warumOffen,setWarumOffen]=useState(null);
   const[search,setSearch]=useState("");
   const[openBi,setOpenBi]=useState(null);
+  // ============================================================
+  //  W5 · 30.09.2026, clause 241 ② — « WER PLANT GERADE ».
+  //
+  //  `null` tant que rien n'a été mesuré : le composant ne rend alors RIEN.
+  //  `[]` veut dire « mesuré, et personne d'autre » — les deux ne se
+  //  confondent pas.
+  //  Le battement est de 30 s pour un TTL de 90 s côté magasin : deux
+  //  battements peuvent se perdre sans qu'un collègue disparaisse de l'écran.
+  //  Best-effort de bout en bout : les deux portes ne lèvent jamais, elles
+  //  RENDENT leur échec, et une présence qui ne s'écrit pas n'a jamais le
+  //  droit de manger une saisie.
+  // ============================================================
+  const[planPraesenz,setPlanPraesenz]=useState(null);
+  const offenerKasten=openBi!=null&&week&&week.blocks[openBi]
+    ?((week.blocks[openBi].titles||[]).find(Boolean)||""):"";
+  const weekTag=week&&week.tag;
+  useEffect(()=>{
+    if(!weekTag)return undefined;
+    let lebt=true;
+    const schlag=async()=>{
+      try{
+        await planungRepository.praesenzSetzen(weekTag,offenerKasten);
+        const liste=await planungRepository.praesenzLesen(weekTag);
+        if(lebt)setPlanPraesenz(Array.isArray(liste)?liste:[]);
+      }catch(e){/* best-effort : la présence ne fait jamais échouer le plan */
+        console.warn("[plan] Präsenz",e);}};
+    schlag();
+    const t=setInterval(schlag,30000);
+    // Le départ, deux fois : au démontage (changement de semaine, sortie de
+    // l'écran) et à `pagehide` (fermeture, rechargement, retour arrière).
+    // Sans lui, la pastille du collègue survit jusqu'au TTL.
+    const weg=()=>{planungRepository.praesenzVerlassen(weekTag).catch(()=>{});};
+    if(typeof window!=="undefined")window.addEventListener("pagehide",weg);
+    return()=>{lebt=false;clearInterval(t);
+      if(typeof window!=="undefined")window.removeEventListener("pagehide",weg);
+      weg();};
+  },[weekTag,offenerKasten]);
   // La question posée par la miniature avant de supprimer une Schicht
   // (Wortlaut 25.07, 28) — null tant que personne ne demande rien.
   const[loeschFrage,setLoeschFrage]=useState(null);
@@ -5223,6 +5309,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
   ].filter(Boolean))].sort((a,b)=>a.localeCompare(b)),[planMat.inventar,data.weeks]);
+  // ============================================================
+  //  W5 · 30.09.2026, clause 241 ③ — LES ENTRÉES DES CINQ CHAMPS À LISTE.
+  //
+  //  Une seule fois pour tout le Kasten, et non par cellule : le Wochenplan
+  //  rend des centaines de cellules, et chacune referait sinon le pliage de
+  //  trois cents noms. `NamensWahl` mémoïse son classement à part de la porte
+  //  (`pruefe` peut rester une flèche anonyme, c'est écrit dans son en-tête).
+  // ============================================================
+  const maEintraege=useMemo(()=>namenEintraege(data.stammdaten),[data.stammdaten]);
+  const kundenEintraege=useMemo(()=>texteEintraege(kundenStamm),[kundenStamm]);
+  const matEintraege=useMemo(()=>texteEintraege(matCatalog),[matCatalog]);
+  const EINHEITEN=useMemo(()=>["Stück","Meter","Kilo","Liter","Paar","Rolle","Satz","Karton"],[]);
+  const einheitEintraege=useMemo(()=>texteEintraege(EINHEITEN),[EINHEITEN]);
   // Synchro Wochenplanung ↔ Material-QR : ce qui est ACTUELLEMENT dehors (scans)
   // s'affiche sur la box du chantier — même source que Material-Verfolgung.
   const qrDraussenAlle=useMemo(()=>offeneRueckgaben(planMat.inventar,planMat.bewegungen,data.weeks,new Date(),planMat.rueckgaben),
@@ -5548,6 +5647,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(!tagGesperrt(d))return false;
     toast(`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");
     return true;};
+  // ============================================================
+  //  W5 · 30.09.2026, clauses 241 ③ et 249 — LA MÊME PORTE, SANS LE TOAST.
+  //
+  //  `monatSperrt` TOASTE et rend `true` : c'est ce qu'il faut à un geste,
+  //  jamais à un champ qui demande « puis-je écrire ceci ? » à chaque sortie.
+  //  `monatUrteil` pose la MÊME condition (`tagGesperrt`, la porte de donnée)
+  //  et rend son MOTIF, vide quand rien ne s'y oppose. Aucune des deux ne
+  //  remplace l'autre : `monatSperrt` garde tous ses appels de geste — la
+  //  retirer affaiblirait une porte.
+  // ============================================================
+  const monatUrteil=(d)=>tagGesperrt(d)
+    ?`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
   // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
@@ -5936,6 +6047,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(!m||!monatZu[m])return false;
     toast(`${monthLabel(m)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`,"err");
     return true;};
+  /** W5 (clauses 241 ③ et 249) — la MÊME condition que `matSperrt`, rendue
+   *  comme un MOTIF au lieu d'un toast. `matSperrt` reste : `addMat`,
+   *  `mutMat` et `setMat` l'appellent toujours au geste. */
+  const matUrteil=(v)=>{const m=matTagMonat(v);
+    return m&&monatZu[m]?`${monthLabel(m)} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";};
   const mutMat=(fn,tagWert)=>{if(!kannMaterial)return;
     if(tagWert!==undefined&&matSperrt(tagWert))return;
     updateWeek(wi,fn);};
@@ -7071,6 +7187,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const eff=effektiveZelle(r?.perDay?.[d]);
       return eff.name===n||(clean(eff.maId)&&clean(eff.maId)===id);}))return;
     zuweisNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${id}`);};
+  // ============================================================
+  //  W5 · 30.09.2026, clause 241 ③ — LA PORTE EN ESSAI À BLANC.
+  //
+  //  `NamensWahl` demande « puis-je poser ceci ? » AVANT d'écrire, pour rendre
+  //  le motif SOUS le champ. Cette fonction ne duplique AUCUNE règle : elle
+  //  appelle la serrure du mois (`tagGesperrt`, la porte de DONNÉE — jamais
+  //  `monatSperrt`, qui jetterait un toast à chaque sortie de champ) puis
+  //  `zellenEntscheidung`, c'est-à-dire exactement la porte que l'écriture
+  //  opposera, avec le MÊME `tuer` et le même contexte. Le motif rendu est
+  //  celui de la maison (`zellenRefusText`), mot pour mot.
+  // ============================================================
+  const zellePruefen=(bi,pi,d,feld,wert)=>{
+    const sperre=monatUrteil(d);
+    if(sperre)return{erlaubt:false,grund:sperre};
+    const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
+    const e=zellenEntscheidung({zelle,feld,wert,stammdaten:data.stammdaten,
+      tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
+      funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
+    return e.erlaubt?{erlaubt:true}:{erlaubt:false,grund:zellenRefusText(e,tt,dateLabel)||""};};
   const setP=(bi,pi,d,f,v)=>{
     // S13 — LE MOIS CLOS REFUSE LA CELLULE. C'est la porte qui écrit le NOM
     // d'un homme sur un jour : elle fabrique la paie. Aucune exception, pas
@@ -7103,13 +7238,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         if(a){simAn(a);return;}
       }
     }
-    // n°423 : un nom en cours de frappe (préfixe d'un nom connu) ne passe pas
-    // la porte — il n'est pas encore quelqu'un. Le champ (StabilesFeld) garde
-    // le texte tapé ; la porte juge le nom complet, une fois.
-    // Wortlaut 249 (29.09) : la colonne « abgerechnet als » refusait LETTRE PAR
-    // LETTRE (« f kann nicht eingeplant werden … », mesuré KW 40) parce que seule
-    // « gemeldet als » avait cette garde ; les deux colonnes de nom l'ont.
-    if((f==="gemeldet"||f==="abgerechnet")&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;
+    // W5 · 30.09.2026, clause 241 ③ — LE RETOUR MUET SUR LE PRÉFIXE EST PARTI.
+    //
+    // Il tenait depuis n°423 : un nom en cours de frappe n'est pas encore
+    // quelqu'un, la cellule ne devait pas le recevoir. Mais il refusait EN
+    // SILENCE, et il refusait aussi des noms entiers qu'une autre personne
+    // prolongeait (« Michał Kowal » sous « Michał Kowalski ») : la frappe
+    // disparaissait sans un mot ni une trace.
+    // Ce que W3 change à la racine : la cellule ne reçoit plus JAMAIS un
+    // texte en cours de frappe. `NamensWahl` tient la frappe et n'appelle
+    // `setP` que sur une valeur RÉSOLUE — le préfixe n'arrive plus ici, donc
+    // la garde n'a plus d'objet. Elle n'est pas affaiblie, elle est devenue
+    // sans emploi ; `istNamensPraefix` reste dans logic.js avec ses bancs.
     const e=zellenEntscheidung({zelle,feld:f,wert:v,stammdaten:data.stammdaten,
       tuer:(ma,funktion,name,zweitfunktion)=>tuer(ma,dayDate(week.monday,d),funktion,name,zweitfunktion),
       funktion:zelle.funktion,zweitfunktion:zelle.zweitfunktion,nurLesen});
@@ -7190,27 +7330,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`);}
     (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};
   // ============================================================
-  //  05.09.2026 · S01 — UN NOM QUI S'EFFACE DOIT DIRE POURQUOI.
+  //  W5 · 30.09.2026, clause 241 ③ — `nameEntgangen` EST PARTI, ET SON MOTIF
+  //  EST RESTÉ.
   //
-  //  `setP` n'a qu'UN retour muet sur la colonne des noms : le préfixe de
-  //  n°423 (« on est en train d'écrire, ce n'est pas encore quelqu'un »).
-  //  Pendant la frappe ce silence est juste — un toast par lettre serait le
-  //  défaut n°423 lui-même. Mais quand le champ PERD LE FOCUS, la frappe est
-  //  finie : depuis S01 `StabilesFeld` rend la cellule à sa valeur réelle, et
-  //  un texte abandonné disparaît. Disparaître sans un mot est la même faute,
-  //  en plus petit.
-  //
-  //  Le refus de la PORTE, lui, a déjà dit son motif (`zellenRefusText`) au
-  //  dernier caractère : la garde ci-dessous ne s'arme QUE sur le préfixe,
-  //  pour ne jamais doubler ce message. Les deux textes existent déjà dans
-  //  les cinq langues — aucune chaîne neuve n'entre ici.
+  //  Elle est née le 05.09 (S01) pour une bonne raison : `setP` refusait un
+  //  préfixe en silence, le champ rendait la cellule à sa valeur réelle au
+  //  blur, et le texte abandonné disparaissait sans un mot. Le remède d'alors
+  //  était un TOAST au blur.
+  //  Wilfrid (clause 241 ③) : « quand on choisit le nom dans la liste
+  //  déroulante en tapant le nom ça ne doit plus faire de fehler ». Un toast
+  //  rouge pour un nom qu'on était en train de taper, ou tapé dans l'autre
+  //  ordre, EST le Fehler qu'il décrit.
+  //  Ce que `NamensWahl` met à la place, et qui ne perd rien : au blur, la
+  //  résolution a quatre réponses — trouvé → posé sans un mot ; ambigu → la
+  //  liste reste ouverte avec les homonymes, aucune erreur ; inconnu → le
+  //  refus s'affiche SOUS le champ (`<anker>-refus`, role=status) et le texte
+  //  reste visible pour être corrigé ; vide → la cellule se vide, qui est un
+  //  geste du plan. Le motif est le MÊME (« kann nicht eingeplant werden » +
+  //  « Kein Mitarbeiter mit diesem Namen ») : il a changé de place, pas de
+  //  texte, et aucune chaîne neuve n'entre.
   // ============================================================
-  const nameEntgangen=(bi,pi,d,rohwert,feld="gemeldet")=>{
-    const t=clean(rohwert);if(!t)return;
-    const zelle=week.blocks[bi]?.pers[pi]?.perDay[d]||{};
-    if(clean(zelle[feld])===t)return;                   // la cellule l'a pris : rien à dire
-    if(!istNamensPraefix(data.stammdaten,t))return;     // la porte a déjà parlé
-    toast(`⛔ ${t} ${tt("kann nicht eingeplant werden")} — ${tt("Kein Mitarbeiter mit diesem Namen")}`,"err");};
   // 03.09.2026, agents R8/A13 — LA CORBEILLE DE LA CELLULE LAISSE UNE TRACE.
   // Mesuré : `delP` effaçait le nom, la fonction et l'identifiant sans écrire
   // UNE SEULE ligne de Verlauf. `meldeEntfernt` n'en écrit une
@@ -7292,6 +7431,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
+        {/* W5 · clause 241 ② — QUI PLANIFIE CE KASTEN EN CE MOMENT. Discret,
+            best-effort, jamais bloquant : `null` tant que rien n'a été
+            mesuré, et le composant ne rend alors RIEN — une pastille
+            « personne » serait une affirmation qu'on n'a pas faite. */}
+        <PlanPraesenz eintraege={planPraesenz} kasten={title}/>
         {/* NOTATION §3.4 — une Stellungnahme OUVERTE sur ce chantier se dit
             au planificateur, à l'endroit où il replanifie. `hatOffeneStellungnahme`
             et `verursacherFuerBaustelle` existaient et n'étaient appelées par
@@ -7547,7 +7691,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 onFocus={e=>zeitFokus(bi,d,"uhrzeit",e)}
                 onBlur={()=>zeitSitzt(bi,d,"uhrzeit")}
                 onChange={e=>setDay(bi,d,"uhrzeit",e.target.value)}/>;})()}
-            <StabilesFeld className="k2-in grow" list="k2-kunden" value={D.kunde} placeholder={tt("Kunde")} onChange={e=>setDay(bi,d,"kunde",e.target.value)} onBlur={e=>kundeMerken(e.target.value)}/>
+            <NamensWahl anker="k2-kunde" className="k2-in grow" wert={D.kunde||""} eintraege={kundenEintraege} tt={tt}
+              platzhalter={tt("Kunde")} disabled={nurLesen} allesZeigen freieEingabe
+              pruefe={()=>{const g=monatUrteil(d);return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
+              onWahl={({wert})=>{setDay(bi,d,"kunde",wert);kundeMerken(wert);}}
+              onLeeren={()=>setDay(bi,d,"kunde","")}/>
             <StabilesFeld className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} onChange={e=>setDay(bi,d,"anr",e.target.value)}/>
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
@@ -8091,8 +8239,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     const liste=aktuell&&!paare.some(p=>p.wert===aktuell)
                       ?[{wert:aktuell,label:kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)},...paare]:paare;
                     return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><StabilesFeld list="k2-manames" className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")} title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""} value={pd.gemeldet||""} placeholder={tt("Name …")} onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}/>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</td>
-                <td><StabilesFeld list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value,"abgerechnet")}/></td>
+                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraege} tt={tt}
+                  className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")}
+                  title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""}
+                  platzhalter={tt("Name …")} disabled={nurLesen}
+                  pruefe={(wert)=>zellePruefen(bi,pi,d,"gemeldet",wert)}
+                  onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
+                  onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
+                  zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
+                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraege} tt={tt}
+                  className="k2-in cell" platzhalter={tt("wie gemeldet")} disabled={nurLesen}
+                  pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}
+                  onWahl={({wert})=>setP(bi,pi,d,"abgerechnet",wert)}
+                  onLeeren={()=>setP(bi,pi,d,"abgerechnet","")}
+                  zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
@@ -8237,7 +8398,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               <tbody>{rows.map(({m,mi})=>{const auto=materialPlanStatus(m,title,planMat.inventar,planMat.bewegungen,planMat.rueckgaben);
                 const art=(planMat.inventar||[]).find(a=>a.id===(m.artikelId||auto.artikelId));const st=art&&artikelStand(art,planMat.bewegungen);const mg=+(String(m.menge||"").replace(",","."));
                 return(<tr key={mi} data-anker="wochenplan.material.zeile">
-                <td><input list="k2-matnames" className="k2-in cell" data-anker="wochenplan.material.name" readOnly={!kannMaterial} value={m.name||""} placeholder={tt("Material")} onChange={e=>setMat(bi,mi,"name",e.target.value)}/></td>
+                <td><NamensWahl anker="k2-material" className="k2-in cell" wert={m.name||""} eintraege={matEintraege} tt={tt}
+                  platzhalter={tt("Material")} readOnly={!kannMaterial} freieEingabe
+                  pruefe={()=>{const g=matUrteil(matTagVon(bi,mi));return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
+                  onWahl={({wert})=>setMat(bi,mi,"name",wert)}
+                  onLeeren={()=>setMat(bi,mi,"name","")}/></td>
                 {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m ·
                     4 Box ». Le mot vient de l'écran (`tt("Box")`, cinq langues) :
                     `matAnzeige` reste pure et ne tire pas i18n.js dans lib/.
@@ -8247,7 +8412,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <td className="num"><input className="k2-in cell mat-mg" data-anker="wochenplan.material.menge" readOnly={!kannMaterial} value={m.menge??""} placeholder={tt("Mg.")} onChange={e=>setMat(bi,mi,"menge",e.target.value)}/>
                   {istAtws(m)&&matAnzeige(m,{boxWort:tt("Box")})&&<span className="fns">{matAnzeige(m,{boxWort:tt("Box")})}</span>}</td>
                 {/* n°109 : l'UNITÉ à côté de la Menge — Meter, Kilo, Stück… */}
-                <td className="num"><input list="k2-einheiten" className="k2-in cell mat-mg" data-anker="wochenplan.material.einheit" readOnly={!kannMaterial} value={m.einheit||""} placeholder={tt("Stück")} onChange={e=>setMat(bi,mi,"einheit",e.target.value)}/></td>
+                <td className="num"><NamensWahl anker="k2-einheit" className="k2-in cell mat-mg" wert={m.einheit||""} eintraege={einheitEintraege} tt={tt}
+                  platzhalter={tt("Stück")} readOnly={!kannMaterial} allesZeigen freieEingabe
+                  pruefe={()=>{const g=matUrteil(matTagVon(bi,mi));return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
+                  onWahl={({wert})=>setMat(bi,mi,"einheit",wert)}
+                  onLeeren={()=>setMat(bi,mi,"einheit","")}/></td>
                 {/* UPDATE 15 : le champ n'EXISTE que pour un ATWS. Hors ATWS la
                     cellule est vide — pas un « 0 » grisé : zéro Box est un fait,
                     l'absence est une question (n°450). */}
@@ -8261,7 +8430,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   {art&&mg>0&&st&&mg>st.imLager&&<span className="wchip red">{tt("fehlt")} {Math.round((mg-st.imLager)*100)/100}</span>}</td></tr>);})}
               </tbody></table></div>):null;})()}
           {kannMaterial&&<button className="btn-addp" data-anker="wochenplan.material.hinzufuegen" onClick={()=>addMat(bi,d)}>+ {tt("Material")}</button>}
-          <datalist id="k2-einheiten">{["Stück","Meter","Kilo","Liter","Paar","Rolle","Satz","Karton"].map(u=><option key={u} value={u}/>)}</datalist>
           <div className="k2-foot">
             {/* n°94 : « qu'il n'y ait pas une fonctionnalité qui tombe dans le
                 vide — qu'on déclenche une action qui ne donne aucune suite ».
@@ -9143,15 +9311,24 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {/* n°152 : deux personnes du même nom donnaient DEUX options identiques —
         le planificateur ne pouvait pas designer laquelle, et la cellule retombait
         toujours sur la premiere. Un nom unique reste exactement ce qu'il etait. */}
-    <datalist id="k2-manames">{namensListe(data.stammdaten).map(e=><option key={e.maId} value={e.wert}/>)}</datalist>
-    <datalist id="k2-matnames">{matCatalog.map(n=><option key={n} value={n}/>)}</datalist>
-    <datalist id="k2-kunden">{kundenStamm.map(n=><option key={n} value={n}/>)}</datalist>
     {/* La poignée se dit (`separator` horizontal), s'atteint au clavier et
         se déplace aux flèches — `resizeTaste`, l. ~4030. L'étiquette est le
         mot du `title`, déjà traduit : un lecteur d'écran ne lit pas « div ». */}
     {openBi!=null&&<div className="wm-resize no-print" role="separator" aria-orientation="horizontal" tabIndex={0}
       aria-label={tt("Ziehen, um die Grösse anzupassen")} onKeyDown={resizeTaste}
       onMouseDown={startResize} onTouchStart={startResize} title={tt("Ziehen, um die Grösse anzupassen")}><span className="wm-resize-grip"/></div>}
+    {/* W5 · clause 241 ② — CE QUE LA FUSION N'A PAS TRANCHÉ. Le toast de
+        collision ne disparaît pas (il reste la voix des VRAIS échecs
+        d'écriture) : il cesse simplement d'être la réponse normale à deux
+        planificateurs. Ici, une question posée, deux réponses possibles, et
+        JAMAIS un choix par défaut muet. */}
+    {planKonflikte&&planKonflikte.tag===week.tag&&<PlanKonflikte konflikte={planKonflikte.liste} woche={week}
+      praesenz={planPraesenz}
+      onWahl={(pfad,wahl,grund)=>planungRepository.planKonfliktWahlSetzen(week.tag,pfad,wahl,grund).then(r=>{
+        if(r&&r.woche)updateWeek(wi,w=>{Object.assign(w,r.woche);});
+        setPlanKonflikte&&setPlanKonflikte(r&&r.offen&&r.offen.length?{tag:week.tag,liste:r.offen}:null);
+        if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
+      onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
     {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState||{}} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
