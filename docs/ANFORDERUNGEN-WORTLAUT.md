@@ -6023,3 +6023,18 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    montant et la Dispo qui planifie la voient, chacun à son geste. La règle
    de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
    l'humain décide et son choix se trace.]
+
+« ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Wilfrid, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Wilfrid)
+
+[→ (271) DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER.
+   ④ LA MÉMOIRE DES BONS LOGEMENTS. Une Unterkunft déjà utilisée près d'un
+   chantier (la même Baustelle, ou le même secteur) est proposée en premier,
+   avec son prix connu, son lien et sa source, quand un nouveau besoin se
+   présente ; à la fin d'un séjour, on dit si on la reprendrait, et une
+   Unterkunft à ne pas reprendre n'est plus proposée. ⑤ L'ÉCONOMIE PRÉVUE
+   CONTRE L'ÉCONOMIE RÉELLE. La décision garde sa prévision (la route tous
+   les jours, l'Unterkunft avec son aller et son retour, l'écart) ; après le
+   séjour, l'app compare au Tank réellement payé pour la mission et au coût
+   réel de l'Unterkunft, pour chaque dossier et en bilan, afin que les seuils
+   s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
+   seuil d'elle-même.]

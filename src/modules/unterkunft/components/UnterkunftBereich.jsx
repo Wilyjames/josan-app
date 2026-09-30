@@ -248,7 +248,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
-          baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)} />}
+          baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
+          /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
+             dire « près de », le Tank engagé et le plan pour le bilan. */
+          baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}

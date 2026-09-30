@@ -464,7 +464,10 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
     d.setDate(d.getDate() - (Number.isFinite(vorlauf) ? vorlauf : 0));
     return isoDay(d);
   })();
-  if (tageBis <= vorlauf) gruende.push(`Abfahrt in ${tageBis} Tag(en), Vorlauf ${vorlauf} Tage`);
+  // MESURÉ À L'ÉCRAN LE 30.09 : « Abfahrt in -9 Tag(en) ». Une mission déjà
+  // commencée ne part pas dans moins neuf jours : elle court, et on le dit.
+  if (tageBis < 0) gruende.push(`Einsatz läuft seit ${-tageBis} Tag(en)`);
+  else if (tageBis <= vorlauf) gruende.push(`Abfahrt in ${tageBis} Tag(en), Vorlauf ${vorlauf} Tage`);
   const tage = Math.trunc(Number(tif)) || 0;
   if (tage >= Number(P.mindestTageInFolge)) gruende.push(`${tage} Tage in Folge`);
   const e = entfernung || entfernungLesen({});
@@ -679,7 +682,24 @@ export function orientierungVon(dossier, signal = null) {
       naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten",
       signalStark: !!(s && s.stark) || d.stand === "kandidat" };
   }
-  if (d.stand === "pruefen" || d.stand === "regel_fehlt") {
+  // MESURÉ À L'ÉCRAN LE 30.09 (démo, 21 dossiers) : 17 tombaient en
+  // « Angaben fehlen » pour la seule raison que la règle de trajet n'est pas
+  // fixée. Cette règle est UN réglage de la maison, pas un manque du
+  // dossier : elle se dit une fois en tête de liste. Sans elle, le dossier
+  // se qualifie par ce qu'il sait : la distance (le seuil des 400 km ne
+  // dépend d'aucune règle d'argent), sinon la distance manque.
+  if (d.stand === "regel_fehlt") {
+    if (d.kandidat && d.kandidat.kandidat)
+      return { orientierung: "unterkunft_pruefen", motiv: d.kandidat.gruende || [],
+        naechsteAktion: "Unterkunft suchen, oder tägliche Fahrt mit Grund festhalten", signalStark: true };
+    const ohneStrecke = !(d.entfernung && ((d.entfernung.km && d.entfernung.km.bekannt)
+      || (d.entfernung.minuten && d.entfernung.minuten.bekannt)));
+    if (ohneStrecke)
+      return { orientierung: "angaben_fehlen", motiv: [`fehlt: ${FEHLT_TEXT.entfernung}`],
+        naechsteAktion: "Entfernung berechnen oder Startadresse ergänzen", signalStark: false };
+    return { orientierung: "kein_pruefbedarf", motiv: [], naechsteAktion: "keine", signalStark: false };
+  }
+  if (d.stand === "pruefen") {
     const fehlt = (d.fehlt && d.fehlt.length ? d.fehlt
       : ((d.regelStand && d.regelStand.fehlt) || [])).filter((f) => f !== "preis_pro_nacht");
     // Seul le prix de l'offre manquait : ce n'est pas un manque de
@@ -769,7 +789,7 @@ function entscheidungKern({
     personen: 1, regeln: P });
 
   if (!basis.regelStand.bereit)
-    return { ...basis, stand: "regel_fehlt", empfehlung: "keine",
+    return { ...basis, stand: "regel_fehlt", empfehlung: "keine", kandidat,
       grundText: "Regel fehlt: die Fahrtkostenregel ist nicht gesagt",
       fahrt, anAbreise, unterkunft: uk, ersparnis: ers, dringlichkeit: drg, suche,
       vorhandeneUnterkunft: null };

@@ -1562,6 +1562,17 @@ async function entscheidungSchreiben(patch) {
   await sSet(UNTERKUNFT_ENTSCHEIDUNG_KEY, { ...alt, ...patch });
 }
 
+/** Une prévision reçue de l'écran : des nombres ou `null`, rien d'autre. */
+function prognoseSauber(p) {
+  if (!p || typeof p !== "object") return null;
+  const z = (v) => (v == null || v === "" || !Number.isFinite(+v) ? null : +v);
+  const out = { pendelnEuro: z(p.pendelnEuro), anAbreiseEuro: z(p.anAbreiseEuro),
+    unterkunftEuro: z(p.unterkunftEuro), mitUnterkunftEuro: z(p.mitUnterkunftEuro),
+    ersparnisEuro: z(p.ersparnisEuro), tage: z(p.tage),
+    quelle: ["tank", "regel"].includes(clean(p.quelle)) ? clean(p.quelle) : null };
+  return out.pendelnEuro == null ? null : out;
+}
+
 const _entscheidungen = {
   async liste() {
     const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
@@ -1618,6 +1629,35 @@ const _entscheidungen = {
     await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_kandidat_entfernt",
       akteur, ref: id, grund: clean(grund),
       details: { baustelle: k.baustelle, person: k.mitarbeiterName, von: k.von } });
+    invalidiere();
+    return neu;
+  },
+
+  /** Wortlaut 271 : le retour de fin de séjour. Reprendrait-on ce logement
+   *  (« wieder » oui ou non, avec une remarque) et combien a-t-il coûté
+   *  réellement. Seulement quand le séjour est terminé : juger un logement
+   *  avant d'y avoir dormi serait deviner. Un nouveau retour remplace le
+   *  précédent, et l'ancien reste au Verlauf. */
+  async rueckblickSetzen({ id, wieder = null, notiz = "", istUnterkunftEuro = null, akteur = null } = {}) {
+    const alle = await _entscheidungen.liste();
+    const e = alle.find((x) => x && x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.zurueckgenommen) throw new Error("Diese Entscheidung wurde zurückgenommen.");
+    if (clean(e.wahl) !== "unterkunft") throw new Error("Ein Rückblick gibt es nur für eine Unterkunft.");
+    if (clean(e.schritt) !== "beendet") throw new Error("Rückblick erst nach „Aufenthalt beendet“.");
+    if (wieder !== true && wieder !== false) throw new Error("Bitte sagen: wieder buchen, ja oder nein.");
+    if (wieder === false && !clean(notiz)) throw new Error("„Nicht wieder“ braucht einen Grund.");
+    const ist = istUnterkunftEuro == null || istUnterkunftEuro === "" ? null : +istUnterkunftEuro;
+    if (ist != null && !(Number.isFinite(ist) && ist >= 0)) throw new Error("Tatsächliche Kosten: Zahl ab 0.");
+    await monatSperrePruefen(entscheidungMonat(e), "Unterkunft-Rückblick");
+    const neu = { ...e, rueckblick: { wieder, notiz: clean(notiz), von: akteur || null, am: isoDay(new Date()) },
+      istUnterkunftEuro: ist != null ? ist : (e.istUnterkunftEuro == null ? null : e.istUnterkunftEuro) };
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_rueckblick_gesetzt",
+      akteur, ref: id, vorher: e.rueckblick ? (e.rueckblick.wieder ? "wieder" : "nicht_wieder") : "ohne",
+      nachher: wieder ? "wieder" : "nicht_wieder", grund: clean(notiz) || undefined,
+      details: { baustelle: e.baustelle, angebot: e.angebotName,
+        kosten: ist == null ? "wie Angebot" : euro(ist) } });
     invalidiere();
     return neu;
   },
@@ -1713,6 +1753,9 @@ const _entscheidungen = {
         lokaleFahrtenEuro: daten.tankBudget.lokaleFahrtenEuro == null ? null : +daten.tankBudget.lokaleFahrtenEuro,
         abreiseEuro: daten.tankBudget.abreiseEuro == null ? null : +daten.tankBudget.abreiseEuro,
       } : null,
+      // Wortlaut 271 ⑤ : la PRÉVISION du moment du choix, gardée telle
+      // quelle pour être comparée au réel après le séjour.
+      prognose: prognoseSauber(daten.prognose),
       schritt: clean(daten.wahl) === "unterkunft"
         ? (UNTERKUNFT_SCHRITTE.includes(clean(daten.schritt)) ? clean(daten.schritt) : "gewaehlt") : null,
       schritte: [],

@@ -88,6 +88,27 @@ describe("§2 et §3 · UNIT — la présélection et les quatre orientations", 
   });
 });
 
+describe("MESURÉ À L'ÉCRAN LE 30.09 — deux défauts trouvés au navigateur (démo, 21 dossiers)", () => {
+  it("⑦ bis la règle de trajet absente est un réglage de la maison, pas un manque du dossier", () => {
+    // 17 dossiers sur 21 tombaient en « Angaben fehlen · Fahrtkostenregel ».
+    const fern = entscheidungFuerMitarbeiter({ ...MITTEL, routeKm: 420, regeln: null });
+    expect(fern.stand).toBe("regel_fehlt");
+    expect(fern.orientierung, "420 km et cinq jours : un candidat, règle ou pas").toBe("unterkunft_pruefen");
+    const ohne = entscheidungFuerMitarbeiter({ ...MITTEL, routeKm: null, regeln: null });
+    expect(ohne.orientierung).toBe("angaben_fehlen");
+    expect(ohne.motiv[0], "le vrai manque, pas la règle").toBe("fehlt: Entfernung");
+    const nah = entscheidungFuerMitarbeiter({ ...MITTEL, routeKm: 30, regeln: null });
+    expect(nah.orientierung).toBe("kein_pruefbedarf");
+  });
+
+  it("⑦ ter une mission déjà commencée ne part pas « dans -9 jours » : elle court", () => {
+    const d = entscheidungFuerMitarbeiter({ ...MITTEL, heute: "2099-10-14" });
+    const g = d.dringlichkeit.gruende.join(" | ");
+    expect(g).toContain("Einsatz läuft seit 9 Tag(en)");
+    expect(g).not.toMatch(/Abfahrt in -/);
+  });
+});
+
 describe("§4 et §5 · UNIT — la recherche, la fiche, la charge de conduite", () => {
   it("⑧ Booking et Airbnb reçoivent destination, dates, adultes, chambres ; rien d'autre", () => {
     const [b, a] = suchLinks({ ort: "Mannheim Hbf", anreise: "2099-10-05", abreise: "2099-10-09" });
