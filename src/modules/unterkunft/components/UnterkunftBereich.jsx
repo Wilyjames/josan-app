@@ -197,7 +197,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
             d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
-        <button className={seg === "entscheidung" ? "on" : ""} onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
+        <button className={seg === "entscheidung" ? "on" : ""} data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
         <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
