@@ -128,7 +128,9 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 1. Les seuils : 150 € et deux jours pour l'alerte, 400 € pour l'urgence, cinq jours d'affilée pour le repos. Ils sont tirés des exemples de la Chefin et marqués comme propositions.
 2. Bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision (§7).
 3. L'accès partenaire Booking ou Airbnb pour des offres dans l'app (§4).
-4. La règle de trajet par défaut (Tankgeld ou indemnité kilométrique) : sans elle l'Entscheidung écrit toujours « Regel fehlt » pour le calcul par distance ; le calcul par demandes réelles de V1 n'en dépend pas.
+4. La règle de trajet par défaut (Tankgeld ou indemnité kilométrique) : sans elle l'Entscheidung ne chiffre pas la route par la distance (un repère unique le dit en tête de liste) ; le calcul par demandes réelles de V1 n'en dépend pas.
+
+Tranché le 30.09 au soir (Wortlaut 272) : le temps de trajet n'est pas payé comme temps de travail. La comparaison ne compte aucun coût de salaire pour les heures de volant ; ces heures restent une raison de repos, affichée à part dans la « Fahrbelastung ».
 
 ## 10. Ajouts du 30 septembre au soir (Wortlaut 271), exécutés
 

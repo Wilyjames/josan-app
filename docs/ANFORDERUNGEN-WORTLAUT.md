@@ -6039,9 +6039,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
    seuil d'elle-même.]
 
+« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Wilfrid, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
+
+[→ (272) LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La
+   comparaison entre la route tous les jours et une Unterkunft ne compte
+   donc aucun coût de salaire pour les heures de volant : elle reste le
+   carburant (Tankgeld ou indemnité kilométrique) contre l'Unterkunft avec
+   son aller et son retour. Le temps de volant garde sa place comme raison
+   de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
+   le 30.09 (compter le trajet en heures payées) est donc sans objet.]
+
 « non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Wilfrid, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
 
-[→ (272) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept
+[→ (274) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept
    écrit dans une fenêtre n'est pas réécrit par une autre : la version 1 de
    chaque document de concept est celle qui s'exécute. Les deux versions 2
    sont retirées des fichiers (rétablis au texte de l'autre fenêtre, commit
