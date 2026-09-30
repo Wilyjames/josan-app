@@ -35,6 +35,11 @@ import { SAKRA_KANAL_KEY, KANAL_QK } from "../../ln/kanalRepository.js";
 import { berichteFuerBaustelle } from "../../ln/kanal.js";
 import { alleAnschlaege, istGueltig } from "../../anschlaege/logic.js";
 import { lnManagementRepository } from "../../ln/managementRepository.js";
+// 30.09.2026 · Wortlaut 266 (L3) — « qui sera naturellement lier au baustelle
+// postfach » : la section « Leistungsnachweise » de ce chantier lit LA MÊME
+// lecture que le Leistungsnachweis-Postfach, restreinte au Kasten ouvert.
+// Aucun état à elle, aucune file parallèle, aucune seconde Zuordnung.
+import LnPostfach from "../../ln/components/LnPostfach.jsx";
 // Wortlaut 36 (Bloc 4.6) : l'OSMOSE — les nouveaux modules rejoignent le
 // dossier du chantier sans double saisie.
 import { klaerungRepository, KLAERUNG_QK } from "../../ln/klaerung.js";
@@ -1151,6 +1156,32 @@ export default function BaustellenPostfach(props) {
             : <div className="empty">{tt("Keine Einsatztage.")}</div>}
           {canLn && kannSchreiben && ln && ln.tage.some((t) => t.ln || t.lnDatei) &&
             <div style={{ marginTop: 6 }}><button className="linkbtn" style={{ color: C.red }} onClick={delLn}>🗑 {tt("LN entfernen")}</button></div>}
+
+          {/* ============================================================
+              30.09.2026 · Wortlaut 266 — LE MÊME DOSSIER, VU D'ICI.
+              « si le zuordnung est fait ds l un des 2 module..le sortierung se
+              fait automatiquement dans lautre » : il n'y a pas deux rangements
+              à tenir d'accord, il n'y en a qu'un. Ce volet lit la lecture
+              commune (`modules/ln/postfach.js`) restreinte à ce Kasten, avec
+              les mêmes états, les mêmes gestes et la MÊME porte de Zuordnung,
+              préremplie par le chantier ouvert — qui propose, et ne prouve
+              rien. La table ci-dessus reste : elle dit le haken LN/RE du plan,
+              jour par jour, ce qui n'est pas la même question.
+              ============================================================ */}
+          <h4 className="ln-h4">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
+          <LnPostfach
+            data={data}
+            /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
+               `null` rétablit la différence entre « pas lu » et « lu, vide ». */
+            lnState={props.lnState != null ? props.lnState : null}
+            /* Le radar de couverture reste « nicht gemessen » : une attente
+               naît d'une prestation CONFIRMÉE, et le plan ne dit que le
+               prévu (palier 3 du concept). */
+            schichten={null}
+            baustelleKey={kasten.key} eingebettet
+            drole={drole} akteur={akteur}
+            schreibRechte={(sd && sd.schreibrechte) || null}
+            toast={toast}/>
 
           <h4 className="ln-h4">{tt("RECHNUNG")}</h4>
           {rechnungen.length
