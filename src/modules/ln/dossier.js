@@ -139,7 +139,7 @@ export const SCHRITT_STATUS = [
   { schritt: "Nachweis vorbereiten", von: null, nach: "entwurf",
     tor: "lnDossierRepository.phaseSetzen", beweis: "Entwurf im Dossier, nichts verschickt" },
   { schritt: "Nachweis anfordern", von: "entwurf", nach: "angefordert",
-    tor: "lnRepository.anfordern", beweis: "Glocke beim Sakra" },
+    tor: "lnAnfrageRepository.anfordern", beweis: "Glocke beim Sakra" },
   { schritt: "Nachweis hochladen", von: "angefordert", nach: "eingereicht",
     tor: "lnRepository.einreichen", beweis: "Datei + Verlauf + Glocke ans LN-Management" },
   { schritt: "Unterschriebenen Rücklauf empfangen", von: "eingereicht", nach: "rueckgabe_erhalten",

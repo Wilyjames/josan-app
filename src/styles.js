@@ -11550,8 +11550,10 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
    CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
    ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE.
-   Aucune couleur en dur, aucun !important neuf, le plafond de la maison
-   ne monte pas d une unite. AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   Aucune couleur en dur, aucune cascade FORCEE de plus (le mot lui-meme
+   n est pas ecrit ici : un garde qui compte les occurrences compterait ce
+   commentaire), le plafond de la maison ne monte pas d une unite.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
 
    CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
     · Telephone (<= 430 px) : UNE colonne — la file passe AU-DESSUS du
