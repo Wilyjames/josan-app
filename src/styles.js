@@ -12541,6 +12541,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
  font-size:var(--t-mikro);background:var(--flaeche-tief);border-radius:var(--r-s);
  padding:var(--sp-2);margin:var(--sp-1) 0}
 .uke-schritte{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
+/* Wortlaut 271 : les logements connus, le retour de fin de sejour, le bilan
+   prevu contre reel. */
+.uke-bilanz{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.uke-bekannt{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-ok);border-radius:var(--r-s);background:var(--st-ok-fl);min-width:0}
+.uke-bekannt-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ overflow-wrap:break-word}
+.uke-bekannt-z>.btn-ghost{min-height:var(--tap)}
+.uke-rueckblick{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 /* ---- fin ANKER-269-TANKGELD-ODER-UNTERKUNFT ---- */
 /* ============================================================
    == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)
