@@ -204,6 +204,19 @@ describe("④ ce qu'on n'a PAS lu se dit (défaut n°450 : `null` n'est pas `[]`
   it("tout chargé : aucune réserve affichée (une réserve inutile est un faux avertissement)", () => {
     expect(rendre()).not.toContain('data-anker="funktionsliste.unbekannt"');
   });
+
+  it("la PÉRIODE comptée est écrite — « 3 Schichten » n'est pas un total de carrière", () => {
+    const html = rendre();
+    expect(html).toContain('data-anker="funktionsliste.zeitraum"');
+    expect(html).toContain("07.09.2026");
+    expect(html).toContain("13.09.2026");
+    expect(html).toContain("Ältere Wochen liegen nicht im Speicher");
+  });
+
+  it("sans plan chargé, aucune période n'est annoncée (rien d'inventé)", () => {
+    expect(rendre({ wochen: null })).not.toContain('data-anker="funktionsliste.zeitraum"');
+    expect(rendre({ wochen: [] })).not.toContain('data-anker="funktionsliste.zeitraum"');
+  });
 });
 
 // ============================================================
@@ -275,6 +288,8 @@ describe("⑧ les cinq langues, et leurs signes", () => {
     "Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person.",
     "Die Scheine sind nicht geladen — aus dieser Quelle kommt hier kein Vorschlag.",
     "Zuordnung der Verwaltung", "Aus der Personalakte",
+    "Schichten und Dispo werden über den geladenen Plan gezählt",
+    "Ältere Wochen liegen nicht im Speicher und zählen hier nicht mit.",
     "Schein", "Geleistete Schichten", "Laut Dispo",
     "gültig bis", "ohne Ablaufdatum", "zuletzt am", "nächste am",
     "Schichten in dieser Funktion", "Schicht in dieser Funktion",

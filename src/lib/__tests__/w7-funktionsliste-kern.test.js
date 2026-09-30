@@ -29,7 +29,7 @@ import { describe, it, expect } from "vitest";
 import {
   QUELLEN, QUELLE_RANG, QUELLE_LABEL, staerkeVon, normCodes, vergleicheCodes,
   schichtenZaehlen, scheinSatz, schichtSatz, dispoSatz, belegSatzMit,
-  bestaetigteFunktionen, funktionslisteBauen, zeilenFiltern,
+  bestaetigteFunktionen, funktionslisteBauen, zeilenFiltern, planZeitraum,
 } from "../funktionsliste.js";
 import { FUNKTION_SCHEIN } from "../planungsAssistent.js";
 
@@ -380,6 +380,22 @@ describe("⑥ `null` n'est pas `[]` — un magasin non lu se DIT (défaut n°450
     const leer = bauen({ qualis: [] });
     expect(leer.quellenGelesen.schein).toBe(true);
     expect(zeile(leer, "Ost Bruno").vorgeschlagen).toEqual([]);
+  });
+
+  it("la PÉRIODE comptée est rendue — un compte n'est pas un total de carrière", () => {
+    // « 14 Schichten in dieser Funktion » se lit comme un total, et ce n'en
+    // est pas un : l'app ne tient qu'une fenêtre de semaines en mémoire.
+    // Sans cette borne, le nombre serait juste et lu plus largement qu'il ne
+    // vaut — la forme la plus discrète du défaut n°449.
+    expect(bauen().zeitraum).toEqual({ von: "2026-09-07", bis: "2026-10-11" });
+    expect(planZeitraum([VERGANGEN()])).toEqual({ von: "2026-09-07", bis: "2026-09-13" });
+  });
+
+  it("aucune semaine lue, aucune période inventée : `null`, pas un intervalle vide", () => {
+    expect(bauen({ wochen: [] }).zeitraum).toBe(null);
+    expect(bauen({ wochen: null }).zeitraum).toBe(null);
+    expect(planZeitraum([woche("KW00", "", [])])).toBe(null);
+    expect(planZeitraum(null)).toBe(null);
   });
 
   it("le plan non lu se dit aussi, et la Zuordnung également", () => {

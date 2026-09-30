@@ -398,7 +398,30 @@ export function funktionslisteBauen({ sd, wochen, qualis, heute, maFunktionen } 
       plan: Array.isArray(wochen) && wochen.length > 0,
       zuordnung: !!(maFunktionen && typeof maFunktionen === "object"),
     },
+    // SUR QUELLE PÉRIODE ON A COMPTÉ. « 14 Schichten in dieser Funktion » se
+    // lit comme un TOTAL, et ce n'en est pas un : l'app ne tient en mémoire
+    // qu'une fenêtre de semaines (`wochenFenster`, −240 j / +420 j). Sans
+    // cette borne écrite, le compte deviendrait un fait sur toute la
+    // carrière d'un homme — « ein Unbekanntes als Tatsache zeigen », n°449,
+    // sous sa forme la plus discrète : un nombre juste, lu plus largement
+    // qu'il ne vaut. `null` quand aucune semaine n'a été lue.
+    zeitraum: planZeitraum(wochen),
   };
+}
+
+/** Les bornes du plan LU — du lundi de la première semaine au dimanche de la
+ *  dernière. `null` quand rien n'a été lu, et rien n'est deviné : une
+ *  semaine sans lundi lisible ne borne rien (elle ne compte pas non plus). */
+export function planZeitraum(wochen) {
+  let von = null, bis = null;
+  for (const w of Array.isArray(wochen) ? wochen : []) {
+    const a = dayDate(w && w.monday, 0), b = dayDate(w && w.monday, 6);
+    if (!a || !b) continue;
+    const ai = isoDay(a), bi = isoDay(b);
+    if (!von || ai < von) von = ai;
+    if (!bis || bi > bis) bis = bi;
+  }
+  return von && bis ? { von, bis } : null;
 }
 
 /** Le nom de chaque source, en allemand (clé de `tt()`). Trois mots, et pas

@@ -160,6 +160,19 @@ export default function FunktionsListe({
         </div>
       </div>
 
+      {/* SUR QUELLE PÉRIODE ON A COMPTÉ. « 14 Schichten » se lit comme un
+          total ; ce n'en est pas un — l'app ne tient en mémoire qu'une
+          fenêtre de semaines (`wochenFenster`, −240 j / +420 j). Le nombre
+          est juste ; sans cette borne il serait lu plus largement qu'il ne
+          vaut, et c'est la forme la plus discrète du défaut n°449. */}
+      {liste.quellenGelesen.plan && liste.zeitraum &&
+        <p className="fnl-wozu" data-testid="fnl-zeitraum" data-anker="funktionsliste.zeitraum">
+          {tt("Schichten und Dispo werden über den geladenen Plan gezählt")}
+          {" — "}{berlinDatum(liste.zeitraum.von) || liste.zeitraum.von}
+          {" – "}{berlinDatum(liste.zeitraum.bis) || liste.zeitraum.bis}
+          {". "}{tt("Ältere Wochen liegen nicht im Speicher und zählen hier nicht mit.")}
+        </p>}
+
       {/* CE QU'ON N'A PAS LU SE DIT. Un magasin absent ne vaut pas « rien
           dedans » : sans cette ligne, l'écran promettrait « aucun Schein »
           à qui n'a simplement pas encore chargé `state:qualis` (n°450). */}
