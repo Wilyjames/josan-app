@@ -13,6 +13,15 @@ export { default as VerwaltungBereich } from "./components/VerwaltungBereich.jsx
 export { default as KundenStammdaten } from "./components/KundenStammdaten.jsx";
 export { useVerwaltung } from "./hooks.js";
 export { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY } from "./repository.js";
+// 30.09.2026 · W7 (Wortlaut 259) — LA PORTE DE LA CLASSIFICATION PAR FONCTION.
+// Elle écrit `funktionen` dans la FICHE (`app:stammdaten`) et remet la
+// Zuordnung de la Verwaltung en phase derrière elle ; c'est le seul chemin
+// d'écriture de ce champ. L'écran `FunktionsListe.jsx` n'est VOLONTAIREMENT
+// pas exporté ici : App.jsx le charge à la demande par son chemin (comme
+// `KundenStammdaten`, l.357), et l'exporter statiquement d'ici ajouterait un
+// vingt-et-unième INEFFECTIVE_DYNAMIC_IMPORT à la construction — le morceau
+// ne se détacherait plus.
+export { funktionenRepository, funktionenGlockeId } from "./funktionenRepository.js";
 export {
   DOKUMENT_KATEGORIEN, DOKUMENT_STATUS, WARNUNG_STANDARD, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   tageBis, kategorieLabel, istMedizinisch, dokumentStatus, statusInfo,
