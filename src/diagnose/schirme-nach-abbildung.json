@@ -1792,6 +1792,11 @@
     "sakra-mappe-checkliste-punkt",
     "sakra-mappe-nachweis-stand",
     "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-dokumente",
+    "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen",
+    "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
     "sakra-mappe-material-erwartet",
     "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen",
@@ -1828,6 +1833,16 @@
      ],
      "lesen": [
       "Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."
+     ]
+    },
+    {
+     "id": "sm-r4",
+     "titel": "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+     "gesten": [
+      "Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."
+     ],
+     "lesen": [
+      "sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."
      ]
     }
    ]

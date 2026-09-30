@@ -536,6 +536,12 @@ schirme.push({
     "sakra-mappe-eigentum-feld", "sakra-mappe-einweisung-stand",
     "sakra-mappe-einweisung-leer", "sakra-mappe-checkliste-punkt",
     "sakra-mappe-nachweis-stand", "sakra-mappe-nachweis-oeffnen",
+    // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤) — LA SECTION « DOKUMENTE ».
+    // La SA, la Sakra ouvre depuis sa Mappe le document qui la concerne et
+    // signe sa zone. Les cinq prises sont écrites en clair dans l'écran.
+    "sakra-mappe-dokumente", "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen", "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
     "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
     "sakra-mappe-stumm-zeile",
@@ -559,6 +565,12 @@ schirme.push({
       titel: "Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
       gesten: ["Ouvrir « Heute » un jour sans vacation, puis avec un plan que l'écran n'a pas lu."],
       lesen: ["Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."],
+    },
+    {
+      id: "sm-r4",
+      titel: "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+      gesten: ["Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."],
+      lesen: ["sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."],
     },
   ],
 });
@@ -748,6 +760,82 @@ schirme.push({
   ],
 });
 
+// ============================================================
+//  30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — MA-DOKUMENT, L'HÔTE DU DOCUMENT
+//  CHEZ LE MITARBEITER, ET POURQUOI IL N'ENTRE QUE QUAND SA PORTE EXISTE.
+//
+//  L'écran est livré (`src/components/MaDokument.jsx`), avec ses ancres et sa
+//  recette. Ce qui ne dépend PAS de lui, c'est sa PORTE : il est monté par
+//  `src/legacy/App.jsx`, le fichier réservé aux intégrateurs, que la mission
+//  M1 n'a pas le droit de toucher. Tant que ces lignes ne sont pas posées,
+//  l'écran n'est ouvrable par personne.
+//
+//  L'INSCRIRE QUAND MÊME SERAIT EXACTEMENT LE DÉFAUT QUE CE REGISTRE CHERCHE :
+//  « une porte déclarée et non câblée ». Le registre dirait qu'on ouvre
+//  MaDokument depuis la vue Mitarbeiter, et personne ne le pourrait ; le banc
+//  `schirme-nach-abbildung` rougirait, non pas sur une faute de ce lot, mais
+//  sur une phrase que ce lot aurait écrite sans la mesurer.
+//
+//  CE SCRIPT MESURE DONC AVANT D'ÉCRIRE. Il lit `App.jsx` : si l'hôte monte
+//  vraiment `<MaDokument` ET pose l'ancre `ma-dokument-tor`, l'écran entre au
+//  registre. Sinon il reste dehors, et le script LE DIT sur sa sortie — un
+//  manque nommé, jamais un silence. Le jour où l'intégrateur pose les lignes
+//  (voir le rapport M1, section `api`) et relance ce script, l'écran entre
+//  tout seul, sans qu'une ligne de plus soit écrite ici.
+// ============================================================
+const APP_JSX = "src/legacy/App.jsx";
+const appQuelle = (() => {
+  try { return readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8"); }
+  catch { return ""; }
+})();
+const maDokumentGemountet = appQuelle.includes("<MaDokument")
+  && appQuelle.includes('data-anker="ma-dokument-tor"');
+
+if (maDokumentGemountet) {
+  schirme.push({
+    id: "ma-dokument",
+    titel: "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+    geboren: "2026-09-30",
+    klausel: "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+    phase: "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+    datei: "src/components/MaDokument.jsx",
+    profile: ["mitarbeiter"],
+    tueren: [{
+      weg: "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+      sicht: "ma", wirt: APP_JSX, anker: ["ma-dokument-tor"],
+    }],
+    anker: ["ma-dokument", "ma-dokument-zurueck", "ma-dokument-ungelesen",
+      "ma-dokument-weg", "ma-dokument-ohne-vorlage"],
+    ankerGabarit: [],
+    rezepte: [
+      {
+        id: "mad-r1",
+        titel: "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+        gesten: ["En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."],
+        lesen: ["ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."],
+      },
+      {
+        id: "mad-r2",
+        titel: "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+        gesten: ["Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."],
+        lesen: ["Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."],
+      },
+      {
+        id: "mad-r3",
+        titel: "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+        gesten: ["Sur le même écran, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."],
+        lesen: ["Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."],
+      },
+      {
+        id: "mad-r4",
+        titel: "Trois manques, trois phrases — et jamais un panneau vide",
+        gesten: ["Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."],
+        lesen: ["ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -764,3 +852,9 @@ writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
 console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
   + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
   + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
+if (!maDokumentGemountet) {
+  console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
+    + "<MaDokument> sous l'ancre ma-dokument-tor. L'écran existe "
+    + "(src/components/MaDokument.jsx) ; sa porte reste à poser par l'intégrateur "
+    + "(rapport M1, section « api »). Relancer ce script après : l'écran entrera seul.");
+}
