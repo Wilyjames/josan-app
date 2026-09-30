@@ -9630,19 +9630,6 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin F1-CHECKLISTE-ANR ---- */
 
-/* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
-        telechargee, imprimee, par WhatsApp ou par l app. La liste des
-        personnes du plan porte une case par personne qui a acces a l app ;
-        la case fait 44 px de haut, comme toute cible de la maison. ---- */
-.dka-empf li{justify-content:space-between}
-.dka-empf-zeile{display:inline-flex;align-items:center;gap:var(--sp-2);
- min-height:var(--tap);cursor:pointer}
-.dka-empf-zeile>input{width:20px;height:20px;accent-color:var(--fokus);margin:0}
-@media(max-width:430px){
- .dka-empf li{justify-content:flex-start}
-}
-/* ---- fin F1-DOKUMENT-AUSGANG ---- */
-
 /* ---- F1-BAUSTELLE-EIGENTUM · 30.09.2026 · Wortlaut 254 : le Baustellenkasten
         dit a qui est la Massnahme, pour tous ses jours. L etat se lit dans sa
         pastille ; les trois choix et le champ de la firme font 44 px de haut,
@@ -9663,4 +9650,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .bei-zeile .gf{flex-basis:100%}
 }
 /* ---- fin F1-BAUSTELLE-EIGENTUM ---- */
+
+/* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
+        telechargee, imprimee, par WhatsApp ou par l app. La liste des
+        personnes du plan porte une case par personne qui a acces a l app ;
+        la case fait 44 px de haut, comme toute cible de la maison. ---- */
+.dka-empf li{justify-content:space-between}
+.dka-empf-zeile{display:inline-flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer}
+.dka-empf-zeile>input{width:20px;height:20px;accent-color:var(--fokus);margin:0}
+@media(max-width:430px){
+ .dka-empf li{justify-content:flex-start}
+}
+/* ---- fin F1-DOKUMENT-AUSGANG ---- */
 `;
