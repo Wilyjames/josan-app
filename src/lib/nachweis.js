@@ -6,6 +6,11 @@
 //  docs/handbuch/leistungsnachweis/lnw-fwd-cockpit.html, lnw-fsg-cockpit.html,
 //  lnw-infrago-cockpit.html).
 //
+//  CE FICHIER PORTE Wortlaut 230 : les trois manuels Cockpit SONT la
+//  specification du Leistungsnachweis, et ce modele n ecrit rien qu ils ne
+//  disent. Il porte aussi Wortlaut 231 : le Schicht-Detail est la source de
+//  tous les documents, et ce modele est ce que le panneau ecrit.
+//
 //  CE QU IL REPARE. Le Leistungsnachweis se fabriquait a partir de ce que la
 //  Schicht portait deja — des heures, des noms, des fonctions. Tout le reste
 //  du document (le Kunde et son gabarit, les numeros du donneur d'ordre, la

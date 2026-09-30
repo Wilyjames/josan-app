@@ -16,6 +16,11 @@
 //  ============================================================
 //  LES SEPT RÈGLES QUE CETTE RÉÉCRITURE A DÛ CORRIGER.
 //
+//  CE FICHIER PORTE Wortlaut 237 — `lnwPerioden` rend UNE période par
+//  Baustelle, son Leistungszeitraum entier — et Wortlaut 240 : le point 12
+//  des manuels FWD et FSG est retiré, donc `Nr.` ne se réclame plus et reste
+//  vide sur la feuille.
+//
 //  ① UN NACHWEIS PAR BAUSTELLE, POUR TOUT SON LEISTUNGSZEITRAUM (clause 237).
 //     Ce fichier découpait en périodes : « 1 à 7 jours = un brouillon, plus
 //     long = un LN par semaine ISO », avec une périodicité réglable chez le
@@ -92,8 +97,12 @@
 //  appelle la porte `lib/dokument/ablage.js`.
 // ============================================================
 import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
-import { parseHM } from "./format.js";
-import { istEinsatz, pauseMinFor } from "./lohn.js";
+// 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
+// venaient de la version d'avant la réécriture : depuis, la pause est la
+// règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
+// Les deux noms ne servaient plus qu'à se faire citer dans des commentaires,
+// qui restent — ils nomment où la règle vit, ils n'en importent rien.
+import { istEinsatz } from "./lohn.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
 // ce fichier reste sans I/O, comme son en-tête le promet.
 import { karteOder } from "../modules/zeitbefund/leser.js";

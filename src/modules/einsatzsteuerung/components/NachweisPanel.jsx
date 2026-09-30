@@ -41,6 +41,10 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { rollenCodeFuer } from "../../../lib/kunden.js";
+// 30.09.2026 · P5 — les deux champs de la maison : la date qui s'affiche
+// comme la maison l'écrit, et la saisie qui attend avant d'écrire.
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
   VORLAGE, VORLAGEN, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_MODI,
   KOPF_FELDER, ARTIKEL_KATALOG, artikelVon, spaltenVorlage,
@@ -177,11 +181,17 @@ export default function NachweisPanel({
       <Sektion anker="nw-kunde" titel="Kunde & Vorlage" offen zahl={vorlage ? tt(vorlage) : tt(ZU_ERGAENZEN)}>
         <label className="field" data-anker="nw-kunde-f">
           <span className="lbl">{tt("Kunde der Baustelle")}</span>
+          {/* 30.09.2026 · P5 (Wortlaut 249) — LA SAISIE N'ÉCRIT PLUS À CHAQUE
+              LETTRE. Ce champ appelait la porte à chaque frappe : « Musterbau »
+              faisait neuf écritures, dont huit d'un nom inachevé, et chacune
+              pouvait se heurter au refus du mois clos. `GeduldigesFeld` garde
+              la frappe et ne remet la valeur qu'une fois, quand la personne a
+              fini. Ce que la valeur vaut ne change pas d'un caractère. */}
           {lesen
             ? <span className="nw-wert">{n.kunde || tt(ZU_ERGAENZEN)}</span>
-            : <input className="inp" value={n.kunde || ""} placeholder={tt(ZU_ERGAENZEN)}
-              aria-label={tt("Kunde der Baustelle")}
-              onChange={(e) => nwAendern(() => vorlageSetzen(n, { kunde: e.target.value }))} />}
+            : <GeduldigesFeld className="inp" value={n.kunde || ""} placeholder={tt(ZU_ERGAENZEN)}
+              aria-label={tt("Kunde der Baustelle")} ankerName="nw-kunde-f"
+              onCommit={(v) => nwAendern(() => vorlageSetzen(n, { kunde: v }))} />}
           <Erklaerung feld="kunde" />
         </label>
 
@@ -216,9 +226,9 @@ export default function NachweisPanel({
             <span className="lbl">{tt(KOPF_LABEL[f])}</span>
             {lesen
               ? <span className="nw-wert">{(n.kopf || {})[f] || tt(ZU_ERGAENZEN)}</span>
-              : <input className="inp" value={(n.kopf || {})[f] || ""} placeholder={tt(ZU_ERGAENZEN)}
-                aria-label={tt(KOPF_LABEL[f])}
-                onChange={(e) => nwAendern(() => kopfSetzen(n, f, e.target.value))} />}
+              : <GeduldigesFeld className="inp" value={(n.kopf || {})[f] || ""} placeholder={tt(ZU_ERGAENZEN)}
+                aria-label={tt(KOPF_LABEL[f])} ankerName={"nw-kopf-" + f}
+                onCommit={(v) => nwAendern(() => kopfSetzen(n, f, v))} />}
             <Erklaerung feld={f} />
           </label>
         ))}
@@ -336,15 +346,21 @@ export default function NachweisPanel({
                 onChange={(e) => setNeueZeile((z) => ({ ...z, menge: e.target.value }))} />
               <Erklaerung feld="menge" />
             </label>
+            {/* 30.09.2026 · P5 — LA DATE PASSE PAR LE CHAMP DE LA MAISON.
+                Ces deux champs étaient des `input type="date"` nus : l'ouvrier
+                y lit « tt.mm.jjjj », le gabarit du navigateur, et non la date
+                telle que la maison l'écrit. `DatumFeld` pose le calque
+                d'affichage par-dessus l'input natif et rend l'événement
+                d'origine INTACT — la valeur qui remonte reste l'ISO. */}
             <label className="field">
               <span className="lbl">{tt("von")}</span>
-              <input className="inp" type="date" value={neueZeile.von} aria-label={tt("von")}
+              <DatumFeld className="inp" value={neueZeile.von} aria-label={tt("von")}
                 data-anker="nw-material-neu-von"
                 onChange={(e) => setNeueZeile((z) => ({ ...z, von: e.target.value }))} />
             </label>
             <label className="field">
               <span className="lbl">{tt("bis")}</span>
-              <input className="inp" type="date" value={neueZeile.bis} aria-label={tt("bis")}
+              <DatumFeld className="inp" value={neueZeile.bis} aria-label={tt("bis")}
                 data-anker="nw-material-neu-bis"
                 onChange={(e) => setNeueZeile((z) => ({ ...z, bis: e.target.value }))} />
               <Erklaerung feld="zeitraum" />
@@ -508,10 +524,11 @@ export default function NachweisPanel({
                 <span className="lbl">{kuerzel} · {tt("bestellt")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)}</span>
                 {lesen
                   ? <span className="nw-wert">{g ? zahlSchreiben(g.menge) : tt("nicht gemeldet")}</span>
-                  : <input className="inp num" inputMode="decimal" data-anker={"nw-meldung-f" + i}
+                  : <GeduldigesFeld className="inp num" inputMode="decimal"
+                    data-anker={"nw-meldung-f" + i} ankerName={"nw-meldung-f" + i}
                     value={g && g.menge != null ? zahlSchreiben(g.menge) : ""}
                     aria-label={tt("Gemeldete Menge")} placeholder={tt("nicht gemeldet")}
-                    onChange={(e) => lnwAendern(() => gemeldetSetzen(lnw, m.artikel, e.target.value))} />}
+                    onCommit={(v) => lnwAendern(() => gemeldetSetzen(lnw, m.artikel, v))} />}
                 <Erklaerung feld="gemeldet" />
               </label>
             );
@@ -520,9 +537,10 @@ export default function NachweisPanel({
           <span className="lbl">{tt("Bemerkung für den Nachweis")}</span>
           {lesen
             ? <span className="nw-wert">{l.bemerkung || tt(ZU_ERGAENZEN)}</span>
-            : <textarea className="inp" rows={2} value={l.bemerkung || ""}
+            : <GeduldigesFeld className="inp" mehrzeilig rows={2} value={l.bemerkung || ""}
               aria-label={tt("Bemerkung für den Nachweis")} placeholder={tt(ZU_ERGAENZEN)}
-              onChange={(e) => lnwAendern(() => bemerkungLnwSetzen(lnw, e.target.value))} />}
+              data-anker="nw-meldung-bem-f" ankerName="nw-meldung-bem-f"
+              onCommit={(v) => lnwAendern(() => bemerkungLnwSetzen(lnw, v))} />}
           <Erklaerung feld="bemerkung" />
         </label>
       </Sektion>

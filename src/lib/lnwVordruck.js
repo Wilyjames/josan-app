@@ -69,6 +69,10 @@
 //     plus WGH ni EB (clause 238 ③), et sa première colonne se nomme GSM-R et
 //     non « GS/SR » (clause 233). Les en-têtes imprimés restent ici, avec leur
 //     mise en page ; la RÈGLE de ce qui les remplit est au moteur, une fois.
+//
+//  CE FICHIER PORTE Wortlaut 233 — la colonne InfraGO est GSM-R, et « GS/SR »
+//  n'existe nulle part dans ses en-têtes — et Wortlaut 239 : la case
+//  « Bündelmaßnahme zu: » a quitté les champs expliqués et reste vide.
 // ============================================================
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon, refusKunde } from "./kunden.js";
 import { AUFTRAGNEHMER, ZEILEN_PRO_BLATT } from "./lnwMaterial.js";

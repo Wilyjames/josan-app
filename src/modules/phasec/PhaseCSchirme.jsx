@@ -353,7 +353,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
 
   // ------------------------------------------------------------
-  //  30.09.2026 · P5 (clause 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
+  //  30.09.2026 · P5 (Wortlaut 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
+  //  Cet hôte EST la preuve de cette règle : la Kontrolle naît sur pression
+  //  d'un bouton, une par chantier, datée de son Einsatzzeitraum, et un
+  //  second appui ne fait jamais une seconde Kontrolle vivante.
   //
   //  UNE par chantier, datée de son Einsatzzeitraum. Les trois pièces que
   //  l'écran attendait et que personne ne lui passait : le numéro d'AKTE, le

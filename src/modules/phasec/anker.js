@@ -1,5 +1,10 @@
 // ============================================================
-//  LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — clause 232 du Wortlaut.
+//  LES ANCRES DES SEPT ÉCRANS DE LA PHASE C — Wortlaut 232.
+//
+//  Ce fichier EST la preuve de cette règle pour la phase C : chaque zone et
+//  chaque geste y portent leur ancre, chaque écran sa recette, et le registre
+//  des pages (src/diagnose/schirme-nach-abbildung.json) les LIT ici plutôt
+//  que d'en garder une seconde copie qui divergerait au premier renommage.
 //
 //  CE QUE WILFRID ORDONNE (29.09.2026) : « tout doit etre programmer de
 //  telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% ».

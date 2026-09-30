@@ -47,6 +47,11 @@
 //     radio, compte en pieces (clause 233). La question ouverte que la clause
 //     230 portait sur cette colonne est CLOSE.
 //
+//  CE FICHIER PORTE Wortlaut 238 : le catalogue et la table des colonnes sont
+//  le Leistungsnachweis InfraGO tel que Wilfrid l a corrige — WGH et EB hors
+//  colonne, GSM-R jamais dans la remarque, la FA en remarque avec son nombre
+//  et ses metres, SVS et NK laissees vides.
+//
 //  ⑤ GSM-R NE S ECRIT JAMAIS DANS LA REMARQUE (clause 238 ④ : « le gsmr ne
 //     doit pas etre ecrit dans la ligne du bemerkung »). Seulement le NOMBRE
 //     de terminaux du jour, dans sa colonne, sur la ligne de la Sakra.

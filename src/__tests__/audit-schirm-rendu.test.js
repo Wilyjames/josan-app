@@ -444,10 +444,16 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "material/MaterialWaechter",
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
+      // 30.09.2026 · P5 — `if (!bar.eintraege.length) return null`. La barre
+      // mobile se construit à partir du MENU du profil : sans menu, elle n'a
+      // aucune entrée, et une barre vide collée au bas de l'écran serait un
+      // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
+      // son banc de livraison la mesure ainsi (p3.coque, section 8).
+      "schale/Mobbar",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces seize s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces dix-sept s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {
