@@ -5733,3 +5733,22 @@ et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfri
    se consigne plus. « Als gesendet markieren », qui déclare partie hors de
    l'app une pièce que l'app n'a pas vue partir, reste un changement d'état à
    la main, sous « dateien ».]
+
+« pour le type des leistungsnachweis .. quand c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour l instant » (30.09.2026, 07h54, Wilfrid, CEO, dans la fenêtre voisine, qui m'a transmis ses mots ; « synchronise toi avec l autre fenetre..parcek c est son travail »)
+
+[→ (257) LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT
+   PARMI LES TROIS. Un chantier InfraGO produit le Leistungsnachweis InfraGO,
+   un chantier FWD le Leistungsnachweis FWD, un chantier FSG le
+   Leistungsnachweis FSG (le gabarit FWD au nom de FSG GmbH, clause 230).
+   Pour tout autre Kunde, le planificateur choisit parmi ces trois gabarits,
+   et seulement ces trois « pour l'instant » : plus de type « andere » ni
+   « manuell » à choisir. Le nom du Kunde décide donc du gabarit, ce qui
+   remplace la règle inverse écrite dans kunden.js.]
+
+« ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Wilfrid, CEO, même fenêtre)
+
+[→ (258) TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE
+   TÉLÉCHARGÉ. Leistungsnachweis, Checkliste, Baustellenkontrolle : un aperçu
+   du VRAI PDF (celui qui sera téléchargé ou envoyé, clause 248), ouvert dans
+   l'appareil sans rien écrire, avant le bouton de téléchargement ; l'aperçu
+   HTML ne suffit pas.]
