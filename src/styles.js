@@ -11714,4 +11714,136 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .lnd-tabelle .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 /* ---- fin ANKER-E3-LNDOSSIER ---- */
+/* ============================================================   == ANKER-F1-MATERIALLAGE == MATERIAL-LAGE MIT VERBRAUCH (.mlv-*)
+   30.09.2026 — update 12 du concept, Wortlaut 219 ; clause 228 pour
+   le rendu, clause 220 pour les Box de l ATWS.
+
+   CE QU IL HABILLE : MaterialLageVerbrauch.jsx — le plan d une
+   Schicht contre le geste physique. A gauche ce qui a ete demande
+   et reserve, a droite ce qui est sorti, arrive, utilise, rendu ou
+   perdu, et au milieu la seule colonne qui compte : le VERBRAUCH
+   CONFIRME. Quand il manque, la cellule ecrit son motif ; elle ne
+   reste jamais blanche, parce qu une case blanche se lit « oublie ».
+
+   CE QU IL NE FAIT PAS. Il ne pose AUCUN jeton : ceux de P0
+   (== ANKER-P0-SPRACHE ==) suffisent. Aucune couleur en dur, aucune
+   regle forcee (le plafond de 105 ne monte pas), aucune regle sombre
+   ecrite a la main — chaque declaration cite un jeton de role, et
+   les jetons de role sont deja basculees par P0. Le mot de la cascade
+   forcee ne s ecrit pas ici, meme en commentaire : il a deja fait
+   rougir le banc de D1 le 29.09.
+
+   LE TABLEAU EST UN TABLEAU AU BUREAU ET UNE PILE DE FICHES AU
+   TELEPHONE, et c est la seule facon honnete : sept nombres sur
+   430 px ne tiennent pas en ligne, et un defilement en travers
+   cacherait justement la colonne du verbrauch. La bascule est en FIN
+   de bloc (DESIGN-PREMIUM section 6) : le telephone garde le dernier
+   mot. Les en-tetes de la pile restent collants, les actions
+   descendent en bas, et chaque cible garde ses 44 px.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.mlv{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- LA TETE DE L ECRAN : la Schicht, et ce que le bilan dit d elle en
+      un coup d oeil. Elle COLLE, parce qu on lit la liste en descendant
+      et qu une colonne sans son titre ne veut plus rien dire. -- */
+.mlv-kopf{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ align-items:baseline;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
+ background:var(--flaeche);border-bottom:1px solid var(--linie-weich);min-width:0}
+.mlv-kopf-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);min-width:0;overflow-wrap:break-word}
+.mlv-kopf-d{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.mlv-kopf-marke{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--st-warn);
+ padding:2px var(--sp-2);border-radius:var(--r-voll);background:var(--st-warn-fl)}
+
+/* -- LE TABLEAU DU BUREAU. Dans son .tbl-wrap, comme tous les tableaux de
+      la maison : c est l enveloppe qui defile et qui tient l en tete. -- */
+.mlv-tbl{width:100%}
+.mlv-tbl td,.mlv-tbl th{vertical-align:top}
+.mlv-zahl{text-align:right;font-variant-numeric:tabular-nums;
+ font-weight:var(--fw-zahl);color:var(--tinte);white-space:nowrap}
+.mlv-art{display:block;font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.mlv-mini{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ line-height:var(--lh-text);margin-top:2px;overflow-wrap:break-word}
+
+/* -- LA COLONNE DU VERBRAUCH CONFIRME. C est la raison d etre de l ecran :
+      elle est marquee, et son absence l est autant que sa presence. -- */
+.mlv-ist{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);
+ color:var(--akzent-tx);white-space:nowrap}
+.mlv-ist-offen{font-weight:var(--fw-text);color:var(--st-warn);white-space:normal;
+ overflow-wrap:break-word}
+
+/* -- LES SEPT ETATS, EN PASTILLES. Le statut vit DANS sa pastille et non
+      dans la couleur d un bouton voisin (le faux vert du pictogramme) : la
+      pastille porte le mot ET la teinte, donc elle se lit sans couleur. -- */
+.mlv-zst{display:inline-flex;align-items:center;gap:var(--sp-1);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ padding:2px var(--sp-2);border-radius:var(--r-voll);white-space:nowrap;
+ background:var(--st-neutral-fl);color:var(--st-neutral)}
+.mlv-zst-benutzt{background:var(--st-ok-fl);color:var(--st-ok)}
+.mlv-zst-ausgegeben,.mlv-zst-angekommen{background:var(--st-info-fl);color:var(--st-info)}
+.mlv-zst-verloren{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.mlv-zst-zurueck,.mlv-zst-reserviert{background:var(--st-neutral-fl);color:var(--st-neutral)}
+
+/* -- LA PROVENANCE. Un <details> natif : il se replie sans un octet de
+      JavaScript, il s ouvre au clavier, et sa tete est une cible entiere
+      de 44 px au lieu d un triangle de 10. -- */
+.mlv-herkunft{margin-top:var(--sp-1)}
+.mlv-herkunft-kopf{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+ min-height:var(--tap);list-style:none;user-select:none;
+ font-size:var(--t-mikro);color:var(--tx-muted);line-height:var(--lh-text)}
+.mlv-herkunft-kopf::-webkit-details-marker{display:none}
+.mlv-herkunft-kopf::before{content:"";flex:0 0 auto;width:0;height:0;
+ border-left:5px solid currentColor;border-top:4px solid transparent;
+ border-bottom:4px solid transparent;transition:transform var(--tr-fix)}
+.mlv-herkunft[open]>.mlv-herkunft-kopf::before{transform:rotate(90deg)}
+.mlv-herkunft-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mlv-herkunft-liste{margin:0;padding:0 0 0 var(--sp-3);list-style:none;
+ display:flex;flex-direction:column;gap:2px;min-width:0}
+.mlv-herkunft-liste>li{font-size:var(--t-mikro);color:var(--tx-body);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+
+/* -- LA SAISIE D UN VERBRAUCH. Trois champs et un bouton, en colonnes
+      auto ajustees au bureau, en une colonne au telephone. -- */
+.mlv-neu{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr));
+ gap:var(--sp-2) var(--sp-3);padding-top:var(--sp-2);
+ border-top:1px solid var(--linie-weich);min-width:0}
+.mlv-neu-akt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-2);
+ justify-content:flex-end}
+.mlv-neu-akt>button{min-height:var(--tap)}
+.mlv-fehler{margin-bottom:var(--sp-2)}
+.mlv-weg{min-width:var(--tap);min-height:var(--tap);padding:0}
+.mlv-leer{padding:var(--sp-4) var(--sp-3);text-align:center}
+
+/* -- LA PILE DU TELEPHONE. Elle existe au bureau aussi (masquee), pour que
+      le meme JSX serve les deux : deux arbres divergeraient au premier
+      correctif. -- */
+.mlv-pile{display:none;flex-direction:column;gap:var(--sp-2);min-width:0}
+.mlv-fiche{display:flex;flex-direction:column;gap:var(--sp-1);
+ padding:var(--sp-3);min-width:0}
+.mlv-fiche-kopf{display:flex;flex-wrap:wrap;align-items:baseline;
+ gap:var(--sp-1) var(--sp-2);min-width:0}
+.mlv-paare{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+ gap:var(--sp-1) var(--sp-3);min-width:0}
+.mlv-paar{display:flex;justify-content:space-between;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);min-width:0}
+.mlv-paar>dt{color:var(--tx-muted);overflow-wrap:break-word}
+.mlv-paar>dd{margin:0;font-variant-numeric:tabular-nums;
+ font-weight:var(--fw-zahl);color:var(--tinte);white-space:nowrap}
+
+/* -- LE TELEPHONE, EN FIN DE BLOC : une colonne, les cibles au pouce, et
+      aucun defilement en travers de la page. Le tableau cede la place a la
+      pile — il ne defile pas dans un couloir de 430 px, il disparait. -- */
+@media(max-width:430px){
+ .mlv-tbl-wrap{display:none}
+ .mlv-pile{display:flex}
+ .mlv-kopf{padding:var(--sp-2)}
+ .mlv-neu{grid-template-columns:minmax(0,1fr)}
+ .mlv-neu-akt{justify-content:stretch}
+ .mlv-neu-akt>button{flex:1 1 auto;justify-content:center}
+ .mlv-paare{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-F1-MATERIALLAGE ---- */
 `;

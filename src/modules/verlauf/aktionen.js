@@ -904,6 +904,13 @@ export const AKTION_LABEL = {
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
+  // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
+  // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
+  // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la
+  // remarque du Leistungsnachweis les lisent ; sans libellé, l'écran qui
+  // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
+  material_verbrauch_erfasst: "Verbrauch bestätigt",
+  material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
   material_verlust: "Material als verloren gemeldet",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
