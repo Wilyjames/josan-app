@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 30.09.2026 · I2 (câblage E3, F1, W7) — les mots neufs posés par
+  // l'intégrateur : le lien de Klassisch vers le LN-Dossier, le choix de la
+  // Schicht de la Material-Lage, et la section des fonctions des Stammdaten.
+    "Im Dossier öffnen": "Ouvrir dans le dossier",
+    "Schicht wählen": "Choisir la Schicht",
+    "Keine Schicht in dieser Woche": "Aucune Schicht dans cette semaine",
+    "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.": "Aucune Schicht choisie : une consommation appartient toujours à une Schicht.",
+    "Mitarbeiter nach Funktion einordnen": "Classer les collaborateurs par fonction",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Aucun examen nécessaire",
@@ -9208,6 +9216,11 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+    "Im Dossier öffnen": "Open in the file",
+    "Schicht wählen": "Choose the shift",
+    "Keine Schicht in dieser Woche": "No shift in this week",
+    "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.": "No shift chosen — a consumption always belongs to a shift.",
+    "Mitarbeiter nach Funktion einordnen": "Classify employees by function",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "No check needed",
@@ -18397,6 +18410,11 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+    "Im Dossier öffnen": "Dosyada aç",
+    "Schicht wählen": "Vardiya seç",
+    "Keine Schicht in dieser Woche": "Bu haftada vardiya yok",
+    "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.": "Vardiya seçilmedi — tüketim her zaman bir vardiyaya aittir.",
+    "Mitarbeiter nach Funktion einordnen": "Çalışanları göreve göre sınıflandır",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Kontrol gerekmiyor",
@@ -27586,6 +27604,11 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+    "Im Dossier öffnen": "Otwórz w teczce",
+    "Schicht wählen": "Wybierz zmianę",
+    "Keine Schicht in dieser Woche": "Brak zmiany w tym tygodniu",
+    "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.": "Nie wybrano zmiany — zużycie zawsze należy do zmiany.",
+    "Mitarbeiter nach Funktion einordnen": "Przypisz pracowników do funkcji",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Kontrola niepotrzebna",
@@ -36782,6 +36805,11 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+    "Im Dossier öffnen": "Deschide în dosar",
+    "Schicht wählen": "Alege tura",
+    "Keine Schicht in dieser Woche": "Nicio tură în această săptămână",
+    "Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.": "Nicio tură aleasă — consumul aparține întotdeauna unei ture.",
+    "Mitarbeiter nach Funktion einordnen": "Încadrează angajații după funcție",
   // 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) : la liste
   // « Unterkunft-Bedarf prüfen », la recherche, les étapes, le budget carburant.
     "Kein Prüfbedarf": "Nu necesită verificare",

@@ -259,7 +259,12 @@ import { MitAutoRecap, useLeitstand, useLeitstandBadge, seedeDemoKraftstoff, woc
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { lnFehltFuerMa } from "../modules/ln/logic.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
-import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren } from "../modules/ln/index.js";
+// 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
+// bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
+// la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
+// `klassischNurLesen` (le motif de la lecture seule de Klassisch, décision 15)
+// et les deux portes du dossier.
+import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
@@ -389,6 +394,14 @@ const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/Kraf
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
 const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
+// 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
+// Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
+// ce barrel est importé EN DUR plus bas (l.262, pour les seeds et les portes),
+// et tout composant qu'il réexporte entre dans le morceau de démarrage — le
+// `faul()` devient alors un INEFFECTIVE_DYNAMIC_IMPORT de plus au build. C'est
+// mot pour mot le raisonnement écrit par W7 au pied de `verwaltung/index.js` ;
+// l'export du barrel a donc été retiré au moment du câblage (voir ln/index.js).
+const LnDossier=faul(()=>import("../modules/ln/components/LnDossier.jsx"));
 const MaChatSchichten=faul(()=>import("../modules/chat/components/MaChatSchichten.jsx"));
 // 04.09.2026, ronde ABC (A ①, S61) — l'autre côté du même fil de chantier.
 const DispoChatFaeden=faul(()=>import("../modules/chat/components/DispoChatFaeden.jsx"));
@@ -3802,7 +3815,12 @@ function Dispo(props){
     if(z.view==="plan"&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
     // S-082 : « ouvre PRECISEMENT le LN » — l'ecran seul laissait
     // le manager chercher sa ligne dans une liste de la semaine.
-    if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,t:Date.now()});
+    // 30.09.2026 · E3 — `unteransicht` VOYAGE AVEC LA CIBLE. Le lien « Im
+    // Dossier öffnen » de Klassisch vise l'onglet du dossier, pas seulement
+    // l'écran : sans ce champ, il ramenait le lecteur sur la file « Nach Tag ».
+    // Les cibles qui ne le portent pas se comportent exactement comme hier.
+    if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,
+      unteransicht:z.unteransicht||null,t:Date.now()});
     // 04.09.2026 (20 h 05) : « Neue Nachricht: <Baustelle> » ouvre LE fil, pas
     // l'écran. Même doctrine que le Kasten et le LN ci-dessus.
     if(z.view==="msgs"&&z.konvId)setChatZiel(z.konvId);
@@ -4494,9 +4512,19 @@ function Dispo(props){
           <StatistikBereich view={view} data={data} fin={props.fin} setFin={props.setFin} fuelwk={props.fuelwk}
             rechnreg={props.rechnreg} ist={props.ist} toast={props.toast} goto={go} drole={drole}
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/>}
+        {/* ============================================================
+            30.09.2026 · E3 (update 11, clause 219) — LE LN-DOSSIER ENTRE DANS
+            L'ÉCRAN, ET L'ENTRÉE DU MENU NE BOUGE PAS (n°60). Le concept dit
+            « LN-Dossier remplace le contenu de Leistungsnachweise sans changer
+            l'entrée » : c'est un onglet de plus dans `LnManagementView`, et
+            Klassisch devient sa vue de LECTURE (décision 15).
+            ============================================================ */}
         {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole} lnZiel={lnZiel}
           akteur={DROLE_LABEL[drole]||"LN-Management"}
-          klassisch={<LNView {...props} week={week} drole={drole}/>}/>}
+          dossier={<LnDossierMontage {...props} drole={drole}
+            onKlassischOeffnen={(d)=>{const t=(d&&d.tage&&d.tage.find(x=>x&&x.key))||null;
+              if(t)setLnZiel({key:t.key,weekTag:(d&&d.weekTag)||null,unteransicht:"klassisch",t:Date.now()});}}/>}
+          klassisch={<LNView {...props} week={week} drole={drole} nurLesen onDossier={oeffneZiel}/>}/>}
         {/* Wortlaut 24.07 (15) : DATENCENTER — tous les documents de l'app en un
             seul endroit, classés AUTOMATIQUEMENT par catégorie, tri modifiable. */}
         {view==="datencenter"&&<DatencenterView data={data} toast={props.toast} drole={drole}/>}
@@ -10688,13 +10716,45 @@ function LohnSaetzeView(props){return(<div>
   <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
-const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;
+// 30.09.2026 · E3 (update 11) — LA SECONDE ÉCRITURE DE `lnKey` EST PARTIE.
+// `const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;` vivait ici, à côté de celle
+// que `ln/logic.js` l.29 exporte et que quatorze lecteurs de ce même fichier
+// utilisent déjà. Deux écritures d'une clé finissent par diverger au premier
+// séparateur changé ; le concept le dit en toutes lettres (« lnKey écrit une
+// seule fois »). L'import est en tête de fichier (l.262).
 function lnName(baustelle,dd,fname){
   const ext=(fname&&/\.(pdf|jpe?g|png)$/i.exec(fname))?/\.(pdf|jpe?g|png)$/i.exec(fname)[0]:".pdf";
   return`LN_${slug(baustelle)||"baustelle"}_${dd?dateLabel(dd).replace(/\D+/g,"-"):"datum"}${ext}`;}
-function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole}){
+// ============================================================
+//  30.09.2026 · E3 (update 11, clause 219) — KLASSISCH DEVIENT UNE VUE DE
+//  LECTURE. Décision 15 du concept : on décide dans le LN-Dossier, et nulle
+//  part ailleurs. Deux vues qui écrivent le MÊME `state:ln` donnent deux
+//  vérités le jour où l'une pose `st` sans passer par la porte de l'autre.
+//
+//  ON NE RETIRE AUCUN BOUTON. Un geste absent n'explique rien : les sept
+//  commandes restent VISIBLES, grisées, et chacune porte son motif dans son
+//  `title` (S38, et la règle du 09.08 que le banc `audit-knopf-ohne-grund`
+//  mesure). Le motif n'est pas écrit ici : il vient de `klassischNurLesen`,
+//  l'unique autorité de cette phrase — un second texte divergerait au premier
+//  mot changé.
+//
+//  `nurLesen` vaut `false` par défaut : un appelant qui ne le passe pas
+//  retrouve EXACTEMENT l'écran d'hier. Le montage de la vue `ln` le passe.
+// ============================================================
+function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drole,nurLesen=false,onDossier=null}){
   const[seg,setSeg]=useState("woche");
   const[seen,setSeen]=useState(new Set());
+  // Le motif de la lecture seule, pour CETTE ligne. `ungelesen` n'est pas
+  // deviné ici : la phrase courte suffit tant que la pièce n'a pas été
+  // comptée, et le dossier, lui, compte pour de bon.
+  const lesegrund=(r)=>klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d,ungelesen:0}).grund;
+  // Le refus qui parle, posé en tête de chacune des sept écritures.
+  const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r)),"warn");return true;};
+  // Le lien vers le dossier : `klassischNurLesen().ziel` porte la vue, la
+  // semaine, le Kasten, le jour ET `unteransicht:"dossier"` — c'est ce
+  // dernier champ qui ouvre l'onglet, pas seulement l'écran.
+  const dossierOeffnen=(r)=>{if(typeof onDossier!=="function")return;
+    onDossier(klassischNurLesen({weekTag:week&&week.tag,bi:r&&r.bi,d:r&&r.d}).ziel);};
   if(!week&&seg==="woche")return<Empty>{tt("Keine Woche vorhanden.")}</Empty>;
   const E=week?weekEinsaetze(week):[];
   const rows=[];
@@ -10752,7 +10812,11 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       const recEff=boxNeuer?{...(rec0||{}),st:"geprueft",ts:boxRec.ts,wer:(rec0&&rec0.wer)||""}:rec0;
       rows.push({bi,d,title,dd:dayDate(week.monday,d),team,sak:sak?sak.name:"",D,
         rec:recEff||(isX(D.ln)?{st:"excel"}:null)});}});
-  const setRec=(bi,d,rec)=>setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});
+  // ÉCRITURE ① — la plus basse. Elle porte la garde elle-même, et pas
+  // seulement ses appelants : une septième porte ajoutée demain passerait
+  // par ici sans y penser.
+  const setRec=(bi,d,rec)=>{if(nurLesenStop({bi,d}))return;
+    setLnState({...lnState,[lnKey(week.tag,bi,d)]:rec});};
   const lnNotify=(r,ok,motiv)=>{const wer=(r.rec&&r.rec.wer)||r.sak||(r.team[0]&&r.team[0].name);
     const m=wer&&maByName(data.stammdaten,wer);if(!m)return;
     const L=m.sprache||"de";
@@ -10761,7 +10825,9 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
                  :`❌ ${ttFor(L,"Dein Leistungsnachweis wurde abgelehnt")} · ${wo}${motiv?`: ${motiv}`:""} — ${ttFor(L,"bitte neu hochladen.")}`;
     setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"LN-Management",topic:"ln",
       text,ts:new Date().toISOString(),rd:true,rm:false}]);};
-  const waErhalten=(r)=>{setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
+  // ÉCRITURE ② — « per WhatsApp erhalten ».
+  const waErhalten=(r)=>{if(nurLesenStop(r))return;
+    setRec(r.bi,r.d,{st:"whatsapp",wer:(r.rec&&r.rec.wer)||"",ts:new Date().toISOString()});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_erhalten");
@@ -10868,6 +10934,10 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       toast(tt("Akzeptanz zurückgenommen — der LN ist wieder zu prüfen."));
     }catch(err){toast(err&&err.message?err.message:schreibFehlerText(err),"err");}};
   const setStatus=(r,st)=>{
+    // ÉCRITURE ③ — le <select> du statut. Il porte la garde AVANT les deux
+    // renvois vers `akzeptanzZurueck` : reprendre une acceptation est la plus
+    // lourde des écritures de cet écran.
+    if(nurLesenStop(r))return;
     // LE CHEMIN MUET EST FERMÉ : sortir de « geprüft », c'est défaire une
     // décision, et cela ne se fait que par la porte qui parle.
     if(r.rec&&r.rec.st==="geprueft"&&st!=="geprueft"){
@@ -10912,12 +10982,17 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     if(st==="geprueft")lnLog(r,"ln_akzeptiert");
     else if(st==="whatsapp")lnLog(r,"ln_erhalten");
     toast(tt("LN-Status gespeichert"));};
-  const pruefen=(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
+  // ÉCRITURE ④ — « ✓ geprüft ».
+  const pruefen=(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");setRec(r.bi,r.d,{...(r.rec||{}),st:"geprueft",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||"LN"});
     updateWeek(wi,w=>{w.blocks[r.bi].days[r.d].ln="X";});
     lnNotify(r,true);
     lnLog(r,"ln_akzeptiert");
     toast(tt("LN geprüft — LN-Haken gesetzt"));};
-  const ablehnen=async(r)=>{if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
+  // ÉCRITURE ⑤ — « ablehnen ». La garde passe AVANT la question : on ne
+  // demande pas un motif pour un geste qu'on refusera ensuite.
+  const ablehnen=async(r)=>{if(nurLesenStop(r))return;
+    if(lnMustRead(r))return toast("Bitte zuerst den Nachweis öffnen","warn");
     // Le prompt proposait « unleserlich / unvollständig » PRÉ-REMPLI : valider
     // sans lire accusait le déposant d'un défaut qu'on n'avait pas constaté.
     // C'est la faute du n°27, en plus discret. Le champ part vide, et il est
@@ -10950,7 +11025,11 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // Sakra NI équipe nommée (celles que la table montre depuis aujourd'hui,
   // parce que le Nachweis existe sans plan) n'a aucun destinataire : la
   // compter dans « N Erinnerung(en) » promettrait des lettres jamais écrites.
-  const anmahnen=async()=>{const off=rows.filter(r=>(!r.rec||r.rec.st==="abgelehnt")&&(r.sak||r.team.length));
+  // ÉCRITURE ⑥ — « Fehlende anmahnen ». Elle n'écrit pas `state:ln`, elle
+  // ENVOIE : des lettres parties d'une vue de lecture seraient des lettres
+  // que personne n'a décidé d'envoyer. La file du dossier porte le même geste.
+  const anmahnen=async()=>{if(nurLesen)return toast(tt(lesegrund(rows[0]||{})),"warn");
+    const off=rows.filter(r=>(!r.rec||r.rec.st==="abgelehnt")&&(r.sak||r.team.length));
     if(!off.length)return toast(tt("Nichts anzumahnen"),"warn");
     if(!await frage({titel:tt("Fehlende LN anmahnen?"),gefahr:false,
       text:`${off.length} ${tt("Erinnerung(en) gehen per App-Mitteilung an Sakra bzw. Team.")}`,
@@ -10981,13 +11060,19 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
       if(rec)verlauf.push({tag:w.tag,wi:i,bi,d,title,dd:dayDate(w.monday,d),rec});}});});
   // ohne LN / ohne RE (Woche) — direkt bearbeitbar
   const BD=week?blockDays(week):[];
-  const setFlag=(b,flag,val)=>updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});
+  // ÉCRITURE ⑦ — les deux hakens « LN setzen ✓ » et « RE setzen ✓ ». Elles
+  // touchent le PLAN, pas `state:ln` : le motif reste le même, et la ligne
+  // vient de `b.block`/`b.tag` (les `BD` ne portent ni `bi` ni `d`).
+  const setFlag=(b,flag,val)=>{if(nurLesenStop({bi:b&&b.block,d:b&&b.tag}))return;
+    updateWeek(wi,w=>{w.blocks[b.block].days[b.tag][flag]=val?"X":"";});};
   return(<div>
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button></div>
-      {seg==="woche"&&<button className="btn-dark" onClick={anmahnen}>{tt("⏰ Fehlende anmahnen")}</button>}
+      {/* BOUTON ① — il reste en place, grisé, et DIT pourquoi (S38). */}
+      {seg==="woche"&&<button className="btn-dark" onClick={anmahnen} disabled={nurLesen}
+        title={nurLesen?tt(lesegrund(rows[0]||{})):undefined}>{tt("⏰ Fehlende anmahnen")}</button>}
       {seg==="woche"&&<div className="conf-pill">{rows.filter(r=>r.rec&&(r.rec.st==="geprueft")).length}/{rows.length} {tt("geprüft")}</div>}
     </div>
     {seg==="woche"&&<>
@@ -11009,12 +11094,19 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <td className="fns">{r.rec?`${r.rec.wer||""} · ${r.rec.ts?new Date(r.rec.ts).toLocaleDateString(activeLocale()):""}`:"—"}</td>
           <td className="r" style={{whiteSpace:"nowrap"}}>
             {r.rec&&r.rec.fileId&&<button className="linkbtn" onClick={()=>download(r)}>⬇ {lnName(r.title,r.dd,r.rec.fname)}</button>}
+            {/* BOUTON ② — le <select> du statut. Grisé, il reste LISIBLE :
+                on voit encore ce que la ligne porte, on ne peut plus le
+                changer ici. */}
             {lnDarf&&
               <select className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
-                onChange={e=>setStatus(r,e.target.value)} title={tt("Status wählen")}>
+                onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):tt("Status wählen")}>
                 {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</select>}
+            {/* BOUTON ③ */}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
-              <button className="linkbtn" style={{marginLeft:4,color:C.green}} onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
+              <button className="linkbtn" style={{marginLeft:4,color:C.green}} disabled={nurLesen}
+                title={nurLesen?tt(lesegrund(r)):undefined}
+                onClick={()=>waErhalten(r)}>{tt("📱 per WhatsApp erhalten ✓")}</button>}
             {/* n°209 : UN VERROU MUET N EST PAS UN VERROU JUSTE.
                 `pruefen` et `ablehnen` portent tous deux la garde
                 `if(lnMustRead(r))return toast("Bitte zuerst den Nachweis
@@ -11028,10 +11120,20 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
             {/* 24.09.2026 : « ✓ geprüft » exige un statut RÉEL — sur un rec vide
                 (rien déposé, reprise d'un LN hors app) il n'y a rien à prüfen, et
                 sans fichier la garde « zuerst öffnen » ne mordait pas. */}
-            {r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
+            {/* BOUTON ④ — deux motifs possibles, et JAMAIS un motif vide :
+                la lecture seule d'abord (elle vaut pour toute la vue), la
+                pièce non ouverte ensuite. */}
+            {r.rec&&r.rec.st&&!["geprueft","excel","whatsapp"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>pruefen(r)}>{tt("✓ geprüft")}</button>}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&r.team.length>0&&
               <button className="linkbtn" style={{marginLeft:8}} onClick={()=>sakraMsg(r)}>📨 {r.sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
-            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={lnMustRead(r)} title={lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
+            {/* BOUTON ⑤ */}
+            {r.rec&&!["abgelehnt","excel"].includes(r.rec.st)&&<button className="linkbtn" style={{marginLeft:8,color:C.red}} disabled={nurLesen||lnMustRead(r)} title={nurLesen?tt(lesegrund(r)):(lnMustRead(r)?tt("Bitte zuerst den Nachweis öffnen"):undefined)} onClick={()=>ablehnen(r)}>{tt("ablehnen")}</button>}
+            {/* E3 · LE LIEN VERS LE DOSSIER. Il ne paraît QUE si l'hôte a
+                branché la porte (`onDossier`) : un lien qui ne mène nulle
+                part est pire qu'une absence de lien. */}
+            {typeof onDossier==="function"&&
+              <button className="linkbtn" style={{marginLeft:8}} data-anker="ln-klassisch-dossier"
+                onClick={()=>dossierOeffnen(r)}>{tt("Im Dossier öffnen")}</button>}
           </td></tr>))}
         </tbody></table></div>
       {!rows.length&&<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}
@@ -11044,13 +11146,19 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
         return(<div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}{sak?` · ⭐ ${sak.name}`:""}</span>
           {team.length>0&&<button className="linkbtn" onClick={()=>sakraAn(b.name,dayDate(week.monday,b.tag),team,sak?sak.name:"")}>📨 {sak?tt("Sakra anschreiben"):tt("Team anschreiben")}</button>}
-          <button className="linkbtn" onClick={()=>setFlag(b,"ln",true)}>{tt("LN setzen ✓")}</button></div>);})
+          {/* BOUTON ⑥ */}
+          <button className="linkbtn" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,"ln",true)}>{tt("LN setzen ✓")}</button></div>);})
         :<div className="okrow">{I.check}<span>{tt("Alle LN vollständig.")}</span></div>}</Sec>
     <Sec n="08" t="OHNE RE (RECHNUNGSFREIGABE) — DIREKT BEARBEITEN">
       {BD.filter(x=>!x.re).length?BD.filter(x=>!x.re).map((b,i)=>(
         <div key={i} className="drow"><span className="b w150">{b.name}</span><span>{tt(DAYS_S[b.tag])}</span>
           <span className="grow fns">{b.kunde}</span>
-          <button className="linkbtn" onClick={()=>setFlag(b,"re",true)}>{tt("RE setzen ✓")}</button></div>))
+          {/* BOUTON ⑦ */}
+          <button className="linkbtn" disabled={nurLesen}
+            title={nurLesen?tt(lesegrund({bi:b.block,d:b.tag})):undefined}
+            onClick={()=>setFlag(b,"re",true)}>{tt("RE setzen ✓")}</button></div>))
         :<div className="okrow">{I.check}<span>{tt("Alle RE gesetzt.")}</span></div>}</Sec>
     </div></>}
     {seg==="verlauf"&&<Sec n="⟲" t={`LN-VERLAUF — ALLE WOCHEN (${verlauf.length})`}>
@@ -11063,10 +11171,108 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
           <td className="r">{v.rec.fileId&&!v.rec.freigegeben&&<button className="linkbtn" onClick={async()=>{
             const f=await getFile(v.rec.fileId);if(!f)return toast(tt("Datei nicht gefunden"),"err");
             downloadDataUrl(lnName(v.title,v.dd,f.name),f.data);}}>{tt("⬇ herunterladen")}</button>}
-            {v.rec.freigegeben&&<span className="fns">{tt("Datei freigegeben")}</span>}</td></tr>))}
+            {v.rec.freigegeben&&<span className="fns">{tt("Datei freigegeben")}</span>}
+            {/* E3 · LE MÊME LIEN, DEPUIS LE VERLAUF. La ligne du Verlauf porte
+                sa PROPRE semaine (`v.tag`) : viser celle qui est affichée
+                ouvrirait le dossier d'un autre chantier. */}
+            {typeof onDossier==="function"&&
+              <button className="linkbtn" style={{marginLeft:8}} data-anker="ln-verlauf-dossier"
+                onClick={()=>onDossier(klassischNurLesen({weekTag:v.tag,bi:v.bi,d:v.d}).ziel)}>{tt("Im Dossier öffnen")}</button>}</td></tr>))}
         </tbody></table></div>:<Empty>{tt("Noch keine LN erfasst.")}</Empty>}
     </Sec>}
   </div>);
+}
+
+// ============================================================
+//  30.09.2026 · E3 (update 11, clause 219) — LE MONTAGE DU LN-DOSSIER.
+//
+//  POURQUOI UN COMPOSANT ET PAS UNE LIGNE DE JSX. Le dossier a besoin de
+//  DEUX lectures que l'hôte ne fait pas : le registre des factures
+//  (`rechnreg`, déjà en mémoire) et le sidecar des Zuordnungen confirmées
+//  (`rechnungRepository.list()`, qui porte le Leistungszeitraum de la
+//  facture). Une `useQuery` dans la coquille les chargerait pour TOUS les
+//  écrans ; ici, elle ne part que quand la vue `ln` est rendue.
+//
+//  LE RAPPROCHEMENT FACTURE, BRANCHÉ (point 3 de la mission). `rechnungAbgleich`
+//  (dossier.js l.490) attend une LISTE de `{nummer, anr, von|leistungVon,
+//  bis|leistungBis, betrag}` et dit « Rechnungsdaten nicht geladen — nicht
+//  gemessen » tant qu'elle n'est pas un tableau. On la lui donne :
+//    · le NUMÉRO, l'A-Nummer et le montant viennent du Rechnungsausgang
+//      (`rechnreg.rows`, format v1 : `nr`, `anr`, `eingNetto`) ;
+//    · le LEISTUNGSZEITRAUM vient du sidecar d'audit (`zr_von`/`zr_bis`,
+//      écrits par `rechnungRepository.bestaetigen` depuis le contrôle unique,
+//      Wortlaut §116) — le registre ne le porte pas.
+//
+//  « NICHT GEMESSEN » RESTE POSSIBLE, ET C'EST LE POINT. Le registre n'a été
+//  lu que s'il porte un `stand` (l'horodatage de son import, App.jsx l.13272)
+//  ou au moins une ligne. Sans cela on passe `null`, jamais `[]` : un tableau
+//  vide se lirait « aucune facture n'existe », et le dossier écrirait
+//  « Rechnung ausstehend, nicht 0 € » sur des chantiers entièrement facturés.
+//  Même règle pour le sidecar : tant que la requête n'a pas répondu, on ne
+//  prétend pas savoir.
+//
+//  LE DROIT SE JUGE À LA SESSION, PAS ICI. `lnDossierRepository` est gardé par
+//  `torWache("ln")`, qui lit `verlaufAkteur()` et `schreibRechteAktuell()` :
+//  lui passer une matrice en argument ferait croire qu'on la lui donne. On ne
+//  passe donc que ce que la porte ÉCRIT — l'acteur et son rôle, pour le
+//  Verlauf. `darfSchreiben` reste lu ici pour l'ÉCRAN (le bouton grisé et son
+//  motif), et c'est la même matrice, lue au même endroit que partout ailleurs.
+// ============================================================
+function LnDossierMontage({data,lnState,rechnreg,toast,drole,onKlassischOeffnen}){
+  // Les pièces réellement OUVERTES dans cette session. Le dossier compte
+  // dessus pour ne pas laisser décider sans avoir lu (`lnd-phase-setzen`
+  // reste grisé tant qu'il reste une pièce non ouverte).
+  const[gelesen,setGelesen]=useState(()=>new Set());
+  const zuordQ=useQuery({queryKey:["ln","rechnungzuordnung"],queryFn:()=>rechnungRepository.list()});
+  const rechnungen=useMemo(()=>{
+    const rows=(rechnreg&&Array.isArray(rechnreg.rows))?rechnreg.rows:null;
+    // Registre jamais importé ET vide : on ne sait pas, on le dit.
+    if(!rows||(!clean(rechnreg&&rechnreg.stand)&&!rows.length))return null;
+    // Le sidecar n'a pas répondu : la période de prestation de chaque facture
+    // est encore inconnue, donc le rapprochement le serait aussi.
+    if(zuordQ.isLoading||zuordQ.isError)return null;
+    const zu=zuordQ.data||{};
+    // `nr` → la période écrite à la confirmation. Une facture attribuée à
+    // plusieurs Kästen porte la MÊME période ; on garde la plus large plutôt
+    // que d'en inventer une moyenne.
+    const zrVonNr={},zrBisNr={};
+    Object.values(zu).forEach(z=>{if(!z)return;const n=clean(z.nr);if(!n)return;
+      const v=clean(z.zr_von),b=clean(z.zr_bis);
+      if(v&&(!zrVonNr[n]||v<zrVonNr[n]))zrVonNr[n]=v;
+      if(b&&(!zrBisNr[n]||b>zrBisNr[n]))zrBisNr[n]=b;});
+    return rows.filter(r=>r&&clean(r.nr)).map(r=>{const n=clean(r.nr);
+      // Le montant NET de l'encaissement quand il existe ; `null` sinon —
+      // `rechnungAbgleich` compte les inconnus à part et n'additionne pas
+      // un total qu'une seule ligne rendrait faux.
+      const betrag=[r.eingNetto,r.netto,r.brutto].find(x=>Number.isFinite(Number(x))&&clean(x)!=="");
+      return{nummer:n,anr:clean(r.anr),
+        von:zrVonNr[n]||null,bis:zrBisNr[n]||null,
+        betrag:betrag==null?null:Number(betrag)};});
+  },[rechnreg,zuordQ.isLoading,zuordQ.isError,zuordQ.data]);
+  const akteur=()=>{const a=verlaufAkteur();return (a&&a.name)||DROLE_LABEL[drole]||"LN-Management";};
+  return(<LnDossier
+    // `null` n'est pas `[]` : tant que le plan ou les Nachweise ne sont pas
+    // lus, l'écran écrit « noch nicht gemessen » au lieu d'une file vide.
+    weeks={(data&&Array.isArray(data.weeks))?data.weeks:null}
+    lnState={lnState||null}
+    rechnungen={rechnungen}
+    kunden={(data&&data.stammdaten&&data.stammdaten.kunden)||null}
+    stammdaten={(data&&data.stammdaten)||null}
+    // Le délai contractuel n'a AUCUNE source dans la maison : on ne le
+    // devine pas. Le dossier écrit « unbekannt » pour toutes ses échéances,
+    // et la question est posée à Wilfrid (rapport E3, point 5 de « offen »).
+    fristTage={null}
+    darfSchreiben={darfSchreiben("ln",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null)}
+    gelesen={gelesen}
+    // La pièce se charge par son `fileId` : `dateienVonRec` ne porte que
+    // l'identifiant, et `pdfAnsehen` veut les octets. C'est l'hôte qui sait
+    // ouvrir le magasin de fichiers.
+    dateiLaden={(d)=>getFile(d&&d.fileId)}
+    onDateiOeffnen={(d)=>{if(d&&d.fileId)setGelesen(s=>new Set(s).add(d.fileId));}}
+    onPhaseSetzen={(a)=>lnDossierRepository.phaseSetzen({...a,akteur:akteur(),rolle:drole})}
+    onPhaseZuruecknehmen={(a)=>lnDossierRepository.phaseZuruecknehmen({...a,akteur:akteur(),rolle:drole})}
+    onKlassischOeffnen={onKlassischOeffnen}
+    toast={toast}/>);
 }
 
 // ---------- SPEICHER — Übersicht & Freigeben (Dateien löschen, Nachweis-Metadaten bleiben) ----------
