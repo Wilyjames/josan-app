@@ -947,6 +947,12 @@ export const AKTION_LABEL = {
   zeitbefund_korrigiert: "Zeitbefund korrigiert",
   zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
+  // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
+  // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
+  // REFUSE le décompte (repository.js, `ABRECHNUNG_NACH_ABSCHLUSS`). Un
+  // libellé pour un geste impossible laisserait croire qu'il arrive.
+  zeitbefund_abgerechnet: "Stunden vom Lohn-Manager abgerechnet",
+  zeitbefund_abrechnung_zurueck: "Abrechnung der Stunden zurückgenommen",
   zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
   // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
   // Zeitbefund, et les trois chemins de retour que les portes doivent.

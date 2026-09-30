@@ -11846,4 +11846,97 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .mlv-paare{grid-template-columns:minmax(0,1fr)}
 }
 /* ---- fin ANKER-F1-MATERIALLAGE ---- */
+
+/* ===================================================================
+   == ANKER-E4-ABRECHNUNG == LA DOUBLE VALEUR DU LOHN-MANAGER (.ze-abr-*)
+   30.09.2026 — update 16 du concept, clauses 222 et 223 du Wortlaut,
+   clause 228 (rendu premium), posee sur les jetons de P0.
+
+   CE QUE CE BLOC HABILLE. La septieme colonne de la Zeiterfassung : ce
+   que le systeme propose, ce que le Lohn-Manager decompte, l ecart entre
+   les deux en minutes et en euros, le motif du terrain, et les trois
+   regards de la Geschaftsfuhrung, du Teamleiter et de l Administrator.
+
+   LA REGLE DE MISE EN PAGE, ET ELLE N EST PAS DECORATIVE. Les deux
+   valeurs sont COTE A COTE et de meme taille : c est la phrase de Wilfrid
+   (« il doitavoir ce que le systeme propose ET ce que lui il abrechnen »)
+   traduite en pixels. Mettre la proposition en petit, ou la cacher apres
+   un decompte, rendrait invisible l ecart dont il demande l explication.
+   Sous 430 px elles s empilent, la proposition d abord, dans le meme
+   ordre de lecture.
+
+   AUCUNE COULEUR EN DUR, aucun !important neuf : les etats passent par
+   les pastilles de la maison (.wchip green / amber / slate), et le
+   « pas mesure » par .ze-unbekannt, qui existe deja et qui s italise.
+
+   LES LARGEURS. Le bloc Z2 repartissait six colonnes en pour cent ; la
+   septieme les deborderait. Elles sont donc REPOSEES ici, toutes les
+   sept, plutot que retouchees une par une chez Z2 : une repartition qui
+   vit a deux endroits diverge au premier ajout. Le total fait 100.
+   =================================================================== */
+.ze-person{width:14%}
+.ze-plan{width:10%}
+.ze-ist{width:18%}
+.ze-abw{width:8%}
+.ze-abr{min-width:0;width:22%}
+.ze-praesenz{width:14%}
+.ze-durch{width:14%}
+
+.ze-abr-box{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* LES DEUX VALEURS, A EGALITE. Meme flex des deux cotes (1 1 0) : aucune
+   ne prend le pas sur l autre parce qu elle contient un mot de plus. */
+.ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
+.ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
+ flex:1 1 0;min-width:0}
+.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+/* L intitule d une valeur : discret, en capitales CSS et jamais dans le
+   texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
+.ze-abr-l{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+/* La provenance d une valeur, et la phrase qui dit que le systeme ne
+   savait rien : la meme voix basse, jamais un avertissement rouge. */
+.ze-abr-q{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+
+.ze-abr-diff{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-width:0;font-variant-numeric:tabular-nums}
+
+.ze-abr-grund{display:flex;flex-direction:column;gap:2px;min-width:0;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein);
+ line-height:var(--lh-text)}
+.ze-abr-text{overflow-wrap:break-word;max-width:var(--lese)}
+.ze-abr-beleg{font-size:var(--t-mikro);color:var(--tx-muted);
+ overflow-wrap:break-word}
+
+/* LES TROIS REGARDS SUR UNE LIGNE. Ils ne bloquent rien : ce sont des
+   pastilles d etat, pas des boutons — et le bouton, lui, est a cote et
+   porte son propre mot. */
+.ze-abr-blick{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-width:0}
+
+.ze-abr-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+/* Le champ patient occupe toute la largeur du formulaire, son refus
+   compris : un motif coupe en deux mots ne se lit pas. */
+.ze-abr-form .gf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ze-abr-form .gf>input,.ze-abr-form .gf>textarea{width:100%;min-width:0;
+ min-height:var(--tap)}
+.ze-abr-form .gf>textarea{min-height:calc(var(--tap) * 2);resize:vertical}
+.ze-abr-tat{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+
+/* -- LE TELEPHONE GARDE LE DERNIER MOT : la media query en FIN de bloc. -- */
+@media(max-width:430px){
+ /* UNE COLONNE. Les sept largeurs retombent a auto comme chez Z2, et les
+    deux valeurs s empilent : la proposition d abord, le decompte dessous,
+    dans l ordre ou l oeil doit les comparer. */
+ .ze-person,.ze-plan,.ze-ist,.ze-abw,.ze-abr,.ze-praesenz,.ze-durch{width:auto}
+ .ze-abr-paar{flex-direction:column;gap:var(--sp-2)}
+ .ze-abr-vor,.ze-abr-end{flex:1 1 100%}
+ /* CIBLES AU POUCE : chaque bouton de la case prend la ligne entiere. */
+ .ze-abr-tat>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
+ .ze-abr-blick{gap:var(--sp-1)}
+}
+/* ---- fin ANKER-E4-ABRECHNUNG ---- */
 `;

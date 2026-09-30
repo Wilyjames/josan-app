@@ -305,6 +305,28 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     text: "Aufgabe blockiert",
     ursache: "Die Aufgabe ist blockiert — der Grund wartet auf eine Entscheidung.",
   },
+
+  // ——— 30.09.2026 · UPDATE 16 (clauses 222 et 223) : l'écart du décompte ———
+  {
+    // « il doit pouvoir s expliquer sous l oeil attentif du geschaftfuhrer ,
+    // teamleiter et l admin » (222). L'entrée n'est PAS un reproche et ne
+    // bloque rien : le concept le dit en toutes lettres, « ce regard ne bloque
+    // pas la paie, il la rend visible ». Elle est donc `orange` et pas `rot`,
+    // et elle se ferme quand les TROIS ont marqué « gesehen », pas un de moins.
+    //
+    // LE `ziel` EST `durchfuehrung`, ET C'EST MESURÉ. L'écran du décompte est
+    // la Zeiterfassung, montée sous cette vue ; et c'est la seule des vues de
+    // la paie que les TROIS profils atteignent (`DISPO_ALLOW`, roles.js :
+    // `lohn` et `lohnmonat` manquent au Teamleiter). Une entrée posée sur
+    // `lohn` aurait disparu de la file du Teamleiter sans un mot — et la
+    // clause 222 le nomme explicitement parmi les trois regards.
+    regel: "lohn_abrechnung_ungesehen", herkunft: "update-16",
+    quellen: ["lohnAbrechnungUngesehen"],
+    schwere: "orange", ic: "💶", impakt: "geld", schicht: "befund",
+    ziel: "durchfuehrung", besitzer: "chefin",
+    text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
+    ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on
