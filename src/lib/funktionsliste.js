@@ -212,8 +212,14 @@ function scheinBeleg(qualis, ma, code) {
     .filter((q) => q && ((id && q.maId === id) || (nameId && q.maId === nameId)));
   const passt = meine.filter((q) => noetig.some((n) => String(q.name || "").toUpperCase().includes(n)));
   if (!passt.length) return null;
-  const ohneAblauf = passt.some((q) => !clean(q.ablauf));
-  if (ohneAblauf) return { name: clean(passt[0].name), ablauf: null };
+  // LE TITRE SANS DATE DE FIN EST CELUI QU'ON NOMME — pas le premier venu.
+  // 30.09.2026 : la version d'avant testait `some()` puis nommait `passt[0]`.
+  // Deux titres valables dont SEUL LE SECOND est sans date rendaient
+  // « Schein „<le premier>“ ohne Ablaufdatum » : la phrase niait la date que
+  // ce titre-là porte. Une preuve qui nomme la mauvaise pièce est pire que
+  // pas de preuve — c'est elle qu'on ira vérifier au classeur.
+  const unbefristet = passt.find((q) => !clean(q.ablauf));
+  if (unbefristet) return { name: clean(unbefristet.name), ablauf: null };
   let spaet = passt[0];
   for (const q of passt) if (String(q.ablauf) > String(spaet.ablauf)) spaet = q;
   return { name: clean(spaet.name), ablauf: clean(spaet.ablauf) };

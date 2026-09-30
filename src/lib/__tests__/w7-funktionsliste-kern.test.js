@@ -327,6 +327,37 @@ describe("⑤ la liste entière — la réponse à la clause 259", () => {
     expect(zeile(beides, "Süd Carla").vorgeschlagen.filter((v) => v.code === "100 SI").length).toBe(1);
   });
 
+  it("le titre SANS date de fin est celui qu'on nomme — pas le premier de la pile", () => {
+    // Défaut trouvé le 30.09 en relisant `scheinBeleg` : `some()` décidait,
+    // `passt[0]` était nommé. Deux titres valables dont seul le SECOND est
+    // sans date faisaient dire « Schein „<le premier>“ ohne Ablaufdatum » —
+    // la phrase niait la date que ce titre-là porte, et c'est cette pièce-là
+    // qu'on serait allé vérifier au classeur.
+    const r = bauen({
+      qualis: [
+        { maId: "MA-4", name: "SIPO-Schein befristet (Muster)", ablauf: "2030-01-01" },
+        { maId: "MA-4", name: "SIPO-Schein unbefristet (Muster)", ablauf: "" },
+      ],
+      wochen: [],
+    });
+    const v = vorschlag(zeile(r, "West Dorin"), "100 SI");
+    expect(v.belegDaten.ablauf).toBe(null);
+    expect(v.belegDaten.scheinName).toBe("SIPO-Schein unbefristet (Muster)");
+    expect(v.beleg).toBe("Schein „SIPO-Schein unbefristet (Muster)“ ohne Ablaufdatum");
+  });
+
+  it("entre deux titres datés, c'est le PLUS LOINTAIN qui parle", () => {
+    const r = bauen({
+      qualis: [
+        { maId: "MA-4", name: "SIPO-Schein alt (Muster)", ablauf: "2028-01-01" },
+        { maId: "MA-4", name: "SIPO-Schein neu (Muster)", ablauf: "2031-06-30" },
+      ],
+      wochen: [],
+    });
+    const v = vorschlag(zeile(r, "West Dorin"), "100 SI");
+    expect(v.belegDaten).toEqual({ scheinName: "SIPO-Schein neu (Muster)", ablauf: "2031-06-30" });
+  });
+
   it("le filtre de l'écran ne propose que les fonctions que CETTE maison emploie", () => {
     expect(liste.funktionen).toEqual(["100 SI", "150 SA", "175 SA W", "250 BE", "325 BÜP"]);
     // l'ordre est celui des codes, pas celui de l'alphabet
@@ -457,6 +488,52 @@ describe("⑨ la preuve recomposée dans la langue du lecteur (mesure de K-1676)
       .toBe("2 Schichten in dieser Funktion");
     expect(QUELLE_LABEL.schein).toBe("Schein");
     expect(Object.keys(QUELLE_LABEL).sort()).toEqual([...QUELLEN].sort());
+  });
+});
+
+// ============================================================
+//  LA LIMITE, MESURÉE PLUTÔT QUE TUE. Un Einsatz ne porte que le NOM tel
+//  qu'il est écrit dans la cellule (`weekEinsaetze` : `name = abgerechnet ||
+//  gemeldet`), et pour un HOMONYME la cellule porte la forme décorée que
+//  `namensListe` pose (« Thomas Müller · Hamburg »). Le rapprochement par nom
+//  plié ne la retrouve donc pas — et il ne doit SURTOUT pas la retrouver en
+//  coupant le discriminant : les Schichten de l'un iraient à l'autre, ce qui
+//  est le défaut n°152 remis en place. Le silence est ici la bonne réponse ;
+//  ce banc l'inscrit pour que personne ne le « corrige » à l'envers.
+// ============================================================
+describe("⑨bis les homonymes : un silence assumé, jamais une attribution devinée", () => {
+  const SD_H = {
+    mitarbeiter: [
+      { id: "MA-H1", name: "Gleich Namensgleich" },
+      { id: "MA-H2", name: "Gleich Namensgleich" },
+    ],
+  };
+  // La cellule du plan porte la forme DÉCORÉE pour un homonyme.
+  const W = woche("KW37", "2026-09-07", [
+    { name: "Gleich Namensgleich · Hansestadt", funktion: "100 SI", tage: [0, 1] },
+  ]);
+
+  it("la Schicht d'un homonyme décoré ne remonte à PERSONNE — et surtout pas aux deux", () => {
+    const r = funktionslisteBauen({ sd: SD_H, wochen: [W], qualis: [], heute: HEUTE });
+    expect(r.zeilen.length).toBe(2);
+    for (const z of r.zeilen) {
+      expect(z.vorgeschlagen, "une Schicht a été attribuée à un homonyme").toEqual([]);
+      expect(z.ohneHinweis).toBe(true);
+    }
+    // Le compte du plan l'a bien vue — c'est le RAPPROCHEMENT qui se tait.
+    expect(schichtenZaehlen([W], HEUTE).get("gleich namensgleich · hansestadt")
+      .get("100 SI").vergangen).toBe(2);
+  });
+
+  it("un nom SANS homonyme, écrit nu dans la cellule, remonte normalement", () => {
+    const nu = woche("KW37", "2026-09-07", [
+      { name: "Gleich Namensgleich", funktion: "100 SI", tage: [0, 1] },
+    ]);
+    const r = funktionslisteBauen({ sd: SD_H, wochen: [nu], qualis: [], heute: HEUTE });
+    // Les deux fiches portent le MÊME nom : la preuve va aux deux, et c'est
+    // exact — le plan, lui, n'a pas dit laquelle. Rien n'est écrit sans le
+    // bouton, et la ligne montre la preuve telle qu'elle est.
+    expect(r.zeilen.every((z) => vorschlag(z, "100 SI").quelle === "schicht")).toBe(true);
   });
 });
 
