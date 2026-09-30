@@ -5962,3 +5962,64 @@ doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronolo
    doit apprendre à prévoir et à proposer, domaine par domaine, et la règle
    qui ne change pas : elle propose et prévient, l'humain décide, rien n'est
    inventé.]
+
+« voici ce a quoi il faut achten pour le module unterkunft ..le module unterkunft doit etre egalement lier au carburant....voici les anforderungen de la chefin.. » (30.09.2026, au soir, Wilfrid, CEO, transmettant le message de la Chefin, cité ci-dessous tel quel) « bearbeiten bien ca avec opus 5.5 » (même soir, Wilfrid)
+
+« Bonsoir à tout le monde,
+
+j’aimerais attirer votre attention sur l’histoire du Tankgeld.
+
+Les amis, nous ne sommes pas des automates. Ce matin encore, quand le père parlait, ce sont justement des choses comme ça sur lesquelles on attirait l’attention de chacun.
+
+Si vous voyez qu’on a planifié quelqu’un et qu’il vous demande déjà pour le Tank : 2 jours 150 €, 3 jours 200 ou 250 €, 4 jours 350 €, ça doit attirer votre attention. Les amis, ça doit attirer l’attention.
+
+Au lieu de se mettre à dépenser 400 ou 500 € de Tank pour un Mitarbeiter en une semaine, il vaut mieux regarder s’il ne serait pas plus intéressant de lui prendre une Unterkunft dans le coin.
+
+Peut-être qu’on peut payer une Unterkunft pour la semaine pour moins cher. On peut peut-être avoir la chance de trouver, par exemple, une Unterkunft pour 5 jours à 250 €.
+
+Dans ce cas-là, on donne à la personne le Tank pour faire une fois l’aller et une fois le retour. Ça permet à la personne de moins conduire et également de pouvoir se reposer.
+
+Au lieu de payer 500 € de Tank en une semaine à un Mitarbeiter qui doit faire tous les jours la route aller-retour.
+
+Ce n’est pas toujours à moi de faire cette réflexion.
+
+Avant de faire le Plan, on doit regarder : celui-ci habite où ? La Baustelle est où ?
+
+D’accord, pour aller à la Baustelle, il a besoin d’un trajet à l’aller et d’un trajet au retour. Ça va représenter telle ou telle somme.
+
+Ensuite, il faut se demander : est-ce que ça vaut vraiment la peine de lui donner le Tank pour faire cette route tous les jours, ou est-ce qu’il vaut mieux lui prendre une Unterkunft et lui donner seulement le Tank pour l’aller au début et le retour à la fin ?
+
+Ce contrôle doit être fait avant de se mettre à überweisen de l’argent aux gens à tort et à travers.
+
+Et il faut également permettre à nos Mitarbeiter de se reposer.
+
+Un Mitarbeiter ne peut pas conduire du lundi au dimanche, chaque jour, avec un trajet aller et un trajet retour.
+
+Ce n’est pas bénéfique pour la société, et ce n’est pas bon non plus pour le Mitarbeiter.
+
+Et cette réflexion-là, quelqu’un d’autre doit aussi pouvoir la faire. Ce n’est pas toujours à moi de devoir regarder ce genre de choses.
+
+Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses. » (la Chefin, message transmis par Wilfrid le 30.09.2026)
+
+[→ (269) LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE
+   TANKGELD D'UN TRAJET QUOTIDIEN, ON COMPARE AVEC UNE UNTERKUNFT SUR PLACE.
+   ① L'ALERTE. Quand un Mitarbeiter planifié demande du Tank sur plusieurs
+   jours (les exemples de la Chefin : 2 jours 150 €, 3 jours 200 ou 250 €,
+   4 jours 350 €), cela doit attirer l'attention : l'app le signale d'elle-même,
+   avec le montant de la semaine, au lieu de laisser 400 ou 500 € de Tank
+   partir en une semaine pour un seul Mitarbeiter. ② LA COMPARAISON, dans les
+   termes de la Chefin : le Tank de tous les jours (aller et retour chaque
+   jour) contre une Unterkunft « dans le coin » PLUS le Tank d'un seul aller
+   au début et d'un seul retour à la fin (exemple : une Unterkunft pour 5
+   jours à 250 €). L'app dit à partir de quel prix une Unterkunft devient plus
+   intéressante. ③ LE MOMENT. Ce regard se fait AVANT le Plan (où habite-t-il ?
+   où est la Baustelle ? combien coûte l'aller et le retour ?) et, au plus
+   tard, AVANT d'überweisen : le contrôle est fait avant que l'argent parte,
+   pas après. ④ LE REPOS. Un Mitarbeiter ne conduit pas du lundi au dimanche,
+   chaque jour, aller et retour : l'app le signale comme une raison en soi,
+   pas seulement comme une question d'argent (ni bon pour la société, ni bon
+   pour le Mitarbeiter). ⑤ PAS SEULEMENT LA CHEFIN. Cette réflexion, quelqu'un
+   d'autre doit aussi pouvoir la faire : le Kraftstoff-Manager qui libère le
+   montant et la Dispo qui planifie la voient, chacun à son geste. La règle
+   de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
+   l'humain décide et son choix se trace.]
