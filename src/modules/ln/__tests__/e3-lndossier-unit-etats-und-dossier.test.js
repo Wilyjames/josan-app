@@ -43,14 +43,24 @@ import { mapStatus, lnKey } from "../logic.js";
 const leererTag = () => ({ uhrzeit: "", kunde: "", anr: "", status: "", ln: "", re: "", pers: [] });
 function tag(o) { return { ...leererTag(), ...o }; }
 
+/** L'équipe se range dans `block.pers[i].perDay[d]`, PAS dans `days[d].pers` :
+ *  c'est la forme que `weekEinsaetze` sait lire, et c'est elle que le premier
+ *  jet du dossier lisait de travers (destinataire toujours absent, sans qu'un
+ *  seul cas rougisse). Le monde de ce banc porte donc la vraie forme. */
+const equipe = (nom, funktion) => [{
+  perDay: Array.from({ length: 7 }, (_, d) => ({
+    funktion: d < 4 ? funktion : "", gemeldet: d < 4 ? nom : "", abgerechnet: "", auto: "",
+  })),
+}];
+
 const WOCHE = {
   tag: "28.09-04.10.26",
   monday: "2026-09-28",
   blocks: [
     { titles: ["Probebau Nord", "Probebau Nord", "Probebau Nord", "Probebau Nord", "", "", ""],
+      pers: equipe("Probe Sakra", "150 SA"),
       days: [
-        tag({ uhrzeit: "06:00-14:00", kunde: "Musterbahn AG", anr: "A-9001",
-          pers: [{ name: "Probe Sakra" }] }),
+        tag({ uhrzeit: "06:00-14:00", kunde: "Musterbahn AG", anr: "A-9001" }),
         tag({ uhrzeit: "06:00-14:00", kunde: "Musterbahn AG", anr: "A-9001" }),
         tag({ uhrzeit: "06:00-14:00", kunde: "Musterbahn AG", anr: "A-9001" }),
         tag({ uhrzeit: "06:00-14:00", kunde: "Musterbahn AG", anr: "A-9001" }),
@@ -303,7 +313,25 @@ describe("E3 ⑦ · aucune valeur inventée : null n'est pas [], et l'inconnu se
     expect(r.hinweis).toContain("unbekannt");
   });
 
-  it("sans destinataire nommé, `empfaenger` vaut null — et la checklist ne l'invente pas", () => {
+  it("le destinataire est LE SAKRA du plan, lu là où les noms vivent vraiment", () => {
+    // `block.pers[i].perDay[d].gemeldet`, et non `days[d].pers` : un premier
+    // jet lisait la mauvaise adresse et rendait TOUJOURS « aucun
+    // destinataire » — un inconnu fabriqué, sans qu'un cas rougisse.
+    const d = lnDossier(WOCHE, 0, {});
+    expect(d.empfaenger).toBeTruthy();
+    expect(d.empfaenger.name).toBe("Probe Sakra");
+    expect(d.empfaenger.istSakra).toBe(true);
+  });
+
+  it("le courriel vient des Stammdaten quand ils sont là, et reste vide sinon", () => {
+    const ohne = lnDossier(WOCHE, 0, {});
+    expect(ohne.empfaenger.mail).toBe("");
+    const mit = lnDossier(WOCHE, 0, {}, { stammdaten: { mitarbeiter: [
+      { name: "Probe Sakra", email: "probe@example.invalid", tel: "0000" }] } });
+    expect(mit.empfaenger.mail).toBe("probe@example.invalid");
+  });
+
+  it("sans personne au plan, `empfaenger` vaut null — et la checklist ne l'invente pas", () => {
     const d = lnDossier(WOCHE, 1, {});
     expect(d.empfaenger).toBe(null);
   });

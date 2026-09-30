@@ -36,6 +36,8 @@
 // ============================================================
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { isSakraFn } from "../../lib/lohn.js";
 import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
 // `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
 // propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
@@ -391,24 +393,35 @@ export function fristVon(zeitraum, fristTage) {
   return { iso: isoDay(f), label: datumDeutsch(isoDay(f)), tage: n };
 }
 
-/** Le destinataire : le Sakra de la Baustelle, ou la responsabilité nommée.
- *  Ni l'un ni l'autre → `null`, et le refus de l'écran le dira. */
+/**
+ *  Le destinataire : le Sakra de la Baustelle, ou à défaut la première
+ *  personne du plan. Ni l'un ni l'autre → `null`, et le refus de l'écran le
+ *  dira (« kein Sakra, keine benannte Verantwortung »).
+ *
+ *  LES NOMS NE VIVENT PAS DANS `days[d].pers`. La semaine legacy les range
+ *  dans `block.pers[i].perDay[d].gemeldet` — un premier jet lisait la
+ *  mauvaise adresse et rendait donc TOUJOURS « aucun destinataire », sans que
+ *  rien ne rougisse : un inconnu fabriqué, exactement ce que ce module
+ *  interdit. On passe par `weekEinsaetze`, la même porte que
+ *  `lnManagementListe` : une seule lecture du plan pour toute la maison.
+ */
 function empfaengerDesDossiers(week, bi, stammdaten) {
-  const b = (week && week.blocks && week.blocks[bi]) || null;
-  if (!b) return null;
-  const namen = [];
-  for (let d = 0; d < 7; d += 1) {
-    const P = (b.days && b.days[d] && b.days[d].pers) || [];
-    for (const p of (Array.isArray(P) ? P : [])) {
-      const n = clean(p && p.name);
-      if (n && !namen.includes(n)) namen.push(n);
-    }
-  }
-  if (!namen.length) return null;
+  if (!week || !week.blocks || !week.blocks[bi]) return null;
+  let team;
+  try { team = weekEinsaetze(week).filter((e) => e && e.block === bi); }
+  catch { return null; }
+  if (!team || !team.length) return null;
+  const sak = team.find((e) => isSakraFn(e && e.funktion)) || team[0];
+  const name = clean(sak && sak.name);
+  if (!name) return null;
   const sd = stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : [];
-  const treffer = sd.find((m) => m && namen.includes(clean(m.name))) || null;
-  return { name: namen[0], mail: (treffer && clean(treffer.email)) || "",
-    tel: (treffer && clean(treffer.tel)) || "" };
+  const treffer = sd.find((m) => m && clean(m.name) === name) || null;
+  return {
+    name,
+    istSakra: isSakraFn(sak && sak.funktion),
+    mail: (treffer && clean(treffer.email)) || "",
+    tel: (treffer && clean(treffer.tel)) || (sak && clean(sak.tel)) || "",
+  };
 }
 
 // ------------------------------------------------------------
