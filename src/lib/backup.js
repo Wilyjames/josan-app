@@ -166,6 +166,13 @@ export const ZUSATZ_BACKUP_KEYS = [
   // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
   // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
   "state:dokumente",
+  // 30.09.2026 — Wortlaut 266 (L3) : LA CLÔTURE DOCUMENTAIRE D'UNE SEMAINE
+  // (`modules/ln/postfachRepository.js`). Une décision datée, signée et
+  // motivée, avec ses exceptions nommées ; la perdre, ce serait perdre la
+  // preuve qu'une semaine a été examinée et ce qu'on a accepté d'y laisser
+  // ouvert. Elle se sauvegarde, et la sortie d'usine la vide : c'est de la
+  // saisie, comme les documents juste au-dessus.
+  "state:ln_postfach",
   // 30.09.2026 — phases E et F (clause 219) : les Konditionen datées du Lohn
   // (E2, update 10) et les sept paramètres de la décision de logement (F2,
   // clause 224) sont des RÉGLAGES de la maison : ils se sauvegardent et
@@ -452,6 +459,10 @@ const RESET_DEFAULTS = {
   "state:hinweise": {}, "state:ist": {},
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
+  // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,
+  // et elle est VIDE. « Aucune semaine n'a été close » est un fait ; `null`
+  // aurait été un inconnu, et la lecture s'en serait défendue toute seule.
+  "state:ln_postfach": { kwAbschluesse: [] },
   "state:msgs": [], "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
   "state:notifstatus": {}, "state:planungsfaelle": [], "state:psaq": {}, "state:qualis": [],
   "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {},

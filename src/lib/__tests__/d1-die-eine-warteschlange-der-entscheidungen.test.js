@@ -101,6 +101,18 @@ function weltAC23(zusatz = {}) {
     // rendrait « nicht gemessen » et le banc du tri le dirait aussitôt. Une
     // liste vide EST une réponse : personne n'a décompté d'heures.
     lohnAbrechnungUngesehen: [],
+    // 30.09.2026 · Wortlaut 266 (L3) — LES SIX SOURCES DU
+    // LEISTUNGSNACHWEIS-POSTFACH. Même raison que la seizième ci-dessus : un
+    // monde entièrement mesuré doit répondre à TOUTES les sources, et une
+    // liste vide est une réponse. `lnLeistungOhneNachweis` est la source
+    // PRÉCISE de `ln_fehlt` (par `sid`, depuis le radar de couverture) ; elle
+    // passe devant `lnFehlt`, qui reste le repli quand le radar n'est pas lu.
+    lnLeistungOhneNachweis: [],
+    lnScanOhneZuordnung: [],
+    lnFreigabeOhneEmpfaenger: [],
+    lnUnterschriftFehlt: [],
+    lnRuecklaufZuPruefen: [],
+    lnZuordnungAbweichung: [],
     akten: [],
     ...zusatz,
   };
@@ -118,12 +130,29 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // regards n'ont pas encore vu. Le compte reste exact, il a simplement
   // changé de valeur — et le code nouveau est nommé ici pour qu'une seizième
   // règle arrivée par accident rougisse toujours.
-  it("seize règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(16);
+  // 30.09.2026 · L3 (Wortlaut 266) — VINGT ET UNE. Le
+  // Leistungsnachweis-Postfach ajoute CINQ règles, et pas une de plus : la
+  // sixième situation de son §8 (« prestation confirmée sans LN ») n'ouvre
+  // aucune règle, elle entre comme SOURCE de `ln_fehlt`. Le compte reste
+  // exact et fermé ; ce qui change, c'est sa valeur, et chaque règle neuve
+  // doit DIRE d'où elle vient, sinon ce banc rougit.
+  it("vingt et une règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(21);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(16);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(21);
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
+    // Les cinq du Postfach, nommées une par une : une sixième arrivée par
+    // accident ne passerait pas.
+    const postfach = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-266");
+    expect(postfach.map((r) => r.regel).sort()).toEqual([
+      "ln_freigabe_ohne_empfaenger", "ln_ruecklauf_zu_pruefen",
+      "ln_scan_ohne_zuordnung", "ln_unterschrift_fehlt", "ln_zuordnung_abweichung",
+    ]);
+    // Et la sixième situation du §8 n'a PAS ouvert de règle : elle est une
+    // source de `ln_fehlt`, la plus précise, en tête.
+    expect(regelVon("ln_fehlt").quellen)
+      .toEqual(["lnLeistungOhneNachweis", "lnFehlt"]);
   });
 
   it("les huit sortes d'`eskalationen` sont toutes reprises, avec leur écran cible", () => {
@@ -165,10 +194,20 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     expect(LUECKEN.length).toBe(8);
     for (const c of LUECKEN) expect(regelVon(c), `la règle ${c} manque`).toBeTruthy();
     // « LN à signer ou en retard (existe déjà : une seule règle, pas deux) » :
-    // les deux entrées du LN sont celles d'`eskalationen`, et il n'en naît pas
-    // une troisième.
+    // les deux entrées du §7.3 sont celles d'`eskalationen`, et il n'en naît
+    // pas une troisième DE CE CÔTÉ-LÀ.
+    //
+    // 30.09.2026 · L3 (Wortlaut 266) — LA GARDE NE FAIBLIT PAS, ELLE SE
+    // DÉCOUPE. Les règles qui visent l'écran « ln » viennent désormais de
+    // DEUX concepts : les deux du §7.3, et les cinq du
+    // Leistungsnachweis-Postfach. Ce banc les sépare par leur PROVENANCE
+    // déclarée au lieu de les compter en bloc : une règle du §7.3 ajoutée en
+    // douce rougit toujours ici, et une règle du Postfach qui oublierait de
+    // dire d'où elle vient rougit aussi.
     const lnRegeln = ENTSCHEIDUNG_REGELN.filter((r) => r.ziel === "ln");
-    expect(lnRegeln.map((r) => r.regel).sort()).toEqual(["ln_abgelehnt", "ln_fehlt"]);
+    expect(lnRegeln.filter((r) => r.herkunft !== "wortlaut-266").map((r) => r.regel).sort())
+      .toEqual(["ln_abgelehnt", "ln_fehlt"]);
+    expect(lnRegeln.filter((r) => r.herkunft === "wortlaut-266")).toHaveLength(5);
   });
 
   it("aucune phrase ne porte un nombre ni un nom — sinon elle n'est plus une clé", () => {
@@ -215,9 +254,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend SEIZE « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT ET UNE « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(16);
+    expect(f.length).toBe(21);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

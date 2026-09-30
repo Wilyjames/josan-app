@@ -209,6 +209,14 @@ export const DOKUMENT_REFUS = {
     "Ohne Kalenderwoche wird nichts abgeschlossen.",
   deckung_offen:
     "Diese Woche lässt sich nicht abschließen: es bleiben Erwartungen offen, die keine genannte Ausnahme deckt.",
+  deckung_nicht_gemessen:
+    "Die Deckung dieser Woche ist nicht gemessen — ohne Messung wird nichts abgeschlossen.",
+  ausnahme_ohne_grund:
+    "Eine Ausnahme ohne genannten Grund ist keine Ausnahme.",
+  woche_nicht_abgeschlossen:
+    "Diese Woche ist nicht abgeschlossen — es gibt nichts wieder zu öffnen.",
+  woche_schon_abgeschlossen:
+    "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.",
 };
 
 // ------------------------------------------------------------

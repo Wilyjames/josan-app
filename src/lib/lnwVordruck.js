@@ -255,11 +255,30 @@ export const INFRAGO_UNTERSCHRIFTEN = [
  *  que `normDokument` garde sous `vorlage`, et par lui que `gabarite.js`
  *  reconstruit la feuille. Le composer ailleurs en ferait une seconde règle. */
 export const LNW_VORLAGE_ID = (typ) => `LNW-${txt(typ).toUpperCase()}`;
+/** Les trois vordrucks de la maison, dans l'ordre où la maison les nomme. */
+export const LNW_TYPEN = Object.freeze([LNW_INFRAGO, LNW_FWD, LNW_FSG]);
 export const LNW_VORLAGEN = Object.freeze([LNW_FWD, LNW_FSG, LNW_INFRAGO].map(LNW_VORLAGE_ID));
+/** 30.09.2026 · L3 (Wortlaut 266, §2 point 2 et §4) — LE PAPIER-LN DONT LE
+ *  MODÈLE N'EST PAS ENCORE IDENTIFIÉ. « Un Papier-LN dont le modèle n'est pas
+ *  identifié reste modèle inconnu jusqu'à confirmation. » Il lui faut pourtant
+ *  un `vorlage` : un document sans modèle n'entre pas dans `state:dokumente`.
+ *  Celui-ci dit exactement ce qu'il est, et il ne prétend à AUCUN vordruck :
+ *  `istLnwVorlage` le refuse, donc ni `korrigieren` ni `anManagerZurueck` ne
+ *  s'y appliquent, et `gabaritFuerDokument` ne lui fabrique pas de feuille.
+ *  Le jour où quelqu'un confirme le modèle, la Zuordnung pose le vrai. */
+export const LNW_PAPIER_VORLAGE = "LNW-PAPIER";
 /** Ce document est-il un Leistungsnachweis ? La question que la correction du
  *  manager (Wortlaut 263 ②) et le retour au manager (263 ⑥) posent avant
  *  d'agir : ni la Checkliste ni la Kontrolle ne reviennent au LN-Manager. */
 export const istLnwVorlage = (v) => LNW_VORLAGEN.includes(txt(v));
+/** Ce document est-il un Leistungsnachweis AU SENS DU POSTFACH (Wortlaut
+ *  266) ? Plus large que `istLnwVorlage` d'UN cas, et d'un seul : le
+ *  Papier-LN dont le modèle n'est pas encore identifié. Il se range, il se
+ *  trie, il se contrôle ; il ne se corrige pas dans l'app et ne s'imprime
+ *  pas, parce qu'il n'a pas de vordruck. Les deux questions restent donc
+ *  SÉPARÉES, et aucune des deux ne s'élargit à la place de l'autre. */
+export const istLeistungsnachweisVorlage = (v) =>
+  istLnwVorlage(v) || txt(v) === LNW_PAPIER_VORLAGE;
 
 /** LES DEUX LÉGENDES, telles qu'elles s'impriment au pied de leur formulaire.
  *  Elles ne sont pas décoratives : `lib/kunden.js#ROLLEN_MAPPING` s'y adosse,
