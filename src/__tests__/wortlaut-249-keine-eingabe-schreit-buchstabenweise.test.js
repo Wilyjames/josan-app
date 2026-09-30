@@ -53,24 +53,29 @@ const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "..", "..");
 
 // ------------------------------------------------------------
-//  LA LISTE BLANCHE — NOMMÉE, DATÉE, MOTIVÉE.
+//  LA LISTE BLANCHE — VIDE DEPUIS LE 30.09.2026.
 //
-//  `src/legacy/App.jsx` est le monolithe réservé aux intégrateurs : la mission
-//  W6 n'y touche pas d'une ligne. Les saisies ci-dessous y crient encore, et
-//  leur remplacement EXACT est écrit dans le rapport W6 (§3, « la liste
-//  App.jsx »). Chaque entrée porte la porte fautive et la raison de l'attente.
+//  Elle a existé, et elle disait vrai : le 30.09 au matin, dix-sept saisies
+//  de `src/legacy/App.jsx` criaient encore, chacune nommée ici avec sa porte
+//  et sa raison, parce que W6 ne touche pas au monolithe réservé aux
+//  intégrateurs. W5 a posé les dix-sept remplacements du rapport W6 (§3) :
+//    · cinq par `NamensWahl` (clause 241 ③) — « gemeldet als », « abgerechnet
+//      als », Kunde, Material, Einheit : la cellule ne reçoit plus que des
+//      valeurs RÉSOLUES, le refus vit SOUS le champ ;
+//    · douze par `GeduldigesFeld` (clause 249) — l'adresse du chantier, les
+//      sept champs du jour, les trois nombres du matériel, « Urlaub/J. ».
+//  Les portes n'ont pas faibli : `monatSperrt`, `matSperrt` et `upd` refusent
+//  exactement ce qu'elles refusaient. Ce sont leurs JUMELLES PURES
+//  (`monatUrteil`, `matUrteil`, `zahlUrteil`) que les champs interrogent —
+//  même condition, sans le toast, et au commit seulement.
 //
-//  CETTE LISTE NE GRANDIT PAS. Une entrée neuve exige la même chose qu'ici :
-//  un fichier, une porte, une raison écrite. Aucun module et aucun composant
-//  n'y a sa place — hors d'App.jsx, un champ qui crie se corrige.
+//  LE BANC AFFIRME DÉSORMAIS SANS EXCEPTION : aucune saisie de l'app ne crie.
+//  Si cette liste devait se remplir de nouveau, une entrée exigerait la même
+//  chose qu'avant — un fichier, une porte, une raison écrite de plus de
+//  quarante caractères — et elle ne pourrait nommer qu'App.jsx. Hors du
+//  monolithe, un champ qui crie se corrige ; il ne s'inscrit pas.
 // ------------------------------------------------------------
-const WEISSE_LISTE = [
-  { datei: "src/legacy/App.jsx", porte: "setAddr", grund: "Kasten · adresse du chantier : l'invalidation des distances (et son toast « Strecken verworfen ») part à chaque touche. Remplacement W5 : commit au blur." },
-  { datei: "src/legacy/App.jsx", porte: "setDay", grund: "Kasten · les neuf champs du jour (Uhrzeit, Kunde, A-Nr., Projekt-Nr., Share-ID, SAP-Nr., Treffpunkt, Ansprechpartner) : `monatSperrt` toaste « Monat abgeschlossen » à chaque touche. Remplacement W5 : GeduldigesFeld + jugement au blur." },
-  { datei: "src/legacy/App.jsx", porte: "setP", grund: "Wochenplan · « gemeldet als » et « abgerechnet als » : la garde de préfixe (39bfc9d9) couvre les préfixes de noms CONNUS ; un nom inconnu toaste encore par touche. Remplacement W5 : GeduldigesFeld + liste des noms (W3)." },
-  { datei: "src/legacy/App.jsx", porte: "setMat", grund: "Kasten · les cinq champs de matériel (Material, Menge, Einheit, Box, Standort) : `matSperrt` toaste et `return` avant l'écriture, à chaque touche. Remplacement W5 : GeduldigesFeld + jugement au blur." },
-  { datei: "src/legacy/App.jsx", porte: "upd", grund: "Stammdaten · Mitarbeiter (Urlaub/J.) : écriture au serveur par touche, `schreibFehlerText` toasté à chaque échec. Remplacement W5 : GeduldigesFeld + zahlUrteil." },
-];
+const WEISSE_LISTE = [];
 
 /** Le fichier est-il couvert par la liste blanche, et par quelle entrée ? */
 function weissGelistet(f) {
@@ -401,6 +406,36 @@ describe("LE RELEVÉ — toute l'app, lue à la source (Wortlaut 249)", () => {
   it("la liste blanche ne couvre QUE le monolithe réservé aux intégrateurs", () => {
     // Hors d'App.jsx, un champ qui crie se corrige — il ne s'inscrit pas ici.
     expect(WEISSE_LISTE.every((w) => w.datei === "src/legacy/App.jsx")).toBe(true);
+  });
+
+  // ============================================================
+  //  30.09.2026 · W5 — LA CLAUSE SANS EXCEPTION.
+  //
+  //  Tant que la liste blanche portait cinq entrées, le banc disait « ce qui
+  //  crie est nommé » — une phrase vraie, et qui n'était PAS la clause 249.
+  //  Wilfrid a dit « ces erreurs doivent etre toutes corriger ». Les dix-sept
+  //  saisies d'App.jsx sont remplacées ; la liste est vide, et la clause peut
+  //  enfin s'écrire telle qu'elle a été dite.
+  //
+  //  Les deux moitiés sont mesurées SÉPARÉMENT, et c'est volontaire : une
+  //  liste blanche vide qu'on aurait vidée sans corriger passerait le premier
+  //  contrôle (« ce qui crie est nommé ») et échouerait ici. Vider la liste
+  //  n'est pas une réponse, c'est une question de plus.
+  // ============================================================
+  it("AUCUNE saisie de l'app ne crie — sans exception, sans liste blanche", () => {
+    expect(WEISSE_LISTE, "la liste blanche est vide depuis le 30.09").toEqual([]);
+    expect(schreiendeFelder(RELEVE).map(zeileText),
+      "une saisie qui refuse lettre par lettre : la clause 249 la nomme, elle ne la tolère plus").toEqual([]);
+  });
+
+  it("le monolithe lui-même est mesuré, et il est muet", () => {
+    // Le témoin qui empêche le contrôle du dessus de passer par vacuité : si
+    // le relevé cessait de lire App.jsx, « aucune ne crie » serait vrai et
+    // ne prouverait rien [[la-sonde-change-le-monde]].
+    const app = RELEVE.filter((f) => f.datei === "src/legacy/App.jsx");
+    expect(app.length, "le relevé lit bien le monolithe").toBeGreaterThan(100);
+    expect(app.filter((f) => f.getippt).length, "et ses champs à frappe").toBeGreaterThan(50);
+    expect(schreiendeFelder(app).map(zeileText)).toEqual([]);
   });
 
   it("les trois champs libres des Kundenstammdaten attendent maintenant la fin du mot", () => {

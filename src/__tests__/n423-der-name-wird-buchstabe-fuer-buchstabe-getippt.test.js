@@ -33,13 +33,45 @@ describe("n°423 — un nom en cours de frappe n'est pas un inconnu", () => {
     expect(istNamensPraefix(null, "P")).toBe(false);
   });
 
-  it("② KETTE — setP laisse passer la frappe sans toast, et le champ garde son texte", () => {
-    // Wortlaut 249 (29.09) : la garde vaut pour les DEUX colonnes de nom — « abgerechnet
-    // als » refusait encore lettre par lettre (mesuré KW 40, cinq toasts pour « Franck »).
-    expect(APP).toContain('if((f==="gemeldet"||f==="abgerechnet")&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
+  // ============================================================
+  //  30.09.2026 · W5, clause 241 ③ — LE REMÈDE A CHANGÉ DE NATURE, PAS DE
+  //  PROMESSE.
+  //
+  //  Ce contrôle épinglait le remède DE 2026-08-29 : une garde dans `setP`
+  //  qui reconnaissait le préfixe et rendait la main, plus un `StabilesFeld`
+  //  qui gardait le texte. Il tenait, et il a tenu treize mois.
+  //
+  //  Wilfrid (clause 241 ③) : « Quand on choisit le nom dans la liste
+  //  déroulante en tapant le nom ça ne doit plus faire de fehler .. en
+  //  ecrivant ca doit proposer le nom correspondant dans la liste
+  //  deroulante ». W3 attaque donc la CAUSE au lieu du symptôme : le champ
+  //  (`NamensWahl`) tient la frappe lui-même et n'appelle `setP` que sur une
+  //  valeur RÉSOLUE — choisie dans la liste, ou reconnue au blur. Un préfixe
+  //  n'ARRIVE PLUS à la porte ; la garde de `setP` n'a plus d'objet.
+  //
+  //  LA PROMESSE DE n°423 EST INCHANGÉE, et c'est elle qu'on mesure ici :
+  //  taper un nom valide lettre à lettre ne produit AUCUN refus et le champ
+  //  garde le texte. Le remède est seulement meilleur — la liste propose
+  //  « Müller » dès « mul », ce que ni la garde ni la datalist native ne
+  //  savaient faire.
+  //  `istNamensPraefix` n'est pas supprimée : elle reste dans `logic.js`
+  //  avec le contrôle ① ci-dessus, qui la mesure toujours.
+  // ============================================================
+  it("② KETTE — la cellule ne reçoit que des valeurs RÉSOLUES : le préfixe n'atteint plus la porte", () => {
+    // La garde de 2026-08-29 est partie AVEC sa cause, dans les deux formes
+    // qu'elle a connues. Un `return` muet en moins, pas une porte en moins.
+    expect(APP).not.toContain('if((f==="gemeldet"||f==="abgerechnet")&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
     expect(APP).not.toContain('if(f==="gemeldet"&&clean(v)&&istNamensPraefix(data.stammdaten,v))return;');
-    expect(APP, "le champ n'est plus un <input> contrôlé nu").toContain('<StabilesFeld list="k2-manames"');
+    // Les deux colonnes de nom passent par le champ qui tient la frappe, et
+    // il ne pose que ce qu'il a résolu.
+    expect(APP, "« Gemeldet als »").toContain('<NamensWahl anker="k2-gemeldet"');
+    expect(APP, "« Abgerechnet als »").toContain('<NamensWahl anker="k2-abgerechnet"');
+    expect(APP).toContain('onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}');
+    expect(APP).toContain('onWahl={({wert})=>setP(bi,pi,d,"abgerechnet",wert)}');
+    // Ni l'<input> nu de l'origine, ni la datalist native qui ne proposait
+    // que par préfixe de la chaîne entière — donc rien sur « mul ».
     expect(APP).not.toContain('<input list="k2-manames" className={"k2-in cell"+(bstFarbe');
-    expect(APP).toMatch(/istNamensPraefix,/);
+    expect(APP).not.toContain('<StabilesFeld list="k2-manames"');
+    expect(APP, "la datalist orpheline ne reste pas dans le DOM").not.toContain('<datalist id="k2-manames"');
   });
 });

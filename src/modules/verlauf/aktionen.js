@@ -511,6 +511,25 @@ export const AKTION_LABEL = {
   "pausenregel stufe entfernt": "Pausenstufe entfernt",
   "pausenregel stufe hinzugefuegt": "Pausenstufe hinzugefügt",
   personalakte_getrennt: "Personalakte getrennt",
+  // 29.09.2026 · W2 (clause 241 ②) — plusieurs planificateurs sur la même
+  // semaine. Quatre codes, et chacun nomme un fait entre DEUX personnes :
+  // deux saisies réunies, une réponse à un conflit, un Kasten pris en main,
+  // le même relâché. Aucun ne se pose au fil de la frappe.
+  // 30.09.2026 · Wortlaut 254 — à qui est la Maßnahme de ce chantier. Le
+  // Kasten porte la marque pour tous ses jours, et la Checkliste choisit sa
+  // section avec. Une marque qui bascule change un document : elle se trace.
+  plan_eigentum_geaendert: "Eigentum der Maßnahme geändert",
+  plan_kasten_freigegeben: "Kasten wieder freigegeben",
+  plan_kasten_uebernommen: "Kasten zur Planung übernommen",
+  plan_konflikt_geloest: "Planungskonflikt gelöst",
+  plan_zusammengefuehrt: "Plan zusammengeführt",
+  // 29.09.2026 · W4 (clause 241 ④) — L'ASSISTANT PROPOSE, L'HUMAIN REPREND.
+  // La proposition n'est jamais posée par la machine : elle passe par la
+  // MÊME porte que la saisie, sur un clic. Ce code est celui du clic, et il
+  // garde avec lui la BASE de la proposition (« 7 von 9 Wochen ») — rejouer
+  // le style d'aujourd'hui dans six mois répondrait à une question qu'on
+  // n'a pas posée (même doctrine que `vorschlag_angenommen` pour le barème).
+  plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
@@ -548,6 +567,11 @@ export const AKTION_LABEL = {
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
+  // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
+  // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
+  // ligne dit laquelle des deux colonnes a fait basculer le destinataire.
+  schicht_empfaenger_geaendert: "Empfänger der Schicht geändert",
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",

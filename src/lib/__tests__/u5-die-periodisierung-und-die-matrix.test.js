@@ -374,8 +374,13 @@ describe("Le brouillon d'une période", () => {
     // et c'était un faux manque.
     expect(feld("b1_aar")).toBeUndefined();
     expect(feld("b1_bahnstelle")).toBeUndefined();
-    // La SAP/IH et l'interne Nr., elles, sont attendues du donneur d'ordre.
-    expect(feld("b1_interneNr").grund).toMatch(/Auftraggeber/);
+    // La SAP/IH est attendue des Stammdaten. L'interne Nr., elle, est depuis
+    // la clause 250 (3) un TEXTE LIBRE écrit pendant la planification : le
+    // manque nomme l'endroit où on le ferme, au lieu de renvoyer au donneur
+    // d'ordre — un motif que personne ne pouvait suivre.
+    expect(feld("b1_interneNr").grund, "Wortlaut 250 (3)").toMatch(/freier Text/);
+    expect(feld("b1_interneNr").grund, "…et il dit où").toMatch(/Schicht-Detail/);
+    expect(feld("b1_interneNr").grund).not.toMatch(/Auftraggeber/);
     // CLAUSES 239 ET 240 : ces deux cases ne se réclament plus DU TOUT, et ne
     // s'écrivent jamais. Le papier les porte, elles restent vides.
     expect(feld("b1_nr")).toBeUndefined();

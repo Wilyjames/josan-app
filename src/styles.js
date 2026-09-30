@@ -9636,12 +9636,27 @@ input[type=month].inp{width:calc(15ch + 44px)}
       30.09.2026 — L AIR DU VOILE EST NOMME (--voile-luft), une fois par
       largeur : l en-tete et le pied colles (section 2) s en servent pour
       coller a son oppose, et un air change ici ne rouvre pas la bande. -- */
+/* -- LE DEFAUT QUI A OUVERT CETTE BANDE, MESURE AU NAVIGATEUR (Nachtrag du
+      30.09, 08h12) : le voile portait 24 px de padding-top, et l en-tete
+      collant (.ckl-kopf, .kvb-kopf, .akt-kopf, .dka-kopf : sticky, top 0) se
+      fixait A 24 PX du bord. Le contenu defilait dans la bande laissee
+      au-dessus de lui : des lignes de la Checkliste passaient A NU sur le
+      voile, au-dessus de leur propre en-tete.
+      LA CAUSE : le voile EST le conteneur de defilement, et son top se lit par
+      rapport a sa zone visible ; un rembourrage POSE SUR LE VOILE ne defile
+      pas, donc l en-tete ne peut pas monter plus haut que lui.
+      LE REMEDE RETENU (fenetre voisine 000ee400, fusion 4b99ac8e) : l air
+      reste sur le voile mais il porte un nom, et l en-tete se decale de
+      -(--voile-luft) pour se coller au bord malgre lui ; le pied fait
+      l inverse en bas. Les deux cotes du defaut sont ainsi fermes, sans
+      rendre l espace au panneau. -- */
 .phc-voile{overscroll-behavior:contain;
  --voile-luft:var(--sp-5);
  padding-top:calc(var(--voile-luft) + var(--sicher-oben));
  padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
  padding-left:calc(var(--sp-3) + var(--sicher-links));
  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+.phc-voile>.phc-panel{margin-top:var(--sp-5)}
 /* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
         sont ici, apres toutes ses regles de bureau. ---- */
 @media(max-width:430px){
@@ -9683,11 +9698,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .lnw-wahl>.inp{max-width:100%}
  /* Le voile serre ses marges : au telephone, chaque pixel de largeur
     appartient au contenu, zones sures comprises. */
+ /* L air est plus mince au telephone, et il reste NOMME : l en-tete et le
+    pied colles se decalent de cette valeur-la, pas d une autre. */
  .phc-voile{--voile-luft:var(--sp-2);
   padding-top:calc(var(--voile-luft) + var(--sicher-oben));
   padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
   padding-left:calc(var(--sp-2) + var(--sicher-links));
   padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-voile>.phc-panel{margin-top:var(--sp-2)}
  .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
 }
 /* ---- fin ANKER-P2-PHASEC ---- */
@@ -11668,6 +11686,75 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .nw-mat-wrap,.nw-sek .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 /* ---- fin ANKER-S1-NACHWEIS ---- */
+/* ============================================================
+   == ANKER-W2-PLANKONFLIKTE == LA QUESTION QUE LA FUSION NE TRANCHE PAS,
+   ET LA PASTILLE DE QUI PLANTE EN MEME TEMPS.
+   29.09.2026 — clause 241 (2) du Wortlaut, mission W2.
+
+   DEUX PIECES, ET AUCUNE COULEUR EN DUR. Tout vient des jetons de P0
+   (--flaeche, --tinte, --linie, --tx-muted, --st-*, --sp-*, --r-*, --t-*,
+   --tap, --lese). Le theme sombre suit sans qu une seule regle sombre soit
+   ecrite ici : c est le role du jeton, et c est la charte 4B.
+
+   LE RENDU EST UNE EXIGENCE (clause 228). Sur ordinateur, les deux cotes
+   d un conflit sont COTE A COTE, parce que c est une comparaison et qu une
+   comparaison se lit d un regard. Sous 430 px ils passent l un sous
+   l autre, en une colonne, cibles de 44 px, sans defilement horizontal :
+   un mot trop long se coupe (overflow-wrap) au lieu de pousser la boite.
+
+   UNE PASTILLE DE STATUT SE LIT DANS SA PASTILLE : .wchip porte deja ses
+   dix jetons, ce bloc ne repeint aucun statut et ne colore aucun bouton.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.pk-wrap{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pk-kopf{flex-wrap:wrap;gap:var(--sp-2)}
+.pk-titel{min-width:0;overflow-wrap:break-word}
+.pk-erklaerung{margin:0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.pk-leer{margin:0}
+.pk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pk-fall{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.pk-ort{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.pk-feld{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.pk-wo{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word;min-width:0}
+/* Les deux cotes : une comparaison, donc une grille de deux colonnes egales
+   qui ne descend jamais sous la largeur lisible d une valeur. */
+.pk-seiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-3);min-width:0}
+.pk-seite{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche)}
+.pk-quelle{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.pk-wert{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word;word-break:break-word}
+.pk-knopf{margin-top:auto;min-height:var(--tap);justify-content:center}
+.pk-gespeichert{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.pk-fehler{margin:0}
+.pk-fuss{margin-top:0}
+/* -- LA PASTILLE DE PRESENCE. Discrete a cote du nom du Kasten : elle
+      informe, elle ne reclame rien. Le point vit a l interieur de la
+      pastille et prend sa couleur, donc le theme sombre le suit. -- */
+.pp-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);
+ min-width:0;vertical-align:middle}
+.pp-chip{display:inline-flex;align-items:center;gap:var(--sp-1);max-width:14ch}
+.pp-punkt{flex:0 0 auto;width:7px;height:7px;border-radius:var(--r-voll);
+ background:currentColor}
+.pp-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){
+ /* Une colonne, et le pied d actions prend toute la largeur au pouce. */
+ .pk-seiten{grid-template-columns:1fr}
+ .pk-fall{padding:var(--sp-2)}
+ .pk-fuss .pk-knopf{width:100%}
+ .pp-chip{max-width:10ch}
+}
 
 /* ============================================================
    == ANKER-E3-LNDOSSIER == E3 · 30.09.2026 — LE LN-DOSSIER (.lnd-*),
@@ -12638,6 +12725,183 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .nwahl-refus{font-size:var(--t-klein)}
 }
 /* ---- fin ANKER-W3-NAMENSWAHL ---- */
+/* ============================================================
+   == ANKER-W4-ASSISTENT == LE PANNEAU DE LA PLANUNGSASSISTENZ
+   29.09.2026 — clauses 228 (rendu premium) et 241 ④ (l'assistant
+   explique, et propose selon le style).
+
+   BLOC NOMME. Il n'ecrit AUCUN jeton : P0 les tient, ce bloc les cite.
+   Aucune couleur en dur, aucune declaration marquee importante, aucun
+   degrade neuf, aucune ombre au-dela de --sh-3 — les quatre plafonds de
+   la charte 4B restent ou ils sont. (Le mot du troisieme plafond ne
+   s'ecrit meme pas ici : le banc de W4 balaie le bloc entier, commentaires
+   compris, et un plafond qu'on nomme dans sa propre preuve n'est plus une
+   preuve.)
+
+   CE QU IL TIENT, SECTION 4C.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT (il cite
+      .schirm-kopf, qui passe deja en colonne), pied d'actions EN BAS et
+      pleine largeur par .aktionen-unten, cibles de 44 px (--tap) sur
+      chaque geste, aucun defilement horizontal (les noms et les motifs
+      cassent), zones sures par --sicher-*.
+    · Ordinateur : largeur de lecture bornee par --lese sur les phrases,
+      colonnes alignees pour que deux candidats se comparent LIGNE A
+      LIGNE (c'est tout l'objet d'une explication), survol court,
+      focus visible partout.
+
+   LA LIGNE D EXPLICATION EST UNE GRILLE, PAS UNE SUITE DE BOITES. Quatre
+   colonnes fixes — signe, critere, valeur, points — pour qu'un oeil
+   descende la colonne des points sans la chercher. Sous 620 px elle se
+   replie sur deux lignes : la valeur et les points restent COTE A COTE,
+   parce que c'est leur couple qui se lit.
+
+   UN TERME QUI NE PESE PAS garde sa ligne, en --tx-muted : le retirer
+   rendrait le total inexplicable (U2.1 F5).
+   =================================================================== */
+.w4a{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.w4a-kopf{background:var(--flaeche);gap:var(--sp-3)}
+.w4a-kopf-t{min-width:0;flex:1 1 auto}
+.w4a-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.w4a-sub{margin-top:2px;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+/* La ligne du style porte depuis la clause 250 (6) le NOM du planificateur :
+   un nom composé ne sort donc plus de la colonne au téléphone. */
+.w4a-stil{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx);
+ overflow-wrap:break-word;min-width:0}
+.w4a-x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:none;border:1px solid var(--linie);border-radius:var(--r-knopf);
+ color:var(--tx-muted);font-size:var(--t-kopf);cursor:pointer;
+ transition:border-color var(--tr-fix),color var(--tr-fix)}
+.w4a-x:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.w4a-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* Les deux emplacements que le panneau ouvre a son appelant : la bande de
+   faits du jour, et le reglage du bareme. Ils portent la densite de la
+   maison et rien d autre — leur contenu est celui de l appelant. */
+.w4a-fakten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.w4a-barem{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
+.w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
+.w4a-filter .chip-pick{min-height:var(--tap)}
+.w4a-seg{margin-bottom:0}
+
+.w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* ---- LES CARTES DE PROPOSITION ---- */
+.w4a-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.w4a-karte:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2)}
+.w4a-warnung{border-left:3px solid var(--st-warn)}
+.w4a-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-karte-t{font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ overflow-wrap:break-word}
+.w4a-karte-namen{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.w4a-karte-e{margin:0;max-width:var(--lese);font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-lesen);overflow-wrap:break-word}
+.w4a-karte-basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);min-width:0}
+.w4a-karte-basis .k{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ color:var(--tx-muted)}
+.w4a-karte-basis .v{font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.w4a-karte-basis .r{color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.w4a-karte-refus{margin-top:0}
+.w4a-karte-akt{margin-top:var(--sp-2);padding-top:var(--sp-2);justify-content:flex-start}
+.w4a-karte-akt .btn-prim{width:auto;padding:10px 18px;font-size:var(--t-text);min-height:var(--tap)}
+.w4a-karte-akt .btn-ghost{min-height:var(--tap)}
+
+/* ---- LES CANDIDATS ---- */
+.w4a-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.w4a-gruppe-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.w4a-hinweis{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.w4a-kandidat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.w4a-kandidat:last-child{border-bottom:none}
+.w4a-kandidat-gesperrt{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.w4a-kandidat-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.w4a-kandidat-m{font-size:var(--t-klein);color:var(--st-gefahr);line-height:var(--lh-text);
+ overflow-wrap:break-word}
+.w4a-warum{margin-left:auto;min-height:var(--tap)}
+.w4a-einplanen{width:auto;padding:9px 16px;font-size:var(--t-klein);min-height:var(--tap)}
+
+/* ---- L EXPLICATION : QUATRE COLONNES, ALIGNEES ---- */
+.w4a-gruende{display:flex;flex-direction:column;gap:2px;
+ padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--akzent);
+ background:var(--flaeche-tief);border-radius:var(--r-s);min-width:0}
+.w4a-gruende-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);margin-bottom:var(--sp-1)}
+.w4a-gruende-kopf .num{margin-left:auto;font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.w4a-grund{display:grid;grid-template-columns:auto minmax(0,1fr) auto 4.5em;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);
+ line-height:var(--lh-text);min-width:0;padding:2px 0}
+.w4a-grund .wchip{justify-self:start}
+.w4a-grund-t{min-width:0;overflow-wrap:break-word}
+.w4a-grund-w{color:var(--tx-muted);text-align:right;font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+.w4a-grund-p{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-grund-m{grid-column:2 / -1;font-style:normal;font-size:var(--t-mikro);
+ color:var(--tx-muted);overflow-wrap:break-word}
+.w4a-inert{color:var(--tx-muted)}
+
+/* ---- LA SECTION « WARUM » ---- */
+.w4a-warum-kopf{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ color:var(--tx-muted);line-height:var(--lh-lesen)}
+.w4a-warum-z{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);padding:var(--sp-1) 0;
+ border-bottom:1px solid var(--linie-weich);min-width:0}
+.w4a-warum-z:last-child{border-bottom:none}
+.w4a-warum-t{min-width:0;overflow-wrap:break-word}
+.w4a-warum-a{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-warum-g{text-align:right;color:var(--tx-muted);font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+
+/* Le chiffre de ce panneau s aligne en chiffres tabulaires meme hors
+   tableau : .tbl td.num ne vaut que dans une cellule. */
+.w4a .num{font-variant-numeric:tabular-nums}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:620px){
+ /* La ligne d explication se replie : le critere sur sa ligne, la valeur
+    et les points ENSEMBLE sur la suivante — c est leur couple qui se lit. */
+ .w4a-grund{grid-template-columns:auto minmax(0,1fr) auto}
+ .w4a-grund-w{grid-column:2}
+ .w4a-grund-p{grid-column:3}
+}
+@media(max-width:430px){
+ .w4a{gap:var(--sp-2);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ /* Le panneau MESURE lui-meme la fenetre (fensterBreite) et se marque.
+    La marque n est pas decorative : au telephone le panneau prend toute la
+    largeur et perd ses bords lateraux, comme .sd-telefon le fait deja pour
+    le Schicht-Detail. Une classe citee par un ecran et declaree nulle part
+    n obtient rien, sans erreur et sans trace (DESIGN-PREMIUM section 9) —
+    celle-ci a une regle.
+    (Rappel propre a ce fichier : aucun accent grave dans un commentaire,
+    il refermerait le literal.) */
+ .w4a-telefon{width:100%;max-width:100%;border-radius:0;
+  border-left:none;border-right:none;padding:var(--sp-3);box-shadow:none}
+ /* UNE colonne, partout, et rien ne depasse en largeur. */
+ .w4a-karte-kopf,.w4a-kandidat-kopf{flex-direction:column;align-items:flex-start}
+ .w4a-kandidat-gesperrt{flex-direction:column;align-items:flex-start}
+ .w4a-warum{margin-left:0;width:100%;justify-content:center}
+ .w4a-einplanen{width:100%;justify-content:center}
+ .w4a-karte-akt{flex-direction:column;align-items:stretch}
+ .w4a-karte-akt .btn-prim,.w4a-karte-akt .btn-ghost{width:100%;justify-content:center}
+ .w4a-filter .chip-pick{flex:1 1 auto;justify-content:center}
+ /* La section « Warum » perd sa troisieme colonne : la part suffit au
+    pouce, le poids par unite reste lisible dessous. */
+ .w4a-warum-z{grid-template-columns:minmax(0,1fr) auto}
+ .w4a-warum-g{grid-column:1 / -1;text-align:left}
+}
+/* ---- fin ANKER-W4-ASSISTENT ---- */
+
 
 /* ===================================================================
    == ANKER-W7-FUNKTIONSLISTE == LA LISTE DE TOUS LES MITARBEITER,
