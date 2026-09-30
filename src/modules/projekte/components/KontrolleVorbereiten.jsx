@@ -69,7 +69,7 @@ export default function KontrolleVorbereiten({
   // Ces trois-là descendent sans être lus ici : c'est `DokumentAnsicht` qui
   // porte le geste, et son droit vient du domaine « dokument-senden », pas
   // de `darfSchreiben` — un profil qui ne range pas peut envoyer.
-  onAppSenden, empfaenger = null, darfSenden = false,
+  onAppSenden, onTeilen, empfaenger = null, darfSenden = false,
   onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
@@ -329,6 +329,7 @@ export default function KontrolleVorbereiten({
             onExport={onExport}
             onDrucken={onDrucken}
             onAppSenden={onAppSenden}
+            onTeilen={onTeilen}
             empfaenger={empfaenger}
             darfSenden={darfSenden}
             onRueckgabe={onRueckgabe}

@@ -34,7 +34,7 @@ import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
 import { baustelleAusKey } from "../dateien/logic.js";
-import { checklisteAbgleich, checklisteAnrWahl, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
+import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaesten, postfachDerGruppe, CHECKLISTE_VORLAGE } from "../../lib/checkliste.js";
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
@@ -225,6 +225,14 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   //   · la Checkliste appelle le geste sans l'attendre (`geste`) : la réponse
   //     et le refus se disent donc ici, par le toast, jamais en silence ;
   //   · un second clic pendant l'écriture ne part pas.
+  // Les Kästen de la grappe — lus ICI, avant les deux gestes qui s'en
+  // servent. Ils vivaient plus bas : `akteAnlegen`, qui engendre désormais la
+  // Checkliste, les capturait avant leur déclaration, et le compilateur de
+  // React cessait alors d'optimiser tout le composant plutôt que de garder
+  // une mémoïsation qu'il ne pouvait plus prouver.
+  const checklistenKaesten = useMemo(
+    () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
+    [weeks, gruppe]);
   const kannAkteAnlegen = darfSchreiben("akte", drole, schreibRechte);
   const akteLaeuft = useRef(false);
   const akteAnlegen = (g) => {
@@ -242,9 +250,59 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         } else {
           sag(`${tt("Diese Baustelle hat bereits eine Akte")}: ${r.eintrag.nummer}`);
         }
+        // 30.09.2026 · P5 (clause 235) — LA CHECKLISTE NAÎT AVEC LE DOSSIER.
+        //
+        // « chaque baustelle doit erzeugen automatiquement un baustelle
+        // checkliste … c'est 1 par baustelle » (Wilfrid). Elle n'attendait
+        // pourtant qu'un second clic sur un second bouton : un chantier
+        // consolidé repartait SANS sa Checkliste, et rien ne le disait.
+        // Elle naît donc ici, avec l'AKTE, par la porte idempotente : une
+        // AKTE déjà dotée ne reçoit pas une seconde Checkliste, un plan
+        // inchangé n'écrit rien, un plan qui a bougé relie une version.
+        //
+        // C'EST UN EFFET, PAS UN SILENCE. Le dépôt demande le domaine
+        // « dateien », que l'AKTE ne demande pas : un profil qui ouvre un
+        // dossier sans écrire les documents ne fait pas naître la pièce, et
+        // on le lui DIT — c'est la différence entre « rien à faire » et
+        // « je n'ai pas le droit », que la maison refuse de confondre.
+        if (r.eintrag) return checklisteMitAkte(g, r.eintrag.nummer, sag);
+        return null;
       })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
       .finally(() => { akteLaeuft.current = false; });
+  };
+
+  /** La Checkliste du chantier, engendrée pour l'A-Nummer choisie (clause
+   *  235). Pure lecture du plan, puis UNE porte.
+   *
+   *  C'EST UNE NAISSANCE, PAS UN RECALCUL. Si ce chantier a déjà sa chaîne,
+   *  ce geste ne la touche pas : relier une version neuve sans que personne
+   *  l'ait demandé serait l'écriture muette que la maison refuse, et le
+   *  recalcul a son bouton, qui dit ce qu'il a fait. La chaîne est relue
+   *  FRAÎCHE à la porte — celle du rendu date d'avant la consolidation.
+   *
+   *  Sans A-Nummer choisie il n'y a rien à engendrer : la clause veut une
+   *  Checkliste par A-Nummer, et en deviner une serait fabriquer un fait. */
+  const checklisteMitAkte = async (g, nummer, sag) => {
+    if (!g || !gewaehlteAnr) return;
+    const nr = clean(gewaehlteAnr).toLowerCase();
+    const kaesten = new Set(checklistenKaesten);
+    const alle = await dokumentAblage.liste();
+    if (!Array.isArray(alle)) return;
+    const schon = alle.some((d) => d && d.vorlage === CHECKLISTE_VORLAGE
+      && ((nummer && d.akte === nummer) || kaesten.has(d.baustelle))
+      && clean(d.anr).toLowerCase() === nr);
+    if (schon) return;
+    const bund = postfachDerGruppe(weeks, { ...g, nurAnr: gewaehlteAnr });
+    const entwurf = bund ? checklisteEntwurf(bund, { akte: nummer || null }) : null;
+    if (!entwurf) return;
+    const r = await dokumentAblage.nachfuehren({
+      ...entwurf, akte: entwurf.akte || nummer || null,
+      baustellen: checklistenKaesten, von: akteur,
+      grund: "Mit der Akte automatisch erzeugt — eine Checkliste je Baustelle",
+    });
+    if (r && r.refus) sag(tt(r.refus.text), "warn");
+    else if (r && r.art === "angelegt") sag(tt("Checkliste im Baustellen-Postfach abgelegt."));
   };
 
   // 29.09.2026 — LE SECOND GESTE DE LA CHECKLISTE, BRANCHÉ (« fais le
@@ -263,9 +321,6 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // seules pièces de son modèle, rattachées à son numéro d'AKTE ou à l'un des
   // Kästen de sa grappe. `null` tant que rien n'est lu (n°450).
   const kannEntwurfLegen = kannSchreiben;
-  const checklistenKaesten = useMemo(
-    () => (gruppe ? gruppenKaesten(weeks, gruppe).map((x) => x.kasten.key).filter(Boolean) : []),
-    [weeks, gruppe]);
   const checklistenKette = useMemo(() => {
     if (!gruppe || !gewaehlteAnr || alleDok === null) return null;
     const a = aktenRegister ? checklisteAbgleich(aktenRegister, gruppe, projekte).akte : null;
@@ -643,6 +698,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            « dokument-senden » — un profil sans « dateien » envoie le
            Kontrollbogen sans pouvoir le ranger. */
         onAppSenden={appSendenGeste}
+        onTeilen={teilenGeste}
         empfaenger={empfaengerVon(kontrollDokument)}
         darfSenden={kannSenden}
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
