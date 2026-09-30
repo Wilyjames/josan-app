@@ -122,6 +122,32 @@ export const MATERIAL_STATUS = Object.freeze({
   ABBAU: "Abbau",
   AUFBAU_UND_ABBAU: "Aufbau und Abbau",
 });
+/** Les quatre statuts, dans l'ordre des manuels — la liste que l'écran propose. */
+export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
+/** Un statut posé, ou « » : une valeur hors des quatre s'efface, elle ne s'invente pas. */
+export function statusVon(v) {
+  const s = String(v == null ? "" : v).trim();
+  return MATERIAL_STATI.includes(s) ? s : "";
+}
+/** Wortlaut 262 (30.09) : « dans le pannel du wochen plannung lorsqu on programme ces
+ *  materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans
+ *  les LN ». Le statut POSÉ par l'Einsatzleitung, jour par jour : `{ "AAAA-MM-JJ": Status }`.
+ *  Seuls un jour valide et un statut des manuels entrent ; le reste s'efface. `null`
+ *  quand rien n'est posé — pas `{}`. */
+/** Un jour AAAA-MM-JJ qui existe au calendrier : « 2026-13-05 » a la forme et pas le sens. */
+export function tagEchtesDatum(t) {
+  const d = new Date(t + "T00:00:00Z");
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === t;
+}
+export function statusProTagLesen(v) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const out = {};
+  for (const [k, s] of Object.entries(v)) {
+    const t = tagVon(k), st = statusVon(s);
+    if (t && st && tagEchtesDatum(t)) out[t] = st;
+  }
+  return Object.keys(out).length ? out : null;
+}
 
 /** Dix lignes par feuille, pour LES TROIS gabarits — « Ein Blatt hat 10
  *  Zeilen, so wie die Vorlage », ecrit dans les trois manuels, InfraGO
@@ -307,6 +333,9 @@ export function bestellungLesen(z) {
     modus: MATERIAL_MODI.includes(txt(o.modus)) ? txt(o.modus) : "",
     text: txt(o.text),
   };
+  // Wortlaut 262 : le statut posé par jour voyage avec la commande.
+  const spt = statusProTagLesen(o.statusProTag);
+  if (spt) out.statusProTag = spt;
   if (!out.artikel && !out.text) return null;
   return out;
 }
@@ -361,6 +390,11 @@ export function materialStatusAmTag(bestellung, tag) {
   const b = bestellungLesen(bestellung);
   const t = tagVon(tag);
   if (!b || !t) return null;
+  // Wortlaut 262 (30.09) : le statut POSÉ par l'Einsatzleitung pour ce jour prime
+  // sur tout ce qui suit — même hors de la période, même sans mode : c'est elle
+  // qui dit que le matériel est là et dans quel état. Sans statut posé, la
+  // déduction des manuels garde la main.
+  if (b.statusProTag && b.statusProTag[t]) return b.statusProTag[t];
   if (!b.von || !b.bis || !b.modus) return null;
   if (t < b.von || t > b.bis) return null;
   if (b.modus === MATERIAL_MODUS.TAEGLICH) return MATERIAL_STATUS.AUFBAU_UND_ABBAU;

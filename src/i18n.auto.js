@@ -1,6 +1,16 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Status setzen": "Poser le statut",
+    "Statuswahl schließen": "Fermer le choix du statut",
+    "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.": "Le statut du matériel ce jour, tel que l Einsatzleitung le pose : Aufbau, Vorhaltung, Abbau ou Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Posé, il prime sur le statut déduit de la période.",
+    "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle": "Remarque LNW de la ligne Sakra · Checkliste · Kontrolle",
+  // 30.09.2026 — Wortlaut 262 (statut du matériel posé par jour) et 257 (gabarit du LNW déduit du Kunde).
+    "Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status": "Poser le statut de ce jour : il prime sur le statut déduit de la période",
+    "automatisch (aus dem Zeitraum)": "automatique (d après la période)",
+    "von der Einsatzleitung gesetzt": "posé par l Einsatzleitung",
+    "aus dem Kundennamen abgeleitet": "déduit du nom du client",
+    "Vorlage nach Kunde festgelegt": "Gabarit fixé par le client",
   // 30.09.2026 — WORTLAUT 249 : aucune saisie ne refuse lettre par lettre.
   // Le champ qui attend (GeduldigesFeld) dit QUAND il jugera, pour que
   // l'attente ne passe pas pour une panne, et le motif du refus se lit sous
@@ -8606,6 +8616,16 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+    "Status setzen": "Set status",
+    "Statuswahl schließen": "Close status choice",
+    "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.": "The status of the material on this day, as set by the Einsatzleitung: Aufbau, Vorhaltung, Abbau or Aufbau und Abbau (FA, ATWS, Sh2, Lf signals, EL6, TD …). Once set, it overrides the status derived from the period.",
+    "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle": "LNW remark of the Sakra line · Checkliste · Kontrolle",
+  // 30.09.2026 — Wortlaut 262 (statut du matériel posé par jour) et 257 (gabarit du LNW déduit du Kunde).
+    "Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status": "Set the status for this day: it overrides the status derived from the period",
+    "automatisch (aus dem Zeitraum)": "automatic (from the period)",
+    "von der Einsatzleitung gesetzt": "set by the Einsatzleitung",
+    "aus dem Kundennamen abgeleitet": "derived from the customer name",
+    "Vorlage nach Kunde festgelegt": "Template fixed by the customer",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Checked when you leave the field",
     "Bitte eine Zahl eingeben — Stunden pro Woche": "Enter a number — hours per week",
@@ -17193,6 +17213,16 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+    "Status setzen": "Durumu ayarla",
+    "Statuswahl schließen": "Durum seçimini kapat",
+    "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.": "Malzemenin bu günkü durumu, Einsatzleitung tarafından ayarlandığı gibi: Aufbau, Vorhaltung, Abbau veya Aufbau und Abbau (FA, ATWS, Sh2, Lf sinyalleri, EL6, TD …). Ayarlandığında, dönemden türetilen durumun önüne geçer.",
+    "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle": "Sakra satırının LNW notu · Checkliste · Kontrolle",
+  // 30.09.2026 — Wortlaut 262 (statut du matériel posé par jour) et 257 (gabarit du LNW déduit du Kunde).
+    "Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status": "Bu gün için durumu ayarla: dönemden türetilen durumun önüne geçer",
+    "automatisch (aus dem Zeitraum)": "otomatik (dönemden)",
+    "von der Einsatzleitung gesetzt": "Einsatzleitung tarafından ayarlandı",
+    "aus dem Kundennamen abgeleitet": "müşteri adından türetildi",
+    "Vorlage nach Kunde festgelegt": "Şablon müşteriye göre belirlendi",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Alandan çıkınca denetlenir",
     "Bitte eine Zahl eingeben — Stunden pro Woche": "Bir sayı gir — haftalık saat",
@@ -25780,6 +25810,16 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+    "Status setzen": "Ustaw status",
+    "Statuswahl schließen": "Zamknij wybór statusu",
+    "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.": "Status materiału w tym dniu, ustawiony przez Einsatzleitung: Aufbau, Vorhaltung, Abbau lub Aufbau und Abbau (FA, ATWS, Sh2, sygnały Lf, EL6, TD …). Ustawiony ma pierwszeństwo przed statusem wynikającym z okresu.",
+    "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle": "Uwaga LNW wiersza Sakra · Checkliste · Kontrolle",
+  // 30.09.2026 — Wortlaut 262 (statut du matériel posé par jour) et 257 (gabarit du LNW déduit du Kunde).
+    "Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status": "Ustaw status na ten dzień: ma pierwszeństwo przed statusem wynikającym z okresu",
+    "automatisch (aus dem Zeitraum)": "automatycznie (z okresu)",
+    "von der Einsatzleitung gesetzt": "ustawiony przez Einsatzleitung",
+    "aus dem Kundennamen abgeleitet": "wywnioskowany z nazwy klienta",
+    "Vorlage nach Kunde festgelegt": "Szablon ustalony wg klienta",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Sprawdzane po opuszczeniu pola",
     "Bitte eine Zahl eingeben — Stunden pro Woche": "Wpisz liczbę — godziny tygodniowo",
@@ -34374,6 +34414,16 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+    "Status setzen": "Setează starea",
+    "Statuswahl schließen": "Închide alegerea stării",
+    "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.": "Starea materialului în această zi, așa cum o setează Einsatzleitung: Aufbau, Vorhaltung, Abbau sau Aufbau und Abbau (FA, ATWS, Sh2, semnale Lf, EL6, TD …). Setată, are prioritate față de starea dedusă din perioadă.",
+    "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle": "Observație LNW a rândului Sakra · Checkliste · Kontrolle",
+  // 30.09.2026 — Wortlaut 262 (statut du matériel posé par jour) et 257 (gabarit du LNW déduit du Kunde).
+    "Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status": "Setează starea pentru această zi: are prioritate față de starea dedusă din perioadă",
+    "automatisch (aus dem Zeitraum)": "automat (din perioadă)",
+    "von der Einsatzleitung gesetzt": "setat de Einsatzleitung",
+    "aus dem Kundennamen abgeleitet": "dedus din numele clientului",
+    "Vorlage nach Kunde festgelegt": "Șablon stabilit după client",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Verificat la ieșirea din câmp",
     "Bitte eine Zahl eingeben — Stunden pro Woche": "Introdu un număr — ore pe săptămână",

@@ -133,6 +133,7 @@ import {
   SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
   artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
+  statusProTagLesen, statusVon, MATERIAL_STATI, tagEchtesDatum,
 } from "./lnwMaterial.js";
 
 export {
@@ -140,6 +141,7 @@ export {
   MATERIAL_MODUS, MATERIAL_MODI, MATERIAL_STATUS,
   SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
   artikelVon, zahlSchreiben,
+  MATERIAL_STATI, statusVon, statusProTagLesen,
 };
 
 /** Les sept champs du Kopf, dans l'ordre ou les manuels les nomment.
@@ -264,6 +266,10 @@ export function materialZeileNormalisieren(m) {
   if (von && bis && von > bis) { const t = von; von = bis; bis = t; }
   setzen(o, "von", von); setzen(o, "bis", bis);
   setzen(o, "modus", modusVon(m.modus));
+  // Wortlaut 262 (30.09) : le statut posé par jour (Aufbau, Vorhaltung, Abbau,
+  // Aufbau und Abbau) est une donnée de la commande ; il prime sur la déduction.
+  const spt = statusProTagLesen(m.statusProTag);
+  if (spt) o.statusProTag = spt;
   return (o.artikel || o.menge != null || o.meter != null) ? o : null;
 }
 
@@ -469,6 +475,26 @@ export function materialSetzen(nachweis, index, zeile) {
   } else if (z) m.push(z);
   if (m.length) n.material = m; else delete n.material;
   return nachweisNormalisieren(n);
+}
+
+/** Wortlaut 262 : pose (ou retire, avec `status` vide) le statut d'UN jour sur une
+ *  ligne de matériel. Le jour et le statut passent par les normaliseurs : un jour
+ *  invalide ou un statut hors des quatre est refusé, jamais deviné. */
+export function materialStatusSetzen(nachweis, index, tag, status) {
+  const n = kopie(nachweisNormalisieren(nachweis) || {});
+  const m = liste(n.material).slice();
+  const i = Number(index);
+  if (!Number.isInteger(i) || i < 0 || i >= m.length) {
+    throw new Error("Diese Materialzeile gibt es nicht");
+  }
+  const t = tagVon(tag);
+  if (!t || !tagEchtesDatum(t)) throw new Error("Ohne gültiges Datum lässt sich kein Status setzen");
+  const st = statusVon(status);
+  if (status && !st) throw new Error("Diesen Materialstatus gibt es nicht");
+  const zeile = { ...m[i], statusProTag: { ...(m[i].statusProTag || {}) } };
+  if (st) zeile.statusProTag[t] = st; else delete zeile.statusProTag[t];
+  if (!Object.keys(zeile.statusProTag).length) delete zeile.statusProTag;
+  return materialSetzen(n, i, zeile);
 }
 
 export function materialEntfernen(nachweis, index) {
@@ -710,6 +736,10 @@ export const FELD_ERKLAERUNG = Object.freeze({
   modus: Object.freeze({
     wozu: "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?",
     landet: "LNW Bemerkung · Status des Tages",
+  }),
+  status: Object.freeze({
+    wozu: "Der Status des Materials an diesem Tag, wie die Einsatzleitung ihn setzt: Aufbau, Vorhaltung, Abbau oder Aufbau und Abbau (FA, ATWS, Sh2, Lf-Signale, EL6, TD …). Gesetzt schlägt er den aus dem Zeitraum abgeleiteten Status.",
+    landet: "LNW Bemerkung der Sakra-Zeile · Checkliste · Kontrolle",
   }),
   sakra: Object.freeze({
     wozu: "Die verantwortliche Person des Tages. Nur ihre Zeile trägt Material und Bemerkung.",

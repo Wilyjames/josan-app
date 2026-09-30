@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { normSd } from "../lohn.js";
 import {
-  LNW_FWD, LNW_INFRAGO, LNW_TYPEN,
+  LNW_FWD, LNW_INFRAGO, LNW_TYPEN_MIT_MUSTER,
   AUSFALL_NACH_STATUS, AUSFALL_NIE, AUSFALL_IMMER,
   PERIODE_ISO_WOCHE, PERIODE_STANDARD,
   normKunde, normKundenStamm, kundenStammVon, kundeFuer, kundeEntscheidung,
@@ -37,16 +37,23 @@ const INFRAGO_KUNDE = {
 };
 
 describe("Le Kunde se règle, il ne se devine pas", () => {
-  it("un nom qui ressemble à un modèle ne DONNE PAS ce modèle", () => {
-    // Le piège : « InfraGo Test » porte le nom d'un modèle. Rien ne doit en
-    // sortir tant qu'un humain n'a pas choisi.
-    const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }] });
+  it("Wortlaut 257 : un nom qui PORTE un modèle, à mot entier, le donne ; un fragment ne donne rien", () => {
+    // Avant la clause 257 (30.09), « InfraGo Test » ne devait rien décider.
+    // Wilfrid a tranché : « quand c est infrago c est infrago leistungsnachweis ».
+    const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }, { name: "Infragosse Bau" }] });
     const e = kundeEntscheidung(sd, "InfraGo Test");
-    expect(e.geregelt).toBe(false);
-    expect(e.refus.code).toBe("kunde_nicht_geregelt");
-    expect(e.kunde.lnwTyp).toBeNull();
-    // L'alerte est une alerte de CHOIX : les quatre possibilités sont offertes.
-    expect(e.wahl).toEqual(LNW_TYPEN);
+    expect(e.geregelt).toBe(true);
+    expect(e.refus).toBeNull();
+    expect(e.quelle).toBe("name");
+    expect(e.kunde.lnwTyp).toBe(LNW_INFRAGO);
+    // Un fragment de mot n'est pas le mot : rien ne sort, l'humain choisit
+    // parmi les TROIS gabarits, plus jamais cinq.
+    const f = kundeEntscheidung(sd, "Infragosse Bau");
+    expect(f.geregelt).toBe(false);
+    expect(f.refus.code).toBe("kunde_nicht_geregelt");
+    expect(f.kunde.lnwTyp).toBeNull();
+    expect(f.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
+    expect(f.wahl).toHaveLength(3);
   });
 
   it("un Kunde absent des Stammdaten refuse aussi, et dit son nom", () => {
@@ -57,11 +64,12 @@ describe("Le Kunde se règle, il ne se devine pas", () => {
     expect(e.refus.kunde).toBe("Niemand GmbH");
   });
 
-  it("un Kunde réglé sur « andere » est réglé, mais sans muster", () => {
+  it("Wortlaut 257 : « andere » n'est plus une décision — le choix est à refaire parmi les trois", () => {
     const sd = normSd({ kundenStammdaten: [{ name: "Beta Gleisbau", lnwTyp: "andere" }] });
     const e = kundeEntscheidung(sd, "Beta Gleisbau");
-    expect(e.geregelt).toBe(true);
+    expect(e.geregelt).toBe(false);
     expect(e.refus.code).toBe("kein_muster");
+    expect(e.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
   });
 
   it("le rapprochement du nom est une ÉGALITÉ, pas une ressemblance", () => {

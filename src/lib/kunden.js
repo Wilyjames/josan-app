@@ -338,23 +338,67 @@ export function kundeFuer(sd, name) {
  *     manque quelque chose », il montre ce qu'il y a à décider.
  *   · `refus` — nommé, jamais un `false` nu.
  */
+/**
+ *  Wortlaut 257 (30.09.2026, Wilfrid) : « pour le type des leistungsnachweis .. quand
+ *  c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd
+ *  leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste
+ *  on doit pouvoir choisir entre 3 pour l instant ».
+ *
+ *  LE NOM DU KUNDE DÉCIDE DU GABARIT, ce qui renverse la règle écrite plus haut
+ *  (« Der Name eines Kunden entscheidet nichts »). Trois noms sont reconnus, comme
+ *  MOTS entiers du nom (« DB InfraGO AG », « FWD GmbH », « FSG GmbH ») : InfraGO,
+ *  FWD, FSG. Un nom qui ne porte aucun des trois ne déduit rien : la personne
+ *  choisit parmi les trois gabarits, et seulement ces trois « pour l'instant ».
+ */
+export function lnwTypAusName(name) {
+  const n = gross(name);
+  if (!n) return null;
+  if (/(^|[^A-Z0-9])INFRA\s?GO([^A-Z0-9]|$)/.test(n)) return LNW_INFRAGO;
+  if (/(^|[^A-Z0-9])FWD([^A-Z0-9]|$)/.test(n)) return LNW_FWD;
+  if (/(^|[^A-Z0-9])FSG([^A-Z0-9]|$)/.test(n)) return LNW_FSG;
+  return null;
+}
+
+/**
+ *  Le gabarit d'un Kunde et sa source : la fiche des Stammdaten quand elle porte un
+ *  des trois gabarits (quelle « stammdaten »), sinon le nom (quelle « name »), sinon
+ *  rien (typ null) ; wahl = les trois seuls gabarits (clause 257). Un gabarit déduit
+ *  du nom est VERROUILLÉ à l'écran : il ne se choisit pas contre le nom.
+ */
+export function lnwTypFuerKunde(kunde) {
+  const k = kunde && typeof kunde === "object" ? kunde : null;
+  const eigen = txt(k && k.lnwTyp);
+  if (istMusterTyp(eigen)) return { typ: eigen, quelle: "stammdaten", wahl: LNW_TYPEN_MIT_MUSTER.slice() };
+  const ausName = lnwTypAusName(k && k.name);
+  if (ausName) return { typ: ausName, quelle: "name", wahl: LNW_TYPEN_MIT_MUSTER.slice() };
+  return { typ: null, quelle: null, wahl: LNW_TYPEN_MIT_MUSTER.slice() };
+}
+
 export function kundeEntscheidung(sd, name) {
   const n = txt(name);
-  if (!n) return { geregelt: false, kunde: null, wahl: LNW_TYPEN.slice(), refus: refusKunde("kein_kunde") };
+  if (!n) return { geregelt: false, kunde: null, quelle: null, wahl: LNW_TYPEN_MIT_MUSTER.slice(), refus: refusKunde("kein_kunde") };
   const k = kundeFuer(sd, n);
+  // Wortlaut 257 : le nom déduit le gabarit quand la fiche n'en porte pas un des
+  // trois ; le choix humain reste ouvert sinon, parmi les trois seulement.
+  const ded = lnwTypFuerKunde(k || { name: n });
+  if (ded.typ && ded.quelle === "name") {
+    return { geregelt: true, kunde: { ...(k || normKunde({ name: n })), lnwTyp: ded.typ }, quelle: "name", wahl: ded.wahl, refus: null };
+  }
   if (!k || !k.lnwTyp) {
     return {
-      geregelt: false, kunde: k, wahl: LNW_TYPEN.slice(),
+      geregelt: false, kunde: k, quelle: null, wahl: ded.wahl,
       refus: refusKunde("kunde_nicht_geregelt", { kunde: n }),
     };
   }
   if (!istMusterTyp(k.lnwTyp)) {
+    // « andere » et « manuell » d'avant la clause 257 ne sont plus une décision :
+    // le choix est à refaire parmi les trois. Le motif garde son nom historique.
     return {
-      geregelt: true, kunde: k, wahl: LNW_TYPEN.slice(),
+      geregelt: false, kunde: k, quelle: null, wahl: ded.wahl,
       refus: refusKunde("kein_muster", { kunde: n, lnwTyp: k.lnwTyp }),
     };
   }
-  return { geregelt: true, kunde: k, wahl: LNW_TYPEN.slice(), refus: null };
+  return { geregelt: true, kunde: k, quelle: "stammdaten", wahl: ded.wahl, refus: null };
 }
 
 // ------------------------------------------------------------

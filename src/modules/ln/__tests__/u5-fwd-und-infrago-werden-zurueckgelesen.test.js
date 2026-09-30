@@ -237,12 +237,14 @@ describe("InfraGO — une nuit", () => {
 
 describe("Ce que la chaîne refuse de faire toute seule", () => {
   it("un Kunde non réglé rend une DÉCISION visible, pas un document", () => {
-    const sd = { kundenStammdaten: [{ name: "InfraGo Test" }] };
-    const e = kundeEntscheidung(sd, "InfraGo Test");
+    // Wortlaut 257 (30.09) : un nom qui porte « InfraGo » déciderait ; on prend
+    // donc un Kunde dont le nom ne porte aucun des trois gabarits.
+    const sd = { kundenStammdaten: [{ name: "Zeta Gleisbau Test" }] };
+    const e = kundeEntscheidung(sd, "Zeta Gleisbau Test");
     expect(e.geregelt).toBe(false);
-    // CINQ choix depuis la clause 230 : FSG est un gabarit à part entière (le
-    // formulaire du FWD avec « FSG GmbH » comme Auftragnehmer).
-    expect(e.wahl).toHaveLength(5);
+    // TROIS choix, et seulement ces trois « pour l'instant » (clause 257) : FSG en
+    // fait partie (le formulaire du FWD avec « FSG GmbH » comme Auftragnehmer).
+    expect(e.wahl).toHaveLength(3);
     expect(e.wahl).toContain("FSG");
     const r = lnwVorbereiten({ kunde: e.kunde, einsaetze: dreiTageZwanzig() });
     expect(r.vorbereitungen).toEqual([]);
