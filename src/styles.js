@@ -9699,4 +9699,119 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-empf li{justify-content:flex-start}
 }
 /* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ===================================================================
+   == ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG == L ECRAN QUI MONTRE LE CALCUL
+   30.09.2026 . F2, update 13 du concept (Wortlaut 219), clause 224 pour
+   les parametres, clause 228 pour le rendu.
+
+   CE QUE CET ECRAN DOIT FAIRE LIRE, ET QUI COMMANDE SA FORME :
+     1. UN FAIT, SA FORMULE ET SA SOURCE, dans cet ordre. Le chiffre est
+        en chiffres tabulaires, la formule juste dessous en petit, la
+        qualite de source en micro. Trois rangs de taille, jamais plus.
+     2. UN INCONNU RESTE UN INCONNU. « prüfen », « Regel fehlt »,
+        « unbekannt » se posent a la place du chiffre, sur la meme ligne
+        et avec la meme place : rien ne bouge quand la valeur arrive.
+     3. L ETAT SE LIT DANS SA PASTILLE (charte 4B.6). Le bouton qui pose
+        la decision reste le bouton de la maison ; il ne prend pas la
+        couleur du verdict.
+     4. AU TELEPHONE, UNE COLONNE. Les faits passent l un sous l autre,
+        les six champs de l offre aussi, les gestes prennent la largeur
+        et font 44 px. Aucun defilement horizontal.
+
+   Aucune couleur en dur, aucun !important, aucun degrade : jetons de P0
+   seulement, et le theme sombre suit ses jetons sans une regle de plus.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.uke{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+/* L en-tete colle : un dossier long garde son titre et sa phrase. */
+.uke-kopf{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:var(--sp-1);
+ background:var(--flaeche-tief);border:1px solid var(--linie);border-radius:var(--r-m);
+ padding:var(--sp-3);padding-top:calc(var(--sp-3) + var(--sicher-oben))}
+.uke-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ color:var(--tinte)}
+
+/* -- LES PARAMETRES DE LA CLAUSE 224. Chaque chiffre porte sa marque ;
+      un seul geste les ouvre, et il fait 44 px. -- */
+.uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
+ align-self:flex-start}
+.uke-param-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.uke-param-liste>li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3)}
+.uke-param-name{font-weight:var(--fw-stark);color:var(--tx-body);min-width:14ch}
+.uke-param-wert{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+
+/* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
+.uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.uke-fall{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.uke-fall-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.uke-fall-wer{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);min-width:0;
+ overflow-wrap:break-word}
+.uke-fall-wo{font-size:var(--t-klein);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
+
+/* -- LES SIX FAITS. Deux colonnes sur ordinateur, une au telephone. Le
+      libelle au-dessus de sa valeur : une etiquette a gauche coupe la
+      formule en deux sur un ecran etroit. -- */
+.uke-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:var(--sp-3);margin:0;min-width:0}
+.uke-fakten>div{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+.uke-fakten dt{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-fakten dd{margin:0;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ color:var(--tinte);overflow-wrap:break-word}
+.uke-fakten dd .num{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);
+ font-size:var(--t-kopf)}
+/* La formule se lit, elle ne se survole pas : elle est SOUS le chiffre. */
+.uke-formel{font-size:var(--t-klein);color:var(--tx-body);font-family:var(--jf-mono);
+ overflow-wrap:anywhere}
+.uke-quelle{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--akzent-tx)}
+.uke-messen{min-height:var(--tap);align-self:flex-start}
+/* Dans une carte de fait, l aide n a pas besoin de son propre fond : elle
+   en a deja un. On lui retire le sien plutot que d empiler deux surfaces. */
+.uke-fakten dd .hint,.uke-suche .hint,.uke-fest .hint{background:transparent;padding:0;margin-top:0}
+
+/* -- LA RECHERCHE EXTERNE : destination et dates, jamais un domicile. -- */
+.uke-suche{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+.uke-suche>.btn-ghost{min-height:var(--tap)}
+.uke-wert{min-width:0;overflow-wrap:break-word;color:var(--tinte)}
+
+/* -- L OFFRE : six champs patients (clause 249). -- */
+.uke-angebot{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:var(--sp-3);min-width:0}
+.uke-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.uke-feld>span{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-feld .inp{min-height:var(--tap)}
+.uke-feld .gf{min-width:0}
+
+/* -- CE QUI EST DEJA DECIDE, et son chemin de retour. -- */
+.uke-fest{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+
+/* -- LES GESTES, EN BAS, AU POUCE. -- */
+.uke-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.uke-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.uke-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+.uke-akt>.btn-prim{width:auto;min-height:var(--tap);padding-left:var(--sp-5);padding-right:var(--sp-5)}
+.uke-akt>.btn-danger{min-height:var(--tap)}
+.uke-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);border-radius:var(--r-s);
+ padding:var(--sp-3);font-size:var(--t-klein);font-weight:var(--fw-stark);overflow-wrap:break-word}
+
+@media(max-width:430px){
+ .uke-kopf{padding:var(--sp-2);padding-top:calc(var(--sp-2) + var(--sicher-oben))}
+ .uke-fakten,.uke-angebot{grid-template-columns:1fr}
+ .uke-param-auf{width:100%;justify-content:center}
+ .uke-param-name{min-width:100%}
+ .uke-suche>.btn-ghost{width:100%;justify-content:center}
+ .uke-wahl{width:100%}
+ .uke-wahl>.chip-pick{width:100%;justify-content:flex-start}
+ .uke-akt>.btn-prim,.uke-akt>.btn-danger{width:100%}
+}
+/* ---- fin ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG ---- */
 `;

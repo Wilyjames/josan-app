@@ -193,6 +193,22 @@ export function tageInFolge(tage = []) {
   return { laenge: laenge(laengster), von: laengster.von, bis: laengster.bis, bloecke };
 }
 
+/** Une Schicht est-elle une Schicht de NUIT ? Lue dans l'horaire du plan
+ *  (« 20:00 - 06:00 »). La réponse est `null` quand l'horaire est absent ou
+ *  illisible : une équipe dont on ignore les heures n'est pas une équipe de
+ *  jour par défaut, et compter ses nuits comme celles d'une équipe de jour en
+ *  retirerait une. */
+export function istNachtschicht(uhrzeit) {
+  const s = clean(uhrzeit);
+  const m = /^(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/.exec(s);
+  if (!m) return null;
+  const von = (+m[1]) * 60 + (+m[2]);
+  const bis = (+m[3]) * 60 + (+m[4]);
+  // Un service qui franchit minuit, ou qui commence le soir : c'est la nuit.
+  if (bis < von) return true;
+  return von >= 19 * 60;
+}
+
 /** Les nuits nécessaires, et la formule qui les donne.
  *
  *  UNE SCHICHT DE JOUR sur N jours qui se suivent demande N−1 nuits : on
@@ -278,14 +294,15 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
       formel: "keine Fahrten", annahmen, kmGesamt: null, fehlt: ["fahrten"] };
   const kmGesamt = rund2(f * 2 * d);
   annahmen.push(`${f} Hin- und Rückfahrten × 2 × ${d} km = ${kmGesamt} km`);
-  let betrag = null, formel = "";
-  if (stand.regel === "km_satz") {
-    betrag = rund2(kmGesamt * Number(P.kmSatzEuro));
-    formel = `${kmGesamt} km × ${P.kmSatzEuro} €/km`;
-  } else {
-    betrag = betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
-    formel = `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${P.preisEurL} €/l`;
-  }
+  // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
+  // deux lignes produit le montant, et la formule dit laquelle.
+  const nachKm = stand.regel === "km_satz";
+  const betrag = nachKm
+    ? rund2(kmGesamt * Number(P.kmSatzEuro))
+    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
+  let formel = nachKm
+    ? `${kmGesamt} km × ${P.kmSatzEuro} €/km`
+    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${P.preisEurL} €/l`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };
@@ -317,10 +334,10 @@ export function unterkunftKosten({ naechte = 0, preisProNachtEuro = null,
   const grund = rund2(n * preis);
   teile.push({ was: "Nächte", formel: `${n} × ${preis} €`, betrag: grund });
   let summe = grund;
-  for (const [was, wert, text] of [
-    ["Fixkosten", fixkostenEuro, "Fixkosten"],
-    ["lokale Fahrten", lokaleFahrtenEuro, "lokale Fahrten"],
-    ["Stornokosten", stornoEuro, "Stornokosten"],
+  for (const [text, wert] of [
+    ["Fixkosten", fixkostenEuro],
+    ["lokale Fahrten", lokaleFahrtenEuro],
+    ["Stornokosten", stornoEuro],
   ]) {
     const v = Number(wert);
     if (!Number.isFinite(v) || v <= 0) continue;
