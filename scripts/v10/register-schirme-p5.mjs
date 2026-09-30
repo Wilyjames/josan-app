@@ -562,6 +562,77 @@ schirme.push({
   ],
 });
 
+schirme.push({
+  id: "wirtschaft",
+  titel: "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 9, Defizitanalyse/Wirtschaft), 228 (le rendu), 232",
+  phase: "E · E1 (l'écran et ses portes), intégrateur (la porte du menu, le mot « Wirtschaft »)",
+  datei: "src/modules/statistik/components/Wirtschaft.jsx",
+  profile: ["statistiker", "chefin", "master"],
+  tueren: [{
+    weg: "STATISTIK > « Wirtschaft » (la vue defizit, l'ancien onglet Defizit-Analyse reste en dessous)",
+    sicht: "defizit", wirt: "src/modules/statistik/components/StatistikBereich.jsx",
+    anker: ["statistik.wirtschaft"],
+  }],
+  anker: ["wirtschaft.aktionen", "wirtschaft.baustelle-wahl", "wirtschaft.befund", "wirtschaft.befund.abschliessen", "wirtschaft.befund.anlegen", "wirtschaft.befund.aufgabe", "wirtschaft.befund.aufgabe-id", "wirtschaft.befund.besitzer", "wirtschaft.befund.form", "wirtschaft.befund.frist", "wirtschaft.befund.nachher", "wirtschaft.befund.nachweis", "wirtschaft.befund.titel", "wirtschaft.befund.ursache", "wirtschaft.befund.wirkung", "wirtschaft.befunde", "wirtschaft.befunde.leer", "wirtschaft.befunde.liste", "wirtschaft.beitraege", "wirtschaft.beitraege.doppelt", "wirtschaft.beitraege.ungedeckt", "wirtschaft.beitrag", "wirtschaft.beitrag.vorschlagen", "wirtschaft.budget", "wirtschaft.budget.ergebnis", "wirtschaft.budget.kein", "wirtschaft.erloes", "wirtschaft.kopf", "wirtschaft.kosten", "wirtschaft.leer", "wirtschaft.luecke", "wirtschaft.luecken", "wirtschaft.reihen", "wirtschaft.reihen.achse", "wirtschaft.reihen.achse-wahl", "wirtschaft.reihen.ohne-datum", "wirtschaft.reihen.punkt", "wirtschaft.reihen.tabelle", "wirtschaft.schirm", "wirtschaft.simulator", "wirtschaft.simulator.abgelehnt", "wirtschaft.simulator.ergebnis", "wirtschaft.simulator.fahrten", "wirtschaft.simulator.hinweis", "wirtschaft.simulator.hotel", "wirtschaft.simulator.kosten-fahrt", "wirtschaft.simulator.naechte", "wirtschaft.simulator.preis-nacht", "wirtschaft.simulator.re-betrag", "wirtschaft.simulator.rechnen", "wirtschaft.simulator.rechnung", "wirtschaft.simulator.satz", "wirtschaft.simulator.satz-alt", "wirtschaft.simulator.satz-neu", "wirtschaft.simulator.schritt", "wirtschaft.simulator.stunden", "wirtschaft.ungelesen", "wirtschaft.urteil", "wirtschaft.vergleich", "wirtschaft.vergleich.ergebnis", "wirtschaft.vergleich.kein", "wirtschaft.vergleich.nenner", "wirtschaft.vergleich.nenner-wahl", "wirtschaft.vollstaendigkeit"],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "wi-r1",
+      titel: "La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »",
+      gesten: ["Ouvrir STATISTIK > Wirtschaft en profil statistiker sur la démo ; choisir dans wirtschaft.baustelle-wahl une Baustelle dont une facture manque."],
+      lesen: ["wirtschaft.vollstaendigkeit est rendu plus haut que wirtschaft.urteil ; wirtschaft.urteil porte data-urteil=\"defizit_vermutet\", jamais « defizit_bestaetigt » ; chaque wirtschaft.luecke porte sa nature (data-luecke-art) ; wirtschaft.erloes montre facturé, encaissé et réalisé non facturé séparément."],
+    },
+    {
+      id: "wi-r2",
+      titel: "« Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque",
+      gesten: ["Sur la même Baustelle, ouvrir wirtschaft.befund.form sans remplir titre, cause, effet, propriétaire ou délai ; puis poser une cause « bestätigt » sur un écart à la médiane."],
+      lesen: ["wirtschaft.befund.anlegen est désactivé ET porte son motif dans title ; une cause « bestätigt » posée sur une comparaison revient à « vermutet » (une corrélation n'est pas une cause) ; un Befund posé sonne chez son seul propriétaire et crée une seule tâche."],
+    },
+    {
+      id: "wi-r3",
+      titel: "Le simulateur calcule au bouton et n'écrit rien",
+      gesten: ["Renseigner wirtschaft.simulator.naechte, preis-nacht, fahrten et kosten-fahrt, puis wirtschaft.simulator.rechnen ; recommencer avec une entrée vide."],
+      lesen: ["wirtschaft.simulator.ergebnis dit la formule et le résultat ; aucun acte au Verlauf, aucune écriture au magasin ; avec une entrée manquante, wirtschaft.simulator.abgelehnt nomme ce qui manque au lieu de calculer avec un zéro."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "unterkunft-entscheidung",
+  titel: "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 13), 224 (les paramètres du logement), 228 (le rendu), 232",
+  phase: "F · F2 (l'écran, ses portes, la recette), intégrateur (l'ancre de la porte)",
+  datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+  profile: ["unterkunft", "einsatzleiter", "teamleiter", "fahrgemeinschaft", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-entscheidung"],
+  }],
+  anker: ["unterkunft-entscheidung", "unterkunft-entscheidung.fall", "unterkunft-entscheidung.fall.angebot.fix", "unterkunft-entscheidung.fall.angebot.haus", "unterkunft-entscheidung.fall.angebot.lokal", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.angebot.preis", "unterkunft-entscheidung.fall.angebot.quelle", "unterkunft-entscheidung.fall.angebot.storno", "unterkunft-entscheidung.fall.dringlichkeit", "unterkunft-entscheidung.fall.entfernung", "unterkunft-entscheidung.fall.ersparnis", "unterkunft-entscheidung.fall.fahrt", "unterkunft-entscheidung.fall.fehler", "unterkunft-entscheidung.fall.festgehalten", "unterkunft-entscheidung.fall.festhalten", "unterkunft-entscheidung.fall.grund", "unterkunft-entscheidung.fall.messen", "unterkunft-entscheidung.fall.naechte", "unterkunft-entscheidung.fall.stand", "unterkunft-entscheidung.fall.suche", "unterkunft-entscheidung.fall.unterkunft", "unterkunft-entscheidung.fall.zuordnen", "unterkunft-entscheidung.fall.zuruecknehmen", "unterkunft-entscheidung.leer", "unterkunft-entscheidung.liste", "unterkunft-entscheidung.parameter"],
+  ankerGabarit: [
+    { praefix: "unterkunft-entscheidung.fall.wahl.", beispiel: "unterkunft-entscheidung.fall.wahl.haus", was: "le choix d'une offre par sa clé (haus, lokal, fix)" },
+    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des sept paramètres de la clause 224, par son champ" },
+  ],
+  rezepte: [
+    {
+      id: "ue-r1",
+      titel: "Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré",
+      gesten: ["Ouvrir UNTERKUNFT > « Entscheidung » sur la démo ; ouvrir un cas de unterkunft-entscheidung.liste."],
+      lesen: ["unterkunft-entscheidung.fall.naechte, fall.fahrt (la formule en euros au format de la maison), fall.ersparnis, fall.dringlichkeit et fall.entfernung sont rendus ; « berechnet » se paie d'un clic sur fall.messen ; la durée en minutes dit « unbekannt » ; unterkunft-entscheidung.parameter marque les valeurs non confirmées par JOSAN, et aucun plafond par nuit n'est inventé."],
+    },
+    {
+      id: "ue-r2",
+      titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
+      gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
+      lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------

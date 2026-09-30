@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-30 17:51.
+Compile le 2026-09-30 18:33.
 
 ## Le compte
 
 254 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 243 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
+autres, 244 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -18,7 +18,6 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 242 : « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la
 261 : L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE,
 263 : LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA
-264 : L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes
 265 : TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION,
 
 ## Les numeros ambigus par construction (lecon G4)
@@ -283,9 +282,9 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 257 | LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT | — | 5 | — |
 | 258 | TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE | — | 8 | — |
 | 259 | UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA | — | 10 | — |
-| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | — | 23 | — |
+| 260 | ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à | — | 24 | — |
 | 261 | L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE, | — | 0 | — |
 | 262 | LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET | — | 5 | — |
 | 263 | LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA | — | 0 | — |
-| 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | — | 0 | — |
+| 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | — | 1 | — |
 | 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | — | 0 | — |

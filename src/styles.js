@@ -9329,10 +9329,19 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       Les marges negatives rendent au fond la largeur de la carte, que le
       rembourrage de .akt lui prenait ; le rembourrage les restitue en
       espace. C est la seule facon de coller un en-tete DANS une carte
-      rembourree sans que le contenu passe a nu sous lui. -- */
+      rembourree sans que le contenu passe a nu sous lui.
+      30.09.2026 — LA BANDE AU-DESSUS DE L EN-TETE. Un collant se colle au
+      bord du CONTENU de son defileur, pas a son bord exterieur : avec top 0,
+      l en-tete s arretait a 24 px du haut du voile, et dans ce rembourrage
+      le contenu defilait a la vue (mesure au navigateur : « Anlage B … »,
+      les en-tetes de tableau, au-dessus de « Baustellenkontrolle
+      vorbereiten »). Il colle donc a l oppose de l AIR du voile (section 11,
+      --voile-luft) : defile, il couvre la bande ; au repos, rien ne bouge.
+      La zone sure du haut n entre pas dans le calcul : le rembourrage de
+      l en-tete ne la porte pas, et un titre ne se glisse pas sous l encoche. -- */
 .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
 .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
- position:sticky;top:0;z-index:3;background:var(--flaeche);
+ position:sticky;top:calc(var(--voile-luft, 0px) * -1);z-index:3;background:var(--flaeche);
  margin-top:calc(var(--sp-4) * -1);
  margin-left:calc(var(--sp-4) * -1);
  margin-right:calc(var(--sp-4) * -1);
@@ -9420,8 +9429,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  margin-top:var(--sp-2);padding-top:var(--sp-3);
  border-top:1px solid var(--linie-weich)}
 .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{min-height:var(--tap)}
+/* 30.09.2026 — LA MEME BANDE, EN BAS. Le pied collait a 24 px du bas du
+   voile, et des cellules du tableau defilaient dessous (mesure au
+   navigateur). Il colle a l oppose de TOUT le rembourrage bas du voile,
+   air et zone sure : son propre rembourrage porte deja la zone sure, et
+   ses boutons restent au-dessus de l indicateur d accueil. */
 .phc-panel>.ckl>.ckl-akt{
- position:sticky;bottom:0;z-index:2;background:var(--flaeche);
+ position:sticky;bottom:calc((var(--voile-luft, 0px) + var(--sicher-unten)) * -1);z-index:2;background:var(--flaeche);
  margin-left:calc(var(--sp-4) * -1);margin-right:calc(var(--sp-4) * -1);
  margin-bottom:calc(var(--sp-4) * -1);
  padding-left:var(--sp-4);padding-right:var(--sp-4);
@@ -9574,25 +9588,28 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       lui-meme (un panneau qui defile ne doit pas entrainer la page
       derriere lui) et il respecte les zones sures du telephone. Le
       rembourrage s AJOUTE a la hauteur sans border-box : les deux boites
-      le portent deja, on ne le defait pas. -- */
-/* -- 30.09.2026 · LE REMBOURRAGE DU HAUT APPARTIENT AU CONTENU, PAS AU VOILE.
-      DEFAUT MESURE AU NAVIGATEUR (Nachtrag du 30.09, 08h12) : le voile
-      portait 24 px de padding-top, et l en-tete collant (.ckl-kopf, .kvb-kopf,
-      .akt-kopf, .dka-kopf : sticky, top 0) se fixait A 24 PX du bord. Le
-      contenu defilait alors dans la bande laissee au-dessus de lui : des
-      lignes de la Checkliste passaient A NU sur le voile, au-dessus de leur
-      propre en-tete.
-      LA CAUSE : le voile EST le conteneur de defilement, et son top:0 se lit
-      par rapport a sa zone visible. Tant que le rembourrage est SUR LE VOILE,
-      il ne defile pas et l en-tete ne peut pas monter plus haut que lui.
-      LE REMEDE : le haut du voile vaut la zone sure et rien de plus ; l espace
-      passe au PANNEAU (margin-top), donc il defile avec le contenu et
-      l en-tete se colle au bord. Les trois autres cotes ne bougent pas :
-      eux n ont jamais gene personne, et un voile sans marge laterale collerait
-      la carte au bord de l ecran. -- */
+      le portent deja, on ne le defait pas.
+      30.09.2026 — L AIR DU VOILE EST NOMME (--voile-luft), une fois par
+      largeur : l en-tete et le pied colles (section 2) s en servent pour
+      coller a son oppose, et un air change ici ne rouvre pas la bande. -- */
+/* -- LE DEFAUT QUI A OUVERT CETTE BANDE, MESURE AU NAVIGATEUR (Nachtrag du
+      30.09, 08h12) : le voile portait 24 px de padding-top, et l en-tete
+      collant (.ckl-kopf, .kvb-kopf, .akt-kopf, .dka-kopf : sticky, top 0) se
+      fixait A 24 PX du bord. Le contenu defilait dans la bande laissee
+      au-dessus de lui : des lignes de la Checkliste passaient A NU sur le
+      voile, au-dessus de leur propre en-tete.
+      LA CAUSE : le voile EST le conteneur de defilement, et son top se lit par
+      rapport a sa zone visible ; un rembourrage POSE SUR LE VOILE ne defile
+      pas, donc l en-tete ne peut pas monter plus haut que lui.
+      LE REMEDE RETENU (fenetre voisine 000ee400, fusion 4b99ac8e) : l air
+      reste sur le voile mais il porte un nom, et l en-tete se decale de
+      -(--voile-luft) pour se coller au bord malgre lui ; le pied fait
+      l inverse en bas. Les deux cotes du defaut sont ainsi fermes, sans
+      rendre l espace au panneau. -- */
 .phc-voile{overscroll-behavior:contain;
- padding-top:var(--sicher-oben);
- padding-bottom:calc(var(--sp-5) + var(--sicher-unten));
+ --voile-luft:var(--sp-5);
+ padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+ padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
  padding-left:calc(var(--sp-3) + var(--sicher-links));
  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
 .phc-voile>.phc-panel{margin-top:var(--sp-5)}
@@ -9637,10 +9654,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .lnw-wahl>.inp{max-width:100%}
  /* Le voile serre ses marges : au telephone, chaque pixel de largeur
     appartient au contenu, zones sures comprises. */
- /* Meme regle qu au bureau : le haut appartient au contenu, sinon l en-tete
-    collant se fixe sous une bande dans laquelle le contenu defile. */
- .phc-voile{padding-top:var(--sicher-oben);
-  padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
+ /* L air est plus mince au telephone, et il reste NOMME : l en-tete et le
+    pied colles se decalent de cette valeur-la, pas d une autre. */
+ .phc-voile{--voile-luft:var(--sp-2);
+  padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+  padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
   padding-left:calc(var(--sp-2) + var(--sicher-links));
   padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
  .phc-voile>.phc-panel{margin-top:var(--sp-2)}

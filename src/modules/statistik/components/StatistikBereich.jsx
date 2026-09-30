@@ -1892,9 +1892,9 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // poste que `DefizitTab` rend depuis le 07.08 reste consultable dessous.
   // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
-  if (view === "defizit")   return (<>
+  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
     <Wirtschaft ctx={ctx} />
     <DefizitTab ctx={ctx} />
-  </>);
+  </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }
