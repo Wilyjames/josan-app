@@ -221,13 +221,30 @@ describe("UNITÉ · Wortlaut 263 ② — ce qui se corrige, et ce qui ne se corr
 
   it("un lot qui ne change rien n'écrit rien, et le dit ; un ordre impossible arrête tout le lot", () => {
     const { dok, gabarit } = lnw(LNW_INFRAGO);
-    const wie = dok.tabellen.blatt1[0].bemerkungen;
-    // Le même contenu qu'aujourd'hui : rien à écrire.
+    // Le même contenu qu'aujourd'hui : rien à écrire. La pause de la première
+    // ligne porte « 30 » — c'est une valeur CONNUE, et la renvoyer telle
+    // quelle n'est pas une modification.
+    expect(O.dokumentZelle(dok, "blatt1", 0, "pause").wert).toBe("30");
     const gleich = K.korrekturPruefenAlle(gabarit, dok, [
-      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: wie == null ? null : String(wie) },
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "pause", wert: "30" },
     ]);
     expect(gleich.refus.code).toBe("keine_aenderung");
     expect(K.korrekturPruefenAlle(gabarit, dok, []).refus.code).toBe("keine_aenderung");
+    // TROIS ÉTATS, ET NON DEUX. Le vordruck laisse la remarque BLANCHE PAR
+    // RÈGLE (elle est dans `frei`) ; renvoyer `""` ne change donc rien, tandis
+    // que `null` la rendrait à l'inconnu — et cela, c'est un vrai changement,
+    // qui ferait réapparaître « zu ergänzen ». Le banc le dit au lieu de le
+    // confondre : un inconnu n'est pas un blanc (n°450).
+    const bem = O.dokumentZelle(dok, "blatt1", 0, "bemerkungen");
+    expect([bem.bekannt, bem.frei], "la remarque naît blanche PAR RÈGLE").toEqual([false, true]);
+    expect(K.korrekturPruefenAlle(gabarit, dok, [
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "" },
+    ]).refus.code).toBe("keine_aenderung");
+    expect(K.korrekturPruefenAlle(gabarit, dok, [
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: null },
+    ]).aenderungen, "rendre un blanc à l'inconnu EST un changement").toEqual([
+      { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: null },
+    ]);
     // Un ordre impossible au MILIEU du lot : tout tombe, rien n'est appliqué.
     const kaputt = K.korrekturPruefenAlle(gabarit, dok, [
       { art: "zelle", tabelle: "blatt1", zeile: 0, feld: "bemerkungen", wert: "Aufbau" },
@@ -412,7 +429,12 @@ describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois
     });
     expect(buero.refus.code).toBe("spalte_nicht_korrigierbar");
     expect(W.version("state:dokumente")).toBe(nach);
-    expect(W.lies("state:dokumente").find((x) => x.id === dok.id).tabellen.blatt1[0].svs).toBeUndefined();
+    // La colonne du bureau est restée INCONNUE — `null`, la case que le
+    // vordruck ouvre et que personne ici ne remplit. Elle ne porte surtout pas
+    // le « 8,00 » refusé. (Un inconnu se dit `null` ; il ne disparaît pas.)
+    const zeile = W.lies("state:dokumente").find((x) => x.id === dok.id).tabellen.blatt1[0];
+    expect(zeile.svs).toBeNull();
+    expect(Array.isArray(zeile.frei) && zeile.frei.includes("svs"), "pas davantage blanche par règle").toBe(false);
   });
 });
 
@@ -514,16 +536,30 @@ describe("CHAÎNE · Wortlaut 263 ⑤ — le vrai moteur PDF écrit la Blockschr
       }
       return text;
     };
-    expect(/Berta Muster/.test(await lies(dok)), "personne n'a signé : aucun nom sur la feuille").toBe(false);
+    const zaehle = (t, w) => t.split(w).length - 1;
+    // LE NOM DE LA SAKRA EST DÉJÀ SUR LA FEUILLE — une fois par jour travaillé,
+    // dans la colonne « Name / Mitarbeiter ». Ce n'est pas la case Blockschrift,
+    // et un banc qui chercherait le nom « n'importe où » dirait donc n'importe
+    // quoi. Ce qui se mesure ici, c'est la CASE : sa firme, et le nom SOUS elle.
+    const avant = await lies(dok);
+    expect(zaehle(avant, "Berta Muster"), "les deux jours de la table, rien de plus").toBe(2);
+    expect(avant, "avant la signature, la case Blockschrift est vide").not.toContain("Josan GmbH");
     const r = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     const plan = await messeDokumentPdf(gabarit, r.dokument);
     expect(plan.ueberlaeufe, "rien ne déborde des cases").toEqual([]);
     const text = await lies(r.dokument);
-    expect(text).toContain("Josan GmbH");
-    expect(text).toContain("Berta Muster");
+    // Deux occurrences de plus, et deux seulement : la ligne de la signature
+    // (« nom · date ») et la case Blockschrift.
+    expect(zaehle(text, "Berta Muster")).toBe(4);
+    expect(zaehle(text, "Josan GmbH")).toBe(1);
+    // ET LA PLACE, pas seulement la présence : entre la firme et le libellé de
+    // la case, c'est bien le nom de la Sakra qui est écrit.
+    const kasten = text.slice(text.indexOf("Josan GmbH"), text.indexOf("Firma und Name des SAKRA in Blockschrift"));
+    expect(kasten, "la firme et le nom vivent DANS la case du SAKRA").toContain("Berta Muster");
     // La zone du Bauüberwacher, elle, reste vide : rien n'est fabriqué.
     expect(text).not.toContain(KUNDE_NAME);
+    expect(text, "la case du client reste un libellé nu").toContain("Firma und Name des Auftraggebers in Blockschrift");
   });
 });
 
@@ -560,7 +596,12 @@ describe("CHAÎNE · Wortlaut 263 ② — l'écran rendu offre la correction, et
     // S38 — la colonne du bureau ne se grise pas en silence : elle dit pourquoi.
     expect(html).toContain("Diese Spalte füllt das Büro des Auftraggebers aus");
     // Le bouton d'enregistrement refuse AVANT le clic, et porte son motif.
-    expect(html).toMatch(/data-anker="lnw-bearbeiten\.speichern"[^>]*disabled/);
+    // (L'ordre des attributs appartient au moteur de rendu : on lit la BALISE
+    // entière, on ne parie pas sur la place de `disabled`.)
+    const speichern = (html.match(/<button[^>]*data-anker="lnw-bearbeiten\.speichern"[^>]*>/) || [""])[0];
+    expect(speichern, "la balise du bouton se trouve").not.toBe("");
+    expect(speichern, "S38 — il est grisé …").toMatch(/\bdisabled\b/);
+    expect(speichern, "… et il dit pourquoi, dans son title").toContain("Noch nichts geändert");
     expect(html).toContain("Noch nichts geändert");
     // La ligne vide du vordruck le dit, au lieu d'offrir des champs.
     expect(html).toContain("Sie gehört zum Vordruck und bleibt leer");
