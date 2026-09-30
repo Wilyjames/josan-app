@@ -47,6 +47,7 @@ import {
   sakraVorschlag, zahlSchreiben,
   vorschauStatusAmTag, vorschauMengeAmTag, vorschauPosten, vorschauBemerkung,
   vorschauSpalten, vorschauPause, vorschauSakraZeile, feldErklaerung,
+  KOPF_FELDER,
 } from "../lib/nachweis.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../lib/woche.js";
 import { zusatzNormalisieren as zusatzNormalisierenModul, istLeererZusatz } from "../modules/einsatzsteuerung/zusatz.js";
@@ -233,8 +234,19 @@ describe("② les trois manuels : la Vorlage, l'Auftragnehmer, les colonnes", ()
       .toBe("2 x Sh2, Vorhaltung");
   });
 
-  it("la forme de l'interne Nr. attend Wilfrid, et le champ le DIT", () => {
-    expect(String(feldErklaerung("interneNr").wozu)).toMatch(/Wilfrid/);
+  it("Wortlaut 250 (3) — l'interne Nr. n'attend plus personne : texte libre, saisi pendant la planification", () => {
+    // « 3 texte libre..on va l ecrire pendant la planification » (Wilfrid,
+    // 29.09 au soir). La question était ouverte et l'explication de l'écran le
+    // disait ; elle est tranchée, et l'écran doit dire la RÉPONSE : ce que le
+    // champ est (un texte libre) et OÙ il se saisit (le Schicht-Detail).
+    const wozu = String(feldErklaerung("interneNr").wozu);
+    expect(wozu, "l'écran ne renvoie plus à une décision à prendre").not.toMatch(/Wilfrid/);
+    expect(wozu, "…ni à une forme encore à clarifier").not.toMatch(/zu klären|noch zu/i);
+    expect(wozu, "c'est un texte libre, et le champ le dit").toMatch(/freier Text/);
+    expect(wozu, "et il dit où il se saisit").toMatch(/Schicht-Detail/);
+    // Le champ existe toujours et il n'invente rien : il reste dans les sept
+    // champs du Kopf, à remplir à la main.
+    expect(KOPF_FELDER).toContain("interneNr");
     // Un champ sans explication n'en reçoit pas une générique.
     expect(feldErklaerung("gibtsnicht")).toBeNull();
   });
