@@ -422,7 +422,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   });
 
   it("⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison", () => {
-    //  Ces seize-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
+    //  Ces dix-huit-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
     //  un Wächter sans alerte, un dialogue fermé, un bandeau sans avis, un lien
     //  sans fichier. Leur vide est juste — mais il ne prouve rien sur les
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
@@ -448,6 +448,16 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter",
       "ln/LnPruefPanel",                   // liste vide
+      // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
+      // L'écran de correction du Leistungsnachweis-Manager se monte DANS
+      // `dateien/DokumentAnsicht`, qui ne l'ouvre que sur un document et son
+      // gabarit ; sans les deux, il n'a aucune case à offrir, et une grille de
+      // champs vides ferait croire à un Leistungsnachweis qui n'existe pas.
+      // Même désaveu que l'aperçu qui le porte, deux lignes plus haut. Il PEINT
+      // dès qu'on lui passe les deux, et son banc de livraison le mesure ainsi
+      // (lib/__tests__/wortlaut-263-der-ln-wird-digital, bloc « l'écran rendu
+      // offre la correction »).
+      "ln/LnwBearbeiten",
       "material/MaterialWaechter",
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
@@ -460,7 +470,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces dix-sept s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces dix-huit s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

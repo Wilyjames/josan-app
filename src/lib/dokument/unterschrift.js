@@ -135,19 +135,45 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   return refus("zone_nur_papier", { zone: zone.id });
 }
 
-/** Où en est la signature : chaque zone avec sa signature ou `null`, et le
- *  compte. `vollstaendig` n'est vrai que si TOUTES les zones sont signées —
- *  une zone de papier ne se signe pas dans l'app, le papier la complète. */
+/**
+ *  Où en est la signature : chaque zone avec sa signature ou `null`, et le
+ *  compte.
+ *
+ *  30.09.2026 · Wortlaut 263 ④ — « LA DERNIÈRE ZONE SIGNABLE », ET NON LA
+ *  DERNIÈRE CASE DU BLOC.
+ *
+ *  LE FAIT, mesuré au banc wortlaut-263. `vollstaendig` exigeait que TOUTES
+ *  les zones du gabarit soient signées, zones de papier comprises. Sur la
+ *  Checkliste, les trois zones se signent dans l'app : la règle ne se voyait
+ *  pas. Sur le Leistungsnachweis, deux des quatre entrées du bloc ne sont pas
+ *  des zones de signature du tout — ce sont les cases « Firma und Name … in
+ *  Blockschrift », des lignes de NOM sous le trait. Personne ne peut les
+ *  signer, ni dans l'app ni ailleurs : le document ne pouvait donc JAMAIS
+ *  devenir « unterschrieben » par la route de l'app, quoi que signent la
+ *  Sakra et le Bauüberwacher. Wortlaut 260 dit pourtant « une version dont
+ *  toutes les zones sont signées est figée », et 263 ⑥ fait partir le retour
+ *  au manager à ce moment-là.
+ *
+ *  LA RÈGLE NE FAIBLIT PAS, ELLE SE DIT JUSTE : `vollstaendig` compte les
+ *  zones QU'ON PEUT SIGNER DANS L'APP (`imApp`). Une zone de papier n'est pas
+ *  tenue pour signée — elle n'entre simplement pas dans le compte, parce
+ *  qu'aucune signature ne s'y pose. `gesamt` reste le nombre de zones du bloc,
+ *  pour que l'écran les montre toutes, chacune avec son motif. Un gabarit sans
+ *  aucune zone signable ne devient jamais complet : `imApp` vaut alors 0.
+ */
 export function unterschriftenStand(dokument, zonen) {
   const d = normDokument(dokument);
   const liste = Array.isArray(zonen) ? zonen : [];
   const signiert = new Map(((d && d.unterschriften) || []).map((u) => [u.zone, u]));
   const mit = liste.map((z) => ({ ...z, unterschrift: signiert.get(z.id) || null }));
   const unterschrieben = mit.filter((z) => z.unterschrift).length;
+  const imApp = mit.filter((z) => !z.papier);
   return {
     zonen: mit, gesamt: mit.length, unterschrieben,
+    imApp: imApp.length,
     offen: mit.filter((z) => !z.unterschrift).map((z) => z.id),
-    vollstaendig: mit.length > 0 && unterschrieben === mit.length,
+    offenImApp: imApp.filter((z) => !z.unterschrift).map((z) => z.id),
+    vollstaendig: imApp.length > 0 && imApp.every((z) => z.unterschrift),
   };
 }
 

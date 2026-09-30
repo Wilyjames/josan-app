@@ -55,12 +55,21 @@ import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
   rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
   versionsKette, aktuelleVersion, offenePflicht, refus,
+  feldSetzen, zelleSetzen,
   Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
 import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
-import { versandSperre, appMeldungen } from "./teilen.js";
+import { versandSperre, appMeldungen, managerMeldungen } from "./teilen.js";
 import { zonenVon, unterschreiben as unterschreibenAufObjekt } from "./unterschrift.js";
+import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrektur.js";
+import { istLnwVorlage } from "../lnwVordruck.js";
+import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
+
+/** Wortlaut 263 ⑥ : le « Leistungsnachweis-Manager » n'est pas un profil —
+ *  ce sont les comptes dont le MENU porte cette vue. Le nom de la vue est
+ *  écrit ici, une fois, et la liste se lit à la matrice. */
+export const LN_ANSICHT = "ln";
 
 export const DOKUMENTE_KEY = "state:dokumente";
 export const DOKUMENTE_QK = ["dokumente"];
@@ -83,8 +92,14 @@ function invalidateDokumente() {
 // voisine. La SA de ces Schichten signe la zone SA, le compte Material la zone
 // Lagerist ; un domaine de la matrice ouvrirait toutes les zones à un profil.
 // La porte ne passe donc pas par la garde de domaine : elle juge elle-même.
+// Wortlaut 263 ⑥ — `anManagerZurueck` N'A PAS DE DOMAINE NON PLUS, pour la
+// même raison que la signature : celui qui rend le Leistungsnachweis signé
+// est celui qui l'a reçu — la Sakra, un Mitarbeiter. Aucun domaine de la
+// Disposition ne la couvre, et lui en imposer un rendrait le geste
+// impossible à la seule personne à qui la clause l'adresse. Le fait tient
+// lieu de droit, et il est vérifié : sans signature, la porte refuse.
 const wache = torWache(DOKUMENTE_BEREICH, {
-  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "unterschreiben"],
+  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "unterschreiben", "anManagerZurueck"],
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH },
 });
 
@@ -122,6 +137,48 @@ const dokumentSpur = (aktion, dok, extra) => {
     });
   } catch { /* une trace qui échoue ne change pas le fait */ }
 };
+
+/**
+ *  30.09.2026 · Wortlaut 263 ⑥ — LE RETOUR AU LEISTUNGSNACHWEIS-MANAGER,
+ *  PRÉPARÉ UNE FOIS POUR LES DEUX CHEMINS.
+ *
+ *  Deux appelants : la dernière signature (`unterschreiben`, automatiquement)
+ *  et le geste explicite du receveur (`anManagerZurueck`, que la Sakra-Mappe
+ *  câble). Une seule règle, donc une seule fonction — deux copies finiraient
+ *  par tirer deux PDF différents du même document.
+ *
+ *  ELLE NE RANGE PAS LA FICHE : elle tire le PDF, le dépose au magasin
+ *  d'octets, SONNE, et rend le document prêt. C'est l'appelant qui écrit, une
+ *  fois. L'ordre est celui de `versenden` — les cloches AVANT la fiche : une
+ *  fiche qui dirait « rendu » sans qu'aucune cloche n'ait sonné serait un
+ *  retour raconté, pas un retour.
+ */
+async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
+  if (!istLnwVorlage(dok && dok.vorlage)) {
+    return { refus: refus("kein_leistungsnachweis", { vorlage: (dok && dok.vorlage) || null }) };
+  }
+  const d = normDokument(dok);
+  // « le LN SIGNÉ … revient au manager » : sans signature, il n'y a rien à
+  // rendre, et l'inventer serait fabriquer un fait.
+  if (!d || !d.unterschriften.length) return { refus: refus("ohne_unterschrift_kein_rueckweg") };
+  const drolen = profileMitAnsicht(LN_ANSICHT);
+  if (!drolen.length) return { refus: refus("keine_manager_empfaenger", { ansicht: LN_ANSICHT }) };
+
+  const plan = await messeDokumentPdf(gabarit, d);
+  const datei = await dokumentPdfDatenUrl(gabarit, d, { plan });
+  const dateiId = "dokp-" + uid();
+  await saveFile(dateiId, datei);
+  const neu = {
+    ...d,
+    ausgabe: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
+      seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
+  };
+  const meldungen = managerMeldungen(neu, gabarit, drolen, {
+    dateiId, von, unterzeichner: d.unterschriften.map((u) => u.name),
+  });
+  await notificationsRepository.sendeAlle(meldungen);
+  return { dokument: neu, datei, plan, dateiId, drolen, gemeldet: meldungen.length };
+}
 
 const _ablageRoh = {
   // ---------------- lecture ----------------
@@ -255,6 +312,101 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
     return { dokument: neu };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN DU
+   *  LEISTUNGSNACHWEIS-MANAGER. UNE porte, un lot, une écriture.
+   *
+   *  « le Leistungsnachweismanager avant l'envoi au Sakra ( ou a qui de
+   *  droit ) peut le modifier manuellement ou l'ajuster selon la realite sur
+   *  le terrain … il peut modifier manuellement toutes les infos » (Wilfrid).
+   *
+   *  POURQUOI UN LOT ET PAS UNE CASE À LA FOIS. Un écran de correction change
+   *  vingt cases avant d'enregistrer. Vingt appels feraient vingt versions du
+   *  magasin, vingt lignes au Verlauf, et surtout : si le dixième échouait,
+   *  le document resterait à moitié corrigé sans que personne le sache. Le lot
+   *  est jugé ENTIER avant la première écriture (`korrekturPruefenAlle`), puis
+   *  appliqué en mémoire, puis rangé une fois.
+   *
+   *  CE QUI EST JUGÉ, ET DANS CET ORDRE : le droit (domaine « dateien », celui
+   *  du Postfach où le document vit), l'existence du document, puis les règles
+   *  pures — modèle (un Leistungsnachweis, pas une Checkliste), état (figé,
+   *  signé), colonnes du bureau, ligne vide du vordruck. Un lot qui ne change
+   *  rien ne s'écrit pas et le dit (`keine_aenderung`) : un second clic sur
+   *  « Speichern » ne fabrique pas une écriture.
+   *
+   *  CHAQUE VALEUR POSÉE PORTE SA COUCHE ET SON ORIGINE : « befund » (le
+   *  manager CONSTATE le terrain, il ne planifie pas) et « ln-manager ».
+   *  Rien n'est deviné : ce qui n'est pas dit reste ce qu'il était.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
+   *  `nachfuehren` : le balayage n'énumère que les objets `…Repository`.
+   */
+  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "" } = {}) {
+    const nein = wache("korrigieren");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const geprueft = korrekturPruefenAlle(gabarit, dok, aenderungen);
+    if (geprueft.refus) return geprueft;
+
+    let arbeit = dok;
+    for (const a of geprueft.aenderungen) {
+      const r = a.art === KORREKTUR_ART.ZELLE
+        ? zelleSetzen(arbeit, a.tabelle, a.zeile, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft)
+        : feldSetzen(arbeit, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft);
+      // Une seule case refusée arrête TOUT : rien n'a encore été rangé, donc
+      // le document du magasin est exactement celui d'avant le geste.
+      if (r.refus) return r;
+      arbeit = r.dokument;
+    }
+    // `feldSetzen(…, null)` pose la valeur `null` : le champ redevient inconnu
+    // pour `dokumentFeld` (il ne lit qu'une valeur non vide), et la liste « zu
+    // ergänzen » n'invente rien de plus qu'avant le geste.
+    const neu = { ...arbeit, geaendertAm: new Date().toISOString() };
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_korrigiert", neu, {
+      felder: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.FELD).length,
+      zellen: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.ZELLE).length,
+      herkunft: korrekturHerkunft.herkunft, schicht: korrekturHerkunft.schicht,
+      wer: von || null, grund: grund || null,
+    });
+    return { dokument: neu, geaendert: geprueft.aenderungen.length };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU MANAGER.
+   *
+   *  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et
+   *  egalement renvoyer par pdf au leistungsnachweis manager » (Wilfrid).
+   *
+   *  Rend `{ refus }` ou `{ dateiId, gemeldet, dokument, datei, plan }`.
+   *
+   *  ELLE N'A PAS DE DOMAINE DE LA MATRICE, et c'est voulu : celui qui rend le
+   *  document est celui qui l'a reçu — la Sakra, un Mitarbeiter, qui ne porte
+   *  aucun domaine de la Disposition. Un domaine ici rendrait le geste
+   *  impossible à la seule personne à qui la clause l'adresse. Le droit suit
+   *  donc le FAIT, et le fait est vérifié : sans une signature sur ce
+   *  document, il n'y a rien à rendre, et la porte refuse en le disant.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   */
+  async anManagerZurueck(id, gabarit, { von = null } = {}) {
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const r = await rueckmeldungVorbereiten(dok, gabarit, { von });
+    if (r.refus) return r;
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_zurueck_an_manager", r.dokument, {
+      datei: r.datei.name, seiten: r.plan.seiten, ueberlaeufe: r.plan.ueberlaeufe.length,
+      an: r.drolen.join(", "), meldungen: r.gemeldet, wer: von || null,
+    });
+    return { dokument: r.dokument, dateiId: r.dateiId, gemeldet: r.gemeldet, datei: r.datei, plan: r.plan };
   },
 
   /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
@@ -487,13 +639,41 @@ const _ablageRoh = {
       zone, person, bild, kundenName, einsaetze, zeit: new Date().toISOString(),
     });
     if (r.refus) return r;
-    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
-    invalidateDokumente();
     const u = r.dokument.unterschriften[r.dokument.unterschriften.length - 1];
-    dokumentSpur("ausgangsdokument_unterschrieben", r.dokument, {
+    // 30.09.2026 · Wortlaut 263 ⑥ — LA DERNIÈRE SIGNATURE REND LE DOCUMENT.
+    // « une fois que … le ln signer doit … egalement renvoyer par pdf au
+    // leistungsnachweis manager ». Le retour part donc SEUL, dès que la
+    // dernière zone est signée, et seulement pour un Leistungsnachweis : ni
+    // la Checkliste ni la Kontrolle ne reviennent au LN-Manager. Le geste
+    // explicite (`anManagerZurueck`) reste, pour le receveur qui le redemande.
+    //
+    // UN RETOUR QUI ÉCHOUE N'EFFACE PAS LA SIGNATURE. Elle est un fait, et
+    // elle se range quoi qu'il arrive ; le refus du retour voyage à côté,
+    // dans `rueckmeldung`, et l'écran le dit.
+    let fertig = r.dokument;
+    let rueck = null;
+    if (r.vollstaendig && istLnwVorlage(fertig.vorlage)) {
+      try {
+        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.name });
+        if (z.refus) rueck = { refus: z.refus };
+        else {
+          fertig = z.dokument;
+          rueck = { dateiId: z.dateiId, gemeldet: z.gemeldet, an: z.drolen };
+          dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
+            datei: z.datei.name, seiten: z.plan.seiten, ueberlaeufe: z.plan.ueberlaeufe.length,
+            an: z.drolen.join(", "), meldungen: z.gemeldet, wer: u.name, automatisch: true,
+          });
+        }
+      } catch (e) {
+        rueck = { refus: refus("ohne_unterschrift_kein_rueckweg", { grund: (e && e.message) || String(e) }) };
+      }
+    }
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_unterschrieben", fertig, {
       zone: u.zone, name: u.name, geraet: u.geraet, von: u.von, vollstaendig: r.vollstaendig,
     });
-    return { dokument: r.dokument, vollstaendig: r.vollstaendig };
+    return { dokument: fertig, vollstaendig: r.vollstaendig, ...(rueck ? { rueckmeldung: rueck } : {}) };
   },
 };
 

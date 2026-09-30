@@ -163,6 +163,10 @@ export const AKTION_LABEL = {
   ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
   // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
   ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
+  // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
+  ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
+  ausgangsdokument_zurueck_an_manager: "Unterschriebener Leistungsnachweis an den Leistungsnachweis-Manager zurückgemeldet",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
