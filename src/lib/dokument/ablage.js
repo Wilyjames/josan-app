@@ -58,10 +58,14 @@ import {
   Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
 import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
+import { versandSperre, appMeldungen } from "./teilen.js";
+import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 export const DOKUMENTE_KEY = "state:dokumente";
 export const DOKUMENTE_QK = ["dokumente"];
 export const DOKUMENTE_BEREICH = "dateien";
+/** Wortlaut 251 : l'envoi dans l'app a SON domaine, ouvert aux quatorze. */
+export const VERSAND_BEREICH = "dokument-senden";
 
 // n°250 — la clé d'invalidation est écrite EN TOUTES LETTRES ici, jamais par
 // variable : le garde-fou `interaktion.invalidation-clefs` lit les sources.
@@ -69,7 +73,14 @@ function invalidateDokumente() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumente"] }); } catch { /* hors React */ }
 }
 
-const wache = torWache(DOKUMENTE_BEREICH, { ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"] });
+// Toutes les portes sont jugées sous « dateien », SAUF l'envoi dans l'app,
+// qui l'est sous le sien seul (Wortlaut 251) : un profil sans « dateien » peut
+// envoyer un document, il ne peut ni le ranger, ni le versionner, ni changer
+// son état à la main.
+const wache = torWache(DOKUMENTE_BEREICH, {
+  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"],
+  je: { versenden: VERSAND_BEREICH },
+});
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
  *  fiches). Un magasin jamais écrit rend `[]` — et c'est la vérité : il n'y a
@@ -331,6 +342,70 @@ const _ablageRoh = {
       offenePflicht: offenePflicht(neu).length,
     });
     return { dokument: neu, datei, plan };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 248 et 251 — L'ENVOI DANS L'APP : UN ACTE, UN DROIT.
+   *
+   *  « oui pour tous les profils, continue » (Wilfrid). La porte fait l'acte
+   *  entier, sous le SEUL domaine « dokument-senden » (ALLE_PROFILE, retirable
+   *  par la Geschäftsführung) : juger la règle du modèle, tirer le PDF et le
+   *  ranger au magasin d'octets, sonner chez chaque personne qui a accès à
+   *  l'app, puis poser la fiche — avec sa pièce et, si l'état le permet,
+   *  « gesendet » et les noms.
+   *
+   *  L'ORDRE EST VOULU : les cloches AVANT la fiche. Une fiche qui dirait
+   *  « gesendet » sans qu'aucune cloche n'ait sonné serait un envoi raconté,
+   *  pas un envoi. Si la fiche se heurte à une collision, la file rejoue
+   *  l'acte : les cloches, d'id stable par document et par personne, se
+   *  REMPLACENT au lieu de s'empiler.
+   *
+   *  Un document déjà « gesendet » peut repartir (une personne oubliée) : il
+   *  garde son état, et le Verlauf porte le nouvel envoi. Un document dont une
+   *  case obligatoire est ouverte ne part pas, ni un document archivé.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `nachfuehren` : le balayage n'énumère
+   *  que les objets `…Repository`, et `dokumentAblage` n'en est pas un. Sa
+   *  garde est celle de `torWache`, jugée ici à chaque appel.
+   */
+  async versenden(id, gabarit, { empfaenger = [], von = null } = {}) {
+    const nein = wache("versenden");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (dok.zustand === Z_ARCHIVIERT) return { refus: refus("endzustand", { zustand: dok.zustand }) };
+    const sperre = versandSperre(dok);
+    if (sperre) return { refus: refus("pflichtfelder_offen", { felder: sperre.felder }) };
+    const leute = (Array.isArray(empfaenger) ? empfaenger : []).filter((x) => x && x.an);
+    if (!leute.length) return { refus: refus("keine_empfaenger") };
+
+    const plan = await messeDokumentPdf(gabarit, dok);
+    const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan });
+    const dateiId = "dokp-" + uid();
+    await saveFile(dateiId, datei);
+    const jetzt = new Date().toISOString();
+    let neu = {
+      ...dok,
+      ausgabe: { dateiId, name: datei.name, am: jetzt, von: von || null,
+        seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
+    };
+    const meldungen = appMeldungen(neu, gabarit, leute, { dateiId, von });
+    await notificationsRepository.sendeAlle(meldungen);
+
+    const namen = leute.map((x) => x.name).join(", ");
+    const grund = `In der App gesendet an: ${namen}`;
+    if (neu.zustand !== Z_GESENDET) {
+      const z = zustandSetzen(neu, Z_GESENDET, { jetzt, von, grund });
+      if (!z.refus) neu = z.dokument;
+    }
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_exportiert", neu, {
+      datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
+    });
+    dokumentSpur("ausgangsdokument_gesendet", neu, { weg: "app", an: namen, meldungen: meldungen.length, grund });
+    return { dokument: neu, gesendet: meldungen.length, datei, plan };
   },
 };
 

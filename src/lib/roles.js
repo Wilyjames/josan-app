@@ -1193,6 +1193,14 @@ export const SCHREIB_BEREICHE = {
   //  comme de tout autre. Écrire le registre ENTIER (`aktenRepository.setzen`)
   //  reste l'affaire de « projekte ».
   akte: { label: "Akte anlegen", standard: ALLE_PROFILE },
+  //  30.09.2026 — ENVOYER UN DOCUMENT DANS L'APP, les quatorze (Wortlaut 248,
+  //  251). « oui pour tous les profils, continue » (Wilfrid) : l'envoi aux
+  //  concernés par la cloche, PDF joint, est ouvert comme télécharger,
+  //  imprimer et partager par WhatsApp, qui n'écrivent rien. La porte
+  //  `dokumentAblage.versenden` ne juge QUE ce domaine : ranger, versionner,
+  //  changer l'état à la main restent l'affaire de « dateien ». La
+  //  Geschäftsführung peut en retirer un profil comme de tout autre.
+  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },

@@ -201,9 +201,13 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
     // qu'aucun domaine PREEXISTANT n'a change de profil — `projekte` compris,
     // qui garde ses cinq profils et le registre entier des AKTE.
+    // 30.09.2026, decision de Wilfrid (Wortlaut 251) — `dokument-senden`
+    // s'ajoute : envoyer un document dans l'app, pour les quatorze profils. La
+    // clause gardee ici ne bouge toujours pas d'un mot : `dateien` garde ses
+    // profils, et c'est lui qui range, versionne et change l'etat a la main.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251)")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
