@@ -757,7 +757,7 @@ td.r,th.r{white-space:nowrap}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-xl)}
 .modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:var(--tx-muted);line-height:1}
-.modal-b{padding:16px 18px 24px;display:flex;flex-direction:column}
+.modal-b{--modal-b-oben:16px;padding:var(--modal-b-oben) 18px 24px;display:flex;flex-direction:column}
 .modal-b .btn-prim{margin-top:14px}
 
 /* ---------- Print ---------- */
@@ -1568,7 +1568,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}
- .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:78px}
+ /* 30.09.2026 : 78 px lisaient « Deutscl » a 768 (84 demandes) ; la borne suit la police. */
+ .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:calc(6.5em + 24px)}
  .mbt svg{width:18px;height:18px}
  .plan-toolbar{flex-wrap:wrap;gap:8px;max-width:100%}
  .seg2{flex-wrap:wrap;max-width:100%;row-gap:3px}
@@ -1576,8 +1577,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
  .side.open{transform:translateX(0)!important}
+ /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
+    106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur
+    les 70 premiers pixels de l ecran : un voile gris le long du bord gauche
+    de chaque page, a 768 comme a 375 px (mesure). */
+ .side.no-print.open{box-shadow:26px 0 64px rgba(0,0,0,.5)}
  .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
  .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
@@ -4547,6 +4553,12 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .lohn-feld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
 .lohn-feld>.lbl{margin:0}
 .inp.w-monat{width:calc(12ch + 44px)}
+/* 30.09.2026 — UN MOIS NE SE ROGNE PAS DANS UN EN-TETE. La rangee .sec-h
+   passe a la ligne ; le champ de mois, lui, s y laissait retrecir, et
+   « September 2026 » se lisait « September 202 » (mesure a 768 px, en-tete
+   des Buero-Stunden : 158 px pour 199 demandes). Il garde sa largeur
+   naturelle, et descend a la ligne quand la place manque. */
+.sec-h>.inp[type=month]{flex:0 0 auto}
 .lohn-feld-datei{flex:1 1 22ch}
 .lohn-feld-datei .filebtn{justify-content:flex-start;text-align:left;max-width:100%;min-width:0;min-height:44px}
 .lohn-feld-datei .filebtn>span{min-width:0;overflow-wrap:anywhere}
@@ -4646,6 +4658,14 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
 .datum-icon{right:9px;font-size:var(--fs-sm)}
 input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
+/* 30.09.2026 — LA LARGEUR D UN MOIS. La regle de Wilfrid (« la largeur d une
+   date, jamais celle de sa colonne ») vaut pour le mois aussi, mais un mois
+   ne s ecrit pas en douze signes : « September 2026 » en demande 119 px la
+   ou le champ ne lui en laissait qu environ 110, et se lisait « September
+   202 » (mesure a 768 px, en-tete des Buero-Stunden). Quinze signes couvrent
+   le plus long des mois des six langues ; sous 560 px la regle d apres
+   rend toujours la pleine largeur. */
+input[type=month].inp{width:calc(15ch + 44px)}
 .tbl td .datum-feld.inp{min-height:36px}
 @media(max-width:560px){.datum-feld.inp,input[type=date].inp,input[type=month].inp{width:100%}}
 /* ALLE AUFGABEN — ALLE ABTEILUNGEN (Wilfrid 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
@@ -4902,14 +4922,18 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* -- Telephone (<=560) : la coquille entiere. -- */
 @media(max-width:560px){
   /* 1 · BARRE DU HAUT — le titre sur UNE ligne avec ellipse, les outils au
-        pouce. Le selecteur de langue et les doublons (.m-dup) sont deja
-        caches a 640 : ils vivent dans le pied du tiroir. La cloche reste. */
+        pouce. Les doublons (.m-dup) sont caches a 640 : ils vivent dans le
+        pied du tiroir. La cloche reste, et le selecteur de langue AUSSI
+        (n439 : « la langue reste atteignable sur telephone »).
+        30.09.2026 — il lisait « Deuts » : 60 px pour une langue qui en
+        demande 80 (mesure a 375 px, la plus longue des six). Sa borne suit
+        maintenant la police, et la barre garde sa place (224 px sur 343). */
   .mainbar{padding:8px 10px;gap:6px;row-gap:6px}
   .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg)}
   .mainbar-tools{gap:5px;flex:0 0 auto;margin-left:auto}
   .burger,.mainbar .mbt{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
   .burger{font-size:var(--fs-2xl)}
-  .mainbar .mbt-lang{min-height:44px;max-width:60px;padding:0 4px;font-size:var(--fs-xs);text-align:center}
+  .mainbar .mbt-lang{min-height:44px;max-width:calc(6.5em + 24px);padding:0 4px;font-size:var(--fs-xs);text-align:center}
   .mainbar .nbell{width:44px;height:44px;min-width:44px;min-height:44px}
   .mainbar .nbell-wrap{flex:0 0 auto}
 
@@ -4971,6 +4995,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     max-height:90dvh;display:flex;flex-direction:column;border-radius:18px}
   .modal-h{flex:0 0 auto}
   .modal-b,.modal-bg[role=dialog]>.modal>div:not(.modal-h):not(.m-actions){flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  /* 30.09.2026 : ICI .modal-b devient le defileur ; son air haut est donc
+     ce que ses en-tetes colles doivent couvrir (.sd-kopf, .iv-kopf). Au
+     bureau le defileur est la carte .modal, sans rembourrage : rien a
+     couvrir, et le decalage reste a zero. */
+  .modal-b{--modal-b-klebt:var(--modal-b-oben)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
@@ -8063,6 +8092,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media (max-width:430px){
   .sd-telefon,.iv-telefon{width:100%;max-width:100%;border-radius:0;border-left:none;border-right:none;padding:12px;box-shadow:none}
   .sd-telefon .sd-zeile,.iv-telefon .iv-zeile,.sd-telefon .sd-neu,.iv-telefon .iv-ziele{flex-direction:column;align-items:stretch}
+  /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Les
+     bases du bureau (160 px pour un champ, 180 px pour le choix de la
+     categorie) sont des LARGEURS de ligne ; la ligne mise en colonne, elles
+     donnaient un menu de 180 px et des champs de 160 px de haut (mesure a
+     375 px : contacts et Hinweise du Schicht-Detail). La colonne rend a
+     chaque enfant sa hauteur propre. */
+  .sd-telefon .sd-neu>*{flex:0 0 auto}
   .sd-telefon .sd-wert,.iv-telefon .iv-roh{flex:1 1 auto;width:100%}
   .sd-telefon .sd-eigentum-f{min-width:0}
   .sd-telefon .sd-weg{margin-left:0}
@@ -9008,6 +9044,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .schirm-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
   padding:var(--sp-2) 0;padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
  .schirm-akt{margin-left:0}
+ /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Le titre
+    d un ecran porte souvent une base de LARGEUR (.ze-kopf-t 280 px,
+    .ef-kopf-t 260 px) : l en-tete mis en colonne, elle devenait une
+    hauteur, 280 px pour 45 px de titre, et un trou de 268 px sous
+    « Zeiterfassung » (mesure a 375 px). La colonne rend a chaque enfant sa
+    hauteur propre, pour tous les ecrans du patron. Le :not() donne a la
+    regle le poids qu il faut contre les blocs de module, ecrits apres. */
+ .schirm-kopf>:not(.schirm-akt){flex-basis:auto}
  .schirm-akt>button{flex:1 1 auto;min-height:var(--tap);justify-content:center}
  /* La carte respire moins, mais elle respire. */
  .card{padding:var(--sp-3);border-radius:var(--r-s)}
@@ -9781,8 +9825,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       donc meme raffinement — c est deja la doctrine des regles d origine,
       qui les nomment ensemble. -- */
 /* 2.1 · L en-tete colle (mesure 4). Il deborde le rembourrage du panneau
-   pour que rien ne passe dans la marge, et il reprend le rayon du haut. */
-.sd-kopf,.iv-kopf{position:sticky;top:0;z-index:3;background:inherit;
+   pour que rien ne passe dans la marge, et il reprend le rayon du haut.
+   30.09.2026 — ET RIEN NE PASSE AU-DESSUS DE LUI. Un collant se colle au
+   bord du CONTENU de son defileur : au telephone le defileur est .modal-b,
+   dont le rembourrage haut (16 px) laissait une bande ou le Schicht-Detail
+   defilait a la vue au-dessus de son propre titre (mesure a 375 px : les
+   puces et les lignes du Nachweis). Il colle a l oppose de cet air, et
+   seulement la ou .modal-b defile (--modal-b-klebt, bloc 560 px) : au
+   bureau le defileur n a pas d air, et un decalage y couperait le titre. */
+.sd-kopf,.iv-kopf{position:sticky;top:calc(var(--modal-b-klebt, 0px) * -1);z-index:3;background:inherit;
  margin:calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
  padding:var(--sp-4) var(--sp-4) var(--sp-2);
  border-radius:var(--r-m) var(--r-m) 0 0;
@@ -10502,6 +10553,55 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .dka-zone>button,.dka-pad-akt>button{width:100%}
 }
 /* ---- fin F1-UNTERSCHRIFT ---- */
+
+/* ---- L2-LNW-BEARBEITEN · 30.09.2026 · Wortlaut 263 : le Leistungsnachweis
+        vorbereitet se corrige a la main avant l envoi. Une grille de champs
+        qui passe a une colonne sous 430 px, un tiroir par feuille, et des
+        cibles de 44 px. Une colonne que le bureau du donneur d ordre remplit
+        n est pas un champ grise : elle porte son motif a la place (S38).
+        Aucune couleur en dur : tout vient des jetons du theme. ---- */
+.lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnwb-gruppe h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnwb-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnwb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnwb-label{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-eingabe{display:flex;align-items:center;gap:var(--sp-1);min-width:0}
+.lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+.lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
+.lnwb-gesperrt{gap:var(--sp-1)}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
+.lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
+ font-size:var(--fs-sm);font-weight:600}
+.lnwb-zeile{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
+.lnwb-zeile-leer{background:${C.lineSoft}}
+.lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnwb-akt>button{min-height:44px}
+.lnwb-zu{gap:var(--sp-2)}
+@media(max-width:430px){
+ .lnwb-felder{grid-template-columns:1fr}
+ .lnwb-akt>button{width:100%}
+}
+/* La cellule que le vordruck laisse blanche par regle : elle n est pas un
+   manque, donc elle ne porte ni le mot ni la couleur du manque. */
+.dka-frei{background:${C.lineSoft}}
+.dka-zeile-leer td{background:${C.lineSoft}}
+/* ---- fin L2-LNW-BEARBEITEN ---- */
 
 /* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
         telechargee, imprimee, par WhatsApp ou par l app. La liste des
@@ -11275,6 +11375,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  background:none;border:none;cursor:pointer;font-family:inherit;
  font-size:var(--t-klein);line-height:1;color:var(--tx-muted);
  border-radius:var(--r-s);opacity:0;transition:opacity var(--tr-fix),color var(--tr-fix)}
+/* 30.09.2026 — LE CADENAS ETAIT RETOMBE DANS LE FLUX. .side-nav button (et,
+   en tiroir, .side-nav button:not(.side-grp-h)) pose position:relative a
+   TOUT bouton du menu, et l emportait sur la classe seule : le cadenas
+   prenait une ligne de 44 px sous chaque titre de groupe (mesure a 768 px,
+   et vu a 1280 et 375 : un vide sous GESCHAEFTSFUEHRUNG, KOORDINATION,
+   STATISTIK, PLANUNG). Le meme poids que la regle qui l ecrasait, ecrit
+   apres elle : il revient en haut a droite de son groupe. */
+.side-nav button.side-grp-pin{position:absolute}
 .side-grp:hover .side-grp-pin,.side-grp-pin:focus-visible,
 .side-grp-pin[aria-pressed=true]{opacity:1}
 .side-grp-pin:hover{color:var(--akzent)}

@@ -39,7 +39,9 @@ import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
-import { isoDay } from "../../../lib/dates.js";
+// 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
+// Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
+import { isoDay, berlinDatum } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
@@ -651,7 +653,7 @@ export default function Zeiterfassung({
               {g.kaesten.map((k) => (
                 <div key={k.id} className="ze-kasten" data-anker="ze-kasten">
                   <div className="ze-kasten-kopf">
-                    <span className="ze-kasten-tag">{k.tag || tt("ohne Datum")}</span>
+                    <span className="ze-kasten-tag">{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}</span>
                     <div className="ze-kasten-akt">
                       <button type="button" className="btn-ghost" data-anker="ze-alle-anwesend"
                         disabled={!darf || !k.kasten || laeuft}

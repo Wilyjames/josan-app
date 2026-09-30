@@ -25,6 +25,7 @@
 //  sans qu'une seule règle sombre soit écrite.
 // ============================================================
 import { tt } from "../i18n.js";
+import { berlinDatum } from "../lib/dates.js";
 import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte } from "../lib/sakra-mappe.js";
 
 /** Le bandeau d'une section qui n'a pas été lue. Il porte le NOM de la section
@@ -77,7 +78,7 @@ export default function SakraMappe({
     <div className="sm" data-anker="sakra-mappe">
       <div className="sm-kopf" data-anker="sakra-mappe-kopf">
         <h2 className="sm-titel">{tt("Heute")}</h2>
-        <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || mappe.tag}</span>
+        <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || berlinDatum(mappe.tag)}</span>
         {name ? <span className="sm-name">{name}</span> : null}
       </div>
 

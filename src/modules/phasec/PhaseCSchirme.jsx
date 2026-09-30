@@ -547,6 +547,60 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+  // 30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
+  // « ca doi etre pouvoir visible avant de tellecharger » « en pdf » « oui les
+  // lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
+  // tellechrgeable en pdf ». DokumentAnsicht porte le panneau d'aperçu depuis
+  // le 30.09, et `pdfAnsehen` (geraet.js) peint les pages ; il manquait le fil
+  // entre les deux : sans `onAnsehen`, le bouton « PDF ansehen » n'existait
+  // sur AUCUN hôte, et la clause restait une règle que rien n'appelait.
+  //
+  // LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET : `pdfAnsehen`
+  // rend un `herunterladen()` qui descend CETTE pièce-là, et l'écran l'appelle
+  // — jsPDF date chaque fabrication, deux tirages ne donnent jamais les mêmes
+  // octets.
+  const ansehenGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok, gab);
+    const r = await pdfAnsehen(datei);
+    return { ...r, plan };
+  };
+  // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN, PAR LA PORTE.
+  // L'écran compose un LOT et ne l'écrit pas : c'est
+  // `dokumentAblage.korrigieren` qui juge le droit (domaine « dateien »), la
+  // règle du modèle et l'état, puis écrit une fois et trace au Verlauf.
+  const korrigierenGeste = async (id, aenderungen) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const r = await dokumentAblage.korrigieren(id, gab, { aenderungen, von: akteur });
+    frisch();
+    return r;
+  };
+  // 30.09.2026 · Wortlaut 263 ⑥ — LE LN SIGNÉ REVIENT AU MANAGER, À LA
+  // DEMANDE DU RECEVEUR.
+  //
+  // POURQUOI CE GESTE VIT AUSSI ICI, ET PAS SEULEMENT CHEZ LE MITARBEITER.
+  // Quatre profils tiennent la vue « ln » (master, chefin, teamleiter, lnb) ;
+  // les dix autres ouvrent pourtant les documents par le Datencenter.
+  // L'Einsatzleiter, la Verwaltung, le Projektmanager REÇOIVENT donc des
+  // Leistungsnachweise sans être le Leistungsnachweis-Manager : « au Sakra ou
+  // à qui de droit » les nomme aussi. Le geste leur revient donc, ici, au
+  // même titre qu'à la Sakra dans sa Mappe.
+  //
+  // La porte n'a pas de domaine de la matrice (le receveur n'en porte aucun
+  // de la Disposition) : c'est le FAIT qui fait le droit, et elle le
+  // vérifie — sans une signature sur ce document, elle refuse en le disant.
+  const zurueckAnManagerGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const r = await dokumentAblage.anManagerZurueck(id, gab, { von: akteur });
+    frisch();
+    return r;
+  };
   const exportGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -654,11 +708,20 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Wortlaut 258 : on VOIT le PDF avant de le descendre. */
         onAnsehen={ansehenGeste}
         onHerunterladen={herunterladenGeste}
+        /* Wortlaut 258 : on VOIT la feuille avant de la télécharger. */
+        onAnsehen={ansehenGeste}
         onDrucken={druckenGeste}
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
         empfaenger={dokEmpfaenger}
         darfSenden={kannSenden}
+        /* Wortlaut 263 ② : le Leistungsnachweis-Manager corrige à la main
+           avant l'envoi. L'écran de saisie ne paraît que pour un
+           Leistungsnachweis, et la porte le rejuge. */
+        onKorrigieren={korrigierenGeste}
+        /* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au
+           Leistungsnachweis-Manager, avec son PDF. */
+        onZurueckAnManager={zurueckAnManagerGeste}
         /* Wortlaut 260 : les deux fils de la signature (`unterschriftFuer`). */
         unterschriftPruefen={dokUnterschrift.unterschriftPruefen}
         onUnterschreiben={dokUnterschrift.onUnterschreiben}
