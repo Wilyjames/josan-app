@@ -397,6 +397,14 @@ export default function UnterkunftEntscheidung({
         );
       })()}
 
+      {/* La règle de trajet est UN réglage de la maison : dite une fois ici,
+          et non dans chaque dossier (mesure du 30.09). */}
+      {dossiers.some((d) => d.stand === "regel_fehlt") && (
+        <div className="hint" role="note" data-anker="unterkunft-entscheidung.regel-fehlt">
+          {tt("Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.")}
+        </div>
+      )}
+
       {/* CONCEPT §3 — LA LISTE « Unterkunft-Bedarf prüfen », filtrable par
           orientation. Le compte de chaque pastille est l'indicateur simple. */}
       <div className="uke-filter" role="group" aria-label={tt("Unterkunft-Bedarf prüfen")}>

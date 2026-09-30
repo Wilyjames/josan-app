@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Règle de frais de trajet manquante (paramètres) : sans elle, la liste ne calcule qu'avec les vraies demandes de carburant et la distance.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
     "Beendete Aufenthalte": "Séjours terminés",
@@ -9234,6 +9235,7 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+    "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Travel cost rule missing (parameters): without it the list only uses real fuel requests and the distance.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
     "Beendete Aufenthalte": "Completed stays",
@@ -18449,6 +18451,7 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+    "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Yol masrafı kuralı eksik (parametreler): o olmadan liste yalnızca gerçek yakıt talepleri ve mesafeyle hesaplar.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
     "Beendete Aufenthalte": "Tamamlanan konaklamalar",
@@ -27664,6 +27667,7 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+    "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Brak zasady kosztów przejazdu (parametry): bez niej lista liczy tylko z rzeczywistymi wnioskami o paliwo i odległością.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
     "Beendete Aufenthalte": "Zakończone pobyty",
@@ -36886,6 +36890,7 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+    "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Lipsește regula costurilor de drum (parametri): fără ea, lista calculează doar cu cererile reale de carburant și distanța.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
     "Beendete Aufenthalte": "Șederi încheiate",
