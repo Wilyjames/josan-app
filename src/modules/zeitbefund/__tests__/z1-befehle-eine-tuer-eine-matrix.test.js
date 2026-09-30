@@ -1,4 +1,5 @@
 // ============================================================
+//  Wortlaut 226 : la clause que ce banc prouve (citation exacte pour la couverture de la loi, scripts/v10/loi).
 //  Z1 · ÉTAGE CHAÎNE — LES SEPT COMMANDES, LEUR PORTE ET LEURS REFUS.
 //  29.09.2026 · update 17, clause 226 ; phase C bis du concept (Wortlaut 219).
 //

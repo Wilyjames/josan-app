@@ -1,4 +1,5 @@
 // ============================================================
+//  Wortlaut 234 : « Art der Arbeit » du Schicht-Detail sert à la Baustellenkontrolle, et ce banc le lit dans la préparation.
 //  BANC UPDATE 4 · PREMIER ÉTAGE (UNITÉ) — CE QU'UNE KONTROLLE PRÉPARÉE
 //  CONTIENT, ET SURTOUT CE QU'ELLE NE CONTIENT PAS.
 //  29.09.2026, mission C3 (Wortlaut 219, update 4 ; version : clause 223 n°30).

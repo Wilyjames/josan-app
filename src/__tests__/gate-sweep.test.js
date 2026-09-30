@@ -1,4 +1,5 @@
 // ============================================================
+//  Wortlaut 232 : le Gate Sweep à zéro rouge est la moitié de la clause (l autre moitié, le registre des pages à 100 %, vit dans seiten-abdeckung).
 //  GATE SWEEP DES PORTES DE REPOSITORY — le bloc BF du cahier, au banc.
 //
 //  POURQUOI CE FICHIER EXISTE (ordre de Wilfrid, 11.09.2026). Le cahier
