@@ -5357,7 +5357,40 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  trois cents noms. `NamensWahl` mémoïse son classement à part de la porte
   //  (`pruefe` peut rester une flèche anonyme, c'est écrit dans son en-tête).
   // ============================================================
-  const maEintraege=useMemo(()=>namenEintraege(data.stammdaten),[data.stammdaten]);
+  // ============================================================
+  //  W5 · 30.09.2026, Wortlaut 259 et 372 — LA CELLULE PROPOSE D'ABORD
+  //  CEUX QUI TIENNENT LA FONCTION DE SA LIGNE.
+  //
+  //  Wortlaut 372 : « les nom des mitarbeiter qui sont proposer doivent
+  //  etre ceux qui match avec la fonction voulu..par exemple dans la
+  //  planification ». Wortlaut 259 : « oui mais les noms ne sont pas encore
+  //  classé.. ». LES DEUX ENSEMBLE : les qualifiés en TÊTE, les autres
+  //  VISIBLES et MARQUÉS, aucun retiré. Un filtre qui retire viderait la
+  //  cellule de tous ceux que la maison n'a pas encore classés.
+  //
+  //  UNE LISTE PAR FONCTION, PAS PAR CELLULE. Le Wochenplan rend des
+  //  centaines de cellules mais n'emploie qu'une poignée de fonctions : le
+  //  cache tient une liste marquée par fonction rencontrée, et la liste nue
+  //  quand la ligne n'en porte aucune. La mémo se refait quand les
+  //  Stammdaten ou la Zuordnung de la Verwaltung changent — c'est-à-dire
+  //  quand la marque elle-même peut changer.
+  //
+  //  LA ZUORDNUNG COMPTE (`vw.maFunktionen`, `state:verwaltung`). Sans
+  //  elle, seule la fiche parle : c'est MOINS, jamais faux — mais un homme
+  //  classé par la Verwaltung et non par sa fiche passerait pour « noch
+  //  nicht eingeordnet », et ce silence-là se lirait comme un fait.
+  // ============================================================
+  const maEintraegeFuer=useMemo(()=>{
+    const ohne=namenEintraege(data.stammdaten);
+    const cache=new Map();
+    return (funktion)=>{
+      const f=clean(funktion);
+      if(!f)return ohne;
+      let e=cache.get(f);
+      if(!e){e=namenEintraege(data.stammdaten,{funktion:f,maFunktionen:vw.maFunktionen});cache.set(f,e);}
+      return e;
+    };
+  },[data.stammdaten,vw.maFunktionen]);
   const kundenEintraege=useMemo(()=>texteEintraege(kundenStamm),[kundenStamm]);
   const matEintraege=useMemo(()=>texteEintraege(matCatalog),[matCatalog]);
   const EINHEITEN=useMemo(()=>["Stück","Meter","Kilo","Liter","Paar","Rolle","Satz","Karton"],[]);
@@ -8374,7 +8407,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     const liste=aktuell&&!paare.some(p=>p.wert===aktuell)
                       ?[{wert:aktuell,label:kombiLabel(pd.funktion,pd.zweitfunktion,data.stammdaten,dd)},...paare]:paare;
                     return liste.length?<optgroup label={tt("Doppelfunktionen")}>{liste.map(p=><option key={p.wert} value={p.wert}>{p.label}</option>)}</optgroup>:null;})()}</select>{isSakraEinsatz(pd)&&<span className="sakra-chip">⭐</span>}</td>
-                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraege} tt={tt}
+                {/* Wortlaut 259/372 — la fonction de LA LIGNE classe les
+                    propositions des deux cellules de noms. La ligne peut
+                    porter une paire (« 150 SA / 100 SI ») : `namenEintraege`
+                    la déplie, et les deux moitiés valent. */}
+                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe?" bst-nm-"+bstFarbe:"")}
                   title={bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):""}
                   platzhalter={tt("Name …")} disabled={nurLesen}
@@ -8383,7 +8420,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
                   chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
-                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraege} tt={tt}
+                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className="k2-in cell" platzhalter={tt("wie gemeldet")} disabled={nurLesen}
                   pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}
                   onWahl={({wert})=>setP(bi,pi,d,"abgerechnet",wert)}
