@@ -42,6 +42,15 @@ import { clean } from "../../lib/format.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle } from "./logic.js";
+// 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
+// EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
+// correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
+// juste au-dessus). Les motifs de refus vivent avec le juge, et non ici, pour
+// que l'écran puisse les montrer AVANT le clic.
+import {
+  bewegungLesen, ereignisSchluessel, verbrauchFehler, stornoFehler,
+  VERBRAUCH_OHNE_RECHT, VERBRAUCH_UNBEKANNT,
+} from "./bewegung.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -67,10 +76,30 @@ const uid = () =>
     ? crypto.randomUUID()
     : "mat-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { inventar: [], bewegungen: [], rueckgaben: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
+// 30.09.2026 · F1 (update 12, Wortlaut 219) — `verbrauch` EST UN QUATRIÈME
+// TIROIR DU MÊME MAGASIN, ET PAS UNE SECONDE SOURCE.
+//
+// Le concept veut « une seule source de stock et de mouvement ». Elle l'est :
+// une clé (`state:material`), un repository, une porte de droits. Ce que la
+// consommation confirmée N'ENTRE PAS, c'est le tableau `bewegungen` — et la
+// raison est mesurée, pas esthétique. `artikelStand` (logic.js) compte TOUT
+// type hors `MAT_ABGANG` comme une SORTIE (`+1 × menge`) : y poser un
+// `verbrauch` gonflerait « draußen » de la quantité déjà consommée, sur tous
+// les écrans du module, en silence. C'est exactement la collision du n°460.
+//
+// LA QUESTION QUI RESTE OUVERTE, ET QUI N'EST PAS LA MIENNE. Un `verbrauch`
+// doit-il SOLDER ce qui est dehors ? Pour un consommable (8 Sh2 posés puis
+// laissés sur la voie), oui — sinon la relance de retour poursuit un homme
+// pour du matériel qui n'existe plus. Pour un matériel durable (un ATWS
+// « benutzt » puis « zurück »), non — il le compterait deux fois. La règle
+// se décide PAR ARTICLE et personne ne l'a écrite : c'est une décision de
+// conception, elle part en `offen`. En attendant, `artikelStand` n'est pas
+// touché et le solde par Schicht se lit là où il est exact
+// (`bewegung.js#schichtBilanz`, champ `offen`).
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
   inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
-  rueckgaben: (s && s.rueckgaben) || [],
+  rueckgaben: (s && s.rueckgaben) || [], verbrauch: (s && s.verbrauch) || [],
   vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {},
   qrEinzelKategorien: (s && s.qrEinzelKategorien) || {}, audit: (s && s.audit) || [] });
 
@@ -162,6 +191,172 @@ const kv = {
     const neu = mitStammdaten(S);
     if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
       await sSet(MATERIAL_KEY, neu);
+    return neu;
+  },
+
+  /** ============================================================
+   *  30.09.2026 · F1, UPDATE 12 — LA CONSOMMATION CONFIRMÉE.
+   *  Wortlaut 219, clause 232 (les onze contrôles), clause 254 (le SOLL de
+   *  la Checkliste), doctrine B (la file réessaie).
+   *
+   *  LE FAIT QUE PERSONNE N'ÉCRIVAIT. Le magasin savait sortir et rentrer du
+   *  matériel ; il ne savait pas dire qu'il avait SERVI. Sans ce fait, l'IST
+   *  de la Checkliste restait vide (son règle ② le dit noir sur blanc) et la
+   *  remarque du Leistungsnachweis ne portait que la commande. « Ne jamais
+   *  considérer sorti = utilisé » : cette porte est ce qui rend la phrase
+   *  applicable.
+   *
+   *  LES ONZE CONTRÔLES, NOMMÉS :
+   *   · LE DROIT, en clair — `darfSchreiben("material", …)`, jamais une
+   *     liste de profils recopiée ; la surcharge de la direction passe par
+   *     `schreibRechte`, lue À CHAQUE APPEL (un droit retiré s'applique au
+   *     geste suivant, pas au prochain rechargement).
+   *   · LE MOIS CLOS — un verbrauch porte une date et nourrit un document
+   *     remis au client : un mois payé ne se réécrit pas.
+   *   · LE DOUBLE CLIC ET L'IDEMPOTENCE — même empreinte d'événement
+   *     (`ereignisSchluessel`, bewegung.js), même enregistrement : la porte
+   *     REND l'existant au lieu d'en poser un second. C'est plus juste qu'un
+   *     refus : la file hors ligne rejoue, et un refus la ferait boucler.
+   *   · LA TRACE — `logEreignis` (journal de la maison) ET `audit`
+   *     (journal du module) : les deux, jamais l'un OU l'autre.
+   *   · LA CLOCHE — seulement quand la porte DÉCIDE quelque chose qui
+   *     concerne un autre : une consommation qui s'écarte de la quantité
+   *     réservée change ce que le client lira. Sans quantité réservée
+   *     transmise, aucun écart n'est affirmé (« nicht gemessen »).
+   *   · LE CHEMIN DE RETOUR — `verbrauchZuruecknehmen`, motif obligatoire.
+   *
+   *  `geplant` EST FACULTATIF ET N'EST JAMAIS DEVINÉ. Le repository ne
+   *  connaît pas le Wochenplan ; l'appelant lui passe la quantité réservée
+   *  quand il l'a. `null` veut dire « non mesuré », et la porte ne fabrique
+   *  alors aucun écart.
+   *  ============================================================ */
+  async verbrauchBuchen({ artikelId, name, menge, einheit, einheitNr = null,
+    schicht, akteur, quelle = null, belegId = null, belegName = null,
+    ereignisId = null, notiz = null, geplant = null,
+    rolle, schreibRechte } = {}) {
+    if (!darfSchreiben("material", clean(rolle), schreibRechte))
+      throw new Error(VERBRAUCH_OHNE_RECHT);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const artikel = artikelId ? S.inventar.find((a) => a.id === artikelId) : null;
+    // Le plafond n'est posé que s'il est MESURABLE : sans article connu, on
+    // ne sait pas ce qui est sorti, et un plafond inventé refuserait un fait
+    // vrai (n°450 : un inconnu montré comme un fait).
+    const ausgegeben = artikel
+      ? (artikelStand(artikel, S.bewegungen).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
+      : null;
+    const fehler = verbrauchFehler(
+      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
+      { ausgegeben });
+    if (fehler) throw new Error(fehler);
+    const tag = String((schicht && schicht.tag) || "").slice(0, 10);
+    await monatSperrePruefen(tag, "Verbrauch erfassen");
+
+    const kandidat = bewegungLesen({
+      typ: "verbrauch", artikelId, name: clean(name) || (artikel ? artikel.name : ""),
+      menge, einheit: clean(einheit) || (artikel ? artikel.einheit : ""), einheitNr,
+      akteur, quelle, schicht, ereignisId,
+    });
+    const empreinte = ereignisSchluessel(kandidat);
+    // DOUBLE CLIC / IDEMPOTENCE — le même événement rend le même
+    // enregistrement. Il ne s'écrit pas deux fois, et il ne se refuse pas
+    // non plus : la file de la doctrine B rejoue, et un refus la bloquerait.
+    const schon = (S.verbrauch || [])
+      .filter((v) => v && !v.storniert)
+      .map((v) => ({ v, k: ereignisSchluessel(bewegungLesen({ ...v, typ: "verbrauch" })) }))
+      .find((x) => x.k && x.k === empreinte);
+    if (schon) return { ...schon.v, wiederholterScan: true };
+
+    const ts = new Date().toISOString();
+    const neu = {
+      id: uid(), ereignisId: clean(ereignisId) || null,
+      artikelId: artikelId || null, name: kandidat.name,
+      menge: kandidat.menge, einheit: kandidat.einheit, einheitNr: kandidat.einheitNr,
+      akteur: clean(akteur) || null, quelle: kandidat.quelle,
+      belegId: clean(belegId) || null, belegName: clean(belegName) || null,
+      schicht: { sid: clean(schicht && schicht.sid) || null,
+        baustelle: clean(schicht && schicht.baustelle) || null, tag: tag || null },
+      notiz: clean(notiz) || null, ts, storniert: false,
+    };
+    const audit = [...S.audit, { id: uid(), aktion: "material_verbrauch_erfasst",
+      zielId: neu.id, artikelId: neu.artikelId, artikel: neu.name,
+      baustelle: neu.schicht.baustelle, menge: neu.menge, wer: neu.akteur,
+      grund: null, ts, vorher: null, nachher: { verbrauch: neu.menge }, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S, verbrauch: [...(S.verbrauch || []), neu], audit });
+    await logEreignis({ domaene: "material", aktion: "material_verbrauch_erfasst",
+      akteur: neu.akteur || "Material", rolle: rolle || null, ref: neu.id,
+      vorher: geplant == null ? null : String(geplant),
+      nachher: `${neu.menge} ${neu.einheit || "Stück"}`,
+      dateien: neu.belegId ? [neu.belegId] : null,
+      details: { artikelId: neu.artikelId, artikel: neu.name, menge: neu.menge,
+        einheit: neu.einheit, einheitNr: neu.einheitNr, quelle: neu.quelle,
+        sid: neu.schicht.sid, baustelle: neu.schicht.baustelle, tag: neu.schicht.tag,
+        geplant, notiz: neu.notiz } });
+    // LA CLOCHE — seulement quand la porte TRANCHE un écart. Une quantité
+    // réservée absente n'est pas un écart de zéro : c'est « nicht gemessen ».
+    if (geplant != null && zahl(geplant) !== neu.menge) {
+      materialMelden({ id: `mat-verbrauch:${neu.id}`, an: "dispo:einsatzleiter",
+        typ: "material_verbrauch_abweichend", prioritaet: "wichtig",
+        // Le titre est une phrase allemande NUE, et c'est voulu : le centre
+        // des messages la passe lui-même par `tt()` (`NotificationCenter`,
+        // `<span>{tt(n.titel)}</span>`). Ses cinq traductions sont dans
+        // `src/i18n.auto.js`. Le texte, lui, ne porte que des noms et des
+        // nombres — rien à traduire, donc rien à perdre.
+        titel: "Verbrauch weicht vom Plan ab",
+        text: `${neu.name} · ${neu.menge} ${neu.einheit || ""} / ${geplant} · `
+          + `${neu.schicht.baustelle || ""} ${neu.schicht.tag || ""}`,
+        ziel: { view: "materiallage" } });
+    }
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** ============================================================
+   *  LE CHEMIN DE RETOUR DE LA PORTE CI-DESSUS (clause 232).
+   *
+   *  Un `verbrauch` retiré ne DISPARAÎT PAS : il est marqué `storniert`, avec
+   *  son motif, son auteur et son heure. Le bilan cesse de le compter, la
+   *  ligne reste lisible — « annulation … sans effacer un mouvement
+   *  constaté ». Effacer la ligne retirerait la preuve en même temps que
+   *  l'erreur, et le chiffre serait déjà parti chez le client.
+   *
+   *  LA CLOCHE PART TOUJOURS ICI, sans condition : le fait retiré a pu
+   *  nourrir une Checkliste et une remarque de Leistungsnachweis. Celui qui
+   *  les tient doit l'apprendre, même si l'écart est nul.
+   *  ============================================================ */
+  async verbrauchZuruecknehmen(id, grund, wer, { rolle, schreibRechte } = {}) {
+    if (!darfSchreiben("material", clean(rolle), schreibRechte))
+      throw new Error(VERBRAUCH_OHNE_RECHT);
+    const gFehler = stornoFehler({ grund });
+    if (gFehler) throw new Error(gFehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = (S.verbrauch || []).find((v) => v && v.id === id);
+    if (!alt) throw new Error(VERBRAUCH_UNBEKANNT);
+    // IDEMPOTENCE — un second retrait du même fait n'écrit rien et ne ment
+    // pas : il rend la ligne telle qu'elle est déjà.
+    if (alt.storniert) return alt;
+    await monatSperrePruefen(alt.schicht && alt.schicht.tag, "Verbrauch zurücknehmen");
+    const ts = new Date().toISOString();
+    const neu = { ...alt, storniert: true, stornoGrund: clean(grund),
+      stornoVon: clean(wer) || null, stornoTs: ts };
+    const audit = [...S.audit, { id: uid(), aktion: "material_verbrauch_zurueckgenommen",
+      zielId: alt.id, artikelId: alt.artikelId, artikel: alt.name,
+      baustelle: alt.schicht && alt.schicht.baustelle, menge: alt.menge,
+      wer: clean(wer) || null, grund: clean(grund), ts,
+      vorher: { verbrauch: alt.menge }, nachher: null, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      verbrauch: (S.verbrauch || []).map((v) => (v && v.id === id ? neu : v)), audit });
+    await logEreignis({ domaene: "material", aktion: "material_verbrauch_zurueckgenommen",
+      akteur: clean(wer) || "Material", rolle: rolle || null, grund: clean(grund),
+      vorher: `${alt.menge} ${alt.einheit || "Stück"}`, nachher: "—", ref: alt.id,
+      details: { artikelId: alt.artikelId, artikel: alt.name,
+        sid: alt.schicht && alt.schicht.sid, baustelle: alt.schicht && alt.schicht.baustelle,
+        tag: alt.schicht && alt.schicht.tag } });
+    materialMelden({ id: `mat-verbrauch-zurueck:${alt.id}`, an: "dispo:einsatzleiter",
+      typ: "material_verbrauch_zurueckgenommen", prioritaet: "wichtig",
+      titel: "Bestätigter Verbrauch zurückgenommen",
+      text: `${alt.name} · ${alt.menge} ${alt.einheit || ""} · ${clean(grund)}`,
+      ziel: { view: "materiallage" } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;
   },
 
@@ -1838,6 +2033,13 @@ const _materialRepositoryRoh = {
   async inventarFeld(id, feld, wert) { return kv.inventarFeld(id, feld, wert); },
   async inventarLoeschen(id, grund, wer) { return kv.inventarLoeschen(id, grund, wer); },
   async bewegungBuchen(a) { return kv.bewegungBuchen(a); },
+  // 30.09.2026 · F1 (update 12, Wortlaut 219) — la consommation confirmée et
+  // son chemin de retour. Placées EN PAIRE et l'une sous l'autre : la clause
+  // 232 veut qu'une porte qui pose puisse se reprendre, et le Gate Sweep lit
+  // la parenté par la racine du nom (`verbrauch…`) ou par `@rueckweg`.
+  /** @rueckweg verbrauchZuruecknehmen — un fait confirmé par erreur se retire, motif obligatoire. */
+  async verbrauchBuchen(a) { return kv.verbrauchBuchen(a); },
+  async verbrauchZuruecknehmen(id, grund, wer, opt) { return kv.verbrauchZuruecknehmen(id, grund, wer, opt); },
   async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
   async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
   /** @rueckweg annahmeKorrigieren — une remise signée se corrige. */
