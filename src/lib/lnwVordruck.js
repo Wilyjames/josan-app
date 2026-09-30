@@ -189,18 +189,34 @@ export const INFRAGO_KOPFFELDER = [
   { schluessel: "projektNr", label: "Projekt-Nr.:" },
 ];
 
-/** Les zones de signature : dessinées, VIDES, toujours. */
+/** Les zones de signature : dessinées, VIDES par le moteur, toujours — rien n'y est
+ *  jamais fabriqué. Wortlaut 260 (30.09) : « on signe dans l'app, et toujours aussi
+ *  sur le papier ». Une zone qui porte `id` et `recht` se signe dans l'app par son
+ *  ayant droit (contrat de lib/dokument/unterschrift.js : { art: "funktion", codes }
+ *  = une personne planifiée sur les Schichten du document avec l'un de ces codes ;
+ *  { art: "profil", drolen } = un compte de ce profil ; { art: "kunde" } = le client,
+ *  sur l'appareil de la Sakra, son nom tapé). Les zones sans `id` (nom en lettres
+ *  d'imprimerie, ligne de chaque Mitarbeiter) restent au papier.
+ *
+ *  FWD / FSG : le CLIENT signe « sachlich richtig » (zone kunde) ; le supérieur de
+ *  la maison signe « firmenintern geprüft » (profils Einsatzleitung, Teamleiter,
+ *  Geschäftsführung). Chaque Mitarbeiter signe SA ligne sur le papier. */
 export const FWD_UNTERSCHRIFTEN = [
   { label: "Auftraggeber · sachl. richtig — OE, Datum" },
   { label: "Name in Druckbuchstaben" },
-  { label: "Unterschrift, Funktion" },
-  { label: "Firmenintern geprüft; sachlich richtig — Datum, Unterschrift Vorgesetzter" },
+  { id: "auftraggeber", label: "Unterschrift, Funktion", recht: { art: "kunde" } },
+  { id: "vorgesetzter", label: "Firmenintern geprüft; sachlich richtig — Datum, Unterschrift Vorgesetzter",
+    recht: { art: "profil", drolen: ["einsatzleiter", "teamleiter", "chefin"] } },
 ];
 
+/** InfraGO : la SAKRA de la Schicht (150, 175, 325, 350) signe « sachlich richtig durch
+ *  SAKRA » ; le Bauüberwacher du client signe « sachlich richtig durch Auftraggeber »
+ *  sur l'appareil de la Sakra. Les deux noms en Blockschrift restent au papier. */
 export const INFRAGO_UNTERSCHRIFTEN = [
-  { label: "Sachlich richtig durch SAKRA — Datum, Unterschrift" },
+  { id: "sakra", label: "Sachlich richtig durch SAKRA — Datum, Unterschrift",
+    recht: { art: "funktion", codes: ["150", "175", "325", "350"] } },
   { label: "Firma  und Name des SAKRA in Blockschrift" },
-  { label: "Sachlich richtig durch Auftraggeber — Datum, Unterschrift" },
+  { id: "auftraggeber", label: "Sachlich richtig durch Auftraggeber — Datum, Unterschrift", recht: { art: "kunde" } },
   { label: "Firma  und Name des Auftraggebers in Blockschrift" },
 ];
 

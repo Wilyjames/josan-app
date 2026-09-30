@@ -84,6 +84,7 @@ import { dayDate, isoDay } from "./dates.js";
 import { weekEinsaetze, sakraOf, zusatzNormalisieren } from "./woche.js";
 import { sidFuer } from "./schichtId.js";
 import { zuErgaenzenEintrag } from "./dokument/objekt.js";
+import { ALLE_PROFILE } from "./roles.js";
 
 // ------------------------------------------------------------
 //  ① LA PIÈCE, TELLE QU'ELLE A ÉTÉ MESURÉE LE 28.09.
@@ -379,9 +380,13 @@ export function kontrolleGabarit(freigabe = null) {
     ],
     // Les deux signatures du gabarit. Elles sortent VIDES, toujours : le trait
     // et le libellé, rien au-dessus (`pdf.js#zeichneUnterschriften`).
+    // Wortlaut 260 (30.09) : le Kontrolleur est la personne connectée qui a fait le
+    // contrôle, quel que soit son profil (le bouton est ouvert à tout le monde,
+    // clause 250 (5)) ; la Sicherungsaufsicht est la SA planifiée sur les Schichten
+    // du chantier (150, 175). Chacun ne signe que sa zone ; le papier reste possible.
     unterschriften: [
-      { label: "Unterschrift Kontrolleur" },
-      { label: "Unterschrift Sicherungsaufsicht" },
+      { id: "kontrolleur", label: "Unterschrift Kontrolleur", recht: { art: "profil", drolen: ALLE_PROFILE.slice() } },
+      { id: "sa", label: "Unterschrift Sicherungsaufsicht", recht: { art: "funktion", codes: ["150", "175"] } },
     ],
   };
 }

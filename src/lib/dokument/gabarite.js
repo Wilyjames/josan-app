@@ -25,13 +25,20 @@
 import { CHECKLISTE_VORLAGE, checklisteGabarit } from "../checkliste.js";
 import { KONTROLLE_VORLAGE_ID, kontrolleGabarit } from "../kontrolle.js";
 import { lnwGabarit } from "../lnwVordruck.js";
-import { LNW_FWD, LNW_INFRAGO } from "../kunden.js";
+import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../kunden.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-/** Les identifiants de gabarit que `lnwGabarit` pose (`LNW-FWD`,
- *  `LNW-INFRAGO`), rendus à leur type de Kunde. */
-const LNW_TYP_VON_ID = Object.freeze({ "LNW-FWD": LNW_FWD, "LNW-INFRAGO": LNW_INFRAGO });
+/** Les identifiants de gabarit que `lnwGabarit` pose (`LNW-FWD`, `LNW-FSG`,
+ *  `LNW-INFRAGO`), rendus à leur type de Kunde.
+ *
+ *  30.09.2026 — LE FSG MANQUAIT. Cette table ne connaissait que deux des trois
+ *  gabarits (clause 230 : le FSG est un gabarit à part entière ; clause 257 :
+ *  « on doit pouvoir choisir entre 3 »). Un Leistungsnachweis FSG rangé portait
+ *  bien « LNW-FSG », mais ne se rouvrait plus : `null`, donc « Für dieses
+ *  Dokument ist keine Vorlage hinterlegt », sans autre explication. Le banc
+ *  wortlaut-260-zonen-lnw-und-kontrolle le nomme. */
+const LNW_TYP_VON_ID = Object.freeze({ "LNW-FWD": LNW_FWD, "LNW-FSG": LNW_FSG, "LNW-INFRAGO": LNW_INFRAGO });
 
 /** L'année de l'annexe Personal : celle du Zeitraum quand il tient dans une
  *  seule année — deux années n'en fabriquent pas une (checklisteGabarit). */
