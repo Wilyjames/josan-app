@@ -869,6 +869,13 @@ export const AKTION_LABEL = {
   // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
   dokumentregel_geaendert: "Dokumentregel geändert",
   unterlage_angefordert: "Unterlage angefordert",
+  // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
+  // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
+  // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
+  // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
+  unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
