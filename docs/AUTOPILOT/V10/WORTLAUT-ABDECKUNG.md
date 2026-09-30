@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-09-30 22:37.
+Compile le 2026-09-30 22:48.
 
 ## Le compte
 
 258 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 245 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 8 n'en portent AUCUNE : la
+autres, 246 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 7 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -21,7 +21,6 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 266 : UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU
 267 : LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES
 268 : L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC
-269 : LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -294,4 +293,4 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | — | 0 | — |
 | 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | — | 0 | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | — | 0 | — |
-| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | — | 0 | — |
+| 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | — | 3 | — |
