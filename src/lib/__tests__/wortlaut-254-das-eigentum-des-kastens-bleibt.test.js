@@ -25,16 +25,29 @@ import { describe, it, expect } from "vitest";
 import { emptyBlock, packWeek, unpackWeek } from "../woche.js";
 import { blockMitNeuenSids, wocheMitNeuenSids } from "../schichtId.js";
 import { dispoZusammenfuehren } from "../dispoImport.js";
-import { checklisteEntwurf } from "../checkliste.js";
+import { checklisteEntwurf, checklisteGrappen, postfachDerGruppe } from "../checkliste.js";
 import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusatz.js";
 
 const FREMDFIRMA = "Beispielbau Musterstadt GmbH";
 
+const ANR = "A-MUSTER-254";
+
 function wocheMitKasten(eigentum) {
   const b = emptyBlock();
-  b.titles[0] = "Musterstrecke Nord";
   b.addr = "Musterweg 1, 00000 Beispielstadt";
-  b.days[0] = { ...b.days[0], uhrzeit: "07:00 - 15:00", kunde: "Beispielkunde AG", anr: "A-00001" };
+  // Deux jours de Schicht avec leur equipe : `istSchichtTag` ne compte un
+  // jour que s il porte des personnes, et c est sur les jours de Schicht que
+  // la marque du Kasten parle (`tagEigentum`). Un fixture a un seul jour vide
+  // rendrait un brouillon sans A-Nummer — le temoin ci-dessous le mesure.
+  const p = () => ({ perDay: Array(7).fill(null).map(() => ({})) });
+  b.pers = [p(), p()];
+  for (const d of [0, 1]) {
+    b.titles[d] = "Musterstrecke Nord";
+    b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "Beispielkunde AG", anr: ANR };
+  }
+  b.pers[0].perDay[0] = { gemeldet: "Zora Musterfall", funktion: "150 SA" };
+  b.pers[0].perDay[1] = { gemeldet: "Zora Musterfall", funktion: "150 SA" };
+  b.pers[1].perDay[0] = { gemeldet: "Cem Beispielweg", funktion: "200 ARB" };
   if (eigentum) b.eigentum = eigentum;
   return { tag: "28.09-04.10.26", monday: new Date(2026, 8, 28).toISOString(), blocks: [b] };
 }
@@ -146,25 +159,42 @@ describe("Wortlaut 254 · KETTE — la marque enregistree arrive dans la Checkli
   // ENREGISTREE (packWeek) puis RELUE (unpackWeek), et la Checkliste choisit
   // sa section avec. Sans la persistance, cette chaine rendrait « unbekannt »
   // apres le premier enregistrement, et personne ne l aurait vu passer.
-  const entwurfVon = (week) => checklisteEntwurf({
-    weeks: [week], anr: "A-00001", stammdaten: { mitarbeiter: [] },
+  // La porte s appelle avec un BÜNDEL, pas avec des semaines : c est le
+  // chemin exact de l ecran (`checklisteGrappen` → `postfachDerGruppe` →
+  // `checklisteEntwurf`). Le raccourci aurait rendu un brouillon vide, et
+  // trois cas seraient passes au vert sans rien mesurer.
+  const entwurfVon = (week) => {
+    const g = { ...checklisteGrappen({ weeks: [week] })[0], nurAnr: ANR };
+    return checklisteEntwurf(postfachDerGruppe([week], g), { akte: "AKTE-2026-0254" });
+  };
+
+  it("TEMOIN DE LA MESURE — le brouillon lit bien CETTE Baustelle", () => {
+    // Sans lui, les cas suivants passeraient par vacuite : un brouillon vide
+    // ne dit « josan » pour personne.
+    const e = entwurfVon(hinUndZurueck(wocheMitKasten({ massnahme: "josan" })));
+    expect(e.anr).toBe(ANR);
+    expect(e.bund && e.bund.kaesten.length).toBeGreaterThan(0);
   });
 
   it("« Fremdfirma » pose au Kasten ressort apres l enregistrement, avec sa firme", () => {
     const relu = hinUndZurueck(wocheMitKasten({ massnahme: "fremd", firma: FREMDFIRMA }));
     const e = entwurfVon(relu);
-    expect(e.auftrag && e.auftrag.massnahme).toBe("fremd");
-    expect(JSON.stringify(e)).toContain(FREMDFIRMA);
+    expect(e.auftrag).toBe("fremd");
+    expect(e.sektion).toBe("B");
+    expect(e.fremd).toBe(true);
+    expect(e.firma).toBe(FREMDFIRMA);
   });
 
   it("« Josan » pose au Kasten ressort apres l enregistrement", () => {
     const e = entwurfVon(hinUndZurueck(wocheMitKasten({ massnahme: "josan" })));
-    expect(e.auftrag && e.auftrag.massnahme).toBe("josan");
+    expect(e.auftrag).toBe("josan");
+    expect(e.sektion).toBe("A");
   });
 
   it("TEMOIN NEGATIF — sans marque, la Checkliste ne dit pas « Josan » par habitude", () => {
     const e = entwurfVon(hinUndZurueck(wocheMitKasten(null)));
-    expect(e.auftrag && e.auftrag.massnahme).not.toBe("josan");
+    expect(e.auftrag).toBe("unbekannt");
+    expect(e.sektion).toBeNull();
     expect(JSON.stringify(e)).not.toContain(FREMDFIRMA);
   });
 
@@ -176,6 +206,8 @@ describe("Wortlaut 254 · KETTE — la marque enregistree arrive dans la Checkli
     const kompakt = packWeek(wocheMitKasten({ massnahme: "fremd", firma: FREMDFIRMA }));
     delete kompakt.blocks[0].e;
     const e = entwurfVon(unpackWeek(kompakt));
+    expect(e.auftrag).toBe("unbekannt");
+    expect(e.sektion).toBeNull();
     expect(JSON.stringify(e)).not.toContain(FREMDFIRMA);
   });
 });

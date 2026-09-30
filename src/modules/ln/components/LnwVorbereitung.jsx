@@ -103,11 +103,18 @@ export default function LnwVorbereitung({
     if (!benannt.refus) return benannt;
     const leute = dokumentEmpfaenger(einsaetze, stammdaten);
     if (!leute.length) return benannt;
-    const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA);
-    const genommen = sakras.length ? sakras : leute;
+    // ON NE FILTRE PAS UNE SECONDE FOIS. `dokumentEmpfaenger` a DÉJÀ appliqué
+    // la règle Schicht par Schicht : ne garder ici que les `grund: "sakra"`
+    // ferait tomber l'équipe entière d'une Schicht qui n'a pas de Sakra —
+    // exactement la moitié de la règle que Wilfrid a nommée. Mesuré au banc
+    // (« deux Schichten, une seule avec Sakra ») avant d'être écrit ainsi.
+    const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA).length;
     return {
-      ziele: genommen.map((p) => p.name),
-      quelle: sakras.length ? "sakra" : "team",
+      ziele: leute.map((p) => p.name),
+      // Trois provenances, et chacune dit la vérité du document : que des
+      // Sakras, que des équipes, ou les deux. Un mot unique aurait menti sur
+      // la moitié des destinataires.
+      quelle: sakras === leute.length ? "sakra" : sakras === 0 ? "team" : "gemischt",
       refus: null,
     };
   }, [sakra, verantwortlich, einsaetze, stammdaten]);
@@ -223,7 +230,8 @@ export default function LnwVorbereitung({
                   Sakra n'est pas la même chose qu'une Sakra désignée. */}
               {empfaenger.quelle === "sakra" ? tt("Sakra der Schicht")
                 : empfaenger.quelle === "team" ? tt("Team der Schicht — keine Sakra eingeplant")
-                  : tt("benannte Verantwortung")}
+                  : empfaenger.quelle === "gemischt" ? tt("Sakra der Schicht; wo keine eingeplant ist, das ganze Team")
+                    : tt("benannte Verantwortung")}
             </span>
           </span>}
       </div>

@@ -7650,7 +7650,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           La serrure du mois se lit sur le premier jour actif du Kasten. */}
       {(()=>{const dEig=act.length?act[0]:null;
         const zu=nurLesen||(dEig!=null&&tagGesperrt(dEig));
-        return<div className="k2-strip" style={{alignItems:"flex-start"}}><span className="k2-ic">🏗</span>
+        return<div className="k2-strip" data-anker="k2-eigentum" style={{alignItems:"flex-start"}}><span className="k2-ic">🏗</span>
           <BaustelleEigentum eigentum={b.eigentum||null} nurLesen={zu}
             onChange={zu?undefined:(eNeu)=>setKastenEigentum(bi,dEig,eNeu)}/></div>;})()}
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}

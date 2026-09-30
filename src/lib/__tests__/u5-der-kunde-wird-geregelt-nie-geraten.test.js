@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { normSd } from "../lohn.js";
 import {
-  LNW_FWD, LNW_INFRAGO, LNW_TYPEN,
+  LNW_FWD, LNW_INFRAGO, LNW_TYPEN_MIT_MUSTER,
   AUSFALL_NACH_STATUS, AUSFALL_NIE, AUSFALL_IMMER,
   PERIODE_ISO_WOCHE, PERIODE_STANDARD,
   normKunde, normKundenStamm, kundenStammVon, kundeFuer, kundeEntscheidung,
@@ -37,16 +37,46 @@ const INFRAGO_KUNDE = {
 };
 
 describe("Le Kunde se règle, il ne se devine pas", () => {
-  it("un nom qui ressemble à un modèle ne DONNE PAS ce modèle", () => {
-    // Le piège : « InfraGo Test » porte le nom d'un modèle. Rien ne doit en
-    // sortir tant qu'un humain n'a pas choisi.
+  // ============================================================
+  //  RENVERSÉ LE 30.09.2026 PAR LE WORTLAUT 257 — ET ON DIT LEQUEL.
+  //
+  //  CE QUE CE CAS DISAIT : « un nom qui ressemble à un modèle ne DONNE PAS
+  //  ce modèle » — « InfraGo Test » ne produisait rien tant qu'un humain
+  //  n'avait pas choisi, et l'alerte offrait les CINQ types.
+  //
+  //  CE QUE WILFRID A TRANCHÉ (30.09, 07h54) : « Le nom du Kunde décide donc
+  //  du gabarit, ce qui remplace la règle inverse écrite dans kunden.js »,
+  //  et « le planificateur choisit parmi ces trois gabarits, et seulement
+  //  ces trois : plus de type « andere » ni « manuell » à choisir ».
+  //
+  //  Le cas ne DISPARAÎT pas : il mesure la nouvelle règle, et ce qu'elle
+  //  garde de l'ancienne — la déduction se DIT (`typQuelle: "name"`), et un
+  //  nom qui ne nomme aucun des trois refuse toujours, avec son motif.
+  // ============================================================
+  it("un nom qui NOMME un modèle le donne, et la décision dit d'où elle vient (257)", () => {
     const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }] });
     const e = kundeEntscheidung(sd, "InfraGo Test");
+    expect(e.geregelt).toBe(true);
+    expect(e.refus).toBeNull();
+    expect(e.lnwTyp).toBe(LNW_INFRAGO);
+    // Une déduction n'est pas un réglage, et l'écran doit pouvoir le dire.
+    expect(e.typQuelle).toBe("name");
+    // La fiche ne gagne PAS une table de codes de rôle : le nom désigne un
+    // imprimé, il ne remplit rien d'autre. `null`, jamais `{}`.
+    expect(e.kunde.rollenCodes).toBeNull();
+  });
+
+  it("un nom qui ne nomme AUCUN des trois refuse encore, avec son motif (257)", () => {
+    const sd = normSd({ kundenStammdaten: [{ name: "Beispiel Schiene GmbH" }] });
+    const e = kundeEntscheidung(sd, "Beispiel Schiene GmbH");
     expect(e.geregelt).toBe(false);
     expect(e.refus.code).toBe("kunde_nicht_geregelt");
     expect(e.kunde.lnwTyp).toBeNull();
-    // L'alerte est une alerte de CHOIX : les quatre possibilités sont offertes.
-    expect(e.wahl).toEqual(LNW_TYPEN);
+    expect(e.typQuelle).toBeNull();
+    // L'alerte est une alerte de CHOIX — et le choix est de TROIS (257).
+    expect(e.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
+    expect(e.wahl).not.toContain("andere");
+    expect(e.wahl).not.toContain("manuell");
   });
 
   it("un Kunde absent des Stammdaten refuse aussi, et dit son nom", () => {

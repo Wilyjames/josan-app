@@ -9582,11 +9582,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       contenu defilait alors dans la bande laissee au-dessus de lui : des
       lignes de la Checkliste passaient A NU sur le voile, au-dessus de leur
       propre en-tete.
-      LA CAUSE : le voile EST le conteneur de defilement, et `top: 0` se lit
+      LA CAUSE : le voile EST le conteneur de defilement, et son top:0 se lit
       par rapport a sa zone visible. Tant que le rembourrage est SUR LE VOILE,
       il ne defile pas et l en-tete ne peut pas monter plus haut que lui.
       LE REMEDE : le haut du voile vaut la zone sure et rien de plus ; l espace
-      passe au PANNEAU (`margin-top`), donc il defile avec le contenu et
+      passe au PANNEAU (margin-top), donc il defile avec le contenu et
       l en-tete se colle au bord. Les trois autres cotes ne bougent pas :
       eux n ont jamais gene personne, et un voile sans marge laterale collerait
       la carte au bord de l ecran. -- */

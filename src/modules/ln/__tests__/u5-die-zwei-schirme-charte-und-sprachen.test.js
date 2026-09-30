@@ -267,16 +267,33 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
     }
   });
 
-  it("le Kunde non réglé produit une ALERTE DE CHOIX, jamais une supposition", () => {
-    // Les quatre possibilités sont montrées, et l'écran dit que le nom ne
-    // décide de rien. Aucune ligne des deux écrans ne lit le nom pour en
-    // tirer un type.
+  // ============================================================
+  //  30.09.2026 · WORTLAUT 257 — CE CAS A CHANGÉ DE PHRASE, PAS DE MÉTIER.
+  //
+  //  Il gardait : « le nom ne décide de rien », les CINQ possibilités, et
+  //  l'interdit « aucun écran ne lit le nom pour en tirer un type ».
+  //  Wilfrid a tranché l'inverse (« Le nom du Kunde décide donc du gabarit »).
+  //
+  //  CE QUI RESTE GARDÉ, ET C'EST L'ESSENTIEL : la déduction ne vit PAS dans
+  //  un écran. Les deux écrans continuent de n'avoir aucun `includes("FWD")`
+  //  — la règle est dans `lib/kunden.js`, une seule fois, mesurable au banc.
+  //  Un écran qui se mettrait à deviner tout seul redeviendrait rouge ici.
+  // ============================================================
+  it("le Kunde que le nom ne nomme pas produit une ALERTE DE CHOIX (257)", () => {
     expect(KST).toMatch(/data-testid="kst-ungeregelt"/);
     expect(LNWV).toMatch(/entscheidung\.wahl\.map/);
-    expect(LNWV).toContain('tt("Der Name eines Kunden entscheidet nichts. Solange der Typ nicht gewählt ist, entsteht kein Nachweis.")');
+    expect(LNWV).toContain('tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")');
     for (const jsx of [KST, LNWV]) {
-      expect(jsx, "un écran devine le type d'après le nom").not.toMatch(/includes\("InfraGO"\)|includes\("FWD"\)/);
+      expect(jsx, "un écran devine le type d'après le nom au lieu de passer par lib/kunden.js")
+        .not.toMatch(/includes\("InfraGO"\)|includes\("FWD"\)/);
     }
+  });
+
+  it("et l'écran DIT quand le gabarit vient du nom, au lieu de le faire passer pour un réglage (257)", () => {
+    // Un gabarit déduit qui s'afficherait comme les autres enverrait chercher
+    // un réglage qui n'existe pas le jour où la déduction se trompe.
+    expect(LNWV).toMatch(/entscheidung\.typQuelle === "name"/);
+    expect(LNWV).toContain('tt("aus dem Kundennamen")');
   });
 
   it("les champs libres sont des `StabilesFeld` — l'écho du magasin ne mange pas les lettres", () => {

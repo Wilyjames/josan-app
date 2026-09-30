@@ -236,17 +236,31 @@ describe("InfraGO — une nuit", () => {
 });
 
 describe("Ce que la chaîne refuse de faire toute seule", () => {
-  it("un Kunde non réglé rend une DÉCISION visible, pas un document", () => {
-    const sd = { kundenStammdaten: [{ name: "InfraGo Test" }] };
-    const e = kundeEntscheidung(sd, "InfraGo Test");
+  // 30.09.2026 · Wortlaut 257 — « InfraGo Test » NOMME un gabarit : depuis la
+  // clause 257, le nom décide, et ce cas-là ne refuse plus. Le fait qu'il
+  // mesurait — « un Kunde non réglé rend une DÉCISION, pas un document » —
+  // reste vrai pour un nom qui ne nomme aucun des trois, et c'est sur
+  // celui-là qu'il se mesure maintenant. TROIS choix, plus cinq (257).
+  it("un Kunde que le nom ne nomme pas rend une DÉCISION visible, pas un document", () => {
+    const sd = { kundenStammdaten: [{ name: "Beispiel Schiene GmbH" }] };
+    const e = kundeEntscheidung(sd, "Beispiel Schiene GmbH");
     expect(e.geregelt).toBe(false);
-    // CINQ choix depuis la clause 230 : FSG est un gabarit à part entière (le
-    // formulaire du FWD avec « FSG GmbH » comme Auftragnehmer).
-    expect(e.wahl).toHaveLength(5);
+    expect(e.wahl).toHaveLength(3);
     expect(e.wahl).toContain("FSG");
+    expect(e.wahl).not.toContain("andere");
     const r = lnwVorbereiten({ kunde: e.kunde, einsaetze: dreiTageZwanzig() });
     expect(r.vorbereitungen).toEqual([]);
     expect(r.refus.code).toBe("kein_muster");
+  });
+
+  it("et un Kunde que le nom NOMME ouvre son gabarit sans un clic (257)", () => {
+    const e = kundeEntscheidung({ kundenStammdaten: [{ name: "InfraGo Test" }] }, "InfraGo Test");
+    expect(e.geregelt).toBe(true);
+    expect(e.lnwTyp).toBe("InfraGO");
+    expect(e.typQuelle).toBe("name");
+    const r = lnwVorbereiten({ kunde: e.kunde, einsaetze: dreiTageZwanzig() });
+    expect(r.refus).toBeNull();
+    expect(r.vorbereitungen.length).toBeGreaterThan(0);
   });
 
   it("sans Sakra ni responsable désigné, AUCUNE transmission silencieuse", () => {
