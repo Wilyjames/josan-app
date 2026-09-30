@@ -20,7 +20,7 @@
 //      largeur en hauteur (Zeiterfassung : 280 px pour 45 de titre) ;
 //    ⑦ mois : « September 2026 » se lisait « September 202 » (12 signes pour
 //      14), et le champ se laissait rétrécir dans l'en-tête .sec-h ;
-//    ⑧ Büro : les jours se lisaient « 2026-09-28 ».
+//    ⑧ Büro et Zeiterfassung : les jours se lisaient « 2026-09-28 ».
 //
 //  CE QU'IL NE PROUVE PAS : les pixels. Les mesures d'écran, avant et après,
 //  sont dans le message du commit et sur la planche de revue
@@ -187,6 +187,9 @@ describe("⑧ Büro : un jour se lit « 28.09.2026 »", () => {
   const DIR = path.resolve(process.cwd(), "src/modules/lohn/components");
   const tab = fs.readFileSync(path.join(DIR, "BueroTab.jsx"), "utf8");
   const kal = fs.readFileSync(path.join(DIR, "BueroKalender.jsx"), "utf8");
+  // Et le jour d'un Kasten de la Zeiterfassung, vu en « 2026-09-30 » sous le
+  // nom du chantier sur les clichés refaits.
+  const ze = fs.readFileSync(path.resolve(process.cwd(), "src/modules/zeitbefund/components/Zeiterfassung.jsx"), "utf8");
   it("la forme du Lohn : berlinDatum rend le jour allemand, quelle que soit l'heure de la machine", async () => {
     const { berlinDatum } = await import("../lib/dates.js");
     expect(berlinDatum("2026-09-28")).toBe("28.09.2026");
@@ -198,11 +201,13 @@ describe("⑧ Büro : un jour se lit « 28.09.2026 »", () => {
     expect(tab).toContain("text: `${berlinDatum(e.datum)} · ");
     expect(kal).toContain("text: `${berlinDatum(t.datum)} · ");
     expect(kal).toContain("schlecht.push(`${berlinDatum(e.datum)}: ");
+    expect(ze).toContain('{k.tag ? berlinDatum(k.tag) : tt("ohne Datum")}');
   });
   it("TÉMOIN — plus aucune clé brute n'est montrée ; les attributs gardent la leur", () => {
     expect(tab).not.toMatch(/>\{e\.datum\}</);
     expect(tab).not.toMatch(/`\$\{e\.datum\} · /);
     expect(kal).not.toMatch(/text: `\$\{t\.datum\} · /);
+    expect(ze).not.toContain('{k.tag || tt("ohne Datum")}');
     expect(kal, "la clé ISO reste la clé de la case").toContain("data-datum={t.datum}");
   });
 });
