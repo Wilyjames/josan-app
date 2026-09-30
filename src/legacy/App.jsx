@@ -2120,7 +2120,12 @@ export default function App({account,onSignOut}={}){
           setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:"",von,bis,datei:fnameRoh});
         }catch(eLesen){
           setDispoVorschau({ergebnis:null,laedt:false,
-            fehler:String((eLesen&&eLesen.message)||eLesen||"")||tt("Die Datei konnte nicht gelesen werden."),
+            // Une exception muette existe : `String(e)` peut rendre « ». Le
+            // repli est la phrase que l'écran emploie déjà pour ce cas, pas
+            // une chaîne neuve — et surtout jamais un motif vide, qui se
+            // lirait comme un refus sans raison.
+            fehler:String((eLesen&&eLesen.message)||eLesen||"").trim()
+              ||tt("Die Datei konnte nicht gelesen werden — es gibt nichts zu bestätigen."),
             von,bis,datei:fnameRoh});
         }
         return;}
