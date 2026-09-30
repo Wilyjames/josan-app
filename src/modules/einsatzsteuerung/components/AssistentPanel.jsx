@@ -113,6 +113,16 @@ function GrundZeile({ g, anker }) {
 export default function AssistentPanel({
   // Le jour et le chantier — l'en-tete du panneau.
   tag = 0, baustelle = "", kunde = "", datumLabel = "",
+  // 30.09.2026 · W5, S35 — LE FORMATEUR DE DATE, ET POURQUOI IL EST ICI.
+  //
+  // `datumLabel` est le jour DEJA mis en mots (une chaine, pour l'en-tete) ;
+  // celui-ci est la FONCTION que `sperrText` attend en troisieme argument.
+  // Sans elle, le motif d'un blocage perd son « depuis quand » : le panneau
+  // dirait « Prüfungsschein (abgelaufen) » la ou la cellule du plan dit
+  // « …(abgelaufen) · 12.09.2026 ». S35 tient que « la porte et l'assistant
+  // disent le MEME mot » — deux surfaces d'un seul fait ne se contredisent
+  // pas. Absente, le panneau lit ce qu'il lisait avant : rien n'est desarme.
+  datumFormat = null,
   // Ce que l'appelant a DEJA calcule. Rien n'est recalcule ici : deux
   // calculs d'un meme fait sont deux endroits ou il peut diverger.
   vorschlaege = [], kandidaten = [], gesperrt = null, nachgereiht = null,
@@ -156,6 +166,14 @@ export default function AssistentPanel({
   const lesen = nurLesen === true;
 
   const gesperrtePersonen = (gesperrt && Array.isArray(gesperrt.personen)) ? gesperrt.personen : [];
+  // 30.09.2026 · W5, S35 — LA FENETRE DE DIX, REPRISE DE L ECRAN D AVANT.
+  // Le panneau replie d App.jsx n en montrait que `VU_KANDIDATEN` (dix) et
+  // comptait le reste. Le deplacement dans ce composant avait emporte la
+  // troncature : 126 bloques se seraient deroules d un coup. La regle est
+  // ecrite ICI, avec son nom, pour qu on la voie.
+  const GESPERRT_FENSTER = 10;
+  const gesperrteGezeigt = gesperrtePersonen.slice(0, GESPERRT_FENSTER);
+  const gesperrteRest = Math.max(0, gesperrtePersonen.length - gesperrteGezeigt.length);
   const nachgereihtNamen = new Set(((nachgereiht && nachgereiht.namen) || []));
   const uebersicht = gewichtsUebersicht(gewichte, tt);
 
@@ -170,7 +188,7 @@ export default function AssistentPanel({
   const vorschlagSperrText = (v) => {
     const teile = [];
     if (v.hindernis) teile.push(tt(HINDERNIS_WORT[v.hindernis] || v.hindernis));
-    if (v.gruende && v.gruende.length) teile.push(sperrText(v.gruende, tt, null));
+    if (v.gruende && v.gruende.length) teile.push(sperrText(v.gruende, tt, datumFormat));
     if (!v.aenderungen || !v.aenderungen.length) teile.push(tt("Kein Vorschlag zum Übernehmen"));
     return teile.filter(Boolean).join(" · ");
   };
@@ -327,20 +345,38 @@ export default function AssistentPanel({
           {gesperrtePersonen.length > 0 && (
             <div className="w4a-gruppe" data-anker="w4-kandidaten-gesperrt">
               <div className="w4a-gruppe-t">
-                <span className="wchip red">⛔ {gesperrtePersonen.length}</span>
+                <span className="wchip red">⛔ {(gesperrt && gesperrt.anzahl) || gesperrtePersonen.length}</span>
                 {tt("Von der Planungs-Tür gesperrt")}
               </div>
-              {gesperrtePersonen.map((p) => (
-                <div key={`s_${p.name}`} className="w4a-kandidat w4a-kandidat-gesperrt"
+              {/* S35 ⑤ — LA CLEF PORTE LE RANG, PAS LE SEUL NOM. Deux
+                  homonymes bloques donnaient deux clefs identiques, et React
+                  reutilisait la ligne de l un pour l autre : le motif du
+                  premier s affichait sous le nom du second. Le rang de la
+                  liste est stable (tri deterministe, n°325). */}
+              {gesperrteGezeigt.map((p, pi) => (
+                <div key={`s_${pi}|${p.name}`} className="w4a-kandidat w4a-kandidat-gesperrt"
                   data-anker={`w4-kandidat-gesperrt-${p.name}`}>
                   <b className="w4a-kandidat-n">{p.name}</b>
                   <span className="w4a-kandidat-m">
                     {(p.gruende && p.gruende.length)
-                      ? sperrText(p.gruende, tt, null)
+                      ? sperrText(p.gruende, tt, datumFormat)
                       : tt("Grund wurde nicht genannt")}
                   </span>
                 </div>
               ))}
+              {/* LE RESTE EST COMPTE, PAS CACHE (n°325, S35). Sur la
+                  production, 126 hommes bloques par les memes cinq documents :
+                  les lister tous ferait du panneau un mur que personne ne lit,
+                  et les taire serait le filtre silencieux que n°325 a chasse.
+                  La liste est deja triee du motif le plus RARE au plus
+                  frequent (planungsAssistent.js), donc la fenetre montre le
+                  cas exceptionnel — le seul que le planificateur traite
+                  autrement. */}
+              {gesperrteRest > 0 && (
+                <div className="w4a-hinweis" data-anker="w4-kandidaten-gesperrt-rest">
+                  {gesperrteRest} {tt("weitere gesperrt — Gründe nach Motiv gruppiert oben")}
+                </div>
+              )}
               {gesperrt && gesperrt.ohneGrund > 0 && (
                 <div className="w4a-hinweis" data-anker="w4-kandidaten-ohne-grund">
                   {/* Le compte est A COTE de la cle, jamais dedans (regle

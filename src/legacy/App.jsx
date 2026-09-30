@@ -8080,6 +8080,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             return(<AssistentPanel
               tag={d} baustelle={b.titles[d]||b.titles.find(Boolean)||""} kunde={D.kunde||""}
               datumLabel={dd?dateLabel(dd):""}
+              {/* S35 — la porte et l'assistant disent le MÊME mot, DATE
+                  COMPRISE : `sperrText` n'écrit le « depuis quand » que si
+                  son formateur lui est passé. */}
+              datumFormat={dateLabel}
               vorschlaege={vorschlagListe} kandidaten={frei}
               gesperrt={befund.gesperrt} nachgereiht={befund.nachgereiht}
               ctx={assistCtx(dd)} gewichte={gewichte}
