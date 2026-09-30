@@ -1,0 +1,991 @@
+// ============================================================
+//  L3 · 30.09.2026 — LE LEISTUNGSNACHWEIS-POSTFACH : LA LECTURE COMMUNE.
+//  (Wortlaut 266 ; concept docs/KONZEPT-LEISTUNGSNACHWEIS-POSTFACH-2026-09-30.)
+//
+//  Wortlaut 266, mot pour mot : « les lnachweissignerdigitalement ou sur
+//  papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger
+//  ds l app par kalenderwoche...donc il faut creer une sorte de
+//  leistungsnachweis postfach » ; « qui sera naturellement lier au baustelle
+//  postfach » ; « non pas seulement par kalenderwoche..le sortierung pourra se
+//  faire pro tag , pro woche , pro monat ou pro jahr » ; « et cadoit etre
+//  completemnt lier au baustellepostfach...si le zuordnung est fait ds l un
+//  des 2 module..le sortierung se fait automatiquement dans lautre ».
+//
+//  ============================================================
+//  CE FICHIER EST PUR, ET C'EST TOUT SON INTÉRÊT.
+//
+//  « Il n'y a qu'un côté » : le Leistungsnachweis-Postfach et la section
+//  « Leistungsnachweise » du Baustellen-Postfach lisent CETTE fonction, avec
+//  le même magasin et les mêmes règles. Deux lectures parallèles auraient
+//  divergé au premier correctif — c'est exactement ce que la clause 266
+//  interdit. Aucune I/O ici, aucune horloge implicite : `jetzt` arrive de
+//  l'appelant, et un banc peut donc le fixer (« bancs figés par la date »).
+//
+//  ============================================================
+//  LES TROIS RÉPONSES QUE CETTE LECTURE SAIT DONNER, ET QU'ELLE NE CONFOND
+//  JAMAIS (concept §6, dernier paragraphe) :
+//   · une SOURCE NON LUE      → `nicht gemessen`. Jamais zéro.
+//   · une lecture RÉUSSIE sans résultat → « aucun LN dans ce périmètre ».
+//   · une lecture PARTIELLE   → elle dit son périmètre et sa limite.
+//  `null` n'est pas `[]`, et il n'y a nulle part ici un `x || {}` posé sur un
+//  champ absent (« le garde-fou qui cache le manque », 24.09).
+//
+//  ============================================================
+//  CE QUI N'EST PAS INVENTÉ (concept §9). Les dates viennent du LN lui-même,
+//  jamais d'un nom de fichier ; aucune Zuordnung n'est devinée ; aucune
+//  signature ni aucun état n'est fabriqué ; un modèle qu'on ne reconnaît pas
+//  reste « modèle inconnu », et un support qu'on ne peut pas établir reste
+//  inconnu lui aussi.
+// ============================================================
+import { isoWeek } from "../../lib/dates.js";
+import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
+import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, istLnwVorlage } from "../../lib/lnwVordruck.js";
+import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
+  D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
+  Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
+  Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
+import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
+import { ausKlassisch, klassischLesung } from "./postfachAdapter.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** Le mot exact quand une source n'a pas répondu. Le MÊME que la file unique
+ *  de décision emploie (`lib/entscheidungen.js`) : deux mots pour un même
+ *  inconnu feraient deux vérités à l'écran. */
+export const NICHT_GEMESSEN = "nicht gemessen";
+
+// ------------------------------------------------------------
+//  LE MODÈLE, LE SUPPORT, L'ORIGINE — trois axes SÉPARÉS (concept §4).
+//
+//  « Amélioration du concept initial : le support papier devient un filtre
+//  séparé du modèle. Un InfraGO scanné est « modèle InfraGO, support
+//  papier ». Un Papier-LN dont le modèle n'est pas identifié reste « modèle
+//  inconnu » jusqu'à confirmation. »
+// ------------------------------------------------------------
+export const LN_MODELLE = Object.freeze([LNW_INFRAGO, LNW_FWD, LNW_FSG]);
+export const MODELL_UNBEKANNT = null;
+
+const VORLAGE_ZU_MODELL = Object.freeze(
+  LN_MODELLE.reduce((m, t) => ({ ...m, [LNW_VORLAGE_ID(t)]: t }), {}));
+
+/** Le modèle d'un LN, ou `null` quand on ne le reconnaît pas. Il ne retombe
+ *  sur AUCUN modèle par défaut : un scan dont personne n'a dit le vordruck
+ *  n'est pas un InfraGO parce que la maison en fait beaucoup. */
+export const modellVonVorlage = (v) =>
+  Object.prototype.hasOwnProperty.call(VORLAGE_ZU_MODELL, txt(v))
+    ? VORLAGE_ZU_MODELL[txt(v)] : MODELL_UNBEKANNT;
+
+export const TRAEGER_DIGITAL = "digital";
+export const TRAEGER_PAPIER = "papier";
+export const TRAEGER_GEMISCHT = "gemischt";
+export const LN_TRAEGER = Object.freeze([TRAEGER_DIGITAL, TRAEGER_PAPIER, TRAEGER_GEMISCHT]);
+
+export const HERKUNFT_DOKUMENT = "dokument";
+export const HERKUNFT_KLASSISCH = "klassisch";
+
+/** Le contrôle du manager : trois situations, et « unbekannt » pour ce que
+ *  le flux classique ne permet pas de dire. */
+export const KONTROLLE_OFFEN = "offen";
+export const KONTROLLE_KORREKTUR = "korrektur";
+export const KONTROLLE_ANGENOMMEN = "angenommen";
+export const KONTROLLE_ABGELEHNT = "abgelehnt";
+export const KONTROLLE_KLASSISCH = "klassisch_geprueft";
+export const KONTROLLE_UNBEKANNT = "unbekannt";
+
+// ------------------------------------------------------------
+//  LES DATES, SANS DÉCALAGE UTC (concept §6 : « Les semaines ISO sont
+//  calculées sur la date métier, sans décalage dû à une heure UTC »).
+//
+//  `new Date("2026-09-27")` est MINUIT UTC : sous un fuseau négatif, la
+//  date métier du 27 devient le 26 au soir, et la semaine ISO saute d'un
+//  cran une fois par semaine. On découpe donc la chaîne nous-mêmes et on
+//  construit une date LOCALE à midi — midi, parce qu'aucun changement
+//  d'heure ne traverse le milieu du jour.
+// ------------------------------------------------------------
+const ISO_TAG = /^(\d{4})-(\d{2})-(\d{2})/;
+
+/** Une date métier LOCALE à partir d'un `YYYY-MM-DD`, ou `null`. */
+export function tagAusIso(iso) {
+  const m = ISO_TAG.exec(txt(iso));
+  if (!m) return null;
+  const j = Number(m[1]); const mo = Number(m[2]); const t = Number(m[3]);
+  if (mo < 1 || mo > 12 || t < 1 || t > 31) return null;
+  const d = new Date(j, mo - 1, t, 12, 0, 0, 0);
+  // Une date impossible (31.02) glisse au mois suivant : on la refuse plutôt
+  // que de ranger un LN sous un jour qui n'existe pas.
+  if (d.getFullYear() !== j || d.getMonth() !== mo - 1 || d.getDate() !== t) return null;
+  return d;
+}
+
+export const isoVonTag = (d) => (d instanceof Date && !Number.isNaN(d.getTime())
+  ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  : "");
+
+/** L'ANNÉE ISO d'une date métier. La semaine 1 d'une année peut commencer en
+ *  décembre, et la semaine 52 finir en janvier : sans l'année ISO, « KW 01 »
+ *  du 29.12.2025 et « KW 01 » du 05.01.2026 se rangeraient ensemble. */
+export function isoJahrVonTag(d) {
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+  const t = new Date(d.getTime());
+  t.setHours(12, 0, 0, 0);
+  // Le jeudi de la semaine ISO porte l'année de la semaine, par définition.
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+}
+
+/** `{ kw, jahr, schluessel }` d'un jour ISO, ou `null`. La semaine se calcule
+ *  par `isoWeek` de la maison — jamais par une seconde règle écrite ici. */
+export function kwVonIso(iso) {
+  const d = tagAusIso(iso);
+  if (!d) return null;
+  const kw = isoWeek(d);
+  const jahr = isoJahrVonTag(d);
+  return { kw, jahr, schluessel: `${jahr}-KW${String(kw).padStart(2, "0")}` };
+}
+
+export function monatVonIso(iso) {
+  const m = ISO_TAG.exec(txt(iso));
+  return m ? `${m[1]}-${m[2]}` : null;
+}
+
+export function jahrVonIso(iso) {
+  const m = ISO_TAG.exec(txt(iso));
+  return m ? m[1] : null;
+}
+
+/** Tous les jours couverts, bornes comprises. Une période à l'envers rend
+ *  `[]` : elle n'est pas une période, et elle ne se retourne pas en silence.
+ *  Le garde-fou de 400 jours n'est pas une limite métier : il empêche une
+ *  date aberrante (une faute de frappe à quatre chiffres) de fabriquer un
+ *  million de lignes, et il le DIT en s'arrêtant plutôt qu'en tronquant. */
+export const MAX_TAGE_JE_LN = 400;
+
+export function tageZwischen(von, bis) {
+  const a = tagAusIso(von);
+  const b = tagAusIso(bis);
+  if (!a || !b || b < a) return [];
+  const out = [];
+  const lauf = new Date(a.getTime());
+  while (lauf <= b && out.length < MAX_TAGE_JE_LN) {
+    out.push(isoVonTag(lauf));
+    lauf.setDate(lauf.getDate() + 1);
+  }
+  return out;
+}
+
+/** Deux périodes se CHEVAUCHENT-elles ? Le concept l'exige pour la recherche
+ *  de période : « une recherche de période retient les LN qui la chevauchent,
+ *  même si leur groupe principal commence avant ». */
+export function ueberlappt(zeitraum, von, bis) {
+  if (!zeitraum || !txt(zeitraum.von) || !txt(zeitraum.bis)) return false;
+  const a = txt(von) || null;
+  const b = txt(bis) || null;
+  if (a && txt(zeitraum.bis) < a) return false;
+  if (b && txt(zeitraum.von) > b) return false;
+  return true;
+}
+
+// ------------------------------------------------------------
+//  LA COMPLÉTUDE PAR MODÈLE (concept §4).
+//
+//  « La complétude suit le contrat InfraGO / FWD / FSG, y compris les
+//  obligations papier. Un dossier digitalement signé peut rester incomplet.
+//  Un dossier complet reste à accepter par le manager. Une signature, une
+//  réception et une acceptation sont trois faits distincts. »
+//
+//  La table des zones vient de `lnwVordruck.js` — la MÊME que le moteur PDF
+//  et la porte de signature lisent. Un modèle inconnu ne rend pas « zéro
+//  zone » : il rend `null`, et le Postfach écrit « nicht gemessen ».
+// ------------------------------------------------------------
+export function vollstaendigkeit(dokument, modell) {
+  const zonenListe = modell && Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)
+    ? LNW_UNTERSCHRIFTEN[modell] : null;
+  if (!zonenListe) {
+    return { gemessen: false, zonen: null, imApp: null, unterschrieben: null,
+      offenImApp: null, papierZonen: null, vollstaendigImApp: null };
+  }
+  const zonen = zonenVon({ unterschriften: zonenListe });
+  const stand = unterschriftenStand(dokument, zonen);
+  return {
+    gemessen: true,
+    zonen: stand.gesamt,
+    imApp: stand.imApp,
+    unterschrieben: stand.unterschrieben,
+    offenImApp: stand.offenImApp.slice(),
+    // Les obligations PAPIER : les cases qui ne se signent jamais dans l'app
+    // (le nom en lettres d'imprimerie, la ligne de chaque Mitarbeiter). Elles
+    // comptent dans le contrat du modèle, et l'app ne peut PAS les mesurer :
+    // seul un retour papier les établit. Les nommer, c'est dire pourquoi un
+    // dossier « signé dans l'app » n'est pas pour autant complet.
+    papierZonen: zonen.filter((z) => z.papier).map((z) => z.label || z.id),
+    vollstaendigImApp: stand.vollstaendig,
+  };
+}
+
+// ------------------------------------------------------------
+//  LA SITUATION EN UNE PHRASE (concept §4).
+//
+//  « Le résumé devient une phrase : « Papier reçu — page 2 manquante —
+//  contrôle manager attendu » ou « Client signé — signature Sakra
+//  manquante ». L'action correspond au manque précis. »
+//
+//  Chaque morceau est un FAIT lu plus haut, jamais un jugement composé ici.
+//  Les morceaux voyagent aussi en liste (`lageTeile`) pour que l'écran puisse
+//  les traduire un par un : une phrase collée d'avance ne se traduit pas.
+// ------------------------------------------------------------
+export const LAGE_TRENNER = " — ";
+
+// ------------------------------------------------------------
+//  LES ACTIONS (concept §8, la table des six situations).
+// ------------------------------------------------------------
+export const AKTION = Object.freeze({
+  ZUORDNEN: "zuordnen",
+  LN_ANFORDERN: "ln_anfordern",
+  EMPFAENGER_WAEHLEN: "empfaenger_waehlen",
+  UNTERSCHRIFT_ANFORDERN: "unterschrift_anfordern",
+  PRUEFEN: "pruefen",
+  ABGLEICH_PRUEFEN: "abgleich_pruefen",
+  NICHTS: "nichts",
+});
+
+/** La table du §8 : la situation, l'action proposée, le responsable attendu.
+ *  Le responsable est un PROFIL de la matrice quand la maison en nomme un,
+ *  et `null` quand le concept dit « responsable désigné » sans le nommer —
+ *  « sans responsable ou échéance, le manque est nommé ». */
+export const AKTION_TABELLE = Object.freeze({
+  [AKTION.ZUORDNEN]: {
+    text: "Zuordnen oder einem vorhandenen Leistungsnachweis zuordnen",
+    besitzer: "lnb", grund: "Scan ohne Zuordnung",
+  },
+  [AKTION.LN_ANFORDERN]: {
+    text: "Leistungsnachweis vorbereiten oder auf Papier anfordern",
+    besitzer: "lnb", grund: "Bestätigte Leistung ohne Leistungsnachweis",
+  },
+  [AKTION.EMPFAENGER_WAEHLEN]: {
+    text: "Empfänger wählen und senden",
+    besitzer: "lnb", grund: "Freigegebene Fassung ohne Empfänger",
+  },
+  [AKTION.UNTERSCHRIFT_ANFORDERN]: {
+    text: "Fehlende Unterschrift oder fehlende Seite gezielt anfordern",
+    besitzer: null, grund: "Unterschrift oder Seite fehlt",
+  },
+  [AKTION.PRUEFEN]: {
+    text: "Prüfen, dann annehmen oder Korrektur anfordern",
+    besitzer: "lnb", grund: "Vollständiger Rücklauf liegt vor",
+  },
+  [AKTION.ABGLEICH_PRUEFEN]: {
+    text: "Zuordnung und ihre Folgen prüfen",
+    besitzer: "lnb", grund: "Falsche Fassung oder abweichende Baustelle",
+  },
+  [AKTION.NICHTS]: { text: "", besitzer: null, grund: "" },
+});
+
+// ------------------------------------------------------------
+//  UN DOSSIER, À PARTIR D'UNE CHAÎNE DE VERSIONS DU MONDE `lib/dokument`.
+// ------------------------------------------------------------
+function letzteEntscheidung(dok, art) {
+  const liste = (dok.entscheidungen || []).filter((e) => e.art === art);
+  if (!liste.length) return null;
+  return liste.reduce((a, b) => (String(b.am) >= String(a.am) ? b : a));
+}
+
+function kontrolleVon(dok) {
+  const angenommen = letzteEntscheidung(dok, D_ANGENOMMEN);
+  const korrektur = letzteEntscheidung(dok, D_KORREKTUR);
+  if (dok.zustand === Z_ABGELEHNT) {
+    return { stand: KONTROLLE_ABGELEHNT, von: null, am: null, version: dok.version, grund: null };
+  }
+  // La plus RÉCENTE des deux décisions fait foi : demander une correction
+  // après une acceptation rouvre le dossier, et l'inverse le referme.
+  const gewinner = !angenommen ? korrektur
+    : !korrektur ? angenommen
+      : (String(korrektur.am) > String(angenommen.am) ? korrektur : angenommen);
+  if (!gewinner) return { stand: KONTROLLE_OFFEN, von: null, am: null, version: null, grund: null };
+  return {
+    stand: gewinner.art === D_ANGENOMMEN ? KONTROLLE_ANGENOMMEN : KONTROLLE_KORREKTUR,
+    von: gewinner.von, am: gewinner.am, version: gewinner.version,
+    grund: gewinner.grund, beweise: gewinner.beweise,
+  };
+}
+
+/** L'acceptation est-elle À RÉEXAMINER ? Le concept : « Une acceptation
+ *  affectée est à réexaminer », et « toute modification substantielle
+ *  ultérieure signale un réexamen ». Le fait qui le déclenche est daté : une
+ *  Zuordnung POSTÉRIEURE à l'acceptation. Rien n'est effacé. */
+function neuPruefen(dok, kontrolle) {
+  if (!kontrolle || kontrolle.stand !== KONTROLLE_ANGENOMMEN || !kontrolle.am) return null;
+  const spaeter = (dok.entscheidungen || [])
+    .filter((e) => e.art === D_ZUORDNUNG && String(e.am) > String(kontrolle.am))
+    .sort((a, b) => String(a.am).localeCompare(String(b.am)));
+  if (!spaeter.length) return null;
+  const letzte = spaeter[spaeter.length - 1];
+  return { grund: "zuordnung_nach_annahme", am: letzte.am, von: letzte.von,
+    vorher: letzte.vorher, nachher: letzte.nachher };
+}
+
+function traegerVon({ hatDigitaleUnterschrift, hatPapier }) {
+  if (hatDigitaleUnterschrift && hatPapier) return TRAEGER_GEMISCHT;
+  if (hatPapier) return TRAEGER_PAPIER;
+  if (hatDigitaleUnterschrift) return TRAEGER_DIGITAL;
+  return null;
+}
+
+function kastenDaten(idx, key) {
+  if (!idx || !txt(key)) return null;
+  return idx.get(txt(key)) || null;
+}
+
+/** Le dossier d'une chaîne de documents. */
+function dossierAusDokument(kette, { kastenIdx }) {
+  const aktuell = aktuelleVersion(kette, kette[0].wurzel || kette[0].id);
+  const dok = normDokument(aktuell);
+  const modell = modellVonVorlage(dok.vorlage);
+  const kasten = kastenDaten(kastenIdx, dok.baustelle);
+
+  const zeitraum = dok.zeitraum && txt(dok.zeitraum.von) && txt(dok.zeitraum.bis)
+    ? { von: txt(dok.zeitraum.von), bis: txt(dok.zeitraum.bis) } : null;
+  const tage = zeitraum ? tageZwischen(zeitraum.von, zeitraum.bis) : null;
+
+  const voll = vollstaendigkeit(dok, modell);
+  const hatPapier = !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId));
+  const hatDigital = dok.unterschriften.length > 0;
+  const kontrolle = kontrolleVon(dok);
+  const freigabe = letzteEntscheidung(dok, D_FREIGABE);
+  const zuordnung = letzteEntscheidung(dok, D_ZUORDNUNG);
+
+  // L'écart de chantier : le PDF dit A-104, le rangement dit A-108. Le
+  // concept l'exige visible, et il ne le corrige pas tout seul.
+  const felderAnr = dok.felder && dok.felder.anr && typeof dok.felder.anr === "object"
+    ? txt(dok.felder.anr.wert) : txt(dok.felder && dok.felder.anr);
+  const anrRangierung = kasten ? txt(kasten.anr) : txt(dok.anr);
+  const anrAbweichung = !!(felderAnr && anrRangierung
+    && felderAnr.toLowerCase() !== anrRangierung.toLowerCase());
+
+  const felderNummer = dok.felder && dok.felder.lnNr && typeof dok.felder.lnNr === "object"
+    ? txt(dok.felder.lnNr.wert) : txt(dok.felder && dok.felder.lnNr);
+
+  return {
+    id: txt(dok.wurzel) || txt(dok.id),
+    herkunft: HERKUNFT_DOKUMENT,
+    dokumentId: dok.id,
+    wurzel: txt(dok.wurzel) || txt(dok.id),
+    version: dok.version,
+    versionen: kette.length,
+    revision: dok.geaendertAm || dok.erstelltAm || null,
+    nummer: felderNummer || null,
+    modell, modellBekannt: modell !== MODELL_UNBEKANNT,
+    vorlage: dok.vorlage,
+    baustelleKey: dok.baustelle,
+    baustelle: kasten ? txt(kasten.titel) || null
+      : (dok.felder && dok.felder.baustelle && typeof dok.felder.baustelle === "object"
+        ? txt(dok.felder.baustelle.wert) || null : null),
+    anr: anrRangierung || felderAnr || null,
+    anrAufDemBlatt: felderAnr || null,
+    anrAbweichung,
+    kunde: txt(dok.kunde) || (kasten ? txt(kasten.kunde) || null : null),
+    akte: dok.akte,
+    sids: dok.sids,
+    zeitraum, tage, zeitraumQuelle: zeitraum ? "dokument" : null,
+    zeitraumBestaetigt: !!zeitraum,
+    zugeordnet: !!(txt(dok.baustelle) && zeitraum),
+    empfangAm: dok.eingang && txt(dok.eingang.am) ? txt(dok.eingang.am) : (dok.erstelltAm || null),
+    eingang: dok.eingang,
+    zustand: dok.zustand,
+    traeger: traegerVon({ hatDigitaleUnterschrift: hatDigital, hatPapier }),
+    nachweise: {
+      digital: hatDigital,
+      papier: hatPapier,
+      rueckgabe: dok.rueckgabe,
+      unterschriften: dok.unterschriften.map((u) => ({ zone: u.zone, name: u.name, zeit: u.zeit })),
+      vollstaendigkeit: voll,
+    },
+    offenePflicht: offenePflicht(dok).map((o) => o.label),
+    kontrolle,
+    neuPruefen: neuPruefen(dok, kontrolle),
+    freigabe: freigabe ? { am: freigabe.am, von: freigabe.von, version: freigabe.version } : null,
+    zuordnungZuletzt: zuordnung,
+    ausgabe: dok.ausgabe,
+    klassischSchluessel: null,
+    dateien: dok.ausgabe && txt(dok.ausgabe.dateiId)
+      ? [{ fileId: txt(dok.ausgabe.dateiId), fname: txt(dok.ausgabe.name) }] : [],
+  };
+}
+
+/** Le dossier d'une entrée du flux classique (la passerelle, §12). */
+function dossierAusKlassisch(e) {
+  const lesung = e.lesung || klassischLesung("");
+  // LA PÉRIODE D'UNE ENTRÉE CLASSIQUE, ET D'OÙ ELLE VIENT.
+  //  · `rec.zeitraum` (clause 61 : « le sakra upload un LN met le zeitraum »)
+  //    est la période que le DÉPÔT lui-même déclare ;
+  //  · à défaut, la clé positionnelle `<semaine>|<Kasten>|<jour>` dit le jour
+  //    pour lequel le Nachweis a été déposé, et le PLAN le traduit en date.
+  //    C'est une référence de compatibilité, pas une confirmation du nouveau
+  //    parcours : `zeitraumQuelle` le dit, et rien ne la fait passer pour
+  //    autre chose.
+  //  · sans l'un ni l'autre (le plan n'est pas lu, la clé ne se résout pas),
+  //    il n'y a PAS de période : le dossier se range sous sa réception.
+  const zeitraum = e.zeitraum
+    || (e.tage && e.tage.length ? { von: e.tage[0], bis: e.tage[e.tage.length - 1] } : null);
+  const zeitraumQuelle = e.zeitraum ? "nachweis" : (zeitraum ? "plan" : null);
+  const tage = zeitraum ? tageZwischen(zeitraum.von, zeitraum.bis) : null;
+  const kontrolle = lesung.kontrolle === "klassisch_geprueft"
+    ? { stand: KONTROLLE_KLASSISCH, von: e.wer || null, am: e.empfangAm || null, version: null, grund: null }
+    : lesung.kontrolle === "abgelehnt"
+      ? { stand: KONTROLLE_ABGELEHNT, von: e.wer || null, am: e.empfangAm || null, version: null, grund: e.motiv || null }
+      : lesung.kontrolle === "unbekannt"
+        ? { stand: KONTROLLE_UNBEKANNT, von: null, am: null, version: null, grund: null }
+        : { stand: KONTROLLE_OFFEN, von: null, am: null, version: null, grund: null };
+  const hatPapier = e.dateien.length > 0;
+  return {
+    id: e.id,
+    herkunft: HERKUNFT_KLASSISCH,
+    dokumentId: null,
+    wurzel: e.id,
+    version: null, versionen: null,
+    revision: e.empfangAm || null,
+    nummer: null,
+    // Un dépôt du flux classique ne dit PAS son vordruck : le modèle reste
+    // inconnu jusqu'à ce qu'un humain le confirme (concept §4).
+    modell: MODELL_UNBEKANNT, modellBekannt: false, vorlage: null,
+    baustelleKey: e.kastenKey,
+    baustelle: e.titel,
+    anr: e.anr,
+    anrAufDemBlatt: null,
+    // L'écart mesuré par A10 : le dépôt nomme SON chantier, et le plan en
+    // nomme un autre sous la même clé positionnelle.
+    anrAbweichung: !!(e.baustelleGemeldet && e.titel
+      && e.baustelleGemeldet.toLowerCase() !== e.titel.toLowerCase()),
+    kunde: e.kunde,
+    akte: null,
+    sids: null,
+    zeitraum, tage, zeitraumQuelle,
+    zeitraumBestaetigt: !!zeitraum,
+    // Sans période, le rangement se fait sous la réception. Le chantier vient
+    // de la clé positionnelle du flux classique : elle range, elle ne prouve
+    // pas l'appartenance, et l'écart avec le nom déposé se lit à côté.
+    zugeordnet: !!(e.kastenKey && zeitraum),
+    empfangAm: e.empfangAm,
+    eingang: { art: "klassisch", am: e.empfangAm, von: e.wer, quelle: e.quelle },
+    zustand: null,
+    klassischZustand: e.lesung === null ? null : (e.zustaende[e.zustaende.length - 1] || null),
+    klassischText: lesung.text,
+    kanal: lesung.kanal,
+    traeger: hatPapier ? TRAEGER_PAPIER : null,
+    nachweise: {
+      digital: false, papier: hatPapier, rueckgabe: null, unterschriften: [],
+      // Le flux classique ne connaît NI zones NI contrat de modèle : la
+      // complétude n'est pas « zéro », elle n'est pas mesurée.
+      vollstaendigkeit: { gemessen: false, zonen: null, imApp: null, unterschrieben: null,
+        offenImApp: null, papierZonen: null, vollstaendigImApp: null },
+    },
+    offenePflicht: [],
+    kontrolle,
+    neuPruefen: null,
+    freigabe: null,
+    zuordnungZuletzt: null,
+    ausgabe: null,
+    klassischSchluessel: e.schluessel,
+    ablehnungen: e.ablehnungen,
+    dateien: e.dateien,
+  };
+}
+
+// ------------------------------------------------------------
+//  LA PHRASE ET L'ACTION.
+// ------------------------------------------------------------
+/** Les morceaux de la situation, dans l'ordre du concept : affectation,
+ *  contenu, circulation, preuves, retour, contrôle. Chaque morceau est un
+ *  couple `{ code, text }` : l'écran traduit `text`, le banc lit `code`. */
+export function lageTeile(dossier) {
+  const t = [];
+  if (!dossier.zeitraumBestaetigt) {
+    t.push({ code: "zeitraum_unklar", text: "Empfangsdatum — Leistungszeitraum ungeklärt" });
+  }
+  if (!dossier.baustelleKey) t.push({ code: "nicht_zugeordnet", text: "Nicht zugeordnet" });
+  // Une période qui vient de la clé positionnelle du flux classique est une
+  // référence de compatibilité : elle range, elle n'a été confirmée par
+  // personne dans le nouveau parcours, et le dossier le dit (§12).
+  if (dossier.zeitraumQuelle === "plan") {
+    t.push({ code: "zeitraum_aus_plan", text: "Zeitraum aus dem Plan übernommen — nicht bestätigt" });
+  }
+  if (dossier.anrAbweichung) {
+    t.push({ code: "anr_abweichung", text: "Abweichende Baustelle gegenüber dem Blatt" });
+  }
+  if (!dossier.modellBekannt) t.push({ code: "modell_unbekannt", text: "Vorlage unbekannt" });
+  if (dossier.herkunft === HERKUNFT_KLASSISCH) {
+    t.push({ code: "klassisch", text: dossier.klassischText });
+  } else {
+    if (dossier.offenePflicht.length) {
+      t.push({ code: "pflicht_offen", text: "Pflichtangaben fehlen" });
+    }
+    if (dossier.freigabe) t.push({ code: "freigegeben", text: "Bereit zur Unterschrift" });
+    if (dossier.zustand === Z_GESENDET) t.push({ code: "gesendet", text: "Gesendet" });
+    if (dossier.nachweise.digital) {
+      t.push({ code: "digital_unterschrieben", text: "In der App unterschrieben" });
+    }
+    if (dossier.nachweise.papier) t.push({ code: "papier_erhalten", text: "Papier erhalten" });
+    const v = dossier.nachweise.vollstaendigkeit;
+    if (v.gemessen && v.offenImApp && v.offenImApp.length) {
+      t.push({ code: "zone_offen", text: "Unterschrift fehlt", zonen: v.offenImApp.slice() });
+    }
+    if (!v.gemessen) t.push({ code: "vollstaendigkeit_ungemessen", text: NICHT_GEMESSEN });
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_OFFEN && (dossier.nachweise.papier || dossier.nachweise.digital)) {
+    t.push({ code: "kontrolle_offen", text: "Prüfung durch den Manager steht aus" });
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_KORREKTUR) {
+    t.push({ code: "korrektur_angefordert", text: "Korrektur angefordert" });
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN) {
+    t.push({ code: "angenommen", text: "Angenommen" });
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_ABGELEHNT) {
+    t.push({ code: "abgelehnt", text: "Abgelehnt" });
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
+    t.push({ code: "klassisch_geprueft", text: "Im klassischen Ablauf geprüft" });
+  }
+  if (dossier.neuPruefen) {
+    t.push({ code: "neu_pruefen", text: "Annahme nach Umordnung erneut zu prüfen" });
+  }
+  if (!t.length) t.push({ code: "in_vorbereitung", text: "In Vorbereitung" });
+  return t;
+}
+
+/** L'action qui correspond au manque PRÉCIS (concept §4, dernière phrase). */
+export function naechsteAktion(dossier) {
+  const nichts = { code: AKTION.NICHTS, ...AKTION_TABELLE[AKTION.NICHTS] };
+  if (!dossier.baustelleKey || !dossier.zeitraumBestaetigt) {
+    return { code: AKTION.ZUORDNEN, ...AKTION_TABELLE[AKTION.ZUORDNEN] };
+  }
+  if (dossier.anrAbweichung || dossier.neuPruefen
+    // Un état du flux classique que cette maison ne connaît pas n'est pas
+    // « rien à faire » : il est à regarder, et la file le dit.
+    || dossier.kontrolle.stand === KONTROLLE_UNBEKANNT) {
+    return { code: AKTION.ABGLEICH_PRUEFEN, ...AKTION_TABELLE[AKTION.ABGLEICH_PRUEFEN] };
+  }
+  if (dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN) return nichts;
+  // Un refus, historique ou non, laisse la prestation SANS justificatif
+  // accepté : la suite est un nouveau LN, pas un contrôle du refus.
+  if (dossier.kontrolle.stand === KONTROLLE_ABGELEHNT) {
+    return { code: AKTION.LN_ANFORDERN, ...AKTION_TABELLE[AKTION.LN_ANFORDERN] };
+  }
+  if (dossier.nachweise.papier || dossier.nachweise.digital
+    || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
+    const v = dossier.nachweise.vollstaendigkeit;
+    if (v.gemessen && v.offenImApp && v.offenImApp.length) {
+      return { code: AKTION.UNTERSCHRIFT_ANFORDERN, ...AKTION_TABELLE[AKTION.UNTERSCHRIFT_ANFORDERN] };
+    }
+    if (dossier.kontrolle.stand === KONTROLLE_OFFEN || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
+      return { code: AKTION.PRUEFEN, ...AKTION_TABELLE[AKTION.PRUEFEN] };
+    }
+    return nichts;
+  }
+  if (dossier.freigabe && dossier.zustand !== Z_GESENDET) {
+    return { code: AKTION.EMPFAENGER_WAEHLEN, ...AKTION_TABELLE[AKTION.EMPFAENGER_WAEHLEN] };
+  }
+  return nichts;
+}
+
+// ------------------------------------------------------------
+//  LA LECTURE COMMUNE.
+// ------------------------------------------------------------
+/**
+ *  `postfachLesen({ dokumente, klassisch, kaesten })`
+ *
+ *   · `dokumente` — la liste de `dokumentAblage.liste()`, ou `null` quand la
+ *     lecture n'a pas eu lieu. `[]` veut dire « lu, aucun document » ;
+ *     `null` veut dire « nicht gemessen ». Les deux ne se confondent jamais.
+ *   · `klassisch` — la carte brute de `state:ln`, ou `null`.
+ *   · `kaesten`   — les Kästen du plan (`kaestenAusWochen`), ou `null`.
+ *
+ *  Rend `{ dossiers, quellen, gemessen, zaehler }`.
+ */
+export function postfachLesen({ dokumente = null, klassisch = null, kaesten = null } = {}) {
+  const idx = Array.isArray(kaesten)
+    ? new Map(kaesten.filter((k) => k && txt(k.key)).map((k) => [txt(k.key), k]))
+    : null;
+
+  const dokGelesen = Array.isArray(dokumente);
+  const dossiers = [];
+
+  if (dokGelesen) {
+    const lnwe = dokumente.map(normDokument).filter(Boolean).filter((d) => istLnwVorlage(d.vorlage));
+    const wurzeln = [...new Set(lnwe.map((d) => txt(d.wurzel) || txt(d.id)))];
+    for (const w of wurzeln) {
+      const kette = versionsKette(lnwe, w);
+      if (!kette.length) continue;
+      dossiers.push(dossierAusDokument(kette, { kastenIdx: idx }));
+    }
+  }
+
+  const kl = ausKlassisch(klassisch, { kaesten });
+  for (const e of kl.eintraege) dossiers.push(dossierAusKlassisch(e));
+
+  for (const d of dossiers) {
+    d.lageTeile = lageTeile(d);
+    d.lage = d.lageTeile.map((x) => x.text).filter(Boolean).join(LAGE_TRENNER);
+    d.aktion = naechsteAktion(d);
+    d.verantwortlich = d.aktion.besitzer;
+  }
+
+  dossiers.sort((a, b) => String(a.zeitraum ? a.zeitraum.von : (a.empfangAm || ""))
+    .localeCompare(String(b.zeitraum ? b.zeitraum.von : (b.empfangAm || "")))
+    || String(a.baustelle || "").localeCompare(String(b.baustelle || ""))
+    || String(a.id).localeCompare(String(b.id)));
+
+  const quellen = {
+    dokumente: dokGelesen ? "gelesen" : NICHT_GEMESSEN,
+    klassisch: kl.gelesen ? "gelesen" : NICHT_GEMESSEN,
+    plan: idx ? "gelesen" : NICHT_GEMESSEN,
+  };
+  return {
+    dossiers,
+    quellen,
+    // La lecture est-elle ENTIÈRE ? Non dès qu'une source manque : les
+    // comptes sont alors partiels, et le Postfach le dit au lieu de
+    // présenter un total comme complet (concept §6).
+    gemessen: dokGelesen && kl.gelesen,
+    teilweise: (dokGelesen || kl.gelesen) && !(dokGelesen && kl.gelesen),
+    zaehler: zaehlen(dossiers, { gemessen: dokGelesen && kl.gelesen }),
+  };
+}
+
+/** La lecture RESTREINTE à un chantier : la section « Leistungsnachweise » du
+ *  Baustellen-Postfach. Même lecture, même filtre, aucun second calcul.
+ *  Le concept : « Baustellen-Postfach — même dossier, mêmes tâches et
+ *  Zuordnung, restreints au chantier consulté. » */
+export function fuerBaustelle(lesung, baustelleKey) {
+  const k = txt(baustelleKey);
+  if (!lesung || !Array.isArray(lesung.dossiers)) return null;
+  const dossiers = k ? lesung.dossiers.filter((d) => txt(d.baustelleKey) === k) : [];
+  return { ...lesung, dossiers, zaehler: zaehlen(dossiers, { gemessen: lesung.gemessen }) };
+}
+
+// ------------------------------------------------------------
+//  LES COMPTES (concept §6, dernier paragraphe).
+//
+//  « Les comptes portent sur les identités racines distinctes … Un LN
+//  affiché sur cinq jours compte une fois dans le total de période. » Et :
+//  « Les indicateurs signé, reçu et accepté peuvent se recouper et ne
+//  doivent pas être additionnés comme des catégories exclusives. » Ils sont
+//  donc rendus SÉPARÉMENT, jamais dans une somme.
+// ------------------------------------------------------------
+export function zaehlen(dossiers, { gemessen = true } = {}) {
+  const liste = Array.isArray(dossiers) ? dossiers : [];
+  const ids = new Set(liste.map((d) => d.id));
+  return {
+    gesamt: ids.size,
+    gemessen: !!gemessen,
+    // Ces quatre-là se RECOUPENT, et la maison le dit à l'écran.
+    unterschrieben: liste.filter((d) => d.nachweise.digital).length,
+    papier: liste.filter((d) => d.nachweise.papier).length,
+    angenommen: liste.filter((d) => d.kontrolle.stand === KONTROLLE_ANGENOMMEN).length,
+    offen: liste.filter((d) => d.kontrolle.stand === KONTROLLE_OFFEN).length,
+    nichtZugeordnet: liste.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).length,
+    ueberschneidend: null,
+  };
+}
+
+// ------------------------------------------------------------
+//  LES QUATRE TRIS (concept §6).
+// ------------------------------------------------------------
+export const ACHSE_TAG = "tag";
+export const ACHSE_WOCHE = "woche";
+export const ACHSE_MONAT = "monat";
+export const ACHSE_JAHR = "jahr";
+export const ACHSEN = Object.freeze([ACHSE_TAG, ACHSE_WOCHE, ACHSE_MONAT, ACHSE_JAHR]);
+
+/** La clé du groupe PRINCIPAL d'un dossier sur une axe, et le mot de
+ *  débordement quand la période traverse la frontière. */
+function gruppenSchluessel(achse, iso) {
+  if (achse === ACHSE_TAG) return iso;
+  if (achse === ACHSE_WOCHE) { const k = kwVonIso(iso); return k ? k.schluessel : null; }
+  if (achse === ACHSE_MONAT) return monatVonIso(iso);
+  return jahrVonIso(iso);
+}
+
+/**
+ *  LE TRI. Rend `{ achse, gruppen, ohneZeitraum, zaehler }`.
+ *
+ *  Tag  : une RÉFÉRENCE sous chaque jour couvert, jamais une copie du LN —
+ *         le même objet est référencé, et le total transversal compte les
+ *         identités racines.
+ *  Woche / Monat / Jahr : un groupe PRINCIPAL, celui du début, avec la
+ *         mention « bis … » quand le LN déborde.
+ *
+ *  Sans période confirmée : sous la DATE DE RÉCEPTION, marqué
+ *  « Empfangsdatum — Leistungszeitraum ungeklärt ». Sans même une date de
+ *  réception, le dossier ne disparaît pas : il entre dans `ohneZeitraum`,
+ *  qui dit combien ils sont.
+ */
+export function nachZeitraum(dossiers, achse = ACHSE_WOCHE) {
+  const a = ACHSEN.includes(achse) ? achse : ACHSE_WOCHE;
+  const liste = Array.isArray(dossiers) ? dossiers : [];
+  const gruppen = new Map();
+  const ohneZeitraum = [];
+
+  const lege = (schluessel, dossier, marke) => {
+    if (!schluessel) return;
+    if (!gruppen.has(schluessel)) gruppen.set(schluessel, { schluessel, achse: a, eintraege: [] });
+    gruppen.get(schluessel).eintraege.push({ dossier, ...marke });
+  };
+
+  for (const d of liste) {
+    const tage = d.zeitraumBestaetigt && Array.isArray(d.tage) && d.tage.length ? d.tage : null;
+    if (!tage) {
+      // La date de réception porte le rangement, et la ligne est MARQUÉE.
+      const iso = txt(d.empfangAm).slice(0, 10);
+      const s = gruppenSchluessel(a, iso);
+      if (!s) { ohneZeitraum.push(d); continue; }
+      lege(s, d, { nachEmpfang: true, marke: "Empfangsdatum — Leistungszeitraum ungeklärt", bis: null });
+      continue;
+    }
+    if (a === ACHSE_TAG) {
+      for (const t of tage) lege(t, d, { nachEmpfang: false, marke: null, bis: null, zeitraum: d.zeitraum });
+      continue;
+    }
+    const start = gruppenSchluessel(a, tage[0]);
+    const ende = gruppenSchluessel(a, tage[tage.length - 1]);
+    lege(start, d, { nachEmpfang: false, marke: null, bis: ende && ende !== start ? ende : null });
+  }
+
+  const sortiert = [...gruppen.values()].sort((x, y) => x.schluessel.localeCompare(y.schluessel));
+  for (const g of sortiert) {
+    g.eintraege.sort((x, y) =>
+      String(x.dossier.baustelle || "").localeCompare(String(y.dossier.baustelle || ""))
+      || (Number(y.dossier.version || 0) - Number(x.dossier.version || 0))
+      || String(x.dossier.id).localeCompare(String(y.dossier.id)));
+    // Le compte d'un groupe porte sur les IDENTITÉS RACINES : un LN sous
+    // cinq jours compte une fois par jour à l'écran, et une fois ici.
+    g.zaehler = zaehlen([...new Map(g.eintraege.map((e) => [e.dossier.id, e.dossier])).values()]);
+  }
+  return {
+    achse: a, gruppen: sortiert, ohneZeitraum,
+    zaehler: zaehlen([...new Map(liste.map((d) => [d.id, d])).values()]),
+  };
+}
+
+// ------------------------------------------------------------
+//  LES FILTRES ET LA RECHERCHE (concept §6).
+// ------------------------------------------------------------
+/** Chaque critère absent ne filtre RIEN (`null` = pas de filtre). Une
+ *  période cherchée retient les LN qui la CHEVAUCHENT. */
+export function filtern(dossiers, f = {}) {
+  const liste = Array.isArray(dossiers) ? dossiers : [];
+  const q = txt(f.suche).toLowerCase();
+  return liste.filter((d) => {
+    if (txt(f.baustelle) && txt(d.baustelleKey) !== txt(f.baustelle)) return false;
+    if (txt(f.kunde) && txt(d.kunde).toLowerCase() !== txt(f.kunde).toLowerCase()) return false;
+    if (txt(f.modell)) {
+      if (txt(f.modell) === "unbekannt") { if (d.modellBekannt) return false; }
+      else if (d.modell !== txt(f.modell)) return false;
+    }
+    if (txt(f.traeger) && d.traeger !== txt(f.traeger)) return false;
+    if (txt(f.herkunft) && d.herkunft !== txt(f.herkunft)) return false;
+    if (txt(f.kontrolle) && d.kontrolle.stand !== txt(f.kontrolle)) return false;
+    if (txt(f.zustand) && d.zustand !== txt(f.zustand)) return false;
+    if (txt(f.aktion) && d.aktion.code !== txt(f.aktion)) return false;
+    if (f.nurNichtZugeordnet && d.baustelleKey && d.zeitraumBestaetigt) return false;
+    if (txt(f.von) || txt(f.bis)) {
+      if (!d.zeitraumBestaetigt) return false;
+      if (!ueberlappt(d.zeitraum, f.von, f.bis)) return false;
+    }
+    if (q) {
+      const heu = [d.baustelle, d.anr, d.kunde, d.nummer, d.id, d.akte]
+        .filter(Boolean).join(" ").toLowerCase();
+      if (!heu.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+// ------------------------------------------------------------
+//  LE RADAR DE COUVERTURE (concept §7) — LA LECTURE SEULE.
+//
+//  « Une attente est un objet de travail lié au chantier et aux Schichten ;
+//  elle n'est jamais un faux document. » Et : « Si cette unité ou les règles
+//  client ne sont pas établies, le taux reste nicht gemessen. »
+//
+//  CE QUI EST LIVRÉ ICI, ET RIEN DE PLUS. La lecture pure : les attentes
+//  CONFIRMÉES que l'appelant lui passe, les LN qui les couvrent, ce qui
+//  reste ouvert. La RÈGLE qui fabrique une attente à partir du plan (unité
+//  par client/modèle) n'est pas établie : le palier 3 du concept la porte, et
+//  le taux reste `nicht gemessen` jusque-là. Une Schicht seulement planifiée
+//  ne devient JAMAIS une attente ici.
+// ------------------------------------------------------------
+export const EINHEIT_SCHICHT = "Schicht";
+export const ERWARTUNG_STAND = Object.freeze({
+  ZU_BESTAETIGEN: "zu_bestaetigen",
+  LN_FEHLT: "ln_fehlt",
+  IN_VORBEREITUNG: "in_vorbereitung",
+  RUECKLAUF_ERWARTET: "ruecklauf_erwartet",
+  PRUEFUNG_ERWARTET: "pruefung_erwartet",
+  GEDECKT: "gedeckt",
+  AUSNAHME: "ausnahme",
+});
+
+/**
+ *  LES ATTENTES, À PARTIR DU PLAN — et seulement celles que quelqu'un a
+ *  CONFIRMÉES. `schichten` porte des lignes `{ sid, baustelleKey, datum,
+ *  bestaetigt, storniert }`. `null` = le plan n'a pas été lu, et la fonction
+ *  rend `null` : « nicht gemessen », pas « aucune attente ».
+ *
+ *  Une Schicht STORNIERT n'attend aucun Nachweis (la même règle que
+ *  `lnManagementListe` applique déjà : seul un jour Storniert est exempté).
+ *  Une Schicht seulement planifiée sort avec `zu_bestaetigen` : elle est
+ *  visible, elle ne compte pas comme une obligation.
+ */
+export function attentenAusPlan(schichten, { einheit = EINHEIT_SCHICHT } = {}) {
+  if (!Array.isArray(schichten)) return null;
+  const out = [];
+  for (const s of schichten) {
+    if (!s || typeof s !== "object") continue;
+    const sid = txt(s.sid);
+    const datum = txt(s.datum);
+    if (!sid || !datum) continue;
+    if (s.storniert === true) continue;
+    out.push({
+      sid, datum,
+      baustelleKey: txt(s.baustelleKey) || null,
+      baustelle: txt(s.baustelle) || null,
+      einheit,
+      bestaetigt: s.bestaetigt === true,
+      stand: s.bestaetigt === true ? ERWARTUNG_STAND.LN_FEHLT : ERWARTUNG_STAND.ZU_BESTAETIGEN,
+      quelle: "plan",
+    });
+  }
+  return out.sort((a, b) => a.datum.localeCompare(b.datum) || a.sid.localeCompare(b.sid));
+}
+
+/**
+ *  LA COUVERTURE. `{ erwartungen, gedeckt, offen, quote, ueberschneidungen }`.
+ *
+ *  `quote` est `null` — « nicht gemessen » — tant que la règle client/modèle
+ *  n'est pas établie : le concept l'exige en toutes lettres, et un taux
+ *  calculé sur une unité non décidée serait un chiffre qui a l'air d'un fait.
+ *  Ce qui EST mesuré, et qui se compte : combien d'attentes confirmées ont
+ *  un LN qui les couvre, combien n'en ont pas.
+ *
+ *  `ausnahmen` est la liste des `sid` explicitement exceptés, avec leur
+ *  motif. Une exception SANS motif n'en est pas une, et elle ne compte pas.
+ */
+export function deckung(erwartungen, dossiers, { ausnahmen = null } = {}) {
+  if (!Array.isArray(erwartungen)) {
+    return { gemessen: false, erwartungen: null, gedeckt: null, offen: null,
+      quote: null, quoteGrund: NICHT_GEMESSEN, ueberschneidungen: null };
+  }
+  const liste = Array.isArray(dossiers) ? dossiers : [];
+  const ausnahmeIdx = new Map(
+    (Array.isArray(ausnahmen) ? ausnahmen : [])
+      .filter((a) => a && txt(a.sid) && txt(a.grund))
+      .map((a) => [txt(a.sid), { sid: txt(a.sid), grund: txt(a.grund), von: txt(a.von) || null }]));
+
+  // Quel LN couvre quelle Schicht : par les `sids` du document quand il les
+  // porte, sinon par le chantier ET le jour. Jamais par le nom d'un fichier.
+  const jeSid = new Map();
+  for (const d of liste) {
+    const sids = Array.isArray(d.sids) ? d.sids.map(txt).filter(Boolean) : [];
+    for (const s of sids) {
+      if (!jeSid.has(s)) jeSid.set(s, []);
+      jeSid.get(s).push(d);
+    }
+  }
+
+  const ergebnis = [];
+  for (const e of erwartungen) {
+    const direkt = jeSid.get(e.sid);
+    const ueberTag = liste.filter((d) => d.zeitraumBestaetigt
+      && txt(d.baustelleKey) && txt(d.baustelleKey) === txt(e.baustelleKey)
+      && Array.isArray(d.tage) && d.tage.includes(e.datum));
+    const deckende = [...new Map([...(direkt || []), ...ueberTag].map((d) => [d.id, d])).values()];
+    const ausnahme = ausnahmeIdx.get(e.sid) || null;
+    let stand = e.stand;
+    if (ausnahme) stand = ERWARTUNG_STAND.AUSNAHME;
+    else if (deckende.length) {
+      const angenommen = deckende.some((d) => d.kontrolle.stand === KONTROLLE_ANGENOMMEN);
+      const erhalten = deckende.some((d) => d.nachweise.papier || d.nachweise.digital);
+      stand = angenommen ? ERWARTUNG_STAND.GEDECKT
+        : erhalten ? ERWARTUNG_STAND.PRUEFUNG_ERWARTET
+          : ERWARTUNG_STAND.RUECKLAUF_ERWARTET;
+    } else if (e.bestaetigt) stand = ERWARTUNG_STAND.LN_FEHLT;
+    ergebnis.push({ ...e, stand, deckende: deckende.map((d) => d.id), ausnahme });
+  }
+
+  // Deux LN qui revendiquent la MÊME prestation : une alerte, jamais une
+  // fusion ni un double compte (concept §7).
+  const ueberschneidungen = ergebnis
+    .filter((e) => e.deckende.length > 1)
+    .map((e) => ({ sid: e.sid, datum: e.datum, dossiers: e.deckende.slice() }));
+
+  const bestaetigt = ergebnis.filter((e) => e.bestaetigt);
+  return {
+    gemessen: true,
+    erwartungen: ergebnis,
+    gedeckt: bestaetigt.filter((e) => e.stand === ERWARTUNG_STAND.GEDECKT).length,
+    offen: bestaetigt.filter((e) => e.stand !== ERWARTUNG_STAND.GEDECKT
+      && e.stand !== ERWARTUNG_STAND.AUSNAHME).length,
+    // Le TAUX reste non mesuré : l'unité du LN par client/modèle n'est pas
+    // décidée (arbitrage restant du §15). Le nombre, lui, est un fait.
+    quote: null,
+    quoteGrund: NICHT_GEMESSEN,
+    ueberschneidungen,
+  };
+}
+
+/** Une KW est-elle CLÔTURABLE ? `{ moeglich, offen, ausnahmen }`. La
+ *  clôture n'est jamais automatique : cette fonction ne fait que dire ce qui
+ *  empêche, et un humain décide. */
+export function kwSchliessbar(deckungsStand) {
+  if (!deckungsStand || !deckungsStand.gemessen) {
+    return { moeglich: false, grund: NICHT_GEMESSEN, offen: null };
+  }
+  const offen = (deckungsStand.erwartungen || [])
+    .filter((e) => e.bestaetigt && e.stand !== ERWARTUNG_STAND.GEDECKT && e.stand !== ERWARTUNG_STAND.AUSNAHME);
+  return { moeglich: offen.length === 0, grund: offen.length ? "offene_erwartungen" : null, offen };
+}
+
+// ------------------------------------------------------------
+//  LES FAITS POUR LA FILE UNIQUE DE DÉCISION (concept §8).
+//
+//  « Ces besoins sont des FAITS de la file unique de décision … un même
+//  événement ne fait pas deux tâches ; une tâche disparaît quand son besoin
+//  disparaît. » Cette fonction ne crée AUCUNE file : elle rend les listes que
+//  `lib/entscheidungen.js` sait lire, une par règle. `null` quand la lecture
+//  n'a pas eu lieu — la file écrira « nicht gemessen », jamais zéro.
+// ------------------------------------------------------------
+export function postfachQuellen(lesung, deckungsStand = null) {
+  if (!lesung || !Array.isArray(lesung.dossiers)) {
+    return {
+      lnScanOhneZuordnung: null, lnFreigabeOhneEmpfaenger: null,
+      lnUnterschriftFehlt: null, lnRuecklaufZuPruefen: null,
+      lnZuordnungAbweichung: null, lnLeistungOhneNachweis: null,
+    };
+  }
+  const D = lesung.dossiers;
+  const kurz = (d) => ({
+    id: d.id, name: d.baustelle || d.anr || d.id, baustelle: d.baustelle || null,
+    sid: "", titel: d.baustelle || d.id,
+    frist: d.zeitraum ? d.zeitraum.bis : null,
+    zeit: d.empfangAm || null, autor: null,
+    grund: d.aktion.grund || null,
+  });
+  return {
+    lnScanOhneZuordnung: D.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).map(kurz),
+    lnFreigabeOhneEmpfaenger: D.filter((d) => d.aktion.code === AKTION.EMPFAENGER_WAEHLEN).map(kurz),
+    lnUnterschriftFehlt: D.filter((d) => d.aktion.code === AKTION.UNTERSCHRIFT_ANFORDERN).map(kurz),
+    lnRuecklaufZuPruefen: D.filter((d) => d.aktion.code === AKTION.PRUEFEN).map(kurz),
+    lnZuordnungAbweichung: D.filter((d) => d.aktion.code === AKTION.ABGLEICH_PRUEFEN).map(kurz),
+    // La prestation confirmée SANS LN n'existe que si une attente existe :
+    // sans radar lu, c'est `null` et non zéro.
+    lnLeistungOhneNachweis: deckungsStand && deckungsStand.gemessen
+      ? (deckungsStand.erwartungen || [])
+        .filter((e) => e.bestaetigt && e.stand === ERWARTUNG_STAND.LN_FEHLT)
+        .map((e) => ({ id: e.sid, name: e.baustelle || e.baustelleKey || e.sid, sid: e.sid,
+          baustelle: e.baustelle || null, frist: e.datum, zeit: null, autor: null,
+          grund: "Bestätigte Leistung ohne Leistungsnachweis" }))
+      : null,
+  };
+}
+
+export { Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT };

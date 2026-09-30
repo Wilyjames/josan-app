@@ -1,0 +1,241 @@
+// ============================================================
+//  L3 · 30.09.2026 — LA PASSERELLE DU FLUX CLASSIQUE (Wortlaut 266, §12).
+//
+//  « Les LN du flux classique (papier téléversé) y figurent comme les
+//  digitaux : un seul endroit » (clause 266). Le flux classique n'est PAS
+//  cassé : `state:ln` garde ses clés `<wtag>|<bi>|<jour>`, ses recs v1, ses
+//  droits et ses exports. Ce fichier ne fait que LIRE, et il rend ce qu'il
+//  lit sous la forme du Postfach.
+//
+//  ============================================================
+//  LA TABLE D'ÉTATS EST CELLE DU §12 DU CONCEPT, PAS CELLE DU §5 DU PREMIER
+//  JET. La révision du 30.09 corrige la traduction initiale « geprüft /
+//  whatsapp / excel = akzeptiert » en toutes lettres : « les canaux et
+//  exports ne suffisent pas à établir une décision ». Donc ici :
+//
+//   · `hochgeladen`, `digital` → REÇU, à contrôler. Une pièce est là ; rien
+//     ne dit qu'elle a été acceptée.
+//   · `geprueft` → contrôlé DANS LE FLUX CLASSIQUE, avec son auteur et sa
+//     date QUAND ils existent ; sinon l'auteur et la date restent `null` et
+//     le Postfach le dit. Une acceptation ancienne réellement enregistrée se
+//     garde comme telle, avec sa provenance ; elle ne se reconstruit pas à
+//     partir d'un libellé.
+//   · `whatsapp` → un PARTAGE dans l'historique. Jamais une acceptation :
+//     « l'envoi WhatsApp demandé ne prouve ni livraison ni lecture ».
+//   · `excel` → un EXPORT dans l'historique. Jamais une acceptation :
+//     « l'export Excel ne prouve pas une acceptation ».
+//   · `abgelehnt` → un refus historique, avec son motif quand il existe.
+//
+//  ============================================================
+//  UN LN, PAS UNE LIGNE PAR JOUR. Le flux classique écrit une entrée par
+//  Schicht (« semaine, Kasten, jour »). Deux entrées qui portent le MÊME
+//  fichier (`fileId`) et le même Kasten sont le MÊME Leistungsnachweis
+//  déposé sur deux jours : elles se rapprochent sur une identité racine
+//  unique, et les jours qu'elles couvrent s'additionnent. C'est la recette
+//  du concept : « deux entrées classiques du même LN rapprochées sans
+//  perte ». Sans fichier commun, chaque entrée reste son propre dossier —
+//  le rapprochement ambigu ne se devine pas (§12 : « chaque entrée classique
+//  ne devient pas arbitrairement un document distinct », et l'inverse non
+//  plus).
+//
+//  CE FICHIER EST PUR. Aucune I/O, aucune horloge : la liste des Kästen
+//  arrive de l'appelant, et `null` y veut dire « pas lu », jamais « vide ».
+// ============================================================
+import { dayDate, isoDay } from "../../lib/dates.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** Les états du flux classique, tels que `repository.js` les écrit. */
+export const KLASSISCH_ZUSTAENDE = Object.freeze([
+  "hochgeladen", "digital", "geprueft", "whatsapp", "excel", "abgelehnt",
+]);
+
+/** La lecture de chaque état, mot pour mot du §12 du concept.
+ *  `kontrolle` : ce que l'état établit du CONTRÔLE MANAGER, et rien de plus.
+ *  `empfangen` : une pièce est-elle arrivée ?
+ *  `kanal`     : l'état ne dit-il qu'un canal ou un export ? */
+export const KLASSISCH_LESUNG = Object.freeze({
+  hochgeladen: { empfangen: true, kontrolle: "offen", kanal: null,
+    text: "Empfangen — zu prüfen" },
+  digital: { empfangen: true, kontrolle: "offen", kanal: null,
+    text: "Empfangen — zu prüfen" },
+  geprueft: { empfangen: true, kontrolle: "klassisch_geprueft", kanal: null,
+    text: "Im klassischen Ablauf geprüft" },
+  whatsapp: { empfangen: true, kontrolle: "offen", kanal: "whatsapp",
+    text: "Im Verlauf als WhatsApp-Weitergabe vermerkt — keine Annahme" },
+  excel: { empfangen: true, kontrolle: "offen", kanal: "excel",
+    text: "Im Verlauf als Excel-Export vermerkt — keine Annahme" },
+  abgelehnt: { empfangen: true, kontrolle: "abgelehnt", kanal: null,
+    text: "Historische Ablehnung" },
+});
+
+/** La lecture d'un état inconnu. Elle ne retombe PAS sur « reçu » : un état
+ *  que cette maison ne connaît pas n'établit rien, et le dire est la seule
+ *  réponse honnête. */
+export const KLASSISCH_UNBEKANNT = Object.freeze({
+  empfangen: false, kontrolle: "unbekannt", kanal: null,
+  text: "Unbekannter Zustand aus dem klassischen Ablauf",
+});
+
+export const klassischLesung = (st) =>
+  Object.prototype.hasOwnProperty.call(KLASSISCH_LESUNG, txt(st))
+    ? KLASSISCH_LESUNG[txt(st)] : KLASSISCH_UNBEKANNT;
+
+/**
+ *  LES KÄSTEN DU PLAN, SOUS LA FORME QUE LA PASSERELLE ATTEND.
+ *
+ *  Pure : elle lit les semaines telles que `lnManagementListe` les lit déjà
+ *  (`week.tag`, `week.monday`, `week.blocks[bi].titles[d]`,
+ *  `.days[d].{kunde,anr}`) et n'invente rien. Une semaine sans `blocks` ne
+ *  rend aucun Kasten ; `weeks` à `null` rend `null` — la différence entre
+ *  « pas lu » et « lu, rien dedans » se garde jusqu'ici.
+ */
+export function kaestenAusWochen(weeks) {
+  if (!Array.isArray(weeks)) return null;
+  const out = [];
+  for (const w of weeks) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    const wtag = txt(w.tag);
+    w.blocks.forEach((b, bi) => {
+      if (!b) return;
+      const titel = (Array.isArray(b.titles) ? b.titles : []).map(txt).find(Boolean) || "";
+      let kunde = "";
+      let anr = "";
+      const tage = {};
+      const tageListe = Array.isArray(b.days) ? b.days : [];
+      for (let d = 0; d < tageListe.length; d += 1) {
+        const D = tageListe[d];
+        if (!D) continue;
+        if (!kunde) kunde = txt(D.kunde);
+        if (!anr) anr = txt(D.anr);
+        const iso = isoDay(dayDate(w.monday, d));
+        if (iso) tage[d] = iso;
+      }
+      out.push({ key: `${wtag}|${bi}`, weekTag: wtag, bi, titel, kunde, anr, tage });
+    });
+  }
+  return out;
+}
+
+/** L'index des Kästen par clé `<wtag>|<bi>`. `null` reste `null`. */
+export function kastenIndex(kaesten) {
+  if (!Array.isArray(kaesten)) return null;
+  const m = new Map();
+  for (const k of kaesten) if (k && txt(k.key)) m.set(txt(k.key), k);
+  return m;
+}
+
+/** La clé v1 découpée : `<wtag>|<bi>|<jour>`. Une clé « …|box » n'est PAS un
+ *  Nachweis déposé : c'est la confirmation d'un Leistungszeitraum par le
+ *  LN-Management, et elle n'apporte aucune pièce. Elle est écartée, et dite. */
+export function klassischSchluessel(key) {
+  const teile = txt(key).split("|");
+  if (teile.length < 3) return null;
+  const tag = teile.slice(0, teile.length - 2).join("|");
+  const bi = Number(teile[teile.length - 2]);
+  const d = teile[teile.length - 1];
+  if (!tag || !Number.isInteger(bi) || bi < 0) return null;
+  if (d === "box") return { art: "box", tag, bi, d: null, kastenKey: `${tag}|${bi}` };
+  const tagNr = Number(d);
+  if (!Number.isInteger(tagNr) || tagNr < 0 || tagNr > 6) return null;
+  return { art: "tag", tag, bi, d: tagNr, kastenKey: `${tag}|${bi}` };
+}
+
+/**
+ *  LA PASSERELLE. Rend `{ eintraege, gelesen, boxen, unlesbar }`.
+ *
+ *  `lnState` est la carte brute de `state:ln`. `null` (jamais lue) rend
+ *  `gelesen: false` et AUCUNE entrée : « une source non lue se dit
+ *  nicht gemessen », elle ne rend pas zéro (n°450).
+ *
+ *  `kaesten` est la liste rendue par `kaestenAusWochen`. `null` quand le plan
+ *  n'a pas été lu : les entrées sortent alors SANS chantier ni période du
+ *  plan, et `planGelesen: false` le dit. Le rec, lui, porte parfois sa propre
+ *  période (`rec.zeitraum`, clause 61) et son propre nom de chantier
+ *  (`rec.baustelle`, A10) : ceux-là se lisent toujours.
+ */
+export function ausKlassisch(lnState, { kaesten = null } = {}) {
+  const gelesen = !!lnState && typeof lnState === "object";
+  const idx = kastenIndex(kaesten);
+  const planGelesen = idx !== null;
+  if (!gelesen) return { eintraege: [], gelesen: false, planGelesen, boxen: 0, unlesbar: 0 };
+
+  // Le rapprochement des entrées d'un même LN : même Kasten ET même fichier.
+  const gruppen = new Map();
+  let boxen = 0;
+  let unlesbar = 0;
+
+  for (const key of Object.keys(lnState)) {
+    const rec = lnState[key];
+    if (!rec || typeof rec !== "object") { unlesbar += 1; continue; }
+    const s = klassischSchluessel(key);
+    if (!s) { unlesbar += 1; continue; }
+    if (s.art === "box") { boxen += 1; continue; }
+
+    const dateien = Array.isArray(rec.dateien) && rec.dateien.length
+      ? rec.dateien.filter((x) => x && txt(x.fileId)).map((x) => ({ fileId: txt(x.fileId), fname: txt(x.fname) }))
+      : (txt(rec.fileId) ? [{ fileId: txt(rec.fileId), fname: txt(rec.fname) }] : []);
+    // La signature du rapprochement : le Kasten et la PREMIÈRE pièce. Sans
+    // pièce, l'entrée reste seule — deux jours sans fichier ne sont pas la
+    // preuve d'un même document.
+    const erste = dateien.length ? dateien[0].fileId : "";
+    const gid = erste ? `${s.kastenKey}#${erste}` : `${s.kastenKey}#${s.d}`;
+
+    const kasten = idx ? idx.get(s.kastenKey) || null : null;
+    const iso = kasten && kasten.tage && Object.prototype.hasOwnProperty.call(kasten.tage, s.d)
+      ? kasten.tage[s.d] : null;
+
+    const vorher = gruppen.get(gid);
+    const lesung = klassischLesung(rec.st);
+    const eintrag = vorher || {
+      id: `kl:${gid}`,
+      kastenKey: s.kastenKey, weekTag: s.tag, bi: s.bi,
+      schluessel: [], tage: [], tageNr: [],
+      dateien: [], zustaende: [],
+      // Le chantier vient du PLAN quand il est lu ; le nom que le dépôt porte
+      // (`rec.baustelle`, A10) voyage à côté et sert à voir l'écart.
+      kasten,
+      baustelleGemeldet: txt(rec.baustelle) || null,
+      kunde: kasten ? txt(kasten.kunde) || null : null,
+      anr: kasten ? txt(kasten.anr) || null : null,
+      titel: kasten ? txt(kasten.titel) || null : (txt(rec.baustelle) || null),
+      zeitraum: rec.zeitraum && txt(rec.zeitraum.von) && txt(rec.zeitraum.bis)
+        ? { von: txt(rec.zeitraum.von), bis: txt(rec.zeitraum.bis) } : null,
+      empfangAm: txt(rec.ts) || null,
+      wer: txt(rec.wer) || null,
+      quelle: txt(rec.quelle) || null,
+      motiv: null, grund: null,
+      ablehnungen: Number(rec.anzahlAblehnungen) > 0 ? Number(rec.anzahlAblehnungen) : 0,
+      lesung,
+    };
+    eintrag.schluessel.push(key);
+    eintrag.tageNr.push(s.d);
+    if (iso) eintrag.tage.push(iso);
+    for (const f of dateien) if (!eintrag.dateien.some((x) => x.fileId === f.fileId)) eintrag.dateien.push(f);
+    eintrag.zustaende.push(txt(rec.st));
+    // L'entrée la PLUS RÉCENTE porte l'état du dossier : le flux classique
+    // écrit un rec par jour, et le dernier geste fait foi (la même règle que
+    // `lnManagementListe` applique déjà à l'horodatage).
+    if (txt(rec.ts) && (!eintrag.empfangAm || txt(rec.ts) >= eintrag.empfangAm)) {
+      eintrag.empfangAm = txt(rec.ts);
+      eintrag.lesung = lesung;
+      eintrag.wer = txt(rec.wer) || eintrag.wer;
+    }
+    if (txt(rec.st) === "abgelehnt") {
+      eintrag.motiv = txt(rec.motiv) || eintrag.motiv;
+      eintrag.grund = txt(rec.grundId) || eintrag.grund;
+    }
+    if (!eintrag.zeitraum && rec.zeitraum && txt(rec.zeitraum.von) && txt(rec.zeitraum.bis)) {
+      eintrag.zeitraum = { von: txt(rec.zeitraum.von), bis: txt(rec.zeitraum.bis) };
+    }
+    gruppen.set(gid, eintrag);
+  }
+
+  const eintraege = [...gruppen.values()].map((e) => ({
+    ...e,
+    tage: [...new Set(e.tage)].sort(),
+    tageNr: [...new Set(e.tageNr)].sort((a, b) => a - b),
+    schluessel: e.schluessel.slice().sort(),
+  }));
+  return { eintraege, gelesen: true, planGelesen, boxen, unlesbar };
+}

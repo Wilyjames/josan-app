@@ -293,6 +293,16 @@ export const LNW_ZEILEN_PRO_BLATT = {
 export const LNW_LEGENDE = {
   [LNW_FWD]: FWD_LEGENDE, [LNW_FSG]: FWD_LEGENDE, [LNW_INFRAGO]: INFRAGO_LEGENDE,
 };
+/** 30.09.2026 · L3 (Wortlaut 266, §4) — LES ZONES DE SIGNATURE PAR MODÈLE, au
+ *  même rang que les colonnes, les champs de tête et la légende. Le
+ *  Leistungsnachweis-Postfach juge la complétude « selon le contrat InfraGO /
+ *  FWD / FSG, y compris les obligations papier » : il lui faut cette table,
+ *  et il ne doit surtout pas s'en écrire une seconde. `lnwGabarit` continue de
+ *  lire les deux listes directement — c'est la MÊME donnée, nommée ici pour
+ *  ceux qui n'ont pas de gabarit sous la main. */
+export const LNW_UNTERSCHRIFTEN = {
+  [LNW_FWD]: FWD_UNTERSCHRIFTEN, [LNW_FSG]: FWD_UNTERSCHRIFTEN, [LNW_INFRAGO]: INFRAGO_UNTERSCHRIFTEN,
+};
 
 /** La ligne VIDE qui suit chaque jour. C'est une ligne du formulaire, pas un
  *  blanc de mise en page : elle compte dans les dix, et elle se relit comme
