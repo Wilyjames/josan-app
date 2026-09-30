@@ -110,11 +110,16 @@ export default {
     // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
     // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
     // le reste — un refus laissé en allemand ne se lit pas.
-    "Mehr": "Plus",
-    "Das ganze Menü öffnen": "Ouvrir le menu complet",
-    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
-    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
-    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    //
+    // 30.09.2026 · P5 — ET C'EST ARRIVÉ ICI AUSSI. P3 écrivait, deux lignes
+    // plus bas, que « nicht gemessen » n'était PAS repris parce que la clé
+    // existait déjà plus bas et que la dernière écrite gagne. « Mehr » et
+    // « Das ganze Menü öffnen » existaient déjà plus bas elles aussi : les
+    // deux copies posées ici n'auraient jamais rien affiché, et celle de
+    // « Das ganze Menü öffnen » portait même une AUTRE traduction que celle
+    // qui gagne. Elles sont retirées ; les copies d'en bas restent, parce que
+    // c'est d'elles que la coque se sert. Le banc de lint le disait
+    // (`no-dupe-keys`), et il fallait l'entendre plutôt que le contourner.
     "Die Entscheidungsliste konnte nicht gelesen werden.": "La liste des décisions n'a pas pu être lue.",
   // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
   // une ligne de personnel sans position dans le Wochenplan ne peut pas
@@ -125,7 +130,6 @@ export default {
   // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
   // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
   // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
-    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR : ce que recouvre l'abréviation reste à clarifier par Wilfrid",
     "Ohne Artikel lässt sich keine Menge melden": "Sans article, aucune quantité ne peut être déclarée",
     "Diese Materialzeile gibt es nicht": "Cette ligne de matériel n'existe pas",
     "Dieses Feld gehört nicht zum Kopf des Nachweises": "Ce champ n'appartient pas à l'en-tête du justificatif",
@@ -144,7 +148,6 @@ export default {
     "Bahnstelle": "Poste ferroviaire",
     "Bemerkung für den Nachweis": "Remarque pour le justificatif",
     "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?": "Le matériel reste-t-il sur le chantier (séjour) ou est-il monté et démonté chaque jour (quotidien) ?",
-    "Bündelmaßnahme zu": "Mesure groupée liée à",
     "Das Formular, das erzeugt wird. FSG ist das FWD-Formular mit „FSG GmbH“ als Auftragnehmer.": "Le formulaire qui sera produit. FSG est le formulaire FWD avec « FSG GmbH » comme preneur d'ordre.",
     "Das bestellte Material. Was die Vorlage als Spalte kennt, bekommt eine Spalte; alles andere steht in der Bemerkung.": "Le matériel commandé. Ce que le gabarit connaît comme colonne reçoit une colonne ; tout le reste va dans la remarque.",
     "Der Auftraggeber der Baustelle. Er entscheidet die Vorlage und die Buchstaben der Funktionen.": "Le donneur d'ordre du chantier. Il décide du gabarit et des lettres des fonctions.",
@@ -179,7 +182,6 @@ export default {
     "LNW Kopf · Auftraggeber": "LNW en-tête · donneur d'ordre",
     "LNW Kopf · Bahnstelle": "LNW en-tête · poste ferroviaire",
     "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)": "LNW en-tête · mesure de construction (FWD) / projet (InfraGO)",
-    "LNW Kopf · Bündelmaßnahme zu": "LNW en-tête · mesure groupée liée à",
     "LNW Kopf · Ort / Strecke (FWD) / Einsatzort (InfraGO)": "LNW en-tête · lieu / ligne (FWD) / lieu d'intervention (InfraGO)",
     "LNW Kopf · Rahmenkostenstelle": "LNW en-tête · centre de coûts cadre",
     "LNW Kopf · Spalten · Legende": "LNW en-tête · colonnes · légende",
@@ -3202,6 +3204,8 @@ export default {
     "Status der Schicht geändert": "Statut de la vacation modifié",
     "Schicht zugewiesen": "Vacation attribuée",
     "Zusatz-Angaben der Schicht geändert": "Données complémentaires de la Schicht modifiées",
+    "Nachweis-Angaben der Schicht geändert": "Données du justificatif de la Schicht modifiées",
+    "LNW-Buchstabe einer Person geändert": "Lettre LNW d'une personne modifiée",
     "Hinweis auf weitere Tage kopiert": "Consigne copiée sur d'autres jours",
     "Schreibrechte geändert": "Droits d'écriture modifiés",
     "Schuldfrage entschieden": "Question de responsabilité tranchée",
@@ -8647,11 +8651,16 @@ export default {
     // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
     // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
     // le reste — un refus laissé en allemand ne se lit pas.
-    "Mehr": "More",
-    "Das ganze Menü öffnen": "Open the full menu",
-    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
-    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
-    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    //
+    // 30.09.2026 · P5 — ET C'EST ARRIVÉ ICI AUSSI. P3 écrivait, deux lignes
+    // plus bas, que « nicht gemessen » n'était PAS repris parce que la clé
+    // existait déjà plus bas et que la dernière écrite gagne. « Mehr » et
+    // « Das ganze Menü öffnen » existaient déjà plus bas elles aussi : les
+    // deux copies posées ici n'auraient jamais rien affiché, et celle de
+    // « Das ganze Menü öffnen » portait même une AUTRE traduction que celle
+    // qui gagne. Elles sont retirées ; les copies d'en bas restent, parce que
+    // c'est d'elles que la coque se sert. Le banc de lint le disait
+    // (`no-dupe-keys`), et il fallait l'entendre plutôt que le contourner.
     "Die Entscheidungsliste konnte nicht gelesen werden.": "The decision list could not be read.",
   // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
   // une ligne de personnel sans position dans le Wochenplan ne peut pas
@@ -8662,7 +8671,6 @@ export default {
   // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
   // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
   // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
-    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: what the abbreviation covers is still to be clarified by Wilfrid",
     "Ohne Artikel lässt sich keine Menge melden": "Without an article no quantity can be reported",
     "Diese Materialzeile gibt es nicht": "This material row does not exist",
     "Dieses Feld gehört nicht zum Kopf des Nachweises": "This field does not belong to the proof's header",
@@ -8681,7 +8689,6 @@ export default {
     "Bahnstelle": "Railway post",
     "Bemerkung für den Nachweis": "Remark for the proof of performance",
     "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?": "Does the material stay on site (stay) or is it set up and taken down every day (daily)?",
-    "Bündelmaßnahme zu": "Bundled measure for",
     "Das Formular, das erzeugt wird. FSG ist das FWD-Formular mit „FSG GmbH“ als Auftragnehmer.": "The form that is produced. FSG is the FWD form with “FSG GmbH” as contractor.",
     "Das bestellte Material. Was die Vorlage als Spalte kennt, bekommt eine Spalte; alles andere steht in der Bemerkung.": "The ordered material. What the template knows as a column gets a column; everything else goes in the remark.",
     "Der Auftraggeber der Baustelle. Er entscheidet die Vorlage und die Buchstaben der Funktionen.": "The client of the site. It decides the template and the letters of the functions.",
@@ -8716,7 +8723,6 @@ export default {
     "LNW Kopf · Auftraggeber": "LNW header · client",
     "LNW Kopf · Bahnstelle": "LNW header · railway post",
     "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)": "LNW header · construction measure (FWD) / project (InfraGO)",
-    "LNW Kopf · Bündelmaßnahme zu": "LNW header · bundled measure for",
     "LNW Kopf · Ort / Strecke (FWD) / Einsatzort (InfraGO)": "LNW header · location / line (FWD) / place of deployment (InfraGO)",
     "LNW Kopf · Rahmenkostenstelle": "LNW header · framework cost centre",
     "LNW Kopf · Spalten · Legende": "LNW header · columns · legend",
@@ -11730,6 +11736,8 @@ export default {
     "Status der Schicht geändert": "Shift status changed",
     "Schicht zugewiesen": "Shift assigned",
     "Zusatz-Angaben der Schicht geändert": "Additional shift details changed",
+    "Nachweis-Angaben der Schicht geändert": "Shift proof details changed",
+    "LNW-Buchstabe einer Person geändert": "LNW letter of a person changed",
     "Hinweis auf weitere Tage kopiert": "Note copied to further days",
     "Schreibrechte geändert": "Write permissions changed",
     "Schuldfrage entschieden": "Question of fault decided",
@@ -17169,11 +17177,16 @@ export default {
     // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
     // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
     // le reste — un refus laissé en allemand ne se lit pas.
-    "Mehr": "Daha fazla",
-    "Das ganze Menü öffnen": "Menünün tamamını aç",
-    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
-    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
-    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    //
+    // 30.09.2026 · P5 — ET C'EST ARRIVÉ ICI AUSSI. P3 écrivait, deux lignes
+    // plus bas, que « nicht gemessen » n'était PAS repris parce que la clé
+    // existait déjà plus bas et que la dernière écrite gagne. « Mehr » et
+    // « Das ganze Menü öffnen » existaient déjà plus bas elles aussi : les
+    // deux copies posées ici n'auraient jamais rien affiché, et celle de
+    // « Das ganze Menü öffnen » portait même une AUTRE traduction que celle
+    // qui gagne. Elles sont retirées ; les copies d'en bas restent, parce que
+    // c'est d'elles que la coque se sert. Le banc de lint le disait
+    // (`no-dupe-keys`), et il fallait l'entendre plutôt que le contourner.
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Karar listesi okunamadı.",
   // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
   // une ligne de personnel sans position dans le Wochenplan ne peut pas
@@ -17184,7 +17197,6 @@ export default {
   // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
   // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
   // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
-    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: kısaltmanın neyi kapsadığı Wilfrid tarafından netleştirilecek",
     "Ohne Artikel lässt sich keine Menge melden": "Kalem olmadan miktar bildirilemez",
     "Diese Materialzeile gibt es nicht": "Bu malzeme satırı mevcut değil",
     "Dieses Feld gehört nicht zum Kopf des Nachweises": "Bu alan hakedişin başlığına ait değil",
@@ -17203,7 +17215,6 @@ export default {
     "Bahnstelle": "Demiryolu birimi",
     "Bemerkung für den Nachweis": "Hakediş için not",
     "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?": "Malzeme sahada mı kalıyor (kalış) yoksa her gün kurulup sökülüyor mu (günlük)?",
-    "Bündelmaßnahme zu": "Bağlı toplu tedbir",
     "Das Formular, das erzeugt wird. FSG ist das FWD-Formular mit „FSG GmbH“ als Auftragnehmer.": "Oluşturulacak form. FSG, yüklenici olarak „FSG GmbH“ yazan FWD formudur.",
     "Das bestellte Material. Was die Vorlage als Spalte kennt, bekommt eine Spalte; alles andere steht in der Bemerkung.": "Sipariş edilen malzeme. Şablonun sütun olarak tanıdığı bir sütuna yazılır; geri kalanı nota yazılır.",
     "Der Auftraggeber der Baustelle. Er entscheidet die Vorlage und die Buchstaben der Funktionen.": "Şantiyenin işvereni. Şablona ve görev harflerine o karar verir.",
@@ -17238,7 +17249,6 @@ export default {
     "LNW Kopf · Auftraggeber": "LNW başlığı · işveren",
     "LNW Kopf · Bahnstelle": "LNW başlığı · demiryolu birimi",
     "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)": "LNW başlığı · yapım tedbiri (FWD) / proje (InfraGO)",
-    "LNW Kopf · Bündelmaßnahme zu": "LNW başlığı · bağlı toplu tedbir",
     "LNW Kopf · Ort / Strecke (FWD) / Einsatzort (InfraGO)": "LNW başlığı · yer / hat (FWD) / görev yeri (InfraGO)",
     "LNW Kopf · Rahmenkostenstelle": "LNW başlığı · çerçeve maliyet merkezi",
     "LNW Kopf · Spalten · Legende": "LNW başlığı · sütunlar · lejand",
@@ -20252,6 +20262,8 @@ export default {
     "Status der Schicht geändert": "Vardiya durumu değiştirildi",
     "Schicht zugewiesen": "Vardiya atandı",
     "Zusatz-Angaben der Schicht geändert": "Vardiyanın ek bilgileri değiştirildi",
+    "Nachweis-Angaben der Schicht geändert": "Vardiyanın belge bilgileri değiştirildi",
+    "LNW-Buchstabe einer Person geändert": "Bir kişinin LNW harfi değiştirildi",
     "Hinweis auf weitere Tage kopiert": "Not başka günlere kopyalandı",
     "Schreibrechte geändert": "Yazma hakları değiştirildi",
     "Schuldfrage entschieden": "Kusur sorusu karara bağlandı",
@@ -25691,11 +25703,16 @@ export default {
     // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
     // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
     // le reste — un refus laissé en allemand ne se lit pas.
-    "Mehr": "Więcej",
-    "Das ganze Menü öffnen": "Otwórz całe menu",
-    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
-    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
-    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    //
+    // 30.09.2026 · P5 — ET C'EST ARRIVÉ ICI AUSSI. P3 écrivait, deux lignes
+    // plus bas, que « nicht gemessen » n'était PAS repris parce que la clé
+    // existait déjà plus bas et que la dernière écrite gagne. « Mehr » et
+    // « Das ganze Menü öffnen » existaient déjà plus bas elles aussi : les
+    // deux copies posées ici n'auraient jamais rien affiché, et celle de
+    // « Das ganze Menü öffnen » portait même une AUTRE traduction que celle
+    // qui gagne. Elles sont retirées ; les copies d'en bas restent, parce que
+    // c'est d'elles que la coque se sert. Le banc de lint le disait
+    // (`no-dupe-keys`), et il fallait l'entendre plutôt que le contourner.
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Nie udało się odczytać listy decyzji.",
   // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
   // une ligne de personnel sans position dans le Wochenplan ne peut pas
@@ -25706,7 +25723,6 @@ export default {
   // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
   // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
   // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
-    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: co obejmuje ten skrót, wymaga jeszcze wyjaśnienia przez Wilfrida",
     "Ohne Artikel lässt sich keine Menge melden": "Bez pozycji nie można zgłosić ilości",
     "Diese Materialzeile gibt es nicht": "Ten wiersz materiału nie istnieje",
     "Dieses Feld gehört nicht zum Kopf des Nachweises": "To pole nie należy do nagłówka potwierdzenia",
@@ -25725,7 +25741,6 @@ export default {
     "Bahnstelle": "Posterunek kolejowy",
     "Bemerkung für den Nachweis": "Uwaga do potwierdzenia",
     "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?": "Czy materiał pozostaje na budowie (pozostaje) czy jest codziennie montowany i demontowany (codziennie)?",
-    "Bündelmaßnahme zu": "Przedsięwzięcie zbiorcze do",
     "Das Formular, das erzeugt wird. FSG ist das FWD-Formular mit „FSG GmbH“ als Auftragnehmer.": "Formularz, który zostanie utworzony. FSG to formularz FWD z „FSG GmbH“ jako wykonawcą.",
     "Das bestellte Material. Was die Vorlage als Spalte kennt, bekommt eine Spalte; alles andere steht in der Bemerkung.": "Zamówiony materiał. To, co szablon zna jako kolumnę, otrzymuje kolumnę; reszta trafia do uwagi.",
     "Der Auftraggeber der Baustelle. Er entscheidet die Vorlage und die Buchstaben der Funktionen.": "Zleceniodawca budowy. On decyduje o szablonie i literach funkcji.",
@@ -25760,7 +25775,6 @@ export default {
     "LNW Kopf · Auftraggeber": "LNW nagłówek · zleceniodawca",
     "LNW Kopf · Bahnstelle": "LNW nagłówek · posterunek kolejowy",
     "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)": "LNW nagłówek · przedsięwzięcie budowlane (FWD) / projekt (InfraGO)",
-    "LNW Kopf · Bündelmaßnahme zu": "LNW nagłówek · przedsięwzięcie zbiorcze do",
     "LNW Kopf · Ort / Strecke (FWD) / Einsatzort (InfraGO)": "LNW nagłówek · miejsce / trasa (FWD) / miejsce wykonania (InfraGO)",
     "LNW Kopf · Rahmenkostenstelle": "LNW nagłówek · ramowe MPK",
     "LNW Kopf · Spalten · Legende": "LNW nagłówek · kolumny · legenda",
@@ -28774,6 +28788,8 @@ export default {
     "Status der Schicht geändert": "Zmieniono status zmiany",
     "Schicht zugewiesen": "Przydzielono zmianę",
     "Zusatz-Angaben der Schicht geändert": "Zmieniono dane dodatkowe zmiany",
+    "Nachweis-Angaben der Schicht geändert": "Zmieniono dane dowodu zmiany",
+    "LNW-Buchstabe einer Person geändert": "Zmieniono literę LNW osoby",
     "Hinweis auf weitere Tage kopiert": "Wskazówkę skopiowano na kolejne dni",
     "Schreibrechte geändert": "Zmieniono prawa zapisu",
     "Schuldfrage entschieden": "Rozstrzygnięto kwestię winy",
@@ -34220,11 +34236,16 @@ export default {
     // quatre entrées plus « Mehr », et ce qu'un compteur dit quand il n'a PAS
     // pu être lu : « nicht gemessen » n'est pas zéro, et il se traduit comme
     // le reste — un refus laissé en allemand ne se lit pas.
-    "Mehr": "Mai mult",
-    "Das ganze Menü öffnen": "Deschide meniul complet",
-    // « nicht gemessen » n'est PAS repris ici : la clé existait déjà plus bas,
-    // dans les cinq langues. La dernière écrite gagne, donc celle du haut
-    // n'aurait jamais rien affiché (banc `i18n.doublons`).
+    //
+    // 30.09.2026 · P5 — ET C'EST ARRIVÉ ICI AUSSI. P3 écrivait, deux lignes
+    // plus bas, que « nicht gemessen » n'était PAS repris parce que la clé
+    // existait déjà plus bas et que la dernière écrite gagne. « Mehr » et
+    // « Das ganze Menü öffnen » existaient déjà plus bas elles aussi : les
+    // deux copies posées ici n'auraient jamais rien affiché, et celle de
+    // « Das ganze Menü öffnen » portait même une AUTRE traduction que celle
+    // qui gagne. Elles sont retirées ; les copies d'en bas restent, parce que
+    // c'est d'elles que la coque se sert. Le banc de lint le disait
+    // (`no-dupe-keys`), et il fallait l'entendre plutôt que le contourner.
     "Die Entscheidungsliste konnte nicht gelesen werden.": "Lista de decizii nu a putut fi citită.",
   // 29.09.2026 — MISSION S1 (clause 231), défaut mesuré par l'audit de rendu :
   // une ligne de personnel sans position dans le Wochenplan ne peut pas
@@ -34235,7 +34256,6 @@ export default {
   // logique de src/lib/nachweis.js. La question ouverte de « GS/SR » (clause
   // 230) et les trois refus du modèle. Un refus qui reste allemand ne se
   // corrige pas : celui qui le lit ne sait pas ce qu'on lui demande.
-    "GS/SR: was die Abkürzung umfasst, ist noch von Wilfrid zu klären": "GS/SR: ce acoperă abrevierea urmează să fie clarificat de Wilfrid",
     "Ohne Artikel lässt sich keine Menge melden": "Fără articol nu se poate raporta nicio cantitate",
     "Diese Materialzeile gibt es nicht": "Acest rând de material nu există",
     "Dieses Feld gehört nicht zum Kopf des Nachweises": "Acest câmp nu aparține antetului dovezii",
@@ -34254,7 +34274,6 @@ export default {
     "Bahnstelle": "Post feroviar",
     "Bemerkung für den Nachweis": "Observație pentru dovadă",
     "Bleibt das Material auf der Baustelle (Aufenthalt) oder wird es jeden Tag auf- und abgebaut (täglich)?": "Materialul rămâne pe șantier (rămâne) sau este montat și demontat zilnic (zilnic)?",
-    "Bündelmaßnahme zu": "Măsură grupată pentru",
     "Das Formular, das erzeugt wird. FSG ist das FWD-Formular mit „FSG GmbH“ als Auftragnehmer.": "Formularul care se generează. FSG este formularul FWD cu „FSG GmbH” ca executant.",
     "Das bestellte Material. Was die Vorlage als Spalte kennt, bekommt eine Spalte; alles andere steht in der Bemerkung.": "Materialul comandat. Ce cunoaște șablonul ca o coloană primește o coloană; restul intră în observație.",
     "Der Auftraggeber der Baustelle. Er entscheidet die Vorlage und die Buchstaben der Funktionen.": "Beneficiarul șantierului. El decide șablonul și literele funcțiilor.",
@@ -34289,7 +34308,6 @@ export default {
     "LNW Kopf · Auftraggeber": "LNW antet · beneficiar",
     "LNW Kopf · Bahnstelle": "LNW antet · post feroviar",
     "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)": "LNW antet · măsură de construcție (FWD) / proiect (InfraGO)",
-    "LNW Kopf · Bündelmaßnahme zu": "LNW antet · măsură grupată pentru",
     "LNW Kopf · Ort / Strecke (FWD) / Einsatzort (InfraGO)": "LNW antet · loc / linie (FWD) / loc de intervenție (InfraGO)",
     "LNW Kopf · Rahmenkostenstelle": "LNW antet · centru de cost cadru",
     "LNW Kopf · Spalten · Legende": "LNW antet · coloane · legendă",
@@ -37303,6 +37321,8 @@ export default {
     "Status der Schicht geändert": "Status tură modificat",
     "Schicht zugewiesen": "Tură atribuită",
     "Zusatz-Angaben der Schicht geändert": "Datele suplimentare ale turei au fost modificate",
+    "Nachweis-Angaben der Schicht geändert": "Datele documentului turei au fost modificate",
+    "LNW-Buchstabe einer Person geändert": "Litera LNW a unei persoane a fost modificată",
     "Hinweis auf weitere Tage kopiert": "Indicație copiată pe alte zile",
     "Schreibrechte geändert": "Drepturi de scriere modificate",
     "Schuldfrage entschieden": "Chestiunea vinovăției decisă",

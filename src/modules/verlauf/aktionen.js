@@ -530,6 +530,18 @@ export const AKTION_LABEL = {
   // une personne et son téléphone, et le Verlauf se lit par des profils qui
   // n'ont pas à les voir.
   schicht_zusatz_geaendert: "Zusatz-Angaben der Schicht geändert",
+  // Phase S · 30.09.2026 (clause 231) — LE NACHWEIS DE LA SCHICHT. Le
+  // Schicht-Detail est la source de tous les documents : ce qu'on pose ici
+  // (Kunde, Vorlage, Kopf, commande de matériel) s'imprime sur le
+  // Leistungsnachweis, donc cela se trace. La ligne porte la Vorlage et le
+  // NOMBRE de positions de matériel, jamais un nom de contact ni un texte
+  // libre — même règle que la ligne du Zusatz juste au-dessus.
+  schicht_nachweis_geaendert: "Nachweis-Angaben der Schicht geändert",
+  // …et la LETTRE du gabarit d'une personne. C'est une surcharge : elle dit
+  // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
+  // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
+  // se lit par des profils qui n'ont pas à voir qui était là).
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",

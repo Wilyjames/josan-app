@@ -210,6 +210,10 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
 import { offenePflicht } from "../lib/dokument/objekt.js";
 import { kundenStammVon, normKunde } from "../lib/kunden.js";
+// PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
+// applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
+// reste pas sur le Kasten comme un objet que personne n'a rempli.
+import { nachweisLeer } from "../lib/nachweis.js";
 import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
@@ -4217,7 +4221,15 @@ function Dispo(props){
             un lecteur d'écran turc ou polonais lisait « Menu » en allemand. */}
         <button className="burger no-print" ref={burgerRef} onClick={()=>setMenuOpen(true)}
           aria-label={tt("Menü")} aria-expanded={menuOpen} aria-controls="side-nav">☰</button>
-        <div className="mainbar-t">{tt(label)}</div>
+        {/* 30.09.2026 · P5 (clause 228 ; rapport P3, point 4) — LE TITRE
+            TRONQUÉ QUE PERSONNE NE POUVAIT LIRE. Mesuré par la sonde de
+            cascade hors ligne à 375 px : ce titre porte `overflow-x:hidden`,
+            `text-overflow:ellipsis` et `white-space:nowrap`. Le nom de
+            l'écran était donc COUPÉ sur téléphone sans qu'aucun moyen ne
+            permette de le lire — ce que la clause 228 interdit nommément. À
+            1280 px aucune des trois propriétés ne s'applique : le défaut est
+            propre au téléphone, et la réparation est UN attribut. */}
+        <div className="mainbar-t" data-anker="schale-schirm-titel" title={tt(label)}>{tt(label)}</div>
         {/* ============================================================
             05.09.2026, S04 « Ist-Zeiten unter dem Regen » — L'ÉCRAN QUI
             CONSTATE N'AVAIT PAS DE SEMAINE.
@@ -6635,6 +6647,64 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       vorher:null,nachher:String(erlaubt.length),
       details:{woche:week.tag,block:bi,tage:erlaubt.map(p=>p.tag)}}).catch(()=>{});
     toast(`${tt("Hinweis kopiert")} · ${erlaubt.length} ${tt("Tage")}`);};
+  // ============================================================
+  //  PHASE S · 30.09.2026 (clauses 230 et 231 ; rapport S1, section 2B) —
+  //  LES DEUX PORTES DU NACHWEIS DE LA SCHICHT.
+  //
+  //  Le Schicht-Detail est la source de tous les documents : ce qu'on pose
+  //  dans son panneau documentaire (Kunde, Vorlage, Kopf, commande de
+  //  matériel, lettre du gabarit d'une personne) part sur un Leistungs-
+  //  nachweis qui se facture. Ces deux portes sont donc écrites sur le
+  //  modèle EXACT de `setZusatz` juste au-dessus : la serrure du mois
+  //  d'abord, la lecture seule ensuite, `mut` pour écrire, une ligne de
+  //  Verlauf pour dire ce qui a bougé.
+  //
+  //  UN NACHWEIS VIDÉ S'EFFACE. `nachweisLeer` est la MÊME règle que celle
+  //  que `packWeek` applique à la clé `n` du bloc compact : sans elle, retirer
+  //  la dernière position de matériel laisserait un objet `{material:[]}` sur
+  //  le Kasten — un champ que personne n'a rempli, et une semaine qui gonfle
+  //  sans porter un seul fait.
+  //
+  //  LA TRACE NE PORTE NI NOM NI TEXTE LIBRE. Le Kopf d'un Nachweis peut
+  //  nommer un interlocuteur, et le Verlauf se lit par des profils qui n'ont
+  //  pas à le voir : on journalise la Vorlage et le NOMBRE de positions,
+  //  comme la ligne du Zusatz journalise des comptes.
+  //
+  //  LE CHEMIN DU JOUR N'A RIEN DE NEUF À FAIRE : `z.lnw` (Sakra, quantités
+  //  déclarées, remarque) voyage DANS le Zusatz, et les trois gestes du jour
+  //  rendent le `z` entier — `setZusatz` est déjà leur porte.
+  // ============================================================
+  //  `d` est le JOUR depuis lequel le panneau a été ouvert : le Nachweis vit
+  //  au Kasten, mais la serrure du mois se lit sur un jour, et c'est celui-là
+  //  que la personne a sous les yeux. Le lui faire deviner (ou retomber sur
+  //  le lundi) ouvrirait un mois clos par la porte de derrière.
+  const setNachweis=(bi,d,nNeu)=>{
+    if(monatSperrt(d))return;
+    if(nurLesen)return;
+    const b=week.blocks[bi];if(!b)return;
+    const vorher=b.nachweis||null;
+    mut(w=>{if(nachweisLeer(nNeu))delete w.blocks[bi].nachweis;else w.blocks[bi].nachweis=nNeu;});
+    logEreignis({domaene:"plan",aktion:"schicht_nachweis_geaendert",ref:week.tag,
+      vorher:`${(vorher&&vorher.vorlage)||"—"}/${((vorher&&vorher.material)||[]).length}`,
+      nachher:`${(nNeu&&nNeu.vorlage)||"—"}/${((nNeu&&nNeu.material)||[]).length}`,
+      details:{woche:week.tag,block:bi,tag:d,
+        baustelle:(b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—",
+        vorlage:(nNeu&&nNeu.vorlage)||null,
+        positionen:((nNeu&&nNeu.material)||[]).length}}).catch(()=>{});};
+  // La LETTRE du gabarit d'une personne. `pi` est la position dans
+  // `block.pers` — la place dans le magasin, jamais la place à l'écran : les
+  // rabattre l'une sur l'autre poserait la lettre d'une personne sur la ligne
+  // d'une autre, en silence (mesuré par S1 le 29.09).
+  const setPersonLnw=(bi,pi,d,zelleNeu)=>{
+    if(monatSperrt(d))return;
+    if(nurLesen)return;
+    const b=week.blocks[bi];const p=b&&b.pers&&b.pers[pi];if(!p||!p.perDay||!p.perDay[d])return;
+    const vorher=clean(p.perDay[d].lnwBuchstabe);
+    mut(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],zelleNeu);});
+    logEreignis({domaene:"plan",aktion:"schicht_lnw_buchstabe_geaendert",ref:week.tag,
+      vorher:vorher||"—",nachher:clean(zelleNeu&&zelleNeu.lnwBuchstabe)||"—",
+      details:{woche:week.tag,block:bi,tag:d,person:pi,
+        baustelle:(b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"}}).catch(()=>{});};
   const setDay=async(bi,d,f,v)=>{
     // S20 — LE MOIS CLOS REFUSE LE STATUT ET L'HEURE. `status` décide de
     // l'argent (Storniert = 0, Ausfall bezahlt/unbezahlt), `uhrzeit` décide
@@ -8131,6 +8201,42 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             jetzt={()=>new Date().toISOString()}
             onAendern={(zNeu)=>setZusatz(zDetail.bi,zDetail.d,zNeu)}
             onKopieren={(plan)=>zusatzKopieren(zDetail.bi,plan)}
+            /* ============================================================
+               PHASE S · 30.09.2026 (clause 231 ; rapport S1, section 2A) —
+               LE PANNEAU DOCUMENTAIRE REÇOIT SES HUIT PIÈCES.
+
+               Tant que `personen` n'était pas passé, le panneau ne s'affichait
+               pas du tout — c'est voulu : un panneau à moitié câblé annoncerait
+               « rien à remplir » pour un Kasten qui a tout à remplir, et ce
+               serait un faux vert de plus. Il est câblé, donc il paraît.
+
+               `wochentag` est mis en CAPITALES parce que les manuels impriment
+               « MO » et que `DAYS_S` rend « Mo ».
+
+               `index` est la position dans `block.pers`, PAS la place à
+               l'écran : c'est elle que `onPersonAendern` rend au magasin. Les
+               rabattre l'une sur l'autre poserait la lettre d'une personne sur
+               la ligne d'une autre, en silence.
+
+               `personalnummern` vient des Stammdaten (`ma.personalnr`), la
+               seule source de la maison. Absente, la colonne dit « zu
+               ergänzen » — jamais un numéro approchant. Le point 4 du
+               « offen » de S1 est donc clos par cette ligne.
+               ============================================================ */
+            nachweis={b.nachweis||null}
+            datum={isoDay(dayDate(week.monday,zDetail.d))}
+            wochentag={String(DAYS_S[zDetail.d]||"").toUpperCase()}
+            von={splitUhrzeit(D.uhrzeit||"")[0]} bis={splitUhrzeit(D.uhrzeit||"")[1]}
+            personen={(b.pers||[]).map((p,pi)=>({index:pi,...((p.perDay&&p.perDay[zDetail.d])||{})}))
+              .filter(x=>clean(x.gemeldet)||clean(x.abgerechnet)||clean(x.funktion))
+              .map(x=>{const nm=clean(x.abgerechnet)||clean(x.gemeldet);
+                const ma=nm?maByName(data.stammdaten,nm):null;
+                return{index:x.index,id:x.maId||x.abMaId||nm,name:nm,funktion:x.funktion,
+                  personalnummer:(ma&&clean(ma.personalnr))||"",
+                  lnwBuchstabe:x.lnwBuchstabe||""};})}
+            kunde={kundenStammVon(data.stammdaten).find(k=>gleicherName(k.name,D.kunde))||null}
+            onNachweisAendern={(nNeu)=>setNachweis(zDetail.bi,zDetail.d,nNeu)}
+            onPersonAendern={(pi,zelleNeu)=>setPersonLnw(zDetail.bi,pi,zDetail.d,zelleNeu)}
             onSchliessen={()=>setZDetail(null)}/>
         </div></div></div>);})()}
     <div className="plan-toolbar no-print">
