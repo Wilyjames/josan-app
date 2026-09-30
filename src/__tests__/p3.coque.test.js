@@ -406,9 +406,24 @@ describe("⑤ le repli, tel que la cascade le rend", () => {
     [racine("hell"), SIDE, NAVEL, el("div", cls), el("div", ["side-grp-items"])], { breite },
   );
 
+  // ============================================================
+  //  30.09.2026 · P5 (intégration finale) — CES TROIS CAS CHANGENT DE CLASSE,
+  //  PAS D'EXIGENCE.
+  //
+  //  Ils mesuraient le repli sur `:not(.gopen)`, parce que ce lot proposait
+  //  un rendu (`SeitenGruppe`) où `offen` vient d'un repli MÉMORISÉ. Ce
+  //  rendu n'a pas été retenu : l'intégration des menus 4A garde `openGrp`,
+  //  qui n'ouvre QU'UN groupe à la fois, et pose le repli voulu sur `.zu`.
+  //  Les deux ensemble faisaient du menu de bureau un accordéon — un seul
+  //  groupe visible à la fois, là où la maison les montre tous depuis
+  //  toujours. Le menu est sacré (n°60) : la règle de ce lot est retirée de
+  //  la feuille, et ces cas mesurent la classe que l'application pose
+  //  vraiment. L'exigence, elle, ne bouge pas d'un mot : un groupe FERMÉ est
+  //  replié aux deux largeurs, un groupe OUVERT n'est jamais tronqué.
+  // ============================================================
   it("un groupe FERMÉ est replié, à 375 comme à 1280 px", () => {
     for (const breite of [375, 1280]) {
-      const m = items(["side-grp"], breite);
+      const m = items(["side-grp", "zu"], breite);
       expect(R.px(m, "max-height"), `fermé à ${breite}`).toBe(0);
       expect(R.wert(m, "overflow-y"), `fermé à ${breite}`).toBe("hidden");
     }
@@ -416,20 +431,24 @@ describe("⑤ le repli, tel que la cascade le rend", () => {
 
   it("un groupe OUVERT n'est jamais tronqué — le banc n°67 l'exige", () => {
     for (const breite of [375, 1280]) {
-      const m = items(["side-grp", "gopen"], breite);
-      expect(R.wert(m, "max-height"), `ouvert à ${breite}`).toBe("none");
-      expect(R.wert(m, "overflow-y"), `ouvert à ${breite}`).toBe("visible");
+      for (const cls of [["side-grp"], ["side-grp", "gopen"]]) {
+        const m = items(cls, breite);
+        expect(R.wert(m, "max-height"), `ouvert à ${breite} · ${cls.join(".")}`).toBe("none");
+        expect(R.wert(m, "overflow-y"), `ouvert à ${breite} · ${cls.join(".")}`).toBe("visible");
+      }
     }
   });
 
-  it("TÉMOIN POSITIF · le défaut d'avant, reproduit sur la règle d'avant", () => {
-    // La règle qui annulait le repli existe toujours, et c'est voulu : elle
-    // gouverne l'état OUVERT. Ce qui la rendait fautive, c'est qu'elle
-    // gouvernait aussi l'état fermé, faute d'un `.gopen`.
+  it("TÉMOIN POSITIF · la règle d'état ouvert tient, et celle de ce lot est bien partie", () => {
     expect(css, "la règle d'état ouvert est toujours là (banc n°67, cas ⑤)")
       .toMatch(/\.side-grp:not\(\.mvs-grp\) \.side-grp-items\{max-height:none;overflow:visible\}/);
-    expect(BLOC, "et l'état fermé est écrit par P3")
-      .toContain(".side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{max-height:0;overflow:hidden}");
+    expect(css, "l'état fermé est écrit par le bloc du menu, sur la classe `.zu`")
+      .toContain(".side-grp:not(.mvs-grp).zu .side-grp-items{max-height:0;overflow:hidden}");
+    // …et la règle retirée ne revient pas par la bande : si elle reparaît,
+    // le menu de bureau redevient un accordéon sans que personne l'ait dit.
+    expect(ohneKommentare(css),
+      "la règle `:not(.gopen)` de ce lot est retirée — voir le commentaire de son bloc")
+      .not.toContain(".side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{");
   });
 
   it("le titre d'un groupe se clique, se vise, et se lit", () => {

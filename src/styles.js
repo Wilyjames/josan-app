@@ -10104,13 +10104,28 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  --mobbar-raum:calc(var(--mobbar-h) + var(--sp-2));
 }
 
-/* -- 1 · LES GROUPES SE REPLIENT DE NOUVEAU.
-      Trois regles d avant, sans !important, disaient le contraire ; chacune
-      est surchargee par specificite, ce que la sonde verifie selecteur par
-      selecteur. L etat OUVERT reste celui d avant (max-height:none) : un
-      groupe ouvert n est jamais tronque, et c est ce que le banc n 67 de la
-      Mitarbeiter-Ansicht exige. Seul l etat FERME est neuf. -- */
-.side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{max-height:0;overflow:hidden}
+/* -- 1 · LE REPLI DES GROUPES : LA REGLE DE CE LOT EST RETIREE, ET VOICI
+      POURQUOI (P5, 30.09.2026, integration finale).
+
+      Elle etait ecrite ainsi :
+        .side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{max-height:0;…}
+      et elle supposait le rendu de CE lot, ou offen vient d un repli
+      MEMORISE et ou plusieurs groupes peuvent etre ouverts a la fois. Ce
+      rendu n a pas ete retenu : l integration des menus 4A (D5) garde
+      openGrp, qui ne donne gopen qu A UN SEUL groupe, et pose le repli
+      voulu sur une classe a lui, .zu.
+
+      Les deux ensemble donnaient un accordeon SUR ORDINATEUR — un seul
+      groupe visible a la fois, la ou la maison les montre tous depuis
+      toujours (la regle de bureau .side-grp:not(.mvs-grp) … max-height:none
+      est anterieure aux deux lots). Personne ne l avait demande, et le menu
+      est sacre (n 60) : une refonte de son comportement revient a Wilfrid,
+      pas a une cascade.
+
+      CE QUI GARDE SON SENS EST GARDE : un groupe que la personne a FERME est
+      bien replie, a 375 comme a 1280, et c est la regle 2 du bloc
+      ANKER-D5-MENUE (.side-grp.zu .side-grp-items) qui le dit. Le banc de
+      ce lot mesure desormais cette classe-la. -- */
 /* Le selecteur porte « button » a dessein : la ronde du 12.09 a pose, dans
    son bloc 1020 px, un .side-nav .side-grp:not(.mvs-grp) button.side-grp-h
    de meme specificite. Sans le mot « button », cette regle-ci perdait sous
