@@ -96,6 +96,11 @@ function weltAC23(zusatz = {}) {
     unterkunftFehlt: [],
     berichtKritisch: [],
     todosBlockiert: [],
+    // 30.09.2026 · E4 — LA SEIZIÈME SOURCE. « Un monde entièrement mesuré »
+    // veut dire que TOUTES les sources ont répondu ; une source oubliée ici
+    // rendrait « nicht gemessen » et le banc du tri le dirait aussitôt. Une
+    // liste vide EST une réponse : personne n'a décompté d'heures.
+    lohnAbrechnungUngesehen: [],
     akten: [],
     ...zusatz,
   };
@@ -107,10 +112,18 @@ const ID_AC23 = entscheidungId("einweisung_fehlt", SID_AC23);
 //  ① LES QUINZE RÈGLES, ET LE COMPTE EXACT DES DEUX LISTES
 // ============================================================
 describe("① la file reprend les huit sortes d'eskalationen et ferme les huit manques", () => {
-  it("quinze règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(15);
+  // 30.09.2026 · E4 — SEIZE. La quinzième liste était CLOSE par ce banc, et
+  // c'est pour cela qu'il fallait venir l'ouvrir à la main : l'update 16
+  // (clauses 222 et 223) ajoute UNE règle, l'écart du décompte que les trois
+  // regards n'ont pas encore vu. Le compte reste exact, il a simplement
+  // changé de valeur — et le code nouveau est nommé ici pour qu'une seizième
+  // règle arrivée par accident rougisse toujours.
+  it("seize règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(16);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(15);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(16);
+    expect(codes, "la règle de l'update 16 manque")
+      .toContain("lohn_abrechnung_ungesehen");
   });
 
   it("les huit sortes d'`eskalationen` sont toutes reprises, avec leur écran cible", () => {
@@ -202,9 +215,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend QUINZE « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend SEIZE « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(15);
+    expect(f.length).toBe(16);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

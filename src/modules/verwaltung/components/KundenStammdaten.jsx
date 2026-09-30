@@ -48,7 +48,7 @@ import { vorschlaegeFiltern } from "../../../lib/feldVorschlaege.js";
 // « tt.mm.jjjj » à l'ouvrier (garde agenten-datumfeld).
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import {
-  LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
+  LNW_TYPEN, LNW_TYPEN_MIT_MUSTER, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL, lnwTypFuerKunde,
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL,
   kundenStammVon, normKunde, kundeSetzen, kundeAnlegenPruefen,
   rollenTabelle, rollenCodeSetzen, offeneRollenCodes, periodizitaetFuer,
@@ -193,7 +193,8 @@ export default function KundenStammdaten({
       <div className="kst-liste" data-testid="kst-liste" data-anker="kunden.liste">
         {namen.map((n) => {
           const f = normKunde(liste.find((k) => clean(k.name).toLowerCase() === n.toLowerCase()));
-          const typ = f && f.lnwTyp;
+          const ded = lnwTypFuerKunde(f || { name: n });
+          const typ = (f && f.lnwTyp) || ded.typ;
           return (
             <button key={n} type="button" data-anker="kunden.waehlen"
               className={"kst-zeile" + (clean(offenerName) === n ? " kst-aktiv" : "")}
@@ -201,8 +202,9 @@ export default function KundenStammdaten({
               title={clean(offenerName) === n ? tt("Diesen Kunden schließen") : tt("Diesen Kunden öffnen")}
               onClick={() => setOffenerName(clean(offenerName) === n ? "" : n)}>
               <span className="kst-name">{n}</span>
-              <span className={"wchip " + (typ ? (istMusterTyp(typ) ? "green" : "slate") : "amber")}>
-                {typ ? tt(LNW_TYP_LABEL[typ]) : tt("zu ergänzen")}
+              <span className={"wchip " + (typ ? (istMusterTyp(typ) ? "green" : "slate") : "amber")}
+                title={ded.quelle === "name" && !(f && f.lnwTyp) ? tt("aus dem Kundennamen abgeleitet") : undefined}>
+                {typ ? tt(LNW_TYP_LABEL[typ]) : tt("zu ergänzen")}{ded.quelle === "name" && !(f && f.lnwTyp) ? " ·" : ""}
               </span>
             </button>
           );
@@ -252,7 +254,11 @@ export default function KundenStammdaten({
               <select value={fiche.lnwTyp || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("lnwTyp", e.target.value)} data-anker="kunden.typ" data-testid="kst-typ">
                 <option value="">{tt("zu ergänzen")}</option>
-                {LNW_TYPEN.map((t) => <option key={t} value={t}>{tt(LNW_TYP_LABEL[t])}</option>)}
+                {/* Wortlaut 257 : trois gabarits au choix, et seulement ces trois « pour
+                    l instant » ; une fiche d avant qui porte encore « andere » ou
+                    « manuell » garde sa valeur visible pour être corrigée. */}
+                {LNW_TYPEN_MIT_MUSTER.concat(LNW_TYPEN.filter((t) => !LNW_TYPEN_MIT_MUSTER.includes(t) && t === fiche.lnwTyp))
+                  .map((t) => <option key={t} value={t}>{tt(LNW_TYP_LABEL[t])}</option>)}
               </select>
             </label>
 

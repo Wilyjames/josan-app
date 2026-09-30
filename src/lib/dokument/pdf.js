@@ -1,6 +1,10 @@
 // ============================================================
 //  F4 · 29.09.2026 — LE MOTEUR PDF DES DOCUMENTS SORTANTS.
 //  (Concept du 28.09, clause 219, F4 et charte 4B point 9.)
+//  Wortlaut 218 : les PDF sont de nouveau permis — les documents qui sortent
+//  de la maison se produisent « en PDF fidèles au gabarit, paginés, en-tête et
+//  zone de signature répétés, avec un aperçu à l'écran avant la sortie » ; et
+//  l'application ne fabrique jamais une signature ni une case OK.
 //
 //  POURQUOI UN SECOND MOTEUR À CÔTÉ DE `lib/export/pdf.js`. Celui-là rend le
 //  gabarit PREMIUM de la maison — bandeau navy, cartes KPI, tableaux zébrés —

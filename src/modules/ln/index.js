@@ -13,6 +13,11 @@ export { default as SakraKanal } from "./components/SakraKanal.jsx";
 // il ne remplace rien : `SakraLnBereich` et `LnManagementView` gardent leur
 // place et leur nom (menus sacrés, n°60). C5 le câble dans `App.jsx`.
 export { default as LnwVorbereitung } from "./components/LnwVorbereitung.jsx";
+// 30.09.2026 · E3, update 11 — l'écran n°13 de la section 5 du concept. Il
+// s'AJOUTE lui aussi : `LnManagementView` garde son entrée et son nom (menus
+// sacrés, n°60), et l'onglet Klassisch devient sa vue en lecture seule.
+// L'intégrateur le câble dans `App.jsx` ; les lignes sont nommées au rapport.
+export { default as LnDossier } from "./components/LnDossier.jsx";
 export { useSakraLn, useLnManagement, useSakraKanal } from "./hooks.js";
 export {
   rechnungAbgleich, baustellenDerWoche, istStorno, istGutschrift, rowAnrs,
@@ -41,3 +46,19 @@ export {
   lnManagementListe, arbeitsliste, pruefliste, mgmtBilanz, reZuordnungZiele,
   sakraQualitaet, tankbelegDateien, verlaufMeta, VERLAUF_LABEL,
 } from "./management.js";
+// E3 · update 11 — le dossier de LN (clause 237 : un Nachweis par Baustelle,
+// pour tout son Leistungszeitraum) et ses deux portes. Les quatre états neufs
+// sont RECONNUS ici avant d'être écrits nulle part ailleurs.
+export {
+  LN_DOSSIER_STATUS, LN_STATUS_NEU, LN_STATUS_ALT, LN_DOSSIER_META,
+  SCHRITT_STATUS, schritteOhneTor, statusBekannt, dossierMeta, uebergangErlaubt,
+  dossierStatusVonRec, dossierGesamtStatus, dossierId,
+  lnDossier, lnWarteschlange, warteschlangeBilanz,
+  fehlerCheckliste, dossierDarfRaus, rechnungAbgleich as lnRechnungAbgleich,
+  fristVon, versionenVon, dateienVonRec,
+  klassischNurLesen, sichtenVergleich,
+} from "./dossier.js";
+export {
+  lnDossierRepository, LN_DOSSIER_KEY, SCHREIBBARE_PHASEN,
+  PHASE_UNBEKANNT, PHASE_OHNE_GRUND, PHASE_OHNE_SCHLUESSEL, PHASE_NICHT_GESETZT,
+} from "./dossierRepository.js";

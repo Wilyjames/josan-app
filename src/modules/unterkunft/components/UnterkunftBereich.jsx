@@ -15,13 +15,19 @@ import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository, UNTERKUNFT_QK } from "../repository.js";
-import { REGELN_STANDARD } from "../logic.js";
+import { REGELN_STANDARD, maUnterkunftAm, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
+import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
+import { naehe, distanceKm } from "../../../lib/geo.js";
+// F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
+// plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
+import { istNachtschicht } from "../entscheidung.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
 import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
+import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
@@ -93,6 +99,91 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     return Object.fromEntries(Object.entries(je).map(([k, m]) => [k, [...m.values()]]));
   }, [weeks, mitarbeiter]);
 
+  // ============================================================
+  //  F2 (update 13 du concept, Wortlaut 219) — LES CAS À DÉCIDER.
+  //
+  //  Le même balayage du plan que `planEintraege` juste au-dessus, avec deux
+  //  faits de plus que la décision réclame et que le besoin nah/mittel/fern
+  //  n'a jamais lus : LES JOURS (pour savoir combien se suivent) et
+  //  L'HORAIRE (pour savoir si l'on dort le jour ou la nuit).
+  //
+  //  LA DISTANCE N'EST PAS DEVINÉE ICI. Le plan ne la porte pas, et
+  //  l'heuristique PLZ de `lib/geo.js` n'est pas une route : elle entre comme
+  //  `plzStufe`, que l'écran nomme « geschätzt ». La distance `berechnet`
+  //  vient du bouton de mesure, un itinéraire à la fois, sur demande.
+  // ============================================================
+  const [gemessen, setGemessen] = useState({});
+  const faelle = useMemo(() => {
+    const je = new Map();
+    for (const w of weeks || [])
+      for (const b of w.blocks || [])
+        for (let d = 0; d < 7; d++) {
+          const titel = (b.titles && b.titles[d]) || "";
+          if (!titel) continue;
+          const tagInfo = (b.days && b.days[d]) || null;
+          if (niemandVorOrt((tagInfo && tagInfo.status) || "")) continue;
+          const datum = dayDate(w.monday, d);
+          const iso = datum ? isoDay(datum) : "";
+          if (!iso) continue;
+          for (const p of b.pers || []) {
+            const pd = p.perDay && p.perDay[d];
+            const name = pd && (pd.abgerechnet || pd.gemeldet);
+            if (!name) continue;
+            const schluessel = `${titel}\u0000${name}`;
+            const eintrag = je.get(schluessel) || { baustelle: titel, name, tage: new Set(), nacht: null };
+            eintrag.tage.add(iso);
+            // `null` n'est pas `false` : un horaire illisible ne fait pas
+            // d'une équipe de nuit une équipe de jour.
+            const nacht = istNachtschicht(tagInfo && tagInfo.uhrzeit);
+            if (nacht === true) eintrag.nacht = true;
+            else if (nacht === false && eintrag.nacht == null) eintrag.nacht = false;
+            je.set(schluessel, eintrag);
+          }
+        }
+    const heute = heuteIso();
+    // La capacité encore libre, toutes maisons vivantes confondues. Sans
+    // aucune maison, c'est `null` : « non mesuré » n'est pas « zéro place ».
+    const freie = unterkuenfte.length
+      ? unterkuenfte
+        .filter((u) => ["Aktiv", "Voll"].includes(unterkunftStatus(u, zuordnungen, new Date())))
+        .reduce((s, u) => s + kapazitaetsBilanz(u, zuordnungen, new Date()).frei, 0)
+      : null;
+    return [...je.values()].map((e) => {
+      const ma = mitarbeiter.find((x) => gleicherName(x.name, e.name)) || null;
+      const start = (ma && ma.start) || "";
+      const adr = baustellenAdr[e.baustelle] || "";
+      const tage = [...e.tage].sort();
+      const hat = maUnterkunftAm(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute);
+      const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
+      return {
+        mitarbeiterId: (ma && ma.id) || "", mitarbeiterName: e.name,
+        baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
+        routeKm: mess ? mess.km : null, routeMinuten: null,
+        plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
+        vorhandeneUnterkunft: hat ? hat.unterkunft : null,
+        freiePlaetze: freie, heute,
+        // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
+        // mesure rend un nombre de kilomètres, jamais une adresse.
+        _start: start, _ziel: adr,
+      };
+    });
+  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen]);
+
+  /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
+   *  chiffre : il laisse `unbekannt` et le dit. */
+  const messen = async (fall) => {
+    const k = `${fall.baustelle}\u0000${fall.mitarbeiterName}`;
+    if (!fall._start || !fall._ziel) {
+      if (toast) toast(tt("Start- oder Baustellenadresse fehlt — Entfernung bleibt unbekannt."));
+      return;
+    }
+    try {
+      const km = await distanceKm(fall._start, fall._ziel);
+      if (km == null) { if (toast) toast(tt("Entfernung konnte nicht berechnet werden.")); return; }
+      setGemessen((g) => ({ ...g, [k]: { km } }));
+    } catch { if (toast) toast(tt("Entfernung konnte nicht berechnet werden.")); }
+  };
+
   return (
     /* 05.09.2026, ronde PREMIUM — `uk-bereich` n'est pas un renommage : c'est
        la POIGNEE du territoire. `.uk-karte`, `.uk-akt`, `.uk-fakten` vivent
@@ -101,6 +192,12 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
        existante ne bouge, aucune sonde ne perd sa prise. */
     <div className="kf-lt stk uk-bereich">
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
+        {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
+            Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
+            d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où
+            l'on atterrit, parce que déplacer un atterrissage sans le dire
+            ferait passer un choix pour une conséquence. */}
+        <button className={seg === "entscheidung" ? "on" : ""} onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
         <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
         <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
         <button className={seg === "zuordnungen" ? "on" : ""} onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
@@ -114,6 +211,9 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           <div className="skel skel-z kurz" />
         </div>}
 
+      {alleGeladen && seg === "entscheidung" &&
+        <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
+          messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}

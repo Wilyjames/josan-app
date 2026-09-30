@@ -75,6 +75,10 @@ export default function KontrolleVorbereiten({
   // porte le geste, et son droit vient du domaine « dokument-senden », pas
   // de `darfSchreiben` — un profil qui ne range pas peut envoyer.
   onAppSenden, onTeilen, empfaenger = null, darfSenden = false,
+  // 30.09.2026 · Wortlaut 260 — LA SIGNATURE DESCEND DE MÊME. L'hôte juge le
+  // droit de la zone et tient la porte ; cet écran ne fait que les passer à
+  // `DokumentAnsicht`, qui porte le pad.
+  onUnterschreiben, unterschriftPruefen,
   onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
@@ -338,6 +342,8 @@ export default function KontrolleVorbereiten({
             onTeilen={onTeilen}
             empfaenger={empfaenger}
             darfSenden={darfSenden}
+            onUnterschreiben={onUnterschreiben}
+            unterschriftPruefen={unterschriftPruefen}
             onRueckgabe={onRueckgabe}
             onZustand={onZustand}
             onNeueVersion={onNeueVersion}

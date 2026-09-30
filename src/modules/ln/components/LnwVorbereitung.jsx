@@ -177,15 +177,19 @@ export default function LnwVorbereitung({
               réglage : la pastille le dit (« aus dem Kundennamen »), et le
               titre nomme la règle. Sans cela, personne ne saurait qu'il n'y
               a pas de fiche derrière — et le jour où la déduction se trompe,
-              on chercherait le réglage qui n'existe pas. */}
+              on chercherait le réglage qui n'existe pas.
+              LE NOM DU CHAMP EST CELUI DE LA PORTE : `kundeEntscheidung` de
+              v2-socle (51a8b0ed) dit `quelle` ("name" | "stammdaten" | null),
+              pas `typQuelle`. Deux fenêtres avaient écrit la même clause avec
+              deux noms ; c'est la porte qui tranche, l'écran la cite. */}
           {kunde && kunde.lnwTyp &&
-            <span className={"wchip " + (entscheidung.typQuelle === "name" ? "amber" : "blue")}
-              data-anker="lnwv.vorlage" data-quelle={entscheidung.typQuelle || ""}
-              title={entscheidung.typQuelle === "name"
+            <span className={"wchip " + (entscheidung.quelle === "name" ? "amber" : "blue")}
+              data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || ""}
+              title={entscheidung.quelle === "name"
                 ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
                 : tt("Vorlage in den Kundenstammdaten gewählt")}>
               {tt(LNW_TYP_LABEL[kunde.lnwTyp])}
-              {entscheidung.typQuelle === "name" && <> · {tt("aus dem Kundennamen")}</>}
+              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}
             </span>}
           {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
         </div>

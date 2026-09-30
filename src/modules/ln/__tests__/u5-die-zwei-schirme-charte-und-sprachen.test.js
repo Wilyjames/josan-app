@@ -292,7 +292,9 @@ describe("U5 écran ⑥ · les deux écrans ne fabriquent rien et ne taisent auc
   it("et l'écran DIT quand le gabarit vient du nom, au lieu de le faire passer pour un réglage (257)", () => {
     // Un gabarit déduit qui s'afficherait comme les autres enverrait chercher
     // un réglage qui n'existe pas le jour où la déduction se trompe.
-    expect(LNWV).toMatch(/entscheidung\.typQuelle === "name"/);
+    // Le nom du champ est celui de la porte de v2-socle : `quelle`, pas
+    // `typQuelle` (deux fenêtres avaient écrit la clause 257 en parallèle).
+    expect(LNWV).toMatch(/entscheidung\.quelle === "name"/);
     expect(LNWV).toContain('tt("aus dem Kundennamen")');
   });
 

@@ -37,46 +37,23 @@ const INFRAGO_KUNDE = {
 };
 
 describe("Le Kunde se règle, il ne se devine pas", () => {
-  // ============================================================
-  //  RENVERSÉ LE 30.09.2026 PAR LE WORTLAUT 257 — ET ON DIT LEQUEL.
-  //
-  //  CE QUE CE CAS DISAIT : « un nom qui ressemble à un modèle ne DONNE PAS
-  //  ce modèle » — « InfraGo Test » ne produisait rien tant qu'un humain
-  //  n'avait pas choisi, et l'alerte offrait les CINQ types.
-  //
-  //  CE QUE WILFRID A TRANCHÉ (30.09, 07h54) : « Le nom du Kunde décide donc
-  //  du gabarit, ce qui remplace la règle inverse écrite dans kunden.js »,
-  //  et « le planificateur choisit parmi ces trois gabarits, et seulement
-  //  ces trois : plus de type « andere » ni « manuell » à choisir ».
-  //
-  //  Le cas ne DISPARAÎT pas : il mesure la nouvelle règle, et ce qu'elle
-  //  garde de l'ancienne — la déduction se DIT (`typQuelle: "name"`), et un
-  //  nom qui ne nomme aucun des trois refuse toujours, avec son motif.
-  // ============================================================
-  it("un nom qui NOMME un modèle le donne, et la décision dit d'où elle vient (257)", () => {
-    const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }] });
+  it("Wortlaut 257 : un nom qui PORTE un modèle, à mot entier, le donne ; un fragment ne donne rien", () => {
+    // Avant la clause 257 (30.09), « InfraGo Test » ne devait rien décider.
+    // Wilfrid a tranché : « quand c est infrago c est infrago leistungsnachweis ».
+    const sd = normSd({ kundenStammdaten: [{ name: "InfraGo Test" }, { name: "Infragosse Bau" }] });
     const e = kundeEntscheidung(sd, "InfraGo Test");
     expect(e.geregelt).toBe(true);
     expect(e.refus).toBeNull();
-    expect(e.lnwTyp).toBe(LNW_INFRAGO);
-    // Une déduction n'est pas un réglage, et l'écran doit pouvoir le dire.
-    expect(e.typQuelle).toBe("name");
-    // La fiche ne gagne PAS une table de codes de rôle : le nom désigne un
-    // imprimé, il ne remplit rien d'autre. `null`, jamais `{}`.
-    expect(e.kunde.rollenCodes).toBeNull();
-  });
-
-  it("un nom qui ne nomme AUCUN des trois refuse encore, avec son motif (257)", () => {
-    const sd = normSd({ kundenStammdaten: [{ name: "Beispiel Schiene GmbH" }] });
-    const e = kundeEntscheidung(sd, "Beispiel Schiene GmbH");
-    expect(e.geregelt).toBe(false);
-    expect(e.refus.code).toBe("kunde_nicht_geregelt");
-    expect(e.kunde.lnwTyp).toBeNull();
-    expect(e.typQuelle).toBeNull();
-    // L'alerte est une alerte de CHOIX — et le choix est de TROIS (257).
-    expect(e.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
-    expect(e.wahl).not.toContain("andere");
-    expect(e.wahl).not.toContain("manuell");
+    expect(e.quelle).toBe("name");
+    expect(e.kunde.lnwTyp).toBe(LNW_INFRAGO);
+    // Un fragment de mot n'est pas le mot : rien ne sort, l'humain choisit
+    // parmi les TROIS gabarits, plus jamais cinq.
+    const f = kundeEntscheidung(sd, "Infragosse Bau");
+    expect(f.geregelt).toBe(false);
+    expect(f.refus.code).toBe("kunde_nicht_geregelt");
+    expect(f.kunde.lnwTyp).toBeNull();
+    expect(f.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
+    expect(f.wahl).toHaveLength(3);
   });
 
   it("un Kunde absent des Stammdaten refuse aussi, et dit son nom", () => {
@@ -87,11 +64,12 @@ describe("Le Kunde se règle, il ne se devine pas", () => {
     expect(e.refus.kunde).toBe("Niemand GmbH");
   });
 
-  it("un Kunde réglé sur « andere » est réglé, mais sans muster", () => {
+  it("Wortlaut 257 : « andere » n'est plus une décision — le choix est à refaire parmi les trois", () => {
     const sd = normSd({ kundenStammdaten: [{ name: "Beta Gleisbau", lnwTyp: "andere" }] });
     const e = kundeEntscheidung(sd, "Beta Gleisbau");
-    expect(e.geregelt).toBe(true);
+    expect(e.geregelt).toBe(false);
     expect(e.refus.code).toBe("kein_muster");
+    expect(e.wahl).toEqual(LNW_TYPEN_MIT_MUSTER);
   });
 
   it("le rapprochement du nom est une ÉGALITÉ, pas une ressemblance", () => {

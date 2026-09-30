@@ -36,8 +36,9 @@
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { isoDay } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
@@ -51,9 +52,12 @@ import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
   historieVon, abschlussHindernis, abschlussSperrGrund,
-  fuerNachweis, fuerLnwVorbereitung,
+  fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
 } from "../zeiterfassung.js";
+// 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
+import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
+  abrechnungRolleFehler, blickRolleFehler, minutenZahl } from "../abrechnung.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -85,12 +89,28 @@ export default function Zeiterfassung({
   zeitbefunde = null,
   klaerungen = null,
   heute = "", eigenesTeam = "",
+  // 30.09.2026 · update 16 — le taux horaire de chaque personne, EN CENTIMES,
+  // indexé par `maId`. `null` veut dire « pas donné » : l'écart se dit alors
+  // en minutes seules, et la case écrit « unbekannt » pour les euros. Un zéro
+  // par défaut ferait lire « ça ne coûte rien » là où la vérité est
+  // « on ne sait pas encore ».
+  saetzeCent = null,
   onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null,
 }) {
   const regel = sichtRegel(sicht);
   const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
   const refus = darf ? "" : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
+  // LE DÉCOMPTE RESSERRE LA GARDE, IL NE L'ÉLARGIT PAS (clause 223). Six
+  // profils saisissent des heures ; trois seulement décomptent une paie.
+  // L'écran n'invente pas ce refus : il pose la MÊME question que la porte,
+  // pour pouvoir le DIRE avant le clic plutôt qu'après.
+  const rolleFehler = abrechnungRolleFehler(drole);
+  const darfAbrechnen = darf && !rolleFehler;
+  const refusAbrechnen = !darf ? refus : (rolleFehler ? tt(rolleFehler) : "");
+  const blickFehler = blickRolleFehler(drole);
+  const darfSehen = !blickFehler;
+  const refusSehen = blickFehler ? tt(blickFehler) : "";
   const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
   // Le jour se fige à l'ouverture de l'écran : sans ce `useMemo`, chaque rendu
   // appellerait `new Date()` et la vue du Sakra changerait de jour au milieu
@@ -156,7 +176,8 @@ export default function Zeiterfassung({
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
   const alleZeilen = useMemo(() => zeilenAus({ zeitbefunde: befunde, klaerungen,
-    sicht, heute: heuteIso, eigenesTeam }), [befunde, klaerungen, sicht, heuteIso, eigenesTeam]);
+    sicht, heute: heuteIso, eigenesTeam, saetzeCent }),
+  [befunde, klaerungen, sicht, heuteIso, eigenesTeam, saetzeCent]);
   const zahlen = useMemo(() => zaehler(alleZeilen), [alleZeilen]);
   const werte = useMemo(() => filterWerte(alleZeilen), [alleZeilen]);
   const zeilen = useMemo(() => filtern(alleZeilen, { marken, ...wahl }),
@@ -254,6 +275,60 @@ export default function Zeiterfassung({
     await zeitbefundRepository.korrigieren({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, kategorie: clean(kat.text), text: clean(txt.text), akteur, rolle: drole });
     sage(tt("Korrektur eingetragen."));
+  });
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · UPDATE 16 (clauses 222 et 223) — LES TROIS GESTES DU
+  //  DÉCOMPTE.
+  //
+  //  Aucun d'eux ne juge quoi que ce soit : la porte tient le profil, la
+  //  catégorie, le texte, le mois clos, la trace et la cloche. L'écran
+  //  PRÉPARE l'argument et MONTRE le refus quand la porte le rend ; il ne se
+  //  donne jamais raison à sa place. La proposition du système part avec le
+  //  décompte, telle qu'elle est à cette seconde, pour que l'écart reste
+  //  celui que l'auteur a expliqué même si le relevé arrive plus tard.
+  // ------------------------------------------------------------
+  const abrechnen = (z, { minuten, kategorie, text, beleg = null }) => mitLauf(async () => {
+    const d = z.doppel;
+    await zeitbefundRepository.abrechnungSetzen({
+      sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
+      minuten: minutenZahl(minuten), kategorie, text, beleg,
+      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
+      // `satzFuer` lit la personne de la ligne exactement comme il lit celle
+      // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
+      satzCentProStunde: satzFuer(saetzeCent, z),
+      akteur, rolle: drole });
+    sage(tt("Abrechnung eingetragen."));
+  });
+
+  const abrechnungZurueck = (z) => mitLauf(async () => {
+    const a = z.doppel && z.doppel.abrechnung ? z.doppel.abrechnung : null;
+    if (!a) return;
+    const g = await frage({ titel: tt("Abrechnung zurücknehmen"),
+      text: tt("Eine Rücknahme braucht einen Grund — ohne ihn verschwindet die Zahl unerklärt."),
+      okLabel: tt("Abrechnung zurücknehmen"),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true } });
+    if (!g || !g.ok || !clean(g.text)) return;
+    await zeitbefundRepository.abrechnungZuruecknehmen({ id: z.id, abrechnungId: a.id,
+      akteur, rolle: drole, grund: clean(g.text) });
+    sage(tt("Abrechnung zurückgenommen."));
+  });
+
+  //  LE REGARD NE BLOQUE PAS LA PAIE, IL LA REND VISIBLE (le concept, mot
+  //  pour mot). Le commentaire est donc FACULTATIF : exiger un mot pour dire
+  //  « j'ai vu » ferait de la lecture une décision, et les trois regards
+  //  cesseraient d'être posés.
+  const alsGesehen = (z) => mitLauf(async () => {
+    const a = z.doppel && z.doppel.abrechnung ? z.doppel.abrechnung : null;
+    if (!a) return;
+    const k = await frage({ titel: tt("Als gesehen markieren"),
+      text: tt("Ein Kommentar ist möglich, aber nicht nötig — gesehen ist gesehen."),
+      okLabel: tt("Als gesehen markieren"),
+      eingabe: { label: tt("Kommentar"), pflicht: false, mehrzeilig: true } });
+    if (!k || !k.ok) return;
+    await zeitbefundRepository.korrekturAlsGelesen({ id: z.id, korrekturId: a.id,
+      rolle: drole, akteur, kommentar: clean(k.text) });
+    sage(tt("Als gesehen markiert."));
   });
 
   // ------------------------------------------------------------
@@ -603,6 +678,11 @@ export default function Zeiterfassung({
                           <th>{tt("Plan")}</th>
                           <th>{tt("Ist")}</th>
                           <th className="num">{tt("Abweichung")}</th>
+                          {/* UPDATE 16 : la double valeur. L'en-tête nomme
+                              QUI décompte — « Abrechnung » seul laisserait
+                              croire à un calcul, alors que c'est une
+                              décision signée. */}
+                          <th data-anker="ze-kopf-abrechnung">{tt("Abrechnung (Lohn-Manager)")}</th>
                           <th>{tt("Präsenz")}</th>
                           <th>{tt("Durchführung")}</th>
                           <th>{tt("Mehr")}</th>
@@ -616,6 +696,10 @@ export default function Zeiterfassung({
                             onPraesenz={praesenzSetzen} onIst={istSetzen}
                             onDurchfuehrung={durchfuehrungSetzen}
                             onKorrektur={korrigieren}
+                            darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
+                            darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={drole}
+                            onAbrechnen={abrechnen} onAbrechnungZurueck={abrechnungZurueck}
+                            onGesehen={alsGesehen}
                             onHistorie={() => { setVerlauf(null); setHistorie(z.id); }}
                             onKlaerung={onKlaerung} />
                         ))}
@@ -663,7 +747,9 @@ export default function Zeiterfassung({
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
 function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
-  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung }) {
+  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
+  darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
+  eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null }) {
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
   const [grund, setGrund] = useState(z.praesenz.grund || "");
@@ -730,6 +816,13 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
           ? <span className={`wchip ${z.abweichung.minuten === 0 ? "slate" : "amber"} ze-chip`}
             data-anker="ze-chip-abweichung">{z.abweichung.text}</span>
           : <span className="ze-unbekannt">{tt("nicht gemessen")}</span>}
+      </td>
+      <td className="ze-abr" data-label={tt("Abrechnung (Lohn-Manager)")}>
+        <AbrechnungZelle z={z} laeuft={laeuft}
+          darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
+          darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
+          onAbrechnen={onAbrechnen} onAbrechnungZurueck={onAbrechnungZurueck}
+          onGesehen={onGesehen} />
       </td>
       {/* LE STATUT SE LIT DANS SA PASTILLE. Le contrôle à côté ne porte aucune
           couleur d'état : charte 4B.6, [[faux-vert-picto-du-bouton]]. */}
@@ -834,6 +927,225 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         ) : null}
       </td>
     </tr>
+  );
+}
+
+// ============================================================
+//  LA DOUBLE VALEUR — CE QUE LE SYSTÈME PROPOSE, CE QUE LE LOHN-MANAGER
+//  DÉCOMPTE, ET L'ÉCART ENTRE LES DEUX.
+//  30.09.2026 · update 16, clauses 222 et 223.
+//
+//  « il doitavoir ce que le systeme propose et ce que lui il abrechnen
+//  aufinal..mais quand il s eloigne de ce que le systeme propose..il doit
+//  pouvoir s expliquer sous l oeil attentif du geschaftfuhrer , teamleiter et
+//  l admin »
+//
+//  CE QUE CETTE CASE MONTRE, DANS CET ORDRE, ET POURQUOI C'EST CET ORDRE :
+//   ① LA PROPOSITION, toujours en premier et toujours visible, même après un
+//     décompte. C'est la moitié de la phrase de Wilfrid : « avoir ce que le
+//     système propose ET ce que lui il abrechnen ». Une case qui ne montre
+//     que le résultat ne permet plus de voir qu'on s'en est éloigné.
+//   ② LE DÉCOMPTE, s'il existe. Sinon le bouton qui l'ouvre.
+//   ③ L'ÉCART, en minutes ET en euros. Sans taux connu, les euros disent
+//     « unbekannt » ; ils ne disent jamais « 0,00 € ».
+//   ④ LES TROIS REGARDS, un par rôle, et le sien à part.
+//
+//  AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE (clause 249) : les minutes et
+//  le texte passent par `GeduldigesFeld`, qui juge à la sortie du champ et
+//  dit son motif sous le champ. Le refus vient de la règle de la porte
+//  (`abrechnungFehler`), jamais d'un « ungültig » nu.
+// ============================================================
+const MIN_JE_STUNDE = 60;
+
+/** Les minutes en heures lisibles — « 7 h 30 », jamais « 7.5 ». Rend `null`
+ *  quand il n'y a rien à lire : l'appelant écrit alors le mot de l'ignorance,
+ *  et non un « 0 h 00 » qui se lirait « personne n'a travaillé ». */
+function stundenWort(min) {
+  const m = minutenZahl(min == null ? null : Math.abs(min));
+  if (m == null) return null;
+  const h = Math.floor(m / MIN_JE_STUNDE);
+  const r = m % MIN_JE_STUNDE;
+  return `${h} h ${String(r).padStart(2, "0")}`;
+}
+
+/** D'où vient la proposition, dit en un mot. `null` n'est pas « zéro heure » :
+ *  c'est « le système ne sait rien de cette journée », et c'est précisément
+ *  le premier des quatre motifs du décompte. */
+const VORSCHLAG_WORT = { ist: "aus den Ist-Zeiten", plan: "aus dem Plan" };
+
+/** Le mot d'un rôle pour la pastille du regard — le LIBELLÉ, jamais
+ *  l'identifiant nu : `tt("chefin")` chercherait une clé qui n'existe pas et
+ *  rendrait « chefin » à l'écran, dans les cinq langues. */
+const ROLLE_WORT = {
+  chefin: "Geschäftsführung", teamleiter: "Teamleiter", master: "Administrator",
+};
+
+function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
+  darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen }) {
+  const d = z.doppel || null;
+  const [offen, setOffen] = useState(false);
+  const [minuten, setMinuten] = useState("");
+  const [kategorie, setKategorie] = useState("");
+  const [text, setText] = useState("");
+
+  if (!d) {
+    return <span className="ze-unbekannt" data-anker="ze-abr-ungemessen">
+      {tt("nicht gemessen")}</span>;
+  }
+  const vor = d.vorschlag;
+  const abr = d.abrechnung;
+  const abw = d.abweichung;
+  const blick = d.blick;
+  const ohneSchicht = !z.ort;
+
+  // LE REFUS SE DIT AVANT LE CLIC, ET IL DIT LAQUELLE DES CAUSES. Un bouton
+  // grisé muet est un mur (règle de la maison, 09.08).
+  const sperre = !darfAbrechnen ? refusAbrechnen
+    : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es nichts abzurechnen.")
+      : "";
+  // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
+  // pure : l'écran ne se donne pas raison à sa place.
+  const formFehler = abrechnungFehler({ kategorie, text, minuten });
+  // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
+  // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
+  // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
+  // premier « > » et ne verrait plus le `title` qui suit. Un motif qui
+  // existe mais qu'aucun banc ne voit est un motif qui disparaîtra.
+  const eigene = clean(eigeneRolle).toLowerCase();
+  const schonGesehen = !!(blick && blick.gesehen.some((x) => x.rolle === eigene));
+  const blickSperre = !darfSehen ? refusSehen
+    : schonGesehen ? tt("Von diesem Profil bereits als gesehen markiert.") : "";
+
+  const speichern = () => {
+    if (formFehler || !onAbrechnen) return;
+    onAbrechnen(z, { minuten, kategorie, text });
+    setOffen(false); setMinuten(""); setKategorie(""); setText("");
+  };
+
+  return (
+    <div className="ze-abr-box" data-anker="ze-abr">
+      <div className="ze-abr-paar">
+        <span className="ze-abr-vor" data-anker="ze-abr-vorschlag">
+          <span className="ze-abr-l">{tt("Vorschlag")}</span>
+          {stundenWort(vor.minuten) === null
+            ? <span className="ze-unbekannt" data-anker="ze-abr-ohne-vorschlag">
+              {tt("nicht erfasst")}</span>
+            : <b>{stundenWort(vor.minuten)}</b>}
+          {vor.herkunft
+            ? <span className="ze-abr-q">{tt(VORSCHLAG_WORT[vor.herkunft])}</span>
+            : null}
+        </span>
+        <span className="ze-abr-end" data-anker="ze-abr-wert">
+          <span className="ze-abr-l">{tt("Abrechnung")}</span>
+          {abr && abr.minuten != null
+            ? <b data-anker="ze-abr-minuten">{stundenWort(abr.minuten)}</b>
+            : <span className="ze-unbekannt" data-anker="ze-abr-offen">
+              {tt("noch nicht abgerechnet")}</span>}
+        </span>
+      </div>
+
+      {abw ? (
+        <div className="ze-abr-diff" data-anker="ze-abr-abweichung">
+          <span className={`wchip ${abw.minuten === 0 ? "slate" : "amber"} ze-chip`}>
+            {abw.minuten === 0 ? tt("keine Abweichung")
+              : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten)}`}
+          </span>
+          <span data-anker="ze-abr-euro">
+            {abw.euroCent == null
+              ? <span className="ze-unbekannt">{tt("unbekannt")}</span>
+              : `${abw.euroCent > 0 ? "+" : abw.euroCent < 0 ? "−" : ""} ${euro(Math.abs(abw.euroCent) / 100)}`}
+          </span>
+          {abw.vorschlagFehlt ? (
+            <span className="ze-abr-q" data-anker="ze-abr-ohne-basis">
+              {tt("Das System kannte diesen Tag nicht.")}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      {abr ? (
+        <div className="ze-abr-grund" data-anker="ze-abr-grund">
+          <span className="wchip slate ze-chip">{tt(abr.label || "Sonstiges")}</span>
+          <span className="ze-abr-text">{abr.text}</span>
+          <span className="ze-abr-q">
+            {abr.akteur ? abr.akteur : tt("unbekannt")}
+            {abr.ts ? ` · ${abr.ts.slice(0, 16).replace("T", " ")}` : ""}
+            {abr.version == null ? "" : ` · v${abr.version}`}
+          </span>
+          {abr.beleg ? (
+            <span className="ze-abr-beleg" data-anker="ze-abr-beleg">
+              {clean(abr.beleg.name) || tt("Beleg")}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* LES TROIS REGARDS. Chacun a sa pastille : vue ou en attente. Le
+          compte n'est pas un jugement, c'est un état — et il ne bloque rien. */}
+      {blick ? (
+        <div className="ze-abr-blick" data-anker="ze-abr-blick">
+          {BLICK_ROLLEN.map((r) => {
+            const g = blick.gesehen.find((x) => x.rolle === r) || null;
+            return (
+              <span key={r} className={`wchip ${g ? "green" : "slate"} ze-chip`}
+                data-anker={`ze-abr-blick-${r}`}
+                title={g ? `${g.von || tt("unbekannt")}${g.kommentar ? " · " + g.kommentar : ""}`
+                  : tt("Noch nicht angesehen")}>
+                {tt(ROLLE_WORT[r])}
+              </span>
+            );
+          })}
+          <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-gesehen"
+            disabled={!!blickSperre || laeuft} title={blickSperre}
+            onClick={() => onGesehen && onGesehen(z)}>{tt("Gesehen")}</button>
+        </div>
+      ) : null}
+
+      {offen ? (
+        <div className="ze-abr-form" data-anker="ze-abr-form">
+          <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
+            className="inp ze-inp" inputMode="numeric"
+            aria-label={tt("Abgerechnete Minuten")}
+            placeholder={tt("Minuten")}
+            pruefen={(v) => (minutenZahl(v) == null
+              ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
+            onCommit={setMinuten} />
+          <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
+            aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
+            <option value="">{tt("Kategorie wählen")}</option>
+            {ABRECHNUNG_KATEGORIEN.map((k) =>
+              <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
+          </select>
+          <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
+            className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
+            placeholder={tt("Was war vor Ort? (Pflicht)")}
+            onCommit={setText} />
+          <div className="ze-abr-tat">
+            <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
+              disabled={!!formFehler || laeuft}
+              title={formFehler ? tt(formFehler) : ""}
+              onClick={speichern}>{tt("Abrechnen")}</button>
+            <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
+              title="" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+          </div>
+        </div>
+      ) : (
+        <div className="ze-abr-tat">
+          <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-oeffnen"
+            disabled={!!sperre || laeuft} title={sperre}
+            onClick={() => setOffen(true)}>
+            {abr ? tt("Neu abrechnen") : tt("Stunden abrechnen")}
+          </button>
+          {abr ? (
+            <button type="button" className="btn-danger ze-mini" data-anker="ze-abr-zurueck"
+              disabled={!!sperre || laeuft} title={sperre}
+              onClick={() => onAbrechnungZurueck && onAbrechnungZurueck(z)}>
+              {tt("Zurücknehmen")}
+            </button>
+          ) : null}
+        </div>
+      )}
+    </div>
   );
 }
 

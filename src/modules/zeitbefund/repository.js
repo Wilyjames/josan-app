@@ -59,6 +59,11 @@ import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
+// 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
+// Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
+import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
+  abrechnungsEintraege, abweichungVon, artVon, blickStand,
+  minutenZahl } from "./abrechnung.js";
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -549,18 +554,32 @@ const _roh = {
   // Le nom dit ce que c'est : une MARQUE DE LECTURE (« als gelesen »), qui
   // date ce qui est arrivé et ne décide rien — elle ne doit donc aucun chemin
   // de retour (Gate Sweep, R5), et c'est au nom que le balayage le lit.
-  async korrekturAlsGelesen({ id, korrekturId, rolle, akteur } = {}) {
+  //
+  // 30.09.2026 · UPDATE 16, clause 222 — TROIS REGARDS, PAS UN.
+  // « sous l'oeil attentif du geschaftfuhrer , teamleiter et l admin ». Un
+  // `gesehen` unique, écrasé par le suivant, faisait passer trois lectures
+  // pour une seule : la clôture ne pouvait plus dire lequel des trois manque.
+  // La marque part donc AUSSI dans `gesehenVon[rolle]`, avec un commentaire
+  // facultatif. `gesehen` reste écrit tel quel — les lecteurs d'hier
+  // continuent de lire la dernière marque, et aucun garde ne s'affaiblit.
+  async korrekturAlsGelesen({ id, korrekturId, rolle, akteur, kommentar = "" } = {}) {
     const rFehler = gesehenFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     if (!id || !korrekturId) throw new Error(KORREKTUR_UNBEKANNT);
+    const r = clean(rolle).toLowerCase();
     let getroffen = null;
     await zusatzSchreiben(id, (alt) => {
       if (!alt) return null;
       const z = { ...alt };
       z.korrekturen = (z.korrekturen || []).map((k) => {
         if (!k || k.id !== korrekturId) return k;
-        getroffen = { ...k, gesehen: { von: clean(akteur) || null,
-          rolle: clean(rolle).toLowerCase(), ts: jetztIso() } };
+        const marke = { von: clean(akteur) || null, rolle: r, ts: jetztIso(),
+          kommentar: clean(kommentar) || null };
+        // Les regards des DEUX autres restent : `gesehenVon` s'ajoute, il ne
+        // se remplace pas (append-only, garde n°158).
+        const bisher = (k.gesehenVon && typeof k.gesehenVon === "object")
+          ? k.gesehenVon : {};
+        getroffen = { ...k, gesehen: marke, gesehenVon: { ...bisher, [r]: marke } };
         return getroffen;
       });
       return z;
@@ -570,9 +589,166 @@ const _roh = {
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: null, nachher: korrekturKategorieLabel(getroffen.kategorie),
       grund: getroffen.text || null,
-      ref: { id, korrekturId }, details: null });
+      ref: { id, korrekturId },
+      details: { art: artVon(getroffen), rolle: r,
+        kommentar: clean(kommentar) || null,
+        offen: blickStand(getroffen).offen } });
     invalidiere();
     return getroffen;
+  },
+
+  // ============================================================
+  //  ⑧ `abrechnungSetzen` — LE DÉCOMPTE DU LOHN-MANAGER (update 16,
+  //     clauses 222 et 223).
+  //
+  //  CE QU'ELLE POSE, ET CE QU'ELLE NE TOUCHE PAS. Elle ajoute UNE entrée à
+  //  la liste des corrections — la couche que la clause 226 a déjà ouverte,
+  //  jamais une seconde. La proposition du système (`state:ist`, le plan)
+  //  n'est PAS réécrite : elle est copiée dans l'entrée, telle qu'elle était
+  //  au moment du décompte, pour que l'écart reste celui que l'auteur a
+  //  expliqué même si quelqu'un saisit le relevé plus tard.
+  //
+  //  TROIS VERROUS, ET AUCUN N'EST NÉGOCIABLE (clause 223, « streng
+  //  geregelt ») :
+  //   · LE PROFIL. La garde de domaine laisse entrer six profils ; trois
+  //     seulement décomptent une paie (`abrechnungRolleFehler`). Ce contrôle
+  //     RESSERRE la garde, il ne l'élargit pas.
+  //   · LE MOTIF. Catégorie parmi les quatre, texte libre obligatoire qui dit
+  //     le fait du terrain, pièce facultative (`abrechnungFehler`).
+  //   · LE MOIS CLOS. La même serrure que les sept autres portes.
+  //
+  //  ET ELLE SE VOIT. Ligne de Verlauf avec l'écart en minutes et en euros,
+  //  cloche vers la Geschäftsführung, le Teamleiter et l'Administrator : le
+  //  regard des trois ne bloque pas la paie, il la rend visible.
+  // ============================================================
+  async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
+    beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
+    akteur, rolle } = {}) {
+    const rFehler = abrechnungRolleFehler(rolle);
+    if (rFehler) throw new Error(rFehler);
+    const aFehler = abrechnungFehler({ kategorie, text, minuten });
+    if (aFehler) throw new Error(aFehler);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    // Le motif du décompte EST le texte : la garde du mois clos le reçoit, et
+    // ne peut donc pas refuser « ohne Grund » un décompte motivé. Ce qu'elle
+    // refuse, c'est le mois lui-même — et elle le nomme.
+    const kontext = await abschlussKontext({ tag, rolle, grund: text });
+    await abschlussWachePruefen(kontext);
+    // ET LA SERRURE SE FERME PLUS FORT ICI QU'AU §5.2 — C'EST VOULU, ET DIT.
+    // `korrekturPruefen` laisse passer une correction MOTIVÉE d'un profil
+    // autorisé après la clôture : c'est juste pour une NOTE, qui n'ajoute pas
+    // d'euro. Un décompte, lui, commande la paie ; le concept de l'update 16
+    // tranche en une phrase, « un mois clos ne se corrige plus ». La garde
+    // existante n'est pas affaiblie — elle parle la première et nomme le
+    // profil ou le motif manquant ; celle-ci ferme ce qu'elle laissait.
+    if (kontext && kontext.nachMonatsabschluss)
+      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+
+    const abr = minutenZahl(minuten);
+    const vor = minutenZahl(vorschlagMinuten);
+    const satz = (typeof satzCentProStunde === "number"
+      && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
+      ? satzCentProStunde : null;
+    const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
+      satzCentProStunde: satz });
+
+    // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
+    // les entrées de décompte de cette journée, reprises comprises.
+    const S = await sGet(ZEITBEFUND_KEY, {});
+    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : [];
+    const version = abrechnungsEintraege(vorhanden).length + 1;
+
+    const eintrag = { id: rid(), art: ABRECHNUNG_ART,
+      kategorie: clean(kategorie), text: clean(text),
+      beleg: beleg || null, feld: "abrechnung",
+      minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
+      abweichungMinuten: abw ? abw.minuten : null,
+      abweichungCent: abw ? abw.euroCent : null,
+      version, akteur: clean(akteur) || null, rolle: clean(rolle) || null,
+      ts: jetztIso(), gesehen: null, gesehenVon: null, zurueckgenommen: null };
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.korrekturen = [...z.korrekturen, eintrag];
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abgerechnet",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: vor == null ? null : String(vor), nachher: String(abr),
+      grund: clean(text),
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null, abrechnungId: eintrag.id },
+      details: { kategorie: clean(kategorie),
+        label: korrekturKategorieLabel(kategorie), version,
+        abweichungMinuten: eintrag.abweichungMinuten,
+        abweichungCent: eintrag.abweichungCent,
+        vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
+        beleg: beleg ? (clean(beleg.name) || clean(beleg.id) || "Beleg") : null } });
+    // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
+    // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
+    // passé — la trace ne dépend pas du réseau.
+    for (const an of BLICK_ZIELE) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "zeitbefund_abgerechnet", prioritaet: "wichtig",
+          // L'IDENTIFIANT PORTE LE DESTINATAIRE, ET C'EST INDISPENSABLE.
+          // `sende` remplace une entrée de MÊME identifiant : trois cloches
+          // sous un seul id n'en auraient laissé qu'une, et deux des trois
+          // regards que la clause 222 nomme n'auraient jamais sonné.
+          id: `zeitbefund-abrechnung:${eintrag.id}:${an}`,
+          titel: tt("Lohn-Manager hat Stunden abgerechnet — bitte ansehen"),
+          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+        });
+      } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
+    }
+    invalidiere();
+    return eintrag;
+  },
+
+  /** Reprend un décompte : l'entrée reste (append-only), elle est MARQUÉE
+   *  reprise avec son motif, et la proposition du système redevient ce qui
+   *  commande la paie. Sans motif, la porte refuse — une reprise muette est
+   *  une disparition. Un mois clos refuse aussi : reprendre après la clôture
+   *  n'est plus corriger. */
+  async abrechnungZuruecknehmen({ id, abrechnungId, akteur, rolle, grund } = {}) {
+    if (!clean(grund)) throw new Error(RUECKNAHME_OHNE_GRUND);
+    const rFehler = abrechnungRolleFehler(rolle);
+    if (rFehler) throw new Error(rFehler);
+    if (!id || !abrechnungId) throw new Error(ABRECHNUNG_UNBEKANNT);
+    const S = await sGet(ZEITBEFUND_KEY, {});
+    const vorhanden = S[id] || null;
+    const ziel = vorhanden && Array.isArray(vorhanden.korrekturen)
+      ? vorhanden.korrekturen.find((k) => k && k.id === abrechnungId
+        && artVon(k) === ABRECHNUNG_ART && !k.zurueckgenommen)
+      : null;
+    if (!ziel) throw new Error(ABRECHNUNG_UNBEKANNT);
+    const kontext = await abschlussKontext({ tag: vorhanden.tag, rolle, grund });
+    await abschlussWachePruefen(kontext);
+    // La même serrure qu'à l'aller : reprendre un décompte change la paie
+    // autant que le poser, et un mois clos ne se corrige plus.
+    if (kontext && kontext.nachMonatsabschluss)
+      throw new Error(ABRECHNUNG_NACH_ABSCHLUSS);
+
+    let genommen = null;
+    await zusatzSchreiben(id, (alt) => {
+      if (!alt) return null;
+      const z = { ...alt };
+      z.korrekturen = (z.korrekturen || []).map((k) => {
+        if (!k || k.id !== abrechnungId) return k;
+        genommen = { ...k, zurueckgenommen: { von: clean(akteur) || null,
+          rolle: clean(rolle).toLowerCase(), ts: jetztIso(), grund: clean(grund) } };
+        return genommen;
+      });
+      return z;
+    });
+    if (!genommen) throw new Error(ABRECHNUNG_UNBEKANNT);
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abrechnung_zurueck",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: String(ziel.minuten), nachher: "—", grund: clean(grund),
+      ref: { id, abrechnungId },
+      details: { kategorie: clean(ziel.kategorie) || null, version: ziel.version } });
+    invalidiere();
+    return genommen;
   },
 
   // ============================================================
@@ -788,6 +964,10 @@ export const ABWESENHEIT_VERDREHT =
 export const ABWESENHEIT_OHNE_ART =
   "Ohne Art ist die Abwesenheit nicht einzuordnen";
 export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
+export const ABRECHNUNG_UNBEKANNT =
+  "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen";
+export const ABRECHNUNG_NACH_ABSCHLUSS =
+  "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr";
 export const RUECKNAHME_OHNE_GRUND = "Eine Rücknahme braucht einen Grund";
 export const ANTRAG_UNBEKANNT = "Diesen Abwesenheits-Eintrag des Büros gibt es nicht";
 

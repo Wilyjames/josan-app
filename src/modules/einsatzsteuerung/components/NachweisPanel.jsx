@@ -46,10 +46,10 @@ import { rollenCodeFuer } from "../../../lib/kunden.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
-  VORLAGE, VORLAGEN, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_MODI,
+  VORLAGE, VORLAGEN, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_MODI, MATERIAL_STATI,
   KOPF_FELDER, ARTIKEL_KATALOG, artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren, materialZeileNormalisieren,
-  vorlageSetzen, kopfSetzen, materialSetzen, materialEntfernen,
+  vorlageSetzen, kopfSetzen, materialSetzen, materialEntfernen, materialStatusSetzen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
   vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
@@ -134,6 +134,8 @@ export default function NachweisPanel({
   // n'avait rien a voir avec elle.
   const [fehler, setFehler] = useState("");
   const [neueZeile, setNeueZeile] = useState({ artikel: "", menge: "", von: "", bis: "", modus: "" });
+  // Wortlaut 262 : la ligne dont les statuts du jour sont dépliés (-1 : aucune).
+  const [statusOffen, setStatusOffen] = useState(-1);
 
   const lesen = nurLesen === true;
   const n = nachweisNormalisieren(nachweis) || {};
@@ -269,6 +271,7 @@ export default function NachweisPanel({
                 {material.map((m, i) => {
                   const art = artikelVon(m.artikel);
                   const st = vorschauStatusAmTag(m, datum);
+                  const gesetzt = (m.statusProTag && datum && m.statusProTag[datum]) || "";
                   const spalteId = art && vorlage
                     ? art.spalte[vorlage === VORLAGE.FSG ? VORLAGE.FWD : vorlage] : null;
                   return (
@@ -306,9 +309,35 @@ export default function NachweisPanel({
                         {/* Le STATUT se lit dans sa pastille, jamais dans un bouton
                             (charte 4B.6). Absent, il dit POURQUOI. */}
                         {st
-                          ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}>{st}</span>
+                          ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
+                              title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
                           : <span className="wchip slate" title={tt("Ohne Datum, Zeitraum und Art lässt sich der Status nicht bestimmen")}>
                             {tt("nicht bestimmbar")}</span>}
+                        {/* Wortlaut 262 (30.09) : « lorsqu on programme ces materiaux on doit
+                            pouvoir mettre le statut du materiel et cela doit ressortir dans les
+                            LN ». Le statut se POSE ici, pour le jour affiché ; posé, il prime
+                            sur la déduction ; le même chip reappuyé le retire. */}
+                        {!lesen && datum && (
+                          <button type="button" className="linkbtn nw-status-oeffnen"
+                            data-anker={"nw-material-status" + i + "-oeffnen"}
+                            aria-expanded={statusOffen === i ? "true" : "false"}
+                            title={statusOffen === i ? tt("Statuswahl schließen") : tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
+                            onClick={() => setStatusOffen(statusOffen === i ? -1 : i)}>
+                            {statusOffen === i ? tt("Statuswahl schließen") : tt("Status setzen")}</button>
+                        )}
+                        {!lesen && datum && statusOffen === i && (
+                          <div className="chips nw-status-chips" data-anker={"nw-material-status" + i}>
+                            {MATERIAL_STATI.map((s) => (
+                              <button key={s} type="button"
+                                className={"chip-pick" + (gesetzt === s ? " on" : "")}
+                                data-anker={"nw-material-status" + i + "-" + s.replace(/s+/g, "_")}
+                                aria-pressed={gesetzt === s ? "true" : "false"}
+                                title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
+                                onClick={() => nwAendern(() => materialStatusSetzen(n, i, datum, gesetzt === s ? "" : s))}>{s}</button>
+                            ))}
+                            <Erklaerung feld="status" />
+                          </div>
+                        )}
                       </td>
                       {!lesen && (
                         <td>

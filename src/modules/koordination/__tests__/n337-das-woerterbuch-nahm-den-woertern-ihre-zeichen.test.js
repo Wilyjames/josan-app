@@ -1039,7 +1039,10 @@ const PORTEURS_L209 = [
 //     le dictionnaire qui a grandi et donné au détecteur une forme fléchie
 //     qu'il n'avait pas. La valeur entre aux innocentes, et le plafond dit la
 //     mesure plutôt que de la maquiller.
-const PLAFOND = { fr: 9, tr: 16, pl: 9, ro: 11 };
+// 30.09.2026 — la digue baisse : les traductions saisies sans leurs signes
+// (unites, Cerceve, Nieprawidlowa, cofnieta, leza/dlugo, czesciowa, Data
+// invalida, Incheiati, finante, unitati, Urmatorul, parasesc) les ont retrouvés.
+const PLAFOND = { fr: 9, tr: 16, pl: 8, ro: 5 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

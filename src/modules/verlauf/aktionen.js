@@ -203,6 +203,16 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
+  // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
+  // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
+  // langues, comme tout ce que le journal montre (K-1676 ①).
+  befund_abgeschlossen: "Befund abgeschlossen",
+  befund_angelegt: "Befund angelegt",
+  befund_aufgabe_getrennt: "Aufgabe vom Befund getrennt",
+  befund_aufgabe_verknuepft: "Aufgabe mit Befund verknüpft",
+  befund_wiedereroeffnet: "Befund wieder eröffnet",
+  befund_zurueckgenommen: "Befund zurückgenommen",
   bericht_erstellt: "Bericht erstellt",
   bericht_geaendert: "Bericht geändert",
   bericht_geloescht: "Bericht gelöscht",
@@ -358,6 +368,12 @@ export const AKTION_LABEL = {
   haus_doppelt_belegt: "Haus doppelt belegt",
   fuehrerschein_gesetzt: "Führerschein hinterlegt",
   funktionen_gesetzt: "Funktionen gesetzt",
+  // 30.09.2026, W7 (Wortlaut 259) — LA CLASSIFICATION DE LA FICHE. Deux
+  // actes distincts de `funktionen_gesetzt` : celui-là écrit la FICHE du
+  // Mitarbeiter (`app:stammdaten`) et tire la Zuordnung derrière lui, avec
+  // la preuve qui l'a motivé. Le retour porte son motif obligatoire.
+  funktionen_bestaetigt: "Funktionen bestätigt",
+  funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
@@ -399,6 +415,13 @@ export const AKTION_LABEL = {
   ln_hochgeladen: "Leistungsnachweis hochgeladen",
   ln_korrigiert: "Leistungsnachweis korrigiert",
   ln_neu_zugeordnet: "Leistungsnachweis neu zugeordnet",
+  // 30.09.2026 · E3 (update 11, Wortlaut 219) — LES DEUX PORTES DU DOSSIER.
+  // La phase porte les quatre états ajoutés (`entwurf`, `rueckgabe_erhalten`,
+  // `in_korrektur`, `archiviert`) ; le journal doit les nommer AVANT qu'on
+  // les lise dans un rapport, sans quoi le repli brut (« ln phase gesetzt »)
+  // sortirait de tt() et resterait allemand pour cinq langues sur six.
+  ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
+  ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
@@ -790,6 +813,15 @@ export const AKTION_LABEL = {
   //  avec l'ancien régime et le nouveau en toutes lettres.
   // ----------------------------------------------------------
   vma_regel_geaendert: "VMA-Regel geändert",
+  // ----------------------------------------------------------
+  //  30.09.2026 · MISSION E2 (Wortlaut 219) — LE PRIX DE L'HEURE, DATÉ.
+  //  Le geste par lequel un Grundlohn, un taux fixe par fonction ou un
+  //  Funktions-Zusatz individuel change À PARTIR D'UN JOUR, et celui par
+  //  lequel on reprend cette version. `lohn/repository.js` les émet, avec
+  //  l'ancienne ligne et la nouvelle en toutes lettres.
+  // ----------------------------------------------------------
+  lohn_kondition_gesetzt: "Kondition gesetzt",
+  lohn_kondition_zurueckgenommen: "Kondition zurückgenommen",
   // La forme à espace du Nachweissatz n'avait aucun libellé : elle n'est émise
   // que par un `spur(…)`, porte que le balayage ne voit pas. Elle en a un.
   "nachweis-satz geaendert": "Nachweissatz geändert",
@@ -867,6 +899,13 @@ export const AKTION_LABEL = {
   // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
   dokumentregel_geaendert: "Dokumentregel geändert",
   unterlage_angefordert: "Unterlage angefordert",
+  // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
+  // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
+  // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
+  // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
+  unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
@@ -921,6 +960,13 @@ export const AKTION_LABEL = {
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
+  // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
+  // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
+  // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la
+  // remarque du Leistungsnachweis les lisent ; sans libellé, l'écran qui
+  // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
+  material_verbrauch_erfasst: "Verbrauch bestätigt",
+  material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
   material_verlust: "Material als verloren gemeldet",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
@@ -957,6 +1003,12 @@ export const AKTION_LABEL = {
   zeitbefund_korrigiert: "Zeitbefund korrigiert",
   zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
   zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
+  // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
+  // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
+  // REFUSE le décompte (repository.js, `ABRECHNUNG_NACH_ABSCHLUSS`). Un
+  // libellé pour un geste impossible laisserait croire qu'il arrive.
+  zeitbefund_abgerechnet: "Stunden vom Lohn-Manager abgerechnet",
+  zeitbefund_abrechnung_zurueck: "Abrechnung der Stunden zurückgenommen",
   zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
   // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
   // Zeitbefund, et les trois chemins de retour que les portes doivent.

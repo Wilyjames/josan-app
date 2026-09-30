@@ -6,7 +6,25 @@ export {
   unterkunftZahlungRepository, UNTERKUNFT_ZAHLUNG_KEY,
   unterkunftRegelnRepository, UNTERKUNFT_REGELN_KEY,
   unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER,
+  // F2, update 13 du concept (Wortlaut 219) : la décision d'Unterkunft, sa
+  // reprise et les paramètres de la clause 224.
+  unterkunftEntscheidungRepository, UNTERKUNFT_ENTSCHEIDUNG_KEY,
+  unterkunftEntscheidungRegelnRepository, UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY,
+  UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER,
 } from "./repository.js";
+// F2 — la logique pure de la décision. Elle sort par la façade pour qu'un
+// écran voisin (l'Einsatztabelle, le Wochenplan) puisse lire le MÊME calcul
+// plutôt que d'en recopier un second (la leçon du n°99).
+export {
+  ENTSCHEIDUNG_PARAMETER_STANDARD, ENTSCHEIDUNG_STAND, ENTSCHEIDUNG_WAHL,
+  PARAMETER_MARKE, VORSCHLAG_FELDER, QUELLE_STUFEN, QUELLE_LABEL, FAHRT_REGELN,
+  parameterMitStandard, parameterMarken, messwert, entfernungLesen,
+  tageInFolge, naechteRechnen, istNachtschicht, fahrtRegelStand, fahrtKosten,
+  unterkunftKosten, ersparnisRechnen, kandidatPruefen, dringlichkeit,
+  zimmerTeilenPruefen, sucheVorlage, entscheidungFuerMitarbeiter,
+  entscheidungenSortieren, entscheidungFehler, entscheidungMonat,
+  zuordnungAusEntscheidung,
+} from "./entscheidung.js";
 export {
   belegungAm, auslastungAm, maUnterkunftAm, kostenJeKopf,
   verschwendung, doppelBelegungen, unterkunftFehler, deckt,
