@@ -643,3 +643,208 @@ describe("CHAÎNE · Wortlaut 263 ② — l'écran rendu offre la correction, et
     expect(html.includes('data-anker="lnw-bearbeiten.zelle"'), "aucun champ n'est offert").toBe(false);
   });
 });
+
+// ============================================================
+//  Wortlaut 263 ③ — LE LN CONFORME S'ENVOIE : DANS L'APP, PAR WHATSAPP, ET
+//  SE TÉLÉCHARGE.
+//
+//  « ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via
+//  l app et via whassap..le Leistungsnachweis vorbereitet conforme doit
+//  egalement etre tellecharger » (Wilfrid, 30.09).
+//
+//  CE QUE CE BLOC MESURE. Les trois sorties existaient pour tous les
+//  documents du monde `lib/dokument` ; la clause demande qu'elles existent
+//  POUR LE LEISTUNGSNACHWEIS, chez l'hôte qui le rouvre, avec la Sakra parmi
+//  les destinataires. C'est donc un bloc de PREUVE, pas de pose : chaque
+//  point qu'il vérifie était déjà écrit, et il dit lequel.
+// ============================================================
+describe("CHAÎNE · Wortlaut 263 ③ — le LN conforme s'envoie dans l'app, par WhatsApp, et se télécharge", () => {
+  const rendre = (el) => renderToStaticMarkup(el)
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&#x2F;/g, "/");
+  /** La balise ENTIÈRE d'un geste : l'ordre des attributs appartient au moteur
+   *  de rendu, on ne parie pas sur la place de `disabled`. */
+  const knopf = (html, anker) =>
+    (html.match(new RegExp('<button[^>]*data-anker="' + anker.replace(".", "\\.") + '"[^>]*>')) || [""])[0];
+
+  it("l'hôte qui rouvre un LNW câble les trois sorties, et l'aperçu qui précède le téléchargement", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { join, dirname } = await import("node:path");
+    const { fileURLToPath } = await import("node:url");
+    const racine = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+    const wirt = readFileSync(join(racine, "src/modules/phasec/PhaseCSchirme.jsx"), "utf8");
+    // UN GESTE SANS FIL EST UN GESTE MORT : DokumentAnsicht ne peint un bouton
+    // que si son hôte lui passe la porte. La branche DOKUMENT les passe toutes.
+    for (const fil of [
+      "onAppSenden=", "onTeilen=", "onHerunterladen=", "onAnsehen=", "onDrucken=",
+      "empfaenger=", "darfSenden=", "onZurueckAnManager=",
+    ]) expect(wirt.includes(fil), "la branche DOKUMENT ne câble pas " + fil).toBe(true);
+  });
+
+  it("l'écran d'un LNW porte les trois sorties, chacune avec son ancre", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const leute = T.dokumentEmpfaenger(EINS(), { mitarbeiter: [
+      { id: "ma-berta", name: "Berta Muster", tel: "+49 000 0000001" },
+      { id: "ma-cem", name: "Cem Muster", tel: "" },
+    ] });
+    // La Sakra du jour est dans la liste, et son motif le dit — c'est elle que
+    // la clause nomme la première (« au Sakra ou à qui de droit »).
+    expect(leute.map((p) => p.name)).toContain("Berta Muster");
+    expect(leute.find((p) => p.name === "Berta Muster").grund).toBe("sakra");
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: dok, gabarit, darfSchreiben: true, darfSenden: true, empfaenger: leute,
+      onAppSenden: async () => ({ gesendet: 1 }),
+      onTeilen: async () => ({ art: "geteilt" }),
+      onHerunterladen: async () => ({ plan: { ueberlaeufe: [] } }),
+      onAnsehen: async () => ({ anzahl: 1, seiten: [] }),
+    }));
+    for (const a of ["dokument.app-senden", "dokument.whatsapp", "dokument.pdf", "dokument.pdf-ansehen"]) {
+      expect(html, "sortie manquante : " + a).toContain('data-anker="' + a + '"');
+    }
+    // Chaque personne à cocher porte sa prise : l'envoi se défait case par case.
+    expect(html).toContain('data-anker="dokument.empfaenger-waehlen"');
+    // Wortlaut 263 ③ — rien n'est grisé : ce LN n'a aucune obligation ouverte.
+    expect(knopf(html, "dokument.app-senden")).not.toMatch(/\bdisabled\b/);
+    expect(knopf(html, "dokument.whatsapp")).not.toMatch(/\bdisabled\b/);
+  });
+
+  it("S38 — une obligation ouverte grise l'envoi ET dit laquelle ; le téléchargement, lui, reste offert", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const mitPflicht = O.normDokument({
+      ...dok, zuErgaenzen: [{ feld: "anr", label: "Auftragsnummer", pflicht: true }],
+    });
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: mitPflicht, gabarit, darfSchreiben: true, darfSenden: true,
+      empfaenger: [{ name: "Berta Muster", an: "ma:ma-berta", tel: "", grund: "sakra", funktionen: [], schichten: 2 }],
+      onAppSenden: async () => ({ gesendet: 1 }),
+      onTeilen: async () => ({ art: "geteilt" }),
+      onHerunterladen: async () => ({ plan: { ueberlaeufe: [] } }),
+    }));
+    for (const a of ["dokument.app-senden", "dokument.whatsapp"]) {
+      const b = knopf(html, a);
+      expect(b, "la balise de " + a + " se trouve").not.toBe("");
+      expect(b, "S38 — " + a + " est grisé …").toMatch(/\bdisabled\b/);
+      expect(b, "… et son title nomme ce qui manque").toContain("Auftragsnummer");
+    }
+    // Le PDF se télécharge quand même : un manque n'empêche pas de LIRE.
+    expect(knopf(html, "dokument.pdf")).not.toMatch(/\bdisabled\b/);
+  });
+
+  it("la porte envoie vraiment : une cloche par personne, le PDF joint, et l'état passe à « gesendet »", async () => {
+    const W = welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit } = await abgelegt();
+    GLOCKE.lots.length = 0;
+    const r = await dokumentAblage.versenden(dok.id, gabarit, {
+      empfaenger: [
+        { name: "Berta Muster", an: "ma:ma-berta" },
+        { name: "Cem Muster", an: "ma:ma-cem" },
+      ],
+      von: "Frida Muster",
+    });
+    expect(r.refus, "l'envoi d'un LNW conforme n'est pas refusé").toBeUndefined();
+    expect(r.gesendet).toBe(2);
+    const lot = GLOCKE.lots.at(-1);
+    expect(lot.map((m) => m.an)).toEqual(["ma:ma-berta", "ma:ma-cem"]);
+    // LA PIÈCE VOYAGE AVEC LA CLOCHE : un avis sans PDF serait un envoi raconté.
+    for (const m of lot) expect(m.dateiId, "la cloche porte le PDF").toBeTruthy();
+    expect(lot[0].dateiId).toBe(r.dokument.ausgabe.dateiId);
+    const imLager = W.lies("state:dokumente").find((d) => d.id === dok.id);
+    expect(imLager.zustand).toBe("gesendet");
+    expect(imLager.ausgabe.dateiId, "la pièce rangée est celle qui est partie").toBe(r.dokument.ausgabe.dateiId);
+  });
+
+  it("WhatsApp : le lien porte le sujet du document, et le partage se note au document", async () => {
+    const W = welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit } = await abgelegt();
+    const { dokumentBetreff, teilenText, whatsappLink } = await import("../dokument/teilen.js");
+    const betreff = dokumentBetreff(dok, gabarit);
+    expect(betreff, "le sujet nomme le Leistungsnachweis").toBeTruthy();
+    const text = teilenText(dok, gabarit);
+    expect(text).toContain(betreff);
+    const lien = whatsappLink(text, "+49 000 0000001");
+    expect(lien.startsWith("https://wa.me/"), "le lien wa.me").toBe(true);
+    expect(decodeURIComponent(lien)).toContain(betreff);
+    // Sans pièce jointe, le message le DIT : un lien wa.me ne porte pas de
+    // fichier, et le taire tromperait le Sakra qui l'attend.
+    expect(teilenText(dok, gabarit, { mitDatei: false })).toContain("separat gesendet");
+    const g = await dokumentAblage.geteilt(dok.id, { von: "Frida Muster" });
+    expect(g.refus, "le partage se note").toBeUndefined();
+    const imLager = W.lies("state:dokumente").find((d) => d.id === dok.id);
+    expect(imLager.zustand).toBe("gesendet");
+  });
+});
+
+// ============================================================
+//  Wortlaut 263 ⑥ — LE GESTE EXPLICITE DU RECEVEUR, À L'ÉCRAN.
+//
+//  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement
+//  renvoyer par pdf au leistungsnachweis manager » (Wilfrid, 30.09).
+//
+//  La porte part DÉJÀ toute seule à la dernière signature (bloc plus haut) ;
+//  ici on mesure l'AUTRE chemin, celui du receveur qui le redemande : le
+//  bouton n'existe que pour un Leistungsnachweis dont l'hôte câble la porte,
+//  et tant que rien n'est signé il porte le motif de la porte, mot pour mot.
+// ============================================================
+describe("CHAÎNE · Wortlaut 263 ⑥ — le receveur rend le LN signé, et le bouton porte son motif", () => {
+  const rendre = (el) => renderToStaticMarkup(el)
+    .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&#x2F;/g, "/");
+  const knopf = (html) =>
+    (html.match(/<button[^>]*data-anker="dokument\.zurueck-an-manager"[^>]*>/) || [""])[0];
+
+  it("sans le fil de l'hôte, aucun bouton : un geste sans porte serait un geste mort", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const html = rendre(createElement(DokumentAnsicht, { dokument: dok, gabarit, darfSchreiben: true }));
+    expect(html.includes('data-anker="dokument.zurueck-an-manager"')).toBe(false);
+  });
+
+  it("S38 — sans signature, le bouton est grisé ET porte le refus de la porte, mot pour mot", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: dok, gabarit, darfSchreiben: true,
+      onZurueckAnManager: async () => ({ dateiId: "dokp-muster", gemeldet: 4 }),
+    }));
+    const b = knopf(html);
+    expect(b, "la balise du bouton se trouve").not.toBe("");
+    expect(b, "S38 — il est grisé …").toMatch(/\bdisabled\b/);
+    // Le motif est celui de la porte : l'écran ne réécrit pas le refus qu'il annonce.
+    expect(b, "… et il dit pourquoi").toContain(O.DOKUMENT_REFUS.ohne_unterschrift_kein_rueckweg);
+  });
+
+  it("une zone signée ouvre le geste, et le receveur n'a pas besoin d'écrire les documents", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const { dok, gabarit } = lnw(LNW_INFRAGO);
+    const signiert = O.normDokument({ ...dok, unterschriften: [
+      { zone: "sakra", name: "Berta Muster", zeit: JETZT, bild: STRICH },
+    ] });
+    // `darfSchreiben: false` : la Sakra ne porte AUCUN domaine de la
+    // Disposition. Le geste lui reste ouvert — le fait fait le droit.
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: signiert, gabarit, darfSchreiben: false,
+      onZurueckAnManager: async () => ({ dateiId: "dokp-muster", gemeldet: 4 }),
+    }));
+    const b = knopf(html);
+    expect(b, "la balise du bouton se trouve").not.toBe("");
+    expect(b, "signé : le geste est offert").not.toMatch(/\bdisabled\b/);
+    expect(b).toContain("Das unterschriebene PDF geht an die Personen zurück");
+  });
+
+  it("une Checkliste ne revient pas au Leistungsnachweis-Manager : le bouton n'est pas là", async () => {
+    const { default: DokumentAnsicht } = await import("../../modules/dateien/components/DokumentAnsicht.jsx");
+    const gab = C.checklisteGabarit(2026);
+    const chk = O.normDokument({
+      id: "chk-263", vorlage: "JOS-QM-FB-D3", felder: {}, tabellen: {},
+      unterschriften: [{ zone: "bauleiter", name: "Berta Muster", zeit: JETZT, bild: STRICH }],
+      jetzt: JETZT,
+    });
+    const html = rendre(createElement(DokumentAnsicht, {
+      dokument: chk, gabarit: gab, darfSchreiben: true,
+      onZurueckAnManager: async () => ({ dateiId: "dokp-muster", gemeldet: 4 }),
+    }));
+    expect(html.includes('data-anker="dokument.zurueck-an-manager"')).toBe(false);
+  });
+});
