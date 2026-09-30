@@ -4550,7 +4550,8 @@ function Dispo(props){
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}}
-          weeks={data.weeks} toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"} drole={drole}/>}
+          weeks={data.weeks} toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
+          kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}

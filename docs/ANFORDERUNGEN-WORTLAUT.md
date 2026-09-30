@@ -6048,3 +6048,22 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    son aller et son retour. Le temps de volant garde sa place comme raison
    de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
    le 30.09 (compter le trajet en heures payées) est donc sans objet.]
+
+« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Wilfrid, CEO)
+
+[→ (273) QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON
+   LA PROPOSITION. ① LES SEUILS sont confirmés : alerte dès 150 € de Tank
+   sur au moins 2 jours, urgence dès 400 € dans la semaine, repos signalé
+   dès 5 jours d'affilée de route aller et retour. Ils ne portent plus la
+   marque « Vorschlag » ; JOSAN peut toujours les changer par les
+   paramètres. ② LA RÈGLE DE TRAJET est le Tankgeld : kilomètres ×
+   consommation × prix du litre, avec les valeurs que le module Kraftstoff
+   utilise déjà (consommation des réglages Fuhrpark, sinon des Stammdaten ;
+   prix du litre des Stammdaten). Une seule source, aucun second calcul ; un
+   prix du litre absent reste « Regel fehlt ». ③ LA PUBLICATION DU PLANNING
+   N'EST PAS BLOQUÉE par un dossier signalé : le planning prévient, et le
+   contrôle obligatoire reste à la Freigabe, là où l'argent part (clause
+   269 ③). ④ AUCUN PLAFOND FIXE PAR NUIT : la limite de chaque dossier est
+   son prix de bascule, celui au-delà duquel l'Unterkunft coûterait plus que
+   la route ; une Unterkunft au-dessus de cette limite reste possible, pour
+   le repos par exemple, avec un motif obligatoire.]

@@ -248,6 +248,36 @@ export function naechteRechnen({ tage = 0, nachtSchicht = false,
 // ------------------------------------------------------------
 //  ③ LA RÈGLE DU TRAJET : l'une OU l'autre, jamais les deux.
 // ------------------------------------------------------------
+/** WORTLAUT 273 ② : « la règle de trajet est le Tankgeld, avec les valeurs
+ *  que le module Kraftstoff utilise déjà ». Quand les paramètres n'en disent
+ *  aucune, la règle devient le Tankgeld et ses deux nombres viennent de
+ *  Kraftstoff (consommation des réglages Fuhrpark, sinon des Stammdaten ;
+ *  prix du litre des Stammdaten). Une règle DITE dans les paramètres garde
+ *  la priorité, et un nombre absent chez Kraftstoff reste absent : un prix
+ *  du litre manquant rend encore « Regel fehlt », il ne devient pas 2 €. */
+export function regelMitKraftstoff(regeln, kraftstoff = null) {
+  const P = parameterMitStandard(regeln);
+  if (clean(P.fahrtRegel) || !kraftstoff || typeof kraftstoff !== "object") return P;
+  const zahl = (v) => (v != null && v !== "" && Number.isFinite(+v) && +v > 0 ? +v : null);
+  return { ...P, fahrtRegel: "tankgeld", regelQuelle: "kraftstoff",
+    verbrauchL100: zahl(P.verbrauchL100) ?? zahl(kraftstoff.verbrauchL100),
+    preisEurL: zahl(P.preisEurL) ?? zahl(kraftstoff.preisEurL) };
+}
+
+/** WORTLAUT 273 ④ : « aucun plafond fixe par nuit : la limite de chaque
+ *  dossier est son prix de bascule ». Le budget du séjour (ce que la route
+ *  tous les jours coûte de plus que l'aller et le retour) divisé par les
+ *  nuits. Sans budget ou sans nuit, la limite est inconnue et ne juge rien. */
+export function wirtschaftlichkeitsGrenze({ budgetEuro = null, naechte = 0, preisProNachtEuro = null } = {}) {
+  const b = Number(budgetEuro), n = Math.trunc(Number(naechte)) || 0;
+  if (budgetEuro == null || !Number.isFinite(b) || b <= 0 || n <= 0)
+    return { grenzeProNacht: null, ueber: false, bekannt: false };
+  const g = rund2(b / n);
+  const p = Number(preisProNachtEuro);
+  const mitPreis = preisProNachtEuro != null && Number.isFinite(p) && p > 0;
+  return { grenzeProNacht: g, bekannt: true, ueber: mitPreis && p > g + 0.004 };
+}
+
 /** Quelle règle s'applique, et est-elle complète ?
  *  Sans règle dite, ou avec une règle incomplète, `bereit: false` et
  *  l'écran affiche « Regel fehlt ». C'est un ÉTAT, pas un défaut. */
@@ -907,6 +937,9 @@ export function entscheidungFehler(d) {
   // lorsqu'un signal important subsiste. »
   if (clean(e.wahl) === "fahrt" && e.signalStark && !clean(e.notiz))
     return "Ein Grund ist Pflicht: das Signal (Kosten oder Ruhe) bleibt bestehen.";
+  // Wortlaut 273 ④ : au-dessus de la limite, possible (le repos), mais dit.
+  if (clean(e.wahl) === "unterkunft" && e.ueberGrenze && !clean(e.notiz))
+    return "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).";
   if (clean(e.wahl) === "unterkunft") {
     if (!clean(e.angebotName)) return "Das gewählte Angebot ist Pflicht.";
     if (!clean(e.quelle)) return "Die Quelle des Angebots ist Pflicht.";

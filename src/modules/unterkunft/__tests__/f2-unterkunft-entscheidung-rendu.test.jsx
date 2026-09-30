@@ -275,7 +275,9 @@ describe("F2 · CHAÎNE — ce que l'écran refuse, il l'explique", () => {
     // sorties anticipées de `unterkunftKosten` ne portaient pas
     // `deckelStand`, et l'écran affirmait être dans une limite qui n'existe
     // pas, pour un dossier sans prix.
-    expect(HTML).toContain("kein Deckel");
+    // WORTLAUT 273 ④ : pas de plafond fixe, la limite suit la
+    // Wirtschaftlichkeit de chaque dossier ; l'écran le dit.
+    expect(HTML).toContain("kein fester Deckel");
     expect(HTML).not.toContain("innerhalb des Deckels");
     expect(HTML).not.toContain("über dem hinterlegten Deckel");
     // Les seuils de la clause 224 portent leur marque, même repliés.

@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+  // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
+    "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "pas de plafond fixe : la limite découle de la rentabilité (Wortlaut 273)",
+    "Wirtschaftlichkeitsgrenze": "Limite de rentabilité",
+    "darüber: nur mit Grund (z. B. Ruhe)": "au-delà : seulement avec un motif (par ex. le repos)",
+    "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).": "Un motif est obligatoire : l'hébergement dépasse la limite de rentabilité (par ex. le repos).",
+    "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff": "Règle de trajet : argent carburant avec les valeurs de Kraftstoff",
+    "Verbrauch fehlt": "consommation manquante",
+    "Literpreis fehlt": "prix du litre manquant",
     "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Règle de frais de trajet manquante (paramètres) : sans elle, la liste ne calcule qu'avec les vraies demandes de carburant et la distance.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
@@ -9235,6 +9243,14 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+  // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
+    "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "no fixed cap: the limit follows from cost-effectiveness (Wortlaut 273)",
+    "Wirtschaftlichkeitsgrenze": "Cost-effectiveness limit",
+    "darüber: nur mit Grund (z. B. Ruhe)": "above it: only with a reason (e.g. rest)",
+    "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).": "A reason is required: the accommodation is above the cost-effectiveness limit (e.g. rest).",
+    "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff": "Travel rule: fuel money with the Kraftstoff values",
+    "Verbrauch fehlt": "consumption missing",
+    "Literpreis fehlt": "price per litre missing",
     "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Travel cost rule missing (parameters): without it the list only uses real fuel requests and the distance.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
@@ -18451,6 +18467,14 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+  // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
+    "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "sabit tavan yok: sınır ekonomiklikten çıkar (Wortlaut 273)",
+    "Wirtschaftlichkeitsgrenze": "Ekonomiklik sınırı",
+    "darüber: nur mit Grund (z. B. Ruhe)": "üzerinde: yalnızca gerekçeyle (ör. dinlenme)",
+    "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).": "Gerekçe zorunlu: konaklama ekonomiklik sınırının üzerinde (ör. dinlenme).",
+    "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff": "Yol kuralı: Kraftstoff değerleriyle yakıt parası",
+    "Verbrauch fehlt": "tüketim eksik",
+    "Literpreis fehlt": "litre fiyatı eksik",
     "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Yol masrafı kuralı eksik (parametreler): o olmadan liste yalnızca gerçek yakıt talepleri ve mesafeyle hesaplar.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
@@ -27667,6 +27691,14 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+  // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
+    "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "brak stałego limitu: granica wynika z opłacalności (Wortlaut 273)",
+    "Wirtschaftlichkeitsgrenze": "Granica opłacalności",
+    "darüber: nur mit Grund (z. B. Ruhe)": "powyżej: tylko z uzasadnieniem (np. odpoczynek)",
+    "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).": "Uzasadnienie jest obowiązkowe: nocleg przekracza granicę opłacalności (np. odpoczynek).",
+    "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff": "Zasada przejazdu: pieniądze na paliwo z wartościami z Kraftstoff",
+    "Verbrauch fehlt": "brak zużycia",
+    "Literpreis fehlt": "brak ceny za litr",
     "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Brak zasady kosztów przejazdu (parametry): bez niej lista liczy tylko z rzeczywistymi wnioskami o paliwo i odległością.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.
@@ -36890,6 +36922,14 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+  // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
+    "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "niciun plafon fix: limita rezultă din rentabilitate (Wortlaut 273)",
+    "Wirtschaftlichkeitsgrenze": "Limita de rentabilitate",
+    "darüber: nur mit Grund (z. B. Ruhe)": "peste: doar cu un motiv (de ex. odihnă)",
+    "Ein Grund ist Pflicht: die Unterkunft liegt über der Wirtschaftlichkeitsgrenze (z. B. Ruhe).": "Un motiv este obligatoriu: cazarea depășește limita de rentabilitate (de ex. odihnă).",
+    "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff": "Regula de drum: bani de carburant cu valorile din Kraftstoff",
+    "Verbrauch fehlt": "consum lipsă",
+    "Literpreis fehlt": "preț pe litru lipsă",
     "Fahrtkostenregel fehlt (Parameter): ohne sie rechnet die Liste nur mit echten Tank-Anfragen und der Entfernung.": "Lipsește regula costurilor de drum (parametri): fără ea, lista calculează doar cu cererile reale de carburant și distanța.",
   // 30.09.2026 · Wortlaut 271 : la mémoire des bons logements et le bilan
   // prévu contre réel du concept Unterkunft et Tankgeld.

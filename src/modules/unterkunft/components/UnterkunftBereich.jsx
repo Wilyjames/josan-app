@@ -28,6 +28,9 @@ import { istNachtschicht, tageZwischen } from "../entscheidung.js";
 // Leitstand : une seule lecture, un seul cache, aucun second magasin.
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { tankProTagAusVerlauf } from "../tankgeld.js";
+// WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
+// lit la demande de carburant (KraftstoffAnfrage).
+import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
@@ -35,8 +38,17 @@ import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
-  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
+  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
+  kraftstoffStamm = null }) {
   const [seg, setSeg] = useState("uebersicht");
+  // L'ordre de KraftstoffAnfrage : réglages Fuhrpark, sinon Stammdaten. Le
+  // prix du litre vient des Stammdaten seuls ; absent, il reste absent.
+  const einst = useVerbrauchEinstellungen();
+  const kraftstoffWerte = {
+    verbrauchL100: einst && einst.verbrauchAuto != null ? +einst.verbrauchAuto
+      : (kraftstoffStamm && kraftstoffStamm.verbrauchL100) || null,
+    preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
+  };
   // ============================================================
   //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
@@ -251,7 +263,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
           /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
              dire « près de », le Tank engagé et le plan pour le bilan. */
-          baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks} />}
+          baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks}
+          kraftstoffWerte={kraftstoffWerte} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}
