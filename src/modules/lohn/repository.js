@@ -58,6 +58,11 @@ import { abschlussRepository } from "../abschluss/repository.js";
 // Verwaltung comme tout le reste du dossier.
 import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon, sperrGrundText } from "../verwaltung/logic.js";
 import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsaetze.js";
+// 30.09.2026 · MISSION E2 (Wortlaut 219) — la règle du taux daté vit dans son
+// module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
+// `maPlanbar` pour les documents et `offeneFaelleLesen` pour la Klärung).
+import { KONDITION_ART_LABEL, konditionFehler, normKondition, konditionSchluessel,
+  konditionAm, konditionMonat } from "./konditionen.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -382,6 +387,35 @@ export const normVmaRegel = (r) => {
   return out;
 };
 
+// ============================================================
+//  30.09.2026 · MISSION E2 — LE TAUX HORAIRE A UNE DATE D'EFFET.
+//  La clé vit à côté de `state:lohnkonfig` et de `state:lohnsaetze` : même
+//  domaine de droit (« loehne »), même cloche, même journal.
+// ============================================================
+export const LOHN_KONDITIONEN_KEY = "state:lohnkonditionen";
+export const LOHN_KONDITIONEN_QK = ["lohn", "konditionen"];
+/** Le refus de droit, sous la MÊME autorité que les règles de Zuschlag et
+ *  que le régime VMA : celui qui ne tient pas les Lohnsätze ne pose pas un
+ *  taux. Un refus dit toujours pourquoi (règle de la maison, 09.08). */
+export const konditionRechtText = () =>
+  `${tt("Keine Berechtigung")} — ${tt("nur wer die Lohnsätze pflegt, ändert eine Kondition")}`;
+/** UNE VERSION, EN UNE LIGNE LISIBLE, pour le Verlauf et pour la cloche.
+ *  La MÊME phrase des deux côtés : deux formulations d'un seul fait finissent
+ *  par se contredire (leçon `vmaRegelText`). n°91 : le montant passe par
+ *  `euro()`, jamais composé à la main ; n°163 : une phrase à trous, pas un
+ *  collage de mots traduits. */
+export const konditionZeile = (k) => {
+  if (!k) return "";
+  const art = tt(KONDITION_ART_LABEL[k.art] || k.art);
+  const wo = clean(k.schluessel) ? ` ${clean(k.schluessel)}` : "";
+  const ab = tt("gültig ab {datum}").replace("{datum}", berlinDatum(k.gueltigAb));
+  return `${art}${wo}: ${euro(k.wert)} — ${ab}`;
+};
+const konditionenInvalidiere = () => {
+  try { queryClient.invalidateQueries({ queryKey: LOHN_KONDITIONEN_QK }); }
+  catch { /* hors React */ }
+};
+
 const monatZu = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
@@ -684,6 +718,131 @@ const _lohnRepositoryRoh = {
   },
 
   // ============================================================
+  //  30.09.2026 · PHASE E, MISSION E2 (Wortlaut 219, clause 232)
+  //  LA PORTE DU TAUX HORAIRE : UNE VERSION, UNE DATE D'EFFET, UN MOIS CLOS
+  //  QUI REFUSE.
+  //
+  //  CE QUI EXISTAIT. Rien. Le Grundlohn, le taux explicite par fonction et
+  //  le Funktionszusatz individuel s'écrivaient depuis l'écran
+  //  (`LohnBereich.jsx#KonditionenTab`, `setLohnSatz` l. 1594) directement
+  //  dans `sd.loehne[id][key]` par `setStammdaten` : aucun droit vérifié à la
+  //  porte, aucune date d'effet, aucune comparaison au Monatsabschluss, et
+  //  une ligne de Verlauf écrite par l'ÉCRAN seul (n°226) — donc absente dès
+  //  qu'un import ou une autre surface touche le barème.
+  //
+  //  CE QUE CETTE PORTE TIENT, ET C'EST LA CLAUSE 232 POINT PAR POINT :
+  //   ① LE DROIT — `darfLohnsaetze` (vue « loehne »), le MÊME que les règles
+  //     de Zuschlag et que le régime VMA. Le rôle qui édite les Stammdaten
+  //     sans avoir la paie ne pose pas un taux. La garde de session
+  //     (`torWache("lohn")`) s'applique en plus, comme à toute porte d'ici.
+  //   ② LE MOIS CLOS — une date d'effet posée DANS un mois déjà photographié
+  //     rouvrirait ses chiffres par la bande : refus, en nommant la sortie.
+  //     Le reste est structurel : `loehneAm` juge chaque Schicht au barème
+  //     EN VIGUEUR À SA DATE, donc les mois passés ne bougent jamais, quoi
+  //     qu'on saisisse aujourd'hui (Wortlaut 219, update 10).
+  //   ③ LA TRACE (n°158) — code neuf `lohn_kondition_gesetzt`, l'ancienne
+  //     version et la nouvelle en toutes lettres.
+  //   ④ LA CLOCHE — chefin ET Lohnbuchhaltung : c'est la porte par laquelle
+  //     le prix de l'heure change. Personne ne doit l'apprendre par le
+  //     fichier du Steuerberater.
+  //   ⑤ LE CHEMIN DE RETOUR — `konditionenZuruecknehmen`, avec motif
+  //     OBLIGATOIRE. Une version posée par erreur se reprend ; elle ne
+  //     s'efface pas (un journal est append-only, doctrine n°430).
+  //
+  //  CE QU'ELLE N'EST PAS : un second barème. `sd.loehne` reste la base ;
+  //  cette liste ne porte que les VERSIONS DATÉES, et `loehneAm` rend la base
+  //  elle-même tant qu'aucune version n'existe.
+  // ============================================================
+  /** Les versions datées, telles qu'elles sont au magasin. Lecture pure :
+   *  hors de la garde, comme les six autres lectures de ce repository — un
+   *  barème qu'on ne peut pas LIRE arrêterait tout le monde. Rend TOUJOURS un
+   *  tableau ; l'état « rien lu » est celui de l'appelant qui n'a pas appelé,
+   *  et `konditionenBefund` le distingue de « lu, aucune version ». */
+  async konditionen() {
+    const l = await sGet(LOHN_KONDITIONEN_KEY, null);
+    return Array.isArray(l) ? l : [];
+  },
+
+  async konditionenSetzen({ kondition, akteur, drole = null } = {}) {
+    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+    // ① le refus dit POURQUOI, et il le dit avec les mots de l'écran : une
+    //    seule autorité (`konditionFehler`) pour le title du bouton et pour
+    //    ce throw — les deux ne peuvent plus se contredire.
+    const fehler = konditionFehler(kondition);
+    if (fehler) throw new Error(tt(fehler));
+    const neu = normKondition(kondition);
+    // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
+    const zu = await monatZu(konditionMonat(neu.gueltigAb));
+    if (zu) throw new Error(zu);
+    const alle = await _lohnRepositoryRoh.konditionen();
+    const schluessel = konditionSchluessel(neu);
+    // ③ DOUBLE CLIC : la même version, au même jour, ne se pose pas deux
+    //    fois. La clé d'une version EST « série + jour » : deux saisies
+    //    identiques sont un seul fait, et une seconde ligne de Verlauf
+    //    raconterait un changement qui n'a pas eu lieu.
+    const alt = konditionAm(alle, schluessel, neu.gueltigAb);
+    if (alt && alt.gueltigAb === neu.gueltigAb && alt.wert === neu.wert) return alt;
+    const rec = { ...neu,
+      gesetztVon: clean(akteur) || (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung"),
+      gesetztAm: new Date().toISOString() };
+    await sSet(LOHN_KONDITIONEN_KEY, [...alle.filter((k) => k && k.id !== rec.id), rec]);
+    konditionenInvalidiere();
+    // ④ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_gesetzt",
+        akteur: rec.gesetztVon, ref: { kondition: schluessel, gueltigAb: rec.gueltigAb },
+        vorher: alt ? konditionZeile(alt) : null, nachher: konditionZeile(rec),
+        details: { mitarbeiterId: rec.mitarbeiterId, art: rec.art,
+          funktion: rec.schluessel || null, wert: rec.wert, gueltigAb: rec.gueltigAb } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    // ⑤ la cloche dit l'ANCIEN et le NOUVEAU : un taux se lit par contraste.
+    //    Son `id` est déterministe (série + jour) : reposer la même version
+    //    REMPLACE l'avis, il ne s'empile pas.
+    for (const wer of ["chefin", "lohn"]) {
+      await freigabeMelde({ an: "dispo:" + wer, typ: "lohn_kondition", prioritaet: "wichtig",
+        id: `lohn-kondition:${wer}:${schluessel}:${rec.gueltigAb}`,
+        titel: tt("Kondition geändert"),
+        text: `${alt ? konditionZeile(alt) : tt("Regel fehlt")} → ${konditionZeile(rec)}`,
+        ziel: { view: "loehne" } });
+    }
+    return rec;
+  },
+
+  /** LE CHEMIN DE RETOUR. Une version posée par erreur se REPREND : elle
+   *  reste au magasin, marquée, avec son motif et son auteur, et cesse de
+   *  payer. On n'efface pas une ligne d'argent (doctrine n°430). */
+  async konditionenZuruecknehmen({ id, grund, akteur, drole = null } = {}) {
+    if (!darfLohnsaetze(drole)) throw new Error(konditionRechtText());
+    if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
+    const alle = await _lohnRepositoryRoh.konditionen();
+    const alt = alle.find((k) => k && clean(k.id) === clean(id)) || null;
+    if (!alt) throw new Error(tt("Diese Kondition gibt es nicht"));
+    if (alt.zurueckgenommen) throw new Error(tt("Diese Kondition ist bereits zurückgenommen"));
+    const zu = await monatZu(konditionMonat(alt.gueltigAb));
+    if (zu) throw new Error(zu);
+    const wer = clean(akteur) || (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung");
+    const rec = { ...alt,
+      zurueckgenommen: { am: new Date().toISOString(), von: wer, grund: clean(grund) } };
+    await sSet(LOHN_KONDITIONEN_KEY, alle.map((k) => (k && clean(k.id) === clean(id) ? rec : k)));
+    konditionenInvalidiere();
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_zurueckgenommen",
+        akteur: wer, ref: { kondition: konditionSchluessel(alt), gueltigAb: alt.gueltigAb },
+        vorher: konditionZeile(alt), nachher: null, grund: clean(grund),
+        details: { mitarbeiterId: alt.mitarbeiterId, art: alt.art,
+          funktion: alt.schluessel || null, wert: alt.wert, gueltigAb: alt.gueltigAb } });
+    } catch { /* la trace ne défait pas une écriture déjà vraie */ }
+    for (const an of ["chefin", "lohn"]) {
+      await freigabeMelde({ an: "dispo:" + an, typ: "lohn_kondition", prioritaet: "wichtig",
+        id: `lohn-kondition-zurueck:${an}:${clean(id)}`,
+        titel: tt("Kondition zurückgenommen"),
+        text: `${konditionZeile(alt)} — ${clean(grund)}`,
+        ziel: { view: "loehne" } });
+    }
+    return rec;
+  },
+
+  // ============================================================
   //  05.09.2026 · S07 « Stundenzettel und AZK » — LE DOCUMENT OFFICIEL
   //  PARTAIT SANS TRACE ET SANS UN MOT.
   //
@@ -758,7 +917,11 @@ export const lohnRepository = seriellesRepository(LOHN_KONFIG_KEY, _lohnReposito
   // que toute la maison consulte (les verrous, la config) restent dehors :
   // un verrou qu'on ne peut pas LIRE arreterait tout le monde.
   wache: torWache("lohn", {
-    ohneWache: ["dokumentSperre", "freigaben", "freigabeSperre", "klaerungSperre", "konfig", "ohneSatzSperre"],
+    // 30.09.2026 · E2 — `konditionen` rejoint les lectures nues : le barème
+    // daté est lu par la paie, le Nachweis, l'AZK et les exports ; un barème
+    // qu'on ne peut pas LIRE arrêterait tout le monde. Les deux ÉCRITURES
+    // (`konditionenSetzen`, `konditionenZuruecknehmen`) restent gardées.
+    ohneWache: ["dokumentSperre", "freigaben", "freigabeSperre", "klaerungSperre", "konfig", "konditionen", "ohneSatzSperre"],
   }),
 });
 
