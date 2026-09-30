@@ -284,9 +284,18 @@ describe("F2 · CHAÎNE — ce que l'écran refuse, il l'explique", () => {
 
   it("⑪ l'adresse privée du salarié n'est nulle part dans le HTML rendu", () => {
     // Les fixtures ne portent aucune adresse : le contrôle est donc posé sur
-    // ce que l'écran PROMET, la phrase qu'il affiche, et sur l'absence de
-    // tout lien externe tant qu'aucun service n'est vérifié.
+    // ce que l'écran PROMET, la phrase qu'il affiche, et sur les liens.
     expect(HTML).toContain("Die Privatadresse des Mitarbeiters wird nie mitgegeben.");
-    expect(HTML, "aucun lien externe sans service vérifié").not.toContain("<a class=\"btn-ghost\" href=\"http");
+    // CONCEPT DU 30.09, §4 : Wilfrid a choisi les services, « des boutons
+    // vers Booking, Airbnb ». Un lien externe n'est donc plus interdit ; ce
+    // qui reste interdit, c'est un AUTRE domaine, et une personne dans l'URL
+    // (ni son nom, ni son adresse, ni son identifiant).
+    const hrefs = [...HTML.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+    const extern = hrefs.filter((h) => /^https?:/.test(h));
+    expect(extern.length, "les deux boutons du concept sont peints").toBeGreaterThanOrEqual(2);
+    const fremd = extern.filter((h) => !/^https:\/\/www\.(booking\.com|airbnb\.de)\//.test(h));
+    expect(fremd, "aucun domaine hors des deux services choisis").toEqual([]);
+    const mitPerson = extern.filter((h) => /P-F2-MA|p-f2-ma/.test(decodeURIComponent(h)));
+    expect(mitPerson, "aucune personne dans un lien externe").toEqual([]);
   });
 });

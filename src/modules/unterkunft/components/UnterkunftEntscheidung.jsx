@@ -345,7 +345,7 @@ export default function UnterkunftEntscheidung({
           <ul className="uke-param-liste">
             {marken.map((m) => (
               <li key={m.feld} data-anker={"unterkunft-entscheidung.parameter." + m.feld}>
-                <span className="uke-param-name">{tt(PARAM_TEXT[m.feld] || m.feld)}</span>
+                <span className="uke-param-name">{tt(PARAM_TEXT[m.feld] || TANK_PARAM_TEXT[m.feld] || m.feld)}</span>
                 <span className="uke-param-wert">
                   {m.wert == null ? tt("kein Deckel — von JOSAN festzulegen")
                     : (typeof m.wert === "boolean" ? tt(m.wert ? "ja" : "nein") : String(m.wert))}
@@ -365,7 +365,7 @@ export default function UnterkunftEntscheidung({
           return (
             <button key={o} type="button" className={"chip-pick" + (filter === o ? " on" : "")}
               aria-pressed={filter === o ? "true" : "false"}
-              data-anker={"unterkunft-entscheidung.filter." + o}
+              data-anker={"unterkunft-entscheidung.filter." + o.replace(/_/g, "-")}
               onClick={() => setFilter(o)}>
               {tt(o === "alle" ? "Alle" : ORIENTIERUNG_TEXT[o])} · {n}
             </button>
@@ -621,7 +621,8 @@ export default function UnterkunftEntscheidung({
                 {d.suche && d.suche.url
                   ? <a className="btn-ghost" href={d.suche.url} target="_blank" rel="noreferrer noopener">
                     {tt("Suche öffnen")}</a>
-                  : <span className="hint">{tt(d.suche ? d.suche.text : "Zielort unbekannt")}</span>}
+                  : (links.length ? null
+                    : <span className="hint">{tt(d.suche ? d.suche.text : "Zielort unbekannt")}</span>)}
                 <span className="hint">{tt("Die Privatadresse des Mitarbeiters wird nie mitgegeben.")}</span>
                 {links.map((l) => (
                   <a key={l.key} className="btn-ghost" href={l.url} target="_blank" rel="noreferrer noopener"
@@ -632,7 +633,7 @@ export default function UnterkunftEntscheidung({
                 <div className="uke-beduerfnisse" role="group" aria-label={tt("Bedürfnisse")}>
                   {BEDUERFNISSE.map((b) => (
                     <label key={b} className="chk">
-                      <input type="checkbox" checked={!!bed[b]}
+                      <input type="checkbox" className="uke-chk" checked={!!bed[b]}
                         onChange={() => setBeduerfnisse((x) => ({ ...x, [k]: { ...(x[k] || {}), [b]: !bed[b] } }))} />
                       {tt(b)}
                     </label>

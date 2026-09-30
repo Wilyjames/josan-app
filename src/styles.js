@@ -12536,6 +12536,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
+.uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
 .uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;font-family:var(--jf-mono);
  font-size:var(--t-mikro);background:var(--flaeche-tief);border-radius:var(--r-s);
  padding:var(--sp-2);margin:var(--sp-1) 0}
