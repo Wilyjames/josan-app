@@ -35,6 +35,8 @@ export default {
     "von der Einsatzleitung gesetzt": "posé par l Einsatzleitung",
     "aus dem Kundennamen abgeleitet": "déduit du nom du client",
     "Vorlage nach Kunde festgelegt": "Gabarit fixé par le client",
+    "aus den Kundenstammdaten": "d'après la fiche du client",
+    "Von Hand gewählt, doch der Kundenname entscheidet": "Choisi à la main, mais c'est le nom du client qui décide",
     "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "La valeur IST vient de la consommation confirmée (update 12) ; aucune n'est encore enregistrée pour ce matériel — une sortie de stock n'est pas une consommation.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
@@ -9244,6 +9246,8 @@ export default {
     "von der Einsatzleitung gesetzt": "set by the Einsatzleitung",
     "aus dem Kundennamen abgeleitet": "derived from the customer name",
     "Vorlage nach Kunde festgelegt": "Template fixed by the customer",
+    "aus den Kundenstammdaten": "from the customer master data",
+    "Von Hand gewählt, doch der Kundenname entscheidet": "Chosen by hand, but the customer name decides",
     "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "The IST value comes from the confirmed consumption (update 12); none is recorded yet for this material — a stock issue is not a consumption.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
@@ -18435,6 +18439,8 @@ export default {
     "von der Einsatzleitung gesetzt": "Einsatzleitung tarafından ayarlandı",
     "aus dem Kundennamen abgeleitet": "müşteri adından türetildi",
     "Vorlage nach Kunde festgelegt": "Şablon müşteriye göre belirlendi",
+    "aus den Kundenstammdaten": "müşteri ana verilerinden",
+    "Von Hand gewählt, doch der Kundenname entscheidet": "Elle seçildi, ancak müşteri adı karar verir",
     "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "IST değeri onaylanmış tüketimden gelir (güncelleme 12); bu malzeme için henüz kaydedilmemiştir — depo çıkışı tüketim değildir.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
@@ -27626,6 +27632,8 @@ export default {
     "von der Einsatzleitung gesetzt": "ustawiony przez Einsatzleitung",
     "aus dem Kundennamen abgeleitet": "wywnioskowany z nazwy klienta",
     "Vorlage nach Kunde festgelegt": "Szablon ustalony wg klienta",
+    "aus den Kundenstammdaten": "z danych podstawowych klienta",
+    "Von Hand gewählt, doch der Kundenname entscheidet": "Wybrane ręcznie, ale decyduje nazwa klienta",
     "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "Wartość IST pochodzi z potwierdzonego zużycia (aktualizacja 12); dla tego materiału nie zapisano jeszcze żadnego — wydanie z magazynu to nie zużycie.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
@@ -36824,6 +36832,8 @@ export default {
     "von der Einsatzleitung gesetzt": "setat de Einsatzleitung",
     "aus dem Kundennamen abgeleitet": "dedus din numele clientului",
     "Vorlage nach Kunde festgelegt": "Șablon stabilit după client",
+    "aus den Kundenstammdaten": "din datele de bază ale clientului",
+    "Von Hand gewählt, doch der Kundenname entscheidet": "Ales manual, dar numele clientului decide",
     "Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für dieses Material ist noch keiner erfasst — eine Lagerausgabe ist kein Verbrauch.": "Valoarea IST provine din consumul confirmat (actualizarea 12); pentru acest material nu este încă înregistrat niciunul — o eliberare din depozit nu este un consum.",
   // 30.09.2026 — F1, UPDATE 12 DU CONCEPT (Wortlaut 219) : le materiel qui
   // a SERVI. Sept etats separes, le mouvement `verbrauch`, la consommation
