@@ -12,7 +12,9 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
+// 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
+// (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
+import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import { lohnDateiname } from "../../../lib/export/brand.js";
 import { berechneLohnMonat } from "../logic.js";
 // n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
@@ -602,7 +604,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         deviennent de l'argent : un identifiant présenté comme
                         un nom, c'est une paie qu'on approuve sans savoir à qui
                         elle va. Le repli le DIT maintenant. */}
-                    <td className="tnum" data-lbl={tt("Datum")}>{e.datum}</td><td className="b" data-lbl={tt("Mitarbeiter")}>{m ? m.name
+                    <td className="tnum" data-lbl={tt("Datum")}>{berlinDatum(e.datum)}</td><td className="b" data-lbl={tt("Mitarbeiter")}>{m ? m.name
                       : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Std.")}>{fh(e.stunden)}</td><td data-lbl={tt("Notiz")}>{e.notiz || "—"}</td>
@@ -665,7 +667,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       <button className="edp-del" onClick={async () => {
                         const a = await frage({ gefahr: true,
                           titel: tt("Büro-Stunden in den Papierkorb legen?"),
-                          text: `${e.datum} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
+                          text: `${berlinDatum(e.datum)} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
                           details: tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr."),
                           okLabel: tt("In den Papierkorb"),
                           eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
@@ -744,7 +746,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               {korb.map((e) => {
                 const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
                 return (<div key={e.id} className="rowbtns" style={{ marginTop: 4, alignItems: "center", gap: 8 }}>
-                  <span className="fns"><b>{e.datum}</b>
+                  <span className="fns"><b>{berlinDatum(e.datum)}</b>
                     {` · ${fh(e.stunden)} h · ${m ? m.name : e.maId}`}
                     {e.loeschGrund ? ` — „${e.loeschGrund}“` : ""}
                     {e.geloeschtVon ? ` · ${e.geloeschtVon}` : ""}
