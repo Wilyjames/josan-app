@@ -37,7 +37,10 @@
 import { clean, isX, slug } from "../../lib/format.js";
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { lnwPerioden, datumDeutsch } from "../../lib/lnw.js";
-import { lnKey, mapStatus, LN_AKZEPTIERT_ST } from "./logic.js";
+// `mapStatus` n'est PAS importé ici, et c'est délibéré : le dossier a sa
+// propre lecture (`dossierStatusVonRec`, plus stricte sur `planX`). Le banc
+// UNIT, lui, importe les deux et prouve que l'ancien lecteur ne bouge pas.
+import { lnKey, LN_AKZEPTIERT_ST } from "./logic.js";
 import { boxKey } from "./management.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -417,34 +420,47 @@ function empfaengerDesDossiers(week, bi, stammdaten) {
  *  Aucun contrôle ne conclut d'une absence : « la maison ne sait pas » et
  *  « la maison sait que c'est vide » sont deux lignes différentes.
  */
+//  UNE PHRASE FIXE, UN NOMBRE À CÔTÉ. `text` ne porte JAMAIS le compte : une
+//  chaîne fabriquée à l'exécution ne peut pas être une clé de traduction :
+//  passer « 3 Tage ohne Datei … » à la fonction de traduction la ferait
+//  retomber en allemand pour cinq langues sur six (le défaut k1676, en plus
+//  discret, parce que rien ne rougit). Le compte vit dans `anzahl`, et
+//  l'écran l'écrit à côté de la phrase traduite.
 export function fehlerCheckliste({ titel, kunde, zeitraum, tage = [], muster = null } = {}) {
   const out = [];
-  if (!clean(titel)) out.push({ code: "ohne_baustelle", schwere: "sperrt",
+  if (!clean(titel)) out.push({ code: "ohne_baustelle", schwere: "sperrt", anzahl: null,
     text: "Diese Baustelle hat keinen Namen — ein Nachweis ohne Baustelle lässt sich nicht zuordnen." });
-  if (!clean(kunde)) out.push({ code: "ohne_kunde", schwere: "sperrt",
+  if (!clean(kunde)) out.push({ code: "ohne_kunde", schwere: "sperrt", anzahl: null,
     text: "Kein Kunde am Plan — ohne Empfänger geht kein Nachweis hinaus." });
-  if (!zeitraum) out.push({ code: "ohne_zeitraum", schwere: "sperrt",
+  if (!zeitraum) out.push({ code: "ohne_zeitraum", schwere: "sperrt", anzahl: null,
     text: "Kein Leistungszeitraum — ohne Datum gibt es keine Zeile (Klausel 237)." });
-  if (muster == null) out.push({ code: "muster_unbekannt", schwere: "hinweis",
+  if (muster == null) out.push({ code: "muster_unbekannt", schwere: "hinweis", anzahl: null,
     text: "Für diesen Kunden ist kein LNW-Muster hinterlegt — unbekannt, nicht leer." });
   const liste = Array.isArray(tage) ? tage : [];
   const ohneDatei = liste.filter((t) => t && t.pflichtig && !(t.dateien || []).length);
   if (ohneDatei.length) out.push({ code: "tage_ohne_datei", schwere: "hinweis",
-    text: `${ohneDatei.length} Tag(e) ohne Datei — ein Leistungsnachweis IST sein Beleg.` });
+    anzahl: ohneDatei.length,
+    text: "Tage ohne Datei — ein Leistungsnachweis IST sein Beleg." });
   const nurPlanX = liste.filter((t) => t && t.planXOhneEntscheidung);
   if (nurPlanX.length) out.push({ code: "nur_plan_haken", schwere: "hinweis",
-    text: `${nurPlanX.length} Tag(e) tragen nur den Plan-Haken — das ist eine Spur, keine Entscheidung.` });
+    anzahl: nurPlanX.length,
+    text: "Tage tragen nur den Plan-Haken — das ist eine Spur, keine Entscheidung." });
   const unbekannt = liste.filter((t) => t && !statusBekannt(t.status));
   if (unbekannt.length) out.push({ code: "status_unbekannt", schwere: "sperrt",
-    text: `${unbekannt.length} Tag(e) tragen einen Status, den diese Fassung nicht kennt — es wird nichts daraus geschlossen.` });
+    anzahl: unbekannt.length,
+    text: "Tage tragen einen Status, den diese Fassung nicht kennt — es wird nichts daraus geschlossen." });
   return out;
 }
 
-/** Le dossier peut-il partir ? Un refus DIT pourquoi, en une phrase. */
+/** Le dossier peut-il partir ? Un refus DIT pourquoi, en une phrase — et le
+ *  compte s'écrit devant la phrase, jamais dedans. */
 export function dossierDarfRaus(dossier) {
   const liste = (dossier && dossier.checkliste) || [];
   const sperren = liste.filter((c) => c && c.schwere === "sperrt");
-  if (sperren.length) return { darf: false, grund: sperren.map((s) => s.text).join(" · ") };
+  if (sperren.length) {
+    return { darf: false,
+      grund: sperren.map((s) => (s.anzahl == null ? s.text : `${s.anzahl} ${s.text}`)).join(" · ") };
+  }
   return { darf: true, grund: "" };
 }
 

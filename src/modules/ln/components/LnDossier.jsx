@@ -369,6 +369,9 @@ export default function LnDossier({
                         <span className={`lnd-chip lnd-chip-${c.schwere === "sperrt" ? "rot" : "orange"}`}>
                           {c.schwere === "sperrt" ? tt("Sperre") : tt("Hinweis")}
                         </span>
+                        {/* Le compte s'écrit À CÔTÉ de la phrase : une chaîne
+                            fabriquée ne se traduit pas. */}
+                        {c.anzahl == null ? null : <span className="lnd-mono">{" "}{c.anzahl}</span>}
                         {" "}{tt(c.text)}
                       </li>
                     ))}
