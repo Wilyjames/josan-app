@@ -4638,7 +4638,18 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .stk .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none}
 .stk .sec-h .wchip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em}
 /* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
-.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
+/* 311 . LE CHAMP RESERVE ONZE CARACTERES, MAIS LE CALQUE N EN VOIT PAS LA
+   MOITIE. Le texte de la date est pose par un calque absolu (.datum-anzeige)
+   a 12 px du bord gauche et 40 px du bord droit, les 40 laissant la place a
+   l icone du calendrier. Un plancher de 11ch sur le CHAMP laisse donc au
+   texte 11ch moins 52 px. Mesure du 01.10 sur la porte du Nachweis-Paket du
+   Datencenter, balayage au pixel : le calque deborde de 36 px a toutes les
+   largeurs de 761 a 1400, et de 29 px de 280 a 375. Un debordement CONSTANT,
+   donc ce n est pas la mise en page qui serre le champ : c est le plancher
+   qui ne compte pas ses propres retraits. Les deux nombres sont deja dans la
+   feuille, on ne fait que les additionner, et on borne a 100 % pour qu un
+   champ ne pousse jamais sa rangee hors de l ecran. */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(11ch + 52px));cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
@@ -14795,6 +14806,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .dz-leiste>label.fns>select.inp{flex:1 1 12ch;min-width:0;min-height:var(--tap)}
   .dz-tabelle .tbl select.inp.sm{width:100%;min-width:0;min-height:var(--tap)}
 }
+/* 311 . LES DEUX DATES DE LA PORTE DU NACHWEIS-PAKET. Mesure du 01.10 au
+   balayage au pixel : le calque de la date deborde de 14 et 18 px a toutes
+   les largeurs de 761 a 1400, et de 5 px de 280 a 375. Un debordement
+   CONSTANT : ce n est pas la mise en page qui serre, c est la rangee qui ne
+   laisse pas la place.
+   LE CHIFFRE, ET D OU IL VIENT. Le calque affiche  Datum waehlen  quand le
+   champ est vide, et non une date : mesure dans la porte, 89 px de texte
+   pour 75 et 71 px rendus. L invitation la plus large des six langues est le
+   FRANCAIS,  Choisir une date , mesure a 101,6 px la ou l allemand fait
+   88,8 px, soit un rapport de 1,144 ; dans la porte, le francais demande
+   donc 102 px. Plus les 52 px de retraits du calque (12 a gauche, 40 a
+   droite pour l icone), cela fait 154 px, et 160 est le cran de huit
+   au-dessus. */
+[data-anker="datencenter.nachweis-paket-tor"] .datum-feld{min-width:160px}
 /* ---- fin REDESIGN-311 · DATENCENTER ---- */
 
 /* == REDESIGN-311 · KUNDEN (reprise de la fenetre 3, 01.10.2026) ==

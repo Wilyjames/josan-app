@@ -73,7 +73,15 @@ function messen(wurzelAusdruck) {
   for (const e of [root, ...alle]) {
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) {
       const ox = getComputedStyle(e).overflowX;
-      ueber.push({ el: name(e).slice(0, 90), um: e.scrollWidth - e.clientWidth, defileur: ox === "auto" || ox === "scroll" });
+      // 01.10, fenetre 3 : le DEPASSEMENT seul ne se corrige pas. Pour poser
+      // un plancher il faut la largeur RENDUE et la largeur DEMANDEE, et le
+      // corps de la police qui les decide. Sans elles, on estime, et un seuil
+      // estime est la faute n°8 de l etalon.
+      const st = getComputedStyle(e);
+      ueber.push({ el: name(e).slice(0, 90), um: e.scrollWidth - e.clientWidth,
+        rendu: e.clientWidth, demande: e.scrollWidth, corps: st.fontSize,
+        texte: (e.textContent || "").trim().slice(0, 40),
+        defileur: ox === "auto" || ox === "scroll" });
     }
   }
   // le double defilement imbrique (etalon §4, sixieme faute) : un cadre qui
