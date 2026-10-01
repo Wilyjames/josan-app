@@ -7157,3 +7157,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    production, les journaux d'envoi), nomme la cause, et prépare la
    correction. Deux limites : un mot de passe SMTP ne se saisit jamais par la
    fenêtre, et un réglage de la production se pose par la main de Wilfrid.]
+
+« non je n ai pas acces a ces domaine la »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h17. Wilfrid n'a pas accès aux
+   domaines que la fenêtre 1 a nommés. L'expéditeur réglé dans les deux mondes
+   (« info@josyan.net », boîte et DNS chez Strato) vit donc sur un domaine
+   que JOSAN ne tient pas : personne de la maison ne peut y poser SPF, DKIM
+   ni DMARC, ni en changer le mot de passe. La correction n'est plus « réparer
+   ce domaine » mais « envoyer depuis une adresse que Wilfrid tient ». La
+   fenêtre 1 cherche laquelle, par ce qui se lit sans compte.]
