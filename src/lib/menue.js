@@ -170,7 +170,7 @@ export function menueZaehler(ansicht, file, alt) {
 export function zaehlerAnzeige(z) {
   if (z == null) return null;
   const o = typeof z === "object" ? z : { zahl: z };
-  // 01.10.2026 · Wilfrid, en production : « les notifications sur les menus
+  // 01.10.2026 · Wortlaut 294 · Wilfrid, en production : « les notifications sur les menus
   // ne fonctionnent plus », toutes les pastilles. La barre ne lit pas les
   // sources de huit modules (Plan, Dokumente, Material…) ; leur « — » gris
   // restait donc allumé EN PERMANENCE sur ces menus et sur leurs groupes, et

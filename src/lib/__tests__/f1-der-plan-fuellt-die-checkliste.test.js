@@ -192,13 +192,22 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(Z.kastenEigentumSetzen({ massnahme: "fremd" }, "massnahme", "unbekannt")).toBeNull();
   });
 
-  it("le jour qui tranche prime ; le Kasten parle pour les jours qui se taisent", () => {
-    expect(L.tagEigentum({ massnahme: "fremd", firma: "X" }, { massnahme: "josan" }))
-      .toEqual({ massnahme: "fremd", firma: "X", herkunft: "schicht" });
-    expect(L.tagEigentum(null, { massnahme: "josan" })).toEqual({ massnahme: "josan", herkunft: "kasten" });
+  // 01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+  // aller chez josan ( personal , material , leistung usw..) si c est une
+  // fremdfirma tout es pour la fremdfirma ». Le Kasten décide dès qu'il
+  // tranche, et la Maßnahme entraîne les trois autres.
+  it("le Kasten qui tranche décide ; la Maßnahme entraîne Personal, Material et Leistung", () => {
+    const J = (h) => ({ massnahme: "josan", personal: "josan", material: "josan", leistung: "josan", herkunft: h });
+    const F = (h, firma) => ({ massnahme: "fremd", personal: "fremd", material: "fremd", leistung: "fremd", herkunft: h, ...(firma ? { firma } : {}) });
+    expect(L.tagEigentum({ massnahme: "fremd", firma: "X" }, { massnahme: "josan" }),
+      "un jour importé ne bat plus le Kasten").toEqual(J("kasten"));
+    expect(L.tagEigentum(null, { massnahme: "josan" })).toEqual(J("kasten"));
     expect(L.tagEigentum({ massnahme: "unbekannt", personal: "josan" }, { massnahme: "fremd", firma: FREMDFIRMA }),
-      "un jour « unbekannt » se tait : le Kasten parle, sa firme avec lui")
-      .toEqual({ massnahme: "fremd", personal: "josan", herkunft: "kasten", firma: FREMDFIRMA });
+      "Fremdfirma : tout passe chez la Fremdfirma, sa firme avec").toEqual(F("kasten", FREMDFIRMA));
+    expect(L.tagEigentum({ massnahme: "fremd", firma: "X" }, null),
+      "le Kasten se tait : le jour importé parle, et entraîne le reste").toEqual(F("schicht", "X"));
+    expect(L.tagEigentum({ massnahme: "josan", firma: "X" }, null).firma,
+      "jamais une firme à côté de « Josan »").toBeUndefined();
     expect(L.tagEigentum(null, null), "rien ne dit rien : null, jamais un objet vide").toBeNull();
     expect(L.tagEigentum(null, { firma: FREMDFIRMA }), "une firme sans Maßnahme ne décide rien").toBeNull();
   });
@@ -213,34 +222,51 @@ describe("UNITÉ · ② Wortlaut 254 — la marque du Baustellenkasten, et « le
     expect(b.tabellen.b4.map((z) => z.nr)).toEqual(["B.4.1", "B.4.2", "B.4.3", "B.4.4"]);
   });
 
-  it("un jour décidé autrement au Schicht-Detail fait « gemischt » : le Kasten ne départage pas", () => {
+  // 01.10.2026 · Wilfrid : le menu Eigentum du Schicht-Detail « n a pas sa
+  // place ». Le Kasten décide dès qu'il tranche ; un jour importé autrement ne
+  // le contredit plus, et « gemischt » ne naît que des jours importés quand le
+  // Kasten se tait.
+  it("un jour importé autrement ne contredit plus le Kasten : le Kasten décide", () => {
     const w = woche({ kasten: { massnahme: "josan" }, tagZ: { 2: { eigentum: { massnahme: "fremd", firma: FREMDFIRMA } } } });
+    const e = entwurf([w]);
+    expect([e.auftrag, e.sektion]).toEqual([L.AUFTRAG.JOSAN, "A"]);
+    expect(e.zuErgaenzen.some((z) => z.feld === "auftrag"), "plus rien à trancher").toBe(false);
+  });
+
+  it("le Kasten se tait et les jours importés se contredisent : « gemischt », et le motif renvoie au Kasten", () => {
+    const w = woche({ tagZ: { 0: { eigentum: { massnahme: "josan" } }, 2: { eigentum: { massnahme: "fremd", firma: FREMDFIRMA } } } });
     const e = entwurf([w]);
     expect(e.auftrag).toBe(L.AUFTRAG.GEMISCHT);
     expect(e.sektion).toBeNull();
-    expect(e.zuErgaenzen.find((z) => z.feld === "auftrag").pflicht).toBe(true);
+    const m = e.zuErgaenzen.find((z) => z.feld === "auftrag");
+    expect(m.pflicht).toBe(true);
+    expect(m.grund).toContain("Baustellenkasten des Wochenplans");
+    expect(m.grund).not.toContain("Schicht-Detail");
   });
 
-  it("tous les jours décidés à l'inverse du Kasten : les jours l'emportent", () => {
+  it("le Kasten se tait : des jours importés unanimes parlent", () => {
     const fremd = { eigentum: { massnahme: "fremd", firma: FREMDFIRMA } };
-    const e = entwurf([woche({ kasten: { massnahme: "josan" }, tagZ: { 0: fremd, 1: fremd, 2: fremd } })]);
+    const e = entwurf([woche({ tagZ: { 0: fremd, 1: fremd, 2: fremd } })]);
     expect([e.auftrag, e.firma]).toEqual([L.AUFTRAG.FREMD, FREMDFIRMA]);
   });
 
   it("seuls les jours de Schicht héritent du Kasten, et chacun dit d'où vient sa marque", () => {
     // La grappe ENTIÈRE (sans A-Nummer choisie) lit les sept jours : les quatre
-    // jours sans Schicht n'ont pas d'Auftrag, ils n'héritent de rien.
+    // jours sans Schicht n'ont pas d'Auftrag, ils n'héritent de rien. Le Kasten
+    // tranche, donc les trois jours de Schicht portent « kasten », même celui
+    // qui avait sa propre marque.
     const weeks = [woche({ kasten: { massnahme: "josan" }, tagZ: { 0: { eigentum: { massnahme: "josan" } } } })];
     const b = L.postfachDerGruppe(weeks, L.checklisteGrappen({ weeks })[0], null);
-    expect(b.eigentum.tage.map((t) => [t.tag, t.herkunft])).toEqual([[0, "schicht"], [1, "kasten"], [2, "kasten"]]);
+    expect(b.eigentum.tage.map((t) => [t.tag, t.herkunft])).toEqual([[0, "kasten"], [1, "kasten"], [2, "kasten"]]);
+    expect([b.eigentum.personal, b.eigentum.material, b.eigentum.leistung]).toEqual(["josan", "josan", "josan"]);
   });
 
-  it("sans marque nulle part, le motif nomme les DEUX endroits où trancher", () => {
+  it("sans marque nulle part, le motif nomme le Baustellenkasten, seul endroit où trancher", () => {
     const e = entwurf([woche()]);
     const m = e.zuErgaenzen.find((z) => z.feld === "auftrag");
     expect(m.pflicht).toBe(true);
     expect(m.grund).toContain("Baustellenkasten des Wochenplans");
-    expect(m.grund).toContain("Schicht-Detail");
+    expect(m.grund, "le Schicht-Detail n'a plus de menu Eigentum").not.toContain("Schicht-Detail");
   });
 
   it("Betra et SiPla absentes : le motif dit où et dans quel champ les saisir", () => {
@@ -399,8 +425,8 @@ describe("CHAÎNE · les écrans rendus : la Checkliste et le panneau du Kasten"
     const { default: Checkliste } = await import("../../modules/projekte/components/Checkliste.jsx");
     const weeks = [woche()];
     const html = rendre(createElement(Checkliste, { weeks, gruppe: grappe(weeks), aktenRegister: null, dokumente: [] }));
-    expect(html).toContain("Im Baustellenkasten des Wochenplans (für die ganze Baustelle) oder im Schicht-Detail (für einen Tag)");
-    expect(html).toContain("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten oder im Schicht-Detail festgelegt ist.");
+    expect(html).toContain("Im Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist.");
+    expect(html).toContain("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.");
   });
 
   it("le panneau du Kasten : l'état dans sa pastille, trois choix, jamais « Josan » par habitude", async () => {

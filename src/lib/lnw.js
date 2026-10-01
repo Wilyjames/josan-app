@@ -624,7 +624,7 @@ export function lnwEntwurf({
       // planification. Le manque nomme donc l'endroit où il se saisit ; le
       // renvoyer au donneur d'ordre laissait la case ouverte sans dire à
       // personne quoi faire pour la fermer.
-      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Schicht-Detail eingetragen.");
+      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.");
       // AAR, Bahnstelle, Rahmenkostenstelle : « nur, wenn sie bekannt sind »
       // (repère 13). Une case facultative ne se réclame pas.
       // `Nr.` et `Bündelmaßnahme zu:` : clauses 240 et 239 — elles restent

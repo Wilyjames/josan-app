@@ -90,8 +90,8 @@ const AUFTRAG_TEXT = {
 const AUFTRAG_HINWEIS = {
   josan: "Abschnitt A wird aus dem Wochenplan ausgefüllt; Abschnitt B entfällt.",
   fremd: "Abschnitt B wird aus dem Wochenplan ausgefüllt; Abschnitt A entfällt.",
-  unbekannt: "Im Baustellenkasten des Wochenplans (für die ganze Baustelle) oder im Schicht-Detail (für einen Tag) festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist — erst dann füllt die Checkliste Abschnitt A oder B.",
-  gemischt: "An einigen Tagen dieser A-Nummer ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma — im Schicht-Detail auflösen.",
+  unbekannt: "Im Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A oder B.",
+  gemischt: "An einigen importierten Tagen dieser A-Nummer ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma. Im Baustellenkasten des Wochenplans für alle Tage festlegen.",
 };
 const STATUS_CHIP = {
   durchgefuehrt: "green", nicht_durchgefuehrt: "red",
@@ -339,7 +339,7 @@ export default function Checkliste({
         )}
         {!entwurf.sektion && (
           <div className="ckl-hinweis ckl-warn">
-            {tt("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten oder im Schicht-Detail festgelegt ist.")}
+            {tt("Abschnitt A bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.")}
           </div>
         )}
         <Kontrolltabelle titel="A.1 Leistungsumfang" zeilen={entwurf.tabellen.a1} wertLabel="Angabe" />
@@ -357,7 +357,7 @@ export default function Checkliste({
         )}
         {!entwurf.sektion && (
           <div className="ckl-hinweis ckl-warn">
-            {tt("Abschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten oder im Schicht-Detail festgelegt ist.")}
+            {tt("Abschnitt B bleibt offen, bis das Eigentum der Maßnahme im Baustellenkasten festgelegt ist.")}
           </div>
         )}
         <Kontrolltabelle titel="B.1 Leistungsumfang" zeilen={entwurf.tabellen.b1} wertLabel="Angabe" />

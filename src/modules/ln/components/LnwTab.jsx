@@ -47,6 +47,8 @@ import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
+// 01.10.2026 — la commande du Nachweis se lit dans le plan du Kasten.
+import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "../../../lib/nachweis.js";
 
 export default function LnwTab({
   data, week = null,
@@ -128,16 +130,25 @@ export default function LnwTab({
   //  n'est pas lue — `{}` dirait « lu, et rien dedans ».
   // ------------------------------------------------------------
   const ausDemPlan = useMemo(() => {
-    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null };
-    const material = [];
+    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null };
+    // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
+    // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
+    // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
+    // que le plan ne porte pas (`nachweisMaterial`), avec son statut posé.
+    const planTage = [];
+    const proKasten = [];
     const sakraProTag = {};
     const gemeldetProTag = {};
     const bemerkungProTag = {};
     for (const { kasten, week: w } of gruppenKaesten(weeks, gruppe)) {
       const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
       if (!b) continue;
-      for (const z of (b.nachweis && Array.isArray(b.nachweis.material) ? b.nachweis.material : [])) material.push(z);
+      proKasten.push(b.nachweis || null);
       const tage = Array.isArray(b.days) ? b.days : [];
+      for (let d = 0; d < tage.length; d += 1) {
+        const iso = isoDay(dayDate(w.monday, d));
+        if (iso) planTage.push({ datum: iso, mat: (Array.isArray(b.mat) ? b.mat : []).filter((m) => Number(m && m.tag != null ? m.tag : 0) === d) });
+      }
       for (let d = 0; d < tage.length; d += 1) {
         const lnw = tage[d] && tage[d].z && tage[d].z.lnw ? tage[d].z.lnw : null;
         if (!lnw) continue;
@@ -148,7 +159,30 @@ export default function LnwTab({
         if (clean(lnw.bemerkung)) bemerkungProTag[iso] = clean(lnw.bemerkung);
       }
     }
-    return { material, sakraProTag, gemeldetProTag, bemerkungProTag };
+    const plan = materialAusPlan(planTage);
+    const material = [];
+    for (const nw of (proKasten.length ? proKasten : [null])) {
+      for (const z of nachweisMaterial(nw, plan)) {
+        // Une ligne du plan vaut pour toute la grappe : elle ne s'écrit qu'une
+        // fois, même si plusieurs Kästen la portent ; son statut posé, lui,
+        // vient du Kasten qui l'a posé.
+        const k = (z.quelle === "plan" ? "plan|" : "alt|") + JSON.stringify([z.artikel, z.von, z.bis, z.menge]);
+        const i = material.findIndex((x) => x.__k === k);
+        if (i < 0) material.push({ ...z, __k: k });
+        else if (z.statusProTag) material[i] = { ...material[i], statusProTag: { ...(material[i].statusProTag || {}), ...z.statusProTag } };
+      }
+    }
+    for (const z of material) delete z.__k;
+    // Les numéros du donneur d'ordre saisis au Kasten (`block.nachweis.kopf`) :
+    // jusqu'ici l'écran ne les lisait PAS, et un numéro tapé n'arrivait jamais
+    // sur le Nachweis. Le premier Kasten qui porte un champ le donne.
+    const kopfKasten = {};
+    for (const nw of proKasten) {
+      const k = nw && nw.kopf ? nw.kopf : null;
+      if (!k) continue;
+      for (const f of KOPF_FELDER) if (f !== "anr" && !kopfKasten[f] && clean(k[f])) kopfKasten[f] = clean(k[f]);
+    }
+    return { material, sakraProTag, gemeldetProTag, bemerkungProTag, kopfKasten };
   }, [weeks, gruppe]);
 
   // La table des Personalnummern, par NOM, depuis les Stammdaten — la seule
@@ -227,14 +261,17 @@ export default function LnwTab({
   };
 
   const kopf = useMemo(() => (!gewaehlt ? {} : {
+    // 01.10.2026 — les numéros saisis au Kasten d'abord ; ce que le plan porte
+    // (A-Nummer, titre, adresse) les complète et gagne là où il parle.
+    ...(ausDemPlan.kopfKasten || {}),
+    ...(ausDemPlan.kopfKasten && ausDemPlan.kopfKasten.ort ? {} : { ort: clean(gewaehlt.addr) }),
     auftraggeber: clean(gewaehlt.kunde),
     baustelle: clean(gewaehlt.title),
-    ort: clean(gewaehlt.addr),
     anr: (gewaehlt.anrs || [])[0] || "",
     pnr: (gewaehlt.pnrs || [])[0] || "",
     sap: (gewaehlt.saps || [])[0] || "",
     shareId: (gewaehlt.shareIds || [])[0] || "",
-  }), [gewaehlt]);
+  }), [gewaehlt, ausDemPlan]);
 
   return (
     <section className="lnw-tab" aria-label={tt("LNW-Vorbereitung")} data-anker="lnw.schirm">

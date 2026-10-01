@@ -22,10 +22,15 @@
  *  indexees (`nw-material-z0`, `nw-sakra-0`, `nw-buchstabe-0`,
  *  `nw-meldung-0`…) n'y sont pas, parce qu'elles naissent avec leur ligne ;
  *  le banc les mesure a part, sur un monde qui en porte. */
+// 01.10.2026 · Wortlaut 293 — `nw-kunde-f`, `nw-vorlage-f`, `nw-material-neu`
+// et `nw-material-add` ont quitté le panneau avec leurs gestes : le Kunde, la
+// Vorlage et les numéros se saisissent au Baustellenkasten (ancres
+// `kasten-auftrag.*`), le matériel se planifie au Kasten. Le panneau les LIT
+// dans sa section `nw-kasten`.
 export const NACHWEIS_ANKER = Object.freeze([
-  "nw", "nw-kunde", "nw-kunde-f", "nw-vorlage-f", "nw-auftragnehmer",
+  "nw", "nw-kasten", "nw-kunde", "nw-auftragnehmer",
   "nw-kopf", "nw-material", "nw-material-tbl",
-  "nw-material-neu", "nw-material-add", "nw-team", "nw-team-tbl",
+  "nw-team", "nw-team-tbl",
   "nw-meldung", "nw-meldung-bem", "nw-vorschau", "nw-vorschau-tbl",
   "nw-vorschau-sakra", "nw-vorschau-bemerkung", "nw-vorschau-kopf",
   "nw-vorschau-hinweis",

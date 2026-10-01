@@ -126,6 +126,8 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 import AssistentPanel from "../modules/einsatzsteuerung/components/AssistentPanel.jsx";
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
 import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
+// 01.10.2026 · Wilfrid — Kunde, Vorlage et numéros du donneur d'ordre se saisissent au Kasten.
+import KastenAuftrag from "../modules/einsatzsteuerung/components/KastenAuftrag.jsx";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -271,7 +273,7 @@ import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
 // applique à la clé `n` du bloc compact : un Nachweis vidé s'efface, il ne
 // reste pas sur le Kasten comme un objet que personne n'a rempli.
-import { nachweisLeer } from "../lib/nachweis.js";
+import { nachweisLeer, materialAusPlan } from "../lib/nachweis.js";
 import ImportVorschau from "../modules/einsatzsteuerung/components/ImportVorschau.jsx";
 // La copie d'une consigne sur plusieurs jours pose la MÊME règle que le
 // panneau : l'alias dit d'où elle vient, parce que `hinweisSetzen` tout court
@@ -4423,6 +4425,15 @@ function Dispo(props){
             lui, est unique par construction (`go(id)`, `view===id`) : on le
             descend dans le DOM. AUCUN rendu ne change — un attribut, pas un
             style, pas un mot, aucune clef de langue. */}
+        {/* 01.10.2026 · décision 49 (clause 289), mesurée par la fenêtre 4 :
+            sans parenthèse ni mot de compteur, les deux morceaux sont vides,
+            `filter(Boolean)` rend un tableau vide et le `title` était la
+            chaîne VIDE. À 375 px cinq libellés perdent leur fin et rien ne
+            rendait le nom entier nulle part. Le nom entier est le repli du
+            `title`, et il est TOUJOURS le nom accessible : le libellé ne se
+            raccourcit pas (règle n°60), il reste entier là où on le lit.
+            (Remonté ici le 01.10 depuis le corps de la boucle : le banc
+            konf2-s02 lit le bouton à moins de 800 caractères de la boucle.) */}
         <div className="side-grp-items" id={"menue-gruppe-b-"+grp}>{items.map(([id,lbl,ic])=>{
           // ⑥ « Les libellés nomment un objet, en allemand, sans parenthèse
           //    d'explication ; l'explication vit dans l'infobulle. » Rien
@@ -4430,13 +4441,6 @@ function Dispo(props){
           const{name,klammer}=ohneKlammer(lbl);
           const z=zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
           const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
-          // 01.10.2026 · décision 49 (clause 289), mesurée par la fenêtre 4 :
-          // sans parenthèse ni mot de compteur, les deux morceaux sont vides,
-          // `filter(Boolean)` rend un tableau vide et le `title` était la
-          // chaîne VIDE. À 375 px cinq libellés perdent leur fin et rien ne
-          // rendait le nom entier nulle part. Le nom entier est le repli du
-          // `title`, et il est TOUJOURS le nom accessible : le libellé ne se
-          // raccourcit pas (règle n°60), il reste entier là où on le lit.
           return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}
             className={view===id?"on":""} title={titel||tt(name)} aria-label={tt(name)}
             onClick={()=>{if(go(id))setMenuOpen(false);}}>
@@ -8105,6 +8109,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         return<div className="k2-strip" data-anker="k2-eigentum" style={{alignItems:"flex-start"}}><span className="k2-ic">🏗</span>
           <BaustelleEigentum eigentum={b.eigentum||null} nurLesen={zu}
             onChange={zu?undefined:(eNeu)=>setKastenEigentum(bi,dEig,eNeu)}/></div>;})()}
+      {/* 01.10.2026 · Wilfrid : « Nummer der auftragsgeber , materiel der
+          baustelle , teamdes tages doivent etre prise dan le baustellekaste ».
+          Le Kunde et l'A-Nummer se LISENT dans les jours du plan ; la Vorlage
+          et les autres numéros se saisissent ici, une fois pour tous les jours,
+          et le Schicht-Detail ne les redemande plus. Même serrure que la marque
+          d'Eigentum : le premier jour actif. */}
+      {(()=>{const dA=act.length?act[0]:null;
+        const zu=nurLesen||(dA!=null&&tagGesperrt(dA));
+        const kn=b.days.map(D=>clean(D.kunde)).filter(Boolean);
+        return<div className="k2-strip" data-anker="k2-auftrag" style={{alignItems:"flex-start"}}><span className="k2-ic">🧾</span>
+          <KastenAuftrag nachweis={b.nachweis||null} nurLesen={zu}
+            planKunden={kn} planAnrs={b.days.map(D=>clean(D.anr)).filter(Boolean)}
+            kundeAkte={kn.length?(kundenStammVon(data.stammdaten)||[]).find(k=>gleicherName(k.name,kn[0]))||null:null}
+            onNachweisAendern={zu?undefined:(nNeu)=>setNachweis(bi,dA,nNeu)}/></div>;})()}
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
       <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
       {/* Material-QR ↔ Wochenplanung : matériel actuellement SORTI sur cette
@@ -9141,6 +9159,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                « offen » de S1 est donc clos par cette ligne.
                ============================================================ */
             nachweis={b.nachweis||null}
+            /* 01.10.2026 · Wilfrid — « pourquoi faire une repetion et entrer
+               les info dans le planning et encore dans le schicht details? ».
+               L'Eigentum, le matériel, le Kunde et l'A-Nummer viennent du
+               Kasten. Le matériel se lit sur TOUTES les semaines de ce
+               chantier (même titre) : une commande qui passe le dimanche
+               reste une seule commande, avec son Aufbau et son Abbau vrais. */
+            kastenEigentum={b.eigentum||null}
+            planMaterial={(()=>{const t=clean(b.titles.find(Boolean)).toLowerCase();
+              return materialAusPlan((data.weeks||[]).flatMap(w=>(w.blocks||[])
+                .filter(x=>x&&t&&clean((x.titles||[]).find(Boolean)).toLowerCase()===t)
+                .flatMap(x=>(x.days||[]).map((_,d)=>({datum:isoDay(dayDate(w.monday,d)),
+                  mat:(x.mat||[]).filter(m=>(+(m.tag??0))===d)})))));})()}
+            planKunde={clean(D.kunde)} planAnr={clean(D.anr)} planOrt={clean(b.addr)}
             datum={isoDay(dayDate(week.monday,zDetail.d))}
             wochentag={String(DAYS_S[zDetail.d]||"").toUpperCase()}
             von={splitUhrzeit(D.uhrzeit||"")[0]} bis={splitUhrzeit(D.uhrzeit||"")[1]}
