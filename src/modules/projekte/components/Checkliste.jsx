@@ -284,7 +284,7 @@ export default function Checkliste({
             {tt("Weitere Schreibweisen dieses Namens im Plan:")} {bund.namen.slice(1).join(" · ")}
           </div>
         )}
-        {/* 01.10.2026 · Wortlaut 311 — une explication, pas un fait de ce
+        {/* 01.10.2026 · Wortlaut 311 : une explication, pas un fait de ce
             chantier : elle passe derrière une ⓘ (survol, focus clavier, appui).
             Le texte reste dans le DOM, lu par le lecteur d'écran et par les
             sondes ; seul l'affichage change. */}

@@ -314,7 +314,7 @@ export default function KontrolleVorbereiten({
             </button>
           ))}
         </div>
-        {/* 01.10.2026 · Wortlaut 311 — l'explication de la portée passe
+        {/* 01.10.2026 · Wortlaut 311 : l'explication de la portée passe
             derrière une ⓘ (survol, focus, appui) ; le texte reste dans le
             paragraphe, lu par le lecteur d'écran et par les sondes. */}
         <p className="kvb-leer kvb-info" tabIndex={0} role="note" data-info={umfangHilfe}>
