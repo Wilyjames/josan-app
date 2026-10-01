@@ -476,7 +476,17 @@
     "akte.schliessen",
     "akte.dokument-oeffnen",
     "akte.checkliste-oeffnen",
-    "akte.kontrolle-vorbereiten"
+    "akte.kontrolle-vorbereiten",
+    "akte.audit-schirm",
+    "akte.audit-aktionen",
+    "akte.audit-noch-nicht",
+    "akte.audit-zeilen",
+    "akte.audit-bilanz",
+    "akte.audit-maengel",
+    "akte.audit-paket-stand",
+    "akte.audit-paket-aussage",
+    "akte.audit-probe-starten",
+    "akte.audit-paket-vorbereiten"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -548,6 +558,46 @@
      ],
      "lesen": [
       "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal."
+     ]
+    },
+    {
+     "id": "akte-r8",
+     "titel": "Lire akte.audit-schirm sans rien cliquer",
+     "gesten": [
+      "Lire akte.audit-schirm sans rien cliquer : akte.audit-noch-nicht dit que rien n'a été lu — aucune ligne verte avant un geste."
+     ],
+     "lesen": [
+      "Lire akte.audit-schirm sans rien cliquer : akte.audit-noch-nicht dit que rien n'a été lu — aucune ligne verte avant un geste."
+     ]
+    },
+    {
+     "id": "akte-r9",
+     "titel": "Cliquer akte.audit-probe-starten",
+     "gesten": [
+      "Cliquer akte.audit-probe-starten : akte.audit-zeilen porte SIX lignes, chacune avec sa pastille (gedeckt, offen, nicht bewertet) ; les points dont la source n'est pas lue par cet écran (Zeitbefund, Qualifikationen, Einweisung, Verlauf) disent « nicht bewertet » ET nomment la source manquante."
+     ],
+     "lesen": [
+      "Cliquer akte.audit-probe-starten : akte.audit-zeilen porte SIX lignes, chacune avec sa pastille (gedeckt, offen, nicht bewertet) ; les points dont la source n'est pas lue par cet écran (Zeitbefund, Qualifikationen, Einweisung, Verlauf) disent « nicht bewertet » ET nomment la source manquante."
+     ]
+    },
+    {
+     "id": "akte-r10",
+     "titel": "Lire akte.audit-maengel",
+     "gesten": [
+      "Lire akte.audit-maengel : un point OUVERT et un point NON ÉVALUÉ ne portent pas le même mot."
+     ],
+     "lesen": [
+      "Lire akte.audit-maengel : un point OUVERT et un point NON ÉVALUÉ ne portent pas le même mot."
+     ]
+    },
+    {
+     "id": "akte-r11",
+     "titel": "Cliquer akte.audit-paket-vorbereiten",
+     "gesten": [
+      "Cliquer akte.audit-paket-vorbereiten : akte.audit-paket-stand apparaît avec le nombre de pièces et de lacunes, la pastille « nicht vollständig », et akte.audit-paket-aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier descend."
+     ],
+     "lesen": [
+      "Cliquer akte.audit-paket-vorbereiten : akte.audit-paket-stand apparaît avec le nombre de pièces et de lacunes, la pastille « nicht vollständig », et akte.audit-paket-aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier descend."
      ]
     }
    ]
