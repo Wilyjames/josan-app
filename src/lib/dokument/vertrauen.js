@@ -867,15 +867,35 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
         offen: stand.papierOffen === null ? null : stand.papierOffen.map((p) => p.label),
       });
 
-  // ---- CONTRÔLE DU MANAGER ---- « Une signature complète ne déclenche ni
-  // acceptation du manager ni facturation automatique » (§3.6).
+  // ------------------------------------------------------------
+  //  CONTRÔLE DU MANAGER — « Une signature complète ne déclenche NI acceptation
+  //  du manager NI facturation automatique » (§3.6), et c'est un piège que ce
+  //  fichier est tombé dedans au premier jet.
+  //
+  //  Un Leistungsnachweis dont toutes les zones digitales sont signées passe
+  //  « unterschrieben » : c'est la seconde route de la règle ③ d'objekt.js, et
+  //  elle est juste. Lire cet état comme « accepté par le manager » aurait
+  //  rendu VERT un dossier que personne n'a encore ouvert — le faux vert que le
+  //  §3.6 interdit en toutes lettres (« Il contrôle le retour avant de
+  //  l'accepter pour la suite du traitement »).
+  //
+  //  LA DIFFÉRENCE SE LIT SUR LES FAITS, sans huitième état. La route MANUELLE
+  //  vers « unterschrieben » exige une pièce de retour déposée
+  //  (`uebergangPruefen`, refus `keine_unterschrift_ohne_rueckgabe`) : c'est un
+  //  humain qui a lu la pièce et décidé. La route de l'APP, elle, n'en a pas.
+  //  Donc : « unterschrieben » AVEC pièce, ou « archiviert » = décision du
+  //  manager ; « unterschrieben » SANS pièce = le dossier attend encore son
+  //  regard.
+  // ------------------------------------------------------------
+  const managerHatEntschieden = d.zustand === Z_ARCHIVIERT
+    || (d.zustand === Z_UNTERSCHRIEBEN && !!pieceRueck);
   const kontrolle = d.zustand === Z_ABGELEHNT
     ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
     : anfragen !== null && anfragen.length
       ? dim("kontrolle", "korrektur_angefordert", { anfragen: anfragen.map((a) => ({ art: a.art, von: a.von, am: a.am, grund: a.grund })) })
-      : d.zustand === Z_UNTERSCHRIEBEN || d.zustand === Z_ARCHIVIERT
-        ? dim("kontrolle", "angenommen", { zustand: d.zustand })
-        : (rueck || pieceRueck || d.zustand === Z_ZURUECK)
+      : managerHatEntschieden
+        ? dim("kontrolle", "angenommen", { zustand: d.zustand, nachweis: pieceRueck ? pieceRueck.dateiId : null })
+        : (rueck || pieceRueck || d.zustand === Z_ZURUECK || d.zustand === Z_UNTERSCHRIEBEN)
           ? dim("kontrolle", "zu_pruefen", { seit: (rueck && rueck.am) || (pieceRueck && pieceRueck.am) || null })
           : anfragen === null
             ? dim("kontrolle", "nicht_gemessen", null)
@@ -950,11 +970,27 @@ export function naechsteAktion(dimensionen) {
   if (D.kontrolle.lage === "angenommen") return null;
   if (D.inhalt.lage === "ersetzt") return null;
   if (D.inhalt.lage === "zu_ergaenzen") return NAECHSTE_AKTION.ERGAENZEN;
-  if (D.inhalt.lage === "entwurf") return NAECHSTE_AKTION.FREIGEBEN;
-  if (D.umlauf.lage === "zu_senden") return NAECHSTE_AKTION.SENDEN;
-  if (D.unterschriften.lage === "zone_offen") return NAECHSTE_AKTION.UNTERSCHREIBEN_LASSEN;
+  // UNE OBLIGATION MANUSCRITE OUVERTE SUR UN DIGITAL COMPLET PASSE DEVANT TOUT
+  // LE RESTE, et l'ordre inverse était un vrai défaut du premier jet : sur un
+  // FWD entièrement signé dans l'app, la prochaine action proposée était
+  // « libérer la version », parce que la dimension du contenu n'avait pas de
+  // libération rangée. Libérer un document déjà signé n'a aucun sens — ce qui
+  // reste à faire, c'est aller chercher les lignes que chaque Mitarbeiter doit
+  // signer de sa main.
   if (D.unterschriften.lage === "papier_zu_pruefen") return NAECHSTE_AKTION.PAPIER;
-  if (D.rueckgabe.lage === "teilweise_erhalten" || D.kontrolle.lage === "zu_pruefen") return NAECHSTE_AKTION.RUECKGABE_PRUEFEN;
+  // Le retour est là ou le digital est complet : c'est au manager de regarder,
+  // et ce n'est pas une acceptation (§3.6).
+  if (D.kontrolle.lage === "zu_pruefen") return NAECHSTE_AKTION.RUECKGABE_PRUEFEN;
+  if (D.inhalt.lage === "entwurf") return NAECHSTE_AKTION.FREIGEBEN;
+  // « ENVOYER » SE DÉCIDE SUR LA MARQUE DE DISTRIBUTION, pas sur le journal de
+  // circulation. `verteilt` est un champ de la version, toujours lu ; le journal
+  // peut n'avoir rien relevé (`nicht_gemessen`), et un document non relevé n'est
+  // pas pour autant un document déjà parti. Juger sur le journal aurait fait
+  // sauter l'étape de l'envoi sur toute version dont la circulation n'est pas
+  // tenue.
+  if (!D.verteilt) return NAECHSTE_AKTION.SENDEN;
+  if (D.unterschriften.lage === "zone_offen") return NAECHSTE_AKTION.UNTERSCHREIBEN_LASSEN;
+  if (D.rueckgabe.lage === "teilweise_erhalten") return NAECHSTE_AKTION.RUECKGABE_PRUEFEN;
   return NAECHSTE_AKTION.PRUEFEN;
 }
 
