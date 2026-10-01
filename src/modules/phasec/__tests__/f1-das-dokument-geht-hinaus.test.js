@@ -552,7 +552,12 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
       expect(r.art).toBe("geteilt");
       const jetzt = U.lies(DOKUMENTE).find((x) => x.id === dok.id);
       expect(jetzt.zustand, "le partage d'un profil sans « dateien » se consigne").toBe("gesendet");
-      expect(jetzt.verlauf[jetzt.verlauf.length - 1].grund).toBe("Über die Teilen-Funktion des Geräts geteilt");
+      // 01.10.2026 . décision 21-57 n°28 . Le motif nomme désormais ce que l app
+      // NE SAIT PAS : le destinataire. Il disait « über die Teilen-Funktion des
+      // Geräts geteilt », ce qui est vrai et muet sur le point qui compte. Ce
+      // cas garde la trace et sa nouvelle teneur, pas l ancienne formule.
+      expect(jetzt.verlauf[jetzt.verlauf.length - 1].grund)
+        .toBe("Über einen externen Kanal geteilt — Empfänger der App nicht bekannt");
     } finally { setVerlaufAkteur(null); }
   });
 

@@ -1240,7 +1240,15 @@ describe("CHAÎNE · §3.3 et §6.1 — une version partie ne se réécrit plus 
     expect((await getFile(v1.ausgabe.dateiId)).data.startsWith("data:application/pdf")).toBe(true);
   });
 
-  it("un téléchargement est un artefact PARTI : il note son fait et fige la version", async () => {
+  // 01.10.2026 . DÉCISION 21-57 n°22 . CE CAS DISAIT L'INVERSE, ET IL AVAIT
+  // RAISON DE LE DIRE TANT QUE LE CONCEPT FAISAIT FOI : « un téléchargement est
+  // un artefact PARTI : il note son fait et fige la version ». Wilfrid a tranché
+  // autrement, et la raison est une mesure d'usage : « un manager qui descend la
+  // feuille pour la RELIRE ne pourrait plus la corriger, et sa correction ferait
+  // une v2 pour rien. Un fichier descendu sur son propre appareil n'est pas un
+  // artefact parti. » L'assertion suit la décision, elle ne s'y ajoute pas : le
+  // FAIT reste exigé ici, c'est le FIGEMENT qui disparaît.
+  it("un téléchargement note son fait et NE fige PAS la version (décision n°22)", async () => {
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
@@ -1248,12 +1256,14 @@ describe("CHAÎNE · §3.3 et §6.1 — une version partie ne se réécrit plus 
     const r = await dokumentAblage.heruntergeladen(dok.id, { von: "Frida Muster" });
     expect(r.refus).toBeUndefined();
     const g = W.dok(dok.id);
+    // LA TRACE RESTE ENTIÈRE : le fait, sa personne, son instant, sa pièce.
     expect(g.umlauf.map((u) => u.art)).toEqual(["heruntergeladen"]);
-    expect(g.verteilt.weg).toBe("herunterladen");
-    expect(g.verteilt.dateiId).toBe(g.ausgabe.dateiId);
-    // La PREMIÈRE distribution fait foi : un envoi qui suit ne la réécrit pas.
+    expect(g.umlauf[0].dateiId).toBe(g.ausgabe.dateiId);
+    // ET LA MARQUE DE DISTRIBUTION N'EST PAS POSÉE : rien n'a quitté la maison.
+    expect(g.verteilt, "le téléchargement a posé une marque de distribution").toBeNull();
+    // C'EST UN ENVOI QUI FIGE, et le voici : la marque arrive avec `versenden`.
     await dokumentAblage.versenden(dok.id, gabarit, { empfaenger: LESER, von: "Frida Muster" });
-    expect(W.dok(dok.id).verteilt.weg, "la marque de distribution a été réécrite").toBe("herunterladen");
+    expect(W.dok(dok.id).verteilt.weg, "l'envoi doit poser la marque, lui").toBe("app");
   });
 
   it("le partage du téléphone est DEMANDÉ, jamais livré", async () => {

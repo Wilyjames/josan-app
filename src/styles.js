@@ -10784,6 +10784,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
  gap:var(--sp-2);min-width:0}
 .lnp-filter .inp{min-height:var(--tap);min-width:0}
+/* 01.10.2026 . la file des non attribues (decision 21-57 n29). Une case a
+   cocher dans une barre de filtres faite de champs : elle prend la meme
+   hauteur de touche que ses voisins, sinon elle flotte au milieu d une
+   cellule de la grille et sa cible au doigt tombe sous le minimum. */
+.lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
+.lnp-nur input{width:18px;height:18px;flex:none}
 .lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}

@@ -222,6 +222,12 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   }
   if (r.art === RECHT_ART.KUNDE) {
     const sakras = personenMitCodes(einsaetze, SAKRA_CODES);
+    // 01.10.2026 . décision n°23 — DEUX REFUS, PARCE QUE CE SONT DEUX CAUSES.
+    // « Tu n'es pas celui qui tient l'appareil » suppose qu'un autre le tient.
+    // Quand la liste est VIDE, personne ne le tient, et le refus générique
+    // envoyait chercher un collegue qui n'existe pas sur ce document. Celui-ci
+    // dit pourquoi, et dit que le papier reste ouvert.
+    if (!sakras.length) return refus("kein_sakra_auf_den_schichten", { zone: zone.id, codes: SAKRA_CODES.slice() });
     if (!sakras.some((n) => gleicherName(n, name))) return refus("nicht_zustaendig", { zone: zone.id, personen: sakras });
     return txt(kundenName) ? null : refus("kunde_ohne_name", { zone: zone.id });
   }

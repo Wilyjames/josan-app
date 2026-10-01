@@ -216,6 +216,10 @@ export const AKTION_LABEL = {
   // (règle n°158).
   dokumentregister_saat: "Dokumentregister-Saat gelaufen",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
+  // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
+  // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la
+  // liste courante doit la trouver sous son nom, pas sous un libellé générique.
+  ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
