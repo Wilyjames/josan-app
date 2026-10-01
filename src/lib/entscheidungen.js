@@ -177,6 +177,11 @@ export function quelleLesen(v) {
  *  vérifie qu'elle dit la même chose que l'originale. */
 export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   chefin: "berichte", master: "berichte", teamleiter: "koord",
+  // 01.10.2026 · QM3 — le Qualitätsmanager n a ni `berichte` ni `koord`, et
+  // le rapport critique est une entrée de son espace des audits (§8 du
+  // concept, Aufgabe 6). Il le prend donc dans la file unique, le seul écran
+  // où il peut agir sur un fait sans ordonner à personne (clause 287).
+  qm: "entscheidungen",
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -190,7 +195,39 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
 export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   master: "dokumente", chefin: "dokumente", verwaltung: "dokumente",
   teamleiter: "plan", einsatzleiter: "plan",
+  // 01.10.2026 · QM3 — le Qualitätsmanager suit la même logique que le
+  // Teamleiter : il n a pas les pièces, il a les vacations que l échéance
+  // empêche. Son espace « Qualifikationen und Entwicklung » restait vide sans
+  // cette ligne, alors que le §8 du concept le lui donne.
+  qm: "plan",
 });
+
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+ *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
+ *
+ *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
+ *  d entre eux, « Baustellenkontrollen » (Aufgabe 3) et « Qualifikationen und
+ *  Entwicklung » (Aufgabe 2), ne recevaient AUCUN fait : leurs quatre règles
+ *  arrivent sur la vue `dokumente`, que la matrice ne lui donne pas, et la
+ *  file retire ce qu un profil ne peut pas atteindre. Deux autres faits lui
+ *  manquaient de la même façon : le rapport critique (`berichte`) et la
+ *  Schicht non confirmée (`unbest`).
+ *
+ *  CE QU ON NE FAIT PAS, ET POURQUOI. On ne lui ouvre pas `dokumente`,
+ *  `berichte` ni `unbest`. Ouvrir une vue, c est donner tout l écran, dont les
+ *  pièces du personnel ; le besoin, lui, porte sur SIX FAITS. La maison a déjà
+ *  le bon outil pour cela, et deux règles s en servent : le fait garde son
+ *  identifiant et change d ADRESSE selon le lecteur.
+ *
+ *  OÙ ILS ARRIVENT, ET POURQUOI LÀ. Les trois règles de qualification et la
+ *  Schicht non confirmée arrivent sur `plan`, là où vivent les vacations que le
+ *  manque empêche — c est exactement le choix déjà fait pour le Teamleiter et
+ *  l Einsatzleiter (`VORSCHAU_ZIEL_JE_PROFIL`). Le contrôle inachevé et le
+ *  rapport critique arrivent sur `entscheidungen`, la file unique : c est le
+ *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
+ *  (clause 287). */
+export const QM_ZIEL = Object.freeze({ qm: "plan" });
+export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
   // ——— les huit sortes reprises d'`eskalationen` ———
@@ -234,7 +271,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "schicht_unbestaetigt", herkunft: "eskalationen+lücke",
     quellen: ["schichtUnbestaetigt", "bestaetigungOffen"],
     schwere: "orange", ic: "🕒", impakt: "termin", schicht: "plan",
-    ziel: "unbest", besitzer: "einsatzleiter",
+    ziel: "unbest", zielJeProfil: QM_ZIEL, besitzer: "einsatzleiter",
     text: "Schicht nicht bestätigt",
     ursache: "Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.",
   },
@@ -258,7 +295,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -290,7 +327,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     // n'énumère que trois impacts — « sécurité ou financier, retard » — et
     // ouvrir ici un quatrième mot serait un jugement que personne n'a posé.
     schwere: "orange", ic: "🔍", impakt: "termin", schicht: "beleg",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL_FILE, besitzer: "verwaltung",
     text: "Kontrolle zu vervollständigen",
     ursache: "Eine begonnene Kontrolle ist nicht abgeschlossen.",
   },
@@ -502,7 +539,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },

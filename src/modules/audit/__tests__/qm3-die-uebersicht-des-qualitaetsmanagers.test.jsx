@@ -38,7 +38,8 @@ import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import QmUebersicht from "../components/QmUebersicht.jsx";
 import { qmLage, QM_RAEUME, qmUngeordneteRegeln } from "../qmLage.js";
-import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
+import { ENTSCHEIDUNG_REGELN, zielFuer } from "../../../lib/entscheidungen.js";
+import { ansichtenVon } from "../../../lib/roles.js";
 
 const JETZT = "2026-10-01T08:00:00.000Z";
 
@@ -127,35 +128,64 @@ describe("④ un inconnu ne se déguise pas en zéro", () => {
 });
 
 // ------------------------------------------------------------
-//  ⑧ CE QUE LA MESURE A TROUVÉ EN CHEMIN, ET QUI N'EST PAS À MOI À TRANCHER.
+//  ⑧ CE QUE LA MESURE A TROUVÉ EN CHEMIN, ET CE QUI L'A FERMÉ.
 //
-//  Pour le profil `qm`, la file retire TOUTES les règles de deux de ses six
-//  espaces : « Baustellenkontrollen » (`kontrolle_offen`) et
+//  Le 01.10, pour le profil `qm`, la file retirait TOUTES les règles de deux
+//  de ses six espaces : « Baustellenkontrollen » (`kontrolle_offen`) et
 //  « Qualifikationen » (`ma_nicht_planbar`, `nachweis_laeuft_ab`,
-//  `pflicht_vor_einsatz`) arrivent sur la vue `dokumente`, qui n'est pas dans
-//  sa liste. Ce sont pourtant les Aufgaben 2 et 3 du §8 du concept.
+//  `pflicht_vor_einsatz`) arrivaient sur la vue `dokumente`, qui n'est pas
+//  dans sa liste. Deux autres faits lui manquaient pareillement, le rapport
+//  critique (`berichte`) et la Schicht non confirmée (`unbest`). Ce sont
+//  pourtant les Aufgaben 2, 3 et 6 du §8 du concept.
 //
-//  CE BANC NE DEMANDE PAS QU'ON LUI OUVRE LA VUE : qui a le droit est une
-//  décision de Wilfrid. Il demande seulement que l'écran ne fasse pas passer
-//  une porte fermée pour une journée calme. Le jour où la vue sera ouverte,
-//  `ohneQuelle` tombera tout seul et ce point suivra, sans retouche.
+//  LA RÉPONSE N'A PAS ÉTÉ DE LUI OUVRIR TROIS ÉCRANS. La clause 287 dit où
+//  elle est : « leur `ziel` est pris dans SA LISTE DE VUES ». Les six faits
+//  changent donc d'ADRESSE pour lui seul, par `zielJeProfil`, et gardent leur
+//  identifiant : les quatre qui tiennent à une vacation arrivent sur `plan`,
+//  comme pour le Teamleiter, les deux autres sur la file unique.
+//
+//  CE POINT GARDE LES DEUX SENS. Aucun espace du concept n'est hors de
+//  portée, et le mécanisme qui saurait le DIRE reste vérifié sur un profil
+//  construit pour cela — sans quoi on ne saurait pas si l'écran se tait
+//  parce que tout va bien ou parce qu'il ne sait plus parler.
 // ------------------------------------------------------------
-describe("⑧ un espace hors de portée se nomme, il ne se tait pas", () => {
-  it("les espaces sans aucune source visible par le profil sont nommés", () => {
+describe("⑧ aucun espace du concept ne reste hors de portée du Qualitätsmanager", () => {
+  it("les six espaces reçoivent au moins une règle que sa file peut lui montrer", () => {
     const l = qmLage(welt(), { profil: "qm" });
     const hors = l.raeume.filter((r) => r.ohneQuelle).map((r) => r.code);
-    expect(hors, "aucun espace hors de portée : la mesure du 01.10 disait le contraire")
-      .toContain("kontrollen");
-    expect(hors).toContain("qualifikationen");
+    expect(hors, `espace(s) sans aucune source visible : ${hors.join(", ")}`).toEqual([]);
   });
 
-  it("TÉMOIN POSITIF — un profil qui VOIT ces règles n'a aucun espace hors de portée", () => {
-    const l = qmLage(welt(), { profil: "master" });
-    expect(l.raeume.filter((r) => r.ohneQuelle).map((r) => r.code)).toEqual([]);
+  it("chaque règle de ses espaces arrive sur une vue que la matrice lui donne", () => {
+    const vues = new Set(ansichtenVon("qm"));
+    const perdues = [];
+    for (const r of QM_RAEUME)
+      for (const regel of r.regeln) {
+        const z = zielFuer(regel, "qm");
+        if (!vues.has(z)) perdues.push(`${regel} → ${z}`);
+      }
+    expect(perdues, `règle(s) hors de sa portée : ${perdues.join(", ")}`).toEqual([]);
   });
 
-  it("l'écran le dit avec ses mots, et pas avec ceux du calme", () => {
-    const html = rendern(welt());
+  it("le fait garde son IDENTIFIANT : c'est une adresse qui change, pas un second fait", () => {
+    // Le « ziel » d'une règle diffère entre deux profils ; l'identifiant du
+    // fait, lui, est le même, sans quoi deux personnes travailleraient sur
+    // deux dossiers pour un seul problème.
+    expect(zielFuer("ma_nicht_planbar", "qm")).toBe("plan");
+    expect(zielFuer("ma_nicht_planbar", "verwaltung")).toBe("dokumente");
+    expect(zielFuer("kontrolle_offen", "qm")).toBe("entscheidungen");
+    expect(zielFuer("kontrolle_offen", "verwaltung")).toBe("dokumente");
+  });
+
+  it("LE MÉCANISME SAIT ENCORE PARLER : un profil sans ces vues le fait dire à l'écran", () => {
+    // Témoin construit : `lohn` n'a ni `plan`, ni `material`, ni `unterkunft`,
+    // ni `ln`. Si l'écran ne nommait plus un espace hors de portée, ce point
+    // le dirait, et le point d'au-dessus deviendrait un vert sans valeur.
+    const l = qmLage(welt(), { profil: "lohn" });
+    expect(l.raeume.some((r) => r.ohneQuelle),
+      "aucun espace hors de portée même pour un profil qui n'a aucune de ces vues").toBe(true);
+    const html = renderToStaticMarkup(
+      <QmUebersicht welt={welt()} profil="lohn" onGehZu={() => {}} />);
     expect(html).toContain('data-anker="qm.raum.ohne-quelle"');
   });
 });

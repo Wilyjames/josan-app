@@ -177,10 +177,12 @@ export const KOMPASS_HEIMAT = Object.freeze({
   // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
   //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
   //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul
-  //  profil chargé de faits que cette table ne nommait pas. Sa tête de liste
-  //  est son Übersicht, celle que `DROLE_START` lui donne : les deux tables
-  //  disent la même vue, et le banc vérifie qu'elles ne se contredisent pas.
-  qm: "qmcockpit",
+  //  profil chargé de faits que cette table ne nommait pas.
+  //  SA VUE EST CELLE DE LA CLAUSE 287, ET PAS CELLE QUE J'AVAIS CHOISIE. Le
+  //  Kompass se pose sur l'écran par lequel le profil ENTRE, et cet écran est
+  //  le Baustellen-Postfach, tranché par la clause et par le §18 du concept.
+  //  Les deux tables disent donc la même vue, et le banc le vérifie.
+  qm: "postfach",
 });
 
 // ------------------------------------------------------------

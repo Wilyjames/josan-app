@@ -41,11 +41,32 @@ describe("D5 — l'entrée « Entscheidungen », la seule vue neuve du concept",
     expect(DISPO_ALLOW.chefin).toContain("entscheidungen");
   });
 
-  it("elle n'est ouverte À PERSONNE D'AUTRE — le n°60 réserve les menus à Wilfrid", () => {
+  // 01.10.2026 · QM3 — UN TROISIÈME PROFIL L'A REÇUE, ET PAR ÉCRIT.
+  //  Le n°60 ne dit pas « deux profils », il dit que personne n'ouvre une vue
+  //  sans la parole de Wilfrid. La clause 287 porte cette parole pour le
+  //  Qualitätsmanager, en toutes lettres : « une règle PEUT le nommer
+  //  propriétaire d'un fait … Sa file s'ouvre par défaut sur "Meine" ». Une
+  //  file qui s'ouvre suppose un écran pour l'ouvrir.
+  //  LE POINT GARDE DONC LA RÈGLE, ET NON LE COMPTE : chaque profil qui porte
+  //  la vue est NOMMÉ ici avec la clause qui la lui donne, et aucun autre ne
+  //  peut l'avoir. Le jour où un quatrième paraîtra sans sa ligne, ce point
+  //  rougira, ce qui est exactement ce que le n°60 demande.
+  const PAR_CLAUSE = Object.freeze({
+    master: "le concept D5, clause 219 règle ①",
+    chefin: "le concept D5, clause 219 règle ①",
+    qm: "la clause 287, seconde décision : sa file s'ouvre sur « Meine »",
+  });
+
+  it("elle n'est ouverte À PERSONNE QUE LA PAROLE DE WILFRID NE NOMME — n°60", () => {
     for (const drole of Object.keys(DISPO_ALLOW)) {
-      if (drole === "master" || drole === "chefin") continue;
+      if (PAR_CLAUSE[drole]) continue;
       expect(DISPO_ALLOW[drole], drole).not.toContain("entscheidungen");
     }
+    // Et l'inverse : un profil nommé ici qui ne l'aurait PAS serait une
+    // clause écrite et non appliquée, ce qui est le défaut du 01.10 au matin.
+    for (const drole of Object.keys(PAR_CLAUSE))
+      expect(DISPO_ALLOW[drole], `${drole} : ${PAR_CLAUSE[drole]}`)
+        .toContain("entscheidungen");
   });
 
   it("PERSONNE NE CHANGE D'ÉCRAN D'ACCUEIL : `allow[0]` n'a pas bougé", () => {

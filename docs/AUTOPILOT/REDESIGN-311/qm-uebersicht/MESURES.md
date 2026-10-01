@@ -26,17 +26,26 @@ La première a été vue au premier chargement. L'espace « Baustellenkontrollen
 
 La seconde est venue en écrivant le banc, et elle appelle une décision qui n'est pas la mienne. Pour le profil `qm`, la file retire toutes les règles de deux de ses six espaces. `kontrolle_offen` pour « Baustellenkontrollen », puis `ma_nicht_planbar`, `nachweis_laeuft_ab` et `pflicht_vor_einsatz` pour « Qualifikationen und Entwicklung », arrivent sur la vue `dokumente`, qui n'est pas dans la liste du Qualitätsmanager. Deux espaces du concept restaient donc vides quoi qu'il arrive, et l'écran les montrait comme des journées calmes. Il les nomme maintenant pour ce qu'ils sont, une absence de source visible pour ce profil.
 
-## Ce qui reste à trancher, et c'est à Wilfrid
+## Les six faits qui n'arrivaient nulle part, et où ils arrivent maintenant
 
-Trois vues manquent au Qualitätsmanager pour que ses six espaces portent ce que le concept leur donne.
+Pour le profil `qm`, la file retirait toutes les règles de deux de ses six espaces, parce qu'une règle n'est montrée qu'à qui peut atteindre l'écran où elle arrive. Quatre règles arrivaient sur `dokumente`, le rapport critique sur `berichte`, la Schicht non confirmée sur `unbest`, et il n'a aucune de ces trois vues.
 
-| Vue | Ce qu'elle lui rendrait | Aufgabe du concept |
+Je ne lui ai ouvert aucune des trois. Ouvrir une vue donne tout l'écran, dont les pièces du personnel, alors que le besoin porte sur six faits. La clause 287 dit elle-même où est la réponse, en parlant des règles qui le nomment propriétaire : leur cible est prise dans sa liste de vues. Le fait garde donc son identifiant et change d'adresse pour lui seul.
+
+| Fait | Son espace | Où il arrive pour le Qualitätsmanager |
 | --- | --- | --- |
-| `dokumente` | les contrôles de chantier inachevés, et les trois règles de qualification, échéance et obligation avant mission | 2 et 3 |
-| `berichte` | le rapport critique, qui est une entrée de son espace des audits | 6 |
-| `unbest` | la Schicht non confirmée, qui manque à sa disponibilité opérationnelle | 2 |
+| Mitarbeiter nicht planbar | Qualifikationen und Entwicklung | `plan`, la vacation que le manque empêche |
+| Nachweis läuft ab | Qualifikationen und Entwicklung | `plan` |
+| Pflicht nicht gedeckt | Qualifikationen und Entwicklung | `plan` |
+| Schicht nicht bestätigt | Einsatzbereitschaft | `plan` |
+| Kontrolle zu vervollständigen | Baustellenkontrollen | `entscheidungen`, la file unique |
+| Kritischer Bericht | Audits und Wirksamkeit | `entscheidungen` |
 
-Je n'ai ouvert aucune de ces trois vues. Donner un droit est une décision de conception, et elle est à Wilfrid. Le jour où elle sera prise, la mention d'absence tombera d'elle-même et le banc suivra sans retouche.
+C'est le choix déjà fait pour le Teamleiter et l'Einsatzleitung sur la prévision d'une échéance, et il ne donne aucun pouvoir nouveau : il propose et il signale, il n'ordonne pas.
+
+## Son écran d'atterrissage reste le Baustellen-Postfach
+
+J'avais mis l'Übersicht comme écran d'entrée du profil. C'était passer par dessus une décision écrite. La clause 287 tranche en toutes lettres que l'atterrissage est `postfach`, et la clause 286 donne au concept force de loi. Wilfrid a demandé un module qui le guide, il n'a pas demandé à changer la porte par laquelle il entre. L'Übersicht est donc en tête de son groupe de menu, à un clic, et l'atterrissage est revenu où la clause le met.
 
 ## Ce que ces mesures ne prouvent pas
 

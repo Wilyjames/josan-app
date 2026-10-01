@@ -4776,15 +4776,17 @@ function Dispo(props){
       {view===KOMPASS_HEIMAT[drole]&&<Kompass
         kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:null})}
         onGehZu={(v)=>go(v)}/>}
-        {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER, SOUS
-            SON KOMPASS. Wilfrid, le 01.10 : « il manque un module dans ce profil
+        {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
+            Wilfrid, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
             qu il a a faire... il doit avoir en quelque sorte un Qm assistant
             ..qui le guide dans son analyse ». L écran ne calcule rien : il
-            RANGE la file unique dans les six espaces du §8 du concept. Il vient
-            APRÈS le Kompass, qui dit ce qui presse, parce que lui dit où on en
-            est. SANS CETTE LIGNE, `DROLE_START.qm` et `KOMPASS_HEIMAT.qm`
-            envoyaient le profil sur une vue que la coque ne rendait pas. */}
+            RANGE la file unique dans les six espaces du §8 du concept.
+            IL N EST PAS SON ÉCRAN D ATTERRISSAGE, et c est la clause 287 qui
+            le dit : il entre par le Baustellen-Postfach, où son Kompass l
+            attend avec ce qui presse. L Übersicht est en tête de son groupe de
+            menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
+            menu portait une entrée que la coque ne rendait pas. */}
         {view==="qmcockpit"&&<QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}

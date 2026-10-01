@@ -581,19 +581,17 @@ export const DROLE_START={
   // chantier qui porte les trois portes de son travail, et `projekte`
   // signerait ses gestes « Projektmanager ».
   //
-  // 01.10.2026 · QM3 — LA PRÉMISSE DE CETTE DÉCISION A CESSÉ D'ÊTRE VRAIE, ET
-  // C'EST WILFRID QUI LE DIT. Le §18 choisissait le Postfach parce que ce
-  // profil n'avait AUCUN écran à lui : « son poste de travail réel est le
-  // Baustellen-Postfach, d'où partent ses trois écrans ». Le même jour, Wilfrid
-  // demande ce qui manquait : « un module qui guide le Qualitätsmanager à avoir
-  // un Übersicht general de tt ce qu il a a faire… un QM assistant qui le guide
-  // dans son analyse ». Ce module existe maintenant, et c'est là que son
-  // travail commence.
-  // CE QUI NE CHANGE PAS : le raisonnement du §18 contre `projekte` tient
-  // toujours, et `postfach` reste dans sa liste, juste derrière, parce que
-  // c'est de là que partent l'Audit-Probe et le Nachweis-Paket. On ne retire
-  // rien ; on met en tête ce qui n'existait pas quand le §18 a tranché.
-  qm:"qmcockpit"};
+  // 01.10.2026 · QM3 — J'AVAIS MIS `qmcockpit` ICI, ET C'ÉTAIT PASSER PAR
+  // DESSUS UNE DÉCISION ÉCRITE. Mon raisonnement était que le §18 avait choisi
+  // le Postfach faute d'écran propre, et que l'Übersicht demandée le même jour
+  // par Wilfrid changeait la prémisse. Mais la clause 287 ne raisonne pas, elle
+  // TRANCHE : « PREMIÈRE DÉCISION, L'ÉCRAN D'ATTERRISSAGE : c'est `postfach`,
+  // le Baustellen-Postfach », et la clause 286 donne au concept force de loi.
+  // Wilfrid a demandé un module qui le guide, il n'a pas demandé à changer la
+  // porte par laquelle il entre. L'Übersicht est donc en TÊTE de son groupe de
+  // menu, à un clic, et l'atterrissage revient où la clause le met. Le jour où
+  // Wilfrid dira le contraire, cette ligne changera, et pas avant.
+  qm:"postfach"};
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une

@@ -483,7 +483,20 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
     // renommée dans le document) peindrait un vert qui ne se rattache à
     // AUCUNE ligne de l'écran : le geste serait joué, la case resterait
     // grise, et rien ne le dirait. On le dit ici.
+    // 01.10.2026 · QM3 — LE GARDE NE CONNAISSAIT QU'UNE DES DEUX SOURCES.
+    //  Il comparait les ancres jouées aux 469 fiches du jumeau HTML du 05.09,
+    //  et déclarait « inventées » les cinquante-sept ancres des écrans nés
+    //  APRÈS cette date : l'AKTE, la Baustellen-Checkliste, le livre de bord,
+    //  la vue d'un document, l'IV. Ces ancres existent, nommées une par une
+    //  dans la seconde source (`schirme-nach-abbildung.json`), celle que la
+    //  clause 232 a fait naître et que la clause 310 nomme en toutes lettres :
+    //  « la Seiten-Abdeckung rend 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG
+    //  COMPRIS ». Le garde garde ses dents : une ancre qui n'est dans AUCUNE
+    //  des deux sources reste une ancre inventée, et un vert qui ne se
+    //  rattache à aucune ligne d'écran.
     const bekannt = new Set(FICHEN.map((f) => f.anker));
+    for (const sch of (ZWEITE && Array.isArray(ZWEITE.schirme)) ? ZWEITE.schirme : [])
+      for (const r of sch.rezepte || []) if (r && r.id) bekannt.add(r.id);
     const erfunden = [...GESTEN_NACH_ANKER.keys()].filter((a) => !bekannt.has(a));
     expect(erfunden, `ancres nommées par une recette et absentes du document : ${erfunden.slice(0, 8).join(", ")}`).toEqual([]);
   });
