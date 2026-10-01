@@ -55,7 +55,6 @@ export default {
     "Firma oder Organisation": "Entreprise ou organisation",
     "Bauüberwacher unterschreiben lassen": "Faire signer le surveillant de chantier",
     "Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.": "Donner l'appareil au surveillant de chantier : il ne voit que ce document et sa zone.",
-    "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.": "Écrire en majuscules d’imprimerie, comme le demande le formulaire du donneur d’ordre. L’application ne contrôle pas la graphie.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Ce signalement est déjà chez la gestion du matériel.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestion du matériel informée — la tâche est créée.",
@@ -10245,7 +10244,6 @@ export default {
     "Firma oder Organisation": "Company or organisation",
     "Bauüberwacher unterschreiben lassen": "Have the construction supervisor sign",
     "Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.": "Hand the device to the construction supervisor: they only see this document and their zone.",
-    "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.": "Please write in block capitals, as the client’s form requires. The app does not check the writing.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "This report is already with the materials management.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Materials management informed — the task is created.",
@@ -20414,7 +20412,6 @@ export default {
     "Firma oder Organisation": "Firma veya kuruluş",
     "Bauüberwacher unterschreiben lassen": "Yapı denetçisine imzalat",
     "Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.": "Cihazı yapı denetçisine verin: yalnızca bu belgeyi ve kendi alanını görür.",
-    "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.": "Lütfen matbaa harfleriyle yazın, işverenin formu böyle istiyor. Uygulama yazımı denetlemez.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Bu bildirim zaten malzeme yönetiminde.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Malzeme yönetimi bilgilendirildi — görev oluşturuldu.",
@@ -30583,7 +30580,6 @@ export default {
     "Firma oder Organisation": "Firma lub organizacja",
     "Bauüberwacher unterschreiben lassen": "Daj do podpisu nadzorowi budowy",
     "Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.": "Przekaż urządzenie nadzorowi budowy: widzi tylko ten dokument i swoją strefę.",
-    "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.": "Proszę pisać drukowanymi literami, tak wymaga formularz zleceniodawcy. Aplikacja nie sprawdza zapisu.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "To zgłoszenie jest już u zarządzania materiałami.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Zarządzanie materiałami poinformowane — zadanie utworzone.",
@@ -40759,7 +40755,6 @@ export default {
     "Firma oder Organisation": "Firmă sau organizație",
     "Bauüberwacher unterschreiben lassen": "Cereți semnătura supraveghetorului de șantier",
     "Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.": "Dați dispozitivul supraveghetorului de șantier: vede doar acest document și zona sa.",
-    "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.": "Vă rugăm să scrieți cu majuscule de tipar, așa cere formularul beneficiarului. Aplicația nu verifică scrierea.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Această sesizare se află deja la gestiunea materialelor.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestiunea materialelor a fost informată — sarcina este creată.",
