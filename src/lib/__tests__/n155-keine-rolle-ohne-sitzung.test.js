@@ -28,7 +28,8 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { harnischKonto } from "../dev-harnisch.js";
+import { harnischKonto, HARNISCH_PROFILE } from "../dev-harnisch.js";
+import { DROLE_ORDER, droleListe, KEIN_PROFIL } from "../roles.js";
 import { saatSichtbar } from "../../modules/einsatzsteuerung/saat.js";
 import { setDemo, sGet, sSet, MEM } from "../storage.js";
 
@@ -120,5 +121,71 @@ describe("n°155 · KETTE — la chaîne réelle, dans les deux sens", () => {
       setDemo(false);
       delete MEM["state:n155-sonde"];
     }
+  });
+});
+
+// ============================================================
+//  01.10.2026 · clause 301 — LE COMPTE DE RECETTE PORTE SES QUINZE PROFILS,
+//  ET LA PRODUCTION N'EN VOIT AUCUN.
+//
+//  POURQUOI CE LOT S'ÉCRIT ICI ET PAS DANS UN BANC NEUF : c'est la MÊME
+//  garde. Le jour où quelqu'un déplacerait la porte, deux bancs jumeaux se
+//  contrediraient — et celui qu'on ne regarde pas resterait vert.
+//
+//  CE QUE LE CHANGEMENT FAIT. Le sélecteur de la démonstration proposait les
+//  quinze profils et n'en tenait qu'un : le compte fabriqué ne portait qu'un
+//  `drole`, donc `droleListe` rendait `["master"]`, et l'effet de App.jsx qui
+//  relâche un profil absent du compte reposait `master` à chaque choix.
+//  Mesuré au navigateur sur « Qualitätsmanagement » ET sur « Teamleiter ».
+//
+//  CE QU'IL NE FAIT PAS, et ces trois points sont la raison d'être du lot :
+//    · il n'ouvre AUCUNE porte neuve — pas de `?dev=` de plus ;
+//    · il ne touche pas la règle de App.jsx, qui est juste et qui reste ;
+//    · il ne franchit pas la garde : en production, `harnischKonto` rend
+//      `null` AVANT d'arriver à cette liste, et ① le tient URL par URL.
+// ============================================================
+describe("clause 301 · le compte de recette tient ce que le sélecteur montre", () => {
+  it("⑧ en développement, le compte fabriqué porte les QUINZE profils", () => {
+    const k = harnischKonto("?dev=dispo", true);
+    expect(k.droles, "le compte de recette ne porte pas sa liste").toEqual(HARNISCH_PROFILE);
+    expect(k.droles).toHaveLength(15);
+    expect(k.droles[0], "le Master reste en tête").toBe("master");
+    expect(k.droles).toContain("qm");
+  });
+
+  it("⑨ la liste n'est pas une SECONDE table : elle vient de DROLE_ORDER", () => {
+    // Une liste recopiée aurait divergé au quinzième profil, exactement comme
+    // la copie des libellés de la matrice l'a fait le matin même.
+    expect(HARNISCH_PROFILE.slice(1)).toEqual([...DROLE_ORDER]);
+    expect(HARNISCH, "la liste des profils est écrite à la main dans le harnais")
+      .not.toMatch(/"chefin"|"teamleiter"|"einsatzleiter"/);
+  });
+
+  it("⑩ LA CHARNIÈRE : en PRODUCTION, aucune URL ne rend cette liste", () => {
+    for (const suche of ["?dev=dispo", "?demo=dispo", "?dev=dispo&saat=1", "?x=1&demo=dispo"]) {
+      const k = harnischKonto(suche, false);
+      expect(k, `« ${suche} » en production`).toBeNull();
+    }
+    // Et le profil fabriqué n'EXISTE pas pour `droleListe` quand il n'y a pas
+    // de compte : pas de liste, pas de trousseau.
+    expect(droleListe(harnischKonto("?dev=dispo", false))).toEqual([KEIN_PROFIL]);
+  });
+
+  it("⑪ la liste est GELÉE — un appelant ne l'allonge pas en place", () => {
+    expect(Object.isFrozen(HARNISCH_PROFILE)).toBe(true);
+    const k1 = harnischKonto("?dev=dispo", true);
+    const k2 = harnischKonto("?dev=dispo", true);
+    expect(k1.droles, "deux comptes partagent la même liste gelée").toBe(k2.droles);
+  });
+
+  it("⑫ le sélecteur de la démonstration tient maintenant ce qu'il montre", () => {
+    // Le sélecteur propose `["master", ...DROLE_ORDER]` (App.jsx,
+    // DemoRolePicker). Ce que le compte TIENT est ce que `droleListe` en
+    // garde : les deux doivent coïncider, sinon un clic rebondit en silence.
+    const montre = ["master", ...DROLE_ORDER];
+    const tenu = droleListe(harnischKonto("?dev=dispo", true));
+    expect(tenu, "des portes du sélecteur rebondissent encore").toEqual(montre);
+    expect(APP, "le sélecteur a changé de source — la mesure ci-dessus ne vaut plus")
+      .toContain('const roles=["master",...DROLE_ORDER];');
   });
 });

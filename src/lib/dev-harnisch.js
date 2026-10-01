@@ -27,6 +27,40 @@
 //  garde qui ne se vérifiera pas.
 // ------------------------------------------------------------
 
+// ------------------------------------------------------------
+//  01.10.2026 · clause 301 — LE SÉLECTEUR MONTRAIT QUINZE PORTES ET N'EN
+//  TENAIT QU'UNE.
+//
+//  MESURÉ AU NAVIGATEUR, sous `?dev=dispo`, avant une ligne de code : le
+//  sélecteur de rôle de la démonstration propose les quinze profils ; en
+//  cliquer un le laisse sur « Administrator », avec ses soixante-trois vues.
+//  Vérifié sur DEUX profils, « Qualitätsmanagement » et « Teamleiter » : ce
+//  n'est le manque d'aucun profil en particulier, le sélecteur n'en tient
+//  aucun.
+//
+//  LA CAUSE, remontée à sa source. Le compte fabriqué ici ne portait qu'un
+//  `drole`, donc `droleListe` rendait `["master"]` (exécuté, pas lu de tête).
+//  Le sélecteur, lui, propose `["master", ...DROLE_ORDER]`. Entre les deux,
+//  l'effet de App.jsx qui relâche un profil absent du compte reposait
+//  `droleList[0]` : quatorze portes sur quinze rebondissaient.
+//
+//  CE QUI NE CHANGE PAS, et c'est l'essentiel : la règle de App.jsx reste
+//  intacte. Elle est JUSTE — un profil qui n'est pas au compte ne doit pas
+//  tenir. C'est le COMPTE DE RECETTE qui cesse de promettre quatorze portes
+//  qu'il n'ouvre pas. Aucun compte réel n'est touché, et la liste ne franchit
+//  pas la garde : en production `harnischKonto` rend `null` avant d'arriver
+//  ici, ce que le banc n°155 tient URL par URL.
+//
+//  LA LISTE N'EST PAS RECOPIÉE. `DROLE_ORDER` est la seule table des profils
+//  de la maison ; une seconde liste écrite ici aurait divergé au quinzième
+//  profil, exactement comme la liste de la matrice l'a fait ce matin.
+// ------------------------------------------------------------
+import { DROLE_ORDER } from "./roles.js";
+
+/** Les profils que le compte de recette porte : le Master, puis l'ordre de la
+ *  maison. Figée pour qu'un appelant ne puisse pas l'allonger en place. */
+export const HARNISCH_PROFILE = Object.freeze(["master", ...DROLE_ORDER]);
+
 /** Le harnais de recette (`?dev=`, `?demo=`) fabrique un compte SANS session.
  *  Il n'existe donc qu'en développement local. En production, la seule porte
  *  est AuthGate.
@@ -42,7 +76,8 @@ export function harnischKonto(suche, istEntwicklung) {
   try { p = new URLSearchParams(suche || ""); } catch { return null; }
   const wahl = p.get("dev") || p.get("demo");
   if (wahl === "dispo")
-    return { role: "disposition", drole: "master", email: "master@josan.local", __devDemo: true };
+    return { role: "disposition", drole: "master", droles: HARNISCH_PROFILE,
+      email: "master@josan.local", __devDemo: true };
   if (wahl === "ma")
     return { role: "mitarbeiter", mitarbeiter_id: p.get("mid") || "", __devDemo: true };
   return null;
