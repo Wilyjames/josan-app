@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · E2b : un mois clos garde la photo de sa clôture, la porte des Konditionen le dit.
+    "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.": "Cette version modifierait après coup le mois clôturé {monat}. Choisir une date d'effet plus tardive ou rouvrir le mois.",
+    "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.": "Ce retrait modifierait après coup le mois clôturé {monat}. Rouvrir d'abord le mois.",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Le mois se clôture dans le Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Le Nachweis se remet dans le Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "La préparation LNW se trouve dans le LN-Management.",
@@ -10685,6 +10688,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · E2b : un mois clos garde la photo de sa clôture, la porte des Konditionen le dit.
+    "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.": "This version would change the closed month {monat} after the fact. Choose a later valid-from date or reopen the month.",
+    "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.": "This withdrawal would change the closed month {monat} after the fact. Reopen the month first.",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "The month is closed in the Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "The Nachweis is handed over in the Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "The LNW preparation is in LN-Management.",
@@ -21348,6 +21354,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · E2b : un mois clos garde la photo de sa clôture, la porte des Konditionen le dit.
+    "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.": "Bu sürüm kapatılmış {monat} ayını sonradan değiştirir. Daha geç bir geçerlilik tarihi seçin veya ayı yeniden açın.",
+    "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.": "Bu geri alma kapatılmış {monat} ayını sonradan değiştirir. Önce ayı yeniden açın.",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Ay, Lohn-Monat bölümünde kapatılır.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis, Lohn-Monat bölümünde teslim edilir.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "LNW hazırlığı LN-Management bölümündedir.",
@@ -32012,6 +32021,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · E2b : un mois clos garde la photo de sa clôture, la porte des Konditionen le dit.
+    "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.": "Ta wersja zmieniłaby wstecz zamknięty miesiąc {monat}. Wybierz późniejszą datę obowiązywania albo ponownie otwórz miesiąc.",
+    "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.": "To wycofanie zmieniłoby wstecz zamknięty miesiąc {monat}. Najpierw ponownie otwórz miesiąc.",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Miesiąc zamyka się w Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis przekazuje się w Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Przygotowanie LNW znajduje się w LN-Management.",
@@ -42682,6 +42694,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · E2b : un mois clos garde la photo de sa clôture, la porte des Konditionen le dit.
+    "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.": "Această versiune ar modifica ulterior luna închisă {monat}. Alegeți o dată de valabilitate mai târzie sau redeschideți luna.",
+    "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.": "Această retragere ar modifica ulterior luna închisă {monat}. Mai întâi redeschideți luna.",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Luna se închide în Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis se predă în Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Pregătirea LNW se află în LN-Management.",
