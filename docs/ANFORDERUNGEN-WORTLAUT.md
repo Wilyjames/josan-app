@@ -6980,3 +6980,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
    étapes A à C de la version 1 restent la base technique et s'exécutent
    d'abord.]
+
+« le unterkunft entscheidung doit se faire automatiquement...le prüfung doit se faire tout seul...pas manuellement..u dois trouver une solution de tel en sorte que le prüfung se fasse automatiquement..en hintergrund » (dit à la fenêtre 2, relayé mot pour mot à la fenêtre 1)
+
+[→ (322) LA PRÜFUNG DE L'UNTERKUNFT-ENTSCHEIDUNG TOURNE TOUTE SEULE, EN
+   ARRIÈRE-PLAN. Mesuré par la fenêtre 2 : la Prüfung existe entièrement,
+   cent soixante lignes de logique dans un `useMemo` de `UnterkunftBereich`,
+   et rien ne s'exécute si personne n'ouvre l'écran : la règle est juste et
+   seul un humain qui regarde la fait tourner (le déclencheur manquant).
+   L'ordre s'exécute en trois temps : ① le calcul sort du rendu et devient
+   une fonction pure du module, l'écran l'appelant telle quelle (une source,
+   deux appelants) ; ② un Wächter, dans la forme que la maison a déjà pour
+   le Kraftstoff, le Material et les Abwesenheiten, tourne, écrit ce qu'il a
+   trouvé avec son heure et ses prémisses, pose les cloches en un lot et
+   retire celles dont le cas a disparu ; ③ ses déclencheurs : un plan qui
+   change, une demande de Tank, un lit qui bouge, un seuil qui bouge, et un
+   plancher périodique pour que le temps seul suffise. Tranché par la
+   fenêtre 1 (clause 317) : la Prüfung et la RECOMMANDATION sont
+   automatiques ; l'acte qui engage l'argent reste un clic humain, présenté
+   prêt à confirmer, parce que « rien ne se réserve ici » est la règle du
+   module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
+   décision seule quand la recommandation est sans ambiguïté, c'est une
+   ligne, et il le dira.]
