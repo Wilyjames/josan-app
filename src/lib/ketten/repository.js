@@ -61,7 +61,7 @@ import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
-import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL, istProfil } from "../roles.js";
+import { darfSchreiben, schreibRechteAktuell, schreibRollen, DROLE_LABEL, istProfil } from "../roles.js";
 import {
   SAMMEL_JA_ERLAUBT, ausfuehrungsSchluessel, naechsterRang, freigabe as freigabeMachen,
   sammelFreigabe, schrittNeu, schrittStand, schrittVon, ketteStand, ketteZaehler,
@@ -128,7 +128,6 @@ export function ketteId(code, kontext) {
   return `${txt(code)}:${schicht}:${txt(k.abwesender).toLowerCase()}`;
 }
 
-const lies = async () => nurListe(await sGet(KETTEN_KEY, null));
 const findeK = (liste, id) => liste.find((k) => k && k.id === txt(id)) || null;
 
 /** La définition d'une chaîne, ou `null`. */
@@ -407,6 +406,48 @@ async function aufgabeFuer(kette, schritt, { person, besitzerRolle, titel, deadl
     aufgabe: (t && t.id) || id, besitzerRolle, von: person } };
 }
 
+/**
+ * LA CLOCHE DU OUI QUI MANQUE. Elle porte le mot de la maison — `glocke` — pour
+ * que la lecture de la source dise ce que la porte fait : le balayage des
+ * portes cherche cet idiome, et un nom qui le cacherait ferait passer un fait
+ * réel pour une omission. Pour chaque étape refusée faute de DROIT, elle
+ * sonne chez les profils que la matrice désigne pour ce domaine. Elle ne sonne
+ * PAS pour un refus d'une autre nature (étape déjà terminée, étape inconnue) :
+ * il n'y a alors aucun accord à demander.
+ *
+ * Deux garde-fous d'adressage, tous deux mesurés dans la maison : on ne sonne
+ * jamais chez un profil que la matrice ne connaît pas (une cloche adressée à un
+ * profil inconnu de `DISPO_ALLOW` n'atterrit chez personne, sans un mot
+ * d'erreur), et l'identifiant est déterministe, donc une réémission à
+ * l'identique n'écrit rien.
+ */
+async function glockeFuerFehlendeFreigabe(kette, verweigert) {
+  const bereiche = [...new Set(nurListe(verweigert)
+    .filter((v) => v && v.grund === "falsche_rolle" && txt(v.bereich))
+    .map((v) => txt(v.bereich)))];
+  if (!bereiche.length) return;
+  const rechte = schreibRechteAktuell();
+  const ktx = kette.kontext || {};
+  const liste = [];
+  for (const bereich of bereiche) {
+    for (const r of schreibRollen(bereich, rechte)) {
+      if (!istProfil(r)) continue;
+      liste.push({
+        id: `kette:${kette.id}:ja-noetig:${bereich}:${r}`,
+        an: "dispo:" + r, typ: "kette_freigabe_noetig", prioritaet: "wichtig",
+        titel: "kette.meldung.ja_noetig.titel", text: "kette.meldung.ja_noetig.text",
+        ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
+        stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null, bereich },
+      });
+    }
+  }
+  if (!liste.length) return;
+  try {
+    const { notificationsRepository } = await import("../../modules/notifications/repository.js");
+    await notificationsRepository.sendeAlle(liste);
+  } catch (e) { console.warn("[kette] Freigabe-Glocke", e); }
+}
+
 const AUSFUEHRER = {
   plan_ersetzen: fuehrePlanErsatz,
   bestaetigung_anfordern: fuehreBestaetigung,
@@ -426,12 +467,12 @@ const _kettenRoh = {
    *  et ses compteurs : aucun champ `stand` ne se saisit, donc aucun ne peut
    *  contredire ses propres étapes. */
   async liste() {
-    return (await lies()).map((k) => ({ ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) }));
+    return nurListe(await sGet(KETTEN_KEY, null)).map((k) => ({ ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) }));
   },
 
   /** UN dossier, ou `null`. `null` n'est pas un objet vide. */
   async holen(id) {
-    const k = findeK(await lies(), id);
+    const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     return k ? { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } : null;
   },
 
@@ -460,6 +501,8 @@ const _kettenRoh = {
    * remplaçant met à jour le contexte d'un dossier dont AUCUNE étape n'est
    * encore partie ; dès qu'une étape est terminée, le remplaçant ne change
    * plus — il faudrait reprendre l'étape 1, et cela se voit.
+   *
+   * @rueckweg abbrechen
    */
   async vorbereiten({ kette = KETTE_ABWESENHEIT, kontext = null, von = null, drole = null, jetzt = null } = {}) {
     const def = definitionVon(kette);
@@ -467,37 +510,42 @@ const _kettenRoh = {
     const ktx = kontext && typeof kontext === "object" ? { ...kontext } : null;
     if (!ktx || (!txt(ktx.sid) && !txt(ktx.weekTag)) || !txt(ktx.abwesender)) return kRefus("ohne_kontext");
     if (!txt(ktx.ersatz)) return kRefus("ohne_ersatz");
-    const alt = await lies();
+    const alt = nurListe(await sGet(KETTEN_KEY, null));
     const id = ketteId(def.code, ktx);
     const da = findeK(alt, id);
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
+    // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
+    // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que la
+    // personne au plan est l'autre.
+    const angefangen = !!da && nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
+    const neuKtx = da ? (angefangen ? da.kontext : { ...da.kontext, ...ktx }) : ktx;
+    const basis = da ? (angefangen ? da.basis : (basisSignatur(ktx) || da.basis)) : basisSignatur(ktx);
+    const geaendert = !!da && JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]);
+    // LE SECOND APPEL N'ÉCRIT RIEN. Rejouer « Ersatz vorbereiten » sur la même
+    // Schicht rend LE MÊME dossier ; s'il n'y a rien à corriger, aucune
+    // écriture ne part, et le geste se NOMME (doctrine K1690 : une écriture
+    // qui ne change rien se dit `unveraendert`, elle ne disparaît pas du récit).
+    if (da && !geaendert) return { neu: false, geaendert: false, unveraendert: true,
+      kette: { ...da, stand: ketteStand(da), zaehler: ketteZaehler(da) } };
     if (da) {
-      const angefangen = nurListe(da.schritte).some((s) => s.stand !== "offen" && s.stand !== "zu_genehmigen");
-      // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
-      // remplaçant d'un dossier dont le plan est déjà écrit ferait croire que
-      // la personne au plan est l'autre.
-      const neuKtx = angefangen ? da.kontext : { ...da.kontext, ...ktx };
-      const basis = angefangen ? da.basis : (basisSignatur(ktx) || da.basis);
-      const geaendert = JSON.stringify([da.kontext, da.basis]) !== JSON.stringify([neuKtx, basis]);
-      if (geaendert) {
-        await sSet(KETTEN_KEY, alt.map((k) => (k.id === id
-          ? { ...k, kontext: neuKtx, basis, geaendertAm: am } : k)));
-        await spure({ aktion: "kette_kontext_geaendert", akteur: person,
-          rolle: DROLE_LABEL[rolle] || rolle, ref: id,
-          vorher: txt(da.kontext && da.kontext.ersatz) || null,
-          nachher: txt(neuKtx && neuKtx.ersatz) || null,
-          details: { kette: def.code, angefangen } });
-      }
-      const frisch = findeK(await lies(), id);
-      return { neu: false, geaendert, kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
+      await sSet(KETTEN_KEY, alt.map((k) => (k.id === id
+        ? { ...k, kontext: neuKtx, basis, geaendertAm: am } : k)));
+      await spure({ aktion: "kette_kontext_geaendert", akteur: person,
+        rolle: DROLE_LABEL[rolle] || rolle, ref: id,
+        vorher: txt(da.kontext && da.kontext.ersatz) || null,
+        nachher: txt(neuKtx && neuKtx.ersatz) || null,
+        details: { kette: def.code, angefangen } });
+      const frisch = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
+      return { neu: false, geaendert: true, unveraendert: false,
+        kette: { ...frisch, stand: ketteStand(frisch), zaehler: ketteZaehler(frisch) } };
     }
     const dossier = {
       id, kette: def.code,
       kontext: ktx,
       // LA BASE DU OUI : ce que la lage disait quand le dossier s'est ouvert.
       // L'exécution la relit et refuse l'ancien accord si elle a bougé (§10).
-      basis: basisSignatur(ktx),
+      basis,
       schritte: def.schritte.map((s) => schrittNeu(s.code)),
       abgebrochen: null,
       eroeffnetAm: am, eroeffnetVon: person || null, eroeffnetRolle: rolle || null,
@@ -519,9 +567,18 @@ const _kettenRoh = {
    * approuver trois étapes inscrit trois `freigabe`, chacune avec son rang.
    * Une étape dont le profil n'a pas le droit d'écrire le domaine est REFUSÉE
    * et nommée — elle ne devient jamais « approuvée en silence ».
+   *
+   * ET LE OUI QUI MANQUE TROUVE SON LECTEUR. Une étape refusée pour DROIT
+   * attend le oui d'un autre profil, et jusqu'au 01.10 RIEN ne le lui disait :
+   * la règle était juste et personne ne l'appelait (le défaut « le déclencheur
+   * manquant »). Chaque domaine refusé fait donc sonner les profils que la
+   * MATRICE désigne pour lui (`schreibRollen`, jamais une seconde liste), avec
+   * un identifiant déterministe : réémettre n'écrit rien.
+   *
+   * @rueckweg abbrechen
    */
   async freigeben({ ketteId: id, schritte = [], von = null, drole = null, jetzt = null, sammel = false } = {}) {
-    const alt = await lies();
+    const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return schrittRefus("kette_abgebrochen");
@@ -543,9 +600,15 @@ const _kettenRoh = {
       return { ...s, stand: s.stand === "offen" ? "zu_genehmigen" : s.stand,
         freigabe: freigabeMachen({ von: person, rolle, am, rang: rang++, sammel }) };
     });
-    if (!gegeben.length) return { gegeben: [], verweigert, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+    if (!gegeben.length) {
+      await glockeFuerFehlendeFreigabe(k, verweigert);
+      return { gegeben: [], verweigert, kette: { ...k, stand: ketteStand(k), zaehler: ketteZaehler(k) } };
+    }
     const neu = { ...k, schritte: schrittListe, geaendertAm: am };
     await sSet(KETTEN_KEY, alt.map((x) => (x.id === k.id ? neu : x)));
+    // LA CLOCHE DU OUI QUI MANQUE, posée APRÈS l'écriture : un avis émis pour
+    // une écriture qui n'a pas tenu demanderait un accord sur rien.
+    await glockeFuerFehlendeFreigabe(k, verweigert);
     // UNE LIGNE PAR OUI, pas une pour le lot : le oui est l'acte que l'on
     // relit six mois plus tard, et « qui a autorisé cette étape-là » doit se
     // lire sur l'étape, non sur un paquet.
@@ -570,9 +633,11 @@ const _kettenRoh = {
    *
    * Tant que `SAMMEL_JA_ERLAUBT` est faux (décision ouverte, §16), le oui ne
    * couvre QUE l'étape noyau.
+   *
+   * @rueckweg abbrechen
    */
   async starten({ ketteId: id, von = null, drole = null, jetzt = null } = {}) {
-    const k = findeK(await lies(), id);
+    const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     if (!k) return schrittRefus("kette_unbekannt");
     const def = definitionVon(k.kette);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
@@ -599,7 +664,7 @@ const _kettenRoh = {
   async schrittAusfuehren({ ketteId: id, schritt, von = null, drole = null, jetzt = null,
     woche = null, tuerKontext = null, darfEingeplant = null, kundenregelGeprueft = null,
     empfaenger = null, wiederholung = false } = {}) {
-    const alt = await lies();
+    const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     const def = definitionVon(k.kette);
@@ -643,7 +708,7 @@ const _kettenRoh = {
     try { r = await fuehre(k, { woche, person, empfaenger }); }
     catch (e) { r = { ok: false, fehler: { code: "tor_fehler", text: String((e && e.message) || e) } }; }
     const am = txt(jetzt) || new Date().toISOString();
-    const frisch = await lies();
+    const frisch = nurListe(await sGet(KETTEN_KEY, null));
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     const stand = r && r.ok ? "erledigt" : "fehlgeschlagen";
@@ -699,8 +764,8 @@ const _kettenRoh = {
    */
   async schrittZurueckziehen({ ketteId: id, schritt, grund = "", von = null, drole = null,
     jetzt = null, woche = null } = {}) {
-    if (!txt(grund)) return kRefus("ohne_grund");
-    const alt = await lies();
+    if (!clean(grund)) return kRefus("ohne_grund");   // Grund ist Pflicht
+    const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     const def = definitionVon(k.kette);
@@ -742,7 +807,7 @@ const _kettenRoh = {
       return schrittRefus("nicht_umkehrbar", { grund: "kette.unumkehrbar.kein_weg" });
     }
     const am = txt(jetzt) || new Date().toISOString();
-    const frisch = await lies();
+    const frisch = nurListe(await sGet(KETTEN_KEY, null));
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     const neu = {
@@ -764,8 +829,8 @@ const _kettenRoh = {
    *  fait : interrompre n'efface rien, et l'écran continue de montrer les
    *  étapes terminées comme telles. */
   async abbrechen({ ketteId: id, grund = "", von = null, drole = null, jetzt = null } = {}) {
-    if (!txt(grund)) return kRefus("ohne_grund");
-    const alt = await lies();
+    if (!clean(grund)) return kRefus("ohne_grund");   // Grund ist Pflicht
+    const alt = nurListe(await sGet(KETTEN_KEY, null));
     const k = findeK(alt, id);
     if (!k) return schrittRefus("kette_unbekannt");
     if (k.abgebrochen) return kRefus("schon_abgebrochen");
@@ -792,7 +857,7 @@ const _kettenRoh = {
    * qu'un `useMemo` n'a pas vu passer sa donnée.
    */
   async dossierStand({ ketteId: id } = {}) {
-    const k = findeK(await lies(), id);
+    const k = findeK(nurListe(await sGet(KETTEN_KEY, null)), id);
     if (!k) return schrittRefus("kette_unbekannt");
     const def = definitionVon(k.kette);
     if (!def) return kRefus("unbekannte_kette", { kette: txt(k.kette) });
