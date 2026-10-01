@@ -1257,6 +1257,32 @@ export const SCHREIB_BEREICHE = {
   //  Geschäftsführung peut de toute façon y ajouter un profil comme à tout
   //  autre domaine, sans toucher au code.
   nichtkonformitaet: { label: "Nichtkonformitäten (QM-Register)", standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
+  //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
+  //
+  //  CE QUE CE DOMAINE GARDE, ET CE QU'IL NE GARDE PAS. Il garde le DOSSIER
+  //  de la chaîne — l'ouvrir, y inscrire un oui, exécuter une étape, la
+  //  reprendre, l'interrompre (`kettenRepository`, lib/ketten/repository.js).
+  //  Il ne garde AUCUN des effets : chaque étape passe par la porte de SON
+  //  domaine, qui juge le droit comme elle l'a toujours fait (le plan sous
+  //  « plan », la cloche sous « meldungen », le document sous « dateien »,
+  //  l'envoi au client sous « dokument-senden »). Un domaine de chaîne qui
+  //  couvrirait les effets serait un contournement de la matrice : il
+  //  ouvrirait d'un coup six domaines à qui n'en a qu'un.
+  //
+  //  LE STANDARD EST UNE MESURE, PAS UN ARBITRAGE : ce sont exactement les
+  //  profils qui peuvent déjà écrire le plan au titre de la Disposition
+  //  (master, chefin, einsatzleiter) plus le Teamleiter, qui porte déjà la
+  //  mise en œuvre des décisions (domaine `entscheidung`). Personne ne gagne
+  //  un droit qu'il n'avait pas sur le geste lui-même ; ce qui s'ajoute, c'est
+  //  le droit d'OUVRIR le dossier qui les relie. La question du §16 —
+  //  « définir lesquelles peuvent être approuvées en une fois et les gestes
+  //  nécessitant un autre accord » — reste ouverte chez Wilfrid, et
+  //  `SAMMEL_JA_ERLAUBT` (lib/ketten/kette.js) vaut `false` tant qu'il n'a
+  //  pas répondu.
+  // ------------------------------------------------------------
+  kette: { label: "Handlungsketten", standard: ["master", "chefin", "einsatzleiter", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
