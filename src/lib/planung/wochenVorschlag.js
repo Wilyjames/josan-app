@@ -118,13 +118,19 @@ function fakten(name, posten, ctx, ruhe) {
  *  @param ctxFuer  `(Date) => ctx` : le contexte du Planungsassistent de l'hôte.
  *  @param gewichte l'ordre des propositions en vigueur (ou `null`).
  *  @param tage     les jours à proposer ; `null` = toute la semaine.
+ *  @param ausgeschlossen  des noms que l'APPELANT retire de la proposition
+ *                     (lots E et F : la personne qu'on remplace, celle qu'on
+ *                     retire pour « Was wäre wenn »). Ce n'est pas un refus de
+ *                     la porte : ils ne sont ni proposés ni comptés parmi les
+ *                     passés, et la porte, elle, n'est pas desserrée.
  *  @returns `{ gemessen, zeilen, zahl:{offen, vorgeschlagen, leer} }`, ou
  *           `{ gemessen:false, grund }` quand le plan ou le contexte manque.
  */
-export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null } = {}) {
+export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null, ausgeschlossen = null } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const sim = kopie(week);
+  const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
   const zeilen = [];
   for (const posten of offenePosten(sim, { tage })) {
     const dd = dayDate(week.monday, posten.d);
@@ -134,7 +140,8 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
     const abgelaufen = new Set(befund.abgelaufen || []);
     const passend = [];
     const uebergangen = [];
-    for (const name of befund.kandidaten) {
+    const kandidaten = aus.size ? befund.kandidaten.filter((n) => !aus.has(clean(n))) : befund.kandidaten;
+    for (const name of kandidaten) {
       // Passé derrière faute de titre, ou titre échu : on ne PROPOSE pas
       // quelqu'un que le titre a fait reculer. Il reste dans la liste de
       // l'écran ; ici il est nommé avec sa cause.
@@ -149,7 +156,7 @@ export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, 
     const erste = passend[0] || null;
     let offenGrund = null;
     if (!erste) {
-      offenGrund = !befund.kandidaten.length ? OFFEN_GRUND.NIEMAND_FREI
+      offenGrund = !kandidaten.length ? OFFEN_GRUND.NIEMAND_FREI
         : uebergangen.every((u) => u.grund === UEBERGANGEN.NACHWEIS) ? OFFEN_GRUND.KEIN_NACHWEIS
           : OFFEN_GRUND.RUHE;
     } else {

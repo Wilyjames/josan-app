@@ -348,7 +348,7 @@ export async function hauptlauf(argv, d = {}) {
   //  La porte des deux mondes n'est ouverte qu'ici : `sql-mondes.mjs` lit le
   //  jeton au chargement, et un appel sans monde ne doit rien lire du tout.
   let { refs, token } = d;
-  if (!refs || !token) { const m = await (d.laden || (() => import("./sql-mondes.mjs")))(); refs = refs || m.refs; token = token || m.token; }
+  if (!refs || !token) { const m = await (d.laden || (() => import("./sql-mondes.mjs")))(); refs = refs || m.refs; token = token || (typeof m.jeton === "function" ? m.jeton() : m.token); }
   const f = d.fetch || fetch;
   const envPfad = d.envPfad || join(REPO, ".env");
   const jetzt = d.jetzt || (() => new Date());
