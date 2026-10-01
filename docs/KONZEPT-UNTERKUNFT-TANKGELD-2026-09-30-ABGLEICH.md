@@ -106,7 +106,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 |---|---|---|---|
 | Mission sur plusieurs semaines | à compléter | tageInFolge sur toutes les semaines chargées | V1 : le bloc de jours suit les semaines chargées ; le cumul Tank reste par semaine ISO |
 | Plusieurs Baustellen proches, même séjour | ajout nécessaire | Zuordnung par Baustelle | ouvert |
-| Départ depuis une Unterkunft actuelle | déjà couvert côté FG | startpunktVon | ouvert côté Entscheidung |
+| Départ depuis une Unterkunft actuelle | déjà couvert côté FG | startpunktVon ; logic.js `bettFuerBaustelle` | **FAIT le 01.10 (§11)** : les trois écrans de la clause 269 mesurent la route depuis le logement où l'homme dort, et un lit rattaché à un autre chantier n'éteint plus la question |
 | Jours sans travail entre deux interventions | déjà couvert | tageInFolge coupe les blocs | réutilisé |
 | Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | fahrgemeinschaft | ouvert |
 | Logements déjà loués : coût attribué contre dépense supplémentaire | déjà couvert | kostenJeKopf, Leerstand | réutilisé |
@@ -145,3 +145,49 @@ Tranché le 30.09 au soir (Wortlaut 272) : le temps de trajet n'est pas payé co
 | La décision garde sa prévision | ajout nécessaire | repository.js (champ prognose), erfahrung.js prognoseAusDossier | oui : route tous les jours, Unterkunft avec aller et retour, écart, source (Tank réel ou règle) |
 | Comparer au Tank réellement payé et au coût réel | ajout nécessaire | erfahrung.js istBilanz, missionTank | oui : par dossier après le séjour ; coût réel saisi au retour, sinon coût de l'offre, et c'est dit |
 | Bilan d'ensemble pour ajuster les seuils | ajout nécessaire | erfahrung.js bilanzGesamt, en tête de l'Entscheidung | oui : l'écart s'affiche, aucun seuil ne change de lui-même |
+
+## 11. Le palier du 1er octobre 2026 : le lit qui n'est pas ici
+
+Ce palier n'est pas un ajout du concept : c'est un **défaut franc**, trouvé en relisant le module pour ses cas encore ouverts du §8, et corrigé sans demander (un rouge se corrige, le droit et la conception se demandent).
+
+### 11.1 Ce que le défaut faisait
+
+`maHausStatus` sépare depuis le n°149 « il a un lit » de « il a un lit, mais pour un **autre** chantier », et la colonne 🏠 du Wochenplan le montre en ambre. Les trois écrans de la clause 269 ne le séparaient pas : ils lisaient `maUnterkunftAm` nu, qui rend le lit sans regarder à quelle Baustelle il est rattaché.
+
+| Écran | Ce qu'il faisait | Ce que ça coûtait |
+|---|---|---|
+| Onglet 🧭 Entscheidung (`UnterkunftBereich`) | rendait `stand: "vorhanden"` pour un lit rattaché ailleurs | le dossier sortait de la liste **sans qu'aucune comparaison Tankgeld contre Unterkunft ait lieu** — précisément le cas que la clause 269 existe pour attraper |
+| Freigabe Kraftstoff (`LeitstandAnfragen`) | tenait le nom de la Baustelle dans la main (`bs`, deux lignes plus haut) et ne le passait pas | elle écrivait « Unterkunft vorhanden (X), trotzdem Tank für n Tage: nur Hin und Zurück wären nötig » à un homme qui **n'a pas** de lit pour ce chantier : un reproche **faux**, sur une décision d'argent, devant celui qui libère. Et elle éteignait son signal de repos alors qu'il roule bien chaque jour |
+| Repère ⛽ du Wochenplan (`App.jsx`) | recevait le même lit nu | le repère se taisait pour le même homme |
+
+### 11.2 La règle, et ce qu'elle ne dit pas
+
+Un lit ailleurs **n'est pas une faute** (n°145) : un logement qui sert deux chantiers voisins est légitime, c'est même son intérêt. Il change deux choses, et seulement ces deux-là :
+
+1. **Il n'éteint pas la question.** L'homme fait la route tous les jours ; la comparaison doit avoir lieu.
+2. **Il déplace le point de départ.** La route part du logement où il dort, pas de son domicile — sans quoi la comparaison compare deux routes dont aucune n'est la sienne. C'est le cas « départ depuis une Unterkunft actuelle » que le §8 laissait ouvert, et c'est la règle que la Fahrgemeinschaft applique déjà (`startpunktVon`).
+
+### 11.3 Ce qui est construit
+
+| Élément | Point d'intégration | Construit |
+|---|---|---|
+| La séparation des deux faits, **une fois pour les trois écrans** | `src/modules/unterkunft/logic.js`, `bettFuerBaustelle` | rend `{ hier, andere, belegung, eigeneBaustelle }` ; aucun lit : les deux sont `null`, et `null` n'est pas « pas besoin de lit » |
+| Le signal ne se tait plus | `tankgeld.js`, `planSignal` et `wochenplanSignal` (`unterkunftAndereBaustelle`) | le lit d'ailleurs ne tait ni le coût ni le repos ; il ajoute sa ligne, et seulement quand le dossier est de toute façon à examiner |
+| Le reproche faux disparaît | `tankgeld.js`, `tankUnterkunftPruefung` | `widerspruch` ne naît plus que d'un lit **ici** ; le lit d'ailleurs rend `andereBaustelle` et sa phrase dit « das ist kein Vorwurf » |
+| Le dossier s'examine | `entscheidung.js`, `entscheidungKern` et `entscheidungFuerMitarbeiter` (`andereUnterkunft`) | `stand: "vorhanden"` ne vaut plus que pour un lit d'ici ; le dossier porte le lit d'ailleurs et le dit dans son motif |
+| Le point de départ suit l'homme | `UnterkunftBereich` (`startQuelle`) et `App.jsx` (`vonAdr`) | la distance se mesure depuis l'adresse du logement quand il y en a un ; aucune adresse n'est affichée, seul le FAIT |
+| Les trois écrans le lisent | les trois appelants | ancre `unterkunft-entscheidung.fall.start-unterkunft` et ancre `kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle` |
+| La garde contre le retour en arrière | banc `w269-das-bett-einer-anderen-baustelle` (21 cas) | quatre cas lisent le **source** des trois appelants : une correction qui ne garde que la couche pure se défait au premier écran qui revient à l'ancien appel, sans qu'un seul cas ne rougisse |
+
+Trois clés neuves en six langues (`ab der Unterkunft`, `Unterkunft vorhanden, aber für eine andere Baustelle`, `die Fahrt beginnt dort, nicht zu Hause; das ist kein Vorwurf`).
+
+### 11.4 Ce qui reste ouvert du §8
+
+Dans l'ordre où ces cas coûtent de l'argent ou de la justesse :
+
+1. **La Fahrgemeinschaft** : le carburant d'un passager n'est pas le sien (le signal de coût le compte aujourd'hui comme si c'était lui qui conduisait), et l'hébergement compte par personne là où le carburant compte par véhicule.
+2. **Plusieurs Baustellen proches dans le même séjour** : aujourd'hui une Zuordnung par Baustelle, donc deux dossiers pour un seul séjour.
+3. **La réévaluation ciblée avec historique** : « une demande conforme au budget ne relance pas tout le dossier ; une modification importante entraîne une réévaluation ciblée ».
+4. **Le temps de récupération entre deux horaires** : les jours d'affilée se comptent, l'intervalle entre la fin d'une Schicht et le début de la suivante ne se mesure pas encore.
+
+Et la décision qui n'appartient pas au code : **l'accès partenaire Booking ou Airbnb** pour des offres dans l'app (§4). Elle attend Wilfrid.

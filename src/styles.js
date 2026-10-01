@@ -12781,6 +12781,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .uke-filter>.chip-pick{min-height:var(--tap)}
 .uke-neu{border:1px solid var(--linie-weich);border-radius:var(--r-s);padding:var(--sp-2);min-width:0}
 .uke-neu>summary{cursor:pointer;min-height:var(--tap);list-style:none}
+/* 01.10.2026 — LE DEPLIANT DE LA FICHE DE RECHERCHE, A LA TAILLE DU POUCE.
+   Mesure au navigateur a 390 px : 19 px de haut, contre 44 pour son frere
+   .uke-neu>summary juste au-dessus. Aucune sonde ne l avait vu : la loi du
+   pouce ne mesure que button, a[href], input, select, textarea et
+   [role=button] — un summary est une cible que le doigt touche et que
+   personne ne compte. Meme forme que le frere : la hauteur, pas l allure. */
+.uke-fiche-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
