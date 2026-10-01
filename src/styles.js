@@ -12487,6 +12487,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-abr-text{overflow-wrap:break-word;max-width:var(--lese)}
 .ze-abr-beleg{font-size:var(--t-mikro);color:var(--tx-muted);
  overflow-wrap:break-word}
+/* 01.10.2026 · decision 40 : la marque du Nachtrag, pastille puis motif,
+   qui passent a la ligne plutot que de pousser la case. */
+.ze-abr-nachtrag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);
+ min-width:0;overflow-wrap:break-word}
 
 /* LES TROIS REGARDS SUR UNE LIGNE. Ils ne bloquent rien : ce sont des
    pastilles d etat, pas des boutons — et le bouton, lui, est a cote et

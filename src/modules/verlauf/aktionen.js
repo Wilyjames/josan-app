@@ -1132,6 +1132,10 @@ export const AKTION_LABEL = {
   // libellé pour un geste impossible laisserait croire qu'il arrive.
   zeitbefund_abgerechnet: "Stunden vom Lohn-Manager abgerechnet",
   zeitbefund_abrechnung_zurueck: "Abrechnung der Stunden zurückgenommen",
+  // 01.10.2026 · DÉCISION 40 — le décompte refuse toujours un mois clos ; le
+  // NACHTRAG est une seconde porte, réservée à la Geschäftsführung, et il a
+  // SA marque au Verlauf : il ne se noie pas parmi les décomptes ordinaires.
+  zeitbefund_nachtrag: "Nachtrag nach Monatsabschluss",
   zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
   // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
   // Zeitbefund, et les trois chemins de retour que les portes doivent.

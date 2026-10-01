@@ -167,7 +167,11 @@ describe("E2 UNIT ③ — deux versions du même nombre ne s'ajoutent pas", () =
     // priorité, et le Zusatz ne s'y ajoute pas.
     expect(rateFor({ ...SD, loehne: L }, MA.id, FN)).toBe(22);
     expect(L[MA.id].zusaetze["100"], "le Zusatz est clé par le CODE").toBe(3);
-    expect(KONDITION_ARTEN).toEqual(["grundlohn", "fest", "zusatz"]);
+    // 01.10.2026 · DÉCISION 46 : le supplément GLOBAL d'un code est daté comme
+    // le taux horaire. L'ensemble attendu s'écrit en entier — jamais « il n'y
+    // en a que trois » —, et le quatrième nombre a son propre banc
+    // (d-lohn-entscheidungen-43-46.test.js).
+    expect(KONDITION_ARTEN).toEqual(["grundlohn", "fest", "zusatz", "zusatz_global"]);
   });
 });
 
