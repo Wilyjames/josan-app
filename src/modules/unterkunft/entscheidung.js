@@ -115,6 +115,22 @@ export const VORSCHLAG_FELDER = Object.freeze(["kandidatAbKm", "kandidatAbMinute
 export const parameterMitStandard = (p) =>
   ({ ...ENTSCHEIDUNG_PARAMETER_STANDARD, ...(p && typeof p === "object" ? p : {}) });
 
+/** Une distance, écrite comme la maison écrit ses nombres : la virgule
+ *  décimale, et une espace INSÉCABLE avant l'unité (clause 307). */
+export const kmText = (n) => {
+  // `Number(null)`, `Number("")`, `Number([])` et `Number(false)` valent
+  // ZÉRO : sans ces deux lignes, une distance inconnue s'écrivait « 0 km »,
+  // donc un inconnu montré comme un fait. Pris par son propre banc. Un
+  // nombre, ou une chaîne qui en porte un : rien d'autre n'est une distance.
+  if (typeof n !== "number" && typeof n !== "string") return "";
+  if (typeof n === "string" && !clean(n)) return "";
+  const v = Number(n);
+  if (!Number.isFinite(v)) return "";
+  // `toFixed(2)` garantit les deux décimales, donc le point est toujours là :
+  // on ne risque pas de manger le zéro d'un « 10 » sans décimales.
+  return `${v.toFixed(2).replace(/\.?0+$/, "").replace(".", ",")}\u00A0km`;
+};
+
 // ------------------------------------------------------------
 //  DÉCISION 37 — « VON JOSAN BESTÄTIGEN », ET QUI CONFIRME A UN NOM.
 //
@@ -406,7 +422,12 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
     return { betrag: null, grund: "keine_fahrten", regel: stand.regel,
       formel: "keine Fahrten", annahmen, kmGesamt: null, fehlt: ["fahrten"] };
   const kmGesamt = rund2(f * 2 * d);
-  annahmen.push(`${f} Hin- und Rückfahrten × 2 × ${d} km = ${kmGesamt} km`);
+  // 01.10.2026 · CLAUSE 307 — LE NOMBRE ET SON UNITÉ NE SE SÉPARENT PAS, ET
+  // UN NOMBRE ALLEMAND PORTE UNE VIRGULE. Mesuré à 375 px : cette ligne
+  // rendait « … = 469.2 » puis « km » SEUL sur la ligne suivante, et son point
+  // décimal jurait avec le « 0,30 €/km » de la formule juste à côté. Une
+  // espace insécable tient l'unité contre son nombre.
+  annahmen.push(`${f} Hin- und Rückfahrten × 2 × ${kmText(d)} = ${kmText(kmGesamt)}`);
   // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
   // deux lignes produit le montant, et la formule dit laquelle.
   const nachKm = stand.regel === "km_satz";
