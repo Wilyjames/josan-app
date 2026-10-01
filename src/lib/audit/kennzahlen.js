@@ -45,11 +45,11 @@ export function tageZwischen(von, bis) {
 }
 
 /** Une mesure, telle que le concept l'exige : jamais un nombre nu. */
-function mass({ schluessel, titel, einheit, werte = [], ohneDatum = 0, population, zeitraum, hinweis = null }) {
+function mass({ schluessel, bezeichnung, einheit, werte = [], ohneDatum = 0, population, zeitraum, hinweis = null }) {
   const n = werte.length;
   const sortiert = werte.slice().sort((x, y) => x - y);
   return {
-    schluessel, titel, einheit,
+    schluessel, bezeichnung, einheit,
     // Le point de départ : à partir de quoi chaque valeur a été comptée.
     startpunkt: hinweis,
     // La population : sur combien de cas, et combien ont été écartés faute de
@@ -66,9 +66,9 @@ function mass({ schluessel, titel, einheit, werte = [], ohneDatum = 0, populatio
 }
 
 /** Un simple comptage, avec sa population et sa période. */
-function zaehlung({ schluessel, titel, anzahl, population, zeitraum, hinweis = null, aufteilung = null }) {
+function zaehlung({ schluessel, bezeichnung, anzahl, population, zeitraum, hinweis = null, aufteilung = null }) {
   return {
-    schluessel, titel, einheit: "anzahl", startpunkt: hinweis,
+    schluessel, bezeichnung, einheit: "anzahl", startpunkt: hinweis,
     anzahl, aufteilung,
     population: { gemessen: anzahl, gesamt: population, ohneDatum: 0 },
     zeitraum: zeitraum ? { von: zeitraum.von || null, bis: zeitraum.bis || null } : null,
@@ -79,9 +79,9 @@ function zaehlung({ schluessel, titel, anzahl, population, zeitraum, hinweis = n
 /** La mesure qu'on n'a PAS pu prendre, parce que la source n'a pas été lue.
  *  Elle garde sa place dans la liste : une mesure absente qui disparaît se
  *  lit comme une mesure à zéro. */
-function nichtGemessen(schluessel, titel, quelle) {
+function nichtGemessen(schluessel, bezeichnung, quelle) {
   return {
-    schluessel, titel, einheit: null, startpunkt: null,
+    schluessel, bezeichnung, einheit: null, startpunkt: null,
     population: { gemessen: null, gesamt: null, ohneDatum: null },
     zeitraum: null, mittel: null, median: null, schlechtester: null,
     nichtGemessen: true, fehlendeQuelle: quelle,
@@ -125,7 +125,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
       werte.push(t);
     }
     messungen.push(mass({
-      schluessel: "ln_annahme", titel: "Tage von der festgestellten Leistung bis zum akzeptierten LN",
+      schluessel: "ln_annahme", bezeichnung: "Tage von der festgestellten Leistung bis zum akzeptierten LN",
       einheit: "tage", werte, ohneDatum, population: ln.length, zeitraum,
       hinweis: "Startpunkt: die festgestellte Leistung. Nur bereits akzeptierte LN zählen; offene sind kein Nullwert.",
     }));
@@ -140,7 +140,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     const aufteilung = {};
     for (const r of spaet) aufteilung[txt(r.art) || "unbekannt"] = (aufteilung[txt(r.art) || "unbekannt"] || 0) + 1;
     messungen.push(zaehlung({
-      schluessel: "rueckstaende", titel: "Rückgaben, Pflichten und Kontrollen in Verzug",
+      schluessel: "rueckstaende", bezeichnung: "Rückgaben, Pflichten und Kontrollen in Verzug",
       anzahl: spaet.length, population: rs.length, zeitraum,
       aufteilung,
       hinweis: `Stichtag: ${heute}. Ohne Fälligkeitsdatum zählt nichts als Verzug.`,
@@ -159,7 +159,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
       werte.push(t);
     }
     messungen.push(mass({
-      schluessel: "vorlauf", titel: "Nutzbare Tage zwischen Erkennen eines Risikos und seiner Frist",
+      schluessel: "vorlauf", bezeichnung: "Nutzbare Tage zwischen Erkennen eines Risikos und seiner Frist",
       einheit: "tage", werte, ohneDatum, population: ri.length, zeitraum,
       hinweis: "Startpunkt: der Tag, an dem das Risiko erkannt wurde. Ein negativer Wert heißt: zu spät erkannt.",
     }));
@@ -177,7 +177,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
       werte.push(t);
     }
     messungen.push(mass({
-      schluessel: "paket_dauer", titel: "Tage für die Vorbereitung eines Nachweis-Pakets",
+      schluessel: "paket_dauer", bezeichnung: "Tage für die Vorbereitung eines Nachweis-Pakets",
       einheit: "tage", werte, ohneDatum, population: pl.length, zeitraum,
       hinweis: "Startpunkt: der Beginn der Vorbereitung. Ein abgebrochener Lauf hat kein Ende und zählt nicht als Null.",
     }));
@@ -197,7 +197,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     }
     messungen.push({
       ...zaehlung({
-        schluessel: "vorschlaege", titel: "Vorschläge: angenommen, geändert, vertagt, abgelehnt",
+        schluessel: "vorschlaege", bezeichnung: "Vorschläge: angenommen, geändert, vertagt, abgelehnt",
         anzahl: vs.length, population: vs.length, zeitraum, aufteilung: staende,
         hinweis: "Die Gründe werden mitgeführt, nicht zusammengefasst: ein Grund in Zahlen ist kein Grund mehr.",
       }),
@@ -218,7 +218,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     }
     messungen.push({
       ...zaehlung({
-        schluessel: "ergebnisse", titel: "Nach den Maßnahmen tatsächlich beobachtete Ergebnisse",
+        schluessel: "ergebnisse", bezeichnung: "Nach den Maßnahmen tatsächlich beobachtete Ergebnisse",
         anzahl: er.length, population: er.length, zeitraum, aufteilung: stand,
         hinweis: "Beobachtet, nicht zugerechnet: ein gutes Ergebnis nach einem angenommenen Vorschlag beweist nicht, dass der Vorschlag es bewirkt hat.",
       }),
@@ -244,7 +244,7 @@ export function auditKennzahlen({ ziel = null, zeitraum = null, quellen = null, 
     }
     messungen.push({
       ...mass({
-        schluessel: "wirksamkeit", titel: "Tage von der Erfassung bis zur geprüften Wirksamkeit",
+        schluessel: "wirksamkeit", bezeichnung: "Tage von der Erfassung bis zur geprüften Wirksamkeit",
         einheit: "tage", werte, ohneDatum, population: nk.length, zeitraum,
         hinweis: "Startpunkt: die Erfassung der Nichtkonformität. Eine gemeldete Korrektur ohne Prüfung zählt nicht.",
       }),
