@@ -10867,7 +10867,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
 .kauf-info:hover,.kauf-info:focus-visible{color:${C.primDeep};background:${C.primPale};outline:none}
 .kauf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 0;min-height:var(--tap)}}
+@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 8px}}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
@@ -13660,7 +13660,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kmo-daten dt{color:${C.slate};font-size:var(--fs-sm)}
 .kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
 .kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
-.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:#fff}
+.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:${C.card}}
 .kmo-gross{overflow-x:auto}
 .kmo-gross .kmo-seite{width:200%;max-width:none}
 .kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
@@ -13677,4 +13677,79 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kmo-daten{grid-template-columns:minmax(0,1fr)}
 }
 /* ---- fin ANKER-L5-KUNDENMODUS ---- */
+
+/* == REDESIGN-311 · SCHICHT-DETAIL (fenêtre 6, 01.10.2026) ==
+   Wortlaut 311 : « tout ce qui a ete programmer depui lundi est tellement
+   moche en design ... tout ca doit etre redesigner d urgence ». L'étalon est
+   l'en-tête allégé du Kasten (« c top ») : une décision par ligne, des cartes
+   calmes, une colonne et 44 px au téléphone. La charte du panneau (banc p1 :
+   fond opaque, en-tête collant qui hérite et déborde, échelle du titre, zones
+   sûres, rayon des portes) n'est PAS réécrite ici : ce bloc ne touche qu'à la
+   grille, aux cartes, aux états vides et aux saisies. Aucune ancre ne bouge. */
+.modal-weit:has(.sd){max-width:min(1180px,96vw);width:min(1180px,96vw)}
+.sd{gap:var(--sp-4)}
+.sd-kopf{align-items:center}
+/* Les deux portes montent dans l'en-tête, à droite du titre. */
+.sd-phasec{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-left:auto}
+.sd-phasec .sd-mehr{min-height:40px;font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.sd-phasec .sd-hinweis{flex:1 1 100%}
+/* Les sections deviennent des cartes, rangées en deux colonnes au bureau. */
+/* Deux colonnes qui s'équilibrent d'elles-mêmes (multicolonne) : une carte
+   courte ne laisse plus de trou sous elle pendant que sa voisine continue
+   (remarque de regard de la fenêtre 1 sur « Eigentum »). Le Nachweis, large,
+   traverse les deux colonnes. */
+.sd-raster{display:block;columns:2;column-gap:var(--sp-3)}
+.sd-raster>.sd-sek{break-inside:avoid;margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:16px;
+  padding:var(--sp-3) var(--sp-4) var(--sp-4);background:var(--flaeche-hoch);box-shadow:var(--sh-1);gap:var(--sp-2)}
+.sd-raster>.sd-nachweis{column-span:all;margin-bottom:0}
+.sd-raster .sd-sek-h{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-zahl);
+  letter-spacing:.06em;color:var(--tx-body);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.sd-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;
+  background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);letter-spacing:0}
+/* L'état vide : une ligne discrète, plus une boîte en pointillés de trois lignes. */
+.sd-raster .sd-leer{border:none;background:transparent;padding:var(--sp-1) 0;text-align:left;color:var(--tx-muted);font-size:var(--t-klein)}
+.sd-raster .hint{background:transparent;padding:0;font-size:var(--t-klein);color:var(--tx-muted)}
+/* La saisie : une ligne compacte, le bouton à droite ; désactivé, il reste net. */
+.sd-raster .sd-neu{padding-top:var(--sp-2);border-top:1px dashed var(--linie-weich);margin-top:var(--sp-1)}
+.sd-raster .sd-neu .inp{min-height:var(--tap)}
+.sd-raster .sd-neu .btn-prim{min-height:var(--tap);padding:0 18px;border-radius:var(--r-knopf)}
+.sd-raster .sd-neu .btn-prim:disabled{background:var(--flaeche-tief);color:var(--tx-muted);border:1px solid var(--linie-weich);box-shadow:none;opacity:1}
+@media (max-width:1100px){.sd-raster{columns:1}}
+@media (max-width:600px){
+  .modal-weit:has(.sd){width:100%;max-width:100%}
+  .sd-kopf-t{flex:1 1 0;order:1}
+  .sd-kopf .sd-x{order:2}
+  /* Remarque de regard de la fenêtre 1 : les deux portes tiennent côte à
+     côte (mesuré : 161 + 100 + 8 px dans 299) ; une règle plus ancienne les
+     empilait en colonne. */
+  .sd-kopf .sd-phasec{order:3;flex:1 1 100%;flex-direction:row;flex-wrap:nowrap;margin-left:0}
+  .sd-phasec .sd-mehr{flex:1 1 max-content;min-width:0;min-height:var(--tap);padding:0 var(--sp-3);white-space:nowrap}
+  .sd-raster>.sd-sek{border-radius:14px;padding:var(--sp-3)}
+  .sd-raster .sd-neu{flex-direction:column;align-items:stretch}
+  .sd-raster .sd-neu .btn-prim{width:100%}
+}
+
+/* == REDESIGN-311 · NACHWEIS-PANEL (fenêtre 6, 01.10.2026) ==
+   Dans la carte du Nachweis, les sous-sections ne sont plus des cartes dans
+   une carte : de simples bandes séparées par un filet, leur titre et leur
+   compte sur une ligne. Les explications vivent derrière une ⓘ. Au téléphone,
+   les champs du bloc Auftrag perdent leur boîte : le rembourrage ne
+   s'additionne plus et la valeur garde toute la largeur. */
+.sd-nachweis .nw{gap:0}
+.sd-nachweis .nw-sek{border:none;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;background:transparent;padding:0;margin:0}
+.sd-nachweis .nw-sek:first-of-type{border-top:none}
+.sd-nachweis .nw-sek-kopf{min-height:var(--tap);padding:var(--sp-2) 0;display:flex;align-items:center;gap:var(--sp-2);
+  font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tx-body);background:transparent;border:none}
+.sd-nachweis .nw-sek-kopf .n{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  padding:0 8px;border-radius:999px;background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);font-weight:var(--fw-zahl)}
+.sd-nachweis .nw-sek-b{padding:0 0 var(--sp-4)}
+.sd-nachweis .tbl th{font-size:var(--fs-xxs);letter-spacing:.06em}
+.sd-nachweis .tbl td{vertical-align:middle}
+.sd-nachweis .nw-erkl{margin-left:4px;vertical-align:middle}
+@media (max-width:600px){
+  .kauf-grid{gap:var(--sp-3)}
+  .kauf-feld{padding:0;border:none;background:transparent;box-shadow:none}
+  .kauf-feld:focus-within{box-shadow:none}
+  .sd-nachweis .nw-sek-b{padding-bottom:var(--sp-3)}
+}
 `;

@@ -278,6 +278,18 @@ describe("D38 ⑤ — MaterialVerbrauchsart dit le défaut comme un défaut", ()
     expect(h).toContain("zählt als dauerhaft");
     expect(h).toContain("<select");
   });
+  // 01.10.2026 · audit-schirm-rendu : une liste vide passée pour `artikel`
+  // peignait « mat-verbrauchsart-undefined » et une pastille « nicht angegeben ».
+  it("fiche absente, liste ou sans id : « nicht gelesen » dit, jamais undefined ni un défaut", () => {
+    for (const artikel of [undefined, null, [], {}, { name: "Kabel" }]) {
+      const h = html({ artikel, onSetzen: async () => {} });
+      expect(h).toContain("mat-verbrauchsart-ungelesen");
+      expect(h).toContain("Artikel nicht gelesen");
+      expect(h).not.toContain("undefined");
+      expect(h).not.toContain("zählt als dauerhaft");
+      expect(h).not.toContain("<select");
+    }
+  });
   it("en lecture : la valeur et pas de sélecteur ; l'ausgebucht se nomme", () => {
     const h = html({ artikel: { ...fiche({ verbrauchsart: VERBRAUCHSART.VERBRAUCHBAR }), verbrauchAusgebucht: 6 },
       lesen: true, sperrGrund: "Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen" });
