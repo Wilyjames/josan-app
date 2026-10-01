@@ -6857,3 +6857,22 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Nachweis disait FWD/FSG sur un chantier InfraGO. Toute explication, tout
    libellé, toute colonne de l'écran et du PDF se vérifie désormais contre
    CES trois documents, repère par repère, et jamais contre un souvenir.]
+
+« Tu dois tt faire...ce qui reste a faire..ce que tu as deja commencer et ce que tu n a pas encore commencer...u partagwra et u vas überwachen le travail a ttes les autres fenetres »
+
+[→ (315) LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE
+   PARTAGEANT ET EN SURVEILLANT TOUTES LES FENÊTRES. Le point de 17h15 a
+   listé ce qui reste ; aucun de ces points n'attend plus un ordre : la
+   fenêtre 1 les répartit entre les fenêtres 2 à 6 et des agents, suit
+   chaque rendu, fusionne, met en ligne, et reprend elle-même ce qu'une
+   fenêtre hors ligne laisse. Concrètement, dans l'ordre : la bascule en
+   cours ; le rejeu des recettes et des sondes pour la Seiten-Abdeckung
+   (clause 310) ; les écrans du redesign non encore pris (sa propre part et
+   celle de la fenêtre 3) confiés à des agents ; les dix-huit sources des
+   pastilles du menu (clause 305) ; l'écran du registre des écarts (mission
+   de la fenêtre 5) ; le mode hors ligne du Leistungsnachweis, les paliers
+   K2 et K3 du Datencenter, le câblage des Konditionen datées, le bouton
+   Nachweis-Paket, l'assistant de planification simplifié dans son
+   redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
+   attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
+   tâche suivante sans délai (clause 303).]
