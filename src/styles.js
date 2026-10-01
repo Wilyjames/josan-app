@@ -13779,4 +13779,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .kauf-feld:focus-within{box-shadow:none}
   .sd-nachweis .nw-sek-b{padding-bottom:var(--sp-3)}
 }
+/* == REDESIGN-311 · ZEITERFASSUNG, OU SE FAIT CE QUE LA PORTE NE FAIT PAS (fenetre 6, 01.10.2026) ==
+   Constat 3 : une porte sans cloture ni export ecrit OU cela se fait, sur
+   une ligne sous les boutons, lisible au telephone ou un title ne se lit pas. */
+.ze-kopf{flex-wrap:wrap}
+.ze-wo{flex:1 0 100%;margin:0;display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--fs-xs);color:var(--tx-body);line-height:1.4}
+.ze-wo span{overflow-wrap:break-word;min-width:0}
+.ze-wo span::before{content:"→ "}
+/* ---- fin REDESIGN-311 · ZEITERFASSUNG OU ---- */
 `;

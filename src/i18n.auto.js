@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Der Monat wird im Lohn-Monat abgeschlossen.": "Le mois se clôture dans le Lohn-Monat.",
+    "Der Nachweis wird im Lohn-Monat übergeben.": "Le Nachweis se remet dans le Lohn-Monat.",
+    "Die LNW-Vorbereitung liegt im LN-Management.": "La préparation LNW se trouve dans le LN-Management.",
+    "Ohne freigegebenes Ist, nach Plan": "Sans Ist validé, selon le plan",
     "auch als": "aussi comme",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Affecté deux fois sur cette Schicht — la présence ne compte qu'une fois",
     "Nicht zurückgenommen": "Non repris",
@@ -10678,6 +10682,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Der Monat wird im Lohn-Monat abgeschlossen.": "The month is closed in the Lohn-Monat.",
+    "Der Nachweis wird im Lohn-Monat übergeben.": "The Nachweis is handed over in the Lohn-Monat.",
+    "Die LNW-Vorbereitung liegt im LN-Management.": "The LNW preparation is in LN-Management.",
+    "Ohne freigegebenes Ist, nach Plan": "Without released actual time, per plan",
     "auch als": "also as",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Assigned twice on this shift — presence counts once",
     "Nicht zurückgenommen": "Not withdrawn",
@@ -21334,6 +21342,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Der Monat wird im Lohn-Monat abgeschlossen.": "Ay, Lohn-Monat bölümünde kapatılır.",
+    "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis, Lohn-Monat bölümünde teslim edilir.",
+    "Die LNW-Vorbereitung liegt im LN-Management.": "LNW hazırlığı LN-Management bölümündedir.",
+    "Ohne freigegebenes Ist, nach Plan": "Onaylı gerçek süre yok, plana göre",
     "auch als": "ayrıca şu olarak",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Bu vardiyada iki kez görevlendirildi — devam bir kez sayılır",
     "Nicht zurückgenommen": "Geri alınmadı",
@@ -31991,6 +32003,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Der Monat wird im Lohn-Monat abgeschlossen.": "Miesiąc zamyka się w Lohn-Monat.",
+    "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis przekazuje się w Lohn-Monat.",
+    "Die LNW-Vorbereitung liegt im LN-Management.": "Przygotowanie LNW znajduje się w LN-Management.",
+    "Ohne freigegebenes Ist, nach Plan": "Bez zatwierdzonego czasu rzeczywistego, wg planu",
     "auch als": "także jako",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Przydzielony dwa razy na tej zmianie — obecność liczy się raz",
     "Nicht zurückgenommen": "Nie wycofano",
@@ -42654,6 +42670,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Der Monat wird im Lohn-Monat abgeschlossen.": "Luna se închide în Lohn-Monat.",
+    "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis se predă în Lohn-Monat.",
+    "Die LNW-Vorbereitung liegt im LN-Management.": "Pregătirea LNW se află în LN-Management.",
+    "Ohne freigegebenes Ist, nach Plan": "Fără timp real aprobat, conform planului",
     "auch als": "și ca",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Repartizat de două ori pe această tură — prezența contează o singură dată",
     "Nicht zurückgenommen": "Nu a fost retras",

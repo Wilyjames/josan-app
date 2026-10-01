@@ -57,6 +57,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
+  exportWo, ABSCHLUSS_OHNE_ZIEL,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -109,6 +110,9 @@ export default function Zeiterfassung({
   // « on ne sait pas encore ».
   saetzeCent = null,
   onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null,
+  // Les sorties que l'hôte sait recevoir (`["lnw"]` au LN-Management) ;
+  // `null` = toutes celles qu'`onExport` reçoit.
+  exportZiele = null,
 }) {
   const regel = sichtRegel(sicht);
   const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
@@ -562,11 +566,9 @@ export default function Zeiterfassung({
   //  (`onExport`). Sans hôte, le bouton REFUSE et dit pourquoi — il n'invente
   //  pas une destination.
   // ------------------------------------------------------------
+  const wo = (ziel) => exportWo({ ziel, hatExport: !!onExport, ziele: exportZiele });
   const exportieren = (ziel) => {
-    if (!onExport) {
-      sage(tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben."), "err");
-      return;
-    }
+    if (wo(ziel)) { sage(tt(wo(ziel)), "err"); return; }
     const daten = ziel === "nachweis"
       ? fuerNachweis(befunde, { monat })
       : fuerLnwVorbereitung(befunde);
@@ -659,19 +661,30 @@ export default function Zeiterfassung({
         </div>
         <div className="schirm-akt ze-akt">
           <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+            disabled={!!wo("nachweis") || befunde == null}
+            title={wo("nachweis") ? tt(wo("nachweis"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>
           <button type="button" className="btn-ghost" data-anker="ze-export-lnw"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+            disabled={!!wo("lnw") || befunde == null}
+            title={wo("lnw") ? tt(wo("lnw"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>
           <button type="button" className="btn-prim" data-anker="ze-abschluss"
             disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>
         </div>
+        {(() => {
+          // Ce que cette porte ne fait pas, et OÙ cela se fait — écrit, pas
+          // seulement au survol : au téléphone, un title ne se lit pas.
+          const ailleurs = [wo("nachweis"), wo("lnw"),
+            onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
+          return ailleurs.length ? (
+            <p className="ze-wo" data-anker="ze-wo">
+              {ailleurs.map((t) => <span key={t}>{tt(t)}</span>)}
+            </p>
+          ) : null;
+        })()}
       </header>
 
       {/* ============================================================

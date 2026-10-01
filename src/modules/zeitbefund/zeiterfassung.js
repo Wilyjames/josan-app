@@ -428,8 +428,24 @@ export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
 //  la question ». Les noms viennent de `offeneNamen` (Z1), la règle vit là-bas
 //  et pas ici.
 // ------------------------------------------------------------
+// 01.10.2026 · clause 311, constat ③ (validé par la fenêtre 1) — UNE PORTE
+// QUI NE FAIT PAS DIT OÙ CELA SE FAIT. « Ohne Ziel eingebunden » disait vrai
+// et ne servait à personne : celui qui cherchait la clôture ne savait pas où
+// aller. Trois portes sur cinq ne ferment ni n'exportent ; leur bouton nomme
+// maintenant l'endroit (le Lohn-Monat, le LN-Management), en clair.
 export const ABSCHLUSS_OHNE_ZIEL =
-  "Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders.";
+  "Der Monat wird im Lohn-Monat abgeschlossen.";
+export const EXPORT_WO = {
+  nachweis: "Der Nachweis wird im Lohn-Monat übergeben.",
+  lnw: "Die LNW-Vorbereitung liegt im LN-Management.",
+};
+/** Ce que le bouton d'export dit quand cette porte ne remet pas `ziel` :
+ *  "" quand elle le remet. `ziele` = ce que l'hôte accepte (`null` = tout ce
+ *  qu'`onExport` reçoit). Sans `onExport`, rien n'est remis. */
+export function exportWo({ ziel = "", hatExport = false, ziele = null } = {}) {
+  const angenommen = hatExport && (!Array.isArray(ziele) || ziele.includes(ziel));
+  return angenommen ? "" : (EXPORT_WO[ziel] || EXPORT_WO.nachweis);
+}
 export const ABSCHLUSS_OHNE_MONAT =
   "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.";
 export const ABSCHLUSS_UNGEMESSEN =
