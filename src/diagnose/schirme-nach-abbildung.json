@@ -925,7 +925,10 @@
     "kontrolle.umfang-waehlen",
     "kontrolle.tag-waehlen",
     "kontrolle.vorbereiten",
-    "kontrolle.herunterladen"
+    "kontrolle.herunterladen",
+    "kontrolle.freigabe",
+    "kontrolle.freigeben",
+    "kontrolle.freigabe-zurueckziehen"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -997,6 +1000,26 @@
      ],
      "lesen": [
       "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r8",
+     "titel": "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré",
+     "gesten": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ],
+     "lesen": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r9",
+     "titel": "Modèle libéré",
+     "gesten": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
+     ],
+     "lesen": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
      ]
     }
    ]
