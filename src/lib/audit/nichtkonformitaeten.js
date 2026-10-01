@@ -54,7 +54,7 @@ import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
-import { DROLE_LABEL } from "../roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 export const NK_KEY = "state:nichtkonformitaeten";
@@ -203,6 +203,34 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
 /** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
  *  trois choses, et c'est volontaire. « Correction déclarée » et « efficacité
  *  vérifiée » y restent deux colonnes distinctes. */
+/** CE QU'UN PROFIL VOIT DU REGISTRE.
+ *
+ *  01.10.2026 · QM2, décision relayée par la fenêtre intégratrice : l'écran du
+ *  registre s'ouvre aux QUINZE profils, parce que signaler est ouvert à tous
+ *  et qu'un geste caché dans un autre écran serait moins franc. Mais voir le
+ *  registre entier n'est pas signaler : les onze qui ne peuvent que signaler
+ *  ne voient que ce qu'ils ont eux-mêmes signalé.
+ *
+ *  POURQUOI LA RÈGLE VIT ICI ET PAS DANS L'ÉCRAN. Un second juge dans un
+ *  composant diverge du premier au premier correctif ; et la chronique, la
+ *  file de décision et l'Audit-Probe lisent le registre ENTIER par `liste()`,
+ *  chacune derrière sa propre vue. Cette fonction est la seule qui restreint,
+ *  elle est pure, et elle se joue sans DOM.
+ *
+ *  SANS PERSONNE NOMMÉE, ON NE MONTRE RIEN plutôt que tout : une session sans
+ *  acteur n'est pas une session qui a tous les droits.
+ *
+ *  Elle ne remplace AUCUNE garde d'écriture : les onze restent refusés à la
+ *  porte d'évaluation, et c'est `torWache` qui le dit, pas elle.
+ */
+export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte = null } = {}) {
+  const liste0 = liste(alle);
+  if (darfSchreiben("nichtkonformitaet", txt(drole), schreibRechte)) return liste0;
+  const wer = txt(person);
+  if (!wer) return [];
+  return liste0.filter((n) => n && txt(n.erfasstVon) === wer);
+}
+
 export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
   const art = txt(ziel && ziel.art);
   const id = txt(ziel && ziel.id);

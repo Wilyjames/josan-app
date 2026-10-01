@@ -147,8 +147,21 @@ describe("§E1 ③ — la complétude parle AVANT le mot « déficit » (recette
     const u = defizitUrteil({ ergebnis: -1800, vollstaendig: v });
     expect(u.urteil).toBe("defizit_vermutet");
     expect(u.wort).toBe("Defizit vermutet");
-    expect(u.satz).toContain("RE für KW 39 fehlt");
-    expect(u.darfDefizitHeissen).toBe(false);
+    // 01.10.2026 · WORTLAUT 318, « corrige » — LE VERDICT NE RÉCITE PLUS LA
+    //  PHRASE DES LACUNES : elle est déjà rendue, entière, dans la bande des
+    //  manques, et l'écran la disait DEUX fois. Ce point tenait la garde de la
+    //  clause 249 en vérifiant la RECOPIE ; il la tient maintenant là où elle
+    //  vit vraiment, et il vérifie en plus que la recopie a bien disparu.
+    //
+    //  La garde elle-même n'a pas bougé d'un mot : le verrou reste fermé, le
+    //  mot reste « vermutet », et la CONDITION de sa levée est toujours dite.
+    expect(u.darfDefizitHeissen, "le verrou de la clause 249 reste fermé").toBe(false);
+    expect(u.satz, "la condition de la levée doit rester écrite")
+      .toContain("bestätigtes Defizit");
+    expect(u.satz, "le verdict ne récite plus la phrase de la bande")
+      .not.toContain("RE für KW 39 fehlt");
+    expect(v.grund, "mais la phrase existe toujours, là où la bande la lit")
+      .toContain("RE für KW 39 fehlt");
   });
 
   it("le tableau complet, lui, ose le mot", () => {

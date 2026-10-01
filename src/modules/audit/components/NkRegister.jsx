@@ -37,7 +37,7 @@ import { tt } from "../../../i18n.js";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
-  NK_MASSNAHME_ART, nkStatus,
+  NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
 
@@ -121,7 +121,8 @@ function Geste({ anker, wort, titel, bereich, drole, schreibRechte, busy, onClic
 }
 
 export default function NkRegister({
-  drole = "", schreibRechte = null, baustellen = [], mitarbeiter = [], toast = null,
+  drole = "", person = null, schreibRechte = null,
+  baustellen = [], mitarbeiter = [], toast = null,
 }) {
   const qc = useQueryClient();
   const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
@@ -133,7 +134,15 @@ export default function NkRegister({
   // LA LISTE N'A PEUT-ÊTRE PAS ÉTÉ LUE. `undefined` tant que la requête n'a
   // pas répondu : on ne compte pas, et on ne rend pas « rien à faire ».
   const gelesen = frage.data !== undefined && !frage.isError;
-  const alle = useMemo(() => (Array.isArray(frage.data) ? frage.data : []), [frage.data]);
+  // CE QUE CE PROFIL VOIT, et c'est le module qui le dit. L'écran s'ouvre aux
+  // quinze profils parce que signaler est ouvert à tous ; mais voir le
+  // registre entier n'est pas signaler, et les onze qui ne peuvent que
+  // signaler ne voient que ce qu'ils ont eux-mêmes signalé. La règle vit dans
+  // `nkSichtbarFuer`, pure et jouée sans DOM : un second juge ici divergerait
+  // du premier au premier correctif.
+  const alle = useMemo(
+    () => nkSichtbarFuer(Array.isArray(frage.data) ? frage.data : [], { drole, person, schreibRechte }),
+    [frage.data, drole, person, schreibRechte]);
 
   const zaehler = useMemo(() => {
     if (!gelesen) return null;
