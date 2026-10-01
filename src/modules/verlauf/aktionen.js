@@ -168,6 +168,20 @@ export const AKTION_LABEL = {
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
   ausgangsdokument_zurueck_an_manager: "Unterschriebener Leistungsnachweis an den Leistungsnachweis-Manager zurückgemeldet",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
+  // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
+  // CINQ CODES NEUFS, et chacun est un FAIT que personne ne doit pouvoir
+  // reconstituer par déduction : la libération du manager et son retrait
+  // (§3.3), la demande de correction du terrain ou du client (§3.2, §3.5),
+  // l'ouverture constatée dans l'app et le téléchargement effectué (§3.4 : les
+  // quatre événements de circulation sont séparés, et aucun ne se déduit d'un
+  // autre). L'envoi et le partage gardent leur code `…_gesendet`, qui porte
+  // déjà son `weg` dans ses détails : un code par chemin aurait fait deux
+  // vérités pour un même acte.
+  ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
+  ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
+  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
+  ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
+  ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",

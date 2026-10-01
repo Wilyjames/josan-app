@@ -214,6 +214,25 @@ const echteKey=(key)=>inDemoWelt(key)?GLOBAL_DEMO_PREFIX+key:key;
 // AUTRE navigateur est passé entre notre lecture et notre écriture.
 const versionen=new Map();
 export function versionVergessen(key){versionen.delete(key);}
+/**
+ *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION QU'UNE PAGE A LUE.
+ *
+ *  « Une collision de version affiche le changement et exige une nouvelle
+ *  lecture avant un nouveau geste. » Le compteur existe DÉJÀ : c'est celui du
+ *  compare-and-swap du n°428, tenu ici à chaque lecture et à chaque écriture.
+ *  Il lui manquait seulement de pouvoir se LIRE : un appelant qui veut dire
+ *  « je travaille sur ce que j'ai lu » aurait dû inventer un second compteur,
+ *  et deux compteurs finissent par se contredire.
+ *
+ *  Rend `{ da, v }` tel que le magasin l'a posé, ou `null` quand cette page n'a
+ *  pas de lecture fraîche de cette clé — et `null` n'est PAS la version 0 : il
+ *  dit « je ne sais pas », et personne ne doit le lire comme « tout neuf ».
+ */
+export function gelesenVersion(rohKey){
+  const k=echteKey(rohKey);
+  const r=versionen.get(k);
+  return r?{da:!!r.da,v:r.v==null?null:r.v}:null;
+}
 /** 24.09.2026 — la dernière lecture (ou écriture) de cette clé a-t-elle
  *  abouti AU SERVEUR ? Faux après une lecture tombée hors ligne : `sGet` a
  *  alors rendu le miroir ou le repli, et oublié la version. Un écrivain qui

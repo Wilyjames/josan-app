@@ -372,6 +372,12 @@ export function normDokument(d) {
     // ============================================================
     freigabe: objektOderNull(d.freigabe),
     verteilt: objektOderNull(d.verteilt),
+    //  · `sammelverantwortlicher` — la personne qui RÉPOND de la collecte des
+    //    signatures (§3.4), distincte des lecteurs. `{ name, maId, drole,
+    //    grund }`, et `name` est une PERSONNE (n°159), jamais un libellé de
+    //    profil. Nommé ici, sinon il disparaîtrait au premier changement
+    //    d'état — c'est-à-dire exactement au moment de l'envoi qui le choisit.
+    sammelverantwortlicher: objektOderNull(d.sammelverantwortlicher),
     umlauf: listeOderNull(d.umlauf),
     korrekturAnfragen: listeOderNull(d.korrekturAnfragen),
     rueckmeldung: objektOderNull(d.rueckmeldung),
@@ -754,6 +760,11 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     umlauf: null,
     korrekturAnfragen: null,
     rueckmeldung: null,
+    // §6.3 — « Une modification d'affectation après l'envoi déclenche une
+    // vérification du responsable et des droits. » Une version neuve repart
+    // donc SANS responsable de collecte : il se choisit à son envoi, sur les
+    // Einsätze tels qu'ils sont alors, et non par héritage d'un plan d'avant.
+    sammelverantwortlicher: null,
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };
