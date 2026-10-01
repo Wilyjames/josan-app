@@ -45,6 +45,10 @@ import { notificationsRepository } from "../notifications/repository.js";
 
 export const LN_POSTFACH_KEY = "state:ln_postfach";
 export const LN_POSTFACH_QK = ["ln", "postfach"];
+/** 01.10.2026 · L3b — la lecture ENTIÈRE du magasin (`stand()`). Elle vit sous
+ *  le préfixe de `LN_POSTFACH_QK` : chaque écriture qui invalide le Postfach
+ *  la rafraîchit avec lui, sans liste de clés à tenir d'accord. */
+export const LN_POSTFACH_STAND_QK = ["ln", "postfach", "stand"];
 /** Le domaine du rangement, celui du Postfach où les documents vivent. La
  *  matrice n'est pas réécrite ici : c'est la même que `dokumentAblage`. */
 export const LN_POSTFACH_BEREICH = "dateien";

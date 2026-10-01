@@ -1178,10 +1178,9 @@ export default function BaustellenPostfach(props) {
             /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
                `null` rétablit la différence entre « pas lu » et « lu, vide ». */
             lnState={props.lnState != null ? props.lnState : null}
-            /* Le radar de couverture reste « nicht gemessen » : une attente
-               naît d'une prestation CONFIRMÉE, et le plan ne dit que le
-               prévu (palier 3 du concept). */
-            schichten={null}
+            /* 01.10.2026 · L3b — le radar lit le plan lui-même (palier 3,
+               §7), restreint à ce Kasten : seuls le constat de la Durchführung
+               ou la confirmation motivée du manager font une attente. */
             baustelleKey={kasten.key} eingebettet
             drole={drole} akteur={akteur}
             schreibRechte={(sd && sd.schreibrechte) || null}
