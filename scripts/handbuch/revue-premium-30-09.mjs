@@ -233,6 +233,20 @@ async function demo(page, suche = "?dev=dispo") {
   await page.goto(BASE + "/" + suche, { waitUntil: "networkidle2", timeout: 90000 });
   await da(page, "[data-view], .mobbar, main", 60000);
   await sleep(3000);
+  // 01.10.2026 . clause 311 . LA PAGE DE CHOIX DU PROFIL (V21) se montre
+  // desormais aussi en demonstration : sans geste, aucune vue n existe et
+  // chaque porte rend « introuvable ». On choisit l Administrateur, le profil
+  // de la commande, puis on attend le FAIT (une vue), jamais une duree.
+  const choix = await page.evaluate(() => {
+    if (document.querySelector("[data-view]")) return false;
+    const k = [...document.querySelectorAll("button, [role=button], .profil-karte, li, div")]
+      .filter((e) => /^\s*\S*\s*Administrator\s*$/.test(e.innerText || "") && e.offsetParent !== null);
+    const e = k[k.length - 1];
+    if (!e) return false;
+    (e.closest("button, [role=button]") || e).click();
+    return true;
+  });
+  if (choix) { await da(page, "[data-view]", 30000); await sleep(1500); }
   await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
 }
 
@@ -400,6 +414,42 @@ export const SCHIRME = [
     // L'onglet se cherche DANS le contenu : ailleurs, « Entscheidungen » est
     // aussi une entrée du menu, et le premier essai y était parti.
     oeffnen: async (p) => { await ansicht(p, "unterkunft"); return (await klick(p, { text: "Entscheidung", in: ".content" })) || "onglet « Entscheidung » introuvable"; } },
+  // 01.10.2026 . clause 311 . les deux ecrans de la fenetre 3 qui manquaient.
+  { id: "datencenter", titel: "Datencenter", porte: "PLANUNG › Datencenter",
+    oeffnen: async (p) => {
+      await ansicht(p, "datencenter");
+      return (await da(p, '[data-anker="datencenter.schirm"], .kf-lt .sec-h', 8000)) || "le Datencenter ne s'ouvre pas";
+    } },
+  { id: "pflichten-deckung", titel: "Pflichten und Deckung (Unterlagenkasten)", porte: "PERSONAL & KOSTEN › Dokumente & Scheine › Unterlagenkasten › un Mitarbeiter",
+    // Le tiroir se choisit dans le `<select>` de l en-tete (S21 : aucune
+    // personne par defaut). React lit le changement par le setter natif.
+    oeffnen: async (p) => {
+      await ansicht(p, "dokumente");
+      const ok = await p.evaluate(() => {
+        const s = [...document.querySelectorAll("select")]
+          .find((x) => x.options.length > 1 && /Mitarbeiter w/.test(x.options[0].text));
+        if (!s) return false;
+        const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        set.call(s, s.options[1].value);
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      });
+      if (!ok) return "le choix du Mitarbeiter est introuvable dans le Unterlagenkasten";
+      await sleep(1200);
+      return (await da(p, '[data-anker="pflichten.deckung"]', 8000)) || "la lecture « Deckung » ne s'affiche pas";
+    }, ziel: { anker: "pflichten.deckung" },
+    // LES TYPES DE PIECES D UNE PERSONNE SONT DES DONNEES : « Aufenthaltstitel »
+    // ou « Arbeitserlaubnis » sur la ligne d un homme dit son statut de sejour
+    // (regle des captures du 10.09). Le mot entier est remplace, ou qu il
+    // soit dans la page, et la ligne garde sa place.
+    vorKnipsen: async (p) => p.evaluate(() => {
+      const RE = /\S*(aufenthalt|arbeitserlaubnis)\S*/gi;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let k, n = 0;
+      while ((k = w.nextNode())) { if (RE.test(k.nodeValue)) { k.nodeValue = k.nodeValue.replace(RE, "Nachweis ···"); n++; } RE.lastIndex = 0; }
+      document.querySelectorAll("option").forEach((o) => { if (RE.test(o.text)) { o.text = o.text.replace(RE, "Nachweis ···"); n++; } RE.lastIndex = 0; });
+      return n;
+    }) },
 ];
 
 // ------------------------------------------------------------
@@ -423,6 +473,8 @@ async function knipsen(page, s, b, t, eintrag) {
   // depot, ou il reste meme apres remplacement du fichier.
   const remplaces = await page.evaluate(NAMEN_MASKE);
   if (remplaces > 0) eintrag.maskiert = (eintrag.maskiert || 0) + remplaces;
+  // Le masque propre a un ecran, quand il en a un (clause 311).
+  if (s.vorKnipsen) eintrag.maskeEcran = await s.vorKnipsen(page);
   const r = await reste(page);
   const datei = `${s.id}_${b.w}_${t.name}.png`;
   if (r.length) {
@@ -553,4 +605,10 @@ ${zeilen}
 </body></html>`;
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// 01.10.2026 . clause 311 . le script se LANCE quand on l appelle, et se
+// laisse IMPORTER sans rien photographier : la mesure du redessin
+// (redesign-311-messen.mjs) reprend ses portes d ecran au lieu de les recopier.
+export { demo, thema, zeigen, klick, da, ansicht, NAMEN_MASKE };
+if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

@@ -578,6 +578,7 @@ const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 // 01.10.2026 · QM3 (fenêtre 5) — l Écran d accueil du Qualitätsmanager.
 const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
+const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
 // DANS LA VUE « MEINE AUFGABEN ». Il est monté par `AufgabeSchirm`, qui lit le
@@ -9525,6 +9526,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {saatSichtbar(drole)&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}
+    {/* 01.10.2026 · Wortlaut 332 et 333 — LE PANNEAU DU PLANUNGSASSISTENT
+        (concept version 2). Il propose un PLAN pour la semaine et n ecrit rien :
+        une ligne acceptee passe par `setP`, la porte de cet ecran, avec ses
+        gardes ; une ligne posee se retire par la meme porte. */}
+    <PlanungsPanel week={week} ctxFuer={assistCtx} gewichte={gewichte}
+      stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
+      onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,"gemeldet",name)}
+      onZuruecknehmen={(z)=>setP(z.bi,z.pi,z.d,"gemeldet","")}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
@@ -16512,8 +16521,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
             <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
-            <td className="c"><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
-              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></td>
+            {/* 01.10.2026 · Wortlaut 331 (mesure de la fenetre 4) : la SEULE case de la
+                maison sans etiquette. La cible d une case est son etiquette, que la
+                feuille porte a 44 px ; nue dans sa cellule, celle-ci restait a 24 px. */}
+            <td className="c"><label aria-label={tt("Aktiv")}><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
+              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></label></td>
             <td><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
               onChange={e=>schreib({...k,gueltigAb:e.target.value})}/></td>
             {/* LE VERDICT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un

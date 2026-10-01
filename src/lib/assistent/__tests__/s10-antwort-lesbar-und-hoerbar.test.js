@@ -277,6 +277,23 @@ describe("S10 · rendu serveur (pas un navigateur) — l'écran de l'assistant",
     const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(EINSATZLEITUNG));
     for (const q of erlaubt) expect(html).toContain(q.beispiel);
   });
+  it("il parle le premier : à l'ouverture, le briefing du jour est déjà là, lu à l'heure donnée", () => {
+    // Mercredi 30.09.2026, 08:00 : trois personnes au plan du monde de banc.
+    const html = renderToStaticMarkup(createElement(AssistentFrage, {
+      gross: true, kontext: EINSATZLEITUNG, welt: mitAntraegen, speicher: null, jetzt: new Date(2026, 8, 30, 8, 0) }));
+    expect(html).toContain('data-anker="assistent.briefing"');
+    expect(html).toContain("Das Wichtigste für heute");
+    expect(html).toContain("Am Mittwoch, 30. September sind 3 Personen eingeplant und 2 frei.");
+    // Le briefing n'est pas une question de la personne : aucune bulle de question.
+    expect(html).not.toContain('data-anker="assistent.frage"');
+  });
+  it("le briefing du Mitarbeiter est sa Schicht, jamais le plan des autres", () => {
+    const html = renderToStaticMarkup(createElement(AssistentFrage, {
+      gross: true, kontext: MALIK, welt: mitAntraegen, speicher: null, jetzt: new Date(2026, 8, 30, 8, 0) }));
+    expect(html).toContain('data-anker="assistent.briefing"');
+    expect(html).not.toContain("Personen eingeplant");
+    expect(html).not.toContain("Adel Muster");
+  });
   it("posé dans un écran hôte : le libellé du champ, pas d'en-tête", () => {
     const html = renderToStaticMarkup(createElement(AssistentFrage, { kontext: MALIK, welt: null, speicher: null }));
     expect(html).toContain("Frage an Josan");

@@ -46,6 +46,11 @@ window.__maskieren = () => {
   const MAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
   const VERB = ["gemeldet als", "abgerechnet als", "aufenthalt", "arbeitserlaubnis"];
   const zahl = { namen: 0, vornamen: 0, telefon: 0, mail: 0, spalten: 0 };
+  // 01.10.2026 . le compteur des champs et des options : la fusion des
+  // ecritures des fenetres 4 et 6 l employait sans le declarer, et le masque
+  // levait « n is not defined » sur tout ecran qui porte un champ rempli, donc
+  // AUCUN cliche ne sortait (mesure sur Kunden et Kombinationen, fenetre 3).
+  let n = 0;
   const ersetze = (t) => {
     let r = t;
     NAMEN.forEach((x, i) => {
@@ -122,6 +127,7 @@ window.__maskieren = () => {
   }
   // Le compte des remplacements, par famille : un masque qui ne compte rien
   // ne prouve pas qu'il a regardé.
+  zahl.felder = n;
   return zahl;
 };
 window.__maskieren();

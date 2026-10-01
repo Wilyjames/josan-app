@@ -80,7 +80,11 @@ begin
 
   select array_agg(c.relname order by c.relname) into fehlend
     from pg_class c join pg_namespace s on s.oid = c.relnamespace
-   where s.nspname = 'public' and c.relkind = 'r'
+   -- 01.10.2026 (fenetre 1) : comme la garde de 20261001010000, les PARTITIONS
+   -- ne se classent pas une a une (event_log_2026_07 ... event_log_default) :
+   -- c est leur table mere qui porte la classe. Sans cette exclusion, la
+   -- migration echouait sur les treize partitions du journal.
+   where s.nspname = 'public' and c.relkind in ('r', 'p') and not c.relispartition
      and not exists (select 1 from public.tabellen_klassen k where k.tabelle = c.relname);
   if array_length(fehlend, 1) > 0 then
     raise exception 'il reste des tables sans classe: %', array_to_string(fehlend, ', ');

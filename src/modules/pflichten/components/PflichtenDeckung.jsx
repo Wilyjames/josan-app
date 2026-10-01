@@ -150,7 +150,12 @@ export default function PflichtenDeckung({
   const zr = ZEITRAUM_WORT(ergebnis.zeitraum);
 
   return (
-    <div className="kf-liste" data-anker="pflichten.deckung" data-testid="pflichten-deckung"
+    // 01.10.2026 · clause 311 (étalon §4, sixième faute) — `ganz` : la liste
+    // n'a plus de cadre à hauteur bornée qui défile DANS la page qui défile.
+    // Vu sur la capture d'avant : la cinquième obligation était coupée à
+    // mi-carte au bord du cadre. `pfl-deckung` porte la mise en page du bloc
+    // REDESIGN-311 · PFLICHTEN-DECKUNG.
+    <div className="kf-liste ganz pfl-deckung" data-anker="pflichten.deckung" data-testid="pflichten-deckung"
       style={{ marginBottom: 10 }}>
 
       <div className="kf-item blau" data-anker="pflichten.kopf">

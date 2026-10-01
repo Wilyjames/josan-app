@@ -227,11 +227,19 @@ export default function DatencenterView({ data, toast, drole = "" }) {
             🗑 {tt("Papierkorb")}{dz.imPapierkorb ? ` (${dz.imPapierkorb})` : ""}</button>
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert. Jedes Profil sieht zuerst seinen eigenen Bereich (Posteingang) und kann jederzeit auf das ganze Haus umschalten.")}</div>
+          {/* 01.10.2026 · clause 311 (étalon §1.2) — CE QUI EXPLIQUE SORT DE LA
+              VUE. Cette phrase de cinq lignes au téléphone (161 px mesurés)
+              poussait le premier document à 1 159 px du haut de l'écran. Elle
+              reste dans le DOM, mot pour mot, derrière une ⓘ qui s'ouvre au
+              doigt : une infobulle `title` ne s'ouvre pas sur un téléphone. */}
+          <details className="dz-erkl">
+            <summary>ⓘ {tt("Info")}</summary>
+            <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert. Jedes Profil sieht zuerst seinen eigenen Bereich (Posteingang) und kann jederzeit auf das ganze Haus umschalten.")}</div>
+          </details>
 
           {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
               „Eingang", der hier aufgegangen ist. */}
-          <div className="kpis vw-abstand">
+          <div className="kpis vw-abstand dz-kpis">
             <div className="kpi"><div className="ka" style={{ background: C.blue }} />
               <div className="kpi-row"><div className="kv">{dz.bilanz.neu}</div></div>
               <div className="kl">{tt("Neu")}</div></div>
@@ -358,7 +366,11 @@ export default function DatencenterView({ data, toast, drole = "" }) {
               règle 1 du brief : là où la LECTURE prime, la carte bat le
               tableau qui glisse. Au poste de travail, rien ne change : le
               tableau reste un tableau (les sondes a9-r07/a9-r22 le lisent). */}
-          {!!dz.sichtbar.length &&
+          {/* 01.10.2026 · clause 311 — `dz-tabelle` ENVELOPPE le cadre au lieu
+              de s'ajouter à sa classe : deux gardes (charte 4B, ronde
+              responsive) lisent `"table-scroll tbl-karten"` et `"tbl"` mot pour
+              mot, et le redessin ne touche pas aux prises. */}
+          {!!dz.sichtbar.length && <div className="dz-tabelle">
             <div className="table-scroll tbl-karten">
               <table className="tbl"><thead><tr>
                 <th>{tt("Kategorie")}</th><th>{tt("Dokument")}</th><th>{tt("Zuordnung")}</th>
@@ -448,7 +460,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                   </tr>
                 ))}
               </tbody></table>
-            </div>}
+            </div></div>}
         </div>
       </section>
 
