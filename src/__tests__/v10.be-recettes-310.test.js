@@ -329,3 +329,45 @@ describe("point 6 · be-schluss : second essai sur INDECIS, prechauffage, repara
     expect(uhrFuer({ anker: RESTAURER }, new Date("2026-10-01T15:21:00Z"))).not.toBe(uhrFuer({ anker: RESTAURER }, t));
   });
 });
+
+describe("point 7 · gf-4 : la fenetre choisit parmi les categories a regle propre, celle ou aucun euro ne bouge d abord", async () => {
+  const { fensterZeileWaehlen } = await import("../../scripts/v10/schirm/proben/be/gf-4.mjs");
+  const { zahl } = await import("../../scripts/v10/schirm/proben/_vt2609-kampagne.mjs");
+  const SRC = LOT("gf-4.mjs");
+  const INV = lies("src", "modules", "statistik", "components", "KostenInventar.jsx");
+  const OPT = ["pauschal_tage", "pauschal_umsatz", "direkt", "aufteilen"];
+  const z = (kategorie, anzahl, eigene, betrag, extra = {}) => ({ kategorie, standard: true, wirkung: "pauschal_tage", optionen: OPT,
+    positionen_anzahl: anzahl, eigene_regel_anzahl: eigene, eigene_regel: eigene > 0, betrag, ...extra });
+
+  it("la pastille ambre compte les positions qui echappent au reglage : ce n est pas une lecture fausse", () => {
+    expect(INV).toMatch(/z\.eigeneRegel > 0 && \(\s*<span className="wchip amber"/);
+  });
+
+  it("onze categories toutes a regle propre (le 26.09) : une est choisie, plus aucune exclusion", () => {
+    const elf = Array.from({ length: 11 }, (_, i) => z(`Kat ${i}`, 10 + i, 3 + i, `${100 * (i + 1)},00 €`));
+    expect(fensterZeileWaehlen(elf, zahl)).not.toBeNull();
+  });
+
+  it("d abord celle dont TOUTES les positions echappent (aucun euro deplace), puis le moins de positions qui suivent, puis le montant", () => {
+    const liste = [
+      z("Kraftstoff", 12, 10, "50,00 €"),
+      z("Unterkunft", 8, 8, "9 000,00 €"),
+      z("Material", 5, 5, "300,00 €"),
+    ];
+    expect(fensterZeileWaehlen(liste, zahl).kategorie).toBe("Material");
+    expect(fensterZeileWaehlen([liste[0]], zahl).kategorie).toBe("Kraftstoff");
+  });
+
+  it("les autres gardes restent : sans libelle, hors standard, ou sans Wirkung sans cible a offrir : jamais", () => {
+    expect(fensterZeileWaehlen([z("", 1, 1, "1,00 €")], zahl)).toBeNull();
+    expect(fensterZeileWaehlen([z("A", 1, 1, "1,00 €", { standard: false })], zahl)).toBeNull();
+    expect(fensterZeileWaehlen([z("B", 1, 1, "1,00 €", { optionen: ["pauschal_tage", "direkt", "aufteilen"] })], zahl)).toBeNull();
+  });
+
+  it("la branche de fenetre passe par fensterZeileWaehlen, et le filtre !z.eigene_regel n y est plus", () => {
+    expect(SRC).toContain("const zeileFenster = !zeileLeer && imFenster ? fensterZeileWaehlen(offenZumStellen, zahl) : null;");
+    expect(SRC).not.toMatch(/z\.kategorie && z\.standard && !z\.eigene_regel/);
+    // la ligne VIDE hors fenetre garde sa garde (une categorie vide n a pas de position)
+    expect(SRC).toMatch(/z\.standard && z\.leer && zahl\(z\.betrag\) === 0 && !z\.eigene_regel/);
+  });
+});
