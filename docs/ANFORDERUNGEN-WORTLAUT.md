@@ -6135,3 +6135,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    S12 pour les dimensions 8 à 17). Les versions 1 font foi (274) ; l'ordre
    des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
    par la chaîne et se déploie (265).]
+
+« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Wilfrid, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
+
+[→ (277) LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du
+   profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le
+   concept est mené à son terme et sa mission d'exécution est écrite ; la
+   création du profil dans la matrice reste la décision de Wilfrid, à lui
+   poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
+   n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
+   dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
