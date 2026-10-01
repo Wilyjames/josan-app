@@ -28,6 +28,8 @@ import { kundeEntscheidung } from "../kunden.js";
 import { LNW_VORLAGE_ID } from "../lnwVordruck.js";
 import { lnWarteschlange } from "../../modules/ln/dossier.js";
 import { postfachBaustellen } from "../../modules/dateien/logic.js";
+import { parseAnsprechpartner } from "../../modules/ln/management.js";
+import { zusatzNormalisieren } from "../woche.js";
 import { lehrenFuer, LEHRE_BEREICHE } from "./lehren.js";
 import { lehrenRepository } from "./repository.js";
 import { faelleAusKlassisch, faelleAusDokumenten, faelleVereinen, statistik } from "./statistik.js";
@@ -115,6 +117,45 @@ export function kundeFuerBaustelle(weeks, baustelle) {
 export function kastenFuerBaustelle(weeks, baustelle) {
   const liste = postfachBaustellen(weeks || []).filter((b) => gleich(b.title, baustelle));
   return liste.length ? liste[liste.length - 1].key : null;
+}
+
+/**
+ *  LES CONTACTS D'UN CHANTIER — ce que l'action « Kontakt für die Unterschrift
+ *  bestätigen » OUVRE (§4). Deux sources de la maison, lues telles quelles :
+ *   · le Zusatz des jours des Kästen (`z.kontakte`, update 2) : contact de
+ *     nuit, Einweisung, Ansprechpartner ;
+ *   · l'Ansprechpartner du jour (`ap`, texte libre « Nom · Tel »), lu par
+ *     `parseAnsprechpartner` (ln/management.js) et non par une règle d'ici.
+ *  Rend une liste (vide = lu, et aucun contact) ; `null` quand les semaines
+ *  ne sont pas lues.
+ */
+export function kontakteFuer({ weeks = null, kaesten = [], ansprech = [] } = {}) {
+  if (!Array.isArray(weeks)) return null;
+  const raus = [], gesehen = new Set();
+  const nimm = (name, tel) => {
+    const n = txt(name), t = txt(tel);
+    if (!n && !t) return;
+    const k = slug(n) + "|" + t.replace(/[^0-9+]/g, "");
+    if (gesehen.has(k)) return;
+    gesehen.add(k);
+    raus.push({ name: n || null, tel: t || null });
+  };
+  const keys = new Set(nurListe(kaesten).map(txt));
+  for (const w of weeks) {
+    if (!w || !Array.isArray(w.blocks)) continue;
+    w.blocks.forEach((b, bi) => {
+      if (!b || !keys.has(`${txt(w.tag)}|${bi}`)) return;
+      for (const D of nurListe(b.days)) {
+        const z = D && D.z ? zusatzNormalisieren(D.z) : null;
+        for (const k of nurListe(z && z.kontakte)) nimm(k.name, k.tel);
+      }
+    });
+  }
+  for (const roh of nurListe(ansprech)) {
+    const p = parseAnsprechpartner(roh);
+    if (p) nimm(p.name || p.roh, p.tel);
+  }
+  return raus;
 }
 
 /** Les expériences citables d'une préparation d'Unterkunft ou de matériel :

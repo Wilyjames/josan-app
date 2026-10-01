@@ -47,6 +47,11 @@ import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
+// 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
+// concret v1, §4). La carte lit ses sources elle-même ; l'hôte ne lui donne
+// que la situation (client, Kasten, début) et les contacts du chantier.
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
+import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
 
 export default function LnwTab({
   data, week = null,
@@ -236,6 +241,21 @@ export default function LnwTab({
     shareId: (gewaehlt.shareIds || [])[0] || "",
   }), [gewaehlt]);
 
+  // 01.10.2026 · S6 — LA SITUATION QUE LA CARTE « ERFAHRUNG » REÇOIT. Le
+  // client du Kasten choisi, la clé du Kasten (le dossier préparé n'est pas
+  // dans son propre passé) et le premier jour (seuls les dossiers commencés
+  // avant comptent). Un client absent du plan reste `null` : la statistique
+  // dira « Kunde unbekannt », elle ne comparera pas sur rien.
+  const erfahrungKontext = useMemo(() => (!gewaehlt ? null : {
+    kunde: clean(gewaehlt.kunde) || null,
+    baustelle: clean(gewaehlt.title) || null,
+    kasten: gewaehlt.key,
+    vor: gewaehlt.von instanceof Date && !isNaN(gewaehlt.von) ? isoDay(gewaehlt.von) : null,
+  }), [gewaehlt]);
+  const erfahrungKontakte = useMemo(
+    () => kontakteFuer({ weeks, kaesten: kaestenDerGruppe, ansprech: (bund && bund.ansprech) || [] }),
+    [weeks, kaestenDerGruppe, bund]);
+
   return (
     <section className="lnw-tab" aria-label={tt("LNW-Vorbereitung")} data-anker="lnw.schirm">
       <div className="lnw-wahl" data-anker="lnw.wahl">
@@ -312,6 +332,16 @@ export default function LnwTab({
           akteur={akteur}
           toast={toast}
         />
+      )}
+
+      {/* 01.10.2026 · S6 — « Lors de la préparation du prochain LN pour ce
+          client, Josan affiche » la statistique et la leçon (§4). Sous la
+          préparation, jamais à sa place : elle n'en retire rien. */}
+      {gewaehlt && gruppe && (
+        <div data-anker="erfahrung.wirt">
+          <ErfahrungAbschnitt bereich="ln" kontext={erfahrungKontext} weeks={weeks}
+            stammdaten={sd} kontakte={erfahrungKontakte} toast={toast} />
+        </div>
       )}
     </section>
   );
