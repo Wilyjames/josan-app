@@ -420,6 +420,41 @@ async function abgelegt(typ = LNW_INFRAGO) {
   return { dokumentAblage, dok: a.dokument, gabarit, sitzung, schreibe, KM };
 }
 
+// ============================================================
+//  CHAÎNE · LES LIGNES ablage.js DU RAPPORT L5 — retirer `.skip` LE JOUR où
+//  la fenêtre 1 les pose. Mesuré le 01.10 sur une copie patchée : vert (et
+//  k1676, L4, ce banc : 150/150). Tant qu'elles ne sont pas posées, ce bloc
+//  est SAUTÉ et le dit : la porte du magasin ne transmet pas `kundenModus`,
+//  seule `kundenModusSchreiben` juge le mode, et la trace a pour acteur le
+//  compte de la session (le Sakra), le client restant nommé dans `name`.
+// ============================================================
+describe.skip("CHAÎNE · lignes ablage.js du rapport L5 (en attente de pose)", () => {
+  it("la porte du magasin juge le mode, marque le chemin, et la trace nomme le client acteur et le Sakra", async () => {
+    const W = welt();
+    vi.resetModules();
+    const { dok, gabarit, sitzung, schreibe, dokumentAblage } = await abgelegt();
+    const direkt = await dokumentAblage.unterschreiben(dok.id, gabarit, {
+      zone: "auftraggeber", bild: STRICH, person: FRIDA, kundenName: KUNDE_NAME, einsaetze: EINS(),
+      ereignisId: "kmo-x", zeit: JETZT, kundenModus: sitzung,
+    });
+    expect(direkt.refus.code).toBe("kundenmodus_anderer_gastgeber");
+    const r = await schreibe();
+    expect(r.refus).toBeUndefined();
+    expect(W.dok(dok.id).unterschriften[0].modus).toBe("kundenmodus");
+    const k = await dokumentAblage.korrekturAnfordern(dok.id, { von: KUNDE_NAME, art: "papier", grund: "Auf Papier", gabarit, imAuftragVon: "Berta Muster" });
+    expect(k.refus).toBeUndefined();
+    await journalFertig();
+    const log = W.lies("state:eventlog") || [];
+    const s = log.find((v) => v.aktion === "ausgangsdokument_unterschrieben");
+    expect(s.akteur).toBe(KUNDE_NAME);
+    expect(s.rolle).toBe("Kunde");
+    expect(s.details).toMatchObject({ imAuftragVon: "Berta Muster", modus: "kundenmodus" });
+    const kk = log.find((v) => v.aktion === "ausgangsdokument_korrektur_angefordert");
+    expect(kk.akteur).toBe(KUNDE_NAME);
+    expect(kk.details.imAuftragVon).toBe("Berta Muster");
+  });
+});
+
 describe("CHAÎNE · §3.5, §6.2, §6.3 — la vraie porte, sur un monde inventé", () => {
   it("la signature du client se range sous SON nom, le Sakra nommé à côté ; la trace nomme les deux ; rien ne dit « confirmé » à tort", async () => {
     const W = welt();
