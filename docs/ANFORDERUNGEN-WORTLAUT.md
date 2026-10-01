@@ -6771,3 +6771,27 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    sur les deux mondes, puisque plusieurs de ces écrans n'existent que dans
    elle ; donc les rouges de la suite et du balayage se ferment en premier,
    puis la bascule, puis la campagne d'écran, un seul navigateur à la fois.]
+
+« tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... »
+
+[→ (311) TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À
+   L'ORDINATEUR ET AU TÉLÉPHONE. Le jugement est de Wilfrid et il porte sur
+   tout : les écrans programmés depuis lundi sont laids aux deux largeurs.
+   Ce ne sont pas des retouches de largeur (clause 307) ni un texte écrasé
+   (clause 308) : c'est le dessin lui-même. Le périmètre est celui du
+   registre des écrans nés après l'Abbildung (vingt-cinq écrans) plus ce que
+   le registre ne nomme pas encore : l'assistant « Frage an Josan », le mode
+   client, le Datencenter K1, les écrans du Qualitätsmanagement, le champ des
+   décisions et le Kompass, le Nachtrag et les Konditionen du Lohn, la
+   Verbrauchsart du Material. La mesure : la charte de la maison
+   (docs/DESIGN-PREMIUM.md, clause 228 « le rendu premium pour tout ce qui
+   est livré et tout ce qui le sera »), et pour étalon ce que Wilfrid a
+   lui-même vu et approuvé aujourd'hui, l'en-tête allégé du Baustellenkasten
+   (« c top »). Chaque écran se prouve par deux captures avant et deux
+   après, à 1440 px et à 375 px, la page rechargée à la largeur, et rien ne
+   se dit beau sans avoir été regardé. Les ancres `data-anker` ne bougent
+   pas : elles portent les recettes de la clause 310. La clause 306 (ne pas
+   changer le dessin de l'assistant de planification) cède devant celle-ci
+   pour les écrans nés depuis lundi, et tient pour les écrans plus anciens.
+   Chaque fenêtre redessine sa région, la fenêtre 4 tient la charte et la
+   revue, la fenêtre 1 répartit, fusionne et met en ligne.]
