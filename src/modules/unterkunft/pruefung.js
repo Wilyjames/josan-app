@@ -211,3 +211,121 @@ export function praemissenLesen({ weeks = null, mitarbeiter = null, baustellenAd
     tragfaehig: Array.isArray(weeks) && !!(regeln && typeof regeln === "object"),
   });
 }
+
+// ============================================================
+//  LA SÉLECTION AUTOMATIQUE DES CANDIDATS — Wortlaut 322, second temps.
+//
+//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  canditats.. ensuite un examen se fait humainement. »
+//
+//  Donc la Prüfung ne se contente pas de calculer dans le vide : elle INSCRIT
+//  ce qu'elle a trouvé, pour qu'on le retrouve sans elle. Ce qui engage
+//  l'argent, lui, reste un clic d'homme (tranché par la fenêtre intégratrice,
+//  clause 317, selon le concept du 30.09 : « rien ne se réserve ici »).
+//
+//  CE FICHIER NE TOUCHE À AUCUN MAGASIN. Il DIT ce qu'il faudrait inscrire et
+//  ce qu'il faudrait retirer ; le veilleur passe par les portes du dépôt, qui
+//  gardent leurs refus et écrivent leur Verlauf. Une couche pure qui écrirait
+//  serait intestable, et c'est précisément ce que le reste du module évite.
+//
+//  LES QUATRE PIÈGES, ET ILS SONT TOUS DANS LA RÉVERSIBILITÉ.
+//
+//   ① UN RETRAIT HUMAIN TIENT. Le responsable écarte un candidat avec un
+//      motif (la porte l'exige). Si le tour suivant le réinscrivait, l'homme
+//      devrait le retirer chaque jour, et l'automatique deviendrait une
+//      nuisance qu'on apprend à ignorer. Un candidat `entfernt` sur la même
+//      clé NE REVIENT PAS.
+//
+//   ② UN CANDIDAT À LA MAIN NE SE FAIT PAS EFFACER PAR LA MACHINE. Le tour ne
+//      retire QUE ce qu'il a inscrit lui-même (`quelle: "automatisch"`) :
+//      effacer le travail d'un homme parce qu'un plan a bougé serait pire que
+//      ne rien faire.
+//
+//   ③ REJOUER NE DOUBLE PAS. La clé d'un candidat est la même que celle du
+//      refus de doublon de la porte : la personne, la Baustelle et le premier
+//      jour. Le même tour joué dix fois inscrit une fois.
+//
+//   ④ ET UN TOUR QUI N'A RIEN LU N'EFFACE RIEN. Sans plan lu, « plus aucun
+//      cas » n'est pas un fait : c'est une lecture manquée, et retirer les
+//      candidats sur cette base les ferait disparaître à chaque hoquet du
+//      réseau.
+// ============================================================
+
+/** L'acteur d'un acte automatique. Ce n'est NI une personne NI un libellé de
+ *  fonction (Wortlaut 260) : c'est la machine, et elle se nomme comme telle,
+ *  pour qu'aucune trace ne laisse croire qu'un homme a décidé. */
+export const PRUEFUNG_AKTEUR = "Automatische Prüfung";
+
+/** La source d'un candidat : la machine, ou une main. */
+export const KANDIDAT_QUELLEN = Object.freeze(["automatisch", "hand"]);
+
+/** La clé d'un candidat, la MÊME que celle du refus de doublon de la porte
+ *  (`kandidatHinzufuegen`) : la personne, la Baustelle, le premier jour. */
+export function kandidatSchluessel({ mitarbeiterName, baustelle, von } = {}) {
+  return `${clean(mitarbeiterName).toLowerCase()}|${clean(baustelle).toLowerCase()}|${clean(von).slice(0, 10)}`;
+}
+
+/**
+ *  Ce que le tour inscrirait et ce qu'il retirerait, sans rien écrire.
+ *
+ *  `faelle` : les dossiers chiffrés (avec leur `orientierung` et leur
+ *  `motiv`). `kandidaten` : ce que le magasin porte déjà, retirés compris.
+ *  `praemissen` : ce que le tour a pu lire.
+ */
+export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = null } = {}) {
+  const prem = praemissen || { tragfaehig: true };
+  // ④ Un tour qui n'a pas lu le plan ne conclut rien, et surtout n'efface rien.
+  if (!prem.tragfaehig)
+    return { anlegen: [], entfernen: [], grund: "nicht gelesen" };
+
+  const vorhanden = new Map();
+  for (const k of kandidaten || []) {
+    if (!k) continue;
+    vorhanden.set(kandidatSchluessel(k), k);
+  }
+
+  const anlegen = [];
+  const gewaehlt = new Set();
+  for (const f of faelle || []) {
+    // La sélection, et c'est le §3 du concept : seuls les cas « Unterkunft
+    // prüfen » sont des candidats. Un cas sans besoin, un cas déjà logé ici et
+    // un cas dont les données manquent ne sont pas des candidats — le dernier
+    // se dit à l'écran comme « Angaben fehlen », il ne s'inscrit pas comme un
+    // besoin qu'on n'a pas établi.
+    if (f.orientierung !== "unterkunft_pruefen") continue;
+    const tage = Array.isArray(f.tage) ? f.tage : [];
+    const von = clean(f.von) || tage[0] || "";
+    const bis = clean(f.bis) || tage[tage.length - 1] || von;
+    if (!von) continue;
+    const neu = {
+      mitarbeiterId: clean(f.mitarbeiterId) || "",
+      mitarbeiterName: clean(f.mitarbeiterName),
+      baustelle: clean(f.baustelle),
+      von, bis,
+      // LE MOTIF VIENT DU DOSSIER, il ne se réinvente pas ici : c'est la
+      // phrase que l'écran montre déjà, donc l'homme lit la même raison que
+      // celle qui a servi à sélectionner.
+      grund: clean(f.motiv) || "Automatisch ausgewählt: Unterkunft prüfen",
+      quelle: "automatisch",
+    };
+    const s = kandidatSchluessel(neu);
+    if (gewaehlt.has(s)) continue;
+    gewaehlt.add(s);
+    const da = vorhanden.get(s);
+    // ③ Déjà inscrit : rien à faire. ① Écarté par un homme : il ne revient pas.
+    if (da) continue;
+    anlegen.push(neu);
+  }
+
+  // ② Ce que le tour retire : SES propres inscriptions dont le cas a disparu.
+  const entfernen = [];
+  for (const [s, k] of vorhanden) {
+    if (k.entfernt) continue;
+    if (clean(k.quelle) !== "automatisch") continue;
+    if (gewaehlt.has(s)) continue;
+    entfernen.push({ id: k.id,
+      grund: "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr." });
+  }
+
+  return { anlegen, entfernen, grund: "" };
+}
