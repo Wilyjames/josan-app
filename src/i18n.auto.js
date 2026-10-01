@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)": "estimé : distance × règle de trajet (pas encore de demande de carburant)",
   // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
     "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "pas de plafond fixe : la limite découle de la rentabilité (Wortlaut 273)",
     "Wirtschaftlichkeitsgrenze": "Limite de rentabilité",
@@ -9377,6 +9378,7 @@ export default {
     "Vorschlag der Planung übernommen": "Proposition de planification reprise",
   },
   "en": {
+    "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)": "estimated: distance × travel rule (no fuel request yet)",
   // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
     "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "no fixed cap: the limit follows from cost-effectiveness (Wortlaut 273)",
     "Wirtschaftlichkeitsgrenze": "Cost-effectiveness limit",
@@ -18735,6 +18737,7 @@ export default {
     "Vorschlag der Planung übernommen": "Planning proposal taken over",
   },
   "tr": {
+    "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)": "tahmini: mesafe × yol kuralı (henüz yakıt talebi yok)",
   // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
     "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "sabit tavan yok: sınır ekonomiklikten çıkar (Wortlaut 273)",
     "Wirtschaftlichkeitsgrenze": "Ekonomiklik sınırı",
@@ -28093,6 +28096,7 @@ export default {
     "Vorschlag der Planung übernommen": "Planlama önerisi devralındı",
   },
   "pl": {
+    "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)": "szacunek: odległość × zasada przejazdu (brak jeszcze wniosku o paliwo)",
   // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
     "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "brak stałego limitu: granica wynika z opłacalności (Wortlaut 273)",
     "Wirtschaftlichkeitsgrenze": "Granica opłacalności",
@@ -37458,6 +37462,7 @@ export default {
     "Vorschlag der Planung übernommen": "Przejęto propozycję planowania",
   },
   "ro": {
+    "geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)": "estimat: distanță × regula de drum (încă nicio cerere de carburant)",
   // 30.09.2026 · Wortlaut 273 : règle Tankgeld de Kraftstoff, limite par nuit.
     "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)": "niciun plafon fix: limita rezultă din rentabilitate (Wortlaut 273)",
     "Wirtschaftlichkeitsgrenze": "Limita de rentabilitate",

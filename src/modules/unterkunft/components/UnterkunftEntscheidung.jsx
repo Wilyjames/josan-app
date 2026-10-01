@@ -74,7 +74,7 @@ import {
   kandidatFehler, regelMitKraftstoff, wirtschaftlichkeitsGrenze,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
-import { planSignal, tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
+import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from "../tankgeld.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -189,7 +189,11 @@ export default function UnterkunftEntscheidung({
       // Concept §2 : « Un signal important dans l'une des deux familles peut
       // suffire. » Coût (le Tank d'un jour appris du passé × les jours
       // planifiés) et Repos (les jours d'affilée), avec les seuils marqués.
-      const signal = planSignal({ proTag: f.tankProTag, planTage: (f.tage || []).length,
+      // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
+      // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
+      // la première demande, et non après.
+      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln });
+      const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
         nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal,
@@ -210,8 +214,8 @@ export default function UnterkunftEntscheidung({
       // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
-      const tank = f.tankProTag != null ? signal.vergleich : null;
-      return { ...dossier, tank, tankTage: f.tankTage || 0, manuell: f.manuell || null,
+      const tank = kosten.proTag != null ? signal.vergleich : null;
+      return { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
     });
@@ -625,7 +629,9 @@ export default function UnterkunftEntscheidung({
                           </span>
                         )}
                         <span className="hint">
-                          {`${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
+                          {d.kostenQuelle === "regel"
+                            ? tt("geschätzt: Entfernung × Fahrtregel (noch keine Tank-Anfrage)")
+                            : `${tt("aus bisherigen Tank-Anfragen")}: ${d.tankTage} ${tt("Tag(e)")}`}
                         </span>
                       </>
                       : <span className="hint">{tt("kein Tank-Verlauf für diese Strecke")}</span>}
