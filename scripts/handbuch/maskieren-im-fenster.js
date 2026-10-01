@@ -46,6 +46,11 @@ window.__maskieren = () => {
   const MAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
   const VERB = ["gemeldet als", "abgerechnet als", "aufenthalt", "arbeitserlaubnis"];
   const zahl = { namen: 0, vornamen: 0, telefon: 0, mail: 0, spalten: 0 };
+  // 01.10.2026 . le compteur des champs et des options : la fusion des
+  // ecritures des fenetres 4 et 6 l employait sans le declarer, et le masque
+  // levait « n is not defined » sur tout ecran qui porte un champ rempli, donc
+  // AUCUN cliche ne sortait (mesure sur Kunden et Kombinationen, fenetre 3).
+  let n = 0;
   const ersetze = (t) => {
     let r = t;
     NAMEN.forEach((x, i) => {
@@ -70,26 +75,45 @@ window.__maskieren = () => {
     const r = ersetze(k.nodeValue);
     if (r !== k.nodeValue) k.nodeValue = r;
   }
-  // MESURÉ le 01.10 : React REMET la valeur d'un champ contrôlé au rendu
-  // suivant (un redimensionnement suffit), et le cliché peut arriver après.
-  // Un champ qui portait un nom, un téléphone ou un courriel garde donc, EN
-  // PLUS de la valeur remplacée, un texte rendu invisible par un style que
-  // React ne réécrit pas.
+  // 01.10.2026 . REACT RESTAURE LA VALEUR D UN CHAMP, et c est pourquoi le
+  // remplacement seul ne suffit pas ici. Ecrire `i.value` marche jusqu au
+  // prochain rendu : si le cliche est pris apres, le nom est REVENU, et le
+  // masque aura compte un remplacement qu il n a plus. Un masque qui se croit
+  // pose est pire qu un masque absent, parce que personne ne verifie ensuite.
+  //
+  // Le champ est donc AUSSI rendu transparent. La transparence, elle, ne vient
+  // pas de l etat de React : elle tient jusqu a la photo. Les deux ensemble,
+  // parce que le remplacement protege si le champ reste tel quel et que la
+  // transparence protege s il est reecrit. (Constat de la fenetre 6 ; fusion
+  // des deux ecritures, fenetres 4 et 6, par la fenetre 1 : le placeholder et
+  // la marque data-maskiert viennent de la 6, le selecteur et le compte de la 4.)
   document.querySelectorAll("input,textarea").forEach((i) => {
     const r = ersetze(i.value);
     if (r !== i.value) {
       i.value = r;
       i.style.setProperty("color", "transparent", "important");
-      i.style.setProperty("text-shadow", "0 0 0 transparent", "important");
+      i.style.setProperty("text-shadow", "none", "important");
       i.setAttribute("data-maskiert", "1");
+      n++;
     }
     const p = ersetze(i.placeholder || "");
-    if (p !== (i.placeholder || "")) i.placeholder = p;
+    if (p !== (i.placeholder || "")) { i.placeholder = p; n++; }
   });
-  document.querySelectorAll("select").forEach((sel) => [...sel.options].forEach((o) => {
-    const r = ersetze(o.text);
-    if (r !== o.text) o.text = r;
-  }));
+  // Le MEME defaut vit ici : `o.text` est aussi restaurable par React, et
+  // l option CHOISIE s affiche dans le selecteur ferme. Meme remede, et il
+  // porte sur le selecteur entier : une option masquee dans une liste fermee
+  // ne se voit pas, mais celle qui est choisie, si.
+  document.querySelectorAll("select").forEach((sel) => {
+    let touche = false;
+    [...sel.options].forEach((o) => {
+      const r = ersetze(o.text);
+      if (r !== o.text) { o.text = r; touche = true; n++; }
+    });
+    if (touche) {
+      sel.style.setProperty("color", "transparent", "important");
+      sel.style.setProperty("text-shadow", "none", "important");
+    }
+  });
   const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
   for (const t of document.querySelectorAll("table")) {
     const ths = [...t.querySelectorAll("thead th, tr:first-child th")];
@@ -103,6 +127,7 @@ window.__maskieren = () => {
   }
   // Le compte des remplacements, par famille : un masque qui ne compte rien
   // ne prouve pas qu'il a regardé.
+  zahl.felder = n;
   return zahl;
 };
 window.__maskieren();

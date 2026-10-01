@@ -1,9 +1,33 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
+
+// La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
+const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+
+  // ----------------------------------------------------------------
+  //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
+  //  Mesuré : une minute par fichier servi, la racine sans réponse en 30 s.
+  //  Cause : `.claude/worktrees` porte cent dix arbres d'agents, chacun une
+  //  copie entière de `src`. Sans réglage, Vite les SURVEILLE tous et les
+  //  PARCOURT tous pour chercher ses points d'entrée. La suite de bancs les
+  //  écartait déjà (`test.exclude` ci-dessous) ; le serveur, non.
+  //  Le serveur ne regarde donc que l'arbre qu'il sert, et l'optimiseur
+  //  part du seul `index.html` de la racine.
+  // ----------------------------------------------------------------
+  server: {
+    // Les motifs partent de la RACINE SERVIE, jamais de « ** » : une fenêtre qui
+    // travaille dans `.claude/worktrees/<x>` sert son propre arbre, dont le
+    // chemin CONTIENT `.claude`. Avec `**/.claude/**`, son serveur ne voyait
+    // plus aucune de ses propres écritures (constat du 01.10 au soir : six
+    // règles commitées absentes de la feuille servie).
+    watch: { ignored: ['.claude', '_staging-prod-mirror-*', '.codex_*', 'dist', 'docs'].map((d) => `${RACINE}/${d}/**`) },
+  },
+  optimizeDeps: { entries: ['index.html'] },
 
   // ----------------------------------------------------------------
   //  DEFAUT n°271 — le banc rougissait sous contention, sur un fichier

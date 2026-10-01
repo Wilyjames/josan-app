@@ -287,7 +287,16 @@ const ROLLE_LABEL = {
  *  LE PROFIL NON PLUS N EST PAS PRIS AU HASARD : c est `fahrgemeinschaft` ou
  *  rien. Il n a pas la vue « Berichte », donc meme pendant les trois secondes
  *  ou la surcharge existe il ne gagne aucune prise. */
-const MATRIX_ZEILE = 21;
+/*  01.10.2026 (clause 310, PLAN-42 fiches 37 et 38) : LA LIGNE PAR SON
+ *  LIBELLE, PLUS PAR SON RANG. `SCHREIB_BEREICHE` compte 47 domaines
+ *  aujourd hui (38 le 25.09) et `berichte_lesen` y est au rang 25 (24 le
+ *  25.09) : le rang 21 visait « lohn » le 25.09. Le libelle de domaine passe
+ *  par tt() (App.jsx, matrice 🔑 : `<b>{tt(SCHREIB_BEREICHE[b].label)}</b>`),
+ *  donc il se cherche dans les six langues de l application ; la liste est
+ *  gardee contre roles.js et i18n.auto.js par v10.be-recettes-310. Le rang ne
+ *  sert plus que de repli quand aucun libelle ne colle. */
+const MATRIX_LABELS = ["Berichte lesen", "Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"];
+const MATRIX_ZEILE = 25;
 const MATRIX_SIGNATUR = ["Administrator", "Geschäftsführung", "Teamleiter"];
 const MATRIX_ROLLE = "fahrgemeinschaft";
 
@@ -714,6 +723,50 @@ function zuwachsUrteil(vorlauf, nachlauf, mindest = 1) {
       : null,
   };
 }
+
+/** 01.10.2026 (clause 310, PLAN-42 fiches 36, 37 a 39) : LE COMPTE QUI MONTE,
+ *  ATTENDU COMME UN FAIT.
+ *
+ *  MESURE : `master-sperrregel` (fenetres du 25 et du 26.09) et
+ *  `master-mitarbeiter-crud` (tour du 25.09) ont rendu FAIL « le journal ne
+ *  gagne que 0 ligne » sur des gestes dont l effet, lui, etait relu. Deux
+ *  faits de l application expliquent un zero lu trop tot :
+ *   · la trace s ecrit APRES le travail : `dokumentRegelSetzen` ecrit les
+ *     Stammdaten, lit toute la maison, sonne une cloche par homme bloque,
+ *     retire les cloches, PUIS trace (verwaltung/repository.js l.3247 a
+ *     3311) ; le retrait d un Mitarbeiter trace apres sa cascade (App.jsx
+ *     l.16080) ;
+ *   · l ecran Verlauf lit le journal UNE fois, a son montage
+ *     (VerlaufView.jsx l.262 a 283, `useEffect(..., [nurKey])`) : monte avant
+ *     l arrivee de la ligne, il ne la montrera jamais, et deux releves egaux
+ *     a 700 ms y sont « stables » pour toujours.
+ *  On relit donc le compte jusqu a ce qu il ait gagne `mindest` lignes, borne
+ *  a `sekunden` (240 s, la borne des autres attentes du lot), et entre deux
+ *  releves on QUITTE le Verlauf pour un autre ecran puis on y revient : c est
+ *  le remontage qui relit le journal. Jamais un rechargement de page : il
+ *  tuerait une trace encore en vol. Rend { nachlauf, spur } ; `spur` porte
+ *  `gewartet_s` et `versuche`, et son `ok` reste celui de `zuwachsUrteil`. */
+async function verlaufZuwachsAbwarten(page, o, code, vorlauf, mindest, { sekunden = 240, weg = SCHIRM.stamm } = {}) {
+  const t0 = Date.now();
+  let versuche = 0, nachlauf = null, spur = null;
+  for (;;) {
+    versuche++;
+    nachlauf = await verlaufZaehlen(page, o, code);
+    spur = zuwachsUrteil(vorlauf, nachlauf, mindest);
+    if (spur.ok === true || Date.now() - t0 > sekunden * 1000) break;
+    await zumSchirm(page, o, weg).catch(() => null);
+    await warten(3000);
+  }
+  return { nachlauf, spur: { ...spur, gewartet_s: Math.round((Date.now() - t0) / 1000), versuche } };
+}
+
+/** Une trace que l on ne peut pas compter ne se tait pas derriere un PASS :
+ *  `zuwachsUrteil` rend `ok: null` quand aucun des deux releves ne se lit, et
+ *  la fiche fait de la trace une etape. Rend le motif, ou null si la trace est
+ *  jugee (vraie ou fausse). */
+const spurUnlesbar = (spur, code) => (spur && spur.ok === null
+  ? `le journal ne se lit pas pour « ${code} » (aucun des deux releves n est un compte ni une liste de tete) : la trace que la fiche exige n est pas jugee`
+  : null);
 
 // ============================================================
 //  L ECRAN « MEIN KONTO » — TEAM & ROLLEN
@@ -1163,21 +1216,38 @@ const matrixStandard = (page, zeile) => page.evaluate((zeile) => {
  *
  *  LE PROFIL EST LUI AUSSI IMPOSE : `fahrgemeinschaft`, qui n a pas la vue
  *  « Berichte ». Pas de « premier profil libre » non plus. */
-function matrixZielWaehlen(matrix) {
+/** La ligne `berichte_lesen` telle que l ecran la rend, pour `lu` : son rang,
+ *  son libelle, chaque profil coche ou ferme, et le bouton Standard. Elle est
+ *  ecrite a CHAQUE verdict de la matrice, pour que le prochain refus se lise
+ *  en un regard (le 25.09, `lu` ne gardait que `zeilen: 38`). */
+export function berichteZeile(matrix) {
+  const z = ((matrix && matrix.zeilen) || []).find((x) => MATRIX_LABELS.includes(x.bereich)) || null;
+  if (!z) return { gefunden: false, zeilen: ((matrix && matrix.zeilen) || []).length, labels: MATRIX_LABELS };
+  return { gefunden: true, i: z.i, bereich: z.bereich, standard: z.standard,
+    an: z.rollen.filter((r) => r.an).map((r) => r.name),
+    gesperrt: z.rollen.filter((r) => r.gesperrt).map((r) => r.name),
+    frei: z.rollen.filter((r) => !r.an && !r.gesperrt).map((r) => r.name) };
+}
+
+export function matrixZielWaehlen(matrix) {
   const passt = (z) => !z.standard
     && z.rollen.filter((r) => r.an).length === MATRIX_SIGNATUR.length
     && MATRIX_SIGNATUR.every((n) => z.rollen.some((r) => r.an && r.gesperrt && r.name === n));
   const bevorzugteRolle = ROLLE_LABEL[MATRIX_ROLLE];
   const frei = (z) => z && z.rollen.some((r) => !r.an && !r.gesperrt && r.name === bevorzugteRolle);
+  const nachLabel = matrix.zeilen.find((x) => MATRIX_LABELS.includes(x.bereich)) || null;
+  let z = nachLabel && passt(nachLabel) && frei(nachLabel) ? nachLabel : null;
+  let wie = z ? "libelle « Berichte lesen » + signature" : null;
   const bevorzugt = matrix.zeilen[MATRIX_ZEILE];
-  let z = bevorzugt && passt(bevorzugt) && frei(bevorzugt) ? bevorzugt : null;
-  let wie = z ? "index prefere + signature" : null;
+  if (!z && !nachLabel && bevorzugt && passt(bevorzugt) && frei(bevorzugt)) { z = bevorzugt; wie = "rang prefere + signature (aucun libelle connu)"; }
   if (!z) { z = matrix.zeilen.find((x) => passt(x) && frei(x)) || null; wie = z ? "premiere ligne a la signature" : null; }
   if (!z) {
     const ohne = matrix.zeilen.filter((x) => !x.standard).map((x) => x.bereich).slice(0, 6);
     const mit = matrix.zeilen.filter((x) => x.standard).map((x) => x.bereich);
-    return { ok: false,
-      grund: `aucune ligne de la matrice ne porte la signature exigee (${MATRIX_SIGNATUR.join(" / ")}, les trois fermees,`
+    const b = berichteZeile(matrix);
+    return { ok: false, berichte: b,
+      grund: (b.gefunden ? `la ligne « ${b.bereich} » (rang ${b.i}) porte coches ${JSON.stringify(b.an)}, fermes ${JSON.stringify(b.gesperrt)}, Standard ${b.standard ? "present" : "absent"} ; ` : `aucune ligne de la matrice ne porte le libelle « Berichte lesen » (${b.zeilen} lignes lues) ; `)
+        + `aucune ligne de la matrice ne porte la signature exigee (${MATRIX_SIGNATUR.join(" / ")}, les trois fermees,`
         + ` aucune surcharge, « ${bevorzugteRolle} » libre). La recette ne se rabat PAS sur « la premiere ligne sans`
         + " surcharge » : ce repli accordait le droit d ecrire l Einsatztabelle au hasard, le temps de deux ecritures."
         + ` Lignes deja surchargees : ${mit.length ? JSON.stringify(mit) : "aucune"}. Lignes sans surcharge (debut) :`
@@ -2172,7 +2242,7 @@ export const GESTE = {
         grund: "la table « SCHREIBRECHTE » (section 🔑) n est pas rendue : `DARF_RECHTE_AENDERN` ne contient pas ce profil" };
     }
     const wahl = matrixZielWaehlen(matrix);
-    if (!wahl.ok) return { statut: "BLOCKED", lu: { zeilen: matrix.zeilen.length }, grund: wahl.grund };
+    if (!wahl.ok) return { statut: "BLOCKED", lu: { zeilen: matrix.zeilen.length, berichte_lesen: wahl.berichte }, grund: wahl.grund };
     const zi = wahl.zeile.i;
     const gesperrte = wahl.zeile.rollen.filter((r) => r.gesperrt).map((r) => r.name);
 
@@ -2225,8 +2295,9 @@ export const GESTE = {
           + " qui n existait pas avant le lauf. A effacer a la main." };
     }
 
-    const nachlauf = await verlaufZaehlen(page, o, "schreibrechte_geaendert");
-    const spur = zuwachsUrteil(vorlauf, nachlauf, 2);
+    const { nachlauf, spur } = await verlaufZuwachsAbwarten(page, o, "schreibrechte_geaendert", vorlauf, 2);
+    const unlesbar = spurUnlesbar(spur, "schreibrechte_geaendert");
+    if (unlesbar) return { statut: "BLOCKED", lu: { bereich: wahl.zeile.bereich, rolle: wahl.rolle, verlauf: spur, berichte_lesen: berichteZeile(matrix) }, grund: unlesbar };
     if (spur.ok === false) {
       return { statut: "FAIL",
         lu: { bereich: wahl.zeile.bereich, rolle: wahl.rolle, verlauf: spur },
@@ -2235,7 +2306,7 @@ export const GESTE = {
     }
     return { statut: "PASS",
       lu: {
-        bereich: wahl.zeile.bereich, zeile: zi, gewaehlt: wahl.wie, rolle: wahl.rolle,
+        bereich: wahl.zeile.bereich, zeile: zi, gewaehlt: wahl.wie, rolle: wahl.rolle, berichte_lesen: berichteZeile(matrix),
         unentziehbar: gesperrte,
         vorher: wahl.vorherAn,
         mit: mitRolle.rollen.filter((r) => r.an).map((r) => r.name),
@@ -2303,7 +2374,7 @@ export const GESTE = {
         grund: "la table « SCHREIBRECHTE » (section 🔑) n est pas rendue : `DARF_RECHTE_AENDERN` ne contient pas ce profil" };
     }
     const wahl = matrixZielWaehlen(matrix);
-    if (!wahl.ok) return { statut: "BLOCKED", lu: { zeilen: matrix.zeilen.length }, grund: wahl.grund };
+    if (!wahl.ok) return { statut: "BLOCKED", lu: { zeilen: matrix.zeilen.length, berichte_lesen: wahl.berichte }, grund: wahl.grund };
     const zi = wahl.zeile.i;
     if (wahl.zeile.standard) {
       return { statut: "BLOCKED", lu: { bereich: wahl.zeile.bereich },
@@ -2342,8 +2413,9 @@ export const GESTE = {
         grund: `« Standard » ne rend pas au domaine « ${wahl.zeile.bereich} » sa liste du Wortlaut (${wahl.vorherAn.join(", ")})` };
     }
 
-    const nachlauf = await verlaufZaehlen(page, o, "schreibrechte_geaendert");
-    const spur = zuwachsUrteil(vorlauf, nachlauf, 2);
+    const { nachlauf, spur } = await verlaufZuwachsAbwarten(page, o, "schreibrechte_geaendert", vorlauf, 2);
+    const unlesbar = spurUnlesbar(spur, "schreibrechte_geaendert");
+    if (unlesbar) return { statut: "BLOCKED", lu: { bereich: wahl.zeile.bereich, verlauf: spur, berichte_lesen: berichteZeile(matrix) }, grund: unlesbar };
     if (spur.ok === false) {
       return { statut: "FAIL",
         lu: { bereich: wahl.zeile.bereich, verlauf: spur },
@@ -2352,7 +2424,7 @@ export const GESTE = {
     }
     return { statut: "PASS",
       lu: {
-        bereich: wahl.zeile.bereich, zeile: zi, gewaehlt: wahl.wie, rolle: wahl.rolle,
+        bereich: wahl.zeile.bereich, zeile: zi, gewaehlt: wahl.wie, rolle: wahl.rolle, berichte_lesen: berichteZeile(matrix),
         standardKnopf: { ohneSurcharge: false, mitSurcharge: true, nachKlick: false },
         vorher: wahl.vorherAn,
         mitSurcharge: mit.letzte.zeilen[zi].rollen.filter((r) => r.an).map((r) => r.name),
@@ -2521,8 +2593,12 @@ export const GESTE = {
       return { statut: "FAIL", lu: { umgestellt: start.regeln[ziel].label, jetzt: wieder.letzte },
         grund: `la regle d origine (« ${start.regeln[jetzt].label} ») n est pas retablie. A remettre a la main.` };
     }
-    const nachlauf = await verlaufZaehlen(page, o, "dokumentregel_geaendert");
-    const spur = zuwachsUrteil(vorlauf, nachlauf, 2);
+    const { nachlauf, spur } = await verlaufZuwachsAbwarten(page, o, "dokumentregel_geaendert", vorlauf, 2);
+    const unlesbar = spurUnlesbar(spur, "dokumentregel_geaendert");
+    if (unlesbar) {
+      return { statut: "BLOCKED", lu: { vorher: start.regeln[jetzt].label, getestet: start.regeln[ziel].label, verlauf: spur },
+        grund: `${unlesbar}. Le regime d origine, lui, a bien ete retabli et relu a l ecran.` };
+    }
     if (spur.ok === false) {
       return { statut: "FAIL",
         lu: { vorher: start.regeln[jetzt].label, getestet: start.regeln[ziel].label, verlauf: spur },
@@ -2603,7 +2679,7 @@ export const GESTE = {
           + " Stammdaten n est pas arrivee au magasin" };
     }
     const anzahlMit = nachF5.letzte.anzahl;
-    const nachlaufAn = await verlaufZaehlen(page, o, "mitarbeiter_angelegt");
+    const { nachlauf: nachlaufAn, spur: spurAn } = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_angelegt", vorlaufAn, 1);
 
     // 3) « × » : la question, le mot, et la ligne qui disparait.
     const vorlaufWeg = await verlaufZaehlen(page, o, "mitarbeiter_entfernt");
@@ -2633,6 +2709,14 @@ export const GESTE = {
       return { statut: "FAIL", lu: { frage: weg.gelesen, jetzt: fort.letzte && fort.letzte.anzahl, toasts: toastsWeg.map((t) => t.text).slice(0, 3) },
         grund: `la fiche « ${marke.name} » est toujours dans la table apres la confirmation` };
     }
+    // 01.10.2026 (PLAN-42 fiche 39) : LA TRACE DU RETRAIT, ATTENDUE AVANT LE
+    // RECHARGEMENT. Le retrait ecrit `mitarbeiter_entfernt` APRES sa cascade
+    // (plan, documents, materiel ; App.jsx l.16080) : recharger des que la
+    // ligne a quitte la table pouvait tuer la trace en vol. On l attend par
+    // le Verlauf (navigation dans l application, sans rechargement), puis on
+    // recharge, puis on la relit : une trace vue avant et perdue apres le
+    // rechargement est un defaut de l application, et le motif le dit.
+    const vorF5Weg = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_entfernt", vorlaufWeg, 1);
 
     // 4) et le retrait aussi doit survivre au rechargement.
     const wieder2 = await neuLaden(page, o, SCHIRM.stamm);
@@ -2647,9 +2731,18 @@ export const GESTE = {
       return { statut: "FAIL", lu: { marke: marke.name, anzahlVorher, anzahlMit },
         grund: `la fiche « ${marke.name} » revient apres le rechargement : le retrait n est pas arrive au magasin` };
     }
-    const nachlaufWeg = await verlaufZaehlen(page, o, "mitarbeiter_entfernt");
-    const spurAn = zuwachsUrteil(vorlaufAn, nachlaufAn, 1);
-    const spurWeg = zuwachsUrteil(vorlaufWeg, nachlaufWeg, 1);
+    const { nachlauf: nachlaufWeg, spur: spurWeg } = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_entfernt", vorlaufWeg, 1,
+      { sekunden: vorF5Weg.spur.ok === true ? 60 : 240 });
+    const unlesbarCrud = spurUnlesbar(spurAn, "mitarbeiter_angelegt") || spurUnlesbar(spurWeg, "mitarbeiter_entfernt");
+    if (unlesbarCrud) {
+      return { statut: "BLOCKED", lu: { fiche: marke.name, verlauf: { angelegt: spurAn, entfernt: spurWeg, entfernt_vor_f5: vorF5Weg.spur } }, grund: unlesbarCrud };
+    }
+    if (vorF5Weg.spur.ok === true && spurWeg.ok === false) {
+      return { statut: "FAIL",
+        lu: { fiche: marke.name, verlauf: { angelegt: spurAn, entfernt_vor_f5: vorF5Weg.spur, entfernt_nach_f5: spurWeg } },
+        grund: "la trace « mitarbeiter_entfernt » etait au Verlauf AVANT le rechargement et n y est plus APRES : le journal n a pas garde"
+          + " ce qu il montrait (defaut de l application, pas de la recette)" };
+    }
     // LES DEUX ECARTS ETAIENT CALCULES ET JAMAIS JUGES : l ancre rendait PASS
     // en les posant dans `lu`, ou le lecteur les prenait pour une preuve. La
     // fiche fait pourtant de `mitarbeiter_angelegt` (« tracee DES la
@@ -2659,7 +2752,7 @@ export const GESTE = {
         lu: { fiche: marke.name, anzahl: { vorher: anzahlVorher, mit: anzahlMit, nachher: nachF5b.letzte.anzahl },
           verlauf: { angelegt: spurAn, entfernt: spurWeg } },
         grund: "la creation et le retrait ont bien eu lieu et survivent tous deux au rechargement, mais le journal ne"
-          + " porte pas leur trace : " + [spurAn.grund, spurWeg.grund].filter(Boolean).join(" ; ") };
+          + ` porte pas leur trace apres ${spurWeg.gewartet_s} s d attente : ` + [spurAn.grund, spurWeg.grund].filter(Boolean).join(" ; ") };
     }
 
     return { statut: "PASS",
@@ -2672,7 +2765,7 @@ export const GESTE = {
         toasts: [...toastsAn, ...toastsWeg].map((t) => t.text).slice(0, 4),
         verlauf: {
           angelegt: { code: "mitarbeiter_angelegt", ...spurAn },
-          entfernt: { code: "mitarbeiter_entfernt", ...spurWeg, zeilen: (nachlaufWeg.zeilen || []).slice(0, 2) },
+          entfernt: { code: "mitarbeiter_entfernt", ...spurWeg, vor_f5: vorF5Weg.spur, zeilen: (nachlaufWeg.zeilen || []).slice(0, 2) },
         },
         hinweis: "l homme cree puis retire est celui de cette recette : la ligne baptisee a ete reconnue par le nom"
           + ` litteral « ${NEUER_MA_NAME} », UNIQUE dans la table, jamais par sa position. Aucun des quinze M01 a M15 de`
@@ -2957,11 +3050,44 @@ const zeileSignatur = async (page, name) => {
     start_sig: createHash("sha256").update(roh.start.trim()).digest("hex").slice(0, 12) };
 };
 
-/** La table relue jusqu a ce qu elle porte des lignes, et les lignes du joueur. */
+/** 01.10.2026 (clause 310, PLAN-42 fiches 4 et 11) : LA LISTE DES COMPTES EST
+ *  UN FAIT A ATTENDRE.
+ *
+ *  MESURE (fenetre du 26.09, sortie 07-master-master-mitarbeiter-crud.json) :
+ *  BLOCKED « la colonne Konto ne relie cette fiche a aucun compte » sur la
+ *  ligne « M14 Stefan Huber », `konto.da: false`. La colonne vient de
+ *  `loadKonten` (App.jsx l.16146 a 16148), un appel serveur lance au montage
+ *  de Stammdaten ; avant sa reponse, `konten` est vide et CHAQUE ligne montre
+ *  « Einladen » (bouton ouvert). La recette n attendait que des lignes.
+ *  La liste est donc chargee quand une ligne au moins porte son statut
+ *  (`span.konto-st`), ou quand l ecran DIT qu elle n a pas pu etre lue (les
+ *  boutons « Einladen » fermes avec un motif, `kontenFehler`). Borne 60 s. */
+export const kontenGeladen = (x) => !!(x && x.da && x.anzahl > 0
+  && (x.zeilen.some((z) => z.konto && z.konto.da) || x.zeilen.some((z) => z.konto && z.konto.einladenZu && z.konto.titel)));
+
+/** L etat de la colonne « Konto » des fiches de campagne m03 a m15, pour `lu` :
+ *  le nom de la fiche (nom du monde d essai), le statut lu, l adresse presente
+ *  ou non (jamais l adresse). Il dit au pupitre quel joueur est relie. */
+export function kontoUebersicht(tab, nameVon = maName) {
+  const zeilen = (tab && tab.zeilen) || [];
+  const aus = [];
+  for (let n = 3; n <= 15; n++) {
+    const kurz = `m${String(n).padStart(2, "0")}`;
+    const name = nameVon(kurz);
+    const z = zeilen.filter((y) => y.name === name);
+    aus.push({ kurz, name, zeilen: z.length,
+      konto: z.length === 1 ? (z[0].konto && z[0].konto.da ? (z[0].konto.zeichen || "?") : "aucun") : null,
+      mail: z.length === 1 ? !!z[0].mail : null });
+  }
+  return aus;
+}
+
+/** La table relue jusqu a ce qu elle porte des lignes ET la liste des
+ *  comptes, et les lignes du joueur. */
 async function schlussZeilen(page, name) {
-  const t = await warteBis(() => maZeilenLesen(page), (x) => x && x.da && x.anzahl > 0, { sekunden: 30, pas: 700 });
+  const t = await warteBis(() => maZeilenLesen(page), kontenGeladen, { sekunden: 60, pas: 900 });
   const tab = t.letzte || { da: false, zeilen: [], anzahl: 0 };
-  return { tab, treffer: (tab.zeilen || []).filter((z) => z.name === name) };
+  return { tab, konten_geladen: !!t.ok, treffer: (tab.zeilen || []).filter((z) => z.name === name) };
 }
 
 const CRUD_SCHLUSS = {
@@ -2978,8 +3104,12 @@ const CRUD_SCHLUSS = {
     if (!auf.ok) return { statut: "BLOCKED", grund: auf.grund };
     const frei = await keineModaleOffen(page);
     if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
-    const { tab, treffer } = await schlussZeilen(page, sp.name);
+    const { tab, treffer, konten_geladen } = await schlussZeilen(page, sp.name);
     if (!tab.da) return { statut: "BLOCKED", grund: "la table des Mitarbeiter (table.tbl.stamm-mitarbeiter) n est pas rendue" };
+    if (!konten_geladen) {
+      return { statut: "BLOCKED", lu: { konten: kontoUebersicht(tab) },
+        grund: "la liste des comptes (colonne « Konto » de Stammdaten) n est pas venue en 60 s : aucune ligne ne porte de statut, et l ecran ne dit pas d echec de lecture. Rien n a ete touche" };
+    }
     if (!treffer.length) {
       if (alt && alt.spieler === sp.kurz && alt.phase === "geloescht") {
         return { statut: "BLOCKED", lu: { spieler: sp.kurz, anzahl: tab.anzahl, geloescht_am: alt.geloescht_am },
@@ -2994,8 +3124,11 @@ const CRUD_SCHLUSS = {
     }
     const zeile = treffer[0];
     if (!zeile.konto || !zeile.konto.da) {
-      return { statut: "BLOCKED", lu: { zeile },
-        grund: "la colonne « Konto » ne relie cette fiche a aucun compte (`accOf`, id ou e-mail) : ce n est pas la fiche d un joueur connecte, ou la liste des comptes n a pas pu etre lue. Rien n a ete touche" };
+      const konten = kontoUebersicht(tab);
+      const verbunden = konten.filter((k) => k.konto && k.konto !== "aucun").map((k) => k.kurz);
+      return { statut: "BLOCKED", lu: { zeile, konten },
+        grund: "la colonne « Konto » ne relie cette fiche a aucun compte (`accOf`, id ou e-mail), la liste des comptes etant chargee : ce n est pas la fiche d un joueur connecte."
+          + ` Joueurs dont la fiche est reliee (m03 a m15) : ${verbunden.length ? verbunden.join(", ") : "aucun"} ; choisir JOSAN_BE_SCHLUSS_SPIELER parmi eux. Rien n a ete touche` };
     }
     const anzahlVorher = tab.anzahl;
     const sig = await zeileSignatur(page, sp.name);
@@ -3033,17 +3166,20 @@ const CRUD_SCHLUSS = {
     const fort = await warteBis(() => maZeilenLesen(page), (x) => x && x.da && !x.zeilen.some((z) => z.name === sp.name),
       { sekunden: 240, pas: 1200 });
     if (!fort.ok) return { statut: "FAIL", lu: { frage: weg.gelesen }, grund: `la fiche « ${sp.name} » est toujours dans la table 240 s apres la confirmation` };
+    // 01.10.2026 (PLAN-42 fiche 39) : la trace du retrait attendue AVANT le
+    // rechargement (elle s ecrit apres la cascade), puis relue apres lui.
+    const vorF5 = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_entfernt", vorlauf, 1);
     const f5 = await neuLaden(page, o, SCHIRM.stamm);
     const nach = f5.ok ? await warteBis(() => maZeilenLesen(page), (x) => x && x.da && x.anzahl > 0, { sekunden: 60, pas: 800 }) : { ok: false };
     if (!nach.ok) return { statut: "BLOCKED", grund: `retour aux Stammdaten apres rechargement impossible : ${f5.grund || "table absente"}` };
     if (nach.letzte.zeilen.some((z) => z.name === sp.name)) {
       return { statut: "FAIL", grund: `la fiche « ${sp.name} » revient apres le rechargement : le retrait n est pas arrive au magasin` };
     }
-    const nachlauf = await verlaufZaehlen(page, o, "mitarbeiter_entfernt");
-    const spur = zuwachsUrteil(vorlauf, nachlauf, 1);
+    const { spur } = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_entfernt", vorlauf, 1, { sekunden: vorF5.spur.ok === true ? 60 : 240 });
     const loeschen = { zahlen, wortVerlangt: weg.gelesen.wortVerlangt, wortTor: weg.zustand,
       anzahl: { vorher: anzahlVorher, nachher: nach.letzte.anzahl }, ueberlebtF5: true,
-      verlauf: { code: "mitarbeiter_entfernt", ok: spur.ok, wie: spur.wie, zuwachs: spur.zuwachs, neueKopf: spur.neueKopf } };
+      verlauf: { code: "mitarbeiter_entfernt", ok: spur.ok, wie: spur.wie, zuwachs: spur.zuwachs, neueKopf: spur.neueKopf,
+        gewartet_s: spur.gewartet_s, vor_f5: { ok: vorF5.spur.ok, gewartet_s: vorF5.spur.gewartet_s } } };
     standSchreiben({ schluss_ma_fiche: { ...basis, phase: "geloescht", geloescht_am: new Date().toISOString(), loeschen } });
     standSchritt({ anker: "master-mitarbeiter-crud", schluss: "loeschen", spieler: sp.kurz });
     if (spur.ok === false) {
@@ -3107,8 +3243,7 @@ const CRUD_SCHLUSS = {
       return { statut: "FAIL", lu: { zeilen: z.map((y) => ({ mail_ist_konto: String(y.mail || "").toLowerCase() === sp.konto, konto: y.konto })) },
         grund: `apres rechargement, la fiche neuve « ${sp.name} » n est pas relue avec l adresse de son compte ET la colonne « Konto » renseignee (${z.length} ligne(s)) : le compte ne la retrouverait pas` };
     }
-    const nachlauf = await verlaufZaehlen(page, o, "mitarbeiter_angelegt");
-    const spur = zuwachsUrteil(vorlauf, nachlauf, schon ? 0 : 1);
+    const { spur } = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_angelegt", vorlauf, schon ? 0 : 1);
     const neu = { schon_da: schon, mail_ist_konto: true, konto: { zeichen: z[0].konto.zeichen, knoepfe: (z[0].konto.knoepfe || []).length },
       anzahl: rel.letzte.anzahl, ueberlebtF5: true,
       verlauf: { code: "mitarbeiter_angelegt", ok: spur.ok, wie: spur.wie, zuwachs: spur.zuwachs, neueKopf: spur.neueKopf } };

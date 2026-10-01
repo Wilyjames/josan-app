@@ -15,6 +15,9 @@ import { profilLadeErgebnis, authAnzeige, zustandBeiNeuerSitzung, abmeldungAnzei
   merkbaresProfil, gemerktesProfil, profilWartefrist, profilNotausgang } from "./lib/profil-laden.js";
 import { istSitzungTot, sitzungTotMelden } from "./lib/sitzung-tot.js";
 import { LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY } from "./lib/geraete-schluessel.js";
+// L6 · 01.10.2026 — module léger, sans portes ni PDF : la déconnexion efface la
+// Mappe du jour gardée pour unterwegs.
+import { mappeVerwerfen } from "./lib/unterwegs-mappe.js";
 // 03.09.2026, R23 — la regle des motifs de refus a quitte ce composant pour
 // `lib/sessionMeldungen.js` : elle etait injouable ici (aucun DOM montable).
 import { anmeldeFehlerText } from "./lib/sessionMeldungen.js";
@@ -630,6 +633,11 @@ export default function AuthGate() {
       ]);
     }
     profilVergessen();                 // S57 — un départ voulu efface aussi la mémoire hors ligne
+    // L6 · 01.10.2026 (concept LN digital §8) — la Mappe du jour gardée pour
+    // unterwegs part avec la personne. La FILE des gestes, elle, reste : une
+    // signature que le serveur n'a pas vue ne se jette pas à la déconnexion
+    // (doctrine B) ; elle porte son compte et ne repart que sous lui.
+    mappeVerwerfen();
     abmeldungGewollt.current = true;   // n°338 — départ VOULU : l'écran n'annonce rien
     setProfile(undefined); setZustand("laedt"); setRecovery(false);
     // Multi-profils : oublier le profil choisi pour que la PAGE DE CHOIX

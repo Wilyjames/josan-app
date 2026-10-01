@@ -73,10 +73,30 @@ async function feuille() {
 
 /** Les trois vocabulaires : les rangées, les colonnes qui poussent, les
  *  largeurs fixes. Un sélecteur composé ne compte que par sa DERNIÈRE classe,
- *  celle qui porte l'élément. */
+ *  celle qui porte l'élément.
+ *
+ *  SIXIÈME CALIBRAGE, 01.10.2026 — ON FUSIONNE AVANT DE JUGER. Cette fonction
+ *  jugeait chaque RÈGLE isolément : pour entrer dans le vocabulaire des
+ *  rangées, une classe devait porter `display:flex` ET `flex-wrap:wrap` dans
+ *  la MÊME règle. Or cette maison écrit ses classes en plusieurs passes :
+ *  `.sec-h` reçoit son `display:flex` à la ligne 345 et son `flex-wrap:wrap`
+ *  à la ligne 3319, dans deux blocs écrits à six semaines d'écart.
+ *
+ *  CONSÉQUENCE MESURÉE, et elle est grave : `.sec-h`, l'en-tête de section
+ *  employé 197 fois dans l'app, n'était PAS une rangée pour cet instrument.
+ *  `reiheUeber` passait donc par-dessus le vrai parent et allait chercher une
+ *  rangée quatorze lignes plus haut. Les sept cas que j'avais remontés comme
+ *  `.fakt > .sec-t` et `.drow > .sec-t` étaient tous, en vérité, des
+ *  `.sec-h > .sec-t` : le zéro était bien écrit, mais la RANGÉE était fausse,
+ *  et un plancher posé sur `.fakt` ou sur `.drow` n'aurait rien touché du
+ *  tout. Le compte serait tombé de quatorze à sept sans qu'un seul pixel
+ *  bouge : le faux vert parfait.
+ *
+ *  On accumule donc les déclarations par classe, puis on juge. */
 function vokabular(css) {
   const wurzel = postcss.parse(css);
   const reihen = new Set(), wachs = new Set(), fest = new Map(), boden = new Map();
+  const proKlasse = new Map();
   wurzel.walkRules((r) => {
     const d = {};
     r.walkDecls((x) => { d[x.prop] = String(x.value).trim(); });
@@ -91,14 +111,23 @@ function vokabular(css) {
       // trouve une rangée au-dessus de n'importe quelle ligne et noie le
       // vrai cas. La rangée qui nous occupe est celle qui ENVELOPPE
       // (`flex-wrap:wrap`) — c'est l'idiome de `.drow`, celui de la capture.
-      if ((d.display === "flex" || d.display === "inline-flex")
-        && /wrap/.test(d["flex-wrap"] || d["flex-flow"] || "")) reihen.add(k);
-      if (d.flex === "1" || d["flex-grow"] === "1" || /^1\s/.test(d.flex || "")) wachs.add(k);
+      const cumul = proKlasse.get(k) || {};
+      Object.assign(cumul, d);
+      proKlasse.set(k, cumul);
       // UNE LARGEUR FIXE N'EST UN DÉFAUT QUE SI ELLE PÈSE. Une icône de
       // 40 px ne pousse personne hors d'un téléphone de 320 ; une colonne de
       // 150 px, oui. Le seuil est écrit, pas deviné : en dessous de 120 px,
       // trois de ces colonnes tiennent encore dans la largeur d'un téléphone.
-      if (d.width && /^\d+px$/.test(d.width) && Number.parseInt(d.width, 10) >= BREITE_SCHWELLE) fest.set(k, d.width);
+      // LA LARGEUR FIXE N'EST QU'UNE CANDIDATURE ICI, et c'est le septième
+      // calibrage : `.addweek .inp{width:150px}` et `.aufg-tf .inp{width:150px}`
+      // faisaient accuser TOUT `.inp` de la maison, 309 cas dont presque tous
+      // faux, parce que la largeur était rangée par sa dernière classe sans
+      // son contexte. On garde donc le sélecteur ENTIER, comme `boden` le fait
+      // déjà, et la largeur se CONFIRME par résolution sur la pile réelle.
+      if (d.width && /^\d+px$/.test(d.width) && Number.parseInt(d.width, 10) >= BREITE_SCHWELLE) {
+        if (!fest.has(k)) fest.set(k, []);
+        fest.get(k).push({ sel: sel.trim(), wert: d.width });
+      }
       // LE PLANCHER : tout `min-width` qui n'est ni 0 ni auto. On garde le
       // sélecteur ENTIER, parce qu'un plancher posé dans un contexte
       // (`.stk .drow .grow`) ne vaut pas dans un autre — leçon du 01.10, où
@@ -109,6 +138,12 @@ function vokabular(css) {
       }
     }
   });
+  // On juge APRÈS avoir tout lu, sur les déclarations cumulées de chaque classe.
+  for (const [k, d] of proKlasse) {
+    if ((d.display === "flex" || d.display === "inline-flex")
+      && /wrap/.test(d["flex-wrap"] || d["flex-flow"] || "")) reihen.add(k);
+    if (d.flex === "1" || d["flex-grow"] === "1" || /^1\s/.test(d.flex || "")) wachs.add(k);
+  }
   return { reihen, wachs, fest, boden };
 }
 
@@ -152,10 +187,51 @@ function buttonsUm(zeilen, i, fenster = 14) {
   return n;
 }
 
-/** La ligne porte-t-elle du TEXTE ? Une colonne qui ne contient que des
- *  composants ne s'écrase pas de la même façon ; le défaut mesuré est celui
- *  d'une PHRASE. */
-const traegtText = (zeile) => /tt\(\s*["'`]/.test(zeile) || /">[^<>{}]{12,}</.test(zeile);
+/**
+ *  LA LIGNE PORTE-T-ELLE DU TEXTE, ET LEQUEL ?
+ *
+ *  NEUVIÈME CALIBRAGE, 01.10.2026. Cette fonction rendait vrai dès qu'un
+ *  `tt("…")` paraissait sur la ligne, OÙ QU'IL SOIT. Or il est très souvent
+ *  dans un ATTRIBUT : `title=`, `placeholder=`, `aria-label=`. Mesuré sur les
+ *  quatre cas que la fenêtre 1 m'a confiés, trois étaient de ceux-là :
+ *   · `<span className="wm-warn" title={tt("Hinweis…")}>⚠</span>` : le contenu
+ *     est UN caractère, et un caractère ne s'écrase pas en phrase verticale ;
+ *   · deux `<input placeholder={tt("Grund…")}>` : un champ n'enveloppe jamais
+ *     son texte, il le tronque.
+ *
+ *  ON NE LES RETIRE PAS DE LA LISTE POUR AUTANT, et c'est le point : un champ
+ *  en `flex:1` avec `min-width:0` à côté d'un bouton SE FAIT bien écraser,
+ *  c'est la faute n°2 de l'étalon. Mais il ne se répare pas comme une phrase :
+ *  la phrase demande un plancher qui la laisse passer à la ligne, le champ
+ *  demande un plancher qui garde son texte d'invite lisible. Deux remèdes,
+ *  donc deux familles, et aucune ne disparaît.
+ *
+ *  ET UNE TROISIÈME RÉPONSE, posée par la fenêtre 1 le 01.10 : un élément
+ *  dont le CONTENU tient en UN caractère sort des deux familles. Un
+ *  pictogramme ne s'écrase pas en phrase verticale et ne tronque pas une
+ *  invite : lui inventer un plancher serait une règle sans défaut. Il reste
+ *  nommé au registre, mais comme SANS OBJET, pour qu'il ne revienne pas sous
+ *  les yeux de la prochaine fenêtre comme une dette à payer.
+ *
+ *  Rend `"inhalt"` (le texte est le CONTENU), `"attribut"` (il n'est que dans
+ *  un attribut), `"ohne_belang"` (le contenu tient en un signe) ou `null`.
+ */
+const TEXT_IN_ATTRIBUT = /(?:title|placeholder|aria-label|alt|data-l)\s*=\s*\{?\s*tt\(/;
+export const textArt = (zeile) => {
+  // Le texte du CONTENU : un `tt(` qui n'est pas précédé d'un nom d'attribut,
+  // ou une phrase écrite en clair entre deux balises.
+  const ohneAttribute = String(zeile).replace(
+    /(?:title|placeholder|aria-label|alt|data-l)\s*=\s*\{?\s*tt\([^)]*\)\s*\}?/g, "");
+  if (/tt\(\s*["'`]/.test(ohneAttribute) || /">[^<>{}]{12,}</.test(ohneAttribute)) return "inhalt";
+  // LE CONTENU TIENT-IL EN UN SIGNE ? On le lit entre la fin de la balise
+  // ouvrante et la fermeture, sur la ligne même. Les points de code se
+  // comptent par l'itérateur : un pictogramme vaut souvent deux unités UTF-16,
+  // et `length` en ferait deux caractères.
+  const inhalt = /<[a-zA-Z][^<>]*>([^<>{}]*)<\//.exec(String(zeile));
+  if (inhalt && [...inhalt[1].trim()].length <= 1) return "ohne_belang";
+  if (TEXT_IN_ATTRIBUT.test(zeile)) return "attribut";
+  return null;
+};
 
 /**
  *  LE PLANCHER SE RÉSOUT DANS LA CASCADE, ET L ABSENCE N EST PAS UN DÉFAUT.
@@ -171,30 +247,88 @@ const traegtText = (zeile) => /tt\(\s*["'`]/.test(zeile) || /">[^<>{}]{12,}</.te
  *  faux. On résout donc la valeur GAGNANTE pour la pile [rangée, colonne], et
  *  on ne retient que le zéro explicite.
  */
-const BODEN_CACHE = new Map();
-function bodenNull(R, reihe, klassen, breite = 375) {
-  const spalte = Array.isArray(klassen) ? klassen.join(".") : klassen;
-  // Une résolution parcourt toute la feuille : sans mémoire, le balayage
-  // refaisait le même calcul des centaines de fois (189 s mesurées).
-  const schluessel = `${reihe}|${spalte}|${breite}`;
-  if (BODEN_CACHE.has(schluessel)) return BODEN_CACHE.get(schluessel);
-  // TOUTES LES CLASSES DE L ÉLÉMENT, ensemble : un élément n a qu UN
-  // `min-width`, résolu sur sa pile entière. En résolvant classe par classe,
-  // cet instrument accusait un élément `class="sec-t no-print"` par sa classe
-  // utilitaire alors que l autre lui donnait son plancher — cinquième
-  // calibrage, même famille d erreur que le deuxième.
-  const pile = [{ tag: "div", classes: [reihe], attrs: {} },
-    { tag: "span", classes: Array.isArray(klassen) ? klassen : [klassen], attrs: {} }];
-  const m = R.rechnen(pile, { breite });
+/** UNE MARQUE PAR RESOLVEUR. Les trois caches ci-dessous sont rangés par
+ *  rangée, colonne et largeur. Tant qu'une seule feuille est en jeu, cela
+ *  suffit ; dès qu'un banc fabrique une feuille témoin, deux feuilles
+ *  différentes partagent la même entrée et la seconde lit la réponse de la
+ *  première. Mesuré le 01.10 : un témoin fabriqué rendait « 150px » pour une
+ *  feuille où la largeur était posée dans un AUTRE contexte, et le banc
+ *  concluait que l'instrument était resté aveugle. Chaque résolveur porte
+ *  donc son numéro, et il entre dans la clé. */
+const MARKEN = new WeakMap();
+let MARKE_ZAEHLER = 0;
+const marke = (R) => {
+  if (!MARKEN.has(R)) MARKEN.set(R, ++MARKE_ZAEHLER);
+  return MARKEN.get(R);
+};
+
+/**
+ *  UNE SEULE RESOLUTION PAR ELEMENT, ET SEULEMENT QUAND ELLE PEUT CHANGER LA
+ *  REPONSE. Huitieme calibrage, 01.10.2026, demande par la fenetre 1 : le
+ *  balayage mettait 148 secondes sur la feuille fusionnee, trop pour la
+ *  chaine. Deux gaspillages, et aucun des deux ne touche au resultat :
+ *
+ *   . TROIS RESOLUTIONS LA OU UNE SUFFIT. Le plancher, la poussee et la
+ *     largeur se lisaient chacun par un appel a `rechnen`, qui parcourt la
+ *     feuille entiere a chaque fois. Un element n a qu UNE cascade : on la
+ *     calcule une fois et on y lit les trois proprietes.
+ *   . ON RESOLVAIT AVANT DE SAVOIR SI LA LIGNE POUVAIT COMPTER. Un cas
+ *     `ohne_boden` exige du TEXTE sur la ligne et un BOUTON dans la rangee ;
+ *     ces deux conditions se lisent par une expression reguliere. On les
+ *     verifie d abord, et la resolution ne sert plus qu aux lignes qui
+ *     peuvent encore devenir un cas.
+ *
+ *  LA REPONSE EST DONC LA MEME, A LA LIGNE PRES, et le banc le verifie : un
+ *  calcul qu on ne fait pas parce que son resultat ne peut rien changer n est
+ *  pas une mesure perdue.
+ *
+ *  ET LA CASCADE SE MEMORISE PAR (feuille, rangee, classes, largeur). La
+ *  marque du resolveur est dans la cle depuis que les bancs fabriquent des
+ *  feuilles temoins : sans elle, deux feuilles partagent une reponse.
+ */
+const MESS_CACHE = new Map();
+function messen(R, reihe, klassen, breite = 375) {
+  const liste = Array.isArray(klassen) ? klassen : [klassen];
+  const schluessel = `${marke(R)}|${reihe}|${liste.join(".")}|${breite}`;
+  if (MESS_CACHE.has(schluessel)) return MESS_CACHE.get(schluessel);
+  // TOUTES LES CLASSES DE L ELEMENT, ensemble : un element n a qu UN
+  // `min-width`, resolu sur sa pile entiere. En resolvant classe par classe,
+  // cet instrument accusait un element `class="sec-t no-print"` par sa classe
+  // utilitaire alors que l autre lui donnait son plancher (cinquieme
+  // calibrage).
+  const m = R.rechnen([{ tag: "div", classes: [reihe], attrs: {} },
+    { tag: "span", classes: liste, attrs: {} }], { breite });
+
+  // LE PLANCHER : le ZERO EXPLICITE, jamais l absence. Une colonne sans
+  // `min-width` declare n a pas de defaut, parce que la valeur par defaut de
+  // CSS est `auto`, c est-a-dire la largeur du contenu minimal.
   const min = m.get("min-width");
-  const r = !!min && String(min.wert).trim() === "0";
-  BODEN_CACHE.set(schluessel, r);
+  const bodenNull = !!min && String(min.wert).trim() === "0";
+
+  // LA POUSSEE, confirmee sur la pile : le vocabulaire range `flex:1` par la
+  // derniere classe du selecteur, sans son contexte, et `.no-print` comme
+  // `.inp` y entraient par des regles d ecrans particuliers (septieme
+  // calibrage, qui faisait accuser un BOUTON d etre une colonne de texte).
+  const g = m.get("flex-grow"), f = m.get("flex");
+  const grow = g ? String(g.wert).trim() : (f ? String(f.wert).trim().split(/\s+/)[0] : null);
+  const waechst = grow !== null && Number.parseFloat(grow) >= 1;
+
+  // LA LARGEUR FIXE, confirmee de meme : `.addweek .inp{width:150px}` faisait
+  // accuser tout `.inp` de la maison, 309 cas dont presque tous faux.
+  const w = m.get("width");
+  const v = w ? String(w.wert).trim() : null;
+  const feste = v && /^\d+px$/.test(v) && Number.parseInt(v, 10) >= BREITE_SCHWELLE ? v : null;
+
+  const r = { bodenNull, waechst, feste };
+  MESS_CACHE.set(schluessel, r);
   return r;
 }
 
 function balayage({ reihen, wachs, fest }, R) {
   const faelle = [];
+  let gelesen = 0;
   for (const p of jsxDateien(SRC)) {
+    gelesen++;
     const rel = relative(RACINE, p).replace(/\\/g, "/");
     const zeilen = readFileSync(p, "utf8").split("\n");
     for (let i = 0; i < zeilen.length; i++) {
@@ -219,23 +353,33 @@ function balayage({ reihen, wachs, fest }, R) {
       // instrument accusait la ligne qui venait d être réparée. Un outil qui
       // accuse une correction est pire qu un outil muet.
       const wachsende = kl.filter((c) => wachs.has(c));
-      // LE ZÉRO EXPLICITE, pas l absence : c est lui qui retire le plancher
-      // naturel de CSS et laisse la colonne descendre sous son contenu. Et il
-      // se résout sur TOUTES les classes de l élément, pas sur la première.
-      const waechst = wachsende.length && bodenNull(R, reihe.klasse, kl) ? wachsende[0] : null;
-      if (waechst && traegtText(z)) {
-        const knoepfe = buttonsUm(zeilen, i);
-        if (knoepfe > 0) {
-          faelle.push({ art: "ohne_boden", datei: rel, zeile: i + 1, reihe: reihe.klasse,
-            spalte: waechst, knoepfe, text: z.trim().slice(0, 90) });
-        }
+      const starr = kl.find((c) => fest.has(c));
+
+      // CE QUI SE LIT SANS RÉSOUDRE SE LIT D ABORD. Un cas `ohne_boden` exige
+      // du TEXTE sur la ligne et un BOUTON dans la rangée : deux expressions
+      // régulières. Tant qu'elles ne sont pas satisfaites, aucune cascade ne
+      // peut faire naître un cas, et la résoudre serait du temps jeté.
+      const art = wachsende.length > 0 ? textArt(z) : null;
+      const knoepfe = art ? buttonsUm(zeilen, i) : 0;
+      const brauchtMessung = (art && knoepfe > 0) || !!starr;
+      const mass = brauchtMessung ? messen(R, reihe.klasse, kl) : null;
+
+      // ① la colonne qui pousse, sans plancher, à côté d'un bouton. Une PHRASE
+      // et un CHAMP se rangent à part : ils ne se réparent pas pareil.
+      if (art && knoepfe > 0 && mass.waechst && mass.bodenNull) {
+        const familie = art === "inhalt" ? "ohne_boden"
+          : art === "attribut" ? "feld_ohne_boden" : "ohne_belang";
+        faelle.push({ art: familie, datei: rel, zeile: i + 1, reihe: reihe.klasse,
+          spalte: wachsende[0], knoepfe, text: z.trim().slice(0, 90),
+          ...(familie === "ohne_belang"
+            ? { urteil: "sans objet : le contenu tient en un signe, il ne s ecrase pas" }
+            : {}) });
       }
 
       // ② la largeur fixe dans une rangée
-      const starr = kl.find((c) => fest.has(c));
-      if (starr) {
+      if (starr && mass && mass.feste) {
         faelle.push({ art: "feste_breite", datei: rel, zeile: i + 1, reihe: reihe.klasse,
-          spalte: starr, breite: fest.get(starr), text: z.trim().slice(0, 90) });
+          spalte: starr, breite: mass.feste, text: z.trim().slice(0, 90) });
       }
       // LA MÊME MESURE POUR UNE LARGEUR ÉCRITE À LA MAIN. Sans le seuil, cet
       // instrument comptait 308 cas dont la plupart étaient des champs de
@@ -248,7 +392,25 @@ function balayage({ reihen, wachs, fest }, R) {
       }
     }
   }
+  faelle.gelesen = gelesen;
   return faelle;
+}
+
+/** LE TEMOIN FABRIQUE. Un banc qui prouve que cet instrument voit encore en
+ *  s appuyant sur les defauts RESTANTS de l app devient rouge le jour ou on
+ *  les repare : il recompenserait l immobilisme. On expose donc le critere
+ *  lui-meme, pour qu un banc lui fabrique un cas et verifie les deux sens. */
+export function pruefen(cssTexte, reihe, klassen) {
+  const v = vokabular(cssTexte);
+  const R = resolveur(cssTexte);
+  const m = messen(R, reihe, klassen);
+  return {
+    istReihe: v.reihen.has(reihe),
+    kandidatWaechst: klassen.some((c) => v.wachs.has(c)),
+    waechst: m.waechst,
+    bodenNull: m.bodenNull,
+    feste: m.feste,
+  };
 }
 
 export async function flexZeilen() {
@@ -258,15 +420,21 @@ export async function flexZeilen() {
   const je = (art) => faelle.filter((f) => f.art === art);
   const proDatei = {};
   for (const f of faelle) {
-    if (f.art === "nicht_gelesen") continue;
+    // Ni le non-lu ni le SANS OBJET n'entrent dans la dette : le premier n'est
+    // pas une mesure, le second n'est pas un defaut.
+    if (f.art === "nicht_gelesen" || f.art === "ohne_belang") continue;
     proDatei[f.datei] = (proDatei[f.datei] || 0) + 1;
   }
   return {
     erzeugtAm: new Date().toISOString(),
     quelle: "scripts/v10/gardes/flex-zeilen-sweep.mjs",
     vokabular: { reihen: v.reihen.size, wachsend: v.wachs.size, festeBreiten: v.fest.size },
-    summe: { ohneBoden: je("ohne_boden").length, festeBreite: je("feste_breite").length,
-      nichtGelesen: je("nicht_gelesen").length, dateien: Object.keys(proDatei).length },
+    summe: { ohneBoden: je("ohne_boden").length, feldOhneBoden: je("feld_ohne_boden").length,
+      ohneBelang: je("ohne_belang").length, festeBreite: je("feste_breite").length,
+      nichtGelesen: je("nicht_gelesen").length, dateien: Object.keys(proDatei).length,
+      // LES FICHIERS LUS, et non ceux qui sont accuses : le second tombe quand
+      // on repare, et un banc qui l exige haut recompenserait l immobilisme.
+      gelesene: faelle.gelesen },
     proDatei,
     faelle: faelle.filter((f) => f.art !== "nicht_gelesen"),
   };

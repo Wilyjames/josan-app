@@ -666,7 +666,11 @@ export default function UnterkunftEntscheidung({
                     {d.entfernung.km.bekannt
                       ? `${d.entfernung.km.wert} km`
                       : tt("unbekannt")}
-                    {d.entfernung.minuten.bekannt ? ` · ${d.entfernung.minuten.wert} min` : ""}
+                    {/* 01.10.2026 · Wortlaut 330 (sonde ue-r1) : avec des km connus et une
+                        durée inconnue, la ligne ne disait RIEN de la durée. Un inconnu
+                        se nomme : sans lui, « 142 km » se lit comme le fait entier. */}
+                    {d.entfernung.minuten.bekannt ? ` · ${d.entfernung.minuten.wert} min`
+                      : (d.entfernung.km.bekannt ? ` · ${tt("Fahrzeit unbekannt")}` : "")}
                     <span className="uke-quelle">
                       {tt(QUELLE_LABEL[d.entfernung.km.bekannt ? d.entfernung.km.quelle
                         : (d.entfernung.stufenQuelle || "unbekannt")])}

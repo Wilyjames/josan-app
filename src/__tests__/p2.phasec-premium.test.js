@@ -875,7 +875,13 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // descend ne s'assouplit pas : il interdit deux `!important` de plus que
     // la veille. Il est remesuré ici plutôt que promis, parce qu'un plafond
     // que personne ne remesure monte tout seul.
-    expect((nu.match(/!important/g) || []).length, "!important").toBe(102);
+    // 01.10.2026 · Wortlaut 318 — LE PLAFOND DESCEND DE 102 A 100, et c est la
+    // mesure qui le dit. `.sendbtn` forcait la cascade DEUX fois, et uniquement
+    // pour defaire le width:100% que `.btn-prim` prenait d office ; le defaut
+    // corrige a la racine, les deux marques n avaient plus rien a battre. Un
+    // plafond qui descend ne s assouplit pas : il interdit deux cascades
+    // forcees de plus que la veille.
+    expect((nu.match(/!important/g) || []).length, "!important").toBe(100);
     expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(182);
   });
 

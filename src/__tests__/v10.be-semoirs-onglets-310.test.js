@@ -107,7 +107,12 @@ describe("PLAN-42 : trois defauts de recette du lot master (fiches 24, 27, 40)",
       const i = m2.indexOf(anker);
       expect(i).toBeGreaterThan(0);
       const corps = m2.slice(i, i + 4000);
-      const karte = corps.indexOf("await sicherungKarteLesen(page)");
+      // 01.10.2026 (point 3, BE-RECETTES) : la carte se lit par
+      // `sicherungKarteMitFakt`, qui appelle `sicherungKarteLesen` et attend,
+      // arme, la ligne que le fichier d etat exige ; l ordre carte puis barre tient.
+      const k1 = corps.indexOf("await sicherungKarteLesen(page)");
+      const k2 = corps.indexOf("await sicherungKarteMitFakt(page");
+      const karte = [k1, k2].filter((x) => x > 0).sort((a, b) => a - b)[0] ?? -1;
       const barre = corps.indexOf("await werkzeugeLesen(page, SEK.sicherung)");
       expect(karte).toBeGreaterThan(0);
       expect(barre).toBeGreaterThan(karte);

@@ -37,3 +37,29 @@ describe("clause 311 — la Zeiterfassung compte une présence par personne et p
     expect(zs.every((z) => !z.weitereFunktionen)).toBe(true);
   });
 });
+
+describe("clause 311 — la ligne d'écran garde la fonction fondue", () => {
+  it("zeilenAus recopie weitereFunktionen, sans quoi la puce « auch als » ne s'allume jamais", async () => {
+    const { zeilenAus } = await import("../zeiterfassung.js");
+    const zs = zeitbefundAus({ week: woche([["300 SAS", "Person A"], ["200 ARB", "Person A"]]) });
+    const zeilen = zeilenAus({ zeitbefunde: zs, klaerungen: [], sicht: "buero", heute: "2026-10-01" });
+    const liste = Array.isArray(zeilen) ? zeilen : (zeilen && zeilen.zeilen) || [];
+    expect(liste.some((z) => Array.isArray(z.weitereFunktionen) && z.weitereFunktionen.includes("200 ARB"))).toBe(true);
+  });
+});
+
+describe("clause 311 — la ligne relit son état après une écriture", () => {
+  it("l'écran relit les trois magasins sous une clé que l'invalidation du dépôt atteint", async () => {
+    const fs = await import("node:fs");
+    const ecran = fs.readFileSync(new URL("../components/Zeiterfassung.jsx", import.meta.url), "utf8");
+    const depot = fs.readFileSync(new URL("../repository.js", import.meta.url), "utf8");
+    // La relecture : sous le préfixe ZEITBEFUND_QK, les trois clés de stockage.
+    const q = ecran.slice(ecran.indexOf("const magazineQ"), ecran.indexOf("const anwesenL"));
+    expect(q).toContain("[...ZEITBEFUND_QK,");
+    for (const k of ["state:anwesen", "state:ist", "state:durchfuehrung"]) expect(q).toContain(`"${k}"`);
+    // Le calcul lit la relecture, pas la copie de l'hôte.
+    expect(ecran).toMatch(/zeitbefundAus\(\{ anwesen: anwesenL, ist: istL,\s*durchfuehrung: durchfuehrungL/);
+    // Et le dépôt invalide bien ce préfixe à chaque écriture.
+    expect(depot).toMatch(/invalidateQueries\(\{ queryKey: ZEITBEFUND_QK \}\)/);
+  });
+});

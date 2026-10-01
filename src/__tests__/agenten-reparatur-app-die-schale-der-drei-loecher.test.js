@@ -26,7 +26,7 @@ import { fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART }
   from "../modules/einsatzsteuerung/logic.js";
 import {
   ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, DISPO_ALLOW,
-  KEIN_PROFIL, dispoEintragFaellig,
+  KEIN_PROFIL, dispoEintragFaellig, STATS_BASE,
 } from "../lib/roles.js";
 import { setDemo, MEM, sSet, sGet } from "../lib/storage.js";
 
@@ -161,10 +161,20 @@ describe("① R13 · A4 — la bannière voit TOUS les cas que le module sait pr
 //     Q20 avait posé la relecture ; trois trous restaient.
 // ============================================================
 describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'écriture", () => {
-  it("MESURE — le coût est le même qu'à 15 h : 20 vues (19, plus « dokumentation » depuis le 11.09.2026, Wortlaut 189), et `abschluss` dedans", () => {
+  it("MESURE — le coût garde sa forme : tout le socle commun reste au menu du profil retiré, et `abschluss` dedans", () => {
     // 11.09.2026 — « CHAQUE Abteilung doit pouvoir télécharger une documentation » :
     // la vue `dokumentation` entre au socle commun (STATS_BASE), donc chez le Lohn aussi.
-    expect(DISPO_ALLOW.lohn).toHaveLength(20);
+    //
+    // 01.10.2026 · QM3 — LE CHIFFRE FIGÉ EST PARTI D'ICI AUSSI. Il valait 19,
+    // puis 20, et le registre des écarts entré au socle le 30.09 l'aurait fait
+    // monter à 21 : un banc qui rougit chaque fois qu'une vue s'ajoute ne
+    // défend pas le droit, il défend une photo. Ce que ce point défend
+    // vraiment, c'est que le menu d'un profil RETIRÉ reste entier jusqu'à la
+    // fermeture de l'onglet, socle commun compris. Compte du jour, pour
+    // mémoire et non pour attente : vingt et une vues au 01.10.2026.
+    expect(DISPO_ALLOW.lohn.length).toBeGreaterThan(STATS_BASE.length);
+    for (const v of STATS_BASE)
+      expect(DISPO_ALLOW.lohn, `le socle commun a perdu ${v}`).toContain(v);
     expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(darfSchreiben("abschluss", "lohn")).toBe(true);
     // C'est ce domaine-là qui fige la photo de la paie.

@@ -40,6 +40,8 @@ import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } 
 // prises invisibles aux recettes. Une copie finit toujours par retarder.
 import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
+// 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
+import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL } from "../../src/modules/datencenter/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -497,9 +499,12 @@ schirme.push({
     },
     {
       id: "menue-r2",
-      titel: "Un chiffre non mesuré se lit « — », jamais zéro",
-      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler le compteur du groupe."],
-      lesen: ["Le compteur porte un tiret gris et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
+      // 01.10.2026 · Wortlaut 294 et 330 : la pastille « — » n'existe plus. Une
+      // entrée dont le compte n'est pas lu ne porte AUCUNE pastille, et son
+      // title le dit. La recette décrivait l'écran d'avant.
+      titel: "Un chiffre non mesuré ne porte aucune pastille et le dit, jamais zéro",
+      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler l'entrée."],
+      lesen: ["L'entrée ne porte ni pastille ni tiret et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
     },
     {
       id: "menue-r3",
@@ -533,7 +538,9 @@ schirme.push({
       id: "mobbar-r1",
       titel: "Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
       gesten: ["Réduire à 375 px, lire mobbar et mobbar-platz, puis élargir à 1280 px."],
-      lesen: ["À 375 px mobbar est collée en bas avec cinq boutons et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
+      // 01.10.2026 · décision « Q-barre mobile » (Wortlaut 301) et Wortlaut 330 :
+      // jusqu'à 430 px la barre porte DEUX entrées et « Mehr », donc trois boutons.
+      lesen: ["À 375 px mobbar est collée en bas avec trois boutons (deux entrées et mobbar-mehr) et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
     },
     {
       id: "mobbar-r2",
@@ -1135,6 +1142,250 @@ const appQuelle = (() => {
 const maDokumentGemountet = appQuelle.includes("<MaDokument")
   && appQuelle.includes('data-anker="ma-dokument-tor"');
 
+// QM2 (01.10.2026) — L'ECRAN DU REGISTRE DES ECARTS. Le composant, sa feuille,
+// ses mots dans les six langues et son banc existent ; sa PORTE appartient a
+// l integrateur (entree de menu et ligne d hote dans App.jsx). Tant qu elle
+// manque, le registre ne l affirme pas : un ecran declare que personne ne peut
+// atteindre serait un verdict qui parle au nom de l app.
+const nkRegisterGemountet = appQuelle.includes("<NkRegister")
+  && appQuelle.includes('view==="abweichungen"');
+
+// QM4 (01.10.2026) — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART. Meme
+// regle : le composant, sa feuille, ses seize mots et son banc a dix cas
+// existent ; sa ligne d hote dans l onglet Heute appartient a l integrateur.
+// Tant qu elle manque, le registre ne l affirme pas.
+const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden");
+
+// ------------------------------------------------------------
+//  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
+//
+//  Le panneau existe (`DatencenterNachweisPaket.jsx`), ses ancres viennent de
+//  LEUR source (`modules/datencenter/anker.js`). Sa porte est une ligne
+//  d'hôte dans `DatencenterView`, que K2 ne pose pas (l'écran se redessine
+//  ailleurs) : tant qu'elle manque, le registre ne l'affirme pas, et le
+//  script le dit. Relancer après la pose : l'écran entre seul.
+// ------------------------------------------------------------
+const DC_VIEW = "src/modules/datencenter/components/DatencenterView.jsx";
+const dcViewQuelle = readFileSync(join(RACINE, DC_VIEW), "utf8");
+const dcPaketGemountet = dcViewQuelle.includes("<" + DC_PAKET_BAUTEIL);
+if (dcPaketGemountet) schirme.push({
+  id: "datencenter-nachweis-paket",
+  titel: "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+  geboren: "2026-10-01",
+  klausel: "267 (le Datencenter source de tout document), R16 du concept DB (le paquet), 268 (l'app ne décide pas : un export réussi n'est pas un dossier complet)",
+  phase: "K2 ⑤ (la couverture entre au paquet), K0 et K1 (le manifeste et sa somme)",
+  datei: "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+  profile: ["master", "chefin", "teamleiter", "lnb", "verwaltung"],
+  tueren: [{
+    weg: "DATEN > Datencenter > « Nachweis-Paket »",
+    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket-tor"],
+  }],
+  anker: [...DC_PAKET_ANKER],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcnp-r1",
+      titel: "Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+      gesten: [
+        "Dans datencenter.nachweis-paket, choisir un Kasten dans datencenter.nachweis-paket.kasten, une période dans datencenter.nachweis-paket.von et datencenter.nachweis-paket.bis, puis presser datencenter.nachweis-paket.vorbereiten.",
+      ],
+      lesen: [
+        "datencenter.nachweis-paket.stand porte le nombre de pièces et de lacunes et la pastille « nicht vollständig » tant qu'une lacune existe ; datencenter.nachweis-paket.deckung dit le résultat de couverture et « n / m Schichten gedeckt » ; datencenter.nachweis-paket.offen nomme le jour de chaque Schicht encore ouverte ; datencenter.nachweis-paket.aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier JSON descend, et son manifeste ne porte plus la lacune « deckung_nicht_bewertet ».",
+      ],
+    },
+    {
+      id: "dcnp-r2",
+      titel: "Sans choix, le bouton refuse en le disant",
+      gesten: ["Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."],
+      lesen: ["Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
+//  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS.
+//
+//  Il est né d'un manque mesuré : le module portait ONZE opérations — les six
+//  étapes de la réforme R13, plus la réouverture — et son dépôt n'était
+//  appelé que trois fois dans toute l'application, les trois fois pour LIRE.
+//  Les dix écritures n'avaient aucun appelant. Les lecteurs existaient tous
+//  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
+//  l'écrivain qui manquait.
+// ------------------------------------------------------------
+const QM4_MAM = [
+  "ma.abweichung", "ma.abweichung.zahl", "ma.abweichung.oeffnen",
+  "ma.abweichung.panel", "ma.abweichung.was", "ma.abweichung.wo",
+  "ma.abweichung.wo-quelle", "ma.abweichung.wann", "ma.abweichung.text",
+  "ma.abweichung.foto", "ma.abweichung.abbrechen", "ma.abweichung.senden",
+  "ma.abweichung.meine", "ma.abweichung.ungelesen", "ma.abweichung.keine",
+  "ma.abweichung.fall", "ma.abweichung.stand",
+];
+
+const QM2_NK = [
+  "nk.schirm", "nk.kopf", "nk.filter", "nk.refus", "nk.ungelesen", "nk.leer",
+  "nk.liste", "nk.dossier", "nk.status", "nk.herkunft", "nk.fehlt",
+  "nk.schwere", "nk.wesentlich", "nk.sofort", "nk.wirksamkeit",
+  "nk.massnahmen", "nk.massnahme", "nk.massnahme.stand",
+  "nk.geste.erfassen", "nk.geste.bewerten", "nk.geste.sofort",
+  "nk.geste.ursache", "nk.geste.massnahme", "nk.geste.korrektur",
+  "nk.geste.zuruecknehmen", "nk.geste.wirksamkeit", "nk.geste.schliessen",
+  "nk.geste.wiedereroeffnen",
+  "nk.panel.erfassen", "nk.panel.bewerten", "nk.panel.sofort",
+  "nk.panel.ursache", "nk.panel.massnahme", "nk.panel.korrektur",
+  "nk.panel.zuruecknehmen", "nk.panel.wirksamkeit", "nk.panel.schliessen",
+  "nk.panel.wiedereroeffnen", "nk.panel.abbrechen", "nk.panel.senden",
+  // Les champs des panneaux : une recette qui remplit un formulaire vise un
+  // champ par son nom, jamais par sa position.
+  "nk.panel.herkunft", "nk.panel.ziel-art", "nk.panel.ziel", "nk.panel.titel",
+  "nk.panel.beschreibung", "nk.panel.schwere", "nk.panel.wesentlich",
+  "nk.panel.begruendung", "nk.panel.sofort-text", "nk.panel.ergebnis",
+  "nk.panel.art", "nk.panel.massnahme-text", "nk.panel.verantwortlich",
+  "nk.panel.frist", "nk.panel.korrektur-text", "nk.panel.ruecknahmegrund",
+  "nk.panel.wirksam", "nk.panel.nachweis", "nk.panel.wirksamkeit-text",
+  "nk.panel.schliessen-text", "nk.panel.oeffnungsgrund",
+  // Deux familles portent un suffixe variable, et c'est voulu : une étape
+  // manquante et un « pourquoi » se visent par leur code, pas par leur rang.
+  // « nk.fehlt.<code> » (bewertung, sofortmassnahme, ursache,
+  // ursache_unvollstaendig, massnahmen, korrektur, wirksamkeit, abschluss),
+  // « nk.filter.<code> » (offen, wirksamkeit, nicht_wirksam, geschlossen,
+  // alle) et « nk.panel.warum.<rang> » de 1 à 5.
+];
+
+if (nkRegisterGemountet) schirme.push({
+  id: "nk-register",
+  titel: "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 286 (les trois droits), 311 (le redessin), 301 (la vue aux quinze)",
+  phase: "QM2 (l'écran), S5 (le module et ses onze portes)",
+  datei: "src/modules/audit/components/NkRegister.jsx",
+  // Les QUINZE profils : signaler est ouvert à tous, et un droit sans porte
+  // n'est pas un droit. Ce que chacun VOIT reste borné par `nkSichtbarFuer` —
+  // les onze qui ne peuvent que signaler n'y voient que ce qu'ils ont signalé.
+  profile: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
+    "fuhrpark", "verwaltung", "material", "lnb", "qm"],
+  tueren: [{
+    weg: "QUALITÄT > Abweichungen & Maßnahmen",
+    sicht: "abweichungen", wirt: "src/legacy/App.jsx", anker: ["abweichungen.tor"],
+  }],
+  anker: QM2_NK,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "nk-r1",
+      titel: "Un registre non lu n'est pas un registre vide",
+      gesten: ["Ouvrir nk.schirm avant que la lecture du registre ait répondu."],
+      lesen: ["nk.ungelesen porte « nicht gemessen » ; nk.leer est ABSENT ; chaque compte de nk.filter porte « nicht gemessen » et non zéro."],
+    },
+    {
+      id: "nk-r2",
+      titel: "Les six étapes, dans l'ordre, et la clôture qui se refuse",
+      gesten: [
+        "Avec un profil qui tient le domaine : nk.geste.erfassen, remplir nk.panel.herkunft, nk.panel.ziel, nk.panel.titel, puis nk.panel.senden.",
+        "Sur le dossier né : nk.geste.bewerten, puis nk.geste.massnahme, puis nk.geste.korrektur sur la mesure, puis nk.geste.schliessen.",
+      ],
+      lesen: [
+        "Après la saisie, nk.dossier porte data-stand=\"erfasst\" et nk.fehlt.bewertung est rendu.",
+        "Après la correction déclarée, data-stand=\"korrektur_gemeldet\" et nk.fehlt.wirksamkeit est TOUJOURS rendu.",
+        "La clôture est refusée : nk.refus porte le code wirksamkeit_offen et son texte dit qu'une correction déclarée ne ferme rien.",
+      ],
+    },
+    {
+      id: "nk-r3",
+      titel: "Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse",
+      gesten: ["Ouvrir nk.schirm avec le profil Qualitätsmanagement, sur un dossier ouvert."],
+      lesen: [
+        "nk.geste.bewerten est actif — évaluer est sa matière.",
+        "nk.geste.schliessen est désactivé, et son title nomme le domaine « Nichtkonformität abschließen ».",
+      ],
+    },
+    {
+      id: "nk-r4",
+      titel: "Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+      gesten: [
+        "Faire naître un dossier avec un profil qui tient le domaine.",
+        "Rouvrir nk.schirm avec un profil qui n'a que le droit de signaler.",
+      ],
+      lesen: [
+        "nk.geste.erfassen est ACTIF pour lui : signaler est ouvert à tous les profils.",
+        "Le dossier d'autrui n'est pas rendu ; seul le sien l'est. nk.leer s'il n'a rien signalé, et jamais nk.ungelesen — la liste a bien été lue.",
+      ],
+    },
+    {
+      id: "nk-r5",
+      titel: "L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+      gesten: ["Sur un dossier dont la correction est déclarée : nk.geste.wirksamkeit, choisir « Nein, nicht wirksam » dans nk.panel.wirksam, remplir nk.panel.nachweis, puis nk.panel.senden."],
+      lesen: ["nk.dossier porte data-stand=\"wirksamkeit_fehlgeschlagen\" ; nk.status dit « Maßnahme nicht wirksam » ; la clôture reste refusée et nk.refus le dit."],
+    },
+  ],
+});
+
+// 01.10.2026 · L6 — LA BANDE « UNTERWEGS » (concept LN digital v1 §8,
+// entreprise vivante v1 §13). Elle vit DANS la Sakra-Mappe : son hôte est
+// SakraMappe.jsx, qui la monte en tête des deux rendus (plan lu, plan non lu).
+schirme.push({
+  id: "ln-unterwegs",
+  titel: "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur",
+  geboren: "2026-10-01",
+  klausel: "Wortlaut 263, 274, 276 ; concept LN digital v1 §8 ; entreprise vivante v1 §13",
+  phase: "L · L6 (le stockage local, la file des gestes, la synchronisation)",
+  datei: "src/components/UnterwegsLeiste.jsx",
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
+    sicht: "ma", wirt: "src/components/SakraMappe.jsx", anker: ["sakra-mappe-unterwegs-tor"],
+  }],
+  anker: [
+    "ln-unterwegs", "ln-unterwegs-lesestand", "ln-unterwegs-gelesen-am", "ln-unterwegs-nicht-gelesen",
+    "ln-unterwegs-laedt", "ln-unterwegs-kopie", "ln-unterwegs-kopie-fehlt", "ln-unterwegs-schichten",
+    "ln-unterwegs-schicht", "ln-unterwegs-dokument-oeffnen", "ln-unterwegs-dokumente-ungelesen",
+    "ln-unterwegs-gesten", "ln-unterwegs-geste", "ln-unterwegs-status", "ln-unterwegs-geste-zeit",
+    "ln-unterwegs-reexamen", "ln-unterwegs-abgelehnt", "ln-unterwegs-verwerfen",
+    "ln-unterwegs-verwerfen-grund", "ln-unterwegs-verwerfen-bestaetigen", "ln-unterwegs-papierkorb",
+    "ln-unterwegs-wiederherstellen", "ln-unterwegs-uebertragen", "ln-unterwegs-ergebnis",
+    "ln-unterwegs-fremd", "ln-unterwegs-gesten-unlesbar",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "uw-r1",
+      titel: "Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit",
+      gesten: ["En profil Mitarbeiter planifié en 150 SA, ouvrir « Heute » avec réseau, sur une Schicht qui porte un Leistungsnachweis InfraGO."],
+      lesen: ["ln-unterwegs-lesestand dit « Vom Server gelesen. » ; ln-unterwegs-kopie dit « Für unterwegs auf diesem Gerät gespeichert » avec l'heure ; le localStorage porte unterwegs:mappe avec ce seul document, et aucun document d'une autre Schicht."],
+    },
+    {
+      id: "uw-r2",
+      titel: "Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause",
+      gesten: ["Couper le réseau (mode avion), recharger « Heute » ; puis effacer unterwegs:mappe et recharger encore."],
+      lesen: ["D'abord ln-unterwegs-gelesen-am écrit « gelesen am » et l'heure de la lecture, et la section Dokumente montre le document ; ensuite ln-unterwegs-nicht-gelesen écrit « nicht gelesen » et « Kein Netz, und auf diesem Gerät liegt keine Mappe von heute. », et JAMAIS sakra-mappe-dokumente-leer."],
+    },
+    {
+      id: "uw-r3",
+      titel: "Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »",
+      gesten: ["Sans réseau, ouvrir le document depuis la Mappe, signer la zone SAKRA et presser dokument.unterschrift-speichern ; fermer l'onglet, le rouvrir sans réseau."],
+      lesen: ["Le toast dit « Lokal erfasst, nicht bestätigt » ; ma-dokument-unterwegs-geste porte la pastille « lokal erfasst, nicht bestätigt » et « erfasst am » à l'heure du trait ; après réouverture ln-unterwegs-geste est toujours là ; nulle part « Unterschrift gespeichert. »."],
+    },
+    {
+      id: "uw-r4",
+      titel: "Le réseau revient : la signature part par la porte et se confirme",
+      gesten: ["Rétablir le réseau, attendre l'événement online ou presser ln-unterwegs-uebertragen."],
+      lesen: ["ln-unterwegs-geste disparaît de la liste et ln-unterwegs-bestaetigt compte « 1 vom Server bestätigt » ; la fiche du document porte la signature avec l'heure du geste et l'identifiant d'événement."],
+    },
+    {
+      id: "uw-r5",
+      titel: "Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau",
+      gesten: ["Sans réseau, signer la zone SAKRA ; pendant ce temps, depuis un autre poste, corriger un champ du même document ; rétablir le réseau."],
+      lesen: ["ln-unterwegs-status dit « erneut prüfen », ln-unterwegs-reexamen nomme « Felder oder Tabellen des Dokuments wurden inzwischen geändert. » et la sortie ; la fiche ne porte AUCUNE signature de ce geste ; chaque profil qui tient la vue « ln » reçoit la cloche ; le Verlauf porte « Ohne Netz erfasster Vorgang zur erneuten Prüfung gestellt »."],
+    },
+    {
+      id: "uw-r6",
+      titel: "Écarter demande un motif, et le geste revient du panier",
+      gesten: ["Sur le geste en réexamen, presser ln-unterwegs-verwerfen sans motif, puis avec un motif et ln-unterwegs-verwerfen-bestaetigen ; puis ln-unterwegs-wiederherstellen."],
+      lesen: ["Sans motif le bouton reste grisé avec son title ; avec motif le geste passe dans ln-unterwegs-papierkorb et le Verlauf porte « Ohne Netz erfasster Vorgang verworfen » ; « Zurückholen » le remet en file."],
+    },
+  ],
+});
+
 if (maDokumentGemountet) {
   schirme.push({
     id: "ma-dokument",
@@ -1149,7 +1400,10 @@ if (maDokumentGemountet) {
       sicht: "ma", wirt: APP_JSX, anker: ["ma-dokument-tor"],
     }],
     anker: ["ma-dokument", "ma-dokument-zurueck", "ma-dokument-ungelesen",
-      "ma-dokument-weg", "ma-dokument-ohne-vorlage"],
+      "ma-dokument-weg", "ma-dokument-ohne-vorlage",
+      // 01.10.2026 · L6 (concept LN digital §8) — sans réseau, l'écran le dit
+      // avant le geste, et nomme les gestes de CE document qui attendent.
+      "ma-dokument-ohne-netz", "ma-dokument-unterwegs", "ma-dokument-unterwegs-geste"],
     ankerGabarit: [],
     rezepte: [
       {
@@ -1341,7 +1595,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
@@ -1367,6 +1621,99 @@ if (!pflichtenGemountet) {
     + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
     + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
     + "elle entrera seule.");
+}
+if (maAbweichungGemountet) schirme.push({
+  id: "ma-abweichung",
+  titel: "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 331 (ce qui n a pas ete fait se fait), 311 (le telephone d abord)",
+  phase: "QM4",
+  datei: "src/modules/audit/components/MaAbweichungMelden.jsx",
+  // LE MITARBEITER N EST PAS UN PROFIL de la Disposition : sa session porte
+  // `drole: "mitarbeiter"`, un mot devant lequel la garde des portes se tait
+  // (torwache.js). Le droit de signaler existait donc deja ; c est l ecran qui
+  // manquait. Cette ligne nomme le compte, pas un profil de la matrice.
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Mitarbeiter > Heute",
+    sicht: "heute", wirt: "src/legacy/App.jsx", anker: ["ma.abweichung"],
+  }],
+  anker: QM4_MAM,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "ma-abw-r1",
+      titel: "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
+      gesten: ["Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen."],
+      lesen: [
+        "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
+        "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+      ],
+    },
+    {
+      id: "ma-abw-r2",
+      titel: "Un signalement entre par la porte du registre, et revient avec son etat",
+      gesten: [
+        "ma.abweichung.oeffnen, remplir ma.abweichung.was, verifier ma.abweichung.wo et ma.abweichung.wann, puis ma.abweichung.senden.",
+      ],
+      lesen: [
+        "Le panneau se ferme et ma.abweichung.fall porte le titre saisi.",
+        "ma.abweichung.stand porte data-stand=\"erfasst\" : l etat vient du module, pas de l ecran.",
+        "ma.abweichung.zahl monte d une unite.",
+      ],
+    },
+    {
+      id: "ma-abw-r3",
+      titel: "Le bouton d envoi refuse, et il dit lequel de ses champs manque",
+      gesten: ["ma.abweichung.oeffnen, puis laisser ma.abweichung.was vide."],
+      lesen: ["ma.abweichung.senden est desactive, et son title nomme le champ qui manque."],
+    },
+    {
+      id: "ma-abw-r4",
+      titel: "Il ne voit que ce qu il a signale lui-meme",
+      gesten: [
+        "Faire naitre un dossier avec un autre compte (un profil qui tient le domaine).",
+        "Rouvrir l onglet Heute avec le Mitarbeiter qui n a rien signale.",
+      ],
+      lesen: [
+        "ma.abweichung.keine est rendu : la liste a ete lue, et elle ne porte rien de LUI.",
+        "Le dossier d autrui n est PAS rendu, et ma.abweichung.ungelesen est absent.",
+      ],
+    },
+    {
+      id: "ma-abw-r5",
+      titel: "Une liste non lue n est pas une liste vide",
+      gesten: ["Ouvrir l onglet Heute avant que la lecture du registre ait repondu."],
+      lesen: ["ma.abweichung.ungelesen porte « nicht gemessen » ; ma.abweichung.keine est ABSENT."],
+    },
+    {
+      id: "ma-abw-r6",
+      titel: "Le champ de la photo n existe que si l hote sait la ranger",
+      gesten: ["Ouvrir ma.abweichung.panel sans que la coque passe `onFoto`."],
+      lesen: ["ma.abweichung.foto est ABSENT : un bouton qui ne mene nulle part est pire qu un bouton absent."],
+    },
+  ],
+});
+
+if (!nkRegisterGemountet) {
+  console.log("nk-register N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<NkRegister> sous la vue « abweichungen ». L'ecran existe "
+    + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
+    + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!maAbweichungGemountet) {
+  console.log("ma-abweichung N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<MaAbweichungMelden> dans l onglet Heute. L ecran existe "
+    + "(src/modules/audit/components/MaAbweichungMelden.jsx), sa feuille, ses seize mots dans "
+    + "les six langues et son banc a dix cas aussi ; sa porte est une ligne d hote qui "
+    + "appartient a l integrateur. Relancer ce script apres : l ecran entrera seul.");
+}
+if (!dcPaketGemountet) {
+  console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
+    + "<" + DC_PAKET_BAUTEIL + ">. Le panneau existe (src/modules/datencenter/components/"
+    + "DatencenterNachweisPaket.jsx), sa logique et son banc aussi ; sa porte est une ligne d'hôte "
+    + "(rapport K2). Relancer ce script après : l'écran entrera seul.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "

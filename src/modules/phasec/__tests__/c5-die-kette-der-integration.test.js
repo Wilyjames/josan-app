@@ -245,13 +245,53 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
   // elle n'interdit pas d'en ajouter une. Le banc mesure donc les deux sens :
   // le compte exact, ET l'ajout nommé — sans quoi un retrait compensé par un
   // ajout passerait sans bruit.
-  it("les quinze groupes et les soixante-trois entrées sont toujours là", () => {
+  // 01.10.2026 · QM3 — LE COMPTE EXACT ÉTAIT UN PIÈGE, ET IL S'EST REFERMÉ.
+  // Le point exigeait quinze groupes et soixante-trois entrées. Le registre
+  // des écarts est arrivé le 01.10 avec son groupe « QUALITÄT » et son entrée
+  // « abweichungen » : seize et soixante-quatre, donc rouge, pour un AJOUT que
+  // la règle n°60 autorise en propres termes. Et un compte figé ne tenait
+  // même pas ce qu'il promettait : il laissait passer un retrait compensé par
+  // un ajout, puisque le total, lui, ne bougeait pas.
+  //
+  // Le point tient donc la règle elle-même, dans ses deux sens : AUCUN code du
+  // socle ne disparaît — ils sont nommés un par un, c'est cela qui interdit le
+  // retrait compensé — et le menu ne peut que GRANDIR. Compte du jour, pour
+  // mémoire : seize groupes, soixante-quatre entrées au 01.10.2026.
+  const SOCLE = Object.freeze([
+    "entscheidungen", "gfcockpit", "berichte", "koord", "todosall", "ziele",
+    "ueberwachung", "cockpit", "monat", "finanzen", "rentab", "statzuord",
+    "statkosten", "defizit", "plan", "quartal", "bilanz", "postfach",
+    "datencenter", "fuel", "material", "matverfolgung", "ln", "notation", "wa",
+    "unbest", "durchfuehrung", "msgs", "antr", "abwesenheiten", "todos",
+    "unterkunft", "fahrgemeinschaft", "fzliste", "fzzuord", "fzprotokoll",
+    "fzpostfach", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis",
+    "fzfahrten", "fzversicherung", "fzkosten", "dokumente", "schulungen",
+    "urlaubverw", "bestaetigungen", "kosten", "psakleidung", "medizinisch",
+    "lohnauto", "lohn", "lohnmonat", "loehne", "speicher", "stamm", "projekte",
+    "abweichungen", "qmcockpit", "assistent", "dokumentation", "verlauf",
+    "diagnose", "konto", "showroom",
+  ]);
+  // Le socle a gagne le groupe ASSISTENT (clause 325) : dix-sept groupes.
+  const GROUPES_SOCLE = 17;
+
+  it("aucune entrée du socle ne disparaît, et le menu ne peut que grandir", () => {
     const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
-    expect(groupes.length).toBe(15);
+    expect(groupes.length,
+      "un groupe du menu a disparu — la règle n°60 l'interdit")
+      .toBeGreaterThanOrEqual(GROUPES_SOCLE);
     const entrees = NAVG.match(/\["[a-z0-9]+","[^"]+",I\.[a-z]+\]/g) || [];
-    expect(entrees.length).toBe(63);
-    // La soixante-troisième, nommée : la file unique de D5.
+    expect(entrees.length).toBeGreaterThanOrEqual(SOCLE.length);
+    // NOMMÉES UNE PAR UNE : c'est ce qui interdit le retrait compensé.
+    const codes = entrees.map((e) => /\["([a-z0-9]+)"/.exec(e)[1]);
+    const perdues = SOCLE.filter((c) => !codes.includes(c));
+    expect(perdues, `entrée(s) du menu disparue(s) : ${perdues.join(", ")}`).toEqual([]);
+    // Et les dernières arrivées, nommées une par une : la file unique de D5,
+    // le registre des écarts de QM2, l Ubersicht du QM, et le Josan-Assistent
+    // de la clause 325.
     expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
+    expect(NAVG).toContain('["abweichungen","Abweichungen & Maßnahmen"');
+    expect(NAVG).toContain('["qmcockpit","QM-Übersicht"');
+    expect(NAVG).toContain('["assistent","Josan-Assistent"');
   });
 
   it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {

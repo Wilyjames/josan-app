@@ -333,6 +333,13 @@ export function bestellungLesen(z) {
     modus: MATERIAL_MODI.includes(txt(o.modus)) ? txt(o.modus) : "",
     text: txt(o.text),
   };
+  // 01.10.2026 · le NOM tel que le plan l'écrit (« ATWS », « Warnweste »).
+  // L'article se range en minuscules pour se comparer ; un matériel hors
+  // catalogue s'imprimait donc « atws ». Le nom garde la casse du plan ; à
+  // défaut (la ligne repassée par `materialZeileNormalisieren`, qui ne garde
+  // pas le nom), l'article HORS catalogue tel qu'il a été écrit.
+  const anzeige = txt(o.name) || (kat ? "" : txt(o.artikel));
+  if (anzeige) out.name = anzeige;
   // Wortlaut 262 : le statut posé par jour voyage avec la commande.
   const spt = statusProTagLesen(o.statusProTag);
   if (spt) out.statusProTag = spt;
@@ -495,7 +502,7 @@ export function unterschreitungenAmTag({ material, tag, gemeldet } = {}) {
     if (!z || !z.artikel) continue;
     if (!materialStatusAmTag(z, t)) continue;
     const art = artikelVon(z.artikel);
-    const kuerzel = art ? art.kuerzel : (z.text || z.artikel);
+    const kuerzel = art ? art.kuerzel : (z.text || z.name || z.artikel);
     const gem = mengen.has(z.artikel) ? mengen.get(z.artikel) : null;
     const gemM = meter.has(z.artikel) ? meter.get(z.artikel) : null;
     const paare = [];
@@ -560,7 +567,7 @@ export function postenText(bestellung, { gemeldet = null, gemeldetMeter = null, 
   const z = bestellungLesen(bestellung);
   if (!z) return "";
   const art = artikelVon(z.artikel);
-  const kuerzel = art ? art.kuerzel : (z.text || z.artikel);
+  const kuerzel = art ? art.kuerzel : (z.text || z.name || z.artikel);
   if (!kuerzel) return "";
   const v = vorlageVon(vorlage);
   const m = mengeAmTag(z.menge, gemeldet);
@@ -678,9 +685,15 @@ export function spaltenAmTag({ vorlage, material, tag, gemeldet } = {}) {
  *  saisie : c'est le seul ordre que quelqu'un a reellement voulu.
  *
  *  LE STATUT VIENT EN DERNIER (« dann der Status des Tages »), et le texte
- *  libre de la Sakra s'insere juste avant lui. Deux statuts differents le meme
- *  jour (une commande en sejour, une autre en quotidien) s'ecrivent tous les
- *  deux : en taire un mentirait sur l'un des deux materiels.
+ *  libre de la Sakra s'insere juste avant lui.
+ *
+ *  DEUX STATUTS LE MEME JOUR (01.10.2026, tranché par la fenêtre 1 sur les
+ *  trois Vorlagen, clause 314). Les écrire à la suite (« …, Aufbau, Aufbau
+ *  und Abbau ») ne disait plus lequel allait à quel matériel. Règle : un
+ *  statut commun à tous s'écrit UNE fois, en fin ; des statuts qui diffèrent
+ *  s'écrivent chacun JUSTE APRÈS la quantité de son matériel (« 1 x ATWS
+ *  Aufbau, 4 x Warnweste Aufbau und Abbau »), sans statut global. Jamais deux
+ *  statuts à la suite.
  *
  *  GSM-R EST ECARTE, NOMMEMENT (clause 238 ④). Et s'il est le SEUL materiel du
  *  jour, la remarque reste VIDE plutot que de porter un statut tout seul : le
@@ -693,6 +706,7 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
   const t = tagVon(tag);
   const { mengen, meter } = gemeldetTabelle(gemeldet);
   const posten = [];
+  const postenStatus = [];           // le statut de chaque poste, même rang
   const statusse = [];
   const ausgelassen = [];
   const offen = [];
@@ -731,14 +745,16 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
       gemeldetMeter: meter.has(z.artikel) ? meter.get(z.artikel) : null,
       vorlage: v,
     });
-    if (p) posten.push(p);
+    if (p) { posten.push(p); postenStatus.push(st); }
     if (!statusse.includes(st)) statusse.push(st);
   }
 
   if (!posten.length) return { text: "", posten: [], statusse: [], ausgelassen, offen };
   const ft = txt(freitext);
   return {
-    text: [...posten, ...(ft ? [ft] : []), ...statusse].join(", "),
+    text: (statusse.length > 1
+      ? [...posten.map((p, i) => `${p} ${postenStatus[i]}`), ...(ft ? [ft] : [])]
+      : [...posten, ...(ft ? [ft] : []), ...statusse]).join(", "),
     posten, statusse, ausgelassen, offen,
   };
 }

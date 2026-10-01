@@ -116,7 +116,7 @@ const HOTE = "legacy/App.jsx";
 export const HOTE_LIGNES = [
   { id: "import",
     vorher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";`,
-    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen } from "../lib/storage.js";` },
+    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen, kontoAktuell } from "../lib/storage.js";` },
   // La LECTURE : quatre lignes, trois chemins (le premier chargement, le
   // rechargement périodique, la relecture après le retrait d'un homme). Aucune
   // ne rend plus `[]` pour « la lecture est tombée ».

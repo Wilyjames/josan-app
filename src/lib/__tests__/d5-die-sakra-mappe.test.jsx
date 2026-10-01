@@ -285,37 +285,43 @@ describe("D5 — la feuille construite : le bloc de la Mappe, à 375 et 1280 px"
 
   it("UNE COLONNE, TOUJOURS — cet écran vit dans une poche", () => {
     for (const breite of [375, 1280]) {
-      const m = messen("hell", breite, el(["sm"]));
+      const m = messen("hell", breite, el(["sm-mappe"]));
       expect(R.wert(m, "flex-direction"), String(breite)).toBe("column");
     }
-    // Sur ordinateur, il se borne à la mesure de lecture au lieu de s'étaler.
-    const gross = messen("hell", 1280, el(["sm"]));
-    expect(R.wert(gross, "max-width")).toBe(R.jeton("--lese"));
+    // Clause 311 (01.10.2026, REDESIGN-311 · SAKRA-MAPPE) : au bureau la Mappe
+    // ne tient plus dans une colonne de lecture de 575 px au milieu de
+    // l'écran ; elle prend la largeur d'un écran de travail et ses sections
+    // passent en deux colonnes de cartes. Au téléphone, une colonne, comme
+    // avant, et la mesure de lecture tient toujours sous 1 000 px.
+    const gross = messen("hell", 1280, el(["sm-mappe"]));
+    expect(R.wert(gross, "max-width")).toBe("min(1080px,100%)");
+    expect(R.wert(messen("hell", 1280, el(["sm-mappe"]), el(["sm-raster"])), "columns")).toBe("2");
+    expect(R.wert(messen("hell", 375, el(["sm-mappe"]), el(["sm-raster"])), "columns")).not.toBe("2");
   });
 
   it("SOUS 430 px : les faits passent sur une colonne, la propriété aussi", () => {
-    const f = messen("hell", 375, el(["sm"]), el(["sm-fakten"]));
+    const f = messen("hell", 375, el(["sm-mappe"]), el(["sm-fakten"]));
     expect(R.wert(f, "grid-template-columns")).toBe("minmax(0,1fr)");
-    const e = messen("hell", 375, el(["sm"]), el(["sm-eig"]), { tag: "li", classes: [], attrs: {} });
+    const e = messen("hell", 375, el(["sm-mappe"]), el(["sm-eig"]), { tag: "li", classes: [], attrs: {} });
     expect(R.wert(e, "flex-direction")).toBe("column");
   });
 
   it("UN NUMÉRO SE COMPOSE AU POUCE : le lien tél. atteint 44 px", () => {
     const tap = R.jeton("--tap");
-    const a = messen("hell", 375, el(["sm"]), { tag: "a", classes: ["sm-tel"], attrs: {} });
+    const a = messen("hell", 375, el(["sm-mappe"]), { tag: "a", classes: ["sm-tel"], attrs: {} });
     expect(R.wert(a, "min-height")).toBe(tap);
     expect(ohneKommentare(BLOC)).toMatch(/\.sm-tel:focus-visible\{outline:2px solid var\(--fokus\)/);
   });
 
   it("LE BANDEAU « NON MESURÉ » NE RESSEMBLE PAS À UNE CARTE PLEINE", () => {
     for (const thema of ["hell", "dunkel"]) {
-      const m = messen(thema, 375, el(["sm"]), el(["sm-stumm"]));
+      const m = messen(thema, 375, el(["sm-mappe"]), el(["sm-stumm"]));
       expect(String(R.wert(m, "border-style") || R.wert(m, "border") || ""), thema).toContain("dashed");
     }
   });
 
   it("LES ZONES SÛRES sont comprises, à gauche comme à droite", () => {
-    const m = messen("hell", 375, el(["sm"]));
+    const m = messen("hell", 375, el(["sm-mappe"]));
     expect(R.wert(m, "padding-left")).toBe(R.jeton("--sicher-links"));
     expect(R.wert(m, "padding-right")).toBe(R.jeton("--sicher-rechts"));
   });

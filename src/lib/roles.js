@@ -173,7 +173,21 @@ export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
 // le catalogue (`modules/dokumentation/logic.js#abteilungenFuer`) — un profil
 // ne documente jamais une autre Abteilung, et l'écran le dit en toutes lettres
 // à qui n'a rien à documenter.
-export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation"];
+// 01.10.2026 · QM2 — « abweichungen » ENTRE AU SOCLE COMMUN, et c est une
+// decision, pas une commodite. SIGNALER un ecart est ouvert aux quinze profils
+// depuis QM1 (`nichtkonformitaet_melden`), et un droit qui n a pas de porte
+// n est pas un droit : la lettre de la Deutsche Bahn nomme le signalement d un
+// collaborateur et la reclamation d un client parmi les sept origines d une
+// non-conformite. L ecran s ouvre donc a tous, comme le Baustellen-Postfach.
+// CE QUE CHACUN Y VOIT RESTE BORNE, et par le module, pas par l ecran :
+// `nkSichtbarFuer` ne montre le registre entier qu a ceux qui tiennent
+// `nichtkonformitaet` ; les onze autres n y voient que ce qu ils ont
+// eux-memes signale. Et les gestes, eux, restent fermes par `torWache`.
+// 01.10.2026 · Wortlaut 325 : « assistent » — le Josan-Assistent, le collegue
+// virtuel de CHAQUE profil (concept version 4). L ecran est au socle commun ;
+// ce que l assistant repond se juge question par question, par le droit du
+// profil (lib/assistent/faktenraum.js), jamais par l entree du menu.
+export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation","abweichungen","assistent"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -198,8 +212,8 @@ export const DISPO_ALLOW={
  //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
  //  devant un autre écran que celui qu'il ouvrait hier.
  // ------------------------------------------------------------
- master:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
- chefin:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
+ master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
+ chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -458,7 +472,29 @@ export const DISPO_ALLOW={
  //  vorschlagen » (Wortlaut 287), et le concept §7 le dit aussi, « le QM ne
  //  détermine pas les salaires ».
  // ------------------------------------------------------------
- qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
+ // ------------------------------------------------------------
+ //  01.10.2026 · QM3, QUESTION DE WILFRID : « U as vraiment tout appliquer ce
+ //  que je t ai demander pour creer ce profile ? »
+ //
+ //  NON, ET VOICI CE QUI MANQUAIT, mesure a l appui. La clause 287 dit en
+ //  toutes lettres : « Les regles neuves portent besitzer: "qm" (…) Sa file s
+ //  ouvre par defaut sur "Meine". » Une file qui s ouvre sur un filtre suppose
+ //  un ecran pour la montrer, et QM1 avait FERME la vue `entscheidungen` a ce
+ //  profil, au motif qu une proposition du §12 n etend pas un cloisonnement
+ //  decide. Le motif etait juste le matin ; la clause 287 est venue l apres-midi
+ //  et elle tranche l inverse. Mesure le 01.10 : `entscheidungenFuer("qm", …)`
+ //  rendait SEIZE faits, et il n avait aucune porte pour en voir un seul.
+ //
+ //  DEUX VUES ENTRENT DONC, et pas une de plus.
+ //  `qmcockpit` est son Ubersicht — ce que Wilfrid demande le meme jour : « un
+ //  module qui guide le Qualitatsmanager a avoir un Ubersicht general de tt ce
+ //  qu il a a faire ». Il y lit ce qui l attend, puis ou il en est dans les six
+ //  espaces du §8 de son concept.
+ //  `entscheidungen` est la file elle-meme, celle que la clause 287 lui donne.
+ //  Elle reste UNE file : ni seconde table, ni seconde liste de droits.
+ // ------------------------------------------------------------
+ qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
+     "entscheidungen",
      "ln","bestaetigungen",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
@@ -548,6 +584,17 @@ export const DROLE_START={
   // proposition de son §12, et tranché par la mesure : c'est la carte du
   // chantier qui porte les trois portes de son travail, et `projekte`
   // signerait ses gestes « Projektmanager ».
+  //
+  // 01.10.2026 · QM3 — J'AVAIS MIS `qmcockpit` ICI, ET C'ÉTAIT PASSER PAR
+  // DESSUS UNE DÉCISION ÉCRITE. Mon raisonnement était que le §18 avait choisi
+  // le Postfach faute d'écran propre, et que l'Übersicht demandée le même jour
+  // par Wilfrid changeait la prémisse. Mais la clause 287 ne raisonne pas, elle
+  // TRANCHE : « PREMIÈRE DÉCISION, L'ÉCRAN D'ATTERRISSAGE : c'est `postfach`,
+  // le Baustellen-Postfach », et la clause 286 donne au concept force de loi.
+  // Wilfrid a demandé un module qui le guide, il n'a pas demandé à changer la
+  // porte par laquelle il entre. L'Übersicht est donc en TÊTE de son groupe de
+  // menu, à un clic, et l'atterrissage revient où la clause le met. Le jour où
+  // Wilfrid dira le contraire, cette ligne changera, et pas avant.
   qm:"postfach"};
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){

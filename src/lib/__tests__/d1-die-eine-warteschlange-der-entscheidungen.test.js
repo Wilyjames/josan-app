@@ -138,6 +138,9 @@ function weltAC23(zusatz = {}) {
     // ce qui ne le regarde pas.
     nkWirksamkeitOffen: [],
     nkFristUeberschritten: [],
+    // 01.10.2026 · K3 du Datencenter : LA VINGT-SEPTIÈME SOURCE, la veille des
+    // documents. Une liste vide est une réponse : la veille a regardé.
+    dokumentAuffaelligkeiten: [],
     akten: [],
     ...zusatz,
   };
@@ -180,10 +183,18 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // obligation n'est pas couverte » ni « une pièce expire avant une vacation » ;
   // « une mesure corrective a dépassé son échéance » n'est aucune des trois. Une
   // troisième règle du registre arrivée par accident rougirait toujours.
-  it("vingt-six règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(26);
+  // 01.10.2026 · K3 du Datencenter : VINGT-SEPT. La veille des documents
+  // ouvre UNE règle (`dokument_auffaelligkeit`), et elle nomme SA question :
+  // « les documents sont-ils COHÉRENTS ? », que ni la couverture d'une
+  // obligation ni la complétude d'un Rücklauf ne posent. Un doublon couvre très
+  // bien une obligation, et c'est justement ce qui le rend invisible ailleurs.
+  it("vingt-sept règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(27);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(26);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(27);
+    expect(codes, "la règle de la veille du Datencenter manque").toContain("dokument_auffaelligkeit");
+    expect(ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "datencenter-k3").map((r) => r.regel))
+      .toEqual(["dokument_auffaelligkeit"]);
     expect(codes, "la règle de la Vorschau manque").toContain("nachweis_laeuft_ab");
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
@@ -336,9 +347,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT-SIX « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-SEPT « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(26);
+    expect(f.length).toBe(27);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

@@ -22,10 +22,28 @@
 //     `menueBefund`, qui cesse d'attendre un menu qui ne viendra pas.
 // ============================================================
 import { existsSync, readFileSync } from "node:fs";
-import { isAbsolute, join } from "node:path";
+import { isAbsolute, join, dirname } from "node:path";
 import { homedir } from "node:os";
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import { hafenErlaubt } from "./moteur/haefen.mjs";
+
+// 01.10.2026 · QM3 — LE BINAIRE DE VITE NE VIT PAS TOUJOURS SOUS LA RACINE,
+//  et l'avoir ecrit a la main a coute un banc rouge et une fausse accusation.
+//  Les deux outils de mesure d'ecran lisaient
+//  `<racine>/node_modules/vite/bin/vite.js`. Dans un ARBRE DE TRAVAIL ce
+//  dossier n'existe pas : Node remonte jusqu'au depot principal pour resoudre
+//  ses paquets, mais un chemin ecrit a la main ne remonte pas. Le lancement
+//  mourait donc en sortie 1 AUSSITOT, vingt et une fois de suite, et l'Œil
+//  accusait les ports (« le port a ete pris entre le bind de controle et le
+//  lancement »), c'est-a-dire autrui, pour une absence chez lui.
+//  UNE SEULE IMPLEMENTATION POUR LES DEUX APPELANTS (n298) : le resolveur,
+//  par le `package.json` du paquet, seul sous-chemin que `exports` laisse
+//  ouvert.
+export function viteBin() {
+  return join(dirname(createRequire(import.meta.url).resolve("vite/package.json")),
+    "bin", "vite.js");
+}
 
 // ============================================================
 //  LE PROFIL DU MESUREUR (Wortlaut 187 — le parallelisme).
@@ -166,7 +184,7 @@ export async function serveurLocal(repo, base) {
   // AVANT de lancer vite, en nommant la vraie cause.
   const hafen = hafenErlaubt(port);
   if (!hafen.ok) throw new Error(`Port refuse pour ${base} : ${hafen.grund}`);
-  const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
+  const vite = viteBin();
   const s = spawn(process.execPath, [vite, "preview", "--port", port, "--strictPort"], {
     cwd: repo, stdio: "ignore",
   });

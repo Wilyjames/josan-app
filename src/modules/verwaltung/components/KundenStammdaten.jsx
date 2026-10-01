@@ -76,9 +76,23 @@ export default function KundenStammdaten({
     return alle.sort((a, b) => a.localeCompare(b));
   }, [stammdaten, liste]);
 
+  // 01.10.2026 · Wortlaut 330 (sonde kunden-r1) — UN CLIENT DU PLAN SANS FICHE
+  // S'OUVRE QUAND MÊME. La bannière « Ohne LNW-Typ » nomme cinq clients et
+  // offre de les ouvrir ; mais un client connu du seul plan n'a AUCUNE fiche
+  // rangée, `normKunde(undefined)` rendait `null`, et le clic n'ouvrait rien :
+  // on ne pouvait pas choisir le type de celui qui en avait le plus besoin.
+  // La fiche s'ouvre donc comme un BROUILLON au nom du client ; elle n'est
+  // rangée qu'au premier champ posé, par la même porte (`kundeSetzen`).
   const fiche = useMemo(
-    () => normKunde(liste.find((k) => clean(k.name).toLowerCase() === clean(offenerName).toLowerCase())),
-    [liste, offenerName],
+    () => {
+      const o = clean(offenerName);
+      if (!o) return null;
+      const gefunden = liste.find((k) => clean(k.name).toLowerCase() === o.toLowerCase());
+      if (gefunden) return normKunde(gefunden);
+      const imPlan = namen.find((n) => n.toLowerCase() === o.toLowerCase());
+      return imPlan ? normKunde({ name: imPlan }) : null;
+    },
+    [liste, offenerName, namen],
   );
   const ungeregelt = useMemo(
     () => namen.filter((n) => {
@@ -166,11 +180,20 @@ export default function KundenStammdaten({
 
   return (
     <div className="kst" data-testid="kunden-stammdaten" data-anker="kunden.schirm">
+      {/* 01.10.2026 · clause 311 (étalon §1.1 et §1.2) — UN TITRE, PAS DEUX.
+          La section de l'hôte s'appelle déjà « KUNDEN — LNW-TYP, ROLLENCODES,
+          PERIODIZITÄT » : le « Kunden » de cette carte la répétait, et sa
+          phrase d'aide permanente (138 px au téléphone avec celle de l'hôte)
+          repoussait la liste à 560 px du haut de l'écran. Le titre reste pour
+          le lecteur d'écran, la phrase derrière une ⓘ qui s'ouvre au doigt. */}
       <div className="kst-kopf" data-anker="kunden.kopf">
-        <h3 className="kst-titel">{tt("Kunden")}</h3>
-        <p className="kst-hinweis">
-          {tt("Je Kunde: LNW-Typ, Musterversion, Gültig ab, Periodizität, Rollencodes und die vertragliche Regel zu Ausfallschichten.")}
-        </p>
+        <h3 className="kst-titel kst-sr">{tt("Kunden")}</h3>
+        <details className="kst-erkl">
+          <summary>ⓘ {tt("Info")}</summary>
+          <p className="kst-hinweis">
+            {tt("Je Kunde: LNW-Typ, Musterversion, Gültig ab, Periodizität, Rollencodes und die vertragliche Regel zu Ausfallschichten.")}
+          </p>
+        </details>
       </div>
 
       {refusText &&

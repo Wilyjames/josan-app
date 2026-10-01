@@ -299,7 +299,10 @@ function normGabaritFuerAnfrage(gabarit) {
 /** L'empreinte du contenu que la personne a VU avant de signer : celle du PDF
  *  libéré, à défaut celle du dernier tirage rangé. `null` quand on ne l'a pas
  *  pesée — jamais une chaîne vide qui passerait pour une empreinte. */
-function praesentierteEmpreinte(dok) {
+// L6 · 01.10.2026 — exportée telle quelle : la synchronisation hors ligne
+// compare l'empreinte présentée au moment du geste et au retour du réseau, et
+// une seconde copie de cette règle finirait par en dire une autre.
+export function praesentierteEmpreinte(dok) {
   const f = freigabeStand(dok);
   if (f && f.empreinte) return f.empreinte;
   const a = dok && dok.ausgabe && typeof dok.ausgabe === "object" ? dok.ausgabe : null;

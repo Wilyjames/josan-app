@@ -30,11 +30,11 @@ import { setVerlaufAkteur } from "../../verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { STATE_KEYS } from "../../backup.js";
-import { SCHREIB_BEREICHE, ALLE_PROFILE } from "../../roles.js";
+import { SCHREIB_BEREICHE, ALLE_PROFILE, istProfil, DISPO_ALLOW } from "../../roles.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import {
   nichtkonformitaetenRepository as REG, NK_KEY, NK_HERKUNFT, NK_REFUS,
-  nkStatus, nkFehlendeSchritte, nkFuerProbe, NK_MELDEN_AN, nkOffeneSchritte,
+  nkStatus, nkFehlendeSchritte, nkFuerProbe, NK_MELDEN_AN, NK_ZIEL_VIEW, nkOffeneSchritte,
 } from "../nichtkonformitaeten.js";
 import { readFileSync } from "node:fs";
 import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
@@ -123,6 +123,63 @@ describe("UNITÉ · le statut se lit, il ne se pose pas", () => {
       .toEqual(["master", "chefin", "teamleiter"]);
   });
 
+  // 01.10.2026 · QM2 — LA MATRICE ÉTAIT PROUVÉE, LA PORTE NE L'ÉTAIT PAS.
+  //
+  //  Le point d'au-dessus tient les TROIS listes de la matrice. Il ne disait
+  //  rien de la garde du dépôt, et la garde, elle, nommait `nichtkonformitaet`
+  //  pour les ONZE portes : deux droits sur trois n'étaient jamais lus. Le
+  //  tort allait dans les deux sens — onze profils qui ont le droit de
+  //  SIGNALER étaient refusés, et le Qualitätsmanagement, qui ne doit PAS
+  //  clore, pouvait clore.
+  //
+  //  Il était inerte parce qu'aucun écran n'appelait ces portes. Il cesse de
+  //  l'être au moment où l'écran du registre les branche. Ces quatre cas le
+  //  JOUENT contre le vrai dépôt, au lieu de relire la table.
+  it("⑦ la porte de la SAISIE lit le droit de signaler : un profil de plus que l'évaluation", async () => {
+    sitzung("Heiner Muster", "kraftstoff");   // signale, n'évalue pas
+    const r = await erfassen({ titel: "Tankkarte ohne Beleg" });
+    expect(r.refus, r.refus && r.refus.text).toBeFalsy();
+    expect(r.nichtkonformitaet.titel).toBe("Tankkarte ohne Beleg");
+  });
+
+  it("⑧ le même profil ne peut PAS évaluer : la porte suivante le refuse avec son motif", async () => {
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    sitzung("Heiner Muster", "kraftstoff");
+    const r = await REG.bewerten({ id: n.id, schwere: "hoch", wesentlich: true, jetzt: T(2) });
+    expect(r.refus, "un profil qui signale ne doit pas évaluer").toBeTruthy();
+    expect(r.refus.code, "le refus de droit porte son propre code").toBe("keine_berechtigung");
+    expect(r.refus.grund, "le refus doit nommer le domaine refusé")
+      .toContain(SCHREIB_BEREICHE.nichtkonformitaet.label);
+  });
+
+  it("⑨ LA CHARNIÈRE : le Qualitätsmanagement évalue, et il ne CLÔT pas", async () => {
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    sitzung("Quirin Muster", "qm");
+    // il évalue : c'est sa matière
+    const b = await REG.bewerten({ id: n.id, schwere: "hoch", wesentlich: true, jetzt: T(2) });
+    expect(b.refus, b.refus && b.refus.text).toBeFalsy();
+    // il ne clôt pas : clore est une décision, et il ne donne pas d'ordre
+    const s = await REG.schliessen({ id: n.id, text: "erledigt", jetzt: T(3) });
+    expect(s.refus, "le Qualitätsmanagement ne doit pas pouvoir clore").toBeTruthy();
+    expect(s.refus.code).toBe("keine_berechtigung");
+    expect(s.refus.grund).toContain(SCHREIB_BEREICHE.nichtkonformitaet_abschluss.label);
+    // et il ne rouvre pas non plus, par la même porte
+    const w = await REG.wiedereroeffnen({ id: n.id, grund: "nochmal", jetzt: T(4) });
+    expect(w.refus, "rouvrir est la même décision que clore").toBeTruthy();
+  });
+
+  it("⑩ TÉMOIN POSITIF — le refus de ⑨ vient du DROIT, pas de l'état du dossier", async () => {
+    // Le même geste, par un profil qui a le droit de clore, est refusé pour
+    // une tout autre raison : l'efficacité n'est pas vérifiée. Sans ce témoin,
+    // ⑨ passerait aussi sur une porte cassée pour tout le monde.
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    const s = await REG.schliessen({ id: n.id, text: "erledigt", jetzt: T(3) });
+    expect(s.refus.text).toBe(NK_REFUS.wirksamkeit_offen);
+  });
+
   it("les dix gestes ont leur libellé au Verlauf (k1676)", () => {
     for (const k of ["erfasst", "bewertet", "sofortmassnahme", "ursache", "massnahme",
       "korrektur_gemeldet", "wirksam", "nicht_wirksam", "geschlossen", "wiedereroeffnet",
@@ -150,7 +207,10 @@ describe("CHAÎNE · la saisie, d'où qu'elle vienne", () => {
     expect(eintraege[0].nachher, "une phrase, pas un objet").toBe("Baustellenkontrolle · GSM-R-Gerät fehlte bei der Kontrolle");
 
     const glocken = await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]);
-    expect(glocken.map((g) => g.an).sort(), "pas chez celle qui a saisi").toEqual(["dispo:teamleiter"]);
+    // 01.10.2026 · QM2 — le Qualitätsmanagement entre dans la liste, et celle
+    // qui a saisi n'est toujours pas prévenue de son propre geste.
+    expect(glocken.map((g) => g.an).sort(), "pas chez celle qui a saisi")
+      .toEqual(["dispo:qm", "dispo:teamleiter"]);
   });
 
   it("les sept origines de la lettre sont acceptées, et une huitième est refusée en nommant son motif", async () => {
@@ -361,9 +421,33 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
     expect((await REG.bewerten({ id: "NK-rien", schwere: "hoch", wesentlich: false })).refus.code).toBe("unbekannt");
   });
 
-  it("la cloche ne vise que le Teamleiter et la Geschäftsführung, pas un profil que la matrice ignore", () => {
-    expect(NK_MELDEN_AN).toEqual(["teamleiter", "chefin"]);
-    expect(NK_MELDEN_AN).not.toContain("qm");
+  // 01.10.2026 · QM2 — CE POINT TENAIT UN ÉTAT, IL TIENT MAINTENANT SA RÈGLE.
+  //
+  //  Il disait « pas un profil que la matrice ignore », et il le prouvait en
+  //  nommant l'absent du jour : `qm`. La raison était juste — une cloche
+  //  adressée à un profil que `DISPO_ALLOW` ne connaît pas n'atterrit chez
+  //  personne, sans un mot. Mais le profil EXISTE depuis QM1, et l'écran du
+  //  registre lui donne un endroit où atterrir : l'absent est devenu
+  //  destinataire, et le point devait suivre ou mentir.
+  //
+  //  Ce qu'il tient désormais est la RÈGLE et non l'état : chaque
+  //  destinataire est un profil que la matrice connaît. Le jour où quelqu'un
+  //  ajoutera un mot qui n'est pas un profil, ce point rougira — ce que la
+  //  version d'avant ne faisait que pour un seul mot, choisi d'avance.
+  it("chaque destinataire de la cloche est un profil que la matrice connaît", () => {
+    expect(NK_MELDEN_AN).toEqual(["teamleiter", "chefin", "qm"]);
+    for (const an of NK_MELDEN_AN) {
+      expect(istProfil(an), `« ${an} » n'est pas un profil de la matrice`).toBe(true);
+      expect(Object.keys(DISPO_ALLOW), `« ${an} » n'a aucune vue`).toContain(an);
+    }
+  });
+
+  it("la cloche atterrit sur un écran qui MONTRE le fait, pas sur un voisin", () => {
+    // Elles visaient `postfach`, qui ne montre pas le registre : le lecteur
+    // arrivait sur un écran où le fait n'est pas. Elles visent maintenant le
+    // registre lui-même, avec l'ancre du dossier dont on lui parle.
+    expect(NK_ZIEL_VIEW).toBe("abweichungen");
+    expect(NK_ZIEL_VIEW, "la cible ne doit plus être le Postfach").not.toBe("postfach");
   });
 });
 
@@ -380,7 +464,11 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
     const glocken = (await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]))
       .filter((g) => g.titel === "Wirksamkeit prüfen");
-    expect(glocken.map((g) => g.an), "pas chez celle qui a déclaré").toEqual(["dispo:teamleiter"]);
+    // 01.10.2026 · QM2 — le Qualitätsmanagement entre dans la liste : ce qui
+    // attend une vérification d'efficacité est sa matière même. Celle qui a
+    // déclaré la correction n'est toujours pas prévenue de son propre geste.
+    expect([...glocken.map((g) => g.an)].sort(), "pas chez celle qui a déclaré")
+      .toEqual(["dispo:qm", "dispo:teamleiter"]);
     expect(glocken[0].text).toMatch(/Wirksamkeit noch nicht geprüft/);
   });
 
@@ -392,7 +480,17 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     expect(encore.refus.code, "le second appui est refusé plus haut").toBe("schon_gemeldet");
     const glocken = (await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]))
       .filter((g) => g.titel === "Wirksamkeit prüfen");
-    expect(glocken, "une seule cloche pour un seul fait").toHaveLength(1);
+    // UNE CLOCHE PAR DESTINATAIRE, ET PAS DEUX POUR LE MÊME. Ce point tenait
+    // « une seule cloche » parce qu'il n'y avait qu'un destinataire à prévenir
+    // ce jour-là : le compte était une conséquence, pas la règle. La règle est
+    // qu'un destinataire ne reçoit pas deux fois le même fait, et elle se dit
+    // par les identifiants, qui sont déterministes.
+    const an = glocken.map((g) => g.an).sort();
+    expect(an, "un destinataire prévenu deux fois").toEqual([...new Set(an)]);
+    expect(an, "la liste des destinataires n'est plus celle de la matrice")
+      .toEqual(["dispo:qm", "dispo:teamleiter"]);
+    expect(glocken.map((g) => g.id).sort(), "deux cloches partagent un identifiant")
+      .toEqual([...new Set(glocken.map((g) => g.id))].sort());
   });
 
   it("LA FILE PORTE L ÉTAT tant qu il dure, et elle ne se dédouble pas pour le même écart", async () => {
@@ -490,9 +588,44 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     expect(r1.schwere).toBe("rot");
     expect(r2.schwere).toBe("orange");
     expect(r1.text).not.toBe(r2.text);
-    // Le propriétaire vient de la matrice du domaine, pas d une seconde liste.
-    expect(r1.besitzer).toBe("teamleiter");
-    expect(r2.besitzer).toBe("teamleiter");
+    // 01.10.2026 · QM3, Wortlaut 287 — LE PROPRIETAIRE EST LE
+    //  QUALITAETSMANAGEMENT. La clause le demande en toutes lettres (« Les
+    //  regles neuves portent besitzer: "qm" … Sa file s ouvre par defaut sur
+    //  Meine ») et le concept le dit par un autre chemin : l Aufgabe 5 est
+    //  « Massnahmenverfolgung und Wirksamkeitspruefung ». Verifier qu une
+    //  correction a AGI est son travail, pas celui de qui l a declaree.
+    //  CE QUE LE TEAMLEITER NE PERD PAS, et ce banc le tient : les deux faits
+    //  restent dans ses vues, donc dans sa file et son Kompass, et la cloche
+    //  continue de lui parvenir. Seul « Meine » change de main.
+    expect(r1.besitzer).toBe("qm");
+    expect(r2.besitzer).toBe("qm");
+    expect(DISPO_ALLOW.teamleiter, "le Teamleiter voit toujours ces faits")
+      .toContain(r1.ziel);
+    expect(NK_MELDEN_AN, "et la cloche continue de lui parvenir").toContain("teamleiter");
+  });
+
+  // 01.10.2026 · QM2 — LA FILE MÈNE LÀ OÙ LE DOSSIER SE TRAITE.
+  //
+  //  Les deux règles visaient le Postfach : c'était le moins mauvais endroit
+  //  tant que le registre n'avait pas d'écran. Deux choses l'ont changé.
+  //  D'abord l'écran existe. Ensuite, mesuré par la mission MENU-305 : la
+  //  pastille de ces deux règles, posée sur l'entrée « Postfach »,
+  //  REMPLAÇAIT le badge des documents ouverts — deux populations sous un
+  //  seul nombre, c'est-à-dire un compte qui ment.
+  it("les deux règles visent l'écran du registre, et plus le Postfach", () => {
+    const r1 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_wirksamkeit_offen");
+    const r2 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_frist_ueberschritten");
+    for (const r of [r1, r2]) {
+      expect(r.ziel, `« ${r.regel} » ne vise pas le registre`).toBe(NK_ZIEL_VIEW);
+      expect(r.ziel, "deux comptes sur une seule entrée mentiraient").not.toBe("postfach");
+      // Et la cible est atteignable par celui à qui la règle est adressée :
+      // une file qui mène à une vue fermée est un clic qui ne mène nulle part.
+      expect(DISPO_ALLOW[r.besitzer], `${r.besitzer} n'atteint pas « ${r.ziel} »`)
+        .toContain(r.ziel);
+    }
+    // Les trois cloches du registre visent le même écran : la file et la
+    // cloche disent deux choses différentes, mais elles mènent au même endroit.
+    expect(NK_ZIEL_VIEW).toBe("abweichungen");
   });
 });
 

@@ -28,6 +28,7 @@ import {
   SAAT_FAHRER, SAAT_FAHRZEUGE, saatFuehrerschein,
   SAAT_BAUSTELLEN, SAAT_LEUTE_GROSS, saatBloeckeGross, saatBlockIndizes,
   distanzenSaen, distanzenPurgieren,
+  SAAT_AKTE, personalakteSaen, personalaktePurgieren,
 } from "../saat.js";
 import { unterkunftRepository } from "../../unterkunft/repository.js";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
@@ -165,6 +166,29 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
     } finally { setLaeuft(""); }
   }
 
+  /** 01.10.2026 (clause 310, decision Q-310) — LA PIECE A L ANCIEN FORMAT.
+   *  Une piece P- dans `state:verwaltung`, avec sa part sensible (nom de
+   *  fichier, note) dans la meme ligne : la forme d avant le n°403. Ouvrir
+   *  l ecran Verwaltung lance la migration (`personalakteTrennen`), qui la
+   *  deplace et l ecrit au Verlauf (« personalakte_getrennt »). « Purgieren »
+   *  la retire des deux cles. Rien d autre n est touche (saat.js, 6 bis). */
+  async function akteSaen() {
+    setLaeuft("akte"); setBericht([]);
+    try {
+      const r = await personalakteSaen();
+      if (r.gesaet) {
+        sagen(`Personalakte ${SAAT_AKTE.person} : 1 Dokument im alten Format (${SAAT_AKTE.fname})`);
+        toast("Personalakte gesät — Verwaltung öffnen: die Migration verschiebt sie.", "ok");
+      } else {
+        sagen(`Personalakte nicht gesät: ${r.grund}`);
+        toast(`Personalakte nicht gesät: ${r.grund}`, r.schon ? "warn" : "err");
+      }
+    } catch (e) {
+      sagen(`FEHLER: ${e && e.message}`);
+      toast(`Personalakte fehlgeschlagen: ${e && e.message}`, "err");
+    } finally { setLaeuft(""); }
+  }
+
   // ============================================================
   //  RÈGLE DE WILFRID, 04.09.2026 · audit A1-30.
   //  « Purgieren » détruit en cascade : Unterkunft, Kästen (avec photos, LN,
@@ -277,6 +301,10 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       const weg = await distanzenPurgieren("saat-panel");
       sagen(`${weg} Strecken entfernt`);
 
+      // 01.10.2026 (Q-310) : la piece P- de la Personalakte, des deux cles.
+      const akte = await personalaktePurgieren();
+      sagen(`Personalakte: ${akte.verwaltung} Dokument(e) aus Verwaltung, ${akte.personalakte} aus der Personalakte entfernt`);
+
       setQualis(qualisOhneSaat(qualis));
       sagen("Scheine entfernt");
 
@@ -287,6 +315,29 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
     } catch (e) {
       sagen(`FEHLER: ${e && e.message}`);
       toast(`Purge fehlgeschlagen: ${e && e.message}`, "err");
+    } finally { setLaeuft(""); }
+  }
+
+
+  /** La purge de la SEULE piece Personalakte de la semence (les deux cles),
+   *  sans toucher au reste du semis : la recette master-personalakte-trennen
+   *  retire ainsi son propre objet. La boite de la maison avant l acte. */
+  async function aktePurgieren() {
+    if (!await frage({
+      titel: "Personalakte (P-) purgieren?",
+      text: `${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`,
+      details: "Entfernt nur das Prüfdokument der Saat aus state:verwaltung und state:personalakte.",
+      gefahr: true,
+      okLabel: "Purgieren",
+    })) return;
+    setLaeuft("akte-purge"); setBericht([]);
+    try {
+      const r = await personalaktePurgieren();
+      sagen(`Personalakte purgiert: ${r.verwaltung} aus Verwaltung, ${r.personalakte} aus der Personalakte`);
+      toast("Personalakte (P-) purgiert.", "ok");
+    } catch (e) {
+      sagen(`FEHLER: ${e && e.message}`);
+      toast(`Personalakte-Purge fehlgeschlagen: ${e && e.message}`, "err");
     } finally { setLaeuft(""); }
   }
 
@@ -310,6 +361,14 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
       <button className="linkbtn" disabled={!!laeuft} onClick={saenGross}
         title={`${SAAT_BAUSTELLEN.length} Baustellen × ${SAAT_LEUTE_GROSS.length} Mitarbeiter — ohne Strecken`}>
         {laeuft === "gross" ? "…" : tt("Skala säen")}
+      </button>
+      <button className="linkbtn" disabled={!!laeuft} onClick={akteSaen}
+        title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
+        {laeuft === "akte" ? "…" : "Personalakte säen (P-)"}
+      </button>
+      <button className="linkbtn" disabled={!!laeuft} onClick={aktePurgieren}
+        title={`${SAAT_AKTE.person} · ${SAAT_AKTE.fname}`}>
+        {laeuft === "akte-purge" ? "…" : "Personalakte purgieren (P-)"}
       </button>
       <button className="linkbtn" disabled={!!laeuft} onClick={purgieren}>
         {laeuft === "purge" ? "…" : tt("Purgieren")}

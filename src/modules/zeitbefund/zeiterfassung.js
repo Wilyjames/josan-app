@@ -35,18 +35,44 @@ import { refKey } from "../ln/klaerung.js";
 import { praesenzMeta, wasFehlt, offeneNamen, KANAELE } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
 import { doppelwert } from "./abrechnung.js";
+import { rateFor } from "../../lib/lohn.js";
 
 /** Le taux horaire, en centimes, de la personne d'un Zeitbefund — `null`
  *  quand la table n'a pas été donnée, ou quand elle ne connaît pas cette
  *  personne. Les deux se lisent « unbekannt », et JAMAIS « 0 » : un écart
  *  chiffré à 0,00 € se lirait « ça ne coûte rien », ce qui est un mensonge
  *  quand la vérité est « on ne sait pas encore ». */
+//  01.10.2026 · MISSION E2b (décision 43, et décision 40 pour le Nachtrag) :
+//  la table peut aussi être une FONCTION `(maId, tag) → centimes | null`, que
+//  l'hôte bâtit sur `rateFor(sd, maId, "", tag)`. L'écart d'un décompte, et
+//  le taux que la porte du Nachtrag range avec lui (`satzCentProStunde`), se
+//  lisent alors au barème du JOUR DE LA SCHICHT (`zb.tag`), jamais à celui
+//  du jour où la Geschäftsführung rattrape. La forme objet d'hier reste lue
+//  telle quelle : un taux par personne, sans date.
 export function satzFuer(saetzeCent, zb) {
-  if (!saetzeCent || typeof saetzeCent !== "object") return null;
+  if (!saetzeCent || (typeof saetzeCent !== "object" && typeof saetzeCent !== "function")) return null;
   const maId = zb && zb.person ? zb.person.maId : null;
   if (!maId) return null;
-  const v = saetzeCent[maId];
+  const v = typeof saetzeCent === "function"
+    ? saetzeCent(maId, zb && zb.tag ? zb.tag : null)
+    : saetzeCent[maId];
   return (typeof v === "number" && Number.isFinite(v) && v >= 0) ? v : null;
+}
+
+/** LA TABLE DATÉE que l'hôte passe à la Zeiterfassung : le Grundlohn d'un
+ *  homme au jour de la Schicht, en centimes, ou `null` (homme inconnu, ou
+ *  sans Grundlohn : ZÉRO N'EST PAS UN TAUX, l'écran écrit « unbekannt »).
+ *  `rateFor` reçoit le jour : sans Kondition datée, c'est exactement le
+ *  nombre de la table d'hier. */
+export function saetzeCentAm(sd) {
+  const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
+  if (!liste) return null;
+  const bekannt = new Set(liste.filter((m) => m && m.id).map((m) => m.id));
+  return (maId, tag) => {
+    if (!bekannt.has(maId)) return null;
+    const satz = rateFor(sd, maId, "", tag || undefined);
+    return (typeof satz === "number" && Number.isFinite(satz) && satz > 0) ? Math.round(satz * 100) : null;
+  };
 }
 
 // ------------------------------------------------------------
@@ -196,6 +222,9 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
         ? `${zb.ort.weekTag}|${zb.ort.bi}|${zb.ort.d}` : null,
       ort: zb.ort || null,
       plan,
+      // Clause 311 : la même personne une seconde fois sur la Schicht ; la
+      // fonction de la ligne fondue reste nommée sur la ligne qui fait foi.
+      weitereFunktionen: Array.isArray(zb.weitereFunktionen) ? zb.weitereFunktionen : [],
       versprechen: zb.versprechen || null,
       ist,
       abweichung: abw,
@@ -425,8 +454,24 @@ export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
 //  la question ». Les noms viennent de `offeneNamen` (Z1), la règle vit là-bas
 //  et pas ici.
 // ------------------------------------------------------------
+// 01.10.2026 · clause 311, constat ③ (validé par la fenêtre 1) — UNE PORTE
+// QUI NE FAIT PAS DIT OÙ CELA SE FAIT. « Ohne Ziel eingebunden » disait vrai
+// et ne servait à personne : celui qui cherchait la clôture ne savait pas où
+// aller. Trois portes sur cinq ne ferment ni n'exportent ; leur bouton nomme
+// maintenant l'endroit (le Lohn-Monat, le LN-Management), en clair.
 export const ABSCHLUSS_OHNE_ZIEL =
-  "Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders.";
+  "Der Monat wird im Lohn-Monat abgeschlossen.";
+export const EXPORT_WO = {
+  nachweis: "Der Nachweis wird im Lohn-Monat übergeben.",
+  lnw: "Die LNW-Vorbereitung liegt im LN-Management.",
+};
+/** Ce que le bouton d'export dit quand cette porte ne remet pas `ziel` :
+ *  "" quand elle le remet. `ziele` = ce que l'hôte accepte (`null` = tout ce
+ *  qu'`onExport` reçoit). Sans `onExport`, rien n'est remis. */
+export function exportWo({ ziel = "", hatExport = false, ziele = null } = {}) {
+  const angenommen = hatExport && (!Array.isArray(ziele) || ziele.includes(ziel));
+  return angenommen ? "" : (EXPORT_WO[ziel] || EXPORT_WO.nachweis);
+}
 export const ABSCHLUSS_OHNE_MONAT =
   "Ohne Monat gibt es nichts abzuschließen — den Monat wählen.";
 export const ABSCHLUSS_UNGEMESSEN =

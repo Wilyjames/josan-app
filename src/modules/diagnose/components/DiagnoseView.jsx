@@ -479,16 +479,20 @@ export default function DiagnoseView(props) {
     setBfBusy(true); setBfErgebnis(null);
     try {
       const { supabase } = await import("../../../supabase.js");
-      const { data, error } = await supabase.functions.invoke("backfill", { body: { phase: "alle" } });
-      if (error || (data && data.error)) {
-        const { edgeFehler } = await import("../../../data/backendFlag.js");
-        const msg = await edgeFehler(error, data);
-        // Le corps porte AUSSI les compteurs atteints avant l'échec — les
-        // afficher dit à quelle phase ça a cassé.
-        if (data && data.stats) setBfErgebnis(data.stats);
-        throw new Error(msg);
+      // 01.10.2026 · PLAN-42, fiche 25 : UNE phase par appel. « alle » en un seul
+      // appel dépassait le délai du serveur (150 s) puis sa limite de ressources.
+      const { backfillInPhasen } = await import("../backfill.js");
+      const { edgeFehler } = await import("../../../data/backendFlag.js");
+      const r = await backfillInPhasen(
+        (phase) => supabase.functions.invoke("backfill", { body: { phase } }),
+        { fehlerText: edgeFehler });
+      // Les compteurs atteints AVANT un échec s'affichent : ils disent à quelle
+      // phase le remplissage a cassé.
+      if (!r.ok) {
+        if (r.stats) setBfErgebnis(r.stats);
+        throw new Error(`Phase ${r.phase}: ${r.fehler}`);
       }
-      setBfErgebnis(data && data.stats ? data.stats : { ok: 1 });
+      setBfErgebnis(r.stats ? r.stats : { ok: 1 });
       toast && toast("✓ " + tt("Backfill abgeschlossen"));
     } catch (e) { toast && toast(tt(e.message || "Backfill fehlgeschlagen"), "err"); }
     setBfBusy(false);

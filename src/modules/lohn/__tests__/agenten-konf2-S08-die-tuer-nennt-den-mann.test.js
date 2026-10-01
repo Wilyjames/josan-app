@@ -232,7 +232,7 @@ describe("S08 · KONF2 ⑤ — un champ d'argent n'est plus offert a qui ne peut
 
 describe("S08 · KONF2 ④ — ce que la premiere passe a pose reste pose", () => {
   it("la composition geerbt/eigen tient dans les DEUX vues", () => {
-    expect(APP).toContain("const h=satzHerkunft(sd,id,r.funktion);");
+    expect(APP).toContain("const h=satzHerkunft(sd,id,r.funktion,r.date);");
     expect(BEREICH).toContain("const h = satzHerkunft(sd || {}, A.maId, r.funktion);");
     for (const src of [APP, BEREICH]) {
       expect(src).toContain('tt("geerbt")');

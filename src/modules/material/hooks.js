@@ -9,6 +9,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
+import { materialNichtBereitQuelle } from "./nichterhalten.js";
 
 const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
 
@@ -99,4 +100,32 @@ export function useMaterial() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
+}
+
+/**
+ *  01.10.2026 · CLAUSE 305 (mission MENU-305) : LA SOURCE DU MENU.
+ *
+ *  La même requête que `useMaterial` (même clé, le cache la partage), mais
+ *  sans son repli `LEER` : un magasin pas encore lu rend `undefined`, et la
+ *  file écrit « nicht gemessen » au lieu de compter un Lager vide. Le calcul
+ *  est `nichterhalten.js#materialNichtBereitQuelle`, pur ; `weeks` est le plan
+ *  que l'écran Material passe à `materialEngpass` (`data.weeks`), pour que la
+ *  pastille et l'alerte de l'écran comptent la même population.
+ */
+export function useMaterialMenueQuellen(weeks) {
+  const q = useQuery({
+    queryKey: ["material", "inventar"],
+    queryFn: () => materialRepository.uebersicht(),
+  });
+  return useMemo(() => {
+    const d = q.data;
+    if (d === undefined || d === null || typeof d !== "object") return { materialNichtBereit: undefined };
+    // `repository.js#norm` rend les cinq tiroirs en listes : un tiroir qui ne
+    // l'est pas n'a pas été lu, et la fonction pure rend alors `null`.
+    const quelle = materialNichtBereitQuelle({
+      inventar: d.inventar, bewegungen: d.bewegungen, nichtErhalten: d.nichtErhalten,
+      weeks, now: new Date(),
+    });
+    return { materialNichtBereit: quelle === null ? undefined : quelle };
+  }, [q.data, weeks]);
 }

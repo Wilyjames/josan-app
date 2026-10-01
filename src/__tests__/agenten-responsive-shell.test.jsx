@@ -159,7 +159,10 @@ describe("le cadre du contenu", () => {
     expect(medien(820)).toMatch(/\.sec-act [^{]*\{[^}]*min-height:44px/);
   });
   it(".kpis : UNE colonne sous 420 px, deux jusqu'à 820", () => {
-    expect(medien(420)).toMatch(/\.kpis,\.kpis\.big\{grid-template-columns:1fr!important\}/);
+    // 01.10.2026 · clause 311 : les compteurs du Datencenter (`.dz-kpis`) gardent
+    // deux colonnes au téléphone ; la règle les exempte par un `:not`, sans
+    // force nouvelle. Le FAIT tenu reste : `.kpis` passe à une colonne sous 420 px.
+    expect(medien(420)).toMatch(/\.kpis(:not\(\.dz-kpis\))?,\.kpis\.big\{grid-template-columns:1fr!important\}/);
     expect(medien(820)).toMatch(/\.kpis,\.kpis\.big\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\)\}/);
   });
   it(".kv descend d'un cran sous 390 px, dans l'échelle de la maison", () => {

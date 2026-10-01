@@ -281,7 +281,7 @@ export default function NachweisPanel({
           </div>
         )}
         {material.length > 0 && (
-          <div className="tbl-wrap nw-mat-wrap">
+          <div className="tbl-wrap nw-mat-wrap nw-karten">
             <table className="tbl nw-mat" data-anker="nw-material-tbl">
               <thead>
                 <tr>
@@ -322,12 +322,12 @@ export default function NachweisPanel({
                           </span>
                         )}
                       </td>
-                      <td className="num">
+                      <td className="num" data-label={tt("Menge")}>
                         {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge) + (m.einheit === "m" ? " m" : m.einheit === "h" ? " h" : "")}
                       </td>
-                      <td>{m.von && m.bis ? (m.von === m.bis ? kurzDatum(m.von) : kurzDatum(m.von) + " → " + kurzDatum(m.bis)) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
+                      <td data-label={tt("Zeitraum")}>{m.von && m.bis ? (m.von === m.bis ? kurzDatum(m.von) : kurzDatum(m.von) + " → " + kurzDatum(m.bis)) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
                         {m.modus && !ausPlan ? <span className="nw-mini">{tt(MODUS_LABEL[m.modus])}</span> : null}</td>
-                      <td>
+                      <td data-label={tt("Heute")}>
                         {st
                           ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
                               title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
@@ -356,7 +356,7 @@ export default function NachweisPanel({
                         )}
                       </td>
                       {!lesen && (
-                        <td>
+                        <td className="nw-weg-zelle">
                           {/* Une ligne du plan se retire dans le plan du Kasten ;
                               seule une ligne saisie ici autrefois se retire ici. */}
                           {!ausPlan && (
@@ -390,7 +390,7 @@ export default function NachweisPanel({
           </div>
         )}
         {personen.length > 0 && (
-          <div className="tbl-wrap">
+          <div className="tbl-wrap nw-karten">
             <table className="tbl nw-team-tbl" data-anker="nw-team-tbl">
               <thead>
                 <tr>
@@ -442,7 +442,7 @@ export default function NachweisPanel({
                         <span className="nw-name">{p.name || tt(ZU_ERGAENZEN)}</span>
                         <span className="nw-mini">{p.funktion || tt(ZU_ERGAENZEN)}</span>
                       </td>
-                      <td>
+                      <td data-label={tt("Sakra")}>
                         {/* Un geste se mesure par son EFFET dans le magasin :
                             ce bouton pose `lnw.sakra`, et la pastille voisine le
                             relit. Le bouton, lui, ne dit aucun statut. */}
@@ -459,7 +459,7 @@ export default function NachweisPanel({
                           </span>
                         )}
                       </td>
-                      <td>
+                      <td data-label={tt("Buchstabe")}>
                         {lesen
                           ? <span className="nw-wert">{b.buchstabe || tt(ZU_ERGAENZEN)}</span>
                           : <input className="inp nw-buchstabe" maxLength={1} value={p.lnwBuchstabe || ""}
@@ -552,7 +552,7 @@ export default function NachweisPanel({
           <span><b>{tt("Auftragnehmer")}</b>: {zeile.auftragnehmer || tt(ZU_ERGAENZEN)}</span>
           <span><b>{tt("Auftraggeber")}</b>: {zeile.auftraggeber || tt(ZU_ERGAENZEN)}</span>
         </div>
-        <div className="tbl-wrap">
+        <div className="tbl-wrap nw-karten">
           <table className="tbl nw-vor" data-anker="nw-vorschau-tbl">
             <thead>
               <tr>
@@ -570,20 +570,21 @@ export default function NachweisPanel({
             <tbody>
               <tr data-anker="nw-vorschau-sakra">
                 <td>{zeile.name || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.datum ? zeile.datum + "." : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.tag || ""}</td>
-                <td>{zeile.von || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.bis || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("Datum")}>{zeile.datum ? zeile.datum + "." : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("Tag")}>{zeile.tag || ""}</td>
+                <td data-label={tt("von")}>{zeile.von || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("bis")}>{zeile.bis || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
                 {/* `null` n'est pas `0` : une pause qu'on n'a pas pu calculer dit
                     « nicht gemessen », elle n'annonce pas zero minute. */}
-                <td className="num">{zeile.pause == null ? tt("nicht gemessen") : String(zeile.pause)}</td>
-                <td>{zeile.buchstabe || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td className="num" data-label={tt("Pause")}>{zeile.pause == null ? tt("nicht gemessen") : String(zeile.pause)}</td>
+                <td data-label={tt("Buchstabe")}>{zeile.buchstabe || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
                 {zeile.spalten.map((s) => (
-                  <td key={s.id} className="num" data-anker={"nw-vorschau-sp-" + s.id}>
+                  <td key={s.id} className="num" data-label={(spalten.find((x) => x.id === s.id) || {}).kopf || s.id}
+                    data-anker={"nw-vorschau-sp-" + s.id}>
                     {s.wert == null ? "" : zahlSchreiben(s.wert)}
                   </td>
                 ))}
-                <td className="nw-bem" data-anker="nw-vorschau-bemerkung">{zeile.bemerkung}</td>
+                <td className="nw-bem" data-label={tt("Bemerkungen")} data-anker="nw-vorschau-bemerkung">{zeile.bemerkung}</td>
               </tr>
             </tbody>
           </table>

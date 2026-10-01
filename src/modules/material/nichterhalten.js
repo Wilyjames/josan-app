@@ -42,7 +42,7 @@
 //  (`textJeStand`) sans changer l'identifiant du fait.
 // ============================================================
 import { EIGENTUM_WERT, EIGENTUM_WERTE } from "../einsatzsteuerung/zusatz.js";
-import { normName, mengeZahl } from "./logic.js";
+import { normName, mengeZahl, materialEngpass } from "./logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -294,4 +294,58 @@ export function materialNichtErhaltenQuelle(meldungen, bewegungen) {
     grund: m.eigentum === EIGENTUM_WERT.FREMD && m.firma
       ? `Fremdfirma: ${m.firma}` : "",
   }));
+}
+
+// ------------------------------------------------------------
+//  01.10.2026 · CLAUSE 305 (mission MENU-305) : LA SOURCE `materialNichtBereit`.
+//
+//  « Les menus c'est incomplet, les notifications sont manquantes. » La règle
+//  `material_nicht_bereit` lit deux sources, la forme nommée d'abord
+//  (`nichtErhaltenGemeldet`), le repli ensuite (`materialNichtBereit`). Le
+//  repli n'avait aucun écrivain, et la coque du menu ne posait ni l'une ni
+//  l'autre : la pastille « material » ne pouvait rien compter.
+//
+//  CE QUE « PAS PRÊT » VEUT DIRE, ET D'OÙ C'EST LU. Deux populations, et
+//  aucune n'est inventée ici :
+//   · le PLAN demande un matériel que le Lager ne couvre pas, pour un
+//     chantier qui n'est pas fini. C'est `logic.js#materialEngpass`, l'alerte
+//     que l'écran Material montre déjà à l'Einsatzplaner (elle croise le plan
+//     avec `artikelStand`, et elle saute les jours où personne n'est sur le
+//     chantier) : l'ancre du registre de cette règle s'appelle d'ailleurs
+//     `material-engpass-avant-einsatz` ;
+//   · la VOIE signale « nicht erhalten » : c'est `materialNichtErhaltenQuelle`,
+//     au-dessus, objet pour objet, avec la même clé.
+//
+//  POURQUOI LES DEUX DANS UNE SEULE SOURCE. La file prend la PREMIÈRE source
+//  qui a répondu (`entscheidungen.js#roheFile`). Les deux tiroirs arrivent de
+//  la même lecture du magasin (`materialRepository.uebersicht`) : si l'hôte
+//  posait `nichtErhaltenGemeldet` à côté, une liste vide de signalements
+//  ferait taire toute pénurie du plan. Le menu pose donc CETTE source seule,
+//  qui porte les deux ; l'identifiant d'un signalement y est celui que la
+//  Sakra-Mappe et l'écran Material lui donnent déjà.
+//
+//  `null` QUAND QUELQUE CHOSE N'EST PAS LU : le magasin (`inventar`,
+//  `bewegungen`, `nichtErhalten`), le plan (`weeks`), ou l'instant (`now`,
+//  qui arrive de l'appelant : ce fichier n'a pas d'horloge). Jamais une
+//  liste vide pour une lecture qui n'a pas eu lieu.
+// ------------------------------------------------------------
+/**
+ * @returns {Array|null}
+ */
+export function materialNichtBereitQuelle({ inventar, bewegungen, nichtErhalten, weeks, now } = {}) {
+  if (!Array.isArray(inventar) || !Array.isArray(bewegungen) || !Array.isArray(weeks)) return null;
+  if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
+  const gemeldet = materialNichtErhaltenQuelle(nichtErhalten, bewegungen);
+  if (gemeldet === null) return null;
+  const engpass = materialEngpass(inventar, bewegungen, weeks, { now }).map((e) => ({
+    // L'équipement est le nom que l'écran montre (`title` d'abord, voir
+    // `materialNichtErhaltenQuelle`) ; le chantier reste son champ.
+    title: e.name || "",
+    id: `engpass|${normName(e.name)}|${normName(e.baustelle)}`,
+    baustelle: e.baustelle || "",
+    // Le premier jour planifié du besoin : la file en tire le départ proche.
+    tag: e.dateIso || "",
+    beginn: "", person: "", autor: "", zeit: "", grund: "", stand: "",
+  }));
+  return [...engpass, ...gemeldet];
 }

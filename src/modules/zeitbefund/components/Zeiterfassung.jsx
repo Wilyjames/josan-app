@@ -35,6 +35,7 @@
 // ============================================================
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { sGet } from "../../../lib/storage.js";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -56,6 +57,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
+  exportWo, ABSCHLUSS_OHNE_ZIEL,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -108,6 +110,9 @@ export default function Zeiterfassung({
   // « on ne sait pas encore ».
   saetzeCent = null,
   onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null,
+  // Les sorties que l'hôte sait recevoir (`["lnw"]` au LN-Management) ;
+  // `null` = toutes celles qu'`onExport` reçoit.
+  exportZiele = null,
 }) {
   const regel = sichtRegel(sicht);
   const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
@@ -155,6 +160,31 @@ export default function Zeiterfassung({
 
   // ---- le sidecar : provenances et corrections ----
   const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list() });
+  // ---- 01.10.2026 · clause 311 : la ligne qui ne relisait pas son état ----
+  // Mesuré en démonstration : « Gespeichert. » s'affiche, la ligne reste
+  // « noch offen ». Le dépôt écrit `state:anwesen`, `state:ist` et
+  // `state:durchfuehrung` dans le stockage, mais l'écran lisait les copies que
+  // l'hôte tient dans son état React, et seuls les écrivains de l'hôte les
+  // relisent. L'écran relit donc lui-même les trois magasins, sous la clé que
+  // CHAQUE écriture du dépôt invalide (`invalidiere`). La copie de l'hôte ne
+  // sert que tant que la relecture n'a rien rendu. Une relecture qui a rendu
+  // un objet EST une lecture : elle vaut aussi quand l'hôte ne passait rien
+  // (mesuré : la porte Durchführung recevait `durchfuehrung = null`, l'hôte
+  // ne le lui transmettait pas, et le constat posé restait invisible). Un
+  // magasin absent du stockage laisse la valeur de l'hôte, `null` compris.
+  const magazineQ = useQuery({ queryKey: [...ZEITBEFUND_QK, "magazine"],
+    queryFn: async () => {
+      const [a, i, d] = await Promise.all([sGet("state:anwesen", null),
+        sGet("state:ist", null), sGet("state:durchfuehrung", null)]);
+      return { anwesen: a, ist: i, durchfuehrung: d };
+    } });
+  const frisch = (prop, schluessel) => {
+    const m = magazineQ.data && magazineQ.data[schluessel];
+    return m && typeof m === "object" ? m : prop;
+  };
+  const anwesenL = frisch(anwesen, "anwesen");
+  const istL = frisch(ist, "ist");
+  const durchfuehrungL = frisch(durchfuehrung, "durchfuehrung");
   // ---- 01.10.2026 · décision 40 : quels mois sont clos ? ----
   // Lu pour DIRE, jamais pour décider : la porte relit le mois elle-même. Tant
   // que la lecture n'a rien rendu, `monatZu` répond `null` (« nicht gelesen »)
@@ -196,17 +226,18 @@ export default function Zeiterfassung({
     // semaine est vide : ils disent que l'hôte n'a encore rien passé. Rendre
     // une grille de « offen » sur ce silence-là serait le n°450 une seconde
     // fois, à l'échelle d'un écran entier.
-    if (anwesen == null && ist == null && durchfuehrung == null && antraege == null)
+    if (anwesenL == null && istL == null && durchfuehrungL == null && antraege == null)
       return null;
     const zusatz = zusatzQ.data || null;
     const out = [];
     for (const w of wochenListe) {
-      out.push(...zeitbefundAus({ anwesen, ist, durchfuehrung, antraege, conf,
+      out.push(...zeitbefundAus({ anwesen: anwesenL, ist: istL,
+        durchfuehrung: durchfuehrungL, antraege, conf,
         week: w, zusatz }));
     }
     const m = String(monat || "").slice(0, 7);
     return m ? out.filter((z) => String(z.tag || "").slice(0, 7) === m) : out;
-  }, [zeitbefunde, wochenListe, anwesen, ist, durchfuehrung, antraege, conf,
+  }, [zeitbefunde, wochenListe, anwesenL, istL, durchfuehrungL, antraege, conf,
     zusatzQ.data, monat]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
@@ -535,11 +566,14 @@ export default function Zeiterfassung({
   //  (`onExport`). Sans hôte, le bouton REFUSE et dit pourquoi — il n'invente
   //  pas une destination.
   // ------------------------------------------------------------
+  const wo = (ziel) => exportWo({ ziel, hatExport: !!onExport, ziele: exportZiele });
+  // 01.10.2026 · tranché par la fenêtre 1 : au Lohn-Monat (la porte qui a un
+  // mois), « An den Nachweis » renverrait au Lohn-Monat lui-même — un
+  // mensonge poli. Sans consommateur de `fuerNachweis`, le bouton n'y figure
+  // pas ; il reviendra avec son consommateur.
+  const nachweisKnopf = !(sicht === "lohn" && monat);
   const exportieren = (ziel) => {
-    if (!onExport) {
-      sage(tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben."), "err");
-      return;
-    }
+    if (wo(ziel)) { sage(tt(wo(ziel)), "err"); return; }
     const daten = ziel === "nachweis"
       ? fuerNachweis(befunde, { monat })
       : fuerLnwVorbereitung(befunde);
@@ -631,20 +665,31 @@ export default function Zeiterfassung({
           <p className="schirm-sub schirm-lese">{tt(regel.zweck)}</p>
         </div>
         <div className="schirm-akt ze-akt">
-          <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+          {nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
+            disabled={!!wo("nachweis") || befunde == null}
+            title={wo("nachweis") ? tt(wo("nachweis"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
-            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>
+            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>}
           <button type="button" className="btn-ghost" data-anker="ze-export-lnw"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+            disabled={!!wo("lnw") || befunde == null}
+            title={wo("lnw") ? tt(wo("lnw"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>
           <button type="button" className="btn-prim" data-anker="ze-abschluss"
             disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>
         </div>
+        {(() => {
+          // Ce que cette porte ne fait pas, et OÙ cela se fait — écrit, pas
+          // seulement au survol : au téléphone, un title ne se lit pas.
+          const ailleurs = [nachweisKnopf ? wo("nachweis") : "", wo("lnw"),
+            onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
+          return ailleurs.length ? (
+            <p className="ze-wo" data-anker="ze-wo">
+              {ailleurs.map((t) => <span key={t}>{tt(t)}</span>)}
+            </p>
+          ) : null;
+        })()}
       </header>
 
       {/* ============================================================
@@ -1318,37 +1363,55 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       ) : null}
 
       {offen ? (
-        <div className="ze-abr-form" data-anker="ze-abr-form">
-          <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
-            className="inp ze-inp" inputMode="numeric"
-            aria-label={tt("Abgerechnete Minuten")}
-            placeholder={tt("Minuten")}
-            pruefen={(v) => (minutenZahl(v) == null
-              ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
-            onCommit={setMinuten} />
-          <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
-            aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
-            <option value="">{tt("Kategorie wählen")}</option>
-            {ABRECHNUNG_KATEGORIEN.map((k) =>
-              <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
-          </select>
-          <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
-            className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
-            placeholder={tt("Was war vor Ort? (Pflicht)")}
-            onCommit={setText} />
+        // Clause 311 : chaque champ porte son étiquette au-dessus (la
+        // charte des formulaires) ; le placeholder ne sert plus de nom. La
+        // phrase du Nachtrag reste à l'écran, sous son ancre, mais en tête de
+        // la carte et sur une ligne, plus entre deux champs.
+        <div className={"ze-abr-form" + (offen === "nachtrag" ? " ze-abr-form-nachtrag" : "")} data-anker="ze-abr-form">
           {offen === "nachtrag" ? (
-            <p className="ze-abr-q" data-anker="ze-abr-nachtrag-hinweis">
+            <p className="ze-abr-q ze-abr-form-kopf" data-anker="ze-abr-nachtrag-hinweis">
               {tt("Der Monat bleibt geschlossen; der Nachtrag steht mit Grund im Verlauf und im Export.")}
             </p>
           ) : null}
+          <label className="ze-abr-feld">
+            <span className="ze-abr-l">{tt("Minuten")}</span>
+            <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
+              className="inp ze-inp" inputMode="numeric"
+              aria-label={tt("Abgerechnete Minuten")}
+              placeholder={tt("Minuten")}
+              pruefen={(v) => (minutenZahl(v) == null
+                ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
+              onCommit={setMinuten} />
+          </label>
+          <label className="ze-abr-feld">
+            <span className="ze-abr-l">{tt("Kategorie")}</span>
+            <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
+              aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
+              <option value="">{tt("Kategorie wählen")}</option>
+              {ABRECHNUNG_KATEGORIEN.map((k) =>
+                <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
+            </select>
+          </label>
+          <label className="ze-abr-feld ze-abr-feld-breit">
+            <span className="ze-abr-l">{tt("Was war vor Ort?")}</span>
+            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
+              className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
+              placeholder={tt("Was war vor Ort? (Pflicht)")}
+              onCommit={setText} />
+          </label>
           {offen === "nachtrag" ? (
-            <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
-              className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
-              placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
-              onCommit={setNachtragGrund} />
+            <label className="ze-abr-feld ze-abr-feld-breit">
+              <span className="ze-abr-l">{tt("Warum nach dem Monatsabschluss?")}</span>
+              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
+                className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
+                placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
+                onCommit={setNachtragGrund} />
+            </label>
           ) : null}
           {/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
+          <label className="ze-abr-feld ze-abr-feld-breit">
+          <span className="ze-abr-l">{tt("Beleg")}</span>
           <select className="inp ze-inp" value={belegId} data-anker="ze-abr-eingabe-beleg"
             aria-label={tt("Beleg aus der Dokumentenablage (freiwillig)")}
             disabled={!Array.isArray(belegListe) || !belegListe.length}
@@ -1360,7 +1423,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             {(Array.isArray(belegListe) ? belegListe : []).map((b) =>
               <option key={b.id} value={b.id}>{b.eigeneBaustelle ? `★ ${b.name}` : b.name}</option>)}
           </select>
-          <div className="ze-abr-tat">
+          </label>
+          <div className="ze-abr-tat ze-abr-form-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
               title={formFehler ? tt(formFehler) : ""}

@@ -69,6 +69,12 @@ Deno.serve(async (req) => {
       "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
       "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
       "projektmanager", "unterkunft", "fahrgemeinschaft",
+      // 01.10.2026 (Wortlaut 328, capture de Wilfrid 19h13 : « Unbekannte
+      // Rolle: qm ») : + "qm". TROISIÈME fois que cette liste manque un profil.
+      // QM1 avait posé l'enum, `rolle_aus_drole` et roles.js, pas cette liste.
+      // Le banc `admin-accounts-rollen-liste` la compare désormais à
+      // DROLE_ORDER : un profil ajouté à roles.js sans elle rougit.
+      "qm",
     ];
 
     // --- LISTE ---
@@ -97,25 +103,50 @@ Deno.serve(async (req) => {
       if (role === "mitarbeiter" && !mitarbeiter_id)
         return json({ error: "Ein Mitarbeiter-Konto muss einem Namen zugeordnet sein." }, 400);
 
-      // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
-      const { data: inv, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
-      if (invErr) return json({ error: invErr.message }, 400);
+      // 01.10.2026 · Wortlaut 310 et 334, décision Q-310 — L'INVITATION DE TEST
+      // NE FAIT SORTIR AUCUN COURRIEL, ET SEULEMENT SUR LE STAGING.
+      //
+      // Six fonctions de la campagne invitent un compte « …@josan-test.invalid ».
+      // Ce domaine ne reçoit rien (RFC 2606) : l'envoi échouait toujours
+      // (« Error sending invite email ») et les six restaient rouges.
+      //
+      // DEUX conditions, les deux exigées : le monde porte le réglage
+      // JOSAN_EINLADUNG_OHNE_MAIL=1 (posé sur le STAGING seul ; la production
+      // ne le porte pas, donc rien n'y change), ET l'adresse finit par
+      // « @josan-test.invalid ». Le compte naît alors par `generateLink`, qui
+      // crée l'utilisateur et rend le lien SANS l'envoyer. Toute autre adresse
+      // passe par l'envoi normal, staging compris.
+      const ohneMail = Deno.env.get("JOSAN_EINLADUNG_OHNE_MAIL") === "1"
+        && email.endsWith("@josan-test.invalid");
+      let inv: { user: { id: string } } | null = null;
+      if (ohneMail) {
+        const { data: link, error: linkErr } = await admin.auth.admin.generateLink({
+          type: "invite", email, options: redirectTo ? { redirectTo } : undefined,
+        });
+        if (linkErr || !link?.user) return json({ error: linkErr?.message || "Einladung nicht erzeugt" }, 400);
+        inv = { user: { id: link.user.id } };
+      } else {
+        // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
+        const { data: gesendet, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
+        if (invErr) return json({ error: invErr.message }, 400);
+        inv = gesendet;
+      }
 
       // Crée/actualise la ligne profiles (rôle porté par le compte)
       const { error: pErr } = await admin.from("profiles").upsert({
-        id: inv.user.id, email, role, drole: drole || null,
+        id: inv!.user.id, email, role, drole: drole || null,
         mitarbeiter_id: mitarbeiter_id || null, aktiv: true,
       });
       if (pErr) return json({ error: pErr.message }, 400);
       const recipientDomain = email.split("@")[1];
-      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv.user.id });
+      console.info("Invitation handed to Supabase Auth", { recipientDomain, userId: inv!.user.id });
       return json({
         ok: true,
-        userId: inv.user.id,
+        userId: inv!.user.id,
         email,
         recipientDomain,
         invitedAt: new Date().toISOString(),
-        delivery: "smtp_accepted",
+        delivery: ohneMail ? "nicht_gesendet_testadresse" : "smtp_accepted",
       });
     }
 

@@ -113,6 +113,38 @@ describe("§E1 — la complétude parle AVANT le verdict (update 9)", () => {
     expect(html).toContain('data-anker="wirtschaft.luecke"');
     expect(html).toContain('data-luecke-art="nicht_zugeordnet"');
   });
+
+  // 01.10.2026 · WORTLAUT 318, « corrige » — LA MÊME PHRASE NE SE DIT PAS DEUX
+  //  FOIS SUR LE MÊME ÉCRAN.
+  //
+  //  MESURÉ AU NAVIGATEUR avant le correctif : la phrase des coûts seulement
+  //  répartis était rendue DEUX fois — une fois dans la bande des manques, une
+  //  fois recopiée dans le verdict avec son montant. Au téléphone cela coûtait
+  //  trois lignes sur les sept de la boîte du verdict.
+  //
+  //  CE POINT COMPTE DANS LE TEXTE DE LA PAGE, et pas dans la source : c'est
+  //  le lecteur qui voyait double, pas le fichier.
+  it("la phrase d'une lacune n'est rendue qu'UNE fois : la bande la porte, le verdict y renvoie", () => {
+    const html = rendre();
+    const texte = html.replace(/<[^>]*>/g, " ").replace(/&[a-z]+;/g, " ");
+    const bande = html.slice(html.indexOf('data-anker="wirtschaft.vollstaendigkeit"'),
+      html.indexOf('data-anker="wirtschaft.urteil"'));
+    const urteil = html.slice(html.indexOf('data-anker="wirtschaft.urteil"'));
+    //  CE QU'ON COMPTE EST LA PHRASE, ET PAS LE MONTANT. Mesuré au navigateur
+    //  sur le monde de démonstration : le montant d'une lacune revient six
+    //  fois sur l'écran, et les cinq autres fois disent autre chose — une
+    //  ligne de coût, la comparaison au médian, la part de la répartition.
+    //  Bannir un nombre n'était pas l'ordre ; ne pas réciter deux fois la même
+    //  phrase l'était.
+    const phrase = "nur pauschal umgelegt, nicht direkt zugeordnet";
+    expect(bande, "la bande des manques doit porter la phrase de la lacune").toContain(phrase);
+    const fois = (texte.match(new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+    expect(fois, `la phrase de la lacune est rendue ${fois} fois au lieu d'une`).toBe(1);
+    expect(urteil, "le verdict ne récite plus la phrase de la bande")
+      .not.toContain("nur pauschal umgelegt");
+    expect(urteil, "mais il y renvoie, et il dit toujours la condition")
+      .toContain("bestätigtes Defizit");
+  });
 });
 
 describe("§E1 — les trois niveaux, et le libellé réparé", () => {

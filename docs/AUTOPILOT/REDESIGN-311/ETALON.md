@@ -80,10 +80,79 @@ Le critère juste : n'accuser une lettre seule sur sa ligne qu'en **attribuant c
 
 C'est la même famille que les fautes n° 9 et n° 11 : la mesure est juste, le **critère** est faux, et c'est pire qu'une mesure absente parce qu'il a l'air de travailler.
 
+### La quatorzième : un bouton dessiné pour être seul, employé à plusieurs
+
+`.btn-prim` porte **`width:100%`** à la racine de la feuille. Elle a été dessinée pour le bouton **unique** d'un formulaire, où c'est juste. **Soixante et un fichiers** l'emploient, et partout où elle sert de bouton **parmi d'autres**, elle écrase ses voisins.
+
+Mesuré quatre fois le 01.10, par deux fenêtres :
+
+| écran | rendu | libellé |
+|---|---|---|
+| Kompass | 1 090 px | 81 px |
+| Bericht-Leser | 648 px | 48 px |
+| DokumentAnsicht | 926 px × 2 | ~200 px |
+
+Sur le dernier, **deux** boutons pleine largeur coupaient en trois une rangée de onze, et la bornée a rendu **104 px de hauteur** à l'écran (269 → 165).
+
+**La décision (01.10) : on ne touche PAS la racine, on borne écran par écran.** Le prix d'un changement de racine, pour que Wilfrid puisse le peser : quinze écrans s'en servent à bon droit, et il faudrait les relire un par un. Le geste local tient en une ligne :
+
+```css
+.ma-rangee > .btn-prim { width: auto; padding-left: var(--sp-4); padding-right: var(--sp-4); }
+```
+
+**Et deux défauts se découvrent quand on rend sa largeur au bouton**, invisibles tant que `width:100%` les écrasait : il se retrouve **centré** et **sans rembourrage horizontal**. Les reprendre dans le même geste. L'idiome de la maison existe déjà : `kfs-weiter`, `kf-beleg-send`.
+
+### La quinzième : un cliché vert qui ne montre rien
+
+La douzième faute dit qu'un `<details>` replié **se mesure** faux. Celle-ci est son jumeau du côté de l'**image** : viser l'ancre d'une section repliée **photographie son titre**, et le registre inscrit un ✓. La fenêtre 6 l'a fait à sa première passe sur les sections du Nachweis.
+
+C'est un faux vert d'un genre particulier : il ne ment pas sur un nombre, il ment sur ce qu'on **croit avoir regardé**. Et comme la preuve d'un redessin est une image, il vide la preuve elle-même.
+
+**Le geste**, avant tout cliché qui vise une section :
+
+```js
+await p.evaluate((a) => {
+  const d = document.querySelector('details[data-anker="' + a + '"]');
+  if (d) d.open = true;
+}, anker);
+await sleep(400);
+```
+
+Les trois vues du Nachweis du script le font désormais. **Et la règle vaut pour les deux faces** : on ouvre ce qui se replie avant de MESURER (faute 12) **et** avant de PHOTOGRAPHIER (celle-ci).
+
+### La seizième : lire une tranche de fichier sans savoir où elle commence
+
+Mesurée par la fenêtre 2 sur `styles.js`. Une tranche de fichier qui **commence au milieu d'un commentaire d'en-tête** fait passer tout le corps de ce commentaire pour du code : les mots y deviennent des sélecteurs, les deux-points des déclarations, et l'outil compte des règles qui n'existent pas.
+
+La feuille de cette maison porte des commentaires de trente lignes au-dessus de chaque bloc : le cas n'est pas rare, il est la norme.
+
+**Le critère juste :** l'état « dans un commentaire » ne se devine pas au début de la tranche, il **se calcule depuis le début du fichier**. Script versionné : `scripts/handbuch/inventaire-311-fenetre2.mjs`.
+
+C'est la quatrième de la même famille, avec les n° 9, 11 et 13 : **la lecture est juste, le critère est faux**. Elles se reconnaissent à ceci qu'elles rendent un résultat plausible, jamais un vide, et qu'elles ont donc l'air de travailler.
+
+### La dix-septième : recharger quand il ne fallait pas
+
+La troisième preuve demande la page **rechargée à la largeur**. Elle ne le demande pas toujours, et recharger au mauvais moment coûte la navigation.
+
+**La distinction :**
+
+1. Un état porté par le **JavaScript** (un `matchMedia` lu au montage, par exemple le nombre d'entrées de la barre du bas) ne suit **pas** un redimensionnement : il faut recharger à la largeur cible.
+2. Une **mise en page CSS** suit le redimensionnement toute seule : recharger est inutile, et **le rechargement perd la navigation**.
+
+Mesuré le 01.10 : une sonde qui naviguait vers le Baustellen-Postfach **puis** rechargeait à 375 px mesurait l'écran d'accueil en croyant mesurer le Postfach, et rendait « zéro colonne ». Elle a rougi, ce qui est juste — une sonde qui n'a rien vu ne dit pas « pas de défaut » — mais la faute était dans la méthode, pas dans l'écran.
+
+### La dix-huitième : mesurer dans les quatre minutes d'une bascule
+
+Après une mise en ligne, **le service worker du build précédent renavigue toutes les fenêtres à son activation**. Une sonde lancée dans cette fenêtre de temps rend « écran INDÉCIS » et `Execution context was destroyed, most likely because of a navigation`.
+
+Mesuré le 01.10 : un tour lancé quinze minutes après la bascule est resté indécis **315 secondes** ; quatre minutes d'attente, et le tour suivant passait en **1,1 seconde**. Ce n'était ni la machine, ni le profil, ni le réseau.
+
+**La règle :** après une bascule, on attend, et on ne conclut rien d'un tour indécis. Le cadre le dit lui-même (« ce lauf ne prouve RIEN de la production, ni en bien ni en mal ») : c'est un refus de répondre, pas un verdict.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
-2. Aucun `!important` neuf (plafond 103), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
+2. Aucun `!important` neuf (**plafond 102** depuis le 01.10 ; un plafond ne remonte jamais derrière celui qui l'a fait descendre), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
 3. Aucun `outline:none` sans anneau de remplacement.
 4. **Aucun `data-anker` déplacé ni renommé.** Ils portent les recettes de la clause 310, et quatre fenêtres écrivent des sondes dessus en ce moment. Redessiner, c'est changer la mise en page, pas les prises.
 
@@ -116,7 +185,15 @@ Et la nuance qui évite une peur inutile : **changer ce qu'une classe FAIT ne ca
 
 ## 6. La preuve qu'un écran est fini
 
-Un écran n'est pas redessiné tant que les six points suivants ne sont pas rendus, dans `docs/AUTOPILOT/REDESIGN-311/<écran>/`.
+Un écran n'est pas redessiné tant que les points suivants ne sont pas rendus, dans **`docs/AUTOPILOT/REDESIGN-311/<écran>/avant/`** et **`…/apres/`** (tranché le 01.10 avec les fenêtres 1 et 2 ; les cinq écrans déjà rangés à plat restent tels quels).
+
+Les fichiers gardent le nom que le script leur donne, `<écran>_<largeur>_<thème>.png` : il photographie en clair ET en sombre, donc **huit images par écran** et non quatre. Le script est `scripts/handbuch/revue-premium-30-09.mjs`, et sa commande :
+
+```bash
+JOSAN_URL=http://localhost:5173 JOSAN_BREITEN="1440x900,375x812" node scripts/handbuch/revue-premium-30-09.mjs docs/AUTOPILOT/REDESIGN-311/<ecran>/avant <ecran>
+```
+
+Il pose le masque des noms lui-même et refuse un cliché où un motif interdit reste visible : une image manquante se lit dans le registre avant d'être prise pour une panne.
 
 1. Deux captures **avant**, à 1440 px et à 375 px.
 2. Deux captures **après**, aux mêmes largeurs.
@@ -145,3 +222,15 @@ Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fi
 3. Il ne touche pas les **initiales des pastilles d'avatar** (« FN », « DH »). À juger écran par écran.
 
 Et la liste des noms vient de `src/lib/demoData.js` : elle se relit quand ce fichier change.
+
+### Les trois sols, et ce que chacun exige
+
+Le masque ne vaut pas partout, et savoir **sur quel sol on photographie** est la première question à se poser. Tranché le 01.10 :
+
+| sol | ce qu'il porte | la règle |
+|---|---|---|
+| **Production** | des personnes réelles | **on ne capture JAMAIS** |
+| **Démonstration** (`?dev=dispo`) | les cinq noms de `demoData.js`, **réels** | on masque, et le compteur doit être > 0 |
+| **Staging de campagne** (VT2609) | M01 à M15, les chantiers B01 à B07, les clients : **tous fabriqués**, aucune personne n'existe | on capture **sans masque** |
+
+Ce tableau a été écrit parce que le cas s'est présenté : sur le staging, le masque a rendu **zéro remplacement** devant une capture qui montrait deux noms. La septième preuve dit qu'un zéro est un signal, l'image a été écartée, et la question posée avant de ranger quoi que ce soit. **Un zéro reste un signal** : il veut dire « ou bien ce sol n'a pas de noms, ou bien le masque ne les connaît pas », et seule la réponse permet de ranger l'image.

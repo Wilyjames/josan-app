@@ -366,7 +366,13 @@ for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
   describe("AUDIT · rendu hors ligne — " + modul, () => {
     for (const pfad of pfade) {
       const nom = nomDe(pfad);
-      it(nom + " se peint sans poison", async () => {
+      // 01.10.2026 . QM3 — LE DELAI PAR DEFAUT ETAIT UN PARI SUR UNE MACHINE
+      //  CALME. Ce fichier peint cent quarante-quatre ecrans ; seul, il met
+      //  vingt-deux secondes, et dans la suite entiere quatre-vingt-quatre.
+      //  Un ecran a donc depasse les vingt secondes par defaut et le banc a
+      //  rougi sur la CHARGE de l atelier, pas sur un ecran empoisonne. Le
+      //  delai suit ce que ce banc mesure vraiment : un rendu, pas une vitesse.
+      it(nom + " se peint sans poison", { timeout: 60000 }, async () => {
         const r = await rendre(pfad);
         if (r.art === "import") {
           expect(SANS_IMPORT.has(nom), nom + " : import impossible — " + r.detail).toBe(true);
@@ -475,10 +481,14 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
       // son banc de livraison la mesure ainsi (p3.coque, section 8).
       "schale/Mobbar",
+      // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
+      // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
+      // les trois autres veilleurs de cette liste.
+      "unterkunft/UnterkunftWaechter",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces dix-huit s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces vingt s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

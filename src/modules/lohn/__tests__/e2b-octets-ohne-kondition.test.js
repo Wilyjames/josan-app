@@ -1,0 +1,89 @@
+// ============================================================
+//  01.10.2026 · MISSION E2b — SANS KONDITION DATÉE, LES MÊMES OCTETS QU'HIER.
+//
+//  LA RÉFÉRENCE N'EST PAS CALCULÉE ICI. `e2b-octets-hier.json` a été produit
+//  en jouant `e2b-welt.js#oktette` sur le commit 43fe18af, AVANT la mission
+//  (arbre détaché, mêmes node_modules) : CSV du mois, DATEV, fichier Gesamt,
+//  lignes DATEV, Lohn-Monat, Verlauf, détail, deux Stundenzettel, Statistik,
+//  Büro et son DATEV, catégories payées, coût de planification (quatorze
+//  sorties par mois). Chaque sortie
+//  y est gardée par son sha256 et sa longueur ; `e2b-octets-hier.roh.json`
+//  porte les octets eux-mêmes, pour LIRE un écart s'il en survient un.
+//
+//  CE BANC REJOUE LE MÊME MONDE sur le code d'aujourd'hui, dans les quatre
+//  états où aucune version ne peut payer : rien posé (`null`), une liste lue
+//  et vide (`[]`), des versions qui visent un autre homme ou un jour à venir,
+//  une version reprise. Les octets doivent être identiques, sortie par sortie.
+//
+//  ET UN TÉMOIN POSITIF, sans lequel ce banc ne prouverait rien : une version
+//  au 1er octobre DOIT changer les octets d'octobre.
+// ============================================================
+import { describe, it, expect, afterEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { oktette, MA_A } from "./e2b-welt.js";
+import { konditionenAnwenden } from "../konditionen.js";
+
+const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
+const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
+const MONATE = ["2026-09", "2026-10"];
+
+const vergleichen = () => {
+  const abweichend = [];
+  for (const monat of MONATE) {
+    const o = oktette(monat);
+    for (const [k, ref] of Object.entries(HIER.monate[monat])) {
+      if (o[k] == null) { abweichend.push(`${monat} ${k} fehlt`); continue; }
+      if (sha(o[k]) !== ref.sha256 || o[k].length !== ref.laenge) abweichend.push(`${monat} ${k}`);
+    }
+  }
+  return abweichend;
+};
+
+afterEach(() => { konditionenAnwenden(null); });
+
+describe("E2b OCTETS : la référence vient bien d'hier", () => {
+  it("elle porte son commit et les quatorze sorties des deux mois", () => {
+    expect(HIER.commit).toBe("43fe18af");
+    for (const monat of MONATE) expect(Object.keys(HIER.monate[monat]).length, monat).toBe(14);
+  });
+});
+
+describe("E2b OCTETS : sans Kondition datée, pas un octet ne bouge", () => {
+  it("rien posé (`null`)", () => {
+    konditionenAnwenden(null);
+    expect(vergleichen()).toEqual([]);
+  });
+  it("une liste lue et vide (`[]`)", () => {
+    konditionenAnwenden([]);
+    expect(vergleichen()).toEqual([]);
+  });
+  it("des versions qui ne s'appliquent à personne de ce monde", () => {
+    konditionenAnwenden([
+      { id: "x1", mitarbeiterId: "e2b-fremd", art: "grundlohn", wert: 99, gueltigAb: "2026-01-01" },
+      { id: "x2", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 99, gueltigAb: "2027-01-01" },
+      // Le supplément de tous vaut pour TOUT le monde : seule une date à venir
+      // le laisse sans effet (mesuré : au 01.01.2026, le code 425 s'imprime
+      // aux deux Stundenzettel, et c'est juste).
+      { id: "x3", art: "zusatz_global", schluessel: "425", wert: 9, gueltigAb: "2027-01-01" },
+    ]);
+    expect(vergleichen()).toEqual([]);
+  });
+  it("une version reprise", () => {
+    konditionenAnwenden([{ id: "x4", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 99,
+      gueltigAb: "2026-01-01", zurueckgenommen: { am: "t", von: "Lohn Beispiel", grund: "Irrtum" } }]);
+    expect(vergleichen()).toEqual([]);
+  });
+});
+
+describe("E2b OCTETS : le témoin positif", () => {
+  it("une version au 1er octobre change les octets d'octobre, et le banc le voit", () => {
+    konditionenAnwenden([{ id: "w1", mitarbeiterId: MA_A.id, art: "grundlohn", wert: 16.5, gueltigAb: "2026-10-01" }]);
+    const ab = vergleichen();
+    expect(ab).toContain("2026-10 csvMonat");
+    expect(ab).toContain("2026-10 csvDatev");
+    expect(ab).toContain("2026-10 nachweisA");
+    expect(ab, "Q-E2B-Beispiel n'a pas de version").not.toContain("2026-10 nachweisB");
+    expect(ab, "le Stundenzettel de septembre ne bouge pas").not.toContain("2026-09 nachweisA");
+  });
+});

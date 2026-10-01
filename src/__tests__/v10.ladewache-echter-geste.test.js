@@ -38,6 +38,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 import { ladewacheImFenster, ladewacheSchliessen } from "../../scripts/v10/schirm/ladewache.mjs";
 import { anfang, nachDemNeuladen } from "../../scripts/v10/schirm/proben/_vt2609-gemeinsam.mjs";
 import { naviZu } from "../../scripts/v10/schirm/proben/_a9-navi.mjs";
@@ -282,7 +283,19 @@ describe("② un point interactif est refuse, quel que soit le chemin", () => {
   it("l onclick VIDE que React 19 pose sur #root et body ne compte pas ; un onclick qui AGIT compte", () => {
     // Le fait est dans React lui-meme : `appendChildToContainer` ecrit
     // `onclick = noop` sur un conteneur sans `_reactRootContainer` (createRoot).
-    const react = readFileSync(join(RACINE, "node_modules", "react-dom", "cjs", "react-dom-client.production.js"), "utf8");
+    // 01.10.2026 · QM3 — LE CHEMIN ÉTAIT ÉCRIT À LA MAIN, ET UN ARBRE DE
+    //  TRAVAIL N'A PAS DE `node_modules`. Ce point lisait
+    //  `<racine>/node_modules/react-dom/...` ; dans un worktree, le dossier
+    //  n'existe pas (Node remonte jusqu'au dépôt principal pour le résoudre),
+    //  et le banc mourait sur un ENOENT — un rouge qui ne parlait pas de React
+    //  mais de l'atelier. On demande donc le chemin au RÉSOLVEUR, qui remonte
+    //  comme Node le fait pour l'application elle-même.
+    //  Le paquet ferme ses sous-chemins par `exports` : on demande donc son
+    //  `package.json`, qui est le seul point d'entrée toujours ouvert, et le
+    //  fichier se prend à côté.
+    const paquet = createRequire(import.meta.url).resolve("react-dom/package.json");
+    const react = readFileSync(
+      join(dirname(paquet), "cjs", "react-dom-client.production.js"), "utf8");
     expect(react).toMatch(/_reactRootContainer\)[\s\S]{0,160}\.onclick = noop\$1\)/);
     const w = disposition();
     expect(typeof w.root.onclick).toBe("function");

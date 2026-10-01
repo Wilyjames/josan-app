@@ -31,6 +31,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { maskieren, MASK_CSS, VERBOTEN } from "./maskieren.mjs";
+import { readFileSync as lireMasque } from "node:fs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const CHROMES = [
@@ -122,6 +123,13 @@ const BREITEN = (() => {
 })();
 const THEMEN = [{ name: "hell", attr: "light" }, { name: "dunkel", attr: "dark" }];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Le masque des NOMS, lu une fois depuis son fichier et joue dans la page.
+ *  Il vit a cote (`maskieren-im-fenster.js`) pour que les fenetres qui
+ *  mesurent a la main puissent le coller tel quel dans leur console : une
+ *  regle recopiee a deux endroits finit toujours par diverger. */
+const NAMEN_MASKE = lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
+  + "; window.__maskieren();";
 
 // Ce qui est vrai dans l'instant et faux dans une revue : la barre de démo,
 // les toasts. Le masque de la maison s'y ajoute.
@@ -225,6 +233,20 @@ async function demo(page, suche = "?dev=dispo") {
   await page.goto(BASE + "/" + suche, { waitUntil: "networkidle2", timeout: 90000 });
   await da(page, "[data-view], .mobbar, main", 60000);
   await sleep(3000);
+  // 01.10.2026 . clause 311 . LA PAGE DE CHOIX DU PROFIL (V21) se montre
+  // desormais aussi en demonstration : sans geste, aucune vue n existe et
+  // chaque porte rend « introuvable ». On choisit l Administrateur, le profil
+  // de la commande, puis on attend le FAIT (une vue), jamais une duree.
+  const choix = await page.evaluate(() => {
+    if (document.querySelector("[data-view]")) return false;
+    const k = [...document.querySelectorAll("button, [role=button], .profil-karte, li, div")]
+      .filter((e) => /^\s*\S*\s*Administrator\s*$/.test(e.innerText || "") && e.offsetParent !== null);
+    const e = k[k.length - 1];
+    if (!e) return false;
+    (e.closest("button, [role=button]") || e).click();
+    return true;
+  });
+  if (choix) { await da(page, "[data-view]", 30000); await sleep(1500); }
   await page.addStyleTag({ content: SHOT_CSS }).catch(() => {});
 }
 
@@ -306,6 +328,33 @@ export const SCHIRME = [
       if (s !== true) return s;
       return (await zeigen(p, { text: "Nachweis dieser Schicht" })) || "section « Nachweis dieser Schicht » introuvable";
     }, ziel: { text: "Nachweis dieser Schicht" } },
+  // 01.10.2026 . clause 311 . LES TROIS SECTIONS DU NACHWEIS, ecrites par la
+  // fenetre 6 et reprises telles quelles.
+  //
+  // ELLES OUVRENT LE DEPLIANT AVANT DE PHOTOGRAPHIER, et c est tout l objet
+  // de ces trois lignes : ces sections sont des <details> FERMES par defaut.
+  // Viser leur ancre sans les ouvrir photographie un titre replie, et le
+  // registre inscrit un vert. La premiere passe de la fenetre 6 l a fait : un
+  // cliche qui vise une section repliee est VERT et ne montre RIEN. C est le
+  // meme piege que celui de la fenetre 2 sur la mesure (un <details> ferme
+  // rend des rectangles d une mise en page jamais faite), vu du cote de
+  // l image au lieu du cote du nombre.
+  ...["nw-team", "nw-vorschau", "nw-material"].map((anker) => ({
+    id: "nachweis-" + anker.slice(3),
+    titel: "Nachweis . " + anker.slice(3),
+    porte: "Schicht-Detail > Nachweis dieser Schicht > " + anker.slice(3),
+    oeffnen: async (p) => {
+      const s = await schichtDetail(p);
+      if (s !== true) return s;
+      await p.evaluate((a) => {
+        const d = document.querySelector('details[data-anker="' + a + '"]');
+        if (d) d.open = true;
+      }, anker);
+      await sleep(400);
+      return (await zeigen(p, { anker })) || ("section " + anker + " introuvable");
+    },
+    ziel: { anker },
+  })),
   { id: "wochenplan-zelle-zusatz", titel: "Wochenplan · la bande du Zusatz", porte: "PLANUNG › Wochenplan › une cellule",
     oeffnen: zelleOeffnen, ziel: { anker: "wochenplan.zelle.zusatz" } },
   { id: "wochenplan-material", titel: "Wochenplan · Material de la cellule", porte: "PLANUNG › Wochenplan › une cellule › Material",
@@ -365,6 +414,42 @@ export const SCHIRME = [
     // L'onglet se cherche DANS le contenu : ailleurs, « Entscheidungen » est
     // aussi une entrée du menu, et le premier essai y était parti.
     oeffnen: async (p) => { await ansicht(p, "unterkunft"); return (await klick(p, { text: "Entscheidung", in: ".content" })) || "onglet « Entscheidung » introuvable"; } },
+  // 01.10.2026 . clause 311 . les deux ecrans de la fenetre 3 qui manquaient.
+  { id: "datencenter", titel: "Datencenter", porte: "PLANUNG › Datencenter",
+    oeffnen: async (p) => {
+      await ansicht(p, "datencenter");
+      return (await da(p, '[data-anker="datencenter.schirm"], .kf-lt .sec-h', 8000)) || "le Datencenter ne s'ouvre pas";
+    } },
+  { id: "pflichten-deckung", titel: "Pflichten und Deckung (Unterlagenkasten)", porte: "PERSONAL & KOSTEN › Dokumente & Scheine › Unterlagenkasten › un Mitarbeiter",
+    // Le tiroir se choisit dans le `<select>` de l en-tete (S21 : aucune
+    // personne par defaut). React lit le changement par le setter natif.
+    oeffnen: async (p) => {
+      await ansicht(p, "dokumente");
+      const ok = await p.evaluate(() => {
+        const s = [...document.querySelectorAll("select")]
+          .find((x) => x.options.length > 1 && /Mitarbeiter w/.test(x.options[0].text));
+        if (!s) return false;
+        const set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        set.call(s, s.options[1].value);
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      });
+      if (!ok) return "le choix du Mitarbeiter est introuvable dans le Unterlagenkasten";
+      await sleep(1200);
+      return (await da(p, '[data-anker="pflichten.deckung"]', 8000)) || "la lecture « Deckung » ne s'affiche pas";
+    }, ziel: { anker: "pflichten.deckung" },
+    // LES TYPES DE PIECES D UNE PERSONNE SONT DES DONNEES : « Aufenthaltstitel »
+    // ou « Arbeitserlaubnis » sur la ligne d un homme dit son statut de sejour
+    // (regle des captures du 10.09). Le mot entier est remplace, ou qu il
+    // soit dans la page, et la ligne garde sa place.
+    vorKnipsen: async (p) => p.evaluate(() => {
+      const RE = /\S*(aufenthalt|arbeitserlaubnis)\S*/gi;
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let k, n = 0;
+      while ((k = w.nextNode())) { if (RE.test(k.nodeValue)) { k.nodeValue = k.nodeValue.replace(RE, "Nachweis ···"); n++; } RE.lastIndex = 0; }
+      document.querySelectorAll("option").forEach((o) => { if (RE.test(o.text)) { o.text = o.text.replace(RE, "Nachweis ···"); n++; } RE.lastIndex = 0; });
+      return n;
+    }) },
 ];
 
 // ------------------------------------------------------------
@@ -376,6 +461,20 @@ async function knipsen(page, s, b, t, eintrag) {
   await sleep(350);
   await page.evaluate(() => document.body.classList.add("shot"));
   await maskieren(page);
+  // 01.10.2026 . clause 311 . LES NOMS DE PERSONNES REELLES, qui ne sont PAS
+  // couverts par le masque de la maison : `maskieren.mjs` vide les colonnes
+  // sensibles (« gemeldet als », « abgerechnet »), il ne touche pas aux noms.
+  // Or `src/lib/demoData.js` en porte CINQ qui sont reels, et une capture de
+  // la campagne les a montres le 01.10 dans le tableau « Team des Tages ».
+  //
+  // Il est pose ICI et non laisse a l appelant, parce qu un masque qu il faut
+  // penser a poser sera oublie : il se remet apres CHAQUE navigation, et une
+  // seule photo prise avant lui suffit a mettre un nom dans l histoire du
+  // depot, ou il reste meme apres remplacement du fichier.
+  const remplaces = await page.evaluate(NAMEN_MASKE);
+  if (remplaces > 0) eintrag.maskiert = (eintrag.maskiert || 0) + remplaces;
+  // Le masque propre a un ecran, quand il en a un (clause 311).
+  if (s.vorKnipsen) eintrag.maskeEcran = await s.vorKnipsen(page);
   const r = await reste(page);
   const datei = `${s.id}_${b.w}_${t.name}.png`;
   if (r.length) {
@@ -506,4 +605,10 @@ ${zeilen}
 </body></html>`;
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// 01.10.2026 . clause 311 . le script se LANCE quand on l appelle, et se
+// laisse IMPORTER sans rien photographier : la mesure du redessin
+// (redesign-311-messen.mjs) reprend ses portes d ecran au lieu de les recopier.
+export { demo, thema, zeigen, klick, da, ansicht, NAMEN_MASKE };
+if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === resolve(process.argv[1]).toLowerCase()) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

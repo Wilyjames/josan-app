@@ -171,7 +171,7 @@ function normBefund(b) {
  *  La somme du manifeste se pose ensuite (`nachweisPaketErstellen`). */
 export function nachweisPaketManifest({
   eintraege = [], ziel = null, ziele = null, zeitraum = null, erstelltVon = null, erstelltAm = null,
-  empreinten = {}, stand = null, vorgaengerSumme = null, befunde = null, deckung = null,
+  empreinten = {}, stand = null, vorgaengerSumme = null, befunde = null, deckung = null, regeln = null,
 } = {}) {
   const zieleListe = zieleVon(ziel, ziele);
   const erstes = zieleListe[0];
@@ -280,6 +280,11 @@ export function nachweisPaketManifest({
     befunde: befundeListe,
     luecken,
     aussage: PAKET_AUSSAGE,
+    // K2 · LES VERSIONS DES EXIGENCES LUES (concept §11 : le paquet porte « les
+    // versions des exigences ») : `regelStand` du catalogue. La clé n existe que
+    // quand l appelant la fournit, pour que la somme d un paquet d avant K2 ne
+    // change pas d un octet.
+    ...(regeln && typeof regeln === "object" ? { regeln } : {}),
   };
 }
 
@@ -288,10 +293,10 @@ export function nachweisPaketManifest({
  *  sa somme SHA-256 sur le JSON canonique. `empreinteLesen(dateiId)` rend
  *  `{ sha256, stand }` (par défaut `dateiEmpreinte` de lib/files.js). */
 export async function nachweisPaketErstellen({ eintraege = [], ziel = null, ziele = null, zeitraum = null,
-  erstelltVon = null, stand = null, vorgaengerSumme = null, befunde = null, deckung = null,
+  erstelltVon = null, stand = null, vorgaengerSumme = null, befunde = null, deckung = null, regeln = null,
   empreinteLesen = null, jetzt = null } = {}) {
   const lesen = empreinteLesen || (await import("../files.js")).dateiEmpreinte;
-  const gemeinsam = { eintraege, ziel, ziele, zeitraum, erstelltVon, stand, vorgaengerSumme, befunde, deckung };
+  const gemeinsam = { eintraege, ziel, ziele, zeitraum, erstelltVon, stand, vorgaengerSumme, befunde, deckung, regeln };
   const vorab = nachweisPaketManifest({ ...gemeinsam, erstelltAm: jetzt });
   const empreinten = {};
   for (const posten of vorab.stueckliste) {
