@@ -231,7 +231,9 @@ const MESURE_ENTSCHEIDUNG = `(() => {
   // vert sur une liste vide.
   const TANK_FELDER = ["tankAufmerksamkeitAbEuro", "tankAufmerksamkeitAbTagen",
     "tankHochAbEuro", "ruheHinweisAbTagenInFolge"];
-  const txt = ((() => { const c = document.body.cloneNode(true);
+  const txt = ((() => {
+    const src = document.querySelector(".content") || document.body;
+    const c = src.cloneNode(true);
     c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
     return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
@@ -311,7 +313,9 @@ const MESURE_ENTSCHEIDUNG = `(() => {
 
 /** Ce que le Leitstand Kraftstoff DIT du controle obligatoire. */
 const MESURE_FREIGABE = `(() => {
-  const txt = ((() => { const c = document.body.cloneNode(true);
+  const txt = ((() => {
+    const src = document.querySelector(".content") || document.body;
+    const c = src.cloneNode(true);
     c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
     return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
@@ -351,7 +355,9 @@ const MESURE_FREIGABE = `(() => {
 
 /** Ce que le Wochenplan DIT : il previent, il ne bloque pas (273 ③). */
 const MESURE_WOCHENPLAN = `(() => {
-  const txt = ((() => { const c = document.body.cloneNode(true);
+  const txt = ((() => {
+    const src = document.querySelector(".content") || document.body;
+    const c = src.cloneNode(true);
     c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
     return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
@@ -375,17 +381,28 @@ const MESURE_WOCHENPLAN = `(() => {
   // rate ». Trois faits se relevent donc : la table existe-t-elle, porte-t-elle
   // des pastilles, et quelle semaine est a l ecran. Un zero explique n est plus
   // un zero muet.
+  // Le diagnostic se borne au CONTENU : le menu vient en premier dans le DOM
+  // et un compte pris sur le corps entier compte ses pastilles aussi. Et il
+  // ne demande plus « le premier select de la page » — c etait le selecteur
+  // de POLICE de l en-tete, un releve qui ne disait rien de la semaine.
+  const C = document.querySelector(".content") || document.body;
   const diagnostic = {
-    tables: document.querySelectorAll("table").length,
-    zellen: document.querySelectorAll("td").length,
-    chips: document.querySelectorAll(".wchip").length,
-    semaine: (() => {
-      const s = document.querySelector("select");
-      return { choix: s ? s.value : null,
-        titres: [...document.querySelectorAll("h2, h3")]
-          .map((e) => (e.textContent || "").replace(/\\s+/g, " ").trim())
-          .filter(Boolean).slice(0, 3) };
-    })(),
+    tables: C.querySelectorAll("table").length,
+    zellen: C.querySelectorAll("td").length,
+    chips: C.querySelectorAll(".wchip").length,
+    // Les conteneurs de la table d equipe, nommes par leurs classes de
+    // production : s ils manquent, les cellules qui portent le repere ⛽ ne
+    // sont pas dans le DOM, et le zero du repere ne parle pas de lui.
+    teamwrap: C.querySelectorAll(".k2-teamwrap").length,
+    k2_in: C.querySelectorAll(".k2-in").length,
+    k2_logi: C.querySelectorAll(".k2-logi").length,
+    zusatz: C.querySelectorAll('[data-anker="wochenplan.zelle.zusatz"]').length,
+    // La page defile-t-elle (les blocs seraient plus bas) ou tient-elle
+    // entiere (ils ne sont pas rendus) ?
+    hauteur: { scroll: C.scrollHeight, client: C.clientHeight },
+    // Les classes des premiers enfants du contenu : de quoi lire la forme de
+    // l ecran sans la deviner.
+    enfants: [...C.children].slice(0, 10).map((e) => e.tagName + "." + String(e.className || "").slice(0, 40)),
   };
   return { banniere, repereTank, publier,
     colonneHaus: document.querySelectorAll("td .wchip").length,
@@ -609,7 +626,32 @@ export const probe = {
       o.mesure("w269_wochenplan_vues", navWp.vues || null);
       o.ok(false, `l ecran du Wochenplan ne s atteint pas — ${navWp.grund}`);
     } else {
-      await o.attendre(3000);
+      // 01.10.2026, SECOND REGARD — ON ATTEND LE FAIT, PAS UNE DUREE.
+      //
+      // Le tour precedent rendait « zero <table>, zero <td> » apres trois
+      // secondes et j en ai conclu que la table du plan ne se rendait pas.
+      // C etait peut-etre vrai, et peut-etre pas : trois secondes n est pas
+      // une mesure, c est un pari. Ses donnees viennent de requetes, et un
+      // ecran qui dit encore « se charge » n a pas encore de table a montrer.
+      // On attend donc que la table EXISTE, par element, jusqu a 40 s, et le
+      // resultat de l attente se rend dans la mesure : s il n y a toujours
+      // rien au bout, c est un FAIT mesure et non une impatience.
+      const attente = await (async () => {
+        const t0 = Date.now();
+        for (;;) {
+          const etat = await page.evaluate(() => {
+            const c = document.querySelector(".content");
+            return { contenu: !!c,
+              tables: c ? c.querySelectorAll("table").length : 0,
+              zellen: c ? c.querySelectorAll("td").length : 0,
+              laedt: /Wird geladen|se charge|loading/i.test(c ? (c.textContent || "") : "") };
+          });
+          if (etat.tables > 0 && etat.zellen > 0) return { ok: true, s: Math.round((Date.now() - t0) / 100) / 10, ...etat };
+          if (Date.now() - t0 > 40000) return { ok: false, s: Math.round((Date.now() - t0) / 100) / 10, ...etat };
+          await new Promise((r) => setTimeout(r, 700));
+        }
+      })();
+      o.mesure("w269_wochenplan_attente", attente);
       const w = await page.evaluate(MESURE_WOCHENPLAN);
       o.mesure("w269_wochenplan", w);
       o.mesure("w269_wochenplan_publier_ici", w.publier);
