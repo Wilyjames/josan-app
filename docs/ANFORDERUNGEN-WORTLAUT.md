@@ -6876,3 +6876,15 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
    attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
    tâche suivante sans délai (clause 303).]
+
+« Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
+
+[→ (316) LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+   LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est
+   facultatif, pas même ce que la fenêtre 1 avait rangé sous « non
+   commencé » : le mode hors ligne du Leistungsnachweis, les paliers K2 et
+   K3 du Datencenter, le câblage des Konditionen datées dans la paie, le
+   bouton Nachweis-Paket et l'assistant de planification simplifié
+   reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
+   dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
+   attendre la bascule, les suit et les fusionne (clause 315).]
