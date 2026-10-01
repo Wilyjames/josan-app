@@ -23,7 +23,7 @@ import process from "node:process";
 import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import ErfahrungKarte from "../components/ErfahrungKarte.jsx";
+import { ErfahrungKarte } from "../components/ErfahrungAbschnitt.jsx";
 import { ERFAHRUNG_ANKER, ERFAHRUNG_ANKER_EINTRAEGE, ERFAHRUNG_WIRT_ANKER } from "../anker.js";
 import { setActiveLang } from "../../../i18n.js";
 import { statistik, faelleAusKlassisch } from "../../../lib/erfahrung/statistik.js";
@@ -61,7 +61,7 @@ function welt({ dossiers = DOSSIERS, lehren = LEHREN } = {}) {
 const GESTEN = { darfSchreiben: true, onSchreiben: async () => ({}), onSchliessen: () => {}, onWiederoeffnen: () => {} };
 const peindre = (props) => renderToStaticMarkup(createElement(ErfahrungKarte, props));
 const ancres = (html) => [...html.matchAll(/data-anker="([^"]+)"/g)].map((m) => m[1]);
-const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/erfahrung/components/ErfahrungKarte.jsx"), "utf8");
+const QUELLE = fs.readFileSync(path.join(process.cwd(), "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"), "utf8");
 
 // ============================================================
 describe("S6-R ① les ancres, dans les deux sens", () => {

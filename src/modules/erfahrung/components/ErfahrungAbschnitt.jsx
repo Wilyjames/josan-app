@@ -34,10 +34,21 @@
 //
 //  CLASSES EXISTANTES SEULEMENT : celles du Kompass (`kp-*`) et de la Mappe
 //  (`sm-*`), déjà déclarées dans src/styles.js, sombre compris.
+//
+//  DEUX COMPOSANTS, UN FICHIER, ET C'EST VOULU. `ErfahrungKarte` (nommé) est
+//  la carte PURE : le banc de rendu la peint sans réseau. `ErfahrungAbschnitt`
+//  (par défaut) la BRANCHE à ses sources et à sa porte. Ils vivent ensemble
+//  parce que le registre des écrans exige deux choses du MÊME fichier : que
+//  ses ancres y soient écrites en toutes lettres, et que l'hôte monte le
+//  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
+//  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
+import { frage } from "../../../lib/frage.js";
 import { telHref } from "../../../lib/kontakt.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { darfSchreiben as darfBereich, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import {
   LEHRE_AKTIONEN, GELTUNG_FELDER, GELTUNG_TEXT,
@@ -45,7 +56,9 @@ import {
 import {
   GRENZE_TEXT, KEINE_AUSSAGE_TEXT, VERGLEICH,
 } from "../../../lib/erfahrung/statistik.js";
-import { quelleAufloesen } from "../../../lib/erfahrung/lesen.js";
+import { quelleAufloesen, erfahrungFuer } from "../../../lib/erfahrung/lesen.js";
+import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
+import { useErfahrungsQuellen } from "../hooks.js";
 
 const datum = (iso) => {
   const s = String(iso || "").slice(0, 10);
@@ -267,7 +280,7 @@ function Festhalten({ erfahrung, onSchreiben }) {
   );
 }
 
-export default function ErfahrungKarte({
+export function ErfahrungKarte({
   erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
   darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
 }) {
@@ -348,5 +361,71 @@ export default function ErfahrungKarte({
           erfahrung={erfahrung} onSchreiben={onSchreiben} />
         : null}
     </section>
+  );
+}
+
+// ============================================================
+//  LA CARTE, BRANCHÉE — ce que chacun des trois hôtes monte en une ligne :
+//
+//    <ErfahrungAbschnitt bereich="ln" kontext={…} weeks={…} stammdaten={…} />
+//
+//  CE QU'ELLE LIT : `useErfahrungsQuellen` (une lecture par écran), puis
+//  `erfahrungFuer` pour CETTE situation — pur.
+//  CE QU'ELLE ÉCRIT : rien elle-même. « Lehre festhalten », « Schließen » et
+//  « Wieder öffnen » passent par `lehrenRepository`, sous la garde du domaine
+//  `erfahrung` ; la clôture et la réouverture demandent leur motif par la
+//  boîte de la maison (`frage`), jamais par une fenêtre système.
+//
+//  LE DROIT D'ÉCRIRE se lit dans la matrice pour MONTRER les gestes ; c'est la
+//  porte qui le JUGE. Hors session (pas de profil), aucun geste n'est montré :
+//  un bouton que la porte refuserait au premier clic ne se pose pas.
+// ============================================================
+export default function ErfahrungAbschnitt({
+  bereich, kontext = null, weeks = null, stammdaten = null,
+  kontakte = null, aktionen = null, titel = "Erfahrung", toast = null,
+}) {
+  const quellen = useErfahrungsQuellen({ mitLn: bereich === "ln" });
+  const erfahrung = useMemo(
+    () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
+    [quellen, bereich, kontext, weeks, stammdaten]);
+
+  const a = verlaufAkteur();
+  const drole = a && a.drole ? String(a.drole) : "";
+  const darf = !!drole && istProfil(drole) && darfBereich(LEHREN_BEREICH, drole, schreibRechteAktuell());
+
+  const melde = (r, ok) => {
+    if (r && r.refus) { if (toast) toast(tt(r.refus.text), "err"); return r; }
+    if (toast && ok) toast(tt(ok));
+    return r;
+  };
+  const mitGrund = async (titelText, okLabel) => {
+    const antwort = await frage({
+      titel: tt(titelText), okLabel: tt(okLabel),
+      eingabe: { label: tt("Grund"), pflicht: true, mehrzeilig: true },
+    });
+    return antwort && antwort.ok ? String(antwort.text || "").trim() : null;
+  };
+
+  const onSchreiben = async (payload) => {
+    try { return melde(await lehrenRepository.lehreSchreiben(payload), "Lehre festgehalten"); }
+    catch (e) { return { refus: { text: (e && e.message) || "Aktion fehlgeschlagen" } }; }
+  };
+  const onSchliessen = async (lehre) => {
+    const grund = await mitGrund("Lehre schließen — sie erscheint nicht mehr in der Vorbereitung", "Schließen");
+    if (grund == null) return null;
+    try { return melde(await lehrenRepository.lehreSchliessen({ id: lehre.id, grund }), "Lehre geschlossen"); }
+    catch (e) { if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return null; }
+  };
+  const onWiederoeffnen = async (lehre) => {
+    const grund = await mitGrund("Lehre wieder öffnen — sie erscheint wieder in der Vorbereitung", "Wieder öffnen");
+    if (grund == null) return null;
+    try { return melde(await lehrenRepository.lehreWiederoeffnen({ id: lehre.id, grund }), "Lehre wieder geöffnet"); }
+    catch (e) { if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return null; }
+  };
+
+  return (
+    <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
+      darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
+      onWiederoeffnen={onWiederoeffnen} />
   );
 }

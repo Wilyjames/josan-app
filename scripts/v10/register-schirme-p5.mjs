@@ -32,6 +32,9 @@ import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker
 // de LEUR source, comme les deux listes au-dessus. Une troisième copie ici
 // divergerait au premier renommage.
 import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
+// 01.10.2026 · S6 (Wortlaut 268 et 274) — les ancres de la carte « Erfahrung »
+// viennent de LEUR source, comme celles de la « Deckung ».
+import { ERFAHRUNG_ANKER, ERFAHRUNG_WIRT_ANKER } from "../../src/modules/erfahrung/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1078,6 +1081,93 @@ if (pflichtenGemountet) {
   });
 }
 
+// ============================================================
+//  01.10.2026 · S6 (Wortlaut 268 et 274) — LA CARTE « ERFAHRUNG ».
+//
+//  CE N'EST PAS UN ÉCRAN NEUF : une carte posée dans TROIS écrans de
+//  préparation qui existent (concept concret v1, §4 : « cette leçon réapparaît
+//  dans la préparation »). Elle a donc TROIS portes, une par hôte, et leur
+//  ancre commune `erfahrung.wirt` est DÉCLARÉE partagée plus bas — une ancre de
+//  porte répétée sans être déclarée resterait un défaut.
+//
+//  ELLE N'ENTRE QUE SI LES TROIS HÔTES LA MONTENT VRAIMENT : chacun doit porter
+//  `<ErfahrungAbschnitt` ET l'ancre de porte. Un hôte qui la perd fait sortir
+//  la carte du registre au passage suivant, avec la phrase qui dit lequel.
+// ============================================================
+const ERF_WIRTE = [
+  { datei: "src/modules/ln/components/LnwTab.jsx", sicht: "ln",
+    weg: "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung » > une Baustelle avec AKTE > sous la préparation" },
+  { datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx", sicht: "unterkunft",
+    weg: "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus" },
+  { datei: "src/modules/material/components/MaterialVorschlaege.jsx", sicht: "matverfolgung",
+    weg: "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)" },
+];
+const erfFehlend = ERF_WIRTE.filter((w) => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, w.datei), "utf8"); } catch { return true; }
+  return !(q.includes("<ErfahrungAbschnitt") && q.includes(`data-anker="${ERFAHRUNG_WIRT_ANKER}"`));
+});
+const erfahrungGemountet = erfFehlend.length === 0;
+if (erfahrungGemountet) {
+  schirme.push({
+    id: "erfahrung-karte",
+    titel: "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation",
+    geboren: "2026-10-01",
+    klausel: "268, 274 (concept concret v1, §4 ; « entreprise vivante » v1, §11), 232 (ancres et recette)",
+    phase: "S · S6 (l'Erfahrungsgedächtnis)",
+    datei: "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+    profile: ["lnb", "unterkunft", "material", "einsatzleiter", "verwaltung", "teamleiter", "chefin", "master"],
+    tueren: ERF_WIRTE.map((w) => ({ weg: w.weg, sicht: w.sicht, wirt: w.datei, anker: [ERFAHRUNG_WIRT_ANKER] })),
+    anker: [...ERFAHRUNG_ANKER],
+    ankerGabarit: [],
+    rezepte: [
+      {
+        id: "erf-r1",
+        titel: "Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre",
+        gesten: [
+          "Profil LN-Manager, PLANUNG > Leistungsnachweise > LNW-Vorbereitung, choisir une Baustelle avec AKTE d'un client dont six dossiers passés portent quatre rejets « Unterschrift fehlt », puis lire erfahrung.statistik.",
+        ],
+        lesen: [
+          "erfahrung.statistik-aussage porte « Vergleichbare Dossiers » avec la pastille 6 et « davon mit Rückgabe wegen „Unterschrift fehlt“ » avec la pastille 4 ; erfahrung.statistik-umfang dit la période et les Baustellen ; erfahrung.statistik-definition nomme les trois critères et dit « dieselbe Leistungsart — nicht angewandt » ; erfahrung.statistik-grenzen nomme les limites. Aucun nom de personne dans la carte.",
+        ],
+      },
+      {
+        id: "erf-r2",
+        titel: "Sous trois cas, la carte compte et ne conclut pas",
+        gesten: ["Choisir une Baustelle d'un client qui n'a que deux dossiers passés, et lire erfahrung.statistik."],
+        lesen: ["erfahrung.statistik-keine-aussage dit « Weniger als drei vergleichbare Dossiers — keine Aussage. » avec la pastille 2, et aucune phrase « davon mit Rückgabe wegen » n'est peinte."],
+      },
+      {
+        id: "erf-r3",
+        titel: "Le Teamleiter tient la leçon ; elle revient au dossier suivant avec son action, et ouvre sa source",
+        gesten: [
+          "Profil Teamleiter : ouvrir erfahrung.festhalten, taper la leçon dans erfahrung.festhalten-text, garder « Kunde » coché dans erfahrung.festhalten-geltung, choisir « Kontakt für die Unterschrift bestätigen » dans erfahrung.festhalten-aktion, garder les retours cochés dans erfahrung.festhalten-quelle, presser erfahrung.festhalten-speichern ; puis choisir le Kasten suivant du même client.",
+          "Sur la leçon, presser erfahrung.lehre-aktion, puis erfahrung.lehre-quelle.",
+        ],
+        lesen: [
+          "La leçon paraît dans erfahrung.lehren avec son texte, son auteur et sa date ; erfahrung.lehre-aktion ouvre erfahrung.kontakte (contacts du Zusatz et Ansprechpartner, numéros cliquables, ou « Kein Kontakt im Zusatz der Schicht hinterlegt. ») ; erfahrung.lehre-quelle ouvre erfahrung.lehre-quelle-liste avec les rejets, leur date et leur motif. Le Verlauf porte « Lehre festgehalten ».",
+        ],
+      },
+      {
+        id: "erf-r4",
+        titel: "Close avec motif, la leçon ne réapparaît plus ; rouverte avec motif, elle revient",
+        gesten: ["Presser erfahrung.lehre-schliessen, laisser le motif vide puis le remplir ; ensuite, dans erfahrung.geschlossen, presser erfahrung.lehre-wiederoeffnen avec un motif."],
+        lesen: ["Sans motif, rien n'est clos ; avec motif, la leçon quitte erfahrung.lehren et paraît dans erfahrung.geschlossen avec le motif et la date, et la cloche du profil de l'auteur porte « Eine Lehre wurde geschlossen » ; rouverte, elle revient dans erfahrung.lehren et le Verlauf porte « Lehre wieder geöffnet »."],
+      },
+      {
+        id: "erf-r5",
+        titel: "Une portée qu'on ne peut pas vérifier ici n'est ni valable ni cachée ; sans droit, aucun geste",
+        gesten: [
+          "Ouvrir une proposition de sortie de matériel pour une Baustelle absente du plan alors qu'une leçon vaut pour « Kunde » et « Material » ; puis rouvrir la carte sous un profil sans le domaine « erfahrung » (Materialwirtschaft).",
+        ],
+        lesen: [
+          "erfahrung.unklar dit « Geltung hier nicht prüfbar » avec « unbekannt: Kunde » ; sous le profil sans droit, ni erfahrung.festhalten, ni erfahrung.lehre-schliessen, ni erfahrung.lehre-wiederoeffnen ne sont peints. À 375 px : une colonne, chaque bouton fait au moins 44 px, aucun défilement horizontal.",
+        ],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -1086,13 +1176,17 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "erfahrung-karte"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
   erzeugtAm: "2026-09-30",
   quelle: "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
-  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel"],
+  // 01.10.2026 · S6 — `erfahrung.wirt` est l'ancre de porte des TROIS hôtes de
+  // la carte « Erfahrung » ; elle n'est déclarée partagée que si la carte est
+  // au registre, sinon la déclaration mentirait.
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel",
+    ...(erfahrungGemountet ? [ERFAHRUNG_WIRT_ANKER] : [])],
   schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
 };
 writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
@@ -1105,6 +1199,12 @@ if (!lnPostfachGemountet) {
     + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
     + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
     + "l'écran entrera seul.");
+}
+if (!erfahrungGemountet) {
+  console.log("erfahrung-karte N'EST PAS au registre : "
+    + erfFehlend.map((w) => `${w.datei} ne monte pas <ErfahrungAbschnitt> sous l'ancre ${ERFAHRUNG_WIRT_ANKER}`).join(" ; ")
+    + ". La carte existe (src/modules/erfahrung/components/ErfahrungAbschnitt.jsx) ; relancer "
+    + "ce script après : elle entrera seule.");
 }
 if (!pflichtenGemountet) {
   console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "

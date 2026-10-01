@@ -219,7 +219,7 @@ export function erfahrungFuer({ quellen = null, bereich, kontext = null, weeks =
       quellenKandidaten: null, verlauf: null };
   }
   const lehren = lehrenFuer({ lehren: quellen.lehren, bereich: b, kontext: k });
-  let stat = null, kandidaten = null;
+  let stat = null, kandidaten;
   if (b === "ln") {
     const modellFuer = (kunde) => modellFuerKunde(stammdaten, kunde);
     const klassisch = quellen.lnState == null || !Array.isArray(weeks) ? null

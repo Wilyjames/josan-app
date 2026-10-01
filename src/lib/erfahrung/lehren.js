@@ -40,11 +40,6 @@ export const LEHREN_BEREICH = "erfahrung";
 
 /** Les trois écrans de préparation où une leçon réapparaît (§4). */
 export const LEHRE_BEREICHE = Object.freeze(["ln", "unterkunft", "material"]);
-export const LEHRE_BEREICH_TEXT = Object.freeze({
-  ln: "Leistungsnachweis vorbereiten",
-  unterkunft: "Unterkunft prüfen",
-  material: "Material vorbereiten",
-});
 
 /**
  *  LES CINQ DIMENSIONS DE LA PORTÉE — celles que la mission nomme, et elles
