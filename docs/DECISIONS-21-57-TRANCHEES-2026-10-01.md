@@ -143,8 +143,9 @@ Retour en arrière : sans objet.
 Retour en arrière : une ligne.
 
 ### 52. Les deux entrées de menu « Material » et « Material-QR »
-**Elles fusionnent en une seule, « Material », et le QR devient un onglet de cet écran.** Les deux rendaient déjà le même composant : deux portes pour une pièce ne sont pas un choix, c'est une hésitation. La règle n°60 réserve les menus à Wilfrid, et c'est précisément pour ça que cette décision est signalée ici plutôt que faite en silence.
-Retour en arrière : une ligne du menu.
+**RENVERSÉE PAR LA MESURE, le 01.10 à 12h40, avant d'être exécutée : les deux entrées RESTENT.** J'avais tranché la fusion en croyant que les deux entrées rendaient le même écran. Mesuré dans `App.jsx` : « Material » rend `MaterialView`, qui porte DÉJÀ le QR comme un de ses six segments (« QR-Verfolgung ») ; « Material-QR » rend `MatVerfolgungStandalone`, c'est-à-dire ce segment seul, en porte directe. Ce n'est pas deux portes pour une pièce, c'est une porte vers la pièce et une porte vers l'une de ses pièces. Et la porte directe est le chemin DOCUMENTÉ et SONDÉ de la maison : douze sondes de staging (les recettes BE `material-2` à `material-4`, `gf-3`, et les sondes S41, S42, S46 à S50, S56 à S60) atteignent cet écran par « PLANUNG › Material-QR », une cloche du module Material et une vue de la Koordination visent `matverfolgung`, la recherche globale y renvoie, et les fiches de l'Abbildung décrivent ce chemin. Retirer l'entrée aurait rendu douze sondes rouges sur un sol qui n'a rien, et contredit l'Abbildung, pour un gain de hauteur de menu. La fenêtre 4 avait signalé le premier de ces coûts (les trois lignes de `roles.js`) en me rendant la décision ; les onze autres sont venus de la mesure.
+Ce qui reste vrai et qui ne demande rien : la vue `matverfolgung` reste joignable par les trois profils de `roles.js` qui la nomment, et aucun code ne change.
+Retour en arrière : sans objet. Si Wilfrid veut quand même la fusion, elle emporte douze sondes, une cloche, une vue et les fiches de l'Abbildung, et c'est ce prix là qu'il faut décider, pas une ligne du menu.
 
 ### 53. Le menu de bureau, accordéon ou tous les groupes ouverts
 **Tous les groupes ouverts, comme aujourd'hui.** Un accordéon fait gagner de la hauteur et coûte un clic à chaque changement de groupe, plusieurs centaines de fois par jour. Au bureau la hauteur ne manque pas.
