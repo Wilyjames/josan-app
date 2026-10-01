@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Cette version a déjà une version suivante : aucune seconde n'est créée. Merci de poursuivre dans la version la plus récente.",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Signalement introuvable",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -10517,6 +10519,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "This version already has a newer version: no second one is created. Please continue working in the newer version.",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Report not found",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -21012,6 +21016,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Bu sürümün zaten daha yeni bir sürümü var: ikinci bir sürüm oluşturulmaz. Lütfen daha yeni sürümde çalışmaya devam edin.",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Bildirim bulunamadı",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -31508,6 +31514,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Ta wersja ma już nowszą wersję: druga nie zostanie utworzona. Prosimy kontynuować pracę w nowszej wersji.",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Nie znaleziono zgłoszenia",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -42010,6 +42018,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Această versiune are deja o versiune mai nouă: nu se creează o a doua. Vă rugăm să continuați în versiunea mai nouă.",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Sesizarea nu a fost găsită",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.

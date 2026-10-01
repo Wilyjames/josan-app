@@ -48,8 +48,10 @@ describe("GATE SWEEP · clause 301 — le balayage voit dokumentAblage", () => {
     expect(istMagasinKonstruiert("export const hilfen = { a() {} };", "hilfen")).toBe(false);
     expect(istMagasinKonstruiert("export const $x = seriellesRepository(K, _roh);", "$x")).toBe(true);
     const ablage = TORE.filter((t) => t.repository === "dokumentAblage");
-    expect(ablage.length, "les portes de dokumentAblage ne sont pas balayées").toBe(25);
-    expect(ablage.filter((t) => t.schreibend).length).toBe(19);
+    // 26 et 20 depuis la décision 26 : `archivieren` est la vingt-sixième
+    // porte, la vingtième qui écrit (compté le 01.10 par B1b).
+    expect(ablage.length, "les portes de dokumentAblage ne sont pas balayées").toBe(26);
+    expect(ablage.filter((t) => t.schreibend).length).toBe(20);
     // La garde de l'export est LUE : chaque porte gardée la cite.
     const akz = ablage.find((t) => t.porte === "dokumentAblage.akzeptieren");
     expect(akz.kontrollen["WRONG ACTOR"].stand).toBe("gruen");
