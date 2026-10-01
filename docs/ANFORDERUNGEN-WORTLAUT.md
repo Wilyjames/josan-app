@@ -6549,3 +6549,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Wilfrid ou le second ordinateur, sans passer par une autre main. ③ Rien
    n'attend : une mission qui bute sur une décision prend celle de la section
    citée et continue.]
+
+[→ (297 bis, correction de la fenêtre 1, 13h10 à l'horloge de la machine) LA
+   VOIE « DISTANTE » N'ÉTAIT PAS DISTANTE. Les onze agents lancés sous la
+   clause 297 avec l'isolement « distant » ont été ouverts par l'outil en
+   arbres LOCAUX, sans le dire : quatorze arbres d'agents sur cette machine, et
+   la mémoire est tombée de 769 à 52 Mo en moins d'une heure. Neuf ont été
+   arrêtés à 13h05 (L6, B3, D-VORSCHAU, D-MATERIAL, L3b, L5, S8, S7, D-LOHN)
+   pour protéger la bascule de la fenêtre 6 ; B1 s'était arrêté de lui-même
+   devant deux refus de sa garde, et H-229 a rendu son verdict (le correctif
+   229 est périmé, tout est déjà dans v2-socle). La clause 297 reste l'ordre :
+   tout en parallèle. Ce qui change est le MOYEN : sur cette machine, un agent
+   par créneau de deux gigaoctets, jamais sous 500 Mo ; le parallèle réel vient
+   du second ordinateur (clause 299), où les agents locaux ont la mémoire. Les
+   neuf se relancent dans cet ordre, ici ou là-bas : D-LOHN, L5, L3b, S7, S8,
+   D-MATERIAL, D-VORSCHAU, B3, L6, et B1 avec la décision prise sous la
+   clause 301 (le plan de l'agent, les quinze gardes conservées).]
