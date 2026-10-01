@@ -96,3 +96,110 @@ describe("point 3 · master-2 : rueckwegFrisch ne se fie plus a une minute affic
     expect(mo.indexOf("sicherungKarteMitFakt(")).toBeLessThan(mo.indexOf("werkzeugeLesen(page, SEK.sicherung)"));
   });
 });
+
+describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf attendues, la colonne Konto attendue", async () => {
+  const m3 = await import("../../scripts/v10/schirm/proben/be/master-3.mjs");
+  const SRC = LOT("master-3.mjs");
+  const ROLES = lies("src", "lib", "roles.js");
+  const I18N = lies("src", "i18n.auto.js");
+  const { SCHREIB_BEREICHE, unentziehbar, schreibRollen } = await import("../../src/lib/roles.js");
+
+  const rolle = (name, an, gesperrt) => ({ name, an, gesperrt });
+  const zeile = (i, bereich, extra = {}) => ({ i, bereich, standard: false, rollen: [
+    rolle("Administrator", true, true), rolle("Geschäftsführung", true, true), rolle("Teamleiter", true, true),
+    rolle("Fahrgemeinschaft", false, false), rolle("Statistiker", false, false)], ...extra });
+
+  it("le libelle cherche est celui de roles.js et ses cinq traductions (i18n.auto.js)", () => {
+    expect(SCHREIB_BEREICHE.berichte_lesen.label).toBe("Berichte lesen");
+    expect(SRC).toContain('const MATRIX_LABELS = ["Berichte lesen", "Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"];');
+    for (const t of ["Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"]) {
+      expect(I18N).toContain(`"Berichte lesen": "${t}"`);
+    }
+    expect(ROLES).toMatch(/berichte_lesen: \{ label: "Berichte lesen", standard: \["master", "chefin", "teamleiter"\] \}/);
+  });
+
+  it("berichte_lesen porte toujours la signature (trois coches, trois fermes) dans l application", () => {
+    expect(schreibRollen("berichte_lesen", {}).sort()).toEqual(["chefin", "master", "teamleiter"]);
+    expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master", "teamleiter"]);
+  });
+
+  it("la ligne se choisit par son LIBELLE, quel que soit son rang (25.09 : rang 21 = lohn, berichte_lesen au rang 24)", () => {
+    const zeilen = Array.from({ length: 38 }, (_, i) => zeile(i, `Bereich ${i}`, { rollen: [rolle("Administrator", true, true)] }));
+    zeilen[24] = zeile(24, "Berichte lesen");
+    zeilen[20] = zeile(20, "Entscheidung");
+    const w = m3.matrixZielWaehlen({ zeilen });
+    expect(w.ok).toBe(true);
+    expect(w.zeile.i).toBe(24);
+    expect(w.wie).toMatch(/libelle/);
+    const fr = zeilen.map((z) => (z.i === 24 ? { ...z, bereich: "Lire les rapports" } : z));
+    expect(m3.matrixZielWaehlen({ zeilen: fr }).zeile.i).toBe(24);
+  });
+
+  it("berichte_lesen deja surchargee : le repli reste une ligne A LA SIGNATURE, jamais « la premiere sans surcharge »", () => {
+    const zeilen = [zeile(0, "Einsatztabelle", { rollen: [rolle("Administrator", true, true), rolle("Fahrgemeinschaft", false, false)] }),
+      zeile(20, "Entscheidung"), zeile(25, "Berichte lesen", { standard: true })];
+    const w = m3.matrixZielWaehlen({ zeilen });
+    expect(w.ok).toBe(true);
+    expect(w.zeile.i).toBe(20);
+    expect(w.wie).toMatch(/signature/);
+  });
+
+  it("aucune ligne a la signature : BLOCKED, et `lu` porte la ligne « Berichte lesen » telle que lue", () => {
+    const zeilen = [zeile(0, "Einsatztabelle", { rollen: [rolle("Administrator", true, true), rolle("Fahrgemeinschaft", false, false)] }),
+      zeile(25, "Berichte lesen", { standard: true })];
+    const w = m3.matrixZielWaehlen({ zeilen });
+    expect(w.ok).toBe(false);
+    expect(w.berichte).toMatchObject({ gefunden: true, i: 25, standard: true });
+    expect(w.berichte.an).toEqual(["Administrator", "Geschäftsführung", "Teamleiter"]);
+    expect(w.grund).toMatch(/Berichte lesen/);
+    expect(SRC.match(/lu: \{ zeilen: matrix\.zeilen\.length, berichte_lesen: wahl\.berichte \}/g)).toHaveLength(2);
+    expect(SRC.match(/rolle: wahl\.rolle, berichte_lesen: berichteZeile\(matrix\)/g).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("les traces des quatre ancres jouables attendent le compte qui monte (remontage du Verlauf, jamais un rechargement)", () => {
+    const helfer = SRC.slice(SRC.indexOf("async function verlaufZuwachsAbwarten("), SRC.indexOf("const spurUnlesbar"));
+    expect(helfer).toMatch(/await zumSchirm\(page, o, weg\)/);
+    expect(helfer).not.toMatch(/reload|neuLaden/);
+    expect(helfer).toMatch(/sekunden = 240/);
+    for (const [a, code] of [["master-schreibrecht-case", "schreibrechte_geaendert"], ["master-schreibrecht-standard", "schreibrechte_geaendert"],
+      ["master-sperrregel", "dokumentregel_geaendert"], ["master-mitarbeiter-crud", "mitarbeiter_entfernt"]]) {
+      const c = anker(SRC, a);
+      expect(c, a).toContain(`verlaufZuwachsAbwarten(page, o, "${code}"`);
+      expect(c, a).toMatch(/spurUnlesbar\(/);
+    }
+  });
+
+  it("crud : la trace du retrait est attendue AVANT le rechargement, puis relue apres lui (ordinaire et fenetre)", () => {
+    const c = anker(SRC, "master-mitarbeiter-crud");
+    const vor = c.indexOf('const vorF5Weg = await verlaufZuwachsAbwarten(page, o, "mitarbeiter_entfernt", vorlaufWeg, 1);');
+    const f5 = c.indexOf("const wieder2 = await neuLaden(page, o, SCHIRM.stamm);");
+    expect(vor).toBeGreaterThan(0);
+    expect(f5).toBeGreaterThan(vor);
+    const loeschen = SRC.slice(SRC.indexOf("  loeschen: async (page, o) => {"), SRC.indexOf("  neu: async (page, o) => {"));
+    expect(loeschen.indexOf("const vorF5 = await verlaufZuwachsAbwarten(")).toBeGreaterThan(0);
+    expect(loeschen.indexOf("const f5 = await neuLaden(")).toBeGreaterThan(loeschen.indexOf("const vorF5 = await verlaufZuwachsAbwarten("));
+  });
+
+  it("la colonne Konto : chargee quand une ligne porte son statut ou quand l ecran dit l echec ; jamais sur des lignes seules", () => {
+    const sans = { da: true, anzahl: 2, zeilen: [{ name: "A", konto: { da: false, einladenZu: false, titel: "" } }, { name: "B", konto: { da: false, einladenZu: false, titel: "" } }] };
+    expect(m3.kontenGeladen(sans)).toBe(false);
+    expect(m3.kontenGeladen({ ...sans, zeilen: [...sans.zeilen, { name: "C", konto: { da: true, zeichen: "✓" } }] })).toBe(true);
+    expect(m3.kontenGeladen({ ...sans, zeilen: [{ name: "A", konto: { da: false, einladenZu: true, titel: "401" } }] })).toBe(true);
+    expect(m3.kontenGeladen({ da: true, anzahl: 0, zeilen: [] })).toBe(false);
+    expect(SRC).toMatch(/warteBis\(\(\) => maZeilenLesen\(page\), kontenGeladen, \{ sekunden: 60/);
+  });
+
+  it("kontoUebersicht : m03 a m15, le statut lu et la presence d une adresse, jamais l adresse", () => {
+    const nameVon = (k) => `Name ${k}`;
+    const tab = { zeilen: [
+      { name: "Name m03", mail: "x@josan-test.invalid", konto: { da: true, zeichen: "✓" } },
+      { name: "Name m14", mail: "", konto: { da: false } },
+    ] };
+    const u = m3.kontoUebersicht(tab, nameVon);
+    expect(u).toHaveLength(13);
+    expect(u[0]).toEqual({ kurz: "m03", name: "Name m03", zeilen: 1, konto: "✓", mail: true });
+    expect(u.find((x) => x.kurz === "m14")).toEqual({ kurz: "m14", name: "Name m14", zeilen: 1, konto: "aucun", mail: false });
+    expect(u.find((x) => x.kurz === "m05").zeilen).toBe(0);
+    expect(JSON.stringify(u)).not.toContain("@");
+  });
+});
