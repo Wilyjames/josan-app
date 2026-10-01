@@ -1154,7 +1154,18 @@ const nkRegisterGemountet = appQuelle.includes("<NkRegister")
 // regle : le composant, sa feuille, ses seize mots et son banc a dix cas
 // existent ; sa ligne d hote dans l onglet Heute appartient a l integrateur.
 // Tant qu elle manque, le registre ne l affirme pas.
-const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden");
+const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
+  && appQuelle.includes('data-anker="heute.abweichung.tor"');
+
+// QM3 (01.10.2026) — L UBERSICHT DU QUALITAETSMANAGEMENT, l ecran que Wilfrid
+// a demande le meme jour : « un module qui guide le Qualitatsmanager a avoir
+// un Ubersicht general de tt ce qu il a a faire ». Meme regle que les deux
+// autres : il n entre que si la coque le monte.
+const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
+  && appQuelle.includes('view==="qmcockpit"')
+  // L ANCRE DE LA PORTE EST A L HOTE : une recette clique la porte avant que
+  // l ecran existe. Tant que la coque ne la porte pas, l ecran n entre pas.
+  && appQuelle.includes('data-anker="qmcockpit.tor"');
 
 // ------------------------------------------------------------
 //  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
@@ -1212,6 +1223,14 @@ if (dcPaketGemountet) schirme.push({
 //  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
 //  l'écrivain qui manquait.
 // ------------------------------------------------------------
+const QM3_QMU = [
+  "qm.schirm", "qm.kopf", "qm.summe", "qm.summe.offen", "qm.summe.stumm",
+  "qm.ungelesen", "qm.raeume", "qm.raum", "qm.raum.offen", "qm.raum.stumm",
+  "qm.raum.aufgaben", "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
+  "qm.raum.stumm-liste", "qm.stumm.punkt", "qm.fakt", "qm.fakt.anzahl",
+  "qm.fakt.oeffnen", "qm.ausserhalb", "qm.ungeordnet", "qm.ungeordnet.punkt",
+];
+
 const QM4_MAM = [
   "ma.abweichung", "ma.abweichung.zahl", "ma.abweichung.oeffnen",
   "ma.abweichung.panel", "ma.abweichung.was", "ma.abweichung.wo",
@@ -1595,33 +1614,86 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket"];
-const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
-const neu = {
-  ...alt,
-  erzeugtAm: "2026-09-30",
-  quelle: "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
-  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel"],
-  schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
-};
-writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
-console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
-  + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
-  + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
-if (!lnPostfachGemountet) {
-  console.log("ln-postfach N'EST PAS au registre : "
-    + lnPostfachFehlendeWirte.map((w) => `${w.datei} ne monte pas <LnPostfach> sous l'ancre ${w.anker}`).join(" ; ")
-    + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
-    + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
-    + "l'écran entrera seul.");
-}
-if (!pflichtenGemountet) {
-  console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "
-    + "<PflichtenDeckung> avec sa recherche autorisée (nachweiseFuer). La lecture existe "
-    + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
-    + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
-    + "elle entrera seule.");
-}
+if (qmUebersichtGemountet) schirme.push({
+  id: "qm-uebersicht",
+  titel: "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+  geboren: "2026-10-01",
+  klausel: "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
+  phase: "QM3",
+  datei: "src/modules/audit/components/QmUebersicht.jsx",
+  // A LUI, A LA DIRECTION ET A L ADMINISTRATEUR : c est le cockpit d un
+  // profil, comme gfcockpit. Il ne va pas au socle commun, et il ne doit pas.
+  profile: ["qm", "chefin", "master"],
+  tueren: [{
+    weg: "QUALITÄT > QM-Übersicht",
+    sicht: "qmcockpit", wirt: "src/legacy/App.jsx", anker: ["qmcockpit.tor"],
+  }],
+  anker: QM3_QMU,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "qm-ue-r1",
+      titel: "Un monde non lu n est pas un monde vide",
+      gesten: ["Ouvrir qm.schirm avant que la file ait repondu."],
+      lesen: [
+        "qm.ungelesen porte « nicht gemessen ».",
+        "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus.",
+      ],
+    },
+    {
+      id: "qm-ue-r2",
+      titel: "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+      gesten: ["Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."],
+      lesen: [
+        "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+        "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
+        "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm.",
+      ],
+    },
+    {
+      id: "qm-ue-r3",
+      titel: "Un zero et un inconnu ne se disent pas avec la meme phrase",
+      gesten: [
+        "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs.",
+      ],
+      lesen: [
+        "L espace concerne porte qm.raum.ungelesen, et NON qm.raum.leer.",
+        "qm.raum.stumm porte le compte de SES propres sources muettes, en pastille pointillee.",
+        "qm.raum.stumm-liste nomme chaque source qui s est tue.",
+        "Un espace dont les sources ONT repondu et qui n a rien d ouvert porte bien qm.raum.leer : sans ce temoin, l ecran pourrait avoir cesse de dire qu il a lu.",
+      ],
+    },
+    {
+      id: "qm-ue-r4",
+      titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      gesten: [
+        "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
+        "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient "
+        + "ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, "
+        + "qui n a ni plan, ni material, ni unterkunft, ni ln.",
+      ],
+      lesen: [
+        "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme.",
+      ],
+    },
+    {
+      id: "qm-ue-r5",
+      titel: "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+      gesten: ["Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."],
+      lesen: [
+        "qm.ausserhalb porte ce fait : un rangement qui cache son reste est un rangement qui ment.",
+        "qm.ungeordnet nomme les regles qu aucun espace ne range, chacune par qm.ungeordnet.punkt.",
+      ],
+    },
+    {
+      id: "qm-ue-r6",
+      titel: "Un fait ouvert mene a l ecran ou il se traite",
+      gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
+      lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
+    },
+  ],
+});
+
 if (maAbweichungGemountet) schirme.push({
   id: "ma-abweichung",
   titel: "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
@@ -1636,7 +1708,7 @@ if (maAbweichungGemountet) schirme.push({
   profile: ["mitarbeiter"],
   tueren: [{
     weg: "Mitarbeiter > Heute",
-    sicht: "heute", wirt: "src/legacy/App.jsx", anker: ["ma.abweichung"],
+    sicht: "heute", wirt: "src/legacy/App.jsx", anker: ["heute.abweichung.tor"],
   }],
   anker: QM4_MAM,
   ankerGabarit: [],
@@ -1644,10 +1716,17 @@ if (maAbweichungGemountet) schirme.push({
     {
       id: "ma-abw-r1",
       titel: "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
-      gesten: ["Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen."],
+      gesten: [
+        "Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen.",
+        "Puis EFFACER le contenu de ma.abweichung.wo.",
+      ],
       lesen: [
         "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
         "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+        "Apres l effacement, ma.abweichung.wo reste VIDE et ma.abweichung.wo-quelle "
+        + "disparait : une proposition qui revient des qu on la chasse est un champ "
+        + "qu on ne peut pas corriger. ma.abweichung.senden refuse alors, et son title "
+        + "nomme le chantier manquant.",
       ],
     },
     {
@@ -1695,6 +1774,34 @@ if (maAbweichungGemountet) schirme.push({
   ],
 });
 
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket",
+  "nk-register", "qm-uebersicht", "ma-abweichung"];
+const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
+const neu = {
+  ...alt,
+  erzeugtAm: "2026-09-30",
+  quelle: "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel"],
+  schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
+};
+writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
+console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
+  + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
+  + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
+if (!lnPostfachGemountet) {
+  console.log("ln-postfach N'EST PAS au registre : "
+    + lnPostfachFehlendeWirte.map((w) => `${w.datei} ne monte pas <LnPostfach> sous l'ancre ${w.anker}`).join(" ; ")
+    + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
+    + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
+    + "l'écran entrera seul.");
+}
+if (!pflichtenGemountet) {
+  console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "
+    + "<PflichtenDeckung> avec sa recherche autorisée (nachweiseFuer). La lecture existe "
+    + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
+    + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
+    + "elle entrera seule.");
+}
 if (!nkRegisterGemountet) {
   console.log("nk-register N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
     + "<NkRegister> sous la vue « abweichungen ». L'ecran existe "
@@ -1702,12 +1809,21 @@ if (!nkRegisterGemountet) {
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
 }
+if (!qmUebersichtGemountet) {
+  console.log("qm-uebersicht N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<QmUebersicht> sous la vue « qmcockpit ». L ecran existe "
+    + "(src/modules/audit/components/QmUebersicht.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a seize cas aussi. Il manque la ligne d hote OU son ancre "
+    + "de porte : <div data-anker=\"qmcockpit.tor\"> autour du montage. "
+    + "Relancer ce script apres : l ecran entrera seul.");
+}
 if (!maAbweichungGemountet) {
   console.log("ma-abweichung N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
     + "<MaAbweichungMelden> dans l onglet Heute. L ecran existe "
     + "(src/modules/audit/components/MaAbweichungMelden.jsx), sa feuille, ses seize mots dans "
-    + "les six langues et son banc a dix cas aussi ; sa porte est une ligne d hote qui "
-    + "appartient a l integrateur. Relancer ce script apres : l ecran entrera seul.");
+    + "les six langues et son banc a onze cas aussi. Il manque la ligne d hote OU son "
+    + "ancre de porte : <div data-anker=\"heute.abweichung.tor\"> autour du montage. "
+    + "Relancer ce script apres : l ecran entrera seul.");
 }
 if (!dcPaketGemountet) {
   console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
