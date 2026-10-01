@@ -139,15 +139,46 @@ const gross = (s) => String(s || "").toUpperCase();
 //     purement et simplement de la liste des propositions.
 // Le danger n est pas de proposer un non-qualifie — c est d effacer un
 // qualifie, en silence, et de le faire passer pour le contraire.
-export function qualifikationFuer(qualis, name, funktion, dd, maId = "") {
+// ------------------------------------------------------------
+//  S2 · 01.10.2026 (Wortlaut 274) — LE RAPPROCHEMENT TITRE / FONCTION SORT DE
+//  SA FONCTION, SANS CHANGER D UN IOTA CE QU ELLE REPOND.
+//
+//  POURQUOI. La Vorschau (`lib/vorschauAblauf.js`) doit NOMMER la piece qui
+//  arrive a echeance : son libelle et sa date de fin, pas seulement le mot
+//  « abgelaufen ». Elle avait deux chemins : recopier ici les trois lignes de
+//  rapprochement (la table `FUNKTION_SCHEIN`, le filtre par identifiant, le
+//  mot-cle contenu dans le libelle), ou les DEMANDER. Une copie aurait fait
+//  deux verites, et la premiere correction les aurait fait diverger — c est la
+//  lecon de `KOORD_ROLLEN` et celle de « en formation en deux
+//  implementations ».
+//
+//  CE QUI NE CHANGE PAS. `qualifikationFuer` est reecrite SUR cette fonction
+//  et rend exactement les memes quatre mots dans les memes cas : fonction sans
+//  exigence repertoriee -> `unbekannt` ; aucun titre a son nom ou aucun titre
+//  qui corresponde -> `fehlt` ; un seul titre valable suffit -> `ja` ; sinon
+//  `abgelaufen`. Le banc de n°155 et les lecteurs d `expiredCerts` ne voient
+//  aucune difference, et le banc de S2 remet les cinq cas a l epreuve.
+// ------------------------------------------------------------
+/** Les titres de CETTE personne et ceux qui repondent a CETTE fonction.
+ *  `null` quand la fonction n a aucune exigence repertoriee — l `unbekannt` de
+ *  `qualifikationFuer`, dit par la forme et non par un mot.
+ *  @returns {{noetig:string[], meine:object[], passt:object[]}|null} */
+export function scheineFuer(qualis, name, funktion, maId = "") {
   const noetig = FUNKTION_SCHEIN[funktionsCode(funktion)];
-  if (!noetig || !noetig.length) return "unbekannt";   // fonction sans exigence répertoriée
+  if (!noetig || !noetig.length) return null;
   const id = slug(name), mid = String(maId || "");
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant (banc F4 de n155).
   const meine = (qualis || []).filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
-  if (!meine.length) return "fehlt";
   const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
+  return { noetig, meine, passt };
+}
+
+export function qualifikationFuer(qualis, name, funktion, dd, maId = "") {
+  const treffer = scheineFuer(qualis, name, funktion, maId);
+  if (!treffer) return "unbekannt";                    // fonction sans exigence répertoriée
+  const { meine, passt } = treffer;
+  if (!meine.length) return "fehlt";
   if (!passt.length) return "fehlt";
   const heute = dd ? isoDay(dd) : null;
   // Un seul titre valable suffit : on ne punit pas quelqu'un pour un vieux

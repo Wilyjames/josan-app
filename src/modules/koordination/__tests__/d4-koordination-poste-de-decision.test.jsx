@@ -376,6 +376,16 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger", "lnUnterschriftFehlt",
       "lnRuecklaufZuPruefen", "lnZuordnungAbweichung", "lnLeistungOhneNachweis",
       "pflichtVorEinsatz"]) tout[q] = [];
+      // 01.10.2026 · S2 — LE ROUGE QUE CE BANC PORTAIT DEPUIS LE 30.09, et il
+      // n'est pas de la Vorschau. Les six sources du Leistungsnachweis-Postfach
+      // (Wortlaut 266) sont entrées dans la file ; ce monde-ci ne les écrivait
+      // pas, et le Teamleiter atteint pourtant la vue « ln ». « Tout mesuré »
+      // n'était donc plus vrai, et l'assertion « Keine Eskalation » tombait.
+      // La garde ne faiblit pas : le monde se complète, et la septième source
+      // ajoutée ici est celle de la Vorschau — une liste vide EST une réponse.
+      "lnLeistungOhneNachweis", "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger",
+      "lnUnterschriftFehlt", "lnRuecklaufZuPruefen", "lnZuordnungAbweichung",
+      "nachweisLaeuftAb"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager

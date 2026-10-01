@@ -72,6 +72,22 @@ const ART_WORT = {
   [VORSCHLAG_ART.PERSON]: "Person",
   [VORSCHLAG_ART.WARNUNG]: "Hinweis",
 };
+/** 01.10.2026 · S2 — LES MOTIFS DE LA BEDARFSPROGNOSE, EN MOTS DEJA TRADUITS.
+ *  Cinq des huit phrases EXISTENT au dictionnaire depuis longtemps (la porte du
+ *  planning les ecrit deja) : on les cite, on n en fabrique pas des jumelles.
+ *  Un code nu a l ecran serait un code deguise en libelle (K-1676). */
+const AUSNAHME_WORT = {
+  abwesend: "abwesend",
+  schulung: "Schulung",
+  nicht_verfuegbar: "nicht verfügbar",
+  nachweis: "Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+  schein_fehlt: "ohne Schein",
+  schein_abgelaufen: "Schein abgelaufen",
+  anderweitig_eingeplant: "anderweitig eingeplant",
+  verfuegbarkeit_nicht_erklaert: "Verfügbarkeit nicht erklärt",
+  verfuegbarkeit_nicht_gelesen: "Verfügbarkeit nicht gelesen",
+};
+
 const HINDERNIS_WORT = {
   [HINDERNIS.MONAT]: "Monat abgeschlossen — keine Änderung möglich",
   [HINDERNIS.NUR_LESEN]: "Nur lesen",
@@ -158,6 +174,23 @@ export default function AssistentPanel({
   //    EXPLIQUE le bareme ; elle ne le reimplemente pas, elle lui fait une
   //    place.
   kopfExtra = null, barem = null,
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LA BEDARFSPROGNOSE, DANS L ECRAN DE
+  //  PLANIFICATION QUI EXISTE DEJA.
+  //
+  //  Le concept concret §2 veut le tableau « KW, fonction, besoin confirme,
+  //  capacite mobilisable, deficit » la ou l on planifie — et « aucun ecran
+  //  neuf ». Il arrive DEJA CALCULE (`lib/bedarfsprognose.js`, pur) : ce
+  //  panneau n en recalcule pas une ligne, exactement comme pour les candidats
+  //  et les propositions.
+  //
+  //  `null` = l appelant ne l a pas mesuree, ET ALORS L ONGLET N APPARAIT PAS.
+  //  C est S38 : aucun bouton sans effet mesurable, et aucun onglet qui
+  //  ouvrirait un tableau vide en laissant croire a un calcul qui n a pas eu
+  //  lieu. Un objet dont `zeilen` vaut `null` est autre chose : les sources
+  //  n ont pas repondu, l onglet paraît et il le DIT.
+  // ------------------------------------------------------------
+  bedarf = null,
 }) {
   const [offen, setOffen] = useState(offenStart);        // le candidat deplie
   const [sektion, setSektion] = useState(sektionStart);
@@ -257,7 +290,12 @@ export default function AssistentPanel({
       <div className="w4a-seg seg" data-anker="w4-assistent-sektionen" role="tablist">
         {[["vorschlaege", "Vorschläge", gezeigteVorschlaege.length],
           ["kandidaten", "Kandidaten", kandidaten.length],
-          ["warum", "Warum", null]].map(([id, wort, n]) => (
+          ["warum", "Warum", null],
+          // S2 : l onglet n existe QUE si la prevision a ete passee. Son
+          // compte est le nombre de lignes, et `null` quand les sources n ont
+          // pas repondu — jamais un zero qui dirait « aucun besoin ».
+          ...(bedarf ? [["bedarf", "Bedarf", Array.isArray(bedarf.zeilen) ? bedarf.zeilen.length : null]] : []),
+        ].map(([id, wort, n]) => (
             <button key={id} type="button" role="tab" aria-selected={sektion === id}
               className={"chip-pick" + (sektion === id ? " on" : "")}
               data-anker={`w4-sektion-${id}`}
@@ -467,6 +505,129 @@ export default function AssistentPanel({
               </span>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* ============================================================
+          SECTION 4 — LA BEDARFSPROGNOSE (S2, Wortlaut 274)
+
+          Le tableau du §2, dans un `.table-scroll` : KW, fonction, besoin
+          confirme, capacite mobilisable, deficit. Chaque ligne se deplie sur
+          SON detail — qui est exclu et pourquoi —, parce qu un deficit sans ses
+          noms ne se verifie pas. Le nombre de l inconnu (`unsicher`) se lit a
+          cote de la capacite et N EST PAS soustrait du deficit : combler un
+          trou avec des gens qu on n a pas appeles serait une promesse.
+          ============================================================ */}
+      {sektion === "bedarf" && bedarf && (
+        <div className="w4a-liste" data-anker="vorschau.bedarf">
+          {!Array.isArray(bedarf.zeilen)
+            ? (
+              <div className="empty" data-anker="vorschau.bedarf.ungelesen">
+                {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
+                {bedarf.stand && Array.isArray(bedarf.stand.fehlendeQuellen) && bedarf.stand.fehlendeQuellen.length
+                  ? <span className="empty-grund">{bedarf.stand.fehlendeQuellen.join(" · ")}</span>
+                  : null}
+              </div>
+            )
+            : !bedarf.zeilen.length
+              ? (
+                <div className="empty" data-anker="vorschau.bedarf.leer">
+                  {tt("Der Assistent hat für diesen Tag nichts vorzuschlagen.")}
+                </div>
+              )
+              : (
+                <div className="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>{tt("KW")}</th>
+                        <th>{tt("Funktion")}</th>
+                        <th className="num">{tt("Bestätigter Bedarf")}</th>
+                        <th className="num">{tt("Mobilisierbare Kapazität")}</th>
+                        <th className="num">{tt("Defizit")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {bedarf.zeilen.map((z) => {
+                        const id = `${z.kw}-${z.funktion}`;
+                        const auf = offen === `bedarf:${id}`;
+                        return [
+                          <tr key={id} data-anker={`vorschau.bedarf.zeile.${id}`}>
+                            <td>{z.kw}</td>
+                            <td>
+                              {z.funktionKurz}
+                              <button type="button" className="btn-ghost w4a-warum"
+                                data-anker={`vorschau.bedarf.warum.${id}`} aria-expanded={auf}
+                                title={tt("Wer ist ausgenommen, und warum")}
+                                onClick={() => setOffen(auf ? "" : `bedarf:${id}`)}>ⓘ</button>
+                            </td>
+                            <td className="num">{z.bedarf}</td>
+                            <td className="num">
+                              {z.kapazitaet}
+                              {z.unsicher
+                                ? <span className="wchip amber"
+                                  title={tt("Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.")}>
+                                  +{z.unsicher}</span>
+                                : null}
+                            </td>
+                            <td className="num">
+                              {z.defizit
+                                ? <span className="wchip red">{z.defizit}</span>
+                                : <span className="wchip green">{z.defizit}</span>}
+                            </td>
+                          </tr>,
+                          auf
+                            ? (
+                              <tr key={`${id}-warum`} data-anker={`vorschau.bedarf.detail.${id}`}>
+                                <td colSpan={5}>
+                                  <div className="w4a-gruende">
+                                    <div className="w4a-gruende-kopf">
+                                      <b>{tt("Wer ist ausgenommen, und warum")}</b>
+                                    </div>
+                                    {(z.detail && z.detail.ausgenommen ? z.detail.ausgenommen : []).map((x, i) => (
+                                      <div key={`a${i}|${x.name}`} className="w4a-kandidat w4a-kandidat-gesperrt">
+                                        <b className="w4a-kandidat-n">{x.name}</b>
+                                        <span className="w4a-kandidat-m">
+                                          {tt(AUSNAHME_WORT[x.grund] || x.grund)} · {x.tage.length}
+                                        </span>
+                                      </div>
+                                    ))}
+                                    {(z.detail && z.detail.unsicher ? z.detail.unsicher : []).map((x, i) => (
+                                      <div key={`u${i}|${x.name}`} className="w4a-kandidat">
+                                        <b className="w4a-kandidat-n">{x.name}</b>
+                                        <span className="w4a-kandidat-m">
+                                          {tt(AUSNAHME_WORT[x.grund] || x.grund)} · {x.tage.length}
+                                        </span>
+                                      </div>
+                                    ))}
+                                    {/* La formation : les trois cas du §2, et jamais une date inventee. */}
+                                    <div className="w4a-hinweis" data-anker={`vorschau.bedarf.schulung.${id}`}>
+                                      {z.schulung
+                                        ? (
+                                          <>
+                                            {z.schulung.thema} · {z.schulung.bis}
+                                            {z.schulungText ? ` · ${tt(z.schulungText)}` : ""}
+                                            {z.schulung.funktionBekannt
+                                              ? null
+                                              : ` · ${tt("Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.")}`}
+                                          </>
+                                        )
+                                        : tt(z.schulungText || "Keine geplante Schulung bekannt")}
+                                    </div>
+                                    {z.hinweis
+                                      ? <div className="w4a-hinweis">{tt(z.hinweis)}</div>
+                                      : null}
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                            : null,
+                        ];
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
         </div>
       )}
     </section>

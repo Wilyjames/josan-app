@@ -84,6 +84,11 @@ const FILTER = [
   { code: "stumm", label: NICHT_GEMESSEN },
 ];
 
+/** 01.10.2026 · S2 — LA FENÊTRE DES OBJETS TOUCHÉS. La même règle que les
+ *  bloqués de l'assistant (`GESPERRT_FENSTER`, dix) : on montre, puis on
+ *  COMPTE le reste. Nommée ici pour qu'on la voie. */
+const BETROFFEN_FENSTER = 10;
+
 const tagText = (iso) => {
   if (!iso) return "";
   const d = new Date(iso);
@@ -241,6 +246,44 @@ function Zeile({
         : null}
 
       <p className="ef-grund">{tt(e.ursache)}</p>
+
+      {/* ============================================================
+          01.10.2026 · S2 (Wortlaut 274) — LES OBJETS TOUCHÉS SE NOMMENT.
+          « 3 vacations concernées » sans pouvoir les nommer serait un compte
+          muet : quand la source les nomme (`betroffen`), la carte les écrit,
+          une par ligne, avec le jour, le chantier et la fonction. La fenêtre
+          est bornée comme celle des bloqués de l'assistant (dix, puis le
+          reste COMPTÉ, jamais caché) : une pièce peut toucher une saison
+          entière, et un mur de lignes ne se lit pas.
+          `null` = la source ne nomme rien, et la section n'apparaît pas ; une
+          liste vide ne promettrait pas non plus « rien n'est touché », parce
+          que la file ne produit aucune entrée dans ce cas-là.
+          ============================================================ */}
+      {Array.isArray(e.betroffen) && e.betroffen.length
+        ? (
+          <div className="ef-betroffen" data-anker={`vorschau.betroffen.${e.regel}`}>
+            <div className="ef-betroffen-t">
+              {tt("Betroffene Schichten")}
+              <span className="ef-zahl">{e.betroffen.length}</span>
+            </div>
+            {e.betroffen.slice(0, BETROFFEN_FENSTER).map((b, i) => (
+              <div key={b.id || `${b.tag}|${i}`} className="ef-betroffen-z">
+                <span className="ef-w">{b.tag ? tagText(b.tag) : tt("zu ergänzen")}</span>
+                <span className="ef-obj">{clean(b.baustelle) || tt("zu ergänzen")}</span>
+                {clean(b.funktion) ? <span className="ef-chip ef-grau">{clean(b.funktion)}</span> : null}
+                {clean(b.name) ? <span className="ef-w">{clean(b.name)}</span> : null}
+              </div>
+            ))}
+            {e.betroffen.length > BETROFFEN_FENSTER
+              ? (
+                <div className="ef-hinweis">
+                  {e.betroffen.length - BETROFFEN_FENSTER} {tt("weitere betroffen")}
+                </div>
+              )
+              : null}
+          </div>
+        )
+        : null}
 
       <dl className="ef-gitter">
         <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
