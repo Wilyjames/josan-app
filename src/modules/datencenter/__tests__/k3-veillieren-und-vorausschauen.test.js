@@ -26,6 +26,8 @@ import { entscheidungen, entscheidungAbgleich, regelVon } from "../../../lib/ent
 import { ABSCHLUSS_BEDINGUNG } from "../../../lib/kompass.js";
 import { weltFuerKoordination } from "../../koordination/sichten.js";
 import { personenDeckungsLage } from "../deckungLage.js";
+import { auffaelligkeitenAusQuellen } from "../veilleQuelle.js";
+import { weeks, quellen } from "../../../lib/dokument/__tests__/_k0-welt.js";
 
 const zg = (art, id, extra = {}) => ({ ziel: { art, id }, rolle: "betrifft", bestaetigt: true, geschlossenAm: null, version: "aktuell", ...extra });
 const E = [
@@ -107,6 +109,19 @@ describe("CHAÎNE · la vraie file : une tâche acceptée ne vaut pas résolutio
     // Toujours là : elle reste ouverte.
     const offen = entscheidungAbgleich(ids, weltFuerKoordination({ jetzt: JETZT, dokumentAuffaelligkeiten: quelle([E[4]]) }));
     expect(offen[ids[0]]).toBe("offen");
+  });
+});
+
+describe("CHAÎNE · la source du cockpit, sur le vrai lecteur", () => {
+  it("non lue : undefined ; une source illisible : undefined ; lue : une liste", () => {
+    expect(auffaelligkeitenAusQuellen({ quellen: null, register: [], zeiger: [] })).toBe(undefined);
+    const welt = { ...quellen, _stand: { gelesenAm: "2026-10-01T05:00:00Z", fehlendeQuellen: ["state:qualis"] } };
+    expect(auffaelligkeitenAusQuellen({ quellen: welt, register: [], zeiger: [], weeks }), "une lecture partielle a été jugée").toBe(undefined);
+    const ganz = auffaelligkeitenAusQuellen({ quellen: { ...quellen, _stand: { gelesenAm: "2026-10-01T05:00:00Z", fehlendeQuellen: [] } }, register: [], zeiger: [], weeks });
+    expect(Array.isArray(ganz)).toBe(true);
+    // Le monde de K0 porte un papier sur deux Kästen (C1) : la veille le voit
+    // comme un doublon probable du même nom le même jour, ou rien, mais elle a regardé.
+    expect(ganz.every((a) => typeof a.id === "string" && a.titel)).toBe(true);
   });
 });
 
