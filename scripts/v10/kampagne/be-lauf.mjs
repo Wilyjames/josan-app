@@ -392,7 +392,14 @@ export function saatFaellig(saat, moment, { profile = [], register = new Map(), 
 export const UMSPIELER = {
   //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
   //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02).
-  mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] }],
+  //  01.10.2026 (clause 310, PLAN-42 fiche 3) — l assistant de bienvenue ne
+  //  s ouvre que pour une fiche sans `setupOk` ; la seule chaine d ecran qui en
+  //  fabrique une sans toucher le monde est le mode DEMO LOCAL du master
+  //  (Stammdaten › 🎭 › « Neuer Mitarbeiter (Einrichtung) »), joue par
+  //  be/mitarbeiter-5.mjs (`erstloginDemo`) quand le profil du lauf est master.
+  //  La variante de fenetre (fiche neuve de m14, be-schluss) garde --anker.
+  mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] },
+    { spieler: "master", anker: ["mitarbeiter-erstlogin"] }],
   material: [
     { spieler: "m01", vorher: true,
       anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",

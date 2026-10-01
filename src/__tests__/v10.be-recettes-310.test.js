@@ -491,3 +491,42 @@ describe("point 9 · lnb-3 : le registre compose et relu AVANT televersement ; l
     expect(klick).toBeGreaterThan(garde);
   });
 });
+
+describe("point 10 · mitarbeiter-erstlogin sous master par le mode demo local (UMSPIELER)", async () => {
+  const m5 = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-5.mjs");
+  const { UMSPIELER, umspielerAnker } = await import("../../scripts/v10/kampagne/be-lauf.mjs");
+  const SRC = LOT("mitarbeiter-5.mjs");
+  const APP = lies("src", "legacy", "App.jsx");
+  const demo = SRC.slice(SRC.indexOf("async function erstloginDemo("), SRC.indexOf("/** Attend qu'un sélecteur soit là"));
+
+  it("la chaine existe dans l app telle que la recette la vise", () => {
+    expect(APP).toMatch(/<Sec n="🎭" t="DEMO-MODUS"/);
+    expect(APP).toContain('sessionStorage.setItem("josan_demo","1")');
+    expect(APP).toMatch(/if\(v==="new"\)\{[^}]*setupOk:false/);
+    expect(APP).toContain('<span className="drp-ic">🆕</span>{tt("Neuer Mitarbeiter (Einrichtung)")}');
+    expect(APP).toContain('<button className="demo-exit" onClick={()=>setDemoMode(false)}');
+    expect(APP).toMatch(/className=\{"drp-item"\+\(value==="m:"\+m\.name\?" on":""\)\}/);
+  });
+
+  it("le profil du lauf se lit dans --profil ; seule la valeur master ouvre la branche demo", () => {
+    expect(m5.profilDiesesLaufs(["node", "schirm.mjs", "--profil", "C:\\Users\\x\\JosanV10\\profil-vt2609-master"])).toBe("master");
+    expect(m5.profilDiesesLaufs(["node", "schirm.mjs", "--profil", "/x/profil-vt2609-m14/"])).toBe("m14");
+    expect(m5.profilDiesesLaufs(["node", "schirm.mjs"])).toBeNull();
+    expect(SRC).toContain('if (!armiert && profilDiesesLaufs() === "master") return erstloginDemo(page, o);');
+  });
+
+  it("le rejeu UMSPIELER la joue sous master, et le lauf principal du mitarbeiter la laisse", () => {
+    expect(UMSPIELER.mitarbeiter.some((u) => u.spieler === "master" && u.anker.includes("mitarbeiter-erstlogin") && !u.hauptlauf)).toBe(true);
+    expect(umspielerAnker("mitarbeiter").has("mitarbeiter-erstlogin")).toBe(true);
+  });
+
+  it("le PASS ne sort que par la sortie relue (barre partie, josan_demo efface, fiche de campagne relue)", () => {
+    expect(demo.match(/statut: "PASS"/g)).toBeNull();
+    expect(demo).toContain('return mitAusgang("PASS", null);');
+    expect(demo).toMatch(/const ok = !!\(r\.ok && lage && !lage\.leiste && lage\.josan_demo === null && welt\.includes\(kampagne\)\);/);
+    expect(demo).toMatch(/statut: statut === "PASS" \? "FAIL" : statut/);
+    // « ne revient pas » se mesure en revenant sur le Mitarbeiter, jamais par un rechargement
+    expect(demo).toContain('demoRolleWaehlen(page, "ma", maName0)');
+    expect(demo).not.toMatch(/page\.reload\(/);
+  });
+});
