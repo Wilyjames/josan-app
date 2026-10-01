@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 — les deux gestes du Postfach des LN (mission L3) : leurs
+    // libellés sont arrivés au Verlauf sans leurs cinq langues, et le banc
+    // `i18n.logik` l'a dit. Un rouge se corrige sans demander.
+    "Kalenderwoche dokumentarisch geschlossen": "Semaine calendaire close au plan documentaire",
+    "Kalenderwoche wieder geöffnet": "Semaine calendaire de nouveau ouverte",
     "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Aucune absence n'est signalée pour cette vacation : il n'y a rien à remplacer.",
     "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Plusieurs absences sur cette vacation : choisir la personne.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
@@ -9930,6 +9935,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 — les deux gestes du Postfach des LN (mission L3) : leurs
+    // libellés sont arrivés au Verlauf sans leurs cinq langues, et le banc
+    // `i18n.logik` l'a dit. Un rouge se corrige sans demander.
+    "Kalenderwoche dokumentarisch geschlossen": "Calendar week closed in documentary terms",
+    "Kalenderwoche wieder geöffnet": "Calendar week reopened",
     "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "No absence is reported for this shift: there is nothing to replace.",
     "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Several absences on this shift: please choose the person.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
@@ -19838,6 +19848,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 — les deux gestes du Postfach des LN (mission L3) : leurs
+    // libellés sont arrivés au Verlauf sans leurs cinq langues, et le banc
+    // `i18n.logik` l'a dit. Un rouge se corrige sans demander.
+    "Kalenderwoche dokumentarisch geschlossen": "Takvim haftası belgesel olarak kapatıldı",
+    "Kalenderwoche wieder geöffnet": "Takvim haftası yeniden açıldı",
     "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Bu vardiya için bildirilmiş bir devamsızlık yok: değiştirilecek bir şey yok.",
     "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Bu vardiyada birkaç devamsızlık var: lütfen kişiyi seçin.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
@@ -29746,6 +29761,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 — les deux gestes du Postfach des LN (mission L3) : leurs
+    // libellés sont arrivés au Verlauf sans leurs cinq langues, et le banc
+    // `i18n.logik` l'a dit. Un rouge se corrige sans demander.
+    "Kalenderwoche dokumentarisch geschlossen": "Tydzień kalendarzowy zamknięty dokumentacyjnie",
+    "Kalenderwoche wieder geöffnet": "Tydzień kalendarzowy ponownie otwarty",
     "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Dla tej zmiany nie zgłoszono nieobecności: nie ma czego zastępować.",
     "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Kilka nieobecności na tej zmianie: proszę wybrać osobę.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
@@ -39661,6 +39681,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 — les deux gestes du Postfach des LN (mission L3) : leurs
+    // libellés sont arrivés au Verlauf sans leurs cinq langues, et le banc
+    // `i18n.logik` l'a dit. Un rouge se corrige sans demander.
+    "Kalenderwoche dokumentarisch geschlossen": "Săptămâna calendaristică închisă documentar",
+    "Kalenderwoche wieder geöffnet": "Săptămâna calendaristică redeschisă",
     "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Pentru această tură nu este raportată nicio absență: nu este nimic de înlocuit.",
     "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Mai multe absențe pe această tură: alegeți persoana.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
