@@ -23,7 +23,7 @@ const chip = (h, v) => (new RegExp('data-anker="kasten-auftrag\\.vorlage\\.' + v
 describe("le Kunde et l'A-Nummer se LISENT dans le plan", () => {
   it("le Kunde des jours du plan est montré, jamais ressaisi", () => {
     const h = rendre({ planKunden: ["DB InfraGO AG", "DB InfraGO AG"] });
-    const k = /data-anker="kasten-auftrag\.kunde"[\s\S]*?<\/div>/.exec(h)[0];
+    const k = /data-anker="kasten-auftrag\.kunde"[\s\S]*?data-anker="kasten-auftrag\.anr"/.exec(h)[0];
     expect(k).toContain("DB InfraGO AG");
     expect(k).toContain("aus dem Plan");
     expect(k, "aucun champ de saisie pour le Kunde").not.toContain("<input");
@@ -49,13 +49,12 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
       expect(h).toContain('data-anker="kasten-auftrag.erkl.' + f + '"');
     }
   });
-  it("Wortlaut 250 (3) — l'interne Nr. est un texte libre, saisi au Baustellenkasten", () => {
+  it("Wortlaut 250 (3) — l'interne Nr. est un texte libre, saisi au Schicht-Detail", () => {
     expect(h).not.toContain("Wilfrid");
     const e = /data-anker="kasten-auftrag\.erkl\.interneNr"[\s\S]*?<\/span><\/span>/.exec(h);
     expect(e).not.toBeNull();
     expect(e[0]).toContain("freier Text");
-    expect(e[0]).toContain("Baustellenkasten");
-    expect(e[0], "plus de renvoi vers le Schicht-Detail").not.toContain("Schicht-Detail");
+    expect(e[0], "il dit où il se saisit").toContain("Schicht-Detail");
     expect(h).toMatch(/data-anker="kasten-auftrag\.kopf\.interneNr"[\s\S]*?value=""/);
   });
 });

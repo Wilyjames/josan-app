@@ -10736,6 +10736,36 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-wert{min-width:0;overflow-wrap:break-word}
 .bei-zeile .gf{flex:1 1 180px;min-width:0}
 .bei-zeile .inp{min-height:var(--tap)}
+/* 01.10.2026 · Wortlaut 293 — la ligne d'un jour du Kasten. Mesuré au
+   navigateur : chaque champ est enveloppé dans un .gf en display:block, qui
+   prenait TOUTE la largeur (672 px pour un champ de 110 px) ; heure, Kunde,
+   A-Nr. et numéros s'empilaient un par ligne. L'enveloppe suit désormais son
+   champ ; le Kunde prend la place qui reste ; sous 600 px une colonne. */
+.k2-dayh>.gf,.k2-rech>.gf{display:inline-flex;width:auto;flex:0 1 auto;min-width:0}
+.k2-dayh>.gf>.k2-in,.k2-rech>.gf>.k2-in{width:100%}
+.k2-dayh>.gf:has(>.k2-in.t){flex:0 0 132px}
+.k2-dayh>.gf:has(>.k2-in.s){flex:0 1 130px}
+.k2-dayh>.k2-in.grow,.k2-dayh>.gf:has(>.k2-in.grow),.k2-dayh>[data-anker="k2-kunde"]{flex:1 1 200px;min-width:160px}
+.k2-rech>.gf{flex:1 1 150px;max-width:230px}
+@media (max-width:600px){.k2-dayh>.gf,.k2-dayh>.gf:has(>.k2-in.t),.k2-dayh>.gf:has(>.k2-in.s),.k2-dayh>[data-anker="k2-kunde"],.k2-rech>.gf{flex:1 1 100%;max-width:none}.k2-dayh .k2-in{min-height:var(--tap)}}
+/* L'en-tête du Kasten garde le nom lisible : il passe à la ligne plutôt que
+   d'écraser le nom du chantier, et le choix Eigentum prend sa propre ligne
+   quand la place manque (mesuré à 800 px : le nom tombait à « Baustellen-Nan »). */
+.k2-head{flex-wrap:wrap;row-gap:var(--sp-2)}
+.k2-head>.k2-name-edit{flex:1 1 260px;min-width:0}
+.k2-eigentum{display:flex;flex:0 1 auto;min-width:0;order:2}
+@media (max-width:1100px){.k2-eigentum{flex:1 1 100%;order:10;padding-left:14px}}
+/* 01.10.2026 · Wortlaut 293 : le choix Eigentum, compact, dans l'en-tête du Kasten. */
+.bei-kompakt{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--sp-2);flex:0 1 auto}
+.bei-kompakt .bei-titel{font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.bei-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bd-soft);border:1px solid ${C.line}}
+.bei-seg-b{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.bei-seg-b:hover{background:var(--flaeche-hoch)}
+.bei-seg-b.on{background:linear-gradient(135deg,${C.primSoft},${C.prim});color:#12253D;box-shadow:var(--sh-1)}
+.bei-seg-b:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.bei-firma .bei-firma-f{min-height:36px;width:16ch}
+.bei-folge-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:430px){.bei-seg{width:100%}.bei-seg-b{flex:1 1 0;min-height:var(--tap)}.bei-firma,.bei-firma .bei-firma-f{width:100%}}
 /* 01.10.2026 · KastenAuftrag : Kunde, Vorlage et numéros du donneur d'ordre, au Kasten. */
 .kauf{min-width:0;flex:1 1 auto}
 .kauf>summary{cursor:pointer;list-style:none;min-height:var(--tap)}
@@ -10743,7 +10773,25 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-pfeil{margin-left:auto;color:var(--tx-muted);transition:transform .15s}
 .kauf:not([open]) .kauf-pfeil{transform:rotate(-90deg)}
 .kauf-b{margin-top:var(--sp-2)}
-.kauf-erkl{flex:1 1 100%}
+.kauf-eingebettet .kauf-b{margin-top:0}
+/* La grille : deux colonnes au bureau, l'étiquette au-dessus de la valeur. */
+.kauf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
+.kauf-feld{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px;border-radius:12px;background:var(--flaeche-hoch);border:1px solid var(--bd-soft);transition:border-color .15s,box-shadow .15s}
+.kauf-feld:focus-within{border-color:${C.prim};box-shadow:var(--ring)}
+.kauf-feld.breit{grid-column:1 / -1}
+.kauf-lbl{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tx-muted)}
+.kauf-wert{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.kauf-wert .gf,.kauf-wert>.inp{flex:1 1 100%;min-width:0}
+.kauf-wert .inp{min-height:var(--tap);width:100%}
+.kauf-plan{font-weight:700;color:var(--tx-body);overflow-wrap:anywhere}
+.kauf-leer{color:var(--tx-muted);font-size:var(--fs-sm)}
+.kauf-mini{font-size:var(--fs-xs);color:var(--tx-muted)}
+.kauf-kunde-f{flex:1 1 100%}
+/* L'explication derrière une ⓘ : infobulle au survol et au focus. */
+.kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
+.kauf-info:hover,.kauf-info:focus-visible{color:${C.primDeep};background:${C.primPale};outline:none}
+.kauf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 0;min-height:var(--tap)}}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}

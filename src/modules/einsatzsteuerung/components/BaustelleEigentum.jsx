@@ -60,49 +60,39 @@ export default function BaustelleEigentum({ eigentum = null, onChange, nurLesen 
     catch (err) { setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler")); }
   };
 
+  // 01.10.2026 · Wortlaut 293 — Wilfrid : « laisser le choix a l entete du
+  // baustellekaste » puis « la tu as surcharge l entete ». UNE LIGNE, dans
+  // l'en-tête du Kasten : le libellé, la pastille d'état, les trois choix, et
+  // la firme seulement pour une Fremdfirma. Ce que le choix entraîne
+  // (Personal, Material und Leistung) se lit dans l'infobulle de la pastille.
+  const folge = wert === EIGENTUM_WERT.UNBEKANNT ? ""
+    : tt("Personal, Material und Leistung") + ": "
+      + (wert === EIGENTUM_WERT.FREMD ? ((e && e.firma) || tt(WERT_TEXT.fremd)) : tt(WERT_TEXT.josan));
   return (
-    <div className="bei" data-anker="baustelle-eigentum">
-      <div className="bei-kopf">
-        <span className="bei-titel">{tt("Eigentum der Maßnahme")}</span>
-        <span className={"wchip " + (WERT_CHIP[wert] || "amber")} data-anker="baustelle-eigentum.stand">
-          {tt(WERT_TEXT[wert] || WERT_TEXT.unbekannt)}
-        </span>
-      </div>
-      {/* 01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout
-          doit aller chez josan ( personal , material , leistung usw..) si c est
-          une fremdfirma tout es pour la fremdfirma ». Un seul choix, ici ; le
-          Schicht-Detail n'a plus de menu à quatre lignes, et la phrase dit ce
-          que le choix entraîne. */}
-      <div className="hint">
-        {tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}
-      </div>
-      {wert !== EIGENTUM_WERT.UNBEKANNT && (
-        <div className="bei-zeile" data-anker="baustelle-eigentum.folge">
-          <span className="bei-label">{tt("Personal, Material und Leistung")}</span>
-          <span className={"wchip " + (WERT_CHIP[wert] || "amber")}>
-            {wert === EIGENTUM_WERT.FREMD
-              ? ((e && e.firma) || tt(WERT_TEXT.fremd))
-              : tt(WERT_TEXT.josan)}
-          </span>
-        </div>
-      )}
+    <div className="bei bei-kompakt" data-anker="baustelle-eigentum"
+      title={tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}>
+      <span className="bei-titel">{tt("Maßnahme")}</span>
+      <span title={folge || tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}
+        className={"wchip " + (WERT_CHIP[wert] || "amber")} data-anker="baustelle-eigentum.stand">{tt(WERT_TEXT[wert] || WERT_TEXT.unbekannt)}</span>
       {!lesen && (
-        <div className="bei-wahl" role="group" aria-label={tt("Eigentum der Maßnahme")}>
+        <div className="bei-seg" role="group" aria-label={tt("Eigentum der Maßnahme")}>
           {EIGENTUM_WERTE.map((w) => (
-            <button key={w} type="button" className={"chip-pick" + (wert === w ? " on" : "")}
+            <button key={w} type="button" className={"bei-seg-b" + (wert === w ? " on" : "")}
               aria-pressed={wert === w ? "true" : "false"} data-anker={"baustelle-eigentum.wahl." + w}
               onClick={() => setzen("massnahme", w)}>{tt(WERT_TEXT[w])}</button>
           ))}
         </div>
       )}
       {wert === EIGENTUM_WERT.FREMD && (
-        <div className="bei-zeile" data-anker="baustelle-eigentum.firma">
-          <span className="bei-label">{tt("Firma")}</span>
+        <span className="bei-firma" data-anker="baustelle-eigentum.firma">
           {lesen
             ? <span className="bei-wert">{(e && e.firma) || tt("noch einzutragen")}</span>
-            : <GeduldigesFeld className="inp" aria-label={tt("Firma")} placeholder={tt("noch einzutragen")}
+            : <GeduldigesFeld className="inp bei-firma-f" aria-label={tt("Firma")} placeholder={tt("Firma")}
               value={(e && e.firma) || ""} onCommit={(v) => setzen("firma", v)} />}
-        </div>
+        </span>
+      )}
+      {wert !== EIGENTUM_WERT.UNBEKANNT && (
+        <span className="bei-folge-sr" data-anker="baustelle-eigentum.folge">{folge}</span>
       )}
       {fehler && <div className="bei-fehler" role="alert" data-anker="baustelle-eigentum.fehler">{fehler}</div>}
     </div>

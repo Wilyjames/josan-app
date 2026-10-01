@@ -427,19 +427,25 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
   // 01.10.2026 · Wortlaut 293 — les champs du Kopf se saisissent au Kasten,
   // et leur explication les y a suivis (banc kasten-auftrag-01-10). Ici ils se
   // LISENT : chaque numéro est nommé, la valeur ou « zu ergänzen ».
-  it("chaque numéro du Kopf se lit, avec sa valeur ou « zu ergänzen »", () => {
-    for (const f of ["anr", "ort", "sapIh", "interneNr", "aar", "bahnstelle", "rahmenkostenstelle"]) {
-      expect(html).toContain('data-anker="nw-kopf-' + f + '"');
+  // 01.10.2026 · Wortlaut 293 — Wilfrid : « c est la bas que tu devais mettre
+  // les infos complementaires ». Les numéros du donneur d'ordre se SAISISSENT
+  // au Schicht-Detail (bloc `kasten-auftrag`, section `nw-kasten`), chacun avec
+  // son explication ; l'A-Nummer s'y saisit aussi et s'écrit dans le plan.
+  it("chaque numéro du Kopf se saisit ici, avec son explication", () => {
+    for (const f of ["ort", "sapIh", "interneNr", "aar", "bahnstelle", "rahmenkostenstelle"]) {
+      expect(html).toContain('data-anker="kasten-auftrag.kopf.' + f + '"');
+      expect(html).toContain('data-anker="kasten-auftrag.erkl.' + f + '"');
     }
-    expect(html).not.toMatch(/data-anker="nw-kopf-[a-zA-Z]+" value=/);
     expect(html, "plus aucun champ ne renvoie à Wilfrid").not.toContain("Wilfrid");
   });
 
-  it("l'A-Nummer du PLAN gagne sur celle saisie autrefois au Kopf", () => {
-    const h = rendre({ planAnr: "A-999" });
-    const z = /data-anker="nw-kopf-anr"[\s\S]*?<\/span>/.exec(h);
-    expect(z[0]).toContain("A-999");
-    expect(z[0]).not.toContain("A746331");
+  it("l'A-Nummer du PLAN se lit ; avec sa porte, elle se SAISIT et garde la valeur du plan", () => {
+    const lu = rendre({ planAnr: "A-999" });
+    const z = /data-anker="kasten-auftrag\.anr"[\s\S]*?data-anker="kasten-auftrag\.vorlage"/.exec(lu)[0];
+    expect(z).toContain("A-999");
+    expect(z).not.toContain("A746331");
+    const saisie = rendre({ planAnr: "A-999", onAnrAendern: () => {}, onNachweisAendern: () => {} });
+    expect(saisie).toMatch(/data-anker="kasten-auftrag\.anr"[\s\S]*?value="A-999"/);
   });
 
   it("la Personalnummer est en LECTURE, jamais en saisie", () => {
@@ -486,9 +492,17 @@ describe("⑨ Wortlaut 257 · le Kunde nomme son gabarit, et l'écran dit d'où 
 
   it("le Kunde du PLAN gagne sur celui rangé au Nachweis", () => {
     const h = rendre({ planKunde: "FSG GmbH" });
-    const k = /data-anker="nw-kunde"[\s\S]*?<\/div>/.exec(h);
+    const k = /data-anker="kasten-auftrag\.kunde"[\s\S]*?data-anker="kasten-auftrag\.anr"/.exec(h);
     expect(k[0]).toContain("FSG GmbH");
-    expect(k[0]).toContain("FSG");
+    expect(h, "et le gabarit suit le Kunde du plan").toContain('data-quelle="name"');
+  });
+
+  it("avec sa porte, le Kunde se CHOISIT : InfraGO, FWD, FSG ou Sonstiges", () => {
+    const h = rendre({ planKunde: "Con-Ing", onKundeAendern: () => {}, onNachweisAendern: () => {} });
+    for (const k of ["InfraGO", "FWD", "FSG", "sonstiges"]) expect(h).toContain('data-anker="kasten-auftrag.kunde.' + k + '"');
+    expect(h, "un nom sans gabarit est « Sonstiges », et il se lit dans son champ")
+      .toMatch(/data-anker="kasten-auftrag\.kunde\.sonstiges"[^>]*aria-pressed="true"|aria-pressed="true"[^>]*data-anker="kasten-auftrag\.kunde\.sonstiges"/);
+    expect(h).toContain('value="Con-Ing"');
   });
 
   it("l'aperçu lit le MÊME gabarit que l'en-tête : la ligne tombe sous ses propres titres", () => {
