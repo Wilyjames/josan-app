@@ -238,7 +238,10 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     // douce rougit toujours ici, et une règle du Postfach qui oublierait de
     // dire d'où elle vient rougit aussi.
     const lnRegeln = ENTSCHEIDUNG_REGELN.filter((r) => r.ziel === "ln");
-    expect(lnRegeln.filter((r) => r.herkunft !== "wortlaut-266").map((r) => r.regel).sort())
+    // Les deux du §7.3 se reconnaissent à ce que leur provenance NOMME
+    // `eskalationen` : `ln_fehlt` en porte deux (le radar du Postfach lui a
+    // ajouté une source plus précise), `ln_abgelehnt` une seule.
+    expect(lnRegeln.filter((r) => String(r.herkunft).includes("eskalationen")).map((r) => r.regel).sort())
       .toEqual(["ln_abgelehnt", "ln_fehlt"]);
     expect(lnRegeln.filter((r) => r.herkunft === "wortlaut-266")).toHaveLength(5);
     // 01.10.2026 · concept LN digital §3.2, §3.5 et §5 — LA TROISIÈME
