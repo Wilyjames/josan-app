@@ -57,7 +57,8 @@
 //    .fall.suche.<booking|airbnb>, .fall.suche.fiche, .fall.fahrt-grund,
 //    .fall.schritt, .fall.schritt.weiter, .fall.schritt.zurueck,
 //    .bilanz, .fall.bekannt, .fall.bekannt.uebernehmen, .fall.bilanz,
-//    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern
+//    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
+//    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -81,9 +82,13 @@ import {
   bestaetigerPruefen, bestaetigungStand, bestaetigungPatch,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
-import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from "../tankgeld.js";
+import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
-import { verbundSignal } from "../verbund.js";
+// WORTLAUT 322 — le signal d'un cas, UNE seule écriture pour l'écran et pour
+// le veilleur d'arrière-plan.
+import { signalFuerFall } from "../pruefung.js";
+// CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
+import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -182,6 +187,10 @@ export default function UnterkunftEntscheidung({
   akteur = "Verwaltung", geladen = true,
   mitarbeiterNamen = [], baustellenNamen = [],
   baustellenAdr = {}, tankAnfragen = null, weeks = [],
+  // CONCEPT §8 : juger si la maison choisie est encore disponible demande ses
+  // affectations. `null` ne vaut pas `[]` : sans elles, la réévaluation dit
+  // « non comparable » au lieu de « la maison a disparu ».
+  zuordnungen = null,
   kraftstoffWerte = null,
 }) {
   const [rueckblicke, setRueckblicke] = useState({});
@@ -249,32 +258,23 @@ export default function UnterkunftEntscheidung({
       // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
       // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
       // la première demande, et non après.
-      // 01.10.2026 — LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept
-      // §8). `nurMitfahrer` ferme la branche « distance × règle », qui
-      // suppose qu'il conduit ; ses propres demandes de Tank, elles, restent
-      // un fait sur lui et gardent la priorité.
-      const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
-      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln, nurMitfahrer });
-      const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
-        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
-        // 01.10.2026 — le lit d'un AUTRE chantier ne tait pas le signal : il
-        // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
-        unterkunftAndereBaustelle: f.andereUnterkunft || null,
-        kostenQuelle: kosten.quelle, regeln });
-      // 01.10.2026 — LE SÉJOUR ENTIER, quand il court sur plusieurs Baustellen
-      // proches (concept §8). Mesuré : deux et trois jours sur deux chantiers
-      // du même code postal n'atteignaient NI le seuil de repos (cinq jours)
-      // NI celui de l'urgence (400 € dans la semaine) ; vus d'un bloc, cinq
-      // jours et 500 €, exactement le cas que la Chefin a nommé. Les raisons
-      // du séjour s'AJOUTENT à celles du dossier et disent qu'elles parlent
-      // du séjour : deux dossiers affichant 500 € ne doivent pas se lire mille.
-      const vSig = verbundSignal({ verbund: f.verbund || null,
-        tankEuro: f.verbundTank == null ? null : f.verbundTank, regeln });
-      const signalMitVerbund = vSig.aktiv
-        ? { ...signal, aktiv: true, stark: signal.stark || vSig.stark,
-          familien: [...new Set([...(signal.familien || []), ...vSig.familien])],
-          gruende: [...(signal.gruende || []), ...vSig.gruende] }
-        : signal;
+      // ============================================================
+      //  WORTLAUT 322 — UN SEUL CALCUL DU SIGNAL, DEUX LECTEURS.
+      //
+      //  Ces vingt lignes (le carburant d'un passager, le lit d'un autre
+      //  chantier, le séjour sur plusieurs Baustellen proches, et depuis
+      //  aujourd'hui le repos trop court entre deux Schichten) vivaient ICI
+      //  seulement. En sortant la Prüfung du rendu, j'en avais écrit une
+      //  seconde copie dans `pruefung.js` pour le veilleur : deux calculs du
+      //  même fait, c'est à dire deux vérités qui divergent au premier
+      //  correctif. C'est exactement ce que je reproche au reste du dépôt,
+      //  et je l'avais fait en une heure.
+      //
+      //  L'écran appelle donc la MÊME fonction que le veilleur. Ce qui reste
+      //  à l'écran, c'est l'OFFRE : elle se saisit, donc elle n'existe pas
+      //  pour un veilleur, et elle entre plus bas dans `angebot`.
+      // ============================================================
+      const { kosten, signal: signalMitVerbund } = signalFuerFall({ fall: f, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal: signalMitVerbund,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
@@ -296,7 +296,7 @@ export default function UnterkunftEntscheidung({
       // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
-      const tank = kosten.proTag != null ? signal.vergleich : null;
+      const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
       return { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
@@ -1031,6 +1031,59 @@ export default function UnterkunftEntscheidung({
                     {eintrag.gebucht == null ? tt("Buchung: unbekannt")
                       : tt(eintrag.gebucht ? "Buchung: erfolgt" : "Buchung: nicht erfolgt")}
                   </span>
+                  {/* ============================================================
+                      CONCEPT §8 — LA RÉÉVALUATION CIBLÉE, AVEC SON HISTORIQUE.
+
+                      « Une demande conforme au budget ne relance pas tout le
+                      dossier. Une modification importante entraîne une
+                      réévaluation ciblée avec historique. »
+
+                      Ce bloc n'apparaît QUE si quelque chose a changé depuis
+                      le choix : un dossier dont les prémisses tiennent reste
+                      muet, et un Tank dans le budget ne le réveille pas.
+
+                      Il ne décide rien : il dit ce qui a changé, et rappelle
+                      sur quoi la décision avait été prise. Rouvrir reste un
+                      geste d'homme (le chemin de retour existe déjà :
+                      « zurücknehmen », avec son motif obligatoire).
+                      ============================================================ */}
+                  {(() => {
+                    const nb = neubewertung({ entscheidung: eintrag, fall: d,
+                      unterkuenfte, zuordnungen, anfragen: tankAnfragen, weeks,
+                      heute: heuteIso() });
+                    if (!nb || !nb.faellig) return null;
+                    return (
+                      <div className="uke-neubewertung" data-anker="unterkunft-entscheidung.fall.neubewertung">
+                        <span className="wchip amber">{tt("Neu bewerten")}</span>
+                        <ul className="uke-motiv">
+                          {nb.aenderungen.map((a) => (
+                            <li key={a.art}>{tt(a.text)}
+                              {a.vorher != null && <span className="fns">{" "}
+                                {a.vorher} → {a.nachher == null ? tt("weg") : a.nachher}</span>}</li>
+                          ))}
+                        </ul>
+                        {/* L'HISTORIQUE : sur quoi la décision avait été prise.
+                            Sans lui, « réévaluer » voudrait dire « recommencer à
+                            zéro », et le travail de celui qui avait décidé
+                            serait perdu. */}
+                        <span className="hint" data-anker="unterkunft-entscheidung.fall.neubewertung.historie">
+                          {`${tt("Entschieden am")} ${nb.historie.entschiedenAm}`}
+                          {nb.historie.entschiedenVon ? ` ${tt("von")} ${nb.historie.entschiedenVon}` : ""}
+                          {` · ${nb.historie.von} → ${nb.historie.bis || tt("offen")}`}
+                          {nb.historie.budgetEuro != null ? ` · ${tt("Budget")} ${euro(nb.historie.budgetEuro)}` : ""}
+                        </span>
+                        {/* CE QUI NE SE COMPARE PAS SE DIT AUSSI : une prémisse
+                            que la décision n'avait pas gardée, ou une source non
+                            lue, ne rouvre rien — et ne disparaît pas non plus. */}
+                        {nb.nichtVergleichbar.length > 0 && (
+                          <span className="hint" data-anker="unterkunft-entscheidung.fall.neubewertung.ungeprueft">
+                            {`${tt("Nicht vergleichbar")}: `}
+                            {nb.nichtVergleichbar.map((n) => `${tt(n.text)} (${tt(n.warum)})`).join(" · ")}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {clean(eintrag.wahl) === "unterkunft" && (
                     <div className="uke-schritte" data-anker="unterkunft-entscheidung.fall.schritt">
                       {UNTERKUNFT_SCHRITTE.map((st, i) => (

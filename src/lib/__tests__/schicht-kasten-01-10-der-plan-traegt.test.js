@@ -85,7 +85,14 @@ describe("la liste imprimée : le plan d'abord, l'ancienne saisie ensuite", () =
     expect(vorschauStatusAmTag(l[0], "2026-09-08")).toBe("Abbau");
     expect(nachweisNormalisieren(planStatusSetzen(nw, "sh2", "2026-09-08", "")), "retiré, rien ne reste").toBeNull();
     expect(() => planStatusSetzen(null, "sh2", "kein-datum", "Abbau")).toThrow();
-    expect(() => planStatusSetzen(null, "sh2", "2026-09-08", "Irgendwas")).toThrow();
+    // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir
+    // ajouter nous meme les statuts que nous voulons..pas seulement choisir
+    // parmis une liste predefinie ». « Irgendwas » n est donc plus refuse :
+    // c est un statut que la maison ecrit, et il se pose.
+    expect(nachweisNormalisieren(planStatusSetzen(nw, "sh2", "2026-09-08", "Irgendwas")).planStatus["sh2"])
+      .toEqual({ "2026-09-08": "Irgendwas" });
+    // ce qui reste refuse, c est un statut que PERSONNE n a ecrit
+    expect(() => planStatusSetzen(null, "sh2", "2026-09-08", "   ")).toThrow();
   });
 });
 

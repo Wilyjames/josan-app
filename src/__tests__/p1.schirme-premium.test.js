@@ -869,7 +869,13 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
   it("la section Kombinationen porte bien sa table, ses codes et son bouton de suppression", () => {
     const i = APP.indexOf("KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR");
     expect(i).toBeGreaterThan(-1);
-    const bloc = APP.slice(i, i + 5200);
+    // 01.10.2026 · Wortlaut 331 : la section se borne par la section SUIVANTE,
+    // plus par un nombre de signes. La fenêtre de 5 200 signes a rougi le jour
+    // où la case « Aktiv » a reçu son étiquette et trois lignes de commentaire :
+    // un banc pince un FAIT, jamais une position.
+    const fin = APP.indexOf("KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT", i);
+    expect(fin, "la section suivante sert de borne : son titre a disparu").toBeGreaterThan(i);
+    const bloc = APP.slice(i, fin);
     expect(bloc).toContain('className="inp cell mat-mg"');
     expect(bloc).toContain('className="edp-del"');
     expect(bloc).toContain('type="checkbox"');

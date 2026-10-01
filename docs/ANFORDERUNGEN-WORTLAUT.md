@@ -7113,3 +7113,168 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    démonstration après 17 h ; la porte du Mitarbeiter pour signaler un écart ;
    la suite du Josan-Assistent (briefing, Aufträge, questions par profil,
    veilles) ; puis la chaîne, la bascule et le rejeu des sondes.]
+
+« le planningsassistant nest pas optimiser et moderne...u dois l enmener ds une nouvelle dimension a moins que tes corection sur le plannungsassistantnont po encore ete deployer »
+
+[→ (332) LE PLANUNGSASSISTENT PASSE DANS UNE NOUVELLE DIMENSION. Reçu le
+   01.10.2026 à 22h13. Deux faits d'abord : les corrections de la clause 306
+   (six choix en phrases de métier, la phrase sous la commande, le réglage
+   fin derrière son bouton) NE SONT PAS déployées, Wilfrid regarde encore
+   l'ancien écran ; et ces corrections sont une commande plus claire, pas une
+   autre dimension. Le concept version 2 est écrit
+   (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) : l'assistant propose un PLAN et
+   non une liste, dans un seul panneau à trois onglets (Zu tun, Vorschlag,
+   Einstellungen), avec la raison de chaque proposition en phrases, les
+   conflits réparés sur place, deux variantes comparées, les adresses
+   manquantes en file de travail, et l'entrée par le Josan-Assistent. Il
+   attend l'accord de Wilfrid avant exécution (Wortlaut 274).]
+
+« nn c est top »
+
+[→ (333) LE CONCEPT VERSION 2 DU PLANUNGSASSISTENT EST ACCEPTÉ, SANS
+   CHANGEMENT. Reçu le 01.10.2026 au soir, en réponse à « dites-moi si le
+   concept vous convient ou ce qu'il faut y changer ». Lu comme : non, rien
+   à changer, c'est très bien. Le concept
+   (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) devient un ordre de travail ; les
+   lots A à D d'abord (le panneau unique, « Zu tun », « Woche vorschlagen »
+   en brouillon, les raisons en phrases).]
+
+« tu doisabsolument rendre le seitenabdeckung a 100% de vert »
+
+[→ (334) LA SEITENABDECKUNG REND 100 % DE VERT, ABSOLUMENT. Reçu le 01.10.2026
+   à 22h58, après la bascule de 22h55. L'état de départ, lu dans
+   src/diagnose/seiten-abdeckung.json : 632 fonctions, 470 PASS, 129 FAIL ou
+   bloquées, 33 jamais jouées (74,4 %). L'ordre vaut pour les 632 : chaque
+   rouge se corrige ou se rejoue, chaque « bloqué » reçoit la donnée ou la
+   porte qui lui manque, et aucune ligne ne devient verte sans avoir été
+   jouée à l'écran sur le staging.]
+
+« corrirge egalement le serveur stmp pour l envoie des mails en production »
+
+[→ (335) LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS
+   PARTENT. Reçu le 01.10.2026 à 23h06. La fenêtre 1 lit d'abord ce qui est
+   réglé (le réglage d'envoi de l'authentification Supabase de la
+   production, les journaux d'envoi), nomme la cause, et prépare la
+   correction. Deux limites : un mot de passe SMTP ne se saisit jamais par la
+   fenêtre, et un réglage de la production se pose par la main de Wilfrid.]
+
+« non je n ai pas acces a ces domaine la »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h17. Wilfrid n'a pas accès aux
+   domaines que la fenêtre 1 a nommés. L'expéditeur réglé dans les deux mondes
+   (« info@josyan.net », boîte et DNS chez Strato) vit donc sur un domaine
+   que JOSAN ne tient pas : personne de la maison ne peut y poser SPF, DKIM
+   ni DMARC, ni en changer le mot de passe. La correction n'est plus « réparer
+   ce domaine » mais « envoyer depuis une adresse que Wilfrid tient ». La
+   fenêtre 1 cherche laquelle, par ce qui se lit sans compte.]
+
+« sii j ai acces »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h18. Wilfrid se corrige : il A
+   accès. La note précédente (« un domaine que JOSAN ne tient pas ») est
+   donc retirée. Les trois enregistrements se posent par lui chez
+   l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
+   dès qu'il le dit.]
+
+« je suis connecter sur strato dans le browser interne ..fait toi meme les einstellung qu il faut »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h22. Wilfrid est connecté à son
+   espace Strato dans le navigateur intégré et demande à la fenêtre 1 de
+   poser elle-même les réglages. Le périmètre est celui déjà nommé, et rien
+   de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
+   activé, un enregistrement DMARC en « p=none ». Aucun mot de passe n'est
+   saisi par la fenêtre ; aucun autre réglage du compte n'est touché.]
+
+« ok c est payer » ; « c tjrs rouge..laissons tomber.. » ; « on va travailler sur  le serveur des mail une autres fois »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h33 : LE SERVEUR DES COURRIELS
+   EST REMIS À UNE AUTRE FOIS. État laissé, pour la reprise : l'envoi passe
+   par Strato (smtp.strato.de, expéditeur info@josyan.net) dans les deux
+   mondes ; le paquet Strato « Business Event Manufaktur » (n° 7344578), qui
+   porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
+   l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
+   ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
+
+« est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
+
+[→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
+   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h32. Aujourd'hui les
+   deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
+   (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
+   de Wilfrid lui-même, rempli à ses emplacements, comme les
+   Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
+   sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
+   place d'un humain.]
+
+« les leistungsnachweis font la meme chose...il nutilise pas le vorlage officiel..ca doit etre corriger »
+
+[→ (337) LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le
+   01.10.2026 à 23h37. La clause 336 disait, à tort, que les
+   Leistungsnachweise étaient « déjà » remplis sur leur Vorlage : c'était
+   faux, l'application les REDESSINE elle aussi. Wilfrid le constate et
+   l'ordonne : comme la Checkliste et la Kontrolle, le Leistungsnachweis
+   sort sur le fichier officiel lui-même, rempli à ses emplacements.]
+
+« voici le formulaire vierge pour fwd et fsg C:\Users\wilfr\josan-app\.claude\worktrees\elated-booth-70bb23\docs\AUTOPILOT\V10\VORLAGEN\leer\Vorlage_LNW_FWD_LEER.pdf »
+
+[→ suite de la clause 337, le 01.10.2026 à 23h43. Wilfrid désigne le
+   formulaire vierge du FWD et du FSG : c'est sur ce fichier que le
+   Leistungsnachweis s'écrit. Mesuré : il est identique, octet pour octet,
+   au LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf déjà rangé au
+   dépôt. Le vierge de l'InfraGO est en cours de fabrication dans le même
+   dossier, par la fenêtre 4.]
+
+« voici pour infrago » (avec le fichier C:\Users\wilfr\Downloads\ln_infrago.pdf) ; puis : « pour remplir rappel toi de tout les regles de remplissage avec les numero...et tout les anforderung quil faut respecter...pour les 3 type »
+
+[→ suite de la clause 337, le 01.10.2026. Wilfrid remet le formulaire vierge
+   de l'InfraGO (ln_infrago.pdf) et rappelle la règle : le remplissage sur
+   l'original respecte TOUTES les règles déjà posées pour les trois types
+   (InfraGO, FWD, FSG), repère par repère : les numéros 1 à 13 des trois
+   Vorlagen de la clause 314, la Sakra en tête, la ligne vide après chaque
+   jour, un jour jamais coupé, dix lignes par feuille, le matériel et la
+   remarque sur la seule ligne de la Sakra, les colonnes du bureau vides, la
+   Leistungsnachweis-Nr. vide, le Bauüberwacher au repère 12. Changer de
+   papier ne change aucune règle.]
+
+« rappel toi egalement pour la signature du leistungsnachweis ..etc » ; « une fenetre t a poser une question repond »
+
+[→ suite de la clause 337, le 01.10.2026. Le remplissage sur l'original
+   garde aussi TOUTES les règles de signature du Leistungsnachweis : on signe
+   dans l'app et toujours aussi sur le papier (260) ; le Bauüberwacher signe
+   au repère 12, sur l'appareil de la Sakra, quel que soit le type (263 ④) ;
+   la Sakra signe « Sachlich richtig durch SAKRA » sur l'InfraGO, et la case
+   « Firma und Name des SAKRA in Blockschrift » ne s'écrit qu'après sa
+   signature (263 ⑤) ; le supérieur signe « Firmenintern geprüft » sur le FWD
+   et le FSG ; chaque Mitarbeiter signe sa ligne à la main ; aucune
+   organisation déduite pour le client ; jamais une signature fabriquée.
+   Et l'ordre de répondre à la fenêtre qui attend.]
+
+« attention sur le tel le plannungsassistant vient apres le planning ca doit rester en haut comme avant... »
+
+[→ (338) AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING,
+   COMME AVANT. Reçu le 02.10.2026. Constat de Wilfrid sur son téléphone :
+   depuis la refonte (clauses 332 et 333), le Planungsassistent s'affiche
+   APRÈS le planning. Sa place est en tête de l'écran, là où il était.]
+
+« du moins sur le telephone c est en bas..dan la version que j ai »
+
+[→ suite de la clause 338, le 02.10.2026 : sur le téléphone, dans la version
+   que Wilfrid a sous les yeux (celle de la bascule 2), le Planungsassistent
+   est EN BAS de l'écran. Il doit être en haut.]
+
+« pour la signature se faitelle sur l espace ou il yavais le 12?  le sakra signe il aussi? sur son type? peut on signer a la main directement? as tu respecter toutes les consigne des concepts pour les leistungsnachweis et cheklist et control..meme pour la signature? » ; « ya il tout les ecrans? »
+
+[→ suite de la clause 337, le 02.10.2026 : cinq questions de Wilfrid sur le
+   remplissage des originaux. La signature du Bauüberwacher tombe-t-elle à
+   l'emplacement du repère 12 ; la Sakra signe-t-elle aussi, sur son type ;
+   peut-on signer à la main directement ; toutes les consignes des concepts
+   (Leistungsnachweis, Checkliste, Kontrolle, signature comprise) sont-elles
+   tenues ; tous les écrans y sont-ils. La réponse se donne par ce qui a été
+   mesuré, et dit ce qui ne l'a pas été.]
+
+« InfraGO, date résiduelle. Votre vierge porte « Datum, Unterschrift: 112.03.2026 » efface cela toi mm fait attention aux lignes »
+
+[→ suite de la clause 337, le 02.10.2026 : Wilfrid ordonne à la fenêtre 1
+   d'EFFACER elle-même la date résiduelle « 112.03.2026 » du formulaire
+   vierge InfraGO, sans abîmer les traits du formulaire. Elle se retire donc
+   du fichier vierge lui-même, et non par un cache posé à chaque sortie.]

@@ -598,7 +598,17 @@ describe("CHAÎNE · Wortlaut 263 ⑤ — le vrai moteur PDF écrit la Blockschr
     // quoi. Ce qui se mesure ici, c'est la CASE : sa firme, et le nom SOUS elle.
     const avant = await lies(dok);
     expect(zaehle(avant, "Berta Muster"), "les deux jours de la table, rien de plus").toBe(2);
-    expect(avant, "avant la signature, la case Blockschrift est vide").not.toContain("Josan GmbH");
+    // 02.10.2026 · Wortlaut 337 — la pièce sort sur le FORMULAIRE OFFICIEL de
+    // l'InfraGO, qui imprime lui-même « Josan GmbH » deux fois : dans son
+    // en-tête, et dans la case du SAKRA. La firme n'est donc plus une
+    // écriture de la maison. Ce qui se mesure, c'est ce que la maison AJOUTE :
+    // rien avant la signature, le nom de la Sakra après.
+    const { dokumentPdfAusgabe } = await import("../dokument/pdf.js");
+    const posee = async (d) => (await dokumentPdfAusgabe(gabarit, d)).protokoll.geschrieben
+      .filter((g) => g.ort.startsWith("unterschrift."));
+    const firme = zaehle(avant, "Josan GmbH");
+    expect(firme, "l'en-tête et la case du SAKRA, imprimés par le formulaire").toBe(2);
+    expect(await posee(dok), "avant la signature, rien n'est écrit dans les cases de signature").toEqual([]);
     const r = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     const plan = await messeDokumentPdf(gabarit, r.dokument);
@@ -606,12 +616,18 @@ describe("CHAÎNE · Wortlaut 263 ⑤ — le vrai moteur PDF écrit la Blockschr
     const text = await lies(r.dokument);
     // Deux occurrences de plus, et deux seulement : la ligne de la signature
     // (« nom · date ») et la case Blockschrift.
-    expect(zaehle(text, "Berta Muster")).toBe(4);
-    expect(zaehle(text, "Josan GmbH")).toBe(1);
-    // ET LA PLACE, pas seulement la présence : entre la firme et le libellé de
-    // la case, c'est bien le nom de la Sakra qui est écrit.
-    const kasten = text.slice(text.indexOf("Josan GmbH"), text.indexOf("Firma und Name des SAKRA in Blockschrift"));
-    expect(kasten, "la firme et le nom vivent DANS la case du SAKRA").toContain("Berta Muster");
+    // Une occurrence de plus, et une seule : le nom en lettres, dans la case
+    // Blockschrift. La firme, elle, ne bouge pas : le formulaire la portait.
+    expect(zaehle(text, "Berta Muster")).toBe(3);
+    expect(zaehle(text, "Josan GmbH")).toBe(firme);
+    // ET LA PLACE, pas seulement la présence : le nom est écrit DANS la case
+    // du SAKRA, avec le trait et l'heure du geste dans la même case.
+    const cases = Object.fromEntries((await posee(r.dokument)).map((g) => [g.ort, g.text]));
+    expect(cases["unterschrift.sakra.name"], "le nom que la signature porte").toBe("Berta Muster");
+    expect(cases["unterschrift.sakra.bild"]).toBe("(Unterschrift)");
+    expect(cases["unterschrift.sakra.datum"]).toMatch(/^\d{2}\.\d{2}\.\d{4}, \d{2}:\d{2}$/);
+    expect(Object.keys(cases).filter((k) => k.startsWith("unterschrift.auftraggeber")),
+      "la case du client reste vide").toEqual([]);
     // La zone du Bauüberwacher, elle, reste vide : rien n'est fabriqué.
     expect(text).not.toContain(KUNDE_NAME);
     expect(text, "la case du client reste un libellé nu").toContain("Firma und Name des Auftraggebers in Blockschrift");

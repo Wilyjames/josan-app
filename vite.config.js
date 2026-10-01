@@ -1,5 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
+
+// La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
+const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -16,7 +20,12 @@ export default defineConfig({
   //  part du seul `index.html` de la racine.
   // ----------------------------------------------------------------
   server: {
-    watch: { ignored: ['**/.claude/**', '**/_staging-prod-mirror-*/**', '**/.codex_*/**', '**/dist/**', '**/docs/**'] },
+    // Les motifs partent de la RACINE SERVIE, jamais de « ** » : une fenêtre qui
+    // travaille dans `.claude/worktrees/<x>` sert son propre arbre, dont le
+    // chemin CONTIENT `.claude`. Avec `**/.claude/**`, son serveur ne voyait
+    // plus aucune de ses propres écritures (constat du 01.10 au soir : six
+    // règles commitées absentes de la feuille servie).
+    watch: { ignored: ['.claude', '_staging-prod-mirror-*', '.codex_*', 'dist', 'docs'].map((d) => `${RACINE}/${d}/**`) },
   },
   optimizeDeps: { entries: ['index.html'] },
 
@@ -107,7 +116,7 @@ export default defineConfig({
     // `uebersetzungenLaden(langue)` ; ici elles sont posées d'avance, par la
     // MÊME fonction et dans le MÊME ordre, pour que les quarante-huit bancs qui
     // appellent `ttFor("fr", …)` mesurent ce que l'écran affiche vraiment.
-    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs"],
+    setupFiles: ["./src/__tests__/setup-uebersetzungen.mjs", "./src/__tests__/setup-vorlagen.mjs"],
     // 10.09.2026 (VT10F) : les COPIES de dépôt posées à la racine
     // (_staging-prod-mirror-*, .codex_*) portent leurs propres bancs, sur du
     // code périmé — la suite les rejouait (12 rouges fantômes, temps doublé).

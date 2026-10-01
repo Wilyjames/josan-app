@@ -65,7 +65,9 @@ const kw40 = {
   blocks: [
     kasten("k40a", "U310 Baustelle Muster A", KUNDE, "A-U310-1", {
       3: { uhrzeit: "08:00-16:00", pers: [A, B] },
-      4: { uhrzeit: "08:00-16:00", pers: [A, B] },
+      // Vendredi : un troisième poste OUVERT (une fonction, aucun nom), pour que
+      // « Woche vorschlagen » du Planungsassistent ait quelque chose à proposer.
+      4: { uhrzeit: "08:00-16:00", pers: [A, B, ["", "150 SA", ""]] },
     }),
     kasten("k40b", "U310 Baustelle Beispiel B", KUNDE, "A-U310-2", {
       4: { uhrzeit: "22:00-06:00", pers: [B] },

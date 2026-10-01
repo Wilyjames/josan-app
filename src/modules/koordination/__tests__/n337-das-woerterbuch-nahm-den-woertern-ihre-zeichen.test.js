@@ -118,6 +118,26 @@ const sansSignes = (s) =>
 const motsDe = (s) =>
   String(s).split(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]+/).filter((w) => w.length >= 4);
 
+// 01.10.2026 . QM3 — LES MOTS NUS QUI SONT DE VRAIS MOTS, NOMMES UN PAR UN.
+//
+//  Cette digue compte des SOUPCONS, et le soupcon naît d'une comparaison : un
+//  mot nu ne devient suspect que le jour ou son jumeau accentue entre au
+//  dictionnaire. Le 01.10, une seule traduction neuve — « Controles ciblés,
+//  couverture, répétitions, efficacité… » — a fait basculer CINQ entrees
+//  anciennes et JUSTES du bon cote au mauvais, sans qu'une lettre y change :
+//  « Heures cibles (contrat) », « Heures cibles du mois », « Heures
+//  cibles/semaine »… « Cibles » est le pluriel de « cible », ce n'est pas
+//  « ciblés » ampute de son accent.
+//
+//  ON NOMME DONC LE MOT, AVEC SA RAISON, AU LIEU DE RELEVER LE PLAFOND. Un
+//  plafond releve perd ses dents sur TOUT le dictionnaire ; un mot nomme n'en
+//  perd que sur lui-meme, et la ligne dit pourquoi. Toute entree ajoutee ici
+//  doit porter son motif ecrit, comme partout ailleurs dans ce depot.
+const MOTS_LEGITIMES = {
+  // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
+  fr: new Set(["cibles"]),
+};
+
 /** Valeurs dont un mot existe accentue dans la MEME langue et qui n'apparait
  *  jamais nu dans une valeur correctement accentuee : signature d'une saisie
  *  ou les signes ont ete retires en bloc. */
@@ -137,8 +157,10 @@ function candidatsSansSignes(langue) {
   const out = [];
   for (const [cle, val] of entrees) {
     if (DIAC.test(val)) continue;
+    const nommes = MOTS_LEGITIMES[langue] || new Set();
     const casses = motsDe(val).filter((w) => {
       const nu = w.toLowerCase();
+      if (nommes.has(nu)) return false;
       const ref = accentue.get(nu);
       return ref && ref.toLowerCase() !== nu && !nuLegitime.has(nu);
     });

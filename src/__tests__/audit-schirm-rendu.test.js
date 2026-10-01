@@ -366,7 +366,13 @@ for (const [modul, pfade] of Object.entries(PAR_MODUL)) {
   describe("AUDIT · rendu hors ligne — " + modul, () => {
     for (const pfad of pfade) {
       const nom = nomDe(pfad);
-      it(nom + " se peint sans poison", async () => {
+      // 01.10.2026 . QM3 — LE DELAI PAR DEFAUT ETAIT UN PARI SUR UNE MACHINE
+      //  CALME. Ce fichier peint cent quarante-quatre ecrans ; seul, il met
+      //  vingt-deux secondes, et dans la suite entiere quatre-vingt-quatre.
+      //  Un ecran a donc depasse les vingt secondes par defaut et le banc a
+      //  rougi sur la CHARGE de l atelier, pas sur un ecran empoisonne. Le
+      //  delai suit ce que ce banc mesure vraiment : un rendu, pas une vitesse.
+      it(nom + " se peint sans poison", { timeout: 60000 }, async () => {
         const r = await rendre(pfad);
         if (r.art === "import") {
           expect(SANS_IMPORT.has(nom), nom + " : import impossible — " + r.detail).toBe(true);

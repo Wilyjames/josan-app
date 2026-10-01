@@ -64,7 +64,7 @@ import {
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
-import { dokumentPdfDatenUrl, messeDokumentPdf, normGabarit } from "./pdf.js";
+import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen } from "./teilen.js";
 import {
   zonenVon, papierPflichten,
@@ -222,8 +222,12 @@ const dokumentSpur = (aktion, dok, extra, wer = null) => {
  *  fiche : c'est l'appelant qui range, une fois.
  */
 async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
-  const gemessen = plan || await messeDokumentPdf(gabarit, dok);
-  const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan: gemessen });
+  const mass = plan || await messeDokumentPdf(gabarit, dok);
+  // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
+  // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
+  // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
+  const { datei, seiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
+  const gemessen = { ...mass, seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
   const empreinte = await sha256VonDatenUrl(datei && datei.data);

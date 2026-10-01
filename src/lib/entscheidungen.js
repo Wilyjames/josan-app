@@ -177,6 +177,14 @@ export function quelleLesen(v) {
  *  vérifie qu'elle dit la même chose que l'originale. */
 export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   chefin: "berichte", master: "berichte", teamleiter: "koord",
+  // 01.10.2026 · QM3 — LE QUALITÄTSMANAGER N EST PAS ICI, ET C EST UN MANQUE
+  // QUI SE DIT. Son espace des audits (§8 du concept, Aufgabe 6) porte le
+  // rapport critique, mais il n a ni `berichte` ni `koord`, et le registre des
+  // écrans ne contient AUCUNE ancre de lecture d un rapport ailleurs. Lui
+  // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
+  // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
+  // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
+  // d un écran de lecture pour lui est une décision de Wilfrid.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -190,7 +198,39 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
 export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
   master: "dokumente", chefin: "dokumente", verwaltung: "dokumente",
   teamleiter: "plan", einsatzleiter: "plan",
+  // 01.10.2026 · QM3 — le Qualitätsmanager suit la même logique que le
+  // Teamleiter : il n a pas les pièces, il a les vacations que l échéance
+  // empêche. Son espace « Qualifikationen und Entwicklung » restait vide sans
+  // cette ligne, alors que le §8 du concept le lui donne.
+  qm: "plan",
 });
+
+/** 01.10.2026 · QM3 (fenêtre 5, ordre de Wilfrid « corrige tt ») — LES SIX
+ *  FAITS DU QUALITÄTSMANAGER QUI N ARRIVAIENT NULLE PART.
+ *
+ *  MESURE. Le §8 du concept donne au Qualitätsmanager six espaces. Deux
+ *  d entre eux, « Baustellenkontrollen » (Aufgabe 3) et « Qualifikationen und
+ *  Entwicklung » (Aufgabe 2), ne recevaient AUCUN fait : leurs quatre règles
+ *  arrivent sur la vue `dokumente`, que la matrice ne lui donne pas, et la
+ *  file retire ce qu un profil ne peut pas atteindre. Deux autres faits lui
+ *  manquaient de la même façon : le rapport critique (`berichte`) et la
+ *  Schicht non confirmée (`unbest`).
+ *
+ *  CE QU ON NE FAIT PAS, ET POURQUOI. On ne lui ouvre pas `dokumente`,
+ *  `berichte` ni `unbest`. Ouvrir une vue, c est donner tout l écran, dont les
+ *  pièces du personnel ; le besoin, lui, porte sur SIX FAITS. La maison a déjà
+ *  le bon outil pour cela, et deux règles s en servent : le fait garde son
+ *  identifiant et change d ADRESSE selon le lecteur.
+ *
+ *  OÙ ILS ARRIVENT, ET POURQUOI LÀ. Les trois règles de qualification et la
+ *  Schicht non confirmée arrivent sur `plan`, là où vivent les vacations que le
+ *  manque empêche — c est exactement le choix déjà fait pour le Teamleiter et
+ *  l Einsatzleiter (`VORSCHAU_ZIEL_JE_PROFIL`). Le contrôle inachevé et le
+ *  rapport critique arrivent sur `entscheidungen`, la file unique : c est le
+ *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
+ *  (clause 287). */
+export const QM_ZIEL = Object.freeze({ qm: "plan" });
+export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
   // ——— les huit sortes reprises d'`eskalationen` ———
@@ -234,7 +274,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "schicht_unbestaetigt", herkunft: "eskalationen+lücke",
     quellen: ["schichtUnbestaetigt", "bestaetigungOffen"],
     schwere: "orange", ic: "🕒", impakt: "termin", schicht: "plan",
-    ziel: "unbest", besitzer: "einsatzleiter",
+    ziel: "unbest", zielJeProfil: QM_ZIEL, besitzer: "einsatzleiter",
     text: "Schicht nicht bestätigt",
     ursache: "Die geplante Schicht wurde vom Mitarbeiter noch nicht bestätigt.",
   },
@@ -258,7 +298,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -290,7 +330,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     // n'énumère que trois impacts — « sécurité ou financier, retard » — et
     // ouvrir ici un quatrième mot serait un jugement que personne n'a posé.
     schwere: "orange", ic: "🔍", impakt: "termin", schicht: "beleg",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL_FILE, besitzer: "verwaltung",
     text: "Kontrolle zu vervollständigen",
     ursache: "Eine begonnene Kontrolle ist nicht abgeschlossen.",
   },
@@ -502,7 +542,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
@@ -623,9 +663,20 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  fois ; ces deux règles portent l'ÉTAT, tant qu'il dure. Un même écart ne
   //  fait pas deux tâches : la cloche et la file ne disent pas la même chose.
   //
-  //  LE PROPRIÉTAIRE est le Teamleiter, l'un des trois profils que la matrice
-  //  nomme pour le domaine `nichtkonformitaet` ; ce n'est pas une seconde
-  //  liste, c'est la même.
+  //  LE PROPRIÉTAIRE EST LE QUALITÄTSMANAGEMENT depuis le 01.10 (QM3), et
+  //  c'est la clause 287 qui le veut : « Les règles neuves portent
+  //  besitzer: "qm" (…) Sa file s'ouvre par défaut sur "Meine". » Elle y voyait
+  //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
+  //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
+  //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
+  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
+  //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
+  //  correction a AGI est son travail, pas celui de qui l'a déclarée.
+  //  CE QUE LE TEAMLEITER NE PERD PAS, et il faut le dire : les deux faits
+  //  restent dans ses vues, donc dans sa file et dans son Kompass, et la
+  //  cloche continue de lui parvenir. Seul « Meine » change de main, c'est-à-
+  //  dire la question « qui doit regarder le premier ».
   //
   //  LA CIBLE, ET POURQUOI ELLE A CHANGÉ (01.10.2026 · QM2). Elle était le
   //  Postfach, « qui porte déjà la section Audit-Probe de l'AKTE » : c'était
@@ -642,7 +693,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "nk_wirksamkeit_offen", herkunft: "konzept-db-r13",
     quellen: ["nkWirksamkeitOffen"],
     schwere: "rot", ic: "🔎", impakt: "sicherheit", schicht: "befund",
-    ziel: "abweichungen", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "qm",
     text: "Korrektur gemeldet — Wirksamkeit prüfen",
     ursache: "Für einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand geprüft.",
   },
@@ -650,7 +701,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "nk_frist_ueberschritten", herkunft: "konzept-db-r13",
     quellen: ["nkFristUeberschritten"],
     schwere: "orange", ic: "⏰", impakt: "termin", schicht: "befund",
-    ziel: "abweichungen", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "qm",
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
   },

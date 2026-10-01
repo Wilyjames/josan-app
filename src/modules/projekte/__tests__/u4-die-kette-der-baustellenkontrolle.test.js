@@ -242,16 +242,25 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
     const lu = await pdfLesen(bytes);
     const platte = plat(lu.text);
 
-    // Les sept « Bemerkung: » sont là, et chacun sort « zu ergänzen ».
+    // 02.10.2026 · Wortlaut 336 — la feuille est l'ORIGINAL de Wilfrid. Il
+    // imprime six « Bemerkung: » (sections 2, 3, 4, 5, 6 et 8) ; la section 7
+    // porte à leur place ses deux phrases de Belehrung. La maison n'y écrit
+    // rien : les lignes restent vides, et la feuille annexe dit « zu ergänzen ».
     const bemerkungen = lu.items.filter((s) => plat(s) === plat("Bemerkung:")).length;
-    expect(bemerkungen, "sept Bemerkung attendus (sections 2 à 8)").toBe(7);
+    expect(bemerkungen, "six Bemerkung imprimés par l'original").toBe(6);
+    expect(platte).toContain(plat("Die Sicherungsaufsicht wurde über folgende Punkte belehrt:"));
     expect(platte).toContain(plat(ZU_ERGAENZEN_TEXT));
+    // Les quatre cases « in Ordnung / nicht in Ordnung » de l'original sont
+    // là, vides, et rien ne les coche.
+    expect(lu.items.join("").split("□").length - 1, "quatre cases vides, celles de l'original").toBe(4);
+    for (const g of ["☑", "☒", "✓", "✔", "■"]) expect(lu.text.includes(g), g).toBe(false);
 
     // Les zones de signature portent leur libellé — et RIEN au-dessus.
     expect(platte).toContain(plat("Unterschrift Kontrolleur"));
     expect(platte).toContain(plat("Unterschrift Sicherungsaufsicht"));
     // Aucun mot de constat fabriqué, nulle part sur la feuille.
-    for (const mot of ["in Ordnung", "vorhanden", "geprüft", "mängelfrei", "i.O."]) {
+    // « in Ordnung » est un EN-TÊTE DE COLONNE de l'original : il n'affirme rien.
+    for (const mot of ["vorhanden", "geprüft", "mängelfrei", "i.O."]) {
       expect(platte.includes(plat(mot)), `la feuille affirme « ${mot} »`).toBe(false);
     }
     // Le seul « OK » possible serait un mot entier : on le cherche dans les
