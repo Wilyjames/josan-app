@@ -56,6 +56,10 @@ export const PROBE_PUNKTE = Object.freeze([
  *  manqué : « non évalué » sans motif ne se relit pas six mois plus tard. */
 export const PROBE_UNBEWERTET = {
   schichten: "Der Dienstplan dieses Zeitraums wurde nicht gelesen.",
+  // Le plan est lu, mais le CONSTAT de la prestation vient du Zeitbefund : ce
+  // n'est pas la même source, et le dire autrement ferait croire que le plan
+  // manque.
+  feststellungen: "Die Feststellungen (Zeitbefund) wurden für diesen Zeitraum nicht gelesen.",
   lnDeckung: "Die LN-Deckung wurde nicht gelesen.",
   qualifikationen: "Die Qualifikationen wurden nicht gelesen.",
   einweisungen: "Die Einweisungsnachweise wurden nicht gelesen.",
@@ -70,10 +74,20 @@ const geste = (art, id, text) => (id ? { art, id: txt(id), text: txt(text) || nu
 
 /** Une ligne de l'examen. `gedeckt` est le seul jugement ; tout le reste est
  *  du texte et des identifiants. */
-function zeile({ punkt, titel, gedeckt, ergebnis, quellen = [], gesten = [], zahlen = null, fehlendeQuelle = null }) {
+function zeile({ punkt, titel, gedeckt, teile = [], quellen = [], gesten = [], zahlen = null, fehlendeQuelle = null }) {
+  // LES MORCEAUX, ET POURQUOI ILS NE SONT PAS UNE PHRASE. Un résultat écrit
+  // d'un bloc (« 4 Schicht(en) durch akzeptierte Versionen gedeckt · 1
+  // offen ») ne se traduit JAMAIS : `tt()` cherche une clé exacte, et une
+  // phrase qui porte un nombre n'en est pas une. L'app parle six langues, donc
+  // chaque morceau garde son nombre d'un côté et sa clé de l'autre, et l'écran
+  // compose. `ergebnis` reste la phrase allemande figée : elle part dans le
+  // manifeste du Nachweis-Paket, qui est une archive et non un écran.
+  const stuecke = teile.filter(Boolean);
+  const ergebnis = stuecke.map((t) => (t.zahl == null ? t.text : `${t.zahl} ${t.text}`)).join(" · ");
   return {
     punkt, titel,
     gedeckt: gedeckt === true ? true : gedeckt === false ? false : null,
+    teile: stuecke,
     ergebnis: txt(ergebnis) || null,
     // Les ids des objets lus : un résultat sans ses sources ne se vérifie pas.
     quellen: quellen.map(txt).filter(Boolean),
@@ -88,7 +102,7 @@ function zeile({ punkt, titel, gedeckt, ergebnis, quellen = [], gesten = [], zah
 /** Le point qu'on n'a pas pu évaluer, avec le nom de la source qui a manqué. */
 const nichtBewertet = (punkt, titel, quelle) => zeile({
   punkt, titel, gedeckt: null,
-  ergebnis: PROBE_UNBEWERTET[quelle] || "Eine Quelle wurde nicht gelesen.",
+  teile: [{ zahl: null, text: PROBE_UNBEWERTET[quelle] || "Eine Quelle wurde nicht gelesen." }],
   fehlendeQuelle: quelle,
 });
 
@@ -104,8 +118,9 @@ function punktLeistungen(schichten) {
   if (!istListe(schichten)) return nichtBewertet(def.punkt, def.titel, "schichten");
   const festgestellt = schichten.filter((s) => s && s.festgestellt === true);
   const offen = schichten.filter((s) => s && s.festgestellt !== true && s.festgestellt !== false);
-  const teile = [`${festgestellt.length} Schicht(en) festgestellt`];
-  if (offen.length) teile.push(`${offen.length} ohne Feststellung`);
+  const teile = [{ zahl: festgestellt.length, text: "Schicht(en) festgestellt" }];
+  if (offen.length) teile.push({ zahl: offen.length, text: "ohne Feststellung" });
+  if (offen.length) teile.push({ zahl: null, text: PROBE_UNBEWERTET.feststellungen });
   return zeile({
     punkt: def.punkt, titel: def.titel,
     // Des prestations constatées sont un FAIT, pas une conformité : la ligne
@@ -117,11 +132,11 @@ function punktLeistungen(schichten) {
     // couverture LN, et elle vaut ici pour la même raison : l'écart entre
     // « rien constaté » et « rien lu » est exactement ce qu'un audit cherche.
     gedeckt: offen.length ? null : schichten.length > 0,
-    ergebnis: schichten.length ? teile.join(" · ") : "Keine Schicht in diesem Zeitraum.",
+    teile: schichten.length ? teile : [{ zahl: null, text: "Keine Schicht in diesem Zeitraum." }],
     quellen: schichten.map((s) => s && s.sid),
     gesten: offen.slice(0, 20).map((s) => geste("schicht", s.sid, "Schicht ohne Feststellung")),
     zahlen: { gesamt: schichten.length, festgestellt: festgestellt.length, ohneFeststellung: offen.length },
-    fehlendeQuelle: offen.length ? "schichten" : null,
+    fehlendeQuelle: offen.length ? "feststellungen" : null,
   });
 }
 
@@ -146,15 +161,15 @@ function punktLnDeckung(schichten, lnDeckung) {
     if (d.status === "akzeptiert") akzeptiert.push(d);
     else offen.push(d);
   }
-  const teile = [`${akzeptiert.length} Schicht(en) durch akzeptierte Versionen gedeckt`];
-  if (offen.length) teile.push(`${offen.length} offen`);
-  if (unbekannt.length) teile.push(`${unbekannt.length} ohne bekannte Deckung`);
+  const teile = [{ zahl: akzeptiert.length, text: "Schicht(en) durch akzeptierte Versionen gedeckt" }];
+  if (offen.length) teile.push({ zahl: offen.length, text: "offen" });
+  if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne bekannte Deckung" });
   return zeile({
     punkt: def.punkt, titel: def.titel,
     // Inconnu n'est pas couvert, et inconnu n'est pas non plus « ouvert » :
     // tant qu'une Schicht n'a pas de ligne, le point reste NON ÉVALUÉ.
     gedeckt: unbekannt.length ? null : offen.length === 0 && sids.length > 0,
-    ergebnis: sids.length ? teile.join(" · ") : "Keine Schicht zu decken.",
+    teile: sids.length ? teile : [{ zahl: null, text: "Keine Schicht zu decken." }],
     quellen: [...akzeptiert, ...offen].map((d) => d.lnId || d.sid),
     gesten: offen.slice(0, 20).map((d) => geste("ln", d.lnId || d.sid, "Eine Schicht bleibt offen")),
     zahlen: { gesamt: sids.length, akzeptiert: akzeptiert.length, offen: offen.length, ohneDeckung: unbekannt.length },
@@ -177,14 +192,14 @@ function punktQualifikationen(qualifikationen) {
   const ungueltig = qualifikationen.filter((q) => q && q.gueltigAmTag === false);
   const unbekannt = qualifikationen.filter((q) => q && q.gueltigAmTag !== true && q.gueltigAmTag !== false);
   const teile = [];
-  if (ungueltig.length) teile.push(`${ungueltig.length} Nachweis(e) am Tag der Leistung nicht gültig`);
-  if (spaet.length) teile.push(`${spaet.length} Nachweis(e) spät eingegangen: Lage zum Zeitpunkt der Einteilung zu prüfen`);
-  if (unbekannt.length) teile.push(`${unbekannt.length} ohne bekannte Gültigkeit`);
-  if (!teile.length) teile.push(`${qualifikationen.length} Nachweis(e) am Tag der Leistung gültig`);
+  if (ungueltig.length) teile.push({ zahl: ungueltig.length, text: "Nachweis(e) am Tag der Leistung nicht gültig" });
+  if (spaet.length) teile.push({ zahl: spaet.length, text: "Nachweis(e) spät eingegangen: Lage zum Zeitpunkt der Einteilung zu prüfen" });
+  if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne bekannte Gültigkeit" });
+  if (!teile.length) teile.push({ zahl: qualifikationen.length, text: "Nachweis(e) am Tag der Leistung gültig" });
   return zeile({
     punkt: def.punkt, titel: def.titel,
     gedeckt: unbekannt.length ? null : (ungueltig.length === 0 && spaet.length === 0),
-    ergebnis: qualifikationen.length ? teile.join(" · ") : "Keine Qualifikation zu prüfen.",
+    teile: qualifikationen.length ? teile : [{ zahl: null, text: "Keine Qualifikation zu prüfen." }],
     quellen: qualifikationen.map((q) => q.dokumentId || q.personId),
     gesten: [...ungueltig, ...spaet].slice(0, 20)
       .map((q) => geste("person", q.personId, q.gueltigAmTag === false
@@ -212,13 +227,13 @@ function punktEinweisung(einweisungen) {
   const unbekannt = einweisungen.filter((e) => e && e.nachweisId === undefined);
   const mit = einweisungen.filter((e) => e && txt(e.nachweisId));
   const teile = [];
-  if (mit.length) teile.push(`${mit.length} Nachweis(e) zugeordnet`);
-  if (ohneNachweis.length) teile.push(`${ohneNachweis.length} Nachweis(e) nicht zugeordnet`);
-  if (unbekannt.length) teile.push(`${unbekannt.length} ohne hinterlegten Stand`);
+  if (mit.length) teile.push({ zahl: mit.length, text: "Nachweis(e) zugeordnet" });
+  if (ohneNachweis.length) teile.push({ zahl: ohneNachweis.length, text: "Nachweis(e) nicht zugeordnet" });
+  if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne hinterlegten Stand" });
   return zeile({
     punkt: def.punkt, titel: def.titel,
     gedeckt: unbekannt.length ? null : (ohneNachweis.length === 0 && einweisungen.length > 0),
-    ergebnis: einweisungen.length ? teile.join(" · ") : "Keine Einweisung in diesem Zeitraum.",
+    teile: einweisungen.length ? teile : [{ zahl: null, text: "Keine Einweisung in diesem Zeitraum." }],
     quellen: einweisungen.map((e) => e.nachweisId || e.sid),
     gesten: ohneNachweis.slice(0, 20).map((e) => geste("schicht", e.sid, "Ein Nachweis ist nicht zugeordnet")),
     zahlen: { gesamt: einweisungen.length, zugeordnet: mit.length, ohneNachweis: ohneNachweis.length, ohneStand: unbekannt.length },
@@ -242,12 +257,12 @@ function punktKontrolle(nichtkonformitaeten, kontrollen) {
   const ohneMassnahme = offen.filter((n) => n.korrekturGemeldet !== true);
   const geschlossen = nichtkonformitaeten.filter((n) => n && n.wirksamkeitGeprueft === true);
   const teile = [];
-  if (ohneMassnahme.length) teile.push(`${ohneMassnahme.length} Mangel offen`);
+  if (ohneMassnahme.length) teile.push({ zahl: ohneMassnahme.length, text: "Mangel offen" });
   if (korrigiertOhnePruefung.length) {
-    teile.push(`${korrigiertOhnePruefung.length} Korrektur gemeldet, Wirksamkeit noch nicht geprüft`);
+    teile.push({ zahl: korrigiertOhnePruefung.length, text: "Korrektur gemeldet, Wirksamkeit noch nicht geprüft" });
   }
-  if (geschlossen.length) teile.push(`${geschlossen.length} mit geprüfter Wirksamkeit`);
-  if (!teile.length) teile.push("Kein Mangel erfasst.");
+  if (geschlossen.length) teile.push({ zahl: geschlossen.length, text: "mit geprüfter Wirksamkeit" });
+  if (!teile.length) teile.push({ zahl: null, text: "Kein Mangel erfasst." });
   // Une Kontrolle NON LUE ne change pas le jugement du registre, mais elle
   // s'écrit : un registre vide parce que personne n'a contrôlé n'est pas un
   // registre vide parce que tout allait bien.
@@ -255,9 +270,9 @@ function punktKontrolle(nichtkonformitaeten, kontrollen) {
   return zeile({
     punkt: def.punkt, titel: def.titel,
     gedeckt: offen.length === 0 && (ohneKontrolle === false || nichtkonformitaeten.length > 0),
-    ergebnis: ohneKontrolle === true && !nichtkonformitaeten.length
-      ? "Keine Baustellenkontrolle in diesem Zeitraum: kein Mangel bedeutet hier nicht, dass keiner besteht."
-      : teile.join(" · "),
+    teile: ohneKontrolle === true && !nichtkonformitaeten.length
+      ? [{ zahl: null, text: "Keine Baustellenkontrolle in diesem Zeitraum: kein Mangel bedeutet hier nicht, dass keiner besteht." }]
+      : teile,
     quellen: nichtkonformitaeten.map((n) => n.id),
     gesten: offen.slice(0, 20).map((n) => geste("nichtkonformitaet", n.id, n.korrekturGemeldet === true
       ? "Korrektur gemeldet, Wirksamkeit nicht geprüft" : "Mangel offen")),
@@ -283,9 +298,9 @@ function punktVerlauf(verlauf) {
   return zeile({
     punkt: def.punkt, titel: def.titel,
     gedeckt: verlauf.length > 0,
-    ergebnis: verlauf.length
-      ? `${verlauf.length} Eintrag/Einträge zu den gelesenen Objekten verfügbar`
-      : "Kein Verlaufseintrag zu den gelesenen Objekten: Entscheidungen und Versionen sind hier nicht nachlesbar.",
+    teile: verlauf.length
+      ? [{ zahl: verlauf.length, text: "Eintrag/Einträge zu den gelesenen Objekten verfügbar" }]
+      : [{ zahl: null, text: "Kein Verlaufseintrag zu den gelesenen Objekten: Entscheidungen und Versionen sind hier nicht nachlesbar." }],
     quellen: verlauf.map((e) => e && (e.id || e.ref)).filter(Boolean).slice(0, 50),
     zahlen: { gesamt: verlauf.length },
   });
@@ -373,6 +388,7 @@ export function probeMaengel(probe) {
     .map((z) => ({
       punkt: z.punkt, titel: z.titel,
       art: z.gedeckt === false ? "offen" : "nicht_bewertet",
+      teile: z.teile,
       ergebnis: z.ergebnis,
       fehlendeQuelle: z.fehlendeQuelle,
       gesten: z.gesten,

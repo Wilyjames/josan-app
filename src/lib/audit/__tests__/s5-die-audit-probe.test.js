@@ -88,6 +88,30 @@ describe("UNITÉ · les six points sont ceux du tableau, dans son ordre", () => 
     expect(() => auditProbe({ ziel: { art: "akte" }, quellen: VOLLE_QUELLEN })).toThrow("Ziel fehlt");
   });
 
+  it("chaque résultat se compose de MORCEAUX : le nombre d'un côté, la clé traduisible de l'autre", () => {
+    // Une phrase écrite d'un bloc (« 4 Schicht(en) durch akzeptierte Versionen
+    // gedeckt ») ne se traduit jamais : `tt()` cherche une clé exacte, et une
+    // phrase qui porte un nombre n'en est pas une. L'app parle six langues.
+    const z = zeileVon(probe(VOLLE_QUELLEN), "ln_deckung");
+    expect(z.teile).toEqual([
+      { zahl: 4, text: "Schicht(en) durch akzeptierte Versionen gedeckt" },
+      { zahl: 1, text: "offen" },
+    ]);
+    for (const t of z.teile) expect(t.text, "aucun chiffre dans la clé").not.toMatch(/[0-9]/);
+    // `ergebnis` reste la phrase allemande figée : elle part dans le manifeste
+    // du Nachweis-Paket, qui est une archive et non un écran.
+    expect(z.ergebnis).toBe("4 Schicht(en) durch akzeptierte Versionen gedeckt · 1 offen");
+  });
+
+  it("toutes les clés de tous les morceaux sont sans chiffre, sur les six lignes et dans les deux sens", () => {
+    for (const quellen of [VOLLE_QUELLEN, {}, { ...VOLLE_QUELLEN, schichten: [], lnDeckung: [], einweisungen: [], qualifikationen: [], nichtkonformitaeten: [], kontrollen: [], verlauf: [] }]) {
+      for (const z of auditProbe({ ziel: ZIEL, quellen, jetzt: JETZT }).zeilen) {
+        expect(z.teile.length, z.punkt).toBeGreaterThan(0);
+        for (const t of z.teile) expect(t.text, `${z.punkt} : ${t.text}`).not.toMatch(/[0-9]/);
+      }
+    }
+  });
+
   it("l'horodatage vient de l'appelant : un banc ne lit jamais l'horloge", () => {
     expect(probe(VOLLE_QUELLEN).erstelltAm).toBe(JETZT);
   });
@@ -133,7 +157,8 @@ describe("UNITÉ · une source non lue rend « non évalué », jamais « confor
     ] }), "leistungen");
     expect(z.gedeckt).toBeNull();
     expect(z.zahlen).toMatchObject({ gesamt: 5, festgestellt: 4, ohneFeststellung: 1 });
-    expect(z.fehlendeQuelle).toBe("schichten");
+    expect(z.fehlendeQuelle, "le plan est lu ; c'est le Zeitbefund qui manque").toBe("feststellungen");
+    expect(z.ergebnis).toMatch(/Zeitbefund/);
     expect(z.gesten[0]).toMatchObject({ art: "schicht", id: SCHICHTEN[4].sid });
   });
 
