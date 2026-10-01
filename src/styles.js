@@ -14854,6 +14854,309 @@ input[type=month].inp{width:calc(15ch + 44px)}
   text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
 }
 /* ---- fin REDESIGN-311 · MACHBARKEIT ---- */
+/* == REDESIGN-311 · AKTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/akte/MESURES.md) : huit sections
+   empilees sur une seule colonne de 960 px, six boites beiges d etat vide,
+   quatre boutons de meme poids, l inconnu du titre en chasse fixe, un double
+   filet sous l en-tete, et au telephone quatorze plages de dates et d heures
+   coupees apres leur trait d union. Ce bloc ne touche ni aux ancres, ni a
+   l en-tete collant, ni aux tableaux (banc p2) : il range les sections en
+   cartes, deux colonnes au bureau, une au telephone. */
+.phc-panel:has(>.akt){max-width:1120px}
+.akt>.akt-sek{border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.akt>.akt-sek>.akt-h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* L en-tete collant porte deja son filet : la premiere carte ne s y ajoute pas. */
+.akt>.akt-kopf+.akt-sek,.akt>.akt-fehler+.akt-sek{margin-top:0}
+/* L inconnu du titre : le mot de l inconnu, pas une chasse de numero. */
+.akt-kopf .akt-nr.akt-offen{font-family:inherit;font-weight:var(--fw-text);font-style:italic;color:var(--st-warn)}
+[data-theme=dark] .akt-kopf .akt-nr.akt-offen{color:var(--st-warn)}
+/* Un etat vide est une ligne calme, plus une boite beige de 575 px. */
+.akt-sek>.akt-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+/* Le libelle d une decision ouverte n est pas plus grand que son titre. */
+.akt-liste .akt-e-label{font-size:var(--t-text)}
+.akt-liste li{padding-left:var(--sp-2)}
+/* L Audit-Probe : les deux gestes sous le titre, sans second filet ; la
+   probe est LE geste de l ecran, le paquet reste en creux. */
+.akt-sek>[data-anker="akte.audit-aktionen"]{margin-top:0;padding-top:0;border-top:0}
+[data-anker="akte.audit-probe-starten"]{background:var(--akzent);border-color:var(--akzent);
+ color:var(--akzent-tinte);font-weight:var(--fw-stark)}
+[data-anker="akte.audit-probe-starten"]:hover{background:var(--akzent);border-color:var(--akzent);filter:brightness(1.05)}
+/* Le pied : les deux portes, a droite, comme le pied d un ecran. */
+.akt>.akt-akt{justify-content:flex-end}
+.akt>.akt-hinweis.akt-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+/* Les plages ne se coupent pas apres leur trait d union : la semaine perd la
+   chasse fixe (plus large) et les deux colonnes de plage restent sur une ligne. */
+[data-anker="akte.schichten"] .akt-tab td.akt-nr,.akt-gitter .akt-nummern{font-family:inherit;font-weight:inherit}
+/* Ce qui est dit du dossier entier (numero inconnu, lecture refusee) se lit
+   AVANT les deux portes, pas sous elles : le pied reste la derniere chose. */
+.akt>.akt-akt{order:2}
+.akt>.akt-hinweis.akt-warn,.akt>.akt-akt~.akt-fehler,.akt>.akt-akt~.akt-quelle{order:1}
+[data-anker="akte.schichten"] .akt-tab td:nth-child(2),
+[data-anker="akte.schichten"] .akt-tab td:nth-child(3){white-space:nowrap}
+/* Au bureau, deux colonnes de cartes appariees par leur hauteur probable :
+   les Schichten (jusqu a soixante lignes) et les decisions ouvertes gardent
+   la largeur ; documents et controles, LN et materiel vont par deux. Une carte
+   courte a cote d un tableau laissait un grand vide blanc. */
+@media (min-width:900px){
+ .akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .akt>*{grid-column:1/-1}
+ .akt>[data-anker="akte.dokumente"],.akt>[data-anker="akte.kontrollen"],
+ .akt>[data-anker="akte.ln"],.akt>[data-anker="akte.material"]{grid-column:auto}
+ .akt-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:430px){
+ .akt>.akt-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .akt>.akt-sek>.akt-h4{padding-left:var(--sp-1)}
+ [data-anker="akte.schichten"] .akt-tab th,[data-anker="akte.schichten"] .akt-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ /* La semaine se lit deja dans « Kalenderwochen » de la premiere carte et se
+    deduit du jour : au telephone sa colonne cede, et la table tient dans son
+    cadre sans couper une plage ni un statut. */
+ [data-anker="akte.schichten"] .akt-tab th:nth-child(2),
+ [data-anker="akte.schichten"] .akt-tab td:nth-child(2){display:none}
+ .akt>.akt-akt>button{width:100%}
+}
+
+/* == REDESIGN-311 · BAUSTELLEN-CHECKLISTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/baustellen-checkliste/MESURES.md) :
+   3 130 px d une seule colonne au bureau, deux boutons d or plein, six aides
+   en boites beiges (415 px au telephone), trois bandeaux bleu nuit, deux
+   tableaux qui debordent de 9 px et une table de personnel de 587 px dans
+   331 au telephone, cinq plages horaires coupees. Les ancres, l en-tete et le
+   pied collants, les tableaux du banc p2 ne bougent pas : ce bloc range les
+   sections en cartes, apparie A et B au bureau, et passe les explications
+   derriere une i (texte garde dans le DOM, montre au survol et au focus). */
+.phc-panel:has(>.ckl){max-width:1120px}
+.ckl>.ckl-sek{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.ckl>.ckl-sek>.ckl-h4:not(.ckl-bandeau){padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* Le bandeau des sections A, B et de l Anlage : une tete de carte marquee
+   d un filet d or, plus une barre bleu nuit qui criait plus fort que le titre. */
+.ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte);border-left:3px solid var(--akzent);
+ border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+[data-theme=dark] .ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte)}
+/* Les aides qui restent visibles sont des lignes calmes ; l avertissement
+   garde sa boite, sur la surface de son statut. */
+.ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),.ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),[data-theme=dark] .ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;color:var(--tx-muted)}
+.ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+[data-theme=dark] .ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl)}
+.ckl-sek>.empty.ckl-leer{border:0;background:transparent;padding:0;text-align:left;color:var(--tx-muted)}
+/* Un libelle de manque n est pas plus grand que le titre de sa carte. */
+.ckl-liste .ckl-e-label{font-size:var(--t-text)}
+/* Deux defauts du sombre vus a la capture : l inconnu perdait son ambre
+   (la liste des encres claires pese plus que .ckl-offen) et la periode
+   gardait un gris de palette illisible sur la surface sombre. */
+[data-theme=dark] .ckl-w.ckl-offen{color:var(--st-warn)}
+.ckl-zeitraum{color:var(--tx-muted)}
+[data-theme=dark] .ckl-zeitraum{color:var(--tx-muted)}
+/* L or plein est reserve au geste du pied ; creer l Akte reste en creux. */
+[data-anker="checkliste.akte-anlegen"]{align-self:flex-start;background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie-stark);font-weight:var(--fw-stark)}
+[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}
+/* La i : un rond de 24 px dans une cible de 44. Le texte de l aide reste dans
+   l element (taille nulle), l infobulle le relit dans data-info. */
+.ckl-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.ckl-info *{font-size:0}
+.ckl-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.ckl-info:hover::before,.ckl-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.ckl-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ckl-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.ckl-info:hover::after,.ckl-info:focus::after{display:block}
+.ckl-sek>.ckl-info{position:absolute;top:var(--sp-2);right:var(--sp-2)}
+.ckl-sek:has(>.ckl-info)>:first-child{padding-right:calc(var(--tap) + var(--sp-1))}
+.ckl-akt>.ckl-info::after{top:auto;bottom:calc(100% + var(--sp-1));right:auto;left:0}
+/* Au bureau : A et B cote a cote (ce sont deux alternatives), le
+   rapprochement a cote de l Auftrag, les manques a cote des versions. */
+@media (min-width:900px){
+ .ckl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .ckl>*{grid-column:1/-1}
+ .ckl>[data-anker="checkliste.abgleich"],.ckl>[data-anker="checkliste.auftrag"],
+ .ckl>[data-anker="checkliste.teil-a"],.ckl>[data-anker="checkliste.teil-b"],
+ .ckl>[data-anker="checkliste.offen"],.ckl>[data-anker="checkliste.versionen"]{grid-column:auto}
+ /* Les versions sont courtes : la carte garde sa hauteur au lieu de
+    s etirer en un grand vide a cote de la liste des manques. */
+ .ckl>[data-anker="checkliste.versionen"]{align-self:start}
+}
+@media (max-width:430px){
+ .ckl>.ckl-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .ckl .ckl-tab th,.ckl .ckl-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ .ckl .ckl-tab .ckl-ok-sp{width:var(--sp-5)}
+ .ckl .ckl-tab .ckl-nr{font-family:inherit}
+ /* Mesure a 360 px : les tables A.4 et B.4 debordaient de 2 px, la faute
+    revenait a l en-tete POSITION (70 px, espace de lettres compris). */
+ .ckl .ckl-tab th{letter-spacing:.02em}
+ /* Le pied : le geste et sa i sur une seule ligne, au pouce. */
+ [data-anker="checkliste.aktionen"]>.ckl-info{position:absolute;right:var(--sp-3);top:var(--sp-3)}
+ [data-anker="checkliste.aktionen"]>.ckl-info::after{left:auto;right:0}
+ .ckl-akt>[data-anker="checkliste.entwurf-speichern"]{width:calc(100% - var(--tap) - var(--sp-2))}
+ [data-anker="checkliste.akte-anlegen"]{align-self:stretch}
+ /* L Anlage du personnel : six colonnes ne tiennent pas dans 331 px. Chaque
+    ligne devient une carte : fonction et statut, la personne, puis jour,
+    heure et nombre, chacun sous son nom. La plage horaire ne se coupe plus. */
+ [data-anker="checkliste.personal"] .ckl-tab-wrap{max-height:none;overflow:visible}
+ [data-anker="checkliste.personal"] .ckl-tab thead{display:none}
+ [data-anker="checkliste.personal"] .ckl-tab,[data-anker="checkliste.personal"] .ckl-tab tbody{display:block;width:100%}
+ [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  grid-template-areas:"f s s" "m m m" "d u a";gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
+  border-bottom:1px solid var(--linie-weich)}
+ [data-anker="checkliste.personal"] .ckl-tab td{display:block;padding:0;border:0;min-width:0}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(1){grid-area:f}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(2){grid-area:m}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(3){grid-area:d}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(4){grid-area:u;white-space:nowrap}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(5){grid-area:a;text-align:left}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(6){grid-area:s;justify-self:end}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(n+3):nth-child(-n+5)::before{content:attr(data-lbl);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+}
+
+/* == REDESIGN-311 · KONTROLLE VORBEREITEN (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/kontrolle-vorbereiten/MESURES.md) :
+   trois sections empilees, le geste « Kontrollbogen vorbereiten » etire sur
+   1 183 px, trois aides permanentes ; au telephone 2 046 px de haut, les deux
+   portees l une sous l autre en pleine largeur et cinq jours en cartes de
+   100 px empilees. Ce bloc range en cartes (Vorlagenstand et portee cote a
+   cote au bureau), borne le geste, passe les explications derriere une i et
+   met portee et jours sur deux colonnes au telephone. Ancres inchangees. */
+.phc-panel:has(>.kvb){max-width:1120px}
+.kvb>.kvb-block{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);min-width:0}
+.kvb>.kvb-block>h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.kvb>.kvb-block.kvb-dok{border:0;box-shadow:none;background:transparent;padding:0}
+/* La phrase d etat du Vorlagenstand est une ligne calme, plus une boite. */
+.kvb-block>.kvb-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .kvb-block>.kvb-hinweis{background:transparent;color:var(--tx-muted)}
+.kvb-block>.kvb-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+/* Les manques : le libelle et sa raison serres, la raison en petit. */
+.kvb-block .kvb-liste li{gap:var(--sp-1) var(--sp-2)}
+.kvb-block .kvb-liste .kvb-e-grund{font-size:var(--t-klein)}
+/* Le geste de l ecran garde sa largeur de bouton, a droite du pied. */
+.kvb>.kvb-akt{justify-content:flex-end}
+.kvb>.kvb-akt>.btn-prim{width:auto;padding:0 var(--sp-5);font-size:var(--t-text)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.kvb-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.kvb-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.kvb-info:hover::before,.kvb-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.kvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kvb-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.kvb-info:hover::after,.kvb-info:focus::after{display:block}
+.kvb-block>.kvb-info{position:absolute;top:var(--sp-1);right:var(--sp-2);margin:0}
+.kvb-block:has(>.kvb-info)>h4{padding-right:calc(var(--tap) + var(--sp-1))}
+@media (min-width:900px){
+ .kvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .kvb>*{grid-column:1/-1}
+ .kvb>[data-anker="kontrolle.konflikt"],.kvb>[data-anker="kontrolle.umfang"]{grid-column:auto}
+ /* Dans sa demi-carte, le Vorlagenstand se lit en une colonne de paires :
+    deux colonnes y coupaient chaque etiquette et chaque valeur en deux. */
+ [data-anker="kontrolle.konflikt"] .kvb-gitter{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:430px){
+ .kvb>.kvb-block{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .kvb>.kvb-block>h4{padding-left:var(--sp-1)}
+ /* Les deux portees cote a cote : c est un choix entre deux, il se lit d un
+    coup d oeil ; un libelle long passe a la ligne dans sa case. */
+ [data-anker="kontrolle.umfang"] .kvb-wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="kontrolle.umfang"] .kvb-wahl .chip-pick{white-space:normal;text-align:center;line-height:var(--lh-eng)}
+ /* Cinq jours en deux colonnes : la date et l heure tiennent dans 146 px. */
+ [data-anker="kontrolle.tage"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-anker="kontrolle.tage"] .kvb-tag small{white-space:nowrap}
+ .kvb>.kvb-akt>.btn-prim{width:100%}
+}
+
+/* == REDESIGN-311 · BUERO-KALENDER (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/buero-kalender/MESURES.md) :
+   l en-tete « collant » ne collait pas (-409 px apres 500 px de defilement)
+   et le pied d actions non plus, parce que .sec, .sec-b et .content sont des
+   conteneurs de defilement qui ne defilent pas ; « Monat uebernehmen » etire
+   sur 1 076 px ; deux phrases d aide alignees a droite ; « Klicks
+   zuruecknehmen » a 36 px ; au telephone la barre d outils en desordre.
+   Les ancres ne bougent pas, la grille garde UNE colonne au telephone (banc
+   z5), et le reste de l app ne change pas : le detourage est pose sur les
+   seuls ancetres qui portent ce calendrier. */
+/* overflow:clip coupe comme hidden SANS faire de conteneur de defilement :
+   le pied colle enfin au bas de la fenetre. Borne a l ecran par :has. */
+.content:has([data-anker="bk"]),.sec:has([data-anker="bk"]),.sec:has([data-anker="bk"])>.sec-b{overflow-x:clip;overflow-y:visible}
+/* L en-tete ne pretend plus coller : il ne le pouvait pas sous la barre de
+   l app, et il porte le choix de la personne, qu on fait une fois. */
+[data-anker="bk-kopf"]{position:static;background:transparent}
+.bk-kopf-t{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.bk-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.bk-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.bk-info:hover::before,.bk-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.bk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));left:0;z-index:16;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.bk-info:hover::after,.bk-info:focus::after{display:block}
+[data-anker="bk-aktionen"]>.bk-info::after{top:auto;bottom:calc(100% + var(--sp-1));left:auto;right:0}
+/* Une case ne coupe plus son etat a l ellipse. Balaye au pixel : sous 873 px
+   de carte (une fenetre de bureau de 1 024 a 1 180 px), « NACH VERTRAG » et
+   « aus dem Vertrag » se coupaient en « NACH VERTR... », sans title (interdit
+   5 de la charte). Ils passent a la ligne entre leurs mots. */
+[data-anker="bk-gitter"] .bk-tag .wchip,[data-anker="bk-gitter"] .bk-tag-q{white-space:normal;overflow:visible;text-overflow:clip}
+/* L outil : chaque geste au pouce, « zuruecknehmen » compris. */
+[data-anker="bk-werkzeug"] .btn-ghost{min-height:var(--tap)}
+/* La phrase sur ce qu un clic n est pas : au-dessus du pied, a gauche, en
+   ligne calme. Le pied : la i et le geste, a droite, a sa largeur. */
+[data-anker="bk-hinweis-abwesenheit"]{display:block;margin-top:var(--sp-2)}
+[data-anker="bk-aktionen"]>.btn-prim{width:auto;padding:0 var(--sp-5);min-height:var(--tap);font-size:var(--t-text)}
+/* LE MOIS SE COUCHE QUAND LA CARTE NE TIENT PLUS SEPT CASES LISIBLES. Balaye
+   au pixel : sous 648 px de carte (une tablette, une fenetre etroite), le mot
+   « Vertrag » se coupait en son milieu dans les cases. La borne est celle de
+   la CARTE, pas de la fenetre (requete de conteneur) : la grille prend alors
+   la forme du telephone, une case par ligne, son jour de semaine ecrit. */
+.bk{container-type:inline-size;container-name:bk}
+/* Les selecteurs passent par les ancres : le resolveur hors ligne des bancs
+   ne lit pas la condition d une requete de conteneur et appliquerait ces
+   regles a toutes les largeurs (mesure : les deux cas de z5 rougissaient a
+   1280 px). Au navigateur la condition joue, et la carte de 1280 px garde
+   ses sept colonnes. */
+@container bk (max-width:616px){
+ [data-anker="bk-wochentage"],[data-anker="bk-gitter"] .bk-luecke{display:none}
+ [data-anker="bk-gitter"]{grid-template-columns:minmax(0,1fr)}
+ [data-anker="bk-gitter"] .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;min-height:var(--tap);gap:var(--sp-2)}
+ [data-anker="bk-gitter"] .bk-tag-kopf{width:auto}
+ [data-anker="bk-gitter"] .bk-tag-wt{display:inline}
+ [data-anker="bk-gitter"] .bk-tag-std{margin-left:auto}
+ [data-anker="bk-gitter"] .bk-tag-q{flex:1 1 100%}
+}
+@media (max-width:430px){
+ /* La barre d outils en grille : le libelle sur sa ligne, cinq exceptions et
+    la demi-journee en trois colonnes, le retour en arriere en pleine largeur. */
+ [data-anker="bk-werkzeug"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="bk-werkzeug"]>.bk-wz-t{grid-column:1/-1}
+ [data-anker="bk-werkzeug"]>.grow{display:none}
+ [data-anker="bk-werkzeug"]>.chip-pick{width:100%;padding-left:var(--sp-1);padding-right:var(--sp-1);white-space:normal;line-height:var(--lh-eng)}
+ [data-anker="bk-werkzeug"]>.btn-ghost{grid-column:1/-1;justify-content:center;width:100%}
+ /* Le pied colle au-dessus de la barre mobile, sur la surface de la carte.
+    Mesure : la barre rend 62 px (cible, rembourrage, liseret), --mobbar-h en
+    dit 52 et le pied passait 10 px dessous. --mobbar-raum (60) plus un pas. */
+ [data-anker="bk-aktionen"]{bottom:calc(var(--mobbar-raum) + var(--sp-1) + var(--sicher-unten));background:var(--flaeche);
+  box-shadow:0 var(--sp-1) 0 var(--flaeche);
+  flex-direction:row;flex-wrap:nowrap;align-items:center}
+ [data-anker="bk-aktionen"]>.btn-prim{flex:1 1 0;width:auto}
+}
 
 /* ---- S10 · 01.10.2026 — JOSAN-ASSISTENT (Wortlaut 324 et 325, concept
    version 4, sections 2 et 4). La reponse confortable : une phrase de tete,
