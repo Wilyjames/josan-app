@@ -284,7 +284,12 @@ export default function Checkliste({
             {tt("Weitere Schreibweisen dieses Namens im Plan:")} {bund.namen.slice(1).join(" · ")}
           </div>
         )}
-        <div className="ckl-hinweis ckl-klein">{tt(CHECKLISTE_VERSIONSKONFLIKT)}
+        {/* 01.10.2026 · Wortlaut 311 — une explication, pas un fait de ce
+            chantier : elle passe derrière une ⓘ (survol, focus clavier, appui).
+            Le texte reste dans le DOM, lu par le lecteur d'écran et par les
+            sondes ; seul l'affichage change. */}
+        <div className="ckl-hinweis ckl-klein ckl-info" tabIndex={0} role="note"
+          data-info={`${tt(CHECKLISTE_VERSIONSKONFLIKT)} ${CHECKLISTE_QUELLE}`}>{tt(CHECKLISTE_VERSIONSKONFLIKT)}
           <span className="ckl-quelle"> {CHECKLISTE_QUELLE}</span></div>
       </div>
 
@@ -400,15 +405,17 @@ export default function Checkliste({
               <tbody>
                 {entwurf.personal.map((p, i) => (
                   <tr key={`${p.mitarbeiter}|${p.uhrzeit}|${p.status}|${i}`}>
-                    <td>
+                    {/* `data-lbl` : au téléphone la ligne devient une carte, et
+                        une cellule sans son en-tête dit son nom elle-même. */}
+                    <td data-lbl={tt("Funktion")}>
                       <span className="ckl-fett">{p.funktion}</span>
                       {p.unbekannteFunktion && <span className="wchip amber ckl-mini">{tt("Kürzel roh")}</span>}
                     </td>
-                    <td className="ckl-fett">{p.mitarbeiter}</td>
-                    <td>{p.einsatzdatum}</td>
-                    <td>{p.uhrzeit}</td>
-                    <td className="ckl-num">{p.anz}</td>
-                    <td>
+                    <td className="ckl-fett" data-lbl={tt("Mitarbeiter")}>{p.mitarbeiter}</td>
+                    <td data-lbl={tt("Einsatzdatum")}>{p.einsatzdatum}</td>
+                    <td data-lbl={tt("Uhrzeit")}>{p.uhrzeit}</td>
+                    <td className="ckl-num" data-lbl={tt("Anz.")}>{p.anz}</td>
+                    <td data-lbl={tt("Status")}>
                       <span className={"wchip " + (STATUS_CHIP[p.status] || "slate")}>
                         {tt(p.statusLabel)}
                       </span>
@@ -490,7 +497,8 @@ export default function Checkliste({
           </ul>
         )}
         {geschrieben && geschrieben.length > 0 && (
-          <div className="ckl-hinweis">
+          <div className="ckl-hinweis ckl-info" tabIndex={0} role="note"
+            data-info={tt("Eine unterschriebene Version wird nie überschrieben: eine Änderung entsteht als neue, verkettete Version.")}>
             {tt("Eine unterschriebene Version wird nie überschrieben: eine Änderung entsteht als neue, verkettete Version.")}
           </div>
         )}
@@ -508,7 +516,8 @@ export default function Checkliste({
               ? tt("Neue Version aus dem aktuellen Plan erzeugen")
               : tt("Entwurf in das Baustellen-Postfach legen")}
           </button>
-          <span className="ckl-klein">
+          <span className="ckl-klein ckl-info" tabIndex={0} role="note"
+            data-info={tt("Der Entwurf rechnet sich mit dem Plan neu; eine herausgegangene Version bleibt, wie sie war.")}>
             {tt("Der Entwurf rechnet sich mit dem Plan neu; eine herausgegangene Version bleibt, wie sie war.")}
           </span>
         </div>

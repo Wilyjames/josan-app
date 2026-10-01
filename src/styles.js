@@ -14244,4 +14244,105 @@ input[type=month].inp{width:calc(15ch + 44px)}
  [data-anker="akte.schichten"] .akt-tab td:nth-child(2){display:none}
  .akt>.akt-akt>button{width:100%}
 }
+
+/* == REDESIGN-311 · BAUSTELLEN-CHECKLISTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/baustellen-checkliste/MESURES.md) :
+   3 130 px d une seule colonne au bureau, deux boutons d or plein, six aides
+   en boites beiges (415 px au telephone), trois bandeaux bleu nuit, deux
+   tableaux qui debordent de 9 px et une table de personnel de 587 px dans
+   331 au telephone, cinq plages horaires coupees. Les ancres, l en-tete et le
+   pied collants, les tableaux du banc p2 ne bougent pas : ce bloc range les
+   sections en cartes, apparie A et B au bureau, et passe les explications
+   derriere une i (texte garde dans le DOM, montre au survol et au focus). */
+.phc-panel:has(>.ckl){max-width:1120px}
+.ckl>.ckl-sek{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.ckl>.ckl-sek>.ckl-h4:not(.ckl-bandeau){padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* Le bandeau des sections A, B et de l Anlage : une tete de carte marquee
+   d un filet d or, plus une barre bleu nuit qui criait plus fort que le titre. */
+.ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte);border-left:3px solid var(--akzent);
+ border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+[data-theme=dark] .ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte)}
+/* Les aides qui restent visibles sont des lignes calmes ; l avertissement
+   garde sa boite, sur la surface de son statut. */
+.ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),.ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),[data-theme=dark] .ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;color:var(--tx-muted)}
+.ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+[data-theme=dark] .ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl)}
+.ckl-sek>.empty.ckl-leer{border:0;background:transparent;padding:0;text-align:left;color:var(--tx-muted)}
+/* Un libelle de manque n est pas plus grand que le titre de sa carte. */
+.ckl-liste .ckl-e-label{font-size:var(--t-text)}
+/* Deux defauts du sombre vus a la capture : l inconnu perdait son ambre
+   (la liste des encres claires pese plus que .ckl-offen) et la periode
+   gardait un gris de palette illisible sur la surface sombre. */
+[data-theme=dark] .ckl-w.ckl-offen{color:var(--st-warn)}
+.ckl-zeitraum{color:var(--tx-muted)}
+[data-theme=dark] .ckl-zeitraum{color:var(--tx-muted)}
+/* L or plein est reserve au geste du pied ; creer l Akte reste en creux. */
+[data-anker="checkliste.akte-anlegen"]{align-self:flex-start;background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie-stark);font-weight:var(--fw-stark)}
+[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}
+/* La i : un rond de 24 px dans une cible de 44. Le texte de l aide reste dans
+   l element (taille nulle), l infobulle le relit dans data-info. */
+.ckl-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.ckl-info *{font-size:0}
+.ckl-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.ckl-info:hover::before,.ckl-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.ckl-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ckl-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.ckl-info:hover::after,.ckl-info:focus::after{display:block}
+.ckl-sek>.ckl-info{position:absolute;top:var(--sp-2);right:var(--sp-2)}
+.ckl-sek:has(>.ckl-info)>:first-child{padding-right:calc(var(--tap) + var(--sp-1))}
+.ckl-akt>.ckl-info::after{top:auto;bottom:calc(100% + var(--sp-1));right:auto;left:0}
+/* Au bureau : A et B cote a cote (ce sont deux alternatives), le
+   rapprochement a cote de l Auftrag, les manques a cote des versions. */
+@media (min-width:900px){
+ .ckl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .ckl>*{grid-column:1/-1}
+ .ckl>[data-anker="checkliste.abgleich"],.ckl>[data-anker="checkliste.auftrag"],
+ .ckl>[data-anker="checkliste.teil-a"],.ckl>[data-anker="checkliste.teil-b"],
+ .ckl>[data-anker="checkliste.offen"],.ckl>[data-anker="checkliste.versionen"]{grid-column:auto}
+ /* Les versions sont courtes : la carte garde sa hauteur au lieu de
+    s etirer en un grand vide a cote de la liste des manques. */
+ .ckl>[data-anker="checkliste.versionen"]{align-self:start}
+}
+@media (max-width:430px){
+ .ckl>.ckl-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .ckl .ckl-tab th,.ckl .ckl-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ .ckl .ckl-tab .ckl-ok-sp{width:var(--sp-5)}
+ .ckl .ckl-tab .ckl-nr{font-family:inherit}
+ /* Mesure a 360 px : les tables A.4 et B.4 debordaient de 2 px, la faute
+    revenait a l en-tete POSITION (70 px, espace de lettres compris). */
+ .ckl .ckl-tab th{letter-spacing:.02em}
+ /* Le pied : le geste et sa i sur une seule ligne, au pouce. */
+ [data-anker="checkliste.aktionen"]>.ckl-info{position:absolute;right:var(--sp-3);top:var(--sp-3)}
+ [data-anker="checkliste.aktionen"]>.ckl-info::after{left:auto;right:0}
+ .ckl-akt>[data-anker="checkliste.entwurf-speichern"]{width:calc(100% - var(--tap) - var(--sp-2))}
+ [data-anker="checkliste.akte-anlegen"]{align-self:stretch}
+ /* L Anlage du personnel : six colonnes ne tiennent pas dans 331 px. Chaque
+    ligne devient une carte : fonction et statut, la personne, puis jour,
+    heure et nombre, chacun sous son nom. La plage horaire ne se coupe plus. */
+ [data-anker="checkliste.personal"] .ckl-tab-wrap{max-height:none;overflow:visible}
+ [data-anker="checkliste.personal"] .ckl-tab thead{display:none}
+ [data-anker="checkliste.personal"] .ckl-tab,[data-anker="checkliste.personal"] .ckl-tab tbody{display:block;width:100%}
+ [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  grid-template-areas:"f s s" "m m m" "d u a";gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
+  border-bottom:1px solid var(--linie-weich)}
+ [data-anker="checkliste.personal"] .ckl-tab td{display:block;padding:0;border:0;min-width:0}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(1){grid-area:f}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(2){grid-area:m}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(3){grid-area:d}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(4){grid-area:u;white-space:nowrap}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(5){grid-area:a;text-align:left}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(6){grid-area:s;justify-self:end}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(n+3):nth-child(-n+5)::before{content:attr(data-lbl);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+}
 `;
