@@ -46,7 +46,8 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
   GENEHMIGT_STATUS } from "../kraftstoff/logic.js";
-import { tageInFolge, naechteRechnen, istNachtschicht, fahrtKosten } from "./entscheidung.js";
+import { tageInFolge, naechteRechnen, istNachtschicht, fahrtKosten,
+  bestaetigungStand, bestaetigungText } from "./entscheidung.js";
 
 /** Les seuils, tirés des exemples de la Chefin (Wortlaut 269) :
  *  « 2 jours 150 € » est déjà un cas qui doit attirer l'attention ; « 400 ou
@@ -59,6 +60,17 @@ export const TANK_PRUEFUNG_STANDARD = Object.freeze({
   tankAufmerksamkeitAbTagen: 2,
   tankHochAbEuro: 400,
   ruheHinweisAbTagenInFolge: 5,
+  // DÉCISION 47 du 01.10.2026 — LE REPOS D'UN PASSAGER.
+  // « Il se déclenche, à un seuil plus élevé que pour un conducteur, et sa
+  // phrase dit qu'il est passager. Trois heures de route par jour fatiguent
+  // un passager, mais pas comme celui qui tient le volant. Le supprimer
+  // nierait la fatigue, le garder identique prêterait au passager un volant
+  // qu'il n'a pas. Le seuil en jours est un paramètre, et son défaut est le
+  // double de celui du conducteur. »
+  // Le paramètre est le FACTEUR et non un second nombre de jours : ainsi,
+  // changer le seuil du conducteur déplace celui du passager avec lui, et
+  // les deux ne peuvent pas se contredire. Retour en arrière : poser 1.
+  ruheMitfahrerFaktor: 2,
 });
 
 export const TANK_PRUEFUNG_FELDER = Object.freeze(Object.keys(TANK_PRUEFUNG_STANDARD));
@@ -69,6 +81,7 @@ export const TANK_PARAM_TEXT = Object.freeze({
   tankAufmerksamkeitAbTagen: "Tankgeld-Hinweis ab (Tage)",
   tankHochAbEuro: "Tankgeld dringend ab (€ je Woche)",
   ruheHinweisAbTagenInFolge: "Ruhe-Hinweis ab (Tage täglich pendeln in Folge)",
+  ruheMitfahrerFaktor: "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)",
 });
 
 /** Les seuils lus dans les règles de la décision Unterkunft (la même clé,
@@ -88,18 +101,21 @@ export function tankParameter(regeln) {
  *  confirmation de JOSAN par les paramètres se dit par-dessus). */
 export function tankParameterMarken(regeln) {
   const P = tankParameter(regeln);
-  const wann = clean(regeln && regeln.bestaetigtAm);
-  const wer = clean(regeln && regeln.bestaetigtVon);
   // WORTLAUT 273 : Wilfrid a tranché ces quatre seuils le 30.09 (« tu
   // tranches selon ton Vorschlag »). Ils ne sont plus une proposition ; une
   // confirmation de JOSAN plus récente, posée par les paramètres, se dit
   // par-dessus. La marque « Vorschlag » reste celle des seuils de la clause
   // 224, qui ne sont pas tranchés ici.
+  //
+  // DÉCISION 37 : l'état de cette confirmation se lit chez `entscheidung.js`
+  // et nulle part ailleurs. Deux lectures du même champ finiraient par dire
+  // deux jours différents, et c'est le genre d'écart que personne ne voit.
+  const stand = bestaetigungStand(regeln);
   const E = TANK_SCHWELLEN_ENTSCHIEDEN;
   return TANK_PRUEFUNG_FELDER.map((feld) => ({
     feld, wert: P[feld],
     marke: "bestaetigt",
-    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}`
+    text: stand.bestaetigt ? bestaetigungText(stand)
       : `Entschieden von ${E.von} am ${E.am} (Wortlaut ${E.klausel})`,
   }));
 }
@@ -304,26 +320,76 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   if (kostenQuelle === "mitfahrer" && t > 0)
     gruende.push("Mitfahrer: der Kraftstoff gehört zur Fahrt des Fahrers"
       + " — für ihn entsteht kein eigener Fahrtpreis");
-  const ruhe = !unterkunftVorhanden && t >= P.ruheHinweisAbTagenInFolge;
+  // DÉCISION 47 du 01.10.2026 — LE SEUIL DU PASSAGER EST PLUS HAUT, PAS ABSENT.
+  // « Trois heures de route par jour fatiguent un passager, mais pas comme
+  // celui qui tient le volant. Le supprimer nierait la fatigue, le garder
+  // identique prêterait au passager un volant qu'il n'a pas. » Le facteur est
+  // un paramètre (défaut 2), appliqué au seuil du conducteur : les deux
+  // seuils ne peuvent donc pas se contredire, et changer celui du conducteur
+  // déplace celui du passager avec lui.
+  const ruheSchwelle = kostenQuelle === "mitfahrer"
+    ? Math.max(1, Math.round(P.ruheHinweisAbTagenInFolge * (Number(P.ruheMitfahrerFaktor) || 1)))
+    : P.ruheHinweisAbTagenInFolge;
+  const ruhe = !unterkunftVorhanden && t >= ruheSchwelle;
   // 01.10.2026 — LE MOT JUSTE POUR UN PASSAGER. La clause 269 ④ parle de
   // celui qui CONDUIT (« un Mitarbeiter ne conduit pas du lundi au dimanche,
   // chaque jour, aller et retour »). Écrire « fahren » à un passager lui prête
-  // un volant qu'il n'a pas. Le signal se déclenche encore — les jours loin de
-  // chez lui sont les mêmes —, mais il dit ce qui est vrai. QUE ce signal
-  // doive se déclencher du tout pour un passager est une question de
-  // conception, posée à Wilfrid, pas tranchée ici.
+  // un volant qu'il n'a pas.
+  //
+  // LA QUESTION QUE CE COMMENTAIRE LAISSAIT OUVERTE EST TRANCHÉE. J'avais
+  // écrit ici « que ce signal doive se déclencher du tout pour un passager
+  // est une question de conception, posée à Wilfrid, pas tranchée ici ».
+  // Elle l'est : décision 47, « il se déclenche, à un seuil plus élevé que
+  // pour un conducteur, et sa phrase dit qu'il est passager ». Un commentaire
+  // qui dit « ouvert » quand c'est décidé est une fausse affirmation dans le
+  // code, et elle ferait hésiter la prochaine main.
   const alsMitfahrer = kostenQuelle === "mitfahrer";
   if (ruhe)
     gruende.push(alsMitfahrer
       ? `${t} Tage in Folge täglich hin und zurück, als Mitfahrer: er fährt nicht selbst,`
-        + " die Zeit von zu Hause weg bleibt dieselbe"
+        + ` die Zeit von zu Hause weg bleibt dieselbe (Schwelle für Mitfahrer: ${ruheSchwelle} Tage)`
       : (t >= 7
         ? `${t} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren`
         : `${t} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen`));
   const aktiv = !unterkunftVorhanden && (kosten || ruhe);
   const stark = aktiv && (ruhe || (vergleich.pendelnEuro || 0) >= P.tankHochAbEuro);
-  return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"),
+  // ------------------------------------------------------------
+  //  DÉCISION 50 du 01.10.2026 — LA RAISON SORT DE L'INFOBULLE.
+  //
+  //  Mesuré en production le 01.10 : les raisons du repère ⛽ du Wochenplan
+  //  vivaient UNIQUEMENT dans son attribut `title`. Au bureau la souris les
+  //  montre ; sur un téléphone un `title` n'existe pas pour un doigt. Le
+  //  planificateur lisait « Unterkunft prüfen » et jamais POURQUOI — or le
+  //  pourquoi est tout l'objet du repère.
+  //
+  //  `kurz` est donc la raison NOMMÉE en une ligne, pour l'écran ; `gruende`
+  //  reste le détail complet, pour l'infobulle au bureau. Les deux vivent
+  //  ICI, dans la couche pure, et non dans le JSX : une phrase que l'homme
+  //  lit se juge au banc comme un montant.
+  //
+  //  Elle porte le CHIFFRE qui décide, pas seulement le nom de la famille :
+  //  « 500,00 € pour 5 Tage » dit à celui qui planifie ce qu'il risque,
+  //  « Kosten » ne lui dit rien.
+  // ------------------------------------------------------------
+  //  ET ELLE SE TAIT QUAND LE SIGNAL SE TAIT. Trouvé par son propre banc :
+  //  `kosten` se calcule sans regarder le lit d'ici, si bien qu'un homme
+  //  LOGÉ sur place rendait encore « 450,00 € Tank für 5 Tage » alors que
+  //  `aktiv` valait faux. L'écran ne le montrait pas, puisqu'il ne rend rien
+  //  sans `aktiv` — mais un champ qui porte une raison pendant que le signal
+  //  dit « rien à signaler » finit par être affiché ailleurs sans sa garde.
+  //  Une seule vérité par objet : pas de signal, pas de raison.
+  const kurz = !aktiv ? "" : [
+    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${t} Tage` : null,
+    ruhe ? (alsMitfahrer ? `${t} Tage in Folge unterwegs` : `${t} Tage in Folge am Steuer`) : null,
+    alsMitfahrer && !kosten ? "Mitfahrer: kein eigener Fahrtpreis" : null,
+    unterkunftAndereBaustelle && (kosten || ruhe) ? "Bett auf einer anderen Baustelle" : null,
+  ].filter(Boolean).join(" · ");
+  return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"), kurz,
     mitfahrer: alsMitfahrer,
+    // Le seuil de repos RÉELLEMENT appliqué, rendu pour qu'un banc le juge et
+    // pour que l'écran puisse le dire. Un seuil qu'on ne peut pas lire ne se
+    // vérifie pas (décision 47).
+    ruheSchwelle,
     familien: [kosten ? "kosten" : null, ruhe ? "ruhe" : null].filter(Boolean),
     gruende, vergleich };
 }

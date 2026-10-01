@@ -8983,14 +8983,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     if(!uh2||unterkunftPasstZuBaustelle(uh2.unterkunft,title))return null;
                     return<span className="wchip amber" style={{marginLeft:3}}
                       title={tt("Unterkunft gehört zu einer anderen Baustelle")}>⚠ {uh2.unterkunft.baustelle}</span>;})()}
-                  {/* Wortlaut 269 ③ / 273 ③ : le planning PRÉVIENT. Un signe, ses
-                      raisons dans l'infobulle et en toutes lettres, aucun blocage ;
-                      la décision se prend dans Unterkunft → Entscheidung. */}
+                  {/* Wortlaut 269 ③ / 273 ③ : le planning PRÉVIENT, aucun blocage ;
+                      la décision se prend dans Unterkunft → Entscheidung.
+                      DÉCISION 50 (01.10) — LA RAISON SORT DE L'INFOBULLE. Mesuré en
+                      production ce jour : les raisons ne vivaient que dans le `title`.
+                      Au bureau la souris les montre ; sur un téléphone un `title`
+                      n'existe pas pour un doigt, et le planificateur lisait « prüfen »
+                      sans jamais savoir pourquoi. La raison nommée (`sig.kurz`, écrite
+                      dans la couche pure et jugée au banc) s'écrit donc SOUS le repère,
+                      au doigt comme à la souris ; le détail complet reste dans
+                      l'infobulle. */}
                   {(()=>{const sig=tankSignalVon(nmw,title,b.addr,dd?isoDay(dd):"");
                     if(!sig||!sig.aktiv)return null;
-                    return<span className={"wchip "+(sig.stufe==="hoch"?"red":"amber")} style={{marginLeft:3}}
-                      data-anker="wochenplan.unterkunft-pruefen"
-                      title={[tt("Tankgeld oder Unterkunft prüfen"),...sig.gruende].join(" · ")}>⛽ {tt("Unterkunft prüfen")}</span>;})()}</td>
+                    const detail=[tt("Tankgeld oder Unterkunft prüfen"),...sig.gruende].join(" · ");
+                    return<span className="wp-uk-sig" data-anker="wochenplan.unterkunft-pruefen-block">
+                      <span className={"wchip "+(sig.stufe==="hoch"?"red":"amber")}
+                        data-anker="wochenplan.unterkunft-pruefen"
+                        title={detail}>⛽ {tt("Unterkunft prüfen")}</span>
+                      {sig.kurz&&<span className="wp-uk-grund" data-anker="wochenplan.unterkunft-pruefen.grund"
+                        title={detail}>{sig.kurz}</span>}</span>;})()}</td>
                 <td className="c k2-auto"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/>{(()=>{
                   // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
                   const c=fgChipVon(nmw,dd);

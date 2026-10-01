@@ -12967,6 +12967,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2) var(--sp-3)}
 .uke-param-name{font-weight:var(--fw-stark);color:var(--tx-body);min-width:14ch}
 .uke-param-wert{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+/* -- DECISION 37 : le geste de confirmation, et le motif de son refus. En
+      colonne, donc une base de 100% ferait une hauteur et non une largeur :
+      les enfants gardent leur hauteur naturelle (revue du 30.09). -- */
+.uke-param-bestaetigen{display:flex;flex-direction:column;align-items:flex-start;
+ gap:var(--sp-2);min-width:0}
+.uke-param-bestaetigen>button{min-height:var(--tap)}
 
 /* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
 .uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
@@ -13073,6 +13079,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
    [role=button] — un summary est une cible que le doigt touche et que
    personne ne compte. Meme forme que le frere : la hauteur, pas l allure. */
 .uke-fiche-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center}
+/* DECISION 50 (01.10.2026) — LA RAISON DU REPERE SOUS LE REPERE. Mesuree en
+   production : les raisons ne vivaient que dans le title, et un title n existe
+   pas pour un doigt. Le bloc empile le repere et sa raison dans la cellule du
+   Wochenplan ; la raison se replie au lieu de pousser la colonne, parce qu une
+   cellule de plan est etroite et qu une ligne qui elargit le tableau se paie
+   sur les sept jours. */
+.wp-uk-sig{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:3px;min-width:0;max-width:100%}
+.wp-uk-grund{font-size:var(--t-klein);color:var(--tx-muted);line-height:1.25;overflow-wrap:break-word;white-space:normal;max-width:100%}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}

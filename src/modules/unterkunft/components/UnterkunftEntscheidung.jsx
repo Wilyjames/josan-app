@@ -45,7 +45,9 @@
 //  avance par étapes jusqu'à « Buchung bestätigt ».
 //
 //  LES ANCRES, dans la forme de P1 (`<zone>[.<geste>]`) :
-//    unterkunft-entscheidung, .parameter, .parameter.<feld>, .liste, .leer,
+//    unterkunft-entscheidung, .parameter, .parameter.<feld>,
+//    .parameter.bestaetigen, .parameter.bestaetigen.grund, .parameter.fehler,
+//    .liste, .leer,
 //    .fall, .fall.stand, .fall.entfernung, .fall.naechte, .fall.fahrt,
 //    .fall.unterkunft, .fall.ersparnis, .fall.dringlichkeit, .fall.suche,
 //    .fall.angebot.<preis|fix|lokal|storno>, .fall.wahl.<unterkunft|fahrt|offen>,
@@ -76,6 +78,7 @@ import {
   ENTSCHEIDUNG_WAHL, zuordnungAusEntscheidung, ORIENTIERUNG_TEXT, ORIENTIERUNGEN,
   suchLinks, suchFiche, aufenthaltDaten, fahrLast, SCHRITT_TEXT, UNTERKUNFT_SCHRITTE,
   kandidatFehler, regelMitKraftstoff, wirtschaftlichkeitsGrenze,
+  bestaetigerPruefen, bestaetigungStand, bestaetigungPatch,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
 import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from "../tankgeld.js";
@@ -169,6 +172,9 @@ export default function UnterkunftEntscheidung({
   const [gruende, setGruende] = useState({});
   const [fehler, setFehler] = useState({});
   const [paramOffen, setParamOffen] = useState(false);
+  // DÉCISION 37 : le motif d'un refus de la porte, et le geste en cours.
+  const [paramFehler, setParamFehler] = useState("");
+  const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
 
   const qE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -183,6 +189,28 @@ export default function UnterkunftEntscheidung({
 
   const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
+  // DÉCISION 37 — l'état de la confirmation et la qualité de l'acteur se
+  // LISENT de la couche pure : l'écran ne décide pas lui-même ce qu'est un
+  // nom, sinon la règle vivrait à deux endroits.
+  const stand = useMemo(() => bestaetigungStand(regeln), [regeln]);
+  const bestaetiger = useMemo(() => bestaetigerPruefen(akteur), [akteur]);
+
+  /** Confirmer les sept paramètres au nom de JOSAN. Le patch ne porte QUE le
+   *  jour et le nom : aucun seuil ne bouge. Un acteur qui n'est qu'une
+   *  fonction n'écrit rien, et le motif s'affiche au lieu du geste. */
+  async function bestaetigen() {
+    setParamFehler("");
+    const patch = bestaetigungPatch(akteur, heuteIso());
+    if (!patch) { setParamFehler(tt(bestaetiger.grund)); return; }
+    setBestaetigtLaeuft(true);
+    try {
+      await unterkunftEntscheidungRegelnRepository.parameterSetzen(patch, akteur);
+      await qP.refetch();
+      if (toast) toast(tt("Von JOSAN bestätigt."));
+    } catch (e) {
+      setParamFehler((e && e.message) || tt("Die Bestätigung wurde nicht gespeichert."));
+    } finally { setBestaetigtLaeuft(false); }
+  }
 
   /** La clé d'un cas : la personne, le chantier et le début. C'est la même
    *  que celle du refus de doublon à la porte. */
@@ -416,6 +444,35 @@ export default function UnterkunftEntscheidung({
               </li>
             ))}
           </ul>
+        )}
+        {/* DÉCISION 37 — LE GESTE QUI MANQUAIT. Tant qu'il n'est pas posé, les
+            sept valeurs s'affichent comme PROPOSÉES. Le bouton ne change aucun
+            seuil : il inscrit le jour et le NOM de qui tranche pour la maison.
+            Et quand la session ne porte qu'une fonction, il ne se joue pas et
+            dit pourquoi : un refus muet laisserait croire à une panne. */}
+        {paramOffen && !stand.bestaetigt && (
+          <div className="uke-param-bestaetigen">
+            <button type="button" className="btn primary"
+              data-anker="unterkunft-entscheidung.parameter.bestaetigen"
+              disabled={!bestaetiger.ok || bestaetigtLaeuft}
+              title={bestaetiger.ok ? "" : tt(bestaetiger.grund)}
+              onClick={bestaetigen}>
+              {tt("Von JOSAN bestätigen")}
+            </button>
+            <span className="hint">
+              {tt("Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.")}
+            </span>
+            {!bestaetiger.ok && (
+              <div className="uke-fehler" role="note"
+                data-anker="unterkunft-entscheidung.parameter.bestaetigen.grund">
+                {tt(bestaetiger.grund)}
+              </div>
+            )}
+            {paramFehler && (
+              <div className="uke-fehler" role="alert"
+                data-anker="unterkunft-entscheidung.parameter.fehler">{paramFehler}</div>
+            )}
+          </div>
         )}
       </section>
 
