@@ -8263,6 +8263,27 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
 .dka-akt{display:flex;gap:8px;flex-wrap:wrap}
 .dka-akt>button{min-height:44px}
+/* 01.10.2026 . clause 311 . DEUX BANDES PLEINE LARGEUR COUPAIENT LA RANGEE EN
+   TROIS. Mesure a 1440 px, document ouvert : onze boutons dans cette rangee,
+   neuf en largeur naturelle de 101 a 221 px, et DEUX en 926 px, c est a dire
+   toute la largeur, l un sous l autre. La rangee se repliait donc en trois
+   morceaux et chaque bouton principal mangeait une ligne entiere pour un
+   libelle de deux cents pixels.
+
+   LA CAUSE N EST PAS ICI mais dans .btn-prim, qui porte width:100% parce
+   qu elle a ete dessinee pour le bouton unique d un formulaire (constat de la
+   fenetre 5, mesure trois fois ailleurs : 1 090 px pour un mot de 81 dans le
+   Kompass, 648 px pour un mot de 48 dans le Bericht-Leser). Soixante-quatre
+   fichiers emploient cette classe, et quinze s en servent a bon droit : la
+   corriger a la racine est une decision pour Wilfrid, pas un geste d ecran.
+   Elle est donc BORNEE ici, dans sa rangee, comme la fenetre 5 le fait chez
+   elle.
+
+   ET DEUX DEFAUTS SE DECOUVRENT QUAND LA LARGEUR EST RENDUE, invisibles tant
+   que width:100% les ecrasait (la fenetre 5 les a payes avant moi) : le
+   bouton se retrouve centre et sans rembourrage horizontal. Les deux sont
+   repris ici. */
+.dka-akt>.btn-prim{width:auto;padding-left:var(--sp-4);padding-right:var(--sp-4)}
 .dka-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
 .dka-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
 .dka-block{border-top:1px solid ${C.line};padding-top:12px}
