@@ -14279,6 +14279,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LA COLONNE COLLANTE ---- */
 
+/* 15 · LA ZEITERFASSUNG : DES FICHES QUI GARDAIENT LA LARGEUR D UN TABLEAU.
+   Constat de la fenetre integratrice, la fenetre 6 etant hors ligne.
+   Sous 620 px, .ze-tbl se transforme deja en fiches : les lignes deviennent
+   des blocs, les en-tetes sont retires du flux et chaque valeur porte son
+   libelle par data-label. Le dessin du telephone est donc deja fait, et il
+   est bon.
+   CE QUI RESTAIT : la table gardait min-width:max-content, pose a la ligne
+   3159 sur .tbl-wrap table pour permettre le defilement lateral d un VRAI
+   tableau. Devenue une pile de fiches, elle n a plus de colonnes a faire
+   defiler, mais elle prenait toujours la largeur de son contenu le plus
+   large : 369 px dans un cadre de 330. Chacune des seize fiches de l ecran
+   defilait donc lateralement de 39 px, pour rien.
+   L IDIOME EST DEJA DANS CETTE FEUILLE, applique ailleurs aux memes
+   conditions (voir .nw-karten table.tbl et .mbk .tbl) : une table devenue
+   fiches rend sa largeur minimale. On le pose ici aussi.
+   MESURE a 375 px : table de 369 a 330 px, les SEIZE cadres passent de
+   39 px de debordement a zero, aucun texte vertical, la page ne deborde
+   pas. */
+@media screen and (max-width:620px){
+ .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
+}
+/* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
+
+
 
 
 
