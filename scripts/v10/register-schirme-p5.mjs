@@ -32,6 +32,8 @@ import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker
 // de LEUR source, comme les deux listes au-dessus. Une troisième copie ici
 // divergerait au premier renommage.
 import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
+// 01.10.2026 · S7 — les ancres de « Machbarkeit prüfen », de leur source.
+import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } from "../../src/lib/zwilling/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1078,6 +1080,76 @@ if (pflichtenGemountet) {
   });
 }
 
+// ============================================================
+//  01.10.2026 · S7 (Wortlaut 268, Wortlaut 274) — « MACHBARKEIT PRÜFEN ».
+//
+//  Ce n'est pas un écran à part : un panneau DANS la fiche d'un projet
+//  (module Projekte), monté par ProjekteBereich.jsx sous l'ancre
+//  `machbarkeit.tor`. Ses ancres viennent de leur source
+//  (`src/lib/zwilling/anker.js`), que le composant et le banc de chaîne citent.
+//  Il n'entre que si l'hôte le monte vraiment, AVEC les trois sources de
+//  l'application (verf, antraege, qualis) passées au panneau : sans elles il
+//  rendrait « nicht gelesen » partout, juste, mais le registre affirmerait une
+//  prise sans prise.
+// ============================================================
+const MB_WIRT = "src/modules/projekte/components/ProjekteBereich.jsx";
+const machbarkeitGemountet = (() => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, MB_WIRT), "utf8"); } catch { return false; }
+  return q.includes("<MachbarkeitPanel") && q.includes("verf={verf} antraege={antraege} qualis={qualis}")
+    && q.includes(`data-anker="${MACHBARKEIT_WIRT_ANKER}"`);
+})();
+if (machbarkeitGemountet) {
+  schirme.push({
+    id: "machbarkeit",
+    titel: "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter",
+    geboren: "2026-10-01",
+    klausel: "268, 274 (concept concret v1 §1 « Zwilling », entreprise vivante v1 §8), 232 (ancres et recette)",
+    phase: "S · S7 (le jumeau numérique, première des sept dimensions, Wortlaut 290)",
+    datei: "src/modules/projekte/components/MachbarkeitPanel.jsx",
+    profile: ["projektmanager", "chefin", "master", "teamleiter", "statistiker"],
+    tueren: [{
+      weg: "PROJEKTE > un projet > section « MACHBARKEIT PRÜFEN »",
+      sicht: "projekte", wirt: MB_WIRT,
+      anker: [MACHBARKEIT_WIRT_ANKER],
+    }],
+    anker: [...MACHBARKEIT_ANKER],
+    ankerGabarit: MACHBARKEIT_ANKER_GABARIT.map((g) => ({ ...g })),
+    rezepte: [
+      {
+        id: "mb-r1",
+        titel: "Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs",
+        gesten: [
+          "Ouvrir un projet, renseigner dans machbarkeit.anfrage la période, l'horaire et les fonctions par vacation, puis presser machbarkeit.pruefen.",
+        ],
+        lesen: [
+          "machbarkeit.tabelle porte une ligne par fonction demandée, puis Material, Unterkunft, Wirtschaft (machbarkeit.zeile-0 …) ; une nuit sans couverture se lit « fehlt » avec les exclus et leur motif ; machbarkeit.option-A nomme la personne ET la vacation qu'elle découvrirait sur son chantier d'origine, avec « Am Ursprung ist kein Ersatz in Sicht » quand personne ne la remplace ; machbarkeit.option-B dit « Preis fehlt » tant qu'aucun prix n'est saisi.",
+        ],
+      },
+      {
+        id: "mb-r2",
+        titel: "Une source non lue ne rend pas « faisable »",
+        gesten: [
+          "Presser machbarkeit.pruefen avant que les dossiers du personnel ou les décisions d'hébergement aient répondu.",
+        ],
+        lesen: [
+          "machbarkeit.stand porte « Nicht gelesen » et nomme chaque source muette ; une ligne qui n'a pas pu juger dit « Nicht beurteilbar », jamais « Gedeckt » ; machbarkeit.stand dit aussi « Simulation — es wird nichts geschrieben. ».",
+        ],
+      },
+      {
+        id: "mb-r3",
+        titel: "La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+        gesten: [
+          "Choisir une option dans machbarkeit.variante, écrire le motif, presser machbarkeit.variante.speichern ; puis, sous la Geschäftsführung, écrire au moins une condition et presser machbarkeit.annehmen-0.",
+        ],
+        lesen: [
+          "machbarkeit.varianten porte la variante avec son auteur nommé, l'heure et le motif, puis « Angenommen » avec les conditions ; le Verlauf porte « Machbarkeit: Variante gespeichert » et « Machbarkeit: Auftrag unter Bedingungen angenommen » ; le Wochenplan est inchangé ; le Teamleiter reçoit la cloche « Auftrag unter Bedingungen angenommen » qui dit que le plan n'est pas encore modifié.",
+        ],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -1086,7 +1158,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,

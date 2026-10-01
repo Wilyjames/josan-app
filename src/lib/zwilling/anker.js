@@ -25,6 +25,9 @@ export const MACHBARKEIT_ANKER = Object.freeze([
   "machbarkeit.stand",
   "machbarkeit.tabelle",
   "machbarkeit.optionen",
+  "machbarkeit.option-A",
+  "machbarkeit.option-B",
+  "machbarkeit.option-C",
   "machbarkeit.wirtschaft",
   "machbarkeit.variante",
   "machbarkeit.variante.speichern",
@@ -34,7 +37,6 @@ export const MACHBARKEIT_ANKER = Object.freeze([
 /** Les ancres de gabarit : une par ligne rendue, composée à l'exécution. */
 export const MACHBARKEIT_ANKER_GABARIT = Object.freeze([
   { praefix: "machbarkeit.zeile-", beispiel: "machbarkeit.zeile-0", was: "une ligne du tableau du §1 (fonction, Matériel, Unterkunft, Wirtschaft)" },
-  { praefix: "machbarkeit.option-", beispiel: "machbarkeit.option-A", was: "le bloc d'une option (A, B, C)" },
   { praefix: "machbarkeit.annehmen-", beispiel: "machbarkeit.annehmen-0", was: "le geste « unter Bedingungen annehmen » d'une variante enregistrée — posé seulement pour qui peut accepter (S38)" },
   { praefix: "machbarkeit.verwerfen-", beispiel: "machbarkeit.verwerfen-0", was: "le geste « verwerfen » d'une variante enregistrée" },
 ]);

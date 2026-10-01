@@ -2735,6 +2735,96 @@
      ]
     }
    ]
+  },
+  {
+   "id": "machbarkeit",
+   "titel": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter",
+   "geboren": "2026-10-01",
+   "klausel": "268, 274 (concept concret v1 §1 « Zwilling », entreprise vivante v1 §8), 232 (ancres et recette)",
+   "phase": "S · S7 (le jumeau numérique, première des sept dimensions, Wortlaut 290)",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "profile": [
+    "projektmanager",
+    "chefin",
+    "master",
+    "teamleiter",
+    "statistiker"
+   ],
+   "tueren": [
+    {
+     "weg": "PROJEKTE > un projet > section « MACHBARKEIT PRÜFEN »",
+     "sicht": "projekte",
+     "wirt": "src/modules/projekte/components/ProjekteBereich.jsx",
+     "anker": [
+      "machbarkeit.tor"
+     ]
+    }
+   ],
+   "anker": [
+    "machbarkeit.panel",
+    "machbarkeit.anfrage",
+    "machbarkeit.pruefen",
+    "machbarkeit.simulation",
+    "machbarkeit.stand",
+    "machbarkeit.tabelle",
+    "machbarkeit.optionen",
+    "machbarkeit.option-A",
+    "machbarkeit.option-B",
+    "machbarkeit.option-C",
+    "machbarkeit.wirtschaft",
+    "machbarkeit.variante",
+    "machbarkeit.variante.speichern",
+    "machbarkeit.varianten"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "machbarkeit.zeile-",
+     "beispiel": "machbarkeit.zeile-0",
+     "was": "une ligne du tableau du §1 (fonction, Matériel, Unterkunft, Wirtschaft)"
+    },
+    {
+     "praefix": "machbarkeit.annehmen-",
+     "beispiel": "machbarkeit.annehmen-0",
+     "was": "le geste « unter Bedingungen annehmen » d'une variante enregistrée — posé seulement pour qui peut accepter (S38)"
+    },
+    {
+     "praefix": "machbarkeit.verwerfen-",
+     "beispiel": "machbarkeit.verwerfen-0",
+     "was": "le geste « verwerfen » d'une variante enregistrée"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "mb-r1",
+     "titel": "Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs",
+     "gesten": [
+      "Ouvrir un projet, renseigner dans machbarkeit.anfrage la période, l'horaire et les fonctions par vacation, puis presser machbarkeit.pruefen."
+     ],
+     "lesen": [
+      "machbarkeit.tabelle porte une ligne par fonction demandée, puis Material, Unterkunft, Wirtschaft (machbarkeit.zeile-0 …) ; une nuit sans couverture se lit « fehlt » avec les exclus et leur motif ; machbarkeit.option-A nomme la personne ET la vacation qu'elle découvrirait sur son chantier d'origine, avec « Am Ursprung ist kein Ersatz in Sicht » quand personne ne la remplace ; machbarkeit.option-B dit « Preis fehlt » tant qu'aucun prix n'est saisi."
+     ]
+    },
+    {
+     "id": "mb-r2",
+     "titel": "Une source non lue ne rend pas « faisable »",
+     "gesten": [
+      "Presser machbarkeit.pruefen avant que les dossiers du personnel ou les décisions d'hébergement aient répondu."
+     ],
+     "lesen": [
+      "machbarkeit.stand porte « Nicht gelesen » et nomme chaque source muette ; une ligne qui n'a pas pu juger dit « Nicht beurteilbar », jamais « Gedeckt » ; machbarkeit.stand dit aussi « Simulation — es wird nichts geschrieben. »."
+     ]
+    },
+    {
+     "id": "mb-r3",
+     "titel": "La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+     "gesten": [
+      "Choisir une option dans machbarkeit.variante, écrire le motif, presser machbarkeit.variante.speichern ; puis, sous la Geschäftsführung, écrire au moins une condition et presser machbarkeit.annehmen-0."
+     ],
+     "lesen": [
+      "machbarkeit.varianten porte la variante avec son auteur nommé, l'heure et le motif, puis « Angenommen » avec les conditions ; le Verlauf porte « Machbarkeit: Variante gespeichert » et « Machbarkeit: Auftrag unter Bedingungen angenommen » ; le Wochenplan est inchangé ; le Teamleiter reçoit la cloche « Auftrag unter Bedingungen angenommen » qui dit que le plan n'est pas encore modifié."
+     ]
+    }
+   ]
   }
  ],
  "gemeinsameWirtAnker": [

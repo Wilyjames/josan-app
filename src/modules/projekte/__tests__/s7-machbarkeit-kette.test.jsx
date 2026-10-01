@@ -112,7 +112,7 @@ describe("② la porte de l'hôte et les sources que l'hôte doit donner", () =>
     expect(html).toContain("Machbarkeit prüfen");
   });
   it("la fiche du projet monte le panneau sous son ancre et lui passe les trois sources de l'hôte", () => {
-    expect(SCHIRM).toContain("data-anker={MACHBARKEIT_WIRT_ANKER}");
+    expect(SCHIRM).toContain(`data-anker="${MACHBARKEIT_WIRT_ANKER}"`);
     expect(SCHIRM).toMatch(/<MachbarkeitPanel key=\{projekt\.id\}[\s\S]{0,400}verf=\{verf\} antraege=\{antraege\} qualis=\{qualis\}/);
     expect(MACHBARKEIT_WIRT_ANKER).toBe("machbarkeit.tor");
   });

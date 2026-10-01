@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel, { MACHBARKEIT_WIRT_ANKER } from "./MachbarkeitPanel.jsx";
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -740,7 +740,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           une variante (Verlauf) et l'accepte sous conditions. Rien n'écrit le
           Wochenplan ici. La clé suit le projet : un autre projet repart d'une
           Anfrage neuve. ---- */}
-      <div data-anker={MACHBARKEIT_WIRT_ANKER}>
+      <div data-anker="machbarkeit.tor">
         <MachbarkeitPanel key={projekt.id} projekt={projekt}
           weeks={data && Array.isArray(data.weeks) ? data.weeks : null}
           sd={data && data.stammdaten ? data.stammdaten : null}
