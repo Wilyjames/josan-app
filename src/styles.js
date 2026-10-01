@@ -15771,6 +15771,8 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .jar{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
  padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);
  font-size:var(--t-klein);color:var(--tx-muted)}
+/* La question posee avant les deux boutons : elle ne retrecit pas sous eux. */
+.jar-f{flex:0 1 auto;min-width:0;overflow-wrap:break-word}
 .jar-btn{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);
  border-radius:var(--r-s);border:1px solid var(--linie);background:var(--flaeche);
  color:var(--tinte);font-family:inherit;font-size:var(--t-klein)}
@@ -15794,6 +15796,16 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .jaa-akt{flex-wrap:nowrap}
  .jaa-btn{flex:1 1 50%}
  .jar-kz{margin-left:0}
+ /* 02.10.2026 . MESURE AU TELEPHONE, 375 px : LE QUATRIEME ONGLET EST A MOI,
+    ET LE DEBORDEMENT QU IL CAUSE AUSSI. La rangee des onglets porte deja
+    overflow-x:auto et flex-wrap:nowrap ; a trois onglets elle tenait dans ses
+    330 px, a quatre son contenu fait 409 et le dernier commence a 353 : il
+    sort du cadre, et il faut le DEVINER puis balayer pour l atteindre. Un
+    onglet qu on ne voit pas est une porte qu on ne voit pas, et un defilement
+    horizontal dans une page qui defile deja est la neuvieme faute de l
+    etalon. Au telephone, la rangee se replie donc sur deux lignes : tout se
+    voit, et rien ne defile. */
+ .ja-reiter{flex-wrap:wrap;overflow-x:visible}
 }
 
 /* LE SOMBRE, COMPLET (charte 4B point 10). */
