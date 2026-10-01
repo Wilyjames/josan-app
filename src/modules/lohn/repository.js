@@ -27,7 +27,7 @@ import { VMA_DEF, VMA_MODI, vmaRegelAm, gueltigAbVon } from "../../lib/lohn.js";
 // PORTE, celle que tout appelant traverse.
 // 03.09.2026 — REJEU (nicht-tests-b) : `verlaufAkteur` entre ici pour que la
 // PERSONNE de la session passe avant le nom de la porte (voir konfigSetzen).
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { monthKey, berlinDatum } from "../../lib/dates.js";
 // n°91 — aucun montant ne se compose à la main dans une phrase du moteur :
@@ -632,7 +632,7 @@ const _lohnRepositoryRoh = {
         // toujours « Lohnbüro », il reste vert et n'a pas été touché.
         // Preuve : agenten-nachspiel-lohn-konfig-akteur.test.js ①②③.
         await logEreignis({ domaene: "lohn", aktion: "lohn_konfig_geaendert",
-          akteur: akteur || (verlaufAkteur() || {}).name || "Lohnbüro", ref: LOHN_KONFIG_KEY,
+          akteur: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || "Lohnbüro", ref: LOHN_KONFIG_KEY,
           vorher: je(alt), nachher: je(neu), details: { regeln: geaendert } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }
@@ -692,7 +692,7 @@ const _lohnRepositoryRoh = {
     // ③ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
     try {
       await logEreignis({ domaene: "lohn", aktion: "vma_regel_geaendert",
-        akteur: akteur || (verlaufAkteur() || {}).name || "Lohnbüro",
+        akteur: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || "Lohnbüro",
         ref: { regel: "VMA", modus: neu.modus },
         vorher: vmaRegelText(alt), nachher: vmaRegelText(jetzt),
         details: { modus: neu.modus, satz: neu.satz, schwelle: neu.schwelle,
@@ -783,7 +783,7 @@ const _lohnRepositoryRoh = {
     const alt = konditionAm(alle, schluessel, neu.gueltigAb);
     if (alt && alt.gueltigAb === neu.gueltigAb && alt.wert === neu.wert) return alt;
     const rec = { ...neu,
-      gesetztVon: clean(akteur) || (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung"),
+      gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"),
       gesetztAm: new Date().toISOString() };
     await sSet(LOHN_KONDITIONEN_KEY, [...alle.filter((k) => k && k.id !== rec.id), rec]);
     konditionenInvalidiere();
@@ -820,7 +820,7 @@ const _lohnRepositoryRoh = {
     if (alt.zurueckgenommen) throw new Error(tt("Diese Kondition ist bereits zurückgenommen"));
     const zu = await monatZu(konditionMonat(alt.gueltigAb));
     if (zu) throw new Error(zu);
-    const wer = clean(akteur) || (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung");
+    const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung");
     const rec = { ...alt,
       zurueckgenommen: { am: new Date().toISOString(), von: wer, grund: clean(grund) } };
     await sSet(LOHN_KONDITIONEN_KEY, alle.map((k) => (k && clean(k.id) === clean(id) ? rec : k)));

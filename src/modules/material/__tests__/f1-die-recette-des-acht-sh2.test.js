@@ -56,7 +56,11 @@ describe("F1 ① — les huit Sh2 : le plan, le geste, et le même bilan partout
       akteur: "Sakra", fotoId: "foto-1", fotoName: "verbrauch.jpg" }),
     bew({ id: "b4", typ: "rueckgabe", menge: 2, ts: "2026-10-05T18:00:00.000Z", akteur: "Lagerist" }),
   ]).bewegungen;
-  const bilanz = schichtBilanz({ bedarf, bewegungen, schicht: SCHICHT });
+  // 01.10.2026 · DÉCISION 38 — la recette pose six Sh2 « utilisés » et rien
+  // dehors : elle suppose un CONSOMMABLE. La règle est désormais une colonne
+  // du catalogue, article par article ; la fiche le dit donc ici.
+  const inventar = [{ id: "std-sh2", name: "Sh2-Scheiben", verbrauchsart: "verbrauchbar" }];
+  const bilanz = schichtBilanz({ bedarf, bewegungen, schicht: SCHICHT, inventar });
   const z = bilanz.zeilen[0];
 
   it("les cinq nombres du geste sont SÉPARÉS — sorti n'est jamais utilisé", () => {
@@ -82,6 +86,18 @@ describe("F1 ① — les huit Sh2 : le plan, le geste, et le même bilan partout
 
   it("rien ne reste dehors : 8 sortis − 6 utilisés − 2 rendus = 0", () => {
     expect(z.offen).toBe(0);
+    expect(z.verbrauchsart).toBe("verbrauchbar");
+    expect(z.verbrauchSoldiert).toBe(true);
+  });
+
+  it("décision 38 : la MÊME Schicht sans la colonne compte les six comme dehors (défaut durable)", () => {
+    const ohne = schichtBilanz({ bedarf, bewegungen, schicht: SCHICHT }).zeilen[0];
+    expect(ohne.offen).toBe(6);
+    expect(ohne.verbrauchsart).toBeNull();
+    expect(ohne.verbrauchSoldiert).toBe(false);
+    expect(ohne.verbrauchsartSatz).toMatch(/nicht angegeben/);
+    // Le fait confirmé, lui, ne bouge pas : seul ce qui est DEHORS dépend de la règle.
+    expect(ohne.bestaetigterVerbrauch).toBe(6);
   });
 
   it("le fait CONFIRMÉ vaut six, et il porte sa preuve", () => {

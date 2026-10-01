@@ -54,7 +54,7 @@ import { torWache } from "../torwache.js";
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
 import { logEreignis, akteurPerson } from "../verlauf.js";
 import { saveFile } from "../files.js";
-import { uid } from "../format.js";
+import { clean, uid } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
@@ -141,7 +141,10 @@ function invalidateDokumente() {
 const wache = torWache(DOKUMENTE_BEREICH, {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
     "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
-  je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH },
+  // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
+  // que retirer une pièce de la circulation n est pas la même chose que la
+  // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
+  je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH, archivieren: "dokument_archivieren" },
 });
 
 /** La liste du magasin, toujours une LISTE (le magasin est un tableau de
@@ -186,12 +189,15 @@ const setze = (liste, dok) => {
 // est inscrit dans `verlauf/__tests__/aktionen-balayage.js` (rang 0) ; il ne
 // s'appelle surtout PAS `spure`, que le balayage lirait comme un émetteur à
 // objet et sur lequel il ne récolterait rien, en silence.
-const dokumentSpur = (aktion, dok, extra) => {
+const dokumentSpur = (aktion, dok, extra, wer = null) => {
   try {
     logEreignis({
       aktion, domaene: "dateien",
       ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
       details: extra || null,
+      // L5, §3.5 et §6.2 — `wer` : le client qui signe sur l'appareil du Sakra
+      // est l'acteur, sous le rôle « Kunde » ; le Sakra est nommé dans les détails.
+      ...(wer && wer.akteur ? { akteur: wer.akteur, rolle: wer.rolle || null } : {}),
     });
   } catch { /* une trace qui échoue ne change pas le fait */ }
 };
@@ -849,7 +855,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
    *  ============================================================
    */
-  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
@@ -894,7 +900,10 @@ const _ablageRoh = {
       // Le choix du papier n'ouvre AUCUNE tâche, et le journal le dit : un
       // lecteur du Verlauf ne doit pas avoir à le redéduire.
       aufgabe: gelesen ? gelesen.aufgabe : null,
-    });
+      // L5, §3.5 — seulement pour les deux arts du client (correction, papier).
+      imAuftragVon: (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) ? akteurPerson(imAuftragVon) : null,
+    }, (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) && akteurPerson(imAuftragVon)
+      ? { akteur: person, rolle: "Kunde" } : null);
     return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null };
   },
 
@@ -927,12 +936,28 @@ const _ablageRoh = {
   },
 
   /**
-   *  01.10.2026 · concept LN digital §3.3 et §3.4 — « TÉLÉCHARGEMENT EFFECTUÉ ».
+   *  01.10.2026 · concept LN digital §3.3 et §3.4 — « TÉLÉCHARGEMENT EFFECTUÉ »,
+   *  ET LA DÉCISION 21-57 n°22 QUI LE CORRIGE.
    *
-   *  Le PDF est descendu sur un appareil : c'est un ARTEFACT PARTI. Le concept
-   *  range donc `herunterladen` avec `versenden` et `teilen` — « dès qu'une
-   *  version est envoyée … son contenu distribué est conservé » —, et cette
-   *  porte pose la marque de distribution en même temps que le fait.
+   *  CE QUI ÉTAIT ÉCRIT ICI, et qui vient d'être tranché autrement : le concept
+   *  range `herunterladen` avec `versenden` et `teilen` sous « tout artefact
+   *  parti », et cette porte posait donc la marque de distribution avec le fait.
+   *
+   *  « C'est plus dur que l'intention : un manager qui descend la feuille pour
+   *  la RELIRE ne pourrait plus la corriger, et sa correction ferait une v2 pour
+   *  rien. Un fichier descendu sur son propre appareil n'est pas un artefact
+   *  parti. » La marque est donc RETIRÉE d'ici. Elle n'est pas décorative : plus
+   *  haut dans ce fichier, `istVerteilt(dok)` fait qu'une correction se pose sur
+   *  une version NEUVE, et c'est ce figement là que le téléchargement déclenchait.
+   *
+   *  CE QUI RESTE, ET QUI EST L'ESSENTIEL : le fait lui-même. L'entrée de
+   *  circulation (`UMLAUF_ART.HERUNTERGELADEN`) et la trace au Verlauf sont
+   *  écrites comme avant, avec la personne, l'instant, la version et la pièce.
+   *  « heruntergeladen reste donc une trace au Verlauf, et ne fige pas. »
+   *  `versenden` et `teilen` figent, eux : la pièce a quitté la maison.
+   *
+   *  UN DOCUMENT DÉJÀ DISTRIBUÉ LE RESTE. Ce geste ne retire aucune marque : il
+   *  n'en pose plus. Le retour dit l'état réel, qui ne vient pas de lui.
    *
    *  ELLE NE TIRE PAS LE PDF : l'écran l'a déjà fait descendre (c'est lui qui a
    *  la fenêtre du navigateur). Elle constate, et elle rattache le fait à la
@@ -950,9 +975,11 @@ const _ablageRoh = {
       art: UMLAUF_ART.HERUNTERGELADEN, am: jetzt, von: person, version: dok.version, dateiId,
     });
     if (r.refus) return r;
-    const neu = verteiltMarkieren(r.dokument, {
-      am: jetzt, von: person, dateiId, weg: VERTEIL_WEG.HERUNTERLADEN,
-    });
+    // Décision n°22 : AUCUNE marque de distribution ici. La version reste
+    // corrigeable en place tant que rien n'est parti par `versenden` ou
+    // `teilen`, et le fait du téléchargement est déjà écrit par la ligne
+    // ci-dessus. `verteilt` rend l'état du document, pas l'effet de ce geste.
+    const neu = r.dokument;
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_heruntergeladen", neu, { wer: person, datei: dateiId });
@@ -1256,6 +1283,47 @@ const _ablageRoh = {
   },
 
   /**
+   *  01.10.2026 · décision 21-57 n°26 (DROIT) — RETIRER UN LEISTUNGSNACHWEIS DE
+   *  LA CIRCULATION, PAR ARCHIVAGE ET JAMAIS PAR EFFACEMENT.
+   *
+   *  « L'état „archivé“ existe déjà dans le modèle et aucun écran ne le posait :
+   *  la règle était juste et rien ne l'appelait. » C'est le déclencheur qui
+   *  manquait, et le voici. Trois choses le distinguent de la porte générique
+   *  `zustand`, qui pouvait techniquement poser le même état :
+   *
+   *    ① LE DROIT EST ÉTROIT. `zustand` vit sous « dateien », ouvert à neuf
+   *      profils ; celle-ci sous `dokument_archivieren`, où la matrice ne nomme
+   *      que la Geschäftsführung et l'Administrator.
+   *    ② LE MOTIF EST OBLIGATOIRE, et refusé nommément quand il manque. Il
+   *      n'est pas décoratif : c'est ce que le Verlauf gardera quand quelqu'un
+   *      demandera, dans six mois, pourquoi cette feuille a quitté la liste.
+   *    ③ AUCUNE PORTE D'EFFACEMENT N'EST OUVERTE. La fiche reste au magasin,
+   *      entière, avec ses versions et son PDF : elle quitte la Mappe et la
+   *      liste courante parce que `ENDZUSTAENDE` contient `archiviert`, et elle
+   *      reste retrouvable par son numéro comme par sa chaîne.
+   *
+   *  Rend `{ refus }` ou `{ dokument }`.
+   */
+  async archivieren(id, { grund = "", von = null } = {}) {
+    const nein = wache("archivieren");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!clean(grund)) return { refus: refus("archiv_ohne_grund", { id: String(id || "").trim() }) };
+    const liste = await lies();
+    const alt = liste.find((d) => d.id === String(id || "").trim());
+    if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (alt.zustand === Z_ARCHIVIERT) return { refus: refus("schon_archiviert", { id: alt.id }) };
+    const person = akteurPerson(von);
+    const r = zustandSetzen(alt, Z_ARCHIVIERT, { jetzt: new Date().toISOString(), von: person, grund: clean(grund) });
+    if (r.refus) return r;
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_archiviert", r.dokument, {
+      von: alt.zustand, wer: person, grund: clean(grund), version: alt.version,
+    });
+    return r;
+  },
+
+  /**
    *  LE RETOUR SIGNÉ. Une pièce DÉPOSÉE, rapprochée au triplet (document,
    *  semaine, version). Elle ne fait PAS passer l'état à « unterschrieben » :
    *  c'est un humain qui lit la pièce et décide — l'application ne fabrique
@@ -1459,7 +1527,14 @@ const _ablageRoh = {
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const sperre = versandSperre(dok);
     if (sperre) return { refus: refus("pflichtfelder_offen", { felder: sperre.felder }) };
-    const grund = "Über die Teilen-Funktion des Geräts geteilt";
+    // 01.10.2026 . décision 21-57 n°28 . LA TRACE DIT CE QU ELLE SAIT, ET PAS
+    // PLUS. Le partage laissait déjà sa trace avec la personne et l instant ;
+    // ce qui manquait est le DESTINATAIRE, que l app ne connaît pas puisque
+    // c est le système d exploitation qui ouvre la fenêtre de partage. Le
+    // motif le NOMME donc, au lieu de laisser un lecteur supposer qu une
+    // trace de partage désigne quelqu un. Un inconnu ne se montre pas comme
+    // un fait.
+    const grund = "Über einen externen Kanal geteilt — Empfänger der App nicht bekannt";
     const jetzt = new Date().toISOString();
     const person = akteurPerson(von);
     let neu = dok;
@@ -1524,6 +1599,8 @@ const _ablageRoh = {
     // 01.10.2026 · concept LN digital §6.2 et §6.3 — les preuves du geste et la
     // révision sur laquelle l'écran travaille.
     ereignisId = "", zeit = "", angaben = null, revision = null,
+    // L5, §3.5 — la session du mode client (`kundenModusSitzung`), ou `null`.
+    kundenModus = null,
   } = {}) {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
@@ -1558,7 +1635,7 @@ const _ablageRoh = {
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
       zone, person, bild, kundenName, einsaetze,
       zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben,
+      ereignisId, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
       // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
       inhaltEmpreinte: praesentierteEmpreinte(dok),
@@ -1630,7 +1707,11 @@ const _ablageRoh = {
       // signer de la main est compté ici aussi.
       dossierVollstaendig: r.stand ? r.stand.dossierVollstaendig : null,
       papierOffen: r.stand && r.stand.papierOffen ? r.stand.papierOffen.length : null,
-    });
+      // L5, §3.5 — « deux personnes restent distinguées » : le client sous le
+      // nom qu'il a déclaré est l'acteur, le Sakra est nommé à part.
+      imAuftragVon: u.von || null,
+      modus: u.modus || null,
+    }, u.von ? { akteur: u.name, rolle: "Kunde" } : null);
     return {
       dokument: fertig, vollstaendig: r.vollstaendig, stand: r.stand,
       // Sans identifiant d'événement, la porte ne peut pas rendre un nouvel
@@ -1645,6 +1726,19 @@ const _ablageRoh = {
   },
 };
 
+// 01.10.2026 · clause 301 — LA GARDE DÉCLARÉE LÀ OÙ LE BALAYAGE LA LIT. La même
+// garde que `const wache` plus haut, recopiée À LA LETTRE (domaine et domaines
+// particuliers en littéraux, les cinq portes sans domaine nommées) : le
+// balayage ne lit qu'un `torWache("…")` littéral posé dans l'appel. Les quinze
+// gardes internes RESTENT, en doublon assumé ; le banc
+// `dokument.ablage-wache-doublon` compare les deux, porte par porte et profil
+// par profil, et rougit dès qu'elles divergent. `verweigert` garde la FORME du
+// refus de ce magasin : un objet rendu, jamais une exception.
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
+  wache: torWache("dateien", {
+    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    je: { versenden: "dokument-senden", geteilt: "dokument-senden" },
+  }),
+  verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });

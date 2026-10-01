@@ -15,6 +15,7 @@ import { rechteDienst } from "../../../lib/dienste.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : « für Lohn freigeben » débloque la
 // clôture du mois entier et partait au premier clic (audit A1-3, § E point 2).
 import { frage } from "../../../lib/frage.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // 05.09.2026 · DÉCISION 26b + S12 bord 4 — le champ de date de la maison pour
 // l'échéance d'un cas, jamais un champ de date natif nu.
 // 05.09.2026, superviseur des cent — LE COMMENTAIRE CITAIT LA BALISE QU'IL
@@ -105,7 +106,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const schreibRechte = (sd && sd.schreibrechte) || null;
   const darfZuruecknehmen = rechteDienst.darf("abschluss", drole || "", schreibRechte);
 
-  const akteur = drole === "master" ? tt("Master") : tt("Lohnbüro");
+  // 01.10.2026 · n°159 : la personne de la session d abord, le profil ensuite.
+  const akteur = akteurPerson(verlaufAkteur()) || (drole === "master" ? tt("Master") : tt("Lohnbüro"));
   const q = useQuery({ queryKey: LOHN_KLAERUNG_QK, queryFn: () => lohnKlaerungRepository.liste() });
   const faelle = useMemo(() => {
     const l = (q.data || []).filter((f) =>

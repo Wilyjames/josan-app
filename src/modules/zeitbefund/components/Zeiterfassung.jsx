@@ -63,7 +63,13 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   // I1 (30.09.2026) : « la clôture du mois liste les écarts non vus » — la
   // MÊME fonction que la file unique, pour qu'un écart compté ici soit le
   // même que celui qu'on voit là-bas.
-  ungeseheneAbrechnungen } from "../abrechnung.js";
+  ungeseheneAbrechnungen,
+  // 01.10.2026 · décisions 40 et 41 : le Nachtrag de la Geschäftsführung et
+  // la pièce choisie dans le dépôt existant — les MÊMES règles que la porte.
+  nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen } from "../abrechnung.js";
+import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
+import { abschlussRepository } from "../../abschluss/repository.js";
+import { akteurPerson } from "../../../lib/verlauf.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -117,7 +123,13 @@ export default function Zeiterfassung({
   const blickFehler = blickRolleFehler(drole);
   const darfSehen = !blickFehler;
   const refusSehen = blickFehler ? tt(blickFehler) : "";
-  const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
+  // QUI AGIT A UN NOM (n°159) : la personne de la session, jamais un libellé
+  // de profil — `akteurPerson` écarte un rôle déguisé en quelqu'un.
+  const akteur = akteurPerson(verlaufAkteur()) || null;
+  // Décision 40 : le Nachtrag est à la Geschäftsführung seule. L'écran pose
+  // la MÊME question que la porte pour le DIRE avant le clic.
+  const nachtragFehler = nachtragRolleFehler(drole);
+  const darfNachtrag = darf && !nachtragFehler;
   // Le jour se fige à l'ouverture de l'écran : sans ce `useMemo`, chaque rendu
   // appellerait `new Date()` et la vue du Sakra changerait de jour au milieu
   // d'une saisie — à minuit, sous le doigt de quelqu'un.
@@ -143,6 +155,18 @@ export default function Zeiterfassung({
 
   // ---- le sidecar : provenances et corrections ----
   const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list() });
+  // ---- 01.10.2026 · décision 40 : quels mois sont clos ? ----
+  // Lu pour DIRE, jamais pour décider : la porte relit le mois elle-même. Tant
+  // que la lecture n'a rien rendu, `monatZu` répond `null` (« nicht gelesen »)
+  // et l'écran ne prétend ni « ouvert » ni « clos ».
+  const abschlussQ = useQuery({ queryKey: ["zeitbefund", "abschluesse"],
+    queryFn: () => abschlussRepository.list() });
+  const monatZu = (tag) => {
+    const S = abschlussQ.data;
+    if (S == null || typeof S !== "object") return null;
+    const rec = S[String(tag || "").slice(0, 7)];
+    return !!(rec && rec.status === "geschlossen");
+  };
 
   // ------------------------------------------------------------
   //  LES ZEITBEFUNDE. Une liste passée en prop l'emporte ; sinon on recompose
@@ -294,6 +318,19 @@ export default function Zeiterfassung({
   //  décompte, telle qu'elle est à cette seconde, pour que l'écart reste
   //  celui que l'auteur a expliqué même si le relevé arrive plus tard.
   // ------------------------------------------------------------
+  // Décision 40 : LE NACHTRAG. Même argument que le décompte, plus le motif
+  // d'après la clôture ; la porte tient le profil, le mois et la trace.
+  const nachtragen = (z, { minuten, kategorie, text, grund, beleg = null }) => mitLauf(async () => {
+    const d = z.doppel;
+    await zeitbefundRepository.abrechnungNachtragen({
+      sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
+      minuten: minutenZahl(minuten), kategorie, text, grund, beleg,
+      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
+      satzCentProStunde: satzFuer(saetzeCent, z),
+      akteur, rolle: drole });
+    sage(tt("Nachtrag eingetragen — der Monat bleibt geschlossen."));
+  });
+
   const abrechnen = (z, { minuten, kategorie, text, beleg = null }) => mitLauf(async () => {
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
@@ -773,6 +810,9 @@ export default function Zeiterfassung({
                             darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={drole}
                             onAbrechnen={abrechnen} onAbrechnungZurueck={abrechnungZurueck}
                             onGesehen={alsGesehen}
+                            nachtrag={{ darf: darfNachtrag,
+                              refus: !darf ? refus : (nachtragFehler ? tt(nachtragFehler) : ""),
+                              monatZu, onNachtrag: nachtragen }}
                             onHistorie={() => { setVerlauf(null); setHistorie(z.id); }}
                             onKlaerung={onKlaerung} />
                         ))}
@@ -822,7 +862,8 @@ export default function Zeiterfassung({
 function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
-  eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null }) {
+  eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null,
+  nachtrag = null }) {
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
   const [grund, setGrund] = useState(z.praesenz.grund || "");
@@ -895,7 +936,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
           darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
           darfSehen={darfSehen} refusSehen={refusSehen} eigeneRolle={eigeneRolle}
           onAbrechnen={onAbrechnen} onAbrechnungZurueck={onAbrechnungZurueck}
-          onGesehen={onGesehen} />
+          onGesehen={onGesehen} nachtrag={nachtrag} />
       </td>
       {/* LE STATUT SE LIT DANS SA PASTILLE. Le contrôle à côté ne porte aucune
           couleur d'état : charte 4B.6, [[faux-vert-picto-du-bouton]]. */}
@@ -1053,13 +1094,32 @@ const ROLLE_WORT = {
   chefin: "Geschäftsführung", teamleiter: "Teamleiter", master: "Administrator",
 };
 
+/** 01.10.2026 · décision 41 — le dépôt se lit À LA DEMANDE, quand un
+ *  formulaire s'ouvre : `lib/dokument/ablage.js` traîne le moteur PDF, et le
+ *  charger avec la grille ferait payer à chaque ouverture de la Zeiterfassung
+ *  une pièce que presque personne n'attache ([[chargement-95-morceaux-eager]]). */
+const dokumenteLaden = () => import("../../../lib/dokument/ablage.js")
+  .then((m) => m.dokumentAblage.liste());
+
 function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
-  darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen }) {
+  darfSehen, refusSehen, eigeneRolle, onAbrechnen, onAbrechnungZurueck, onGesehen,
+  nachtrag = null }) {
   const d = z.doppel || null;
-  const [offen, setOffen] = useState(false);
+  // `offen` : "" (fermé) | "abrechnung" | "nachtrag" — un seul formulaire,
+  // deux portes ; le Nachtrag n'y ajoute que son motif.
+  const [offen, setOffen] = useState("");
   const [minuten, setMinuten] = useState("");
   const [kategorie, setKategorie] = useState("");
   const [text, setText] = useState("");
+  const [nachtragGrund, setNachtragGrund] = useState("");
+  const [belegId, setBelegId] = useState("");
+  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: dokumenteLaden,
+    enabled: !!offen });
+  const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
+    ? `${z.ort.weekTag}|${z.ort.bi}` : "";
+  // `null` = le dépôt n'est pas lu (fermé, en cours ou illisible) — jamais
+  // « keine Dokumente » à la place de « nicht gelesen ».
+  const belegListe = dokQ.isSuccess ? belegOptionen(dokQ.data, { baustelle: baustelleKey }) : null;
 
   if (!d) {
     return <span className="ze-unbekannt" data-anker="ze-abr-ungemessen">
@@ -1073,12 +1133,19 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
 
   // LE REFUS SE DIT AVANT LE CLIC, ET IL DIT LAQUELLE DES CAUSES. Un bouton
   // grisé muet est un mur (règle de la maison, 09.08).
+  // Décision 40 : un mois CLOS refuse le décompte, et le refus nomme sa
+  // sortie (le Nachtrag). `null` = mois non lu : la porte tranchera.
+  const zu = nachtrag && nachtrag.monatZu ? nachtrag.monatZu(z.tag) : null;
   const sperre = !darfAbrechnen ? refusAbrechnen
     : ohneSchicht ? tt("Diese Zeile hat keine Schicht — hier gibt es nichts abzurechnen.")
-      : "";
+      : zu === true ? tt(ABRECHNUNG_NACH_ABSCHLUSS) : "";
+  // Le Nachtrag ne s'offre QUE sur un mois clos, et ne se montre qu'à qui
+  // peut le poser : sur un mois ouvert il n'a pas lieu d'être.
+  const nachtragZeigen = zu === true && !!(nachtrag && nachtrag.darf) && !ohneSchicht;
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
-  const formFehler = abrechnungFehler({ kategorie, text, minuten });
+  const formFehler = abrechnungFehler({ kategorie, text, minuten })
+    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "");
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
   // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
@@ -1090,9 +1157,21 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
     : schonGesehen ? tt("Von diesem Profil bereits als gesehen markiert.") : "";
 
   const speichern = () => {
-    if (formFehler || !onAbrechnen) return;
-    onAbrechnen(z, { minuten, kategorie, text });
-    setOffen(false); setMinuten(""); setKategorie(""); setText("");
+    if (formFehler) return;
+    // Décision 41 : la pièce est une RÉFÉRENCE au dépôt (id + nom), jamais un
+    // fichier ; facultative — sans choix, `null`.
+    const wahl = belegId && Array.isArray(belegListe)
+      ? belegListe.find((b) => b.id === belegId) || null : null;
+    const beleg = wahl ? { id: wahl.id, name: wahl.name } : null;
+    if (offen === "nachtrag") {
+      if (!nachtrag || !nachtrag.onNachtrag) return;
+      nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
+    } else {
+      if (!onAbrechnen) return;
+      onAbrechnen(z, { minuten, kategorie, text, beleg });
+    }
+    setOffen(""); setMinuten(""); setKategorie(""); setText("");
+    setNachtragGrund(""); setBelegId("");
   };
 
   return (
@@ -1159,6 +1238,15 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               {clean(abr.beleg.name) || tt("Beleg")}
             </span>
           ) : null}
+          {/* Décision 40 : le Nachtrag a SA marque, dans sa pastille, et son
+              motif d'après la clôture se lit à côté — jamais confondu avec
+              un décompte ordinaire. */}
+          {abr.nachtrag ? (
+            <span className="ze-abr-nachtrag" data-anker="ze-abr-nachtrag-marke">
+              <span className="wchip amber ze-chip">{tt("Nachtrag nach Monatsabschluss")}</span>
+              <span className="ze-abr-q">{abr.nachtrag.grund || tt("unbekannt")}</span>
+            </span>
+          ) : null}
         </div>
       ) : null}
 
@@ -1202,22 +1290,53 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
             placeholder={tt("Was war vor Ort? (Pflicht)")}
             onCommit={setText} />
+          {offen === "nachtrag" ? (
+            <p className="ze-abr-q" data-anker="ze-abr-nachtrag-hinweis">
+              {tt("Der Monat bleibt geschlossen; der Nachtrag steht mit Grund im Verlauf und im Export.")}
+            </p>
+          ) : null}
+          {offen === "nachtrag" ? (
+            <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
+              className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
+              placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
+              onCommit={setNachtragGrund} />
+          ) : null}
+          {/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
+              champ de fichier ici, donc aucun second magasin. Facultative. */}
+          <select className="inp ze-inp" value={belegId} data-anker="ze-abr-eingabe-beleg"
+            aria-label={tt("Beleg aus der Dokumentenablage (freiwillig)")}
+            disabled={!Array.isArray(belegListe) || !belegListe.length}
+            title={!Array.isArray(belegListe)
+              ? tt("Dokumentenablage noch nicht gelesen")
+              : (!belegListe.length ? tt("Keine Dokumente in der Ablage") : "")}
+            onChange={(e) => setBelegId(e.target.value)}>
+            <option value="">{tt("Ohne Beleg")}</option>
+            {(Array.isArray(belegListe) ? belegListe : []).map((b) =>
+              <option key={b.id} value={b.id}>{b.eigeneBaustelle ? `★ ${b.name}` : b.name}</option>)}
+          </select>
           <div className="ze-abr-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
               title={formFehler ? tt(formFehler) : ""}
-              onClick={speichern}>{tt("Abrechnen")}</button>
+              onClick={speichern}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
-              title="" onClick={() => setOffen(false)}>{tt("Schließen")}</button>
+              title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>
           </div>
         </div>
       ) : (
         <div className="ze-abr-tat">
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-oeffnen"
             disabled={!!sperre || laeuft} title={sperre}
-            onClick={() => setOffen(true)}>
+            onClick={() => setOffen("abrechnung")}>
             {abr ? tt("Neu abrechnen") : tt("Stunden abrechnen")}
           </button>
+          {nachtragZeigen ? (
+            <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-nachtrag"
+              disabled={laeuft} title=""
+              onClick={() => setOffen("nachtrag")}>
+              {tt("Nachtrag")}
+            </button>
+          ) : null}
           {abr ? (
             <button type="button" className="btn-danger ze-mini" data-anker="ze-abr-zurueck"
               disabled={!!sperre || laeuft} title={sperre}

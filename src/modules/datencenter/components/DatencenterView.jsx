@@ -8,6 +8,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -39,7 +40,10 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   const dz = useDatencenter((data && data.weeks) || [], { drole });
   // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
   // porte le NOM de qui l'a faite et la DATE.
-  const akteur = DROLE_LABEL[drole] || tt("Datencenter");
+  // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
+  // une personne dans chaque écriture ; la personne de la session d'abord, le
+  // rôle en dernier recours (patron de la maison, App.jsx l.2530).
+  const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
   const [ordnen, setOrdnen] = useState(false);
   const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
   const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }

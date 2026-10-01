@@ -46,7 +46,10 @@ const OHNE_RECHT = { rolle: "mitarbeiter" };
 /** Le magasin de départ : huit Sh2 au Lager, huit sortis sur la Baustelle. */
 async function welt() {
   await sSet(MATERIAL_KEY, {
+    // 01.10.2026 · DÉCISION 38 — huit sortis, six posés, deux dehors : la
+    // chaîne suppose un CONSOMMABLE, et c'est désormais la fiche qui le dit.
     inventar: [{ id: ARTIKEL_ID, name: "F1 Probe-Sh2", kategorie: "signalmittel",
+      verbrauchsart: "verbrauchbar",
       einheit: "Stk", bestand: 20, mindest: 4, preis: 12, standort: "F1 Regal",
       notiz: null, createdAt: "2026-10-01T06:00:00.000Z" }],
     bewegungen: [{ id: "f1-aus-1", artikelId: ARTIKEL_ID, typ: "ausgabe", menge: 8,
@@ -184,7 +187,7 @@ async function bilanzVonWelt() {
   const roh = [...S.bewegungen,
     ...S.verbrauch.map((v) => ({ ...v, typ: "verbrauch" }))];
   return schichtBilanz({ bedarf, bewegungen: bewegungenLesen(roh).bewegungen,
-    schicht: SCHICHT });
+    schicht: SCHICHT, inventar: S.inventar });
 }
 
 describe("F1 chaîne ② — le même bilan dans Material, la Checkliste et le LN", () => {

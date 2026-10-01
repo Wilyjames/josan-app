@@ -369,7 +369,23 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}
+/* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
+   exemple c est une honte », capture du Baustellen-Postfach au telephone).
+   CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
+   fichier SANS ESPACE ne doit plus deborder la ligne. Sa correction avait
+   pose min-width:0 sur .drow .grow.
+   CE QUE CETTE CORRECTION A FABRIQUE, mesure au telephone le 01.10 : avec
+   flex:1 (donc base 0) et plus AUCUN plancher, la colonne de texte se laisse
+   comprimer jusqu a la largeur d une lettre des que ses voisins sont larges —
+   une phrase de quarante caracteres coupee au milieu des mots a cote de deux
+   boutons. Le defaut n avait pas ete vu parce que la regle avait ete jugee
+   sur un NOM DE FICHIER et jamais sur une PHRASE.
+   CE QUE CELLE-CI FAIT : un plancher de 18 caracteres, borne a 100% pour que
+   la colonne passe a sa propre ligne (le flex-wrap du .drow est deja la) au
+   lieu de s ecraser ; et overflow-wrap:anywhere, qui tient la promesse du
+   04.09 pour la chaine sans espace, qui etait son vrai cas. */
+.drow .grow{min-width:min(100%,18ch);overflow-wrap:break-word}
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -7464,7 +7480,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — 12 · AUCUN DEFILEMENT HORIZONTAL DE LA PAGE (langue §9.1). Ce qui est
      large defile DANS son cadre ; les longs libelles se coupent au mot. — */
-.stk .sec-t,.stk .kf-item-t,.stk .drow .grow{overflow-wrap:break-word;min-width:0}
+/* 01.10.2026 (Wortlaut 308) — CETTE REGLE REPOSAIT LE DEFAUT. Elle est plus
+     forte que .drow .grow et remettait min-width:0 DANS le territoire, donc
+     sur les ecrans ou la capture de Wilfrid a ete prise : la correction d au
+     dessus n y servait a rien. Son intention reste tenue — rien ne defile
+     horizontalement, puisque le plancher est borne a 100%. */
+.stk .sec-t,.stk .kf-item-t{overflow-wrap:break-word;min-width:0}
+.stk .drow .grow{overflow-wrap:break-word;min-width:min(100%,18ch)}
 @media(max-width:620px){
  .stk .table-scroll,.stk .tbl-wrap{max-width:100%}
  .stk .kf-lt-akt>.btn{flex:1 1 auto;justify-content:center}
@@ -10792,6 +10814,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
  gap:var(--sp-2);min-width:0}
 .lnp-filter .inp{min-height:var(--tap);min-width:0}
+/* 01.10.2026 . la file des non attribues (decision 21-57 n29). Une case a
+   cocher dans une barre de filtres faite de champs : elle prend la meme
+   hauteur de touche que ses voisins, sinon elle flotte au milieu d une
+   cellule de la grille et sa cible au doigt tombe sous le minimum. */
+.lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
+.lnp-nur input{width:18px;height:18px;flex:none}
 .lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
@@ -12459,6 +12487,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-abr-text{overflow-wrap:break-word;max-width:var(--lese)}
 .ze-abr-beleg{font-size:var(--t-mikro);color:var(--tx-muted);
  overflow-wrap:break-word}
+/* 01.10.2026 · decision 40 : la marque du Nachtrag, pastille puis motif,
+   qui passent a la ligne plutot que de pousser la case. */
+.ze-abr-nachtrag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);
+ min-width:0;overflow-wrap:break-word}
 
 /* LES TROIS REGARDS SUR UNE LIGNE. Ils ne bloquent rien : ce sont des
    pastilles d etat, pas des boutons — et le bouton, lui, est a cote et
@@ -13394,4 +13426,43 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .fnl-zeile-aus{flex-direction:column;align-items:flex-start}
 }
 /* ---- fin ANKER-W7-FUNKTIONSLISTE ---- */
+/* ---- ANKER-L5-KUNDENMODUS ----
+   01.10.2026 . L5, concept LN digital par. 3.5 : le telephone du Sakra dans la
+   main du Bauueberwacher. Le voile est pose sous body (portail) et couvre TOUT,
+   la cloche, le menu et les toasts compris (z-index au-dessus de la barre hors
+   ligne a 9800) : le client ne voit que le document et sa zone. Fond opaque :
+   un voile translucide laisserait lire les autres dossiers dessous. */
+.kmo-voile{position:fixed;inset:0;z-index:10000;background:var(--flaeche);overflow-y:auto;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:calc(var(--sp-3) + env(safe-area-inset-top)) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom))}
+.kmo-rahmen{box-sizing:border-box;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.kmo-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.kmo-kopf>strong{font-size:var(--fs-lg)}
+.kmo-geraet{color:${C.slate};font-size:var(--fs-sm);flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.kmo-sakra{margin-left:auto;min-height:var(--tap)}
+.kmo-netz{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-sm)}
+.kmo-block{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ border:1px solid ${C.line};border-radius:12px;background:var(--flaeche-tief);padding:var(--sp-3)}
+.kmo-block>h3{margin:0;font-size:var(--fs-lg)}
+.kmo-daten{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0}
+.kmo-daten dt{color:${C.slate};font-size:var(--fs-sm)}
+.kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
+.kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
+.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:#fff}
+.kmo-gross{overflow-x:auto}
+.kmo-gross .kmo-seite{width:200%;max-width:none}
+.kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.kmo-feld .inp{min-height:var(--tap)}
+.kmo-hinweis{margin:0;color:${C.slate};font-size:var(--fs-sm)}
+.kmo-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.kmo-akt>button{min-height:var(--tap)}
+.kmo-fehler{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.kmo-quittung{margin:0;overflow-wrap:break-word}
+@media (max-width:430px){
+ .kmo-voile{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .kmo-sakra{margin-left:0;width:100%}
+ .kmo-akt>button{flex:1 1 100%}
+ .kmo-daten{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-L5-KUNDENMODUS ---- */
 `;

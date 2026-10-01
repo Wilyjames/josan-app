@@ -14,7 +14,7 @@ import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
 import { queryClient } from "../../../data/queryClient.js";
-import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
@@ -162,7 +162,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       queryClient.invalidateQueries({ queryKey: ["nachweis"] });
       return;
     }
-    const wer = (verlaufAkteur() && verlaufAkteur().name) || "Lohnbüro";
+    const wer = akteurPerson(verlaufAkteur()) || "Lohnbüro";
     const r = azkMerkSchreiben({ merk: alt, key: merkKey, eingabe: v,
       autoWert, akteur: wer, datum: isoDay(new Date()) });
     await sSet(NACHWEIS_KEY, r.merk);

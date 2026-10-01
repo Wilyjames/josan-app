@@ -66,6 +66,11 @@ export function useMaterial() {
       nichtErhaltenMelden: aktion((a) => materialRepository.nichtErhaltenMelden(a)),
       nichtErhaltenZuruecknehmen: aktion((id, grund, wer, opt) =>
         materialRepository.nichtErhaltenZuruecknehmen(id, grund, wer, opt)),
+      // 01.10.2026 · décision 38 — la colonne du catalogue qui décide si un
+      // Verbrauch solde ce qui est dehors. Elle est son propre chemin de
+      // retour : la même action remet l'autre valeur, ou le vide.
+      verbrauchsartSetzen: aktion((id, art, opt) =>
+        materialRepository.verbrauchsartSetzen(id, art, opt)),
       bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
       bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
       uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),

@@ -173,3 +173,64 @@ Ce qui reste, les sept : le jumeau numérique, les horizons, l'assistant qui par
 Ce qui tombe, les dix, et avec elles les missions S9, S10, S11 et S12, dont aucune n'avait été lancée.
 
 Retour en arrière : sans objet. Les huit missions qui restent sont toutes dans les sept.
+
+---
+
+## Les questions ouvertes du 01.10, tranchées sur l'absence de Wilfrid (clause 301)
+
+Tranchées à 13h00 par la fenêtre 1, sur l'ordre « tranche tout selon tes Vorschlag… le travail ne doit plus s'arrêter ». Même forme que les trente-sept : la décision, sa raison, le geste du retour.
+
+### Q12. Le titulaire de R14 (plan d'audit, rapport signé, Managementbewertung)
+**Le Qualitätsmanager.** Il existe (286 ①), il est une personne à part (286 ②), la QM-Freigabe passe par lui (286 ③) : le plan d'audit est son outil premier. Il PROPOSE le plan et le rapport ; la Managementbewertung reste signée par la Geschäftsführung, parce qu'il n'ordonne pas (287).
+Retour : une ligne de la matrice.
+
+### Q13. Le domaine des non-conformités si le profil existe
+**Le Qualitätsmanager devient titulaire de l'évaluation et des mesures ; les trois profils actuels (Teamleiter, Geschäftsführung, Administrator) gardent la lecture et la CLÔTURE.** Cohérent avec 286 ③ et 287 : clore un écart est une décision, et il ne décide pas ; évaluer, analyser les causes, proposer les mesures, c'est son métier.
+Retour : deux lignes de la matrice.
+
+### Q14. Qui peut SAISIR une non-conformité
+**Tout profil peut signaler.** Le concept DB nomme le signalement d'un collaborateur et la réclamation d'un client comme origines d'un écart ; si seuls trois profils saisissent, un Mitarbeiter qui voit un défaut n'a aucune porte et l'écart n'existe que si un chef le retape. La saisie crée un écart « gemeldet » sans évaluation ; l'évaluation est au Qualitätsmanager (Q13), la clôture aux trois décideurs.
+Retour : la liste des profils de la porte `melden`.
+
+### Q18. R3 : une Unterweisung échue bloque-t-elle la planification
+**Elle AVERTIT, elle ne bloque pas, et le concept DB se corrige.** C'est la décision explicite du cahier (scénario S62 : « nommer n'est pas condamner », et la signature d'échec nommée est précisément qu'elle se mette à bloquer). Une Unterweisung manquante est une faute d'organisation à corriger le jour même, pas une pièce d'aptitude périmée ; bloquer la planification pour elle laisserait un chantier sans équipe pour un oubli de signature. Le registre des non-conformités reçoit l'écart quand elle reste échue après la Schicht.
+Retour : la marque « refuser » à la place de « avertir » dans la règle.
+
+### Q20. La période de référence du § 3 ArbZG, et qui détient la dérogation du § 14
+**Vingt-quatre semaines, et la Geschäftsführung.** La loi offre deux périodes de référence pour la moyenne de huit heures, six mois civils ou vingt-quatre semaines ; la seconde glisse avec le plan et se mesure sur n'importe quel jour, la première dépend d'un calendrier que personne ne regarde en planifiant. La dérogation du § 14 est une décision d'employeur : la Geschäftsführung, avec motif écrit et base légale, tracée au Verlauf, comme le concept le demandait.
+Retour : deux paramètres.
+
+### Q-Datencenter ①. La bascule de lecture vers les tables
+**NON, pour aucun domaine, tant qu'aucun déversement n'est écrit et compté.** C'est la recommandation mesurée de la fenêtre 3 et je la fais mienne : les tables sont vides dans les deux mondes, et l'agent F3 a montré que basculer la paie aurait effacé tous les taux de l'écran sans une erreur. K2 construit la couverture ; la bascule viendra domaine par domaine, la paie en dernier, chacun après son déversement compté.
+Retour : un drapeau par domaine, déjà prévu.
+
+### Q-fenêtre 4. Le geste de QM-Freigabe au navigateur sur le staging (libérer puis retirer, avec motif)
+**OUI sur le staging, qui porte le monde de campagne ; JAMAIS sur la production.** La clause 301 remet les mondes à la fenêtre 1 et permet une écriture de mesure sur le monde de campagne ; une preuve d'écran qui n'écrit jamais ne prouve que la moitié d'un geste. La fenêtre 4 nomme le résidu dans son rapport.
+Retour : sans objet.
+
+### Q-M1. Les trois gestes de la Sakra sur le staging
+**On continue de lire avant d'écrire.** Les trois conditions connues sont mesurées et tenues, et la Mappe reste vide : il manque une condition que le code porte et que personne n'a encore lue. La prochaine mesure lit la clé `baustelle` et le `zeitraum` du document semé par le Postfach, puis la Mappe se rejoue. Aucune écriture supplémentaire avant cette lecture.
+Retour : sans objet.
+
+### Q-push. Le réglage de chaque monde (marche trois)
+**Le staging se règle maintenant par `push-uhr-stellen.mjs staging --anwenden`, la production seulement après une sonde réussie sur le staging et un appareil Muster qui reçoit un avis.** Le push vivant dans les deux mondes est l'ordre (300) ; l'ordre des marches est la prudence que le fichier de l'horloge écrit lui-même.
+Retour : l'interrupteur `push_uhr.aktiv`, par le même outil.
+
+### Q-barre mobile (14h45). Les mots de la barre du bas se coupent au milieu à 375 px
+**Trois boutons plus « Mehr », coupure au trait d'union seulement, et un cran de taille pour toute la barre sous 340 px.** Mesuré par la fenêtre 4 : à 375 px chaque bouton reçoit 71 px, « Baustellen-Postfach » (116), « Entscheidungen » (93) et « Zahlen-Cockpit » (89) cassent au milieu d'un mot (le n°303), et aucune césure CSS n'opère (`hyphens:auto` avec et sans préfixe, `keep-all` : rien). Les trois issues chiffrées : raccourcir les libellés (réservé à Wilfrid, règle n°60), réduire la taille (deux tailles dans un même menu, refusé par la décision 49), ou passer à trois boutons plus « Mehr » (94 px chacun). La troisième, avec « Berichte » sous « Mehr » parce que c'est l'entrée la moins fréquente de la barre ; les libellés composés se coupent à LEUR trait d'union et nulle part ailleurs (« Baustellen- / Postfach » est un libellé entier, ce que la 270 ③ exige) ; et sous 340 px la barre entière passe d'un cran, tous ses boutons ensemble, ce qui n'est pas deux tailles dans un menu. Le banc : à 375 et 320, aucun mot plus large que son bouton, aucune ellipse.
+Retour en arrière : « Berichte » remonte d'une ligne ; le cran de taille est une règle CSS.
+
+**Corrigé à 15h50 par la mesure de la fenêtre 4 : le cran de taille est RETIRÉ.** À 320 px, trois boutons plus « Mehr » donnent 80 px bruts par case, 76 utiles, et « Entscheidungen » en demande 93 : il faudrait descendre à 9,4 px, ce qui n'est pas un cran de la charte mais une seconde charte, que la décision 49 refuse. À la place : sous 340 px la barre passe à DEUX entrées plus « Mehr », trois cases de 107 px bruts, 103 utiles, et aucune taille ne change. L'argument `anzahl` de `mobbarAnsichten` devient fonction de la largeur, 3 à partir de 340 px, 2 en dessous, posé par la fenêtre 1 dans App.jsx ; la fenêtre 4 le confirme au navigateur aux deux largeurs, 375 et 320. Retour en arrière : le seuil est une ligne.
+
+**Corrigé une seconde fois à 16h30, par la mesure au navigateur de la fenêtre 4 : le seuil monte de 340 à 430 px.** Mon compte de 94 px par bouton à 375 px oubliait le rembourrage du bouton (`padding:6px 2px`) : la place du libellé est 89,8 px, et « Entscheidungen » en demande 93,1. Mesuré par `getClientRects()` sur le nœud texte, et non par le nombre de lignes d'une boîte dont la hauteur est réservée : quatre cases coupent le mot en 85,8 px puis 7,3 px, deux lettres seules sur leur ligne ; trois cases le rendent en un rectangle. Quatre cases ne tiennent qu'à partir de 389 px. Tranché : jusqu'à 430 px, donc sur tout le téléphone, deux entrées plus « Mehr » ; au-dessus, trois entrées plus « Mehr ». Un seul seuil, un seul comportement. La coupure au trait d'union reste, et elle divise par deux le besoin des deux libellés composés (« Baustellen- » 65,6 px, « Zahlen- » 44,8 px) : « Entscheidungen » est le seul mot indivisible de la barre, et aucun libellé n'est raccourci. Retour en arrière : le seuil est une ligne.
+
+### Q-B1 (15h20). Vingt-trois rouges neufs quand les vingt-cinq portes de `dokumentAblage` entrent dans le balayage
+L'agent B1 a mis `dokumentAblage` dans le corpus du Gate Sweep sans retirer une garde (613 portes, aucun verdict changé sur les 588 d'avant, trois angles morts de l'instrument corrigés de façon générale). Les vingt-trois rouges restants sont jugés un par un, et voici ce qui est tranché.
+**Les constats valent R3.** `geoeffnet`, `heruntergeladen`, `geteilt`, `exportieren`, `versenden` constatent un fait sorti de la maison ; un fait sorti n'a pas de chemin de retour, et l'instrument reçoit ce mot.
+**L'archivage est le retour d'une création.** `entwurfAnlegen`, `nachfuehren`, `papierLnAnlegen`, `versionAnlegen` ont pour chemin de retour l'archivage de la décision 26, et l'instrument le lit par `@rueckweg archivieren`.
+**`heruntergeladen` ne pose plus `verteilt`** : c'est la décision 22, posée par la fenêtre 4 (3cb8d171) ; après sa fusion, la question de sa garde tombe, une trace n'a pas besoin de garde.
+**Aucune cloche pour `freigeben`.** La libération est une décision du manager que la Mappe et le Postfach lisent ; sonner chaque libération ferait du bruit sans destinataire nommé.
+**L'instrument apprend deux formes de garde** : une garde conditionnelle derrière un alias (`korrekturAnfordern`, art MANAGER seul gardé, les trois autres arts libres par conception) et un droit qui suit la ZONE dans un autre fichier (`darfZoneUnterschreiben` pour `unterschreiben`). Ce sont des apprentissages de l'instrument, pas des exceptions nominatives.
+**Les quatre défauts réels se corrigent** : `korrekturAnfordern` rend `wiederholung` pour une demande identique encore ouverte ; `versionAnlegen` refuse s'il existe déjà un `vorgaenger === alt.id` ; `rueckgabe` ne dépose ni n'écrit deux fois ; `versenden` ne renvoie pas les cloches au second clic ; `entwurfAnlegen` porte une clé d'idempotence et `papierLnAnlegen` compare l'empreinte. Mission B1b, après la fusion de la fenêtre 4, parce que les quatre vivent dans `ablage.js` à côté de ses trois endroits.
+**Ordre de fusion** : fenêtre 4 (3cb8d171, b2407bed), puis B1 avec `archivieren: "dokument_archivieren"` ajouté au `je` de l'export, puis B1b ; le registre n'entre dans une bascule qu'à zéro rouge.
+Retour en arrière : chaque point est une ligne de l'instrument ou de `ablage.js`.

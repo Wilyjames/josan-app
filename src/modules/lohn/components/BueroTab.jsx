@@ -52,7 +52,7 @@ import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js"
 // `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
 // n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
 // jamais un fichier déjà parti.
-import { logEreignis } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -285,7 +285,9 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
   //  les heures à deux décimales, les euros viennent de `bueroLohnMonat`.
   // ------------------------------------------------------------
   const RUNDUNG_HINWEIS = tt("Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer.");
-  const wer = drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro");
+  // 01.10.2026 · n°159 : QUI AGIT A UN NOM — la personne de la session
+  // d abord ; le libellé du profil seulement quand personne n est connu.
+  const wer = akteurPerson(verlaufAkteur()) || (drole === "master" ? tt("Admin") : drole === "chefin" ? tt("Geschäftsführung") : tt("Lohnbüro"));
 
   const q = useQuery({ queryKey: BUERO_QK, queryFn: async () => ({
     liste: await bueroRepository.liste(),

@@ -43,6 +43,14 @@ export {
   meldungLesen, uebergabeFuer, meldungStand, offeneMeldungen,
   materialNichtErhaltenQuelle,
 } from "./nichterhalten.js";
+// 01.10.2026 · DÉCISION 38 — un Verbrauch solde-t-il le matériel dehors ? Par
+// article (colonne `verbrauchsart` du catalogue), et le défaut est NON.
+export {
+  VERBRAUCHSART, VERBRAUCHSARTEN, VERBRAUCHSART_WORT, VERBRAUCHSART_REGEL_SATZ,
+  VERBRAUCHSART_UNBEKANNT, VERBRAUCHSART_OHNE_RECHT, VERBRAUCHSART_OHNE_GRUND,
+  verbrauchsartVon, verbrauchSoldiert, verbrauchsartRegel, hinweisAusKategorie,
+  verbrauchsartFehler, verbrauchsartNorm, verbrauchSaldo,
+} from "./verbrauchsart.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
 export { useMaterial } from "./hooks.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
