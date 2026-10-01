@@ -2,6 +2,12 @@
 export default {
   "fr": {
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Entschieden am": "Décidé le",
+    "Nicht vergleichbar": "Non comparable",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Neu bewerten": "À réévaluer",
+    "weg": "retiré",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Der Einsatz steht nicht mehr im Plan": "L'intervention n'est plus au plan",
     "Zeitraum geändert": "Période modifiée",
     "Schichtzeiten geändert (Tag oder Nacht)": "Horaires de poste modifiés (jour ou nuit)",
@@ -11124,6 +11130,12 @@ export default {
   },
   "en": {
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Entschieden am": "Decided on",
+    "Nicht vergleichbar": "Not comparable",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Neu bewerten": "Reassess",
+    "weg": "gone",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Der Einsatz steht nicht mehr im Plan": "The assignment is no longer in the plan",
     "Zeitraum geändert": "Period changed",
     "Schichtzeiten geändert (Tag oder Nacht)": "Shift times changed (day or night)",
@@ -22224,6 +22236,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Entschieden am": "Karar tarihi",
+    "Nicht vergleichbar": "Karşılaştırılamaz",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Neu bewerten": "Yeniden değerlendir",
+    "weg": "kalktı",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Der Einsatz steht nicht mehr im Plan": "Görev artık planda değil",
     "Zeitraum geändert": "Dönem değişti",
@@ -33326,6 +33344,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Entschieden am": "Zdecydowano dnia",
+    "Nicht vergleichbar": "Nieporównywalne",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Neu bewerten": "Ocenić ponownie",
+    "weg": "usunięto",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Der Einsatz steht nicht mehr im Plan": "Zlecenie nie jest już w planie",
     "Zeitraum geändert": "Okres zmieniony",
@@ -44434,6 +44458,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Entschieden am": "Decis la",
+    "Nicht vergleichbar": "Necomparabil",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Neu bewerten": "De reevaluat",
+    "weg": "eliminat",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Der Einsatz steht nicht mehr im Plan": "Intervenția nu mai este în plan",
     "Zeitraum geändert": "Perioadă modificată",

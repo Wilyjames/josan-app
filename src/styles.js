@@ -13539,6 +13539,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wp-uk-grund{font-size:var(--t-klein);color:var(--tx-muted);line-height:1.25;overflow-wrap:break-word;white-space:normal;max-width:100%}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
+/* 02.10.2026 : le bloc « Neu bewerten » d un cas de logement portait une
+   classe que la feuille ne definissait pas (banc design.klassen-existieren) :
+   la pastille, les motifs et l historique se posaient sans ecart. */
+.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
 .uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
