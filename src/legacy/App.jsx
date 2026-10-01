@@ -569,6 +569,9 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+// 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
+// ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
+const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
@@ -3159,6 +3162,8 @@ const NAVG=[
  // fait quoi — sous une autre forme, celle qui SORT de la maison. Elle est au
  // socle commun (STATS_BASE) ; la vue `verlauf`, elle, reste aux trois profils
  // que la matrice nomme.
+ // 01.10.2026 · QM2 — le registre des écarts (R13), les six étapes du concept QM.
+ ["QUALITÄT",[["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -4998,6 +5003,11 @@ function Dispo(props){
             « Projektmanager » pour tout le monde sauf la direction, jusque dans
             les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
             source que les zones de signature de la Phase C (l. 4120). */}
+        {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
+          person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
+          schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          baustellen={Array.isArray(data.weeks)?[...new Set(data.weeks.flatMap(w=>(w&&w.blocks||[]).flatMap(b=>(b&&b.titles||[]).filter(Boolean))))].map(n=>({id:n,name:n})):[]}
+          mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
           verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}

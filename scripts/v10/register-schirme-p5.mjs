@@ -1198,7 +1198,7 @@ if (nkRegisterGemountet) schirme.push({
     "fuhrpark", "verwaltung", "material", "lnb", "qm"],
   tueren: [{
     weg: "QUALITÄT > Abweichungen & Maßnahmen",
-    sicht: "abweichungen", wirt: "src/legacy/App.jsx", anker: ["nk.schirm"],
+    sicht: "abweichungen", wirt: "src/legacy/App.jsx", anker: ["abweichungen.tor"],
   }],
   anker: QM2_NK,
   ankerGabarit: [],

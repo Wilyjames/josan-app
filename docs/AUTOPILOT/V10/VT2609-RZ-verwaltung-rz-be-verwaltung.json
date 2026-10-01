@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-10-01T13:50:33.895Z",
+  "joue_le": "2026-10-01T16:10:56.455Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,154 +9,25 @@
     {
       "nom": "rz-be-verwaltung",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil verwaltung)",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|verwaltung|verwaltung-sperrregel · Stammdaten › « Sperrregel für die Planung ändern? » — le régime docume : BLOCKED — PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison."
-        },
-        {
-          "ok": false,
-          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "FVMdxoLn",
-          "seite": "FVMdxoLn",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": false,
-          "navigiert": true,
-          "neu_geladen": true,
-          "s": 250.9,
-          "stand": {
-            "seite": "FVMdxoLn",
-            "marke": "muxtni2h0qo4x",
-            "servi": "FVMdxoLn",
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": true,
-            "build": "CogyCKND",
-            "kontrolliert": true
-          },
-          "vorher": {
-            "seite": "FVMdxoLn",
-            "marke": "muxti4jvi7xcu",
-            "servi": null,
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": true,
-            "build": "CogyCKND",
-            "kontrolliert": true
-          },
-          "servi": "FVMdxoLn",
-          "grund": "apres 240 s et un rechargement, le service worker n est pas au build de la page (page FVMdxoLn, service worker CogyCKND, servi FVMdxoLn, installing false, waiting true)"
-        },
-        "ladewache_geschlossen": {
-          "geschlossen": true,
-          "wo": "anfang",
-          "seit_navigation_ms": 8470,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "bloc-be": {
-          "profil": "verwaltung",
-          "gefragt": 1,
-          "bekannt": 35
-        },
-        "geste:BE|verwaltung|verwaltung-sperrregel": {
-          "statut": "BLOCKED",
-          "lu": {
-            "regimes": [
-              "NUR ABGELAUFENE NACHWEISE SPERREN",
-              "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN"
-            ],
-            "regime_in_kraft": "FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN",
-            "regime_index": 1,
-            "radios_gesperrt": [
-              false,
-              false
-            ],
-            "recht_da": true,
-            "frage_geoeffnet": true,
-            "frage_titel": "Sperrregel für die Planung ändern?",
-            "frage_text": "Nur abgelaufene Nachweise sperren",
-            "frage_details": "Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt. · 1 · Mitarbeiter wären nicht mehr gesperrt · BE-Probe Verwaltung",
-            "frage_knopf": "Regel ändern",
-            "frage_gefahr": false,
-            "frage_piktogramm": "?",
-            "nein_wie": "Abbrechen",
-            "gefahr_erwartet": false,
-            "nichts_geschrieben": {
-              "regime_unveraendert": true,
-              "kein_toast": true,
-              "toasts": []
-            },
-            "gespielt": false,
-            "was_fehlt": "une maison d essai (ou une decision du pupitre) : la bascule ecrit sur le monde trouve, pour toute la maison a la fois",
-            "frage_geraeumt": {
-              "ok": true,
-              "geschlossen": 0,
-              "wege": []
-            }
-          },
-          "grund": "PREMIER TEMPS JOUE, SECOND TEMPS REFUSE. Le radio du regime oppose a bien ouvert la question de la fiche (« Sperrregel für die Planung ändern? » · « Nur abgelaufene Nachweise sperren » · bouton « Regel ändern » · pictogramme « ? »), et la recette y a repondu NON (Abbrechen) : grep « const dokRegelWechseln » dans src/legacy/App.jsx — « if(!await frage(…))return; » sort alors AVANT dokumentRegelSetzen ; le regime coche est relu inchange et aucun toast n est venu. LA BASCULE ELLE-MEME NE SE JOUE PAS, et ce n est pas un manque de droit : (a) le reglage est UNIQUE pour toute la maison, il n existe aucun objet d essai a basculer ; (b) dokumentRegelSetzen (grep « export async function dokumentRegelSetzen » dans src/modules/verwaltung/repository.js) envoie une cloche « nicht_planbar » a CHAQUE Mitarbeiter que le regime strict bloque en plus — le sens qui LIBERE les reprend depuis le 24.09 (sortie §11.1), mais le sens STRICT, lui, pose bel et bien un avis « wichtig » dans la boite d hommes que la recette n a pas fabriques ; (c) huit profils mesurent EN MEME TEMPS sur ce staging — un regime strict en vigueur une a trois minutes (le temps que l ecriture retombe) fausserait la planification et la liberation de paie de tous les autres lots ; (d) chaque sens laisse sa ligne « dokumentregel_geaendert » au Verlauf de la maison. L ecran EST la et le droit EST accorde (regimes lus : [\"NUR ABGELAUFENE NACHWEISE SPERREN\",\"FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN\"], en vigueur : « FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN »). PRECONDITION NOMMEE : la SEQUENCE FINALE (24.09 : JOSAN_V10_SCHLUSSSEQUENZ=spielen, apres la sauvegarde relue et avant sa restauration — ce geste y joue alors l aller-retour entier, relu, et la restauration efface cloches et lignes), ou une maison d essai (un locataire dedie) ou un creneau ou aucun autre lot ne mesure ; hors sequence, le geste se joue a la main, par un profil de DOKUMENTREGEL_ROLLEN (master, chefin, teamleiter, verwaltung), qui bascule, relit le radar « WER IST NICHT PLANBAR », rebascule, et laisse la porte reprendre elle-meme, au retour, les cloches « nicht_planbar » posees entre-temps. Aucun autre lot du balayage ne peut semer cette precondition : elle n est pas un objet, c est l etat de la maison.",
-          "be": [
-            "verwaltung-sperrregel"
-          ]
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 3
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 3.3,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 313.9,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -164,19 +35,20 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-10-01T14:50:36.000Z",
+    "echeance": "2026-10-01T17:11:01.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -194,14 +66,24 @@
     "durch_die_garde": false,
     "ladewache": null
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 4,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 3,
-    "hochrechnung_je_tag": 32,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }
