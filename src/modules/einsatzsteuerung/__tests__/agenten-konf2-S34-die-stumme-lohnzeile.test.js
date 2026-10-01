@@ -241,10 +241,27 @@ describe("S34 · ④ CE QUE LA CORRECTION NE FAIT PAS — aucun euro n'entre", (
   it("elle n'entre ni dans `rows`, ni dans la Summe du mois", () => {
     // `rows` se construit sur `list`, qui se construit sur `all` (wirk.zaehlt) ;
     // `tot` se construit sur `rows`. `stumm` n'apparaît dans aucun des trois.
-    expect(APP).toContain("const tot=Object.values(rows).reduce(");
-    const rowsBloc = APP.slice(APP.indexOf("const rows=useMemo(()=>{const m={};"),
-      APP.indexOf("const tot=Object.values(rows).reduce("));
-    expect(rowsBloc).not.toContain("stumm");
+    // 01.10.2026 · L'UPDATE 10 A DÉMÉNAGÉ L'AGRÉGAT, ET LA GARDE AVEC LUI. La
+    // carte et le total ne se composent plus dans l'écran : ils sont LUS sur
+    // l'agrégateur unique du module. Épingler l'ancien `reduce` ne garderait
+    // donc plus rien. Ce qui compte n'a pas changé d'un mot : la ligne muette
+    // n'entre ni dans ce qui est agrégé, ni dans ce qui est additionné.
+    expect(APP, "la carte est LUE, plus composée ici").toContain("const rows=einheit.karte;");
+    expect(APP, "le total est LU, plus recomposé ici").toContain("const tot=einheit.tot;");
+    expect(APP, "l'ancienne seconde addition ne revient pas")
+      .not.toContain("const tot=Object.values(rows).reduce(");
+    // DEUX ENDROITS ÉTROITS, et pas le bloc entre les deux : la ligne muette se
+    // CALCULE bien dans cet écran, pour être affichée à part, et elle vit entre
+    // ces deux lignes. Ce qu'il faut garder est qu'elle n'entre ni dans ce qui
+    // est agrégé, ni dans l'appel de l'agrégateur.
+    const ligneListe = APP.slice(APP.indexOf("const list=all.filter(e=>monthKey(e.date)===mk")).split("\n")[0];
+    expect(ligneListe, "la liste agrégée se retrouve").toContain("nurOk");
+    expect(ligneListe, "la ligne muette n'entre pas dans la liste agrégée").not.toContain("stumm");
+    const appel = APP.slice(APP.indexOf("const einheit=useMemo(()=>lohnMonatEinheitlich({"),
+      APP.indexOf("const rows=einheit.karte;"));
+    expect(appel.length, "l'appel de l'agrégateur se retrouve").toBeGreaterThan(80);
+    expect(appel, "la ligne muette n'entre pas dans l'appel de l'agrégateur")
+      .not.toContain("stumm");
   });
 
   it("ni dans le CSV, ni dans le DATEV — le fichier du Steuerberater ne bouge pas", () => {

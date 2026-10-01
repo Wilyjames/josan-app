@@ -199,7 +199,25 @@ describe("R10 · A2 — KETTE : d'où vient l'heure que l'Ampel regarde", () => 
     const app = lies("../../../legacy/App.jsx");
     // `PlanEdit` reçoit la table `ist` en prop — celle-là même que la paie relit.
     expect(app).toMatch(/function PlanEdit\(\{[^}]*\bist\b/);
-    expect(app).toContain("lohnVoll(sd,e,e.date,ist&&ist[e.id])");
+    // 01.10.2026 · L'UPDATE 10 A RENDU CETTE GARDE PLUS FORTE, pas plus faible.
+    //  L'ancienne forme épinglait le littéral `lohnVoll(sd,e,e.date,ist&&ist[e.id])`,
+    //  c'est-à-dire la table BRUTE des heures lue directement. Depuis
+    //  l'agrégateur unique, les heures passent par la carte du Befund
+    //  (`befundKarteHier.istFuer(e)`), qui est la MÊME source que la paie relit,
+    //  et c'est précisément ce que ce cas voulait dire par « le dossier RÉEL est
+    //  en main ». On épingle donc la règle et non plus une chaîne : chaque appel
+    //  de la paie dans cet hôte reçoit sa quatrième main de la carte du Befund,
+    //  et aucun ne la reçoit de la table brute.
+    //  La fenêtre se prend par INDEX et non par une parenthèse fermante : un
+    //  appel tient sur deux lignes et contient d'autres appels, donc toute
+    //  tentative de délimiter la parenthèse s'arrête au premier `)` venu et
+    //  déclare l'appel « sans carte » alors que sa carte est à la ligne d'après.
+    const appels = [...app.matchAll(/lohnVoll\(/g)].map((m) => app.slice(m.index, m.index + 300));
+    expect(appels.length, "la paie est bien appelée dans cet hôte").toBeGreaterThan(3);
+    expect(app, "la forme brute d'avant l'update 10 ne revient pas")
+      .not.toContain("lohnVoll(sd,e,e.date,ist&&ist[e.id])");
+    expect(appels.filter((a) => /befundKarteHier\.istFuer\(|bef\.istFuer\(/.test(a)).length,
+      "chaque appel de la paie prend ses heures à la carte du Befund").toBe(appels.length);
   });
 
   it("le constat sans heures réelles produit bien une ligne, avec les heures du plan (SAIN)", () => {

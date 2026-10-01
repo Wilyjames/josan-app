@@ -207,18 +207,24 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // profils, et c'est lui qui range, versionne et change l'etat a la main.
     // 30.09.2026 au soir, decision de Wilfrid (Wortlaut 270 ④) — `qm_freigabe`
     // s'ajoute : liberer la version d'un modele QM, pour le Teamleiter, la
-    // Geschaeftsfuehrung et l'Administrator. La clause gardee ici ne bouge
-    // toujours pas d'un mot : aucun domaine PREEXISTANT n'a change de profil.
-    // 01.10.2026 — DEUX DOMAINES DE PLUS, et la clause gardee ici ne bouge
-    // toujours pas d'un mot : `nichtkonformitaet` (S5, le registre R13 du
-    // concept DB) et `kette` (S3, les Handlungsketten du §10). Le second ne
-    // donne AUCUN droit neuf : il garde le DOSSIER de la chaine, et chaque
-    // effet reste garde par le domaine de sa propre porte (plan, meldungen,
-    // dateien, dokument-senden). La boucle ci-dessus le verifie liste par
-    // liste, et c'est elle qui porte la preuve.
+    // Geschaeftsfuehrung et l'Administrator.
+    // 01.10.2026, mission S5 (reformes R13 et R16 de la lettre DB) —
+    // `nichtkonformitaet` s'ajoute : ouvrir et juger un ecart, pour les trois
+    // memes profils faute d'un ordre propre a R13 (la saisie large est une
+    // decision posee a Wilfrid). La clause gardee ici ne bouge toujours pas
+    // d'un mot : aucun domaine PREEXISTANT n'a change de profil.
+    // 01.10.2026, mission S3 (concept « entreprise vivante » v1, §10) —
+    // `kette` s'ajoute a son tour : tenir le DOSSIER d'une Handlungskette. Il
+    // ne donne AUCUN droit neuf sur les EFFETS — chaque etape passe par la
+    // porte de son propre domaine (plan, meldungen, dateien,
+    // dokument-senden), qui juge le droit comme elle l'a toujours fait. Son
+    // standard est celui de `plan` plus le Teamleiter, qui porte deja
+    // `entscheidung`. La clause gardee ici ne bouge toujours pas d'un mot :
+    // aucun domaine PREEXISTANT n'a change de profil, et la boucle ci-dessus
+    // le verifie liste par liste.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` et `kette` (01.10)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3), les deux du 01.10")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

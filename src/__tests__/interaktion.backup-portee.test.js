@@ -83,8 +83,19 @@ function fichiers(dir) {
   });
 }
 
-/** Les clés `state:…` citées par un fichier. */
-const clefsDe = (src) => [...src.matchAll(/["'`](state:[a-z0-9_]+)["'`]/g)].map((m) => m[1]);
+/** Les clés `state:…` citées par un fichier, COMMENTAIRES ÔTÉS.
+ *
+ *  01.10.2026 : un commentaire qui NOMME une clé entre accents graves (la
+ *  manière dont toute la maison cite une clé en prose) était compté comme un
+ *  magasin écrit par le module. Un commentaire de VerwaltungBereich expliquant
+ *  d'où vient le plan a suffi à faire rougir ce banc, alors qu'aucune ligne de
+ *  code n'y touche. Le banc mesure donc le CODE, et la prose redevient de la
+ *  prose. La règle qu'il garde ne bouge pas d'un mot : toute clé écrite par un
+ *  module est dans la sauvegarde. */
+const sansKommentare = (src) => src
+  .replace(/\/\*[\s\S]*?\*\//g, " ")
+  .replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+const clefsDe = (src) => [...sansKommentare(src).matchAll(/["'`](state:[a-z0-9_]+)["'`]/g)].map((m) => m[1]);
 
 describe("ce que le Werksreset détruit, la sauvegarde doit le porter", () => {
   const global = lire("modules/demo/global.js");

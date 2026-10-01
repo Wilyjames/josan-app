@@ -320,6 +320,13 @@ export const AKTION_LABEL = {
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
   nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
   nichtkonformitaet_wiedereroeffnet: "Nichtkonformität wieder geöffnet",
+  // 01.10.2026 · les deux gestes du Leistungsnachweis-Postfach (Wortlaut 266) :
+  // la semaine se clôt DOCUMENTAIREMENT (les pièces sont rangées, ce n'est pas
+  // une clôture comptable) et elle se rouvre. Les deux étaient émis par la porte
+  // du Postfach sans libellé, donc rendus au Verlauf par le repli brut, hors
+  // traduction — le défaut K-1676 lui-même.
+  ln_kw_dokumentarisch_geschlossen: "Kalenderwoche dokumentarisch geschlossen",
+  ln_kw_wieder_geoeffnet: "Kalenderwoche wieder geöffnet",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",

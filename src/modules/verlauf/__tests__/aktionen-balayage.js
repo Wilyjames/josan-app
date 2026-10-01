@@ -193,8 +193,30 @@ export function aktionenBalayen(wurzel) {
     // banc puisse la jouer ; ce déménagement ne doit pas rendre ses codes
     // invisibles au balayage, sous peine de les déclarer morts alors que le
     // Verlauf les recevra.
-    if (/(?:^|\/)(?:lib\/verlauf|lib\/funktionen|modules\/verlauf\/baustellenName)\.js$/.test(rel(f))) {
+    // 01.10.2026 · LE QUATRIÈME FICHIER QUI NOMME SANS ÉCRIRE : le registre des
+    // non-conformités (mission S5, réforme R13 de la lettre DB). Ses quatorze
+    // portes ne passent pas le code à sa porte d'écriture : elles RENDENT une
+    // entrée (`spur: { aktion: "…" }`) à un écrivain central qui la pose dans la
+    // même passe, exactement comme les trois fichiers ci-dessus. Le code est
+    // donc un littéral dans un OBJET et non dans une parenthèse, et le
+    // balayage le déclarait mort alors que le Verlauf le reçoit à chaque acte.
+    //
+    // MÊME REMÈDE, ET POUR LA MÊME RAISON : le fichier est nommé EN DUR. Une
+    // règle générale sur « tout `spur: {` de la maison » absoudrait une famille
+    // entière et rendrait muette la prochaine porte oubliée ; un nom qui saute
+    // aux yeux oblige à se demander, chaque fois, pourquoi ce fichier-là.
+    if (/(?:^|\/)(?:lib\/verlauf|lib\/funktionen|modules\/verlauf\/baustellenName|lib\/audit\/nichtkonformitaeten)\.js$/.test(rel(f))) {
       for (const m of src.match(/aktion\s*:\s*["'][^"']+["']/g) || []) ernten(m, f);
+      // 01.10.2026 : la forme ci-dessus exige le littéral COLLÉ derrière
+      // `aktion:`, donc elle manque un TERNAIRE (`aktion: w ? "…" : "…"`), et
+      // les deux codes de la vérification d'efficacité du registre des
+      // non-conformités passaient pour morts alors que le Verlauf les reçoit.
+      // On ajoute donc la forme du ternaire, et elle seule : élargir le motif
+      // général a été essayé et il récolte alors des chaînes qui ne sont pas des
+      // codes (le banc du nom de Baustelle l'a dit aussitôt).
+      for (const m of src.match(/aktion\s*:\s*[A-Za-z0-9_$.[\]]+\s*\?\s*["'][^"']+["']\s*:\s*["'][^"']+["']/g) || []) {
+        for (const l of m.match(/["'][^"']+["']/g) || []) ernten(l, f);
+      }
     }
     for (const [nom, rang] of Object.entries(EMETTEUR_POSITION)) {
       // `{...spur(…)}` : l'étalement colle TROIS points devant le nom. Le
