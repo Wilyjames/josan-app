@@ -68,6 +68,8 @@ const SCHEIN_WORT = {
   fehlt: "kein Schein hinterlegt",
   abgelaufen: "Schein abgelaufen",
   unbekannt: "keine Anforderung hinterlegt",
+  // B3 : le registre n'a pas répondu — ni « kein Schein » ni « Schein vorhanden ».
+  ungelesen: "Nachweise noch nicht gelesen",
 };
 
 /** Les etats de la declaration du Mitarbeiter. */
@@ -88,12 +90,18 @@ function istUnbekannt(code, wert) {
   if (code === "note") return wert == null;
   if (code === "naehe") return !wert;
   if (code === "satz") return !(+wert > 0);
+  // B3 : un registre non lu est un INCONNU — le terme vaut 0 point parce qu'on
+  // ne sait pas, pas parce que « ça ne compte pas ici ».
+  if (code === "schein") return wert === "ungelesen";
   return false;
 }
 
 /** Le texte de la valeur d'un terme. Il ne FORMATE pas les nombres (c'est
  *  l'affaire de l'ecran et de ses jetons) : il nomme les etats. */
 function wertWort(code, wert, tt) {
+  // B3 : le mot précis d'abord — « Nachweise noch nicht gelesen » dit POURQUOI
+  // on ne sait pas, « nicht bekannt » ne le dirait pas.
+  if (code === "schein" && wert === "ungelesen") return tt(SCHEIN_WORT.ungelesen);
   if (istUnbekannt(code, wert)) return tt(UNBEKANNT_TEXT);
   if (code === "willArbeiten") return wert ? tt(WILL_WORT[wert] || String(wert)) : tt(KEINE_ANGABE_TEXT);
   if (code === "schein") return tt(SCHEIN_WORT[wert] || String(wert || ""));

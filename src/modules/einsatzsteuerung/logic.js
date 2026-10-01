@@ -726,8 +726,16 @@ export function lageText(s, { einheit = "", tt = (x) => x, dezimalen = 0, gruend
 //
 // L identifiant D ABORD, le slug ensuite (doctrine U0.1) : les 64 fiches
 // historiques continuent de fonctionner, les nouvelles aussi.
+//
+// B3 (01.10.2026) — `[]` ICI NE VEUT PAS DIRE « RIEN N'EST PÉRIMÉ » QUAND LE
+// REGISTRE N'A PAS RÉPONDU. La forme rendue reste une liste (dix lecteurs
+// font `.length` dessus) ; c'est `befund` qui dit « Nachweise noch nicht
+// gelesen » une fois par Schicht (`HINWEIS.QUALIS_UNGELESEN`), et c'est
+// `qualifikationFuer` qui rend `ungelesen` au lieu de `fehlt`. Qui veut
+// distinguer « lu, rien de périmé » de « pas lu » le demande à
+// `Array.isArray(qualis)` — jamais à la longueur de cette liste.
 export function expiredCerts(qualis, name, dd, maId = "") {
-  if (!qualis || !name || !dd) return [];
+  if (!Array.isArray(qualis) || !name || !dd) return [];
   const id = slug(name), today = isoVon(dd), mid = String(maId || "");
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant. Trou trouve par le banc
@@ -747,6 +755,9 @@ export const HINWEIS = {
   KEINE_ADRESSE: "keine_adresse",
   PERSON_UNKLAR: "person_unklar",
   KEINE_ENTFERNUNG: "keine_entfernung",
+  // B3 : `state:qualis` n'a pas encore répondu. Ni « Schein fehlt » ni
+  // « aucun certificat périmé » : on ne sait pas.
+  QUALIS_UNGELESEN: "qualis_ungelesen",
 };
 
 /** La réparation de chaque constat. Une par code, en un seul endroit —
@@ -767,6 +778,9 @@ export const REPARATUR = {
   // appuyer. Dire « attends » serait une plainte ; dire ce que ca coute a
   // la decision en cours, c'est utilisable.
   [HINWEIS.KEINE_ENTFERNUNG]: "Kostenschätzung noch ohne Fahrtweg",
+  // B3 : la réparation honnête d'un registre qui n'a pas répondu est d'attendre
+  // sa réponse — et de ne PAS conclure d'ici là. Pas d'alarme : rien n'est faux.
+  [HINWEIS.QUALIS_UNGELESEN]: "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet",
 };
 
 const item = (ebene, code, wer, text, zusatz = {}) => ({
@@ -890,6 +904,16 @@ export function befund(kontext, entwurf) {
       "Entfernung nicht berechnet", { wert: null, zahl: ohneStrecke }));
   }
 
+  // B3 — UNE ligne par Schicht, pas une par personne : le registre est un seul
+  // magasin, il a répondu ou non pour tous. Elle ne bloque jamais (couche D) ;
+  // elle dit seulement que les lignes « Zertifikat » et le jugement du Schein
+  // n'ont pas été rendus, au lieu de laisser le silence passer pour un « tout
+  // va bien ». Sans personne au poste, rien n'est à juger : elle se tait.
+  if (posten.length > 0 && !Array.isArray(k.qualis)) {
+    d.push(item(EBENE.D, HINWEIS.QUALIS_UNGELESEN, "—",
+      "Nachweise noch nicht gelesen", { wert: null }));
+  }
+
   void iso;
   // ============================================================
   //  TEST 16 · DÉFAUT n°178 — LE PANNEAU COMPTAIT DES LIGNES,
@@ -982,7 +1006,9 @@ export function planungsKontext(roh) {
     maDokumente: r.maDokumente || [], dokumentTypen: r.dokumentTypen || [],
     maFunktionen: r.maFunktionen, antraege: r.antraege || [],
     schulungen: r.schulungen || [], verfuegbarkeit: r.verfuegbarkeit || {},
-    qualis: r.qualis || [], arbzg: r.arbzg || {}, unterkuenfte: r.unterkuenfte || [],
+    // B3 : `null` = PAS LU, `[]` = lu et vide. Le repli « liste vide » faisait
+    // dire « aucun titre » à un registre qui n'avait pas répondu.
+    qualis: Array.isArray(r.qualis) ? r.qualis : null, arbzg: r.arbzg || {}, unterkuenfte: r.unterkuenfte || [],
     // U1.5 : les heures entrent LUES depuis leur source unique (`MaStunden`
     // les calcule via allEinsaetze + net). `null` = pas cablees, donc
     // `unbekannt` a l'ecran — jamais 0, qui dirait « il n'a pas travaille ».
@@ -1191,7 +1217,10 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
   // `qualifikationFuer` restent aveugles pour ces gens, et c'est un chantier
   // de 11 sites d'appel. Fait mesure qui le rend abordable : `state:qualis`
   // est VIDE en production — aucune donnee a migrer, seulement du code.
-  const scheine = nameGeteilt ? [] : (k.qualis || [])
+  // B3 : registre non lu = AUCUNE pièce attribuée ET une ligne qui le dit
+  // (plus bas), jamais « aucun titre ». `[]` ici garde la forme pour l'écran.
+  const scheineGelesen = Array.isArray(k.qualis);
+  const scheine = (nameGeteilt || !scheineGelesen) ? [] : k.qualis
     .filter((q) => q && (q.maId === ma.id || q.maId === id))
     .map((q) => ({
       name: q.name || "Zertifikat",
@@ -1221,6 +1250,15 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     luecken.push({ code: HINWEIS.ZERTIFIKAT, text: s.name, ablauf: s.ablauf,
       fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
   }
+  // B3 : le registre n'a pas répondu. La ligne est une LÜCKE de lecture, pas
+  // de la personne : elle ne compte pas dans `unvollstaendig` (ci-dessous),
+  // sinon l'homme se verrait reprocher une fiche « incomplète » pour une
+  // requête qui n'est pas revenue.
+  const ungelesen = !scheineGelesen && !nameGeteilt;
+  if (ungelesen) {
+    luecken.push({ code: HINWEIS.QUALIS_UNGELESEN, text: "Nachweise noch nicht gelesen",
+      fix: REPARATUR[HINWEIS.QUALIS_UNGELESEN], ungelesen: true });
+  }
 
   // Ses jours declares — « frei / veut travailler / pas disponible ». C'est
   // un FAIT le concernant, et le seul de cette liste qu'il pilote lui-meme.
@@ -1240,11 +1278,11 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
 
   return {
     name: clean(ma.name),
-    adresse, scheine, abwesenheiten,
+    adresse, scheine, scheineGelesen, abwesenheiten,
     verfuegbarkeit: vTage,
     verfuegbarTage,
     stunden,
-    luecken, unvollstaendig: luecken.length,
+    luecken, unvollstaendig: luecken.filter((l) => !l.ungelesen).length,
   };
 }
 
@@ -1272,7 +1310,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
 export function scoreBeitraege(name, ctx = {}, opt = {}) {
   // `noten` n est plus lu ici non plus — meme raison qu en face.
   const { sd = {}, monatsMinuten = {}, wochenMinuten = {},
-    qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
+    qualis = null, arbzg = {}, verfuegbar = () => "" } = ctx;
   // E7 branchee : meme surcharge que `kandidatScore`, meme defaut. Les deux
   // implementations doivent rester d accord — u2-1 F7 le verifie sur sept
   // formes d options.

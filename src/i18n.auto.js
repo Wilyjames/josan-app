@@ -478,6 +478,12 @@ export default {
     "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.": "Une prestation est confirmée : un justificatif de prestation est attendu pour elle.",
     "Erwartung zurückgenommen": "Attente retirée",
     "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.": "La confirmation d'une prestation a été retirée avec un motif.",
+    // 01.10.2026 · B3 — `state:qualis` à trois états : les cinq phrases d'un registre qui n'a pas encore répondu.
+    "Nachweise werden noch geladen — noch nichts bewertet": "Les justificatifs sont en cours de chargement — rien n'est encore évalué",
+    "Nachweise noch nicht gelesen": "Justificatifs pas encore lus",
+    "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet": "Attendre la réponse du registre des justificatifs — rien n'est évalué d'ici là",
+    "Nachweise noch nicht gelesen — Scheine nicht bewertet": "Justificatifs pas encore lus — certificats non évalués",
+    "Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft": "Justificatifs pas encore lus — échéances non vérifiées",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Ce signalement est déjà chez la gestion du matériel.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestion du matériel informée — la tâche est créée.",
@@ -11099,6 +11105,12 @@ export default {
     "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.": "A service is confirmed: a proof of service is expected for it.",
     "Erwartung zurückgenommen": "Expectation withdrawn",
     "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.": "The confirmation of a service was withdrawn with a reason.",
+    // 01.10.2026 · B3 — `state:qualis` à trois états : les cinq phrases d'un registre qui n'a pas encore répondu.
+    "Nachweise werden noch geladen — noch nichts bewertet": "The documents are still loading — nothing has been assessed yet",
+    "Nachweise noch nicht gelesen": "Documents not read yet",
+    "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet": "Wait for the document register to answer — nothing is assessed until then",
+    "Nachweise noch nicht gelesen — Scheine nicht bewertet": "Documents not read yet — certificates not assessed",
+    "Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft": "Documents not read yet — expiry dates not checked",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "This report is already with the materials management.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Materials management informed — the task is created.",
@@ -21699,6 +21711,12 @@ export default {
     "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.": "Bir hizmet onaylandı: bunun için bir hizmet belgesi bekleniyor.",
     "Erwartung zurückgenommen": "Beklenti geri alındı",
     "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.": "Bir hizmetin onayı gerekçeyle geri alındı.",
+    // 01.10.2026 · B3 — `state:qualis` à trois états : les cinq phrases d'un registre qui n'a pas encore répondu.
+    "Nachweise werden noch geladen — noch nichts bewertet": "Belgeler hâlâ yükleniyor — henüz hiçbir şey değerlendirilmedi",
+    "Nachweise noch nicht gelesen": "Belgeler henüz okunmadı",
+    "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet": "Belge kaydının yanıt vermesini bekleyin — o zamana kadar hiçbir şey değerlendirilmez",
+    "Nachweise noch nicht gelesen — Scheine nicht bewertet": "Belgeler henüz okunmadı — sertifikalar değerlendirilmedi",
+    "Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft": "Belgeler henüz okunmadı — son kullanma tarihleri kontrol edilmedi",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Bu bildirim zaten malzeme yönetiminde.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Malzeme yönetimi bilgilendirildi — görev oluşturuldu.",
@@ -32300,6 +32318,12 @@ export default {
     "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.": "Usługa jest potwierdzona: oczekuje się dla niej potwierdzenia wykonania.",
     "Erwartung zurückgenommen": "Oczekiwanie wycofane",
     "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.": "Potwierdzenie usługi zostało wycofane z podaniem powodu.",
+    // 01.10.2026 · B3 — `state:qualis` à trois états : les cinq phrases d'un registre qui n'a pas encore répondu.
+    "Nachweise werden noch geladen — noch nichts bewertet": "Dokumenty są jeszcze wczytywane — nic nie zostało jeszcze ocenione",
+    "Nachweise noch nicht gelesen": "Dokumenty jeszcze nie odczytane",
+    "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet": "Poczekaj na odpowiedź rejestru dokumentów — do tego czasu nic nie jest oceniane",
+    "Nachweise noch nicht gelesen — Scheine nicht bewertet": "Dokumenty jeszcze nie odczytane — certyfikaty nie zostały ocenione",
+    "Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft": "Dokumenty jeszcze nie odczytane — terminy ważności nie zostały sprawdzone",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "To zgłoszenie jest już u zarządzania materiałami.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Zarządzanie materiałami poinformowane — zadanie utworzone.",
@@ -42907,6 +42931,12 @@ export default {
     "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.": "O prestație este confirmată: pentru ea se așteaptă o dovadă a prestației.",
     "Erwartung zurückgenommen": "Așteptare retrasă",
     "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.": "Confirmarea unei prestații a fost retrasă cu un motiv.",
+    // 01.10.2026 · B3 — `state:qualis` à trois états : les cinq phrases d'un registre qui n'a pas encore répondu.
+    "Nachweise werden noch geladen — noch nichts bewertet": "Documentele se încarcă încă — nimic nu a fost evaluat încă",
+    "Nachweise noch nicht gelesen": "Documente încă necitite",
+    "Antwort des Nachweis-Registers abwarten — bis dahin nichts bewertet": "Așteaptă răspunsul registrului de documente — până atunci nu se evaluează nimic",
+    "Nachweise noch nicht gelesen — Scheine nicht bewertet": "Documente încă necitite — certificatele nu au fost evaluate",
+    "Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft": "Documente încă necitite — datele de expirare nu au fost verificate",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Această sesizare se află deja la gestiunea materialelor.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestiunea materialelor a fost informată — sarcina este creată.",

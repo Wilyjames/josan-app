@@ -51,7 +51,8 @@ import { postfachDerGruppe, checklisteAbgleich, ABGLEICH, CHECKLISTE_VORLAGE } f
 import { KONTROLLE_VORLAGE_ID } from "../../../lib/kontrolle.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet, frischGelesen } from "../../../lib/storage.js";
+import { qualisAusLesung } from "../../../lib/qualisStand.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // ------------------------------------------------------------
 //  01.10.2026 · S5 — L'AUDIT-PROBE ET LE NACHWEIS-PAKET VIVENT ICI.
@@ -198,7 +199,15 @@ export default function AkteAnsicht({
   const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   // LES QUALIFICATIONS À LA DATE DES PRESTATIONS. `undefined` veut dire PAS
   // ENCORE LU, et la probe l'écrira « nicht bewertet » (n°450).
-  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: () => sGet(QUALIS_KEY, null) });
+  //
+  //  B3 : le repli `null` de `sGet` ne dit pas pourquoi il est rendu. Une clé
+  //  ABSENTE du magasin est la réponse « lu et vide » (rien n'a jamais été
+  //  saisi) ; une lecture TOMBÉE est « pas lu ». `frischGelesen` sépare les
+  //  deux (`qualisAusLesung`) : avec un repli `[]` sec, une lecture hors ligne
+  //  se lisait « lu et vide » et la probe jugeait un registre qu'elle n'avait
+  //  pas ; avec `null` sec, la clé absente se lisait « pas lu » pour toujours.
+  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: async () =>
+    qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY)) });
   // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
   const durchQ = useQuery({ queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) });
