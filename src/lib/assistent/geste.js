@@ -8,7 +8,7 @@
 //  aucun repository : il reçoit de l'hôte les PORTES de la maison
 //  (`tueren.sende` = `notificationsRepository.sende`, gardée par
 //  `torWache("meldungen")` ; `tueren.gehZu` = la navigation de l'écran ;
-//  `tueren.protokoll` = `logEreignis`) et n'appelle que celle que le geste
+//  `tueren.logEreignis` = `logEreignis` du Verlauf) et n'appelle que celle que le geste
 //  nomme. Une porte absente refuse le geste en le disant ; une porte qui
 //  refuse (droit retiré, garde) rend son motif tel quel.
 //
@@ -40,7 +40,7 @@ export const akteurName = (akteur) => txt(akteur && typeof akteur === "object" ?
  *  @param geste   une description rendue par le Faktenraum (`art` :
  *                 `anzeigen` | `navigation` | `meldung`).
  *  @param opt.akteur  `{ name, rolle }` — la personne de la session.
- *  @param opt.tueren  `{ sende, gehZu, protokoll }` — les portes de l'hôte.
+ *  @param opt.tueren  `{ sende, gehZu, logEreignis }` — les portes de l'hôte.
  *  @param opt.frage   l'identifiant de la question (`frageSchluessel`), pour
  *                     la trace.
  *  @returns `{ ok, art, refus?, meldung?, spur? }` — `spur: false` quand la
@@ -66,7 +66,7 @@ export async function gesteAusfuehren(geste, { akteur = null, tueren = null, fra
     // La trace n'est pas facultative : une cloche partie sans trace serait un
     // acte que le Verlauf ne sait pas raconter. Sans la porte du journal, le
     // geste se refuse AVANT d'écrire quoi que ce soit.
-    if (!t || typeof t.sende !== "function" || typeof t.protokoll !== "function" || !geste.meldung) {
+    if (!t || typeof t.sende !== "function" || typeof t.logEreignis !== "function" || !geste.meldung) {
       return nein(GESTE_REFUS.ohne_tuer);
     }
     let n;
@@ -75,10 +75,14 @@ export async function gesteAusfuehren(geste, { akteur = null, tueren = null, fra
     } catch (err) {
       return nein({ code: "tuer_verweigert", text: txt(err && err.message) || GESTE_REFUS.ohne_tuer.text });
     }
+    // La porte du journal garde SON nom (`logEreignis`) et le code est écrit
+    // en littéral dans l'appel : c'est ainsi que le balayage k1676 le voit
+    // émis. Une constante passée ici le ferait déclarer mort.
+    const { logEreignis } = t;
     let spur;
     try {
-      await t.protokoll({
-        domaene: "assistent", aktion: ASSISTENT_AKTION,
+      await logEreignis({
+        domaene: "assistent", aktion: "assistent_anfrage_gesendet",
         akteur: name, rolle: akteur && typeof akteur === "object" ? txt(akteur.rolle) || null : null,
         ref: { meldung: (n && n.id) || geste.meldung.id, frage },
         details: { an: geste.meldung.an, typ: geste.meldung.typ, person: geste.person || null },

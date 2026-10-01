@@ -6,6 +6,7 @@
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import {
   frageStellen, frageErkennen, datumAus, uhrzeitAus, funktionAus, ortAus, kwAus,
   FRAGE, FRAGEN, SITUATION, PRAEZISIERUNG, REFUS, SPRACHEN, ruheFuerAnfrage,
@@ -13,33 +14,7 @@ import {
 import { kandidatenBefund } from "../../planungsAssistent.js";
 import { lnWarteschlange } from "../../../modules/ln/dossier.js";
 import { sakraMappe } from "../../sakra-mappe.js";
-import { welt, woche, EINSATZLEITUNG, LN_MANAGEMENT, MALIK, LN_STATE } from "./s8-welt.js";
-
-/** La même question dans les six langues de l'app. */
-export const FRAGE_1 = {
-  de: "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
-  fr: "Qui peut faire la SA le 2 octobre de 22 h à 6 h à Musterstadt ?",
-  en: "Who can do the SA on 2 October from 22 to 6 in Musterstadt?",
-  tr: "2 Ekim'de 22'den 6'ya kadar Musterstadt'ta SA'yı kim yapabilir?",
-  pl: "Kto może 2 października od 22 do 6 w Musterstadt zrobić SA?",
-  ro: "Cine poate face SA pe 2 octombrie de la 22 la 6 în Musterstadt?",
-};
-export const FRAGE_2 = {
-  de: "Bereite den LN der KW 40 für Musterbahn vor",
-  fr: "Prépare les LN de Musterbahn pour la KW 40",
-  en: "Prepare the LN for Musterbahn for week 40",
-  tr: "Musterbahn için KW 40 LN hazırla",
-  pl: "Przygotuj LN dla Musterbahn na KW 40",
-  ro: "Pregătește LN pentru Musterbahn pentru KW 40",
-};
-export const FRAGE_3 = {
-  de: "Was fehlt für meine Schicht?",
-  fr: "Qu'est-ce qui manque pour terminer ma vacation ?",
-  en: "What is missing for my shift?",
-  tr: "Vardiyam için ne eksik?",
-  pl: "Czego brakuje do mojej zmiany?",
-  ro: "Ce lipsește pentru tura mea?",
-};
+import { welt, woche, EINSATZLEITUNG, LN_MANAGEMENT, MALIK, LN_STATE, FRAGE_1, FRAGE_2, FRAGE_3 } from "./s8-welt.js";
 
 describe("S8 · la reconnaissance — trois questions, six langues, aucun modèle", () => {
   for (const s of SPRACHEN) {

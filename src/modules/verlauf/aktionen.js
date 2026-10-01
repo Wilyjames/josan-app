@@ -65,6 +65,10 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
+  // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
+  // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
+  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt",
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
