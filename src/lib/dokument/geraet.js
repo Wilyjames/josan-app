@@ -1,0 +1,193 @@
+// ============================================================
+//  LE PDF QUITTE L'APPAREIL — téléchargé, ou confié à la fenêtre de partage.
+//  29.09.2026 · Wortlaut 248 et clause 250 (7) : WhatsApp par le partage
+//  simple, sans compte Business.
+//
+//  C'EST LE SEUL FICHIER DE LA SORTIE QUI TOUCHE LE NAVIGATEUR. `teilen.js`
+//  dit quoi envoyer et à qui ; celui-ci fait passer la pièce par la porte de
+//  l'appareil. Il ne décide rien : il rend ce qui s'est PASSÉ —
+//    « geteilt »          la fenêtre de partage a été menée à son terme ;
+//    « abgebrochen »      l'utilisateur l'a fermée (ce n'est pas une erreur) ;
+//    « nicht_moeglich »   l'appareil ne sait pas partager un FICHIER (un
+//                         navigateur de bureau, le plus souvent) : l'appelant
+//                         passe alors au lien wa.me, et le dit.
+//  Un « geteilt » ne prouve pas que le message est parti chez un destinataire
+//  précis : il prouve que la pièce a quitté l'app par le geste de quelqu'un.
+// ============================================================
+
+import { pdfjsLaden } from "../pdfjsLaden.js";
+
+/** La pièce `{ name, type, data }` (data URL) rendue en `Blob`. */
+async function alsBlob(datei) {
+  if (!datei || !datei.data) throw new Error("Keine PDF-Datei erzeugt");
+  const antwort = await fetch(datei.data);
+  return antwort.blob();
+}
+
+/** La pièce rendue en `File`, pour la fenêtre de partage. */
+export async function alsDatei(datei) {
+  const blob = await alsBlob(datei);
+  return new File([blob], datei.name || "Dokument.pdf", { type: datei.type || "application/pdf" });
+}
+
+/** L'appareil sait-il partager CE fichier ? Un navigateur qui ne connaît pas
+ *  `canShare`, ou qui refuse les fichiers, rend `false` — jamais une exception. */
+export function kannDateiTeilen(file) {
+  try {
+    return typeof navigator !== "undefined" && typeof navigator.canShare === "function"
+      && typeof navigator.share === "function" && navigator.canShare({ files: [file] });
+  } catch { return false; }
+}
+
+/** La fenêtre de partage, la pièce jointe. */
+export async function pdfTeilen(datei, { titel = "", text = "" } = {}) {
+  const file = await alsDatei(datei);
+  if (!kannDateiTeilen(file)) return { art: "nicht_moeglich" };
+  try {
+    await navigator.share({ files: [file], title: titel, text });
+    return { art: "geteilt" };
+  } catch (e) {
+    if (e && e.name === "AbortError") return { art: "abgebrochen" };
+    throw e;
+  }
+}
+
+/** Le téléchargement, par une URL de Blob : une data URL est ignorée par
+ *  certains navigateurs mobiles pour l'attribut `download`. */
+export async function pdfHerunterladen(datei) {
+  const blob = await alsBlob(datei);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = datei.name || "Dokument.pdf";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  return true;
+}
+
+// ------------------------------------------------------------
+//  30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
+//  « ca doi etre pouvoir visible avant de tellecharger » « en pdf », et
+//  « les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
+//  tellechrgeable en pdf ».
+//
+//  L'aperçu HTML de DokumentAnsicht dit ce que le document CONTIENT ; il ne
+//  montre pas la FEUILLE. Ici, les pages du PDF lui-même sont peintes par
+//  pdf.js, dans l'app : ni onglet, ni visionneuse de l'appareil — un téléphone
+//  Android n'en a pas pour un PDF, et le fichier y descendrait au lieu de
+//  s'afficher.
+//
+//  LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET. jsPDF date chaque
+//  pièce qu'il fabrique : deux fabrications ne donnent jamais les mêmes
+//  octets. `herunterladen` descend donc CETTE pièce-là, celle que l'on vient
+//  de voir, et jamais une seconde fabriquée après coup.
+//
+//  RIEN N'EST ÉCRIT, RIEN NE DESCEND tant qu'on ne le demande pas. pdf.js se
+//  charge à la demande, comme pour la lecture des tickets de carburant
+//  (kraftstoff/ocr.js) : il n'entre pas au démarrage.
+// ------------------------------------------------------------
+
+/** Les octets de la pièce, lus de sa data URL. Une copie à chaque appel :
+ *  pdf.js transfère son tampon au worker et le laisse vide derrière lui. */
+export function pdfOctets(datei) {
+  const data = String((datei && datei.data) || "");
+  const b64 = data.includes(",") ? data.slice(data.indexOf(",") + 1) : "";
+  if (!b64) throw new Error("Keine PDF-Datei erzeugt");
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+/**
+ *  Les pages du PDF, peintes en images. Rend
+ *    { anzahl, seiten: [{ nr, bild, breite, hoehe }], datei, herunterladen }
+ *  où `herunterladen()` descend la MÊME pièce. `breite` est la largeur peinte
+ *  en pixels : assez pour lire une case sur un téléphone, sans peser plus.
+ */
+export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
+  const octets = pdfOctets(datei);
+  // Le worker se pose par la règle de la maison : en développement, le `?url`
+  // de Vite 8 ne rend pas d'adresse (mesuré au navigateur, lib/pdfjsLaden.js).
+  const pdfjs = await pdfjsLaden();
+  // pdf.js 6 libère par la TÂCHE de chargement, pas par le document : c'est
+  // elle qui tient le worker (mesuré au banc : `doc.destroy` n'existe plus).
+  const aufgabe = pdfjs.getDocument({ data: octets });
+  const doc = await aufgabe.promise;
+  const seiten = [];
+  try {
+    for (let nr = 1; nr <= doc.numPages; nr += 1) {
+      const page = await doc.getPage(nr);
+      const eins = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: breite / eins.width });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      // `intent: "print"` : la feuille telle qu'elle s'imprime, et une peinture
+      // qui ne s'arrête pas quand l'onglet passe derrière. En « display »,
+      // pdf.js peint par requestAnimationFrame (`useRequestAnimationFrame:
+      // !intentPrint`), que le navigateur suspend dans un onglet caché —
+      // mesuré au navigateur : l'aperçu restait figé sur « malt ».
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas, intent: "print" }).promise;
+      seiten.push({ nr, bild: canvas.toDataURL("image/png"), breite: canvas.width, hoehe: canvas.height });
+    }
+  } finally {
+    if (aufgabe && typeof aufgabe.destroy === "function") await aufgabe.destroy();
+  }
+  return { anzahl: seiten.length, seiten, datei, herunterladen: () => pdfHerunterladen(datei) };
+}
+
+// ------------------------------------------------------------
+//  01.10.2026 · K1 — LE NACHWEIS-PAKET QUITTE L'APPAREIL (concept DB R16).
+//
+//  Le manifeste est du TEXTE, pas un PDF : il descend par un Blob construit
+//  ici, sans passer par une data URL (`pdfHerunterladen` en part d'une, parce
+//  que jsPDF en rend une ; en fabriquer une pour un manifeste de plusieurs
+//  centaines de pièces le ferait seulement grossir en mémoire).
+//
+//  CE QUI DESCEND EST CE QUI SE VÉRIFIE. Le fichier porte le manifeste tel
+//  quel, SA somme comprise : qui le relit recalcule la somme sur le JSON
+//  canonique (`nachweisPaketSumme`) et retrouve la même. Rien n'est ajouté,
+//  rien n'est retiré à la descente — un paquet reformaté serait un paquet
+//  invérifiable.
+// ------------------------------------------------------------
+
+/** Du texte, descendu sous son nom. Rend `true` quand le geste a été fait ;
+ *  cela ne prouve pas que l'utilisateur a gardé le fichier. */
+export function textHerunterladen({ name, text, type = "application/json" } = {}) {
+  const inhalt = String(text == null ? "" : text);
+  if (!inhalt) throw new Error("Keine Daten zum Herunterladen");
+  const url = URL.createObjectURL(new Blob([inhalt], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name || "Datei.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  return true;
+}
+
+/** Le manifeste du Nachweis-Paket, descendu sous le nom que
+ *  `nachweisPaketDateiname` lui donne (l'objet visé et la période). Le module
+ *  du manifeste se charge À LA DEMANDE : la porte de l'appareil n'entre pas au
+ *  démarrage pour un geste qui n'arrive qu'une fois par audit. */
+export async function nachweisPaketHerunterladen(manifest) {
+  if (!manifest || typeof manifest !== "object") throw new Error("Kein Nachweis-Paket");
+  const { nachweisPaketDateiname } = await import("./nachweisPaket.js");
+  return textHerunterladen({
+    name: nachweisPaketDateiname(manifest),
+    text: JSON.stringify(manifest, null, 2),
+    type: "application/json",
+  });
+}
+
+/** Le lien WhatsApp, ouvert dans un nouvel onglet (ou dans l'app WhatsApp
+ *  sur un téléphone). Avec `noopener`, `window.open` rend `null` même quand
+ *  la fenêtre s'ouvre : un blocage ne se MESURE donc pas ici, et l'écran dit
+ *  toujours ce qu'il a tenté plutôt que d'annoncer un succès. */
+export function linkOeffnen(href) {
+  try {
+    window.open(href, "_blank", "noopener");
+    return true;
+  } catch { return false; }
+}

@@ -1,0 +1,344 @@
+// ============================================================
+//  LnwVorbereitung — 29.09.2026 · update 5, écran n°6 de la section 5 du
+//  concept : « par Kunde et période, blocage des codes sans correspondance,
+//  envoi au Sakra ».
+//
+//  ============================================================
+//  CE QUE CET ÉCRAN NE FAIT PAS — et c'est ce qui le définit.
+//
+//  · IL N'ENVOIE RIEN À L'EXTÉRIEUR. La préparation part au Sakra ou au
+//    responsable DÉSIGNÉ, par la communication et les rôles existants. Aucun
+//    contact du donneur d'ordre n'est joignable d'ici, et aucun envoi ne part
+//    sans un geste humain.
+//  · IL NE DIT JAMAIS « SIGNÉ » À L'ENVOI. L'état passe à `gesendet`, et rien
+//    d'autre. `unterschrieben` exige une pièce de retour déposée — la porte de
+//    C1 (`uebergangPruefen`) le refuse autrement, et ce refus est montré.
+//  · IL NE CHOISIT PAS UN DESTINATAIRE À LA PLACE DE QUELQU'UN. Sans Sakra et
+//    sans responsable désigné, `lnwEmpfaenger` rend un refus nommé : « absence
+//    du Sakra = aucune transmission silencieuse ». La doctrine du
+//    LN-Management, qui relance TOUTE l'équipe quand la Schicht n'a pas de
+//    Sakra (§114), est bonne pour une relance et fausse pour un justificatif à
+//    faire signer.
+//  · IL NE CACHE PAS UN BLOCAGE. Un code de fonction sans correspondance
+//    laisse sa case blanche, entre en PFLICHT dans la liste « zu ergänzen » et
+//    empêche l'envoi. L'écran montre lequel, pour qui, et pourquoi — le geste
+//    qui le lève est dans les Kunden-Stammdaten, et le lien y mène.
+//
+//  ============================================================
+//  UN BOUTON QUI NE PEUT PAS ABOUTIR N'EST PAS AFFICHÉ GRISÉ : il dit d'abord
+//  pourquoi il refuserait (« un bouton qui ouvre une question », 24.09). Le
+//  jugement passe par les portes pures — `lnwVorbereiten`, `lnwEmpfaenger`,
+//  `offenePflicht` — avant le clic, pas après.
+//
+//  CHARTE 4B : classes déclarées dans `src/styles.js` (préfixe `.lnwv-`),
+//  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
+//  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { clean } from "../../../lib/format.js";
+import { frage } from "../../../lib/frage.js";
+import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
+import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS } from "../../../lib/lnw.js";
+// Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
+import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js";
+import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
+
+export default function LnwVorbereitung({
+  stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
+  material = null, kopf = {}, akte = null, baustelleKey = null,
+  // 30.09.2026 · P5 — CE QUE LE MOTEUR SAIT LIRE, ET QUE L'ÉCRAN NE LUI
+  // PASSAIT PAS. `lnwVorbereiten` accepte depuis L1 la Sakra du jour, les
+  // quantités DÉCLARÉES et la remarque du jour — les trois étages du modèle
+  // de S1 (`day.z.lnw`). Sans eux, la ligne de la Sakra sortait avec ses
+  // colonnes vides : juste, mais muet sur un document qui se facture. Ils
+  // valent `null` par défaut, donc un appelant qui ne les passe pas ne change
+  // pas de comportement.
+  sakraProTag = null, gemeldetProTag = null, bemerkungProTag = null,
+  sakra = "", verantwortlich = "", dokumente = [],
+  darfSchreiben = false, akteur = "",
+  onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
+}) {
+  const [laeuft, setLaeuft] = useState(false);
+  const [refusText, setRefusText] = useState("");
+
+  const entscheidung = useMemo(
+    () => kundeEntscheidung(stammdaten, kundeName || (kopf && kopf.auftraggeber) || ""),
+    [stammdaten, kundeName, kopf],
+  );
+  const kunde = entscheidung.kunde;
+
+  const lage = useMemo(() => {
+    if (!entscheidung.geregelt || entscheidung.refus) return null;
+    return lnwVorbereiten({
+      kunde, einsaetze, ist, personalnummern, material,
+      sakraProTag, gemeldetProTag, bemerkungProTag,
+      akte, baustelleKey, kopf,
+    });
+  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
+    sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
+
+  // ============================================================
+  //  30.09.2026 · Wortlaut 255 — LE NACHWEIS PART À LA SAKRA DE LA SCHICHT.
+  //
+  //  LE TROU MESURÉ (P5, tip f76324ae) : `LnwTab` monte cet écran SANS `sakra`
+  //  ni `verantwortlich`. `lnwEmpfaenger({sakra:"",verantwortlich:""})` rend
+  //  donc toujours le refus « kein_empfaenger », et « An den Sakra senden »
+  //  n'est jamais parti — sur un écran qui affiche pourtant l'équipe entière.
+  //  Un hôte qui oublie une prop ne doit pas éteindre un geste en silence.
+  //
+  //  LA RÈGLE, ET UNE SEULE : celle du LN, `dokumentEmpfaenger` (teilen.js),
+  //  qui lit `sakrasDesTeams` Schicht par Schicht — les Sakras répondent (SA,
+  //  HSA, BÜP, HBÜP, n°94), et une Schicht sans Sakra fait répondre son
+  //  équipe. Elle n'est pas réécrite ici ; elle est appelée.
+  //
+  //  L'ORDRE DE CONSULTATION. Une responsabilité NOMMÉE par l'hôte prime
+  //  (c'est un geste humain) ; sinon les Einsätze du document décident. Un
+  //  document sans une seule personne garde le refus nommé : « jamais
+  //  kein_empfaenger quand la Schicht a des personnes » — et toujours quand
+  //  elle n'en a aucune.
+  // ============================================================
+  const empfaenger = useMemo(() => {
+    const benannt = lnwEmpfaenger({ sakra, verantwortlich });
+    if (!benannt.refus) return benannt;
+    const leute = dokumentEmpfaenger(einsaetze, stammdaten);
+    if (!leute.length) return benannt;
+    // ON NE FILTRE PAS UNE SECONDE FOIS. `dokumentEmpfaenger` a DÉJÀ appliqué
+    // la règle Schicht par Schicht : ne garder ici que les `grund: "sakra"`
+    // ferait tomber l'équipe entière d'une Schicht qui n'a pas de Sakra —
+    // exactement la moitié de la règle que Wilfrid a nommée. Mesuré au banc
+    // (« deux Schichten, une seule avec Sakra ») avant d'être écrit ainsi.
+    const sakras = leute.filter((p) => p.grund === EMPFANG_GRUND.SAKRA).length;
+    return {
+      ziele: leute.map((p) => p.name),
+      // Trois provenances, et chacune dit la vérité du document : que des
+      // Sakras, que des équipes, ou les deux. Un mot unique aurait menti sur
+      // la moitié des destinataires.
+      quelle: sakras === leute.length ? "sakra" : sakras === 0 ? "team" : "gemischt",
+      refus: null,
+    };
+  }, [sakra, verantwortlich, einsaetze, stammdaten]);
+
+  const melde = (r) => {
+    if (r && r.refus) {
+      setRefusText((r.refus.grund ? `${r.refus.text} — ${r.refus.grund}` : r.refus.text) || "");
+      return true;
+    }
+    setRefusText("");
+    return false;
+  };
+
+  const mitLauf = async (fn) => {
+    setLaeuft(true);
+    try { return await fn(); }
+    catch (e) { toast && toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return null; }
+    finally { setLaeuft(false); }
+  };
+
+  /** Le brouillon d'UNE période entre au Postfach par la porte de C1. */
+  const anlegen = (v) => mitLauf(async () => {
+    const r = onEntwurfAnlegen && await onEntwurfAnlegen(v.entwurf, v.gabarit, v.periode);
+    if (melde(r)) return;
+    toast && toast(tt("Vorbereitung angelegt — sie ist kein angenommener Leistungsnachweis."));
+  });
+
+  /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
+  const senden = (dok) => mitLauf(async () => {
+    if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
+    const offen = offenePflicht(dok);
+    if (offen.length) {
+      setRefusText(`${tt("Pflichtangaben fehlen")}: ${offen.map((o) => o.label).join(" · ")}`);
+      return;
+    }
+    // 30.09.2026 · P5 — POSÉE SANS `eingabe`, CETTE QUESTION REND UN BOOLÉEN.
+    // Sa réponse était lue comme un objet (`a.ok`), qui vaut `undefined` sur
+    // `true` : « An den Sakra senden » sortait TOUJOURS par le `return`, en
+    // silence, même après un oui. Le motif n'a pas de raison d'être demandé
+    // ici — c'est la porte qui nomme les destinataires dans le Verlauf.
+    const ja = await frage({
+      titel: tt("Vorbereitung an den Sakra senden"),
+      text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
+      okLabel: tt("Senden"),
+    });
+    if (!ja) return;
+    const r = onSenden && await onSenden(dok.id, { ziele: empfaenger.ziele, von: akteur });
+    if (melde(r)) return;
+    toast && toast(`✓ ${empfaenger.ziele.join(", ")} · ${tt("Vorbereitung versendet")}`);
+  });
+
+  return (
+    <div className="lnwv" data-testid="lnw-vorbereitung">
+      <div className="lnwv-kopf">
+        <h3 className="lnwv-titel">{tt("LNW-Vorbereitung")}</h3>
+        <div className="lnwv-meta">
+          <span>{clean(kundeName) || tt("zu ergänzen")}</span>
+          {/* 30.09.2026 · Wortlaut 257 — LE GABARIT, ET D'OÙ IL VIENT.
+              Un gabarit DÉDUIT du nom du Kunde ne se montre pas comme un
+              réglage : la pastille le dit (« aus dem Kundennamen »), et le
+              titre nomme la règle. Sans cela, personne ne saurait qu'il n'y
+              a pas de fiche derrière — et le jour où la déduction se trompe,
+              on chercherait le réglage qui n'existe pas.
+              LE NOM DU CHAMP EST CELUI DE LA PORTE : `kundeEntscheidung` de
+              v2-socle (51a8b0ed) dit `quelle` ("name" | "stammdaten" | null),
+              pas `typQuelle`. Deux fenêtres avaient écrit la même clause avec
+              deux noms ; c'est la porte qui tranche, l'écran la cite. */}
+          {kunde && kunde.lnwTyp &&
+            <span className={"wchip " + (entscheidung.quelle === "name" ? "amber" : "blue")}
+              data-anker="lnwv.vorlage" data-quelle={entscheidung.quelle || ""}
+              title={entscheidung.quelle === "name"
+                ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
+                : tt("Vorlage in den Kundenstammdaten gewählt")}>
+              {tt(LNW_TYP_LABEL[kunde.lnwTyp])}
+              {entscheidung.quelle === "name" && <> · {tt("aus dem Kundennamen")}</>}
+            </span>}
+          {clean(kopf && kopf.baustelle) && <span>{clean(kopf.baustelle)}</span>}
+        </div>
+        {onSchliessen &&
+          <button className="lnwv-x" onClick={() => onSchliessen()} aria-label={tt("Schließen")}>{tt("×")}</button>}
+      </div>
+
+      <p className="lnwv-hinweis">
+        {tt("Dieses Dokument ist eine Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis und kein Stundennachweis.")}
+      </p>
+
+      {refusText &&
+        <div className="lnwv-refus" role="alert" data-testid="lnwv-refus">{tt(refusText)}</div>}
+
+      {/* ---- le Kunde non réglé : une DÉCISION, pas un message d'erreur ---- */}
+      {entscheidung.refus &&
+        <div className="lnwv-warn" data-testid="lnwv-kunde-offen">
+          <b>{tt(entscheidung.refus.text)}</b>
+          {/* 30.09.2026 · Wortlaut 257 — la phrase d'avant disait l'inverse de
+              la règle d'aujourd'hui (« Der Name eines Kunden entscheidet
+              nichts »). Le nom décide, pour InfraGO, FWD et FSG ; quand il ne
+              dit rien, on choisit parmi CES TROIS gabarits et eux seuls. */}
+          <span>{tt("Dieser Kundenname nennt keine der drei Vorlagen. Solange keine gewählt ist, entsteht kein Nachweis.")}</span>
+          <div className="lnwv-tags">
+            {entscheidung.wahl.map((t) => <span key={t} className="lnwv-tag">{tt(LNW_TYP_LABEL[t])}</span>)}
+          </div>
+          {onZuStammdaten &&
+            <button className="btn-ghost" onClick={() => onZuStammdaten(clean(kundeName))}
+              data-testid="lnwv-zu-stammdaten">{tt("In den Kundenstammdaten wählen")}</button>}
+        </div>}
+
+      {/* ---- le destinataire ---- */}
+      <div className={"lnwv-empf" + (empfaenger.refus ? " lnwv-empf-offen" : "")} data-testid="lnwv-empfaenger">
+        <span className="lnwv-label">{tt("Empfänger")}</span>
+        {empfaenger.refus
+          ? <span className="lnwv-fehlt">{tt(empfaenger.refus.text)}</span>
+          : <span>
+            {empfaenger.ziele.join(", ")}
+            <span className="lnwv-quelle">
+              {/* Wortlaut 255 : trois provenances, et chacune se dit. Une
+                  équipe entière prévenue parce que la Schicht n'a pas de
+                  Sakra n'est pas la même chose qu'une Sakra désignée. */}
+              {empfaenger.quelle === "sakra" ? tt("Sakra der Schicht")
+                : empfaenger.quelle === "team" ? tt("Team der Schicht — keine Sakra eingeplant")
+                  : empfaenger.quelle === "gemischt" ? tt("Sakra der Schicht; wo keine eingeplant ist, das ganze Team")
+                    : tt("benannte Verantwortung")}
+            </span>
+          </span>}
+      </div>
+
+      {/* ---- les périodes ---- */}
+      {lage && lage.refus &&
+        <div className="lnwv-warn" data-testid="lnwv-lage-refus">{tt(lage.refus.text)}</div>}
+
+      {lage && !lage.refus &&
+        <>
+          {/* CLAUSE 237 (29.09) : « c est 1 par baustelle...si le baustelle
+              est sur plusieurs jours..c est 1 leistungsnachweis ». La
+              périodicité réglée chez le Kunde ne découpe plus rien. Elle
+              reste MONTRÉE, parce qu'un réglage qu'on ignore en silence est
+              pire qu'un réglage qu'on refuse : celui qui l'a inscrit doit
+              apprendre ici qu'il n'agit plus, au lieu de croire qu'il agit. */}
+          <p className="lnwv-quelle" data-testid="lnwv-periodizitaet">
+            {tt("Ein Nachweis je Baustelle, für den gesamten Leistungszeitraum")}
+            {lage.periodizitaet.herkunft === "kunde" && <>
+              {" · "}
+              <span className="lnwv-fehlt" data-testid="lnwv-periodizitaet-ohne-wirkung"
+                title={tt(lage.periodizitaet.hinweis)}>
+                {tt("Hinterlegte Periodizität")}
+                {": "}
+                {tt(PERIODIZITAET_LABEL[lage.periodizitaet.wert])}
+                {" — "}
+                {tt("teilt den Nachweis nicht mehr auf")}
+              </span>
+            </>}
+          </p>
+
+          <div className="lnwv-perioden">
+            {lage.vorbereitungen.map((v) => {
+              const dok = neuesDokument({ id: "vorschau", ...v.entwurf });
+              const pflicht = offenePflicht(dok);
+              const offen = offeneErgaenzungen(dok);
+              const schon = dokumente.find((d) => d && d.zeitraum
+                && d.zeitraum.von === v.periode.von && d.zeitraum.bis === v.periode.bis);
+              return (
+                <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
+                  data-testid={"lnwv-periode-" + v.periode.von}>
+                  <div className="lnwv-p-kopf">
+                    <b>{v.periode.label}</b>
+                    <span className={"wchip " + (pflicht.length ? "red" : v.zumKunden.ok ? "green" : "amber")}>
+                      {pflicht.length ? tt("blockiert") : v.zumKunden.ok ? tt("bereit") : tt("geplant")}
+                    </span>
+                  </div>
+                  <div className="lnwv-p-zahlen">
+                    <span>{v.blaetter} {tt("Blatt")}</span>
+                    <span>{v.zeilen.length} {tt("Zeilen")}</span>
+                    {schon && <span className="wchip slate">{tt(schon.zustand)}</span>}
+                  </div>
+
+                  {!v.zumKunden.ok &&
+                    <p className="lnwv-warn-zeile" data-testid="lnwv-geplant">
+                      {tt(GEPLANT_HINWEIS)} ({v.zumKunden.betroffen})
+                    </p>}
+
+                  {pflicht.length > 0 &&
+                    <ul className="lnwv-offen" data-testid="lnwv-pflicht">
+                      {pflicht.map((o) => (
+                        <li key={o.feld}>
+                          <b>{tt(o.label)}</b>
+                          {o.grund && <span>{tt(o.grund)}</span>}
+                        </li>
+                      ))}
+                    </ul>}
+
+                  {offen.length > pflicht.length &&
+                    <details className="lnwv-details">
+                      <summary>{tt("Noch zu ergänzen")} ({offen.length - pflicht.length})</summary>
+                      <ul className="lnwv-offen">
+                        {offen.filter((o) => !o.pflicht).map((o) => (
+                          <li key={o.feld}>
+                            <b>{tt(o.label)}</b>
+                            {o.grund && <span>{tt(o.grund)}</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>}
+
+                  <div className="lnwv-akt">
+                    {darfSchreiben && !schon &&
+                      <button className="btn-ghost" disabled={laeuft} onClick={() => anlegen(v)}
+                        data-testid={"lnwv-anlegen-" + v.periode.von}>
+                        {tt("Vorbereitung anlegen")}</button>}
+                    {schon && onOeffnen &&
+                      <button className="btn-ghost" disabled={laeuft}
+                        onClick={() => onOeffnen(schon, v.gabarit)}
+                        data-testid={"lnwv-oeffnen-" + v.periode.von}>
+                        {tt("Öffnen")}</button>}
+                    {darfSchreiben && schon && schon.zustand !== Z_GESENDET && !pflicht.length &&
+                      <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon)}
+                        data-testid={"lnwv-senden-" + v.periode.von}>
+                        {tt("An den Sakra senden")}</button>}
+                  </div>
+                </div>
+              );
+            })}
+            {!lage.vorbereitungen.length &&
+              <p className="lnwv-leer">{tt("Für diesen Zeitraum gibt es keine Einsätze.")}</p>}
+          </div>
+        </>}
+    </div>
+  );
+}

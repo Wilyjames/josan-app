@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T08:15:26.766Z",
+  "joue_le": "2026-09-26T02:37:51.023Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -30,8 +30,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -45,23 +45,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthxup9tg8o",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthzm5f0aef",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3047,
+          "seit_navigation_ms": 6110,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -86,7 +86,7 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 4460,
+          "seit_navigation_ms": 2222,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -101,7 +101,7 @@
         "ladewache_geschlossen_3": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 4921,
+          "seit_navigation_ms": 4564,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -127,19 +127,19 @@
             },
             "rueckweg_zeuge": "urlaubvorlage-entfernen",
             "schluss_phase": "spielen",
-            "datei": "VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+            "datei": "VT2609 BE verwaltung urlaub-vorlage HS5531.png",
             "gesetzt": {
               "r": {
-                "knopf": "📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
-                "zeile": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen"
+                "knopf": "📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png",
+                "zeile": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen"
               },
               "toasts": [],
-              "nach_s": 2
+              "nach_s": 1
             },
             "nach_neuladen": {
-              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: 📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png · p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00 🗑 Vorlage entfernen 📤 Vorlage hochladen",
-              "vorlage_zeile_roh": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen",
-              "vorlage_datei": "📎 VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: 📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png · p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00 🗑 Vorlage entfernen 📤 Vorlage hochladen",
+              "vorlage_zeile_roh": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen",
+              "vorlage_datei": "📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png",
               "datei_feld": true,
               "verfall_knopf": true,
               "verfall_testid": "verfall-zurueck-2026",
@@ -343,7 +343,7 @@
               "ok": true,
               "boite": {
                 "titel": "🗑 Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht ×",
-                "text": "VT2609 BE verwaltung urlaub-vorlage GORFWH.png",
+                "text": "VT2609 BE verwaltung urlaub-vorlage HS5531.png",
                 "details": "Die Mitarbeiter finden danach keine Vorlage mehr beim Urlaubsantrag, bis eine neue hochgeladen wird. Die Datei wird gelöscht; im Verlauf bleibt stehen, welche Vorlage entfernt wurde, durch wen und warum.",
                 "eingabe": true,
                 "wort": null
@@ -397,7 +397,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:10:12.000Z",
+    "echeance": "2026-09-26T03:32:36.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

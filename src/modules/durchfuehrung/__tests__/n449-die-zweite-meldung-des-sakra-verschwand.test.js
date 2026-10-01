@@ -123,12 +123,36 @@ describe("③ les trois plumes de l'application passent par la file", () => {
   const PKX = lire("src/modules/durchfuehrung/components/PraesenzKontrolle.jsx");
   const BOARD = lire("src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx");
 
+  // ============================================================
+  //  29.09.2026 · Z4 (clause 226) — CETTE ASSERTION A ÉTÉ RÉÉCRITE, ET
+  //  RENFORCÉE. Elle épinglait la SIGNATURE (`useCallback((id,wert)=>{`) ;
+  //  la plume a reçu un troisième argument — le contexte de la Meldung du
+  //  Sakra (son équipe, son jour), sans lequel `sakraFehler` se tait et ne
+  //  garde rien. Épingler une signature, c'est interdire de lui ajouter un
+  //  argument : ce n'est pas ce que le n°449 protège.
+  //
+  //  CE QU'ELLE PROTÈGE VRAIMENT reste mot pour mot le même — la FILE, la
+  //  relecture fraîche, l'écriture PAR ENTRÉE — et elle y ajoute ce que Z4
+  //  a branché : la même plume passe désormais par les portes du Zeitbefund
+  //  quand la case se laisse identifier, et retombe sur la file quand elle
+  //  ne le peut pas, EN LE DISANT. Les deux chemins sont épinglés : retirer
+  //  l'un rougit ici.
+  // ============================================================
   it("`mutiereAnwesen` est une file sur `state:anwesen`, avec relecture et écriture par entrée", () => {
-    expect(APP).toContain("const mutiereAnwesen=useCallback((id,wert)=>{");
+    expect(APP).toMatch(/const mutiereAnwesen=useCallback\(\(id,wert(,[a-zA-Z]+)?\)=>\{/);
     expect(APP).toContain('return sSeriell("state:anwesen",async()=>{');
     expect(APP).toContain('const frisch=(await sGet("state:anwesen",{}))||{};');
     expect(APP).toContain("const neu={...frisch,[k]:wert};");
     expect(APP).toContain('await sSet("state:anwesen",neu);');
+  });
+
+  it("…et elle passe par les portes du Zeitbefund quand la case s'identifie", () => {
+    expect(APP, "l'ordre est préparé par le module PUR, jamais ici")
+      .toContain("const auftrag=anwesenAuftrag({");
+    expect(APP, "et joué par la porte que l'ordre a choisie")
+      .toContain("return zeitbefundRepository[auftrag.befehl](auftrag.args)");
+    expect(APP, "le repli sur la file NOMME son motif — jamais un silence")
+      .toContain('console.info("[zeitbefund] state:anwesen bleibt beim alten Schreiber —",auftrag.fehlt');
   });
 
   it("après dix reprises, l'écran redevient la vérité du serveur — plus de vert qui ment", () => {

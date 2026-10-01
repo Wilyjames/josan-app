@@ -99,8 +99,8 @@ function klasseur() {
     M15: "Einweisung SAS: T. Muster: 01612345678 / 01712345678",
     // L'écriture « BAE » de la Dispo, que le Wortlaut 223 §28 traduit.
     M17: "BAE", Q17: "K. Musterfrau", R17: "K. Musterfrau",
-    // « BED », que la MÊME clause laisse à vérifier : il ne devient pas une
-    // fonction, et sa ligne n'ouvre pas de personnel.
+    // « BED », que le Wortlaut 223 laissait à vérifier et que le Wortlaut 250 (4)
+    // tranche : « BED = Bedienner » → 400 ATWS B. La ligne ouvre du personnel.
     M18: "BED", Q18: "P. Musterknabe",
     // Une fonction FUSIONNÉE sur deux lignes : la seconde n'a pas de cellule.
     M19: "SAS", Q19: "A. Musterperson", Q20: "B. Musterperson",
@@ -212,11 +212,11 @@ describe("UNITÉ · la grille et la découpe", () => {
       expect(funktionsCode(sigle), `${sigle} est bien INCONNU de la maison`).toBeNull();
       expect(funktionsCode(ziel), `${sigle} → ${ziel} existe au catalogue`).toBeTruthy();
     }
-    expect(DISPO_SCHREIBWEISEN).toEqual({ BAE: "BE" });
+    expect(DISPO_SCHREIBWEISEN).toEqual({ BAE: "BE", BED: "ATWS B" });
     expect(funktionsCode("BE"), "Wortlaut 223 §28 : BAE = 250 BE").toBe("250");
-    // « BED » reste dehors tant que la Dispo n'a pas confirmé (« généralement
-    // ATWS-Bediener, vérifier la qualification sur la Schicht »).
-    expect(Object.prototype.hasOwnProperty.call(DISPO_SCHREIBWEISEN, "BED")).toBe(false);
+    // « BED » est entré le 29.09 : Wortlaut 250 (4), « BED = Bedienner », et la
+    // seule fonction « Bediener » sans qualificatif du catalogue est 400 ATWS B.
+    expect(funktionsCode("ATWS B"), "Wortlaut 250 (4) : BED = 400 ATWS B").toBe("400");
   });
 
   it("⑥ le contact se lit avec ou sans étiquette, et « 15H » n'est pas un téléphone", () => {
@@ -392,7 +392,7 @@ describe("CHAÎNE · ce que la lecture rend, et ce qu'elle ne touche pas", () =>
     expect(w21.blocks[0].pers[0].perDay[2]).toMatchObject({ funktion: "SA", gemeldet: "M. Mustermann", abgerechnet: "M. Mustermann" });
   });
 
-  it("⑰ bis « BAE » est traduit parce que le Wortlaut l'a tranché ; « BED » ne l'est pas", () => {
+  it("⑰ bis « BAE » et « BED » sont traduits parce que le Wortlaut les a tranchés (223 §28, 250 (4))", () => {
     const b = woche21().week.blocks[0];
     const zeilen = b.pers.map((p) => p.perDay[2]).filter((x) => clean(x.gemeldet) || clean(x.funktion));
     // Wortlaut 223 §28 : « BAE = Bahnerder (250 BE dans l'application) ».
@@ -403,11 +403,13 @@ describe("CHAÎNE · ce que la lecture rend, et ce qu'elle ne touche pas", () =>
     expect(bae.funktion).toBe("250 BE");
     expect(unpackWeek(packWeek(woche21().week)).blocks[0].pers
       .flatMap((p) => p.perDay).find((x) => x.gemeldet === "K. Musterfrau").funktion).toBe("250 BE");
-    // « BED » : la même clause dit « généralement … vérifier la qualification
-    // sur la Schicht ». Un « généralement » n'est pas une correspondance.
-    expect(zeilen.some((x) => x.gemeldet === "P. Musterknabe")).toBe(false);
-    const z = woche21().zellen.find((x) => x.adresse === "Q18");
-    expect(z, "le nom n'est pas perdu : il attend un humain").toMatchObject({ art: "unbekannt", ziel: "feld" });
+    // « BED » : Wortlaut 250 (4), « BED = Bedienner » → 400 ATWS B. La ligne
+    // devient du personnel ; son nom n'attend plus un humain.
+    const bed = zeilen.find((x) => x.gemeldet === "P. Musterknabe");
+    expect(bed, "Wortlaut 250 (4) : la ligne BED ouvre du personnel").toBeTruthy();
+    expect(bed.funktion).toBe("400 ATWS B");
+    const q18 = woche21().zellen.find((x) => x.adresse === "Q18");
+    expect(q18 && q18.art, "Q18 n est plus « à classifier »").not.toBe("unbekannt");
   });
 
   it("⑰ ter une fonction FUSIONNÉE sur deux lignes couvre la seconde", () => {

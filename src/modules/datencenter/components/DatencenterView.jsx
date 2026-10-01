@@ -16,6 +16,8 @@ import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { useDatencenter } from "../hooks.js";
+// PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
 import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
@@ -47,6 +49,13 @@ export default function DatencenterView({ data, toast, drole = "" }) {
   // Baustelle supprimée — il doit donc être lisible, pas seulement stocké.
   const [protokoll, setProtokoll] = useState([]);
   useEffect(() => { sGet(BAUSTELLE_DELETE_AUDIT_KEY, []).then((p) => setProtokoll(Array.isArray(p) ? p : [])); }, []);
+  // PHASE C · 29.09.2026 — ouvrir l'objet Dokument derrière la ligne. Le refus
+  // se DIT par un toast : cet écran n'a pas de bandeau d'erreur, et un clic
+  // muet serait pire qu'un message.
+  const dokumentAnsicht = (d) => {
+    const r = phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: d && d.herkunft && d.herkunft.id });
+    if (r && r.refus) toast && toast(tt(r.refus.text), "warn");
+  };
   const reihenfolge = kategorieReihenfolge(dz.einst.kategorien);
 
   /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
@@ -377,6 +386,31 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                         ? <button className="linkbtn" onClick={() => ansehen(d)}>👁 {tt("Ansehen")}</button>
                         : <span className="fns">{tt("ohne Datei")}</span>}
                       {" "}
+                      {/* ============================================================
+                          PHASE C · 29.09.2026 (clause 219) — LA DOKUMENT-ANSICHT
+                          DEPUIS LE DATENCENTER.
+
+                          `herkunft` porte depuis le 29.09 « écran d'origine —
+                          sert au clic ouvrir la source » (logic.js l.242), et
+                          F4 pose `{ view: "dokument", id }` sur chaque ligne
+                          d'Ausgangsdokument. PERSONNE NE L'APPELAIT : la règle
+                          était juste, rien ne la déclenchait quand le fait
+                          arrivait. C'est ce déclencheur.
+
+                          Le bouton n'apparaît QUE pour une ligne qui porte
+                          vraiment cette origine — pas pour les LN, le carburant
+                          ou le Fahrzeugpostfach, qui ont leurs propres écrans et
+                          ne sont pas des objets Dokument. Un bouton posé sur
+                          toutes les lignes aurait ouvert un panneau vide cinq
+                          fois sur six. */}
+                      {d.herkunft && d.herkunft.view === "dokument" && <>
+                        <button className="linkbtn" data-testid={"dokument-" + d.id}
+                          title={d.herkunft.id
+                            ? tt("Dokument-Ansicht öffnen")
+                            : tt("Ohne Baustelle oder Dokument lässt sich der Schirm nicht öffnen.")}
+                          onClick={() => dokumentAnsicht(d)}>📤 {tt("Dokument-Ansicht")}</button>
+                        {" "}
+                      </>}
                       {dz.papierkorb
                         ? <button className="linkbtn" onClick={() => wiederherstellen(d)}>↩ {tt("Wiederherstellen")}</button>
                         : <>

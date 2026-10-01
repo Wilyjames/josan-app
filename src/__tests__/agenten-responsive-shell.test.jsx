@@ -117,7 +117,13 @@ describe("la barre du haut sur téléphone", () => {
     expect(m560).toMatch(/\.mainbar \.nbell\{[^}]*min-height:44px/);
   });
   it("le sélecteur de langue reste compact — et il est le SEUL, donc jamais masqué", () => {
-    expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
+    // 30.09.2026 (revue premium, b2ee814b) : « compact » ne veut plus dire
+    // 60 px. À 375 px la langue se lisait « Deuts » : 60 px pour une langue
+    // qui en demande 80 (la plus longue des six, mesurée au navigateur). La
+    // borne suit maintenant la police, et reste une borne : la barre garde sa
+    // place. Ce banc épinglait l'ancienne valeur, donc le défaut.
+    expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:calc\(6\.5em \+ 24px\)/);
+    expect(m560).not.toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
     // Les outils EN DOUBLE (thème, mot de passe) se masquent sur petit écran
     // pour que la barre tienne sur une ligne : ils vivent aussi dans le tiroir.
     expect(medien(640)).toMatch(/\.m-dup\{display:none!important\}/);
@@ -132,7 +138,19 @@ describe("la barre du haut sur téléphone", () => {
 describe("le cadre du contenu", () => {
   const m560 = medien(560);
   it(".content : 10 px de marge, aucune largeur minimale", () => {
-    expect(m560).toMatch(/\.content\{padding:10px 10px 44px!important;min-width:0/);
+    // 29.09.2026, P3 — LE BAS DE PAGE A CHANGÉ DE NATURE, PAS DE RÔLE.
+    // Ce banc lisait « 44px » à la lettre. Ce nombre disait une seule chose :
+    // le contenu réserve de la place sous lui. Depuis que la barre mobile de
+    // quatre plus Mehr (règle 4A.5) se pose en `position:fixed` sur la zone
+    // sûre, cette place doit valoir la hauteur de la BARRE, sinon la dernière
+    // ligne de chaque écran vit dessous — lisible nulle part, cliquable nulle
+    // part. La valeur est donc nommée (`--mobbar-raum`) au lieu d'être
+    // recopiée. Ce que le banc prouve ne change pas : 10 px sur les côtés,
+    // aucune largeur minimale, et une réserve en bas — elle est seulement
+    // mesurée par son nom, et sa valeur est prouvée dans `p3.coque.test.js`.
+    expect(m560).toMatch(/\.content\{padding:10px 10px [^;]+!important;min-width:0/);
+    expect(m560, "la réserve du bas vaut la hauteur de la barre mobile")
+      .toMatch(/\.content\{padding:10px 10px calc\(var\(--mobbar-raum\) \+ var\(--sicher-unten\)\)!important/);
   });
   it(".sec / .sec-h replient, .sec-act reste au pouce", () => {
     expect(m560).toMatch(/\.sec-b\{padding:11px 12px\}/);
@@ -179,7 +197,9 @@ describe("modales, boîte frage() et toasts", () => {
     // rendue par FrageHost ; sans !important son style en ligne (92vw) gagne.
     expect(m560).toMatch(/\.modal-bg\[role=dialog\]>\.modal/);
     const bst = fs.readFileSync(path.join(SRC, "components", "Bestaetigen.jsx"), "utf8");
-    expect(bst).toMatch(/className="modal-bg" role="dialog"/);
+    // 30.09.2026 : + `frage-bg`, la question au-dessus des voiles de contenu ;
+    // l'enveloppe reste `.modal-bg[role=dialog]`, que la règle ci-dessus vise.
+    expect(bst).toMatch(/className="modal-bg frage-bg" role="dialog"/);
     expect(fs.readFileSync(path.join(SRC, "components", "FrageHost.jsx"), "utf8"))
       .toMatch(/<Bestaetigen/);
   });

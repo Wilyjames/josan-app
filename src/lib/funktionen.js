@@ -311,8 +311,41 @@ export const funktionAnzeige = (funktion, zweitfunktion = "") => {
  *  fonctions. Une écriture simple rend une seconde fonction vide ; une
  *  troisième est ignorée, la maison n'en connaît que deux. */
 export const funktionenTeilen = (text) => {
+  // 29.09.2026 — WORTLAUT 229 : un CODE DE COMBINAISON se découpe en ses deux
+  // fonctions (« 302 SAS/BE », « 302 » → « 300 SAS » / « 250 BE »). Sans
+  // cela, la barre du sigle combiné donnait « 302 SAS » + « BE » : une
+  // première moitié sans code, donc des heures sans fonction au Nachweis.
+  const kombi = kombiAusText(text);
+  if (kombi) return { funktion: funktionsLabel(kombi.erste), zweitfunktion: funktionsLabel(kombi.zweite) };
   const teile = String(text || "").split("/").map((x) => x.trim()).filter(Boolean);
   return { funktion: teile[0] || "", zweitfunktion: teile[1] || "" };
+};
+
+/** La combinaison qu'un texte désigne, ou null : par son code en tête
+ *  (« 302 SAS/BE », « 302 ») ou par son sigle seul (« SAS/BE »). */
+export const kombiAusText = (text) => {
+  const s = gross(text);
+  if (!s) return null;
+  const m = s.match(/^(\d{3})\b/);
+  if (m && KOMBI_CODES.has(m[1])) return KOMBINATIONEN.find((k) => k.code === m[1]) || null;
+  return KOMBINATIONEN.find((k) => gross(k.kuerzel) === s) || null;
+};
+
+/** LE CODE SOUS LEQUEL LA PAIE COMPTE — Wortlaut 229 (29.09.2026) : « les
+ *  doubles fonctions sont abgerechnet en fonction de la première fonction
+ *  utilisée, donc SAS/BE est abgerechnet comme la fonction SAS ». Une paire
+ *  (« 300 SAS / 250 BE », « SAS/BE ») compte sous sa PREMIÈRE fonction ; un
+ *  code de combinaison (« 302 SAS/BE », « 302 ») compte sous sa première
+ *  fonction (`erste`), parce qu'il ne porte aucun taux propre ; une fonction
+ *  seule compte sous son code. `funktionsCode`, lui, garde son verdict
+ *  (« un code de combinaison n'est pas une fonction ») pour les portes qui
+ *  jugent une qualification : là, les DEUX fonctions se jugent. */
+export const abrechnungsCode = (fn) => {
+  const kombi = kombiAusText(fn);
+  if (kombi) return kombi.erste;
+  const s = String(fn || "");
+  if (s.includes("/")) return funktionsCode(funktionenTeilen(s).funktion);
+  return funktionsCode(fn);
 };
 
 /** « SA/BE » — l'écriture COURTE d'une paire, celle de la Dispo, du menu du

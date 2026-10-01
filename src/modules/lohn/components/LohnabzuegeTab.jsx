@@ -196,7 +196,10 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
 }
 
 export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
-  einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null, drole = null }) {
+  einsaetze = [], sd = null, konfig = null, ist = {}, statusMap = null, drole = null,
+  // I1 · update 16 : le plafond d'une retenue se calcule sur le Brutto du
+  // mois — donc sur le DECOMPTE, pas sur la proposition.
+  befund = null }) {
   // 04.09.2026 — QUI REVIENT SUR UNE RETENUE. Les DEUX portes de retour de cet
   // écran (carburant et Vorschuss) jugent contre le domaine « abschluss » —
   // c'est la même matière que la clôture du mois : la paie d'un mois. L'écran
@@ -302,7 +305,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     if (!sd || !einsaetze.length) return null;
     const m = String(lohnMonat || "").slice(0, 7);
     if (!m) return null;
-    const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap });
+    const monat = berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: m, statusMap, befund });
     // n°321 : le « disponible » d'une retenue se calcule sur le Brutto du mois.
     // La ligne de paie porte le nom de la CELLULE, `name` vient des Stammdaten.
     // Ne pas retrouver la ligne rendait `null` — donc AUCUN plafond de retenue.

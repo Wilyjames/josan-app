@@ -24,7 +24,7 @@
 //  Bloc 29 (Wortlaut 50) : le Mitarbeiter-Verlauf télécharge le MÊME
 //  gabarit — nachweisVerlaufPdfErzeugen rend UNE page de Vorlage par mois.
 // ============================================================
-import { nachweisVorlageDaten, vmaLabel } from "./nachweisVorlage.js";
+import { nachweisVorlageDaten, leereVorlageDaten, vmaLabel } from "./nachweisVorlage.js";
 
 const hex = (h) => {
   const m = String(h || "").replace("#", "");
@@ -95,9 +95,16 @@ export function damierGitter(damier) {
   //  posée dans une case libre du gabarit, et une ligne de plus quand les
   //  cases libres manquent. Sans fonction maison, la grille est celle de
   //  Wilfrid, à la cellule près.
+  // 29.09.2026 — WORTLAUT 229 : « les nouvelles fonctions ajoutées qui sont
+  //  actives doivent être également dans le nachweis template ». Une fonction
+  //  de la maison a donc sa case TOUJOURS, comme les treize du gabarit — à
+  //  zéro comme à dix heures : `nachweisVorlageDaten` la produit pour chaque
+  //  fonction du catalogue actif, et le papier la peint. La règle « seulement
+  //  quand elle porte des heures » (16.09) tombe pour les fonctions ; elle
+  //  reste pour « (offen) », qui n'est pas une fonction mais un manque.
   const bekannt = new Set(GRID.flat());
   const eigene = (damier || [])
-    .filter((c) => c && /^\d{3}$/.test(String(c.label)) && !bekannt.has(String(c.label)) && Number(c.wert) > 0)
+    .filter((c) => c && /^\d{3}$/.test(String(c.label)) && !bekannt.has(String(c.label)))
     .map((c) => String(c.label));
   for (let r = 0; r < gitter.length && eigene.length; r++)
     for (let i = 0; i < gitter[r].length && eigene.length; i++)
@@ -362,6 +369,24 @@ export async function nachweisPdfErzeugen(n, { dateiname, bereich } = {}) {
   const { doc, autoTable } = await neuesDok();
   zeichneSeite(doc, autoTable, d);
   const name = dateiname || `Nachweis_${marke ? marke.replace("ü", "ue") + "_" : ""}${String(d.kopf.mitarbeiter).replace(/\s+/g, "_")}_${d.kopf.monat}.pdf`;
+  doc.save(name);
+  return name;
+}
+
+/** Wortlaut 229 (29.09.2026) — LE GABARIT VIERGE À TÉLÉCHARGER : le même
+ *  feuillet, à la case près, vide, avec une case et une ligne pour CHAQUE
+ *  fonction du catalogue actif (les treize officielles plus celles de la
+ *  maison). C'est le « nouveau template de nachweis … avec les nouvelles
+ *  fonctions ajoutées » ; il remplace le fichier figé de 2026-08 pour qui
+ *  veut la feuille vierge. */
+export async function nachweisLeereVorlagePdf({ dateiname, zuschlaege, bytes = false } = {}) {
+  const d = leereVorlageDaten({ zuschlaege });
+  const { doc, autoTable } = await neuesDok();
+  zeichneSeite(doc, autoTable, d);
+  // `bytes` : les octets au lieu du téléchargement — pour le banc qui relit le
+  // gabarit par pdfjs-dist, comme un écran se relit dans le navigateur.
+  if (bytes) return new Uint8Array(doc.output("arraybuffer"));
+  const name = dateiname || "Nachweis_Vorlage_leer.pdf";
   doc.save(name);
   return name;
 }

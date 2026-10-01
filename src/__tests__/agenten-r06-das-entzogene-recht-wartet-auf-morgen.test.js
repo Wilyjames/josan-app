@@ -274,9 +274,18 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // metiers qui n avaient AUCUN domaine ou ce droit puisse se lire ni se
     // retirer. Le chiffre monte parce que six droits deja exerces entrent dans
     // le tableau, pas parce qu on les a donnes.
-    expect(schreibt).toEqual(["durchfuehrung", "abschluss", "buero", "dateien",
+    // 29.09 (Z1, clause 226) : « zeitbefund », l'entrée UNIQUE de la saisie
+    // des heures de chantier, entre dans la matrice — juste après durchfuehrung.
+    // 29.09 (Wortlaut 243, décision de Wilfrid) : + « akte ». Ouvrir le
+    // dossier d'un chantier est un geste des quatorze profils (« le bouton
+    // doit s'afficher pour tout le monde »). Ici, le chiffre porté à Wilfrid
+    // monte d'un domaine parce que Wilfrid l'a DONNÉ, et c'est écrit.
+    // 30.09 (Wortlaut 251, « oui pour tous les profils, continue ») : +
+    // « dokument-senden ». Envoyer un document dans l'app, PDF joint, aux
+    // concernés : un droit DONNÉ aux quatorze, retirable par la GF.
+    expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
-      "antraege", "abwesenheit", "nachrichten", "koordination",
+      "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
       "meldungen", "lesequittung"]);
   });
 
@@ -364,7 +373,14 @@ describe("R06 · A12 — l'effet d'un retrait de droit", () => {
     // (3) `go()` relit AVANT le changement d'ecran
     expect(APP).toContain("const droleFrisch=props.droleList;");
     expect(APP).toContain("const rechtNochDa=()=>!Array.isArray(droleFrisch)||!droleFrisch.length||droleFrisch.includes(drole);");
-    expect(APP).toContain("const go=(v)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);return true;}");
+    // 30.09.2026 · D5 — `go()` prend une ANCRE en second argument (section 4A,
+    // règle ④ : « la file, les cloches et la recherche envoient à l'endroit
+    // exact »). La garde de Q20 ne bouge pas d'une lettre — elle est relue
+    // AVANT le changement d'écran, comme hier — et le banc exige en plus que
+    // l'ancre soit portée, et portée SANS animation (la digue du 23.09).
+    expect(APP).toContain("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);");
+    expect(APP).toContain("if(ziel&&ziel.anker)zumAnker(ziel.anker);");
+    expect(APP).toContain('behavior:"instant"');
     // (4) et le refus n'est pas muet — decision du 11.08, « plus de clic en silence »
     expect(APP).toContain("Deine Rolle wurde geändert. Diese Ansicht ist für dein Profil nicht mehr freigegeben.");
   });

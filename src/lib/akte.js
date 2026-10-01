@@ -59,13 +59,28 @@ export const normAktenRegister = (r) => ({
 
 /** Le prochain numéro de l'année : AKTE-2026-0001. Même mécanique que
  *  `naechsteNummer` (dokumentation/archiv.js) : le compteur est rendu à part,
- *  l'appelant ne l'écrit que s'il garde l'entrée. */
+ *  l'appelant ne l'écrit que s'il garde l'entrée.
+ *
+ *  29.09.2026 — LE PLANCHER DES ENTRÉES. Le compteur et les entrées vivent
+ *  dans DEUX magasins (voir l'en-tête). Une photo d'avant les AKTE, restaurée,
+ *  remet le carnet en arrière et laisse `state:akten` tel quel (la
+ *  restauration n'écrase pas ce qu'elle ne contient pas) : le compteur dirait
+ *  zéro devant un dossier AKTE-2026-0003 déjà sorti. Le numéro suivant part
+ *  donc du plus haut des deux, le compteur ou le plus grand numéro de l'année
+ *  qu'une entrée porte déjà. Un numéro porté n'est jamais réémis. */
 export function naechsteAkteNummer(register, jahr) {
   const A = normAktenRegister(register);
   const j = String(jahr || new Date().getFullYear());
   const k = zaehlerSchluessel(j);
-  const n = (Number(A.zaehler[k]) || 0) + 1;
-  return { nummer: `AKTE-${j}-${String(n).padStart(4, "0")}`, zaehlerKey: k, n };
+  const praefix = `AKTE-${j}-`;
+  let getragen = 0;
+  for (const e of A.eintraege) {
+    const s = text(e && e.nummer);
+    const m = s.startsWith(praefix) ? Number(s.slice(praefix.length)) : 0;
+    if (Number.isInteger(m) && m > getragen) getragen = m;
+  }
+  const n = Math.max(Number(A.zaehler[k]) || 0, getragen) + 1;
+  return { nummer: `${praefix}${String(n).padStart(4, "0")}`, zaehlerKey: k, n };
 }
 
 /** La clé du compteur des AKTE dans le carnet à souches des documentations :
@@ -105,7 +120,11 @@ export function aktenRegisterZurueck(register, dokState) {
  *  Les clés d'identité d'une grappe — LES MÊMES que `baustellenRegister` :
  *  nom (`n:`), A-Nummer (`a:`), Projekt-Nr (`p:`). Jamais le Kunde.
  *
- *  @param gruppe une entrée de `baustellenRegister().eintraege` :
+ *  @param gruppe une entrée des `eintraege` d'un des groupes que rend
+ *                `baustellenRegister()` : il rend une LISTE de
+ *                `{ kunde, eintraege }`, jamais un objet (29.09.2026 : lire
+ *                `.eintraege` sur la liste avait rendu la grappe introuvable
+ *                dans deux fichiers) ; l'entrée est
  *                `{ baustelle, namen[], anrs[], pnrs[], … }`.
  */
 export function akteSchluessel(gruppe) {

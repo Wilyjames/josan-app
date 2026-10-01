@@ -190,9 +190,41 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // 17.09.2026, ordre de Wilfrid (Gate Sweep) — douze domaines de plus, et
     // la clause gardee ici ne bouge toujours pas d'un mot : la boucle
     // ci-dessus prouve qu'aucun domaine PREEXISTANT n'a change de profil.
+    // 29.09.2026, update 17 (clause 226) — `zeitbefund` s'ajoute : la saisie
+    // des heures (presence, heures reelles, absences) quitte les cinq ecrans
+    // qui la gardaient chacun a sa facon pour une entree de matrice. La clause
+    // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
+    // qu'aucun domaine PREEXISTANT n'a change de profil — `durchfuehrung`
+    // compris, qui garde EXACTEMENT ses cinq profils.
+    // 29.09.2026, decision de Wilfrid (Wortlaut 243) — `akte` s'ajoute :
+    // ouvrir le dossier d'un chantier, pour les quatorze profils. La clause
+    // gardee ici ne bouge toujours pas d'un mot : la boucle ci-dessus prouve
+    // qu'aucun domaine PREEXISTANT n'a change de profil — `projekte` compris,
+    // qui garde ses cinq profils et le registre entier des AKTE.
+    // 30.09.2026, decision de Wilfrid (Wortlaut 251) — `dokument-senden`
+    // s'ajoute : envoyer un document dans l'app, pour les quatorze profils. La
+    // clause gardee ici ne bouge toujours pas d'un mot : `dateien` garde ses
+    // profils, et c'est lui qui range, versionne et change l'etat a la main.
+    // 30.09.2026 au soir, decision de Wilfrid (Wortlaut 270 ④) — `qm_freigabe`
+    // s'ajoute : liberer la version d'un modele QM, pour le Teamleiter, la
+    // Geschaeftsfuehrung et l'Administrator.
+    // 01.10.2026, mission S5 (reformes R13 et R16 de la lettre DB) —
+    // `nichtkonformitaet` s'ajoute : ouvrir et juger un ecart, pour les trois
+    // memes profils faute d'un ordre propre a R13 (la saisie large est une
+    // decision posee a Wilfrid). La clause gardee ici ne bouge toujours pas
+    // d'un mot : aucun domaine PREEXISTANT n'a change de profil.
+    // 01.10.2026, mission S3 (concept « entreprise vivante » v1, §10) —
+    // `kette` s'ajoute a son tour : tenir le DOSSIER d'une Handlungskette. Il
+    // ne donne AUCUN droit neuf sur les EFFETS — chaque etape passe par la
+    // porte de son propre domaine (plan, meldungen, dateien,
+    // dokument-senden), qui juge le droit comme elle l'a toujours fait. Son
+    // standard est celui de `plan` plus le Teamleiter, qui porte deja
+    // `entscheidung`. La clause gardee ici ne bouge toujours pas d'un mot :
+    // aucun domaine PREEXISTANT n'a change de profil, et la boucle ci-dessus
+    // le verifie liste par liste.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3), les deux du 01.10")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

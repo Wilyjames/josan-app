@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T09:46:33.145Z",
+  "joue_le": "2026-09-26T04:02:11.886Z",
   "rapport": "VT2609-RZ-lohn-rz-be-lohn.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-be-lohn",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,18 +20,18 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": false,
-          "phrase": "BE|lohn|lohn-abschluss-oeffnen · Monatsabschluss › rouvrir le mois (motif, point de restauration) : FAIL — le panneau de 2026-10 porte toujours le cadenas 🔒 150 s apres « Öffnen » : le mois ne s est pas rouvert (etat INCONNU, pas « inchange ») — LE MOIS 2026-10 RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures datees de 2026-10 sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main (Lohn (automatisch) › Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »)."
+          "ok": true,
+          "phrase": "BE|lohn|lohn-abschluss-oeffnen · Monatsabschluss › rouvrir le mois (motif, point de restauration) : PASS"
         },
         {
           "ok": false,
-          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=versio"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,25 +43,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.2,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthy1g44ol6",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxti2g9wcsui",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2831,
+          "seit_navigation_ms": 5326,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -84,7 +84,7 @@
           "imMenu": 20
         },
         "geste:BE|lohn|lohn-abschluss-oeffnen": {
-          "statut": "FAIL",
+          "statut": "PASS",
           "lu": {
             "nav": "libelle actif",
             "onglet": "Lohn-Monat",
@@ -158,13 +158,14 @@
               "foto": [
                 "MITARBEITER 15",
                 "NETTO-STUNDEN 708:46",
-                "BRUTTO 58615,12 €",
-                "AUSZAHLUNG € 57148,12 €"
+                "BRUTTO 56291,92 €",
+                "AUSZAHLUNG € 56261,92 €"
               ],
               "hinweise": [
                 "🔒 Monat geschlossen: September 2026",
                 "⚠ Beim Schließen waren noch 173 Punkte offen.",
-                "✓ Unverändert seit dem Abschluss."
+                "⚠ Der Monat hat sich seit dem Abschluss verändert: 56291,92 € → 58615,12 € (+2323,20 €). Bitte erklären oder Monat neu abschließen.",
+                "⚠ Die Auszahlung hat sich seit dem Abschluss verändert: 56261,92 € → 57148,12 € (+886,20 €). Bitte erklären oder Monat neu abschließen."
               ],
               "fns": [
                 "7 Einträge im Verlauf · zuletzt geöffnet: „VT2609 · bloc BE (gf) — Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn“",
@@ -192,34 +193,29 @@
             "frage_felder": [],
             "frage_nennt_grund": true,
             "toasts": [],
-            "nachher": {
-              "da": true,
-              "geschlossen": true,
-              "kopf_chip": "✓ GESCHLOSSEN · LOHNBUCHHALTUNG",
-              "offen_app": null,
-              "punkte": [],
-              "offen_gesamt": 0,
-              "offen_summe": 0,
-              "schliessen_bereit": false,
-              "schliessen_trotzdem": false,
-              "oeffnen_link": false,
-              "oeffnen_offen": true,
-              "foto": [
-                "MITARBEITER 15",
-                "NETTO-STUNDEN 708:46",
-                "BRUTTO 58615,12 €",
-                "AUSZAHLUNG € 57148,12 €"
-              ],
-              "hinweise": [
-                "🔒 Monat geschlossen: September 2026",
-                "⚠ Beim Schließen waren noch 173 Punkte offen.",
-                "✓ Unverändert seit dem Abschluss."
-              ],
+            "relu": {
+              "kopf_chip": "174 OFFEN",
+              "punkte": 7,
               "fns": [
-                "7 Einträge im Verlauf · zuletzt geöffnet: „VT2609 · bloc BE (gf) — Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn“",
+                "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat.",
+                "· Bestätigungen",
+                "in Ordnung",
+                "in Ordnung",
+                "Ohne LN kann die Baustelle nicht abgerechnet werden.",
+                "· Leistungsnachweise",
+                "in Ordnung",
+                "Null-Euro-Schichten und doppelte Stunden werden sonst so ausgezahlt.",
+                "· PRÜFASSISTENT",
+                "Ein Fall, der noch geklärt wird, ist noch nicht für Lohn freigegeben.",
+                "· Klärungen",
+                "Die offenen Punkte werden im Abschluss vermerkt.",
                 "🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar."
-              ]
+              ],
+              "schliessen_wieder_da": true
             },
+            "sicherung": null,
+            "sicherung_hinweis": "aucune ligne « ↶ Stand vom … » sous le panneau rouvert : ou bien le point de restauration n a pas pu se poser (sicherungFehler, MonatsAbschluss.jsx l.452), ou bien la ligne ne se rend qu apres un rechargement — mesure, pas verdict",
+            "weltaenderung": "le mois 2026-10 a ete trouve CLOS (pas par cette execution) et a ete rouvert : c est l etat que la campagne lui connait, elle ecrit encore dedans jusqu au 07.10.",
             "schluss": {
               "phase": "spielen",
               "schreibt": "state:monatsabschluss (reouverture : status offen, wiedergeoeffnetVon/Am/Grund, sicherungVorOeffnenVom), state:eventlog (lohn_monat_wieder_geoeffnet), state:notifv2 (cloches remplacees)",
@@ -233,15 +229,17 @@
             },
             "paire": "cloture « trotzdem » de 2026-10 jouee par lohn-abschluss-erzwungen dans la meme fenetre"
           },
-          "grund": "le panneau de 2026-10 porte toujours le cadenas 🔒 150 s apres « Öffnen » : le mois ne s est pas rouvert (etat INCONNU, pas « inchange ») — LE MOIS 2026-10 RESTE CLOS alors qu il est le mois de l HORLOGE : toutes les ecritures datees de 2026-10 sont verrouillees pour les autres lots du lauf. Le pupitre doit le rouvrir a la main (Lohn (automatisch) › Lohn-Monat › panneau MONATSABSCHLUSS › « Monat wieder öffnen »).",
+          "grund": "",
           "be": [
             "lohn-abschluss-oeffnen"
           ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 7,
+          "noch_in_flug": 0
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version"
       ],
       "ladungen": 2
@@ -256,7 +254,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 0.1,
+    "sekunden": 4,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -278,7 +276,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:53:52.000Z",
+    "echeance": "2026-09-26T04:25:29.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

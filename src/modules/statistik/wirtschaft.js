@@ -10,6 +10,13 @@
 //  elle rend un nouveau calcul, jamais une écriture.
 // ============================================================
 import { clean, euro, prozent } from "../../lib/format.js";
+// 30.09.2026 · §E1 (update 9, Wortlaut 219) — la SEMAINE ISO et la MÉDIANE
+// viennent de leur domicile unique : `lib/dates.js` et `statistik/logic.js`.
+// Une seconde copie de l'une ou de l'autre finit toujours par diverger, et
+// c'est précisément la médiane qui décide ici si un chantier est « au-dessus
+// des autres » — deux médianes, deux verdicts.
+import { isoWeek } from "../../lib/dates.js";
+import { median } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -461,5 +468,791 @@ export function verwaltungsPauschale({ zeilen = [], regeln = null, monat = "",
       quelle: "statistik_regel", erstelltRolle: "statistiker",
       pauschalisiert: true, abgeleitet: true });
   }
+  return out;
+}
+
+// ============================================================
+//  §E1 — L'ÉCRAN WIRTSCHAFT : LE DIAGNOSTIC QUI SE DÉMONTRE.
+//
+//  Concept de professionnalisation du 28.09.2026, update 9 (Wortlaut 219) :
+//  « Defizitanalyse : diagnostic démontrable, pas seulement un score. »
+//
+//  CE QUE LE 07.08 AVAIT DÉJÀ, ET CE QUI MANQUAIT. Le bloc du haut sait
+//  répartir, classer, prévoir et simuler. Il lui manquait la chose que
+//  Wilfrid demande d'abord : dire de quoi il PARLE quand il parle d'argent.
+//  Quatre manques mesurés sur la tête de branche, le 30.09 :
+//
+//   ① UN ZÉRO MUET. `row.erloes` vaut 0 aussi bien pour un chantier
+//      réellement gratuit que pour un chantier dont la facture n'est pas
+//      encore saisie. Le cockpit écrit « Erlöse fakturiert: 0,00 € » dans
+//      les deux cas, et `defizitAnalyse` en tire « Kein Erlös zugeordnet ».
+//      Quatre situations, un seul chiffre.
+//
+//   ② LE LIBELLÉ « FAKTURIERT » EST FAUX. Le chiffre qu'il nomme
+//      (`WirtschaftCockpit.jsx:661`) vient de `buildGeld`, qui n'alloue que
+//      `r.eingNetto` — l'ENCAISSÉ. Une facture émise et impayée n'y est pas.
+//      L'écran dit donc « facturé » d'un chiffre qui dit « encaissé », et
+//      l'écart entre les deux est justement ce qu'un patron veut voir.
+//
+//   ③ LA SOUSTRACTION DOUBLE. `defizitAnalyse` pose un levier
+//      « erloes_fehlt » qui réclame TOUT `row.kosten`, puis un levier par
+//      poste au-dessus de la médiane. Le même euro de Fremdleistung est
+//      compté dans les deux : la somme des leviers dépasse le trou réel,
+//      et un plan d'action bâti là-dessus promet plus qu'il n'existe.
+//
+//   ④ LE MOT « DÉFICIT » ARRIVE AVANT LA COMPLÉTUDE. Rien n'empêche
+//      aujourd'hui d'appeler « defizit » un chantier dont la seule facture
+//      n'est pas encore rentrée. Wilfrid : « signaler le niveau de
+//      complétude avant d'appeler cela un déficit ».
+//
+//  CE BLOC RÉPOND AUX QUATRE, EN LOGIQUE PURE. Il ne lit aucun magasin, ne
+//  pose aucune écriture, et n'invente aucune valeur : `null` n'est pas `0`,
+//  « unbekannt » est un état, et un montant qui n'a pas été mesuré ne
+//  descend JAMAIS dans une somme.
+// ============================================================
+
+/* ------------------------------------------------------------
+ *  ① LES QUATRE ÉTATS D'UN MONTANT, ET LE DRAPEAU QUI DESCEND.
+ *
+ *  Concept : « `0 € réel`, `montant inconnu`, `donnée non affectée` et
+ *  `facture en attente` sont quatre états, et le drapeau d'inconnu descend
+ *  dans le moteur ».
+ *
+ *  DESCENDRE, c'est le mot important. Un total qui contient un inconnu
+ *  n'est pas un total : c'est un plancher. `betragSumme` additionne donc
+ *  ce qui est MESURÉ, compte à part ce qui ne l'est pas, et rend `fest:
+ *  false` — l'écran n'a plus à deviner s'il peut écrire le chiffre tout
+ *  seul. Une estimation reste possible (`schaetzwert`) mais vit dans son
+ *  propre champ : elle ne se mélange jamais au ferme.
+ * ---------------------------------------------------------- */
+
+/** Les quatre états, dans l'ordre du concept. */
+export const BETRAG_ZUSTAENDE = ["real", "unbekannt", "nicht_zugeordnet", "rechnung_offen"];
+
+/** Le mot de chaque état. Clé de `tt()` : un état qui reste allemand ne se
+ *  lit pas par les cinq langues de la maison. */
+export const BETRAG_ZUSTAND_WORT = {
+  real: "gemessen",
+  unbekannt: "Betrag unbekannt",
+  nicht_zugeordnet: "Daten nicht zugeordnet",
+  rechnung_offen: "Rechnung ausstehend",
+};
+
+/** Ce qu'on ÉCRIT pour un poste. Un zéro mesuré se dit « 0 € real » et non
+ *  « 0,00 € » : sur un écran de déficit, un zéro nu se lit comme une
+ *  absence, et l'absence est un autre état. */
+export function betragWort(p) {
+  if (!p) return BETRAG_ZUSTAND_WORT.unbekannt;
+  if (p.zustand !== "real") return BETRAG_ZUSTAND_WORT[p.zustand] || BETRAG_ZUSTAND_WORT.unbekannt;
+  return +p.wert === 0 ? "0 € real" : euro(p.wert);
+}
+
+/** Un poste de montant qui SAIT ce qu'il est.
+ *  `wert` n'existe que pour l'état `real` ; les autres portent au plus un
+ *  `schaetzwert`, jamais confondu avec du ferme. */
+export function betragPosten({ wert = null, zustand = null, schaetzwert = null,
+  art = "", id = null, label = "", quelle = null, grund = "" } = {}) {
+  const gewaehlt = BETRAG_ZUSTAENDE.includes(zustand) ? zustand
+    : (wert == null ? "unbekannt" : "real");
+  return {
+    // `wert == null` et `wert === 0` sont DEUX choses : le premier n'entre
+    // dans aucune somme, le second y entre pour zéro.
+    wert: gewaehlt === "real" ? R2(wert) : null,
+    schaetzwert: gewaehlt === "real" ? null
+      : (schaetzwert == null || schaetzwert === "" ? null : R2(schaetzwert)),
+    zustand: gewaehlt,
+    art: clean(art) || null,
+    id: clean(id) || null,
+    label: clean(label) || null,
+    quelle: clean(quelle) || null,
+    grund: clean(grund) || null,
+  };
+}
+
+/** La somme qui dit ce qu'elle ne sait pas.
+ *  Rend `wert` (le ferme SEUL), `schaetzung` (ce que les états ouverts
+ *  valent au mieux, à part), `fest` (aucun état ouvert), et la liste des
+ *  postes par état — c'est elle que la descente par identifiants relit. */
+export function betragSumme(posten = [], { titel = "", formel = "" } = {}) {
+  const liste = (Array.isArray(posten) ? posten : []).filter(Boolean);
+  const je = { real: [], unbekannt: [], nicht_zugeordnet: [], rechnung_offen: [] };
+  for (const p of liste) {
+    const eimer = Object.prototype.hasOwnProperty.call(je, p.zustand) ? p.zustand : "unbekannt";
+    je[eimer].push(p);
+  }
+  const wert = R2(je.real.reduce((s, p) => s + (+p.wert || 0), 0));
+  const schaetzung = R2(BETRAG_ZUSTAENDE.filter((z) => z !== "real")
+    .reduce((s, z) => s + je[z].reduce((t, p) => t + (+p.schaetzwert || 0), 0), 0));
+  const offeneArten = BETRAG_ZUSTAENDE.filter((z) => z !== "real" && je[z].length > 0);
+  return {
+    wert, schaetzung,
+    fest: offeneArten.length === 0,
+    titel: clean(titel) || null,
+    formel: clean(formel) || null,
+    teile: liste,
+    real: je.real,
+    unbekannt: je.unbekannt,
+    nichtZugeordnet: je.nicht_zugeordnet,
+    rechnungOffen: je.rechnung_offen,
+    offeneArten,
+    // La phrase que l'écran pose SOUS le chiffre : elle nomme ce qui manque
+    // au lieu de laisser croire que le chiffre est le tout.
+    vorbehalt: offeneArten.length === 0 ? null
+      : offeneArten.map((z) => `${je[z].length}× ${BETRAG_ZUSTAND_WORT[z]}`).join(" · "),
+  };
+}
+
+/** La descente par identifiants : les actes source d'un chiffre, filtrables
+ *  par nature (`rechnung`, `ln`, `schicht`, `bewegung`, `kostenposition`).
+ *  Concept : « descente jusqu'au LN, à la facture, à la Schicht et au
+ *  mouvement par identifiants ». Un poste SANS id ne se montre pas comme
+ *  cliquable : il se montre comme un trou nommé. */
+export function herkunft(summe, { art = null } = {}) {
+  const teile = summe && Array.isArray(summe.teile) ? summe.teile : [];
+  const gefiltert = art ? teile.filter((p) => p.art === art) : teile;
+  return gefiltert.map((p) => ({
+    art: p.art, id: p.id, label: p.label, quelle: p.quelle,
+    wert: p.wert, schaetzwert: p.schaetzwert, zustand: p.zustand,
+    // Sans identifiant, il n'y a rien à ouvrir : on le DIT, on ne fabrique
+    // pas un lien mort (leçon du n°92 : une règle que rien n'appelle).
+    erreichbar: !!p.id,
+  }));
+}
+
+/* ------------------------------------------------------------
+ *  ② LES TROIS NIVEAUX D'ERLÖS, ET LE LIBELLÉ RÉPARÉ.
+ *
+ *  Concept : « CA facturé, encaissé, exécuté non encore facturé ».
+ *  Le registre porte déjà les deux premiers (`eingNetto`, `offen`) ; le
+ *  troisième vient des Leistungsnachweise et des Schichten qu'aucune
+ *  facture ne couvre encore. Une facture stornée ne compte nulle part,
+ *  mais elle reste LISTÉE : un montant écarté ne s'évapore pas.
+ * ---------------------------------------------------------- */
+
+const istStorniert = (r) => r === true
+  || String((r && r.status) || "").toLowerCase().startsWith("storn")
+  || !!(r && r.storniert === true);
+
+/** `rechnungen` : lignes du registre — { nr, netto?, eingNetto?, offen?,
+ *  status?, baustelle?, datum? }. `erbracht` : prestations sans facture —
+ *  { id|lnId|schichtId, betrag?, baustelle?, grund? }. */
+export function erloesStufen({ rechnungen = [], erbracht = [] } = {}) {
+  const fakt = [], eing = [], erb = [], storniert = [];
+  for (const r of (Array.isArray(rechnungen) ? rechnungen : [])) {
+    if (!r) continue;
+    const id = clean(r.nr) || clean(r.id) || null;
+    if (istStorniert(r)) {
+      storniert.push(betragPosten({ zustand: "nicht_zugeordnet", art: "rechnung", id,
+        schaetzwert: r.netto == null ? null : r.netto, quelle: "rechnungsregister",
+        label: id || "Rechnung", grund: "storniert — zählt in keiner Stufe" }));
+      continue;
+    }
+    const hatEing = r.eingNetto != null && r.eingNetto !== "";
+    const hatOffen = r.offen != null && r.offen !== "";
+    const netto = (r.netto != null && r.netto !== "") ? +r.netto
+      : (hatEing || hatOffen ? R2((+r.eingNetto || 0) + (+r.offen || 0)) : null);
+    // Stufe 1 — FAKTURIERT : ce que la maison a facturé, payé ou non. C'est
+    // CE chiffre que le mot « fakturiert » nomme, et pas l'autre.
+    fakt.push(betragPosten({ wert: netto, art: "rechnung", id,
+      label: id || "Rechnung", quelle: "rechnungsregister",
+      grund: netto == null ? "kein Netto-Betrag im Register" : "" }));
+    // Stufe 2 — EINGEGANGEN : l'argent réellement arrivé.
+    eing.push(betragPosten({ wert: hatEing ? +r.eingNetto : null, art: "rechnung", id,
+      label: id || "Rechnung", quelle: "rechnungsregister",
+      grund: hatEing ? "" : "kein Zahlungseingang erfasst" }));
+  }
+  for (const e of (Array.isArray(erbracht) ? erbracht : [])) {
+    if (!e) continue;
+    const id = clean(e.id) || clean(e.lnId) || clean(e.schichtId) || null;
+    const art = clean(e.lnId) ? "ln" : (clean(e.schichtId) ? "schicht" : (clean(e.art) || "ln"));
+    const hat = e.betrag != null && e.betrag !== "";
+    // Stufe 3 — ERBRACHT, NOCH NICHT FAKTURIERT. L'état est
+    // `rechnung_offen` : la prestation existe, la facture manque. Son
+    // montant reste une ESTIMATION et n'entre dans aucun ferme.
+    erb.push(betragPosten({ zustand: "rechnung_offen", schaetzwert: hat ? +e.betrag : null,
+      art, id, label: clean(e.label) || id || "Leistung", quelle: clean(e.quelle) || "ln",
+      grund: clean(e.grund) || (hat ? "Rechnung noch nicht gestellt" : "Betrag unbekannt") }));
+  }
+  const fakturiert = betragSumme(fakt, { titel: "Erlöse fakturiert",
+    formel: "Summe Netto aller nicht stornierten Rechnungen (eingegangen + offen)" });
+  const eingegangen = betragSumme(eing, { titel: "Erlöse eingegangen",
+    formel: "Summe der tatsächlich eingegangenen Netto-Beträge" });
+  const erbrachtOffen = betragSumme(erb, { titel: "Erbracht, noch nicht fakturiert",
+    formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" });
+  return {
+    fakturiert, eingegangen, erbrachtOffen, storniert,
+    // La créance : facturé moins encaissé. Elle n'est PAS de la liquidité,
+    // et elle n'est pas non plus un manque à gagner : c'est de l'argent dû.
+    forderung: (fakturiert.fest && eingegangen.fest)
+      ? { wert: R2(fakturiert.wert - eingegangen.wert), fest: true,
+        formel: "fakturiert − eingegangen" }
+      : { wert: null, fest: false, formel: "fakturiert − eingegangen",
+        grund: "eine der beiden Stufen ist unvollständig" },
+  };
+}
+
+/* ------------------------------------------------------------
+ *  ③ LA COMPLÉTUDE AVANT TOUT MOT DE DÉFICIT.
+ *
+ *  Wilfrid : « signaler le niveau de complétude avant d'appeler cela un
+ *  déficit ». Trois lacunes SUFFISENT à retirer le mot : une facture qui
+ *  manque, un montant inconnu, une donnée non affectée. Les autres pèsent
+ *  sur le pourcentage sans interdire le mot.
+ * ---------------------------------------------------------- */
+
+/** Le poids de chaque nature de lacune, et sa force de blocage. */
+export const LUECKE_ARTEN = {
+  rechnung_fehlt: { gewicht: 3, sperrt: true, wort: "Rechnung fehlt" },
+  betrag_unbekannt: { gewicht: 3, sperrt: true, wort: "Betrag unbekannt" },
+  nicht_zugeordnet: { gewicht: 2, sperrt: true, wort: "Daten nicht zugeordnet" },
+  stunden_offen: { gewicht: 2, sperrt: false, wort: "Stunden noch nicht bestätigt" },
+  beleg_fehlt: { gewicht: 1, sperrt: false, wort: "Beleg fehlt" },
+  regel_fehlt: { gewicht: 2, sperrt: false, wort: "Regel fehlt" },
+};
+
+export function vollstaendigkeit({ luecken = [], basisGewicht = 12 } = {}) {
+  const liste = (Array.isArray(luecken) ? luecken : []).filter(Boolean).map((l) => {
+    const meta = Object.prototype.hasOwnProperty.call(LUECKE_ARTEN, l.art)
+      ? LUECKE_ARTEN[l.art] : LUECKE_ARTEN.beleg_fehlt;
+    return { art: l.art, wort: meta.wort, sperrt: meta.sperrt,
+      gewicht: l.gewicht == null ? meta.gewicht : +l.gewicht,
+      text: clean(l.text) || meta.wort, ref: clean(l.ref) || null };
+  });
+  const last = liste.reduce((s, l) => s + l.gewicht, 0);
+  const prozent = Math.max(0, Math.round((1 - last / Math.max(basisGewicht, last || 1)) * 100));
+  const sperrend = liste.filter((l) => l.sperrt);
+  // « VOLLSTÄNDIG » NE SE NÉGOCIE PAS AU POURCENTAGE. Une seule lacune, si
+  // légère soit-elle, suffit à ce que le tableau ne soit pas complet : un
+  // seuil (« au-dessus de 90 %, on dit complet ») rendrait invisible le
+  // Tankbeleg manquant et referait le zéro muet sous un autre nom.
+  const stufe = sperrend.length ? "unzureichend" : (liste.length ? "teilweise" : "vollstaendig");
+  return { prozent, stufe, luecken: liste, sperrend,
+    // LE VERROU DU MOT. Tant qu'il est faux, aucune surface n'écrit
+    // « Defizit » : elle écrit « Defizit vermutet », et elle dit pourquoi.
+    darfDefizitHeissen: sperrend.length === 0,
+    grund: sperrend.length
+      ? sperrend.map((l) => l.text).join(" · ")
+      : null };
+}
+
+/** Le verdict, et le MOT qui va avec. Quatre issues, jamais un score nu. */
+export function defizitUrteil({ ergebnis = null, vollstaendig = null } = {}) {
+  const v = vollstaendig || vollstaendigkeit({ luecken: [] });
+  if (ergebnis == null)
+    return { urteil: "unbekannt", wort: "Ergebnis unbekannt",
+      satz: "Das Ergebnis lässt sich nicht berechnen — es fehlen Beträge.",
+      darfDefizitHeissen: false, vollstaendigkeit: v };
+  if (+ergebnis >= 0)
+    return { urteil: "kein_defizit", wort: "Kein Defizit",
+      satz: `Ergebnis ${euro(ergebnis)}.`,
+      darfDefizitHeissen: v.darfDefizitHeissen, vollstaendigkeit: v };
+  if (!v.darfDefizitHeissen)
+    return { urteil: "defizit_vermutet", wort: "Defizit vermutet",
+      satz: `Rechnerisch ${euro(ergebnis)} — aber das Bild ist nicht vollständig: ${v.grund}.`
+        + " Erst wenn diese Lücken geschlossen sind, ist es ein bestätigtes Defizit.",
+      darfDefizitHeissen: false, vollstaendigkeit: v };
+  return { urteil: "defizit_bestaetigt", wort: "Defizit bestätigt",
+    satz: `Defizit ${euro(Math.abs(ergebnis))} bei ${prozent(v.prozent)} Datenvollständigkeit.`,
+    darfDefizitHeissen: true, vollstaendigkeit: v };
+}
+
+/* ------------------------------------------------------------
+ *  ④ LES SÉRIES, PAR KW ET PAR MOIS.
+ *  Concept : « Séries par KW et par mois ». Une période sans mesure rend
+ *  `null`, jamais un point à zéro : une courbe qui retombe à zéro raconte
+ *  une faillite là où il n'y a qu'une saisie en retard.
+ * ---------------------------------------------------------- */
+
+export const REIHEN_ACHSEN = ["kw", "monat"];
+
+export function reihenKey(iso, achse = "monat") {
+  const s = clean(iso).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  if (achse === "monat") return s.slice(0, 7);
+  const d = new Date(s + "T00:00:00");
+  if (isNaN(d)) return null;
+  // L'année ISO d'une semaine n'est pas toujours celle de la date : le
+  // 31.12 peut appartenir à la KW 1 de l'année suivante. On prend l'année
+  // du jeudi de la semaine, comme la norme.
+  const jeudi = new Date(d);
+  jeudi.setDate(jeudi.getDate() + 3 - ((jeudi.getDay() + 6) % 7));
+  return `${jeudi.getFullYear()}-KW${String(isoWeek(d)).padStart(2, "0")}`;
+}
+
+/** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
+ *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
+export function reihen({ bewegungen = [], achse = "monat" } = {}) {
+  const gewaehlt = REIHEN_ACHSEN.includes(achse) ? achse : "monat";
+  const je = new Map();
+  const ohneDatum = [];
+  for (const b of (Array.isArray(bewegungen) ? bewegungen : [])) {
+    if (!b) continue;
+    const key = reihenKey(b.datum, gewaehlt);
+    if (!key) {
+      // Une écriture sans date n'entre dans AUCUNE période. On la compte à
+      // part : elle est la première lacune que la complétude nommera.
+      ohneDatum.push(b);
+      continue;
+    }
+    if (!je.has(key)) je.set(key, { key, achse: gewaehlt,
+      erloesFakturiert: [], erloesEingegangen: [], erbracht: [], kosten: [] });
+    const eimer = je.get(key);
+    const ziel = b.art === "erloes_fakturiert" ? eimer.erloesFakturiert
+      : b.art === "erloes_eingegangen" ? eimer.erloesEingegangen
+        : b.art === "erbracht" ? eimer.erbracht : eimer.kosten;
+    const offen = b.art === "erbracht";
+    ziel.push(betragPosten({
+      wert: offen ? null : (b.betrag == null || b.betrag === "" ? null : +b.betrag),
+      zustand: offen ? "rechnung_offen" : null,
+      schaetzwert: offen ? (b.betrag == null || b.betrag === "" ? null : +b.betrag) : null,
+      art: clean(b.quelle) || clean(b.art), id: b.id, label: b.label,
+      quelle: clean(b.quelle) || null }));
+  }
+  const punkte = [...je.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    .map((p) => {
+      const fakturiert = betragSumme(p.erloesFakturiert, { titel: "Erlöse fakturiert" });
+      const eingegangen = betragSumme(p.erloesEingegangen, { titel: "Erlöse eingegangen" });
+      const erbracht = betragSumme(p.erbracht, { titel: "Erbracht, nicht fakturiert" });
+      const kosten = betragSumme(p.kosten, { titel: "Kosten" });
+      const rechenbar = fakturiert.fest && kosten.fest
+        && (fakturiert.teile.length > 0 || kosten.teile.length > 0);
+      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten,
+        // Pas de point de courbe sans base : `null` se DESSINE comme un trou.
+        ergebnis: rechenbar ? R2(fakturiert.wert - kosten.wert) : null,
+        fest: rechenbar };
+    });
+  return { achse: gewaehlt, punkte, ohneDatum: ohneDatum.length,
+    ohneDatumBelege: ohneDatum.map((b) => clean(b.id) || clean(b.label) || "?") };
+}
+
+/* ------------------------------------------------------------
+ *  ⑤ L'ÉCART AU BUDGET, EN RELIANT `projekte`.
+ *  Le budget vit sur le projet (`projekt.budget.gesamt`), les coûts sur la
+ *  Baustelle. Le rattachement suit les TROIS voies que le projet revendique
+ *  lui-même — les mêmes que `projektZeitraeume`, jamais une quatrième.
+ *  Sans budget saisi, on écrit « Regel fehlt », pas « 0 € de budget ».
+ * ---------------------------------------------------------- */
+
+export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
+  const norm = (x) => clean(x).toLowerCase();
+  const je = new Map();
+  for (const p of (Array.isArray(projekte) ? projekte : [])) {
+    if (!p) continue;
+    const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
+    const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
+    const titel = norm(p.titel);
+    const budget = p.budget && p.budget.gesamt != null && p.budget.gesamt !== ""
+      ? +p.budget.gesamt : null;
+    for (const z of (Array.isArray(zeilen) ? zeilen : [])) {
+      const k = norm(z && z.baustelle);
+      if (!k) continue;
+      const trifft = zugeordnet.has(k)
+        || (clean(z.anr) && anrs.has(norm(z.anr)))
+        || (titel && k === titel);
+      if (!trifft) continue;
+      // Deux projets sur la même Baustelle : on additionne les budgets et on
+      // NOMME les deux. Écraser le premier ferait mentir l'écart.
+      const schon = je.get(k);
+      if (!schon) je.set(k, { baustelle: z.baustelle, budget,
+        projekte: [{ id: p.id || null, titel: clean(p.titel) || null, budget }] });
+      else {
+        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget });
+        schon.budget = (schon.budget == null && budget == null) ? null
+          : R2((schon.budget || 0) + (budget || 0));
+      }
+    }
+  }
+  return (Array.isArray(zeilen) ? zeilen : []).map((z) => {
+    const k = norm(z && z.baustelle);
+    const treffer = je.get(k) || null;
+    const budget = treffer ? treffer.budget : null;
+    const ist = z && z.kosten != null ? R2(z.kosten) : null;
+    if (budget == null || ist == null)
+      return { baustelle: z && z.baustelle, budget: null, ist,
+        abweichung: null, abweichungProzent: null,
+        projekte: treffer ? treffer.projekte : [],
+        zustand: treffer ? "regel_fehlt" : "kein_projekt",
+        grund: !treffer ? "Kein Projekt für diese Baustelle"
+          : (budget == null ? "Regel fehlt: kein Budget im Projekt hinterlegt"
+            : "Kosten unbekannt") };
+    return { baustelle: z.baustelle, budget, ist,
+      abweichung: R2(ist - budget),
+      abweichungProzent: budget > 0 ? R2((ist - budget) / budget * 100) : null,
+      projekte: treffer.projekte, zustand: "gemessen", grund: null };
+  });
+}
+
+/* ------------------------------------------------------------
+ *  ⑥ LA RÉFÉRENCE COMPARABLE, AU BON DÉNOMINATEUR.
+ *
+ *  Recette du concept : « deux chantiers de tailles différentes sont
+ *  comparés au bon dénominateur ». C'est le défaut exact de
+ *  `defizitAnalyse` : elle compare des MONTANTS ABSOLUS à la médiane des
+ *  autres Baustellen. Un chantier de 100 jours coûte dix fois plus qu'un
+ *  chantier de 10 jours sans être un centime moins sain, et le levier
+ *  « liegt 900 % über dem Median » envoie corriger ce qui va bien.
+ *
+ *  Ici, le dénominateur est un CHOIX déclaré, la base de comparaison est
+ *  comptée, et quand elle est trop mince la fonction le dit au lieu de
+ *  rendre un écart qui n'a pas de sens.
+ * ---------------------------------------------------------- */
+
+export const VERGLEICH_NENNER = ["einsatztag", "schicht", "erloes", "absolut"];
+export const NENNER_WORT = {
+  einsatztag: "je Einsatztag", schicht: "je Schicht",
+  erloes: "je 100 € Erlös", absolut: "absolut (ohne Nenner)",
+};
+
+/** Le dénominateur d'une ligne, ou `null` s'il n'est pas mesuré. */
+export function nennerWert(zeile, nenner = "einsatztag") {
+  if (!zeile) return null;
+  if (nenner === "absolut") return 1;
+  if (nenner === "einsatztag") return +zeile.tage > 0 ? +zeile.tage : null;
+  if (nenner === "schicht") return +zeile.anzahl > 0 ? +zeile.anzahl : null;
+  if (nenner === "erloes") return +zeile.erloes > 0 ? R2(+zeile.erloes / 100) : null;
+  return null;
+}
+
+export function vergleichsReferenz({ zeile = null, alle = [], feld = "kosten",
+  nenner = "einsatztag", kunde = null, art = null, mindestBasis = 2,
+  bandbreite = 3 } = {}) {
+  const gewaehlt = VERGLEICH_NENNER.includes(nenner) ? nenner : "einsatztag";
+  const eigenNenner = nennerWert(zeile, gewaehlt);
+  const eigenWert = zeile && zeile[feld] != null ? +zeile[feld] : null;
+  const leer = (grund) => ({ nenner: gewaehlt, nennerWort: NENNER_WORT[gewaehlt],
+    feld, eigen: null, median: null, abweichung: null, abweichungProzent: null,
+    basis: 0, vergleichbar: false, grund, kandidaten: [] });
+  if (eigenWert == null) return leer("Eigener Wert unbekannt");
+  if (eigenNenner == null) return leer(`Nenner unbekannt (${NENNER_WORT[gewaehlt]})`);
+  const eigen = R2(eigenWert / eigenNenner);
+  // QUI EST COMPARABLE. Même Kunde si on l'exige, même type de mission si on
+  // le nomme, et un VOLUME du même ordre : `bandbreite` fois plus grand ou
+  // plus petit, pas au-delà. C'est la « même période, même volume » du
+  // concept, écrite en une règle qu'un banc peut jouer.
+  const kandidaten = [];
+  for (const r of (Array.isArray(alle) ? alle : [])) {
+    if (!r || r === zeile) continue;
+    if (clean(r.baustelle) && clean(r.baustelle) === clean(zeile.baustelle)) continue;
+    if (kunde && clean(r.kunde) !== clean(kunde)) continue;
+    if (art && clean(r.art) !== clean(art)) continue;
+    const n = nennerWert(r, gewaehlt);
+    if (n == null) continue;
+    if (r[feld] == null) continue;
+    if (gewaehlt !== "absolut"
+      && (n > eigenNenner * bandbreite || n * bandbreite < eigenNenner)) continue;
+    kandidaten.push({ baustelle: r.baustelle, wert: R2(+r[feld] / n), nenner: n });
+  }
+  if (kandidaten.length < mindestBasis)
+    return { ...leer(`Zu wenige vergleichbare Baustellen (${kandidaten.length} von ${mindestBasis})`),
+      eigen, kandidaten };
+  const med = median(kandidaten.map((k) => k.wert));
+  return { nenner: gewaehlt, nennerWort: NENNER_WORT[gewaehlt], feld,
+    eigen, median: R2(med),
+    abweichung: R2(eigen - med),
+    abweichungProzent: med > 0 ? R2((eigen - med) / med * 100) : null,
+    basis: kandidaten.length, vergleichbar: true, grund: null, kandidaten,
+    formel: `${feld} ÷ ${NENNER_WORT[gewaehlt]}, verglichen mit dem Median von ${kandidaten.length} Baustellen` };
+}
+
+/* ------------------------------------------------------------
+ *  ⑦ LE CLASSEMENT DES CONTRIBUTEURS, SANS SOUSTRACTION DOUBLE.
+ *
+ *  Le défaut ③ du préambule. `defizitAnalyse` réclame `row.kosten` entier
+ *  pour « aucun Erlös rapproché », PUIS l'excédent de chaque poste : le
+ *  même euro de Fremdleistung finance deux promesses. Ici, un contributeur
+ *  déclare ce qu'il RECOUVRE (`deckt`), et deux contributeurs qui
+ *  recouvrent la même matière ne comptent qu'une fois — le plus grand
+ *  garde le montant, l'autre reste visible avec `angerechnet: 0` et son
+ *  motif. Rien n'est caché ; rien n'est compté deux fois.
+ * ---------------------------------------------------------- */
+
+export function beitragsRangliste({ luecke = null, beitraege = [] } = {}) {
+  const liste = (Array.isArray(beitraege) ? beitraege : []).filter(Boolean)
+    .map((b) => ({
+      key: clean(b.key) || clean(b.label) || "?",
+      label: clean(b.label) || clean(b.key) || "?",
+      betrag: b.betrag == null || b.betrag === "" ? null : R2(b.betrag),
+      deckt: Array.isArray(b.deckt) ? b.deckt.map((x) => clean(x)).filter(Boolean) : [],
+      art: b.art === "bestaetigt" ? "bestaetigt" : "hypothese",
+      belege: Array.isArray(b.belege) ? b.belege : [],
+      grund: clean(b.grund) || null,
+    }))
+    .sort((a, b) => (b.betrag == null ? -1 : b.betrag) - (a.betrag == null ? -1 : a.betrag));
+  const belegt = new Set();
+  let gedeckt = 0;
+  const rang = liste.map((b) => {
+    if (b.betrag == null)
+      return { ...b, angerechnet: null, rang: null,
+        hinweis: "Betrag unbekannt — zählt nicht in die Deckung" };
+    const kollision = b.deckt.filter((m) => belegt.has(m));
+    if (kollision.length)
+      return { ...b, angerechnet: 0, rang: null,
+        hinweis: `Bereits durch einen größeren Hebel gedeckt (${kollision.join(", ")}) — `
+          + "nicht zweimal gezählt" };
+    for (const m of b.deckt) belegt.add(m);
+    gedeckt = R2(gedeckt + b.betrag);
+    return { ...b, angerechnet: b.betrag, hinweis: null };
+  });
+  let n = 0;
+  for (const r of rang) if (r.angerechnet > 0) r.rang = ++n;
+  const ziel = luecke == null ? null : Math.abs(R2(luecke));
+  return { rang, gedeckt,
+    summeRoh: R2(liste.reduce((s, b) => s + (b.betrag || 0), 0)),
+    doppeltVermieden: R2(liste.reduce((s, b) => s + (b.betrag || 0), 0) - gedeckt),
+    luecke: ziel,
+    ungedeckt: ziel == null ? null : R2(Math.max(0, ziel - gedeckt)),
+    // Un plan qui promet plus que le trou n'est pas un plan : c'est un
+    // double comptage qui n'a pas été vu. On le dit AVANT qu'il serve.
+    ueberdeckt: ziel != null && gedeckt > ziel ? R2(gedeckt - ziel) : 0 };
+}
+
+/* ------------------------------------------------------------
+ *  ⑧ LE SIMULATEUR LOCAL — PUR PAR CONSTRUCTION.
+ *
+ *  Concept : « Simulateur local : `x nuits d'hôtel au lieu de y trajets`,
+ *  `tarif €/h change`, `facture manquante reçue`, sans modifier une
+ *  écriture. » Les trois scénarios sont NOMMÉS ici, avec leur formule ;
+ *  un scénario auquel il manque une entrée est REFUSÉ, jamais calculé
+ *  avec un zéro de remplacement.
+ * ---------------------------------------------------------- */
+
+export const SZENARIO_ARTEN = ["hotel_statt_fahrten", "stundensatz", "fehlende_rechnung", "frei"];
+
+const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
+
+/** Un scénario → une mesure chiffrée, ou un refus motivé. */
+export function szenarioSchritt(sz) {
+  const art = sz && SZENARIO_ARTEN.includes(sz.art) ? sz.art : null;
+  if (!art) return { ok: false, art: sz && sz.art ? clean(sz.art) : null,
+    grund: "Unbekannte Szenario-Art" };
+  if (art === "hotel_statt_fahrten") {
+    const naechte = zahl(sz.naechte), preis = zahl(sz.preisNacht);
+    const fahrten = zahl(sz.fahrten), jeFahrt = zahl(sz.kostenJeFahrt);
+    if (naechte == null || preis == null || fahrten == null || jeFahrt == null)
+      return { ok: false, art, grund: "Nächte, Preis je Nacht, Fahrten und Kosten je Fahrt werden alle gebraucht" };
+    const delta = R2(naechte * preis - fahrten * jeFahrt);
+    return { ok: true, art, kostenDelta: delta, erloesDelta: 0,
+      label: `${naechte} Hotelnächte statt ${fahrten} Fahrten`,
+      formel: `${naechte} × ${euro(preis)} − ${fahrten} × ${euro(jeFahrt)} = ${euro(delta)}` };
+  }
+  if (art === "stundensatz") {
+    const stunden = zahl(sz.stunden), alt = zahl(sz.satzAlt), neu = zahl(sz.satzNeu);
+    if (stunden == null || alt == null || neu == null)
+      return { ok: false, art, grund: "Stunden, alter und neuer Satz werden gebraucht" };
+    const delta = R2(stunden * (neu - alt));
+    return { ok: true, art, kostenDelta: delta, erloesDelta: 0,
+      label: `Stundensatz ${euro(alt)} → ${euro(neu)}`,
+      formel: `${stunden} h × (${euro(neu)} − ${euro(alt)}) = ${euro(delta)}` };
+  }
+  if (art === "fehlende_rechnung") {
+    const betrag = zahl(sz.betrag);
+    if (betrag == null)
+      return { ok: false, art, grund: "Der Betrag der fehlenden Rechnung wird gebraucht" };
+    return { ok: true, art, kostenDelta: 0, erloesDelta: R2(betrag),
+      label: `Fehlende Rechnung ${clean(sz.nr) ? clean(sz.nr) + " " : ""}eingegangen`,
+      formel: `Erlös + ${euro(betrag)}` };
+  }
+  const k = zahl(sz.kostenDelta), e = zahl(sz.erloesDelta);
+  if (k == null && e == null)
+    return { ok: false, art, grund: "Ein freies Szenario braucht einen Kosten- oder Erlös-Betrag" };
+  return { ok: true, art, kostenDelta: k || 0, erloesDelta: e || 0,
+    label: clean(sz.label) || "Freies Szenario",
+    formel: `Kosten ${euro(k || 0)} · Erlös ${euro(e || 0)}` };
+}
+
+/** Le scénario complet. Il RENVOIE un calcul et ne touche rien : aucune
+ *  importation de magasin n'existe dans ce fichier, et le banc de la
+ *  recette le prouve en comptant les écritures du monde AVANT et APRÈS. */
+export function szenarioRechnen({ erloes = 0, kosten = 0, szenarien = [],
+  datenQualitaet = null, regeln = null } = {}) {
+  const schritte = [], abgelehnt = [];
+  for (const sz of (Array.isArray(szenarien) ? szenarien : [])) {
+    const s = szenarioSchritt(sz);
+    if (s.ok) schritte.push(s); else abgelehnt.push(s);
+  }
+  const roh = simulation({ erloes, kosten, datenQualitaet, regeln,
+    massnahmen: schritte.map((s) => ({ label: s.label,
+      kostenDelta: s.kostenDelta, erloesDelta: s.erloesDelta })) });
+  return { ...roh,
+    schritte: roh.schritte.map((s, i) => ({ ...s, formel: schritte[i] ? schritte[i].formel : null,
+      art: schritte[i] ? schritte[i].art : null })),
+    abgelehnt,
+    // Le contrat, écrit dans le retour : l'écran l'affiche, le banc le lit.
+    schreibt: false,
+    hinweis: "Szenario — es wird nichts gebucht: kein Lohn, keine Rechnung, keine Kostenposition." };
+}
+
+/* ------------------------------------------------------------
+ *  ⑨ CAUSE CONFIRMÉE, HYPOTHÈSE, ET LA TÂCHE QUI EN SORT.
+ *
+ *  Wilfrid : « distinguer cause confirmée de hypothèse, sans déduire la
+ *  causalité de la seule corrélation ». La règle est dure et tient en une
+ *  ligne : ce qui vient d'une COMPARAISON est une hypothèse, toujours.
+ *  Une cause confirmée exige au moins un acte NOMMÉ — une facture, un LN,
+ *  une Schicht, un mouvement — dont l'identifiant est connu.
+ * ---------------------------------------------------------- */
+
+export const URSACHE_ARTEN = ["bestaetigt", "hypothese"];
+
+export function ursacheArt({ belege = [], ausVergleich = false } = {}) {
+  const liste = Array.isArray(belege) ? belege.filter((b) => b && clean(b.id)) : [];
+  if (ausVergleich)
+    return { art: "hypothese", belege: liste,
+      grund: "Aus einem Vergleich abgeleitet — eine Korrelation ist keine Ursache" };
+  if (!liste.length)
+    return { art: "hypothese", belege: [],
+      grund: "Kein benannter Beleg — ohne Quelle bleibt es eine Vermutung" };
+  return { art: "bestaetigt", belege: liste,
+    grund: `Belegt durch ${liste.length} benannte Quelle(n): `
+      + liste.map((b) => `${b.art || "Beleg"} ${b.id}`).join(", ") };
+}
+
+/** Ce qu'une suggestion DOIT porter avant de devenir une tâche : un
+ *  propriétaire, un délai, et la preuve qui dira qu'elle est corrigée.
+ *  Les trois sont exigés par le concept ; sans eux la porte refuse. */
+export function befundFehler(b) {
+  if (!clean(b && b.titel)) return "Titel ist Pflicht";
+  if (!clean(b && b.baustelle)) return "Baustelle ist Pflicht";
+  if (!clean(b && b.besitzerRolle)) return "Eigentümer ist Pflicht — eine Aufgabe ohne Eigentümer wird nie erledigt";
+  if (!clean(b && b.frist)) return "Frist ist Pflicht";
+  if (!clean(b && b.nachweis)) return "Nachweis der Korrektur ist Pflicht — woran erkennt man, dass es behoben ist?";
+  if (!URSACHE_ARTEN.includes(clean(b && b.ursacheArt)))
+    return "Ursache muss „bestätigt“ oder „Hypothese“ sein";
+  return null;
+}
+
+/** La tâche telle que la porte de D2 (koordinationRepository.todoSpeichern)
+ *  l'attend. `vorschlagKey` rend le geste idempotent : deux clics sur la
+ *  même suggestion ne font pas deux tâches. */
+export function aufgabeAusBefund(b) {
+  if (!b) return null;
+  const artWort = b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese";
+  return {
+    titel: clean(b.titel),
+    beschreibung: [
+      `${artWort}: ${clean(b.ursacheGrund) || clean(b.titel)}`,
+      clean(b.baustelle) ? `Baustelle: ${clean(b.baustelle)}` : "",
+      b.betrag != null ? `Wirkung: ${euro(b.betrag)}` : "Wirkung: Betrag unbekannt",
+      `Nachweis der Korrektur: ${clean(b.nachweis)}`,
+      (Array.isArray(b.belege) && b.belege.length)
+        ? "Belege: " + b.belege.map((x) => `${x.art || "Beleg"} ${x.id}`).join(", ")
+        : "Belege: keine benannt",
+    ].filter(Boolean).join("\n"),
+    besitzerRolle: clean(b.besitzerRolle),
+    deadline: clean(b.frist) || null,
+    // LE VOCABULAIRE EST CELUI DE LA PORTE QUI REÇOIT, pas celui de la
+    // Statistik : `koordination/logic.js#TODO_PRIO` connaît trois mots
+    // (info, wichtig, kritisch) et `TODO_QUELLE` trois autres. Inventer
+    // « normal » ou « statistik_befund » ferait refuser la tâche par
+    // `todoFehler` — un lien mort de plus, et personne pour le voir.
+    prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "info",
+    quelle: "auto_vorschlag",
+    vorschlagKey: `befund:${clean(b.id) || clean(b.baustelle) + ":" + clean(b.titel)}`,
+    refTabelle: "statistik_befunde",
+    refId: clean(b.id) || null,
+  };
+}
+
+/* ------------------------------------------------------------
+ *  ⑩ UNE ACTION CLÔTURÉE GARDE AVANT ET APRÈS.
+ *  Recette du concept. Sans les deux images, « corrigé » est une parole ;
+ *  avec elles, c'est une mesure. Un avant sans après reste « offen ».
+ * ---------------------------------------------------------- */
+
+export function abschlussBild({ vorher = null, nachher = null } = {}) {
+  const v = vorher == null || vorher === "" ? null : R2(vorher);
+  const n = nachher == null || nachher === "" ? null : R2(nachher);
+  if (v == null && n == null)
+    return { vorher: null, nachher: null, veraenderung: null, messbar: false,
+      satz: "Weder Vorher noch Nachher gemessen — nicht messbar." };
+  if (v == null)
+    return { vorher: null, nachher: n, veraenderung: null, messbar: false,
+      satz: "Kein Vorher-Wert festgehalten — die Wirkung lässt sich nicht messen." };
+  if (n == null)
+    return { vorher: v, nachher: null, veraenderung: null, messbar: false,
+      satz: "Nachher noch nicht gemessen — die Maßnahme bleibt offen." };
+  return { vorher: v, nachher: n, veraenderung: R2(n - v), messbar: true,
+    satz: `Vorher ${euro(v)} → nachher ${euro(n)} (${n - v >= 0 ? "+" : ""}${euro(R2(n - v))}).` };
+}
+
+/* ------------------------------------------------------------
+ *  ⑫ LES TROIS NIVEAUX POUR UNE LIGNE DE RENTABILITÉ.
+ *
+ *  Règle 19 du concept du 07.08 : on ne recompte rien. `buildGeld` a déjà
+ *  réparti l'ENCAISSÉ sur les Baustellen (par Rechnungs-Nr au Kasten, par
+ *  A-Nummer, par lien manuel, par nom) et mis de côté les créances. Cette
+ *  fonction ne refait pas ce travail : elle l'HABILLE des quatre états, de
+ *  sorte que l'écran n'ait plus une seule addition à faire lui-même.
+ *
+ *  C'est ici que le libellé faux se répare. Ce que le cockpit appelle
+ *  « Erlöse fakturiert » est `zeile.erloes`, c'est-à-dire l'ENCAISSÉ : il
+ *  devient la stufe 2, et la stufe 1 reçoit enfin son vrai contenu.
+ * ---------------------------------------------------------- */
+export function erloesStufenJeBaustelle({ zeile = null, forderungen = [], erbracht = [] } = {}) {
+  const z = zeile || {};
+  const name = clean(z.baustelle);
+  const eingPosten = [betragPosten({
+    wert: z.erloes == null || z.erloes === "" ? null : +z.erloes,
+    art: "rentabilitaet", id: name || null, quelle: "geld.erloes",
+    label: "Zugeordnete Zahlungseingänge",
+    grund: z.erloes == null ? "kein Erlös zugeordnet" : "" })];
+  const fordPosten = (Array.isArray(forderungen) ? forderungen : [])
+    .filter((f) => f && clean(f.baustelle).toLowerCase() === name.toLowerCase())
+    .map((f) => betragPosten({ wert: f.offen == null || f.offen === "" ? null : +f.offen,
+      art: "rechnung", id: clean(f.nr) || null, quelle: "rechnungsregister",
+      label: `${clean(f.nr) || "Rechnung"} offen`,
+      grund: f.offen == null ? "Offener Betrag unbekannt" : "" }));
+  // Stufe 3 — ce qui est fait et pas encore facturé. Sans liste fournie, on
+  // n'INVENTE pas : quand la ligne dit elle-même qu'aucun Erlös n'existe en
+  // face de ses coûts (`erloesFehlt`), on pose UN état « facture en attente »
+  // au montant inconnu. C'est un état, pas un zéro, et surtout pas une
+  // estimation fabriquée à partir des coûts.
+  const erbPosten = (Array.isArray(erbracht) ? erbracht : [])
+    .filter((e) => e && (!clean(e.baustelle) || clean(e.baustelle).toLowerCase() === name.toLowerCase()))
+    .map((e) => betragPosten({ zustand: "rechnung_offen",
+      schaetzwert: e.betrag == null || e.betrag === "" ? null : +e.betrag,
+      art: clean(e.lnId) ? "ln" : (clean(e.schichtId) ? "schicht" : "ln"),
+      id: clean(e.id) || clean(e.lnId) || clean(e.schichtId) || null,
+      label: clean(e.label) || "Leistung", quelle: clean(e.quelle) || "ln" }));
+  if (!erbPosten.length && z.erloesFehlt)
+    erbPosten.push(betragPosten({ zustand: "rechnung_offen", art: "baustelle",
+      id: name || null, quelle: "rentabilitaet",
+      label: "Leistung erbracht, keine Rechnung zugeordnet",
+      grund: "Rechnung ausstehend — Betrag unbekannt" }));
+  return {
+    fakturiert: betragSumme([...eingPosten, ...fordPosten], { titel: "Erlöse fakturiert",
+      formel: "zugeordnete Zahlungseingänge + offene Forderungen dieser Baustelle" }),
+    eingegangen: betragSumme(eingPosten, { titel: "Erlöse eingegangen",
+      formel: "was der Geld-Motor dieser Baustelle an Zahlungseingängen zugeordnet hat" }),
+    erbrachtOffen: betragSumme(erbPosten, { titel: "Erbracht, noch nicht fakturiert",
+      formel: "Leistungen ohne zugeordnete Rechnung — Schätzung, kein Erlös" }),
+    forderung: betragSumme(fordPosten, { titel: "Offene Forderungen",
+      formel: "Summe der offenen Beträge im Rechnungsregister" }),
+  };
+}
+
+/* ------------------------------------------------------------
+ *  ⑬ LES LACUNES D'UNE LIGNE, NOMMÉES — l'entrée de la complétude.
+ *  L'écran ne décide pas de ce qui manque : il relit ce que les trois
+ *  niveaux et la ligne disent déjà. Sans cette fonction, chaque surface
+ *  fabriquerait sa propre liste, et deux écrans donneraient deux verdicts
+ *  sur le même chantier.
+ * ---------------------------------------------------------- */
+export function lueckenJeBaustelle({ zeile = null, stufen = null, vergleich = null } = {}) {
+  const z = zeile || {};
+  const out = [];
+  const s = stufen || erloesStufenJeBaustelle({ zeile: z });
+  if (s.erbrachtOffen.teile.length)
+    out.push({ art: "rechnung_fehlt", ref: clean(z.baustelle) || null,
+      text: `${s.erbrachtOffen.teile.length}× Leistung ohne Rechnung` });
+  for (const p of s.fakturiert.unbekannt)
+    out.push({ art: "betrag_unbekannt", ref: p.id,
+      text: `${p.label || p.id || "Position"}: ${p.grund || "Betrag unbekannt"}` });
+  if (+z.pauschalUmlage > 0 && +z.kosten > 0 && +z.pauschalUmlage >= 0.15 * +z.kosten)
+    out.push({ art: "nicht_zugeordnet", ref: clean(z.baustelle) || null,
+      text: `${euro(z.pauschalUmlage)} Kosten sind nur pauschal umgelegt, nicht direkt zugeordnet` });
+  if (vergleich && vergleich.vergleichbar === false)
+    out.push({ art: "regel_fehlt", ref: null,
+      text: `Kein belastbarer Vergleich: ${vergleich.grund}` });
   return out;
 }

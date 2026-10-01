@@ -1,0 +1,1123 @@
+// ============================================================
+//  30.09.2026 · P5 (clause 232, point F7) — LA SECONDE SOURCE S'ÉTEND.
+//
+//  Le registre des 191 pages est bâti sur le jumeau HTML du 05.09 : ses 469
+//  blocs sont figés, et aucun écran né après ne peut y entrer. Z4 a posé la
+//  seconde source le 29.09 (`src/diagnose/schirme-nach-abbildung.json`) avec
+//  deux écrans. Les phases P, C bis et S en ont livré douze de plus.
+//
+//  POURQUOI UN GÉNÉRATEUR ET PAS UNE SAISIE. Les ancres et les recettes
+//  existent déjà, DÉCLARÉES et mesurées dans le dépôt :
+//    · `src/modules/phasec/anker.js` — les 101 ancres et les sept recettes
+//      des écrans de la phase C, que le banc de P2 croise dans trois sens ;
+//    · `src/modules/einsatzsteuerung/nachweisAnker.js` — les ancres fixes du
+//      panneau documentaire de S1.
+//  Les recopier à la main en ferait une SECONDE vérité, qui diverge au
+//  premier renommage. Ce script les LIT et écrit le registre ; ce qu'il
+//  ajoute de sa main, ce sont les portes (par où l'on ouvre) et les écrans
+//  que ces deux fichiers ne portent pas.
+//
+//  IL NE JUGE RIEN. Le banc `src/__tests__/schirme-nach-abbildung.test.js`
+//  reste seul juge : il vérifie que CHAQUE ancre citée est vraiment posée
+//  dans le fichier qu'elle nomme, et il porte son témoin positif.
+//
+//  Usage : node scripts/v10/register-schirme-p5.mjs
+// ============================================================
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { PHASEC_SCHIRME_ANKER } from "../../src/modules/phasec/anker.js";
+import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker.js";
+// 01.10.2026 · S1 (Wortlaut 274) — les ancres de la lecture « Deckung » viennent
+// de LEUR source, comme les deux listes au-dessus. Une troisième copie ici
+// divergerait au premier renommage.
+import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const RACINE = join(ICI, "..", "..");
+const ZIEL = join(RACINE, "src", "diagnose", "schirme-nach-abbildung.json");
+
+const PHASEC = "src/modules/phasec/PhaseCSchirme.jsx";
+
+/** Les portes, par écran de la phase C : par où on l'ouvre, et ce que l'hôte
+ *  pose pour qu'une recette sache qu'il s'est ouvert. */
+const TUEREN = {
+  Akte: [{
+    weg: "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details » > « Akte »",
+    sicht: "plan", wirt: PHASEC, anker: ["phasec.voile", "phasec.panel"],
+  }],
+  "Dokument-Ansicht": [{
+    weg: "Akte > un document, ou DATEN > Datencenter > un document",
+    sicht: "datencenter", wirt: PHASEC, anker: ["phasec.voile", "phasec.panel"],
+  }],
+  "Baustellen-Checkliste": [{
+    weg: "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
+    sicht: "plan", wirt: PHASEC, anker: ["phasec.anr-wahl", "phasec.anr-waehlen"],
+  }],
+  "Kontrolle vorbereiten": [{
+    weg: "Akte > « Kontrolle vorbereiten », ou Schicht-Detail > « Baustellenkontrolle »",
+    sicht: "plan", wirt: PHASEC, anker: ["phasec.leer", "phasec.leer-schliessen"],
+  }],
+  "LNW-Vorbereitung (onglet)": [{
+    weg: "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung »",
+    sicht: "ln", wirt: "src/modules/ln/components/LnManagementView.jsx",
+    anker: ["ln.lnw-vorbereitung"],
+  }],
+  "Kunden (onglet des Stammdaten)": [{
+    weg: "VERWALTUNG > Stammdaten > section « KUNDEN — LNW-TYP, ROLLENCODES, PERIODIZITÄT »",
+    sicht: "stamm", wirt: "src/legacy/App.jsx", anker: ["stammdaten.kunden"],
+  }],
+};
+
+const PROFILE = {
+  Akte: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "chefin", "master"],
+  "Dokument-Ansicht": ["einsatzleiter", "lnb", "verwaltung", "chefin", "master"],
+  "Baustellen-Checkliste": ["einsatzleiter", "teamleiter", "lnb", "chefin", "master"],
+  "Kontrolle vorbereiten": ["mitarbeiter", "einsatzleiter", "teamleiter", "lnb",
+    "verwaltung", "lohn", "material", "fuhrpark", "kraftstoff", "unterkunft",
+    "fahrgemeinschaft", "statistiker", "projektmanager", "chefin", "master"],
+  "LNW-Vorbereitung (onglet)": ["lnb", "verwaltung", "chefin", "master"],
+  "Kunden (onglet des Stammdaten)": ["verwaltung", "chefin", "master"],
+};
+
+/**
+ *  30.09.2026 · Wortlaut 258, 260 et 263 — LES ANCRES QUE `anker.js` NE PORTE
+ *  PAS, ET POURQUOI ELLES ENTRENT ICI.
+ *
+ *  `src/modules/phasec/anker.js` est le registre du banc P2, et ce banc juge
+ *  par un RENDU STATIQUE des passes de la phase C : une ancre qu'il déclare
+ *  doit être peinte par ce rendu (ou nommée derrière le geste qui la dévoile).
+ *  Trois vagues ont depuis posé des prises que ce rendu n'atteint pas, parce
+ *  qu'elles dépendent de ce que l'HÔTE câble et de CE QUE PORTE le document :
+ *  l'aperçu du vrai PDF (258), le pad de signature par zone (260) et le retour
+ *  du LN signé au Leistungsnachweis-Manager (263 ⑥). Les déclarer dans
+ *  `anker.js` sans geste qui les dévoile rendrait le banc P2 rouge sur une
+ *  vérité — et lui inventer un `durch` serait un mensonge.
+ *
+ *  ELLES EXISTENT POURTANT, EN CLAIR, dans le fichier de leur écran, et c'est
+ *  exactement la force que CETTE seconde source demande et vérifie. Les
+ *  laisser dehors ferait un registre plus court que l'écran : une recette qui
+ *  vise « dokument.zurueck-an-manager » le lirait comme une ancre inconnue.
+ *  Le premier registre n'est pas affaibli — il n'est pas touché ; le second
+ *  s'étend.
+ *
+ *  `dokument.bearbeiten` N'EST PAS DANS CETTE LISTE : c'est la PORTE de
+ *  l'écran `lnw-bearbeiten`, et « une ancre d'écran ne sert jamais aussi
+ *  d'ancre de porte ».
+ */
+const ZUSATZ_ANKER = {
+  "Dokument-Ansicht": [
+    // Wortlaut 258 — le vrai PDF, vu avant d'être téléchargé.
+    "dokument.pdf-ansehen", "dokument.pdf-ansicht",
+    "dokument.pdf-ansicht.herunterladen", "dokument.pdf-ansicht.schliessen",
+    // Wortlaut 260 — la signature d'une zone, sur l'appareil.
+    "dokument.unterschrift-oeffnen", "dokument.unterschrift-pad",
+    "dokument.unterschrift-speichern", "dokument.unterschrift-abbrechen",
+    // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
+    "dokument.zurueck-an-manager",
+    // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de
+    // confiance ». LES SEPT ANCRES DE CE PALIER NE SONT PAS ICI, et ce n'est
+    // pas un oubli. `src/modules/phasec/anker.js` les déclare déjà (l. 185 à
+    // 192) avec leur type et leur phrase ; les répéter ici les faisait entrer
+    // DEUX FOIS au registre, et le contrôle « aucune ancre d'écran n'est citée
+    // deux fois » rougissait sur sept d'entre elles. Cette table ne porte que
+    // les ancres que la source primaire ignore.
+  ],
+};
+
+/** Les phrases de recette que les vagues 258, 260 et 263 ajoutent à un écran
+ *  déjà inscrit : une recette ne se joue que si elle vise une ancre, et les
+ *  ancres ci-dessus n'en avaient aucune. */
+const ZUSATZ_REZEPT = {
+  "Dokument-Ansicht": [
+    "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
+    "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
+    "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
+    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
+    // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
+    // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
+    "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
+    "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5).",
+    "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4).",
+    "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4).",
+    "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5).",
+  ],
+};
+
+const ID = {
+  Akte: "akte",
+  "Dokument-Ansicht": "dokument-ansicht",
+  "Baustellen-Checkliste": "baustellen-checkliste",
+  "Kontrolle vorbereiten": "kontrolle-vorbereiten",
+  "LNW-Vorbereitung (onglet)": "lnw-vorbereitung",
+  "Kunden (onglet des Stammdaten)": "kunden",
+};
+
+/** Les phrases de recette qui ne NOMMENT aucune ancre. Elles disent une règle
+ *  vraie (« un champ vide affiche zu ergänzen »), mais une recette qui ne vise
+ *  rien ne se joue pas : le joueur ne saurait pas où regarder. On nomme donc
+ *  la zone dont la phrase parle — on ne la devine pas, on l'écrit. */
+const ZIELANKER = {
+  "kunden-r4": "kunden.fiche",
+};
+
+/** Une recette du registre, à partir des phrases que l'agent a livrées : le
+ *  geste ET ce qui doit se lire vivent dans la même phrase, on les range dans
+ *  les deux moitiés que le banc exige. */
+const rezeptVon = (id, phrases) => phrases.map((p, i) => {
+  const rid = `${id}-r${i + 1}`;
+  const ziel = ZIELANKER[rid];
+  const satz = ziel ? `Dans ${ziel} : ${p}` : p;
+  return {
+    id: rid,
+    titel: satz.split(/\s[:—]\s/)[0].slice(0, 90),
+    gesten: [satz],
+    lesen: [satz],
+  };
+});
+
+/** Ce que la table ajoute pour CET écran, ou rien. Une clé absente est un
+ *  fait ; une clé mal orthographiée reste une liste vide, et le banc du
+ *  registre le dit alors par l'ancre qu'il ne retrouve pas. */
+const plus = (tabelle, schirm) =>
+  (Object.prototype.hasOwnProperty.call(tabelle, schirm) ? tabelle[schirm] : []);
+
+const schirme = [];
+for (const s of PHASEC_SCHIRME_ANKER) {
+  if (!TUEREN[s.schirm]) continue;          // l'hôte lui-même n'est pas un écran
+  const id = ID[s.schirm];
+  schirme.push({
+    id,
+    titel: s.schirm,
+    geboren: "2026-09-29",
+    klausel: "219 (concept, section 5), 228 (le rendu est une exigence), 232 (ancres et recette)",
+    phase: "C · C5 (les écrans), P2 (les ancres), P5 (l'intégration)",
+    datei: s.datei,
+    profile: PROFILE[s.schirm],
+    tueren: TUEREN[s.schirm],
+    // TOUTES les ancres déclarées, y compris celles d'une ligne répétée et
+    // celles qui ne paraissent qu'après un geste : toutes sont écrites EN
+    // CLAIR dans le fichier de l'écran, et c'est ce que le banc vérifie. En
+    // garder une partie ferait un registre plus court que la réalité, donc
+    // une recette qui vise une ancre « inconnue » alors qu'elle existe.
+    // Les deux tables ci-dessus sont écrites À LA MAIN dans ce fichier : une
+    // clé absente veut dire « cet écran n'a rien en plus », un fait connu et
+    // non une mesure manquante. On le dit par `hasOwnProperty` plutôt que par
+    // un `|| []`, qui, lui, avalerait aussi une faute de frappe.
+    anker: [...s.eintraege.map((e) => e.anker), ...plus(ZUSATZ_ANKER, s.schirm)],
+    ankerGabarit: [],
+    rezepte: rezeptVon(id, [...s.rezept, ...plus(ZUSATZ_REZEPT, s.schirm)]),
+  });
+}
+
+// ------------------------------------------------------------
+//  Les trois écrans que `anker.js` ne porte pas : ils viennent des lots P1
+//  (le rendu premium) et S1 (le panneau documentaire).
+// ------------------------------------------------------------
+const P1_IMPORT = [
+  "import-vorschau", "import-vorschau.kopf", "import-vorschau.summe",
+  "import-vorschau.unbekannt", "import-vorschau.doppelt", "import-vorschau.fuss",
+  "import-vorschau.laedt", "import-vorschau.ungelesen", "import-vorschau.leer",
+  "import-vorschau.fuss.bestaetigen", "import-vorschau.fuss.abbrechen",
+];
+const P1_SD = [
+  "schicht-detail", "schicht-detail.kopf", "schicht-detail.phasec",
+  "schicht-detail.badges", "schicht-detail.kontakte", "schicht-detail.hinweise",
+  "schicht-detail.eigentum", "schicht-detail.einweisung", "schicht-detail.arbeit",
+  "schicht-detail.bemerkungen", "schicht-detail.kopf.schliessen",
+  "schicht-detail.phasec.checkliste", "schicht-detail.phasec.kontrolle",
+  // `sd-nachweis` N'EST PAS ici : c'est la PORTE du panneau documentaire,
+  // déclarée comme telle sur l'écran `nachweis-panel`. Une ancre dit une
+  // chose ou l'autre, jamais les deux (banc : « une ancre d'écran ne sert
+  // jamais aussi d'ancre de porte »).
+];
+
+schirme.push({
+  id: "import-vorschau",
+  titel: "Import-Vorschau — les quatre états d'une lecture de classeur",
+  geboren: "2026-09-29",
+  klausel: "223 (l'import dépose), 228 (le rendu), 232 (ancres et recette)",
+  phase: "B4 (l'écran), P1 (le rendu et les quatre états), P5 (l'intégration)",
+  datei: "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+  profile: ["einsatzleiter", "teamleiter", "chefin", "master"],
+  tueren: [{
+    weg: "PLANUNG > Wochenplan > « Excel laden » > un classeur à la grammaire de la Dispo",
+    sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["plan.import-vorschau"],
+  }],
+  anker: P1_IMPORT,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "iv-r1",
+      titel: "Les quatre états, un par écran",
+      gesten: ["Ouvrir import-vorschau avec fehler rempli, puis laedt, puis ergebnis nul, puis ergebnis vide."],
+      lesen: ["import-vorschau.fehler SEUL, puis import-vorschau.laedt, puis import-vorschau.ungelesen, puis import-vorschau.leer ; aucune des trois premières ne prononce « enthalten keine einzige Zelle »."],
+    },
+    {
+      id: "iv-r2",
+      titel: "La porte refuse et dit pourquoi",
+      gesten: ["Dans les trois premiers états, viser import-vorschau.fuss.bestaetigen."],
+      lesen: ["import-vorschau.fuss.bestaetigen est désactivé et son title porte le MÊME motif que import-vorschau.fuss.warnung."],
+    },
+    {
+      id: "iv-r3",
+      titel: "Les comptes s'alignent à droite",
+      gesten: ["Lire import-vorschau.summe après une lecture réussie."],
+      lesen: ["import-vorschau.summe rend quatre colonnes de nombres à droite en chiffres tabulaires, première colonne à gauche, ligne de total en gras."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "schicht-detail",
+  titel: "Schicht-Detail — le panneau plein d'une cellule du Wochenplan",
+  geboren: "2026-09-29",
+  klausel: "219 (update 2), 228 (le rendu), 231 (la source de tous les documents), 232",
+  phase: "B4 (l'écran), P1 (le rendu et les ancres), S1 (le Nachweis), P5 (l'intégration)",
+  datei: "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "chefin", "master"],
+  tueren: [{
+    weg: "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
+    sicht: "plan", wirt: "src/legacy/App.jsx",
+    anker: ["plan.schicht-detail", "wochenplan.zelle.zusatz.detail"],
+  }],
+  anker: P1_SD,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "sd-r1",
+      titel: "Ouvrir le panneau depuis une cellule",
+      gesten: ["Cliquer wochenplan.zelle.zusatz.detail sur une cellule du Wochenplan."],
+      lesen: ["schicht-detail.kopf porte le jour et le nom du Kasten ; schicht-detail.badges montre une pastille par famille renseignée ; sous 430 px la section porte « sd sd-telefon » et aucun défilement horizontal n'apparaît."],
+    },
+    {
+      id: "sd-r2",
+      titel: "Une consigne critique porte sa pastille",
+      gesten: ["Cliquer schicht-detail.hinweise.neu.kritisch, saisir un texte, cliquer schicht-detail.hinweise.hinzufuegen."],
+      lesen: ["La ligne porte la pastille rouge « Kritisch » ; sans texte le bouton est désactivé et son title dit « Ein Hinweis braucht einen Text. »"],
+    },
+    {
+      id: "sd-r3",
+      titel: "Sans chantier, les deux portes de la phase C refusent ET disent pourquoi",
+      gesten: ["Ouvrir le panneau d'un Kasten sans Baustelle, viser schicht-detail.phasec.checkliste et schicht-detail.phasec.kontrolle."],
+      lesen: ["Les deux sont désactivés et leur title dit « Ohne Baustelle lässt sich der Schirm nicht öffnen. »"],
+    },
+    {
+      id: "sd-r4",
+      titel: "Le panneau documentaire paraît quand il est câblé",
+      gesten: ["Ouvrir schicht-detail d'un Kasten dont le jour porte au moins une personne."],
+      lesen: ["La section « Nachweis dieser Schicht » existe sous schicht-detail.arbeit ; sans personne elle n'existe pas du tout — un panneau à moitié câblé annoncerait « rien à remplir »."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "nachweis-panel",
+  titel: "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents)",
+  geboren: "2026-09-29",
+  klausel: "230 (les trois manuels), 231 (le Schicht-Detail est la source), 232",
+  phase: "S · S1 (le modèle et l'écran), L1 (le moteur), P5 (les deux portes d'écriture)",
+  datei: "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "chefin", "master"],
+  tueren: [{
+    weg: "Schicht-Detail > section « Nachweis dieser Schicht »",
+    sicht: "plan", wirt: "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+    anker: ["sd-nachweis"],
+  }],
+  anker: [...NACHWEIS_ANKER],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "nw-r1",
+      titel: "Le statut du matériel en séjour",
+      // 01.10.2026 · Wortlaut 293 : le matériel se planifie au Baustellenkasten,
+      // le panneau le LIT (`materialAusPlan`).
+      gesten: ["Dans le Baustellenkasten, planifier Sh2 ×2 sur les six jours du 15 au 20, puis ouvrir le Schicht-Detail du 17."],
+      lesen: ["nw-material-tbl porte la pastille « Vorhaltung » le 17 (« Aufbau » le 15, « Abbau » le 20) ; nw-vorschau-bemerkung porte « 2 x Sh2, Vorhaltung »."],
+    },
+    {
+      id: "nw-r2",
+      titel: "La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
+      gesten: ["Dans le Baustellenkasten, poser la Vorlage InfraGO (kasten-auftrag) et planifier Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
+      lesen: ["nw-vorschau-tbl porte les en-têtes « GSM-R | EG | Sh2 » et rien d'autre ; nw-vorschau-bemerkung porte « 2 x Sh2, 2 x EG, 1 x FA 350 m, Vorhaltung » sans GSM-R ; aucune section ne montre « Bündelmaßnahme »."],
+    },
+    {
+      id: "nw-r3",
+      titel: "Rien ne se ressaisit : le panneau lit le Kasten",
+      gesten: ["Ouvrir nw sur un Kasten dont le plan porte du matériel, un Kunde et une A-Nummer."],
+      lesen: ["nw-kasten montre le Kunde, la Vorlage et les numéros sans champ de saisie ; chaque ligne de nw-material-tbl dit « aus dem Plan » et n'a pas de ✕ ; aucun formulaire de matériel n'existe dans le panneau."],
+    },
+    {
+      id: "nw-r4",
+      titel: "Ce qui manque ne se tait pas",
+      gesten: ["Ouvrir nw sur un Kasten sans Vorlage, sans Kunde et sans période de matériel."],
+      lesen: ["nw-vorschau-hinweis liste les manques avec leur phrase ; la colonne « Pause » dit « nicht gemessen » et non « 0 » ; chaque champ vide dit « zu ergänzen » et jamais un tiret."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
+//  Les trois zones livrées DANS `src/legacy/App.jsx` : elles n'ont pas de
+//  fichier à elles, et elles le disent en écrivant le même fichier des deux
+//  côtés (voir le banc, « un écran peut vivre dans son propre hôte »).
+// ------------------------------------------------------------
+schirme.push({
+  id: "wochenplan-zelle-zusatz",
+  titel: "Wochenplan — la bande du Zusatz d'une cellule",
+  geboren: "2026-09-30",
+  klausel: "219 (update 2), 228 (le rendu), 232 (ancres et recette)",
+  phase: "P · P1 (les règles), P5 (les ancres et le retrait du style en ligne)",
+  datei: "src/legacy/App.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "chefin", "master"],
+  tueren: [{
+    weg: "PLANUNG > Wochenplan > une cellule de jour",
+    sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["wochenplan.zelle.zusatz"],
+  }],
+  anker: ["wochenplan.zelle.zusatz.leer"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "wp-r1",
+    titel: "La bande se replie au pouce et le lien descend",
+    gesten: ["À 375 px, lire wochenplan.zelle.zusatz sur une cellule renseignée, puis sur une cellule vide."],
+    lesen: ["La bande porte six pastilles au plus (data-badge) et le lien wochenplan.zelle.zusatz.detail prend toute la largeur avec au moins 44 px ; sur une cellule vide, wochenplan.zelle.zusatz.leer prend sa ligne et dit ce qui reste ouvert."],
+  }],
+});
+
+schirme.push({
+  id: "wochenplan-material",
+  titel: "Wochenplan — la table de Material d'un jour",
+  geboren: "2026-09-30",
+  klausel: "220 (update 15), 228 (le rendu), 232",
+  phase: "P · P1 (la mesure), P5 (les classes num et les ancres)",
+  datei: "src/legacy/App.jsx",
+  profile: ["einsatzleiter", "teamleiter", "material", "chefin", "master"],
+  tueren: [{
+    weg: "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
+    sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["wochenplan.material"],
+  }],
+  anker: ["wochenplan.material.zeile", "wochenplan.material.name",
+    "wochenplan.material.menge", "wochenplan.material.einheit", "wochenplan.material.box",
+    "wochenplan.material.status", "wochenplan.material.standort",
+    "wochenplan.material.loeschen", "wochenplan.material.hinzufuegen"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "ma-r1",
+    titel: "Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE",
+    gesten: ["Poser une ligne de matériel qui n'est pas un ATWS dans wochenplan.material, puis un ATWS."],
+    lesen: ["Les en-têtes Menge, Einheit et Box et leurs cellules sont à droite en chiffres tabulaires ; wochenplan.material.box n'existe pas hors ATWS — jamais un zéro grisé."],
+  }],
+});
+
+schirme.push({
+  id: "stammdaten-kombinationen",
+  titel: "Stammdaten — les Kombinationen (un code propre pour une paire)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 1), 223, 228 (le rendu), 232",
+  phase: "P · P1 (la mesure), P5 (la colonne num et les ancres)",
+  datei: "src/legacy/App.jsx",
+  profile: ["verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
+    sicht: "stamm", wirt: "src/legacy/App.jsx", anker: ["stammdaten.kombinationen"],
+  }],
+  anker: ["stammdaten.kombinationen.zeile", "stammdaten.kombinationen.code",
+    "stammdaten.kombinationen.kuerzel", "stammdaten.kombinationen.erste",
+    "stammdaten.kombinationen.zweite", "stammdaten.kombinationen.aktiv",
+    "stammdaten.kombinationen.gueltigab", "stammdaten.kombinationen.verdikt",
+    "stammdaten.kombinationen.entfernen", "stammdaten.kombinationen.hinzufuegen"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "ko-r1",
+    titel: "Le code s'aligne à droite, et une collision se lit dans sa pastille",
+    gesten: ["Dans stammdaten.kombinationen, saisir un code déjà tenu par une fonction maison."],
+    lesen: ["stammdaten.kombinationen.code est aligné à droite en chiffres tabulaires ; stammdaten.kombinationen.verdikt porte une pastille rouge avec le motif en toutes lettres, et la fonction existante n'est pas touchée."],
+  }],
+});
+
+// ============================================================
+//  30.09.2026 · P5 (clause 232, F7) — LES QUATRE ÉCRANS DE LA PHASE D.
+//
+//  D5 les a livrés le 30.09 avec leurs ancres et leurs recettes, et son
+//  rapport dit ce qu'il n'a pas fait : « LE REGISTRE DES 191 PAGES N'EST PAS
+//  ÉCRIT … c'est un geste à faire d'un seul mouvement, et pas au milieu d'une
+//  intégration ». C'est ce mouvement-ci.
+//
+//  CE QUI MANQUAIT POUR LES INSCRIRE : une PORTE avec une ancre. Les quatre
+//  écrans avaient leurs ancres à l'intérieur ; l'endroit d'où on les ouvre
+//  n'en avait aucune, et le registre refuse une porte que nulle recette ne
+//  peut viser. Quatre attributs ont été posés pour cela, un par porte —
+//  `menue-oeffnen`, `mobbar-platz`, `ma-tabbar`, `gf-bericht-leser` — et
+//  aucun ne change une structure ni un style.
+//
+//  DEUX ÉCRANS NÉS APRÈS L'ABBILDUNG N'Y SONT PAS, ET C'EST MESURÉ :
+//    · « Entscheidungen » (la file unique) est rendue par le Zahlen-Cockpit
+//      sous l'ancre `chefin-digest`, que le document du 05.09 porte DÉJÀ
+//      parmi ses 469 : l'inscrire ici compterait deux fois la même fonction.
+//    · l'Aufgabe-Panel est monté par `AufgabeSchirm`, un composant qui n'est
+//      qu'un passage — il n'a aucun élément à lui pour porter l'ancre de sa
+//      porte. Lui en donner un voudrait dire encadrer l'écran d'un autre, et
+//      cette hauteur-là ne se mesure pas sans navigateur.
+// ============================================================
+schirme.push({
+  id: "menue",
+  titel: "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file",
+  geboren: "2026-09-30",
+  klausel: "219 (section 4A, règles ① à ⑥), 228 (le rendu), 232 (ancres et recette)",
+  phase: "D · D5 (l'intégration des menus 4A), P3 (la coque), P5 (la porte)",
+  datei: "src/legacy/App.jsx",
+  profile: ["mitarbeiter", "einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > le bouton ☰ de la barre du haut",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["menue-oeffnen"],
+  }],
+  anker: ["menue-ordnung", "menue-ordnung-schalter"],
+  ankerGabarit: [
+    { praefix: "menue-gruppe-", beispiel: "menue-gruppe-PLANUNG", was: "le groupe entier, un par titre du menu ; il porte aussi data-gruppe" },
+    { praefix: "menue-gruppe-kopf-", beispiel: "menue-gruppe-kopf-PLANUNG", was: "le titre du groupe, le geste qui l'ouvre et le referme" },
+    { praefix: "menue-gruppe-pin-", beispiel: "menue-gruppe-pin-PLANUNG", was: "le cadenas du repli VOULU, celui qui survit au rechargement" },
+    { praefix: "menue-gruppe-b-", beispiel: "menue-gruppe-b-PLANUNG", was: "le corps du groupe, visé par aria-controls du titre" },
+    { praefix: "menue-eintrag-", beispiel: "menue-eintrag-plan", was: "une entrée du menu, une par vue ; elle porte aussi data-view" },
+  ],
+  rezepte: [
+    {
+      id: "menue-r1",
+      titel: "Le repli VOULU survit au rechargement, et il n'est pas un accordéon",
+      gesten: ["Ouvrir menue-oeffnen, cliquer menue-gruppe-pin-PLANUNG, recharger la page, puis ouvrir un SECOND groupe par son menue-gruppe-kopf-…"],
+      lesen: ["Après le rechargement menue-gruppe-PLANUNG est TOUJOURS replié (▸) et aria-pressed du cadenas vaut true ; ouvrir un second groupe ne referme pas le premier."],
+    },
+    {
+      id: "menue-r2",
+      titel: "Un chiffre non mesuré se lit « — », jamais zéro",
+      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler le compteur du groupe."],
+      lesen: ["Le compteur porte un tiret gris et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
+    },
+    {
+      id: "menue-r3",
+      titel: "L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré",
+      gesten: ["Au pied du tiroir, basculer menue-ordnung-schalter dans les deux sens."],
+      lesen: ["Éteint, les groupes reprennent l'ordre du code ; allumé sans journal lu, menue-ordnung porte le mot « nicht gemessen » et l'ordre ne bouge pas."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "mobbar",
+  titel: "La barre mobile — quatre entrées et « Mehr », sous 430 px",
+  geboren: "2026-09-30",
+  klausel: "219 (section 4A, règle ⑤), 228 (le rendu au pouce), 232",
+  phase: "D · D5 (l'intégration), P3 (la règle des quatre), P5 (la porte)",
+  datei: "src/legacy/App.jsx",
+  profile: ["mitarbeiter", "einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran, fenêtre réduite sous 430 px",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["mobbar-platz"],
+  }],
+  anker: ["mobbar", "mobbar-mehr"],
+  ankerGabarit: [
+    { praefix: "mobbar-", beispiel: "mobbar-plan", was: "une entrée de la barre, une par vue retenue ; elle porte aussi data-view" },
+  ],
+  rezepte: [
+    {
+      id: "mobbar-r1",
+      titel: "Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
+      gesten: ["Réduire à 375 px, lire mobbar et mobbar-platz, puis élargir à 1280 px."],
+      lesen: ["À 375 px mobbar est collée en bas avec cinq boutons et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
+    },
+    {
+      id: "mobbar-r2",
+      titel: "L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir",
+      gesten: ["À 375 px sur l'écran « Plan », lire l'entrée de la barre qui lui correspond, puis toucher mobbar-mehr."],
+      lesen: ["L'entrée porte aria-current=\"page\" et la classe « on » ; mobbar-mehr ouvre le tiroir complet."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "sakra-mappe",
+  titel: "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",
+  geboren: "2026-09-30",
+  klausel: "219 (section 5, écran 16), 228 (le rendu), 232",
+  phase: "D · D5 (l'écran et ses ancres), P5 (la porte)",
+  datei: "src/components/SakraMappe.jsx",
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Vue Mitarbeiter > onglet « Heute »",
+    sicht: "ma", wirt: "src/legacy/App.jsx", anker: ["ma-tabbar"],
+  }],
+  anker: [
+    "sakra-mappe", "sakra-mappe-kopf", "sakra-mappe-datum", "sakra-mappe-frei",
+    "sakra-mappe-schicht", "sakra-mappe-schicht-kopf", "sakra-mappe-zeit",
+    "sakra-mappe-fakten", "sakra-mappe-treffpunkt", "sakra-mappe-funktion",
+    "sakra-mappe-kunde", "sakra-mappe-anr", "sakra-mappe-kontakt",
+    "sakra-mappe-kontakte-leer", "sakra-mappe-hinweis", "sakra-mappe-hinweise-leer",
+    "sakra-mappe-eigentum-feld", "sakra-mappe-einweisung-stand",
+    "sakra-mappe-einweisung-leer", "sakra-mappe-checkliste-punkt",
+    "sakra-mappe-nachweis-stand", "sakra-mappe-nachweis-oeffnen",
+    // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤) — LA SECTION « DOKUMENTE ».
+    // La SA, la Sakra ouvre depuis sa Mappe le document qui la concerne et
+    // signe sa zone. Les cinq prises sont écrites en clair dans l'écran.
+    "sakra-mappe-dokumente", "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen", "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
+    "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
+    "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
+    "sakra-mappe-stumm-zeile",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "sm-r1",
+      titel: "Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »",
+      gesten: ["Ouvrir ma-tabbar > « Heute » en profil Mitarbeiter, un jour où une vacation est planifiée, dont le point de rendez-vous n'est pas renseigné."],
+      lesen: ["sakra-mappe-schicht-kopf nomme le chantier, sakra-mappe-zeit l'heure, sakra-mappe-funktion la fonction, sakra-mappe-kunde le client et sakra-mappe-anr le n° A ; sakra-mappe-treffpunkt porte « nicht angegeben », jamais un tiret."],
+    },
+    {
+      id: "sm-r2",
+      titel: "Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »",
+      gesten: ["Sur la même carte, lire la section Checkliste et le pied de la carte."],
+      lesen: ["sakra-mappe-checkliste-punkt n'affirme aucune liste vide ; chaque section muette porte sa puce dans sakra-mappe-stumm-zeile, avec son data-abschnitt."],
+    },
+    {
+      id: "sm-r3",
+      titel: "Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
+      gesten: ["Ouvrir « Heute » un jour sans vacation, puis avec un plan que l'écran n'a pas lu."],
+      lesen: ["Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."],
+    },
+    {
+      id: "sm-r4",
+      titel: "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+      gesten: ["Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."],
+      lesen: ["sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "bericht-leser",
+  titel: "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches",
+  geboren: "2026-09-29",
+  klausel: "219 (section 5, les rapports), 228 (le rendu), 232",
+  phase: "D · D3 (le lecteur unique), D5 (l'intégration), P5 (la porte)",
+  datei: "src/modules/koordination/components/BerichtLeser.jsx",
+  profile: ["teamleiter", "chefin", "master"],
+  tueren: [{
+    weg: "GESCHÄFTSFÜHRUNG > Berichte (ou Zahlen-Cockpit) > un rapport de la liste",
+    sicht: "berichte", wirt: "src/modules/koordination/components/GfCockpit.jsx",
+    anker: ["gf-bericht-leser"],
+  }],
+  anker: [
+    "bericht-leser", "bericht-leser-kopf", "bericht-leser-status",
+    "bericht-leser-fakten", "bericht-leser-schicht", "bericht-leser-baustelle",
+    "bericht-leser-kennzahlen", "bericht-leser-text", "bericht-leser-leer",
+    "bericht-leser-anlagen", "bericht-leser-anlage", "bericht-leser-anlage-neu",
+    "bericht-leser-anlage-waehlen", "bericht-leser-anlage-senden",
+    "bericht-leser-anlage-verwerfen", "bericht-leser-anlage-entfernen",
+    "bericht-leser-anlage-entwurf", "bericht-leser-anlage-nachgereicht",
+    "bericht-leser-aufgabe", "bericht-leser-aufgabe-neu", "bericht-leser-aufgabe-wahl",
+    "bericht-leser-aufgabe-zeile", "bericht-leser-aufgabe-verweis",
+    "bericht-leser-aufgabe-unbekannt", "bericht-leser-befehle",
+    "bericht-leser-gelesen", "bericht-leser-accuse", "bericht-leser-bearbeitet",
+    "bericht-leser-fehler", "bericht-leser-schliessen", "bericht-leser-breite",
+  ],
+  ankerGabarit: [
+    { praefix: "bericht-leser-status-", beispiel: "bericht-leser-status-gelesen", was: "le geste d'un état, un par état atteignable depuis celui du rapport" },
+  ],
+  rezepte: [
+    {
+      id: "bl-r1",
+      titel: "Le lecteur prend la page, et « Zurück » ne perd aucun filtre",
+      gesten: ["Depuis gf-bericht-leser, ouvrir un rapport, puis viser bericht-leser-schliessen."],
+      lesen: ["bericht-leser occupe la page ; au retour la liste porte les mêmes filtres et la même position qu'avant."],
+    },
+    {
+      id: "bl-r2",
+      titel: "Une pièce se joint, se relit et se retire — et l'état le dit",
+      gesten: ["Dans bericht-leser-anlagen, viser bericht-leser-anlage-neu, choisir un fichier par bericht-leser-anlage-waehlen, envoyer par bericht-leser-anlage-senden, puis retirer par bericht-leser-anlage-entfernen."],
+      lesen: ["Avant l'envoi la pièce porte bericht-leser-anlage-entwurf ; après, elle porte bericht-leser-anlage-nachgereicht avec sa date ; un refus s'écrit dans bericht-leser-fehler, jamais en silence."],
+    },
+    {
+      id: "bl-r3",
+      titel: "Une tâche née du rapport garde son lien, et un lien mort le DIT",
+      gesten: ["Viser bericht-leser-aufgabe-neu, puis ouvrir bericht-leser-aufgabe-verweis d'une tâche dont la référence n'existe plus."],
+      lesen: ["La tâche paraît en bericht-leser-aufgabe-zeile avec son titre ; une référence perdue rend bericht-leser-aufgabe-unbekannt avec son motif, jamais une ligne vide."],
+    },
+    {
+      id: "bl-r4",
+      titel: "« Gelesen » est un accusé, pas un état inventé",
+      gesten: ["Viser bericht-leser-gelesen sur un rapport jamais lu."],
+      lesen: ["bericht-leser-accuse nomme QUI a accusé réception et QUAND ; bericht-leser-status suit, et rien ne passe à « bearbeitet » sans que quelqu'un l'ait posé."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "wirtschaft",
+  titel: "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 9, Defizitanalyse/Wirtschaft), 228 (le rendu), 232",
+  phase: "E · E1 (l'écran et ses portes), intégrateur (la porte du menu, le mot « Wirtschaft »)",
+  datei: "src/modules/statistik/components/Wirtschaft.jsx",
+  profile: ["statistiker", "chefin", "master"],
+  tueren: [{
+    weg: "STATISTIK > « Wirtschaft » (la vue defizit, l'ancien onglet Defizit-Analyse reste en dessous)",
+    sicht: "defizit", wirt: "src/modules/statistik/components/StatistikBereich.jsx",
+    anker: ["statistik.wirtschaft"],
+  }],
+  anker: ["wirtschaft.aktionen", "wirtschaft.baustelle-wahl", "wirtschaft.befund", "wirtschaft.befund.abschliessen", "wirtschaft.befund.anlegen", "wirtschaft.befund.aufgabe", "wirtschaft.befund.aufgabe-id", "wirtschaft.befund.besitzer", "wirtschaft.befund.form", "wirtschaft.befund.frist", "wirtschaft.befund.nachher", "wirtschaft.befund.nachweis", "wirtschaft.befund.titel", "wirtschaft.befund.ursache", "wirtschaft.befund.wirkung", "wirtschaft.befunde", "wirtschaft.befunde.leer", "wirtschaft.befunde.liste", "wirtschaft.beitraege", "wirtschaft.beitraege.doppelt", "wirtschaft.beitraege.ungedeckt", "wirtschaft.beitrag", "wirtschaft.beitrag.vorschlagen", "wirtschaft.budget", "wirtschaft.budget.ergebnis", "wirtschaft.budget.kein", "wirtschaft.erloes", "wirtschaft.kopf", "wirtschaft.kosten", "wirtschaft.leer", "wirtschaft.luecke", "wirtschaft.luecken", "wirtschaft.reihen", "wirtschaft.reihen.achse", "wirtschaft.reihen.achse-wahl", "wirtschaft.reihen.ohne-datum", "wirtschaft.reihen.punkt", "wirtschaft.reihen.tabelle", "wirtschaft.schirm", "wirtschaft.simulator", "wirtschaft.simulator.abgelehnt", "wirtschaft.simulator.ergebnis", "wirtschaft.simulator.fahrten", "wirtschaft.simulator.hinweis", "wirtschaft.simulator.hotel", "wirtschaft.simulator.kosten-fahrt", "wirtschaft.simulator.naechte", "wirtschaft.simulator.preis-nacht", "wirtschaft.simulator.re-betrag", "wirtschaft.simulator.rechnen", "wirtschaft.simulator.rechnung", "wirtschaft.simulator.satz", "wirtschaft.simulator.satz-alt", "wirtschaft.simulator.satz-neu", "wirtschaft.simulator.schritt", "wirtschaft.simulator.stunden", "wirtschaft.ungelesen", "wirtschaft.urteil", "wirtschaft.vergleich", "wirtschaft.vergleich.ergebnis", "wirtschaft.vergleich.kein", "wirtschaft.vergleich.nenner", "wirtschaft.vergleich.nenner-wahl", "wirtschaft.vollstaendigkeit"],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "wi-r1",
+      titel: "La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »",
+      gesten: ["Ouvrir STATISTIK > Wirtschaft en profil statistiker sur la démo ; choisir dans wirtschaft.baustelle-wahl une Baustelle dont une facture manque."],
+      lesen: ["wirtschaft.vollstaendigkeit est rendu plus haut que wirtschaft.urteil ; wirtschaft.urteil porte data-urteil=\"defizit_vermutet\", jamais « defizit_bestaetigt » ; chaque wirtschaft.luecke porte sa nature (data-luecke-art) ; wirtschaft.erloes montre facturé, encaissé et réalisé non facturé séparément."],
+    },
+    {
+      id: "wi-r2",
+      titel: "« Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque",
+      gesten: ["Sur la même Baustelle, ouvrir wirtschaft.befund.form sans remplir titre, cause, effet, propriétaire ou délai ; puis poser une cause « bestätigt » sur un écart à la médiane."],
+      lesen: ["wirtschaft.befund.anlegen est désactivé ET porte son motif dans title ; une cause « bestätigt » posée sur une comparaison revient à « vermutet » (une corrélation n'est pas une cause) ; un Befund posé sonne chez son seul propriétaire et crée une seule tâche."],
+    },
+    {
+      id: "wi-r3",
+      titel: "Le simulateur calcule au bouton et n'écrit rien",
+      gesten: ["Renseigner wirtschaft.simulator.naechte, preis-nacht, fahrten et kosten-fahrt, puis wirtschaft.simulator.rechnen ; recommencer avec une entrée vide."],
+      lesen: ["wirtschaft.simulator.ergebnis dit la formule et le résultat ; aucun acte au Verlauf, aucune écriture au magasin ; avec une entrée manquante, wirtschaft.simulator.abgelehnt nomme ce qui manque au lieu de calculer avec un zéro."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "unterkunft-entscheidung",
+  titel: "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 13), 224 (les paramètres du logement), 228 (le rendu), 232",
+  phase: "F · F2 (l'écran, ses portes, la recette), intégrateur (l'ancre de la porte)",
+  datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+  profile: ["unterkunft", "einsatzleiter", "teamleiter", "fahrgemeinschaft", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-entscheidung"],
+  }],
+  anker: ["unterkunft-entscheidung", "unterkunft-entscheidung.fall", "unterkunft-entscheidung.fall.angebot.fix", "unterkunft-entscheidung.fall.angebot.haus", "unterkunft-entscheidung.fall.angebot.lokal", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.angebot.preis", "unterkunft-entscheidung.fall.angebot.quelle", "unterkunft-entscheidung.fall.angebot.storno", "unterkunft-entscheidung.fall.dringlichkeit", "unterkunft-entscheidung.fall.entfernung", "unterkunft-entscheidung.fall.ersparnis", "unterkunft-entscheidung.fall.fahrt", "unterkunft-entscheidung.fall.fehler", "unterkunft-entscheidung.fall.festgehalten", "unterkunft-entscheidung.fall.festhalten", "unterkunft-entscheidung.fall.grund", "unterkunft-entscheidung.fall.messen", "unterkunft-entscheidung.fall.naechte", "unterkunft-entscheidung.fall.stand", "unterkunft-entscheidung.fall.suche", "unterkunft-entscheidung.fall.unterkunft", "unterkunft-entscheidung.fall.zuordnen", "unterkunft-entscheidung.fall.zuruecknehmen", "unterkunft-entscheidung.leer", "unterkunft-entscheidung.liste", "unterkunft-entscheidung.parameter"],
+  ankerGabarit: [
+    { praefix: "unterkunft-entscheidung.fall.wahl.", beispiel: "unterkunft-entscheidung.fall.wahl.haus", was: "le choix d'une offre par sa clé (haus, lokal, fix)" },
+    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des sept paramètres de la clause 224, par son champ" },
+  ],
+  rezepte: [
+    {
+      id: "ue-r1",
+      titel: "Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré",
+      gesten: ["Ouvrir UNTERKUNFT > « Entscheidung » sur la démo ; ouvrir un cas de unterkunft-entscheidung.liste."],
+      lesen: ["unterkunft-entscheidung.fall.naechte, fall.fahrt (la formule en euros au format de la maison), fall.ersparnis, fall.dringlichkeit et fall.entfernung sont rendus ; « berechnet » se paie d'un clic sur fall.messen ; la durée en minutes dit « unbekannt » ; unterkunft-entscheidung.parameter marque les valeurs non confirmées par JOSAN, et aucun plafond par nuit n'est inventé."],
+    },
+    {
+      id: "ue-r2",
+      titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
+      gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
+      lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "lnw-bearbeiten",
+  titel: "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②)",
+  geboren: "2026-09-30",
+  klausel: "263 ② (toutes les informations se modifient à la main), 238 ② (les colonnes du bureau restent vides), 230 (la ligne vide après chaque jour), 260 (un contenu attesté passe par une version), 232 (ancres et recette)",
+  phase: "L · L2 (l'écran, la porte, la règle pure), C5 (l'hôte qui le monte)",
+  datei: "src/modules/ln/components/LnwBearbeiten.jsx",
+  profile: ["lnb", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "Akte > un Leistungsnachweis, ou DATEN > Datencenter > un Leistungsnachweis > « Bearbeiten »",
+    sicht: "datencenter", wirt: "src/modules/dateien/components/DokumentAnsicht.jsx",
+    anker: ["dokument.bearbeiten"],
+  }],
+  anker: [
+    "lnw-bearbeiten", "lnw-bearbeiten.gesperrt", "lnw-bearbeiten.refus",
+    "lnw-bearbeiten.feld", "lnw-bearbeiten.feld-zuruecksetzen",
+    "lnw-bearbeiten.tabelle-oeffnen", "lnw-bearbeiten.zeile",
+    "lnw-bearbeiten.zelle", "lnw-bearbeiten.zelle-zuruecksetzen",
+    "lnw-bearbeiten.speichern", "lnw-bearbeiten.verwerfen",
+    "lnw-bearbeiten.schliessen",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "lnwb-r1",
+      titel: "Toutes les informations se corrigent, et chaque correction porte son origine",
+      gesten: [
+        "Ouvrir un Leistungsnachweis vorbereitet (InfraGO) par dokument.bearbeiten ; changer une valeur dans lnw-bearbeiten.feld (tête) et deux dans lnw-bearbeiten.zelle (heure et remarque d'une ligne), puis lnw-bearbeiten.speichern.",
+      ],
+      lesen: [
+        "Le compteur de lnw-bearbeiten passe à trois modifications en attente puis à zéro ; chaque case corrigée porte la pastille « von Hand » ; l'aperçu dokument.vorschau montre les nouvelles valeurs, et le Verlauf porte « Leistungsnachweis von Hand korrigiert » avec le nombre de champs et de cellules.",
+      ],
+    },
+    {
+      id: "lnwb-r2",
+      titel: "Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas",
+      gesten: [
+        "Sur la même feuille, chercher une colonne du bureau du donneur d'ordre (SVS, NK) dans lnw-bearbeiten.zelle, puis une lnw-bearbeiten.zeile marquée « Leerzeile des Vordrucks » ; enfin rouvrir l'écran et presser lnw-bearbeiten.speichern sans rien changer.",
+      ],
+      lesen: [
+        "La colonne du bureau n'offre AUCUN champ : elle porte à la place « Diese Spalte füllt das Büro des Auftraggebers aus … » ; la ligne vide dit qu'elle appartient au formulaire et reste vide ; lnw-bearbeiten.speichern est grisé ET son title dit « Noch nichts geändert — es gibt nichts zu speichern. » (S38).",
+      ],
+    },
+    {
+      id: "lnwb-r3",
+      titel: "Une signature gèle le contenu : la correction passe par une version neuve",
+      gesten: [
+        "Faire signer une zone du même Leistungsnachweis (dokument.unterschrift-speichern), puis rouvrir dokument.bearbeiten.",
+      ],
+      lesen: [
+        "lnw-bearbeiten.gesperrt paraît à la place des champs et dit « Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version. » ; aucune lnw-bearbeiten.zelle n'est offerte, et dokument.bearbeiten porte le même motif dans son title.",
+      ],
+    },
+  ],
+});
+
+// ============================================================
+//  30.09.2026 · WORTLAUT 266 (mission L3) — LE LEISTUNGSNACHWEIS-POSTFACH.
+//
+//  Il entre au registre comme écran à part entière, avec sa porte (l'onglet
+//  « Postfach » de LN-Management, ancré sur le bouton et non sur son libellé)
+//  et sa SECONDE porte : la section « Leistungsnachweise » du Baustellen-
+//  Postfach, qui monte le MÊME composant restreint au chantier.
+//
+//  SES ANCRES VIENNENT DE SA SOURCE, pas de la mémoire : `LnPostfach.jsx` les
+//  porte en clair, et le banc de rendu (`wortlaut-266-postfach-rendu`) les
+//  relit une par une. Celles qui ne paraissent qu'après un geste (le
+//  formulaire de Zuordnung, le dépôt d'un scan, l'aperçu PDF, les quatre axes
+//  de tri, la vue Deckung) y sont aussi : elles existent en clair dans le
+//  fichier de leur écran, ce qui est justement ce que la seconde source du
+//  registre demande.
+//
+//  ET IL N'ENTRE QUE SI SES DEUX PORTES EXISTENT VRAIMENT. Celles-ci ne sont
+//  pas dans `App.jsx` : elles sont dans deux écrans de modules, donc dans le
+//  périmètre de cette mission. Ce n'est pas une raison pour les AFFIRMER. Un
+//  registre qui déclare une porte que personne n'a mesurée est exactement le
+//  défaut qu'il existe pour attraper, et l'ordre des choses ne change pas
+//  parce que l'auteur de la porte et l'auteur du registre sont la même main.
+//  Le script lit donc les deux hôtes : chacun doit monter `<LnPostfach` ET
+//  poser l'ancre de SA porte. Sinon l'écran reste dehors et le script LE DIT.
+// ============================================================
+const LNP_WIRTE = [
+  { datei: "src/modules/ln/components/LnManagementView.jsx", anker: "ln-volet-postfach" },
+  { datei: "src/modules/dateien/components/BaustellenPostfach.jsx", anker: "bau-postfach-ln" },
+];
+const lnPostfachFehlendeWirte = LNP_WIRTE.filter((w) => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, w.datei), "utf8"); } catch { return true; }
+  return !(q.includes("<LnPostfach") && q.includes(`data-anker="${w.anker}"`));
+});
+const lnPostfachGemountet = lnPostfachFehlendeWirte.length === 0;
+
+const lnPostfachSchirm = {
+  id: "ln-postfach",
+  titel: "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
+  geboren: "2026-09-30",
+  klausel: "266 (le Postfach), 263 (le LN digital), 228 (le rendu), 232 (ancres et recette)",
+  phase: "L · L3 (la source unique, les portes, l'écran)",
+  datei: "src/modules/ln/components/LnPostfach.jsx",
+  profile: ["lnb", "einsatzleiter", "teamleiter", "verwaltung", "chefin", "master"],
+  tueren: [
+    {
+      weg: "PLANUNG > Leistungsnachweise > onglet « Postfach »",
+      sicht: "ln", wirt: "src/modules/ln/components/LnManagementView.jsx",
+      anker: ["ln-volet-postfach"],
+    },
+    {
+      weg: "DATEN > Baustellen-Postfach > un chantier > section « LEISTUNGSNACHWEIS-POSTFACH »",
+      sicht: "dateien", wirt: "src/modules/dateien/components/BaustellenPostfach.jsx",
+      anker: ["bau-postfach-ln"],
+    },
+  ],
+  anker: [
+    "ln-postfach", "ln-postfach.sichten", "ln-postfach.sicht-zutun",
+    "ln-postfach.sicht-zeitraum", "ln-postfach.sicht-deckung",
+    "ln-postfach.quellen", "ln-postfach.zahlen", "ln-postfach.filter",
+    "ln-postfach.suche", "ln-postfach.filter-modell", "ln-postfach.filter-traeger",
+    "ln-postfach.filter-kontrolle", "ln-postfach.filter-von", "ln-postfach.filter-bis",
+    "ln-postfach.refus", "ln-postfach.neu", "ln-postfach.papier-anlegen",
+    "ln-postfach.papier-form", "ln-postfach.papier-herkunft", "ln-postfach.papier-datei",
+    "ln-postfach.zutun", "ln-postfach.zeile", "ln-postfach.waehlen",
+    "ln-postfach.lage", "ln-postfach.oeffnen", "ln-postfach.zuordnen",
+    "ln-postfach.freigeben", "ln-postfach.annehmen", "ln-postfach.korrektur",
+    "ln-postfach.zuordnen-form", "ln-postfach.zu-baustelle", "ln-postfach.zu-von",
+    "ln-postfach.zu-bis", "ln-postfach.zu-modell", "ln-postfach.zu-grund",
+    "ln-postfach.zu-speichern", "ln-postfach.zu-abbrechen",
+    "ln-postfach.achsen",
+    "ln-postfach.zeitraum", "ln-postfach.gruppe", "ln-postfach.ohne-zeitraum",
+    "ln-postfach.deckung", "ln-postfach.deckung-quote", "ln-postfach.erwartung",
+    "ln-postfach.ueberschneidung", "ln-postfach.kw-schliessen",
+    "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden",
+  ],
+  ankerGabarit: [
+    // Les quatre axes du tri sont posés par une BOUCLE sur la liste des axes
+    // (`ACHSEN`, modules/ln/postfach.js) : leur attribut se compose à
+    // l'exécution, et une ancre littérale écrite ici viserait dans le vide.
+    // Le gabarit dit la forme, et la recette lnp-r2 vise un exemplaire réel.
+    { praefix: "ln-postfach.achse-", beispiel: "ln-postfach.achse-woche",
+      was: "un axe du tri temporel, un par entrée de ACHSEN : tag, woche, monat, jahr" },
+  ],
+  rezepte: [
+    {
+      id: "lnp-r1",
+      titel: "L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie",
+      gesten: [
+        "Dans ln-postfach, prendre un Leistungsnachweis marqué « Nicht zugeordnet », presser ln-postfach.zuordnen, choisir ln-postfach.zu-baustelle, poser ln-postfach.zu-von et ln-postfach.zu-bis, puis ln-postfach.zu-speichern ; ouvrir ensuite DATEN > Baustellen-Postfach sur CE chantier.",
+      ],
+      lesen: [
+        "La section « LEISTUNGSNACHWEIS-POSTFACH » du chantier montre le MÊME dossier, avec la même période et la même version, sans qu'on ait rien saisi là-bas ; le Verlauf porte « Leistungsnachweis zugeordnet » avec l'avant, l'après et l'écran d'origine.",
+      ],
+    },
+    {
+      id: "lnp-r2",
+      titel: "Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+      gesten: [
+        "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10.",
+      ],
+      lesen: [
+        "En « Pro Tag », cinq groupes portent le même dossier et chacun montre la période entière ; en « Pro Woche », un seul groupe (KW 39) avec la mention « bis 2026-KW40 » ; le compte du groupe et le total disent 1, pas 5.",
+      ],
+    },
+    {
+      id: "lnp-r3",
+      titel: "Un scan sans période se range sous sa réception, marqué, et il réclame son rangement",
+      gesten: [
+        "Presser ln-postfach.papier-anlegen, écrire une provenance dans ln-postfach.papier-herkunft, déposer un PDF par ln-postfach.papier-datei, puis regarder ln-postfach.zutun et ln-postfach.sicht-zeitraum.",
+      ],
+      lesen: [
+        "La ligne porte « Nicht zugeordnet », « Empfangsdatum — Leistungszeitraum ungeklärt » et « Vorlage unbekannt » ; sa prochaine action est « Zuordnen … » ; en « Pro Tag » elle apparaît sous la date de RÉCEPTION avec sa marque, jamais sous une période inventée.",
+      ],
+    },
+    {
+      id: "lnp-r4",
+      titel: "Réaffecter un LN accepté conserve son PDF et rouvre le réexamen",
+      gesten: [
+        "Sur un LN accepté, presser ln-postfach.zuordnen, choisir une AUTRE ln-postfach.zu-baustelle, écrire un motif dans ln-postfach.zu-grund, puis ln-postfach.zu-speichern ; ouvrir ensuite ln-postfach.waehlen pour l'aperçu.",
+      ],
+      lesen: [
+        "La ligne garde la pastille « Angenommen » ET gagne « Annahme nach Umordnung erneut zu prüfen » ; ln-postfach.annehmen est grisé avec « Diese Fassung ist bereits angenommen … » (S38) ; ln-postfach.vorschau montre le MÊME PDF qu'avant, avec l'A-Nummer d'origine, et l'écart de chantier se lit sur la ligne.",
+      ],
+    },
+    {
+      id: "lnp-r5",
+      titel: "Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule",
+      gesten: [
+        "Ouvrir ln-postfach.sicht-deckung sans que les Schichten du radar aient été lues, puis poser une date dans ln-postfach.filter-von et regarder ln-postfach.kw-schliessen.",
+      ],
+      lesen: [
+        "ln-postfach.deckung dit « nicht gemessen » et nomme la source muette ; ln-postfach.deckung-quote ne montre AUCUN pourcentage ; ln-postfach.kw-schliessen est grisé et son title dit pourquoi — et il rappelle que cette clôture n'est ni une autorisation de facturer ni un Monatsabschluss.",
+      ],
+    },
+  ],
+};
+
+if (lnPostfachGemountet) schirme.push(lnPostfachSchirm);
+
+// ============================================================
+//  30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — MA-DOKUMENT, L'HÔTE DU DOCUMENT
+//  CHEZ LE MITARBEITER, ET POURQUOI IL N'ENTRE QUE QUAND SA PORTE EXISTE.
+//
+//  L'écran est livré (`src/components/MaDokument.jsx`), avec ses ancres et sa
+//  recette. Ce qui ne dépend PAS de lui, c'est sa PORTE : il est monté par
+//  `src/legacy/App.jsx`, le fichier réservé aux intégrateurs, que la mission
+//  M1 n'a pas le droit de toucher. Tant que ces lignes ne sont pas posées,
+//  l'écran n'est ouvrable par personne.
+//
+//  L'INSCRIRE QUAND MÊME SERAIT EXACTEMENT LE DÉFAUT QUE CE REGISTRE CHERCHE :
+//  « une porte déclarée et non câblée ». Le registre dirait qu'on ouvre
+//  MaDokument depuis la vue Mitarbeiter, et personne ne le pourrait ; le banc
+//  `schirme-nach-abbildung` rougirait, non pas sur une faute de ce lot, mais
+//  sur une phrase que ce lot aurait écrite sans la mesurer.
+//
+//  CE SCRIPT MESURE DONC AVANT D'ÉCRIRE. Il lit `App.jsx` : si l'hôte monte
+//  vraiment `<MaDokument` ET pose l'ancre `ma-dokument-tor`, l'écran entre au
+//  registre. Sinon il reste dehors, et le script LE DIT sur sa sortie — un
+//  manque nommé, jamais un silence. Le jour où l'intégrateur pose les lignes
+//  (voir le rapport M1, section `api`) et relance ce script, l'écran entre
+//  tout seul, sans qu'une ligne de plus soit écrite ici.
+// ============================================================
+const APP_JSX = "src/legacy/App.jsx";
+const appQuelle = (() => {
+  try { return readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8"); }
+  catch { return ""; }
+})();
+const maDokumentGemountet = appQuelle.includes("<MaDokument")
+  && appQuelle.includes('data-anker="ma-dokument-tor"');
+
+if (maDokumentGemountet) {
+  schirme.push({
+    id: "ma-dokument",
+    titel: "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+    geboren: "2026-09-30",
+    klausel: "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+    phase: "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+    datei: "src/components/MaDokument.jsx",
+    profile: ["mitarbeiter"],
+    tueren: [{
+      weg: "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+      sicht: "ma", wirt: APP_JSX, anker: ["ma-dokument-tor"],
+    }],
+    anker: ["ma-dokument", "ma-dokument-zurueck", "ma-dokument-ungelesen",
+      "ma-dokument-weg", "ma-dokument-ohne-vorlage"],
+    ankerGabarit: [],
+    rezepte: [
+      {
+        id: "mad-r1",
+        titel: "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+        gesten: ["En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."],
+        lesen: ["ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."],
+      },
+      {
+        id: "mad-r2",
+        titel: "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+        gesten: ["Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."],
+        lesen: ["Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."],
+      },
+      {
+        id: "mad-r3",
+        titel: "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+        gesten: ["Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."],
+        lesen: ["Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."],
+      },
+      {
+        id: "mad-r4",
+        titel: "Trois manques, trois phrases — et jamais un panneau vide",
+        gesten: ["Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."],
+        lesen: ["ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."],
+      },
+    ],
+  });
+}
+
+// ============================================================
+//  01.10.2026 · S1 (Wortlaut 274) — LA LECTURE « DECKUNG » DES OBLIGATIONS.
+//
+//  CE N'EST PAS UN ÉCRAN NEUF, et c'est pour cela qu'elle n'a ni porte propre
+//  ni vue propre : elle vit DANS le dossier du Mitarbeiter de la Verwaltung,
+//  sous la Funktions-Lage. Sa « porte » est donc celle de son hôte, et le
+//  registre le dit en toutes lettres plutôt que d'inventer un chemin.
+//
+//  SES ANCRES VIENNENT DE LEUR SOURCE : `src/modules/pflichten/anker.js`, que
+//  le composant ET le banc de rendu citent — une seule liste, deux lecteurs.
+//  Les recopier ici en ferait une troisième, qui diverge au premier renommage.
+//
+//  ET ELLE N'ENTRE QUE SI SON HÔTE LA MONTE VRAIMENT. Le script lit
+//  `VerwaltungBereich.jsx` : il doit porter `<PflichtenDeckung` ET lui passer
+//  sa recherche autorisée (`nachweiseFuer`). Sans cette seconde condition, la
+//  lecture serait montée mais rendrait « nicht bewertet » partout — verte pour
+//  la pire des raisons, et le registre affirmerait une prise sans prise.
+// ============================================================
+const PFL_WIRT = "src/modules/verwaltung/components/VerwaltungBereich.jsx";
+const pflichtenGemountet = (() => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, PFL_WIRT), "utf8"); } catch { return false; }
+  return q.includes("<PflichtenDeckung") && q.includes("nachweiseFuer={nachweiseFuer}")
+    && q.includes(`data-anker="${PFLICHTEN_WIRT_ANKER}"`);
+})();
+if (pflichtenGemountet) {
+  schirme.push({
+    id: "pflichten-deckung",
+    titel: "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
+    geboren: "2026-10-01",
+    klausel: "274 (le concept « entreprise vivante » v1, §4, §5, §15), 232 (ancres et recette)",
+    phase: "S · S1 (le registre des obligations et la couverture)",
+    datei: "src/modules/pflichten/components/PflichtenDeckung.jsx",
+    profile: ["verwaltung", "chefin", "master"],
+    tueren: [{
+      weg: "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+      sicht: "dokumente", wirt: PFL_WIRT,
+      anker: [PFLICHTEN_WIRT_ANKER],
+    }],
+    anker: [...PFLICHTEN_ANKER],
+    ankerGabarit: [
+      // Une ancre PAR LIGNE : son attribut se compose à l'exécution, et une
+      // ancre littérale écrite ici viserait dans le vide.
+      { praefix: "pflichten.zeile-", beispiel: "pflichten.zeile-0",
+        was: "une obligation de la liste, une par entrée rendue" },
+      { praefix: "pflichten.geste-", beispiel: "pflichten.geste-0",
+        was: "le geste d'une ligne — posé SEULEMENT là où l'hôte en fournit un (S38)" },
+    ],
+    rezepte: [
+      {
+        id: "pfl-r1",
+        titel: "Une pièce qui expire avant la vacation se lit « échue » pour cette vacation",
+        gesten: [
+          "Ouvrir le dossier d'une personne dont un Nachweis obligatoire expire dans quelques jours, et lire pflichten.deckung puis pflichten.zeile-0.",
+        ],
+        lesen: [
+          "La ligne porte sa pastille et la phrase du §5 ; l'échéance et la stelle de libération sont nommées, ou leur absence est dite (« Keine Frist im Fachbereich hinterlegt. », « Freigebende Stelle noch nicht benannt. ») ; pflichten.kopf dit le périmètre, les non évalués et les bloquants, et n'affiche AUCUN pourcentage.",
+        ],
+      },
+      {
+        id: "pfl-r2",
+        titel: "Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)",
+        gesten: [
+          "Sur une ligne qui n'est pas « gedeckt », presser pflichten.geste-0, puis regarder le champ « Dokumenttyp » du formulaire de dépôt.",
+        ],
+        lesen: [
+          "Le formulaire s'ouvre avec le type de la ligne déjà choisi, et aucun autre champ prérempli ; sur une ligne « gedeckt », aucun bouton n'est offert — un bouton sans effet n'est pas posé.",
+        ],
+      },
+      {
+        id: "pfl-r3",
+        titel: "Une source non lue produit une limite lisible, jamais un faux zéro",
+        gesten: [
+          "Ouvrir le dossier d'une personne avant que le magasin des documents ait répondu, puis d'une personne dont aucune Unterweisung n'est chargée.",
+        ],
+        lesen: [
+          "pflichten.nicht-gemessen dit « Nicht gemessen: keine der befragten Quellen hat geantwortet. Das ist keine Null. » et la liste n'est PAS affichée vide ; pflichten.grenzen nomme chaque source muette ; pflichten.offen compte les décisions du §16 à part, sous « Noch zu entscheiden (nicht zu beheben) ».",
+        ],
+      },
+    ],
+  });
+}
+
+// ------------------------------------------------------------
+//  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
+// ------------------------------------------------------------
+const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
+/** Les écrans que CE script écrit SOUS CONDITION. Ils sortent du registre à
+ *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
+ *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
+ *  registre affirmerait une porte qui n'existe plus. */
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung"];
+const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
+const neu = {
+  ...alt,
+  erzeugtAm: "2026-09-30",
+  quelle: "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel"],
+  schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
+};
+writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
+console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
+  + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
+  + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
+if (!lnPostfachGemountet) {
+  console.log("ln-postfach N'EST PAS au registre : "
+    + lnPostfachFehlendeWirte.map((w) => `${w.datei} ne monte pas <LnPostfach> sous l'ancre ${w.anker}`).join(" ; ")
+    + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
+    + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
+    + "l'écran entrera seul.");
+}
+if (!pflichtenGemountet) {
+  console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "
+    + "<PflichtenDeckung> avec sa recherche autorisée (nachweiseFuer). La lecture existe "
+    + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
+    + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
+    + "elle entrera seule.");
+}
+if (!maDokumentGemountet) {
+  console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
+    + "<MaDokument> sous l'ancre ma-dokument-tor. L'écran existe "
+    + "(src/components/MaDokument.jsx) ; sa porte reste à poser par l'intégrateur "
+    + "(rapport M1, section « api »). Relancer ce script après : l'écran entrera seul.");
+}

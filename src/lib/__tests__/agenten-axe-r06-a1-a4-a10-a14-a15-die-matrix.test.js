@@ -208,6 +208,56 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // 24.09.2026, bloc BE (decision de Wilfrid, « droit etroit ») : reclamer
       // un LN. Un seul ecran le porte : le LN-Management (vue « ln »).
       ln_anforderung: ["ln"],
+      // ------------------------------------------------------------
+      //  29.09.2026, UPDATE 17 (clause 226) — LE DOMAINE DE LA SAISIE DES
+      //  HEURES. La journee d un homme s ecrivait dans QUATRE magasins par
+      //  CINQ ecrans, et seul le constat (`durchfuehrung`) passait par la
+      //  matrice : la presence, les heures reelles et les absences etaient
+      //  gardees par ce que chaque ecran voulait bien verifier. La liste est
+      //  celle de la clause, mot pour mot.
+      //
+      //  QUATRE ECRANS le porteront, et c est le point de l update : « l onglet
+      //  Praesenz du LN, l entree Durchfuehrung, le Lohn-Monat et Abwesenheiten
+      //  ouvrent LE MEME ecran, avec la meme donnee et les memes droits ». Le
+      //  `lnb` entre par « ln », le `lohn` et l Einsatzleitung par
+      //  « durchfuehrung » — la clause ci-dessous le verifie d elle-meme.
+      zeitbefund: ["durchfuehrung", "ln", "lohnmonat", "abwesenheiten"],
+      // 29.09.2026, Wortlaut 243 — ouvrir le dossier d un chantier (AKTE), les
+      // quatorze profils. Le geste vit sur la Checkliste de la phase C, qui
+      // s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail du
+      // Wochenplan : deux ecrans que les quatorze voient, la clause ci-dessous
+      // le verifie d elle-meme.
+      akte: ["postfach", "plan"],
+      // 30.09.2026, Wortlaut 251 — envoyer un document dans l app, les
+      // quatorze profils. Le geste vit dans la Dokument-Ansicht de la phase C,
+      // qui s ouvre depuis le Baustellen-Postfach et depuis le Schicht-Detail
+      // du Wochenplan : les deux memes ecrans que « akte », que les quatorze
+      // voient.
+      "dokument-senden": ["postfach", "plan"],
+      // 30.09.2026 au soir, Wortlaut 270 ④ — liberer la version d un modele
+      // QM (la Kontrolle), Teamleiter, Geschaeftsfuehrung et Administrator. Le
+      // geste vit dans l ecran de la Kontrolle de la phase C, qui s ouvre depuis
+      // le Baustellen-Postfach et depuis le Schicht-Detail du Wochenplan : les
+      // deux memes ecrans que « akte », et les trois profils les voient.
+      qm_freigabe: ["postfach", "plan"],
+      // 01.10.2026, S5 — tenir le registre des Nichtkonformitaeten (concept DB
+      // R13, declaration due le 13.10), Teamleiter, Geschaeftsfuehrung et
+      // Administrator. Le geste vit dans la section « Audit-Probe » de l ecran
+      // de l AKTE, qui s ouvre depuis le Baustellen-Postfach et depuis le
+      // Schicht-Detail du Wochenplan : les deux memes ecrans que « akte », et
+      // les trois profils les voient. L AKTE est l hote parce qu elle seule
+      // porte deja la periode du chantier, ses Kaesten et ses documents.
+      nichtkonformitaet: ["postfach", "plan"],
+      // 01.10.2026, S3 — tenir le DOSSIER d'une Handlungskette (concept
+      // « entreprise vivante » v1, §10 ; concept concret v1, §6). Le domaine ne
+      // donne aucun droit sur les EFFETS : chaque etape passe par la porte de
+      // SON domaine, qui juge le droit comme elle l a toujours fait. Deux
+      // ecrans ouvrent la chaine « Ersatz vorbereiten » : le Wochenplan (vue
+      // « plan »), ou la Schicht se lit, et l ecran des Abwesenheiten (vue
+      // « abwesenheiten »), ou l absence est deposee. Les quatre profils du
+      // standard voient l un ou l autre, et la clause ci-dessous le verifie
+      // d elle-meme.
+      kette: ["plan", "abwesenheiten"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -424,7 +474,46 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 23.09.2026 : trente-six, + `entscheidung_vorschlag` (bloc BE, proposer n est pas trancher).
     // 24.09.2026 : trente-sept, + `tankbeleg_zuordnung` (bloc BE, le Kraftstoff pose la Zuordnung de son Leitstand).
     // 24.09.2026 : trente-huit, + `ln_anforderung` (bloc BE, le Teamleiter reclame un LN, rien d autre du LN).
-    expect(BEREICHE.length).toBe(38);
+    // 29.09.2026 : trente-neuf, + `zeitbefund` (update 17, clause 226). Le
+    // chiffre monte parce que la SAISIE DES HEURES entre dans le tableau ou on
+    // la compte, pas parce qu un droit a ete donne : la presence, les heures
+    // reelles et les absences s ecrivaient deja, par cinq ecrans et quatre
+    // magasins, sans qu aucune ligne de la matrice ne le dise. Seul le constat
+    // (`durchfuehrung`) y etait. La liste standard est celle de la clause, mot
+    // pour mot — et elle n elargit RIEN a l ecran : `durchfuehrung` garde son
+    // domaine, et `zeitbefund/repository.js` l appelle au lieu de le recopier.
+    // 29.09.2026 : quarante, + `akte` (Wortlaut 243). Cette fois le chiffre
+    // monte parce que Wilfrid a DONNE un droit, et c est ecrit : « le bouton
+    // doit s afficher pour tout le monde » — ouvrir le dossier d un chantier,
+    // pour les quatorze profils, retirable par la Geschaeftsfuehrung.
+    // 30.09.2026 : quarante et un, + `dokument-senden` (Wortlaut 251). Le
+    // chiffre monte parce que Wilfrid a DONNE un droit, et c est ecrit : « oui
+    // pour tous les profils, continue » — envoyer un document dans l app,
+    // retirable par la Geschaeftsfuehrung.
+    // 30.09.2026 au soir : quarante-deux, + `qm_freigabe` (Wortlaut 270 ④).
+    // Le chiffre monte parce que Wilfrid a DONNE un droit, et c est ecrit :
+    // « teamleiter , geschaftführen , administrateur » — liberer la version
+    // d un modele QM, retirable avec son motif.
+    // 01.10.2026 : quarante-trois, + `nichtkonformitaet` (concept DB R13,
+    // mission S5). Le chiffre monte parce que la lettre de la DB l exige :
+    // « toute non-conformite, d ou qu elle vienne, entre dans UN SEUL
+    // registre ». Le standard reprend les trois profils du Wortlaut 270 ④,
+    // faute d un ordre propre a R13 ; qui a le droit de SAISIR est une
+    // question posee a Wilfrid, et la Geschaeftsfuehrung peut de toute facon
+    // y ajouter un profil comme a tout autre domaine.
+    // 01.10.2026, S3 : quarante-quatre, + `kette` (les Handlungsketten du §10
+    // du concept « entreprise vivante » v1). Le chiffre monte, et AUCUN droit
+    // ne s elargit : le domaine garde le DOSSIER d une chaine, et chaque effet
+    // reste garde par le domaine de sa propre porte (plan, meldungen, dateien,
+    // dokument-senden). Son standard est EXACTEMENT celui de `plan`, plus le
+    // Teamleiter qui porte deja `entscheidung`.
+    expect(BEREICHE.length).toBe(44);
+    expect(BEREICHE).toContain("kette");
+    expect(BEREICHE).toContain("nichtkonformitaet");
+    expect(BEREICHE).toContain("qm_freigabe");
+    expect(BEREICHE).toContain("akte");
+    expect(BEREICHE).toContain("dokument-senden");
+    expect(BEREICHE).toContain("zeitbefund");
     expect(BEREICHE).toContain("anschlaege");
     expect(BEREICHE).toContain("berichte_lesen");
     for (const b of ["plan", "material", "fuhrpark"]) expect(BEREICHE).toContain(b);   // les trois d hier
@@ -490,11 +579,56 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // l ordre qui le veut. Ce que chacun documente reste borne par le catalogue.
     // 24.09.2026 : trente-sept depuis `tankbeleg_zuordnung` — meme clause.
     // 24.09.2026 : trente-huit depuis `ln_anforderung` — meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(38);
-    // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 38).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 29.09.2026 : trente-neuf depuis `zeitbefund` (update 17) — meme clause.
+    // 29.09.2026 : quarante depuis `akte` (Wortlaut 243) — meme clause.
+    // 30.09.2026 : quarante et un depuis `dokument-senden` (Wortlaut 251).
+    // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
+    // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
+    // 01.10.2026, S3 : quarante-quatre depuis `kette` (les Handlungsketten).
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(44);
+    // Les deux qui ecrivent PARTOUT sont donc a 44, et ce sont toujours les memes deux.
+    expect(audit.filter((a) => a.schreibt === 44).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
-    expect(Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt))).toBeLessThan(23);
+    // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
+    // — `zeitbefund` est le domaine que la clause 226 lui donne, mot pour mot.
+    // LA CLAUSE NE SE DEPLACE PAS : ce qu elle garde, c est que personne ne
+    // S APPROCHE des deux qui ecrivent partout, et ceux-la sont a TRENTE-NEUF.
+    // Le troisieme reste a moins de deux tiers du premier, exactement comme
+    // hier. Le nombre monte d un parce qu un domaine est ne, pas parce qu un
+    // droit a ete elargi : `durchfuehrung` garde ses cinq profils, et
+    // `zeitbefund/repository.js` l appelle au lieu de le recopier.
+    // 29.09.2026, Wortlaut 243 : le Teamleiter passe de vingt-trois a
+    // vingt-quatre. `akte` est donne aux QUATORZE, master et chefin compris :
+    // tous montent d un, personne ne se rapproche des deux qui ecrivent
+    // partout, et la proportion ci-dessous tient (24 < 40 x 2/3).
+    // 30.09.2026, Wortlaut 251 : le Teamleiter passe de vingt-quatre a
+    // vingt-cinq. `dokument-senden` est DONNE aux quatorze, master et chefin
+    // compris : tous montent d un encore, personne ne se rapproche, et la
+    // proportion tient (25 < 41 x 2/3). La borne suit le don, la proportion
+    // reste la garde.
+    // 30.09.2026 au soir, Wortlaut 270 ④ : le Teamleiter passe de vingt-cinq a
+    // vingt-six. `qm_freigabe` lui est DONNE, avec la Geschaeftsfuehrung et
+    // l Administrator (« teamleiter , geschaftführen , administrateur ») ; la
+    // proportion tient toujours (26 < 42 x 2/3 = 28).
+    // 01.10.2026, concept DB R13 (mission S5) : le Teamleiter passe de
+    // vingt-six a vingt-sept. `nichtkonformitaet` lui est donne avec la
+    // Geschaeftsfuehrung et l Administrator, comme `qm_freigabe` et faute d un
+    // ordre propre a R13 ; la proportion tient toujours (27 < 43 x 2/3 =
+    // 28,67). La borne absolue suit le don, la proportion reste la garde.
+    // 01.10.2026, S3 (§10 du concept « entreprise vivante ») : le Teamleiter
+    // passe de vingt-sept a vingt-huit. `kette` lui est donne avec
+    // l Einsatzleitung, la Geschaeftsfuehrung et l Administrator — le standard
+    // de `plan` plus lui, parce qu il porte deja la mise en oeuvre des
+    // decisions (`entscheidung`). Le domaine ne donne AUCUN droit sur les
+    // effets : il garde le dossier, et chaque etape passe par la porte de son
+    // propre domaine. La proportion tient (28 < 44 x 2/3 = 29,33) ; la borne
+    // absolue suit le don, la proportion reste la garde.
+    const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
+    expect(dritter).toBeLessThan(29);
+    // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
+    // domaine neuf : le troisieme reste sous les deux tiers du premier.
+    expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")
+      .toBeLessThan((audit.find((a) => a.profil === "master").schreibt * 2) / 3);
   });
 });

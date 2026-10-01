@@ -43,11 +43,72 @@ const dictionnaire = /^\s*[a-z_]+:\s*"([^"]{3,})",?\s*$/gm;
 // quelqu'un voudrait y ranger de l'ecran veritable.
 const SAAT_DATEIEN = ["saat.js", "SaatPanel.jsx"];
 const istSaatWerkzeug = (f) => SAAT_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE WORTLAUT D'UN IMPRIMÉ QUI N'EST PAS DE LA MAISON — 29.09.2026, update 5.
+//
+// `lib/lnwVordruck.js` ne contient QUE le texte imprimé sur deux formulaires
+// d'éditeurs tiers : le `Tagesnachweis/-Protokoll Personal` de DB
+// Fahrwegdienste (`FB B1-02-01`) et le `Leistungsnachweis` InfraGO (feuille
+// `SiLei`), relevés le 28.09 dans `docs/UPDATES-13/D6-D11-lnw-matrices.md`.
+//
+// Ce ne sont ni des libellés d'écran, ni des statuts, ni des motifs — les
+// trois choses que ce banc protège. Ce sont les CASES D'UN PAPIER
+// CONTRACTUEL. Écrire « Justificatif de prestation - n° : » à la place de
+// `Leistungsnachweis - Nr.:` sur une feuille qui part chez le donneur d'ordre
+// ne serait pas une traduction : ce serait un autre document, et le
+// destinataire ne retrouverait pas ses cases.
+//
+// L'exclusion est ÉTROITE par construction, et c'est la seule raison pour
+// laquelle elle est acceptable : un fichier entier dont l'en-tête dit, en
+// toutes lettres, qu'il ne porte rien d'autre que cette reproduction. Tout
+// texte que la MAISON adresse à quelqu'un — refus, manque, avertissement —
+// vit dans `lib/lnw.js` ou `lib/kunden.js` et reste sous ce banc.
+const VORDRUCK_DATEIEN = ["lnwVordruck.js"];
+const istFremderVordruck = (f) => VORDRUCK_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE REGISTRE DES ANCRES DE LA PHASE C — 29.09.2026, mesuré à la fusion de P2.
+//
+// `modules/phasec/anker.js` est la liste des PRISES que les recettes du
+// registre F7 visent (clause 232) : un nom d'écran, une zone, une étape de
+// recette — écrits EN FRANÇAIS, pour le banc et pour qui lit le registre.
+// Aucun de ces textes ne passe par `tt()`, aucun n'est peint : l'écran peint
+// l'ancre `data-anker`, jamais sa description. Le banc les prenait pour des
+// libellés allemands (« LNW-Vorbereitung (onglet) », « L'hôte des panneaux de
+// la phase C ») parce que sa règle attrape toute clé minuscule suivie d'une
+// chaîne. Les traduire en cinq langues n'aurait rien protégé.
+//
+// Étroite comme les deux autres : UN fichier, nommé avec son dossier — un
+// autre « anker.js » de la maison resterait sous ce banc.
+const REGISTRE_DATEIEN = [path.join("phasec", "anker.js")];
+const istAnkerRegister = (f) => REGISTRE_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE WORTLAUT D'UNE LETTRE QUI NOUS EST ADRESSÉE — 01.10.2026, mission G1.
+//
+// `lib/audit/db-anforderungen.js` porte les dix-sept exigences de la lettre de
+// la Deutsche Bahn du 29.09, reprises dans leur langue et dans leurs termes,
+// plus les quatre mots d'état de la matrice preuve contre exigence. Ce ne sont
+// ni des libellés d'écran, ni des statuts montrés à un Mitarbeiter, ni des
+// motifs de refus : c'est le texte d'un donneur d'ordre, cité pour que la
+// déclaration du 13.10 puisse se mesurer contre lui. « Einhaltung des
+// Arbeitszeitgesetzes » traduit en polonais ne protégerait personne et
+// répondrait à côté : l'auditeur relit SA phrase, pas la nôtre.
+//
+// MESURÉ, et c'est ce qui rend l'exclusion étroite : les dix-sept exigences ne
+// sont DÉJÀ plus concernées, leur champ ayant été renommé « anforderung » le
+// même jour parce que ce ne sont pas des titres. Ce que cette exclusion couvre
+// encore, mesuré en la retirant une fois : les quatre mots d'état de la matrice
+// (« Im System nachweisbar » et les trois autres) et deux descriptions de
+// preuve. Sa condition de sortie est écrite : le jour où un écran rendra cette
+// matrice, ces six textes deviendront des libellés d'écran et repasseront sous
+// ce banc ; la mission qui posera cet écran posera leurs traductions.
+const DB_BRIEF_DATEIEN = [path.join("audit", "db-anforderungen.js")];
+const istDbBrief = (f) => DB_BRIEF_DATEIEN.some((n) => String(f).endsWith(n));
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
-    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) ? [f] : [];
+    return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f)
+      && !istAnkerRegister(f) && !istDbBrief(f) ? [f] : [];
   });
 }
 

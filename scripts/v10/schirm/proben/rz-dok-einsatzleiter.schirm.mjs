@@ -96,14 +96,16 @@
 //     semaines du plan et ne retient que les jours de la période — il ne
 //     dépend donc pas de l'horloge, seulement du champ « Datum » de l'écran.
 //   · App.jsx l.6280-6320, la table d'équipe d'un jour : `<th>Gemeldet als</th>`
-//     puis `<th>Abgerechnet als</th>` ; la cellule gemeldet est un
-//     `StabilesFeld list="k2-manames" className="k2-in cell"` (avec son
-//     `onBlur={nameEntgangen}`), la cellule abgerechnet un
-//     `<input list="k2-manames" className="k2-in cell" placeholder="wie gemeldet"
-//     onChange={setP(bi,pi,d,"abgerechnet",…)}>` — un input NU, sans blur.
+//     puis `<th>Abgerechnet als</th>`. 30.09.2026 · W3/W5 (clause 241 ③) : les
+//     DEUX cellules sont désormais des `NamensWahl` — la datalist native
+//     `k2-manames` n'existe plus, ni sur l'une ni sur l'autre. Le champ rendu
+//     garde la classe `k2-in cell` reçue de l'hôte et porte son ancre :
+//     `data-anker="k2-gemeldet-feld"` puis `data-anker="k2-abgerechnet-feld"`.
 //     Les deux seuls `input.k2-in.cell` de la ligne sont ces deux-là, dans cet
 //     ordre (les colonnes 🏠 et 🚗 portent un `select` et une case à cocher
-//     sans classe) : la recette vise le SECOND, et vérifie son `list`.
+//     sans classe) : la recette vise le SECOND, et vérifie son ANCRE.
+//     Aucune des deux n'écrit à la lettre (clause 249) : on pose la valeur,
+//     puis on SORT du champ — c'est la sortie qui commet.
 //   · App.jsx l.6344 : `button.btn-addp` « + Mitarbeiter », DANS `.k2-teamwrap`
 //     (celui du Material porte la même classe et vit dehors, l.6415).
 //   · App.jsx l.6340 : la croix d'une ligne d'équipe est `button.edp-del` et
@@ -211,23 +213,25 @@ function schichtAusBeweis(tag, maId, baustelle) {
 // ============================================================
 /** Les deux cellules de nom d'une ligne, telles que le JSX les rend : le
  *  PREMIER `input.k2-in.cell` est « Gemeldet als », le SECOND « Abgerechnet
- *  als ». Les deux portent `list="k2-manames"` — on le vérifie plutôt que de
- *  faire confiance à l'ordre tout seul. */
+ *  als ». Les deux portent leur ANCRE (`k2-gemeldet-feld`,
+ *  `k2-abgerechnet-feld`) — on la vérifie plutôt que de faire confiance à
+ *  l'ordre tout seul. Depuis W3 ce sont des `NamensWahl` : plus de `list`. */
 const namensFelderLesen = (page, abschnitt, zi) => page.evaluate(({ abschnitt, zi }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
   const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi];
   if (!tr) return { ok: false, grund: `la ligne n° ${zi} manque à la table d'équipe` };
   const felder = [...tr.querySelectorAll("input.k2-in.cell")].map((e) => ({
-    liste: e.getAttribute("list") || "", wert: e.value,
+    anker: e.getAttribute("data-anker") || "", wert: e.value,
     platzhalter: e.getAttribute("placeholder") || "",
   }));
   return { ok: true, anzahl: felder.length, felder };
 }, { abschnitt, zi });
 
 /** Pose une valeur dans la colonne de nom `spalte` (0 = gemeldet, 1 =
- *  abgerechnet) de la ligne `zi`. L'input d'« Abgerechnet als » est NU : son
- *  `onChange` appelle `setP` directement, il n'attend aucun blur. */
+ *  abgerechnet) de la ligne `zi`. Depuis W3 les deux champs sont des
+ *  `NamensWahl` : la frappe ne commet rien (clause 249), c'est la SORTIE du
+ *  champ qui juge et qui écrit — d'où le blur, ici comme au doigt. */
 const namensFeldSetzen = (page, abschnitt, zi, spalte, wert) => page.evaluate(({ abschnitt, zi, spalte, wert }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
@@ -236,8 +240,9 @@ const namensFeldSetzen = (page, abschnitt, zi, spalte, wert) => page.evaluate(({
   const felder = [...tr.querySelectorAll("input.k2-in.cell")];
   const el = felder[spalte];
   if (!el) return { ok: false, grund: `la colonne de nom n° ${spalte} manque (lu : ${felder.length} champ(s))` };
-  if ((el.getAttribute("list") || "") !== "k2-manames") {
-    return { ok: false, grund: `le champ visé n'est pas une cellule de nom (list = « ${el.getAttribute("list")} »)` };
+  const anker = el.getAttribute("data-anker") || "";
+  if (anker !== "k2-gemeldet-feld" && anker !== "k2-abgerechnet-feld") {
+    return { ok: false, grund: `le champ visé n'est pas une cellule de nom (data-anker = « ${anker} »)` };
   }
   el.scrollIntoView({ block: "center" });
   el.focus();
@@ -506,8 +511,8 @@ export const probe = {
       const felder = await namensFelderLesen(page, ab.index, zi);
       o.mesure("kampagne_namensfelder", felder);
       o.ok(!!felder.ok && felder.anzahl === 2
-        && (felder.felder || []).every((f) => f.liste === "k2-manames"),
-        "la ligne porte exactement DEUX cellules de nom, toutes deux branchées sur la liste « k2-manames »"
+        && (felder.felder || []).map((f) => f.anker).join("|") === "k2-gemeldet-feld|k2-abgerechnet-feld",
+        "la ligne porte exactement DEUX cellules de nom, dans l'ordre « k2-gemeldet-feld » puis « k2-abgerechnet-feld »"
         + ` (lu : ${JSON.stringify(felder.felder || felder.grund)}) — la seconde est « Abgerechnet als »`);
 
       const schonDa = norm((vorher.zeilen[zi] || {}).abgerechnet) === norm(welt.gemeldet);

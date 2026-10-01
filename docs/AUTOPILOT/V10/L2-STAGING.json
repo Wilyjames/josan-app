@@ -1,0 +1,700 @@
+{
+  "joue_le": "2026-10-01T09:39:34.279Z",
+  "rapport": "L2-STAGING.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre l2-ln-korrektur",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "l2-ln-korrektur",
+      "origine": "L2 (Wortlaut 263 ② et ⑥) — le LN-Manager corrige le Leistungsnachweis cellule par cellule, et le renvoi au manager est offert",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif (l ecran des Leistungsnachweise lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran « Leistungsnachweise » se rend (entree « Leistungsnachweise1 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet « LNW-Vorbereitung » s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet LNW-Vorbereitung est rendu (ecran : true, choix de Baustelle : true)"
+        },
+        {
+          "ok": true,
+          "phrase": "① l ecran de correction s ouvre par « Bearbeiten »"
+        },
+        {
+          "ok": true,
+          "phrase": "① la saisie cellule par cellule est rendue (section : true, verrouillee : false, refus : null)"
+        },
+        {
+          "ok": true,
+          "phrase": "① l ecran de correction porte des champs a corriger (cellules : 444, champs : 67, lignes : 55, tableaux : 8)"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran de correction ne deborde pas en largeur (1280 vs 1280)"
+        },
+        {
+          "ok": true,
+          "phrase": "③ avant tout changement, « Änderungen speichern » est DESACTIVE et dit son motif (lu : {\"texte\":\"Änderungen speichern\",\"off\":true,\"titre\":\"Noch nichts geändert — es gibt nichts zu speichern.\",\"boite\":{\"x\":190,\"y\":5994,\"w\":900,\"h\":45}})"
+        },
+        {
+          "ok": true,
+          "phrase": "③ avant tout changement, « Verwerfen » est desactive : il n y a rien a jeter (lu : {\"off\":true,\"titre\":\"Noch nichts geändert — es gibt nichts zu verwerfen.\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "② une cellule accepte la saisie (\"Nr · Zeile 1\")"
+        },
+        {
+          "ok": true,
+          "phrase": "② la valeur corrigee TIENT dans son champ apres le rendu de React (lu : [\"Muster-Probe 01.10\",\"M03 Camille Perrin\",\"24.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ apres le changement, « Änderungen speichern » devient actif et compte les changements ouverts (lu : {\"texte\":\"Änderungen speichern (1)\",\"off\":false,\"titre\":\"Die geänderten Angaben in das Dokument schreiben.\",\"boite\":{\"x\":190,\"y\":3958,\"w\":900,\"h\":45}})"
+        },
+        {
+          "ok": true,
+          "phrase": "② la cellule changee offre son « ↺ » de remise a « zu ergänzen » (avant : 0, apres : 435)"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde a JETE sa saisie : « Änderungen speichern » est de nouveau desactive, rien n a ete ecrit (lu : {\"texte\":\"Änderungen speichern\",\"off\":true,\"titre\":\"Noch nichts geändert — es gibt nichts zu speichern.\",\"boite\":{\"x\":190,\"y\":3958,\"w\":900,\"h\":45}})"
+        },
+        {
+          "ok": true,
+          "phrase": "la marque de la sonde ne reste dans aucune cellule (lu : [\"1\",\"M03 Camille Perrin\",\"24.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "④ Wortlaut 263 ⑥ — le renvoi au manager est offert sur cet ecran, avec sa boite (lu : [{\"texte\":\"↩ An den LN-Manager zurück\",\"off\":true,\"titre\":\"Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.\",\"boite\":{\"x\":177,\"y\":-1766,\"w\":221,\"h\":44}}])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "l2_navi": {
+          "ok": true,
+          "libelle": "Leistungsnachweise1"
+        },
+        "l2_volet": {
+          "ok": true,
+          "texte": "LNW-Vorbereitung",
+          "boite": {
+            "x": 882,
+            "y": 432,
+            "w": 144,
+            "h": 35
+          }
+        },
+        "l2_lnw": {
+          "schirm_la": true,
+          "wahl_la": true,
+          "options": [
+            {
+              "v": "",
+              "t": "— Baustelle wählen —"
+            },
+            {
+              "v": "28.09-04.10.26|0",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|6",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|4",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|7",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|5",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|9",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|10",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|1",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|11",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|2",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|3",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|8",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|14",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|16",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|17",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|15",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|18",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|19",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|12",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|13",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 29.09."
+            },
+            {
+              "v": "28.09-04.10.26|20",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|22",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|21",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 30.09."
+            },
+            {
+              "v": "28.09-04.10.26|24",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|25",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|26",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|28",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|29",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|23",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|27",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|30",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|32",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|33",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|35",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|31",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|36",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|34",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 02.10."
+            },
+            {
+              "v": "28.09-04.10.26|38",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|40",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|42",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|43",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|37",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|41",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|39",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 03.10."
+            },
+            {
+              "v": "28.09-04.10.26|45",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|48",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|50",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|51",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|44",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|49",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|46",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            },
+            {
+              "v": "28.09-04.10.26|47",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            }
+          ],
+          "choisie": "",
+          "leer": [
+            "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche."
+          ],
+          "vorlagen": 0,
+          "boutons": []
+        },
+        "l2_essais_baustellen": {
+          "nb_options": 52,
+          "essais": [
+            {
+              "baustelle": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+              "vorlagen": 1,
+              "leer": [],
+              "ouvre": "Öffnen",
+              "boutons_vus": null
+            }
+          ]
+        },
+        "l2_avant_bearbeiten": {
+          "korrektur_la": false,
+          "zurueck_an_manager": [
+            {
+              "texte": "↩ An den LN-Manager zurück",
+              "off": true,
+              "titre": "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+              "boite": {
+                "x": 177,
+                "y": 270,
+                "w": 221,
+                "h": 44
+              }
+            }
+          ]
+        },
+        "l2_bearbeiten": {
+          "ok": true,
+          "texte": "✎ Bearbeiten"
+        },
+        "l2_korrektur": {
+          "korrektur_la": true,
+          "gesperrt_la": false,
+          "refus": null,
+          "zellen_nb": 444,
+          "zellen": [
+            {
+              "k": 0,
+              "valeur": "1",
+              "etiquette": "Nr · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 199,
+                "y": 2464,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 1,
+              "valeur": "M03 Camille Perrin",
+              "etiquette": "Name /\nMitarbeiter · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 496,
+                "y": 2464,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 2,
+              "valeur": "24.",
+              "etiquette": "Datum · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 792,
+                "y": 2464,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 3,
+              "valeur": "DO",
+              "etiquette": "Tag · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 199,
+                "y": 2534,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 4,
+              "valeur": "06:00",
+              "etiquette": "von\nStd. / Min. · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 496,
+                "y": 2534,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 5,
+              "valeur": "18:00",
+              "etiquette": "bis\nStd. / Min. · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 792,
+                "y": 2534,
+                "w": 241,
+                "h": 44
+              }
+            }
+          ],
+          "felder_nb": 67,
+          "zeilen_nb": 55,
+          "tabellen_nb": 8,
+          "zuruecksetzen_nb": 435,
+          "speichern": {
+            "texte": "Änderungen speichern",
+            "off": true,
+            "titre": "Noch nichts geändert — es gibt nichts zu speichern.",
+            "boite": {
+              "x": 190,
+              "y": 5994,
+              "w": 900,
+              "h": 45
+            }
+          },
+          "verwerfen": {
+            "off": true,
+            "titre": "Noch nichts geändert — es gibt nichts zu verwerfen."
+          },
+          "zurueck_an_manager": [
+            {
+              "texte": "↩ An den LN-Manager zurück",
+              "off": true,
+              "titre": "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+              "boite": {
+                "x": 177,
+                "y": 270,
+                "w": 221,
+                "h": 44
+              }
+            }
+          ],
+          "decisions_de_wilfrid": {
+            "konform": false,
+            "blockschrift": true
+          },
+          "page_scrollWidth": 1280,
+          "page_clientWidth": 1280
+        },
+        "l2_saisie": {
+          "cible": "lnw-bearbeiten.zelle",
+          "ok": true,
+          "avant": "1",
+          "etiquette": "Nr · Zeile 1"
+        },
+        "l2_apres_saisie": {
+          "zellen": [
+            {
+              "k": 0,
+              "valeur": "Muster-Probe 01.10",
+              "etiquette": "Nr · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 199,
+                "y": 428,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 1,
+              "valeur": "M03 Camille Perrin",
+              "etiquette": "Name /\nMitarbeiter · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 496,
+                "y": 428,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 2,
+              "valeur": "24.",
+              "etiquette": "Datum · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 792,
+                "y": 428,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 3,
+              "valeur": "DO",
+              "etiquette": "Tag · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 199,
+                "y": 498,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 4,
+              "valeur": "06:00",
+              "etiquette": "von\nStd. / Min. · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 496,
+                "y": 498,
+                "w": 241,
+                "h": 44
+              }
+            },
+            {
+              "k": 5,
+              "valeur": "18:00",
+              "etiquette": "bis\nStd. / Min. · Zeile 1",
+              "place": "zu ergänzen",
+              "off": false,
+              "boite": {
+                "x": 792,
+                "y": 498,
+                "w": 241,
+                "h": 44
+              }
+            }
+          ],
+          "speichern": {
+            "texte": "Änderungen speichern (1)",
+            "off": false,
+            "titre": "Die geänderten Angaben in das Dokument schreiben.",
+            "boite": {
+              "x": 190,
+              "y": 3958,
+              "w": 900,
+              "h": 45
+            }
+          },
+          "verwerfen": {
+            "off": false,
+            "titre": "Die offenen Änderungen verwerfen — das Dokument bleibt, wie es ist."
+          },
+          "zuruecksetzen_nb": 435
+        },
+        "l2_verworfen": {
+          "jette": {
+            "ok": true
+          },
+          "speichern": {
+            "texte": "Änderungen speichern",
+            "off": true,
+            "titre": "Noch nichts geändert — es gibt nichts zu speichern.",
+            "boite": {
+              "x": 190,
+              "y": 3958,
+              "w": 900,
+              "h": 45
+            }
+          },
+          "zellen": [
+            "1",
+            "M03 Camille Perrin",
+            "24."
+          ]
+        },
+        "l2_zurueck_an_manager": [
+          {
+            "texte": "↩ An den LN-Manager zurück",
+            "off": true,
+            "titre": "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+            "boite": {
+              "x": 177,
+              "y": -1766,
+              "w": 221,
+              "h": 44
+            }
+          }
+        ],
+        "l2_decisions_de_wilfrid": {
+          "konform": false,
+          "blockschrift": true
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.7,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

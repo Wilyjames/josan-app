@@ -195,6 +195,8 @@ export function demoData(){
   //  vide, et c'est la démo qu'il faut corriger, pas la règle.
   //
   //  On remplit donc la colonne comme l'entreprise le fait vraiment :
+  //    Wortlaut 199 (12.09) : la démo documente toutes les Abteilungen — elle
+  //    remplit « Abgerechnet als » comme l'entreprise le fait.
   //    · la semaine PASSÉE est abgerechnet en entier (elle est facturée) ;
   //    · la semaine EN COURS l'est en partie (les premiers chantiers), et une
   //      Schicht y est abgerechnet sous un AUTRE nom — le remplacement, ce

@@ -18,6 +18,14 @@ import { FONT_STACK, FONT_MONO, FS_SKALA, css } from "../styles.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 
+/** Le texte SANS ses commentaires — les deux écritures de la maison, celle en
+ *  bloc et celle en fin de ligne. Le double oblique n'est retiré que s'il
+ *  n'est pas précédé de deux-points : un « https:// » n'est pas un
+ *  commentaire, et le confondre couperait une URL en deux. */
+const ohneKommentare = (s) => String(s)
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+
 function fichiers(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
@@ -143,7 +151,21 @@ describe("les tailles de texte suivent une échelle", () => {
     for (const f of fichiers(SRC)) {
       const rel = path.relative(SRC, f).replace(/\\/g, "/");
       if (DRUCK.includes(rel)) continue;
-      const src = fs.readFileSync(f, "utf8");
+      // ============================================================
+      //  30.09.2026 · P5 — UN COMMENTAIRE N EST PAS UNE REGLE.
+      //
+      //  Cette garde lisait le fichier ENTIER, commentaires compris. Le jour
+      //  ou P3 a ecrit, dans le commentaire de son bloc, la mesure qu il
+      //  venait de faire (« .team-pill — une pastille d etiquette :
+      //  font-size:11px »), la garde a condamne la PHRASE QUI EXPLIQUE la
+      //  regle au lieu d une regle. C est le defaut nomme par P2 le 29.09 :
+      //  deux gardes de la maison lisent la feuille commentaires compris.
+      //
+      //  On retire les commentaires avant de juger. La garde ne s affaiblit
+      //  pas : elle juge desormais exactement ce qu elle dit juger, et son
+      //  temoin positif (cas suivant) le mesure.
+      // ============================================================
+      const src = ohneKommentare(fs.readFileSync(f, "utf8"));
       for (const m of src.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))
         if (!EINZELSTUECKE.has(+m[1])) fautifs.push(`${rel}: font-size:${m[1]}px`);
       for (const m of src.matchAll(/fontSize:\s*(\d+(?:\.\d+)?)(?=[,}\s])/g))

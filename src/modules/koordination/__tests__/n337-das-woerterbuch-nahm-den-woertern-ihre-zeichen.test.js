@@ -65,6 +65,9 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { eskalationen } from "../logic.js";
+// 29.09.2026 · D4 — le Morgen-Digest rend la phrase de la REGLE, plus une
+// seconde ecrite a la main : une seule cle pour un fait.
+import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
 
@@ -838,6 +841,11 @@ const LOT_L209 = {
 // re-accentueur automatique vienne les « corriger ».
 const INTACTS_L209 = [
   ["tr", "Datencenter", "Veri merkezi"], // NEUF — `merkezi` est le turc juste ; `merkezî` est une autre graphie, plus ancienne
+  // 30.09 (P5) : NEUF — nominatif polonais, juste et sans signe. Le detecteur
+  // le nomme depuis qu une explication neuve des ecrans du Nachweis emploie
+  // l instrumental « wykonawcą ». Les deux formes sont correctes ; c est une
+  // innocente de plus, pas une valeur dont on aurait retire les signes.
+  ["pl", "Auftragnehmer", "Wykonawca"],
   ["tr", "Optimierbar", "Optimize edilebilir"], // NEUF — le detecteur voit la MAJUSCULE `OPTİMİZE` ailleurs ; `optimize` minuscule est juste
   ["tr", "Nicht optimiert", "Optimize edilmedi"], // NEUF — meme raison
   ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
@@ -1003,7 +1011,53 @@ const PORTEURS_L209 = [
 // koordination (« Grund der Löschung (Pflicht) » → « Silme gerekçesi
 // (zorunlu) ») ont déplacé la digue dans le bon sens : une valeur turque de
 // moins sans ses signes. La digue descend, elle ne remonte pas.
-const PLAFOND = { fr: 9, tr: 18, pl: 8, ro: 11 };
+// 29.09 (phase C) : tr 18 → 17 — « Fristen » n'est plus un candidat, ses mots
+// sont devenus legitimes par les libelles turcs des ecrans neufs (voir ㉓).
+// fr, pl et ro ne montent pas : les sept valeurs neuves sans signes ont ete
+// corrigees a la source (generer, etablie, recalcule, wersje x3, iesi afara).
+// 29.09 (D3, le lecteur unique de Bericht) : LA DIGUE NE BOUGE PAS, ET IL A
+// FALLU UNE CORRECTION POUR ÇA. Les trente-sept clés du lecteur, traduites
+// avec leurs signes dans les cinq langues, ont fait monter le turc de 17 à 18
+// — non pas parce qu'une valeur neuve manquait ses signes, mais parce qu'une
+// valeur NEUVE et JUSTE (« Mevcut bir göreve bağla ») a enfin donné au
+// balayage le mot correctement écrit qui lui manquait. Il a aussitôt nommé
+// l'ancienne : « Schuldfrage entscheiden » se lisait « Kusuru karara bagla »,
+// et le verbe turc s'écrit « bağla ». Le défaut a été corrigé à la source,
+// pas plafonné : le compte turc revient à 17 de lui-même. La digue descend,
+// elle ne remonte pas — et ici elle est restée où elle était.
+// 30.09 (P5, l'intégration des phases P, C bis, D, S et Z) : tr 17 → 16,
+// pl 8 → 9. DEUX MOUVEMENTS, ET AUCUN N'EST UNE VALEUR SANS SES SIGNES.
+//   · LE TURC DESCEND. « Datencenter » (« Veri merkezi ») n'est plus un
+//     candidat : les libellés turcs des écrans neufs écrivent « merkezi » nu
+//     dans des phrases qui, elles, portent leurs signes — le mot est devenu
+//     légitime, exactement comme « Fristen » le 29.09. Sa valeur reste pinnée
+//     aux innocentes ; seule sa candidature est levée (voir ㉓).
+//   · LE POLONAIS MONTE D'UN, ET C'EST UNE INNOCENTE. « Auftragnehmer » se
+//     dit « Wykonawca » au nominatif, sans aucun signe, et c'est juste. Le
+//     balayage le nomme parce qu'une explication neuve des écrans du Nachweis
+//     emploie l'instrumental « wykonawcą ». Rien n'a perdu ses signes : c'est
+//     le dictionnaire qui a grandi et donné au détecteur une forme fléchie
+//     qu'il n'avait pas. La valeur entre aux innocentes, et le plafond dit la
+//     mesure plutôt que de la maquiller.
+// 30.09.2026 — la digue baisse : les traductions saisies sans leurs signes
+// (unites, Cerceve, Nieprawidlowa, cofnieta, leza/dlugo, czesciowa, Data
+// invalida, Incheiati, finante, unitati, Urmatorul, parasesc) les ont retrouvés.
+// 30.09.2026 — la digue baisse : les traductions saisies sans leurs signes
+// (unites, Cerceve, Nieprawidlowa, cofnieta, leza/dlugo, czesciowa, Data
+// invalida, Incheiati, finante, unitati, Urmatorul, parasesc) les ont retrouvés.
+//
+// 01.10.2026 — elle baisse encore, et c'est le turc qui descend : 15 → 13. Les
+// mille deux cents clés arrivées ce matin (R13, l'ArbZG, les obligations, le
+// Nachweis-Paket, le Tankgeld) ont fait déborder le polonais et le roumain, et
+// trois valeurs étaient en cause. Deux étaient de vrais signes manquants,
+// « Rozwiazanie » et « odmowa przyjecia » ; la troisième était une traduction
+// FAUSSE, « Harta din centrul de date » (la carte) pour « Aus Datencenter
+// zuordnen » (attribuer depuis le centre de données), devenue « Atribuie din
+// centrul de date ». La digue ne monte jamais : elle a donc été réécrite vers le
+// bas par scripts/reprise/n337-plafond.mjs, qui liste les candidats et laisse le
+// jugement à une main humaine — les majuscules turques (HAFTALIK, SIRASI) et les
+// impératifs polonais (Odpowiedz) n'ont PAS de signes à retrouver.
+const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 5 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
@@ -1067,11 +1121,29 @@ describe("n°337 · KETTE — koordination → i18n → ecran, et retour", () =>
     expect(ttFor("ro", stem)).toBe("Angajat neplanificabil — dovada lipsește, a expirat sau nu este verificată");
   });
 
-  it("⑦ la ligne du Morgen-Digest du GF passe par la MEME cle courte", () => {
-    // Le cockpit range ses lignes dans un tableau puis rend `tt(p.text)` : la
-    // cle vient de la source, pas d'un litteral que le gardien saurait lire.
-    expect(GF_SOURCE).toMatch(/text:\s*"Mitarbeiter nicht planbar"/);
-    expect(GF_SOURCE).toMatch(/\{tt\(p\.text\)\}/);
+  it("⑦ le Morgen-Digest du GF passe par la MEME cle que le radar", () => {
+    // 29.09.2026 · D4 — CE BANC SUIT LE CODE LA OU IL A BOUGE, ET IL SERRE.
+    //
+    // Jusqu'ici, ce meme fait portait DEUX phrases : la longue au radar du
+    // Teamleiter (`eskalationen`), la courte au digest de la GF, ecrite a la
+    // main dans le cockpit. Deux cles pour un fait, c'est exactement la
+    // recopie sous un autre titre que la mission D4 ferme. Le digest est
+    // devenu une VUE de la file unique : il rend la phrase de la REGLE, donc
+    // la meme que le radar, avec le meme identifiant de fait.
+    //
+    // Ce que ce banc garde, et qui ne faiblit pas : la cle que l'ecran rend
+    // est celle que le dictionnaire porte, et ses traductions gardent leurs
+    // signes. Ce qu'il gagne : il n'y a plus qu'UNE cle a garder.
+    const regel = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "ma_nicht_planbar");
+    expect(regel, "la regle `nicht planbar` a disparu de la file").toBeTruthy();
+    expect(regel.text).toBe(STEM);
+    // le cockpit n'ecrit plus sa propre phrase pour ce fait
+    expect(GF_SOURCE).not.toMatch(/text:\s*"Mitarbeiter nicht planbar"/);
+    expect(GF_SOURCE, "le digest ne rend plus la file").toMatch(/digestSicht\(/);
+    // et les deux cles restent au dictionnaire, avec leurs signes — la courte
+    // n'a ete retiree de nulle part, elle a seulement cesse d'etre une
+    // SECONDE version du meme fait.
+    expect(ttFor("tr", STEM)).toBe("Çalışan planlanamıyor — belge eksik, süresi dolmuş veya kontrol edilmemiş");
     expect(ttFor("tr", COURT)).toBe("Planlanamayan çalışanlar");
     expect(ttFor("ro", COURT)).toBe("Angajați neplanificabili");
   });
@@ -1274,7 +1346,15 @@ describe("n°337 · LOT L209 — les 100 valeurs vues dans les boites et les for
     // Sa valeur reste pinnee ci-dessus ; seule la candidature est levee.
     // 04.09 (04 h 25) : meme levee pour « Pflicht — Klick hebt auf » (fr) — les libelles francais
     // poses a la ronde 6 ont rendu ses mots legitimes ; la valeur reste pinnee ci-dessus.
-    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf"]);
+    // 29.09 (phase C) : meme levee pour « Fristen » (tr) — les libelles turcs
+    // poses par les ecrans de la phase C ont rendu ses mots legitimes ; la
+    // valeur reste pinnee ci-dessus, seule la candidature est levee.
+    // 30.09 (P5) : meme levee pour « Datencenter » (tr) — « merkezi » est
+    // desormais ecrit nu dans des phrases turques qui portent leurs signes,
+    // posees par les ecrans des phases P, C bis, D et S. La valeur reste
+    // pinnee ci-dessus ; seule la candidature est levee (voir PLAFOND).
+    const PLUS_CANDIDAT = new Set(["tr" + "\u0000" + "Zu prüfen", "fr" + "\u0000" + "Pflicht — Klick hebt auf",
+      "tr" + "\u0000" + "Fristen", "tr" + "\u0000" + "Datencenter"]);
     for (const [langue, cle] of INTACTS_L209) {
       if (PLUS_CANDIDAT.has(langue + "\u0000" + cle)) continue;
       expect(encore.has(langue + "\u0000" + cle), `${langue} · ${cle} doit rester un candidat`).toBe(true);

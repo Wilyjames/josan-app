@@ -1280,12 +1280,30 @@ function main(argv) {
   const iRot = argv.indexOf("--rot");
   if (iRot >= 0) {
     const nur = argv[iRot + 1] || "";
+    let gezeigt = 0;
     for (const t of tore) for (const k of KONTROLLEN) {
       const c = t.kontrollen[k] || {};
       if (c.stand !== "rot") continue;
       if (nur && !k.toLowerCase().includes(nur.toLowerCase())) continue;
+      gezeigt += 1;
       console.log(k.padEnd(20) + (c.grund || "").padEnd(4) + t.porte.padEnd(52)
         + t.datei + ":" + t.zeile);
+    }
+    // ------------------------------------------------------------
+    //  01.10.2026 · LE CODE DE SORTIE NE JUGEAIT RIEN (mesuré par l'agent S1).
+    //
+    //  Ce script n'appelait `process.exit` NULLE PART : `--rot` rendait donc 0
+    //  en imprimant des rouges, et une consigne qui dit « lis le code de sortie
+    //  nu, sans tube » obtenait un vert sur deux portes rouges. Deux agents et
+    //  une fenêtre ont lu ce 0 le même matin. Un instrument dont le verdict
+    //  n'est pas dans son code de sortie est un faux vert en attente.
+    //
+    //  Désormais : 0 quand aucune porte ne sort, 1 quand au moins une sort. La
+    //  SORTIE reste la même, donc rien de ce qui la lit ne change de sens.
+    // ------------------------------------------------------------
+    if (gezeigt > 0) {
+      console.log(`\n${gezeigt} ligne(s) rouge(s) : code de sortie 1.`);
+      process.exitCode = 1;
     }
     return;
   }

@@ -87,7 +87,14 @@ vi.mock("@tanstack/react-query", () => {
   });
   class QueryClient {}
   const QueryClientProvider = ({ children }) => children;
-  return { useQuery, useQueryClient, QueryClient, QueryClientProvider };
+  // 30.09.2026 — E2 (KonditionenGueltigAb) écrit par useMutation : le double
+  // rend un objet inerte, comme useQueryClient ; l'audit ne mesure que le rendu.
+  const useMutation = (opts) => {
+    const o = opts || {};
+    return { mutate: () => {}, mutateAsync: async (v) => (o.mutationFn ? o.mutationFn(v) : undefined),
+      isPending: false, isLoading: false, isError: false, isSuccess: false, error: null, data: undefined, reset: () => {} };
+  };
+  return { useQuery, useMutation, useQueryClient, QueryClient, QueryClientProvider };
 });
 
 // ------------------------------------------------------------
@@ -415,7 +422,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   });
 
   it("⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison", () => {
-    //  Ces quinze-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
+    //  Ces dix-huit-là rendent `null` PAR DESSEIN quand il n'y a rien à montrer :
     //  un Wächter sans alerte, un dialogue fermé, un bandeau sans avis, un lien
     //  sans fichier. Leur vide est juste — mais il ne prouve rien sur les
     //  poisons, et il doit donc être NOMMÉ. Le jour où un écran qui peignait
@@ -427,20 +434,51 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
+      // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document
+      // NI gabarit, l'aperçu n'a rien à montrer, et une feuille vide avec un
+      // bandeau ferait croire à un document qui n'existe pas. Même désaveu que
+      // `DokumentPruefDialog` juste en dessous. Cet écran PEINT dès qu'on lui
+      // passe les deux ; ses bancs de livraison le mesurent autrement
+      // (modules/dateien/__tests__/f4-dokument-ansicht-charte-und-sprachen).
+      "dateien/DokumentAnsicht",
       "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
       "datencenter/DokumentPruefung",      // aucun document à contrôler
+      // 29.09.2026 · W2 — « wer plant gerade ». Sans liste MESURÉE, le
+      // composant ne rend rien du tout, et c'est le contraire d'une panne :
+      // `null` n'est pas `[]`. Une pastille « personne » affirmerait que
+      // personne ne travaille sur ce Kasten, alors que la seule chose qu'on
+      // sache est qu'on n'a pas encore regardé. Il PEINT dès qu'on lui passe
+      // une liste ; son banc de livraison le mesure ainsi
+      // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
+      "einsatzsteuerung/PlanPraesenz",
       "fuhrpark/FuhrparkWaechter",         // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter",
       "ln/LnPruefPanel",                   // liste vide
+      // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
+      // L'écran de correction du Leistungsnachweis-Manager se monte DANS
+      // `dateien/DokumentAnsicht`, qui ne l'ouvre que sur un document et son
+      // gabarit ; sans les deux, il n'a aucune case à offrir, et une grille de
+      // champs vides ferait croire à un Leistungsnachweis qui n'existe pas.
+      // Même désaveu que l'aperçu qui le porte, deux lignes plus haut. Il PEINT
+      // dès qu'on lui passe les deux, et son banc de livraison le mesure ainsi
+      // (lib/__tests__/wortlaut-263-der-ln-wird-digital, bloc « l'écran rendu
+      // offre la correction »).
+      "ln/LnwBearbeiten",
       "material/MaterialWaechter",
       "notation/MaStellungnahme",          // `if (st.laedt || !st.liste.length) return null`
       "notation/StellungnahmeBanner",      // aucun avis ouvert sur la Baustelle
+      // 30.09.2026 · P5 — `if (!bar.eintraege.length) return null`. La barre
+      // mobile se construit à partir du MENU du profil : sans menu, elle n'a
+      // aucune entrée, et une barre vide collée au bas de l'écran serait un
+      // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
+      // son banc de livraison la mesure ainsi (p3.coque, section 8).
+      "schale/Mobbar",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces quinze s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces dix-huit s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

@@ -12,9 +12,10 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
-import { clean, euro, prozent } from "../../../lib/format.js";
+import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
 import { frage } from "../../../lib/frage.js";
@@ -23,7 +24,18 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 // 03.09.2026 — Q7 bis : l'acteur de session, pour NOMMER qui tranche un Ziel.
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { useKoordination } from "../hooks.js";
+// 29.09.2026 · D4 — LA FILE UNIQUE, VUE DE CE COCKPIT. Le radar cesse d'être
+// une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
+// avec leur identifiant, leur cause, leur preuve et leur ancre.
+import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
+// 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
+// `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
+// « Schicht nicht bestätigt » ne sortait JAMAIS, et le Teamleiter lisait
+// « aucune » là où personne n'avait compté. Il compte désormais par la MÊME
+// porte que le cockpit de la Geschäftsführung — ou il se tait.
+import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
@@ -34,7 +46,11 @@ import {
   KOORD_ROLLEN, TODO_PRIO, TODO_STATUS, TODO_QUELLE, abteilungIc,
   statusInfo, quelleInfo, prioInfo, istUeberfaellig,
   todosNachRolle, todosSortiert, todosFiltern, todoZusammenfassung, ueberwachung,
-  zielStatusInfo, zieleDerPeriode, zielFortschritt, eskalationen,
+  zielStatusInfo, zieleDerPeriode, zielFortschritt,
+  // 05.09.2026 — décision 22 : la Frist ACCEPTÉE est l'opposable. D4 la donne
+  // à la file : la file et le calendrier ne peuvent pas porter deux dates
+  // pour la même urgence.
+  massgeblicheFrist,
   // 17.09.2026 — la règle A1 : l'écran refuse ce que la porte refuse. Le bloc
   // voisin `MeineZiele` consulte déjà `darfZielMelden` avant de rendre son
   // bouton ; ici, cinq boutons de verdict s'affichaient sur un Ziel posé par
@@ -47,8 +63,10 @@ import {
   // l ecran `berichte` n appartient qu a la GF et a l Admin (roles.js).
   letzteBerichte, klickbar,
   // 04.09.2026 (17 h 45) - Wilfrid : « un rapport soit journalier soit de la
-  // semaine ». Ce que COUVRE un rapport se lit par la seule autorite.
-  berichtPeriode,
+  // semaine ». Ce que COUVRE un rapport se lit par la seule autorite - et
+  // depuis le 29.09 (D3) c est `BerichtLeser` qui l appelle, pas cet ecran :
+  // l en-tete de lecture ne s ecrit plus ici. `BerichtChips` porte toujours
+  // la paire periode / temps couvert sur chaque ligne de la liste.
   // 05.09.2026 (09 h 05), ordre de Wilfrid - LA BOITE DES BERICHTE RECUS se
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
@@ -63,6 +81,14 @@ import { aufgabeLoeschenMitFrage } from "../../todo/components/TodoEcke.jsx";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
   from "./BerichtEingang.jsx";
+// 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE, le même qu'à la
+// Geschäftsführung. Ce qui était une copie devient un import.
+import BerichtLeser from "./BerichtLeser.jsx";
+// 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
+// LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
+// règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
+// serait le défaut qu'elle vient de fermer, une marche plus haut.
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -74,6 +100,14 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
+  // 29.09.2026 · D4 — LA SOURCE DES CONFIRMATIONS, ENFIN LUE ICI.
+  // `useUnbestaetigt` est la porte que le Zahlen-Cockpit de la GF emploie
+  // depuis toujours (`GfCockpit.jsx`, `ub.badge`). En la lisant ici, les deux
+  // cockpits cessent de dire deux choses du même fait — « un chiffre, une
+  // source » (section 4A, règle 1). Sans `waState`, les relances envoyées ne
+  // sont pas connues : cela ne change NI la population des non confirmés NI
+  // son compte, seulement l'échéance de relance, qui ne sert pas ici.
+  const ub = useUnbestaetigt(week);
 
   return useMemo(() => {
     const anfragen = lt.anfragen || [];
@@ -97,17 +131,30 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       .filter((e) => (e.nachweisPflichtig ?? e.zaehlt) && e.needsLn)
       .map((e) => e.title);
     const todosUeberfaellig = (ko.todos || []).filter((t) => istUeberfaellig(t)).length;
+    // 29.09.2026 · D4 — §7.3, ligne 8 : « le radar compte les überfällig,
+    // jamais les blockiert, alors que TODO_STATUS porte cet état ». La
+    // population est NOMMÉE (la file sait alors dire laquelle), et sa Frist
+    // est l'OPPOSABLE — la même que le calendrier et le retard.
+    const todosBlockiert = (ko.todos || [])
+      .filter((t) => t && t.status === "blockiert")
+      .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) }));
     return {
       kraftstoffOffen, belegeFehlen, lnFehlt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.length,
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
-      todosUeberfaellig,
+      todosUeberfaellig, todosBlockiert,
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
+      // 29.09.2026 · D4 — LE COMPTE DES CONFIRMATIONS, OU RIEN.
+      // `undefined` tant que la semaine n'est pas là ou que la lecture n'a
+      // pas répondu : la file écrit alors « nicht gemessen ». Un `0` rendu
+      // par une source qu'on n'a pas encore lue serait exactement le n°450 —
+      // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
+      bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos]);
+  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt]);
 }
 
 // ============================================================
@@ -136,7 +183,12 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
 // ============================================================
 // Exporte (04.09.2026, 17 h 45) pour que le banc RENDE ce bloc : la periode
 // et sa date sont des faits d ecran. Ses donnees arrivent par `ko`.
-export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
+// 30.09.2026 · D5 — `person` porte le NOM de qui lit et de qui ajoute une
+// pièce ; `akteur` garde le PROFIL, et `drole` retombe dessus comme hier.
+// Sans `person`, « gelesen von … » nommait « Teamleiter » et non un homme
+// (n°159). Le repli reste le profil : taire le lecteur serait pire.
+export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }) {
+  const wer = person || akteur;
   const [alle, setAlle] = useState(false);
   const [archivOffen, setArchivOffen] = useState(false);
   // 05.09.2026 (09 h 05) — le classement de la boîte, à l'identique de la GF :
@@ -148,39 +200,36 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   const letzte = useMemo(() => letzteBerichte(ko.berichte), [ko.berichte]);
   const archiv = useMemo(() => berichteEingang(ko.berichte, { ...f, status: "", archiv: true }), [ko.berichte, f]);
 
-  // La MÊME boîte de lecture que `GfCockpit > Berichte` (construite ce matin,
-  // 13 h 20) : texte entier, jamais tronqué, et une ligne par Kennzahl —
-  // certains rapports n'ont QUE des chiffres. `okLabel` obligatoire (n145).
-  const lesenText = (b) => {
-    const roh = b.text == null ? "" : String(b.text).trim();
-    const zeilen = b.kennzahlen
-      ? Object.entries(b.kennzahlen).map(([kk, vv]) => `${kk} : ${typeof vv === "number" && vv > 100 ? euro(vv) : String(vv)}`)
-      : [];
-    const kopf = roh || tt("Dieser Bericht hat keinen Text — nur Kennzahlen.");
-    return zeilen.length ? `${kopf}\n\n${zeilen.join("\n")}` : kopf;
-  };
-  // 04.09.2026 (17 h 45) — Wilfrid : « un rapport soit journalier soit de la
-  // semaine ». Même en-tête que la GF, et pour la même raison : « Abteilung ·
-  // date » sur un Wochenbericht n'affichait que son LUNDI, sans dire que
-  // c'était une semaine. `berichtPeriode` est l'autorité unique.
-  const kopf = (b) => { const p = berichtPeriode(b); return `${rolleLabel(b.abteilung)} · ${tt(p.label)} · ${p.zeitraum}`; };
-  // 05.09.2026 (09 h 05) — OUVRIR, C'EST LIRE : même geste que chez la GF, et
-  // le même accusé part chez l'auteur. Idempotent : rouvrir ne re-sonne pas.
+  // ------------------------------------------------------------
+  //  29.09.2026 · MISSION D3 (update 6) — LE MÊME LECTEUR QUE LA GF, ET
+  //  CETTE FOIS C'EST VRAI.
+  //
+  //  Le commentaire d'hier disait « la MÊME boîte de lecture que GfCockpit »
+  //  et c'était une COPIE : deux `lesenText`, deux `kopf`, déjà divergents
+  //  d'un commentaire, dans deux fichiers. Le composant `BerichtLeser` est
+  //  maintenant le seul lecteur de la maison, monté ici et là-bas ; il n'y a
+  //  plus rien à recopier, donc plus rien qui puisse diverger.
+  //
+  //  OUVRIR, C'EST LIRE (05.09) — la marque part en best-effort, avant le
+  //  panneau, et elle est idempotente par personne (`berichtAlsGelesen`).
+  //  Les filtres de la boîte ne bougent pas : `f`, `alle` et `archivOffen`
+  //  vivent dans ce composant, et le retour repose l'écran tel quel.
+  // ------------------------------------------------------------
+  const [offenId, setOffenId] = useState(null);
+  const offen = useMemo(
+    () => (ko.berichte || []).find((x) => x && x.id === offenId) || null,
+    [ko.berichte, offenId]);
   const lesen = async (b) => {
-    if (ko.berichtGelesen && !b.gelesenAm) {
-      try { await ko.berichtGelesen({ id: b.id, akteur, rolle: drole }); }
+    setOffenId(b.id);
+    const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
+    if (tor) {
+      try { await tor({ id: b.id, akteur: wer, rolle: drole }); }
       catch { /* la lecture ne dépend pas de sa marque */ }
     }
-    return frage({
-      titel: b.titel || tt("Bericht"),
-      text: kopf(b),
-      details: lesenText(b),
-      okLabel: tt("Schließen"),
-    });
   };
   const setzeStatus = async (b, status) => {
     try {
-      await ko.berichtStatusSetzen({ id: b.id, status, akteur, rolle: drole });
+      await ko.berichtStatusSetzen({ id: b.id, status, akteur: wer, rolle: drole });
       toast && toast("✓ " + tt("Bericht-Status geändert"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -206,6 +255,28 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   };
 
   const zeigen = alle ? liste : [...letzte.values()];
+  // 29.09.2026 (D3) — LE PANNEAU PREND LA PLACE DU BLOC. Un lecteur coincé
+  // sous deux listes n'est pas un lecteur ; et les listes restent montées à
+  // l'ÉTAT, pas au DOM, donc « ← Zurück zur Liste » ne perd aucun filtre.
+  if (offen) {
+    return (
+      <BerichtLeser
+        bericht={offen} akteur={wer} drole={drole}
+        aufgaben={ko.todos || null}
+        onSchliessen={() => setOffenId(null)}
+        onStatus={setzeStatus}
+        onAnlageNachreichen={ko.berichtAnlageNachreichen
+          ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur: wer, rolle: drole })
+          : null}
+        onAnlageEntfernen={ko.berichtAnlageEntfernen
+          ? (b, a) => ko.berichtAnlageEntfernen({ id: b.id, anlageId: a.id, akteur: wer, rolle: drole })
+          : null}
+        onAufgabeNeu={ko.todoSpeichern ? (vorlage) => ko.todoSpeichern(vorlage) : null}
+        onAufgabeVerweis={ko.todoSpeichern ? (verweis) => ko.todoSpeichern(verweis) : null}
+        onFehler={(txt) => toast && txt && toast(txt, "err")}
+      />
+    );
+  }
   return (<>
     <section className="sec">
       <div className="sec-h"><span className="sec-n">📥</span>
@@ -289,17 +360,28 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur }) {
   </>);
 }
 
-function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
+function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person = "" }) {
   const zTag = zielFortschritt(zieleDerPeriode(ko.ziele, "tag", new Date().toISOString()));
   const zWoche = zielFortschritt(zieleDerPeriode(ko.ziele, "woche", new Date().toISOString()));
   const tz = todoZusammenfassung(ko.todos);
-  const esk = eskalationen({
-    lnAbgelehnt2x: kz.lnAbgelehnt, bestaetigungOffen: 0,
-    belegeFehlen: kz.belegeFehlen, maNichtPlanbar: kz.maNichtPlanbar,
-    kraftstoffOffen: kz.kraftstoffOffen, todosUeberfaellig: kz.todosUeberfaellig,
-    problemSchichten: kz.problemSchichten,
-    lnFehlt: kz.lnFehlt,
-  });
+  // ============================================================
+  //  29.09.2026 · D4 — LE RADAR DEVIENT UNE VUE DE LA FILE UNIQUE.
+  //
+  //  CE QUI CHANGE, ET CE QUI NE CHANGE PAS. `eskalationen` n'est PAS touchée
+  //  (seize bancs lisent sa forme, et un garde ne s'affaiblit jamais pour
+  //  faire place à son successeur) : elle n'est simplement plus la source de
+  //  CET écran. Les huit sortes qu'elle produisait sont reprises telles
+  //  quelles par les quinze règles de `lib/entscheidungen.js` — la table
+  //  `ESKALATION_REGEL` (sichten.js) dit laquelle a repris laquelle, et le
+  //  banc de D4 vérifie qu'aucune cible n'a été perdue en chemin.
+  //
+  //  CE QUE LE RADAR GAGNE : l'identifiant du fait (le même dans le Digest et
+  //  dans le Zahlen-Cockpit), la cause, le chantier OU la Schicht, la date
+  //  limite, le responsable, la preuve source avec sa couche (F2), l'impact —
+  //  et l'ancre du registre au lieu d'une vue écrite en dur. Ce qu'il perd :
+  //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
+  // ============================================================
+  const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
   const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
 
   return (
@@ -357,37 +439,43 @@ function KoordCockpit({ ko, kz, istErreichbar, goto, toast, akteur }) {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">🚨</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({esk.length})</span></div>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gesamt})</span>
+          {istErreichbar("entscheidungen") &&
+            <div className="sec-act no-print">
+              <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
+                data-anker={`${D4_ANKER.koordination}-alle`}
+                title={tt("Die ganze Warteschlange öffnen — übernehmen, delegieren, mit Grund schließen.")}>
+                {tt("Alle Entscheidungen")}</button>
+            </div>}
+        </div>
         <div className="sec-b">
-          {!esk.length && <div className="okrow">✓ <span>{tt("Keine Eskalation — alles im grünen Bereich.")}</span></div>}
-          <div className="kf-liste esk-liste">
-            {esk.map((e, i) => (
-              <div key={i} className={"kf-item " + e.schwere}>
-                <div className="kf-item-h">
-                  <b className="kf-item-t">{e.ic} {tt(e.text)}</b>
-                  <span className="grow" />
-                  {e.ziel && istErreichbar(e.ziel) &&
-                    <button className="btn-ghost sm no-print" onClick={() => goto(e.ziel)}>{tt("Öffnen")}</button>}
-                </div>
-                {/* 05.09.2026 · S74 — L'ALARME NOMME SON OBJET. Le radar ne
-                    rendait qu'un compte : « 3 LN abgelehnt », et le Teamleiter
-                    repartait chercher lesquels. Les noms voyagent hors du
-                    texte (`objekte`) : un nom de chantier ne se traduit pas et
-                    n'a rien à faire dans une clé de dictionnaire — la phrase
-                    au-dessus reste donc lisible dans les six langues. */}
-                {(e.objekte || []).length > 0 &&
-                  <div className="kf-item-g">{e.objekte.join(" · ")}</div>}
-              </div>
-            ))}
-          </div>
+          {/* 05.09.2026 · S74 — L'ALARME NOMME SON OBJET : les noms voyagent
+              hors du texte (`objekte`), un nom de chantier ne se traduit pas
+              et n'a rien à faire dans une clé de dictionnaire. La règle vit
+              désormais dans `EntscheidungsSicht`, qui sert les TROIS écrans.
+              29.09.2026 · D4 — et le vide ne se dit rassurant que si aucune
+              source ne s'est tue : « Keine Eskalation — alles im grünen
+              Bereich » sur un monde muet était un inconnu montré comme un
+              fait. */}
+          <EntscheidungsSicht
+            gelesen={radar.gelesen}
+            fakten={radar.fakten}
+            stumm={radar.stumm}
+            profil={akteur}
+            istErreichbar={istErreichbar}
+            onOeffnen={(view) => goto(view)}
+            listenKlasse="kf-liste esk-liste"
+            ankerBasis={D4_ANKER.koordination}
+            leerText="Keine Eskalation — alles im grünen Bereich."
+          />
         </div>
       </section>
 
       {/* 04.09.2026 (14 h 25) — les rapports que les Abteilungen lui
           remontent : c'est l'écran vers lequel pointe sa cloche. */}
-      <BerichteBlock ko={ko} toast={toast} akteur={akteur} />
+      <BerichteBlock ko={ko} toast={toast} akteur={akteur} person={person} />
     </div>
   );
 }
@@ -505,6 +593,30 @@ export function aufgabeUnzureichendFrage(t) {
   });
 }
 
+// ------------------------------------------------------------
+//  29.09.2026 · MISSION D2 (F6), concept update 8 — LE BLOCAGE DIT POURQUOI.
+//
+//  CE QUI ÉTAIT MESURÉ : ce bouton posait `blockiert` d'un clic, sans un mot.
+//  Le porteur retrouvait sa tâche arrêtée et le poseur voyait « blockiert »
+//  dans sa liste — ni l'un ni l'autre ne savait sur QUOI. C'est exactement
+//  le tort que `unzureichend` a réparé le 04.09, de l'autre côté du cycle :
+//  « un refus exige son motif » (09.08) vaut aussi pour un arrêt.
+//
+//  La porte l'exige désormais (`aufgabeStatusFehler`) ; cette boîte est ce
+//  qui fait que l'écran le demande AVANT, au lieu d'essuyer un refus.
+// ------------------------------------------------------------
+export function aufgabeBlockierenFrage(t) {
+  return frage({
+    titel: tt("Aufgabe blockieren?"),
+    text: (t && t.titel) || "",
+    details: tt("Die Aufgabe bleibt stehen. Wer sie trägt und wer sie gegeben hat, lesen den Grund."),
+    eingabe: { label: tt("Warum ist sie blockiert?"), pflicht: true, mehrzeilig: true,
+      platzhalter: tt("Woran hängt es?") },
+    gefahr: false,
+    okLabel: tt("Blockieren"),
+  });
+}
+
 /** La LIGNE d'une tâche dans « Alle Aufgaben », côté poseur. Exportée depuis
  *  le 04.09 (20 h 00), même raison que `ZielBlock` : « deux réponses sur une
  *  tâche rendue » se mesure en la rendant, pas en lisant le fichier. */
@@ -565,6 +677,13 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
     if (!antwort || !antwort.ok || !clean(antwort.text)) return;
     await setStatus("unzureichend", { nachbesserung: antwort.text });
   };
+  // 29.09.2026 — D2 : le blocage passe par sa boîte, comme le renvoi. Sans
+  // texte, la porte n'est pas appelée : on n'arrête pas une tâche en silence.
+  const blockieren = async () => {
+    const antwort = await aufgabeBlockierenFrage(t);
+    if (!antwort || !antwort.ok || !clean(antwort.text)) return;
+    await setStatus("blockiert", { blockGrund: antwort.text });
+  };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
   const unterSpeichern = async (liste) => {
     try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
@@ -614,6 +733,12 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           l'Überwachung ne demande pas deux fois la même chose. */}
       {t.status === "unzureichend" && t.nachbesserung &&
         <div className="hint orange">↩ {tt("Nachzubessern")}: {t.nachbesserung}</div>}
+      {/* 29.09.2026 — D2 : le motif du blocage se lit LÀ OÙ la tâche est
+          arrêtée, comme la consigne de nachbesserung se lit là où elle est
+          rendue. Une tâche « blockiert » sans son motif sous les yeux du
+          poseur, c'est le même écran muet, un cran plus tôt dans le cycle. */}
+      {t.status === "blockiert" && t.blockGrund &&
+        <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
       {/* Bloc 26 : la checklist des sous-tâches, cochable sur place. */}
       {((t.unteraufgaben || []).length > 0) &&
         <div className="fns taa-det taa-unter">
@@ -642,7 +767,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
           t.status !== "blockiert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("In Bearbeitung")}</button>}
         {["offen", "zugewiesen", "in_arbeit"].includes(t.status) &&
-          <button className="btn-ghost sm" onClick={() => setStatus("blockiert")}>⛔ {tt("Blockiert")}</button>}
+          <button className="btn-ghost sm" onClick={blockieren}>⛔ {tt("Blockiert")}</button>}
         {t.status === "blockiert" &&
           <button className="btn-ghost sm" onClick={() => setStatus("in_arbeit")}>▶ {tt("Weiter")}</button>}
         {t.status !== "erledigt" && t.status !== "geprueft" && t.status !== "storniert" &&
@@ -1247,8 +1372,28 @@ export function OrganisationRuecknahme({ todo, akteur, onZurueck }) {
 // un bloc d'écran qu'aucun banc ne peut rendre est un bloc dont personne ne
 // vérifie jamais ce que la personne reçoit vraiment (audit C-16).
 export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
-  onAbteilung = null, istErreichbar = () => false }) {
+  onAbteilung = null, istErreichbar = () => false, welt = null, goto = null }) {
   const liste = useMemo(() => ueberwachung(ko.todos), [ko.todos]);
+  // ============================================================
+  //  29.09.2026 · D4 — LE TABLEAU PAR ABTEILUNG DEVIENT UN FILTRE DE LA FILE.
+  //
+  //  CE QU'IL GARDE : ses quatre colonnes de tâches et la Frist OPPOSABLE
+  //  (`todoZusammenfassung`, décision 22 du 05.09), et la porte vers « ALLE
+  //  AUFGABEN » filtrée sur l'Abteilung (audit C-16, 04.09). Rien n'est
+  //  retiré — les retraits sont en section 8 du concept, sur ordre seulement.
+  //
+  //  CE QU'IL GAGNE : une cinquième colonne qui dit combien de FAITS de la
+  //  file attendent cette Abteilung, et qui les montre SUR PLACE. Le
+  //  propriétaire d'un fait est celui que la règle nomme (`besitzer`), pas le
+  //  rôle qui porte la tâche : une tâche se délègue, le fait reste chez celui
+  //  dont c'est le métier.
+  //
+  //  MONTÉ SANS MONDE, CE TABLEAU NE DIT PAS « ZÉRO ». Il dit qu'il n'a pas
+  //  lu — `null` n'est pas `[]` (n°450), et un tiret n'est pas un compte.
+  // ============================================================
+  const abt = useMemo(() => abteilungsSicht(akteur, welt), [akteur, welt]);
+  const [fileRolle, setFileRolle] = useState("");
+  const gewaehlt = fileRolle ? abt.jeRolle.get(fileRolle) : null;
   // ============================================================
   //  04.09.2026 — RÈGLE (2) DE WILFRID · audit C-16.
   //
@@ -1336,7 +1481,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
         .map(([r, liste]) => [r, todoZusammenfassung(liste, jetzt)])
         .sort((a, b) => (b[1].ueberfaellig - a[1].ueberfaellig) || (b[1].offen - a[1].offen));
       return (
-        <section className="sec">
+        <section className="sec" data-anker={D4_ANKER.abteilungen}>
           <div className="sec-h"><span className="sec-n">🏢</span>
             <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
           <div className="sec-b">
@@ -1353,7 +1498,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                 (clip-path, jamais `display:none`) et le cadre cesse de défiler.
                 Aucune cellule n'est ajoutée, retirée ni déplacée. */}
             {zeilen.length > 0 && <div className="table-scroll ts-karten koo-tbl"><table className="tbl tbl-karten">
-              <thead><tr><th>{tt("Abteilung")}</th><th className="r">{tt("offen")}</th><th className="r">{tt("überfällig")}</th><th className="r">{tt("kritisch")}</th><th className="r">{tt("erledigt")}</th></tr></thead>
+              <thead><tr><th>{tt("Abteilung")}</th><th className="r">{tt("offen")}</th><th className="r">{tt("überfällig")}</th><th className="r">{tt("kritisch")}</th><th className="r">{tt("erledigt")}</th><th className="r">{tt("Entscheidungen")}</th></tr></thead>
               {/* 04.09 — audit C-16 : la LIGNE ENTIÈRE s'ouvre. `klickbar()`
                   (logic.js) est la forme unique de la maison : role="button",
                   tabIndex, Enter ET Espace ; la classe `klickbar` porte le
@@ -1369,12 +1514,72 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   data-lbl={tt("überfällig")}>{z.ueberfaellig}</td>
                 <td className="r mono" data-lbl={tt("kritisch")}>{z.kritisch}</td>
                 <td className="r mono" data-lbl={tt("erledigt")}>{z.erledigt}</td>
+                {/* 29.09.2026 · D4 — LA CINQUIÈME COLONNE EST UN FILTRE, PAS
+                    UN CHIFFRE DE PLUS. Le clic n'ouvre pas un autre écran :
+                    il montre ICI les faits de la file qui attendent cette
+                    Abteilung. `stopPropagation` parce que la LIGNE entière
+                    porte déjà une porte (audit C-16) — deux gestes sur une
+                    même ligne doivent rester distincts. */}
+                <td className="r" data-lbl={tt("Entscheidungen")}>
+                  {abt.gelesen
+                    ? (() => {
+                      const eintrag = abt.jeRolle.get(r);
+                      const fakten = eintrag ? eintrag.fakten : [];
+                      return (
+                        <button type="button"
+                          className={"d4-filter no-print" + (fileRolle === r ? " d4-filter-an" : "")}
+                          aria-pressed={fileRolle === r}
+                          data-anker={`${D4_ANKER.abteilungen}-filter`}
+                          data-regel-rolle={r}
+                          /* LE COMPTE CITE LES FAITS QU'IL COMPTE. Sans cet
+                             attribut, ce nombre serait un chiffre de plus à
+                             côté de ceux du radar et du Zahlen-Cockpit, et
+                             rien ne prouverait que c'est le MÊME fait. */
+                          data-entscheidung={fakten.map((e) => e.id).sort().join(" ") || undefined}
+                          title={fakten.length
+                            ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
+                            : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
+                          onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
+                          {fakten.length}
+                        </button>
+                      );
+                    })()
+                    /* La file n'a pas été lue : un tiret, jamais un zéro. */
+                    : <span className="d4-offen">{tt("nicht gemessen")}</span>}
+                </td>
               </tr>))}</tbody></table></div>}
+
+            {/* LE FILTRE, RENDU SUR PLACE. */}
+            {gewaehlt
+              ? (
+                <div className="d4-abt" data-anker={`${D4_ANKER.abteilungen}-fakten`}>
+                  <div className="d4-abt-kopf">
+                    <b>{rolleLabel(fileRolle)}</b>
+                    <span>{tt("Entscheidungen")}</span>
+                    <span className="grow" />
+                    <button type="button" className="linkbtn no-print"
+                      title={tt("Den Filter aufheben — wieder alle Abteilungen.")}
+                      onClick={() => setFileRolle("")}>{tt("Filter aufheben")}</button>
+                  </div>
+                  <EntscheidungsSicht
+                    gelesen
+                    fakten={gewaehlt.fakten}
+                    stumm={gewaehlt.stumm}
+                    profil={akteur}
+                    istErreichbar={istErreichbar}
+                    onOeffnen={typeof goto === "function" ? (view) => goto(view) : null}
+                    listenKlasse="kf-liste esk-liste"
+                    ankerBasis={`${D4_ANKER.abteilungen}-fakten`}
+                    leerText="Für diese Abteilung wartet kein gemessener Fakt."
+                  />
+                </div>
+              )
+              : null}
           </div>
         </section>
       );
     })()}
-    <section className="sec">
+    <section className="sec" data-anker={D4_ANKER.zugewiesen}>
       <div className="sec-h"><span className="sec-n">👁️</span>
         <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
       <div className="sec-b">
@@ -1457,7 +1662,11 @@ function KoordSkelett() {
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {} }) {
+export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", mitarbeiter, week, lnState, einstellungen = null, istErreichbar = () => false, goto = () => {},
+  // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
+  // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
+  // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
+  person = "" }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
@@ -1475,15 +1684,50 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   //  valeur de départ de son filtre. Aucune ligne d'App.jsx n'est touchée.
   // ============================================================
   const [todosRolle, setTodosRolle] = useState("");
+  // ============================================================
+  //  29.09.2026 · D4 — LE MONDE QUE CET ÉCRAN A MESURÉ, ET RIEN D'AUTRE.
+  //
+  //  `weltFuerKoordination` n'écrit une source QUE si elle a été mesurée :
+  //  une clé absente reste absente, et la file rend « nicht gemessen ». Les
+  //  sept règles que ce cockpit ne sait pas encore alimenter — Einweisung,
+  //  Kontrolle, Abwesenheit, Material, Unterkunft, Bericht kritisch — ne sont
+  //  donc PAS câblées à zéro : elles se disent non mesurées, à l'écran, sous
+  //  leur nom. C'est le contraire exact du `bestaetigungOffen: 0` que D1 a
+  //  nommé, et c'est la seule forme qui ne peut pas mentir.
+  // ============================================================
+  // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
+  // gemessen », jamais zéro.
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkOffen = useMemo(
+    () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
+    [nkQ.data]);
+  const welt = useMemo(() => weltFuerKoordination({
+    jetzt: new Date().toISOString(),
+    // LES DÉCISIONS NOMMÉES FERMENT LEUR ENTRÉE, ET RIEN D'AUTRE NE LA FERME
+    // (`lib/entscheidungen.js`). Sans ce registre, un fait tranché hier avec
+    // son motif reviendrait à chaque chargement.
+    akten: ko.laedt ? undefined : ko.entscheidungen,
+    problemSchichten: kz.problemSchichten,
+    lnFehlt: kz.lnFehlt,
+    lnAbgelehnt2x: kz.lnAbgelehnt,
+    bestaetigungOffen: kz.bestaetigungOffen,
+    kraftstoffOffen: kz.kraftstoffOffen,
+    belegeFehlen: kz.belegeFehlen,
+    maNichtPlanbar: kz.maNichtPlanbar,
+    todosUeberfaellig: kz.todosUeberfaellig,
+    todosBlockiert: kz.todosBlockiert,
+    nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+  }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {
     case "todosall":     return <AlleAufgaben ko={ko} toast={toast} akteur={akteur} startRolle={todosRolle} />;
     case "ziele":        return <ZieleTab ko={ko} toast={toast} akteur={akteur} />;
     case "ueberwachung": return <UeberwachungTab ko={ko} toast={toast} akteur={akteur}
-      istErreichbar={istErreichbar}
+      istErreichbar={istErreichbar} welt={welt} goto={goto}
       onAbteilung={(r) => { setTodosRolle(r); goto("todosall"); }} />;
     case "koord":
-    default:             return <KoordCockpit ko={ko} kz={kz} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} />;
+    default:             return <KoordCockpit ko={ko} kz={kz} welt={welt} istErreichbar={istErreichbar} goto={goto} toast={toast} akteur={akteur} person={person} />;
   }
 }

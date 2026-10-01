@@ -154,7 +154,9 @@ describe("① Schicht-Detail montre les six familles du contrat", () => {
     expect(h.indexOf("Oberleitung")).toBeLessThan(h.indexOf("Unterlagen mitbringen"));
   });
 
-  it("la propriete de la mesure a ses quatre champs et sa firme", () => {
+  // 01.10.2026 · Wortlaut 293 — l'Eigentum se LIT ici : la Maßnahme et ce
+  // qu'elle entraîne (Personal, Material und Leistung), avec la firme.
+  it("la propriete de la mesure se lit, avec ce qu'elle entraine et sa firme", () => {
     const h = detail();
     for (const f of ["Maßnahme", "Personal", "Material", "Leistung"]) expect(h, f).toContain(f);
     expect(h).toContain("Beispielbau GmbH");
@@ -205,13 +207,26 @@ describe("② l'etat vide dit POURQUOI, il n'affiche pas un tiret", () => {
 });
 
 describe("③ inconnu reste inconnu — jamais Josan par deduction", () => {
-  it("sans propriete tranchee, les quatre champs affichent unbekannt en ambre", () => {
+  // 01.10.2026 · Wortlaut 293 — le menu à quatre lignes est retiré ; la
+  // règle « inconnu reste inconnu » tient sur la ligne qui le remplace.
+  it("sans propriete tranchee, l'Eigentum dit « unbekannt » en ambre, et ou le trancher", () => {
     const h = detail({ z: {} });
-    const nb = (h.match(/unbekannt/g) || []).length;
-    expect(nb, "quatre champs, quatre inconnus").toBeGreaterThanOrEqual(4);
-    expect(h, "un inconnu attend une decision : il est en ambre").toContain('class="wchip amber"');
-    expect(h, "la phrase de la maison le dit en toutes lettres")
-      .toContain("Unbekannt bleibt unbekannt");
+    const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(z, "un inconnu attend une decision : il est en ambre").toContain('class="wchip amber"');
+    expect(z).toContain("unbekannt");
+    expect(z, "jamais Josan par deduction").not.toContain("Josan");
+    expect(z, "la phrase dit ou se tranche l'Eigentum").toContain("Im Baustellenkasten noch nicht festgelegt.");
+    expect(h, "rien n'en decoule").not.toContain('data-anker="schicht-detail.eigentum.folge"');
+  });
+
+  it("le Kasten decide : sa marque bat celle du jour importe, et l'ecran n'offre aucun choix", () => {
+    const h = detail({ kastenEigentum: { massnahme: "josan" } });
+    const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(z).toContain("Josan");
+    expect(z).toContain("Festgelegt im Baustellenkasten.");
+    expect(h).not.toMatch(/data-anker="schicht-detail\.eigentum\.wahl\./);
+    const f = /data-anker="schicht-detail\.eigentum\.folge"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(f, "Personal, Material und Leistung suivent").toContain("Josan");
   });
 
   it("le composant n'ecrit JAMAIS lui-meme : aucun magasin n'est importe", () => {
@@ -295,7 +310,20 @@ describe("⑥ sous 430 px, une colonne — et le gabarit connait la classe", () 
     // les explique. Le premier essai de ce banc s'est fait avoir par sa
     // propre phrase, et c'est exactement le genre de vert (ou de rouge) qui
     // parle d'autre chose que de l'objet mesure.
-    const bloc = gabarit.slice(gabarit.indexOf(".sd,.iv{", entete));
+    // ET ON COUPE AUSSI À LA FIN. 29.09.2026 · C5 : cette tranche allait
+    // jusqu'au BOUT DU FICHIER. Tant que l'update 2 fermait le gabarit, cela
+    // ne se voyait pas ; la phase C a posé cinq blocs derrière lui (.dka-*,
+    // .ckl-*, .kvb-*, .kst-*/.lnwv-*, .akt-*/.phc-*), et ce banc s'est mis à
+    // mesurer LEURS règles sous le nom de l'update 2 — il rougissait sur le
+    // mot « !important » écrit dans LEUR commentaire. Un banc qui se trompe
+    // de tranche ne dit rien de l'objet qu'il prétend garder : il s'arrête
+    // désormais au bandeau du bloc suivant.
+    const debut = gabarit.indexOf(".sd,.iv{", entete);
+    const naechster = gabarit.indexOf("/* ============================================================", debut);
+    const bloc = gabarit.slice(debut, naechster > 0 ? naechster : undefined);
+    // TÉMOIN : la tranche doit être un vrai bloc, pas le fichier entier.
+    expect(bloc.length, "la tranche de l'update 2 doit être bornée").toBeLessThan(
+      gabarit.length - debut);
     expect(bloc).toContain("@media (max-width:430px)");
     expect(bloc).toContain(".sd-telefon");
     expect(bloc).toContain(".iv-telefon");

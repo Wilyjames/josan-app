@@ -59,6 +59,8 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
+// 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
+import Wirtschaft from "./Wirtschaft.jsx";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
@@ -1883,6 +1885,16 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
   if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />;
-  if (view === "defizit")   return <DefizitTab ctx={ctx} />;
+  // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
+  // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
+  // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
+  // l'entrée de menu d'App.jsx ne bougent pas d'une lettre, et le détail par
+  // poste que `DefizitTab` rend depuis le 07.08 reste consultable dessous.
+  // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
+  // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
+  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
+    <Wirtschaft ctx={ctx} />
+    <DefizitTab ctx={ctx} />
+  </div>);
   return <RentabilitaetTab ctx={ctx} goto={goto} />;
 }

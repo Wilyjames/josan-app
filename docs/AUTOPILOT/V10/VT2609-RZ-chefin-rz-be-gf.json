@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T09:42:55.531Z",
+  "joue_le": "2026-09-26T03:58:58.190Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,13 +25,13 @@
         },
         {
           "ok": false,
-          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=versio"
+          "phrase": "22 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -45,23 +45,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthvfwwwu62",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthzco9slkk",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3250,
+          "seit_navigation_ms": 3067,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -107,16 +107,16 @@
             "knopf": "Öffnen",
             "nachher": {
               "geschlossen": false,
-              "chip": "173 OFFEN",
-              "text": "📋 MONATSABSCHLUSS — Oktober 2026 173 OFFEN 🔒 Monat geschlossen: September 2026 Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. • Alle Stunden bestätigt 56 offen → Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat. · Bestätigungen ✓ Ist-Zeiten ent"
+              "chip": "174 OFFEN",
+              "text": "📋 MONATSABSCHLUSS — Oktober 2026 174 OFFEN 🔒 Monat geschlossen: September 2026 Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. • Alle Stunden bestätigt 56 offen → Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat. · Bestätigungen ✓ Ist-Zeiten ent"
             },
             "nachher_endgueltig": {
               "geschlossen": false,
-              "chip": "173 OFFEN"
+              "chip": "174 OFFEN"
             },
             "sicherung": false,
             "antwort_der_tuer": null,
-            "antwort_nach_s": 170,
+            "antwort_nach_s": 147,
             "gewartet_s": 0,
             "cloture_forcee_gelesen": true,
             "wieder_geschlossen": {
@@ -137,7 +137,7 @@
               "retrait": "aucun dans la recette : la restauration de la photo A (master-backup-restaurer) rend l etat d avant",
               "nicht_rueckgaengig": "backup:vor_monat_oeffnen:latest (hors BACKUP_KEYS) : le point de retour « ↶ » du mois porte cette reouverture jusqu a la suivante plus lourde — master-mois-reouvrir, joue apres, le reprend"
             },
-            "paire": "cloture de 2026-10 jouee par chefin-monat-schliessen dans la meme fenetre (carnet du 2026-09-25T09:42:54.123Z)"
+            "paire": "cloture de 2026-10 jouee par chefin-monat-schliessen dans la meme fenetre (carnet du 2026-09-26T03:58:56.768Z)"
           },
           "grund": "",
           "be": [
@@ -145,12 +145,33 @@
           ]
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 1,
+          "sekunden": 2.5,
           "noch_in_flug": 0
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version"
+        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version' from origin 'https://josan-app-staging.josan-cock @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version' from origin 'https://josan-app-staging.josan-cockpit.workers @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version' from origin 'https://josan-app-staging.josan-cockpit.workers @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version",
+        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26' from origin 'https://josan-app-staging.josan-cockpit.workers. @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26",
+        "Failed to load resource: the server responded with a status of 503 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog"
       ],
       "ladungen": 2
     }
@@ -186,7 +207,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T10:26:09.000Z",
+    "echeance": "2026-09-26T04:47:49.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

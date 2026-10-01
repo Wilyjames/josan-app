@@ -98,7 +98,7 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
   // atteignaient — master, chefin, lohn : le compte monte, les droits ne
   // bougent pas. Deux domaines et non un, parce que retenir sur la paie d'UN
   // homme et faire sortir la paie de TOUS ne sont pas le meme acte.
-  it("les vingt-trois domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
+  it("les quarante-quatre domaines d'écriture sont NOMMÉS — rien n'est laissé au hasard", () => {
     const b = Object.keys(SCHREIB_BEREICHE);
     // 13 h (superviseur ABC) : + lohn — la Freigabe du salaire, 20 domaines.
     // 05.09 (S72, nuit des 100 scénarios) : + anschlaege — le Schwarzes Brett
@@ -125,7 +125,15 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // Kraftstoff pose la Zuordnung que son Leitstand lui offre ; 37 domaines.
     // 24.09 (bloc BE, decision de Wilfrid, « droit etroit ») : + ln_anforderung
     // — le Teamleiter reclame un LN, et rien d autre du LN ; 38 domaines.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","verlauf","verwaltung","meldungen","lesequittung"]);
+    // 29.09 (Z1, clause 226) : + zeitbefund. 29.09 (Wortlaut 243, decision de
+    // Wilfrid, « le bouton doit s'afficher pour tout le monde ») : + akte —
+    // ouvrir le dossier d un chantier, pour les quatorze profils ; 40 domaines.
+    // 30.09 (Wortlaut 251, decision de Wilfrid, « oui pour tous les profils ») :
+    // + dokument-senden — envoyer un document dans l app aux concernes ; 41.
+    // 30.09 au soir (Wortlaut 270 ④, decision de Wilfrid, « teamleiter ,
+    // geschaftführen , administrateur ») : + qm_freigabe — liberer la version
+    // d un modele QM (la Kontrolle), et retirer cette liberation ; 42.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","nichtkonformitaet","kette","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

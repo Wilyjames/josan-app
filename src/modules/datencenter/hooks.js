@@ -36,7 +36,15 @@ const QUELL_KEYS = ["state:ln", "state:fuelreq", "state:fuhrpark", "state:verwal
   // 02.09.2026 (agents) : la Zuordnung d'une pièce du personnel porte
   // désormais le NOM de l'homme, lu dans ce blob — un nom corrigé doit donc
   // rafraîchir le centre comme n'importe quelle autre source.
-  "app:stammdaten"];
+  "app:stammdaten",
+  // 30.09.2026 (défaut C8, fenêtre « Datencenter-Konzept Anpassung ») : le
+  // repository lit AUSSI `state:dokumentationen` (livres de bord) et
+  // `state:dokumente` (PDF tirés, retours signés, Wortlaut 246–263) ; sans
+  // ces deux clés ici, une pièce écrite là n'apparaissait au centre qu'après
+  // un rechargement — la clause (20) du 24.07 n'était pas tenue pour elles.
+  // Le banc `quell-keys-decken-quellen.test.js` compare cette liste aux
+  // lectures du repository, pour que la dérive ne revienne pas.
+  "state:dokumentationen", "state:dokumente"];
 
 /** Wortlaut 24.07 (20) : « le datencenter devrait être DYNAMIQUE et SYNCHRONE
  *  avec toute l'application ». Deux canaux, car une modification peut venir

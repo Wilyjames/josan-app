@@ -33,7 +33,7 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
-export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
+export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
   // Wortlaut n°143 (09.08) : « un mitarbeiter qui travaille au bureau peut
@@ -199,9 +199,12 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
 
   const nBaustelle = useMemo(() => {
     if (!ma || nurBuero) return null;
-    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist,
+    // I1 · update 16 : le Stundenzettel imprime le DECOMPTE du Lohn-Manager
+    // quand il en existe un (clause 222 : « le decompte commande la paie, le
+    // Nachweis, le DATEV et l'export »).
+    return nachweisMonat({ monat, name: ma.name, sd, einsaetze, ist, befund,
       kategorien: aufteilung.baustelleKategorien, azkVormonat });
-  }, [ma, monat, sd, einsaetze, ist, aufteilung, azkVormonat, nurBuero]);
+  }, [ma, monat, sd, einsaetze, ist, befund, aufteilung, azkVormonat, nurBuero]);
 
   const nBuero = useMemo(() => {
     if (!ma || !bueroTage.length) return null;
@@ -274,6 +277,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche }) {
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
           {n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}
+          {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
+              avec une case et une ligne pour chaque fonction active — les
+              treize officielles et celles que la maison a ajoutées. */}
+          <button className="btn-ghost sm no-print" title={tt("Die leere Vorlage — dieselbe Seite, ohne Werte, mit allen aktiven Funktionen")}
+            onClick={async () => {
+              try { const { nachweisLeereVorlagePdf } = await import("../nachweisPdf.js");
+                await nachweisLeereVorlagePdf({});
+                toast && toast(tt("PDF erzeugt ✓"));
+              } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
+            }}>⬇ {tt("Leere Vorlage (PDF)")}</button>
         </div>
         <div className="sec-b">
           <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>

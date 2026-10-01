@@ -10,6 +10,11 @@ import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
+// F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
+// une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
+import { entscheidungFehler, entscheidungMonat, parameterMitStandard,
+  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
+import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung,
@@ -759,6 +764,13 @@ export const UNTERKUNFT_ZUORDNUNG_KEY = "state:unterkunft_zuordnungen";
 export const UNTERKUNFT_VERTRAG_KEY = "state:unterkunft_vertraege";
 export const UNTERKUNFT_ZAHLUNG_KEY = "state:unterkunft_zahlungen";
 export const UNTERKUNFT_REGELN_KEY = "state:unterkunft_regeln";
+// F2 (update 13, Wortlaut 219) : la décision et ses paramètres. Deux clés
+// SŒURS et non deux champs de plus dans les Regeln : les seuils de la clause
+// 224 portent une marque (« Vorschlag, von JOSAN zu bestätigen ») que les
+// seuils du Konzept 07.08 n'ont pas, et les mélanger ferait passer les uns
+// pour les autres. Une clé, une file d'écriture, une porte.
+export const UNTERKUNFT_ENTSCHEIDUNG_KEY = "state:unterkunft_entscheidungen";
+export const UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY = "state:unterkunft_entscheidung_regeln";
 
 /** Notification best-effort (miroir des benachrichtige_* serveur) — un échec
  *  de cloche ne doit jamais faire échouer l'action métier. */
@@ -1505,6 +1517,376 @@ export const unterkunftRegelnRepository =
   seriellesRepository(UNTERKUNFT_REGELN_KEY, _regeln, { nurLesen: ["lesen"],
   wache: torWache("unterkunft"),
 });
+
+// ════════════════════════════════════════════════════════════
+//  F2 — UPDATE 13 DU CONCEPT (Wortlaut 219) : CE QUI S'ENREGISTRE D'UNE
+//  DÉCISION D'UNTERKUNFT, ET CE QUI LE REPREND.
+//
+//  CE QUE LA PORTE FAIT. Elle garde le FAIT : l'offre choisie, son coût, sa
+//  source, la date, QUI a décidé, et si une réservation a été faite. Rien de
+//  plus. C'est le concept mot pour mot : « Offre choisie, coût, source, date,
+//  décision humaine, réservation et annulation enregistrées ».
+//
+//  CE QU'ELLE NE FAIT JAMAIS, et ce n'est pas une omission :
+//   · elle ne réserve rien. « Aucun achat automatique » (update 13), et la
+//     clause 224 ⑥ le redit : la réservation automatique « reste de toute
+//     façon exclue du concept ». Le champ `gebucht` est un CONSTAT que
+//     l'humain pose, jamais un ordre que la porte exécute ;
+//   · elle ne touche AUCUN Vertrag. Une décision reprise laisse le contrat
+//     exactement où il est (recette : « annulation ou replanification =
+//     coût et urgence recalculés, contrat préservé ») ;
+//   · elle n'écrit aucune adresse privée. Ce qu'elle garde du salarié, c'est
+//     son identifiant et son nom d'affichage, comme partout ailleurs dans ce
+//     fichier.
+//
+//  LE DOUBLON EST UN REFUS, PAS UN AVERTISSEMENT. La recette demande :
+//  « logement déjà réservé = pas de doublon ». Une deuxième décision vivante
+//  pour le même homme, la même Baustelle et le même début est donc refusée
+//  avec son motif, et le geste à faire est nommé : reprendre d'abord.
+// ════════════════════════════════════════════════════════════
+/** Qui apprend qu'une décision d'Unterkunft est posée ou reprise. Les mêmes
+ *  trois profils que la Belegung : celui qui tient l'écran, celle qui tient
+ *  les Stammdaten et le coût, celui qui a envoyé l'homme sur le chantier. */
+export const UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER = ["unterkunft", "verwaltung", "einsatzleiter"];
+
+// 30.09.2026 · concept Unterkunft et Tankgeld (Wortlaut 269) — LA CLÉ PORTE
+// DEUX LISTES : les décisions et les candidats ajoutés à la main. Toute
+// écriture repart de l'objet ENTIER relu, sinon écrire l'une effacerait
+// l'autre (la leçon de l'import Excel qui écrasait le blob).
+async function entscheidungRoh() {
+  const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+  return s && typeof s === "object" ? s : {};
+}
+async function entscheidungSchreiben(patch) {
+  const alt = await entscheidungRoh();
+  await sSet(UNTERKUNFT_ENTSCHEIDUNG_KEY, { ...alt, ...patch });
+}
+
+/** Une prévision reçue de l'écran : des nombres ou `null`, rien d'autre. */
+function prognoseSauber(p) {
+  if (!p || typeof p !== "object") return null;
+  const z = (v) => (v == null || v === "" || !Number.isFinite(+v) ? null : +v);
+  const out = { pendelnEuro: z(p.pendelnEuro), anAbreiseEuro: z(p.anAbreiseEuro),
+    unterkunftEuro: z(p.unterkunftEuro), mitUnterkunftEuro: z(p.mitUnterkunftEuro),
+    ersparnisEuro: z(p.ersparnisEuro), tage: z(p.tage),
+    quelle: ["tank", "regel"].includes(clean(p.quelle)) ? clean(p.quelle) : null };
+  return out.pendelnEuro == null ? null : out;
+}
+
+const _entscheidungen = {
+  async liste() {
+    const s = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+    return Array.isArray(s.entscheidungen) ? s.entscheidungen : [];
+  },
+
+  /** Les candidats ajoutés à la main (concept §3), retirés compris : un
+   *  retrait garde son motif, il ne s'efface pas. */
+  async kandidatenListe() {
+    const s = await entscheidungRoh();
+    return Array.isArray(s.kandidaten) ? s.kandidaten : [];
+  },
+
+  async kandidatHinzufuegen(daten, akteur) {
+    const fehler = kandidatFehler(daten);
+    if (fehler) throw new Error(fehler);
+    // 30.09.2026, Gate Sweep D1 : l'état se relit ICI, dans la porte, pour
+    // que le refus du doublon (ci-dessous) soit visiblement posé ENTRE la
+    // relecture et l'écriture — un second clic trouve le candidat déjà là.
+    const roh = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+    const alle = Array.isArray(roh.kandidaten) ? roh.kandidaten : [];
+    const doppelt = alle.find((k) => k && !k.entfernt
+      && gleicherName(k.baustelle, daten.baustelle)
+      && gleicherName(k.mitarbeiterName, daten.mitarbeiterName)
+      && clean(k.von) === clean(daten.von).slice(0, 10));
+    if (doppelt) throw new Error("Dieser Kandidat ist bereits eingetragen.");
+    const k = {
+      id: rid(),
+      mitarbeiterId: clean(daten.mitarbeiterId) || null,
+      mitarbeiterName: clean(daten.mitarbeiterName),
+      baustelle: clean(daten.baustelle),
+      von: clean(daten.von).slice(0, 10),
+      bis: clean(daten.bis).slice(0, 10),
+      grund: clean(daten.grund),
+      angelegtVon: clean(akteur) || null,
+      angelegtAm: isoDay(new Date()),
+      entfernt: false,
+    };
+    await entscheidungSchreiben({ kandidaten: [...alle, k] });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_kandidat_angelegt",
+      akteur, ref: k.id,
+      details: { baustelle: k.baustelle, person: k.mitarbeiterName, von: k.von, bis: k.bis,
+        grund: k.grund || "ohne Grund" } });
+    invalidiere();
+    return k;
+  },
+
+  // @rueckweg kandidatHinzufuegen
+  async kandidatEntfernen({ id, grund, akteur = null } = {}) {
+    if (!clean(grund)) throw new Error("Ein Entfernen braucht einen Grund.");
+    // 30.09.2026, Gate Sweep D1 : même relecture dans la porte ; le second
+    // clic trouve `entfernt` déjà posé et se fait refuser ci-dessous.
+    const roh = await sGet(UNTERKUNFT_ENTSCHEIDUNG_KEY, {});
+    const alle = Array.isArray(roh.kandidaten) ? roh.kandidaten : [];
+    const k = alle.find((x) => x && x.id === id);
+    if (!k) throw new Error("Kandidat nicht gefunden.");
+    if (k.entfernt) throw new Error("Dieser Kandidat wurde bereits entfernt.");
+    const neu = { ...k, entfernt: true, entferntGrund: clean(grund), entferntVon: akteur || null,
+      entferntAm: new Date().toISOString() };
+    await entscheidungSchreiben({ kandidaten: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_kandidat_entfernt",
+      akteur, ref: id, grund: clean(grund),
+      details: { baustelle: k.baustelle, person: k.mitarbeiterName, von: k.von } });
+    invalidiere();
+    return neu;
+  },
+
+  /** Wortlaut 271 : le retour de fin de séjour. Reprendrait-on ce logement
+   *  (« wieder » oui ou non, avec une remarque) et combien a-t-il coûté
+   *  réellement. Seulement quand le séjour est terminé : juger un logement
+   *  avant d'y avoir dormi serait deviner. Un nouveau retour remplace le
+   *  précédent, et l'ancien reste au Verlauf. */
+  async rueckblickSetzen({ id, wieder = null, notiz = "", istUnterkunftEuro = null, akteur = null } = {}) {
+    const alle = await _entscheidungen.liste();
+    const e = alle.find((x) => x && x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.zurueckgenommen) throw new Error("Diese Entscheidung wurde zurückgenommen.");
+    if (clean(e.wahl) !== "unterkunft") throw new Error("Ein Rückblick gibt es nur für eine Unterkunft.");
+    if (clean(e.schritt) !== "beendet") throw new Error("Rückblick erst nach „Aufenthalt beendet“.");
+    if (wieder !== true && wieder !== false) throw new Error("Bitte sagen: wieder buchen, ja oder nein.");
+    if (wieder === false && !clean(notiz)) throw new Error("„Nicht wieder“ braucht einen Grund.");
+    const ist = istUnterkunftEuro == null || istUnterkunftEuro === "" ? null : +istUnterkunftEuro;
+    if (ist != null && !(Number.isFinite(ist) && ist >= 0)) throw new Error("Tatsächliche Kosten: Zahl ab 0.");
+    await monatSperrePruefen(entscheidungMonat(e), "Unterkunft-Rückblick");
+    const neu = { ...e, rueckblick: { wieder, notiz: clean(notiz), von: akteur || null, am: isoDay(new Date()) },
+      istUnterkunftEuro: ist != null ? ist : (e.istUnterkunftEuro == null ? null : e.istUnterkunftEuro) };
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_rueckblick_gesetzt",
+      akteur, ref: id, vorher: e.rueckblick ? (e.rueckblick.wieder ? "wieder" : "nicht_wieder") : "ohne",
+      nachher: wieder ? "wieder" : "nicht_wieder", grund: clean(notiz) || undefined,
+      details: { baustelle: e.baustelle, angebot: e.angebotName,
+        kosten: ist == null ? "wie Angebot" : euro(ist) } });
+    invalidiere();
+    return neu;
+  },
+
+  /** Concept §6 : une étape à la fois, datée, et le retour avec motif. La
+   *  réservation n'est « erfolgt » qu'à l'étape « gebucht » : une offre
+   *  choisie n'est pas un lit réservé. */
+  async schrittSetzen({ id, schritt, grund = "", akteur = null } = {}) {
+    const alle = await _entscheidungen.liste();
+    const e = alle.find((x) => x && x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.zurueckgenommen) throw new Error("Diese Entscheidung wurde zurückgenommen.");
+    if (clean(e.wahl) !== "unterkunft") throw new Error("Schritte gibt es nur für eine Unterkunft.");
+    const f = schrittFehler(e.schritt, schritt, grund);
+    if (f) throw new Error(f);
+    await monatSperrePruefen(entscheidungMonat(e), "Unterkunft-Schritt setzen");
+    const jetzt = new Date().toISOString();
+    const iNeu = UNTERKUNFT_SCHRITTE.indexOf(schritt);
+    const neu = { ...e, schritt,
+      gebucht: iNeu >= UNTERKUNFT_SCHRITTE.indexOf("gebucht") ? true : (e.gebucht === true ? null : e.gebucht),
+      schritte: [...(Array.isArray(e.schritte) ? e.schritte : []),
+        { schritt, am: jetzt, von: akteur || null, grund: clean(grund) || null }] };
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_schritt_gesetzt",
+      akteur, ref: id, vorher: e.schritt || "ohne", nachher: schritt, grund: clean(grund) || undefined,
+      details: { baustelle: e.baustelle, person: e.mitarbeiterName,
+        schritt: SCHRITT_TEXT[schritt] || schritt } });
+    invalidiere();
+    return neu;
+  },
+
+  async entscheidungFesthalten(daten, akteur) {
+    const fehler = entscheidungFehler(daten);
+    if (fehler) throw new Error(fehler);
+    // LE VERROU DU MOIS CLOS. Une décision porte une date ET un coût : posée
+    // sur un mois déjà payé, elle déplacerait de l'argent que la paie a
+    // arrêté. Le mois du DÉBUT fait foi, comme pour les Zahlungen.
+    await monatSperrePruefen(entscheidungMonat(daten), "Unterkunft-Entscheidung festhalten");
+    const alle = await _entscheidungen.liste();
+    const vorhanden = alle.find((x) => x && !x.zurueckgenommen
+      && gleicherName(x.baustelle, daten.baustelle)
+      && (clean(daten.mitarbeiterId)
+        ? clean(x.mitarbeiterId) === clean(daten.mitarbeiterId)
+        : gleicherName(x.mitarbeiterName, daten.mitarbeiterName))
+      && clean(x.von).slice(0, 10) === clean(daten.von).slice(0, 10));
+    if (vorhanden)
+      throw new Error(`Für ${clean(daten.mitarbeiterName) || clean(daten.mitarbeiterId)} `
+        + `ab dem ${clean(daten.von).slice(0, 10)} ist bereits eine Entscheidung festgehalten `
+        + `(${vorhanden.wahl}). Erst zurücknehmen, dann neu entscheiden.`);
+    const jetztIso = new Date().toISOString();
+    const e = {
+      id: rid(),
+      mitarbeiterId: clean(daten.mitarbeiterId) || null,
+      mitarbeiterName: clean(daten.mitarbeiterName),
+      baustelle: clean(daten.baustelle),
+      von: clean(daten.von).slice(0, 10),
+      bis: clean(daten.bis).slice(0, 10),
+      wahl: clean(daten.wahl),
+      angebotName: clean(daten.angebotName),
+      // L'offre est-elle UNE DE NOS MAISONS ? Si oui, la Zuordnung se
+      // prépare toute seule (`zuordnungAusEntscheidung`) et personne ne
+      // retape la période. Si non, ce champ reste `null` : une offre externe
+      // n'est pas une maison, et ce n'est pas ici qu'on en fabrique une.
+      unterkunftId: clean(daten.unterkunftId) || null,
+      // La SOURCE de l'offre : d'où vient le prix. Sans elle, un chiffre n'a
+      // pas d'auteur, et personne ne peut le revérifier.
+      quelle: clean(daten.quelle),
+      kostenEuro: daten.kostenEuro == null ? null : +daten.kostenEuro,
+      naechte: daten.naechte == null ? null : +daten.naechte,
+      // La FORMULE et ses hypothèses, telles que l'écran les a montrées :
+      // une décision se relit avec le calcul qui l'a fondée, pas seulement
+      // avec son résultat.
+      formel: clean(daten.formel),
+      annahmen: Array.isArray(daten.annahmen) ? daten.annahmen.map((a) => clean(a)) : [],
+      // `null` n'est pas `false` : une réservation non renseignée n'est pas
+      // une réservation refusée.
+      gebucht: daten.gebucht == null ? null : !!daten.gebucht,
+      entschiedenVon: clean(daten.entschiedenVon),
+      entschiedenAm: clean(daten.entschiedenAm) || isoDay(new Date()),
+      notiz: clean(daten.notiz),
+      // Concept du 30.09 (§5, §6, §7) : l'offre se relit (lien, capacité,
+      // annulation, date de vérification), le budget se garde, et le Tank
+      // qui reste permis avec un lit (Anreise, lokale Fahrten, Abreise) est
+      // ce que la Freigabe relira. `null` = non dit, jamais zéro.
+      signalStark: daten.signalStark === true,
+      // Wortlaut 273 ④ : la limite du dossier au moment du choix, et si le
+      // choix la dépassait (alors le motif est dans `notiz`).
+      ueberGrenze: daten.ueberGrenze === true,
+      grenzeProNacht: daten.grenzeProNacht == null || !Number.isFinite(+daten.grenzeProNacht)
+        ? null : +daten.grenzeProNacht,
+      lien: clean(daten.lien),
+      kapazitaet: daten.kapazitaet == null || daten.kapazitaet === "" ? null : +daten.kapazitaet,
+      stornoBedingungen: clean(daten.stornoBedingungen),
+      geprueftAm: clean(daten.geprueftAm).slice(0, 10),
+      budgetEuro: daten.budgetEuro == null || daten.budgetEuro === "" ? null : +daten.budgetEuro,
+      tankBudget: daten.tankBudget && typeof daten.tankBudget === "object" ? {
+        anreiseEuro: daten.tankBudget.anreiseEuro == null ? null : +daten.tankBudget.anreiseEuro,
+        lokaleFahrtenEuro: daten.tankBudget.lokaleFahrtenEuro == null ? null : +daten.tankBudget.lokaleFahrtenEuro,
+        abreiseEuro: daten.tankBudget.abreiseEuro == null ? null : +daten.tankBudget.abreiseEuro,
+      } : null,
+      // Wortlaut 271 ⑤ : la PRÉVISION du moment du choix, gardée telle
+      // quelle pour être comparée au réel après le séjour.
+      prognose: prognoseSauber(daten.prognose),
+      schritt: clean(daten.wahl) === "unterkunft"
+        ? (UNTERKUNFT_SCHRITTE.includes(clean(daten.schritt)) ? clean(daten.schritt) : "gewaehlt") : null,
+      schritte: [],
+      zurueckgenommen: false,
+      ts: jetztIso,
+    };
+    await entscheidungSchreiben({ entscheidungen: [...alle, e] });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_entscheidung_festgehalten",
+      akteur, ref: e.id,
+      details: { baustelle: e.baustelle, person: e.mitarbeiterName, wahl: e.wahl,
+        angebot: e.angebotName, quelle: e.quelle, von: e.von, bis: e.bis || "offen",
+        kosten: e.kostenEuro == null ? "unbekannt" : euro(e.kostenEuro) } });
+    invalidiere();
+    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "info", id: "uk-entscheidung:" + e.id,
+        titel: `Unterkunft-Entscheidung: ${e.baustelle}`,
+        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${e.wahl}`
+          + (e.kostenEuro == null ? "" : `, ${euro(e.kostenEuro)}`)
+          + `, ab ${e.von}. Entschieden von ${e.entschiedenVon}.`,
+        ziel: { view: "unterkunft" } });
+    return e;
+  },
+
+  // @rueckweg entscheidungFesthalten
+  async entscheidungZuruecknehmen({ id, grund, akteur = null } = {}) {
+    // UN RETOUR SANS MOTIF N'EST PAS UN RETOUR, c'est un effacement. La règle
+    // de la maison, et la cinquième question du Gate Sweep.
+    if (!clean(grund))
+      throw new Error("Eine Rücknahme braucht einen Grund — bitte die Notiz ausfüllen.");
+    const alle = await _entscheidungen.liste();
+    const e = alle.find((x) => x && x.id === id);
+    if (!e) throw new Error("Entscheidung nicht gefunden.");
+    if (e.zurueckgenommen)
+      throw new Error("Diese Entscheidung wurde bereits zurückgenommen.");
+    await monatSperrePruefen(entscheidungMonat(e), "Unterkunft-Entscheidung zurücknehmen");
+    const jetztIso = new Date().toISOString();
+    // LE CONTRAT RESTE. Rien ici ne lit ni n'écrit `UNTERKUNFT_VERTRAG_KEY` :
+    // reprendre une décision de logement ne résilie pas le bail de la maison
+    // qui l'aurait accueilli. Le coût et l'urgence, eux, se RECALCULENT à la
+    // lecture suivante, parce qu'ils ne sont stockés nulle part.
+    const neu = { ...e, zurueckgenommen: true, ruecknahmeGrund: clean(grund),
+      ruecknahmeVon: akteur || null, ruecknahmeAm: jetztIso };
+    await entscheidungSchreiben({ entscheidungen: alle.map((x) => (x.id === id ? neu : x)) });
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_entscheidung_zurueckgenommen",
+      akteur, ref: id, vorher: e.wahl, nachher: "zurueckgenommen", grund: clean(grund),
+      details: { baustelle: e.baustelle, person: e.mitarbeiterName, von: e.von } });
+    invalidiere();
+    for (const drole of UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER)
+      await melde({ an: "dispo:" + drole, typ: "unterkunft_entscheidung",
+        prioritaet: "wichtig", id: "uk-entscheidung-zurueck:" + id,
+        titel: `Unterkunft-Entscheidung zurückgenommen: ${e.baustelle}`,
+        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${clean(grund)}`,
+        ziel: { view: "unterkunft" } });
+    return neu;
+  },
+};
+export const unterkunftEntscheidungRepository =
+  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_KEY, _entscheidungen, { nurLesen: ["liste", "kandidatenListe"],
+  wache: torWache("unterkunft"),
+});
+
+// ------------------------------------------------------------
+//  F2 — LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE.
+//
+//  400 km, 3 h 00, deux jours, 15 % : Wilfrid les a corrigés le 29.09 et il a
+//  dit lui-même ce qu'ils valent, « valeurs proposées … elles entrent comme
+//  réglages datés, marqués vorläufig jusqu'à confirmation explicite ». Cette
+//  porte les règle et DATE leur confirmation ; tant que `bestaetigtAm` est
+//  vide, `parameterMarken()` (entscheidung.js) rend « Vorschlag, von JOSAN
+//  zu bestätigen » et l'écran l'écrit à côté de chaque chiffre.
+//
+//  LE PLAFOND PAR NUIT RESTE ABSENT tant que personne ne le fixe. On ne le
+//  remplace pas par un grand nombre : un plafond inventé serait une politique
+//  inventée, et c'est exactement ce que la clause 224 ⑥ refuse.
+// ------------------------------------------------------------
+const _entscheidungRegeln = {
+  async lesen() {
+    return parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
+  },
+
+  async parameterSetzen(patch, akteur) {
+    const p = patch && typeof patch === "object" ? patch : {};
+    const positiv = (feld) => {
+      if (p[feld] == null) return;
+      if (!(+p[feld] > 0)) throw new Error(`${feld}: positive Zahl.`);
+    };
+    positiv("kandidatAbKm"); positiv("kandidatAbMinuten");
+    positiv("mindestTageInFolge"); positiv("entscheidungsVorlaufTage");
+    // Wortlaut 269 : les seuils Tankgeld et Repos, même règle.
+    for (const f of TANK_PRUEFUNG_FELDER) positiv(f);
+    if (p.empfehlungAbErsparnisProzent != null
+      && !(+p.empfehlungAbErsparnisProzent >= 0 && +p.empfehlungAbErsparnisProzent <= 100))
+      throw new Error("empfehlungAbErsparnisProzent: Wert zwischen 0 und 100.");
+    // LA RÈGLE DU TRAJET : l'une OU l'autre, jamais les deux. Un mot inconnu
+    // n'est pas toléré en silence — il se lirait plus tard comme « Regel
+    // fehlt » sans que personne sache qu'un mot a été mal écrit.
+    if (p.fahrtRegel != null && clean(p.fahrtRegel)
+      && !FAHRT_REGELN.includes(clean(p.fahrtRegel)))
+      throw new Error(`fahrtRegel: „tankgeld" oder „km_satz".`);
+    if (p.maxProNachtEuro != null && p.maxProNachtEuro !== "" && !(+p.maxProNachtEuro > 0))
+      throw new Error("maxProNachtEuro: positive Zahl oder leer lassen (kein Deckel).");
+    const alt = await _entscheidungRegeln.lesen();
+    const neu = parameterMitStandard({ ...alt, ...p });
+    // LES MÊMES SEUILS, REPOSÉS, NE SONT PAS UN RÉGLAGE (Gate Sweep ⑦, la
+    // même leçon que `_regeln.setzen` juste au-dessus).
+    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
+    await sSet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, neu);
+    await logEreignis({ domaene: "unterkunft",
+      aktion: "unterkunft_entscheidung_regeln_geaendert", akteur,
+      vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
+      details: { felder: Object.keys(p) } });
+    invalidiere();
+    return neu;
+  },
+};
+export const unterkunftEntscheidungRegelnRepository =
+  seriellesRepository(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, _entscheidungRegeln,
+    { nurLesen: ["lesen"], wache: torWache("unterkunft") });
 
 // ------------------------------------------------------------
 //  §16 — SIGNALER UN PROBLÈME : l'acte est tracé, la Verwaltung et

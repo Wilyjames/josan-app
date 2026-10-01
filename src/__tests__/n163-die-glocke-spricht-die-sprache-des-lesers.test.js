@@ -169,8 +169,23 @@ describe("n°163 · KETTE — de la cloche au dictionnaire", () => {
         for (const m of src.matchAll(/titel:\s*"([^"]+)"/g)) alle.add(m[1]);
       } } };
     lauf(new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+    // 29.09.2026, phase C (F4) : les documents qui sortent de la maison portent
+    // des titres de GABARIT — le code du modèle, les sections A.2/A.4/B.2/B.4 de
+    // la Baustellen-Checkliste (D2/D3), l'en-tête du LNW. Ils s'impriment tels
+    // quels, en allemand, parce que le PDF doit être fidèle au gabarit ; ce ne
+    // sont pas des titres de cloche et ils ne sont pas une dette de traduction.
+    // Ils sont NOMMÉS ici, un par un : un titre de gabarit neuf y entre à la
+    // main, jamais par une règle qui absoudrait toute une famille.
+    const GABARIT = new Set(["JOS-QM-CL-BAU-001",
+      "A.2 PERSONAL", "A.4 MATERIAL", "B.2 PERSONAL", "B.4 MATERIAL",
+      "Arbeitszeit und Personal",
+      // 30.09.2026 · P5 — la section du matériel commandé, dans le MÊME
+      // formulaire que « Arbeitszeit und Personal » (src/lib/lnwVordruck.js) :
+      // un titre de gabarit qui s'imprime tel quel, jamais une cloche.
+      "Material der Baustelle",
+      "Vorbereitung zur Unterschrift — kein angenommener Leistungsnachweis"]);
     const neuStumm = [...alle].filter((t) =>
-      SPRACHEN.some((l) => wieAmSchirm(l, t) === t) && !RESTE.has(t));
+      SPRACHEN.some((l) => wieAmSchirm(l, t) === t) && !RESTE.has(t) && !GABARIT.has(t));
     expect(neuStumm, `titre muet non déclaré : ${neuStumm.join(" · ")}`).toEqual([]);
   });
 

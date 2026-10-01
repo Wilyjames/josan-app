@@ -48,6 +48,63 @@ export const VORLAGE_FARBEN = {
   azk: "#93C47D", grundlohn: "#D9D9D9",
 };
 
+/** LE GABARIT VIERGE — Wortlaut 229 (29.09.2026) : « il faut créer un
+ *  nouveau template de nachweis qui est exactement dans le fond et la forme
+ *  la même chose mais juste avec les nouvelles fonctions ajoutées ». Mêmes
+ *  sections, mêmes cases, mêmes libellés que `nachweisVorlageDaten` ; les
+ *  valeurs sont VIDES (jamais un zéro : un gabarit ne compte rien) ; et le
+ *  damier comme le panneau Lohnkosten portent une case ou une ligne PAR
+ *  FONCTION DU CATALOGUE ACTIF — les treize du gabarit officiel plus celles
+ *  que la maison a ajoutées (`setEigeneFunktionen`, appelée par `normSd`).
+ *  Les pourcentages des majorations sont ceux que le gabarit officiel
+ *  imprime (docs/VORLAGE-NACHWEIS.md §4.5), sauf si la maison en donne
+ *  d'autres (`zuschlaege`). Pur : l'appelant a déjà lu les Stammdaten. */
+export function leereVorlageDaten({ zuschlaege = null } = {}) {
+  const zk = (id) => ZEIT_KATEGORIEN.find((z) => z.id === id);
+  const kopf = {
+    firma: "Josan GmbH", titel: "Stundenzettel – Zusammenstellung",
+    mitarbeiter: "", monat: "", jahr: "", standArbeitsvertrag: "",
+    zaehlerRechts: [
+      { label: "Grundlohn", wert: "", einheit: "Stunden" },
+      { label: "Zus. Lohnk.", wert: "", einheit: "Stunden" },
+      { label: "Ges. Lohn", wert: "", einheit: "Stunden" },
+    ],
+  };
+  const damier = [
+    ...FUNKTIONS_KATALOG.map((f) => ({ label: f.code, wert: "" })),
+    { label: "Krank", wert: "", farbe: VORLAGE_FARBEN.krank },
+    { label: "Urlaub", wert: "", farbe: VORLAGE_FARBEN.urlaub },
+    { label: "Feiertag", wert: "", farbe: VORLAGE_FARBEN.feiertag },
+    { label: "UP", wert: "", farbe: VORLAGE_FARBEN.up },
+    { label: "Büro", wert: "" },
+    { label: "AZK Aufbau (-)", wert: "", farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK Abbau (+)", wert: "", farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK Vormonat", wert: "", farbe: VORLAGE_FARBEN.azk },
+    { label: "AZK NEU", wert: "", farbe: VORLAGE_FARBEN.azk },
+  ];
+  const spalten = ["Tag", "Datum", "als", "von", "bis", "Pause", "Std.", "ÜZ", "NZ", "SZ", "FZ", "Baustelle", "VMA"];
+  const gesamt = ["", "", "Gesamt", "", "", "", "", "", "", "", "", "", ""];
+  const lz = [];
+  lz.push({ label: "Grundlohn", total: "", menge: null, summe: null, farbe: VORLAGE_FARBEN.grundlohn });
+  for (const f of FUNKTIONS_KATALOG) lz.push({ label: `${f.code} - ${f.kuerzel}`, total: "", menge: null, summe: null });
+  for (const id of ["up", "krank", "urlaub", "feiertag", "buero"]) {
+    const z = zk(id);
+    lz.push({ label: z && z.name === "Unproduktiv (Schulung)" ? "Unproduktiv" : (z ? z.name : id),
+      total: "", menge: null, summe: null, farbe: VORLAGE_FARBEN[id] });
+  }
+  lz.push({ label: "AZK Auf", total: "", menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  lz.push({ label: "AZK Ab", total: "", menge: null, summe: null, farbe: VORLAGE_FARBEN.azk });
+  const prozent = { uez: 25, nz: 25, sz: 50, fz: 100, ...(zuschlaege || {}) };
+  for (const k of ["uez", "nz", "sz", "fz"]) {
+    const kurz = k === "uez" ? "ÜZ" : k.toUpperCase();
+    lz.push({ label: `${kurz} - ${prozent[k]}%`, total: "", menge: null, summe: null });
+  }
+  const lohnkosten = { spalten: ["Funktion", "Total", "Menge", "Summe"], zeilen: lz,
+    stdUndZulagen: null, vma: null, vmaHinweis: false, vmaTage: 0, vmaSatz: 0, vmaAusgezahlt: 0, vmaLohnart: null, gesamt: null };
+  const azk = { soll: "", ist: "", ueberschreitung: "", vormonat: "", aufbau: "", abbau: "", neu: "", unterdeckung: false };
+  return { kopf, damier, tabelle: { spalten, zeilen: [], gesamt }, lohnkosten, azk, leer: true };
+}
+
 /** LA transformation : sortie de nachweisMonat → cellules du template. */
 export function nachweisVorlageDaten(n) {
   if (!n || !n.kopf) return null;

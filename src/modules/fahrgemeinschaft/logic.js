@@ -37,6 +37,79 @@ export function maFahrtAm(fahrten, maIdOderName, datum) {
   return null;
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 — LE CARBURANT APPARTIENT À LA VOITURE, PAS AU PASSAGER.
+//
+//  Concept Unterkunft et Tankgeld du 30.09, §8 : « La Fahrgemeinschaft :
+//  carburant par véhicule et trajet, hébergement selon les personnes. »
+//  C'était le cas ouvert le plus coûteux du §8, et voici ce qu'il coûtait.
+//
+//  Le signal de coût de la clause 269 chiffre le prix d'un jour de route
+//  ainsi (tankgeld.js, `tagesKosten`) : d'abord les demandes de Tank que
+//  l'homme a lui-même déposées — un fait sur lui —, sinon la distance
+//  multipliée par la règle de trajet. La seconde branche suppose qu'il
+//  CONDUIT. Pour celui qui monte à côté, elle est fausse deux fois : il ne
+//  paie rien, et le carburant de cette voiture est déjà compté chez son
+//  conducteur. Une voiture de quatre hommes faisait donc apparaître la même
+//  route QUATRE fois dans les signaux, et trois de ces quatre hommes
+//  pouvaient se voir reprocher un coût qui n'était pas le leur.
+//
+//  L'hébergement, lui, reste PAR PERSONNE : s'il faut un lit, il en faut un
+//  pour le passager aussi, et son prix se compte par tête. Rien ne change de
+//  ce côté-là.
+//
+//  CE QUE CETTE FONCTION NE DÉCIDE PAS. Si les jours d'affilée d'un passager
+//  doivent encore déclencher le signal de REPOS est une question de
+//  conception, pas de calcul : la clause 269 ④ parle de celui qui CONDUIT
+//  (« un Mitarbeiter ne conduit pas du lundi au dimanche »), et un passager
+//  ne conduit pas. Elle rend donc le FAIT — combien de jours comme passager —
+//  et laisse le signal décider ; la question est posée à Wilfrid.
+// ------------------------------------------------------------
+/**
+ * Le rôle d'un homme sur une liste de jours : conducteur, passager, ou ni
+ * l'un ni l'autre.
+ *
+ * LA SOURCE EST CELLE DU WOCHENPLAN, ET IL N'EN EXISTE PAS DEUX. Cette
+ * fonction passe par `maFgStatusAm`, c'est-à-dire par les Fahrgemeinschaften
+ * **validées** (`status === "Bestätigt"`) — exactement ce que la pastille
+ * F / M de l'Einsatztabelle montre déjà. Lire l'autre magasin
+ * (`state:fahrgemeinschaft`, les Fahrten) donnerait un second avis sur la
+ * même question, et deux sources qui divergent sur « qui conduit » feraient
+ * dire deux choses à deux écrans du même jour.
+ *
+ * UN COVOITURAGE SEULEMENT PROPOSÉ NE COMPTE PAS. Tant qu'il n'est pas
+ * validé, personne n'est monté dans la voiture de personne : le carburant
+ * reste celui de chacun. `maFgStatusAm` rend « vorschlag » dans ce cas, et on
+ * le compte comme « ni l'un ni l'autre ».
+ *
+ * `fahrgemeinschaften` NON LU (tout ce qui n'est pas un tableau, `null`
+ * compris) rend `gemessen: false` : sans la lecture, on ne conclut pas qu'il
+ * conduit lui-même. Un `[]` rendu pour une lecture qui n'a pas eu lieu dirait
+ * « personne ne covoiture », et ce serait une invention.
+ *
+ * @returns {{gemessen:boolean, tage:number, fahrer:number, mitfahrer:number,
+ *            ohne:number, nurMitfahrer:boolean}} `nurMitfahrer` : il est
+ *   passager sur au moins un jour et conducteur sur AUCUN. C'est le seul cas
+ *   où son carburant n'est pas le sien.
+ */
+export function rolleAufTagen({ fahrgemeinschaften = null, vorschlaege = [],
+  maIdOderName = "", tage = [], baustelle = null } = {}) {
+  const leer = { gemessen: false, tage: 0, fahrer: 0, mitfahrer: 0, ohne: 0, nurMitfahrer: false };
+  if (!Array.isArray(fahrgemeinschaften)) return leer;
+  const n = clean(maIdOderName);
+  const jours = (tage || []).map((t) => clean(t)).filter(Boolean);
+  if (!n || !jours.length) return { ...leer, gemessen: true };
+  let fahrer = 0, mitfahrer = 0, ohne = 0;
+  for (const t of jours) {
+    const s = maFgStatusAm({ fahrgemeinschaften, vorschlaege, maIdOderName: n, datum: t, baustelle });
+    if (s.stufe === "fahrer") fahrer += 1;
+    else if (s.stufe === "mitfahrer") mitfahrer += 1;
+    else ohne += 1;
+  }
+  return { gemessen: true, tage: jours.length, fahrer, mitfahrer, ohne,
+    nurMitfahrer: mitfahrer > 0 && fahrer === 0 };
+}
+
 /** Un Mitarbeiter dans DEUX voitures le même jour — l'erreur qui fait
  *  partir un chantier à un homme de moins. */
 export function doppelFahrer(fahrten, datum) {

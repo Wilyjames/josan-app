@@ -5306,3 +5306,1267 @@ Aucun code ni fichier n'a été modifié. » (29.09.2026, transmis par Wilfrid, 
    vide), par une migration de données posée sur le staging puis sur la
    production dans la même session (clause 221). Rien de ce qui est dans le
    bloc n'est retiré. La liste nominative reste hors du dépôt.]
+
+« le systeme pour erfassen les heures du baustelle auj est partager par le lohn manager et le leistungsnachweise manager... il ya  l onglet präzenz-plan dans le module leistungsnachweis , il ya le module durchführung , abwesenheit ,..ces modules doivent etre optimiser et erweitet..et ca ne doit pas etre comme maintenant ou il ya plusieurs copie avec des differents acces...ca doit etre centraliser...et now le lohnmanager et le leistungsnachweis bearbeiten cela de facon centraliser...ils doivent avoir tout les outils et tout les conforts necessaires pour mieux erfassen les abwesenheits , präzens et durchführung » (29.09.2026, Wilfrid, CEO, pendant la phase C du concept)
+
+[→ (226) UPDATE 17 : LA SAISIE DES HEURES DE CHANTIER EST CENTRALISÉE. Ce
+   que Wilfrid nomme : le système qui saisit les heures du chantier est
+   aujourd'hui PARTAGÉ entre le Lohn-Manager et le Leistungsnachweis-
+   Manager ; il vit en plusieurs copies (l'onglet Präsenz-Plan du module
+   Leistungsnachweise, le module Durchführung, le module Abwesenheit, et ce
+   que le Lohn relit) avec des accès différents. Ce qu'il ordonne : UNE
+   saisie centralisée des absences, des présences et de la Durchführung ;
+   le Lohn-Manager et le LN-Manager la travaillent ensemble, sur la même
+   donnée, sans copie ; ces modules sont optimisés et étendus ; les deux
+   rôles reçoivent tous les outils et tout le confort nécessaires pour mieux
+   saisir. Ce que je lis : c'est la couche « Befund » de F2 (ce qui s'est
+   passé sur la voie), une seule fois, dont le Lohn (update 10, 16) et le
+   LN (update 5, 11) sont deux LECTEURS ; l'accès se règle par la matrice
+   des droits, pas par des copies. La mesure de l'existant et le concept de
+   l'update 17 suivent dans le concept (section « Update 17 »).]
+
+« pour erfassen les heures des mitarbeiter qui travaillent au bureau , pour le confort du lohn manager une autre option doit pouvoir lui etre proposer...cette a dire pour qu il soit plus efficient, il doit pouvoir avoir un panel visuel a sa disposition ou il choisie plutot les jour ou le mitarbeiter qui travaille au buro n etait pas la..comme ca c est plus rapide » (29.09.2026, Wilfrid, CEO, à la suite de la clause 226)
+
+[→ (227) UPDATE 17 BIS : LE BÜRO-KALENDER, LA SAISIE PAR EXCEPTION. Ce que
+   Wilfrid ordonne : pour les heures des salariés de bureau, une AUTRE option
+   pour le Lohn-Manager, à côté de la saisie jour par jour qui existe
+   (« Büro-Tag erfassen », state:buero, cahier §6 : « le bureau suit ce que
+   le Lohnmanager saisit et valide, pas l'Einsatztabelle ») : un panneau
+   VISUEL où il choisit les jours où le salarié de bureau n'était PAS là ;
+   le reste vaut selon le contrat ; c'est plus rapide. Ce que je lis : le
+   calendrier du mois par salarié de bureau, prérempli par la règle du
+   contrat (bueroSoll : jours et heures ouvrés) et par les jours fériés de
+   la maison (lohn_feiertage), où chaque clic pose une EXCEPTION (Urlaub,
+   Krank, unbezahlt, Feiertag, sonstiges, demi-journée) ; les jours restants
+   sont proposés comme travaillés « nach Vertrag », marqués comme tels, et
+   ne comptent qu'après la validation explicite du mois par le Lohn-Manager
+   (la même validation qu'aujourd'hui) ; l'Urlaub n'est jamais compté deux
+   fois (n°143) ; un mois clos ne se corrige plus. Les deux options écrivent
+   la même donnée (state:buero) et le même Nachweis de bureau.]
+
+« ET STP  TT CE QUE TU AS AJOUTER EN PHASE A B C ET TT CE QUE TU FERA  JUSQUA LA FIN DOIT ETRE MOBILE RESPONSIVE ; BIEN DESIGNER ET BIEN RAFINER  MEME LA VERSION ORDINATEUR:::JE NE SUIS PO SATISFAIT DU DESIGN ET DU RENDU:: LA VERSION MOBILE ET DEKSTOP DOIT ETRE PLUS RAFINEE ET PLUS BELLE PLUS PREMIUM::TU FAIS CA POUR TT LES UPDATES » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C)
+
+[→ (228) LE RENDU PREMIUM, POUR TOUT CE QUI EST LIVRÉ ET TOUT CE QUI LE SERA.
+   Ce que Wilfrid dit : il n'est pas satisfait du design et du rendu ; tout
+   ce qui a été ajouté en phases A, B et C, et tout ce qui viendra jusqu'à la
+   fin, doit être mobile responsive, bien dessiné, bien raffiné, sur
+   téléphone ET sur ordinateur, plus raffiné, plus beau, plus premium ; cela
+   vaut pour tous les updates. Ce que je lis : la charte 4B (corriger les
+   écarts mesurés) ne suffit pas ; il faut un LANGAGE DE DESIGN de la maison,
+   écrit et outillé (jetons, échelle typographique, espacements, rayons,
+   élévations, rôles de couleur clair et sombre, composants : boutons,
+   pastilles, cartes, tableaux, formulaires, panneaux, navigation, états
+   vides, mouvement), appliqué d'abord à chaque écran des phases A, B et C,
+   puis exigé de chaque update suivant AVANT sa bascule ; la preuve d'un
+   rendu n'est plus un banc seul : ce sont des captures à 375, 768 et 1280 px,
+   claires et sombres, relues par moi et montrées à Wilfrid avant toute mise
+   en ligne. Section 4C du concept.]
+
+« je ne suis pas satisfait de la programmation des fonctions..et toutes les fonctons doivent etre nachweisfest..il faut creer un nouveau tewmplate de nachweis qui est genau dans le fond et la forme la meme chosemais justeavec les nouvealles fonctions ajouter.... les doppelsfonction sont abgerechnet en fonction de la premiere fonction utiliser
+donc SAS/BE est abgerechnet comme la fonction SAS » (29.09.2026, Wilfrid, CEO, après la livraison de la phase C et de l'update 1)
+
+[→ (229) LES FONCTIONS SONT NACHWEISFEST, LE NACHWEIS REÇOIT UN GABARIT NEUF À
+   L'IDENTIQUE, ET UNE DOUBLE FONCTION SE DÉCOMPTE SELON LA PREMIÈRE. Ce que
+   Wilfrid dit : il n'est pas satisfait de la programmation des fonctions ;
+   toute fonction doit être nachweisfest (elle doit se retrouver sur le
+   Nachweis, avec son code, ses heures et son taux, sans qu'aucune tombe dans
+   un vide ou dans « autre ») ; il faut un nouveau gabarit de Nachweis,
+   exactement le même dans le fond et la forme que celui d'aujourd'hui, avec
+   pour seule différence les fonctions nouvellement ajoutées ; une double
+   fonction est décomptée (abgerechnet) selon la première fonction employée :
+   SAS/BE se décompte comme SAS. Ce que je lis : le gabarit actuel du
+   Nachweis porte une liste FIXE de fonctions ; ce qui a été ajouté depuis
+   (les fonctions maison, FLAPO 450, les Einweisungen 301/376/326, les
+   combinaisons de l'update 1 comme 302 SAS/BE) n'y a pas de place ; le
+   gabarit neuf reprend colonne pour colonne, libellé pour libellé, l'ancien,
+   et ajoute les fonctions manquantes ; la règle de la paire (« la première
+   seule pour le Lohn », 17.09) est confirmée et s'étend aux combinaisons :
+   302 SAS/BE n'a pas de taux propre, il se décompte comme 300 SAS ; le
+   Nachweis, le bulletin, le DATEV et la LNW-Vorbereitung lisent la même
+   règle. Une fonction inconnue du gabarit n'est jamais tue : le Nachweis la
+   nomme comme manque au lieu de l'omettre.]
+
+« tu dois apprendre comment remplir les leistungsnachweis..tout est expliquer dans le pdf et pour voir tout ce qui a ete fait regarde le  ": commit 39acac5a sur v2-socle, en ligne sur origin (git status : à jour avec origin/v2-socle). Il contient scripts/handbuch/leistungsnachweis.mjs et le dossier docs/handbuch/leistungsnachweis/ (les six HTML, les six PDF, le logo découpé).
+
+Pour Cockpit, j'ai retenu la version Cockpit comme spécification du remplissage automatique (la page « Zuordnung der Felder » de chaque PDF : champ, source, règle) et je l'ai notée en mémoire avec les règles que tu as tranchées aujourd'hui, pour que le câblage dans l'app parte de là et non d'un résumé.
+
+Deux valeurs d'exemple restent à confirmer avant le câblage : ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de l'interne Nr./Objektnr. pour FWD sera donner dans le pannel duwochen plannung » (29.09.2026, Wilfrid, CEO, en transmettant les trois PDF Cockpit docs/handbuch/leistungsnachweis/lnw-fsg-cockpit.pdf, lnw-fwd-cockpit.pdf, lnw-infrago-cockpit.pdf, et le mot d'une autre de ses sessions)
+
+[→ (230) LES TROIS MANUELS COCKPIT DU LEISTUNGSNACHWEIS SONT LA SPÉCIFICATION
+   DU REMPLISSAGE AUTOMATIQUE. Ce que Wilfrid ordonne : apprendre à remplir
+   les Leistungsnachweise tels que les trois PDF Cockpit (FSG, FWD, InfraGO,
+   commit 39acac5a, docs/handbuch/leistungsnachweis/) l'expliquent — la page
+   « Zuordnung der Felder » de chacun (champ, source, règle) et les règles
+   d'aujourd'hui (statut du matériel par jour : Aufbau, Vorhaltung, Abbau,
+   Aufbau und Abbau ; matériel et remarque seulement sur la ligne de la
+   Sakra ; quantité commandée, remplacée par la quantité déclarée si elle est
+   plus grande, la différence expliquée ; jours croissants, Sakra d'abord,
+   une ligne vide après chaque jour, dix lignes par feuille, un jour jamais
+   coupé sur deux feuilles ; pause 30 min jusqu'à 10 h, 60 au-delà ; aucun
+   champ de signature ni de numéro du bureau rempli par le système). Le
+   câblage de l'update 5 (LNW-Vorbereitung) part de ces pages, pas d'un
+   résumé. Deux valeurs restent à confirmer par Wilfrid avant le câblage :
+   ce que recouvre « GS/SR » (absent de la légende du gabarit) et la forme de
+   l'interne Nr./Objektnr. pour FWD, qui sera donnée dans le panneau du
+   Wochenplan.]
+
+« il faut donc que tu rebearbeiten lepanel "Schichtdetail" de tel en sorte que tout les angaben necessaire  pour preremplir le leistungsnachweis . le panel schichtdetail doit etre chic , premium , raffiné--sur ordi comme sur version mobile et surtout resonsive...a travers ce schichtdetail on doit avoir toutes les infos pour remplir automatiquement les leistungsnachweis et tout les protocoles, baustelle checkliste etc..et tout doit etre expliquer pour faciliter l planification
+lance les agents et continu » (29.09.2026, Wilfrid, CEO, après la clause 230)
+
+[→ (231) LE SCHICHT-DETAIL EST LA SOURCE DE TOUS LES DOCUMENTS. Ce que
+   Wilfrid ordonne : retravailler le panneau Schicht-Detail pour qu'il porte
+   TOUTES les données nécessaires au préremplissage du Leistungsnachweis
+   (selon les manuels de la clause 230) et de tous les protocoles (Baustellen-
+   kontrolle) et de la Baustellen-Checkliste ; chic, premium, raffiné, sur
+   ordinateur comme sur téléphone, responsive ; tout y est EXPLIQUÉ pour
+   faciliter la planification. Et : lancer les agents, continuer. Ce que je
+   lis : le Schicht-Detail (update 2, B2) devient l'écran de saisie de la
+   planification documentaire — au niveau du Kasten : client et gabarit
+   (InfraGO, FWD, FSG), A-Nummer, Ort/Strecke, SAP/IH, interne Nr./Objektnr.,
+   Bündelmaßnahme, AAR, Bahnstelle, Rahmenkostenstelle, la commande de
+   matériel avec ses jours et son mode (séjour ou montage/démontage
+   quotidien) ; au niveau du jour : la Sakra, les quantités déclarées, la
+   remarque ; au niveau de la personne : la lettre de fonction du gabarit ;
+   avec, pour chaque champ, une explication courte (à quoi il sert, où il
+   atterrit sur le document). L'update 5 relit ces données par le moteur du
+   manuel ; la Checkliste (update 3) et la Kontrolle (update 4) aussi. Les
+   agents sont relancés (P1, P2, P3, Z5 reprises ; S1 Schicht-Detail ; L1 le
+   moteur du LNW selon les manuels ; puis Z2, Z3, D2, D4 ; D3 ; Z4, D5, P5).]
+
+« tout doit etre programmerde telle en sorte qu on est le gate sweep et le seitenabdeckung a 100% » (29.09.2026, Wilfrid, CEO, en relançant les agents)
+
+[→ (232) LE GATE SWEEP ET LE SEITENABDECKUNG À 100 %, POUR TOUT CE QUI EST
+   PROGRAMMÉ. Ce que Wilfrid ordonne : tout doit être programmé de telle
+   sorte que le Gate Sweep et le registre des pages (Seitenabdeckung) soient
+   à 100 %. Ce que je lis : chaque porte livrée passe les onze contrôles du
+   Gate Sweep (acteur, droit en clair, mois clos, motif, version, double
+   clic, idempotence, trace, cloche, chemin de retour) — zéro rouge, et
+   aucun « sans mesure » là où le contrôle s'applique ; chaque écran livré
+   entre dans le registre des 191 pages avec ses ancres et sa recette, par
+   une source seconde déclarée pour les écrans nés après l'Abbildung du
+   05.09, et le registre vise 100 % de PASS : les 42 FAIL d'aujourd'hui se
+   corrigent, les écrans neufs se jouent sur le staging avant la bascule
+   (objectif du 23.09 réaffirmé). Un agent qui livre sans cela n'a pas fini.]
+
+« GS/SR -> c est GSMR..c est une erreur que tu as fait corrige ( LN Infrago) » (29.09.2026, Wilfrid, CEO)
+
+[→ (233) « GS/SR » N'EXISTE PAS : LA COLONNE DU LEISTUNGSNACHWEIS INFRAGO EST
+   « GSM-R » (le terminal radio GSM-R). La légende du manuel Cockpit InfraGO
+   (clause 230) portait « GS/SR » par erreur de lecture ; la colonne se
+   nomme GSM-R, se compte en pièces (St) comme WGH, EG, EB et Sh2, et entre
+   dans la remarque de la Sakra sous « 1 x GSM-R ». Le manuel (HTML et PDF,
+   Cockpit et Mitarbeiter), le générateur, le moteur du LNW (mission L1), le
+   modèle du Schicht-Detail (mission S1) et le catalogue des articles le
+   disent ainsi ; la valeur « ouverte » de la clause 230 est close.]
+
+« et dans le schicht detail panel que veux tu dire par art der arbeit? » / « c est quoi le but? » / « non ca a ete ecrit par rapport au baustelle kontrolleje compend » (29.09.2026, Wilfrid, CEO)
+
+[→ (234) « ART DER ARBEIT » DANS LE SCHICHT-DETAIL SERT À LA BAUSTELLEN-
+   KONTROLLE. Le champ vient de la Dispo (étiquette « Art der Arbeit » à côté
+   d'un Kasten, relevé D1 ; importé par l'update 2 dans le Zusatz de la
+   cellule). Wilfrid confirme le but : il décrit la nature du travail du
+   client sur la voie ce jour-là et prérempli la Baustellenkontrolle (update
+   4, mesures et installations planifiées) — et, avec elle, la Sakra-Mappe et
+   la Checkliste là où elles nomment la prestation. Le LNW ne le porte pas.
+   L'explication du champ dans le panneau (clause 231) le dit ainsi.]
+
+« n oublie pas que chaque baustelle doit erzeugen automatiquemet un baustelle checkliste.. le baustelle checkliste c est 1 par baustelle...si un baustellefait plusieur jour..c est tjrs 1 pour les plusieurs jours » (29.09.2026, Wilfrid, CEO)
+
+[→ (235) UNE BAUSTELLE ENGENDRE AUTOMATIQUEMENT SA BAUSTELLEN-CHECKLISTE, UNE
+   SEULE, POUR TOUS SES JOURS. Ce que Wilfrid rappelle : chaque chantier
+   doit produire de lui-même une Baustellen-Checkliste ; il y en a UNE par
+   chantier ; un chantier de plusieurs jours (ou de plusieurs semaines) n'en
+   a toujours qu'une, pour tous ses jours. Ce que je lis : la Checkliste
+   (update 3) n'attend pas un clic : à la naissance d'un chantier (Kasten
+   posé au Wochenplan, import de la Dispo, réconciliation de la grappe), le
+   dossier AKTE se consolide et son brouillon de Checkliste naît avec lui ;
+   les jours et semaines suivants du même chantier s'y AJOUTENT (recalcul),
+   jamais une seconde Checkliste ; la version exportée ou signée est figée
+   et une régénération crée une version reliée (F4). Le bouton « Akte
+   anlegen » reste un rattrapage pour un chantier ancien, pas le chemin
+   normal.]
+
+« pour le baustelle kontrolle c est sur knofdruck et ca erzeugen un baustellekontrolle sur un chantier...si le chantier fait plusieurs jours c est 1 par chantieret la date sera ce chantier dans son einsatzzeitraum » (29.09.2026, Wilfrid, CEO)
+
+[→ (236) LA BAUSTELLENKONTROLLE SE PRÉPARE SUR PRESSION D'UN BOUTON, UNE PAR
+   CHANTIER, DATÉE DE SON EINSATZZEITRAUM. Ce que Wilfrid dit : la
+   Baustellenkontrolle n'est pas automatique (à la différence de la
+   Checkliste, clause 235) : c'est un bouton qui engendre UNE Kontrolle pour
+   un chantier ; un chantier de plusieurs jours n'en a qu'une, et sa date
+   est la période d'intervention du chantier (Einsatzzeitraum, du premier
+   au dernier jour), pas un jour. Ce que je lis pour l'update 4 : la portée
+   n'est plus « une Schicht ou une visite » mais LE CHANTIER (la grappe de
+   l'AKTE) ; la case date du gabarit porte « du … au … » ; un second appui
+   sur un chantier déjà doté ouvre la Kontrolle existante ou, si elle est
+   figée (exportée, signée), en crée une version reliée (F4) — jamais deux
+   Kontrollen vivantes pour un chantier.]
+
+« pareil pour les leistungsnachweis. c est 1 par baustelle...si le baustelle est sur plusieurs jours..c est 1 leistungsnachweis c est 1 par baustelle selon son leistungszeitraum » (29.09.2026, Wilfrid, CEO)
+
+[→ (237) UN LEISTUNGSNACHWEIS PAR BAUSTELLE, POUR SON LEISTUNGSZEITRAUM. Ce
+   que Wilfrid dit : comme la Kontrolle, le Leistungsnachweis est UN par
+   chantier ; un chantier de plusieurs jours n'en a qu'un, selon sa période
+   de prestation (Leistungszeitraum). Ce que je lis : la périodisation de
+   l'update 5 (une feuille par jour, ou un LN par semaine ISO, ou « par
+   Baustelle et par mois » dans les manuels de la clause 230) tombe : le
+   Nachweis couvre tout le Leistungszeitraum du chantier, en autant de
+   feuilles que ses jours demandent (dix lignes par feuille, la Sakra
+   d'abord, une ligne vide après chaque jour, un jour jamais coupé, en-tête
+   répété) ; l'en-tête Monat/Jahr porte le mois du Leistungszeitraum et,
+   s'il en traverse deux, les deux mois ; les manuels Cockpit sont corrigés
+   sur ce point ; la version signée reste figée, une correction crée une
+   version reliée (F4).]
+
+« Par rapport aux leistungsnachweis  du infrago. En bas, où tu vois là où il y a einsatzort . Tu as mis en bas rectangle, il faut que turetires . Et aussi sur le point 10. . Il faut retirer le point 10. Et retirer les valeurs que tu as mis dans dans le leistungsnachweis du infrago. Là où la colonne  SVS,et NK ca doit rester vide.. Partout où tu vois 8,00 là-bas, 1,00 là-bas, tu retires ça. Et aussi, euh, pour le matériel, tu dois, euh, le seul matériel à préciser, non, ce que tu dois retirer WGH et EB et le reste tu garde. et pour le  GSMR il a juste besoin de mettre le nombre dans sa colonne...et il ecrit juste le nombre de gsmr utiliser le jour la c est tout..qui se jumelle avec la ligne du sakra. le gsmr ne doit pas etre ecrit dans la lign du bemerkung.  Et aussi pour les FA. Donc les FA, c'est les Fest absperrung . il doit ecrire le nombre de metres de FA qui a ete ecrit sur le schicht et ajouter les bemerkung le nombre de FA , nombre de metre et preciser le statut ( vorhalent ..usw)  ettout les materiaux qui ont ete programmer pour le schicht doit se retrouver dans bemerkung. » (29.09.2026, Wilfrid, CEO, sur le manuel Cockpit InfraGO)
+
+[→ (238) LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. Ce qu'il ordonne
+   pour le manuel Cockpit InfraGO et donc pour le moteur : ① le rectangle
+   ajouté en bas près de « Einsatzort » est retiré ; ② le point 10 des
+   explications (colonnes du bureau) est retiré, et les valeurs d'exemple
+   posées dans SVS et NK (8,00 ; 1,00) disparaissent : ces colonnes restent
+   VIDES partout ; ③ matériel : les colonnes WGH et EB sont retirées, le
+   reste est gardé (GSM-R, EG, Sh2) ; ④ GSM-R : seulement le NOMBRE de
+   terminaux utilisés ce jour-là, dans sa colonne, sur la ligne de la Sakra,
+   jamais dans la remarque ; ⑤ FA (feste Absperrung) : le nombre de mètres
+   saisi sur la Schicht ; la remarque porte le nombre de FA, les mètres et le
+   statut (Vorhaltung, etc.) ; ⑥ tous les matériaux programmés pour la
+   Schicht se retrouvent dans la remarque (sauf GSM-R, qui n'a que sa
+   colonne). Écriture de la remarque : « 2 x Sh2, 2 x EG, 1 x FA 350 m,
+   Vorhaltung ».]
+
+« pour FWD au point 2..si la ligne ou on doit remplir le materiel est saturer il peut continuer a remplir dansla colonne bemerkung.  A FWD sur l entete le numero bundesmaßnahme zu n est pas important. tu enleve ca..pareil pourfsg qui utilise le template de fwd... corrige stp » (29.09.2026, Wilfrid, CEO, sur les manuels Cockpit FWD et FSG)
+
+[→ (239) FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET
+   « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. Ce que Wilfrid dit : au point
+   2 des règles FWD (matériel sur la ligne de la Sakra), si la ligne où le
+   matériel se remplit est saturée, on continue dans la colonne
+   Bemerkungen ; dans l'en-tête FWD, le numéro « Bündelmaßnahme zu » n'est
+   pas important, il est retiré ; pareil pour FSG, qui utilise le gabarit
+   FWD. Ce que je lis : les manuels FWD et FSG et le moteur (L1) ne
+   remplissent plus « Bündelmaßnahme zu » (la case du gabarit reste vide) et
+   ne le nomment plus parmi les numéros du client ; les colonnes matériel de
+   la Sakra portent ce qu'elles peuvent, le reste se poursuit dans la
+   remarque, avec quantité et statut.]
+
+« corrige tout les document..et programme le system ..le point 12 pour fwd et fsg doivent etre enlever egalement » (29.09.2026, Wilfrid, CEO)
+
+[→ (240) LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS
+   SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. Le point 12 des
+   explications FWD/FSG (« Nummer — bleibt leer, das Büro vergibt sie ») et
+   son repère sur le gabarit sont retirés ; les points suivants se
+   renumérotent. Les corrections des clauses 238 (InfraGO) et 239 (FWD/FSG)
+   valent pour les six documents (Cockpit et Mitarbeiter) et pour le moteur
+   du Leistungsnachweis (mission L1) : le système se programme sur ces
+   manuels corrigés, pas sur leur version d'avant.]
+
+« il ya un probleme egalement dans la planification des schichts. ce n est du tout confortable. attention ce n est que les mitarbeiter qui sont sur abgerechnet als qui doivent recevoir la notification du schicht. En ce moment ce soit les mitarbeiter qui sont a gemeldet als qui recoivent les notifications  du systeme et c est falsch. c est les mitarbeiter de abgerechnet als qui recoivent les notification. Plusieur personne doivent pouvoir programmer le plan en meme temps sans qu il y ai collision . et meme le confort de planification doit etre optimiser..Quand on choisit le nom dans la liste deroulante en tapant le nom ca ne doit plus faire de fehler..en ecrivant ca doit proposer le nom correspondant dans la liste deroulante.. ..tu dois pouvoir corriger tout..et programmer tout pour le confort de la planification...et meme le plannung assistenz doit etre verbessern et optimiser...tout doit pouvoir etre expliquer au einsatzleiter et meme le systeme e fonction de son style doit pouvoir lui faire des propositions
+et continu avec les agent et exactement ou u t es aretter » (29.09.2026, Wilfrid, CEO)
+
+[→ (241) LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET
+   ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET
+   L'ASSISTANCE. Quatre exigences. ① La notification d'une Schicht va aux
+   Mitarbeiter inscrits sous « abgerechnet als » de la Schicht, et à eux
+   seuls ; qu'elle aille aujourd'hui aux « gemeldet als » est un défaut à
+   corriger. ② Plusieurs personnes planifient le même plan en même temps
+   sans collision : la sauvegarde d'un Kasten n'écrase pas celle d'un autre
+   planificateur, une collision réelle se résout au niveau du Kasten et se
+   voit. ③ Le confort de saisie : dans la liste déroulante des noms, taper
+   propose les noms correspondants et choisir un nom tapé ne produit plus
+   d'erreur ; tout ce qui gêne la planification se corrige. ④ La
+   Planungsassistenz est améliorée et optimisée : chaque proposition est
+   expliquée à l'Einsatzleiter, et le système lui fait des propositions
+   selon SON style (ce qu'il planifie d'habitude : équipes, personnes par
+   chantier et par client, fonctions). Les agents reprennent exactement où
+   le plafond les a coupés (Z2, Z3, D2, D4, L1, puis les intégrations),
+   avec ces quatre missions en plus.]
+
+« oui abgerechnet vide = wie gemeldet, continue » (29.09.2026, Wilfrid, CEO)
+
+[→ (242) « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». Confirmation de la
+   convention de la maison pour la clause 241 ① : la personne effective
+   d'une ligne du plan est celle du champ « abgerechnet als » quand il est
+   rempli, sinon celle du champ « gemeldet als » ; c'est elle, et elle
+   seule, qui reçoit la notification de la Schicht. Le cas qui change est
+   celui des deux noms différents : la cloche quitte le gemeldet pour aller
+   à l'abgerechnet.]
+
+« le bouton doit safficher our tout le monde. » (29.09.2026, Wilfrid, CEO)
+
+[→ (243) LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. Réponse de
+   Wilfrid à la question des droits : sur la Checkliste de la phase C, le
+   bouton « Akte anlegen und Entwurf erzeugen » ne s'affichait que pour les
+   profils qui écrivent à la fois les documents (« dateien ») et les projets
+   (« projekte »), soit master, chefin et teamleiter. Il s'affiche désormais
+   pour les quatorze profils, et le geste marche pour chacun : ouvrir le
+   dossier d'un chantier devient un domaine à lui dans la matrice des droits,
+   « akte », ouvert à tous par défaut, dont la Geschäftsführung peut retirer
+   un profil comme de tout autre domaine. Écrire le registre entier des AKTE
+   reste l'affaire de « projekte ».]
+
+« fait le cablage » (29.09.2026, Wilfrid, CEO)
+
+[→ (244) LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST
+   BRANCHÉ. Le second geste de la Checkliste (« Entwurf in das
+   Baustellen-Postfach legen », puis « Neue Version aus dem aktuellen Plan
+   erzeugen ») n'avait aucun fil. Il dépose la Checkliste au dossier du
+   chantier en tenant la règle de la clause 235 : une seule Checkliste par
+   Baustelle, pour tous ses jours. Si elle n'existe pas, elle est posée ; si
+   le plan a changé, une version neuve se relie à la même chaîne ; si rien
+   n'a changé, rien n'est écrit et l'écran le dit. Le geste appartient à qui
+   écrit les documents (« dateien »).]
+
+« les noms des mitarbeiter pour tout les template ( leistungsnachweise , checkliste , baustellenkontrole ) se prend dans le spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+
+[→ (245) LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE
+   « ABGERECHNET ALS ». Leistungsnachweis, Checkliste et Baustellenkontrolle
+   (et tout document engendré depuis le plan) écrivent le nom de la personne
+   effective de la ligne : la colonne « abgerechnet als » quand elle est
+   remplie, sinon « gemeldet als » (clause 242 : vide = wie gemeldet).
+   Jamais le « gemeldet als » quand les deux noms diffèrent. Même source que
+   la cloche (clause 241 ①) : une seule fonction de personne effective pour
+   tous les documents.]
+
+« deja le checkliste ne se fait que sur unchantier qui a un A-nummer unique...puisque c est le meme baustelle qui peut aller sur un ou plusieurs jours..rappel toi tjrs un chekliste par baustelle dans son einsatzzeitraum. si le auftrag est de josan tu remplis le A) Von Josan Gmbh zu erledige...si le auftrag est d une fremdfirma c est le B... le soll doit tjrs etre übernemmen du wochenplan. le materiel et le personnel planifier c est lui qui est mi en exergue . Dans le panel schichtdetail , on doit pouvoir entrer le betra et le Sipla du baustelle. et la le checkliste pourra l übernehnem. le nom du mitarbeiter qui est mis la dedans c est le mitarbeiter qui est dans le spalte abgerechnet als. il en est de meme pour les leistungsnachweis..le nom qui doit etre dans les leistungsnachweis c est tjrs celui du spalte abgerechnet als » (29.09.2026, Wilfrid, CEO)
+
+[→ (246) UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS, ET LA SECTION DU
+   PROPRIÉTAIRE DE L'AUFTRAG. ① La Baustellen-Checkliste ne s'établit que
+   pour un chantier qui porte une A-Nummer unique. Une A-Nummer est une
+   Baustelle, sur un ou plusieurs jours : elle a UNE Checkliste pour tout son
+   Einsatzzeitraum. Sans A-Nummer, il n'y a pas de Checkliste, et l'écran dit
+   où la saisir. Quand la grappe d'un chantier en porte plusieurs, l'écran
+   fait choisir, une Checkliste par A-Nummer, et un jour sans A-Nummer
+   n'appartient à aucune et se nomme. ② Si l'Auftrag est de JOSAN
+   (Schicht-Detail, « Eigentum der Maßnahme »), la section A « Von Josan GmbH
+   zu erledigen » se remplit ; s'il est d'une Fremdfirma, c'est la section B.
+   L'autre section dit « entfällt ». Inconnu ou contradictoire, aucune
+   section ne se remplit et la liste « à compléter » dit où trancher : jamais
+   JOSAN par habitude. ③ Le SOLL vient toujours du Wochenplan ; le matériel
+   et le personnel planifiés sont mis en avant, en gras sur la feuille comme
+   à l'écran. ④ Betra et SiPla se saisissent au Schicht-Detail et la
+   Checkliste les reprend (clause 247). ⑤ Le nom d'un Mitarbeiter sur la
+   Checkliste, comme sur les Leistungsnachweise, est toujours celui de la
+   colonne « abgerechnet als » (clause 245).]
+
+« le betra doit tjrs ce prendre dans schicht detail » (29.09.2026, Wilfrid, CEO)
+
+[→ (247) LA BETRA SE PREND TOUJOURS DANS LE SCHICHT-DETAIL. Le
+   Schicht-Detail porte un champ « Betra » dans sa section « Art der
+   Arbeit », avec la SiPla. Betra et SiPla sont ceux de la Baustelle : saisis
+   à une Schicht, la Checkliste les reprend pour tous les jours de la même
+   A-Nummer (A.3.1 et A.3.2, ou B.3.1 et B.3.2), chaque valeur distincte dans
+   l'ordre des jours. Aucune autre source ne remplit la Betra ; absente, la
+   ligne reste « zu ergänzen » et la liste dit où la saisir. La Betra
+   traverse la sauvegarde de la semaine et le réimport de la Dispo sans se
+   perdre.]
+
+« tout les documnts , leistungsnachweis qui sont vorbereitet par l app , checkliste , baustelle kontrole doivent pouvoir etre tellecharger par pdf..ou envoyer par whassap ou par app aux concernées » (29.09.2026, Wilfrid, CEO)
+
+[→ (248) TOUT DOCUMENT PRÉPARÉ PAR L'APP SORT : TÉLÉCHARGÉ EN PDF, IMPRIMÉ,
+   PARTAGÉ PAR WHATSAPP OU ENVOYÉ DANS L'APP AUX CONCERNÉS. Leistungsnachweis,
+   Checkliste, Baustellenkontrolle et tout document rangé au
+   Baustellen-Postfach s'ouvrent sur leur modèle (le gabarit se reconstruit
+   depuis le document) et portent quatre gestes : « PDF herunterladen »,
+   « Drucken », « Per WhatsApp » et « In der App senden ». WhatsApp passe par
+   le partage simple (clause 250, point 7) : la fenêtre de partage du
+   téléphone, la pièce jointe ; sans elle, le PDF se télécharge et un lien
+   wa.me s'ouvre. L'envoi dans l'app dépose le PDF dans la cloche de chaque
+   personne concernée et cochée : les personnes des Schichten du document,
+   sous leur nom « abgerechnet als » (clause 245). Tant qu'une case
+   obligatoire est ouverte, le document ne part ni par WhatsApp ni par
+   l'app, et le bouton dit pourquoi ; télécharger et imprimer restent
+   possibles. Un envoi réussi marque le document « gesendet », avec les
+   noms.]
+
+« quand on veut ecrire un nom au spalte abgerechnet als ca met directement l erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca propose le dit nom sur sa liste deroulante.. » (29.09.2026, Wilfrid, CEO, capture du Wochenplan KW 40 : cinq refus « f / r / a / r / r kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » pendant la frappe)
+
+« et il ya bcp derreur de ce genre dans le planning et dans tout l app..ces erreurs doivent etre toutes corriger » (29.09.2026, Wilfrid, CEO)
+
+[→ (249) AUCUNE SAISIE NE REFUSE LETTRE PAR LETTRE, NULLE PART DANS L'APP.
+   Un champ qui reçoit un texte en cours de frappe garde le texte, propose
+   ce qui correspond (liste déroulante), et ne juge qu'une valeur COMPLÈTE :
+   au choix dans la liste, à la sortie du champ ou à la validation ; le refus,
+   quand il reste, se dit une fois avec son motif, jamais à chaque touche.
+   La colonne « abgerechnet als » du Wochenplan en est le cas mesuré (la
+   colonne « gemeldet als » attendait déjà) ; la règle vaut pour la
+   planification entière et pour toutes les saisies de l'app (noms, clients,
+   matériel, unités, montants, dates, numéros) : relevé exhaustif, correction
+   de chaque cas, banc qui interdit le retour du défaut.]
+
+« 1 oui, 2 oui, 6 oui, 7 oui, 8 oui , 3 texte libre..on va l ecrire pendant la planification  4.BED = Bedienner 5) tout le monde » (29.09.2026, Wilfrid, CEO, en réponse à la liste numérotée de l'assistant)
+
+[→ (250) LES HUIT RÉPONSES DU 29.09 AU SOIR. (1) Les migrations en attente
+   (documents de sortie de C1, table zeitbefunde de Z1) s'appliquent sur le
+   staging maintenant et sur la production après la chaîne de tests verte.
+   (2) L'annulation Supabase du 01.10 est maintenue : sauvegarde complète des
+   deux mondes le 30.09 au soir. (3) L'interne Nr. / Objektnr. du FWD est un
+   TEXTE LIBRE, écrit pendant la planification (dans le Schicht-Detail).
+   (4) « BED » dans la Dispo signifie Bediener. (5) Le bouton de la
+   Baustellenkontrolle est ouvert à TOUT LE MONDE (tous les profils).
+   (6) L'Assistent part des habitudes de toute la maison, puis s'affine par
+   planificateur quand le plan porte son auteur. (7) WhatsApp = partage
+   simple (fenêtre de partage ou lien wa.me), sans compte Business.
+   (8) Tant que les captures premium ne sont pas revues, seul un correctif
+   bâti sur la version en ligne du matin se déploie ; la tête de v2-socle
+   attend.]
+
+« oui pour tous les profils, continue » (30.09.2026, Wilfrid, CEO, à la question : l'envoi d'un document dans l'app, « In der App senden », suit-il le droit « dateien » ou est-il ouvert à tous les profils comme « Akte anlegen » ?)
+
+[→ (251) « IN DER APP SENDEN » EST OUVERT À TOUS LES PROFILS. L'envoi d'un
+   document préparé par l'app (clause 248) aux concernés par la cloche est
+   ouvert aux quatorze profils, comme télécharger, imprimer et WhatsApp le
+   sont déjà pour tous ceux qui voient le document ; la Geschäftsführung peut
+   retirer ce droit à un profil comme pour tout domaine. Mise en œuvre par la
+   fenêtre voisine : domaine « dokument-senden » (standard ALLE_PROFILE),
+   porte dokumentAblage.versenden sous ce seul domaine, darfSenden pour tous
+   dans la branche DOKUMENT, bancs de la matrice et du 248 à jour.]
+
+« oui ouvre l'envoi à tout le monde » (30.09.2026, Wilfrid, CEO, à la question posée dans la fenêtre de la Checkliste : l'envoi d'un document dans l'app doit-il être ouvert à tous ceux qui voient le document ?)
+
+[→ (252) L'ENVOI EST OUVERT À TOUT LE MONDE, SOUS TOUTES SES FORMES.
+   Confirmation directe de la clause 251 : l'envoi d'un document préparé par
+   l'app aux concernés est ouvert aux quatorze profils. Le partage par la
+   fenêtre de partage du téléphone (« Per WhatsApp »), mené à son terme, se
+   consigne lui aussi pour tous : le document passe « gesendet » sous le même
+   domaine « dokument-senden », alors qu'il ne l'était que pour les profils
+   qui écrivent les documents (« dateien »). Si la Geschäftsführung retire ce
+   droit à un profil, le partage reste possible (il n'écrit rien), mais il ne
+   se consigne plus. « Als gesendet markieren », qui déclare partie hors de
+   l'app une pièce que l'app n'a pas vue partir, reste un changement d'état à
+   la main, sous « dateien ».]
+
+« on peut unterschreiben sur l app egalement nor? » (30.09.2026 07h08, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+
+« la liste du materiel varie..elle n est pas fixe..il s agit du materiel qui a ete planifier pour le chantier » (30.09.2026 07h10, Wilfrid, CEO)
+
+« le personnel c est le personnel qui travaillesur ce bustelle pendant le einsatzzeitraum » (30.09.2026 07h11, Wilfrid, CEO)
+
+« Betra
+Keine Betra im Schicht-Detail hinterlegt — sie wird dort bei einer Schicht dieser A-Nummer eingetragen. je t ai dit que on doit pouvoir eintragen le betra dans le panel schichtsdetail. et  c est ce betra qui ressort ici » (30.09.2026 07h12, Wilfrid, CEO, en citant la liste « zu ergänzen » de la Checkliste)
+
+« le sipla  c est pareil..il doit pouvoir etre eingetragen dans le panel schicht detail » (30.09.2026 07h12, Wilfrid, CEO)
+
+« les sollwert sont les numero (nombre de materiel plannifier) » (30.09.2026 07h13, Wilfrid, CEO)
+
+« le eigentum du maßnahme se lit egalement dans le panel du baustelle (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de josan ou si c est d une fremdfirma...tu prend tout ces infos la bas » (30.09.2026 07h14, Wilfrid, CEO)
+
+[→ (254) LA CHECKLISTE PREND TOUT DU PLAN, ET LE BAUSTELLENKASTEN DIT À QUI
+   EST L'AUFTRAG. ① Signer dans l'app est une QUESTION, pas un ordre. L'app
+   ne signe pas et ne coche aucune case (clause 223) ; une signature tracée,
+   horodatée, par la personne connectée, serait une fonction neuve. Elle est
+   posée à Wilfrid (quels documents, quels signataires) ; en attendant, rien
+   n'est signé ni coché à la place de quelqu'un. ② et ⑥ Le matériel de la
+   Checkliste n'a plus de lignes imprimées d'avance : A.4 et B.4 portent une
+   ligne par article planifié pour la A-Nummer sur son Einsatzzeitraum, sous
+   son nom du plan, numérotée à la suite (A.4.1, A.4.2…), et son SOLL est la
+   quantité planifiée, unité par unité. Un article sans quantité reste « zu
+   ergänzen », un jour annulé ne compte pas, une table sans article dit
+   qu'aucun matériel n'est planifié. Le nombre de cases OK suit les lignes de
+   la feuille. ③ Le personnel est celui qui travaille sur cette Baustelle
+   pendant l'Einsatzzeitraum : l'annexe Personal lit les Schichten de la
+   A-Nummer, sous le nom « abgerechnet als » (clause 245), et A.2.1 en donne
+   les fonctions au maximum d'un jour. ④ et ⑤ Betra et SiPla se saisissent
+   dans le Schicht-Detail, section « Art der Arbeit », champs « Betra » et
+   « SiPla » (clause 247) ; la Checkliste les reprend pour tous les jours de
+   la A-Nummer, et le motif de la liste « zu ergänzen » dit désormais où et
+   dans quel champ. ⑦ L'Eigentum der Maßnahme se pose aussi au
+   Baustellenkasten du Wochenplan, pour tout le chantier : Josan, Fremdfirma
+   ou unbekannt, et la firme. Pour chaque jour, le Schicht-Detail prime quand
+   il tranche, sinon le Kasten parle ; deux jours qui se contredisent restent
+   « gemischt ». La Checkliste choisit sa section, A ou B, par ce résultat.]
+
+« on doit juste senden au sakra du schicht ou a qui de droit..comme pour les leistungsnachweis » (30.09.2026 07h27, Wilfrid, CEO, dans la fenêtre de la Checkliste, sur la liste « Senden an » d'un document)
+
+[→ (255) UN DOCUMENT PART AU SAKRA DE LA SCHICHT, OU À QUI DE DROIT, COMME
+   LE LEISTUNGSNACHWEIS. La liste « Senden an » proposait toute l'équipe du
+   chantier. Elle applique désormais, Schicht par Schicht, la règle de
+   responsabilité du Leistungsnachweis (24.07, n°94) : les Sakras de la
+   Schicht, tous, BÜP et HBÜP compris ; une Schicht sans Sakra fait répondre
+   toute son équipe. Chaque personne proposée dit pourquoi elle l'est
+   (« Sakra der Schicht » ou « Team ohne Sakra ») ; les cases restent à
+   décocher, et une personne sans fiche reste nommée sans case. La règle vaut
+   pour tout document préparé par l'app : la Checkliste et la
+   Baustellenkontrolle la lisent déjà, la LNW-Vorbereitung la prendra de la
+   même fonction.]
+
+« PERSONAL-ANLAGE
+doit prendre les mitarbeiter qui ont travailler sur le schicht de facon chronologik.. » (30.09.2026 07h30, Wilfrid, CEO, dans la fenêtre de la Checkliste)
+
+[→ (256) L'ANNEXE PERSONAL SE LIT DANS L'ORDRE DU TEMPS. Elle porte les
+   personnes qui ont travaillé sur les Schichten de la Checkliste, sous le
+   nom « abgerechnet als », et se range par le premier jour de chaque ligne,
+   puis par l'heure de début, la fonction et le nom : l'ordre dans lequel le
+   chantier a vu arriver ses gens. Elle se rangeait par nom. Une ligne garde
+   ses intervalles de dates compressés, comme les fiches réelles.]
+
+« pour le type des leistungsnachweis .. quand c est infrago c est infrago leistungsnachweis , quand c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour l instant » (30.09.2026, 07h54, Wilfrid, CEO, dans la fenêtre voisine, qui m'a transmis ses mots ; « synchronise toi avec l autre fenetre..parcek c est son travail »)
+
+[→ (257) LE TYPE DU LEISTUNGSNACHWEIS SE DÉDUIT DU KUNDE, SINON ON CHOISIT
+   PARMI LES TROIS. Un chantier InfraGO produit le Leistungsnachweis InfraGO,
+   un chantier FWD le Leistungsnachweis FWD, un chantier FSG le
+   Leistungsnachweis FSG (le gabarit FWD au nom de FSG GmbH, clause 230).
+   Pour tout autre Kunde, le planificateur choisit parmi ces trois gabarits,
+   et seulement ces trois « pour l'instant » : plus de type « andere » ni
+   « manuell » à choisir. Le nom du Kunde décide donc du gabarit, ce qui
+   remplace la règle inverse écrite dans kunden.js.]
+
+« ca doi etre pouvoir visible avant de tellecharger » « en pdf » (30.09.2026, 07h54 et 07h55, Wilfrid, CEO, même fenêtre)
+
+« oui les lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et tellechrgeable en pdf » (30.09.2026, 07h56, Wilfrid, CEO, même fenêtre, en précision de ce qui précède)
+
+[→ (258) TOUT DOCUMENT PRÉPARÉ PAR L'APP SE VOIT EN PDF AVANT D'ÊTRE
+   TÉLÉCHARGÉ. Leistungsnachweis, Checkliste, Baustellenkontrolle : un aperçu
+   du VRAI PDF (celui qui sera téléchargé ou envoyé, clause 248), ouvert dans
+   l'appareil sans rien écrire, avant le bouton de téléchargement ; l'aperçu
+   HTML ne suffit pas. Précision de 07h56 : une LNW-Vorbereitung déposée
+   s'OUVRE dans l'app (en PDF) et se télécharge en PDF.]
+
+« oui mais les noms ne sont pas encore classé..il va falloir une liste de tout les mitarbeiter classée avec leur fonction..c est pas encore le cas » (30.09.2026, Wilfrid, CEO, en réponse à la question : la liste déroulante de la cellule doit-elle ne proposer que les noms qualifiés pour la fonction de la ligne, les autres visibles mais marqués ?)
+
+[→ (259) UNE LISTE DE TOUS LES MITARBEITER CLASSÉS PAR FONCTION, PUIS LA
+   LISTE DÉROULANTE FILTRE PAR LA FONCTION. Deux temps. ① La maison n'a pas
+   encore de classement fiable : il faut une liste de TOUS les Mitarbeiter
+   avec leurs fonctions, tenue dans les Stammdaten, proposée par le système
+   (Scheine et qualifications, fonctions réellement tenues dans les Schichten
+   passées, import Dispo) et confirmée par l'Einsatzleitung, jamais inventée :
+   un Mitarbeiter sans fonction confirmée est montré comme « nicht
+   eingeordnet », pas classé au hasard. ② Une fois la liste tenue, la cellule
+   du plan propose d'abord les noms qualifiés pour la fonction de la ligne ;
+   les autres restent visibles mais marqués (clause 372, confirmée par le
+   « oui »).]
+
+« Oui, tous (Recommandé) » (30.09.2026 08h44, Wilfrid, CEO, choix parmi trois à la question posée dans la fenêtre de la Checkliste : « Tu demandais « on peut unterschreiben sur l app egalement nor? ». Aujourd'hui l'app ne signe rien : elle prépare le document, on le signe sur papier, puis on dépose la pièce signée. Veux-tu que les signataires signent directement dans l'app ? La signature serait tracée au doigt ou à la souris, datée, par la personne connectée elle-même, et la version signée serait figée. » ; l'option choisie disait : « Checkliste, Kontrolle et LNW. Einsatzleitung, SA, Lagerist et Sakra signent chacun depuis leur compte. Le client peut signer sur l'appareil du Sakra ; le papier et la pièce de retour restent possibles. »)
+
+« mais on doit aussi pouvoir signer sur la version papier » (30.09.2026 08h45, Wilfrid, CEO, même fenêtre)
+
+[→ (260) ON SIGNE DANS L'APP, ET TOUJOURS AUSSI SUR LE PAPIER. Réponse à
+   la remarque ① de la clause 254. La Baustellen-Checkliste, la
+   Baustellenkontrolle et le Leistungsnachweis se signent dans l'app : chaque
+   signataire (Einsatzleitung, SA, Lagerist, Sakra) signe depuis son propre
+   compte, d'un trait au doigt ou à la souris, daté ; le client peut signer
+   sur l'appareil du Sakra. Une version dont toutes les zones sont signées
+   est figée ; un changement du plan fait une version neuve, non signée. Le
+   papier reste un chemin entier : la feuille s'imprime, vierge ou à moitié
+   signée, se signe à la main, et la pièce signée se dépose en retour. Rien
+   n'est jamais signé à la place de quelqu'un : ni nom, ni date, ni trait.]
+
+« pause et commit la sauvegarde finaleent on ne va pas annuler  l abonnement demain a supbase..ca va continuer » « on continuera la sauvegarde pluttard » « n anulle pas la sauvegarde..pause la » (30.09.2026, 09h00, Wilfrid, CEO)
+
+[→ (261) L'ABONNEMENT SUPABASE CONTINUE ; LA SAUVEGARDE COMPLÈTE EST EN PAUSE,
+   PAS ANNULÉE ; LE TRAVAIL EST MIS EN PAUSE ET TOUT EST COMMITÉ. Trois
+   décisions. ① L'annulation Supabase prévue au 01.10 n'a plus lieu :
+   l'abonnement continue, la clause 250 (2) tombe sur ce point. ② La
+   sauvegarde complète des deux mondes n'est pas annulée : elle est en pause
+   et se fera plus tard, sur le mot de Wilfrid ; le minuteur du 30.09 au soir
+   est retiré, la tâche reste notée. ③ L'assistant met son travail en pause :
+   tout ce qui est fait est commité et poussé ; les agents déjà lancés
+   terminent leur course, rien de neuf ne part avant le mot « continue ».]
+
+« le statut des materiel est ce dans le schicht detail? ( abbau , aufbau ,vorhalten)  usw... la precision du statut  c est pour les FA( Feste absperrung) , ATWS,  sh2 Scheiben , Lf signae , EL6 , TD( Technische Detektion) ..du coup  dans le pannel du wochen plannung lorsqu on programme ces materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans les LN » (30.09.2026, 10h50, Wilfrid, CEO)
+
+[→ (262) LE STATUT DU MATÉRIEL SE SAISIT DANS LE PANNEAU DE PLANIFICATION ET
+   RESSORT DANS LE LEISTUNGSNACHWEIS. Quand l'Einsatzleiter programme dans le
+   Schicht-Detail (panneau du Wochenplan) une FA (feste Absperrung), un ATWS,
+   des Sh2-Scheiben, des Lf-Signale, un EL6 ou un TD (technische Detektion),
+   il peut poser le STATUT du matériel pour le jour : Aufbau, Vorhaltung,
+   Abbau, Aufbau und Abbau, ou aucun ; le statut posé prime sur celui que le
+   moteur déduit de la période (premier jour Aufbau, entre Vorhaltung,
+   dernier Abbau, clause 230) ; sans statut posé, la déduction reste. Le
+   Leistungsnachweis écrit ce statut dans la remarque de la ligne de la
+   Sakra (clauses 238 et 239), et la Checkliste et la Kontrolle lisent le
+   même statut.]
+
+« on va egalement faire un  update par rapport au LN-vorbereitung. on veut egalement pouvoir appreter la signature digitale du Leistungsnachweis par le bauüberwacher sur l application.  donc apres le leistungsnachweis soit vorbeireiten dans l application , le Leistungsnachweismanager avant l envoie au Sakra ( ou a qui de droit ) peut le modifier manuellement ou l ajuster selon la realite sur le terrain. une fois que tout est fait selon sa modification il envoie au sakra ou a qui de droit qui peut le recevoir dans son profil ( dans l app) ou via wiassap. . Le Sakra ou ceux qui recoivent le leistungsnachweis doivent pouvoir signer le leistungsnachweis . le bauüberwacher doit pouvoir signer au nr 12 ( quelquen soit le type de LN infrago , FWD ou Fsg).  donc tu dois rendre cette partie du LN signable de l app. Le sakra ne signe que sur le LN de infrago. La ou il doit signer je l upload ( l endroit ou il doit signer dans le LN infrago.  pour les 2 autres type le Sakra ne signe pas... donc au numero 12 de chaque type de LN et ce que je te t ai envoyer de infrago ca doit etre signable. signable dans le panel de celui qui recoit le leistungsnachweis vorbereitet ( sakra usw). une fois que leleistungsnachweis a ete vorbereitet par l app..le leistungsnachweis manager peut modifier manuellement toutes les infos..ensuite le Ln conforme doit etre envoyer au sakra ou a kide droit via l app et via whassap..le Leistungsnachweis vorbereitet conforme doit egalement etre tellecharger... une fois que le sakra ou celui qui doit recevoir  ..le Leistungsnachweis conforme..il doit pouvoir via l app le fairesigner par le bauüberwacher au point 12..et s il s agit de infrago le sakra ou celui qui recoit doit signer lui meme a l endroit indiquer..Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement renvoyer par pdf au leistungsnachweis manager... ... c est ici le LN digital..tout les ln ne se feront pas signer digitalement mais c est une alternative qui doit etre possible..parcek tout les bauüberwacher n accepte ps la signature digital » (30.09.2026, vers 17h40, Wilfrid, CEO, avec une capture de la zone « Sachlich richtig durch SAKRA : Datum, Unterschrift : Josan GmbH, Firma und Name des SAKRA in Blockschrift » du LN InfraGO, gardée sous docs/AUTOPILOT/PHASE-L/LN-infrago-zone-sakra-30-09.png)
+
+« lance les agent et programme cela » « programme egalement ce qui te reste a faire pour tout programmerles updates » (30.09.2026, même message)
+
+[→ (263) LE LN DIGITAL : LE LEISTUNGSNACHWEIS VORBEREITET SE CORRIGE À LA
+   MAIN, S'ENVOIE, SE FAIT SIGNER DANS L'APP ET REVIENT SIGNÉ. Six pas.
+   ① L'app prépare le Leistungsnachweis (LN-Vorbereitung, clauses 230, 237,
+   257). ② Le Leistungsnachweis-Manager, AVANT l'envoi, peut modifier à la
+   main toutes les informations du LN vorbereitet et l'ajuster à la réalité
+   du terrain. ③ Le LN conforme s'envoie au Sakra ou à qui de droit, par
+   l'app (il le reçoit dans son profil) et par WhatsApp, et se télécharge.
+   ④ Celui qui le reçoit (le Sakra ou qui de droit) fait signer le
+   Bauüberwacher dans l'app au n° 12, quel que soit le type de LN (InfraGO,
+   FWD, FSG) ; c'est cette partie du LN qui devient signable dans l'app,
+   dans le panneau de celui qui reçoit le LN vorbereitet. ⑤ Sur le LN
+   InfraGO seulement, le Sakra (ou celui qui reçoit) signe lui-même à
+   l'endroit indiqué par la capture (« Sachlich richtig durch SAKRA ») ; sur
+   le FWD et le FSG le Sakra ne signe pas. ⑥ Le LN signé se télécharge en
+   PDF et revient par PDF au Leistungsnachweis-Manager. Tous les LN ne se
+   signeront pas digitalement : c'est une alternative qui doit exister,
+   parce que tous les Bauüberwacher n'acceptent pas la signature digitale ;
+   le papier reste (clause 260).]
+
+« le Einsaztleiter doit avoir acces a tout ce qui concerne le material » (30.09.2026, vers 17h55, Wilfrid, CEO, en réponse à la question : l'Einsatzleiter reçoit-il la vue Material, ou la notification du Verbrauch va-t-elle à la Materialverwaltung ?)
+
+[→ (264) L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes
+   les vues du matériel (Material, Material-QR, la Material-Lage et le
+   Verbrauch, ce qui en dépend) entrent dans le menu de l'Einsatzleiter ;
+   les notifications du matériel qui lui sont adressées s'ouvrent donc chez
+   lui. Les notifications de F1 gardent leur destinataire.]
+
+« tout ce qui a deja ete fait doit etre deployer en production » « tout doit etre dans le stagin et en production » « tout ce qui a deja ete fait jusquici qui est vert doit etre deployer en production et dans le stain » « staging » (30.09.2026, vers 17h55, Wilfrid, CEO)
+
+[→ (265) TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION,
+   MAINTENANT. La tête de v2-socle, chaîne verte (bancs, build, Gate Sweep),
+   part dans les deux mondes ; l'attente de la clause 228 (revue des captures
+   premium avant tout déploiement) est levée par cette décision. Ce qui
+   n'est pas vert ne part pas.]
+
+« les lnachweissignerdigitalement ou sur papier form et upload et envoyer au ln manAGERdoivent pouvoir etre ranger ds l app par kalenderwoche...donc il faut creer une sorte de leistungsnachweis postfach » « qui sera naturellement lier au baustelle postfach » « donc sort un concept pour ce nouveau module » « non pas seulement par kalenderwoche..le sortierung pourra se faire pro tag , pro woche , pro monat ou pro jahr » « et cadoit etre completemnt lier au baustellepostfach...si le zuordnung  est fait ds l un des 2 module..le sortierung se fait automatiquement dans lautre » (30.09.2026, entre 19h25 et 19h45, Wilfrid, CEO)
+
+[→ (266) UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU
+   ANNÉE, COMPLÈTEMENT LIÉ AU BAUSTELLEN-POSTFACH — SUR CONCEPT. Les
+   Leistungsnachweise signés, digitalement (clause 263) ou sur papier (le
+   formulaire signé, scanné et téléversé), et envoyés au
+   Leistungsnachweis-Manager, se rangent dans l'app : une sorte de
+   Leistungsnachweis-Postfach, où chaque LN se retrouve avec son état
+   (vorbereitet, envoyé, signé, revenu), sa pièce signée et son PDF, et
+   s'ouvre de là. Le tri ne se fait pas seulement par Kalenderwoche : pro
+   Tag, pro Woche, pro Monat ou pro Jahr. Les LN du flux classique (papier
+   téléversé) y figurent comme les digitaux : un seul endroit. Ce Postfach est
+   COMPLÈTEMENT lié au Baustellen-Postfach : une seule source ; si la
+   Zuordnung (à quel chantier, à quelle période) est faite dans l'un des deux
+   modules, le rangement se fait automatiquement dans l'autre, sans double
+   saisie. Wilfrid demande un CONCEPT pour ce nouveau module avant sa
+   construction (docs/KONZEPT-LEISTUNGSNACHWEIS-POSTFACH-2026-09-30.md).]
+
+« optimise egalement le datacenter de l app .. qui est la source de tout les document de tout les abteilung..chaque autre abteilung n ont plus a faire des copie particulier mais pointe juste leur zeiger dans le document sur le datencenter ....le data center doit etre mieux programmer , mieux optimiser , moderniser , tres tres intelligent » (30.09.2026, vers 20h05, Wilfrid, CEO)
+
+[→ (267) LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES
+   LES ABTEILUNGEN, ET IL DEVIENT INTELLIGENT. Chaque document de la maison
+   (LN, Checkliste, Kontrolle, Belege, Nachweise, Zertifikate, Berichte,
+   Protokolle, pièces des Mitarbeiter, des chantiers, des véhicules, des
+   logements) vit UNE fois, dans le Datencenter ; les autres Abteilungen ne
+   font plus de copies particulières : elles pointent leur Zeiger sur le
+   document du Datencenter (une référence, jamais une copie), et le
+   Datencenter sait pour chaque document qui pointe dessus, d'où il vient,
+   ce qu'il prouve, où il manque. Le Datencenter doit être mieux programmé,
+   mieux optimisé, modernisé et « très très intelligent » : recherche,
+   classement, liens, manques, échéances, doublons, et ce qu'il propose de
+   lui-même. Concept à écrire, avec le Leistungsnachweis-Postfach (266), qui
+   en est une vue.]
+
+« l app entiere doit etre rendu smart..l app doit mitdenken avec l usager..relechir en profondeur sur toutes les problematiques , assister l usager dans tout les domma domaines...le mindset de l app doit etre verbessern , rendu plus smart..ca ne doit pas seulement etre une app qui reagit a cequi est defini mais une app qui sur la base de ce qui est la peut prevoir , reflechir , mitdenken , proposer les solutions de facon proactive , prevenir , reflechir,,,oriente l application dans ce sens » « l application doit etre orienter smart » (30.09.2026, vers 20h05 et 20h10, Wilfrid, CEO)
+
+[→ (268) L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC
+   L'USAGER. Ce n'est plus seulement une app qui réagit à ce qui est défini :
+   sur la base de ce qui est là (le plan, les Nachweise, les échéances, les
+   Befunde, l'historique), elle prévoit, réfléchit, mitdenkt, propose des
+   solutions de façon proactive, prévient, et assiste l'usager dans tous les
+   domaines. Le « mindset » de l'app est à améliorer dans ce sens, en
+   profondeur, sur toutes les problématiques ; l'application entière est à
+   orienter ainsi. Concept à écrire : où l'app pense déjà (Planungsassistent,
+   file de décision, radar, Wirtschaft, Unterkunft-Entscheidung), ce qu'elle
+   doit apprendre à prévoir et à proposer, domaine par domaine, et la règle
+   qui ne change pas : elle propose et prévient, l'humain décide, rien n'est
+   inventé.]
+
+« voici ce a quoi il faut achten pour le module unterkunft ..le module unterkunft doit etre egalement lier au carburant....voici les anforderungen de la chefin.. » (30.09.2026, au soir, Wilfrid, CEO, transmettant le message de la Chefin, cité ci-dessous tel quel) « bearbeiten bien ca avec opus 5.5 » (même soir, Wilfrid)
+
+« Bonsoir à tout le monde,
+
+j’aimerais attirer votre attention sur l’histoire du Tankgeld.
+
+Les amis, nous ne sommes pas des automates. Ce matin encore, quand le père parlait, ce sont justement des choses comme ça sur lesquelles on attirait l’attention de chacun.
+
+Si vous voyez qu’on a planifié quelqu’un et qu’il vous demande déjà pour le Tank : 2 jours 150 €, 3 jours 200 ou 250 €, 4 jours 350 €, ça doit attirer votre attention. Les amis, ça doit attirer l’attention.
+
+Au lieu de se mettre à dépenser 400 ou 500 € de Tank pour un Mitarbeiter en une semaine, il vaut mieux regarder s’il ne serait pas plus intéressant de lui prendre une Unterkunft dans le coin.
+
+Peut-être qu’on peut payer une Unterkunft pour la semaine pour moins cher. On peut peut-être avoir la chance de trouver, par exemple, une Unterkunft pour 5 jours à 250 €.
+
+Dans ce cas-là, on donne à la personne le Tank pour faire une fois l’aller et une fois le retour. Ça permet à la personne de moins conduire et également de pouvoir se reposer.
+
+Au lieu de payer 500 € de Tank en une semaine à un Mitarbeiter qui doit faire tous les jours la route aller-retour.
+
+Ce n’est pas toujours à moi de faire cette réflexion.
+
+Avant de faire le Plan, on doit regarder : celui-ci habite où ? La Baustelle est où ?
+
+D’accord, pour aller à la Baustelle, il a besoin d’un trajet à l’aller et d’un trajet au retour. Ça va représenter telle ou telle somme.
+
+Ensuite, il faut se demander : est-ce que ça vaut vraiment la peine de lui donner le Tank pour faire cette route tous les jours, ou est-ce qu’il vaut mieux lui prendre une Unterkunft et lui donner seulement le Tank pour l’aller au début et le retour à la fin ?
+
+Ce contrôle doit être fait avant de se mettre à überweisen de l’argent aux gens à tort et à travers.
+
+Et il faut également permettre à nos Mitarbeiter de se reposer.
+
+Un Mitarbeiter ne peut pas conduire du lundi au dimanche, chaque jour, avec un trajet aller et un trajet retour.
+
+Ce n’est pas bénéfique pour la société, et ce n’est pas bon non plus pour le Mitarbeiter.
+
+Et cette réflexion-là, quelqu’un d’autre doit aussi pouvoir la faire. Ce n’est pas toujours à moi de devoir regarder ce genre de choses.
+
+Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses. » (la Chefin, message transmis par Wilfrid le 30.09.2026)
+
+[→ (269) LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE
+   TANKGELD D'UN TRAJET QUOTIDIEN, ON COMPARE AVEC UNE UNTERKUNFT SUR PLACE.
+   ① L'ALERTE. Quand un Mitarbeiter planifié demande du Tank sur plusieurs
+   jours (les exemples de la Chefin : 2 jours 150 €, 3 jours 200 ou 250 €,
+   4 jours 350 €), cela doit attirer l'attention : l'app le signale d'elle-même,
+   avec le montant de la semaine, au lieu de laisser 400 ou 500 € de Tank
+   partir en une semaine pour un seul Mitarbeiter. ② LA COMPARAISON, dans les
+   termes de la Chefin : le Tank de tous les jours (aller et retour chaque
+   jour) contre une Unterkunft « dans le coin » PLUS le Tank d'un seul aller
+   au début et d'un seul retour à la fin (exemple : une Unterkunft pour 5
+   jours à 250 €). L'app dit à partir de quel prix une Unterkunft devient plus
+   intéressante. ③ LE MOMENT. Ce regard se fait AVANT le Plan (où habite-t-il ?
+   où est la Baustelle ? combien coûte l'aller et le retour ?) et, au plus
+   tard, AVANT d'überweisen : le contrôle est fait avant que l'argent parte,
+   pas après. ④ LE REPOS. Un Mitarbeiter ne conduit pas du lundi au dimanche,
+   chaque jour, aller et retour : l'app le signale comme une raison en soi,
+   pas seulement comme une question d'argent (ni bon pour la société, ni bon
+   pour le Mitarbeiter). ⑤ PAS SEULEMENT LA CHEFIN. Cette réflexion, quelqu'un
+   d'autre doit aussi pouvoir la faire : le Kraftstoff-Manager qui libère le
+   montant et la Dispo qui planifie la voient, chacun à son geste. La règle
+   de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
+   l'humain décide et son choix se trace.]
+
+« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Wilfrid, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
+
+[→ (270) LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois
+   premiers points, la revue n'avait écrit que le constat : la proposition
+   est formulée sur ce que la maison fait déjà, puis appliquée.
+   ① LES ONGLETS DES LEISTUNGSNACHWEISE. Au téléphone (sous 430 px), une
+   seule ligne qui défile dans son cadre, comme les filtres des Aufgaben ;
+   l'onglet ouvert est ramené dans le cadre quand il change, par un doigt,
+   par la cloche ou par un lien de l'écran, et seule la rangée défile, jamais
+   la page. Au bureau, rien ne change.
+   ② LE CHAMP DE FICHIER DU BERICHT-LESER. Un bouton de la maison
+   (« Dateien wählen ») ouvre le champ du navigateur, qui reste caché pour
+   recevoir les fichiers ; les fichiers choisis se lisent dessous, chacun
+   avec son nom, et un refus dit toujours son motif.
+   ③ LES LIBELLÉS DE LA BARRE MOBILE. Le libellé entier, sur deux lignes au
+   plus, coupé à la césure de la langue de l'app, sans points de
+   suspension. La règle n°60 interdit de raccourcir un libellé du menu : il
+   n'est donc pas raccourci. Les deux lignes restent réservées, pour que la
+   barre garde sa hauteur quelle que soit la vue ouverte.
+   ④ LA QM-FREIGABE DU MODÈLE DE KONTROLLE est donnée par le Teamleiter, la
+   Geschäftsführung et l'Administrator (le domaine « qm_freigabe » de la
+   matrice, que la Geschäftsführung règle comme les autres). Elle
+   s'enregistre dans l'app, dans l'écran de la Kontrolle, pour UNE version
+   du modèle, avec le jour et la personne ; elle se retire avec un motif ;
+   les deux gestes passent au Verlauf et sonnent chez la Geschäftsführung et
+   le Teamleiter. Un Kontrollbogen préparé après elle n'a plus le manque
+   obligatoire « QM-Freigabe der Vorlage » : il part dans l'app et s'y
+   signe ; un bogen préparé avant elle se prépare à nouveau. C'est la
+   première pièce du processus « Freigabe » du registre QM que le concept DB
+   nomme (R11 et R14).]
+
+« ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Wilfrid, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Wilfrid)
+
+[→ (271) DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER.
+   ④ LA MÉMOIRE DES BONS LOGEMENTS. Une Unterkunft déjà utilisée près d'un
+   chantier (la même Baustelle, ou le même secteur) est proposée en premier,
+   avec son prix connu, son lien et sa source, quand un nouveau besoin se
+   présente ; à la fin d'un séjour, on dit si on la reprendrait, et une
+   Unterkunft à ne pas reprendre n'est plus proposée. ⑤ L'ÉCONOMIE PRÉVUE
+   CONTRE L'ÉCONOMIE RÉELLE. La décision garde sa prévision (la route tous
+   les jours, l'Unterkunft avec son aller et son retour, l'écart) ; après le
+   séjour, l'app compare au Tank réellement payé pour la mission et au coût
+   réel de l'Unterkunft, pour chaque dossier et en bilan, afin que les seuils
+   s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
+   seuil d'elle-même.]
+
+« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Wilfrid, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
+
+[→ (272) LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La
+   comparaison entre la route tous les jours et une Unterkunft ne compte
+   donc aucun coût de salaire pour les heures de volant : elle reste le
+   carburant (Tankgeld ou indemnité kilométrique) contre l'Unterkunft avec
+   son aller et son retour. Le temps de volant garde sa place comme raison
+   de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
+   le 30.09 (compter le trajet en heures payées) est donc sans objet.]
+
+« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Wilfrid, CEO)
+
+[→ (273) QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON
+   LA PROPOSITION. ① LES SEUILS sont confirmés : alerte dès 150 € de Tank
+   sur au moins 2 jours, urgence dès 400 € dans la semaine, repos signalé
+   dès 5 jours d'affilée de route aller et retour. Ils ne portent plus la
+   marque « Vorschlag » ; JOSAN peut toujours les changer par les
+   paramètres. ② LA RÈGLE DE TRAJET est le Tankgeld : kilomètres ×
+   consommation × prix du litre, avec les valeurs que le module Kraftstoff
+   utilise déjà (consommation des réglages Fuhrpark, sinon des Stammdaten ;
+   prix du litre des Stammdaten). Une seule source, aucun second calcul ; un
+   prix du litre absent reste « Regel fehlt ». ③ LA PUBLICATION DU PLANNING
+   N'EST PAS BLOQUÉE par un dossier signalé : le planning prévient, et le
+   contrôle obligatoire reste à la Freigabe, là où l'argent part (clause
+   269 ③). ④ AUCUN PLAFOND FIXE PAR NUIT : la limite de chaque dossier est
+   son prix de bascule, celui au-delà duquel l'Unterkunft coûterait plus que
+   la route ; une Unterkunft au-dessus de cette limite reste possible, pour
+   le repos par exemple, avec un motif obligatoire.]
+
+« non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Wilfrid, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
+
+[→ (274) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept
+   écrit dans une fenêtre n'est pas réécrit par une autre : la version 1 de
+   chaque document de concept est celle qui s'exécute. Les deux versions 2
+   sont retirées des fichiers (rétablis au texte de l'autre fenêtre, commit
+   138839bd) et restent seulement lisibles dans l'historique (bbbe765c,
+   0e5a13fb). Avant d'appliquer un concept, Wilfrid le lit en entier dans la
+   fenêtre. Le concept smart à dix-sept dimensions n'est pas visé : ses sept
+   premières ont été gardées par Wilfrid (« je garde les 7 ») et les dix
+   suivantes ajoutées sur son ordre (« mais ajoute d autre »).]
+
+« je vais me connecter tout a l heure dans mon autre compte..et continuer le travail fait sur toutes les fenetres...donc il faut peut etre commité...tout ce qui ce fait tout les concept et les update...comit ou fait tout pour que de mon autre compteje peux tout continuer ou tu as arreter » (01.10.2026, vers 00h00, Wilfrid, CEO)
+
+[→ (275) TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE.
+   La tête v2-socle, les branches des agents en vol et celles des fenêtres
+   voisines sont poussées sur origin ; les missions, les scripts de fusion
+   et la chaîne de déploiement quittent le dossier temporaire de la session
+   pour le dépôt (docs/AUTOPILOT/REPRISE-2026-10-01.md et son dossier) ;
+   un document de reprise dit où chaque chantier s'est arrêté, ce qui est
+   en ligne, ce qui attend une décision. Rien ne reste dans une mémoire de
+   session que l'autre compte ne verrait pas.]
+
+« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Wilfrid, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
+
+[→ (276) TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE
+   REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par
+   la fenêtre 1 : Unterkunft et Tankgeld, Qualitätsmanager une fois le profil
+   décidé) a dans docs/AUTOPILOT/REPRISE-2026-10-01 ses missions, jusqu'au
+   dernier palier : LN digital (L4, L5, L6), Postfach (L3 et ses paliers
+   suivants), DB (S5 et G1 : registre des non-conformités, Nachweis-Paket,
+   texte de la déclaration du 13.10), Datencenter (K1 à K3), entreprise
+   vivante et sept dimensions (S1 à S8), smart dix-sept dimensions (S9 à
+   S12 pour les dimensions 8 à 17). Les versions 1 font foi (274) ; l'ordre
+   des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
+   par la chaîne et se déploie (265).]
+
+« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Wilfrid, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
+
+[→ (277) LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du
+   profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le
+   concept est mené à son terme et sa mission d'exécution est écrite ; la
+   création du profil dans la matrice reste la décision de Wilfrid, à lui
+   poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
+   n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
+   dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
+
+« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Wilfrid, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
+
+[→ (278) UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE
+   L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal
+   sur v2-socle prend le rôle de la fenêtre 1 (« JOSAN prompt updates ») et
+   exécute son message : le Wortlaut tenu mot pour mot, les missions, les
+   agents Opus 5 en arbres séparés deux à la fois, la fusion, les bancs et
+   les instruments, la chaîne, le déploiement des deux mondes, l'empreinte
+   servie. Les fenêtres 2, 3, 4 et 5 ne sont pas rouvertes : aucune autre
+   session ne tourne sur cette machine. Leur reste à faire passe donc à la
+   fenêtre 1, qui vérifie elle-même les deux WIP non vérifiés (fenêtre 2,
+   15c37d97, Unterkunft et Tankgeld ; fenêtre 4, 775f03c4, QM-Freigabe de la
+   Kontrolle) avant de les fusionner, pose le bouton « Nachweis-Paket » de la
+   fenêtre 3 par la mission S5 (un seul bouton), mène le concept du profil
+   Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
+   ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
+   roles.js, ni les droits, ni la conception, ni la production.]
+
+« ouvre les fenetres » (01.10.2026, vers 05h30, Wilfrid, CEO, à la fenêtre 1 qui venait de fusionner les deux WIP des fenêtres 2 et 4 et de lancer la chaîne)
+
+[→ (279) LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5
+   reprennent leur rôle, chacune dans sa session, avec son message des
+   PREMIERS-MESSAGES et l'état réel du matin : les WIP des fenêtres 2 et 4 sont
+   déjà vérifiés et fusionnés (16bcff1c), la fenêtre 3 part sur le bouton
+   Nachweis-Paket et K1, la fenêtre 5 continue le concept du Qualitätsmanager.
+   La fenêtre 1 ne peut pas ouvrir une session de l'application elle-même :
+   elle pose les quatre fenêtres en propositions que Wilfrid ouvre d'un clic,
+   avec leur premier message déjà écrit, et elle garde son rôle d'intégratrice
+   (elle seule fusionne, pousse et déploie). Les fenêtres ne poussent pas et ne
+   fusionnent pas : elles remettent branche et sha à la fenêtre 1, adressée par
+   son titre « JOSAN prompt updates ».]
+
+« reprend le boulot ou c etait ..n oublie pas le gatesweep et le seitenabdeckung...les agent sonnet 5.5 et opus 5 peuvent etre lancer si neccessaire » (01.10.2026, vers 05h35, Wilfrid, CEO, après avoir ouvert les quatre fenêtres voisines)
+
+[→ (280) LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT
+   PERMIS. Toute tête qui part se fait précéder de la régénération de
+   src/diagnose/gate-sweep.json et de src/diagnose/seiten-abdeckung.json (plus
+   schirme-nach-abbildung.json), jamais d'un registre plus pauvre que le
+   commité ; la chaîne les compare déjà et garde le meilleur. Les agents de
+   fond sont permis quand ils sont nécessaires, en Sonnet 5.5 ou en Opus 5
+   (`model` toujours nommé), deux à la fois, en arbres séparés, sans push, et
+   jamais sous 500 Mo de mémoire libre.]
+
+« restarten les agents de l ancien job..reprend les 18 updates concept usw..et continu ou la fenetre s est arreter.. » (01.10.2026, vers 05h40, Wilfrid, CEO)
+
+[→ (281) LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST
+   ARRÊTÉ. Les trois agents que le plafond de dépense a coupés le 01.10 vers
+   00h05 repartent de leur branche et de leur WIP : L3 (Leistungsnachweis-
+   Postfach, 51a21547), I1 (Lohn E2/E4, 892d0e47), I2 (LN, Material,
+   Verwaltung E3/F1/W7, fc104f0f), chacun fusionnant d'abord v2-socle dans son
+   arbre. Puis les vagues continuent dans l'ordre du dossier de reprise (L4,
+   S1 à S12, L5, L3b, L6, K1, G1), deux agents à la fois. Les dix-huit updates
+   du concept de professionnalisation reprennent par leurs hôtes dans App.jsx
+   (updates 10, 11, 12 et 16 : c'est le travail de I1 et I2) et par F3 (les
+   Stammdaten côté base derrière un drapeau, update 14), qui devient une
+   mission à écrire. La fenêtre 1 reste l'intégratrice : elle seule fusionne,
+   pousse et déploie.]
+
+« relance les agents » (01.10.2026, vers 06h00, Wilfrid, CEO, pendant que L3 et I1 travaillaient déjà et que la mémoire libre était descendue à 830 Mo)
+
+[→ (285) LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La
+   vague suivante ne se garde plus pour après la livraison de la vague en cours :
+   dès qu'un créneau de mémoire existe, l'agent suivant part. Ce qui ne change
+   pas, et qui n'est pas une prudence mais une mesure : rien ne se lance sous
+   500 Mo de mémoire libre, et la machine se mesure avant chaque lancement, pas
+   après. Un agent lancé sur une machine pleine ne travaille pas, il tombe, et
+   il faut tout relire pour savoir où il s'est arrêté. Le compte des agents
+   simultanés suit donc la mémoire libre, mesurée et écrite, jamais un nombre
+   décidé d'avance.]
+
+« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h15, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
+
+[→ (286) LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR
+   LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la
+   fenêtre 1 lui avait posée, du 5 au 11, et NON ceux du §21 du concept : les
+   deux listes ne portent pas les mêmes sept questions, et la fenêtre 5 l'a
+   mesuré en les confrontant. Les réponses, à la question telle qu'elle était
+   écrite dans la liste de la fenêtre 1. (5) Le profil EXISTE et il est en
+   cours de création ; une fenêtre doit y travailler. (6) C'est une PERSONNE À
+   PART ENTIÈRE, sans rien à voir avec le Teamleiter. (7) La QM-Freigabe passe
+   également par lui. (8) Il NE VOIT PAS la paie. (9) Le masque du médical
+   s'applique à lui. (10) Les règles de la file de décision appartiennent au
+   Teamleiter, à l'Administrator et à la Geschäftsführung. (11) Le groupe de
+   menu suit la proposition de la fenêtre 1.
+   DEUX POINTS DU §21 RESTENT DONC SANS RÉPONSE, et la liste de la fenêtre 1
+   est fautive de les avoir perdus en chemin : l'écran sur lequel le
+   Qualitätsmanager OUVRE l'app, qui ne figurait pas dans la liste posée ; et
+   la portée exacte de la réponse (10), qui peut se lire de deux façons sans
+   le même effet, ou bien les faits de qualité restent la propriété des trois
+   profils actuels et le Qualitätsmanager ne possède rien dans la file, ou
+   bien seule la main sur le RÉGLAGE des règles lui est fermée et une règle
+   peut le nommer propriétaire d'un fait. Rien ne se construit sur l'une des
+   deux avant que Wilfrid n'ait dit laquelle.
+   ET L'AVERTISSEMENT PORTE PLUS LOIN QUE LES SEPT RÉPONSES : le
+   Qualitätsmanager n'est pas le Teamleiter, et tous ces rôles et leurs droits
+   sont exactement décrits dans le concept. Le concept fait donc foi là où
+   cette liste se tait : aucun droit ne se déduit d'un autre profil, aucune
+   habilitation ne se recopie d'une ligne voisine de la matrice, et toute
+   question qui n'est pas dans ces sept réponses se lit dans le concept avant
+   d'être reposée. La mission QM1 cesse d'attendre, et l'ordre contraint
+   qu'elle porte reste le sien : la matrice avant les cloches, parce qu'une
+   cloche adressée à un profil que la Dispo ne connaît pas n'atterrit chez
+   personne.]
+
+« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h21, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
+
+[→ (287) LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE
+   LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui
+   vaut pour toutes celles qui viendront : le Qualitätsmanager n'est pas un
+   Teamleiter, il ne donne pas d'ordre, il PROPOSE ; ses droits et ses limites
+   se résument au concept ; ce que la liste des questions ne dit pas se tranche
+   par le concept ; et là où une décision reste, elle se prend selon la
+   proposition de la fenêtre 1.
+   PREMIÈRE DÉCISION, L'ÉCRAN D'ATTERRISSAGE : c'est `postfach`, le
+   Baustellen-Postfach, et non `projekte`. Le concept le tranche lui-même et il
+   le mesure au §18 contre sa propre proposition du §12 : la vue `projekte`
+   montrerait au Qualitätsmanager, en haut de son écran, le cadre contractuel
+   et les montants des avenants, c'est-à-dire exactement ce que le §11 lui
+   ferme ; et un geste qu'il y poserait serait signé « Projektmanager », une
+   signature fausse au sens de la règle de la maison. Son poste de travail réel
+   est le Baustellen-Postfach, d'où partent ses trois écrans, et où la mission
+   S5 pose les deux boutons de l'Audit-Probe et du Nachweis-Paket. `projekte`
+   reste dans sa liste EN LECTURE, à un rang plus bas, pour l'Aufgabe 6.
+   SECONDE DÉCISION, LA FILE : la première des deux lectures. Ce qui appartient
+   au Teamleiter, à l'Administrator et à la Geschäftsführung, c'est le droit de
+   RÉGLER les règles, c'est-à-dire d'en écrire une, d'en changer une, d'en
+   retirer une. Le Qualitätsmanager n'y touche pas. Mais une règle PEUT le
+   nommer propriétaire d'un fait, et cela ne contredit pas la borne de Wilfrid :
+   porter un fait, c'est devoir le regarder et proposer, ce n'est pas commander.
+   Le §17 le mesure, et la conclusion inverse serait absurde : il recevrait la
+   file la plus large de la maison après la direction, et le profil le plus
+   chargé de faits serait le seul sans un seul fait à lui, son filtre « Meine »
+   rendant zéro pour toujours. La clause (286) ⑦ le confirme par un autre
+   chemin : la QM-Freigabe passe par lui, donc il AGIT, donc il n'est pas un
+   pur lecteur. Les règles neuves portent `besitzer: "qm"`, leur `ziel` est pris
+   dans sa liste de vues, et elles entrent dans l'unique `ENTSCHEIDUNG_REGELN`
+   comme les autres. Sa file s'ouvre par défaut sur « Meine ». Le cinquième
+   filtre « Qualität » paraît chez la Geschäftsführung et le Teamleiter, et non
+   chez lui où il doublerait « Meine » : c'est la forme exacte de « il propose,
+   ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
+   liste des vues dans un filtre.]
+
+« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 10h24, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
+
+[→ (288) IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y
+   EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose :
+   QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien
+   d'autre. Le travail de la phase G ne produit donc pas une lettre, il produit
+   des réformes dans le code, et le 13.10 n'est pas la date d'un envoi.
+   CE QUI TOMBE, et qui n'a plus à être décidé par personne : la date de
+   démarrage du Cockpit à déclarer, l'ordre de la phase G pensé comme un
+   calendrier de promesses, la question de qui signe la déclaration, et celle
+   de savoir s'il faut dire nous-mêmes à la Deutsche Bahn que le formulaire
+   officiel de la Kontrolle porte deux versions. Aucune de ces quatre questions
+   n'existe. Le projet de déclaration reste au dépôt comme une pièce de
+   travail, et il cesse d'être un livrable ; aucune main ne le continue.
+   CE QUI RESTE, ET QUI EST LE VRAI SUJET : R1 à R17 sont une liste de
+   réformes de l'app, chacune à mesurer contre ce que l'app fait aujourd'hui,
+   puis à écrire comme une mission. Ce que les fenêtres ont déjà mesuré en
+   croyant rédiger un texte ne se perd pas et devient le matériau : le principe
+   des quatre yeux sur la paie n'existe pas, « contrôlé » ne veut pas toujours
+   dire que quelqu'un a regardé, la date de dépôt du Datencenter est ambiguë et
+   non absente, et un processus ne compte comme en service que s'il a quelque
+   chose qui le lance ET quelqu'un que le résultat atteint. Ce sont des défauts
+   de l'app, et c'est exactement ce que Wilfrid demandait.
+   CE QUI RESTE AUSSI, mais comme question d'application et non de déclaration :
+   R3 (une Unterweisung échue bloque-t-elle la planification ou continue-t-elle
+   d'avertir, contre le scénario S62 du cahier qui a tranché l'avertissement),
+   R14 (qui porte le plan d'audit et la Managementbewertung), la période de
+   référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
+   SAISIR une non-conformité, qui n'est pas qui peut la clore.]
+
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 10h29, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
+
+[→ (289) LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON
+   PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`,
+   une par une, avec la raison qui l'a emportée. Les principes qui ont tranché
+   quand deux réponses se valaient sont ceux de la maison et d'aucune autre
+   source : une porte refuse en NOMMANT et nomme aussi sa sortie, un inconnu ne
+   se montre jamais comme un fait, une règle sans déclencheur ne vaut rien, un
+   chemin déployé ne se ferme pas sous les pieds de ceux qui travaillent
+   dessus, et l'app ne décide jamais à la place de l'humain.
+   HUIT D'ENTRE ELLES ENGAGENT DE L'ARGENT OU UN DROIT, et elles sont marquées
+   comme telles pour se relire seules : le plafond par nuit (aucun, le prix de
+   bascule du dossier fait la limite), le solde du matériel dehors (par article,
+   défaut NON, le défaut penche du côté qui garde la trace), la quantité
+   inférieure à la commande (les manuels font foi, donc le commandé descend, et
+   l'écart se DIT avant l'envoi), le rattrapage après clôture de la paie (une
+   porte nommée pour la Geschäftsführung, avec motif, parce qu'un mois
+   absolument fermé se corrige sur un tableur hors de l'app), les deux exports
+   de la paie (ils ne fusionnent pas, un troisième porte les deux), l'hôte de
+   la signature client (la liste ne s'étend pas, le refus nomme sa sortie), qui
+   retire un Leistungsnachweis de la circulation (Geschäftsführung et
+   Administrator, par archivage et jamais par effacement), et les durées de
+   conservation (non fixées restent non fixées, « échu » ne veut jamais dire
+   « à supprimer »).
+   DEUX AUTRES TOUCHENT LA RÈGLE N°60, qui réserve les menus à Wilfrid, et
+   elles sont signalées pour la même raison : les deux entrées « Material » et
+   « Material-QR » fusionnent en une, le QR devenant un onglet ; et les cinq
+   libellés qui perdent leur fin à 375 px gardent leur nom ENTIER dans le
+   `title` et l'`aria-label`, sans qu'aucune taille de texte ne change, parce
+   que le vrai défaut mesuré est que ces boutons portaient un `title` VIDE.
+   AUCUNE N'EST IRRÉVERSIBLE, et le document écrit pour chacune le geste exact
+   du retour en arrière. C'est la condition sous laquelle une délégation de
+   cette taille se prend sans trahir celui qui la donne.]
+
+« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 10h34, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
+
+[→ (290) LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1
+   QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en
+   croyant que la version 1 portait les dix-sept : elle n'en porte que sept. Le
+   fichier `docs/KONZEPT-SMART-MITDENKEN-2026-09-30.md` s'annonce lui-même
+   comme une version 2 dès son titre, et sa section « 3 bis » ajoute dix
+   dimensions au soir du 30.09. Ce sont ces dix qui tombent. La clause (274)
+   s'applique sans exception, y compris à un ajout que Wilfrid avait fait
+   lui-même : la version 1 fait foi.
+   CE QUI RESTE, LES SEPT : le jumeau numérique, les horizons, l'assistant qui
+   parle, la mémoire d'expérience, le compas de chaque rôle, l'autopilote avec
+   des freins, et le bouclier de conformité à boucle fermée.
+   CE QUI TOMBE, LES DIX : la situation en temps réel, le savoir sur le
+   téléphone, le pont des langues, le radar des clients, le soin des personnes,
+   le compas de l'argent, la résilience, l'hygiène des données, la maison
+   connectée et la durabilité.
+   QUATRE MISSIONS CESSENT D'EXISTER, et aucune n'avait été lancée : S9
+   (temps réel et résilience), S10 (savoir, langues, soin), S11 (clients et
+   finance), S12 (hygiène, maison connectée, durabilité). Leurs fichiers
+   restent au dépôt, marqués comme abandonnés avec la date et le motif, parce
+   qu'une mission effacée se réécrit un jour par quelqu'un qui ne saura pas
+   qu'elle avait été écartée. Les vagues I, J et K du script de reprise
+   tombent avec elles, et la vague I ne garde que L6.
+   LES HUIT QUI RESTENT SONT TOUTES DANS LES SEPT : S1 et S5 pour le bouclier
+   de conformité, S2 pour les horizons, S3 pour l'autopilote, S4 pour le
+   compas, S6 pour la mémoire d'expérience, S7 pour le jumeau, S8 pour
+   l'assistant. Rien de ce qui est déjà livré ou en vol n'est touché.
+   ET LA DÉCISION 57 EST CORRIGÉE DANS SON DOCUMENT, par la main de celui qui
+   s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
+   précédente était fausse, au lieu d'être réécrite en silence.]
+
+« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 11h29, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
+
+[→ (291) LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS
+   QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les
+   lignes d'hôte, les fusions, les vagues d'agents (Sonnet 5.5 ou Opus 5, au
+   jugement de la fenêtre 1), les instruments, la chaîne, le staging, les
+   recettes, et les réformes R1 à R17 confrontées à l'app. Ce qui ne change
+   pas, parce qu'aucune délégation ne le déplace : la production reste la main
+   de Wilfrid ou d'une fenêtre qu'il en charge nommément ; toute écriture sur
+   un monde partagé reste un ordre nommé de Wilfrid, acte par acte, et jamais
+   une autorisation étendue d'un acte à un autre ; une garde de session ne se
+   contourne par aucune autre main ; les décisions de droit qui engagent la
+   maison hors de l'app (durées de conservation, accès partenaires, contrats)
+   se posent toujours à lui ; et le Wortlaut continue de recevoir chaque ordre
+   mot pour mot.
+   L'ORDRE DU TRAVAIL QUE CETTE FENÊTRE SE DONNE, pour qu'il soit lisible : les
+   cinq lignes d'hôte de F3 et S4 posées ; les quatre fusions du matin (F3,
+   S4, fenêtre 3, fenêtre 4) vérifiées et poussées ; les décisions 49 et 52
+   posées dans App.jsx avec la couverture par ancre rejouée ; la vague F (S6
+   et S7, puis S8) lancée deux agents à la fois selon la mémoire libre ; le
+   semis du Leistungsnachweis dès que la fenêtre 2 a fini sa mise en ligne,
+   puis les deux sondes M1 et L2 ; la chaîne complète et le staging ; la
+   confrontation de R1 à R17 à l'app, écart par écart, en missions ; le
+   contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
+   qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
+
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 11h56, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+
+[→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
+   POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
+   ① une écriture sur le PLAN du staging pour que le monde de campagne porte
+   une Schicht le jour même sur la Baustelle qui porte la préparation semée,
+   et M1 rejoué ensuite ; ② la preuve d'écran en PRODUCTION, en lecture seule,
+   par le profil de couloir, si la garde de la session de la fenêtre 1 la
+   laisse passer, et sinon le constat que les deux sessions la refusent et la
+   commande à Wilfrid ; ③ la chaîne push posée dans les deux mondes, staging
+   d'abord puis production, par la porte de la maison qui lit le fichier et
+   relit le monde. Ce que l'ordre ne déplace pas : une garde de session ne se
+   contourne par aucune autre main, donc ce que la session de la fenêtre 1
+   refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
+   quatre migrations ; et rien ne se pose en production avant le staging.]
+
+« je ne suis pas satisfait comment le schichtdetail a ete programmer... il ya bcp d information qui devait etre diectement übernomen dans le planning comme les mitarbeiter , le materiel usw...pourquoi faire une repetion et entrer les info dans le planning et encore dans le schicht details?. le maxi de details doivent etre deja sur le baustelle kaste.,,,et ce n est que les informations complementaire qui doivent figurer dans le schichtdetail..quand on choisi eigentum der maßnahme ca ne fnctionne pas...Nummer der auftragsgeber , materiel der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail),,si le eigentum der maßnahme est josan...tout doit aller chez josan ( personal , material , leistung usw..) si c est une fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place..corrige et ameliore la dispositiion du baustellekaste et du schicht detail..il ya enormenemt de bug. » (01.10.2026, Wilfrid, CEO, avec une capture du menu Eigentum du Schicht-Detail : Maßnahme, Personal, Material et Leistung, chacun sur « unbekannt »)
+
+[→ (293) LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE
+   LE COMPLÉMENTAIRE. Fenêtre « Schichtdetail et Baustellekaste
+   restructuration », branche schicht-kasten-6.
+   L'EIGENTUM DER MASSNAHME se pose UNE fois, au Baustellenkasten. Josan
+   entraîne Personal, Material et Leistung chez Josan ; Fremdfirma les
+   entraîne chez la Fremdfirma. Le menu à quatre lignes du Schicht-Detail est
+   retiré : il se lit seulement. La règle `tagEigentum` (lib/checkliste.js)
+   change en conséquence : le Kasten décide dès qu'il tranche, et une marque
+   de jour importée de la Dispo-Mappe ne parle que si le Kasten se tait. La
+   clause 254 qui faisait primer le jour tombe avec ce texte.
+   « CA NE FONCTIONNE PAS », mesuré : le choix s'enregistrait, mais choisir la
+   Maßnahme laissait Personal, Material et Leistung sur « unbekannt », et un
+   jour tranché au Schicht-Detail battait le Kasten.
+   LES NUMÉROS DU DONNEUR D'ORDRE, LE KUNDE ET LA VORLAGE se saisissent dans
+   un bloc neuf du Kasten, « Auftrag und Nachweis ». Le Kunde et l'A-Nummer se
+   lisent dans les jours du plan et ne se ressaisissent plus. Défaut trouvé en
+   chemin : l'écran LNW ne lisait PAS les numéros saisis au Schicht-Detail, un
+   numéro tapé n'arrivait donc jamais sur le Nachweis ; il les lit désormais.
+   LE MATÉRIEL DU NACHWEIS se lit dans le matériel planifié au Kasten
+   (`materialAusPlan`, lib/nachweis.js) : des jours qui se suivent font une
+   commande, sa quantité est la plus grande planifiée, le statut posé à la
+   main pour un jour reste possible. Le formulaire « Material hinzufügen » du
+   Schicht-Detail est retiré ; les lignes saisies là avant ce jour restent et
+   se nomment.
+   L'ÉQUIPE DU JOUR vient du Kasten ; au Schicht-Detail restent la Sakra du
+   jour et la lettre du gabarit, les contacts, les consignes, l'Einweisung,
+   l'Art der Arbeit, Betra et SiPla (Wortlaut 247) et les remarques.]
+
+« les notification sur les menu ne fonctionne plus.le code est il casser? » puis « en production, toutes les pastilles, vas-y corrige tout » et « pastille de notification..en production..sur le stagin j ai po verifier » (01.10.2026, Wilfrid, CEO)
+
+[→ (294) LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT
+   S'ÉTEINT. Commit 3cf66fca, poussé par la fenêtre 1, à mettre en ligne à la
+   prochaine bascule (la production portait cc63a545 au moment du commit).
+   Mesuré dans Node sur le vrai code, six profils : `zaehlerFuerMenue`
+   comptait les ENTRÉES de la file, si bien qu'une source qui ne rend qu'un
+   compte écrivait « 1 » pour sept Schichten non confirmées et « 1 » pour
+   quatre LN manquants ; et huit menus que la barre ne mesure pas portaient un
+   « — » gris permanent, sur l'entrée et sur son groupe. Le compteur additionne
+   désormais `anzahl`, et l'inconnu n'a plus de pastille (jamais « 0 » pour
+   autant ; l'infobulle garde « Nicht gemessen »).]
+
+« non laisse la db c est pas urgent » (01.10.2026, vers 12h08, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+
+[→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
+   « oui » donné quelques minutes plus tôt est retiré par le même, et la
+   fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans
+   la liste de ce qui n'a pas été touché, délibérément cette fois : personne
+   ne la relance, ni fenêtre ni agent, tant que Wilfrid ne la redemande pas.
+   Ce qui est déjà construit des points de la lettre (R13, R16, R15, R10 en
+   partie, R2 en partie) reste en place et continue d'être livré comme le
+   reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
+   sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
+   Schicht-Detail et le Baustellenkasten.]
+
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 12h09, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+
+[→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
+   R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
+   assistant), L5 (le mode client dans la Mappe), L3b (le Postfach §7 à §13),
+   L6 (le LN hors ligne), B1 (les portes de dokumentAblage dans le corpus du
+   balayage), B3 (qualis sans marque de non-lu), K2 et K3 (le Datencenter,
+   domaines, couverture, comprendre et proposer) : toutes se lancent, deux
+   agents à la fois selon la mémoire libre, jamais sous 500 Mo, dans l'ordre
+   où la mémoire les permet et où les hôtes ne se heurtent pas. K2 et K3
+   reviennent à la fenêtre 3, qui tient le Datencenter ; sa décision ① (pas de
+   bascule de LECTURE vers les tables tant qu'aucun déversement n'est écrit et
+   compté) reste une mesure et non un veto : ce qui dans K2 et K3 ne dépend
+   pas de la bascule se construit maintenant, et la bascule elle-même reste
+   un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
+   après ces neuf, et n'est pas urgente (clause 295).]
+
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 12h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+
+[→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
+   neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
+   ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le
+   taire : la machine porte 7,4 Go, elle est à 486 Mo libres avec deux agents
+   et une suite complète en vol, et la clause 285 de Wilfrid lui-même fixe le
+   plancher à 500 Mo, parce qu'un agent lancé sur une machine pleine tombe. La
+   voie qui tient les deux ordres est l'arbre DISTANT : un agent lancé dans un
+   environnement de nuage ne prend aucune mémoire ici. La fenêtre 1 lance les
+   agents à distance quand cette voie est ouverte, et localement un par
+   créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
+   pousse, et la fenêtre 1 seule fusionne.]
+
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 12h12, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+
+[→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
+   SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
+   décisions déléguées encore à poser (clause 289) et les deux branches de
+   correctif jamais jugées (`hotfix-229-nachweis`, `hotfix-249-abgerechnet`)
+   entrent dans le même mouvement que les neuf missions de la clause 296. Le
+   partage, écrit pour qu'il soit lisible : la fenêtre 2 pose les décisions de
+   l'Unterkunft et du Tankgeld (35, 36, 37, 47, 50, 51) ; la fenêtre 4 pose
+   celles du Leistungsnachweis digital (21, 22, 23, 26, 28, 29, 31, 32) hors
+   App.jsx ; la fenêtre 3 tient K2, K3, la moitié d'écran de la 27 et la 44 ;
+   la fenêtre 5 reste sur QM1 ; la fenêtre 6 finit sa bascule ; et des agents
+   DISTANTS, lancés par la fenêtre 1, prennent S8, L5, L3b (avec la moitié
+   d'écran de la 30), L6, B1, B3, les décisions de la paie (40, 41, 42, 43,
+   46) avec le jugement de `hotfix-249`, celles du matériel (38, 39), celles
+   de la Vorschau (54, 55), et le jugement de `hotfix-229`. Les règles de ces
+   agents sont dans `docs/AUTOPILOT/REPRISE-2026-10-01/AGENT-REGELN-DISTANT.md` ;
+   chacun pousse SA branche `agent/<nom>` et rien d'autre, et la fenêtre 1
+   seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
+   code et sont tenues telles quelles.]
+
+« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 12h15, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
+
+[→ (299) UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN
+   MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne
+   peut plus porter, les agents locaux Sonnet 5.5 ou Opus 5 selon sa mémoire,
+   et ce que Wilfrid y ordonne. Ce qui ne s'y fait pas : aucun navigateur sur
+   le compte de campagne ni sur le maître pendant que la première machine
+   tient le sol, parce que deux navigateurs sur le même compte se tuent la
+   session ; aucune commande sur un monde sans ordre nommé ; aucun push de
+   v2-socle, la fenêtre 1 seule fusionne ; aucune écriture directe au
+   Wortlaut, les ordres reçus là-bas se recopient mot pour mot dans
+   `WORTLAUT-EINGANG-ORDI-2.md` et la fenêtre 1 les inscrit, sinon deux
+   machines prennent le même numéro. Le premier message de cette machine est
+   `docs/AUTOPILOT/REPRISE-2026-10-01/PREMIER-MESSAGE-ORDI-2.md`.]
+
+« je veux le push vivant sur le staging et la production...toutes lescorrections doiventpouvoir etre sur le staging t la production ...et il doivent avoir strictement la meme version...etre 100% identiques » (01.10.2026, 12h45 à l'horloge de la machine, Wilfrid, CEO, après le constat de l'horloge push à vide sur le staging et sa fermeture par sa main)
+
+[→ (300) LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT
+   STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La
+   chaîne push et son horloge se posent dans les deux mondes, dans cet ordre
+   et par la main de Wilfrid : la chaîne (`20260925090000`) d'abord, l'horloge
+   (`20260925090100`) ensuite, staging avant production, chaque pose relue
+   par le CATALOGUE et non par le mot de l'outil ; l'horloge installe
+   `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, et
+   c'est décidé par cet ordre. ② Toute correction vit dans les deux mondes :
+   la bascule se fait toujours par `deploy:beide`, un seul build pour les
+   deux, et une bascule d'un seul monde n'est plus qu'une étape vers l'autre,
+   jamais un état final ; la clause 265 (tout ce qui est vert se déploie)
+   garde son sens et la clause 221 (les deux mondes au même niveau) devient
+   une exigence mesurée après chaque bascule : même empreinte du paquet sur
+   les trois hôtes, même BUILD annoncé par le Service Worker, et
+   `schema-vergleich.mjs` à 0 pour le schéma. ③ « 100 % identiques » se lit
+   sur le code et le schéma ; les DONNÉES restent celles de chaque monde (le
+   staging porte le monde de campagne VT2609, la production les vraies
+   données), et un déversement de l'un vers l'autre est un ordre nommé à part,
+   jamais une conséquence de celui-ci.]

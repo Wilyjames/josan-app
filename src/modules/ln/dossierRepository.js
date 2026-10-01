@@ -1,0 +1,200 @@
+// ============================================================
+//  E3 · UPDATE 11 — LES DEUX PORTES DU DOSSIER (Wortlaut 219, clause 232).
+//
+//  CE QU'ELLES ÉCRIVENT, ET RIEN D'AUTRE. `state:ln` reste le magasin, le
+//  rec v1 reste intact (`st`, `fileId`, `wer`, `ts`, `motiv`…) : ces portes
+//  n'y ajoutent QU'UN champ, `phase`, qui porte les quatre états de
+//  l'update 11 — `entwurf`, `rueckgabe_erhalten`, `in_korrektur`,
+//  `archiviert`. Aucun lecteur d'avant ne change de comportement : un rec
+//  sans `phase` se lit exactement comme hier (`mapStatus` de logic.js n'est
+//  pas touché), et `dossier.js` reconnaissait déjà les quatre états AVANT
+//  que ces portes n'existent — c'est l'ordre que le concept exige.
+//
+//  POURQUOI DEUX PORTES ET PAS UNE. Ce qu'une porte pose, une porte sœur le
+//  reprend, avec un motif : une phase retirée sans raison est une
+//  disparition, et personne ne peut plus dire pourquoi un dossier archivé
+//  est redevenu ouvert. C'est le contrôle RÜCKWEG du Gate Sweep, et c'est
+//  aussi la règle de la maison depuis le 29.09.
+//
+//  LES ONZE CONTRÔLES, NOMMÉS ICI :
+//   ①②③ GOOD/WRONG ACTOR, LIVE RIGHT REMOVED — `wache: torWache("ln")`, en
+//       clair au pied du fichier : la matrice de `lib/roles.js` tranche, et
+//       un droit retiré en cours de session referme la porte au clic suivant.
+//   ④ CLOSED MONTH — le mois se lit dans la clé du Kasten
+//       (`01.09-07.09.26|2|3`) exactement comme `lnRepository.einreichen` le
+//       fait déjà depuis le 17.09 ; un mois clos refuse. Une clé illisible
+//       ne refuse jamais : l'absence de donnée n'est pas une preuve de faute.
+//   ⑤ MISSING REASON — la reprise exige son motif (`Grund ist Pflicht`), et
+//       poser `archiviert` aussi : archiver, c'est fermer.
+//   ⑥ STALE VERSION/CAS — `sSet` par `sSeriell`, la file d'écriture de la
+//       maison ; la relecture est DANS la file, jamais avant.
+//   ⑦⑧ DOUBLE CLICK / IDEMPOTENCE — la clé `tag|bi|d` est l'adresse stable ;
+//       reposer la même phase ne réécrit rien et ne sonne pas deux fois.
+//   ⑨ AUDIT — `logEreignis`, code d'action nommé dans AKTION_LABEL (k1676),
+//       traduit en cinq langues.
+//   ⑩ NOTIFICATION — la porte DÉCIDE (elle change l'état d'un Nachweis) :
+//       elle sonne chez le LN-Management, et la reprise retire sa cloche
+//       avec le même identifiant (§11.1).
+//   ⑪ RÜCKWEG — `phaseZuruecknehmen`, motif obligatoire.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { queryClient } from "../../data/queryClient.js";
+import { clean } from "../../lib/format.js";
+import { logEreignis } from "../../lib/verlauf.js";
+import { abschlussRepository } from "../abschluss/repository.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
+
+export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
+
+export const PHASE_UNBEKANNT = "Unbekannte Phase — diese Fassung schreibt sie nicht";
+export const PHASE_OHNE_SCHLUESSEL = "Ohne Leistungsnachweis-Schlüssel gibt es nichts zu setzen";
+export const PHASE_OHNE_GRUND = "Grund ist Pflicht";
+export const PHASE_NICHT_GESETZT = "Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen";
+
+/** Les phases que CES portes écrivent : les quatre neuves, et elles seules.
+ *  `angefordert`, `eingereicht`, `abgelehnt`, `akzeptiert` ont déjà leurs
+ *  portes (lnRepository, lnManagementRepository) — les doubler ici, ce
+ *  serait deux vérités pour un même fait. */
+export const SCHREIBBARE_PHASEN = LN_STATUS_NEU;
+
+/** Les phases qui FERMENT : elles exigent leur motif dès la pose, parce que
+ *  personne ne pourra plus dire ensuite pourquoi le dossier s'est fermé. */
+const PHASEN_MIT_GRUND = ["archiviert", "in_korrektur"];
+
+const jetztIso = () => new Date().toISOString();
+const glockenId = (key) => `ln-phase:${key}`;
+
+const invalidiere = () => {
+  try {
+    queryClient.invalidateQueries({ queryKey: ["ln"] });
+    queryClient.invalidateQueries({ queryKey: ["lnDossier"] });
+  } catch { /* hors React */ }
+};
+
+/**
+ *  ④ LA SERRURE DU MOIS. La clé porte la semaine (`01.09-07.09.26|2|3`) :
+ *  le mois est celui du LUNDI, comme `lnRepository.einreichen` le lit depuis
+ *  le 17.09. Rend `null` quand la clé ne se lit pas — et alors la porte
+ *  laisse passer : une clé exotique n'est pas une faute prouvée.
+ */
+async function monatGeschlossen(key) {
+  const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
+  if (!wo) return null;
+  const monat = `20${wo[3]}-${wo[2]}`;
+  let zu;
+  try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
+  catch { return null; }
+  return zu ? monat : null;
+}
+
+const _roh = {
+  /** Lecture pure — la map `state:ln` telle quelle. */
+  async list() { return sGet(LN_DOSSIER_KEY, {}); },
+
+  // ============================================================
+  //  PORTE ① — POSER UNE PHASE.
+  //
+  //  Le geste que l'update 11 attendait : dire qu'un Nachweis est un
+  //  ENTWURF (préparé, jamais parti), que son RÜCKLAUF est arrivé (reçu,
+  //  pas encore lu), qu'il est EN CORRECTION (rendu, encore dû), ou qu'il
+  //  est ARCHIVÉ (fini, seulement lisible).
+  //
+  //  ELLE N'EFFACE RIEN. Le rec v1 reste entier : `st`, `fileId`, `motiv`,
+  //  `anzahlAblehnungen`. Un lecteur d'avant lit le même rec qu'hier.
+  // ============================================================
+  async phaseSetzen({ key, phase, akteur, rolle, grund = "", frist = null } = {}) {
+    const k = clean(key);
+    if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
+    const p = clean(phase);
+    if (!statusBekannt(p) || !SCHREIBBARE_PHASEN.includes(p)) throw new Error(`${PHASE_UNBEKANNT}: ${p || "—"}`);
+    if (PHASEN_MIT_GRUND.includes(p) && !clean(grund)) throw new Error(PHASE_OHNE_GRUND);
+    const zu = await monatGeschlossen(k);
+    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+
+    // ⑥ La relecture est DANS la file : `seriellesRepository` sérialise déjà
+    //    cette porte sur `state:ln` (une deuxième file sur la MÊME clé se
+    //    bloquerait elle-même — la file de `lib/storage.js` est une chaîne de
+    //    promesses, pas un verrou ré-entrant). Ce qui est lu ici est donc ce
+    //    que la porte précédente vient d'écrire.
+    const frisch = (await sGet(LN_DOSSIER_KEY, {})) || {};
+    const alt = frisch[k] || null;
+    const vorher = alt ? dossierStatusVonRec(alt) : null;
+    // ⑦⑧ Le deuxième clic ne réécrit rien et ne sonne pas : même adresse,
+    //     même phase. Ce n'est pas une erreur — c'est un rejeu.
+    if (alt && clean(alt.phase) === p) return { key: k, phase: p, unveraendert: true };
+    // Le chemin doit exister dans la table étapes ↔ statuts : on ne passe
+    // pas d'« akzeptiert » à « entwurf » par surprise. Le refus DIT lequel.
+    const weg = uebergangErlaubt(vorher, p);
+    if (!weg.erlaubt) throw new Error(weg.grund);
+    const geschrieben = { ...(alt || {}), phase: p, phaseVon: clean(akteur) || null,
+      phaseTs: jetztIso(), phaseGrund: clean(grund) || null,
+      ...(clean(frist) ? { korrekturFrist: clean(frist) } : {}) };
+    await sSet(LN_DOSSIER_KEY, { ...frisch, [k]: geschrieben });
+
+    await logEreignis({ domaene: "ln", aktion: "ln_phase_gesetzt",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: vorher || "—", nachher: p, grund: clean(grund) || null,
+      ref: { key: k }, details: { frist: clean(frist) || null } });
+    // ⑩ La porte décide : le LN-Management doit le savoir sans rafraîchir.
+    //    L'identifiant est stable — un troisième changement REMPLACE la
+    //    cloche, il n'en empile pas une de plus.
+    try {
+      await notificationsRepository.sende({
+        id: glockenId(k), an: "dispo:lnb", typ: "ln_phase",
+        prioritaet: p === "rueckgabe_erhalten" ? "wichtig" : "normal",
+        titel: `Leistungsnachweis: ${p}`,
+        text: [k, clean(grund)].filter(Boolean).join(" · "),
+        ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
+      });
+    } catch (e) { console.warn("[ln-dossier] Glocke", e); }
+    invalidiere();
+    return { key: k, phase: p, vorher, rec: geschrieben };
+  },
+
+  // ============================================================
+  //  PORTE ② — LE CHEMIN DE RETOUR (contrôle ⑪).
+  //
+  //  Retirer la phase, c'est rouvrir un dossier archivé ou annuler un
+  //  retour de correction : le motif est obligatoire, la cloche posée par
+  //  la porte sœur est RETIRÉE avec le même identifiant (§11.1), et le
+  //  journal garde l'avant et l'après.
+  // ============================================================
+  async phaseZuruecknehmen({ key, akteur, rolle, grund } = {}) {
+    const k = clean(key);
+    if (!k) throw new Error(PHASE_OHNE_SCHLUESSEL);
+    if (!clean(grund)) throw new Error(PHASE_OHNE_GRUND);
+    const zu = await monatGeschlossen(k);
+    if (zu) throw new Error(`Monat ${zu} ist geschlossen — an diesem Nachweis ändert sich nichts mehr.`);
+
+    // ⑥ Même règle que la porte sœur : la relecture vit dans la file de
+    //    `seriellesRepository`, jamais dans une seconde file sur la même clé.
+    const frisch = (await sGet(LN_DOSSIER_KEY, {})) || {};
+    const alt = frisch[k] || null;
+    // ⑦ Rien à reprendre : la porte le DIT, elle n'invente pas un effet.
+    if (!alt || !clean(alt.phase)) throw new Error(PHASE_NICHT_GESETZT);
+    const vorher = clean(alt.phase);
+    const neu = { ...alt };
+    delete neu.phase; delete neu.phaseVon; delete neu.phaseTs; delete neu.phaseGrund;
+    delete neu.korrekturFrist;
+    await sSet(LN_DOSSIER_KEY, { ...frisch, [k]: neu });
+
+    await logEreignis({ domaene: "ln", aktion: "ln_phase_zurueck",
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher, nachher: "—", grund: clean(grund),
+      ref: { key: k }, details: null });
+    try { await notificationsRepository.zurueckziehen(glockenId(k)); }
+    catch (e) { console.warn("[ln-dossier] Glocke zurueck", e); }
+    invalidiere();
+    return { key: k, vorher, phase: null };
+  },
+};
+
+// Écritures SÉRIALISÉES et garde de droit EN CLAIR : le domaine « ln » est
+// celui du Leistungsnachweis, réglable dans les Stammdaten (SCHREIB_BEREICHE)
+// — la matrice tranche, aucune liste de profils n'est recopiée ici.
+export const lnDossierRepository = seriellesRepository(LN_DOSSIER_KEY, _roh, {
+  nurLesen: ["list"],
+  wache: torWache("ln"),
+});

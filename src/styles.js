@@ -94,8 +94,8 @@ input,select,textarea{font-family:inherit}
 .inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */
 .inp.w-menge{width:calc(6ch + 24px)}.inp.w-zeit{width:calc(8ch + 24px)}.inp.w-betrag{width:calc(10ch + 24px)}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch — + le padding de .inp (border-box), sinon « 100 » ne tient pas (Wilfrid 17 h 10, Bewertungsregeln) */
 @media(max-width:390px){.inp[class*="w-"]{max-width:100%}}
-.lbl{font-size:var(--fs-xxs);font-weight:900;color:${C.slate};letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
-.hint{font-size:var(--fs-sm);color:${C.slate};line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
+.lbl{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
+.hint{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
 .errbox{background:${C.redSoft};color:${C.red};border:1px solid #F0C9C9;padding:10px;border-radius:10px;font-size:var(--fs-md);margin-top:8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rowbtns{display:flex;gap:10px;flex-wrap:wrap}
@@ -130,7 +130,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .lg-form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px;background:${C.paper}}
 .lg-card{background:#fff;border:1px solid ${C.line};border-radius:22px;box-shadow:var(--sh2);padding:26px;width:100%;max-width:420px}
 .seg{display:flex;flex-wrap:wrap;gap:2px;background:${C.lineSoft};border-radius:12px;padding:4px;margin-bottom:16px}
-.seg button{flex:1 1 auto;min-width:max-content;min-height:44px;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:var(--fs-md);color:${C.slate};white-space:nowrap}
+.seg button{flex:1 1 auto;min-width:max-content;min-height:44px;border:none;background:transparent;padding:11px 10px;border-radius:9px;font-weight:800;font-size:var(--fs-md);color:var(--tx-muted);white-space:nowrap}
 .seg button.on{background:${C.shell};color:#fff;box-shadow:var(--sh)}
 .lg-div{height:1px;background:${C.line};margin:18px 0 14px}
 .lg-src{display:flex;gap:10px}
@@ -228,11 +228,11 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 /* ---------- Cockpit ---------- */
 .cock-head{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:18px 22px;margin-bottom:16px;box-shadow:var(--sh)}
 .cock-date{font-size:var(--fs-2xl);font-weight:900}
-.cock-sub{color:${C.slate};font-size:var(--fs-md);font-weight:600;margin-top:3px}
+.cock-sub{color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;margin-top:3px}
 .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
-.ring-label{font-size:var(--fs-xxs);font-weight:800;color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.ring-label{font-size:var(--fs-xxs);font-weight:800;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .cock-cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}
-.time-pill{background:${C.primPale};color:${C.primDeep};font-weight:900;font-size:var(--fs-sm);padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.time-pill{background:${C.primPale};color:var(--tx-gold);font-weight:900;font-size:var(--fs-sm);padding:4px 9px;border-radius:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warnrow{border-left:4px solid;background:${C.lineSoft};border-radius:9px;padding:10px 12px;font-size:var(--fs-md);font-weight:600;margin-bottom:8px}
 .okrow{display:flex;gap:9px;align-items:center;color:${C.green};font-weight:700;font-size:var(--fs-md);padding:8px 2px}
 /* UN JETON NE DOIT PAS ELARGIR SON CONTENEUR — MAIS IL DOIT RESTER LISIBLE.
@@ -276,7 +276,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .wfakt .k{color:${C.slate2};font-weight:600}
 /* Chiffres a chasse fixe : deux montants l'un sous l'autre doivent s'aligner,
    sinon on les compare a l'oeil et on se trompe. */
-.wfakt .v{color:${C.slate};font-weight:700;font-variant-numeric:tabular-nums}
+.wfakt .v{color:var(--tx-muted);font-weight:700;font-variant-numeric:tabular-nums}
 /* Le complement — « ohne Unterkunft », « geteilt durch 3 ». Il DOIT rester
    lisible (c'est lui qui dit ce que le nombre ignore) mais il ne doit pas
    pousser le nombre hors de l'ecran : il tronque, le nombre jamais. */
@@ -320,13 +320,13 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .befund-sek.verboten{border-left-color:${C.red};background:${C.redSoft}}
 .befund-sek.warnung{border-left-color:${C.amber};background:${C.amberSoft}}
 .befund-kopf{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);
-  font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:${C.slate}}
+  font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--tx-muted)}
 .befund-sek.verboten .befund-kopf{color:${C.red}}
 .befund-sek.warnung .befund-kopf{color:${C.amber}}
 /* Le compte est un JETON, pas une parenthese : on le voit sans le chercher. */
 .befund-kopf .n{background:#fff;border:1px solid ${C.line};border-radius:999px;
-  padding:0 6px;font-variant-numeric:tabular-nums;color:${C.slate}}
-.befund-zeile{margin-top:3px;font-size:var(--fs-xxs);color:${C.slate};line-height:1.6}
+  padding:0 6px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.befund-zeile{margin-top:3px;font-size:var(--fs-xxs);color:var(--tx-muted);line-height:1.6}
 .befund-zeile b{color:${C.ink};margin-right:6px}
 .wchip.red{background:${C.redSoft};color:${C.red}}.wchip.amber{background:${C.amberSoft};color:${C.amber}}.wchip.blue{background:#E7EEF6;color:${C.blue}}
 
@@ -340,28 +340,28 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .kv.long{font-size:var(--fs-xl)}
 .kpi{min-width:0}
 .kic{opacity:.75}
-.kl{font-size:var(--fs-3xs);font-weight:900;color:${C.slate};margin-top:8px;text-transform:uppercase;letter-spacing:.4px}
+.kl{font-size:var(--fs-3xs);font-weight:900;color:var(--tx-muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px}
 .sec{background:#fff;border-radius:var(--r2);margin-bottom:16px;overflow:hidden;box-shadow:var(--sh);border:1px solid ${C.line}}
 .sec-h{background:${C.shell};display:flex;align-items:center;border-bottom:2px solid ${C.prim}}
 .sec-n{background:${C.prim};color:#221A08;font-weight:900;font-size:var(--fs-sm);padding:9px 13px;min-width:38px;text-align:center}
 .sec-t{color:#fff;font-weight:800;font-size:var(--fs-sm);letter-spacing:.7px;padding:9px 14px}
 .sec-act{margin-left:auto;padding-right:14px}
 .sec-act .linkbtn{color:${C.primSoft}}
-.sec-sub{font-size:var(--fs-sm);color:${C.slate};padding:10px 18px 0}.sec-b{padding:15px 18px}
-.empty{background:#fff;border-radius:var(--r);padding:26px;text-align:center;color:${C.slate};font-size:var(--fs-md);border:1.5px dashed ${C.line}}
+.sec-sub{font-size:var(--fs-sm);color:var(--tx-muted);padding:10px 18px 0}.sec-b{padding:15px 18px}
+.empty{background:#fff;border-radius:var(--r);padding:26px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);border:1.5px dashed ${C.line}}
 .bar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .bl{font-size:var(--fs-md);font-weight:700;width:140px;flex-shrink:0}
 .bt{flex:1;height:18px;background:${C.lineSoft};border-radius:6px;overflow:hidden}
 .bf{height:100%;border-radius:6px;transition:width .3s}
-.bv{font-size:var(--fs-sm);color:${C.slate};font-weight:700;width:100px;text-align:right;font-variant-numeric:tabular-nums}
+.bv{font-size:var(--fs-sm);color:var(--tx-muted);font-weight:700;width:100px;text-align:right;font-variant-numeric:tabular-nums}
 /* Tableaux bornés : hauteur max + défilement interne + en-tête collant (lisible quand c'est long) */
 .table-scroll{overflow:auto;max-height:62vh}
 .table-scroll thead th{position:sticky;top:0;z-index:2;background:#fff;border-bottom:none;box-shadow:inset 0 -2px 0 ${C.prim}}
 td.r,th.r{white-space:nowrap}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
-.tbl th{text-align:left;font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
+.tbl th{text-align:left;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
 .tbl td{padding:8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}.tbl .r{text-align:right}
-.b{font-weight:800}.pet{color:${C.prim};font-weight:900}.fns{color:${C.slate}}.mono{font-variant-numeric:tabular-nums}
+.b{font-weight:800}.pet{color:${C.prim};font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
 .tagfn{background:${C.shell};color:${C.primSoft};font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
 .km{width:76px;border:1.5px solid ${C.line};border-radius:7px;padding:6px;text-align:right}
 .dayblk{margin-bottom:14px}
@@ -373,7 +373,7 @@ td.r,th.r{white-space:nowrap}
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.conf-pill{background:#fff;border:1.5px solid ${C.line};padding:9px 15px;border-radius:20px;font-size:var(--fs-sm);font-weight:800;color:${C.prim}}
+.conf-pill{background:#fff;border:1.5px solid ${C.line};padding:9px 15px;border-radius:20px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-gold)}
 .addweek{margin-left:auto;display:flex;gap:8px}.addweek .inp{width:150px;padding:9px}
 .print-title{display:none}
 .bcard{background:#fff;border-radius:var(--r2);margin-bottom:14px;overflow:hidden;box-shadow:var(--sh);border:1px solid ${C.line}}
@@ -388,12 +388,12 @@ td.r,th.r{white-space:nowrap}
 .addr-row{display:flex;align-items:center;gap:10px;background:${C.primPale};padding:9px 14px;border-bottom:1px solid ${C.line}}
 .addr-ic{color:${C.primDeep};font-weight:900}
 .kmwrap{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
-.kmauto{font-style:normal;background:${C.primPale};color:${C.primDeep};font-size:var(--fs-3xs);font-weight:900;padding:2px 6px;border-radius:7px;text-transform:uppercase}
+.kmauto{font-style:normal;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xs);font-weight:900;padding:2px 6px;border-radius:7px;text-transform:uppercase}
 .totrow2 td{border-top:2px solid ${C.prim};background:${C.lineSoft}}
 .daychips{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
-.daychip{border:1.5px solid ${C.line};background:${C.lineSoft};color:${C.slate};font-weight:900;font-size:var(--fs-sm);padding:8px 0;width:46px;border-radius:10px;transition:all .13s}
+.daychip{border:1.5px solid ${C.line};background:${C.lineSoft};color:var(--tx-muted);font-weight:900;font-size:var(--fs-sm);padding:8px 0;width:46px;border-radius:10px;transition:all .13s}
 .daychip:hover{border-color:${C.slate2}}
-.daychip.on{background:${C.prim};border-color:${C.prim};color:#fff;box-shadow:0 3px 10px rgba(47,115,119,.3)}
+.daychip.on{background:${C.prim};border-color:${C.prim};color:#221A08;box-shadow:0 3px 10px rgba(47,115,119,.3)}
 .edday{padding:11px 14px;border-bottom:1px solid ${C.lineSoft}}
 .edday-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .edday-h b{font-size:var(--fs-md);width:88px}
@@ -411,7 +411,7 @@ td.r,th.r{white-space:nowrap}
    width:auto prend la plus large des options, donc toutes les lignes gardent
    la meme largeur : on ne perd pas l'alignement en gagnant la lisibilite. */
 .st-sel{width:auto;min-width:132px;max-width:100%}
-.chk{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:${C.slate}}
+.chk{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted)}
 .chk.kr.on{color:${C.red}}
 /* Test final 10.08 · S-145 — UNE CASE DE 19 PX NE SE COCHE PAS AVEC DES GANTS.
    Mesuré à 344 px : la case native fait 13×13 et son label 88×19. Le minimum
@@ -432,25 +432,25 @@ td.r,th.r{white-space:nowrap}
 
 /* ---------- Wochen-Mosaik (7 Tage) ---------- */
 .wm{margin-bottom:16px}
-.wm-lbl{font-size:var(--fs-xs);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${C.slate};margin:0 0 12px 2px}
+.wm-lbl{font-size:var(--fs-xs);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--tx-muted);margin:0 0 12px 2px}
 .wm-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px 2px;flex-wrap:wrap}
 .wm-kw{font-size:var(--fs-lg);font-weight:900;color:${C.ink};letter-spacing:.2px}
-.wm-range{font-size:var(--fs-sm);font-weight:700;color:${C.slate}}
-.wm-found{font-size:var(--fs-xs);font-weight:800;color:${C.primDeep};background:${C.primPale};border:1px solid ${C.primSoft};padding:2px 9px;border-radius:20px;margin-left:auto}
+.wm-range{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
+.wm-found{font-size:var(--fs-xs);font-weight:800;color:var(--tx-gold);background:${C.primPale};border:1px solid ${C.primSoft};padding:2px 9px;border-radius:20px;margin-left:auto}
 .fsearch{margin-bottom:14px}
 .fsearch-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}
 .fsearch-bar:focus-within{border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
 .fsearch-ic{font-size:var(--fs-lg);flex-shrink:0}
 .fsearch-bar input{flex:1;border:none;background:transparent;font-size:var(--fs-lg);color:${C.ink};outline:none;font-weight:600;min-width:0}
 .fsearch-bar input::placeholder{color:${C.slate2};font-weight:500}
-.fsearch-fbtn{background:${C.lineSoft};border:1px solid ${C.line};color:${C.body};font-size:var(--fs-sm);font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.fsearch-fbtn.on{background:${C.primPale};border-color:${C.primSoft};color:${C.primDeep}}
-.fsearch-x{background:${C.lineSoft};border:none;color:${C.slate};width:28px;height:28px;border-radius:50%;font-size:var(--fs-xl);line-height:1;cursor:pointer;flex-shrink:0}
+.fsearch-fbtn{background:${C.lineSoft};border:1px solid ${C.line};color:var(--tx-body);font-size:var(--fs-sm);font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.fsearch-fbtn.on{background:${C.primPale};border-color:${C.primSoft};color:var(--tx-gold)}
+.fsearch-x{background:${C.lineSoft};border:none;color:var(--tx-muted);width:28px;height:28px;border-radius:50%;font-size:var(--fs-xl);line-height:1;cursor:pointer;flex-shrink:0}
 .fsearch-x:hover{background:${C.line};color:${C.ink}}
 .fsearch-facets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px;padding:11px 12px;background:#fff;border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh)}
 .fsearch-facets select{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-sm);font-weight:700;color:${C.ink};background:#fff;cursor:pointer}
 .fsearch-facets select:focus{outline:none;border-color:${C.prim}}
-.fsearch-chk{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:800;color:${C.body};background:${C.lineSoft};border:1px solid ${C.line};padding:7px 11px;border-radius:9px;cursor:pointer}
+.fsearch-chk{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-body);background:${C.lineSoft};border:1px solid ${C.line};padding:7px 11px;border-radius:9px;cursor:pointer}
 .wm-warn{font-size:var(--fs-sm);color:#F0C674;flex-shrink:0;margin-left:1px}
 .wm-del{margin-left:2px;background:transparent;border:none;color:#9db0c4;font-size:var(--fs-xl);line-height:1;cursor:pointer;padding:0 2px;opacity:0;flex-shrink:0;transition:opacity .1s}
 .wm-card:hover .wm-del,.wm-card:focus-within .wm-del{opacity:1}
@@ -465,7 +465,7 @@ td.r,th.r{white-space:nowrap}
 
 /* ---------- WhatsApp-Export (Premium) ---------- */
 .wax-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.wax-prog{margin-left:auto;display:flex;gap:18px;font-size:var(--fs-sm);color:${C.slate};font-weight:700;align-items:center}
+.wax-prog{margin-left:auto;display:flex;gap:18px;font-size:var(--fs-sm);color:var(--tx-muted);font-weight:700;align-items:center}
 .wax-prog span{display:inline-flex;align-items:center;gap:6px}.wax-prog b{color:${C.ink};font-size:var(--fs-lg)}
 .wax-pd{width:8px;height:8px;border-radius:50%;display:inline-block}.wax-pd.sent{background:${C.green}}.wax-pd.ok{background:${C.green}}
 .wax-grid{display:grid;grid-template-columns:264px 1fr;gap:16px;align-items:start}
@@ -475,14 +475,14 @@ td.r,th.r{white-space:nowrap}
 .wax-row.on{border-color:${C.prim};box-shadow:0 0 0 2px rgba(185,154,86,.18);background:${C.primPale}}
 .wax-dot{width:9px;height:9px;border-radius:50%;background:${C.slate2};flex-shrink:0}.wax-dot.sent{background:${C.green}}.wax-dot.ok{background:${C.green}}
 .wax-rn{font-size:var(--fs-md);font-weight:800;color:${C.ink};flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wax-rc{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.lineSoft};padding:1px 7px;border-radius:20px;flex-shrink:0}
+.wax-rc{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);background:${C.lineSoft};padding:1px 7px;border-radius:20px;flex-shrink:0}
 .wax-tag{font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:20px;flex-shrink:0;letter-spacing:.2px}
-.wax-tag.sent{background:#DCF8C6;color:#128C4B}.wax-tag.ok{background:${C.greenSoft};color:${C.green}}.wax-tag.off{background:${C.lineSoft};color:${C.slate2}}
+.wax-tag.sent{background:#DCF8C6;color:#0B6B39}.wax-tag.ok{background:${C.greenSoft};color:${C.green}}.wax-tag.off{background:${C.lineSoft};color:var(--tx-muted)}
 .wax-detail{background:#fff;border:1px solid ${C.line};border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
 .wax-dhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
 .wax-dname{font-size:var(--fs-lg);font-weight:900;color:${C.ink};display:flex;align-items:center;gap:8px}
-.wax-dmeta{font-size:var(--fs-xs);color:${C.slate};font-weight:600;margin-top:2px}
-.wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#128C4B;background:#DCF8C6;padding:2px 8px;border-radius:20px}
+.wax-dmeta{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600;margin-top:2px}
+.wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
 .wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
@@ -503,20 +503,20 @@ td.r,th.r{white-space:nowrap}
 .wm-card.st-g{border-left-color:${C.green}}.wm-card.st-b{border-left-color:${C.blue}}.wm-card.st-a{border-left-color:${C.amber}}.wm-card.st-r{border-left-color:${C.red}}.wm-card.st-x{border-left-color:${C.slate2}}
 .wm-card-h{background:linear-gradient(120deg,#183258,#22467F);padding:8px 11px;display:flex;align-items:center;gap:7px;flex-shrink:0}
 .wm-rail{width:3px;align-self:stretch;min-height:15px;border-radius:2px;background:linear-gradient(${C.primSoft},${C.prim});flex-shrink:0}
-.wm-name{color:${C.primSoft};font-size:var(--fs-md);font-weight:900;line-height:1.16;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-name{color:${C.primSoft};font-size:var(--fs-md);font-weight:900;line-height:1.16;flex:1;min-width:0;white-space:normal;overflow-wrap:break-word}
 .wm-multi{font-size:var(--fs-3xs);font-weight:900;color:${C.primSoft};background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.45);padding:1px 6px;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .wm-card-b{padding:8px 11px;flex:1;display:flex;flex-direction:column;overflow:hidden}
-.wm-meta{font-size:var(--fs-xs);color:${C.slate};font-weight:600;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-meta{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wm-team{display:flex;flex-direction:column;gap:3px;flex:1;overflow:hidden}
 .wm-prow{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);line-height:1.25}
-.wm-fn{font-weight:900;color:${C.primDeep};background:${C.primPale};padding:1px 6px;border-radius:6px;font-size:var(--fs-3xs);white-space:nowrap;flex-shrink:0}
-.wm-nm{color:${C.body};font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.wm-fn{font-weight:900;color:var(--tx-gold);background:${C.primPale};padding:1px 6px;border-radius:6px;font-size:var(--fs-3xs);white-space:nowrap;flex-shrink:0}
+.wm-nm{color:var(--tx-body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 .wm-car{font-size:var(--fs-xs);flex-shrink:0}
 .wm-more{font-size:var(--fs-xxs);font-weight:800;color:${C.slate2};margin-top:1px}
 .wm-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid ${C.lineSoft}}
 .wm-conf{font-size:var(--fs-xs);font-weight:800;color:${C.green}}.wm-conf.muted{color:${C.slate2}}
 .wm-flags{display:flex;gap:4px}
-.wm-fl{font-size:var(--fs-3xs);font-weight:900;color:${C.slate2};background:${C.lineSoft};padding:2px 6px;border-radius:5px;letter-spacing:.3px}
+.wm-fl{font-size:var(--fs-3xs);font-weight:900;color:var(--tx-muted);background:${C.lineSoft};padding:2px 6px;border-radius:5px;letter-spacing:.3px}
 .wm-fl.on{color:#fff;background:${C.green}}
 .wm-add{border:1.5px dashed ${C.line};background:none;color:${C.slate2};font-weight:800;font-size:var(--fs-sm);padding:10px;border-radius:10px;cursor:pointer;margin-top:4px}
 .wm-add:hover{border-color:${C.prim};color:${C.primDeep}}
@@ -527,7 +527,7 @@ td.r,th.r{white-space:nowrap}
 .wm-slot:hover .wm-slot-h{opacity:.92}
 .wm-slot-hn{color:${C.primSoft};font-size:var(--fs-sm);font-weight:800;letter-spacing:.2px}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
-.wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:${C.primDeep};font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
+.wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
 .wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
 .wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:${C.slate2};transition:color .14s}
 .wm-slot:hover .wm-slot-t{color:${C.primDeep}}
@@ -557,7 +557,7 @@ td.r,th.r{white-space:nowrap}
 .k2-logi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .k2-teamwrap{overflow-x:auto}
 .k2-team{width:100%;border-collapse:collapse;min-width:540px}
-.k2-team th{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800;text-align:left;padding:0 8px 7px;border-bottom:2px solid ${C.prim}}
+.k2-team th{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800;text-align:left;padding:0 8px 7px;border-bottom:2px solid ${C.prim}}
 .k2-team th.c{text-align:center;min-width:46px}
 .k2-team td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}
 /* Capture du 11.09.2026 : cette colonne d'action ne porte presque toujours
@@ -581,7 +581,7 @@ td.r,th.r{white-space:nowrap}
 .wchip.fg{display:inline-flex;align-items:center;gap:2px;white-space:nowrap;overflow-wrap:normal;padding:3px 6px;vertical-align:middle}
 .k2-in.cell{width:100%}
 .k2-team td .wchip{margin-left:6px}
-.k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
+.k2-subh{display:flex;align-items:center;gap:7px;margin:15px 0 8px;font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800}
 .k2-mat{min-width:460px}
 /* Meme capture : dans cette colonne du Material, la pastille rouge partageait
    la meme ligne que la croix de suppression (juste apres elle, cote a cote)
@@ -589,31 +589,31 @@ td.r,th.r{white-space:nowrap}
    en jeu. Elle passe sur sa propre ligne, sous la croix. */
 .k2-mat td.c .wchip{display:block;margin:4px 0 0;white-space:nowrap}   /* 11.09 17 h 20, mesure d écran : 2,8 lignes à 108 px de colonne ; la colonne grandit, le mot ne se coupe plus */
 .k2-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 16px;background:${C.lineSoft};border-top:1px solid ${C.line}}
-.k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:${C.body};background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
+.k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-body);background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
 .k2-chk.kr.on{color:${C.red};border-color:${C.red}}
 .k2-flags{margin-left:auto;display:flex;gap:8px}
-.k2-close{background:${C.primPale};border:1px solid ${C.primSoft};color:${C.primDeep};font-size:var(--fs-xs);font-weight:900;padding:6px 11px;border-radius:8px;white-space:nowrap;cursor:pointer}
+.k2-close{background:${C.primPale};border:1px solid ${C.primSoft};color:var(--tx-gold);font-size:var(--fs-xs);font-weight:900;padding:6px 11px;border-radius:8px;white-space:nowrap;cursor:pointer}
 .k2-close:hover{background:#fff}
 .k2-full{margin:0;box-shadow:var(--sh2)}
 .k2-modal{position:fixed;inset:0;z-index:1000;background:rgba(8,14,22,.6);overflow-y:auto;padding:22px 14px}
 .k2-modal-panel{max-width:920px;margin:0 auto}
 .k2-below{max-width:960px;margin:20px auto 0;scroll-margin-top:14px}
 .k2-detail{max-width:980px;margin:22px auto 0;scroll-margin-top:14px}
-.k2-ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 22px;text-align:center;color:${C.slate};font-size:var(--fs-md);font-weight:600;line-height:1.55;background:#fff;border:1.5px dashed ${C.line};border-radius:16px;max-width:520px;margin:0 auto}
+.k2-ph{display:flex;flex-direction:column;align-items:center;gap:12px;padding:46px 22px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.55;background:#fff;border:1.5px dashed ${C.line};border-radius:16px;max-width:520px;margin:0 auto}
 .k2-ph-ic{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
-.k2-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;text-align:center;color:${C.slate};font-size:var(--fs-md);font-weight:600;line-height:1.5}
+.k2-empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md);font-weight:600;line-height:1.5}
 .k2-empty-ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};border:1px solid ${C.primSoft};font-size:var(--fs-3xl)}
 /* ⛽ Kraftstoff & Tankbelege im Baustellenkasten (Dossier chantier, lecture seule) */
 .k2-fuel{padding:2px 16px 14px}
 .k2-fuelsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;background:${C.primPale};border:1px solid ${C.primSoft};border-radius:10px;font-size:var(--fs-md);color:${C.ink}}
 .k2-fuelsum b{font-weight:900;color:${C.primDeep}}
-.k2-fuelsum-l{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:${C.slate};font-weight:800}
-.k2-fuelsum-sep{color:${C.slate}}
+.k2-fuelsum-l{font-size:var(--fs-xxs);text-transform:uppercase;letter-spacing:.5px;color:var(--tx-muted);font-weight:800}
+.k2-fuelsum-sep{color:var(--tx-muted)}
 .k2-fuelsum .fns{margin-left:auto}
 .k2-tblist{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.k2-tblist li{padding:8px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:var(--fs-sm);line-height:1.45;color:${C.body}}
+.k2-tblist li{padding:8px 12px;background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.amber};border-radius:9px;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}
 .k2-tb-ma{font-weight:800;color:${C.ink}}
-.k2-tb-note{color:${C.body}}
+.k2-tb-note{color:var(--tx-body)}
 [data-theme=dark] .k2-tblist li{background:#161C26;border-color:#28323F;border-left-color:${C.amber}}
 .bcard.k2{scroll-margin-top:12px}
 
@@ -627,18 +627,18 @@ td.r,th.r{white-space:nowrap}
 .kwcol small{display:block;color:#8894A2;font-size:var(--fs-3xs);margin-top:3px}.kwcol:hover{background:${C.prim}}
 .mcell{height:42px;min-width:54px;vertical-align:middle;line-height:1.15}
 .mcell.has b{display:block;font-size:var(--fs-md)}.mcell.has span{display:block;font-size:var(--fs-3xs);opacity:.75}
-.mcell.tot{background:${C.lineSoft};font-weight:800;color:${C.slate}}
+.mcell.tot{background:${C.lineSoft};font-weight:800;color:var(--tx-muted)}
 .totrow .stick{background:${C.prim};color:#221A08}
-.sumcol{background:${C.lineSoft};font-weight:900;color:${C.prim};padding:6px 10px;position:sticky;right:0;min-width:70px}
+.sumcol{background:${C.lineSoft};font-weight:900;color:var(--tx-gold);padding:6px 10px;position:sticky;right:0;min-width:70px}
 
 /* ---------- WhatsApp ---------- */
 .wa-card{background:#fff;border-radius:var(--r2);margin-bottom:14px;overflow:hidden;border:1.5px solid ${C.line};box-shadow:var(--sh)}
 .wa-card.sent{border-color:#BBD8BD;background:linear-gradient(180deg,#fff,#F7FBF7)}
 .wa-head{padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid ${C.lineSoft}}
-.wa-name{font-size:var(--fs-lg);font-weight:900}.wa-meta{font-size:var(--fs-sm);color:${C.slate};margin-top:3px}
+.wa-name{font-size:var(--fs-lg);font-weight:900}.wa-meta{font-size:var(--fs-sm);color:var(--tx-muted);margin-top:3px}
 .conf-badge{background:${C.greenSoft};color:${C.green};font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:10px;margin-left:8px;vertical-align:middle}
 .wa-btns{display:flex;gap:8px}
-.btn-wa{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#fff;padding:10px 14px;border-radius:11px;font-weight:900;font-size:var(--fs-md);box-shadow:0 4px 12px rgba(37,211,102,.35)}
+.btn-wa{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#0A2E1F;padding:10px 14px;border-radius:11px;font-weight:900;font-size:var(--fs-md);box-shadow:0 4px 12px rgba(37,211,102,.35)}
 .wa-msg{background:${C.lineSoft};margin:0;padding:13px 17px;font-size:var(--fs-sm);line-height:1.6;font-family:inherit;white-space:pre-wrap;color:${C.ink2}}
 
 /* ---------- Anträge ---------- */
@@ -649,7 +649,7 @@ td.r,th.r{white-space:nowrap}
    devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
 .antrag-ic.blau{background:${C.blue}}
 .antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:${C.ink2};margin-top:3px}
-.antrag-m{font-size:var(--fs-xs);color:${C.slate};margin-top:4px}
+.antrag-m{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
 .antrag-btns{display:flex;gap:8px}
 .antrag-btns .ok{background:${C.green};color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
 .antrag-btns .no{background:#fff;color:${C.red};border:1.5px solid #EACBCB;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
@@ -669,7 +669,7 @@ td.r,th.r{white-space:nowrap}
 .ma-nurlesen{display:flex;flex-direction:column;gap:4px;margin:0 0 12px;padding:10px 12px;border-radius:12px;
   background:#F3F1E9;border:1px solid #E2D9BD;color:${C.ink}}
 .ma-nurlesen b{font-size:var(--fs-sm);font-weight:900;letter-spacing:.2px}
-.ma-nurlesen span{font-size:var(--fs-xxs);font-weight:600;line-height:1.45;color:${C.slate}}
+.ma-nurlesen span{font-size:var(--fs-xxs);font-weight:600;line-height:1.45;color:var(--tx-muted)}
 .filebtn.is-gesperrt{opacity:.5;cursor:not-allowed}
 /* PROPRIETAIRE : coquille (App). La barre d onglets appartient au cadre de
    l app — aucune grammaire de module ne la redefinit. */
@@ -678,7 +678,7 @@ td.r,th.r{white-space:nowrap}
 .tabbar button.on{color:${C.prim}}
 .tabbar button.on svg{filter:drop-shadow(0 2px 5px rgba(47,115,119,.4))}
 .ma-week{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.ma-hsum{font-size:var(--fs-sm);font-weight:800;color:${C.slate}}
+.ma-hsum{font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted)}
 .next-card{border-radius:var(--r2);padding:14px 16px;color:#fff;background:linear-gradient(135deg,${C.shell2},${C.shell});box-shadow:var(--sh2);margin-bottom:10px}
 .next-card.d1,.next-card.today{background:linear-gradient(135deg,#7A1A1A,${C.red})}
 .next-card.d3{background:linear-gradient(135deg,#9A4E17,${C.amber})}
@@ -700,23 +700,23 @@ td.r,th.r{white-space:nowrap}
 .mday{margin-bottom:12px}.mday.off{opacity:.5}
 .mday-h{display:flex;align-items:center;gap:10px;padding:4px 2px 7px}
 .mday-date{width:38px;height:38px;border-radius:12px;background:#fff;border:1.5px solid ${C.line};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.mday-date b{font-size:var(--fs-lg)}.mday-date em{font-size:var(--fs-3xs);color:${C.slate};font-style:normal;font-weight:800}
+.mday-date b{font-size:var(--fs-lg)}.mday-date em{font-size:var(--fs-3xs);color:var(--tx-muted);font-style:normal;font-weight:800}
 .mday.today .mday-date{background:${C.prim};border-color:${C.prim}}
 .mday.today .mday-date b,.mday.today .mday-date em{color:#fff}
 .mday-name{font-size:var(--fs-sm);font-weight:900;text-transform:uppercase}
-.today-dot{background:${C.prim};color:#fff;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-left:8px;font-style:normal}
+.today-dot{background:${C.prim};color:#221A08;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-left:8px;font-style:normal}
 .frei{color:${C.slate2};font-style:italic;font-size:var(--fs-sm);margin-left:auto}
 .mcard{background:#fff;border-radius:var(--r);padding:13px;margin-bottom:8px;border:1px solid ${C.line};border-left:4px solid ${C.prim};box-shadow:var(--sh)}
 .mc-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;gap:10px}
 .mc-t b{font-size:var(--fs-lg)}.mc-time{font-size:var(--fs-md);font-weight:900;color:${C.prim};white-space:nowrap;font-variant-numeric:tabular-nums}
-.mc-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mc-k{font-size:var(--fs-sm);color:${C.slate}}
-.mc-kollegen{margin-top:8px;font-size:var(--fs-xs);color:${C.slate};font-weight:600}
-.mc-hinweis{margin-top:8px;background:${C.primPale};color:${C.primDeep};border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:700}
+.mc-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mc-k{font-size:var(--fs-sm);color:var(--tx-muted)}
+.mc-kollegen{margin-top:8px;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:600}
+.mc-hinweis{margin-top:8px;background:${C.primPale};color:var(--tx-gold);border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:700}
 .ma-warn{margin-top:8px;background:${C.redSoft};color:${C.red};border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);font-weight:800}
 .mc-acc{margin-top:9px;border-top:1px dashed ${C.line};padding-top:8px}
 .acc{width:100%;background:${C.lineSoft};border:none;border-radius:10px;padding:9px 11px;font-size:var(--fs-sm);font-weight:800;display:flex;align-items:center;gap:8px;margin-top:6px;color:${C.ink}}
 .acc i{font-style:normal;background:${C.shell};color:${C.primSoft};font-size:var(--fs-3xs);padding:1px 7px;border-radius:8px}
-.acc .chev{margin-left:auto;transition:transform .15s;color:${C.slate}}
+.acc .chev{margin-left:auto;transition:transform .15s;color:var(--tx-muted)}
 .acc.open .chev{transform:rotate(180deg)}
 .acc-list{margin:6px 0 2px;padding:2px 0 2px 6px;list-style:none}
 .acc-list li{font-size:var(--fs-sm);padding:5px 8px 5px 24px;position:relative;line-height:1.4}
@@ -728,7 +728,7 @@ td.r,th.r{white-space:nowrap}
 .cok{width:100%;background:#fff;color:${C.green};border:2px solid ${C.green};padding:12px;border-radius:14px;font-size:var(--fs-lg);font-weight:900;text-align:center}
 .konto .kpis{grid-template-columns:repeat(2,1fr);margin-bottom:14px}
 .spark{width:100%;display:block}
-.spark-legend{display:flex;justify-content:space-between;font-size:var(--fs-xxs);color:${C.slate};font-weight:700;margin-top:4px}
+.spark-legend{display:flex;justify-content:space-between;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:700;margin-top:4px}
 .antr-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .antr-btns.big{margin-bottom:14px}
 .antr-btns button{background:#fff;border:1.5px solid ${C.line};border-radius:14px;padding:14px 6px;font-size:var(--fs-3xl);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .13s,border-color .13s;box-shadow:var(--sh)}
@@ -737,13 +737,13 @@ td.r,th.r{white-space:nowrap}
 .antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
 .antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}
 .antr-item:last-child{border-bottom:none}
-.antr-detail{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px}
 .st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
 .st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
 .st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
 .st-chip.abgelehnt{background:${C.redSoft};color:${C.red}}
 .prof-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-md)}
-.prof-row span{color:${C.slate};font-weight:600}
+.prof-row span{color:var(--tx-muted);font-weight:600}
 .modal-bg{position:fixed;inset:0;background:rgba(16,19,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;backdrop-filter:blur(3px);padding:14px;box-sizing:border-box}
 .modal{background:#fff;border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow:auto;animation:flIn .26s cubic-bezier(.2,.9,.3,1.15)}
 /* UPDATE 2 · 29.09.2026 (clause 219) — LA SEULE RÈGLE DE STYLE DE LA MISSION B4.
@@ -756,8 +756,8 @@ td.r,th.r{white-space:nowrap}
 .modal.modal-weit{max-width:880px}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-xl)}
-.modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:${C.slate};line-height:1}
-.modal-b{padding:16px 18px 24px;display:flex;flex-direction:column}
+.modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:var(--tx-muted);line-height:1}
+.modal-b{--modal-b-oben:16px;padding:var(--modal-b-oben) 18px 24px;display:flex;flex-direction:column}
 .modal-b .btn-prim{margin-top:14px}
 
 /* ---------- Print ---------- */
@@ -823,8 +823,8 @@ td.r,th.r{white-space:nowrap}
 .lg-src{display:flex;gap:10px;flex-wrap:wrap}
 .errbox{background:${C.redSoft};color:${C.red};font-size:var(--fs-sm);font-weight:700;padding:9px 12px;border-radius:10px;margin:4px 0 10px}
 .seg2{display:inline-flex;background:${C.lineSoft};border-radius:12px;padding:3px;gap:3px}
-.seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:${C.slate};cursor:pointer;font-family:inherit}
-.seg2 button.on{background:#fff;color:${C.prim};box-shadow:0 1px 5px rgba(10,27,46,.14)}
+.seg2 button{border:none;background:transparent;padding:9px 16px;border-radius:9px;font-weight:800;font-size:var(--fs-sm);color:var(--tx-muted);cursor:pointer;font-family:inherit}
+.seg2 button.on{background:#fff;color:var(--tx-gold);box-shadow:0 1px 5px rgba(10,27,46,.14)}
 .seg2.wide{display:flex;width:100%;margin-bottom:12px}
 .seg2.wide button{flex:1}
 .mp{display:inline-flex;align-items:center;gap:8px}
@@ -832,7 +832,7 @@ td.r,th.r{white-space:nowrap}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
 .mp button:disabled{opacity:.3;cursor:default}
 .mp-l{font-weight:900;font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
-.sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:#8a6d1a;font-weight:900;font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
+.sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:900;font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
 .ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
 .ed-line2 .grow{flex:1;min-width:120px}
 .st-big{display:inline-block;margin:4px 8px 4px 0;padding:8px 13px;border-radius:10px;font-size:var(--fs-sm);font-weight:700}
@@ -845,7 +845,7 @@ td.r,th.r{white-space:nowrap}
 .msgs-item.on{background:${C.primPale}}
 .mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .mi-body b{font-size:var(--fs-md);color:${C.ink}}
-.mi-body em{font-style:normal;font-size:var(--fs-xs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .msg-thread{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:14px;display:flex;flex-direction:column;min-height:440px}
 .bubbles{flex:1;overflow:auto;max-height:56vh;display:flex;flex-direction:column;gap:8px;padding:4px 2px}
 /* PROPRIETAIRE : kommunikation (fil de messages). Toute autre grammaire qui
@@ -882,9 +882,9 @@ td.r,th.r{white-space:nowrap}
 .cak-ic{font-size:var(--fs-2xl);line-height:1}
 .cak-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
 .cak-txt b{font-size:var(--fs-md);color:${C.ink}}
-.cak-txt small{font-size:var(--fs-xxs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.cak-txt small{font-size:var(--fs-xxs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
 .chat-abt-archiv{margin-top:10px}
-.chat-abt-archiv summary{cursor:pointer;font-size:var(--fs-sm);font-weight:800;color:${C.slate};padding:4px 0}
+.chat-abt-archiv summary{cursor:pointer;font-size:var(--fs-sm);font-weight:800;color:var(--tx-muted);padding:4px 0}
 .chat-post-zeile{display:flex;align-items:stretch;gap:8px}
 .chat-post-zeile .chat-schicht-karte{flex:1;min-width:0}
 .chat-post-zeile>.btn-ghost{flex:0 0 auto;align-self:center;white-space:nowrap}
@@ -897,9 +897,9 @@ td.r,th.r{white-space:nowrap}
 .csk-bst{font-weight:900;font-size:var(--fs-lg);color:${C.primDeep};flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .csk-tag{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:999px}
 .csk-tag.aktiv{background:#E9F3EA;color:${C.green}}
-.csk-tag.archiv{background:${C.lineSoft};color:${C.slate}}
+.csk-tag.archiv{background:${C.lineSoft};color:var(--tx-muted)}
 .csk-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;display:inline-flex;align-items:center;justify-content:center}
-.csk-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.csk-meta{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
 .csk-team{display:flex;flex-wrap:wrap;gap:5px}
 .csk-pill{display:inline-flex;align-items:center;gap:5px;background:${C.lineSoft};border-radius:999px;padding:2px 9px 2px 3px;font-size:var(--fs-xs);font-weight:700;color:${C.ink}}
 .chat-fil-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
@@ -932,7 +932,7 @@ td.r,th.r{white-space:nowrap}
 .antr-btns.four{grid-template-columns:repeat(2,1fr)}
 .mahead-l{display:flex;align-items:center;gap:11px}
 .mahead-r{display:flex;align-items:center;gap:10px}
-.mc-line{font-size:var(--fs-sm);color:${C.body};margin-top:5px}
+.mc-line{font-size:var(--fs-sm);color:var(--tx-body);margin-top:5px}
 /* n°64 — LE TREFFPUNKT QUI DÉBORDAIT. Une URL de carte n'a aucune espace :
    sans césure explicite elle sort de son cadre et pousse tout le reste, sur
    les six écrans qui l'affichent. Le lien est désormais réduit à un mot
@@ -991,7 +991,7 @@ td.r,th.r{white-space:nowrap}
 
 /* ===== V10: Rollen & neue Ansichten ===== */
 .role-chip{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.4);color:#D4BC85;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border-radius:9px;text-align:center;white-space:nowrap}
-.role-desc{display:block;font-size:var(--fs-xxs);color:${C.slate};font-weight:600;margin-top:3px;text-transform:none;letter-spacing:0;line-height:1.4}
+.role-desc{display:block;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:600;margin-top:3px;text-transform:none;letter-spacing:0;line-height:1.4}
 .mat-mg{width:74px!important;text-align:right}
 .zug-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:1020px){.zug-grid{grid-template-columns:1fr}.role-chip{display:none}}
@@ -1115,7 +1115,7 @@ html{scroll-behavior:smooth}
 .modal-h .m-x{color:rgba(255,255,255,.75);position:relative;font-size:var(--fs-3xl)}
 .modal-h .m-x:hover{background:rgba(255,255,255,.12);color:#fff}
 .modal>.lbl,.modal>div>.lbl{margin-top:12px}
-.modal .lbl{color:${C.slate}}
+.modal .lbl{color:var(--tx-muted)}
 .modal>.inp,.modal>.row2,.modal>.hint,.modal>.filebtn,.modal>.linkbtn{margin-left:22px;margin-right:22px}
 .modal>.lbl{margin-left:22px;margin-right:22px}
 /* Les champs pleine largeur (width:100%) enfants directs du modal débordaient
@@ -1192,38 +1192,38 @@ html{scroll-behavior:smooth}
   transition:border-color .16s,background .16s}
 .lang-sel:hover{border-color:rgba(194,154,75,.42);background:linear-gradient(180deg,rgba(194,154,75,.12),rgba(255,255,255,.02))}
 .lg-lang{position:absolute;top:14px;right:14px;width:auto;background:#fff;border:1.5px solid ${C.line};color:${C.body};z-index:5}
-.ma-lang{width:auto;background:#fff;border:1.5px solid ${C.line};color:${C.body};padding:5px 6px;border-radius:9px;font-size:var(--fs-xs)}
+.ma-lang{width:auto;background:#fff;border:1.5px solid ${C.line};color:var(--tx-body);padding:5px 6px;border-radius:9px;font-size:var(--fs-xs)}
 [data-theme=dark] .ma-lang{background:#1B222D;border-color:#303C4C;color:#C4CEDA}
 .lg-card{position:relative}
 .chartbox{width:100%}
 .chart-legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px;padding:0 2px}
-.cl-item{display:inline-flex;gap:6px;align-items:center;font-size:var(--fs-xs);font-weight:800;color:${C.slate}}
+.cl-item{display:inline-flex;gap:6px;align-items:center;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted)}
 .cl-item i{width:12px;height:5px;border-radius:3px;display:inline-block}
-.cl-x{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate};font-weight:600}
-.sb-v{font-size:var(--fs-3xs);font-weight:800;color:${C.slate};white-space:nowrap}
+.cl-x{margin-left:auto;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:600}
+.sb-v{font-size:var(--fs-3xs);font-weight:800;color:var(--tx-muted);white-space:nowrap}
 .bst-card{border:1px solid ${C.line};border-radius:14px;padding:12px 14px;margin-bottom:10px;background:linear-gradient(180deg,#FDFDFE,#F8F9FB)}
 .bst-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
 .bst-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:5px 0;border-top:1px dashed ${C.lineSoft}}
 /* Messages premium */
 .msg-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.tchip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid ${C.line};border-radius:999px;padding:5px 12px;font-size:var(--fs-xs);font-weight:800;color:${C.slate};transition:all .13s}
+.tchip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid ${C.line};border-radius:999px;padding:5px 12px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);transition:all .13s}
 .tchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .tchip:hover{border-color:${C.prim};color:${C.ink}}
 .tchip.on{background:${C.ink};border-color:${C.ink};color:#fff}
 .tchip-n{background:${C.red};color:#fff;border-radius:9px;font-size:var(--fs-3xs);min-width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .msgs-list>.inp.msearch{margin:2px 6px 8px;width:calc(100% - 12px);max-width:calc(100% - 12px);border-radius:10px;background:${C.paper}}
 .mi-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto}
-.mi-meta time{font-size:var(--fs-xxs);color:${C.slate};font-weight:700}
+.mi-meta time{font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:700}
 .mi-dot{width:8px;height:8px;border-radius:50%}
 .thread-head{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid ${C.lineSoft};background:linear-gradient(180deg,#FBFCFD,#F6F8FA);border-radius:14px 14px 0 0}
 /* En-tête du fil : avatar + (nom au-dessus, tél·nombre en-dessous). min-width:0
    permet la troncature « … » au lieu que le nom passe à la ligne et se tasse. */
 .th-info{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .th-name{font-size:var(--fs-lg);font-weight:800;color:${C.ink};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.th-meta{font-size:var(--fs-xs);font-weight:600;color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.day-sep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase}
+.th-meta{font-size:var(--fs-xs);font-weight:600;color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-sep{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--tx-muted);font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase}
 .day-sep:before,.day-sep:after{content:"";flex:1;height:1px;background:${C.lineSoft}}
-.bub-who{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;color:${C.slate};margin-bottom:3px;text-transform:uppercase}
+.bub-who{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;color:var(--tx-muted);margin-bottom:3px;text-transform:uppercase}
 .bub.me .bub-who{text-align:right;color:${C.ink2}}
 .bub{box-shadow:0 1px 3px rgba(16,24,38,.06)}
 /* Anträge premium */
@@ -1233,7 +1233,7 @@ html{scroll-behavior:smooth}
 /* MA: freie Tage + Geburtstag */
 .frei-strip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#F1F6F1;border:1px dashed #CFE4D0;border-radius:12px;padding:8px 12px;margin-bottom:12px}
 .fs-l{font-size:var(--fs-sm);font-weight:900;color:${C.green}}
-.fs-day{background:#fff;border:1px solid #DCE9DD;border-radius:999px;padding:3px 10px;font-size:var(--fs-xs);font-weight:800;color:${C.body}}
+.fs-day{background:#fff;border:1px solid #DCE9DD;border-radius:999px;padding:3px 10px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-body)}
 .bday-banner{background:linear-gradient(90deg,#C29A4B,#E3C57F,#C29A4B);color:#221A08;text-align:center;font-weight:900;font-size:var(--fs-lg);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;letter-spacing:.3px;animation:bdayShine 3s linear infinite;background-size:200% 100%}
 @keyframes bdayShine{0%{background-position:0% 0}100%{background-position:200% 0}}
 /* Erst-Login Premium */
@@ -1257,14 +1257,14 @@ html{scroll-behavior:smooth}
 .fl-h{font-size:var(--fs-md);font-weight:900;letter-spacing:.4px;margin-bottom:10px;color:${C.ink}}
 .fl-langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .fl-lang{display:flex;flex-direction:column;gap:4px;align-items:center;background:${C.paper};border:2px solid transparent;border-radius:13px;padding:10px 4px;font-size:var(--fs-2xl);transition:all .15s}
-.fl-lang span{font-size:var(--fs-xxs);font-weight:800;color:${C.body}}
+.fl-lang span{font-size:var(--fs-xxs);font-weight:800;color:var(--tx-body)}
 .fl-lang:hover{border-color:${C.line}}
 .fl-lang.on{border-color:${C.prim};background:#FCF7EC;box-shadow:0 3px 10px rgba(194,154,75,.18)}
 .fl-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fl-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
 .fl-cta{background:linear-gradient(135deg,${C.prim},#D9B36A);color:#221A08;border:none;border-radius:12px;padding:12px 22px;font-size:var(--fs-lg);font-weight:900;letter-spacing:.3px;box-shadow:0 6px 16px rgba(194,154,75,.35);transition:transform .12s,box-shadow .12s}
 .fl-cta:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(194,154,75,.45)}
-.fl-skip{display:block;margin:14px auto 0;background:none;border:none;color:${C.slate};font-size:var(--fs-xs);font-weight:700;text-decoration:underline}
+.fl-skip{display:block;margin:14px auto 0;background:none;border:none;color:var(--tx-muted);font-size:var(--fs-xs);font-weight:700;text-decoration:underline}
 .fl-skip:hover{color:${C.ink}}
 [data-theme=dark] .fl-card{background:#1B222D}
 [data-theme=dark] .fl-body .fl-h{color:#E4EAF2}
@@ -1299,7 +1299,7 @@ html{scroll-behavior:smooth}
 .vlf-e{background:#fff;border:1px solid ${C.line};border-left:3px solid ${C.prim};
   border-radius:12px;padding:9px 12px}
 .vlf-e-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
-.vlf-dom{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.paper};
+.vlf-dom{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);background:${C.paper};
   border:1px solid ${C.line};border-radius:999px;padding:2px 9px;white-space:nowrap}
 /* 06.09.2026 — l interlettrage est parti d ici (ordre du 05.09 : « les textes
    sont moches »). Il ne se remplace pas plus bas : il se retire. */
@@ -1307,7 +1307,7 @@ html{scroll-behavior:smooth}
 .vlf-zeit{font-size:var(--fs-xs);font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums;white-space:nowrap}
 .vlf-e-m{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
 .vlf-wandel em{font-style:normal;color:${C.prim};padding:0 3px}
-.vlf-grund{margin-top:4px;font-size:var(--fs-sm);color:${C.body}}
+.vlf-grund{margin-top:4px;font-size:var(--fs-sm);color:var(--tx-body)}
 /* §12.3 — ce qu'un changement a ENTRAÎNÉ, et le renvoi d'une correction. */
 .vlf-folgen{margin-top:4px;font-size:var(--fs-sm);font-weight:700;color:${C.primDeep}}
 .vlf-korrigiert,.vlf-korrektur{margin-top:4px;font-size:var(--fs-xs);font-weight:800;
@@ -1334,7 +1334,7 @@ html{scroll-behavior:smooth}
   box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -18px rgba(15,23,42,.25)}
 .pkx-h{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:6px}
 .pkx-h>b{font-size:var(--fs-lg);color:${C.ink}}
-.pkx-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate};background:${C.paper};
+.pkx-tag{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);background:${C.paper};
   border:1px solid ${C.line};border-radius:999px;padding:3px 10px}
 .pkx-bilanz{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;margin:2px 0 8px;
   background:${C.paper};border:1px solid ${C.line};border-radius:12px}
@@ -1356,20 +1356,20 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .pkx-row{border-top-color:#2A3442}
 [data-theme=dark] .pkx-actions{border-top-color:#2A3442}
 .anw-btns{display:inline-flex;gap:5px;flex-wrap:wrap}
-.anw{border:1.5px solid ${C.line};background:#fff;border-radius:999px;padding:4px 10px;font-size:var(--fs-xs);font-weight:800;color:${C.slate};transition:all .12s}
+.anw{border:1.5px solid ${C.line};background:#fff;border-radius:999px;padding:4px 10px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);transition:all .12s}
 .anw:hover{border-color:${C.prim};color:${C.primDeep}}
-.anw.on{background:${C.primPale};border-color:${C.prim};color:${C.primDeep}}
+.anw.on{background:${C.primPale};border-color:${C.prim};color:var(--tx-gold)}
 .mc-ln{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;background:${C.paper};border:1px dashed ${C.line};border-radius:10px;padding:7px 10px;font-size:var(--fs-sm)}
 .ist-form{display:inline-flex;gap:6px;align-items:center}
 /* n°411 (K-0200, mesuré 27x26 à 375px) : la loi du pouce « s'applique PLEINEMENT … croix de fermeture … partout, à toutes les largeurs » — 44x44 minimum, le glyphe centré. */
-.m-x{margin-left:auto;background:transparent;border:none;font-size:var(--fs-3xl);color:${C.slate};line-height:1;padding:2px 6px;border-radius:8px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.m-x{margin-left:auto;background:transparent;border:none;font-size:var(--fs-3xl);color:var(--tx-muted);line-height:1;padding:2px 6px;border-radius:8px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .m-x:hover{background:${C.lineSoft};color:${C.ink}}
 .notfall{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FDF0EE;border:1px solid #F3D1CC;border-radius:var(--r);padding:12px 14px;margin-top:16px}
 .notfall b{color:${C.red};font-size:var(--fs-md)}
 .verf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .verf-day{display:flex;flex-direction:column;align-items:center;gap:2px;background:#EFF6EF;border:1.5px solid #CFE4D0;border-radius:11px;padding:7px 2px;transition:all .12s;min-width:0}
-.verf-day .vd-w{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;color:${C.slate};text-transform:uppercase}
-.verf-day .vd-d{font-size:var(--fs-xs);font-weight:800;color:${C.body};font-variant-numeric:tabular-nums}
+.verf-day .vd-w{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.verf-day .vd-d{font-size:var(--fs-xs);font-weight:800;color:var(--tx-body);font-variant-numeric:tabular-nums}
 .verf-day .vd-s{font-size:var(--fs-md);font-weight:900;color:${C.green}}
 .verf-day.vx{background:#FBEDEB;border-color:#EFC9C3}.verf-day.vx .vd-s{color:${C.red}}
 .verf-day.vp{background:#FFF6E0;border-color:#EBD9A8}.verf-day.vp .vd-s{color:#8F7434}
@@ -1377,7 +1377,7 @@ html{scroll-behavior:smooth}
 .sb-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;min-width:0}
 .sb-bar{width:100%;max-width:56px;flex:1;display:flex;flex-direction:column-reverse;background:${C.lineSoft};border-radius:8px 8px 4px 4px;overflow:hidden}
 .sb-bar div{width:100%}
-.sb-l{font-size:var(--fs-3xs);font-weight:800;color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sb-l{font-size:var(--fs-3xs);font-weight:800;color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* Les commandes du pied : une pastille pour le thème, une pour le mot de
    passe, et le pas-à-pas de la taille serti entre les deux. Même hauteur,
    même rayon, même liseré : trois objets d'une seule famille. */
@@ -1403,8 +1403,15 @@ html{scroll-behavior:smooth}
 .fs-zeichen{display:inline-block;font-weight:500;line-height:1;font-size:var(--fs-2xl);opacity:1}
 .fs-zeichen.moins:before{content:"−"}
 .fs-zeichen.plus:before{content:"+"}
-.fs-wert{flex:1 1 auto;text-align:center;min-width:0;color:${C.primSoft};font-size:var(--fs-xxs);
-  font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+/* 29.09.2026 — ECART 4 DU SWEEP : le temoin de taille debordait sur 726
+   captures. Il portait min-width:0, c est a dire la permission expresse de
+   se laisser ecraser a rien entre ses deux boutons, et rien ne disait au
+   texte de tenir sur une ligne. La plus longue valeur possible est
+   200 % (SCHRIFT_STUFEN s arrete a 200, src/lib/ui-schrift.js) : cinq
+   signes, dont trois chiffres a chasse fixe. 6ch leur laissent la place,
+   le pas d approche passe de 1 px a 0,5 px pour ne pas la reprendre. */
+.fs-wert{flex:1 1 auto;text-align:center;min-width:6ch;white-space:nowrap;color:${C.primSoft};font-size:var(--fs-xxs);
+  font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .ui-tgl button:hover{color:#fff}
 .ui-tgl button[disabled]{cursor:not-allowed}
 /* 12.09.2026 — la taille se règle à volonté : l'échelle --fs-* est recalculée
@@ -1561,7 +1568,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}
- .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:78px}
+ /* 30.09.2026 : 78 px lisaient « Deutscl » a 768 (84 demandes) ; la borne suit la police. */
+ .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:calc(6.5em + 24px)}
  .mbt svg{width:18px;height:18px}
  .plan-toolbar{flex-wrap:wrap;gap:8px;max-width:100%}
  .seg2{flex-wrap:wrap;max-width:100%;row-gap:3px}
@@ -1569,8 +1577,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
  .side.open{transform:translateX(0)!important}
+ /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
+    106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur
+    les 70 premiers pixels de l ecran : un voile gris le long du bord gauche
+    de chaque page, a 768 comme a 375 px (mesure). */
+ .side.no-print.open{box-shadow:26px 0 64px rgba(0,0,0,.5)}
  .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
  .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
@@ -1584,17 +1597,30 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-grp{display:block!important;margin:14px 0 0;border-bottom:none}
  .side-nav .side-grp:first-child{margin-top:0}
  /* En-tête des sections régulières = simple étiquette (non cliquable) */
- .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:0;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:4px 14px 7px;background:none!important;cursor:default;text-align:left}
+ /* 29.09.2026, P3 (clause 228, regle 4A.2) — « cursor:default » et
+    « background:none!important » disaient : CE TITRE NE SE CLIQUE PAS. Le
+    repli des groupes les contredit desormais, et un !important ne se
+    surcharge que par un autre !important : les deux se corrigent donc ICI,
+    a la source, plutot que d etre recouverts. Le plafond de 105 ne monte
+    pas — il descend d un cran. Le reste de la regle ne bouge pas. */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:0;flex-direction:row!important;justify-content:flex-start;align-items:center;gap:8px;width:100%;font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#C29A4B;padding:4px 14px 7px;background:none;cursor:pointer;text-align:left}
  /* S-146 : #68788C donnait 3,9:1 sur le navy — sous le seuil 4,5 exigé à
     11,5 px. L'or plein monte à 6,7:1 et garde l'identité Atelier. C'est le
     titre de section du MENU : s'il se lit mal, tout le reste devient difficile
     à atteindre. */
  .side-nav .side-grp:not(.mvs-grp) button.side-grp-h:before{content:none!important}
  .side-nav .side-grp:not(.mvs-grp) .side-grp-h span{flex:0 0 auto}
- .side-nav .side-grp:not(.mvs-grp) .grp-caret{display:none!important}
+ /* 29.09.2026, P3 — LE CHEVRON REVIENT SUR TELEPHONE. Il etait cache par
+    un !important, donc insurchargeable : la ligne part. Sans lui, le titre
+    d un groupe se clique sans que rien n annonce qu il s ouvre. */
  .side-grp-h .grp-alert{margin-left:8px}
- /* Sections régulières toujours visibles */
- .side-grp:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:4px}
+ /* Sections régulières toujours visibles — 29.09.2026, P3 : QUAND ELLES
+    SONT OUVERTES. Cette regle valait dans les DEUX etats : elle rendait le
+    repli invisible, et le clic sur un titre de groupe ne faisait rien du
+    tout. Le « .gopen » est tout ce qui lui manquait ; ses trois !important
+    restent, ils ne gouvernent plus que l etat ouvert. L etat ferme est
+    ecrit dans le bloc ANKER-P3-COQUE. */
+ .side-grp.gopen:not(.mvs-grp) .side-grp-items{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column;gap:4px}
  /* « Mitarbeiter-Ansicht » reste un accordéon (longue liste d'avatars) */
  .mvs-grp button.side-grp-h{flex-direction:row!important;justify-content:flex-start;align-items:center;gap:10px;width:100%;font-size:var(--fs-md);font-weight:800;color:#C7D0DB;padding:13px 14px;border-radius:13px;cursor:pointer}
  .mvs-grp button.side-grp-h:before{content:none!important}
@@ -1618,12 +1644,23 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .side-foot{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
  .side-foot .role-chip,.side-foot .mode-pill{display:none!important}
  .side-foot .ui-tgl{display:flex!important;gap:6px;grid-column:1/-1;margin:0}
- .side-foot .ui-tgl .ui-ic{flex:0 0 auto;width:46px;min-height:44px;border-radius:12px}
- .side-foot .ui-tgl .fs-grp{flex:1 1 auto;min-height:44px;border-radius:12px}
- .side-foot .ui-tgl .fs-btn{min-height:40px;width:40px}
- .side-foot .ui-tgl button{min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-lg);cursor:pointer;padding:0}
+ /* 29.09.2026 — LA LOI DU POUCE, ECART 1 DU SWEEP DU 29.09. Ces deux
+    boutons de taille de police fournissaient 1 452 des 3 056 cibles
+    fautives de toute l application : presque la moitie, pour une
+    regle. Ils mesuraient 40 x 40 alors que la loi du pouce en demande
+    44 — et c est BIEN CETTE REGLE qui gagnait : la regle generale
+    button{min-height:44px} du bloc 820 px porte une specificite de
+    (0,0,1), celle-ci (0,3,0).
+    Le boitier passe a 52 px parce qu il ENTOURE le bouton : 44 de
+    cible, plus 3 px de rembourrage haut et bas, plus 1 px de liseré
+    haut et bas. Les deux pastilles voisines suivent, sinon la rangee
+    se decale d un demi-boitier. */
+ .side-foot .ui-tgl .ui-ic{flex:0 0 auto;width:46px;min-height:52px;border-radius:12px}
+ .side-foot .ui-tgl .fs-grp{flex:1 1 auto;min-height:52px;border-radius:12px}
+ .side-foot .ui-tgl .fs-btn{min-height:44px;width:44px}
+ .side-foot .ui-tgl button{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-lg);cursor:pointer;padding:0}
  .side-foot .ui-tgl button:active{transform:scale(.95)}
- .side-foot .lang-sel{display:block!important;grid-column:1/-1;width:100%;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
+ .side-foot .lang-sel{display:block!important;grid-column:1/-1;width:100%;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-sm);font-weight:700;padding:6px 8px}
  .side-foot .side-out{display:flex!important;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.14);padding:0 10px;min-height:44px;border-radius:12px;font-size:var(--fs-md);color:#D8DFE9;margin:0;white-space:nowrap}
  .side-foot .side-out span{display:inline!important}
  .side-foot .side-wechsel{grid-column:1/2}
@@ -1675,7 +1712,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bub.me .linkbtn{color:${C.ink}}
 .bub.me .linkbtn.del{color:${C.red}}
 .msg-editbar{display:inline-flex;gap:8px;align-items:center}
-.chat-note{font-size:var(--fs-xxs);font-weight:700;color:${C.slate};opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
+.chat-note{font-size:var(--fs-xxs);font-weight:700;color:var(--tx-muted);opacity:.85;margin-top:6px;display:flex;align-items:center;gap:5px}
 [data-theme=dark] .chat-ta,[data-theme=dark] .chat-ta-ed{background:rgba(20,26,35,.92);color:#E7EAF0;border-color:rgba(194,154,75,.3)}
 [data-theme=dark] .chat-note{color:#9aa6b4}
 [data-theme=dark] .chat-schicht-karte{background:#1B222D;border-color:#28323F;color:#D8DFE9}
@@ -1712,7 +1749,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .import-log-item:first-of-type{border-top:none}
 
 /* ===== V19 · Mitteilungen mobil (Master-Detail) ===== */
-.msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:var(--fs-3xl);font-weight:800;color:${C.prim};cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
+.msg-back{display:none;align-items:center;justify-content:center;width:34px;height:34px;margin-right:2px;border:none;background:${C.paper};border-radius:10px;font-size:var(--fs-3xl);font-weight:800;color:var(--tx-gold);cursor:pointer;font-family:inherit;flex:0 0 auto;line-height:1;padding:0}
 .msg-back:active{transform:scale(.92)}
 @media(max-width:820px){
  /* minmax(0,1fr) : sans le 0, la piste grid ne descend pas sous la largeur
@@ -1761,10 +1798,10 @@ img,svg,canvas,video{max-width:100%;height:auto}
 
 /* — Contrastes (mode clair) : liens & libellés discrets remontés au niveau AA — */
 .linkbtn{color:${C.primDeep}}
-.tabbar button{color:${C.slate}}
-.frei{color:${C.slate}}
-.wm-more{color:${C.slate}}
-.wm-dh .wm-n{color:${C.slate}}
+.tabbar button{color:var(--tx-muted)}
+.frei{color:var(--tx-muted)}
+.wm-more{color:var(--tx-muted)}
+.wm-dh .wm-n{color:var(--tx-muted)}
 
 /* — Cohérence or : suppression des halos turquoise hérités de l'ancien thème — */
 .daychip.on{box-shadow:0 3px 10px rgba(194,154,75,.3)}
@@ -1921,22 +1958,33 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-spine{position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:#9AA0A8}
 .wm-card.st-g,.wm-card.st-b,.wm-card.st-a,.wm-card.st-r,.wm-card.st-x{border-left-color:#EAE5DB}
 .wm-card.st-g .wm-spine{background:#3E7A4C}.wm-card.st-b .wm-spine{background:#3C6598}.wm-card.st-a .wm-spine{background:#B06A22}.wm-card.st-r .wm-spine{background:#A2332F}.wm-card.st-x .wm-spine{background:#9AA0A8}
-.wm-span{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8F6E2C;background:#F4EBD6;border:1px solid #E4D3A6;padding:2px 8px;border-radius:20px;margin-bottom:8px}
+.wm-span{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-gold);background:#F4EBD6;border:1px solid #E4D3A6;padding:2px 8px;border-radius:20px;margin-bottom:8px}
 .wm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.wm-name{font-size:var(--fs-md);font-weight:700;color:#1A2738;line-height:1.2;letter-spacing:-.005em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 29.09.2026 — ECART 3 DU SWEEP, LE CAS D ECOLE. 840 occurrences : le nom
+   de la Baustelle de la matrice du Wochenplan etait rendu dans une boite
+   de 34 a 51 px pour un texte qui en demandait 142 a 177, coupe par
+   text-overflow:ellipsis. « VT2609-B07 Kaiserslautern » devenait
+   « VT26… » : l ecran ne disait jamais de quel chantier il parlait, et il
+   ne disait pas non plus qu il ne le disait pas.
+   Le nom se lit desormais ENTIER, sur autant de lignes qu il en faut. La
+   coupure de secours est break-word et non anywhere : la boite garde la
+   largeur minimale du plus long MOT, donc « Kaiserslautern » ne part pas
+   en une lettre par ligne (garde v10.ein-wort-bricht-nicht-in-der-mitte).
+   La carte grandit : c est le prix, et c est le bon. */
+.wm-name{font-size:var(--fs-md);font-weight:700;color:#1A2738;line-height:1.2;letter-spacing:-.005em;flex:1;min-width:0;white-space:normal;overflow-wrap:break-word}
 .wm-state{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 6px;border-radius:20px;white-space:nowrap}
 .wm-state .wm-sd{width:5px;height:5px;border-radius:50%}
-.wm-state.st-g{background:#EAF2EB;color:#3E7A4C}.wm-state.st-g .wm-sd{background:#3E7A4C}
+.wm-state.st-g{background:#EAF2EB;color:${C.green}}.wm-state.st-g .wm-sd{background:#3E7A4C}
 .wm-state.st-b{background:#E9F0F7;color:#3C6598}.wm-state.st-b .wm-sd{background:#3C6598}
 .wm-state.st-a{background:#F8EFE3;color:#8A5119}.wm-state.st-a .wm-sd{background:#8A5119}
 .wm-state.st-r{background:#F7E9E7;color:#A2332F}.wm-state.st-r .wm-sd{background:#A2332F}
-.wm-state.st-x{background:#F1ECE2;color:#72767E}.wm-state.st-x .wm-sd{background:#9AA0A8}
+.wm-state.st-x{background:#F1ECE2;color:var(--tx-muted)}.wm-state.st-x .wm-sd{background:#9AA0A8}
 .wm-meta{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow:hidden;margin:7px 0 9px;font-size:var(--fs-xs);color:#45505F;font-weight:500;flex-shrink:0}
 .wm-top,.wm-span{flex-shrink:0}
 .wm-meta b{font-weight:700;color:#1A2738}
 .wm-meta .wm-kunde{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .wm-meta .wm-dot{width:3px;height:3px;border-radius:50%;background:#9AA0A8;display:inline-block;flex:0 0 auto}
-.wm-anr{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.03em;color:#8F6E2C;background:#F4EBD6;padding:1px 6px;border-radius:6px;flex:0 0 auto}
+.wm-anr{font-size:var(--fs-3xs);font-weight:700;letter-spacing:.03em;color:var(--tx-gold);background:#F4EBD6;padding:1px 6px;border-radius:6px;flex:0 0 auto}
 .wm-crew{display:flex;flex-direction:column;gap:7px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin-right:-3px;padding-right:3px;scrollbar-width:thin;scrollbar-color:#D8CFBF transparent}
 .wm-crew::-webkit-scrollbar{width:5px}.wm-crew::-webkit-scrollbar-thumb{background:#D8CFBF;border-radius:4px}
 [data-theme=dark] .wm-crew{scrollbar-color:#3A4656 transparent}[data-theme=dark] .wm-crew::-webkit-scrollbar-thumb{background:#3A4656}
@@ -1953,8 +2001,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-mat{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:5px;font-size:var(--fs-3xs);font-weight:600;color:#5F656F;flex-shrink:0}
 .wm-foot{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:9px;border-top:1px solid #F0EBE0;flex-shrink:0}
 .wm-ticks{display:flex;gap:4px}
-.wm-tick{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.05em;color:#9AA0A8;border:1px solid #EAE5DB;border-radius:5px;padding:2px 5px;background:#FCFAF6}
-.wm-tick.on{color:#3E7A4C;border-color:#BBD8BD;background:#EAF2EB}
+.wm-tick{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.05em;color:var(--tx-muted);border:1px solid #EAE5DB;border-radius:5px;padding:2px 5px;background:#FCFAF6}
+.wm-tick.on{color:${C.green};border-color:#BBD8BD;background:#EAF2EB}
 .wm-conf{margin-left:auto;font-size:var(--fs-xxs);font-weight:700;color:#5F656F}
 .wm-conf.done{color:#3E7A4C}
 .wm-warn{color:#8A5119;font-size:var(--fs-sm);flex:0 0 auto;margin-left:1px}
@@ -2014,8 +2062,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .k2-name-edit:focus-within{border-color:#B0893C;box-shadow:0 0 0 3px rgba(176,137,60,.12)}
 .k2-name-label{font-size:var(--fs-3xs);line-height:1;text-transform:uppercase;letter-spacing:.08em;color:#8F6E2C;font-weight:800}
 .k2-name-edit .k2-name{width:100%;padding:0;min-height:24px}
-.k2-span{background:#F4EBD6;border:1px solid #E4D3A6;color:#8F6E2C}
-.k2-mini{background:#F1ECE2;color:#8F6E2C}
+.k2-span{background:#F4EBD6;border:1px solid #E4D3A6;color:var(--tx-gold)}
+.k2-mini{background:#F1ECE2;color:var(--tx-gold)}
 .k2-mini:hover{background:#EAE1D0}
 .k2-mini.danger{color:#A2332F}
 [data-theme=dark] .k2-head{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
@@ -2061,7 +2109,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .bub:not(.me) .bub-who{color:#9AA6B4}
 .thread-head{background:linear-gradient(180deg,#FDFBF6,#F6F1E7)}
 /* Stammdaten / Mein Zugang : role-chip (règle sidebar) illisible sur carte ivoire → jeton or */
-.sec .role-chip{background:#F4EBD6;border:1px solid #E4D3A6;color:#8F6E2C}
+.sec .role-chip{background:#F4EBD6;border:1px solid #E4D3A6;color:var(--tx-gold)}
 [data-theme=dark] .sec .role-chip{background:#221D12;border-color:#4A3D22;color:#E4C98D}
 /* Lohn-Monat : ligne de détail dépliée, pendant dark manquant */
 [data-theme=dark] .lm-det td{background:#201B12;border-bottom-color:#3A3320;color:#CDD6E2}
@@ -2093,8 +2141,17 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nbell{position:relative;width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);color:#12253D;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:border-color .13s,background .13s,color .13s,transform .13s}
 .nbell:hover{border-color:${C.slate2};transform:translateY(-1px)}
 .nbell:active{transform:scale(.94)}
-.nbell.has{color:${C.primDeep};border-color:${C.primSoft};background:${C.primPale}}
-.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
+.nbell.has{color:var(--tx-gold);border-color:${C.primSoft};background:${C.primPale}}
+/* 29.09.2026 — ECART 4 DU SWEEP : 2 220 debordements, la plus grosse part
+   du compte, et toujours le meme objet — le « 99+ » de la cloche, present
+   sur tout ecran de bureau. La pastille etait un ROND fige (16 x 16) avec
+   4 px de rembourrage : trois signes n y tiennent pas, et rien ne leur
+   interdisait de passer a la ligne dans une boite haute de 16 px.
+   Elle devient une GELULE : la hauteur reste maitresse (18 px, interligne
+   1 pour que la ligne ne depasse jamais la boite), le rayon suit la
+   hauteur, et la largeur grandit avec le texte au lieu de le couper.
+   Un seul chiffre garde un rond, parce que min-width vaut la hauteur. */
+.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
 /* .nbell-ov retiré le 12.09.2026 : voile cadré sur la barre, il ne fermait rien (NotificationBell.jsx) */
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -2119,25 +2176,25 @@ img,svg,canvas,video{max-width:100%;height:auto}
    le mot. Un mot court fabriquait donc une cible trop petite, et seul le
    plus court des quatre etait fautif — c'est pourquoi personne ne l'avait
    vu a l'oeil. */
-.nc-filter button{border:1.5px solid ${C.line};background:#fff;color:${C.slate};font-weight:800;font-size:var(--fs-xxs);padding:5px 10px;min-width:44px;border-radius:999px;transition:all .13s}
+.nc-filter button{border:1.5px solid ${C.line};background:#fff;color:var(--tx-muted);font-weight:800;font-size:var(--fs-xxs);padding:5px 10px;min-width:44px;border-radius:999px;transition:all .13s}
 .nc-filter button:hover{border-color:${C.slate2}}
 .nc-filter button.on{background:${C.shell};border-color:${C.shell};color:#fff}
 .nc-body{max-height:min(58vh,480px);overflow-y:auto;padding:5px 8px 10px}
-.nc-sec{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:${C.slate};padding:10px 8px 5px;display:flex;align-items:center;gap:7px}
+.nc-sec{font-size:var(--fs-3xs);font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--tx-muted);padding:10px 8px 5px;display:flex;align-items:center;gap:7px}
 /* §11.1 — la prochaine chose à faire, et les groupes « un fait = un problème ». */
 .nc-naechste{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;
   margin:8px 0 4px;padding:10px 12px;border:1px solid ${C.prim}44;border-radius:12px;cursor:pointer;
   background:linear-gradient(180deg,${C.primPale},#fff)}
 .nc-naechste b{font-size:var(--fs-3xs);letter-spacing:.7px;text-transform:uppercase;color:${C.primDeep}}
 .nc-naechste span{font-size:var(--fs-md);font-weight:800;color:${C.ink}}
-.nc-naechste i{font-style:normal;font-size:var(--fs-xs);color:${C.slate}}
+.nc-naechste i{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted)}
 .nc-modus{margin-left:auto;border:none;background:none;color:${C.blue};font-size:var(--fs-3xs);
   font-weight:800;text-transform:none;letter-spacing:0;cursor:pointer;text-decoration:underline}
 .nc-gruppe{border-bottom:1px solid ${C.lineSoft}}
 .nc-gruppe-h{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:none;
   padding:11px 10px;cursor:pointer;font-family:inherit;font-size:var(--fs-sm);color:${C.ink}}
 .nc-gruppe-h b{font-weight:800}
-.nc-gruppe-h .fns{font-size:var(--fs-xs);color:${C.slate}}
+.nc-gruppe-h .fns{font-size:var(--fs-xs);color:var(--tx-muted)}
 .nc-gruppe-pf{color:${C.slate2}}
 .nc-gruppe .nc-item{padding-left:26px;background:${C.paper}}
 .nc-sec i{font-style:normal;background:${C.redSoft};color:${C.red};min-width:16px;height:16px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;font-size:var(--fs-3xs)}
@@ -2153,15 +2210,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-main{min-width:0;flex:1}
 .nc-t{font-size:var(--fs-md);font-weight:800;color:${C.ink};display:flex;align-items:center;gap:6px}
 .nc-neu{width:7px;height:7px;border-radius:50%;background:${C.prim};display:inline-block;flex:0 0 auto}
-.nc-x{font-size:var(--fs-sm);color:${C.body};line-height:1.45;margin-top:2px}
-.nc-meta{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:var(--fs-xxs);color:${C.slate};font-weight:700}
+.nc-x{font-size:var(--fs-sm);color:var(--tx-body);line-height:1.45;margin-top:2px}
+.nc-meta{display:flex;gap:8px;align-items:center;margin-top:4px;font-size:var(--fs-xxs);color:var(--tx-muted);font-weight:700}
 .nc-frist{background:${C.amberSoft};color:${C.amber};padding:2px 7px;border-radius:8px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nc-frist.ueber{background:${C.redSoft};color:${C.red}}
 .nc-ack{margin-top:7px;background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:7px 12px;border-radius:9px;font-weight:900;font-size:var(--fs-xs);box-shadow:0 3px 10px rgba(176,137,60,.3);transition:transform .13s}
 .nc-ack:hover{transform:translateY(-1px)}
 /* REFINEMENT #11 — Handlungen contextuelles au clic (registre typ→actions) */
 .nc-aktionen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-.nc-akt{border:1px solid ${C.line};background:${C.card};color:${C.body};padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}
+.nc-akt{border:1px solid ${C.line};background:${C.card};color:var(--tx-body);padding:6px 11px;border-radius:9px;font-weight:800;font-size:var(--fs-xs);line-height:1.1;cursor:pointer;transition:transform .12s,background .12s,border-color .12s;white-space:nowrap}
 .nc-akt:hover{transform:translateY(-1px)}
 .nc-akt.prim{border-color:transparent}
 .nc-akt-bestaetigen{color:${C.primDeep};border-color:${C.primSoft}}
@@ -2169,9 +2226,9 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-akt-nav.prim{background:${C.blue};color:#fff;box-shadow:0 3px 10px rgba(60,101,152,.28)}
 .nc-akt-ablehnen{color:${C.red};border-color:${C.redSoft}}
 .nc-akt-ablehnen:hover{background:${C.redSoft}}
-.nc-akt-snooze{margin-left:auto;color:${C.slate};font-weight:700;background:transparent}
+.nc-akt-snooze{margin-left:auto;color:var(--tx-muted);font-weight:700;background:transparent}
 .nc-akt-snooze:hover{background:${C.lineSoft}}
-.nc-leer{padding:26px 14px;text-align:center;color:${C.slate};font-size:var(--fs-sm)}
+.nc-leer{padding:26px 14px;text-align:center;color:var(--tx-muted);font-size:var(--fs-sm)}
 .nc-leer b{display:block;font-size:var(--fs-3xl);margin-bottom:6px;filter:grayscale(.3);opacity:.8}
 /* Barre Mitarbeiter (navy) : cloche assortie aux .iconbtn, mobile-first */
 .mahead .nbell{background:${C.shell3};border:none;color:#B9C2CC;width:38px;height:38px;border-radius:11px}
@@ -2209,7 +2266,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-pill.gruen{background:${C.greenSoft};color:${C.green}}
 .bst-pill.orange{background:${C.amberSoft};color:${C.amber}}
 .bst-pill.rot{background:${C.redSoft};color:${C.red}}
-.bst-grund{font-size:var(--fs-xs);color:${C.slate};font-style:italic}
+.bst-grund{font-size:var(--fs-xs);color:var(--tx-muted);font-style:italic}
 .bst-ok{background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:900;font-size:var(--fs-sm);box-shadow:0 4px 12px rgba(62,122,76,.25)}
 .bst-ok:disabled,.bst-nein:disabled,.bst-later:disabled,.bst-wbtn:disabled{opacity:.5}
 .bst-nein{background:#fff;color:${C.red};border:1.5px solid #E8C9C7;padding:7px 13px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
@@ -2220,7 +2277,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* La phrase qui dit POURQUOI le bouton est inerte : sur une ligne à elle
    (flex-basis 100%), sinon elle se glisse entre deux boutons et se lit
    comme une étiquette de bouton. */
-.bst-hint{flex-basis:100%;font-size:var(--fs-xs);color:${C.slate};line-height:1.35}
+.bst-hint{flex-basis:100%;font-size:var(--fs-xs);color:var(--tx-muted);line-height:1.35}
 .bst-band{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:8px 10px;font-size:var(--fs-sm);display:flex;flex-direction:column;gap:3px}
 .bst-band b{font-size:var(--fs-sm)}
 /* 11.08 : ceinture ET bretelles. Le lien de carte ne s'imprime plus ici
@@ -2268,19 +2325,19 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ub-chip.rot{background:${C.redSoft};color:${C.red}}
 .ub-chip.rot2{background:#fff;border:1px solid #E8C9C7;color:${C.red}}
 .ub-chip.orange{background:${C.amberSoft};color:${C.amber}}
-.ub-meta{font-size:var(--fs-xs);color:${C.slate};display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ub-meta{font-size:var(--fs-xs);color:var(--tx-muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ub-late{color:${C.red}}
-.ub-stufe{font-weight:800;padding:2px 8px;border-radius:8px;background:${C.lineSoft};color:${C.slate}}
+.ub-stufe{font-weight:800;padding:2px 8px;border-radius:8px;background:${C.lineSoft};color:var(--tx-muted)}
 .ub-stufe.s2{background:${C.amberSoft};color:${C.amber}}
 .ub-stufe.s3{background:${C.redSoft};color:${C.red}}
 .ub-btns{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .ub-btns .btn-wa.sm{padding:7px 12px;font-size:var(--fs-sm);border-radius:10px}
 .ub-btns .btn-ghost.on{border-color:${C.prim};color:${C.prim}}
 .ub-erf{width:100%;border-top:1px dashed ${C.line};padding-top:10px;display:flex;flex-direction:column;gap:7px}
-.ub-erf-h{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.ub-erf-h{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
 .ub-erf-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .ub-erf-row .inp{flex:1;min-width:160px}
-.ub-erf-q{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.ub-erf-q{display:flex;align-items:center;gap:7px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
 .ub-erf-q .inp{flex:0 0 auto;min-width:132px}
 .ub-erf-s{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);padding:4px 0}
 .ub-erf-s span{flex:1;min-width:180px}
@@ -2288,11 +2345,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ub-rk{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.blue};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .ub-rk-main{flex:1;min-width:250px;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-md)}
 .ub-konflikt{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:7px 10px;font-size:var(--fs-xs);font-weight:700}
-.ub-hist{font-size:var(--fs-xs);color:${C.slate};display:flex;flex-direction:column;gap:4px;padding:4px 2px}
+.ub-hist{font-size:var(--fs-xs);color:var(--tx-muted);display:flex;flex-direction:column;gap:4px;padding:4px 2px}
 .ub-hist-i.verworfen{opacity:.7}
 .ub-fall{background:#fff;border:1px solid #E8C9C7;border-left:4px solid ${C.red};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-direction:column;gap:6px}
 .ub-fall-t{font-size:var(--fs-sm)}
-.ub-fall-b{font-size:var(--fs-sm);color:${C.slate};line-height:1.5}
+.ub-fall-b{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.5}
 .ub-fall .btn-ghost{align-self:flex-start}
 [data-theme=dark] .ub-row,[data-theme=dark] .ub-rk,[data-theme=dark] .ub-fall{background:#151B24;border-color:#232C39}
 [data-theme=dark] .ub-chip.rot{background:#2E1717;color:#D98080}
@@ -2312,7 +2369,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs{display:flex;flex-direction:column;gap:12px}
 .kfs-head{position:relative;display:flex;gap:2px;background:#fff;border:1px solid ${C.line};border-radius:16px;padding:10px 8px 14px;box-shadow:var(--sh)}
 .kfs-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;padding:0;color:${C.slate2};font-weight:800}
-.kfs-dot i{font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);background:${C.lineSoft};color:${C.slate};transition:background .2s,color .2s}
+.kfs-dot i{font-style:normal;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);background:${C.lineSoft};color:var(--tx-muted);transition:background .2s,color .2s}
 .kfs-dot span{font-size:var(--fs-3xs);letter-spacing:.4px;text-transform:uppercase}
 .kfs-dot.on i{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;box-shadow:0 3px 10px rgba(176,137,60,.4)}
 .kfs-dot.on{color:${C.prim}}
@@ -2326,21 +2383,21 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-opts.sm2{margin:0}
 .kfs-opt{background:#fff;border:1.5px solid ${C.line};border-radius:13px;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:var(--fs-2xl);transition:border-color .13s,transform .13s}
 .kfs-opt b{font-size:var(--fs-md);color:${C.ink}}
-.kfs-opt span{font-size:var(--fs-xxs);color:${C.slate};text-align:center;line-height:1.35}
+.kfs-opt span{font-size:var(--fs-xxs);color:var(--tx-muted);text-align:center;line-height:1.35}
 .kfs-opt.on{border-color:${C.prim};background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
 .kfs-list{display:flex;flex-direction:column;gap:7px}
 .kfs-schicht{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid ${C.line};border-radius:13px;padding:10px 12px;text-align:left;transition:border-color .13s}
 .kfs-schicht.on{border-color:${C.prim};background:${C.primPale}}
 .kfs-sd{display:flex;flex-direction:column;align-items:center;min-width:46px}
 .kfs-sd b{font-size:var(--fs-md);color:${C.ink}}
-.kfs-sd em{font-style:normal;font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase;font-weight:800}
+.kfs-sd em{font-style:normal;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;font-weight:800}
 .kfs-sm{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .kfs-sm b{font-size:var(--fs-md);color:${C.ink}}
-.kfs-sm span{font-size:var(--fs-xs);color:${C.slate}}
+.kfs-sm span{font-size:var(--fs-xs);color:var(--tx-muted)}
 .kfs-check{color:${C.green};font-weight:900;font-size:var(--fs-xl)}
 .kfs-umweg{border:1.5px dashed ${C.line};border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:7px}
 .kfs-umweg.miss{border-color:${C.amber};background:${C.amberSoft}}
-.kfs-un{font-size:var(--fs-xxs);font-weight:900;color:${C.slate};letter-spacing:.5px;text-transform:uppercase}
+.kfs-un{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
 .kfs-umweg .linkbtn.del,.linkbtn.del{color:${C.red}}
 .kfs-hr{display:flex;flex-direction:column;gap:7px;border-top:1px dashed ${C.line};padding-top:10px;margin-top:4px}
 .kfs-nav{display:flex;gap:10px;align-items:center}
@@ -2350,15 +2407,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-upok{font-size:var(--fs-sm);font-weight:700;color:${C.ink};display:inline-flex;align-items:center;gap:7px;background:${C.lineSoft};border-radius:10px;padding:7px 11px}
 .kfs-recap{display:flex;flex-direction:column;gap:8px;border:1px solid ${C.lineSoft};border-radius:13px;padding:11px 12px;background:${C.skyPale}}
 .kf-row{display:flex;gap:10px;font-size:var(--fs-sm);align-items:baseline}
-.kf-k{font-weight:900;color:${C.slate};white-space:nowrap;font-size:var(--fs-xs)}
+.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}
 .kf-v{color:${C.ink};font-weight:600}
 .kf-route{display:flex;flex-direction:column;gap:3px;padding:4px 0 4px 3px;border-left:2px solid ${C.primSoft};margin-left:4px}
 .kf-route.sm{margin:5px 0 5px 4px}
 .kf-pt{display:flex;gap:8px;font-size:var(--fs-sm);color:${C.ink};align-items:baseline}
 .kf-pt i{font-style:normal;color:${C.prim};font-size:var(--fs-xxs);min-width:12px;text-align:center}
 .kf-pt.ziel i{color:${C.green}}
-.kf-pt.rueck i,.kf-pt.rueck span{color:${C.slate}}
-.kf-pt em{font-style:italic;color:${C.slate};font-size:var(--fs-xs)}
+.kf-pt.rueck i,.kf-pt.rueck span{color:var(--tx-muted)}
+.kf-pt em{font-style:italic;color:var(--tx-muted);font-size:var(--fs-xs)}
 .kf-vorschlag{background:linear-gradient(135deg,${C.primPale},${C.skyPale});border:1px solid ${C.primSoft};border-radius:14px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:3px}
 .kf-vt{font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:${C.primDeep}}
 .kf-vv{font-size:var(--fs-5xl);font-weight:900;color:${C.ink}}
@@ -2376,7 +2433,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-saldo-l{flex:1;display:flex;flex-direction:column;gap:2px;min-width:170px}
 .kf-saldo-v{font-size:var(--fs-3xl);font-weight:900;color:${C.green}}
 .kf-saldo.neg .kf-saldo-v{color:${C.red}}
-.kf-saldo-h{font-size:var(--fs-xs);color:${C.slate};line-height:1.4}
+.kf-saldo-h{font-size:var(--fs-xs);color:var(--tx-muted);line-height:1.4}
 /* Coupure sur salaire (Wortlaut 25.07, 24) : annoncée en ambre tant que la
    paie n'a pas tranché, verte une fois le compte remis à zéro. */
 .kf-abzug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:10px 13px;
@@ -2399,7 +2456,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .off-wartend{margin-left:8px}   /* n°404-suite : ce qui attend un OK, dit a part */
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-sm);background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
-.kf-bew-n{flex:1;color:${C.slate};font-size:var(--fs-xs);min-width:120px}
+.kf-bew-n{flex:1;color:var(--tx-muted);font-size:var(--fs-xs);min-width:120px}
 .kf-bew-d{color:${C.slate2};font-size:var(--fs-xxs)}
 .kf-bew-b.neg{color:${C.red}}
 .kf-bew-b.pos{color:${C.green}}
@@ -2418,8 +2475,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
-.kf-item-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
-.kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body}}
+.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
+.kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
    exactement la mine de la ligne de texte (même police, même couleur, même
    alignement) : ce n'est pas un bouton d'action, c'est un chemin. Seuls le
@@ -2443,7 +2500,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-chip.rot{background:${C.redSoft};color:${C.red}}
 .kf-tuev-weg{color:${C.red}}
 .kf-chip.blau{background:#E7EEF6;color:${C.blue}}
-.kf-chip.grau{background:${C.lineSoft};color:${C.slate}}
+.kf-chip.grau{background:${C.lineSoft};color:var(--tx-muted)}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:var(--fs-sm);color:${C.red};font-weight:700}
 .ln-ok{font-size:var(--fs-xs);font-weight:800;color:${C.green}}
 .linkbtn.warn{color:${C.red}}
@@ -2459,7 +2516,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
    d'une information n'avertit personne. */
 .kf-ocr.warn{color:${C.red};background:${C.redSoft};font-weight:900}
 .btn-prim.kf-beleg-send{width:auto;padding:10px 16px;font-size:var(--fs-md);margin-left:auto}
-.kf-belegok{font-size:var(--fs-sm);color:${C.body}}
+.kf-belegok{font-size:var(--fs-sm);color:var(--tx-body)}
 [data-theme=dark] .kfs-head,[data-theme=dark] .kfs-body,[data-theme=dark] .kf-item,
 [data-theme=dark] .kf-saldo,[data-theme=dark] .kf-bew{background:#151B24;border-color:#232C39}
 [data-theme=dark] .kfs-opt,[data-theme=dark] .kfs-schicht{background:#1B222D;border-color:#2E3947}
@@ -2477,15 +2534,15 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 
 /* ---------- P4 · LN-Management (file ohne LN/RE, Prüfung, Ansprechpartner, Re-Zuordnung, Verlauf) ---------- */
 .wchip.green{background:${C.greenSoft};color:${C.green}}
-.wchip.gold{background:${C.primPale};color:${C.prim}} /* 04.09 : variante nommee, plus d encre en ligne (Kosten-Inventar) */
-.wchip.slate{background:${C.lineSoft};color:${C.slate}}
+.wchip.gold{background:${C.primPale};color:var(--tx-gold)} /* 04.09 : variante nommee, plus d encre en ligne (Kosten-Inventar) */
+.wchip.slate{background:${C.lineSoft};color:var(--tx-muted)}
 .ln-mgmt{display:flex;flex-direction:column;gap:12px}
 .ln-card{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
 .ln-card-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ln-card-tag{font-size:var(--fs-xs);font-weight:800;color:${C.slate2};white-space:nowrap}
 .ln-card-t{font-size:var(--fs-lg)}
-.ln-card-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
-.ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:${C.body}}
+.ln-card-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
+.ln-card-z{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--tx-body)}
 .ln-sakra{font-weight:700;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ln-contact{display:inline-flex;gap:10px;flex-wrap:wrap;margin-left:6px}
 .ln-contact a{font-size:var(--fs-sm)}
@@ -2498,10 +2555,24 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .btn-mini:disabled{opacity:.4;cursor:not-allowed}
 .btn-mini.green{background:${C.green}}
 .btn-mini.red{background:${C.red}}
-.ln-h4{margin:14px 0 6px;font-size:var(--fs-sm);letter-spacing:.5px;color:${C.slate}}
+.ln-h4{margin:14px 0 6px;font-size:var(--fs-sm);letter-spacing:.5px;color:var(--tx-muted)}
 .ln-verlauf{display:flex;flex-direction:column;gap:2px}
 .ln-vrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-md)}
 .seg2.wrap{flex-wrap:wrap}
+/* 30.09.2026 · Wortlaut 270 ① — LES ONGLETS DES LEISTUNGSNACHWEISE TIENNENT
+   SUR UNE LIGNE AU TELEPHONE. La revue premium du 30.09 les a photographies
+   a 375 px sur cinq lignes, avant le moindre contenu. Sous 430 px la rangee
+   defile dans son cadre, comme les filtres des Aufgaben (.aufg-filter), et
+   l ecran ramene l onglet ouvert au milieu (LnManagementView, reiterRef).
+   Le selecteur porte trois classes parce que deux regles plus fortes ou
+   plus tardives l emporteraient sinon : .seg2.wrap juste au-dessus, et
+   .seg2 button{flex:1 1 auto} du bloc telephone. Au bureau, rien ne
+   change : la rangee revient a la ligne comme avant. */
+@media(max-width:430px){
+ .seg2.wrap.ln-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:thin;max-width:100%}
+ .seg2.wrap.ln-reiter>button{flex:none}
+}
 [data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
@@ -2515,7 +2586,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .rg-card.offen{border-left-color:${C.slate2}}
 .rg-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rg-t{font-size:var(--fs-lg);font-weight:800}
-.rg-g{font-size:var(--fs-sm);color:${C.slate};font-style:italic}
+.rg-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
 .rg-vs{background:${C.greenSoft};border:1px solid #BFE0C4;border-radius:11px;padding:9px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:var(--fs-md)}
 .rg-vs b{font-size:var(--fs-lg);color:${C.ink}}
 .rg-vs .rg-num{font-family:var(--jf-mono);font-weight:800}
@@ -2527,9 +2598,9 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 
 /* ---------- P4 · Sakra-Kanal (canal groupe LN-Management ↔ Sakras) ---------- */
 .kanal{display:flex;flex-direction:column;gap:10px}
-.kanal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body}}
+.kanal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 .kanal-mem{display:flex;gap:6px;flex-wrap:wrap}
-.kanal-mem .wchip{background:${C.primPale};color:${C.prim}}
+.kanal-mem .wchip{background:${C.primPale};color:var(--tx-gold)}
 .kanal-thread{background:#fff;border:1px solid ${C.line};border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)}
 .kanal-msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:2px}
 .kanal-b{max-width:80%;border-radius:14px;padding:8px 12px;font-size:var(--fs-md);line-height:1.4;background:${C.lineSoft};align-self:flex-start;border:1px solid ${C.line}}
@@ -2537,7 +2608,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kanal-b.rolle{background:#EEF3FA;border-color:#D8E4F1}
 .kanal-b-h{display:flex;gap:8px;align-items:baseline;margin-bottom:2px}
 .kanal-b-von{font-weight:800;font-size:var(--fs-sm);color:${C.ink}}
-.kanal-b-ts{font-size:var(--fs-xxs);color:${C.slate}}
+.kanal-b-ts{font-size:var(--fs-xxs);color:var(--tx-muted)}
 .kanal-compose{display:flex;gap:8px;align-items:flex-end;border-top:1px dashed ${C.line};padding-top:9px}
 .kanal-compose textarea{flex:1;min-height:42px}
 [data-theme=dark] .kanal-thread{background:#1B222D;border-color:#28323F}
@@ -2563,7 +2634,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 /* ---------- P6 · Schwarzes Brett (Anschläge) ---------- */
 .an-form{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid ${C.line};border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--sh)}
 .an-form-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
-.an-lbl{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-xs);font-weight:800;color:${C.body}}
+.an-lbl{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-body)}
 .an-lbl .inp{min-width:150px}
 .an-liste{display:flex;flex-direction:column;gap:10px}
 .an-item{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--sh)}
@@ -2617,7 +2688,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
    ainsi dans le Verlauf — jamais rouge depuis. Une seule règle répare les
    deux écrans, et toutes les cellules qui la porteront plus tard. */
 td.red,td.red b{color:${C.red}}
-.kf-zahl>span{font-size:var(--fs-xs);font-weight:700;color:${C.slate};
+.kf-zahl>span{font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);
   letter-spacing:.2px;line-height:1.35}
 .kf-lt-betraege{display:flex;gap:10px;flex-wrap:wrap}
 .kf-lt-b{flex:1;min-width:150px;display:flex;flex-direction:column;gap:3px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px 12px;background:${C.skyPale}}
@@ -2634,7 +2705,7 @@ td.red,td.red b{color:${C.red}}
 .kf-pruef-box{display:flex;flex-direction:column;gap:2px;border:1px solid ${C.line};border-radius:11px;padding:8px 14px;background:#fff}
 .kf-pruef-box b{font-size:var(--fs-2xl);color:${C.ink}}
 .kf-pruef-box.ocr b{color:${C.blue}}
-.kf-pruef-mitte{font-size:var(--fs-xl);font-weight:900;color:${C.slate}}
+.kf-pruef-mitte{font-size:var(--fs-xl);font-weight:900;color:var(--tx-muted)}
 .kf-pruef-vs.weicht .kf-pruef-box{border-color:${C.red};background:${C.redSoft}}
 .kf-pruef-vs.weicht .kf-pruef-mitte{color:${C.red}}
 .kf-pruef-abw{font-size:var(--fs-xs);font-weight:900;color:${C.red};background:${C.redSoft};border-radius:9px;padding:5px 9px}
@@ -2642,7 +2713,7 @@ td.red,td.red b{color:${C.red}}
 .kf-txchat-b{display:flex;flex-direction:column;gap:6px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px;background:${C.skyPale}}
 .kf-txmsg{display:flex;flex-direction:column;gap:1px;background:#fff;border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px;max-width:88%}
 .kf-txmsg.ma{align-self:flex-end;background:${C.primPale};border-color:${C.primSoft}}
-.kf-txmsg-w{font-size:var(--fs-xxs);font-weight:900;color:${C.slate};text-transform:uppercase;letter-spacing:.3px}
+.kf-txmsg-w{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);text-transform:uppercase;letter-spacing:.3px}
 .kf-txmsg-t{font-size:var(--fs-sm);color:${C.ink}}
 .kf-txmsg-d{font-size:var(--fs-xxs);color:${C.slate2}}
 .kf-saldozeile{display:flex;align-items:center;gap:11px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:9px 13px;margin-bottom:7px;box-shadow:var(--sh)}
@@ -2667,22 +2738,22 @@ td.red,td.red b{color:${C.red}}
    ligne s'empile en une seule colonne. */
 .ki-tabelle{background:${C.card};border:1px solid ${C.line};border-radius:12px;box-shadow:var(--sh);overflow:hidden}
 .ki-kopf,.ki-zeile{display:grid;grid-template-columns:minmax(160px,1.3fr) minmax(176px,1.2fr) auto minmax(128px,.9fr) minmax(96px,auto);gap:12px;align-items:center;padding:10px 14px}
-.ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:${C.slate};background:${C.lineSoft};border-bottom:1px solid ${C.line}}
+.ki-kopf{font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted);background:${C.lineSoft};border-bottom:1px solid ${C.line}}
 .ki-kopf>span:nth-child(4),.ki-kopf>span:nth-child(5){text-align:right}
 .ki-zeile{border-top:1px solid ${C.line}}
 .ki-zeile:first-of-type{border-top:none}
 .ki-kat{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ki-kat b{font-size:var(--fs-md);font-weight:600;line-height:1.35;color:${C.ink}}
-.ki-kat-sub{font-size:var(--fs-sm);font-weight:400;font-style:normal;font-variant-numeric:tabular-nums;color:${C.slate}}
+.ki-kat-sub{font-size:var(--fs-sm);font-weight:400;font-style:normal;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
 .ki-wahl{width:100%;max-width:100%;min-height:44px;height:44px;padding:11px 12px;border-radius:11px;font-size:var(--fs-sm)}
 .ki-wahl-z{min-width:0}
 .ki-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ki-status .wchip{display:inline-flex;align-items:center;min-height:24px;font-size:var(--fs-xs);font-weight:600;text-transform:none;border:none}
-button.ki-reset{background:${C.lineSoft};color:${C.prim}}
+button.ki-reset{background:${C.lineSoft};color:var(--tx-gold)}
 button.ki-reset:disabled{opacity:.45;cursor:default}
-.ki-wirkt{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;text-align:right;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:${C.slate}}
+.ki-wirkt{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;min-width:0;text-align:right;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--tx-muted)}
 .ki-wirkt-ic{color:${C.ink}}
-.ki-wirkt-t{color:${C.slate}}
+.ki-wirkt-t{color:var(--tx-muted)}
 .ki-betrag{display:flex;justify-content:flex-end;min-width:0;text-align:right;font-size:var(--fs-md);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:${C.ink}}
 .ki-summe{font-variant-numeric:tabular-nums}
 @media(max-width:820px){
@@ -2690,7 +2761,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .ki-zeile{grid-template-columns:1fr auto;gap:8px;padding:12px 14px}
   .ki-kat{grid-column:1/-1}
   .ki-wahl,.ki-wahl-z,.ki-status{grid-column:1/-1}
-  .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:${C.slate}}
+  .ki-zeile>[data-lbl]:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted)}
   .ki-wahl-z:before{display:block;margin-bottom:4px}
   .ki-wirkt{justify-content:flex-start;gap:8px;text-align:left}
   .ki-betrag{justify-content:flex-end}
@@ -2712,7 +2783,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .wchip.gold{background:#26221A;color:#D4BC85}
 .kf-saldozeile-n{flex:1;min-width:140px}
 .kf-saldozeile .kf-bew-b{font-size:var(--fs-lg)}
-.kf-frei-tgl{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;color:${C.slate};border:1.5px solid ${C.line};border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .13s,color .13s}
+.kf-frei-tgl{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);border:1.5px solid ${C.line};border-radius:999px;padding:5px 11px;cursor:pointer;transition:border-color .13s,color .13s}
 .kf-frei-tgl.on{border-color:${C.green};color:${C.green};background:${C.greenSoft}}
 .kf-saldozeile-verlauf{flex-basis:100%;display:flex;flex-direction:column;gap:5px}
 [data-theme=dark] .kf-lt-b,[data-theme=dark] .kf-txchat-b{background:#1B222D;border-color:#28323F}
@@ -2736,14 +2807,18 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fp-form .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .fp-form .lbl:last-child{grid-column:1/-1}
 .fp-typ{display:flex;gap:8px;margin-top:4px}
-.fp-typ .btn-ghost.fp-typ-on{border-color:${C.prim};color:${C.prim};background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
+.fp-typ .btn-ghost.fp-typ-on{border-color:${C.prim};color:var(--tx-gold);background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
 .fp-hist{display:flex;flex-direction:column;gap:5px;border-top:1px dashed ${C.line};padding-top:8px}
-.fp-hist-z{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.body};background:${C.skyPale};border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px}
+.fp-hist-z{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body);background:${C.skyPale};border:1px solid ${C.lineSoft};border-radius:10px;padding:6px 10px}
 .fp-hist-z b{color:${C.ink}}
-.fp-hist-z span{color:${C.slate}}
+.fp-hist-z span{color:var(--tx-muted)}
 [data-theme=dark] .fp-hist-z{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .fp-hist-z b{color:#D8DFE9}
-[data-theme=dark] .fp-typ .btn-ghost.fp-typ-on{background:#26221A}
+/* 29.09.2026 — cette regle sombre ne posait QUE le fond : la couleur
+   restait celle du theme clair. Tant que c etait l or de la marque, cela
+   passait de justesse ; maintenant que le clair porte l or LISIBLE SUR
+   CREME, le sombre doit dire le sien (meme valeur que .wchip.gold). */
+[data-theme=dark] .fp-typ .btn-ghost.fp-typ-on{background:#26221A;color:${C.primSoft}}
 
 /* ---------- P5 : profil Verwaltung (Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch) ---------- */
 .vw-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
@@ -2755,15 +2830,15 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .kf-per-nav{display:inline-flex;align-items:center;gap:7px}
 .kf-per-nav .btn-ghost.sm{min-width:32px;justify-content:center;font-weight:900}
 .kf-per-lbl{font-size:var(--fs-sm);color:${C.ink};min-width:110px;text-align:center}
-.kf-recap-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-sm);color:${C.slate};margin-bottom:9px}
+.kf-recap-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-muted);margin-bottom:9px}
 .kf-recap-sum b{color:${C.ink}}
 .kf-recap-sum .rot,.kf-recap-sum .rot b{color:${C.red}}
 .kf-recap{display:flex;flex-direction:column;gap:6px}
 .kf-recap-z{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid ${C.line};border-radius:12px;padding:8px 12px;box-shadow:var(--sh)}
-.kf-recap-d{font-size:var(--fs-xs);font-weight:900;color:${C.slate};min-width:86px}
+.kf-recap-d{font-size:var(--fs-xs);font-weight:900;color:var(--tx-muted);min-width:86px}
 .kf-recap-n{font-size:var(--fs-md);color:${C.ink};min-width:130px}
-.kf-recap-b{flex:1;min-width:120px;font-size:var(--fs-sm);color:${C.slate}}
-.kf-recap-u{font-size:var(--fs-xs);font-weight:800;color:${C.slate}}
+.kf-recap-b{flex:1;min-width:120px;font-size:var(--fs-sm);color:var(--tx-muted)}
+.kf-recap-u{font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted)}
 .kf-recap-c{display:inline-flex;gap:5px;flex-wrap:wrap}
 .kf-ber-z{cursor:pointer}
 .kf-ber-z:hover td{background:${C.skyPale}}
@@ -2778,23 +2853,23 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
 .td-seg{display:inline-flex;border:1px solid ${C.line};border-radius:10px;overflow:hidden}
-.td-seg button{background:#fff;border:none;padding:6px 12px;font-size:var(--fs-sm);font-weight:700;color:${C.slate};cursor:pointer}
+.td-seg button{background:#fff;border:none;padding:6px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);cursor:pointer}
 .td-seg button.on{background:${C.prim};color:#221A08}
 .td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
 .td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
-.td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:${C.body}}
+.td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:var(--tx-body)}
 .td-cal-grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .td-cal-wd{text-align:center;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.4px;color:${C.slate2};padding:6px 0;background:${C.shell};text-transform:uppercase}
 .td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .td-cal-d:hover{background:${C.shell}}
-.td-cal-d.aus{background:#FAFAF8;color:${C.slate2}}
+.td-cal-d.aus{background:#FAFAF8;color:var(--tx-muted)}
 .td-cal-d.aus .td-cal-n{color:${C.slate2};opacity:.6}
 .td-cal-d.heute{outline:2px solid ${C.prim};outline-offset:-2px}
 .td-cal-d.sel{background:#E7EEF6}
 .td-cal-d.hat{border-left:3px solid ${C.blue}}
 .td-cal-d.krit{border-left:3px solid ${C.amber}}
 .td-cal-d.ueber{border-left:3px solid ${C.red}}
-.td-cal-n{font-size:var(--fs-sm);font-weight:700;color:${C.body}}
+.td-cal-n{font-size:var(--fs-sm);font-weight:700;color:var(--tx-body)}
 .td-cal-b{align-self:flex-end;margin-top:auto;font-size:var(--fs-xxs);font-weight:900;background:${C.prim};color:#221A08;border-radius:999px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .td-org{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#E7EEF6;border-radius:10px;padding:8px 10px;margin-top:2px}
 .td-org .inp{width:auto;flex:0 0 auto}
@@ -2806,17 +2881,17 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-karte-caret{flex:0 0 auto;color:${C.slate2};font-size:var(--fs-md);line-height:1;padding-left:2px}
 .td-detail{margin-top:var(--sp-2);border-top:1px solid ${C.lineSoft};padding-top:var(--sp-2);display:flex;flex-direction:column;gap:var(--sp-2)}
 .td-detail-dl{display:grid;grid-template-columns:max-content 1fr;gap:3px var(--sp-3);margin:0;font-size:var(--fs-sm)}
-.td-detail-dl dt{color:${C.slate};font-size:var(--fs-xs);font-weight:800;padding-top:1px}
-.td-detail-dl dd{margin:0;color:${C.body};min-width:0;overflow-wrap:break-word}
+.td-detail-dl dt{color:var(--tx-muted);font-size:var(--fs-xs);font-weight:800;padding-top:1px}
+.td-detail-dl dd{margin:0;color:var(--tx-body);min-width:0;overflow-wrap:break-word}
 .td-detail-text{white-space:pre-wrap}
-.td-detail-sub ul{margin:3px 0 0;padding-left:18px;font-size:var(--fs-sm);color:${C.body}}
+.td-detail-sub ul{margin:3px 0 0;padding-left:18px;font-size:var(--fs-sm);color:var(--tx-body)}
 .td-detail-sub li{margin:2px 0}
 @media(max-width:620px){.td-detail-dl{grid-template-columns:1fr}.td-detail-dl dd{margin-bottom:var(--sp-1)}}
 [data-theme=dark] .td-detail{border-top-color:#2A3442}
 [data-theme=dark] .td-detail-dl dt{color:#9AA6B4}
 [data-theme=dark] .td-detail-dl dd,[data-theme=dark] .td-detail-sub ul{color:#E4EAF2}
 .td-thread{margin-top:6px;border-top:1px dashed ${C.line};padding-top:7px;display:flex;flex-direction:column;gap:5px}
-.td-msg{font-size:var(--fs-sm);color:${C.body}}
+.td-msg{font-size:var(--fs-sm);color:var(--tx-body)}
 .td-msg-in{display:flex;gap:7px}
 .td-msg-in .inp{flex:1}
 [data-theme=dark] .td-cal,[data-theme=dark] .td-seg button,[data-theme=dark] .td-cal-d{background:#151B24;border-color:#232C39;color:#D8DFE9}
@@ -2839,7 +2914,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 
 /* ---- P5 : Sonstige Anträge (Tausch/Vorschuss) & Check-in ---- */
 .sa-typ{display:inline-flex;gap:8px;margin-bottom:10px}
-.sa-typ button{background:#fff;border:1px solid ${C.line};border-radius:10px;padding:7px 13px;font-size:var(--fs-sm);font-weight:700;color:${C.slate};cursor:pointer}
+.sa-typ button{background:#fff;border:1px solid ${C.line};border-radius:10px;padding:7px 13px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);cursor:pointer}
 .sa-typ button.on{background:${C.prim};color:#221A08;border-color:${C.prim}}
 .checkin-btn{background:${C.green};color:#fff;border:none;border-radius:12px;padding:12px 16px;font-size:var(--fs-lg);font-weight:800;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;justify-content:center}
 .checkin-btn:disabled{opacity:.6;cursor:default}
@@ -2850,7 +2925,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .dg-gesamt{display:flex;align-items:center;gap:14px;border:1.5px solid ${C.line};border-radius:14px;padding:14px 16px}
 .dg-gesamt-ic{font-size:var(--fs-5xl);line-height:1}
 .dg-gesamt-t{font-size:var(--fs-xl);font-weight:900}
-.dg-gesamt-s{font-size:var(--fs-sm);color:${C.slate};margin-top:2px;font-weight:600}
+.dg-gesamt-s{font-size:var(--fs-sm);color:var(--tx-muted);margin-top:2px;font-weight:600}
 .dg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
 .dg-card{background:#fff;border:1.5px solid ${C.line};border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh)}
 .dg-card-top{display:flex;align-items:center;gap:9px;padding:11px 14px}
@@ -2859,20 +2934,20 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .dg-ampel{font-size:var(--fs-sm);font-weight:800}
 .dg-card-b{padding:13px 15px}
 .dg-card-v{font-size:var(--fs-3xl);font-weight:900;margin-bottom:6px}
-.dg-card-h{font-size:var(--fs-sm);color:${C.slate};line-height:1.5;margin-bottom:8px}
+.dg-card-h{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.5;margin-bottom:8px}
 .dg-kv{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-sm);padding:4px 0;border-top:1px solid ${C.lineSoft}}
-.dg-kv span{color:${C.slate}}.dg-kv b{font-variant-numeric:tabular-nums}
+.dg-kv span{color:var(--tx-muted)}.dg-kv b{font-variant-numeric:tabular-nums}
 .dg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .dg-mini{background:${C.paper};border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:10px;padding:11px 12px}
 .dg-mini-v{font-size:var(--fs-3xl);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.dg-mini-l{font-size:var(--fs-xs);color:${C.slate};font-weight:700;margin-top:5px;line-height:1.3}
+.dg-mini-l{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:700;margin-top:5px;line-height:1.3}
 .dg-err{display:flex;gap:11px;align-items:flex-start;padding:10px;border:1px solid ${C.line};border-radius:11px;margin-bottom:8px;background:${C.redSoft}}
 .dg-err-ic{font-size:var(--fs-xl);line-height:1.4}
 .dg-err-b{flex:1;min-width:0}
 .dg-err-m{font-size:var(--fs-md);font-weight:700;color:${C.ink};word-break:break-word}
 .dg-err-meta{font-size:var(--fs-xs);margin-top:3px}
 .dg-kats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.dg-kat{background:${C.lineSoft};border-radius:20px;padding:5px 12px;font-size:var(--fs-sm);color:${C.body}}
+.dg-kat{background:${C.lineSoft};border-radius:20px;padding:5px 12px;font-size:var(--fs-sm);color:var(--tx-body)}
 [data-theme=dark] .dg-card{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .dg-mini{background:#151B24;border-color:#28323F}
 [data-theme=dark] .dg-err{background:#2E1616;border-color:#5A2A2A}
@@ -2893,7 +2968,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .btn.ok{background:linear-gradient(180deg,${C.primSoft},${C.prim});border-color:transparent;color:#221A08;box-shadow:0 4px 12px rgba(194,154,75,.28)}
 .stk .btn.ok:hover{transform:translateY(-1px)}
 .stk .btn.warn{border-color:${C.amber};color:${C.amber};background:${C.amberSoft}}
-.stk .btn.ghost{background:transparent;border-color:${C.line};color:${C.slate}}
+.stk .btn.ghost{background:transparent;border-color:${C.line};color:var(--tx-muted)}
 .stk .st-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;align-items:center}
 .stk .st-actions .inp{width:auto;min-width:180px;flex:0 1 220px}
 /* PeriodSwitch */
@@ -2904,7 +2979,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-nav button{border:1.5px solid ${C.line};background:#fff;color:${C.ink};width:44px;height:44px;border-radius:10px;font-weight:900;font-size:var(--fs-xl)}
 .stk .st-nav button:hover{border-color:${C.prim};color:${C.prim}}
 .stk .st-nav .st-heute{width:auto;padding:0 12px;font-size:var(--fs-sm)}
-.stk .st-sortl{font-size:var(--fs-xs);color:${C.slate};font-weight:700;display:flex;flex-direction:column;gap:3px}
+.stk .st-sortl{font-size:var(--fs-xs);color:var(--tx-muted);font-weight:700;display:flex;flex-direction:column;gap:3px}
 .stk .st-sortl .inp{padding:7px 9px;font-size:var(--fs-sm)}
 /* Bandeau Pauschal-Umlage (traçabilité) */
 .stk .st-pausch{background:${C.lilacSoft};border:1px solid #DED2EC;border-left:4px solid ${C.lilac};border-radius:11px;padding:10px 13px;font-size:var(--fs-sm);line-height:1.55;color:${C.ink2};margin-bottom:12px}
@@ -2916,7 +2991,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .stk .st-warnhint{background:${C.amberSoft};color:${C.amber};font-weight:600}
 /* Formulaire eigene Kosten */
 .stk .st-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;margin-top:10px}
-.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.stk .st-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted)}
 .stk .st-form .btn{align-self:end;height:42px}
 /* Verdict Defizit-Analyse */
 .stk .st-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:var(--fs-md);margin-bottom:14px}
@@ -2925,7 +3000,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* n°87 : l'incomplet n'est ni vert ni rouge — il ATTEND. Le neutre est un
    verdict, pas une absence de verdict. */
 .stk .st-verdict.warn{background:${C.lineSoft};border:1px solid ${C.line};color:${C.ink}}
-.stk .st-verdict .st-basis{margin-left:auto;font-size:var(--fs-xs);color:${C.slate};font-weight:700}
+.stk .st-verdict .st-basis{margin-left:auto;font-size:var(--fs-xs);color:var(--tx-muted);font-weight:700}
 .stk table.tbl tbody tr.st-neg td{background:${C.redSoft}}
 [data-theme=dark] .stk .btn{background:#151B24;border-color:#28323F;color:#E6ECF3}
 [data-theme=dark] .stk .btn.ghost{background:transparent;color:#93A0AF}
@@ -3063,7 +3138,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .prog-card{background:${C.paper};border:1px solid ${C.line};border-radius:14px;padding:12px 14px;
   display:flex;flex-direction:column;gap:5px}
 .prog-card.hi{border-color:${C.prim};box-shadow:inset 0 0 0 1px ${C.prim}22}
-.prog-k{font-size:var(--fs-xs);letter-spacing:.4px;text-transform:uppercase;color:${C.body};font-weight:700}
+.prog-k{font-size:var(--fs-xs);letter-spacing:.4px;text-transform:uppercase;color:var(--tx-body);font-weight:700}
 .prog-v{font-size:var(--fs-3xl);font-weight:800;color:${C.ink};font-variant-numeric:tabular-nums}
 .prog-card.hi .prog-v{color:${C.prim}}
 @media(max-width:520px){.prog-v{font-size:var(--fs-2xl)}}
@@ -3413,18 +3488,18 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .ma-mat-card{padding:14px;border:1px solid #E7D5B2;border-radius:17px;background:linear-gradient(180deg,#FFFDF8,#FFF9EE);box-shadow:0 8px 22px rgba(44,35,20,.07)}
 .ma-mat-card-top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
 .ma-mat-card-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:#F2E7CC;font-size:var(--fs-3xl)}
-.ma-mat-card-top b{display:block;font-size:var(--fs-lg);line-height:1.25}.ma-mat-card-top small{display:block;margin-top:2px;color:${C.muted};font-size:var(--fs-xxs)}
+.ma-mat-card-top b{display:block;font-size:var(--fs-lg);line-height:1.25}.ma-mat-card-top small{display:block;margin-top:2px;color:var(--tx-muted);font-size:var(--fs-xxs)}
 .ma-mat-qty{display:flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 9px;border-radius:13px;background:#0C1826;color:#fff;font-size:var(--fs-2xl);font-variant-numeric:tabular-nums}
-.ma-mat-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ma-mat-meta span{padding:5px 8px;border-radius:999px;background:#F5F1E8;color:${C.slate};font-size:var(--fs-xxs);font-weight:700}
+.ma-mat-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.ma-mat-meta span{padding:5px 8px;border-radius:999px;background:#F5F1E8;color:var(--tx-muted);font-size:var(--fs-xxs);font-weight:700}
 .ma-mat-qr-preview{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px;padding:10px;border:1px dashed #C9A85E;border-radius:14px;background:#fff;color:${C.ink};cursor:pointer;text-align:left}
-.ma-mat-qr-preview>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}.ma-mat-qr-preview>span:last-child b{font-size:var(--fs-sm)}.ma-mat-qr-preview>span:last-child small{font-size:var(--fs-xxs);color:${C.muted};line-height:1.3}
+.ma-mat-qr-preview>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}.ma-mat-qr-preview>span:last-child b{font-size:var(--fs-sm)}.ma-mat-qr-preview>span:last-child small{font-size:var(--fs-xxs);color:var(--tx-muted);line-height:1.3}
 .ma-mat-return{width:100%;min-height:42px;border:0;border-radius:12px;background:#0C1826;color:#fff;font-weight:800;cursor:pointer}
 .ma-mat-empty{display:flex;align-items:center;gap:12px;margin-top:12px;padding:16px;border-radius:16px;background:#EFF8F1;border:1px solid #CDE7D2;color:#275C34}
 .ma-mat-empty>span{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#3E7A4C;color:#fff;font-size:var(--fs-3xl)}
 .ma-mat-empty b,.ma-mat-empty small{display:block}.ma-mat-empty small{margin-top:2px;color:#52745A;font-size:var(--fs-xs)}
 .ma-mat-history{display:grid;gap:7px}.ma-mat-history-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(110px,auto) auto;gap:10px;align-items:center;padding:10px;border:1px solid ${C.line};border-radius:13px;background:#fff}
 .ma-mat-history-row>span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;font-weight:900}.ma-mat-history-row>span.raus{background:#FFF0D9;color:#9B5C12}.ma-mat-history-row>span.rein{background:#EAF6ED;color:#2D693C}
-.ma-mat-history-row b,.ma-mat-history-row small{display:block}.ma-mat-history-row b{font-size:var(--fs-sm)}.ma-mat-history-row small{margin-top:2px;color:${C.muted};font-size:var(--fs-xxs)}
+.ma-mat-history-row b,.ma-mat-history-row small{display:block}.ma-mat-history-row b{font-size:var(--fs-sm)}.ma-mat-history-row small{margin-top:2px;color:var(--tx-muted);font-size:var(--fs-xxs)}
 .ma-mat-history-value{text-align:right}.ma-mat-history-value strong{display:block;font-size:var(--fs-xl);font-variant-numeric:tabular-nums}
 /* n°160 : la marque d'une rectification, sur le jour qu'elle vise. Discrète,
    mais pas décorative — elle porte son motif dans son title. */
@@ -3445,14 +3520,14 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .ma-mat-meta span{background:#222A35}.ma-mat-return{transition:transform .13s,background .13s}.ma-mat-return:hover{background:#17314A;transform:translateY(-1px)}
 [data-theme=dark] .ma-mat-history-row{background:#151B24;border-color:#293340}
 [data-theme=dark] .ma-mat-qr-preview{background:#111822;border-color:#8E7135;color:#E7EDF5}
-.antr-separated button{position:relative;min-height:94px}.antr-separated button small{font-size:var(--fs-3xs);color:${C.muted};font-weight:650}
+.antr-separated button{position:relative;min-height:94px}.antr-separated button small{font-size:var(--fs-3xs);color:var(--tx-muted);font-weight:650}
 .antr-separated .antr-tausch{border-color:#B8D5F0;background:linear-gradient(180deg,#F8FCFF,#EDF6FF)}
 .antr-separated .antr-vorschuss{border-color:#E8D19B;background:linear-gradient(180deg,#FFFDF7,#FFF6DE)}
 .antr-separated .antr-checkin{border-color:#BFDCC5;background:linear-gradient(180deg,#FAFFFB,#ECF8EF)}
 .antrag-dispo-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.antrag-dispo-split>.sec:last-child{grid-column:1/-1}
 .antrag-einzeln.tausch{border-top:3px solid #4385B9}.antrag-einzeln.vorschuss{border-top:3px solid #B0893C}
 .antrag-einzeln-hint{margin-bottom:12px;padding:9px 11px;border-radius:10px;background:#F5F7FA}
-.antrag-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}.antrag-archiv summary{cursor:pointer;color:${C.slate};font-size:var(--fs-sm);font-weight:800}.antrag-archiv .kf-liste{margin-top:9px}
+.antrag-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}.antrag-archiv summary{cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800}.antrag-archiv .kf-liste{margin-top:9px}
 [data-theme=dark] .antr-separated .antr-tausch,[data-theme=dark] .antr-separated .antr-vorschuss,[data-theme=dark] .antr-separated .antr-checkin{background:#171D26}
 [data-theme=dark] .antrag-einzeln-hint{background:#202833}
 @media(max-width:600px){
@@ -3504,7 +3579,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---- Onglets du suivi (segments) : pilules raffinées, actif or ---- */
 .mat-verf .seg2{background:transparent;gap:6px;padding:0;border:none;box-shadow:none}
 .mat-verf .seg2 button{border:1px solid ${C.line};background:#fff;border-radius:999px;padding:8px 14px;
-  font-size:var(--fs-xs);font-weight:800;letter-spacing:.02em;color:${C.body};box-shadow:0 1px 2px rgba(26,39,56,.05);
+  font-size:var(--fs-xs);font-weight:800;letter-spacing:.02em;color:var(--tx-body);box-shadow:0 1px 2px rgba(26,39,56,.05);
   transition:border-color .15s,box-shadow .15s,transform .13s,background .15s}
 .mat-verf .seg2 button:hover{border-color:#D4BC85;transform:translateY(-1px)}
 .mat-verf .seg2 button.on{background:linear-gradient(135deg,#B0893C,#D2B66E);border-color:#B0893C;color:#171207;
@@ -3532,14 +3607,14 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    Le journal des mouvements (.mv-journal) : une ligne annulee se lit comme annulee — bande rouge, article barre,
    texte en retrait — et son jeton vit dans la colonne AKTION, la ou l oeil lit le geste ; la colonne Dokumentation
    s ordonne en trois lignes (etat et notiz / auteur / jetons) au lieu d une seule ligne qui court. */
-.mv-journal tr.storniert td{color:${C.slate}}
+.mv-journal tr.storniert td{color:var(--tx-muted)}
 .mv-journal tr.storniert td.b{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:${C.red}}
 .mv-journal tr.storniert td:first-child{box-shadow:inset 4px 0 0 ${C.red}}
 .mv-journal tr.fehlgeschlagen td:first-child{box-shadow:inset 4px 0 0 ${C.amber}}
 .mv-journal .mv-storno{margin-left:6px;font-size:var(--fs-xs);padding:3px 9px;background:${C.red};color:#fff;vertical-align:middle;white-space:nowrap}
 .mv-journal .mv-fehl{margin-left:6px;font-size:var(--fs-xs);padding:3px 9px;vertical-align:middle;white-space:nowrap}
 .mv-journal .mv-doku{display:flex;flex-direction:column;gap:3px;min-width:0}
-.mv-journal .mv-doku-meta{color:${C.slate};font-size:var(--fs-xs)}
+.mv-journal .mv-doku-meta{color:var(--tx-muted);font-size:var(--fs-xs)}
 .mv-journal .mv-doku-chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .mv-journal .mv-doku-chips:empty{display:none}
 .mv-journal .mv-doku-chips .wchip{margin-left:0!important}
@@ -3603,7 +3678,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .chat-anhang{display:block;border:none;background:none;padding:0;margin:0 0 6px;cursor:zoom-in;max-width:100%}
 .chat-anhang img{display:block;max-width:min(240px,100%);max-height:180px;border-radius:12px;border:1px solid rgba(0,0,0,.08);object-fit:cover}
 .bub.me .chat-anhang img{border-color:rgba(26,39,56,.18)}
-.chat-anhang-chip{display:flex;align-items:center;gap:6px;margin:6px 2px 0;padding:6px 10px;border:1px dashed ${C.line};border-radius:10px;font-size:var(--fs-sm);color:${C.body};max-width:100%}
+.chat-anhang-chip{display:flex;align-items:center;gap:6px;margin:6px 2px 0;padding:6px 10px;border:1px dashed ${C.line};border-radius:10px;font-size:var(--fs-sm);color:var(--tx-body);max-width:100%}
 .chat-anhang-chip .linkbtn{font-size:var(--fs-xl);line-height:1}
 [data-theme=dark] .chat-anhang-chip{border-color:#3A4656;color:#C7D0DB}
 .mat-pruef-label{padding:8px 10px;border-radius:10px;background:#FFF3D6;color:#7A4B00;font-size:var(--fs-xs);font-weight:850}
@@ -3645,8 +3720,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    Rouges de la palette, ombre du socle ; la version sombre suit dessous. */
 .mat-engpass{margin:0 0 14px;padding:15px;border:1px solid ${C.line};border-radius:16px;background:${C.redSoft};box-shadow:var(--sh-2)}
 .mat-engpass-h{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}.mat-engpass-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:${C.red};color:#fff;box-shadow:var(--sh-2)}
-.mat-engpass-h b{display:block;color:${C.red}}.mat-engpass-h small{display:block;margin-top:2px;color:${C.slate}}.mat-engpass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
-.mat-engpass-card{padding:10px 11px;border:1px solid ${C.line};border-radius:12px;background:${C.card}}.mat-engpass-card b{display:block}.mat-engpass-card span{font-size:var(--fs-xs);color:${C.slate}}
+.mat-engpass-h b{display:block;color:${C.red}}.mat-engpass-h small{display:block;margin-top:2px;color:var(--tx-muted)}.mat-engpass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.mat-engpass-card{padding:10px 11px;border:1px solid ${C.line};border-radius:12px;background:${C.card}}.mat-engpass-card b{display:block}.mat-engpass-card span{font-size:var(--fs-xs);color:var(--tx-muted)}
 .mat-qr-settings{margin:10px 0 14px;padding:13px;border:1px solid rgba(194,154,75,.25);border-radius:15px;background:linear-gradient(145deg,#FFFCF5,#F8F3E8)}.mat-qr-switches{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.mat-qr-switch{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(19,26,38,.10);border-radius:999px;background:#fff;font-size:var(--fs-xs);font-weight:750;cursor:pointer}.mat-qr-switch.on{border-color:#C29A4B;background:#F4E8CB;color:#6E5421}
 .mat-audit-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.mat-admin-danger{padding:11px;border:1px solid #F0C9C4;border-radius:13px;background:#FFF8F7}
 @media(max-width:600px){.mat-engpass-grid{grid-template-columns:1fr}.mat-qr-switch{flex:1 1 145px}.tabbar{bottom:0}}
@@ -3656,9 +3731,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* 06.09 (03 h 05) — WILFRID : « a Vorschlag il faut retravailler les textes ». Les faits en grille, la phrase dessous. */
 .mat-vorschlag-card .mv-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 14px;margin:2px 0 0}
 .mat-vorschlag-card .mv-fakt{min-width:0}
-.mat-vorschlag-card .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
+.mat-vorschlag-card .mv-fakt dt{font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase}
 .mat-vorschlag-card .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};overflow-wrap:break-word;font-variant-numeric:tabular-nums}
-.mat-vorschlag-card .mv-detail{font-size:var(--fs-sm);color:${C.body};margin-top:2px;font-style:normal}
+.mat-vorschlag-card .mv-detail{font-size:var(--fs-sm);color:var(--tx-body);margin-top:2px;font-style:normal}
 [data-theme=dark] .mat-vorschlag-card .mv-fakt dd{color:#E4EAF2}
 [data-theme=dark] .mat-vorschlag-card .mv-fakt dt{color:#9AA6B4}
 .mat-vorschlag-card>*{min-width:0;max-width:100%}.mat-vorschlag-card .kf-item-g{overflow-wrap:break-word}
@@ -3876,7 +3951,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .abw-pille{display:inline-block;font-weight:800;font-size:var(--fs-xs);padding:3px 10px;border-radius:999px;letter-spacing:.3px}
 .abw-pille.aktiv{background:${C.redSoft};color:${C.red}}
 .abw-pille.kommend{background:${C.amberSoft};color:${C.amber}}
-.abw-pille.vorbei{background:${C.lineSoft};color:${C.slate}}
+.abw-pille.vorbei{background:${C.lineSoft};color:var(--tx-muted)}
 [data-theme=dark] .abw-pille.aktiv{background:rgba(162,51,47,.22);color:#F0A9A5}
 [data-theme=dark] .abw-pille.kommend{background:rgba(176,106,34,.2);color:#EFC08A}
 [data-theme=dark] .abw-pille.vorbei{background:#1B222D;color:#93A0AF}
@@ -3887,13 +3962,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .abw-alle-da{background:${C.greenSoft};color:${C.green};font-weight:800;font-size:var(--fs-sm);padding:5px 11px;border-radius:999px}
 [data-theme=dark] .abw-chip{background:rgba(162,51,47,.18);color:#F0A9A5;border-color:rgba(162,51,47,.35)}
 [data-theme=dark] .abw-alle-da{background:rgba(62,122,76,.2);color:#9ED0AA}
-.abw-quelle{font-size:var(--fs-sm);color:${C.slate}}
+.abw-quelle{font-size:var(--fs-sm);color:var(--tx-muted)}
 /* -- L'interrupteur du header. Il etait ecrit BLANC SUR NAVY — et le
    commentaire le disait. Le jour ou les en-tetes de section sont passes du
    bloc navy au blanc editorial, .sec-t et .sec-n ont ete recolores, celui-ci
    non : blanc sur blanc, invisible, sans la moindre erreur nulle part.
    Il suit maintenant la couleur du titre a cote duquel il vit. -- */
-.abw-tgl{display:inline-flex;align-items:center;gap:7px;color:${C.slate};font-size:var(--fs-sm);font-weight:700;
+.abw-tgl{display:inline-flex;align-items:center;gap:7px;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:700;
   padding:6px 14px;cursor:pointer;white-space:nowrap}
 [data-theme=dark] .abw-tgl{color:#B8C2CF}
 .abw-tgl input{width:16px;height:16px;accent-color:${C.prim}}
@@ -3901,7 +3976,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- SAISIE ☎ (n°103) : une grille de champs étiquetés — pas un serpent. -- */
 .tel-form{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px 12px;align-items:end}
 .tel-form label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:800;
-  color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+  color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .tel-form .inp{width:100%;box-sizing:border-box}
 .tel-form .tel-notiz{grid-column:1/-1}
 .tel-form .tel-akt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -3931,7 +4006,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       par TOUS les modules. -- */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px 12px;align-items:end}
 .fgrid label{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-xs);font-weight:800;
-  color:${C.slate};text-transform:uppercase;letter-spacing:.4px;min-width:0}
+  color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px;min-width:0}
 .fgrid .inp{width:100%;box-sizing:border-box}
 .fgrid .f2{grid-column:span 2}
 .fgrid .fakt{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -3946,7 +4021,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* PROPRIETAIRE : unterkunft. La bande de faits est nee ici ; statistik et
    fuhrpark s en servent — ils n en changent pas la definition. */
 .uk-fakten{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:7px}
-.uk-fakten>span{font-size:var(--fs-sm);color:${C.body};background:${C.paper};border:1px solid ${C.lineSoft};
+.uk-fakten>span{font-size:var(--fs-sm);color:var(--tx-body);background:${C.paper};border:1px solid ${C.lineSoft};
   border-radius:999px;padding:3px 10px;max-width:100%;overflow-wrap:break-word}
 .uk-zahlungen{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .uk-akt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
@@ -3957,7 +4032,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- LOHN-KLÄRUNG (Bloc 13) : le dialogue vit AU cas — trois voix. -- */
 .klr-zeit{font-size:var(--fs-xs);font-weight:700;color:${C.slate2};font-variant-numeric:tabular-nums}
 .klr-dialog{margin-top:7px;font-size:var(--fs-md);line-height:1.5;padding:8px 12px;border-radius:10px;overflow-wrap:break-word}
-.klr-dialog i{color:${C.slate};font-size:var(--fs-xs)}
+.klr-dialog i{color:var(--tx-muted);font-size:var(--fs-xs)}
 .klr-dialog.frage{background:${C.amberSoft};border-left:3px solid ${C.amber}}
 .klr-dialog.antwort{background:${C.skyPale};border-left:3px solid ${C.blue}}
 .klr-dialog.fertig{background:${C.greenSoft};border-left:3px solid ${C.green}}
@@ -3981,7 +4056,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* Meme oubli que .abw-tgl : ces onglets vivent dans un en-tete de section
    devenu blanc. Le navigateur ne pouvait pas le montrer — la section ne
    s affiche qu avec un projet, et la demo n en a aucun. */
-.pj-tabs button{background:transparent;border:1px solid ${C.line};color:${C.slate};border-radius:8px;padding:5px 12px;font-weight:800;font-size:var(--fs-xs);cursor:pointer}
+.pj-tabs button{background:transparent;border:1px solid ${C.line};color:var(--tx-muted);border-radius:8px;padding:5px 12px;font-weight:800;font-size:var(--fs-xs);cursor:pointer}
 [data-theme=dark] .pj-tabs button{border-color:#2A3543;color:#B8C2CF}
 .pj-tabs button.on{background:${C.prim};border-color:${C.prim};color:#221A08}
 .pj-bst td{background:${C.paper};font-size:var(--fs-sm)}
@@ -3995,7 +4070,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   color:${C.red};font-size:var(--fs-md);line-height:1.6;display:flex;flex-direction:column;gap:6px;
   box-shadow:0 4px 18px rgba(162,51,47,.15)}
 .warn-gross b{letter-spacing:.4px}
-.warn-gross-sub{display:block;font-size:var(--fs-sm);color:${C.body};font-weight:600}
+.warn-gross-sub{display:block;font-size:var(--fs-sm);color:var(--tx-body);font-weight:600}
 [data-theme=dark] .warn-gross{background:linear-gradient(135deg,rgba(162,51,47,.22),rgba(162,51,47,.08));color:#F0A9A5}
 [data-theme=dark] .warn-gross-sub{color:#B6C0CC}
 .mat-storno-warn{margin-top:12px}
@@ -4100,7 +4175,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
      un bloc ≤1020px écrit PLUS BAS dans ce fichier la ramenait à
      42 : la cascade avait le dernier mot, pas l'intention). */
   .side-close{width:44px;height:44px}
-  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
+  /* 29.09.2026 — 52 et non 44 : ce sont les CONTENANTS de la cible, pas la
+     cible. Le bouton de taille fait 44, son boitier ajoute 3 px de
+     rembourrage et 1 px de liseré de chaque cote. Ecrire 44 ici laissait
+     la cible deborder de son cadre — et cette ligne-ci, ecrite plus BAS
+     que celle du bloc 820 px, avait le dernier mot (meme piege que le 42
+     signale quatre lignes plus haut). */
+  .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:52px}
   .side-foot .lang-sel{min-height:44px}
   .side-foot .side-out{min-height:44px}
 
@@ -4350,7 +4431,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .kf-revision .inp.ta{width:100%;box-sizing:border-box}
 .antrag-kollege-antwort{margin-top:6px;padding:6px 0 0 8px;border-left:3px solid ${C.line}}
 .nc-rueck{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding-top:6px;border-top:1px dashed ${C.line}}
-.nc-rueck-b{color:${C.slate};background:transparent;border:1px solid ${C.line}}
+.nc-rueck-b{color:var(--tx-muted);background:transparent;border:1px solid ${C.line}}
 .nc-rueck-b:disabled{opacity:.5;cursor:not-allowed}
 .nc-rueck-g{flex:1;min-width:140px} /* 04.09 (16 h) : hauteur de .inp, loi du pouce */
 .nc-grund{flex:1 1 100%;min-width:140px;margin-bottom:4px} /* 04.09 (16 h) : hauteur de .inp */
@@ -4380,10 +4461,10 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   grid-column:1/-1;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:break-word;white-space:normal}
 .side-foot .fuss-warte-halt,.side-foot .fuss-grund{white-space:normal;overflow-wrap:break-word}
 .vw-archiv{margin-top:12px;border-top:1px solid ${C.line};padding-top:9px}
-.vw-archiv summary{cursor:pointer;color:${C.slate};font-size:var(--fs-sm);font-weight:800}
+.vw-archiv summary{cursor:pointer;color:var(--tx-muted);font-size:var(--fs-sm);font-weight:800}
 .vw-archiv .kf-liste{margin-top:9px}
 .pf-korb{margin-top:10px;border-top:1px solid ${C.line};padding-top:9px}
-.pf-korb summary{cursor:pointer;color:${C.slate};font-size:var(--fs-xs);font-weight:800}
+.pf-korb summary{cursor:pointer;color:var(--tx-muted);font-size:var(--fs-xs);font-weight:800}
 .kf-item.grau{border-left-color:${C.slate}}
 [data-theme=dark] .kf-item.grau{border-left-color:#5A6675}
 /* ---- 04.09.2026 (07 h), session — couloir A ronde 8 : K-1923 (theme sombre), K-1924/K-1926/K-1927 (loi du pouce, largeur) ---- */
@@ -4425,7 +4506,7 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .kf-lt-akt>.lbl:has(textarea.inp){flex:1 1 100%} /* 04.09 (16 h 10) : une Notiz de trois lignes prend sa ligne entiere, jamais 29 px a cote des boutons */
 .st-erledigt>summary{cursor:pointer;list-style:none;display:block}
 .st-erledigt>summary::-webkit-details-marker{display:none}
-.st-erledigt>summary::before{content:"▸";margin-right:6px;color:${C.muted}}
+.st-erledigt>summary::before{content:"▸";margin-right:6px;color:var(--tx-muted)}
 .st-erledigt[open]>summary::before{content:"▾"}
 .st-erledigt>summary:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
 .st-erledigt-sum .kf-item-h{display:flex;flex-wrap:wrap;min-width:0}
@@ -4434,15 +4515,15 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .dispo-chat .bubbles{max-height:52vh;overflow-y:auto;padding:8px 0}
 .dispo-chat .cfh-titel{display:flex;flex-direction:column;line-height:1.3}
 .vw-korb{margin-top:12px;border:1px solid ${C.line};border-radius:8px;background:${C.card};padding:8px 10px}
-.vw-korb>summary{cursor:pointer;font-weight:600;color:${C.slate};list-style:none;padding:2px 0}
+.vw-korb>summary{cursor:pointer;font-weight:600;color:var(--tx-muted);list-style:none;padding:2px 0}
 .vw-korb[open]>summary{margin-bottom:6px;color:${C.ink}}
 .vw-korb>summary::-webkit-details-marker{display:none}
 .uk-beendete{margin-top:14px;border:1px solid ${C.line};border-radius:8px;background:${C.card};padding:8px 10px}
-.uk-beendete>summary{cursor:pointer;font-weight:600;color:${C.slate};list-style:none;padding:2px 0}
+.uk-beendete>summary{cursor:pointer;font-weight:600;color:var(--tx-muted);list-style:none;padding:2px 0}
 .uk-beendete>summary::-webkit-details-marker{display:none}
 .uk-beendete[open]>summary{margin-bottom:6px;color:${C.ink}}
 .stk .st-massen{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-.stk .st-massen .fns{color:${C.muted}}
+.stk .st-massen .fns{color:var(--tx-muted)}
 .stk .st-wahl{display:inline-flex;align-items:center;margin-right:6px;flex:0 0 auto}
 .stk .st-wahl input{width:16px;height:16px;accent-color:var(--gold);cursor:pointer;margin:0}
 /* 04.09 (14 h) : les sections voisines de l ecran statzuord sur la meme echelle que l inventaire */
@@ -4455,8 +4536,11 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
-.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:44px;
   min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+/* 01.10.2026 : min-height 44px et non 0 — l'input absolu remplit un cadre qui fait déjà 44 px,
+   la valeur ne change rien à l'écran ; mais la cible du doigt se MESURE sur l'input (loi du
+   pouce, banc F2 ⑥ à 375 px), et « 100 % d'un parent » ne se calcule pas hors navigateur. */
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
@@ -4486,6 +4570,12 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .lohn-feld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
 .lohn-feld>.lbl{margin:0}
 .inp.w-monat{width:calc(12ch + 44px)}
+/* 30.09.2026 — UN MOIS NE SE ROGNE PAS DANS UN EN-TETE. La rangee .sec-h
+   passe a la ligne ; le champ de mois, lui, s y laissait retrecir, et
+   « September 2026 » se lisait « September 202 » (mesure a 768 px, en-tete
+   des Buero-Stunden : 158 px pour 199 demandes). Il garde sa largeur
+   naturelle, et descend a la ligne quand la place manque. */
+.sec-h>.inp[type=month]{flex:0 0 auto}
 .lohn-feld-datei{flex:1 1 22ch}
 .lohn-feld-datei .filebtn{justify-content:flex-start;text-align:left;max-width:100%;min-width:0;min-height:44px}
 .lohn-feld-datei .filebtn>span{min-width:0;overflow-wrap:anywhere}
@@ -4544,12 +4634,12 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .vlf-grund{overflow-wrap:break-word}
 .vlf-zahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:var(--fs-sm)}
 .vlf-mehr{display:flex;justify-content:center;margin-top:12px}
-.vlf .dayname{display:flex;align-items:center;gap:6px;color:${C.slate};border-bottom-color:${C.line}}
+.vlf .dayname{display:flex;align-items:center;gap:6px;color:var(--tx-muted);border-bottom-color:${C.line}}
 [data-theme=dark] .vlf .dayname{color:#8D99A8;border-bottom-color:#2A3442}
 @media(max-width:760px){.vlf-filter .vlf-f,.vlf-filter .vlf-f.wide{flex:1 1 100%}}
 /* Fahrgemeinschaft : KPI a trois etages, jeton d etat en colonne fixe, valeur a droite, sous-ligne */
 .fg-kpi .kl{margin:0 0 6px}
-.fg-kpi-sub{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:${C.slate};font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.fg-kpi-sub{display:block;margin-top:6px;font-size:var(--fs-sm);line-height:1.35;color:var(--tx-muted);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 [data-theme=dark] .fg-kpi-sub{color:#8D99A8}
 .kpi .ka.blau{background:${C.blue}}
 .kpi .ka.gruen{background:${C.green}}
@@ -4585,6 +4675,14 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
 .datum-icon{right:9px;font-size:var(--fs-sm)}
 input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
+/* 30.09.2026 — LA LARGEUR D UN MOIS. La regle de Wilfrid (« la largeur d une
+   date, jamais celle de sa colonne ») vaut pour le mois aussi, mais un mois
+   ne s ecrit pas en douze signes : « September 2026 » en demande 119 px la
+   ou le champ ne lui en laissait qu environ 110, et se lisait « September
+   202 » (mesure a 768 px, en-tete des Buero-Stunden). Quinze signes couvrent
+   le plus long des mois des six langues ; sous 560 px la regle d apres
+   rend toujours la pleine largeur. */
+input[type=month].inp{width:calc(15ch + 44px)}
 .tbl td .datum-feld.inp{min-height:36px}
 @media(max-width:560px){.datum-feld.inp,input[type=date].inp,input[type=month].inp{width:100%}}
 /* ALLE AUFGABEN — ALLE ABTEILUNGEN (Wilfrid 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
@@ -4634,13 +4732,20 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* Dispo legacy : la table qui devient carte sous 620 px */
 .table-scroll.ts-karten{overflow:auto}
 .tbl.tbl-karten{width:100%}
-@media(max-width:620px){.table-scroll.ts-karten{overflow:visible;max-height:none}}
+/* 29.09.2026 — ECART 5 DU SWEEP : replier un tableau en cartes ne doit pas
+   lui retirer sa SORTIE DE SECOURS. overflow:visible effacait les deux
+   axes d un coup ; si une cellule restait plus large que le cadre, plus
+   aucun ancetre ne pouvait la faire defiler et le contenu etait
+   simplement hors de portee au telephone (la page, elle, ne defile pas :
+   4B.3 est tenue par ailleurs). L axe vertical reste libre — sans hauteur
+   maximale il ne produit aucune barre. */
+@media(max-width:620px){.table-scroll.ts-karten{overflow-x:auto;overflow-y:visible;max-height:none}}
 @media(max-width:620px){.tbl.tbl-karten,.tbl.tbl-karten tbody,.tbl.tbl-karten tr,.tbl.tbl-karten td{display:block;width:100%}}
 @media(max-width:620px){.tbl.tbl-karten thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(max-width:620px){.tbl.tbl-karten tbody tr{background:${C.card};border:1px solid ${C.line};border-left:4px solid ${C.prim};border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--sh)}}
 @media(max-width:620px){.tbl.tbl-karten tbody tr:hover td{background:transparent}}
 @media(max-width:620px){.tbl.tbl-karten td{border-bottom:0;padding:5px 0;text-align:left}.tbl.tbl-karten td.r{text-align:left}}
-@media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:${C.slate};margin-bottom:3px}}
+@media(max-width:620px){.tbl.tbl-karten td[data-lbl]:before{content:attr(data-lbl);display:block;font-size:var(--fs-xxs);font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted);margin-bottom:3px}}
 @media(max-width:620px){.tbl.tbl-karten td .inp,.tbl.tbl-karten td .datum-feld,.tbl.tbl-karten td select.inp{width:100%;max-width:100%;min-height:44px}}
 @media(max-width:620px){.tbl.tbl-karten td:last-child{display:flex;justify-content:flex-end;padding-top:8px}.tbl.tbl-karten td:last-child .edp-del{min-width:44px;min-height:44px}}
 @media(max-width:620px){.tbl.tbl-karten td .konto-st{gap:10px}.tbl.tbl-karten td .konto-st .linkbtn{min-height:44px;display:inline-flex;align-items:center}}
@@ -4714,7 +4819,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .tbl.tbl-karten tbody tr{display:block;border:1px solid ${C.line};border-radius:12px;padding:9px 11px;margin-bottom:8px;background:${C.paper}}
  .tbl.tbl-karten tbody tr:hover td{background:transparent}
  .tbl.tbl-karten tbody td{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:none;padding:4px 0;text-align:left;overflow-wrap:break-word}
- .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:${C.slate}}
+ .tbl.tbl-karten tbody td[data-label]:before{content:attr(data-label);flex:0 0 42%;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
  .tbl.tbl-karten tbody td[data-lbl]:before{flex:0 0 42%;display:inline;margin:0}
  .tbl.tbl-karten tbody td:first-child{display:block;font-size:var(--fs-md);font-weight:800;color:${C.ink};padding:0 0 6px;margin-bottom:5px;border-bottom:1px solid ${C.lineSoft}}
  .tbl.tbl-karten tbody td:first-child:before{content:none}
@@ -4743,7 +4848,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:560px){.an-form-row>.inp.an-grund{flex:1 1 100%}.ma-an-f>.linkbtn{min-height:44px;min-width:44px;padding:0 12px;border:1px solid ${C.line};border-radius:11px;display:inline-flex;align-items:center;justify-content:center}}
 .adr-liste{flex-basis:100%;min-width:0}
 /* PLANUNG (dateien, datencenter, kraftstoff, material, ln, notation) : cartes par ENVELOPPE .table-scroll.tbl-karten (etiquette data-l), rangees de champs, modales nommees, vignettes photo */
-@media(max-width:620px){.table-scroll.tbl-karten{overflow:visible;max-height:none}.tbl-karten .tbl,.tbl-karten .tbl tbody,.tbl-karten .tbl tr,.tbl-karten .tbl td{display:block;width:auto;min-width:0}.tbl-karten .tbl thead{display:none}.tbl-karten .tbl tr{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh)}.tbl-karten .tbl td{border:none;padding:3px 0;display:flex;gap:11px;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-md)}.tbl-karten .tbl td:before{content:attr(data-l);flex:0 0 38%;max-width:150px;padding-top:3px;color:${C.slate};font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase}.tbl-karten .tbl td[colspan]:before{content:none}.tbl-karten .tbl td>*{min-width:0}.tbl-karten .tbl td.b{font-size:var(--fs-lg)}.tbl-karten .tbl td .kf-lt-akt,.tbl-karten .tbl td .inp{flex:1 1 auto;min-width:0}.tbl-karten .tbl td.b:first-child,.tbl-karten .tbl th:first-child{position:static;background:transparent}[data-theme=dark] .tbl-karten .tbl tr{background:#151B24;border-color:#232C39}}
+/* 29.09.2026 — ECART 5 DU SWEEP, LE CAS MESURE : vingt captures, toutes a
+   375 px, toutes sur PLANUNG > Datencenter, sur dix profils et dans les
+   deux themes. L enveloppe des cartes est bien celle-ci (DatencenterView
+   rend div.table-scroll.tbl-karten > table.tbl) et c est elle qui
+   effacait l axe horizontal. Meme correction que pour .ts-karten. */
+@media(max-width:620px){.table-scroll.tbl-karten{overflow-x:auto;overflow-y:visible;max-height:none}.tbl-karten .tbl,.tbl-karten .tbl tbody,.tbl-karten .tbl tr,.tbl-karten .tbl td{display:block;width:auto;min-width:0}.tbl-karten .tbl thead{display:none}.tbl-karten .tbl tr{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.slate2};border-radius:14px;padding:10px 12px;margin-bottom:9px;box-shadow:var(--sh)}.tbl-karten .tbl td{border:none;padding:3px 0;display:flex;gap:11px;align-items:flex-start;text-align:left;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-md)}.tbl-karten .tbl td:before{content:attr(data-l);flex:0 0 38%;max-width:150px;padding-top:3px;color:var(--tx-muted);font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase}.tbl-karten .tbl td[colspan]:before{content:none}.tbl-karten .tbl td>*{min-width:0}.tbl-karten .tbl td.b{font-size:var(--fs-lg)}.tbl-karten .tbl td .kf-lt-akt,.tbl-karten .tbl td .inp{flex:1 1 auto;min-width:0}.tbl-karten .tbl td.b:first-child,.tbl-karten .tbl th:first-child{position:static;background:transparent}[data-theme=dark] .tbl-karten .tbl tr{background:#151B24;border-color:#232C39}}
 .feld-reihe{align-items:flex-end}
 .feld-reihe>.lbl{display:flex;flex-direction:column;gap:4px;margin:0;min-width:0}
 @media(max-width:560px){.feld-reihe>.lbl{flex:1 1 100%}.feld-reihe>.lbl .inp{width:100%;max-width:100%}}
@@ -4756,7 +4866,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .pf-foto{display:flex;flex-direction:column;gap:3px;width:120px;max-width:100%;flex:0 0 auto;border:none;background:none;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:inherit}
 .pf-foto>span:first-child{display:flex;align-items:center;justify-content:center;width:100%;height:84px;border-radius:10px;overflow:hidden;background:${C.lineSoft}}
 .pf-foto>span:first-child img{width:100%;height:100%;object-fit:cover}
-.pf-foto-n{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${C.slate}}
+/* 29.09.2026 — ECART 3 DU SWEEP : 448 occurrences. Le nom sous la
+   vignette de photo etait coupe a 120 px, la largeur de la vignette, sans
+   que rien ne le dise. Il descend maintenant sur plusieurs lignes ; un
+   nom de fichier sans espace se coupe en dernier recours (break-word,
+   jamais anywhere : la boite garde la largeur du plus long mot). */
+.pf-foto-n{display:block;max-width:100%;white-space:normal;overflow-wrap:break-word;color:var(--tx-muted)}
 .pf-foto-akt{justify-content:flex-start;text-align:left}
 .pf-fotos{align-items:flex-start;gap:12px}
 .pf-fotos>div{display:flex;flex-direction:column;gap:2px;width:120px;max-width:100%}
@@ -4824,20 +4939,32 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* -- Telephone (<=560) : la coquille entiere. -- */
 @media(max-width:560px){
   /* 1 · BARRE DU HAUT — le titre sur UNE ligne avec ellipse, les outils au
-        pouce. Le selecteur de langue et les doublons (.m-dup) sont deja
-        caches a 640 : ils vivent dans le pied du tiroir. La cloche reste. */
+        pouce. Les doublons (.m-dup) sont caches a 640 : ils vivent dans le
+        pied du tiroir. La cloche reste, et le selecteur de langue AUSSI
+        (n439 : « la langue reste atteignable sur telephone »).
+        30.09.2026 — il lisait « Deuts » : 60 px pour une langue qui en
+        demande 80 (mesure a 375 px, la plus longue des six). Sa borne suit
+        maintenant la police, et la barre garde sa place (224 px sur 343). */
   .mainbar{padding:8px 10px;gap:6px;row-gap:6px}
   .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg)}
   .mainbar-tools{gap:5px;flex:0 0 auto;margin-left:auto}
   .burger,.mainbar .mbt{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
   .burger{font-size:var(--fs-2xl)}
-  .mainbar .mbt-lang{min-height:44px;max-width:60px;padding:0 4px;font-size:var(--fs-xs);text-align:center}
+  .mainbar .mbt-lang{min-height:44px;max-width:calc(6.5em + 24px);padding:0 4px;font-size:var(--fs-xs);text-align:center}
   .mainbar .nbell{width:44px;height:44px;min-width:44px;min-height:44px}
   .mainbar .nbell-wrap{flex:0 0 auto}
 
   /* 2 · LE CONTENU — 10 px de marge, aucune largeur minimale.
         (!important : le bloc @media(max-width:1020px) en pose deja un.) */
-  .content{padding:10px 10px 44px!important;min-width:0;max-width:100%;overflow-x:hidden}
+  /* 29.09.2026, P3 — LA BARRE MOBILE EST FIXE : LE CONTENU LUI FAIT PLACE.
+     44 px de bas de page etaient justes tant que rien ne flottait au-dessus.
+     La barre de quatre plus Mehr (regle 4A.5) se pose en position:fixed sur
+     la zone sure : sans cette place, la derniere ligne de chaque ecran vit
+     SOUS la barre, lisible nulle part et cliquable nulle part. La valeur est
+     nommee (--mobbar-raum, bloc ANKER-P3-COQUE) et non recopiee, pour qu une
+     barre plus haute ne laisse pas cette regle derriere elle. Le !important
+     etait deja la et le reste : le bloc @media(max-width:1020px) en pose un. */
+  .content{padding:10px 10px calc(var(--mobbar-raum) + var(--sicher-unten))!important;min-width:0;max-width:100%;overflow-x:hidden}
   .sec{margin-bottom:12px;border-radius:14px;min-width:0}
   .sec-b{padding:11px 12px}
   .sec-sub{padding:9px 12px 0}
@@ -4885,6 +5012,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     max-height:90dvh;display:flex;flex-direction:column;border-radius:18px}
   .modal-h{flex:0 0 auto}
   .modal-b,.modal-bg[role=dialog]>.modal>div:not(.modal-h):not(.m-actions){flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  /* 30.09.2026 : ICI .modal-b devient le defileur ; son air haut est donc
+     ce que ses en-tetes colles doivent couvrir (.sd-kopf, .iv-kopf). Au
+     bureau le defileur est la carte .modal, sans rembourrage : rien a
+     couvrir, et le decalage reste a zero. */
+  .modal-b{--modal-b-klebt:var(--modal-b-oben)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
@@ -4965,6 +5097,43 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     navigateur, sans erreur et sans trace : le fond et la couleur ne sont
     jamais arrives. Ils existent desormais, dans les deux themes. */
  --card:${C.card};--green:${C.green};
+ /* ===============================================================
+    LES TROIS JETONS DU TEXTE (29.09.2026, sweep visuel du 29.09,
+    ecart 2 de docs/UPDATES-13/BILD-SWEEP-releve.md).
+
+    CE QUI ETAIT MESURE. La feuille peignait son texte secondaire avec
+    DEUX valeurs de la palette, les memes dans les deux themes :
+    C.body (#45505F) et C.slate (#5F656F). Sur l ivoire de la maison
+    elles rendent 7,72:1 et 5,53:1 — la loi est tenue. Sur les fonds
+    du theme sombre, qui eux ont bien change, elles rendent 1,95:1 a
+    3,00:1. Le sweep a compte 222 ecrans sur 252 chez master, et les
+    fautifs se repetaient d un ecran a l autre : ce n etait pas une
+    page, c etaient DEUX JETONS qui traversent toute l application.
+
+    POURQUOI UNE VARIABLE ET PAS UNE REGLE SOMBRE DE PLUS. Ajouter
+    240 regles [data-theme=dark] aurait double la surface a maintenir
+    et laisse la 241e naitre fausse. Un jeton se declare une fois par
+    theme et suit l element ou qu il aille — c est le point 1 de la
+    charte 4B pris au mot : la couleur vient du theme, et d elle
+    seule. Les valeurs sombres sont choisies contre le fond le PLUS
+    CLAIR du theme sombre (#1B222D, la carte), donc elles tiennent
+    aussi sur #141922, #151B24, #10151D, #232C39 et #28323F.
+
+    --tx-gold NE CHANGE PAS avec le theme, et c est voulu : il n est
+    employe que par des regles qui posent elles-memes leur fond pale
+    dans le meme bloc. Le jeton ne peut donc jamais atterrir sur une
+    surface sombre. L or de la MARQUE (C.prim, les liserés, les
+    degrades, le logo du boot) n est pas touche : seul l or qui porte
+    du TEXTE devient lisible.
+
+    Cinq regles gardent leur couleur litterale parce que leur fond
+    clair est FIGE (aucune regle sombre ne le retourne) : .lg-lang,
+    .st-big.n, .kf-ocr.laeuft, .dok-hinweis, .dok-zahl. Un jeton qui
+    s eclaircit en sombre y peindrait du gris clair sur du creme.
+
+    Garde : src/__tests__/charte4b.sweep-29-09.test.js
+    =============================================================== */
+ --tx-body:${C.body};--tx-muted:${C.slate};--tx-gold:#6F5926;
 }
 [data-theme=dark]{
  /* En sombre on ne DIFFUSE pas, on eclaire le bord : la lumiere vient du
@@ -4976,7 +5145,17 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  --bd:1px solid #28323F;--bd-soft:1px solid #242E3B;--bd-strong:1px solid #3A4656;
  --ring:0 0 0 3px rgba(212,188,133,.26);
  --card:#1B222D;--green:#8FD19E;
+ /* Texte secondaire du theme sombre. Mesure contre #1B222D, le fond le
+    plus clair du theme : 5,84:1 pour le courant, 6,34:1 pour le
+    libelle. Ils restent un cran SOUS le texte principal (#D8DFE9,
+    11,92:1), pour que la hierarchie se voie encore. */
+ --tx-body:#A4AFBE;--tx-muted:#9AA4B2;
 }
+/* Le papier est blanc dans les deux themes. Sans ce retour, imprimer
+   depuis le theme sombre poserait du gris clair sur du blanc. Ce bloc
+   vient APRES [data-theme=dark] : a specificite egale, c est l ordre
+   qui tranche, et il doit gagner. */
+@media print{:root,[data-theme=dark]{--tx-body:${C.body};--tx-muted:${C.slate};--tx-gold:#6F5926}}
 
 /* — FOCUS : l anneau se voit sur TOUTE cible, carte cliquable comprise. — */
 :focus-visible{outline:2px solid ${C.prim};outline-offset:2px;border-radius:8px}
@@ -4998,7 +5177,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      encore se lire — c est souvent sa valeur qui compte). — */
 .inp:focus{box-shadow:var(--ring)}
 .inp::placeholder{color:${C.slate2};opacity:1}
-.inp:disabled,.inp[readonly]{background:${C.lineSoft};color:${C.slate};cursor:not-allowed}
+.inp:disabled,.inp[readonly]{background:${C.lineSoft};color:var(--tx-muted);cursor:not-allowed}
 [data-theme=dark] .inp:disabled,[data-theme=dark] .inp[readonly]{background:#161C26;color:#9AA6B4}
 .lbl{}
 
@@ -5415,7 +5594,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       etiquette, et une valeur d espacement prise nulle part. Ils deviennent
       une classe — 800, capitales larges, comme toute etiquette de la maison. -- */
 .trend-lbl{display:block;font-size:var(--fs-xxs);font-weight:800;
- text-transform:uppercase;color:${C.slate};
+ text-transform:uppercase;color:var(--tx-muted);
  line-height:1.3;margin-bottom:var(--sp-1)}
 .trend-lbl.zweit{margin-top:var(--sp-3)}
 .spark-legend{font-weight:800;margin-top:var(--sp-2);
@@ -5498,7 +5677,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .vlf-e{border-radius:var(--r-m);box-shadow:var(--sh-1);
  transition:box-shadow var(--tr),border-color var(--tr)}
 .vlf-e:hover{box-shadow:var(--sh-2);border-color:#E2D9C8}
-.vlf-zeit{color:${C.slate};font-weight:800}
+.vlf-zeit{color:var(--tx-muted);font-weight:800}
 .vlf-dom{border-radius:999px}
 .vlf-akt{font-weight:700}
 .vlf-grund,.vlf-folgen,.vlf-ref{line-height:1.55}
@@ -5592,7 +5771,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .st-regel-t{margin-top:var(--sp-2)}
 .st-regel-chk{margin-left:var(--sp-2)}
 .st-erledigt-sum{padding:var(--sp-1) 0}
-.st-erledigt>summary::before{color:${C.slate}}
+.st-erledigt>summary::before{color:var(--tx-muted)}
 [data-theme=dark] .noten-posten{border-top-color:#28323F}
 [data-theme=dark] .noten-posten-z{border-bottom-color:#242E3B}
 [data-theme=dark] .st-erledigt>summary::before{color:#9AA6B4}
@@ -5756,7 +5935,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      coquille se reconnaisse d un ecran a l autre. — */
 .laedt{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:var(--sp-4);padding:var(--sp-5);
- text-align:center;color:${C.slate};font-family:var(--jf);
+ text-align:center;color:var(--tx-muted);font-family:var(--jf);
  font-size:var(--fs-lg);font-weight:600}
 .laedt-balken{width:158px;max-width:60vw;height:3px;border-radius:3px;
  background:${C.lineSoft};overflow:hidden}
@@ -5793,7 +5972,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media(max-width:820px){
  .demo-exit{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
  .side-close{width:44px;height:44px}
- .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:44px}
+ /* 29.09.2026 — 52 : voir la note du bloc precedent. Le contenant porte la
+    cible de 44 plus son rembourrage et ses lisères. */
+ .side-foot .ui-tgl .ui-ic,.side-foot .ui-tgl .fs-grp{min-height:52px}
  .side-foot .lang-sel{min-height:44px}
  .side-foot .side-out{min-height:44px}
 }
@@ -5866,7 +6047,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .tbl.tbl-karten.vw-tbl tbody tr{border:var(--bd);border-left:4px solid ${C.prim};border-radius:var(--r-m);padding:var(--sp-3);margin-bottom:var(--sp-3);background:${C.card};box-shadow:var(--sh-2)}
  .tbl.tbl-karten.vw-tbl tbody td{padding:var(--sp-1) 0}
  .tbl.tbl-karten.vw-tbl tbody td:first-child{font-size:var(--fs-md);font-weight:700;text-align:left;padding:0 0 var(--sp-2);margin-bottom:var(--sp-2);border-bottom:var(--bd-soft)}
- .tbl.tbl-karten.vw-tbl tbody td[data-lbl]:before{font-weight:800;color:${C.slate}}
+ .tbl.tbl-karten.vw-tbl tbody td[data-lbl]:before{font-weight:800;color:var(--tx-muted)}
  .tbl.tbl-karten.vw-tbl tbody td.r{text-align:right;font-variant-numeric:tabular-nums}
  .tbl.tbl-karten.vw-tbl tbody td.no-print{flex-wrap:wrap;justify-content:flex-end;gap:var(--sp-2);padding-top:var(--sp-2)}
  [data-theme=dark] .tbl.tbl-karten.vw-tbl tbody tr{background:#1B222D;border-color:#28323F;border-left-color:${C.prim}}
@@ -5906,9 +6087,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      PRUEFUNG portaient .on, defini seulement pour .seg, .side-nav, .drp-item
      et .daychip. Aucune couleur neuve : bord, encre et fond pale de la
      primaire, comme partout ailleurs dans la maison. — */
-.dz-leiste>.btn-ghost.fp-typ-on,.dz-kopf.fp-typ-on,.tbl.vw-tbl .btn-ghost.fp-typ-on,.pruef-tab.on{border-color:${C.prim};color:${C.prim};background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
+.dz-leiste>.btn-ghost.fp-typ-on,.dz-kopf.fp-typ-on,.tbl.vw-tbl .btn-ghost.fp-typ-on,.pruef-tab.on{border-color:${C.prim};color:var(--tx-gold);background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
 .pruef-tab{transition:background var(--tr),border-color var(--tr),color var(--tr)}
-[data-theme=dark] .dz-leiste>.btn-ghost.fp-typ-on,[data-theme=dark] .dz-kopf.fp-typ-on,[data-theme=dark] .tbl.vw-tbl .btn-ghost.fp-typ-on,[data-theme=dark] .pruef-tab.on{background:#26221A}
+[data-theme=dark] .dz-leiste>.btn-ghost.fp-typ-on,[data-theme=dark] .dz-kopf.fp-typ-on,[data-theme=dark] .tbl.vw-tbl .btn-ghost.fp-typ-on,[data-theme=dark] .pruef-tab.on{background:#26221A;color:${C.primSoft}}
 @media(max-width:620px){.dz-leiste>.btn-ghost.sm{flex:1 1 auto;justify-content:center}.dz-leiste>.inp.search{flex:1 1 100%;max-width:100%}}
 
 /* — L ETAT VIDE DU TERRITOIRE. Une phrase perdue au milieu du blanc n est
@@ -6132,7 +6313,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  border-radius:var(--r-s);box-shadow:none;line-height:1.55}
 .antrag-upload-pruefung{border:var(--bd-soft);border-left:3px solid ${C.slate2};
  border-radius:var(--r-s);box-shadow:none}
-.antrag-tl-schritt{color:${C.slate}}
+.antrag-tl-schritt{color:var(--tx-muted)}
 .antrag-kollege-antwort{line-height:1.55}
 .antrag-archiv{border-top:var(--bd)}
 .sa-typ{flex-wrap:wrap;max-width:100%}
@@ -6369,7 +6550,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .gb-fokus.gb-gold{border-left-color:${C.prim}}
 .gb-fokus.gb-rot{border-left-color:${C.red}}
 .gb-fokus.gb-saat{border-style:dashed;border-left-style:solid}
-.gb-note{color:${C.slate};line-height:1.55}
+.gb-note{color:var(--tx-muted);line-height:1.55}
 [data-theme=dark] .gb-fokus{border-color:#28323F}
 [data-theme=dark] .gb-fokus.gb-blau{border-left-color:#7BA3D4}
 [data-theme=dark] .gb-fokus.gb-gold{border-left-color:#D8B978}
@@ -6432,6 +6613,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      vivaient EN LIGNE dans le JSX — des paddings hors echelle que personne
      ne pouvait relire ni reprendre en theme sombre. */
 .frage-box{max-width:460px;width:92vw}
+/* 30.09.2026 — LA QUESTION AU-DESSUS DE TOUT VOILE DE CONTENU. Elle vivait
+   au niveau de .modal-bg (50) : le voile de la phase C (60), l apercu d un
+   fichier (120) et .k2-modal (1000) la couvraient, et la question posee
+   depuis eux restait derriere, invisible. Elle passe au-dessus d eux, et
+   reste sous le tiroir du telephone et ses voiles (8500 et plus). */
+.modal-bg.frage-bg{z-index:1100}
 .frage-b{padding:var(--sp-1) 22px 0}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
@@ -6544,7 +6731,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      etat actif, ni pendant sombre. Les COULEURS ne bougent pas : ce sont
      exactement celles qui etaient en ligne. */
 .contact-actions{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-.contact-actions .ca-name{font-size:var(--fs-xs);color:${C.slate};line-height:1.4}
+.contact-actions .ca-name{font-size:var(--fs-xs);color:var(--tx-muted);line-height:1.4}
 .contact-actions.ca-sm .ca-name{font-size:var(--fs-xxs)}
 .ca-btn{display:inline-flex;align-items:center;gap:var(--sp-1);padding:5px 10px;
   border:1px solid transparent;border-radius:var(--r-s);
@@ -6555,7 +6742,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .ca-btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
 .ca-btn:active{transform:translateY(0);box-shadow:var(--sh-1)}
 .ca-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-.ca-tel{background:${C.primPale};color:${C.primDeep};border-color:${C.primSoft}}
+.ca-tel{background:${C.primPale};color:var(--tx-gold);border-color:${C.primSoft}}
 /* 05.09 : #25D366 est le vert d une marque, pas celui de la maison — et il
    rendait 1,9:1 sous du blanc. Vert de la palette : 6,2:1. */
 .ca-wa{background:${C.green};color:#fff}
@@ -6747,7 +6934,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kf-frei{font-variant-numeric:tabular-nums}
 .kf-frei-tgl{border:var(--bd);transition:border-color var(--tr),color var(--tr),background var(--tr)}
 .kf-frei-tgl:focus-within{outline:2px solid ${C.prim};outline-offset:2px}
-.kf-papierkorb .kf-item-t{color:${C.slate}}
+.kf-papierkorb .kf-item-t{color:var(--tx-muted)}
 .kf-datei{gap:var(--sp-2)}
 .kf-datei-bild{border-radius:var(--r-m);box-shadow:var(--sh-2)}
 /* Le fichier disparu se disait dans un rouge ecrit a la main dans le JSX. */
@@ -6763,7 +6950,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kf-laden{display:flex;flex-direction:column;gap:var(--sp-2);
  background:${C.card};border:var(--bd);border-radius:var(--r-m);
  padding:var(--sp-4);box-shadow:var(--sh-2)}
-.kf-laden-t{font-size:var(--fs-sm);font-weight:700;color:${C.slate};
+.kf-laden-t{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);
  line-height:1.55;margin-bottom:var(--sp-1)}
 [data-theme=dark] .kf-laden{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .kf-laden-t{color:#9AA6B4}
@@ -6955,7 +7142,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* La cellule qui dit « il n y a rien » occupe la ligne entiere : elle
    se centre et prend l air d un etat vide, pas d une valeur manquante. */
 .mat-verf .tbl td.mat-leer{padding:var(--sp-5) var(--sp-3);text-align:center;
- color:${C.slate};line-height:1.55}
+ color:var(--tx-muted);line-height:1.55}
 
 /* -- 6. LES SIX ETATS. Repos, survol, ecrasement, focus, desactive,
       vide — les memes partout. « Ins Lager zurueckbringen » et le
@@ -7045,7 +7232,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   border-radius:var(--r-m);box-shadow:var(--sh-2);
   padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3)}
  .mat-verf .tbl-karten .tbl td{padding:var(--sp-1) 0;gap:var(--sp-3)}
- .mat-verf .tbl-karten .tbl td:before{color:${C.slate};font-weight:800}
+ .mat-verf .tbl-karten .tbl td:before{color:var(--tx-muted);font-weight:800}
  [data-theme=dark] .mat-verf .tbl-karten .tbl tr{border-color:#28323F;
   border-left-color:${C.prim};box-shadow:var(--sh-2)}
  .mat-verf .kf-lt-akt>.lbl,.mat-verf .kf-item-z .lbl{flex:1 1 100%}
@@ -7199,7 +7386,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .stk table.st-rent td{display:flex;align-items:baseline;justify-content:space-between;
   gap:var(--sp-3);border:0;padding:var(--sp-1) 0;text-align:right;overflow-wrap:break-word}
  .stk table.st-rent td[data-lbl]:before{content:attr(data-lbl);flex:0 0 44%;text-align:left;
-  font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:${C.slate}}
+  font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:var(--tx-muted)}
  .stk table.st-rent td:first-child{display:block;text-align:left;font-size:var(--fs-md);
   font-weight:700;color:${C.ink};padding:0 0 var(--sp-2);
   margin-bottom:var(--sp-2);border-bottom:var(--bd-soft)}
@@ -7241,7 +7428,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      Kosten et l aide qui les accompagne parlaient trois langues. — */
 .stk .st-form{gap:var(--sp-3);margin-top:var(--sp-3)}
 .stk .st-form label,.stk .st-sortl{font-size:var(--fs-xxs);font-weight:800;
- text-transform:uppercase;color:${C.slate}}
+ text-transform:uppercase;color:var(--tx-muted)}
 .stk .st-form label .inp,.stk .st-sortl .inp{text-transform:none;font-weight:500}
 .stk .st-aufteilung-l{}
 @media(max-width:560px){.stk .st-form{grid-template-columns:1fr}}
@@ -7314,7 +7501,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      de carte, texte centre. Un bandeau devenu message d absence. — */
 .hint.lohn-leer{background:${C.card};border:1.5px dashed ${C.line};
  border-radius:var(--r-m);padding:var(--sp-5) var(--sp-4);
- text-align:center;color:${C.slate};line-height:1.55}
+ text-align:center;color:var(--tx-muted);line-height:1.55}
 [data-theme=dark] .hint.lohn-leer{background:#1B222D;border-color:#2E3947;color:#9AA6B4}
 
 /* — LES CHIFFRES DU LOHN. Deux montants l un sous l autre doivent
@@ -7431,9 +7618,9 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .lohn-klr .klr-kopf{align-items:baseline;gap:var(--sp-1) var(--sp-2)}
 /* Le numero se dit au telephone : chasse fixe, chiffres alignes, jamais coupe. */
 .lohn-klr .klr-nr{font-family:var(--jf-mono);font-size:var(--fs-sm);font-weight:700;
- font-variant-numeric:tabular-nums;color:${C.slate};background:${C.lineSoft};
+ font-variant-numeric:tabular-nums;color:var(--tx-muted);background:${C.lineSoft};
  border:var(--bd-soft);border-radius:var(--r-s);padding:2px var(--sp-2);white-space:nowrap}
-.lohn-klr .klr-monat{font-size:var(--fs-sm);color:${C.slate};font-variant-numeric:tabular-nums}
+.lohn-klr .klr-monat{font-size:var(--fs-sm);color:var(--tx-muted);font-variant-numeric:tabular-nums}
 [data-theme=dark] .lohn-klr .klr-nr{background:#1B222D;border-color:#303C4C;color:#B6C0CC}
 [data-theme=dark] .lohn-klr .klr-monat{color:#9AA6B4}
 
@@ -7441,7 +7628,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .lohn-klr .klr-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
  gap:var(--sp-2) var(--sp-4);margin:var(--sp-3) 0 0}
 .lohn-klr .mv-fakt{min-width:0}
-.lohn-klr .mv-fakt dt{font-size:var(--fs-xxs);color:${C.slate};text-transform:uppercase}
+.lohn-klr .mv-fakt dt{font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase}
 .lohn-klr .mv-fakt dd{margin:0;font-size:var(--fs-md);font-weight:700;color:${C.ink};
  overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 /* Le motif est une PHRASE, pas une valeur : toute la largeur, poids de lecture. */
@@ -7457,7 +7644,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .lohn-klr .klr-msg-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2)}
 .lohn-klr .klr-msg-k b{font-size:var(--fs-sm)}
 .lohn-klr .klr-msg-t{margin-top:2px;font-size:var(--fs-md);line-height:1.55;
- color:${C.body};overflow-wrap:break-word}
+ color:var(--tx-body);overflow-wrap:break-word}
 /* LA VOIX QUI ANNULE — un cas ecarte, une decision reprise. Meme idee que la
    ligne stornee du journal du Material : gris, pas rouge ; ce n est pas une
    alerte, c est un fait reste au dossier. */
@@ -7606,7 +7793,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      comme une regle. Meme poids que le reste — elle situe, elle n annonce
      pas. C.slate2 lui etait interdit (regle 13 : 3,0:1 sur blanc). — */
 .vlf-liste .vlf-zeit{font-family:var(--jf-mono);font-size:var(--fs-sm);
- font-weight:400;color:${C.slate};font-variant-numeric:tabular-nums}
+ font-weight:400;color:var(--tx-muted);font-variant-numeric:tabular-nums}
 
 /* — 3 · L ACTE — le seul mot fort. Le libelle vient de AKTION_LABEL par
      tt() (K-1676) : jamais le code brut. — */
@@ -7689,7 +7876,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     depasse, l etiquette passe a la ligne DANS sa colonne au lieu de pousser
     la valeur hors de l ecran. */
  .vlf-liste .vlf-e [data-l]:before{content:attr(data-l);flex:0 0 88px;
-  color:${C.slate};font-size:var(--fs-xxs);font-weight:700;
+  color:var(--tx-muted);font-size:var(--fs-xxs);font-weight:700;
   text-transform:uppercase;line-height:1.4;overflow-wrap:break-word}
  /* Ce qui n a pas d etiquette s aligne sur la colonne des valeurs. */
  .vlf-liste .vlf-e-h>.vlf-dom,.vlf-liste .vlf-e-h>.wchip,
@@ -7727,7 +7914,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  gap:var(--sp-2) var(--sp-4)}
 .pk-kopf{display:grid;align-items:end;margin-top:var(--sp-1);
  padding:0 var(--sp-1) var(--sp-1);border-bottom:2px solid ${C.prim}}
-.pk-kopf>span{font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:${C.slate}}
+.pk-kopf>span{font-size:var(--fs-xxs);font-weight:800;text-transform:uppercase;color:var(--tx-muted)}
 .pkx-row.pk-zeile{align-items:center;padding:var(--sp-2) var(--sp-1)}
 /* Le filet de l en-tete suffit : la premiere ligne ne redouble pas le trait. */
 .pk-kopf+.pkx-row.pk-zeile{border-top:0}
@@ -7738,7 +7925,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .pk-status-in{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 /* Le motif ne court pas sur trois lignes : deux au plus, la suite en infobulle. */
 .pk-grund{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
- overflow:hidden;line-height:1.35;max-width:100%;overflow-wrap:break-word;color:${C.slate}}
+ overflow:hidden;line-height:1.35;max-width:100%;overflow-wrap:break-word;color:var(--tx-muted)}
 .pk-geste{justify-content:flex-end}
 /* LA MARQUE DE L ABSENT — bande a gauche et retrait, le geste exact de la
    ligne annulee du journal du material. */
@@ -7757,7 +7944,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .pkx-row.pk-zeile>[data-l]{display:flex;align-items:flex-start;gap:var(--sp-2)}
  .pkx-row.pk-zeile>[data-l]:before{content:attr(data-l);flex:0 0 38%;max-width:130px;
   padding-top:3px;font-size:var(--fs-xxs);font-weight:800;
-  text-transform:uppercase;color:${C.slate}}
+  text-transform:uppercase;color:var(--tx-muted)}
  .pkx-row.pk-zeile>[data-l]>*{min-width:0}
  .pk-geste{justify-content:flex-start}
  .pk-geste .anw-btns{flex:1 1 auto}
@@ -7767,7 +7954,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 
 /* ---------- DOKUMENTATION (Wortlaut 189/191, 11.09.2026 23 h) : trois pas, une feuille ---------- */
 .dok-schritte{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
-.dok-schritt{flex:1 1 180px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid ${C.line};border-radius:14px;background:${C.paper};color:${C.slate};font-size:var(--fs-sm)}
+.dok-schritt{flex:1 1 180px;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid ${C.line};border-radius:14px;background:${C.paper};color:var(--tx-muted);font-size:var(--fs-sm)}
 .dok-schritt.on{border-color:${C.primSoft};background:${C.primPale};color:${C.ink}}
 .dok-schritt.done{border-color:${C.greenSoft};background:${C.greenSoft};color:${C.green}}
 .dok-schritt .nr{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:${C.line};color:${C.ink};flex:none}
@@ -7776,7 +7963,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;padding:12px 14px;border:1px solid ${C.line};border-radius:14px;background:${C.card}}
 .dok-wahl .lbl{margin:0}
 .dok-wahl .inp{width:100%}
-.dok-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:${C.slate};font-size:var(--fs-sm)}
+.dok-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;color:var(--tx-muted);font-size:var(--fs-sm)}
 /* 12.09.2026 — le nom du fichier ne porte aucune espace : sur un téléphone de
    320 px il dépassait le cadre de quatre pixels. Il se coupe désormais. */
 .dok-meta b{color:${C.ink};overflow-wrap:anywhere;min-width:0}
@@ -7790,15 +7977,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-blatt-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.primSoft};letter-spacing:.2px}
 .dok-blatt-kopf .unter{color:rgba(255,255,255,.78);font-size:var(--fs-sm)}
 .dok-blatt-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;padding:12px 20px;border-bottom:1px solid ${C.lineSoft};background:${C.paper}}
-.dok-blatt-meta div{font-size:var(--fs-xs);color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.dok-blatt-meta div{font-size:var(--fs-xs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .dok-blatt-meta b{display:block;color:${C.ink};font-size:var(--fs-md);text-transform:none;letter-spacing:0}
 .dok-blatt-body{padding:14px 20px 18px}
 .dok-kpis{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 12px}
 .dok-kpi{flex:1 1 150px;border:1px solid ${C.lineSoft};border-radius:12px;padding:9px 12px;background:${C.skyPale}}
-.dok-kpi span{display:block;font-size:var(--fs-xs);color:${C.slate};text-transform:uppercase;letter-spacing:.4px}
+.dok-kpi span{display:block;font-size:var(--fs-xs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.4px}
 .dok-kpi b{font-size:var(--fs-xl);color:${C.ink}}
 .dok-hinweis{border-left:3px solid ${C.prim};background:${C.lineSoft};border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;color:${C.body};font-size:var(--fs-sm);font-style:italic}
-.dok-text{margin:8px 0;color:${C.body};font-size:var(--fs-sm)}
+.dok-text{margin:8px 0;color:var(--tx-body);font-size:var(--fs-sm)}
 .dok-abschnitt{margin-top:16px}
 .dok-abschnitt-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .dok-abschnitt-h h4{margin:0;font-size:var(--fs-md);color:${C.shell3};letter-spacing:.2px}
@@ -7810,7 +7997,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-blatt table.tbl tbody tr:nth-child(even) td{background:${C.paper}}
 .dok-blatt table.tbl td{vertical-align:top;font-size:var(--fs-sm)}
 .dok-blatt table.tbl tfoot td{background:${C.primPale};font-weight:700;color:${C.ink}}
-.dok-blatt .leer{color:${C.slate};font-style:italic}
+.dok-blatt .leer{color:var(--tx-muted);font-style:italic}
 @media (max-width:640px){.dok-blatt-kopf,.dok-blatt-body,.dok-blatt-meta{padding-left:12px;padding-right:12px}}
 [data-theme=dark] .dok-wahl,[data-theme=dark] .dok-blatt,[data-theme=dark] .dok-schritt{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
 [data-theme=dark] .dok-blatt-meta,[data-theme=dark] .dok-kpi,[data-theme=dark] .dok-ausgabe{background:${C.shell3};border-color:${C.shell3}}
@@ -7824,22 +8011,22 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .dok-regeln-felder .lbl{margin:0}
 .dok-nav{display:block}
 .dok-nav-links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
-.dok-nav-links a{font-size:var(--fs-sm);color:${C.prim};text-decoration:none;border:1px solid ${C.lineSoft};border-radius:999px;padding:3px 10px;background:${C.card}}
+.dok-nav-links a{font-size:var(--fs-sm);color:var(--tx-gold);text-decoration:none;border:1px solid ${C.lineSoft};border-radius:999px;padding:3px 10px;background:${C.card}}
 .dok-nav-links a:hover{border-color:${C.prim}}
 .dok-objekt{margin-top:22px;scroll-margin-top:80px}
 .dok-objekt.e1{border-top:2px solid var(--gold);padding-top:10px}
 .dok-objekt.e1 h3{margin:0;font-size:var(--fs-lg);color:var(--navy)}
 .dok-objekt.e2{margin-top:14px}
 .dok-objekt.e2 h4{margin:0;font-size:var(--fs-md);color:${C.shell3}}
-.dok-objekt.e3 h5{margin:0;font-size:var(--fs-sm);color:${C.slate};text-transform:uppercase;letter-spacing:.3px}
-.dok-objekt-unter{color:${C.slate};font-size:var(--fs-sm);font-style:italic;margin-top:2px}
-.dok-absatz{margin:6px 0 6px 14px;color:${C.body};font-size:var(--fs-sm);border-left:2px solid ${C.lineSoft};padding-left:10px}
-.dok-kpi small{display:block;font-size:var(--fs-xs);color:${C.slate};margin-top:2px}
+.dok-objekt.e3 h5{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.3px}
+.dok-objekt-unter{color:var(--tx-muted);font-size:var(--fs-sm);font-style:italic;margin-top:2px}
+.dok-absatz{margin:6px 0 6px 14px;color:var(--tx-body);font-size:var(--fs-sm);border-left:2px solid ${C.lineSoft};padding-left:10px}
+.dok-kpi small{display:block;font-size:var(--fs-xs);color:var(--tx-muted);margin-top:2px}
 .dok-bilder{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
 .dok-bild{margin:0;border:1px solid ${C.lineSoft};border-radius:8px;overflow:hidden;background:${C.card}}
 .dok-bild img{display:block;width:100%;height:120px;object-fit:cover}
-.dok-bild figcaption{padding:6px 8px;font-size:var(--fs-xs);color:${C.body};line-height:1.35}
-.dok-bild figcaption span{display:block;color:${C.slate}}
+.dok-bild figcaption{padding:6px 8px;font-size:var(--fs-xs);color:var(--tx-body);line-height:1.35}
+.dok-bild figcaption span{display:block;color:var(--tx-muted)}
 @media print{.dok-bild img{height:auto}}
 [data-theme=dark] .dok-regeln{background:${C.shell2};border-color:${C.shell3};color:#D8DEE6}
 [data-theme=dark] .dok-objekt.e1 h3{color:${C.primSoft}}
@@ -7886,22 +8073,22 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .sd-kopf,.iv-kopf{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .sd-kopf-t{flex:1 1 200px;min-width:0}
 .sd-kopf h3,.iv-kopf h3{margin:0;font-size:var(--fs-lg);color:${C.ink}}
-.sd-kopf-sub,.iv-kopf-sub{font-size:var(--fs-sm);color:${C.slate};margin-top:2px;overflow-wrap:break-word}
+.sd-kopf-sub,.iv-kopf-sub{font-size:var(--fs-sm);color:var(--tx-muted);margin-top:2px;overflow-wrap:break-word}
 .sd-x{flex:0 0 auto;min-width:44px;min-height:44px;border:1.5px solid ${C.line};border-radius:12px;background:${C.card};color:${C.ink};font-size:var(--fs-lg);line-height:1;cursor:pointer}
 .sd-x:hover{border-color:${C.slate2}}
 .sd-badges{display:flex;flex-wrap:wrap;gap:6px}
 .sd-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 .sd-sek,.iv-sek{border-top:1px solid ${C.lineSoft};padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.sd-sek-h,.iv-sek-h{margin:0;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:${C.slate}}
+.sd-sek-h,.iv-sek-h{margin:0;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
 .sd-leer,.iv-leer{padding:16px;font-size:var(--fs-sm)}
 .sd-zeile,.iv-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;padding:8px 0;border-bottom:1px solid ${C.lineSoft}}
 .sd-zeile:last-child,.iv-zeile:last-child{border-bottom:none}
 .sd-wert,.iv-roh{font-size:var(--fs-md);color:${C.ink};min-width:0;overflow-wrap:break-word}
-.sd-wert.sd-mini{font-size:var(--fs-xs);color:${C.slate}}
+.sd-wert.sd-mini{font-size:var(--fs-xs);color:var(--tx-muted)}
 .sd-tel{font-variant-numeric:tabular-nums;white-space:nowrap}
 .sd-hinweis-t,.sd-bemerkung-t,.iv-roh{flex:1 1 220px}
 .sd-hinweis.kritisch{background:${C.redSoft};border-radius:10px;padding:8px 10px}
-.sd-eigentum-f{flex:0 0 auto;font-weight:800;min-width:11ch;color:${C.body}}
+.sd-eigentum-f{flex:0 0 auto;font-weight:800;min-width:11ch;color:var(--tx-body)}
 .sd-weg{margin-left:auto}
 .sd-neu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;min-width:0}
 .sd-neu .inp{flex:1 1 160px;width:auto;min-width:0}
@@ -7912,8 +8099,8 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .sd-kopie-tage{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
 .sd-kopie .btn-prim,.sd-kopie .btn-ghost{width:auto;flex:0 0 auto}
 .sd-roh{flex:1 1 100%;min-width:0;font-size:var(--fs-sm)}
-.sd-roh>summary{cursor:pointer;color:${C.slate};font-weight:700;list-style:revert}
-.sd-roh-t{margin-top:4px;padding:8px 10px;border-left:2px solid ${C.line};background:${C.lineSoft};color:${C.body};overflow-wrap:break-word;white-space:pre-wrap}
+.sd-roh>summary{cursor:pointer;color:var(--tx-muted);font-weight:700;list-style:revert}
+.sd-roh-t{margin-top:4px;padding:8px 10px;border-left:2px solid ${C.line};background:${C.lineSoft};color:var(--tx-body);overflow-wrap:break-word;white-space:pre-wrap}
 .iv-tbl{width:100%}
 .iv-tbl td,.iv-tbl th{font-variant-numeric:tabular-nums}
 .iv-summe td{font-weight:900;border-top:2px solid ${C.line}}
@@ -7928,6 +8115,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media (max-width:430px){
   .sd-telefon,.iv-telefon{width:100%;max-width:100%;border-radius:0;border-left:none;border-right:none;padding:12px;box-shadow:none}
   .sd-telefon .sd-zeile,.iv-telefon .iv-zeile,.sd-telefon .sd-neu,.iv-telefon .iv-ziele{flex-direction:column;align-items:stretch}
+  /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Les
+     bases du bureau (160 px pour un champ, 180 px pour le choix de la
+     categorie) sont des LARGEURS de ligne ; la ligne mise en colonne, elles
+     donnaient un menu de 180 px et des champs de 160 px de haut (mesure a
+     375 px : contacts et Hinweise du Schicht-Detail). La colonne rend a
+     chaque enfant sa hauteur propre. */
+  .sd-telefon .sd-neu>*{flex:0 0 auto}
   .sd-telefon .sd-wert,.iv-telefon .iv-roh{flex:1 1 auto;width:100%}
   .sd-telefon .sd-eigentum-f{min-width:0}
   .sd-telefon .sd-weg{margin-left:0}
@@ -7941,9 +8135,48 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    ecrite UNE fois, sur une seule liste de selecteurs : le theme n'a pas de
    jeton pour elle (les regles .dok-regeln du gabarit l'ecrivent deja en dur),
    et la repeter serait trois dettes la ou une seule est due. */
+/* 29.09.2026 · F4 — la Dokument-Ansicht (.dka-*) REJOINT cette liste au lieu
+   de reecrire la meme encre une quatrieme fois : le commentaire ci-dessus dit
+   exactement pourquoi (« la repeter serait trois dettes la ou une seule est
+   due »), et la charte 4B interdit une couleur en dur de plus. */
 [data-theme=dark] .sd,[data-theme=dark] .iv,
 [data-theme=dark] .sd-kopf h3,[data-theme=dark] .iv-kopf h3,[data-theme=dark] .sd-wert,
-[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie{color:#D8DEE6}
+[data-theme=dark] .sd-roh-t,[data-theme=dark] .sd-kopie,
+[data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
+[data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .dka-hinweis,
+/* 01.10.2026 · L4 — le titre du bloc du responsable de collecte rejoint LA
+   MEME liste, pour la meme raison : il porte l encre sombre de la maison,
+   invisible sur le fond sombre, et une ecriture de plus de la meme encre serait
+   une couleur en dur supplementaire (charte 4B). L ACCENT GRAVE EST INTERDIT
+   DANS CE FICHIER : styles.js est un gabarit, et un accent grave y ferme la
+   chaine (regle de la maison). */
+[data-theme=dark] .dka-sammel>h5,
+/* 29.09.2026 · UPDATE 3 — la Checkliste (.ckl-*) rejoint la MEME liste, pour
+   la meme raison : une cinquieme ecriture de la meme encre serait une dette
+   de plus, et la charte 4B interdit une couleur en dur supplementaire. */
+[data-theme=dark] .ckl,[data-theme=dark] .ckl-kopf h3,[data-theme=dark] .ckl-h4,
+[data-theme=dark] .ckl-w,[data-theme=dark] .ckl-e-label,[data-theme=dark] .ckl-tab td,
+[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte,
+/* 29.09.2026 · update 4 — la famille .kvb-* rejoint la MEME liste, pour la
+   meme raison : une quatrieme ecriture de la meme encre claire serait une
+   dette de plus la ou une seule est due, et la charte 4B interdit une couleur
+   en dur supplementaire. */
+[data-theme=dark] .kvb,[data-theme=dark] .kvb-titel,[data-theme=dark] .kvb-block h4,
+[data-theme=dark] .kvb-wert,[data-theme=dark] .kvb-e-label,
+[data-theme=dark] .kvb-hinweis,
+/* 29.09.2026 · update 5 — les Kundenstammdaten (.kst-*) et la LNW-Vorbereitung
+   (.lnwv-*) rejoignent la MEME liste, pour la meme raison qu'au-dessus. */
+[data-theme=dark] .kst,[data-theme=dark] .kst-titel,[data-theme=dark] .kst-fiche h4,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-feld>span,
+[data-theme=dark] .lnwv,[data-theme=dark] .lnwv-titel,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .lnwv-hinweis,[data-theme=dark] .lnwv-offen li b,
+/* 29.09.2026 · C5 — l'Akte (.akt-*) rejoint la MEME liste, pour la meme
+   raison qu'au-dessus : une ecriture de plus de la meme encre claire serait
+   une dette la ou une seule est due. */
+[data-theme=dark] .akt,[data-theme=dark] .akt-kopf h3,[data-theme=dark] .akt-h4,
+[data-theme=dark] .akt-w,[data-theme=dark] .akt-e-label,[data-theme=dark] .akt-tab td,
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .akt-nr,[data-theme=dark] .akt-d-nr{color:#D8DEE6}
 [data-theme=dark] .sd,[data-theme=dark] .iv{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .sd-x{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .sd-sek,[data-theme=dark] .iv-sek,[data-theme=dark] .iv-fuss{border-top-color:${C.shell3}}
@@ -7955,4 +8188,5210 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
    est LE MEME que celui de .wchip.amber en sombre — une seule valeur. */
 [data-theme=dark] .sd-hinweis.kritisch{background:#2E1A19}
 [data-theme=dark] .iv-zeile.offen{background:#2E2213}
+
+/* ============================================================
+   F4 · 29.09.2026 — DOKUMENT-ANSICHT (.dka-*), ecran n°4 de la section 5.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE L'INCONNU, ici comme sur le papier : ce que le PDF imprime
+   « zu ergänzen », l'ecran le montre en ambre. Une seule grammaire visuelle
+   pour les deux surfaces — sinon l'ecran rassure et la feuille dement.
+   ============================================================ */
+.dka{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.dka-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.dka-titel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xl)}
+.dka-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm);width:100%}
+.dka-x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.dka-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.dka-akt{display:flex;gap:8px;flex-wrap:wrap}
+.dka-akt>button{min-height:44px}
+.dka-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.dka-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
+.dka-block{border-top:1px solid ${C.line};padding-top:12px}
+.dka-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
+.dka-block h5{margin:10px 0 6px;font-size:var(--fs-md);color:${C.slate}}
+/* Une section du gabarit (« A. Leistung », « B. Prüfpunkte ») : elle groupe et
+   respire, elle ne redessine rien. Sans cette regle, la classe etait posee a
+   l'ecran sans exister dans la feuille — le banc de la livraison l'a vu. */
+.dka-abschnitt{margin-top:10px}
+.dka-leer{color:${C.slate};font-size:var(--fs-sm);margin:6px 0 0}
+/* La grille : deux colonnes au bureau, UNE seule sous 430 px (point 3). */
+.dka-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.dka-zeile{display:flex;gap:8px;align-items:baseline;min-width:0;border-bottom:1px solid ${C.lineSoft};padding:4px 0}
+.dka-label{flex:0 0 42%;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+/* « break-word » et NON « anywhere » (banc « un mot ne se coupe pas en deux »,
+   13.09) : « anywhere » ramene la largeur minimale de la boite a UN caractere,
+   et une valeur de document porte des MOTS — un nom de chantier, un Kunde,
+   une periode. Le premier jet de ce bloc ecrivait « anywhere » et le garde l'a
+   vu. « break-word » autorise la meme coupure de secours mais garde la largeur
+   du plus long mot : « Musterfeld » ne descend pas en colonne de lettres.
+   ET AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer. Ce meme
+   commentaire l'a fait une fois, a 07 h 27, et vingt-et-un ecrans sont tombes
+   d'un coup — dont dix-huit qui n'ont rien a voir avec cette livraison. */
+.dka-wert{flex:1 1 auto;min-width:0;overflow-wrap:break-word;font-size:var(--fs-md);color:${C.ink}}
+.dka-wert.offen{color:${C.amber};font-style:italic}
+.dka-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dka-liste li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md);
+ border-left:3px solid ${C.lineSoft};padding-left:9px}
+.dka-liste li.dka-pflicht{border-left-color:${C.red}}
+.dka-e-label{font-weight:700;color:${C.ink}}
+.dka-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+/* Les cases du gabarit : VIDES, et elles le restent. */
+.dka-kaesten{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dka-kaesten li{display:flex;gap:9px;align-items:center;font-size:var(--fs-md)}
+.dka-box{flex:none;width:14px;height:14px;border:1.5px solid ${C.slate2};border-radius:3px;background:${C.card}}
+.dka-nr{flex:none;min-width:38px;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+.dka-tab-wrap{overflow-x:auto}
+.dka-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.dka-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
+.dka-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink}}
+/* Les zones de signature de l'apercu : le trait, le libelle, RIEN au-dessus. */
+.dka-sign{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.dka-sign-f{flex:1 1 180px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dka-sign-linie{display:block;height:28px;border-bottom:1px solid ${C.slate2}}
+.dka-sign-f small{color:${C.slate};font-size:var(--fs-xs)}
+.dka-rueck{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.dka-upload{min-height:44px;margin-top:8px}
+.dka-datei{display:none}
+.dka-versionen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dka-v-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.dka-version.aktuell .dka-v-btn{border-color:${C.prim};background:${C.primPale}}
+@media(max-width:430px){
+  .dka{padding:12px;border-radius:var(--r)}
+  .dka-gitter{grid-template-columns:1fr}
+  .dka-zeile{flex-direction:column;align-items:stretch;gap:2px}
+  .dka-label{flex:1 1 auto}
+  .dka-akt{flex-direction:column;align-items:stretch}
+  .dka-akt>button,.dka-upload{width:100%;justify-content:center}
+  .dka-sign-f{flex:1 1 100%}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que le bloc .sd/.iv, et l'encre claire vient de la liste
+   commune plus haut — pas d'un quatrieme hex. */
+[data-theme=dark] .dka{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .dka-block,[data-theme=dark] .dka-zeile,[data-theme=dark] .dka-tab td{border-color:${C.shell3}}
+[data-theme=dark] .dka-x,[data-theme=dark] .dka-v-btn{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .dka-version.aktuell .dka-v-btn{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .dka-hinweis{background:${C.shell3}}
+[data-theme=dark] .dka-box{background:${C.shell3};border-color:${C.slate2}}
+[data-theme=dark] .dka-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .dka-liste li.dka-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 3 · 29.09.2026 — BAUSTELLEN-CHECKLISTE (.ckl-*), phase C.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE L'INCONNU, ici comme sur le papier : ce que le PDF imprime
+   « zu ergaenzen », l'ecran le montre en ambre. Meme grammaire que .dka-*,
+   parce que c'est le meme document vu de deux cotes.
+   LA CASE OK EST UN CARRE VIDE, et elle le reste : aucune regle de ce bloc ne
+   la remplit, aucun :checked, aucun contenu. Rien ne la coche.
+   ============================================================ */
+.ckl{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.ckl-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.ckl-kopf-t{min-width:0;flex:1 1 auto}
+.ckl-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.ink}}
+.ckl-kopf-sub{color:${C.slate};font-size:var(--fs-sm);overflow-wrap:break-word}
+.ckl-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.ckl-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.ckl-sek{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.ckl-h4{margin:0;font-size:var(--fs-lg);color:${C.ink}}
+.ckl-bandeau{padding:6px 10px;background:${C.shell};color:${C.primSoft};border-radius:8px}
+.ckl-zeile{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.ckl-akte{font-family:${FONT_MONO};font-weight:700;color:${C.ink}}
+.ckl-zeitraum{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-nummern{font-family:${FONT_MONO};font-size:var(--fs-sm);margin-top:4px}
+.ckl-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.ckl-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.ckl-klein{font-size:var(--fs-xs);color:${C.slate}}
+.ckl-quelle{font-family:${FONT_MONO};font-size:var(--fs-xs)}
+.ckl-leer{font-size:var(--fs-sm)}
+.ckl-mini{margin-left:6px}
+/* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
+.ckl-gitter{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.ckl-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ckl-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700}
+.ckl-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+/* L'inconnu porte sa couleur, la meme qu'au papier — et il est aussi ECRIT
+   (« zu ergaenzen ») : une couleur seule ne se lit pas sur un ecran en noir
+   et blanc ni par qui ne distingue pas l'ambre. */
+.ckl-w{color:${C.ink}}
+.ckl-offen{color:${C.amber};font-style:italic}
+.ckl-tab-wrap{overflow-x:auto}
+.ckl-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ckl-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700;
+ position:sticky;top:0}
+.ckl-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
+.ckl-nr{font-family:${FONT_MONO};color:${C.slate};white-space:nowrap}
+.ckl-num{text-align:right}
+.ckl-ok-sp{width:38px;text-align:center}
+/* LE CARRE VIDE. Il n'a ni contenu, ni etat, ni :checked — seul un humain le
+   remplit, sur le papier, apres avoir regarde. */
+.ckl-box{display:inline-block;width:14px;height:14px;border:1.5px solid ${C.slate2};
+ border-radius:3px;background:${C.card}}
+.ckl-block{display:flex;flex-direction:column;gap:6px}
+.ckl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ckl-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
+.ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
+.ckl-e-label{font-weight:700;color:${C.ink}}
+.ckl-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-versionen{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ckl-v-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.ckl-v-nr{font-weight:700}
+.ckl-v-zeit{color:${C.slate};font-size:var(--fs-sm)}
+.ckl-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 29.09.2026 · C5 — L'ENCRE DE CE BOUTON ETAIT BLANCHE SUR L'OR : 3,24:1,
+   sous les 4,5:1 de la charte 4B (point 1), mesure par le banc de cascade a
+   la fusion des quatre livraisons de la phase C. L'or de la maison ne bouge
+   pas (C.prim est inchange, le banc de la charte l'exige) ; c'est l'encre
+   qui change, pour un JETON du theme et non une valeur en dur : C.ink donne
+   4,66:1. C'est aussi ce que fait .btn-prim de la maison depuis toujours —
+   une encre sombre sur l'or, jamais du blanc. */
+.ckl-akt-btn{min-height:44px;background:${C.prim};color:${C.ink};border:1px solid ${C.primDeep};
+ border-radius:12px;padding:8px 16px;font-family:inherit;font-weight:700}
+.ckl-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit;align-self:flex-start}
+@media(max-width:430px){
+  .ckl{padding:12px;border-radius:var(--r)}
+  .ckl-gitter{grid-template-columns:1fr}
+  .ckl-akt{flex-direction:column;align-items:stretch}
+  .ckl-akt>button,.ckl-mehr{width:100%;justify-content:center}
+  .ckl-tab{font-size:var(--fs-xs)}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que les blocs .sd / .iv / .dka, et l'encre claire vient de la
+   liste commune plus haut — pas d'un hex de plus. */
+[data-theme=dark] .ckl{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ckl-sek,[data-theme=dark] .ckl-tab td{border-color:${C.shell3}}
+[data-theme=dark] .ckl-x,[data-theme=dark] .ckl-v-btn,[data-theme=dark] .ckl-mehr{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ckl-hinweis{background:${C.shell3}}
+[data-theme=dark] .ckl-box{background:${C.shell3};border-color:${C.slate2}}
+[data-theme=dark] .ckl-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .ckl-liste li.ckl-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 4 · 29.09.2026 — KONTROLLE VORBEREITEN (.kvb-*), ecran n°5.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   MEME GRAMMAIRE QUE .dka-* : l'ambre marque l'inconnu, la pastille porte le
+   statut, le rouge porte l'obligation. Deux ecrans qui parlent du meme objet
+   (le Dokument) ne peuvent pas avoir deux langues visuelles.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer.
+   ============================================================ */
+.kvb{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.kvb-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:40px}
+.kvb-titel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xl)}
+.kvb-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm);width:100%}
+.kvb-x{position:absolute;top:0;right:0;width:36px;height:36px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.kvb-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.kvb-block{border-top:1px solid ${C.line};padding-top:12px}
+.kvb-block h4{margin:0 0 8px;font-size:var(--fs-lg);color:${C.ink}}
+.kvb-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.kvb-zeile{display:flex;gap:8px;align-items:baseline;min-width:0;border-bottom:1px solid ${C.lineSoft};padding:4px 0}
+.kvb-label{flex:0 0 42%;color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+/* break-word et non anywhere : un nom de chantier garde ses mots entiers
+   (banc « un mot ne se coupe pas en deux », 13.09). */
+.kvb-wert{flex:1 1 auto;min-width:0;overflow-wrap:break-word;font-size:var(--fs-md);color:${C.ink}}
+.kvb-wert.offen{color:${C.amber};font-style:italic}
+.kvb-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};
+ font-size:var(--fs-sm);margin:8px 0 0}
+.kvb-warn{border-left:3px solid ${C.amber};padding-left:10px;color:${C.amber};font-size:var(--fs-sm);margin:6px 0 0}
+.kvb-leer{color:${C.slate};font-size:var(--fs-sm);margin:6px 0 0}
+.kvb-wahl{display:flex;gap:8px;flex-wrap:wrap}
+.kvb-wahl .chip-pick{min-height:44px}
+/* Les jours proposes : une cible de 44 px chacun, et l'etat CHOISI se lit sur
+   la bordure et le fond, jamais sur la seule couleur du texte. */
+.kvb-tage{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kvb-tag{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;min-width:92px;
+ padding:7px 12px;border-radius:12px;border:1px solid ${C.line};background:${C.paper};color:${C.ink};
+ font-family:inherit;font-size:var(--fs-sm);text-align:left}
+.kvb-tag b{font-size:var(--fs-md)}
+.kvb-tag small{color:${C.slate};font-size:var(--fs-xs)}
+.kvb-tag.aktiv{border-color:${C.prim};background:${C.primPale}}
+.kvb-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.kvb-liste li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md);
+ border-left:3px solid ${C.lineSoft};padding-left:9px}
+.kvb-liste li.kvb-pflicht{border-left-color:${C.red}}
+.kvb-e-label{font-weight:700;color:${C.ink}}
+.kvb-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.kvb-akt{display:flex;gap:8px;flex-wrap:wrap}
+.kvb-akt>button{min-height:44px}
+/* Wortlaut 270 ④ : les gestes de la QM-Freigabe, sous le Vorlagenstand. Une
+   rangee a elle, et non .kvb-akt : celle-ci est le PIED de l ecran (filet,
+   rembourrage, bande collee au bas), et le geste de l ecran reste
+   « Kontrollbogen vorbereiten ». Libérer est un acte rare du QM : un bouton
+   secondaire, a sa largeur au bureau, sur la ligne au pouce. */
+.kvb-freigabe{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kvb-freigabe>button{min-height:var(--tap)}
+/* L'apercu du document vit dans son propre cadre : .dka apporte deja le sien,
+   on ne lui en ajoute pas un second. */
+.kvb-dok{padding-top:14px}
+@media(max-width:430px){
+  .kvb{padding:12px;border-radius:var(--r)}
+  .kvb-gitter{grid-template-columns:1fr}
+  .kvb-zeile{flex-direction:column;align-items:stretch;gap:2px}
+  .kvb-label{flex:1 1 auto}
+  .kvb-akt,.kvb-wahl{flex-direction:column;align-items:stretch}
+  .kvb-akt>button,.kvb-wahl .chip-pick{width:100%;justify-content:center}
+  .kvb-freigabe>button{width:100%;justify-content:center}
+  .kvb-tage{display:grid;grid-template-columns:1fr;gap:6px}
+  .kvb-tag{width:100%}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que .dka, et l'encre claire vient de la liste commune plus
+   haut, ou cette famille est nommee. */
+[data-theme=dark] .kvb{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .kvb-block,[data-theme=dark] .kvb-zeile{border-color:${C.shell3}}
+[data-theme=dark] .kvb-x,[data-theme=dark] .kvb-tag{background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .kvb-tag.aktiv{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .kvb-hinweis{background:${C.shell3}}
+[data-theme=dark] .kvb-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .kvb-liste li.kvb-pflicht{border-left-color:${C.red}}
+
+/* ============================================================
+   UPDATE 5 · 29.09.2026 — KUNDENSTAMMDATEN (.kst-*) et LNW-VORBEREITUNG
+   (.lnwv-*), ecrans n°7 et n°6 de la section 5 du concept.
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   L'AMBRE MARQUE CE QUI N'EST PAS REGLE, le ROUGE ce qui BLOQUE, et le statut
+   se lit dans sa pastille (.wchip) — jamais dans la couleur d'un bouton.
+   ============================================================ */
+.kst,.lnwv{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.kst-kopf,.lnwv-kopf{display:flex;flex-direction:column;gap:4px;position:relative;padding-right:40px}
+.kst-titel,.lnwv-titel{margin:0;font-size:var(--fs-xl)}
+.kst-hinweis,.lnwv-hinweis{margin:0;color:${C.body};font-size:var(--fs-sm)}
+.lnwv-meta{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.kst-refus,.lnwv-refus{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+/* Wortlaut 249 : LE CHAMP QUI ATTEND LA FIN DU MOT (GeduldigesFeld).
+   Le motif du refus vit SOUS le champ, pas dans une bulle qui part a chaque
+   touche. Il prend la meme langue visuelle que .kst-refus (barre rouge,
+   fond doux) en plus petit, parce qu il parle d UN champ et non de l ecran.
+   Le champ garde toute sa largeur : la boite ne le retrecit pas. */
+.gf{display:block;width:100%}
+.gf>input,.gf>textarea{width:100%}
+.gf-refus{display:block;margin-top:4px;border-left:3px solid ${C.red};background:${C.redSoft};
+ color:${C.red};padding:5px 8px;border-radius:6px;font-size:var(--fs-sm);font-weight:600;
+ white-space:normal;overflow-wrap:break-word}
+@media (max-width:430px){.gf-refus{font-size:var(--fs-xs)}}
+.kst-warn,.lnwv-warn{display:flex;flex-direction:column;gap:6px;border-left:3px solid ${C.amber};
+ background:${C.amberSoft};color:${C.amber};padding:10px 12px;border-radius:8px;font-size:var(--fs-sm)}
+.kst-warn-zeile,.lnwv-warn-zeile{margin:6px 0 0;border-left:3px solid ${C.amber};padding-left:10px;
+ color:${C.amber};font-size:var(--fs-sm)}
+.kst-tags,.lnwv-tags{display:flex;gap:6px;flex-wrap:wrap}
+.kst-tag,.lnwv-tag{background:${C.paper};border:1px solid ${C.line};border-radius:999px;
+ padding:5px 11px;min-height:32px;color:${C.ink};font-size:var(--fs-xs);font-family:inherit}
+.kst-liste{display:flex;flex-direction:column;gap:4px}
+.kst-zeile{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;min-height:44px;
+ text-align:left;background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:6px 12px;
+ color:${C.ink};font-family:inherit;font-size:var(--fs-md)}
+.kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.primPale}}
+.kst-name{min-width:0;overflow-wrap:break-word}
+.kst-leer,.lnwv-leer{color:${C.slate};font-size:var(--fs-sm);margin:0}
+.kst-neu{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.kst-neu .btn-ghost{min-height:44px}
+.kst-feld{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:var(--fs-sm);color:${C.slate}}
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea{min-height:44px;background:${C.paper};color:${C.ink};
+ border:1px solid ${C.line};border-radius:10px;padding:8px 10px;font-family:inherit;font-size:var(--fs-md)}
+.kst-feld>textarea{min-height:60px}
+.kst-fiche{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.kst-fiche h4{margin:0;font-size:var(--fs-lg)}
+.kst-gitter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.kst-breit{grid-column:1 / -1}
+.kst-quelle,.lnwv-quelle{margin:0;color:${C.slate};font-size:var(--fs-sm)}
+.kst-codes{border-top:1px solid ${C.lineSoft};padding-top:10px}
+.kst-codes h5{margin:0 0 6px;font-size:var(--fs-md);color:${C.slate}}
+.kst-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.kst-tab th{text-align:left;color:${C.slate};font-size:var(--fs-xs);padding:4px 6px;
+ border-bottom:1px solid ${C.line};font-weight:700}
+.kst-tab td{padding:6px;border-bottom:1px solid ${C.lineSoft};vertical-align:top;color:${C.ink}}
+.kst-fn-name,.kst-kandidat,.kst-grund{display:block;color:${C.slate};font-size:var(--fs-xs);margin-top:2px}
+.kst-verboten{color:${C.red};font-weight:700;font-size:var(--fs-xs)}
+.kst-code-feld{width:64px;min-height:44px;text-align:center;text-transform:uppercase;
+ background:${C.paper};color:${C.ink};border:1px solid ${C.line};border-radius:10px;
+ font-family:${FONT_MONO};font-size:var(--fs-md)}
+.lnwv-empf{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;background:${C.lineSoft};
+ border-radius:8px;padding:9px 12px;font-size:var(--fs-md);color:${C.ink}}
+.lnwv-empf.lnwv-empf-offen{background:${C.amberSoft}}
+.lnwv-label{color:${C.slate};font-size:var(--fs-sm);font-weight:700}
+.lnwv-fehlt{color:${C.amber};font-weight:700}
+.lnwv-perioden{display:flex;flex-direction:column;gap:10px}
+.lnwv-periode{border:1px solid ${C.line};border-radius:12px;padding:10px 12px;
+ display:flex;flex-direction:column;gap:6px;background:${C.paper};color:${C.ink}}
+.lnwv-p-kopf{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.lnwv-p-zahlen{display:flex;gap:10px;flex-wrap:wrap;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-offen{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.lnwv-offen li{border-left:3px solid ${C.red};padding-left:9px;font-size:var(--fs-sm)}
+.lnwv-offen li span{display:block;color:${C.slate};font-size:var(--fs-xs)}
+.lnwv-details summary{min-height:44px;display:flex;align-items:center;color:${C.slate};font-size:var(--fs-sm)}
+.lnwv-akt{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.lnwv-akt>button{min-height:44px}
+@media(max-width:430px){
+  .kst,.lnwv{padding:12px;border-radius:var(--r)}
+  .kst-gitter{grid-template-columns:1fr}
+  .kst-neu,.lnwv-akt{flex-direction:column;align-items:stretch}
+  .kst-neu .btn-ghost,.lnwv-akt>button{width:100%;justify-content:center}
+  .kst-zeile{flex-direction:column;align-items:flex-start;gap:4px}
+  .kst-tab,.kst-tab tbody,.kst-tab tr,.kst-tab td{display:block;width:100%}
+  .kst-tab thead{display:none}
+  .kst-tab tr{border-bottom:1px solid ${C.line};padding:6px 0}
+  .kst-tab td{border-bottom:none;padding:2px 0}
+  .kst-code-feld{width:100%}
+  .lnwv-empf{flex-direction:column;align-items:flex-start}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que les blocs .sd/.iv/.dka, et l'encre claire vient de la
+   liste commune plus haut. */
+[data-theme=dark] .kst,[data-theme=dark] .lnwv{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .kst-fiche,[data-theme=dark] .kst-codes,[data-theme=dark] .kst-tab th,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .lnwv-periode{border-color:${C.shell3}}
+[data-theme=dark] .lnwv-x,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-tag,
+[data-theme=dark] .lnwv-tag,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .kst-feld>input,[data-theme=dark] .kst-feld>select,
+[data-theme=dark] .kst-feld>textarea,[data-theme=dark] .kst-code-feld{background:${C.shell3};
+ border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .kst-zeile.kst-aktiv{border-color:${C.prim};background:${C.shell}}
+[data-theme=dark] .lnwv-empf{background:${C.shell3}}
+[data-theme=dark] .lnwv-offen li{border-left-color:${C.red}}
+
+/* ============================================================
+   C5 · 29.09.2026 — L'AKTE (.akt-*) et LE PANNEAU DE LA PHASE C (.phc-*).
+   Charte 4B : chaque couleur vient de C.* (aucun hex neuf), aucun !important,
+   une colonne sous 430 px, cibles de 44 px, sombre complet.
+   MEME GRAMMAIRE que .dka-*, .ckl-* et .kvb-* : l'ambre marque l'inconnu, la
+   pastille porte le statut, le rouge porte l'obligation. Cinq ecrans qui
+   parlent du meme dossier ne peuvent pas avoir cinq langues visuelles.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT, un accent
+   grave referme le literal et l'app entiere cesse de se transformer.
+
+   LE VOILE N'EST PAS UN position:fixed SEUL. n°301 et n°438 : un ancetre qui
+   porte transform ou filter RECADRE un enfant fixed sur lui-meme, et la
+   modale part hors ecran sans que rien ne le dise. Ce voile est donc pose
+   par l'hote monte au PREMIER niveau de l'app, hors de toute pile
+   transformee — et le banc de la charte le verifie par sa cascade.
+   ============================================================ */
+.phc-voile{position:fixed;inset:0;z-index:60;background:rgba(8,14,22,.6);
+ display:flex;align-items:flex-start;justify-content:center;
+ overflow-y:auto;padding:18px 14px;box-sizing:border-box}
+/* Le rembourrage s'AJOUTE a la hauteur sans border-box : c'est le defaut
+   mesure du 100svh qui deborde. Les deux boites le portent. */
+.phc-panel{width:100%;max-width:960px;box-sizing:border-box;position:relative}
+.phc-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:10px;
+ border:1px solid ${C.line};background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+
+.akt{display:flex;flex-direction:column;gap:14px;background:${C.card};border:1px solid ${C.line};
+ border-radius:var(--r2);padding:16px;box-shadow:var(--sh);color:${C.ink}}
+.akt-kopf{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative;padding-right:52px}
+.akt-kopf-t{min-width:0;flex:1 1 auto}
+.akt-kopf h3{margin:0;font-size:var(--fs-xl);color:${C.ink}}
+.akt-kopf-sub{color:${C.slate};font-size:var(--fs-sm);overflow-wrap:break-word}
+.akt-nr{font-family:${FONT_MONO};font-weight:700}
+.akt-x{position:absolute;top:0;right:0;width:44px;height:44px;border-radius:10px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-size:var(--fs-xl);line-height:1}
+.akt-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:8px;font-size:var(--fs-md);font-weight:700}
+.akt-sek{border-top:1px solid ${C.line};padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.akt-h4{margin:0;font-size:var(--fs-lg);color:${C.ink}}
+.akt-zeile{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
+.akt-hinweis{background:${C.lineSoft};border-radius:8px;padding:9px 12px;color:${C.body};font-size:var(--fs-sm)}
+.akt-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.akt-klein{font-size:var(--fs-xs);color:${C.slate}}
+.akt-quelle{font-family:${FONT_MONO}}
+.akt-leer{font-size:var(--fs-sm)}
+.akt-nummern{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+/* La grille de l'en-tete : deux colonnes au bureau, une sous 430 px. */
+.akt-gitter{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0}
+.akt-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.akt-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700}
+.akt-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+/* L'inconnu porte sa couleur, ET il est ECRIT (« zu ergaenzen ») : une
+   couleur seule ne se lit ni en noir et blanc ni par qui ne distingue pas
+   l'ambre. */
+.akt-w{color:${C.ink}}
+.akt-offen{color:${C.amber};font-style:italic}
+.akt-tab-wrap{overflow-x:auto}
+.akt-tab{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.akt-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
+.akt-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
+.akt-num{text-align:right}
+/* 01.10.2026 . UNE PASTILLE FENDUE EN DEUX MOITIES D OVALE.
+   Mesure a 480 px : quatre pastilles sur quarante-quatre se cassaient sur
+   deux lignes, trois « NICHT BEWERTET » de la table et le « NICHT
+   VOLLSTAENDIG » du Nachweis-Paket. Un span inline se fragmente, et
+   box-decoration-break vaut slice : chaque moitie recoit la moitie de la
+   pilule. L avertissement le plus important de la section se lisait donc en
+   deux morceaux, dans un ovale coupe.
+
+   LA FENTE N ARRIVE PAS A TOUTES LES LARGEURS, et c est pour cela qu elle
+   avait echappe a la revue : balayage au pixel, elle vit entre 213 et 270 px
+   de conteneur, puis entre 411 et 498. A 375 px le conteneur mesure 334 et
+   passe entre les deux. C etait un intervalle heureux, pas une garde.
+
+   inline-block empeche la fragmentation : la pilule entoure son texte replie
+   au lieu d etre coupee. La regle reste CIBLEE : posee sur .wchip elle-meme,
+   elle ferait gagner deux pixels de hauteur aux dix-sept pastilles inline de
+   cette seule page et jusqu a neuf a leurs parents, parce qu un padding
+   vertical pousse la ligne en inline-block et pas en inline. Ce choix la
+   appartient a qui tient .wchip, pas a cet ecran. La maison a d ailleurs deja
+   fait le meme geste localement pour .k2-mat td.c .wchip, au 11.09. */
+[data-anker="akte.audit-zeilen"] .wchip,
+[data-anker="akte.audit-paket-stand"] .wchip{display:inline-block}
+.akt-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.akt-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
+.akt-liste li.akt-pflicht{border-left-color:${C.red}}
+.akt-e-label{font-weight:700;color:${C.ink}}
+.akt-e-grund{color:${C.slate};font-size:var(--fs-sm)}
+.akt-dok{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.akt-d-btn{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;min-height:44px;text-align:left;
+ background:${C.paper};border:1px solid ${C.line};border-radius:12px;padding:8px 12px;color:${C.ink};font-family:inherit}
+.akt-d-nr{font-weight:700}
+.akt-d-v{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+.akt-d-zeit,.akt-d-fix{color:${C.slate};font-size:var(--fs-sm)}
+.akt-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Les deux portes de la phase C posees sur le Schicht-Detail. Elles vivent
+   dans une .sd-sek, donc elles heritent de sa bordure et de son espace ; il
+   ne manquait que la RANGEE et la cible de 44 px. */
+.sd-phasec{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px}
+.sd-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit}
+.sd-mehr:disabled{opacity:.45}
+/* L'encre de l'or est SOMBRE, jamais blanche : 4,66:1 contre 3,24:1 — la
+   meme lecon que .ckl-akt-btn a coutee a la fusion de la phase C. */
+.akt-mehr{min-height:44px;background:${C.paper};color:${C.ink};border:1px solid ${C.line};
+ border-radius:12px;padding:8px 14px;font-family:inherit}
+@media(max-width:430px){
+  .phc-voile{padding:10px 8px}
+  .akt{padding:12px;border-radius:var(--r)}
+  .akt-gitter{grid-template-columns:1fr}
+  .akt-akt,.sd-phasec{flex-direction:column;align-items:stretch}
+  .akt-akt>button,.sd-phasec>button{width:100%;justify-content:center}
+  .akt-tab{font-size:var(--fs-xs)}
+}
+/* Le sombre, complet et non partiel (point 10). Aucune valeur neuve : les
+   memes jetons que .dka / .ckl / .kvb, et l'encre claire vient de la liste
+   commune plus haut, ou ces deux familles sont nommees. */
+[data-theme=dark] .akt{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .akt-sek,[data-theme=dark] .akt-tab td{border-color:${C.shell3}}
+[data-theme=dark] .akt-x,[data-theme=dark] .phc-x,
+[data-theme=dark] .akt-d-btn,[data-theme=dark] .akt-mehr,[data-theme=dark] .sd-mehr{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .akt-hinweis{background:${C.shell3}}
+[data-theme=dark] .akt-liste li{border-left-color:${C.shell3}}
+[data-theme=dark] .akt-liste li.akt-pflicht{border-left-color:${C.red}}
+
+/* 29.09.2026 · apres la fusion de la phase C — trois classes posees a l'ecran
+   sans regle dans la feuille (garde design.klassen-existieren) : l'onglet de la
+   LNW-Vorbereitung (.lnw-tab, .lnw-wahl) et l'avertissement du Postfach
+   (.ln-warn). Un texte affiche sans mise en forme, sans erreur, est un manque
+   muet. Variables du theme seulement, aucune cascade forcee. */
+.lnw-tab{display:flex;flex-direction:column;gap:12px}
+.lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* 29.09.2026, P0 : les COULEURS de cette regle sont relevees sur les jetons
+   de statut, sa geometrie est celle que l autre fenetre a posee. Ecrites en
+   dur, elles peignaient un rouge sombre sur un bleu de coque : le resolveur
+   hors ligne lit 2,30:1 en clair et 1,89:1 en sombre, pour un seuil de 4,5.
+   Le texte de l alerte etait illisible dans les deux themes, et la garde de
+   la charte 4B le disait. Sur les jetons : 5,82:1 et 7,63:1. Le 13px allait
+   au meme endroit, hors de l echelle des six tailles.
+   P1, fusion du 29.09 : les deux fenetres ont ecrit la MEME regle, la meme
+   geometrie, deux jeux de couleurs. Aucune declaration n est perdue ici : la
+   version aux jetons dit tout ce que disait la version en dur (marge, fond,
+   encre, liseré, taille), et elle passe la charte 4B que l autre echouait. */
+.ln-warn{margin:8px 0;padding:8px 12px;border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+/* Le jeton bascule deja de lui-meme : cette ligne ne fait plus que le dire. */
+[data-theme=dark] .ln-warn{background:var(--st-gefahr-fl)}
+@media (max-width:430px){.lnw-wahl{flex-direction:column;align-items:stretch}}
+
+/* ============================================================   == ANKER-P0-SPRACHE == LE LANGAGE DE DESIGN DE LA MAISON, EN JETONS
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept.
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   tout ce qui a ete livre en phases A, B et C et tout ce qui viendra
+   doit etre mobile responsive, raffine, beau, premium, sur telephone ET
+   sur ordinateur.
+
+   CE QUI MANQUAIT, MESURE AVANT D ECRIRE (sonde de cascade hors ligne,
+   docs/DESIGN-PREMIUM.md section 0) :
+     1. la feuille avait des jetons de MATIERE (--sp-*, --r-*, --sh-*,
+        --tr, --bd, --ring, --tap) et TROIS jetons de texte, mais aucun
+        jeton de ROLE : pas de fond, pas de surface, pas d encre, pas de
+        lisere, pas d accent, pas de statut. Un ecran neuf n avait donc
+        rien a citer et ecrivait une couleur en dur — c est ainsi que la
+        feuille en a accumule 463 pour 37 variables (concept, 4B.1) ;
+     2. onze tailles de police existaient, et rien ne disait laquelle est
+        un titre et laquelle une etiquette ;
+     3. .btn-danger n existait nulle part : une action destructrice
+        n avait aucun bouton norme, chaque ecran s en fabriquait un ;
+     4. .card et .field n existaient pas davantage ;
+     5. un chiffre dans une CELLULE de tableau n avait pas de classe pour
+        s aligner a droite en chiffres tabulaires (.inp.num ne vaut que
+        pour un champ de saisie) ;
+     6. les zones sures du telephone etaient ecrites a la main, une par
+        une, dans une dizaine de regles ;
+     7. trois classes ecrites par des ecrans de la phase C n etaient
+        declarees nulle part (.ln-warn, .lnw-tab, .lnw-wahl) : le banc
+        design.klassen-existieren etait ROUGE sur la tete de branche.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne renomme aucune variable et n en
+   retire aucune : --card et --green restent, et les jetons de role qui
+   portent la meme valeur sont declares EGAUX a eux, ce qu un banc
+   verifie dans les deux themes. Il ne repose aucune propriete que les
+   rondes responsive posent plus haut (rembourrage de .sec-b, largeurs de
+   champs, hauteurs au pouce, rayons du telephone), et ses propres media
+   queries sont en FIN de bloc : le telephone garde le dernier mot.
+   La PALETTE CLAIRE ne bouge pas d un ton : chaque jeton clair cite la
+   palette C. Le sombre ajoute deux valeurs, et deux seulement, parce que
+   la maison n avait aucun bleu d information lisible sur du charbon ;
+   elles sont nommees et prouvees au banc.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+
+   Garde : src/__tests__/p0.design-premium.test.js
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+:root{
+ /* -- LA MATIERE QUI MANQUAIT. Le reste (--sp-1..7, --r-s/m/l, --sh-1..3,
+       --bd, --ring, --tap, --tr, --tr-slow) est deja pose plus haut. -- */
+ --r-voll:999px;          /* la pilule : pastille, compteur, bascule */
+ --r-knopf:13px;          /* le rayon d un bouton, mesure sur .btn-ghost */
+ /* Le mouvement tient dans une bande de 120 a 200 ms. 120 pour un etat
+    qu on provoque (survol, appui), 170 pour ce qu on deplace, 200 pour ce
+    qui entre. --tr-slow (220 ms) reste tel quel pour les surfaces qui le
+    citent depuis le 05.09 : on ne redessine pas une cadence epinglee. */
+ --tr-fix:120ms cubic-bezier(.2,.7,.3,1);
+ --tr-ein:200ms cubic-bezier(.2,.7,.3,1);
+ /* Les zones sures du telephone, nommees une fois pour toutes. */
+ --sicher-oben:env(safe-area-inset-top,0px);
+ --sicher-unten:env(safe-area-inset-bottom,0px);
+ --sicher-links:env(safe-area-inset-left,0px);
+ --sicher-rechts:env(safe-area-inset-right,0px);
+ /* -- SIX TAILLES, DEUX GRAISSES, TROIS INTERLIGNES. Les six citent
+       l echelle existante : celui qui agrandit la police depuis son pied
+       de barre laterale les fait grandir toutes, sans qu aucune regle ait
+       a le savoir. La troisieme graisse (900) n est PAS une graisse de
+       texte : elle appartient au chiffre et a la pastille, et elle est
+       nommee ici pour qu on cesse de l employer ailleurs. -- */
+ --t-display:var(--fs-3xl);
+ --t-titel:var(--fs-2xl);
+ --t-kopf:var(--fs-lg);
+ --t-text:var(--fs-md);
+ --t-klein:var(--fs-sm);
+ --t-mikro:var(--fs-xxs);
+ --fw-text:600;--fw-stark:800;--fw-zahl:900;
+ --lh-eng:1.25;--lh-text:1.5;--lh-lesen:1.6;
+ /* -- LA MESURE DE L ORDINATEUR. Une colonne de texte plus large que 76
+       signes se relit mal : l oeil perd le debut de la ligne suivante. -- */
+ --lese:76ch;
+ --gitter-spalten:12;
+ --gitter-lueck:var(--sp-4);
+ --spalte-min:240px;
+ /* -- LES ROLES DE COULEUR, THEME CLAIR. Chacun cite la palette C : la
+       palette claire ne bouge pas. --grund est la valeur PLATE sous le
+       degrade de .app-bg ; c est elle qu on mesure un contraste contre.
+       En clair, la hauteur se porte par l OMBRE et non par la couleur :
+       --flaeche et --flaeche-hoch valent donc le meme blanc, et c est
+       --sh-2 contre --sh-3 qui les separe. En sombre, l inverse. -- */
+ --grund:${C.paper};
+ --flaeche:${C.card};
+ --flaeche-hoch:${C.card};
+ --flaeche-tief:${C.lineSoft};
+ --tinte:${C.ink};
+ --linie:${C.line};
+ --linie-weich:${C.lineSoft};
+ --linie-stark:#E2D9C8;
+ --akzent:${C.prim};
+ --akzent-weich:${C.primPale};
+ --akzent-tinte:#221A08;
+ /* L OR DE LA MARQUE N EST PAS L OR DU TEXTE, et c est la mesure qui le
+    dit : --akzent sur --akzent-weich rend 2,73:1, exactement le chiffre
+    que le sweep du 29.09 a releve a l ecran (ecart 2). --akzent peint
+    donc des liseres, des filets et des fonds, jamais du texte sur une
+    surface pale ; --akzent-tx est l or qui porte du TEXTE, et il vaut en
+    clair la meme valeur que le --tx-gold que la feuille emploie deja.
+    Il l ECRIT au lieu de le citer, et c est voulu : la garde de la charte
+    4B veut qu un jeton de texte ne peigne que du texte, donc qu aucune
+    declaration autre qu un color: ne cite --tx-gold. L egalite des deux
+    valeurs est prouvee au banc plutot que portee par un renvoi. */
+ --akzent-tx:#6F5926;
+ --fokus:${C.prim};
+ /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
+    pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
+    jamais ce qu un bouton peint. */
+ --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
+ --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
+ --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
+ --st-info:${C.blue};--st-info-fl:#E7EEF6;
+ --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+ /* L ENCRE QUI SE POSE SUR UN STATUT PLEIN. Une pastille de statut peint
+    son encre sur sa SURFACE (--st-x-fl) ; un compteur, lui, peint le
+    statut en APLAT et pose son texte dessus. Les deux sens ne prennent
+    pas la meme encre, et en sombre ils s inversent : le rouge sombre
+    est CLAIR, donc l encre qui s y pose doit etre foncee. Sans ce jeton,
+    le compteur ecrivait un blanc litteral et devenait illisible des que
+    le theme changeait. Prouve a 6,88:1 en clair, 7,83:1 en sombre. */
+ --st-voll-tx:${C.card};
+}
+[data-theme=dark]{
+ /* Les six surfaces sombres sont celles que la feuille emploie deja —
+    aucune n est inventee ici. --st-info et --st-info-fl sont les DEUX
+    seules valeurs neuves du bloc : la maison n avait aucun bleu
+    d information lisible sur du charbon (le bleu clair #E7EEF6 de la
+    pastille restait une tache creme au milieu d un ecran sombre). */
+ --grund:#141922;
+ --flaeche:#1B222D;
+ --flaeche-hoch:#232C39;
+ --flaeche-tief:#161C26;
+ --tinte:#E4EAF2;
+ --linie:#28323F;
+ --linie-weich:#242E3B;
+ --linie-stark:#3A4656;
+ --akzent:${C.primSoft};
+ --akzent-weich:#26221A;
+ --akzent-tinte:#221A08;
+ /* En sombre, l or de la marque EST lisible sur sa surface sombre
+    (8,54:1) : les deux jetons se rejoignent, et c est mesure. */
+ --akzent-tx:${C.primSoft};
+ --fokus:${C.primSoft};
+ --st-ok:#8FD19E;--st-ok-fl:#16261A;
+ --st-warn:#D9A05B;--st-warn-fl:#2E2213;
+ --st-gefahr:#E39A96;--st-gefahr-fl:#2A1614;
+ --st-info:#9CC0EA;--st-info-fl:#16212E;
+ --st-neutral:#9AA4B2;--st-neutral-fl:#232D3A;
+ --st-voll-tx:var(--grund);
+}
+/* Le papier est blanc dans les deux themes : imprimer depuis le sombre
+   poserait sinon de l encre claire sur du blanc. Meme doctrine que le
+   retour deja pose pour --tx-body et --tx-muted. */
+@media print{
+ :root,[data-theme=dark]{
+  /* Les deux encres de texte que la maison rendait deja au papier sont
+     REPOSEES ici : ce bloc vient apres l autre, et la garde de la charte
+     4B lit le DERNIER retour d impression. Un retour qui ne porterait que
+     les jetons neufs laisserait les anciens au theme de l ecran. */
+  --tx-body:${C.body};--tx-muted:${C.slate};
+  --grund:${C.paper};--flaeche:${C.card};--flaeche-hoch:${C.card};
+  --flaeche-tief:${C.lineSoft};--tinte:${C.ink};
+  --linie:${C.line};--linie-weich:${C.lineSoft};--linie-stark:#E2D9C8;
+  --akzent:${C.prim};--akzent-weich:${C.primPale};--akzent-tx:#6F5926;--fokus:${C.prim};
+  --st-ok:${C.green};--st-ok-fl:${C.greenSoft};
+  --st-warn:${C.amber};--st-warn-fl:${C.amberSoft};
+  --st-gefahr:${C.red};--st-gefahr-fl:${C.redSoft};
+  --st-info:${C.blue};--st-info-fl:#E7EEF6;
+  --st-neutral:${C.slate};--st-neutral-fl:${C.lineSoft};
+  --st-voll-tx:${C.card};
+ }
+}
+
+/* -- 1 · LE BOUTON DANGEREUX. Il n existait pas. Une action qui detruit
+      se lit dans son bouton AVANT le clic : liseret et encre de statut,
+      jamais un aplat rouge qui crie. Le desactive garde son texte lisible
+      et DIT pourquoi par son title (audit-knopf-ohne-grund) : le CSS ne
+      peut pas poser ce title, l ecran le doit. -- */
+.btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);
+ padding:10px 15px;font-size:var(--t-text);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);box-shadow:var(--sh-1);
+ transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr),background var(--tr),color var(--tr)}
+.btn-danger:hover:not(:disabled){border-color:var(--st-gefahr);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.btn-danger:active:not(:disabled){transform:translateY(0) scale(.985)}
+.btn-danger:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.btn-danger:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 2 · LES PASTILLES DE STATUT lisent desormais leurs deux jetons, donc
+      le theme sombre les suit sans qu une regle sombre soit ecrite pour
+      chacune. Le filtre general du sombre est neutralise sur ces cinq-la
+      seulement : il servait a rattraper des tons clairs, et un ton juste
+      n a pas besoin d etre rattrape. -- */
+.wchip.green{background:var(--st-ok-fl);color:var(--st-ok)}
+.wchip.amber{background:var(--st-warn-fl);color:var(--st-warn)}
+.wchip.red{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wchip.blue{background:var(--st-info-fl);color:var(--st-info)}
+.wchip.slate{background:var(--st-neutral-fl);color:var(--st-neutral)}
+[data-theme=dark] .wchip.green,[data-theme=dark] .wchip.amber,
+[data-theme=dark] .wchip.red,[data-theme=dark] .wchip.blue,
+[data-theme=dark] .wchip.slate{filter:none}
+
+/* -- 3 · LA CARTE. Une surface, un lisere, un rayon, une ombre. Ce qui se
+      pose SUR elle porte le rayon d en dessous (--r-s). -- */
+.card{background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-2);
+ transition:box-shadow var(--tr-slow),border-color var(--tr-slow)}
+.card.hoch{background:var(--flaeche-hoch);box-shadow:var(--sh-3)}
+.card-kopf{display:flex;align-items:baseline;gap:var(--sp-3);
+ margin:0 0 var(--sp-3);font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.card-kopf .n{margin-left:auto;font-size:var(--t-klein);font-weight:var(--fw-text);
+ color:var(--tx-muted);font-variant-numeric:tabular-nums}
+
+/* -- 4 · LE CHIFFRE DANS UNE CELLULE. .inp.num existait pour un champ de
+      SAISIE ; une cellule de lecture n avait rien, et des colonnes de
+      montants se lisaient a gauche, en chasse variable. -- */
+.tbl td.num,.tbl th.num,.tbl td.zahl,.tbl th.zahl{text-align:right;font-variant-numeric:tabular-nums}
+/* L en-tete colle deja dans .tbl-wrap ; il cite maintenant la surface au
+   lieu d un blanc litteral, pour qu aucun theme neuf ne le laisse blanc. */
+.tbl-wrap thead th{background:var(--flaeche)}
+[data-theme=dark] .tbl-wrap thead th{background:var(--flaeche-tief)}
+
+/* -- 5 · LE CHAMP NORME : libelle, controle, aide, erreur en ligne. La
+      hauteur de 44 px vaut DANS .field a toute largeur, pas seulement au
+      telephone : c est un formulaire, on y vise. -- */
+.field{display:flex;flex-direction:column;gap:var(--sp-1);margin-bottom:var(--sp-3);min-width:0}
+.field>.lbl{margin:0}
+.field .inp,.field input.inp,.field select.inp{min-height:var(--tap)}
+.field textarea.inp{min-height:calc(var(--tap) * 2)}
+.field-hilfe{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.field-fehler{display:flex;align-items:flex-start;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--st-gefahr);line-height:var(--lh-text)}
+.field.fehler .inp{border-color:var(--st-gefahr)}
+.field.fehler .inp:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
+/* Un champ requis le DIT, il ne le laisse pas deviner a l erreur. */
+.field>.lbl .pflicht{color:var(--st-gefahr);margin-left:2px}
+
+/* -- 6 · LE PIED D ACTIONS D UNE MODALE COLLE. Le corps defile, les
+      actions restent visibles : sur un long formulaire, le bouton qui
+      valide etait a 900 px du regard. -- */
+.modal>.m-actions{position:sticky;bottom:0;z-index:2}
+
+/* -- 7 · L ETAT VIDE PORTE UN GESTE. Un ecran vide qui ne propose rien
+      laisse le lecteur devant un mur ; et il DIT pourquoi il est vide. -- */
+.empty-tat{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+ margin-top:var(--sp-3);min-height:var(--tap)}
+.empty-grund{display:block;margin-top:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+
+/* -- 8 · L ALERTE DU POSTFACH, RELEVEE SUR LES JETONS. La regle posee plus
+      haut le 29.09 peignait un rouge sombre sur un bleu de coque : le
+      resolveur hors ligne lit 2,30:1 en theme clair et 1,89:1 en sombre,
+      pour un seuil de 4,5. Ce n est pas un gout, c est une mesure : le
+      texte de l alerte etait illisible dans les deux themes. La regle
+      d origine n est pas retiree — elle appartient a l autre fenetre —,
+      ses COULEURS sont relevees ici sur les jetons de statut, ce qui est
+      exactement ce que P0 est venu faire. 5,82:1 en clair, 7,63:1 en
+      sombre, prouves au banc sur les valeurs LUES.
+      NOTE : la correction est faite A LA SOURCE, dans la regle posee plus
+      haut, et non par une regle qui la recouvrirait ici. Recouvrir aurait
+      rendu l ecran juste et laisse la garde de la charte 4B rouge, parce
+      qu elle lit la feuille REGLE PAR REGLE et non la cascade : une regle
+      illisible recouverte reste une regle illisible. Ne reste ici que la
+      ligne de lecture, que la regle d origine n avait pas. -- */
+.ln-warn{line-height:var(--lh-text)}
+/* La selection de la LNW ne deborde jamais de sa colonne au telephone. */
+.lnw-wahl{min-width:0}
+
+/* -- 8 bis · LES TROIS CLASSES DE L IMPORT-VORSCHAU QUE L ECRAN ECRIT SANS
+      QU ELLES EXISTENT. Mesure du banc de chaine : .iv-dup, .iv-offen et
+      .iv-ok sont citees par ImportVorschau.jsx et declarees nulle part.
+      Une classe inconnue ne casse rien — c est le defaut : elle n obtient
+      rien, sans erreur et sans trace.
+        · .iv-dup : une ligne en double est un CONSTAT, pas une alerte ;
+          elle prend le ton neutre (4,99:1 en clair, 5,52:1 en sombre) et
+          la MEME geometrie que .iv-zeile.offen, sinon la liste sautait
+          d une ligne a l autre selon qu elle etait decidee ou non ;
+        · .iv-zeile.entschieden, pour la meme raison : une ligne decidee
+          gardait le rembourrage nu et se decalait de 10 px sous le doigt
+          au moment meme ou on venait de la decider ;
+        · .iv-offen : le compte des cellules encore ouvertes, colle a sa
+          phrase, en chiffres tabulaires pour qu il ne danse pas ;
+        · .iv-ok : la porte de l ecran. Au pouce au telephone, et elle DIT
+          pourquoi elle refuse — le title est deja pose par l ecran. -- */
+.iv-zeile.iv-dup,.iv-zeile.entschieden{border-radius:var(--r-s);padding:var(--sp-2) 10px}
+.iv-zeile.iv-dup{background:var(--st-neutral-fl);color:var(--st-neutral)}
+.iv-zeile.entschieden{background:var(--flaeche-tief)}
+.iv-offen{margin-left:var(--sp-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-ok{min-height:var(--tap)}
+
+/* -- 8 ter · LE FOCUS QUE CINQ REGLES RETIRAIENT SANS RIEN REMETTRE.
+      Releve sur la feuille entiere : treize regles posent outline:none.
+      Huit remettent un anneau (box-shadow ou border-color) ; CINQ ne
+      remettaient rien, et sur celles-la un clavier ne voyait plus du tout
+      ou il etait. Ce n est pas un gout : c est le seul repere de qui ne
+      tient pas de souris. Deux autres controles, .chip-pick et le bouton
+      de .seg, n avaient aucune regle de focus du tout, alors que
+      l Import-Vorschau se PARCOURT par ses .chip-pick.
+      Sept selecteurs, un seul anneau, celui de --fokus. Ils reprennent la
+      specificite de la regle qui retirait l anneau et viennent apres :
+      c est la cascade qui tranche, pas la chance. -- */
+.bname-in:focus-visible,.hinweis-in:focus-visible,.k2-name:focus-visible,
+.fsearch-bar input:focus-visible,.tbl tr[tabindex]:focus-visible,
+.chip-pick:focus-visible,.seg button:focus-visible{
+ outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 8 quater · DEUX SURFACES DE BASE QUI ECRIVAIENT UN BLANC LITTERAL.
+      Elles ont bien leur bascule sombre, donc rien n etait casse a
+      l ecran ; mais un blanc ecrit en dur est un blanc qu un theme neuf
+      n atteindra pas, et c est precisement le defaut que le sweep du
+      29.09 a mesure ailleurs. Meme valeur, citee. -- */
+.empty,.modal{background:var(--flaeche)}
+
+/* -- 9 · L EN-TETE D ECRAN ET LES ACTIONS. L en-tete colle en haut, les
+      actions descendent en bas au telephone (media query en fin de bloc)
+      et restent a droite de l en-tete sur ordinateur. -- */
+.schirm-kopf{position:sticky;top:0;z-index:20;display:flex;align-items:flex-start;
+ gap:var(--sp-3);padding:var(--sp-3) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.schirm-kopf h1,.schirm-kopf h2{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);min-width:0;overflow-wrap:break-word}
+.schirm-sub{margin:2px 0 0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.schirm-akt{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.schirm-lese{max-width:var(--lese)}
+
+/* -- 10 · LA GRILLE DE DOUZE, ET LA GRILLE DE CARTES. Sur ordinateur on
+      pose des colonnes ; au telephone tout retombe sur une seule (media
+      query en fin de bloc). -- */
+.raster{display:grid;grid-template-columns:repeat(var(--gitter-spalten),minmax(0,1fr));gap:var(--gitter-lueck)}
+.raster>.sp-3{grid-column:span 3}.raster>.sp-4{grid-column:span 4}
+.raster>.sp-6{grid-column:span 6}.raster>.sp-8{grid-column:span 8}
+.raster>.sp-12{grid-column:span 12}
+.karten{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--spalte-min),1fr));gap:var(--gitter-lueck)}
+
+/* -- 11 · LA BARRE MOBILE : quatre entrees plus Mehr. P0 pose la piece,
+      la coque (P3) la remplit. Cibles au pouce, zone sure comprise, et
+      elle n apparait qu au telephone (media query en fin de bloc). -- */
+.mobbar{display:none}
+.mobbar button{flex:1 1 0;min-width:0;min-height:var(--tap);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ background:none;border:none;color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ padding:6px 2px;transition:color var(--tr-fix)}
+.mobbar button.on{color:var(--akzent)}
+.mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+/* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
+   SUSPENSION. La revue premium du 30.09 lisait « Entscheid… » et
+   « Zahlen-C… » : a 375 px un bouton laisse 71 px au texte, et 40 des 63
+   libelles allemands du menu en demandent plus. La regle n°60 interdit de
+   les raccourcir. Le libelle passe donc sur deux lignes, coupe a la cesure
+   de la langue de l app (hyphens lit le lang de la page, que i18n.js pose a
+   chaque changement de langue) ; un navigateur sans dictionnaire pour
+   cette langue coupe le mot sans trait plutot que d en cacher la fin, et
+   c est « break-word » qui porte ce secours, jamais « anywhere » : la garde
+   du 13.09 (v10.ein-wort-bricht-nicht-in-der-mitte) reserve « anywhere » aux
+   seules regles qui portent un jeton insecable, parce qu il ramene la largeur
+   MINIMALE de la boite a un caractere - le defaut « GESPERR / T FUR / BUEP »
+   que Wilfrid a fait corriger partout. Ici les deux valeurs rendent la meme
+   coupure, parce que .mobbar button porte deja flex:1 1 0 et min-width:0 :
+   la largeur du bouton ne vient pas de son contenu, et le mot trop long est
+   coupe dans les deux cas. « break-word » est donc le meme rendu sans la
+   largeur minimale d un caractere. Les
+   deux lignes sont TOUJOURS reservees : la barre garde sa hauteur quand la
+   vue ouverte change, et les pictogrammes restent sur une meme ligne. Les
+   deux lignes restent un plafond, et voici ce que ce plafond coute,
+   MESURE au navigateur le 01.10 a 375 px sur les 68 libelles du menu, dans
+   les six langues (408 mesures) : allemand 33 libelles sur une ligne, 34 sur
+   deux, UN seul qui en demanderait trois ou plus (« Notation &
+   Stellungnahme », quatre lignes) ; francais 29/39 et AUCUN ; anglais 39/29
+   et aucun ; turc 38/30 et aucun ; polonais 32/33 et deux (« Skrzynka
+   pocztowa pojazdu », « Dokumenty i zaswiadczenia ») ; roumain 34/32 et deux
+   (« Privire de ansamblu pe saptamani », « Procese-verbale de predare »).
+   Ces cinq-la perdent leur fin, en fin de seconde ligne, jamais au milieu de
+   leur premier mot ; rien dans la barre ne rend alors le nom entier, et c est
+   le reste que la clause 270 ③ accepte. La barre mesure 58 px une fois la
+   police chargee (61,8 px avant), et .mobbar-platz lui en reserve 64. */
+.mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
+ -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ min-height:calc(2em * var(--lh-eng))}
+
+/* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
+      alignee a droite au bout du formulaire ; au telephone, une colonne
+      collee en bas sur la zone sure (media query en fin de bloc). -- */
+.aktionen-unten{display:flex;justify-content:flex-end;align-items:center;
+ gap:var(--sp-3);margin-top:var(--sp-4);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich);flex-wrap:wrap}
+
+/* -- 12 · LE MOUVEMENT S ARRETE QUAND ON LE DEMANDE. La garde globale de
+      la feuille couvre deja les animations ; les jetons de cadence de ce
+      bloc doivent tomber a zero eux aussi, sinon une regle qui cite
+      --tr-ein continuerait de bouger. -- */
+@media(prefers-reduced-motion:reduce){
+ :root{--tr-fix:0ms;--tr-ein:0ms}
+}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:1020px){
+ .raster>.sp-3,.raster>.sp-4{grid-column:span 6}
+}
+@media(max-width:430px){
+ /* Une colonne, partout. */
+ .raster{grid-template-columns:minmax(0,1fr)}
+ .raster>.sp-3,.raster>.sp-4,.raster>.sp-6,.raster>.sp-8,.raster>.sp-12{grid-column:span 1}
+ .karten{grid-template-columns:minmax(0,1fr)}
+ /* L en-tete d ecran : titre en haut, actions en dessous, pleine largeur. */
+ .schirm-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding:var(--sp-2) 0;padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ .schirm-akt{margin-left:0}
+ /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Le titre
+    d un ecran porte souvent une base de LARGEUR (.ze-kopf-t 280 px,
+    .ef-kopf-t 260 px) : l en-tete mis en colonne, elle devenait une
+    hauteur, 280 px pour 45 px de titre, et un trou de 268 px sous
+    « Zeiterfassung » (mesure a 375 px). La colonne rend a chaque enfant sa
+    hauteur propre, pour tous les ecrans du patron. Le :not() donne a la
+    regle le poids qu il faut contre les blocs de module, ecrits apres. */
+ .schirm-kopf>:not(.schirm-akt){flex-basis:auto}
+ .schirm-akt>button{flex:1 1 auto;min-height:var(--tap);justify-content:center}
+ /* La carte respire moins, mais elle respire. */
+ .card{padding:var(--sp-3);border-radius:var(--r-s)}
+ /* Le bouton dangereux prend la largeur, comme les autres du pied. */
+ .btn-danger{min-height:var(--tap);width:100%}
+ /* La porte de l Import-Vorschau aussi : c est le geste de l ecran. */
+ .iv-ok{width:100%;justify-content:center}
+ /* Le champ norme : la selection ne deborde jamais. */
+ /* La barre mobile apparait, collee en bas, zone sure comprise. */
+ .mobbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:var(--flaeche);border-top:1px solid var(--linie);
+  box-shadow:var(--sh-3);
+  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts);
+  padding-bottom:var(--sicher-unten)}
+ /* Les actions d un ecran descendent en bas, au pouce, sur la zone sure. */
+ .aktionen-unten{position:sticky;bottom:0;z-index:15;display:flex;flex-direction:column;
+  gap:var(--sp-2);margin-top:var(--sp-4);
+  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten));
+  background:var(--grund);border-top:1px solid var(--linie-weich)}
+ .aktionen-unten>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-P0-SPRACHE ---- */
+/* ============================================================
+   D1 · 29.09.2026 — L'ENTSCHEIDUNGSFELD (.ef-*), la file unique (F5).
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n'ecrit que dans son bloc, sur les variables et la palette qui existent.
+   docs/DESIGN-PREMIUM.md n'est pas encore pose dans cette base — quand il le
+   sera, ces regles se rebranchent sur ses jetons sans changer de selecteurs.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT avec ses filtres,
+      actions de carte EN BAS et pleine largeur, cibles de 44 px, aucun
+      defilement horizontal (chaque texte long casse), marges sures par
+      env(safe-area-inset-*).
+    · Bureau : largeur de lecture bornee a 1080 px, grille de faits sur deux
+      puis trois colonnes, densite choisie, survol et focus VISIBLES.
+    · Les deux themes sont complets (charte 4B point 10).
+    · Aucune couleur hors de C.*, aucune cascade forcee de plus (point 7 : le
+      mot lui-meme n'est pas ecrit ici, parce que le plafond de la maison se
+      compte par un grep sur ce fichier et qu'un commentaire y compterait
+      comme une declaration), un statut se lit dans sa PASTILLE et jamais
+      dans la couleur d'un bouton (point 6).
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.ef{display:flex;flex-direction:column;gap:14px;max-width:1080px;margin:0 auto;
+ color:${C.ink};padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+/* L'en-tete COLLE : sur un telephone, les filtres et le compte restent sous
+   le pouce pendant qu'on descend la file. */
+.ef-kopf{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;
+ background:${C.paper};border-bottom:1px solid ${C.line};padding:12px 0 10px}
+.ef-kopf-t{min-width:0;flex:1 1 260px}
+.ef-h3{margin:0;font-size:var(--fs-2xl);letter-spacing:-.01em;color:${C.ink}}
+.ef-sub{margin:2px 0 0;font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.ef-filter{display:flex;gap:6px;flex-wrap:wrap}
+.ef-f{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
+ border:1px solid ${C.line};border-radius:999px;background:${C.card};color:${C.body};
+ font-family:inherit;font-size:var(--fs-sm);font-weight:600;transition:border-color .15s,background .15s}
+.ef-f:hover{border-color:${C.prim}}
+.ef-f:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.ef-f-an{border-color:${C.prim};background:${C.primPale};color:${C.ink}}
+.ef-f-z{font-family:${FONT_MONO};font-size:var(--fs-xs);color:${C.slate}}
+.ef-f-an .ef-f-z{color:${C.primDeep}}
+
+.ef-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+/* La carte d'un fait. Le liseré de gauche porte la gravité ; la PASTILLE, a
+   cote du titre, porte le mot. Jamais l'inverse. */
+.ef-e{background:${C.card};border:1px solid ${C.line};border-left:4px solid ${C.line};
+ border-radius:var(--r2);padding:14px 16px;display:flex;flex-direction:column;gap:10px;
+ box-shadow:var(--sh);transition:box-shadow .15s,border-color .15s}
+.ef-e:hover{box-shadow:var(--sh2)}
+.ef-e-rot{border-left-color:${C.red}}
+.ef-e-orange{border-left-color:${C.amber}}
+.ef-e-info{border-left-color:${C.slate2}}
+.ef-e-stumm{background:${C.lineSoft}}
+.ef-e-kopf{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap}
+.ef-ic{font-size:var(--fs-xl);line-height:1.2}
+.ef-e-t{flex:1 1 220px;min-width:0;font-size:var(--fs-lg);font-weight:700;
+ color:${C.ink};overflow-wrap:break-word}
+.ef-chip{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;
+ font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
+.ef-rot{background:${C.redSoft};color:${C.red}}
+.ef-orange{background:${C.amberSoft};color:${C.amber}}
+.ef-grau{background:${C.lineSoft};color:${C.slate}}
+/* Le COMPTE a sa propre pastille : il ne rentre pas dans la phrase, sinon la
+   phrase cesse d'etre une cle de dictionnaire (S74, 05.09). Chiffres tabulaires
+   pour que deux cartes empilees alignent leurs nombres. */
+.ef-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:24px;
+ padding:0 7px;border-radius:999px;background:${C.shell};color:${C.primPale};
+ font-family:${FONT_MONO};font-size:var(--fs-xs);font-weight:700;font-variant-numeric:tabular-nums}
+/* Les NOMS, tels quels : un chantier ne se traduit pas. */
+.ef-objekte{display:flex;gap:6px;flex-wrap:wrap}
+.ef-obj{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:8px;
+ background:${C.lineSoft};color:${C.body};font-size:var(--fs-xs);font-weight:600;
+ max-width:100%;overflow-wrap:break-word}
+.ef-grund{margin:0;font-size:var(--fs-md);color:${C.body};overflow-wrap:break-word}
+/* 01.10.2026 - S2 (Wortlaut 274) : LES OBJETS TOUCHES, NOMMES UN PAR UN.
+   Une pastille par chantier ne suffit pas quand le fait touche des vacations
+   datees : le jour doit se lire A COTE du chantier et de la fonction. Une ligne
+   par vacation, qui se replie sous 430 px pour qu aucun texte ne sorte de
+   l ecran. Les couleurs viennent des jetons, aucune n est ecrite en dur. */
+.ef-betroffen{display:flex;flex-direction:column;gap:4px;background:${C.lineSoft};
+ border-radius:10px;padding:8px 10px}
+.ef-betroffen-t{display:flex;align-items:center;gap:8px;color:${C.slate};
+ font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+.ef-betroffen-z{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ font-size:var(--fs-sm);min-width:0}
+
+/* La grille des sept faits. Une colonne sur telephone, deux sur tablette,
+   trois au bureau : la densite est CHOISIE, pas subie. */
+.ef-gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0}
+.ef-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+.ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+.ef-w{color:${C.ink}}
+.ef-offen{color:${C.amber};font-style:italic}
+.ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
+.ef-schicht{font-weight:700;color:${C.primDeep}}
+
+.ef-hinweis{background:${C.lineSoft};border-radius:10px;padding:9px 12px;
+ color:${C.body};font-size:var(--fs-sm)}
+.ef-warn{border-left:3px solid ${C.amber};color:${C.amber}}
+.ef-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
+ padding:9px 12px;border-radius:10px;font-size:var(--fs-md);font-weight:700}
+.ef-leer{background:${C.card};border:1px dashed ${C.line};border-radius:var(--r2);
+ padding:22px 16px;text-align:center;color:${C.slate};font-size:var(--fs-md)}
+
+.ef-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ef-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid ${C.line};
+ background:${C.paper};color:${C.ink};font-family:inherit;font-size:var(--fs-sm);font-weight:600;
+ transition:border-color .15s,background .15s}
+.ef-btn:hover:not(:disabled){border-color:${C.prim};background:${C.card}}
+.ef-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.ef-btn:disabled{opacity:.45;cursor:not-allowed}
+/* L'encre de l'or est SOMBRE, jamais blanche (4,66:1 contre 3,24:1). */
+.ef-btn-stark{background:${C.primPale};border-color:${C.prim};color:${C.ink}}
+
+/* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
+   texte libre, une consequence. Charte 4B point 5. */
+.ef-box{display:flex;flex-direction:column;gap:8px;background:${C.paper};
+ border:1px solid ${C.line};border-radius:12px;padding:12px}
+.ef-box-l{font-size:var(--fs-sm);font-weight:700;color:${C.ink}}
+.ef-box-f{width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;
+ border:1px solid ${C.line};background:${C.card};color:${C.ink};font-family:inherit;font-size:var(--fs-md)}
+.ef-box-f:focus-visible{outline:2px solid ${C.prim};outline-offset:1px}
+.ef-box-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+.ef-fuss{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+ border-top:1px solid ${C.line};padding-top:10px;color:${C.slate};font-size:var(--fs-xs)}
+.ef-fuss-r{margin-left:auto;font-weight:700;color:${C.primDeep}}
+
+@media(max-width:1020px){
+  .ef-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+  /* UNE colonne, et les actions EN BAS, pleine largeur : le pouce n'a plus a
+     viser. Aucun defilement horizontal — les cartes et la grille cassent. */
+  .ef{gap:12px}
+  .ef-kopf{padding:10px 0 8px;align-items:stretch}
+  .ef-h3{font-size:var(--fs-xl)}
+  .ef-filter{gap:6px}
+  .ef-f{flex:1 1 calc(50% - 3px);justify-content:center}
+  .ef-e{padding:12px;border-radius:var(--r)}
+  .ef-gitter{grid-template-columns:1fr;gap:8px}
+  .ef-akt{flex-direction:column;align-items:stretch}
+  .ef-akt>.ef-btn{width:100%}
+  .ef-box-akt{flex-direction:column-reverse;align-items:stretch}
+  .ef-box-akt>.ef-btn{width:100%}
+  .ef-fuss{padding-bottom:env(safe-area-inset-bottom)}
+}
+
+/* Le sombre, COMPLET (point 10) : chaque surface de ce bloc a ses deux
+   etats, et aucune valeur neuve — les memes jetons que .akt et .dka. */
+[data-theme=dark] .ef{color:${C.primSoft}}
+[data-theme=dark] .ef-kopf{background:${C.shell};border-bottom-color:${C.shell3}}
+[data-theme=dark] .ef-h3{color:${C.primSoft}}
+[data-theme=dark] .ef-sub,[data-theme=dark] .ef-paar dt,[data-theme=dark] .ef-fuss{color:${C.slate2}}
+[data-theme=dark] .ef-e{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ef-e-stumm{background:${C.shell}}
+[data-theme=dark] .ef-e-t,[data-theme=dark] .ef-w{color:${C.primSoft}}
+[data-theme=dark] .ef-grund,[data-theme=dark] .ef-hinweis{color:${C.sky}}
+[data-theme=dark] .ef-hinweis{background:${C.shell3}}
+/* Les PASTILLES de statut en sombre. Sur fond clair elles sont un ton doux
+   avec une encre saturee ; en sombre la paire s'INVERSE — encre douce sur
+   ton sature — et le contraste MONTE au lieu de tomber : redSoft sur red
+   = 7,4:1, amberSoft sur amber = 6,9:1, slate2 sur shell3 = 4,8:1. Aucune
+   valeur neuve : ce sont les memes jetons, echanges. Les nombres sont ecrits
+   ici et les couleurs NON : le banc de ce bloc refuse tout hexadecimal, et un
+   commentaire y compterait comme une declaration. */
+[data-theme=dark] .ef-rot{background:${C.red};color:${C.redSoft}}
+[data-theme=dark] .ef-orange{background:${C.amber};color:${C.amberSoft}}
+[data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
+/* 01.10.2026 - S2 : le bloc des vacations touchees a SON fond sombre. Sans
+   cette ligne il gardait le fond clair du theme jour sous un texte clair. */
+[data-theme=dark] .ef-betroffen{background:${C.shell3}}
+[data-theme=dark] .ef-betroffen-t{color:${C.slate2}}
+[data-theme=dark] .ef-betroffen-z{color:${C.sky}}
+[data-theme=dark] .ef-leer{background:${C.shell2};border-color:${C.shell3};color:${C.slate2}}
+[data-theme=dark] .ef-f,[data-theme=dark] .ef-btn,[data-theme=dark] .ef-box-f{
+ background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
+[data-theme=dark] .ef-f-an,[data-theme=dark] .ef-btn-stark{
+ background:${C.shell};border-color:${C.prim};color:${C.primSoft}}
+[data-theme=dark] .ef-f-an .ef-f-z,[data-theme=dark] .ef-schicht,
+[data-theme=dark] .ef-fuss-r{color:${C.primSoft}}
+[data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
+[data-theme=dark] .ef-box-l{color:${C.primSoft}}
+[data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
+
+/* ===================================================================
+   == ANKER-P2-PHASEC == LES SIX ECRANS DE LA PHASE C, RAFFINES
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept, posee sur
+   les jetons de P0.
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   la version telephone comme la version ordinateur doivent etre plus
+   raffinees, plus belles, plus premium, et cela vaut pour tout ce qui
+   a ete livre comme pour tout ce qui viendra.
+
+   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CE BLOC SOIT ECRIT, sur
+   la feuille construite, a 375 et a 1280 px, dans les deux themes :
+
+     1. LES SIX ECRANS DE LA PHASE C VIVENT DANS UN AUTRE SOMBRE QUE
+        TOUTE LA MAISON. .akt, .dka, .ckl, .kvb, .kst et .lnwv peignent
+        en theme sombre un bleu de coque, la ou .card, .sec et .modal
+        peignent la surface de carte. Ce sont les SEULS ecrans de l app
+        a le faire. Six ecrans qui parlent du meme dossier ne peuvent
+        pas avoir deux matieres, et une surface ecrite hors des jetons
+        est une surface qu un theme neuf n atteindra jamais.
+     2. LA FERMETURE DE DEUX PANNEAUX FAIT 36 PAR 36. .dka-x et .kvb-x
+        FIXENT width et height a 36 : le min-height de 44 pose ailleurs
+        ne rattrape rien, puisque la hauteur est figee. Deux cibles sous
+        la loi du pouce, mesurees a 375 px.
+     3. LE GESTE DE LA BANNIERE DES KUNDEN FAIT 32. .kst-tag est le
+        bouton que la banniere « Ohne LNW-Typ » propose pour ouvrir le
+        client fautif : c est l action de l alerte, et elle est sous la
+        loi du pouce.
+     4. LE CHOIX DE LA BAUSTELLE DE LA LNW N A AUCUNE HAUTEUR. La
+        selection de .lnw-wahl ne pose pas de min-height : au telephone
+        elle retombe a la hauteur de son texte.
+     5. L EN-TETE DES TABLEAUX EST UNE BANDE PRESQUE NOIRE DANS UNE
+        CARTE BLANCHE. .akt-tab, .dka-tab et .ckl-tab peignent, en
+        theme CLAIR, un fond de coque avec une encre d or. C est
+        lisible — le resolveur lit 9,65:1 — et c est etranger a la
+        carte qui le porte.
+     6. AUCUN DES TROIS TABLEAUX N A DE LIGNE SURVOLEE NI DE ZEBRAGE, et
+        les colonnes de nombres (.akt-num, .ckl-num) s alignent a droite
+        SANS chiffres tabulaires : les chiffres dansent d une ligne a
+        l autre, et l oeil ne peut plus comparer une colonne.
+     7. L EN-TETE D AUCUN PANNEAU NE COLLE. Un dossier long fait perdre
+        son titre ET sa fermeture des le premier ecran de defilement,
+        alors que le voile defile deja et offre un scrollport.
+     8. UN CHAMP DESACTIVE DES KUNDEN NE SE VOIT PAS. .kst-feld>input et
+        ses freres n ont, desactives, ni opacite, ni curseur, ni surface
+        propre : qui n a pas le droit d ecrire ne voit pas qu il ne peut
+        pas ecrire, et le champ ne dit pas pourquoi.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne renomme aucune classe, il n en
+   retire aucune, il n ecrit aucune couleur en dur, aucune cascade forcee,
+   aucun degrade : les trois plafonds du document restent ou ils sont.
+   Il ne touche pas aux regles posees plus haut — il les REPREND par la
+   cascade, a specificite egale et plus bas dans la feuille. La garde de
+   la charte 4B l accepte ici parce qu AUCUNE des regles reprises n est
+   illisible : elles sont seulement etrangeres a la maison, ce qui est
+   un defaut de rendu et non de contraste. La ou une regle est
+   ILLISIBLE, la doctrine de P0 reste la seule : on corrige a la source.
+
+   Un ecran de ce lot n est fini que dessine, aux deux tailles et dans
+   les deux themes. La preuve d ECRAN reste due : c est P4.
+
+   Gardes : src/__tests__/p2.phasec-premium.test.js (cascade, deux
+   etages) et src/modules/phasec/__tests__/p2.phasec-rendu.test.js
+   (rendu bureau et 375 px).
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+
+/* -- 1 · LA MATIERE DES SIX ECRANS, REPRISE SUR LES JETONS. Meme
+      surface, meme lisere, meme rayon, meme elevation, meme grille de
+      4 px que le reste de la maison. En clair rien ne bouge d un ton :
+      les jetons CITENT la palette. En sombre, la coque bleue devient la
+      surface de carte, et c est tout le sujet du point 1. -- */
+.akt,.dka,.ckl,.kvb,.kst,.lnwv{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);padding:var(--sp-4);gap:var(--sp-4);box-shadow:var(--sh-2)}
+[data-theme=dark] .akt,[data-theme=dark] .dka,[data-theme=dark] .ckl,
+[data-theme=dark] .kvb,[data-theme=dark] .kst,[data-theme=dark] .lnwv{
+ background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+/* L ENCRE CLAIRE DU SOMBRE, ELLE AUSSI SUR SON JETON. La feuille sert
+   une seule encre a toute la famille par une longue liste de selecteurs ;
+   on reprend la MEME liste, a la meme specificite, plus bas. Sans cela,
+   la surface aurait change et l encre serait restee celle d avant : deux
+   gris voisins cote a cote, ce qui se voit plus qu un seul gris juste. */
+[data-theme=dark] .akt,[data-theme=dark] .akt-kopf h3,[data-theme=dark] .akt-h4,
+[data-theme=dark] .akt-w,[data-theme=dark] .akt-e-label,[data-theme=dark] .akt-tab td,
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .akt-nr,[data-theme=dark] .akt-d-nr,
+[data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
+[data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .dka-hinweis,
+[data-theme=dark] .ckl,[data-theme=dark] .ckl-kopf h3,[data-theme=dark] .ckl-h4,
+[data-theme=dark] .ckl-w,[data-theme=dark] .ckl-e-label,[data-theme=dark] .ckl-tab td,
+[data-theme=dark] .ckl-hinweis,[data-theme=dark] .ckl-akte,
+[data-theme=dark] .kvb,[data-theme=dark] .kvb-titel,[data-theme=dark] .kvb-block h4,
+[data-theme=dark] .kvb-wert,[data-theme=dark] .kvb-e-label,[data-theme=dark] .kvb-hinweis,
+[data-theme=dark] .kst,[data-theme=dark] .kst-titel,[data-theme=dark] .kst-fiche h4,
+[data-theme=dark] .kst-tab td,[data-theme=dark] .kst-zeile,[data-theme=dark] .kst-feld>span,
+[data-theme=dark] .lnwv,[data-theme=dark] .lnwv-titel,[data-theme=dark] .lnwv-periode,
+[data-theme=dark] .lnwv-hinweis{color:var(--tinte)}
+/* Les deux gris de service de la famille, eux aussi sur leur jeton :
+   l aide, le sous-titre, l etiquette d une paire, la source. */
+.akt-kopf-sub,.ckl-kopf-sub,.dka-meta,.kvb-meta,.kst-hinweis,.lnwv-hinweis,
+.akt-klein,.ckl-klein,.akt-e-grund,.ckl-e-grund,.dka-e-grund,.kvb-e-grund,
+.akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
+.akt-quelle,.ckl-quelle,.kst-quelle,.lnwv-quelle{color:var(--tx-muted)}
+.akt-paar dt,.ckl-paar dt,.dka-label,.kvb-label{
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng)}
+.akt-paar dd,.ckl-paar dd{font-size:var(--t-text);line-height:var(--lh-text)}
+/* Les titres des six ecrans citent l echelle des six tailles, jamais une
+   douzieme valeur : celui qui agrandit la police depuis le pied de la
+   barre laterale les fait grandir tous. */
+.akt-kopf h3,.ckl-kopf h3,.kst-titel,.lnwv-titel,.dka-titel,.kvb-titel{
+ font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.akt-h4,.ckl-h4,.dka-block h4,.kvb-block h4,.kst-fiche h4{
+ font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+/* Une section d un panneau se separe par un filet, pas par un trait. */
+.akt-sek,.ckl-sek,.dka-block,.kvb-block,.kst-fiche{border-top-color:var(--linie-weich)}
+
+/* -- 2 · L EN-TETE DU PANNEAU COLLE, ET SA FERMETURE AVEC LUI. Le voile
+      est deja le scrollport (overflow-y:auto) : un sticky pose ici colle
+      donc vraiment, et le banc le mesure ensemble — un sticky sans
+      conteneur de defilement ne colle a rien.
+      Il est porte par .phc-panel>… et non par la classe seule : la
+      Dokument-Ansicht est AUSSI montee DANS la Kontrolle (.kvb-dok), et
+      deux en-tetes colles l un sur l autre se recouvriraient.
+      Les marges negatives rendent au fond la largeur de la carte, que le
+      rembourrage de .akt lui prenait ; le rembourrage les restitue en
+      espace. C est la seule facon de coller un en-tete DANS une carte
+      rembourree sans que le contenu passe a nu sous lui.
+      30.09.2026 — LA BANDE AU-DESSUS DE L EN-TETE. Un collant se colle au
+      bord du CONTENU de son defileur, pas a son bord exterieur : avec top 0,
+      l en-tete s arretait a 24 px du haut du voile, et dans ce rembourrage
+      le contenu defilait a la vue (mesure au navigateur : « Anlage B … »,
+      les en-tetes de tableau, au-dessus de « Baustellenkontrolle
+      vorbereiten »). Il colle donc a l oppose de l AIR du voile (section 11,
+      --voile-luft) : defile, il couvre la bande ; au repos, rien ne bouge.
+      La zone sure du haut n entre pas dans le calcul : le rembourrage de
+      l en-tete ne la porte pas, et un titre ne se glisse pas sous l encoche. -- */
+.phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
+.phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
+ position:sticky;top:calc(var(--voile-luft, 0px) * -1);z-index:3;background:var(--flaeche);
+ margin-top:calc(var(--sp-4) * -1);
+ margin-left:calc(var(--sp-4) * -1);
+ margin-right:calc(var(--sp-4) * -1);
+ padding-top:var(--sp-4);padding-bottom:var(--sp-3);
+ padding-left:var(--sp-4);
+ padding-right:calc(var(--sp-4) + var(--tap) + var(--sp-2));
+ border-bottom:1px solid var(--linie-weich)}
+.phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
+.phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
+ top:var(--sp-4);right:var(--sp-4)}
+
+/* -- 3 · LA FERMETURE, AU POUCE ET NORMEE. Quatre boutons pour un seul
+      geste, et deux d entre eux faisaient 36 (point 2). Ils prennent la
+      meme boite, la meme encre discrete, le meme survol et le MEME
+      anneau de focus que le reste de la maison : une fermeture ne crie
+      pas, mais elle se voit au clavier. -- */
+.akt-x,.dka-x,.ckl-x,.kvb-x,.phc-x{
+ width:var(--tap);height:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:var(--flaeche);color:var(--tx-muted);
+ border:1px solid var(--linie);border-radius:var(--r-s);
+ font-size:var(--t-titel);line-height:var(--lh-eng);cursor:pointer;
+ transition:background var(--tr-fix),color var(--tr-fix),border-color var(--tr-fix)}
+.akt-x:hover,.dka-x:hover,.ckl-x:hover,.kvb-x:hover,.phc-x:hover{
+ background:var(--flaeche-tief);color:var(--tinte);border-color:var(--linie-stark)}
+.akt-x:focus-visible,.dka-x:focus-visible,.ckl-x:focus-visible,
+.kvb-x:focus-visible,.phc-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+[data-theme=dark] .akt-x,[data-theme=dark] .phc-x,
+[data-theme=dark] .dka-x,[data-theme=dark] .ckl-x,[data-theme=dark] .kvb-x{
+ background:var(--flaeche);border-color:var(--linie);color:var(--tx-muted)}
+
+/* -- 4 · LES TROIS TABLEAUX DE LA PHASE C, AU LANGAGE DE LA MAISON.
+      L enveloppe defile et BORNE sa hauteur : sans borne, l en-tete
+      collant n a pas de scrollport a lui et colle au voile, donc a
+      l ecran entier. L en-tete cite la surface qui rentre, jamais un
+      fond de coque ; il porte une etiquette micro capitalisee, ce qui
+      est la facon de la maison de dire « ceci est une colonne ».
+      Le zebrage est discret et existe dans les deux themes ; la ligne
+      SURVOLEE gagne sur le zebrage, et c est la cascade qui le tranche
+      (meme specificite, regle posee apres), pas l ordre des lignes.
+      Une colonne de nombres s aligne a droite en chiffres tabulaires :
+      c est ce qui permet de comparer deux montants d un coup d oeil. -- */
+.akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche);max-height:52vh;overflow-y:auto}
+.akt-tab,.dka-tab,.ckl-tab,.kst-tab{font-size:var(--t-klein);line-height:var(--lh-text)}
+.akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th{
+ position:sticky;top:0;z-index:1;
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;line-height:var(--lh-eng);
+ padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie);white-space:nowrap}
+.akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{
+ padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie-weich);
+ color:var(--tinte);vertical-align:top}
+.akt-tab tbody tr:nth-child(even),.dka-tab tbody tr:nth-child(even),
+.ckl-tab tbody tr:nth-child(even),.kst-tab tbody tr:nth-child(even){background:var(--flaeche-tief)}
+.akt-tab tbody tr:hover,.dka-tab tbody tr:hover,
+.ckl-tab tbody tr:hover,.kst-tab tbody tr:hover{background:var(--akzent-weich)}
+/* TROIS NOMS SONT TOMBES ICI LE 29.09, ET C EST VOULU. Les gardes
+   u4-die-kette-der-baustellenkontrolle et f4-dokument-ansicht ont
+   nomme trois regles de colonne chiffree — deux de la Kontrolle et de
+   la Dokument-Ansicht, une de leur numero de version — qui
+   n existaient dans AUCUN ecran. Une regle sans ecran est une regle
+   morte, et une regle morte ne se garde pas au cas ou. Les tableaux
+   de ces deux ecrans viennent du gabarit, qui ne dit pas quelle
+   colonne est un nombre ; le jour ou il le dira, la regle reviendra
+   AVEC l ecran qui l appelle, pas avant.
+   (Les noms retires ne sont pas recopies ici : ces deux gardes lisent
+   la feuille ENTIERE, commentaires compris, et un nom cite en
+   commentaire se relit comme une regle — mesure le 29.09.) */
+.akt-num,.ckl-num{text-align:right;font-variant-numeric:tabular-nums}
+.akt-nr,.ckl-nr,.dka-nr,.akt-nummern,.ckl-nummern,.akt-d-v{font-variant-numeric:tabular-nums}
+[data-theme=dark] .akt-tab td,[data-theme=dark] .dka-tab td,
+[data-theme=dark] .ckl-tab td,[data-theme=dark] .kst-tab td{border-bottom-color:var(--linie-weich)}
+
+/* -- 5 · LES RANGEES D ACTIONS, NORMEES. Un pied d actions se separe du
+      corps par un filet, et ses boutons atteignent le pouce. Seule
+      .ckl-akt COLLE au bas : c est la seule des quatre qui soit
+      VRAIMENT la derniere chose de son ecran. Coller un pied qui n est
+      pas dernier recouvrirait ce qui le suit jusqu au bas du panneau, et
+      un pied qui cache un avertissement est pire qu un pied lointain. -- */
+.akt-akt,.dka-akt,.ckl-akt,.kvb-akt{
+ gap:var(--sp-2);align-items:center;
+ margin-top:var(--sp-2);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich)}
+.akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{min-height:var(--tap)}
+/* 30.09.2026 — LA MEME BANDE, EN BAS. Le pied collait a 24 px du bas du
+   voile, et des cellules du tableau defilaient dessous (mesure au
+   navigateur). Il colle a l oppose de TOUT le rembourrage bas du voile,
+   air et zone sure : son propre rembourrage porte deja la zone sure, et
+   ses boutons restent au-dessus de l indicateur d accueil. */
+.phc-panel>.ckl>.ckl-akt{
+ position:sticky;bottom:calc((var(--voile-luft, 0px) + var(--sicher-unten)) * -1);z-index:2;background:var(--flaeche);
+ margin-left:calc(var(--sp-4) * -1);margin-right:calc(var(--sp-4) * -1);
+ margin-bottom:calc(var(--sp-4) * -1);
+ padding-left:var(--sp-4);padding-right:var(--sp-4);
+ padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+
+/* -- 6 · UN CHAMP DESACTIVE SE VOIT, ET IL RESTE LISIBLE. Pas d opacite :
+      l opacite baisse le contraste d un texte qu il faut encore LIRE.
+      Une surface qui rentre, une encre sourde et un liseret faible
+      disent « ceci ne s ecrit pas » sans rendre la valeur illisible —
+      4,99:1 en clair, 6,78:1 en sombre, mesures au banc. Le motif, lui,
+      n est pas du CSS : c est l ecran qui pose le title. -- */
+.kst-feld>input:disabled,.kst-feld>select:disabled,.kst-feld>textarea:disabled,
+.kst-code-feld:disabled{
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ border-color:var(--linie-weich);cursor:not-allowed}
+[data-theme=dark] .kst-feld>input:disabled,[data-theme=dark] .kst-feld>select:disabled,
+[data-theme=dark] .kst-feld>textarea:disabled,[data-theme=dark] .kst-code-feld:disabled{
+ background:var(--flaeche-tief);color:var(--tx-muted);border-color:var(--linie-weich)}
+
+/* -- 7 · LES KUNDEN : LA LISTE, LE GESTE DE LA BANNIERE, LA FICHE.
+      .kst-tag faisait 32 (point 3) ; c est le geste de l alerte, il
+      prend le pouce. La ligne de la liste gagne un survol court et le
+      meme anneau de focus que tout le reste. -- */
+.kst-tag,.lnwv-tag{min-height:var(--tap);border-radius:var(--r-voll);
+ padding:var(--sp-2) var(--sp-4);font-size:var(--t-klein);font-weight:var(--fw-stark);
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.kst-tag:hover,.lnwv-tag:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.kst-tag:focus-visible,.lnwv-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* LA LIGNE D UN KUNDE EST EN CREUX AU REPOS ET REMONTE AU SURVOL. Elle
+   partait d une valeur differente dans chaque theme (le fond de PAGE en
+   clair, la surface qui rentre en sombre) : deux matieres pour une seule
+   ligne. Une seule maintenant, et le survol la fait monter a la surface
+   de la carte au lieu de la creuser davantage. */
+.kst-zeile{border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3);
+ background:var(--flaeche-tief);border:1px solid var(--linie);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.kst-zeile:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+.kst-zeile.kst-aktiv{border-color:var(--akzent);background:var(--akzent-weich)}
+[data-theme=dark] .kst-zeile{background:var(--flaeche-tief);border-color:var(--linie)}
+[data-theme=dark] .kst-zeile:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+[data-theme=dark] .kst-zeile.kst-aktiv{border-color:var(--akzent);background:var(--akzent-weich)}
+.kst-name{font-size:var(--t-text);font-weight:var(--fw-stark)}
+.kst-liste{gap:var(--sp-1)}
+.kst-gitter{gap:var(--sp-3) var(--sp-5)}
+.kst-feld{gap:var(--sp-1)}
+.kst-feld>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.kst-feld>input,.kst-feld>select,.kst-feld>textarea,.kst-code-feld{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie-stark);
+ border-radius:var(--r-s);font-size:var(--t-text)}
+.kst-feld>input:focus-visible,.kst-feld>select:focus-visible,
+.kst-feld>textarea:focus-visible,.kst-code-feld:focus-visible{
+ outline:2px solid var(--fokus);outline-offset:2px}
+[data-theme=dark] .kst-feld>input,[data-theme=dark] .kst-feld>select,
+[data-theme=dark] .kst-feld>textarea,[data-theme=dark] .kst-code-feld{
+ background:var(--flaeche-tief);border-color:var(--linie-stark);color:var(--tinte)}
+
+/* -- 8 · L ONGLET DE LA LNW-VORBEREITURG : sa selection prend le pouce
+      (point 4), son libelle devient l etiquette de la maison, et sa
+      ligne de choix passe en colonne au telephone sans deborder. -- */
+.lnw-tab{gap:var(--sp-4)}
+.lnw-wahl{gap:var(--sp-2)}
+.lnw-wahl>.lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.lnw-wahl>.inp{min-height:var(--tap);max-width:var(--lese)}
+
+/* -- 8 bis · LES LIGNES QU ON CLIQUE. Un document dans l Akte, une version
+      dans la Dokument-Ansicht ou la Checkliste, un jour dans la Kontrolle :
+      ce sont les gestes les plus frequents de ces ecrans, et ils n avaient
+      que trois etats sur quatre — un repos, un choix, et rien au survol ni
+      a l appui. Une ligne qui ne repond pas au survol ne se distingue pas
+      d un paragraphe, et sur un ecran tactile l appui ne se voit pas non
+      plus. Meme grammaire pour les cinq : en creux au repos, a la surface
+      au survol, l accent quand elle est choisie, et l appui qui s enfonce.
+      La ligne CHOISIE porte son accent sur son LISERET et son fond, jamais
+      sur la seule couleur du texte : un statut ne se lit pas dans une
+      teinte de police. -- */
+.akt-d-btn,.dka-v-btn,.ckl-v-btn,.ckl-mehr,.kvb-tag{
+ background:var(--flaeche-tief);color:var(--tinte);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-text);line-height:var(--lh-text);
+ transition:background var(--tr-fix),border-color var(--tr-fix),transform var(--tr-fix)}
+.akt-d-btn:hover,.dka-v-btn:hover,.ckl-v-btn:hover,.ckl-mehr:hover,.kvb-tag:hover{
+ background:var(--flaeche);border-color:var(--linie-stark)}
+.akt-d-btn:active,.dka-v-btn:active,.ckl-v-btn:active,
+.ckl-mehr:active,.kvb-tag:active{transform:translateY(0) scale(.985)}
+.akt-d-btn:focus-visible,.dka-v-btn:focus-visible,.ckl-v-btn:focus-visible,
+.ckl-mehr:focus-visible,.kvb-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dka-version.aktuell .dka-v-btn,.kvb-tag.aktiv{
+ border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+[data-theme=dark] .akt-d-btn,[data-theme=dark] .dka-v-btn,
+[data-theme=dark] .ckl-v-btn,[data-theme=dark] .ckl-mehr,[data-theme=dark] .kvb-tag{
+ background:var(--flaeche-tief);border-color:var(--linie);color:var(--tinte)}
+/* LE SURVOL DU SOMBRE A SA PROPRE REGLE, ET C EST UNE NECESSITE, pas une
+   redite. Mesure de la sonde : le repos du sombre pese autant que le survol
+   du clair — une classe et un attribut chacun — et il est ecrit APRES. Sans
+   cette ligne, la cascade rendait au survol EXACTEMENT le fond du repos :
+   cinq lignes cliquables sans aucune reponse au survol, en theme sombre
+   seulement. Un defaut qu aucune relecture ne voit et qu aucun banc ne
+   trouve s il ne mesure qu un seul theme. */
+[data-theme=dark] .akt-d-btn:hover,[data-theme=dark] .dka-v-btn:hover,
+[data-theme=dark] .ckl-v-btn:hover,[data-theme=dark] .ckl-mehr:hover,
+[data-theme=dark] .kvb-tag:hover{background:var(--flaeche);border-color:var(--linie-stark)}
+[data-theme=dark] .dka-version.aktuell .dka-v-btn,[data-theme=dark] .kvb-tag.aktiv{
+ border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+/* Les deux gris de service de ces lignes suivent l encre sourde. */
+.akt-d-zeit,.akt-d-fix,.ckl-v-zeit,.kvb-tag small{color:var(--tx-muted);font-size:var(--t-klein)}
+.akt-d-nr,.ckl-v-nr,.kvb-tag b{font-weight:var(--fw-stark);font-size:var(--t-text)}
+
+/* -- 9 · LA LARGEUR DE LECTURE SUR ORDINATEUR. Le panneau fait 960 px ;
+      une phrase qui court sur 960 px se relit mal — l oeil perd le debut
+      de la ligne suivante. Les paragraphes de ces ecrans se bornent a la
+      mesure de la maison, les TABLEAUX non : une colonne se lit
+      autrement qu une phrase. -- */
+.akt-hinweis,.ckl-hinweis,.dka-hinweis,.kvb-hinweis,.kst-hinweis,.lnwv-hinweis,
+.akt-leer,.ckl-leer,.dka-leer,.kvb-leer,.kst-leer,.lnwv-leer,
+.akt-warn,.ckl-warn,.dka-warn,.kvb-warn,.akt-kopf-sub,.ckl-kopf-sub{max-width:var(--lese)}
+.akt-hinweis,.ckl-hinweis,.dka-hinweis,.kvb-hinweis{
+ background:var(--flaeche-tief);color:var(--tx-body);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);line-height:var(--lh-text)}
+[data-theme=dark] .akt-hinweis,[data-theme=dark] .ckl-hinweis,
+[data-theme=dark] .dka-hinweis,[data-theme=dark] .kvb-hinweis{
+ background:var(--flaeche-tief);color:var(--tx-body)}
+/* L avertissement et le refus lisent leurs deux jetons de statut : une
+   alerte n a pas de couleur a elle, elle a un STATUT. */
+.akt-warn,.ckl-warn,.dka-warn,.kvb-warn,.kst-warn,.lnwv-warn,.kst-warn-zeile,.lnwv-warn-zeile{
+ border-left-color:var(--st-warn);color:var(--st-warn)}
+.akt-fehler,.ckl-fehler,.dka-refus,.kvb-refus,.kst-refus,.lnwv-refus{
+ border-left-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border-radius:var(--r-s);line-height:var(--lh-text)}
+.akt-liste li.akt-pflicht,.ckl-liste li.ckl-pflicht,
+.dka-liste li.dka-pflicht,.kvb-liste li.kvb-pflicht{border-left-color:var(--st-gefahr)}
+/* L INCONNU GARDE SA COULEUR ET SON MOT. Le jeton d avertissement peint
+   ici du TEXTE sur la surface de carte : 6,42:1 en clair, 6,95:1 en
+   sombre — mesures, et bien au-dessus du seuil. */
+.akt-offen,.ckl-offen,.dka-wert.offen,.kvb-wert.offen{color:var(--st-warn)}
+
+/* -- 10 · L ETAT VIDE D UN PANNEAU DIT CE QUI MANQUE, ET IL PROPOSE UN
+      GESTE. Un panneau qui ne sait pas de quoi il parle affichait un
+      .empty nu au milieu d une boite sans surface. -- */
+.phc-panel>.empty,.phc-leer{
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);box-shadow:var(--sh-2);
+ padding:var(--sp-6) var(--sp-4);text-align:center;max-width:var(--lese);
+ margin-left:auto;margin-right:auto}
+.phc-leer .empty-grund{max-width:var(--lese);margin-left:auto;margin-right:auto}
+
+/* -- 11 · LE VOILE ET SON PANNEAU. Le voile borne son defilement a
+      lui-meme (un panneau qui defile ne doit pas entrainer la page
+      derriere lui) et il respecte les zones sures du telephone. Le
+      rembourrage s AJOUTE a la hauteur sans border-box : les deux boites
+      le portent deja, on ne le defait pas.
+      30.09.2026 — L AIR DU VOILE EST NOMME (--voile-luft), une fois par
+      largeur : l en-tete et le pied colles (section 2) s en servent pour
+      coller a son oppose, et un air change ici ne rouvre pas la bande. -- */
+/* -- LE DEFAUT QUI A OUVERT CETTE BANDE, MESURE AU NAVIGATEUR (Nachtrag du
+      30.09, 08h12) : le voile portait 24 px de padding-top, et l en-tete
+      collant (.ckl-kopf, .kvb-kopf, .akt-kopf, .dka-kopf : sticky, top 0) se
+      fixait A 24 PX du bord. Le contenu defilait dans la bande laissee
+      au-dessus de lui : des lignes de la Checkliste passaient A NU sur le
+      voile, au-dessus de leur propre en-tete.
+      LA CAUSE : le voile EST le conteneur de defilement, et son top se lit par
+      rapport a sa zone visible ; un rembourrage POSE SUR LE VOILE ne defile
+      pas, donc l en-tete ne peut pas monter plus haut que lui.
+      LE REMEDE RETENU (fenetre voisine 000ee400, fusion 4b99ac8e) : l air
+      reste sur le voile mais il porte un nom, et l en-tete se decale de
+      -(--voile-luft) pour se coller au bord malgre lui ; le pied fait
+      l inverse en bas. Les deux cotes du defaut sont ainsi fermes, sans
+      rendre l espace au panneau. -- */
+.phc-voile{overscroll-behavior:contain;
+ --voile-luft:var(--sp-5);
+ padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+ padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
+ padding-left:calc(var(--sp-3) + var(--sicher-links));
+ padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+.phc-voile>.phc-panel{margin-top:var(--sp-5)}
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ---- */
+@media(max-width:430px){
+ /* La carte respire moins, mais elle respire — et l en-tete collant
+    suit le MEME rembourrage, sinon son fond ne couvre plus la carte. */
+ .akt,.dka,.ckl,.kvb,.kst,.lnwv{padding:var(--sp-3);border-radius:var(--r-s);gap:var(--sp-3)}
+ .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
+ .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc(var(--sp-3) * -1);
+  margin-right:calc(var(--sp-3) * -1);
+  padding-top:var(--sp-3);padding-left:var(--sp-3);
+  padding-right:calc(var(--sp-3) + var(--tap) + var(--sp-2))}
+ .phc-panel>.akt>.akt-kopf>.akt-x,.phc-panel>.dka>.dka-kopf>.dka-x,
+ .phc-panel>.ckl>.ckl-kopf>.ckl-x,.phc-panel>.kvb>.kvb-kopf>.kvb-x{
+  top:var(--sp-3);right:var(--sp-3)}
+ .phc-panel>.ckl>.ckl-akt{
+  margin-left:calc(var(--sp-3) * -1);margin-right:calc(var(--sp-3) * -1);
+  margin-bottom:calc(var(--sp-3) * -1);
+  padding-left:var(--sp-3);padding-right:var(--sp-3)}
+ /* UNE COLONNE, PARTOUT. Les grilles de paires et la fiche du Kunde
+    retombent sur une seule colonne : deux colonnes de 170 px coupent
+    chaque valeur en trois lignes. */
+ .akt-gitter,.ckl-gitter,.dka-gitter,.kvb-gitter,.kst-gitter{grid-template-columns:minmax(0,1fr)}
+ /* Les actions descendent au pouce, en colonne, pleine largeur. */
+ .akt-akt,.dka-akt,.ckl-akt,.kvb-akt{flex-direction:column;align-items:stretch}
+ .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{
+  width:100%;justify-content:center}
+ /* Le tableau garde sa sortie horizontale et rend un peu de hauteur :
+    a 375 px, 52 vh ne laissait presque rien au reste de l ecran. */
+ .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
+ .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
+ .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
+ /* 01.10.2026 . LA TABLE DE L AUDIT-PROBE DEBORDAIT DE 23 PX A 375 PX, et
+    elle etait la SEULE de l ecran : sa voisine, qui porte pourtant QUATRE
+    colonnes (Datum, Woche, Uhrzeit, Status), tient dans les memes 332 px.
+    La cause n est donc ni la regle partagee ni le nombre de colonnes, c est
+    la longueur des mots allemands : « Baustellenkontrolle » mesure 117 px
+    et parait dans DEUX colonnes a la fois, 133 + 90 + 133 = 356 pour 332.
+
+    POURQUOI PAS UNE COUPURE. overflow-wrap:break-word et hyphens:auto
+    ont ete mesures ici et ne changent RIEN a la largeur (355 px dans les
+    deux cas) : seule la largeur MIN-CONTENT decide d une colonne, et seul
+    anywhere l abaisse. Mais anywhere coupe n importe ou, et la mesure
+    a l ecran a rendu « Qualifikatione / n zum Zeitpunkt », c est a dire le
+    defaut n°303 (« GESPERR / T FUR ») une deuxieme fois. Refuse.
+
+    Le rembourrage, lui, ne coupe aucun mot : 48 px de marges interieures
+    pour trois colonnes, dont 24 se rendent sans que rien ne se perde. Il
+    ne descend QUE pour cette table, nommee par son ancre.
+
+    CE QUE CELA NE REPARE PAS, et il faut le dire : a 320 px il manque
+    encore 54 px, parce que deux mots de 117 px ne tiennent pas a trois
+    dans 277. La sortie horizontale du cadre reste la pour ce cas la, et
+    c est pour cela qu elle existe. */
+ [data-anker="akte.audit-zeilen"] th,
+ [data-anker="akte.audit-zeilen"] td{padding:var(--sp-1)}
+ /* ET LA PASTILLE RENDUE ENTIERE RE-ELARGISSAIT LA COLONNE. Le display
+    inline-block pose plus haut, qui empeche la pilule d etre fendue en deux,
+    fait de la pastille une boite dont la largeur minimale est son plus long
+    mot PLUS son rembourrage : 74 px deviennent 82, la colonne Stand passe de
+    90 a 98, et la table redebordait de 7 px. Une reparation qui en casse une
+    autre ne vaut rien, et seule la mesure des deux ensemble le dit. Le
+    rembourrage horizontal de la pastille descend donc ici aussi, et il la
+    ramene a ses 74 px : la pilule reste entiere ET la colonne ne bouge plus.
+    Mesure a 375 px : manque 0, aucune pastille fendue. La pastille du
+    Nachweis-Paket n est PAS touchee, elle ne vit dans aucune colonne. */
+ [data-anker="akte.audit-zeilen"] .wchip{padding:3px 4px}
+ /* La ligne d un Kunde et son geste prennent la largeur. */
+ .kst-neu{flex-direction:column;align-items:stretch}
+ .kst-neu .btn-ghost{width:100%;justify-content:center}
+ .kst-tags{gap:var(--sp-2)}
+ /* Le choix de la LNW prend toute la colonne. */
+ .lnw-wahl>.inp{max-width:100%}
+ /* Le voile serre ses marges : au telephone, chaque pixel de largeur
+    appartient au contenu, zones sures comprises. */
+ /* L air est plus mince au telephone, et il reste NOMME : l en-tete et le
+    pied colles se decalent de cette valeur-la, pas d une autre. */
+ .phc-voile{--voile-luft:var(--sp-2);
+  padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+  padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
+  padding-left:calc(var(--sp-2) + var(--sicher-links));
+  padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-voile>.phc-panel{margin-top:var(--sp-2)}
+ .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
+}
+/* ---- fin ANKER-P2-PHASEC ---- */
+/* ===================================================================
+   == ANKER-P1-SCHIRME == LES ECRANS DES PHASES A ET B, RAFFINES
+   29.09.2026 — clause 228 du Wortlaut, section 4C du concept, sur les
+   jetons que P0 vient de poser (ANKER-P0-SPRACHE, plus haut).
+
+   CE QUE WILFRID A DIT : il n est pas satisfait du design ni du rendu ;
+   tout ce qui a ete livre en phases A, B et C doit etre mobile
+   responsive, raffine, beau, premium, sur telephone ET sur ordinateur.
+
+   CINQ ECRANS SONT DE CE LOT : la cellule du Wochenplan et ses badges de
+   Zusatz (.k2-zusatz), le Schicht-Detail (.sd-*), l Import-Vorschau
+   (.iv-*), la section Kombinationen des Stammdaten, Material et ses Box
+   (.k2-mat). Ce qui suit ne dit QUE ce que la mesure a trouve.
+
+   CE QUI A ETE MESURE AVANT D ECRIRE, resolveur de cascade hors ligne
+   (src/__tests__/_kaskade.js), aux deux largeurs et dans les deux themes :
+     1. .k2-strip n a AUCUN flex-wrap au-dessus de 430 px. La bande du
+        Zusatz porte jusqu a six pastilles plus le lien du panneau : sur
+        une seule ligne qui ne se replie pas, elles se compriment ou
+        sortent de la carte. Le repli n existait qu au telephone ;
+     2. .k2-zusatz n est declaree NULLE PART. C est un modificateur ecrit
+        par l ecran qui n obtient rien — sans erreur et sans trace, le
+        defaut exact que design.klassen-existieren a ete ecrit pour dire ;
+     3. .sd-fehler rend EXACTEMENT la meme chose dans les deux themes :
+        fond creme F7E9E7, encre rouge A2332F. Les deux ecrits en dur, donc le
+        theme sombre ne les atteint jamais : l erreur d une Schicht est un
+        bloc creme au milieu d un ecran charbon. Le texte y reste lisible
+        (5,82:1), ce n est pas un defaut de contraste — c est une regle que
+        le theme ne traverse pas, et c est la section 0 de DESIGN-PREMIUM ;
+     4. .sd-kopf et .iv-kopf ne collent a rien, a aucune largeur. Sur un
+        telephone, le titre du panneau et sa croix de fermeture partent
+        avec le defilement des le premier bloc ;
+     5. .iv-fuss non plus. C est la PORTE de l ecran : le bouton qui
+        confirme l import vit apres la liste des cellules inconnues, donc
+        hors du regard des qu il y en a plus de trois ;
+     6. .iv-warnung est un .hint : fond de filet gris, encre secondaire.
+        Elle porte pourtant role=alert et elle dit ce qui BLOQUE la porte.
+        Un avertissement qui a l air d une aide ne se lit pas comme un
+        avertissement ;
+     7. .iv-tbl a font-variant-numeric mais AUCUN text-align : cinq
+        colonnes de comptes se lisent a gauche. (La mise a droite demande
+        une classe sur la cellule ; l ecran est a nous, il la porte.) ;
+     8. .mat-mg — la Box du Material, le code des Kombinationen — est
+        aligne a droite sur 74 px SANS chiffres tabulaires : les chiffres
+        dansent d une ligne a l autre ;
+     9. .k2-mat td .fns n a ni display ni taille : la legende « 130 m ·
+        4 Box » se colle a la droite du champ de Menge, sur sa ligne, a la
+        taille du texte courant. Une legende de la taille de sa valeur
+        n est plus une legende ;
+    10. .edp-del n a, au-dessus de 820 px, ni cible, ni rayon, ni survol.
+        C est le bouton qui SUPPRIME une ligne de Material ou une
+        Kombination, et rien ne repond sous le pointeur avant le clic.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne touche aucun jeton (P0 seul les
+   ecrit), il n en renomme aucun, il ne pose aucun !important (le plafond
+   de 105 ne monte pas), aucune couleur en dur, aucun degrade. Il ne
+   modifie pas src/legacy/App.jsx : les structures JSX a changer sont
+   NOMMEES a l integrateur dans le rapport, et ce qui en depend est dit
+   ouvertement plutot que suppose.
+   Il ne REECRIT pas non plus les regles d origine des ecrans (elles
+   appartiennent aux fenetres des phases A et B) : il les recouvre depuis
+   ce bloc, a specificite egale et plus bas dans la feuille. Aucune garde
+   de la maison ne reste rouge de ce fait — la seule qui lise la feuille
+   regle par regle est celle du couple fond opaque / encre sous 4,5:1, et
+   aucune des regles recouvertes ici n en fait partie.
+
+   background:inherit, ET POURQUOI. Un en-tete collant doit porter la
+   couleur du panneau sous lequel le contenu passe. Le panneau .sd vaut
+   le blanc FFFFFF en clair et le bleu de coque 13233A en sombre, et ce
+   sombre-la n est AUCUN des
+   jetons de surface : l ecrire ici serait une couleur en dur de plus, et
+   citer --flaeche poserait un bandeau d une autre couleur que sa carte.
+   inherit prend la valeur du parent, quelle qu elle soit et dans les deux
+   themes, sans ajouter un seul ton a la maison.
+
+   Garde : src/__tests__/p1.schirme-premium.test.js
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+
+/* -- 1 · LA BANDE DE ZUSATZ DE LA CELLULE DU WOCHENPLAN. Elle se replie a
+      TOUTE largeur (mesure 1), et .k2-zusatz existe enfin (mesure 2). Le
+      concept la veut courte et scannable : c est la bande qui resume, le
+      panneau qui dit tout. -- */
+.k2-strip.k2-zusatz{flex-wrap:wrap;row-gap:var(--sp-1);column-gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-4);align-items:center}
+.k2-zusatz .k2-ic{line-height:1;align-self:center}
+/* La phrase de l etat vide prend sa ligne : serree entre l icone et le
+   lien, elle se coupait mot par mot dans une colonne de carte. Elle DIT
+   pourquoi la bande est vide — c est l etat vide de P0, pas un tiret. */
+.k2-zusatz>.fns{flex:1 1 220px;min-width:0;font-size:var(--t-klein);
+ line-height:var(--lh-text);color:var(--tx-muted)}
+/* Les pastilles gardent leur ton (4B.6 : un statut se lit dans sa
+   pastille) ; elles ne recoivent ici qu un interligne et une hauteur
+   commune, pour que six badges de hauteurs differentes ne fassent pas
+   danser la bande. */
+.k2-zusatz .wchip{line-height:var(--lh-eng);display:inline-flex;align-items:center}
+/* Le lien du panneau est la SEULE porte vers le Schicht-Detail : sur
+   ordinateur il devient un controle qui repond, au telephone il prend la
+   cible du pouce (la ronde responsive la lui donne deja a 430 px). */
+.k2-zusatz .linkbtn{display:inline-flex;align-items:center;justify-content:center;
+ padding:4px var(--sp-2);border-radius:var(--r-s);
+ transition:background var(--tr-fix),color var(--tr-fix)}
+.k2-zusatz .linkbtn:hover{background:var(--akzent-weich)}
+.k2-zusatz .linkbtn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Le lien est pousse a droite par la feuille, et non plus par un style en
+   ligne. Aujourd hui le style={{marginLeft:"auto"}} d App.jsx l emporte
+   encore et cette declaration dit la MEME chose que lui : elle ne change
+   donc rien a l ecran. Elle est ecrite maintenant pour que le retrait de ce
+   style en ligne — nomme a l integrateur — soit une suppression d une ligne
+   et pas un deplacement du bouton. Le telephone la reprend plus bas. */
+.k2-zusatz .linkbtn{margin-left:auto}
+
+/* -- 2 · LE PANNEAU : SCHICHT-DETAIL ET IMPORT-VORSCHAU. Meme squelette,
+      donc meme raffinement — c est deja la doctrine des regles d origine,
+      qui les nomment ensemble. -- */
+/* 2.1 · L en-tete colle (mesure 4). Il deborde le rembourrage du panneau
+   pour que rien ne passe dans la marge, et il reprend le rayon du haut.
+   30.09.2026 — ET RIEN NE PASSE AU-DESSUS DE LUI. Un collant se colle au
+   bord du CONTENU de son defileur : au telephone le defileur est .modal-b,
+   dont le rembourrage haut (16 px) laissait une bande ou le Schicht-Detail
+   defilait a la vue au-dessus de son propre titre (mesure a 375 px : les
+   puces et les lignes du Nachweis). Il colle a l oppose de cet air, et
+   seulement la ou .modal-b defile (--modal-b-klebt, bloc 560 px) : au
+   bureau le defileur n a pas d air, et un decalage y couperait le titre. */
+.sd-kopf,.iv-kopf{position:sticky;top:calc(var(--modal-b-klebt, 0px) * -1);z-index:3;background:inherit;
+ margin:calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
+ padding:var(--sp-4) var(--sp-4) var(--sp-2);
+ border-radius:var(--r-m) var(--r-m) 0 0;
+ border-bottom:1px solid var(--linie-weich)}
+.sd-kopf h3,.iv-kopf h3{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.sd-kopf-sub,.iv-kopf-sub{line-height:var(--lh-text);max-width:var(--lese)}
+/* 2.2 · La croix de fermeture : rayon de bouton, survol qui repond,
+   anneau de focus a sa propre specificite plutot qu emprunte. */
+.sd-x{border-radius:var(--r-knopf);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.sd-x:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.sd-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* 2.3 · L ERREUR DU PANNEAU, ENFIN DANS LES DEUX THEMES (mesure 3). Meme
+   forme que l alerte du Postfach : un filet a gauche, les jetons de
+   statut, la taille de l aide. 5,82:1 en clair, 7,63:1 en sombre.
+   L Import-Vorschau partage cette forme, et c est voulu : les deux
+   panneaux vivent dans la meme modale, souvent l un apres l autre. Une
+   lecture qui echoue et une porte qui refuse doivent se reconnaitre du
+   premier coup d oeil, sans qu on ait a lire pour savoir qu il s agit
+   d un ennui. Les deux contrastes mesures valent donc pour les deux. */
+.sd-fehler,.iv-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3);font-size:var(--t-klein);
+ font-weight:var(--fw-stark);line-height:var(--lh-text)}
+.iv-fehler{margin:var(--sp-3) 0}
+/* 2.5 · LES DEUX PORTES DE LA PHASE C, depuis le Schicht-Detail. Mesure
+   du resolveur : .sd-mehr n a AUCUN survol — un bouton qui ne repond pas
+   sous le pointeur ne dit pas qu il est cliquable — et son etat desactive
+   garde cursor:pointer, c est a dire qu il dit « clique-moi » en meme
+   temps qu il refuse. Le MOTIF, lui, est deja au title que l ecran pose
+   (audit-knopf-ohne-grund) : ce bloc ne touche qu a ce qui se voit.
+   L anneau de focus est repris sur --fokus : la regle generale de la
+   maison ecrit l or CLAIR en dur, et en theme sombre cet or-la se pose
+   sur une coque sombre. Le jeton, lui, bascule. */
+.sd-mehr{border-radius:var(--r-knopf);
+ transition:transform var(--tr-fix),box-shadow var(--tr-fix),border-color var(--tr-fix)}
+.sd-mehr:hover:not(:disabled){border-color:var(--linie-stark);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.sd-mehr:active:not(:disabled){transform:translateY(0) scale(.985)}
+.sd-mehr:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+.sd-mehr:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* 2.4 · Le rythme des sections : les titres citent l echelle, les filets
+   citent le liseret doux, l espacement vient de la grille de 4. */
+.sd-sek,.iv-sek{gap:var(--sp-2);padding-top:var(--sp-3);border-top-color:var(--linie-weich)}
+.sd-sek-h,.iv-sek-h{font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ letter-spacing:.06em;color:var(--tx-muted);line-height:var(--lh-eng)}
+.sd-zeile,.iv-zeile{gap:var(--sp-2);padding:var(--sp-2) 0;border-bottom-color:var(--linie-weich)}
+.sd-wert,.iv-roh{font-size:var(--t-text);line-height:var(--lh-text)}
+.sd-eigentum-f{font-weight:var(--fw-stark);color:var(--tx-body)}
+/* Une aide se lit sur une largeur de lecture, pas sur 1 200 px. */
+.sd .hint,.iv .hint{max-width:var(--lese)}
+.sd-leer,.iv-leer{padding:var(--sp-4);font-size:var(--t-klein);line-height:var(--lh-text)}
+
+/* -- 3 · LA PORTE DE L IMPORT-VORSCHAU (mesures 5, 6 et 7). -- */
+/* 3.1 · Le pied colle en bas a TOUTE largeur : c est le geste de l ecran,
+   et il vivait apres une liste qui peut compter des dizaines de lignes. */
+.iv-fuss{position:sticky;bottom:0;z-index:3;background:inherit;
+ gap:var(--sp-3);padding:var(--sp-3) 0;
+ border-top:1px solid var(--linie-weich);margin-top:var(--sp-1)}
+.iv-ok:disabled{cursor:not-allowed}
+/* 3.2 · L avertissement se lit comme un avertissement. Il garde sa
+   geometrie de .hint et prend les jetons du statut : 5,64:1 en clair,
+   6,74:1 en sombre, mesures sur les valeurs lues.
+   ET IL EST ECRIT .hint.iv-warnung, PAS .iv-warnung. Premier jet mesure :
+   sur .iv-warnung seul, le theme SOMBRE rendait encore le gris du filet
+   (fond 161C26, encre 9AA6B4), parce que [data-theme=dark] .hint pese (0,2,0) et
+   la classe seule (0,1,0). Le correctif etait juste en clair et ne
+   traversait pas le theme — c est exactement le defaut que ce bloc vient
+   corriger ailleurs, et il se serait pose ici sans le resolveur. Deux
+   classes sur le meme element pesent (0,2,0) a leur tour, et ce bloc vient
+   plus bas dans la feuille : la cascade tranche, pas la chance. */
+.hint.iv-warnung{background:var(--st-warn-fl);color:var(--st-warn);
+ border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ font-weight:var(--fw-stark);line-height:var(--lh-text)}
+/* 3.3 · La ligne d apercu porte un filet de couleur a gauche : ce qui
+   attend une decision se voit sans lire, et ce qui est decide se voit
+   comme decide — pas comme un succes. Le fond pale ne changeait presque
+   rien sur un ecran de chantier en plein jour. La pastille de la ligne
+   reste ce qui NOMME l etat (4B.6) ; ce filet ne fait que le repeter. */
+.iv-zeile.offen{border-left:3px solid var(--st-warn)}
+.iv-zeile.entschieden{border-left:3px solid var(--st-neutral)}
+.iv-zeile.iv-dup{border-left:3px solid var(--st-neutral)}
+/* 3.4 · La ligne de total se lit comme un total. --tinte sur
+   --flaeche-tief : 12,82:1 en clair, 14,13:1 en sombre. */
+.iv-summe td{font-weight:var(--fw-zahl);border-top:2px solid var(--linie-stark);
+ background:var(--flaeche-tief);color:var(--tinte)}
+/* 3.5 · Une colonne de comptes s aligne a droite, en chiffres tabulaires
+   (mesure 7). La regle de P0 (.tbl td.num) porte la mise en forme ; ces
+   deux lignes ne font que la rendre insensible a l ordre de la feuille
+   pour les deux tableaux de ce lot. */
+.iv-tbl td.num,.iv-tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+/* 3.6 · LE CHARGEMENT DIT LA FORME DE CE QUI ARRIVE. Le squelette de P0
+   (.skel-karte, .skel-z, et le balayage qui s arrete deja sous
+   prefers-reduced-motion) porte la carte, les barres et les deux themes ;
+   ces deux declarations ne font que lui donner sa place dans la colonne,
+   a l endroit exact ou le tableau des comptes apparaitra. Aucun jeton
+   neuf, aucune couleur : un ecran qui attend ne doit pas changer de
+   maison pendant qu il attend. */
+.iv-laedt{margin:var(--sp-3) 0;gap:var(--sp-2)}
+.iv-laedt .hint{margin-bottom:var(--sp-1)}
+
+/* -- 4 · MATERIAL ET SES BOX, KOMBINATIONEN — les tableaux de saisie
+      (mesures 8, 9 et 10). -- */
+/* 4.1 · Un chiffre se lit en chiffres tabulaires. .mat-mg porte la Box et
+   la Menge du Material et le code d une Kombination : trois colonnes de
+   chiffres alignees a droite qui dansaient en chasse variable. */
+.mat-mg{font-variant-numeric:tabular-nums}
+/* 4.2 · La legende de la position — « 130 m · 4 Box » — prend sa ligne,
+   sa taille et son encre. Collee a la droite du champ, a la taille du
+   texte courant, elle se lisait comme une seconde valeur. */
+.k2-mat td .fns{display:block;margin-top:2px;font-size:var(--t-klein);
+ line-height:var(--lh-text);font-variant-numeric:tabular-nums}
+.k2-mat td.c .wchip{margin-top:var(--sp-1)}
+/* Une colonne de chiffres partage son bord droit, en-tete compris. Les
+   champs de Menge et de Box sont deja alignes a droite par .mat-mg ; leur
+   EN-TETE, lui, reste a gauche (.k2-team th), donc le titre et les
+   chiffres ne tombent pas sur le meme bord. La table de Material n est pas
+   une .tbl : la regle normee de P0 ne l atteint pas, celle-ci la reprend
+   au meme mot pour la meme famille. Elle attend la classe num sur les
+   deux en-tetes et les deux cellules, NOMMEE a l integrateur au rapport :
+   d ici la, elle ne s applique a rien et ne change donc rien. */
+.k2-mat td.num,.k2-mat th.num{text-align:right;font-variant-numeric:tabular-nums}
+/* 4.3 · Le bouton qui supprime repond avant le clic, a toute largeur, et
+   il porte l anneau de focus a sa propre specificite. Le motif du refus
+   reste au title que l ecran pose deja (audit-knopf-ohne-grund) : le CSS
+   ne peut pas le poser.
+   ET SON ENCRE VIENT DU JETON, ce qui n etait pas prevu au premier jet.
+   .edp-del ecrit son rouge en dur, A2332F, et n a aucune regle sombre :
+   (les couleurs sont nommees ici SANS leur croisillon : un commentaire ne
+   doit pas se lire comme une regle pour un compteur mecanique, et la
+   garde de la phase C compte les croisillons sans retirer les
+   commentaires.)
+   le resolveur lit 2,49:1 de cette encre sur le fond de survol en theme
+   sombre, et 2,45:1 au repos sur la surface d une carte sombre. La croix
+   qui SUPPRIME une ligne etait donc deja presque invisible en sombre, et
+   le survol que ce bloc ajoutait l aurait rendue illisible pour de bon.
+   C est le banc de P1 qui l a dit, pas l oeil. Sur le jeton : 5,82:1 en
+   clair et 7,63:1 en sombre, au repos comme au survol. */
+.tbl .edp-del,.k2-mat .edp-del{display:inline-flex;align-items:center;justify-content:center;
+ min-width:32px;min-height:32px;border-radius:var(--r-s);color:var(--st-gefahr);
+ transition:background var(--tr-fix),color var(--tr-fix)}
+.tbl .edp-del:hover,.k2-mat .edp-del:hover{background:var(--st-gefahr-fl)}
+.tbl .edp-del:focus-visible,.k2-mat .edp-del:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* 4.4 · La case a cocher d une table de saisie — « Aktiv » des
+   Kombinationen — etait la case du navigateur, a 13 px. Elle prend la
+   taille d une cible et l or de la maison. */
+.tbl td.c input[type=checkbox]{width:20px;height:20px;accent-color:var(--akzent);cursor:pointer}
+.tbl td.c input[type=checkbox]:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- 5 · LES SEPT CLASSES QUE CES DEUX PANNEAUX ECRIVENT ET QUE LA
+      FEUILLE NE DECLARAIT NULLE PART (mesure 11, trouvee par le banc de
+      RENDU du 29.09 — p1.schirme-rendu.test.js).
+
+   COMMENT ELLES SONT SORTIES DE L OMBRE. Le banc de cascade lit la
+   FEUILLE : il ne peut pas savoir qu une classe est ecrite quelque part.
+   Le banc de rendu resout les deux composants, ramasse toute classe
+   qu ils emettent aux deux largeurs et la confronte a la feuille. Sept
+   sont revenues sans declaration : .sd-kontakt, .sd-eigentum,
+   .sd-einweisung, .sd-bemerkung, .sd-geltung, .sd-quelle et
+   .iv-ignorieren — le meme defaut que .k2-zusatz (mesure 2), sept fois.
+   Une classe ecrite et non declaree ne rougit nulle part : l ecran
+   s affiche, rien ne casse, et le nom ment sur ce qu il fait.
+
+   CE QUE CHACUNE FAIT MAINTENANT, ET POURQUOI. Aucune n est une regle de
+   remplissage posee pour faire taire un banc : chacune repond a une chose
+   que la structure de l ecran produit vraiment. -- */
+/* 5.1 · UNE CASE VIDE NE PREND PLUS SA PLACE. La ligne de contact rend
+   quatre valeurs — nom, telephone, lieu, heure — et l ecran ecrit un
+   <span> MEME quand la valeur manque (le lieu, l heure). Dans une ligne en
+   flex avec une gouttiere, un span vide se paie quand meme : un contact
+   qui n a qu un nom et un numero porte deux trous de la largeur d une
+   gouttiere, et l oeil y cherche une colonne qui n existe pas. Rien n est
+   cache ici : un span vide ne porte aucune information. */
+.sd-kontakt .sd-wert:empty{display:none}
+/* 5.2 · LA PROVENANCE ET LA PORTEE SONT DES MARQUES, PAS DES VALEURS.
+   « Importiert » et « Nur diese Schicht » disent d ou vient la ligne et
+   jusqu ou elle porte ; elles ne se lisent qu apres le fait lui-meme.
+   Elles gardent la forme de pastille de la maison (aucun ton neuf, aucune
+   couleur ici) et cessent seulement de se couper en deux au milieu d un
+   mot et de s etirer comme une valeur. */
+.sd-quelle,.sd-geltung{flex:0 0 auto;white-space:nowrap}
+/* 5.3 · L HEURE ET LA PERSONNE SONT DES NOTES SUR LE STATUT. La ligne
+   d Einweisung porte sa pastille — c est elle qui NOMME l etat (4B.6) —
+   puis l heure et le nom de qui l a pose. Rendus a la taille et a l encre
+   du texte courant, ces deux-la pesaient autant que le statut. */
+.sd-einweisung .sd-wert{font-size:var(--t-klein);color:var(--tx-muted)}
+/* 5.4 · LES TROIS CHOIX D UNE PROPRIETE GARDENT LEUR TAILLE. La ligne
+   d Eigentum porte un libelle, une pastille et trois boutons de choix.
+   Sans cette ligne, les trois boutons heritent de la souplesse de la
+   ligne et changent de largeur selon la longueur du nom de la societe. */
+.sd-eigentum .chip-pick{flex:0 0 auto}
+/* 5.5 · L AUTEUR ET L HEURE D UNE REMARQUE TIENNENT SUR UNE LIGNE.
+   « EL · 10:00 » se coupait apres le point mediant des que la ligne
+   manquait de place. */
+.sd-bemerkung .sd-mini{flex:0 0 auto;white-space:nowrap}
+/* 5.6 · « IGNORIEREN » EST UNE DECISION, PAS UNE DESTINATION. Les sept
+   boutons d une cellule inconnue sont rendus d affilee, et le septieme
+   n envoie la cellule nulle part : il la jette. Colle aux six autres, il
+   se lit comme une septieme destination. Il prend le bout de la ligne, et
+   l espace qui l en separe dit ce que la couleur n a pas a dire.
+   (Au telephone la marge retombe a zero : voir la media query en fin de
+   bloc, ou les sept boutons passent en colonne.) */
+.iv-ignorieren{margin-inline-start:auto}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. ----
+   30.09.2026 · P5 — CETTE OUVERTURE AVAIT DISPARU A LA FUSION. L union de
+   deux etats a garde le CONTENU de la ronde et son accolade fermante, et
+   perdu son @media : les regles de telephone de P1 s appliquaient donc a
+   TOUTE largeur, et l accolade en trop cassait la feuille au premier
+   parseur. node --check ne voit rien — c est le troisieme piege du
+   gabarit, apres l accent grave et le texte pose hors commentaire. ---- */
+@media(max-width:430px){
+ /* La bande du Zusatz passe en colonne : les pastilles d abord, le lien
+    du panneau en dessous et pleine largeur, au pouce.
+    LE margin-left:0 N AGIT PAS ENCORE, ET C EST DIT. Le lien porte un
+    style={{marginLeft:"auto"}} EN LIGNE dans App.jsx, et un style en
+    ligne l emporte sur toute regle de feuille qui ne crie pas (et ce bloc
+    ne crie jamais : zero !important). Cette declaration attend donc le
+    retrait du style en ligne, qui est NOMME a l integrateur au rapport.
+    Rien n est casse en attendant : avec le repli et la pleine largeur, la
+    marge automatique ne trouve plus d espace libre et ne deplace rien. */
+ .k2-strip.k2-zusatz{padding:var(--sp-2) var(--sp-3)}
+ .k2-zusatz .linkbtn{margin-left:0;width:100%;min-height:var(--tap)}
+ /* Le panneau est a fond perdu a cette largeur (la ronde d origine lui
+    retire ses bords) : les zones sures deviennent donc son rembourrage,
+    sans quoi le texte passe sous l encoche et sous la barre du bas.
+    LE BAS N EST PAS LE MEME POUR LES DEUX. Le Schicht-Detail n a pas de
+    pied collant : c est le PANNEAU qui doit porter la zone sure du bas.
+    L Import-Vorschau en a un, et c est LUI qui se pose au bas du regard :
+    la porter aux deux endroits doublerait l ecart sous le dernier bouton. */
+ .sd-telefon,.iv-telefon{
+  padding-left:calc(var(--sp-3) + var(--sicher-links));
+  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+ .sd-telefon{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ /* L en-tete deborde le rembourrage ENTIER, zone sure comprise : sinon il
+    reste en retrait de la largeur de l encoche et son filet ne va pas
+    jusqu au bord. */
+ .sd-kopf,.iv-kopf{
+  margin-top:calc(var(--sp-3) * -1);
+  margin-left:calc((var(--sp-3) + var(--sicher-links)) * -1);
+  margin-right:calc((var(--sp-3) + var(--sicher-rechts)) * -1);
+  padding:var(--sp-3) calc(var(--sp-3) + var(--sicher-rechts)) var(--sp-2) calc(var(--sp-3) + var(--sicher-links));
+  border-radius:0}
+ /* La porte descend au pouce, en colonne, sur la zone sure : c est la
+    forme de .aktionen-unten que P0 a normee, appliquee au pied qui
+    existait deja ici. */
+ .iv-fuss{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding:var(--sp-3) 0 calc(var(--sp-3) + var(--sicher-unten))}
+ .iv-fuss>.btn-prim,.iv-fuss>.btn-ghost{width:100%;min-height:var(--tap);justify-content:center}
+ /* L avertissement passe au-dessus des deux boutons, et il garde sa place
+    dans la colonne. Meme poids que plus haut, pour la meme raison. */
+ .hint.iv-warnung{flex:1 1 auto;order:-1}
+ /* Les cibles de suppression des deux tableaux prennent le pouce. */
+ .tbl .edp-del,.k2-mat .edp-del{min-width:var(--tap);min-height:var(--tap)}
+ .tbl td.c input[type=checkbox]{width:24px;height:24px}
+ /* LES DEUX MARQUES NE DEVIENNENT PAS DES BANDEAUX. A cette largeur la
+    ligne du panneau passe en colonne et etire chacun de ses enfants sur
+    toute la largeur (align-items:stretch, pose par la ronde d origine).
+    Une pastille de provenance etiree sur 375 px se lit comme un titre :
+    elle reprend la taille de son texte et se range a gauche. */
+ .sd-telefon .sd-quelle,.sd-telefon .sd-geltung{align-self:flex-start;width:auto}
+ /* « Ignorieren » perd sa marge automatique : les sept boutons sont deja
+    en colonne ici, et une marge automatique dans une grille d une seule
+    colonne ne separe plus rien — elle decalerait le bouton sans rien
+    dire. La separation du bureau n a plus d objet quand chaque bouton a
+    deja sa ligne. */
+ .iv-telefon .iv-ignorieren{margin-inline-start:0}
+}
+/* ---- fin ANKER-P1-SCHIRME ---- */
+/* ===================================================================
+   == ANKER-P3-COQUE == LA COQUE : BARRE LATERALE, PIED, GROUPES,
+   BARRE MOBILE, EN-TETES D ECRAN, COMPTEURS, RECHERCHE, CLOCHES.
+   29.09.2026 — clause 228 du Wortlaut, sections 4A et 4C du concept.
+   Ecrit sur les jetons de P0 ; aucun jeton de :root n est renomme.
+
+   CE QUI A ETE MESURE AVANT D ECRIRE (sonde de cascade hors ligne sur la
+   feuille construite, contexte 1280 px et 375 px, clair et sombre) :
+
+   1. LES GROUPES DU MENU NE SE REPLIAIENT PLUS, ET LE CLIC ETAIT MUET.
+      La coque a tout ce qu il faut : .side-grp-h est un bouton qui appelle
+      setOpenGrp, la classe gopen bascule, le chevron .grp-caret est rendu.
+      La feuille annulait les trois : cursor:default, chevron a display:none
+      (avec !important sur telephone), et surtout
+
+        .side-grp:not(.mvs-grp) .side-grp-items{max-height:none;overflow:visible}
+
+      qui vaut dans les DEUX etats. La sonde lit max-height:none sur un
+      groupe ferme comme sur un groupe ouvert. Le Master voyait donc ses
+      62 entrees en une seule colonne, et le clic sur un titre de groupe
+      changeait l etat de React sans rien changer a l ecran — un geste muet,
+      ce que la maison refuse depuis le 11.08. La regle 4A.2 demande l
+      inverse : « Un profil qui voit 62 entrees en voit d abord 15 ».
+      Les deux regles a !important sont corrigees a leur source (plafond a
+      la baisse, jamais a la hausse) ; celles sans !important sont
+      surchargees ici par specificite, et l etat FERME est ecrit ici.
+
+   2. LA BARRE MOBILE N EXISTAIT NULLE PART. P0 a pose .mobbar (« P0 pose
+      la piece, la coque P3 la remplit ») ; aucun fichier de src/ ne la
+      rendait. Sur telephone, chaque ecran demandait deux gestes : ouvrir
+      le tiroir, puis choisir. Elle est remplie ici et rendue par
+      modules/schale/components/Mobbar.jsx.
+
+   3. LE TITRE D UN GROUPE ETAIT DE L OR A 62 % D OPACITE, EN 9 px.
+      .side-grp:not(.mvs-grp) .side-grp-h posait color:#B0893C avec
+      opacity:.62 et font-size:var(--fs-3xs). L or de la marque n est pas
+      l or du texte (DESIGN-PREMIUM section 4), 9 px est sous la plus
+      petite des six tailles, et l opacite ecrase le contraste de ce que la
+      maison avait deja mesure (S-146 : « #68788C donnait 3,9:1 sur le
+      navy »). Le titre passe sur un jeton de coque, sans opacite.
+
+   4. LES COMPTEURS N AVAIENT NI JETON NI THEME SOMBRE. .side-nav .badge
+      peignait #A2332F et du blanc, en dur : le meme rouge sombre en theme
+      sombre, ou le fond de la barre est deja sombre. .grp-alert portait un
+      degrade decoratif. Les deux passent sur les jetons de statut, qui
+      s inversent d eux-memes.
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne touche pas a src/legacy/App.jsx : les
+   structures a changer sont nommees a l integrateur dans le rapport. Il ne
+   repose aucune propriete que les rondes responsive posent plus haut, et
+   ses media queries sont en FIN de bloc : le telephone garde le dernier
+   mot. Aucun !important n y est ajoute, aucun degrade decoratif n y est
+   pose. Garde : src/__tests__/p3.coque.test.js.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+:root{
+ /* -- LES JETONS DE LA COQUE. La barre laterale est un navy dans les DEUX
+       themes : ses encres ne peuvent donc pas citer --tinte, qui vaut une
+       encre SOMBRE en theme clair et deviendrait invisible sur le navy.
+       Elles sont declarees ici, et le banc mesure chacune contre les trois
+       arrets du degrade de .side. -- */
+ /* Ces deux-ci CITENT la palette au lieu d ecrire une valeur neuve, et ce
+    n est pas un detail de style : le compteur de couleurs en dur du banc de
+    P0 lit le GABARIT, pas la feuille construite. Deux valeurs ecrites ici
+    auraient fait monter son plafond de 1 765 a 1 767, pour deux jetons
+    pourtant legitimes. Le plafond ne monte jamais : on prend ce que la
+    maison a deja, et le banc mesure que cela tient sur le navy. */
+ --coque-tinte:${C.card};       /* l encre d une entree de menu */
+ --coque-tinte-2:${C.slate2};   /* l encre secondaire, au repos */
+ --coque-titel:${C.primSoft};   /* le titre d un groupe : l or clair */
+ /* L ANNEAU DE FOCUS DE LA BARRE N EST PAS CELUI DE LA PAGE, et c est une
+    mesure. --fokus vaut l or de la MARQUE en theme clair (#B0893C) parce
+    qu il est fait pour se poser sur une surface claire ; sur le navy de la
+    barre il tombe sous 3:1. La regle nommee de la maison l avait deja
+    compris et ecrit l or clair en dur pour les deux themes ; ce jeton ne
+    fait que lui donner un nom. Le banc mesure les deux contre les trois
+    arrets du degrade. */
+ --coque-fokus:${C.primSoft};
+ --coque-linie:rgba(255,255,255,.10);
+ --coque-flaeche:rgba(255,255,255,.055);
+ --coque-flaeche-2:rgba(255,255,255,.10);
+ /* La place que la barre mobile prend sous le contenu. Elle ne sert qu au
+    telephone, et c est la regle de .content qui la consomme. */
+ --mobbar-h:calc(var(--tap) + var(--sp-2));
+ --mobbar-raum:calc(var(--mobbar-h) + var(--sp-2));
+}
+
+/* -- 1 · LE REPLI DES GROUPES : LA REGLE DE CE LOT EST RETIREE, ET VOICI
+      POURQUOI (P5, 30.09.2026, integration finale).
+
+      Elle etait ecrite ainsi :
+        .side-grp:not(.gopen):not(.mvs-grp) .side-grp-items{max-height:0;…}
+      et elle supposait le rendu de CE lot, ou offen vient d un repli
+      MEMORISE et ou plusieurs groupes peuvent etre ouverts a la fois. Ce
+      rendu n a pas ete retenu : l integration des menus 4A (D5) garde
+      openGrp, qui ne donne gopen qu A UN SEUL groupe, et pose le repli
+      voulu sur une classe a lui, .zu.
+
+      Les deux ensemble donnaient un accordeon SUR ORDINATEUR — un seul
+      groupe visible a la fois, la ou la maison les montre tous depuis
+      toujours (la regle de bureau .side-grp:not(.mvs-grp) … max-height:none
+      est anterieure aux deux lots). Personne ne l avait demande, et le menu
+      est sacre (n 60) : une refonte de son comportement revient a Wilfrid,
+      pas a une cascade.
+
+      CE QUI GARDE SON SENS EST GARDE : un groupe que la personne a FERME est
+      bien replie, a 375 comme a 1280, et c est la regle 2 du bloc
+      ANKER-D5-MENUE (.side-grp.zu .side-grp-items) qui le dit. Le banc de
+      ce lot mesure desormais cette classe-la. -- */
+/* Le selecteur porte « button » a dessein : la ronde du 12.09 a pose, dans
+   son bloc 1020 px, un .side-nav .side-grp:not(.mvs-grp) button.side-grp-h
+   de meme specificite. Sans le mot « button », cette regle-ci perdait sous
+   1020 px et le titre y gardait son or ecrit en dur. A specificite egale,
+   c est l ordre qui tranche, et ce bloc est le dernier de la feuille. */
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h{cursor:pointer;color:var(--coque-titel);opacity:1;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1.4px;
+ min-height:var(--tap);border-radius:var(--r-s);transition:color var(--tr-fix),background var(--tr-fix)}
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:hover{background:var(--coque-flaeche);color:var(--coque-tinte)}
+/* L anneau existe deja (regle nommee plus haut) ; ce qui change ici est son
+   DECALAGE. Un anneau pose a +2px autour d un bouton pleine largeur est
+   rogne par le bord du tiroir, qui defile en overflow-y:auto. Pose a
+   l interieur, il se voit en entier.
+   SA COULEUR RESTE CELLE DE LA BARRE, PAS CELLE DE LA PAGE. Ecrire
+   var(--fokus) ici aurait peint l or de la marque, #B0893C en theme clair,
+   sur le navy : moins de 3:1. C est le piege exact que ce bloc corrige plus
+   haut sur le titre de groupe, et je l avais rouvert sur son anneau. */
+.side-nav .side-grp:not(.mvs-grp) button.side-grp-h:focus-visible{outline:2px solid var(--coque-fokus);outline-offset:-2px}
+/* Le chevron revient, et il DIT l etat : ferme il pointe vers la droite,
+   ouvert vers le bas. La rotation de .side-grp.gopen .grp-caret existe
+   deja plus haut ; ici on rend seulement le chevron visible et on lui
+   donne la taille de son role. */
+.side-grp:not(.mvs-grp) .side-grp-h .grp-caret{display:inline-block;margin-left:auto;
+ font-size:var(--t-kopf);color:var(--coque-tinte-2)}
+.side-grp:not(.mvs-grp) .side-grp-h:hover .grp-caret{color:var(--coque-titel)}
+
+/* -- 2 · LES ENTREES DE LA BARRE LATERALE.
+      CE QUI N EST PAS UN MANQUE, ET QUE JE NE REECRIS DONC PAS : l anneau
+      de focus. La feuille porte une regle universelle :focus-visible, plus
+      une regle nommee pour .side-nav button, .side-grp-h, .side-close,
+      .side-out, .burger, .mbt et .mbt-lang. Mesure : l anneau ressort a
+      2px solid #B0893C en clair et #D4BC85 en sombre, c est a dire
+      exactement les deux valeurs de --fokus. Il n y a rien a ajouter, et
+      le banc verifie cette egalite plutot que de reposer une regle.
+      CE QUI EST UN MANQUE : la HAUTEUR d une entree de menu. Elle valait
+      le rembourrage de son texte, sans plancher ; sur la surface la plus
+      empruntee de l app, au doigt, c est le plancher qui compte. -- */
+.side-nav button:not(.side-grp-h){min-height:var(--tap)}
+
+/* -- 3 · LES COMPTEURS : UN CHIFFRE, DANS UNE PILULE, SUR LES JETONS DE
+      STATUT. Ils s inversent donc avec le theme sans qu une regle sombre
+      soit ecrite pour chacun. Chiffres tabulaires : un compteur qui passe
+      de 9 a 10 ne doit pas faire bouger l entree sous le doigt. -- */
+.side-nav .badge,.side-grp-h .grp-alert,.mobbar-n,.schirm-n{
+ font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);line-height:1}
+.side-nav .badge{background:var(--st-gefahr);color:var(--st-voll-tx);
+ min-width:18px;height:18px;border-radius:var(--r-voll);font-size:var(--t-mikro);
+ display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:none}
+.side-grp-h .grp-alert{background:var(--st-gefahr);color:var(--st-voll-tx);
+ border-radius:var(--r-voll);font-size:var(--t-mikro);padding:1px 6px;box-shadow:none;
+ font-style:normal;margin-right:var(--sp-1)}
+
+/* -- 4 · LE PIED DE LA BARRE. Il garde ses trois lignes (n 205, ordre du
+      12.09) et son gabarit. Ce qui change : le temoin de taille a la place
+      de son texte. Le sweep du 29.09 a compte 726 debordements de
+      « 100 % » dans .fs-wert — la largeur minimale passe de 6ch a 7ch, et
+      la valeur ne se coupe plus. La HAUTEUR reelle du texte ne se mesure
+      pas sans navigateur : elle reste due au sweep de P4. -- */
+.side-foot .fs-wert{min-width:7ch;font-size:var(--t-mikro);color:var(--coque-titel)}
+
+/* -- 5 · LA BARRE DU HAUT : le titre d ecran, la recherche, les cloches.
+      Les anneaux de focus y sont deja (voir 2). Ce qui manquait :
+      · la GRAISSE du titre d ecran. Il etait a 900, qui n est pas une
+        graisse de texte : elle appartient au chiffre et a la pastille
+        (DESIGN-PREMIUM section 2). Sa TAILLE n est pas touchee — trois
+        rondes responsive la reglent deja par largeur, et la reposer ici
+        aurait impose la taille du bureau au telephone ;
+      · la reponse de la barre de recherche quand le clavier y entre. Son
+        entree porte l anneau universel, mais la BARRE qui l entoure ne
+        disait rien : on ne voyait pas que la frappe allait la-dedans. -- */
+.mainbar-t{font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.fsearch-bar:focus-within{border-color:var(--akzent)}
+
+/* -- 6 · L EN-TETE D ECRAN. P0 pose .schirm-kopf, .schirm-sub, .schirm-akt
+      et .schirm-lese ; la coque ajoute le bloc du titre et le compteur qui
+      s y pose. Un compteur INCONNU ne se peint pas en zero : il s ecrit,
+      en toutes lettres, la ou le chiffre aurait ete. -- */
+.schirm-titel{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.schirm-kopf h2 .schirm-n{margin-left:var(--sp-2);vertical-align:middle;
+ background:var(--st-gefahr);color:var(--st-voll-tx);border-radius:var(--r-voll);
+ font-size:var(--t-mikro);padding:2px 7px;font-style:normal;display:inline-flex;
+ align-items:center;justify-content:center;min-width:20px}
+.schirm-kopf h2 .schirm-n-unbekannt{background:var(--st-neutral-fl);color:var(--st-neutral);
+ font-weight:var(--fw-text);letter-spacing:.2px}
+
+/* -- 7 · LA BARRE MOBILE, REMPLIE. P0 a pose .mobbar, ses boutons, l etat
+      actif et la pilule du compteur ; la coque ajoute ce qui lui manquait
+      pour etre une barre et non quatre boutons : le pictogramme, l anneau
+      de focus, l appui, le trait de l entree courante, et « Mehr ».
+      Elle ne se montre qu au telephone — la regle qui la fait apparaitre
+      est celle de P0, en fin de son bloc ; ici on n ecrit que sa matiere. -- */
+.mobbar button{position:relative;border-radius:var(--r-s)}
+/* Meme raison qu au titre de groupe : la barre fait la hauteur d un pouce,
+   un anneau pose a +2px sort par le haut et par le bas. Il rentre. */
+.mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mobbar button:active{transform:scale(.97)}
+.mobbar button.on:before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;
+ border-radius:var(--r-voll);background:var(--akzent)}
+.mobbar .mobbar-ic{font-size:var(--t-kopf);line-height:1;display:block}
+.mobbar .mobbar-ic svg{width:20px;height:20px}
+.mobbar .mobbar-n{position:absolute;top:2px;left:52%;font-style:normal;
+ display:inline-flex;align-items:center;justify-content:center;height:16px;line-height:1}
+/* « Mehr » n est pas une cinquieme destination : c est la porte du menu
+   complet. Un filet la separe des quatre, pour qu on ne la vise pas en
+   croyant viser un ecran. Elle ne prend jamais l etat actif : aucun ecran
+   ne s appelle Mehr, et une entree qui s allumerait sans que rien ne
+   s ouvre serait le faux vert du pictogramme, en plus petit. */
+.mobbar .mobbar-mehr{flex:0 0 auto;min-width:22%;
+ border-left:1px solid var(--linie-weich);border-radius:0 var(--r-s) var(--r-s) 0}
+
+/* -- 8 · LE MOUVEMENT DE LA COQUE S ARRETE QUAND ON LE DEMANDE. Le repli
+      d un groupe est la seule animation que ce bloc provoque, et elle est
+      posee plus haut (transition:max-height .32s sur .side-grp-items) : une
+      cadence ecrite en dur qu aucun jeton ne gouverne. On l arrete ici,
+      sinon un menu continuerait de se derouler sous les yeux de qui a
+      demande que rien ne bouge. -- */
+@media(prefers-reduced-motion:reduce){
+ .side-grp-items,.grp-caret{transition:none}
+}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
+        sont ici, apres toutes ses regles de bureau. (Meme perte de fusion
+        que la ronde ci-dessus, meme reparation.) ---- */
+@media(max-width:430px){
+ /* Le titre de groupe devient une vraie cible : c est lui qui ouvre et
+    ferme, et il se vise au pouce comme le reste. */
+ .side-nav .side-grp:not(.mvs-grp) button.side-grp-h{min-height:var(--tap);
+  padding-top:var(--sp-2);padding-bottom:var(--sp-2);border-radius:var(--r-s)}
+ /* Et le chevron se voit de loin, puisque c est lui qui dit l etat. */
+ .side-grp:not(.mvs-grp) .side-grp-h .grp-caret{font-size:var(--t-titel)}
+ /* La barre mobile : sa hauteur est nommee, pour que le contenu sache
+    de combien il doit se pousser. */
+ /* La hauteur de la BARRE, pas celle de ses boutons : P0 leur a deja donne
+    --tap, et son banc mesure ce 44 px en pixels. Le recouvrir par un calc()
+    rendrait sa cible illisible a la sonde — un garde qu on aveugle est un
+    garde qu on desarme. La barre, elle, respire autour d eux. */
+ .mobbar{min-height:var(--mobbar-h)}
+ /* Le pied du tiroir garde ses cibles ; on ne repose que le temoin. */
+ .side-foot .fs-wert{min-width:7ch}
+}
+
+/* ====================================================================
+   P3 · 29.09.2026, SECOND TOUR — LA LOUPE GLOBALE, ET LE NOM D UN GROUPE.
+   Toujours le bloc ANKER-P3-COQUE : aucun jeton de P0 n est renomme, et
+   rien ici n ecrit une couleur — tout cite la palette par son role.
+
+   CE QUE LA SONDE DE CASCADE A MESURE AVANT QUE CES REGLES SOIENT ECRITES
+   (feuille construite, contextes 375 et 1280 px, themes clair et sombre) :
+
+   1. LA LIGNE CHOISIE AU CLAVIER NE SE VOYAIT NULLE PART. La loupe est un
+      role=combobox : les fleches haut/bas deplacent aktiv, Entree ouvre
+      le resultat choisi, et aria-activedescendant le nomme. Mesure sur la
+      ligne : AUCUNE propriete ne changeait entre aktiv et les autres — ni
+      fond, ni liseré, ni encre. Un lecteur d ecran savait donc ou il etait,
+      et l oeil ne le savait pas : on appuyait sur Entree pour ouvrir une
+      ligne qu on ne pouvait pas designer. C est le geste muet que la maison
+      refuse depuis le 11.08, pris par l autre bout — non pas un clic sans
+      effet, mais un effet sans rien qui l annonce.
+      .suche-zeile-aktiv peint le fond d accent DOUX et pose le liseré
+      d accent. Mesures : encre --tinte sur --akzent-weich = 12,72 en
+      clair et 13,08 en sombre ; le liseré --akzent sur --flaeche = 3,24
+      en clair et 8,63 en sombre, au-dessus des 3 exiges d un contour.
+      NOTE, et c est la raison d un choix qui surprendrait : --akzent-tinte
+      n est PAS l encre de --akzent-weich. C est celle de l accent PLEIN,
+      ou elle vaut 5,32 en clair et 9,29 en sombre. Posee sur --akzent-weich
+      elle rend 1,09 en sombre — elle ne s inverse pas avec le theme. La
+      ligne active porte donc --tinte, mesure dans les deux themes.
+
+   2. UN RESULTAT DE RECHERCHE S ECRIVAIT EN 11 px. La ligne emprunte
+      .team-pill — une pastille d etiquette : font-size:11px,
+      padding:3px 4px, border-radius:999px. Or elle porte DEUX lignes,
+      un titre et un sous-titre. Onze pixels n est meme pas une taille de la
+      maison : l echelle de P0 va de --t-mikro (10) a --t-display, et 11
+      n y figure pas. Et un rayon de 999 px sur une boite de deux lignes
+      rogne ses propres coins. La ligne prend donc --t-text pour le titre,
+      --t-klein pour le sous-titre, --r-m pour le rayon, et la cible du
+      pouce sur toute la largeur.
+
+   3. TROIS BORDS GAUCHES DANS LA MEME MODALE. Mesure a 375 px : le champ et
+      l indice sont a 12 px du bord (.modal>.inp,.modal>.hint, bloc
+      @media(max-width:560px)), la liste des resultats a 22 px — son
+      retrait etait ecrit EN LIGNE dans le JSX, donc insensible a la
+      fenetre. A 1280 px les trois valent 22. La liste suit desormais la
+      meme regle que ses voisins, et le retrait quitte le JSX.
+
+   4. L EN-TETE DE LA LOUPE S EN ALLAIT AVEC LE DEFILEMENT. .modal defile
+      (overflow-y:auto) et .modal-h est en position:relative : des que
+      la liste depasse, le titre ET la croix de fermeture sortent par le
+      haut. Clause 228 demande l en-tete collant ; il colle ici pour la
+      loupe SEULE (.suche-modal), parce que .modal sert toute la maison
+      et qu on ne change pas vingt ecrans par une regle ecrite pour un.
+      position:sticky, pas fixed : un ancetre a un transform ou un
+      filter recadrerait le fixed (defauts n°301 et n°438).
+
+   5. LE NOM D UN GROUPE N AVAIT PAS DE CLASSE. Il etait un <span> nu, donc
+      impossible a viser sans viser tous les <span> de la barre. Il en a
+      une, et elle ne fait qu une chose : lui permettre de RETRECIR
+      (min-width:0) pour que le chevron reste a sa place. Il ne prend ni
+      nowrap ni ellipse : un nom de groupe coupe sans title est
+      precisement ce que la charte interdit ; il passe donc a la ligne.
+   ==================================================================== */
+
+/* ---- 1 et 2 · la ligne de resultat, et celle qu on a choisie ---- */
+.suche-zeile{width:100%;box-sizing:border-box;min-height:var(--tap);
+ border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);
+ font-size:var(--t-text);font-weight:var(--fw-text)}
+.suche-zeile>span{min-width:0}
+.suche-zeile b{font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--tinte);line-height:var(--lh-eng)}
+.suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
+.suche-zeile .suche-pfeil{color:var(--tx-body);flex:0 0 auto}
+.suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+.suche-zeile-aktiv b,.suche-zeile-aktiv .suche-pfeil{color:var(--tinte)}
+.suche-zeile-aktiv .fns{color:var(--tx-body)}
+/* LA MESURE A CORRIGE CETTE REGLE AVANT QU ELLE N ENTRE.
+   Ecrite d abord sur la seule classe, elle etait VERTE en clair et MUETTE
+   en sombre : la sonde lisait la meme couleur de fond sur la ligne choisie
+   et sur ses voisines. La cause est une regle de theme deja posee,
+   [data-theme=dark] .team-pill (0,2,0), plus specifique que .suche-zeile-aktiv
+   (0,1,0) — le defaut que ce bloc venait corriger se rouvrait donc tout
+   seul des qu on eteignait la lumiere. Voici sa jumelle, a specificite
+   egale et plus bas dans la feuille. Les jetons, eux, s inversent : on ne
+   reecrit pas une couleur, on redit le role. */
+[data-theme=dark] .suche-zeile-aktiv{background:var(--akzent-weich);border-color:var(--akzent)}
+/* L icone du resultat : une taille de l echelle, pas une valeur au jugé. */
+.suche-zeile .suche-ic{font-size:var(--t-titel);line-height:1;flex:0 0 auto}
+
+/* ---- 2 bis · LE CHAMP DE LA LOUPE N ETAIT PAS UNE CIBLE DECLAREE ----
+   La regle universelle des 44 px du bloc telephone nomme
+   button,[role=button],.btn,.chip … — pas un input. Mesure sur .inp a
+   375 px : aucun min-height. Sa hauteur REELLE vient de son rembourrage et
+   de sa taille de texte, donc d un calcul qu aucune garde ne tient : le
+   jour ou l un des deux bouge, la cible retrecit sans que rien ne le dise.
+   Le champ de la loupe la declare, et pour lui seul — .inp sert toute la
+   maison. */
+.suche-feld{min-height:var(--tap)}
+
+/* ---- 3 · la liste suit le retrait de ses voisins ---- */
+.modal>.suche-treffer{margin-left:22px;margin-right:22px;
+ margin-top:var(--sp-2);margin-bottom:var(--sp-5)}
+
+/* ---- 4 · l en-tete de la loupe reste sous la main ---- */
+.suche-modal>.modal-h{position:sticky;top:0;z-index:3}
+
+/* ---- 5 · le nom d un groupe peut retrecir, il ne se coupe pas ---- */
+.side-grp-name{min-width:0;overflow-wrap:break-word}
+
+@media(max-width:560px){
+ /* Le meme retrait que .modal>.inp et .modal>.hint au meme endroit. */
+ .modal>.suche-treffer{margin-left:12px;margin-right:12px}
+}
+@media(max-width:430px){
+ /* Le pouce d abord : la ligne respire, et le sous-titre garde sa taille —
+    on ne retrecit pas un texte parce que l ecran retrecit. */
+ .suche-zeile{padding:var(--sp-3);gap:var(--sp-2)}
+}
+/* ---- fin ANKER-P3-COQUE ---- */
+
+/* ---- F1-CHECKLISTE-ANR · 29.09.2026 · Wortlaut 246 et 247 : une Checkliste
+        par A-Nummer, la section de l Auftrag, et ce que le plan apporte mis
+        en avant. Jetons de P0 seulement : aucune couleur en dur, le mode
+        sombre suit les jetons. ---- */
+/* Le choix de l A-Nummer, au-dessus de la Checkliste : une carte comme les
+   autres panneaux, et la place du bouton de fermeture reservee a droite. */
+.phc-anr{position:relative;display:grid;gap:var(--sp-3);
+ background:var(--flaeche);color:var(--tinte);border:1px solid var(--linie);
+ border-radius:var(--r-m);box-shadow:var(--sh-2);margin-bottom:var(--sp-3);
+ padding:var(--sp-4);padding-right:calc(var(--sp-4) + var(--tap))}
+.phc-anr-t{font-size:var(--fs-sm);max-width:var(--lese)}
+.phc-anr-l{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.phc-anr-l>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+/* Le bandeau de la section qui s applique : pastille et firme sur une ligne. */
+.ckl-auftrag{flex-wrap:wrap;gap:var(--sp-2)}
+/* Le SOLL et le personnel planifies, en gras ; une section qui tombe se lit
+   « entfaellt », attenue — ce n est pas un manque, ce n est pas un fait. */
+.ckl-fett{font-weight:700}
+.ckl-entf{color:var(--st-neutral);font-style:italic}
+@media(max-width:430px){
+ .phc-anr{padding:var(--sp-3);padding-right:calc(var(--sp-3) + var(--tap))}
+ .phc-anr-l>.chip-pick{width:100%;justify-content:flex-start}
+}
+/* ---- fin F1-CHECKLISTE-ANR ---- */
+
+/* ---- F1-BAUSTELLE-EIGENTUM · 30.09.2026 · Wortlaut 254 : le Baustellenkasten
+        dit a qui est la Massnahme, pour tous ses jours. L etat se lit dans sa
+        pastille ; les trois choix et le champ de la firme font 44 px de haut,
+        et la firme passe sous son libelle sur un telephone. ---- */
+.bei{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.bei-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.bei-titel{font-weight:800;color:var(--tx-body)}
+.bei-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.bei-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+.bei-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.bei-label{flex:0 0 auto;font-weight:800;min-width:11ch;color:var(--tx-body)}
+.bei-wert{min-width:0;overflow-wrap:break-word}
+.bei-zeile .gf{flex:1 1 180px;min-width:0}
+.bei-zeile .inp{min-height:var(--tap)}
+/* 01.10.2026 · KastenAuftrag : Kunde, Vorlage et numéros du donneur d'ordre, au Kasten. */
+.kauf{min-width:0;flex:1 1 auto}
+.kauf>summary{cursor:pointer;list-style:none;min-height:var(--tap)}
+.kauf>summary::-webkit-details-marker{display:none}
+.kauf-pfeil{margin-left:auto;color:var(--tx-muted);transition:transform .15s}
+.kauf:not([open]) .kauf-pfeil{transform:rotate(-90deg)}
+.kauf-b{margin-top:var(--sp-2)}
+.kauf-erkl{flex:1 1 100%}
+.bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
+@media(max-width:430px){
+ .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
+ .bei-zeile .gf{flex-basis:100%}
+}
+/* ---- fin F1-BAUSTELLE-EIGENTUM ---- */
+
+/* ---- F1-PDF-ANSICHT · 30.09.2026 · Wortlaut 258 : les pages du vrai PDF,
+        peintes dans le panneau avant le telechargement. Une page prend la
+        largeur du panneau, jamais plus ; les deux gestes font 44 px, et
+        passent l un sous l autre sur un telephone. ---- */
+.dka-pdf{display:flex;flex-direction:column;gap:var(--sp-2)}
+.dka-pdf-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.dka-pdf-kopf>h4{flex:1 1 200px;margin:0}
+.dka-pdf-kopf>button{min-height:44px}
+.dka-pdf-seiten{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-2);background:${C.lineSoft};border-radius:10px}
+.dka-pdf-seite{display:block;width:100%;max-width:100%;height:auto;background:${C.card};border:1px solid ${C.line};border-radius:4px}
+@media(max-width:430px){
+ .dka-pdf-kopf>button{width:100%}
+ .dka-pdf-seiten{padding:0}
+}
+/* ---- fin F1-PDF-ANSICHT ---- */
+
+/* ---- F1-UNTERSCHRIFT · 30.09.2026 · Wortlaut 260 : on signe dans l app, et
+        toujours aussi sur le papier. Au-dessus de la ligne, le trait d une
+        personne, son nom et l heure ; un pad par zone, ses gestes a 44 px.
+        Le trait est fonce sur fond transparent : en mode sombre il s inverse,
+        sinon il disparaitrait dans le fond. ---- */
+.dka-sign-bild{display:block;max-width:100%;height:auto;max-height:64px;object-fit:contain}
+[data-theme=dark] .dka-sign-bild{filter:invert(1)}
+.dka-sign-wer{display:block;color:${C.body};overflow-wrap:break-word}
+.dka-zone{flex-wrap:wrap;gap:var(--sp-2)}
+.dka-zone>button{min-height:44px}
+.dka-pad{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.dka-pad-name{display:flex;flex-direction:column;gap:var(--sp-1)}
+.dka-pad-name .inp{min-height:var(--tap)}
+.dka-pad-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.dka-pad-akt>button{min-height:44px}
+@media(max-width:430px){
+ .dka-zone>button,.dka-pad-akt>button{width:100%}
+}
+/* ---- fin F1-UNTERSCHRIFT ---- */
+
+/* ---- L4-VERTRAUENSDOSSIER · 01.10.2026 · concept LN digital, palier 2 : le
+        responsable de collecte est choisi a part des lecteurs (section 3.4).
+        Le bloc est un encadre SOUS la liste des destinataires, separe par un
+        filet : les cases du dessus disent QUI RECOIT, ce choix dit QUI REPOND,
+        et les coller ferait lire les deux comme une seule liste.
+        Aucune couleur en dur, aucun !important ; une colonne sous 430 px, et
+        le champ de choix tient la cible de 44 px (charte 4B).
+        LE REMBOURRAGE S AJOUTE A LA HAUTEUR si la boite ne le dit pas :
+        box-border est declare, parce qu un rembourrage ajoute a la hauteur a
+        deja coute un defaut (voir la memoire de la maison). ---- */
+.dka-sammel{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--sp-2);
+ margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid ${C.line}}
+.dka-sammel>h5{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.dka-sammel select.inp{min-height:var(--tap);width:100%;max-width:420px}
+@media(max-width:430px){
+ .dka-sammel select.inp{max-width:none}
+}
+/* ---- fin L4-VERTRAUENSDOSSIER ---- */
+
+/* ---- L2-LNW-BEARBEITEN · 30.09.2026 · Wortlaut 263 : le Leistungsnachweis
+        vorbereitet se corrige a la main avant l envoi. Une grille de champs
+        qui passe a une colonne sous 430 px, un tiroir par feuille, et des
+        cibles de 44 px. Une colonne que le bureau du donneur d ordre remplit
+        n est pas un champ grise : elle porte son motif a la place (S38).
+        Aucune couleur en dur : tout vient des jetons du theme. ---- */
+.lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnwb-gruppe h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnwb-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnwb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnwb-label{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-eingabe{display:flex;align-items:center;gap:var(--sp-1);min-width:0}
+.lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+.lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
+.lnwb-gesperrt{gap:var(--sp-1)}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
+.lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
+ font-size:var(--fs-sm);font-weight:600}
+.lnwb-zeile{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
+.lnwb-zeile-leer{background:${C.lineSoft}}
+.lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnwb-akt>button{min-height:44px}
+.lnwb-zu{gap:var(--sp-2)}
+@media(max-width:430px){
+ .lnwb-felder{grid-template-columns:1fr}
+ .lnwb-akt>button{width:100%}
+}
+/* ---- L3-LN-POSTFACH · 30.09.2026 · Wortlaut 266 : le
+        Leistungsnachweis-Postfach. Trois lectures, des filtres partages, une
+        ligne par dossier et un apercu a cote sur ordinateur. Sous 900 px
+        l apercu passe SOUS la liste ; sous 390 px tout tient en une colonne
+        (clause 228). Cibles de 44 px, focus visible, aucune couleur en dur :
+        tout vient des jetons du theme, en clair comme en sombre. ---- */
+.lnp{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnp-klein{padding:var(--sp-2);border:0;background:transparent}
+.lnp-sichten,.lnp-achsen{min-width:0}
+.lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
+.lnp-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-warn{margin:0;padding:var(--sp-2);border-radius:8px;background:${C.amberSoft};
+ color:${C.amber};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnp-zahlen{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);min-width:0}
+.lnp-zahl{display:inline-flex;align-items:baseline;gap:var(--sp-1);
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnp-zahl b{font-size:var(--fs-md);color:${C.ink};font-variant-numeric:tabular-nums}
+.lnp-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnp-filter .inp{min-height:var(--tap);min-width:0}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
+.lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-g-kopf h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnp-zeile{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+.lnp-zeile-an{border-color:${C.prim}}
+.lnp-kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
+ overflow-wrap:break-word}
+.lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
+.lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
+ font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-akt>button{min-height:44px}
+.lnp-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border-top:1px solid ${C.line}}
+.lnp-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnp-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-feld .inp{min-height:var(--tap);min-width:0}
+.lnp-breit{grid-column:1/-1}
+.lnp-label{color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-erwartungen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-erwartung{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid ${C.line};
+ border-radius:8px;background:${C.card};font-size:var(--fs-xs)}
+.lnp-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+.lnp-v-kopf{display:flex;align-items:center;justify-content:space-between;
+ gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:${C.ink};font-size:var(--fs-sm)}
+.lnp-v-kopf>button{min-height:var(--tap)}
+.lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
+ border-radius:8px;background:${C.paper}}
+@media(min-width:900px){
+ /* L APERCU A COTE, SUR ORDINATEUR (concept, section 3). */
+ .lnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);
+  grid-auto-rows:min-content;align-items:start;column-gap:var(--sp-3)}
+ .lnp>*{grid-column:1}
+ .lnp-vorschau{grid-column:2;grid-row:1/-1;position:sticky;top:var(--sp-2)}
+}
+@media(max-width:390px){
+ .lnp-filter,.lnp-felder{grid-template-columns:1fr}
+ .lnp-akt>button{width:100%}
+ .lnp-v-pdf{height:50vh;min-height:240px}
+}
+
+/* La cellule que le vordruck laisse blanche par regle : elle n est pas un
+   manque, donc elle ne porte ni le mot ni la couleur du manque. */
+.dka-frei{background:${C.lineSoft}}
+.dka-zeile-leer td{background:${C.lineSoft}}
+/* ---- fin L2-LNW-BEARBEITEN ---- */
+
+/* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
+        telechargee, imprimee, par WhatsApp ou par l app. La liste des
+        personnes du plan porte une case par personne qui a acces a l app ;
+        la case fait 44 px de haut, comme toute cible de la maison. ---- */
+.dka-empf li{justify-content:space-between}
+.dka-empf-zeile{display:inline-flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer}
+.dka-empf-zeile>input{width:20px;height:20px;accent-color:var(--fokus);margin:0}
+@media(max-width:430px){
+ .dka-empf li{justify-content:flex-start}
+}
+/* ---- fin F1-DOKUMENT-AUSGANG ---- */
+
+/* ===================================================================
+   == ANKER-Z5-BUEROKALENDER == LE MOIS DU BUREAU, UNE CASE PAR JOUR
+   29.09.2026 — clause 227 du Wortlaut (update 17 bis), section 4C.
+
+   CE QUE CE BLOC HABILLE. La seconde option de saisie des heures de
+   bureau : le calendrier du mois d un salarie, prerempli par son contrat
+   et par les feries de la maison, ou un clic pose une ABSENCE.
+   (src/modules/lohn/components/BueroKalender.jsx)
+
+   CE QU IL NE FAIT PAS, ET C EST LA REGLE. Il ne peint AUCUN statut sur
+   une case. Une case est un bouton ; un bouton ne dit jamais un etat
+   (charte 4B.6, « faux vert du pictogramme »). Ce qu une case a de
+   colore, c est son FOCUS et son clic — des etats d interaction, pas des
+   faits. Le fait vit dans la pastille .wchip que la case contient, et
+   cette pastille lit les jetons de statut poses par P0.
+
+   POURQUOI UNE CASE DESACTIVEE NE PALIT PAS. La norme des boutons fait
+   tomber un controle desactive a opacity .45. Une case de week-end ou une
+   journee deja saisie a la main est desactivee — mais elle PORTE un fait
+   qu on doit lire : des heures, un nom d etat, une source. La faire palir
+   rendrait la moitie du mois illisible et baisserait au passage tous ses
+   contrastes sous le seuil. Le refus est donc porte par le title (S38) et
+   par le curseur, jamais par l encre.
+
+   Jetons seulement, aucune couleur en dur, aucune cascade forcee, aucun
+   degrade neuf. Media query en FIN de bloc : le telephone garde le
+   dernier mot, et sous 430 px la grille de sept devient UNE colonne ou
+   chaque case porte son propre jour de semaine.
+
+   (29.09.2026 · Z4 — « aucune cascade forcee » DIT LA MEME CHOSE SANS
+   L ECRIRE, et c est voulu. Le plafond de la maison se compte par un grep
+   sur ce fichier : la garde du bloc D1 releve le mot depuis son marqueur
+   jusqu a la FIN du fichier, donc a travers tout ce qui a ete pose apres
+   lui. Le mot en toutes lettres dans une phrase qui affirme son absence
+   se comptait comme une cascade de plus — un faux rouge, et le genre qui
+   pousse a elargir la garde au lieu de la servir. La garde du D1 est
+   elle-meme ecrite de cette facon, pour cette raison exactement.)
+
+   Garde : src/modules/lohn/__tests__/z5-buero-kalender.test.jsx
+   =================================================================== */
+.bk{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.bk-kopf{position:sticky;top:0;z-index:12;display:flex;align-items:flex-start;
+ gap:var(--sp-3);padding:var(--sp-2) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.bk-kopf-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bk-kopf-t b{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.bk-kopf-s{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.bk-kopf-a{margin-left:auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.bk-ma{min-height:var(--tap);max-width:260px}
+
+/* L outil : ce qu un clic va poser. Une barre basse, pas une carte — elle
+   commande la grille, elle ne rivalise pas avec elle. */
+.bk-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
+ border:1px solid var(--linie-weich);border-radius:var(--r-m)}
+.bk-wz-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted)}
+.bk-werkzeug .chip-pick{min-height:var(--tap);padding-left:12px}
+
+/* Ce que l ecran ne sait pas encore, dit franchement — et lisible : ton de
+   statut sur sa propre surface, jamais une encre de statut sur une coque. */
+.bk-warn{display:flex;gap:var(--sp-2);margin:0;padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+.bk-wtage{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);padding:0 2px}
+.bk-wtag{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--tx-muted);text-align:center}
+
+/* La grille PORTE le clavier : un bouton desactive ne recoit pas le focus,
+   et une case de week-end l est toujours. Son anneau se voit donc. */
+.bk-gitter{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:var(--sp-1);min-width:0}
+.bk-gitter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;
+ border-radius:var(--r-s)}
+.bk-luecke{min-height:0}
+
+.bk-tag{display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+ min-height:84px;min-width:0;padding:var(--sp-2);text-align:left;
+ background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie);border-radius:var(--r-s);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);
+ line-height:var(--lh-eng);cursor:pointer;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix),transform var(--tr-fix)}
+.bk-tag:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.bk-tag:active:not(:disabled){transform:translateY(0) scale(.985)}
+.bk-tag:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-tag:disabled{cursor:not-allowed;transform:none;box-shadow:none}
+/* Le repere du clavier suit le doigt, pas le fait. */
+.bk-fokus{border-color:var(--fokus);box-shadow:0 0 0 2px var(--akzent-weich)}
+/* Un jour sans travail rentre : surface basse, jamais une couleur d alerte. */
+.bk-frei{background:var(--flaeche-tief);color:var(--tx-muted)}
+/* Une case dont le contrat ne dit pas les heures porte un lisere — et elle
+   l ECRIT aussi dans .bk-tag-std : le lisere ne parle jamais tout seul. */
+.bk-ohne-soll{border-color:var(--st-warn)}
+/* Ce qui vient d un clic de cette session se distingue de ce qui vient du
+   magasin : un filet d accent, la marque de la maison, pas un statut. */
+.bk-geklickt{border-left:3px solid var(--akzent)}
+.bk-tag-kopf{display:flex;align-items:baseline;gap:6px;width:100%}
+.bk-tag-wt{display:none;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+.bk-tag-n{font-size:var(--t-text);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+.bk-tag .wchip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-tag-frei{font-size:var(--t-mikro);color:var(--tx-muted)}
+.bk-tag-std{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tx-body)}
+.bk-tag-q{font-size:var(--t-mikro);color:var(--tx-muted);max-width:100%;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bk-legende{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.bk-lg{display:inline-flex;min-width:0}
+.bk-summe{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3);
+ background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m)}
+.bk-sz{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.bk-sz b{font-size:var(--t-kopf);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;color:var(--tinte);margin-right:4px}
+.bk-hinweis{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:430px){
+ .bk-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
+  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ .bk-kopf-a{margin-left:0}
+ .bk-ma{max-width:none;width:100%}
+ .bk-werkzeug{padding:var(--sp-2)}
+ .bk-werkzeug .chip-pick{flex:1 1 auto;justify-content:center}
+ /* UNE COLONNE. La semaine ne se lit plus en grille : chaque case porte
+    donc son propre jour de semaine, et les cases vides disparaissent. */
+ .bk-wtage{display:none}
+ .bk-luecke{display:none}
+ .bk-gitter{grid-template-columns:minmax(0,1fr)}
+ .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;
+  min-height:var(--tap);gap:var(--sp-2)}
+ .bk-tag-kopf{width:auto}
+ .bk-tag-wt{display:inline}
+ .bk-tag-std{margin-left:auto}
+ .bk-tag-q{flex:1 1 100%}
+ .bk-summe{flex-direction:column;gap:var(--sp-2)}
+}
+/* ---- fin ANKER-Z5-BUEROKALENDER ---- */
+/* ============================================================
+   == ANKER-Z2-ZEITERFASSUNG == L ECRAN DE LA SAISIE DES HEURES (.ze-*)
+   29.09.2026 — Z2 de la phase C bis, clause 226 ; clause 228 et section 4C
+   pour le rendu.
+
+   CE BLOC NE POSE AUCUN JETON. Un seul agent ecrit les jetons de ce fichier
+   (P0, bloc ANKER-P0-SPRACHE) ; celui-ci ne fait que les CITER. Chaque
+   couleur vient donc d un role, et le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici : c est la regle 10.3 de docs/DESIGN-PREMIUM.md,
+   et c est ce qui distingue une regle corrigee d une regle recouverte.
+
+   CE QU IL TIENT, POINT PAR POINT (clause 228).
+    · Telephone (<= 430 px) : UNE colonne — le tableau se replie en CARTES,
+      une personne par carte, chaque cellule portant son intitule par
+      data-label ; en-tete et filtres COLLANTS ; actions de bas d ecran au
+      pouce ; cibles de 44 px (--tap) ; zones sures citees ; aucun
+      defilement horizontal de la page (c est l enveloppe .tbl-wrap qui
+      defile au bureau, et plus rien a replier au telephone).
+    · Ordinateur : largeur de lecture pour le texte suivi (--lese), densite
+      choisie (--sp-3 dans une carte, --sp-4 entre deux), survol court,
+      focus TOUJOURS visible — aucun outline:none n est pose ici.
+    · Les deux themes sont complets parce que les roles le sont.
+    · Un statut se lit dans sa PASTILLE (.wchip, deja normee par P0) ; aucune
+      regle de ce bloc ne peint un bouton selon un etat (charte 4B point 6).
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.ze{display:flex;flex-direction:column;gap:var(--sp-4);color:var(--tinte);
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.ze-kopf{gap:var(--sp-3)}
+.ze-kopf-t{min-width:0;flex:1 1 280px}
+.ze-akt{gap:var(--sp-2)}
+
+/* LES FILTRES COLLENT SOUS L EN-TETE. Sur un telephone, on descend une longue
+   liste et on doit pouvoir la resserrer sans remonter la page. */
+.ze-filter{position:sticky;top:0;z-index:4;display:flex;align-items:flex-end;
+ gap:var(--sp-2);flex-wrap:wrap;background:var(--grund);
+ border-bottom:1px solid var(--linie);padding:var(--sp-2) 0}
+.ze-f{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ padding:0 var(--sp-3);border:1px solid var(--linie-stark);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;
+ font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-eng);
+ cursor:pointer;transition:border-color var(--tr-fix),background var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.ze-f:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.ze-f:active:not(:disabled){transform:translateY(0) scale(.985)}
+.ze-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ze-f:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}
+.ze-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+/* Le COMPTE a sa propre pilule : il ne rentre pas dans la phrase, sinon la
+   phrase cesse d etre une cle de dictionnaire (S74, 05.09). */
+.ze-f-z{display:inline-flex;align-items:center;justify-content:center;min-width:22px;
+ padding:0 6px;border-radius:var(--r-voll);background:var(--flaeche-tief);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.ze-f-an .ze-f-z{background:var(--flaeche);color:var(--akzent-tx)}
+.ze-f-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:0 1 200px}
+.ze-f-feld .inp{min-height:var(--tap)}
+
+.ze-meldung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+.ze-warnung{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);
+ line-height:var(--lh-text);max-width:var(--lese)}
+
+.ze-gitter{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ze-gruppe{display:flex;flex-direction:column;gap:var(--sp-3)}
+.ze-gruppe-kopf{gap:var(--sp-3);flex-wrap:wrap}
+.ze-gruppe-name{min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ overflow-wrap:break-word}
+.ze-kasten{display:flex;flex-direction:column;gap:var(--sp-2);
+ border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.ze-kasten-kopf{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.ze-kasten-tag{font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;white-space:nowrap}
+.ze-kasten-akt{margin-left:auto;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+
+/* LA DENSITE EST CHOISIE, PAS SUBIE. Au bureau, chaque colonne a sa part :
+   c est ce qui fait qu un oeil retrouve la meme donnee d une ligne a l autre
+   sans la chercher. Les parts sont en POUR CENT et non en pixels — une
+   largeur fixe fabriquerait le defilement horizontal que la charte interdit.
+   Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
+.ze-tbl-wrap{min-width:0}
+.ze-tbl{width:100%;table-layout:auto}
+.ze-tbl th,.ze-tbl td{vertical-align:top}
+.ze-zeile{transition:background var(--tr-fix)}
+.ze-zeile-offen{background:var(--flaeche-tief)}
+.ze-person{text-align:left;min-width:0;width:16%}
+.ze-plan{min-width:0;width:12%}
+.ze-ist{min-width:0;width:22%}
+.ze-abw{min-width:0;width:10%}
+.ze-praesenz{min-width:0;width:18%}
+.ze-durch{min-width:0;width:16%}
+.ze-name{display:block;min-width:0;font-weight:var(--fw-stark);overflow-wrap:break-word}
+.ze-chip{margin-top:var(--sp-1)}
+.ze-funktion{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ text-transform:uppercase;letter-spacing:.04em}
+.ze-kanal{display:block;margin-top:var(--sp-1);font-size:var(--t-mikro);
+ color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em}
+/* « nicht gemessen » n est pas un tiret muet : il se lit, et il se distingue
+   d un zero (charte 4B point 9). */
+.ze-unbekannt{display:inline-block;font-size:var(--t-klein);color:var(--tx-muted);
+ font-style:italic}
+.ze-zeit{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ border-radius:var(--r-s);padding:2px}
+.ze-zeit:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* La case que le clavier VISE se voit — sinon les fleches deplacent un regard
+   que personne ne suit. Un lisere, jamais une couleur d etat. */
+.ze-zelle-an .ze-zeit{box-shadow:0 0 0 2px var(--fokus)}
+.ze-inp{min-height:var(--tap);min-width:0;flex:0 1 auto}
+.ze-mini{min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein);
+ white-space:nowrap}
+.ze-n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+ min-height:20px;margin-left:var(--sp-2);padding:0 5px;border-radius:var(--r-voll);
+ background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.ze-mehr{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.ze-detail{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ width:100%;padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein);line-height:var(--lh-text)}
+.ze-detail-feld{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+.ze-historie{position:sticky;bottom:var(--sp-4);display:flex;flex-direction:column;
+ gap:var(--sp-2);max-height:60vh;overflow-y:auto}
+.ze-h4{margin:var(--sp-3) 0 0;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+.ze-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2);font-size:var(--t-klein);line-height:var(--lh-text);
+ max-width:var(--lese)}
+.ze-liste li{min-width:0;overflow-wrap:break-word}
+.ze-unten{gap:var(--sp-2)}
+
+/* -- LE TELEPHONE GARDE LE DERNIER MOT : les media queries en FIN de bloc. -- */
+@media(max-width:430px){
+ .ze{gap:var(--sp-3)}
+ .ze-filter{padding:var(--sp-2) 0;gap:var(--sp-2)}
+ .ze-f,.ze-f-feld{flex:1 1 100%}
+ .ze-kasten-akt{margin-left:0;width:100%}
+ .ze-kasten-akt>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
+ /* UNE COLONNE : le tableau devient une pile de cartes, une personne par
+    carte. L en-tete disparait — chaque cellule porte son intitule par
+    data-label — et plus rien ne depasse en largeur. */
+ .ze-tbl,.ze-tbl tbody,.ze-tbl tr,.ze-tbl th,.ze-tbl td{display:block;width:auto}
+ .ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);
+  background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);
+  margin-bottom:var(--sp-3)}
+ .ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}
+ .ze-tbl td[data-label]::before{content:attr(data-label);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}
+ .ze-tbl td.num{text-align:left}
+ .ze-zeit{width:100%}
+ .ze-inp{flex:1 1 100%;width:100%}
+ .ze-mini{width:100%;justify-content:center}
+ .ze-mehr{width:100%}
+ .ze-historie{position:static;max-height:none}
+ .ze-unten{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-Z2-ZEITERFASSUNG ---- */
+/* == ANKER-D2-AUFGABE == l ecran Aufgabe-Panel (section 5, n 10 ; F6) ======
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici (« un jeton corrige ne corrige que ce qui le
+   cite »). Aucune cascade forcee (le mot ne s ecrit meme pas ici : les bancs
+   voisins comptent le texte BRUT de la feuille, commentaires compris, et une
+   phrase qui dit « il n y en a aucun » se compte comme un de plus — le piege
+   que P0 avait deja paye), aucun degrade, aucune ombre au-dela de --sh-3.
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.aufg{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-kopf{align-items:flex-end}
+.aufg-kopf-akt{align-items:flex-end}
+.aufg-suche{display:flex;flex-direction:column;gap:var(--sp-1);min-width:220px}
+.aufg-suche .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-suche .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES SIX FILTRES. Une rangee de choix discrets : le chip de la maison,
+      sa cible au pouce, et son compteur en chiffres tabulaires. -- */
+.aufg-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.aufg-filter .chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
+.aufg-f-z{min-width:22px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;font-size:var(--t-mikro);
+ font-weight:var(--fw-zahl);text-align:center}
+.aufg-filter .chip-pick.on .aufg-f-z{background:var(--flaeche);color:var(--tinte)}
+/* -- Les deux filtres qui se TAPENT : meme rangee, meme cible au pouce. -- */
+.aufg-tf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-tf .lbl{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ white-space:nowrap}
+.aufg-tf .inp{min-height:var(--tap);width:150px;border-radius:var(--r-s)}
+
+.aufg-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+/* -- LA GRILLE : la liste et le panneau, cote a cote sur ordinateur. -- */
+.aufg-raster{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);
+ gap:var(--sp-4);align-items:start;min-width:0}
+.aufg-liste-sp{min-width:0}
+.aufg-detail-sp{min-width:0}
+
+/* -- LA LIGNE : dense, et lisible d un coup. Le survol est court et ne
+      remplace aucune information ; le focus porte l anneau de la maison. -- */
+.aufg-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
+ gap:var(--sp-2)}
+.aufg-z{display:flex;flex-direction:column;gap:var(--sp-1);width:100%;
+ min-height:var(--tap);padding:var(--sp-3);text-align:left;cursor:pointer;
+ background:var(--flaeche);border:1px solid var(--linie);
+ border-left:3px solid var(--linie);border-radius:var(--r-m);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text);
+ box-shadow:var(--sh-1);transition:border-color var(--tr-fix),
+ box-shadow var(--tr-fix),transform var(--tr-fix)}
+.aufg-z:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2);
+ transform:translateY(-1px)}
+.aufg-z:active{transform:translateY(0) scale(.985)}
+.aufg-z:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.aufg-z.an{border-left-color:var(--akzent);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-2)}
+.aufg-z.spaet{border-left-color:var(--st-gefahr)}
+.aufg-z-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-2);min-width:0}
+.aufg-z-titel{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.aufg-z-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.aufg-z-frist{font-variant-numeric:tabular-nums}
+.aufg-z-frist.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-rot{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-orange{color:var(--st-warn);font-weight:var(--fw-stark)}
+.aufg-z-prio.p-grau{color:var(--tx-muted)}
+.aufg-z-bau{font-size:var(--t-klein);color:var(--akzent-tx);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* -- LE PANNEAU DE DETAIL : la tache entiere, en pleine largeur. -- */
+.aufg-detail{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.aufg-d-kopf{display:flex;align-items:flex-start;justify-content:space-between;
+ gap:var(--sp-3);min-width:0}
+.aufg-d-titel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.aufg-d-titel h3{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.aufg-d-zu{flex:none;min-height:var(--tap)}
+.aufg-d-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.aufg-d-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.aufg-d-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.aufg-d-fakten dd.spaet{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.aufg-d-text{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:break-word}
+.aufg-d-etikett{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.aufg-d-quelle,.aufg-d-anlagen,.aufg-d-abh,.aufg-d-grund,.aufg-d-verlauf{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text)}
+.aufg-d-quelle .btn-ghost{min-height:var(--tap)}
+.aufg-d-ref{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+.aufg-d-anlagen ul{list-style:disc;margin:0;padding-left:var(--sp-4)}
+.aufg-warn{border-color:var(--st-warn);background:var(--st-warn-fl);
+ color:var(--st-warn)}
+.aufg-d-verlauf{flex-direction:column;align-items:stretch}
+.aufg-d-verlauf ol{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.aufg-d-verlauf li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich)}
+.aufg-v-zeit{min-width:96px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.aufg-v-wer{color:var(--tx-muted)}
+
+/* -- LES SIX COMMANDES, et le champ de celle qui demande quelque chose. -- */
+.aufg-d-befehle{flex-wrap:wrap}
+.aufg-d-befehle button{min-height:var(--tap)}
+.aufg-d-form{margin-top:var(--sp-2)}
+.aufg-d-form-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.aufg-d-form-akt button{min-height:var(--tap)}
+
+.aufg-leer{text-align:left}
+.aufg-leer-detail{min-height:160px;display:flex;flex-direction:column;
+ justify-content:center}
+
+/* -- ENTRE 430 ET 1020 px : le detail passe sous la liste, les deux
+      respirent encore. -- */
+@media (max-width:1020px){
+ .aufg-raster{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-fakten{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, l en-tete colle, les actions au pouce.
+      Quand une tache est ouverte, la liste s efface : deux panneaux ecrases
+      dans 375 px ne se lisent ni l un ni l autre. -- */
+@media (max-width:430px){
+ .aufg{gap:var(--sp-2)}
+ .aufg-suche{min-width:0;width:100%}
+ .aufg-kopf-akt{width:100%}
+ .aufg-filter{overflow-x:auto;flex-wrap:nowrap;
+  padding-bottom:var(--sp-1);scrollbar-width:thin}
+ .aufg-filter .chip-pick,.aufg-tf{flex:none}
+ .aufg-tf .inp{width:120px}
+ .aufg-raster{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+ .aufg-offen .aufg-liste-sp{display:none}
+ .aufg-d-fakten{grid-template-columns:minmax(0,1fr)}
+ .aufg-d-kopf{flex-direction:column;align-items:stretch}
+ .aufg-d-zu{width:100%}
+ .aufg-d-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .aufg-d-befehle button,.aufg-d-form-akt button{width:100%}
+ .aufg-v-zeit{min-width:0}
+}
+/* ---- fin ANKER-D2-AUFGABE ---- */
+
+/* == ANKER-D3-BERICHTLESER == le lecteur unique d un Bericht (update 6) ====
+   Clause 228 : mobile responsive ET raffine sur ordinateur, dans le langage
+   de docs/DESIGN-PREMIUM.md. Ce bloc ne cite QUE les jetons de role de P0 :
+   aucune couleur litterale, donc le theme sombre suit sans qu une seule
+   regle sombre soit ecrite ici. Aucune cascade forcee, aucun degrade, aucune
+   ombre au-dela de --sh-3 (les bancs voisins comptent le texte BRUT de la
+   feuille, commentaires compris : une phrase qui nommerait la chose se
+   compterait comme une de plus, le piege que P0 a deja paye).
+
+   DEUX MESURES, ET UNE SEULE RAISON. Le panneau a une largeur REGLABLE que
+   l appareil retient (--blr-breite, posee par l ecran) ; la colonne de texte,
+   elle, reste bornee a --lese, la mesure de lecture de la maison. Elargir le
+   panneau montre plus de pieces et plus d histoire, jamais des lignes de
+   texte plus longues : une ligne de 140 signes se relit mal, et le reglage
+   ne doit pas pouvoir fabriquer ce defaut.
+
+   Les media queries sont EN FIN DE BLOC : le telephone garde le dernier mot.
+   ---------------------------------------------------------------- */
+.blr{position:relative;display:flex;flex-direction:column;gap:var(--sp-3);
+ width:100%;max-width:var(--blr-breite,820px);min-width:0}
+.blr-kopf{align-items:flex-start;gap:var(--sp-3)}
+.blr-kopf-t{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;flex:1}
+.blr-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.blr-kopf-c{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.blr-kopf-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.blr-zu{min-height:var(--tap)}
+
+/* -- LES FAITS : d ou parle ce rapport. Deux colonnes sur ordinateur, une
+      au telephone ; une valeur absente s ecrit, elle ne se tait pas. -- */
+.blr-fakten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2) var(--sp-4);margin:0}
+.blr-fakten>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.blr-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+
+/* -- LE TEXTE ENTIER. Une colonne a la mesure de lecture, des paragraphes
+      qui respirent, et les retours a la ligne de l auteur conserves. -- */
+.blr-text{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);min-width:0}
+.blr-p{margin:0;font-size:var(--t-text);line-height:var(--lh-lesen);
+ color:var(--tx-body);white-space:pre-wrap;overflow-wrap:break-word}
+
+.blr-etikett{margin:0 0 var(--sp-2);font-size:var(--t-mikro);
+ font-weight:var(--fw-stark);letter-spacing:.04em;text-transform:uppercase;
+ color:var(--tx-muted)}
+.blr-leer{margin:0;color:var(--tx-muted)}
+.blr-hinweis{margin:0;color:var(--tx-muted);line-height:var(--lh-text)}
+
+/* -- LES CHIFFRES : une grille, et le nombre aligne a droite en chiffres
+      tabulaires (un montant qui danse d une ligne a l autre ne se compare
+      pas a l oeil). -- */
+.blr-kz,.blr-anl,.blr-aufg,.blr-hist{padding:var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.blr-kz-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-1) var(--sp-4);margin:0}
+.blr-kz-l>div{display:flex;align-items:baseline;justify-content:space-between;
+ gap:var(--sp-3);min-width:0;padding-top:var(--sp-1);
+ border-top:1px solid var(--linie-weich)}
+.blr-kz-l dt{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blr-kz-l dd{margin:0;font-size:var(--t-text);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+
+/* -- LES PIECES. Une ligne par piece, chargee a la demande. -- */
+.blr-anl-l,.blr-aufg-l,.blr-entwurf{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.blr-anl-l>li,.blr-entwurf>li{display:flex;flex-wrap:wrap;align-items:center;
+ gap:var(--sp-2);min-height:var(--tap);min-width:0;
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-aufg-l>li{font-size:var(--t-klein);color:var(--tx-body);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ overflow-wrap:break-word}
+.blr-anl-g{font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-anl-l .btn-ghost,.blr-entwurf .btn-ghost{min-height:var(--tap)}
+
+/* -- LE COMPLEMENT DEPOSE APRES COUP, et son brouillon. Une piece refusee
+      garde SA ligne et SA phrase : un bandeau unique dirait « une erreur »
+      sans dire laquelle. -- */
+.blr-neu{margin-top:var(--sp-3)}
+/* Wortlaut 270 ② (30.09) : le champ natif du navigateur laisse la place au
+   bouton de la maison. Le champ reste pour recevoir les fichiers, hors de la
+   vue ; le bouton garde sa largeur au bureau et prend la ligne au pouce. */
+.blr-datei-in{display:none}
+.blr-neu .blr-datei-knopf{min-height:var(--tap);align-self:flex-start}
+.blr-entwurf{margin-top:var(--sp-2)}
+.blr-entwurf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap}
+.blr-nein{color:var(--st-gefahr)}
+.blr-grund{font-weight:var(--fw-stark);color:var(--st-gefahr)}
+.blr-neu-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-neu-akt button{min-height:var(--tap)}
+
+/* -- LA TACHE LIEE. -- */
+.blr-aufg-akt{display:flex;flex-wrap:wrap;align-items:flex-end;
+ gap:var(--sp-2);margin-top:var(--sp-2)}
+.blr-aufg-akt button{min-height:var(--tap)}
+.blr-aufg-wahl{display:flex;flex-direction:column;gap:var(--sp-1);
+ min-width:200px;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.blr-aufg-wahl .inp{min-height:var(--tap);border-radius:var(--r-s)}
+
+/* -- LES DEUX HISTOIRES. L heure en chiffres tabulaires, la personne
+      ensuite, et le passage d etat a la fin. Ce que le magasin n a jamais
+      tenu se dit en toutes lettres, sur une ligne d avertissement. -- */
+.blr-hist-l{list-style:none;margin:0;padding:0;display:flex;
+ flex-direction:column;gap:var(--sp-1)}
+.blr-hist-l>li{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ padding-top:var(--sp-1);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-klein);color:var(--tx-body)}
+.blr-hist-z{min-width:118px;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.blr-hist-w{color:var(--tinte)}
+.blr-hist-s{color:var(--tx-muted)}
+.blr-luecke{margin:0 0 var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-warn);background:var(--st-warn-fl);
+ border-radius:var(--r-s);font-size:var(--t-klein);font-weight:var(--fw-stark);
+ color:var(--st-warn);line-height:var(--lh-text)}
+.blr-akkusativ{margin:0;color:var(--tx-muted)}
+.blr-fehler{border:1px solid var(--st-gefahr);background:var(--st-gefahr-fl);
+ color:var(--st-gefahr);border-radius:var(--r-s);padding:var(--sp-3);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+.blr-befehle{flex-wrap:wrap;align-items:center}
+.blr-befehle button{min-height:var(--tap)}
+
+/* -- LA POIGNEE DE LARGEUR. Discrete au repos, nette au survol, et VISIBLE
+      au clavier : une poignee qui n a pas d anneau de focus n existe que
+      pour la souris. -- */
+.blr-griff{position:absolute;top:var(--sp-4);right:calc(var(--sp-2) * -1);
+ width:10px;height:72px;border-radius:var(--r-voll);cursor:ew-resize;
+ background:var(--linie);transition:background var(--tr-fix)}
+.blr-griff:hover{background:var(--linie-stark)}
+.blr-griff:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- ENTRE 430 ET 900 px : les grilles a deux colonnes passent a une. -- */
+@media (max-width:900px){
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-kz-l{grid-template-columns:minmax(0,1fr)}
+}
+
+/* -- SOUS 430 px : UNE COLONNE, la largeur utile et rien de plus. Le reglage
+      de largeur n a plus de sens au pouce : la poignee disparait, et le
+      panneau prend l ecran. Les commandes descendent au pouce, dans la zone
+      sure. Aucun defilement horizontal, aucun zoom a chercher. -- */
+@media (max-width:430px){
+ .blr{gap:var(--sp-2);max-width:100%}
+ .blr-kopf{flex-direction:column;align-items:stretch}
+ .blr-kopf-akt{width:100%}
+ .blr-zu{width:100%}
+ .blr-text{max-width:100%}
+ .blr-fakten{grid-template-columns:minmax(0,1fr)}
+ .blr-aufg-wahl{min-width:0;width:100%}
+ .blr-aufg-akt button{width:100%}
+ .blr-neu-akt button{width:100%}
+ .blr-neu .blr-datei-knopf{align-self:stretch}
+ .blr-hist-z{min-width:0}
+ .blr-griff{display:none}
+ .blr-befehle{flex-direction:column;align-items:stretch;
+  position:sticky;bottom:0;background:var(--grund);
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+ .blr-befehle button{width:100%}
+}
+/* ---- fin ANKER-D3-BERICHTLESER ---- */
+/* ============================================================
+   == ANKER-D4-SICHTEN == D4 · 29.09.2026 — LA FILE UNIQUE, VUE DE TROIS
+   ENDROITS (.d4-*). Radar de la Koordination, Morgen-Digest de la
+   Geschaeftsfuehrung, filtre par Abteilung de l Ueberwachung.
+
+   CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
+   ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE, ce
+   qui donne le theme sombre sans une seule seconde declaration. Aucune
+   couleur en dur, aucune cascade forcee de plus, le plafond de la maison
+   ne monte pas d une unite.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne pour la grille des sept, le
+      bouton d ouverture pleine largeur SOUS la carte, cibles de 44 px
+      (var(--tap)), aucun texte qui pousse la page de cote (chaque chaine
+      longue casse), marges sures par les jetons --sicher-*.
+    · Bureau : la grille passe a deux puis trois colonnes, la densite se
+      resserre, survol et focus restent VISIBLES.
+    · Un statut se lit dans sa PASTILLE : le bouton reste neutre.
+   AUCUN ACCENT GRAVE DANS CE FICHIER : styles.js est un GABARIT.
+   ============================================================ */
+.d4-zahl{display:inline-flex;align-items:center;justify-content:center;
+ min-width:22px;height:22px;margin-left:var(--sp-2);padding:0 6px;
+ border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.d4-objekte{display:flex;flex-wrap:wrap;gap:var(--sp-2);overflow-wrap:break-word}
+.d4-grund{margin:var(--sp-2) 0 0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tx-body);max-width:var(--lese);overflow-wrap:break-word}
+
+/* LES SEPT CHOSES QUE LE CONCEPT EXIGE, EN GRILLE. Une colonne au
+   telephone : deux etiquettes cote a cote sur 360 px se coupent au
+   milieu d un mot. */
+.d4-gitter{display:grid;grid-template-columns:1fr;gap:var(--sp-2) var(--sp-4);
+ margin:var(--sp-3) 0 0;padding:0}
+.d4-paar{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.d4-paar dt{flex:0 0 auto;min-width:7.5em;margin:0;
+ font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-paar dd{margin:0;min-width:0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tinte);overflow-wrap:break-word}
+.d4-w{font-weight:var(--fw-text)}
+/* CE QUI MANQUE S ECRIT. Une case vide se lirait comme une case sans objet. */
+.d4-offen{font-style:italic;color:var(--tx-muted)}
+.d4-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+ letter-spacing:.01em;overflow-wrap:anywhere}
+.d4-schicht{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-info-fl);color:var(--st-info);font-size:var(--t-mikro);
+ font-weight:var(--fw-text)}
+
+/* UN INCONNU N EST PAS UNE ALARME — mais il ne disparait pas non plus. */
+.d4-stumm{opacity:.82}
+.d4-stummzeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px dashed var(--linie)}
+.d4-stumm-t{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.d4-stumm-chip{max-width:100%;overflow-wrap:break-word}
+.d4-warn{line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-leer-warn{border-left:3px solid var(--st-warn)}
+
+/* LE DIGEST. La premiere ligne est celle que la FILE place en tete
+   (depart proche, impact, retard) — plus le plus grand nombre. */
+.d4-zuerst{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.d4-ausser{margin-top:var(--sp-3);padding-top:var(--sp-3);
+ border-top:1px solid var(--linie-weich)}
+.d4-ausser-t{display:block;margin-bottom:var(--sp-2);font-size:var(--t-mikro);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+
+/* L UEBERWACHUNG : LE TABLEAU PAR ABTEILUNG DEVIENT UN FILTRE DE LA FILE. */
+.d4-filter{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);
+ min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:var(--r-voll);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums;
+ cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.d4-filter:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-1)}
+.d4-filter:disabled{opacity:.5;cursor:not-allowed}
+.d4-filter:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.d4-filter-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.d4-abt{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.d4-abt-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ margin-bottom:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+.d4-kopf-akt{display:flex;align-items:center;gap:var(--sp-2);margin-left:auto}
+
+@media(min-width:721px){
+ .d4-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1100px){
+ .d4-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .d4-gitter{grid-template-columns:1fr;gap:var(--sp-2)}
+ .d4-paar{flex-direction:column;gap:2px}
+ .d4-paar dt{min-width:0}
+ /* L action passe SOUS la carte et prend toute la largeur : un bouton de
+    5,5em coince a droite d un titre long n est pas une cible de 44 px. */
+ .esk-liste .kf-item-h{flex-wrap:wrap}
+ .esk-liste .kf-item-h .btn-ghost.sm{flex:1 1 100%;min-height:var(--tap);margin-top:var(--sp-2)}
+ .d4-filter{width:100%}
+ .d4-stummzeile{padding-bottom:var(--sicher-unten)}
+}
+/* ---- fin ANKER-D4-SICHTEN ---- */
+/* ============================================================
+   == ANKER-D5-MENUE == D5 · 30.09.2026 — LE MENU DE LA SECTION 4A (.side-grp-pin, .side-ordnung,
+   les pastilles muettes, la barre mobile remplie).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent deja. Aucune
+   couleur en dur, aucune cascade forcee, aucune regle sombre ecrite a la
+   main : les jetons de P0 portent les deux themes.
+
+   CE QUE CE BLOC AJOUTE, ET RIEN DE PLUS.
+    1. Le cadenas de repli d un groupe (.side-grp-pin) : un second geste a
+       cote du chevron. Le chevron ouvre et referme comme hier ; le cadenas
+       est le repli VOULU, celui qui survit au rechargement.
+    2. Le groupe replie (.side-grp.zu) : il se referme AUSSI sur ordinateur,
+       ou les groupes sont ouverts par defaut depuis toujours.
+    3. La pastille MUETTE (.badge-stumm, .grp-alert-stumm, .mobbar-n-stumm) :
+       elle porte le tiret de « nicht gemessen ». Elle ne peut pas ressembler
+       a un compte — meme forme, mais la teinte neutre, et jamais le rouge
+       qui veut dire « quelque chose attend ».
+    4. L interrupteur de l ordre par usage (.side-ordnung), au pied du menu
+       qu il range.
+   ============================================================ */
+/* -- 1 · LE CADENAS DE REPLI. Cible au pouce sur telephone, discrete sur
+      ordinateur ou elle ne parait qu au survol et au focus du groupe : un
+      menu de quinze groupes avec quinze petits triangles serait un tableau
+      de bord, pas un menu. -- */
+.side-grp{position:relative}
+.side-grp-pin{position:absolute;top:2px;right:2px;
+ min-width:var(--tap);min-height:var(--tap);
+ display:flex;align-items:center;justify-content:center;
+ background:none;border:none;cursor:pointer;font-family:inherit;
+ font-size:var(--t-klein);line-height:1;color:var(--tx-muted);
+ border-radius:var(--r-s);opacity:0;transition:opacity var(--tr-fix),color var(--tr-fix)}
+/* 30.09.2026 — LE CADENAS ETAIT RETOMBE DANS LE FLUX. .side-nav button (et,
+   en tiroir, .side-nav button:not(.side-grp-h)) pose position:relative a
+   TOUT bouton du menu, et l emportait sur la classe seule : le cadenas
+   prenait une ligne de 44 px sous chaque titre de groupe (mesure a 768 px,
+   et vu a 1280 et 375 : un vide sous GESCHAEFTSFUEHRUNG, KOORDINATION,
+   STATISTIK, PLANUNG). Le meme poids que la regle qui l ecrasait, ecrit
+   apres elle : il revient en haut a droite de son groupe. */
+.side-nav button.side-grp-pin{position:absolute}
+.side-grp:hover .side-grp-pin,.side-grp-pin:focus-visible,
+.side-grp-pin[aria-pressed=true]{opacity:1}
+.side-grp-pin:hover{color:var(--akzent)}
+.side-grp-pin:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* -- 2 · LE GROUPE REPLIE. La regle de bureau de la coque ouvre tous les
+      groupes (max-height:none) ; celle-ci la reprend pour les seuls groupes
+      que la personne a fermes sur SON appareil. Meme poids de selecteur plus
+      une classe : aucune cascade forcee n est necessaire. -- */
+.side-grp.zu .side-grp-items,
+.side-grp:not(.mvs-grp).zu .side-grp-items{max-height:0;overflow:hidden}
+.side-grp.zu .side-grp-h{opacity:.55}
+/* -- 3 · LA PASTILLE MUETTE : le tiret de « nicht gemessen ». Elle emprunte
+      la forme de la pastille de compte et rien d autre — ni sa teinte, ni son
+      poids : un inconnu ne se montre pas comme un fait. -- */
+.side-nav .badge.badge-stumm,.grp-alert.grp-alert-stumm,.mobbar button .mobbar-n-stumm{
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-weight:var(--fw-text);box-shadow:none;letter-spacing:0}
+/* -- 4 · L INTERRUPTEUR DE L ORDRE, au pied du menu. -- */
+.side-ordnung{padding:var(--sp-2) var(--sp-3) var(--sp-3);
+ display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.side-ordnung-b{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);width:100%;
+ background:none;border:none;cursor:pointer;font-family:inherit;text-align:left;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ color:var(--tx-muted);border-radius:var(--r-s);padding:0 var(--sp-2);
+ transition:color var(--tr-fix),background var(--tr-fix)}
+.side-ordnung-b:hover{color:var(--akzent)}
+.side-ordnung-b:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.side-ordnung-b[aria-pressed=true]{color:var(--akzent)}
+.side-ordnung-h{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+ padding-left:var(--sp-2)}
+/* -- 5 · LA BARRE MOBILE EST REMPLIE, PAS REFAITE. .mobbar vient de P0 :
+      elle est display:none sur ordinateur et collee en bas sous 430 px,
+      zone sure comprise. Ce qui s ajoute ici, c est la place qu elle prend
+      au contenu (sinon la derniere ligne d un ecran dort sous la barre) et
+      le focus visible de ses boutons. -- */
+.mobbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mobbar button .mobbar-n{font-variant-numeric:tabular-nums}
+/* -- 6 - LA PLACE QUE LA BARRE PREND AU CONTENU. Elle est prise par un
+      ELEMENT, pas par une regle sur .content : au-dessous de 1020 px, la
+      feuille pose deja la marge basse du contenu avec une cascade forcee, et
+      la charte 4B interdit d en ecrire une nouvelle pour la battre. Un bloc vide
+      sous le contenu coute une ligne de JSX et ne dispute rien a personne.
+      Il est aria-hidden : il n existe que pour la mise en page. -- */
+.mobbar-platz{display:none}
+@media(max-width:430px){
+ /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
+ .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))}
+ /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
+ .side-grp-pin{opacity:1}
+ .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
+}
+/* ---- fin ANKER-D5-MENUE ---- */
+/* ============================================================
+   == ANKER-D5-MAPPE == D5 - 30.09.2026 : LA SAKRA-MAPPE (.sm-*), l accueil
+   du jour du Mitarbeiter (section 5, ecran 16 ; Wortlaut 228 pour le rendu).
+
+   Bloc NOMME : un seul agent ecrit les jetons de ce fichier (P0) ; celui-ci
+   n ecrit que dans son bloc, sur les variables qui existent. Aucune couleur
+   en dur, aucune cascade forcee, aucun degrade, aucune regle sombre ecrite a
+   la main : les jetons de P0 portent les deux themes.
+
+   UNE COLONNE, TOUJOURS. Cet ecran vit dans une poche, sur un chantier, et il
+   se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
+   il se contente de se borner a la mesure de lecture, et rien ne s etale.
+   ============================================================ */
+.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-width:var(--lese);margin:0 auto;
+ padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+.sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2) 0}
+.sm-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-zahl);
+ line-height:var(--lh-eng);color:var(--tinte)}
+.sm-datum{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--akzent-tx);
+ font-variant-numeric:tabular-nums}
+.sm-name{margin-left:auto;font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* -- LA JOURNEE LIBRE : un etat mesure, et il se lit comme tel. -- */
+.sm-frei{display:flex;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-4);border:1px dashed var(--linie);border-radius:var(--r-m);
+ color:var(--tx-muted);font-size:var(--t-text)}
+.sm-frei-ic{font-size:var(--t-kopf)}
+
+/* -- UNE SCHICHT : une carte, et ses neuf sections l une sous l autre. -- */
+.sm-schicht{display:flex;flex-direction:column;gap:var(--sp-3)}
+.sm-s-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.sm-s-titel{font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word;min-width:0}
+.sm-s-zeit{margin-left:auto;font-size:var(--t-text);font-weight:var(--fw-stark);
+ color:var(--akzent-tx);font-variant-numeric:tabular-nums}
+
+/* -- LES FAITS : deux colonnes au bureau, une au telephone. -- */
+.sm-fakten{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.sm-fakten dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.sm-fakten dd{margin:0;font-size:var(--t-text);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UNE SECTION. -- */
+.sm-abs{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-abs-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.sm-abs-b{font-size:var(--t-text);color:var(--tinte);line-height:var(--lh-text)}
+.sm-chip{min-width:18px;padding:0 6px;border-radius:var(--r-voll);
+ background:var(--akzent-weich);color:var(--akzent-tx);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;text-align:center}
+
+.sm-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.sm-liste>li{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0;
+ overflow-wrap:break-word}
+.sm-sub{font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-leer{font-style:normal;color:var(--tx-muted)}
+.sm-warn{color:var(--st-gefahr)}
+.sm-kritisch{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+
+/* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
+.sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
+ padding:0 var(--sp-2);border-radius:var(--r-s);
+ color:var(--akzent-tx);font-weight:var(--fw-stark);text-decoration:none}
+.sm-tel:hover{background:var(--akzent-weich)}
+.sm-tel:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- LA PROPRIETE DE LA MESURE : quatre lignes, et ce qui n est pas de la
+      maison se voit. -- */
+.sm-eig{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sm-eig>li{display:flex;align-items:baseline;gap:var(--sp-2);
+ padding:4px var(--sp-2);border-radius:var(--r-s)}
+.sm-eig-f{font-size:var(--t-klein);color:var(--tx-muted);min-width:7em}
+.sm-eig-w{font-weight:var(--fw-stark);color:var(--tinte)}
+.sm-fremd{background:var(--st-warn-fl)}
+.sm-fremd .sm-eig-w{color:var(--st-warn)}
+
+/* -- L EINWEISUNG. -- */
+.sm-ein{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.sm-pille{padding:2px 10px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.sm-ein-offen .sm-pille{background:var(--st-warn-fl);color:var(--st-warn)}
+
+/* -- CE QUI N A PAS ETE MESURE. Meme forme partout : on ne deguise jamais un
+      inconnu en fait, et on ne le cache pas non plus. -- */
+.sm-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.sm-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.6px;text-transform:uppercase;color:var(--tx-muted)}
+.sm-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-stumm-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-mikro);color:var(--tx-muted)}
+.sm-stumm-punkt{padding:1px 8px;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl)}
+
+/* -- LES ACTIONS D UNE SECTION : au bureau une rangee a droite, au telephone
+      une colonne collee en bas de la section, sur la zone sure. La piece
+      vient de P0 (.aktionen-unten) ; ce bloc ne fait que la borner. -- */
+.sm-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .sm{gap:var(--sp-2)}
+ .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
+ .sm-fakten dd{margin-bottom:var(--sp-2)}
+ .sm-s-zeit{margin-left:0}
+ .sm-eig>li{flex-direction:column;gap:0}
+ .sm-eig-f{min-width:0}
+ .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* -- 01.10.2026 . S4 : L EN TETE DE LA VACATION (concept concret v1, SS5).
+      « En haut, elle lit : deux points restent ouverts avant la vacation. »
+      Elle est en TETE de la carte, au dessus des faits : c est la premiere
+      chose que la Sakra lit, et c est elle qui decide si elle appelle
+      quelqu un avant de monter sur la voie. Aucune couleur en dur : les
+      jetons de role de P0 portent le sombre sans une regle de plus. -- */
+.sm-kopfpunkte{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--st-warn);background:var(--st-warn-fl)}
+.sm-kopfpunkte .sm-abs-h{color:var(--st-warn)}
+.sm-kopfpunkte .sm-liste>li{align-items:baseline}
+
+/* ============================================================   == ANKER-S4-KOMPASS == LE KOMPASS EN TETE D UN ECRAN D ACCUEIL
+   01.10.2026 — concept « entreprise vivante » v1, SS9.
+
+   CE QU IL HABILLE : components/Kompass.jsx, la section que chaque
+   profil lit en tete de l ecran qu il ouvre deja. Quatre champs par
+   tache — responsable, echeance, action directe, condition de
+   cloture — et DEUX lignes qui NOMMENT un manque au lieu de laisser
+   un vide, parce qu un vide se lit comme « rien a faire ».
+
+   CE QU IL NE FAIT PAS. Il ne pose aucun jeton : ceux de P0
+   suffisent. Aucune couleur en dur, aucun !important, aucune ombre
+   au dela de --sh-2. Ses media queries sont en FIN de bloc : le
+   telephone garde le dernier mot.
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   ============================================================ */
+.kp{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.kp-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+
+/* -- LES MANQUES, COMPTES EN HAUT. Le SS9 veut que l absence SE VOIE ; cette
+      rangee l affiche sans faire defiler toute la liste. -- */
+.kp-luecken{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted)}
+
+.kp-liste{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.kp-a{display:flex;flex-direction:column;gap:6px;min-width:0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--linie);background:var(--flaeche-tief)}
+.kp-rot{border-left-color:var(--st-gefahr)}
+.kp-orange{border-left-color:var(--st-warn)}
+.kp-info{border-left-color:var(--linie)}
+.kp-a-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.kp-ic{font-size:var(--t-text)}
+.kp-a-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+.kp-a-namen{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- LES QUATRE CHAMPS DU SS9 : deux colonnes au bureau, une au telephone. -- */
+.kp-a-felder{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.kp-a-felder dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.kp-a-felder dd{margin:0;font-size:var(--t-klein);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UN MANQUE SE NOMME. Il n est ni vide ni gris muet : il porte un trait,
+      pour qu on ne le confonde pas avec une valeur. -- */
+.kp-fehlt{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ border:1px dashed var(--linie);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-style:normal}
+
+.kp-vertagt{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.kp-abgelehnt{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--st-warn)}
+.kp-vertagt-box>summary{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.kp-vertagt-box>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kp-vertagt-box>.kp-liste{margin-top:var(--sp-2)}
+.kp-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .kp{padding:var(--sp-2)}
+ .kp-a-felder{grid-template-columns:minmax(0,1fr);gap:0}
+ .kp-a-felder dd{margin-bottom:var(--sp-2)}
+ .kp-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-S4-KOMPASS ---- */
+
+/* ---- fin ANKER-D5-MAPPE ---- */
+
+/* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT
+   29.09.2026 — clause 231 du Wortlaut, clause 228 pour le rendu.
+
+   CE QU IL HABILLE : NachweisPanel.jsx, la moitie documentaire du
+   Schicht-Detail. Kunde et Vorlage, numeros du donneur d ordre,
+   commande de materiel, equipe du jour, meldung de la Sakra, et
+   l apercu « So steht es auf dem Nachweis ».
+
+   CE QU IL NE FAIT PAS. Il ne pose AUCUN jeton : ceux de P0
+   (== ANKER-P0-SPRACHE ==) suffisent, et un deuxieme jeu aurait
+   diverge au premier theme. Il n ecrit aucune couleur en dur, aucun
+   !important (le plafond de 105 ne monte pas), aucun degrade,
+   aucune ombre au dela de --sh-3. Il ne repose rien que les rondes
+   responsive posent plus haut, et ses media queries sont en FIN de
+   bloc : le telephone garde le dernier mot.
+
+   LE SOMBRE N A PAS UNE SEULE REGLE ICI, et c est voulu : chaque
+   declaration cite un jeton de role, et les jetons de role sont
+   deja basculees par P0. Une regle sombre ecrite a la main serait
+   exactement la dette que DESIGN-PREMIUM section 0 decrit — « un
+   jeton corrige ne corrige que ce qui le cite ».
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   =================================================================== */
+.nw{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- LA SECTION REPLIABLE. C est un <details> natif : il se replie sans
+      un octet de JavaScript, il s ouvre au clavier, et le lecteur d ecran
+      l annonce. Le marqueur par defaut est retire et remplace par un
+      chevron qui tourne, pour que la cible reste une seule zone de 44 px
+      au lieu d un triangle de 10. -- */
+.nw-sek{padding:0;overflow:hidden}
+.nw-sek-kopf{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+ min-height:var(--tap);padding:var(--sp-2) var(--sp-3);margin:0;
+ list-style:none;user-select:none;border-bottom:1px solid transparent;
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.nw-sek-kopf::-webkit-details-marker{display:none}
+/* Le chevron prend currentColor et NON un jeton de texte : la charte 4B veut
+   qu un jeton de texte ne peigne que du texte, et ce triangle est peint par
+   des bordures. currentColor suit l encre de la tete, donc il suit aussi le
+   theme, sans qu une regle sombre ait a exister. */
+.nw-sek-kopf::before{content:"";flex:0 0 auto;width:0;height:0;
+ border-left:5px solid currentColor;border-top:4px solid transparent;
+ border-bottom:4px solid transparent;transition:transform var(--tr-fix)}
+.nw-sek[open]>.nw-sek-kopf::before{transform:rotate(90deg)}
+.nw-sek[open]>.nw-sek-kopf{border-bottom-color:var(--linie-weich)}
+.nw-sek-kopf:hover{background:var(--flaeche-tief)}
+.nw-sek-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.nw-sek-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);min-width:0;overflow-wrap:break-word}
+.nw-sek-b{padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+
+/* -- L EXPLICATION DE CHAQUE CHAMP. Deux lignes sous le controle : a quoi
+      il sert, et OU il atterrit sur le document. La seconde porte l accent
+      de TEXTE (--akzent-tx), jamais l or de la marque (--akzent), qui ne
+      rend que 2,73 sur une surface pale : DESIGN-PREMIUM section 4. -- */
+.nw-erkl{display:flex;flex-direction:column;gap:2px;margin-top:var(--sp-1)}
+.nw-erkl-wozu{color:var(--tx-muted)}
+.nw-erkl-landet{color:var(--akzent-tx);font-weight:var(--fw-text)}
+
+/* -- LA VALEUR LUE, et ce qui reste a renseigner. Un champ non rempli
+      s ecrit, il ne se devine pas a un tiret : charte 4B point 4. -- */
+.nw-wert{display:block;font-size:var(--t-text);color:var(--tinte);
+ line-height:var(--lh-text);min-width:0;overflow-wrap:break-word}
+.nw-offen{color:var(--st-warn);font-weight:var(--fw-text)}
+.nw-mini{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ line-height:var(--lh-text);margin-top:2px;overflow-wrap:break-word}
+.nw-folge{font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text)}
+.nw-fehler{margin-bottom:var(--sp-2)}
+
+/* -- LES RANGEES DE CHOIX. Chaque .chip-pick garde la cible du pouce, au
+      telephone comme au bureau : c est un formulaire, on y vise. -- */
+.nw-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.nw-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+
+/* -- LES TABLEAUX. Toujours dans leur .tbl-wrap : c est l enveloppe qui
+      defile et qui rend l en tete collant. Un tableau sans elle est hors
+      de portee au telephone, et le sweep l a mesure. -- */
+.nw-mat-wrap{max-width:100%}
+.nw-mat td,.nw-team-tbl td,.nw-vor td{vertical-align:top}
+.nw-art,.nw-name{display:block;font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.nw-weg{min-width:var(--tap);min-height:var(--tap);padding:0}
+.nw-buchstabe{width:4ch;text-align:center;text-transform:uppercase;
+ font-variant-numeric:tabular-nums}
+.nw-vorschlag{margin-left:var(--sp-1)}
+
+/* -- LE BLOC DE SAISIE D UNE LIGNE DE MATERIEL. Au bureau il se range en
+      colonnes auto ajustees ; au telephone la media query de fin le remet
+      en une seule. -- */
+.nw-neu{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr));
+ gap:0 var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);min-width:0}
+.nw-neu-akt{grid-column:1/-1}
+.nw-meld-z{margin-bottom:var(--sp-2)}
+
+/* -- L APERCU. Le Kopf en une ligne de paires, la ligne de la Sakra dans
+      son tableau, et la remarque qui a le droit de revenir a la ligne :
+      c est la seule cellule du document qui porte une phrase. -- */
+.nw-kopf-vor{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);
+ font-size:var(--t-klein);color:var(--tx-body);line-height:var(--lh-text);
+ padding:var(--sp-2) var(--sp-3);background:var(--flaeche-tief);
+ border-radius:var(--r-s);min-width:0}
+.nw-kopf-vor b{color:var(--tinte);font-weight:var(--fw-stark)}
+/* La remarque revient a la ligne entre les MOTS (break-word) et non n importe
+   ou (anywhere) : « 8 x Sh2 (6 bestellt, 2 zusätzlich) » se lit, et le banc
+   v10.ein-wort-bricht-nicht-in-der-mitte reserve « anywhere » aux douze regles
+   qui portent un jeton insecable. */
+.nw-vor .nw-bem{white-space:normal;max-width:34ch;overflow-wrap:break-word;
+ line-height:var(--lh-text)}
+.nw-offen-liste{margin:0;padding:0;list-style:none;display:flex;
+ flex-direction:column;gap:var(--sp-1);min-width:0}
+.nw-offen-liste>li{display:flex;align-items:flex-start;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.nw-hinweis{margin:var(--sp-1) 0 0}
+
+/* -- LA PLACE DU PANNEAU DANS LE SCHICHT-DETAIL. -- */
+.sd-nachweis{gap:var(--sp-3)}
+
+/* -- LE TELEPHONE, EN FIN DE BLOC (DESIGN-PREMIUM section 6) : une
+      colonne, les cibles au pouce, et aucun defilement en travers de la
+      page — les deux tableaux defilent dans LEUR enveloppe, pas la page. -- */
+@media(max-width:430px){
+ .nw-neu{grid-template-columns:minmax(0,1fr)}
+ .nw-sek-b{padding:var(--sp-2)}
+ .nw-kopf-vor{flex-direction:column;gap:var(--sp-1)}
+ .nw-vor .nw-bem{max-width:none}
+ .nw-wahl>.chip-pick{flex:1 1 auto;justify-content:center}
+ .nw-mat-wrap,.nw-sek .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* ---- fin ANKER-S1-NACHWEIS ---- */
+/* ============================================================
+   == ANKER-W2-PLANKONFLIKTE == LA QUESTION QUE LA FUSION NE TRANCHE PAS,
+   ET LA PASTILLE DE QUI PLANTE EN MEME TEMPS.
+   29.09.2026 — clause 241 (2) du Wortlaut, mission W2.
+
+   DEUX PIECES, ET AUCUNE COULEUR EN DUR. Tout vient des jetons de P0
+   (--flaeche, --tinte, --linie, --tx-muted, --st-*, --sp-*, --r-*, --t-*,
+   --tap, --lese). Le theme sombre suit sans qu une seule regle sombre soit
+   ecrite ici : c est le role du jeton, et c est la charte 4B.
+
+   LE RENDU EST UNE EXIGENCE (clause 228). Sur ordinateur, les deux cotes
+   d un conflit sont COTE A COTE, parce que c est une comparaison et qu une
+   comparaison se lit d un regard. Sous 430 px ils passent l un sous
+   l autre, en une colonne, cibles de 44 px, sans defilement horizontal :
+   un mot trop long se coupe (overflow-wrap) au lieu de pousser la boite.
+
+   UNE PASTILLE DE STATUT SE LIT DANS SA PASTILLE : .wchip porte deja ses
+   dix jetons, ce bloc ne repeint aucun statut et ne colore aucun bouton.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.pk-wrap{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pk-kopf{flex-wrap:wrap;gap:var(--sp-2)}
+.pk-titel{min-width:0;overflow-wrap:break-word}
+.pk-erklaerung{margin:0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.pk-leer{margin:0}
+.pk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pk-fall{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.pk-ort{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.pk-feld{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.pk-wo{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word;min-width:0}
+/* Les deux cotes : une comparaison, donc une grille de deux colonnes egales
+   qui ne descend jamais sous la largeur lisible d une valeur. */
+.pk-seiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-3);min-width:0}
+.pk-seite{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche)}
+.pk-quelle{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.pk-wert{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word;word-break:break-word}
+.pk-knopf{margin-top:auto;min-height:var(--tap);justify-content:center}
+.pk-gespeichert{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.pk-fehler{margin:0}
+.pk-fuss{margin-top:0}
+/* -- LA PASTILLE DE PRESENCE. Discrete a cote du nom du Kasten : elle
+      informe, elle ne reclame rien. Le point vit a l interieur de la
+      pastille et prend sa couleur, donc le theme sombre le suit. -- */
+.pp-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);
+ min-width:0;vertical-align:middle}
+.pp-chip{display:inline-flex;align-items:center;gap:var(--sp-1);max-width:14ch}
+.pp-punkt{flex:0 0 auto;width:7px;height:7px;border-radius:var(--r-voll);
+ background:currentColor}
+.pp-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){
+ /* Une colonne, et le pied d actions prend toute la largeur au pouce. */
+ .pk-seiten{grid-template-columns:1fr}
+ .pk-fall{padding:var(--sp-2)}
+ .pk-fuss .pk-knopf{width:100%}
+ .pp-chip{max-width:10ch}
+}
+
+/* ============================================================
+   == ANKER-E3-LNDOSSIER == E3 · 30.09.2026 — LE LN-DOSSIER (.lnd-*),
+   l ecran n 13 de la section 5 : une FILE a gauche, un DOSSIER a droite,
+   la lecture du PDF dedans, et la table etapes vers statuts au pied.
+   Update 11 du concept, clause 237 (un Nachweis par Baustelle).
+
+   CE BLOC N ECRIT QUE CHEZ LUI. Les jetons de P0 (== ANKER-P0-SPRACHE ==)
+   ne sont ni redefinis ni recopies : chaque regle ci-dessous les CITE.
+   Aucune couleur en dur, aucune cascade FORCEE de plus (le mot lui-meme
+   n est pas ecrit ici : un garde qui compte les occurrences compterait ce
+   commentaire), le plafond de la maison ne monte pas d une unite.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+
+   CLAUSE 228 / SECTION 4C, ce que ce bloc tient.
+    · Telephone (<= 430 px) : UNE colonne — la file passe AU-DESSUS du
+      dossier, la barre de decision COLLE en bas (c est elle qu on cherche
+      apres avoir lu huit pages), cibles de 44 px (var(--tap)), aucun
+      defilement en travers de la page (les pages du PDF defilent dans
+      LEUR enveloppe), marges sures par --sicher-unten.
+    · Bureau : deux colonnes, la file collante a gauche, le dossier qui
+      defile ; survol et focus restent VISIBLES.
+    · Un statut se lit dans sa PASTILLE (.lnd-chip) : le bouton de la file
+      reste NEUTRE, quel que soit l etat de son dossier.
+   ============================================================ */
+.lnd{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lnd-kopf-t{min-width:0}
+.lnd-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+
+/* LA BALANCE DE LA FILE. Chaque marque montre ce qu elle retiendrait
+   SEULE ; un etat inconnu se compte a part, jamais range dans un voisin. */
+.lnd-filter{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ gap:var(--sp-2);padding:var(--sp-2) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.lnd-f{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);
+ min-height:var(--tap);min-width:var(--tap);padding:0 10px;border-radius:var(--r-voll);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums;
+ cursor:pointer;transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.lnd-f:hover:not(:disabled){border-color:var(--akzent);box-shadow:var(--sh-1)}
+.lnd-f:disabled{opacity:.5;cursor:not-allowed}
+.lnd-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.lnd-f-z{display:inline-flex;align-items:center;justify-content:center;min-width:20px;
+ padding:0 5px;border-radius:var(--r-voll);background:var(--st-neutral-fl);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+
+/* LA PASTILLE DU STATUT — et elle seule porte la couleur (charte 4B.6). */
+.lnd-chip{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ font-size:var(--t-mikro);font-weight:var(--fw-text);overflow-wrap:break-word}
+.lnd-chip-gruen{background:var(--st-ok-fl);color:var(--st-ok)}
+.lnd-chip-orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.lnd-chip-rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.lnd-chip-blau{background:var(--st-info-fl);color:var(--st-info)}
+.lnd-chip-grau{background:var(--st-neutral-fl);color:var(--tx-muted)}
+
+/* LES DEUX ESPACES. Au telephone ils s empilent ; au bureau la file tient
+   sa colonne et le dossier defile a cote d elle. */
+.lnd-raum{display:grid;grid-template-columns:1fr;gap:var(--sp-3);min-width:0}
+.lnd-file{min-width:0}
+.lnd-file-liste{display:flex;flex-direction:column;gap:var(--sp-2);
+ margin:0;padding:0;list-style:none}
+.lnd-karte{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);
+ width:100%;min-height:var(--tap);padding:var(--sp-3);text-align:left;
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ color:var(--tinte);cursor:pointer;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.lnd-karte:hover{border-color:var(--akzent);box-shadow:var(--sh-1)}
+.lnd-karte:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-karte-an{border-color:var(--akzent);background:var(--akzent-weich)}
+.lnd-karte-t{font-weight:var(--fw-stark);line-height:var(--lh-eng);overflow-wrap:break-word}
+.lnd-karte-z{font-size:var(--t-klein);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.lnd-karte-f{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.lnd-karte-n{font-size:var(--t-mikro);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums}
+
+/* LE DOSSIER. Onze cases, dans l ordre ou l on decide. */
+.lnd-dossier{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lnd-d-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.lnd-d-kopf h3{margin:0;min-width:0;overflow-wrap:break-word}
+.lnd-satz{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ line-height:var(--lh-text);color:var(--tx-body);overflow-wrap:break-word}
+.lnd-gitter{display:grid;grid-template-columns:1fr;gap:var(--sp-2) var(--sp-4);margin:0;padding:0}
+.lnd-paar{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.lnd-paar dt{flex:0 0 auto;min-width:8.5em;margin:0;font-size:var(--t-mikro);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+.lnd-paar dd{margin:0;min-width:0;font-size:var(--t-klein);line-height:var(--lh-text);
+ color:var(--tinte);overflow-wrap:break-word}
+/* CE QUI MANQUE S ECRIT. Une case vide se lirait comme une case sans objet. */
+.lnd-offen{font-style:italic;color:var(--tx-muted)}
+.lnd-mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";
+ letter-spacing:.01em;overflow-wrap:anywhere}
+.lnd-warn{margin:0;padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--st-warn);
+ background:var(--st-warn-fl);color:var(--tinte);border-radius:var(--r-s);
+ font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.lnd-ok{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.lnd-grund{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+
+/* LA CHECKLIST, LES TAGES, LES FASSUNGEN — trois listes sobres. */
+.lnd-check h4,.lnd-tage h4,.lnd-versionen h4{margin:0 0 var(--sp-2);
+ font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.lnd-check ul,.lnd-tage ul,.lnd-versionen ol{display:flex;flex-direction:column;
+ gap:var(--sp-2);margin:0;padding:0 0 0 var(--sp-4)}
+.lnd-check ul{padding-left:0;list-style:none}
+.lnd-check li{font-size:var(--t-klein);line-height:var(--lh-text);overflow-wrap:break-word}
+.lnd-check-sperrt{color:var(--tinte)}
+.lnd-check-hinweis{color:var(--tx-body)}
+.lnd-tage ul{list-style:none;padding-left:0}
+.lnd-tage li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich);min-width:0}
+.lnd-tag-d{font-weight:var(--fw-text)}
+.lnd-tag-k{font-size:var(--t-mikro);color:var(--tx-muted)}
+.lnd-versionen li{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+
+/* LE LECTEUR DE PDF. Le defilement vit DANS son enveloppe : une page de
+   2000 px de large ne pousse pas la page entiere de cote. */
+.lnd-leser{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnd-leser-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnd-seiten{display:flex;flex-direction:column;gap:var(--sp-3);
+ max-height:70vh;overflow:auto;-webkit-overflow-scrolling:touch;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.lnd-seiten-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--sp-2)}
+.lnd-seite{display:block;width:100%;height:auto;border-radius:var(--r-s);
+ box-shadow:var(--sh-1)}
+
+/* LA DECISION. Elle reste ACCESSIBLE pendant la lecture. */
+.lnd-entscheidung{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:flex-end;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.lnd-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;flex:0 1 14em}
+.lnd-feld-weit{flex:1 1 20em}
+.lnd-entscheidung-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-left:auto}
+
+/* LA TABLE ETAPES VERS STATUTS, au pied — repliee par defaut. */
+.lnd-tabelle{border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.lnd-tabelle summary{min-height:var(--tap);display:flex;align-items:center;
+ cursor:pointer;font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tinte)}
+.lnd-tabelle summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lnd-tabelle .tbl{width:100%}
+
+@media(min-width:900px){
+ .lnd-raum{grid-template-columns:minmax(18rem,22rem) minmax(0,1fr)}
+ .lnd-file{position:sticky;top:calc(var(--tap) + var(--sp-3));align-self:start;
+  max-height:calc(100vh - 8rem);overflow:auto}
+ .lnd-gitter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+ .lnd-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .lnd-raum{grid-template-columns:1fr}
+ .lnd-gitter{grid-template-columns:1fr;gap:var(--sp-2)}
+ .lnd-paar{flex-direction:column;gap:2px}
+ .lnd-paar dt{min-width:0}
+ .lnd-f{flex:1 1 100%}
+ .lnd-seiten{max-height:60vh}
+ .lnd-seiten-paar{grid-template-columns:1fr}
+ .lnd-feld,.lnd-feld-weit{flex:1 1 100%}
+ /* CE QU ON CHERCHE APRES HUIT PAGES : le bouton de decision. Il colle
+    en bas, pleine largeur, au-dessus de la barre du systeme. */
+ .lnd-entscheidung{position:sticky;bottom:0;z-index:3;
+  padding-bottom:calc(var(--sp-3) + var(--sicher-unten));
+  box-shadow:0 -1px 0 var(--linie)}
+ .lnd-entscheidung-akt{margin-left:0;width:100%}
+ .lnd-entscheidung-akt>button{flex:1 1 100%;min-height:var(--tap)}
+ .lnd-tabelle .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* ---- fin ANKER-E3-LNDOSSIER ---- */
+/* ============================================================   == ANKER-F1-MATERIALLAGE == MATERIAL-LAGE MIT VERBRAUCH (.mlv-*)
+   30.09.2026 — update 12 du concept, Wortlaut 219 ; clause 228 pour
+   le rendu, clause 220 pour les Box de l ATWS.
+
+   CE QU IL HABILLE : MaterialLageVerbrauch.jsx — le plan d une
+   Schicht contre le geste physique. A gauche ce qui a ete demande
+   et reserve, a droite ce qui est sorti, arrive, utilise, rendu ou
+   perdu, et au milieu la seule colonne qui compte : le VERBRAUCH
+   CONFIRME. Quand il manque, la cellule ecrit son motif ; elle ne
+   reste jamais blanche, parce qu une case blanche se lit « oublie ».
+
+   CE QU IL NE FAIT PAS. Il ne pose AUCUN jeton : ceux de P0
+   (== ANKER-P0-SPRACHE ==) suffisent. Aucune couleur en dur, aucune
+   regle forcee (le plafond de 105 ne monte pas), aucune regle sombre
+   ecrite a la main — chaque declaration cite un jeton de role, et
+   les jetons de role sont deja basculees par P0. Le mot de la cascade
+   forcee ne s ecrit pas ici, meme en commentaire : il a deja fait
+   rougir le banc de D1 le 29.09.
+
+   LE TABLEAU EST UN TABLEAU AU BUREAU ET UNE PILE DE FICHES AU
+   TELEPHONE, et c est la seule facon honnete : sept nombres sur
+   430 px ne tiennent pas en ligne, et un defilement en travers
+   cacherait justement la colonne du verbrauch. La bascule est en FIN
+   de bloc (DESIGN-PREMIUM section 6) : le telephone garde le dernier
+   mot. Les en-tetes de la pile restent collants, les actions
+   descendent en bas, et chaque cible garde ses 44 px.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.mlv{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- LA TETE DE L ECRAN : la Schicht, et ce que le bilan dit d elle en
+      un coup d oeil. Elle COLLE, parce qu on lit la liste en descendant
+      et qu une colonne sans son titre ne veut plus rien dire. -- */
+.mlv-kopf{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ align-items:baseline;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
+ background:var(--flaeche);border-bottom:1px solid var(--linie-weich);min-width:0}
+.mlv-kopf-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);min-width:0;overflow-wrap:break-word}
+.mlv-kopf-d{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.mlv-kopf-marke{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--st-warn);
+ padding:2px var(--sp-2);border-radius:var(--r-voll);background:var(--st-warn-fl)}
+
+/* -- LE TABLEAU DU BUREAU. Dans son .tbl-wrap, comme tous les tableaux de
+      la maison : c est l enveloppe qui defile et qui tient l en tete. -- */
+.mlv-tbl{width:100%}
+.mlv-tbl td,.mlv-tbl th{vertical-align:top}
+.mlv-zahl{text-align:right;font-variant-numeric:tabular-nums;
+ font-weight:var(--fw-zahl);color:var(--tinte);white-space:nowrap}
+.mlv-art{display:block;font-weight:var(--fw-stark);color:var(--tinte);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.mlv-mini{display:block;font-size:var(--t-mikro);color:var(--tx-muted);
+ line-height:var(--lh-text);margin-top:2px;overflow-wrap:break-word}
+
+/* -- LA COLONNE DU VERBRAUCH CONFIRME. C est la raison d etre de l ecran :
+      elle est marquee, et son absence l est autant que sa presence. -- */
+.mlv-ist{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);
+ color:var(--akzent-tx);white-space:nowrap}
+.mlv-ist-offen{font-weight:var(--fw-text);color:var(--st-warn);white-space:normal;
+ overflow-wrap:break-word}
+
+/* -- LES SEPT ETATS, EN PASTILLES. Le statut vit DANS sa pastille et non
+      dans la couleur d un bouton voisin (le faux vert du pictogramme) : la
+      pastille porte le mot ET la teinte, donc elle se lit sans couleur. -- */
+.mlv-zst{display:inline-flex;align-items:center;gap:var(--sp-1);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ padding:2px var(--sp-2);border-radius:var(--r-voll);white-space:nowrap;
+ background:var(--st-neutral-fl);color:var(--st-neutral)}
+.mlv-zst-benutzt{background:var(--st-ok-fl);color:var(--st-ok)}
+.mlv-zst-ausgegeben,.mlv-zst-angekommen{background:var(--st-info-fl);color:var(--st-info)}
+.mlv-zst-verloren{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.mlv-zst-zurueck,.mlv-zst-reserviert{background:var(--st-neutral-fl);color:var(--st-neutral)}
+
+/* -- LA PROVENANCE. Un <details> natif : il se replie sans un octet de
+      JavaScript, il s ouvre au clavier, et sa tete est une cible entiere
+      de 44 px au lieu d un triangle de 10. -- */
+.mlv-herkunft{margin-top:var(--sp-1)}
+.mlv-herkunft-kopf{display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;
+ min-height:var(--tap);list-style:none;user-select:none;
+ font-size:var(--t-mikro);color:var(--tx-muted);line-height:var(--lh-text)}
+.mlv-herkunft-kopf::-webkit-details-marker{display:none}
+.mlv-herkunft-kopf::before{content:"";flex:0 0 auto;width:0;height:0;
+ border-left:5px solid currentColor;border-top:4px solid transparent;
+ border-bottom:4px solid transparent;transition:transform var(--tr-fix)}
+.mlv-herkunft[open]>.mlv-herkunft-kopf::before{transform:rotate(90deg)}
+.mlv-herkunft-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.mlv-herkunft-liste{margin:0;padding:0 0 0 var(--sp-3);list-style:none;
+ display:flex;flex-direction:column;gap:2px;min-width:0}
+.mlv-herkunft-liste>li{font-size:var(--t-mikro);color:var(--tx-body);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+
+/* -- LA SAISIE D UN VERBRAUCH. Trois champs et un bouton, en colonnes
+      auto ajustees au bureau, en une colonne au telephone. -- */
+.mlv-neu{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr));
+ gap:var(--sp-2) var(--sp-3);padding-top:var(--sp-2);
+ border-top:1px solid var(--linie-weich);min-width:0}
+.mlv-neu-akt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-2);
+ justify-content:flex-end}
+.mlv-neu-akt>button{min-height:var(--tap)}
+.mlv-fehler{margin-bottom:var(--sp-2)}
+.mlv-weg{min-width:var(--tap);min-height:var(--tap);padding:0}
+.mlv-leer{padding:var(--sp-4) var(--sp-3);text-align:center}
+
+/* -- LA PILE DU TELEPHONE. Elle existe au bureau aussi (masquee), pour que
+      le meme JSX serve les deux : deux arbres divergeraient au premier
+      correctif. -- */
+.mlv-pile{display:none;flex-direction:column;gap:var(--sp-2);min-width:0}
+.mlv-fiche{display:flex;flex-direction:column;gap:var(--sp-1);
+ padding:var(--sp-3);min-width:0}
+.mlv-fiche-kopf{display:flex;flex-wrap:wrap;align-items:baseline;
+ gap:var(--sp-1) var(--sp-2);min-width:0}
+.mlv-paare{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));
+ gap:var(--sp-1) var(--sp-3);min-width:0}
+.mlv-paar{display:flex;justify-content:space-between;gap:var(--sp-2);
+ font-size:var(--t-klein);line-height:var(--lh-text);min-width:0}
+.mlv-paar>dt{color:var(--tx-muted);overflow-wrap:break-word}
+.mlv-paar>dd{margin:0;font-variant-numeric:tabular-nums;
+ font-weight:var(--fw-zahl);color:var(--tinte);white-space:nowrap}
+
+/* -- LE TELEPHONE, EN FIN DE BLOC : une colonne, les cibles au pouce, et
+      aucun defilement en travers de la page. Le tableau cede la place a la
+      pile — il ne defile pas dans un couloir de 430 px, il disparait. -- */
+@media(max-width:430px){
+ .mlv-tbl-wrap{display:none}
+ .mlv-pile{display:flex}
+ .mlv-kopf{padding:var(--sp-2)}
+ .mlv-neu{grid-template-columns:minmax(0,1fr)}
+ .mlv-neu-akt{justify-content:stretch}
+ .mlv-neu-akt>button{flex:1 1 auto;justify-content:center}
+ .mlv-paare{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-F1-MATERIALLAGE ---- */
+
+/* ===================================================================
+   == ANKER-E4-ABRECHNUNG == LA DOUBLE VALEUR DU LOHN-MANAGER (.ze-abr-*)
+   30.09.2026 — update 16 du concept, clauses 222 et 223 du Wortlaut,
+   clause 228 (rendu premium), posee sur les jetons de P0.
+
+   CE QUE CE BLOC HABILLE. La septieme colonne de la Zeiterfassung : ce
+   que le systeme propose, ce que le Lohn-Manager decompte, l ecart entre
+   les deux en minutes et en euros, le motif du terrain, et les trois
+   regards de la Geschaftsfuhrung, du Teamleiter et de l Administrator.
+
+   LA REGLE DE MISE EN PAGE, ET ELLE N EST PAS DECORATIVE. Les deux
+   valeurs sont COTE A COTE et de meme taille : c est la phrase de Wilfrid
+   (« il doitavoir ce que le systeme propose ET ce que lui il abrechnen »)
+   traduite en pixels. Mettre la proposition en petit, ou la cacher apres
+   un decompte, rendrait invisible l ecart dont il demande l explication.
+   Sous 430 px elles s empilent, la proposition d abord, dans le meme
+   ordre de lecture.
+
+   AUCUNE COULEUR EN DUR, aucun !important neuf : les etats passent par
+   les pastilles de la maison (.wchip green / amber / slate), et le
+   « pas mesure » par .ze-unbekannt, qui existe deja et qui s italise.
+
+   LES LARGEURS. Le bloc Z2 repartissait six colonnes en pour cent ; la
+   septieme les deborderait. Elles sont donc REPOSEES ici, toutes les
+   sept, plutot que retouchees une par une chez Z2 : une repartition qui
+   vit a deux endroits diverge au premier ajout. Le total fait 100.
+   =================================================================== */
+.ze-person{width:14%}
+.ze-plan{width:10%}
+.ze-ist{width:18%}
+.ze-abw{width:8%}
+.ze-abr{min-width:0;width:22%}
+.ze-praesenz{width:14%}
+.ze-durch{width:14%}
+
+.ze-abr-box{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* LES DEUX VALEURS, A EGALITE. Meme flex des deux cotes (1 1 0) : aucune
+   ne prend le pas sur l autre parce qu elle contient un mot de plus. */
+.ze-abr-paar{display:flex;gap:var(--sp-3);min-width:0;flex-wrap:wrap}
+.ze-abr-vor,.ze-abr-end{display:flex;flex-direction:column;gap:2px;
+ flex:1 1 0;min-width:0}
+.ze-abr-vor b,.ze-abr-end b{font-size:var(--t-basis);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+/* L intitule d une valeur : discret, en capitales CSS et jamais dans le
+   texte — une chaine ecrite en majuscules ne se traduit pas deux fois. */
+.ze-abr-l{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+/* La provenance d une valeur, et la phrase qui dit que le systeme ne
+   savait rien : la meme voix basse, jamais un avertissement rouge. */
+.ze-abr-q{font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+
+.ze-abr-diff{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-width:0;font-variant-numeric:tabular-nums}
+
+.ze-abr-grund{display:flex;flex-direction:column;gap:2px;min-width:0;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein);
+ line-height:var(--lh-text)}
+.ze-abr-text{overflow-wrap:break-word;max-width:var(--lese)}
+.ze-abr-beleg{font-size:var(--t-mikro);color:var(--tx-muted);
+ overflow-wrap:break-word}
+
+/* LES TROIS REGARDS SUR UNE LIGNE. Ils ne bloquent rien : ce sont des
+   pastilles d etat, pas des boutons — et le bouton, lui, est a cote et
+   porte son propre mot. */
+.ze-abr-blick{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-width:0}
+
+.ze-abr-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+/* Le champ patient occupe toute la largeur du formulaire, son refus
+   compris : un motif coupe en deux mots ne se lit pas. */
+.ze-abr-form .gf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ze-abr-form .gf>input,.ze-abr-form .gf>textarea{width:100%;min-width:0;
+ min-height:var(--tap)}
+.ze-abr-form .gf>textarea{min-height:calc(var(--tap) * 2);resize:vertical}
+.ze-abr-tat{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+
+/* CE QUE LA CLOTURE MONTRE SANS L EMPECHER (I1, 30.09.2026).
+   Une BANDE, pas une boite d alerte : le concept dit que le regard ne
+   bloque pas la paie, et une bordure rouge pleine largeur ferait lire
+   « tu ne peux pas clore ». Le compte porte sa pastille ambre, la phrase
+   qui libere est a la voix basse de .ze-abr-q, et la liste nomme chaque
+   ecart. Aucune couleur en dur : les jetons de P0 seuls. */
+.ze-ungesehen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);
+ border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);line-height:var(--lh-text)}
+.ze-ungesehen-liste{flex:1 1 100%;margin:var(--sp-1) 0 0;padding:0;
+ list-style:none;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ze-ungesehen-liste li{display:flex;flex-wrap:wrap;align-items:baseline;
+ gap:var(--sp-2);min-width:0;overflow-wrap:break-word}
+.ze-ungesehen-liste b{font-weight:var(--fw-stark);color:var(--tinte)}
+
+/* -- LE TELEPHONE GARDE LE DERNIER MOT : la media query en FIN de bloc. -- */
+@media(max-width:430px){
+ /* UNE COLONNE. Les sept largeurs retombent a auto comme chez Z2, et les
+    deux valeurs s empilent : la proposition d abord, le decompte dessous,
+    dans l ordre ou l oeil doit les comparer. */
+ .ze-person,.ze-plan,.ze-ist,.ze-abw,.ze-abr,.ze-praesenz,.ze-durch{width:auto}
+ .ze-abr-paar{flex-direction:column;gap:var(--sp-2)}
+ .ze-abr-vor,.ze-abr-end{flex:1 1 100%}
+ /* CIBLES AU POUCE : chaque bouton de la case prend la ligne entiere. */
+ .ze-abr-tat>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
+ .ze-abr-blick{gap:var(--sp-1)}
+ /* La bande de cloture passe en colonne : chaque ecart sur sa ligne,
+    sans defilement horizontal. */
+ .ze-ungesehen{flex-direction:column;align-items:flex-start}
+ .ze-ungesehen-liste li{flex-direction:column;gap:2px}
+}
+/* ---- fin ANKER-E4-ABRECHNUNG ---- */
+/* ============================================================
+   == ANKER-E1-WIRTSCHAFT == L ECRAN WIRTSCHAFT (30.09.2026)
+   Update 9 du concept de professionnalisation du 28.09, Wortlaut 219,
+   clause 228 (rendu premium et responsive) et charte 4B.
+
+   CE QUE CE BLOC NE FAIT PAS. Il n ecrit pas une seule couleur en dur :
+   les quatre etats de montant, les trois niveaux d Erloes et les trois
+   verdicts citent les jetons de statut de P0 (--st-ok, --st-warn,
+   --st-gefahr, --st-info, --st-neutral et leurs aplats), qui portent
+   deja leurs deux themes. Il n ajoute aucun !important : le plafond de
+   105 ne monte pas. Il ne repose aucune propriete des rondes responsive.
+
+   LA REGLE DE LECTURE DE CET ECRAN. Ce qui est MESURE se lit en chiffres
+   tabulaires, sombre et aligne a droite ; ce qui est OUVERT (inconnu, non
+   affecte, facture en attente) se lit en encre attenuee et en italique.
+   L oeil doit distinguer les deux AVANT de lire le mot : c est la moitie
+   visuelle de la regle du moteur, et c est pour cela que la classe
+   .wis-offen existe.
+
+   Garde : src/modules/statistik/__tests__/e1-der-schirm-wirtschaft.test.jsx
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =========================================================== */
+.wis{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* -- L EN-TETE COLLANT. Le choix du chantier, la completude et le verdict
+      restent sous les yeux pendant qu on descend dans les preuves : c est
+      la seule facon de ne pas lire un chiffre en ayant oublie combien du
+      tableau est ferme. -- */
+.wis-kopf{position:sticky;top:0;z-index:3;display:flex;flex-direction:column;
+ gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--flaeche-hoch);border:1px solid var(--linie);box-shadow:var(--sh-2)}
+.wis-kopf-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3)}
+.wis-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-wahl{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 240px;min-width:0}
+.wis-wahl-w{font-size:var(--t-klein);color:var(--tx-muted);white-space:nowrap}
+.wis-wahl .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+
+/* -- LA COMPLETUDE, AVANT TOUT MOT DE DEFICIT. Trois tons, trois jetons.
+      Une lacune BLOQUANTE porte son signe : elle est la raison pour
+      laquelle le verdict d a cote dit vermutet et non bestaetigt. -- */
+.wis-voll{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--st-neutral);background:var(--st-neutral-fl)}
+.wis-voll-zahl{font-size:var(--t-kopf);font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.wis-voll-wort{font-size:var(--t-klein);font-weight:var(--fw-text)}
+.wis-voll-vollstaendig{border-left-color:var(--st-ok);background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-voll-teilweise{border-left-color:var(--st-warn);background:var(--st-warn-fl);color:var(--st-warn)}
+.wis-voll-unzureichend{border-left-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wis-luecken{flex:1 1 100%;margin:var(--sp-1) 0 0;padding:0;list-style:none;
+ display:flex;flex-direction:column;gap:2px;font-size:var(--t-klein)}
+.wis-luecken li{color:var(--tx-body)}
+.wis-luecken .wis-sperrt{font-weight:var(--fw-stark)}
+
+/* -- LE VERDICT. Quatre mots, quatre tons, et jamais un score nu. -- */
+.wis-urteil{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ font-size:var(--t-text);line-height:var(--lh-text);
+ border:1px solid var(--linie);background:var(--flaeche)}
+.wis-urteil b{margin-right:var(--sp-2)}
+.wis-rot{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wis-orange{border-color:var(--st-warn);background:var(--st-warn-fl);color:var(--st-warn)}
+.wis-gruen{border-color:var(--st-ok);background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-grau{border-color:var(--st-neutral);background:var(--st-neutral-fl);color:var(--st-neutral)}
+.wis-rot-t{color:var(--st-gefahr)}
+.wis-gruen-t{color:var(--st-ok)}
+
+.wis-h3{margin:0 0 var(--sp-2);font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-hinweis{margin:0 0 var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);line-height:var(--lh-lesen)}
+.wis-leer{padding:var(--sp-3);border-radius:var(--r-s);border:1px dashed var(--linie-stark);
+ color:var(--tx-muted);font-size:var(--t-klein);text-align:center}
+
+/* -- LES TROIS NIVEAUX D ERLOES. Trois cartes de meme poids : aucune n est
+      le vrai chiffre, et c est justement ce que l ecran doit dire. -- */
+.wis-stufen{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-stufe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche);
+ border:1px solid var(--linie);box-shadow:var(--sh-1);
+ transition:box-shadow var(--tr-fix),transform var(--tr-fix)}
+.wis-stufe:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.wis-stufe-eins{border-top:3px solid var(--akzent)}
+.wis-stufe-zwei{border-top:3px solid var(--st-ok)}
+.wis-stufe-drei{border-top:3px solid var(--st-info)}
+.wis-stufe-kopf{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wis-stufe-titel{font-size:var(--t-klein);color:var(--tx-muted);font-weight:var(--fw-text)}
+.wis-stufe-zahl{font-size:var(--t-titel);font-weight:var(--fw-zahl);color:var(--tinte);
+ font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wis-schaetzung{font-size:var(--t-klein);color:var(--st-info)}
+.wis-vorbehalt{font-size:var(--t-klein);color:var(--st-warn);
+ padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);background:var(--st-warn-fl)}
+
+/* -- LA DESCENTE PAR IDENTIFIANTS. Le triangle ouvre les actes source. Un
+      acte SANS identifiant se montre attenue : il ne se clique pas, et on
+      ne fabrique pas un lien mort pour faire joli. -- */
+.wis-mehr{align-self:flex-start;min-height:var(--tap);padding:0 var(--sp-2);
+ border:1px solid var(--linie);border-radius:var(--r-knopf);background:transparent;
+ color:var(--tx-body);font-size:var(--t-klein);cursor:pointer;
+ transition:border-color var(--tr-fix),background var(--tr-fix)}
+.wis-mehr:hover{border-color:var(--akzent);background:var(--akzent-weich)}
+.wis-belege{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;
+ gap:var(--sp-1);font-size:var(--t-klein)}
+.wis-belege li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ padding:var(--sp-1) 0;border-top:1px solid var(--linie-weich);min-width:0}
+.wis-beleg-art{text-transform:uppercase;letter-spacing:.04em;font-size:var(--t-mikro);
+ color:var(--tx-muted)}
+.wis-beleg-id{font-family:var(--jf-mono);color:var(--tinte);
+ overflow-wrap:anywhere}
+.wis-beleg-label{flex:1 1 120px;color:var(--tx-body);min-width:0;overflow-wrap:break-word}
+.wis-ohne-id{opacity:.72;font-style:italic}
+.wis-formel{color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
+
+/* -- LE MONTANT QUI SAIT CE QU IL EST. Mesure : chiffres tabulaires,
+      encre pleine. Ouvert : encre attenuee et italique, pour que l oeil
+      distingue AVANT de lire le mot. -- */
+.wis-betrag{font-variant-numeric:tabular-nums;color:var(--tinte);white-space:nowrap}
+.wis-offen{color:var(--tx-muted);font-style:italic;white-space:normal}
+
+.wis-gegen{display:grid;gap:var(--sp-1) var(--sp-3);margin-top:var(--sp-3);
+ grid-template-columns:auto 1fr auto 1fr auto 1fr;align-items:baseline;
+ font-size:var(--t-text)}
+.wis-gegen span{color:var(--tx-muted);font-size:var(--t-klein)}
+.wis-gegen b{font-variant-numeric:tabular-nums;color:var(--tinte)}
+
+/* -- QUI PESE. Chaque ligne porte la NATURE de sa cause : une hypothese ne
+      se lit pas comme une certitude, et un contributeur deja couvert par un
+      levier plus grand reste visible, attenue, avec son motif. -- */
+.wis-rang{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-rang-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
+ border:1px solid var(--linie)}
+.wis-stumm{opacity:.68}
+.wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
+.wis-rang-b{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tinte)}
+.wis-rang-h{flex:1 1 100%;font-size:var(--t-klein);color:var(--tx-muted)}
+.wis-art{padding:2px var(--sp-2);border-radius:var(--r-voll);font-size:var(--t-mikro);
+ font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.wis-art-bestaetigt{background:var(--st-ok-fl);color:var(--st-ok)}
+.wis-art-hypothese{background:var(--st-info-fl);color:var(--st-info)}
+.wis-art-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ grid-column:1 / -1}
+.wis-ungedeckt{margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+
+.wis-nenner{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-3)}
+.wis-chip{min-height:var(--tap)}
+.wis-vergleich{display:grid;gap:var(--sp-2);
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.wis-vergleich>div{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2);
+ border-radius:var(--r-s);background:var(--flaeche-tief)}
+.wis-vergleich span{font-size:var(--t-klein);color:var(--tx-muted)}
+.wis-vergleich b{font-size:var(--t-kopf);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.wis-vergleich .wis-formel{grid-column:1 / -1;margin:0;font-size:var(--t-klein)}
+
+/* -- LE TABLEAU DES SERIES. Sur telephone il defile DANS son cadre, jamais
+      la page : un defilement horizontal de page casse la lecture de tout
+      l ecran (clause 228). -- */
+.wis-tabelle-halt{overflow-x:auto;-webkit-overflow-scrolling:touch;
+ border:1px solid var(--linie);border-radius:var(--r-s)}
+.wis-tabelle{width:100%;border-collapse:collapse;font-size:var(--t-klein)}
+.wis-tabelle th,.wis-tabelle td{padding:var(--sp-2);text-align:left;
+ border-bottom:1px solid var(--linie-weich);white-space:nowrap}
+.wis-tabelle th{position:sticky;top:0;background:var(--flaeche-hoch);color:var(--tx-muted);
+ font-weight:var(--fw-text)}
+.wis-tabelle .num{text-align:right;font-variant-numeric:tabular-nums}
+.wis-tabelle tbody tr:hover{background:var(--flaeche-tief)}
+
+/* -- LE SIMULATEUR. Trois groupes nommes, et la phrase du contrat au-dessus :
+      rien n est comptabilise. Les champs gardent leur texte pendant la
+      frappe (clause 249) ; le calcul ne part qu au bouton. -- */
+.wis-sim{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-sim-g{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;margin:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche)}
+.wis-sim-g legend{padding:0 var(--sp-2);font-size:var(--t-klein);
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.wis-sim-g .inp{min-height:var(--tap)}
+.wis-sim-out{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--st-info-fl);border:1px solid var(--st-info);
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-sim-out>div{display:flex;justify-content:space-between;gap:var(--sp-3)}
+.wis-sim-out b{font-variant-numeric:tabular-nums}
+
+/* -- LES BEFUNDE. Le formulaire d abord, la liste ensuite ; la barre d action
+      colle en bas sur telephone, parce que le pouce y est deja. -- */
+.wis-form{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.wis-breit{grid-column:1 / -1}
+.wis-form .inp,.wis-form .datum-feld input{min-height:var(--tap);width:100%}
+.wis-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.wis-knopf{min-height:var(--tap)}
+.wis-befunde{margin:var(--sp-3) 0 0;padding:0;list-style:none;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.wis-befund{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche);
+ border:1px solid var(--linie);border-left:3px solid var(--st-neutral)}
+.wis-b-offen{border-left-color:var(--st-warn)}
+.wis-b-in_arbeit{border-left-color:var(--st-info)}
+.wis-b-abgeschlossen{border-left-color:var(--st-ok)}
+.wis-b-zurueckgenommen{border-left-color:var(--st-neutral);opacity:.7}
+.wis-befund-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.wis-befund-kopf b{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
+.wis-befund-st{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.04em;
+ color:var(--tx-muted)}
+.wis-befund-zeile{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);
+ font-size:var(--t-klein);color:var(--tx-body)}
+.wis-wirkung{padding:var(--sp-2);border-radius:var(--r-s);background:var(--st-ok-fl);
+ color:var(--st-ok);font-size:var(--t-klein)}
+.wis-befund-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.wis-nachher{max-width:180px;min-height:var(--tap)}
+
+/* -- LE TELEPHONE A LE DERNIER MOT (clause 228) : une colonne, une gouttiere
+      de 16 px, la barre d action en bas dans la zone sure, et aucune cible
+      sous 44 px. -- */
+@media(max-width:430px){
+ .wis{gap:var(--sp-2);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+ .wis-kopf{padding:var(--sp-2);border-radius:var(--r-s)}
+ .wis-kopf-zeile{gap:var(--sp-2)}
+ .wis-titel{font-size:var(--t-kopf)}
+ .wis-wahl{flex:1 1 100%}
+ .wis-stufen,.wis-sim,.wis-form,.wis-vergleich{grid-template-columns:1fr}
+ .wis-gegen{grid-template-columns:auto 1fr}
+ .wis-aktionen{position:sticky;bottom:0;z-index:2;flex-direction:column;
+  padding:var(--sp-2) 0 calc(var(--sp-2) + var(--sicher-unten));
+  background:var(--grund);border-top:1px solid var(--linie)}
+ .wis-aktionen>button,.wis-befund-akt>button{width:100%}
+ .wis-nachher{max-width:none;width:100%}
+ .wis-tabelle th,.wis-tabelle td{padding:var(--sp-1) var(--sp-2)}
+}
+@media(prefers-reduced-motion:reduce){
+ .wis-stufe,.wis-mehr{transition:none}
+ .wis-stufe:hover{transform:none}
+}
+/* ---- fin ANKER-E1-WIRTSCHAFT ---- */
+
+/* ============================================================
+   == ANKER-E2-KONDITIONEN == LE PRIX DE L HEURE, AVEC SA DATE
+   30.09.2026 — phase E, mission E2, update 10 du concept, Wortlaut 219 ;
+   clause 228 (rendu premium) et charte 4B, posees sur les jetons de P0.
+
+   CE QUE CET ECRAN MONTRE, et pourquoi il a besoin de ses propres regles :
+   une serie de versions datees d un meme nombre. Trois choses doivent se
+   lire d un coup d oeil, et aucune classe de la maison ne les portait
+   ensemble : le montant (chiffres tabulaires, aligne a droite), la plage
+   de validite (une date, puis bis, puis une date ou bis heute), et l etat
+   de la version (sa pastille, jamais la couleur d un bouton).
+
+   CE QUE CE BLOC NE FAIT PAS. Il ne declare aucune couleur en dur : tout
+   cite les jetons de role de P0 (--flaeche, --tinte, --linie, --linie-weich,
+   --akzent, --st-warn, --tx-muted) et les pastilles restent .wchip, deja
+   posees et deja prouvees dans les deux themes. Aucun !important n est
+   ajoute ; le plafond de 105 ne monte pas. Aucune regle posee plus haut
+   n est reecrite : .card, .inp, .btn-prim, .btn-ghost, .btn-danger et
+   .wchip gardent ce qu elles ont.
+
+   LE TELEPHONE A LE DERNIER MOT. Sous 430 px : une seule colonne, l en tete
+   colle, les actions passent en bas et prennent toute la largeur, chaque
+   cible garde ses 44 px, et la ligne d une version se replie au lieu de
+   pousser une barre de defilement horizontale.
+
+   Garde : src/modules/lohn/__tests__/e2-konditionen-schirm-charte.test.js
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.kge{display:flex;flex-direction:column;gap:var(--sp-4)}
+.kge-kopf{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;
+ align-items:flex-end;justify-content:space-between;gap:var(--sp-3);
+ padding:var(--sp-3) 0;background:var(--grund);
+ border-bottom:1px solid var(--linie-weich)}
+.kge-kopf-text{min-width:0}
+.kge-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
+.kge-unter{margin:2px 0 0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese)}
+.kge-stichtag{display:flex;flex-direction:column;gap:4px;min-width:200px}
+.kge-stichtag>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.3px;color:var(--tx-muted)}
+.kge-leer,.kge-warn{margin:0;padding:var(--sp-3);border-radius:var(--r-m);
+ font-size:var(--t-klein);border:1px solid var(--linie-weich);
+ background:var(--flaeche-tief);color:var(--tx-muted)}
+.kge-warn{border-color:var(--st-warn);color:var(--tinte)}
+.kge-neu{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4)}
+.kge-gitter{display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fit,minmax(var(--spalte-min),1fr))}
+.kge-feld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.kge-feld>span{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ text-transform:uppercase;letter-spacing:.3px;color:var(--tx-muted)}
+.kge-feld-breit{grid-column:1/-1}
+.kge-probe{margin:0;padding:var(--sp-3);border-radius:var(--r-m);
+ border:1px solid var(--linie-weich);background:var(--flaeche-tief);
+ font-size:var(--t-text);color:var(--tinte)}
+.kge-quelle{color:var(--tx-muted);font-size:var(--t-klein)}
+.kge-aktionen{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end}
+.kge-aktionen>button{min-height:var(--tap)}
+.kge-serien{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.kge-serie{padding:0;overflow:hidden}
+.kge-serie-kopf{display:flex;align-items:center;justify-content:space-between;
+ gap:var(--sp-3);width:100%;min-height:var(--tap);padding:var(--sp-3) var(--sp-4);
+ background:transparent;border:none;color:var(--tinte);font-family:inherit;
+ font-size:var(--t-text);font-weight:var(--fw-text);text-align:left;cursor:pointer;
+ transition:background var(--tr-fix)}
+.kge-serie-kopf:hover{background:var(--flaeche-tief)}
+.kge-serie-titel{min-width:0;overflow-wrap:break-word}
+.kge-serie-zahl{flex:none;min-width:26px;padding:2px 8px;border-radius:var(--r-voll);
+ background:var(--akzent-weich);color:var(--akzent-tx);
+ font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;text-align:center}
+.kge-verlauf{list-style:none;margin:0;padding:0 var(--sp-4) var(--sp-3);
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.kge-version{display:grid;align-items:center;gap:var(--sp-2);
+ grid-template-columns:auto auto 1fr auto auto;
+ padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+.kge-betrag{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+.kge-spanne{font-size:var(--t-klein);color:var(--tinte);white-space:nowrap}
+.kge-notiz{min-width:0;font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
+.kge-zurueck{min-height:var(--tap)}
+.kge-ruecknahme{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);
+ border-color:var(--st-gefahr)}
+@media(max-width:430px){
+ .kge-kopf{align-items:stretch;flex-direction:column}
+ .kge-stichtag{min-width:0}
+ .kge-gitter{grid-template-columns:1fr}
+ .kge-version{grid-template-columns:1fr;gap:4px}
+ .kge-spanne{white-space:normal}
+ .kge-aktionen{justify-content:stretch}
+ .kge-aktionen>button,.kge-zurueck{width:100%}
+}
+/* ---- fin ANKER-E2-KONDITIONEN ---- */
+/* ===================================================================
+   == ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG == L ECRAN QUI MONTRE LE CALCUL
+   30.09.2026 . F2, update 13 du concept (Wortlaut 219), clause 224 pour
+   les parametres, clause 228 pour le rendu.
+
+   CE QUE CET ECRAN DOIT FAIRE LIRE, ET QUI COMMANDE SA FORME :
+     1. UN FAIT, SA FORMULE ET SA SOURCE, dans cet ordre. Le chiffre est
+        en chiffres tabulaires, la formule juste dessous en petit, la
+        qualite de source en micro. Trois rangs de taille, jamais plus.
+     2. UN INCONNU RESTE UN INCONNU. « prüfen », « Regel fehlt »,
+        « unbekannt » se posent a la place du chiffre, sur la meme ligne
+        et avec la meme place : rien ne bouge quand la valeur arrive.
+     3. L ETAT SE LIT DANS SA PASTILLE (charte 4B.6). Le bouton qui pose
+        la decision reste le bouton de la maison ; il ne prend pas la
+        couleur du verdict.
+     4. AU TELEPHONE, UNE COLONNE. Les faits passent l un sous l autre,
+        les six champs de l offre aussi, les gestes prennent la largeur
+        et font 44 px. Aucun defilement horizontal.
+
+   Aucune couleur en dur, aucun !important, aucun degrade : jetons de P0
+   seulement, et le theme sombre suit ses jetons sans une regle de plus.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.uke{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+/* L en-tete colle : un dossier long garde son titre et sa phrase. */
+.uke-kopf{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:var(--sp-1);
+ background:var(--flaeche-tief);border:1px solid var(--linie);border-radius:var(--r-m);
+ padding:var(--sp-3);padding-top:calc(var(--sp-3) + var(--sicher-oben))}
+.uke-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ color:var(--tinte)}
+
+/* -- LES PARAMETRES DE LA CLAUSE 224. Chaque chiffre porte sa marque ;
+      un seul geste les ouvre, et il fait 44 px. -- */
+.uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
+ align-self:flex-start}
+.uke-param-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.uke-param-liste>li{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ padding:var(--sp-2) var(--sp-3)}
+.uke-param-name{font-weight:var(--fw-stark);color:var(--tx-body);min-width:14ch}
+.uke-param-wert{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+
+/* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
+.uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.uke-fall{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.uke-fall-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.uke-fall-wer{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte);min-width:0;
+ overflow-wrap:break-word}
+.uke-fall-wo{font-size:var(--t-klein);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
+
+/* -- LES SIX FAITS. Deux colonnes sur ordinateur, une au telephone. Le
+      libelle au-dessus de sa valeur : une etiquette a gauche coupe la
+      formule en deux sur un ecran etroit. -- */
+.uke-fakten{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:var(--sp-3);margin:0;min-width:0}
+.uke-fakten>div{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+.uke-fakten dt{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-fakten dd{margin:0;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ color:var(--tinte);overflow-wrap:break-word}
+.uke-fakten dd .num{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);
+ font-size:var(--t-kopf)}
+/* La formule se lit, elle ne se survole pas : elle est SOUS le chiffre. */
+.uke-formel{font-size:var(--t-klein);color:var(--tx-body);font-family:var(--jf-mono);
+ overflow-wrap:anywhere}
+.uke-quelle{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--akzent-tx)}
+.uke-messen{min-height:var(--tap);align-self:flex-start}
+/* Dans une carte de fait, l aide n a pas besoin de son propre fond : elle
+   en a deja un. On lui retire le sien plutot que d empiler deux surfaces. */
+.uke-fakten dd .hint,.uke-suche .hint,.uke-fest .hint{background:transparent;padding:0;margin-top:0}
+
+/* -- LA RECHERCHE EXTERNE : destination et dates, jamais un domicile. -- */
+.uke-suche{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+.uke-suche>.btn-ghost{min-height:var(--tap)}
+.uke-wert{min-width:0;overflow-wrap:break-word;color:var(--tinte)}
+
+/* -- L OFFRE : six champs patients (clause 249). -- */
+.uke-angebot{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:var(--sp-3);min-width:0}
+.uke-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.uke-feld>span{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+.uke-feld .inp{min-height:var(--tap)}
+.uke-feld .gf{min-width:0}
+
+/* -- CE QUI EST DEJA DECIDE, et son chemin de retour. -- */
+.uke-fest{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ background:var(--flaeche-tief);border-radius:var(--r-s);padding:var(--sp-3)}
+
+/* -- LES GESTES, EN BAS, AU POUCE. -- */
+.uke-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.uke-wahl{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.uke-wahl>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3)}
+.uke-akt>.btn-prim{width:auto;min-height:var(--tap);padding-left:var(--sp-5);padding-right:var(--sp-5)}
+.uke-akt>.btn-danger,.uke-zuordnen{min-height:var(--tap)}
+.uke-feld>select.inp{min-height:var(--tap)}
+.uke-fehler{background:var(--st-gefahr-fl);color:var(--st-gefahr);border-radius:var(--r-s);
+ padding:var(--sp-3);font-size:var(--t-klein);font-weight:var(--fw-stark);overflow-wrap:break-word}
+
+@media(max-width:430px){
+ .uke-kopf{padding:var(--sp-2);padding-top:calc(var(--sp-2) + var(--sicher-oben))}
+ .uke-fakten,.uke-angebot{grid-template-columns:1fr}
+ .uke-param-auf{width:100%;justify-content:center}
+ .uke-param-name{min-width:100%}
+ .uke-suche>.btn-ghost{width:100%;justify-content:center}
+ .uke-wahl{width:100%}
+ .uke-wahl>.chip-pick{width:100%;justify-content:flex-start}
+ .uke-akt>.btn-prim,.uke-akt>.btn-danger,.uke-zuordnen{width:100%}
+}
+/* ---- fin ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG ---- */
+/* ============================================================
+   == ANKER-269-TANKGELD-ODER-UNTERKUNFT == LE CONTROLE AVANT L UEBERWEISUNG
+   30.09.2026 . Wortlaut 269, le message de la Chefin sur le Tankgeld.
+   Un encadre sur la carte de Freigabe : le Tank de la semaine, la route
+   tous les jours contre une Unterkunft plus un aller et un retour, le
+   prix de bascule, le repos. Il signale, il ne refuse rien : la couleur
+   dit l urgence, le bouton reste celui de la maison.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   =================================================================== */
+.kf-uk-pruef{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);border:1px solid var(--st-warn);
+ background:var(--st-warn-fl);color:var(--tinte);min-width:0}
+.kf-uk-pruef.hoch{border-color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.kf-uk-pruef-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:var(--t-klein)}
+.kf-uk-pruef-l{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.kf-uk-wahl{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;padding:var(--sp-2);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);min-width:0}
+.kf-uk-wahl>.chk{min-height:var(--tap);font-size:var(--t-klein)}
+/* La liste « Unterkunft-Bedarf prüfen » (concept du 30.09, paragraphe 3) :
+   filtres par orientation, candidat saisi a la main, motif, fiche de
+   recherche, etapes jusqu a la reservation. */
+.uke-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.uke-filter>.chip-pick{min-height:var(--tap)}
+.uke-neu{border:1px solid var(--linie-weich);border-radius:var(--r-s);padding:var(--sp-2);min-width:0}
+.uke-neu>summary{cursor:pointer;min-height:var(--tap);list-style:none}
+/* 01.10.2026 — LE DEPLIANT DE LA FICHE DE RECHERCHE, A LA TAILLE DU POUCE.
+   Mesure au navigateur a 390 px : 19 px de haut, contre 44 pour son frere
+   .uke-neu>summary juste au-dessus. Aucune sonde ne l avait vu : la loi du
+   pouce ne mesure que button, a[href], input, select, textarea et
+   [role=button] — un summary est une cible que le doigt touche et que
+   personne ne compte. Meme forme que le frere : la hauteur, pas l allure. */
+.uke-fiche-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center}
+.uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
+.uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
+.uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
+.uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;font-family:var(--jf-mono);
+ font-size:var(--t-mikro);background:var(--flaeche-tief);border-radius:var(--r-s);
+ padding:var(--sp-2);margin:var(--sp-1) 0}
+.uke-schritte{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
+/* Wortlaut 271 : les logements connus, le retour de fin de sejour, le bilan
+   prevu contre reel. */
+.uke-bilanz{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.uke-bekannt{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-ok);border-radius:var(--r-s);background:var(--st-ok-fl);min-width:0}
+.uke-bekannt-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ overflow-wrap:break-word}
+.uke-bekannt-z>.btn-ghost{min-height:var(--tap)}
+.uke-rueckblick{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* Wortlaut 273 : au-dessus de la limite de Wirtschaftlichkeit du dossier. */
+.uke-ueber{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+/* ---- fin ANKER-269-TANKGELD-ODER-UNTERKUNFT ---- */
+/* ============================================================
+   == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)
+
+   CE QU IL REMPLACE : la datalist native k2-manames et ses deux soeurs
+   (k2-kunden, k2-matnames). Une datalist n est pas stylable, ne s ouvre
+   pas au doigt, et ne filtre que par prefixe de la chaine entiere.
+
+   CE BLOC N ECRIT AUCUNE COULEUR. Tout vient des jetons de role de P0 :
+   il suit donc le theme sombre et l impression sans qu une seule regle
+   sombre soit ecrite ici. Aucun !important : le plafond de 105 ne monte
+   pas d un cran.
+
+   LA LISTE EST POSEE EN JS, PAS EN CSS, et pour une raison mesuree :
+   .k2-teamwrap porte overflow-x:auto (l.558) et coupe donc les deux axes.
+   Le composant choisit entre absolute et fixed selon ce que ses ancetres
+   font vraiment (namenKern.js, lageArt) — le piege n301 / n438 dit
+   qu un transform sur un ancetre recadre un fixed. Les deux poses sont
+   stylees ci-dessous, et seules les coordonnees viennent du JS.
+
+   Garde : les bancs w3-* de src/modules/einsatzsteuerung/__tests__.
+   =================================================================== */
+.nwahl{position:relative;display:block}
+.nwahl-feld{position:relative;display:block}
+.nwahl-in{width:100%;box-sizing:border-box}
+.nwahl-in:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Un champ dont la saisie a ete refusee le DIT — liseré et anneau de
+   statut, jamais un simple silence. Le motif, lui, est ecrit en clair
+   dans .nwahl-refus ET dans le title du champ (clause 228, principe 5). */
+.nwahl.abgelehnt .nwahl-in{border-color:var(--st-gefahr)}
+.nwahl.abgelehnt .nwahl-in:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
+.nwahl-refus{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);
+ line-height:var(--lh-text);font-weight:var(--fw-stark);color:var(--st-gefahr);
+ overflow-wrap:break-word}
+
+/* LA LISTE NE SE PEINT QU UNE FOIS MESUREE, et sa pose d attente est
+   exactement celle de son ancre : left:0, width:100%. Une liste peinte
+   d avance a sa largeur naturelle, sur un champ pres du bord droit d un
+   telephone, EST un defilement horizontal de la page — le seul point de
+   la charte 4B que le sweep du 29.09 a trouve tenu partout (0 sur 741).
+   Le debordement vient de la MISE EN PAGE, pas de la peinture : c est
+   donc la largeur qui est bornee, et pas seulement la visibilite. */
+.nwahl-liste{position:absolute;top:100%;left:0;width:100%;max-width:100%;visibility:hidden;
+ z-index:60;margin:var(--sp-1) 0 0;padding:var(--sp-1);
+ list-style:none;background:var(--flaeche-hoch);
+ /* Le lisere s ecrit en TROIS proprietes et non en raccourci : le resolveur
+    de cascade hors ligne mesure des proprietes, et un raccourci lui cache
+    la couleur qu il doit prouver dans les deux themes. */
+ border-width:1px;border-style:solid;border-color:var(--linie-stark);
+ border-radius:var(--r-m);box-shadow:var(--sh-3);overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nwahl-liste.gemessen{visibility:visible;max-width:none}
+.nwahl-liste.nach-oben{top:auto;bottom:100%;margin:0 0 var(--sp-1)}
+.nwahl-liste.fest{top:auto;bottom:auto;margin:var(--sp-1) 0}
+
+.nwahl-zeile{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ box-sizing:border-box;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);cursor:pointer;
+ color:var(--tinte);font-size:var(--t-text);line-height:var(--lh-eng);font-weight:var(--fw-text);
+ transition:background var(--tr-fix),box-shadow var(--tr-fix)}
+.nwahl-zeile+.nwahl-zeile{margin-top:2px}
+/* Le survol et la fleche disent LA MEME chose : la ligne qu Entree prendra.
+   Deux marques differentes pour un seul fait rendraient deux verites. */
+.nwahl-zeile.markiert{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--akzent)}
+.nwahl-nam{flex:1 1 auto;min-width:0;font-weight:var(--fw-stark);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Le discriminant d un homonyme (la commune, ou un rang neutre). Il n est
+   PAS le nom : il se lit en petit, en or de TEXTE — jamais en --akzent,
+   qui ne rend que 2,73 sur ce fond (DESIGN-PREMIUM section 4). */
+.nwahl-zus{flex:0 0 auto;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--akzent-tx);background:var(--akzent-weich);
+ padding:2px var(--sp-1);border-radius:var(--r-voll);white-space:nowrap}
+.nwahl-chips{flex:0 0 auto;display:flex;align-items:center;gap:4px}
+.nwahl-leer{padding:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT — la media query est en fin de bloc.
+   Sous 430 px la liste prend la largeur (le composant la calcule), la
+   ligne monte a la cible du pouce, et le nom passe a la ligne au lieu de
+   se couper : sur un telephone, un nom tronque ne se survole pas. */
+@media (max-width:430px){
+ .nwahl-in{min-height:var(--tap)}
+ .nwahl-liste{padding:var(--sp-2);border-radius:var(--r-l)}
+ .nwahl-zeile{padding:var(--sp-2);gap:var(--sp-1);flex-wrap:wrap}
+ .nwahl-zeile+.nwahl-zeile{margin-top:var(--sp-1)}
+ .nwahl-nam{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;flex:1 1 100%}
+ .nwahl-refus{font-size:var(--t-klein)}
+}
+/* ---- fin ANKER-W3-NAMENSWAHL ---- */
+/* ============================================================
+   == ANKER-W4-ASSISTENT == LE PANNEAU DE LA PLANUNGSASSISTENZ
+   29.09.2026 — clauses 228 (rendu premium) et 241 ④ (l'assistant
+   explique, et propose selon le style).
+
+   BLOC NOMME. Il n'ecrit AUCUN jeton : P0 les tient, ce bloc les cite.
+   Aucune couleur en dur, aucune declaration marquee importante, aucun
+   degrade neuf, aucune ombre au-dela de --sh-3 — les quatre plafonds de
+   la charte 4B restent ou ils sont. (Le mot du troisieme plafond ne
+   s'ecrit meme pas ici : le banc de W4 balaie le bloc entier, commentaires
+   compris, et un plafond qu'on nomme dans sa propre preuve n'est plus une
+   preuve.)
+
+   CE QU IL TIENT, SECTION 4C.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT (il cite
+      .schirm-kopf, qui passe deja en colonne), pied d'actions EN BAS et
+      pleine largeur par .aktionen-unten, cibles de 44 px (--tap) sur
+      chaque geste, aucun defilement horizontal (les noms et les motifs
+      cassent), zones sures par --sicher-*.
+    · Ordinateur : largeur de lecture bornee par --lese sur les phrases,
+      colonnes alignees pour que deux candidats se comparent LIGNE A
+      LIGNE (c'est tout l'objet d'une explication), survol court,
+      focus visible partout.
+
+   LA LIGNE D EXPLICATION EST UNE GRILLE, PAS UNE SUITE DE BOITES. Quatre
+   colonnes fixes — signe, critere, valeur, points — pour qu'un oeil
+   descende la colonne des points sans la chercher. Sous 620 px elle se
+   replie sur deux lignes : la valeur et les points restent COTE A COTE,
+   parce que c'est leur couple qui se lit.
+
+   UN TERME QUI NE PESE PAS garde sa ligne, en --tx-muted : le retirer
+   rendrait le total inexplicable (U2.1 F5).
+   =================================================================== */
+.w4a{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.w4a-kopf{background:var(--flaeche);gap:var(--sp-3)}
+.w4a-kopf-t{min-width:0;flex:1 1 auto}
+.w4a-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.w4a-sub{margin-top:2px;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+/* La ligne du style porte depuis la clause 250 (6) le NOM du planificateur :
+   un nom composé ne sort donc plus de la colonne au téléphone. */
+.w4a-stil{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx);
+ overflow-wrap:break-word;min-width:0}
+.w4a-x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:none;border:1px solid var(--linie);border-radius:var(--r-knopf);
+ color:var(--tx-muted);font-size:var(--t-kopf);cursor:pointer;
+ transition:border-color var(--tr-fix),color var(--tr-fix)}
+.w4a-x:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.w4a-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* Les deux emplacements que le panneau ouvre a son appelant : la bande de
+   faits du jour, et le reglage du bareme. Ils portent la densite de la
+   maison et rien d autre — leur contenu est celui de l appelant. */
+.w4a-fakten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.w4a-barem{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
+.w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
+.w4a-filter .chip-pick{min-height:var(--tap)}
+.w4a-seg{margin-bottom:0}
+
+.w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* ---- LES CARTES DE PROPOSITION ---- */
+.w4a-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.w4a-karte:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2)}
+.w4a-warnung{border-left:3px solid var(--st-warn)}
+.w4a-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-karte-t{font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ overflow-wrap:break-word}
+.w4a-karte-namen{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.w4a-karte-e{margin:0;max-width:var(--lese);font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-lesen);overflow-wrap:break-word}
+.w4a-karte-basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);min-width:0}
+.w4a-karte-basis .k{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ color:var(--tx-muted)}
+.w4a-karte-basis .v{font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.w4a-karte-basis .r{color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.w4a-karte-refus{margin-top:0}
+.w4a-karte-akt{margin-top:var(--sp-2);padding-top:var(--sp-2);justify-content:flex-start}
+.w4a-karte-akt .btn-prim{width:auto;padding:10px 18px;font-size:var(--t-text);min-height:var(--tap)}
+.w4a-karte-akt .btn-ghost{min-height:var(--tap)}
+
+/* ---- LES CANDIDATS ---- */
+.w4a-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.w4a-gruppe-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.w4a-hinweis{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.w4a-kandidat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.w4a-kandidat:last-child{border-bottom:none}
+.w4a-kandidat-gesperrt{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.w4a-kandidat-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.w4a-kandidat-m{font-size:var(--t-klein);color:var(--st-gefahr);line-height:var(--lh-text);
+ overflow-wrap:break-word}
+.w4a-warum{margin-left:auto;min-height:var(--tap)}
+.w4a-einplanen{width:auto;padding:9px 16px;font-size:var(--t-klein);min-height:var(--tap)}
+
+/* ---- L EXPLICATION : QUATRE COLONNES, ALIGNEES ---- */
+.w4a-gruende{display:flex;flex-direction:column;gap:2px;
+ padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--akzent);
+ background:var(--flaeche-tief);border-radius:var(--r-s);min-width:0}
+.w4a-gruende-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);margin-bottom:var(--sp-1)}
+.w4a-gruende-kopf .num{margin-left:auto;font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.w4a-grund{display:grid;grid-template-columns:auto minmax(0,1fr) auto 4.5em;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);
+ line-height:var(--lh-text);min-width:0;padding:2px 0}
+.w4a-grund .wchip{justify-self:start}
+.w4a-grund-t{min-width:0;overflow-wrap:break-word}
+.w4a-grund-w{color:var(--tx-muted);text-align:right;font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+.w4a-grund-p{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-grund-m{grid-column:2 / -1;font-style:normal;font-size:var(--t-mikro);
+ color:var(--tx-muted);overflow-wrap:break-word}
+.w4a-inert{color:var(--tx-muted)}
+
+/* ---- LA SECTION « WARUM » ---- */
+.w4a-warum-kopf{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ color:var(--tx-muted);line-height:var(--lh-lesen)}
+.w4a-warum-z{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);padding:var(--sp-1) 0;
+ border-bottom:1px solid var(--linie-weich);min-width:0}
+.w4a-warum-z:last-child{border-bottom:none}
+.w4a-warum-t{min-width:0;overflow-wrap:break-word}
+.w4a-warum-a{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-warum-g{text-align:right;color:var(--tx-muted);font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+
+/* Le chiffre de ce panneau s aligne en chiffres tabulaires meme hors
+   tableau : .tbl td.num ne vaut que dans une cellule. */
+.w4a .num{font-variant-numeric:tabular-nums}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:620px){
+ /* La ligne d explication se replie : le critere sur sa ligne, la valeur
+    et les points ENSEMBLE sur la suivante — c est leur couple qui se lit. */
+ .w4a-grund{grid-template-columns:auto minmax(0,1fr) auto}
+ .w4a-grund-w{grid-column:2}
+ .w4a-grund-p{grid-column:3}
+}
+@media(max-width:430px){
+ .w4a{gap:var(--sp-2);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ /* Le panneau MESURE lui-meme la fenetre (fensterBreite) et se marque.
+    La marque n est pas decorative : au telephone le panneau prend toute la
+    largeur et perd ses bords lateraux, comme .sd-telefon le fait deja pour
+    le Schicht-Detail. Une classe citee par un ecran et declaree nulle part
+    n obtient rien, sans erreur et sans trace (DESIGN-PREMIUM section 9) —
+    celle-ci a une regle.
+    (Rappel propre a ce fichier : aucun accent grave dans un commentaire,
+    il refermerait le literal.) */
+ .w4a-telefon{width:100%;max-width:100%;border-radius:0;
+  border-left:none;border-right:none;padding:var(--sp-3);box-shadow:none}
+ /* UNE colonne, partout, et rien ne depasse en largeur. */
+ .w4a-karte-kopf,.w4a-kandidat-kopf{flex-direction:column;align-items:flex-start}
+ .w4a-kandidat-gesperrt{flex-direction:column;align-items:flex-start}
+ .w4a-warum{margin-left:0;width:100%;justify-content:center}
+ .w4a-einplanen{width:100%;justify-content:center}
+ .w4a-karte-akt{flex-direction:column;align-items:stretch}
+ .w4a-karte-akt .btn-prim,.w4a-karte-akt .btn-ghost{width:100%;justify-content:center}
+ .w4a-filter .chip-pick{flex:1 1 auto;justify-content:center}
+ /* La section « Warum » perd sa troisieme colonne : la part suffit au
+    pouce, le poids par unite reste lisible dessous. */
+ .w4a-warum-z{grid-template-columns:minmax(0,1fr) auto}
+ .w4a-warum-g{grid-column:1 / -1;text-align:left}
+}
+/* ---- fin ANKER-W4-ASSISTENT ---- */
+
+
+/* ===================================================================
+   == ANKER-W7-FUNKTIONSLISTE == LA LISTE DE TOUS LES MITARBEITER,
+   CLASSES PAR FONCTION (Wortlaut 259, rendu 228)
+
+   CE QU ELLE MONTRE : une ligne par personne, les fonctions confirmees
+   en pastilles, les propositions du systeme avec LEUR SOURCE ET LEUR
+   PREUVE, et un bouton par proposition. Le compte du manque est en
+   tete, colle (schirm-kopf), pour qu il ne defile pas hors de vue.
+
+   CE BLOC N ECRIT AUCUNE COULEUR. Tout vient des jetons de role de P0 :
+   il suit donc le theme sombre et l impression sans qu une seule regle
+   sombre soit ecrite ici. Aucun !important : le plafond de 105 ne monte
+   pas d un cran.
+
+   LE TELEPHONE : sous 430 px la ligne passe en UNE colonne, la preuve
+   se met sous la pastille au lieu de pousser le bouton hors de l ecran,
+   et le bouton prend toute la largeur a la cible du pouce. Rien ne
+   deborde en largeur — ni la liste, ni un nom long, ni une preuve qui
+   cite un intitule de Schein.
+
+   Gardes : les bancs w7-* de src/lib/__tests__ et de
+   src/modules/verwaltung/__tests__.
+   =================================================================== */
+.fnl{display:block;min-width:0}
+.fnl-kopf{gap:var(--sp-3);flex-wrap:wrap}
+.fnl-kopf-text{flex:1 1 320px;min-width:0}
+/* La raison d etre de l ecran. Elle se LIT : largeur de lecture bornee,
+   interligne de lecture, encre sourde — ce n est pas un titre. */
+.fnl-wozu{margin:var(--sp-1) 0 0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.fnl-zahlen{flex:0 0 auto;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+/* Ce qu on n a PAS lu se dit, et se lit comme une reserve, pas comme une
+   faute : surface d information, jamais de danger. */
+.fnl-unbekannt{margin:var(--sp-2) 0 0;padding:var(--sp-2);border-radius:var(--r-m);
+ background:var(--st-info-fl);color:var(--st-info);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+.fnl-filter{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ margin:var(--sp-3) 0}
+.fnl-feld{flex:1 1 220px;min-width:0;margin-bottom:0}
+.fnl-breit{flex:1 1 100%}
+.fnl-schalter{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-body);cursor:pointer}
+.fnl-schalter input{width:18px;height:18px}
+
+.fnl-refus{margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);line-height:var(--lh-text);
+ overflow-wrap:break-word}
+
+.fnl-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.fnl-zeile{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* Celui qui n est pas classe porte un filet ambre A GAUCHE. Le statut se
+   lit dans sa pastille (charte 4B point 6) ; ce filet ne fait que rendre
+   la ligne reperable dans une liste de quatre-vingt-six. */
+.fnl-zeile.fnl-offen{border-left-width:3px;border-left-color:var(--st-warn)}
+.fnl-kopfzeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.fnl-name{flex:1 1 200px;min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ color:var(--tinte);overflow-wrap:break-word}
+.fnl-chips{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;min-width:0}
+.fnl-quelle{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+.fnl-vorschlaege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.fnl-titel{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted)}
+/* UNE PROPOSITION, SA PREUVE, SON BOUTON. La preuve prend la place qui
+   reste et se replie ; le bouton ne se comprime jamais sous sa cible. */
+.fnl-vorschlag{display:flex;align-items:flex-start;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.fnl-beleg{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:2px;
+ font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-body);
+ overflow-wrap:break-word}
+.fnl-beleg-text{color:var(--tx-muted)}
+.fnl-beleg-mehr{font-size:var(--t-mikro);color:var(--tx-muted)}
+.fnl-uebernehmen{flex:0 0 auto;min-height:var(--tap)}
+.fnl-nichts{margin:0;font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-muted);
+ overflow-wrap:break-word}
+.fnl-leer{margin:0;padding:var(--sp-3);font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* LE CHEMIN DE RETOUR. Il ne s ouvre que si on le demande, et son bouton
+   reste mort tant que le motif est vide (le title dit pourquoi). */
+.fnl-rueckweg-auf{align-self:flex-start;min-height:var(--tap);padding:0;
+ background:none;border:none;cursor:pointer;
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--st-gefahr);
+ text-decoration:underline;text-underline-offset:3px}
+.fnl-rueckweg{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+
+.fnl-aus{margin-top:var(--sp-4);padding:var(--sp-3);border-radius:var(--r-m);
+ background:var(--flaeche-tief);color:var(--tinte)}
+.fnl-aus>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.fnl-zeile-aus{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--sp-2);
+ padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+
+/* LA MARQUE DE LA CELLULE DU PLAN (Wortlaut 372 et 259). Celui qui ne
+   tient pas la fonction de la ligne descend en bas de la liste et porte
+   ce mot — il n en est JAMAIS retire, et il reste cliquable. La marque
+   est donc SOURDE : encre eteinte, jamais un rouge de danger, parce que
+   ce n est pas une faute mais un renseignement. Elle vit dans le bloc W7
+   et non dans celui de W3 : c est W7 qui l a posee. */
+.nwahl-zeile.nwahl-fremd .nwahl-nam{color:var(--tx-muted);font-weight:var(--fw-text)}
+.nwahl-marke{flex:0 0 auto;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
+ font-weight:var(--fw-stark);color:var(--tx-muted);background:var(--flaeche-tief);
+ padding:2px var(--sp-1);border-radius:var(--r-voll);white-space:nowrap}
+/* Celui que PERSONNE n a encore classe se distingue de celui qui tient
+   d autres fonctions : le premier attend la FunktionsListe, le second la
+   planification. Deux gestes differents, donc deux surfaces. */
+.nwahl-marke[data-grund="nicht_eingeordnet"]{background:var(--st-warn-fl);color:var(--st-warn)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT — la media query est en fin de bloc. */
+@media (max-width:430px){
+ .nwahl-marke{white-space:normal;overflow-wrap:break-word;flex:1 1 100%}
+ .fnl-filter{flex-direction:column;align-items:stretch;gap:var(--sp-2)}
+ .fnl-feld{flex:1 1 100%}
+ .fnl-kopfzeile{flex-direction:column;align-items:flex-start;gap:var(--sp-1)}
+ .fnl-name{flex:1 1 100%;font-size:var(--t-text)}
+ .fnl-vorschlag{flex-direction:column;align-items:stretch;gap:var(--sp-1)}
+ .fnl-beleg{flex:1 1 100%}
+ .fnl-uebernehmen{width:100%;justify-content:center}
+ .fnl-rueckweg-auf{align-self:stretch;text-align:left}
+ .fnl-zeile-aus{flex-direction:column;align-items:flex-start}
+}
+/* ---- fin ANKER-W7-FUNKTIONSLISTE ---- */
 `;
