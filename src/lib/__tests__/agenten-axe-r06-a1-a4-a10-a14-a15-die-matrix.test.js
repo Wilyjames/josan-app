@@ -687,7 +687,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 01.10.2026 (fusions du jour) : quarante-sept, deux tiers = 31,33.
     // `dokument_archivieren` ne va qu a la Geschaeftsfuehrung et a
     // l Administrator : le troisieme reste a trente, la borne ne bouge pas.
-    expect(dritter).toBeLessThan(31);
+    // 02.10.2026 (fusion de S6) : quarante-huit, deux tiers = 32. `erfahrung`
+    // va au Teamleiter (« Le Teamleiter ecrit alors une lecon ») : le troisieme
+    // passe a trente et un, et la borne suit le don, comme toujours ici.
+    expect(dritter).toBeLessThan(32);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

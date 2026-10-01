@@ -7320,3 +7320,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    font MAINTENANT, sans attendre la bascule : le Planungsassistent (lots E à
    I), le Josan-Assistent (lots restants) et le concept SMART (la septième
    dimension, la mémoire d'expérience).]
+
+« Tranche les decision selon tn vorschlag »
+
+[→ (342) LES DEUX DÉCISIONS OUVERTES SE TRANCHENT SELON LA PROPOSITION DE LA
+   FENÊTRE 1. Reçu le 02.10.2026 vers 01h32. ① Planungsassistent, lot I : PAS
+   de tiroir depuis le bas au téléphone. Le panneau reste en haut, avant le
+   plan (clause 338) ; une proposition par carte et les gestes à taille de
+   pouce tiennent lieu du lot. ② Josan-Assistent, lot M : l'indicateur
+   « hilfreich » compte L'APPAREIL, et il le dit en toutes lettres ; aucun
+   magasin de maison n'est créé pour lui.]
+
+« Programm tt des maintrnant n attend pas.. »
+
+[→ suite de la clause 340, le 02.10.2026 vers 01h36 : TOUT se programme dès
+   maintenant, sans attendre la fin de la chaîne ni la bascule. Les lots
+   restants du Planungsassistent et du Josan-Assistent s'écrivent tout de
+   suite, répartis entre la fenêtre 1 et les fenêtres voisines.]
