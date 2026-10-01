@@ -58,7 +58,7 @@ describe("G1 ① le catalogue porte les dix-sept points de la lettre", () => {
 
   it("chaque point porte un libellé, un état déclaré et au moins une source connue", () => {
     for (const a of DB_ANFORDERUNGEN) {
-      expect(a.titel.length, `${a.code} a un libellé`).toBeGreaterThan(20);
+      expect(a.anforderung.length, `${a.code} a le texte de son exigence`).toBeGreaterThan(20);
       expect(Object.values(DB_STAND), `${a.code} a un état connu`).toContain(a.erklaert);
       expect(a.quellen.length, `${a.code} a une source`).toBeGreaterThan(0);
       for (const q of a.quellen) expect(istQuelle(q), `${a.code}: source ${q}`).toBe(true);

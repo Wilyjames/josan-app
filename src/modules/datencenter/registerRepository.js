@@ -124,7 +124,7 @@ async function vorschlagGlocke(z) {
       id: glockeId(z),
       titel: "Vorgeschlagener Zeiger wartet auf Bestätigung",
       text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}`,
-      ziel: { tab: "datencenter" },
+      ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Vorschlag nicht zugestellt", e); return null; }
 }
@@ -150,7 +150,7 @@ async function zeigerGlocke(z, { art, grund, von }) {
         ? "Zuordnung eines Dokuments wurde zurückgenommen"
         : "Zurückgenommene Zuordnung wurde wieder geöffnet",
       text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${grund ? " · " + grund : ""}`,
-      ziel: { tab: "datencenter" },
+      ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Zeiger-Glocke nicht zugestellt", e); return null; }
 }

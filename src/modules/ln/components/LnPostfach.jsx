@@ -52,6 +52,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate } from "../../../lib/dates.js";
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
@@ -428,12 +429,12 @@ export default function LnPostfach({
               </label>
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Leistungszeitraum von")}</span>
-                <input className="inp" type="date" value={zuVon} data-anker="ln-postfach.zu-von"
+                <DatumFeld className="inp" value={zuVon} data-anker="ln-postfach.zu-von"
                   onChange={(e) => setZuVon(e.target.value)} />
               </label>
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("bis")}</span>
-                <input className="inp" type="date" value={zuBis} data-anker="ln-postfach.zu-bis"
+                <DatumFeld className="inp" value={zuBis} data-anker="ln-postfach.zu-bis"
                   onChange={(e) => setZuBis(e.target.value)} />
               </label>
               <label className="lnp-feld">
@@ -530,9 +531,9 @@ export default function LnPostfach({
           <option value={KONTROLLE_KORREKTUR}>{tt("Korrektur angefordert")}</option>
           <option value={KONTROLLE_ANGENOMMEN}>{tt("Angenommen")}</option>
         </select>
-        <input className="inp" type="date" value={von} aria-label={tt("Zeitraum von")}
+        <DatumFeld className="inp" value={von} aria-label={tt("Zeitraum von")}
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
-        <input className="inp" type="date" value={bis} aria-label={tt("Zeitraum bis")}
+        <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}
           data-anker="ln-postfach.filter-bis" onChange={(e) => setBis(e.target.value)} />
       </div>
 

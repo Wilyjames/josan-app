@@ -130,43 +130,43 @@ export const istQuelle = (schluessel) => QUELLE_NAMEN.has(String(schluessel || "
 export const DB_ANFORDERUNGEN = Object.freeze([
   Object.freeze({
     code: "V1", art: "verpflichtung",
-    titel: "Dauerhafte Einhaltung der gesetzlichen, behördlichen, vertraglichen und sicherheitsrelevanten Anforderungen.",
+    anforderung: "Dauerhafte Einhaltung der gesetzlichen, behördlichen, vertraglichen und sicherheitsrelevanten Anforderungen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R1"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["rechtematrix", "verweigerung", "kontrolle", "datencenter"]),
   }),
   Object.freeze({
     code: "V2", art: "verpflichtung",
-    titel: "Einhaltung des Arbeitszeitgesetzes, des Arbeitsschutzgesetzes, des Arbeitssicherheitsgesetzes und der DGUV-Vorschriften.",
+    anforderung: "Einhaltung des Arbeitszeitgesetzes, des Arbeitsschutzgesetzes, des Arbeitssicherheitsgesetzes und der DGUV-Vorschriften.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R2", "R3"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["planung_arbzg", "zeitbefund", "unterweisung"]),
   }),
   Object.freeze({
     code: "V3", art: "verpflichtung",
-    titel: "Erfüllung aller steuerlichen, sozialversicherungsrechtlichen und arbeitsrechtlichen Pflichten.",
+    anforderung: "Erfüllung aller steuerlichen, sozialversicherungsrechtlichen und arbeitsrechtlichen Pflichten.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R4"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["lohn", "datev", "verlauf"]),
   }),
   Object.freeze({
     code: "V4", art: "verpflichtung",
-    titel: "Einsatz nur geeigneter, qualifizierter, unterwiesener und berechtigter Mitarbeiter.",
+    anforderung: "Einsatz nur geeigneter, qualifizierter, unterwiesener und berechtigter Mitarbeiter.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R5", "R6"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["qualifikation", "sperrregime", "unterweisung", "datencenter"]),
   }),
   Object.freeze({
     code: "V5", art: "verpflichtung",
-    titel: "Fortlaufende Sicherstellung der körperlichen, fachlichen und sicherheitlichen Eignung der eingesetzten Mitarbeiter.",
+    anforderung: "Fortlaufende Sicherstellung der körperlichen, fachlichen und sicherheitlichen Eignung der eingesetzten Mitarbeiter.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R7"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["qualifikation", "datencenter", "befunde"]),
   }),
   Object.freeze({
     code: "M1", art: "massnahme",
-    titel: "Alle Leistungen vollständig, wahrheitsgemäß, nachvollziehbar und prüfbar dokumentieren.",
+    anforderung: "Alle Leistungen vollständig, wahrheitsgemäß, nachvollziehbar und prüfbar dokumentieren.",
     erklaert: DB_STAND.vorhanden, reformen: Object.freeze(["R8"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["leistungsnachweis", "ln_deckung", "zeitbefund", "verlauf", "datencenter", "kontrolle"]),
   }),
   Object.freeze({
     code: "M2", art: "massnahme",
-    titel: "Nur vertragskonforme Leistungen abrechnen.",
+    anforderung: "Nur vertragskonforme Leistungen abrechnen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R9"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["rechnung_abgleich", "leistungsnachweis", "ln_deckung"]),
   }),
@@ -175,49 +175,49 @@ export const DB_ANFORDERUNGEN = Object.freeze([
     // pas revisionssicher tant que R10 n'est pas fait. Aucune source lue ne
     // peut le faire monter (règle ①).
     code: "M3", art: "massnahme",
-    titel: "Alle Leistungs- und Abrechnungsnachweise vollständig, richtig und revisionssicher aufbewahren.",
+    anforderung: "Alle Leistungs- und Abrechnungsnachweise vollständig, richtig und revisionssicher aufbewahren.",
     erklaert: DB_STAND.nicht_vorhanden, reformen: Object.freeze(["R10"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["datencenter", "empreinte", "verlauf", "sicherung"]),
   }),
   Object.freeze({
     code: "M4", art: "massnahme",
-    titel: "Die im QMS vorgesehenen Dokumentations-, Freigabe- und Kontrollprozesse vollständig anwenden.",
+    anforderung: "Die im QMS vorgesehenen Dokumentations-, Freigabe- und Kontrollprozesse vollständig anwenden.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R11"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["qm_freigabe", "kontrolle", "rechtematrix", "datencenter"]),
   }),
   Object.freeze({
     code: "M5", art: "massnahme",
-    titel: "Risiken regelmäßig ermitteln und bewerten und Korrektur- sowie Vorbeugemaßnahmen festlegen.",
+    anforderung: "Risiken regelmäßig ermitteln und bewerten und Korrektur- sowie Vorbeugemaßnahmen festlegen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R12"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["befunde", "entscheidungen"]),
   }),
   Object.freeze({
     code: "M6", art: "massnahme",
-    titel: "Nichtkonformitäten, Verstöße und Abweichungen unverzüglich prüfen, Ursachen analysieren und Korrekturmaßnahmen einleiten.",
+    anforderung: "Nichtkonformitäten, Verstöße und Abweichungen unverzüglich prüfen, Ursachen analysieren und Korrekturmaßnahmen einleiten.",
     erklaert: DB_STAND.nicht_vorhanden, reformen: Object.freeze(["R13"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["nichtkonformitaeten", "kontrolle", "befunde"]),
   }),
   Object.freeze({
     code: "M7", art: "massnahme",
-    titel: "Die Wirksamkeit der eingeleiteten Maßnahmen prüfen und dokumentieren.",
+    anforderung: "Die Wirksamkeit der eingeleiteten Maßnahmen prüfen und dokumentieren.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R13"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["befunde", "nichtkonformitaeten"]),
   }),
   Object.freeze({
     code: "M8", art: "massnahme",
-    titel: "Regelmäßige interne Audits, Managementbewertungen und Wirksamkeitskontrollen durchführen.",
+    anforderung: "Regelmäßige interne Audits, Managementbewertungen und Wirksamkeitskontrollen durchführen.",
     erklaert: DB_STAND.nicht_vorhanden, reformen: Object.freeze(["R14"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["audit_modul"]),
   }),
   Object.freeze({
     code: "M9", art: "massnahme",
-    titel: "Verantwortlichkeiten und Befugnisse klar festlegen und ihre Einhaltung überwachen.",
+    anforderung: "Verantwortlichkeiten und Befugnisse klar festlegen und ihre Einhaltung überwachen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R15"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["rechtematrix", "verweigerung", "zustaendigkeit", "lohn"]),
   }),
   Object.freeze({
     code: "M10", art: "massnahme",
-    titel: "Offen und wahrheitsgemäß mit Auftraggebern, Prüfern und Kontrollinstanzen zusammenarbeiten.",
+    anforderung: "Offen und wahrheitsgemäß mit Auftraggebern, Prüfern und Kontrollinstanzen zusammenarbeiten.",
     erklaert: DB_STAND.vorhanden, reformen: Object.freeze(["R16"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["postfach_dossier", "datencenter", "dokumentation", "datev"]),
   }),
@@ -225,13 +225,13 @@ export const DB_ANFORDERUNGEN = Object.freeze([
     // La couche de calcul du Nachweis-Paket existe depuis le 01.10 ; aucune
     // bedienung ne l'atteint. « teilweise », donc, et la déclaration le dit.
     code: "M11", art: "massnahme",
-    titel: "Auf Verlangen alle Informationen, Nachweise und Dokumentationen zu den Leistungen vorlegen.",
+    anforderung: "Auf Verlangen alle Informationen, Nachweise und Dokumentationen zu den Leistungen vorlegen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R16"]), phase: DB_PHASE.G,
     quellen: Object.freeze(["nachweis_paket", "datencenter", "postfach_dossier"]),
   }),
   Object.freeze({
     code: "M12", art: "massnahme",
-    titel: "Festgestellte Verstöße unverzüglich aufklären und organisatorische Maßnahmen zu ihrer künftigen Verhinderung treffen.",
+    anforderung: "Festgestellte Verstöße unverzüglich aufklären und organisatorische Maßnahmen zu ihrer künftigen Verhinderung treffen.",
     erklaert: DB_STAND.nicht_vorhanden, reformen: Object.freeze(["R17"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["meldung_auftraggeber", "nichtkonformitaeten", "verlauf"]),
   }),
@@ -310,7 +310,7 @@ export function dbBefund(code, gelesen) {
   const traeger = Object.prototype.hasOwnProperty.call(DB_TRAEGER, a.code)
     ? DB_TRAEGER[a.code] : null;
   const basis = {
-    code: a.code, art: a.art, titel: a.titel,
+    code: a.code, art: a.art, anforderung: a.titel,
     erklaert: a.erklaert, reformen: a.reformen,
     phase: traeger ? a.phase : null,
     traeger,
@@ -377,3 +377,16 @@ export const DB_AUSSAGE = Object.freeze({
     "Die inhaltliche Richtigkeit der gelesenen Nachweise.",
   ]),
 });
+
+// ============================================================
+//  01.10.2026 · POURQUOI LE CHAMP S'APPELLE « anforderung » ET NON « titel ».
+//
+//  Ces dix-sept textes sont les exigences de la lettre de la Deutsche Bahn du
+//  29.09, citées dans leur langue et dans leurs termes pour que la déclaration
+//  du 13.10 puisse se mesurer contre elles. Sous le nom « titel », deux gardes
+//  de la maison les ont pris pour ce qu'ils ne sont pas : des titres de cloche
+//  sans traduction (n°163 ⑫) et du vocabulaire d'écran resté en allemand
+//  (i18n.logik). Les traduire aurait répondu à côté : l'auditeur relit SA
+//  phrase, pas la nôtre. Le champ porte donc le nom de ce qu'il contient, et
+//  les gardes de la cloche et de l'écran gardent ce qu'elles doivent garder.
+// ============================================================
