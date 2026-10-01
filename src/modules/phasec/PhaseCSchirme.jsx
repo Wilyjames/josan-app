@@ -49,7 +49,8 @@ import { messeDokumentPdf, dokumentPdfDatenUrl, dokumentPdfDrucken } from "../..
 import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
-import { pdfTeilen, pdfHerunterladen, linkOeffnen, pdfAnsehen } from "../../lib/dokument/geraet.js";
+// Wortlaut 258 : `pdfAnsehen` rend LE fichier à l'appareil, sans rien écrire.
+import { pdfTeilen, pdfHerunterladen, pdfAnsehen, linkOeffnen } from "../../lib/dokument/geraet.js";
 // Wortlaut 260 — la signature : la règle pure du droit d'une zone, et la
 // personne de la session telle que le Verlauf la nomme.
 import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
@@ -490,6 +491,27 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     await pdfHerunterladen(datei);
     return { plan };
   };
+  // ============================================================
+  //  30.09.2026 · WORTLAUT 258 — LE PDF SE VOIT AVANT DE DESCENDRE.
+  //
+  //  « ca doi etre pouvoir visible avant de tellecharger » « en pdf ». Le
+  //  panneau montrait un aperçu HTML ; Wilfrid demande LE fichier, celui qui
+  //  part. Le geste fabrique donc exactement la même pièce que
+  //  `herunterladenGeste` — MÊME `pdfErzeugen`, même gabarit, même plan — et
+  //  la rend à l'appareil sans rien écrire (`pdfAnsehen`, geraet.js).
+  //
+  //  ET C'EST LA PIÈCE VUE QUI DESCEND. `pdfAnsehen` rend `herunterladen()` :
+  //  le panneau ne refabrique pas la pièce après l'avoir montrée. jsPDF DATE
+  //  chaque tirage — deux fabrications donnent deux fichiers différents, et
+  //  « le PDF vu = le PDF téléchargé, octet pour octet » deviendrait faux.
+  // ============================================================
+  const ansehenGeste = async (id) => {
+    const dok = dokVon(id);
+    const gab = gabaritVon(dok);
+    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
+    const { plan, datei } = await pdfErzeugen(dok, gab);
+    return { ...(await pdfAnsehen(datei)), plan };
+  };
   const druckenGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -538,26 +560,6 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const r = await dokumentAblage.versenden(id, gab, { empfaenger, von: akteur });
     frisch();
     return r;
-  };
-  // 30.09.2026 · Wortlaut 258 — LE VRAI PDF, VU AVANT D'ÊTRE TÉLÉCHARGÉ.
-  // « ca doi etre pouvoir visible avant de tellecharger » « en pdf » « oui les
-  // lnw -vorbereitung doivent pourvoir etre ouvrable dans l app..et
-  // tellechrgeable en pdf ». DokumentAnsicht porte le panneau d'aperçu depuis
-  // le 30.09, et `pdfAnsehen` (geraet.js) peint les pages ; il manquait le fil
-  // entre les deux : sans `onAnsehen`, le bouton « PDF ansehen » n'existait
-  // sur AUCUN hôte, et la clause restait une règle que rien n'appelait.
-  //
-  // LA PIÈCE VUE EST LA PIÈCE TÉLÉCHARGÉE, OCTET POUR OCTET : `pdfAnsehen`
-  // rend un `herunterladen()` qui descend CETTE pièce-là, et l'écran l'appelle
-  // — jsPDF date chaque fabrication, deux tirages ne donnent jamais les mêmes
-  // octets.
-  const ansehenGeste = async (id) => {
-    const dok = dokVon(id);
-    const gab = gabaritVon(dok);
-    if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const { plan, datei } = await pdfErzeugen(dok, gab);
-    const r = await pdfAnsehen(datei);
-    return { ...r, plan };
   };
   // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN, PAR LA PORTE.
   // L'écran compose un LOT et ne l'écrit pas : c'est
@@ -721,9 +723,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            ouvrir une version en créait une nouvelle, à chaque clic. */
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
-        onHerunterladen={herunterladenGeste}
-        /* Wortlaut 258 : on VOIT la feuille avant de la télécharger. */
+        /* Wortlaut 258 : on VOIT le PDF avant de le descendre — la feuille
+           vue EST la feuille téléchargée, octet pour octet. */
         onAnsehen={ansehenGeste}
+        onHerunterladen={herunterladenGeste}
         onDrucken={druckenGeste}
         onTeilen={teilenGeste}
         onAppSenden={appSendenGeste}
@@ -852,6 +855,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onVorbereiten={kannSchreiben ? kontrolleVorbereitenGeste : undefined}
         aktuellesDokument={kontrollDokument}
         kette={kontrollKette}
+        /* Wortlaut 258 : le Kontrollbogen aussi se VOIT en PDF avant de
+           descendre — c'est le même geste et la même pièce. */
+        onAnsehen={ansehenGeste}
         onHerunterladen={herunterladenGeste}
         onDrucken={druckenGeste}
         onExport={exportGeste}

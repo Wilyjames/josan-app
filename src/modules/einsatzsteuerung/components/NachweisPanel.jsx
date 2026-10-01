@@ -40,7 +40,10 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { rollenCodeFuer } from "../../../lib/kunden.js";
+// Wortlaut 257 : la regle du gabarit vit dans `lib/kunden.js` et LnwVorbereitung
+// la cite deja. Ce panneau la CITE lui aussi, il ne la recopie pas.
+import { rollenCodeFuer, lnwTypFuerKunde } from "../../../lib/kunden.js";
+import { gleicherName } from "../../../lib/format.js";
 // 30.09.2026 · P5 — les deux champs de la maison : la date qui s'affiche
 // comme la maison l'écrit, et la saisie qui attend avant d'écrire.
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -141,7 +144,38 @@ export default function NachweisPanel({
   const n = nachweisNormalisieren(nachweis) || {};
   const l = lnwTagNormalisieren(lnw) || {};
   const material = Array.isArray(n.material) ? n.material : [];
-  const vorlage = n.vorlage || "";
+
+  // ------------------------------------------------------------
+  //  Wortlaut 257 (30.09.2026) — LE NOM DU KUNDE NOMME SON GABARIT.
+  //
+  //  Wilfrid : « quand c est infrago c est infrago leistungsnachweis , quand
+  //  c est fwd c est fwd leistungsnachweis....quand c est fsg c est fasg
+  //  leistungsnachweis.. pour le reste on doit pouvoir choisir entre 3 pour
+  //  l instant ». La regle est `lnwTypFuerKunde` (lib/kunden.js), et
+  //  `LnwVorbereitung` la cite deja. CE panneau est l AUTRE endroit ou le
+  //  gabarit se pose : tant qu il ne la citait pas, on pouvait y choisir FWD
+  //  pour un chantier InfraGO, et les deux ecrans se contredisaient sur le
+  //  meme Kasten.
+  //
+  //  D OU VIENT LE NOM. Le champ « Kunde der Baustelle » de ce panneau
+  //  d abord, sinon la fiche que l hote a trouvee pour le jour. La fiche ne
+  //  sert a deduire que si elle parle du MEME client que le champ : sinon un
+  //  nom fraichement tape se verrait imposer le gabarit du precedent.
+  //
+  //  DEDUIT = VERROUILLE, ET DIT. Les trois pastilles restent VISIBLES (on
+  //  voit ce que le gabarit n est pas), elles sont grisees AVEC leur motif
+  //  (S38), et une pastille nomme la source, du nom ou de la fiche. Un choix
+  //  fait a la main avant la clause ne DISPARAIT pas en silence : il est
+  //  nomme a cote, et la regle dit qui l emporte.
+  //
+  //  RIEN N EST ECRIT. La deduction est une lecture, pas une decision prise a
+  //  la place de quelqu un : le magasin garde ce qu un humain y a mis.
+  // ------------------------------------------------------------
+  const kundenName = String(n.kunde || "").trim() || String((kunde && kunde.name) || "").trim();
+  const kundenAkte = kunde && kundenName && gleicherName(kunde.name, kundenName) ? kunde : null;
+  const abgeleitet = lnwTypFuerKunde(kundenAkte || (kundenName ? { name: kundenName } : null));
+  const vorlageVonHand = n.vorlage || "";
+  const vorlage = abgeleitet.typ || vorlageVonHand;
   const spalten = spaltenVorlage(vorlage);
 
   // Les gestes sortent d'ici sous forme NEUVE ; rien d'autre ne quitte ce
@@ -166,7 +200,12 @@ export default function NachweisPanel({
   const sakraName = sakraPerson ? (sakraPerson.name || "") : sakraId;
 
   const zeile = vorschauSakraZeile({
-    nachweis: n, lnwTag: l, tag: datum, sakraName, wochentag,
+    /* Wortlaut 257 — L'APERÇU LIT LE MÊME GABARIT QUE L'EN-TÊTE. Les colonnes
+       du `<thead>` viennent de `spalten`, celles de la ligne viennent d'ici :
+       si l'un lisait le gabarit déduit et l'autre celui du magasin, la ligne
+       ne tomberait plus sous ses propres titres. Une seule valeur les tient. */
+    nachweis: vorlage === (n.vorlage || "") ? n : { ...n, vorlage },
+    lnwTag: l, tag: datum, sakraName, wochentag,
     buchstabe: sakraPerson
       ? buchstabeFuer({
         ueberschrieben: sakraPerson.lnwBuchstabe,
@@ -202,14 +241,45 @@ export default function NachweisPanel({
           <div className="nw-wahl">
             {VORLAGEN.map((v) => (
               <button key={v} type="button" className={"chip-pick" + (vorlage === v ? " on" : "")}
-                data-anker={"nw-vorlage-" + v} disabled={lesen}
+                data-anker={"nw-vorlage-" + v} disabled={lesen || !!abgeleitet.typ}
                 aria-pressed={vorlage === v ? "true" : "false"}
-                title={lesen ? tt("Dieser Monat ist abgeschlossen") : tt("Vorlage wählen")}
+                /* Wortlaut 257 : grisé, il dit LEQUEL des deux motifs le grise
+                   (S38). Un bouton muet renvoie chercher un réglage qui
+                   n'existe pas. */
+                title={lesen ? tt("Dieser Monat ist abgeschlossen")
+                  : abgeleitet.typ ? tt("Vorlage nach Kunde festgelegt")
+                    : tt("Vorlage wählen")}
                 onClick={() => nwAendern(() => vorlageSetzen(n, { vorlage: vorlage === v ? "" : v }))}>
                 {v}
               </button>
             ))}
           </div>
+          {/* Wortlaut 257 — D'OÙ VIENT LE GABARIT. Déduit du nom, il porte la
+              pastille ambre et le titre nomme la règle ; posé sur la fiche du
+              Kunde, il porte la bleue. Les mots sont ceux de
+              `LnwVorbereitung` : deux écrans qui disent la même chose la
+              disent avec les mêmes mots. */}
+          {abgeleitet.typ &&
+            <span className={"wchip " + (abgeleitet.quelle === "name" ? "amber" : "blue")}
+              data-anker="nw-vorlage-quelle" data-quelle={abgeleitet.quelle || ""}
+              title={abgeleitet.quelle === "name"
+                ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
+                : tt("Vorlage in den Kundenstammdaten gewählt")}>
+              {/* Le NOM du gabarit, pas son libellé long : « InfraGO »,
+                  « FWD » et « FSG » sont les mêmes mots dans les cinq
+                  langues, et ce sont ceux que portent les trois pastilles
+                  juste au-dessus. */}
+              {abgeleitet.typ}
+              {abgeleitet.quelle === "name"
+                ? <> · {tt("aus dem Kundennamen")}</>
+                : <> · {tt("aus den Kundenstammdaten")}</>}
+            </span>}
+          {/* Un choix fait à la main AVANT la clause ne s'efface pas en
+              silence : il se lit, et la règle dit qui l'emporte. */}
+          {abgeleitet.typ && vorlageVonHand && vorlageVonHand !== abgeleitet.typ &&
+            <span className="nw-folge" data-anker="nw-vorlage-vonhand">
+              {tt("Von Hand gewählt, doch der Kundenname entscheidet")}: {vorlageVonHand}
+            </span>}
           {/* L Auftragnehmer n'est PAS un reglage : les trois manuels l'ecrivent
               en toutes lettres. On le MONTRE pour que personne ne le cherche. */}
           <span className="nw-folge" data-anker="nw-auftragnehmer">

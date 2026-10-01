@@ -443,6 +443,14 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "dateien/DokumentAnsicht",
       "datencenter/DokumentPruefDialog",   // `if (!dok) return null` — boîte fermée
       "datencenter/DokumentPruefung",      // aucun document à contrôler
+      // 29.09.2026 · W2 — « wer plant gerade ». Sans liste MESURÉE, le
+      // composant ne rend rien du tout, et c'est le contraire d'une panne :
+      // `null` n'est pas `[]`. Une pastille « personne » affirmerait que
+      // personne ne travaille sur ce Kasten, alors que la seule chose qu'on
+      // sache est qu'on n'a pas encore regardé. Il PEINT dès qu'on lui passe
+      // une liste ; son banc de livraison le mesure ainsi
+      // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
+      "einsatzsteuerung/PlanPraesenz",
       "fuhrpark/FuhrparkWaechter",         // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`

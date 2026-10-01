@@ -655,15 +655,36 @@ describe("⑫ la colonne « Abgerechnet als », son geste et sa règle", () => {
 
   it("la table d'équipe rend DEUX cellules de nom, dans l'ordre gemeldet puis abgerechnet", () => {
     expect(APP).toContain("<th>{tt(\"Gemeldet als\")}</th><th>{tt(\"Abgerechnet als\")}</th>");
-    //  La cellule d'« Abgerechnet als » : un input NU (pas un StabilesFeld),
-    //  branché sur la même liste que le gemeldet, sans onBlur — son onChange
-    //  appelle `setP` directement.
-    // Wortlaut 249 (29.09) : la colonne « abgerechnet als » est un StabilesFeld,
-    // comme « gemeldet als » — elle ne refuse plus lettre par lettre.
-    expect(APP).toContain("<td><StabilesFeld list=\"k2-manames\" className=\"k2-in cell\" value={pd.abgerechnet||\"\"}");
-    expect(APP).toContain("onChange={e=>setP(bi,pi,d,\"abgerechnet\",e.target.value)}");
+    //  30.09.2026 · W3/W5 (Wortlaut 241 ③, 249) — LES DEUX CELLULES SONT
+    //  DES `NamensWahl`, ET LA DATALIST NATIVE N'EXISTE PLUS. L'ancien
+    //  couple « <StabilesFeld list="k2-manames"> + <datalist> » ne se
+    //  stylait pas, ne s'ouvrait pas au doigt et ne filtrait que par
+    //  préfixe ; S01 et n°423 gardent désormais son ABSENCE. Ce cas-ci
+    //  garde ce qui l'a remplacé, et la recette qui le vise à l'écran.
+    expect(APP).toContain("<td><NamensWahl anker=\"k2-gemeldet\"");
+    expect(APP).toContain("<td><NamensWahl anker=\"k2-abgerechnet\"");
+    //  AUCUNE DES DEUX N'ÉCRIT À LA LETTRE. Le magasin ne bouge qu'au choix
+    //  dans la liste ou à la sortie du champ (`onWahl`, `onLeeren`), et la
+    //  porte `pruefe` ne juge qu'une valeur complète — c'est la clause 249.
+    expect(APP).toContain("onWahl={({wert})=>setP(bi,pi,d,\"abgerechnet\",wert)}");
+    expect(APP).toContain("onWahl={({wert})=>setP(bi,pi,d,\"gemeldet\",wert)}");
+    expect(APP, "plus aucune écriture à chaque touche dans ces deux cellules")
+      .not.toContain("onChange={e=>setP(bi,pi,d,\"abgerechnet\",e.target.value)}");
+    //  LA RECETTE VISE CE QUE L'ÉCRAN REND. `NamensWahl` garde la classe
+    //  `k2-in cell` reçue de l'hôte, mais elle n'a plus d'attribut `list` :
+    //  une recette qui chercherait encore `list="k2-manames"` accuserait une
+    //  porte saine — un rouge d'instrument, celui que ce banc existe pour
+    //  attraper avant Chrome.
     expect(EL).toContain("input.k2-in.cell");
-    expect(EL).toContain("k2-manames");
+    //  On juge le SÉLECTEUR, pas le mot : la recette a le droit d'ÉCRIRE
+    //  « k2-manames » dans la phrase qui dit qu'il n'existe plus. Un garde
+    //  qui compte les occurrences du mot condamnerait sa propre explication.
+    expect(EL, "la recette ne LIT plus l'attribut `list`")
+      .not.toContain("getAttribute(\"list\")");
+    expect(EL, "la recette ne vise plus la datalist par sélecteur")
+      .not.toContain("[list=\"k2-manames\"]");
+    expect(EL).toContain("k2-gemeldet-feld");
+    expect(EL).toContain("k2-abgerechnet-feld");
   });
 
   it("poser le MÊME homme dans les deux colonnes ne retire personne (aucun effet sur la paie)", () => {
