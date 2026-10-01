@@ -7261,3 +7261,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ suite de la clause 338, le 02.10.2026 : sur le téléphone, dans la version
    que Wilfrid a sous les yeux (celle de la bascule 2), le Planungsassistent
    est EN BAS de l'écran. Il doit être en haut.]
+
+« pour la signature se faitelle sur l espace ou il yavais le 12?  le sakra signe il aussi? sur son type? peut on signer a la main directement? as tu respecter toutes les consigne des concepts pour les leistungsnachweis et cheklist et control..meme pour la signature? » ; « ya il tout les ecrans? »
+
+[→ suite de la clause 337, le 02.10.2026 : cinq questions de Wilfrid sur le
+   remplissage des originaux. La signature du Bauüberwacher tombe-t-elle à
+   l'emplacement du repère 12 ; la Sakra signe-t-elle aussi, sur son type ;
+   peut-on signer à la main directement ; toutes les consignes des concepts
+   (Leistungsnachweis, Checkliste, Kontrolle, signature comprise) sont-elles
+   tenues ; tous les écrans y sont-ils. La réponse se donne par ce qui a été
+   mesuré, et dit ce qui ne l'a pas été.]
+
+« InfraGO, date résiduelle. Votre vierge porte « Datum, Unterschrift: 112.03.2026 » efface cela toi mm fait attention aux lignes »
+
+[→ suite de la clause 337, le 02.10.2026 : Wilfrid ordonne à la fenêtre 1
+   d'EFFACER elle-même la date résiduelle « 112.03.2026 » du formulaire
+   vierge InfraGO, sans abîmer les traits du formulaire. Elle se retire donc
+   du fichier vierge lui-même, et non par un cache posé à chaque sortie.]

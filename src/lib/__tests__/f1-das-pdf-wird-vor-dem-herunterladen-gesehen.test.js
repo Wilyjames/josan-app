@@ -151,7 +151,11 @@ describe("CHAÎNE · Wortlaut 258 — la pièce du vrai moteur, lue par pdf.js, 
     const r = await G.pdfAnsehen(datei, { breite: 900 });
     expect(Q.gelesen.length).toBe(1);
     expect([...Q.gelesen[0]], "octet pour octet : pdf.js lit la pièce elle-même").toEqual([...G.pdfOctets(datei)]);
-    expect(r.anzahl, "autant d'images que de pages mesurées par le moteur").toBe(plan.seiten);
+    // 02.10.2026 · Wortlaut 336 — la pièce sort sur l'original : ses pages sont
+    // celles du formulaire et de sa feuille annexe, plus celles de la mesure.
+    const { dokumentPdfAusgabe } = await import("../dokument/pdf.js");
+    const echt = await dokumentPdfAusgabe(gabarit, dok);
+    expect(r.anzahl, "autant d'images que de pages de la pièce réelle").toBe(echt.seiten);
     expect(r.anzahl).toBeGreaterThanOrEqual(2);
     expect(r.seiten.map((s) => s.nr)).toEqual(Array.from({ length: r.anzahl }, (_, i) => i + 1));
     expect(r.seiten.every((s) => s.bild.startsWith("data:image/png;base64,"))).toBe(true);

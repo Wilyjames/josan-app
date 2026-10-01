@@ -28,7 +28,7 @@ import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../woche.js";
 import { neuesDokument, neueVersion, zustandSetzen, offenePflicht, ZU_ERGAENZEN_TEXT, Z_GESENDET }
   from "../dokument/objekt.js";
-import { messeDokumentPdf, dokumentPdfBytes, dokumentDateiName } from "../dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe, dokumentDateiName } from "../dokument/pdf.js";
 import { akteKonsolidieren, normAktenRegister } from "../akte.js";
 import {
   postfachDerGruppe, checklisteEntwurf, checklisteGrappen, checklisteGabarit,
@@ -174,15 +174,22 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
       "B.3 DOKUMENTATION", "B.4 MATERIAL", "PERSONAL-ANLAGE", "EINSATZDETAILS"]) {
       expect(lu.text, t).toContain(t);
     }
-    // Les colonnes, mot pour mot.
-    for (const c of ["Position", "Angabe", "Nr. / Stand", "Material", "SOLL", "IST", "OK",
-      "Funktion", "Mitarbeiter", "Uhrzeit", "Anz.", "Status", "Bezug", "Datum"]) {
+    // 02.10.2026 · Wortlaut 336 — LA FEUILLE EST L'ORIGINAL DE WILFRID. Les
+    // colonnes sont donc les siennes, en capitales, telles que le vierge les
+    // imprime — et non plus celles que la maison dessinait.
+    for (const c of ["POSITION", "ANGABE", "NR. / STAND", "MATERIAL", "SOLL", "IST", "OK",
+      "FUNKTION", "MITARBEITER", "UHRZEIT", "ANZ.", "STATUS", "BEZUG", "DATUM"]) {
       expect(lu.items, c).toContain(c);
     }
-    // Les numéros de ligne officiels, des deux bouts — et ceux du matériel,
-    // qui suivent le plan (Wortlaut 254) : la ligne unique de A, les deux de B.
-    for (const nr of ["A.1.1", "A.4", "B.1.1", "B.4.1", "B.4.2"]) expect(lu.items, nr).toContain(nr);
-    expect(lu.items, "plus aucune ligne imprimée d'avance").not.toContain("B.4.8");
+    // Les lignes imprimées d'avance sont celles de l'original, toutes.
+    for (const l of ["Tätigkeit / Leistung", "Weitere Leistung", "Disposition", "Erdungsgarnitur", "Weiteres Material"]) {
+      expect(lu.items, l).toContain(l);
+    }
+    // Et la pièce dit elle-même sur quel original elle sort.
+    const a = await dokumentPdfAusgabe(gabarit, dok);
+    expect(a.original).toBe("baustellen-checkliste");
+    expect(a.formularSeiten, "les deux pages du formulaire").toBe(2);
+    expect(a.beiblattSeiten, "puis la feuille annexe").toBeGreaterThanOrEqual(1);
   });
 
   it("l'en-tête porte l'AKTE, la période et le donneur d'ordre — pas un exemple", async () => {
@@ -215,9 +222,13 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
   it("la colonne IST reste « zu ergänzen », et la feuille dit pourquoi", async () => {
     const { gabarit, dok } = dossier();
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
-    expect(lu.items).toContain(ZU_ERGAENZEN_TEXT);
+    // Wortlaut 336 : sur l'original, une case inconnue reste VIDE. Le manque
+    // ne disparaît pas pour autant : la feuille annexe le nomme.
+    const a = await dokumentPdfAusgabe(gabarit, dok);
+    expect(a.protokoll.geschrieben.filter((g) => /\.ist$/.test(g.ort)), "rien n'est écrit dans la colonne IST").toEqual([]);
     expect(lu.text, "la liste « à compléter » est imprimée AVEC la feuille")
       .toContain("Noch zu ergänzen");
+    expect(lu.text).toContain(ZU_ERGAENZEN_TEXT);
     expect(lu.text).toContain("Update 12");
     expect(lu.text, "un carré vide n'est pas un OK, et la feuille l'écrit")
       .toContain("Ein leeres Kästchen ist kein OK");
@@ -233,7 +244,9 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     // intitulé imprimé d'avance.
     expect(lu.items, "le Sh2 sur SA ligne, sous son nom du plan").toContain("SH2 Scheibe");
     expect(lu.items, "le FA du tiers, sous son nom du plan").toContain("FA Fremdbau 600");
-    expect(lu.items, "l'ancien intitulé fixe a disparu").not.toContain("Sh 2");
+    // Wortlaut 336 : la ligne imprimée « Sh 2 » de l'original est là, et
+    // l'article planifié s'écrit SUR elle, sous son nom du plan.
+    expect(lu.items, "la ligne imprimée de l'original").toContain("Sh 2");
     expect(lu.items).toContain("6 Stk");
     expect(lu.items, "la section qui tombe le dit sur la feuille").toContain("entfällt");
     expect(lu.items, "les 600 m de FA du tiers").toContain("600 m");
