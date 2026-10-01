@@ -222,7 +222,10 @@ export function ortAus(text) {
   for (const re of kandidaten) {
     for (let m = re.exec(t); m; m = re.exec(t)) {
       const o = txt(m[1]);
-      if (o && !sigel.has(o.toUpperCase()) && !/^(KW|LN|LNW)$/i.test(o)) return o;
+      // « Ekim'de » porte le suffixe turc d'un lieu, et c'est un MOIS : un
+      // nom de mois n'est jamais un lieu.
+      if (o && !sigel.has(o.toUpperCase()) && !/^(KW|LN|LNW)$/i.test(o)
+        && !monatVon(normalisieren(o))) return o;
     }
   }
   return null;
@@ -671,7 +674,9 @@ function fehlendeIst(d, zeitbefunde) {
 function schichtAntwort(person, welt) {
   const basis = { frage: FRAGE.WAS_FEHLT, person: person.name };
   let mappe = welt && welt.mappe ? welt.mappe : null;
-  if (!mappe && welt && welt.data) mappe = sakraMappe(welt.data, person.name, welt.mappeQuellen || {});
+  // `sakraMappe` garde elle-même ses sources absentes (`{gemessen:false}`) :
+  // on lui passe ce que l'hôte a, tel quel.
+  if (!mappe && welt && welt.data) mappe = sakraMappe(welt.data, person.name, welt.mappeQuellen);
   if (!mappe || mappe.gemessen === false || !Array.isArray(mappe.schichten)) {
     return { ...basis, gemessen: false, grund: "plan_ungelesen", schichten: null, gesten: [] };
   }
@@ -787,5 +792,6 @@ export function frageStellen(text, kontext = null, welt = null) {
 
 /** L'identifiant stable d'une question posée — pour la trace d'un geste. */
 export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
-  ? [ergebnis.frage, ...Object.values(ergebnis.parameter || {}).map((v) => slug(txt(v)) || "-")].join(":")
+  ? [ergebnis.frage, ...(ergebnis.parameter ? Object.values(ergebnis.parameter) : [])
+    .map((v) => slug(txt(v)) || "-")].join(":")
   : null);
