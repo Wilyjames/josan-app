@@ -46,6 +46,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
+import { resolveur } from "../../../src/__tests__/_kaskade.js";
 
 /** LE SEUIL D UNE LARGEUR FIXE, CALCULÉ ET NON DEVINÉ. Deux colonnes côte à
  *  côte doivent tenir sur le plus petit téléphone de la maison, 320 px, une
@@ -156,16 +157,35 @@ function buttonsUm(zeilen, i, fenster = 14) {
  *  d'une PHRASE. */
 const traegtText = (zeile) => /tt\(\s*["'`]/.test(zeile) || /">[^<>{}]{12,}</.test(zeile);
 
-/** Un plancher existe-t-il pour cette colonne DANS cette rangée ? On exige
- *  que le sélecteur du plancher nomme la rangée, ou qu'il vise la colonne
- *  seule ; un plancher posé pour un autre contexte ne compte pas. */
-function hatBoden(boden, reihe, spalte) {
-  const sel = boden.get(spalte);
-  if (!sel) return false;
-  return sel.some((s) => s === `.${spalte}` || s.includes(`.${reihe} .${spalte}`) || s.includes(`.${reihe}>.${spalte}`));
+/**
+ *  LE PLANCHER SE RÉSOUT DANS LA CASCADE, ET L ABSENCE N EST PAS UN DÉFAUT.
+ *
+ *  Calibrage du 01.10, et c est le plus important des quatre : une colonne
+ *  sans `min-width` déclaré n a PAS de défaut, parce que la valeur par défaut
+ *  de CSS est `auto`, c est-à-dire la largeur du contenu minimal — un bouton
+ *  ne descend donc jamais sous son libellé. Le défaut de la capture venait
+ *  d un `min-width:0` ÉCRIT, qui retire ce plancher naturel.
+ *
+ *  En comptant l absence comme un manque, cet instrument accusait des boutons
+ *  (`.btn-ghost`) qui ne s écrasent pas : 27 cas sur un seul fichier, tous
+ *  faux. On résout donc la valeur GAGNANTE pour la pile [rangée, colonne], et
+ *  on ne retient que le zéro explicite.
+ */
+const BODEN_CACHE = new Map();
+function bodenNull(R, reihe, spalte, breite = 375) {
+  // Une résolution parcourt toute la feuille : sans mémoire, le balayage
+  // refaisait le même calcul des centaines de fois (189 s mesurées).
+  const schluessel = `${reihe}|${spalte}|${breite}`;
+  if (BODEN_CACHE.has(schluessel)) return BODEN_CACHE.get(schluessel);
+  const pile = [{ tag: "div", classes: [reihe], attrs: {} }, { tag: "span", classes: [spalte], attrs: {} }];
+  const m = R.rechnen(pile, { breite });
+  const min = m.get("min-width");
+  const r = !!min && String(min.wert).trim() === "0";
+  BODEN_CACHE.set(schluessel, r);
+  return r;
 }
 
-function balayage({ reihen, wachs, fest, boden }) {
+function balayage({ reihen, wachs, fest }, R) {
   const faelle = [];
   for (const p of jsxDateien(SRC)) {
     const rel = relative(RACINE, p).replace(/\\/g, "/");
@@ -192,9 +212,10 @@ function balayage({ reihen, wachs, fest, boden }) {
       // instrument accusait la ligne qui venait d être réparée. Un outil qui
       // accuse une correction est pire qu un outil muet.
       const wachsende = kl.filter((c) => wachs.has(c));
-      const waechst = wachsende[0];
-      const geboden = wachsende.some((c) => hatBoden(boden, reihe.klasse, c));
-      if (waechst && !geboden && traegtText(z)) {
+      // LE ZÉRO EXPLICITE, pas l absence : c est lui qui retire le plancher
+      // naturel de CSS et laisse la colonne descendre sous son contenu.
+      const waechst = wachsende.find((c) => bodenNull(R, reihe.klasse, c));
+      if (waechst && traegtText(z)) {
         const knoepfe = buttonsUm(zeilen, i);
         if (knoepfe > 0) {
           faelle.push({ art: "ohne_boden", datei: rel, zeile: i + 1, reihe: reihe.klasse,
@@ -223,8 +244,9 @@ function balayage({ reihen, wachs, fest, boden }) {
 }
 
 export async function flexZeilen() {
-  const v = vokabular(await feuille());
-  const faelle = balayage(v);
+  const css = await feuille();
+  const v = vokabular(css);
+  const faelle = balayage(v, resolveur(css));
   const je = (art) => faelle.filter((f) => f.art === art);
   const proDatei = {};
   for (const f of faelle) {
