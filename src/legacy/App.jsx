@@ -182,8 +182,6 @@ import MaSearch from "../components/MaSearch.jsx";
 // 30.09.2026 · D5 (clause 219, section 5, écran 16) — l'accueil du jour du
 // Mitarbeiter. L'écran ne calcule rien : `lib/sakra-mappe.js` lui remet une
 // Mappe où chaque section dit elle-même si elle a été mesurée.
-import SakraMappe from "../components/SakraMappe.jsx";
-import { sakraMappe } from "../lib/sakra-mappe.js";
 // 01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9)
 import Kompass from "../components/Kompass.jsx";
 import { kompassFuerProfil, KOMPASS_HEIMAT } from "../lib/kompass.js";
@@ -515,6 +513,12 @@ const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.js
 // Mitarbeiter. À la demande : il tire DokumentAnsicht, jspdf et le pad ; il n'a
 // rien à faire dans le démarrage du téléphone.
 const MaDokument=faul(()=>import("../components/MaDokument.jsx"));
+// 01.10.2026 · décision 32 (clause 289) — LA MAPPE DE LA SAKRA NE PÈSE PLUS SUR
+// LE DÉMARRAGE DE TOUS LES PROFILS. Le composant passe en paresseux comme
+// MaDokument ; la fonction `sakraMappe` se charge à la demande dans MA (voir
+// `sakraMappeFn`), et tant qu'elle n'est pas là la Mappe rend « nicht
+// gemessen », jamais une Mappe vide.
+const SakraMappe=faul(()=>import("../components/SakraMappe.jsx"));
 const LnManagementView=faul(()=>import("../modules/ln/components/LnManagementView.jsx"));
 // 30.09.2026 · E3 (update 11, clause 219) — L'ÉCRAN n°13 DE LA SECTION 5.
 // Il se charge À LA DEMANDE, par son CHEMIN et non par `../modules/ln/index.js` :
@@ -4006,7 +4010,17 @@ function Dispo(props){
     // et la file écrit « nicht gemessen » — c'est `undefined` qui ferait
     // disparaître l'entrée sans un mot.
     lohnAbrechnungUngesehen:props.lohnAbrechnungUngesehen,
-  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen]);
+    // 01.10.2026 · clause 305 (« les menus n'ont pas de notification ») — LA
+    // SOURCE QUE LA RÈGLE `abwesenheit_offen` LISAIT ET QUE PERSONNE NE
+    // PRODUISAIT : l'entrée Abwesenheiten portait un tiret permanent. Une
+    // absence « ungeklärt » est une demande encore ouverte (eingereicht ou in
+    // Prüfung) dont les jours tombent sur une Schicht planifiée de la semaine
+    // ouverte. Sans semaine : rien n'a été lu, donc `undefined`, jamais zéro.
+    abwesenheitOffen:week?(()=>{const E=weekEinsaetze(week);const nm=(s)=>clean(s).toLowerCase();
+      return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
+        .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
+          return E.some(e=>e&&nm(e.name)===nm(a.name)&&String(e.datum||"").slice(0,10)>=von&&String(e.datum||"").slice(0,10)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
+  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -16710,6 +16724,12 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   const dispoUnread=msgs.filter(m=>m.maId===me?.id&&m.from==="dispo"&&!m.rm).length;
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
+  // décision 32 — la fonction de la Mappe se charge à la demande ; `null`
+  // tant qu'elle n'est pas là, et l'effet vit AVANT tout retour anticipé.
+  const[sakraMappeFn,setSakraMappeFn]=useState(null);
+  useEffect(()=>{let lebt=true;
+    import("../lib/sakra-mappe.js").then(m=>{if(lebt)setSakraMappeFn(()=>m.sakraMappe);});
+    return()=>{lebt=false;};},[]);
   const maMatOffen=useMemo(()=>meinMaterial(maMat.inventar,maMat.bewegungen,name).length,[maMat.inventar,maMat.bewegungen,name]);
   // 01.10.2026 · S4 (§5) — LE MONDE QUE CET ÉCRAN A MESURÉ, et rien d'autre.
   // Une seule source est ici : les manques signalés depuis la voie. Les cinq
@@ -17015,11 +17035,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           cloche emploie déjà. */}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
-        mappe={sakraMappe(data,name,{jetzt:new Date(),lnState,
+        mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,
           materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),
           // 01.10.2026 · S4 (§5) — l'en-tête et la demande du plan par Kasten.
           welt:maWelt,materialJeKasten:maMaterialJeKasten,
-          dokumente:maDokumente,person:maPerson})}
+          dokumente:maDokumente,person:maPerson}):null}
         onDokument={setMaDokId}
         // 01.10.2026 · S4 (§5) — LE GESTE « NICHT ERHALTEN ». En Nur-Ansicht,
         // aucun bouton n'est rendu : on n'écrit rien au nom d'un autre (n°303).

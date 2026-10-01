@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
+    "Meldung nicht gefunden": "Signalement introuvable",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Ce signalement est déjà chez la gestion du matériel.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestion du matériel informée — la tâche est créée.",
@@ -10136,6 +10138,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
+    "Meldung nicht gefunden": "Report not found",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "This report is already with the materials management.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Materials management informed — the task is created.",
@@ -20250,6 +20254,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
+    "Meldung nicht gefunden": "Bildirim bulunamadı",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Bu bildirim zaten malzeme yönetiminde.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Malzeme yönetimi bilgilendirildi — görev oluşturuldu.",
@@ -27305,7 +27311,8 @@ export default {
     "KLÄRUNGEN DES LOHNBÜROS": "ÖDEME OFİSİNDEN AÇIKLAMALAR",
     "Antwort — sie bleibt am Fall": "Cevap — davaya devam ediyor",
     "Beantwortet — das Lohnbüro ist benachrichtigt.": "Cevaplandı - bordro bürosuna bilgi verildi.",
-    "DURCHFÜHRUNG DER SCHICHTEN": "KATMANLARIN UYGULANMASI",
+    // 01.10.2026 — la digue des signes (n337 ⑧) : « KATMANLARIN » dit « des couches », pas « des Schichten », et le mot nu sans ses signes faisait monter la digue turque de 13 a 14. La digue ne monte jamais.
+    "DURCHFÜHRUNG DER SCHICHTEN": "VARDİYALARIN UYGULANMASI",
     "Nur offene": "Sadece açık olanlar",
     "Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet.": "Vardiyadan sonra: Çalışan gerçekten çalıştı mı? Bu bir onay DEĞİLDİR (önceki taahhüt), ancak sonrasındaki beyandır. Tamamlanmayan vardiyanın ücreti geri ödenmeyecektir.",
     "Alle offenen als durchgeführt bestätigen": "Tüm açık olanları tamamlandı olarak onaylayın",
@@ -30364,6 +30371,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
+    "Meldung nicht gefunden": "Nie znaleziono zgłoszenia",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "To zgłoszenie jest już u zarządzania materiałami.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Zarządzanie materiałami poinformowane — zadanie utworzone.",
@@ -40485,6 +40494,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
+    "Meldung nicht gefunden": "Sesizarea nu a fost găsită",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Această sesizare se află deja la gestiunea materialelor.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestiunea materialelor a fost informată — sarcina este creată.",
