@@ -127,6 +127,13 @@ export const STATE_KEYS = [
   // autorisé un remplacement, alors que les effets, eux, survivraient dans le
   // plan et dans les cloches.
   "state:ketten",
+  // 01.10.2026 · S6 — LES LEÇONS DE L'ERFAHRUNGSGEDÄCHTNIS (`lib/erfahrung/`).
+  // Une leçon est écrite par un humain, avec sa portée, sa source et ses
+  // clôtures motivées : c'est du SAISI. Elle se sauvegarde (une restauration
+  // qui la perdrait ferait réapparaître à la préparation des pièges que
+  // l'équipe croit couverts) ET elle part à la sortie d'usine (une maison
+  // neuve n'hérite pas des leçons d'une autre).
+  "state:lehren",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -494,6 +501,10 @@ const RESET_DEFAULTS = {
   // et elle est VIDE. « Aucune chaîne n'a été ouverte » est un fait ; `null`
   // serait un inconnu, et la porte le lit déjà comme tel (`sGet(KETTEN_KEY, null)`).
   "state:ketten": [],
+  // 01.10.2026 · S6 — la forme vide des leçons : la liste existe, et elle est
+  // VIDE. « Aucune leçon n'a été écrite » est un fait ; `null` serait un
+  // inconnu, et la porte le lit déjà comme tel (`sGet(LEHREN_KEY, null)`).
+  "state:lehren": [],
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
   // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,

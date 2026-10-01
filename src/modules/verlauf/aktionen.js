@@ -467,6 +467,13 @@ export const AKTION_LABEL = {
   kasten_angelegt: "Kasten angelegt",
   kasten_dupliziert: "Kasten dupliziert",
   katalog_preis: "Katalogpreis geändert",
+  // 01.10.2026 · S6 — LES TROIS GESTES DE L'ERFAHRUNGSGEDÄCHTNIS
+  // (`lib/erfahrung/repository.js`). Une leçon ne se supprime pas : elle se
+  // tient, se clôt avec son motif, se rouvre avec son motif. Trois faits,
+  // trois codes, chacun avec ses cinq traductions (K-1676).
+  lehre_festgehalten: "Lehre festgehalten",
+  lehre_geschlossen: "Lehre geschlossen",
+  lehre_wiedergeoeffnet: "Lehre wieder geöffnet",
   // 01.10.2026 · S3 — LES HUIT GESTES D'UNE HANDLUNGSKETTE (`lib/ketten/`).
   // Le OUI a sa propre ligne, séparée de l'exécution : c'est elle qu'on relit
   // six mois plus tard pour savoir qui a autorisé quoi, et la confondre avec
