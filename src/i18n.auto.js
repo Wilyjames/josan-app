@@ -1,6 +1,16 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · G5 — la prévision du régime de blocage. Aucune de ces
+    // phrases ne porte de chiffre : le compte et les noms voyagent à part
+    // (leçon de la file de décision, tt() ne coupe jamais sur un nombre).
+    "Kein Personalbestand gelesen: die Vorschau kann nichts zählen.": "Aucun effectif lu : la prévision ne peut rien compter.",
+    "Kein Dokumenttyp-Katalog gelesen: ohne ihn sperrt keine Regel jemanden.": "Aucun catalogue de types de documents lu : sans lui, aucune règle ne bloque personne.",
+    "Unbekannte Sperrregel: die Vorschau rechnet nur die bekannten Regime.": "Règle de blocage inconnue : la prévision ne calcule que les régimes connus.",
+    "Diese Sperrregel ist bereits aktiv.": "Cette règle de blocage est déjà active.",
+    "Diese Änderung würde niemanden neu sperren und niemanden freigeben.": "Ce changement ne bloquerait personne de plus et ne libérerait personne.",
+    "Mitarbeiter würden neu gesperrt": "collaborateurs seraient nouvellement bloqués",
+    "Mitarbeiter wären nicht mehr gesperrt": "collaborateurs ne seraient plus bloqués",
     "Ohne Dokument-Wurzel geht nichts ins Register.": "Sans racine de document, rien n'entre au registre.",
     "Ein Zeiger braucht ein Ziel: Art und Kennung.": "Un Zeiger a besoin d'une cible : sa nature et son identifiant.",
     "Diese Zielart kennt das Register nicht.": "Le registre ne connaît pas cette nature de cible.",
@@ -9591,6 +9601,16 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    // 01.10.2026 · G5 — la prévision du régime de blocage. Aucune de ces
+    // phrases ne porte de chiffre : le compte et les noms voyagent à part
+    // (leçon de la file de décision, tt() ne coupe jamais sur un nombre).
+    "Kein Personalbestand gelesen: die Vorschau kann nichts zählen.": "No staff list read: the preview cannot count anything.",
+    "Kein Dokumenttyp-Katalog gelesen: ohne ihn sperrt keine Regel jemanden.": "No document type catalogue read: without it, no rule blocks anyone.",
+    "Unbekannte Sperrregel: die Vorschau rechnet nur die bekannten Regime.": "Unknown blocking rule: the preview only computes the known regimes.",
+    "Diese Sperrregel ist bereits aktiv.": "This blocking rule is already active.",
+    "Diese Änderung würde niemanden neu sperren und niemanden freigeben.": "This change would block no one new and release no one.",
+    "Mitarbeiter würden neu gesperrt": "employees would be newly blocked",
+    "Mitarbeiter wären nicht mehr gesperrt": "employees would no longer be blocked",
     "Ohne Dokument-Wurzel geht nichts ins Register.": "Without a document root, nothing enters the register.",
     "Ein Zeiger braucht ein Ziel: Art und Kennung.": "A Zeiger needs a target: its kind and its identifier.",
     "Diese Zielart kennt das Register nicht.": "The register does not know this kind of target.",
@@ -19163,6 +19183,16 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    // 01.10.2026 · G5 — la prévision du régime de blocage. Aucune de ces
+    // phrases ne porte de chiffre : le compte et les noms voyagent à part
+    // (leçon de la file de décision, tt() ne coupe jamais sur un nombre).
+    "Kein Personalbestand gelesen: die Vorschau kann nichts zählen.": "Personel listesi okunmadı: önizleme hiçbir şey sayamaz.",
+    "Kein Dokumenttyp-Katalog gelesen: ohne ihn sperrt keine Regel jemanden.": "Belge türü kataloğu okunmadı: o olmadan hiçbir kural kimseyi engellemez.",
+    "Unbekannte Sperrregel: die Vorschau rechnet nur die bekannten Regime.": "Bilinmeyen engelleme kuralı: önizleme yalnızca bilinen rejimleri hesaplar.",
+    "Diese Sperrregel ist bereits aktiv.": "Bu engelleme kuralı zaten etkin.",
+    "Diese Änderung würde niemanden neu sperren und niemanden freigeben.": "Bu değişiklik kimseyi yeni engellemez ve kimseyi serbest bırakmaz.",
+    "Mitarbeiter würden neu gesperrt": "çalışan yeni olarak engellenir",
+    "Mitarbeiter wären nicht mehr gesperrt": "çalışan artık engellenmiş olmaz",
     "Ohne Dokument-Wurzel geht nichts ins Register.": "Belge kökü olmadan sicile hiçbir şey girmez.",
     "Ein Zeiger braucht ein Ziel: Art und Kennung.": "Bir Zeiger hedefe ihtiyaç duyar: türü ve kimliği.",
     "Diese Zielart kennt das Register nicht.": "Sicil bu hedef türünü tanımıyor.",
@@ -28735,6 +28765,16 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    // 01.10.2026 · G5 — la prévision du régime de blocage. Aucune de ces
+    // phrases ne porte de chiffre : le compte et les noms voyagent à part
+    // (leçon de la file de décision, tt() ne coupe jamais sur un nombre).
+    "Kein Personalbestand gelesen: die Vorschau kann nichts zählen.": "Nie odczytano stanu kadrowego: podgląd nie może nic policzyć.",
+    "Kein Dokumenttyp-Katalog gelesen: ohne ihn sperrt keine Regel jemanden.": "Nie odczytano katalogu typów dokumentów: bez niego żadna reguła nikogo nie blokuje.",
+    "Unbekannte Sperrregel: die Vorschau rechnet nur die bekannten Regime.": "Nieznana reguła blokowania: podgląd liczy tylko znane reżimy.",
+    "Diese Sperrregel ist bereits aktiv.": "Ta reguła blokowania jest już aktywna.",
+    "Diese Änderung würde niemanden neu sperren und niemanden freigeben.": "Ta zmiana nikogo nowego nie zablokuje i nikogo nie odblokuje.",
+    "Mitarbeiter würden neu gesperrt": "pracowników zostałoby nowo zablokowanych",
+    "Mitarbeiter wären nicht mehr gesperrt": "pracowników nie byłoby już zablokowanych",
     "Ohne Dokument-Wurzel geht nichts ins Register.": "Bez korzenia dokumentu nic nie wchodzi do rejestru.",
     "Ein Zeiger braucht ein Ziel: Art und Kennung.": "Zeiger potrzebuje celu: jego rodzaju i identyfikatora.",
     "Diese Zielart kennt das Register nicht.": "Rejestr nie zna tego rodzaju celu.",
@@ -38314,6 +38354,16 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    // 01.10.2026 · G5 — la prévision du régime de blocage. Aucune de ces
+    // phrases ne porte de chiffre : le compte et les noms voyagent à part
+    // (leçon de la file de décision, tt() ne coupe jamais sur un nombre).
+    "Kein Personalbestand gelesen: die Vorschau kann nichts zählen.": "Niciun efectiv citit: previzualizarea nu poate număra nimic.",
+    "Kein Dokumenttyp-Katalog gelesen: ohne ihn sperrt keine Regel jemanden.": "Niciun catalog de tipuri de documente citit: fără el, nicio regulă nu blochează pe nimeni.",
+    "Unbekannte Sperrregel: die Vorschau rechnet nur die bekannten Regime.": "Regulă de blocare necunoscută: previzualizarea calculează doar regimurile cunoscute.",
+    "Diese Sperrregel ist bereits aktiv.": "Această regulă de blocare este deja activă.",
+    "Diese Änderung würde niemanden neu sperren und niemanden freigeben.": "Această modificare nu ar bloca pe nimeni nou și nu ar elibera pe nimeni.",
+    "Mitarbeiter würden neu gesperrt": "angajați ar fi nou blocați",
+    "Mitarbeiter wären nicht mehr gesperrt": "angajați nu ar mai fi blocați",
     "Ohne Dokument-Wurzel geht nichts ins Register.": "Fără rădăcina documentului, nimic nu intră în registru.",
     "Ein Zeiger braucht ein Ziel: Art und Kennung.": "Un Zeiger are nevoie de o țintă: tipul și identificatorul ei.",
     "Diese Zielart kennt das Register nicht.": "Registrul nu cunoaște acest tip de țintă.",
