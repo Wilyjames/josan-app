@@ -127,6 +127,22 @@ export const MATERIAL_STATUS = Object.freeze({
  *  `statusVon` juste en dessous. */
 export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
 
+/**
+ *  LE STATUT POSE POUR DIRE « PAS DE STATUT ICI ».
+ *
+ *  01.10.2026, Wilfrid : « laisse sur tout les materiaux..la ou on ne
+ *  souhaiterais pas mettre le statut on laissera vide ». La premiere moitie
+ *  de la phrase est la regle des manuels, retrouvee. La seconde demandait
+ *  quelque chose qui n existait pas : un materiel qui porte une periode
+ *  recevait TOUJOURS un statut deduit, donc on ne pouvait pas le laisser vide.
+ *
+ *  NE PAS CONFONDRE AVEC L ABSENCE. Retirer un statut (la chaine vide) rend la
+ *  main a la deduction des manuels, et le statut revient. Cette marque-ci est
+ *  une DECISION : le materiel est bien la ce jour-la, il s ecrit avec sa
+ *  quantite, et il n a pas de statut. Elle ne s imprime jamais.
+ */
+export const OHNE_STATUS = "__ohne__";
+
 /** La longueur d'un statut. Un statut part sur un document facturé, dans une
  *  colonne ou dans la remarque : ce n'est pas un champ de commentaire. */
 export const MATERIAL_STATUS_MAX = 40;
@@ -500,7 +516,11 @@ export function materialStatusAmTag(bestellung, tag) {
   // sur tout ce qui suit — même hors de la période, même sans mode : c'est elle
   // qui dit que le matériel est là et dans quel état. Sans statut posé, la
   // déduction des manuels garde la main.
-  if (b.statusProTag && b.statusProTag[t]) return b.statusProTag[t];
+  if (b.statusProTag && b.statusProTag[t]) {
+    // la marque « sans statut » ne rend rien : le materiel reste la, le statut
+    // ne s ecrit pas. C est `istAmTag` qui dit la presence, pas cette fonction.
+    return b.statusProTag[t] === OHNE_STATUS ? null : b.statusProTag[t];
+  }
   // 01.10.2026 : ICI, RIEN NE FILTRE, ET C EST UNE DECISION PAYEE AU BANC.
   // Wilfrid a dit « ce nest que certain materiel qui doivent avoir les
   // statuts », et le Wortlaut 262 nomme lesquels (voir `STATUS_MATERIALIEN`).
@@ -523,6 +543,24 @@ export function materialStatusAmTag(bestellung, tag) {
   if (t === b.von) return MATERIAL_STATUS.AUFBAU;
   if (t === b.bis) return MATERIAL_STATUS.ABBAU;
   return MATERIAL_STATUS.VORHALTUNG;
+}
+
+/**
+ *  `istAmTag(bestellung, tag)` : ce materiel est-il LA ce jour-la ?
+ *
+ *  POURQUOI CETTE FONCTION EXISTE. Le code demandait sa presence a
+ *  `materialStatusAmTag`, en lisant « pas de statut » comme « pas la ». Les
+ *  deux se confondaient tant qu un materiel present avait toujours un statut.
+ *  Depuis qu on peut laisser un statut VIDE a dessein, les confondre ferait
+ *  DISPARAITRE du document un materiel reellement commande.
+ */
+export function istAmTag(bestellung, tag) {
+  const b = bestellungLesen(bestellung);
+  const t = tagVon(tag);
+  if (!b || !t) return false;
+  if (b.statusProTag && b.statusProTag[t]) return true;
+  if (!b.von || !b.bis || !b.modus) return false;
+  return t >= b.von && t <= b.bis;
 }
 
 // ------------------------------------------------------------
@@ -614,7 +652,7 @@ export function unterschreitungenAmTag({ material, tag, gemeldet } = {}) {
   for (const roh of liste(material)) {
     const z = bestellungLesen(roh);
     if (!z || !z.artikel) continue;
-    if (!materialStatusAmTag(z, t)) continue;
+    if (!istAmTag(z, t)) continue;
     const art = artikelVon(z.artikel);
     const kuerzel = art ? art.kuerzel : (z.text || z.name || z.artikel);
     const gem = mengen.has(z.artikel) ? mengen.get(z.artikel) : null;
@@ -750,7 +788,7 @@ export function spaltenAmTag({ vorlage, material, tag, gemeldet } = {}) {
   for (const roh of liste(material)) {
     const z = bestellungLesen(roh);
     if (!z) continue;
-    if (!materialStatusAmTag(z, t)) continue;
+    if (!istAmTag(z, t)) continue;
     const art = artikelVon(z.artikel);
     const gem = mengen.has(z.artikel) ? mengen.get(z.artikel) : null;
     const gemM = meter.has(z.artikel) ? meter.get(z.artikel) : null;
@@ -836,9 +874,11 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
       offen.push({ feld: "material.modus", artikel: z.artikel, grund: "Für diese Bestellung fehlt die Art: Aufenthalt oder täglich" });
       continue;
     }
-    const st = materialStatusAmTag(z, t);
     // Hors periode : ce materiel n'est PAS la ce jour-la, et il ne s'ecrit pas.
-    if (!st) continue;
+    if (!istAmTag(z, t)) continue;
+    // Il est la. Son statut peut etre vide, par decision (`OHNE_STATUS`) : il
+    // s'ecrit alors avec sa quantite, et sans statut.
+    const st = materialStatusAmTag(z, t);
     const art = artikelVon(z.artikel);
     // Clause 238 ④ : la quantite du GSM-R ne quitte pas sa colonne, statut
     // compris. MAIS SEULEMENT LA OU IL A UNE COLONNE. Le gabarit FWD n'en a
@@ -859,15 +899,15 @@ export function bemerkungBefund({ vorlage, material, tag, gemeldet, freitext } =
       gemeldetMeter: meter.has(z.artikel) ? meter.get(z.artikel) : null,
       vorlage: v,
     });
-    if (p) { posten.push(p); postenStatus.push(st); }
-    if (!statusse.includes(st)) statusse.push(st);
+    if (p) { posten.push(p); postenStatus.push(st || ""); }
+    if (st && !statusse.includes(st)) statusse.push(st);
   }
 
   if (!posten.length) return { text: "", posten: [], statusse: [], ausgelassen, offen };
   const ft = txt(freitext);
   return {
     text: (statusse.length > 1
-      ? [...posten.map((p, i) => `${p} ${postenStatus[i]}`), ...(ft ? [ft] : [])]
+      ? [...posten.map((p, i) => (postenStatus[i] ? `${p} ${postenStatus[i]}` : p)), ...(ft ? [ft] : [])]
       : [...posten, ...(ft ? [ft] : []), ...statusse]).join(", "),
     posten, statusse, ausgelassen, offen,
   };

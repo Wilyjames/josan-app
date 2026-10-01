@@ -14461,6 +14461,150 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
 
+/* ============================================================
+   LE CHAMP QUI SORTAIT DE L ECRAN, 02.10.2026. Capture de Wilfrid sur le
+   Baustellen-Postfach au telephone : « c est une catastrophe ».
+   ============================================================ */
+
+/* 19 · UN PLANCHER DE 257 PX DANS UNE RANGEE DE 209. Le champ de la note,
+   .inp.w-text, porte min-width:24ch depuis la ligne 116 de cette feuille.
+   Vingt-quatre caracteres font 257 px. Quand la pastille du chantier est
+   COURTE, la rangee ne s enroule pas, l etiquette ne recoit que 209 px, et le
+   champ refuse de descendre sous son plancher : il finit a 401 px pour une
+   rangee qui s arrete a 352. Quarante-neuf pixels hors de l ecran, et l invite
+   « z. B. Zustand bei Ankunft, Absperrung » coupee en plein mot.
+   MESURE DE LA CONDITION, parce qu elle ne se voit pas toujours : avec un nom
+   de chantier LONG la rangee s enroule et rien ne deborde. C est la pastille
+   courte qui declenche le defaut. Je l ai reproduit en raccourcissant la
+   pastille a la main, comme sur la capture : 401 px de bord droit, puis 352.
+   DEUX REGLES, ET LA SECONDE EST CELLE QUI REND L ECRAN CALME.
+   Le plancher d abord : un champ qui doit tenir dans son conteneur ne peut pas
+   porter un minimum plus large que le telephone. La maison le savait deja pour
+   UN ecran (.taa-f .inp.w-text, min-width:0, ligne 4807) ; c est la regle
+   generale qui manquait, et c est la quatrieme fois aujourd hui qu un remede
+   juste attendait d etre recopie au lieu d etre pose une fois.
+   La pastille ensuite : elle prend sa propre ligne, et le champ retrouve la
+   largeur entiere au lieu des 209 px qui lui restaient. Elle se lit alors
+   comme une bande de contexte qui nomme le chantier, ce qu elle est.
+   MESURE a 375 px : le champ passe de 257 px deborde a 330 px dans sa rangee ;
+   zero debordement sur l ecran. */
+@media screen and (max-width:620px){
+ .inp.w-text{min-width:0}
+ .feld-reihe>.wchip{flex:1 1 100%}
+}
+/* ---- fin LE CHAMP QUI SORTAIT DE L ECRAN ---- */
+
+/* 20 · LA PETITE ECRITURE QUI CRIAIT PLUS FORT QUE LE TITRE. Wilfrid, devant
+   le meme ecran : « ce n est pas raffinee et harmonieux c est trop grossier ».
+   LA MESURE. Sur ce seul ecran, 49 elements .fns s affichaient en QUATRE
+   tailles : 11,5, 12, 14 et 16 px. La note du bas, « Das Foto gehoert zu
+   DIESER Baustelle », faisait 16 px : plus grosse que le titre de la section
+   (15 px) et que tous les boutons. La ligne la moins importante criait le plus
+   fort, et c est cela qui se lit comme « grossier » : la hierarchie inversee.
+   LA CAUSE, ligne 385 de cette feuille : .fns ne pose QUE la couleur. La
+   « fine ecriture » n a jamais eu de taille, elle herite de l ambiante, qui
+   vaut 16 px sur un telephone. Elle valait donc ce que valait son voisinage,
+   d ou les quatre tailles pour une seule classe.
+   Elle recoit sa taille. Les endroits qui lui en donnent deja une, plus
+   precis, gardent la leur : ce bloc ne leur enleve rien.
+   MESURE : quatre tailles puis trois, et les six elements de 16 px et les
+   trente de 14 px descendent a 12. */
+.fns{font-size:var(--fs-xs);line-height:1.45}
+
+/* 21 · LE SELECTEUR QUI S EMPILAIT EN MARCHES. Les quatre choix du document
+   (Leistungsnachweis, Rechnung, Tankbeleg, Foto) prenaient 192, 126, 180 et
+   137 px : deux rangees inegales, qui se lisent comme un empilement et non
+   comme un choix. Cent pixels de chrome avant le premier champ.
+   Les cases deviennent EGALES, deux par rangee. Rien n est raccourci : les
+   mots de la maison restent entiers, c est la grille qui range. La hauteur ne
+   change pas (44 px, le plancher du doigt), mais l oeil y lit quatre choix de
+   meme rang au lieu d un escalier.
+   MESURE a 375 px : 192/126/180/137 px, puis 158 px pour les quatre. */
+@media screen and (max-width:620px){
+ .sec-b>.seg{gap:6px;padding:4px}
+ .sec-b>.seg>button{flex:1 1 calc(50% - 6px);min-width:0;font-size:var(--fs-sm);
+  padding-left:6px;padding-right:6px}
+}
+/* ---- fin LA PETITE ECRITURE ET LE SELECTEUR ---- */
+
+/* 22 · LES MENUS DE CHAQUE MODULE, EN GRILLE AU LIEU D UN ESCALIER.
+   Wilfrid : « meme les menus de chaque modules..corrige tout les modules,
+   menu, texte ».
+   LA MESURE, a 375 px, avant. Le menu du Material prenait 191 px sur QUATRE
+   rangees, avec des cases de 133 a 349 px : un escalier. Unterkunft, 144 px
+   sur trois rangees, de 173 a 349. Lohn-Monat, de 157 a 189. Chaque menu
+   dessinait une marche differente, et c est cela qui se lit comme du
+   desordre : non pas la hauteur, mais l IRREGULARITE.
+   LA GRILLE. Les cases deviennent egales et la rangee en place autant que la
+   largeur permet. Rien n est raccourci : les mots de la maison restent
+   entiers, c est la grille qui range. La borne de 96 px laisse trois colonnes
+   a 375 px, soit 112 px par case.
+   MESURE, apres : Material 191 px et quatre rangees deviennent 130 px et
+   DEUX ; Unterkunft 144 et trois deviennent 133 et deux ; Lohn-Monat passe de
+   97 a 116, Kosten et Erloese de 97 a 102. Les deux derniers paient quelques
+   pixels, et c est le prix de la regularite. Aucun mot coupe, aucun
+   debordement sur les cinq ecrans mesures.
+   L ONGLET QUI DEFILE RESTE A PART. La classe ln-reiter porte les treize
+   onglets des Leistungsnachweise dans une bande qui defile, posee le 30.09
+   avec sa raison. Elle est nommement exclue : une grille y mettrait treize
+   cases sur cinq rangees, ce que cette bande evitait justement.
+   ET UNE FAUTE DE MA SONDE, corrigee en route. Elle a accuse
+   « Mitarbeiter-Verlauf » d etre un mot ecrase dans 112 px. Un trait d union
+   est une occasion de coupure, et le navigateur s en sert : le mot se coupe
+   proprement en deux. Le plus long morceau se mesure entre espaces ET traits,
+   pas entre espaces seuls. */
+@media screen and (max-width:620px){
+ .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+  gap:6px;padding:4px}
+ .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
+  padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
+}
+/* ---- fin LES MENUS DE CHAQUE MODULE ---- */
+
+/* 23 · LA CELLULE EN FICHE QUI DEBORDAIT DE SON ETIQUETTE. Balayage des 64
+   entrees : vingt-deux cellules debordaient sur quatre ecrans, toutes de la
+   meme facon. Material-QR dix-huit, Kfz-Kosten deux, Auto et Mitarbeiter une,
+   Fuehrerscheine une.
+   LA CAUSE, mesuree sur une cellule. En mode fiche, une cellule est une
+   rangee flexible : son etiquette est un ::before qui prend 38 pour cent,
+   puis viennent les valeurs. Pour « 📦 Absperrgitter (Bauzaun) », l etiquette
+   prend 64 px, les ecarts 22, et il reste moins que le plus long mot de la
+   valeur. La rangee ne pouvant pas passer a la ligne, la valeur sort.
+   Elle peut desormais passer a la ligne. Une cellule qui tient garde sa
+   rangee ; celle qui ne tient pas met sa valeur SOUS son etiquette, ce qui
+   est la forme naturelle d une fiche.
+   MESURE : vingt-deux debordements puis zero sur les quatre ecrans. La
+   hauteur croit de trois pour cent sur Material-QR, et de rien ailleurs. */
+@media screen and (max-width:620px){
+ .tbl-karten .tbl td{flex-wrap:wrap}
+}
+
+/* 24 · DIX IDENTIFIANTS TECHNIQUES ECRITS A LA VERTICALE. Sur les
+   Entscheidungen, des noms de champ comme « pflichtVorEinsatz » ou
+   « dokumentAuffaelligkeiten » tenaient dans 122 px et se coupaient en plein
+   milieu. Ce ne sont ni des mots de la langue, qu on ne coupe pas, ni des
+   noms de fichier, qu on peut couper n importe ou : ce sont des identifiants
+   en casse chameau, qu aucune regle CSS ne sait couper a ses bosses.
+   LA CAUSE N EST PAS LE MOT, C EST SON LOGEMENT. La liste des champs est une
+   grille de DEUX colonnes de 159 px, gardee telle quelle sur un ecran de
+   375 px. Meme famille que le Wochenplan : un dessin de bureau pose sur un
+   telephone.
+   DEUX REMEDES MESURES, ET LE MOINS CHER GAGNE. Passer toute la grille sur
+   une colonne efface les dix defauts mais fait grandir la page de VINGT pour
+   cent (23 757 px a 28 637). Ne faire passer sur toute la largeur que les
+   paires qui PORTENT un identifiant donne le meme zero pour quatre pour cent
+   (24 689 px). Les autres paires gardent leurs deux colonnes.
+   MESURE : dix textes verticaux puis zero ; la boite de l identifiant passe
+   de 122 a 143 px ; aucun debordement. */
+@media screen and (max-width:620px){
+ .ef-gitter>.ef-paar:has(.ef-mono){grid-column:1 / -1}
+}
+/* ---- fin LES CELLULES EN FICHE ET LES IDENTIFIANTS ---- */
+
+
+
+
+
 
 
 

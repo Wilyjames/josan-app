@@ -140,7 +140,7 @@ import {
   SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
   artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
-  statusProTagLesen, statusVon, MATERIAL_STATI, tagEchtesDatum,
+  statusProTagLesen, statusVon, MATERIAL_STATI, OHNE_STATUS, istAmTag, tagEchtesDatum,
 } from "./lnwMaterial.js";
 import { LNW_SPALTEN } from "./lnwVordruck.js";
 
@@ -150,6 +150,12 @@ export {
   SPALTEN, ARTIKEL_KATALOG, ARTIKEL_IDS, NUR_SPALTE, ZEILEN_PRO_BLATT,
   artikelVon, zahlSchreiben,
   MATERIAL_STATI, statusVon, statusProTagLesen,
+  // 01.10.2026 : la marque « sans statut » et le test de PRESENCE passent par
+  // cette porte, comme le reste du moteur du materiel. L ecran du
+  // Schicht-Detail n importe que d ici ; les bancs, eux, lisent lnwMaterial.js
+  // en direct, et c est pourquoi ils n ont pas vu l export manquant. Le
+  // navigateur l a vu tout de suite.
+  OHNE_STATUS, istAmTag,
 };
 
 /** Les sept champs du Kopf, dans l'ordre ou les manuels les nomment.
