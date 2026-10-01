@@ -31,7 +31,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { spawnSync } from "node:child_process";
-import { statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import process from "node:process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -324,6 +324,21 @@ describe("V10 · étage CHAÎNE · trois codes de sortie, et le 2 ne se confond 
     // Le fichier n'existe pas : le refus du chemin OU le refus du fichier
     // absent, jamais une application. Aucun des deux ne touche un monde.
     expect(`${r.stdout}${r.stderr}`).toMatch(/REFUS|Datei fehlt/);
+  });
+
+  it("㉕ viser un autre monde reste une LECTURE : la référence versionnée n'est re-posée que sans --ziel", () => {
+    // Leçon du 12.09, payée sur-le-champ : viser le staging avait RE-POSÉ la
+    // référence versionnée, qui suit la production. Une garde qui écrit sa
+    // mémoire depuis une base qu'elle ne garde pas trouverait « normale », au
+    // tour suivant, une dérive de la production. La mission B2 devait laisser
+    // cette garde intacte ; ce contrôle est là pour qu'un remaniement futur ne
+    // la défasse pas en passant.
+    const src = readFileSync(join(RACINE, "scripts", "v10", "balayage", "migrations-wache.mjs"), "utf8");
+    expect(src, "la re-pose est conditionnée par l'absence de --ziel")
+      .toMatch(/if \(!ZIEL && \(v\.verdikt === "REFERENZ_NEU"/);
+    const repose = src.split("writeFileSync(REFERENZ_DATEI");
+    expect(repose, "un seul endroit écrit la référence").toHaveLength(2);
+    expect(repose[0].slice(-600), "et il est sous le garde-fou !ZIEL").toMatch(/!ZIEL/);
   });
 
   it("㉔ importer ces deux scripts n'exécute PAS leur main", () => {
