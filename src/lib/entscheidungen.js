@@ -1033,7 +1033,13 @@ export function zaehlerFuerMenue(profil, welt) {
   const stumm = new Map();
   for (const e of liste) {
     if (e.nichtGemessen) { stumm.set(e.ziel, (stumm.get(e.ziel) || 0) + 1); continue; }
-    zahl.set(e.ziel, (zahl.get(e.ziel) || 0) + 1);
+    // 01.10.2026 · Wilfrid : « les notifications sur les menus ne fonctionnent
+    // plus ». LA PASTILLE COMPTE DES CAS, PAS DES LIGNES. Une source qui ne
+    // rend qu'un compte (`bestaetigungOffen: 7`) fait UNE entrée qui porte
+    // `anzahl: 7` ; compter les entrées écrivait « 1 » sur un menu qui avait
+    // sept Schichten à confirmer. Une entrée nommée porte `anzahl: 1`.
+    const n = Number.isFinite(e.anzahl) && e.anzahl > 0 ? e.anzahl : 1;
+    zahl.set(e.ziel, (zahl.get(e.ziel) || 0) + n);
   }
   const out = {};
   for (const [ziel, n] of zahl) out[ziel] = n;

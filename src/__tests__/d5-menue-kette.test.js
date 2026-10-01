@@ -92,18 +92,27 @@ describe("D5 ① — le compteur du menu est celui de la file, sur un monde inve
 
   it("une source mesurée donne un chiffre, et c'est LUI que la pastille écrit", () => {
     const z = zaehlerFuerMenue("chefin", WELT);
-    expect(z.unbest, "la file ne compte pas les Bestätigungen mesurées").toBe(1);
+    // 01.10.2026 · Wilfrid : la pastille compte les CAS. Trois Schichten non
+    // confirmées s'écrivent « 3 » ; le « 1 » d'avant comptait l'entrée de la
+    // file, pas les Schichten.
+    expect(z.unbest, "la file ne compte pas les Bestätigungen mesurées").toBe(3);
     const p = menueZaehler("unbest", z, {});
-    expect(zaehlerAnzeige(p)).toBe("1");
+    expect(zaehlerAnzeige(p)).toBe("3");
+    // Deux chantiers nommés sans LN : deux cas, deux.
+    expect(z.ln).toBe(2);
   });
 
-  it("une source MUETTE donne `null`, et la pastille écrit « — », jamais « 0 »", () => {
+  it("une source MUETTE donne `null`, et la pastille se tait, jamais « 0 »", () => {
     const z = zaehlerFuerMenue("chefin", WELT);
     // `material` n'a aucune source dans ce monde : la règle la rend muette.
     expect(z.material, "une source non lue vaut zéro").toBeNull();
     const p = menueZaehler("material", z, {});
     expect(p.zahl).toBeNull();
-    expect(zaehlerAnzeige(p)).toBe("—");
+    // 01.10.2026 · Wilfrid : un « — » permanent sur huit menus n'avertissait
+    // plus de rien. Le `null` reste (le compteur ne se déguise pas en zéro) ;
+    // c'est l'affichage qui se tait.
+    expect(zaehlerAnzeige(p)).toBeNull();
+    expect(zaehlerAnzeige(p)).not.toBe("0");
   });
 
   it("un monde entièrement muet ne rend AUCUN zéro rassurant", () => {

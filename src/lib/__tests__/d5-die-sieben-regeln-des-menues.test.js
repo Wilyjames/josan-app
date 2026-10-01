@@ -71,8 +71,14 @@ describe("D5 ① — le compteur vient de la file, et il dit ce qu'il n'a pas me
     expect(z.vollstaendig).toBe(true);
   });
 
-  it("la pastille : « — » pour l'inconnu, rien pour un zéro mesuré, le nombre sinon", () => {
-    expect(zaehlerAnzeige({ zahl: null })).toBe(ZAEHLER_UNBEKANNT_ZEICHEN);
+  // 01.10.2026 · Wilfrid, en production : le « — » restait allumé en permanence
+  // sur huit menus que la barre ne mesure pas, et noyait les vrais chiffres.
+  // L'inconnu n'a plus de pastille ; il n'écrit JAMAIS « 0 » pour autant, et
+  // son infobulle (`zaehlerWort`, App.jsx) garde « Nicht gemessen ».
+  it("la pastille : rien pour l'inconnu (jamais « 0 », jamais « — »), rien pour un zéro mesuré, le nombre sinon", () => {
+    expect(zaehlerAnzeige({ zahl: null })).toBeNull();
+    expect(zaehlerAnzeige({ zahl: null })).not.toBe("0");
+    expect(zaehlerAnzeige({ zahl: null })).not.toBe(ZAEHLER_UNBEKANNT_ZEICHEN);
     expect(zaehlerAnzeige({ zahl: 0 }), "un zéro mesuré n'a pas de pastille").toBeNull();
     expect(zaehlerAnzeige({ zahl: 12 })).toBe("12");
     expect(zaehlerAnzeige(null)).toBeNull();
