@@ -82,6 +82,9 @@ export const PAKET_LUECKEN = {
   befunde_unbekannt: "Die Prüfpunkte wurden nicht erhoben: das Paket sagt nichts über Deckung, nur über Dokumente.",
   befund_offen: "Prüfpunkt offen.",
   befund_nicht_bewertet: "Prüfpunkt nicht bewertet: eine Quelle fehlt oder war nicht lesbar.",
+  // 01.10.2026 · K2 — la couverture des exigences, enfin évaluable.
+  anforderung_offen: "Anforderung nicht gedeckt.",
+  anforderung_nicht_bewertet: "Anforderung nicht bewertet: eine Quelle, eine Regel oder eine Angabe fehlt.",
 };
 
 /** Ce que le paquet démontre et ce qu'il ne permet pas de conclure. */
@@ -168,13 +171,42 @@ function normBefund(b) {
  *  La somme du manifeste se pose ensuite (`nachweisPaketErstellen`). */
 export function nachweisPaketManifest({
   eintraege = [], ziel = null, ziele = null, zeitraum = null, erstelltVon = null, erstelltAm = null,
-  empreinten = {}, stand = null, vorgaengerSumme = null, befunde = null,
+  empreinten = {}, stand = null, vorgaengerSumme = null, befunde = null, deckung = null,
 } = {}) {
   const zieleListe = zieleVon(ziel, ziele);
   const erstes = zieleListe[0];
   const treffer = trefferVon(eintraege, zieleListe, zeitraum);
-  const luecken = [{ code: "deckung_nicht_bewertet", text: PAKET_LUECKEN.deckung_nicht_bewertet }];
+  const luecken = [];
   const luecke = (code, extra = {}) => luecken.push({ code, text: PAKET_LUECKEN[code], ...extra });
+
+  // ============================================================
+  //  01.10.2026 · K2 — LA COUVERTURE, QUAND ELLE A ÉTÉ MESURÉE.
+  //
+  //  En K0 et en K1, `deckung_nicht_bewertet` était TOUJOURS déclarée, parce
+  //  que le moteur du §8 n'existait pas : sans lui, aucun paquet ne pouvait
+  //  affirmer que ce qui était exigé est là. Le moteur existe
+  //  (`lib/dokument/deckung.js`) ; l'appelant lui passe son résultat, et la
+  //  lacune tombe — mais elle ne tombe QUE pour une couverture réellement
+  //  mesurée, et ce qui n'est pas couvert entre comme lacune, exigence par
+  //  exigence, avec son code et son résultat.
+  //
+  //  SANS RÉSULTAT DE COUVERTURE, RIEN NE CHANGE : la lacune reste la
+  //  première, et le paquet continue de dire qu'il ne prouve aucune
+  //  complétude. Un appelant qui oublie d'évaluer n'obtient pas un paquet
+  //  plus propre : il obtient le même qu'hier.
+  // ============================================================
+  const deckungGemessen = deckung && typeof deckung === "object" && txt(deckung.ergebnis)
+    && deckung.ergebnis !== "nicht_bewertet";
+  if (!deckungGemessen) luecke("deckung_nicht_bewertet");
+  if (deckung && typeof deckung === "object") {
+    for (const r of Array.isArray(deckung.ergebnisse) ? deckung.ergebnisse : []) {
+      if (!r || r.nichtAnwendbar) continue;
+      const code = r.anforderung ? txt(r.anforderung.code) : null;
+      if (r.ergebnis === "gedeckt") continue;
+      if (r.ergebnis === "nicht_bewertet") luecke("anforderung_nicht_bewertet", { anforderung: code });
+      else luecke("anforderung_offen", { anforderung: code, ergebnis: r.ergebnis, blockierend: r.blockierend === true });
+    }
+  }
 
   if (!stand || stand.fehlendeQuellen == null) luecke("quellen_unbekannt");
   else for (const q of stand.fehlendeQuellen) luecke("quelle_nicht_lesbar", { quelle: q });
@@ -227,10 +259,20 @@ export function nachweisPaketManifest({
     erstelltVon: txt(erstelltVon) || null,
     quelle: stand ? { quelle: stand.quelle, leserVersion: stand.leserVersion, gelesenAm: stand.gelesenAm } : null,
     vorgaengerSumme: txt(vorgaengerSumme) || null,
-    // JAMAIS vrai en K0 ni en K1 : la couverture des exigences est de K2.
-    // Un export réussi n'est pas un dossier complet.
-    vollstaendig: false,
-    bewertung: "nicht_bewertet",
+    // UN PAQUET EST COMPLET QUAND IL N'A PLUS RIEN À DÉCLARER, et pas parce
+    // que l'export a réussi. L'invariant tient tout seul : chaque manque
+    // connu est une lacune, donc « aucune lacune » est la seule définition
+    // honnête de la complétude. Une empreinte seulement recalculée, une
+    // source illisible, une exigence ouverte, un point non relevé : chacun
+    // laisse une lacune, et chacun suffit à dire non.
+    vollstaendig: luecken.length === 0,
+    bewertung: deckungGemessen ? txt(deckung.ergebnis) : "nicht_bewertet",
+    // Le périmètre de la couverture, dit avec elle : un verdict sans son
+    // périmètre est une opinion.
+    deckung: deckung && typeof deckung === "object"
+      ? { ergebnis: txt(deckung.ergebnis) || null, anteil: deckung.anteil || null,
+        blockierend: Array.isArray(deckung.blockierend) ? deckung.blockierend : null }
+      : null,
     anzahl: stueckliste.length,
     stueckliste,
     // `null` tant que les points n'ont pas été relevés ; `[]` quand ils l'ont
@@ -246,10 +288,10 @@ export function nachweisPaketManifest({
  *  sa somme SHA-256 sur le JSON canonique. `empreinteLesen(dateiId)` rend
  *  `{ sha256, stand }` (par défaut `dateiEmpreinte` de lib/files.js). */
 export async function nachweisPaketErstellen({ eintraege = [], ziel = null, ziele = null, zeitraum = null,
-  erstelltVon = null, stand = null, vorgaengerSumme = null, befunde = null,
+  erstelltVon = null, stand = null, vorgaengerSumme = null, befunde = null, deckung = null,
   empreinteLesen = null, jetzt = null } = {}) {
   const lesen = empreinteLesen || (await import("../files.js")).dateiEmpreinte;
-  const gemeinsam = { eintraege, ziel, ziele, zeitraum, erstelltVon, stand, vorgaengerSumme, befunde };
+  const gemeinsam = { eintraege, ziel, ziele, zeitraum, erstelltVon, stand, vorgaengerSumme, befunde, deckung };
   const vorab = nachweisPaketManifest({ ...gemeinsam, erstelltAm: jetzt });
   const empreinten = {};
   for (const posten of vorab.stueckliste) {
