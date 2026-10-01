@@ -14212,6 +14212,29 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .geld-banner>.k2-in{min-width:0;max-width:100%}
 /* ---- fin LA BANDE REIHENFOLGE ---- */
 
+/* 13 · LES COMMANDES DES BANDEAUX, A LA HAUTEUR DE LEUR VOISINE (demande de
+   la fenetre integratrice, 01.10.2026). Au bureau, le bouton
+   « Feinjustierung » faisait QUINZE pixels de haut a cote d un selecteur de
+   33 : un lien nu, sans rembourrage, pose dans une rangee de commandes.
+   « Matrix fuellen » et « Simulation starten » portaient le meme defaut, et
+   les quatre pastilles de compte des memes bandeaux en faisaient 19.
+   LE PRECEDENT EST DANS CETTE FEUILLE, et il tranche la question de la
+   portee : sous 560 px, .geld-banner.reihe>.linkbtn recoit deja 44 px pour
+   TOUTES ces commandes, pastilles comprises. La maison les traite donc
+   uniformement au telephone ; les traiter uniformement au bureau n invente
+   rien, cela etend ce qui est deja decide.
+   La hauteur n est pas un nombre choisi au hasard : c est celle du
+   selecteur voisin, 33 px, que la fenetre 1 a nommee comme reference.
+   La borne commence a 561 px pour laisser la regle du telephone intacte.
+   MESURE a 1440 px : les sept commandes passent de 15 et 19 px a 33 px,
+   exactement la hauteur du selecteur. */
+@media screen and (min-width:561px){
+ .geld-banner>.linkbtn{min-height:33px;display:inline-flex;align-items:center;
+  padding:4px 10px;border-radius:8px}
+}
+/* ---- fin LES COMMANDES DES BANDEAUX ---- */
+
+
 
 
 
