@@ -61,6 +61,25 @@ Deux fenêtres l'ont payé le 01.10, dans les deux sens :
 
 Et le corollaire, vérifié lui aussi : une sonde qui groupe des éléments par **ordonnée exacte** déclare « seul sur sa ligne » un élément qui ne l'est pas. Grouper par **chevauchement vertical**.
 
+### La douzième : mesurer ce qui est replié
+
+**Un `<details>` fermé rend quand même des `getClientRects()`**, et leur largeur est celle d'une mise en page jamais faite. Mesuré par la fenêtre 2 le 01.10 : un `<pre>` à **76 px de large et 29 lignes** dans un écran de 355, c'est-à-dire l'image exacte des « mots écrits à la verticale ». Elle a écrit une règle CSS contre ce chiffre, puis son A/B l'a démentie : une fois le dépliant OUVERT, **306 px et 6 lignes**, et la règle ne changeait rien.
+
+Ce piège est **pire que l'`innerText` vide** sous un parent replié : un vide se voit, un nombre plausible se croit.
+
+Deux gestes, dans cet ordre :
+
+1. **Ouvrir tout ce qui se replie avant de mesurer** (`details[open]`, panneaux, accordéons).
+2. **Faire l'A/B dans la feuille avant de poser une règle** : retirer la règle et remesurer. Si rien ne bouge, la règle ne corrige rien, et elle serait une correction sans cause.
+
+### La treizième : prendre un saut de ligne dur pour une colonne étroite
+
+Une boîte de ligne étroite n'est pas forcément un texte comprimé : **ce peut être la boîte d'un saut de ligne dur**. La fenêtre 2 a eu **dix faux suspects** avant de corriger sa méthode, et deux vrais défauts derrière eux (une date coupée après son trait d'union, une unité orpheline).
+
+Le critère juste : n'accuser une lettre seule sur sa ligne qu'en **attribuant chaque CARACTÈRE à sa boîte**, par un `Range` posé caractère par caractère, et non en lisant la largeur des rectangles.
+
+C'est la même famille que les fautes n° 9 et n° 11 : la mesure est juste, le **critère** est faux, et c'est pire qu'une mesure absente parce qu'il a l'air de travailler.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.

@@ -4,6 +4,8 @@
 //  téléphone ET ordinateur »).
 //
 //    node scripts/handbuch/revue-premium-30-09.mjs [dossier] [écran,écran,…]
+//    JOSAN_URL=http://localhost:5174 pour viser un autre serveur local
+//    JOSAN_BREITEN="1440x900,375x812" pour choisir les largeurs (clause 311)
 //
 //  Nécessite Chrome, puppeteer-core et le serveur de dev (JOSAN_URL, par
 //  défaut http://localhost:5173). La démo locale (?dev=dispo, ?dev=ma) met
@@ -97,7 +99,27 @@ export const ALLGEMEIN = [
   "Corrigé partout sous 1020 px : l'ombre du tiroir fermé voilait les 70 premiers pixels du bord gauche ; elle ne vit plus qu'avec le tiroir ouvert.",
 ];
 
-const BREITEN = [{ w: 1280, h: 860, dpr: 1 }, { w: 768, h: 1024, dpr: 1 }, { w: 375, h: 812, dpr: 2 }];
+// 01.10.2026 . clause 311 . LES LARGEURS SE DEMANDENT, et le defaut ne bouge
+// pas. La revue du 30.09 photographiait a 1280, 768 et 375 ; le redessin 311
+// veut 1440 et 375. Plutot que de changer le defaut sous les pieds de qui
+// relit les 110 clichés du 30.09, la liste se passe par l environnement :
+//   JOSAN_BREITEN="1440x900,375x812" node scripts/handbuch/revue-premium-30-09.mjs ...
+// Chaque entree est <largeur>x<hauteur>, et le rapport de pixels vaut 2 sous
+// 500 px (un telephone), 1 au-dessus : photographier un telephone a 1 rend une
+// image qu on croit nette et ou les demi-pixels de la charte disparaissent.
+const BREITEN = (() => {
+  const brut = String(process.env.JOSAN_BREITEN || "").trim();
+  if (!brut) return [{ w: 1280, h: 860, dpr: 1 }, { w: 768, h: 1024, dpr: 1 }, { w: 375, h: 812, dpr: 2 }];
+  const out = [];
+  for (const part of brut.split(",")) {
+    const m = part.trim().match(/^(\d+)x(\d+)$/);
+    if (!m) { console.log(`REVUE: largeur ignoree (« ${part.trim()} ») — format attendu <largeur>x<hauteur>`); continue; }
+    const w = Number(m[1]);
+    out.push({ w, h: Number(m[2]), dpr: w < 500 ? 2 : 1 });
+  }
+  if (!out.length) throw new Error("JOSAN_BREITEN ne contient aucune largeur lisible");
+  return out;
+})();
 const THEMEN = [{ name: "hell", attr: "light" }, { name: "dunkel", attr: "dark" }];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
