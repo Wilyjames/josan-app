@@ -33,3 +33,22 @@ Ce que les agents des phases E et F, W7 et l'intégration ont laissé ouvert par
 - 264 : l'Einsatzleiter a accès à tout ce qui concerne le matériel (la vue « material » est dans son menu ; les notifications de F1 lui parviennent).
 - 265 : tout ce qui est vert part en staging et en production ; la retenue de la clause 228 (captures premium avant déploiement) est levée.
 - 263 : le LN digital (mission L2 lancée).
+
+## Ajouts de la nuit du 30.09 au 01.10 (fenêtre 1, pour la reprise depuis l'autre compte)
+
+### Tranchés par Wilfrid cette nuit
+- 272 : le temps de trajet n'est pas payé comme temps de travail (fenêtre Tankgeld).
+- 273 : seuils Tankgeld 150 € / 2 j / 400 € / 5 j ; règle de trajet = Tankgeld sur les valeurs de Kraftstoff ; pas de blocage de la publication du planning ; pas de plafond fixe par nuit (limite = prix de bascule de chaque dossier, dépassement avec motif).
+- 274 : les versions 1 des concepts font foi, les versions 2 de la fenêtre 1 sont refusées.
+- 275 : tout est commité et poussé pour la reprise depuis l'autre compte.
+
+### Ouverts, à trancher
+- W5 : le registre `abbildung-seiten.json` (le régénérer retirerait « mitarbeiter-neue-version » de la couverture ; soit « Neue Version » retrouve sa page dans l'Abbildung, soit le registre reste au 11.09 et on le dit).
+- M1 : le partage WhatsApp d'un document par la Sakra laisse-t-il une trace au Verlauf (ouverture de droit du domaine « dokument-senden ») ? ; `sakra-mappe.js` derrière `faul` (démarrage de tous les profils) ?
+- L2 (cinq) : le mot d'état « konform » ; la Blockschrift Auftraggeber ; l'Ablage dans le corpus du Gate Sweep ; le fil M1 ; le n° 12 des manuels.
+- Concepts LN et « entreprise vivante », §15 et §16 : libération « Bereit zur Unterschrift » (libellé et raccord) ; tri mois et année (groupe du début avec chevauchement, ou référence dans chaque groupe traversé) ; création d'un Papier-LN (profils habilités, scans sans attribution) ; obligations (autorités, échéances, exigences bloquantes, exceptions) ; conservation (durées par catégorie, R10) ; Zeiger proposés dès le socle ou non ; horizons par profil ; chaînes à un seul « oui » ; assistant (frontière des données : externe, hébergé, aucun ; modèle ; voix).
+- Vorschau (S2) : l'horizon par défaut (trente jours ?) ; les formations planifiées comme donnée à saisir.
+- Fenêtre Tankgeld : l'accès partenaire Booking / Airbnb.
+- Concept DB : l'ordre de la phase G et la date du Cockpit dans la déclaration du 13.10 ; qui peut lancer un Nachweis-Paket.
+- Concept smart : garder les dix-sept dimensions ou revenir aux sept.
+- F1 (toujours ouvert) : « un Verbrauch solde-t-il le matériel dehors ? » par article ; contradiction `mengeAmTag`.

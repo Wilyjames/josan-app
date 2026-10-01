@@ -318,7 +318,16 @@ describe("RENDU · l'aperçu monté avec ce que l'écran lui passe", () => {
 
 describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
   it("⑫ la cellule montre les badges du module et ouvre le panneau", () => {
-    expect(APP).toContain("zusatzZusammenfassen, zusatzLeer } from \"../lib/woche.js\"");
+    // 30.09.2026 · W5 — CE QUE CE CAS VEUT DIRE, ET CE QU'IL DISAIT.
+    // Il épinglait la FIN d'un import : « zusatzZusammenfassen, zusatzLeer }
+    // from "../lib/woche.js" ». La clause 241 a ajouté `effektiveZelle` à ce
+    // même import, et le cas est devenu rouge sans qu'aucune règle n'ait
+    // bougé. Ce qu'il doit prouver, c'est que les deux noms viennent de
+    // `lib/woche.js` — pas qu'ils en sont les derniers.
+    const bloc = /import \{[\s\S]*?\} from "\.\.\/lib\/woche\.js";/.exec(APP);
+    expect(bloc, "App.jsx importe bien de lib/woche.js").not.toBeNull();
+    expect(bloc[0], "le résumé du Zusatz vient du module").toContain("zusatzZusammenfassen");
+    expect(bloc[0], "…et la règle du Zusatz vide aussi").toContain("zusatzLeer");
     expect(APP).toContain("const zz=zusatzZusammenfassen(D.z);");
     expect(APP).toContain("onClick={()=>setZDetail({bi,d})}");
     expect(APP).toContain("import SchichtDetail from \"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"");

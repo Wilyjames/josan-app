@@ -119,6 +119,12 @@ function interaktiveVon(html) {
     const trouve = /class="([^"]*)"/.exec(attrs);
     const el = { tag, classes: (trouve ? trouve[1] : "").split(/\s+/).filter(Boolean), attrs: {} };
     if (/(^|\s)disabled(\s|=|$)/.test(attrs)) el.attrs.disabled = "";
+    // 01.10.2026 : le `type` aussi — DatumFeld pose un champ de date natif
+    // sans classe dans son cadre, et sa hauteur vient de la règle
+    // `.datum-feld input[type=date]` ; sans l'attribut, le résolveur ne la
+    // voyait pas et mesurait « null » (faux rouge).
+    const typ = /(^|\s)type="([^"]*)"/.exec(attrs);
+    if (typ) el.attrs.type = typ[2];
     if (TASTBAR.has(tag)) out.push({ el, kette: pile.slice() });
     if (!OHNE_SCHLUSS.has(tag) && !auto) pile.push(el);
   }
@@ -275,7 +281,9 @@ describe("F2 · CHAÎNE — ce que l'écran refuse, il l'explique", () => {
     // sorties anticipées de `unterkunftKosten` ne portaient pas
     // `deckelStand`, et l'écran affirmait être dans une limite qui n'existe
     // pas, pour un dossier sans prix.
-    expect(HTML).toContain("kein Deckel");
+    // WORTLAUT 273 ④ : pas de plafond fixe, la limite suit la
+    // Wirtschaftlichkeit de chaque dossier ; l'écran le dit.
+    expect(HTML).toContain("kein fester Deckel");
     expect(HTML).not.toContain("innerhalb des Deckels");
     expect(HTML).not.toContain("über dem hinterlegten Deckel");
     // Les seuils de la clause 224 portent leur marque, même repliés.
@@ -284,9 +292,18 @@ describe("F2 · CHAÎNE — ce que l'écran refuse, il l'explique", () => {
 
   it("⑪ l'adresse privée du salarié n'est nulle part dans le HTML rendu", () => {
     // Les fixtures ne portent aucune adresse : le contrôle est donc posé sur
-    // ce que l'écran PROMET, la phrase qu'il affiche, et sur l'absence de
-    // tout lien externe tant qu'aucun service n'est vérifié.
+    // ce que l'écran PROMET, la phrase qu'il affiche, et sur les liens.
     expect(HTML).toContain("Die Privatadresse des Mitarbeiters wird nie mitgegeben.");
-    expect(HTML, "aucun lien externe sans service vérifié").not.toContain("<a class=\"btn-ghost\" href=\"http");
+    // CONCEPT DU 30.09, §4 : Wilfrid a choisi les services, « des boutons
+    // vers Booking, Airbnb ». Un lien externe n'est donc plus interdit ; ce
+    // qui reste interdit, c'est un AUTRE domaine, et une personne dans l'URL
+    // (ni son nom, ni son adresse, ni son identifiant).
+    const hrefs = [...HTML.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+    const extern = hrefs.filter((h) => /^https?:/.test(h));
+    expect(extern.length, "les deux boutons du concept sont peints").toBeGreaterThanOrEqual(2);
+    const fremd = extern.filter((h) => !/^https:\/\/www\.(booking\.com|airbnb\.de)\//.test(h));
+    expect(fremd, "aucun domaine hors des deux services choisis").toEqual([]);
+    const mitPerson = extern.filter((h) => /P-F2-MA|p-f2-ma/.test(decodeURIComponent(h)));
+    expect(mitPerson, "aucune personne dans un lien externe").toEqual([]);
   });
 });

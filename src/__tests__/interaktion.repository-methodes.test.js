@@ -35,9 +35,23 @@ function fichiers(dir) {
 
 const TOUS = fichiers(SRC).map((f) => ({ f, s: fs.readFileSync(f, "utf8") }));
 
+/** 01.10.2026 — LE BANC RELISAIT TOUTE LA MAISON À CHAQUE APPEL. La recherche
+ *  du fichier qui définit un repository parcourt toutes les sources (dont les
+ *  3,8 Mo de `i18n.auto.js`), et elle était refaite pour CHACUN des appels
+ *  trouvés : des milliers de passes pour quelques dizaines de repositories. Le
+ *  banc tournait à 27 s sur la tête, à trois secondes de sa limite, et la
+ *  moindre charge le faisait échouer au hasard. Le résultat se garde donc par
+ *  repository : même réponse, calculée une fois. Rien de ce qui est vérifié
+ *  ne change. */
+const DECLAREES = new Map();
+function methodesDeclarees(nomRepo) {
+  if (!DECLAREES.has(nomRepo)) DECLAREES.set(nomRepo, methodesDeclareesLues(nomRepo));
+  return DECLAREES.get(nomRepo);
+}
+
 /** Méthodes déclarées sur un repository : `async nom(` dans le fichier qui le
  *  définit, plus les délégations `async nom(...)` du backend tables. */
-function methodesDeclarees(nomRepo) {
+function methodesDeclareesLues(nomRepo) {
   const def = TOUS.find(({ s }) => new RegExp(`export const ${nomRepo}\\s*=`).test(s));
   if (!def) return null;
   const noms = new Set();

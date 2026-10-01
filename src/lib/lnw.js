@@ -620,7 +620,11 @@ export function lnwEntwurf({
       setze(p("rahmenkostenstelle"), txt(kopf.rahmenkostenstelle), "plan");
       setze(p("interneNr"), txt(kopf.interneNr), "plan");
       if (!txt(kopf.sapIh) && !txt(kopf.sap)) merke(p("sap"), `Blatt ${n} · zur SAP / IH-Nummer`, "In den Stammdaten der Baustelle ist keine SAP- / IH-Nummer hinterlegt.");
-      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer gibt der Auftraggeber; sie steht noch nicht in den Stammdaten der Baustelle.");
+      // Clause 250 (3) : ce numéro est un TEXTE LIBRE, écrit pendant la
+      // planification. Le manque nomme donc l'endroit où il se saisit ; le
+      // renvoyer au donneur d'ordre laissait la case ouverte sans dire à
+      // personne quoi faire pour la fermer.
+      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Schicht-Detail eingetragen.");
       // AAR, Bahnstelle, Rahmenkostenstelle : « nur, wenn sie bekannt sind »
       // (repère 13). Une case facultative ne se réclame pas.
       // `Nr.` et `Bündelmaßnahme zu:` : clauses 240 et 239 — elles restent

@@ -21,6 +21,12 @@ import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
+// WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
+// maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
+// fait ?) et les seuils confirmés par JOSAN. Trois lectures du module
+// Unterkunft, par ses portes, sans copie.
+import { unterkunftRepository, unterkunftEntscheidungRepository,
+  unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 
 export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
@@ -31,6 +37,18 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
   const [seg, setSeg] = useState("anfragen");
+  const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
+  const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
+    queryFn: () => unterkunftEntscheidungRepository.liste() });
+  const qUkR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
+  // `null` = pas encore lu : la carte ne conclut pas « aucun lit » d'une
+  // lecture qui n'a pas abouti.
+  const unterkunftKontext = {
+    unterkuenfte: qUk.isSuccess && Array.isArray(qUk.data) ? qUk.data : null,
+    entscheidungen: qUkE.isSuccess && Array.isArray(qUkE.data) ? qUkE.data : null,
+    regeln: qUkR.isSuccess ? qUkR.data : null,
+  };
 
   const kannZuordnen = !!(onZuordnen && onAufheben);
   // Bloc 17 : le cas « non exécutée » lit le constat de la Durchführung.
@@ -81,7 +99,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
-        schreibRechte={schreibRechte} />}
+        schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {seg === "rueck" && <LeitstandRueckzahlungen lt={lt} weeks={weeks} toast={toast}

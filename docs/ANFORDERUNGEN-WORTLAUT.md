@@ -6023,3 +6023,183 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    montant et la Dispo qui planifie la voient, chacun à son geste. La règle
    de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
    l'humain décide et son choix se trace.]
+
+« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Wilfrid, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
+
+[→ (270) LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois
+   premiers points, la revue n'avait écrit que le constat : la proposition
+   est formulée sur ce que la maison fait déjà, puis appliquée.
+   ① LES ONGLETS DES LEISTUNGSNACHWEISE. Au téléphone (sous 430 px), une
+   seule ligne qui défile dans son cadre, comme les filtres des Aufgaben ;
+   l'onglet ouvert est ramené dans le cadre quand il change, par un doigt,
+   par la cloche ou par un lien de l'écran, et seule la rangée défile, jamais
+   la page. Au bureau, rien ne change.
+   ② LE CHAMP DE FICHIER DU BERICHT-LESER. Un bouton de la maison
+   (« Dateien wählen ») ouvre le champ du navigateur, qui reste caché pour
+   recevoir les fichiers ; les fichiers choisis se lisent dessous, chacun
+   avec son nom, et un refus dit toujours son motif.
+   ③ LES LIBELLÉS DE LA BARRE MOBILE. Le libellé entier, sur deux lignes au
+   plus, coupé à la césure de la langue de l'app, sans points de
+   suspension. La règle n°60 interdit de raccourcir un libellé du menu : il
+   n'est donc pas raccourci. Les deux lignes restent réservées, pour que la
+   barre garde sa hauteur quelle que soit la vue ouverte.
+   ④ LA QM-FREIGABE DU MODÈLE DE KONTROLLE est donnée par le Teamleiter, la
+   Geschäftsführung et l'Administrator (le domaine « qm_freigabe » de la
+   matrice, que la Geschäftsführung règle comme les autres). Elle
+   s'enregistre dans l'app, dans l'écran de la Kontrolle, pour UNE version
+   du modèle, avec le jour et la personne ; elle se retire avec un motif ;
+   les deux gestes passent au Verlauf et sonnent chez la Geschäftsführung et
+   le Teamleiter. Un Kontrollbogen préparé après elle n'a plus le manque
+   obligatoire « QM-Freigabe der Vorlage » : il part dans l'app et s'y
+   signe ; un bogen préparé avant elle se prépare à nouveau. C'est la
+   première pièce du processus « Freigabe » du registre QM que le concept DB
+   nomme (R11 et R14).]
+
+« ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Wilfrid, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Wilfrid)
+
+[→ (271) DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER.
+   ④ LA MÉMOIRE DES BONS LOGEMENTS. Une Unterkunft déjà utilisée près d'un
+   chantier (la même Baustelle, ou le même secteur) est proposée en premier,
+   avec son prix connu, son lien et sa source, quand un nouveau besoin se
+   présente ; à la fin d'un séjour, on dit si on la reprendrait, et une
+   Unterkunft à ne pas reprendre n'est plus proposée. ⑤ L'ÉCONOMIE PRÉVUE
+   CONTRE L'ÉCONOMIE RÉELLE. La décision garde sa prévision (la route tous
+   les jours, l'Unterkunft avec son aller et son retour, l'écart) ; après le
+   séjour, l'app compare au Tank réellement payé pour la mission et au coût
+   réel de l'Unterkunft, pour chaque dossier et en bilan, afin que les seuils
+   s'ajustent avec des faits. L'app montre l'écart ; elle ne change aucun
+   seuil d'elle-même.]
+
+« ma question : le temps de trajet est-il payé comme temps de travail ? Non » (30.09.2026, au soir, Wilfrid, CEO, en réponse à la question posée sur le concept Unterkunft et Tankgeld)
+
+[→ (272) LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. La
+   comparaison entre la route tous les jours et une Unterkunft ne compte
+   donc aucun coût de salaire pour les heures de volant : elle reste le
+   carburant (Tankgeld ou indemnité kilométrique) contre l'Unterkunft avec
+   son aller et son retour. Le temps de volant garde sa place comme raison
+   de REPOS (clause 269 ④), pas comme un coût. L'amélioration n° 1 proposée
+   le 30.09 (compter le trajet en heures payées) est donc sans objet.]
+
+« * les quatre seuils (150 €, 2 jours, 400 €, 5 jours) ; * la règle de calcul du trajet ; * bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision ; * le plafond par nuit ; tu trances selon ton vorschlag » (30.09.2026, au soir, Wilfrid, CEO)
+
+[→ (273) QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON
+   LA PROPOSITION. ① LES SEUILS sont confirmés : alerte dès 150 € de Tank
+   sur au moins 2 jours, urgence dès 400 € dans la semaine, repos signalé
+   dès 5 jours d'affilée de route aller et retour. Ils ne portent plus la
+   marque « Vorschlag » ; JOSAN peut toujours les changer par les
+   paramètres. ② LA RÈGLE DE TRAJET est le Tankgeld : kilomètres ×
+   consommation × prix du litre, avec les valeurs que le module Kraftstoff
+   utilise déjà (consommation des réglages Fuhrpark, sinon des Stammdaten ;
+   prix du litre des Stammdaten). Une seule source, aucun second calcul ; un
+   prix du litre absent reste « Regel fehlt ». ③ LA PUBLICATION DU PLANNING
+   N'EST PAS BLOQUÉE par un dossier signalé : le planning prévient, et le
+   contrôle obligatoire reste à la Freigabe, là où l'argent part (clause
+   269 ③). ④ AUCUN PLAFOND FIXE PAR NUIT : la limite de chaque dossier est
+   son prix de bascule, celui au-delà duquel l'Unterkunft coûterait plus que
+   la route ; une Unterkunft au-dessus de cette limite reste possible, pour
+   le repos par exemple, avec un motif obligatoire.]
+
+« non avant d appliquer eles concept fait moi lire ca ici...redonne moi tout les concept que u as changer ici » ; « tout ce que u as modifier donne les moi ici » ; puis, les trois concepts modifiés une fois relus en entier dans la fenêtre : « tu sais quoi c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (30.09.2026, vers 23h30 et 23h35, Wilfrid, CEO, après que la fenêtre a adapté en « version 2 » deux concepts écrits par une autre fenêtre : docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md et docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md)
+
+[→ (274) LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. Un concept
+   écrit dans une fenêtre n'est pas réécrit par une autre : la version 1 de
+   chaque document de concept est celle qui s'exécute. Les deux versions 2
+   sont retirées des fichiers (rétablis au texte de l'autre fenêtre, commit
+   138839bd) et restent seulement lisibles dans l'historique (bbbe765c,
+   0e5a13fb). Avant d'appliquer un concept, Wilfrid le lit en entier dans la
+   fenêtre. Le concept smart à dix-sept dimensions n'est pas visé : ses sept
+   premières ont été gardées par Wilfrid (« je garde les 7 ») et les dix
+   suivantes ajoutées sur son ordre (« mais ajoute d autre »).]
+
+« je vais me connecter tout a l heure dans mon autre compte..et continuer le travail fait sur toutes les fenetres...donc il faut peut etre commité...tout ce qui ce fait tout les concept et les update...comit ou fait tout pour que de mon autre compteje peux tout continuer ou tu as arreter » (01.10.2026, vers 00h00, Wilfrid, CEO)
+
+[→ (275) TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE.
+   La tête v2-socle, les branches des agents en vol et celles des fenêtres
+   voisines sont poussées sur origin ; les missions, les scripts de fusion
+   et la chaîne de déploiement quittent le dossier temporaire de la session
+   pour le dépôt (docs/AUTOPILOT/REPRISE-2026-10-01.md et son dossier) ;
+   un document de reprise dit où chaque chantier s'est arrêté, ce qui est
+   en ligne, ce qui attend une décision. Rien ne reste dans une mémoire de
+   session que l'autre compte ne verrait pas.]
+
+« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Wilfrid, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
+
+[→ (276) TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE
+   REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par
+   la fenêtre 1 : Unterkunft et Tankgeld, Qualitätsmanager une fois le profil
+   décidé) a dans docs/AUTOPILOT/REPRISE-2026-10-01 ses missions, jusqu'au
+   dernier palier : LN digital (L4, L5, L6), Postfach (L3 et ses paliers
+   suivants), DB (S5 et G1 : registre des non-conformités, Nachweis-Paket,
+   texte de la déclaration du 13.10), Datencenter (K1 à K3), entreprise
+   vivante et sept dimensions (S1 à S8), smart dix-sept dimensions (S9 à
+   S12 pour les dimensions 8 à 17). Les versions 1 font foi (274) ; l'ordre
+   des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
+   par la chaîne et se déploie (265).]
+
+« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Wilfrid, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
+
+[→ (277) LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du
+   profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le
+   concept est mené à son terme et sa mission d'exécution est écrite ; la
+   création du profil dans la matrice reste la décision de Wilfrid, à lui
+   poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
+   n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
+   dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
+
+« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Wilfrid, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
+
+[→ (278) UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE
+   L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal
+   sur v2-socle prend le rôle de la fenêtre 1 (« JOSAN prompt updates ») et
+   exécute son message : le Wortlaut tenu mot pour mot, les missions, les
+   agents Opus 5 en arbres séparés deux à la fois, la fusion, les bancs et
+   les instruments, la chaîne, le déploiement des deux mondes, l'empreinte
+   servie. Les fenêtres 2, 3, 4 et 5 ne sont pas rouvertes : aucune autre
+   session ne tourne sur cette machine. Leur reste à faire passe donc à la
+   fenêtre 1, qui vérifie elle-même les deux WIP non vérifiés (fenêtre 2,
+   15c37d97, Unterkunft et Tankgeld ; fenêtre 4, 775f03c4, QM-Freigabe de la
+   Kontrolle) avant de les fusionner, pose le bouton « Nachweis-Paket » de la
+   fenêtre 3 par la mission S5 (un seul bouton), mène le concept du profil
+   Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
+   ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
+   roles.js, ni les droits, ni la conception, ni la production.]
+
+« ouvre les fenetres » (01.10.2026, vers 05h30, Wilfrid, CEO, à la fenêtre 1 qui venait de fusionner les deux WIP des fenêtres 2 et 4 et de lancer la chaîne)
+
+[→ (279) LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5
+   reprennent leur rôle, chacune dans sa session, avec son message des
+   PREMIERS-MESSAGES et l'état réel du matin : les WIP des fenêtres 2 et 4 sont
+   déjà vérifiés et fusionnés (16bcff1c), la fenêtre 3 part sur le bouton
+   Nachweis-Paket et K1, la fenêtre 5 continue le concept du Qualitätsmanager.
+   La fenêtre 1 ne peut pas ouvrir une session de l'application elle-même :
+   elle pose les quatre fenêtres en propositions que Wilfrid ouvre d'un clic,
+   avec leur premier message déjà écrit, et elle garde son rôle d'intégratrice
+   (elle seule fusionne, pousse et déploie). Les fenêtres ne poussent pas et ne
+   fusionnent pas : elles remettent branche et sha à la fenêtre 1, adressée par
+   son titre « JOSAN prompt updates ».]
+
+« reprend le boulot ou c etait ..n oublie pas le gatesweep et le seitenabdeckung...les agent sonnet 5.5 et opus 5 peuvent etre lancer si neccessaire » (01.10.2026, vers 05h35, Wilfrid, CEO, après avoir ouvert les quatre fenêtres voisines)
+
+[→ (280) LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT
+   PERMIS. Toute tête qui part se fait précéder de la régénération de
+   src/diagnose/gate-sweep.json et de src/diagnose/seiten-abdeckung.json (plus
+   schirme-nach-abbildung.json), jamais d'un registre plus pauvre que le
+   commité ; la chaîne les compare déjà et garde le meilleur. Les agents de
+   fond sont permis quand ils sont nécessaires, en Sonnet 5.5 ou en Opus 5
+   (`model` toujours nommé), deux à la fois, en arbres séparés, sans push, et
+   jamais sous 500 Mo de mémoire libre.]
+
+« restarten les agents de l ancien job..reprend les 18 updates concept usw..et continu ou la fenetre s est arreter.. » (01.10.2026, vers 05h40, Wilfrid, CEO)
+
+[→ (281) LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST
+   ARRÊTÉ. Les trois agents que le plafond de dépense a coupés le 01.10 vers
+   00h05 repartent de leur branche et de leur WIP : L3 (Leistungsnachweis-
+   Postfach, 51a21547), I1 (Lohn E2/E4, 892d0e47), I2 (LN, Material,
+   Verwaltung E3/F1/W7, fc104f0f), chacun fusionnant d'abord v2-socle dans son
+   arbre. Puis les vagues continuent dans l'ordre du dossier de reprise (L4,
+   S1 à S12, L5, L3b, L6, K1, G1), deux agents à la fois. Les dix-huit updates
+   du concept de professionnalisation reprennent par leurs hôtes dans App.jsx
+   (updates 10, 11, 12 et 16 : c'est le travail de I1 et I2) et par F3 (les
+   Stammdaten côté base derrière un drapeau, update 14), qui devient une
+   mission à écrire. La fenêtre 1 reste l'intégratrice : elle seule fusionne,
+   pousse et déploie.]

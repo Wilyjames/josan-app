@@ -1,0 +1,138 @@
+- [État du projet Josan](project-state.md) — stack, Cloudflare Workers (josan-cockpit.de), phases
+- [Plan refonte authentification](auth-redesign-plan.md) — email/password, rôles serveur
+- [Refonte Kasten + modules](kasten-redesign-plan.md) — source unique, Lohn auto, Urlaub 30.03
+- Refonte v2, juillet et août (clos) : [exigences 16.07](refonte-v2-anforderungen.md), [propositions 17.07](refonte-v2-propositions.md), [mode autonome](mode-autonome-v2.md), [reprise 07.08](reprise-v2-etat.md) — P0→P8, RLS à Wilfrid
+- [Le Wortlaut fait foi](wortlaut-fait-foi.md) — ne jamais résumer Wilfrid
+- [Concepts en file](konzepte-warteschlange.md) — Unterkunft d'abord, Fahrgemeinschaft après
+- [Pas d'agents](pas-d-agents.md) — interdits par défaut ; demande explicite = exception
+- [Agents : Sonnet ou Opus 5](agents-modele-sonnet-ou-opus.md) — `model` explicite, `claude-opus-5`
+- [Concept d'optimisation — livré](konzept-optimierung-livre.md) — §1–17 (Wortlaut 120–127)
+- [Notation — Schuldfrage](notation-schuldfrage.md) — nommer ≠ condamner, réversible
+- [Piège vérif navigateur](verification-navigateur-piege.md) — import('/src/...') = 2e instance
+- [Notices JOSAN Academy](notices-academy.md) — 14 manuels FR, HTML + PDF
+- [Architecture §14](architecture-14-commandes.md) — sept étapes par acte, une matrice
+- Test final (clos 13.08) : [format des 500](format-execution-500.md), [21 chaînes U-xxx](test-final-chaines.md), [150 scénarios, 127 défauts](test-final-termine.md)
+- [Décisions du 08.08](decisions-08-08.md) — QR double scan refusé, GF dans Kraftstoff
+- [Portée de la sortie d'usine](werksreset-portee.md) — paramétré reste, saisi part
+- [Un refus exige son motif](refus-motif-obligatoire.md) — compter les portes d'abord
+- [Le déclencheur manquant](declencheur-manquant.md) — règle juste, rien ne l'appelle
+- Déploiement : [toujours moi](deploiement-toujours-moi.md), [code de sortie sans tube](deploiement-code-sortie.md), [arbre propre](deploiement-arbre-propre.md), [non déployé = inexistant](correctif-non-deploye.md), [après un déploiement, > 4 min, SW](apres-un-deploiement-rien-ne-dit-vrai-tout-de-suite.md), [régénérer les JSON](deploiement-regenerer-les-json-de-l-ecran.md), [prévenir les autres fenêtres](deploiement-prevenir-les-autres-fenetres.md)
+- [Un banc n'est pas un navigateur](banc-nest-pas-navigateur.md) — jamais « PASS » pour un banc
+- [Büro = paie séparée](buero-paie-separee.md) — deux Nachweise, DATEV, AZK
+- Sondes : [React, un geste par appel](sonde-react-un-geste.md), [montants et casse](sonde-ecran-montants-casse.md), [la sonde change le monde](sonde-efface-sa-propre-preuve.md), [profil couloir](sonde-authentifiee-profil-couloir.md)
+- [Semis de vérification P-*](semis-p-etoile.md) — fabriquer puis effacer ; `?saat=1`
+- [Le garde-fou qui cache le manque](garde-fou-cache-manque.md) — `x || {}` rend inerte
+- Atelier navigateurs et MSIX : [chemins virtualisés](msix-chemin-virtualise.md), [mutex invisible](mutex-msix-invisible.md), [port ouvert ≠ navigateur vivant](port-ouvert-navigateur-mort.md), [MARATHON v6](marathon-v6.md), [gel CDP](gel-cdp-aleatoire.md), [pool de 8 Chrome](pool-chrome.md) — moteur en `C:\Users\wilfr\JosanV10`, détecter par processus
+- [Bancs à deux étages](bancs-deux-etages.md) — UNIT + KETTE ; docs/TEST-ULTIME
+- [Enchaînement sans pause](enchainement-sans-pause.md) — jamais rendre la main entre TESTs
+- Android et PWA : [paquet Google Play TWA](google-play-paquet.md), [recompiler, `--help` EXÉCUTE](google-play-build.md), [icône PWA et distribution](pwa-icone-et-distribution-17-09.md)
+- Migrations : [ECHEC_MIGRATION ≠ prod intacte](migration-echec-production-touchee.md), [le registre ment](migrations-le-registre-ment.md), [prod refusée par le classifieur](migration-production-refusee-par-le-classifieur.md) — compter les `OK`, juger par le schéma, prod à Wilfrid
+- [Rédaction sans tirets](redaction-sans-tirets.md) — ni « — » ni listes « - »
+- [Anhörung DB — Vergabesperre](anhoerung-db-vergabesperre.md) — dossier DE + 19 captures
+- [Catégorie inconnue = fiche condamnée](dokumenttyp-kategorie-defaut.md) — « aufenthalt »
+- [App josan-finanzportal](finanzportal-app.md) — OneDrive, 8787+5178, VITE_API_MODE
+- [Arbre partagé avec Wilfrid](arbre-partage-avec-wilfrid.md) — adresser par TITRE
+- [Masquage des captures](captures-masquage.md) — Gemeldet/Abgerechnet, titre de séjour
+- [Unterweisungen — les quatorze](unterweisungen-quatorze.md) — livrées 10.09
+- [Sol de staging](sol-staging.md) — staging seul se sonde
+- [Staging ≠ Abbildung](staging-pas-abbildung.md) — pas de preuve sans régénération
+- [Doctrine B — écriture échouée](doctrine-b-ecriture-echouee.md) — la file réessaie
+- Tests d'ensemble : [Vollunternehmenstest V10](vollunternehmenstest-v10-21-tage.md) (970/1008), [VT2609 07.10 complet](vt2609-07-10-complet.md) (77/77), [gestes libres câblés](vt2609-gestes-libres-cables.md) (80 → 0)
+- [Heredoc : deux barres deviennent une](bash-heredoc-barres.md) — passer par Write/Edit
+- [Faux vert du pictogramme](faux-vert-picto-du-bouton.md) — statut dans sa pastille
+- [Le clic tombait sur l'emballage](clic-sur-l-emballage.md) — viser la feuille
+- [Tâches de fond et timeout](tache-fond-timeout.md) — Monitor
+- [Worktrees claude/* = main](worktree-claude-sur-main.md) — tests sur v2-socle
+- [Réparations staging 24.09](reparations-staging-24-09.md) — 1c0143c3, fa2bbb8a en ligne ; B05 reste
+- [Tiroir : vestiges retirés](tiroir-vestiges-apres-tour-be.md) — 24121be7, 3 pièges du banc
+- [Banc de cascade CSS hors ligne](banc-cascade-css-hors-ligne.md) — postcss + témoin positif
+- [Dokumentation = chronique](dokumentation-chronik-konzept.md) — Wortlaut 197
+- [Remise à zéro du Verlauf](verlauf-reset-outil.md) — prod à Wilfrid
+- [Livre de bord A+B+C](dokumentation-livre-de-bord-realisation.md) — quinze livres, 12.09
+- [Un clic hors écran reste vert](clic-hors-ecran-vert.md) — mesurer le rectangle
+- [Voile fixed cadré sur un ancêtre](voile-cadre-sur-un-ancetre.md) — transform recadre (n°301)
+- [styles.js est un gabarit](styles-js-est-un-gabarit.md) — accent grave interdit
+- [Ne pas écraser l'autre fenêtre](ne-pas-ecraser-l-autre-fenetre.md) — `git add` explicite
+- [Pages légales & propriété](pages-legales-et-propriete.md) — DSB Olivier Begue
+- [Audit de sécurité 12.09](sicherheitsaudit-12-09.md) — 5 trous fermés
+- [Un 200 ne prouve pas une page](un-200-ne-prouve-pas-une-page.md) — repli SPA
+- [L'affichage vit sur l'appareil](affichage-trois-etages.md) — `josan:anzeige`
+- [Verrou par motif contourné](verrou-par-motif-se-contourne.md) — table par son nom
+- [Truncate cascade](truncate-cascade-detruit-les-voisins.md) — jamais `cascade`
+- [Security definer = droit](une-fonction-security-definer-est-un-droit.md) — trente ouvertes
+- [Un bouton qui ouvre une question](un-bouton-qui-ouvre-une-question.md) — mesurer l'effet
+- [Une navigation tue la recette](navigation-tue-la-recette.md) — context destroyed
+- [Rejouer écrase et duplique](rejeu-ecrase-et-duplique.md) — recette non idempotente
+- [Unterweisung invisible au MA](unterweisung-invisible-au-mitarbeiter.md) — fonction serveur étroite
+- [Un verdict ne parle pas au nom de l'app](un-verdict-ne-parle-pas-au-nom-de-l-app.md) — fichier du monde
+- [Format qui ne colle pas = absence](un-format-qui-ne-colle-pas-se-lit-comme-une-absence.md) — date, eur()
+- [Rembourrage ajouté à la hauteur](un-rembourrage-qui-sajoute-a-la-hauteur.md) — border-box
+- [Données de test — ordre LEVÉ le 23.09](donnees-de-test-ne-pas-effacer.md) — injouables à la fin, staging, sauvegarde
+- Démarrage : [95 morceaux eager](chargement-95-morceaux-eager.md), [94 modulepreload](demarrage-94-modulepreload.md) — 3 preload, 1 406 ko
+- [Couverture par ancre](couverture-par-ancre-pas-par-mot.md) — 191 pages
+- [Deux navigateurs tuent la session](deux-navigateurs-tuent-la-session.md) — jeton tournant
+- Import Excel : [reprise 16.09](excel-import-16-09-reprise.md), [écrase le blob](import-excel-ecrase-le-blob.md) — clos 17.09, `--dry` perdu
+- [Anlage DB Cockpit](db-anlage-cockpit-reprise.md) — 22 noms Dispo inconnus
+- [REPRISE 16.09 — corrige tout](reprise-corrige-tout-16-09.md) — bancs figés par la date
+- [Codex effacé, porte SQL maison](codex-efface-et-porte-sql-maison.md) — sql-mondes.mjs
+- [Zweitfunktion](zweitfunktion-eine-person-zwei-funktionen.md) — la première seule pour le Lohn
+- [PDF de nouveau permis](documentation-et-pdf-abandonnes.md) — levé 28.09 ; jamais de signature fabriquée
+- [Annulation Supabase 01.10](supabase-annulation-01-10.md) — plus de sauvegarde sur Free
+- [Un rouge se corrige sans demander](rouge-se-corrige-sans-demander.md) — droit et conception à Wilfrid
+- [Bloc BE — point de reprise](bloc-be-point-de-reprise.md) — 399/469 au 24.09 ; wf_e1b0fffe-ad6
+- [git add -A et profils Chrome](git-add-a-ramasse-les-profils-chrome.md) — push force = Wilfrid
+- [Agents de fond et RAM](agents-de-fond-mangent-la-ram.md) — un seul jeu d'écran à la fois
+- [Défilement animé](defilement-anime-trompe-la-mesure.md) — behavior:"instant"
+- [innerText sous details fermé](innertext-sous-details-ferme-et-morceau-a-la-demande.md) — section à la demande
+- [Porte de retour avant de poser](verifier-la-porte-de-retour-avant-de-poser.md) — mois 2026-10 clos
+- [Marque de divergence montrée](divergenz-marke-que-personne-ne-montre.md) — ⑫ ORANGE attendu
+- [Un PASS qui commente le désastre](un-pass-qui-commente-le-desastre.md) — 15e faux vert
+- Lexware : [règle de Zuordnung](lexware-zuordnung-regel.md), [mécanique](lexware-zuordnung-mecanique.md), [pièce par API](lexware-beleg-per-api-anlegen.md) — avec Beleg sauf 3 cas, quatre refus du PUT
+- [Gate Sweep à zéro rouge](gate-sweep-tout-vert.md) — 477 portes (e32e85e4)
+- [Caya : courrier scanné](caya-document-cockpit.md) — GraphQL, recherche par montant
+- [Arrêter une tâche](arreter-une-tache-narrete-pas-ce-quelle-a-lance.md) — vérifier par processus
+- [Un arbre d'agent réécrit core.hooksPath](worktree-agent-reecrit-hookspath.md) — remettre scripts/githooks
+- [Objectif : 100 % de PASS](objectif-100-pour-cent-de-pass.md) — 469, ni FAIL ni BLOCKED
+- [Contrôle Josan (cahier Cowork)](controle-josan-cowork.md) — CAYA lu, 82 dossiers ; rien envoyé
+- [Un constructeur Supabase n'a pas de catch](un-constructeur-supabase-na-pas-de-catch.md) — `.catch()` sur rpc() lève
+- [Lint à zéro le 24.09](lint-a-zero-24-09.md) — b313d75a, trois vrais défauts
+- [Archive hors miroir, lecture fraîche](archive-hors-miroir-lecture-fraiche.md) — frischGelesen
+- [be-treiben --help lance un tour](be-treiben-help-lance-un-tour.md) — node --check seulement
+- [Un inconnu montré comme un fait](ein-unbekanntes-als-tatsache-zeigen.md) — `null` ≠ `[]`
+- [Les onze contrôles de System-Health](system-health-onze-controles-alimentes.md) — deux `sammler.js`
+- [Page /download et programmes](page-download-et-programmes.md) — Mac/iPhone = compte Apple
+- [Code d'action = libellé (k1676)](code-action-libelle-k1676.md) — AKTION_LABEL + 5 langues
+- [Cascade rejouée à chaque chargement](kaskade-rejeu-a-chaque-chargement.md) — droits à Wilfrid
+- [Un texte posé sans être mesuré](text-an-fester-stelle-ohne-mass.md) — mesurer, lire par pdfjs
+- [Décisions du 24.09 — TRANCHÉES](decisions-en-attente-24-09.md) — les dix recos sont des ordres
+- [md5 entre deux mondes](md5-entre-deux-mondes-strippe-les-retours-chariot.md) — comparer les corps
+- [Tout en fonction de la RAM](tout-en-fonction-de-la-ram.md) — un porteur, sous 500 Mo rien
+- [Un timeout du premier essai, c'est l'atelier](timeout-du-premier-essai-cest-l-atelier.md) — préchauffer
+- [Le chargement se paie avant la montre](le-chargement-se-paie-avant-la-montre.md) — `await import` en tête
+- [Les deux mondes ne doivent plus diverger](zwei-welten-duerfen-nicht-auseinanderlaufen.md) — banc n°459
+- [Bascule 24.09 16h14](bascule-24-09-16h14-les-deux-mondes-realignes.md) — 8fd3f022 ; --nur-bau
+- [Einführung MA en 3 langues](einfuehrung-mitarbeiter-3-sprachen.md) — lancement 05.10
+- [Collision que personne n'a causée](collision-que-personne-na-causee.md) — n°460
+- [Concept de professionnalisation 28.09](konzept-professionalisierung-28-09.md) — ACCEPTÉ, phases A à F
+- [Clé lue sans écrivain = pas de classe](cle-lue-sans-ecrivain-na-pas-de-classe.md) — state:dienste
+- [Gate Sweep : signature sur une ligne](gate-sweep-signature-sur-une-ligne.md) — vérifier par --tor
+- [Leistungsnachweis — six Abbildungen](leistungsnachweis-abbildungen.md) — spec du remplissage
+- [Une file par clé : tous les écrivains](une-file-par-cle-tous-les-ecrivains.md) — sSeriell partout
+- [Vérifier un écran en local](verifier-un-ecran-en-local-dev-dispo.md) — josan-dev + ?dev=dispo
+- [Planification — clause 241](planung-klausel-241.md) — W1–W5 dans wf_ed2436b2-185
+- [Réponses du 29.09 au soir (clause 250)](reponses-29-09-soir-clause-250.md) — sauvegarde Supabase 30.09 soir
+- [Checkliste par A-Nummer, sortie des documents](checkliste-a-nummer-et-sortie-documents.md) — 246–256, part de 258, 260 signature (0e4dbbe9) ; hôtes à W5
+- [pdf.js : worker Vite 8 et onglet caché](pdfjs-worker-vite8-et-onglet-cache.md) — lib/pdfjsLaden.js, intent print
+- [merge-tree avant de poser](merge-tree-avant-de-poser.md) — contre les têtes des agents
+- [Doublures window et gardes de fin de feuille](bancs-doublures-window-et-gardes-fin-de-feuille.md) — atob/btoa ; D1
+- [Passation 30.09 à la fenêtre originale](passation-30-09-fenetre-originale.md) — ⭐ ORDRE : cette fenêtre s arrête ; hotfix-229-nachweis 70b997d6 prêt (rien déployé) ; P5/W5/W7 à reprendre ; liste du reste
+- [Passation d'une fork mal adressée](passation-fork-mal-adressee.md) — ListAgents d'abord ; relayer, ne rien déployer ni lancer
+- [System-Health : laisser la démo](system-health-demo-laisser.md) — 30.09 : Fehler inventés par seedeDemoDiagnose, deux Achtung de démo ; « si c est juste en demo il faut laisser »
+- [Un sticky colle au contenu du défileur](sticky-colle-au-contenu-du-defileur.md) — 30.09 : bande de 24 px sous .kvb-kopf et .ckl-akt ; essai CSS en fin de BODY
+- [Reprise 30.09 au soir](reprise-30-09-soir.md) — e21fc26c en chaîne (265) ; 263/264/265 ; agents par vagues ; décisions ouvertes
+- [L'union casse l'ouverture d'un commentaire](union-casse-ouverture-commentaire.md) — postcss après styles.js, dédoublonner i18n
+- [Unterkunft et Tankgeld (269)](unterkunft-tankgeld-269.md) — 269 + 271 (mémoire des logements, bilan) ; 11ab9f42 remis, vérifié au navigateur
+- [En colonne, la base devient hauteur](en-colonne-la-base-devient-hauteur.md) — 30.09 revue : champs de 160 px, titre de 280 px ; mesurer basis contre hauteur
+- [Concept Datencenter v3 et K0](datencenter-konzept-v3.md) — v3 fusionnée db03613a ; K0 19a16ac0 + d8c7ef0b remis ; reste bouton Nachweis-Paket
+- [Revue premium 30.09](revue-premium-30-09.md) — 110 clichés, 9 défauts corrigés (b2ee814b, 40d78908, 22f499e2) ; ouvert à Wilfrid et à la voisine
+- [Reprise 01.10 depuis l'autre compte](reprise-01-10-autre-compte.md) — Wortlaut 275 ; docs/AUTOPILOT/REPRISE-2026-10-01.md ; 13 rouges, rien déployé après e21fc26c

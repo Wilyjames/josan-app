@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
-  unterkunftRegelnRepository, UNTERKUNFT_QK } from "../repository.js";
+  unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js";
 import { REGELN_STANDARD, maUnterkunftAm, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
@@ -22,7 +22,21 @@ import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { naehe, distanceKm } from "../../../lib/geo.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
-import { istNachtschicht } from "../entscheidung.js";
+import { istNachtschicht, tageZwischen } from "../entscheidung.js";
+// WORTLAUT 269 — « le module unterkunft doit être également lié au
+// carburant ». Les demandes de Tank sont lues par la MÊME clé que le
+// Leitstand : une seule lecture, un seul cache, aucun second magasin.
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "../tankgeld.js";
+// REVUE DU 30.09 : « celui-ci habite où ? La Baustelle est où ? » La
+// matrice de distances du Wochenplan le sait souvent déjà ; l'onglet
+// Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
+// « Entfernung unbekannt ». Même porte de lecture que le Wochenplan.
+import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
+// WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
+// lit la demande de carburant (KraftstoffAnfrage).
+import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
@@ -30,8 +44,17 @@ import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
-  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
+  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
+  kraftstoffStamm = null }) {
   const [seg, setSeg] = useState("uebersicht");
+  // L'ordre de KraftstoffAnfrage : réglages Fuhrpark, sinon Stammdaten. Le
+  // prix du litre vient des Stammdaten seuls ; absent, il reste absent.
+  const einst = useVerbrauchEinstellungen();
+  const kraftstoffWerte = {
+    verbrauchL100: einst && einst.verbrauchAuto != null ? +einst.verbrauchAuto
+      : (kraftstoffStamm && kraftstoffStamm.verbrauchL100) || null,
+    preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
+  };
   // ============================================================
   //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
@@ -52,6 +75,17 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const vertraege = useMemo(() => qV.data || [], [qV.data]);
   const zahlungen = useMemo(() => qZa.data || [], [qZa.data]);
   const regeln = qR.data || REGELN_STANDARD;
+  // `null` tant que la lecture n'a pas abouti : « pas encore lu » n'est pas
+  // « aucun Tank », et la ligne Tankgeld le dira au lieu d'afficher un vide.
+  const qK = useQuery({ queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand() });
+  const tankAnfragen = qK.isSuccess && qK.data && Array.isArray(qK.data.anfragen) ? qK.data.anfragen : null;
+  const qD = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
+  const distanzMatrix = qD.data || null;
+  // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
+  // dans la clé des décisions, et rejoignent les cas tirés du plan.
+  const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
+    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe() });
+  const kandidaten = useMemo(() => (qKand.data || []).filter((k) => k && !k.entfernt), [qKand.data]);
 
   // ============================================================
   //  05.09.2026, ronde PREMIUM — LE VIDE QUI RESSEMBLAIT À UN FAIT.
@@ -148,6 +182,19 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         .filter((u) => ["Aktiv", "Voll"].includes(unterkunftStatus(u, zuordnungen, new Date())))
         .reduce((s, u) => s + kapazitaetsBilanz(u, zuordnungen, new Date()).frei, 0)
       : null;
+    // LES CANDIDATS À LA MAIN. Un candidat qui recouvre un cas du plan (même
+    // homme, même Baustelle) ne crée pas un second dossier : il MARQUE le
+    // premier. Sinon il devient un cas à part entière, sur ses jours.
+    for (const k of kandidaten) {
+      const schluessel = `${k.baustelle}\u0000${k.mitarbeiterName}`;
+      const da = [...je.entries()].find(([kk]) => {
+        const [bs, nm] = kk.split("\u0000");
+        return gleicherName(bs, k.baustelle) && gleicherName(nm, k.mitarbeiterName);
+      });
+      if (da) { da[1].manuell = k; continue; }
+      je.set(schluessel, { baustelle: k.baustelle, name: k.mitarbeiterName,
+        tage: new Set(tageZwischen(k.von, k.bis)), nacht: null, manuell: k });
+    }
     return [...je.values()].map((e) => {
       const ma = mitarbeiter.find((x) => gleicherName(x.name, e.name)) || null;
       const start = (ma && ma.start) || "";
@@ -155,19 +202,36 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       const tage = [...e.tage].sort();
       const hat = maUnterkunftAm(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute);
       const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
+      // LA DISTANCE, sans bouton quand elle existe déjà : la mesure faite ici
+      // d'abord, puis la matrice du Wochenplan si elle est RELEVÉE (une
+      // distance devinée n'a pas le droit de décider, `rankfaehig`), puis la
+      // route que Kraftstoff a calculée pour une demande de cet homme vers ce
+      // chantier. Sinon rien : le bouton « Entfernung berechnen » reste.
+      const ausMatrix = distanzMatrix && start && adr
+        ? planungsDistanz(distanzMatrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adr }) : null;
+      const ausAnfrage = tankAnfragen ? kmEinfachAusAnfragen({ anfragen: tankAnfragen,
+        maId: (ma && ma.id) || "", maName: e.name, baustelle: e.baustelle }) : null;
+      const routeKm = mess ? mess.km
+        : (ausMatrix && ausMatrix.rankfaehig && ausMatrix.km != null ? ausMatrix.km : ausAnfrage);
+      const verlauf = tankAnfragen
+        ? tankProTagAusVerlauf({ anfragen: tankAnfragen, weeks, maId: (ma && ma.id) || "",
+          maName: e.name, baustelle: e.baustelle })
+        : { proTag: null, tage: 0 };
       return {
         mitarbeiterId: (ma && ma.id) || "", mitarbeiterName: e.name,
         baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
-        routeKm: mess ? mess.km : null, routeMinuten: null,
+        routeKm, routeMinuten: null,
         plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
         vorhandeneUnterkunft: hat ? hat.unterkunft : null,
         freiePlaetze: freie, heute,
+        tankProTag: verlauf.proTag, tankTage: verlauf.tage,
+        manuell: e.manuell || null,
         // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
         // mesure rend un nombre de kilomètres, jamais une adresse.
         _start: start, _ziel: adr,
       };
     });
-  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen]);
+  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix]);
 
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */
@@ -213,7 +277,13 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
 
       {alleGeladen && seg === "entscheidung" &&
         <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
-          messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen} />}
+          messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
+          mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
+          baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
+          /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
+             dire « près de », le Tank engagé et le plan pour le bilan. */
+          baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks}
+          kraftstoffWerte={kraftstoffWerte} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}

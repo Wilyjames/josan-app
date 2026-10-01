@@ -925,7 +925,10 @@
     "kontrolle.umfang-waehlen",
     "kontrolle.tag-waehlen",
     "kontrolle.vorbereiten",
-    "kontrolle.herunterladen"
+    "kontrolle.herunterladen",
+    "kontrolle.freigabe",
+    "kontrolle.freigeben",
+    "kontrolle.freigabe-zurueckziehen"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -997,6 +1000,26 @@
      ],
      "lesen": [
       "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r8",
+     "titel": "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré",
+     "gesten": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ],
+     "lesen": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r9",
+     "titel": "Modèle libéré",
+     "gesten": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
+     ],
+     "lesen": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
      ]
     }
    ]
@@ -1792,6 +1815,11 @@
     "sakra-mappe-checkliste-punkt",
     "sakra-mappe-nachweis-stand",
     "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-dokumente",
+    "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen",
+    "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
     "sakra-mappe-material-erwartet",
     "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen",
@@ -1828,6 +1856,16 @@
      ],
      "lesen": [
       "Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."
+     ]
+    },
+    {
+     "id": "sm-r4",
+     "titel": "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+     "gesten": [
+      "Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."
+     ],
+     "lesen": [
+      "sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."
      ]
     }
    ]
@@ -2221,145 +2259,72 @@
    ]
   },
   {
-   "id": "ln-postfach",
-   "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
+   "id": "ma-dokument",
+   "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
    "geboren": "2026-09-30",
-   "klausel": "266 (le Postfach), 263 (le LN digital), 228 (le rendu), 232 (ancres et recette)",
-   "phase": "L · L3 (la source unique, les portes, l'écran)",
-   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "klausel": "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+   "phase": "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+   "datei": "src/components/MaDokument.jsx",
    "profile": [
-    "lnb",
-    "einsatzleiter",
-    "teamleiter",
-    "verwaltung",
-    "chefin",
-    "master"
+    "mitarbeiter"
    ],
    "tueren": [
     {
-     "weg": "PLANUNG > Leistungsnachweise > onglet « Postfach »",
-     "sicht": "ln",
-     "wirt": "src/modules/ln/components/LnManagementView.jsx",
+     "weg": "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+     "sicht": "ma",
+     "wirt": "src/legacy/App.jsx",
      "anker": [
-      "ln-volet-postfach"
-     ]
-    },
-    {
-     "weg": "DATEN > Baustellen-Postfach > un chantier > section « LEISTUNGSNACHWEIS-POSTFACH »",
-     "sicht": "dateien",
-     "wirt": "src/modules/dateien/components/BaustellenPostfach.jsx",
-     "anker": [
-      "bau-postfach-ln"
+      "ma-dokument-tor"
      ]
     }
    ],
    "anker": [
-    "ln-postfach",
-    "ln-postfach.sichten",
-    "ln-postfach.sicht-zutun",
-    "ln-postfach.sicht-zeitraum",
-    "ln-postfach.sicht-deckung",
-    "ln-postfach.quellen",
-    "ln-postfach.zahlen",
-    "ln-postfach.filter",
-    "ln-postfach.suche",
-    "ln-postfach.filter-modell",
-    "ln-postfach.filter-traeger",
-    "ln-postfach.filter-kontrolle",
-    "ln-postfach.filter-von",
-    "ln-postfach.filter-bis",
-    "ln-postfach.refus",
-    "ln-postfach.neu",
-    "ln-postfach.papier-anlegen",
-    "ln-postfach.papier-form",
-    "ln-postfach.papier-herkunft",
-    "ln-postfach.papier-datei",
-    "ln-postfach.zutun",
-    "ln-postfach.zeile",
-    "ln-postfach.waehlen",
-    "ln-postfach.lage",
-    "ln-postfach.oeffnen",
-    "ln-postfach.zuordnen",
-    "ln-postfach.freigeben",
-    "ln-postfach.annehmen",
-    "ln-postfach.korrektur",
-    "ln-postfach.zuordnen-form",
-    "ln-postfach.zu-baustelle",
-    "ln-postfach.zu-von",
-    "ln-postfach.zu-bis",
-    "ln-postfach.zu-modell",
-    "ln-postfach.zu-grund",
-    "ln-postfach.zu-speichern",
-    "ln-postfach.zu-abbrechen",
-    "ln-postfach.achsen",
-    "ln-postfach.zeitraum",
-    "ln-postfach.gruppe",
-    "ln-postfach.ohne-zeitraum",
-    "ln-postfach.deckung",
-    "ln-postfach.deckung-quote",
-    "ln-postfach.erwartung",
-    "ln-postfach.ueberschneidung",
-    "ln-postfach.kw-schliessen",
-    "ln-postfach.vorschau",
-    "ln-postfach.vorschau-schliessen",
-    "ln-postfach.vorschau-laden"
+    "ma-dokument",
+    "ma-dokument-zurueck",
+    "ma-dokument-ungelesen",
+    "ma-dokument-weg",
+    "ma-dokument-ohne-vorlage"
    ],
-   "ankerGabarit": [
-    {
-     "praefix": "ln-postfach.achse-",
-     "beispiel": "ln-postfach.achse-woche",
-     "was": "un axe du tri temporel, un par entrée de ACHSEN : tag, woche, monat, jahr"
-    }
-   ],
+   "ankerGabarit": [],
    "rezepte": [
     {
-     "id": "lnp-r1",
-     "titel": "L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie",
+     "id": "mad-r1",
+     "titel": "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
      "gesten": [
-      "Dans ln-postfach, prendre un Leistungsnachweis marqué « Nicht zugeordnet », presser ln-postfach.zuordnen, choisir ln-postfach.zu-baustelle, poser ln-postfach.zu-von et ln-postfach.zu-bis, puis ln-postfach.zu-speichern ; ouvrir ensuite DATEN > Baustellen-Postfach sur CE chantier."
+      "En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."
      ],
      "lesen": [
-      "La section « LEISTUNGSNACHWEIS-POSTFACH » du chantier montre le MÊME dossier, avec la même période et la même version, sans qu'on ait rien saisi là-bas ; le Verlauf porte « Leistungsnachweis zugeordnet » avec l'avant, l'après et l'écran d'origine."
+      "ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."
      ]
     },
     {
-     "id": "lnp-r2",
-     "titel": "Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+     "id": "mad-r2",
+     "titel": "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
      "gesten": [
-      "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10."
+      "Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."
      ],
      "lesen": [
-      "En « Pro Tag », cinq groupes portent le même dossier et chacun montre la période entière ; en « Pro Woche », un seul groupe (KW 39) avec la mention « bis 2026-KW40 » ; le compte du groupe et le total disent 1, pas 5."
+      "Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."
      ]
     },
     {
-     "id": "lnp-r3",
-     "titel": "Un scan sans période se range sous sa réception, marqué, et il réclame son rangement",
+     "id": "mad-r3",
+     "titel": "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
      "gesten": [
-      "Presser ln-postfach.papier-anlegen, écrire une provenance dans ln-postfach.papier-herkunft, déposer un PDF par ln-postfach.papier-datei, puis regarder ln-postfach.zutun et ln-postfach.sicht-zeitraum."
+      "Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."
      ],
      "lesen": [
-      "La ligne porte « Nicht zugeordnet », « Empfangsdatum — Leistungszeitraum ungeklärt » et « Vorlage unbekannt » ; sa prochaine action est « Zuordnen … » ; en « Pro Tag » elle apparaît sous la date de RÉCEPTION avec sa marque, jamais sous une période inventée."
+      "Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
      ]
     },
     {
-     "id": "lnp-r4",
-     "titel": "Réaffecter un LN accepté conserve son PDF et rouvre le réexamen",
+     "id": "mad-r4",
+     "titel": "Trois manques, trois phrases — et jamais un panneau vide",
      "gesten": [
-      "Sur un LN accepté, presser ln-postfach.zuordnen, choisir une AUTRE ln-postfach.zu-baustelle, écrire un motif dans ln-postfach.zu-grund, puis ln-postfach.zu-speichern ; ouvrir ensuite ln-postfach.waehlen pour l'aperçu."
+      "Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."
      ],
      "lesen": [
-      "La ligne garde la pastille « Angenommen » ET gagne « Annahme nach Umordnung erneut zu prüfen » ; ln-postfach.annehmen est grisé avec « Diese Fassung ist bereits angenommen … » (S38) ; ln-postfach.vorschau montre le MÊME PDF qu'avant, avec l'A-Nummer d'origine, et l'écart de chantier se lit sur la ligne."
-     ]
-    },
-    {
-     "id": "lnp-r5",
-     "titel": "Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule",
-     "gesten": [
-      "Ouvrir ln-postfach.sicht-deckung sans que les Schichten du radar aient été lues, puis poser une date dans ln-postfach.filter-von et regarder ln-postfach.kw-schliessen."
-     ],
-     "lesen": [
-      "ln-postfach.deckung dit « nicht gemessen » et nomme la source muette ; ln-postfach.deckung-quote ne montre AUCUN pourcentage ; ln-postfach.kw-schliessen est grisé et son title dit pourquoi — et il rappelle que cette clôture n'est ni une autorisation de facturer ni un Monatsabschluss."
+      "ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."
      ]
     }
    ]

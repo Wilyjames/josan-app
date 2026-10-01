@@ -187,7 +187,13 @@ describe("S44 · KETTE — de la fiche véhicule au parking", () => {
   });
 
   it("⑭ -412 se prend : le refus ne mord que la voiture concernée", async () => {
-    const fz = await semer("P-FZ-HAN-JS-412", "2026-09-30");
+    // 01.10.2026 : ce cas passe par la porte réelle, qui juge avec l'horloge
+    // d'aujourd'hui (pas PARKPLATZ). Un TÜV écrit en dur au 30.09.2026 était
+    // valide le jour du banc et échu le lendemain : le banc rougissait sans
+    // qu'une ligne de src/ ait bougé. Le TÜV se fabrique depuis l'horloge :
+    // encore valable vingt jours, donc « bald », donc accepté.
+    const tuevBald = new Date(Date.now() + 20 * 86400000).toISOString().slice(0, 10);
+    const fz = await semer("P-FZ-HAN-JS-412", tuevBald);
     await fuhrparkRepository.fuehrerscheinSetzen("p-ma-braun",
       { nummer: "P-KETTE-S44-FS", klasse: "B", gueltigBis: "2030-12-31" });
     const p = await fuhrparkRepository.protokollAnlegen({ fahrzeugId: fz.id,

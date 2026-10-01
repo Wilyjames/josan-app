@@ -199,8 +199,11 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
     // — il mesure donc plus qu'avant, pas moins.
     expect(APP).toMatch(/<th className="num">\{tt\("Einheit"\)\}<\/th><th className="num">\{tt\("Box"\)\}<\/th>/);
     // …et la CELLULE est vide hors ATWS : pas un « 0 » grisé.
-    expect(APP).toMatch(/<td className="num">\{istAtws\(m\)\?<input className="k2-in cell mat-mg"/);
-    expect(APP).toContain('onChange={e=>setMat(bi,mi,"boxen",e.target.value)}/>:null}</td>');
+    // 30.09.2026 (W5) : la cellule porte son ancre et un GeduldigesFeld (la
+    // frappe ne repeint pas le plan) ; l'écriture passe toujours par setMat,
+    // à la validation (onCommit) au lieu de chaque frappe.
+    expect(APP).toMatch(/<td className="num" data-anker="wochenplan\.material\.box">\{istAtws\(m\)\?<GeduldigesFeld className="k2-in cell mat-mg"/);
+    expect(APP).toContain('onCommit={(v)=>setMat(bi,mi,"boxen",v)}/>:null}</td>');
     // L'écriture passe par la porte unique, à chaque frappe.
     expect(APP).toContain("b.mat[mi]=matNormalisieren(m);");
   });

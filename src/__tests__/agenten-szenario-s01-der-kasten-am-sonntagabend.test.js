@@ -70,21 +70,40 @@ describe("S01 — le champ du plan ne ment plus, et le Kasten laisse une trace",
     // Et un inconnu franc : la porte le refuse en le nommant, pas cette garde.
     expect(istNamensPraefix(SD, "Zoltan Kiss")).toBe(false);
 
-    // Wortlaut 249 (29.09) : la garde connaît sa colonne — « gemeldet als » ou « abgerechnet als ».
-    expect(APP, "la garde vit à côté de setP").toContain('const nameEntgangen=(bi,pi,d,rohwert,feld="gemeldet")=>{');
-    const garde = APP.slice(APP.indexOf("const nameEntgangen="), APP.indexOf("const nameEntgangen=") + 700);
-    expect(garde, "silence si la cellule a bel et bien pris le nom").toContain("if(clean(zelle[feld])===t)return;");
-    expect(garde, "silence si la porte a déjà parlé").toContain("if(!istNamensPraefix(data.stammdaten,t))return;");
-    expect(garde, "les deux textes existent déjà dans les cinq langues").toContain('tt("kann nicht eingeplant werden")');
-    expect(garde).toContain('tt("Kein Mitarbeiter mit diesem Namen")');
-    // Le champ du plan la porte — et reste le StabilesFeld de n°423.
-    expect(APP).toContain('onChange={e=>setP(bi,pi,d,"gemeldet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value)}');
-    expect(APP).toContain('<StabilesFeld list="k2-manames"');
-    // Wortlaut 249 : la colonne « abgerechnet als » est le MÊME champ stable, jugée
-    // à la sortie et par sa colonne — plus un <input> contrôlé nu qui refusait
-    // lettre par lettre (« f kann nicht eingeplant werden », mesuré KW 40).
-    expect(APP).toContain('<StabilesFeld list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""} placeholder={tt("wie gemeldet")} onChange={e=>setP(bi,pi,d,"abgerechnet",e.target.value)} onBlur={e=>nameEntgangen(bi,pi,d,e.target.value,"abgerechnet")}/>');
+    // ============================================================
+    //  30.09.2026 · W5, clause 241 ③ — LE MOTIF A CHANGÉ DE PLACE, PAS DE
+    //  TEXTE, ET LA PROMESSE DE S01 EST INTACTE.
+    //
+    //  S01 est née le 05.09 d'une phrase juste : un nom abandonné disparaît,
+    //  disparaître sans un mot est une faute. Le remède d'alors était un
+    //  TOAST au blur (`nameEntgangen`), armé sur le seul préfixe pour ne
+    //  jamais doubler le message de la porte.
+    //  Wilfrid (clause 241 ③) : « ça ne doit plus faire de fehler ». Un
+    //  toast rouge pour un nom qu'on tapait, ou tapé dans l'ordre inverse,
+    //  EST ce Fehler-là. `NamensWahl` (W3) le remplace par un refus qui
+    //  s'affiche SOUS le champ, en gardant le texte pour qu'il se corrige —
+    //  et la liste propose avant, de sorte que le cas se présente moins.
+    //  Le motif est le MÊME, composé des deux mêmes phrases : il a quitté la
+    //  bulle pour la place où la personne regarde déjà.
+    //
+    //  CE QUI EST MESURÉ ICI est donc la promesse, pas son ancien véhicule :
+    //  le refus existe, il est nommé, et il se lit à une ancre stable.
+    // ============================================================
+    expect(APP, "le toast au blur n'a plus lieu d'être").not.toContain("const nameEntgangen=");
+    expect(APP, "les deux colonnes passent par le champ qui tient la frappe")
+      .toContain('<NamensWahl anker="k2-gemeldet"');
+    expect(APP).toContain('<NamensWahl anker="k2-abgerechnet"');
+    // Le champ POSE le refus et son motif : les deux phrases, et l'ancre.
+    const CHAMP = readFileSync(new URL("../modules/einsatzsteuerung/components/NamensWahl.jsx", import.meta.url), "utf8");
+    expect(CHAMP, "les deux textes existent déjà dans les cinq langues").toContain('tt("kann nicht eingeplant werden")');
+    expect(CHAMP).toContain('tt("Kein Mitarbeiter mit diesem Namen")');
+    expect(CHAMP, "le refus se lit à une ancre stable, pas dans une bulle qui passe")
+      .toContain("data-anker={`${anker}-refus`}");
+    expect(CHAMP, "et il s'annonce aux lecteurs d'écran").toContain('role="status"');
+    // Ni l'ancien <input> nu de la colonne « abgerechnet als », ni la
+    // datalist native qui ne proposait rien sur un préfixe de mot.
     expect(APP).not.toContain('<input list="k2-manames" className="k2-in cell" value={pd.abgerechnet||""}');
+    expect(APP).not.toContain('<StabilesFeld list="k2-manames"');
   });
 
   it("④ le Kasten laisse une trace en NAISSANT, comme il en laisse une en mourant", () => {

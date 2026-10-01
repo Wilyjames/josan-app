@@ -53,6 +53,8 @@ import { clean } from "../../../lib/format.js";
 // liste — deux listes auraient divergé au premier correctif.
 import { berlinDatum, DAYS_S } from "../../../lib/dates.js";
 import DokumentAnsicht from "../../dateien/components/DokumentAnsicht.jsx";
+import { frage } from "../../../lib/frage.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
   kontrolleVorbereiten, kontrollierbareTage, schonVorbereitet, versionsKonflikt,
   KONTROLLE_UMFANG, UMFANG_SCHICHT, UMFANG_BESUCH, UMFANG_WORT,
@@ -65,6 +67,11 @@ export default function KontrolleVorbereiten({
   qualifikationen = null, freigabe = null,
   akteur = "", darfSchreiben = false,
   onVorbereiten, onHerunterladen, onExport, onDrucken,
+  // 30.09.2026 · Wortlaut 258 — « ca doi etre pouvoir visible avant de
+  // tellecharger » « en pdf ». Elle descend sans être lue ici : c'est
+  // `DokumentAnsicht` qui porte le bouton « PDF ansehen », et l'hôte
+  // (PhaseCSchirme) fabrique EXACTEMENT la pièce qui se télécharge.
+  onAnsehen,
   // 30.09.2026 · P5 (Wortlaut 251) — L'ENVOI DANS L'APP PASSE PAR CET ÉCRAN.
   // Ces trois-là descendent sans être lus ici : c'est `DokumentAnsicht` qui
   // porte le geste, et son droit vient du domaine « dokument-senden », pas
@@ -74,12 +81,20 @@ export default function KontrolleVorbereiten({
   // droit de la zone et tient la porte ; cet écran ne fait que les passer à
   // `DokumentAnsicht`, qui porte le pad.
   onUnterschreiben, unterschriftPruefen,
+  // 30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE SE DONNE ICI. L'hôte lit la
+  // libération à son magasin (`freigabe`, et `freigabeGelesen` tant que la
+  // lecture n'a pas eu lieu), juge le droit (`darfFreigeben`, domaine
+  // « qm_freigabe ») et tient les deux portes ; `freigabeRollen` dit qui peut
+  // la donner, tel que la matrice le règle aujourd'hui.
+  freigabeGelesen = true, darfFreigeben = false, freigabeRollen = null,
+  onFreigeben, onFreigabeZurueckziehen,
   onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast,
 }) {
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(
     Number.isInteger(Number(startTag)) && startTag != null ? [Number(startTag)] : []);
   const [laeuft, setLaeuft] = useState(false);
+  const [freigabeLaeuft, setFreigabeLaeuft] = useState(false);
   const [refusText, setRefusText] = useState("");
 
   const tage = useMemo(() => kontrollierbareTage(week, bi), [week, bi]);
@@ -122,7 +137,9 @@ export default function KontrolleVorbereiten({
     // Le refus est JUGÉ avant le geste : un bouton qui ouvre une question dont
     // la réponse est « non » fait perdre un geste (mesure du 24.09).
     if (vorbereitung.refus) { setRefusText(vorbereitung.refus.text || ""); return; }
-    if (!onVorbereiten) return;
+    // Tant que la QM-Freigabe n'est pas lue, la feuille porterait un manque
+    // peut-être faux (Wortlaut 270 ④) : on attend la lecture.
+    if (!onVorbereiten || !freigabeGelesen) return;
     setLaeuft(true);
     try {
       const r = await onVorbereiten(entwurf, { gabarit, umfang: vorbereitung.umfang });
@@ -144,6 +161,54 @@ export default function KontrolleVorbereiten({
       if (toast) toast(tt((e && e.message) || "Aktion fehlgeschlagen"), "err");
     } finally { setLaeuft(false); }
   };
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 270 ④ — LIBÉRER, ET RETIRER LA LIBÉRATION.
+  //  Libérer se confirme (c'est un acte du QM, il se lit sur chaque feuille
+  //  préparée ensuite) ; retirer demande son motif, toujours.
+  // ------------------------------------------------------------
+  const freigabeTat = async (tat, fertig) => {
+    setFreigabeLaeuft(true);
+    try {
+      const r = await tat();
+      if (r && r.refus) { setRefusText(r.refus.text || ""); return; }
+      setRefusText("");
+      if (toast) toast(fertig);
+    } finally { setFreigabeLaeuft(false); }
+  };
+  const freigeben = async () => {
+    if (!onFreigeben || freigabeLaeuft) return;
+    const ja = await frage({
+      // Libérer n'efface rien : ni la corbeille ni le bouton rouge de la boîte.
+      gefahr: false,
+      titel: tt("Vorlage freigeben?"),
+      text: `${KONTROLLE_VORLAGE_ID} · ${tt("Version")} ${konflikt.interneVersion}`,
+      details: tt("Die Freigabe gilt für diese Version der Vorlage. Kontrollbögen, die danach vorbereitet werden, können offiziell versendet und in der App unterschrieben werden. Die Freigabe lässt sich mit einem Grund zurückziehen."),
+      okLabel: tt("Vorlage freigeben"),
+    });
+    if (!ja) return;
+    await freigabeTat(() => onFreigeben(), tt("Vorlage freigegeben."));
+  };
+  const zurueckziehen = async () => {
+    if (!onFreigabeZurueckziehen || freigabeLaeuft) return;
+    const a = await frage({
+      gefahr: true,
+      titel: tt("QM-Freigabe zurückziehen?"),
+      text: `${KONTROLLE_VORLAGE_ID} · ${tt("Version")} ${(konflikt.freigabe && konflikt.freigabe.version) || ""}`,
+      details: tt("Kontrollbögen dieser Vorlage gehen danach nicht mehr offiziell hinaus, bis die Vorlage wieder freigegeben ist."),
+      okLabel: tt("Freigabe zurückziehen"),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
+    });
+    if (!a || !a.ok) return;
+    await freigabeTat(() => onFreigabeZurueckziehen(a.text), tt("QM-Freigabe zurückgezogen"));
+  };
+  // Le bogen déjà préparé l'a été SANS la libération : il porte encore son
+  // manque obligatoire. On le dit, avec le geste qui le résout.
+  const vorFreigabe = !!(konflikt.freigegeben && aktuellesDokument
+    && Array.isArray(aktuellesDokument.zuErgaenzen)
+    && aktuellesDokument.zuErgaenzen.some((m) => m && m.feld === "qm_freigabe"));
+  const freigabeWer = konflikt.freigabe
+    ? (clean(konflikt.freigabe.von) || tt(DROLE_LABEL[clean(konflikt.freigabe.rolle)] || "")) : "";
 
   return (
     <div className="kvb" data-testid="kontrolle-vorbereiten" data-anker="kontrolle.schirm">
@@ -187,11 +252,14 @@ export default function KontrolleVorbereiten({
           </div>
           <div className="kvb-zeile">
             <span className="kvb-label">{tt("QM-Freigabe")}</span>
-            <span className={"kvb-wert" + (konflikt.freigegeben ? "" : " offen")}>
-              {konflikt.freigegeben
-                ? (konflikt.freigabe && konflikt.freigabe.am
-                  ? berlinDatum(konflikt.freigabe.am) : tt("freigegeben"))
-                : tt("offen")}
+            <span className={"kvb-wert" + (konflikt.freigegeben ? "" : " offen")} data-testid="kvb-freigabe-stand">
+              {/* Wortlaut 270 ④ : le jour ET la main. Pas encore lue n'est pas
+                  « offen » (n°450). */}
+              {!freigabeGelesen ? tt("Wird gelesen …")
+                : konflikt.freigegeben
+                  ? [konflikt.freigabe && konflikt.freigabe.am
+                    ? berlinDatum(konflikt.freigabe.am) : tt("freigegeben"), freigabeWer].filter(Boolean).join(" · ")
+                  : tt("offen")}
             </span>
           </div>
         </div>
@@ -200,6 +268,32 @@ export default function KontrolleVorbereiten({
             ? tt("Die Vorlage ist freigegeben. Der Entwurf kann offiziell hinausgehen.")
             : tt("Der Entwurf wird vorbereitet, gedruckt und heruntergeladen — offiziell versendet wird er erst nach Freigabe durch das QM. Die Version wird dabei nicht verändert.")}
         </p>
+        {/* ---- Wortlaut 270 ④ : la libération, par ceux que la matrice
+                nomme ; les autres lisent qui peut la donner ---- */}
+        {freigabeGelesen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen) &&
+          <div className="kvb-freigabe" data-anker="kontrolle.freigabe">
+            {!konflikt.freigegeben && onFreigeben &&
+              <button className="btn-ghost" type="button" disabled={freigabeLaeuft}
+                title={freigabeLaeuft ? tt("Wird gespeichert …") : ""}
+                data-anker="kontrolle.freigeben" data-testid="kvb-freigeben" onClick={freigeben}>
+                ✓ {tt("Vorlage freigeben")} · {tt("Version")} {konflikt.interneVersion}
+              </button>}
+            {konflikt.freigegeben && onFreigabeZurueckziehen &&
+              <button className="btn-ghost" type="button" disabled={freigabeLaeuft}
+                title={freigabeLaeuft ? tt("Wird gespeichert …") : ""}
+                data-anker="kontrolle.freigabe-zurueckziehen" data-testid="kvb-freigabe-zurueckziehen"
+                onClick={zurueckziehen}>
+                {tt("Freigabe zurückziehen")}
+              </button>}
+          </div>}
+        {freigabeGelesen && !darfFreigeben && !konflikt.freigegeben && Array.isArray(freigabeRollen) && freigabeRollen.length > 0 &&
+          <p className="kvb-leer" data-testid="kvb-freigabe-wer">
+            {tt("Freigeben können")}: {freigabeRollen.map((r) => tt(DROLE_LABEL[r] || r)).join(", ")}
+          </p>}
+        {vorFreigabe &&
+          <p className="kvb-warn" data-testid="kvb-vor-freigabe">
+            {tt("Der vorhandene Bogen wurde vor der Freigabe vorbereitet. Neu vorbereiten, damit er offiziell hinausgehen kann.")}
+          </p>}
       </section>
 
       {/* ---- la portée : une Schicht, ou une visite couvrant plusieurs ---- */}
@@ -289,7 +383,7 @@ export default function KontrolleVorbereiten({
       {/* ---- les gestes. Un geste impossible n'est pas grisé : il n'est pas là ---- */}
       <div className="kvb-akt" data-anker="kontrolle.aktionen">
         {darfSchreiben &&
-          <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus}
+          <button className="btn-prim" type="button" disabled={laeuft || !!vorbereitung.refus || !freigabeGelesen}
             /* 29.09.2026 · C5 — CE BOUTON REFUSAIT SANS DIRE POURQUOI. Le
                motif était bien À L'ÉCRAN (`kvb-noch-nichts`, l.239), mais pas
                SUR LE BOUTON : qui survole le geste grisé n'obtient rien, et
@@ -299,7 +393,8 @@ export default function KontrolleVorbereiten({
                deux phrases — « ça travaille » n'est pas « il manque ceci ». */
             title={vorbereitung.refus
               ? tt(vorbereitung.refus.text)
-              : laeuft ? tt("Wird gerade vorbereitet …") : ""}
+              : laeuft ? tt("Wird gerade vorbereitet …")
+                : !freigabeGelesen ? tt("Die QM-Freigabe wird gelesen …") : ""}
             data-anker="kontrolle.vorbereiten" data-testid="kvb-vorbereiten" onClick={vorbereiten}>
             📋 {tt("Kontrollbogen vorbereiten")}
           </button>}
@@ -331,6 +426,7 @@ export default function KontrolleVorbereiten({
             akteur={akteur}
             onVersion={onVersion}
             onExport={onExport}
+            onAnsehen={onAnsehen}
             onDrucken={onDrucken}
             onAppSenden={onAppSenden}
             onTeilen={onTeilen}

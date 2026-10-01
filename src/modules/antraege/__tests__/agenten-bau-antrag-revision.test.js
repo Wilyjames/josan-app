@@ -34,7 +34,15 @@ import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vites
 // Vorschuss glissait en octobre et quatre assertions tombaient. Sept bancs du
 // module figent déjà leur date ; celui-ci le fait désormais, au dernier jour
 // où la suite entière était verte. Seule `Date` est figée.
-beforeAll(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z")); });
+// 01.10.2026 : MONAT se lit sur l'horloge GELÉE, pas sur l'horloge réelle au
+// chargement du fichier. Chargé après minuit le 01.10, le fichier posait
+// MONAT = « 2026-10 » puis gelait le temps au 13.09 : clore « 2026-10 » devenait
+// « un mois dans le futur », rouge sans qu'une ligne de src/ ait bougé.
+let MONAT;
+beforeAll(() => {
+  vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-09-13T09:00:00.000Z"));
+  MONAT = new Date().toISOString().slice(0, 7);
+});
 afterAll(() => { vi.useRealTimers(); });
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -47,7 +55,7 @@ import { ANTRAG_UEBERGANG } from "../timeline.js";
 import { AntragKarte } from "../components/SonstigeAntraegeBereich.jsx";
 
 const HASAN = { id: "ma-hasan", name: "Hasan Yilmaz" };
-const MONAT = new Date().toISOString().slice(0, 7);
+// (MONAT est posé dans beforeAll, sur l'horloge gelée : voir plus haut.)
 const MOTIF = "Falsch entschieden — die Bescheinigung lag doch vor";
 
 const txt = (n) => (n.titel || "") + " " + (n.text || "");

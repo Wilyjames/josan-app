@@ -178,6 +178,12 @@ export const ZUSATZ_BACKUP_KEYS = [
   // clause 224) sont des RÉGLAGES de la maison : ils se sauvegardent et
   // survivent à la sortie d'usine, comme les seuils de la Dokumentation.
   "state:lohnkonditionen", "state:unterkunft_entscheidung_regeln",
+  // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe des modèles
+  // (`modules/projekte/qmFreigabe.js`) : qui a libéré quelle version, et
+  // quand. C'est un RÉGLAGE de la maison, comme les deux clés ci-dessus : il
+  // se sauvegarde et survit à la sortie d'usine. Une restauration sans elle
+  // rendrait des Kontrollbögen que plus aucun ne pourrait envoyer.
+  "state:qm_freigaben",
   // 29.09.2026 — UPDATE 17 (clause 226), le sidecar du Zeitbefund
   // (`modules/zeitbefund/repository.js`). Il ne porte AUCUN fait que les
   // quatre clés d'hier portent déjà — il porte ce qu'elles ne savent pas

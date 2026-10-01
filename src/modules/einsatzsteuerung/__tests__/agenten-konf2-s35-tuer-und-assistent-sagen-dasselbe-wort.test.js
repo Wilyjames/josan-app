@@ -158,14 +158,31 @@ describe("S35 · KONF2 ① — la porte et l'assistant disent le MÊME mot", () 
     }
   });
 
-  it("les DEUX surfaces d'écran existent dans App.jsx et appellent `sperrText` avec les mêmes trois arguments", () => {
+  it("les DEUX surfaces d'écran existent et appellent `sperrText` avec les mêmes trois arguments", () => {
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+    // ============================================================
+    //  30.09.2026 · W4/W5 — LE PANNEAU A DÉMÉNAGÉ, LA RÈGLE NON.
+    //
+    //  Le bloc « ⛔ Gesperrt » ne vit plus dans App.jsx : W4 l'a porté dans
+    //  `AssistentPanel.jsx`. Le déménagement avait emporté le formateur de
+    //  date (`sperrText(p.gruende, tt, null)`) : le panneau aurait dit
+    //  « Prüfungsschein (abgelaufen) » là où la cellule dit « … · 12.09.2026 ».
+    //  C'est EXACTEMENT ce que ce garde-fou existe pour attraper, et il l'a
+    //  attrapé. Le composant reçoit donc son formateur en prop (`datumFormat`),
+    //  et le banc suit la règle là où elle vit maintenant.
+    // ============================================================
+    const panel = fs.readFileSync(
+      path.resolve(process.cwd(), "src/modules/einsatzsteuerung/components/AssistentPanel.jsx"), "utf8");
     // La cellule du plan (la PORTE, telle que le planificateur la lit).
     expect(src, "la cellule du plan rend le motif de la porte")
       .toContain("sperrText(u.gruende,tt,dateLabel)");
-    // Le panneau de l'assistant (le bloc « ⛔ Gesperrt »).
-    expect(src, "le panneau de l'assistant rend le motif de la porte")
-      .toContain("sperrText(p.gruende,tt,dateLabel)");
+    // Le panneau de l'assistant (le bloc « ⛔ Gesperrt »), et son fil.
+    expect(panel, "le panneau de l'assistant rend le motif de la porte")
+      .toContain("sperrText(p.gruende, tt, datumFormat)");
+    expect(src, "et l'hôte lui passe VRAIMENT le formateur de date")
+      .toContain("datumFormat={dateLabel}");
+    expect(panel, "un panneau qui perdrait son formateur rendrait un motif sans date")
+      .not.toContain("sperrText(p.gruende, tt, null)");
     // Une seule fonction pour tous : si l'un des sites perdait `dateLabel`,
     // l'identité de la ligne [6] serait rompue SANS qu'aucun test unitaire ne
     // bouge — c'est exactement ce que ce garde-fou empêche. Mesuré le
@@ -218,9 +235,17 @@ describe("S35 · KONF2 ② — « abgelaufen · bis 06.08.26 » ne sort PAS de l
     // production (126 bloqués), un homme nommé d'avance n'a aucune raison
     // d'être dans la fenêtre : le mesureur doit lire le FORMAT d'une ligne
     // affichée, jamais chercher un nom choisi ailleurs.
-    expect(src, "la liste des bloqués est tronquée").toContain("(gs.personen||[]).slice(0,VU_KANDIDATEN)");
-    expect(src, "et le reste est compté, pas caché").toContain("gs.anzahl-zeigen.length");
-    expect(src.match(/const VU_KANDIDATEN=(\d+);/)[1], "dix").toBe("10");
+    // 30.09.2026 · W4/W5 — la troncature a suivi le panneau dans
+    // `AssistentPanel.jsx`. Le déménagement l'avait perdue (126 bloqués se
+    // seraient déroulés d'un coup) ; ce garde-fou l'a rattrapée, et la règle
+    // est maintenant nommée là où elle vit, avec sa constante.
+    const panel = fs.readFileSync(
+      path.resolve(process.cwd(), "src/modules/einsatzsteuerung/components/AssistentPanel.jsx"), "utf8");
+    expect(panel, "la liste des bloqués est tronquée")
+      .toContain("gesperrtePersonen.slice(0, GESPERRT_FENSTER)");
+    expect(panel, "et le reste est compté, pas caché").toContain("gesperrteRest > 0");
+    expect(panel.match(/const GESPERRT_FENSTER = (\d+);/)[1], "dix").toBe("10");
+    expect(src.match(/const VU_KANDIDATEN=(\d+);/)[1], "dix, la même fenêtre côté hôte").toBe("10");
   });
 
   it("le panneau ne s'affiche que sur une journée de Baustelle OUVERTE — sans chantier, pas d'écran à lire", () => {

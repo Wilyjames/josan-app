@@ -1,5 +1,6 @@
 import { sGet, sSet, sSeriell } from "./storage.js";
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
+import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
 // ---------- Dateien (Fotos, AU, Lohnabrechnungen) ----------
@@ -14,9 +15,17 @@ export async function prepFile(file,max=1600){
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
   if(data.length>3400000)throw new Error("Datei zu groß (max. ~2,5 MB)");
   return{name:file.name,type:file.type||"application/octet-stream",data};}
+// 30.09.2026 · K0 du concept Datencenter (clause 267, constat C6) — L'EMPREINTE
+// NAÎT AVEC LE DÉPÔT. Le SHA-256 des octets est posé dans l'objet fichier au
+// moment où il entre au magasin, et il est TOUJOURS recalculé ici : une valeur
+// `sha256` apportée par l'appelant n'est pas reprise, parce qu'une empreinte
+// qui n'a pas pesé ces octets-là ne prouve rien. Sans WebCrypto, le champ est
+// simplement absent (jamais une empreinte de repli déguisée).
 export async function saveFile(id,f){
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
-  await sSet("file:"+id,f);
+  const roh={...f};delete roh.sha256;
+  const sha256=await sha256VonDatenUrl(roh.data);
+  await sSet("file:"+id,sha256?{...roh,sha256}:roh);
   // window.storage masque historiquement certaines erreurs réseau. Ne jamais
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
   const gespeichert=await sGet("file:"+id,null);
@@ -119,6 +128,20 @@ export async function dateiEntfernen(id){
   return{datei:!!(vorher&&vorher.data),zeile};
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
+// 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
+// ÉCRIRE. Relit le binaire et compare l'empreinte du dépôt à celle des octets
+// d'aujourd'hui (`empreinteBeurteilen`). Un fichier d'avant K0 reçoit une
+// empreinte « nachgerechnet », jamais « geprueft » : on ne sait pas ce qu'il
+// était au dépôt. Le Nachweis-Paket s'en sert ; aucune migration n'est faite.
+export async function dateiEmpreinte(id){
+  const dateiId=String(id||"");
+  if(!dateiId)return{dateiId:"",sha256:null,gespeichert:null,stand:"datei_fehlt"};
+  let datei;
+  // Une lecture qui échoue ne dit pas que le fichier manque : on ne sait pas.
+  try{datei=await sGet("file:"+dateiId,null);}
+  catch{return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};}
+  return{dateiId,...(await empreinteBeurteilen(datei))};
+}
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
 
 /** Visuel lisible pour les documents de démonstration (remplace les anciens PNG 1×1). */
