@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Neue Fassung des Anforderungskatalogs festgehalten": "Nouvelle version du catalogue des exigences consignée",
+    "Zuordnungsvorschläge erzeugt": "Propositions de rattachement produites",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Le mois se clôture dans le Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Le Nachweis se remet dans le Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "La préparation LNW se trouve dans le LN-Management.",
@@ -10743,6 +10745,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Neue Fassung des Anforderungskatalogs festgehalten": "New version of the requirements catalogue recorded",
+    "Zuordnungsvorschläge erzeugt": "Assignment proposals generated",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "The month is closed in the Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "The Nachweis is handed over in the Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "The LNW preparation is in LN-Management.",
@@ -21464,6 +21468,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Neue Fassung des Anforderungskatalogs festgehalten": "Gereksinim kataloğunun yeni sürümü kaydedildi",
+    "Zuordnungsvorschläge erzeugt": "Eşleştirme önerileri oluşturuldu",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Ay, Lohn-Monat bölümünde kapatılır.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis, Lohn-Monat bölümünde teslim edilir.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "LNW hazırlığı LN-Management bölümündedir.",
@@ -32186,6 +32192,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Neue Fassung des Anforderungskatalogs festgehalten": "Odnotowano nową wersję katalogu wymagań",
+    "Zuordnungsvorschläge erzeugt": "Utworzono propozycje przypisania",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Miesiąc zamyka się w Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis przekazuje się w Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Przygotowanie LNW znajduje się w LN-Management.",
@@ -42914,6 +42922,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Neue Fassung des Anforderungskatalogs festgehalten": "Noua versiune a catalogului de cerințe a fost consemnată",
+    "Zuordnungsvorschläge erzeugt": "Propuneri de atribuire generate",
     "Der Monat wird im Lohn-Monat abgeschlossen.": "Luna se închide în Lohn-Monat.",
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis se predă în Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Pregătirea LNW se află în LN-Management.",

@@ -19,6 +19,11 @@ const CIBLE = path.resolve(__dirname, "..", "src", "i18n.auto.js");
 
 // de → [fr, en, tr, pl, ro]
 const T = {
+  // ---- 01.10.2026 · K2 et K3 du Datencenter : le catalogue des exigences, les
+  //  propositions de rattachement. Codes du Verlauf (banc k1676) et phrases de
+  //  la logique affichees par tt().
+  "Neue Fassung des Anforderungskatalogs festgehalten": ["Nouvelle version du catalogue des exigences consignée", "New version of the requirements catalogue recorded", "Gereksinim kataloğunun yeni sürümü kaydedildi", "Odnotowano nową wersję katalogu wymagań", "Noua versiune a catalogului de cerințe a fost consemnată"],
+  "Zuordnungsvorschläge erzeugt": ["Propositions de rattachement produites", "Assignment proposals generated", "Eşleştirme önerileri oluşturuldu", "Utworzono propozycje przypisania", "Propuneri de atribuire generate"],
   // ---- 01.10.2026 · les deux gestes du Leistungsnachweis-Postfach (Wortlaut 266).
   //  Ils sont emis par la porte du Postfach et rendus au Verlauf : sans ces cinq
   //  langues ils sortaient en allemand chez un lecteur roumain, ce qui EST le
