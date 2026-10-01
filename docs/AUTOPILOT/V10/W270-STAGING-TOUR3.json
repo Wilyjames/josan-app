@@ -1,0 +1,338 @@
+{
+  "joue_le": "2026-10-01T07:08:17.915Z",
+  "rapport": "W270-STAGING-TOUR3.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre w270-vier-punkte",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "w270-vier-punkte-und-audit",
+      "origine": "Wortlaut 270 ①②③ (revue premium du 30.09) et mission S5 (Audit-Probe, concept DB R16) — mesure d ecran sur staging, en lecture",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "① l ecran des Leistungsnachweise s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "① au bureau, la rangee revient a la ligne et ne defile pas (wrap : wrap, defile : false)"
+        },
+        {
+          "ok": true,
+          "phrase": "① la rangee des onglets est a l ecran a 375 px (13 onglets)"
+        },
+        {
+          "ok": true,
+          "phrase": "① a 375 px, les 13 onglets tiennent sur UNE ligne (lignes mesurees : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "① la rangee ne revient pas a la ligne et defile dans son cadre (wrap : nowrap, overflow-x : auto)"
+        },
+        {
+          "ok": true,
+          "phrase": "① elle defile vraiment : 1440 px de contenu pour 355 px de cadre"
+        },
+        {
+          "ok": true,
+          "phrase": "① et la PAGE ne deborde pas : seule la rangee bouge"
+        },
+        {
+          "ok": true,
+          "phrase": "① l onglet ouvert est dans le cadre (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la barre mobile est rendue a 375 px"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle ne porte de points de suspension (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la coupure est « break-word », jamais « anywhere » (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle ne depasse DEUX lignes rendues (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle de la barre ne perd sa fin (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la barre tient dans les 64 px que .mobbar-platz lui reserve (mesure : 58 px, reserve : 64px)"
+        },
+        {
+          "ok": true,
+          "phrase": "③ chaque bouton garde sa largeur minimale a 0 : le libelle ne pousse pas la barre"
+        },
+        {
+          "ok": true,
+          "phrase": "② l ecran des Berichte s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "② RIEN A MESURER ICI : aucun rapport a lire sur ce sol — ce n est pas un defaut de l ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "④ le Baustellen-Postfach s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "④ RIEN A MESURER ICI : aucune Baustelle avec une Kontrolle a preparer sur ce sol — ce n est pas un defaut de l ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ RIEN A MESURER ICI : aucune Baustelle avec une AKTE a ouvrir sur ce sol — ce n est pas un defaut de l ecran"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 3056,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "w270_navi_ln": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 1",
+          "gewollt": "Leistungsnachweise"
+        },
+        "w270_reiter_1280": {
+          "da": true,
+          "flexWrap": "wrap",
+          "overflowX": "visible",
+          "maxWidth": "none",
+          "nb": 13,
+          "lignes": 2,
+          "hauteur": 77,
+          "defile": false,
+          "scrollW": 992,
+          "clientW": 992,
+          "aktivImRahmen": true,
+          "pageDeborde": false
+        },
+        "w270_reiter_375": {
+          "da": true,
+          "flexWrap": "nowrap",
+          "overflowX": "auto",
+          "maxWidth": "100%",
+          "nb": 13,
+          "lignes": 1,
+          "hauteur": 50,
+          "defile": true,
+          "scrollW": 1440,
+          "clientW": 355,
+          "aktivImRahmen": true,
+          "pageDeborde": false
+        },
+        "w270_mobbar_375": {
+          "da": true,
+          "barreH": 58,
+          "platzH": "64px",
+          "lang": "de-DE",
+          "labels": [
+            {
+              "texte": "Leistungsnachweise",
+              "lignes": 2,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Wochenplan",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Material",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Wochen-Übersicht",
+              "lignes": 2,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Mehr",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            }
+          ]
+        },
+        "navi_wahl_gesch_ftsf_hrung_berichte": {
+          "wo": "data-view",
+          "imGruppe": 3,
+          "imMenu": 63
+        },
+        "w270_navi_berichte": {
+          "ok": true,
+          "aktiv": "Berichte —",
+          "gewollt": "Berichte"
+        },
+        "w270_bericht_geoeffnet": {
+          "ok": false,
+          "grund": "aucun rapport a lire sur ce sol"
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "w270_navi_postfach": {
+          "ok": true,
+          "aktiv": "Baustellen-Postfach",
+          "gewollt": "Baustellen-Postfach"
+        },
+        "w270_kontrolle_geoeffnet": {
+          "ok": false,
+          "grund": "aucune Baustelle avec une Kontrolle a preparer sur ce sol"
+        },
+        "w270_akte_geoeffnet": {
+          "ok": false,
+          "grund": "aucune Baustelle avec une AKTE a ouvrir sur ce sol"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T07:53:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}
