@@ -25,11 +25,13 @@
 // 01.10.2026 · Wortlaut 293 — `nw-kunde-f`, `nw-vorlage-f`, `nw-material-neu`
 // et `nw-material-add` ont quitté le panneau avec leurs gestes : le Kunde, la
 // Vorlage et les numéros se saisissent au Baustellenkasten (ancres
-// `kasten-auftrag.*`), le matériel se planifie au Kasten. Le panneau les LIT
-// dans sa section `nw-kasten`.
+// `kasten-auftrag.*`), le matériel se planifie au Kasten. Le même jour, sur la
+// parole de Wilfrid (« c est la bas que tu devais mettre les infos
+// complementaires »), ces champs reviennent au Schicht-Detail : la section
+// `nw-kasten` monte le bloc `kasten-auftrag`, et `nw-kunde`, `nw-auftragnehmer`
+// et `nw-kopf` (sa lecture seule) disparaissent avec lui.
 export const NACHWEIS_ANKER = Object.freeze([
-  "nw", "nw-kasten", "nw-kunde", "nw-auftragnehmer",
-  "nw-kopf", "nw-material", "nw-material-tbl",
+  "nw", "nw-kasten", "nw-material", "nw-material-tbl",
   "nw-team", "nw-team-tbl",
   "nw-meldung", "nw-meldung-bem", "nw-vorschau", "nw-vorschau-tbl",
   "nw-vorschau-sakra", "nw-vorschau-bemerkung", "nw-vorschau-kopf",

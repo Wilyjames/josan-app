@@ -134,6 +134,9 @@ export default function SchichtDetail({
   // LIT au lieu de le redemander : le matériel planifié (lignes de commande
   // de `materialAusPlan`, `null` = non câblé), le Kunde et l'A-Nummer du jour.
   planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
+  // 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ». La
+  // porte du jour : l'A-Nummer saisie ici s'écrit dans `day.anr`.
+  onAnrAendern, onKundeAendern, kundenNamen = [],
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
   // celle que le Postfach, le LN-Management et le carburant emploient deja.
   // Absente, les deux portes de la phase C restent fermees ET DISENT POURQUOI :
@@ -593,6 +596,7 @@ export default function SchichtDetail({
             datum={datum} wochentag={wochentag} von={von} bis={bis}
             personen={personen} kunde={kunde} nurLesen={lesen}
             planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
+            onAnrAendern={onAnrAendern} onKundeAendern={onKundeAendern} kundenNamen={kundenNamen}
             onNachweisAendern={onNachweisAendern}
             onLnwAendern={(zNeu) => aendern(() => zNeu)}
             onPersonAendern={onPersonAendern} />

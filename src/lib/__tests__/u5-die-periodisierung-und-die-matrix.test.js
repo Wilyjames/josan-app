@@ -379,8 +379,7 @@ describe("Le brouillon d'une période", () => {
     // manque nomme l'endroit où on le ferme, au lieu de renvoyer au donneur
     // d'ordre — un motif que personne ne pouvait suivre.
     expect(feld("b1_interneNr").grund, "Wortlaut 250 (3)").toMatch(/freier Text/);
-    // 01.10.2026 · Wortlaut 293 : le numéro se saisit au Baustellenkasten.
-    expect(feld("b1_interneNr").grund, "…et il dit où").toMatch(/Baustellenkasten/);
+    expect(feld("b1_interneNr").grund, "…et il dit où").toMatch(/Schicht-Detail/);
     expect(feld("b1_interneNr").grund).not.toMatch(/Auftraggeber/);
     // CLAUSES 239 ET 240 : ces deux cases ne se réclament plus DU TOUT, et ne
     // s'écrivent jamais. Le papier les porte, elles restent vides.

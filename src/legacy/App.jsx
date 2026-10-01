@@ -127,8 +127,6 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 import AssistentPanel from "../modules/einsatzsteuerung/components/AssistentPanel.jsx";
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
 import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
-// 01.10.2026 · Wilfrid — Kunde, Vorlage et numéros du donneur d'ordre se saisissent au Kasten.
-import KastenAuftrag from "../modules/einsatzsteuerung/components/KastenAuftrag.jsx";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -8062,6 +8060,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             onChange={e=>setTitle(bi,e.target.value)}/>
         </label>
         {act.length>=2&&<span className="k2-span">{tt(DAYS_S[act[0]])} → {tt(DAYS_S[act[act.length-1]])}</span>}
+        {/* 01.10.2026 · Wortlaut 293 — Wilfrid : « laisser le choix a l entete
+            du baustellekaste », puis « la tu as surcharge l entete ». LE SEUL
+            CHOIX DE L'EN-TÊTE : à qui est la Maßnahme (Josan entraîne Personal,
+            Material et Leistung chez Josan, Fremdfirma tout chez elle). Une
+            ligne compacte ; les informations complémentaires (Vorlage, numéros
+            du donneur d'ordre) vivent au Schicht-Detail. La serrure du mois se
+            lit sur le premier jour actif (`tagGesperrt`), jamais le lundi par
+            défaut. */}
+        {(()=>{const dEig=act.length?act[0]:null;
+          const zu=nurLesen||(dEig!=null&&tagGesperrt(dEig));
+          return<span className="k2-eigentum" data-anker="k2-eigentum">
+            <BaustelleEigentum eigentum={b.eigentum||null} nurLesen={zu}
+              onChange={zu?undefined:(eNeu)=>setKastenEigentum(bi,dEig,eNeu)}/></span>;})()}
         {/* W5 · clause 241 ② — QUI PLANIFIE CE KASTEN EN CE MOMENT. Discret,
             best-effort, jamais bloquant : `null` tant que rien n'a été
             mesuré, et le composant ne rend alors RIEN — une pastille
@@ -8145,31 +8156,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           return<span className="wchip red k2-rechnr-doppelt"
             title={tt("Dieselbe Rechnung liegt auch auf:")+" "+andere.join(", ")}>
             ⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {andere.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>;})()}</div>
-      {/* 30.09.2026 · Wortlaut 254 — À QUI EST LA MASSNAHME DE CE CHANTIER.
-          Un chantier de trois semaines demandait quinze gestes au Schicht-
-          Detail, et un seul jour oublié laissait la Checkliste sans section.
-          Le Kasten porte donc la marque pour TOUS ses jours ; un jour que le
-          Schicht-Detail tranche autrement garde la sienne (`tagEigentum`).
-          La serrure du mois se lit sur le premier jour actif du Kasten. */}
-      {(()=>{const dEig=act.length?act[0]:null;
-        const zu=nurLesen||(dEig!=null&&tagGesperrt(dEig));
-        return<div className="k2-strip" data-anker="k2-eigentum" style={{alignItems:"flex-start"}}><span className="k2-ic">🏗</span>
-          <BaustelleEigentum eigentum={b.eigentum||null} nurLesen={zu}
-            onChange={zu?undefined:(eNeu)=>setKastenEigentum(bi,dEig,eNeu)}/></div>;})()}
-      {/* 01.10.2026 · Wilfrid : « Nummer der auftragsgeber , materiel der
-          baustelle , teamdes tages doivent etre prise dan le baustellekaste ».
-          Le Kunde et l'A-Nummer se LISENT dans les jours du plan ; la Vorlage
-          et les autres numéros se saisissent ici, une fois pour tous les jours,
-          et le Schicht-Detail ne les redemande plus. Même serrure que la marque
-          d'Eigentum : le premier jour actif. */}
-      {(()=>{const dA=act.length?act[0]:null;
-        const zu=nurLesen||(dA!=null&&tagGesperrt(dA));
-        const kn=b.days.map(D=>clean(D.kunde)).filter(Boolean);
-        return<div className="k2-strip" data-anker="k2-auftrag" style={{alignItems:"flex-start"}}><span className="k2-ic">🧾</span>
-          <KastenAuftrag nachweis={b.nachweis||null} nurLesen={zu}
-            planKunden={kn} planAnrs={b.days.map(D=>clean(D.anr)).filter(Boolean)}
-            kundeAkte={kn.length?(kundenStammVon(data.stammdaten)||[]).find(k=>gleicherName(k.name,kn[0]))||null:null}
-            onNachweisAendern={zu?undefined:(nNeu)=>setNachweis(bi,dA,nNeu)}/></div>;})()}
       {/* P5 (§2.6) : rappel bandeau si une Stellungnahme est ouverte pour ce chantier. */}
       <StellungnahmeBanner baustelle={title} mitarbeiter={data.stammdaten.mitarbeiter}/>
       {/* Material-QR ↔ Wochenplanung : matériel actuellement SORTI sur cette
@@ -9219,6 +9205,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 .flatMap(x=>(x.days||[]).map((_,d)=>({datum:isoDay(dayDate(w.monday,d)),
                   mat:(x.mat||[]).filter(m=>(+(m.tag??0))===d)})))));})()}
             planKunde={clean(D.kunde)} planAnr={clean(D.anr)} planOrt={clean(b.addr)}
+            /* 01.10.2026 · Wilfrid : « il doit avoir l espace pour le Anummer ».
+               La MÊME porte que le champ « A-Nr. » de la ligne du jour : la
+               serrure du mois, la trace, et une seule valeur dans le plan. */
+            onAnrAendern={(v)=>{Promise.resolve(setDay(zDetail.bi,zDetail.d,"anr",v)).catch(e=>console.warn("[plan] A-Nummer",e));}}
+            /* 01.10.2026 · Wilfrid : « on doit pouvoir mettre nous meme le
+               kunde ». Même porte que le champ Kunde de la ligne du jour. */
+            onKundeAendern={(v)=>{Promise.resolve(setDay(zDetail.bi,zDetail.d,"kunde",v)).catch(e=>console.warn("[plan] Kunde",e));}}
+            kundenNamen={(kundenStammVon(data.stammdaten)||[]).map(k=>k&&k.name).filter(Boolean)}
             datum={isoDay(dayDate(week.monday,zDetail.d))}
             wochentag={String(DAYS_S[zDetail.d]||"").toUpperCase()}
             von={splitUhrzeit(D.uhrzeit||"")[0]} bis={splitUhrzeit(D.uhrzeit||"")[1]}

@@ -47,13 +47,14 @@ import { rollenCodeFuer } from "../../../lib/kunden.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 — la Vorlage et les libellés des numéros se lisent avec la MÊME
 // règle que le Baustellenkasten, où ils se saisissent désormais.
-import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
+import { vorlageDesKastens } from "../kastenAuftrag.js";
+import KastenAuftrag from "./KastenAuftrag.jsx";
 import {
-  VORLAGE, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_STATI,
-  KOPF_FELDER, artikelVon, spaltenVorlage,
+  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI,
+  artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren,
   materialEntfernen, materialStatusSetzen,
-  nachweisMaterial, planStatusSetzen, kopfMitPlan,
+  nachweisMaterial, planStatusSetzen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
   vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
@@ -131,6 +132,8 @@ export default function NachweisPanel({
   // (`materialAusPlan`, `null` quand l'hôte ne le passe pas), le Kunde,
   // l'A-Nummer et le lieu du jour.
   planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
+  // L'A-Nummer du JOUR se saisit au Schicht-Detail et s'écrit dans le plan.
+  onAnrAendern, onKundeAendern, kundenNamen = [],
   onNachweisAendern, onLnwAendern, onPersonAendern,
 }) {
   // Le refus a SON champ. `SchichtDetail` a deja paye, le 29.09, ce que coute
@@ -148,7 +151,6 @@ export default function NachweisPanel({
   const material = planMaterial !== null
     ? nachweisMaterial(n, planMaterial)
     : (Array.isArray(n.material) ? n.material : []).map((z, i) => ({ ...z, quelle: "schicht", index: i }));
-  const kopf = kopfMitPlan(n, { anr: planAnr, ort: planOrt });
 
   // ------------------------------------------------------------
   //  Wortlaut 257 (30.09.2026) — LE NOM DU KUNDE NOMME SON GABARIT.
@@ -177,10 +179,17 @@ export default function NachweisPanel({
   //  la place de quelqu un : le magasin garde ce qu un humain y a mis.
   // ------------------------------------------------------------
   const vk = vorlageDesKastens(n, planKunde, kunde);
-  const kundenName = vk.kunde;
   const abgeleitet = vk.abgeleitet;
   const vorlage = vk.vorlage;
   const spalten = spaltenVorlage(vorlage);
+  // 01.10.2026 · Wilfrid : « le buchstabe doit etre pris de comment on remplit
+  // les LN il ya tout ca en fonction des templates ». LA LETTRE SE LIT DANS LA
+  // LÉGENDE DU GABARIT (`ROLLEN_MAPPING`, lib/kunden.js), par la fonction de la
+  // personne. Le panneau passait la fiche des Kunden-Stammdaten, souvent
+  // absente ou sans gabarit : la lettre restait « zu ergänzen ». Il passe
+  // désormais le gabarit du Nachweis (déduit du Kunde, ou choisi pour un
+  // « Sonstiges »), et la fiche ne garde que ses surcharges (`rollenCodes`).
+  const kundeFuerCode = vorlage ? { ...(kunde || {}), name: vk.kunde || (kunde && kunde.name) || "", lnwTyp: vorlage } : kunde;
 
   // Les gestes sortent d'ici sous forme NEUVE ; rien d'autre ne quitte ce
   // fichier. Une porte qui refuse leve, et le message est MONTRE, pas avale.
@@ -213,7 +222,7 @@ export default function NachweisPanel({
     buchstabe: sakraPerson
       ? buchstabeFuer({
         ueberschrieben: sakraPerson.lnwBuchstabe,
-        vomKunden: kunde ? (rollenCodeFuer(kunde, sakraPerson.funktion).code || "") : "",
+        vomKunden: kundeFuerCode ? (rollenCodeFuer(kundeFuerCode, sakraPerson.funktion).code || "") : "",
       }).buchstabe
       : "", von, bis,
   });
@@ -222,34 +231,24 @@ export default function NachweisPanel({
     <section className="nw" data-anker="nw" aria-label={tt("Nachweis dieser Schicht")}>
       {fehler && <div className="field-fehler nw-fehler" role="alert" data-anker="nw-fehler">{fehler}</div>}
 
-      {/* ---------------- AUS DEM BAUSTELLENKASTEN ----------------
-          01.10.2026 · Wilfrid : ces données appartiennent au chantier et se
-          saisissent UNE fois, au Baustellenkasten (bloc « Auftrag und
-          Nachweis »). Ici elles se LISENT, pour qu'on voie ce que le Nachweis
-          imprimera, sans pouvoir les ressaisir une deuxième fois. */}
-      <Sektion anker="nw-kasten" titel="Aus dem Baustellenkasten"
+      {/* ---------------- AUFTRAG UND NACHWEIS ----------------
+          01.10.2026 · Wortlaut 293 — Wilfrid : « c est la bas que tu devais
+          mettre les infos complementaires..la tu as surcharge l entete ». La
+          Vorlage et les numéros du donneur d'ordre sont des informations
+          COMPLÉMENTAIRES : elles se saisissent ICI, au Schicht-Detail, et
+          valent pour tout le Kasten (`block.nachweis`). Le Kunde et l'A-Nummer,
+          eux, se LISENT dans le plan du jour et ne se ressaisissent pas. */}
+      <Sektion anker="nw-kasten" titel="Auftrag und Nachweis" offen
         zahl={vorlage ? vorlage : tt(ZU_ERGAENZEN)}>
-        <p className="field-hilfe" data-anker="nw-kasten-hinweis">
-          {tt("Kunde, Vorlage und Nummern des Auftraggebers werden im Baustellenkasten eingetragen und gelten für alle Tage.")}
-        </p>
-        <div className="nw-kopf-vor" data-anker="nw-kunde">
-          <span><b>{tt("Kunde")}</b>: {kundenName || tt(ZU_ERGAENZEN)}</span>
-          <span data-anker="nw-vorlage-quelle" data-quelle={abgeleitet.quelle || ""}>
-            <b>{tt("Vorlage")}</b>: {vorlage || tt(ZU_ERGAENZEN)}
-            {abgeleitet.typ ? " · " + (abgeleitet.quelle === "name" ? tt("aus dem Kundennamen") : tt("aus den Kundenstammdaten")) : ""}
-          </span>
-          <span data-anker="nw-auftragnehmer">
-            <b>{tt("Auftragnehmer")}</b>: {vorlage ? AUFTRAGNEHMER[vorlage] : tt(ZU_ERGAENZEN)}
-            {vorlage === VORLAGE.INFRAGO ? " · " + tt("Auftraggeber") + ": DB Infrago AG" : ""}
-          </span>
-        </div>
-        <div className="nw-kopf-vor" data-anker="nw-kopf">
-          {KOPF_FELDER.map((f) => (
-            <span key={f} data-anker={"nw-kopf-" + f}>
-              <b>{tt(KOPF_LABEL[f])}</b>: {kopf[f] || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
-            </span>
-          ))}
-        </div>
+        <KastenAuftrag nachweis={nachweis} nurLesen={lesen} eingebettet
+          planKunden={planKunde ? [planKunde] : (n.kunde ? [n.kunde] : [])}
+          planAnrs={planAnr ? [planAnr] : (n.kopf && n.kopf.anr ? [n.kopf.anr] : [])}
+          kundeAkte={kunde}
+          onAnrAendern={lesen ? undefined : onAnrAendern}
+          onKundeAendern={lesen ? undefined : onKundeAendern} kundenNamen={kundenNamen}
+          planOrt={planOrt}
+          onNachweisAendern={lesen || typeof onNachweisAendern !== "function" ? undefined : onNachweisAendern} />
+        <span hidden data-anker="nw-vorlage-quelle" data-quelle={abgeleitet.quelle || ""} />
       </Sektion>
 
       {/* ---------------- MATERIAL DER BAUSTELLE ----------------
@@ -415,7 +414,7 @@ export default function NachweisPanel({
                   //  aurait cache le manque et ecrit faux en silence.
                   // ============================================================
                   const schreibPlatz = Number.isInteger(p.index) ? p.index : null;
-                  const vomKunden = kunde ? rollenCodeFuer(kunde, p.funktion) : null;
+                  const vomKunden = kundeFuerCode ? rollenCodeFuer(kundeFuerCode, p.funktion) : null;
                   const b = buchstabeFuer({
                     ueberschrieben: p.lnwBuchstabe,
                     vomKunden: vomKunden ? (vomKunden.code || "") : "",
@@ -459,7 +458,7 @@ export default function NachweisPanel({
                             }} />}
                         <span className="nw-mini">
                           {b.buchstabe
-                            ? (b.quelle === "schicht" ? tt("für diesen Tag gesetzt") : tt("aus der Tabelle des Kunden"))
+                            ? (b.quelle === "schicht" ? tt("für diesen Tag gesetzt") : (tt("aus der Legende der Vorlage") + (vorlage ? " " + vorlage : "")))
                             : <span className="nw-offen" title={tt(b.grund)}>{tt(b.grund)}</span>}
                         </span>
                       </td>

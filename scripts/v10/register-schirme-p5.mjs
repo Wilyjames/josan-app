@@ -340,14 +340,14 @@ schirme.push({
     {
       id: "nw-r2",
       titel: "La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
-      gesten: ["Dans le Baustellenkasten, poser la Vorlage InfraGO (kasten-auftrag) et planifier Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
+      gesten: ["Au Schicht-Detail, choisir le Kunde InfraGO (kasten-auftrag.kunde.InfraGO) ; dans le Baustellenkasten, planifier Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
       lesen: ["nw-vorschau-tbl porte les en-têtes « GSM-R | EG | Sh2 » et rien d'autre ; nw-vorschau-bemerkung porte « 2 x Sh2, 2 x EG, 1 x FA 350 m, Vorhaltung » sans GSM-R ; aucune section ne montre « Bündelmaßnahme »."],
     },
     {
       id: "nw-r3",
       titel: "Rien ne se ressaisit : le panneau lit le Kasten",
       gesten: ["Ouvrir nw sur un Kasten dont le plan porte du matériel, un Kunde et une A-Nummer."],
-      lesen: ["nw-kasten montre le Kunde, la Vorlage et les numéros sans champ de saisie ; chaque ligne de nw-material-tbl dit « aus dem Plan » et n'a pas de ✕ ; aucun formulaire de matériel n'existe dans le panneau."],
+      lesen: ["nw-kasten porte le Kunde (InfraGO, FWD, FSG ou Sonstiges), l'A-Nummer du jour et les numéros du donneur d'ordre, saisissables ; chaque ligne de nw-material-tbl dit « aus dem Plan » et n'a pas de ✕ ; aucun formulaire de matériel n'existe dans le panneau."],
     },
     {
       id: "nw-r4",

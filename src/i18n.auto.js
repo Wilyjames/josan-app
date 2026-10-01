@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "aus der Legende der Vorlage": "selon la légende du modèle",
+    "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choisir le client : le modèle du justificatif de prestation le suit",
+    "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Autre client : saisir le nom et attribuer soi-même le modèle",
+    "Name des Kunden": "Nom du client",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Signalement introuvable",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -10517,6 +10521,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "aus der Legende der Vorlage": "from the template legend",
+    "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choose the customer: the service record template follows it",
+    "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Other customer: enter the name and assign the template yourself",
+    "Name des Kunden": "Customer name",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Report not found",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -21012,6 +21020,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "aus der Legende der Vorlage": "şablonun lejantından",
+    "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Müşteriyi seçin: hizmet kanıtının şablonu onu izler",
+    "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Başka müşteri: adı girin ve şablonu kendiniz atayın",
+    "Name des Kunden": "Müşterinin adı",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Bildirim bulunamadı",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -31508,6 +31520,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "aus der Legende der Vorlage": "z legendy szablonu",
+    "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Wybierz klienta: szablon potwierdzenia usługi podąża za nim",
+    "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Inny klient: wpisz nazwę i sam przypisz szablon",
+    "Name des Kunden": "Nazwa klienta",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Nie znaleziono zgłoszenia",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -42010,6 +42026,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "aus der Legende der Vorlage": "din legenda șablonului",
+    "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Alegeți clientul: șablonul dovezii de prestație îl urmează",
+    "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Alt client: introduceți numele și atribuiți singur șablonul",
+    "Name des Kunden": "Numele clientului",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Sesizarea nu a fost găsită",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.

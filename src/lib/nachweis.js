@@ -723,7 +723,7 @@ export const FELD_ERKLAERUNG = Object.freeze({
   // Clause 250 (3) : plus aucune forme a attendre — texte libre, saisi ici
   // meme, pendant la planification.
   interneNr: Object.freeze({
-    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.",
+    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung hier im Schicht-Detail eingetragen.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
   // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran
