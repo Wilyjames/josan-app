@@ -14181,4 +14181,67 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-btn-stark{background:var(--akzent-weich)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
+
+/* == REDESIGN-311 · AKTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/akte/MESURES.md) : huit sections
+   empilees sur une seule colonne de 960 px, six boites beiges d etat vide,
+   quatre boutons de meme poids, l inconnu du titre en chasse fixe, un double
+   filet sous l en-tete, et au telephone quatorze plages de dates et d heures
+   coupees apres leur trait d union. Ce bloc ne touche ni aux ancres, ni a
+   l en-tete collant, ni aux tableaux (banc p2) : il range les sections en
+   cartes, deux colonnes au bureau, une au telephone. */
+.phc-panel:has(>.akt){max-width:1120px}
+.akt>.akt-sek{border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.akt>.akt-sek>.akt-h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* L en-tete collant porte deja son filet : la premiere carte ne s y ajoute pas. */
+.akt>.akt-kopf+.akt-sek,.akt>.akt-fehler+.akt-sek{margin-top:0}
+/* L inconnu du titre : le mot de l inconnu, pas une chasse de numero. */
+.akt-kopf .akt-nr.akt-offen{font-family:inherit;font-weight:var(--fw-text);font-style:italic;color:var(--st-warn)}
+[data-theme=dark] .akt-kopf .akt-nr.akt-offen{color:var(--st-warn)}
+/* Un etat vide est une ligne calme, plus une boite beige de 575 px. */
+.akt-sek>.akt-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+/* Le libelle d une decision ouverte n est pas plus grand que son titre. */
+.akt-liste .akt-e-label{font-size:var(--t-text)}
+.akt-liste li{padding-left:var(--sp-2)}
+/* L Audit-Probe : les deux gestes sous le titre, sans second filet ; la
+   probe est LE geste de l ecran, le paquet reste en creux. */
+.akt-sek>[data-anker="akte.audit-aktionen"]{margin-top:0;padding-top:0;border-top:0}
+[data-anker="akte.audit-probe-starten"]{background:var(--akzent);border-color:var(--akzent);
+ color:var(--akzent-tinte);font-weight:var(--fw-stark)}
+[data-anker="akte.audit-probe-starten"]:hover{background:var(--akzent);border-color:var(--akzent);filter:brightness(1.05)}
+/* Le pied : les deux portes, a droite, comme le pied d un ecran. */
+.akt>.akt-akt{justify-content:flex-end}
+.akt>.akt-hinweis.akt-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+/* Les plages ne se coupent pas apres leur trait d union : la semaine perd la
+   chasse fixe (plus large) et les deux colonnes de plage restent sur une ligne. */
+[data-anker="akte.schichten"] .akt-tab td.akt-nr,.akt-gitter .akt-nummern{font-family:inherit;font-weight:inherit}
+/* Ce qui est dit du dossier entier (numero inconnu, lecture refusee) se lit
+   AVANT les deux portes, pas sous elles : le pied reste la derniere chose. */
+.akt>.akt-akt{order:2}
+.akt>.akt-hinweis.akt-warn,.akt>.akt-akt~.akt-fehler,.akt>.akt-akt~.akt-quelle{order:1}
+[data-anker="akte.schichten"] .akt-tab td:nth-child(2),
+[data-anker="akte.schichten"] .akt-tab td:nth-child(3){white-space:nowrap}
+/* Au bureau, deux colonnes de cartes appariees par leur hauteur probable :
+   les Schichten (jusqu a soixante lignes) et les decisions ouvertes gardent
+   la largeur ; documents et controles, LN et materiel vont par deux. Une carte
+   courte a cote d un tableau laissait un grand vide blanc. */
+@media (min-width:900px){
+ .akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .akt>*{grid-column:1/-1}
+ .akt>[data-anker="akte.dokumente"],.akt>[data-anker="akte.kontrollen"],
+ .akt>[data-anker="akte.ln"],.akt>[data-anker="akte.material"]{grid-column:auto}
+ .akt-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:430px){
+ .akt>.akt-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .akt>.akt-sek>.akt-h4{padding-left:var(--sp-1)}
+ [data-anker="akte.schichten"] .akt-tab th,[data-anker="akte.schichten"] .akt-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ /* La semaine se lit deja dans « Kalenderwochen » de la premiere carte et se
+    deduit du jour : au telephone sa colonne cede, et la table tient dans son
+    cadre sans couper une plage ni un statut. */
+ [data-anker="akte.schichten"] .akt-tab th:nth-child(2),
+ [data-anker="akte.schichten"] .akt-tab td:nth-child(2){display:none}
+ .akt>.akt-akt>button{width:100%}
+}
 `;

@@ -424,7 +424,10 @@ export default function AkteAnsicht({
     <section className="akt" aria-label={tt("Akte")} data-anker="akte.schirm">
       <header className="akt-kopf" data-anker="akte.kopf">
         <div className="akt-kopf-t">
-          <h3>{tt("Akte")} <span className="akt-nr">{nummer || tt(OFFEN)}</span></h3>
+          {/* 01.10.2026 · Wortlaut 311 — l'inconnu du titre porte le mot de
+              l'inconnu (ambre, italique), pas la chasse fixe d'un numéro : « Akte
+              zu  ergänzen » se lisait comme un numéro de dossier. */}
+          <h3>{tt("Akte")} <span className={"akt-nr" + (nummer ? "" : " akt-offen")}>{nummer || tt(OFFEN)}</span></h3>
           <div className="akt-kopf-sub">{clean(kasten.title)}{kasten.kunde ? ` · ${clean(kasten.kunde)}` : ""}</div>
         </div>
         {onSchliessen && (
