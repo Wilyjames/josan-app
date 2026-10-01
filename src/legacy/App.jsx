@@ -311,6 +311,7 @@ const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
 import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
+import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz } from "../modules/bestaetigung/index.js";
@@ -575,6 +576,7 @@ const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.js
 // 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
 // ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
 const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
+const MaAbweichungMelden=faul(()=>import("../modules/audit/components/MaAbweichungMelden.jsx"));
 // 01.10.2026 · QM3 (fenêtre 5) — l Écran d accueil du Qualitätsmanager.
 const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
@@ -3645,6 +3647,9 @@ function Dispo(props){
   // fonctions (`state:verwaltung.maFunktionen`). Meme cache TanStack que les
   // autres `useVerwaltung()` de ce fichier : aucune requete de plus.
   const vwAssistent=useVerwaltung();
+  // QM5 : le registre des ecarts pour la famille « Abweichungen » de l assistant.
+  // `null` = non lu, et la reponse le dit au lieu d annoncer « aucun ecart ».
+  const abwWelt=useAbweichungenWelt();
   const[pwModal,setPwModal]=useState(false);
   const[sucheOpen,setSucheOpen]=useState(false);
   // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
@@ -5038,8 +5043,9 @@ function Dispo(props){
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
         {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG}
-          kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
-          welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,
+          kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
+            schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
+          welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
@@ -7105,6 +7111,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
       data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+      // 01.10.2026 · Wortlaut 334 (semoir lnb-boxen, 23 h 09) — LE DETAIL OUVERT
+      // SUIT SON KASTEN QUAND LES POSITIONS SE DECALENT. `openBi` est une
+      // POSITION dans la semaine. Un Kasten pose pendant que la cascade
+      // travaillait garde la sienne ; mais les blocs supprimes viennent d etre
+      // retires de la liste, donc tout ce qui etait derriere eux recule. Sans
+      // ce recalage, le detail du Kasten neuf pointait sur son voisin, ou sur
+      // rien : il « se refermait avant d etre nomme ».
+      const wegHier=proWoche[week.tag];
+      if(wegHier&&wegHier.size){
+        const nachruecken=(o)=>(o==null?o:wegHier.has(o)?null:o-[...wegHier].filter(x=>x<o).length);
+        setOpenBi(nachruecken);setPostfachBi(nachruecken);}
       setHinweise(await sGet("state:hinweise",{}));
       setLnState(await sGet("state:ln",{}));
       await Promise.allSettled([...maZiele.keys()].map(id=>
@@ -17263,6 +17280,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""}}}
         welt={()=>({mappe:sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),welt:maWelt,materialJeKasten:maMaterialJeKasten,dokumente:maDokumente,person:maPerson}):null})}
         tueren={{gehZu:(z)=>{if(!z)return;if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}}/>}
+      {/* 01.10.2026 · Wortlaut 331 — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART.
+          Le droit existait (la garde des portes laisse passer le Mitarbeiter),
+          l ecran manquait. Il ne voit ensuite que ses propres signalements. */}
+      {tab==="heute"&&!maDokId&&<MaAbweichungMelden me={me} weeks={data.weeks} toast={toast} nurLesen={nurLesen}/>}
       {/* 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LE DOCUMENT OUVERT PREND LA
           PLACE DE LA MAPPE. Sur un téléphone, deux écrans empilés font deux
           défilements et un pad qu'on perd de vue : la Mappe se retire pendant

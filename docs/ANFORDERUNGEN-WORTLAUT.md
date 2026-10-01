@@ -7138,3 +7138,40 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) devient un ordre de travail ; les
    lots A à D d'abord (le panneau unique, « Zu tun », « Woche vorschlagen »
    en brouillon, les raisons en phrases).]
+
+« tu doisabsolument rendre le seitenabdeckung a 100% de vert »
+
+[→ (334) LA SEITENABDECKUNG REND 100 % DE VERT, ABSOLUMENT. Reçu le 01.10.2026
+   à 22h58, après la bascule de 22h55. L'état de départ, lu dans
+   src/diagnose/seiten-abdeckung.json : 632 fonctions, 470 PASS, 129 FAIL ou
+   bloquées, 33 jamais jouées (74,4 %). L'ordre vaut pour les 632 : chaque
+   rouge se corrige ou se rejoue, chaque « bloqué » reçoit la donnée ou la
+   porte qui lui manque, et aucune ligne ne devient verte sans avoir été
+   jouée à l'écran sur le staging.]
+
+« corrirge egalement le serveur stmp pour l envoie des mails en production »
+
+[→ (335) LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS
+   PARTENT. Reçu le 01.10.2026 à 23h06. La fenêtre 1 lit d'abord ce qui est
+   réglé (le réglage d'envoi de l'authentification Supabase de la
+   production, les journaux d'envoi), nomme la cause, et prépare la
+   correction. Deux limites : un mot de passe SMTP ne se saisit jamais par la
+   fenêtre, et un réglage de la production se pose par la main de Wilfrid.]
+
+« non je n ai pas acces a ces domaine la »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h17. Wilfrid n'a pas accès aux
+   domaines que la fenêtre 1 a nommés. L'expéditeur réglé dans les deux mondes
+   (« info@josyan.net », boîte et DNS chez Strato) vit donc sur un domaine
+   que JOSAN ne tient pas : personne de la maison ne peut y poser SPF, DKIM
+   ni DMARC, ni en changer le mot de passe. La correction n'est plus « réparer
+   ce domaine » mais « envoyer depuis une adresse que Wilfrid tient ». La
+   fenêtre 1 cherche laquelle, par ce qui se lit sans compte.]
+
+« sii j ai acces »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h18. Wilfrid se corrige : il A
+   accès. La note précédente (« un domaine que JOSAN ne tient pas ») est
+   donc retirée. Les trois enregistrements se posent par lui chez
+   l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
+   dès qu'il le dit.]

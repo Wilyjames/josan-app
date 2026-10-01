@@ -14386,7 +14386,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    une largeur qui ne vient pas de son contenu : anywhere n a donc rien a y
    changer. */
 @media screen and (max-width:620px){
- .tbl td.b{overflow-wrap:anywhere}
+ /* Bornee au Datencenter (01.10.2026, fenetre 1) : .tbl td.b est la premiere
+    cellule de TOUS les tableaux de la maison, donc aussi des noms de
+    personnes. Seul un nom de FICHIER est un jeton insecable. */
+ .dz-tabelle .tbl td.b{overflow-wrap:anywhere}
 }
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
 

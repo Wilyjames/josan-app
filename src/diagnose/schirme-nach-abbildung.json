@@ -2363,6 +2363,9 @@
     "unterkunft-entscheidung.parameter.bestaetigen.grund",
     "unterkunft-entscheidung.parameter.fehler",
     "unterkunft-entscheidung.regel-fehlt",
+    "unterkunft-entscheidung.fall.neubewertung",
+    "unterkunft-entscheidung.fall.neubewertung.historie",
+    "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
     "unterkunft-entscheidung.regel-kraftstoff"
    ],
    "ankerGabarit": [
