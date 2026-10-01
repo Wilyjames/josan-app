@@ -247,7 +247,21 @@ export function nkQuellen(alle, { jetzt = null } = {}) {
 export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte = null } = {}) {
   const liste0 = liste(alle);
   if (darfSchreiben("nichtkonformitaet", txt(drole), schreibRechte)) return liste0;
-  const wer = txt(person);
+  // 01.10.2026 · QM2 — ON DEMANDE QUI C'EST À CELUI QUI SAIT RÉPONDRE.
+  //
+  //  MESURÉ dès que la porte fut posée : l'hôte passe `{ name: "…" }`, parce
+  //  que c'est la forme qu'il a sous la main. `clean()` d'un objet rend
+  //  « [object Object] », qui n'est l'auteur de rien : les onze profils qui ne
+  //  peuvent que signaler n'auraient vu AUCUN dossier, pas même les leurs.
+  //  Le tort penchait du bon côté — on ne montre rien plutôt que tout — mais
+  //  il rendait l'écran muet pour onze profils sur quinze, sans un mot.
+  //
+  //  `akteurPerson` est la réponse de la maison à « qui est-ce ? » : elle
+  //  accepte une chaîne comme un objet, et elle refuse ce qui n'est pas
+  //  quelqu'un (un cadavre textuel, un identifiant brut). C'est elle qui a
+  //  écrit `erfasstVon` à la saisie ; la relire ici compare donc le même avec
+  //  le même, au lieu de comparer une forme à une autre.
+  const wer = akteurPerson(person);
   if (!wer) return [];
   return liste0.filter((n) => n && txt(n.erfasstVon) === wer);
 }

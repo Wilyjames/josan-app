@@ -214,7 +214,9 @@ export function normVersion(v) {
     leistung: normLeistung(v.leistung),
     eingangAm: txt(v.eingangAm) || null,
     ausgestellt: a ? { am: txt(a.am) || null, quelleFeld: txt(a.quelleFeld) || null } : null,
-    gueltig: g ? { von: txt(g.von) || null, bis: txt(g.bis) || null, quelleFeld: txt(g.quelleFeld) || null } : null,
+    gueltig: g ? { von: txt(g.von) || null, bis: txt(g.bis) || null, quelleFeld: txt(g.quelleFeld) || null,
+      // K2 : « sans échéance » (Q28) est un fait de la source, pas un vide.
+      ...(g.unbefristet === true ? { unbefristet: true } : {}) } : null,
     zustand: txt(v.zustand) || null,
     erstelltAm: txt(v.erstelltAm) || null,
     erstelltVon: txt(v.erstelltVon) || null,
@@ -256,6 +258,13 @@ export function normZeiger(z) {
     geschlossenAm: txt(z.geschlossenAm) || null,
     geschlossenVon: txt(z.geschlossenVon) || null,
     grund: txt(z.grund) || null,
+    // K3 · 01.10.2026 : LES INDICES D UNE PROPOSITION (`herkunft: "vorschlag"`),
+    // NOMMÉS ET MONTRÉS, jamais un score nu (concept §10). La clé n existe que
+    // quand il y en a : un Zeiger saisi garde exactement sa forme de K1.
+    ...(Array.isArray(z.indizien) && z.indizien.length
+      ? { indizien: z.indizien.filter((i) => i && txt(i.art)).map((i) => ({ art: txt(i.art), text: txt(i.text) || null,
+        werte: i.werte && typeof i.werte === "object" ? { ...i.werte } : null })) }
+      : {}),
   };
 }
 
@@ -480,6 +489,9 @@ export function zeigerVereinen(alt, neuZeiger) {
     gesetztAm: am[0] || null,
     gesetztVon: a.gesetztVon || n.gesetztVon,
     zeitraum: a.zeitraum || n.zeitraum,
+    // K3 : les indices d une proposition voyagent avec elle ; un rejeu ne les
+    // efface pas, une proposition reçue avec ses indices les apporte.
+    ...(a.indizien ? {} : (n.indizien ? { indizien: n.indizien } : {})),
   });
   const geaendert = JSON.stringify(zeiger) !== JSON.stringify(a);
   return { zeiger, neu: false, geaendert };
@@ -563,6 +575,20 @@ export function verschmelzeMitRegister(leserEintraege, register = [], zeigerList
   return out;
 }
 
+/** LA VALIDITÉ RENDUE PAR LA PASSERELLE. Celle de la version inscrite ; mais
+ *  une version semée AVANT que le lecteur ne dise « sans échéance » (Q28) a une
+ *  validité vide, et la rendre telle quelle ferait d'un Arbeitsvertrag une
+ *  pièce « à vérifier » que la porte de planification accepte. Dans ce cas
+ *  seul, la source vivante complète : elle sait ce que la version ignorait. */
+function gueltigDerPassage(v, q) {
+  const leer = { von: null, bis: null, quelleFeld: null };
+  const g = v && v.gueltig ? v.gueltig : null;
+  const qg = q && q.gueltig && typeof q.gueltig === "object" ? q.gueltig : null;
+  const nichtsGesagt = !g || (!g.von && !g.bis && g.unbefristet !== true);
+  if (nichtsGesagt && qg && qg.unbefristet === true) return { ...qg };
+  return g ? g : leer;
+}
+
 /**
  *  UNE FICHE RENDUE DANS LE CONTRAT DU LECTEUR (`leser.js` §6), pour qu'aucun
  *  écran n'ait à savoir si la pièce vient du registre ou de sa source. La
@@ -586,7 +612,10 @@ export function alsLeserEintrag(fiche, zeiger = null, quelleEintrag = null) {
     version: v ? v.version : null,
     aktuelleVersionId: f.aktuelleVersionId,
     kategorie: f.kategorie,
-    typ: f.typ,
+    // K2 : le TYPE manquait aux fiches semées avant que le lecteur ne le
+    // porte ; la source vivante le dit, et sans lui aucune exigence ne
+    // reconnaît la pièce.
+    typ: f.typ || (q ? txt(q.typ) || null : null),
     richtung: f.richtung,
     // Le nom AFFICHÉ reste celui de la couche d'affichage quand elle en a posé
     // un (`state:datencenter`) : le registre ne reprend pas ce choix.
@@ -598,7 +627,7 @@ export function alsLeserEintrag(fiche, zeiger = null, quelleEintrag = null) {
     leistung: v ? v.leistung : null,
     eingangAm: v ? v.eingangAm : null,
     ausgestellt: v && v.ausgestellt ? v.ausgestellt : { am: null, quelleFeld: null },
-    gueltig: v && v.gueltig ? v.gueltig : { von: null, bis: null, quelleFeld: null },
+    gueltig: gueltigDerPassage(v, q),
     zustand: { bearbeitung: f.zustand.bearbeitung, notiz: f.zustand.notiz, objekt: f.zustand.objekt, jeQuelle: f.zustand.jeQuelle },
     herkunft: {
       modul: f.herkunft.modul,
@@ -611,6 +640,10 @@ export function alsLeserEintrag(fiche, zeiger = null, quelleEintrag = null) {
       quelle: "register",
     },
     deckung: null,
+    // K2 · L'ACCEPTATION RESTE CELLE DE L'AUTORITÉ, LUE CHEZ ELLE. Le registre
+    // possède l'identité, pas le contrôle de la Verwaltung : une fiche sans
+    // source lue rend donc `null` (on ne sait pas), jamais « geprüft ».
+    pruefung: q && q.pruefung && typeof q.pruefung === "object" ? { ...q.pruefung } : null,
     geloescht: f.geloescht,
     skelett: f.skelett,
     anzeige: (q && q.anzeige) || null,

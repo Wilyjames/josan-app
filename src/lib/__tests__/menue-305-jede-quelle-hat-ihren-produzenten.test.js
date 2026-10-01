@@ -104,8 +104,14 @@ const QUELLEN = {
   einweisungFehlt: { produzent: null, menue: null, dette: dette(F6, "aucun producteur nulle part") },
   kontrolleOffen: { produzent: null, menue: null, dette: dette(F6, "aucun producteur nulle part") },
   schichtUnbestaetigt: { produzent: null, menue: null, dette: dette(F6, "forme nommée de `schicht_unbestaetigt` ; le menu ne porte que le compte `bestaetigungOffen`") },
-  pflichtVorEinsatz: { produzent: ["../pflichten/deckung.js", "pflichtenQuellen"], menue: null,
-    dette: dette(F6, "producteur pur existant, la ligne du menu reste à poser") },
+  // 01.10.2026 · K2 du Datencenter : le producteur qui LIT le plan et la
+  // couverture (`pflichtenQuellen` mettait seulement en forme une couverture
+  // que personne ne calculait). La ligne du cockpit et du menu reste à poser.
+  pflichtVorEinsatz: { produzent: ["../../modules/datencenter/deckungLage.js", "pflichtVorEinsatzAusLage"], menue: null,
+    dette: dette(F1, "producteur K2 livré (personenDeckungsLage puis pflichtVorEinsatzAusLage) ; la ligne d'hôte du cockpit et du menu reste à poser") },
+  // 01.10.2026 · K3 du Datencenter : la veille des documents.
+  dokumentAuffaelligkeiten: { produzent: ["../dokument/veille.js", "auffaelligkeitenQuelle"], menue: null,
+    dette: dette(F1, "producteur K3 livré (veille puis auffaelligkeitenQuelle) ; la ligne d'hôte du cockpit et du menu reste à poser") },
 
   // · sans fenêtre nommée par l'ordre MENU-305 : rendues à l'intégratrice ·
   maNichtPlanbar: { produzent: ["../../modules/verwaltung/logic.js", "nichtPlanbar"], menue: null,
@@ -123,7 +129,7 @@ const QUELLEN = {
 /** LA LISTE ENTIÈRE DES DETTES, écrite en clair. Elle se tient à jour dans
  *  les deux sens : une dette réglée retire sa ligne ici ET dans la table. */
 const DETTEN = [
-  "abwesenheitOffen", "belegeFehlen", "berichtKritisch", "einweisungFehlt",
+  "abwesenheitOffen", "belegeFehlen", "berichtKritisch", "dokumentAuffaelligkeiten", "einweisungFehlt",
   "kontrolleOffen", "kraftstoffOffen", "lnFehlt", "lohnAbrechnungUngesehen",
   "maNichtPlanbar", "nachweisLaeuftAb", "pflichtVorEinsatz", "schichtUnbestaetigt",
   "todosBlockiert", "todosUeberfaellig", "unterkunftFehlt",

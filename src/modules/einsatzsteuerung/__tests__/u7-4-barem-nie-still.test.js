@@ -88,8 +88,11 @@ describe("U7.4 — le classement ne change jamais silencieusement", () => {
     expect(r.ok).toBe(true);
     expect(r.eintrag.geaendert.map((g) => g.schluessel)).toEqual(["satz"]);
     const txt = baremWechselText(r.eintrag);
-    expect(txt).toContain("satz");
-    expect(txt).toMatch(/→/);
+    // 01.10.2026 · clause 306 ② : l'annonce parle métier. Le poids est nommé
+    // (« Stundensatz ») et sa direction dite (« zählt stärker ») ; les nombres
+    // restent dans `eintrag.geaendert`, pour le jour d'une contestation.
+    expect(txt).toContain("Stundensatz zählt stärker");
+    expect(r.eintrag.geaendert[0]).toMatchObject({ schluessel: "satz" });
     expect(txt).toContain("Geschäftsführung");
     expect(txt).toContain("2026-08-15");
   });

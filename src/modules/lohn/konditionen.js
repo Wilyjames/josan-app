@@ -60,7 +60,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay } from "../../lib/dates.js";
-import { gueltigAbVon, regelStichtag, satzHerkunft } from "../../lib/lohn.js";
+import { gueltigAbVon, regelStichtag, satzHerkunft, setLohnSdAm } from "../../lib/lohn.js";
 import { normFunktion, funktionsCode } from "../../lib/funktionen.js";
 
 /** LES QUATRE NOMBRES DU BARÈME, ET IL N'Y EN A PAS D'AUTRES. Ce sont
@@ -396,6 +396,88 @@ export function sdAm(sd, konditionen, datum) {
   return { ...sd, ...anders };
 }
 
+// ============================================================
+//  01.10.2026 · MISSION E2b — LA LISTE ARRIVE AU MOTEUR, ET PAR UNE SEULE
+//  PORTE.
+//
+//  TRANCHÉ PAR LA MESURE, entre les trois formes que la mission nommait :
+//   · un PARAMÈTRE `konditionen` ajouté partout : quinze appels dans l'hôte
+//     et cinq dans les modules à réécrire, et chacun peut l'oublier — le
+//     défaut même que la décision 43 interdit (deux surfaces, deux montants) ;
+//   · `sd.konditionen` rangé dans les Stammdaten à la lecture : la liste
+//     repartirait dans le blob `app:stammdaten` au premier `setStammdaten`,
+//     deux magasins pour un fait ;
+//   · un ÉTAT DE MODULE posé par qui lit la liste : c'est déjà la forme de la
+//     Pausenregel et de la case Ausfall (n°233), lues par tous ceux qui
+//     calculent un euro sans voyager d'appel en appel. Retenu.
+//
+//  QUI LA POSE : le repository Lohn (chaque lecture `konditionen()`, chaque
+//  écriture) et l'hôte au démarrage. QUI LA REÇOIT : `lib/lohn.js#sdZumTag`,
+//  donc `lohnVoll`, `rateFor(…, datum)`, `satzHerkunft(…, datum)`,
+//  `kategorienLohn`, `grundlohnAm`.
+//
+//  `null` n'est pas `[]` : `konditionenAngewandt()` rend `null` tant que rien
+//  n'a été lu, `[]` quand la liste lue est vide. Les deux paient au barème
+//  des Stammdaten — aucune version ne peut s'appliquer — mais ils ne se
+//  racontent pas pareil.
+// ============================================================
+let ANGEWANDT = null;
+/** La liste vivante posée au moteur : `null` (rien lu), `[]` ou les versions. */
+export const konditionenAngewandt = () => ANGEWANDT;
+
+/** POSE LA LISTE AU MOTEUR DE LA PAIE et rend son befund.
+ *  Sans version vivante, aucune fonction n'est posée : le moteur lit alors
+ *  le barème reçu LUI-MÊME, la preuve qu'une maison sans Konditionen datées
+ *  paie à l'octet ce qu'elle payait hier. Avec des versions, le barème d'un
+ *  jour est calculé UNE fois par Stammdaten et par jour (une Statistik
+ *  annuelle appelle `lohnVoll` des milliers de fois). */
+export function konditionenAnwenden(liste) {
+  const b = konditionenBefund(liste);
+  const lebend = b.liste == null ? null : b.liste.filter((k) => !k.zurueckgenommen);
+  ANGEWANDT = lebend;
+  if (!lebend || !lebend.length) { setLohnSdAm(null); return b; }
+  const speicher = new WeakMap();
+  setLohnSdAm((sd, datum) => {
+    if (!sd || typeof sd !== "object") return sd;
+    const tag = konditionTag(datum);
+    if (!tag) return sd;
+    let jeTag = speicher.get(sd);
+    if (!jeTag) { jeTag = new Map(); speicher.set(sd, jeTag); }
+    if (!jeTag.has(tag)) jeTag.set(tag, sdAm(sd, lebend, tag));
+    return jeTag.get(tag);
+  });
+  return b;
+}
+
+/** LE MOIS CLOS QU'UNE VERSION (OU SA REPRISE) CHANGERAIT, ou `""`.
+ *
+ *  Une version de série S posée au jour G vaut de G jusqu'à la veille de la
+ *  version SUIVANTE de S (ou sans fin). La poser, ou la reprendre, change
+ *  donc tous les jours de cet intervalle. La porte d'E2 ne regardait que le
+ *  mois de G : mesuré le 01.10, une version au 15.08 (août ouvert) se posait
+ *  sur un septembre CLOS sans un mot, et septembre se recalculait au neuf
+ *  taux. Un mois clos garde la photo de sa clôture : la question se pose
+ *  donc sur TOUT l'intervalle.
+ *
+ *  `geschlossene` : les mois fermés (« YYYY-MM »), tels que
+ *  `abschluss/logic.js#geschlosseneMonate` les rend. */
+export function konditionGeschlossenerMonat(liste, kondition, geschlossene) {
+  const n = normKondition(kondition);
+  if (!n || !Array.isArray(geschlossene) || !geschlossene.length) return "";
+  const s = konditionSchluessel(n);
+  const naechste = konditionenNorm(liste)
+    .filter((k) => k.id !== n.id && konditionSchluessel(k) === s && k.gueltigAb > n.gueltigAb)
+    .map((k) => k.gueltigAb)
+    .sort()[0] || null;
+  const abMonat = n.gueltigAb.slice(0, 7);
+  for (const m of [...geschlossene].map((x) => clean(x)).sort()) {
+    if (!/^\d{4}-\d{2}$/.test(m) || m < abMonat) continue;
+    if (naechste && `${m}-01` >= naechste) continue;
+    return m;
+  }
+  return "";
+}
+
 /** LE TAUX D'UN HOMME POUR UNE FONCTION, À UNE DATE, ET D'OÙ IL VIENT.
  *
  *  `satzHerkunft` reste l'autorité de la COMPOSITION (fest / zusammengesetzt
@@ -455,7 +537,16 @@ export function satzAm(sd, konditionen, maId, fn, datum) {
 //  partout où elle est lue, et le banc de la décision 43 rougira alors à
 //  dessein, pour qu'on retire aussi ce qui la portait.
 // ============================================================
-export const KONDITION_WIRKUNG = "noch_nicht_verdrahtet";
+//
+//  01.10.2026 · MISSION E2b LIVRÉE : la liste arrive au moteur
+//  (`konditionenAnwenden` → `lib/lohn.js#sdZumTag`) et TOUS les lecteurs du
+//  taux la lisent à la date de la journée qu'ils chiffrent : `lohnVoll` (paie,
+//  Lohn-Monat, Verlauf, CSV, DATEV, Gesamt, Statistik), le Stundenzettel, les
+//  absences payées, le Büro, le coût d'une proposition de planification et
+//  le taux d'un Nachtrag. La phrase tombe donc partout où elle était lue ; elle
+//  reste écrite ici pour que le banc de la décision 43 puisse dire qu'elle
+//  n'est plus montrée.
+export const KONDITION_WIRKUNG = "verdrahtet";
 export const KONDITION_NOCH_OHNE_WIRKUNG =
   "Noch ohne Wirkung: Ein hier gesetztes Gültig-ab ändert heute keinen Betrag. Lohn, Stundenzettel, Nachweis und Export rechnen weiter mit dem Satz aus den Stammdaten (Reiter Konditionen). Die Datierung wird in einem eigenen Schritt für alle Berechnungen zugleich angeschlossen.";
 /** La phrase d'état, ou `""` le jour où le câblage est livré. */

@@ -758,6 +758,11 @@ function kontoJetzt(){
     return typeof id==="string"&&id?id:null;
   }catch{return null;/* un hôte qui jette ne fait pas tomber une écriture */}
 }
+/** 01.10.2026 · L6 — LE COMPTE CONNECTÉ, LU COMME LA FILE LE LIT. La Mappe du
+ *  jour et la file des gestes sans réseau (lib/unterwegs-mappe.js) portent le
+ *  compte qui les a produites, avec la MÊME source que la file P8 : une
+ *  seconde lecture de l'identité finirait par dire un autre compte. */
+export function kontoAktuell(){return kontoJetzt();}
 function fremdLesen(){
   if(fremdCache)return fremdCache;
   try{const v=localStorage.getItem(AUSSTAND_FREMD_KEY);fremdCache=v?JSON.parse(v):{};}

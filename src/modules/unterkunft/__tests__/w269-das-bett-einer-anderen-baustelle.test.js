@@ -242,16 +242,27 @@ const lis = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 
 
 describe("Les trois écrans lisent le lit AVEC sa Baustelle", () => {
   it("l'onglet Entscheidung (UnterkunftBereich) passe par bettFuerBaustelle", () => {
-    const src = lis("../components/UnterkunftBereich.jsx");
-    expect(src).toMatch(/bettFuerBaustelle\(unterkuenfte,/);
+    // WORTLAUT 322 — la Prüfung a quitté le rendu pour `pruefung.js` (elle
+    // doit tourner SANS que personne ouvre l'écran). Le fait vérifié ici n'a
+    // pas changé ; seul le fichier qui le porte a changé.
+    const src = lis("../pruefung.js");
+    // Le motif pinçait le NOM d'une variable locale (`unterkuenfte`), que
+    // l'extraction a renommée. Il pince maintenant ce qui compte : l'appel
+    // reçoit l'homme, le jour et SA Baustelle — c'est ce dernier argument qui
+    // fait toute la différence entre « il a un lit » et « il a un lit ICI ».
+    expect(src).toMatch(/bettFuerBaustelle\([a-zA-Z]+, \(ma && ma\.id\) \|\| e\.name, tage\[0\] \|\| tag, e\.baustelle\)/);
     expect(src).toMatch(/andereUnterkunft: bett\.andere/);
     expect(src).toMatch(/vorhandeneUnterkunft: bett\.hier/);
-    // L'ancien appel nu ne revient pas par la porte de derrière.
-    expect(src).not.toMatch(/maUnterkunftAm\(unterkuenfte,/);
+    // L'ancien appel nu ne revient pas par la porte de derrière, sous aucun
+    // nom de variable.
+    expect(src).not.toMatch(/maUnterkunftAm\(/);
   });
 
   it("et son point de départ suit le lit, pas la fiche du salarié", () => {
-    const src = lis("../components/UnterkunftBereich.jsx");
+    // WORTLAUT 322 — la Prüfung a quitté le rendu pour `pruefung.js` (elle
+    // doit tourner SANS que personne ouvre l'écran). Le fait vérifié ici n'a
+    // pas changé ; seul le fichier qui le porte a changé.
+    const src = lis("../pruefung.js");
     // La route part du logement quand il y en a un ; sinon du domicile.
     expect(src).toMatch(/startQuelle === "unterkunft"/);
     expect(src).toMatch(/bett\.andere && clean\(bett\.andere\.adresse\)/);

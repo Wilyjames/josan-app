@@ -18,14 +18,14 @@
 //  taux du jour. Ici la date est OBLIGATOIRE, elle se voit, et la porte
 //  refuse un mois déjà clos en le nommant.
 //
-//  01.10.2026 · DÉCISION 43 — ET IL DIT CE QU'IL NE FAIT PAS ENCORE. La
-//  lecture datée n'a aucun appelant de production : une version posée ici ne
-//  change aucun montant. L'écran reste et le dit en toutes lettres, sous
-//  l'ancre `kondition.noch-ohne-wirkung`, avec la phrase que tient
-//  `konditionWirkungHinweis()` ; la probe montre côte à côte le taux que la
-//  version donnerait et celui que la paie calcule AUJOURD'HUI. Le câblage est
-//  la mission E2b. DÉCISION 46 : le supplément de tous (« Funktions-Zusatz für
-//  alle ») se date ici aussi, sans Mitarbeiter.
+//  01.10.2026 · DÉCISION 43, PUIS MISSION E2b. L'écran a dit, le temps que
+//  le câblage manque, qu'une version ne changeait encore aucun montant (ancre
+//  `kondition.noch-ohne-wirkung`, seconde probe « Heute gerechnet », toast
+//  « sie wirkt noch nicht »). La mission E2b a câblé la lecture datée dans
+//  tous les calculs de paie (`konditionenAnwenden` → `lib/lohn.js#sdZumTag`) :
+//  la phrase, la seconde probe et le toast sont retirés, et la probe du jour
+//  choisi dit désormais ce que la paie calcule. DÉCISION 46 : le supplément de
+//  tous (« Funktions-Zusatz für alle ») se date ici aussi, sans Mitarbeiter.
 //
 //  CE QU'IL NE FAIT PAS. Il ne calcule aucun taux : `satzAm` demande la
 //  composition à `satzHerkunft` (n°S08), qui demande le total à `rateFor`.
@@ -54,7 +54,7 @@ import {
   KONDITION_ARTEN, KONDITION_ART_LABEL,
   konditionFehler, konditionHistorie, konditionSerien,
   konditionenBefund, satzAm, konditionTag,
-  konditionOhneMitarbeiter, konditionWirkungHinweis, funktionsZusaetzeAm,
+  konditionOhneMitarbeiter, funktionsZusaetzeAm,
 } from "../konditionen.js";
 import { funktionsCode } from "../../../lib/funktionen.js";
 import { lohnRepository, LOHN_KONDITIONEN_QK, konditionRechtText } from "../repository.js";
@@ -82,8 +82,6 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   // Et c'est LA MÊME phrase que celle que la porte jette (`konditionRechtText`)
   // : deux formulations d'un seul refus finissent par se contredire.
   const ohneRecht = darf ? "" : konditionRechtText();
-  // Décision 43 : la phrase d'état, ou "" le jour où la mission E2b est livrée.
-  const hinweis = konditionWirkungHinweis();
 
   const q = useQuery({ queryKey: LOHN_KONDITIONEN_QK, queryFn: () => lohnRepository.konditionen() });
   // `null ≠ []` : tant que la lecture n'a rien rendu, l'écran ne prétend pas
@@ -116,8 +114,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: LOHN_KONDITIONEN_QK });
       setEntwurf((e) => ({ ...e, wert: "", notiz: "" }));
-      // Décision 43 : le toast ne laisse pas croire que le taux a changé.
-      if (toast) toast(hinweis ? tt("Kondition gespeichert — sie wirkt noch nicht auf den Lohn") : tt("Kondition gespeichert"));
+      if (toast) toast(tt("Kondition gespeichert"));
     },
     // Le motif du refus vient de la PORTE, jamais un « ungültig » nu.
     onError: (e) => { if (toast) toast(clean(e && e.message) || tt("Kondition nicht gespeichert"), "err"); },
@@ -137,19 +134,12 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
 
   // LE TAUX DU JOUR CHOISI, pour l'homme du brouillon : la preuve, à l'écran,
   // que la date change le nombre. `satz === null` veut dire « kein_satz » —
-  // l'état, pas un zéro muet.
-  //  DÉCISION 43 : à côté, le taux que la paie calcule AUJOURD'HUI pour ce même
-  //  jour — `satzAm` sans aucune version (`null`), c'est-à-dire les Stammdaten
-  //  nues que lisent `rateFor` et les exports. Deux nombres, deux mots : ce
-  //  que la version donnerait, et ce qui est payé.
+  // l'état, pas un zéro muet. Depuis la mission E2b, c'est aussi le taux que
+  // la paie applique à une journée de ce jour-là.
   const probe = useMemo(() => {
     if (!clean(entwurf.mitarbeiterId)) return null;
     return satzAm(sd, liste, clean(entwurf.mitarbeiterId), clean(entwurf.schluessel), tag);
   }, [sd, liste, entwurf.mitarbeiterId, entwurf.schluessel, tag]);
-  const probeHeute = useMemo(() => {
-    if (!clean(entwurf.mitarbeiterId)) return null;
-    return satzAm(sd, null, clean(entwurf.mitarbeiterId), clean(entwurf.schluessel), tag);
-  }, [sd, entwurf.mitarbeiterId, entwurf.schluessel, tag]);
   //  Décision 46 : le supplément de tous pour le code du brouillon, au jour
   //  choisi. `null` = aucun supplément porté pour ce code (l'état, pas 0).
   const alleCode = konditionOhneMitarbeiter(entwurf.art) ? funktionsCode(clean(entwurf.schluessel)) : null;
@@ -157,9 +147,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
     if (!alleCode) return null;
     const t = funktionsZusaetzeAm(sd, liste, tag);
     const w = t && t[alleCode] != null && t[alleCode] !== "" ? Number(t[alleCode]) : null;
-    const h = sd && sd.funktionsZusaetze && sd.funktionsZusaetze[alleCode] != null && sd.funktionsZusaetze[alleCode] !== ""
-      ? Number(sd.funktionsZusaetze[alleCode]) : null;
-    return { code: alleCode, wert: Number.isFinite(w) ? w : null, heute: Number.isFinite(h) ? h : null };
+    return { code: alleCode, wert: Number.isFinite(w) ? w : null };
   }, [sd, liste, tag, alleCode]);
   const ohneMa = konditionOhneMitarbeiter(entwurf.art);
 
@@ -182,11 +170,6 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
             onChange={(e) => setTag(clean(e.target.value))} />
         </label>
       </header>
-
-      {/* DÉCISION 43 : l'état, en toutes lettres, avant toute saisie. */}
-      {hinweis ? (
-        <p className="kge-warn" role="note" data-anker="kondition.noch-ohne-wirkung">{tt(hinweis)}</p>
-      ) : null}
 
       {befund.stand === "unbekannt" && (
         <p className="kge-leer" data-anker="kondition.unbekannt">{tt("Noch nicht gemessen — die Konditionen wurden nicht gelesen.")}</p>
@@ -275,22 +258,10 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
             </span>
           </p>
         )}
-        {probe && probeHeute && hinweis ? (
-          <p className="kge-probe" data-anker="kondition.probe-heute">
-            {tt("Heute gerechnet:")}{" "}
-            <b>{probeHeute.satz == null ? tt("kein Satz hinterlegt") : euro(probeHeute.satz)}</b>{" "}
-            <span className="kge-quelle">{tt("aus den Stammdaten")}</span>
-          </p>
-        ) : null}
         {probeAlle ? (
           <p className="kge-probe" data-anker="kondition.probe-alle">
             {tt("Zusatz für alle, Code {code}, am {tag}:").replace("{code}", probeAlle.code).replace("{tag}", berlinDatum(tag))}{" "}
-            <b>{probeAlle.wert == null ? tt("kein Zusatz hinterlegt") : euro(probeAlle.wert)}</b>{" "}
-            {hinweis ? (
-              <span className="kge-quelle">
-                {tt("Heute gerechnet:")} {probeAlle.heute == null ? tt("kein Zusatz hinterlegt") : euro(probeAlle.heute)}
-              </span>
-            ) : null}
+            <b>{probeAlle.wert == null ? tt("kein Zusatz hinterlegt") : euro(probeAlle.wert)}</b>
           </p>
         ) : null}
         </div> : null}

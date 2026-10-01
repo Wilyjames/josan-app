@@ -51,6 +51,18 @@ export const PUSH_INHABER_KEY = "josan:push:inhaber";
  *  Elle n'est PAS du cache : vider le cache de l'app ne lève pas un verrou,
  *  et `wirdVomCacheGeleert` le sait déjà, puisqu'il ne nomme que ce qui part. */
 export const KUNDENMODUS_KEY = "josan:kundenmodus";
+/** 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU. Trois
+ *  clés de nature différente, et c'est pourquoi elles ne sont PAS du cache :
+ *    · la Mappe du jour est une COPIE de lecture, mais datée et liée à un
+ *      compte ; elle s'efface à minuit, à la déconnexion et au changement de
+ *      compte (lib/unterwegs-mappe.js), pas au vidage du cache ;
+ *    · la file des gestes porte des signatures que le serveur n'a pas encore
+ *      vues : la vider perdrait une preuve (doctrine B) ;
+ *    · le panier garde les gestes écartés par un humain, avec son motif.
+ *  Conception : docs/AUTOPILOT/PHASE-L/L6-STOCKAGE-LOCAL-HORS-LIGNE.md. */
+export const UNTERWEGS_MAPPE_KEY = "unterwegs:mappe";
+export const UNTERWEGS_GESTEN_KEY = "unterwegs:gesten";
+export const UNTERWEGS_PAPIERKORB_KEY = "unterwegs:papierkorb";
 
 /** Ce que le poste a DÉCIDÉ — rien d'autre ne le garde. */
 export const EINSTELLUNGEN_DES_GERAETS = [UI_LOKAL_KEY, LOGIN_SPRACHE_KEY];
