@@ -29,7 +29,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_ENTSCHEIDUNG_GABARIT,
-  UNTERKUNFT_UEBERSICHT_ANKER, UNTERKUNFT_HAEUSER_ANKER, UNTERKUNFT_SEG_ANKER,
+  UNTERKUNFT_UEBERSICHT_ANKER, UNTERKUNFT_HAEUSER_ANKER, UNTERKUNFT_SEG_ANKER, UNTERKUNFT_GAST_ANKER,
 } from "../anker.js";
 
 const C = "src/modules/unterkunft/components/";
@@ -87,8 +87,14 @@ describe("② Toute ancre peinte est déclarée", () => {
   for (const e of ECRANS) {
     it(`${e.nom} : aucune ancre ne vit sans être déclarée`, () => {
       const prefixes = e.gabarits.map((g) => g.praefix);
+      // Les INVITÉES : une ancre posée dans mon fichier par un composant d un
+      // autre module (la carte « Erfahrung » du socle, 02.10). Elle est nommée
+      // dans anker.js sous son propre nom — elle ne passe pas en silence, et
+      // elle n entre pas dans la liste du module, dont chaque nom doit
+      // commencer par « unterkunft ».
       const nonDeclarees = peintes(e.fichier)
-        .filter((a) => !e.declarees.includes(a) && !prefixes.includes(a));
+        .filter((a) => !e.declarees.includes(a) && !prefixes.includes(a)
+          && !UNTERKUNFT_GAST_ANKER.includes(a));
       expect(nonDeclarees, "posées à l'écran et absentes de anker.js").toEqual([]);
     });
   }
@@ -168,5 +174,34 @@ describe("Le registre des écrans promet exactement ces prises", () => {
           .toBeGreaterThan(80);
       }
     }
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑥ LA LISTE DES INVITÉES N'EST PAS UNE PORTE DÉROBÉE.
+//
+//  Elle existe pour UNE raison : un composant d'un autre module peint son
+//  ancre depuis mon fichier (la carte « Erfahrung » du socle, 02.10). Sans
+//  garde, elle deviendrait l'endroit où l'on range ce qu'on ne veut pas
+//  déclarer — et le registre ne promettrait plus rien.
+// ------------------------------------------------------------
+describe("⑥ Les ancres invitées restent des invitées", () => {
+  const toutesPeintes = ECRANS.flatMap((e) => peintes(e.fichier));
+
+  it("chaque invitée est VRAIMENT peinte dans un de mes écrans", () => {
+    const fantomes = UNTERKUNFT_GAST_ANKER.filter((a) => !toutesPeintes.includes(a));
+    expect(fantomes, "nommée invitée mais posée nulle part").toEqual([]);
+  });
+
+  it("aucune invitée ne porte le nom de mon module", () => {
+    // Sinon la liste deviendrait le moyen d'échapper à « toute ancre du
+    // module est déclarée », qui est la promesse de ce registre.
+    for (const a of UNTERKUNFT_GAST_ANKER)
+      expect(a.startsWith("unterkunft"), a).toBe(false);
+  });
+
+  it("et elle n'est pas déclarée des deux côtés à la fois", () => {
+    const declarees = ECRANS.flatMap((e) => e.declarees);
+    for (const a of UNTERKUNFT_GAST_ANKER) expect(declarees).not.toContain(a);
   });
 });

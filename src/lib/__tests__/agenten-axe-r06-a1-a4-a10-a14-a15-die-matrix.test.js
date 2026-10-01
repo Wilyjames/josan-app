@@ -272,6 +272,14 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // standard voient l un ou l autre, et la clause ci-dessous le verifie
       // d elle-meme.
       kette: ["plan", "abwesenheiten"],
+      // 01.10.2026, S6 — tenir une LECON de l Erfahrungsgedaechtnis (concept
+      // concret v1, §4 ; « entreprise vivante » v1, §11). Le geste vit dans la
+      // carte « Erfahrung » des trois ecrans de preparation : la
+      // LNW-Vorbereitung du LN-Management (vue « ln »), l Unterkunft-
+      // Entscheidung (vue « unterkunft ») et les propositions du materiel
+      // (vue « matverfolgung »). Les trois profils du standard les voient, et
+      // la clause ci-dessous le verifie d elle-meme.
+      erfahrung: ["ln", "unterkunft", "matverfolgung"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -522,6 +530,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // reste garde par le domaine de sa propre porte (plan, meldungen, dateien,
     // dokument-senden). Son standard est EXACTEMENT celui de `plan`, plus le
     // Teamleiter qui porte deja `entscheidung`.
+    // 01.10.2026, S6 : quarante-huit (02.10.2026, fusion de S6), + `erfahrung` (l Erfahrungsgedaechtnis,
+    // §4 du concept concret v1, §11 de « entreprise vivante » v1). Le domaine
+    // garde la LECON seule — la tenir, la clore et la rouvrir avec motif — et
+    // aucun effet : l action d une lecon OUVRE un contact, une offre ou une
+    // Checkliste, elle n ecrit rien. Son standard est celui du texte (« Le
+    // Teamleiter ecrit alors une lecon »), plus les deux qui ecrivent partout.
     // 01.10.2026 : quarante-six, + `nichtkonformitaet_melden` et
     // `nichtkonformitaet_abschluss` (Q13 et Q14) : trois actes qui n engagent
     // pas la meme chose se partagent en trois domaines, comme `nachtrag`
@@ -532,10 +546,11 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // monte parce qu une regle juste que rien n appelait recoit son domaine,
     // ETROIT expres : la Geschaeftsfuehrung et l Administrator seuls, et il ne
     // se confond pas avec `dateien`.
-    expect(BEREICHE.length).toBe(47);
+    expect(BEREICHE.length).toBe(48);
     expect(BEREICHE).toContain("dokument_archivieren");
     expect(BEREICHE).toContain("nichtkonformitaet_melden");
     expect(BEREICHE).toContain("nichtkonformitaet_abschluss");
+    expect(BEREICHE).toContain("erfahrung");
     expect(BEREICHE).toContain("kette");
     expect(BEREICHE).toContain("nichtkonformitaet");
     expect(BEREICHE).toContain("qm_freigabe");
@@ -614,13 +629,14 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
     // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
     // 01.10.2026, S3 : quarante-quatre depuis `kette` (les Handlungsketten).
+    // 02.10.2026, fusion de S6 : quarante-huit depuis `erfahrung` (les lecons).
     // 01.10.2026 (fusions du jour) : quarante-six puis quarante-sept, avec
     // `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss` (Q13, Q14) et
     // `dokument_archivieren` (decision 21-57 n°26), meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(47);
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(48);
     // Les deux qui ecrivent PARTOUT sont donc a 47, et ce sont toujours les memes deux.
     // 01.10.2026 : quarante-sept domaines, et la clause ne bouge pas d un mot.
-    expect(audit.filter((a) => a.schreibt === 47).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 48).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -657,6 +673,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // effets : il garde le dossier, et chaque etape passe par la porte de son
     // propre domaine. La proportion tient (28 < 44 x 2/3 = 29,33) ; la borne
     // absolue suit le don, la proportion reste la garde.
+    // 01.10.2026, S6 (§4 du concept concret v1) : le Teamleiter passe de
+    // vingt-huit a vingt-neuf. `erfahrung` lui est donne parce que le texte le
+    // nomme, lui seul : « Le Teamleiter ecrit alors une lecon ». Le domaine ne
+    // donne AUCUN droit sur un effet : une lecon propose un geste qui ouvre, et
+    // la porte de ce geste juge comme avant. La proportion tient (29 < 45 x 2/3
+    // = 30) ; la borne absolue suit le don, la proportion reste la garde, et
+    // elle n est pas touchee.
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
     // 01.10.2026 : quarante-six domaines, donc deux tiers = 30,67. Le
     // troisieme profil en porte trente : la PROPORTION est la garde, et la
@@ -664,7 +687,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 01.10.2026 (fusions du jour) : quarante-sept, deux tiers = 31,33.
     // `dokument_archivieren` ne va qu a la Geschaeftsfuehrung et a
     // l Administrator : le troisieme reste a trente, la borne ne bouge pas.
-    expect(dritter).toBeLessThan(31);
+    // 02.10.2026 (fusion de S6) : quarante-huit, deux tiers = 32. `erfahrung`
+    // va au Teamleiter (« Le Teamleiter ecrit alors une lecon ») : le troisieme
+    // passe a trente et un, et la borne suit le don, comme toujours ici.
+    expect(dritter).toBeLessThan(32);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

@@ -175,3 +175,18 @@ export const UNTERKUNFT_SEG_ANKER = Object.freeze([
   "unterkunft.seg-vertraege", // l'onglet Verträge & Zahlungen
   "unterkunft.seg-zuordnungen", // l'onglet Baustellen
 ]);
+
+/** LES ANCRES INVITÉES — posées dans mes écrans par un composant d un AUTRE
+ *  module, et peintes depuis mon fichier.
+ *
+ *  02.10 : le socle (S6) a posé la carte « Erfahrung » sur l écran de la
+ *  décision. Son ancre vit donc dans mon fichier sans m appartenir. La ranger
+ *  dans la liste du module aurait menti deux fois : le registre aurait promis
+ *  une prise qui n est pas de lui, et la règle « chaque ancre commence par le
+ *  nom du module » serait tombée. Elle est NOMMÉE ici à la place : le banc ne
+ *  la compte pas pour mienne, et il ne la laisse pas passer en silence non
+ *  plus. Si la carte déménage, ce nom doit sortir.
+ */
+export const UNTERKUNFT_GAST_ANKER = Object.freeze([
+  "erfahrung.wirt",
+]);

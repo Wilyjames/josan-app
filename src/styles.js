@@ -15675,6 +15675,48 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .pa2-akt>.pa2-btn{flex:1 1 calc(50% - var(--sp-2))}
  .pa2-alle{align-self:stretch}
 }
+/* 02.10.2026 · Wortlaut 340 : lots E, F et G du concept (sections 6, 7, 8).
+   Le remplacement se montre SOUS sa ligne, pleine largeur ; les deux
+   variantes se tiennent cote a cote au bureau et l une sous l autre au
+   telephone ; la barre d equite porte l avant en plein et le gain du
+   brouillon en clair, sans couleur de statut : plus d heures n est ni bien
+   ni mal. */
+.pa2-zeile{flex-wrap:wrap}
+.pa2-ersatz-btn{margin-left:auto;flex:0 0 auto}
+.pa2-ersatz{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--akzent);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:min(100%,22ch)}
+/* lot H : la phrase, son champ et le brouillon qu elle rend */
+.pa2-satz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-satz-feld{flex:1 1 260px;min-width:min(100%,24ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg)}
+.pa2-satz-antwort{flex:1 1 100%}
+.pa2-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.pa2-block+.pa2-block{padding-top:var(--sp-3);border-top:var(--bd-soft)}
+.pa2-block-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.pa2-block-t{flex:1 1 200px;margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+.pa2-var{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.pa2-zahlen{margin:0;display:flex;flex-direction:column;gap:2px}
+.pa2-zahlen>div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}
+.pa2-zahlen dt{font-size:var(--fs-md);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
+.pa2-zahlen dd{margin:0;flex:0 0 auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tinte);text-align:right}
+.pa2-diff{margin:0;padding-left:var(--sp-4);font-size:var(--fs-md);line-height:1.5;color:var(--tx-body);overflow-wrap:break-word}
+.pa2-balken{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.pa2-balken>li{display:grid;grid-template-columns:minmax(0,14ch) minmax(40px,1fr) auto;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-balken-n{font-size:var(--fs-md);font-weight:700;color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.pa2-balken-b{display:flex;height:10px;border-radius:5px;background:var(--flaeche-tief);overflow:hidden}
+.pa2-balken-v{background:var(--tx-muted)}
+.pa2-balken-p{background:var(--akzent)}
+.pa2-balken-z{font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--tx-body);white-space:nowrap}
+.pa2-wahl{flex:1 1 180px;min-width:min(100%,16ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg)}
+@media(max-width:620px){
+ .pa2-var{grid-template-columns:minmax(0,1fr)}
+ .pa2-ersatz-btn{margin-left:0;width:100%}
+ .pa2-satz>.pa2-btn{width:100%}
+ .pa2-block-kopf>.pa2-btn{width:100%}
+ .pa2-balken>li{grid-template-columns:minmax(0,1fr) auto}
+ .pa2-balken-b{grid-column:1 / -1;grid-row:2}
+}
 @media print{.pa2{display:none}}
 /* ---- fin P2 PLANUNGSASSISTENT ---- */
 `;

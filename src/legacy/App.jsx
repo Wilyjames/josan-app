@@ -4708,7 +4708,11 @@ function Dispo(props){
             l'écran était donc COUPÉ sur téléphone sans qu'aucun moyen ne
             permette de le lire — ce que la clause 228 interdit nommément. À
             1280 px aucune des trois propriétés ne s'applique : le défaut est
-            propre au téléphone, et la réparation est UN attribut. */}
+            propre au téléphone, et la réparation a d'abord été UN attribut (`title`).
+            02.10.2026 · clause 270 ③ — la décision de Wilfrid l'emporte : un
+            nom de vue ne se coupe pas et ne reçoit pas d'ellipse. Le titre
+            PASSE À LA LIGNE (règle de la feuille, avec son plancher) ; les
+            trois propriétés ci-dessus ne s'appliquent plus. L'attribut reste. */}
         <div className="mainbar-t" data-anker="schale-schirm-titel" title={tt(label)}>{tt(label)}</div>
         {/* ============================================================
             05.09.2026, S04 « Ist-Zeiten unter dem Regen » — L'ÉCRAN QUI
@@ -9550,7 +9554,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     <PlanungsPanel week={week} ctxFuer={assistCtx} gewichte={gewichte}
       stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
       onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,"gemeldet",name)}
-      onZuruecknehmen={(z)=>setP(z.bi,z.pi,z.d,"gemeldet","")}/>
+      onZuruecknehmen={(z)=>setP(z.bi,z.pi,z.d,"gemeldet","")}
+      onAdressenErfassen={nurLesen?null:()=>setAdrOffen(true)}
+      onKastenAnlegen={nurLesen?null:(block,werte)=>{
+        /* 02.10.2026 · Wortlaut 340, lot H : le Kasten du brouillon se pose par
+           la MEME porte que « + Baustelle » (mut, puis kastenAngelegt), avec la
+           meme garde du mois clos que `addForDay`. Un refus rend false : le
+           panneau garde alors la phrase. */
+        if(monatSperrt(werte.d))return false;
+        const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;

@@ -17,6 +17,12 @@ import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import { materialVorschlaege } from "../logic.js";
+// 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4) sur la
+// préparation d'une sortie de matériel ; l'action ouvre la Checkliste du
+// chantier par la porte de la phase C, toujours montée.
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
+import { kundeFuerBaustelle, kastenFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 
 /** Une date ISO du radar se lit JJ.MM.AAAA ; tout le reste passe tel quel. */
 const datumLesbar = (w) => (typeof w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w)) ? `${w.slice(8, 10)}.${w.slice(5, 7)}.${w.slice(0, 4)}` : w;
@@ -111,6 +117,23 @@ export default function MaterialVorschlaege({ mat, weeks = [], mitarbeiter = [],
                     <div key={"t-" + t.name} className="mv-fakt"><dt>👤 {tt("Noch bei")}</dt><dd><b>{t.name}</b> · {t.menge}</dd></div>))}
                 </dl>
                 {v.detail && <div className="mv-detail">{v.detail}</div>}
+                {/* 01.10.2026 · S6 — « Le dernier chantier comparable a
+                    nécessité un deuxième GSM-R » (§4) : la leçon revient quand
+                    le matériel d'une Baustelle se PRÉPARE, c'est-à-dire sur la
+                    proposition de sortie. Le client se lit dans le plan ;
+                    inconnu, la leçon qui le demande reste « nicht prüfbar ». */}
+                {v.typ === "ausgeben_geplant" && (() => {
+                  const kasten = kastenFuerBaustelle(weeks, v.baustelle);
+                  return (
+                    <div data-anker="erfahrung.wirt">
+                      <ErfahrungAbschnitt bereich="material" toast={toast}
+                        kontext={{ baustelle: clean(v.baustelle) || null, material: clean(v.artikelName) || null,
+                          kunde: kundeFuerBaustelle(weeks, v.baustelle) }}
+                        aktionen={kasten ? { materialbedarf_pruefen: () => phaseCOeffnen({
+                          schirm: PHASEC_SCHIRME.CHECKLISTE, baustelleKey: kasten }) } : null} />
+                    </div>
+                  );
+                })()}
                 <div className="kf-lt-akt mat-vorschlag-actions no-print">
                   <button className="bst-ok" disabled={busy} onClick={() => entscheiden(v, "akzeptiert")}>
                     ✓ {v.aktion.typ === "rueckgabe" ? tt("Rückgabe-Prozess öffnen")
