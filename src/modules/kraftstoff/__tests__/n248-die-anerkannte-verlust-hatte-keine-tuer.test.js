@@ -80,16 +80,25 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 // Les identités et l'euro RÉELS de la production, mesurés le 18.08.
 const MA = "T4-MA-STORNO";
 const BETRAG = 6.98;
-const MONAT = new Date().toISOString().slice(0, 7);
+// 01.10.2026 : MONAT se recalcule AVANT CHAQUE CAS, pas au chargement du
+// fichier. La suite complète du 30.09 a passé minuit entre le chargement
+// (« 2026-09 ») et l'écriture du Verlauf par le repository (« 2026-10 ») :
+// deux cas rouges sans qu'une ligne de src/ ait bougé.
+let MONAT = new Date().toISOString().slice(0, 7);
 // Le mois SUIVANT se CALCULE. Ecrit en dur ("2026-09"), il a rattrape MONAT au
 // 1er septembre et le test s est contredit lui-meme : Porte ROUGE depuis
 // porte|2026-09-01, sans qu une ligne de src/ ait bouge.
-const NAECHSTER_MONAT = (() => {
-  const [j, m] = MONAT.split("-").map(Number);
+const naechsterMonat = (monat) => {
+  const [j, m] = monat.split("-").map(Number);
   return new Date(Date.UTC(j, m, 1)).toISOString().slice(0, 7);
-})();
+};
+let NAECHSTER_MONAT = naechsterMonat(MONAT);
 
-beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]); });
+beforeEach(() => {
+  MONAT = new Date().toISOString().slice(0, 7);
+  NAECHSTER_MONAT = naechsterMonat(MONAT);
+  setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k]);
+});
 
 /** L'argent SORT par le vrai chemin voisin : la demande est déposée, puis
  *  LIBÉRÉE par le gestionnaire. Une Besonderheit (`schichtId: null`) se passe

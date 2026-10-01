@@ -106,6 +106,28 @@ export default function LnManagementView(props) {
     dossier = null } = props;
   const [seg, setSeg] = useState("zeitraum");
   // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 270 ① — LES ONGLETS TIENNENT SUR UNE LIGNE AU
+  //  TÉLÉPHONE, ET L'ONGLET OUVERT RESTE DANS LE CADRE.
+  //  La revue premium du 30.09 les a photographiés à 375 px sur CINQ lignes,
+  //  avant le moindre contenu. Sous 430 px la rangée défile désormais à
+  //  l'horizontale (styles.js, `.ln-reiter`). Une rangée qui défile peut
+  //  cacher l'onglet ouvert : quand il change, par un doigt, par la cloche
+  //  (S-082) ou par le lien « → Ohne LN (Zeitraum) », il est ramené au
+  //  milieu du cadre. Seule la rangée bouge, jamais la page : `scrollLeft`,
+  //  pas `scrollIntoView`, qui ferait aussi défiler la fenêtre. Au bureau,
+  //  la rangée ne déborde pas et rien ne bouge.
+  // ------------------------------------------------------------
+  const reiterRef = useRef(null);
+  useEffect(() => {
+    const leiste = reiterRef.current;
+    const offen = leiste && leiste.querySelector("button.on");
+    if (!offen || leiste.scrollWidth <= leiste.clientWidth) return;
+    const l = leiste.getBoundingClientRect();
+    const b = offen.getBoundingClientRect();
+    if (b.left >= l.left && b.right <= l.right) return;
+    leiste.scrollLeft += (b.left - l.left) - (l.width - b.width) / 2;
+  }, [seg]);
+  // ------------------------------------------------------------
   //  Test final 10.08 · S-082 — « OUVRE PRECISEMENT LE LN ».
   //  La cloche menait a l'ecran, jamais a la ligne : le manager arrivait
   //  sur l'onglet « Ohne LN (Zeitraum) » et devait retrouver son jour dans
@@ -1046,7 +1068,7 @@ export default function LnManagementView(props) {
       </div>
 
       <div className="plan-toolbar no-print">
-        <div className="seg2 wrap">
+        <div className="seg2 wrap ln-reiter" ref={reiterRef}>
           <button className={seg === "zeitraum" ? "on" : ""} onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge">{boxBilanz.ohneLn}</span>}</button>
           <button className={seg === "offen" ? "on" : ""} onClick={() => setSeg("offen")}>{tt("Nach Tag")}</button>

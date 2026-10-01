@@ -3549,8 +3549,32 @@ export function benachrichtigungText(buendel, tt = (x) => x) {
  *    `erlaubt`      — l'écriture peut-elle avoir lieu ?
  *    `patch`        — ce qu'il faut poser sur la cellule (jamais un remplacement)
  *    `gruende`      — si refusée : les motifs de la porte
- *    `entfernt`     — le nom DÉPLACÉ, à prévenir (ou "")
- *    `zugewiesen`   — l'identifiant AFFECTÉ, à prévenir (ou "")
+ *    `entfernt`     — le nom DÉPLACÉ dans CETTE colonne (ou "")
+ *    `zugewiesen`   — l'identifiant AFFECTÉ dans CETTE colonne (ou "")
+ *    `zelleVorher`  — la cellule avant le geste
+ *    `zelleNachher` — la cellule après le geste (`{...zelle, ...patch}`)
+ *
+ *  W1 · 29.09.2026 — POURQUOI LES DEUX CELLULES SORTENT D'ICI.
+ *
+ *  `entfernt` / `zugewiesen` disent ce qui change DANS LA COLONNE ÉCRITE :
+ *  c'est ce qu'il faut pour la ligne du Verlauf, et `wenDesFeldes` ampute
+ *  exprès la cellule de son « abgerechnet » quand on écrit « gemeldet »,
+ *  pour que l'une ne réponde pas pour l'autre.
+ *
+ *  Mais l'appelant se servait de la MÊME valeur pour adresser la CLOCHE — et
+ *  le destinataire, lui, n'est pas « qui a changé de colonne » : c'est la
+ *  personne EFFECTIVE de la ligne (clause 241 : « c est les mitarbeiter de
+ *  abgerechnet als qui recoivent les notification »). Sur une ligne
+ *  « gemeldet X · abgerechnet Y », corriger X ne change aucun destinataire :
+ *  Y y va avant comme après.
+ *
+ *  Deux métiers, deux valeurs. Le destinataire se calcule par
+ *  `empfaengerWechsel(zelleVorher, zelleNachher, stammdaten)`
+ *  (einsatzsteuerung/personen.js) — qui n'est PAS appelée ici, pour que ce
+ *  fichier n'importe pas celui qui l'importe. `zellenEntscheidung` rend les
+ *  deux états qu'elle a déjà en main ; elle ne les fait pas redeviner à
+ *  l'appelant, qui pourrait les remonter autrement (c'est précisément une
+ *  erreur de remontage qui a fait ce défaut).
  *
  *  L'appelant applique, affiche et notifie. Il ne re-décide rien. */
 export function zellenEntscheidung({
@@ -3558,7 +3582,8 @@ export function zellenEntscheidung({
   tuer = null, funktion = "", zweitfunktion = "", nurLesen = false,
 } = {}) {
   const f = clean(feld);
-  if (!f) return { erlaubt: false, patch: null, grund: "kein_feld", gruende: [], entfernt: "", zugewiesen: "" };
+  if (!f) return { erlaubt: false, patch: null, grund: "kein_feld", gruende: [], entfernt: "", zugewiesen: "",
+    zelleVorher: zelle || {}, zelleNachher: zelle || {} };
 
   // ------------------------------------------------------------
   //  17.09.2026 — ZWEITFUNKTION : une personne, deux fonctions le même jour.
@@ -3597,11 +3622,17 @@ export function zellenEntscheidung({
       const urteil = tuer(wer.ma || null, paar.funktion, nameAlt, paar.zweitfunktion) || {};
       if (urteil.erlaubt === false) {
         return { erlaubt: false, patch: null, grund: "tuer",
-          gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: nameAlt };
+          gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: nameAlt,
+          zelleVorher: z0, zelleNachher: z0 };
       }
     }
+    // Une fonction ne déplace personne : la ligne porte la même personne
+    // avant et après. Les deux cellules sortent quand même — l'appelant ne
+    // doit jamais avoir à distinguer « ce champ-là ne bouge pas de
+    // destinataire » d'un champ absent.
     return { erlaubt: true, patch: patchFn, grund: "", gruende: [],
-      entfernt: "", entferntId: "", zugewiesen: "", name: nameAlt };
+      entfernt: "", entferntId: "", zugewiesen: "", name: nameAlt,
+      zelleVorher: z0, zelleNachher: { ...z0, ...patchFn } };
   }
 
   // U0.1 : l identifiant AVANT tout le reste. La liste peut rendre
@@ -3627,7 +3658,12 @@ export function zellenEntscheidung({
     const urteil = tuer(ma, funktion, clean(nameNu), clean(zweitfunktion)) || {};
     if (urteil.erlaubt === false) {
       return { erlaubt: false, patch: null, grund: "tuer",
-        gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: clean(nameNu) };
+        gruende: urteil.gruende || [], entfernt: "", zugewiesen: "", name: clean(nameNu),
+        // Refusé : rien n'est écrit, donc la ligne ne change pas de
+        // destinataire. Les deux états sont le même — et surtout pas
+        // l'état projeté, qui ferait partir une cloche pour une écriture
+        // que la porte vient de refuser.
+        zelleVorher: zelle || {}, zelleNachher: zelle || {} };
     }
   }
 
@@ -3674,8 +3710,15 @@ export function zellenEntscheidung({
   }
   // `entferntId` voyage a cote du nom : chez deux homonymes, un nom ne designe
   // personne — l'appelant qui notifie le retrait doit pouvoir viser l'ID.
+  //
+  // W1 : `entfernt` / `zugewiesen` restent EXACTEMENT ce qu'ils étaient — la
+  // colonne écrite, pour le Verlauf. Le destinataire de la cloche se lit dans
+  // les deux cellules, par `empfaengerWechsel`. Rien n'est retiré à personne :
+  // une valeur s'ajoute, et c'est l'appelant qui cesse de faire dire à
+  // l'ancienne ce qu'elle n'a jamais dit.
   return { erlaubt: true, patch, grund: "", gruende: [],
-    entfernt, entferntId, zugewiesen, name: clean(nameNu) };
+    entfernt, entferntId, zugewiesen, name: clean(nameNu),
+    zelleVorher: zelle || {}, zelleNachher: { ...(zelle || {}), ...patch } };
 }
 
 /** Le texte du refus, pour que l'appelant n'ait pas à le composer — et pour

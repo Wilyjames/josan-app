@@ -9,7 +9,16 @@
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { uid, clean, euro } from "../../lib/format.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
+//  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
+//  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
+//  champs que CE module stocke lui-même étaient restés dehors : `von_wem` d'un
+//  projet, `erfasstVon` d'un Nachtrag, et l'`akteur` de chaque mouvement de son
+//  verlauf propre. L'écran des Nachträge rendait donc « Genehmigt ·
+//  Geschäftsführung » là où le Wortlaut 260 demande QUI a décidé, sur une
+//  décision d'argent. Les trois passent désormais par la même garde : une
+//  personne, ou `null` — jamais un rôle déguisé en nom.
+import { logEreignis, akteurPerson } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
@@ -190,7 +199,7 @@ const _projekteRepositoryRoh = {
         // prix par code (défaut = catalogue du Kunde), matériel, personnel.
         preise: felder.preise || {}, sollStunden: felder.sollStunden || {},
         sollMaterial: felder.sollMaterial || [], sollPersonal: felder.sollPersonal || "",
-        anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteur };
+        anforderungen: clean(felder.anforderungen), angelegt: new Date().toISOString(), von_wem: akteurPerson(akteur) };
       await sSet(PROJEKTE_KEY, [...alle, neu]);
     });
     if (schon) return schon;
@@ -313,7 +322,7 @@ const _projekteRepositoryRoh = {
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
-        status: "erfasst", erfasstVon: akteur, ts: new Date().toISOString(), verlauf: [] };
+        status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
     if (schon) return schon;
@@ -345,7 +354,7 @@ const _projekteRepositoryRoh = {
       const fehler = nachtragUebergangFehler(alt, status, { istGf });
       if (fehler) throw new Error(fehler);
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
-        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur, notiz: clean(notiz), ts: new Date().toISOString() }] };
+        verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });

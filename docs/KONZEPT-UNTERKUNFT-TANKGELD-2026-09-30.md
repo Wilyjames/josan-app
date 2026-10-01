@@ -163,3 +163,23 @@ Les informations sont partagées sans ressaisie, sans créer un dossier parallè
 Pour Claude, chaque élément doit être classé **« déjà couvert »**, **« à compléter »** ou **« ajout nécessaire »**, avec son point d'intégration. Les noms de vues et de statuts proposés doivent être rapprochés de ceux qui existent déjà.
 
 **Le travail demandé à cette étape reste la consolidation du concept fonctionnel, sans programmation.**
+
+## 10. Ajouts du 30 septembre 2026 au soir (Wortlaut 271)
+
+Wilfrid a retenu deux des améliorations proposées après l'exécution du concept et demandé leur exécution.
+
+### 10.1 La mémoire des bons logements
+
+Quand un besoin d'Unterkunft se présente, les logements déjà utilisés près du chantier sont proposés en premier : d'abord ceux de la même Baustelle, puis ceux du même secteur (même code postal ou même région). Chaque proposition montre le nom, la source, le lien, le dernier prix par nuit connu, la date du dernier séjour et le nombre de séjours.
+
+À la fin d'un séjour (étape « Aufenthalt beendet »), le responsable indique si le logement serait repris, avec une remarque. Un logement marqué « nicht wieder » n'est plus proposé. Reprendre une proposition remplit l'offre sans ressaisie ; le prix reste à vérifier, et la date de vérification le dit.
+
+### 10.2 L'économie prévue contre l'économie réelle
+
+Chaque décision garde sa prévision au moment où elle est prise : le coût de la route tous les jours, le coût avec l'Unterkunft (séjour plus un aller et un retour) et l'écart prévu.
+
+Après le séjour, l'application compare cette prévision au Tank réellement payé pour la mission (les demandes versées sur la période) et au coût réel de l'Unterkunft (saisi à la fin du séjour, sinon le coût de l'offre). Elle affiche l'écart prévu, l'écart réel et la différence, pour chaque dossier et en bilan sur l'ensemble des séjours terminés.
+
+Pour une décision « tägliche Fahrten », la comparaison porte sur le Tank prévu et le Tank payé.
+
+Ce bilan sert à ajuster les seuils avec des faits. L'application montre les écarts ; elle ne modifie aucun seuil d'elle-même.

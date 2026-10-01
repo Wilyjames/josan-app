@@ -61,7 +61,16 @@ describe("PLAN · A10 — ce que la suppression d'un jour emporte, et ce qu'elle
     // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il
     // epingle la forme d'APRES, et la regle qu'il protege — le geste PREVIENT
     // la personne confirmee — n'a pas bouge d'un mot.
-    expect(del).toContain("meldeEntfernt(bi,pi,d,nm,clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId)))");
+    // 30.09.2026 · W5 (clause 241 ①) — LA PERSONNE EFFECTIVE, PAS LA COLONNE.
+    // La cellule se lit maintenant par `effektiveZelle` (abgerechnet, repli
+    // gemeldet) : un substitué doit apprendre que le jour est supprimé, et
+    // celui qu'il remplace ne doit pas recevoir un retrait qui ne le concerne
+    // plus. La règle gardée est la même — le geste PRÉVIENT la personne
+    // confirmée, par son identifiant, jamais par le premier homonyme.
+    expect(del, "la cellule se lit par sa personne effective")
+      .toContain("const eff=effektiveZelle(p.perDay&&p.perDay[d]);");
+    expect(del, "et c'est ELLE qui est prévenue, avec son identifiant")
+      .toContain("if(eff.name)meldeEntfernt(bi,pi,d,eff.name,eff.maId);");
   });
 
   it("SAIN — elle vide bien le jour, son titre et toutes ses cellules", () => {

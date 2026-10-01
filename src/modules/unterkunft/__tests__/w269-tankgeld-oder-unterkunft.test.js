@@ -153,13 +153,23 @@ describe("269 · UNIT — le repos, et le lit déjà là", () => {
 
   it("⑨ un lit déjà là et du Tank chaque jour : une contradiction, dite en premier", () => {
     const weeks = [woche([0, 1, 2])];
-    const anfragen = [anfrage(0, 20), anfrage(1, 20, { status: "eingereicht" })];
+    // 2 × 90 € : le Tank d'un aller-retour vers le domicile, pas un trajet local.
+    const anfragen = [anfrage(0, 90), anfrage(1, 90, { status: "eingereicht" })];
     const p = tankUnterkunftPruefung({ anfrage: anfragen[1], anfragen, weeks,
       unterkunftVorhanden: { id: "u1", name: "P-269-HAUS" } });
     expect(p.widerspruch).toBe(true);
     expect(p.stufe).toBe("hoch");
     expect(p.gruende[0]).toContain("Unterkunft vorhanden (P-269-HAUS)");
     expect(p.ruhe.hinweis, "il dort sur place : pas de repos manqué").toBe(false);
+  });
+
+  it("⑨ bis (revue du 30.09) : logé, deux petits trajets locaux ne sont PAS une contradiction", () => {
+    const weeks = [woche([0, 1, 2])];
+    const anfragen = [anfrage(0, 12), anfrage(1, 12, { status: "eingereicht" })];
+    const p = tankUnterkunftPruefung({ anfrage: anfragen[1], anfragen, weeks,
+      unterkunftVorhanden: { id: "u1", name: "P-269-HAUS" } });
+    expect(p.widerspruch).toBe(false);
+    expect(p.aktiv, "le concept prévoit les « Lokale Fahrten »").toBe(false);
   });
 
   it("⑩ la Schicht de nuit dort le jour suivant : N jours = N nuits", () => {
@@ -192,10 +202,12 @@ describe("269 · UNIT — le contrôle AVANT l'Überweisung, et sa trace", () =>
     expect(pruefungFehlt(p, "")).toBeNull();
   });
 
-  it("⑭ les seuils sont les exemples de la Chefin, marqués « Vorschlag » ; JOSAN peut les confirmer ou les changer", () => {
+  it("⑭ les seuils sont les exemples de la Chefin, tranchés par Wilfrid (Wortlaut 273) ; JOSAN peut les changer", () => {
     expect(TANK_PRUEFUNG_STANDARD.tankAufmerksamkeitAbEuro).toBe(150);
     expect(TANK_PRUEFUNG_STANDARD.tankAufmerksamkeitAbTagen).toBe(2);
-    expect(tankParameterMarken(null).every((m) => m.marke === "vorschlag")).toBe(true);
+    // Wortlaut 273 ① : « Ils ne portent plus la marque Vorschlag ».
+    expect(tankParameterMarken(null).every((m) => m.marke === "bestaetigt")).toBe(true);
+    expect(tankParameterMarken(null)[0].text).toBe("Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)");
     const regeln = { tankAufmerksamkeitAbEuro: 500, bestaetigtAm: "2099-10-01", bestaetigtVon: "P-269-GF" };
     expect(tankParameter(regeln).tankAufmerksamkeitAbEuro).toBe(500);
     expect(tankParameterMarken(regeln)[0].text).toContain("P-269-GF");

@@ -925,7 +925,10 @@
     "kontrolle.umfang-waehlen",
     "kontrolle.tag-waehlen",
     "kontrolle.vorbereiten",
-    "kontrolle.herunterladen"
+    "kontrolle.herunterladen",
+    "kontrolle.freigabe",
+    "kontrolle.freigeben",
+    "kontrolle.freigabe-zurueckziehen"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -997,6 +1000,26 @@
      ],
      "lesen": [
       "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r8",
+     "titel": "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré",
+     "gesten": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ],
+     "lesen": [
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage »."
+     ]
+    },
+    {
+     "id": "kontrolle-vorbereiten-r9",
+     "titel": "Modèle libéré",
+     "gesten": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
+     ],
+     "lesen": [
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste."
      ]
     }
    ]
@@ -1792,6 +1815,11 @@
     "sakra-mappe-checkliste-punkt",
     "sakra-mappe-nachweis-stand",
     "sakra-mappe-nachweis-oeffnen",
+    "sakra-mappe-dokumente",
+    "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen",
+    "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
     "sakra-mappe-material-erwartet",
     "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen",
@@ -1828,6 +1856,16 @@
      ],
      "lesen": [
       "Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."
+     ]
+    },
+    {
+     "id": "sm-r4",
+     "titel": "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+     "gesten": [
+      "Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."
+     ],
+     "lesen": [
+      "sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."
      ]
     }
    ]
@@ -2216,6 +2254,77 @@
      ],
      "lesen": [
       "lnw-bearbeiten.gesperrt paraît à la place des champs et dit « Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version. » ; aucune lnw-bearbeiten.zelle n'est offerte, et dokument.bearbeiten porte le même motif dans son title."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ma-dokument",
+   "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+   "geboren": "2026-09-30",
+   "klausel": "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+   "phase": "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+   "datei": "src/components/MaDokument.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+     "sicht": "ma",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-dokument-tor"
+     ]
+    }
+   ],
+   "anker": [
+    "ma-dokument",
+    "ma-dokument-zurueck",
+    "ma-dokument-ungelesen",
+    "ma-dokument-weg",
+    "ma-dokument-ohne-vorlage"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "mad-r1",
+     "titel": "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+     "gesten": [
+      "En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."
+     ],
+     "lesen": [
+      "ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."
+     ]
+    },
+    {
+     "id": "mad-r2",
+     "titel": "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+     "gesten": [
+      "Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."
+     ],
+     "lesen": [
+      "Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."
+     ]
+    },
+    {
+     "id": "mad-r3",
+     "titel": "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+     "gesten": [
+      "Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."
+     ],
+     "lesen": [
+      "Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
+     ]
+    },
+    {
+     "id": "mad-r4",
+     "titel": "Trois manques, trois phrases — et jamais un panneau vide",
+     "gesten": [
+      "Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."
+     ],
+     "lesen": [
+      "ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."
      ]
     }
    ]

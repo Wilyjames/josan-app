@@ -27,7 +27,16 @@ import { istNachtschicht, tageZwischen } from "../entscheidung.js";
 // carburant ». Les demandes de Tank sont lues par la MÊME clé que le
 // Leitstand : une seule lecture, un seul cache, aucun second magasin.
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
-import { tankProTagAusVerlauf } from "../tankgeld.js";
+import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "../tankgeld.js";
+// REVUE DU 30.09 : « celui-ci habite où ? La Baustelle est où ? » La
+// matrice de distances du Wochenplan le sait souvent déjà ; l'onglet
+// Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
+// « Entfernung unbekannt ». Même porte de lecture que le Wochenplan.
+import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
+// WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
+// lit la demande de carburant (KraftstoffAnfrage).
+import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
@@ -35,8 +44,17 @@ import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
-  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung" }) {
+  baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
+  kraftstoffStamm = null }) {
   const [seg, setSeg] = useState("uebersicht");
+  // L'ordre de KraftstoffAnfrage : réglages Fuhrpark, sinon Stammdaten. Le
+  // prix du litre vient des Stammdaten seuls ; absent, il reste absent.
+  const einst = useVerbrauchEinstellungen();
+  const kraftstoffWerte = {
+    verbrauchL100: einst && einst.verbrauchAuto != null ? +einst.verbrauchAuto
+      : (kraftstoffStamm && kraftstoffStamm.verbrauchL100) || null,
+    preisEurL: (kraftstoffStamm && kraftstoffStamm.preisEurL) || null,
+  };
   // ============================================================
   //  04.09.2026 · RÈGLE (2) DE WILFRID, audit C-10 — LA PORTE DES ALERTES.
   //  L'Übersicht nomme des maisons et des montants ; le cockpit est le seul
@@ -61,6 +79,8 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   // « aucun Tank », et la ligne Tankgeld le dira au lieu d'afficher un vide.
   const qK = useQuery({ queryKey: ["kraftstoff", "leitstand"], queryFn: () => kraftstoffRepository.leitstand() });
   const tankAnfragen = qK.isSuccess && qK.data && Array.isArray(qK.data.anfragen) ? qK.data.anfragen : null;
+  const qD = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
+  const distanzMatrix = qD.data || null;
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
   const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
@@ -182,6 +202,17 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       const tage = [...e.tage].sort();
       const hat = maUnterkunftAm(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute);
       const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
+      // LA DISTANCE, sans bouton quand elle existe déjà : la mesure faite ici
+      // d'abord, puis la matrice du Wochenplan si elle est RELEVÉE (une
+      // distance devinée n'a pas le droit de décider, `rankfaehig`), puis la
+      // route que Kraftstoff a calculée pour une demande de cet homme vers ce
+      // chantier. Sinon rien : le bouton « Entfernung berechnen » reste.
+      const ausMatrix = distanzMatrix && start && adr
+        ? planungsDistanz(distanzMatrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adr }) : null;
+      const ausAnfrage = tankAnfragen ? kmEinfachAusAnfragen({ anfragen: tankAnfragen,
+        maId: (ma && ma.id) || "", maName: e.name, baustelle: e.baustelle }) : null;
+      const routeKm = mess ? mess.km
+        : (ausMatrix && ausMatrix.rankfaehig && ausMatrix.km != null ? ausMatrix.km : ausAnfrage);
       const verlauf = tankAnfragen
         ? tankProTagAusVerlauf({ anfragen: tankAnfragen, weeks, maId: (ma && ma.id) || "",
           maName: e.name, baustelle: e.baustelle })
@@ -189,7 +220,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
       return {
         mitarbeiterId: (ma && ma.id) || "", mitarbeiterName: e.name,
         baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
-        routeKm: mess ? mess.km : null, routeMinuten: null,
+        routeKm, routeMinuten: null,
         plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
         vorhandeneUnterkunft: hat ? hat.unterkunft : null,
         freiePlaetze: freie, heute,
@@ -200,7 +231,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         _start: start, _ziel: adr,
       };
     });
-  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten]);
+  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix]);
 
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */
@@ -248,7 +279,11 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
-          baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)} />}
+          baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
+          /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
+             dire « près de », le Tank engagé et le plan pour le bilan. */
+          baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks}
+          kraftstoffWerte={kraftstoffWerte} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}
           vertraege={vertraege} zahlungen={zahlungen} regeln={regeln} baustellen={baustellen}

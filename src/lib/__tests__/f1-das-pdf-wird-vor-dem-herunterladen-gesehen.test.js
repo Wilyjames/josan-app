@@ -185,3 +185,50 @@ describe("CHAÎNE · Wortlaut 258 — la pièce du vrai moteur, lue par pdf.js, 
     expect(a.data === b.data, "jsPDF date sa pièce à la seconde").toBe(false);
   });
 });
+
+// ============================================================
+//  30.09.2026 · W5 — LA PART DES HÔTES, CELLE QUE L'EN-TÊTE ANNONÇAIT.
+//
+//  Un geste livré et jamais passé n'existe pas : c'est le défaut nommé
+//  « le déclencheur manquant » (une règle juste que rien n'appelle) et celui
+//  du bouton de la Kontrolle, qui « ouvrait une question dont la réponse ne
+//  partait nulle part ». Les deux hôtes qui montent `DokumentAnsicht` sont
+//  donc mesurés PAR LEUR SOURCE : on ne peut pas monter cinq écrans de la
+//  phase C dans jsdom pour une prop, mais on peut exiger qu'elle y soit.
+//
+//  ET ON MESURE LA PIÈCE, PAS SEULEMENT LE FIL : le geste de l'hôte doit
+//  passer par le MÊME `pdfErzeugen` que le téléchargement — sinon « le PDF vu
+//  = le PDF téléchargé » serait faux dès la seconde suivante (le cas
+//  ci-dessus le prouve : jsPDF date chaque tirage).
+// ============================================================
+describe("HÔTES · Wortlaut 258 — le geste est CÂBLÉ, et il fabrique la même pièce", () => {
+  const lire = async (rel) => {
+    const { readFileSync } = await import("node:fs");
+    const { fileURLToPath } = await import("node:url");
+    const { dirname, join } = await import("node:path");
+    return readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "..", ...rel.split("/")), "utf8");
+  };
+
+  it("PhaseCSchirme porte `ansehenGeste`, et il passe par `pdfErzeugen` comme le téléchargement", async () => {
+    const src = await lire("modules/phasec/PhaseCSchirme.jsx");
+    expect(src).toMatch(/const ansehenGeste = async \(id\) => \{/);
+    expect(src).toMatch(/const \{ plan, datei \} = await pdfErzeugen\(dok, gab\);\s*\n\s*return \{ \.\.\.\(await pdfAnsehen\(datei\)\), plan \};/);
+    // Le refus nommé du contrat, mot pour mot celui du téléchargement.
+    expect(src).toContain('if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };');
+  });
+
+  it("les DEUX hôtes qui montent DokumentAnsicht passent `onAnsehen` — aucun ne l'oublie", async () => {
+    const phasec = await lire("modules/phasec/PhaseCSchirme.jsx");
+    // ① la branche DOKUMENT, ② la Kontrolle (par sa prop, qu'elle relaie).
+    const posen = phasec.match(/onAnsehen=\{ansehenGeste\}/g) || [];
+    expect(posen.length, "chaque hôte de DokumentAnsicht a son fil").toBe(2);
+    const kvb = await lire("modules/projekte/components/KontrolleVorbereiten.jsx");
+    expect(kvb, "la Kontrolle reçoit la prop").toMatch(/^\s*onAnsehen,\s*$/m);
+    expect(kvb, "et elle la RELAIE à DokumentAnsicht").toMatch(/onAnsehen=\{onAnsehen\}/);
+  });
+
+  it("TÉMOIN NÉGATIF — une prop inventée n'est trouvée nulle part", async () => {
+    const phasec = await lire("modules/phasec/PhaseCSchirme.jsx");
+    expect(phasec).not.toMatch(/onDieseGesteGibtEsNicht=/);
+  });
+});

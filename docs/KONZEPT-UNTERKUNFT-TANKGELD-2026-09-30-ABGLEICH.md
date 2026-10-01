@@ -123,9 +123,25 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 | Kraftstoff consulte la même décision | ajout nécessaire | KraftstoffLeitstand | V1 |
 | Sans ressaisie, sans second calcul carburant | déjà couvert | betragVorschlag unique, betragDerAnfrage unique | conservé : tankgeld.js lit les montants, il ne recalcule aucun carburant |
 
-## Ce qui reste à décider par Wilfrid ou JOSAN
+## Décisions
 
-1. Les seuils : 150 € et deux jours pour l'alerte, 400 € pour l'urgence, cinq jours d'affilée pour le repos. Ils sont tirés des exemples de la Chefin et marqués comme propositions.
-2. Bloquer ou non la publication du planning tant qu'un dossier signalé n'a pas de décision (§7).
-3. L'accès partenaire Booking ou Airbnb pour des offres dans l'app (§4).
-4. La règle de trajet par défaut (Tankgeld ou indemnité kilométrique) : sans elle l'Entscheidung écrit toujours « Regel fehlt » pour le calcul par distance ; le calcul par demandes réelles de V1 n'en dépend pas.
+Tranché le 30.09 au soir par Wilfrid, selon la proposition (Wortlaut 273) :
+
+1. Les seuils sont confirmés : alerte dès 150 € sur au moins deux jours, urgence dès 400 € dans la semaine, repos dès cinq jours d'affilée. Ils ne portent plus la marque « Vorschlag » (tankgeld.js, tankParameterMarken) ; JOSAN peut les changer par les paramètres.
+2. La publication du planning n'est pas bloquée par un dossier signalé. Le planning prévient ; le contrôle obligatoire reste à la Freigabe, là où l'argent part.
+3. La règle de trajet est le Tankgeld, avec les valeurs de Kraftstoff : consommation des réglages Fuhrpark, sinon des Stammdaten, prix du litre des Stammdaten (entscheidung.js, regelMitKraftstoff ; UnterkunftBereich lit useVerbrauchEinstellungen ; App.jsx passe les Stammdaten). Une règle dite dans les paramètres garde la priorité ; un prix du litre absent reste « Regel fehlt ».
+4. Aucun plafond fixe par nuit : la limite de chaque dossier est son prix de bascule (entscheidung.js, wirtschaftlichkeitsGrenze). Au-dessus, l'Unterkunft reste possible avec un motif obligatoire, que la porte garde (ueberGrenze, grenzeProNacht, notiz).
+
+Reste ouvert : l'accès partenaire Booking ou Airbnb pour des offres dans l'app (§4).
+
+Tranché le 30.09 au soir (Wortlaut 272) : le temps de trajet n'est pas payé comme temps de travail. La comparaison ne compte aucun coût de salaire pour les heures de volant ; ces heures restent une raison de repos, affichée à part dans la « Fahrbelastung ».
+
+## 10. Ajouts du 30 septembre au soir (Wortlaut 271), exécutés
+
+| Élément | Classement | Point d'intégration | Construit |
+|---|---|---|---|
+| Logements déjà utilisés proposés en premier (même Baustelle, puis même lieu, puis même région) | ajout nécessaire | src/modules/unterkunft/erfahrung.js bekannteUnterkuenfte ; Entscheidung, au-dessus de l'offre | oui : nom, source, lien, dernier prix par nuit, nombre de séjours, date du dernier ; « Übernehmen » remplit l'offre et laisse la date de vérification vide |
+| Dire à la fin du séjour si on reprendrait le logement | ajout nécessaire | repository.js rueckblickSetzen, après « Aufenthalt beendet » | oui : « nicht wieder » exige un motif et retire le logement de la mémoire |
+| La décision garde sa prévision | ajout nécessaire | repository.js (champ prognose), erfahrung.js prognoseAusDossier | oui : route tous les jours, Unterkunft avec aller et retour, écart, source (Tank réel ou règle) |
+| Comparer au Tank réellement payé et au coût réel | ajout nécessaire | erfahrung.js istBilanz, missionTank | oui : par dossier après le séjour ; coût réel saisi au retour, sinon coût de l'offre, et c'est dit |
+| Bilan d'ensemble pour ajuster les seuils | ajout nécessaire | erfahrung.js bilanzGesamt, en tête de l'Entscheidung | oui : l'écart s'affiche, aucun seuil ne change de lui-même |

@@ -46,7 +46,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
   GENEHMIGT_STATUS } from "../kraftstoff/logic.js";
-import { tageInFolge, naechteRechnen, istNachtschicht, PARAMETER_MARKE } from "./entscheidung.js";
+import { tageInFolge, naechteRechnen, istNachtschicht, fahrtKosten } from "./entscheidung.js";
 
 /** Les seuils, tirés des exemples de la Chefin (Wortlaut 269) :
  *  « 2 jours 150 € » est déjà un cas qui doit attirer l'attention ; « 400 ou
@@ -84,18 +84,27 @@ export function tankParameter(regeln) {
   return out;
 }
 
-/** Chaque seuil avec sa marque : « Vorschlag » tant que JOSAN n'a pas
- *  confirmé les règles (même confirmation que la clause 224). */
+/** Chaque seuil avec sa marque (clause 273 : tranchés par Wilfrid ; une
+ *  confirmation de JOSAN par les paramètres se dit par-dessus). */
 export function tankParameterMarken(regeln) {
   const P = tankParameter(regeln);
   const wann = clean(regeln && regeln.bestaetigtAm);
   const wer = clean(regeln && regeln.bestaetigtVon);
+  // WORTLAUT 273 : Wilfrid a tranché ces quatre seuils le 30.09 (« tu
+  // tranches selon ton Vorschlag »). Ils ne sont plus une proposition ; une
+  // confirmation de JOSAN plus récente, posée par les paramètres, se dit
+  // par-dessus. La marque « Vorschlag » reste celle des seuils de la clause
+  // 224, qui ne sont pas tranchés ici.
+  const E = TANK_SCHWELLEN_ENTSCHIEDEN;
   return TANK_PRUEFUNG_FELDER.map((feld) => ({
     feld, wert: P[feld],
-    marke: wann ? "bestaetigt" : "vorschlag",
-    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}` : PARAMETER_MARKE,
+    marke: "bestaetigt",
+    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}`
+      : `Entschieden von ${E.von} am ${E.am} (Wortlaut ${E.klausel})`,
   }));
 }
+
+export const TANK_SCHWELLEN_ENTSCHIEDEN = Object.freeze({ am: "30.09.2026", von: "Wilfrid", klausel: 273 });
 
 // ------------------------------------------------------------
 //  ① LES FAITS : le jour d'une demande, la Baustelle, l'homme.
@@ -291,6 +300,54 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
     gruende, vergleich };
 }
 
+/** La distance aller qu'une demande de Tank a déjà fait calculer pour cet
+ *  homme vers cette Baustelle (`kmEinfach`, calculée par la route au dépôt).
+ *  La plus récente fait foi. Aucune : `null`. Le domicile ne sort pas d'ici,
+ *  seulement un nombre de kilomètres. */
+export function kmEinfachAusAnfragen({ anfragen = [], maId = "", maName = "", baustelle = "" } = {}) {
+  const bs = clean(baustelle).toLowerCase();
+  const mit = (anfragen || [])
+    .filter((a) => zaehlt(a) && derselbe(a, maId, maName) && bs && tankBaustelle(a).toLowerCase() === bs
+      && a.kmEinfach != null && Number(a.kmEinfach) > 0)
+    .sort((x, y) => clean(y.createdAt).localeCompare(clean(x.createdAt)));
+  return mit.length ? rund2(Number(mit[0].kmEinfach)) : null;
+}
+
+/** REVUE DU 30.09 — « Avant de faire le Plan, on doit regarder : celui-ci
+ *  habite où ? La Baustelle est où ? … Ça va représenter telle ou telle
+ *  somme. » Le signal Coût ne parlait qu'avec un historique de Tank : un
+ *  homme envoyé pour la première fois sur un chantier lointain passait sans
+ *  un mot. Le coût d'UN jour de route se tire donc, dans cet ordre :
+ *   1. des demandes de Tank passées sur cette ligne (le fait) ;
+ *   2. sinon de la distance mesurée × la règle de trajet (clause 273 ②).
+ *  Sans l'un ni l'autre, `null` : on ne devine pas. La source est rendue. */
+export function tagesKosten({ verlaufProTag = null, kmEinfach = null, regeln = null } = {}) {
+  if (verlaufProTag != null && Number(verlaufProTag) > 0)
+    return { proTag: rund2(Number(verlaufProTag)), quelle: "tank" };
+  const f = fahrtKosten({ distanzKm: kmEinfach, fahrten: 1, regeln });
+  if (f.betrag != null && f.betrag > 0) return { proTag: f.betrag, quelle: "regel", formel: f.formel };
+  return { proTag: null, quelle: null };
+}
+
+/** LE REPÈRE DU WOCHENPLAN (clause 273 ③ : « le planning prévient » ;
+ *  concept §9 : « Le Wochenplan affiche un indicateur simple »). Pour un
+ *  homme, une Baustelle et un jour du plan : le bloc de jours d'affilée qui
+ *  contient ce jour, et le même `planSignal` que l'onglet Entscheidung. Il
+ *  ne bloque rien ; il dit pourquoi regarder. */
+export function wochenplanSignal({ weeks = [], anfragen = [], maId = "", maName = "", baustelle = "",
+  tagIso = "", kmEinfach = null, regeln = null, unterkunftVorhanden = null } = {}) {
+  const plan = planTageAufBaustelle({ weeks, maName, baustelle });
+  const folge = tageInFolge(plan.tage);
+  const bloc = folge.bloecke.find((b) => b.von <= tagIso && tagIso <= b.bis) || null;
+  if (!bloc) return { aktiv: false, stufe: "keine", gruende: [], familien: [] };
+  const tage = plan.tage.filter((t) => t >= bloc.von && t <= bloc.bis).length;
+  const verlauf = tankProTagAusVerlauf({ anfragen, weeks, maId, maName, baustelle });
+  const kosten = tagesKosten({ verlaufProTag: verlauf.proTag, kmEinfach, regeln });
+  const s = planSignal({ proTag: kosten.proTag, planTage: tage, nachtSchicht: plan.nacht === true,
+    unterkunftVorhanden, regeln });
+  return { ...s, tage, von: bloc.von, bis: bloc.bis, kostenQuelle: kosten.quelle };
+}
+
 // ------------------------------------------------------------
 //  ④ LA PRÜFUNG ENTIÈRE, pour UNE demande de Tank.
 // ------------------------------------------------------------
@@ -357,7 +414,13 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
 
   const vorhanden = unterkunftVorhanden
     ? clean(unterkunftVorhanden.name || unterkunftVorhanden.id) || "Unterkunft" : null;
-  const widerspruch = !!vorhanden && tank.tage >= P.tankAufmerksamkeitAbTagen;
+  // REVUE DU 30.09 (« update et corrige ») : un homme logé fait des TRAJETS
+  // LOCAUX, Unterkunft ↔ Baustelle, et le concept les prévoit (§7 « Lokale
+  // Fahrten »). Deux petites demandes ne sont donc pas une contradiction ;
+  // le Tank d'un aller-retour quotidien vers le domicile, si : on exige aussi
+  // le seuil en euros de la clause 273.
+  const widerspruch = !!vorhanden && tank.tage >= P.tankAufmerksamkeitAbTagen
+    && tank.summe >= P.tankAufmerksamkeitAbEuro;
   if (widerspruch)
     gruende.unshift(`Unterkunft vorhanden (${vorhanden}), trotzdem Tank für ${tank.tage} Tage: nur Hin und Zurück wären nötig`);
 

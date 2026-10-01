@@ -27,6 +27,7 @@ import {
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, forecast, nachtragErkennen } from "../nachtrag.js";
 import { rechteDienst } from "../../../lib/dienste.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // n°123 : la boîte de la maison — jamais `window.confirm`, invisible en
 // WebView native et incapable de dire ce qu'on perd.
 import { frage } from "../../../lib/frage.js";
@@ -132,9 +133,17 @@ function MetaZahl({ label, wert, titel }) {
   );
 }
 
-export default function ProjekteBereich({ data, drole, toast }) {
+export default function ProjekteBereich({ data, drole, akteur: akteurName, toast }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
-  const akteur = drole === "master" ? "Administrator" : drole === "chefin" ? "Geschäftsführung" : "Projektmanager";
+  // 01.10.2026 · QUI DÉCIDE A UN NOM (Wortlaut 260, n°159).
+  //  Cette ligne déduisait l'acteur du PROFIL : « Administrator »,
+  //  « Geschäftsführung », sinon « Projektmanager ». Un Nachtrag saisi par le
+  //  Teamleiter portait donc `erfasstVon: "Projektmanager"`, et l'écran rendait
+  //  « Genehmigt · Geschäftsführung » sur une décision d'argent. Le nom vient
+  //  de l'hôte (`unterzeichnerName`, la même source que les zones de signature
+  //  de la Phase C), la session est le repli, et `null` vaut mieux qu'un rôle :
+  //  `akteurPerson` refuse tout libellé de profil.
+  const akteur = akteurPerson(akteurName) || akteurPerson(verlaufAkteur()) || null;
   // §14.2 — deux droits distincts, tous deux dans la matrice : faire
   // avancer un dossier, et TRANCHER (§9.3 : seule la Geschaeftsfuehrung).
   const darfSchreiben = rechteDienst.darf("nachtrag", drole);
@@ -1056,7 +1065,11 @@ export default function ProjekteBereich({ data, drole, toast }) {
                     .find((v) => (v.nach === "abgelehnt" || v.nach === "genehmigt") && String(v.notiz || "").trim());
                   return d ? (
                     <div className="fns">⚖ {tt(d.nach === "abgelehnt" ? "Abgelehnt" : "Genehmigt")}
-                      {d.akteur ? ` · ${d.akteur}` : ""} — {d.notiz}</div>
+                      {/* Les dossiers d'avant le 01.10 portent un libellé de
+                          profil dans ce champ : il ne se rend pas comme un nom.
+                          Le vrai auteur de ces mouvements est au Verlauf, qui
+                          l'a toujours écrit par `akteurPerson`. */}
+                      {akteurPerson(d.akteur) ? ` · ${akteurPerson(d.akteur)}` : ""} — {d.notiz}</div>
                   ) : null;
                 })()}
               </div>);

@@ -56,7 +56,11 @@ describe("PLAN · A13 — la trace de ce qui est retire", () => {
     // historiques sans `maId`. Le banc epinglait la forme d'AVANT ; il
     // epingle la forme d'APRES, et la regle qu'il protege — le geste PREVIENT
     // la personne confirmee — n'a pas bouge d'un mot.
-    const m = corps("const meldeEntfernt=(bi,pi,d,altName,altId)=>{", "// U0.2 — `planbarGrund`");
+    // 30.09.2026 · W1 (clause 241 ①) — la signature gagne un SIXIEME argument,
+    // `grund` : le retrait d'un destinataire porte desormais son motif (« ab-
+    // gerechnet als geändert »). Le banc epingle la forme d'APRES ; la regle
+    // qu'il protege — le geste PREVIENT la personne confirmee — n'a pas bouge.
+    const m = corps("const meldeEntfernt=(bi,pi,d,altName,altId,grund)=>{", "// U0.2 — `planbarGrund`");
     expect(m).toContain('aktion:"aus_schicht_entfernt"');
     expect(m).toContain("folgen:imp.folgen");
   });
@@ -136,7 +140,15 @@ describe("PLAN · A6 — la pose repetee et le registre qui ne s'efface jamais",
     expect(del, "la corbeille ne rend pas la clef").toContain("zuweisNotifFreigeben(bi,pi,d,altName)");
     // …et elle ne se rend PAS tant que le nom tient une autre ligne du Kasten
     const frei = corps("const zuweisNotifFreigeben=(bi,pi,d,altName)=>{", "const setP=(bi,pi,d,f,v)=>{");
-    expect(frei).toContain("pers.some((r,j)=>j!==pi");
+    // 30.09.2026 · W1 (clause 241 ①) — la comparaison s'est DURCIE, elle ne
+    // s'est pas relâchée : la ligne voisine se juge maintenant sur sa PERSONNE
+    // EFFECTIVE (`effektiveZelle` : abgerechnet, repli gemeldet) et sur son
+    // identifiant, plus sur sa seule colonne « gemeldet als ». La règle
+    // gardée est la même — la clef ne se rend pas tant que le nom tient une
+    // autre ligne du Kasten ce jour-là — et elle couvre un cas de plus.
+    expect(frei, "la boucle sur les autres lignes du Kasten").toMatch(/pers\.some\(\(r,\s*j\)=>\{?if\(j===pi\)return false;|pers\.some\(\(r,j\)=>j!==pi/);
+    expect(frei, "et elle juge la personne EFFECTIVE, pas la colonne gemeldet")
+      .toContain("effektiveZelle(r?.perDay?.[d])");
   });
 
   it("REPARE — reposer un nom rend sa clef de retrait : un deuxieme retrait parle", () => {
