@@ -1,0 +1,233 @@
+// ============================================================
+//  L3 · 30.09.2026 — LA CLÔTURE DOCUMENTAIRE D'UNE KALENDERWOCHE.
+//  (Wortlaut 266 ; concept §7, dernier paragraphe.)
+//
+//  « La clôture documentaire d'une KW devient une décision traçable : toutes
+//  les attentes confirmées sont couvertes par des versions acceptées, ou les
+//  exceptions sont explicitement motivées. Une semaine close avec exceptions
+//  le dit. Une pièce tardive, une réaffectation ou une correction ouvre une
+//  demande de réexamen ; elle n'efface pas la décision de clôture précédente.
+//  Cette clôture ne vaut ni autorisation de facturer ni clôture comptable. »
+//
+//  ============================================================
+//  AUCUN AUTOMATISME. Cette porte ne se déclenche jamais toute seule : un
+//  humain ferme, un humain rouvre, et les deux disent pourquoi. Le calcul de
+//  ce qui reste ouvert vit dans la lecture pure (`postfach.js#deckung` et
+//  `kwSchliessbar`) ; la porte ne le refait pas, elle le reçoit MESURÉ et
+//  refuse quand il ne l'est pas — une semaine close sur une couverture non
+//  mesurée serait la neuvième forme du faux vert.
+//
+//  ============================================================
+//  POURQUOI UNE CLÉ NEUVE, ET LES TROIS OBLIGATIONS QUI VONT AVEC. Les
+//  magasins existants ont été lus avant d'en ouvrir un : `state:dokumente`
+//  porte des DOCUMENTS (une clôture n'en est pas un, elle n'a ni version ni
+//  pièce), `state:abschluss` est le verrou du MOIS DE PAIE (celui qui gèle
+//  l'argent, et cette clôture-ci ne gèle rien de tel), `state:ln` est le flux
+//  classique par Schicht. Donc `state:ln_postfach`, et les trois obligations
+//  sont tenues : la clé est nommée dans `lib/backup.js` (la sauvegarde la
+//  prend), dans `modules/demo/global.js` (la sortie d'usine la vide : c'est
+//  de la SAISIE, classe `betrieb`) et par la migration
+//  `20260930120000_ln_postfach_abschluesse.sql`.
+//
+//  ============================================================
+//  CET OBJET S'APPELLE `…Repository`, ET C'EST VOULU. Les seize portes de
+//  `lib/dokument/ablage.js` sont hors du corpus du Gate Sweep parce que
+//  `dokumentAblage` n'est pas un `…Repository` — L2 l'a constaté et l'a
+//  écrit. Ce trou-là n'est pas élargi ici : les deux portes de la clôture
+//  entrent dans le balayage et s'y font juger.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { torWache } from "../../lib/torwache.js";
+import { queryClient } from "../../data/queryClient.js";
+import { refus } from "../../lib/dokument/objekt.js";
+import { profileMitAnsicht } from "../../lib/roles.js";
+import { notificationsRepository } from "../notifications/repository.js";
+
+export const LN_POSTFACH_KEY = "state:ln_postfach";
+export const LN_POSTFACH_QK = ["ln", "postfach"];
+/** Le domaine du rangement, celui du Postfach où les documents vivent. La
+ *  matrice n'est pas réécrite ici : c'est la même que `dokumentAblage`. */
+export const LN_POSTFACH_BEREICH = "dateien";
+/** La vue dont les porteurs apprennent la clôture. Écrite une fois. */
+export const LN_ANSICHT = "ln";
+
+/** `2026-KW39` — l'année ISO et la semaine ISO, dans cet ordre. Sans l'année
+ *  ISO, la KW 1 de deux années voisines se rangerait sous la même clé. */
+const KW_MUSTER = /^(\d{4})-KW(\d{2})$/;
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+const invalidate = () => {
+  try { queryClient.invalidateQueries({ queryKey: LN_POSTFACH_QK }); } catch { /* hors React */ }
+};
+
+/** Trace best-effort : un journal muet ne fait jamais échouer la décision.
+ *  Import DYNAMIQUE, comme chez `anfrageRepository` : ce sidecar est tiré par
+ *  plusieurs écrans, on ne lui ajoute pas d'arête statique vers lib/. */
+async function spure(e) {
+  try {
+    const { logEreignis } = await import("../../lib/verlauf.js");
+    await logEreignis({ domaene: "ln", ...e });
+  } catch (err) { console.warn("[ln-postfach] Verlauf", err); }
+}
+
+const melde = (n) => notificationsRepository.sende(n)
+  .catch((e) => console.warn("[ln-postfach] notification", e));
+
+/** La liste du magasin, toujours une LISTE. Un magasin jamais écrit rend une
+ *  liste VIDE, et c'est la vérité : aucune semaine n'a été close. La lecture
+ *  elle-même (`await sGet`) reste DANS chaque porte, avant son refus et avant
+ *  son écriture : c'est là que se juge un second clic, et une lecture cachée
+ *  dans une fonction voisine la rendrait invisible au balayage comme à
+ *  quelqu'un qui relit la porte. */
+const listeAus = (roh) => (roh && Array.isArray(roh.kwAbschluesse) ? roh.kwAbschluesse : []);
+const rohAus = (roh) => (roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {});
+
+/** Les exceptions RETENUES : celles qui portent une Schicht ET un motif.
+ *  Une exception sans motif n'en est pas une (concept §7). */
+function ausnahmenPruefen(ausnahmen) {
+  const liste = Array.isArray(ausnahmen) ? ausnahmen : [];
+  const ohneGrund = liste.filter((a) => !a || !txt(a.sid) || !txt(a.grund));
+  if (ohneGrund.length) return { refus: refus("ausnahme_ohne_grund", { anzahl: ohneGrund.length }) };
+  return { ausnahmen: liste.map((a) => ({ sid: txt(a.sid), grund: txt(a.grund), von: txt(a.von) || null })) };
+}
+
+const _lnPostfachRepositoryRoh = {
+  // ---------------- lecture ----------------
+  /** Toutes les clôtures, la plus récente d'abord. */
+  async list() {
+    const liste = listeAus(await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] }));
+    return liste.slice().sort((a, b) => String(b.am || "").localeCompare(String(a.am || "")));
+  },
+
+  /** La clôture d'UNE semaine, ou `null`. `null` veut dire « pas close »,
+   *  et le magasin, lui, a bien été lu. */
+  async fuerKw(kw) {
+    const k = txt(kw);
+    if (!KW_MUSTER.test(k)) return null;
+    const liste = listeAus(await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] }));
+    return liste.find((a) => a && a.kw === k && !a.wiedereroeffnetAm) || null;
+  },
+
+  // ---------------- écriture ----------------
+  /**
+   *  FERMER LA SEMAINE, DOCUMENTAIREMENT.
+   *
+   *  `offen` est le NOMBRE d'attentes confirmées qui restent découvertes, tel
+   *  que `postfach.js#deckung` l'a mesuré ; `null` veut dire « pas mesuré »,
+   *  et la porte refuse alors. `ausnahmen` sont les Schichten explicitement
+   *  exceptées, chacune avec son motif.
+   *
+   *  @rueckweg kwOeffnen — une semaine close se rouvre, avec son motif.
+   */
+  async kwSchliessen({ kw, offen = null, ausnahmen = [], von = null, grund = "" } = {}) {
+    const k = txt(kw);
+    if (!KW_MUSTER.test(k)) return { refus: refus("keine_kalenderwoche", { kw: k || null }) };
+    if (offen == null || !Number.isInteger(Number(offen))) {
+      return { refus: refus("deckung_nicht_gemessen", { kw: k }) };
+    }
+    const gepruefte = ausnahmenPruefen(ausnahmen);
+    if (gepruefte.refus) return gepruefte;
+    if (Number(offen) > 0) {
+      return { refus: refus("deckung_offen", { kw: k, offen: Number(offen) }) };
+    }
+
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = listeAus(gelesen);
+    // DEUX CLICS NE FONT PAS DEUX CLÔTURES. La semaine déjà close le dit, avec
+    // sa date et son auteur ; rien n'est réécrit, et la seconde pression ne
+    // fabrique ni une ligne de journal ni une cloche de plus.
+    const schon = liste.find((a) => a && a.kw === k && !a.wiedereroeffnetAm);
+    if (schon) return { refus: refus("woche_schon_abgeschlossen", { kw: k, am: schon.am, von: schon.von }) };
+
+    const jetzt = new Date().toISOString();
+    const eintrag = {
+      // Identifiant DÉTERMINISTE : la semaine et l'instant. La semaine seule
+      // ne suffit pas, parce qu'une semaine rouverte se referme, et les deux
+      // clôtures sont deux faits distincts que l'histoire garde.
+      id: `kwa:${k}:${jetzt}`,
+      kw: k, jahr: Number(KW_MUSTER.exec(k)[1]), woche: Number(KW_MUSTER.exec(k)[2]),
+      am: jetzt, von: txt(von) || null, grund: txt(grund) || null,
+      ausnahmen: gepruefte.ausnahmen,
+      // UNE SEMAINE CLOSE AVEC EXCEPTIONS LE DIT.
+      mitAusnahmen: gepruefte.ausnahmen.length > 0,
+      wiedereroeffnetAm: null, wiedereroeffnetVon: null, wiedereroeffnetGrund: null,
+    };
+    await sSet(LN_POSTFACH_KEY, { ...roh, kwAbschluesse: [...liste, eintrag] });
+    invalidate();
+    await spure({
+      aktion: "ln_kw_dokumentarisch_geschlossen", akteur: eintrag.von, ref: eintrag.id,
+      vorher: "offen", nachher: eintrag.mitAusnahmen ? "geschlossen mit Ausnahmen" : "geschlossen",
+      details: { kw: k, ausnahmen: gepruefte.ausnahmen.length, grund: eintrag.grund },
+    });
+    for (const drole of profileMitAnsicht(LN_ANSICHT)) {
+      melde({
+        an: "dispo:" + drole, typ: "ln_kw_geschlossen", prioritaet: "normal",
+        // id déterministe par semaine ET par profil : une seconde clôture
+        // remplace la cloche au lieu de l'empiler.
+        id: `ln-kw-abschluss:${k}:${drole}`,
+        titel: "Leistungsnachweise — Woche dokumentarisch abgeschlossen",
+        text: eintrag.mitAusnahmen
+          ? `${k}: abgeschlossen mit ${gepruefte.ausnahmen.length} genannten Ausnahme(n).`
+          : `${k}: alle bestätigten Erwartungen sind gedeckt.`,
+        ziel: { view: LN_ANSICHT },
+      });
+    }
+    return { abschluss: eintrag };
+  },
+
+  /**
+   *  ROUVRIR LA SEMAINE. « Une pièce tardive, une réaffectation ou une
+   *  correction ouvre une demande de réexamen ; elle n'efface pas la décision
+   *  de clôture précédente. » La clôture reste donc inscrite, et elle porte
+   *  la date, l'auteur et le motif de sa réouverture.
+   */
+  async kwOeffnen({ kw, grund = "", von = null } = {}) {
+    const k = txt(kw);
+    if (!KW_MUSTER.test(k)) return { refus: refus("keine_kalenderwoche", { kw: k || null }) };
+    if (!txt(grund)) return { refus: refus("ohne_genannten_mangel") };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = listeAus(gelesen);
+    // Une semaine qui n'est PAS close ne se rouvre pas, et un second clic sur
+    // la réouverture ne trouve plus rien à rouvrir : le refus le dit.
+    const offen = liste.find((a) => a && a.kw === k && !a.wiedereroeffnetAm);
+    if (!offen) return { refus: refus("woche_nicht_abgeschlossen", { kw: k }) };
+    const jetzt = new Date().toISOString();
+    const neu = liste.map((a) => (a === offen
+      ? { ...a, wiedereroeffnetAm: jetzt, wiedereroeffnetVon: txt(von) || null, wiedereroeffnetGrund: txt(grund) }
+      : a));
+    await sSet(LN_POSTFACH_KEY, { ...roh, kwAbschluesse: neu });
+    invalidate();
+    await spure({
+      aktion: "ln_kw_wieder_geoeffnet", akteur: txt(von) || null, ref: offen.id,
+      vorher: "geschlossen", nachher: "offen",
+      details: { kw: k, grund: txt(grund), abschlussAm: offen.am },
+    });
+    for (const drole of profileMitAnsicht(LN_ANSICHT)) {
+      melde({
+        an: "dispo:" + drole, typ: "ln_kw_geoeffnet", prioritaet: "wichtig",
+        id: `ln-kw-abschluss:${k}:${drole}`,
+        titel: "Leistungsnachweise — Wochenabschluss wieder geöffnet",
+        text: `${k}: ${txt(grund)}`,
+        ziel: { view: LN_ANSICHT },
+      });
+    }
+    return { abschluss: neu.find((a) => a.id === offen.id) };
+  },
+};
+
+/**
+ *  LA GARDE EST DÉCLARÉE ICI, À L'EXPORT, ET PAS DANS CHAQUE PORTE.
+ *
+ *  `seriellesRepository` l'appelle AVANT chaque geste d'écriture de ce
+ *  magasin, et un refus de droit LÈVE : c'est la forme de la maison pour un
+ *  repository, celle que l'écran lit par `schreibFehlerText`. Le domaine est
+ *  `dateien` — celui du rangement, le même que `dokumentAblage`, jamais une
+ *  seconde matrice. Les deux lectures ne passent pas par la file et n'ont
+ *  aucun droit à demander : elles ne touchent rien.
+ */
+export const lnPostfachRepository = seriellesRepository(
+  LN_POSTFACH_KEY, _lnPostfachRepositoryRoh,
+  { nurLesen: ["list", "fuerKw"], wache: torWache("dateien", { ohneWache: ["list", "fuerKw"] }) });
