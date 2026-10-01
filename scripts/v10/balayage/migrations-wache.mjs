@@ -101,11 +101,78 @@
 //     console, et c'est exactement ce que cette garde existe pour nommer.
 //
 //  Sortie : docs/AUTOPILOT/V10/MIGRATIONS-WACHE-LETZTER-LAUF.json
-//  Exit 0 = rien à signaler (ou référence née / re-posée / rattrapée avec
-//  son motif) ;
-//  exit 1 = dérive, liste trouée, accès perdu, référence illisible ou
-//  rapport non écrit — TOUT état où la garde ne garde pas est un fait à
-//  juger, jamais un saut silencieux.
+//
+// ============================================================
+//  01.10.2026 — LA DETTE DE REGISTRE N'EST PLUS UN ROUGE, ET LE ROUGE
+//  REDEVIENT AUDIBLE (mission B2).
+//
+//  CE QUI A ÉTÉ MESURÉ CE JOUR-LÀ, dans les deux mondes, en lecture seule :
+//  36 migrations POSÉES HORS REGISTRE en production, 10 au staging, 1 PARTIELLE
+//  et 4 UNBEKANNT de chaque côté, 0 JAMAIS POSÉE. La garde sortait ROUGE des
+//  deux côtés — et son rouge était presque entièrement de la DETTE, c'est-à-dire
+//  la chose que cette garde écrit elle-même, depuis le 12.09, n'être « pas un
+//  manque » et vouloir dire « sans faire peur ». Elle la rangeait pourtant dans
+//  les mêmes `gruende`, et le verdict rougissait dès que `gruende` n'était pas
+//  vide : elle criait au loup, à chaque tour, pour ce qu'elle appelait elle-même
+//  « pas un loup ».
+//
+//  CE QUE ÇA A COÛTÉ, ET C'EST LA RAISON DE CE CHANGEMENT. Sous ces trente-six
+//  lignes dormait la SEULE vraie trouvaille : 20260925090000 (la chaîne push)
+//  est à 2 objets sur 19 dans les deux mondes — et les deux présents sont deux
+//  fonctions d'avant qu'elle ne fait que remplacer. La garde le disait depuis le
+//  25.09. Personne ne l'a lu pendant six jours, parce que la ligne vraie était
+//  la quatrième d'un rouge quotidien. Un rouge qui tombe quarante-huit fois par
+//  jour pour une chose connue n'est pas une garde : c'est un bruit, et la vraie
+//  alerte s'y noie. Un faux rouge coûte aussi cher qu'un faux vert — c'était
+//  déjà écrit plus bas, le 12.09 ; il manquait d'en tirer la conséquence sur le
+//  VERDICT, pas seulement sur le mot.
+//
+//  TROIS SACS AU LIEU D'UN, et c'est tout le changement :
+//   · `gruende`  — ce qui ROUGIT, et EUX SEULS : JAMAIS POSÉE, PARTIELLE, une
+//     migration en base inconnue du dépôt, la dérive de l'empreinte, un fichier
+//     hors convention, un rapport non écrit.
+//   · `hinweise` — ce qui se COMPTE, se NOMME, entre au rapport et ne change
+//     RIEN au verdict : la dette de registre, et l'UNBEKANNT de celles dont
+//     l'effet ne se lit pas dans le catalogue système.
+//   · `unlesbar` — ce que la garde N'A PAS PU LIRE. Code 2.
+//  Rien n'est desserré : ce qui rougissait pour un manque rougit toujours, et
+//  ce qui ne rougit plus est exactement ce que cette garde déclarait bénin.
+//
+//  POURQUOI L'UNBEKANNT NE ROUGIT PAS ET NE VERDIT PAS NON PLUS. Quatre
+//  migrations n'écrivent que des LIGNES (20260925090100, 20260929001000,
+//  003000, 005000) : un contenu de ligne ne se lit pas dans le catalogue
+//  système. Les compter vertes serait affirmer une mesure jamais faite ; les
+//  compter rouges serait un rouge permanent que rien ne peut éteindre. Elles se
+//  DISENT donc, sous un titre qui ne ment pas (« CE QUE CETTE GARDE NE SAIT
+//  PAS »), et la ligne reste là tant que personne ne les mesure autrement.
+//
+//  CE QUI N'EST PAS INSCRIT, ET C'EST UNE DÉCISION. Les 36 et les 10 ne sont
+//  PAS rattrapées à la main dans `supabase_migrations.schema_migrations`
+//  (décision 7 du 01.10). Une ligne de ce registre se lit « la chaîne
+//  officielle a posé ceci » : l'écrire à la main effacerait la seule chose qui
+//  distingue encore une migration posée par la chaîne d'une migration posée à
+//  la main. La dette reste visible, datée et bornée — c'est son intérêt. Ce qui
+//  est réparé, c'est la CAUSE : `migration-anwenden.mjs` inscrit désormais ce
+//  qu'il vient d'appliquer, donc la dette ne grossit plus.
+//
+//  LES TROIS CODES DE SORTIE, comme `schema-vergleich.mjs` (01.10) :
+//   0 = rien à signaler (ou référence née / re-posée / rattrapée avec son
+//       motif), les `hinweise` éventuels étant dits et non tus ;
+//   1 = un vrai manque : liste trouée, PARTIELLE, migration inconnue du dépôt,
+//       dérive de l'empreinte, fichier hors convention, rapport non écrit ;
+//   2 = LA GARDE N'A PAS PU LIRE : jeton absent, monde injoignable, monde
+//       inconnu, référence illisible, fichier de migration illisible.
+//  Le 2 ne se lit JAMAIS comme un 0 : ne pas savoir n'est pas être d'accord.
+//  Et il ne se lit plus comme un 1 : ne pas savoir n'est pas diverger — une
+//  chaîne qui traite les deux de la même façon apprend à ignorer les deux.
+//  Quand la garde SAIT un manque ET n'a pas pu tout lire, le 1 l'emporte : une
+//  divergence nommée se répare, une ignorance s'enquête.
+//
+//  CE QUE CETTE GARDE NE FAIT TOUJOURS PAS, et elle le DIT à chaque tour : elle
+//  compare le dépôt à UN monde. Les deux REGISTRES entre eux se comparent par
+//  `--register-vergleich` (lecture seule, les deux mondes). Mesuré le 01.10 :
+//  vingt-six versions sont au registre du staging et pas à celui de la
+//  production, zéro dans l'autre sens. Personne ne le voyait.
 // ============================================================
 import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -268,9 +335,21 @@ export function wirkungStand(wirkungen, base) {
   return { stand: "TEILWEISE", attendus, grund: `${da} objet(s) sur ${attendus.length} en base : application PARTIELLE, à examiner` };
 }
 
-/** Le verdict de la garde : rien / évolution légitime / dérive. */
+/** Le verdict de la garde : rien / évolution légitime / dérive.
+ *
+ *  01.10.2026 — TROIS SACS AU LIEU D'UN (voir l'en-tête du fichier) :
+ *   · `gruende`  rougissent (code 1) ;
+ *   · `hinweise` se disent et ne colorent rien (dette de registre, UNBEKANNT) ;
+ *   · `unlesbar` est ce que la garde n'a pas pu lire (code 2).
+ *  `zahlen` porte les quatre nombres du tableau, pour que le rapport les ait
+ *  sans les re-extraire d'une phrase — un compte lu dans une chaîne de
+ *  caractères est un compte qu'un mot de plus casse.
+ */
 export function wacheVerdikt({ referenz, listen, abdruck, depotListe, staende = null }) {
   const gruende = [];
+  const hinweise = [];
+  const unlesbar = [];
+  const zahlen = { schulden: 0, teilweise: 0, unbekannt: 0, nie_gesetzt: 0, fremd: 0, unlesbar: 0 };
   if (listen.fehltInBasis.length) {
     // 12.09.2026 : « absente du registre » n'est pas « absente de la base ».
     // Quand l'effet a ete mesure, il tranche ; sinon on garde l'ancien mot,
@@ -279,25 +358,45 @@ export function wacheVerdikt({ referenz, listen, abdruck, depotListe, staende = 
     const jamais = staende ? par("NIE_GESETZT") : listen.fehltInBasis;
     const partielles = par("TEILWEISE");
     const horsRegistre = par("AUSSERHALB_REGISTER");
-    const inconnues = par("UNBEKANNT");
+    // 01.10.2026 — UN FICHIER QU'ON N'A PAS PU LIRE N'EST PAS UN FICHIER MUET.
+    // Les deux rendaient UNBEKANNT et se confondaient : « cette migration
+    // n'écrit que des lignes » et « je n'ai pas réussi à ouvrir son fichier »
+    // ne se répondent pas de la même façon. Le second est un code 2.
+    const inconnues = par("UNBEKANNT").filter((v) => !(staende && staende[v] && staende[v].unlesbar));
+    const illisibles = staende
+      ? listen.fehltInBasis.filter((v) => staende[v] && staende[v].unlesbar)
+      : [];
+    zahlen.nie_gesetzt = jamais.length;
+    zahlen.teilweise = partielles.length;
+    zahlen.schulden = horsRegistre.length;
+    zahlen.unbekannt = inconnues.length;
+    zahlen.unlesbar = illisibles.length;
     if (jamais.length) gruende.push(`${jamais.length} migration(s) du depot JAMAIS posee(s) en base (mesure par leurs objets) : ${jamais.join(", ")}`);
     if (partielles.length) gruende.push(`${partielles.length} migration(s) PARTIELLEMENT posee(s) : ${partielles.join(", ")}`);
-    if (inconnues.length) gruende.push(`${inconnues.length} migration(s) absente(s) du registre dont l'effet ne se lit pas (ni fonction, ni table, ni RLS) : ${inconnues.join(", ")}`);
-    if (horsRegistre.length) gruende.push(`DETTE DE REGISTRE (pas un manque) : ${horsRegistre.length} migration(s) POSEE(S) HORS REGISTRE, leurs objets repondent en base : ${horsRegistre.join(", ")}`);
+    if (illisibles.length)
+      unlesbar.push(`${illisibles.length} migration(s) absente(s) du registre dont le FICHIER n'a pas pu etre lu : ${illisibles.map((v) => `${v} (${(staende[v] && staende[v].grund) || "sans motif"})`).join(", ")}`);
+    if (inconnues.length)
+      hinweise.push(`CE QUE CETTE GARDE NE SAIT PAS : ${inconnues.length} migration(s) absente(s) du registre dont l'effet ne se lit pas dans le catalogue systeme (elles n'ecrivent que des lignes) : ${inconnues.join(", ")} — ni vertes ni rouges, a mesurer autrement`);
+    if (horsRegistre.length)
+      hinweise.push(`DETTE DE REGISTRE (pas un manque, ne rougit pas) : ${horsRegistre.length} migration(s) POSEE(S) HORS REGISTRE, leurs objets repondent en base : ${horsRegistre.join(", ")}`);
   }
-  if (listen.fremdInBasis.length)
+  if (listen.fremdInBasis.length) {
+    zahlen.fremd = listen.fremdInBasis.length;
     gruende.push(`${listen.fremdInBasis.length} migration(s) en base INCONNUE(S) du depot : ${listen.fremdInBasis.join(", ")}`);
-  if (!referenz) return { verdikt: "REFERENZ_NEU", gruende };
+  }
+  if (!referenz) return { verdikt: "REFERENZ_NEU", gruende, hinweise, unlesbar, zahlen };
   // 03.09.2026 — une référence tronquée (écriture coupée, champ renommé) faisait
   // exploser `referenz.migrationen.includes` en TypeError : la garde mourait sur
   // une pile au lieu de rendre un verdict. Une référence illisible RENAÎT, et le
   // dit — sortie rouge, pour que personne ne prenne cette re-pose pour un vert.
   if (typeof referenz.abdruck !== "string" || !Array.isArray(referenz.migrationen)) {
-    gruende.push("la reference versionnee est ILLISIBLE (abdruck ou migrationen manquant) : elle renait, ce tour ne garde rien");
-    return { verdikt: "REFERENZ_NEU", gruende };
+    // 01.10.2026 — une reference illisible est un DEFAUT DE LECTURE, pas une
+    // derive : code 2. Elle renait quand meme, et ce tour ne garde rien.
+    unlesbar.push("la reference versionnee est ILLISIBLE (abdruck ou migrationen manquant) : elle renait, ce tour ne garde rien");
+    return { verdikt: "REFERENZ_NEU", gruende, hinweise, unlesbar, zahlen };
   }
   if (referenz.abdruck === abdruck) {
-    if (gruende.length) return { verdikt: "ROT", gruende };
+    if (gruende.length) return { verdikt: "ROT", gruende, hinweise, unlesbar, zahlen };
     // 03.09.2026 — MESURÉ SUR LA MIGRATION DE CETTE NUIT. 20260903031700
     // (rolle_aus_drole, les trois profils perdus) a été appliquée en
     // production à 04h : elle ne touche ni GRANT, ni RLS, ni policy, ni droit
@@ -314,15 +413,45 @@ export function wacheVerdikt({ referenz, listen, abdruck, depotListe, staende = 
       return {
         verdikt: "REFERENZ_NACHTRAG",
         gruende: [`empreinte des droits INCHANGEE, mais ${nachzutragen.length} migration(s) appliquee(s) manquent a la LISTE de la reference : ${nachzutragen.join(", ")} — elle se rattrape, sinon la prochaine derive se ferait excuser par elles`],
+        hinweise, unlesbar, zahlen,
       };
-    return { verdikt: "GRUEN", gruende };
+    return { verdikt: "GRUEN", gruende, hinweise, unlesbar, zahlen };
   }
   // L'empreinte a changé. Des migrations nouvelles depuis la référence ?
   const neue = depotListe.filter((v) => !referenz.migrationen.includes(v));
   if (neue.length && !gruende.length)
-    return { verdikt: "REFERENZ_EVOLUTION", gruende: [`empreinte changee, expliquee par ${neue.length} migration(s) nouvelle(s) du depot : ${neue.join(", ")}`] };
+    return {
+      verdikt: "REFERENZ_EVOLUTION",
+      gruende: [`empreinte changee, expliquee par ${neue.length} migration(s) nouvelle(s) du depot : ${neue.join(", ")}`],
+      hinweise, unlesbar, zahlen,
+    };
   gruende.push("l'empreinte des droits a change SANS migration nouvelle du depot : DERIVE (reglage console, droit rouvert a la main ?)");
-  return { verdikt: "ROT", gruende };
+  return { verdikt: "ROT", gruende, hinweise, unlesbar, zahlen };
+}
+
+// ============================================================
+//  01.10.2026 — LES DEUX REGISTRES, COMPARÉS ENTRE EUX (livrable ④).
+//
+//  La garde compare le DÉPÔT à UN monde. Personne ne comparait les deux mondes
+//  entre eux, et c'est pourtant là que la divergence du 12.09 dormait :
+//  vingt-six versions au registre du staging, absentes de celui de la
+//  production, zéro dans l'autre sens. Un registre n'est pas une preuve de
+//  schéma (tout cet en-tête le répète) — mais deux registres qui divergent
+//  sont la preuve que les deux mondes n'ont PAS reçu la même chaîne, et ça,
+//  c'est un fait, pas une supposition.
+//
+//  CE QU'ELLE NE DIT PAS : que les schémas divergent. Pour ça,
+//  `schema-vergleich.mjs` lit les tables, les classes et `read_from`. Les deux
+//  se complètent, aucun ne remplace l'autre.
+// ============================================================
+/** Deux listes de versions, et ce qui les sépare. Pure : aucun monde, aucun réseau. */
+export function registerVergleich(aListe, bListe) {
+  const a = [...new Set(aListe.map(String))].sort();
+  const b = [...new Set(bListe.map(String))].sort();
+  const sa = new Set(a), sb = new Set(b);
+  const nurInA = a.filter((v) => !sb.has(v));
+  const nurInB = b.filter((v) => !sa.has(v));
+  return { nurInA, nurInB, gemeinsam: a.filter((v) => sb.has(v)).length, einig: !nurInA.length && !nurInB.length };
 }
 
 // ---- le monde : la base, le jeton, le dépôt ----
@@ -399,6 +528,41 @@ async function sql(jeton, ref, query) {
 
 // ---- le main ----
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  // 01.10.2026 — LES DEUX REGISTRES ENTRE EUX, et rien d'autre (livrable ④).
+  // Mode à part : il ne lit ni le dépôt, ni l'empreinte, ni la référence — donc
+  // il n'écrit RIEN, pas même le rapport du tour. Trois codes comme le reste.
+  if (process.argv.includes("--register-vergleich")) {
+    let sqlMonde, refs;
+    try {
+      ({ sql: sqlMonde, refs } = await import(new URL("./sql-mondes.mjs", import.meta.url).href));
+    } catch (e) {
+      console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`);
+      process.exit(2);
+    }
+    for (const w of ["production", "staging"]) {
+      if (!refs[w]) {
+        console.log(`GARDE MIGRATIONS: ADRESSE MANQUANTE pour « ${w} » — rien n'a ete lu. Ne pas savoir n'est pas etre d'accord.`);
+        process.exit(2);
+      }
+    }
+    const Q = "select version from supabase_migrations.schema_migrations order by version";
+    let prod, stag;
+    try {
+      [prod, stag] = await Promise.all([sqlMonde("production", Q), sqlMonde("staging", Q)]);
+    } catch (e) {
+      console.log(`GARDE MIGRATIONS: LECTURE IMPOSSIBLE d'un des deux registres — ${String(e.message || e).slice(0, 300)}`);
+      console.log("Ne pas savoir n'est pas etre d'accord : code 2.");
+      process.exit(2);
+    }
+    const rv = registerVergleich(prod.map((r) => String(r.version)), stag.map((r) => String(r.version)));
+    console.log(`REGISTRES : production ${prod.length} version(s) · staging ${stag.length} version(s) · ${rv.gemeinsam} commune(s)`);
+    if (rv.nurInA.length) console.log(`AU REGISTRE DE PRODUCTION ET PAS A CELUI DU STAGING (${rv.nurInA.length}) : ${rv.nurInA.join(", ")}`);
+    if (rv.nurInB.length) console.log(`AU REGISTRE DU STAGING ET PAS A CELUI DE LA PRODUCTION (${rv.nurInB.length}) : ${rv.nurInB.join(", ")}`);
+    console.log("Rappel : un registre dit ce qu'on lui a demande d'ecrire, pas ce que la base porte.");
+    console.log("  Le SCHEMA des deux mondes se compare par scripts/v10/balayage/schema-vergleich.mjs.");
+    console.log(rv.einig ? "LES DEUX REGISTRES PORTENT LA MEME LISTE." : "LES DEUX REGISTRES DIVERGENT.");
+    process.exit(rv.einig ? 0 : 1);
+  }
   // 03.09.2026 — la version se tirait par `replace(/_.*$/,"")`, ce qui rendait
   // le NOM ENTIER d'un fichier sans underscore et le glissait dans la
   // comparaison comme une fausse migration manquante. On prend la rune de tête
@@ -425,13 +589,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     try {
       const { refs } = await import(new URL("./sql-mondes.mjs", import.meta.url).href);
       ref = refs[ZIEL] || null;
-      if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu.`); process.exit(1); }
-    } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exit(1); }
+      // 01.10.2026 — un monde qu'on ne sait pas joindre n'est pas un monde qui
+      // a derive : code 2 (voir l'en-tete, « ne pas savoir n'est pas diverger »).
+      if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu — rien n'a ete lu.`); process.exit(2); }
+    } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exit(2); }
   }
   if (!jeton || !ref) {
     console.log(`GARDE MIGRATIONS: ACCES PERDU — ${jetonGrund || refGrund}.`);
     console.log("La garde ne garde RIEN tant que l'acces manque : c'est un fait a juger, pas un saut silencieux.");
-    process.exit(1);
+    console.log("Ne pas savoir n'est pas etre d'accord, et n'est pas diverger non plus : code 2.");
+    process.exit(2);
   }
 
   let basisListe, grants, rls, policies, funktionen, indexe, spalten, trigger, typen;
@@ -463,8 +630,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     typen = await sql(jeton, ref,
       "select typname from pg_type t join pg_namespace n on n.oid=t.typnamespace where n.nspname='public' order by 1");
   } catch (e) {
+    // 01.10.2026 — un monde injoignable est un DEFAUT DE LECTURE (code 2), pas
+    // une derive. Une chaine qui traite les deux de la meme facon apprend a
+    // ignorer les deux.
     console.log(`GARDE MIGRATIONS: la base ne repond pas — ${e.message}`);
-    process.exit(1);
+    console.log("Ne pas savoir n'est pas etre d'accord : code 2.");
+    process.exit(2);
   }
 
   const stoff = JSON.stringify({ grants, rls, policies, funktionen });
@@ -488,11 +659,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const staende = {};
   for (const v of listen.fehltInBasis) {
     const datei = dateien.find((f) => f.startsWith(v));
-    if (!datei) { staende[v] = { stand: "UNBEKANNT", grund: "aucun fichier du depot ne porte ce numero" }; continue; }
+    // 01.10.2026 — `unlesbar` distingue « je n'ai pas pu lire » (code 2) de
+    // « cette migration n'ecrit que des lignes » (un hinweis). Les deux
+    // rendaient UNBEKANNT et se taisaient de la meme voix.
+    if (!datei) { staende[v] = { stand: "UNBEKANNT", unlesbar: true, grund: "aucun fichier du depot ne porte ce numero" }; continue; }
     try {
       staende[v] = wirkungStand(wirkungenAusSql(readFileSync(join(repo, "supabase", "migrations", datei), "utf8")), base);
     } catch (e) {
-      staende[v] = { stand: "UNBEKANNT", grund: `fichier illisible : ${String(e.message).slice(0, 80)}` };
+      staende[v] = { stand: "UNBEKANNT", unlesbar: true, grund: `fichier illisible : ${String(e.message).slice(0, 80)}` };
     }
   }
   // 03.09.2026 — un JSON.parse à nu sur la référence : un fichier tronqué par
@@ -534,6 +708,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 
   const rapport = {
     joue_le: new Date().toISOString(), verdikt: v.verdikt, gruende: v.gruende,
+    // 01.10.2026 — les deux sacs qui ne rougissent pas entrent au rapport :
+    // ne pas colorer le verdict n'est pas se taire. Et `zahlen` porte les
+    // quatre nombres tels quels, pour qu'aucun lecteur n'ait a les re-extraire
+    // d'une phrase — un compte lu dans une chaine est un compte qu'un mot casse.
+    hinweise: v.hinweise, unlesbar: v.unlesbar, zahlen: v.zahlen,
+    ziel: ZIEL || "production (par .env)",
     migrationen_depot: depotListe.length, migrationen_basis: basisListe.length,
     dateien_missgestaltet: missgestaltet,
     abdruck, grants: grants.length, rls: rls.length, policies: policies.length,
@@ -552,6 +732,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     rotNachtrag = true;
     if (v.verdikt === "GRUEN") v.verdikt = "ROT";
   }
+
+  // ============================================================
+  //  01.10.2026 — CE QUI NE ROUGIT PAS SE DIT QUAND MÊME, ET UN SEUL ENDROIT
+  //  CALCULE LE CODE.
+  //
+  //  Les `hinweise` s'impriment à CHAQUE tour, vert compris : ne pas colorer le
+  //  verdict n'est pas se taire, et la dette qui disparaîtrait de l'écran
+  //  cesserait d'être « visible, datée et bornée » — c'est tout son intérêt.
+  //  Le `unlesbar` s'imprime sous un mot qui ne ressemble à aucun autre.
+  //  Et la garde DIT ce qu'elle ne fait pas : elle compare le dépôt à UN monde.
+  // ============================================================
+  const direLeReste = () => {
+    for (const h of v.hinweise) console.log("  " + h);
+    for (const u of v.unlesbar) console.log("  N'A PAS PU LIRE — " + u);
+    console.log(`  cette garde compare le DEPOT a UN SEUL monde (${ZIEL || "production, par .env"}) :`);
+    console.log("    les deux REGISTRES entre eux  → --register-vergleich (ce meme fichier) ;");
+    console.log("    les deux SCHEMAS entre eux    → scripts/v10/balayage/schema-vergleich.mjs.");
+  };
+  /** Le code de sortie, et les trois valeurs ne se confondent jamais :
+   *  1 = un vrai manque ; 2 = n'a pas pu lire ; 0 = rien a signaler.
+   *  Quand les deux sont vrais, le 1 l'emporte : une divergence nommee se
+   *  repare, une ignorance s'enquete — et taire la divergence serait pire. */
+  const austritt = (rougit) => (rougit ? 1 : (v.unlesbar.length ? 2 : 0));
 
   // 03.09.2026 — REFERENZ_NACHTRAG rejoint les deux motifs qui RE-POSENT la
   // référence : sans cette ligne, le rattrapage se serait annoncé à chaque
@@ -577,12 +780,24 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     };
     console.log(`GARDE MIGRATIONS: ${WORT[v.verdikt]} — ${depotListe.length} migrations, empreinte ${abdruck.slice(0, 12)}…`);
     for (const g of v.gruende) console.log("  " + g);
-    process.exit((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag ? 1 : 0);
+    direLeReste();
+    process.exit(austritt(Boolean((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag)));
   }
   if (v.verdikt === "ROT") {
     console.log("GARDE MIGRATIONS: ROUGE.");
     for (const g of v.gruende) console.log("  " + g);
-    process.exit(1);
+    direLeReste();
+    process.exit(austritt(true));
   }
-  console.log(`GARDE MIGRATIONS: vert — ${depotListe.length} migrations appliquees, empreinte des droits stable (${abdruck.slice(0, 12)}…).`);
+  // 01.10.2026 — un vert qui porte des hinweise n'est PAS un vert muet : il dit
+  // de quoi il ne répond pas, dans la même ligne. « Tout va bien » n'est jamais
+  // la bonne phrase quand quatre migrations n'ont pas pu être mesurées.
+  const reste = v.hinweise.length + v.unlesbar.length;
+  console.log(`GARDE MIGRATIONS: vert — ${depotListe.length} migrations, empreinte des droits stable (${abdruck.slice(0, 12)}…)`
+    + (reste ? `, et ${reste} chose(s) que ce tour ne tranche pas :` : "."));
+  direLeReste();
+  // Pas de `process.exit` ici : ce chemin n'en avait jamais, et une sortie
+  // forcee peut couper la fin de ce qui vient d'etre ecrit. `exitCode` dit la
+  // meme chose et laisse la fin arriver toute seule.
+  process.exitCode = austritt(false);
 }
