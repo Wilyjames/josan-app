@@ -82,6 +82,9 @@ import { demoData } from "../lib/demoData.js";
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
 import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js";
+// 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
+// pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
+import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
@@ -15541,13 +15544,56 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // La bascule est une DÉCISION : elle peut rendre tout un effectif non
   // planifiable en un clic. Question d'abord, porte ensuite — la porte garde
   // le droit, prévient les nouveaux bloqués et écrit au Verlauf.
+  // ------------------------------------------------------------
+  //  01.10.2026 · G5 — COMPTER AVANT DE FERMER (fenêtre 5).
+  //
+  //  La question demandait « veux-tu durcir la règle ? » sans dire COMBIEN
+  //  d'hommes cela bloque, et le compte n'arrivait qu'après, dans le toast,
+  //  quand le geste était fait. La prévision appelle la MÊME fonction que la
+  //  bascule avec le régime qu'on n'a pas encore activé : aucun calcul neuf,
+  //  donc aucune divergence possible entre ce qui est annoncé et ce qui
+  //  arrive (le banc de G5 joue les deux sur le même sol à la même heure et
+  //  exige qu'ils coïncident).
+  //
+  //  LE CHIFFRE RESTE HORS DES CHAÎNES TRADUITES. Une phrase interpolée qui
+  //  commence par un nombre (« 1 Mitarbeiter würden neu gesperrt ») ne se
+  //  retrouve dans aucun dictionnaire, et serait sortie en allemand dans les
+  //  cinq autres langues — au moment précis où quelqu'un décide de bloquer un
+  //  effectif. Le module rend donc des morceaux, et l'écran les assemble.
+  //
+  //  ET SI LA MESURE N'A PAS EU LIEU, ELLE LE DIT : un magasin non lu rend
+  //  « nicht gemessen » avec son motif, jamais un zéro rassurant.
+  // ------------------------------------------------------------
+  //  L'avancement du registre, lu une fois par changement de ses sources : il
+  //  parcourt tout l'effectif contre tout le catalogue, ce n'est pas un calcul
+  //  à refaire à chaque frappe de clavier de cet écran.
+  const registerLage=useMemo(()=>registerFortschritt({mitarbeiter:sd.mitarbeiter||[],
+    maDokumente:vwFn.maDokumente,dokumentTypen:vwFn.dokumentTypen,maFunktionen:vwFn.maFunktionen}),
+  [sd.mitarbeiter,vwFn.maDokumente,vwFn.dokumentTypen,vwFn.maFunktionen]);
+  const vorschauZeile=(s)=>{
+    if(!s)return "";
+    if(s.anzahl==null)return tt(s.text)+(s.grund?" · "+tt(s.grund):"");
+    if(!s.anzahl)return tt(s.text);
+    const stueck=[String(s.anzahl),tt(s.text)];
+    if(s.namen.length)stueck.push(s.namen.join(", "));
+    if(s.rest>0)stueck.push(`${s.rest} ${tt(VORSCHAU_SATZ.weitere)}`);
+    return stueck.join(" · ");
+  };
   const dokRegelWechseln=async(r)=>{
     if(dokumentRegel(sd)===r)return;
+    let satz=null;
+    try{
+      const S=await verwaltungRepository.uebersicht();
+      satz=vorschauSatz(regimeVorschau({mitarbeiter:sd.mitarbeiter||[],maDokumente:S.maDokumente,
+        dokumentTypen:S.dokumentTypen,maFunktionen:S.maFunktionen,einstellungen:sd,regime:r}));
+    }catch(e){console.warn("[sperrregel] Vorschau nicht gemessen",e);}
+    const zeile=vorschauZeile(satz);
     if(!await frage({titel:tt("Sperrregel für die Planung ändern?"),gefahr:r==="auch_fehlend",
       text:tt(dokumentRegelLabel(r)),
-      details:r==="auch_fehlend"
+      details:[r==="auch_fehlend"
         ?tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
         :tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt."),
+        zeile].filter(Boolean).join(" · "),
       okLabel:tt("Regel ändern")}))return;
     try{
       const res=await dokumentRegelSetzen(r,{drole,stammdaten:sd,
@@ -16245,7 +16291,21 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               ? tt("Streng: ohne hinterlegten Nachweis keine Planung. Sperrt sofort alle Mitarbeiter mit unvollständiger Akte.")
               : tt("Standard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis sperrt.")}</span></span>
         </label>))}
-      <div className="hint" style={{marginTop:6}}>{tt("Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr.")}</div></Sec>}
+      <div className="hint" style={{marginTop:6}}>{tt("Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr.")}</div>
+      {/* 01.10.2026 · G5 — L'AVANCEMENT DU REGISTRE, pour savoir QUAND la
+          bascule sera possible. Le régime strict est SIMULÉ ici et jamais
+          activé : c'est une lecture, pas un réglage. Et quand la mesure n'a pas
+          eu lieu (aucun personnel lu, aucun catalogue lu), l'écran écrit son
+          MOTIF et jamais un pourcentage : un avancement de cent pour cent sur
+          un effectif vide serait le plus flatteur et le plus faux des
+          chiffres. */}
+      {(()=>{const F=registerLage;if(!F)return null;
+        if(!F.gemessen)return <div className="hint" style={{marginTop:4}}>{tt(F.grund)}</div>;
+        return <div className="hint" style={{marginTop:4}}>
+          {tt("Vollständig")}: {F.vollstaendig} · {tt("Offen")}: {F.offen}
+          {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
+          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
+        </div>;})()}</Sec>}
     {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
         `rechteSetzen` en tête de ce composant). Treize domaines, la même
         garde que les autres règles d'exploitation. Un haken remplace la liste
