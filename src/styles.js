@@ -14345,4 +14345,64 @@ input[type=month].inp{width:calc(15ch + 44px)}
  [data-anker="checkliste.personal"] .ckl-tab td:nth-child(n+3):nth-child(-n+5)::before{content:attr(data-lbl);display:block;
   font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
 }
+
+/* == REDESIGN-311 · KONTROLLE VORBEREITEN (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/kontrolle-vorbereiten/MESURES.md) :
+   trois sections empilees, le geste « Kontrollbogen vorbereiten » etire sur
+   1 183 px, trois aides permanentes ; au telephone 2 046 px de haut, les deux
+   portees l une sous l autre en pleine largeur et cinq jours en cartes de
+   100 px empilees. Ce bloc range en cartes (Vorlagenstand et portee cote a
+   cote au bureau), borne le geste, passe les explications derriere une i et
+   met portee et jours sur deux colonnes au telephone. Ancres inchangees. */
+.phc-panel:has(>.kvb){max-width:1120px}
+.kvb>.kvb-block{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);min-width:0}
+.kvb>.kvb-block>h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.kvb>.kvb-block.kvb-dok{border:0;box-shadow:none;background:transparent;padding:0}
+/* La phrase d etat du Vorlagenstand est une ligne calme, plus une boite. */
+.kvb-block>.kvb-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .kvb-block>.kvb-hinweis{background:transparent;color:var(--tx-muted)}
+.kvb-block>.kvb-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+/* Les manques : le libelle et sa raison serres, la raison en petit. */
+.kvb-block .kvb-liste li{gap:var(--sp-1) var(--sp-2)}
+.kvb-block .kvb-liste .kvb-e-grund{font-size:var(--t-klein)}
+/* Le geste de l ecran garde sa largeur de bouton, a droite du pied. */
+.kvb>.kvb-akt{justify-content:flex-end}
+.kvb>.kvb-akt>.btn-prim{width:auto;padding:0 var(--sp-5);font-size:var(--t-text)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.kvb-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.kvb-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.kvb-info:hover::before,.kvb-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.kvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kvb-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.kvb-info:hover::after,.kvb-info:focus::after{display:block}
+.kvb-block>.kvb-info{position:absolute;top:var(--sp-1);right:var(--sp-2);margin:0}
+.kvb-block:has(>.kvb-info)>h4{padding-right:calc(var(--tap) + var(--sp-1))}
+@media (min-width:900px){
+ .kvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .kvb>*{grid-column:1/-1}
+ .kvb>[data-anker="kontrolle.konflikt"],.kvb>[data-anker="kontrolle.umfang"]{grid-column:auto}
+ /* Dans sa demi-carte, le Vorlagenstand se lit en une colonne de paires :
+    deux colonnes y coupaient chaque etiquette et chaque valeur en deux. */
+ [data-anker="kontrolle.konflikt"] .kvb-gitter{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:430px){
+ .kvb>.kvb-block{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .kvb>.kvb-block>h4{padding-left:var(--sp-1)}
+ /* Les deux portees cote a cote : c est un choix entre deux, il se lit d un
+    coup d oeil ; un libelle long passe a la ligne dans sa case. */
+ [data-anker="kontrolle.umfang"] .kvb-wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="kontrolle.umfang"] .kvb-wahl .chip-pick{white-space:normal;text-align:center;line-height:var(--lh-eng)}
+ /* Cinq jours en deux colonnes : la date et l heure tiennent dans 146 px. */
+ [data-anker="kontrolle.tage"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-anker="kontrolle.tage"] .kvb-tag small{white-space:nowrap}
+ .kvb>.kvb-akt>.btn-prim{width:100%}
+}
 `;
