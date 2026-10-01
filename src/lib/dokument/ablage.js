@@ -423,6 +423,10 @@ const _ablageRoh = {
    *  Pose un BROUILLON. Rien n'est déduit : le contenu (`felder`, `tabellen`,
    *  `zuErgaenzen`) est composé par le module qui connaît le métier — la
    *  Checkliste, la Kontrolle, le LNW — et cette porte ne fait que le ranger.
+   *
+   *  Q-B1 — LE RETOUR D'UNE CRÉATION EST L'ARCHIVAGE (décision 26) : une fiche
+   *  posée ne s'efface pas, elle se range hors de la circulation.
+   *  @rueckweg archivieren
    */
   async entwurfAnlegen({ vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
     zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null } = {}) {
@@ -457,6 +461,7 @@ const _ablageRoh = {
    *  chaînes. Elle n'appelle aucune autre méthode de cette porte, qui
    *  attendrait la file qu'elle tient déjà. C'est la porte que l'automatisme
    *  de la clause 235 appellera à la naissance d'un chantier.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
     const nein = wache("nachfuehren");
@@ -732,6 +737,12 @@ const _ablageRoh = {
    *  quatre codes de vérification inscrits comme PREUVES EXAMINÉES. Avant, la
    *  libération disait « un manager a cliqué » ; maintenant elle dit « un
    *  manager a vu CE PDF-là, et voici ce qui a été vérifié ».
+   *
+   *  Q-B1 — AUCUNE CLOCHE, ET QUI LIT. La libération est lue là où l'on
+   *  travaille le document : le Postfach du LN et l'écran du document lisent
+   *  `freigabeStand`. Mesuré le 01.10 : la Sakra-Mappe (`sakra-mappe.js`) ne
+   *  le lit PAS, elle n'est donc pas nommée ici.
+   *  @leser freigabeStand src/modules/ln/postfach.js src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
   async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
@@ -852,7 +863,13 @@ const _ablageRoh = {
    *  gabarit, on ne peut rien vérifier : des cellules nommées sont alors
    *  refusées, plutôt qu'acceptées sans contrôle.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   *  Q-B1 — LE RETOUR D'UNE DEMANDE EST LA DÉCISION QUI LA TRANCHE. Une
+   *  décision ne s'efface pas (Wortlaut 266) : la demande se ferme par
+   *  l'acceptation du manager, qui la lit comme la dernière décision de la
+   *  version (`akzeptieren`). Son lecteur est l'écran du document, qui montre
+   *  chaque demande de la version (`korrekturAnfragen`).
+   *  @rueckweg akzeptieren
+   *  @leser korrekturAnfragen src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
   async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
@@ -917,6 +934,10 @@ const _ablageRoh = {
    *  IDEMPOTENTE PAR PERSONNE ET PAR VERSION. La même personne qui rouvre dix
    *  fois le même document ne l'a pas ouvert dix fois : elle l'a ouvert. Un
    *  nouvel essai ne réécrit donc RIEN — ni la fiche, ni le journal.
+   *
+   *  Q-B1 ① — UN CONSTAT : l'écran s'est ouvert, ce fait est sorti de la
+   *  maison et n'a pas de chemin de retour ; le refuser ferait mentir la fiche.
+   *  @feststellung
    */
   async geoeffnet(id, { von = null, maId = null } = {}) {
     const liste = await lies();
@@ -963,6 +984,11 @@ const _ablageRoh = {
    *  la fenêtre du navigateur). Elle constate, et elle rattache le fait à la
    *  pièce que le magasin porte déjà (`ausgabe.dateiId`). Sans pièce rangée, le
    *  fait se note quand même : le PDF est parti, et le taire serait pire.
+   *
+   *  Q-B1 ① et ③ — UN CONSTAT, ET DEPUIS LA DÉCISION 22 UNE TRACE SEULE :
+   *  aucune marque `verteilt` n'est posée ici, rien ne se fige, et une trace
+   *  n'a pas besoin de garde.
+   *  @feststellung
    */
   async heruntergeladen(id, { von = null } = {}) {
     const liste = await lies();
@@ -1001,7 +1027,11 @@ const _ablageRoh = {
    *  donc le FAIT, et le fait est vérifié : sans une signature sur ce
    *  document, il n'y a rien à rendre, et la porte refuse en le disant.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   *  Q-B1 — LE DROIT SUIT LE FAIT, et l'instrument le lit comme tel : la
+   *  porte refuse tant que le document ne porte aucune signature
+   *  (`rueckmeldungVorbereiten`). Qui, parmi les porteurs de l'app, peut
+   *  rendre : question de droit laissée à Wilfrid (rapport B1b, offen).
+   *  @recht-folgt-tatsache unterschriften
    */
   async anManagerZurueck(id, gabarit, { von = null } = {}) {
     const liste = await lies();
@@ -1150,6 +1180,7 @@ const _ablageRoh = {
    *  habilités », et la matrice de la maison nomme ces profils par ce
    *  domaine. Le dépôt d'un fichier par un profil terrain reste ce qu'il est
    *  ailleurs : déposer n'est pas créer le document.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async papierLnAnlegen({ datei, herkunft = "", empfangAm = null, modell = null,
     zuordnung = null, grund = "", von = null } = {}) {
@@ -1211,6 +1242,12 @@ const _ablageRoh = {
    *  accepter un dossier vide serait fabriquer un fait. Quand l'appelant ne
    *  nomme pas les preuves, la porte inscrit CELLES QU'ELLE TROUVE, jamais
    *  une liste vide qui se lirait comme « rien n'a été examiné ».
+   *
+   *  Q-B1 — LE RETOUR D'UNE ACCEPTATION : la demande de correction, qui
+   *  « rouvre le contrôle, y compris après une acceptation » (Wortlaut 266).
+   *  L'acceptation reste inscrite ; la demande qui la suit la rend caduque, et
+   *  cette porte le lit en prenant la DERNIÈRE des deux décisions.
+   *  @rueckweg korrekturAnfordern
    */
   async akzeptieren(id, { von = null, beweise = null, grund = "" } = {}) {
     const nein = wache("akzeptieren");
@@ -1249,7 +1286,8 @@ const _ablageRoh = {
   },
 
 
-  /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
+  /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage) */
   async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
     const nein = wache("versionAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
@@ -1265,7 +1303,12 @@ const _ablageRoh = {
     return r;
   },
 
-  /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran. */
+  /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran.
+   *  Q-B1 — LE RETOUR D'UN ÉTAT EST LA VERSION SUIVANTE. Les transitions vont
+   *  dans un seul sens (`DOKUMENT_UEBERGAENGE`, objekt.js : « Le corriger,
+   *  c'est produire une version NEUVE reliée ») ; seuls « Entwurf » et « zu
+   *  ergänzen » se rendent l'un à l'autre par cette même porte.
+   *  @rueckweg versionAnlegen */
   async zustand(id, nach, { grund = "", von = null } = {}) {
     const nein = wache("zustand");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
@@ -1359,6 +1402,8 @@ const _ablageRoh = {
    *  dans le magasin d'octets existant (`file:<id>`) et sa fiche garde le
    *  `dateiId` : la même pièce voyage au Postfach, au Datencenter et à la
    *  cloche sans être rendue deux fois par deux moteurs.
+   *  Q-B1 ① — un constat : la pièce tirée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async exportieren(id, gabarit, { von = null } = {}) {
     const nein = wache("exportieren");
@@ -1406,6 +1451,8 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `nachfuehren` : le balayage n'énumère
    *  que les objets `…Repository`, et `dokumentAblage` n'en est pas un. Sa
    *  garde est celle de `torWache`, jugée ici à chaque appel.
+   *  Q-B1 ① — un constat : la pièce envoyée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null } = {}) {
     const nein = wache("versenden");
@@ -1517,7 +1564,8 @@ const _ablageRoh = {
    *  envoyé, figé) reste ce qu'il est, et le Verlauf porte le partage : la
    *  pièce est partie, le constat ne le taira pas.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden` et `nachfuehren`.
+   *  Q-B1 ① — un constat : la pièce partagée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async geteilt(id, { von = null } = {}) {
     const nein = wache("geteilt");
@@ -1591,8 +1639,10 @@ const _ablageRoh = {
    *  document « unterschrieben ». Le Verlauf porte chaque signature, sans le
    *  trait (le trait vit dans la fiche, jamais dans la trace).
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
-   *  `nachfuehren` : il n'énumère que les `…Repository`.
+   *  Q-B1 — LE RETOUR D'UNE SIGNATURE EST LA VERSION SUIVANTE (F4 : « après
+   *  signature, on relie une version, on ne réécrit pas »). La signature reste
+   *  sur la version qu'elle atteste ; la version neuve repart sans elle.
+   *  @rueckweg versionAnlegen
    */
   async unterschreiben(id, gabarit, {
     zone, bild, person = null, kundenName = "", einsaetze = [],
