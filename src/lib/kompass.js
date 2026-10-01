@@ -105,6 +105,9 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   nachweis_laeuft_ab: "Die Erneuerung ist dokumentiert und deckt die geplanten Schichten.",
   nk_wirksamkeit_offen: "Die Wirksamkeit der gemeldeten Korrektur ist geprüft und festgehalten.",
   nk_frist_ueberschritten: "Die Durchführung der Maßnahme ist gemeldet, oder eine neue Frist ist mit Grund vereinbart.",
+  // 01.10.2026 · K3 : une tâche acceptée ne vaut pas résolution ; la veille
+  // RECALCULÉE en est seule juge (concept Datencenter v3 §10).
+  dokument_auffaelligkeit: "Geschlossen, wenn die Neuberechnung die Auffälligkeit nicht mehr findet und die Quelle geantwortet hat.",
 });
 
 /** Le mot que le Kompass écrit quand une règle n'a pas déclaré sa condition
