@@ -72,7 +72,12 @@ import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
 import { datencenterRepository } from "../../datencenter/repository.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
 // appelés d'ici sans monter un DOM (lib/pflichten/index.js).
-import { qualifikationenFuerProbe } from "../../../lib/audit/quellen.js";
+import {
+  qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
+} from "../../../lib/audit/quellen.js";
+import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
+import { DURCH_KEY } from "../../durchfuehrung/logic.js";
+import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
@@ -194,6 +199,10 @@ export default function AkteAnsicht({
   // LES QUALIFICATIONS À LA DATE DES PRESTATIONS. `undefined` veut dire PAS
   // ENCORE LU, et la probe l'écrira « nicht bewertet » (n°450).
   const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: () => sGet(QUALIS_KEY, null) });
+  // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
+  // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
+  const durchQ = useQuery({ queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) });
+  const verlaufQ = useQuery({ queryKey: ["eventlog"], queryFn: () => sGet(EVENTLOG_KEY, null) });
   const [probe, setProbe] = useState(null);
   const [paket, setPaket] = useState(null);
   const [laeuft, setLaeuft] = useState("");
@@ -289,9 +298,33 @@ export default function AkteAnsicht({
     const q = {};
     const tage = bund && bund.ln && Array.isArray(bund.ln.tage) ? bund.ln.tage.filter((t) => !t.storniert) : null;
     if (tage) {
-      // Le plan EST lu ; le constat de la prestation, non. `festgestellt`
-      // reste donc absent de chaque Schicht, et la ligne ① le dira.
-      q.schichten = tage.map((t) => ({ sid: `${t.weekTag}|${t.bi}|${t.d}`, tag: t.dd ? t.dd.toISOString().slice(0, 10) : null }));
+      // ① LE PLAN ET LE CONSTAT SONT DEUX SOURCES. Le plan vient de
+      // `postfachDerGruppe` ; le constat vient de `state:durchfuehrung`, et
+      // c'est `feststellungenFuerProbe` qui l'agrège par jour en disant sa
+      // règle : un jour n'est constaté que lorsque plus aucun de ses Einsätze
+      // n'est « offen ».
+      const rang = tage.map((t) => ({
+        sid: `${t.weekTag}|${t.bi}|${t.d}`, weekTag: t.weekTag, bi: t.bi, d: t.d,
+        tag: t.dd ? isoDay(t.dd) : null,
+      }));
+      q.schichten = durchQ.data === undefined
+        ? rang.map((t) => ({ sid: t.sid, tag: t.tag }))
+        : feststellungenFuerProbe({
+          einsaetze: (bund && Array.isArray(bund.einsaetze)) ? bund.einsaetze : null,
+          durchfuehrung: durchQ.data, tage: rang,
+        });
+      // ② LES EINWEISUNGEN, lues sur le Zusatz de chaque jour. Un jour sans
+      // Zusatz rend un INCONNU, jamais une Einweisung manquante.
+      const einw = einweisungenFuerProbe({
+        tage: rang.map((t) => {
+          const w = (weeks || []).find((x) => x && x.tag === t.weekTag);
+          const bloc = w && Array.isArray(w.blocks) ? w.blocks[t.bi] : null;
+          const jour = bloc && Array.isArray(bloc.days) ? bloc.days[t.d] : null;
+          const z = jour ? zusatzNormalisieren(jour.z) : null;
+          return { sid: t.sid, einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined };
+        }),
+      });
+      if (einw) q.einweisungen = einw;
       q.lnDeckung = tage.map((t) => ({
         sid: `${t.weekTag}|${t.bi}|${t.d}`,
         lnId: t.lnDatei || `${t.weekTag}|${t.bi}|${t.d}`,
@@ -318,6 +351,18 @@ export default function AkteAnsicht({
     }
     if (nkQ.data !== undefined) {
       q.nichtkonformitaeten = nkFuerProbe(nkQ.data || [], { ziel: probeZiel, zeitraum: probeZeitraum });
+    }
+    // ③ L'HISTORIQUE. Les objets lus sont l'AKTE par son numéro, ses Kästen par
+    // leur clé, et les Schichten par leur sid : une entrée qui touche l'un
+    // d'eux se relit. Sans aucun identifiant, il n'y a rien à relier et la
+    // ligne le dira — ce n'est pas la même chose qu'un journal non lu.
+    if (verlaufQ.data !== undefined) {
+      const refs = [
+        nummer,
+        ...((bund && bund.kaesten) || []).map((k) => k.key),
+        ...((q.schichten || []).map((x) => x.sid)),
+      ].filter(Boolean);
+      q.verlauf = verlaufFuerProbe({ eintraege: verlaufQ.data || [], refs, zeitraum: probeZeitraum });
     }
     return q;
   };

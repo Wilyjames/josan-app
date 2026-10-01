@@ -66,7 +66,9 @@ describe("R01 · KETTE · le nom des fichiers de paie", () => {
     // `name`, et l'inclure faisait echouer la mesure sans rien mesurer.)
     const appels = SRC.split(/\n/)
       .filter((l) => l.includes("ladeCsv(") && !/function ladeCsv/.test(l));
-    expect(appels).toHaveLength(3);
+    // 01.10.2026 · décision 42 : le troisième fichier (Gesamt) est le quatrième
+    // appel, et il passe par la même porte des noms que les trois autres.
+    expect(appels).toHaveLength(4);
     expect(appels.every((l) => /ladeCsv\(datei/.test(l)
       && !/`Josan_/.test(SRC.slice(SRC.indexOf(l) - 200, SRC.indexOf(l))))).toBe(true);
   });

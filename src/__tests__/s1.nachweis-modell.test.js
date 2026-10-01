@@ -243,7 +243,9 @@ describe("② les trois manuels : la Vorlage, l'Auftragnehmer, les colonnes", ()
     expect(wozu, "l'écran ne renvoie plus à une décision à prendre").not.toMatch(/Wilfrid/);
     expect(wozu, "…ni à une forme encore à clarifier").not.toMatch(/zu klären|noch zu/i);
     expect(wozu, "c'est un texte libre, et le champ le dit").toMatch(/freier Text/);
-    expect(wozu, "et il dit où il se saisit").toMatch(/Schicht-Detail/);
+    // 01.10.2026 · Wortlaut 293 : le numéro se saisit au Baustellenkasten.
+    expect(wozu, "et il dit où il se saisit").toMatch(/Baustellenkasten/);
+    expect(wozu, "plus de renvoi vers un champ disparu").not.toMatch(/Schicht-Detail/);
     // Le champ existe toujours et il n'invente rien : il reste dans les sept
     // champs du Kopf, à remplir à la main.
     expect(KOPF_FELDER).toContain("interneNr");

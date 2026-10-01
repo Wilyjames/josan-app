@@ -154,7 +154,9 @@ describe("① Schicht-Detail montre les six familles du contrat", () => {
     expect(h.indexOf("Oberleitung")).toBeLessThan(h.indexOf("Unterlagen mitbringen"));
   });
 
-  it("la propriete de la mesure a ses quatre champs et sa firme", () => {
+  // 01.10.2026 · Wortlaut 293 — l'Eigentum se LIT ici : la Maßnahme et ce
+  // qu'elle entraîne (Personal, Material und Leistung), avec la firme.
+  it("la propriete de la mesure se lit, avec ce qu'elle entraine et sa firme", () => {
     const h = detail();
     for (const f of ["Maßnahme", "Personal", "Material", "Leistung"]) expect(h, f).toContain(f);
     expect(h).toContain("Beispielbau GmbH");
@@ -205,13 +207,26 @@ describe("② l'etat vide dit POURQUOI, il n'affiche pas un tiret", () => {
 });
 
 describe("③ inconnu reste inconnu — jamais Josan par deduction", () => {
-  it("sans propriete tranchee, les quatre champs affichent unbekannt en ambre", () => {
+  // 01.10.2026 · Wortlaut 293 — le menu à quatre lignes est retiré ; la
+  // règle « inconnu reste inconnu » tient sur la ligne qui le remplace.
+  it("sans propriete tranchee, l'Eigentum dit « unbekannt » en ambre, et ou le trancher", () => {
     const h = detail({ z: {} });
-    const nb = (h.match(/unbekannt/g) || []).length;
-    expect(nb, "quatre champs, quatre inconnus").toBeGreaterThanOrEqual(4);
-    expect(h, "un inconnu attend une decision : il est en ambre").toContain('class="wchip amber"');
-    expect(h, "la phrase de la maison le dit en toutes lettres")
-      .toContain("Unbekannt bleibt unbekannt");
+    const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(z, "un inconnu attend une decision : il est en ambre").toContain('class="wchip amber"');
+    expect(z).toContain("unbekannt");
+    expect(z, "jamais Josan par deduction").not.toContain("Josan");
+    expect(z, "la phrase dit ou se tranche l'Eigentum").toContain("Im Baustellenkasten noch nicht festgelegt.");
+    expect(h, "rien n'en decoule").not.toContain('data-anker="schicht-detail.eigentum.folge"');
+  });
+
+  it("le Kasten decide : sa marque bat celle du jour importe, et l'ecran n'offre aucun choix", () => {
+    const h = detail({ kastenEigentum: { massnahme: "josan" } });
+    const z = /data-anker="schicht-detail\.eigentum\.stand"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(z).toContain("Josan");
+    expect(z).toContain("Festgelegt im Baustellenkasten.");
+    expect(h).not.toMatch(/data-anker="schicht-detail\.eigentum\.wahl\./);
+    const f = /data-anker="schicht-detail\.eigentum\.folge"[\s\S]*?<\/div>/.exec(h)[0];
+    expect(f, "Personal, Material und Leistung suivent").toContain("Josan");
   });
 
   it("le composant n'ecrit JAMAIS lui-meme : aucun magasin n'est importe", () => {

@@ -28,6 +28,8 @@ import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
+// 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js";
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -568,14 +570,14 @@ export function mengeDraussen(verlauf) {
 /** Inventaire enrichi en TEMPS RÉEL : pour chaque article, quantité draußen
  *  (dérivée du Verlauf), disponible au Lager (bestand − draußen), passage
  *  sous le seuil et valeur. Trié : sous-seuil d'abord, puis par nom. */
-export function lagerInventar(inventar, verlauf, { bewegungen = null } = {}) {
+export function lagerInventar(inventar, verlauf, { bewegungen = null, verbrauch = null } = {}) {
   // 09.08 : cette fonction recalculait `verfuegbar` de son cote —
   // `bestand - draussen` — au lieu de lire `imLager` d'`artikelStand`. Deux
   // calculs paralleles pour la meme notion : la casse retiree du disponible
   // dans l'un n'atteignait ni ce tableau ni le Nachbestell-Radar. On prend
   // desormais le stand complet, une seule fois, et on s'y tient.
   const stand = Array.isArray(bewegungen)
-    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen)]))
+    ? Object.fromEntries((inventar || []).map((a) => [normName(a.name), artikelStand(a, bewegungen, { verbrauch })]))
     : null;
   const draussen = stand ? null : mengeDraussen(verlauf);
   return (inventar || [])
@@ -604,9 +606,17 @@ export function lagerInventar(inventar, verlauf, { bewegungen = null } = {}) {
       const mindest = a.mindest == null || a.mindest === "" ? null : +a.mindest;
       const preis = +a.preis || 0;
       const unterMindest = mindest != null && verfuegbar < mindest;
+      // 01.10.2026 · DÉCISION 38 — `bestand` reste la valeur SAISIE (celle que
+      // l'édition rapide de la table réécrit) ; ce qu'un consommable a perdu
+      // par Verbrauch confirmé se lit à côté, nommé, et la valeur du stock se
+      // compte sur ce qui reste. Réécrire `bestand` ici ferait éditer à
+      // l'humain un nombre qui n'est pas celui qu'il a saisi.
+      const ausgebucht = st ? st.verbrauchAusgebucht || 0 : 0;
+      const bestandNachVerbrauch = Math.round(Math.max(0, bestand - ausgebucht) * 100) / 100;
       return {
         ...a, bestand, mindest, preis, draussen: d, defekt, verfuegbar, unterMindest,
-        wertBestand: Math.round(bestand * preis * 100) / 100,
+        verbrauchsart: verbrauchsartVon(a), verbrauchAusgebucht: ausgebucht, bestandNachVerbrauch,
+        wertBestand: Math.round(bestandNachVerbrauch * preis * 100) / 100,
         wertVerfuegbar: Math.round(Math.max(0, verfuegbar) * preis * 100) / 100,
       };
     })
@@ -906,12 +916,16 @@ export const MAT_ABGANG = new Set(["rueckgabe", "verlust", "schaden"]);
 /** Les deux types NOMMÉS de la perte — libellés à l'écran, pas des chaînes
  *  libres : `verlust` (disparu) et `schaden` (détruit sur place). */
 export const MAT_VERLUST_ARTEN = ["verlust", "schaden"];
-export function artikelStand(artikel, bewegungen = []) {
+export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}) {
   const id = artikel && artikel.id;
-  const bestand = mengeZahl(artikel && artikel.bestand) || 0;
+  const bestandRoh = mengeZahl(artikel && artikel.bestand) || 0;
   const je = {};
   for (const b of bewegungen || []) {
     if (!b || b.artikelId !== id) continue;
+    // 01.10.2026 · DÉCISION 38 — un `verbrauch` égaré dans `bewegungen` n'est
+    // JAMAIS une sortie de plus. Il passe par la règle de l'article, plus bas,
+    // comme ceux du tiroir `verbrauch`.
+    if (b.typ === "verbrauch") continue;
     const k = clean(b.baustelle) || "—";
     // 04.09.2026, constructeur B — VERLUST et SCHADEN sont deux types de
     // mouvement NOMMÉS. Comme une Rückgabe ils SOLDENT ce qui est dehors
@@ -923,6 +937,53 @@ export function artikelStand(artikel, bewegungen = []) {
     // l'étagère et attend qu'on le répare ou qu'on le jette.
     je[k] = (je[k] || 0) + (MAT_ABGANG.has(b.typ) ? -1 : 1) * (mengeZahl(b.menge) || 0);
   }
+  // ------------------------------------------------------------------
+  //  01.10.2026 · DÉCISION 38 (agent D-MATERIAL) — LE VERBRAUCH SOLDE-T-IL
+  //  CE QUI EST DEHORS ? PAR ARTICLE, ET LE DÉFAUT EST NON.
+  //
+  //  La règle vit dans `verbrauchsart.js` (une colonne du catalogue). Pour un
+  //  consommable RENSEIGNÉ, le Verbrauch confirmé de chaque Baustelle solde ce
+  //  qui y est dehors ET sort du patrimoine compté : 8 Sh2 sortis, 6 posés et
+  //  laissés sur la voie, il en reste 2 dehors et le Lager n'attend plus les
+  //  6. Pour un durable, ou pour un article que personne n'a renseigné : rien
+  //  ne bouge, la pièce reste dehors jusqu'à sa Rückgabe.
+  //
+  //  LE SOLDE NE DÉPASSE PAS CE QUI EST DEHORS. Un Verbrauch sur une Baustelle
+  //  où rien n'est sorti ne fait pas disparaître du stock ce qui dort au
+  //  Lager : l'excédent est rendu NOMMÉ (`verbrauchUeberDraussen`), pas
+  //  absorbé en silence.
+  //
+  //  `verbrauch` ABSENT (`null`) = le lecteur ne l'a pas fourni : le compte
+  //  reste celui d'avant, c'est-à-dire le défaut de la décision.
+  // ------------------------------------------------------------------
+  //
+  //  D'OÙ VIENNENT LES LIGNES. Les `verbrauch` fournis (les portes du
+  //  repository) ou égarés dans `bewegungen` priment ; à défaut, le solde
+  //  que la lecture du magasin a attaché à la fiche (`verbrauchSaldo`,
+  //  `verbrauchsart.js#inventarMitVerbrauch`) — c'est par lui que les écrans
+  //  qui ne reçoivent que les `bewegungen` comptent comme la porte. Jamais
+  //  les deux : un même Verbrauch ne se solde pas deux fois.
+  const egare = (bewegungen || []).filter((b) => b && b.typ === "verbrauch");
+  const ausZeilen = Array.isArray(verbrauch) || egare.length > 0;
+  const getragen = artikel && artikel[VERBRAUCH_SALDO_FELD];
+  const saldoJe = ausZeilen
+    ? verbrauchSaldo(artikel, [...(Array.isArray(verbrauch) ? verbrauch : []), ...egare]).jeBaustelle
+    : (verbrauchSoldiert(artikel) && getragen && getragen.jeBaustelle) ? getragen.jeBaustelle : {};
+  let ausgebucht = 0;
+  const verbrauchUeberDraussen = {};
+  for (const [roh, m] of Object.entries(saldoJe)) {
+    // La Baustelle du Verbrauch (son texte de Schicht) et celle du mouvement
+    // s'écrivent parfois à la casse près : elles se rapprochent par
+    // `normName`, la règle de tout le module, jamais par ressemblance.
+    const k = Object.prototype.hasOwnProperty.call(je, roh) ? roh
+      : (Object.keys(je).find((x) => normName(x) === normName(roh)) || roh);
+    const dehors = Math.max(0, je[k] || 0);
+    const eff = Math.min(m, dehors);
+    if (eff > 0) { je[k] = (je[k] || 0) - eff; ausgebucht += eff; }
+    if (m > eff) verbrauchUeberDraussen[k] = Math.round((m - eff) * 100) / 100;
+  }
+  ausgebucht = Math.round(ausgebucht * 100) / 100;
+  const bestand = Math.round(Math.max(0, bestandRoh - ausgebucht) * 100) / 100;
   const jeBaustelle = {}; let draussen = 0;
   for (const [k, v] of Object.entries(je)) {
     const out = Math.round(Math.max(0, v) * 100) / 100;
@@ -966,7 +1027,13 @@ export function artikelStand(artikel, bewegungen = []) {
   }
   defekt = Math.round(Math.min(Math.max(0, defekt), bestand) * 100) / 100;
   return { bestand, draussen, defekt,
-    imLager: Math.round(Math.max(0, bestand - draussen - defekt) * 100) / 100, jeBaustelle };
+    imLager: Math.round(Math.max(0, bestand - draussen - defekt) * 100) / 100, jeBaustelle,
+    // DÉCISION 38 — ce que la règle a fait, lisible par l'écran : la valeur
+    // renseignée (`null` = nicht angegeben), ce qui a été ausgebucht, et ce
+    // qui dépassait ce qui était dehors.
+    verbrauchsart: verbrauchsartVon(artikel),
+    verbrauchAusgebucht: ausgebucht,
+    verbrauchUeberDraussen };
 }
 
 // ============================================================
@@ -2649,13 +2716,13 @@ export function stornoMaterial(verlauf) {
 //  Le Nachbestell provient de l'INVENTAIRE réel du Lager dès qu'il est fourni
 //  (source unique du stock, Wortlaut 18.07) ; sans inventaire, repli sur
 //  l'ancienne dérivation Verlauf+matmin (rétro-compat).
-export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen = [], now = new Date() } = {}) {
+export function materialKachel(weeks, { matmin = {}, inventar = null, bewegungen = [], verbrauch = null, now = new Date() } = {}) {
   const verlauf = materialVerlauf(weeks);
   const bestand = materialBestand(verlauf);
   const hatInventar = Array.isArray(inventar) && inventar.length > 0;
   // Audit 23.07 : sans les bewegungen QR, la Kachel GF ignorait le stock
   // reellement dehors (draussen/nachbestellen faux).
-  const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen }) : [];
+  const inv = hatInventar ? lagerInventar(inventar, verlauf, { now, bewegungen, verbrauch }) : [];
   return {
     positionen: (weeks || []).reduce((s, w) => s + (w.blocks || []).reduce((x, b) => x + (b.mat || []).length, 0), 0),
     materialien: hatInventar ? inv.length : bestand.length,

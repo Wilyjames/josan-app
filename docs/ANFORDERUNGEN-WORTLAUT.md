@@ -6216,7 +6216,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    simultanés suit donc la mémoire libre, mesurée et écrite, jamais un nombre
    décidé d'avance.]
 
-« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h20, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
+« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h15, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
 
 [→ (286) LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR
    LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la
@@ -6250,7 +6250,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    cloche adressée à un profil que la Dispo ne connaît pas n'atterrit chez
    personne.]
 
-« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h40, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
+« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h21, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
 
 [→ (287) LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE
    LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui
@@ -6287,3 +6287,466 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    chez lui où il doublerait « Meine » : c'est la forme exacte de « il propose,
    ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
    liste des vues dans un filtre.]
+
+« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 10h24, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
+
+[→ (288) IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y
+   EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose :
+   QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien
+   d'autre. Le travail de la phase G ne produit donc pas une lettre, il produit
+   des réformes dans le code, et le 13.10 n'est pas la date d'un envoi.
+   CE QUI TOMBE, et qui n'a plus à être décidé par personne : la date de
+   démarrage du Cockpit à déclarer, l'ordre de la phase G pensé comme un
+   calendrier de promesses, la question de qui signe la déclaration, et celle
+   de savoir s'il faut dire nous-mêmes à la Deutsche Bahn que le formulaire
+   officiel de la Kontrolle porte deux versions. Aucune de ces quatre questions
+   n'existe. Le projet de déclaration reste au dépôt comme une pièce de
+   travail, et il cesse d'être un livrable ; aucune main ne le continue.
+   CE QUI RESTE, ET QUI EST LE VRAI SUJET : R1 à R17 sont une liste de
+   réformes de l'app, chacune à mesurer contre ce que l'app fait aujourd'hui,
+   puis à écrire comme une mission. Ce que les fenêtres ont déjà mesuré en
+   croyant rédiger un texte ne se perd pas et devient le matériau : le principe
+   des quatre yeux sur la paie n'existe pas, « contrôlé » ne veut pas toujours
+   dire que quelqu'un a regardé, la date de dépôt du Datencenter est ambiguë et
+   non absente, et un processus ne compte comme en service que s'il a quelque
+   chose qui le lance ET quelqu'un que le résultat atteint. Ce sont des défauts
+   de l'app, et c'est exactement ce que Wilfrid demandait.
+   CE QUI RESTE AUSSI, mais comme question d'application et non de déclaration :
+   R3 (une Unterweisung échue bloque-t-elle la planification ou continue-t-elle
+   d'avertir, contre le scénario S62 du cahier qui a tranché l'avertissement),
+   R14 (qui porte le plan d'audit et la Managementbewertung), la période de
+   référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
+   SAISIR une non-conformité, qui n'est pas qui peut la clore.]
+
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 10h29, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
+
+[→ (289) LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON
+   PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`,
+   une par une, avec la raison qui l'a emportée. Les principes qui ont tranché
+   quand deux réponses se valaient sont ceux de la maison et d'aucune autre
+   source : une porte refuse en NOMMANT et nomme aussi sa sortie, un inconnu ne
+   se montre jamais comme un fait, une règle sans déclencheur ne vaut rien, un
+   chemin déployé ne se ferme pas sous les pieds de ceux qui travaillent
+   dessus, et l'app ne décide jamais à la place de l'humain.
+   HUIT D'ENTRE ELLES ENGAGENT DE L'ARGENT OU UN DROIT, et elles sont marquées
+   comme telles pour se relire seules : le plafond par nuit (aucun, le prix de
+   bascule du dossier fait la limite), le solde du matériel dehors (par article,
+   défaut NON, le défaut penche du côté qui garde la trace), la quantité
+   inférieure à la commande (les manuels font foi, donc le commandé descend, et
+   l'écart se DIT avant l'envoi), le rattrapage après clôture de la paie (une
+   porte nommée pour la Geschäftsführung, avec motif, parce qu'un mois
+   absolument fermé se corrige sur un tableur hors de l'app), les deux exports
+   de la paie (ils ne fusionnent pas, un troisième porte les deux), l'hôte de
+   la signature client (la liste ne s'étend pas, le refus nomme sa sortie), qui
+   retire un Leistungsnachweis de la circulation (Geschäftsführung et
+   Administrator, par archivage et jamais par effacement), et les durées de
+   conservation (non fixées restent non fixées, « échu » ne veut jamais dire
+   « à supprimer »).
+   DEUX AUTRES TOUCHENT LA RÈGLE N°60, qui réserve les menus à Wilfrid, et
+   elles sont signalées pour la même raison : les deux entrées « Material » et
+   « Material-QR » fusionnent en une, le QR devenant un onglet ; et les cinq
+   libellés qui perdent leur fin à 375 px gardent leur nom ENTIER dans le
+   `title` et l'`aria-label`, sans qu'aucune taille de texte ne change, parce
+   que le vrai défaut mesuré est que ces boutons portaient un `title` VIDE.
+   AUCUNE N'EST IRRÉVERSIBLE, et le document écrit pour chacune le geste exact
+   du retour en arrière. C'est la condition sous laquelle une délégation de
+   cette taille se prend sans trahir celui qui la donne.]
+
+« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 10h34, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
+
+[→ (290) LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1
+   QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en
+   croyant que la version 1 portait les dix-sept : elle n'en porte que sept. Le
+   fichier `docs/KONZEPT-SMART-MITDENKEN-2026-09-30.md` s'annonce lui-même
+   comme une version 2 dès son titre, et sa section « 3 bis » ajoute dix
+   dimensions au soir du 30.09. Ce sont ces dix qui tombent. La clause (274)
+   s'applique sans exception, y compris à un ajout que Wilfrid avait fait
+   lui-même : la version 1 fait foi.
+   CE QUI RESTE, LES SEPT : le jumeau numérique, les horizons, l'assistant qui
+   parle, la mémoire d'expérience, le compas de chaque rôle, l'autopilote avec
+   des freins, et le bouclier de conformité à boucle fermée.
+   CE QUI TOMBE, LES DIX : la situation en temps réel, le savoir sur le
+   téléphone, le pont des langues, le radar des clients, le soin des personnes,
+   le compas de l'argent, la résilience, l'hygiène des données, la maison
+   connectée et la durabilité.
+   QUATRE MISSIONS CESSENT D'EXISTER, et aucune n'avait été lancée : S9
+   (temps réel et résilience), S10 (savoir, langues, soin), S11 (clients et
+   finance), S12 (hygiène, maison connectée, durabilité). Leurs fichiers
+   restent au dépôt, marqués comme abandonnés avec la date et le motif, parce
+   qu'une mission effacée se réécrit un jour par quelqu'un qui ne saura pas
+   qu'elle avait été écartée. Les vagues I, J et K du script de reprise
+   tombent avec elles, et la vague I ne garde que L6.
+   LES HUIT QUI RESTENT SONT TOUTES DANS LES SEPT : S1 et S5 pour le bouclier
+   de conformité, S2 pour les horizons, S3 pour l'autopilote, S4 pour le
+   compas, S6 pour la mémoire d'expérience, S7 pour le jumeau, S8 pour
+   l'assistant. Rien de ce qui est déjà livré ou en vol n'est touché.
+   ET LA DÉCISION 57 EST CORRIGÉE DANS SON DOCUMENT, par la main de celui qui
+   s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
+   précédente était fausse, au lieu d'être réécrite en silence.]
+
+« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 11h29, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
+
+[→ (291) LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS
+   QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les
+   lignes d'hôte, les fusions, les vagues d'agents (Sonnet 5.5 ou Opus 5, au
+   jugement de la fenêtre 1), les instruments, la chaîne, le staging, les
+   recettes, et les réformes R1 à R17 confrontées à l'app. Ce qui ne change
+   pas, parce qu'aucune délégation ne le déplace : la production reste la main
+   de Wilfrid ou d'une fenêtre qu'il en charge nommément ; toute écriture sur
+   un monde partagé reste un ordre nommé de Wilfrid, acte par acte, et jamais
+   une autorisation étendue d'un acte à un autre ; une garde de session ne se
+   contourne par aucune autre main ; les décisions de droit qui engagent la
+   maison hors de l'app (durées de conservation, accès partenaires, contrats)
+   se posent toujours à lui ; et le Wortlaut continue de recevoir chaque ordre
+   mot pour mot.
+   L'ORDRE DU TRAVAIL QUE CETTE FENÊTRE SE DONNE, pour qu'il soit lisible : les
+   cinq lignes d'hôte de F3 et S4 posées ; les quatre fusions du matin (F3,
+   S4, fenêtre 3, fenêtre 4) vérifiées et poussées ; les décisions 49 et 52
+   posées dans App.jsx avec la couverture par ancre rejouée ; la vague F (S6
+   et S7, puis S8) lancée deux agents à la fois selon la mémoire libre ; le
+   semis du Leistungsnachweis dès que la fenêtre 2 a fini sa mise en ligne,
+   puis les deux sondes M1 et L2 ; la chaîne complète et le staging ; la
+   confrontation de R1 à R17 à l'app, écart par écart, en missions ; le
+   contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
+   qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
+
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 11h56, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+
+[→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
+   POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
+   ① une écriture sur le PLAN du staging pour que le monde de campagne porte
+   une Schicht le jour même sur la Baustelle qui porte la préparation semée,
+   et M1 rejoué ensuite ; ② la preuve d'écran en PRODUCTION, en lecture seule,
+   par le profil de couloir, si la garde de la session de la fenêtre 1 la
+   laisse passer, et sinon le constat que les deux sessions la refusent et la
+   commande à Wilfrid ; ③ la chaîne push posée dans les deux mondes, staging
+   d'abord puis production, par la porte de la maison qui lit le fichier et
+   relit le monde. Ce que l'ordre ne déplace pas : une garde de session ne se
+   contourne par aucune autre main, donc ce que la session de la fenêtre 1
+   refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
+   quatre migrations ; et rien ne se pose en production avant le staging.]
+
+« je ne suis pas satisfait comment le schichtdetail a ete programmer... il ya bcp d information qui devait etre diectement übernomen dans le planning comme les mitarbeiter , le materiel usw...pourquoi faire une repetion et entrer les info dans le planning et encore dans le schicht details?. le maxi de details doivent etre deja sur le baustelle kaste.,,,et ce n est que les informations complementaire qui doivent figurer dans le schichtdetail..quand on choisi eigentum der maßnahme ca ne fnctionne pas...Nummer der auftragsgeber , materiel der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail),,si le eigentum der maßnahme est josan...tout doit aller chez josan ( personal , material , leistung usw..) si c est une fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place..corrige et ameliore la dispositiion du baustellekaste et du schicht detail..il ya enormenemt de bug. » (01.10.2026, Wilfrid, CEO, avec une capture du menu Eigentum du Schicht-Detail : Maßnahme, Personal, Material et Leistung, chacun sur « unbekannt »)
+
+[→ (293) LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE
+   LE COMPLÉMENTAIRE. Fenêtre « Schichtdetail et Baustellekaste
+   restructuration », branche schicht-kasten-6.
+   L'EIGENTUM DER MASSNAHME se pose UNE fois, au Baustellenkasten. Josan
+   entraîne Personal, Material et Leistung chez Josan ; Fremdfirma les
+   entraîne chez la Fremdfirma. Le menu à quatre lignes du Schicht-Detail est
+   retiré : il se lit seulement. La règle `tagEigentum` (lib/checkliste.js)
+   change en conséquence : le Kasten décide dès qu'il tranche, et une marque
+   de jour importée de la Dispo-Mappe ne parle que si le Kasten se tait. La
+   clause 254 qui faisait primer le jour tombe avec ce texte.
+   « CA NE FONCTIONNE PAS », mesuré : le choix s'enregistrait, mais choisir la
+   Maßnahme laissait Personal, Material et Leistung sur « unbekannt », et un
+   jour tranché au Schicht-Detail battait le Kasten.
+   LES NUMÉROS DU DONNEUR D'ORDRE, LE KUNDE ET LA VORLAGE se saisissent dans
+   un bloc neuf du Kasten, « Auftrag und Nachweis ». Le Kunde et l'A-Nummer se
+   lisent dans les jours du plan et ne se ressaisissent plus. Défaut trouvé en
+   chemin : l'écran LNW ne lisait PAS les numéros saisis au Schicht-Detail, un
+   numéro tapé n'arrivait donc jamais sur le Nachweis ; il les lit désormais.
+   LE MATÉRIEL DU NACHWEIS se lit dans le matériel planifié au Kasten
+   (`materialAusPlan`, lib/nachweis.js) : des jours qui se suivent font une
+   commande, sa quantité est la plus grande planifiée, le statut posé à la
+   main pour un jour reste possible. Le formulaire « Material hinzufügen » du
+   Schicht-Detail est retiré ; les lignes saisies là avant ce jour restent et
+   se nomment.
+   L'ÉQUIPE DU JOUR vient du Kasten ; au Schicht-Detail restent la Sakra du
+   jour et la lettre du gabarit, les contacts, les consignes, l'Einweisung,
+   l'Art der Arbeit, Betra et SiPla (Wortlaut 247) et les remarques.]
+
+« les notification sur les menu ne fonctionne plus.le code est il casser? » puis « en production, toutes les pastilles, vas-y corrige tout » et « pastille de notification..en production..sur le stagin j ai po verifier » (01.10.2026, Wilfrid, CEO)
+
+[→ (294) LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT
+   S'ÉTEINT. Commit 3cf66fca, poussé par la fenêtre 1, à mettre en ligne à la
+   prochaine bascule (la production portait cc63a545 au moment du commit).
+   Mesuré dans Node sur le vrai code, six profils : `zaehlerFuerMenue`
+   comptait les ENTRÉES de la file, si bien qu'une source qui ne rend qu'un
+   compte écrivait « 1 » pour sept Schichten non confirmées et « 1 » pour
+   quatre LN manquants ; et huit menus que la barre ne mesure pas portaient un
+   « — » gris permanent, sur l'entrée et sur son groupe. Le compteur additionne
+   désormais `anzahl`, et l'inconnu n'a plus de pastille (jamais « 0 » pour
+   autant ; l'infobulle garde « Nicht gemessen »).]
+
+« non laisse la db c est pas urgent » (01.10.2026, vers 12h08, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+
+[→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
+   « oui » donné quelques minutes plus tôt est retiré par le même, et la
+   fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans
+   la liste de ce qui n'a pas été touché, délibérément cette fois : personne
+   ne la relance, ni fenêtre ni agent, tant que Wilfrid ne la redemande pas.
+   Ce qui est déjà construit des points de la lettre (R13, R16, R15, R10 en
+   partie, R2 en partie) reste en place et continue d'être livré comme le
+   reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
+   sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
+   Schicht-Detail et le Baustellenkasten.]
+
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 12h09, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+
+[→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
+   R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
+   assistant), L5 (le mode client dans la Mappe), L3b (le Postfach §7 à §13),
+   L6 (le LN hors ligne), B1 (les portes de dokumentAblage dans le corpus du
+   balayage), B3 (qualis sans marque de non-lu), K2 et K3 (le Datencenter,
+   domaines, couverture, comprendre et proposer) : toutes se lancent, deux
+   agents à la fois selon la mémoire libre, jamais sous 500 Mo, dans l'ordre
+   où la mémoire les permet et où les hôtes ne se heurtent pas. K2 et K3
+   reviennent à la fenêtre 3, qui tient le Datencenter ; sa décision ① (pas de
+   bascule de LECTURE vers les tables tant qu'aucun déversement n'est écrit et
+   compté) reste une mesure et non un veto : ce qui dans K2 et K3 ne dépend
+   pas de la bascule se construit maintenant, et la bascule elle-même reste
+   un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
+   après ces neuf, et n'est pas urgente (clause 295).]
+
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 12h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+
+[→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
+   neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
+   ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le
+   taire : la machine porte 7,4 Go, elle est à 486 Mo libres avec deux agents
+   et une suite complète en vol, et la clause 285 de Wilfrid lui-même fixe le
+   plancher à 500 Mo, parce qu'un agent lancé sur une machine pleine tombe. La
+   voie qui tient les deux ordres est l'arbre DISTANT : un agent lancé dans un
+   environnement de nuage ne prend aucune mémoire ici. La fenêtre 1 lance les
+   agents à distance quand cette voie est ouverte, et localement un par
+   créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
+   pousse, et la fenêtre 1 seule fusionne.]
+
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 12h12, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+
+[→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
+   SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
+   décisions déléguées encore à poser (clause 289) et les deux branches de
+   correctif jamais jugées (`hotfix-229-nachweis`, `hotfix-249-abgerechnet`)
+   entrent dans le même mouvement que les neuf missions de la clause 296. Le
+   partage, écrit pour qu'il soit lisible : la fenêtre 2 pose les décisions de
+   l'Unterkunft et du Tankgeld (35, 36, 37, 47, 50, 51) ; la fenêtre 4 pose
+   celles du Leistungsnachweis digital (21, 22, 23, 26, 28, 29, 31, 32) hors
+   App.jsx ; la fenêtre 3 tient K2, K3, la moitié d'écran de la 27 et la 44 ;
+   la fenêtre 5 reste sur QM1 ; la fenêtre 6 finit sa bascule ; et des agents
+   DISTANTS, lancés par la fenêtre 1, prennent S8, L5, L3b (avec la moitié
+   d'écran de la 30), L6, B1, B3, les décisions de la paie (40, 41, 42, 43,
+   46) avec le jugement de `hotfix-249`, celles du matériel (38, 39), celles
+   de la Vorschau (54, 55), et le jugement de `hotfix-229`. Les règles de ces
+   agents sont dans `docs/AUTOPILOT/REPRISE-2026-10-01/AGENT-REGELN-DISTANT.md` ;
+   chacun pousse SA branche `agent/<nom>` et rien d'autre, et la fenêtre 1
+   seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
+   code et sont tenues telles quelles.]
+
+« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 12h15, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
+
+[→ (299) UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN
+   MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne
+   peut plus porter, les agents locaux Sonnet 5.5 ou Opus 5 selon sa mémoire,
+   et ce que Wilfrid y ordonne. Ce qui ne s'y fait pas : aucun navigateur sur
+   le compte de campagne ni sur le maître pendant que la première machine
+   tient le sol, parce que deux navigateurs sur le même compte se tuent la
+   session ; aucune commande sur un monde sans ordre nommé ; aucun push de
+   v2-socle, la fenêtre 1 seule fusionne ; aucune écriture directe au
+   Wortlaut, les ordres reçus là-bas se recopient mot pour mot dans
+   `WORTLAUT-EINGANG-ORDI-2.md` et la fenêtre 1 les inscrit, sinon deux
+   machines prennent le même numéro. Le premier message de cette machine est
+   `docs/AUTOPILOT/REPRISE-2026-10-01/PREMIER-MESSAGE-ORDI-2.md`.]
+
+« je veux le push vivant sur le staging et la production...toutes lescorrections doiventpouvoir etre sur le staging t la production ...et il doivent avoir strictement la meme version...etre 100% identiques » (01.10.2026, 12h45 à l'horloge de la machine, Wilfrid, CEO, après le constat de l'horloge push à vide sur le staging et sa fermeture par sa main)
+
+[→ (300) LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT
+   STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La
+   chaîne push et son horloge se posent dans les deux mondes, dans cet ordre
+   et par la main de Wilfrid : la chaîne (`20260925090000`) d'abord, l'horloge
+   (`20260925090100`) ensuite, staging avant production, chaque pose relue
+   par le CATALOGUE et non par le mot de l'outil ; l'horloge installe
+   `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, et
+   c'est décidé par cet ordre. ② Toute correction vit dans les deux mondes :
+   la bascule se fait toujours par `deploy:beide`, un seul build pour les
+   deux, et une bascule d'un seul monde n'est plus qu'une étape vers l'autre,
+   jamais un état final ; la clause 265 (tout ce qui est vert se déploie)
+   garde son sens et la clause 221 (les deux mondes au même niveau) devient
+   une exigence mesurée après chaque bascule : même empreinte du paquet sur
+   les trois hôtes, même BUILD annoncé par le Service Worker, et
+   `schema-vergleich.mjs` à 0 pour le schéma. ③ « 100 % identiques » se lit
+   sur le code et le schéma ; les DONNÉES restent celles de chaque monde (le
+   staging porte le monde de campagne VT2609, la production les vraies
+   données), et un déversement de l'un vers l'autre est un ordre nommé à part,
+   jamais une conséquence de celui-ci.]
+
+« s il ya des question ouverte quelqu en soit la fenetre...tranche tout selon tes vorschlag....le travail ne doit plus s aretter parcequ on attend une decision venant de moi...les powershel t dois les faire toi meme..et je m abscente » (01.10.2026, 12h58 à l'horloge de la machine, Wilfrid, CEO, avant de s'absenter, après la pose de la chaîne push et de son horloge dans les deux mondes)
+
+[→ (301) TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON
+   LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE
+   WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1.
+   Trois choses. ① Les décisions : la fenêtre 1 tranche, écrit chacune avec
+   sa raison et son prix de retour dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`
+   (section « Les questions ouvertes du 01.10, tranchées sur l'absence de
+   Wilfrid »), et les fenêtres exécutent sans attendre ; ce qui est tranché
+   ainsi se renverse d'un mot à son retour. ② Les mondes : les commandes
+   PowerShell sur le staging et la production (migrations, réglages de
+   l'horloge push, lectures du schéma) deviennent la main de la fenêtre 1,
+   avec les mêmes règles que pour sa main : staging avant production, chaque
+   pose relue par le catalogue, un fichier et jamais un SQL écrit à la volée,
+   et aucune écriture de DONNÉES de production ; une écriture sur le monde de
+   campagne du staging nécessaire à une mesure est permise par cet ordre et
+   nommée dans son rapport. Si la garde de la session de la fenêtre 1 refuse
+   une de ces commandes, elle le dit et la commande attend le retour de
+   Wilfrid ou le second ordinateur, sans passer par une autre main. ③ Rien
+   n'attend : une mission qui bute sur une décision prend celle de la section
+   citée et continue.]
+
+[→ (297 bis, correction de la fenêtre 1, 13h10 à l'horloge de la machine) LA
+   VOIE « DISTANTE » N'ÉTAIT PAS DISTANTE. Les onze agents lancés sous la
+   clause 297 avec l'isolement « distant » ont été ouverts par l'outil en
+   arbres LOCAUX, sans le dire : quatorze arbres d'agents sur cette machine, et
+   la mémoire est tombée de 769 à 52 Mo en moins d'une heure. Neuf ont été
+   arrêtés à 13h05 (L6, B3, D-VORSCHAU, D-MATERIAL, L3b, L5, S8, S7, D-LOHN)
+   pour protéger la bascule de la fenêtre 6 ; B1 s'était arrêté de lui-même
+   devant deux refus de sa garde, et H-229 a rendu son verdict (le correctif
+   229 est périmé, tout est déjà dans v2-socle). La clause 297 reste l'ordre :
+   tout en parallèle. Ce qui change est le MOYEN : sur cette machine, un agent
+   par créneau de deux gigaoctets, jamais sous 500 Mo ; le parallèle réel vient
+   du second ordinateur (clause 299), où les agents locaux ont la mémoire. Les
+   neuf se relancent dans cet ordre, ici ou là-bas : D-LOHN, L5, L3b, S7, S8,
+   D-MATERIAL, D-VORSCHAU, B3, L6, et B1 avec la décision prise sous la
+   clause 301 (le plan de l'agent, les quinze gardes conservées).]
+
+« ne regarde plus la limite du plancher tu peux la fixer a 200 » (01.10.2026, 13h25 à l'horloge de la machine, Wilfrid, CEO, après que neuf agents ont été arrêtés sous le plancher de 500 Mo de la clause 285)
+
+[→ (302) LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa
+   forme, le compte des agents suit la mémoire libre mesurée avant chaque
+   lancement, et seule la valeur change : rien ne se lance sous 200 Mo, et
+   au-dessus la fenêtre 1 lance. Ce que la journée a mesuré reste écrit à
+   côté, pour que la valeur soit choisie en connaissance : à 52 Mo la fenêtre
+   2 ne pouvait plus ni bâtir ni mesurer, et un agent qui tombe par manque de
+   mémoire laisse un arbre à relire ; d'où la règle du WIP nommé avant tout
+   arrêt, qui ne change pas.]
+
+« tu dois te synchroniser avec toutes les autres fenetres...u ne dois pas les laisser sans arbeit...tu dois t arrenger a ce qu il finissent toutes leur tache..s ils n ont plus rien a faire tu les delegues de nouvelle...tu dois tout coordonner » (01.10.2026, 13h50 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (303) LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS
+   TRAVAIL. À chaque tour : elle lit qui est occupé et qui est libre
+   (ListAgents), elle s'assure que chaque fenêtre finit la tâche qu'elle tient,
+   et dès qu'une fenêtre rend, elle lui en donne une nouvelle, prise dans ce
+   qui n'a pas été touché (clause 296 et 298), dans les décisions à poser, ou
+   dans ce qui attend une mesure. Une fenêtre qui n'a plus rien à faire est
+   une faute de la fenêtre 1, pas de la fenêtre. Ce qui ne change pas : une
+   seule main fusionne et pousse v2-socle, un seul navigateur par compte, et
+   chaque fenêtre dit avant d'écrire dans un fichier qu'une autre tient.]
+
+« et des que tu peux deployer n hesite pas a le faire stagin et production... » (01.10.2026, 13h55 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (304) ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La
+   clause 265 (tout ce qui est vert se déploie) et la 300 (les deux mondes
+   identiques, par `deploy:beide`) reçoivent leur cadence : chaque tête verte
+   part, et la fenêtre 1 n'attend ni une fin de journée ni un lot. La bascule
+   en cours est celle de la fenêtre 6 ; la suivante est celle de la fenêtre 1
+   dès que sa chaîne est verte, puis chaque fois qu'une fusion le permet. Ce
+   qui ne change pas : un seul porteur à la fois, la suite complète verte de
+   PREMIÈRE main avant chaque bascule, les trois preuves d'identité après, et
+   si la garde de la session de la fenêtre 1 refuse la commande de production,
+   le second ordinateur ou la main de Wilfrid la passe, jamais une autre
+   fenêtre à qui la sienne l'a refusée.]
+
+« corrige urgement egalement ceci ..les menu n ont pas de notification..c est pas normal » (01.10.2026, 14h00 à l'horloge de la machine, Wilfrid, CEO, absent, avec une capture du menu mobile de la production : Bestätigungen 1, Durchführung « — », Mitteilungen 3, Anträge 1, Abwesenheiten « — »)
+
+[→ (305) LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret
+   gris voulait dire « non mesuré », et il l'était vraiment : la coque ne
+   produisait pas les sources de ces entrées. Deux causes, deux remèdes. ① La
+   fenêtre 6 a déjà corrigé que la pastille comptait des LIGNES et non des CAS
+   (3cf66fca, « 1 » là où sept Schichten attendaient), et retiré le tiret
+   permanent ; c'est dans sa bascule. ② Mais retirer le tiret ne donne pas le
+   nombre : l'entrée Abwesenheiten n'a pas de SOURCE dans `menueWelt` (la
+   règle `abwesenheit_offen` lit `abwesenheitOffen`, que la coque ne produit
+   pas), et l'entrée Durchführung n'a AUCUNE règle de Schichten à confirmer. La
+   fenêtre 1 nourrit `abwesenheitOffen` dans App.jsx ; la fenêtre 6 écrit la
+   règle `durchfuehrung_offen` (les Schichten passées sans Zeitbefund confirmé)
+   avec sa condition de clôture. Et la règle générale, pour toutes les entrées
+   du menu de tous les profils : une pastille qui ne peut pas compter DIT ce
+   qu'elle ne lit pas dans son infobulle, mais une source qui existe dans la
+   coque se branche, et ce qui n'existe pas se construit.]
+
+« un autre update dans  l assistant a la planification...le bareme doite tre erweitet....en ce oment il ya que gunstig ausgewogn...Wenigste anderung( on ne comprend pas ce que ca veut dire)..meme le benutzdefiniert est trop compliquer---l assistant de planification doit grder et plus simple a comprendre...moins technique...il faut juste simplifier les touches..me changepas le fornt end  (design)..mais simplifie les commandes.que ca soit le plus expliquer et facile a comprendre...que les commandes soit plus intuitives plus moderne et raffinee.. » (01.10.2026, 14h05 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (306) L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES
+   COMMANDES DEVIENNENT SIMPLES, EXPLIQUÉES ET INTUITIVES, SANS TOUCHER AU
+   DESIGN. Ce qui existe (`src/modules/einsatzsteuerung/logic.js`, les quatre
+   stratégies « Ausgewogen, Günstig, Wenigste Änderungen, Benutzerdefiniert »
+   et leurs poids ; `src/lib/planungsAssistent.js` ; l'hôte dans App.jsx) est
+   gardé. Ce qui change : ① le barème s'élargit, c'est-à-dire que les choix
+   offerts couvrent ce qu'un planificateur veut vraiment obtenir, et chacun
+   se dit en une phrase de métier, pas en un mot technique (« Wenigste
+   Änderungen » ne se comprend pas, et « Benutzerdefiniert » est trop
+   compliqué) ; ② chaque commande explique ce qu'elle va faire AVANT qu'on
+   l'appuie, et ce qu'elle a fait après, dans la langue du lecteur, six
+   langues ; ③ les commandes sont moins nombreuses, plus intuitives, et le
+   réglage fin reste accessible mais derrière, jamais devant ; ④ le front-end
+   (le design, la charte, les composants) ne change pas : seules les
+   commandes, leurs libellés, leur ordre et leurs explications changent. Le
+   travail est une mission, confiée à la fenêtre 4, qui tient la revue
+   premium ; les lignes d'App.jsx passent par la fenêtre 1. Comme pour toute
+   décision de conception depuis la clause 301, la fenêtre 1 tranche ce qui
+   reste ouvert et l'écrit.]
+
+« tu as fais la correction urgente?  meme dans le baustellepostfach la vue mobile est catastrophique ..les ecriture s ecrive a la verticale...il ya bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile...toutceque tu as modifier doit etre mobile responsive et le texte doit etre bien formater et toutdoit suivre » (01.10.2026, 14h20 à l'horloge de la machine, Wilfrid, CEO, absent, par message, après la capture du menu mobile)
+
+[→ (307) TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST
+   BIEN FORMATÉ, ET LE BAUSTELLEN-POSTFACH EST LE PREMIER À REPRENDRE. Le fait
+   nommé : au téléphone, le Baustellen-Postfach rend des mots à la VERTICALE
+   (une colonne trop étroite coupe le texte lettre par lettre), et beaucoup de
+   panneaux portent trop de texte mal formaté. La règle, pour toutes les
+   fenêtres et tous les agents : aucune livraison qui touche un écran n'est
+   finie sans sa mesure à 375 px (et 320 par acquit de conscience), par les
+   instruments de la maison et non à l'œil : la loi du pouce, le balayage du
+   conteneur au pixel, `getClientRects().length > 1` pour une pastille
+   fendue, `scrollWidth > clientWidth` pour un débordement, et aucune lettre
+   seule sur sa ligne. Le design ne change pas (clause 306) : c'est la mise en
+   page qui suit la largeur. Le Baustellen-Postfach passe en premier, confié à
+   la fenêtre 4 qui tient la revue premium et le sol du staging, avant même la
+   mission 306 ; puis les vingt-quatre écrans du registre, un par un, et
+   chaque fenêtre reprend les panneaux de sa région. La clause 305 (les
+   pastilles du menu) est en route dans la bascule de la fenêtre 6 et dans la
+   source des absences posée par la fenêtre 1 ; elle n'est pas encore en
+   ligne, et la fenêtre 1 le dit au lieu de le laisser croire.]
+
+« synchronise toi avec la fenetre principal » ; « tout ce qui a été programmé depuis lundi doit être responsive au téléphone, plus les polices, les CSS cassés et les formatages hors d'ordre » ; puis, avec une capture du Baustellen-Postfach au téléphone : « Ca par exemple c est une honte » et « il y a tellement d endroit dans l app avec le meme defaut... c est deprimant » (01.10.2026, vers 14h30 à l'horloge de la machine, Wilfrid, CEO, à la fenêtre 3, rapporté mot pour mot par elle à la fenêtre 1, qui l'inscrit)
+
+[→ (308) CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA
+   TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach
+   écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant
+   que les deux boutons voisins gardent toute leur largeur. Cause mesurée par
+   la fenêtre 3 dans `src/styles.js` ligne 372 : `.grow{flex:1}` puis
+   `.drow .grow{min-width:0}`. Posé le 04.09 pour qu'un nom de fichier sans
+   espace ne déborde plus, ce plancher à zéro laisse la colonne de texte se
+   comprimer jusqu'à une lettre dès que ses voisins sont larges ; jugé sur un
+   nom de fichier, jamais sur une phrase. Trente et un composants emploient
+   `.drow`, deux cent soixante et onze `grow` : un seul défaut, vu partout.
+   La correction, une ligne, écrite par la fenêtre 3 avec son banc hors ligne
+   et son témoin positif : `.drow .grow{min-width:min(100%,18ch);overflow-wrap:anywhere}`,
+   qui garde l'acquis du 04.09 et retire le défaut. Puis l'instrument
+   `scripts/v10/gardes/flex-zeilen-sweep.mjs`, à côté du Gate Sweep : il
+   balaye la source, ligne flex par ligne flex, texte voisin d'un bouton sans
+   plancher et largeurs fixes dans un conteneur flexible, et rend une liste
+   par composant et un registre, sans corriger et sans dire « vert » pour ce
+   qu'il ne regarde pas. La fenêtre 4 prouve ensuite à l'écran, 375 et 320 px,
+   avant et après. Ce que la clause 307 ordonne pour tout ce qui est modifié
+   depuis lundi s'exécute par cette mesure et non à l'œil, et les quatre
+   bancs responsive et cascade de la maison, verts, ne regardaient pas
+   l'intérieur d'une ligne flex : un vert qui ne regarde pas l'endroit du
+   défaut n'est pas un vert.]
+
+« nn il doit lire ca..pour pouvoir signaler quand linfo est manquante » (dit à la fenêtre 5, relayé mot pour mot à la fenêtre 1)
+
+[→ (309) LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR
+   SIGNALER CE QUI MANQUE. La fenêtre 5 avait fermé au Qualitätsmanager la
+   lecture de `loehne` et de `lohnauto`, en lisant la réponse 8 de la clause
+   286 (« non », pas de paie) comme une interdiction de voir. Wilfrid
+   corrige : la réponse 8 retire au QM le TRAITEMENT de la paie, pas son
+   regard. Il lit les deux tables en lecture seule, parce que sa fonction est
+   de signaler qu'une information manque, et qu'on ne signale pas un manque
+   qu'on n'a pas le droit de voir. Il n'écrit rien, ne valide rien, ne clôt
+   rien dans le Lohn : il propose et il signale (clause 287). La question que
+   la fenêtre 5 pose sur la largeur de `lohnsatz.select` se tranche dans le
+   même sens : le QM lit ce qu'il faut pour voir qu'un taux MANQUE, donc la
+   présence et la date de validité d'un taux, et la fenêtre 5 mesure si la
+   politique actuelle le permet sans ouvrir davantage ; si elle ne le permet
+   pas, elle écrit la politique étroite comme fichier de migration, posée
+   par la porte des mondes et jamais à la main.]

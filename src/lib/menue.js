@@ -170,7 +170,15 @@ export function menueZaehler(ansicht, file, alt) {
 export function zaehlerAnzeige(z) {
   if (z == null) return null;
   const o = typeof z === "object" ? z : { zahl: z };
-  if (o.zahl == null) return ZAEHLER_UNBEKANNT_ZEICHEN;
+  // 01.10.2026 · Wortlaut 294 · Wilfrid, en production : « les notifications sur les menus
+  // ne fonctionnent plus », toutes les pastilles. La barre ne lit pas les
+  // sources de huit modules (Plan, Dokumente, Material…) ; leur « — » gris
+  // restait donc allumé EN PERMANENCE sur ces menus et sur leurs groupes, et
+  // noyait les vrais chiffres. Un signe qui ne s'éteint jamais n'avertit plus
+  // de rien. L'inconnu ne se déguise pas pour autant en zéro : l'infobulle de
+  // l'entrée garde « Nicht gemessen » (`zaehlerWort`), et l'écran propriétaire
+  // reste celui où le compte est complet.
+  if (o.zahl == null) return null;
   const n = Number(o.zahl) || 0;
   return n > 0 ? String(n) : null;
 }

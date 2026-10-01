@@ -60,6 +60,12 @@ export const PROBE_UNBEWERTET = {
   // n'est pas la même source, et le dire autrement ferait croire que le plan
   // manque.
   feststellungen: "Die Feststellungen (Zeitbefund) wurden für diesen Zeitraum nicht gelesen.",
+  // ET « GELESEN, ABER NOCH OFFEN » IST NICHT « NICHT GELESEN » (01.10.2026,
+  // mesuré à l’écran dès que la source a été branchée) : avec le Zeitbefund lu
+  // et quatre jours sur cinq constatés, la ligne annonçait encore que les
+  // constats « n’ont pas été lus ». C’était faux, et un examen qui se trompe
+  // sur la raison de son propre inconnu envoie chercher au mauvais endroit.
+  feststellungen_teilweise: "Der Zeitbefund ist gelesen; für diese Tage steht die Feststellung noch aus.",
   lnDeckung: "Die LN-Deckung wurde nicht gelesen.",
   qualifikationen: "Die Qualifikationen wurden nicht gelesen.",
   // La validité est connue, le JOUR DU DÉPÔT ne l'est pas : la maison
@@ -123,7 +129,13 @@ function punktLeistungen(schichten) {
   const offen = schichten.filter((s) => s && s.festgestellt !== true && s.festgestellt !== false);
   const teile = [{ zahl: festgestellt.length, text: "Schicht(en) festgestellt" }];
   if (offen.length) teile.push({ zahl: offen.length, text: "ohne Feststellung" });
-  if (offen.length) teile.push({ zahl: null, text: PROBE_UNBEWERTET.feststellungen });
+  // La source est MUETTE quand aucune Schicht du périmètre ne porte de
+  // constat ; dès qu’une seule en porte un, elle a été lue et c’est le
+  // constat de ces jours-là qui manque. Deux phrases, deux causes.
+  const stumm = offen.length === schichten.length;
+  if (offen.length) {
+    teile.push({ zahl: null, text: stumm ? PROBE_UNBEWERTET.feststellungen : PROBE_UNBEWERTET.feststellungen_teilweise });
+  }
   return zeile({
     punkt: def.punkt, bezeichnung: def.bezeichnung,
     // Des prestations constatées sont un FAIT, pas une conformité : la ligne

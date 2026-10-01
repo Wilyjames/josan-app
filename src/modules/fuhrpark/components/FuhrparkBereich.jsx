@@ -29,6 +29,7 @@ function useFormularSichtbar(offen) {
 }
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import { dateLabel, isoDay, dayDate, heuteIso, monthKey } from "../../../lib/dates.js";
@@ -2090,7 +2091,10 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
   //   bouton d'écriture ne peut être oublié, y compris ceux ajoutés plus tard.
   const nurLesen = !darfFuhrparkSchreiben(drole, schreibRechte);
   // Wortlaut 24.07 : toute Zuordnung porte le NOM de qui l'a faite + la DATE.
-  const akteur = DROLE_LABEL[drole] || tt("Fuhrpark");
+  // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
+  // une personne dans chaque écriture ; la personne de la session d'abord, le
+  // rôle en dernier recours (patron de la maison, App.jsx l.2530).
+  const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Fuhrpark");
   const inhalt = (() => {
     switch (view) {
     case "fzzuord":    return <ZuordnungTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />;

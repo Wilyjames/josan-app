@@ -35,6 +35,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { istAtws, boxenZahl } from "../../lib/atws.js";
+// 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur).
+import { verbrauchsartRegel } from "./verbrauchsart.js";
 
 // `lib/format.js` et `lib/atws.js` n'importent rien du module Material : ce
 // fichier peut donc être lu par `lib/checkliste.js` et par le moteur du
@@ -556,9 +558,15 @@ const LEERE_IST = () => ({
  *  traduisent par « unbekannt / zu bestätigen ». Une sortie de Lager ne le
  *  remplit jamais : c'est toute la règle de l'update 12.
  *
- *  `offen` = sorti − utilisé − rendu − perdu : ce qui est encore dehors et
- *  dont personne n'a dit ce qu'il devenait. Il vaut `null` quand rien n'est
- *  sorti — « rien dehors » et « zéro en suspens » ne se disent pas pareil.
+ *  `offen` = sorti − rendu − perdu, MOINS utilisé SEULEMENT POUR UN
+ *  CONSOMMABLE RENSEIGNÉ (décision 38, 01.10.2026) : ce qui est encore dehors
+ *  et dont personne n'a dit ce qu'il devenait. Un durable utilisé revient — le
+ *  compter comme soldé ferait croire rentrée une pièce qui est encore sur la
+ *  voie ; un article que personne n'a renseigné compte comme durable, parce
+ *  que le défaut penche du côté qui garde la trace. `inventar` (les fiches du
+ *  catalogue) porte la colonne ; sans lui, chaque article prend le défaut.
+ *  Il vaut `null` quand rien n'est sorti — « rien dehors » et « zéro en
+ *  suspens » ne se disent pas pareil.
  *
  *  UNE SCHICHT ANNULÉE (`storniert`) révoque la demande et la réservation,
  *  et LAISSE les mouvements constatés. Le concept l'écrit ainsi ; la maison
@@ -566,8 +574,13 @@ const LEERE_IST = () => ({
  *  porte ce que la demande valait.
  */
 export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
-  storniert = false } = {}) {
+  storniert = false, inventar = null } = {}) {
   const sk = schichtSchluessel(schicht);
+  // La fiche du catalogue de chaque article, par son id — la colonne de la
+  // décision 38 y vit. `inventar` absent : aucune fiche, chaque article prend
+  // le défaut (durable), et la ligne le DIT (`verbrauchsart: null`).
+  const fiche = new Map((Array.isArray(inventar) ? inventar : [])
+    .filter((a) => a && a.id != null).map((a) => [String(a.id), a]));
   const { bewegungen: eindeutig, zusammengefasst } = bewegungenEntdoppeln(bewegungen);
 
   const zeilen = new Map();
@@ -627,6 +640,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
     const einheiten = [...z.einheiten];
     const hatVerbrauch = z.verbrauchZeilen.length > 0;
     const draussen = z.ist.ausgegeben > 0 || z.ist.angekommen > 0;
+    const regel = verbrauchsartRegel(z.artikelId != null ? fiche.get(String(z.artikelId)) : null);
     const plan = z.plan;
     const widerrufen = storniert && plan
       ? { menge: plan.menge, einheit: plan.einheit, grund: "Schicht storniert" }
@@ -647,10 +661,16 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
       // LE FAIT CONFIRMÉ, ET RIEN D'AUTRE.
       bestaetigterVerbrauch: hatVerbrauch ? z.ist.benutzt : null,
       verbrauchBelege: z.verbrauchZeilen.map((b) => b.beleg).filter(Boolean),
-      // CE QUI EST ENCORE DEHORS SANS RÉPONSE.
+      // CE QUI EST ENCORE DEHORS SANS RÉPONSE. Le Verbrauch ne s'en retire
+      // que pour un consommable renseigné (décision 38).
       offen: draussen
-        ? R3(z.ist.ausgegeben - z.ist.benutzt - z.ist.zurueck - z.ist.verloren)
+        ? R3(z.ist.ausgegeben - (regel.soldiert ? z.ist.benutzt : 0) - z.ist.zurueck - z.ist.verloren)
         : null,
+      // LA RÈGLE QUI A JOUÉ, NOMMÉE : la valeur renseignée (`null` = nicht
+      // angegeben, le défaut a joué), et sa phrase.
+      verbrauchsart: regel.art,
+      verbrauchSoldiert: regel.soldiert,
+      verbrauchsartSatz: regel.satz,
       zustand: dominanterZustand(z.ist, plan, storniert),
       ereignisse: z.ereignisse, scans: z.scans,
       herkunft: z.herkunft,

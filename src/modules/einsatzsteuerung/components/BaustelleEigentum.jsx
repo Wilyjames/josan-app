@@ -10,8 +10,9 @@
 //  246) et ne savait le lire qu'au Schicht-Detail, jour par jour : un chantier
 //  de trois semaines demandait quinze gestes, et un seul jour oublié laissait
 //  la fiche sans section. Le Baustellenkasten porte désormais sa marque, pour
-//  tous ses jours ; un jour que le Schicht-Detail tranche autrement garde la
-//  sienne (`tagEigentum`, lib/checkliste.js).
+//  tous ses jours (`tagEigentum`, lib/checkliste.js). Depuis le 01.10.2026 il
+//  est le SEUL endroit où elle se pose, et elle entraîne Personal, Material et
+//  Leistung.
 //
 //  CE QU IL N EST PAS. Il n'écrit rien. Aucun repository n'est importé : le
 //  composant rend la marque NEUVE à son appelant par `onChange(eigentumNeu)`
@@ -67,9 +68,24 @@ export default function BaustelleEigentum({ eigentum = null, onChange, nurLesen 
           {tt(WERT_TEXT[wert] || WERT_TEXT.unbekannt)}
         </span>
       </div>
+      {/* 01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout
+          doit aller chez josan ( personal , material , leistung usw..) si c est
+          une fremdfirma tout es pour la fremdfirma ». Un seul choix, ici ; le
+          Schicht-Detail n'a plus de menu à quatre lignes, et la phrase dit ce
+          que le choix entraîne. */}
       <div className="hint">
-        {tt("Gilt für alle Tage dieser Baustelle. Ein Tag, der im Schicht-Detail anders festgelegt ist, behält seine Angabe.")}
+        {tt("Gilt für alle Tage dieser Baustelle. Personal, Material und Leistung folgen dieser Angabe.")}
       </div>
+      {wert !== EIGENTUM_WERT.UNBEKANNT && (
+        <div className="bei-zeile" data-anker="baustelle-eigentum.folge">
+          <span className="bei-label">{tt("Personal, Material und Leistung")}</span>
+          <span className={"wchip " + (WERT_CHIP[wert] || "amber")}>
+            {wert === EIGENTUM_WERT.FREMD
+              ? ((e && e.firma) || tt(WERT_TEXT.fremd))
+              : tt(WERT_TEXT.josan)}
+          </span>
+        </div>
+      )}
       {!lesen && (
         <div className="bei-wahl" role="group" aria-label={tt("Eigentum der Maßnahme")}>
           {EIGENTUM_WERTE.map((w) => (

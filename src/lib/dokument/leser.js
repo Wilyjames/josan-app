@@ -120,6 +120,10 @@ function rohFinder(quellen) {
   const protokolle = nachId(fp.protokolle);
   const qualis = nachId(q.qualis);
   const ausgang = nachId(q.ausgangsdokumente);
+  // La pièce BRUTE du dossier d'un salarié : c'est elle qui sait si la date
+  // que le centre affichait était une ÉMISSION (`ausgestelltAm`) ou le jour
+  // de la saisie (`createdAt`). Sans elle, les deux se ressemblent.
+  const maDok = nachId((q.verwaltung || {}).maDokumente);
   const fotos = q.fotos || {};
   return {
     ln: (key) => (q.lnState || {})[key] || null,
@@ -129,6 +133,7 @@ function rohFinder(quellen) {
     fahrzeugDok: (id) => fzDok.get(String(id)) || null,
     protokoll: (id) => protokolle.get(String(id)) || null,
     quali: (id) => qualis.get(String(id)) || null,
+    maDok: (id) => maDok.get(String(id)) || null,
     ausgang: (id) => ausgang.get(String(id)) || null,
     ausgangListe: liste(q.ausgangsdokumente),
   };
@@ -209,6 +214,21 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     zeiger: [],
     leistung: null,
     eingangAm: dok.datum || null,
+    // 01.10.2026 · DÉCISION 27 — « ÉMIS LE » ET « DÉPOSÉ LE » NE SONT PAS LA
+    // MÊME DATE, et la fiche doit pouvoir dire laquelle elle montre. L'écran
+    // rendait la date d'émission si elle était connue, sinon le jour de la
+    // saisie, sans jamais dire laquelle : une date qui ressemble à une réponse
+    // se recopie ensuite dans un courrier.
+    //
+    // TROIS ÉTATS, comme partout ici, et c'est `quelleFeld` qui les sépare :
+    //   { am: "2025-10-10", quelleFeld: "ausgestelltAm" }  l'émission est connue ;
+    //   { am: null, quelleFeld: "ausgestelltAm" }          la source a ce champ,
+    //                                                      il est vide : émission inconnue ;
+    //   { am: null, quelleFeld: null }                     cette source n'a pas
+    //                                                      de notion d'émission.
+    // La date de dépôt n'est JAMAIS empruntée pour remplir `am` : c'est
+    // exactement l'emprunt que la décision condamne.
+    ausgestellt: { am: null, quelleFeld: null },
     gueltig: { von: null, bis: dok.gueltigBis || null, quelleFeld: null },
     zustand: { bearbeitung: dok.bearbStatus || dok.startStatus || "neu", notiz: dok.bearbNotiz || null, objekt: null },
     herkunft: { modul: praefix || null, quelleId, quelleIds: [quelleId], view: h.view || null, ref: h },
@@ -276,11 +296,16 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     if (p.fahrzeugId) z({ art: "fahrzeug", id: p.fahrzeugId, rolle: "betrifft", gesetztVon: p.wer, gesetztAm: p.ts || null });
     if (p.maId) z({ art: "person", id: p.maId, rolle: "betrifft" });
   } else if (praefix === "md") {
+    const d = roh.maDok(rest);
     z({ art: "person", id: h.id, rolle: "betrifft" });
     if (e.gueltig.bis) e.gueltig.quelleFeld = "ablaufAm";
     // `datum` du centre est l'`ausgestelltAm` quand il existe : une date
     // d'émission, pas une réception. La réception inconnue reste inconnue.
     e.eingangAm = null;
+    // La pièce du personnel est la SEULE source qui porte une émission. Le
+    // champ existe donc toujours ici ; sa valeur peut manquer, et alors la
+    // fiche dira « émission inconnue » au lieu du jour de la saisie (`createdAt`).
+    e.ausgestellt = { am: (d && tagIso(d.ausgestelltAm)) || null, quelleFeld: "ausgestelltAm" };
   } else if (praefix === "quali") {
     const q = roh.quali(rest) || {};
     z({ art: "person", id: h.maId || q.maId, rolle: "weistNach", gesetztVon: q.von || null });
@@ -306,6 +331,11 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
       e.aktuelleVersionId = akt ? akt.id : null;
       e.typ = r.vorlage || null;
       e.zustand.objekt = r.zustand || null;
+      // UN DOCUMENT QUI SORT DE LA MAISON EST ÉMIS PAR ELLE : le jour de son
+      // tirage est son émission, et c'est la seule date d'émission que la
+      // maison puisse connaître avec certitude. Un document préparé mais
+      // jamais tiré n'a pas d'émission, et le champ le dit.
+      e.ausgestellt = { am: (r.ausgabe && tagIso(r.ausgabe.am)) || null, quelleFeld: "ausgabe.am" };
       const sids = Array.isArray(r.sids) ? r.sids : null;
       const zr = r.zeitraum || null;
       const tage = sids && sids.length
@@ -375,6 +405,13 @@ function zusammenfuehren(teile) {
     ? { von: vons[0] || tage[0] || null, bis: biss[biss.length - 1] || tage[tage.length - 1] || null, sids, tage: tage.length ? tage : null }
     : null;
   const eingaenge = teile.map((t) => t.eingangAm).filter(Boolean).sort();
+  // L'ÉMISSION D'UN PAPIER EST CELLE DU PAPIER, pas celle d'une de ses copies :
+  // deux fiches du même fichier portent la même, et une émission connue ne se
+  // perd pas derrière une copie qui l'ignore. Le champ d'origine suit la
+  // valeur qu'on garde.
+  const mitAusstellung = teile.find((t) => t.ausgestellt && t.ausgestellt.am)
+    || teile.find((t) => t.ausgestellt && t.ausgestellt.quelleFeld)
+    || erste;
   const rueckgabe = teile.find((t) => t.herkunft.modul === "ausgangsdokument-rueckgabe");
   return {
     ...erste,
@@ -383,6 +420,7 @@ function zusammenfuehren(teile) {
     name: erste.name,
     dateien, zeiger: zeigerListe, leistung,
     eingangAm: eingaenge[0] || null,
+    ausgestellt: mitAusstellung.ausgestellt,
     zustand: {
       ...erste.zustand,
       bearbeitung: staende.length === 1 ? staende[0] : "uneinheitlich",
@@ -551,11 +589,26 @@ export function gruppieren(eintraege, { nach = "woche", achse = "leistung" } = {
     } else if (e.leistung) {
       tage = e.leistung.tage && e.leistung.tage.length ? e.leistung.tage : tageZwischen(e.leistung.von, e.leistung.bis);
     }
-    const schluessel = [...new Set(tage.map(schluesselVon).filter(Boolean))];
+    const schluessel = [...new Set(tage.map(schluesselVon).filter(Boolean))].sort();
     if (!schluessel.length) { ohneDatum.push(e); continue; }
+    // 01.10.2026 · DÉCISION 30 — UN LN QUI CHEVAUCHE DEUX PÉRIODES.
+    // « Une référence dans chaque groupe traversé, et le groupe du début porte
+    // la pièce. » Ranger un LN de fin septembre dans le seul mois de septembre
+    // le ferait disparaître de la vue d'octobre, où quelqu'un travaille et le
+    // cherchera ; le montrer deux fois sans rien dire le ferait compter deux
+    // fois. L'entrée est donc dans CHAQUE groupe qu'elle touche, et chaque
+    // exemplaire dit ce qu'il est : `beginnt` pour celui du début, qui porte
+    // la pièce, `fortsetzung` pour les suivants, qui n'en sont que la
+    // référence et nomment le groupe où elle a commencé.
+    // `gesamt` ne bouge pas : il compte des `wurzel`, et une entrée n'en a
+    // qu'une, quel que soit le nombre de groupes qu'elle traverse.
+    const [beginn] = schluessel;
     for (const k of schluessel) {
       if (!gruppen.has(k)) gruppen.set(k, []);
-      gruppen.get(k).push(e);
+      gruppen.get(k).push({
+        ...e,
+        imGruppe: { beginnt: k === beginn, fortsetzung: k !== beginn, beginntIn: beginn },
+      });
     }
   }
   return {

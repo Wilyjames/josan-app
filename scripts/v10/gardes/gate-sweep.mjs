@@ -194,12 +194,20 @@ export const IDIOM = {
   // LA REPONSE A UNE CLOCHE : on la RETIRE. §11.1 de la maison — « l'emetteur
   // retire, avec l'id qu'il avait utilise ».
   glockeZurueck: new RegExp("\\bzurueckziehen\\s*\\(|\\bziehe[A-Za-z\\$_]*Zurueck\\s*\\("),
-  entscheidet: /(entscheid|genehmig|ablehn|freigeb|freigab|bestaetig|schliess|oeffn|zuweis|anforder|melden|storn|pruef|eskalier|zurueckweis|umsetz)/i,
+  // 01.10.2026 · clause 301 ④ — `oeffn` NE LIT PLUS LE PARTICIPE. Le verbe
+  // visé est `oeffnen`, rouvrir une clôture ; `geoeffnet` (dokumentAblage,
+  // concept LN digital §3.4) CONSTATE qu'un écran s'est ouvert, il ne décide
+  // rien et ne défait rien. Le mot tombait dans les deux motifs : N1 « décide
+  // sans prévenir », et R0 « est un retour ». Le préfixe `ge` du participe est
+  // exclu, et lui seul : `wiedereroeffnen`, `monatOeffnen`, `kwOeffnen`
+  // restent lus comme avant (aucune autre porte de la maison ne porte
+  // `geoeffn`, mesuré sur le registre du 01.10).
+  entscheidet: /(entscheid|genehmig|ablehn|freigeb|freigab|bestaetig|schliess|(?<!ge)oeffn|zuweis|anforder|melden|storn|pruef|eskalier|zurueckweis|umsetz)/i,
   // Les portes qui DÉFONT : elles exigent un motif, et elles SONT un retour.
   // `oeffnen` en fait partie : dans cette maison, rouvrir un mois ou un cas
   // clos, c'est défaire une clôture (abschluss/repository.js#oeffnen, le
   // modèle que les autres modules recopient).
-  rueckweg: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|zurueck|aufheb|verwerf|widerruf|wiederherstell|reaktivier|oeffn|rueckgaengig|zuruecksetz|abbrech|absag|aussteig|ausgetret|leeren|trennen|ablehn|abweis|zurueckweis|papierkorb|richtigstell|korrigier|entkoppel|abmeld)/i,
+  rueckweg: /(loesch|entfern|storn|zuruecknehm|zurueckzieh|zurueck|aufheb|verwerf|widerruf|wiederherstell|reaktivier|(?<!ge)oeffn|rueckgaengig|zuruecksetz|abbrech|absag|aussteig|ausgetret|leeren|trennen|ablehn|abweis|zurueckweis|papierkorb|richtigstell|korrigier|entkoppel|abmeld)/i,
   // LA PORTE QUI SE DÉFAIT ELLE-MÊME. `statusSetzen(id, status)`,
   // `inventarFeld(id, feld, wert)`, `regelnSpeichern(r)` : le même geste
   // repose l'autre valeur. Exiger d'elles une porte JUMELLE reviendrait à
@@ -856,13 +864,44 @@ export function kontrollenVon(tor) {
   // sa relecture et son écriture ne sont pas les mêmes lignes que celles de
   // l'implémentation, et les mesurer ensemble faisait disparaître 56 refus
   // parfaitement placés (mesuré le 17.09).
+  // 01.10.2026 · clause 301 ④ — LE LECTEUR LOCAL, RECONNU PAR SA DÉFINITION.
+  // `dokumentAblage` relit son magasin par `await lies()`, un helper du
+  // fichier dont le corps est `await sGet(DOKUMENTE_KEY, [])`. Le vocabulaire
+  // ci-dessus ne connaît que `sGet`, `kv.`, `_roh.`… : la relecture passait
+  // inaperçue, et `schon_angenommen`, refus de second clic posé exactement où
+  // il faut, ressortait en D1. Aucun nom n'est écrit ici : un helper du corpus
+  // compte comme lecteur si SA définition relit l'état (le même motif) et
+  // n'écrit rien (aucune marque d'écriture) — la définition est la preuve.
+  const lokaleLeser = [];
+  for (const seg of new Set(korpus.map((z) => z.seg || 0))) {
+    if (!seg) continue;
+    const stueck = korpus.filter((z) => (z.seg || 0) === seg);
+    const kopf = /^\s*(?:export\s+)?(?:const|let|var|(?:async\s+)?function)\s+([A-Za-z_$][\w$]*)/
+      .exec(stueck[0].code);
+    if (kopf && stueck.some((z) => IDIOM.liestZustand.test(z.code))
+      && !stueck.some((z) => IDIOM.schreibMarke.test(z.code))) lokaleLeser.push(kopf[1]);
+  }
+  const lokalerLeser = lokaleLeser.length
+    ? new RegExp("\\bawait\\s+(?:" + lokaleLeser.map((n) => n.replace(/[$]/g, BS + "$")).join("|") + ")\\s*\\(")
+    : null;
+  // LE LECTEUR LOCAL N'EST CONSULTÉ QU'EN SECOND. Essayé d'emblée, il avançait
+  // la fenêtre de recherche dans seize portes déjà vertes, qui citaient alors
+  // un verrou de mois ou un refus de droit au lieu de leur vrai refus de
+  // second clic (mesuré contre le balayage d'avant, 01.10). Le vocabulaire de
+  // la maison juge donc d'abord, seul et inchangé ; le lecteur local ne parle
+  // que là où il n'a vu aucune relecture suivie d'un refus.
+  const strengLiest = (c) => IDIOM.liestZustand.test(c);
+  const mitLokalem = (c) => IDIOM.liestZustand.test(c) || lokalerLeser.test(c);
+  let iRefus = refusNachRelektuere(strengLiest);
+  if (iRefus < 0 && lokalerLeser) iRefus = refusNachRelektuere(mitLokalem);
+  function refusNachRelektuere(liestZustand) {
   let iRefus = -1;
   for (const seg of [...new Set(korpus.map((z) => z.seg || 0))]) {
     const von = korpus.findIndex((z) => (z.seg || 0) === seg);
     const bis = korpus.findLastIndex((z) => (z.seg || 0) === seg);
     let lies = -1, schreib = -1;
     for (let i = von; i <= bis; i++) {
-      if (lies < 0 && IDIOM.liestZustand.test(korpus[i].code)) lies = i;
+      if (lies < 0 && liestZustand(korpus[i].code)) lies = i;
       if (schreib < 0 && IDIOM.sSet.test(korpus[i].code)) schreib = i;
     }
     if (lies < 0 || (schreib >= 0 && schreib < lies)) continue;
@@ -894,12 +933,20 @@ export function kontrollenVon(tor) {
       break;
     }
   }
+  return iRefus;
+  }
   // LE SECOND CLIC QUE LA PORTE NOMME AU LIEU DE LE REFUSER. Doctrine K1690 :
   // une ecriture qui ne change rien se NOMME (`unveraendert`), elle ne
   // disparait pas du recit. Verifie : le mot ET la comparaison qui le calcule,
   // sur la meme ligne — le mot seul ne suffirait pas.
+  // 01.10.2026 · clause 301 ④ — LE MOT PEUT ÊTRE UNE VALEUR. `nachfuehren`
+  // rend `{ art: "unveraendert" }` quand le contenu est le même : la ligne
+  // nue efface les chaînes, et le mot disparaissait avec elles. La chaîne
+  // EXACTE se lit donc sur la ligne brute, comme D5 lit `"archiviert"` ; la
+  // comparaison, elle, reste exigée sur la ligne nue.
   const benanntGleich = korpus.some((z) =>
-    /\bunveraendert\b/.test(z.code) && /[=!]==/.test(z.code));
+    (/\bunveraendert\b/.test(z.code) || /(["'`])unveraendert\1/.test(z.txt || ""))
+    && /[=!]==/.test(z.code));
   k["DOUBLE CLICK"] = !schreibend ? ohne(nichtSchreibend)
     : (iRefus >= 0
       ? gruen("", { nr: korpus[iRefus].nr, beleg: korpus[iRefus].txt.trim().slice(0, 90) })
@@ -1117,14 +1164,41 @@ export function gruendePrueferVon(wurzel = SRC) {
  *  CASCADE (`ohneWache`) prétend qu'une autre porte la joue et a déjà jugé le
  *  droit : cette carte le VÉRIFIE. Le fichier qui DÉFINIT le repository ne
  *  compte pas (une porte qui s'appelle elle-même ne prouve rien), et une
- *  déclaration que personne n'appelle retombe en rouge. */
+ *  déclaration que personne n'appelle retombe en rouge.
+ *
+ *  01.10.2026 · clause 301 ④ — LES NOMS DES MAGASINS SONT LUS, PAS DEVINÉS.
+ *  La carte ne reconnaissait qu'un nom en `…Repository` ou `…Tor` : un magasin
+ *  construit par `seriellesRepository` ou `mitWache` sous un autre nom
+ *  (`dokumentAblage`) n'avait AUCUN appelant à ses yeux, et chacune de ses
+ *  portes CASCADE retombait en rouge alors que dix fichiers l'appellent. Les
+ *  noms exportés de ces constructions entrent donc dans la carte, lus dans le
+ *  code à chaque balayage : aucune liste à tenir, aucun nom écrit ici. */
+const MAGASIN_EXPORT = /export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*(?:seriellesRepository|mitWache)\s*\(/g;
+const regexSicher = (s) => s.replace(/[$]/g, BS + "$");
+/** Le magasin `name` est-il CONSTRUIT dans ce texte (file ou garde seule) ? */
+export function istMagasinKonstruiert(text, name) {
+  return new RegExp("export\\s+const\\s+" + regexSicher(name)
+    + "\\s*=\\s*(?:seriellesRepository|mitWache)\\s*\\(").test(text);
+}
 export function ruferVon(wurzel = SRC) {
   const raus = new Map();
   const dateien = [...jsDateien(wurzel), ...jsxDateien(wurzel)];
-  for (const f of dateien) {
-    const text = readFileSync(f, "utf8");
-    for (const m of text.matchAll(/\b([a-zA-Z_$][\w$]*(?:Repository|Tor))\s*\.\s*([a-zA-Z_$][\w$]*)\s*\(/g)) {
-      if (new RegExp("export\\s+const\\s+" + m[1] + "\\s*=").test(text)) continue;
+  const texte = dateien.map((f) => [f, readFileSync(f, "utf8")]);
+  const magasine = new Set();
+  for (const [f, text] of texte) {
+    if (!f.endsWith(".js")) continue;
+    for (const m of text.matchAll(MAGASIN_EXPORT))
+      if (!/(Repository|Tor)$/.test(m[1])) magasine.add(m[1]);
+  }
+  const andere = magasine.size
+    ? new RegExp("\\b(" + [...magasine].map(regexSicher).join("|")
+      + ")\\s*\\.\\s*([a-zA-Z_$][\\w$]*)\\s*\\(", "g")
+    : null;
+  for (const [f, text] of texte) {
+    const treffer = [...text.matchAll(/\b([a-zA-Z_$][\w$]*(?:Repository|Tor))\s*\.\s*([a-zA-Z_$][\w$]*)\s*\(/g)];
+    if (andere) treffer.push(...text.matchAll(andere));
+    for (const m of treffer) {
+      if (new RegExp("export\\s+const\\s+" + regexSicher(m[1]) + "\\s*=").test(text)) continue;
       const cle = m[1] + "." + m[2];
       if (!raus.has(cle)) raus.set(cle, new Set());
       raus.get(cle).add(relSrc(f));
@@ -1159,7 +1233,15 @@ export function balayen(wurzel = SRC, opt = {}) {
     const funktionen = hilfsFunktionen(zeilen, nz);
     const rel = relSrc(p);
     for (const repo of repositoriesVon(text, p)) {
-      if (!/(Repository|Tor)$/.test(repo.exportName)) continue;
+      // 01.10.2026 · clause 301 ④ — LE NOM NE FAIT PLUS LE MAGASIN. Le filtre
+      // écartait tout ce qui ne finit pas en `Repository`/`Tor`, et avec lui
+      // les vingt-cinq portes de `dokumentAblage` (six lectures, dix-neuf
+      // écritures, comptées le 01.10 : 588 portes avant, 613 après), gardées
+      // mais jamais balayées. Entre désormais tout objet CONSTRUIT par
+      // `seriellesRepository` ou `mitWache`, quel que soit son nom ; l'objet
+      // nu garde l'exigence du nom (forme (b) de repositoriesVon), parce que
+      // rien d'autre ne le distingue d'un objet qui n'est pas un magasin.
+      if (!/(Repository|Tor)$/.test(repo.exportName) && !istMagasinKonstruiert(text, repo.exportName)) continue;
       const namen = new Set(repo.methoden.map((m) => m.name));
       for (const m of repo.methoden) {
         const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);

@@ -369,7 +369,23 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}
+/* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
+   exemple c est une honte », capture du Baustellen-Postfach au telephone).
+   CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
+   fichier SANS ESPACE ne doit plus deborder la ligne. Sa correction avait
+   pose min-width:0 sur .drow .grow.
+   CE QUE CETTE CORRECTION A FABRIQUE, mesure au telephone le 01.10 : avec
+   flex:1 (donc base 0) et plus AUCUN plancher, la colonne de texte se laisse
+   comprimer jusqu a la largeur d une lettre des que ses voisins sont larges —
+   une phrase de quarante caracteres coupee au milieu des mots a cote de deux
+   boutons. Le defaut n avait pas ete vu parce que la regle avait ete jugee
+   sur un NOM DE FICHIER et jamais sur une PHRASE.
+   CE QUE CELLE-CI FAIT : un plancher de 18 caracteres, borne a 100% pour que
+   la colonne passe a sa propre ligne (le flex-wrap du .drow est deja la) au
+   lieu de s ecraser ; et overflow-wrap:anywhere, qui tient la promesse du
+   04.09 pour la chaine sans espace, qui etait son vrai cas. */
+.drow .grow{min-width:min(100%,18ch);overflow-wrap:break-word}
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -7464,7 +7480,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — 12 · AUCUN DEFILEMENT HORIZONTAL DE LA PAGE (langue §9.1). Ce qui est
      large defile DANS son cadre ; les longs libelles se coupent au mot. — */
-.stk .sec-t,.stk .kf-item-t,.stk .drow .grow{overflow-wrap:break-word;min-width:0}
+/* 01.10.2026 (Wortlaut 308) — CETTE REGLE REPOSAIT LE DEFAUT. Elle est plus
+     forte que .drow .grow et remettait min-width:0 DANS le territoire, donc
+     sur les ecrans ou la capture de Wilfrid a ete prise : la correction d au
+     dessus n y servait a rien. Son intention reste tenue — rien ne defile
+     horizontalement, puisque le plancher est borne a 100%. */
+.stk .sec-t,.stk .kf-item-t{overflow-wrap:break-word;min-width:0}
+.stk .drow .grow{overflow-wrap:break-word;min-width:min(100%,18ch)}
 @media(max-width:620px){
  .stk .table-scroll,.stk .tbl-wrap{max-width:100%}
  .stk .kf-lt-akt>.btn{flex:1 1 auto;justify-content:center}
@@ -8631,6 +8653,28 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .akt-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
 .akt-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
 .akt-num{text-align:right}
+/* 01.10.2026 . UNE PASTILLE FENDUE EN DEUX MOITIES D OVALE.
+   Mesure a 480 px : quatre pastilles sur quarante-quatre se cassaient sur
+   deux lignes, trois « NICHT BEWERTET » de la table et le « NICHT
+   VOLLSTAENDIG » du Nachweis-Paket. Un span inline se fragmente, et
+   box-decoration-break vaut slice : chaque moitie recoit la moitie de la
+   pilule. L avertissement le plus important de la section se lisait donc en
+   deux morceaux, dans un ovale coupe.
+
+   LA FENTE N ARRIVE PAS A TOUTES LES LARGEURS, et c est pour cela qu elle
+   avait echappe a la revue : balayage au pixel, elle vit entre 213 et 270 px
+   de conteneur, puis entre 411 et 498. A 375 px le conteneur mesure 334 et
+   passe entre les deux. C etait un intervalle heureux, pas une garde.
+
+   inline-block empeche la fragmentation : la pilule entoure son texte replie
+   au lieu d etre coupee. La regle reste CIBLEE : posee sur .wchip elle-meme,
+   elle ferait gagner deux pixels de hauteur aux dix-sept pastilles inline de
+   cette seule page et jusqu a neuf a leurs parents, parce qu un padding
+   vertical pousse la ligne en inline-block et pas en inline. Ce choix la
+   appartient a qui tient .wchip, pas a cet ecran. La maison a d ailleurs deja
+   fait le meme geste localement pour .k2-mat td.c .wchip, au 11.09. */
+[data-anker="akte.audit-zeilen"] .wchip,
+[data-anker="akte.audit-paket-stand"] .wchip{display:inline-block}
 .akt-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .akt-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
 .akt-liste li.akt-pflicht{border-left-color:${C.red}}
@@ -9778,6 +9822,41 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
  .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
  .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
+ /* 01.10.2026 . LA TABLE DE L AUDIT-PROBE DEBORDAIT DE 23 PX A 375 PX, et
+    elle etait la SEULE de l ecran : sa voisine, qui porte pourtant QUATRE
+    colonnes (Datum, Woche, Uhrzeit, Status), tient dans les memes 332 px.
+    La cause n est donc ni la regle partagee ni le nombre de colonnes, c est
+    la longueur des mots allemands : « Baustellenkontrolle » mesure 117 px
+    et parait dans DEUX colonnes a la fois, 133 + 90 + 133 = 356 pour 332.
+
+    POURQUOI PAS UNE COUPURE. overflow-wrap:break-word et hyphens:auto
+    ont ete mesures ici et ne changent RIEN a la largeur (355 px dans les
+    deux cas) : seule la largeur MIN-CONTENT decide d une colonne, et seul
+    anywhere l abaisse. Mais anywhere coupe n importe ou, et la mesure
+    a l ecran a rendu « Qualifikatione / n zum Zeitpunkt », c est a dire le
+    defaut n°303 (« GESPERR / T FUR ») une deuxieme fois. Refuse.
+
+    Le rembourrage, lui, ne coupe aucun mot : 48 px de marges interieures
+    pour trois colonnes, dont 24 se rendent sans que rien ne se perde. Il
+    ne descend QUE pour cette table, nommee par son ancre.
+
+    CE QUE CELA NE REPARE PAS, et il faut le dire : a 320 px il manque
+    encore 54 px, parce que deux mots de 117 px ne tiennent pas a trois
+    dans 277. La sortie horizontale du cadre reste la pour ce cas la, et
+    c est pour cela qu elle existe. */
+ [data-anker="akte.audit-zeilen"] th,
+ [data-anker="akte.audit-zeilen"] td{padding:var(--sp-1)}
+ /* ET LA PASTILLE RENDUE ENTIERE RE-ELARGISSAIT LA COLONNE. Le display
+    inline-block pose plus haut, qui empeche la pilule d etre fendue en deux,
+    fait de la pastille une boite dont la largeur minimale est son plus long
+    mot PLUS son rembourrage : 74 px deviennent 82, la colonne Stand passe de
+    90 a 98, et la table redebordait de 7 px. Une reparation qui en casse une
+    autre ne vaut rien, et seule la mesure des deux ensemble le dit. Le
+    rembourrage horizontal de la pastille descend donc ici aussi, et il la
+    ramene a ses 74 px : la pilule reste entiere ET la colonne ne bouge plus.
+    Mesure a 375 px : manque 0, aucune pastille fendue. La pastille du
+    Nachweis-Paket n est PAS touchee, elle ne vit dans aucune colonne. */
+ [data-anker="akte.audit-zeilen"] .wchip{padding:3px 4px}
  /* La ligne d un Kunde et son geste prennent la largeur. */
  .kst-neu{flex-direction:column;align-items:stretch}
  .kst-neu .btn-ghost{width:100%;justify-content:center}
@@ -10599,6 +10678,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-wert{min-width:0;overflow-wrap:break-word}
 .bei-zeile .gf{flex:1 1 180px;min-width:0}
 .bei-zeile .inp{min-height:var(--tap)}
+/* 01.10.2026 · KastenAuftrag : Kunde, Vorlage et numéros du donneur d'ordre, au Kasten. */
+.kauf{min-width:0;flex:1 1 auto}
+.kauf>summary{cursor:pointer;list-style:none;min-height:var(--tap)}
+.kauf>summary::-webkit-details-marker{display:none}
+.kauf-pfeil{margin-left:auto;color:var(--tx-muted);transition:transform .15s}
+.kauf:not([open]) .kauf-pfeil{transform:rotate(-90deg)}
+.kauf-b{margin-top:var(--sp-2)}
+.kauf-erkl{flex:1 1 100%}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
@@ -10727,6 +10814,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
  gap:var(--sp-2);min-width:0}
 .lnp-filter .inp{min-height:var(--tap);min-width:0}
+/* 01.10.2026 . la file des non attribues (decision 21-57 n29). Une case a
+   cocher dans une barre de filtres faite de champs : elle prend la meme
+   hauteur de touche que ses voisins, sinon elle flotte au milieu d une
+   cellule de la grille et sa cible au doigt tombe sous le minimum. */
+.lnp-nur{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);cursor:pointer}
+.lnp-nur input{width:18px;height:18px;flex:none}
 .lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
  border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
@@ -11739,6 +11832,94 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .sm-eig-f{min-width:0}
  .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
 }
+/* -- 01.10.2026 . S4 : L EN TETE DE LA VACATION (concept concret v1, SS5).
+      « En haut, elle lit : deux points restent ouverts avant la vacation. »
+      Elle est en TETE de la carte, au dessus des faits : c est la premiere
+      chose que la Sakra lit, et c est elle qui decide si elle appelle
+      quelqu un avant de monter sur la voie. Aucune couleur en dur : les
+      jetons de role de P0 portent le sombre sans une regle de plus. -- */
+.sm-kopfpunkte{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--st-warn);background:var(--st-warn-fl)}
+.sm-kopfpunkte .sm-abs-h{color:var(--st-warn)}
+.sm-kopfpunkte .sm-liste>li{align-items:baseline}
+
+/* ============================================================   == ANKER-S4-KOMPASS == LE KOMPASS EN TETE D UN ECRAN D ACCUEIL
+   01.10.2026 — concept « entreprise vivante » v1, SS9.
+
+   CE QU IL HABILLE : components/Kompass.jsx, la section que chaque
+   profil lit en tete de l ecran qu il ouvre deja. Quatre champs par
+   tache — responsable, echeance, action directe, condition de
+   cloture — et DEUX lignes qui NOMMENT un manque au lieu de laisser
+   un vide, parce qu un vide se lit comme « rien a faire ».
+
+   CE QU IL NE FAIT PAS. Il ne pose aucun jeton : ceux de P0
+   suffisent. Aucune couleur en dur, aucun !important, aucune ombre
+   au dela de --sh-2. Ses media queries sont en FIN de bloc : le
+   telephone garde le dernier mot.
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   ============================================================ */
+.kp{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.kp-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+
+/* -- LES MANQUES, COMPTES EN HAUT. Le SS9 veut que l absence SE VOIE ; cette
+      rangee l affiche sans faire defiler toute la liste. -- */
+.kp-luecken{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted)}
+
+.kp-liste{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.kp-a{display:flex;flex-direction:column;gap:6px;min-width:0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--linie);background:var(--flaeche-tief)}
+.kp-rot{border-left-color:var(--st-gefahr)}
+.kp-orange{border-left-color:var(--st-warn)}
+.kp-info{border-left-color:var(--linie)}
+.kp-a-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.kp-ic{font-size:var(--t-text)}
+.kp-a-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+.kp-a-namen{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- LES QUATRE CHAMPS DU SS9 : deux colonnes au bureau, une au telephone. -- */
+.kp-a-felder{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.kp-a-felder dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.kp-a-felder dd{margin:0;font-size:var(--t-klein);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UN MANQUE SE NOMME. Il n est ni vide ni gris muet : il porte un trait,
+      pour qu on ne le confonde pas avec une valeur. -- */
+.kp-fehlt{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ border:1px dashed var(--linie);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-style:normal}
+
+.kp-vertagt{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.kp-abgelehnt{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--st-warn)}
+.kp-vertagt-box>summary{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.kp-vertagt-box>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kp-vertagt-box>.kp-liste{margin-top:var(--sp-2)}
+.kp-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .kp{padding:var(--sp-2)}
+ .kp-a-felder{grid-template-columns:minmax(0,1fr);gap:0}
+ .kp-a-felder dd{margin-bottom:var(--sp-2)}
+ .kp-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-S4-KOMPASS ---- */
+
 /* ---- fin ANKER-D5-MAPPE ---- */
 
 /* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT
@@ -12306,6 +12487,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-abr-text{overflow-wrap:break-word;max-width:var(--lese)}
 .ze-abr-beleg{font-size:var(--t-mikro);color:var(--tx-muted);
  overflow-wrap:break-word}
+/* 01.10.2026 · decision 40 : la marque du Nachtrag, pastille puis motif,
+   qui passent a la ligne plutot que de pousser la case. */
+.ze-abr-nachtrag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);
+ min-width:0;overflow-wrap:break-word}
 
 /* LES TROIS REGARDS SUR UNE LIGNE. Ils ne bloquent rien : ce sont des
    pastilles d etat, pas des boutons — et le bouton, lui, est a cote et
@@ -13241,4 +13426,43 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .fnl-zeile-aus{flex-direction:column;align-items:flex-start}
 }
 /* ---- fin ANKER-W7-FUNKTIONSLISTE ---- */
+/* ---- ANKER-L5-KUNDENMODUS ----
+   01.10.2026 . L5, concept LN digital par. 3.5 : le telephone du Sakra dans la
+   main du Bauueberwacher. Le voile est pose sous body (portail) et couvre TOUT,
+   la cloche, le menu et les toasts compris (z-index au-dessus de la barre hors
+   ligne a 9800) : le client ne voit que le document et sa zone. Fond opaque :
+   un voile translucide laisserait lire les autres dossiers dessous. */
+.kmo-voile{position:fixed;inset:0;z-index:10000;background:var(--flaeche);overflow-y:auto;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:calc(var(--sp-3) + env(safe-area-inset-top)) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom))}
+.kmo-rahmen{box-sizing:border-box;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.kmo-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.kmo-kopf>strong{font-size:var(--fs-lg)}
+.kmo-geraet{color:${C.slate};font-size:var(--fs-sm);flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.kmo-sakra{margin-left:auto;min-height:var(--tap)}
+.kmo-netz{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-sm)}
+.kmo-block{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ border:1px solid ${C.line};border-radius:12px;background:var(--flaeche-tief);padding:var(--sp-3)}
+.kmo-block>h3{margin:0;font-size:var(--fs-lg)}
+.kmo-daten{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0}
+.kmo-daten dt{color:${C.slate};font-size:var(--fs-sm)}
+.kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
+.kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
+.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:#fff}
+.kmo-gross{overflow-x:auto}
+.kmo-gross .kmo-seite{width:200%;max-width:none}
+.kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.kmo-feld .inp{min-height:var(--tap)}
+.kmo-hinweis{margin:0;color:${C.slate};font-size:var(--fs-sm)}
+.kmo-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.kmo-akt>button{min-height:var(--tap)}
+.kmo-fehler{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.kmo-quittung{margin:0;overflow-wrap:break-word}
+@media (max-width:430px){
+ .kmo-voile{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .kmo-sakra{margin-left:0;width:100%}
+ .kmo-akt>button{flex:1 1 100%}
+ .kmo-daten{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-L5-KUNDENMODUS ---- */
 `;

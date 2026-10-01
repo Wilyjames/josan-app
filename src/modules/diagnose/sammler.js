@@ -7,7 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY } from "../../lib/geraete-schluessel.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -66,6 +66,10 @@ export const ERLAUBTE_PREFIXE = [
   // Troisième fois que la liste prend du retard sur le code ; c'est bien le
   // banc, cette fois, qui l'a dit, et non l'écran de quelqu'un.
   PUSH_INHABER_KEY,       // le dernier compte qui a consenti au push ici
+  // 01.10.2026 · L5 — née avec le mode client et inscrite LE MÊME JOUR, pour
+  // que la quatrième récidive n'ait pas lieu : le verrou d'un téléphone tendu
+  // à un client (concept LN digital §3.5).
+  KUNDENMODUS_KEY,        // le mode client est ouvert sur cet appareil
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
