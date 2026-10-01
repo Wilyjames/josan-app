@@ -93,6 +93,9 @@ export const NK_REFUS = {
   ohne_titel: "Ohne Titel: die Nichtkonformität muss benannt sein.",
   ohne_ziel: "Ohne Bezug: zu welcher Baustelle, Person oder Sache gehört die Nichtkonformität?",
   unbekannt: "Diese Nichtkonformität steht nicht im Register.",
+  schon_erfasst: "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
+  schon_zurueckgezogen: "Diese Maßnahme ist bereits zurückgezogen.",
+  ohne_ruecknahmegrund: "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
   schwere_unbekannt: "Unbekannte Schwere: gering, mittel oder hoch.",
   ohne_wesentlich: "Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist.",
   ohne_warum: "Die Ursachenanalyse ist leer: mindestens ein „Warum“ muss geschrieben sein.",
@@ -122,8 +125,10 @@ export function nkStatus(n) {
   if (n.abschluss) return "geschlossen";
   if (n.wirksamkeit) return n.wirksamkeit.wirksam === true ? "wirksamkeit_geprueft" : "wirksamkeit_fehlgeschlagen";
   const massnahmen = liste(n.massnahmen);
-  if (massnahmen.some((m) => m && m.gemeldetAm)) return "korrektur_gemeldet";
-  if (massnahmen.length) return "massnahmen";
+  if (massnahmen.some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) return "korrektur_gemeldet";
+  // Une mesure RETIRÉE ne tient plus le dossier : si toutes le sont, il
+  // retombe à l'étape d'avant, et la clôture redevient impossible.
+  if (massnahmen.some((m) => m && !m.zurueckgezogenAm)) return "massnahmen";
   if (n.bewertung) return "bewertet";
   return "erfasst";
 }
@@ -138,8 +143,8 @@ export function nkFehlendeSchritte(n) {
   if (!n.sofortmassnahme) fehlt.push("sofortmassnahme");
   if (!n.ursache) fehlt.push("ursache");
   else if (liste(n.ursache.warum).length < 5) fehlt.push("ursache_unvollstaendig");
-  if (!liste(n.massnahmen).length) fehlt.push("massnahmen");
-  else if (!liste(n.massnahmen).some((m) => m && m.gemeldetAm)) fehlt.push("korrektur");
+  if (!liste(n.massnahmen).some((m) => m && !m.zurueckgezogenAm)) fehlt.push("massnahmen");
+  else if (!liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) fehlt.push("korrektur");
   if (!n.wirksamkeit) fehlt.push("wirksamkeit");
   if (!n.abschluss) fehlt.push("abschluss");
   return fehlt;
@@ -161,7 +166,7 @@ export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
     })
     .map((n) => ({
       id: n.id,
-      korrekturGemeldet: liste(n.massnahmen).some((m) => m && m.gemeldetAm),
+      korrekturGemeldet: liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm),
       wirksamkeitGeprueft: !!(n.wirksamkeit && n.wirksamkeit.wirksam === true),
       status: nkStatus(n),
     }));
@@ -220,6 +225,28 @@ const _nkRoh = {
     const { person, rolle } = handelnde(von, drole);
     const am = jetzt || new Date().toISOString();
     const alt = nurListe(await sGet(NK_KEY, null));
+    // ------------------------------------------------------------
+    //  LE SECOND APPUI N'OUVRE PAS UN SECOND DOSSIER (balayage, D1).
+    //  Mesuré par la fenêtre intégratrice le 01.10 sur la tête fusionnée :
+    //  entre la relecture du registre et l'écriture, rien ne refusait, donc un
+    //  second clic sur « erfassen » créait une DEUXIÈME non-conformité pour le
+    //  même fait. Ce n'est pas un défaut d'ergonomie : le nombre de
+    //  non-conformités ouvertes est un chiffre que la Deutsche Bahn lira, et
+    //  deux dossiers pour un seul manquement le fausseraient dans le sens qui
+    //  nous accuse.
+    //
+    //  CE QUI FAIT « LE MÊME FAIT », et c'est volontairement étroit : la même
+    //  origine, la MÊME référence d'origine (ce Kontrollbogen-là, cet
+    //  Ereignis-là), le même objet, le même titre — et le dossier pas encore
+    //  clos. Deux manquements réellement distincts diffèrent par au moins un
+    //  de ces quatre points. Et une RÉCIDIVE après clôture est un fait neuf :
+    //  elle s'ouvre, parce que le dossier clos ne compte plus ici (c'est aussi
+    //  pour cela qu'une réouverture existe).
+    // ------------------------------------------------------------
+    const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
+      && x.herkunft && x.herkunft.art === h && txt(x.herkunft.ref) === txt(herkunftRef)
+      && x.ziel && x.ziel.art === zArt && x.ziel.id === zId);
+    if (zwilling) return nkRefus("schon_erfasst", { id: zwilling.id });
     // L'identifiant ne vient PAS de l'horloge seule : deux saisies dans la
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
@@ -326,13 +353,63 @@ const _nkRoh = {
     });
   },
 
-  /** ⑤ bis · LA CORRECTION DÉCLARÉE. Elle dit qu'on a fait ; elle ne dit pas
+  /** ⑤ bis · LE CHEMIN DE RETOUR D'UNE MESURE (balayage, R1).
+   *
+   *  Mesuré par la fenêtre intégratrice le 01.10 : une mesure ajoutée ne
+   *  pouvait plus être retirée ni corrigée. C'est la règle que la maison
+   *  applique avant de poser — on vérifie la porte de sortie avant d'entrer —
+   *  et elle vaut doublement ici : une mesure corrective inscrite par erreur,
+   *  ou remplacée par une autre, resterait dans le dossier que la Deutsche
+   *  Bahn lira, avec son responsable et son délai, comme si elle courait
+   *  encore.
+   *
+   *  CE QUE LE RETRAIT NE FAIT PAS. Il n'EFFACE rien. La mesure reste dans le
+   *  dossier avec sa date, son auteur, son responsable et, le cas échéant, sa
+   *  correction déclarée ; elle reçoit une marque de retrait avec son MOTIF et
+   *  son auteur. Un retrait sans motif ne se relit pas six mois plus tard
+   *  devant un auditeur, et un dossier dont les mesures disparaîtraient ne
+   *  prouverait plus rien. Une efficacité DÉJÀ vérifiée reste un fait daté :
+   *  elle ne se retire pas avec la mesure.
+   *
+   *  CE QUE LE RETRAIT CHANGE. Une mesure retirée ne compte plus comme
+   *  « correction déclarée » : si c'était la seule, le dossier retombe à
+   *  « massnahmen » et la clôture redevient impossible. C'est voulu.
+   */
+  async massnahmeZurueckziehen({ id, massnahmeId, grund = "", von = null, drole = null, jetzt = null } = {}) {
+    // `clean` et non l'alias local `txt` : c'est la fonction de la maison, et
+    // une garde écrite derrière un alias privé est une garde que personne ne
+    // retrouve — ni un relecteur, ni le balayage des portes.
+    if (!clean(grund)) return nkRefus("ohne_ruecknahmegrund");
+    const mid = txt(massnahmeId);
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const m = liste(n.massnahmen).find((x) => x && x.id === mid);
+      if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+      if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
+      return {
+        neu: {
+          ...n,
+          massnahmen: liste(n.massnahmen).map((x) => (x.id === mid
+            ? { ...x, zurueckgezogenAm: am, zurueckgezogenVon: person, zurueckgezogenGrund: txt(grund) } : x)),
+        },
+        spur: {
+          aktion: "nichtkonformitaet_massnahme_zurueckgezogen",
+          vorher: `${m.art === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${m.frist}`,
+          nachher: null, grund: txt(grund),
+          details: { massnahme: mid },
+        },
+        art: "massnahme_zurueckgezogen", rolleDesAktes: rolle,
+      };
+    });
+  },
+
+  /** ⑤ ter · LA CORRECTION DÉCLARÉE. Elle dit qu'on a fait ; elle ne dit pas
    *  que cela a marché, et elle ne ferme rien. */
   async korrekturMelden({ id, massnahmeId, text = "", von = null, drole = null, jetzt = null } = {}) {
     const mid = txt(massnahmeId);
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
       const m = liste(n.massnahmen).find((x) => x && x.id === mid);
       if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+      if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
       if (m.gemeldetAm) return { refus: nkRefus("schon_gemeldet").refus };
       return {
         neu: {
@@ -358,9 +435,9 @@ const _nkRoh = {
     if (w === null) return nkRefus("ohne_wesentlich");
     if (!txt(nachweis)) return nkRefus("ohne_nachweis");
     return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
-      const massnahmen = liste(n.massnahmen);
+      const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
       if (!massnahmen.length) return { refus: nkRefus("ohne_massnahme").refus };
-      const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm);
+      const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm && !m.zurueckgezogenAm);
       if (!gemeldet.length) return { refus: nkRefus("keine_korrektur_gemeldet").refus };
       // QUATRE YEUX, SIGNALÉS ET NON IMPOSÉS : l'app nomme le fait, l'humain
       // décide. Interdire bloquerait une maison de quatre personnes ; taire
@@ -411,7 +488,7 @@ const _nkRoh = {
   /** LA RÉOUVERTURE, avec son motif. Une clôture n'est pas une porte à sens
    *  unique : ce qui revient se rouvre, et on dit pourquoi. */
   async wiedereroeffnen({ id, grund = "", von = null, drole = null, jetzt = null } = {}) {
-    if (!txt(grund)) return nkRefus("ohne_grund");
+    if (!clean(grund)) return nkRefus("ohne_grund");
     return aendern(id, von, drole, jetzt, (n, person, rolle) => {
       if (!n.abschluss) return { refus: nkRefus("unbekannt").refus };
       return {
