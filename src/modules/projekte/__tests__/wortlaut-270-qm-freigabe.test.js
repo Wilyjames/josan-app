@@ -192,6 +192,38 @@ describe("③ la porte", () => {
     expect(again.art, "rien à retirer : le second appui le dit").toBe("unveraendert");
   });
 
+  it("les deux valeurs que le Verlauf montre sont une PHRASE, jamais un objet", async () => {
+    // 01.10.2026 — mesuré à l'écran du Verlauf, en démo locale : la ligne du
+    // retrait affichait `{"version":"2.0","am":"2026-10-01T03:52:40.555Z",
+    // "von":"Wilfrid","rolle":"master"} → —`. Le magasin était juste ; c'est
+    // l'affichage qui l'était si peu qu'il se lisait comme une absence, et la
+    // date ISO contredisait la règle de la maison (01.10.2026). `vorher` et
+    // `nachher` sont ce que le Verlauf met côte à côte : toute la maison y
+    // écrit une valeur courte. Le détail structuré reste dans `details`.
+    sitzung("Gerda Beispiel", "chefin");
+    await erteilen({ von: "Gerda Beispiel" });
+    const erteilt = (await sGet("state:eventlog", [])).filter((e) => e.aktion === "qm_freigabe_erteilt")[0];
+    expect(erteilt.nachher, "aucune accolade, aucune date ISO").not.toMatch(/[{}]|\d{4}-\d{2}-\d{2}T/);
+    expect(erteilt.nachher).toMatch(/^Version 2\.0 · \d{2}\.\d{2}\.\d{4} · Gerda Beispiel$/);
+    expect(erteilt.vorher, "rien avant : rien à montrer").toBeNull();
+    expect(erteilt.details).toMatchObject({ vorlage: K.KONTROLLE_VORLAGE_ID, version: "2.0" });
+
+    await QF.qmFreigabeRepository.freigabeZurueckziehen({
+      vorlage: K.KONTROLLE_VORLAGE_ID, grund: "Kopf und Fuß werden neu gesetzt", von: "Gerda Beispiel",
+    });
+    const zurueck = (await sGet("state:eventlog", [])).filter((e) => e.aktion === "qm_freigabe_zurueckgezogen")[0];
+    expect(zurueck.vorher).toMatch(/^Version 2\.0 · \d{2}\.\d{2}\.\d{4} · Gerda Beispiel$/);
+    expect(zurueck.nachher, "après le retrait, il n'y a plus rien à montrer").toBeNull();
+  });
+
+  it("la phrase du Verlauf ne s'invente rien : sans jour ni nom, elle dit la version seule", () => {
+    expect(QF.freigabeAlsText({ version: "2.0", am: "2026-10-01T03:52:40.555Z", von: "Theo Beispiel" }))
+      .toBe("Version 2.0 · 01.10.2026 · Theo Beispiel");
+    expect(QF.freigabeAlsText({ version: "2.0", am: null, von: null })).toBe("Version 2.0");
+    expect(QF.freigabeAlsText(null), "pas de libération : pas de phrase").toBeNull();
+    expect(QF.freigabeAlsText({ am: "2026-10-01T03:52:40.555Z" }), "sans version, il n'y a pas de libération").toBeNull();
+  });
+
   it("les deux codes du Verlauf ont leur libellé (k1676)", () => {
     expect(AKTION_LABEL.qm_freigabe_erteilt).toBe("QM-Freigabe einer Vorlage erteilt");
     expect(AKTION_LABEL.qm_freigabe_zurueckgezogen).toBe("QM-Freigabe einer Vorlage zurückgezogen");
