@@ -6795,3 +6795,22 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    pour les écrans nés depuis lundi, et tient pour les écrans plus anciens.
    Chaque fenêtre redessine sa région, la fenêtre 4 tient la charte et la
    revue, la fenêtre 1 répartit, fusionne et met en ligne.]
+
+« fait selon ton vorschlag » (en réponse au point de droit que la fenêtre 1 lui posait : « n'importe quel porteur de l'app peut renvoyer un document signé au manager ; le code ne vérifie pas que c'est le receveur ou un signataire »)
+
+[→ (312) SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La
+   porte `dokumentAblage.anManagerZurueck` n'a pas de domaine de la matrice,
+   et c'est voulu (Wortlaut 263 ⑥ : celui qui rend est un Mitarbeiter, sans
+   domaine de la Disposition). Mais elle acceptait tout porteur de l'app dès
+   qu'une signature existait. La proposition, acceptée : rend le document
+   celui qui l'a SIGNÉ, celui qui l'a REÇU (la circulation le nomme : il l'a
+   ouvert), ou un profil de la Disposition qui tient le domaine des
+   documents. Tout autre est refusé avec son motif écrit dans les six
+   langues, et un geste sans personne nommée aussi, un libellé de rôle
+   n'étant pas une personne. Un refus ne sonne pas et ne tire aucun PDF. La
+   garde de la matrice se tait devant une session de Mitarbeiter : « elle ne
+   refuse pas » n'a donc jamais voulu dire « il a le droit », et la porte
+   exige maintenant un profil qui passe la garde, pas seulement une garde
+   qui se tait. Sans aucune signature, c'est toujours l'autre refus qui
+   parle (« Ohne Unterschrift geht nichts … zurück »), parce qu'il dit la
+   vraie raison. Banc : cinq cas dans wortlaut-263-der-ln-wird-digital.]

@@ -204,6 +204,9 @@ export const DOKUMENT_REFUS = {
   // 30.09.2026 · Wortlaut 263 ⑥ — le retour au Leistungsnachweis-Manager.
   ohne_unterschrift_kein_rueckweg:
     "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+  // 01.10.2026 · Wortlaut 312 — qui peut rendre le document au manager.
+  rueckweg_nur_beteiligte:
+    "Nur wer dieses Dokument erhalten oder unterschrieben hat, kann es an den Leistungsnachweis-Manager zurückgeben.",
   keine_manager_empfaenger:
     "Kein Profil trägt die Ansicht „Leistungsnachweise“ — es gibt niemanden, an den zurückgemeldet werden kann.",
   // 30.09.2026 · Wortlaut 266 (L3) — LE LEISTUNGSNACHWEIS-POSTFACH. La

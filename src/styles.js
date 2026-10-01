@@ -10736,6 +10736,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-wert{min-width:0;overflow-wrap:break-word}
 .bei-zeile .gf{flex:1 1 180px;min-width:0}
 .bei-zeile .inp{min-height:var(--tap)}
+/* 01.10.2026 · registre flex-zeilen (Wortlaut 308) — LE SCHICHT-DETAIL REÇOIT
+   SES PLANCHERS. .sd-wert et les champs de .sd-neu portaient un min-width:0
+   écrit, qui retire le plancher naturel : à côté d'un bouton, au téléphone,
+   la phrase pouvait descendre à la largeur d'une lettre. Le mot long se coupe
+   toujours (overflow-wrap), mais la colonne ne s'écrase plus. */
+.sd-zeile .sd-wert{min-width:6ch}
+.sd-neu .inp{min-width:12ch}
 /* 01.10.2026 · Wortlaut 293 — la ligne d'un jour du Kasten. Mesuré au
    navigateur : chaque champ est enveloppé dans un .gf en display:block, qui
    prenait TOUTE la largeur (672 px pour un champ de 110 px) ; heure, Kunde,

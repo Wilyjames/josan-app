@@ -510,6 +510,37 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
     expect(GLOCKE.lots[GLOCKE.lots.length - 1].map((x) => x.id)).toEqual(premier);
   });
 
+  // 01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. Avant ce jour, tout porteur
+  // de l'app pouvait rendre un document signé par un autre.
+  it("Wortlaut 312 : un tiers est refusé avec son motif ; le signataire et le profil qui tient les documents passent", async () => {
+    welt();
+    vi.resetModules();
+    const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
+    const { setVerlaufAkteur } = await import("../verlauf.js");
+    await dokumentAblage.unterschreiben(dok.id, gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
+    const lotsAvant = GLOCKE.lots.length;
+    // ① un tiers nommé, sous une session de Mitarbeiter : la garde du domaine
+    //    se tait devant lui, et c'est justement pourquoi elle ne suffit pas.
+    setVerlaufAkteur({ name: "Carl Fremd", drole: "mitarbeiter" });
+    const fremd = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Carl Fremd" });
+    expect(fremd.refus && fremd.refus.code).toBe("rueckweg_nur_beteiligte");
+    // ② un geste sans personne : le retour de personne.
+    const anonym = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: null });
+    expect(anonym.refus && anonym.refus.code).toBe("rueckweg_nur_beteiligte");
+    // ③ un libellé de rôle n'est pas une personne.
+    const rolle = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Teamleiter" });
+    expect(rolle.refus && rolle.refus.code).toBe("rueckweg_nur_beteiligte");
+    expect(GLOCKE.lots.length, "un refus ne sonne pas").toBe(lotsAvant);
+    // ④ le signataire passe.
+    const berta = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
+    expect(berta.refus).toBeUndefined();
+    // ⑤ un profil qui tient les documents passe, sans avoir signé.
+    setVerlaufAkteur({ name: "Dora Dispo", drole: "chefin" });
+    const dora = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Dora Dispo" });
+    expect(dora.refus).toBeUndefined();
+    setVerlaufAkteur(null);
+  });
+
   it("une Checkliste entièrement signée ne revient PAS au Leistungsnachweis-Manager", async () => {
     welt();
     vi.resetModules();
