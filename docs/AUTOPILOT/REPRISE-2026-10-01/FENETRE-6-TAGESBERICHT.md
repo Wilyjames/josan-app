@@ -6,7 +6,10 @@ Fenêtre de Wilfrid ouverte le 30.09 à 17h30 dans l'arbre principal : « pour m
 ## Travail fait
 La liste, reprise et complétée au 01.10 dans `UPDATES-18-ETAT.md` (même dossier).
 
-## Reste à faire
+## Décision du 01.10 (Wortlaut 277)
+Wilfrid : « enlève le Tagesbericht ». Cette fenêtre n'est pas rouverte ; son seul produit utile, la liste des dix-huit updates, est repris dans `UPDATES-18-ETAT.md`. F3 passe au plan de la fenêtre 1 (mission à écrire après la vague K).
+
+## Ce qui restait (pour mémoire, plus à reprendre ici)
 - Le Tagesbericht en allemand, si Wilfrid le veut encore (règle de rédaction : phrases complètes, aucun tiret long, dates avec « bis », cf. `memoire/redaction-sans-tirets.md`).
 - F3 (les Stammdaten côté base, derrière un drapeau) : la seule ligne des dix-huit encore entière ; concept de professionnalisation, phase F.
 
