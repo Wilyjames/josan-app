@@ -28,6 +28,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PHASEC_SCHIRME_ANKER } from "../../src/modules/phasec/anker.js";
 import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker.js";
+// 01.10.2026 · S1 (Wortlaut 274) — les ancres de la lecture « Deckung » viennent
+// de LEUR source, comme les deux listes au-dessus. Une troisième copie ici
+// divergerait au premier renommage.
+import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -976,6 +980,89 @@ if (maDokumentGemountet) {
   });
 }
 
+// ============================================================
+//  01.10.2026 · S1 (Wortlaut 274) — LA LECTURE « DECKUNG » DES OBLIGATIONS.
+//
+//  CE N'EST PAS UN ÉCRAN NEUF, et c'est pour cela qu'elle n'a ni porte propre
+//  ni vue propre : elle vit DANS le dossier du Mitarbeiter de la Verwaltung,
+//  sous la Funktions-Lage. Sa « porte » est donc celle de son hôte, et le
+//  registre le dit en toutes lettres plutôt que d'inventer un chemin.
+//
+//  SES ANCRES VIENNENT DE LEUR SOURCE : `src/modules/pflichten/anker.js`, que
+//  le composant ET le banc de rendu citent — une seule liste, deux lecteurs.
+//  Les recopier ici en ferait une troisième, qui diverge au premier renommage.
+//
+//  ET ELLE N'ENTRE QUE SI SON HÔTE LA MONTE VRAIMENT. Le script lit
+//  `VerwaltungBereich.jsx` : il doit porter `<PflichtenDeckung` ET lui passer
+//  sa recherche autorisée (`nachweiseFuer`). Sans cette seconde condition, la
+//  lecture serait montée mais rendrait « nicht bewertet » partout — verte pour
+//  la pire des raisons, et le registre affirmerait une prise sans prise.
+// ============================================================
+const PFL_WIRT = "src/modules/verwaltung/components/VerwaltungBereich.jsx";
+const pflichtenGemountet = (() => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, PFL_WIRT), "utf8"); } catch { return false; }
+  return q.includes("<PflichtenDeckung") && q.includes("nachweiseFuer={nachweiseFuer}")
+    && q.includes(`data-anker="${PFLICHTEN_WIRT_ANKER}"`);
+})();
+if (pflichtenGemountet) {
+  schirme.push({
+    id: "pflichten-deckung",
+    titel: "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
+    geboren: "2026-10-01",
+    klausel: "274 (le concept « entreprise vivante » v1, §4, §5, §15), 232 (ancres et recette)",
+    phase: "S · S1 (le registre des obligations et la couverture)",
+    datei: "src/modules/pflichten/components/PflichtenDeckung.jsx",
+    profile: ["verwaltung", "chefin", "master"],
+    tueren: [{
+      weg: "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+      sicht: "dokumente", wirt: PFL_WIRT,
+      anker: [PFLICHTEN_WIRT_ANKER],
+    }],
+    anker: [...PFLICHTEN_ANKER],
+    ankerGabarit: [
+      // Une ancre PAR LIGNE : son attribut se compose à l'exécution, et une
+      // ancre littérale écrite ici viserait dans le vide.
+      { praefix: "pflichten.zeile-", beispiel: "pflichten.zeile-0",
+        was: "une obligation de la liste, une par entrée rendue" },
+      { praefix: "pflichten.geste-", beispiel: "pflichten.geste-0",
+        was: "le geste d'une ligne — posé SEULEMENT là où l'hôte en fournit un (S38)" },
+    ],
+    rezepte: [
+      {
+        id: "pfl-r1",
+        titel: "Une pièce qui expire avant la vacation se lit « échue » pour cette vacation",
+        gesten: [
+          "Ouvrir le dossier d'une personne dont un Nachweis obligatoire expire dans quelques jours, et lire pflichten.deckung puis pflichten.zeile-0.",
+        ],
+        lesen: [
+          "La ligne porte sa pastille et la phrase du §5 ; l'échéance et la stelle de libération sont nommées, ou leur absence est dite (« Keine Frist im Fachbereich hinterlegt. », « Freigebende Stelle noch nicht benannt. ») ; pflichten.kopf dit le périmètre, les non évalués et les bloquants, et n'affiche AUCUN pourcentage.",
+        ],
+      },
+      {
+        id: "pfl-r2",
+        titel: "Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)",
+        gesten: [
+          "Sur une ligne qui n'est pas « gedeckt », presser pflichten.geste-0, puis regarder le champ « Dokumenttyp » du formulaire de dépôt.",
+        ],
+        lesen: [
+          "Le formulaire s'ouvre avec le type de la ligne déjà choisi, et aucun autre champ prérempli ; sur une ligne « gedeckt », aucun bouton n'est offert — un bouton sans effet n'est pas posé.",
+        ],
+      },
+      {
+        id: "pfl-r3",
+        titel: "Une source non lue produit une limite lisible, jamais un faux zéro",
+        gesten: [
+          "Ouvrir le dossier d'une personne avant que le magasin des documents ait répondu, puis d'une personne dont aucune Unterweisung n'est chargée.",
+        ],
+        lesen: [
+          "pflichten.nicht-gemessen dit « Nicht gemessen: keine der befragten Quellen hat geantwortet. Das ist keine Null. » et la liste n'est PAS affichée vide ; pflichten.grenzen nomme chaque source muette ; pflichten.offen compte les décisions du §16 à part, sous « Noch zu entscheiden (nicht zu beheben) ».",
+        ],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -984,7 +1071,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
@@ -1003,6 +1090,13 @@ if (!lnPostfachGemountet) {
     + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
     + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
     + "l'écran entrera seul.");
+}
+if (!pflichtenGemountet) {
+  console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "
+    + "<PflichtenDeckung> avec sa recherche autorisée (nachweiseFuer). La lecture existe "
+    + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
+    + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
+    + "elle entrera seule.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "

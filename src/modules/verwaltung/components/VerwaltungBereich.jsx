@@ -33,6 +33,12 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+// 01.10.2026 · S1 (Wortlaut 274, concept « entreprise vivante » v1 §5) — LA
+// LECTURE DE COUVERTURE DES OBLIGATIONS. Elle entre ICI et nulle part ailleurs :
+// la mission interdit un écran neuf, et c'est le dossier du Mitarbeiter qui
+// porte déjà la complétude de ses papiers. Le CALCUL est pur et vit dans
+// `lib/pflichten/` ; ce composant ne fait que le montrer.
+import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
@@ -681,6 +687,43 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen),
   [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  // ============================================================
+  //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
+  //
+  //  RIEN N'EST RECALCULÉ ICI. Le registre (`lib/pflichten/registre.js`) lit les
+  //  MÊMES règles que `funktionsLage` juste au-dessus — `istVoraussetzung`,
+  //  `dokumentRegel`, `dokumentPruefung` — et pose une AUTRE question : non pas
+  //  « puis-je le planifier maintenant », mais « qu'est-ce qu'il faut établir,
+  //  pour cette période, et qui le valide ». Les deux lignes se complètent sans
+  //  se contredire ; c'est pour cela qu'elles se touchent à l'écran.
+  //
+  //  UNE CLÉ ABSENTE EST MUETTE, ET LA LECTURE LE DIT. `state:qualis` et les
+  //  Unterweisungen ne sont PAS chargés dans cet écran : on ne les passe donc
+  //  pas, et la lecture ne les réclame pas (une famille sans source n'est pas
+  //  interrogée). Les passer à `null` aurait affiché une limite pour une
+  //  question que personne n'a posée.
+  // ============================================================
+  const pflichtQuellen = useMemo(() => ({
+    dokumentTypen: vw.dokumentTypen,
+    maDokumente: (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId),
+    funktionen: fn,
+    einstellungen,
+  }), [vw.dokumentTypen, vw.maDokumente, maId, fn, einstellungen]);
+  const pflichtObjekt = useMemo(() => ({ art: "person", id: maId, name: ma.name || maId }),
+    [maId, ma.name]);
+  /** LA RECHERCHE AUTORISÉE, par obligation. Elle rend `null` quand le magasin
+   *  des documents n'a pas répondu : la ligne dira « nicht bewertet », jamais
+   *  « fehlt » — une source inaccessible n'établit pas un manque (§5). */
+  const nachweiseFuer = useMemo(() => (p) => {
+    if (!Array.isArray(vw.maDokumente)) return null;
+    if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return [];
+    return vw.maDokumente
+      .filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt
+        && d.typId === p.nachweisVerlangt.typId)
+      .map((d) => ({ id: d.id, typId: d.typId,
+        gueltigVon: d.ausgestelltAm || null, gueltigBis: d.ablaufAm || null,
+        pruefung: dokumentPruefung(d) }));
+  }, [vw.maDokumente, maId]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
@@ -858,6 +901,37 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
             </div>))}
         </div>
       )}
+
+      {/* ============================================================
+          01.10.2026 · S1 — LA LECTURE « DECKUNG » (Wortlaut 274, §5).
+
+          Elle répond à la question que la Funktions-Lage ne pose pas : pour
+          cette personne et cette période, que faut-il établir, avant quand, et
+          qui peut le valider. Les trois états s'y voient, et une source non
+          lue y produit une limite lisible, jamais un faux zéro (§15 critère 6).
+
+          LE GESTE A UN EFFET MESURABLE (S38) : il ouvre le formulaire de dépôt
+          sur LE type que la ligne nomme. Ce n'est pas le défaut S21 — là, le
+          formulaire s'ouvrait sur le premier type du catalogue sans que
+          personne l'ait choisi ; ici le type vient de la ligne que l'opérateur
+          a sous les yeux et sur laquelle il a cliqué.
+          ============================================================ */}
+      {/* L'ANCRE DE LA PORTE EST POSÉE PAR L'HÔTE, pas par la lecture : le juge
+          du registre interdit qu'une même ancre serve d'ancre d'écran ET
+          d'ancre de porte, et il a raison — sinon une recette ne saurait plus
+          si elle a ouvert l'écran ou si elle l'a lu. */}
+      <div data-anker="pflichten.wirt">
+      <PflichtenDeckung
+        objekt={pflichtObjekt}
+        taetigkeit={fn}
+        quellen={pflichtQuellen}
+        nachweiseFuer={nachweiseFuer}
+        onNachweisAnlegen={(p) => setForm({
+          typId: (p && p.nachweisVerlangt && p.nachweisVerlangt.typId) || "",
+          ausgestelltAm: "", ablaufAm: "", notiz: "",
+        })}
+      />
+      </div>
 
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
         {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.
