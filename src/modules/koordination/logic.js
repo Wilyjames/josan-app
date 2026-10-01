@@ -45,6 +45,14 @@ export const KOORD_ROLLEN = [
   // Une liste de rôles écrite à la main à côté de la matrice finit toujours
   // par diverger d'elle.
   "unterkunft", "fahrgemeinschaft", "projektmanager",
+  // 01.10.2026 · le Qualitätsmanagement (Wortlaut 286). Et c'est le banc
+  // `agenten-jede-abteilung-meldet` qui l'a réclamé, exactement comme il avait
+  // réclamé les trois précédents : « une liste de rôles écrite à la main à côté
+  // de la matrice finit toujours par diverger d'elle », et elle vient de
+  // diverger une quatrième fois, un jour après que la phrase a été écrite.
+  // Sans ce nom, aucune tâche ne pourrait lui être assignée et un rapport qui
+  // lui reviendrait se ferait traiter d'inconnu par sa propre validation.
+  "qm",
 ];
 
 // ============================================================

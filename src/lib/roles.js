@@ -371,6 +371,20 @@ export const DISPO_ALLOW={
  //  concept ne les lui donne pas : « il ne donne pas d'ordre ») ;
  //  `matverfolgung`, que le §12 ne nomme pas et que je n'ajoute donc pas.
  //
+ //  ET `verlauf`, QUI EST LE SEUL CONFLIT RÉEL DE CETTE LISTE, retiré et rendu
+ //  à Wilfrid. Le §12 du concept, qui est une section de PROPOSITION écrite le
+ //  01.10 et non la version 1 qui fait foi, le donnait au neuvième rang pour
+ //  l'analyse de cause. Mais la vue du journal entier est un cloisonnement
+ //  DÉCIDÉ (n°99) tenu à trois profils, et le banc `szenario.28` le mesure. Or
+ //  la version 1 du concept dit l'inverse de l'ouverture, au §7 : « les accès
+ //  sensibles restent ciblés et traçables. Un statut suffit lorsque le contenu
+ //  détaillé n'est pas nécessaire. » Entre une proposition et une décision, la
+ //  décision tient : une proposition n'étend pas un cloisonnement. Son Aufgabe
+ //  7 n'est pas pour autant aveugle, car le Verlauf d'un objet qu'il atteint se
+ //  lit depuis cet objet ; ce qui lui manque est le journal GLOBAL, et c'est
+ //  précisément ce que le n°99 a voulu fermer. À Wilfrid de l'ouvrir s'il le
+ //  veut : ce serait un mot dans cette liste.
+ //
  //  TROIS VUES QUE LE CONCEPT NE NOMME NI EN OUVERTURE NI EN FERMETURE, et qui
  //  sont relevées à Wilfrid au lieu d'être comblées en silence ou fermées par
  //  prudence : `todos`, `konto` et `showroom`. Les quatorze autres profils les
@@ -383,10 +397,36 @@ export const DISPO_ALLOW={
  //  mais dont le §20 suppose l'accès puisqu'il règle les blocs de la
  //  Wochenbilanz pour ce profil.
  // ------------------------------------------------------------
+ // ------------------------------------------------------------
+ //  01.10.2026, CORRECTION DE WILFRID : « nn il doit lire ca..pour pouvoir
+ //  signaler quand linfo est manquante ».
+ //
+ //  La réponse 8 de la clause 286 avait fermé la paie, et j'avais écrit que la
+ //  paie était sauve. Wilfrid corrige, et son propre concept lui donne raison :
+ //  l'exemple 9 de la section 3 fait relever au Qualitätsmanagement « 144 €
+ //  calculés au lieu de 152 € » parce qu'un taux validé est passé de 18 à
+ //  19 €/h le 1er octobre et que huit heures du 2 octobre portent encore
+ //  l'ancien. Sans lire la paie, ce constat est impossible. Et la section 4
+ //  nomme déjà sa matière : « taux applicables, fonctions, dates d'effet,
+ //  historique, suppléments et données horaires nécessaires au calcul ».
+ //
+ //  DEUX VUES, ET SEULEMENT DEUX, parce que c'est ce que le constat demande :
+ //  `loehne` porte le taux et sa date d'effet, `lohnauto` porte le résultat
+ //  calculé. L'exemple 9 compare exactement ces deux-là. `lohn` et `lohnmonat`
+ //  sont les pièces d'abrechnung et le mois clos : ils ne servent pas à voir
+ //  qu'une information MANQUE, et ils ne sont donc pas ouverts.
+ //
+ //  ET L'ÉCRITURE RESTE ENTIÈREMENT FERMÉE : les domaines `lohn`,
+ //  `lohn_abzuege`, `lohn_export`, `abschluss` et `buero` ne le nomment pas.
+ //  Il lit, il signale, il ne corrige pas : « il ne donne pas d'ordre il
+ //  vorschlagen » (Wortlaut 287), et le concept §7 le dit aussi, « le QM ne
+ //  détermine pas les salaires ».
+ // ------------------------------------------------------------
  qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte","entscheidungen",
      "ln","durchfuehrung","bestaetigungen","dokumente","schulungen",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
-     "berichte","verlauf","msgs","todos","konto","showroom"]};
+     "lohnauto","loehne",
+     "berichte","msgs","todos","konto","showroom"]};
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -1253,10 +1293,16 @@ export const SCHREIB_BEREICHE = {
   //  master + chefin + teamleiter (Q9) : ce sont les trois destinataires que
   //  le Wortlaut nomme, et celui qui reçoit doit pouvoir produire.
   // ------------------------------------------------------------
+  // 01.10.2026 · + « qm ». Le banc `dokumentation-logik` tient la règle « il
+  // n'existe pas de profil sans Abteilung à documenter », et `abteilungenFuer`
+  // demande d'abord ce domaine : sans ce nom, le Qualitätsmanagement n'aurait
+  // documenté AUCUNE Abteilung, pas même la sienne. Son Aufgabe 8 est
+  // justement le rapport de qualité à la Geschäftsführung, et la Dokumentation
+  // est la chronique de la maison : écrire la sienne est son métier.
   dokumentation: { label: "Dokumentation (erstellen & senden)",
     standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
       "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
-      "fuhrpark", "verwaltung", "material", "lnb"] },
+      "fuhrpark", "verwaltung", "material", "lnb", "qm"] },
   // ============================================================
   //  17.09.2026 · LES DOUZE DOMAINES QUI MANQUAIENT — ordre de Wilfrid,
   //  « GATE SWEEP · REPOSITORY-TORE doit être corrigé et tout vert ».

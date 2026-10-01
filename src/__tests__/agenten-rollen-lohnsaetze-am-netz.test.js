@@ -117,6 +117,14 @@ const SERRURE_1308 = lies("../../supabase/migrations/20260813120000_app_state_lo
 // 03.09 (Q15) : l'étage NEUF — la permission qui gouverne les TAUX horaires.
 const Q15_DATEI = "20260903091000_q15_lohnsatz_select.sql";
 const Q15 = lies("../../supabase/migrations/" + Q15_DATEI);
+// 01.10.2026 · QM1 — le quinzieme profil lit la paie sur ordre de Wilfrid
+// (« nn il doit lire ca..pour pouvoir signaler quand linfo est manquante »).
+// Les permissions se donnent en DEUX fichiers maintenant, Q15 pour les trois
+// roles d hier et celui-ci pour le Qualitaetsmanagement : le banc lit donc la
+// SOMME, parce que la regle qu il tient est « qui voit l ecran a le droit au
+// serveur », et non « un seul fichier le dit ».
+const QM1_DATEI = "20261001120200_qm1_lohn_lesen_qualitaetsmanagement.sql";
+const QM1 = lies("../../supabase/migrations/" + QM1_DATEI);
 // 12.09.2026 : l'étage qui FERME le contournement par le préfixe de la
 // démonstration. C'est lui qui pose désormais la dernière définition de
 // `app_state_lesbar` — voir le banc ② et son ② bis.
@@ -228,10 +236,11 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     // La matrice de l'app : les profils Dispo qui ouvrent « loehne ».
     const ecran = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("loehne"));
     // Leur nom côté serveur (correspondance du n°389, recopiée du 24.07).
-    const ALS_ROLLE = { master: "administrator", chefin: "geschaeftsfuehrung", lohn: "lohn" };
+    const ALS_ROLLE = { master: "administrator", chefin: "geschaeftsfuehrung", lohn: "lohn",
+      qm: "qualitaetsmanagement" };
     const attendu = ecran.map((d) => ALS_ROLLE[d]).sort();
     // Le droit qui ouvre `state:lohnsaetze` depuis Q15 — et lui seul.
-    const reel = mitLohnsatzSelect(Q15).sort();
+    const reel = [...mitLohnsatzSelect(Q15), ...mitLohnsatzSelect(QM1)].sort();
     expect(reel).toEqual(attendu);
     expect(reel).not.toContain("einsatzleiter");
     // Et personne d'autre dans le dépôt n'en distribue : la liste est ICI,
@@ -389,13 +398,20 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
 describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
   it("MESURÉ — 3 rôles lisent les TAUX, 3 profils voient leur écran ; 4 gardent le SUIVI", () => {
     const profils = Object.keys(DISPO_ALLOW);
-    expect(profils.length).toBe(14);
+    // 01.10.2026 : quinze profils depuis le Qualitatsmanagement (Wortlaut 286).
+    expect(profils.length).toBe(15);
     // L'écran des taux nominatifs (Stundenlöhne) : trois profils, inchangé.
+    // 01.10.2026, CORRECTION DE WILFRID : « nn il doit lire ca..pour pouvoir
+    // signaler quand linfo est manquante ». Le Qualitatsmanagement LIT le taux
+    // et sa date d effet, parce que l exemple 9 du concept lui fait relever
+    // « 144 € calcules au lieu de 152 € » quand un taux a change. Il LIT, il
+    // ne corrige pas : aucun domaine d ecriture de la paie ne le nomme, et le
+    // cas suivant le mesure.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("loehne")).sort())
-      .toEqual(["chefin", "lohn", "master"]);
+      .toEqual(["chefin", "lohn", "master", "qm"]);
     // Le SUIVI (Bloc 15) : quatre profils — l'Einsatzleitung est le quatrième.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("lohnauto")).sort())
-      .toEqual(["chefin", "einsatzleiter", "lohn", "master"]);
+      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
     // Le réseau connaît maintenant DEUX permissions au lieu d'une : 4 pour le
     // suivi, 3 pour les barèmes. Les deux nombres de l'écran, retrouvés.
     expect([...mitLohnSelect(SERRURE_1308), ...mitLohnSelect(Q23)].length).toBe(4);
