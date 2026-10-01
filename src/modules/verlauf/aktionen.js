@@ -196,6 +196,13 @@ export const AKTION_LABEL = {
   ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
   ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
   ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
+  // 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU
+  // (lib/dokument/unterwegs-sync.js). Trois faits : un geste pris hors ligne
+  // dont le document a changé passe en réexamen (rien n'est appliqué), un
+  // humain l'écarte avec un motif, ou le fait revenir du panier.
+  ln_unterwegs_geste_reexamen: "Ohne Netz erfasster Vorgang zur erneuten Prüfung gestellt",
+  ln_unterwegs_geste_verworfen: "Ohne Netz erfasster Vorgang verworfen",
+  ln_unterwegs_geste_wiederhergestellt: "Ohne Netz erfasster Vorgang zurückgeholt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
   // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,
