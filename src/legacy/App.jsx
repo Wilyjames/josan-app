@@ -361,6 +361,10 @@ import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
 import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js";
 import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
+// 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
+// région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
+import { kraftstoffOffenZahl, belegeFehlenZahl } from "../modules/kraftstoff/index.js";
+import { unterkunftFehltListe } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -4029,6 +4033,15 @@ function Dispo(props){
   //  diverger. La coque mesure ce qu'elle tient déjà dans ses mains, elle le
   //  DIT, et l'écran propriétaire reste l'endroit où le compte est complet.
   // ============================================================
+  // CLAUSE 305 — les deux sources du Kraftstoff et celle de l Unterkunft
+  // n avaient aucun producteur : le menu portait un tiret permanent.
+  // La MÊME clé que `useLeitstand` : React Query ne refait pas la requête.
+  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ltMenueQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
+  // `useLeitstand` rend `q.data || {anfragen:[]}` : ce repli transforme une
+  // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
+  const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
+  const startVonMenue=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4052,10 +4065,21 @@ function Dispo(props){
     // Prüfung) dont les jours tombent sur une Schicht planifiée de la semaine
     // ouverte. Sans semaine : rien n'a été lu, donc `undefined`, jamais zéro.
     abwesenheitOffen:week?(()=>{const E=weekEinsaetze(week);const nm=(s)=>clean(s).toLowerCase();
+      // 01.10.2026 (fenêtre 2, banc k305) : un Einsatz ne porte pas de date,
+      // son jour se DÉRIVE du lundi et de son index. `e.datum` valait toujours
+      // "" et ce compteur toujours 0, en silence.
+      const tagVon=(e)=>{const d=dayDate(week.monday,e.tag);return d?isoDay(d):"";};
       return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
-          return E.some(e=>e&&nm(e.name)===nm(a.name)&&String(e.datum||"").slice(0,10)>=von&&String(e.datum||"").slice(0,10)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
-  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege]);
+          return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
+    kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
+    belegeFehlen:belegeFehlenZahl(anfragenMenue),
+    unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
+      unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
+      baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
+      regeln:null,startVon:startVonMenue}),
+  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege,
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
