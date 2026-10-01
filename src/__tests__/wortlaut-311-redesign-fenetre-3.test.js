@@ -175,6 +175,25 @@ describe("REDESIGN-311 · STAMMDATEN-KOMBINATIONEN (par la feuille seule)", () =
   it("au téléphone, les champs du tableau sont des cibles de 44 px", () => {
     for (const b of [320, 375, 760]) expect(w(R, CHAMP, b, "min-height"), `à ${b}`).toBe("var(--tap)");
   });
+  it("la case « Aktiv » garde sa taille, et c'est son ÉTIQUETTE qui porte la cible du pouce", () => {
+    // Cette ligne était rapportée comme une LIGNE D'HÔTE : « la case ne peut
+    // atteindre 44 px sans une étiquette autour d'elle ». Vérifié le 01.10
+    // dans `src/legacy/App.jsx` : l'étiquette EXISTE, l'hôte l'a posée après
+    // la mesure (une balise label portant aria-label Aktiv, dans la cellule).
+    // Il ne manquait donc pas une ligne d'hôte mais une règle. La case garde
+    // ses 22 px, parce qu'une case de 44 px est une faute de dessin ; c'est
+    // l'étiquette, qui n'est pas la même boîte, qui porte la cible.
+    const CASE = [ANK, el("table", ["tbl"]), el("td", ["c"]), el("input", [], { type: "checkbox" })];
+    const ETIQ = [ANK, el("table", ["tbl"]), el("td", ["c"]), el("label", [])];
+    for (const b of [320, 375, 1440]) {
+      expect(w(R, ETIQ, b, "min-height"), `étiquette à ${b}`).toBe("var(--tap)");
+      expect(w(R, ETIQ, b, "min-width"), `étiquette à ${b}`).toBe("var(--tap)");
+      expect(w(R, ETIQ, b, "display"), `étiquette à ${b}`).toBe("inline-flex");
+    }
+    expect(w(R, CASE, 1440, "height"), "la case elle-même a grossi").toBe("22px");
+    expect(w(R, CASE, 375, "height"), "la case elle-même a grossi").toBe("28px");
+  });
+
   it("et la colonne du code reste visible quand le tableau défile de côté", () => {
     expect(w(R, CODE, 375, "position")).toBe("sticky");
     expect(w(R, CODE, 375, "left")).toBe("0");

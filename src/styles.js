@@ -14855,9 +14855,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
    des cibles au pouce, et la colonne du code qui reste visible quand le
    tableau defile. La case a cocher passe de 24 a 28 px et pas plus : une
    case de 44 px est une faute de dessin, la cible de 44 demande une
-   etiquette autour d elle, donc l hote (rapporte). */
+   etiquette autour d elle.
+   01.10, fenetre 3 : cette etiquette EXISTE depuis le socle, l hote l a posee
+   apres la mesure ci-dessus : une balise label portant aria-label Aktiv,
+   dans la cellule. Il ne manquait donc pas une ligne d hote mais une regle, et la
+   voici : la CASE garde ses 22 px, c est l ETIQUETTE qui porte la cible du
+   pouce. Les deux ne sont pas la meme boite, et c est tout l interet. */
 [data-anker="stammdaten.kombinationen"] td{vertical-align:middle}
 [data-anker="stammdaten.kombinationen"] .tbl td.c input[type=checkbox]{width:22px;height:22px}
+[data-anker="stammdaten.kombinationen"] .tbl td.c>label{display:inline-flex;align-items:center;justify-content:center;
+  min-width:var(--tap);min-height:var(--tap);cursor:pointer}
 @media(max-width:760px){
   [data-anker="stammdaten.kombinationen"] .inp.cell{min-height:var(--tap)}
   [data-anker="stammdaten.kombinationen"] td.c{min-width:var(--tap)}
