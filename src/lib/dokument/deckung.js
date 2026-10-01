@@ -46,6 +46,14 @@
 //  référence (`stichtag`) vient de l'appelant.
 // ============================================================
 import { zeigerBeweisend } from "./register.js";
+// K2 · 01.10.2026 (suite) — LA COMPARAISON DES FONCTIONS EST CELLE DE LA
+// MAISON. Ce fichier comparait « SIPO » et « 100 SI » en majuscules nues :
+// le catalogue les tient pour la MÊME fonction, `maPlanbar` aussi, et le
+// moteur les tenait pour deux. Une exigence posée sur « 100 SI » se disait
+// alors « ne s'applique pas » à un homme inscrit « SIPO » : un faux vert, et
+// le banc `k2-ein-richter-nicht-drei` l'a mesuré. La clef vient donc de
+// `funktionsSchluessel`, la seule de la maison, jamais d'une seconde.
+import { funktionsSchluessel } from "../../modules/verwaltung/logic.js";
 
 /** Les huit résultats. Les cinq premiers sont ceux de `vollstaendigkeit`,
  *  repris tels quels pour qu'un écran n'ait pas deux vocabulaires. */
@@ -196,29 +204,114 @@ function belegtDiese(e, anforderung, ziel) {
 }
 
 /** La validité d'une pièce au jour demandé. Rend `true`, `false`, ou `null`
- *  quand la pièce ne dit pas sa validité : un inconnu ne se juge pas. */
+ *  quand la pièce ne dit pas sa validité : un inconnu ne se juge pas.
+ *
+ *  K2 · UNE PIÈCE SANS ÉCHÉANCE N'EST PAS UNE PIÈCE À L'ÉCHÉANCE INCONNUE.
+ *  La maison a tranché (Q28, `maPlanbar` : `!d.ablaufAm || …`) : un document
+ *  du dossier sans `ablaufAm` (un Arbeitsvertrag) VAUT. Le lecteur le dit par
+ *  `gueltig.unbefristet: true`, posé SEULEMENT là où la source a ce champ et
+ *  le laisse vide ; une source qui n'a pas de notion de validité garde
+ *  `null`, et reste « à vérifier ». Confondre les deux, c'était refuser la
+ *  couverture que la porte de planification accorde. */
 function gueltigAm(e, stichtag) {
   const bis = e.gueltig ? tag(e.gueltig.bis) : null;
   const von = e.gueltig ? tag(e.gueltig.von) : null;
   const t = tag(stichtag);
   if (!t) return null;
-  if (!bis && !von) return null;
+  if (!bis && !von) return e.gueltig && e.gueltig.unbefristet === true ? true : null;
   if (von && von > t) return false;
   if (bis && bis < t) return false;
   return true;
 }
 
+// ------------------------------------------------------------
+//  K2 · 01.10.2026 (suite) — L'ACCEPTATION APPARTIENT À SON AUTORITÉ.
+//
+//  CE QUI MENTAIT. La phrase de `gedeckt` dit « durch ANGENOMMENE Nachweise
+//  gedeckt », et le moteur ne regardait jamais qui avait accepté quoi : une
+//  pièce valable mais jamais contrôlée par la Verwaltung se disait couverte,
+//  alors que `maPlanbar` (Bloc 9 : « non contrôlé / ambigu / invalide
+//  BLOQUENT ») bloque l'homme. Deux juges, deux verdicts sur le même papier :
+//  le défaut que la Vorschau nomme d'avance (« un troisième juge aurait
+//  divergé des deux premiers au premier correctif »).
+//
+//  LA RÈGLE, ÉCRITE UNE FOIS. Le concept §4 : « déposer un fichier, confirmer
+//  un rattachement et accepter une pièce comme preuve sont trois gestes
+//  distincts ». Une entrée porte donc `pruefung: { stand, autoritaet }`, posé
+//  par le lecteur à partir de la fonction de l'autorité elle-même
+//  (`dokumentPruefung` pour la Verwaltung) : ce fichier LIT la décision, il
+//  ne la refait pas. Quatre réponses, jamais deux :
+//    · `angenommen`  l'autorité de l'exigence a contrôlé, « geprueft » ;
+//    · `abgelehnt`   elle a déclaré la pièce invalide ;
+//    · `offen`       elle n'a pas encore tranché (« unklar », « ungeprueft ») ;
+//    · `unbekannt`   personne ne dit qui a contrôlé, ou une AUTRE autorité l'a
+//                    fait, ou l'exigence n'a pas d'autorité nommée (§15 ⑤ :
+//                    c'est une décision de Wilfrid, pas une case par défaut).
+//  Seule la première ouvre la couverture. Les trois autres laissent « à
+//  vérifier » ou « refusé », jamais « couvert ».
+// ------------------------------------------------------------
+export const ANNAHME = Object.freeze({
+  ANGENOMMEN: "angenommen", ABGELEHNT: "abgelehnt", OFFEN: "offen", UNBEKANNT: "unbekannt",
+});
+
+const gleicheStelle = (a, b) => !!txt(a) && txt(a).toLowerCase() === txt(b).toLowerCase();
+
+export function annahmeVon(e, anforderung) {
+  const p = e && e.pruefung && typeof e.pruefung === "object" ? e.pruefung : null;
+  const stelle = anforderung ? txt(anforderung.autoritaet) : "";
+  if (!p || !stelle || !gleicheStelle(p.autoritaet, stelle)) return ANNAHME.UNBEKANNT;
+  const s = txt(p.stand);
+  if (s === "geprueft") return ANNAHME.ANGENOMMEN;
+  if (s === "ungueltig") return ANNAHME.ABGELEHNT;
+  return ANNAHME.OFFEN;
+}
+
+/** La pièce est-elle REFUSÉE pour cet usage ? Par son autorité (invalide) ou
+ *  par le traitement saisi au Datencenter (`abgelehnt`). */
+const istAbgelehnt = (e, a) => annahmeVon(e, a) === ANNAHME.ABGELEHNT
+  || (!!e.zustand && txt(e.zustand.bearbeitung) === "abgelehnt");
+
+/**
+ *  CE QUI ÉTAIT CONNU À UNE DATE (concept §9). Une pièce reçue tard peut
+ *  justifier une période passée ; elle ne permet pas d'affirmer que la maison
+ *  la possédait au moment d'une planification. Rend, pour une pièce et un
+ *  instant `bekanntAm` :
+ *    · `true`   reçue ET rattachée avant cet instant ;
+ *    · `false`  reçue, ou rattachée, APRÈS cet instant ;
+ *    · `null`   la date de réception n'est pas connue : on ne sait pas.
+ *  Sans `bekanntAm`, la question n'est pas posée et la réponse est `true`.
+ */
+function bekanntZum(e, ziel, bekanntAm) {
+  if (!bekanntAm) return true;
+  const grenze = new Date(bekanntAm).getTime();
+  if (Number.isNaN(grenze)) return null;
+  const zeiger = (Array.isArray(e.zeiger) ? e.zeiger : []).filter((z) => zeigerBeweisend(z)
+    && (!ziel || (z.ziel && txt(z.ziel.art) === txt(ziel.art) && txt(z.ziel.id) === txt(ziel.id))));
+  // Un rattachement posé après l'instant n'était pas connu à l'instant, même
+  // si la pièce, elle, l'était.
+  if (zeiger.length && zeiger.every((z) => z.gesetztAm && new Date(z.gesetztAm).getTime() > grenze)) return false;
+  if (!e.eingangAm) return null;
+  const ein = new Date(e.eingangAm).getTime();
+  if (Number.isNaN(ein)) return null;
+  return ein <= grenze;
+}
+
 /**
  *  LE JUGEMENT D'UNE EXIGENCE, pour un objet et un jour.
  *
- *    deckeAnforderung(anforderung, eintraege, { ziel, stichtag, funktionen, stand })
+ *    deckeAnforderung(anforderung, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm })
  *
  *  `stand` est celui du lecteur (`dokumentLeser.stand()`) : SI UNE SOURCE A
  *  MANQUÉ, le résultat est `nicht_bewertet` et la source est nommée. C'est la
  *  première question posée, avant toute autre, parce qu'un jugement rendu sur
  *  une lecture partielle est un faux vert ou un faux rouge, jamais une mesure.
+ *
+ *  `bekanntAm` (facultatif) pose la SECONDE question du §9 : « quelles preuves
+ *  étaient connues et validées au moment de cette décision ? ». Une pièce
+ *  reçue après n'y compte pas, et elle est NOMMÉE (`spaeterEingegangen`) ;
+ *  une pièce dont la réception est inconnue rend le jugement « non évalué ».
  */
-export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null } = {}) {
+export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null } = {}) {
   const a = normAnforderung(anforderung);
   if (!a) return ergebnis(DECKUNG.NICHT_BEWERTET, { fehlend: [{ art: "anforderung", text: "Anforderung unlesbar" }] });
 
@@ -232,13 +325,20 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
     return ergebnis(DECKUNG.NICHT_BEWERTET, { anforderung: a,
       fehlend: fehlendeQuellen.map((q) => ({ art: "quelle", quelle: q, text: "Quelle nicht lesbar" })) });
   }
+  // `null` N'EST PAS `[]`. Des entrées jamais passées ne disent pas « aucune
+  // pièce » : elles disent qu'on n'a rien regardé.
+  if (!Array.isArray(eintraege)) {
+    return ergebnis(DECKUNG.NICHT_BEWERTET, { anforderung: a,
+      fehlend: [{ art: "eintraege", text: "Dokumente nicht gelesen" }] });
+  }
 
   // ② L'EXIGENCE S'APPLIQUE-T-ELLE À CET HOMME ? Une exigence qui ne vise
   //    personne ici n'est ni couverte ni manquante : elle ne s'applique pas,
-  //    et le dire est plus juste que de la compter verte.
+  //    et le dire est plus juste que de la compter verte. Les fonctions se
+  //    comparent par la clef de la maison (« SIPO » et « 100 SI » sont une).
   if (a.funktionen && a.funktionen.length && funktionen != null) {
-    const hat = new Set((liste(funktionen) || []).map((f) => txt(f).toUpperCase()));
-    const trifft = a.funktionen.some((f) => hat.has(txt(f).toUpperCase()));
+    const hat = new Set(funktionsSchluessel(liste(funktionen) || []));
+    const trifft = funktionsSchluessel(a.funktionen).some((f) => hat.has(f));
     if (!trifft) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true,
       erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." });
   }
@@ -252,52 +352,91 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
       erklaerung: "Diese Anforderung galt an diesem Tag nicht." });
   }
 
-  // ④ Les pièces qui prétendent la couvrir.
-  const kandidaten = (liste(eintraege) || []).filter((e) => belegtDiese(e, a, ziel));
+  // ④ Les pièces qui prétendent la couvrir, puis celles qui étaient CONNUES
+  //    à l'instant demandé (§9). La pièce reçue tard est nommée, jamais tue.
+  const alle = eintraege.filter((e) => belegtDiese(e, a, ziel));
+  const spaeter = [], eingangUnbekannt = [];
+  const kandidaten = alle.filter((e) => {
+    const b = bekanntZum(e, ziel, bekanntAm);
+    if (b === false) { spaeter.push(e.wurzel); return false; }
+    if (b === null) { eingangUnbekannt.push(e.wurzel); return false; }
+    return true;
+  });
+  const zumStichtag = bekanntAm ? { bekanntAm, spaeterEingegangen: spaeter, eingangUnbekannt } : null;
   if (!kandidaten.length) {
+    if (eingangUnbekannt.length) {
+      return ergebnis(DECKUNG.NICHT_BEWERTET, { anforderung: a, zumStichtag,
+        fehlend: [{ art: "eingang", text: "Eingangsdatum unbekannt: ob der Nachweis damals vorlag, ist nicht bekannt" }] });
+    }
     // LE RÉGIME DÉCIDE, ET IL SE LIT. Sous `nur_abgelaufen`, une pièce absente
     // n'est pas un blocage : c'est le réglage de production d'aujourd'hui, et
     // l'inventer strict ici ferait mentir l'écran sur ce que la maison exige.
-    return ergebnis(DECKUNG.FEHLT, { anforderung: a,
+    return ergebnis(DECKUNG.FEHLT, { anforderung: a, zumStichtag,
       blockierend: a.blockierend && a.regime === REGIME.AUCH_FEHLEND,
-      fehlend: [{ art: "beleg", typ: a.typ, text: "Kein zulässiger Nachweis in den gelesenen Quellen" }] });
+      fehlend: [spaeter.length
+        ? { art: "beleg", typ: a.typ, text: "Der Nachweis ging erst später ein: er lag zum Stichtag nicht vor" }
+        : { art: "beleg", typ: a.typ, text: "Kein zulässiger Nachweis in den gelesenen Quellen" }] });
   }
 
-  // ⑤ Un refus explicite et une acceptation sur la même exigence : conflit.
-  //    On ne choisit pas le plus récent — on montre les deux.
-  const abgelehnt = kandidaten.filter((e) => e.zustand && txt(e.zustand.bearbeitung) === "abgelehnt");
+  // ⑤ LE CONFLIT EST CELUI D'UN MÊME DOCUMENT QUI SE CONTREDIT (une réunion
+  //    de copies qui ne s'accordent pas, `uneinheitlich`, ou une même racine
+  //    acceptée ici et refusée là). DEUX pièces différentes du même type ne
+  //    se contredisent pas : une pièce refusée n'empêche pas la suivante de
+  //    couvrir, c'est la règle de `maPlanbar` (« l'historique n'a pas à
+  //    punir »), et une seconde règle ici aurait bloqué un homme que la porte
+  //    de planification laisse passer.
+  const jeWurzel = new Map();
+  for (const e of kandidaten) {
+    if (!jeWurzel.has(e.wurzel)) jeWurzel.set(e.wurzel, new Set());
+    jeWurzel.get(e.wurzel).add(istAbgelehnt(e, a) ? "nein" : "ja");
+  }
+  const widerspruch = [...jeWurzel.entries()].filter(([, s]) => s.size > 1).map(([w]) => w);
   const uneinheitlich = kandidaten.filter((e) => e.zustand && txt(e.zustand.bearbeitung) === "uneinheitlich");
-  if (uneinheitlich.length || (abgelehnt.length && abgelehnt.length < kandidaten.length)) {
-    return ergebnis(DECKUNG.KONFLIKT, { anforderung: a,
-      belege: kandidaten.map((e) => e.wurzel),
+  if (uneinheitlich.length || widerspruch.length) {
+    return ergebnis(DECKUNG.KONFLIKT, { anforderung: a, zumStichtag,
+      blockierend: a.blockierend,
+      belege: [...new Set(kandidaten.map((e) => e.wurzel))],
       fehlend: [{ art: "konflikt", text: "Dasselbe Dokument trägt unvereinbare Stände" }] });
   }
-  if (abgelehnt.length === kandidaten.length) {
-    return ergebnis(DECKUNG.ABGELEHNT, { anforderung: a, belege: kandidaten.map((e) => e.wurzel) });
-  }
 
-  // ⑥ La validité au jour demandé. `null` = la pièce ne dit pas sa validité :
-  //    elle ne devient pas valable pour autant, elle reste à vérifier.
-  const gueltige = [], abgelaufene = [], ungewisse = [];
-  for (const e of kandidaten) {
-    const g = gueltigAm(e, t);
-    if (g === true) gueltige.push(e);
-    else if (g === false) abgelaufene.push(e);
-    else ungewisse.push(e);
+  // ⑥ LA PIÈCE QUI COMPTE : valable au jour ET acceptée par l'autorité de
+  //    l'exigence ET non refusée. Une seule suffit (le jugement est PAR TYPE).
+  const offen = kandidaten.filter((e) => !istAbgelehnt(e, a));
+  const g = new Map(offen.map((e) => [e, gueltigAm(e, t)]));
+  const zaehlen = offen.filter((e) => g.get(e) === true && annahmeVon(e, a) === ANNAHME.ANGENOMMEN);
+  if (zaehlen.length) {
+    return ergebnis(DECKUNG.GEDECKT, { anforderung: a, zumStichtag,
+      belege: zaehlen.map((e) => e.wurzel), blockierend: false });
   }
-  if (gueltige.length) {
-    return ergebnis(DECKUNG.GEDECKT, { anforderung: a, belege: gueltige.map((e) => e.wurzel),
-      blockierend: false });
+  if (!offen.length) {
+    return ergebnis(DECKUNG.ABGELEHNT, { anforderung: a, zumStichtag, blockierend: a.blockierend,
+      belege: kandidaten.map((e) => e.wurzel),
+      fehlend: [{ art: "annahme", autoritaet: a.autoritaet, text: "Von der zuständigen Stelle als ungültig abgelehnt" }] });
   }
+  // Valable, mais pas acceptée : la vérification manque, et c'est elle qui
+  // bloque (Bloc 9), pas la date.
+  const gueltigOhneAnnahme = offen.filter((e) => g.get(e) === true);
+  if (gueltigOhneAnnahme.length) {
+    const unbekannt = gueltigOhneAnnahme.every((e) => annahmeVon(e, a) === ANNAHME.UNBEKANNT);
+    return ergebnis(DECKUNG.PRUEFUNG, { anforderung: a, zumStichtag, blockierend: a.blockierend,
+      belege: gueltigOhneAnnahme.map((e) => e.wurzel),
+      fehlend: [{ art: "annahme", autoritaet: a.autoritaet,
+        stand: unbekannt ? ANNAHME.UNBEKANNT : ANNAHME.OFFEN,
+        text: unbekannt
+          ? "Nachweis gültig, aber niemand nennt, wer ihn angenommen hat"
+          : "Nachweis gültig, die Prüfung durch die zuständige Stelle steht aus" }] });
+  }
+  const abgelaufene = offen.filter((e) => g.get(e) === false);
+  const ungewisse = offen.filter((e) => g.get(e) == null);
   if (abgelaufene.length && !ungewisse.length) {
-    return ergebnis(DECKUNG.ABGELAUFEN, { anforderung: a, belege: abgelaufene.map((e) => e.wurzel),
+    return ergebnis(DECKUNG.ABGELAUFEN, { anforderung: a, zumStichtag, belege: abgelaufene.map((e) => e.wurzel),
       blockierend: a.blockierend,
       fehlend: [{ art: "gueltigkeit", text: "Gültigkeit deckt den Stichtag nicht", bis: abgelaufene
         .map((e) => (e.gueltig ? tag(e.gueltig.bis) : null)).filter(Boolean).sort().pop() || null }] });
   }
-  // Une pièce est là, sa validité ou sa vérification manque : « à vérifier »,
-  // et surtout pas « couvert ».
-  return ergebnis(DECKUNG.PRUEFUNG, { anforderung: a,
+  // Une pièce est là, sa validité manque : « à vérifier », et surtout pas
+  // « couvert ».
+  return ergebnis(DECKUNG.PRUEFUNG, { anforderung: a, zumStichtag, blockierend: a.blockierend,
     belege: [...ungewisse, ...abgelaufene].map((e) => e.wurzel),
     fehlend: [{ art: "pruefung", text: "Nachweis vorhanden, Gültigkeit oder Prüfung fehlt" }] });
 }
@@ -310,9 +449,9 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
  *  remplace pas le verdict. Et un seul `nicht_bewertet` suffit à empêcher un
  *  « tout est couvert » : on ne conclut pas sur ce qu'on n'a pas lu.
  */
-export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null } = {}) {
+export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null } = {}) {
   const liste1 = (liste(anforderungen) || []).map(normAnforderung).filter(Boolean);
-  const ergebnisse = liste1.map((a) => deckeAnforderung(a, eintraege, { ziel, stichtag, funktionen, stand }));
+  const ergebnisse = liste1.map((a) => deckeAnforderung(a, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm }));
   const zaehle = (code) => ergebnisse.filter((r) => r.ergebnis === code && !r.nichtAnwendbar).length;
   const anwendbar = ergebnisse.filter((r) => !r.nichtAnwendbar);
   const blockierendOffen = anwendbar.filter((r) => r.blockierend === true);
@@ -339,6 +478,7 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
   return {
     ziel: ziel ? { art: txt(ziel.art), id: txt(ziel.id) } : null,
     stichtag: tag(stichtag),
+    bekanntAm: bekanntAm || null,
     ergebnis: gesamt,
     erklaerung: DECKUNG_SATZ[gesamt],
     // Le périmètre du compte, dit avec le compte : un nombre sans son
@@ -373,10 +513,10 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
  *  ET LE CATALOGUE N'INVENTE TOUJOURS RIEN : un type qui n'est ni `pflicht`
  *  ni exigé pour une fonction n'est pas une exigence et ne sort pas d'ici.
  */
-export function deckungAusLesung({ eintraege = [], stand = null, typen = [], regime = REGIME.NUR_ABGELAUFEN,
-  regelVersion = null, autoritaet = "Verwaltung", ziel = null, stichtag = null, funktionen = null } = {}) {
+export function deckungAusLesung({ eintraege = null, stand = null, typen = [], regime = REGIME.NUR_ABGELAUFEN,
+  regelVersion = null, autoritaet = "Verwaltung", ziel = null, stichtag = null, funktionen = null, bekanntAm = null } = {}) {
   const anforderungen = anforderungenAusTypen(typen, { regime, regelVersion, autoritaet });
-  const d = deckungFuerObjekt(anforderungen, eintraege, { ziel, stichtag, funktionen, stand });
+  const d = deckungFuerObjekt(anforderungen, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm });
   // Le catalogue employé voyage avec le résultat : une décision passée doit
   // pouvoir se relire avec la règle qui valait alors (§9).
   return { ...d, katalog: { anzahl: anforderungen.length, regime, regelVersion, autoritaet } };

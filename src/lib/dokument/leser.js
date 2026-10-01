@@ -41,6 +41,16 @@ import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { schichtVonSchluessel, sidIndex, schluesselTeile } from "../schichtId.js";
 import { aktuelleVersion, versionsKette, normDokument } from "./objekt.js";
 import { zeigerId as registerZeigerId, verschmelzeMitRegister } from "./register.js";
+import { dokumentPruefung } from "../../modules/verwaltung/logic.js";
+import { regelVon } from "../entscheidungen.js";
+
+/** L'autorité des pièces du personnel : le `besitzer` que la file unique
+ *  donne déjà à `ma_nicht_planbar`. Lue, jamais recopiée (même geste que
+ *  `lib/pflichten/registre.js`). `null` si la règle n'existe plus. */
+const autoritaetDokumente = () => {
+  const r = regelVon("ma_nicht_planbar");
+  return r && r.besitzer ? txt(r.besitzer) : null;
+};
 
 /** Version du CONTRAT rendu par ce lecteur. Elle change quand la forme d'une
  *  entrée change, pour qu'un consommateur sache ce qu'il lit. */
@@ -233,6 +243,12 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     zustand: { bearbeitung: dok.bearbStatus || dok.startStatus || "neu", notiz: dok.bearbNotiz || null, objekt: null },
     herkunft: { modul: praefix || null, quelleId, quelleIds: [quelleId], view: h.view || null, ref: h },
     deckung: null,
+    // K2 · 01.10.2026 — L'ACCEPTATION PAR L'AUTORITÉ, quand la source la porte
+    // (`{ stand, autoritaet, quelleFeld }`). `null` : cette source n'a pas de
+    // notion de contrôle, ou on ne l'a pas lue. Le moteur de couverture ne
+    // compte JAMAIS une pièce sans acceptation connue (concept §4 : déposer,
+    // rattacher et accepter sont trois gestes).
+    pruefung: null,
     geloescht: !!dok.geloescht,
     // Ce que la ligne du centre montrait : le lecteur ne le jette pas, un
     // écran qui passe au lecteur garde ses colonnes d'aujourd'hui.
@@ -299,6 +315,23 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     const d = roh.maDok(rest);
     z({ art: "person", id: h.id, rolle: "betrifft" });
     if (e.gueltig.bis) e.gueltig.quelleFeld = "ablaufAm";
+    // K2 · 01.10.2026 — CE QUE LA PORTE DE PLANIFICATION SAIT, LE LECTEUR LE
+    // PORTE. Trois faits que `maPlanbar` emploie et que l'entrée jetait, si
+    // bien que le moteur de couverture jugeait le même papier autrement :
+    //  · le TYPE (`typId`) : sans lui, aucune exigence du catalogue ne se
+    //    reconnaissait dans la pièce, et un G25 valable se disait « fehlt » ;
+    //  · l'ACCEPTATION de la Verwaltung, lue par SA fonction
+    //    (`dokumentPruefung`, Bestandsschutz compris) et jamais refaite ici ;
+    //  · « SANS ÉCHÉANCE » (Q28) : le champ `ablaufAm` existe et il est vide,
+    //    la pièce vaut — distinct d'une source qui n'a pas de validité du tout.
+    // L'autorité est celle que la file de décision nomme déjà pour ces pièces
+    // (`ma_nicht_planbar`), lue et non recopiée.
+    if (d) {
+      e.typ = txt(d.typId) || null;
+      e.pruefung = { stand: dokumentPruefung(d), autoritaet: autoritaetDokumente(),
+        quelleFeld: d.pruefung && d.pruefung.status ? "pruefung.status" : "createdAt" };
+      if (!txt(d.ablaufAm)) e.gueltig = { von: null, bis: null, quelleFeld: "ablaufAm", unbefristet: true };
+    }
     // `datum` du centre est l'`ausgestelltAm` quand il existe : une date
     // d'émission, pas une réception. La réception inconnue reste inconnue.
     e.eingangAm = null;
