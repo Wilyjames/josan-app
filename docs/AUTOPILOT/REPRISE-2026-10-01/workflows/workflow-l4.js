@@ -3,7 +3,7 @@ export const meta = {
   description: 'Concept LN digital, palier 2 : libération explicite, version distribuée conservée, contrat de complétude par modèle, preuves serveur et idempotence, demandes de correction, responsable de collecte, événements de circulation, dimensions. Un agent Opus 5, arbre séparé, jamais de push.',
   phases: [{ title: 'L4', detail: 'Le dossier de confiance du LN (portes et Dispo)' }],
 }
-const S = 'C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/33aff0b5-b813-476f-ac3e-8f088232a30f/scratchpad/'
+const S = 'C:/Users/wilfr/josan-app/docs/AUTOPILOT/REPRISE-2026-10-01/missions/'
 const SCHEMA = {
   type: 'object',
   properties: {

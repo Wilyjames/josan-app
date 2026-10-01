@@ -7,7 +7,7 @@ export const meta = {
   ],
 }
 
-const S = 'C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/33aff0b5-b813-476f-ac3e-8f088232a30f/scratchpad/'
+const S = 'C:/Users/wilfr/josan-app/docs/AUTOPILOT/REPRISE-2026-10-01/missions/'
 const SCHEMA = {
   type: 'object',
   properties: {

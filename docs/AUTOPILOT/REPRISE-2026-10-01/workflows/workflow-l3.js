@@ -3,7 +3,7 @@ export const meta = {
   description: 'Wortlaut 266 : le Leistungsnachweis-Postfach, paliers 1 et 2 du concept (source commune, quatre tris, Zuordnung unique, contrôle du manager, file d action). Un agent Opus 5, arbre séparé, jamais de push.',
   phases: [{ title: 'L3', detail: 'Leistungsnachweis-Postfach, paliers 1 et 2' }],
 }
-const S = 'C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/33aff0b5-b813-476f-ac3e-8f088232a30f/scratchpad/'
+const S = 'C:/Users/wilfr/josan-app/docs/AUTOPILOT/REPRISE-2026-10-01/missions/'
 const SCHEMA = {
   type: 'object',
   properties: {
