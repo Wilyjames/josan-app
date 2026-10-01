@@ -108,7 +108,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 | Plusieurs Baustellen proches, même séjour | ajout nécessaire | Zuordnung par Baustelle | ouvert |
 | Départ depuis une Unterkunft actuelle | déjà couvert côté FG | startpunktVon ; logic.js `bettFuerBaustelle` | **FAIT le 01.10 (§11)** : les trois écrans de la clause 269 mesurent la route depuis le logement où l'homme dort, et un lit rattaché à un autre chantier n'éteint plus la question |
 | Jours sans travail entre deux interventions | déjà couvert | tageInFolge coupe les blocs | réutilisé |
-| Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | fahrgemeinschaft | ouvert |
+| Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | `rolleAufTagen` (fahrgemeinschaft/logic.js) ; `tagesKosten` et `planSignal` | **FAIT le 01.10 (§12)** pour le carburant : un passager ne porte plus le prix d'une voiture qu'il ne paie pas. L'hébergement comptait déjà par personne et ne change pas. Reste posé à Wilfrid : le signal de REPOS doit-il se déclencher pour un passager ? |
 | Logements déjà loués : coût attribué contre dépense supplémentaire | déjà couvert | kostenJeKopf, Leerstand | réutilisé |
 | Avances et justificatifs : une seule dépense | déjà couvert | betragDerAnfrage (freigegeben, sinon Vorschlag) | réutilisé, aucun second calcul |
 | Économies prévues et constatées | à compléter | entscheidungen.js (Wirkung mesurée du Statistiker) | ouvert |
@@ -191,3 +191,38 @@ Dans l'ordre où ces cas coûtent de l'argent ou de la justesse :
 4. **Le temps de récupération entre deux horaires** : les jours d'affilée se comptent, l'intervalle entre la fin d'une Schicht et le début de la suivante ne se mesure pas encore.
 
 Et la décision qui n'appartient pas au code : **l'accès partenaire Booking ou Airbnb** pour des offres dans l'app (§4). Elle attend Wilfrid.
+
+## 12. Le palier du 1er octobre, suite : le carburant appartient à la voiture
+
+Deuxième défaut franc du même jour, et de la **même famille** que le §11 : un écran qui dit autre chose que la vérité du magasin, sur une décision d'argent, devant celui qui libère l'argent.
+
+### 12.1 Ce que le défaut faisait
+
+Le signal de coût de la clause 269 chiffre le prix d'un jour de route dans cet ordre (`tagesKosten`) : d'abord les demandes de Tank que l'homme a **lui-même** déposées — un fait sur lui —, sinon **la distance × la règle de trajet**. Cette seconde branche suppose qu'il **conduit**.
+
+Pour celui qui monte à côté, elle est fausse deux fois : il ne paie rien, et le carburant de cette voiture est déjà compté chez son conducteur. Une voiture de quatre hommes faisait donc apparaître **la même route quatre fois** dans les signaux, et trois de ces quatre hommes pouvaient se voir reprocher un coût qui n'était pas le leur.
+
+### 12.2 Ce qui le prouve dans le magasin, et non dans une opinion
+
+`kraftstoffKonflikte` (fahrgemeinschaft/logic.js) signale depuis longtemps le cas « covoiturage validé avec N véhicules, mais **plus de N** demandes de carburant séparées ». La maison sait donc déjà qu'**une voiture porte une dépense**. Cette correction ne fait qu'appliquer sa propre règle là où le signal de coût ne la lisait pas.
+
+### 12.3 Ce qui est construit
+
+| Élément | Point d'intégration | Construit |
+|---|---|---|
+| Le rôle d'un homme sur ses jours planifiés | `fahrgemeinschaft/logic.js`, `rolleAufTagen` | rend `{ gemessen, tage, fahrer, mitfahrer, ohne, nurMitfahrer }`. **La source est celle de la pastille F / M du Wochenplan** (`maFgStatusAm`, Fahrgemeinschaften validées) : lire l'autre magasin donnerait un second avis sur « qui conduit » |
+| Un covoiturage seulement **proposé** ne compte pas | `rolleAufTagen` | tant qu'il n'est pas validé, personne n'est monté dans la voiture de personne |
+| La branche « distance × règle » se ferme pour un passager | `tankgeld.js`, `tagesKosten` (`nurMitfahrer`) | rend `proTag: null`, `quelle: "mitfahrer"`, avec sa formule en clair |
+| Ses **propres** demandes de Tank gardent la priorité | `tagesKosten` | un fait ne se raye pas au nom d'une règle — et `kraftstoffKonflikte` signale déjà ce conflit |
+| Le silence du coût **s'explique** | `planSignal` (`kostenQuelle`) | une ligne dit « Mitfahrer: der Kraftstoff gehört zur Fahrt des Fahrers », sinon le silence se lirait « rien à signaler » |
+| Le mot juste pour le repos | `planSignal` | la clause 269 ④ parle de celui qui **conduit** ; pour un passager la phrase devient « als Mitfahrer: er fährt nicht selbst, die Zeit von zu Hause weg bleibt dieselbe » |
+| Sans lecture, aucune conclusion | les trois écrans | `gemessen: false` quand le magasin n'a pas répondu : on ne décide pas qu'un homme conduit lui-même faute d'avoir lu les voitures |
+| La garde | banc `w269-der-kraftstoff-gehoert-dem-wagen` (19 cas) | trois cas lisent le **source** des trois appelants |
+
+### 12.4 Ce qui reste, et ce qui appartient à Wilfrid
+
+Construit : le carburant. Inchangé : **l'hébergement compte par personne** — s'il faut un lit, il en faut un pour le passager aussi, et son prix se compte par tête.
+
+**La question de conception, posée et non tranchée :** le signal de **repos** doit-il se déclencher pour un passager ? La clause 269 ④ parle de celui qui conduit (« un Mitarbeiter ne conduit pas du lundi au dimanche, chaque jour, aller et retour »), et un passager ne conduit pas. Aujourd'hui le signal se déclenche encore, avec la phrase juste. Trois réponses possibles : il se déclenche comme aujourd'hui ; il ne se déclenche plus du tout pour un passager ; il se déclenche à un seuil de jours plus élevé que pour un conducteur.
+
+Restent ouverts du §8 : plusieurs Baustellen proches dans un seul séjour, la réévaluation ciblée avec historique, le temps de récupération entre deux horaires. Et l'accès partenaire Booking ou Airbnb (§4), qui attend Wilfrid.

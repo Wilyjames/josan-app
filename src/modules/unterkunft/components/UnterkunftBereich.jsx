@@ -36,6 +36,13 @@ import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "../tankgeld.js";
 // Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
 // « Entfernung unbekannt ». Même porte de lecture que le Wochenplan.
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+// 01.10.2026 : le rôle du jour dans la voiture — un passager ne paie pas le
+// carburant de celui qui conduit (concept Unterkunft et Tankgeld, §8). La
+// SOURCE est celle de la pastille F / M du Wochenplan : les Fahrgemeinschaften
+// VALIDÉES, plus les propositions pour les distinguer d'un covoiturage
+// confirmé. Pas de second magasin, pas de second avis.
+import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
+import { rolleAufTagen } from "../../fahrgemeinschaft/logic.js";
 import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
@@ -84,6 +91,18 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const tankAnfragen = qK.isSuccess && qK.data && Array.isArray(qK.data.anfragen) ? qK.data.anfragen : null;
   const qD = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
   const distanzMatrix = qD.data || null;
+  // 01.10.2026 — LES VOITURES DU COVOITURAGE (concept §8 : « carburant par
+  // véhicule et trajet, hébergement selon les personnes »). Les MÊMES clés que
+  // la pastille F / M du Wochenplan, pour qu'un seul avis existe sur « qui
+  // conduit ». `null` tant que la lecture n'a pas abouti : sans elle on ne
+  // conclut pas qu'un homme conduit lui-même, et `rolleAufTagen` rend alors
+  // `gemessen: false`.
+  const qFG = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
+    queryFn: () => fahrgemeinschaftenRepository.liste() });
+  const qFGV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
+    queryFn: () => fgVorschlagRepository.liste() });
+  const fgListe = qFG.isSuccess && Array.isArray(qFG.data) ? qFG.data : null;
+  const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
   const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
@@ -242,6 +261,11 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         andereUnterkunft: bett.andere,
         freiePlaetze: freie, heute,
         tankProTag: verlauf.proTag, tankTage: verlauf.tage,
+        // 01.10.2026 — SON RÔLE DANS LA VOITURE, sur SES jours planifiés.
+        // `gemessen: false` quand la lecture n'a pas abouti : l'écran ne
+        // conclura pas qu'il conduit lui-même faute d'avoir lu les voitures.
+        fgRolle: rolleAufTagen({ fahrgemeinschaften: fgListe, vorschlaege: fgVorschlaege,
+          maIdOderName: (ma && ma.id) || e.name, tage, baustelle: e.baustelle }),
         manuell: e.manuell || null,
         // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
         // mesure rend un nombre de kilomètres, jamais une adresse. La SOURCE
@@ -250,7 +274,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         _start: start, _ziel: adr, startQuelle,
       };
     });
-  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix]);
+  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix, fgListe, fgVorschlaege]);
 
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */

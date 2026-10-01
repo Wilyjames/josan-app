@@ -278,7 +278,8 @@ export function tankVergleich({ proTag = null, planTage = 0, nachtSchicht = fals
  *  Sans Tank connu, la famille Coût se tait (on ne devine pas un montant) ;
  *  la famille Repos parle quand même, parce que les jours se comptent. */
 export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
-  unterkunftVorhanden = null, unterkunftAndereBaustelle = null, regeln = null } = {}) {
+  unterkunftVorhanden = null, unterkunftAndereBaustelle = null,
+  kostenQuelle = null, regeln = null } = {}) {
   const P = tankParameter(regeln);
   const t = Math.trunc(Number(planTage)) || 0;
   const vergleich = tankVergleich({ proTag, planTage: t, nachtSchicht });
@@ -297,14 +298,32 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
     gruende.push("Unterkunft vorhanden, aber für eine andere Baustelle"
       + `${clean(unterkunftAndereBaustelle.baustelle) ? ` (${clean(unterkunftAndereBaustelle.baustelle)})` : ""}`
       + " — die Fahrt beginnt dort, nicht zu Hause");
+  // 01.10.2026 — LE SILENCE DU COÛT S'EXPLIQUE. Un passager n'a pas de coût
+  // de route à lui (concept §8) : la famille Coût se tait, et elle DIT
+  // pourquoi, sinon son silence se lit comme « rien à signaler ».
+  if (kostenQuelle === "mitfahrer" && t > 0)
+    gruende.push("Mitfahrer: der Kraftstoff gehört zur Fahrt des Fahrers"
+      + " — für ihn entsteht kein eigener Fahrtpreis");
   const ruhe = !unterkunftVorhanden && t >= P.ruheHinweisAbTagenInFolge;
+  // 01.10.2026 — LE MOT JUSTE POUR UN PASSAGER. La clause 269 ④ parle de
+  // celui qui CONDUIT (« un Mitarbeiter ne conduit pas du lundi au dimanche,
+  // chaque jour, aller et retour »). Écrire « fahren » à un passager lui prête
+  // un volant qu'il n'a pas. Le signal se déclenche encore — les jours loin de
+  // chez lui sont les mêmes —, mais il dit ce qui est vrai. QUE ce signal
+  // doive se déclencher du tout pour un passager est une question de
+  // conception, posée à Wilfrid, pas tranchée ici.
+  const alsMitfahrer = kostenQuelle === "mitfahrer";
   if (ruhe)
-    gruende.push(t >= 7
-      ? `${t} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren`
-      : `${t} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen`);
+    gruende.push(alsMitfahrer
+      ? `${t} Tage in Folge täglich hin und zurück, als Mitfahrer: er fährt nicht selbst,`
+        + " die Zeit von zu Hause weg bleibt dieselbe"
+      : (t >= 7
+        ? `${t} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren`
+        : `${t} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen`));
   const aktiv = !unterkunftVorhanden && (kosten || ruhe);
   const stark = aktiv && (ruhe || (vergleich.pendelnEuro || 0) >= P.tankHochAbEuro);
   return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"),
+    mitfahrer: alsMitfahrer,
     familien: [kosten ? "kosten" : null, ruhe ? "ruhe" : null].filter(Boolean),
     gruende, vergleich };
 }
@@ -329,10 +348,22 @@ export function kmEinfachAusAnfragen({ anfragen = [], maId = "", maName = "", ba
  *  un mot. Le coût d'UN jour de route se tire donc, dans cet ordre :
  *   1. des demandes de Tank passées sur cette ligne (le fait) ;
  *   2. sinon de la distance mesurée × la règle de trajet (clause 273 ②).
- *  Sans l'un ni l'autre, `null` : on ne devine pas. La source est rendue. */
-export function tagesKosten({ verlaufProTag = null, kmEinfach = null, regeln = null } = {}) {
+ *  Sans l'un ni l'autre, `null` : on ne devine pas. La source est rendue.
+ *
+ *  01.10.2026 — `nurMitfahrer` FERME LA SECONDE BRANCHE. Elle suppose que
+ *  l'homme CONDUIT ; pour celui qui monte à côté elle est fausse deux fois :
+ *  il ne paie rien, et le carburant de cette voiture est déjà compté chez son
+ *  conducteur. Une voiture de quatre faisait apparaître la même route quatre
+ *  fois (concept §8, « carburant par véhicule et trajet »). La PREMIÈRE
+ *  branche reste ouverte : s'il a lui-même déposé des demandes de Tank, c'est
+ *  un fait sur lui, et un fait ne se raye pas au nom d'une règle. */
+export function tagesKosten({ verlaufProTag = null, kmEinfach = null, regeln = null,
+  nurMitfahrer = false } = {}) {
   if (verlaufProTag != null && Number(verlaufProTag) > 0)
     return { proTag: rund2(Number(verlaufProTag)), quelle: "tank" };
+  if (nurMitfahrer === true)
+    return { proTag: null, quelle: "mitfahrer",
+      formel: "Mitfahrer: der Kraftstoff gehört zur Fahrt des Fahrers, nicht zu ihm" };
   const f = fahrtKosten({ distanzKm: kmEinfach, fahrten: 1, regeln });
   if (f.betrag != null && f.betrag > 0) return { proTag: f.betrag, quelle: "regel", formel: f.formel };
   return { proTag: null, quelle: null };
@@ -345,16 +376,19 @@ export function tagesKosten({ verlaufProTag = null, kmEinfach = null, regeln = n
  *  ne bloque rien ; il dit pourquoi regarder. */
 export function wochenplanSignal({ weeks = [], anfragen = [], maId = "", maName = "", baustelle = "",
   tagIso = "", kmEinfach = null, regeln = null,
-  unterkunftVorhanden = null, unterkunftAndereBaustelle = null } = {}) {
+  unterkunftVorhanden = null, unterkunftAndereBaustelle = null,
+  // 01.10.2026 : le rôle du jour dans la voiture (fahrgemeinschaft/logic.js,
+  // `rolleAufTagen`). Un passager n'a pas de coût de route à lui.
+  nurMitfahrer = false } = {}) {
   const plan = planTageAufBaustelle({ weeks, maName, baustelle });
   const folge = tageInFolge(plan.tage);
   const bloc = folge.bloecke.find((b) => b.von <= tagIso && tagIso <= b.bis) || null;
   if (!bloc) return { aktiv: false, stufe: "keine", gruende: [], familien: [] };
   const tage = plan.tage.filter((t) => t >= bloc.von && t <= bloc.bis).length;
   const verlauf = tankProTagAusVerlauf({ anfragen, weeks, maId, maName, baustelle });
-  const kosten = tagesKosten({ verlaufProTag: verlauf.proTag, kmEinfach, regeln });
+  const kosten = tagesKosten({ verlaufProTag: verlauf.proTag, kmEinfach, regeln, nurMitfahrer });
   const s = planSignal({ proTag: kosten.proTag, planTage: tage, nachtSchicht: plan.nacht === true,
-    unterkunftVorhanden, unterkunftAndereBaustelle, regeln });
+    unterkunftVorhanden, unterkunftAndereBaustelle, kostenQuelle: kosten.quelle, regeln });
   return { ...s, tage, von: bloc.von, bis: bloc.bis, kostenQuelle: kosten.quelle };
 }
 
