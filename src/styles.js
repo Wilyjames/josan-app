@@ -71,7 +71,28 @@ input,select,textarea{font-family:inherit}
 .btn-dark:hover{transform:translateY(-1px);box-shadow:var(--sh2)}
 .btn-ghost{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid ${C.line};color:${C.ink};padding:10px 15px;border-radius:12px;font-weight:700;font-size:var(--fs-md);transition:border-color .13s,transform .13s}
 .btn-ghost:hover{border-color:${C.slate2};transform:translateY(-1px)}
-.btn-prim{width:100%;background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:var(--fs-lg);box-shadow:0 6px 18px rgba(194,154,75,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .13s}
+/* 01.10.2026 · WORTLAUT 318, « corrige » — LA LARGEUR D UN BOUTON SUIT SON
+   LIBELLE, ET NE SE PREND PLUS D OFFICE.
+   Cette regle portait width:100%. Elle avait ete dessinee pour le bouton
+   UNIQUE d un formulaire, ou la pleine largeur est juste ; mais elle est la
+   classe du geste principal de toute la maison, et partout ou ce geste vit
+   PARMI d autres, elle ecrasait ses voisins.
+   LE COMPTE, parce qu une opinion ne corrige rien : deux cent soixante-quatorze
+   emplois dans soixante fichiers, et TRENTE-TROIS endroits qui avaient deja du
+   defaire ce width a la main — seize regles dans cette feuille et dix-sept
+   styles poses en ligne dans les composants. Mesure a l ecran le meme jour :
+   1 090 px pour un mot de 81 dans la file du Kompass, 648 px pour un mot de 48
+   dans le lecteur de rapport, et le plus gros controle d un panneau etait celui
+   qu on ne peut pas presser.
+   CE QUE LE CHANGEMENT NE PEUT PAS CASSER : un bouton ne devient jamais
+   introuvable ni illisible, il devient AUSSI LARGE QUE SON MOT. La seule chose
+   qui comptait vraiment, la pleine largeur au pouce, est deja dite par les
+   conteneurs qui la veulent (.aktionen-unten, .kp-akt, .blr-neu-akt, .lnp-akt
+   et les autres), et ces regles-la n ont pas bouge.
+   QUI VEUT LA PLEINE LARGEUR LA DEMANDE : .btn-prim-breit, ci-dessous. */
+.btn-prim{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border:none;padding:13px;border-radius:12px;font-weight:900;font-size:var(--fs-lg);box-shadow:0 6px 18px rgba(194,154,75,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .13s}
+/* Le geste qui prend toute la place, dit en toutes lettres. */
+.btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
 .linkbtn{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-sm);padding:0}
@@ -875,7 +896,16 @@ td.r,th.r{white-space:nowrap}
 .bub-n{display:flex;align-items:center;gap:6px;font-size:var(--fs-xxs);font-weight:800;color:${C.primDeep};margin-bottom:4px}
 .chat-input{display:flex;gap:8px;margin-top:10px}
 .chat-input .inp{flex:1;margin:0}
-.sendbtn{width:auto!important;padding:0 16px!important;display:flex;align-items:center;justify-content:center}
+/* 01.10.2026 · Wortlaut 318 — CETTE REGLE N A PLUS BESOIN DE FORCER LA
+   CASCADE. Elle portait DEUX fois la cascade forcee, uniquement pour defaire
+   le width:100% que .btn-prim prenait d office ; le defaut etant corrige a la
+   racine, les deux tombent, et le plafond de la maison descend d autant.
+   ET SA CIBLE ATTEINT ENFIN LE POUCE : sans rembourrage vertical, ce bouton
+   mesurait DIX-HUIT pixels de haut — mesure a l ecran, a 1 440 px comme a
+   375 — pour une regle de maison qui en exige quarante-quatre. Le defaut est
+   anterieur a ce lot ; il se ferme ici parce qu on ne laisse pas un rouge
+   derriere soi. */
+.sendbtn{width:auto;padding:0 16px;min-height:var(--tap);display:flex;align-items:center;justify-content:center}
 .chatwrap{max-width:780px;margin:0 auto}
 .team-strip{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
 .team-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid ${C.line};border-radius:999px;padding:3px 10px 3px 4px;font-size:var(--fs-xs);font-weight:700;color:${C.ink}}

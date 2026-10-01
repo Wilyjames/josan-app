@@ -179,7 +179,15 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                   sont RECOMPOSÉES ici avec les mêmes morceaux et les mêmes
                   fonctions, jamais réécrites à la main — c'est exactement la
                   faute que le n°332 avait déjà coûtée à cette porte. */}
-              <button className="btn-prim" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
+              {/* 01.10.2026 · Wortlaut 318 — LA PLEINE LARGEUR SE DEMANDE
+                  MAINTENANT. `.btn-prim` ne la prend plus d'office : elle
+                  écrasait ses voisins partout où le geste principal vit PARMI
+                  d'autres, et trente-trois endroits avaient déjà dû la défaire
+                  à la main. Ici elle est JUSTE, et le banc de ce territoire
+                  l'avait déjà écrit : « le Speichern du protocole de remise vit
+                  seul au bas d'un bottom-sheet, pleine largeur y est la bonne
+                  réponse ». Elle est donc dite, au lieu d'être héritée. */}
+              <button className="btn-prim btn-prim-breit" disabled={busy || !!(art === "uebernahme" && tuevSperre) || (art === "uebernahme" && (ma || maName) && !fs.fahrbereit)}
                 title={art === "uebernahme" && tuevSperre ? `${tt(tuevSperre.wort)} ${tuevSperre.datum} — ${tt(tuevSperre.hinweis)}`
                   : (art === "uebernahme" && (ma || maName) && !fs.fahrbereit ? (() => {
                     const sp = fuehrerscheinSperre(fs);

@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-01 17:17.
+Compile le 2026-10-01 19:09.
 
 ## Le compte
 
-300 entrees marquees dans le Wortlaut, dont 5 aux numeros
+307 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 286 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 9 n'en portent AUCUNE : la
+autres, 288 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 14 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
@@ -23,6 +23,11 @@ premiere dette de la Campagne Zero, listee ci-dessous.
 306 : L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES
 307 : TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST
 310 : LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG
+315 : LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE
+316 : LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+317 : LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+320 : L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
+321 : LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -37,7 +42,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-(aucun)
+audit
 
 ## La table, entree par entree
 
@@ -338,3 +343,10 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
 | 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
 | 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
+| 315 | LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE | — | 0 | — |
+| 316 | LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT | — | 0 | — |
+| 317 | LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES. | — | 0 | — |
+| 318 | LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE | — | 3 | — |
+| 319 | « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL, | — | 2 | — |
+| 320 | L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT, | — | 0 | — |
+| 321 | LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN | — | 0 | — |
