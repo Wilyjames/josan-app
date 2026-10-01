@@ -2901,6 +2901,65 @@
    ]
   },
   {
+   "id": "datencenter-nachweis-paket",
+   "titel": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+   "geboren": "2026-10-01",
+   "klausel": "267 (le Datencenter source de tout document), R16 du concept DB (le paquet), 268 (l'app ne décide pas : un export réussi n'est pas un dossier complet)",
+   "phase": "K2 ⑤ (la couverture entre au paquet), K0 et K1 (le manifeste et sa somme)",
+   "datei": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "tueren": [
+    {
+     "weg": "DATEN > Datencenter > « Nachweis-Paket »",
+     "sicht": "datencenter",
+     "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+     "anker": [
+      "datencenter.nachweis-paket"
+     ]
+    }
+   ],
+   "anker": [
+    "datencenter.nachweis-paket",
+    "datencenter.nachweis-paket.kasten",
+    "datencenter.nachweis-paket.von",
+    "datencenter.nachweis-paket.bis",
+    "datencenter.nachweis-paket.vorbereiten",
+    "datencenter.nachweis-paket.stand",
+    "datencenter.nachweis-paket.deckung",
+    "datencenter.nachweis-paket.offen",
+    "datencenter.nachweis-paket.aussage"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "dcnp-r1",
+     "titel": "Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+     "gesten": [
+      "Dans datencenter.nachweis-paket, choisir un Kasten dans datencenter.nachweis-paket.kasten, une période dans datencenter.nachweis-paket.von et datencenter.nachweis-paket.bis, puis presser datencenter.nachweis-paket.vorbereiten."
+     ],
+     "lesen": [
+      "datencenter.nachweis-paket.stand porte le nombre de pièces et de lacunes et la pastille « nicht vollständig » tant qu'une lacune existe ; datencenter.nachweis-paket.deckung dit le résultat de couverture et « n / m Schichten gedeckt » ; datencenter.nachweis-paket.offen nomme le jour de chaque Schicht encore ouverte ; datencenter.nachweis-paket.aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier JSON descend, et son manifeste ne porte plus la lacune « deckung_nicht_bewertet »."
+     ]
+    },
+    {
+     "id": "dcnp-r2",
+     "titel": "Sans choix, le bouton refuse en le disant",
+     "gesten": [
+      "Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."
+     ],
+     "lesen": [
+      "Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."
+     ]
+    }
+   ]
+  },
+  {
    "id": "nk-register",
    "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
    "geboren": "2026-10-01",
