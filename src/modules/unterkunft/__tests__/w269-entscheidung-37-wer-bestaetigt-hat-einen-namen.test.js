@@ -45,9 +45,9 @@ beforeEach(() => {
 //  ① LA GARDE : UNE FONCTION N'EST PAS UN NOM.
 // ------------------------------------------------------------
 describe("Qui confirme pour JOSAN a un nom", () => {
-  it("les QUATORZE libellés de rôle sont refusés, et ils sont lus de leur source", () => {
+  it("TOUS les libellés de rôle sont refusés (quinze depuis le Qualitätsmanagement, 01.10), et ils sont lus de leur source", () => {
     const labels = Object.values(DROLE_LABEL);
-    expect(labels).toHaveLength(14);
+    expect(labels.length, "la liste vient de DROLE_LABEL, elle suit donc tout profil neuf").toBeGreaterThanOrEqual(15);
     for (const label of labels) {
       const p = bestaetigerPruefen(label);
       expect(p.ok, `« ${label} » est passé pour un nom`).toBe(false);
