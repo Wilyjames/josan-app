@@ -246,6 +246,16 @@ export function zeitbefundAus({ anwesen = null, ist = null, durchfuehrung = null
 
   const out = [];
   const gesehen = new Set();          // `${tag}|${namensSchluessel}` déjà couverts
+  // 01.10.2026 · clause 311 — UNE LIGNE PAR PERSONNE ET PAR SCHICHT. Une même
+  // personne planifiée deux fois sur la même Schicht (deux lignes du Kasten,
+  // deux fonctions : mesuré en démonstration, « 300 SAS » et « 200 ARB »)
+  // produisait DEUX Zeitbefunde de même identifiant ; React, devant une clé
+  // double, garde ou jette une ligne au hasard, et la ligne ne relisait plus
+  // son état après une écriture. La présence est UN fait par personne et par
+  // Schicht : la première ligne fait foi (comme pour le Lohn, « la première
+  // seule »), et la fonction de la seconde reste NOMMÉE sur elle
+  // (`weitereFunktionen`) au lieu de disparaître.
+  const parId = new Map();
 
   for (const e of weekEinsaetze(week)) {
     if (!e || !e.name) continue;
@@ -255,6 +265,13 @@ export function zeitbefundAus({ anwesen = null, ist = null, durchfuehrung = null
       anwesen: A, ist: I, durchfuehrung: D, conf: C, antraege: listeAntraege, zusatz: Z,
     });
     if (!zb) continue;
+    const erster = zb.id ? parId.get(zb.id) : null;
+    if (erster) {
+      const f = clean(e.funktion);
+      if (f) erster.weitereFunktionen = [...(erster.weitereFunktionen || []), f];
+      continue;
+    }
+    if (zb.id) parId.set(zb.id, zb);
     out.push(zb);
     if (tag) gesehen.add(`${tag}|${namensSchluessel(e.name)}`);
   }

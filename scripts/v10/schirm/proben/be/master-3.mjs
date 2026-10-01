@@ -1311,7 +1311,14 @@ const speicherZeileKnopf = (page, nth) => page.evaluate((nth) => {
 const SCHARF_SPEICHER = process.env.JOSAN_BE_SPEICHER_FREIGEBEN === "1";
 const SPEICHER_MARKE = "BE2609 · BE-master-3 · master-speicher-freigeben · Sequenz-Ende · Nachweis der Funktion";
 const erstZahl = (t) => { const m = /(\d+)/.exec(String(t || "")); return m ? Number(m[1]) : null; };
-const istWoche = (z) => /^\d{4}-\d{2}-\d{2}$/.test(String((z && z.was) || ""));
+// 01.10.2026 (clause 310, PLAN-42 fiche 40) : la ligne d une semaine porte la
+// CLEF de semaine du plan telle quelle (SpeicherView, App.jsx : `<span
+// className="b w150">{tag}</span>`, tag = `k.split("|")[0]` de state:ln), soit
+// « 05.10-11.10.26 » ; c est aussi la clef de `lnWochen` dans la photo A
+// (_master-gemeinsam.mjs). Le filtre n acceptait que AAAA-MM-JJ : aucune ligne
+// n etait reconnue (`wochen: []` le 26.09), la semaine tombait sous « weitere ».
+// Les deux formes sont admises ; les lignes « WEITERE DATEIEN » portent des mots.
+const istWoche = (z) => /^(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2})$/.test(String((z && z.was) || ""));
 
 /** Ouvre la porte d une ligne (par son rang parmi les lignes a bouton),
  *  confirme ses boites, et attend que la ligne ait change. */
@@ -2768,8 +2775,9 @@ export const GESTE = {
         titel: nachher.titel,
         messung: { knopf: gemessen.text, kachelnVorher: vorher.kacheln.length, kachelnNachher: nachher.kacheln.length,
           kacheln: nachher.kacheln, gewartet_s: kacheln.gewartet_s },
-        wochen: nachher.zeilen.filter((z) => /^\d{4}-\d{2}-\d{2}$/.test(z.was)),
-        weitere: nachher.zeilen.filter((z) => !/^\d{4}-\d{2}-\d{2}$/.test(z.was)),
+        // 01.10.2026 : le meme filtre que la branche armee (`istWoche`).
+        wochen: nachher.zeilen.filter(istWoche),
+        weitere: nachher.zeilen.filter((z) => !istWoche(z)),
         ueberschriften: nachher.ueberschriften,
         // « WEITERE DATEIEN » n est rendu que pour `vollzugriff`
         // (["master","chefin"], App.jsx l.9642) : sa presence EST la clause

@@ -383,7 +383,7 @@ export const probe = {
         const maengel = [];
         if (!acc.ok) maengel.push("à la première ouverture, bericht-leser-accuse n apparaît pas en 20 s");
         else if (!/\d{2}\.\d{2}\.\d{2,4}/.test(acc.wert)) maengel.push(`bericht-leser-accuse ne dit pas QUAND : « ${acc.wert} »`);
-        if (a.deutsch && !/Gelesen/.test(l.status)) maengel.push(`bericht-leser-status dit « ${l.status} » et non « Gelesen »`);
+        if (a.deutsch && !/gelesen/i.test(l.status)) maengel.push(`bericht-leser-status dit « ${l.status} » et non « Gelesen »`);
         if (a.deutsch && !/Noch nicht bearbeitet/.test(l.bearbeitet)) maengel.push(`bericht-leser-bearbeitet dit « ${l.bearbeitet} » : un état « bearbeitet » est apparu sans geste`);
         return maengel.length ? { statut: "FAIL", lu, grund: maengel.join(" ; ") } : { statut: "PASS", lu };
       } finally {

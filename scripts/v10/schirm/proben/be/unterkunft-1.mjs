@@ -157,9 +157,16 @@ const IC = {
   notiz: "\u{1F4DD}",     // 📝 Bemerkungen
 };
 
-/** Les quatre onglets du cockpit (UnterkunftBereich.jsx l.103-108), par leur
- *  RANG : leurs libelles sont traduits, leur ordre ne l est pas. */
-const REITER = { uebersicht: 0, haeuser: 1, baustellen: 2, vertraege: 3 };
+/** Les onglets du cockpit, par leur PICTOGRAMME de tete (hors tt(), donc
+ *  jamais traduit). 01.10.2026 (clause 310, semoir be-hub) : on les visait
+ *  par leur RANG (« leur ordre ne l est pas », disait ce commentaire) ; le
+ *  30.09 la F2 a pose « 🧭 Entscheidung » EN TETE (UnterkunftBereich.jsx
+ *  l.337) et la decision 51 du 01.10 y fait atterrir le module : le rang 1
+ *  ouvrait l Übersicht, qui ne rend ni `.uk-karte` ni `.uk-empty`, et le
+ *  moyeu du jeudi tombait « ecran Unterkünfte non atteint ». L ordre bouge,
+ *  le pictogramme reste (l.337-341 : 🧭 📊 🏠 🏗 📄). */
+const REITER = { entscheidung: "\u{1F9ED}", uebersicht: "\u{1F4CA}", haeuser: "\u{1F3E0}",
+  baustellen: "\u{1F3D7}", vertraege: "\u{1F4C4}" };
 
 /** Ce que ce lot ecrit dans les champs libres, pour qu un humain qui tombe
  *  dessus sache d ou ca vient. */
@@ -241,26 +248,32 @@ async function zumBereich(page, o) {
   return nav;
 }
 
-/** Ouvre un onglet du cockpit par son RANG et attend que le contenu soit la
- *  (le squelette `.skel-karte` precede les quatre vues tant que les cinq
- *  requetes du module n ont pas abouti). */
-async function reiter(page, rang) {
-  const k = await page.evaluate((i) => {
+/** Ouvre un onglet du cockpit par son PICTOGRAMME et attend que le contenu
+ *  soit la (le squelette `.skel-karte` precede les vues tant que les cinq
+ *  requetes du module n ont pas abouti). La barre est attendue elle aussi :
+ *  le cockpit peut etre monte avant elle. */
+async function reiter(page, bild) {
+  const leiste = await abwarten(page, () => {
     const bs = [...document.querySelectorAll(".uk-bereich .seg2.wide button")];
-    if (bs.length < 4) return { ok: false, grund: `la barre d onglets du cockpit rend ${bs.length} bouton(s) au lieu de quatre` };
-    const b = bs[i];
-    if (!b) return { ok: false, grund: `aucun onglet de rang ${i}` };
+    return bs.length >= 4 ? { knoepfe: bs.length } : null;
+  }, null, 20);
+  if (!leiste) return { ok: false, grund: "la barre d onglets du cockpit (.uk-bereich .seg2.wide button) ne rend pas ses onglets en 20 s" };
+  const k = await page.evaluate((p) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const bs = [...document.querySelectorAll(".uk-bereich .seg2.wide button")];
+    const b = bs.find((x) => n(x.textContent).startsWith(p));
+    if (!b) return { ok: false, grund: `aucun onglet « ${p} » dans la barre du cockpit (rendus : ${bs.map((x) => n(x.textContent).slice(0, 24)).join(" · ")})` };
     if (!/\bon\b/.test(b.className)) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
-    return { ok: true, beschriftung: n(b.innerText).slice(0, 40) };
-  }, rang);
+    return { ok: true, beschriftung: n(b.textContent).slice(0, 40) };
+  }, bild);
   if (!k.ok) return k;
-  const bereit = await abwarten(page, (i) => {
+  const bereit = await abwarten(page, (p) => {
     if (document.querySelector(".uk-bereich .skel-karte")) return null;
-    const b = [...document.querySelectorAll(".uk-bereich .seg2.wide button")][i];
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll(".uk-bereich .seg2.wide button")].find((x) => n(x.textContent).startsWith(p));
     return b && /\bon\b/.test(b.className) ? { aktiv: true } : null;
-  }, rang, 30);
-  if (!bereit) return { ok: false, grund: `l onglet de rang ${rang} n est pas devenu actif, ou le cockpit est reste sur son squelette (.skel-karte) plus de 30 s`, ...k };
+  }, bild, 30);
+  if (!bereit) return { ok: false, grund: `l onglet « ${bild} » n est pas devenu actif, ou le cockpit est reste sur son squelette (.skel-karte) plus de 30 s`, ...k };
   await warten(600);
   return { ok: true, ...k };
 }

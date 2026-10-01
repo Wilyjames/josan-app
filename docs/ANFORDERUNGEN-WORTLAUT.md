@@ -6814,3 +6814,111 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qui se tait. Sans aucune signature, c'est toujours l'autre refus qui
    parle (« Ohne Unterschrift geht nichts … zurück »), parce qu'il dit la
    vraie raison. Banc : cinq cas dans wortlaut-263-der-ln-wird-digital.]
+
+« Comment se fait il que tu sais que c est un kunde infrago mais u parle de vorlage Fsg/Fwd? » (avec deux captures de son téléphone, 16h51, le Schicht-Detail de Stuttgart Nord, Kunde InfraGo : la section « Team des Tages » montre sous Personalnummer « Nur wenn der Auftraggeber dieser Person eine Nummer gegeben hat … Landet auf: LNW · Personalnummer (FWD/FSG) », et le tableau déborde à gauche, les mots coupés)
+
+[→ (313) CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN
+   CHAMP QUE LA VORLAGE NE PORTE PAS NE SE MONTRE PAS. Le Kunde est InfraGo,
+   la Vorlage est InfraGO, et l'explication de la Personalnummer parle de
+   FWD et de FSG : c'est une phrase écrite une fois pour toutes les
+   Vorlagen (`FELD_ERKLAERUNG`, src/lib/nachweis.js), affichée telle quelle
+   quel que soit le gabarit. Deux fautes dans une : l'explication ne lit pas
+   la Vorlage, et la colonne se montre à un chantier dont le gabarit ne
+   l'imprime pas. La règle : chaque explication « Wozu / Landet auf » se
+   formule pour LA Vorlage du Kasten, et une colonne que le gabarit n'a pas
+   disparaît de l'écran au lieu de dire « zu ergänzen » pour rien. Et la
+   même capture montre le tableau du Team qui déborde à gauche au téléphone,
+   mots coupés : clause 307, défaut en ligne, à fermer avec celui-ci.]
+
+« Voici comment le wysteme doit vorbereiten les LN ca tu le sais deja... A legende u as la codifixation des bustable...a positionnen (Taätigkeit u as egalement la codification des bustabe) » (avec les trois Vorlagen jointes : Vorlage_LNW_DB_Infrago.pdf, Vorlage_LNW_FWD.pdf, Vorlage_LNW_FSG.pdf, trois pages chacune, exemple Hanau A746331 du 15 au 17.06.2026) ; puis : « Je t ai egalement expliquer le template selon les kunde...ne te trompe plus »
+
+[→ (314) LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME
+   NE SE TROMPE PLUS DE VORLAGE. Les trois documents sont rangés dans
+   docs/AUTOPILOT/V10/VORLAGEN/ (Infrago, FWD, FSG), chacun avec son
+   exemple rempli, ses douze ou treize repères numérotés et ses règles. Ce
+   qu'ils fixent et que le code tient ou doit tenir : la Vorlage suit le
+   KUNDE (DB Infrago AG, Fahrwegdienste, FSG GmbH ; FSG est le formulaire
+   FWD avec FSG GmbH pour Auftragnehmer) ; la lettre de la fonction vient de
+   la LÉGENDE de la Vorlage (InfraGO « Positionen (Tätigkeit) » : A Sipo,
+   C Sakra, D Azf, F HIB, H Arbeiter, K BüP, L HIBüP, O SAS, P Raumkraft,
+   Q Monteur Lf-Signale, M Bahnerder, U Bediener ATWS, V HFE-Bediener ATWS,
+   W ServiceTechniker ; FWD et FSG « beschäftigt als » : A Sicherungsposten
+   / Absperrposten, C Sicherungsaufsicht, G Helfer im Bahnbetrieb,
+   H Arbeiter, K Bahnübergangsposten, L Hilfsposten, M Bahnerder,
+   O Schaltantragsteller, U AWS-Bediener, W AWS-Monteur, X Planprüfer,
+   Z Projektant / Techn. Funktionsabnahmeberechtigter) ; la Personalnummer
+   n'existe que sur FWD et FSG, « nur wenn der Auftraggeber eine vergeben
+   hat » ; le matériel et son statut ne vont que sur la ligne de la Sakra,
+   la quantité sur chaque jour où le matériel est là, ce qui n'a pas de
+   colonne va dans la Bemerkung avec sa quantité et son statut ; une ligne
+   vide entre deux jours, un jour entier sur une feuille ; pause 30 jusqu'à
+   10 h, 60 au-delà ; le Bauüberwacher signe seulement dans le champ de
+   l'Auftraggeber. La clause 313 en est le premier correctif : l'écran du
+   Nachweis disait FWD/FSG sur un chantier InfraGO. Toute explication, tout
+   libellé, toute colonne de l'écran et du PDF se vérifie désormais contre
+   CES trois documents, repère par repère, et jamais contre un souvenir.]
+
+« Tu dois tt faire...ce qui reste a faire..ce que tu as deja commencer et ce que tu n a pas encore commencer...u partagwra et u vas überwachen le travail a ttes les autres fenetres »
+
+[→ (315) LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE
+   PARTAGEANT ET EN SURVEILLANT TOUTES LES FENÊTRES. Le point de 17h15 a
+   listé ce qui reste ; aucun de ces points n'attend plus un ordre : la
+   fenêtre 1 les répartit entre les fenêtres 2 à 6 et des agents, suit
+   chaque rendu, fusionne, met en ligne, et reprend elle-même ce qu'une
+   fenêtre hors ligne laisse. Concrètement, dans l'ordre : la bascule en
+   cours ; le rejeu des recettes et des sondes pour la Seiten-Abdeckung
+   (clause 310) ; les écrans du redesign non encore pris (sa propre part et
+   celle de la fenêtre 3) confiés à des agents ; les dix-huit sources des
+   pastilles du menu (clause 305) ; l'écran du registre des écarts (mission
+   de la fenêtre 5) ; le mode hors ligne du Leistungsnachweis, les paliers
+   K2 et K3 du Datencenter, le câblage des Konditionen datées, le bouton
+   Nachweis-Paket, l'assistant de planification simplifié dans son
+   redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
+   attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
+   tâche suivante sans délai (clause 303).]
+
+« Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
+
+[→ (316) LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+   LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est
+   facultatif, pas même ce que la fenêtre 1 avait rangé sous « non
+   commencé » : le mode hors ligne du Leistungsnachweis, les paliers K2 et
+   K3 du Datencenter, le câblage des Konditionen datées dans la paie, le
+   bouton Nachweis-Paket et l'assistant de planification simplifié
+   reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
+   dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
+   attendre la bascule, les suit et les fusionne (clause 315).]
+
+« Tranche pour tt les question de ttes les fenetres »
+
+[→ (317) LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+   La clause 301 le disait pour les questions ouvertes ; celle-ci retire la
+   réserve que la fenêtre 1 gardait pour le droit et la conception : elle
+   tranche aussi celles-là, selon sa proposition, en l'écrivant dans
+   `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
+   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   questions qui lui étaient encore posées sont tranchées à l'instant : la
+   capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
+   pas réécrite, la règle du masque suffit pour la suite ; la phrase des
+   936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
+   garde de la clause 249.]
+
+« La capture restée dans l'historique du dépôt privé n'est pas réécrite ; la phrase des 936 € reste sur la Wirtschaft. Corrige..meme si je ne sais pas de quoi tu parle »
+
+[→ (318) LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE
+   CORRIGENT. Ce dont il s'agit : ① une capture d'écran du redesign
+   (tableau « Team des Tages », commit du Nachweis-Panel de 15h) montrait
+   deux noms de salariés réels ; elle a été remplacée par une image masquée,
+   mais l'ancienne reste lisible dans l'historique git du dépôt GitHub
+   (privé). La retirer exige de réécrire l'historique et de pousser en
+   force, ce qui casse les branches de toutes les fenêtres et de tous les
+   agents en cours. Ordre : corriger. Exécution : à la fin de la journée,
+   quand toutes les branches en cours sont fusionnées, en une seule
+   réécriture, puis chaque fenêtre repart de l'historique neuf ; d'ici là
+   aucune autre capture non masquée n'entre au dépôt (étalon, septième
+   preuve). ② sur l'écran Wirtschaft, la phrase sur les coûts seulement
+   répartis (936 € dans la démonstration) est écrite deux fois, une fois
+   dans la bande rouge des manques et une fois dans le verdict ; la garde
+   de la clause 249 (la complétude avant le mot déficit) reste, mais le
+   montant et la phrase ne se disent qu'une fois, dans la bande, et le
+   verdict y renvoie en quelques mots. Fenêtre 5.]

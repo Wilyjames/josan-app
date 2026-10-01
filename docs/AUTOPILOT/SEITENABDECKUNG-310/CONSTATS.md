@@ -47,3 +47,7 @@ Tenu par la fenêtre 1. Chaque ligne vient du rapport d'un agent qui a lu la sou
 4. Défaut d'écran, ue-r1 : une durée inconnue n'est jamais écrite « unbekannt » quand les km sont connus.
 5. Ancres manquantes : les champs de `machbarkeit.anfrage`, le dépliant des paramètres de l'Unterkunft (`.uke-param-auf`), les pastilles de situation du Postfach, les cartes de jour du Kasten (`.k2-day`) et les cartes du plan (`.wm-card`).
 6. Semis : un Kasten « U310 Probe » de la semaine courante (Sh2 ×2 sur trois jours, un jour InfraGO avec Sh2, EG, FA et GSM-R, un jour avec A-Nummer seule, un Kontakt ou Hinweis, un jour avec personne et un sans) ; une ligne ATWS au matériel ; deux LN U310 (27.09 au 01.10, 28.09 au 02.11), un scan non attribué, une Schicht passée sans constat ; deux rapports U310 (un lu, un jamais ouvert, ressemé à chaque tour) ; une Baustelle U310 à facture manquante ; un cas d'Unterkunft U310 éloigné avec une maison JOSAN ; un projet U310.
+
+## Constat de méthode (fenêtre 2, 17h10)
+
+Un balayage de la source qui cherche `className="drow"` ne voit pas les rangées dont la classe est construite par concaténation (`"drow klickbar"`, `"drow nachfass"`). Le constat « huit `w150` hors `.drow` dans UnterkunftUebersicht » venait de là : à 375 px, page rechargée à la largeur, les dix `.w150` de l'écran sont dans un `.drow` et prennent 100 % de leur rangée. Un constat de source se vérifie à l'écran avant d'être dit défaut, et l'instrument `flex-zeilen-sweep` doit lire une classe par ses mots, pas par l'égalité de la chaîne.

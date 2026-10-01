@@ -20,7 +20,7 @@
 //  APRÈS l'écriture (trace, cloche, rafraîchissement) ne doit jamais
 //  défaire un fait accompli. Une cloche muette n'annule pas une Schicht.
 // ============================================================
-import { darfSchreiben, DROLE_LABEL } from "./roles.js";
+import { darfSchreiben, DROLE_LABEL, SCHREIB_BEREICHE } from "./roles.js";
 import { logEreignis, verlaufAkteur, zugriffVerweigert } from "./verlauf.js";
 import { konsequenzen } from "./konsequenzen.js";
 import { queryClient } from "../data/queryClient.js";
@@ -44,7 +44,12 @@ export const rechteDienst = {
    *  refus. `zugriffVerweigert` ne jette pas et dé-doublonne à la minute. */
   fehler(bereich, drole, overrides, porte = null) {
     if (darfSchreiben(bereich, drole, overrides)) return null;
-    const text = `${DROLE_LABEL[drole] || drole || "Dieses Profil"} darf im Bereich „${bereich}“ nicht schreiben`;
+    // 01.10.2026 · clause 310, constat ④ : le refus disait l'IDENTIFIANT
+    // technique (« zeitbefund ») au lieu du nom de l'écran. Même règle que la
+    // garde voisine (torwache.js) : le libellé de la matrice, l'identifiant
+    // seulement en dernier recours.
+    const nom = (SCHREIB_BEREICHE[bereich] && SCHREIB_BEREICHE[bereich].label) || bereich;
+    const text = `${DROLE_LABEL[drole] || drole || "Dieses Profil"} darf im Bereich „${nom}“ nicht schreiben`;
     zugriffVerweigert({ domaene: bereich, porte: porte || `rechteDienst.fehler:${bereich}`,
       rolle: drole || null, grund: text });
     return text;

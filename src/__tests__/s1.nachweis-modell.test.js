@@ -46,7 +46,7 @@ import {
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, zahlSchreiben,
   vorschauStatusAmTag, vorschauMengeAmTag, vorschauPosten, vorschauBemerkung,
-  vorschauSpalten, vorschauPause, vorschauSakraZeile, feldErklaerung,
+  vorschauSpalten, vorschauPause, vorschauSakraZeile, feldErklaerung, vorlageHatPersonalnummer,
   KOPF_FELDER,
 } from "../lib/nachweis.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../lib/woche.js";
@@ -249,6 +249,26 @@ describe("② les trois manuels : la Vorlage, l'Auftragnehmer, les colonnes", ()
     expect(KOPF_FELDER).toContain("interneNr");
     // Un champ sans explication n'en reçoit pas une générique.
     expect(feldErklaerung("gibtsnicht")).toBeNull();
+  });
+
+  // 01.10.2026 · Wortlaut 313 — « Comment se fait il que tu sais que c est un
+  // kunde infrago mais u parle de vorlage Fsg/Fwd? » : l explication suit la
+  // Vorlage, et une colonne que le gabarit n a pas ne reçoit aucune phrase.
+  it("Wortlaut 313 : l explication parle de LA Vorlage, et se tait sur une colonne que le gabarit n a pas", () => {
+    expect(feldErklaerung("personalnummer", "InfraGO")).toBeNull();
+    expect(feldErklaerung("personalnummer", "FWD").landet).toBe("LNW · Personalnummer");
+    expect(feldErklaerung("personalnummer", "FSG").landet).toBe("LNW · Personalnummer");
+    expect(feldErklaerung("personalnummer", "FWD").landet).not.toMatch(/FSG|InfraGO/);
+    expect(feldErklaerung("lnwBuchstabe", "InfraGO").landet).toBe("LNW · Tätigkeit");
+    expect(feldErklaerung("lnwBuchstabe", "FWD").landet).toBe("LNW · beschäftigt als");
+    // sans Vorlage : la phrase générale, et jamais null pour un champ connu
+    expect(feldErklaerung("personalnummer").landet).toContain("Personalnummer");
+    expect(feldErklaerung("personalnummer", "Unbekannt").landet).toContain("Personalnummer");
+    expect(vorlageHatPersonalnummer("InfraGO")).toBe(false);
+    expect(vorlageHatPersonalnummer("FWD")).toBe(true);
+    expect(vorlageHatPersonalnummer("FSG")).toBe(true);
+    expect(vorlageHatPersonalnummer("")).toBeNull();
+    expect(vorlageHatPersonalnummer("Unbekannt")).toBeNull();
   });
 });
 

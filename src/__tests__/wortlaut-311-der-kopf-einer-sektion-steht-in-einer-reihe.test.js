@@ -1,0 +1,190 @@
+// ============================================================
+//  WORTLAUT 311 · 01.10.2026 — L'EN-TÊTE D'UNE SECTION TIENT SUR SA RANGÉE.
+//
+//  CE QUE WILFRID A ÉCRIT, mot pour mot : « tout ce qui a ete programmer
+//  depui lundi est tellement moche en design que ca soit sur l ordinateur ou
+//  sur e tel..tout ca doit etre redesigner d urgence... ».
+//
+//  LE FAIT MESURÉ AU NAVIGATEUR, deux lectures concordantes par largeur, page
+//  rechargée à la largeur, sur trois écrans choisis pour leur nombre de
+//  boutons d'en-tête (Datencenter : deux et trois ; Fahrgemeinschaft
+//  Vorschläge : un ; Fahrgemeinschaft Statistik : zéro) :
+//
+//   ① LE PICTOGRAMME RESTE SEUL SUR SA LIGNE. À 375 px, `.sec-n` occupe une
+//     rangée de 32,3 px de large et le titre descend à la rangée suivante, où
+//     il prend 347,6 px. Un en-tête de deux boutons mesure 122 px de haut, et
+//     178 px à 320 px. Un en-tête SANS bouton, pour un titre de dix
+//     caractères (« AUSWERTUNG »), coûte encore 66 px pour deux rangées.
+//     CAUSE : `.sec-h .sec-t{flex:1 1 100%}` dans la requête de média des
+//     petits écrans. Le titre réclame une ligne entière, donc le pictogramme,
+//     qui est `flex:0 0 auto`, ne peut plus l'accompagner. La règle de base,
+//     hors requête, dit déjà `flex:1 1 auto` : la ligne de la requête est
+//     une surcharge, et c'est elle le défaut.
+//
+//   ② LES BOUTONS SE DISPERSENT AU LIEU DE SE POUSSER. À 375 px :
+//     « Kategorien ordnen » à x=57, « Papierkorb » à x=256, un trou de 65 px
+//     entre les deux. À 320 px, trou de 37,4 px, et sur l'en-tête à trois
+//     boutons le troisième part seul à x=181,6, ni à gauche ni à droite.
+//     CAUSE : `margin:0 8px 8px auto` est posé sur CHAQUE bouton. Une marge
+//     automatique absorbe l'espace libre ; quand plusieurs en portent une, cet
+//     espace se PARTAGE. Un seul `auto`, sur le premier, pousse le groupe.
+//
+//  CE QUE CE BANC PROUVE, HORS LIGNE : la règle gagnante, pour chaque
+//  propriété et à chaque largeur. Il prouve la RÈGLE, jamais le pixel ; la
+//  mesure au navigateur est jointe au commit, avant et après.
+//
+//  ET CE QU'IL NE PROUVE PAS, PARCE QUE JE L'AI CRU À TORT : que les libellés
+//  des boutons d'en-tête étaient coupés. Je l'avais annoncé aux autres
+//  fenêtres sur la foi d'une capture mise à l'échelle. Mesuré à 375 px par
+//  deux méthodes indépendantes (copie posée hors flux en `width:max-content`,
+//  et somme des boîtes internes plus rembourrage), les cinq boutons rendent
+//  EXACTEMENT leur largeur naturelle : 83,5 contre 83,5 pour « Papierkorb »,
+//  134,2 contre 134,2 pour « Kategorien ordnen ». `white-space:nowrap` les
+//  protège déjà. Pas de défaut mesuré, donc pas de règle.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { css } from "../styles.js";
+import { resolveur } from "./_kaskade.js";
+
+const R = resolveur(css);
+
+const TETE = { tag: "div", classes: ["sec-h"], attrs: {} };
+const TITRE = { tag: "span", classes: ["sec-t"], attrs: {} };
+const PICTO = { tag: "span", classes: ["sec-n"], attrs: {} };
+/** Le PREMIER bouton de l'en-tête : c'est lui, et lui seul, qui pousse. */
+const btn = (classes, premier) => ({ tag: "button", classes, attrs: {},
+  etat: premier ? ["first-of-type"] : [] });
+
+const gagnant = (pile, breite) => R.rechnen(pile, { breite });
+const wert = (m, prop) => (m.get(prop) ? String(m.get(prop).wert) : null);
+
+/** Les largeurs de téléphone où le défaut a été photographié et mesuré. */
+const TELEPHONES = [320, 360, 375, 414, 600, 760];
+/** Les largeurs qui ne doivent PAS bouger : la requête de média s'arrête à 760. */
+const GRANDS = [761, 900, 1024, 1440];
+
+describe("Wortlaut 311 ① · le pictogramme ne reste plus seul sur sa ligne", () => {
+  it("sur un téléphone, le titre ne réclame plus la rangée entière", () => {
+    for (const breite of TELEPHONES) {
+      const f = wert(gagnant([TETE, TITRE], breite), "flex");
+      expect(f, `à ${breite} px le titre prend encore toute la rangée`).not.toMatch(/100%/);
+      expect(f, `à ${breite} px`).toMatch(/auto/);
+    }
+  });
+
+  it("et la feuille ne porte plus la surcharge qui le posait", () => {
+    expect(css).not.toMatch(/\.sec-h \.sec-t\{[^}]*flex:1 1 100%/);
+  });
+
+  it("le pictogramme, lui, ne change pas : il reste insécable à sa taille", () => {
+    for (const breite of [320, 375, 761, 1440]) {
+      expect(wert(gagnant([TETE, PICTO], breite), "flex"), `à ${breite} px`).toMatch(/0 0 auto/);
+    }
+  });
+
+  it("sur grand écran, rien ne bouge : le titre y gardait déjà `1 1 auto`", () => {
+    for (const breite of GRANDS) {
+      expect(wert(gagnant([TETE, TITRE], breite), "flex"), `à ${breite} px`).toBe("1 1 auto");
+    }
+  });
+
+  it("la promesse du 18.07 tient toujours : le titre s'affiche en entier, il ne s'élide pas", () => {
+    for (const breite of TELEPHONES) {
+      const m = gagnant([TETE, TITRE], breite);
+      expect(wert(m, "white-space"), `à ${breite} px`).toBe("normal");
+      expect(wert(m, "text-overflow"), `à ${breite} px`).toBe("clip");
+      expect(wert(m, "overflow-x"), `à ${breite} px`).toBe("visible");
+    }
+  });
+});
+
+describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le disperser", () => {
+  const FAMILLES = [["btn-ghost", "sm"], ["btn-ghost"], ["btn"], ["btn-prim"], ["btn-dark"]];
+
+  it("le PREMIER bouton d'en-tête porte la marge automatique", () => {
+    for (const breite of TELEPHONES) {
+      for (const cl of FAMILLES) {
+        const m = gagnant([TETE, btn(cl, true)], breite);
+        expect(wert(m, "margin-left"), `.${cl.join(".")} à ${breite} px`).toBe("auto");
+      }
+    }
+  });
+
+  it("et AUCUN des suivants ne la porte : c'est là que l'espace se partageait", () => {
+    for (const breite of TELEPHONES) {
+      for (const cl of FAMILLES) {
+        const m = gagnant([TETE, btn(cl, false)], breite);
+        expect(wert(m, "margin-left"), `.${cl.join(".")} à ${breite} px`).not.toBe("auto");
+      }
+    }
+  });
+
+  it("les boutons gardent leur gouttière et leur descente de rangée", () => {
+    for (const cl of [["btn-ghost", "sm"], ["btn-prim"]]) {
+      const m = gagnant([TETE, btn(cl, false)], 375);
+      expect(wert(m, "margin-right")).toBe("8px");
+      expect(wert(m, "margin-bottom")).toBe("8px");
+      expect(wert(m, "margin-top")).toBe("0");
+    }
+  });
+
+  it("sur grand écran, AUCUNE de mes deux règles n'agit : elles s'arrêtent à 760 px", () => {
+    // L'invariant juste n'est PAS « la marge n'y vaut pas auto ». Mesure du
+    // 01.10 : au-dessus de 760 px elle vaut déjà `auto`, et elle la tenait
+    // AVANT moi, d'une règle `.sm` qui n'a rien à voir avec les en-têtes (voir
+    // le banc de la collision de classes). L'invariant est que le vainqueur
+    // ne soit aucune de mes deux règles.
+    for (const breite of GRANDS) {
+      const m = gagnant([TETE, btn(["btn-ghost", "sm"], true)], breite);
+      expect(R.durch(m, "margin-left"), `à ${breite} px`).not.toMatch(/sec-h/);
+      expect(R.durch(gagnant([TETE, TITRE], breite), "flex"), `à ${breite} px`).not.toMatch(/sec-h/);
+    }
+    // et le spacer, lui, n'est caché que sur téléphone
+    for (const breite of TELEPHONES) {
+      expect(wert(gagnant([TETE, { tag: "span", classes: ["grow"], attrs: {} }], breite), "display"),
+        `à ${breite} px`).toBe("none");
+    }
+  });
+
+  it("l'écran du chat garde sa propre mise en ordre : la correction ne l'écrase pas", () => {
+    // `.dispo-chat .sec-h>.btn-ghost.sm` porte sa marge en `!important` depuis
+    // le 24.09. Une correction de classe qui la mangerait déplacerait un
+    // bouton que personne n'a demandé à déplacer.
+    const m = R.rechnen([{ tag: "div", classes: ["dispo-chat"], attrs: {} }, TETE,
+      btn(["btn-ghost", "sm"], true)], { breite: 375 });
+    expect(wert(m, "margin-left")).toBe("12px");
+    expect(wert(m, "margin-bottom")).toBe("6px");
+  });
+});
+
+// ============================================================
+//  LES DEUX MUTANTS. Un banc qui ne sait pas voir revenir le défaut qu'il
+//  surveille rend vert pour une bonne raison ou pour une mauvaise, et rien ne
+//  les distingue. On remet donc la faute dans la feuille, par le texte, et on
+//  exige que le resolveur la retrouve.
+// ============================================================
+describe("Wortlaut 311 · les mutants : le banc voit le défaut revenir", () => {
+  it("MUTANT ① : si le titre reprend `flex:1 1 100%`, la cascade le dit sur téléphone et se tait sur grand écran", () => {
+    // L'ancre vise `text-overflow:clip!important`, qui n'appartient qu'a la
+    // regle de la requete de media : une ancre sur `.sec-h .sec-t` seul aurait
+    // mute la regle JUMELLE de la ligne 3116, qui ne gagne pas, et le mutant
+    // aurait rendu vert sans rien avoir mute d'utile.
+    const mute = css.replace(/(text-overflow:clip!important;[^}]*?)flex:1 1 auto/, "$1flex:1 1 100%");
+    expect(mute, "la mutation n'a pas pris : le banc ne prouverait rien").not.toBe(css);
+    const M = resolveur(mute);
+    expect(String(M.rechnen([TETE, TITRE], { breite: 375 }).get("flex").wert)).toMatch(/100%/);
+    expect(String(M.rechnen([TETE, TITRE], { breite: 320 }).get("flex").wert)).toMatch(/100%/);
+    expect(String(M.rechnen([TETE, TITRE], { breite: 1440 }).get("flex").wert)).toBe("1 1 auto");
+  });
+
+  it("MUTANT ② : si la marge automatique revient sur TOUS les boutons, la cascade le dit", () => {
+    const mute = css.replace(
+      /\.sec-h button,\.sec-h \.btn,\.sec-h \.btn-ghost,\.sec-h \.btn-prim\{margin:0 8px 8px 0\}/,
+      ".sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px auto}");
+    expect(mute, "la mutation n'a pas pris : le banc ne prouverait rien").not.toBe(css);
+    const M = resolveur(mute);
+    // Le bouton NON premier reprend l'`auto` : c'est exactement la dispersion.
+    expect(String(M.rechnen([TETE, btn(["btn-ghost", "sm"], false)], { breite: 375 }).get("margin-left").wert))
+      .toBe("auto");
+  });
+});
