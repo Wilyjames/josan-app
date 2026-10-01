@@ -246,7 +246,11 @@ function geltungDeckt(n, p, teil) {
   const von = iso(n.gueltigVon);
   const bis = iso(n.gueltigBis);
   if (!von && !bis) return true;   // sans borne déclarée, la pièce ne s'échoit pas
-  const ziel = teil.tag || iso(p.umfang.von) || iso(p.umfang.bis);
+  // LE JOUR DE LA PARTIE D'ABORD, puis la date de jugement que le registre a
+  // posée sur l'obligation (`umfang.stichtag`). Sans aucune des deux, on ne
+  // juge pas — mais le registre en pose toujours une, et c'est pour cela qu'un
+  // « Non évalué » ici signale une obligation venue d'ailleurs.
+  const ziel = teil.tag || iso(p.umfang.stichtag) || iso(p.umfang.von) || iso(p.umfang.bis);
   if (!ziel) return null;          // rien à comparer : on ne juge pas
   if (von && ziel < von) return false;
   if (bis && ziel > bis) return false;

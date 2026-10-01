@@ -221,6 +221,23 @@ function taetigkeitVon(t) {
   return { funktion: roh, code: code || null };
 }
 
+/** LA DATE À LAQUELLE L'OBLIGATION SE JUGE — et elle voyage AVEC l'obligation.
+ *
+ *  Sans elle, `deckung.js` ne pouvait comparer la validité d'une pièce à rien
+ *  quand l'appelant ne nommait pas de période : il rendait « Non évalué » pour
+ *  une pièce parfaitement valable. Un « Non évalué » faux est aussi grave qu'un
+ *  faux vert — il cache un fait derrière une ignorance.
+ *
+ *  C'est le DÉBUT du périmètre quand il existe (§8 : « Une affectation prévue
+ *  dans dix jours est contrôlée à cette date future »), l'instant sinon. */
+function stichtagVon(zeitraum, jetzt) {
+  if (zeitraum && zeitraum.von) return zeitraum.von;
+  const d = jetzt instanceof Date && !Number.isNaN(jetzt.getTime()) ? jetzt : new Date();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
 function zeitraumVon(z) {
   if (!z || typeof z !== "object") return null;
   const von = iso(z.von), bis = iso(z.bis);
@@ -354,7 +371,8 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
       art: PFLICHT_ART.DOKUMENT,
       objekt, taetigkeit,
       umfang: { von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null,
-        einheit: "Person", tage: null, sids: null },
+        einheit: "Person", tage: null, sids: null,
+        stichtag: stichtagVon(zeitraum, jetzt) },
       regel: regelVonDomaene({
         quelle: "src/modules/verwaltung/logic.js",
         // LE NOM D'UNE RÈGLE EST TECHNIQUE, PAS UNE PHRASE D'ÉCRAN. Il nomme
@@ -421,7 +439,8 @@ function pflichtenQualifikation({ objekt, taetigkeit, zeitraum, quellen, jetzt }
       art: PFLICHT_ART.QUALIFIKATION,
       objekt, taetigkeit,
       umfang: { von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null,
-        einheit: "Funktion", tage: null, sids: null },
+        einheit: "Funktion", tage: null, sids: null,
+        stichtag: stichtagVon(zeitraum, jetzt) },
       regel: regelVonDomaene({
         quelle: "src/lib/planungsAssistent.js",
         bezeichnung: "planungsAssistent.FUNKTION_SCHEIN",
@@ -475,7 +494,8 @@ function pflichtenUnterweisung({ objekt, taetigkeit, zeitraum, quellen, jetzt })
       art: PFLICHT_ART.UNTERWEISUNG,
       objekt, taetigkeit,
       umfang: { von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null,
-        einheit: "Unterweisung", tage: null, sids: null },
+        einheit: "Unterweisung", tage: null, sids: null,
+        stichtag: stichtagVon(zeitraum, jetzt) },
       regel: regelVonDomaene({
         quelle: "src/lib/unterweisung-stand.js",
         bezeichnung: "unterweisungStand.ablaufAm",
@@ -534,7 +554,7 @@ function pflichtenLeistungsnachweis({ quellen }) {
       taetigkeit: null,
       umfang: { von: iso(e.datum) || null, bis: iso(e.datum) || null,
         einheit: txt(e.einheit) || "Schicht", tage: iso(e.datum) ? [iso(e.datum)] : null,
-        sids: [sid] },
+        sids: [sid], stichtag: iso(e.datum) || null },
       regel: regelVonDomaene({
         quelle: "src/modules/ln/postfach.js",
         bezeichnung: "attentenAusPlan + deckung (clause 266)",
@@ -566,7 +586,7 @@ function pflichtenLeistungsnachweis({ quellen }) {
  *  modèle `JOS-QM-FB-IBK-001`, version interne « 2.0 », libérée par le QM, et
  *  la cloche prévient `chefin` et `teamleiter`. `offiziellerExportPruefen` est
  *  la porte : on la LIT, on ne recopie pas son jugement. */
-function pflichtenKontrolle({ objekt, zeitraum, quellen }) {
+function pflichtenKontrolle({ objekt, zeitraum, quellen, jetzt }) {
   const grenzen = [];
   const stand = quelleStand(quellen.qmFreigabe, { objekt: true });
   if (stand === QUELLE_STAND.UNLESBAR) {
@@ -589,7 +609,8 @@ function pflichtenKontrolle({ objekt, zeitraum, quellen }) {
       art: PFLICHT_ART.KONTROLLE,
       objekt, taetigkeit: null,
       umfang: { von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null,
-        einheit: "Kontrolle", tage: null, sids: null },
+        einheit: "Kontrolle", tage: null, sids: null,
+        stichtag: stichtagVon(zeitraum, jetzt) },
       regel: regelVonDomaene({
         quelle: "src/lib/kontrolle.js + src/modules/projekte/qmFreigabe.js",
         bezeichnung: KONTROLLE_VORLAGE_ID,
@@ -621,7 +642,7 @@ function pflichtenKontrolle({ objekt, zeitraum, quellen }) {
  *  Elle n'est pas recalculée ici : `lib/checkliste.js` est son autorité. Le
  *  registre reçoit son ÉTAT (`{ offen, erledigt, gesamt }`) et en fait une
  *  obligation lisible. Sans état lu, `null` — jamais « aucune Checkliste ». */
-function pflichtenCheckliste({ objekt, zeitraum, quellen }) {
+function pflichtenCheckliste({ objekt, zeitraum, quellen, jetzt }) {
   const grenzen = [];
   const stand = quelleStand(quellen.checkliste, { objekt: true });
   if (stand !== QUELLE_STAND.GELESEN) {
@@ -637,7 +658,8 @@ function pflichtenCheckliste({ objekt, zeitraum, quellen }) {
       art: PFLICHT_ART.CHECKLISTE,
       objekt, taetigkeit: null,
       umfang: { von: zeitraum ? zeitraum.von : null, bis: zeitraum ? zeitraum.bis : null,
-        einheit: "Checkliste", tage: null, sids: null },
+        einheit: "Checkliste", tage: null, sids: null,
+        stichtag: stichtagVon(zeitraum, jetzt) },
       regel: regelVonDomaene({
         quelle: "src/lib/checkliste.js",
         bezeichnung: "checkliste.akte (Klausel 235)",
