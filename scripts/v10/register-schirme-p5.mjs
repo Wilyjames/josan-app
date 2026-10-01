@@ -775,8 +775,28 @@ schirme.push({
 //  de tri, la vue Deckung) y sont aussi : elles existent en clair dans le
 //  fichier de leur écran, ce qui est justement ce que la seconde source du
 //  registre demande.
+//
+//  ET IL N'ENTRE QUE SI SES DEUX PORTES EXISTENT VRAIMENT. Celles-ci ne sont
+//  pas dans `App.jsx` : elles sont dans deux écrans de modules, donc dans le
+//  périmètre de cette mission. Ce n'est pas une raison pour les AFFIRMER. Un
+//  registre qui déclare une porte que personne n'a mesurée est exactement le
+//  défaut qu'il existe pour attraper, et l'ordre des choses ne change pas
+//  parce que l'auteur de la porte et l'auteur du registre sont la même main.
+//  Le script lit donc les deux hôtes : chacun doit monter `<LnPostfach` ET
+//  poser l'ancre de SA porte. Sinon l'écran reste dehors et le script LE DIT.
 // ============================================================
-schirme.push({
+const LNP_WIRTE = [
+  { datei: "src/modules/ln/components/LnManagementView.jsx", anker: "ln-volet-postfach" },
+  { datei: "src/modules/dateien/components/BaustellenPostfach.jsx", anker: "bau-postfach-ln" },
+];
+const lnPostfachFehlendeWirte = LNP_WIRTE.filter((w) => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, w.datei), "utf8"); } catch { return true; }
+  return !(q.includes("<LnPostfach") && q.includes(`data-anker="${w.anker}"`));
+});
+const lnPostfachGemountet = lnPostfachFehlendeWirte.length === 0;
+
+const lnPostfachSchirm = {
   id: "ln-postfach",
   titel: "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
   geboren: "2026-09-30",
@@ -876,7 +896,9 @@ schirme.push({
       ],
     },
   ],
-});
+};
+
+if (lnPostfachGemountet) schirme.push(lnPostfachSchirm);
 
 // ============================================================
 //  30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — MA-DOKUMENT, L'HÔTE DU DOCUMENT
@@ -962,7 +984,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
@@ -975,6 +997,13 @@ writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
 console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
   + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
   + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
+if (!lnPostfachGemountet) {
+  console.log("ln-postfach N'EST PAS au registre : "
+    + lnPostfachFehlendeWirte.map((w) => `${w.datei} ne monte pas <LnPostfach> sous l'ancre ${w.anker}`).join(" ; ")
+    + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
+    + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
+    + "l'écran entrera seul.");
+}
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
     + "<MaDokument> sous l'ancre ma-dokument-tor. L'écran existe "
