@@ -138,12 +138,12 @@ describe("① le rendu : aucun poison, et la recette des manuels se lit à l'éc
 
 describe("② les ancres : ce que la recette du registre visera existe vraiment", () => {
   const html = rendre();
-  it("les vingt et une ancres promises sont dans le HTML", () => {
+  it("les ancres promises sont dans le HTML", () => {
     const absentes = NACHWEIS_ANKER.filter((a) => !html.includes('data-anker="' + a + '"'));
     expect(absentes).toEqual([]);
   });
   it("chaque geste de la recette porte SON ancre", () => {
-    for (const a of ["nw-vorlage-InfraGO", "nw-material-z0", "nw-material-weg0",
+    for (const a of ["nw-material-z0", "nw-material-weg0",
       "nw-sakra-0", "nw-buchstabe-0", "nw-meldung-0", "nw-vorschau-sakra"]) {
       expect(html).toContain('data-anker="' + a + '"');
     }
@@ -158,14 +158,19 @@ describe("② les ancres : ce que la recette du registre visera existe vraiment"
 });
 
 describe("③ le refus dit son motif — avant le clic", () => {
-  it("« Material hinzufügen » vide est désactivé ET explique pourquoi", () => {
-    // Charte 4B point 7, et la garde `audit-knopf-ohne-grund` : un contrôle
-    // désactivé sans son motif laisse le lecteur devant un bouton mort.
-    const html = rendre();
-    const m = /data-anker="nw-material-add"[^>]*>/.exec(html);
-    expect(m).not.toBeNull();
-    expect(m[0]).toContain("disabled");
-    expect(m[0]).toMatch(/title="[^"]+"/);
+  // 01.10.2026 · Wortlaut 293 — « Material hinzufügen » a quitté le panneau :
+  // le matériel se planifie au Baustellenkasten. Le cas garde ce que la règle
+  // demande maintenant : aucun second formulaire, et une ligne venue du plan
+  // ne se retire pas d'ici.
+  it("aucun formulaire de matériel : le panneau LIT le plan, il ne le ressaisit pas", () => {
+    const plan = [{ artikel: "sh2", menge: 4, einheit: "st", von: "2026-06-15", bis: "2026-06-20",
+      modus: MATERIAL_MODUS.AUFENTHALT, quelle: "plan", name: "Sh2" }];
+    const h = rendre({ planMaterial: plan, nachweis: { ...NACHWEIS, material: [] } });
+    expect(h).not.toContain('data-anker="nw-material-add"');
+    expect(h).not.toContain('data-anker="nw-material-neu"');
+    expect(h, "la ligne du plan est là").toContain('data-anker="nw-material-z0" data-quelle="plan"');
+    expect(h, "et elle ne se retire pas ici").not.toContain('data-anker="nw-material-weg0"');
+    expect(h).toContain("aus dem Plan");
   });
 
   it("un titre VIDE est posé quand le bouton n'est PAS désactivé", () => {
@@ -419,23 +424,24 @@ describe("⑦ le téléphone : une colonne, des cibles de 44 px, rien en travers
 
 describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", () => {
   const html = rendre();
-  it("chaque champ du Kopf porte son explication", () => {
+  // 01.10.2026 · Wortlaut 293 — les champs du Kopf se saisissent au Kasten,
+  // et leur explication les y a suivis (banc kasten-auftrag-01-10). Ici ils se
+  // LISENT : chaque numéro est nommé, la valeur ou « zu ergänzen ».
+  it("chaque numéro du Kopf se lit, avec sa valeur ou « zu ergänzen »", () => {
     for (const f of ["anr", "ort", "sapIh", "interneNr", "aar", "bahnstelle", "rahmenkostenstelle"]) {
-      expect(html).toContain('data-anker="nw-erkl-' + f + '"');
+      expect(html).toContain('data-anker="nw-kopf-' + f + '"');
     }
-  });
-  it("Wortlaut 250 (3) — l'interne Nr. n'attend plus personne, et l'écran dit la RÉPONSE", () => {
-    // « 3 texte libre..on va l ecrire pendant la planification ». Ce champ
-    // disait encore « Ihre Form ist noch von Wilfrid zu klären » : un écran
-    // qui renvoie à une décision déjà prise envoie attendre pour rien.
+    expect(html).not.toMatch(/data-anker="nw-kopf-[a-zA-Z]+" value=/);
     expect(html, "plus aucun champ ne renvoie à Wilfrid").not.toContain("Wilfrid");
-    const erkl = /data-anker="nw-erkl-interneNr"[\s\S]*?<\/span><\/span>/.exec(html);
-    expect(erkl, "l'explication du champ est bien rendue").not.toBeNull();
-    expect(erkl[0], "c'est un texte libre").toContain("freier Text");
-    expect(erkl[0], "et il dit où il se saisit").toContain("Schicht-Detail");
-    // Il reste une SAISIE, vide au départ : la clause ne l'a pas rempli.
-    expect(html).toMatch(/data-anker="nw-kopf-interneNr" value=""/);
   });
+
+  it("l'A-Nummer du PLAN gagne sur celle saisie autrefois au Kopf", () => {
+    const h = rendre({ planAnr: "A-999" });
+    const z = /data-anker="nw-kopf-anr"[\s\S]*?<\/span>/.exec(h);
+    expect(z[0]).toContain("A-999");
+    expect(z[0]).not.toContain("A746331");
+  });
+
   it("la Personalnummer est en LECTURE, jamais en saisie", () => {
     // Elle vit dans le profil : l'écrire ici en ferait une seconde vérité.
     expect(html).toContain('data-anker="nw-erkl-personalnummer"');
@@ -465,76 +471,24 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
 //  Fixtures inventées (« … Muster », « … Beispiel »).
 // ============================================================
 describe("⑨ Wortlaut 257 · le Kunde nomme son gabarit, et l'écran dit d'où il vient", () => {
-  const chip = (h, v) => (new RegExp('data-anker="nw-vorlage-' + v + '"[^>]*>').exec(h) || [""])[0];
+  // 01.10.2026 · Wortlaut 293 — le CHOIX de la Vorlage vit au Baustellenkasten,
+  // et ses sept cas l'y ont suivi (banc kasten-auftrag-01-10). Le panneau la
+  // LIT, avec la même règle, et sa source reste nommée.
   const avecKunde = (nom, reste = {}) =>
     rendre({ nachweis: { ...NACHWEIS, kunde: nom, ...reste } });
 
-  it("un nom qui porte InfraGO fixe le gabarit : les trois restent VISIBLES, toutes grisées AVEC leur motif", () => {
-    const h = avecKunde("DB InfraGO AG");
-    for (const v of ["InfraGO", "FWD", "FSG"]) {
-      const c = chip(h, v);
-      expect(c, v + " est là").toBeTruthy();
-      expect(c, v + " est grisée").toContain("disabled");
-      expect(c, v + " dit POURQUOI (S38)").toContain('title="Vorlage nach Kunde festgelegt"');
-    }
-    expect(chip(h, "InfraGO"), "…et c'est InfraGO qui est posée").toContain('aria-pressed="true"');
-    expect(chip(h, "FWD")).toContain('aria-pressed="false"');
+  it("le panneau lit la Vorlage déduite, nomme sa source, et n'offre aucun choix", () => {
+    const h = avecKunde("FWD GmbH", { vorlage: "InfraGO" });
+    expect(h).toContain('data-anker="nw-vorlage-quelle" data-quelle="name"');
+    expect(h).toContain("aus dem Kundennamen");
+    expect(h).not.toMatch(/data-anker="nw-vorlage-(InfraGO|FWD|FSG)"/);
   });
 
-  it("FWD et FSG se déduisent aussi, et la source est NOMMÉE", () => {
-    for (const [nom, typ] of [["FWD GmbH", "FWD"], ["FSG GmbH", "FSG"], ["DB InfraGO AG", "InfraGO"]]) {
-      const h = avecKunde(nom);
-      expect(chip(h, typ), nom).toContain('aria-pressed="true"');
-      expect(h, nom + " : la pastille de la source").toContain('data-anker="nw-vorlage-quelle" data-quelle="name"');
-      expect(h, nom + " : et elle le dit en toutes lettres").toContain("aus dem Kundennamen");
-    }
-  });
-
-  it("un nom qui ne dit rien laisse le CHOIX, parmi les trois et eux seuls", () => {
-    const h = avecKunde("Musterbau GmbH", { vorlage: "" });
-    for (const v of ["InfraGO", "FWD", "FSG"]) {
-      const c = chip(h, v);
-      expect(c, v + " se choisit").not.toContain("disabled");
-      expect(c, v + " porte le titre du geste").toContain('title="Vorlage wählen"');
-      expect(c, "aucune n'est posée").toContain('aria-pressed="false"');
-    }
-    // Rien de déduit : aucune pastille de source, et pas de quatrième gabarit.
-    expect(h).not.toContain('data-anker="nw-vorlage-quelle"');
-    expect(h).not.toContain("nw-vorlage-andere");
-    expect(h).not.toContain("nw-vorlage-manuell");
-  });
-
-  it("la fiche du Kunde décide quand elle porte un des trois, et la pastille change de source", () => {
-    const h = rendre({
-      nachweis: { ...NACHWEIS, kunde: "Musterbau GmbH", vorlage: "" },
-      kunde: { name: "Musterbau GmbH", lnwTyp: "FWD" },
-    });
-    expect(chip(h, "FWD")).toContain('aria-pressed="true"');
-    expect(h).toContain('data-quelle="stammdaten"');
-    expect(h).toContain("aus den Kundenstammdaten");
-    expect(h, "et elle ne se réclame pas du nom").not.toContain("aus dem Kundennamen");
-  });
-
-  it("la fiche d'un AUTRE client ne décide rien : le champ du panneau prime", () => {
-    // Sans cette règle, un nom fraîchement tapé se verrait imposer le gabarit
-    // du client précédent, sans que rien ne le dise.
-    const h = rendre({
-      nachweis: { ...NACHWEIS, kunde: "Musterbau GmbH", vorlage: "" },
-      kunde: { name: "Beispielbau GmbH", lnwTyp: "FWD" },
-    });
-    expect(h, "rien n'est déduit").not.toContain('data-anker="nw-vorlage-quelle"');
-    expect(chip(h, "FWD"), "et les trois se choisissent").not.toContain("disabled");
-  });
-
-  it("un gabarit choisi à la main CONTRE le nom ne disparaît pas en silence : le nom gagne, la main se lit", () => {
-    const h = avecKunde("DB InfraGO AG", { vorlage: "FWD" });
-    expect(chip(h, "InfraGO"), "le nom l'emporte").toContain('aria-pressed="true"');
-    expect(chip(h, "FWD")).toContain('aria-pressed="false"');
-    expect(h, "le choix d'avant est nommé").toContain('data-anker="nw-vorlage-vonhand"');
-    expect(h).toContain("Von Hand gewählt, doch der Kundenname entscheidet");
-    // Et quand les deux disent la même chose, cette ligne n'a rien à dire.
-    expect(avecKunde("DB InfraGO AG", { vorlage: "InfraGO" }))
-      .not.toContain('data-anker="nw-vorlage-vonhand"');
+  it("le Kunde du PLAN gagne sur celui rangé au Nachweis", () => {
+    const h = rendre({ planKunde: "FSG GmbH" });
+    const k = /data-anker="nw-kunde"[\s\S]*?<\/div>/.exec(h);
+    expect(k[0]).toContain("FSG GmbH");
+    expect(k[0]).toContain("FSG");
   });
 
   it("l'aperçu lit le MÊME gabarit que l'en-tête : la ligne tombe sous ses propres titres", () => {
@@ -547,14 +501,5 @@ describe("⑨ Wortlaut 257 · le Kunde nomme son gabarit, et l'écran dit d'où 
     expect(vor[0], "l'aperçu nomme le gabarit qui sort").toContain("FWD");
   });
 
-  it("le mois clos garde son propre motif : il ne se fait pas remplacer par celui du Kunde", () => {
-    const h = rendre({ nachweis: { ...NACHWEIS, kunde: "DB InfraGO AG" }, nurLesen: true });
-    expect(chip(h, "FWD")).toContain('title="Dieser Monat ist abgeschlossen"');
-  });
-
-  it("TÉMOIN NÉGATIF — sans Kunde, rien n'est déduit et rien n'est verrouillé", () => {
-    const h = rendre({ nachweis: { ...NACHWEIS, kunde: "", vorlage: "" }, kunde: null });
-    expect(h).not.toContain('data-anker="nw-vorlage-quelle"');
-    expect(chip(h, "InfraGO")).not.toContain("disabled");
-  });
 });
+

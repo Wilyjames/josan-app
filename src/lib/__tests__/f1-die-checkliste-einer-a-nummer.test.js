@@ -193,8 +193,10 @@ describe("UNITÉ · ③ la section est celle de l'Auftrag, l'autre dit « entfä
     expect(alle.every((z) => z.soll === null && z.entfaellt !== true), "ni rempli, ni « entfällt » : à compléter").toBe(true);
     const m = e.zuErgaenzen.find((z) => z.feld === "auftrag");
     expect(m.pflicht, "jamais JOSAN par habitude").toBe(true);
-    expect(m.grund).toContain("Schicht-Detail");
-    expect(m.grund, "Wortlaut 254 : le motif nomme aussi le Baustellenkasten").toContain("Baustellenkasten");
+    // 01.10.2026 : le menu Eigentum a quitté le Schicht-Detail ; le motif ne
+    // renvoie plus qu'au Baustellenkasten, seul endroit où l'on tranche.
+    expect(m.grund, "le motif renvoie vers un menu qui n'existe plus").not.toContain("Schicht-Detail");
+    expect(m.grund, "Wortlaut 254 : le motif nomme le Baustellenkasten").toContain("Baustellenkasten");
   });
 
   it("des jours qui se contredisent ne choisissent pas non plus", () => {

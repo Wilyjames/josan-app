@@ -297,6 +297,18 @@ export function nachweisNormalisieren(n) {
   const kopf = kopfNormalisieren(n.kopf); if (kopf) o.kopf = kopf;
   const mat = liste(n.material).map(materialZeileNormalisieren).filter(Boolean);
   if (mat.length) o.material = mat;
+  // 01.10.2026 — le statut du jour posé sur un article DU PLAN, rangé par
+  // article (`nachweisMaterial`). Sans ces lignes il partirait au premier
+  // enregistrement : cette porte jette ce qu'elle ne nomme pas.
+  if (n.planStatus && typeof n.planStatus === "object") {
+    const ps = {};
+    for (const [k, v] of Object.entries(n.planStatus)) {
+      const key = txt(k).toLowerCase();
+      const spt = statusProTagLesen(v);
+      if (key && spt) ps[key] = spt;
+    }
+    if (Object.keys(ps).length) o.planStatus = ps;
+  }
   return Object.keys(o).length ? o : null;
 }
 
@@ -697,7 +709,7 @@ export const FELD_ERKLAERUNG = Object.freeze({
     landet: "LNW Kopf · Spalten · Legende",
   }),
   anr: Object.freeze({
-    wozu: "Die A-Nummer der Baumaßnahme, aus den Stammdaten der Baustelle.",
+    wozu: "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.",
     landet: "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)",
   }),
   ort: Object.freeze({
@@ -711,7 +723,7 @@ export const FELD_ERKLAERUNG = Object.freeze({
   // Clause 250 (3) : plus aucune forme a attendre — texte libre, saisi ici
   // meme, pendant la planification.
   interneNr: Object.freeze({
-    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung hier im Schicht-Detail eingetragen.",
+    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
   // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran
@@ -735,11 +747,11 @@ export const FELD_ERKLAERUNG = Object.freeze({
     landet: "LNW Materialspalte oder Bemerkung · nur Sakra-Zeile",
   }),
   menge: Object.freeze({
-    wozu: "Die bestellte Menge der Baustelle. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.",
+    wozu: "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.",
     landet: "LNW Materialspalte · jeden Tag, an dem das Material da ist",
   }),
   zeitraum: Object.freeze({
-    wozu: "Von wann bis wann das Material bestellt ist. Daraus kommt der Status jedes Tages.",
+    wozu: "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.",
     landet: "LNW Bemerkung · Aufbau / Vorhaltung / Abbau",
   }),
   modus: Object.freeze({
@@ -776,4 +788,177 @@ export const FELD_ERKLAERUNG = Object.freeze({
  *  pas une phrase generique : l'ecran n'affiche alors rien, et cela se voit. */
 export function feldErklaerung(feld) {
   return FELD_ERKLAERUNG[txt(feld)] || null;
+}
+
+// ============================================================
+//  01.10.2026 · Wortlaut 293 · Wilfrid — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
+//
+//  « il ya bcp d information qui devait etre diectement übernomen dans le
+//  planning comme les mitarbeiter , le materiel usw...pourquoi faire une
+//  repetion et entrer les info dans le planning et encore dans le schicht
+//  details?. le maxi de details doivent etre deja sur le baustelle kaste »
+//
+//  LE DÉFAUT. Le Baustellenkasten planifie son matériel jour par jour
+//  (`block.mat`, `{tag, name, menge}`), et le Schicht-Detail en demandait une
+//  SECONDE liste (`block.nachweis.material` : article, quantité, période,
+//  mode), que rien ne reliait à la première. Le même matériel se saisissait
+//  deux fois, et les deux listes divergeaient au premier oubli.
+//
+//  LA RÈGLE. La liste du Nachweis se LIT dans le plan :
+//   · un article par nom planifié, rapproché du catalogue des manuels
+//     (`artikelAusName`) ; un nom hors catalogue garde son texte et part dans
+//     la remarque, comme les manuels le veulent pour le matériel sans colonne ;
+//   · la PÉRIODE est faite des jours où le plan le pose : des jours qui se
+//     suivent forment une seule commande (premier jour « Aufbau », dernier
+//     « Abbau », entre les deux « Vorhaltung », un jour seul « Aufbau und
+//     Abbau ») ; un trou dans les jours ouvre une nouvelle commande ;
+//   · la QUANTITÉ est la plus grande planifiée sur la période ;
+//   · le statut posé à la main pour un jour (Wortlaut 262) se range au Kasten,
+//     par article (`planStatus`), et prime sur la déduction.
+//  Une liste saisie avant ce jour dans le Schicht-Detail n'est pas effacée :
+//  ses articles que le plan ne porte pas restent, à la suite.
+// ============================================================
+
+/** Les mots par lesquels le plan nomme les articles du catalogue. Un nom ne
+ *  se rapproche que d'UN article ; un nom qui n'en évoque aucun reste texte. */
+const NAME_REGELN = Object.freeze([
+  ["gsmr", /\bgsm[\s-]?r\b|\bgsmr\b|funkger/i],
+  ["sh2", /\bsh\s?2\b/i],
+  ["fa", /feste\s+absperr|\bfa\b/i],
+  ["eg", /erdungsgarnitur|\beg\b/i],
+  ["eb", /erdungsbesteck|\beb\b/i],
+  ["wgh", /warnsignalgeber|\bwgh\b/i],
+  ["warngeber", /warngeber/i],
+  ["mfw", /\bmfw\b/i],
+  ["handeinschalter", /handeinschalt/i],
+  ["einschaltstellen", /einschaltstelle/i],
+]);
+
+/** L'article du catalogue que ce nom désigne, ou « ». Un identifiant déjà
+ *  posé (`artikelId` du catalogue) gagne sur le nom. */
+export function artikelAusName(name, artikelId = "") {
+  const id = artikelVon(artikelId);
+  if (id) return id.id;
+  const s = txt(name);
+  if (!s) return "";
+  const direkt = artikelVon(s);
+  if (direkt) return direkt.id;
+  for (const [art, re] of NAME_REGELN) if (re.test(s)) return art;
+  return "";
+}
+
+const tagPlus = (iso, n) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+};
+
+/**
+ *  La liste du Nachweis, lue dans le plan.
+ *  `tage` : `[{ datum: "AAAA-MM-JJ", mat: [lignes de block.mat de ce jour] }]`,
+ *  de toutes les semaines du chantier que l'appelant connaît : un chantier qui
+ *  passe le dimanche garde ainsi une seule commande.
+ *  Rend des lignes de commande normalisées, chacune avec `quelle: "plan"` et
+ *  le `name` tel que le plan l'écrit. `[]` quand le plan ne porte rien.
+ */
+export function materialAusPlan(tage) {
+  const proArtikel = new Map();
+  for (const t of liste(tage)) {
+    const datum = tagVon(t && t.datum);
+    if (!datum) continue;
+    for (const m of liste(t.mat)) {
+      const name = txt(m && m.name);
+      if (!name) continue;
+      const art = artikelAusName(name, m.artikelId);
+      const schluessel = art || name.toLowerCase();
+      const e = proArtikel.get(schluessel) || { artikel: art || name, name, tage: new Map() };
+      const menge = zahlVon(m.menge);
+      const vorher = e.tage.has(datum) ? e.tage.get(datum) : null;
+      e.tage.set(datum, vorher == null ? menge : (menge == null ? vorher : Math.max(vorher, menge)));
+      proArtikel.set(schluessel, e);
+    }
+  }
+  const out = [];
+  for (const e of proArtikel.values()) {
+    let lauf = null;
+    const schliessen = () => {
+      if (!lauf) return;
+      const z = materialZeileNormalisieren({
+        artikel: e.artikel, menge: lauf.menge, von: lauf.von, bis: lauf.bis,
+        modus: MATERIAL_MODUS.AUFENTHALT,
+      });
+      if (z) out.push({ ...z, quelle: "plan", name: e.name });
+      lauf = null;
+    };
+    for (const d of [...e.tage.keys()].sort()) {
+      const menge = e.tage.get(d);
+      if (lauf && tagPlus(lauf.bis, 1) === d) {
+        lauf.bis = d;
+        if (menge != null) lauf.menge = lauf.menge == null ? menge : Math.max(lauf.menge, menge);
+      } else {
+        schliessen();
+        lauf = { von: d, bis: d, menge };
+      }
+    }
+    schliessen();
+  }
+  return out.sort((a, b) => (a.von || "").localeCompare(b.von || "")
+    || String(a.artikel).localeCompare(String(b.artikel)));
+}
+
+/** La clé d'un article dans `planStatus` : l'identifiant du catalogue, ou le
+ *  nom en minuscules pour un article hors catalogue. */
+export const planStatusSchluessel = (artikel) => txt(artikel).toLowerCase();
+
+/**
+ *  LA LISTE QUE LE NACHWEIS IMPRIME : le plan d'abord, puis les lignes saisies
+ *  avant le 01.10 dont le plan ne porte pas l'article (`quelle: "schicht"`,
+ *  avec leur `index` dans `nachweis.material`). Le statut posé au Kasten
+ *  (`planStatus`) s'applique aux lignes du plan.
+ */
+export function nachweisMaterial(nachweis, planZeilen) {
+  const n = nachweisNormalisieren(nachweis) || {};
+  const plan = liste(planZeilen);
+  const ps = n.planStatus || {};
+  const ausPlan = plan.map((z) => {
+    const st = ps[planStatusSchluessel(z.artikel)];
+    return st ? { ...z, statusProTag: { ...(z.statusProTag || {}), ...st } } : z;
+  });
+  const imPlan = new Set(plan.map((z) => planStatusSchluessel(z.artikel)));
+  const alt = liste(n.material)
+    .map((z, i) => ({ ...z, quelle: "schicht", index: i }))
+    .filter((z) => !imPlan.has(planStatusSchluessel(z.artikel)));
+  return [...ausPlan, ...alt];
+}
+
+/** Pose (ou retire, avec `status` vide) le statut d'un jour pour un article
+ *  du plan. Mêmes portes que `materialStatusSetzen` : un jour invalide ou un
+ *  statut hors des quatre est refusé, jamais deviné. */
+export function planStatusSetzen(nachweis, artikel, tag, status) {
+  const k = planStatusSchluessel(artikel);
+  if (!k) throw new Error("Diese Materialzeile gibt es nicht");
+  const t = tagVon(tag);
+  if (!t || !tagEchtesDatum(t)) throw new Error("Ohne gültiges Datum lässt sich kein Status setzen");
+  const st = statusVon(status);
+  if (status && !st) throw new Error("Diesen Materialstatus gibt es nicht");
+  const n = kopie(nachweisNormalisieren(nachweis) || {});
+  const ps = { ...(n.planStatus || {}) };
+  const z = { ...(ps[k] || {}) };
+  if (st) z[t] = st; else delete z[t];
+  if (Object.keys(z).length) ps[k] = z; else delete ps[k];
+  if (Object.keys(ps).length) n.planStatus = ps; else delete n.planStatus;
+  return nachweisNormalisieren(n);
+}
+
+/**
+ *  LE KOPF QUE LE NACHWEIS IMPRIME : l'A-Nummer vient du PLAN (le Kasten la
+ *  porte déjà, jour par jour), les autres numéros du donneur d'ordre du Kasten
+ *  (`block.nachweis.kopf`). Un numéro saisi à la main ne remplace jamais
+ *  l'A-Nummer du plan ; le lieu du plan ne sert que si le Kopf n'en a pas.
+ */
+export function kopfMitPlan(nachweis, { anr = "", ort = "" } = {}) {
+  const n = nachweisNormalisieren(nachweis) || {};
+  const k = { ...(n.kopf || {}) };
+  if (txt(anr)) k.anr = txt(anr);
+  if (txt(ort) && !txt(k.ort)) k.ort = txt(ort);
+  return k;
 }
