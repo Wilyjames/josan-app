@@ -1,7 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
-    "Keine Quelle für dieses Profil: dieser Raum wird von keiner sichtbaren Regel gespeist.": "Aucune source pour ce profil : aucun signal visible n'alimente cet espace.",
+    "Keine Quelle für dieses Profil: dieser Raum wird von keiner sichtbaren Regel gespeist.": "Aucune source pour ce profil : aucune règle visible n'alimente cet espace.",
     "Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.": "Non lu : les sources de cet espace n'ont pas répondu.",
     "QUALITÄT": "QUALITÉ",
     "Personalakte (P-) purgieren?": "Purger le dossier du personnel (P-) ?",
