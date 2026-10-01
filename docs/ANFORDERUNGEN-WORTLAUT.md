@@ -6383,3 +6383,29 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    ET LA DÉCISION 57 EST CORRIGÉE DANS SON DOCUMENT, par la main de celui qui
    s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
    précédente était fausse, au lieu d'être réécrite en silence.]
+
+« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 12h00, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
+
+[→ (291) LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS
+   QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les
+   lignes d'hôte, les fusions, les vagues d'agents (Sonnet 5.5 ou Opus 5, au
+   jugement de la fenêtre 1), les instruments, la chaîne, le staging, les
+   recettes, et les réformes R1 à R17 confrontées à l'app. Ce qui ne change
+   pas, parce qu'aucune délégation ne le déplace : la production reste la main
+   de Wilfrid ou d'une fenêtre qu'il en charge nommément ; toute écriture sur
+   un monde partagé reste un ordre nommé de Wilfrid, acte par acte, et jamais
+   une autorisation étendue d'un acte à un autre ; une garde de session ne se
+   contourne par aucune autre main ; les décisions de droit qui engagent la
+   maison hors de l'app (durées de conservation, accès partenaires, contrats)
+   se posent toujours à lui ; et le Wortlaut continue de recevoir chaque ordre
+   mot pour mot.
+   L'ORDRE DU TRAVAIL QUE CETTE FENÊTRE SE DONNE, pour qu'il soit lisible : les
+   cinq lignes d'hôte de F3 et S4 posées ; les quatre fusions du matin (F3,
+   S4, fenêtre 3, fenêtre 4) vérifiées et poussées ; les décisions 49 et 52
+   posées dans App.jsx avec la couverture par ancre rejouée ; la vague F (S6
+   et S7, puis S8) lancée deux agents à la fois selon la mémoire libre ; le
+   semis du Leistungsnachweis dès que la fenêtre 2 a fini sa mise en ligne,
+   puis les deux sondes M1 et L2 ; la chaîne complète et le staging ; la
+   confrontation de R1 à R17 à l'app, écart par écart, en missions ; le
+   contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
+   qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]

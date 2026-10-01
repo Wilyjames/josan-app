@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
+    "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Ce signalement est déjà chez la gestion du matériel.",
+    "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestion du matériel informée — la tâche est créée.",
     // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
     // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
     // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
@@ -10133,6 +10136,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
+    "Diese Meldung liegt bereits bei der Materialwirtschaft.": "This report is already with the materials management.",
+    "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Materials management informed — the task is created.",
     // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
     // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
     // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
@@ -20244,6 +20250,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
+    "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Bu bildirim zaten malzeme yönetiminde.",
+    "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Malzeme yönetimi bilgilendirildi — görev oluşturuldu.",
     // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
     // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
     // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
@@ -30355,6 +30364,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
+    "Diese Meldung liegt bereits bei der Materialwirtschaft.": "To zgłoszenie jest już u zarządzania materiałami.",
+    "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Zarządzanie materiałami poinformowane — zadanie utworzone.",
     // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
     // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
     // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
@@ -40473,6 +40485,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
+    "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Această sesizare se află deja la gestiunea materialelor.",
+    "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestiunea materialelor a fost informată — sarcina este creată.",
     // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
     // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
     // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.

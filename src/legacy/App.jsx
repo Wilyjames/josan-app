@@ -184,6 +184,10 @@ import MaSearch from "../components/MaSearch.jsx";
 // Mappe où chaque section dit elle-même si elle a été mesurée.
 import SakraMappe from "../components/SakraMappe.jsx";
 import { sakraMappe } from "../lib/sakra-mappe.js";
+// 01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9)
+import Kompass from "../components/Kompass.jsx";
+import { kompassFuerProfil, KOMPASS_HEIMAT } from "../lib/kompass.js";
+import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
@@ -1613,7 +1617,10 @@ export default function App({account,onSignOut}={}){
       // n°461 (c) — et pour une vraie saisie, le refus NOMME la donnée. La
       // phrase de la maison reste exactement celle du 06.08 ; `kollisionsMeldung`
       // ne fait que poser le nom devant (module pur, banc n°461 ③).
-      toast(kollisionsMeldung(key,tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.")),"err");
+      // F3, 01.10.2026 (update 14) — et maintenant la LIGNE. `stammdatenSchreiben`
+      // passe `{zeile}` en troisième argument de son point d'écriture ; les
+      // vingt-quatre autres clefs ne le passent pas et gardent le message d'hier.
+      toast(kollisionsMeldung(key,tt("Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert."),opt&&opt.zeile),"err");
       queryClient.invalidateQueries();
       // n°460 ③ — « Die Ansicht wird aktualisiert » DOIT ÊTRE VRAI. Les clés
       // brutes (`state:*`, `app:*`) ne sont pas des requêtes React Query :
@@ -4655,6 +4662,17 @@ function Dispo(props){
           go(v);
           if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
       <div className="content">
+      {/* 01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS, EN TÊTE DE L'ÉCRAN
+          D'ACCUEIL DU PROFIL. Aucun écran neuf, aucune vue retirée : une
+          section, sur l'écran que le profil ouvre déjà (`KOMPASS_HEIMAT`).
+          La GF a le sien dans son cockpit (GfCockpit.jsx) ; celui-ci sert les
+          quatre autres lignes du §9 (LN-Manager, Einsatzleitung, Verwaltung,
+          Fuhrpark). `aufschuebe` n'est pas lu par cette coque : le Kompass
+          écrit donc « nicht gemessen » sous « Vertagungen und Ablehnungen »,
+          au lieu de montrer une liste qui paraîtrait à jour. */}
+      {view===KOMPASS_HEIMAT[drole]&&<Kompass
+        kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:null})}
+        onGehZu={(v)=>go(v)}/>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">
@@ -16686,6 +16704,27 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // Badge « Mein Material » : matériel encore chez ce MA (à rapporter).
   const maMat=useMaterial();
   const maMatOffen=useMemo(()=>meinMaterial(maMat.inventar,maMat.bewegungen,name).length,[maMat.inventar,maMat.bewegungen,name]);
+  // 01.10.2026 · S4 (§5) — LE MONDE QUE CET ÉCRAN A MESURÉ, et rien d'autre.
+  // Une seule source est ici : les manques signalés depuis la voie. Les cinq
+  // autres règles de la liste fermée de la Mappe restent ABSENTES, et l'en-tête
+  // écrira « nicht gemessen » sous leur nom plutôt qu'« aucun point ».
+  const maWelt=useMemo(()=>weltFuerKoordination({
+    jetzt:new Date().toISOString(),
+    nichtErhaltenGemeldet:materialNichtErhaltenQuelle(maMat.nichtErhalten,maMat.bewegungen),
+  }),[maMat.nichtErhalten,maMat.bewegungen]);
+  // 01.10.2026 · S4 (§5) — LA DEMANDE DU PLAN, RANGÉE PAR KASTEN. Source
+  // UNIQUE (F1) : `postfachMaterial` puis `planBedarf`. Rien n'est recompté.
+  // `null` tant que le magasin n'a pas répondu.
+  const maMaterialJeKasten=useMemo(()=>{
+    if(maMat.nichtErhalten===null)return null;
+    const out={};
+    for(const w of (data.weeks||[])){
+      if(!w||!Array.isArray(w.blocks))continue;
+      w.blocks.forEach((b,bi)=>{if(!b)return;
+        const positionen=postfachMaterial(w,bi,{inventar:maMat.inventar,bewegungen:maMat.bewegungen,rueckgaben:maMat.rueckgaben});
+        out[`${w.tag}|${bi}`]=planBedarf(positionen).map(p=>({name:p.name,artikelId:p.artikelId||null,menge:p.menge,einheit:p.einheit}));});
+    }
+    return out;},[data.weeks,maMat.nichtErhalten,maMat.inventar,maMat.bewegungen,maMat.rueckgaben]);
   // Recherche globale du Mitarbeiter (🔎 + Ctrl/Cmd+K) : mes Schichten, le
   // matériel, mes Anträge — navigation deep-link (semaine + Schicht en grand).
   const[maSuche,setMaSuche]=useState(false);
@@ -16971,8 +17010,18 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         jetztText={dateLabel(isoDay(new Date()))}
         mappe={sakraMappe(data,name,{jetzt:new Date(),lnState,
           materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),
+          // 01.10.2026 · S4 (§5) — l'en-tête et la demande du plan par Kasten.
+          welt:maWelt,materialJeKasten:maMaterialJeKasten,
           dokumente:maDokumente,person:maPerson})}
         onDokument={setMaDokId}
+        // 01.10.2026 · S4 (§5) — LE GESTE « NICHT ERHALTEN ». En Nur-Ansicht,
+        // aucun bouton n'est rendu : on n'écrit rien au nom d'un autre (n°303).
+        onNichtErhalten={nurLesen?null:async(a)=>{
+          try{const m=await maMat.nichtErhaltenMelden({...a,wer:name});
+            toast(m.wiederholt
+              ?"ℹ "+tt("Diese Meldung liegt bereits bei der Materialwirtschaft.")
+              :"✓ "+tt("Materialwirtschaft informiert — die Aufgabe ist angelegt."));
+          }catch(err){toast(tt(err.message),"err");}}}
         onGehZu={(z)=>{if(!z)return;if(z.tab)setTab(z.tab);
           if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
