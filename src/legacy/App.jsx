@@ -360,7 +360,11 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TA
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
-import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/index.js";
+import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, useMaterial, seedeDemoMaterial, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, MaterialWaechter, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl, planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/index.js";
+// 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
+// Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
+// lisent : une seule écriture de « ce que le plan demande », jamais deux.
+import { postfachMaterial } from "../modules/dateien/logic.js";
 import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, buildGeld, calcFuelWeek, kostenmodellRechnen, doppeltMitFuer, doppelteZuordnung, kaestenFuerZeitraum } from "../lib/geld.js";
 // F1 (28.09.2026) — `nachDuplikationReindexieren` : la duplication réindexe
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
@@ -440,6 +444,13 @@ const MaAnschlaege=faul(()=>import("../modules/anschlaege/components/MaAnschlaeg
 // 12.09.2026, décision ⑬ — « Mein Buch » : le livre d'un homme, tiré par lui-même.
 const MaterialVerfolgung=faul(()=>import("../modules/material/components/MaterialVerfolgung.jsx"));
 const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.jsx"));
+// 30.09.2026 · F1 (update 12, clause 219) — « Material-Lage mit Verbrauch » :
+// le plan contre le geste, une ligne par article, et la seule colonne qui
+// décide de ce que le client lira. Comme `LnDossier`, il se charge par son
+// CHEMIN : le barrel `material/index.js` est importé en dur plus bas (l.358),
+// donc un composant qu'il réexporte entre dans le morceau de démarrage et le
+// `faul()` devient un INEFFECTIVE_DYNAMIC_IMPORT de plus.
+const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/MaterialLageVerbrauch.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
 import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
@@ -11866,6 +11877,58 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // ouvrir la vue, et retirer le domaine à un profil serait resté décoratif —
   // exactement le tort réparé ailleurs le 05.09 (« le board LIT le réglage »).
   const kannMaterial=darfSchreiben("material",drole,(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
+  // ============================================================
+  //  30.09.2026 · F1 (update 12, clause 219) — « MATERIAL-LAGE MIT VERBRAUCH ».
+  //
+  //  LE CHOIX DE LA SCHICHT EST OBLIGATOIRE, ET C'EST LE SUJET. Un verbrauch
+  //  appartient TOUJOURS à une Schicht : `verbrauchFehler` le refuse sans elle
+  //  (`VERBRAUCH_OHNE_SCHICHT`), et `schichtBilanz` ne sait rien dire d'un plan
+  //  qui n'est rapporté à aucun jour. Les cinq autres segments de cet écran
+  //  travaillent à la semaine ; celui-ci travaille à la Schicht, donc il la
+  //  demande au lieu d'en deviner une.
+  //
+  //  LA DEMANDE EST CELLE DU KASTEN, PAS DU SEUL JOUR. `planBedarf` replie les
+  //  répétitions du classeur par la règle « Vorhaltung » (le MAX, clause 220,
+  //  source `konzept`) : « 130 m ATWS · 4 Box » écrit sur trois jours fait
+  //  130 m et 4 Box, jamais 390 ni 12. Couper au jour choisi casserait
+  //  justement ce repliement, qui est la moitié de l'update 12.
+  //
+  //  RIEN N'EST INVENTÉ QUAND RIEN N'EST CHOISI : sans Schicht, l'écran DIT
+  //  qu'aucune n'est choisie ; il ne montre pas un bilan vide.
+  // ============================================================
+  const[vSchicht,setVSchicht]=useState("");
+  const schichten=useMemo(()=>{
+    if(!week)return[];
+    const out=[];
+    (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
+      const titel=((b.titles||[]).find(Boolean))||("Baustelle "+(bi+1));
+      for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
+        if(!(D.uhrzeit||D.kunde||D.anr))continue;
+        const dd=dayDate(week.monday,d);
+        out.push({id:`${bi}|${d}`,bi,d,
+          // Le titre du JOUR quand il existe, celui du Kasten sinon — c'est
+          // la graphie que `postfachMaterial` et `materialPlanStatus` lisent.
+          titel:clean((b.titles&&b.titles[d])||"")||titel,
+          sid:clean(D.sid)||null,tag:dd?isoDay(dd):null,status:clean(D.status),
+          label:`${clean((b.titles&&b.titles[d])||"")||titel} · ${tt(DAYS_S[d])}${dd?" "+dateLabel(dd):""}`});}});
+    return out;},[week]);
+  const vGewaehlt=useMemo(()=>schichten.find(s=>s.id===vSchicht)||null,[schichten,vSchicht]);
+  const verbrauchDaten=useMemo(()=>{
+    if(!week||!vGewaehlt)return null;
+    const schicht={sid:vGewaehlt.sid,baustelle:vGewaehlt.titel,tag:vGewaehlt.tag};
+    const positionen=postfachMaterial(week,vGewaehlt.bi,
+      {inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben});
+    // Les `verbrauch` vivent dans leur propre tiroir du magasin (ils n'entrent
+    // PAS dans `bewegungen`, sans quoi `artikelStand` les compterait comme des
+    // sorties et gonflerait « draußen » en silence) : on les remet ici, pour
+    // la lecture seulement, en nommant leur type.
+    const alle=[...(mat.bewegungen||[]),...(mat.verbrauch||[]).map(v=>({...v,typ:"verbrauch"}))];
+    return{schicht,
+      bedarf:planBedarf(positionen),
+      bewegungen:bewegungenLesen(alle).bewegungen,
+      verbrauchZeilen:(mat.verbrauch||[]).filter(v=>gehoertZu(bewegungLesen({...v,typ:"verbrauch"}),schicht)),
+      storniert:keinMaterialAusgang(vGewaehlt.status)};
+  },[week,vGewaehlt,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.verbrauch]);
   const planVerlauf=useMemo(()=>materialVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben}),[data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben]);
   const verlauf=useMemo(()=>materialDokumentVerlauf(data.weeks,{inventar:mat.inventar,bewegungen:mat.bewegungen,rueckgaben:mat.rueckgaben,audit:mat.audit}),
     [data.weeks,mat.inventar,mat.bewegungen,mat.rueckgaben,mat.audit]);
@@ -11992,6 +12055,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <button className={seg==="woche"?"on":""} onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
         <button className={seg==="verlauf"?"on":""} onClick={()=>setSeg("verlauf")}>{tt("Verlauf")}</button>
         <button className={seg==="bestand"?"on":""} onClick={()=>setSeg("bestand")}>{tt("Bestand & Radar")}</button>
+        {/* 30.09.2026 · F1 (update 12, clause 219) — LE SIXIÈME SEGMENT, entre
+            « Bestand & Radar » et « QR-Verfolgung », à la place que le rapport
+            F1 nomme. Une entrée NEUVE ; aucune des cinq existantes n'est
+            retirée, renommée ni fondue (n°60). Clause 264 : l'Einsatzleiter a
+            la vue Material depuis e21fc26c, donc il a aussi celui-ci. */}
+        <button className={seg==="verbrauch"?"on":""} data-anker="mat-volet-verbrauch"
+          onClick={()=>setSeg("verbrauch")}>{tt("Material-Lage mit Verbrauch")}</button>
         <button className={seg==="verfolgung"?"on":""} onClick={()=>setSeg("verfolgung")}>📷 {tt("QR-Verfolgung")}</button>
         {/* Konzept Optimierung 08.08 §6 : l'état RÉEL, la réutilisation et
             ce que le matériel coûte pour rien. */}
@@ -12138,6 +12208,46 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
             seitTagen:(v.date||v.monday)?Math.round((Date.now()-new Date(v.date||v.monday).getTime())/86400000):null};})}
       bestand={(inventar||[]).map(a=>({artikelId:a.id,name:a.name,menge:a.verfuegbar??a.bestand,
         minMenge:+a.mindest||0,verbrauch30:a.verbrauch30}))}/>}
+    {/* F1 · update 12 — LE PLAN CONTRE LE GESTE, par Schicht. */}
+    {seg==="verbrauch"&&<>
+      <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
+        <label className="lbl" style={{margin:0}}>{tt("Schicht wählen")}</label>
+        <select className="inp cell" style={{width:"auto"}} value={vSchicht}
+          onChange={e=>setVSchicht(e.target.value)}
+          disabled={!schichten.length}
+          title={schichten.length?undefined:tt("Keine Schicht in dieser Woche")}>
+          <option value="">{tt("— Schicht —")}</option>
+          {schichten.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
+        </select>
+      </div>
+      {/* « Rien de choisi » et « rien à choisir » sont DEUX états, et ils ont
+          deux phrases : sans elles, un bandeau vide se lirait « cette semaine
+          n'a pas de matériel ». */}
+      {!week&&<Empty>{tt("Keine Woche vorhanden.")}</Empty>}
+      {week&&!schichten.length&&<Empty>{tt("Keine Schicht in dieser Woche")}</Empty>}
+      {week&&schichten.length>0&&!verbrauchDaten&&
+        <Empty>{tt("Noch keine Schicht gewählt — der Verbrauch gehört immer zu einer Schicht.")}</Empty>}
+      {verbrauchDaten&&<MaterialLageVerbrauch
+        bedarf={verbrauchDaten.bedarf}
+        bewegungen={verbrauchDaten.bewegungen}
+        schicht={verbrauchDaten.schicht}
+        storniert={verbrauchDaten.storniert}
+        verbrauchZeilen={verbrauchDaten.verbrauchZeilen}
+        lesen={!kannMaterial}
+        sperrGrund={kannMaterial?"":tt("Nur die Materialverwaltung darf einen Verbrauch bestätigen")}
+        /* Le refus de la porte est RELEVÉ ici (toast) ET RELANCÉ : l'écran
+           garde la saisie et écrit le motif dans `mlv-fehler`. Un `.catch`
+           qui avale rendrait le champ vide comme si l'écriture avait eu
+           lieu — c'est « un PASS qui commente le désastre », en petit. */
+        onVerbrauchBuchen={async(a)=>{try{
+          return await mat.verbrauchBuchen({...a,akteur:werName,quelle:"hand",rolle:drole,
+            schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),"err");throw e;}}}
+        onVerbrauchZuruecknehmen={async(id,grund)=>{try{
+          return await mat.verbrauchZuruecknehmen(id,grund,werName,
+            {rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});
+        }catch(e){toast(e&&e.message?e.message:String(e),"err");throw e;}}}/>}
+    </>}
     {seg==="bestand"&&<>
     {/* Correction 18.07 : VRAI inventaire du Lager — tous les articles avec
         quantité en stock (saisie/édition dans l'app) ; le disponible se

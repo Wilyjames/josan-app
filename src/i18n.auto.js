@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "— Schicht —": "— Schicht —",
   // 30.09.2026 · I2 (câblage E3, F1, W7) — les mots neufs posés par
   // l'intégrateur : le lien de Klassisch vers le LN-Dossier, le choix de la
   // Schicht de la Material-Lage, et la section des fonctions des Stammdaten.
@@ -9216,6 +9217,7 @@ export default {
     "Zum Schicht-Chat": "Vers le fil de la vacation",
   },
   "en": {
+    "— Schicht —": "— shift —",
     "Im Dossier öffnen": "Open in the file",
     "Schicht wählen": "Choose the shift",
     "Keine Schicht in dieser Woche": "No shift in this week",
@@ -18410,6 +18412,7 @@ export default {
     "Zum Schicht-Chat": "To the shift chat",
   },
   "tr": {
+    "— Schicht —": "— Vardiya —",
     "Im Dossier öffnen": "Dosyada aç",
     "Schicht wählen": "Vardiya seç",
     "Keine Schicht in dieser Woche": "Bu haftada vardiya yok",
@@ -27604,6 +27607,7 @@ export default {
     "Zum Schicht-Chat": "Vardiya sohbetine",
   },
   "pl": {
+    "— Schicht —": "— Zmiana —",
     "Im Dossier öffnen": "Otwórz w teczce",
     "Schicht wählen": "Wybierz zmianę",
     "Keine Schicht in dieser Woche": "Brak zmiany w tym tygodniu",
@@ -36805,6 +36809,7 @@ export default {
     "Zum Schicht-Chat": "Do czatu zmiany",
   },
   "ro": {
+    "— Schicht —": "— Tură —",
     "Im Dossier öffnen": "Deschide în dosar",
     "Schicht wählen": "Alege tura",
     "Keine Schicht in dieser Woche": "Nicio tură în această săptămână",
