@@ -1,0 +1,791 @@
+// ============================================================
+//  S8 · 01.10.2026 — LE FAKTENRAUM DU JOSAN-ASSISTENT.
+//  (Concept concret v1 §3 ; concept « entreprise vivante » v1 §11 ;
+//   Wortlaut 268 et Wortlaut 274 : seules les versions 1 font foi ;
+//   décision 56 : aucune donnée ne sort de la maison, aucun modèle externe,
+//   aucune voix.)
+//
+//  LE PREMIER DES TROIS ÉTAGES. « Faktenraum : calcule et rassemble les faits
+//  avec les fonctions et droits de la maison » (§11). Ce fichier reconnaît une
+//  QUESTION par des motifs fixes, dans les six langues de l'app, en extrait
+//  les paramètres, demande la précision qui manque, vérifie le droit du
+//  profil, puis appelle LA fonction de la maison qui répond déjà à l'écran.
+//  Il ne formule rien (c'est `formulierung.js`) et n'écrit rien (c'est la
+//  porte du domaine, appelée par `geste.js` après un oui humain).
+//
+//  ────────────────────────────────────────────────────────────────────
+//  POURQUOI DES MOTIFS ET PAS UN MODÈLE. Le §11 le dit : « Le Faktenraum et
+//  les formulations déterministes peuvent fonctionner avant le choix d'un
+//  modèle. » La décision 56 a tranché la frontière des données : rien ne sort.
+//  Une question que les motifs ne reconnaissent pas reçoit donc un refus qui
+//  NOMME les questions connues, jamais une réponse devinée.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE QUE CE FICHIER S'INTERDIT, ET LE BANC DE SOURCE LE TIENT :
+//   · importer autre chose que `src/lib/**` et la logique pure d'un module
+//     (`modules/<m>/logic.js`, et `modules/ln/dossier.js`, la logique du
+//     LN-Dossier que la mission cite elle-même) : ni repository, ni stockage,
+//     ni réseau, ni React ;
+//   · recalculer un fait que la maison calcule déjà : le classement, la porte,
+//     le titre, le repos, le dossier, la Mappe viennent de leurs fonctions ;
+//   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
+//     états, et une source absente se dit absente (`gemessen: false`).
+// ============================================================
+import { clean, slug } from "../format.js";
+import { dayDate, isoDay, isoWeek } from "../dates.js";
+import { maByName } from "../lohn.js";
+import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../funktionen.js";
+import { naehe } from "../geo.js";
+import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
+import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
+import { kandidatenLage } from "../ketten/abwesenheit.js";
+import { DISPO_PLAN_SCHREIBT, ansichtenVon } from "../roles.js";
+import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
+import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
+import { wasFehlt } from "../../modules/zeitbefund/logic.js";
+import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js";
+
+const txt = (v) => clean(v == null ? "" : String(v));
+
+/** Les six langues de l'app, dans l'ordre du sélecteur. */
+export const SPRACHEN = Object.freeze(["de", "fr", "en", "tr", "pl", "ro"]);
+
+/** Les trois questions de la première liste, celles du concept §3. */
+export const FRAGE = Object.freeze({
+  WER_KANN: "wer_kann",
+  LN_VORBEREITEN: "ln_vorbereiten",
+  WAS_FEHLT: "was_fehlt",
+});
+
+// ------------------------------------------------------------
+//  LA NORMALISATION DU TEXTE — une seule, pour tous les motifs.
+//  Minuscules, diacritiques retirés (le « ı » turc et le « ł » polonais ne se
+//  décomposent pas : ils sont nommés), apostrophes typographiques ramenées à
+//  « ' ». C'est sur ce texte que les motifs cherchent ; les NOMS (lieu,
+//  client, fonction) se lisent sur le texte d'origine, casse comprise.
+// ------------------------------------------------------------
+export function normalisieren(text) {
+  return String(text == null ? "" : text)
+    .replace(/[’`´]/g, "'")
+    .replace(/ı/g, "i").replace(/İ/g, "I").replace(/ł/g, "l").replace(/Ł/g, "L")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+}
+
+// ------------------------------------------------------------
+//  ① LA RECONNAISSANCE — un motif par question et par langue.
+//  L'ordre compte : la question du LN est cherchée d'abord, parce qu'elle
+//  peut contenir « fehlt » ; celle de la Schicht en dernier.
+// ------------------------------------------------------------
+export const MOTIVE = Object.freeze({
+  [FRAGE.LN_VORBEREITEN]: Object.freeze({
+    de: /\b(bereite|vorbereiten|bereit ?machen)\b.*\b(ln|lnw|leistungsnachweis\w*)\b|\b(ln|lnw|leistungsnachweis\w*)\b.*\bvorbereiten\b/,
+    fr: /\bprepar\w*\s+(les?|la|l'|mes|nos)\b.*\b(ln|lnw|justificatifs?)\b/,
+    en: /\bprepare\b.*\b(ln|lnw|proofs?)\b/,
+    tr: /\b(ln|lnw)\b.*\bhazirla\w*/,
+    pl: /\bprzygotuj\w*\b.*\b(ln|lnw)\b/,
+    ro: /\bpregate\w*\b.*\b(ln|lnw)\b/,
+  }),
+  [FRAGE.WER_KANN]: Object.freeze({
+    de: /\bwer\s+(kann|konnte)\b/,
+    fr: /\bqui\s+(peut|pourrait)\b/,
+    en: /\bwho\s+(can|could)\b/,
+    tr: /\bkim\b.*\b(yapabilir|alabilir)\b/,
+    pl: /\bkto\s+(moze|mogl)\b/,
+    ro: /\bcine\s+(poate|ar putea)\b/,
+  }),
+  [FRAGE.WAS_FEHLT]: Object.freeze({
+    de: /\bwas\s+fehlt\b/,
+    fr: /\b(qu'est-ce qui|que|qu'est ce qui)\s+(me\s+)?manque\b/,
+    en: /\bwhat(\s+is|'s)?\s+(still\s+)?missing\b/,
+    tr: /\beksik\b/,
+    pl: /\b(czego|co)\s+(mi\s+)?brakuje\b/,
+    ro: /\bce\s+(imi\s+)?lipseste\b/,
+  }),
+});
+
+/** La question reconnue et la langue dans laquelle elle a été posée, ou
+ *  `null` : aucune question connue. Jamais une devinette. */
+export function frageErkennen(text) {
+  const n = normalisieren(text);
+  if (!n.trim()) return null;
+  for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT]) {
+    for (const sprache of SPRACHEN) {
+      if (MOTIVE[id][sprache].test(n)) return { id, sprache };
+    }
+  }
+  return null;
+}
+
+// ------------------------------------------------------------
+//  ② LES PARAMÈTRES — chacun par son motif, aucun deviné.
+// ------------------------------------------------------------
+/** Les mois, par RACINE, dans les six langues (texte normalisé). */
+const MONATS_STAMM = [
+  ["jan", "ocak", "stycz", "ian"], ["feb", "fev", "subat", "lut"],
+  ["mar"], ["apr", "avr", "nisan", "kwie"], ["mai", "may", "maj"],
+  ["jun", "juin", "haziran", "czerw", "iun"], ["jul", "juil", "temmuz", "lip", "iul"],
+  ["aug", "aou", "agust", "sierp"], ["sep", "eylul", "wrzes"],
+  ["okt", "oct", "ekim", "pazdz"], ["nov", "kasim", "listop", "noi"],
+  ["dez", "dec", "aralik", "grud"],
+];
+const monatVon = (wort) => {
+  const w = String(wort || "");
+  if (w.length < 3) return null;
+  const i = MONATS_STAMM.findIndex((st) => st.some((s) => w.startsWith(s)));
+  return i < 0 ? null : i + 1;
+};
+const gueltigerTag = (j, m, t) => {
+  if (!(m >= 1 && m <= 12 && t >= 1 && t <= 31)) return false;
+  if (j == null) return true;
+  const d = new Date(j, m - 1, t, 12);
+  return d.getMonth() === m - 1 && d.getDate() === t;
+};
+const vierstellig = (j) => (j == null ? null : (j < 100 ? 2000 + j : j));
+
+/** La date de la question : `{ tag, monat, jahr|null, roh }` ou `null`.
+ *  Trois écritures : ISO, « 2.10.(2026) » / « 2/10 », et le mois en toutes
+ *  lettres (« 2. Oktober », « 2 octobre », « October 2 », « 2 Ekim'de »,
+ *  « 2 października », « 2 octombrie »). L'année n'est JAMAIS inventée :
+ *  absente, elle vaut `null`, et c'est le contexte qui dira s'il l'établit. */
+export function datumAus(text) {
+  const n = normalisieren(text);
+  let m = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(n);
+  if (m && gueltigerTag(+m[1], +m[2], +m[3])) return { tag: +m[3], monat: +m[2], jahr: +m[1], roh: m[0] };
+  m = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b/.exec(n);
+  if (m && gueltigerTag(vierstellig(m[3] ? +m[3] : null), +m[2], +m[1])) {
+    return { tag: +m[1], monat: +m[2], jahr: m[3] ? vierstellig(+m[3]) : null, roh: m[0] };
+  }
+  const re = /\b(\d{1,2})\.?\s*(?:de\s+|of\s+)?([a-z]+)(?:'?[a-z]*)?(?:\s+(\d{4}))?/g;
+  for (let x = re.exec(n); x; x = re.exec(n)) {
+    const monat = monatVon(x[2]);
+    if (monat && gueltigerTag(x[3] ? +x[3] : null, monat, +x[1])) {
+      return { tag: +x[1], monat, jahr: x[3] ? +x[3] : null, roh: x[0] };
+    }
+  }
+  const en = /\b([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?/g;
+  for (let x = en.exec(n); x; x = en.exec(n)) {
+    const monat = monatVon(x[1]);
+    if (monat && gueltigerTag(x[3] ? +x[3] : null, monat, +x[2])) {
+      return { tag: +x[2], monat, jahr: x[3] ? +x[3] : null, roh: x[0] };
+    }
+  }
+  return null;
+}
+
+const zweistellig = (h, mi) => `${String(h).padStart(2, "0")}:${String(mi || 0).padStart(2, "0")}`;
+
+/** La plage horaire : `{ von, bis }` en « HH:MM », ou `null`.
+ *  « von 22 bis 6 Uhr », « de 22 h à 6 h », « from 22 to 6 »,
+ *  « 22'den 6'ya », « od 22 do 6 », « de la 22 la 6 ». La date est retirée
+ *  du texte d'abord : son « 2. » ne doit pas devenir une heure. */
+export function uhrzeitAus(text, datumRoh = "") {
+  let n = normalisieren(text);
+  if (datumRoh) n = n.replace(datumRoh, " ");
+  const re = /(\d{1,2})(?:[:.h](\d{2}))?\s*(?:uhr|h)?\s*(?:'?(?:den|dan|ten|tan)\s*(?:(?:bis|a|to|until|till|do|la|-|–)\s*)?|(?:bis|a|to|until|till|do|la|-|–)\s*)(\d{1,2})(?:[:.h](\d{2}))?/;
+  const m = re.exec(n);
+  if (!m) return null;
+  const [vh, vm, bh, bm] = [+m[1], m[2] ? +m[2] : 0, +m[3], m[4] ? +m[4] : 0];
+  if (vh > 24 || bh > 24 || vm > 59 || bm > 59) return null;
+  return { von: zweistellig(vh % 24, vm), bis: zweistellig(bh % 24, bm) };
+}
+
+/** La fonction, lue au CATALOGUE de la maison (`FUNKTIONS_KATALOG`) : un code
+ *  à trois chiffres, ou un sigle écrit en capitales (« SA », « BÜP »). Le
+ *  sigle le plus long gagne (« SA W » avant « SA »). `null` si rien. */
+export function funktionAus(text) {
+  const t = String(text == null ? "" : text);
+  const code = /\b(\d{3})\b/.exec(t);
+  if (code && funktionsCode(code[1])) return normFunktion(code[1]);
+  const sigel = FUNKTIONS_KATALOG.map((f) => ({ code: f.code, k: txt(f.kuerzel) }))
+    .filter((f) => f.k)
+    .sort((a, b) => b.k.length - a.k.length);
+  for (const f of sigel) {
+    const k = f.k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    if (new RegExp(`(^|[^\\p{L}\\d])${k}(?=$|[^\\p{L}\\d])`, "u").test(t)) return normFunktion(f.code);
+  }
+  return null;
+}
+
+/** Le lieu : le mot en capitale qui suit la préposition de la langue
+ *  (« in », « à », « at », « w », « în ») ou qui porte le suffixe turc
+ *  (« Musterstadt'ta »). Un sigle de fonction n'est jamais un lieu. */
+export function ortAus(text) {
+  const t = String(text == null ? "" : text).replace(/[’`´]/g, "'");
+  const wort = "(\\p{Lu}[\\p{L}\\-]+(?:\\s+\\p{Lu}[\\p{L}\\-]+)*)";
+  const kandidaten = [
+    new RegExp(`(?:^|\\s)(?:in|à|a|at|w|în|im)\\s+${wort}`, "gu"),
+    new RegExp(`${wort}'(?:da|de|ta|te)\\b`, "gu"),
+  ];
+  const sigel = new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()));
+  for (const re of kandidaten) {
+    for (let m = re.exec(t); m; m = re.exec(t)) {
+      const o = txt(m[1]);
+      if (o && !sigel.has(o.toUpperCase()) && !/^(KW|LN|LNW)$/i.test(o)) return o;
+    }
+  }
+  return null;
+}
+
+/** La semaine calendaire demandée : « KW 40 », « semaine 40 », « week 40 »,
+ *  « hafta 40 » / « 40. hafta », « tydzień 40 », « săptămâna 40 ». */
+export function kwAus(text) {
+  const n = normalisieren(text);
+  const m = /\b(?:kw|week|semaine|hafta|tydzien|tygodni[ua]|saptamana|saptamanii)\s*(\d{1,2})\b/.exec(n)
+    || /\b(\d{1,2})\.?\s*(?:kw|hafta)\b/.exec(n);
+  if (!m) return null;
+  const kw = +m[1];
+  return kw >= 1 && kw <= 53 ? kw : null;
+}
+
+/** Une année écrite en toutes lettres dans la question, ou `null`. */
+export const jahrAus = (text) => {
+  const m = /\b(20\d{2})\b/.exec(String(text == null ? "" : text));
+  return m ? +m[1] : null;
+};
+
+// ------------------------------------------------------------
+//  LE PLAN CHARGÉ — les seules semaines dont on peut parler.
+// ------------------------------------------------------------
+const wochenVon = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
+const jahrDerWoche = (w) => { const d = dayDate(w && w.monday, 3); return d ? d.getFullYear() : null; };
+
+/** La semaine chargée qui porte ce jour, et l'index du jour, ou `null`. */
+export function wocheFuerDatum(weeks, iso) {
+  for (const w of (Array.isArray(weeks) ? weeks : [])) {
+    if (!w) continue;
+    for (let t = 0; t < 7; t += 1) if (isoDay(dayDate(w.monday, t)) === iso) return { week: w, tag: t };
+  }
+  return null;
+}
+
+/** L'année que le CONTEXTE établit pour un jour sans année : celle des
+ *  semaines chargées, si elles n'en proposent qu'une. Deux années possibles,
+ *  ou aucune, et c'est la question de précision qui part. */
+export function jahrAusWochen(weeks, monat, tag) {
+  const jahre = new Set();
+  for (const w of (Array.isArray(weeks) ? weeks : [])) {
+    for (let t = 0; t < 7; t += 1) {
+      const d = dayDate(w && w.monday, t);
+      if (d && d.getMonth() + 1 === monat && d.getDate() === tag) jahre.add(d.getFullYear());
+    }
+  }
+  return jahre.size === 1 ? [...jahre][0] : null;
+}
+
+/** L'année ISO que le contexte établit pour une KW sans année. */
+export function kwJahrAusWochen(weeks, kw) {
+  const jahre = new Set();
+  for (const w of (Array.isArray(weeks) ? weeks : [])) {
+    const d = dayDate(w && w.monday, 0);
+    if (d && isoWeek(d) === kw) jahre.add(jahrDerWoche(w));
+  }
+  return jahre.size === 1 ? [...jahre][0] : null;
+}
+
+/** Le lundi et le dimanche d'une KW ISO, en jours ISO. */
+export function kwSpanne(kw, jahr) {
+  const j4 = new Date(jahr, 0, 4, 12);
+  const mo = new Date(j4); mo.setDate(j4.getDate() - ((j4.getDay() + 6) % 7) + (kw - 1) * 7);
+  const so = new Date(mo); so.setDate(mo.getDate() + 6);
+  return { von: isoDay(mo), bis: isoDay(so) };
+}
+
+/** Les clients et les Baustellen que le plan chargé connaît. */
+function bekannteNamen(weeks) {
+  const kunden = new Set(), baustellen = new Set();
+  for (const w of (Array.isArray(weeks) ? weeks : [])) {
+    for (const b of ((w && w.blocks) || [])) {
+      if (!b) continue;
+      for (const t of (b.titles || [])) if (txt(t)) baustellen.add(txt(t));
+      for (const d of (b.days || [])) if (d && txt(d.kunde)) kunden.add(txt(d.kunde));
+    }
+  }
+  return { kunden: [...kunden], baustellen: [...baustellen] };
+}
+/** Le nom connu le plus long que la question contient, ou `null`. */
+const imText = (text, namen) => {
+  const n = ` ${normalisieren(text).replace(/[^a-z0-9]+/g, " ")} `;
+  return namen.map((x) => ({ x, k: normalisieren(x).replace(/[^a-z0-9]+/g, " ").trim() }))
+    .filter((e) => e.k.length >= 2 && n.includes(` ${e.k} `))
+    .sort((a, b) => b.k.length - a.k.length)
+    .map((e) => e.x)[0] || null;
+};
+
+// ------------------------------------------------------------
+//  ③ LES DROITS — un refus nomme, et il nomme sa sortie.
+//  Le droit de REGARDER vit dans les vues du profil (DISPO_ALLOW, roles.js) ;
+//  le droit de PLANIFIER dans `DISPO_PLAN_SCHREIBT`. L'assistant ne s'en donne
+//  aucun autre : il ne montre que ce que l'écran du profil montre déjà.
+// ------------------------------------------------------------
+export const REFUS = Object.freeze({
+  leer: { code: "leer", text: "Bitte eine Frage eingeben." },
+  nicht_erkannt: {
+    code: "nicht_erkannt",
+    text: "Diese Frage kenne ich nicht.",
+    ausgang: "Bekannt sind drei Fragen: wer eine Schicht übernehmen kann, die Leistungsnachweise einer KW vorbereiten, was für deine Schicht fehlt.",
+  },
+  kein_recht_planung: {
+    code: "kein_recht",
+    text: "Diese Frage ist für dein Profil nicht freigegeben.",
+    ausgang: "Die Einsatzleitung, der Teamleiter oder die Geschäftsführung kann sie stellen.",
+  },
+  kein_recht_ln: {
+    code: "kein_recht",
+    text: "Diese Frage ist für dein Profil nicht freigegeben.",
+    ausgang: "Wer die Ansicht Leistungsnachweise hat, kann sie stellen.",
+  },
+  keine_person: {
+    code: "keine_person",
+    text: "Diese Frage braucht eine angemeldete Person.",
+    ausgang: "Melde dich mit deinem eigenen Zugang an und frage in deiner Mappe.",
+  },
+});
+
+const darfPlanen = (k) => (k && DISPO_PLAN_SCHREIBT.includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
+const darfLn = (k) => (k && ansichtenVon(txt(k.drole)).includes("ln") ? null : REFUS.kein_recht_ln);
+const personVon = (k) => (k && k.person && txt(k.person.name) ? { name: txt(k.person.name), maId: txt(k.person.maId) } : null);
+const darfSchicht = (k) => (personVon(k) ? null : REFUS.keine_person);
+
+/** Les questions de précision, en allemand : la formulation les traduit. */
+export const PRAEZISIERUNG = Object.freeze({
+  datum: "An welchem Tag?",
+  jahr: "Welches Jahr?",
+  uhrzeit: "Von wann bis wann?",
+  funktion: "Welche Funktion?",
+  kw: "Welche Kalenderwoche?",
+  baustelle: "Welche Baustelle oder welcher Kunde?",
+  baustelle_jahr: "Welche Baustelle, welches Jahr?",
+});
+
+/** La phrase de précision pour une liste de manques — une seule phrase,
+ *  la plus utile : « Welche Baustelle, welches Jahr? » quand les deux
+ *  manquent, comme le concept l'écrit. */
+export function praezisierungFuer(fehlend) {
+  const f = new Set(fehlend || []);
+  if (f.has("baustelle") && f.has("jahr")) return PRAEZISIERUNG.baustelle_jahr;
+  for (const k of ["datum", "kw", "baustelle", "jahr", "uhrzeit", "funktion"]) {
+    if (f.has(k)) return PRAEZISIERUNG[k];
+  }
+  return null;
+}
+
+// ------------------------------------------------------------
+//  ④ LA QUESTION ① — « Wer kann am <Datum> von <von> bis <bis> in <Ort>
+//  die <Funktion> machen? »
+// ------------------------------------------------------------
+function werKannParameter(text, welt) {
+  const weeks = wochenVon(welt);
+  const d = datumAus(text);
+  const zeit = uhrzeitAus(text, d ? d.roh : "");
+  const funktion = funktionAus(text);
+  const ort = ortAus(text);
+  const fehlend = [];
+  let jahr = d ? d.jahr : null;
+  let jahrQuelle = jahr != null ? "frage" : null;
+  if (d && jahr == null) {
+    jahr = jahrAusWochen(weeks, d.monat, d.tag);
+    if (jahr != null) jahrQuelle = "wochen";
+  }
+  if (!d) fehlend.push("datum");
+  else if (jahr == null) fehlend.push("jahr");
+  if (!zeit) fehlend.push("uhrzeit");
+  if (!funktion) fehlend.push("funktion");
+  const datum = d && jahr != null
+    ? `${jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : null;
+  return { werte: { datum, jahrQuelle, von: zeit ? zeit.von : null, bis: zeit ? zeit.bis : null, funktion, ort }, fehlend };
+}
+
+/** La semaine copiée, avec la Schicht DEMANDÉE posée pour une personne :
+ *  c'est sur elle que la mesure du repos de la maison (`arbzgMessung`) dit ce
+ *  que coûterait l'affectation. La semaine d'origine n'est jamais touchée. */
+function wocheMitAnfrage(week, tag, { name, von, bis, funktion, ort }) {
+  const leer7 = () => Array.from({ length: 7 }, () => ({}));
+  const days = leer7(); days[tag] = { uhrzeit: `${von}-${bis}`, kunde: "", anr: "", status: "" };
+  const titles = Array(7).fill(""); titles[tag] = ort || "Anfrage";
+  const perDay = leer7(); perDay[tag] = { gemeldet: name, funktion: funktion || "" };
+  return { ...week, blocks: [...(week.blocks || []), { addr: ort || "", titles, days, pers: [{ perDay }] }] };
+}
+
+/** Les lacunes de repos que la Schicht demandée CRÉE pour cette personne :
+ *  la différence entre les deux mesures, avant et après. `null` quand la
+ *  semaine ne se mesure pas — jamais « repos suffisant » sur rien. */
+export function ruheFuerAnfrage(week, tag, anfrage) {
+  const vorher = arbzgMessung(week, anfrage.name);
+  const nachher = arbzgMessung(wocheMitAnfrage(week, tag, anfrage), anfrage.name);
+  if (!vorher.gemessen || !nachher.gemessen) return null;
+  const rest = vorher.ruheLuecken.map((l) => `${l.tag}|${l.minuten}`);
+  const neu = [];
+  for (const l of nachher.ruheLuecken) {
+    const k = `${l.tag}|${l.minuten}`;
+    const i = rest.indexOf(k);
+    if (i >= 0) rest.splice(i, 1); else neu.push(l.minuten);
+  }
+  if (!neu.length) return { gemessen: true, minuten: null, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: false, regel: ARBZG_TEXT.ruhe };
+  const minuten = Math.min(...neu);
+  return { gemessen: true, minuten, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: minuten < ARBZG_MINUTEN.ruhe, regel: ARBZG_TEXT.ruhe };
+}
+
+/** La situation d'une personne de la liste, dans l'ordre de gravité du
+ *  tableau du §3 : la pièce échue, le repos, le titre absent, puis la
+ *  disponibilité (déclarée, non renseignée, non lue). */
+export const SITUATION = Object.freeze({
+  KOMPATIBEL: "kompatibel",
+  RUHE: "ruhe",
+  DOKUMENT: "dokument",
+  SCHEIN_FEHLT: "schein_fehlt",
+  VERFUEGBARKEIT_OFFEN: "verfuegbarkeit_offen",
+  VERFUEGBARKEIT_UNGELESEN: "verfuegbarkeit_ungelesen",
+  ABWESEND: "abwesend",
+  SCHULUNG: "schulung",
+  NICHT_VERFUEGBAR: "nicht_verfuegbar",
+  UNBEKANNT: "unbekannt",
+  GESPERRT_OHNE_GRUND: "gesperrt_ohne_grund",
+});
+
+const SPERR_SITUATION = [
+  [SPERRE.DOKUMENT, SITUATION.DOKUMENT], [SPERRE.ABWESEND, SITUATION.ABWESEND],
+  [SPERRE.SCHULUNG, SITUATION.SCHULUNG], [SPERRE.NICHT_VERFUEGBAR, SITUATION.NICHT_VERFUEGBAR],
+  [SPERRE.UNBEKANNT, SITUATION.UNBEKANNT],
+];
+
+function fahrwegVon(sd, name, adresse) {
+  if (!adresse) return { geschaetzt: false, grund: "ohne_ort" };
+  const m = maByName(sd, name);
+  if (!m || !txt(m.start)) return { geschaetzt: false, grund: "ohne_startadresse" };
+  const n = naehe(m.start, adresse);
+  return n.stufe ? { geschaetzt: true, stufe: n.stufe } : { geschaetzt: false, grund: "nicht_bestimmbar" };
+}
+
+function werKannAntwort(p, welt) {
+  const weeks = wochenVon(welt);
+  const basis = { frage: FRAGE.WER_KANN, ...p };
+  if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
+  const fund = wocheFuerDatum(weeks, p.datum);
+  if (!fund) return { ...basis, gemessen: false, grund: "woche_nicht_geladen" };
+  if (!welt || typeof welt.ctxFuer !== "function") return { ...basis, gemessen: false, grund: "kontext_ungelesen" };
+  const { week, tag } = fund;
+  const dd = dayDate(week.monday, tag);
+  const ctx = welt.ctxFuer(dd);
+  const sd = (ctx && ctx.sd) || (welt.data && welt.data.stammdaten) || null;
+  const bekannt = bekannteNamen(weeks);
+  const ortBekannt = p.ort ? imText(p.ort, bekannt.baustellen) : null;
+  const adresse = p.ort || null;
+  // LE MÊME APPEL QUE L'ÉCRAN : `kandidatenBefund`, avec le contexte que
+  // l'hôte passe à son propre Planungsassistent. La liste, son ordre et les
+  // refus de la porte sont les siens, à la virgule près.
+  const befund = kandidatenBefund(week, tag, ctx, { funktion: p.funktion, adresse });
+  const lage = kandidatenLage(befund, {
+    verfuegbarGelesen: welt.verfuegbarGelesen === true,
+    meldung: ctx && typeof ctx.verfuegbar === "function" ? ctx.verfuegbar : null,
+  });
+  const qualis = ctx ? ctx.qualis : null;
+  const personen = [];
+  for (const k of lage.kandidaten) {
+    const m = maByName(sd, k.name);
+    const schein = qualifikationFuer(qualis, k.name, p.funktion, dd, m && m.id);
+    const ruhe = ruheFuerAnfrage(week, tag, { name: k.name, von: p.von, bis: p.bis, funktion: p.funktion, ort: p.ort });
+    let situation;
+    if (schein === "abgelaufen") situation = SITUATION.DOKUMENT;
+    else if (ruhe && ruhe.verstoss) situation = SITUATION.RUHE;
+    else if (k.nachgereiht) situation = SITUATION.SCHEIN_FEHLT;
+    else if (k.verfuegbarkeit === "will_arbeiten") situation = SITUATION.KOMPATIBEL;
+    else if (k.verfuegbarkeit === "nicht_bewertet") situation = SITUATION.VERFUEGBARKEIT_UNGELESEN;
+    else situation = SITUATION.VERFUEGBARKEIT_OFFEN;
+    personen.push({ name: k.name, maId: (m && txt(m.id)) || "", rang: k.rang, frei: true,
+      situation, schein, ruhe, verfuegbarkeit: k.verfuegbarkeit, gruende: [],
+      fahrweg: fahrwegVon(sd, k.name, adresse) });
+  }
+  for (const g of befund.gesperrt.personen) {
+    const codes = new Set((g.gruende || []).map((x) => x && x.code));
+    const treffer = SPERR_SITUATION.find(([c]) => codes.has(c));
+    const m = maByName(sd, g.name);
+    personen.push({ name: g.name, maId: (m && txt(m.id)) || "", rang: null, frei: false,
+      situation: treffer ? treffer[1] : SITUATION.GESPERRT_OHNE_GRUND,
+      schein: null, ruhe: null, verfuegbarkeit: null, gruende: g.gruende || [], fahrweg: null });
+  }
+  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || null;
+  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || null;
+  const anfrage = { datum: p.datum, von: p.von, bis: p.bis, funktion: p.funktion, ort: p.ort,
+    weekTag: week.tag, tag };
+  for (const x of personen) x.gesten = gestenFuerPerson(x, anfrage, welt);
+  return {
+    ...basis, gemessen: true, weekTag: week.tag, tag, ortBekannt,
+    befund, lage, personen,
+    vorschlag: vorschlag ? vorschlag.name : null,
+    keinScheinHinterlegt: befund.keinScheinHinterlegt === true,
+    gesperrtAnzahl: befund.gesperrt.anzahl,
+    wochengrenze: tag === 0 || tag === 6,
+    gesten: [
+      { id: "warum", art: "anzeigen", label: "Warum ansehen" },
+      ...(vorschlag ? [ersatzGeste(vorschlag, anfrage, welt)] : []),
+      ...(zuFragen ? [frageGeste(zuFragen, anfrage)] : []),
+    ],
+  };
+}
+
+// ------------------------------------------------------------
+//  LES GESTES — des DESCRIPTIONS, jamais des écritures. `geste.js` les
+//  exécute après le oui, par la porte que l'hôte lui passe.
+// ------------------------------------------------------------
+/** « Préparer le remplacement » : la chaîne S3 quand l'hôte la porte, le
+ *  Wochenplan du jour sinon — et la description le dit. */
+function ersatzGeste(person, a, welt) {
+  const kette = !!(welt && welt.ersatzKette === true);
+  return { id: "ersatz_vorbereiten", art: "navigation", label: "Ersatz vorbereiten", person: person.name,
+    ziel: kette
+      ? { art: "kette", ersatz: person.name, ersatzMaId: person.maId || null, datum: a.datum,
+        funktion: a.funktion, weekTag: a.weekTag, tag: a.tag }
+      : { view: "plan", weekTag: a.weekTag, tag: a.tag },
+    ueber: kette ? "kette" : "wochenplan" };
+}
+
+/** « Demander à <nom> » : une cloche au Mitarbeiter, adressée par son
+ *  IDENTIFIANT. Sans identifiant, la geste se refuse en le disant : une cloche
+ *  adressée à un nom n'atterrit chez personne. */
+function frageGeste(person, a) {
+  const base = { id: "fragen", art: "meldung", label: "{name} fragen", werte: { name: person.name }, person: person.name };
+  if (!person.maId) {
+    return { ...base, meldung: null,
+      refus: { code: "ohne_kennung", text: "Ohne Personalkennung lässt sich niemand benachrichtigen." } };
+  }
+  return { ...base, refus: null, meldung: {
+    id: `assistent:verfuegbarkeit:${person.maId}:${a.datum}`,
+    an: "ma:" + person.maId, typ: "verfuegbarkeit_anfrage", prioritaet: "info",
+    titel: "Verfügbarkeit angefragt",
+    text: "Die Disposition fragt, ob du an diesem Tag arbeiten kannst. Bitte trage deine Verfügbarkeit ein.",
+    stuecke: { datum: a.datum, von: a.von, bis: a.bis, funktion: a.funktion, ort: a.ort || null },
+  } };
+}
+
+function gestenFuerPerson(x, a, welt) {
+  const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];
+  if (x.situation === SITUATION.KOMPATIBEL) g.push(ersatzGeste(x, a, welt));
+  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a));
+  if (x.situation === SITUATION.DOKUMENT) {
+    g.push({ id: "dokument_oeffnen", art: "navigation", label: "Nachweislücke öffnen", person: x.name,
+      ziel: { view: "dokumente", maId: x.maId || null } });
+  }
+  if (x.situation === SITUATION.RUHE) g.push({ id: "ruheregel", art: "anzeigen", label: "Ruheregel zeigen", person: x.name });
+  return g;
+}
+
+// ------------------------------------------------------------
+//  ⑤ LA QUESTION ② — « Bereite den LN der KW <n> für <Kunde> vor ».
+//  « doit préciser le chantier et l'année si le contexte ne les établit
+//  pas » (§11). « Il ne crée pas un deuxième LN parce que le premier traverse
+//  deux KW » (§3).
+// ------------------------------------------------------------
+function lnParameter(text, welt) {
+  const weeks = wochenVon(welt);
+  const kw = kwAus(text);
+  const bekannt = bekannteNamen(weeks);
+  const kunde = imText(text, bekannt.kunden);
+  const baustelle = kunde ? null : imText(text, bekannt.baustellen);
+  let jahr = jahrAus(text);
+  let jahrQuelle = jahr != null ? "frage" : null;
+  if (jahr == null && kw != null) {
+    jahr = kwJahrAusWochen(weeks, kw);
+    if (jahr != null) jahrQuelle = "wochen";
+  }
+  const fehlend = [];
+  if (kw == null) fehlend.push("kw");
+  if (!kunde && !baustelle) fehlend.push("baustelle");
+  if (jahr == null) fehlend.push("jahr");
+  return { werte: { kw, jahr, jahrQuelle, kunde, baustelle }, fehlend };
+}
+
+const gleich = (a, b) => normalisieren(a).trim() === normalisieren(b).trim();
+
+function lnAntwort(p, welt) {
+  const weeks = wochenVon(welt);
+  const basis = { frage: FRAGE.LN_VORBEREITEN, ...p };
+  const spanne = kwSpanne(p.kw, p.jahr);
+  let alle;
+  if (welt && Array.isArray(welt.dossiers)) alle = welt.dossiers;
+  else if (weeks && welt && welt.lnState && typeof welt.lnState === "object") {
+    alle = lnWarteschlange(weeks, welt.lnState, { kunden: welt.kunden || null,
+      stammdaten: (welt.data && welt.data.stammdaten) || null });
+  } else return { ...basis, gemessen: false, grund: weeks ? "ln_ungelesen" : "plan_ungelesen", spanne };
+  // UN DOSSIER, UNE FOIS. Sa période chevauche la KW : il entre, entier, et
+  // jamais une seconde fois — même s'il traverse deux semaines.
+  const gesehen = new Set();
+  const dossiers = [];
+  for (const d of alle) {
+    if (!d || !d.zeitraum || gesehen.has(d.id)) continue;
+    if (!(d.zeitraum.von <= spanne.bis && d.zeitraum.bis >= spanne.von)) continue;
+    if (p.kunde && !gleich(d.kunde, p.kunde)) continue;
+    if (p.baustelle && !gleich(d.titel, p.baustelle)) continue;
+    gesehen.add(d.id);
+    dossiers.push(d);
+  }
+  const zbGelesen = !!(welt && Array.isArray(welt.zeitbefunde));
+  const liste = dossiers.map((d) => {
+    const meta = d.status ? dossierMeta(d.status) : null;
+    const ueberKw = isoWeek(new Date(`${d.zeitraum.von}T12:00:00`)) !== isoWeek(new Date(`${d.zeitraum.bis}T12:00:00`));
+    const fehlt = zbGelesen ? fehlendeIst(d, welt.zeitbefunde) : null;
+    return {
+      id: d.id, titel: d.titel, kunde: d.kunde, zeitraum: d.zeitraum, weekTag: d.weekTag, bi: d.bi,
+      status: d.status, statusLabel: meta ? meta.label : null, statusSatz: meta ? meta.satz : null,
+      ueberKw, fehlt,
+      sperrt: (d.checkliste || []).filter((c) => c && c.schwere === "sperrt").map((c) => ({ code: c.code, text: c.text })),
+      gesten: [
+        { id: "dossier_oeffnen", art: "navigation", label: "Dossier öffnen",
+          ziel: { view: "ln", unteransicht: "dossier", weekTag: d.weekTag, bi: d.bi, dossier: d.id } },
+        // « Préparer ce qui peut l'être » : dans le dossier EXISTANT. Il n'y a
+        // pas de geste « anlegen » — le banc le vérifie.
+        { id: "im_dossier_vorbereiten", art: "navigation", label: "Im Dossier vorbereiten",
+          ziel: { view: "ln", unteransicht: "vorbereitung", weekTag: d.weekTag, bi: d.bi, dossier: d.id } },
+      ],
+    };
+  });
+  return { ...basis, gemessen: true, spanne, dossiers: liste, bilanz: warteschlangeBilanz(dossiers),
+    zeitbefundeGelesen: zbGelesen, gesten: [] };
+}
+
+/** Ce qui manque encore aux journées du dossier, au sens du Zeitbefund
+ *  (`wasFehlt`) : la présence, la Durchführung, les heures réelles. Une
+ *  journée sans Zeitbefund du tout se dit telle. */
+function fehlendeIst(d, zeitbefunde) {
+  const out = [];
+  for (const t of (d.tage || [])) {
+    if (!t || t.pflichtig === false) continue;
+    const zbs = zeitbefunde.filter((z) => z && z.tag === t.datum && z.ort
+      && String(z.ort.weekTag) === String(d.weekTag) && Number(z.ort.bi) === Number(d.bi));
+    if (!zbs.length) { out.push({ datum: t.datum, was: "kein_zeitbefund", person: null }); continue; }
+    for (const z of zbs) {
+      for (const w of wasFehlt(z)) out.push({ datum: t.datum, was: w, person: txt(z.person && z.person.name) || null });
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  ⑥ LA QUESTION ③ — « Was fehlt für meine Schicht? » (la Sakra, sur son
+//  téléphone). « La réponse porte sur sa Schicht et ses droits … Elle ne lui
+//  expose pas les coûts salariaux ou les informations privées des
+//  collègues. » La réponse est une LISTE BLANCHE de champs de la Mappe : rien
+//  n'y entre qui n'a pas été choisi ici.
+// ------------------------------------------------------------
+function schichtAntwort(person, welt) {
+  const basis = { frage: FRAGE.WAS_FEHLT, person: person.name };
+  let mappe = welt && welt.mappe ? welt.mappe : null;
+  if (!mappe && welt && welt.data) mappe = sakraMappe(welt.data, person.name, welt.mappeQuellen || {});
+  if (!mappe || mappe.gemessen === false || !Array.isArray(mappe.schichten)) {
+    return { ...basis, gemessen: false, grund: "plan_ungelesen", schichten: null, gesten: [] };
+  }
+  const schichten = mappe.schichten.map((s) => {
+    const e = s.einsatz;
+    const ort = { weekTag: e.weekTag, block: e.block, tag: e.tag };
+    const punkte = [];
+    for (const k of ((s.kopf && s.kopf.gelesen === true && s.kopf.punkte) || [])) {
+      if (txt(k.text)) punkte.push({ art: "offen", text: k.text });
+    }
+    const ew = s.einweisung && s.einweisung.gemessen && s.einweisung.einweisung;
+    // L'Einweisung se signe dans la Mappe elle-même : aucun autre écran à
+    // ouvrir, donc aucun geste inventé — le point se DIT.
+    if (ew && ew.pflicht && ew.offen) punkte.push({ art: "einweisung" });
+    for (const dok of ((s.dokumente && s.dokumente.gemessen && s.dokumente.liste) || [])) {
+      if ((dok.fuerMich || []).length && dok.offen > 0) {
+        punkte.push({ art: "unterschrift", wort: dok.wort || "Dokument", ziel: { dokument: dok.id } });
+      }
+    }
+    const nw = s.nachweis && s.nachweis.gemessen ? s.nachweis : null;
+    if (nw && nw.pflichtig && !(nw.zustand && LN_AKZEPTIERT_ST.includes(nw.zustand))) {
+      punkte.push({ art: "nachweis", ziel: { tab: "antr", teil: "ln", ...ort } });
+    }
+    const mat = s.material && s.material.gemessen ? s.material : null;
+    if (mat && Array.isArray(mat.posten) && mat.posten.length) {
+      punkte.push({ art: "material", posten: mat.posten.map((x) => x.name), ziel: { tab: "material" } });
+    }
+    for (const k of ((s.kontakte && s.kontakte.gemessen && s.kontakte.liste) || [])) {
+      if (txt(k.telefon)) punkte.push({ art: "kontakt", name: txt(k.name), label: txt(k.label), telefon: txt(k.telefon) });
+    }
+    const stumm = stummeAbschnitte(s).filter((a) => ["einweisung", "nachweis", "dokumente", "material", "kontakte"].includes(a));
+    return {
+      einsatz: { baustelle: txt(e.baustelle), uhrzeit: txt(e.uhrzeit), funktion: txt(e.funktion), ...ort },
+      punkte, stumm, kopfGelesen: !!(s.kopf && s.kopf.gelesen === true),
+      gesten: punkte.filter((x) => x.ziel).map((x) => ({
+        id: `zu_${x.art}`, art: "navigation", ziel: x.ziel,
+        label: { unterschrift: "Zum Dokument", nachweis: "Zum Leistungsnachweis",
+          material: "Zu meinem Material" }[x.art],
+      })),
+    };
+  });
+  return { ...basis, gemessen: true, schichten, gesten: [] };
+}
+
+// ------------------------------------------------------------
+//  ⑦ LE REGISTRE — une entrée par question : ses paramètres, son droit, sa
+//  fonction qui répond. Un banc lit ce registre ; l'écran aussi.
+// ------------------------------------------------------------
+export const FRAGEN = Object.freeze({
+  [FRAGE.WER_KANN]: Object.freeze({
+    id: FRAGE.WER_KANN,
+    beispiel: "Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?",
+    parameter: ["datum", "uhrzeit", "ort", "funktion"],
+    pflicht: ["datum", "jahr", "uhrzeit", "funktion"],
+    quelle: "planungsAssistent.kandidatenBefund",
+    darf: darfPlanen,
+  }),
+  [FRAGE.LN_VORBEREITEN]: Object.freeze({
+    id: FRAGE.LN_VORBEREITEN,
+    beispiel: "Bereite den LN der KW 40 für Musterbahn vor",
+    parameter: ["kw", "kunde", "baustelle", "jahr"],
+    pflicht: ["kw", "baustelle", "jahr"],
+    quelle: "ln/dossier.lnWarteschlange",
+    darf: darfLn,
+  }),
+  [FRAGE.WAS_FEHLT]: Object.freeze({
+    id: FRAGE.WAS_FEHLT,
+    beispiel: "Was fehlt für meine Schicht?",
+    parameter: [],
+    pflicht: [],
+    quelle: "sakra-mappe.sakraMappe",
+    darf: darfSchicht,
+  }),
+});
+
+/**
+ *  LA QUESTION POSÉE, DU TEXTE À LA RÉPONSE CALCULÉE.
+ *
+ *  @param text     la question telle que tapée.
+ *  @param kontext  `{ drole, person: { name, maId }, sprache }` — le profil.
+ *  @param welt     les sources que l'hôte TIENT DÉJÀ : `data` (plan), `ctxFuer`
+ *                  (le contexte du Planungsassistent pour un jour),
+ *                  `verfuegbarGelesen`, `ersatzKette`, `lnState`, `kunden`,
+ *                  `zeitbefunde`, `dossiers`, `mappe` ou `mappeQuellen`.
+ *  @returns `{ erkannt, frage, spracheDerFrage, parameter, fehlend,
+ *             praezisierung, refus, antwort }` — un seul de `refus`,
+ *             `praezisierung` et `antwort` est posé.
+ *
+ *  L'ORDRE EST UNE GARDE : le droit est jugé AVANT de lire une seule source.
+ *  Un profil sans droit ne reçoit même pas la précision demandée, qui
+ *  trahirait que la question aurait eu une réponse.
+ */
+export function frageStellen(text, kontext = null, welt = null) {
+  const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
+    fehlend: [], praezisierung: null, refus: null, antwort: null };
+  if (!txt(text)) return { ...leer, refus: REFUS.leer };
+  const erk = frageErkennen(text);
+  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt };
+  const def = FRAGEN[erk.id];
+  const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache };
+  const recht = def.darf(kontext);
+  if (recht) return { ...kopf, refus: recht };
+  if (erk.id === FRAGE.WAS_FEHLT) {
+    return { ...kopf, parameter: {}, antwort: schichtAntwort(personVon(kontext), welt) };
+  }
+  const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
+  if (p.fehlend.length) {
+    return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend) };
+  }
+  const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
+  return { ...kopf, parameter: p.werte, antwort };
+}
+
+/** L'identifiant stable d'une question posée — pour la trace d'un geste. */
+export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
+  ? [ergebnis.frage, ...Object.values(ergebnis.parameter || {}).map((v) => slug(txt(v)) || "-")].join(":")
+  : null);
