@@ -4,7 +4,7 @@
 Fenêtre de Wilfrid ouverte le 30.09 sur `docs/KONZEPT-DATENCENTER-2026-09-30.md` (clause 267 : le Datencenter source unique de tous les documents, les autres Abteilungen pointent leur Zeiger). Elle a écrit la version 3 du concept adaptée à l'app, puis, sur l'ordre « ok execute », la phase K0 dans un arbre séparé (`C:\Users\wilfr\AppData\Local\Temp\josan-dc-k0`). Elle ne pousse pas ; elle remet des shas.
 
 ## Branches et shas
-- `konzept-datencenter-v3` (poussée) : 5847c049 (la v2 conservée telle quelle), 6900ba72 (la v3). Fusionnée dans v2-socle : db03613a.
+- `konzept-datencenter-v3` : 5847c049 (la v2 conservée telle quelle), 6900ba72 (la v3). Fusionnée dans v2-socle : db03613a ; la branche elle-même a été supprimée par la fenêtre après la fusion (ses deux commits sont dans v2-socle).
 - `datencenter-k0` (poussée) : 19a16ac0 (K0), d8c7ef0b (banc `interaktion.repository-methodes` gardé par repository : 27 s → 0,9 s). Fusionnée dans v2-socle : c230a8ab. Son arbre Temp est propre (rien en cours).
 
 ## Travail fait
