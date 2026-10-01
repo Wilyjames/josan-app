@@ -110,7 +110,8 @@ describe("UNITÉ · le statut se lit, il ne se pose pas", () => {
 
   it("les dix gestes ont leur libellé au Verlauf (k1676)", () => {
     for (const k of ["erfasst", "bewertet", "sofortmassnahme", "ursache", "massnahme",
-      "korrektur_gemeldet", "wirksam", "nicht_wirksam", "geschlossen", "wiedereroeffnet"]) {
+      "korrektur_gemeldet", "wirksam", "nicht_wirksam", "geschlossen", "wiedereroeffnet",
+      "massnahme_zurueckgezogen"]) {
       expect(AKTION_LABEL["nichtkonformitaet_" + k], k).toBeTruthy();
     }
     expect(AKTION_LABEL.nichtkonformitaet_korrektur_gemeldet).toBe("Korrektur gemeldet");
@@ -151,6 +152,37 @@ describe("CHAÎNE · la saisie, d'où qu'elle vienne", () => {
     expect((await erfassen({ titel: "  " })).refus.code).toBe("ohne_titel");
     expect((await erfassen({ ziel: null })).refus.code).toBe("ohne_ziel");
     expect(await sGet(NK_KEY, null), "aucune écriture sur un refus").toBeNull();
+  });
+
+  it("LE SECOND APPUI N'OUVRE PAS UN SECOND DOSSIER, et le refus nomme celui qui existe", async () => {
+    // Mesuré par le balayage le 01.10 (D1) : entre la relecture du registre et
+    // l'écriture, rien ne refusait. Deux dossiers pour un seul manquement
+    // fausseraient le compte des non-conformités ouvertes, que la DB lira.
+    const a = await erfassen();
+    const b = await erfassen();
+    expect(b.refus.code).toBe("schon_erfasst");
+    expect(b.refus.id, "le refus dit QUEL dossier existe déjà").toBe(a.nichtkonformitaet.id);
+    expect((await sGet(NK_KEY, [])).length, "rien n'a été écrit au second appui").toBe(1);
+  });
+
+  it("ce qui fait « le même fait » est étroit : l'origine, sa référence, l'objet et le titre", async () => {
+    await erfassen();
+    expect((await erfassen({ titel: "Ein anderer Mangel" })).art, "autre titre").toBe("erfasst");
+    expect((await erfassen({ herkunftRef: "KON-2" })).art, "autre Kontrollbogen").toBe("erfasst");
+    expect((await erfassen({ herkunft: "ereignis" })).art, "autre origine").toBe("erfasst");
+    expect((await erfassen({ ziel: { art: "akte", id: "AKTE-2026-0099" } })).art, "autre objet").toBe("erfasst");
+    expect((await sGet(NK_KEY, [])).length).toBe(5);
+  });
+
+  it("UNE RÉCIDIVE APRÈS CLÔTURE EST UN FAIT NEUF : elle s'ouvre", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id });
+    await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto" });
+    await REG.schliessen({ id: n.id, jetzt: T(5) });
+    const encore = await erfassen();
+    expect(encore.art, "le dossier clos ne bloque plus : le même manquement revenu est un fait neuf").toBe("erfasst");
+    expect((await sGet(NK_KEY, [])).length).toBe(2);
   });
 
   it("deux saisies dans la même milliseconde ont deux identifiants : le rang tranche, pas l'horloge", async () => {
@@ -249,6 +281,53 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
     sitzung("Theo Muster", "teamleiter");
     const r = await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto", jetzt: T(4) });
     expect(r.nichtkonformitaet.wirksamkeit.selbstgeprueft).toBe(false);
+  });
+
+  it("UNE MESURE SE RETIRE, avec son motif, sans rien effacer (balayage, R1)", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({
+      id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10", jetzt: T(2),
+    });
+    expect((await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: m.massnahme.id, grund: " " })).refus.code)
+      .toBe("ohne_ruecknahmegrund");
+    const r = await REG.massnahmeZurueckziehen({
+      id: n.id, massnahmeId: m.massnahme.id, grund: "Falsche Maßnahme erfasst", jetzt: T(3),
+    });
+    expect(r.art).toBe("massnahme_zurueckgezogen");
+    // RIEN N'EST EFFACÉ : la mesure reste, avec sa date, son auteur, son
+    // responsable, et sa marque de retrait.
+    const garde = r.nichtkonformitaet.massnahmen[0];
+    expect(garde).toMatchObject({
+      text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10",
+      zurueckgezogenGrund: "Falsche Maßnahme erfasst", zurueckgezogenVon: "Gerda Muster",
+    });
+    expect(garde.zurueckgezogenAm).toBe(T(3));
+    // ET LE DOSSIER RETOMBE : la seule mesure retirée, il n'y a plus de mesure.
+    expect(r.nichtkonformitaet.status).toBe("erfasst");
+    expect(r.nichtkonformitaet.fehlendeSchritte).toContain("massnahmen");
+    expect((await log("nichtkonformitaet_massnahme_zurueckgezogen"))[0].grund).toBe("Falsche Maßnahme erfasst");
+    expect((await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: m.massnahme.id, grund: "nochmal" })).refus.code)
+      .toBe("schon_zurueckgezogen");
+  });
+
+  it("une mesure retirée ne compte plus comme correction déclarée, et la clôture redevient impossible", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
+    await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto", jetzt: T(4) });
+    const r = await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: m.massnahme.id, grund: "Doppelt erfasst", jetzt: T(5) });
+    // L'EFFICACITÉ DÉJÀ VÉRIFIÉE RESTE UN FAIT DATÉ : elle ne part pas avec la mesure.
+    expect(r.nichtkonformitaet.wirksamkeit).toMatchObject({ wirksam: true, am: T(4) });
+    // Mais plus aucune correction n'est déclarée, et l'Audit-Probe le voit.
+    expect(nkFuerProbe([r.nichtkonformitaet], { ziel: ZIEL })[0].korrekturGemeldet).toBe(false);
+    expect((await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id })).refus.code).toBe("schon_zurueckgezogen");
+    expect((await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto" })).refus.code).toBe("ohne_massnahme");
+  });
+
+  it("une mesure qui n'existe pas ne se retire pas", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    expect((await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: "NK-rien-M01", grund: "x" })).refus.code)
+      .toBe("massnahme_unbekannt");
   });
 
   it("un dossier fermé se rouvre, avec son motif, et jamais sans", async () => {

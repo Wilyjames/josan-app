@@ -314,6 +314,7 @@ export const AKTION_LABEL = {
   nichtkonformitaet_sofortmassnahme: "Sofortmaßnahme festgehalten",
   nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
   nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
+  nichtkonformitaet_massnahme_zurueckgezogen: "Maßnahme zurückgezogen",
   nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
