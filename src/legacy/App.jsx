@@ -3838,9 +3838,9 @@ function Dispo(props){
   // La largeur de l écran, lue par la requête média et suivie quand elle
   // change (rotation, fenêtre redimensionnée). Sans `matchMedia` (un banc),
   // l écran n est pas dit étroit : la barre garde ses trois entrées.
-  const[mobbarSchmal,setMobbarSchmal]=useState(()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:339px)").matches);
+  const[mobbarSchmal,setMobbarSchmal]=useState(()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:430px)").matches);
   useEffect(()=>{if(typeof window==="undefined"||typeof window.matchMedia!=="function")return undefined;
-    const mq=window.matchMedia("(max-width:339px)");const auf=()=>setMobbarSchmal(mq.matches);
+    const mq=window.matchMedia("(max-width:430px)");const auf=()=>setMobbarSchmal(mq.matches);
     mq.addEventListener("change",auf);return()=>mq.removeEventListener("change",auf);},[]);
   /** ⑤ La barre du téléphone : quatre entrées choisies par l'usage, plus
    *  « Mehr » qui ouvre le tiroir complet. La vue ouverte en fait toujours
@@ -3854,7 +3854,11 @@ function Dispo(props){
     // la règle d usage de mobbarAnsichten, et jamais par une liste écrite ici.
     // Corrigé le même jour par la mesure de la fenêtre 4 : à 320 px trois cases
     // plus « Mehr » font 76 px utiles, et aucun cran de la charte ne fait tenir
-    // 93 px. Sous 340 px la barre passe donc à DEUX entrées plus « Mehr »
+    // 93 px. Et à 375 px, mesuré au navigateur par les rectangles du nœud
+    // texte : le bouton fait 93,8 px mais porte 4 px de rembourrage, il reste
+    // 89,8 px pour un mot de 93,1 px, coupé en 85,8 + 7,3. Quatre cases ne
+    // tiennent qu à partir de 389 px. Jusqu à 430 px, donc sur tout le
+    // téléphone, la barre porte DEUX entrées plus « Mehr »
     // (103 px utiles), et aucune taille ne change.
     anzahl:mobbarSchmal?2:3}),
     [NAVS,nutzung,view,mobbarSchmal]);

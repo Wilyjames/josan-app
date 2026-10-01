@@ -180,10 +180,10 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
     expect(APP).toMatch(/<nav className="mobbar no-print" data-anker="mobbar"/);
     expect(APP).toMatch(/data-anker="mobbar-mehr"/);
     // 01.10.2026 · décision « Q-barre mobile » : trois entrées plus « Mehr »,
-    // deux sous 340 px. Le nombre vient de la largeur LUE, jamais d une liste.
+    // deux jusqu à 430 px. Le nombre vient de la largeur LUE, jamais d une liste.
     expect(APP).toMatch(/MOBBAR=useMemo\(\(\)=>mobbarAnsichten\(NAVS,nutzung,\{aktuell:view,/);
     expect(APP).toMatch(/anzahl:mobbarSchmal\?2:3\}\)/);
-    expect(APP).toMatch(/matchMedia\("\(max-width:339px\)"\)/);
+    expect(APP).toMatch(/matchMedia\("\(max-width:430px\)"\)/);
   });
 
   it("`go()` porte l'ancre, et il l'amène SANS animation (la digue du 23.09)", () => {
