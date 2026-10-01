@@ -1232,6 +1232,14 @@ export const SCHREIB_BEREICHE = {
   //  changer l'état à la main restent l'affaire de « dateien ». La
   //  Geschäftsführung peut en retirer un profil comme de tout autre.
   "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
+  //  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE D'UN MODÈLE. Wilfrid, le
+  //  30.09 au soir : « teamleiter , geschaftführen , administrateur ». Sans
+  //  elle, un Kontrollbogen se prépare, s'imprime et se télécharge, mais ne
+  //  part pas officiellement et ne se signe pas dans l'app (lib/kontrolle.js,
+  //  `offiziellerExportPruefen`). La porte est `qmFreigabeRepository`
+  //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
+  //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },

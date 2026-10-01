@@ -142,6 +142,8 @@ export default function BerichtLeser({
   const [fehler, setFehler] = useState("");
   const [zielAufgabe, setZielAufgabe] = useState("");
   const zieh = useRef(null);
+  // Le champ de fichier caché, que le bouton de la maison ouvre (Wortlaut 270 ②).
+  const dateiRef = useRef(null);
 
   const b = bericht;
   const absaetze = useMemo(() => berichtAbsaetze(b), [b]);
@@ -399,10 +401,25 @@ export default function BerichtLeser({
 
         {/* LE COMPLÉMENT DATÉ APRÈS DÉPÔT. Le bouton ne disparaît pas quand
             il est refusé : il DIT pourquoi (règle du 09.08). */}
+        {/* 30.09.2026 · Wortlaut 270 ② — LE CHAMP DE FICHIER EST CELUI DE LA
+            MAISON. Le champ natif (« Dateien auswählen · Keine ausgewählt »,
+            dans la langue du NAVIGATEUR et non dans celle de l'app) était le
+            seul de ce lecteur sans l'habillage de la maison (revue premium du
+            30.09). Le geste devient un bouton, comme la pièce de retour de
+            DokumentAnsicht : il se vise au clavier, il porte le refus et son
+            motif, et les fichiers choisis se lisent juste dessous, dans le
+            brouillon, chacun avec son nom. Le champ reste, caché : c'est lui
+            qui reçoit les fichiers, et il se ferme avec le bouton. */}
         <div className="field blr-neu" data-anker="bericht-leser-anlage-neu">
           <label className="lbl" htmlFor="blr-datei">{tt("Anhang nachreichen")}</label>
-          <input id="blr-datei" type="file" multiple className="inp"
+          <button type="button" className="btn-ghost blr-datei-knopf"
             data-anker="bericht-leser-anlage-waehlen"
+            disabled={nachreichGesperrt || laedt}
+            title={nachreichGesperrt ? nachreichGrund() : (laedt ? tt("Anhang wird hochgeladen …") : "")}
+            onClick={() => dateiRef.current && dateiRef.current.click()}>
+            📎 {tt("Dateien wählen")}
+          </button>
+          <input ref={dateiRef} id="blr-datei" type="file" multiple className="blr-datei-in"
             disabled={nachreichGesperrt || laedt}
             title={nachreichGesperrt ? nachreichGrund() : ""}
             onChange={(e) => { waehlen(e.target.files); e.target.value = ""; }} />

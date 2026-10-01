@@ -271,6 +271,10 @@ export const AKTION_LABEL = {
   dokumentation_gesendet: "Dokumentation gesendet",
   // 12.09.2026 — le livre de bord : les seuils réglés (décision ⑥) et l'archive « mit Belegen » (décision ⑭).
   dokumentation_regeln_geaendert: "Schwellen der Dokumentation geändert",
+  // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe d'un modèle, et son retrait
+  // motivé (modules/projekte/qmFreigabe.js).
+  qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
+  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",
