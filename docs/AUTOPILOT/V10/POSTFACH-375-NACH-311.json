@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-10-01T16:15:39.615Z",
+  "joue_le": "2026-10-01T16:20:43.960Z",
   "rapport": "POSTFACH-375-NACH-311.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre lese-postfach-375",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -29,7 +29,7 @@
         },
         {
           "ok": true,
-          "phrase": "l ecran rend 7 colonne(s) de texte a 375 px"
+          "phrase": "l ecran rend 1 colonne(s) de texte a 375 px"
         },
         {
           "ok": true,
@@ -41,16 +41,16 @@
         },
         {
           "ok": true,
-          "phrase": "les quatre plus hautes colonnes : [{\"largeur\":216,\"rangee\":329,\"partPourCent\":66,\"lignes\":4,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"PDF oder Foto des Leistungsn\"},{\"largeur\":329,\"rangee\":329,\"partPourCent\":100,\"lignes\":4,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"Nachweis der Funktion Schwar\"},{\"largeur\":329,\"rangee\":329,\"partPourCent\":100,\"lignes\":4,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"Nachweis der Funktion Schwar\"},{\"largeur\":193,\"rangee\":329,\"partPourCent\":59,\"lignes\":3,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"Bahnhofstraße 1, 60329 Frank\"}]"
+          "phrase": "les quatre plus hautes colonnes : [{\"largeur\":216,\"rangee\":329,\"partPourCent\":66,\"lignes\":4,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"PDF oder Foto des Leistungsn\"}]"
         },
         {
           "ok": true,
-          "phrase": "capture masquee rangee dans docs/AUTOPILOT/REDESIGN-311/baustellen-postfach/apres/"
+          "phrase": "capture rangee (sol de campagne, personnes fabriquees : sans masque, decision de la fenetre 1)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "KhYyBfGT",
+          "serviert": null,
           "seite": "KhYyBfGT",
           "nachgeladen": 0
         },
@@ -63,7 +63,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 9380,
+          "seit_navigation_ms": 15231,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -87,7 +87,7 @@
         },
         "postfach_masques": 0,
         "postfach_375": {
-          "nbColonnes": 7,
+          "nbColonnes": 1,
           "serres": [],
           "pires": [
             {
@@ -97,39 +97,11 @@
               "lignes": 4,
               "minWidth": "min(100%, 147.621px)",
               "debut": "PDF oder Foto des Leistungsn"
-            },
-            {
-              "largeur": 329,
-              "rangee": 329,
-              "partPourCent": 100,
-              "lignes": 4,
-              "minWidth": "min(100%, 147.621px)",
-              "debut": "Nachweis der Funktion Schwar"
-            },
-            {
-              "largeur": 329,
-              "rangee": 329,
-              "partPourCent": 100,
-              "lignes": 4,
-              "minWidth": "min(100%, 147.621px)",
-              "debut": "Nachweis der Funktion Schwar"
-            },
-            {
-              "largeur": 193,
-              "rangee": 329,
-              "partPourCent": 59,
-              "lignes": 3,
-              "minWidth": "min(100%, 147.621px)",
-              "debut": "Bahnhofstraße 1, 60329 Frank"
             }
           ],
           "pageDeborde": false,
           "scrollW": 375,
           "innerW": 375
-        },
-        "schreibungen_vor_schliessen": {
-          "sekunden": 3,
-          "noch_in_flug": 0
         }
       },
       "console_erreurs": [],
@@ -145,7 +117,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1.1,
+    "sekunden": 4.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,

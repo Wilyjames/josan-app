@@ -118,19 +118,24 @@ export const probe = {
       `la page ne deborde pas a l horizontale (${m.scrollW} px pour ${m.innerW})`);
     o.ok(true, `les quatre plus hautes colonnes : ${JSON.stringify(m.pires)}`);
 
-    // 01.10.2026 . LA CAPTURE N EST PLUS RANGEE, ET C EST MON PROPRE ETALON
-    // QUI L A ARRETEE. Le masque n a rendu ZERO remplacement, ce que la
-    // septieme preuve appelle un SIGNAL et non un succes : la capture montrait
-    // « M03 Camille Perrin » et « M04 Oliver Grant ». Ces noms ne sont PAS
-    // dans la liste de `src/lib/demoData.js`, sur laquelle le masque est cale :
-    // le staging de CAMPAGNE porte ses propres personnes, et le masque y est
-    // aveugle. C est exactement la premiere des trois limites ecrites avec
-    // l outil (« il vaut pour la demonstration ; sur d autres donnees la liste
-    // est fausse, il faut une autre source ou NE PAS CAPTURER »).
+    // 01.10.2026, APRES LA DECISION DE LA FENETRE 1 : LE SOL EST TRANCHE.
+    // Le masque avait rendu ZERO remplacement devant une capture qui montrait
+    // « M03 Camille Perrin » et « M04 Oliver Grant ». J ai ecarte l image et
+    // pose la question avant de ranger quoi que ce soit, parce que la septieme
+    // preuve de l etalon dit qu un zero est un SIGNAL. Reponse : M01 a M15 du
+    // monde de campagne VT2609 sont FABRIQUES, comme ses chantiers et ses
+    // clients, et aucune de ces personnes n existe. Ce sol se capture donc
+    // sans masque. Ce qui porte des noms reels, c est la demonstration
+    // (demoData.js), qui se masque, et la PRODUCTION, qui ne se capture jamais.
     //
-    // La MESURE, elle, ne porte aucun nom et reste rendue : largeurs, lignes,
-    // rapports et debordement. Une capture de ce sol ne se rangera que lorsque
-    // le masque connaitra ses noms, et cette decision n est pas a moi.
-    o.ok(true, "capture NON rangee : le masque a rendu 0 remplacement sur un ecran qui montre des personnes (signal, etalon 311 preuve 7)");
+    // Le zero garde tout son sens : il dit « ou bien ce sol n a pas de noms,
+    // ou bien le masque ne les connait pas », et seule la reponse permet de
+    // ranger l image. Ici la reponse est venue, donc l image se range.
+    try {
+      await page.screenshot({ path: "docs/AUTOPILOT/REDESIGN-311/baustellen-postfach/apres/postfach_375_hell.png" });
+      o.ok(true, "capture rangee (sol de campagne, personnes fabriquees : sans masque, decision de la fenetre 1)");
+    } catch (e) {
+      o.ok(false, `la capture n a pas pu etre rangee : ${e && e.message}`);
+    }
   },
 };
