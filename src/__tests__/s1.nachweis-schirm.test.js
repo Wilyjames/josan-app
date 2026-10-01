@@ -448,10 +448,18 @@ describe("⑧ l'explication de chaque champ : « Wozu » et « Landet auf »", (
     expect(saisie).toMatch(/data-anker="kasten-auftrag\.anr"[\s\S]*?value="A-999"/);
   });
 
-  it("la Personalnummer est en LECTURE, jamais en saisie", () => {
+  it("la Personalnummer est en LECTURE, jamais en saisie, et seulement sur une Vorlage qui la porte (Wortlaut 313)", () => {
     // Elle vit dans le profil : l'écrire ici en ferait une seconde vérité.
-    expect(html).toContain('data-anker="nw-erkl-personalnummer"');
-    expect(html).not.toMatch(/<input[^>]*aria-label="[^"]*Personalnummer/);
+    // 01.10.2026 · Wortlaut 313 : le gabarit InfraGO n a pas de colonne
+    // Personalnummer (lnwVordruck.js), l écran ne la montre donc pas sur
+    // un chantier InfraGO ; sur FWD et FSG elle se lit, jamais ne se saisit.
+    expect(html).not.toContain('data-anker="nw-erkl-personalnummer"');
+    expect(html).not.toMatch(/Personalnummer/);
+    const fwd = rendre({ nachweis: { ...NACHWEIS, kunde: "FWD GmbH", vorlage: VORLAGE.FWD } });
+    expect(fwd).toContain('data-anker="nw-erkl-personalnummer"');
+    expect(fwd).toContain("LNW · Personalnummer");
+    expect(fwd).not.toMatch(/FWD\/FSG/);
+    expect(fwd).not.toMatch(/<input[^>]*aria-label="[^"]*Personalnummer/);
   });
   it("un champ non rempli dit « zu ergänzen », il ne montre pas un tiret muet", () => {
     const h = rendre({ nachweis: { ...NACHWEIS, kopf: { anr: "A746331" } } });

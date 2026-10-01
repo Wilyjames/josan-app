@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-01 16:00.
+Compile le 2026-10-01 17:17.
 
 ## Le compte
 
-298 entrees marquees dans le Wortlaut, dont 5 aux numeros
+300 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 284 portent au moins une preuve (citation au code
+autres, 286 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 9 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -309,7 +309,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 280 | LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 281 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 285 | LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
-| 286 | LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR | — | 15 | REPRISE-ET-FENETRES-2026-10-01 |
+| 286 | LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR | — | 16 | REPRISE-ET-FENETRES-2026-10-01 |
 | 287 | LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
 | 288 | IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |
 | 289 | LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON | — | 1 | — |
@@ -334,5 +334,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 308 | CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA | — | 3 | — |
 | 309 | LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR | — | 1 | REPRISE-ET-FENETRES-2026-10-01 |
 | 310 | LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG | — | 0 | — |
-| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | — | 3 | — |
+| 311 | TOUT CE QUI EST NÉ DEPUIS LUNDI 28.09 EST REDESSINÉ, D'URGENCE, À | — | 6 | — |
 | 312 | SEUL CELUI QUI A REÇU OU SIGNÉ LE DOCUMENT LE REND AU MANAGER. La | — | 3 | REPRISE-ET-FENETRES-2026-10-01 |
+| 313 | CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN | — | 4 | REPRISE-ET-FENETRES-2026-10-01 |
+| 314 | LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME | — | 0 | REPRISE-ET-FENETRES-2026-10-01 |

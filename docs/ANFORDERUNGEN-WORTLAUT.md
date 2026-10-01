@@ -6857,3 +6857,48 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Nachweis disait FWD/FSG sur un chantier InfraGO. Toute explication, tout
    libellé, toute colonne de l'écran et du PDF se vérifie désormais contre
    CES trois documents, repère par repère, et jamais contre un souvenir.]
+
+« Tu dois tt faire...ce qui reste a faire..ce que tu as deja commencer et ce que tu n a pas encore commencer...u partagwra et u vas überwachen le travail a ttes les autres fenetres »
+
+[→ (315) LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE
+   PARTAGEANT ET EN SURVEILLANT TOUTES LES FENÊTRES. Le point de 17h15 a
+   listé ce qui reste ; aucun de ces points n'attend plus un ordre : la
+   fenêtre 1 les répartit entre les fenêtres 2 à 6 et des agents, suit
+   chaque rendu, fusionne, met en ligne, et reprend elle-même ce qu'une
+   fenêtre hors ligne laisse. Concrètement, dans l'ordre : la bascule en
+   cours ; le rejeu des recettes et des sondes pour la Seiten-Abdeckung
+   (clause 310) ; les écrans du redesign non encore pris (sa propre part et
+   celle de la fenêtre 3) confiés à des agents ; les dix-huit sources des
+   pastilles du menu (clause 305) ; l'écran du registre des écarts (mission
+   de la fenêtre 5) ; le mode hors ligne du Leistungsnachweis, les paliers
+   K2 et K3 du Datencenter, le câblage des Konditionen datées, le bouton
+   Nachweis-Paket, l'assistant de planification simplifié dans son
+   redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
+   attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
+   tâche suivante sans délai (clause 303).]
+
+« Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
+
+[→ (316) LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+   LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est
+   facultatif, pas même ce que la fenêtre 1 avait rangé sous « non
+   commencé » : le mode hors ligne du Leistungsnachweis, les paliers K2 et
+   K3 du Datencenter, le câblage des Konditionen datées dans la paie, le
+   bouton Nachweis-Paket et l'assistant de planification simplifié
+   reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
+   dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
+   attendre la bascule, les suit et les fusionne (clause 315).]
+
+« Tranche pour tt les question de ttes les fenetres »
+
+[→ (317) LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+   La clause 301 le disait pour les questions ouvertes ; celle-ci retire la
+   réserve que la fenêtre 1 gardait pour le droit et la conception : elle
+   tranche aussi celles-là, selon sa proposition, en l'écrivant dans
+   `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
+   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   questions qui lui étaient encore posées sont tranchées à l'instant : la
+   capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
+   pas réécrite, la règle du masque suffit pour la suite ; la phrase des
+   936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
+   garde de la clause 249.]
