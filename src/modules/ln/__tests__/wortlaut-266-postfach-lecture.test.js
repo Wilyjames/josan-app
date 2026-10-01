@@ -16,12 +16,13 @@ import {
   NICHT_GEMESSEN, ACHSE_TAG, ACHSE_WOCHE, ACHSE_MONAT, ACHSE_JAHR,
   HERKUNFT_DOKUMENT, HERKUNFT_KLASSISCH, TRAEGER_PAPIER, TRAEGER_DIGITAL,
   TRAEGER_GEMISCHT, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KLASSISCH,
+  KONTROLLE_KORREKTUR,
   AKTION, ERWARTUNG_STAND,
 } from "../postfach.js";
 import { ausKlassisch, kaestenAusWochen, klassischLesung } from "../postfachAdapter.js";
 import { LNW_VORLAGE_ID } from "../../../lib/lnwVordruck.js";
 import { LNW_FWD, LNW_INFRAGO } from "../../../lib/kunden.js";
-import { D_ANGENOMMEN, D_ZUORDNUNG, D_FREIGABE, Z_GESENDET } from "../../../lib/dokument/objekt.js";
+import { D_ANGENOMMEN, D_ZUORDNUNG, D_KORREKTUR, D_FREIGABE, Z_GESENDET } from "../../../lib/dokument/objekt.js";
 
 // ------------------------------------------------------------
 //  LES MONDES INVENTÉS.
@@ -481,6 +482,80 @@ describe("Wortlaut 266 · les décisions du manager vivent SUR la version", () =
     expect(b.anrAufDemBlatt).toBe("A-104");
     expect(b.anr).toBe("A-108");
     expect(b.anrAbweichung).toBe(true);
+  });
+
+  it("DEUX DÉCISIONS DANS LA MÊME MILLISECONDE : le journal tranche, le réexamen ne se perd pas", () => {
+    // `am` ne descend pas sous la milliseconde. Deux gestes qu'aucune main
+    // humaine ne sépare — un script, une file qui rejoue, un banc sous charge —
+    // portent VRAIMENT la même date. Une comparaison de dates les déclare
+    // simultanées, et le réexamen disparaissait sans bruit (mesuré le
+    // 01.10.2026 : le banc de chaîne passait seul et tombait à quatre).
+    const MEME = "2026-09-30T13:00:00.000Z";
+    const akz = dok({
+      id: "dok-ms", wurzel: "dok-ms", zustand: "unterschrieben", baustelle: KASTEN_B.key,
+      unterschriften: [unterschrift("sakra", "Muster Sakra", "2026-09-30T10:00:00.000Z")],
+      entscheidungen: [
+        { art: D_ANGENOMMEN, am: MEME, von: "Muster Manager", version: 1,
+          beweise: ["unterschrift:sakra"] },
+        // POSÉE APRÈS, au journal, à la même milliseconde.
+        { art: D_ZUORDNUNG, am: MEME, von: "Muster Manager", version: 1,
+          grund: "falsche Baustelle", vorher: { baustelle: KASTEN_A.key },
+          nachher: { baustelle: KASTEN_B.key } },
+      ],
+    });
+    const d = postfachLesen({ dokumente: [akz], klassisch: {},
+      kaesten: [KASTEN_A, KASTEN_B] }).dossiers[0];
+    expect(d.kontrolle.stand).toBe(KONTROLLE_ANGENOMMEN);
+    expect(d.neuPruefen).toMatchObject({ grund: "zuordnung_nach_annahme" });
+    expect(d.aktion.code).toBe(AKTION.ABGLEICH_PRUEFEN);
+  });
+
+  it("l'ORDRE INVERSE à la même milliseconde ne rouvre RIEN : le rangement précède l'acceptation", () => {
+    // Le symétrique, et il compte autant : si la Zuordnung est posée AVANT
+    // l'acceptation, le manager a accepté en connaissant le rangement. Rien
+    // n'est à réexaminer, et le journal doit le dire aussi nettement.
+    const MEME = "2026-09-30T13:00:00.000Z";
+    const akz = dok({
+      id: "dok-ms2", wurzel: "dok-ms2", zustand: "unterschrieben", baustelle: KASTEN_B.key,
+      unterschriften: [unterschrift("sakra", "Muster Sakra", "2026-09-30T10:00:00.000Z")],
+      entscheidungen: [
+        { art: D_ZUORDNUNG, am: MEME, von: "Muster Manager", version: 1,
+          grund: "falsche Baustelle", vorher: { baustelle: KASTEN_A.key },
+          nachher: { baustelle: KASTEN_B.key } },
+        { art: D_ANGENOMMEN, am: MEME, von: "Muster Manager", version: 1,
+          beweise: ["unterschrift:sakra"] },
+      ],
+    });
+    const d = postfachLesen({ dokumente: [akz], klassisch: {},
+      kaesten: [KASTEN_A, KASTEN_B] }).dossiers[0];
+    expect(d.kontrolle.stand).toBe(KONTROLLE_ANGENOMMEN);
+    expect(d.neuPruefen).toBe(null);
+  });
+
+  it("une correction demandée dans la MÊME milliseconde qu'une acceptation rouvre le dossier", () => {
+    // La règle du concept : « la plus récente des deux décisions fait foi ».
+    // À égalité d'horloge, c'est le rang au journal, pas l'ordre des mots dans
+    // le code, qui dit laquelle est la plus récente.
+    const MEME = "2026-09-30T13:00:00.000Z";
+    const base = {
+      id: "dok-ms3", wurzel: "dok-ms3", zustand: "unterschrieben", baustelle: KASTEN_A.key,
+      unterschriften: [unterschrift("sakra", "Muster Sakra", "2026-09-30T10:00:00.000Z")],
+    };
+    const annahme = { art: D_ANGENOMMEN, am: MEME, von: "Muster Manager", version: 1,
+      beweise: ["unterschrift:sakra"] };
+    const korrektur = { art: D_KORREKTUR, am: MEME, von: "Muster Manager", version: 1,
+      grund: "Es fehlt die Unterschrift: auftraggeber" };
+
+    const nachKorrektur = postfachLesen({
+      dokumente: [dok({ ...base, entscheidungen: [annahme, korrektur] })],
+      klassisch: {}, kaesten: [KASTEN_A] }).dossiers[0];
+    expect(nachKorrektur.kontrolle.stand).toBe(KONTROLLE_KORREKTUR);
+
+    const nachAnnahme = postfachLesen({
+      dokumente: [dok({ ...base, id: "dok-ms4", wurzel: "dok-ms4",
+        entscheidungen: [korrektur, annahme] })],
+      klassisch: {}, kaesten: [KASTEN_A] }).dossiers[0];
+    expect(nachAnnahme.kontrolle.stand).toBe(KONTROLLE_ANGENOMMEN);
   });
 });
 

@@ -284,10 +284,39 @@ export const AKTION_TABELLE = Object.freeze({
 // ------------------------------------------------------------
 //  UN DOSSIER, À PARTIR D'UNE CHAÎNE DE VERSIONS DU MONDE `lib/dokument`.
 // ------------------------------------------------------------
+/**
+ *  DEUX DÉCISIONS DANS LA MÊME MILLISECONDE, ET LE JOURNAL QUI LES SÉPARE.
+ *
+ *  `am` est un `toISOString()` : sa résolution est la milliseconde. Deux
+ *  gestes qui s'enchaînent sans attente humaine — une acceptation puis une
+ *  réaffectation par un script, un banc, une file qui rejoue — tombent
+ *  réellement dans la même milliseconde, et la comparaison des dates les
+ *  déclare alors SIMULTANÉES. Un `>` strict perdait le second : l'acceptation
+ *  n'était plus « à réexaminer », et personne ne voyait passer la règle.
+ *  Mesuré le 01.10.2026, sur le banc de chaîne, sous la charge de trois autres
+ *  bancs ; seul, il passait — c'est exactement la panne qui n'arrive que chez
+ *  l'utilisateur.
+ *
+ *  LE JOURNAL DES DÉCISIONS EST AJOUTÉ EN FIN (`[...entscheidungen, eintrag]`,
+ *  ablage.js) : son ORDRE est donc la chronologie, plus fine que l'horloge.
+ *  On compare la date d'abord, et le rang dans le journal quand les dates sont
+ *  égales. Aucune date n'est inventée, et rien n'est réécrit.
+ */
+function spaeterAls(dok, e, autre) {
+  if (!e) return false;
+  if (!autre) return true;
+  const da = String(e.am);
+  const db = String(autre.am);
+  if (da !== db) return da > db;
+  const liste = dok.entscheidungen || [];
+  return liste.lastIndexOf(e) > liste.lastIndexOf(autre);
+}
+
 function letzteEntscheidung(dok, art) {
   const liste = (dok.entscheidungen || []).filter((e) => e.art === art);
   if (!liste.length) return null;
-  return liste.reduce((a, b) => (String(b.am) >= String(a.am) ? b : a));
+  // Le dernier à égalité de date est celui que le journal porte le plus loin.
+  return liste.reduce((a, b) => (spaeterAls(dok, b, a) ? b : a));
 }
 
 function kontrolleVon(dok) {
@@ -297,10 +326,11 @@ function kontrolleVon(dok) {
     return { stand: KONTROLLE_ABGELEHNT, von: null, am: null, version: dok.version, grund: null };
   }
   // La plus RÉCENTE des deux décisions fait foi : demander une correction
-  // après une acceptation rouvre le dossier, et l'inverse le referme.
+  // après une acceptation rouvre le dossier, et l'inverse le referme. À
+  // égalité de milliseconde, c'est le rang au journal qui tranche.
   const gewinner = !angenommen ? korrektur
     : !korrektur ? angenommen
-      : (String(korrektur.am) > String(angenommen.am) ? korrektur : angenommen);
+      : (spaeterAls(dok, korrektur, angenommen) ? korrektur : angenommen);
   if (!gewinner) return { stand: KONTROLLE_OFFEN, von: null, am: null, version: null, grund: null };
   return {
     stand: gewinner.art === D_ANGENOMMEN ? KONTROLLE_ANGENOMMEN : KONTROLLE_KORREKTUR,
@@ -315,11 +345,14 @@ function kontrolleVon(dok) {
  *  Zuordnung POSTÉRIEURE à l'acceptation. Rien n'est effacé. */
 function neuPruefen(dok, kontrolle) {
   if (!kontrolle || kontrolle.stand !== KONTROLLE_ANGENOMMEN || !kontrolle.am) return null;
+  // L'ACCEPTATION QUI FAIT FOI, retrouvée dans le journal : c'est elle, et non
+  // sa seule date, qui sert de borne. Une Zuordnung de la MÊME milliseconde
+  // posée après elle compte comme postérieure (voir `spaeterAls`).
+  const annahme = letzteEntscheidung(dok, D_ANGENOMMEN);
   const spaeter = (dok.entscheidungen || [])
-    .filter((e) => e.art === D_ZUORDNUNG && String(e.am) > String(kontrolle.am))
-    .sort((a, b) => String(a.am).localeCompare(String(b.am)));
+    .filter((e) => e.art === D_ZUORDNUNG && spaeterAls(dok, e, annahme));
   if (!spaeter.length) return null;
-  const letzte = spaeter[spaeter.length - 1];
+  const letzte = spaeter.reduce((a, b) => (spaeterAls(dok, b, a) ? b : a));
   return { grund: "zuordnung_nach_annahme", am: letzte.am, von: letzte.von,
     vorher: letzte.vorher, nachher: letzte.nachher };
 }
