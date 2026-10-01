@@ -3327,6 +3327,19 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   letter-spacing:.15px;text-transform:none;text-shadow:none;line-height:1.28;
   padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:break-word;
   flex:1 1 auto;min-width:0}
+/* 311 . LE PLANCHER DE LA COLONNE DE TEXTE D UN EN-TETE. La regle de base
+   .sec-t pose min-width:0, qui retire le plancher naturel de CSS : la colonne
+   peut alors descendre SOUS son contenu minimal, et un mot long se coupe en
+   son milieu (faute n°3 de l etalon) ou la phrase s ecrit a la verticale
+   (faute n°2). Le balayage des rangees flex en compte 80 apres calibrage :
+   71 titres et 9 etiquettes, tous dans un .sec-h.
+   CE N EST PAS UNE CORRECTION, C EST UNE PREVENTION, et je le dis comme tel :
+   sur les quatre largeurs mesurees au navigateur le 01.10 (320, 375, 762,
+   1430), AUCUN titre n etait ecrase, et ce plancher y est donc INERTE. Il ne
+   mord que si des boutons assez larges viennent un jour serrer le titre. La
+   valeur est celle de l etalon pour cette faute, bornee a 100 % pour qu une
+   colonne passe a SA ligne au lieu de pousser la rangee hors de l ecran. */
+.sec-h>.sec-t{min-width:min(100%,18ch)}
 .sec-h .wchip,.sec-h .conf-pill{flex:0 0 auto}
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
 [data-theme=dark] .sec-t{color:#EAF0F6}
@@ -4893,7 +4906,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .f2{grid-column:1/-1}}
 @media(max-width:640px){.uk-akt button,.uk-akt .inp{min-height:44px}}
 .uk-akt select.inp{width:auto;max-width:100%}
-.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:0}
+/* 311 . le plancher de l etiquette se pose ICI, et pas plus haut avec celui
+   du titre : cette regle vient APRES, a specificite egale, et reposait donc
+   le zero. C est le piege du Wortlaut 308, le meme jour et sur le meme
+   element. Neuf etiquettes etaient concernees, relevees par le balayage des
+   rangees flex apres son calibrage. */
+.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
 @media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}

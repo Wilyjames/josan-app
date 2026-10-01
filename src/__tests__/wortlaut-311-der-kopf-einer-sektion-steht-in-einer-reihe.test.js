@@ -184,6 +184,60 @@ describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le dis
 });
 
 // ============================================================
+//  WORTLAUT 311 ③ · LE PLANCHER DE LA COLONNE DE TEXTE DE L'EN-TÊTE.
+//
+//  POURQUOI IL ARRIVE EN DERNIER, et pas avec les deux autres. Mon balayage
+//  des rangées flex m'avait remonté quatorze colonnes au zéro écrit, dont
+//  sept rangées dans trois familles : `.fakt > .sec-t`, `.kf-item-z > .lbl`
+//  et `.drow > .sec-t`. La fenêtre 1 m'a demandé d'y poser trois planchers.
+//  EN LISANT LES SEPT SITES, AUCUN N'ÉTAIT CE QUE L'INSTRUMENT DISAIT : tous
+//  étaient des `.sec-h > .sec-t` ou des étiquettes hors de ces rangées. La
+//  cause était dans l'instrument : pour entrer dans son vocabulaire des
+//  rangées, une classe devait porter `display:flex` ET `flex-wrap:wrap` dans
+//  la MÊME règle, or `.sec-h` reçoit l'un ligne 345 et l'autre ligne 3319.
+//  `.sec-h` n'était donc pas une rangée pour lui, et il allait chercher un
+//  ancêtre quatorze lignes plus haut.
+//
+//  Les trois planchers demandés auraient fait tomber le compte de quatorze à
+//  sept sans qu'un seul pixel bouge : le faux vert parfait. Après calibrage,
+//  le compte réel était de 85, dont 71 titres et 9 étiquettes, tous dans un
+//  `.sec-h`. Deux planchers suffisent, et ils tombent à 5.
+//
+//  ET CE PLANCHER EST UNE PRÉVENTION, PAS UNE CORRECTION. Mesuré au
+//  navigateur après coup : à 375 px le titre est rendu sur 307 px et le
+//  plancher vaut 178,1 px ; à 320 px, 251,7 px contre 178,1. Un plancher
+//  au-dessous de la largeur rendue n'a pas pu agir. Il ne mordra que si des
+//  boutons assez larges viennent un jour serrer le titre, et c'est ce jour-là
+//  qu'il épargnera une phrase écrite à la verticale.
+// ============================================================
+describe("Wortlaut 311 ③ · la colonne de texte d'un en-tête a un plancher", () => {
+  it("le titre porte un plancher, à toutes les largeurs", () => {
+    for (const breite of [...TELEPHONES, ...GRANDS]) {
+      const m = gagnant([TETE, TITRE], breite);
+      expect(String(wert(m, "min-width")), `à ${breite} px`).toMatch(/18ch/);
+      expect(R.durch(m, "min-width"), `à ${breite} px`).toMatch(/\.sec-h>\.sec-t/);
+    }
+  });
+
+  it("l'étiquette aussi, et son plancher est posé DANS sa propre règle", () => {
+    const LBL = { tag: "label", classes: ["lbl"], attrs: {} };
+    for (const breite of [...TELEPHONES, ...GRANDS]) {
+      expect(String(wert(gagnant([TETE, LBL], breite), "min-width")), `à ${breite} px`).toMatch(/18ch/);
+    }
+    // La règle de l'étiquette vient APRÈS celle du titre, à spécificité égale :
+    // un plancher écrit plus haut n'arrivait jamais jusqu'à elle. C'est le
+    // piège du Wortlaut 308, le même jour et sur le même élément.
+    expect(css).not.toMatch(/\.sec-h>\.lbl\{[^}]*min-width:0/);
+  });
+
+  it("et la correction reste BORNÉE : un titre hors d'un en-tête n'est pas touché", () => {
+    const m = R.rechnen([{ tag: "div", classes: ["sec-b"], attrs: {} }, TITRE], { breite: 375 });
+    const v = wert(m, "min-width");
+    expect(v === null || !/18ch/.test(String(v)), "le plancher a débordé hors des en-têtes").toBe(true);
+  });
+});
+
+// ============================================================
 //  LES DEUX MUTANTS. Un banc qui ne sait pas voir revenir le défaut qu'il
 //  surveille rend vert pour une bonne raison ou pour une mauvaise, et rien ne
 //  les distingue. On remet donc la faute dans la feuille, par le texte, et on
