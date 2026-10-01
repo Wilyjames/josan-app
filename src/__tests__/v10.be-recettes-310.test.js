@@ -230,3 +230,102 @@ describe("point 5 · master-4 : pas de rechargement avant le fait de la reouvert
     expect(corps).toMatch(/if \(!fakt\.ok\) \{\s*return \{ statut: "BLOCKED"/);
   });
 });
+
+describe("point 6 · be-schluss : second essai sur INDECIS, prechauffage, reparation hors registre, horloge qui avance", async () => {
+  const bs = await import("../../scripts/v10/kampagne/be-schluss.mjs");
+  const { sequenzSpielen, befehlFuer, nichtGespielt, uhrFuer, RESTAURER, RUECKGAENGIG, BE_LAUF_TAG, UHR_VORWAERTS } = bs;
+  const BELAUF = lies("scripts", "v10", "kampagne", "be-lauf.mjs");
+  const INDECIS = "la recette n'a pas ete JOUEE — le coureur l'a sautee : SANS MESURE : ecran INDECIS apres 311 s (etat « laedt »), JETON VALIDE dans le profil";
+
+  /** La restauration seule (modus « restauration ») contre des effets simules :
+   *  `antwort(anker, n, zusatz)` rend { statut, grund } ou null (aucune ligne). */
+  const fahre = (antwort, { abgeschnitten = () => false } = {}) => {
+    const plan = [
+      { profil: "master", anker: RESTAURER, rolle: "restauration", schreibt: ["magasin"] },
+      { profil: "master", anker: RESTAURER, rolle: "restauration", schreibt: ["magasin"] },
+      { profil: "master", anker: RUECKGAENGIG, rolle: "restauration", schreibt: ["magasin"] },
+    ];
+    const stand = { sha256: "a".repeat(64), schluss: { photo_sha: "a".repeat(64), beruehrt: true } };
+    const aufrufe = [], logs = [], zaehler = new Map();
+    let vorgewaermt = 0;
+    const io = {
+      spiele: (s, { zusatz, register }) => {
+        const n = (zaehler.get(s.anker) || 0) + 1; zaehler.set(s.anker, n);
+        aufrufe.push({ anker: s.anker, zusatz, register });
+        const a = antwort(s.anker, n, zusatz);
+        if (!a) return { zeile: null, befehl: "x" };
+        return { zeile: { statut: a.statut, grund: a.grund || "", ref: { anker: s.anker }, lu: {} }, befehl: "x", abgeschnitten: abgeschnitten(s.anker, n) };
+      },
+      vorwaermen: () => { vorgewaermt++; },
+      fremde: () => [], warteAufRuhe: () => [], buildGleich: () => true,
+      standLesen: () => stand, photoFilet: () => ({ ok: true }),
+      standSchluss: (patch) => { stand.schluss = { ...stand.schluss, ...patch }; },
+      schonPass: () => false, pupitreFehlt: () => [], log: (e) => logs.push(e),
+    };
+    const aus = sequenzSpielen(plan, io, { modus: "restauration", lauf: "banc" });
+    return { aus, aufrufe, logs, vorgewaermt: () => vorgewaermt };
+  };
+
+  it("nichtGespielt : seulement une ligne qui DIT que la recette n a pas ete jouee ; jamais FAIL, ligne absente, cap", () => {
+    expect(nichtGespielt({ zeile: { statut: "BLOCKED", grund: INDECIS } })).toBe(true);
+    expect(nichtGespielt({ zeile: { statut: "FAIL", grund: INDECIS } })).toBe(false);
+    expect(nichtGespielt({ zeile: { statut: "BLOCKED", grund: "aucune semence a reprendre" } })).toBe(false);
+    expect(nichtGespielt({ zeile: null })).toBe(false);
+    expect(nichtGespielt({ zeile: { statut: "BLOCKED", grund: INDECIS }, abgeschnitten: true })).toBe(false);
+  });
+
+  it("une etape INDECIS est rejouee UNE fois apres le prechauffage, et le second essai juge", () => {
+    const { aus, aufrufe, logs, vorgewaermt } = fahre((a, n) => (a === RESTAURER && n === 1 ? { statut: "BLOCKED", grund: INDECIS } : { statut: "PASS" }));
+    expect(aufrufe.map((x) => x.zusatz)).toEqual(["passage 1", "passage 1, second essai", "passage 2", null]);
+    expect(vorgewaermt()).toBe(1);
+    expect(logs.some((l) => l.art === "second-essai")).toBe(true);
+    expect(aus.restauriert).toBe(true);
+    expect(aus.bilan.find((e) => e.zusatz === "passage 1").zweiter_versuch).toBe(true);
+  });
+
+  it("deux INDECIS de suite : pas de troisieme essai, le verdict reste celui du second", () => {
+    const { aufrufe, aus } = fahre((a, n) => (a === RESTAURER && n <= 2 ? { statut: "BLOCKED", grund: INDECIS } : { statut: "PASS" }));
+    expect(aufrufe.filter((x) => x.zusatz && x.zusatz.startsWith("passage 1"))).toHaveLength(2);
+    expect(aus.bilan.find((e) => e.zusatz === "passage 1").statut).toBe("BLOCKED");
+  });
+
+  it("FAIL, ligne absente ou cap depasse : jamais rejoues", () => {
+    const f = fahre((a, n) => (a === RESTAURER && n === 1 ? { statut: "FAIL", grund: "motif" } : { statut: "PASS" }));
+    expect(f.aufrufe.map((x) => x.zusatz)).not.toContain("passage 1, second essai");
+    const z = fahre((a, n) => (a === RESTAURER && n === 1 ? null : { statut: "PASS" }));
+    expect(z.aufrufe.map((x) => x.zusatz)).not.toContain("passage 1, second essai");
+    const c = fahre((a, n) => (a === RESTAURER && n === 1 ? { statut: "BLOCKED", grund: INDECIS } : { statut: "PASS" }), { abgeschnitten: (a, n) => a === RESTAURER && n === 1 });
+    expect(c.aufrufe.map((x) => x.zusatz)).not.toContain("passage 1, second essai");
+  });
+
+  it("la passe de REPARATION ne s inscrit pas au registre ; les passages reguliers, si", () => {
+    const { aufrufe } = fahre((a) => (a === RUECKGAENGIG ? { statut: "FAIL", grund: "retour manque" } : { statut: "PASS" }));
+    const rep = aufrufe.find((x) => /reparation/.test(String(x.zusatz)));
+    expect(rep).toBeTruthy();
+    expect(rep.register).toBe(false);
+    expect(aufrufe.filter((x) => /^passage/.test(String(x.zusatz))).every((x) => x.register === true)).toBe(true);
+    const zwei = fahre((a, n) => (a === RESTAURER && n <= 2 ? { statut: "FAIL", grund: "x" } : { statut: "PASS" }));
+    expect(zwei.aufrufe.find((x) => x.zusatz === "reparation").register).toBe(false);
+  });
+
+  it("befehlFuer : --ohne-register pour une reparation, --uhr qui avance ; be-lauf connait --ohne-register et n ecrit alors rien", () => {
+    const s = { profil: "master", anker: RESTAURER };
+    expect(befehlFuer(s, "o.json")).not.toContain("--ohne-register");
+    expect(befehlFuer(s, "o.json", "be-lauf.mjs", { register: false })).toContain("--ohne-register");
+    expect(befehlFuer(s, "o.json", "be-lauf.mjs", { uhr: "2026-10-07T17:20:00+02:00" })).toEqual(expect.arrayContaining(["--uhr", "2026-10-07T17:20:00+02:00"]));
+    expect(befehlFuer({ ...s, uhr: "2026-10-08T10:00:00+02:00" }, "o.json", "be-lauf.mjs", { uhr: "x" }).filter((a) => a === "--uhr")).toHaveLength(1);
+    expect(BELAUF).toContain('drapeau("ohne-register")');
+    expect(BELAUF).toMatch(/if \(ohneRegister\) continue;/);
+  });
+
+  it("uhrFuer : heure de Berlin sur le jour de be-lauf, seulement pour les trois etapes a minute ; jamais si le plan fixe uhr", () => {
+    expect(BELAUF).toContain(`arg("tag", "${BE_LAUF_TAG}")`);
+    expect(UHR_VORWAERTS).toEqual([RESTAURER, RUECKGAENGIG, "master-backup-mois-reouvert"]);
+    const t = new Date("2026-10-01T15:20:30Z");
+    expect(uhrFuer({ anker: RESTAURER }, t)).toBe(`${BE_LAUF_TAG}T17:20:00+02:00`);
+    expect(uhrFuer({ anker: RUECKGAENGIG, tag: "2026-10-08" }, t)).toBe("2026-10-08T17:20:00+02:00");
+    expect(uhrFuer({ anker: "master-werksreset" }, t)).toBeNull();
+    expect(uhrFuer({ anker: RESTAURER, uhr: "2026-10-07T10:00:00+02:00" }, t)).toBeNull();
+    expect(uhrFuer({ anker: RESTAURER }, new Date("2026-10-01T15:21:00Z"))).not.toBe(uhrFuer({ anker: RESTAURER }, t));
+  });
+});
