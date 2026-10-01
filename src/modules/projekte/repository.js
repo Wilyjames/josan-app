@@ -358,8 +358,8 @@ const _projekteRepositoryRoh = {
       grund: v.annahmeGrund, ref: { projektId, varianteId: v.id, option: v.option },
       vorher: varianteText(v), nachher: v.bedingungen.join(" · "), details: { bedingungen: v.bedingungen } });
     melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",
-      id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen: " + titel,
-      text: "Der Wochenplan ist noch nicht geändert. Bedingungen: " + v.bedingungen.join(" · "),
+      id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
+      text: [titel, ...v.bedingungen].join(" · "),
       ziel: { view: "projekte" } });
     invalidiere();
     return v;

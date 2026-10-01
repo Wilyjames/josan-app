@@ -184,8 +184,8 @@ describe("③ les trois portes : la variante tracée, l'acceptation, l'écart", 
     // Qui reçoit : la Koordination, avec une PHRASE allemande et la vue projekte.
     const [g] = await notificationsRepository.meldungenVomTyp([TYP]);
     expect(g).toMatchObject({ an: "dispo:teamleiter", id: "mb-ann:" + v.id, ziel: { view: "projekte" } });
-    expect(g.titel).toBe("Auftrag unter Bedingungen angenommen: Auftrag A-MUSTER-42");
-    expect(g.text).toContain("Der Wochenplan ist noch nicht geändert.");
+    expect(g.titel, "un titre FIXE : la cloche se traduit (n°163)").toBe("Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert");
+    expect(g.text).toBe("Auftrag A-MUSTER-42 · " + bed.bedingungen[0]);
     // Une seconde acceptation ne réécrit pas la première.
     await expect(projekteRepository.varianteAnnehmen("p-muster-42", v.id, bed, "Gerda Muster", { drole: "chefin", schreibRechte: null }))
       .rejects.toThrow("bereits angenommen");

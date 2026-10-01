@@ -2,6 +2,7 @@
 export default {
   "fr": {
     // 01.10.2026 · S7 — « Machbarkeit prüfen » (fiche du projet) : le panneau, ses phrases et ses trois codes d'action.
+    "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert": "Commande acceptée sous conditions — planning pas encore modifié",
     "MACHBARKEIT PRÜFEN": "VÉRIFIER LA FAISABILITÉ",
     "Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.": "Simulation avant d'accepter une commande : planning hebdomadaire, fonctions et justificatifs, absences, matériel, hébergements et coûts saisis. Josan propose des options — c'est un humain qui décide et accepte.",
     "Uhrzeit (z. B. 22:00-06:00)": "Horaire (p. ex. 22:00-06:00)",
@@ -10251,6 +10252,7 @@ export default {
   },
   "en": {
     // 01.10.2026 · S7 — « Machbarkeit prüfen » (fiche du projet) : le panneau, ses phrases et ses trois codes d'action.
+    "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert": "Order accepted under conditions — weekly plan not yet changed",
     "MACHBARKEIT PRÜFEN": "CHECK FEASIBILITY",
     "Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.": "Simulation before accepting an order: weekly plan, functions and certificates, absences, equipment, accommodation and the recorded costs. Josan suggests options — a person decides and accepts.",
     "Uhrzeit (z. B. 22:00-06:00)": "Time (e.g. 22:00-06:00)",
@@ -20479,6 +20481,7 @@ export default {
   },
   "tr": {
     // 01.10.2026 · S7 — « Machbarkeit prüfen » (fiche du projet) : le panneau, ses phrases et ses trois codes d'action.
+    "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert": "Sipariş koşullu kabul edildi — haftalık plan henüz değiştirilmedi",
     "MACHBARKEIT PRÜFEN": "UYGULANABİLİRLİĞİ KONTROL ET",
     "Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.": "Bir siparişi kabul etmeden önce simülasyon: haftalık plan, görevler ve belgeler, devamsızlıklar, malzeme, konaklama ve girilen maliyetler. Josan seçenekler önerir — karar veren ve kabul eden bir insandır.",
     "Uhrzeit (z. B. 22:00-06:00)": "Saat (örn. 22:00-06:00)",
@@ -30707,6 +30710,7 @@ export default {
   },
   "pl": {
     // 01.10.2026 · S7 — « Machbarkeit prüfen » (fiche du projet) : le panneau, ses phrases et ses trois codes d'action.
+    "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert": "Zlecenie przyjęte warunkowo — plan tygodniowy jeszcze niezmieniony",
     "MACHBARKEIT PRÜFEN": "SPRAWDŹ WYKONALNOŚĆ",
     "Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.": "Symulacja przed przyjęciem zlecenia: plan tygodniowy, funkcje i uprawnienia, nieobecności, materiał, zakwaterowanie i wprowadzone koszty. Josan proponuje opcje — decyduje i przyjmuje człowiek.",
     "Uhrzeit (z. B. 22:00-06:00)": "Godzina (np. 22:00-06:00)",
@@ -40942,6 +40946,7 @@ export default {
   },
   "ro": {
     // 01.10.2026 · S7 — « Machbarkeit prüfen » (fiche du projet) : le panneau, ses phrases et ses trois codes d'action.
+    "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert": "Comandă acceptată condiționat — planul săptămânal încă nemodificat",
     "MACHBARKEIT PRÜFEN": "VERIFICĂ FEZABILITATEA",
     "Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.": "Simulare înainte de acceptarea unei comenzi: planul săptămânal, funcțiile și atestatele, absențele, materialul, cazarea și costurile înregistrate. Josan propune opțiuni — decide și acceptă un om.",
     "Uhrzeit (z. B. 22:00-06:00)": "Ora (de ex. 22:00-06:00)",
