@@ -45,9 +45,16 @@ const ECRANS = [
 ];
 
 /** Ce que le fichier PEINT vraiment. Les valeurs composées à l'exécution
- *  (`data-anker={"…" + x}`) rendent leur préfixe, qui se termine par un point. */
+ *  (`data-anker={"…" + x}`) rendent leur préfixe, qui se termine par un point.
+ *
+ *  DEUX ÉCRITURES, ET IL FAUT LES DEUX. Un attribut JSX (`data-anker="x"`) et
+ *  une PROPRIÉTÉ d'objet répandue ensuite (`{..., "data-anker": "x"}`, ce que
+ *  fait `drowProps` de la vue d'ensemble pour la ligne d'alerte) arrivent
+ *  toutes deux dans le DOM. Ne lire que la première a fait rougir ce banc sur
+ *  une ancre bel et bien posée : l'instrument lisait une forme d'écriture, pas
+ *  ce qui atteint l'écran. */
 const peintes = (fichier) => [...new Set([...readFileSync(fichier, "utf8")
-  .matchAll(/data-anker=\{?["'`]([^"'`{]+)/g)].map((m) => m[1]))];
+  .matchAll(/data-anker["']?\s*[:=]\s*\{?["'`]([^"'`{]+)/g)].map((m) => m[1]))];
 
 describe("① Toute ancre déclarée est vraiment peinte", () => {
   for (const e of ECRANS) {
@@ -55,6 +62,23 @@ describe("① Toute ancre déclarée est vraiment peinte", () => {
       const p = peintes(e.fichier);
       const manquantes = e.declarees.filter((a) => !p.includes(a));
       expect(manquantes, "déclarées mais jamais posées").toEqual([]);
+    });
+  }
+});
+
+describe("①bis Et posée dans la forme que le juge du registre sait lire", () => {
+  // CE CAS EST NÉ D'UN ROUGE DE MON FAIT. J'avais posé l'ancre de la ligne
+  // d'alerte comme une PROPRIÉTÉ d'objet (`{..., "data-anker": "…"}`, répandue
+  // ensuite par `drowProps`). Elle arrive bien dans le DOM — mais le juge de
+  // la maison (`src/__tests__/schirme-nach-abbildung.test.js`, l. 60) cherche
+  // la chaîne `data-anker="…"` DANS le fichier : il ne l'aurait pas trouvée,
+  // et le registre aurait promis une prise que rien ne prouve. C'est le piège
+  // déjà écrit pour `pflichten/anker.js`, rencontré par l'autre bout.
+  for (const e of ECRANS) {
+    it(`${e.nom} : chaque ancre déclarée est un attribut littéral`, () => {
+      const src = readFileSync(e.fichier, "utf8");
+      const invisibles = e.declarees.filter((a) => !src.includes(`data-anker="${a}"`));
+      expect(invisibles, "posées autrement que par data-anker=\"…\"").toEqual([]);
     });
   }
 });
@@ -135,6 +159,14 @@ describe("Le registre des écrans promet exactement ces prises", () => {
       expect(s.tueren.length, "par où on l'ouvre").toBeGreaterThan(0);
       expect(s.rezepte.length, "une recette au moins, sinon personne ne sait quoi en faire")
         .toBeGreaterThan(0);
+      // Et chaque recette NOMME les prises qu'elle joue : une recette qui
+      // raconte un geste sans pouvoir le viser n'est pas jouable.
+      for (const r of s.rezepte) {
+        expect(r.gesten.join(" ") + r.lesen.join(" "), `${r.id} ne cite aucune ancre`)
+          .toMatch(/unterkunft[.-]/);
+        expect(r.lesen.join(" ").length, `${r.id} : un lesen trop court ne se joue pas`)
+          .toBeGreaterThan(80);
+      }
     }
   });
 });
