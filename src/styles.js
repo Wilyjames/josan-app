@@ -1610,7 +1610,24 @@ img,svg,canvas,video{max-width:100%;height:auto}
  /* z-index 40 : SOUS .modal-bg (50) — un header au-dessus des modales rendait
     leurs boutons cliquables backdrop ouvert et coupait les bottom-sheets. */
  .mainbar{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap;row-gap:8px;position:sticky;top:0;z-index:40}
- .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ /* 311 . UN NOM DE VUE NE SE COUPE PAS (clause 270 ③, tranchee par la
+    fenetre 1 le 02.10). Ces trois proprietes le tronquaient des que la place
+    manquait ; l attribut title le rendait lisible au survol, mais la clause
+    est posterieure a cette note et elle l emporte : le nom passe a la ligne.
+    MESURE AVANT DE POSER, a l ecran : la boite du titre fait 305 px a 375 et
+    250 px a 320 ; le plus long nom de vue des six langues, le roumain
+     Privire de ansamblu pe saptamani , en demande 243. Il TIENT aux deux
+    largeurs, donc rien ne s enveloppe aujourd hui et la barre ne grandit
+    d aucune ligne. Mesure a 1440 px sur une COPIE de la barre, parce qu une
+    boite dimensionnee pour le titre courant ne dit rien du titre le plus
+    long : le nom le plus large y tient sur UNE ligne, 259 px, et la barre
+    reste a 69 px. La regle est donc une PREVENTION : elle mordra sous
+    313 px, ou le nom serait coupe.
+    ET LE PLANCHER VA AVEC, il n est pas decoratif : sans lui le titre
+    n est plus tronque mais il peut etre ECRASE en colonne verticale par ses
+    voisins, qui est la faute n°2 de l etalon. La valeur est celle que
+    l etalon prescrit pour cette faute. */
+ .mainbar-t{flex:1 1 auto;min-width:min(100%,18ch);overflow:visible;text-overflow:clip;white-space:normal}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}
@@ -5071,7 +5088,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
         demande 80 (mesure a 375 px, la plus longue des six). Sa borne suit
         maintenant la police, et la barre garde sa place (224 px sur 343). */
   .mainbar{padding:8px 10px;gap:6px;row-gap:6px}
-  .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg)}
+  .mainbar-t{flex:1 1 auto;min-width:min(100%,18ch);overflow:visible;text-overflow:clip;white-space:normal;font-size:var(--fs-lg)} /* 311 . clause 270 ③ : le nom de vue passe a la ligne au lieu d etre tronque, et il garde un plancher pour ne pas s ecraser en colonne verticale (faute n°2 de l etalon) */
   .mainbar-tools{gap:5px;flex:0 0 auto;margin-left:auto}
   .burger,.mainbar .mbt{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
   .burger{font-size:var(--fs-2xl)}
