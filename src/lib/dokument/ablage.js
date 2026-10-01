@@ -261,6 +261,24 @@ function verteiltMarkieren(dok, { am = null, von = null, dateiId = null, weg = n
   return e ? { ...dok, verteilt: e } : dok;
 }
 
+/** L'adresse d'un destinataire de l'envoi : celle-là même qui fait l'id de sa
+ *  cloche (`dokument-<id>-<maId || an>`, teilen.js). */
+const empfaengerAdresse = (p) => String((p && (p.maId || p.an)) || "").trim();
+
+/** 01.10.2026 · Q-B1 ⑥ — QUI CETTE VERSION A DÉJÀ ATTEINT PAR L'APP. Lu des
+ *  faits de circulation `app_gesendet` de la version, qui portent depuis ce
+ *  jour l'adresse de chaque cloche partie. Un fait plus ancien, sans adresses
+ *  (`an: null`), ne dit pas qui l'a reçu : il n'ajoute personne, et ses
+ *  destinataires seront donc sonnés de nouveau plutôt que présumés atteints. */
+function schonErreicht(dok) {
+  const raus = new Set();
+  for (const e of (dok && Array.isArray(dok.umlauf) ? dok.umlauf : [])) {
+    if (!e || e.art !== UMLAUF_ART.GESENDET || Number(e.version) !== Number(dok.version)) continue;
+    if (Array.isArray(e.an)) e.an.forEach((a) => raus.add(String(a)));
+  }
+  return raus;
+}
+
 /** Les tables du gabarit et leurs colonnes, à plat — pour juger qu'une cellule
  *  NOMMÉE dans une demande de correction existe. On ne demande pas ici si elle
  *  se corrige : le terrain a le droit de pointer une colonne du bureau du
@@ -423,21 +441,44 @@ const _ablageRoh = {
    *  Pose un BROUILLON. Rien n'est déduit : le contenu (`felder`, `tabellen`,
    *  `zuErgaenzen`) est composé par le module qui connaît le métier — la
    *  Checkliste, la Kontrolle, le LNW — et cette porte ne fait que le ranger.
+   *
+   *  Q-B1 — LE RETOUR D'UNE CRÉATION EST L'ARCHIVAGE (décision 26) : une fiche
+   *  posée ne s'efface pas, elle se range hors de la circulation.
+   *  @rueckweg archivieren
    */
   async entwurfAnlegen({ vorlage, vorlageVersion, akte = null, baustelle = null, sids = null,
-    zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null } = {}) {
+    zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, kennung = null } = {}) {
     const nein = wache("entwurfAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     if (!vorlage) return { refus: refus("kein_feldname") };
+    // ------------------------------------------------------------
+    //  01.10.2026 · Q-B1 ⑥ — LA CLÉ D'IDEMPOTENCE.
+    //
+    //  Un double clic, un nouvel essai réseau, une file qui rejoue : sans clé,
+    //  chacun posait un SECOND brouillon, d'identifiant neuf, que rien ne
+    //  distinguait du premier. L'appelant donne donc une clé PAR GESTE
+    //  (`kennung`), et elle devient l'identifiant de la fiche : rejouer le
+    //  même geste retrouve la fiche posée, et la rend en le disant
+    //  (`wiederholung: true`) — rien n'est écrit, rien n'entre au journal.
+    //
+    //  Sans clé, la porte ne peut pas reconnaître un rejeu, et elle ne le cache
+    //  pas : `ohneKennung: true` voyage avec le résultat, comme
+    //  `ohneEreignisKennung` pour la signature.
+    // ------------------------------------------------------------
+    const k = clean(kennung);
+    const id = k ? "dok-" + k : "dok-" + uid();
+    const liste = await lies();
+    const schon = k ? liste.find((d) => d.id === id) || null : null;
+    if (schon) return { dokument: schon, wiederholung: true };
     const jetzt = new Date().toISOString();
     const dok = neuesDokument({
-      id: "dok-" + uid(), vorlage, vorlageVersion, akte, baustelle, sids,
+      id, vorlage, vorlageVersion, akte, baustelle, sids,
       zeitraum, felder, tabellen, zuErgaenzen, jetzt, erstelltVon: von,
     });
-    await sSet(DOKUMENTE_KEY, setze(await lies(), dok));
+    await sSet(DOKUMENTE_KEY, setze(liste, dok));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_erzeugt", dok, { vorlage: dok.vorlage, akte: dok.akte, zustand: dok.zustand });
-    return { dokument: dok };
+    return { dokument: dok, wiederholung: false, ...(k ? {} : { ohneKennung: true }) };
   },
 
   /**
@@ -457,6 +498,7 @@ const _ablageRoh = {
    *  chaînes. Elle n'appelle aucune autre méthode de cette porte, qui
    *  attendrait la file qu'elle tient déjà. C'est la porte que l'automatisme
    *  de la clause 235 appellera à la naissance d'un chantier.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async nachfuehren({ vorlage, vorlageVersion = null, akte = null, anr = null, baustelle = null, baustellen = [], sids = null, zeitraum = null, felder = null, tabellen = null, zuErgaenzen = null, von = null, grund = "" } = {}) {
     const nein = wache("nachfuehren");
@@ -732,6 +774,12 @@ const _ablageRoh = {
    *  quatre codes de vérification inscrits comme PREUVES EXAMINÉES. Avant, la
    *  libération disait « un manager a cliqué » ; maintenant elle dit « un
    *  manager a vu CE PDF-là, et voici ce qui a été vérifié ».
+   *
+   *  Q-B1 — AUCUNE CLOCHE, ET QUI LIT. La libération est lue là où l'on
+   *  travaille le document : le Postfach du LN et l'écran du document lisent
+   *  `freigabeStand`. Mesuré le 01.10 : la Sakra-Mappe (`sakra-mappe.js`) ne
+   *  le lit PAS, elle n'est donc pas nommée ici.
+   *  @leser freigabeStand src/modules/ln/postfach.js src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
   async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
@@ -852,7 +900,13 @@ const _ablageRoh = {
    *  gabarit, on ne peut rien vérifier : des cellules nommées sont alors
    *  refusées, plutôt qu'acceptées sans contrôle.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   *  Q-B1 — LE RETOUR D'UNE DEMANDE EST LA DÉCISION QUI LA TRANCHE. Une
+   *  décision ne s'efface pas (Wortlaut 266) : la demande se ferme par
+   *  l'acceptation du manager, qui la lit comme la dernière décision de la
+   *  version (`akzeptieren`). Son lecteur est l'écran du document, qui montre
+   *  chaque demande de la version (`korrekturAnfragen`).
+   *  @rueckweg akzeptieren
+   *  @leser korrekturAnfragen src/modules/dateien/components/DokumentAnsicht.jsx
    *  ============================================================
    */
   async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
@@ -890,6 +944,27 @@ const _ablageRoh = {
       anfrageArt: a, zellen,
     });
     if (!eintrag) return { refus: refus("ohne_person") };
+    // ------------------------------------------------------------
+    //  01.10.2026 · Q-B1 ⑥ — UNE DEMANDE IDENTIQUE ENCORE OUVERTE N'EN FAIT
+    //  PAS UNE SECONDE.
+    //
+    //  Même version, même art, même personne, même motif, mêmes cellules : le
+    //  double clic et le nouvel essai réseau empilaient une seconde demande, et
+    //  le manager lisait deux fois la même question. Elle est retrouvée et
+    //  rendue, nommée (`wiederholung: true`) : rien n'est écrit, rien n'entre
+    //  au journal. « Ouverte » se lit comme `akzeptieren` la lit : aucune
+    //  acceptation de cette version n'est venue APRÈS elle. Une demande que
+    //  l'acceptation a fermée peut être reposée — c'est une demande neuve.
+    // ------------------------------------------------------------
+    const gleicheOffen = dok.entscheidungen.find((e, i) => e.art === D_KORREKTUR
+      && e.version === eintrag.version && e.anfrageArt === eintrag.anfrageArt
+      && e.von === eintrag.von && e.grund === eintrag.grund
+      && JSON.stringify(e.zellen) === JSON.stringify(eintrag.zellen)
+      && !dok.entscheidungen.slice(i + 1).some((s) => s.art === D_ANGENOMMEN && s.version === e.version)) || null;
+    if (gleicheOffen) {
+      const schon = korrekturAnfrageAusEntscheidung(gleicheOffen);
+      return { dokument: dok, korrektur: gleicheOffen, anfrage: schon, aufgabe: schon ? schon.aufgabe : null, wiederholung: true };
+    }
     const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
@@ -904,7 +979,7 @@ const _ablageRoh = {
       imAuftragVon: (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) ? akteurPerson(imAuftragVon) : null,
     }, (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) && akteurPerson(imAuftragVon)
       ? { akteur: person, rolle: "Kunde" } : null);
-    return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null };
+    return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null, wiederholung: false };
   },
 
   /**
@@ -917,6 +992,10 @@ const _ablageRoh = {
    *  IDEMPOTENTE PAR PERSONNE ET PAR VERSION. La même personne qui rouvre dix
    *  fois le même document ne l'a pas ouvert dix fois : elle l'a ouvert. Un
    *  nouvel essai ne réécrit donc RIEN — ni la fiche, ni le journal.
+   *
+   *  Q-B1 ① — UN CONSTAT : l'écran s'est ouvert, ce fait est sorti de la
+   *  maison et n'a pas de chemin de retour ; le refuser ferait mentir la fiche.
+   *  @feststellung
    */
   async geoeffnet(id, { von = null, maId = null } = {}) {
     const liste = await lies();
@@ -963,6 +1042,11 @@ const _ablageRoh = {
    *  la fenêtre du navigateur). Elle constate, et elle rattache le fait à la
    *  pièce que le magasin porte déjà (`ausgabe.dateiId`). Sans pièce rangée, le
    *  fait se note quand même : le PDF est parti, et le taire serait pire.
+   *
+   *  Q-B1 ① et ③ — UN CONSTAT, ET DEPUIS LA DÉCISION 22 UNE TRACE SEULE :
+   *  aucune marque `verteilt` n'est posée ici, rien ne se fige, et une trace
+   *  n'a pas besoin de garde.
+   *  @feststellung
    */
   async heruntergeladen(id, { von = null } = {}) {
     const liste = await lies();
@@ -1001,7 +1085,11 @@ const _ablageRoh = {
    *  donc le FAIT, et le fait est vérifié : sans une signature sur ce
    *  document, il n'y a rien à rendre, et la porte refuse en le disant.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   *  Q-B1 — LE DROIT SUIT LE FAIT, et l'instrument le lit comme tel : la
+   *  porte refuse tant que le document ne porte aucune signature
+   *  (`rueckmeldungVorbereiten`). Qui, parmi les porteurs de l'app, peut
+   *  rendre : question de droit laissée à Wilfrid (rapport B1b, offen).
+   *  @recht-folgt-tatsache unterschriften
    */
   async anManagerZurueck(id, gabarit, { von = null } = {}) {
     const liste = await lies();
@@ -1150,6 +1238,7 @@ const _ablageRoh = {
    *  habilités », et la matrice de la maison nomme ces profils par ce
    *  domaine. Le dépôt d'un fichier par un profil terrain reste ce qu'il est
    *  ailleurs : déposer n'est pas créer le document.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage)
    */
   async papierLnAnlegen({ datei, herkunft = "", empfangAm = null, modell = null,
     zuordnung = null, grund = "", von = null } = {}) {
@@ -1162,6 +1251,30 @@ const _ablageRoh = {
       return { refus: refus("zeitraum_unschluessig", { von: zeitraum.von, bis: zeitraum.bis }) };
     }
     const typ = String(modell || "").trim();
+    // ------------------------------------------------------------
+    //  01.10.2026 · Q-B1 ⑥ — LE MÊME SCAN NE FAIT PAS DEUX PAPIER-LN.
+    //
+    //  Le double clic, le nouvel essai, le même fichier choisi deux fois :
+    //  chacun déposait l'octet une seconde fois et posait un second Papier-LN,
+    //  et le Postfach comptait deux arrivées pour un seul papier. L'empreinte
+    //  SHA-256 des octets est donc pesée AVANT le dépôt, et comparée à celle de
+    //  chaque arrivée papier encore en circulation (une fiche archivée a quitté
+    //  la circulation, la ressaisir est un geste neuf). Le dossier qui la porte
+    //  déjà est rendu, nommé (`wiederholung: true`) : rien n'est déposé, rien
+    //  n'est écrit.
+    //
+    //  Sans WebCrypto, l'empreinte est `null`, et `null` ne se compare à rien :
+    //  la porte dépose comme avant et le dit (`ohneEmpreinte: true`).
+    // ------------------------------------------------------------
+    const empreinte = await sha256VonDatenUrl(datei.data);
+    const liste = await lies();
+    const schon = empreinte
+      ? liste.filter((d) => d.zustand !== Z_ARCHIVIERT && d.eingang && d.eingang.art === "papier"
+        && d.eingang.empreinte === empreinte).sort((a, b) => b.version - a.version)[0] || null
+      : null;
+    if (schon) {
+      return { dokument: schon, dateiId: schon.rueckgabe ? schon.rueckgabe.dateiId : null, wiederholung: true };
+    }
     const jetzt = new Date().toISOString();
     const dateiId = "dokr-" + uid();
     await saveFile(dateiId, datei);
@@ -1182,20 +1295,20 @@ const _ablageRoh = {
       // L'ÉTAT DE DÉPART : le papier est revenu, et sa pièce est là.
       zustand: Z_ZURUECK,
       rueckgabe: { dateiId, name: String((datei && datei.name) || "").trim(),
-        woche: "", version: 1, am: empfangAm || jetzt, von: von || null },
+        woche: "", version: 1, am: empfangAm || jetzt, von: von || null, empreinte: empreinte || null },
       eingang: { art: "papier", am: empfangAm || jetzt, von: von || null,
-        quelle: String(herkunft || "").trim() || null },
+        quelle: String(herkunft || "").trim() || null, empreinte: empreinte || null },
       verlauf: [{ von: null, nach: Z_ZURUECK, am: jetzt, wer: von || null,
         grund: grund || "Papier-Leistungsnachweis erfasst" }],
     });
-    await sSet(DOKUMENTE_KEY, setze(await lies(), fertig));
+    await sSet(DOKUMENTE_KEY, setze(liste, fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_papier_erfasst", fertig, {
       datei: fertig.rueckgabe.name || null, herkunft: fertig.eingang.quelle,
       empfangAm: fertig.eingang.am, zugeordnet: !!(fertig.baustelle && fertig.zeitraum),
       vorlage: fertig.vorlage, wer: von || null, grund: grund || null,
     });
-    return { dokument: fertig, dateiId };
+    return { dokument: fertig, dateiId, wiederholung: false, ...(empreinte ? {} : { ohneEmpreinte: true }) };
   },
 
 
@@ -1211,6 +1324,12 @@ const _ablageRoh = {
    *  accepter un dossier vide serait fabriquer un fait. Quand l'appelant ne
    *  nomme pas les preuves, la porte inscrit CELLES QU'ELLE TROUVE, jamais
    *  une liste vide qui se lirait comme « rien n'a été examiné ».
+   *
+   *  Q-B1 — LE RETOUR D'UNE ACCEPTATION : la demande de correction, qui
+   *  « rouvre le contrôle, y compris après une acceptation » (Wortlaut 266).
+   *  L'acceptation reste inscrite ; la demande qui la suit la rend caduque, et
+   *  cette porte le lit en prenant la DERNIÈRE des deux décisions.
+   *  @rueckweg korrekturAnfordern
    */
   async akzeptieren(id, { von = null, beweise = null, grund = "" } = {}) {
     const nein = wache("akzeptieren");
@@ -1249,13 +1368,22 @@ const _ablageRoh = {
   },
 
 
-  /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
+  /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché.
+   *  @rueckweg archivieren  (Q-B1 : le retour d'une création est l'archivage) */
   async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
     const nein = wache("versionAnlegen");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
     const alt = liste.find((d) => d.id === String(id || "").trim());
     if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Le second clic sur
+    // « Neue Version » tirait une seconde v2 de la même v1 : la chaîne
+    // bifurquait, et `aktuelleVersion` choisissait l'une des deux sans que
+    // personne l'ait décidé. La suite qui existe est nommée dans le refus.
+    const nachfolger = liste.find((d) => d.vorgaenger === alt.id) || null;
+    if (nachfolger) {
+      return { refus: refus("schon_nachfolger", { id: alt.id, nachfolger: nachfolger.id, version: nachfolger.version }) };
+    }
     const jetzt = new Date().toISOString();
     const r = neueVersion(alt, { id: "dok-" + uid(), jetzt, von, grund, felder, tabellen, zuErgaenzen });
     if (r.refus) return r;
@@ -1265,7 +1393,12 @@ const _ablageRoh = {
     return r;
   },
 
-  /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran. */
+  /** Change l'état. Le refus remonte NOMMÉ jusqu'à l'écran.
+   *  Q-B1 — LE RETOUR D'UN ÉTAT EST LA VERSION SUIVANTE. Les transitions vont
+   *  dans un seul sens (`DOKUMENT_UEBERGAENGE`, objekt.js : « Le corriger,
+   *  c'est produire une version NEUVE reliée ») ; seuls « Entwurf » et « zu
+   *  ergänzen » se rendent l'un à l'autre par cette même porte.
+   *  @rueckweg versionAnlegen */
   async zustand(id, nach, { grund = "", von = null } = {}) {
     const nein = wache("zustand");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
@@ -1336,7 +1469,24 @@ const _ablageRoh = {
     const alt = liste.find((d) => d.id === String(id || "").trim());
     if (!alt) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     if (!datei || !datei.data) return { refus: refus("keine_unterschrift_ohne_rueckgabe") };
-    const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von };
+    // ------------------------------------------------------------
+    //  01.10.2026 · Q-B1 ⑥ — LA MÊME PIÈCE NE SE DÉPOSE PAS DEUX FOIS.
+    //
+    //  Le second clic déposait l'octet une seconde fois (un orphelin de plus au
+    //  magasin d'octets), réécrivait la fiche et ajoutait une ligne au journal :
+    //  deux retours pour un papier. L'empreinte des octets est pesée AVANT le
+    //  dépôt ; si la fiche porte déjà CETTE pièce pour la même version et la
+    //  même semaine, elle est rendue telle quelle (`wiederholung: true`).
+    //  Une AUTRE pièce, elle, remplace la précédente, comme avant : c'est ainsi
+    //  qu'un scan raté se corrige. Sans empreinte (`null`), rien ne se compare.
+    // ------------------------------------------------------------
+    const empreinte = await sha256VonDatenUrl(datei.data);
+    const vorhanden = alt.rueckgabe;
+    if (empreinte && vorhanden && vorhanden.empreinte === empreinte
+      && Number(vorhanden.version) === Number(version) && String(vorhanden.woche || "") === String(woche || "")) {
+      return { dokument: alt, wiederholung: true };
+    }
+    const eintrag = { dateiId: "dokr-" + uid(), name: datei.name || "", woche, version, von, empreinte: empreinte || null };
     // Le rapprochement est jugé AVANT que l'octet parte au magasin : un
     // fichier déposé sur une version qui ne circule plus resterait orphelin.
     const passt = rapprochungPasst(alt, eintrag);
@@ -1351,7 +1501,7 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, fertig));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_rueckgabe", fertig, { woche: woche || null, version, datei: eintrag.name || null });
-    return { dokument: fertig, ...(z.refus ? { hinweis: z.refus } : {}) };
+    return { dokument: fertig, wiederholung: false, ...(z.refus ? { hinweis: z.refus } : {}) };
   },
 
   /**
@@ -1359,6 +1509,8 @@ const _ablageRoh = {
    *  dans le magasin d'octets existant (`file:<id>`) et sa fiche garde le
    *  `dateiId` : la même pièce voyage au Postfach, au Datencenter et à la
    *  cloche sans être rendue deux fois par deux moteurs.
+   *  Q-B1 ① — un constat : la pièce tirée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async exportieren(id, gabarit, { von = null } = {}) {
     const nein = wache("exportieren");
@@ -1406,6 +1558,8 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `nachfuehren` : le balayage n'énumère
    *  que les objets `…Repository`, et `dokumentAblage` n'en est pas un. Sa
    *  garde est celle de `torWache`, jugée ici à chaque appel.
+   *  Q-B1 ① — un constat : la pièce envoyée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null } = {}) {
     const nein = wache("versenden");
@@ -1459,14 +1613,38 @@ const _ablageRoh = {
         : { name: akteurPerson(gewaehltName), maId: null, drole: null, grund: null };
     }
 
+    // ------------------------------------------------------------
+    //  01.10.2026 · Q-B1 ⑥ — LE SECOND CLIC NE RESONNE PAS.
+    //
+    //  Chaque clic tirait un PDF neuf et resonnait chez chacun : la cloche,
+    //  d'id stable, était remplacée — donc rallumée, avec un autre `dateiId` —
+    //  et la circulation notait un second envoi que personne n'avait voulu.
+    //  La porte relit qui CETTE version a déjà atteint, et ne sonne que chez
+    //  les autres. La personne oubliée (le cas que ce commentaire nommait plus
+    //  haut) reçoit donc sa cloche ; celles qui l'ont déjà ne la reçoivent pas
+    //  deux fois. Si tous l'ont déjà, et que le responsable de collecte ne
+    //  change pas, rien n'est tiré, rien ne sonne, rien n'est écrit : le
+    //  résultat le dit (`wiederholung: true`).
+    // ------------------------------------------------------------
+    const erreicht = schonErreicht(dok);
+    const neueLeute = leute.filter((p) => !erreicht.has(empfaengerAdresse(p)));
+    const sammelGleich = sammel === null
+      || (dok.sammelverantwortlicher !== null && dok.sammelverantwortlicher.name === sammel.name);
+    if (!neueLeute.length && sammelGleich) {
+      return {
+        dokument: dok, gesendet: 0, datei: null, plan: null, wiederholung: true,
+        sammelverantwortlicher: dok.sammelverantwortlicher,
+      };
+    }
+
     const tirage = await pdfAblegen(gabarit, dok, { von });
     const { datei, plan, dateiId } = tirage;
     const jetzt = new Date().toISOString();
     let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
-    const meldungen = appMeldungen(neu, gabarit, leute, { dateiId, von });
+    const meldungen = appMeldungen(neu, gabarit, neueLeute, { dateiId, von });
     await notificationsRepository.sendeAlle(meldungen);
 
-    const namen = leute.map((x) => x.name).join(", ");
+    const namen = neueLeute.map((x) => x.name).join(", ");
     const grund = `In der App gesendet an: ${namen}`;
     if (neu.zustand !== Z_GESENDET) {
       const z = zustandSetzen(neu, Z_GESENDET, { jetzt, von: akteurPerson(von), grund });
@@ -1479,6 +1657,8 @@ const _ablageRoh = {
     const u = umlaufHinzufuegen(neu, {
       art: UMLAUF_ART.GESENDET, am: jetzt, von: akteurPerson(von),
       version: neu.version, dateiId, anzahl: meldungen.length,
+      // Les adresses des cloches parties : c'est ce que le clic suivant relit.
+      an: meldungen.length ? neueLeute.map(empfaengerAdresse) : [],
     });
     if (!u.refus) neu = u.dokument;
     // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
@@ -1498,7 +1678,7 @@ const _ablageRoh = {
       // journal le dit, et les dimensions le lisent.
       freigegeben: !!freigabeStand(dok),
     });
-    return { dokument: neu, gesendet: meldungen.length, datei, plan, sammelverantwortlicher: sammel };
+    return { dokument: neu, gesendet: meldungen.length, datei, plan, sammelverantwortlicher: sammel, wiederholung: false };
   },
 
   /**
@@ -1517,7 +1697,8 @@ const _ablageRoh = {
    *  envoyé, figé) reste ce qu'il est, et le Verlauf porte le partage : la
    *  pièce est partie, le constat ne le taira pas.
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden` et `nachfuehren`.
+   *  Q-B1 ① — un constat : la pièce partagée est sortie, elle n'a pas de retour.
+   *  @feststellung
    */
   async geteilt(id, { von = null } = {}) {
     const nein = wache("geteilt");
@@ -1591,8 +1772,10 @@ const _ablageRoh = {
    *  document « unterschrieben ». Le Verlauf porte chaque signature, sans le
    *  trait (le trait vit dans la fiche, jamais dans la trace).
    *
-   *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
-   *  `nachfuehren` : il n'énumère que les `…Repository`.
+   *  Q-B1 — LE RETOUR D'UNE SIGNATURE EST LA VERSION SUIVANTE (F4 : « après
+   *  signature, on relie une version, on ne réécrit pas »). La signature reste
+   *  sur la version qu'elle atteste ; la version neuve repart sans elle.
+   *  @rueckweg versionAnlegen
    */
   async unterschreiben(id, gabarit, {
     zone, bild, person = null, kundenName = "", einsaetze = [],
@@ -1738,7 +1921,10 @@ export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
   wache: torWache("dateien", {
     ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
-    je: { versenden: "dokument-senden", geteilt: "dokument-senden" },
+    // Décision Q-B1, ordre de fusion : `archivieren` a ici le même domaine
+    // étroit que dans la garde interne (décision 26). Sans lui, l'export
+    // jugeait l'archivage sous « dateien », et les deux gardes divergeaient.
+    je: { versenden: "dokument-senden", geteilt: "dokument-senden", archivieren: "dokument_archivieren" },
   }),
   verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });

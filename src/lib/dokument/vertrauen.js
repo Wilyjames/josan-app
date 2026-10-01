@@ -518,7 +518,7 @@ export const UMLAUF_ART = Object.freeze({
 });
 const UMLAUF_ARTEN = Object.freeze(Object.values(UMLAUF_ART));
 
-export function umlaufEintrag({ art = null, am = null, von = null, maId = null, version = null, dateiId = null, anzahl = null } = {}) {
+export function umlaufEintrag({ art = null, am = null, von = null, maId = null, version = null, dateiId = null, anzahl = null, an = null } = {}) {
   const a = txt(art);
   if (!UMLAUF_ARTEN.includes(a)) return null;
   const e = {
@@ -526,6 +526,11 @@ export function umlaufEintrag({ art = null, am = null, von = null, maId = null, 
     version: Number(version) > 0 ? Number(version) : null,
     dateiId: txt(dateiId) || null,
     anzahl: Number.isFinite(Number(anzahl)) && Number(anzahl) >= 0 ? Number(anzahl) : null,
+    // 01.10.2026 · Q-B1 ⑥ — À QUI la cloche est partie (les adresses de
+    // l'envoi). C'est ce que `versenden` relit pour ne pas resonner au second
+    // clic. `null` = non relevé (un envoi d'avant ce champ) : on ne sait pas
+    // qui l'a reçu, et ce n'est pas « personne ».
+    an: Array.isArray(an) ? an.map(txt).filter(Boolean) : null,
   };
   return e.am ? e : null;
 }

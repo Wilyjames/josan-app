@@ -174,7 +174,11 @@ describe("UNITÉ · Wortlaut 260 — le geste, le compte, le gel, et le papier",
     // silence.
     expect(r.dokument.unterschriften).toEqual([{ zone: "sa", name: "Berta Muster", maId: "ma-berta",
       zeit: "2026-09-30T08:15:00.000Z", bild: STRICH, geraet: null, von: null,
-      ereignisId: null, empfangAm: null, inhaltEmpreinte: null, angaben: null }]);
+      ereignisId: null, empfangAm: null, inhaltEmpreinte: null, angaben: null,
+      // 01.10.2026 · L5 (§3.5) a nommé `modus` sur chaque signature
+      // (`UNTERSCHRIFT_MODUS_KUNDE` dans le mode client) ; hors de ce mode il
+      // vaut `null`. Le champ est NOMMÉ ici, pas toléré : rouge relevé par B1b.
+      modus: null }]);
     expect(r.dokument.zustand, "une zone sur trois : l'état ne bouge pas").toBe(dokument().zustand);
     expect(U.unterschriftenStand(r.dokument, ZONEN())).toMatchObject({ gesamt: 3, unterschrieben: 1, offen: ["einsatzleitung", "lagerist"], vollstaendig: false });
   });

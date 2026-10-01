@@ -5,6 +5,8 @@ export default {
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choisir le client : le modèle du justificatif de prestation le suit",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Autre client : saisir le nom et attribuer soi-même le modèle",
     "Name des Kunden": "Nom du client",
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Cette version a déjà une version suivante : aucune seconde n'est créée. Merci de poursuivre dans la version la plus récente.",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Management de la qualité",
     "Audit-Probe & Nachweis-Paket": "Examen d'audit & paquet de preuves",
@@ -10649,6 +10651,8 @@ export default {
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choose the customer: the service record template follows it",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Other customer: enter the name and assign the template yourself",
     "Name des Kunden": "Customer name",
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "This version already has a newer version: no second one is created. Please continue working in the newer version.",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Quality management",
     "Audit-Probe & Nachweis-Paket": "Audit sample & evidence package",
@@ -21272,6 +21276,8 @@ export default {
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Müşteriyi seçin: hizmet kanıtının şablonu onu izler",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Başka müşteri: adı girin ve şablonu kendiniz atayın",
     "Name des Kunden": "Müşterinin adı",
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Bu sürümün zaten daha yeni bir sürümü var: ikinci bir sürüm oluşturulmaz. Lütfen daha yeni sürümde çalışmaya devam edin.",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Kalite yönetimi",
     "Audit-Probe & Nachweis-Paket": "Denetim örneklemesi & kanıt paketi",
@@ -31896,6 +31902,8 @@ export default {
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Wybierz klienta: szablon potwierdzenia usługi podąża za nim",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Inny klient: wpisz nazwę i sam przypisz szablon",
     "Name des Kunden": "Nazwa klienta",
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Ta wersja ma już nowszą wersję: druga nie zostanie utworzona. Prosimy kontynuować pracę w nowszej wersji.",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Zarządzanie jakością",
     "Audit-Probe & Nachweis-Paket": "Próba audytowa & pakiet dowodowy",
@@ -42526,6 +42534,8 @@ export default {
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Alegeți clientul: șablonul dovezii de prestație îl urmează",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Alt client: introduceți numele și atribuiți singur șablonul",
     "Name des Kunden": "Numele clientului",
+    // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
+    "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Această versiune are deja o versiune mai nouă: nu se creează o a doua. Vă rugăm să continuați în versiunea mai nouă.",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Managementul calității",
     "Audit-Probe & Nachweis-Paket": "Eșantion de audit & pachet de dovezi",

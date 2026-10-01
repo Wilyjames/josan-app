@@ -84,10 +84,16 @@ async function beideSichten(baustelleKey) {
 }
 
 /** Un Papier-LN réellement posé par la porte. */
+// 01.10.2026 · B1b (Q-B1 ⑥) — CHAQUE PAPIER A SES OCTETS. `papierLnAnlegen`
+// reconnaît désormais le même scan déposé deux fois (empreinte SHA-256) et
+// rend le Papier-LN qui le porte déjà. Deux papiers différents de ce banc
+// portent donc deux scans différents, comme dans la vie.
+let scanNummer = 0;
 async function papier(zuordnung = null, modell = null) {
   const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
+  scanNummer += 1;
   const r = await dokumentAblage.papierLnAnlegen({
-    datei: { name: "scan-muster.pdf", data: "data:application/pdf;base64,JVBERi0=" },
+    datei: { name: "scan-muster.pdf", data: "data:application/pdf;base64," + globalThis.btoa("%PDF-" + scanNummer) },
     herkunft: "Scan im Büro", empfangAm: "2026-09-30T09:00:00.000Z",
     modell, zuordnung, von: "Muster Manager",
   });

@@ -475,6 +475,166 @@ export function rueckwegErklaert(zeilen, zeile) {
   return "";
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · Q-B1 — TROIS MARQUES NEUVES, LUES COMME `@rueckweg`, ET
+//  CHACUNE VÉRIFIÉE. Aucune ne nomme une porte dans cet instrument : la porte
+//  porte sa marque, l'instrument la lit et la contrôle contre le code. Une
+//  marque qui ne passe pas son contrôle ne vaut rien, et le rouge revient.
+//
+//   · `@feststellung` — la porte CONSTATE un fait sorti de la maison (un
+//     écran ouvert, un PDF descendu, partagé, exporté, envoyé). Un fait sorti
+//     n'a pas de chemin de retour : c'est R3 (décision Q-B1). Contrôle : le
+//     nom ne décide rien (`entscheidet`), et la porte TRACE son constat.
+//   · `@leser <symbole> <fichier> [<fichier>…]` — QUI LIT le résultat d'une
+//     décision qui ne sonne pas. Contrôle : le symbole est exporté par un
+//     module que le fichier de la porte importe (ou par ce fichier), et chaque
+//     fichier nommé existe et APPELLE ce symbole dans son code.
+//   · `@recht-folgt-tatsache <champ>` — une porte sans domaine dont le droit
+//     suit un FAIT du document (Wortlaut 263 ⑥ : « sans signature, la porte
+//     refuse »). Contrôle : la porte est déclarée sans domaine à l'export
+//     (`ohneWache`), et une ligne de son corps refuse quand ce champ manque.
+//
+//  LA LECTURE S'ARRÊTE À LA PORTE D'AVANT. `@rueckweg` lit douze lignes vers
+//  le haut sans borne ; ces trois-là remontent depuis la porte et s'arrêtent
+//  à la fermeture de la méthode précédente (`},` seul sur sa ligne) : une
+//  marque ne déborde jamais sur la porte voisine.
+// ------------------------------------------------------------
+function markeUeber(zeilen, zeile, motif) {
+  for (let i = zeile - 2; i >= Math.max(0, zeile - 13); i--) {
+    const z = zeilen[i] || "";
+    if (/^\s*\}[,;]?\s*$/.test(z)) return null;
+    const m = motif.exec(z);
+    if (m) return m;
+  }
+  return null;
+}
+
+/** `@feststellung` au-dessus de la porte (contrôlé dans `kontrollenVon`). */
+export function feststellungErklaert(zeilen, zeile) {
+  return !!markeUeber(zeilen, zeile, /@feststellung\b/);
+}
+
+/** `@recht-folgt-tatsache <champ>` : rend le champ, ou "". */
+export function tatsacheErklaert(zeilen, zeile) {
+  const m = markeUeber(zeilen, zeile, /@recht-folgt-tatsache\s+([A-Za-z_$][\w$]*)/);
+  return m ? m[1] : "";
+}
+
+const IMPORT_RE = /import\s*\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
+const textCache = new Map();
+function lies(datei) {
+  if (!textCache.has(datei)) textCache.set(datei, existsSync(datei) ? readFileSync(datei, "utf8") : null);
+  return textCache.get(datei);
+}
+
+/** Les liaisons d'import RELATIVES d'un fichier : nom local → { quelle, name }
+ *  (`unterschreiben as unterschreibenAufObjekt` → local `unterschreibenAufObjekt`). */
+export function importBindungen(text, datei) {
+  const raus = new Map();
+  for (const m of text.matchAll(IMPORT_RE)) {
+    if (!/^\.\.?\//.test(m[2])) continue;
+    const quelle = join(dirname(datei), m[2]);
+    const liste = m[1].replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+    for (const teil of liste.split(",")) {
+      const b = /^([A-Za-z_$][\w$]*)(?:\s+as\s+([A-Za-z_$][\w$]*))?$/.exec(teil.trim());
+      if (b) raus.set(b[2] || b[1], { quelle, name: b[1] });
+    }
+  }
+  return raus;
+}
+
+/** Le corps NU d'une fonction exportée d'un texte (jusqu'à l'accolade en
+ *  colonne 0), ou `null`. */
+function exportKoerper(text, name) {
+  if (!text) return null;
+  const zeilen = text.split("\n");
+  const kopf = new RegExp("^export\\s+(?:async\\s+)?function\\s+" + regexSicher(name) + "\\s*\\(");
+  const von = zeilen.findIndex((z) => kopf.test(z));
+  if (von < 0) return null;
+  let bis = von + 1;
+  // L'accolade SEULE en colonne 0 : `} = {}) {`, la fin d'une signature
+  // déstructurée, n'est pas la fin du corps.
+  while (bis < zeilen.length && bis < von + 400 && !/^\}\s*;?\s*$/.test(zeilen[bis])) bis++;
+  return nacktAlle(zeilen.slice(von, bis + 1));
+}
+
+/** `@leser <symbole> <fichier>…` : rend « symbole ← fichiers » une fois
+ *  vérifié, sinon "". */
+export function leserErklaert(zeilen, zeile, datei, text, racine = RACINE) {
+  const m = markeUeber(zeilen, zeile, /@leser\s+([A-Za-z_$][\w$]*)\s+(.+)$/);
+  if (!m) return "";
+  const symbol = m[1];
+  const pfade = m[2].replace(/\*\/.*$/, "").split(/[\s,]+/).map((s) => s.trim()).filter((s) => /^src\//.test(s));
+  if (!pfade.length) return "";
+  const exportiert = new RegExp("export\\s+(?:async\\s+)?(?:function\\s+" + regexSicher(symbol)
+    + "\\s*\\(|const\\s+" + regexSicher(symbol) + "\\s*=)");
+  // ① le lecteur appartient à la maison de la porte : son fichier, ou un
+  //    module que ce fichier importe déjà.
+  let quelle = exportiert.test(text);
+  if (!quelle) {
+    const module = new Set([...importBindungen(text, datei).values()].map((b) => b.quelle));
+    quelle = [...module].some((q) => exportiert.test(lies(q) || ""));
+  }
+  if (!quelle) return "";
+  // ② chaque lecteur nommé existe, et l'APPELLE dans son code (pas dans un
+  //    commentaire, pas dans une chaîne).
+  const ruf = new RegExp("\\b" + regexSicher(symbol) + "\\s*\\(");
+  for (const p of pfade) {
+    const t = lies(join(racine, p));
+    if (t === null || !ruf.test(nacktAlle(t.split("\n")).join("\n"))) return "";
+  }
+  return symbol + " ← " + pfade.join(", ");
+}
+
+/** LES ALIAS DE LA GARDE DU FICHIER : `const wache = torWache("dateien", …)`.
+ *  Un appel `wache("porte")` est la même garde que celle de l'export : elle
+ *  relit la session et la matrice à chaque appel. Rend un motif, ou `null`. */
+export function wacheAliasVon(nz) {
+  const namen = [];
+  for (const z of nz) {
+    const m = /^\s*(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*torWache\s*\(/.exec(z || "");
+    if (m) namen.push(m[1]);
+  }
+  return namen.length ? new RegExp("\\b(?:" + namen.map(regexSicher).join("|") + ")\\s*\\(") : null;
+}
+
+/** LE DROIT QUI VIT DANS UN AUTRE FICHIER. La porte appelle une fonction
+ *  IMPORTÉE (`unterschreiben as unterschreibenAufObjekt`), et c'est la
+ *  définition de celle-ci qui juge le droit — un prédicat `darfXxx` de la
+ *  carte (`rechtePrueferVon`), dont le refus est rendu sur-le-champ. Un seul
+ *  niveau : on lit la définition importée, pas ce qu'elle importe à son tour.
+ *  Rend un motif des noms LOCAUX, ou `null`. */
+export function fremdRechtVon(text, datei, rechtePruefer) {
+  if (!rechtePruefer) return null;
+  const namen = [];
+  for (const [lokal, b] of importBindungen(text, datei)) {
+    const koerper = exportKoerper(lies(b.quelle), b.name);
+    if (!koerper) continue;
+    if (koerper.some((z, i) => rechtePruefer.test(z)
+      && koerper.slice(i, i + 3).some((y) => /\bif\s*\(/.test(y) && /\b(?:return|throw)\b/.test(y))))
+      namen.push(lokal);
+  }
+  return namen.length ? new RegExp("\\b(?:" + namen.map(regexSicher).join("|") + ")\\s*\\(") : null;
+}
+
+/** UN APPEL QUI JUGE, ET SON REFUS. La ligne qui appelle `motif` range le
+ *  verdict (`const nein = …`), et une des quinze lignes suivantes refuse sur
+ *  lui (`if (nein) return …`). Cherché avant la première écriture ; en façade
+ *  seule si `nurFassade`. Rend { nr, beleg } ou null. */
+function rechtMitRefus(korpus, motif, bis, nurFassade) {
+  for (let i = 0; i < Math.min(bis, korpus.length); i++) {
+    const z = korpus[i];
+    if (nurFassade && (z.seg || 0)) continue;
+    if (!motif.test(z.code)) continue;
+    const v = /\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=/.exec(z.code);
+    if (!v) continue;
+    const refusiert = new RegExp("\\bif\\s*\\(\\s*" + regexSicher(v[1]) + "\\b[^)]*\\)\\s*(?:\\{\\s*)?(?:return|throw)\\b");
+    if (korpus.slice(i + 1, Math.min(i + 16, bis)).some((y) => refusiert.test(y.code)))
+      return { nr: z.nr, beleg: z.txt.trim().slice(0, 90) };
+  }
+  return null;
+}
+
 /** LE MOTIF EXIGE A L'ECRAN, ET VERIFIE LA-BAS. Une poignee de portes ne
  *  peuvent PAS refuser sans motif : leur refus est la seule nouvelle que le
  *  sujet recevra (n°237 — « le refus que personne n'apprenait »), et se taire
@@ -620,6 +780,8 @@ export const GRUENDE = {
   W1: "Keine Rechteprüfung vor dem Schreiben (weder darfSchreiben noch rolleFehler noch zugriffVerweigert)",
   W0: "Kaskade: dieses Tor wird von einem anderen Tor gerufen, das das Recht bereits geprüft hat — der Ruf ist geprüft, nicht behauptet",
   W2: "Systemtor oder benannte Kaskade (Migration, Standardwerte, Abgleich, Storno-Kaskade): sie folgt einer Entscheidung, die anderswo getroffen und dort geprüft wurde",
+  W3: "Feststellung (@feststellung, im Export ohne Bereich erklärt): das Tor hält fest, was bereits geschehen ist (eine Ansicht wurde geöffnet, ein PDF heruntergeladen). Es entscheidet nichts, läutet nicht und schreibt seine Spur — eine Feststellung zu verweigern hieße, die Akte über das Geschehene schweigen zu lassen",
+  W4: "Das Recht folgt einer TATSACHE des Dokuments (@recht-folgt-tatsache, im Export ohne Bereich erklärt): das Tor lehnt ab, solange die benannte Tatsache fehlt — wer handeln darf, bestimmt der Sachverhalt, kein Bereich der Matrix (Wortlaut 263 ⑥)",
   V1: "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
   V2: "Das Recht wird ohne ein Argument dieses Aufrufs gelesen: ein im laufenden Betrieb entzogenes Recht bliebe unbemerkt",
   M0: "Dieses Modul IST die Monatssperre: es setzt sie, es fragt sie nicht ab",
@@ -655,11 +817,12 @@ export const GRUENDE = {
   N4: "Das Tor ANTWORTET auf eine Glocke: es zieht die zurück, die gefragt hat (§11.1 — der Absender zieht zurück), und stellt keine neue — wer gefragt wurde, liest die Antwort daran, dass die Frage verschwindet",
   N0: "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
   N3: "Das Tor schreibt einen ZUGRIFF ins Protokoll (DSGVO): sein Leser ist das Protokoll selbst — eine Glocke würde melden, dass jemand nachgesehen hat, und niemand hat darauf zu warten",
+  N7: "Der LESER ist benannt und geprüft (@leser): die genannten Dateien rufen die Lesefunktion dieser Entscheidung auf — wer sie braucht, liest sie dort; eine Glocke wäre Lärm ohne benannten Empfänger",
   R0: "Dieses Tor IST ein Rückweg",
   R2: "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
   R5: "Lesemarke: sie entscheidet nichts, sie hält fest, dass gelesen wurde. Nur wo die Lesung eine UNTERSCHRIFT ist (Aushang), gibt es einen Rückweg — und dort existiert er",
   R4: "Ein Archiv gibt nichts zurück (Doktrin Nr. 430: man archiviert, man zerstört nicht) — die abgelegte Kopie datiert einen Zustand, sie entscheidet nichts",
-  R3: "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung): es schafft nichts, was zurückzunehmen wäre",
+  R3: "Das Tor folgt einem Ereignis (Abgleich, Erinnerung, Migration, Prüfung) oder stellt einen Fakt fest, der das Haus verlassen hat (@feststellung: geöffnet, heruntergeladen, geteilt, exportiert, versendet): es schafft nichts, was zurückzunehmen wäre",
   R1: "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
 };
 /** Le vert du RÜCKWEG ne cite pas une ligne mais une PORTE : c'est la seule
@@ -697,7 +860,7 @@ export function kontrollenVon(tor) {
 
   // ② WRONG ACTOR — un refus de droit est écrit AVANT le magasin.
   const iSchreib = indexVon(korpus, IDIOM.sSet);
-  const rechtWo = tor.wache
+  const rechtAlt = tor.wache
     ? { nr: tor.wache.zeile, beleg: tor.wache.beleg }
     : (suche(korpus, IDIOM.recht, iSchreib >= 0 ? iSchreib : korpus.length)
       // …ET LE PREDICAT NOMME QUI LE DEMANDE (carte dressee sur les
@@ -706,8 +869,43 @@ export function kontrollenVon(tor) {
       || (tor.rechtePruefer
         ? suche(korpus, tor.rechtePruefer, iSchreib >= 0 ? iSchreib : korpus.length)
         : null));
+  // 01.10.2026 · Q-B1 ⑤ — DEUX FORMES DE GARDE APPRISES, CONSULTÉES EN DERNIER.
+  // Elles ne parlent que là où le vocabulaire d'avant n'a vu ni droit ni
+  // tolérance : un vert ou un « sans objet » d'hier ne change jamais de motif.
+  //  · l'ALIAS de la garde du fichier (`const wache = torWache(…)`), même
+  //    sous une condition — `korrekturAnfordern` ne garde que l'art MANAGER,
+  //    les trois autres arts sont libres par conception ; la garde lue est
+  //    écrite, son refus aussi ;
+  //  · le droit qui suit la ZONE dans un AUTRE fichier : la porte appelle une
+  //    fonction importée dont la définition juge par un prédicat `darfXxx`
+  //    et refuse sur-le-champ (`darfZoneUnterschreiben` pour `unterschreiben`).
+  const bisSchreib = iSchreib >= 0 ? iSchreib : korpus.length;
+  let rechtNeu = null;
+  let rechtLebtImmer = false;
+  if (schreibend && !rechtAlt && !tor.duldung) {
+    rechtNeu = tor.wacheAlias ? rechtMitRefus(korpus, tor.wacheAlias, bisSchreib, false) : null;
+    if (rechtNeu) rechtLebtImmer = true;   // une garde torWache relit la session à chaque appel
+    else if (tor.fremdRecht) rechtNeu = rechtMitRefus(korpus, tor.fremdRecht, bisSchreib, true);
+  }
+  const rechtWo = rechtAlt || rechtNeu;
+  // LES DEUX TOLÉRANCES DÉCLARÉES (Q-B1 ③ et Wortlaut 263 ⑥), chacune
+  // vérifiée, et seulement pour une porte que l'export déclare SANS domaine.
+  const spurFrueh = suche(korpus, IDIOM.spur);
+  const glockeImKorpus = korpus.some((z) => IDIOM.meldung.test(z.code)
+    || (tor.glocken ? tor.glocken.test(z.code) : false));
+  const feststellt = !!tor.feststellung && !IDIOM.entscheidet.test(name) && !!spurFrueh;
+  const feststellungFrei = feststellt && !!tor.ohneDomaene
+    && !IDIOM.rueckweg.test(name) && !glockeImKorpus;
+  const tatsacheWo = tor.tatsache && tor.ohneDomaene ? (() => {
+    const fehlt = new RegExp("!\\s*[A-Za-z_$][\\w$.]*\\b" + tor.tatsache.replace(/[$]/g, BS + "$") + "\\b");
+    // Tout le corps : le refus peut vivre dans l'aide locale que la façade
+    // appelle AVANT d'écrire (`rueckmeldungVorbereiten`), et dont elle rend
+    // le refus tel quel.
+    return suche(korpus, { test: (c) => fehlt.test(c) && /\bif\s*\(/.test(c) && /\b(?:return|throw)\b/.test(c) });
+  })() : null;
   k["WRONG ACTOR"] = !schreibend ? ohne(nichtSchreibend)
-    : (rechtWo ? gruen("", rechtWo) : (tor.duldung ? ohne(tor.duldung) : rot("W1")));
+    : (rechtWo ? gruen("", rechtWo) : (tor.duldung ? ohne(tor.duldung)
+      : (feststellungFrei ? ohne("W3") : (tatsacheWo ? ohne("W4") : rot("W1")))));
 
   // ③ LIVE RIGHT REMOVED — le droit est RELU à chaque appel : le contrôle
   //    s'appuie sur un argument de CET appel, jamais sur une valeur gardée
@@ -722,6 +920,9 @@ export function kontrollenVon(tor) {
     const zeileDesRechts = korpus.find((z) => z.nr === rechtWo.nr);
     const lebt = argumente.some((a) => a.length > 2 && new RegExp("\\b" + a + "\\b").test(zeileDesRechts.code))
       || /\bawait\b/.test(zeileDesRechts.code)
+      // L'ALIAS DE LA GARDE (Q-B1 ⑤) : c'est un `torWache`, qui relit la
+      // session et la matrice à chaque appel, exactement comme celle de l'export.
+      || rechtLebtImmer
       // L'ACCESSEUR VIVANT DE LA MAISON (23.09.2026) : `schreibRechteAktuell()`
       // relit la matrice du jour — surcharges des Stammdaten comprises — à
       // chaque appel. Un droit retiré en cours de session tombe au geste suivant.
@@ -1014,7 +1215,9 @@ export function kontrollenVon(tor) {
       : (!IDIOM.entscheidet.test(name) ? ohne("N0")
         : (zugriffsProtokoll ? ohne("N3")
           : (antwortetGlocke ? ohne("N4")
-            : (vorschlagAbgelehnt ? ohne("N6") : rot("N1"))))));
+            : (vorschlagAbgelehnt ? ohne("N6")
+              // Q-B1 ④ — LE LECTEUR DÉCLARÉ ET VÉRIFIÉ (`@leser`), en dernier.
+              : (tor.leser ? ohne("N7") : rot("N1")))))));
 
   // ⑪ RÜCKWEG — ce que la porte pose doit pouvoir se reprendre. Quatre
   //    questions dans l'ordre, et la dernière seule accuse :
@@ -1027,6 +1230,10 @@ export function kontrollenVon(tor) {
   //        nomme une sœur inexistante est refusée, la porte reste rouge.
   if (!schreibend) k["RÜCKWEG"] = ohne(nichtSchreibend);
   else if (IDIOM.rueckweg.test(name)) k["RÜCKWEG"] = ohne("R0");
+  // Q-B1 ① — LE CONSTAT VAUT R3. Un fait sorti de la maison n'a pas de chemin
+  // de retour. Lu avant la forme de l'écriture : la marque dit ce que la porte
+  // EST, et seule une porte qui la porte (vérifiée) passe par ici.
+  else if (feststellt) k["RÜCKWEG"] = ohne("R3");
   // R2 SE LIT AUSSI DANS LA FORME DE L'ÉCRITURE, pas seulement dans le nom.
   // Une porte qui REMPLACE un champ d'une pièce existante (`map`, une clé
   // réécrite) se défait par le même geste : marquer « reçu », trancher une
@@ -1061,8 +1268,33 @@ export function kontrollenVon(tor) {
     // chemin de retour que là où la lecture vaut SIGNATURE (« gelesen und
     // verstanden » d'un Aushang : `anschlaege.lesungZuruecknehmen`, R7) — et
     // là, la sœur existe, donc la recherche ci-dessus la trouve d'abord.
+    // 01.10.2026 · Q-B1 — LA PILE QUI N'EST QU'UN REPLI. Une aide d'écriture
+    // « remplace la fiche par son id, ou l'ajoute » (`findIndex`, puis
+    // `if (i < 0) return [...liste, x]`) EMPILE en apparence ; mais quand la
+    // porte a déjà REFUSÉ l'id inconnu (`const alt = liste.find(…)`, puis
+    // `if (!alt) return …`), la branche qui ajoute ne peut plus être prise :
+    // la porte remplace une fiche existante, et le même geste repose l'autre
+    // valeur (R2). Consulté en dernier, à la place du seul rouge.
+    const stapel = korpus.filter((z) => IDIOM.anhaengen.test(ohneLesung(z.code)));
+    const nurRepli = stapel.length > 0 && stapel.every((z) => (z.seg || 0) > 0
+      && /\bif\s*\(\s*[A-Za-z_$][\w$]*\s*<\s*0\s*\)/.test(z.code)
+      && korpus.some((y) => (y.seg || 0) === z.seg && /\bfindIndex\s*\(/.test(y.code)));
+    // …et la porte ne fabrique pas d'identifiant NEUF pour la fiche
+    // (`id: "dok-" + uid()`) : celle-là ajoute bel et bien une fiche.
+    const neueKennung = korpus.some((z) => !(z.seg || 0)
+      && /\bid\s*:\s*[^,}]*(?:\buid\s*\(|randomUUID)/.test(z.code));
+    let unbekanntAbgewiesen = false;
+    const gefunden = new Set();
+    for (const z of neueKennung ? [] : korpus) {
+      if (z.seg || 0) continue;
+      const f = /\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*[^;]*\.find\s*\(/.exec(z.code);
+      if (f) gefunden.add(f[1]);
+      const a = /\bif\s*\(\s*!\s*([A-Za-z_$][\w$]*)\s*\)\s*(?:return|throw)\b/.exec(z.code);
+      if (a && gefunden.has(a[1])) unbekanntAbgewiesen = true;
+    }
     k["RÜCKWEG"] = bruder ? gruen(RUECKWEG_WORT + bruder)
-      : (/(alsgelesen|markgelesen|lesemark|lesung)/i.test(name) ? ohne("R5") : rot("R1"));
+      : (/(alsgelesen|markgelesen|lesemark|lesung)/i.test(name) ? ohne("R5")
+        : (nurRepli && unbekanntAbgewiesen ? ohne("R2") : rot("R1")));
   }
   return k;
 }
@@ -1231,6 +1463,9 @@ export function balayen(wurzel = SRC, opt = {}) {
     const glocken = glockenVon(zeilen);
     const objekte = hilfsObjekte(zeilen, nz);
     const funktionen = hilfsFunktionen(zeilen, nz);
+    // Q-B1 ⑤ — l'alias de la garde du fichier, et le droit importé.
+    const wacheAlias = wacheAliasVon(nz);
+    const fremdRecht = fremdRechtVon(text, p, rechtePruefer);
     const rel = relSrc(p);
     for (const repo of repositoriesVon(text, p)) {
       // 01.10.2026 · clause 301 ④ — LE NOM NE FAIT PLUS LE MAGASIN. Le filtre
@@ -1260,6 +1495,17 @@ export function balayen(wurzel = SRC, opt = {}) {
           signatur: signaturVon(korpus),
           geschwister: namen,
           rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
+          // Q-B1 — les trois marques neuves, contrôlées dans `kontrollenVon`.
+          feststellung: feststellungErklaert(zeilen, m.zeile),
+          leser: leserErklaert(zeilen, m.zeile, p, text),
+          tatsache: tatsacheErklaert(zeilen, m.zeile),
+          // La porte est-elle déclarée SANS domaine à l'export (`ohneWache`) ?
+          ohneDomaene: (() => {
+            const w = wachen.get(repo.exportName);
+            return !!w && w.ohneWache.has(m.name);
+          })(),
+          wacheAlias,
+          fremdRecht,
           grundAmSchirm: grundAmSchirm(zeilen, m.zeile, SRC, m.name),
           glocken,
           gruendePruefer,
@@ -1305,6 +1551,8 @@ export function balayen(wurzel = SRC, opt = {}) {
         delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
         delete tor.rechtePruefer; delete tor.primitivBelegt;
         delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
+        delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
+        delete tor.wacheAlias; delete tor.fremdRecht;
         if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
         tore.push(tor);
       }
@@ -1332,6 +1580,10 @@ export const KRITERIEN = JSON.stringify({
   kontrollen: KONTROLLEN,
   idiome: Object.fromEntries(Object.entries(IDIOM).map(([k, v]) => [k, v.source])),
   tatSuffix: TAT_SUFFIX.source, tatWort: TAT_WORT.source,
+  // 01.10.2026 · Q-B1 — les marques lues au-dessus d'une porte, et les deux
+  // formes de garde apprises : la règle a changé, l'empreinte le dit.
+  marken: ["@rueckweg", "@grund-am-schirm", "@feststellung", "@leser", "@recht-folgt-tatsache"],
+  gelernt: ["wacheAlias", "fremdRecht", "nurRepli"],
 });
 
 // ------------------------------------------------------------

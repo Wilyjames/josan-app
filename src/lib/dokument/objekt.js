@@ -182,6 +182,11 @@ export const DOKUMENT_REFUS = {
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
+  // 01.10.2026 · Q-B1 ⑥ — UNE FASSUNG N'A QU'UNE SUITE. Deux versions neuves
+  // tirées de la même feuille feraient une chaîne qui bifurque : deux « v2 »,
+  // et personne ne saurait laquelle fait foi. Le refus nomme la suite qui
+  // existe déjà ; c'est d'elle qu'on repart.
+  schon_nachfolger:      "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.",
   // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN PAR LE
   // LEISTUNGSNACHWEIS-MANAGER. Chaque refus nomme ce qu'il n'a pas trouvé :
   // une table, une ligne, une ligne du vordruck qui reste vide.
@@ -901,10 +906,14 @@ export function zustandSetzen(dok, nach, { jetzt = null, von = null, grund = "" 
 //  `rapprochungPasst` le vérifie AVANT que l'état bouge : une photo déposée sur
 //  la version 1 pendant que la version 2 circule ne signe pas la version 2.
 // ------------------------------------------------------------
-export const rueckgabeEintrag = ({ dateiId, name = "", woche = "", version = null, am = null, von = null }) => ({
+export const rueckgabeEintrag = ({ dateiId, name = "", woche = "", version = null, am = null, von = null, empreinte = null }) => ({
   dateiId: txt(dateiId), name: txt(name), woche: txt(woche),
   version: Number(version) > 0 ? Number(version) : null,
   am: txt(am) || null, von: txt(von) || null,
+  // 01.10.2026 · Q-B1 ⑥ — l'EMPREINTE de la pièce déposée (SHA-256 de ses
+  // octets), pesée par la porte. C'est elle qui reconnaît le même dépôt
+  // rejoué. `null` = pas pesée (pas de WebCrypto) : elle ne se compare à rien.
+  empreinte: txt(empreinte) || null,
 });
 
 /** Le rapprochement colle-t-il ? `null` = oui, sinon un refus nommé. */
