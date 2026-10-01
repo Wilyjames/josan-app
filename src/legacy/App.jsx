@@ -96,7 +96,8 @@ import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
-import { frischGelesen } from "../lib/storage.js";
+import { frischGelesen, kontoAktuell } from "../lib/storage.js";
+import { anzeigeDokumente } from "../lib/unterwegs-mappe.js";
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
 //
@@ -266,7 +267,7 @@ import PhaseCTor from "../modules/phasec/PhaseCTor.jsx";
 // SECTION 4A · 29.09.2026 (clause 219) — les deux compteurs de la phase C :
 // les documents dont une mention obligatoire reste à compléter, et les
 // clients dont le LNW-Typ n'est pas réglé.
-import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY } from "../lib/dokument/ablage.js";
 import { offenePflicht } from "../lib/dokument/objekt.js";
 import { kundenStammVon, normKunde } from "../lib/kunden.js";
 // PHASE S · 30.09.2026 (clause 231) — la MÊME règle que celle que `packWeek`
@@ -369,7 +370,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
 import { kraftstoffOffenZahl, belegeFehlenZahl } from "../modules/kraftstoff/index.js";
-import { unterkunftFehltListe } from "../modules/unterkunft/index.js";
+import { unterkunftFehltListe, UnterkunftWaechter } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -443,7 +444,9 @@ import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/l
 // ------------------------------------------------------------
 import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
 import { useLohnKonfig } from "../modules/lohn/hooks.js";
-import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
+import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
+import { konditionenAnwenden } from "../modules/lohn/konditionen.js";
+import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
 // Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
@@ -1372,6 +1375,8 @@ export default function App({account,onSignOut}={}){
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
     setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
+    // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le demarrage.
+    konditionenAnwenden(await sGet(LOHN_KONDITIONEN_KEY,[]));
     // 13.09.2026 — `normUi` INTERPOSE ICI DETRUISAIT LE STANDARD DE LA MAISON.
     // Il reconstruit un objet de CINQ champs (theme, lang, fs, fsProzent,
     // schrift) et laisse tomber `standard` ; `hausStandard` cherchait ensuite
@@ -2226,14 +2231,8 @@ export default function App({account,onSignOut}={}){
   //  jamais « 0,00 € » ([[ein-unbekanntes-als-tatsache-zeigen]]).
   // ============================================================
   const saetzeCent=useMemo(()=>{
-    const liste=(data&&data.stammdaten&&data.stammdaten.mitarbeiter)||null;
-    if(!liste)return null;
-    const t={};
-    for(const ma of liste){
-      if(!ma||!ma.id)continue;
-      const satz=rateFor(data.stammdaten,ma.id,"");
-      if(typeof satz==="number"&&Number.isFinite(satz)&&satz>0)t[ma.id]=Math.round(satz*100);}
-    return t;
+    // E2b : la table est DATEE ; le taux d un Nachtrag se lit au jour du Zeitbefund.
+    return saetzeCentAm(data&&data.stammdaten);
   },[data&&data.stammdaten]);
   // ============================================================
   //  01.10.2026 · I1 (update 16, clause 222) — LA FILE UNIQUE REÇOIT SA
@@ -4735,6 +4734,9 @@ function Dispo(props){
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
           <AbwesenheitWaechter antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/>
+          {/* 01.10.2026 · Wortlaut 322 : la Pruefung de l Unterkunft tourne toute
+              seule, en arriere-plan ; elle inscrit des candidats, n engage rien. */}
+          <UnterkunftWaechter weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/>
           {/* 05.09.2026 · S74 — Sentinelle de l'Aufgabe SANS REPONSE : une
               tache donnee a une Abteilung qui ne dit rien pendant 24 h
               (aucune organisation, aucun statut) escalade en `kritisch` chez
@@ -5976,7 +5978,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     let kmS=0,fahrer=0,fzVerbrauch=null;const wege=[];
     team.forEach(p=>{
       const pd=p.perDay[d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)return;
-      const satz=rateFor(data.stammdaten,m.id,pd.funktion)||0;
+      const satz=rateFor(data.stammdaten,m.id,pd.funktion,dd)||0;
       if(satz>0)satzTreffer++;
       lohnS+=satz*(minB/60);
       if(minB>=(+vma.abStunden||8)*60)vmaS+=(+vma.satz||0);
@@ -6456,7 +6458,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Assistant de planification (Wortlaut 18.07) : Vorschlag des candidats
   // DISPONIBLES, classés « meilleur candidat » = disponible/veut travailler +
   // BONNE NOTE + MOINS CHER (Stundensatz dans la fonction) + charge équilibrée.
-  const kandidatSatz=(n,fn=null)=>{const m=maByName(data.stammdaten,n);return m?rateFor(data.stammdaten,m.id,fn):0;};
+  const kandidatSatz=(n,fn=null,datum)=>{const m=maByName(data.stammdaten,n);return m?rateFor(data.stammdaten,m.id,fn,datum):0;};
   const startVon=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
   // Proximité domicile → Baustelle (Planungs-Assistent) : instantané via PLZ/Ort.
   const naeheVon=(n,bAddr)=>bAddr?naehe(startVon(n),bAddr):{stufe:null,grund:""};
@@ -8538,7 +8540,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             const frei=befund.kandidaten;
             const busy=new Set(E.filter(x=>x.tag===d).map(x=>x.name));
             const vOf=(n)=>{const m=maByName(data.stammdaten,n);return dd&&m?((verf||{})[m.id]||{})[isoDay(dd)]||"":"";};
-            const saetze=frei.map(n=>kandidatSatz(n)).filter(s=>s>0);const minSatz=saetze.length?Math.min(...saetze):0;
+            const saetze=frei.map(n=>kandidatSatz(n,null,dd)).filter(s=>s>0);const minSatz=saetze.length?Math.min(...saetze):0;
             const nc={nah:C.green,mittel:C.amber,fern:C.slate};const nl={nah:tt("nah"),mittel:tt("mittel"),fern:tt("fern")};
             const team=b.pers.filter(p=>{const pd=p.perDay[d];return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
             // n°341 : un Sakra malade ne tient plus le poste — `teamHatSakra`
@@ -8550,7 +8552,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // convention maison — « abgerechnet ∥ gemeldet », comme weekEinsaetze —
             // alors que ce calcul-ci lisait l'inverse : il facturait le taux du
             // déclaré là où la paie retenait le facturé.
-            const teamKost=team.reduce((s,p)=>{const m=personDerZelle(data.stammdaten,p.perDay[d]).ma;return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion):0);},0);
+            const teamKost=team.reduce((s,p)=>{const m=personDerZelle(data.stammdaten,p.perDay[d]).ma;return s+(m?rateFor(data.stammdaten,m.id,p.perDay[d].funktion,dd):0);},0);
             // n°325 : ceux que LA PORTE écarte ont désormais leur propre bloc,
             // avec un motif plus riche (`sperrText` : le type de document, la
             // période du congé, le thème de la formation). Les en laisser une
@@ -8594,7 +8596,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // au panneau en fonction : il n'en recalcule aucune.
             const pastillenVon=(n)=>{
               const m=maByName(data.stammdaten,n);const nh=naeheVon(n,bAddr);
-                const satz=kandidatSatz(n);const st=m&&noteStufe(noten[m.id]);
+                const satz=kandidatSatz(n,null,dd);const st=m&&noteStufe(noten[m.id]);
                 // n°321 : `n` vient de `maNames` (Stammdaten) ; `arbzg` et
                 // `monthH` sont posées depuis le plan. Sans clé normalisée, le
                 // candidat dont le nom diverge paraît libre de toute charge et
@@ -9667,11 +9669,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         for(const p of (bl.pers||[])){
           const pd=p.perDay[sch.d];const m=personDerZelle(data.stammdaten,pd).ma;if(!m)continue;
           if(zielFn&&clean(pd.funktion)!==zielFn)continue;
-          const satzAlt=rateFor(data.stammdaten,m.id,pd.funktion)||0;
+          const satzAlt=rateFor(data.stammdaten,m.id,pd.funktion,dayDate(week.monday,sch.d))||0;
           if(!satzAlt)continue;
           for(const n2 of frei.slice(0,VU_KANDIDATEN)){
             const mn=maByName(data.stammdaten,n2);if(!mn)continue;
-            const satzNeu=rateFor(data.stammdaten,mn.id,pd.funktion)||0;
+            const satzNeu=rateFor(data.stammdaten,mn.id,pd.funktion,dayDate(week.monday,sch.d))||0;
             if(!satzNeu)continue;
             const gewinn=Math.round((satzAlt-satzNeu)*std*100)/100;
             if(gewinn<=0)continue;
@@ -14313,7 +14315,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 est l'identifiant de la ligne, résolu l.10038.
                 ============================================================ */}
             <td className="r fns">{r.L.rate?euro(r.L.grund):tt("kein Satz")}
-              {(()=>{const h=satzHerkunft(sd,id,r.funktion);
+              {(()=>{const h=satzHerkunft(sd,id,r.funktion,r.date);
                 if(h.art==="kein_satz")return null;
                 return(<div className="fns" style={{opacity:.75}}>{eurKurz(h.satz)} €/h
                   {h.art==="fest"?<> · {tt("fest")}</>
@@ -16870,7 +16872,9 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // jusqu'à la Mappe : un « aucun document » affiché sur une lecture qui n'a pas
   // eu lieu est un inconnu montré comme un fait (n°450).
   const maDokQ=useQuery({queryKey:DOKUMENTE_QK,queryFn:()=>dokumentAblage.liste()});
-  const maDokumente=maDokQ.data===undefined?null:(maDokQ.data||[]);
+  // L6 (01.10.2026) : la Mappe du jour vient de la lecture fraiche, sinon de la copie de l appareil, et le dit.
+  const maAnzeige=anzeigeDokumente({live:maDokQ.data,frisch:frischGelesen(DOKUMENTE_KEY),konto:kontoAktuell(),jetzt:new Date()});
+  const maDokumente=maAnzeige.dokumente;
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
   const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);
@@ -17212,6 +17216,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           welt:maWelt,materialJeKasten:maMaterialJeKasten,
           dokumente:maDokumente,person:maPerson}):null}
         onDokument={setMaDokId}
+        unterwegs={maAnzeige} maId={maPerson.maId} person={maPerson}
         // 01.10.2026 · S4 (§5) — LE GESTE « NICHT ERHALTEN ». En Nur-Ansicht,
         // aucun bouton n'est rendu : on n'écrit rien au nom d'un autre (n°303).
         onNichtErhalten={nurLesen?null:async(a)=>{
@@ -17236,7 +17241,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           n'entre pas au registre. */}
       {tab==="heute"&&maDokId&&<div data-anker="ma-dokument-tor">
         <MaDokument id={maDokId} dokumente={maDokumente} data={data} person={maPerson}
-          nurLesen={nurLesen} toast={toast} onAbmelden={viewAs?null:onHome}
+          nurLesen={nurLesen} toast={toast} onAbmelden={viewAs?null:onHome} unterwegs={maAnzeige}
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}
