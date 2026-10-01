@@ -23,7 +23,7 @@ import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { darfSchreiben as rolleDarf, schreibRechteAktuell } from "../../../lib/roles.js";
 import { frage } from "../../../lib/frage.js";
 import {
-  machbarkeit, anfrageSchnappschuss, ZEILEN_STAND, MACHBARKEIT_TEXT, AUSNAHME_TEXT, QUELLEN,
+  machbarkeit, anfrageSchnappschuss, MACHBARKEIT_TEXT, AUSNAHME_TEXT, QUELLEN,
   varianteFehler, annahmeFehler, varianteText,
 } from "../../../lib/zwilling/machbarkeit.js";
 import { MACHBARKEIT_WIRT_ANKER } from "../../../lib/zwilling/anker.js";

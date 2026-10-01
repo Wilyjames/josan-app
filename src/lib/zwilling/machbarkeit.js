@@ -398,7 +398,7 @@ export function machbarkeit({
   const planbarAm = (maId, code, nacht) => {
     const k = `${maId}|${code}|${nacht.iso}`;
     if (!planbarCache.has(k)) planbarCache.set(k,
-      maPlanbar(docsJePerson.get(maId) || [], dokumentTypen, [code], nacht.datum, sd).planbar);
+      maPlanbar(docsJePerson.get(maId) || [] /* dossier LU : sans pièce = lu et vide */, dokumentTypen, [code], nacht.datum, sd).planbar);
     return planbarCache.get(k);
   };
   const arbzgVorher = new Map();
@@ -655,7 +655,7 @@ function optionenRechnen({ auftrag, zeilen, nachtBefund, mitarbeiter, pruefen, p
     const kandidaten = [];
     for (const [, v] of nb.verdikt.get(l.code)) {
       if (v.ok || v.grund !== AUSNAHME.ANDERWEITIG_EINGEPLANT) continue;
-      const ursprung = (v.einsaetze || []).map((e) => {
+      const ursprung = v.einsaetze.map((e) => { // toujours posé avec ANDERWEITIG_EINGEPLANT
         // Le remplaçant possible À L'ORIGINE : les mêmes juges, sur la fonction
         // de là-bas, sans compter qui que ce soit que l'Auftrag mobilise déjà.
         let sicher = 0, zuBestaetigen = 0;
