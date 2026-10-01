@@ -7278,3 +7278,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    d'EFFACER elle-même la date résiduelle « 112.03.2026 » du formulaire
    vierge InfraGO, sans abîmer les traits du formulaire. Elle se retire donc
    du fichier vierge lui-même, et non par un cache posé à chaque sortie.]
+
+« Statut du matériel dans la Bemerkung. […] Aujourd'hui le document suit les manuels. -OUI C EST OK » ; « Checkliste, matériel. Votre original a des lignes fixes ; un article sans ligne part sur une feuille annexe. […] -  exact » ; « InfraGO. Votre vierge a douze lignes et les colonnes WGH et EB ; je remplis dix lignes et laisse WGH et EB vides, selon vos règles. - exact » ; « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire original ? -formulaire original »
+
+[→ (339) QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à
+   00h55. ① Le statut du matériel dans la Bemerkung : le document suit les
+   MANUELS (tous les matériels avec leur statut), c'est accepté ; la question
+   ouverte de la fenêtre 4 est close. ② Checkliste : les lignes fixes de
+   l'original restent, un article sans ligne part sur la feuille annexe.
+   ③ InfraGO : dix lignes remplies sur les douze, WGH et EB vides.
+   ④ L'APERÇU À L'ÉCRAN MONTRE LE FORMULAIRE ORIGINAL, et non plus la mise en
+   page de la maison.]
+
+« donne moi le bilan general de tout les update concept , changement etc » ; « non les concept ab lundi »
+
+[→ demande de bilan, le 02.10.2026 vers 01h00 : le bilan des CONCEPTS reçus
+   depuis lundi 28.09 (clauses 219 à 339), ce qui est en ligne, ce qui est
+   fait sans l'être, ce qui reste. Rendu à l'écran, par concept.]

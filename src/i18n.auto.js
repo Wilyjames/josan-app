@@ -2,6 +2,8 @@
 export default {
   "fr": {
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Formular im Original": "Formulaire original",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Entschieden am": "Décidé le",
     "Nicht vergleichbar": "Non comparable",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -11130,6 +11132,8 @@ export default {
   },
   "en": {
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Formular im Original": "Original form",
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Entschieden am": "Decided on",
     "Nicht vergleichbar": "Not comparable",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -22236,6 +22240,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Formular im Original": "Özgün form",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Entschieden am": "Karar tarihi",
     "Nicht vergleichbar": "Karşılaştırılamaz",
@@ -33344,6 +33350,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Formular im Original": "Formularz oryginalny",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Entschieden am": "Zdecydowano dnia",
     "Nicht vergleichbar": "Nieporównywalne",
@@ -44458,6 +44466,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
+    "Formular im Original": "Formular original",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Entschieden am": "Decis la",
     "Nicht vergleichbar": "Necomparabil",
