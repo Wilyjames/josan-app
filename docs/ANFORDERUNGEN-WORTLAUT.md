@@ -6965,3 +6965,18 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    avoir essayé toutes les familles, et il propose la plus proche. C'est
    l'étage de base du module de la clause 319, et il se mesure sur la
    question exacte de Wilfrid.]
+
+« Le concept est trop simpliste » ; « Je veux une version 2 ...enmene ca ds une nouvelle dimension » ; « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil » ; « Ok verbessern le concept..touche le en profondeur »
+
+[→ (321) LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
+   PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par
+   Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
+   fait foi. Elle ne reste pas un champ de question : l'assistant devient
+   une couche de la maison, présente dans chaque écran, qui aide chacun des
+   quinze profils et le Mitarbeiter dans sa propre langue et sur ses propres
+   faits, qui parle le premier quand quelque chose compte (briefing,
+   rappels, conséquences), qui mène des procédures pas à pas, qui simule et
+   compare, qui apprend de ce qu'on lui répond, et qui tient la frontière
+   des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
+   étapes A à C de la version 1 restent la base technique et s'exécutent
+   d'abord.]
