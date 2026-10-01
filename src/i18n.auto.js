@@ -31047,7 +31047,7 @@ export default {
     "Entscheidung zurücknehmen": "Kararı geri al",
     "Entscheidung zurückgenommen": "Karar geri alındı",
     "Begründung": "Gerekçe",
-    "Schuldfrage(n) zu entscheiden": "karara baglanacak kusur",
+    "Schuldfrage(n) zu entscheiden": "karara bağlanacak kusur",
     "kein Mitarbeiter genannt": "hiçbir çalışan belirtilmedi",
     "Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.": "Bir olayı kaydedin ve ilgili çalışanları belirtin. Adının geçmesi HİÇBİR puanı düşürmez: kusur her biri için elle karara bağlanır — ve karar geri alınabilir.",
     "Mitarbeiter auswählen …": "Çalışan seçin …",
