@@ -57,7 +57,8 @@
 //    .fall.suche.<booking|airbnb>, .fall.suche.fiche, .fall.fahrt-grund,
 //    .fall.schritt, .fall.schritt.weiter, .fall.schritt.zurueck,
 //    .bilanz, .fall.bekannt, .fall.bekannt.uebernehmen, .fall.bilanz,
-//    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern
+//    .fall.rueckblick, .fall.rueckblick.<wieder|nicht-wieder>, .fall.rueckblick.speichern,
+//    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -86,6 +87,8 @@ import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // WORTLAUT 322 — le signal d'un cas, UNE seule écriture pour l'écran et pour
 // le veilleur d'arrière-plan.
 import { signalFuerFall } from "../pruefung.js";
+// CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
+import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -184,6 +187,10 @@ export default function UnterkunftEntscheidung({
   akteur = "Verwaltung", geladen = true,
   mitarbeiterNamen = [], baustellenNamen = [],
   baustellenAdr = {}, tankAnfragen = null, weeks = [],
+  // CONCEPT §8 : juger si la maison choisie est encore disponible demande ses
+  // affectations. `null` ne vaut pas `[]` : sans elles, la réévaluation dit
+  // « non comparable » au lieu de « la maison a disparu ».
+  zuordnungen = null,
   kraftstoffWerte = null,
 }) {
   const [rueckblicke, setRueckblicke] = useState({});
@@ -1020,6 +1027,59 @@ export default function UnterkunftEntscheidung({
                     {eintrag.gebucht == null ? tt("Buchung: unbekannt")
                       : tt(eintrag.gebucht ? "Buchung: erfolgt" : "Buchung: nicht erfolgt")}
                   </span>
+                  {/* ============================================================
+                      CONCEPT §8 — LA RÉÉVALUATION CIBLÉE, AVEC SON HISTORIQUE.
+
+                      « Une demande conforme au budget ne relance pas tout le
+                      dossier. Une modification importante entraîne une
+                      réévaluation ciblée avec historique. »
+
+                      Ce bloc n'apparaît QUE si quelque chose a changé depuis
+                      le choix : un dossier dont les prémisses tiennent reste
+                      muet, et un Tank dans le budget ne le réveille pas.
+
+                      Il ne décide rien : il dit ce qui a changé, et rappelle
+                      sur quoi la décision avait été prise. Rouvrir reste un
+                      geste d'homme (le chemin de retour existe déjà :
+                      « zurücknehmen », avec son motif obligatoire).
+                      ============================================================ */}
+                  {(() => {
+                    const nb = neubewertung({ entscheidung: eintrag, fall: d,
+                      unterkuenfte, zuordnungen, anfragen: tankAnfragen, weeks,
+                      heute: heuteIso() });
+                    if (!nb || !nb.faellig) return null;
+                    return (
+                      <div className="uke-neubewertung" data-anker="unterkunft-entscheidung.fall.neubewertung">
+                        <span className="wchip amber">{tt("Neu bewerten")}</span>
+                        <ul className="uke-motiv">
+                          {nb.aenderungen.map((a) => (
+                            <li key={a.art}>{tt(a.text)}
+                              {a.vorher != null && <span className="fns">{" "}
+                                {a.vorher} → {a.nachher == null ? tt("weg") : a.nachher}</span>}</li>
+                          ))}
+                        </ul>
+                        {/* L'HISTORIQUE : sur quoi la décision avait été prise.
+                            Sans lui, « réévaluer » voudrait dire « recommencer à
+                            zéro », et le travail de celui qui avait décidé
+                            serait perdu. */}
+                        <span className="hint" data-anker="unterkunft-entscheidung.fall.neubewertung.historie">
+                          {`${tt("Entschieden am")} ${nb.historie.entschiedenAm}`}
+                          {nb.historie.entschiedenVon ? ` ${tt("von")} ${nb.historie.entschiedenVon}` : ""}
+                          {` · ${nb.historie.von} → ${nb.historie.bis || tt("offen")}`}
+                          {nb.historie.budgetEuro != null ? ` · ${tt("Budget")} ${euro(nb.historie.budgetEuro)}` : ""}
+                        </span>
+                        {/* CE QUI NE SE COMPARE PAS SE DIT AUSSI : une prémisse
+                            que la décision n'avait pas gardée, ou une source non
+                            lue, ne rouvre rien — et ne disparaît pas non plus. */}
+                        {nb.nichtVergleichbar.length > 0 && (
+                          <span className="hint" data-anker="unterkunft-entscheidung.fall.neubewertung.ungeprueft">
+                            {`${tt("Nicht vergleichbar")}: `}
+                            {nb.nichtVergleichbar.map((n) => `${tt(n.text)} (${tt(n.warum)})`).join(" · ")}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })()}
                   {clean(eintrag.wahl) === "unterkunft" && (
                     <div className="uke-schritte" data-anker="unterkunft-entscheidung.fall.schritt">
                       {UNTERKUNFT_SCHRITTE.map((st, i) => (
