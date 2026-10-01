@@ -63,7 +63,6 @@ const VUES = [
   "plan", "quartal", "bilanz", "monat", "datencenter", "dokumentation", // le socle
   "projekte",                                              // le cadre commandé, en lecture
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
-  "dokumente", "schulungen",                               // les pièces, avec le masque
   "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
   "msgs", "todos", "konto", "showroom",                    // le socle commun
@@ -122,6 +121,12 @@ describe("QM1 ② sa liste de vues est exactement celle-là", () => {
 
 describe("QM1 ③ les quatre vues retirées restent dehors, chacune pour sa raison", () => {
   const FERMEES = {
+    // 01.10.2026 : ces deux-ci ne sont pas un cloisonnement mais une regle de
+    // coherence. Un ecran d ecriture de la Verwaltung exige la permission
+    // d ecrire, et le concept ferme la Personalakte au Qualitaetsmanagement :
+    // il lit la validite des pieces au Datencenter, leur source unique.
+    dokumente: "un ecran d ecriture de la Verwaltung, et il n y ecrit pas",
+    schulungen: "la meme regle de coherence",
     entscheidungen: "le n°60 réserve les menus à Wilfrid",
     berichte: "la direction seule",
     durchfuehrung: "ceux qui planifient, surveillent ou paient",
@@ -141,7 +146,7 @@ describe("QM1 ③ les quatre vues retirées restent dehors, chacune pour sa rais
   });
 
   it("témoin positif : les vues qu'il DOIT avoir y sont bien", () => {
-    for (const vue of ["postfach", "ln", "dokumente", "datencenter", "projekte"]) {
+    for (const vue of ["postfach", "ln", "datencenter", "projekte", "loehne"]) {
       expect(DISPO_ALLOW[QM], vue).toContain(vue);
     }
   });

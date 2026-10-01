@@ -395,6 +395,18 @@ export const DISPO_ALLOW={
  //     Sa comparaison du plan et du constat (Aufgabe 6) passe par `plan`, par
  //     `ln` et par les deux blocs 07 et 08 de la Wochenbilanz, qui disent
  //     précisément ce qui est sans Leistungsnachweis et sans libération.
+ //   · `dokumente` et `schulungen` — et celles-ci ne sont pas un cloisonnement
+ //     mais une RÈGLE DE COHÉRENCE que le banc
+ //     `die-schreibtuer-von-state-verwaltung` tient : tout profil qui porte un
+ //     écran d'écriture de la Verwaltung doit aussi porter la permission
+ //     d'écrire, sinon l'écran lui montre des commandes que la porte refuse.
+ //     Or le concept lui ferme la Personalakte (§7 : « le service compétent
+ //     modifie ses données métier »), et lui donner le droit d'écriture pour
+ //     justifier une lecture serait l'inverse de ce qu'il demande. Il lit donc
+ //     la validité des pièces là où elle VIT : le `datencenter`, source unique
+ //     des documents, qu'il a. Et le masque du médical reste entier et
+ //     nécessaire, parce qu'il porte sur les MOTIFS de blocage, que le plan et
+ //     les radars lui montrent, et non sur l'écran de la Verwaltung.
  //   · `verlauf`, et c'était le conflit le plus net, retiré et rendu
  //  à Wilfrid. Le §12 du concept, qui est une section de PROPOSITION écrite le
  //  01.10 et non la version 1 qui fait foi, le donnait au neuvième rang pour
@@ -447,7 +459,7 @@ export const DISPO_ALLOW={
  //  détermine pas les salaires ».
  // ------------------------------------------------------------
  qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
-     "ln","bestaetigungen","dokumente","schulungen",
+     "ln","bestaetigungen",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "msgs","todos","konto","showroom"]};
@@ -1438,7 +1450,35 @@ export const SCHREIB_BEREICHE = {
   //  Qualitätsmanager, une fois créé, remplace ou rejoint ces trois-là. La
   //  Geschäftsführung peut de toute façon y ajouter un profil comme à tout
   //  autre domaine, sans toucher au code.
-  nichtkonformitaet: { label: "Nichtkonformitäten (QM-Register)", standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  01.10.2026 · LES TROIS DÉCISIONS DU REGISTRE (Q12, Q13, Q14), prises par
+  //  la fenêtre 1 sur délégation de Wilfrid (« tranche tout selon tes
+  //  Vorschlag… le travail ne doit plus s'arrêter »).
+  //
+  //  TROIS ACTES, ET ILS N'ENGAGENT PAS LA MÊME CHOSE. Le patron existe deux
+  //  fois dans cette maison, `nachtrag` contre `nachtrag_entscheiden` et
+  //  `entscheidung_vorschlag` contre `entscheidung` : un même objet se partage
+  //  en domaines quand les gestes n'ont pas le même poids. Le registre des
+  //  non-conformités est le troisième cas de cette famille.
+  //
+  //   · SIGNALER : tout profil, parce que la lettre de la DB nomme parmi les
+  //     sept origines « le signalement d'un collaborateur » et « la réclamation
+  //     d'un client ». Un registre dont la saisie serait réservée à trois
+  //     profils de direction perdrait deux de ses sept sources PAR RÈGLE, et un
+  //     registre incomplet par règle est pire qu'un registre négligé. Un
+  //     signalement n'est pas une évaluation : il entre sans gravité et sans
+  //     jugement, et quelqu'un d'autre l'évalue.
+  //   · ÉVALUER ET MESURER : le Qualitätsmanagement, titulaire. C'est sa
+  //     matière, nommée par les Aufgaben 4 à 7 du concept.
+  //   · CLORE : les trois profils de décision, et pas lui. Clore est une
+  //     DÉCISION, et « il ne donne pas d'ordre il vorschlagen » (Wortlaut 287).
+  //     Il propose la clôture par l'état du dossier ; un autre la prononce.
+  // ------------------------------------------------------------
+  nichtkonformitaet_melden: { label: "Nichtkonformität melden", standard: ALLE_PROFILE },
+  nichtkonformitaet: { label: "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)",
+    standard: ["master", "chefin", "teamleiter", "qm"] },
+  nichtkonformitaet_abschluss: { label: "Nichtkonformität abschließen",
+    standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------
   //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
   //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
