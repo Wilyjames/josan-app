@@ -136,6 +136,51 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
   return { anzahl: seiten.length, seiten, datei, herunterladen: () => pdfHerunterladen(datei) };
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · K1 — LE NACHWEIS-PAKET QUITTE L'APPAREIL (concept DB R16).
+//
+//  Le manifeste est du TEXTE, pas un PDF : il descend par un Blob construit
+//  ici, sans passer par une data URL (`pdfHerunterladen` en part d'une, parce
+//  que jsPDF en rend une ; en fabriquer une pour un manifeste de plusieurs
+//  centaines de pièces le ferait seulement grossir en mémoire).
+//
+//  CE QUI DESCEND EST CE QUI SE VÉRIFIE. Le fichier porte le manifeste tel
+//  quel, SA somme comprise : qui le relit recalcule la somme sur le JSON
+//  canonique (`nachweisPaketSumme`) et retrouve la même. Rien n'est ajouté,
+//  rien n'est retiré à la descente — un paquet reformaté serait un paquet
+//  invérifiable.
+// ------------------------------------------------------------
+
+/** Du texte, descendu sous son nom. Rend `true` quand le geste a été fait ;
+ *  cela ne prouve pas que l'utilisateur a gardé le fichier. */
+export function textHerunterladen({ name, text, type = "application/json" } = {}) {
+  const inhalt = String(text == null ? "" : text);
+  if (!inhalt) throw new Error("Keine Daten zum Herunterladen");
+  const url = URL.createObjectURL(new Blob([inhalt], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name || "Datei.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  return true;
+}
+
+/** Le manifeste du Nachweis-Paket, descendu sous le nom que
+ *  `nachweisPaketDateiname` lui donne (l'objet visé et la période). Le module
+ *  du manifeste se charge À LA DEMANDE : la porte de l'appareil n'entre pas au
+ *  démarrage pour un geste qui n'arrive qu'une fois par audit. */
+export async function nachweisPaketHerunterladen(manifest) {
+  if (!manifest || typeof manifest !== "object") throw new Error("Kein Nachweis-Paket");
+  const { nachweisPaketDateiname } = await import("./nachweisPaket.js");
+  return textHerunterladen({
+    name: nachweisPaketDateiname(manifest),
+    text: JSON.stringify(manifest, null, 2),
+    type: "application/json",
+  });
+}
+
 /** Le lien WhatsApp, ouvert dans un nouvel onglet (ou dans l'app WhatsApp
  *  sur un téléphone). Avec `noopener`, `window.open` rend `null` même quand
  *  la fenêtre s'ouvre : un blocage ne se MESURE donc pas ici, et l'écran dit
