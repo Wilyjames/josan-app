@@ -14302,6 +14302,32 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
+/* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
+   CHOIX D ETENDUE. Correction de Wilfrid, relayee par la fenetre
+   integratrice le 01.10.2026 : « l or revient a la liberation, le fond pale
+   au choix d etendue ».
+   J AVAIS ECRIT L INVERSE, et c est pourquoi cette correction compte. Le
+   30.09 j ai pose en commentaire, plus haut dans cette feuille, que
+   « liberer est un acte rare du QM : un bouton secondaire ». C etait un
+   jugement sur l importance d un acte, pas une mesure, et il n etait pas a
+   moi de le rendre. Resultat : l or allait au CHOIX d etendue, qui est un
+   reglage, et le geste qui fait sortir le document officiellement portait
+   l habit d un bouton secondaire.
+   Le bouton de liberation prend donc .btn-prim (dans
+   KontrolleVorbereiten.jsx, une ligne). Le RETRAIT reste secondaire :
+   defaire n est pas liberer.
+   Ici, la feuille rend au choix d etendue un fond PALE au lieu du degrade
+   dore : la pastille choisie se voit, mais elle ne crie plus plus fort que
+   l acte. Les memes jetons que le reste de la maison, aucune valeur neuve,
+   et la portee est bornee a .kvb-wahl pour que les pastilles des autres
+   ecrans gardent leur or. */
+.kvb-wahl .chip-pick.on{background:${C.primPale};color:var(--tx-gold);
+ border-color:${C.primSoft}}
+[data-theme=dark] .kvb-wahl .chip-pick.on{background:rgba(194,154,75,.14);
+ color:#E7CE8E;border-color:rgba(194,154,75,.4)}
+/* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
+
+
 
 
 

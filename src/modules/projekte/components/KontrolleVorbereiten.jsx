@@ -272,8 +272,14 @@ export default function KontrolleVorbereiten({
                 nomme ; les autres lisent qui peut la donner ---- */}
         {freigabeGelesen && darfFreigeben && (onFreigeben || onFreigabeZurueckziehen) &&
           <div className="kvb-freigabe" data-anker="kontrolle.freigabe">
+            {/* 01.10.2026, correction de Wilfrid relayee par la fenetre integratrice :
+                « l'or revient a la liberation, le fond pale au choix d'etendue ».
+                J'avais ecrit l'inverse le 30.09 (« liberer est un acte rare du QM :
+                un bouton secondaire »), et c'etait un jugement, pas une mesure.
+                L'or va donc au geste qui fait sortir le document. Le RETRAIT, lui,
+                reste secondaire : defaire n'est pas liberer. */}
             {!konflikt.freigegeben && onFreigeben &&
-              <button className="btn-ghost" type="button" disabled={freigabeLaeuft}
+              <button className="btn-prim" type="button" disabled={freigabeLaeuft}
                 title={freigabeLaeuft ? tt("Wird gespeichert …") : ""}
                 data-anker="kontrolle.freigeben" data-testid="kvb-freigeben" onClick={freigeben}>
                 ✓ {tt("Vorlage freigeben")} · {tt("Version")} {konflikt.interneVersion}
