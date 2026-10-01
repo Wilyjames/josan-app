@@ -45,7 +45,7 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, seriellesRepository, gelesenVersion, ausstehendeSchreibungen } from "../storage.js";
+import { sGet, sSet, seriellesRepository, gelesenVersion } from "../storage.js";
 import { torWache } from "../torwache.js";
 // n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
 // champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
@@ -186,20 +186,12 @@ const setze = (liste, dok) => {
 // est inscrit dans `verlauf/__tests__/aktionen-balayage.js` (rang 0) ; il ne
 // s'appelle surtout PAS `spure`, que le balayage lirait comme un émetteur à
 // objet et sur lequel il ne récolterait rien, en silence.
-//
-// 01.10.2026 · L5, §3.5 et §6.2 — `wer`, FACULTATIF : `{ akteur, rolle }`
-// quand celui qui agit n'est PAS le compte de la session. Un seul cas
-// aujourd'hui, le client qui signe sur l'appareil du Sakra : le Verlauf le
-// nomme, lui, comme acteur, sous le rôle « Kunde », et `imAuftragVon` dans
-// les détails nomme le Sakra. Sans `wer`, rien ne change : l'acteur est le
-// compte connecté, comme avant.
-const dokumentSpur = (aktion, dok, extra, wer = null) => {
+const dokumentSpur = (aktion, dok, extra) => {
   try {
     logEreignis({
       aktion, domaene: "dateien",
       ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
       details: extra || null,
-      ...(wer && wer.akteur ? { akteur: wer.akteur, rolle: wer.rolle || null } : {}),
     });
   } catch { /* une trace qui échoue ne change pas le fait */ }
 };
@@ -857,21 +849,11 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
    *  ============================================================
    */
-  async korrekturAnfordern(id, {
-    von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null,
-    // 01.10.2026 · L5, §3.5 — le Sakra qui tenait l'appareil quand le CLIENT a
-    // demandé une correction ou choisi le papier depuis le mode client. Il
-    // n'entre que dans la trace (`imAuftragVon`), et seulement pour ces deux
-    // arts : la demande du manager et celle du terrain sont faites par leur
-    // propre compte, il n'y a personne « pour qui » elles seraient faites.
-    imAuftragVon = null,
-  } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null } = {}) {
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
     }
-    const fuerWen = (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER)
-      ? akteurPerson(imAuftragVon) : null;
     if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
       const nein = wache("korrekturAnfordern");
       if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
@@ -912,10 +894,7 @@ const _ablageRoh = {
       // Le choix du papier n'ouvre AUCUNE tâche, et le journal le dit : un
       // lecteur du Verlauf ne doit pas avoir à le redéduire.
       aufgabe: gelesen ? gelesen.aufgabe : null,
-      // L5, §3.5 — depuis le mode client : l'acteur est le client sous le nom
-      // qu'il a déclaré, le Sakra est nommé à part.
-      imAuftragVon: fuerWen,
-    }, fuerWen ? { akteur: person, rolle: "Kunde" } : null);
+    });
     return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null };
   },
 
@@ -1545,10 +1524,6 @@ const _ablageRoh = {
     // 01.10.2026 · concept LN digital §6.2 et §6.3 — les preuves du geste et la
     // révision sur laquelle l'écran travaille.
     ereignisId = "", zeit = "", angaben = null, revision = null,
-    // 01.10.2026 · L5, §3.5 — la session du mode client (`kundenModusSitzung`),
-    // ou `null`. Avec elle, la porte exige l'identifiant d'événement et juge
-    // le document, la zone et l'hôte de la session (unterschrift.js).
-    kundenModus = null,
   } = {}) {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
@@ -1583,7 +1558,7 @@ const _ablageRoh = {
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
       zone, person, bild, kundenName, einsaetze,
       zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben, kundenModus,
+      ereignisId, empfangAm, angaben,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
       // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
       inhaltEmpreinte: praesentierteEmpreinte(dok),
@@ -1655,37 +1630,15 @@ const _ablageRoh = {
       // signer de la main est compté ici aussi.
       dossierVollstaendig: r.stand ? r.stand.dossierVollstaendig : null,
       papierOffen: r.stand && r.stand.papierOffen ? r.stand.papierOffen.length : null,
-      // L5, §3.5 — « DEUX PERSONNES RESTENT DISTINGUÉES ». Pour la zone du
-      // client, l'acteur du Verlauf est le nom qu'il a DÉCLARÉ (jamais une
-      // identité vérifiée : le rôle dit « Kunde »), et le Sakra connecté est
-      // nommé à part, comme celui pour qui l'appareil était tenu. `modus` dit
-      // si le geste est passé par le mode protégé.
-      imAuftragVon: u.von || null,
-      modus: u.modus || null,
-    }, u.von ? { akteur: u.name, rolle: "Kunde" } : null);
-    // ------------------------------------------------------------
-    //  L5, §8 et doctrine B — LA SIGNATURE QUI ATTEND SON RÉSEAU. Hors ligne,
-    //  `sSet` ne lève pas : il met la clé en file (storage.js, P8) avec la
-    //  saisie, et l'heure du geste voyage DANS la fiche (`zeit`). La porte ne
-    //  le cachait pas, elle ne le disait pas non plus : l'écran affichait
-    //  « gespeichert » pour un geste que le serveur n'a pas encore vu. Le
-    //  concept l'interdit (« un enregistrement interrompu reste “nicht
-    //  bestätigt” jusqu'à réponse du serveur »). `ausstehend` le dit : `true`
-    //  quand la clé des documents attend encore dans la file, `false` quand
-    //  elle n'y est pas. Une seule entrée par clé (P8) : si la clé attend, ce
-    //  geste attend avec elle.
-    // ------------------------------------------------------------
-    const ausstehend = ausstehendeSchreibungen()
-      .some((e) => e && typeof e.key === "string" && e.key.endsWith(DOKUMENTE_KEY));
+    });
     return {
-      dokument: fertig, vollstaendig: r.vollstaendig, stand: r.stand, ausstehend,
+      dokument: fertig, vollstaendig: r.vollstaendig, stand: r.stand,
       // Sans identifiant d'événement, la porte ne peut pas rendre un nouvel
       // essai idempotent : elle ne le CACHE PAS. Le second essai se heurtera
       // au refus `zone_schon_unterschrieben` (une seule signature par zone),
       // donc il ne fabriquera jamais une seconde signature — mais l'écran doit
       // pouvoir dire « réessayez, rien n'est perdu » plutôt que de montrer un
-      // refus énigmatique. L5 (mode client) l'a rendu obligatoire DANS le mode
-      // (unterschrift.js, `kundenModus`) ; hors du mode, ceci reste le témoin.
+      // refus énigmatique. L5 (mode client) rendra l'identifiant obligatoire.
       ohneEreignisKennung: !u.ereignisId,
       ...(rueck ? { rueckmeldung: rueck } : {}),
     };

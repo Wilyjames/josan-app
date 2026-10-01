@@ -13386,4 +13386,43 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .fnl-zeile-aus{flex-direction:column;align-items:flex-start}
 }
 /* ---- fin ANKER-W7-FUNKTIONSLISTE ---- */
+/* ---- ANKER-L5-KUNDENMODUS ----
+   01.10.2026 . L5, concept LN digital par. 3.5 : le telephone du Sakra dans la
+   main du Bauueberwacher. Le voile est pose sous body (portail) et couvre TOUT,
+   la cloche, le menu et les toasts compris (z-index au-dessus de la barre hors
+   ligne a 9800) : le client ne voit que le document et sa zone. Fond opaque :
+   un voile translucide laisserait lire les autres dossiers dessous. */
+.kmo-voile{position:fixed;inset:0;z-index:10000;background:var(--flaeche);overflow-y:auto;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ padding:calc(var(--sp-3) + env(safe-area-inset-top)) var(--sp-3) calc(var(--sp-3) + env(safe-area-inset-bottom))}
+.kmo-rahmen{box-sizing:border-box;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.kmo-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.kmo-kopf>strong{font-size:var(--fs-lg)}
+.kmo-geraet{color:${C.slate};font-size:var(--fs-sm);flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.kmo-sakra{margin-left:auto;min-height:var(--tap)}
+.kmo-netz{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-sm)}
+.kmo-block{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ border:1px solid ${C.line};border-radius:12px;background:var(--flaeche-tief);padding:var(--sp-3)}
+.kmo-block>h3{margin:0;font-size:var(--fs-lg)}
+.kmo-daten{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0}
+.kmo-daten dt{color:${C.slate};font-size:var(--fs-sm)}
+.kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
+.kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
+.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:#fff}
+.kmo-gross{overflow-x:auto}
+.kmo-gross .kmo-seite{width:200%;max-width:none}
+.kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.kmo-feld .inp{min-height:var(--tap)}
+.kmo-hinweis{margin:0;color:${C.slate};font-size:var(--fs-sm)}
+.kmo-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.kmo-akt>button{min-height:var(--tap)}
+.kmo-fehler{margin:0;padding:var(--sp-2);border-radius:10px;background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.kmo-quittung{margin:0;overflow-wrap:break-word}
+@media (max-width:430px){
+ .kmo-voile{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .kmo-sakra{margin-left:0;width:100%}
+ .kmo-akt>button{flex:1 1 100%}
+ .kmo-daten{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin ANKER-L5-KUNDENMODUS ---- */
 `;

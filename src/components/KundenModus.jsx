@@ -47,6 +47,12 @@ import {
 import { GERAET_DES_SAKRA } from "../lib/dokument/unterschrift.js";
 import SignaturPad from "./SignaturPad.jsx";
 
+/** Décision 31 — la consigne de la Blockschrift, mot pour mot celle que la
+ *  fenêtre 4 pose à côté du champ de DokumentAnsicht. Elle dit aussi qu'elle
+ *  n'est pas vérifiée : aucune porte ne juge la casse. */
+export const BLOCKSCHRIFT_HINWEIS =
+  "Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.";
+
 /** Le voile se pose sous <body> quand il y a un DOM ; sans DOM (banc de
  *  rendu), il se rend sur place — le banc lit le même arbre. */
 function Voile({ children }) {
@@ -122,10 +128,11 @@ export function KundenModusAusgang({ gastgeber = "", gastgeberPruefen = null, on
           data-anker="kundenmodus.entsperren" onClick={pruefen}>{tt("Entsperren")}</button>
         {typeof onAbmelden === "function" &&
           <button type="button" className="btn-ghost" disabled={laeuft}
-            title={tt("Ohne Passwort: abmelden. Die App zeigt danach die Anmeldung, nicht das Profil des Sakra.")}
+            title={laeuft ? tt("Wird geprüft …") : tt("Ohne Passwort: abmelden. Die App zeigt danach die Anmeldung, nicht das Profil des Sakra.")}
             data-anker="kundenmodus.abmelden" onClick={abmelden}>{tt("Abmelden")}</button>}
         {typeof onZurueck === "function" &&
           <button type="button" className="btn-ghost" disabled={laeuft}
+            title={laeuft ? tt("Wird geprüft …") : undefined}
             data-anker="kundenmodus.zurueck-zum-kunden" onClick={onZurueck}>{tt("Zurück zum Kunden")}</button>}
       </div>
     </section>
@@ -251,7 +258,9 @@ export default function KundenModus({
         art: KUNDE_ENTSCHEIDUNG.UNTERSCHREIBEN,
         name: u ? u.name : clean(name), zeit: u ? u.zeit : geste.current.zeit,
         geraet: u ? u.geraet : geraetHinweis(sitzung),
-        ausstehend: r.ausstehend === true, wiederholung: r.wiederholung === true,
+        // `false` seul vaut « parti » ; `true` attend, `null` n'a pas été
+        // mesuré — et un inconnu ne se montre pas comme une confirmation.
+        bestaetigt: r.ausstehend === false, wiederholung: r.wiederholung === true,
       });
       setSchritt("fertig");
     } catch (e) {
@@ -333,8 +342,10 @@ export default function KundenModus({
               <input className="inp" value={name} autoCapitalize="characters" autoComplete="off"
                 aria-label={tt("Name des Unterzeichners beim Kunden")} data-anker="kundenmodus.kundenname"
                 onChange={(e) => setName(e.target.value)} />
-              {/* Décision 31 : une consigne à l'humain, jamais un refus. */}
-              <small className="kmo-hinweis">{tt("Bitte in Druckbuchstaben (Blockschrift).")}</small>
+              {/* Décision 31 : une consigne à l'humain, jamais un refus. La
+                  MÊME phrase que DokumentAnsicht (fenêtre 4) : une consigne,
+                  un texte, six langues tenues une fois. */}
+              <small className="kmo-hinweis" data-anker="kundenmodus.blockschrift-hinweis">{tt(BLOCKSCHRIFT_HINWEIS)}</small>
             </label>
             {(Array.isArray(felder) ? felder : []).map((f) => (
               <label className="kmo-feld" key={f}>
@@ -380,6 +391,7 @@ export default function KundenModus({
                 data-anker="kundenmodus.bestaetigen" onClick={bestaetigen}>
                 {tt("Unterschrift bestätigen")} · {tt("Version")} {version}</button>
               <button type="button" className="btn-ghost" disabled={laeuft}
+                title={laeuft ? tt("Wird gespeichert …") : undefined}
                 data-anker="kundenmodus.zurueck" onClick={() => { setSchritt("ansehen"); setFehler(""); }}>{tt("Zurück")}</button>
             </div>
           </section>}
@@ -404,7 +416,8 @@ export default function KundenModus({
                 onClick={() => anfrage(schritt === "korrektur" ? KORREKTUR_ANFRAGE_ART.KUNDE : KORREKTUR_ANFRAGE_ART.PAPIER)}>
                 {tt("Senden")}</button>
               <button type="button" className="btn-ghost" disabled={laeuft}
-                onClick={() => { setSchritt("ansehen"); setFehler(""); }}>{tt("Zurück")}</button>
+                title={laeuft ? tt("Wird gespeichert …") : undefined}
+                data-anker="kundenmodus.anfrage-zurueck" onClick={() => { setSchritt("ansehen"); setFehler(""); }}>{tt("Zurück")}</button>
             </div>
           </section>}
 
@@ -415,15 +428,15 @@ export default function KundenModus({
             {/* 5 — RECEVOIR CONFIRMATION, et ne jamais dire « bestätigt » pour
                 ce que le serveur n'a pas encore vu (§8). */}
             {ergebnis.art === KUNDE_ENTSCHEIDUNG.UNTERSCHREIBEN && <>
-              {ergebnis.ausstehend
-                ? <span className="wchip amber" data-anker="kundenmodus.ausstehend">{tt("lokal erfasst — nicht bestätigt")}</span>
-                : <span className="wchip green" data-anker="kundenmodus.gespeichert">{tt("gespeichert")}</span>}
+              {ergebnis.bestaetigt
+                ? <span className="wchip green" data-anker="kundenmodus.gespeichert">{tt("gespeichert")}</span>
+                : <span className="wchip amber" data-anker="kundenmodus.ausstehend">{tt("lokal erfasst — nicht bestätigt")}</span>}
               <p className="kmo-quittung">
                 {tt(zoneLabel)} · {unterschriftZeile({ name: ergebnis.name, zeit: ergebnis.zeit })}
                 {ergebnis.geraet ? ` · ${geraetText(ergebnis.geraet)}` : ""}
               </p>
-              {ergebnis.ausstehend &&
-                <p className="kmo-hinweis">{tt("Kein Netz: die Unterschrift liegt auf diesem Gerät und wird automatisch gesendet. Die Uhrzeit ist die Ihrer Unterschrift.")}</p>}
+              {!ergebnis.bestaetigt &&
+                <p className="kmo-hinweis">{tt("Vom Server noch nicht bestätigt: die Unterschrift liegt auf diesem Gerät und wird automatisch gesendet. Die Uhrzeit ist die Ihrer Unterschrift.")}</p>}
               {ergebnis.wiederholung &&
                 <p className="kmo-hinweis">{tt("Diese Unterschrift war schon gespeichert — es entsteht keine zweite.")}</p>}
             </>}

@@ -280,6 +280,11 @@ export const DOKUMENT_REFUS = {
     "Im Kundenmodus wird nur die Zone des Kunden unterschrieben.",
   kundenmodus_anderer_gastgeber:
     "Der Kundenmodus gehört zum Gerät des Sakra, der ihn geöffnet hat.",
+  // Les Schichten du document ne sont pas lues : dire « personne n'y porte le
+  // code » serait un inconnu montré comme un fait. On dit qu'on ne sait pas,
+  // et que le papier reste ouvert (décision 23 : le refus nomme sa sortie).
+  kundenmodus_schichten_ungelesen:
+    "Die Schichten dieses Dokuments sind noch nicht gelesen — wer das Gerät für den Kunden halten darf, ist noch unbekannt. Die Unterschrift auf dem Papier bleibt offen.",
 };
 
 // ------------------------------------------------------------

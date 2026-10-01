@@ -26,8 +26,11 @@
 //     « Bauüberwacher unterschreiben lassen » ; reçue par MaDokument, qui
 //     ouvre le mode ou montre le refus avec sa sortie.
 //   · `kundenModusSitzung` — lancée par MaDokument à l'ouverture ; reçue par
-//     l'écran KundenModus et par la PORTE (`dokumentAblage.unterschreiben`,
-//     option `kundenModus`), qui la juge à chaque geste.
+//     l'écran KundenModus et par `kundenModusSchreiben`, qui la juge à chaque
+//     geste avant la porte du magasin.
+//   · `kundenModusSchreiben` — lancée par MaDokument au geste « Unterschrift
+//     bestätigen » du mode ; reçue par l'écran KundenModus (confirmation, ou
+//     refus sous le pad avec le trait gardé).
 //   · `kundenAngabenFelder` — lancée par KundenModus ; elle dit quels champs
 //     le MODÈLE demande au client (§3.5 : « sa fonction et son organisation
 //     sont saisies si le modèle les demande »).
@@ -148,6 +151,15 @@ export const KUNDEN_ANGABE_LABEL = Object.freeze({
 export function kundenModusPruefen({ dokument = null, gabarit = null, person = null, einsaetze = null } = {}) {
   const d = normDokument(dokument);
   if (!d) return { refus: refus("unbekanntes_dokument") };
+  // Les Schichten NON LUES ne se jugent pas comme des Schichten VIDES :
+  // `darfZoneUnterschreiben` lirait `null` comme « personne n'y porte le
+  // code », un inconnu montré comme un fait. Le mode refuse de s'ouvrir, dit
+  // qu'il ne sait pas, et nomme le papier (décision 23 : le refus nomme sa
+  // sortie). Ce refus passe AVANT celui de la zone : sans le plan, on ne sait
+  // même pas qui a le droit de tenir l'appareil.
+  if (!Array.isArray(einsaetze)) {
+    return { refus: refus("kundenmodus_schichten_ungelesen", { ausweg: { papier: true } }) };
+  }
   const zonen = kundenZonen(gabarit);
   if (!zonen || !zonen.length) {
     return { refus: refus("kein_kundenfeld", { gelesen: zonen !== null, ausweg: { papier: true } }) };
@@ -163,6 +175,11 @@ export function kundenModusPruefen({ dokument = null, gabarit = null, person = n
       }),
     };
   }
+  // Le refus de la zone remonte TEL QUEL, avec son texte : `nicht_zustaendig`
+  // (un autre tient l'appareil, nommé) ou celui de la décision 23 que la
+  // fenêtre 4 pose dans cette même fonction (personne sur les Schichten ne
+  // porte 150, 175, 325 ou 350 ; le papier reste ouvert). Ce fichier n'ajoute
+  // AUCUN hôte et ne réécrit aucun refus : l'écran lit `refus.text`.
   const nein = darfZoneUnterschreiben(zone, person, d, einsaetze, { kundenName: "" });
   if (nein && nein.code !== "kunde_ohne_name") return { refus: nein };
   return { zone, felder: kundenAngabenFelder(gabarit, zone.id) };
@@ -184,6 +201,60 @@ export function kundenModusSitzung({ dokument = null, zone = null, person = null
     gastgeber, gastgeberMaId: txt(person && (person.maId || person.id)) || null,
     geoeffnetAm: txt(am) || null,
   });
+}
+
+/**
+ *  L'ÉCRITURE DU MODE, ce que MaDokument appelle au geste « Unterschrift
+ *  bestätigen ». Trois temps, et aucun n'est sautable :
+ *   ① la règle du mode (`kundenModusGesteFehler`, unterschrift.js) : un
+ *     identifiant d'événement, le document présenté, la zone du client,
+ *     l'appareil du Sakra qui a ouvert le mode. La MÊME fonction que la porte
+ *     pure appelle quand `kundenModus` lui parvient ;
+ *   ② la porte du magasin (`ablage.unterschreiben`), qui rejuge le droit, la
+ *     zone, l'état, l'idempotence par l'identifiant, et range. On lui passe
+ *     `kundenModus` : elle le transmettra à la porte pure dès que la ligne du
+ *     rapport L5 sera posée dans ablage.js ;
+ *   ③ LA FILE (§8, doctrine B) : `ausstehend` dit si la clé des documents
+ *     attend encore son réseau. `true` attend, `false` est parti, `null` n'a
+ *     pas été mesuré (aucune lecture de la file fournie) — et l'écran ne dit
+ *     « gespeichert » que sur `false`.
+ *
+ *    ablage        l'objet qui porte `unterschreiben` (dokumentAblage)
+ *    dokumentId    le document que l'on écrit
+ *    gabarit       le gabarit de la version présentée
+ *    sitzung       la session figée à l'ouverture
+ *    warteschlange () → [{ key }] — `ausstehendeSchreibungen` de storage.js
+ *    dokumenteKey  la clé du magasin des documents (DOKUMENTE_KEY)
+ *  Rend le résultat de la porte, augmenté de `ausstehend`, ou `{ refus }`.
+ */
+export async function kundenModusSchreiben({
+  ablage = null, dokumentId = "", gabarit = null, sitzung = null, person = null, einsaetze = null,
+  bild = null, kundenName = "", angaben = null, ereignisId = "", zeit = "",
+  warteschlange = null, dokumenteKey = "",
+} = {}) {
+  const zonen = kundenZonen(gabarit);
+  const zid = sitzung ? txt(sitzung.zone) : "";
+  // Une zone que le gabarit ne déclare pas comme celle du client part à la
+  // règle sous sa forme nue (`{ id }`) : la règle la refuse en la nommant.
+  const zone = (zonen && zonen.find((z) => z.id === zid)) || { id: zid };
+  const nein = kundenModusGesteFehler(sitzung, { dokumentId, zone, person, ereignisId });
+  if (nein) return { refus: nein };
+  if (!ablage || typeof ablage.unterschreiben !== "function") {
+    return { refus: refus("unbekanntes_dokument", { id: txt(dokumentId) || null }) };
+  }
+  const r = await ablage.unterschreiben(txt(dokumentId), gabarit, {
+    zone: zone.id, bild, person, kundenName, einsaetze: Array.isArray(einsaetze) ? einsaetze : [],
+    angaben, ereignisId, zeit, kundenModus: sitzung,
+  });
+  if (!r || r.refus) return r || { refus: refus("ohne_strich") };
+  return { ...r, ausstehend: wartetAufNetz(typeof warteschlange === "function" ? warteschlange() : null, dokumenteKey) };
+}
+
+/** La clé des documents attend-elle encore dans la file ? `null` quand la file
+ *  n'a pas été lue — jamais `false`, qui dirait « parti ». */
+export function wartetAufNetz(schreibungen, key) {
+  if (!Array.isArray(schreibungen) || !txt(key)) return null;
+  return schreibungen.some((e) => e && typeof e.key === "string" && (e.key === key || e.key.endsWith(key)));
 }
 
 /** La mention de l'appareil, telle que la fiche et le PDF la portent déjà :

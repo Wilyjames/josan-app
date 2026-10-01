@@ -1106,10 +1106,6 @@ export default function DokumentAnsicht({
                     <span className="dka-e-grund">
                       {tt(nein.text)}{Array.isArray(nein.personen) && nein.personen.length ? ` (${nein.personen.join(", ")})` : ""}
                     </span>}
-                  {/* Décision 23 — le refus de la zone du client nomme AUSSI sa
-                      sortie : qui peut tenir l'appareil, ou le papier. */}
-                  {!z.unterschrift && nein && nein.ausweg && nein.ausweg.text &&
-                    <span className="dka-e-grund" data-anker="dokument.unterschrift-ausweg">{tt(nein.ausweg.text)}</span>}
                   {kannModus &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.kundenmodus-oeffnen"
                       title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}

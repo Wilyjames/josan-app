@@ -177,37 +177,6 @@ export function personenMitCodes(einsaetze, codes) {
 }
 
 /**
- *  01.10.2026 · DÉCISION 23 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md),
- *  **DROIT** — « La liste des hôtes ne s'étend pas, et le refus devient
- *  utilisable. » La zone `kunde` refusait en nommant la règle ; elle nomme
- *  maintenant AUSSI la sortie. La liste reste celle des quatre codes : ce
- *  fichier n'ajoute AUCUN hôte, il dit où l'on peut aller.
- *
- *  Trois situations, et elles ne se disent pas pareil :
- *   · `ungelesen`  les Schichten n'ont pas été lues (`einsaetze` n'est pas une
- *                  liste). Dire « personne n'a le code » serait un inconnu
- *                  montré comme un fait : on dit qu'on ne sait pas ;
- *   · `kein_sakra` lues, et personne n'y porte 150, 175, 325 ou 350 : le
- *                  client ne peut signer sur aucun appareil de la maison, le
- *                  papier reste ouvert ;
- *   · `anderer`    il y a une Sakra, et ce n'est pas l'appareil qu'on tient :
- *                  le refus nomme les personnes, et le papier.
- *  Dans les trois cas `papier: true` — la signature sur papier ne se ferme
- *  jamais (Wortlaut 260 : « on doit aussi pouvoir signer sur la version
- *  papier »).
- */
-export const KUNDE_AUSWEG_SATZ = Object.freeze({
-  ungelesen: "Die Schichten dieses Dokuments sind noch nicht gelesen — wer das Gerät für den Kunden halten darf, ist noch unbekannt. Auf Papier bleibt die Unterschrift offen.",
-  kein_sakra: "Auf den Schichten dieses Dokuments steht niemand mit dem Code 150, 175, 325 oder 350 — der Kunde unterschreibt auf Papier.",
-  anderer: "Der Kunde unterschreibt auf dem Gerät des Sakra dieser Schichten — oder auf Papier.",
-});
-
-function kundeAusweg(einsaetze, sakras) {
-  const lage = !Array.isArray(einsaetze) ? "ungelesen" : sakras.length ? "anderer" : "kein_sakra";
-  return { lage, papier: true, text: KUNDE_AUSWEG_SATZ[lage] };
-}
-
-/**
  *  01.10.2026 · L5, concept LN digital §3.5 — CE QUE LA PORTE JUGE EN PLUS
  *  QUAND LE TÉLÉPHONE EST DANS LA MAIN DU CLIENT.
  *
@@ -218,12 +187,24 @@ function kundeAusweg(einsaetze, sakras) {
  *  l'appelle, et que kundenmodus.js importe ce fichier : l'inverse ferait un
  *  cycle.
  *
- *  Ce qui lance la règle : `unterschreiben` quand l'appelant passe
- *  `kundenModus` — c'est-à-dire `dokumentAblage.unterschreiben`, appelé par
- *  l'écran KundenModus. Qui reçoit le refus : cet écran, qui le montre sous le
- *  pad et garde le trait (§3.5 : « le trait reste récupérable »).
+ *  Ce qui lance la règle, à DEUX endroits et avec la même fonction :
+ *   · `kundenModusSchreiben` (kundenmodus.js), que MaDokument appelle au geste
+ *     « Unterschrift bestätigen » du mode, AVANT la porte du magasin ;
+ *   · la porte pure `unterschreiben` (plus bas) quand l'appelant passe
+ *     `kundenModus`. `dokumentAblage.unterschreiben` ne transmet pas encore
+ *     cette option (ablage.js appartient à la fenêtre 4 ce jour-là : la ligne
+ *     est au rapport L5) ; tant qu'elle n'est pas posée, c'est la première
+ *     des deux qui juge.
+ *  Qui reçoit le refus : l'écran KundenModus, qui le montre sous le pad et
+ *  garde le trait (§3.5 : « le trait reste récupérable »).
  */
-export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, person = null } = {}) {
+export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, person = null, ereignisId = "" } = {}) {
+  // L'identifiant d'événement D'ABORD : sans lui, rien ne peut être repris, et
+  // un nouvel essai tomberait sous les yeux du client comme un refus (§6.3).
+  // La règle vit ici, une fois, pour que la porte pure et l'hôte du mode
+  // (`kundenModusSchreiben`) jugent avec la même fonction.
+  const zid0 = zone && typeof zone === "object" ? txt(zone.id) : txt(zone);
+  if (!txt(ereignisId)) return refus("ereignis_ohne_kennung", { zone: zid0 || null });
   if (!sitzung || typeof sitzung !== "object") return refus("kundenmodus_anderes_dokument", { dokument: txt(dokumentId) || null });
   if (txt(dokumentId) !== txt(sitzung.dokumentId)) {
     return refus("kundenmodus_anderes_dokument", { dokument: txt(dokumentId) || null, vorgelegt: txt(sitzung.dokumentId) || null });
@@ -285,12 +266,7 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   }
   if (r.art === RECHT_ART.KUNDE) {
     const sakras = personenMitCodes(einsaetze, SAKRA_CODES);
-    if (!sakras.some((n) => gleicherName(n, name))) {
-      return refus("nicht_zustaendig", {
-        zone: zone.id, personen: sakras, codes: [...SAKRA_CODES],
-        ausweg: kundeAusweg(einsaetze, sakras),
-      });
-    }
+    if (!sakras.some((n) => gleicherName(n, name))) return refus("nicht_zustaendig", { zone: zone.id, personen: sakras });
     return txt(kundenName) ? null : refus("kunde_ohne_name", { zone: zone.id });
   }
   return refus("zone_nur_papier", { zone: zone.id });
@@ -458,8 +434,7 @@ export function unterschreiben(dokument, zonen, {
   //  puis l'idempotence plus bas.
   // ------------------------------------------------------------
   if (kundenModus) {
-    if (!txt(ereignisId)) return { refus: refus("ereignis_ohne_kennung", { zone: z.id }) };
-    const nein = kundenModusGesteFehler(kundenModus, { dokumentId: d.id, zone: z, person });
+    const nein = kundenModusGesteFehler(kundenModus, { dokumentId: d.id, zone: z, person, ereignisId });
     if (nein) return { refus: nein };
   }
   // ------------------------------------------------------------

@@ -35,7 +35,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
-import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY } from "../lib/dokument/ablage.js";
+import { ausstehendeSchreibungen } from "../lib/storage.js";
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
@@ -45,7 +46,7 @@ import { darfZoneUnterschreiben } from "../lib/dokument/unterschrift.js";
 import { einsaetzeDesDokuments } from "../lib/sakra-mappe.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
-import { kundenModusPruefen, kundenModusSitzung, kundenModusMerken } from "../lib/dokument/kundenmodus.js";
+import { kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusSchreiben } from "../lib/dokument/kundenmodus.js";
 import KundenModus from "./KundenModus.jsx";
 
 /** L'état vide de la maison : ce qui manque, POURQUOI, et le geste qui sort
@@ -141,9 +142,15 @@ export default function MaDokument({
             return pdfAnsehen(datei);
           }}
           onUnterschreiben={async ({ bild, kundenName, angaben, ereignisId, zeit }) => {
-            const r = await dokumentAblage.unterschreiben(k.sitzung.dokumentId, k.gabarit, {
-              zone: k.sitzung.zone, bild, person, kundenName, einsaetze: einsaetze || k.einsaetze || [],
-              angaben, ereignisId, zeit, kundenModus: k.sitzung,
+            // La règle du mode, puis la porte du magasin, puis la file (§8) :
+            // `kundenModusSchreiben` les enchaîne, et le banc L5 la joue
+            // contre la vraie porte. Les Schichten sont celles de l'ouverture
+            // quand la relecture du plan est encore en vol.
+            const r = await kundenModusSchreiben({
+              ablage: dokumentAblage, dokumentId: k.sitzung.dokumentId, gabarit: k.gabarit,
+              sitzung: k.sitzung, person, einsaetze: Array.isArray(einsaetze) ? einsaetze : k.einsaetze,
+              bild, kundenName, angaben, ereignisId, zeit,
+              warteschlange: ausstehendeSchreibungen, dokumenteKey: DOKUMENTE_KEY,
             });
             frisch();
             return r;
@@ -245,13 +252,9 @@ export default function MaDokument({
   // pour la personne elle-même. Le droit suit la ZONE : il se juge avant le
   // clic (pour que la zone dise pourquoi elle refuse), puis la porte le rejuge
   // au moment du geste. Aucun domaine de la matrice.
-  //
-  // L5 · décision 23 — `einsaetze` passe TEL QUEL au jugement : `null` (plan
-  // non lu) n'est pas `[]` (lu, personne), et le refus de la zone du client ne
-  // dit pas la même sortie dans les deux cas.
   const unterschriftFaeden = nurLesen ? {} : {
     unterschriftPruefen: (zone, o) =>
-      darfZoneUnterschreiben(zone, person, dokument, einsaetze, o),
+      darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
       const r = await dokumentAblage.unterschreiben(dokId, gabarit, {
         zone, bild, person, kundenName, einsaetze: einsaetze || [],
@@ -264,8 +267,10 @@ export default function MaDokument({
     //  qui tend son téléphone. La règle (`kundenModusPruefen`) juge : une zone
     //  client existe, elle est ouverte, l'appareil est celui d'un Sakra de ces
     //  Schichten ; son refus revient à l'écran du document avec sa sortie
-    //  (décision 23). Sinon la session se fige, le verrou de l'appareil se
-    //  pose, et le mode prend tout l'écran.
+    //  (décision 23). `einsaetze` passe TEL QUEL : `null` (plan non lu) n'est
+    //  pas `[]` (lu, personne), et la règle ne dit pas la même chose des deux.
+    //  Sinon la session se fige, le verrou de l'appareil se pose, et le mode
+    //  prend tout l'écran.
     // ------------------------------------------------------------
     onKundenModus: async () => {
       const r = kundenModusPruefen({ dokument, gabarit, person, einsaetze });
