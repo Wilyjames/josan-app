@@ -6490,3 +6490,18 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    chacun pousse SA branche `agent/<nom>` et rien d'autre, et la fenêtre 1
    seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
    code et sont tenues telles quelles.]
+
+« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 14h20, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
+
+[→ (299) UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN
+   MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne
+   peut plus porter, les agents locaux Sonnet 5.5 ou Opus 5 selon sa mémoire,
+   et ce que Wilfrid y ordonne. Ce qui ne s'y fait pas : aucun navigateur sur
+   le compte de campagne ni sur le maître pendant que la première machine
+   tient le sol, parce que deux navigateurs sur le même compte se tuent la
+   session ; aucune commande sur un monde sans ordre nommé ; aucun push de
+   v2-socle, la fenêtre 1 seule fusionne ; aucune écriture directe au
+   Wortlaut, les ordres reçus là-bas se recopient mot pour mot dans
+   `WORTLAUT-EINGANG-ORDI-2.md` et la fenêtre 1 les inscrit, sinon deux
+   machines prennent le même numéro. Le premier message de cette machine est
+   `docs/AUTOPILOT/REPRISE-2026-10-01/PREMIER-MESSAGE-ORDI-2.md`.]
