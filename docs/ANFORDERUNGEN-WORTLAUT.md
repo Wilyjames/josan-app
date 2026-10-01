@@ -6922,3 +6922,83 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de la clause 249 (la complétude avant le mot déficit) reste, mais le
    montant et la phrase ne se disent qu'une fois, dans la bande, et le
    verdict y renvoie en quelques mots. Fenêtre 5.]
+
+« L option frage an Josan doit etre un module a lui tt seule...il doit etre professionaliser.. avec plusieurs gadjet..extend son concept a une autre dimension...on doit mm pouvoir lui poser des questions vocales si possible..bref je veux que u fasses de ca un modules avec plusisuers options »
+
+[→ (319) « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL,
+   À PLUSIEURS OPTIONS, AVEC LA VOIX SI POSSIBLE. Ce que S8 a livré (trois
+   questions reconnues dans six langues, un Faktenraum, une formulation
+   déterministe, un geste par la porte de l'hôte) est l'étage de base ; il
+   cesse d'être un panneau posé dans le Wochenplan et dans l'onglet Heute
+   pour devenir un module de la maison (src/modules/assistent), avec son
+   entrée de menu, son écran, son registre d'écrans, ses droits par profil
+   et ses bancs. Les options qu'il reçoit, chacune comme un gadget nommé :
+   l'historique des questions posées et de leurs réponses, les questions
+   favorites et les exemples cliquables par profil, la dictée vocale et la
+   lecture à voix haute de la réponse (par les moyens du navigateur et de
+   l'appareil, et seulement quand ils tiennent la parole sur l'appareil ou
+   que la personne l'accepte : rien ne sort de la maison sans qu'elle le
+   sache, décision 56), les gestes rapides depuis une réponse (ouvrir, faire
+   suivre, préparer), et une dimension de plus : des familles de questions
+   neuves (où en est un chantier, qui manque demain, qu'est-ce qui expire,
+   combien coûte) tirées des mêmes fonctions qui servent déjà les écrans,
+   jamais d'un calcul à part. Aucun modèle externe, aucun texte qui part
+   hors de la maison. Un concept court précède le code (version 1 fait foi,
+   clause 274), puis la mission S9.]
+
+« Frage an josan est trop schwach...j ai demander qui peut travailler le 02 .10.2026..aucune eeponse..u dois optimiser ce systeme » (avec une capture du Wochenplan au téléphone, 18h11 : la question tapée « Wer am von 02.october 2026 », et la réponse « Diese Frage kenne ich nicht … Bekannt sind drei Fragen … »)
+
+[→ (320) L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
+   ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de
+   Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de
+   frappe) n'a pas été reconnue parce que le motif exigeait « wer kann » en
+   tête, et parce qu'une question sans fonction ni heure ne recevait qu'une
+   demande de précision, jamais une réponse. Désormais : ① la famille d'une
+   question se reconnaît par ses mots-clés, dans n'importe quel ordre et
+   avec les fautes courantes (« october », « oktobre », « 02 .10 ») ; ② une
+   date seule suffit pour répondre « qui travaille ce jour-là, qui est
+   disponible, qui manque » depuis le plan et les demandes ; ③ ce qui manque
+   (la fonction, l'heure, le lieu) se demande EN PLUS d'une première
+   réponse, pas à sa place, et des propositions cliquables (les fonctions
+   du catalogue, les heures des Schichten du jour) remplacent la question
+   nue ; ④ un refus « je ne connais pas cette question » ne se rend qu'après
+   avoir essayé toutes les familles, et il propose la plus proche. C'est
+   l'étage de base du module de la clause 319, et il se mesure sur la
+   question exacte de Wilfrid.]
+
+« Le concept est trop simpliste » ; « Je veux une version 2 ...enmene ca ds une nouvelle dimension » ; « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil » ; « Ok verbessern le concept..touche le en profondeur »
+
+[→ (321) LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
+   PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par
+   Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
+   fait foi. Elle ne reste pas un champ de question : l'assistant devient
+   une couche de la maison, présente dans chaque écran, qui aide chacun des
+   quinze profils et le Mitarbeiter dans sa propre langue et sur ses propres
+   faits, qui parle le premier quand quelque chose compte (briefing,
+   rappels, conséquences), qui mène des procédures pas à pas, qui simule et
+   compare, qui apprend de ce qu'on lui répond, et qui tient la frontière
+   des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
+   étapes A à C de la version 1 restent la base technique et s'exécutent
+   d'abord.]
+
+« le unterkunft entscheidung doit se faire automatiquement...le prüfung doit se faire tout seul...pas manuellement..u dois trouver une solution de tel en sorte que le prüfung se fasse automatiquement..en hintergrund » (dit à la fenêtre 2, relayé mot pour mot à la fenêtre 1)
+
+[→ (322) LA PRÜFUNG DE L'UNTERKUNFT-ENTSCHEIDUNG TOURNE TOUTE SEULE, EN
+   ARRIÈRE-PLAN. Mesuré par la fenêtre 2 : la Prüfung existe entièrement,
+   cent soixante lignes de logique dans un `useMemo` de `UnterkunftBereich`,
+   et rien ne s'exécute si personne n'ouvre l'écran : la règle est juste et
+   seul un humain qui regarde la fait tourner (le déclencheur manquant).
+   L'ordre s'exécute en trois temps : ① le calcul sort du rendu et devient
+   une fonction pure du module, l'écran l'appelant telle quelle (une source,
+   deux appelants) ; ② un Wächter, dans la forme que la maison a déjà pour
+   le Kraftstoff, le Material et les Abwesenheiten, tourne, écrit ce qu'il a
+   trouvé avec son heure et ses prémisses, pose les cloches en un lot et
+   retire celles dont le cas a disparu ; ③ ses déclencheurs : un plan qui
+   change, une demande de Tank, un lit qui bouge, un seuil qui bouge, et un
+   plancher périodique pour que le temps seul suffise. Tranché par la
+   fenêtre 1 (clause 317) : la Prüfung et la RECOMMANDATION sont
+   automatiques ; l'acte qui engage l'argent reste un clic humain, présenté
+   prêt à confirmer, parce que « rien ne se réserve ici » est la règle du
+   module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
+   décision seule quand la recommandation est sans ambiguïté, c'est une
+   ligne, et il le dira.]

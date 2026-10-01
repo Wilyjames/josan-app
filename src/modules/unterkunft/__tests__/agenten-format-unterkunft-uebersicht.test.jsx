@@ -88,11 +88,15 @@ describe("format · Unterkunft ▸ Übersicht — (b) un chiffre-clé = SA ligne
   it("le grand chiffre est seul dans `.kv`, la sous-ligne EN DESSOUS dans `.fns`", () => {
     const html = schirm();
     expect(html, "le grand chiffre n'a pas sa propre boîte")
-      .toMatch(/<div class="kv">1\/28<\/div>/);
+      // 01.10.2026 · clause 311 — les ancres du module sont posées sur ces
+      // boîtes-là (`unterkunft.uebersicht.kennzahl.*`). Le motif accepte donc
+      // les attributs : ce qu'il vérifie est que le chiffre est SEUL dans sa
+      // boîte, pas qu'aucun attribut ne l'accompagne.
+      .toMatch(/<div class="kv"[^>]*>1\/28<\/div>/);
     expect(html, "la sous-ligne n'est pas un élément distinct")
       .toMatch(/<div class="fns kpi-sub">3,6 % genutzt/);
     expect(html, "le loyer du mois et son « pro Mitarbeiter und Nacht » soudés")
-      .toMatch(/<div class="kv">3100,00 €<\/div><div class="fns kpi-sub">/);
+      .toMatch(/<div class="kv"[^>]*>3100,00 €<\/div><div class="fns kpi-sub">/);
   });
 
   it("aucun grand chiffre ne porte sa phrase avec lui (le collage de la capture)", () => {
@@ -113,9 +117,9 @@ describe("format · Unterkunft ▸ Übersicht — (b) un chiffre-clé = SA ligne
   it("un montant trop long prend `.kv.long` — `.kv` ne se coupe pas, il déborderait", () => {
     const html = schirm({ vertraege: [vertrag("v1", "fmt-h1", 1234567.89)] });
     expect(html, "1234567,89 € tiendrait sous le bord de la tuile")
-      .toMatch(/<div class="kv long">1234567,89 €<\/div>/);
+      .toMatch(/<div class="kv long"[^>]*>1234567,89 €<\/div>/);
     expect(schirm(), "un montant court garde la grande taille")
-      .toMatch(/<div class="kv">3100,00 €<\/div>/);
+      .toMatch(/<div class="kv"[^>]*>3100,00 €<\/div>/);
   });
 });
 
@@ -130,7 +134,7 @@ describe("format · Unterkunft ▸ Übersicht — (c) les familles de la maison"
   });
 
   it("le jeton d'économie du titre reste dans le `.sec-h`, jamais dans la liste", () => {
-    expect(schirm()).toMatch(/<span class="sec-t">OPTIMIERUNG \(3\)<\/span><span class="grow"><\/span><span class="wchip green">bis zu 2300,00 €\/Monat<\/span>/);
+    expect(schirm()).toMatch(/<span class="sec-t"[^>]*>OPTIMIERUNG \(3\)<\/span><span class="grow"><\/span><span class="wchip green">bis zu 2300,00 €\/Monat<\/span>/);
   });
 
   it("le texte d'aide de la section est un `.hint`", () => {

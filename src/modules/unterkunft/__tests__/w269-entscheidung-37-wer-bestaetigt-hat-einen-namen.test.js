@@ -45,7 +45,7 @@ beforeEach(() => {
 //  ① LA GARDE : UNE FONCTION N'EST PAS UN NOM.
 // ------------------------------------------------------------
 describe("Qui confirme pour JOSAN a un nom", () => {
-  it("TOUS les libellés de rôle sont refusés, et ils sont lus de leur source", () => {
+  it("TOUS les libellés de rôle sont refusés (quinze depuis le Qualitätsmanagement, 01.10), et ils sont lus de leur source", () => {
     const labels = Object.values(DROLE_LABEL);
     // 01.10.2026, le soir même : ce cas épinglait le chiffre QUATORZE, et une
     // quinzième fonction est née dans la journée (« Qualitätsmanagement »). La
@@ -55,7 +55,10 @@ describe("Qui confirme pour JOSAN a un nom", () => {
     // « corrigé » en montant le nombre, c'est à dire sans rien vérifier.
     // L'énumération a son propre banc (roles.test.js) ; celui-ci vérifie la
     // FORME : quel que soit leur nombre, aucune fonction ne passe pour un nom.
-    expect(labels.length).toBeGreaterThanOrEqual(14);
+    // Le plancher suit donc la réalité, et la quinzième est citée par son NOM
+    // pour que la prochaine main sache CE QUI a changé.
+    expect(labels.length, "la liste vient de DROLE_LABEL, elle suit tout profil neuf")
+      .toBeGreaterThanOrEqual(15);
     expect(labels).toContain("Qualitätsmanagement");
     for (const label of labels) {
       const p = bestaetigerPruefen(label);
@@ -211,7 +214,7 @@ describe("La porte d'écriture, et non seulement l'écran", () => {
       .filter((x) => x.aktion === "unterkunft_entscheidung_regeln_geaendert");
     expect(spur).toHaveLength(1);
     expect(spur[0].akteur).toBe(AKTEUR);
-    // Et le nom tracé n'est AUCUN des libellés de rôle, quel que soit leur nombre.
+    // Et le nom tracé n'est AUCUN des quatorze libellés de rôle.
     const labels = Object.values(DROLE_LABEL).map((l) => l.toLowerCase());
     expect(labels).not.toContain(String(spur[0].akteur).toLowerCase());
   });

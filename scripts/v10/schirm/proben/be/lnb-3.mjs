@@ -1445,6 +1445,60 @@ const tbFicheGeste = (page, was, arg) => page.evaluate(({ was, arg }) => {
   return { ok: true, text: n(b.innerText) };
 }, { was, arg });
 
+/** 01.10.2026 (clause 310, PLAN-42 fiche 14) : une pastille « 🛠 <titre> · N
+ *  Tage » de la fiche designe-t-elle une box du lot ? La famille lnb (semoir
+ *  lnb-boxen, `istLnbKasten`) ou le Kasten de la piece d essai, jamais un
+ *  chantier de la campagne. Pur, pour le banc. */
+export const tbKastenTitel = (chip) => String(chip || "").replace(/^[^\p{L}\p{N}]+/u, "").split(" · ")[0].trim();
+export const tbKastenDesLots = (chip, eigener) => {
+  const t = tbKastenTitel(chip);
+  return !!t && (istLnbKasten(t) || (!!eigener && nl(t) === nl(eigener)));
+};
+/** Les paires (Von, Bis) a essayer, des plus courtes aux plus longues, sur
+ *  les valeurs d option du selecteur (jours 0 a 6). Pur, pour le banc. */
+export function zeitraumPaare(werte) {
+  const w = [...werte];
+  const paare = [];
+  for (let laenge = 1; laenge <= w.length; laenge++) {
+    for (let i = 0; i + laenge - 1 < w.length; i++) paare.push([w[i], w[i + laenge - 1]]);
+  }
+  return paare;
+}
+/** Pose Von/Bis sur la premiere periode dont tous les Kästen annonces sont du
+ *  lot, deux au moins ; relit la fiche apres chaque pose (le FAIT : les
+ *  pastilles stables deux lectures de suite). Rend { ok, grund, lu }. */
+async function tbZeitraumWaehlen(page, eigener) {
+  const optionen = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const p = [...document.querySelectorAll(".ln-panel")]
+      .find((x) => n((x.querySelector(".ln-panel-t") || {}).innerText).startsWith("🛠") && x.querySelector("textarea"));
+    const sels = p ? [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0) : [];
+    return sels.length >= 2 ? [...sels[0].options].map((o) => ({ wert: o.value, text: n(o.text) })) : null;
+  }).catch(() => null);
+  if (!optionen || !optionen.length) return { ok: false, grund: "la fiche n offre pas les deux selecteurs Von/Bis", lu: { optionen } };
+  const versuche = [];
+  for (const [von, bis] of zeitraumPaare(optionen.map((x) => x.wert))) {
+    const a = await tbFicheGeste(page, "select", { idx: 0, wert: von });
+    const b = await tbFicheGeste(page, "select", { idx: 1, wert: bis });
+    if (!a.ok || !b.ok) { versuche.push(`${von}-${bis} : ${a.grund || b.grund}`); continue; }
+    let vorige = null;
+    const stabil = await abwarten(() => tbFicheLesen(page), (f) => {
+      const k = f && f.da ? JSON.stringify(f.betroffene || []) : null;
+      const gut = k !== null && k === vorige;
+      vorige = k;
+      return gut;
+    }, 8, 400);
+    const chips = (stabil.wert && stabil.wert.betroffene) || [];
+    const fremd = chips.filter((c) => !tbKastenDesLots(c, eigener));
+    versuche.push(`${a.gewaehlt}–${b.gewaehlt} → ${chips.length} Kasten/Kästen${fremd.length ? `, dont ${fremd.length} hors du lot` : ""}`);
+    if (stabil.ok && chips.length >= 2 && !fremd.length) {
+      return { ok: true, lu: { von: a.gewaehlt, bis: b.gewaehlt, betroffene: chips.map(tbKastenTitel), versuche } };
+    }
+  }
+  return { ok: false, lu: { versuche, optionen: optionen.map((x) => x.text) },
+    grund: `aucune periode de la semaine n annonce deux Kästen ou plus qui soient TOUS du lot (famille lnb ou « ${eigener} ») : le mode ne se jouerait qu en repartissant le recu sur des chantiers de la campagne, ce que le lot s interdit. Periodes essayees : ${versuche.slice(0, 12).join(" | ")}` };
+}
+
 // ============================================================
 //  6. LE BAUSTELLEN-POSTFACH
 // ============================================================
@@ -2028,7 +2082,13 @@ const registerLesen = (page) => page.evaluate(() => {
     const d = new Date(iso);
     return Number.isNaN(d.getTime()) ? "" : `${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}`;
   };
-  const anker = [...document.querySelectorAll("input[type=file], .ln-mgmt, section.sec, main, #root > *")];
+  // 01.10.2026 (clause 310, PLAN-42 fiche 13) : d abord le champ .xlsx de la
+  // section « 🗄 » (celui-la meme qui recevra le fichier, son composant porte
+  // `rechnreg`), puis les autres ancres de la page.
+  const n0 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec0 = [...document.querySelectorAll("section.sec")].find((s) => n0((s.querySelector(".sec-n") || {}).innerText) === "🗄");
+  const feld0 = sec0 ? sec0.querySelector("input[type=file][accept='.xlsx']") : null;
+  const anker = [...(feld0 ? [feld0] : []), ...document.querySelectorAll("input[type=file], .ln-mgmt, section.sec, main, #root > *")];
   for (const el of anker) {
     const k = Object.keys(el).find((x) => x.startsWith("__reactFiber$"));
     if (!k) continue;
@@ -2039,6 +2099,8 @@ const registerLesen = (page) => page.evaluate(() => {
       const rr = pr.rechnreg;
       return {
         ok: true, stand: rr.stand || "", anzahl: rr.rows.length,
+        felder_erste_zeile: rr.rows[0] ? Object.keys(rr.rows[0]).slice(0, 24) : [],
+        ohne_nr: rr.rows.filter((r) => r.nr == null || String(r.nr).trim() === "").length,
         zeilen: rr.rows.map((r) => ({
           nr: r.nr == null ? "" : String(r.nr), anr: r.anr || "", baustelle: r.baustelle || "", kunde: r.kunde || "",
           netto: r.netto == null ? null : Number(r.netto), brutto: r.brutto == null ? null : Number(r.brutto),
@@ -2052,6 +2114,39 @@ const registerLesen = (page) => page.evaluate(() => {
   }
   return { ok: false, grund: "aucune prop « rechnreg » lisible dans l arbre React de l ecran ouvert" };
 });
+
+/** 01.10.2026 (clause 310, PLAN-42 fiche 13) : LE COMPTE QUE L ECRAN AFFICHE.
+ *  Le sous-titre de la section « 🗄 » dit « · N Zeilen geladen »
+ *  (App.jsx, `Sec n="🗄"` de FinanzenView : `${(rechnreg.rows||[]).length}
+ *  Zeilen geladen`, phrase non traduite). C est le meme chiffre que la porte
+ *  annoncera « (vorher N) » au televersement. */
+const registerAnzeigeLesen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄");
+  if (!sec) return { da: false, zahl: null };
+  const sub = n((sec.querySelector(".sec-sub") || {}).textContent);
+  const m = sub.match(/(\d+)\s+Zeilen geladen/);
+  return { da: true, zahl: m ? Number(m[1]) : (/Noch keine Datenbank/.test(sub) ? 0 : null), sub: sub.slice(-160) };
+});
+
+/** LE FICHIER CONSTRUIT, RELU AVANT DE LE PRESENTER, PAR LA LECTURE MEME DE
+ *  L APPLICATION (`leseWorkbook` puis `parseRegister`, src/lib/excel.js) :
+ *  autant de lignes que le registre compose, et chaque numero present.
+ *  MESURE (fenetres du 25 et du 26.09) : la porte a repondu « Register
+ *  geladen: 2 Rechnungen (vorher 8) » ; le registre de la campagne a ete
+ *  remplace par les deux lignes du lot. `parseRegister` saute toute ligne sans
+ *  numero, ou sans netto ni Baustelle : un registre mal relu a l ecran devient
+ *  un fichier qui efface. Pur cote fichier, pour le banc. Rend
+ *  { ok, gelesen, erwartet, fehlen } ; `fehlen` ne porte que des numeros. */
+export async function registerDateiPruefen(pfad, zeilen) {
+  const { leseWorkbook, parseRegister } = await import("../../../../../src/lib/excel.js");
+  const { readFileSync } = await import("node:fs");
+  const buf = readFileSync(pfad);
+  const rows = parseRegister(leseWorkbook(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength)));
+  const da = new Set(rows.map((r) => nl(r.nr)));
+  const fehlen = zeilen.filter((z) => !da.has(nl(z.nr))).map((z) => String(z.nr || "(sans numero)"));
+  return { ok: rows.length === zeilen.length && !fehlen.length, gelesen: rows.length, erwartet: zeilen.length, fehlen };
+}
 
 /** Les deux lignes de la famille lnb. Montant symbolique, statut « offen »,
  *  rien d encaisse ; chacune ne touche QUE sa box (A-Nummer a elle pour la
@@ -2138,12 +2233,36 @@ async function lnbRegisterSichern(page, o, g) {
     return { ...r, ok: false, grund: `le Rechnungsausgang de l ecran ne se lit pas (${(vor.wert || {}).grund || "?"}) : sans les lignes de la campagne, le televersement les effacerait — rien n est televerse` };
   }
   const alt = vor.wert;
-  r.vorher = { anzahl: alt.anzahl, stand: alt.stand };
+  r.vorher = { anzahl: alt.anzahl, stand: alt.stand, ohne_nr: alt.ohne_nr, felder_erste_zeile: alt.felder_erste_zeile };
   const fehlt = zusatz.filter((z) => !alt.zeilen.some((x) => nl(x.nr) === nl(z.nr)));
   if (!fehlt.length) return { ...r, ok: true, schon: true, wie: "les deux lignes BE-LNB sont deja au Rechnungsausgang : rien n est televerse" };
+  // 01.10.2026 (clause 310, PLAN-42 fiche 13) : TROIS VERROUS AVANT DE
+  // TELEVERSER, chacun refuse sans rien toucher.
+  //  ① le registre relu porte autant de lignes que l ecran en AFFICHE ;
+  const anzeige = await registerAnzeigeLesen(page);
+  r.anzeige = anzeige;
+  if (anzeige.zahl == null || anzeige.zahl !== alt.anzahl) {
+    return { ...r, ok: false,
+      grund: `le registre relu porte ${alt.anzahl} ligne(s), l ecran en affiche ${anzeige.zahl == null ? "un nombre illisible" : anzeige.zahl} (section « 🗄 », « Zeilen geladen ») : la lecture n est pas celle de l ecran, le televersement remplacerait le registre par un autre — rien n est televerse` };
+  }
+  //  ② chaque ligne relue porte son numero (sans lui, parseRegister la saute) ;
+  if (alt.ohne_nr) {
+    return { ...r, ok: false,
+      grund: `${alt.ohne_nr} ligne(s) du registre relu n ont pas de numero (champs lus : ${(alt.felder_erste_zeile || []).join(", ") || "aucun"}) : le fichier construit les perdrait — rien n est televerse` };
+  }
   const neu = [...alt.zeilen.filter((x) => !zusatz.some((z) => nl(z.nr) === nl(x.nr))), ...zusatz];
   const pfad = registerDateiBauen(neu);
   r.datei = basename(pfad);
+  //  ③ le fichier construit, relu par la lecture de l application, rend
+  //    toutes ses lignes et tous ses numeros.
+  let probe;
+  try { probe = await registerDateiPruefen(pfad, neu); }
+  catch (e) { probe = { ok: false, gelesen: null, erwartet: neu.length, fehlen: [], fehler: String((e && e.message) || e).slice(0, 160) }; }
+  r.datei_geprueft = probe;
+  if (!probe.ok) {
+    return { ...r, ok: false,
+      grund: `le fichier construit ne se relit pas entier par parseRegister (${probe.gelesen ?? "?"} ligne(s) sur ${probe.erwartet}${probe.fehlen.length ? ` ; manquent : ${probe.fehlen.slice(0, 8).join(", ")}` : ""}${probe.fehler ? ` ; ${probe.fehler}` : ""}) : le televerser remplacerait le registre de la campagne par un registre ampute — rien n est televerse` };
+  }
   const handle = await page.evaluateHandle(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄");
@@ -3924,9 +4043,25 @@ export const GESTE = {
     const m2 = await tbFicheGeste(page, "modus", "🗓");
     if (!m2.ok) return schluss("BLOCKED", `mode « Leistungszeitraum » : ${m2.grund}`);
     await warten(700);
+    // 01.10.2026 (clause 310, PLAN-42 fiche 14) : LE VON/BIS BORNE AUX BOXES DU
+    // LOT. Le pre-rempli couvre la semaine entiere (« Mo 05.10.26 » a « So
+    // 11.10.26 ») : le 01.10 la porte a reparti le recu d essai sur 43
+    // chantiers de la campagne (« Tankbeleg per Zeitraum → 43 Baustellen ✓ »),
+    // puis l ecran ne l a pas relu en 90 s. On cherche une periode dont TOUS
+    // les Kästen annonces (pastilles `.wchip.blue`, LnManagementView.jsx,
+    // `kaestenImZeitraum`) sont des boxes du lot : la famille lnb
+    // (`istLnbKasten`, semoir lnb-boxen) ou le Kasten de la piece d essai. Au
+    // moins deux, puisque la fiche promet « plusieurs Kästen ». Sinon rien
+    // n est clique.
+    const zr = await tbZeitraumWaehlen(page, neu.baustelle);
+    schritte.zeitraum_wahl = zr.lu;
+    if (!zr.ok) return schluss("BLOCKED", `mode « Leistungszeitraum » : ${zr.grund}`, { zeitraum_wahl: zr.lu });
     const fiche2 = await tbFicheLesen(page);
     if (!fiche2.da || !(fiche2.betroffene || []).length) {
       return schluss("BLOCKED", `le mode Leistungszeitraum de la fiche n annonce aucun Kasten pour le Von/Bis pre-rempli : rien ne serait ecrit (src/modules/ln/components/LnManagementView.jsx, la fiche de Zuordnung d un Tankbeleg et son compte de Kästen vises)`, { fiche: fiche2 });
+    }
+    if (!(fiche2.betroffene || []).every((c) => tbKastenDesLots(c, neu.baustelle))) {
+      return schluss("BLOCKED", `la periode choisie annonce, au moment de cliquer, un Kasten qui n est pas du lot (« ${(fiche2.betroffene || []).join(" · ")} ») : rien n est clique`, { fiche: fiche2 });
     }
     if ((fiche2.betroffene || []).length < 2) {
       return schluss("BLOCKED",
