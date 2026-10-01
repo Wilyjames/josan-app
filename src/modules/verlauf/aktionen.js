@@ -219,12 +219,12 @@ export const AKTION_LABEL = {
   // pièce rendrait le journal illisible, et une écriture muette est interdite
   // (règle n°158).
   dokumentregister_saat: "Dokumentregister-Saat gelaufen",
-  // 01.10.2026 · K2 — L'HISTOIRE DU CATALOGUE DES EXIGENCES
+  // 01.10.2026 · K2 : L'HISTOIRE DU CATALOGUE DES EXIGENCES
   // (datencenter/katalogRepository.js). Un CONSTAT : une version du catalogue
   // a été vue avant une décision. Une ligne par version neuve, jamais par
   // lecture.
   dokumentkatalog_beobachtet: "Neue Fassung des Anforderungskatalogs festgehalten",
-  // K3 — les propositions de rattachement, une ligne par passage avec son
+  // K3 : les propositions de rattachement, une ligne par passage avec son
   // compte (même règle que le semis).
   dokumentregister_vorschlaege: "Zuordnungsvorschläge erzeugt",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",

@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LE CATALOGUE DES EXIGENCES A UNE HISTOIRE.
+//  K2 · 01.10.2026, LE CATALOGUE DES EXIGENCES A UNE HISTOIRE.
 //  (Concept Datencenter v3 §8 et §9 ; mission K2, livrable ②.)
 //
 //  CE QUE CE BANC TIENT :

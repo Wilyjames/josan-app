@@ -283,7 +283,7 @@ function teilVerdikt(p, teil, liste) {
   //    différent. Un conflit ne devient pas une couverture parce qu'une
   //    troisième pièce, elle, convient.
   //
-  //    K2 · 01.10.2026 — UNE PIÈCE REFUSÉE N'EN CONDAMNE PAS UNE AUTRE.
+  //    K2 · 01.10.2026 : UNE PIÈCE REFUSÉE N'EN CONDAMNE PAS UNE AUTRE.
   //    Ce bloc rendait « Refusé » dès qu'UNE pièce candidate était refusée ou
   //    invalide, même quand une seconde, valable et contrôlée, couvrait la
   //    partie. La porte de planification juge l'inverse depuis l'audit du

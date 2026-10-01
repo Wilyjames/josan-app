@@ -258,7 +258,7 @@ export const KOMPLETT_LEEREN = [
   // les identités se CALCULENT (`registerWurzel`), rien n'est à loger au
   // second étage.
   "state:dokumentregister", "state:dokumentregister_zeiger",
-  // 01.10.2026 · K2 — l'histoire du catalogue des exigences sert des
+  // 01.10.2026 · K2 : l'histoire du catalogue des exigences sert des
   // DÉCISIONS saisies : une maison neuve n'en cite aucune (clause 209). Les
   // exigences elles-mêmes restent, parce qu'elles se recalculent des types de
   // la Verwaltung, qui sont du paramétrage.

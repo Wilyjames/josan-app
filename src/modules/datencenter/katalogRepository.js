@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LE MAGASIN DE L'HISTOIRE DU CATALOGUE DES EXIGENCES.
+//  K2 · 01.10.2026, LE MAGASIN DE L'HISTOIRE DU CATALOGUE DES EXIGENCES.
 //  (Concept Datencenter v3 §8 et §9 ; mission K2, livrable ② : « une
 //  modification du catalogue ne réécrit AUCUNE décision passée ».)
 //
@@ -44,7 +44,7 @@ function invalidateKatalog() {
 }
 
 /** L'histoire telle que le magasin la porte. Jamais écrit : `[]`, et c'est
- *  vrai — aucune version n'a encore été observée. Une valeur d'une autre
+ *  vrai, aucune version n'a encore été observée. Une valeur d'une autre
  *  forme rend `null` : on ne sait pas, et `stand` le dit. */
 const liesHistorie = async () => {
   const roh = await sGet(KATALOG_KEY, []);

@@ -243,7 +243,7 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     zustand: { bearbeitung: dok.bearbStatus || dok.startStatus || "neu", notiz: dok.bearbNotiz || null, objekt: null },
     herkunft: { modul: praefix || null, quelleId, quelleIds: [quelleId], view: h.view || null, ref: h },
     deckung: null,
-    // K2 · 01.10.2026 — L'ACCEPTATION PAR L'AUTORITÉ, quand la source la porte
+    // K2 · 01.10.2026 : L'ACCEPTATION PAR L'AUTORITÉ, quand la source la porte
     // (`{ stand, autoritaet, quelleFeld }`). `null` : cette source n'a pas de
     // notion de contrôle, ou on ne l'a pas lue. Le moteur de couverture ne
     // compte JAMAIS une pièce sans acceptation connue (concept §4 : déposer,
@@ -315,7 +315,7 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     const d = roh.maDok(rest);
     z({ art: "person", id: h.id, rolle: "betrifft" });
     if (e.gueltig.bis) e.gueltig.quelleFeld = "ablaufAm";
-    // K2 · 01.10.2026 — CE QUE LA PORTE DE PLANIFICATION SAIT, LE LECTEUR LE
+    // K2 · 01.10.2026 : CE QUE LA PORTE DE PLANIFICATION SAIT, LE LECTEUR LE
     // PORTE. Trois faits que `maPlanbar` emploie et que l'entrée jetait, si
     // bien que le moteur de couverture jugeait le même papier autrement :
     //  · le TYPE (`typId`) : sans lui, aucune exigence du catalogue ne se
@@ -323,7 +323,7 @@ function rohEintrag(dok, { roh, weeks, sidIdx }) {
     //  · l'ACCEPTATION de la Verwaltung, lue par SA fonction
     //    (`dokumentPruefung`, Bestandsschutz compris) et jamais refaite ici ;
     //  · « SANS ÉCHÉANCE » (Q28) : le champ `ablaufAm` existe et il est vide,
-    //    la pièce vaut — distinct d'une source qui n'a pas de validité du tout.
+    //    la pièce vaut, distinct d'une source qui n'a pas de validité du tout.
     // L'autorité est celle que la file de décision nomme déjà pour ces pièces
     // (`ma_nicht_planbar`), lue et non recopiée.
     if (d) {

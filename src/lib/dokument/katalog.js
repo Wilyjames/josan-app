@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LE CATALOGUE DES EXIGENCES, VERSIONNÉ.
+//  K2 · 01.10.2026, LE CATALOGUE DES EXIGENCES, VERSIONNÉ.
 //  (Concept Datencenter v3 §8 et §9 ; mission K2, livrable ②.)
 //
 //  CE QU'IL EST, MOT POUR MOT DE LA MISSION : « Il ne s'invente pas : il part
@@ -10,14 +10,14 @@
 //  CE QUE LA MAISON A DÉJÀ, ET RIEN D'AUTRE. Trois familles, chacune lue dans
 //  le fichier qui la décide aujourd'hui :
 //
-//   · `dokument` — les types `pflicht` et `voraussetzungFuerFunktionen` de la
+//   · `dokument`, les types `pflicht` et `voraussetzungFuerFunktionen` de la
 //     Verwaltung (`modules/verwaltung/logic.js`, `istVoraussetzung`), sous le
 //     régime `dokumentRegel` que les réglages portent. Autorité : celle que
 //     la file de décision nomme déjà pour ces pièces (`ma_nicht_planbar`).
-//   · `fahrzeug` — le TÜV d'un véhicule, que `fahrzeugNutzungssperre`
+//   · `fahrzeug`, le TÜV d'un véhicule, que `fahrzeugNutzungssperre`
 //     (`modules/fuhrpark/logic.js`) refuse dès qu'il est échu. Autorité : le
 //     profil Fuhrpark, dont la matrice décrit déjà « TÜV & Wartung ».
-//   · `leistungsnachweis` — un LN par Schicht, l'attente que le Postfach de
+//   · `leistungsnachweis`, un LN par Schicht, l'attente que le Postfach de
 //     la clause 266 tire du plan (`modules/ln/postfach.js`). Autorité : celle
 //     que la file nomme pour `ln_fehlt`. Son caractère BLOQUANT n'est décidé
 //     nulle part (§15 ⑤, décision de Wilfrid) : il sort `null`, avec son
@@ -42,7 +42,7 @@
 //  rendent la même version.
 //
 //  LES DATES D'EFFET SE DISENT EN DEUX MOTS, JAMAIS UN. `gilt` (von, bis)
-//  quand la source le dit — elle ne le dit pas aujourd'hui, et `giltGrund`
+//  quand la source le dit, elle ne le dit pas aujourd'hui, et `giltGrund`
 //  le nomme. `beobachtetAb` quand le magasin du catalogue (porte
 //  `katalogBeobachten`) a vu cette version pour la première fois : c'est une
 //  OBSERVATION, pas une entrée en vigueur, et la confondre ferait dire à un
@@ -129,7 +129,7 @@ function exigence(roh) {
  *    katalogAusHaus({ dokumentTypen, einstellungen })
  *
  *  `dokumentTypen` : la liste de la Verwaltung, ou `null` quand elle n'a pas
- *  été lue — alors la famille `dokument` est ABSENTE et `fehlendeQuellen` le
+ *  été lue, alors la famille `dokument` est ABSENTE et `fehlendeQuellen` le
  *  dit : un catalogue sans ses types n'est pas un catalogue « sans exigence ».
  *  `einstellungen` : celles de la Verwaltung (régime, seuils), lues par
  *  l'appelant chez elle.
@@ -165,7 +165,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
         funktionen: pflicht ? [] : fuer,
         regime,
         // Une pièce périmée, refusée ou non contrôlée ferme toujours ; une pièce
-        // absente seulement sous `auch_fehlend` — le moteur lit le régime.
+        // absente seulement sous `auch_fehlend`, le moteur lit le régime.
         blockierend: true,
       }));
     }
@@ -284,7 +284,7 @@ export function katalogFortschreiben(historie, katalog, { am = null } = {}) {
 
 /**
  *  LE CATALOGUE TEL QU'ON LE CONNAISSAIT À UN INSTANT. Rend la ligne dont la
- *  fenêtre d'observation contient l'instant, ou `null` — et `null` veut dire
+ *  fenêtre d'observation contient l'instant, ou `null`, et `null` veut dire
  *  « on ne sait pas » : avant la première observation, le magasin ne peut
  *  rien affirmer de la règle qui valait.
  */

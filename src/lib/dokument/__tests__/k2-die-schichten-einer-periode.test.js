@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LA COUVERTURE D'UNE PÉRIODE, SCHICHT PAR SCHICHT.
+//  K2 · 01.10.2026, LA COUVERTURE D'UNE PÉRIODE, SCHICHT PAR SCHICHT.
 //  (Concept Datencenter v3 §8, §9 et §13 ; mission K2, livrable ③.)
 //
 //  LES CAS QUE LA MISSION NOMME, un par un, sur le VRAI lecteur du
@@ -112,7 +112,7 @@ describe("CHAÎNE · un LN qui traverse deux KW", () => {
 describe("CHAÎNE · ce qui était connu au moment de décider (§9)", () => {
   const PLANUNG = "2026-10-06T12:00:00.000Z";
 
-  it("un LN reçu APRÈS la planification couvre aujourd'hui, pas à l'instant de la planification — et il est nommé", () => {
+  it("un LN reçu APRÈS la planification couvre aujourd'hui, pas à l'instant de la planification, et il est nommé", () => {
     const d = lies([ln("ln-1", "2026-10-01", "2026-10-03")]);   // reçu le 07.10
     expect(schichtDeckung({ erwartungen: attentenAusPlan(SCHICHTEN), dossiers: d, stand: VOLL }).ergebnis).toBe(DECKUNG.GEDECKT);
     const damals = schichtDeckung({ erwartungen: attentenAusPlan(SCHICHTEN), dossiers: d, stand: VOLL, bekanntAm: PLANUNG });

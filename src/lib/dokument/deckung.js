@@ -46,7 +46,7 @@
 //  référence (`stichtag`) vient de l'appelant.
 // ============================================================
 import { zeigerBeweisend } from "./register.js";
-// K2 · 01.10.2026 (suite) — LA COMPARAISON DES FONCTIONS EST CELLE DE LA
+// K2 · 01.10.2026 (suite) : LA COMPARAISON DES FONCTIONS EST CELLE DE LA
 // MAISON. Ce fichier comparait « SIPO » et « 100 SI » en majuscules nues :
 // le catalogue les tient pour la MÊME fonction, `maPlanbar` aussi, et le
 // moteur les tenait pour deux. Une exigence posée sur « 100 SI » se disait
@@ -229,7 +229,7 @@ function gueltigAm(e, stichtag) {
 }
 
 // ------------------------------------------------------------
-//  K2 · 01.10.2026 (suite) — L'ACCEPTATION APPARTIENT À SON AUTORITÉ.
+//  K2 · 01.10.2026 (suite) : L'ACCEPTATION APPARTIENT À SON AUTORITÉ.
 //
 //  CE QUI MENTAIT. La phrase de `gedeckt` dit « durch ANGENOMMENE Nachweise
 //  gedeckt », et le moteur ne regardait jamais qui avait accepté quoi : une
@@ -542,7 +542,7 @@ export function deckungAusLesung({ eintraege = null, stand = null, typen = [], r
 /**
  *  Pose sur chaque entrée ce qu'elle PROUVE, d'après des résultats déjà
  *  calculés (`deckungFuerObjekt`, `deckungAusLesung`, `schichtDeckung`).
- *  Une entrée que rien n'a citée garde `deckung: null` — « rien n'a été
+ *  Une entrée que rien n'a citée garde `deckung: null`, « rien n'a été
  *  évalué à son sujet », jamais « elle ne prouve rien ». Une entrée citée
  *  reçoit `{ anforderungen: [{ code, regelVersion, ziel, ergebnis }] }`.
  *  Pure : rend une NOUVELLE liste, ne touche pas aux entrées reçues.

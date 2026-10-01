@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LA FILE DE DÉCISION LIT LA COUVERTURE.
+//  K2 · 01.10.2026, LA FILE DE DÉCISION LIT LA COUVERTURE.
 //  (Concept Datencenter v3 §8 ; mission K2, livrable ④ ; condition de sortie :
 //  « le radar et la file de décision lisent la couverture ».)
 //
@@ -119,7 +119,7 @@ describe("CHAÎNE · la lage, jugée par le moteur du Datencenter à la date de 
 });
 
 describe("CHAÎNE · la vraie file de décision reçoit la couverture", () => {
-  it("SANS la source, la règle dit « nicht gemessen » — le défaut d'avant, mesuré", () => {
+  it("SANS la source, la règle dit « nicht gemessen », le défaut d'avant, mesuré", () => {
     const e = entscheidungen(weltFuerKoordination({ jetzt: JETZT })).filter((x) => x.regel === "pflicht_vor_einsatz");
     expect(e.length).toBe(1);
     expect(e[0].nichtGemessen).toBeTruthy();

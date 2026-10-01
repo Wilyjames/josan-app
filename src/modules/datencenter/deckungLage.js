@@ -1,12 +1,12 @@
 // ============================================================
-//  K2 · 01.10.2026 — LA LAGE DE COUVERTURE : CE QUE LES LECTEURS LISENT.
+//  K2 · 01.10.2026, LA LAGE DE COUVERTURE : CE QUE LES LECTEURS LISENT.
 //  (Concept Datencenter v3 §8, mission K2, livrable ④ ; la condition de
 //  sortie : « le radar et la file de décision lisent la couverture ».)
 //
 //  CE QUI MANQUAIT, MESURÉ. La file unique de décision déclare depuis S1 une
 //  règle `pflicht_vor_einsatz` (« Pflicht nicht gedeckt vor dem Einsatz ») qui
 //  lit la source `pflichtVorEinsatz`. AUCUN appelant ne la fournissait : la
-//  règle était juste, son destinataire existait, et RIEN ne la lançait — la
+//  règle était juste, son destinataire existait, et RIEN ne la lançait, la
 //  troisième forme de défaut de la maison, le déclencheur manquant. La file
 //  écrivait « nicht gemessen » pour toujours.
 //
@@ -19,10 +19,10 @@
 //     vacation touchée, le nombre de vacations et leurs jours ;
 //   · `pflichtVorEinsatzAusLage` : la liste dans la forme que la file lit
 //     (`objektLesen` : name, person, titel, tag, frist, grund, betroffen),
-//     avec l'identifiant que S1 aurait donné au même fait (`pflichtId`) —
+//     avec l'identifiant que S1 aurait donné au même fait (`pflichtId`) :
 //     un fait, un identifiant, quel que soit le producteur ;
 //   · `radarAusLage` : le nombre d'hommes AUJOURD'HUI non planifiables selon
-//     la couverture, ou `null` quand on ne sait pas — jamais un zéro posé sur
+//     la couverture, ou `null` quand on ne sait pas, jamais un zéro posé sur
 //     une source qui n'a pas répondu.
 //
 //  TROIS ÉTATS PARTOUT. `faelle: null` = on ne sait pas (une source manque, et
@@ -31,7 +31,7 @@
 //
 //  QUI LE LANCE : l'écran qui bâtit le monde de la file (le cockpit de la
 //  Geschäftsführung et celui du Teamleiter, par `weltFuerKoordination`), à
-//  chaque lecture de ses sources — ligne d'hôte à poser, rapportée par ancre
+//  chaque lecture de ses sources, ligne d'hôte à poser, rapportée par ancre
 //  de texte (ce fichier ne touche pas aux composants). QUI REÇOIT : la file
 //  unique (règle `pflicht_vor_einsatz`, propriétaire `verwaltung`), et par
 //  elle le radar et le Morgen-Digest, qui en sont des vues (`sichten.js`).
@@ -175,7 +175,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
 
 /** LA SOURCE `pflichtVorEinsatz` DE LA FILE. `undefined` quand la lage n'a
  *  pas été mesurée : la fabrique du monde (`weltFuerKoordination`) n'écrit
- *  alors pas la source, et la file dit « nicht gemessen » — jamais zéro. */
+ *  alors pas la source, et la file dit « nicht gemessen », jamais zéro. */
 export function pflichtVorEinsatzAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return undefined;
   return lage.faelle.map((f) => ({

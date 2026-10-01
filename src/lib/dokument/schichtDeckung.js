@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — LA COUVERTURE D'UNE PÉRIODE : UN LN PAR SCHICHT.
+//  K2 · 01.10.2026, LA COUVERTURE D'UNE PÉRIODE : UN LN PAR SCHICHT.
 //  (Concept Datencenter v3 §8 et §9 ; mission K2, livrable ③ ; les cas du
 //  §13 : pièce reçue tard, LN qui traverse deux KW, source indisponible,
 //  retrait d'un Zeiger, recherche sous droits restreints.)
@@ -11,7 +11,7 @@
 //  exceptions motivées et les chevauchements. Le registre des obligations S1
 //  reprend déjà son état sans le refaire ; ce fichier fait de même. Un
 //  quatrième juge des LN aurait divergé des trois autres au premier correctif
-//  — exactement le défaut que le banc `k2-ein-richter-nicht-drei` a mesuré
+// , exactement le défaut que le banc `k2-ein-richter-nicht-drei` a mesuré
 //  sur les pièces du personnel.
 //
 //  CE QU'IL AJOUTE, ET SEULEMENT CELA :
@@ -20,7 +20,7 @@
 //     les jours encore ouverts au lieu d'un pourcentage ;
 //   · la SECONDE question du §9 (`bekanntAm`) : un LN reçu après l'instant
 //     de la décision justifie la période, il ne prouve pas que la maison le
-//     possédait alors — il est écarté et NOMMÉ ; un LN dont la réception est
+//     possédait alors, il est écarté et NOMMÉ ; un LN dont la réception est
 //     inconnue rend la partie « non évaluée » ;
 //   · les DROITS : un lecteur qui ne voit pas les LN n'obtient pas « fehlt »,
 //     il obtient « non évalué », parce qu'une absence d'accès ne prouve pas

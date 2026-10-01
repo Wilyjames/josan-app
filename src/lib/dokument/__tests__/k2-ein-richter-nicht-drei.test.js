@@ -1,5 +1,5 @@
 // ============================================================
-//  K2 · 01.10.2026 — UN JUGE, PAS TROIS.
+//  K2 · 01.10.2026, UN JUGE, PAS TROIS.
 //  (Concept Datencenter v3 §8 ; mission K2, livrables ③ et ④ ; la condition de
 //  sortie : « les domaines lisent le même résultat ».)
 //
@@ -15,7 +15,7 @@
 //    · « à vérifier » pour un Arbeitsvertrag sans échéance, que la porte
 //      accepte ;
 //    · « ne s'applique pas » à un homme inscrit « SI » pour une exigence
-//      posée sur « 100 SI » — un faux vert.
+//      posée sur « 100 SI », un faux vert.
 //  Les bancs du moteur étaient verts parce que leurs pièces étaient
 //  fabriquées avec un `typ` que le vrai lecteur ne posait jamais : un banc qui
 //  fabrique ce que la production ne fabrique pas ne mesure que lui-même.
@@ -63,12 +63,12 @@ const dok = (id, ma, typId, { ablaufAm = null, pruefung = null, createdAt = NACH
 
 const MA_DOKUMENTE = [
   // Anna : Bahnarzt valable et contrôlé ; son BÜP a expiré, le renouvellement
-  // est valable mais JAMAIS contrôlé — la porte la bloque comme SI.
+  // est valable mais JAMAIS contrôlé, la porte la bloque comme SI.
   dok("a1", "ma-a", "bahnarzt", { ablaufAm: "2027-06-30", pruefung: geprueft }),
   dok("a2", "ma-a", "bue-si", { ablaufAm: "2026-09-30", pruefung: geprueft }),
   dok("a3", "ma-a", "bue-si", { ablaufAm: "2028-09-30" }),
   // Bernd : Bahnarzt SANS échéance et contrôlé ; un Schein HIB déclaré
-  // invalide, et un autre valable et contrôlé — l'historique ne punit pas.
+  // invalide, et un autre valable et contrôlé, l'historique ne punit pas.
   dok("b1", "ma-b", "bahnarzt", { pruefung: geprueft }),
   dok("b2", "ma-b", "hib", { ablaufAm: "2027-01-31", pruefung: { status: "ungueltig", von: "Verwaltung Muster", am: "2026-09-22" } }),
   dok("b3", "ma-b", "hib", { ablaufAm: "2027-03-31", pruefung: geprueft }),
