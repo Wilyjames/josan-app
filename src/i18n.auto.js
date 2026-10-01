@@ -28878,7 +28878,7 @@ export default {
     "sperrend": "blokujące",
     "Nicht gemessen: keine der befragten Quellen hat geantwortet. Das ist keine Null.": "Nie zmierzono: żadne z zapytanych źródeł nie odpowiedziało. To nie jest zero.",
     "Aus den gelesenen Quellen folgt hier keine Pflicht.": "Z odczytanych źródeł nie wynika tutaj żaden obowiązek.",
-    "Grenzen dieser Lesung": "Granice tego odczytu",
+    "Grenzen dieser Lesung": "Ograniczenia tego odczytu",
     "Quelle nicht gelesen: hier steht keine Null, sondern eine Lücke.": "Źródło nieodczytane: nie ma tu zera, lecz luka.",
     "Quelle geantwortet, aber nicht lesbar.": "Źródło odpowiedziało, lecz jest nieczytelne.",
     "Unbekannter Quellenname: diese Angabe wurde nicht gelesen.": "Nieznana nazwa źródła: ta dana nie została odczytana.",

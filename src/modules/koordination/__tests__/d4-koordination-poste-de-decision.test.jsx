@@ -365,7 +365,17 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
     const tout = { jetzt: JETZT, akten: [] };
     for (const q of ["problemSchichten", "lnFehlt", "lnAbgelehnt2x", "einweisungFehlt",
       "kontrolleOffen", "abwesenheitOffen", "materialNichtBereit", "unterkunftFehlt",
-      "berichtKritisch", "todosBlockiert"]) tout[q] = [];
+      "berichtKritisch", "todosBlockiert",
+      // 01.10.2026 — CE CAS ÉTAIT ROUGE SUR LA TÊTE AVANT S1, et pour une
+      // bonne raison : la fusion de L3 (Wortlaut 266) a ajouté CINQ sources au
+      // Postfach, et ce monde n'en nommait aucune. Le radar avait raison de
+      // refuser de dire « Keine Eskalation » — cinq sources s'étaient tues.
+      // Les voici, plus celle du registre des obligations (S1, Wortlaut 274) :
+      // « un monde entièrement mesuré » doit répondre à TOUTES les sources, et
+      // une liste vide EST une réponse.
+      "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger", "lnUnterschriftFehlt",
+      "lnRuecklaufZuPruefen", "lnZuordnungAbweichung", "lnLeistungOhneNachweis",
+      "pflichtVorEinsatz"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager
