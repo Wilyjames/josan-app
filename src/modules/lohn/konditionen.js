@@ -537,7 +537,16 @@ export function satzAm(sd, konditionen, maId, fn, datum) {
 //  partout où elle est lue, et le banc de la décision 43 rougira alors à
 //  dessein, pour qu'on retire aussi ce qui la portait.
 // ============================================================
-export const KONDITION_WIRKUNG = "noch_nicht_verdrahtet";
+//
+//  01.10.2026 · MISSION E2b LIVRÉE : la liste arrive au moteur
+//  (`konditionenAnwenden` → `lib/lohn.js#sdZumTag`) et TOUS les lecteurs du
+//  taux la lisent à la date de la journée qu'ils chiffrent : `lohnVoll` (paie,
+//  Lohn-Monat, Verlauf, CSV, DATEV, Gesamt, Statistik), le Stundenzettel, les
+//  absences payées, le Büro, le coût d'une proposition de planification et
+//  le taux d'un Nachtrag. La phrase tombe donc partout où elle était lue ; elle
+//  reste écrite ici pour que le banc de la décision 43 puisse dire qu'elle
+//  n'est plus montrée.
+export const KONDITION_WIRKUNG = "verdrahtet";
 export const KONDITION_NOCH_OHNE_WIRKUNG =
   "Noch ohne Wirkung: Ein hier gesetztes Gültig-ab ändert heute keinen Betrag. Lohn, Stundenzettel, Nachweis und Export rechnen weiter mit dem Satz aus den Stammdaten (Reiter Konditionen). Die Datierung wird in einem eigenen Schritt für alle Berechnungen zugleich angeschlossen.";
 /** La phrase d'état, ou `""` le jour où le câblage est livré. */

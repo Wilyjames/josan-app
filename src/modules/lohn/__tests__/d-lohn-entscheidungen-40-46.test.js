@@ -71,23 +71,33 @@ const NACHTRAG_ABR = { minuten: 540, nachtrag: { grund: "Stundenzettel kam am 3.
 // ============================================================
 //  DÉCISION 43 — L'ÉCRAN DIT QU'UNE DATE D'EFFET NE S'APPLIQUE PAS ENCORE.
 // ============================================================
+// 01.10.2026 · MISSION E2b LIVRÉE. Ce bloc a rougi À DESSEIN quand
+// `KONDITION_WIRKUNG` est passé à « verdrahtet » : il gardait la phrase « Noch
+// ohne Wirkung », la seconde probe « Heute gerechnet » et le toast « sie wirkt
+// noch nicht auf den Lohn ». La décision 43 le disait : « la phrase tombe le
+// jour où la mission est livrée ». Il garde désormais l'inverse : l'état est
+// « verdrahtet », la phrase n'est plus rendue, et l'écran ne porte plus rien de
+// ce qui la montrait. La preuve que le câblage est réel n'est pas ici : ce sont
+// les bancs e2b-1 à e2b-9, la chaîne e2b-kette et les octets e2b-octets.
 describe("D43 UNIT — la phrase d'état a une seule autorité", () => {
-  it("tant que la mission E2b n'est pas livrée, la phrase est là et dit ce qui ne change pas", () => {
-    expect(KONDITION_WIRKUNG).toBe("noch_nicht_verdrahtet");
-    expect(konditionWirkungHinweis()).toBe(KONDITION_NOCH_OHNE_WIRKUNG);
+  it("la mission E2b est livrée : l'état dit « verdrahtet » et la phrase n'est plus rendue", () => {
+    expect(KONDITION_WIRKUNG).toBe("verdrahtet");
+    expect(konditionWirkungHinweis()).toBe("");
+    // La phrase reste écrite à sa source, pour que ce banc puisse dire qu'elle
+    // ne se montre plus nulle part.
     expect(KONDITION_NOCH_OHNE_WIRKUNG).toMatch(/ändert heute keinen Betrag/);
-    for (const surface of ["Lohn", "Stundenzettel", "Nachweis", "Export"])
-      expect(KONDITION_NOCH_OHNE_WIRKUNG, surface).toContain(surface);
   });
 
-  it("BANC DE SOURCE (pas un navigateur) : l'écran porte la phrase sous son ancre, avant la saisie", () => {
+  it("BANC DE SOURCE (pas un navigateur) : l'écran ne porte plus la phrase, ni la seconde probe, ni le toast", () => {
     const s = quelle("../components/KonditionenGueltigAb.jsx");
-    expect(s).toContain('data-anker="kondition.noch-ohne-wirkung"');
-    expect(s).toContain("{tt(hinweis)}");
-    expect(s).toContain('data-anker="kondition.probe-heute"');
-    // La phrase est posée AVANT le formulaire : on la lit avant de saisir.
-    expect(s.indexOf("kondition.noch-ohne-wirkung")).toBeLessThan(s.indexOf('data-anker="kondition.mitarbeiter"'));
-    // Et l'ancienne promesse, qui disait l'effet comme acquis, est partie.
+    expect(s).not.toContain('data-anker="kondition.noch-ohne-wirkung"');
+    expect(s).not.toContain("{tt(hinweis)}");
+    expect(s).not.toContain('data-anker="kondition.probe-heute"');
+    expect(s).not.toContain("sie wirkt noch nicht auf den Lohn");
+    expect(s).not.toContain("konditionWirkungHinweis");
+    // La probe du jour choisi reste : elle dit maintenant ce que la paie calcule.
+    expect(s).toContain('data-anker="kondition.probe"');
+    // Et l'ancienne promesse, qui disait l'effet comme acquis, ne revient pas.
     expect(s).not.toContain('"Ein Satz gilt ab einem Tag. Ein geschlossener Monat wird nicht neu gerechnet."');
   });
 
