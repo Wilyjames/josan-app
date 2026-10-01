@@ -253,11 +253,9 @@ export default function SchichtDetail({
             {lesen ? " · " + tt("Nur lesen") : ""}
           </div>
         </div>
-        <button className="sd-x" aria-label={tt("Schließen")} title={tt("Schließen")}
-          data-anker="schicht-detail.kopf.schliessen"
-          onClick={() => typeof onSchliessen === "function" && onSchliessen()}>✕</button>
-      </header>
-
+        {/* 01.10.2026 · Wortlaut 311 — les deux portes montent dans l'en-tête
+            collant, en pastilles, à côté de la fermeture : elles étaient deux
+            blocs pleine largeur avant la première information de la Schicht. */}
       {/* ============================================================
           PHASE C · 29.09.2026 (clause 219) — LES DEUX PORTES DE LA SCHICHT.
 
@@ -274,7 +272,7 @@ export default function SchichtDetail({
           ligne d'erreur) : sans cle de chantier, ce panneau ne sait pas de
           quel dossier il parle, et il le dit plutot que de s'ouvrir vide.
           ============================================================ */}
-      <div className="sd-sek sd-phasec no-print" data-anker="schicht-detail.phasec">
+      <div className="sd-phasec no-print" data-anker="schicht-detail.phasec">
         <button type="button" className="sd-mehr" disabled={!baustelleKey}
           data-anker="schicht-detail.phasec.checkliste"
           title={baustelleKey
@@ -295,6 +293,10 @@ export default function SchichtDetail({
           </div>
         )}
       </div>
+        <button className="sd-x" aria-label={tt("Schließen")} title={tt("Schließen")}
+          data-anker="schicht-detail.kopf.schliessen"
+          onClick={() => typeof onSchliessen === "function" && onSchliessen()}>✕</button>
+      </header>
 
       {badges.length > 0 && (
         <div className="sd-badges" data-anker="schicht-detail.badges">
@@ -309,9 +311,15 @@ export default function SchichtDetail({
       )}
       {fehler && <div className="sd-fehler" role="alert" data-anker="schicht-detail.fehler">{fehler}</div>}
 
+      {/* 01.10.2026 · Wortlaut 311 — LA GRILLE DES SECTIONS. Au bureau, deux
+          colonnes de cartes (Kontakte | Hinweise, Eigentum | Einweisung, Art
+          der Arbeit | Bemerkungen), le Nachweis sur toute la largeur ; au
+          téléphone, une colonne. L'ordre du DOM ne change pas : seules les
+          cartes se rangent. */}
+      <div className="sd-raster">
       {/* ---------------- KONTAKTE ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.kontakte">
-        <h4 className="sd-sek-h">{tt("Kontakte")}</h4>
+        <h4 className="sd-sek-h">{tt("Kontakte")}{kontakte.length ? <span className="sd-zahl">{kontakte.length}</span> : null}</h4>
         {kontakte.length === 0 && (
           <div className="empty sd-leer" data-anker="schicht-detail.kontakte.leer">
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
@@ -364,7 +372,7 @@ export default function SchichtDetail({
 
       {/* ---------------- HINWEISE ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.hinweise">
-        <h4 className="sd-sek-h">{tt("Hinweise")}</h4>
+        <h4 className="sd-sek-h">{tt("Hinweise")}{hinweise.length ? <span className="sd-zahl">{hinweise.length}</span> : null}</h4>
         {hinweise.length === 0 && (
           <div className="empty sd-leer" data-anker="schicht-detail.hinweise.leer">
             {tt("Keine Hinweise — was hier fehlt, stand auch nicht in der Dispo-Mappe.")}
@@ -605,7 +613,7 @@ export default function SchichtDetail({
 
       {/* ---------------- BEMERKUNGEN ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.bemerkungen">
-        <h4 className="sd-sek-h">{tt("Bemerkungen")}</h4>
+        <h4 className="sd-sek-h">{tt("Bemerkungen")}{bemerkungen.length ? <span className="sd-zahl">{bemerkungen.length}</span> : null}</h4>
         {bemerkungen.length === 0 && (
           <div className="empty sd-leer" data-anker="schicht-detail.bemerkungen.leer">
             {tt("Keine Bemerkung für diesen Tag.")}
@@ -637,6 +645,7 @@ export default function SchichtDetail({
               }}>{tt("Hinzufügen")}</button>
           </div>
         )}
+      </div>
       </div>
     </section>
   );
