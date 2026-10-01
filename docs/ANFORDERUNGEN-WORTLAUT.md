@@ -6287,3 +6287,33 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    chez lui où il doublerait « Meine » : c'est la forme exacte de « il propose,
    ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
    liste des vues dans un filtre.]
+
+« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 11h00, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
+
+[→ (288) IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y
+   EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose :
+   QUELLES RÉFORMES FAIRE DANS L'APP pour tenir les dix-neuf points. Rien
+   d'autre. Le travail de la phase G ne produit donc pas une lettre, il produit
+   des réformes dans le code, et le 13.10 n'est pas la date d'un envoi.
+   CE QUI TOMBE, et qui n'a plus à être décidé par personne : la date de
+   démarrage du Cockpit à déclarer, l'ordre de la phase G pensé comme un
+   calendrier de promesses, la question de qui signe la déclaration, et celle
+   de savoir s'il faut dire nous-mêmes à la Deutsche Bahn que le formulaire
+   officiel de la Kontrolle porte deux versions. Aucune de ces quatre questions
+   n'existe. Le projet de déclaration reste au dépôt comme une pièce de
+   travail, et il cesse d'être un livrable ; aucune main ne le continue.
+   CE QUI RESTE, ET QUI EST LE VRAI SUJET : R1 à R17 sont une liste de
+   réformes de l'app, chacune à mesurer contre ce que l'app fait aujourd'hui,
+   puis à écrire comme une mission. Ce que les fenêtres ont déjà mesuré en
+   croyant rédiger un texte ne se perd pas et devient le matériau : le principe
+   des quatre yeux sur la paie n'existe pas, « contrôlé » ne veut pas toujours
+   dire que quelqu'un a regardé, la date de dépôt du Datencenter est ambiguë et
+   non absente, et un processus ne compte comme en service que s'il a quelque
+   chose qui le lance ET quelqu'un que le résultat atteint. Ce sont des défauts
+   de l'app, et c'est exactement ce que Wilfrid demandait.
+   CE QUI RESTE AUSSI, mais comme question d'application et non de déclaration :
+   R3 (une Unterweisung échue bloque-t-elle la planification ou continue-t-elle
+   d'avertir, contre le scénario S62 du cahier qui a tranché l'avertissement),
+   R14 (qui porte le plan d'audit et la Managementbewertung), la période de
+   référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
+   SAISIR une non-conformité, qui n'est pas qui peut la clore.]
