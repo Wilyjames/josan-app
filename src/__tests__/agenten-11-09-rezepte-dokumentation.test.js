@@ -507,7 +507,7 @@ describe("⑨ la ligne « Dokumentation » de la matrice, telle que rz-dok-recht
   it("la liste standard recopiée dans WORTE est celle de roles.js, libellé pour libellé", () => {
     expect(WORTE.rechteStandardRollen)
       .toEqual(SCHREIB_BEREICHE.dokumentation.standard.map((r) => DROLE_LABEL[r]));
-    expect(WORTE.rechteStandardRollen).toHaveLength(14);
+    expect(WORTE.rechteStandardRollen).toHaveLength(15);
   });
 
   it("les trois profils inamovibles sont ceux que la porte protège", () => {

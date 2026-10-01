@@ -28,6 +28,7 @@ const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
 const SQL = lies("supabase", "migrations", "20260902190000_q23_lohn_lesen_einsatzleitung.sql");
 const SUITE = lies("supabase", "migrations", "20260902180000_n403_suite_schreibrecht.sql");
 const ECRAN = lies("src", "modules", "lohn", "components", "LohnBereich.jsx");
+const RECHTE = lies("src", "modules", "lohn", "rechte.js");
 
 describe("Q23 — la serrure de la paie laisse lire celui qui ne fait que suivre", () => {
   it("① l'Einsatzleitung entre dans la serrure, en LECTURE", () => {
@@ -57,7 +58,25 @@ describe("Q23 — la serrure de la paie laisse lire celui qui ne fait que suivre
     expect(SQL).not.toMatch(/drop /i);
   });
 
+  // 01.10.2026 · QM1 — LA RÈGLE A DÉMÉNAGÉ, CE QU'ELLE PROUVE NE BOUGE PAS.
+  //
+  //  Elle s'écrivait dans le composant, sous la forme `drole === "einsatzleiter"`.
+  //  Le quinzième profil l'a rendue plurielle — le Qualitätsmanagement lit la
+  //  paie pour SIGNALER ce qui manque, jamais pour la traiter — et une règle de
+  //  droit ne vit pas dans un fichier d'affichage, qui n'a d'ailleurs le droit
+  //  d'exporter que des composants.
+  //
+  //  Ce banc suit donc le déménagement au lieu de rougir, et il garde les deux
+  //  moitiés de la preuve : la liste EXISTE à sa nouvelle source et nomme
+  //  l'Einsatzleitung, et l'écran la LIT au lieu d'en tenir une seconde. Si
+  //  quelqu'un recopiait la règle dans le composant, les deux lignes du bas le
+  //  diraient.
   it("⑥ l'écran tenait déjà sa part : l'Einsatzleitung n'y voit que le suivi", () => {
-    expect(ECRAN).toMatch(/const nurSuivi = drole === "einsatzleiter"/);
+    expect(RECHTE, "la liste des profils qui ne voient que le suivi a disparu")
+      .toMatch(/export const NUR_SUIVI_ROLLEN = \[[^\]]*"einsatzleiter"/);
+    expect(ECRAN, "l'écran ne lit plus la règle à sa source")
+      .toMatch(/const nurSuivi = NUR_SUIVI_ROLLEN\.includes\(drole\)/);
+    expect(ECRAN, "une seconde règle est revenue vivre dans l'écran")
+      .not.toMatch(/drole === "einsatzleiter"/);
   });
 });

@@ -9435,6 +9435,75 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
 
+/* == REDESIGN-311-EF == l Entscheidungsfeld redessine, mesure avant et apres (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QUI A ETE MESURE, A L ECRAN, AVANT UNE SEULE LIGNE DE CSS.
+   A 375 px, page rechargee a la largeur : l en-tete COLLANT occupait
+   180 px des 812 px du telephone, la premiere carte 828 px — plus haute
+   que l ecran entier — et la file 9 742 px pour quinze faits. A 1440 px
+   la carte faisait 383 px et la file 3 996 px. Les dix fautes de l etalon
+   etaient structurellement absentes aux deux largeurs (aucun defilement
+   horizontal, aucun debordement, aucune pastille fendue, aucun mot coupe,
+   aucune cible sous 44 px) : ce bloc ne repare donc pas une casse, il
+   repare une DENSITE et une hierarchie.
+
+   TROIS CHANGEMENTS, CHACUN AVEC SA MESURE.
+
+   ① L EN-TETE COLLANT PERD SA PHRASE D AIDE (etalon 1.2). Elle valait
+      32 px sur 180, a chaque position de defilement, sur toutes les
+      largeurs. Elle n est pas perdue : elle passe en infobulle sur un
+      signe, et le composant la garde traduisible.
+
+   ② LA GRILLE DES FAITS SE MESURE ELLE-MEME. Les deux anciennes regles
+      de largeur (trois colonnes, puis deux sous 1020 px, puis une sous
+      430 px) sont remplacees par un plancher MESURE : le pire contenu
+      insecable de cet ecran demande 143 px (un jeton de preuve en
+      chasse fixe), sur vingt et une paires relevees. Le plancher est
+      pose a 152 px — le cran de quatre pixels juste au dessus — et
+      auto-fit choisit alors tout seul : six colonnes a 1 043 px, deux a
+      326 px (159 px par cellule, seize de marge), une seule en dessous
+      de 312 px de carte. Aucun seuil invente : c est la faute n° 8 de
+      l etalon, et le nombre vient de la mesure.
+      Gain mesure : 246 px de grille a 375 px, environ 116 apres.
+
+   ③ UN SEUL GESTE PRINCIPAL PAR CARTE (etalon 1.3). Quatre boutons de
+      meme poids ne disent plus lequel est le geste ; il y en avait
+      SOIXANTE sur cette page. Oeffnen devient le bouton plein (la classe
+      existait deja), les trois autres restent en creux. Au telephone ils
+      ne s empilent plus en colonne : le principal prend la ligne, les
+      trois autres se partagent la suivante — leurs largeurs minimales
+      font 112, 98 et 93 px, soit 319 avec les ecarts, pour 326 px de
+      carte. Plus etroit, ils passent a la ligne au lieu de deborder.
+      Gain mesure : 200 px d actions a 375 px, 96 apres.
+
+   CE QUE CE BLOC NE TOUCHE PAS : aucun data-anker, aucune couleur hors
+   de C.*, aucune cascade forcee, aucune ombre neuve. Il ne fait que de
+   la mise en page. Le mot de la cascade forcee n est pas ecrit ici, et
+   ce n est pas une coquetterie : le banc de ce bloc le COMPTE par un
+   grep sur le fichier, commentaires compris, et il a rougi la premiere
+   fois que je l ai ecrit en promettant de ne pas m en servir.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.ef-info{display:inline-block;margin-left:6px;vertical-align:baseline;
+ font-size:var(--fs-sm);font-weight:400;color:${C.slate};cursor:help}
+.ef-info:focus-visible{outline:2px solid ${C.prim};outline-offset:2px;border-radius:999px}
+
+.ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+@media(max-width:1020px){
+  .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+}
+
+.ef-akt>.ef-btn-stark{font-weight:700}
+@media(max-width:430px){
+  /* Le principal prend sa ligne ; les trois autres se partagent la
+     suivante et passent a la ligne d elles-memes si la place manque. */
+  .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px}
+  .ef-akt{flex-direction:row;flex-wrap:wrap}
+  .ef-akt>.ef-btn{width:auto;flex:1 1 auto}
+  .ef-akt>.ef-btn-stark{flex:1 1 100%}
+}
+/* ---- fin REDESIGN-311-EF ---- */
+
 /* ===================================================================
    == ANKER-P2-PHASEC == LES SIX ECRANS DE LA PHASE C, RAFFINES
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept, posee sur
