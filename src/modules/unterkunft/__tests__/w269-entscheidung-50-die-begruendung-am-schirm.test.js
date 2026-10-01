@@ -58,8 +58,11 @@ describe("La raison est NOMMÉE, et elle porte son chiffre", () => {
 
   it("un PASSAGER ne se voit pas prêter un volant qu'il n'a pas", () => {
     const k = tagesKosten({ kmEinfach: 250, regeln: REGELN, nurMitfahrer: true });
-    const s = planSignal({ proTag: k.proTag, planTage: 5, kostenQuelle: k.quelle, regeln: REGELN });
-    expect(s.kurz).toMatch(/5 Tage in Folge unterwegs/);
+    // DIX jours et non cinq : la décision 47, prise le même soir, a doublé le
+    // seuil du repos d'un passager. Ce cas-ci parle du MOT, pas du seuil, et
+    // il le mesure donc là où la phrase existe.
+    const s = planSignal({ proTag: k.proTag, planTage: 10, kostenQuelle: k.quelle, regeln: REGELN });
+    expect(s.kurz).toMatch(/10 Tage in Folge unterwegs/);
     expect(s.kurz).not.toMatch(/am Steuer/);
     // Et le silence du coût se nomme aussi, puisque c'est une raison.
     expect(s.kurz).toMatch(/kein eigener Fahrtpreis/);

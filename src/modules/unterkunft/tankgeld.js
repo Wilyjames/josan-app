@@ -46,7 +46,8 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { periodenKey, betragDerAnfrage, schichtKoordinaten, kmDerAnfrage, rund2,
   GENEHMIGT_STATUS } from "../kraftstoff/logic.js";
-import { tageInFolge, naechteRechnen, istNachtschicht, fahrtKosten } from "./entscheidung.js";
+import { tageInFolge, naechteRechnen, istNachtschicht, fahrtKosten,
+  bestaetigungStand, bestaetigungText } from "./entscheidung.js";
 
 /** Les seuils, tirés des exemples de la Chefin (Wortlaut 269) :
  *  « 2 jours 150 € » est déjà un cas qui doit attirer l'attention ; « 400 ou
@@ -100,18 +101,21 @@ export function tankParameter(regeln) {
  *  confirmation de JOSAN par les paramètres se dit par-dessus). */
 export function tankParameterMarken(regeln) {
   const P = tankParameter(regeln);
-  const wann = clean(regeln && regeln.bestaetigtAm);
-  const wer = clean(regeln && regeln.bestaetigtVon);
   // WORTLAUT 273 : Wilfrid a tranché ces quatre seuils le 30.09 (« tu
   // tranches selon ton Vorschlag »). Ils ne sont plus une proposition ; une
   // confirmation de JOSAN plus récente, posée par les paramètres, se dit
   // par-dessus. La marque « Vorschlag » reste celle des seuils de la clause
   // 224, qui ne sont pas tranchés ici.
+  //
+  // DÉCISION 37 : l'état de cette confirmation se lit chez `entscheidung.js`
+  // et nulle part ailleurs. Deux lectures du même champ finiraient par dire
+  // deux jours différents, et c'est le genre d'écart que personne ne voit.
+  const stand = bestaetigungStand(regeln);
   const E = TANK_SCHWELLEN_ENTSCHIEDEN;
   return TANK_PRUEFUNG_FELDER.map((feld) => ({
     feld, wert: P[feld],
     marke: "bestaetigt",
-    text: wann ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}`
+    text: stand.bestaetigt ? bestaetigungText(stand)
       : `Entschieden von ${E.von} am ${E.am} (Wortlaut ${E.klausel})`,
   }));
 }

@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · DÉCISION 47 — le facteur du repos d'un passager, au panneau des paramètres.
+    "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)": "Avis de repos pour un passager : facteur sur les jours (décision 47)",
+    // 01.10.2026 · DÉCISION 37 — le geste « von JOSAN bestätigen » et son refus motivé.
+    "Von JOSAN bestätigen": "Confirmer au nom de JOSAN",
+    "Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.": "Les sept valeurs ne seront plus des propositions mais des décisions de JOSAN. Cette étape ne change aucune valeur.",
+    "Von JOSAN bestätigt.": "Confirmé au nom de JOSAN.",
+    "Die Bestätigung wurde nicht gespeichert.": "La confirmation n'a pas été enregistrée.",
+    "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen.": "La session ne porte aucun nom : qui confirme pour JOSAN est inscrit avec son nom.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Ce signalement est déjà chez la gestion du matériel.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestion du matériel informée — la tâche est créée.",
@@ -10136,6 +10144,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · DÉCISION 47 — le facteur du repos d'un passager, au panneau des paramètres.
+    "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)": "Rest notice for a passenger: factor on the days (decision 47)",
+    // 01.10.2026 · DÉCISION 37 — le geste « von JOSAN bestätigen » et son refus motivé.
+    "Von JOSAN bestätigen": "Confirm on behalf of JOSAN",
+    "Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.": "The seven values will no longer be proposals but decisions of JOSAN. This step does not change the values themselves.",
+    "Von JOSAN bestätigt.": "Confirmed on behalf of JOSAN.",
+    "Die Bestätigung wurde nicht gespeichert.": "The confirmation was not saved.",
+    "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen.": "This session carries no name: whoever confirms for JOSAN is recorded by name.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "This report is already with the materials management.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Materials management informed — the task is created.",
@@ -20250,6 +20266,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · DÉCISION 47 — le facteur du repos d'un passager, au panneau des paramètres.
+    "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)": "Yolcu için dinlenme uyarısı: günlere uygulanan çarpan (karar 47)",
+    // 01.10.2026 · DÉCISION 37 — le geste « von JOSAN bestätigen » et son refus motivé.
+    "Von JOSAN bestätigen": "JOSAN adına onayla",
+    "Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.": "Yedi değer bundan sonra öneri değil, JOSAN'ın kararıdır. Bu adım değerlerin kendisini değiştirmez.",
+    "Von JOSAN bestätigt.": "JOSAN adına onaylandı.",
+    "Die Bestätigung wurde nicht gespeichert.": "Onay kaydedilmedi.",
+    "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen.": "Bu oturum bir isim taşımıyor: JOSAN adına onaylayan kişi adıyla kaydedilir.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Bu bildirim zaten malzeme yönetiminde.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Malzeme yönetimi bilgilendirildi — görev oluşturuldu.",
@@ -30364,6 +30388,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · DÉCISION 47 — le facteur du repos d'un passager, au panneau des paramètres.
+    "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)": "Wskazanie odpoczynku dla pasażera: mnożnik dni (decyzja 47)",
+    // 01.10.2026 · DÉCISION 37 — le geste « von JOSAN bestätigen » et son refus motivé.
+    "Von JOSAN bestätigen": "Zatwierdź w imieniu JOSAN",
+    "Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.": "Siedem wartości przestaje być propozycjami i staje się decyzjami JOSAN. Ten krok nie zmienia samych wartości.",
+    "Von JOSAN bestätigt.": "Zatwierdzono w imieniu JOSAN.",
+    "Die Bestätigung wurde nicht gespeichert.": "Potwierdzenie nie zostało zapisane.",
+    "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen.": "Ta sesja nie zawiera nazwiska: kto zatwierdza w imieniu JOSAN, zostaje zapisany imiennie.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "To zgłoszenie jest już u zarządzania materiałami.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Zarządzanie materiałami poinformowane — zadanie utworzone.",
@@ -40485,6 +40517,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · DÉCISION 47 — le facteur du repos d'un passager, au panneau des paramètres.
+    "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)": "Avertizare de odihnă pentru pasager: factor aplicat zilelor (decizia 47)",
+    // 01.10.2026 · DÉCISION 37 — le geste « von JOSAN bestätigen » et son refus motivé.
+    "Von JOSAN bestätigen": "Confirmă în numele JOSAN",
+    "Die sieben Werte sind danach keine Vorschläge mehr, sondern Entscheidungen von JOSAN. Die Werte selbst ändert dieser Schritt nicht.": "Cele șapte valori nu mai sunt propuneri, ci decizii ale JOSAN. Acest pas nu modifică valorile în sine.",
+    "Von JOSAN bestätigt.": "Confirmat în numele JOSAN.",
+    "Die Bestätigung wurde nicht gespeichert.": "Confirmarea nu a fost salvată.",
+    "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen.": "Această sesiune nu are un nume: cine confirmă pentru JOSAN este înregistrat cu numele.",
     // 01.10.2026 · S4 — les deux phrases du toast « Nicht erhalten », nées dans l'hôte.
     "Diese Meldung liegt bereits bei der Materialwirtschaft.": "Această sesizare se află deja la gestiunea materialelor.",
     "Materialwirtschaft informiert — die Aufgabe ist angelegt.": "Gestiunea materialelor a fost informată — sarcina este creată.",

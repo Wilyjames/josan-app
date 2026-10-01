@@ -12812,6 +12812,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2) var(--sp-3)}
 .uke-param-name{font-weight:var(--fw-stark);color:var(--tx-body);min-width:14ch}
 .uke-param-wert{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+/* -- DECISION 37 : le geste de confirmation, et le motif de son refus. En
+      colonne, donc une base de 100% ferait une hauteur et non une largeur :
+      les enfants gardent leur hauteur naturelle (revue du 30.09). -- */
+.uke-param-bestaetigen{display:flex;flex-direction:column;align-items:flex-start;
+ gap:var(--sp-2);min-width:0}
+.uke-param-bestaetigen>button{min-height:var(--tap)}
 
 /* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
 .uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
