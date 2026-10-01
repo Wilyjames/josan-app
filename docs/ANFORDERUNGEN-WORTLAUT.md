@@ -7020,3 +7020,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    les veilles personnelles (« sag mir, wenn … »), les alertes de
    conséquence, les anomalies, le résumé. Trois modes, un seul assistant :
    Fragen, Beauftragen, Wachen. Les lots A à K ; A à C dans la fenêtre 1.]
+
+« la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle »
+
+[→ (324) LA RÉPONSE DE L'ASSISTANT EST CONFORTABLE, ÉCRITE ET VOCALE, ET
+   L'ASSISTANT EST UN VRAI COLLÈGUE VIRTUEL POUR CHAQUE PROFIL. Reçu le
+   01.10.2026 à 18h32. Quatre exigences. Un : la réponse se LIT bien, une
+   phrase de synthèse en tête dans un corps de texte large, puis les faits
+   en lignes aérées, les personnes en cartes, la source et la limite en
+   petit dessous, jamais un bloc serré. Deux : elle s'ENTEND, chaque
+   réponse porte son bouton de lecture à voix haute, et la question se
+   dicte ; la voix dit la synthèse et les faits, pas les sources. Trois :
+   tout est CHIC, l'écran de l'assistant suit l'étalon du redesign (clause
+   311) sur l'ordinateur et sur le téléphone. Quatre : il se tient comme un
+   ASSISTANT RÉEL, un travailleur virtuel : il salue la personne par son
+   profil, parle à la première personne, dit ce qu'il a fait et ce qu'il
+   propose ensuite, pour chacun des seize profils avec ses exemples à lui.
+   Entre dans le lot B (l'écran) et le lot C (la voix) du concept version 3.]
