@@ -14745,6 +14745,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .ja-frage{max-width:100%}
 }
 .ja-start{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ja-briefing{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--akzent-tx)}
 .ja-beispiele{padding-bottom:var(--sp-1)}
 /* L6 : la bande de la Mappe hors ligne et sa ligne de Schicht (classes posees par le composant, definies ici). */
 .sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}

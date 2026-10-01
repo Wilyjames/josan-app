@@ -2,6 +2,8 @@
 export default {
   "fr": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Das Wichtigste für heute": "L'essentiel pour aujourd'hui",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "durée du trajet inconnue",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "La clôture est documentaire : ni une Freigabe zur Rechnung ni une clôture du mois.",
@@ -11024,6 +11026,8 @@ export default {
   },
   "en": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Das Wichtigste für heute": "The essentials for today",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "travel time unknown",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "The closing is documentary: neither a release for invoicing nor a month-end closing.",
@@ -22024,6 +22028,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Das Wichtigste für heute": "Bugün için en önemlisi",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "yolculuk süresi bilinmiyor",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -33026,6 +33032,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Das Wichtigste für heute": "Najważniejsze na dziś",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "czas przejazdu nieznany",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -44034,6 +44042,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Das Wichtigste für heute": "Esențialul pentru azi",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "durata călătoriei necunoscută",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
