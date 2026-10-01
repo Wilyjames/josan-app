@@ -1363,37 +1363,55 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       ) : null}
 
       {offen ? (
-        <div className="ze-abr-form" data-anker="ze-abr-form">
-          <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
-            className="inp ze-inp" inputMode="numeric"
-            aria-label={tt("Abgerechnete Minuten")}
-            placeholder={tt("Minuten")}
-            pruefen={(v) => (minutenZahl(v) == null
-              ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
-            onCommit={setMinuten} />
-          <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
-            aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
-            <option value="">{tt("Kategorie wählen")}</option>
-            {ABRECHNUNG_KATEGORIEN.map((k) =>
-              <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
-          </select>
-          <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
-            className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
-            placeholder={tt("Was war vor Ort? (Pflicht)")}
-            onCommit={setText} />
+        // Clause 311 : chaque champ porte son étiquette au-dessus (la
+        // charte des formulaires) ; le placeholder ne sert plus de nom. La
+        // phrase du Nachtrag reste à l'écran, sous son ancre, mais en tête de
+        // la carte et sur une ligne, plus entre deux champs.
+        <div className={"ze-abr-form" + (offen === "nachtrag" ? " ze-abr-form-nachtrag" : "")} data-anker="ze-abr-form">
           {offen === "nachtrag" ? (
-            <p className="ze-abr-q" data-anker="ze-abr-nachtrag-hinweis">
+            <p className="ze-abr-q ze-abr-form-kopf" data-anker="ze-abr-nachtrag-hinweis">
               {tt("Der Monat bleibt geschlossen; der Nachtrag steht mit Grund im Verlauf und im Export.")}
             </p>
           ) : null}
+          <label className="ze-abr-feld">
+            <span className="ze-abr-l">{tt("Minuten")}</span>
+            <GeduldigesFeld value={minuten} ankerName="ze-abr-eingabe-minuten"
+              className="inp ze-inp" inputMode="numeric"
+              aria-label={tt("Abgerechnete Minuten")}
+              placeholder={tt("Minuten")}
+              pruefen={(v) => (minutenZahl(v) == null
+                ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
+              onCommit={setMinuten} />
+          </label>
+          <label className="ze-abr-feld">
+            <span className="ze-abr-l">{tt("Kategorie")}</span>
+            <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
+              aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
+              <option value="">{tt("Kategorie wählen")}</option>
+              {ABRECHNUNG_KATEGORIEN.map((k) =>
+                <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
+            </select>
+          </label>
+          <label className="ze-abr-feld ze-abr-feld-breit">
+            <span className="ze-abr-l">{tt("Was war vor Ort?")}</span>
+            <GeduldigesFeld value={text} ankerName="ze-abr-eingabe-text" mehrzeilig
+              className="inp ze-inp" aria-label={tt("Was war vor Ort?")}
+              placeholder={tt("Was war vor Ort? (Pflicht)")}
+              onCommit={setText} />
+          </label>
           {offen === "nachtrag" ? (
-            <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
-              className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
-              placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
-              onCommit={setNachtragGrund} />
+            <label className="ze-abr-feld ze-abr-feld-breit">
+              <span className="ze-abr-l">{tt("Warum nach dem Monatsabschluss?")}</span>
+              <GeduldigesFeld value={nachtragGrund} ankerName="ze-abr-eingabe-nachtrag-grund" mehrzeilig
+                className="inp ze-inp" aria-label={tt("Warum nach dem Monatsabschluss?")}
+                placeholder={tt("Warum nach dem Monatsabschluss? (Pflicht)")}
+                onCommit={setNachtragGrund} />
+            </label>
           ) : null}
           {/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
+          <label className="ze-abr-feld ze-abr-feld-breit">
+          <span className="ze-abr-l">{tt("Beleg")}</span>
           <select className="inp ze-inp" value={belegId} data-anker="ze-abr-eingabe-beleg"
             aria-label={tt("Beleg aus der Dokumentenablage (freiwillig)")}
             disabled={!Array.isArray(belegListe) || !belegListe.length}
@@ -1405,7 +1423,8 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             {(Array.isArray(belegListe) ? belegListe : []).map((b) =>
               <option key={b.id} value={b.id}>{b.eigeneBaustelle ? `★ ${b.name}` : b.name}</option>)}
           </select>
-          <div className="ze-abr-tat">
+          </label>
+          <div className="ze-abr-tat ze-abr-form-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
               title={formFehler ? tt(formFehler) : ""}

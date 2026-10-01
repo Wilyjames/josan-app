@@ -14242,4 +14242,36 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .sm-akt>.btn-prim{width:100%}
 }
 /* ---- fin REDESIGN-311 · SAKRA-MAPPE ---- */
+
+/* == REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG (groupe B, 01.10.2026) ==
+   Wortlaut 311, la case Abrechnung et son Nachtrag SEULEMENT (le reste de
+   la Zeiterfassung est a la fenetre 6). Mesure avant
+   (docs/AUTOPILOT/REDESIGN-311/nachtrag/) : des champs sans etiquette dont
+   le placeholder servait de nom, la phrase du Nachtrag glissee entre deux
+   champs, un formulaire teinte dans une ligne teintee (aucune separation),
+   et au telephone une carte de 485 px dans un cadre de 355. Ici : une
+   carte claire sur la ligne, chaque champ son etiquette au-dessus, la
+   phrase du Nachtrag en tete et dans sa couleur de statut, le geste
+   principal et Schliessen cote a cote, borne a la largeur du cadre. */
+.ze-abr-form{gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.ze-abr-form-nachtrag{border-left:3px solid var(--st-warn)}
+.ze-abr-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:100%;min-height:var(--tap);box-sizing:border-box}
+.ze-abr-feld .gf>textarea{min-height:calc(var(--tap) * 2)}
+/* Au telephone la table de la Zeiterfassung prend la largeur max-content de
+   ses cases (mesure : 485 px avant, 580 px apres la premiere version, dans
+   un cadre de 329). Les champs, la phrase du Nachtrag et le choix de la
+   categorie ne pesent donc plus sur cette largeur (largeur nulle, plancher
+   a 100 %) : ils remplissent la case sans l elargir. */
+.ze-abr-form .ze-abr-form-kopf,.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:0;min-width:100%}
+.ze-abr-form-kopf{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);line-height:var(--lh-text)}
+/* Les deux boutons passent a la ligne plutot que d imposer leur somme
+   (146 + 85 + 8 px mesures) comme largeur minimale a la colonne : la
+   premiere version le faisait, et Praesenz et Durchfuehrung se rognaient. */
+.ze-abr-form-tat{flex-wrap:wrap;padding-top:var(--sp-1)}
+.ze-abr-form-tat>.btn-prim{flex:1 1 auto;width:auto;justify-content:center}
+.ze-abr-form-tat>.btn-ghost{flex:1 1 auto;justify-content:center}
+/* ---- fin REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG ---- */
 `;
