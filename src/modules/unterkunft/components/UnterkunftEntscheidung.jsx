@@ -81,9 +81,11 @@ import {
   bestaetigerPruefen, bestaetigungStand, bestaetigungPatch,
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
-import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from "../tankgeld.js";
+import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
-import { verbundSignal } from "../verbund.js";
+// WORTLAUT 322 — le signal d'un cas, UNE seule écriture pour l'écran et pour
+// le veilleur d'arrière-plan.
+import { signalFuerFall } from "../pruefung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
@@ -249,32 +251,23 @@ export default function UnterkunftEntscheidung({
       // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
       // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
       // la première demande, et non après.
-      // 01.10.2026 — LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept
-      // §8). `nurMitfahrer` ferme la branche « distance × règle », qui
-      // suppose qu'il conduit ; ses propres demandes de Tank, elles, restent
-      // un fait sur lui et gardent la priorité.
-      const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
-      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln, nurMitfahrer });
-      const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
-        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
-        // 01.10.2026 — le lit d'un AUTRE chantier ne tait pas le signal : il
-        // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
-        unterkunftAndereBaustelle: f.andereUnterkunft || null,
-        kostenQuelle: kosten.quelle, regeln });
-      // 01.10.2026 — LE SÉJOUR ENTIER, quand il court sur plusieurs Baustellen
-      // proches (concept §8). Mesuré : deux et trois jours sur deux chantiers
-      // du même code postal n'atteignaient NI le seuil de repos (cinq jours)
-      // NI celui de l'urgence (400 € dans la semaine) ; vus d'un bloc, cinq
-      // jours et 500 €, exactement le cas que la Chefin a nommé. Les raisons
-      // du séjour s'AJOUTENT à celles du dossier et disent qu'elles parlent
-      // du séjour : deux dossiers affichant 500 € ne doivent pas se lire mille.
-      const vSig = verbundSignal({ verbund: f.verbund || null,
-        tankEuro: f.verbundTank == null ? null : f.verbundTank, regeln });
-      const signalMitVerbund = vSig.aktiv
-        ? { ...signal, aktiv: true, stark: signal.stark || vSig.stark,
-          familien: [...new Set([...(signal.familien || []), ...vSig.familien])],
-          gruende: [...(signal.gruende || []), ...vSig.gruende] }
-        : signal;
+      // ============================================================
+      //  WORTLAUT 322 — UN SEUL CALCUL DU SIGNAL, DEUX LECTEURS.
+      //
+      //  Ces vingt lignes (le carburant d'un passager, le lit d'un autre
+      //  chantier, le séjour sur plusieurs Baustellen proches, et depuis
+      //  aujourd'hui le repos trop court entre deux Schichten) vivaient ICI
+      //  seulement. En sortant la Prüfung du rendu, j'en avais écrit une
+      //  seconde copie dans `pruefung.js` pour le veilleur : deux calculs du
+      //  même fait, c'est à dire deux vérités qui divergent au premier
+      //  correctif. C'est exactement ce que je reproche au reste du dépôt,
+      //  et je l'avais fait en une heure.
+      //
+      //  L'écran appelle donc la MÊME fonction que le veilleur. Ce qui reste
+      //  à l'écran, c'est l'OFFRE : elle se saisit, donc elle n'existe pas
+      //  pour un veilleur, et elle entre plus bas dans `angebot`.
+      // ============================================================
+      const { kosten, signal: signalMitVerbund } = signalFuerFall({ fall: f, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal: signalMitVerbund,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
@@ -296,7 +289,7 @@ export default function UnterkunftEntscheidung({
       // WORTLAUT 269 — le coût d'UN jour de route sur cette ligne, appris
       // des demandes de Tank passées (jamais deviné), comparé aux jours
       // planifiés : « Avant de faire le Plan, on doit regarder ».
-      const tank = kosten.proTag != null ? signal.vergleich : null;
+      const tank = kosten.proTag != null ? signalMitVerbund.vergleich : null;
       return { ...dossier, tank, tankTage: f.tankTage || 0, kostenQuelle: kosten.quelle, manuell: f.manuell || null,
         ziel: clean(f._ziel) || clean(f.baustelle), routeMinuten: f.routeMinuten,
         schluessel: schluessel(f), angebotName: ang.name || "", quelle: ang.quelle || "" };
