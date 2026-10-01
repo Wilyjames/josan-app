@@ -110,11 +110,18 @@ function punktLeistungen(schichten) {
     punkt: def.punkt, titel: def.titel,
     // Des prestations constatées sont un FAIT, pas une conformité : la ligne
     // est « couverte » quand chaque Schicht du périmètre porte son constat.
-    gedeckt: schichten.length > 0 && offen.length === 0,
+    // ET UNE SCHICHT DONT LE CONSTAT EST INCONNU NE REND PAS LA LIGNE
+    // « OUVERTE » : elle la rend NON ÉVALUÉE. Le constat vient du Zeitbefund,
+    // qui est une autre source ; ne pas l'avoir lu n'est pas la même chose que
+    // l'avoir lu et n'avoir rien trouvé. C'est la même règle que pour la
+    // couverture LN, et elle vaut ici pour la même raison : l'écart entre
+    // « rien constaté » et « rien lu » est exactement ce qu'un audit cherche.
+    gedeckt: offen.length ? null : schichten.length > 0,
     ergebnis: schichten.length ? teile.join(" · ") : "Keine Schicht in diesem Zeitraum.",
     quellen: schichten.map((s) => s && s.sid),
     gesten: offen.slice(0, 20).map((s) => geste("schicht", s.sid, "Schicht ohne Feststellung")),
     zahlen: { gesamt: schichten.length, festgestellt: festgestellt.length, ohneFeststellung: offen.length },
+    fehlendeQuelle: offen.length ? "schichten" : null,
   });
 }
 

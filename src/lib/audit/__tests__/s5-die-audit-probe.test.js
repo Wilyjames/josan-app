@@ -124,6 +124,19 @@ describe("UNITÉ · une source non lue rend « non évalué », jamais « confor
     expect(z.fehlendeQuelle).toBe("lnDeckung");
   });
 
+  it("une Schicht sans constat connu rend la ligne NON ÉVALUÉE, pas « ouverte »", () => {
+    // Le constat vient du Zeitbefund, une autre source : ne pas l'avoir lu
+    // n'est pas l'avoir lu et n'avoir rien trouvé. Quatre constats sur cinq
+    // laissent donc la ligne entière non évaluée, avec son compte.
+    const z = zeileVon(probe({ ...VOLLE_QUELLEN, schichten: [
+      ...SCHICHTEN.slice(0, 4), { sid: SCHICHTEN[4].sid, tag: "2026-09-25" },
+    ] }), "leistungen");
+    expect(z.gedeckt).toBeNull();
+    expect(z.zahlen).toMatchObject({ gesamt: 5, festgestellt: 4, ohneFeststellung: 1 });
+    expect(z.fehlendeQuelle).toBe("schichten");
+    expect(z.gesten[0]).toMatchObject({ art: "schicht", id: SCHICHTEN[4].sid });
+  });
+
   it("une qualification dont la validité est inconnue ne devient pas valable", () => {
     const z = zeileVon(probe({ ...VOLLE_QUELLEN, qualifikationen: [{ personId: "P-MUSTER-3", dokumentId: "DOK-Q3" }] }), "qualifikationen");
     expect(z.gedeckt).toBeNull();
