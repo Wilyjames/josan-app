@@ -6620,3 +6620,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    du menu de tous les profils : une pastille qui ne peut pas compter DIT ce
    qu'elle ne lit pas dans son infobulle, mais une source qui existe dans la
    coque se branche, et ce qui n'existe pas se construit.]
+
+« un autre update dans  l assistant a la planification...le bareme doite tre erweitet....en ce oment il ya que gunstig ausgewogn...Wenigste anderung( on ne comprend pas ce que ca veut dire)..meme le benutzdefiniert est trop compliquer---l assistant de planification doit grder et plus simple a comprendre...moins technique...il faut juste simplifier les touches..me changepas le fornt end  (design)..mais simplifie les commandes.que ca soit le plus expliquer et facile a comprendre...que les commandes soit plus intuitives plus moderne et raffinee.. » (01.10.2026, 14h05 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (306) L'ASSISTANT DE PLANIFICATION RESTE, SON BARÈME S'ÉLARGIT, ET SES
+   COMMANDES DEVIENNENT SIMPLES, EXPLIQUÉES ET INTUITIVES, SANS TOUCHER AU
+   DESIGN. Ce qui existe (`src/modules/einsatzsteuerung/logic.js`, les quatre
+   stratégies « Ausgewogen, Günstig, Wenigste Änderungen, Benutzerdefiniert »
+   et leurs poids ; `src/lib/planungsAssistent.js` ; l'hôte dans App.jsx) est
+   gardé. Ce qui change : ① le barème s'élargit, c'est-à-dire que les choix
+   offerts couvrent ce qu'un planificateur veut vraiment obtenir, et chacun
+   se dit en une phrase de métier, pas en un mot technique (« Wenigste
+   Änderungen » ne se comprend pas, et « Benutzerdefiniert » est trop
+   compliqué) ; ② chaque commande explique ce qu'elle va faire AVANT qu'on
+   l'appuie, et ce qu'elle a fait après, dans la langue du lecteur, six
+   langues ; ③ les commandes sont moins nombreuses, plus intuitives, et le
+   réglage fin reste accessible mais derrière, jamais devant ; ④ le front-end
+   (le design, la charte, les composants) ne change pas : seules les
+   commandes, leurs libellés, leur ordre et leurs explications changent. Le
+   travail est une mission, confiée à la fenêtre 4, qui tient la revue
+   premium ; les lignes d'App.jsx passent par la fenêtre 1. Comme pour toute
+   décision de conception depuis la clause 301, la fenêtre 1 tranche ce qui
+   reste ouvert et l'écrit.]
