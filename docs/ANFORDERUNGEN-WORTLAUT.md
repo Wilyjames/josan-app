@@ -7037,3 +7037,8 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    profil, parle à la première personne, dit ce qu'il a fait et ce qu'il
    propose ensuite, pour chacun des seize profils avec ses exemples à lui.
    Entre dans le lot B (l'écran) et le lot C (la voix) du concept version 3.]
+
+« continu donne moi le concept »
+
+[→ suite de la clause 324, le 01.10.2026 à 18h40 : le concept d'abord, le
+   code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
