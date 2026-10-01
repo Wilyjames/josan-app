@@ -8,5 +8,9 @@
 // ============================================================
 export { default as NkRegister } from "./components/NkRegister.jsx";
 export { default as QmUebersicht } from "./components/QmUebersicht.jsx";
+// QM4 (01.10.2026) — la porte du Mitarbeiter : le droit de signaler existait,
+// l'écran manquait.
+export { default as MaAbweichungMelden } from "./components/MaAbweichungMelden.jsx";
+export { baustelleDesTages, baustellenListe } from "./maMeldung.js";
 export { qmLage, qmUngeordneteRegeln, QM_RAEUME } from "./qmLage.js";
 export { NK_BEREICH } from "./rechte.js";

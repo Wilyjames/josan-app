@@ -14864,4 +14864,83 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
+
+/* == QM4-MAM == la porte du Mitarbeiter pour signaler un ecart (01.10.2026)
+   ===================================================================
+   CE QU IL HABILLE : modules/audit/components/MaAbweichungMelden.jsx, la
+   seule porte par laquelle un Mitarbeiter signale une non-conformite. Elle
+   vit dans son onglet, sur un telephone, souvent dehors et d une main.
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . LE POUCE D ABORD. Une colonne, toujours ; chaque cible fait 44 px au
+      moins, le bouton d envoi prend la ligne entiere. Aucun defilement
+      horizontal, a aucune largeur.
+    . LE FORMULAIRE EST COURT ET SE LIT D UN COUP. Quatre champs, et le
+      cinquieme n apparait que si l hote sait ranger une photo.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase.
+    . CE QU IL A SIGNALE SE LIT SOUS LA PORTE, avec son etat ; il n y a
+      aucun geste dessus, parce qu il n en a aucun.
+   LES DEUX THEMES sont complets. Aucune couleur hors des jetons.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.mam{display:flex;flex-direction:column;gap:var(--sp-3);max-width:720px;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mam-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.mam-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.mam-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese);
+ overflow-wrap:break-word}
+.mam-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.mam-z-ruhig{background:var(--flaeche-tief);color:var(--tx-muted);font-weight:var(--fw-text)}
+
+/* -- LE FORMULAIRE : une colonne, et chaque champ porte son libelle. -- */
+.mam-panel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ box-shadow:var(--sh-1)}
+.mam-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.mam-feld-l{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.mam-inp{width:100%;min-height:var(--tap);box-sizing:border-box;padding:var(--sp-2);
+ border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text)}
+textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
+.mam-inp:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.mam-hint{font-size:var(--t-mikro);color:var(--tx-muted);font-style:normal;
+ overflow-wrap:break-word}
+.mam-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.mam-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-text);font-weight:var(--fw-text)}
+.mam-btn:hover{border-color:var(--akzent)}
+.mam-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.mam-btn[disabled]{opacity:.55}
+.mam-btn-stark{background:var(--akzent-weich);border-color:var(--akzent);
+ font-weight:var(--fw-stark)}
+
+/* -- CE QU IL A SIGNALE. Aucun geste : il n en a aucun sur ces dossiers. -- */
+.mam-liste{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mam-fall{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.mam-fall-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.mam-fall-o{color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.mam-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+
+@media(max-width:430px){
+ /* LE POUCE PREND LA LIGNE, et le renvoi d une colonne se coupe : en
+    flex-direction:column, un flex-wrap herite ouvre une SECONDE COLONNE. */
+ .mam-akt{flex-wrap:nowrap}
+ .mam-btn{flex:1 1 50%}
+ .mam-fall{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .mam-fall-t,.mam-fall-o{flex:0 0 auto;max-width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .mam-panel{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .mam-inp{background:var(--flaeche-tief);color:var(--tinte)}
+[data-theme=dark] .mam-fall{background:var(--flaeche-tief)}
+[data-theme=dark] .mam-z{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .mam-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .mam-btn-stark{background:var(--akzent-weich)}
+/* ---- fin QM4-MAM ---- */
 `;
