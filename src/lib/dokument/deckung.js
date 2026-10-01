@@ -134,6 +134,9 @@ export function normAnforderung(a) {
     // liste nomme les fonctions concernées. `null` veut dire qu'on ne sait pas.
     funktionen: liste(a.funktionen) ? liste(a.funktionen).map(txt).filter(Boolean) : null,
     typ: txt(a.typ) || null,
+    // K2 : la catégorie du centre où vit la preuve attendue, pour savoir si le
+    // lecteur a le DROIT de la voir (une absence d accès ne prouve rien).
+    kategorie: txt(a.kategorie) || null,
     regime: Object.values(REGIME).includes(regime) ? regime : REGIME.NUR_ABGELAUFEN,
     blockierend: a.blockierend === true,
   };
@@ -159,6 +162,7 @@ export function anforderungenAusTypen(typen, { regime = REGIME.NUR_ABGELAUFEN, r
       autoritaet,
       regelVersion,
       typ: txt(t.id) || txt(t.name),
+      kategorie: "ma_dokument",
       // Un `pflicht` ne nomme aucune fonction : il les ferme toutes.
       funktionen: pflicht ? [] : fuer.map(txt).filter(Boolean),
       regime,
@@ -311,7 +315,7 @@ function bekanntZum(e, ziel, bekanntAm) {
  *  reçue après n'y compte pas, et elle est NOMMÉE (`spaeterEingegangen`) ;
  *  une pièce dont la réception est inconnue rend le jugement « non évalué ».
  */
-export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null } = {}) {
+export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null, zugriff = null } = {}) {
   const a = normAnforderung(anforderung);
   if (!a) return ergebnis(DECKUNG.NICHT_BEWERTET, { fehlend: [{ art: "anforderung", text: "Anforderung unlesbar" }] });
 
@@ -330,6 +334,15 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
   if (!Array.isArray(eintraege)) {
     return ergebnis(DECKUNG.NICHT_BEWERTET, { anforderung: a,
       fehlend: [{ art: "eintraege", text: "Dokumente nicht gelesen" }] });
+  }
+  // UNE ABSENCE D'ACCÈS NE PROUVE PAS UNE ABSENCE DE PIÈCE (§8). `zugriff`
+  // porte les catégories que le lecteur a le droit de voir
+  // (`kategorienFuer(drole)`) ; quand la preuve attendue vit dans une autre,
+  // ses entrées ont été filtrées AVANT d'arriver ici, et « fehlt » serait un
+  // mensonge commis au nom des droits. `null` : la question n'est pas posée.
+  if (zugriff && Array.isArray(zugriff.kategorien) && a.kategorie && !zugriff.kategorien.includes(a.kategorie)) {
+    return ergebnis(DECKUNG.NICHT_BEWERTET, { anforderung: a,
+      fehlend: [{ art: "zugriff", kategorie: a.kategorie, text: "Keine Leseberechtigung für diese Nachweise: nicht bewertet" }] });
   }
 
   // ② L'EXIGENCE S'APPLIQUE-T-ELLE À CET HOMME ? Une exigence qui ne vise
@@ -449,9 +462,9 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
  *  remplace pas le verdict. Et un seul `nicht_bewertet` suffit à empêcher un
  *  « tout est couvert » : on ne conclut pas sur ce qu'on n'a pas lu.
  */
-export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null } = {}) {
+export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stichtag = null, funktionen = null, stand = null, bekanntAm = null, zugriff = null } = {}) {
   const liste1 = (liste(anforderungen) || []).map(normAnforderung).filter(Boolean);
-  const ergebnisse = liste1.map((a) => deckeAnforderung(a, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm }));
+  const ergebnisse = liste1.map((a) => deckeAnforderung(a, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm, zugriff }));
   const zaehle = (code) => ergebnisse.filter((r) => r.ergebnis === code && !r.nichtAnwendbar).length;
   const anwendbar = ergebnisse.filter((r) => !r.nichtAnwendbar);
   const blockierendOffen = anwendbar.filter((r) => r.blockierend === true);
@@ -514,10 +527,42 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
  *  ni exigé pour une fonction n'est pas une exigence et ne sort pas d'ici.
  */
 export function deckungAusLesung({ eintraege = null, stand = null, typen = [], regime = REGIME.NUR_ABGELAUFEN,
-  regelVersion = null, autoritaet = "Verwaltung", ziel = null, stichtag = null, funktionen = null, bekanntAm = null } = {}) {
+  regelVersion = null, autoritaet = "Verwaltung", ziel = null, stichtag = null, funktionen = null, bekanntAm = null, zugriff = null } = {}) {
   const anforderungen = anforderungenAusTypen(typen, { regime, regelVersion, autoritaet });
-  const d = deckungFuerObjekt(anforderungen, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm });
+  const d = deckungFuerObjekt(anforderungen, eintraege, { ziel, stichtag, funktionen, stand, bekanntAm, zugriff });
   // Le catalogue employé voyage avec le résultat : une décision passée doit
   // pouvoir se relire avec la règle qui valait alors (§9).
   return { ...d, katalog: { anzahl: anforderungen.length, regime, regelVersion, autoritaet } };
+}
+
+// ------------------------------------------------------------
+//  LE CHAMP `deckung` DU CONTRAT DE LECTURE (§6), enfin rempli.
+// ------------------------------------------------------------
+
+/**
+ *  Pose sur chaque entrée ce qu'elle PROUVE, d'après des résultats déjà
+ *  calculés (`deckungFuerObjekt`, `deckungAusLesung`, `schichtDeckung`).
+ *  Une entrée que rien n'a citée garde `deckung: null` — « rien n'a été
+ *  évalué à son sujet », jamais « elle ne prouve rien ». Une entrée citée
+ *  reçoit `{ anforderungen: [{ code, regelVersion, ziel, ergebnis }] }`.
+ *  Pure : rend une NOUVELLE liste, ne touche pas aux entrées reçues.
+ */
+export function mitDeckung(eintraege, deckungen) {
+  if (!Array.isArray(eintraege)) return eintraege;
+  const jeWurzel = new Map();
+  for (const d of Array.isArray(deckungen) ? deckungen : []) {
+    if (!d || !Array.isArray(d.ergebnisse)) continue;
+    for (const r of d.ergebnisse) {
+      for (const w of Array.isArray(r.belege) ? r.belege : []) {
+        if (!jeWurzel.has(w)) jeWurzel.set(w, []);
+        jeWurzel.get(w).push({
+          code: r.anforderung ? r.anforderung.code : null,
+          regelVersion: r.anforderung ? r.anforderung.regelVersion : null,
+          ziel: d.ziel || null, stichtag: d.stichtag || null, ergebnis: r.ergebnis,
+        });
+      }
+    }
+  }
+  return eintraege.map((e) => (e && jeWurzel.has(e.wurzel)
+    ? { ...e, deckung: { anforderungen: jeWurzel.get(e.wurzel) } } : e));
 }

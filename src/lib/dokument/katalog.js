@@ -154,7 +154,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
       const id = txt(t.id) || txt(t.name);
       anforderungen.push(exigence({
         familie: KATALOG_FAMILIE.DOKUMENT, zielArt: "person",
-        code: id, typ: id, bezeichnung: txt(t.name) || null,
+        code: id, typ: id, kategorie: "ma_dokument", bezeichnung: txt(t.name) || null,
         quelle: pflicht ? "src/modules/verwaltung/logic.js#dokumentTyp.pflicht"
           : "src/modules/verwaltung/logic.js#dokumentTyp.voraussetzungFuerFunktionen",
         autoritaet,
@@ -175,7 +175,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
   //    écrite dans le code, et c'est elle que le catalogue cite.
   anforderungen.push(exigence({
     familie: KATALOG_FAMILIE.FAHRZEUG, zielArt: "fahrzeug",
-    code: "fahrzeug.tuev", typ: "tuev", bezeichnung: "TÜV",
+    code: "fahrzeug.tuev", typ: "tuev", kategorie: "fahrzeug", bezeichnung: "TÜV",
     quelle: "src/modules/fuhrpark/logic.js#fahrzeugNutzungssperre",
     autoritaet: "fuhrpark",
     gilt: { von: null, bis: null },
@@ -187,7 +187,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
   // ③ UN LN PAR SCHICHT. Le blocage n'est décidé par personne : `null`.
   anforderungen.push(exigence({
     familie: KATALOG_FAMILIE.LEISTUNGSNACHWEIS, zielArt: "schicht",
-    code: "ln.je_schicht", typ: "ln", bezeichnung: "Leistungsnachweis je Schicht",
+    code: "ln.je_schicht", typ: "ln", kategorie: "ln", bezeichnung: "Leistungsnachweis je Schicht",
     quelle: "src/modules/ln/postfach.js#attentenAusPlan",
     autoritaet: besitzerVon("ln_fehlt"),
     gilt: { von: null, bis: null },

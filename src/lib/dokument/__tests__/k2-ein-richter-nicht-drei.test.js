@@ -30,7 +30,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { leseDatencenter } from "../leser.js";
-import { deckungAusLesung, deckeAnforderung, normAnforderung, DECKUNG, ANNAHME, annahmeVon, REGIME } from "../deckung.js";
+import { deckungAusLesung, deckeAnforderung, normAnforderung, DECKUNG, ANNAHME, annahmeVon, REGIME, mitDeckung } from "../deckung.js";
 import { maPlanbar, dokumentPruefung } from "../../../modules/verwaltung/logic.js";
 import { pflichtenFuer, deckungVon, DECKUNG as S1, PFLICHT_ART } from "../../pflichten/index.js";
 import { funktionsCode } from "../../funktionen.js";
@@ -163,6 +163,15 @@ describe("UNITÉ · l'acceptation appartient à son autorité", () => {
     expect(r.blockierend).toBe(true);
   });
 
+  it("sous droits restreints, la pièce du personnel est NON ÉVALUÉE, jamais « fehlt »", () => {
+    const mitKat = normAnforderung({ ...A, kategorie: "ma_dokument" });
+    const r = deckeAnforderung(mitKat, [], { ziel, stichtag: STICHTAG, stand: STAND, zugriff: { kategorien: ["ln", "foto"] } });
+    expect(r.ergebnis, "une absence d'accès a été lue comme une absence de pièce").toBe(DECKUNG.NICHT_BEWERTET);
+    expect(r.fehlend[0].art).toBe("zugriff");
+    const darf = deckeAnforderung(mitKat, [], { ziel, stichtag: STICHTAG, stand: STAND, zugriff: { kategorien: ["ma_dokument"] } });
+    expect(darf.ergebnis).toBe(DECKUNG.FEHLT);
+  });
+
   it("des entrées jamais passées ne disent pas « aucune pièce »", () => {
     const r = deckeAnforderung(A, null, { ziel, stichtag: STICHTAG, stand: STAND });
     expect(r.ergebnis, "null a été lu comme une liste vide").toBe(DECKUNG.NICHT_BEWERTET);
@@ -208,6 +217,16 @@ describe("CHAÎNE · trois juges, un verdict, type par type et sous les deux ré
       });
     }
   }
+
+  it("le champ `deckung` du contrat se remplit par le résultat, et une pièce jamais citée garde null", () => {
+    const d = datencenterTypen(PERSONEN[1], REGIME.NUR_ABGELAUFEN).d;
+    const mit = mitDeckung(lesung.eintraege, [d]);
+    const b1 = mit.find((e) => e.wurzel === "md:b1");
+    expect(b1.deckung.anforderungen).toEqual([expect.objectContaining({ code: "bahnarzt", ergebnis: DECKUNG.GEDECKT,
+      ziel: { art: "person", id: "ma-b" }, stichtag: STICHTAG })]);
+    expect(mit.find((e) => e.wurzel === "md:a1").deckung, "une pièce jamais évaluée a reçu un verdict").toBe(null);
+    expect(lesung.eintraege.find((e) => e.wurzel === "md:b1").deckung, "l'entrée reçue a été modifiée").toBe(null);
+  });
 
   it("les verdicts attendus, écrits en clair pour qu'un juge qui dériverait avec les autres se voie", () => {
     const r = (p) => Object.fromEntries(datencenterTypen(p, REGIME.NUR_ABGELAUFEN).d.ergebnisse
