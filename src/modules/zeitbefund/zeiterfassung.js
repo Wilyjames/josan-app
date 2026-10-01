@@ -196,6 +196,9 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
         ? `${zb.ort.weekTag}|${zb.ort.bi}|${zb.ort.d}` : null,
       ort: zb.ort || null,
       plan,
+      // Clause 311 : la même personne une seconde fois sur la Schicht ; la
+      // fonction de la ligne fondue reste nommée sur la ligne qui fait foi.
+      weitereFunktionen: Array.isArray(zb.weitereFunktionen) ? zb.weitereFunktionen : [],
       versprechen: zb.versprechen || null,
       ist,
       abweichung: abw,

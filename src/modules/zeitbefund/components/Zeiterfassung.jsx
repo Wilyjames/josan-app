@@ -35,6 +35,7 @@
 // ============================================================
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { sGet } from "../../../lib/storage.js";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -155,6 +156,31 @@ export default function Zeiterfassung({
 
   // ---- le sidecar : provenances et corrections ----
   const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list() });
+  // ---- 01.10.2026 · clause 311 : la ligne qui ne relisait pas son état ----
+  // Mesuré en démonstration : « Gespeichert. » s'affiche, la ligne reste
+  // « noch offen ». Le dépôt écrit `state:anwesen`, `state:ist` et
+  // `state:durchfuehrung` dans le stockage, mais l'écran lisait les copies que
+  // l'hôte tient dans son état React, et seuls les écrivains de l'hôte les
+  // relisent. L'écran relit donc lui-même les trois magasins, sous la clé que
+  // CHAQUE écriture du dépôt invalide (`invalidiere`). La copie de l'hôte ne
+  // sert que tant que la relecture n'a rien rendu. Une relecture qui a rendu
+  // un objet EST une lecture : elle vaut aussi quand l'hôte ne passait rien
+  // (mesuré : la porte Durchführung recevait `durchfuehrung = null`, l'hôte
+  // ne le lui transmettait pas, et le constat posé restait invisible). Un
+  // magasin absent du stockage laisse la valeur de l'hôte, `null` compris.
+  const magazineQ = useQuery({ queryKey: [...ZEITBEFUND_QK, "magazine"],
+    queryFn: async () => {
+      const [a, i, d] = await Promise.all([sGet("state:anwesen", null),
+        sGet("state:ist", null), sGet("state:durchfuehrung", null)]);
+      return { anwesen: a, ist: i, durchfuehrung: d };
+    } });
+  const frisch = (prop, schluessel) => {
+    const m = magazineQ.data && magazineQ.data[schluessel];
+    return m && typeof m === "object" ? m : prop;
+  };
+  const anwesenL = frisch(anwesen, "anwesen");
+  const istL = frisch(ist, "ist");
+  const durchfuehrungL = frisch(durchfuehrung, "durchfuehrung");
   // ---- 01.10.2026 · décision 40 : quels mois sont clos ? ----
   // Lu pour DIRE, jamais pour décider : la porte relit le mois elle-même. Tant
   // que la lecture n'a rien rendu, `monatZu` répond `null` (« nicht gelesen »)
@@ -196,17 +222,18 @@ export default function Zeiterfassung({
     // semaine est vide : ils disent que l'hôte n'a encore rien passé. Rendre
     // une grille de « offen » sur ce silence-là serait le n°450 une seconde
     // fois, à l'échelle d'un écran entier.
-    if (anwesen == null && ist == null && durchfuehrung == null && antraege == null)
+    if (anwesenL == null && istL == null && durchfuehrungL == null && antraege == null)
       return null;
     const zusatz = zusatzQ.data || null;
     const out = [];
     for (const w of wochenListe) {
-      out.push(...zeitbefundAus({ anwesen, ist, durchfuehrung, antraege, conf,
+      out.push(...zeitbefundAus({ anwesen: anwesenL, ist: istL,
+        durchfuehrung: durchfuehrungL, antraege, conf,
         week: w, zusatz }));
     }
     const m = String(monat || "").slice(0, 7);
     return m ? out.filter((z) => String(z.tag || "").slice(0, 7) === m) : out;
-  }, [zeitbefunde, wochenListe, anwesen, ist, durchfuehrung, antraege, conf,
+  }, [zeitbefunde, wochenListe, anwesenL, istL, durchfuehrungL, antraege, conf,
     zusatzQ.data, monat]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
