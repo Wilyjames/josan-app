@@ -327,7 +327,12 @@ import { seedeDemoDateien } from "../modules/dateien/index.js";
 import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
-import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze } from "../modules/verwaltung/index.js";
+// 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
+// de `funktionen` dans la fiche d'un homme, et la Zuordnung de la Verwaltung
+// remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
+// ce barrel est importé en dur ici, donc un composant qu'il réexporterait
+// entrerait dans le morceau de démarrage.
+import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze, funktionenRepository } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
@@ -481,6 +486,11 @@ const FuhrparkBereich=faul(()=>import("../modules/fuhrpark/components/FuhrparkBe
 const VerwaltungBereich=faul(()=>import("../modules/verwaltung/components/VerwaltungBereich.jsx"));
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet Kunden des Stammdaten.
 const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenStammdaten.jsx"));
+// 01.10.2026 · W7 (Wortlaut 259 et 372) — « la liste de tous les Mitarbeiter
+// classée avec leur fonction ». Chargée par son CHEMIN, comme sa voisine
+// `KundenStammdaten` et pour la même raison : `verwaltung/index.js` est importé
+// en dur (l.330), donc l'écran n'y est VOLONTAIREMENT pas réexporté.
+const FunktionsListe=faul(()=>import("../modules/verwaltung/components/FunktionsListe.jsx"));
 const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx"));
 const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
 const StatistikBereich=faul(()=>import("../modules/statistik/components/StatistikBereich.jsx"));
@@ -15125,6 +15135,44 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
 }
 function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek}){
   const sd=data.stammdaten;
+  // ============================================================
+  //  01.10.2026 · W7 (Wortlaut 259) — LA ZUORDNUNG DE LA VERWALTUNG, LUE ICI
+  //  PARCE QUE LA LISTE DES FONCTIONS EN A BESOIN.
+  //
+  //  `state:verwaltung.maFunktionen` est la seconde moitié de « quelle fonction
+  //  tient cet homme » : la fiche porte l'une, ce magasin porte l'autre, et
+  //  `bestaetigteFunktionen` les lit toutes les deux. Le hook sort du MÊME
+  //  cache TanStack que les neuf autres `useVerwaltung()` de ce fichier : il ne
+  //  déclenche pas une seconde requête.
+  // ============================================================
+  const vwFn=useVerwaltung();
+  // ============================================================
+  //  01.10.2026 · W7 — APRÈS AVOIR CLASSÉ, LES DEUX MOITIÉS SE REMETTENT EN
+  //  PHASE, Y COMPRIS CELLE QUI VIT EN MÉMOIRE DE CETTE PAGE.
+  //
+  //  LE RISQUE, MESURÉ DANS LE CODE. La porte écrit DEUX endroits : la FICHE
+  //  (`app:stammdaten`, par `sSet`) puis la Zuordnung de la Verwaltung
+  //  (`state:verwaltung.maFunktionen`). La seconde est rafraîchie par le hook
+  //  ; la PREMIÈRE, non — `data.stammdaten` reste l'instantané que cette page
+  //  tenait AVANT le clic. Or cet écran écrit `app:stammdaten` par ailleurs
+  //  (PSA, paramètres, clients) avec `setStammdaten(...sd...)`, qui part de cet
+  //  instantané : le geste suivant sur un AUTRE champ aurait reposé l'ancien
+  //  `funktionen` et effacé la classification. Muettement, de surcroît, parce
+  //  que `funktionenVon` lit la Zuordnung EN PREMIER et continuerait de dire
+  //  la vérité : les deux moitiés auraient divergé sans que rien ne rougisse.
+  //
+  //  LE GESTE EST UNE IDENTITÉ, PAS UNE SECONDE DÉCISION. `mutiereStammdaten`
+  //  rejoue sa mutation sur une lecture FRAÎCHE dans la file CAS de la clé
+  //  (n°460) : avec `roh => roh`, elle relit ce que la porte vient d'écrire et
+  //  remet `data.stammdaten` à cette vérité, sans rien ajouter ni retirer. Ce
+  //  n'est pas une écriture de plus au sens du métier — c'est la lecture qui
+  //  manquait, faite par le seul chemin de cette page qui lise frais.
+  // ============================================================
+  const nachKlassierung=async()=>{
+    vwFn.refresh();
+    try{await mutiereStammdaten((roh)=>roh);}
+    catch(e){toast(tt(e&&e.message)||tt("Nicht möglich"),"err");}
+  };
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
@@ -15946,6 +15994,51 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
       {isAdmin&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}</div>}</Sec>
+    {/* ============================================================
+        01.10.2026 · W7 (Wortlaut 259 et 372) — « LES NOMS NE SONT PAS ENCORE
+        CLASSÉS » : LA LISTE ENTRE DANS L'ÉCRAN.
+
+        OÙ, ET POURQUOI ICI. Juste sous la table MITARBEITER, dans la même vue
+        `stamm` : c'est l'écran qui porte déjà la fiche d'un homme, et la
+        fonction EST un champ de cette fiche (`funktionenRepository` n'écrit
+        rien d'autre). AUCUN DROIT NEUF N'EST DONNÉ : la vue `stamm` est au
+        menu de QUATRE profils — `master`, `chefin`, `teamleiter` et
+        `verwaltung` (DISPO_ALLOW, src/lib/roles.js) — et ce sont exactement
+        ceux-là qui voient cette section, parce qu'elle vit dedans. Les dix
+        autres profils ne la voient pas plus qu'ils ne voyaient la table des
+        Mitarbeiter.
+
+        QUI PEUT ÉCRIRE EST UNE AUTRE QUESTION QUE QUI PEUT VOIR. Le droit
+        d'écriture reste celui du domaine `verwaltung` (`darfSchreiben`, la
+        MÊME lecture que la porte `funktionenBestaetigen` fait de son côté par
+        `torWache("verwaltung")`) : un Teamleiter qui voit la liste sans ce
+        droit lit les propositions, et chaque bouton grisé DIT pourquoi (S38 ;
+        l'écran compose le motif lui-même, `ohneRecht`).
+
+        `maFunktionen` EST `null` TANT QUE LE MAGASIN N'A PAS RÉPONDU, jamais
+        `{}`. Le hook rend `{}` pendant le chargement (son objet `LEER`), et
+        `funktionslisteBauen` lit toute carte-objet comme « la Zuordnung a été
+        lue » (`deckung.zuordnung`) : passer `{}` ferait dire à l'écran, le
+        temps d'une requête, que la Verwaltung n'a classé personne — alors
+        qu'elle n'a simplement pas encore parlé. `null` n'est pas `{}` (n°449).
+
+        `heute` EST PASSÉ, et c'est ce qui sépare un CONSTAT d'une INTENTION :
+        sans lui, `schichtenZaehlen` rangerait toutes les Schichten du plan en
+        « vergangen », et une vacation que la Dispo a seulement PRÉVUE se
+        lirait « 14 Schichten, zuletzt le … ». `heuteIso()` est l'autorité
+        unique du jour courant en heure locale (n°252).
+        ============================================================ */}
+    <Sec n="🧩" t="Mitarbeiter nach Funktion einordnen" anker="stammdaten.funktionen"
+      sub="Alle Mitarbeiter mit ihren bestätigten Funktionen. Was das System vorschlägt, steht mit seiner Quelle und seinem Beleg daneben — ein Vorschlag ist keine Bestätigung: erst „Übernehmen“ schreibt in die Akte.">
+      <FunktionsListe stammdaten={sd} qualis={qualis} wochen={data.weeks}
+        maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} heute={heuteIso()}
+        darfSchreiben={darfSchreiben("verwaltung",drole,schreibRechte)}
+        onUebernehmen={async(a)=>{const r=await funktionenRepository.funktionenBestaetigen(
+          {...a,von:DROLE_LABEL[drole]||drole||"Verwaltung"});await nachKlassierung();return r;}}
+        onZuruecknehmen={async(a)=>{const r=await funktionenRepository.funktionenZuruecknehmen(
+          {...a,von:DROLE_LABEL[drole]||drole||"Verwaltung"});await nachKlassierung();return r;}}
+        toast={toast}/>
+    </Sec>
     {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
       sub="Umgezogen: Team-Rollen einladen, zuweisen und verwalten jetzt gebündelt im Bereich Mein Konto.">
       <div className="hint">{tt("👉 Die Verwaltung der Dispositions-Rollen (Einladen, Rolle zuweisen, Passwort zurücksetzen, aktivieren/deaktivieren) findest du jetzt im Menüpunkt")} <b>{tt("Mein Konto")}</b>.</div></Sec>}
