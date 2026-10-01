@@ -118,6 +118,15 @@ export const STATE_KEYS = [
   // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
   // déclarés fermés par des preuves disparues.
   "state:nichtkonformitaeten",
+  // 01.10.2026 · S3 — LES DOSSIERS DES HANDLUNGSKETTEN (`lib/ketten/`).
+  // Chaque dossier porte les OUI des humains, avec leur auteur, leur heure et
+  // leur rang, et le résultat conservé de chaque étape. C'est du SAISI : il se
+  // sauvegarde ET il part à la sortie d'usine. Le laisser hors de la portée du
+  // reset ferait hériter une maison neuve d'accords que personne n'y a donnés ;
+  // le laisser hors de la sauvegarde perdrait la seule trace disant QUI a
+  // autorisé un remplacement, alors que les effets, eux, survivraient dans le
+  // plan et dans les cloches.
+  "state:ketten",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -481,6 +490,10 @@ const RESET_DEFAULTS = {
   "state:fuelwk": {},
   "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },
   "state:hinweise": {}, "state:ist": {},
+  // 01.10.2026 · S3 — la forme vide des dossiers de chaîne : la liste existe,
+  // et elle est VIDE. « Aucune chaîne n'a été ouverte » est un fait ; `null`
+  // serait un inconnu, et la porte le lit déjà comme tel (`sGet(KETTEN_KEY, null)`).
+  "state:ketten": [],
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
   // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,

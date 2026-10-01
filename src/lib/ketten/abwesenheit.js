@@ -143,6 +143,9 @@ export const ABWESENHEIT_KETTE = ketteDefinition({
       // touche ni un logement ni une place de voiture : elle pose la question
       // chez qui en répond, avec son contexte.
       tor: "todoRepository.todoSpeichern",
+      // La porte que les responsables pousseront avec LEUR droit : la chaîne
+      // n'attribue aucun lit et ne déplace aucune place de voiture.
+      zielTor: "unterkunftRepository.zuordnen / fahrgemeinschaft",
       bereich: "koordination",
       // Une tâche posée se retire (`todoLoeschen` avec son motif) : l'étape
       // est réversible, et son effet n'engage personne d'autre.
@@ -156,13 +159,20 @@ export const ABWESENHEIT_KETTE = ketteDefinition({
       nr: 6, code: "kundeninformation",
       label: "kette.schritt.kundeninformation",
       wirkung: "kette.wirkung.kundeninformation",
-      // §6 : « Validation du profil habilité ». Le domaine est celui de
-      // l'envoi (Wortlaut 251/252), pas celui des fichiers : un profil sans
-      // « dateien » peut envoyer un document, et l'inverse est vrai aussi.
-      tor: "dokumentAblage.versenden",
+      // §6 : « Validation du profil habilité ». LA CHAÎNE N'ENVOIE RIEN AU
+      // CLIENT. Elle pose la question chez le profil habilité, qui franchira
+      // `dokumentAblage.versenden` avec SON droit — le domaine de l'envoi
+      // (Wortlaut 251/252), pas celui des fichiers. Confondre les deux ferait
+      // partir une information client parce qu'un Einsatzleiter a cliqué sur
+      // un bouton de planification.
+      tor: "todoRepository.todoSpeichern",
+      zielTor: "dokumentAblage.versenden",
+      zielUnumkehrbar: "kette.unumkehrbar.kunde",
       bereich: "dokument-senden",
-      umkehrbar: false,
-      grundOhneUmkehr: "kette.unumkehrbar.kunde",
+      // La TÂCHE se retire ; l'ENVOI, non. L'étape que la chaîne exécute est
+      // la tâche, donc elle est réversible — et son `zielTor` porte le geste
+      // qui ne l'est pas, pour que la prévisualisation le dise quand même.
+      umkehrbar: true,
       zugewiesen: true,
       traeger: "teamleiter",
       vorbedingungen: ["kundenregel_geprueft", "plan_geschrieben"],

@@ -182,6 +182,18 @@ export function schrittDefinition(d) {
     // s'exécuter ici (§6 : « Les autres deviennent des étapes assignées avec
     // leur contexte »).
     zugewiesen: !!d.zugewiesen,
+    // LA PORTE QUE L'ASSIGNÉ POUSSERA, quand ce n'est pas celle que la chaîne
+    // pousse. Une étape assignée n'exécute PAS l'effet : elle pose la question
+    // chez qui en répond, et c'est lui qui franchira `zielTor` avec son propre
+    // droit. Nommer les deux évite de laisser croire que la chaîne a envoyé au
+    // client parce qu'elle a posé une tâche.
+    zielTor: txt(d.zielTor) || null,
+    // LE GESTE DE L'ASSIGNÉ EST-IL IRRÉVERSIBLE ? La tâche se retire ; l'envoi
+    // au client, non. Le §10 veut que le profil voie « les actions
+    // irréversibles » AVANT son oui : en ne nommant que la réversibilité du
+    // geste d'ici, la prévisualisation se tairait sur le seul geste de la
+    // chaîne qui ne se défait jamais.
+    zielUnumkehrbar: txt(d.zielUnumkehrbar) || null,
   });
 }
 
@@ -481,7 +493,7 @@ export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL
   const frei = new Set(sammel.freigegeben);
   const schritte = liste(def && def.schritte).map((s) => ({
     nr: s.nr, code: s.code, label: s.label, wirkung: s.wirkung,
-    tor: s.tor, bereich: s.bereich,
+    tor: s.tor, zielTor: s.zielTor, zielUnumkehrbar: s.zielUnumkehrbar, bereich: s.bereich,
     darf: typeof darfBereich === "function" ? !!darfBereich(s.bereich) : null,
     umkehrbar: s.umkehrbar, grundOhneUmkehr: s.grundOhneUmkehr,
     traeger: s.traeger, zugewiesen: s.zugewiesen, kern: s.kern,
@@ -493,8 +505,11 @@ export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL
     schritte,
     sammel: { ...sammel, erlaubt: !!sammelErlaubt },
     // Les gestes qui ne se défont pas, nommés AVANT le oui — c'est la moitié
-    // de la phrase du §10 que la prévisualisation existe pour tenir.
-    unumkehrbar: schritte.filter((s) => !s.umkehrbar).map((s) => s.code),
+    // de la phrase du §10 que la prévisualisation existe pour tenir. Un geste
+    // que la chaîne ASSIGNE et qui ne se défait pas une fois posé par son
+    // porteur y entre aussi : le profil doit le voir, même si ce n'est pas lui
+    // qui le posera.
+    unumkehrbar: schritte.filter((s) => !s.umkehrbar || s.zielUnumkehrbar).map((s) => s.code),
     ohneRecht: sammel.ohneRecht,
   };
 }
