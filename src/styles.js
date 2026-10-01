@@ -6610,6 +6610,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 
 /* — 2 · LES RANGEES DE RESULTATS (recherche Dispo et Mitarbeiter). La
+/* 30.09.2026 — LA QUESTION AU-DESSUS DE TOUT VOILE DE CONTENU. Elle vivait
+   au niveau de .modal-bg (50) : le voile de la phase C (60), l apercu d un
+   fichier (120) et .k2-modal (1000) la couvraient, et la question posee
+   depuis eux restait derriere, invisible. Elle passe au-dessus d eux, et
+   reste sous le tiroir du telephone et ses voiles (8500 et plus). */
+.modal-bg.frage-bg{z-index:1100}
      selection au clavier portait son anneau EN LIGNE dans le JSX, en double
      de l etat aria-selected. Les six etats vivent dans la feuille. */
 .modal [role=listbox] [role=option]{border-radius:var(--r-m);box-shadow:var(--sh-1)}

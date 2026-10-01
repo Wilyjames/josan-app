@@ -80,11 +80,11 @@
 //    toujours. `[]` s'imprime « — », `null` s'imprimerait « zu ergänzen ».
 // ============================================================
 import { clean } from "./format.js";
-import { dayDate, isoDay } from "./dates.js";
+import { dayDate, isoDay, berlinDatum } from "./dates.js";
 import { weekEinsaetze, sakraOf, zusatzNormalisieren } from "./woche.js";
 import { sidFuer } from "./schichtId.js";
 import { zuErgaenzenEintrag } from "./dokument/objekt.js";
-import { ALLE_PROFILE } from "./roles.js";
+import { ALLE_PROFILE, DROLE_LABEL } from "./roles.js";
 
 // ------------------------------------------------------------
 //  ① LA PIÈCE, TELLE QU'ELLE A ÉTÉ MESURÉE LE 28.09.
@@ -228,6 +228,16 @@ export function versionsKonflikt(freigabe = null) {
   };
 }
 
+/** La libération en une ligne, telle que la feuille l'imprime :
+ *  « Version 2.0 · 30.09.2026 · Name ». Sans nom, le profil ; sans jour, rien
+ *  n'est inventé à sa place. */
+export function freigabeText(freigabe) {
+  const f = freigabe && typeof freigabe === "object" ? freigabe : null;
+  if (!f || !clean(f.version)) return "";
+  const wer = clean(f.von) || DROLE_LABEL[clean(f.rolle)] || "";
+  return [`Version ${clean(f.version)}`, f.am ? berlinDatum(f.am) : "", wer].filter(Boolean).join(" · ");
+}
+
 /** L'export OFFICIEL est-il permis ? `null` = oui, sinon un refus nommé. Le
  *  brouillon, l'aperçu, le tirage et l'impression ne passent PAS par ici : ils
  *  restent permis, c'est le sens de « le brouillon se prépare sans falsifier
@@ -299,6 +309,11 @@ export function kontrolleGabarit(freigabe = null) {
       { feld: "kalenderwoche", label: "Kalenderwoche" },
       { feld: "vorbereitet_von", label: "Vorbereitet von" },
       { feld: "vorlagenstand", label: "Vorlagenstand" },
+      // 30.09.2026 · Wortlaut 270 ④ — QUI A LIBÉRÉ LA VERSION, ET QUAND.
+      // Tant que personne ne l'a fait, la ligne porte le manque obligatoire
+      // du même nom (`qm_freigabe`, plus bas) ; ensuite, elle porte la
+      // libération telle que la préparation l'a trouvée.
+      { feld: "qm_freigabe", label: "QM-Freigabe" },
     ],
     abschnitte: [
       // Le conflit, sur la feuille, avant tout le reste.
@@ -650,6 +665,12 @@ export function kontrolleVorbereiten({
 
   // ---- le conflit de version, comme manque OBLIGATOIRE tant qu'il dure ----
   if (!k.freigegeben) fehlt("qm_freigabe", "qm_freigabe", true);
+  // 30.09.2026 · Wortlaut 270 ④ — LA LIBÉRATION ENTRE DANS LA FEUILLE. Elle
+  // est un FAIT de la préparation : la version, le jour et la main, lus dans
+  // `state:qm_freigaben` par l'appelant. Un bogen préparé avant elle garde
+  // son manque ; celui qu'on prépare après porte ceci, et `gabaritFuerDokument`
+  // le relit pour imprimer la feuille telle qu'elle a été préparée.
+  else felder.qm_freigabe = feldWert(freigabeText(k.freigabe), "beleg", "QM-Freigabe der Vorlage");
 
   // ------------------------------------------------------------
   //  LES ANNEXES. Toujours regardées, donc toujours des listes — `[]` quand
