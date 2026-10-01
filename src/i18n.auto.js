@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "auch als": "aussi comme",
+    "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Affecté deux fois sur cette Schicht — la présence ne compte qu'une fois",
     "Nicht zurückgenommen": "Non repris",
     "nicht nach Plan gesetzt": "non posé selon le plan",
     "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Saisir le motif — c'est seulement alors que l'absence est posée.",
@@ -10676,6 +10678,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "auch als": "also as",
+    "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Assigned twice on this shift — presence counts once",
     "Nicht zurückgenommen": "Not withdrawn",
     "nicht nach Plan gesetzt": "not set according to plan",
     "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Enter the reason — only then is the absence recorded.",
@@ -21330,6 +21334,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "auch als": "ayrıca şu olarak",
+    "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Bu vardiyada iki kez görevlendirildi — devam bir kez sayılır",
     "Nicht zurückgenommen": "Geri alınmadı",
     "nicht nach Plan gesetzt": "plana göre ayarlanmadı",
     "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Gerekçeyi girin — devamsızlık ancak o zaman kaydedilir.",
@@ -31985,6 +31991,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "auch als": "także jako",
+    "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Przydzielony dwa razy na tej zmianie — obecność liczy się raz",
     "Nicht zurückgenommen": "Nie wycofano",
     "nicht nach Plan gesetzt": "nie ustawiono według planu",
     "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Wpisz powód — dopiero wtedy nieobecność zostanie zapisana.",
@@ -42646,6 +42654,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "auch als": "și ca",
+    "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Repartizat de două ori pe această tură — prezența contează o singură dată",
     "Nicht zurückgenommen": "Nu a fost retras",
     "nicht nach Plan gesetzt": "nu a fost setat conform planului",
     "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Introduceți motivul — abia atunci absența este înregistrată.",

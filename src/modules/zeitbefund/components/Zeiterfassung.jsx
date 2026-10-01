@@ -931,6 +931,12 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
       <td className="ze-plan" data-label={tt("Plan")}>
         {zPlan || <span className="ze-unbekannt">{tt("nicht geplant")}</span>}
         {z.plan && z.plan.funktion ? <span className="ze-funktion">{z.plan.funktion}</span> : null}
+        {Array.isArray(z.weitereFunktionen) && z.weitereFunktionen.length ? (
+          <span className="wchip amber ze-chip" data-anker="ze-doppelt-eingeteilt"
+            title={tt("Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal")}>
+            {tt("auch als")} {z.weitereFunktionen.join(", ")}
+          </span>
+        ) : null}
       </td>
       <td className={`ze-ist${aktiv("ist")}`} data-label={tt("Ist")}>
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
