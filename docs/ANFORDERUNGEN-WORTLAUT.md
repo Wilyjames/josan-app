@@ -6642,3 +6642,24 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    premium ; les lignes d'App.jsx passent par la fenêtre 1. Comme pour toute
    décision de conception depuis la clause 301, la fenêtre 1 tranche ce qui
    reste ouvert et l'écrit.]
+
+« tu as fais la correction urgente?  meme dans le baustellepostfach la vue mobile est catastrophique ..les ecriture s ecrive a la verticale...il ya bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile...toutceque tu as modifier doit etre mobile responsive et le texte doit etre bien formater et toutdoit suivre » (01.10.2026, 14h20 à l'horloge de la machine, Wilfrid, CEO, absent, par message, après la capture du menu mobile)
+
+[→ (307) TOUT CE QUI EST MODIFIÉ EST RESPONSIVE AU TÉLÉPHONE, LE TEXTE EST
+   BIEN FORMATÉ, ET LE BAUSTELLEN-POSTFACH EST LE PREMIER À REPRENDRE. Le fait
+   nommé : au téléphone, le Baustellen-Postfach rend des mots à la VERTICALE
+   (une colonne trop étroite coupe le texte lettre par lettre), et beaucoup de
+   panneaux portent trop de texte mal formaté. La règle, pour toutes les
+   fenêtres et tous les agents : aucune livraison qui touche un écran n'est
+   finie sans sa mesure à 375 px (et 320 par acquit de conscience), par les
+   instruments de la maison et non à l'œil : la loi du pouce, le balayage du
+   conteneur au pixel, `getClientRects().length > 1` pour une pastille
+   fendue, `scrollWidth > clientWidth` pour un débordement, et aucune lettre
+   seule sur sa ligne. Le design ne change pas (clause 306) : c'est la mise en
+   page qui suit la largeur. Le Baustellen-Postfach passe en premier, confié à
+   la fenêtre 4 qui tient la revue premium et le sol du staging, avant même la
+   mission 306 ; puis les vingt-quatre écrans du registre, un par un, et
+   chaque fenêtre reprend les panneaux de sa région. La clause 305 (les
+   pastilles du menu) est en route dans la bascule de la fenêtre 6 et dans la
+   source des absences posée par la fenêtre 1 ; elle n'est pas encore en
+   ligne, et la fenêtre 1 le dit au lieu de le laisser croire.]
