@@ -8145,6 +8145,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .dka,[data-theme=dark] .dka-titel,[data-theme=dark] .dka-block h4,
 [data-theme=dark] .dka-wert,[data-theme=dark] .dka-e-label,[data-theme=dark] .dka-tab td,
 [data-theme=dark] .dka-hinweis,
+/* 01.10.2026 · L4 — le titre du bloc du responsable de collecte rejoint LA
+   MEME liste, pour la meme raison : il porte l encre sombre de la maison,
+   invisible sur le fond sombre, et une ecriture de plus de la meme encre serait
+   une couleur en dur supplementaire (charte 4B). L ACCENT GRAVE EST INTERDIT
+   DANS CE FICHIER : styles.js est un gabarit, et un accent grave y ferme la
+   chaine (regle de la maison). */
+[data-theme=dark] .dka-sammel>h5,
 /* 29.09.2026 · UPDATE 3 — la Checkliste (.ckl-*) rejoint la MEME liste, pour
    la meme raison : une cinquieme ecriture de la meme encre serait une dette
    de plus, et la charte 4B interdit une couleur en dur supplementaire. */
@@ -10618,6 +10625,25 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .dka-zone>button,.dka-pad-akt>button{width:100%}
 }
 /* ---- fin F1-UNTERSCHRIFT ---- */
+
+/* ---- L4-VERTRAUENSDOSSIER · 01.10.2026 · concept LN digital, palier 2 : le
+        responsable de collecte est choisi a part des lecteurs (section 3.4).
+        Le bloc est un encadre SOUS la liste des destinataires, separe par un
+        filet : les cases du dessus disent QUI RECOIT, ce choix dit QUI REPOND,
+        et les coller ferait lire les deux comme une seule liste.
+        Aucune couleur en dur, aucun !important ; une colonne sous 430 px, et
+        le champ de choix tient la cible de 44 px (charte 4B).
+        LE REMBOURRAGE S AJOUTE A LA HAUTEUR si la boite ne le dit pas :
+        box-border est declare, parce qu un rembourrage ajoute a la hauteur a
+        deja coute un defaut (voir la memoire de la maison). ---- */
+.dka-sammel{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--sp-2);
+ margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid ${C.line}}
+.dka-sammel>h5{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.dka-sammel select.inp{min-height:var(--tap);width:100%;max-width:420px}
+@media(max-width:430px){
+ .dka-sammel select.inp{max-width:none}
+}
+/* ---- fin L4-VERTRAUENSDOSSIER ---- */
 
 /* ---- L2-LNW-BEARBEITEN · 30.09.2026 · Wortlaut 263 : le Leistungsnachweis
         vorbereitet se corrige a la main avant l envoi. Une grille de champs

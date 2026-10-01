@@ -610,7 +610,14 @@
     "dokument.unterschrift-pad",
     "dokument.unterschrift-speichern",
     "dokument.unterschrift-abbrechen",
-    "dokument.zurueck-an-manager"
+    "dokument.zurueck-an-manager",
+    "dokument.freigeben",
+    "dokument.korrektur-anfordern",
+    "dokument.dimensionen",
+    "dokument.synthese",
+    "dokument.umlauf",
+    "dokument.korrekturanfragen",
+    "dokument.sammelverantwortlicher"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -742,6 +749,66 @@
      ],
      "lesen": [
       "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r14",
+     "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so",
+     "gesten": [
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+     ],
+     "lesen": [
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r15",
+     "titel": "Puis changer une cellule par dokument.bearbeiten",
+     "gesten": [
+      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+     ],
+     "lesen": [
+      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r16",
+     "titel": "dokument.synthese porte quatre lignes au-dessus de l'aperçu",
+     "gesten": [
+      "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5)."
+     ],
+     "lesen": [
+      "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r17",
+     "titel": "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni",
+     "gesten": [
+      "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4)."
+     ],
+     "lesen": [
+      "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r18",
+     "titel": "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht",
+     "gesten": [
+      "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4)."
+     ],
+     "lesen": [
+      "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r19",
+     "titel": "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand",
+     "gesten": [
+      "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5)."
+     ],
+     "lesen": [
+      "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5)."
      ]
     }
    ]

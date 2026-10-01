@@ -118,12 +118,21 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // regards n'ont pas encore vu. Le compte reste exact, il a simplement
   // changé de valeur — et le code nouveau est nommé ici pour qu'une seizième
   // règle arrivée par accident rougisse toujours.
-  it("seize règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(16);
+  // 01.10.2026 · concept LN digital, palier 2 — DIX-SEPT. La liste était close
+  // à seize, et il a fallu revenir l'ouvrir : §3.2 et §3.5 posent la demande de
+  // correction — le terrain qui dit « Angaben stimmen nicht » et nomme des
+  // cellules, le client qui la demande depuis le mode client — et §9 la range
+  // parmi les exceptions du manager. Le compte reste exact, il change de
+  // valeur ; le code neuf est nommé ici pour qu'une dix-huitième règle arrivée
+  // par accident rougisse toujours.
+  it("dix-sept règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(17);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(16);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(17);
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
+    expect(codes, "la règle de la demande de correction du LN manque")
+      .toContain("ln_korrektur_angefordert");
   });
 
   it("les huit sortes d'`eskalationen` sont toutes reprises, avec leur écran cible", () => {
@@ -165,10 +174,27 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     expect(LUECKEN.length).toBe(8);
     for (const c of LUECKEN) expect(regelVon(c), `la règle ${c} manque`).toBeTruthy();
     // « LN à signer ou en retard (existe déjà : une seule règle, pas deux) » :
-    // les deux entrées du LN sont celles d'`eskalationen`, et il n'en naît pas
-    // une troisième.
+    // les deux entrées du LN de ce §7.3 sont celles d'`eskalationen`, et il
+    // n'en naît pas une troisième POUR CE BESOIN-LÀ.
+    //
+    // 01.10.2026 · concept LN digital §3.2, §3.5 et §5 — LA TROISIÈME ENTRÉE
+    // SUR L'ÉCRAN « ln » EST UN AUTRE FAIT, et c'est pour cela qu'elle existe.
+    // `ln_fehlt` dit qu'un Nachweis MANQUE ; `ln_abgelehnt` qu'il a été REFUSÉ
+    // deux fois. Aucune des deux ne dit qu'un Nachweis EXISTE, circule, et
+    // qu'une personne nommée demande la correction d'une cellule nommée. Le §5
+    // sépare explicitement les trois motifs (« “Refus du digital”, “demande de
+    // correction” et “refus du contenu” sont des motifs différents ») et le
+    // n°212 interdit d'écraser un écart par un autre. La rabattre sur
+    // `ln_abgelehnt` aurait donc appelé « refus » ce que personne n'a refusé.
+    // Ce que ce banc tient toujours : AUCUN BESOIN D'ACTION N'A DEUX RÈGLES.
     const lnRegeln = ENTSCHEIDUNG_REGELN.filter((r) => r.ziel === "ln");
-    expect(lnRegeln.map((r) => r.regel).sort()).toEqual(["ln_abgelehnt", "ln_fehlt"]);
+    expect(lnRegeln.map((r) => r.regel).sort())
+      .toEqual(["ln_abgelehnt", "ln_fehlt", "ln_korrektur_angefordert"]);
+    // TÉMOIN : les trois lisent des sources DIFFÉRENTES. Deux règles qui
+    // liraient la même source seraient deux vérités sur un même fait.
+    const quellen = lnRegeln.flatMap((r) => r.quellen);
+    expect(new Set(quellen).size, "deux règles du LN lisent la même source")
+      .toBe(quellen.length);
   });
 
   it("aucune phrase ne porte un nombre ni un nom — sinon elle n'est plus une clé", () => {

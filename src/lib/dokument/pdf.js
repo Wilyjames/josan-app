@@ -101,11 +101,18 @@ function laengstesWort(doc, text, taille, fett = false) {
 //        { art: "hinweis", text },
 //        { art: "kaesten", titel, zeilen: [{ nr, label }] },   // cases à cocher, VIDES
 //      ],
-//      unterschriften: [{ label, id?, recht?, blockschrift? }] }
+//      unterschriften: [{ label, art?, id?, recht?, blockschrift?, kennung? }] }
+//        · art : « zone » (signature), « kennung » (champ d'identification),
+//          « papier » (obligation manuscrite) — le contrat de complétude du
+//          concept LN digital §4, lu par `unterschrift.js` ;
 //        · id + recht : signable dans l'app (Wortlaut 260) ;
 //        · blockschrift: { vonZone, firma } : une zone de PAPIER qui porte, en
 //          lettres, la firme et le nom de la signature d'une AUTRE zone —
-//          écrite seulement quand cette zone-là est signée (Wortlaut 263 ⑤).
+//          écrite seulement quand cette zone-là est signée (Wortlaut 263 ⑤) ;
+//        · kennung: { vonZone, aus: "kunde", felder } : la même chose, mais les
+//          lettres viennent des données que LE CLIENT a déclarées en signant
+//          (§4 : aucune organisation déduite). Sans donnée déclarée, la case
+//          sort vide et reste une obligation manuscrite.
 //
 //  `normGabarit` ne remplit rien non plus : un gabarit sans `abschnitte` rend
 //  `null` là où un `|| []` aurait fait croire à un document vide mais valide.
@@ -131,6 +138,33 @@ export function normGabarit(g) {
     abschnitte: liste(g.abschnitte),
     unterschriften: liste(g.unterschriften),
   };
+}
+
+/**
+ *  01.10.2026 · concept LN digital §4 — LA BLOCKSCHRIFT D'UNE SIGNATURE DU
+ *  CLIENT, composée de ses SEULES données déclarées.
+ *
+ *  `felder` dit ce que le modèle demande, dans son ordre : « organisation »
+ *  puis « name » sur l'InfraGO, « name » seul sur le FWD et le FSG. La première
+ *  ligne (en gras, à la place de la firme) est la première donnée demandée qui
+ *  existe ; la seconde est le reste. Rien n'est inventé, rien n'est retouché :
+ *  « la maison ne réécrit pas un nom », et elle n'en déduit pas davantage une
+ *  organisation.
+ *
+ *  Rend `null` quand le client n'a rien déclaré de ce que le modèle demande —
+ *  la case reste alors vide sur la feuille, et le dossier la compte comme une
+ *  obligation manuscrite ouverte. Ce n'est pas un oubli : c'est la vérité.
+ */
+export function kundenBlockschrift(unterschrift, felder) {
+  const a = unterschrift && unterschrift.angaben && typeof unterschrift.angaben === "object"
+    ? unterschrift.angaben : null;
+  const werte = (Array.isArray(felder) ? felder : []).map((f) => {
+    const k = txt(f);
+    if (k === "name") return txt(unterschrift && unterschrift.name);
+    return txt(a && a[k]);
+  }).filter(Boolean);
+  if (!werte.length) return null;
+  return { firma: werte[0], name: werte.slice(1).join(" · ") };
 }
 
 /** La ligne qui dit qui a signé une zone, et quand — l'heure de BERLIN, celle
@@ -412,9 +446,32 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       // signée dans l'app, et le nom TEL QUE la signature le porte. Rien
       // n'est écrit avant la signature, rien n'est déduit d'un autre nom, et
       // la casse n'est pas retouchée : la maison ne réécrit pas un nom.
+      //
+      // 01.10.2026 · concept LN digital §4 — LA BLOCKSCHRIFT DU CLIENT, ET
+      // AUCUNE ORGANISATION DÉDUITE.
+      //
+      // La maison connaît sa propre firme (« Josan GmbH », posée sur le gabarit
+      // par `AUFTRAGNEHMER`) : la Blockschrift du SAKRA se remplit donc d'elle.
+      // Celle du CLIENT, non. Le concept est net : « Les données déclarées par
+      // le client alimentent les emplacements correspondants ; aucune
+      // organisation déduite. » Écrire ici le Kunde du chantier mettrait sur la
+      // feuille le nom d'une entreprise que le Bauüberwacher n'a pas donné, à
+      // l'endroit où il s'engage. Tant qu'il n'a rien déclaré, la case sort
+      // VIDE et se remplit à la main — et `unterschriftenStand` la compte alors
+      // parmi les obligations manuscrites encore ouvertes.
+      //
+      // `kennung: { vonZone, aus: "kunde", felder }` lit donc les données que la
+      // signature PORTE (`angaben`, posées par `unterschriftEintrag`) et rien
+      // d'autre. « name » vient du nom tapé par le client, « organisation » et
+      // « funktion » de ce qu'il a écrit lui-même.
       const b = u.blockschrift && typeof u.blockschrift === "object" ? u.blockschrift : null;
-      const bs = b && txt(b.vonZone) ? signiert.get(txt(b.vonZone)) || null : null;
-      const block = bs ? { firma: txt(b.firma), name: txt(bs.name) } : null;
+      const kg = u.kennung && typeof u.kennung === "object" ? u.kennung : null;
+      const quelle = b || kg;
+      const bs = quelle && txt(quelle.vonZone) ? signiert.get(txt(quelle.vonZone)) || null : null;
+      const block = !bs ? null
+        : txt(quelle.aus) === "kunde"
+          ? kundenBlockschrift(bs, Array.isArray(quelle.felder) ? quelle.felder : [])
+          : { firma: txt(quelle.firma), name: txt(bs.name) };
       if (block) {
         for (const [z, fett] of [[block.firma, true], [block.name, false]]) {
           if (!z) continue;

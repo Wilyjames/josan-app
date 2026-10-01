@@ -327,6 +327,45 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
     ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
   },
+
+  // ——— 01.10.2026 · concept LN digital §3.2, §3.5 et §9 : la demande de
+  //     correction ———
+  {
+    // POURQUOI UNE RÈGLE, ET POURQUOI UNE SEULE.
+    //
+    // Le terrain dit « Angaben stimmen nicht » et nomme des cellules (§3.2) ;
+    // le client demande « Korrektur anfordern » depuis le mode client (§3.5).
+    // Deux chemins, UN besoin d'action : le Leistungsnachweis-Manager doit
+    // trancher. Deux règles auraient fait deux files pour une même décision —
+    // et le concept le refuse d'avance (nachtrag 4 : « une règle par besoin
+    // d'action, jamais une seconde file »). Le `art` de la demande (`feld` ou
+    // `kunde`) voyage dans le fait, pas dans la règle.
+    //
+    // ELLE EST ORANGE, PAS ROUGE. Une correction demandée n'est pas une
+    // prestation refusée : « Demander le papier ne signifie pas refuser la
+    // prestation », et nommer n'est pas condamner. Le LN existe, il circule, et
+    // quelqu'un signale un écart — c'est un retard d'encaissement, donc
+    // `geld`, pas une alarme de sécurité.
+    //
+    // LA COUCHE EST `befund` : celui qui demande la correction a VU le chantier
+    // ou la prestation. Ce n'est plus le plan, et ce n'est pas encore une pièce.
+    //
+    // POURQUOI ELLE OUVRE UNE TROISIÈME ENTRÉE SUR L'ÉCRAN « ln », alors que
+    // le banc D1 n'en comptait que deux. `ln_fehlt` dit qu'un Nachweis MANQUE ;
+    // `ln_abgelehnt` dit qu'il a été REFUSÉ deux fois. Aucune des deux ne dit
+    // qu'un Nachweis EXISTE, circule, et qu'une personne nommée en demande la
+    // correction d'une cellule nommée : la rabattre sur `ln_abgelehnt`
+    // qualifierait de refus ce que le §5 distingue explicitement du refus
+    // (« “Refus du digital”, “demande de correction” et “refus du contenu” sont
+    // des motifs différents »), et le n°212 interdit d'écraser le passé avec un
+    // écart neuf. C'est donc bien un fait de plus, et le banc D1 le nomme.
+    regel: "ln_korrektur_angefordert", herkunft: "ln-digital-v1 §3.2 und §3.5",
+    quellen: ["lnKorrekturAngefordert"],
+    schwere: "orange", ic: "✍", impakt: "geld", schicht: "befund",
+    ziel: "ln", besitzer: "lnb",
+    text: "Korrektur am Leistungsnachweis angefordert",
+    ursache: "Das Feld oder der Kunde hat eine Korrektur angefordert — der Leistungsnachweis-Manager entscheidet darüber.",
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on

@@ -111,6 +111,15 @@ const ZUSATZ_ANKER = {
     "dokument.unterschrift-speichern", "dokument.unterschrift-abbrechen",
     // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
     "dokument.zurueck-an-manager",
+    // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de
+    // confiance ». Six ancres : le geste de libération (§3.3), la demande de
+    // correction du terrain (§3.2), les cinq dimensions et la synthèse à
+    // l'ouverture (§5, §3.1), les quatre faits de circulation (§3.4), les
+    // demandes reçues, et le choix du responsable de collecte (§3.4).
+    "dokument.freigeben", "dokument.korrektur-anfordern",
+    "dokument.dimensionen", "dokument.synthese",
+    "dokument.umlauf", "dokument.korrekturanfragen",
+    "dokument.sammelverantwortlicher",
   ],
 };
 
@@ -122,6 +131,12 @@ const ZUSATZ_REZEPT = {
     "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
+    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
+    "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
+    "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5).",
+    "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4).",
+    "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4).",
+    "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5).",
   ],
 };
 
