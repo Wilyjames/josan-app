@@ -416,3 +416,78 @@ describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par l
     expect(istOffen).not.toContain("plusMinuten(plan[2], 45)");
   });
 });
+
+describe("point 9 · lnb-3 : le registre compose et relu AVANT televersement ; le Leistungszeitraum borne aux boxes du lot", async () => {
+  const lnb = await import("../../scripts/v10/schirm/proben/be/lnb-3.mjs");
+  const XLSX = await import("xlsx");
+  const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const SRC = LOT("lnb-3.mjs");
+  const APP = lies("src", "legacy", "App.jsx");
+
+  const datei = (zeilen) => {
+    const dir = mkdtempSync(join(tmpdir(), "be310-"));
+    const aoa = [["Nummer", "Objekt", "Baustelle", "Kunde", "Netto", "Brutto", "Eingegangenes Brutto", "Status", "Leistungszeitraum", "Datum", "Fälligkeit", "Jahr", "Offen"]];
+    for (const r of zeilen) aoa.push([r.nr, r.anr || "", r.baustelle || "", "", r.netto ?? null, null, null, "offen", "", "", "", 2026, null]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Rechnungsausgang");
+    const pfad = join(dir, "r.xlsx");
+    writeFileSync(pfad, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
+    return { pfad, weg: () => rmSync(dir, { recursive: true, force: true }) };
+  };
+
+  it("un registre entier se relit entier par parseRegister de l app", async () => {
+    const zeilen = [{ nr: "RE-1", baustelle: "VT2609-B01", netto: 100 }, { nr: "RE-2", baustelle: "VT2609-B02", netto: 50 }, { nr: "BE-LNB-RE1", baustelle: "BE-EL2 LNB-Rechnung", netto: 1 }];
+    const d = datei(zeilen);
+    try { expect(await lnb.registerDateiPruefen(d.pfad, zeilen)).toEqual({ ok: true, gelesen: 3, erwartet: 3, fehlen: [] }); } finally { d.weg(); }
+  });
+
+  it("le cas du 25/26.09 : des lignes sans numero, ou sans netto ni Baustelle, disparaissent : le fichier est REFUSE", async () => {
+    const zeilen = [{ nr: "", baustelle: "VT2609-B01", netto: 100 }, { nr: "RE-9", baustelle: "", netto: 0 }, { nr: "BE-LNB-RE1", baustelle: "BE-EL2 LNB-Rechnung", netto: 1 }];
+    const d = datei(zeilen);
+    try {
+      const p = await lnb.registerDateiPruefen(d.pfad, zeilen);
+      expect(p.ok).toBe(false);
+      expect(p.gelesen).toBe(1);
+      expect(p.fehlen).toEqual(["(sans numero)", "RE-9"]);
+    } finally { d.weg(); }
+  });
+
+  it("les trois verrous precedent le televersement : compte affiche, numeros presents, fichier relu", () => {
+    const f = SRC.slice(SRC.indexOf("async function lnbRegisterSichern("), SRC.indexOf("/** LES QUATRE GESTES DE lnb-rechnung-manuel-zeitraum-anr"));
+    const upload = f.indexOf("await feld.uploadFile(pfad);");
+    for (const verrou of ["anzeige.zahl !== alt.anzahl", "if (alt.ohne_nr) {", "probe = await registerDateiPruefen(pfad, neu)", "if (!probe.ok) {"]) {
+      const i = f.indexOf(verrou);
+      expect(i, verrou).toBeGreaterThan(0);
+      expect(i, verrou).toBeLessThan(upload);
+    }
+    // le compte affiche est celui que l ecran ecrit (phrase non traduite)
+    expect(APP).toContain("Zeilen geladen`");
+    expect(SRC).toMatch(/sub\.match\(\/\(\\d\+\)\\s\+Zeilen geladen\/\)/);
+  });
+
+  it("une pastille de Kasten est du lot seulement pour la famille lnb ou le Kasten de la piece d essai", () => {
+    expect(lnb.tbKastenDesLots("🛠 BE-EL2 LNB-Akzeptieren 2026-10-07 · 1 Tage", "BE-EL2 Probekasten 2026-10-08")).toBe(true);
+    expect(lnb.tbKastenDesLots("🛠 BE-EL2 Probekasten 2026-10-08 · 1 Tage", "BE-EL2 Probekasten 2026-10-08")).toBe(true);
+    expect(lnb.tbKastenDesLots("🛠 VT2609-B01 Frankfurt · 3 Tage", "BE-EL2 Probekasten 2026-10-08")).toBe(false);
+    expect(lnb.tbKastenDesLots("🛠 BE-EL2 Zielkasten 2026-10-08 · 1 Tage", "BE-EL2 Probekasten 2026-10-08")).toBe(false);
+    expect(lnb.tbKastenTitel("🛠 BE-EL2 LNB-Rechnung 2026-10-07 · 2 Tage")).toBe("BE-EL2 LNB-Rechnung 2026-10-07");
+  });
+
+  it("les periodes s essaient des plus courtes aux plus longues ; la semaine entiere vient en dernier", () => {
+    const p = lnb.zeitraumPaare(["0", "1", "2", "3", "4", "5", "6"]);
+    expect(p.slice(0, 7)).toEqual([["0", "0"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]]);
+    expect(p[p.length - 1]).toEqual(["0", "6"]);
+    expect(p).toHaveLength(28);
+  });
+
+  it("le mode Leistungszeitraum du Tankbeleg passe par tbZeitraumWaehlen et revérifie les pastilles avant de cliquer", () => {
+    const t = anker(SRC, "lnb-tankbeleg");
+    const wahl = t.indexOf("const zr = await tbZeitraumWaehlen(page, neu.baustelle);");
+    const garde = t.indexOf("every((c) => tbKastenDesLots(c, neu.baustelle))");
+    const klick = t.indexOf('was: "mode « Leistungszeitraum » de la fiche de Zuordnung"');
+    expect(wahl).toBeGreaterThan(0);
+    expect(garde).toBeGreaterThan(wahl);
+    expect(klick).toBeGreaterThan(garde);
+  });
+});
