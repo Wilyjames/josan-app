@@ -7175,3 +7175,12 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    donc retirée. Les trois enregistrements se posent par lui chez
    l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
    dès qu'il le dit.]
+
+« je suis connecter sur strato dans le browser interne ..fait toi meme les einstellung qu il faut »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h22. Wilfrid est connecté à son
+   espace Strato dans le navigateur intégré et demande à la fenêtre 1 de
+   poser elle-même les réglages. Le périmètre est celui déjà nommé, et rien
+   de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
+   activé, un enregistrement DMARC en « p=none ». Aucun mot de passe n'est
+   saisi par la fenêtre ; aucun autre réglage du compte n'est touché.]
