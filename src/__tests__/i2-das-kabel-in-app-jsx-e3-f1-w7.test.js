@@ -259,6 +259,24 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     expect(bloc).toMatch(/onZuruecknehmen=\{[\s\S]*?nachKlassierung\(\)/);
   });
 
+  it("qui classe un homme a un NOM, pas un libellé de profil", () => {
+    // Le `von` de la porte devient l'`akteur` de la ligne de Verlauf. Un rôle
+    // à cette place (« Verwaltung ») rend la trace inutilisable six mois plus
+    // tard, alors que la clause 229 veut les fonctions nachweisfest (n°159,
+    // Wortlaut 260 — même défaut que celui corrigé le 01.10 sur le Nachtrag).
+    expect(NU).toMatch(
+      /const werKlassiert=\(\)=>akteurPerson\(verlaufAkteur\(\)\)\|\|DROLE_LABEL\[drole\]/);
+    const bloc = NU.slice(NU.indexOf("<FunktionsListe"), NU.indexOf("<FunktionsListe") + 900);
+    // Les DEUX gestes passent par elle, et aucun ne pose un rôle en premier.
+    expect([...bloc.matchAll(/von:werKlassiert\(\)/g)].length).toBe(2);
+    expect(bloc, "un libellé de profil est posé comme auteur")
+      .not.toMatch(/von:\s*DROLE_LABEL/);
+    // Et la porte écrit bien ce `von` au journal : sans cela la mesure
+    // ci-dessus certifierait une valeur que personne ne lit.
+    const tor = readFileSync(join(RACINE, "modules", "verwaltung", "funktionenRepository.js"), "utf8");
+    expect(tor).toMatch(/akteur:\s*von\s*\|\|\s*null/);
+  });
+
   it("les deux textes de la section sont traduits en cinq langues", () => {
     const titre = "Mitarbeiter nach Funktion einordnen";
     const sous = "Alle Mitarbeiter mit ihren bestätigten Funktionen. Was das System vorschlägt, "

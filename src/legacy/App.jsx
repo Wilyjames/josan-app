@@ -15173,6 +15173,21 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     try{await mutiereStammdaten((roh)=>roh);}
     catch(e){toast(tt(e&&e.message)||tt("Nicht möglich"),"err");}
   };
+  // ============================================================
+  //  01.10.2026 · W7 — QUI CLASSE UN HOMME A UN NOM, PAS UN LIBELLÉ DE PROFIL
+  //  (n°159, Wortlaut 260 ; même défaut que celui corrigé le 01.10 sur le
+  //  Nachtrag, e2d89715).
+  //
+  //  Le `von` de la porte DEVIENT l'`akteur` de la ligne de Verlauf
+  //  (funktionenRepository l.139 et l.193). Écrire « Verwaltung » y mettrait un
+  //  RÔLE : six mois plus tard, personne ne saurait qui a décidé qu'un homme
+  //  tient la 302 SAS/BE — et c'est précisément ce que la clause 229 appelle
+  //  « nachweisfest ». `akteurPerson(verlaufAkteur())` est la source du nom dans
+  //  cette maison (le même appel qu'aux l.2344, 4123 et 4155) ; le libellé du
+  //  profil ne reste qu'en DERNIER recours, quand la session n'a pas de
+  //  personne — un nom inventé serait pire que l'aveu.
+  // ============================================================
+  const werKlassiert=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole||"Verwaltung";
   // Seuls Administrator, GF et Teamleiter changent les règles d'exploitation
   // (Wortlaut) : une bascule ici bloque ou débloque toute la planification.
   const darfRegelnAendern=DARF_RECHTE_AENDERN.includes(drole);
@@ -16034,9 +16049,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         maFunktionen={vwFn.laedt?null:vwFn.maFunktionen} heute={heuteIso()}
         darfSchreiben={darfSchreiben("verwaltung",drole,schreibRechte)}
         onUebernehmen={async(a)=>{const r=await funktionenRepository.funktionenBestaetigen(
-          {...a,von:DROLE_LABEL[drole]||drole||"Verwaltung"});await nachKlassierung();return r;}}
+          {...a,von:werKlassiert()});await nachKlassierung();return r;}}
         onZuruecknehmen={async(a)=>{const r=await funktionenRepository.funktionenZuruecknehmen(
-          {...a,von:DROLE_LABEL[drole]||drole||"Verwaltung"});await nachKlassierung();return r;}}
+          {...a,von:werKlassiert()});await nachKlassierung();return r;}}
         toast={toast}/>
     </Sec>
     {isAdmin&&<Sec n="🔐" t="DISPOSITION-ZUGÄNGE — TEAM-ROLLEN"
