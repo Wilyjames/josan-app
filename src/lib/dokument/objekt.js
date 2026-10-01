@@ -162,6 +162,23 @@ export const DOKUMENT_REFUS = {
   ohne_strich:           "Ohne gezeichnete Unterschrift wird nichts gespeichert.",
   nicht_zustaendig:      "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft.",
   kunde_ohne_name:       "Für die Unterschrift des Kunden fehlt sein Name.",
+  // 01.10.2026 . décision 21-57 n°23 (DROIT) — UN REFUS QUI NOMME SA SORTIE.
+  // La liste des hôtes de la signature du client ne s'étend pas : qui tient
+  // l'appareil pendant qu'un client signe est une question de droit. Mais quand
+  // AUCUNE personne portant un code 150, 175, 325 ou 350 n'est sur les Schichten
+  // du document, le refus générique « cette zone, seule la personne concernée
+  // la signe » est une impasse : il ne dit ni pourquoi personne ne convient, ni
+  // ce qui reste ouvert. Celui-ci nomme les deux. « Un refus sans porte de
+  // sortie est une impasse ; un refus qui nomme sa sortie est une règle. »
+  // 01.10.2026 . décision 21-57 n°26 — L ARCHIVAGE, ET SON MOTIF.
+  // « Un document qui sort de la maison ne s'efface pas, il se range » : le
+  // motif n'est pas une politesse, c'est ce que le Verlauf gardera quand
+  // quelqu un demandera, dans six mois, pourquoi cette feuille a quitté la
+  // liste courante. Sans lui, l archivage serait une disparition sans cause.
+  archiv_ohne_grund:     "Ohne Grund wird kein Leistungsnachweis archiviert.",
+  schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
+  kein_sakra_auf_den_schichten:
+    "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",

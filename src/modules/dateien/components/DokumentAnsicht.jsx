@@ -145,6 +145,13 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
 export default function DokumentAnsicht({
   dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
+  // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
+  // circulation sans rien effacer :
+  //   onArchivieren(id, { grund, von }) → { refus } | { dokument }
+  // La porte juge le droit (domaine étroit `dokument_archivieren`) et exige le
+  // motif ; l écran n ouvre le geste que si l hôte l a câblé, et ne montre
+  // jamais un bouton sans fil.
+  onArchivieren = null, darfArchivieren = false,
   // Wortlaut 248 — la sortie. Chaque geste n'existe que si l'hôte le câble :
   // un bouton sans fil serait un geste mort (audit des gestes morts).
   //   onHerunterladen(id)          → { refus } | { plan }
@@ -463,9 +470,18 @@ export default function DokumentAnsicht({
     // `return`, sans un mot — « Senden » ouvrait une question dont la réponse
     // ne partait nulle part. Cette question ne demande aucun texte : sa
     // réponse se lit telle qu'elle est.
+    // 01.10.2026 . decision 21-57 n21 . L ENVOI D UNE VERSION NON LIBEREE
+    // AVERTIT, IL NE REFUSE PAS. La route du palier 1 est en ligne et des
+    // equipes travaillent dessus : la fermer casserait un chemin deploye. Ce
+    // qui manquait n etait pas un verrou, c etait la PHRASE : la porte ecrit
+    // deja `freigegeben: false` au Verlauf, et l ecran se taisait. Il le dit
+    // maintenant AVANT le geste, et il dit aussi ce qui sera inscrit, pour que
+    // personne ne decouvre la mention apres coup. Nommer n est pas condamner.
     const ja = await frage({
       titel: tt("In der App senden"),
       text: `${tt("Das PDF geht mit einer Benachrichtigung an:")} ${gewaehlt.map((x) => x.name).join(", ")}`,
+      details: freigabe ? undefined
+        : tt("Diese Fassung ist nicht freigegeben. Sie geht trotzdem hinaus, und der Verlauf hält fest, dass sie ohne Freigabe gesendet wurde."),
       okLabel: tt("Senden"),
     });
     if (!ja) return;
@@ -520,6 +536,25 @@ export default function DokumentAnsicht({
     });
     if (!a || !a.ok) return;
     melde(onZustand && await onZustand(d.id, nach, { grund: clean(a.text), von: akteur }));
+  });
+
+  // 01.10.2026 . décision n°26 — LE DÉCLENCHEUR QUI MANQUAIT. L état
+  // « archiviert » vivait déjà dans le modèle, toutes les transitions y
+  // menaient, et AUCUN écran ne le posait. Le motif est obligatoire des deux
+  // côtés : ici pour que la personne sache qu on le lui demandera, et dans la
+  // porte parce qu une garde d écran seule se contourne.
+  const archivieren = () => mitLauf(async () => {
+    const a = await frage({
+      gefahr: true,
+      titel: tt("Leistungsnachweis archivieren?"),
+      text: tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Archivieren"),
+    });
+    if (!a || !a.ok) return;
+    const r = onArchivieren && await onArchivieren(d.id, { grund: clean(a.text), von: akteur });
+    if (melde(r)) return;
+    toast && toast(tt("Leistungsnachweis archiviert."));
   });
 
   const neueVersion = () => mitLauf(async () => {
@@ -635,6 +670,10 @@ export default function DokumentAnsicht({
         {onDrucken &&
           <button className="btn-ghost" disabled={laeuft} onClick={drucken}
             data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
+        {onArchivieren && darfArchivieren && d.zustand !== "archiviert" &&
+          <button className="btn-ghost" disabled={laeuft} onClick={archivieren}
+            title={tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar.")}
+            data-anker="dokument.archivieren" data-testid="dka-archivieren">📦 {tt("Archivieren")}</button>}
         {onTeilen &&
           <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}
             title={sperre ? sperreText : tt("Über die Teilen-Funktion des Geräts, sonst als Link zu WhatsApp")}
@@ -1105,6 +1144,19 @@ export default function DokumentAnsicht({
                           <span>{tt("Name des Unterzeichners beim Kunden")}</span>
                           <input className="inp" value={zeichnen.kundenName} aria-label={tt("Name des Unterzeichners beim Kunden")}
                             onChange={(e) => { const v = e.target.value; setZeichnen((alt) => (alt ? { ...alt, kundenName: v } : alt)); }} />
+                          {/* 01.10.2026 . decision 21-57 n31 . LA BLOCKSCHRIFT EST UNE
+                              ATTENTE, PAS UN CONTROLE. Le Vordruck de l'Auftraggeber
+                              demande la firme et le nom « in Blockschrift » ; l'app ne
+                              sait pas lire une ecriture, et exiger des capitales serait
+                              un refus qu'elle ne peut pas fonder. La consigne vit donc
+                              A COTE DU CHAMP, et elle dit aussi qu'elle n'est pas
+                              verifiee : une phrase qui se tait sur ce point se lit
+                              comme une regle de la machine. Mesure du jour : aucune
+                              porte ne juge la casse, le seul refus est le nom VIDE
+                              (`kunde_ohne_name`). */}
+                          <span className="dka-e-grund" data-anker="dokument.blockschrift-hinweis">
+                            {tt("Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.")}
+                          </span>
                         </label>}
                       <SignaturPad onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">
