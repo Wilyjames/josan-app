@@ -7198,10 +7198,66 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
 
 [→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
-   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h40. Aujourd'hui les
+   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h32. Aujourd'hui les
    deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
    (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
    de Wilfrid lui-même, rempli à ses emplacements, comme les
    Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
    sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
    place d'un humain.]
+
+« les leistungsnachweis font la meme chose...il nutilise pas le vorlage officiel..ca doit etre corriger »
+
+[→ (337) LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le
+   01.10.2026 à 23h37. La clause 336 disait, à tort, que les
+   Leistungsnachweise étaient « déjà » remplis sur leur Vorlage : c'était
+   faux, l'application les REDESSINE elle aussi. Wilfrid le constate et
+   l'ordonne : comme la Checkliste et la Kontrolle, le Leistungsnachweis
+   sort sur le fichier officiel lui-même, rempli à ses emplacements.]
+
+« voici le formulaire vierge pour fwd et fsg C:\Users\wilfr\josan-app\.claude\worktrees\elated-booth-70bb23\docs\AUTOPILOT\V10\VORLAGEN\leer\Vorlage_LNW_FWD_LEER.pdf »
+
+[→ suite de la clause 337, le 01.10.2026 à 23h43. Wilfrid désigne le
+   formulaire vierge du FWD et du FSG : c'est sur ce fichier que le
+   Leistungsnachweis s'écrit. Mesuré : il est identique, octet pour octet,
+   au LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf déjà rangé au
+   dépôt. Le vierge de l'InfraGO est en cours de fabrication dans le même
+   dossier, par la fenêtre 4.]
+
+« voici pour infrago » (avec le fichier C:\Users\wilfr\Downloads\ln_infrago.pdf) ; puis : « pour remplir rappel toi de tout les regles de remplissage avec les numero...et tout les anforderung quil faut respecter...pour les 3 type »
+
+[→ suite de la clause 337, le 01.10.2026. Wilfrid remet le formulaire vierge
+   de l'InfraGO (ln_infrago.pdf) et rappelle la règle : le remplissage sur
+   l'original respecte TOUTES les règles déjà posées pour les trois types
+   (InfraGO, FWD, FSG), repère par repère : les numéros 1 à 13 des trois
+   Vorlagen de la clause 314, la Sakra en tête, la ligne vide après chaque
+   jour, un jour jamais coupé, dix lignes par feuille, le matériel et la
+   remarque sur la seule ligne de la Sakra, les colonnes du bureau vides, la
+   Leistungsnachweis-Nr. vide, le Bauüberwacher au repère 12. Changer de
+   papier ne change aucune règle.]
+
+« rappel toi egalement pour la signature du leistungsnachweis ..etc » ; « une fenetre t a poser une question repond »
+
+[→ suite de la clause 337, le 01.10.2026. Le remplissage sur l'original
+   garde aussi TOUTES les règles de signature du Leistungsnachweis : on signe
+   dans l'app et toujours aussi sur le papier (260) ; le Bauüberwacher signe
+   au repère 12, sur l'appareil de la Sakra, quel que soit le type (263 ④) ;
+   la Sakra signe « Sachlich richtig durch SAKRA » sur l'InfraGO, et la case
+   « Firma und Name des SAKRA in Blockschrift » ne s'écrit qu'après sa
+   signature (263 ⑤) ; le supérieur signe « Firmenintern geprüft » sur le FWD
+   et le FSG ; chaque Mitarbeiter signe sa ligne à la main ; aucune
+   organisation déduite pour le client ; jamais une signature fabriquée.
+   Et l'ordre de répondre à la fenêtre qui attend.]
+
+« attention sur le tel le plannungsassistant vient apres le planning ca doit rester en haut comme avant... »
+
+[→ (338) AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING,
+   COMME AVANT. Reçu le 02.10.2026. Constat de Wilfrid sur son téléphone :
+   depuis la refonte (clauses 332 et 333), le Planungsassistent s'affiche
+   APRÈS le planning. Sa place est en tête de l'écran, là où il était.]
+
+« du moins sur le telephone c est en bas..dan la version que j ai »
+
+[→ suite de la clause 338, le 02.10.2026 : sur le téléphone, dans la version
+   que Wilfrid a sous les yeux (celle de la bascule 2), le Planungsassistent
+   est EN BAS de l'écran. Il doit être en haut.]

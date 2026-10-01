@@ -14044,6 +14044,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .content>div:has(>.wm)>.fsearch{order:2}
  .content>div:has(>.wm)>.wm{order:3}
  .content>div:has(>.wm)>*{order:4}
+ /* 02.10.2026 · Wortlaut 338 : « sur le tel le plannungsassistant vient apres
+    le planning ca doit rester en haut comme avant ». La regle ci-dessus
+    renvoie derriere le plan tout ce qu elle ne nomme pas ; le panneau du
+    Planungsassistent (clauses 332 et 333) est ne apres elle et tombait donc
+    en bas. Il n est pas un bandeau d analyse : c est l outil qui remplit le
+    plan. Il passe devant le plan, juste apres la barre. */
+ .content>div:has(>.wm)>.pa2{order:2}
 }
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
 
