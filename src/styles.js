@@ -13659,4 +13659,28 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .sd-raster .sd-neu{flex-direction:column;align-items:stretch}
   .sd-raster .sd-neu .btn-prim{width:100%}
 }
+
+/* == REDESIGN-311 · NACHWEIS-PANEL (fenêtre 6, 01.10.2026) ==
+   Dans la carte du Nachweis, les sous-sections ne sont plus des cartes dans
+   une carte : de simples bandes séparées par un filet, leur titre et leur
+   compte sur une ligne. Les explications vivent derrière une ⓘ. Au téléphone,
+   les champs du bloc Auftrag perdent leur boîte : le rembourrage ne
+   s'additionne plus et la valeur garde toute la largeur. */
+.sd-nachweis .nw{gap:0}
+.sd-nachweis .nw-sek{border:none;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;background:transparent;padding:0;margin:0}
+.sd-nachweis .nw-sek:first-of-type{border-top:none}
+.sd-nachweis .nw-sek-kopf{min-height:var(--tap);padding:var(--sp-2) 0;display:flex;align-items:center;gap:var(--sp-2);
+  font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tx-body);background:transparent;border:none}
+.sd-nachweis .nw-sek-kopf .n{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  padding:0 8px;border-radius:999px;background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);font-weight:var(--fw-zahl)}
+.sd-nachweis .nw-sek-b{padding:0 0 var(--sp-4)}
+.sd-nachweis .tbl th{font-size:var(--fs-xxs);letter-spacing:.06em}
+.sd-nachweis .tbl td{vertical-align:middle}
+.sd-nachweis .nw-erkl{margin-left:4px;vertical-align:middle}
+@media (max-width:600px){
+  .kauf-grid{gap:var(--sp-3)}
+  .kauf-feld{padding:0;border:none;background:transparent;box-shadow:none}
+  .kauf-feld:focus-within{box-shadow:none}
+  .sd-nachweis .nw-sek-b{padding-bottom:var(--sp-3)}
+}
 `;
