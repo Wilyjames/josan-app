@@ -592,6 +592,30 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     expect(r1.besitzer).toBe("teamleiter");
     expect(r2.besitzer).toBe("teamleiter");
   });
+
+  // 01.10.2026 · QM2 — LA FILE MÈNE LÀ OÙ LE DOSSIER SE TRAITE.
+  //
+  //  Les deux règles visaient le Postfach : c'était le moins mauvais endroit
+  //  tant que le registre n'avait pas d'écran. Deux choses l'ont changé.
+  //  D'abord l'écran existe. Ensuite, mesuré par la mission MENU-305 : la
+  //  pastille de ces deux règles, posée sur l'entrée « Postfach »,
+  //  REMPLAÇAIT le badge des documents ouverts — deux populations sous un
+  //  seul nombre, c'est-à-dire un compte qui ment.
+  it("les deux règles visent l'écran du registre, et plus le Postfach", () => {
+    const r1 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_wirksamkeit_offen");
+    const r2 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_frist_ueberschritten");
+    for (const r of [r1, r2]) {
+      expect(r.ziel, `« ${r.regel} » ne vise pas le registre`).toBe(NK_ZIEL_VIEW);
+      expect(r.ziel, "deux comptes sur une seule entrée mentiraient").not.toBe("postfach");
+      // Et la cible est atteignable par celui à qui la règle est adressée :
+      // une file qui mène à une vue fermée est un clic qui ne mène nulle part.
+      expect(DISPO_ALLOW[r.besitzer], `${r.besitzer} n'atteint pas « ${r.ziel} »`)
+        .toContain(r.ziel);
+    }
+    // Les trois cloches du registre visent le même écran : la file et la
+    // cloche disent deux choses différentes, mais elles mènent au même endroit.
+    expect(NK_ZIEL_VIEW).toBe("abweichungen");
+  });
 });
 
 // ============================================================
