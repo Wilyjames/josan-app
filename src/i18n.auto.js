@@ -2,6 +2,10 @@
 export default {
   "fr": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "durée du trajet inconnue",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "La clôture est documentaire : ni une Freigabe zur Rechnung ni une clôture du mois.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "QUALITÄT": "QUALITÉ",
     "Bitte zuerst die Pflichtfelder ausfüllen.": "Veuillez d'abord remplir les champs obligatoires.",
     "Personalakte (P-) purgieren?": "Purger la Personalakte (P-) ?",
@@ -11020,6 +11024,10 @@ export default {
   },
   "en": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "travel time unknown",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "The closing is documentary: neither a release for invoicing nor a month-end closing.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "QUALITÄT": "QUALITY",
     "Bitte zuerst die Pflichtfelder ausfüllen.": "Please fill in the required fields first.",
     "Personalakte (P-) purgieren?": "Purge the personnel file (P-)?",
@@ -22016,6 +22024,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "yolculuk süresi bilinmiyor",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Kapanış belgeseldir: ne fatura için onay ne de ay kapanışı.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "QUALITÄT": "KALİTE",
     "Bitte zuerst die Pflichtfelder ausfüllen.": "Lütfen önce zorunlu alanları doldurun.",
@@ -33014,6 +33026,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "czas przejazdu nieznany",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Zamknięcie jest dokumentacyjne: ani zwolnienie do faktury, ani zamknięcie miesiąca.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "QUALITÄT": "JAKOŚĆ",
     "Bitte zuerst die Pflichtfelder ausfüllen.": "Najpierw wypełnij pola obowiązkowe.",
@@ -44018,6 +44034,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "durata călătoriei necunoscută",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Închiderea este documentară: nici eliberare pentru factură, nici închidere de lună.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "QUALITÄT": "CALITATE",
     "Bitte zuerst die Pflichtfelder ausfüllen.": "Completați mai întâi câmpurile obligatorii.",

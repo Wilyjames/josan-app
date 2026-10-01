@@ -499,9 +499,12 @@ schirme.push({
     },
     {
       id: "menue-r2",
-      titel: "Un chiffre non mesuré se lit « — », jamais zéro",
-      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler le compteur du groupe."],
-      lesen: ["Le compteur porte un tiret gris et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
+      // 01.10.2026 · Wortlaut 294 et 330 : la pastille « — » n'existe plus. Une
+      // entrée dont le compte n'est pas lu ne porte AUCUNE pastille, et son
+      // title le dit. La recette décrivait l'écran d'avant.
+      titel: "Un chiffre non mesuré ne porte aucune pastille et le dit, jamais zéro",
+      gesten: ["Ouvrir menue-oeffnen sur un écran dont le module n'a pas été lu, puis survoler l'entrée."],
+      lesen: ["L'entrée ne porte ni pastille ni tiret et son title dit « Nicht gemessen — dieser Bildschirm hat die Quellen dieses Moduls nicht gelesen. » ; aucun zéro n'est écrit."],
     },
     {
       id: "menue-r3",
@@ -535,7 +538,9 @@ schirme.push({
       id: "mobbar-r1",
       titel: "Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
       gesten: ["Réduire à 375 px, lire mobbar et mobbar-platz, puis élargir à 1280 px."],
-      lesen: ["À 375 px mobbar est collée en bas avec cinq boutons et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
+      // 01.10.2026 · décision « Q-barre mobile » (Wortlaut 301) et Wortlaut 330 :
+      // jusqu'à 430 px la barre porte DEUX entrées et « Mehr », donc trois boutons.
+      lesen: ["À 375 px mobbar est collée en bas avec trois boutons (deux entrées et mobbar-mehr) et mobbar-platz réserve sa hauteur sous le contenu ; à 1280 px ni l'une ni l'autre n'existe."],
     },
     {
       id: "mobbar-r2",

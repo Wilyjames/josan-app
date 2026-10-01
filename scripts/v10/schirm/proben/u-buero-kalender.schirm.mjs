@@ -332,6 +332,17 @@ export const probe = {
         lu.unbezahlt = { question: f, case_apres: { art: cu.art, quelle: cu.quelle }, summe: l2.summe };
         // ③ demi-journee Krank
         const h = frei[4];
+        // 01.10.2026 · Wortlaut 330 : « bk-halb » est FERME, avec son motif, tant que
+        // les Soll-Stunden du salarie ne sont pas rangees (le calendrier n invente
+        // pas d heures). La sonde cliquait un bouton ferme, n attendait rien, et
+        // accusait ensuite l ecran de ne pas ecrire « Krank ½ ». C est une
+        // precondition qui manque, pas un defaut : elle se dit BLOCKED, avec le semis.
+        const halbZu = await evaluateGeduldig(page, () => {
+          const b = document.querySelector('[data-anker="bk-halb"]');
+          return { da: !!b, zu: !!b && b.disabled, title: b ? b.getAttribute("title") || "" : "" };
+        });
+        if (!halbZu.da || halbZu.zu) return { statut: "BLOCKED", lu: { ...lu, halb: halbZu },
+          grund: `la demi-journee n est pas jouable : bk-halb est ferme (« ${halbZu.title} ») ; semis : des Soll-Stunden par jour ou par semaine pour « ${wahl.ma} »` };
         await klick(page, A("bk-halb"));
         await warte(page, () => ({ ok: document.querySelector('[data-anker="bk-halb"]')?.getAttribute("aria-pressed") === "true" }), null, 5);
         await klick(page, A("bk-art-krank"));

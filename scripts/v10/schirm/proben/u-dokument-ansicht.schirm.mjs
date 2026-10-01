@@ -146,6 +146,12 @@ const DOK_DA = () => {
 async function zuLnwB01(page, o) {
   const nav = await zuView(page, o, "ln");
   if (!nav.ok) return { ok: false, grund: `vue « ln » non atteinte : ${nav.grund}` };
+  // 01.10.2026 · Wortlaut 330 : ON ATTEND LE FAIT. Le bandeau des onglets se
+  // monte apres la vue ; chercher l onglet tout de suite rendait « introuvable »
+  // sur un ecran encore vide (28 recettes bloquees le 01.10), alors que la sonde
+  // voisine u-lnw-vorbereitung, qui attend la semaine d abord, le trouvait.
+  const bandeau = await warte(page, () => ({ ok: document.querySelectorAll(".ln-reiter button").length > 0 }), null, 20000);
+  if (!bandeau.ok) return { ok: false, grund: "le bandeau des onglets (.ln-reiter) ne s est pas monte en 20 s" };
   const tab = await evaluateGeduldig(page, () => {
     // L onglet « LNW-Vorbereitung » ne porte AUCUNE ancre (LnManagementView,
     // bandeau .ln-reiter) ; il est le voisin immediat de `ln-volet-postfach`.
