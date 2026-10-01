@@ -35,7 +35,7 @@ import { klickbar } from "../../koordination/logic.js";
 // 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
 // d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
 // dictionnaire, `aktionLabel` compose la phrase et son compte.
-import { dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from "../../../lib/vorschauAblauf.js";
+import { ablaufVorschau, dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from "../../../lib/vorschauAblauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
@@ -96,10 +96,31 @@ function StatusChip({ status, tage }) {
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
-  // 01.10.2026 · S2 : la Vorschau descend ici, ou vivent les deux radars de
-  // l echeance. Elle arrive DEJA CALCULEE de l hote (voir la signature de
-  // VerwaltungBereich) ; `null` = non mesuree, et la section n apparait pas.
-  vorschau = null, onVorschauAktion = null }) {
+  // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
+  // d'ouverture qui appartient à l'hôte. Voir la signature de
+  // `VerwaltungBereich` pour le détail.
+  weeks = null, qualis = null, onVorschauAktion = null }) {
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU SE CALCULE ICI, COMME LES
+  //  DEUX AUTRES RADARS DE CET ÉCRAN.
+  //
+  //  `nichtPlanbar` et `laeuftAbListe` se calculent déjà dans ce composant, à
+  //  partir de `vw` : la Vorschau suit la même route et appelle la MÊME lecture
+  //  pure que le cockpit de la GF (`lib/vorschauAblauf.js`). Ce n'est pas un
+  //  second calcul : c'est la même fonction, appelée là où les sources sont.
+  //
+  //  SANS LE PLAN, PAS DE SECTION. Une Vorschau sans `weeks` ne peut nommer
+  //  aucune vacation : la section n'apparaît pas du tout, plutôt que de
+  //  promettre un calcul qui n'a pas eu lieu (S38). Avec le plan et sans les
+  //  titres, elle paraît et DIT que la source des titres n'a pas été lue.
+  // ------------------------------------------------------------
+  const vorschau = useMemo(() => (Array.isArray(weeks)
+    ? ablaufVorschau({
+      weeks, sd: einstellungen, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
+    })
+    : null),
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, einstellungen]);
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
@@ -2518,19 +2539,23 @@ const VORSCHAU_SCHICHT_FENSTER = 5;
 
 export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "",
   // ------------------------------------------------------------
-  //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU ARRIVE DEJA CALCULEE.
+  //  01.10.2026 · S2 (Wortlaut 274) — LES DEUX SOURCES QUE CET ECRAN N A PAS.
   //
-  //  Cet ecran porte DEJA les pieces (`useVerwaltung` : `maDokumente`,
-  //  `dokumentTypen`) ; ce qu il n a pas, c est le PLAN et les titres, qui
-  //  vivent dans l hote. Il recoit donc le resultat de `ablaufVorschau` plutot
-  //  que ses sources : un second calcul ici en ferait une seconde verite.
+  //  Il porte DEJA les pieces (`useVerwaltung` : `maDokumente`,
+  //  `dokumentTypen`) et le reglage (`einstellungen`), et il calcule DEJA ses
+  //  deux radars lui-meme (`nichtPlanbar`, `laeuftAbListe`). Ce qu il n a pas,
+  //  c est le PLAN (`state:weeks`) et les TITRES (`state:qualis`), qui vivent
+  //  dans l hote. Il les recoit donc, et il appelle la MEME lecture pure que le
+  //  cockpit de la GF : une fonction, deux appelants, jamais deux verites.
   //
-  //  `null` = l hote ne l a pas mesuree, et la section n apparait pas.
+  //  `weeks` absent = la section n apparait pas, parce que sans plan aucune
+  //  vacation ne peut etre nommee et qu une section vide promettrait un calcul
+  //  qui n a pas eu lieu (S38). `qualis` absent = la Vorschau le DIT.
   //  `onVorschauAktion(aktion, dossier)` = le geste d ouverture d ecran, qui
-  //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, parce
-  //  qu un bouton sans effet mesurable est interdit (S38).
+  //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, pour
+  //  la meme raison.
   // ------------------------------------------------------------
-  vorschau = null, onVorschauAktion = null }) {
+  weeks = null, qualis = null, onVorschauAktion = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
@@ -2583,6 +2608,6 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
     default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
-      vorschau={vorschau} onVorschauAktion={onVorschauAktion} />;
+      weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
   }
 }

@@ -284,8 +284,13 @@ describe("④ le tableau du §2 entre dans l'assistant, et nulle part ailleurs",
 //  section : elle est conditionnée, elle passe par `tt()`, et ses boutons
 //  n'existent pas sans leur geste.
 describe("⑤ la section de Verwaltung est conditionnée, traduite, et sans bouton muet", () => {
-  it("la section n'existe que si l'hôte a mesuré la prévision", () => {
-    expect(VERWALTUNG_SCHIRM).toContain("vorschau = null, onVorschauAktion = null }) {");
+  it("la section n'existe que si l'hôte a passé le plan", () => {
+    expect(VERWALTUNG_SCHIRM).toContain("weeks = null, qualis = null, onVorschauAktion = null }) {");
+    // Il appelle la MÊME lecture pure que le cockpit, et il ne juge aucune
+    // validité lui-même.
+    expect(VERWALTUNG_SCHIRM).toContain("ablaufVorschau({");
+    expect(VERWALTUNG_SCHIRM).toContain("Array.isArray(weeks)");
+    expect(VERWALTUNG_SCHIRM, "il rejuge une validité").not.toContain("qualifikationFuer(");
     expect(VERWALTUNG_SCHIRM).toContain("{vorschau ? (");
     expect(VERWALTUNG_SCHIRM).toContain("data-anker=\"vorschau.verwaltung\"");
     expect(VERWALTUNG_SCHIRM).toContain("vorschau.verwaltung.ungelesen");
