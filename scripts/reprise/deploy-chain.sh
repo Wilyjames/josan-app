@@ -7,7 +7,7 @@ SHA="$1"
 REPO=/c/Users/wilfr/josan-app
 WT=/c/Users/wilfr/AppData/Local/Temp/josan-deploy-wt
 WTW='C:\Users\wilfr\AppData\Local\Temp\josan-deploy-wt'
-LOG=/c/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/01c956d1-0088-4f08-af1f-26fe8de825a9/scratchpad/deploy
+LOG=/c/Users/wilfr/AppData/Local/Temp/josan-deploy-log   # 01.10 : journal hors de toute session (chaine.txt, vitest.txt, build1.txt, deploy.txt)
 mkdir -p "$LOG"
 echo "[$(date +%H:%M:%S)] sha=$SHA" > "$LOG/chaine.txt"
 

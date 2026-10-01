@@ -23,7 +23,13 @@ Règles de tous les agents (missions dans `missions/`) : Opus 5 (`model: 'claude
 | S2 | `mission-s2-vorschau-ablauf.md` | aucune | aucun | JAMAIS LANCÉ. Vorschau : pièce à échéance → vacations affectées, Bedarfsprognose (concept concret v1 §2, entreprise vivante §8). |
 | S3 | `mission-s3-kette-abwesenheit.md` | aucune | aucun | JAMAIS LANCÉ. Handlungskette « Ersatz vorbereiten » (concret v1 §6, entreprise vivante §10). |
 | S4 | `mission-s4-kompass-nicht-erhalten.md` | aucune | aucun | JAMAIS LANCÉ. Kompass par rôle et « Nicht erhalten » depuis la Mappe (concret v1 §5, entreprise vivante §9). |
-| S5 à S8 | à écrire | | | Audit-Probe et Nachweis-Paket (concret v1 §7, DB R13/R16, après K0) ; leçons / Erfahrungsgedächtnis (§4) ; « Machbarkeit prüfen » (§1, fonction pure `machbarkeit`, écran dans la fiche du projet) ; Faktenraum de l'assistant (§3, questions → fonctions pures, formulation déterministe en six langues). |
+| S5 | `mission-s5-audit-probe-nachweis-paket.md` | aucune | aucun | ÉCRIT (01.10, 04h30), jamais lancé. Audit-Probe et Nachweis-Paket (concret v1 §7, entreprise vivante §7 et §12, DB R13/R16), sur K0. |
+| S6 | `mission-s6-erfahrungsgedaechtnis.md` | aucune | aucun | ÉCRIT, jamais lancé. Leçons et statistiques avec périmètre (concret v1 §4, entreprise vivante §11). |
+| S7 | `mission-s7-machbarkeit-pruefen.md` | aucune | aucun | ÉCRIT, jamais lancé. « Machbarkeit prüfen » pur, options A/B/C, variante tracée (concret v1 §1, entreprise vivante §8). |
+| S8 | `mission-s8-faktenraum-assistent.md` | aucune | aucun | ÉCRIT, jamais lancé. Faktenraum et formulation déterministe en six langues, sans modèle (concret v1 §3, entreprise vivante §11). |
+| L3, I1, I2 (reprise) | `mission-l3-reprise.md`, `mission-i1-reprise.md`, `mission-i2-reprise.md` | leurs branches | leurs WIP | Missions de REPRISE écrites : reset sur la branche, lecture du WIP, fusion de v2-socle d'abord, puis la mission d'origine. |
+
+**Script prêt** : `workflows/workflow-reprise-01-10.js` (six vagues de deux agents : A = L3 reprise + L4 ; B = I1 + I2 reprise ; C = S1 + S2 ; D = S3 + S4 ; E = S5 + S6 ; F = S7 + S8). Le lancer d'une traite est possible mais chaque vague mérite une fusion et une chaîne avant la suivante : lancer vague par vague (copier le script et garder une seule `phase`) si l'on veut déployer entre deux.
 | L5 | à écrire | | | Mode client protégé dans `MaDokument` (le client signe sur l'appareil du Sakra), après M1 vérifié sur staging. |
 
 ## Ordre de lancement recommandé (deux à la fois)
