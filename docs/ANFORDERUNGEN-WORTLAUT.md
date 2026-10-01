@@ -6527,3 +6527,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    staging porte le monde de campagne VT2609, la production les vraies
    données), et un déversement de l'un vers l'autre est un ordre nommé à part,
    jamais une conséquence de celui-ci.]
+
+« s il ya des question ouverte quelqu en soit la fenetre...tranche tout selon tes vorschlag....le travail ne doit plus s aretter parcequ on attend une decision venant de moi...les powershel t dois les faire toi meme..et je m abscente » (01.10.2026, 12h58 à l'horloge de la machine, Wilfrid, CEO, avant de s'absenter, après la pose de la chaîne push et de son horloge dans les deux mondes)
+
+[→ (301) TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON
+   LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE
+   WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1.
+   Trois choses. ① Les décisions : la fenêtre 1 tranche, écrit chacune avec
+   sa raison et son prix de retour dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`
+   (section « Les questions ouvertes du 01.10, tranchées sur l'absence de
+   Wilfrid »), et les fenêtres exécutent sans attendre ; ce qui est tranché
+   ainsi se renverse d'un mot à son retour. ② Les mondes : les commandes
+   PowerShell sur le staging et la production (migrations, réglages de
+   l'horloge push, lectures du schéma) deviennent la main de la fenêtre 1,
+   avec les mêmes règles que pour sa main : staging avant production, chaque
+   pose relue par le catalogue, un fichier et jamais un SQL écrit à la volée,
+   et aucune écriture de DONNÉES de production ; une écriture sur le monde de
+   campagne du staging nécessaire à une mesure est permise par cet ordre et
+   nommée dans son rapport. Si la garde de la session de la fenêtre 1 refuse
+   une de ces commandes, elle le dit et la commande attend le retour de
+   Wilfrid ou le second ordinateur, sans passer par une autre main. ③ Rien
+   n'attend : une mission qui bute sur une décision prend celle de la section
+   citée et continue.]
