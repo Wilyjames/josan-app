@@ -13608,4 +13608,48 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kmo-daten{grid-template-columns:minmax(0,1fr)}
 }
 /* ---- fin ANKER-L5-KUNDENMODUS ---- */
+
+/* == REDESIGN-311 · SCHICHT-DETAIL (fenêtre 6, 01.10.2026) ==
+   Wortlaut 311 : « tout ce qui a ete programmer depui lundi est tellement
+   moche en design ... tout ca doit etre redesigner d urgence ». L'étalon est
+   l'en-tête allégé du Kasten (« c top ») : une décision par ligne, des cartes
+   calmes, une colonne et 44 px au téléphone. La charte du panneau (banc p1 :
+   fond opaque, en-tête collant qui hérite et déborde, échelle du titre, zones
+   sûres, rayon des portes) n'est PAS réécrite ici : ce bloc ne touche qu'à la
+   grille, aux cartes, aux états vides et aux saisies. Aucune ancre ne bouge. */
+.modal-weit:has(.sd){max-width:min(1180px,96vw);width:min(1180px,96vw)}
+.sd{gap:var(--sp-4)}
+.sd-kopf{align-items:center}
+/* Les deux portes montent dans l'en-tête, à droite du titre. */
+.sd-phasec{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-left:auto}
+.sd-phasec .sd-mehr{min-height:40px;font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.sd-phasec .sd-hinweis{flex:1 1 100%}
+/* Les sections deviennent des cartes, rangées en deux colonnes au bureau. */
+.sd-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);align-items:start}
+.sd-raster>.sd-sek{border:1px solid var(--linie-weich);border-radius:16px;
+  padding:var(--sp-3) var(--sp-4) var(--sp-4);background:var(--flaeche-hoch);box-shadow:var(--sh-1);gap:var(--sp-2)}
+.sd-raster>.sd-nachweis{grid-column:1 / -1;order:10}
+.sd-raster .sd-sek-h{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-zahl);
+  letter-spacing:.06em;color:var(--tx-body);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.sd-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;
+  background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);letter-spacing:0}
+/* L'état vide : une ligne discrète, plus une boîte en pointillés de trois lignes. */
+.sd-raster .sd-leer{border:none;background:transparent;padding:var(--sp-1) 0;text-align:left;color:var(--tx-muted);font-size:var(--t-klein)}
+.sd-raster .hint{background:transparent;padding:0;font-size:var(--t-klein);color:var(--tx-muted)}
+/* La saisie : une ligne compacte, le bouton à droite ; désactivé, il reste net. */
+.sd-raster .sd-neu{padding-top:var(--sp-2);border-top:1px dashed var(--linie-weich);margin-top:var(--sp-1)}
+.sd-raster .sd-neu .inp{min-height:var(--tap)}
+.sd-raster .sd-neu .btn-prim{min-height:var(--tap);padding:0 18px;border-radius:var(--r-knopf)}
+.sd-raster .sd-neu .btn-prim:disabled{background:var(--flaeche-tief);color:var(--tx-muted);border:1px solid var(--linie-weich);box-shadow:none;opacity:1}
+@media (max-width:1100px){.sd-raster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .modal-weit:has(.sd){width:100%;max-width:100%}
+  .sd-kopf-t{flex:1 1 0;order:1}
+  .sd-kopf .sd-x{order:2}
+  .sd-phasec{order:3;flex:1 1 100%;flex-wrap:nowrap;margin-left:0}
+  .sd-phasec .sd-mehr{flex:1 1 0;min-width:0;min-height:var(--tap);padding:0 var(--sp-2)}
+  .sd-raster>.sd-sek{border-radius:14px;padding:var(--sp-3)}
+  .sd-raster .sd-neu{flex-direction:column;align-items:stretch}
+  .sd-raster .sd-neu .btn-prim{width:100%}
+}
 `;
