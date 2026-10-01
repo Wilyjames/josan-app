@@ -13458,11 +13458,18 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // change pas de valeur parce qu'un affichage etait faux).
     Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n);const pnr=(ma&&(ma.personalnr||ma.id))||n;
-      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum=0;
+      const stkl=esc((ma&&ma.steuerklasse)||"");let hSum;
       // n°195 : le DATEV part au Lohnbuero. Sa colonne « Stunden » additionnait
       // le PLAN pendant que sa colonne « Betrag » venait du REEL — deux
       // colonnes de la MEME ligne qui ne se recoupaient plus.
-      v.rows.forEach(r=>{hSum+=r.L.net;});
+      //
+      // 01.10.2026 · I1 (update 10) — ET ELLE N'ADDITIONNE PLUS RIEN. Cette
+      // boucle refaisait `A.netMin += L.netMin`, que l'agrégateur a déjà fait
+      // ligne par ligne (`logic.js` l. 314) : la dernière addition d'argent
+      // que ce fichier tenait pour lui seul. Deux sommes des mêmes minutes
+      // peuvent s'écarter dès que l'une des deux change de filtre — et c'est
+      // le fichier du Lohnbüro qui aurait arbitré. `v.net` EST cette somme.
+      hSum=v.net;
       // n°230 : ce fichier ne recompose plus ses propres lignes de Zuschlag. Il
       // ecrit CELLES de l ecran (`v.zuschlaege`, deja arrondies au centime) —
       // sinon la somme de ses lignes ne redonne pas le Brutto de la colonne
