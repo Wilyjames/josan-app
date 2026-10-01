@@ -1167,7 +1167,7 @@ if (dcPaketGemountet) schirme.push({
   profile: ["master", "chefin", "teamleiter", "lnb", "verwaltung"],
   tueren: [{
     weg: "DATEN > Datencenter > « Nachweis-Paket »",
-    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket"],
+    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket-tor"],
   }],
   anker: [...DC_PAKET_ANKER],
   ankerGabarit: [],

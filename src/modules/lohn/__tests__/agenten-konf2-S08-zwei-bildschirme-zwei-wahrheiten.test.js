@@ -120,7 +120,7 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
     // La cellule Grundlohn du détail : euros, PUIS d'où vient le taux.
     const zelle = APP.match(/\{r\.L\.rate\?euro\(r\.L\.grund\):tt\("kein Satz"\)\}[\s\S]{0,700}?<\/td>/);
     expect(zelle, "cellule Grundlohn de tr.lm-det introuvable dans LohnMonatView").toBeTruthy();
-    expect(zelle[0]).toContain("satzHerkunft(sd,id,r.funktion)");
+    expect(zelle[0]).toContain("satzHerkunft(sd,id,r.funktion,r.date)");
     expect(zelle[0]).toContain('tt("geerbt")');
     expect(zelle[0]).toContain('tt("fest")');
     expect(zelle[0]).toContain('h.zusatzQuelle==="eigen"?"eigen":"Ausgangswert"');

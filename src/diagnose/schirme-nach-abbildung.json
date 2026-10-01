@@ -2920,7 +2920,7 @@
      "sicht": "datencenter",
      "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
      "anker": [
-      "datencenter.nachweis-paket"
+      "datencenter.nachweis-paket-tor"
      ]
     }
    ],

@@ -40,6 +40,7 @@ import {
   NK_MASSNAHME_ART, nkStatus, nkSichtbarFuer,
 } from "../../../lib/audit/nichtkonformitaeten.js";
 import { NK_BEREICH } from "../rechte.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 
 /** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
  *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
@@ -441,7 +442,8 @@ function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSe
         <button type="button" className="nk-btn" onClick={onAbbrechen} disabled={busy}
           data-anker="nk.panel.abbrechen">{tt("Abbrechen")}</button>
         <button type="button" className="nk-btn nk-btn-stark" onClick={onSenden}
-          disabled={busy || !kannSenden} data-anker="nk.panel.senden">{tt(senden)}</button>
+          disabled={busy || !kannSenden} title={!kannSenden ? tt("Bitte zuerst die Pflichtfelder ausfüllen.") : ""}
+          data-anker="nk.panel.senden">{tt(senden)}</button>
       </div>
     </div>
   );
@@ -548,7 +550,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           </datalist>
         </Feld>
         <Feld label="Frist" anker="nk.panel.frist">
-          <input className="nk-inp" type="date" value={frist} onChange={(e) => setFrist(e.target.value)} />
+          <DatumFeld className="nk-inp" value={frist} onChange={(e) => setFrist(e.target.value)} />
         </Feld>
       </PanelRahmen>
     );

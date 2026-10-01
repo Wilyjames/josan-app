@@ -14149,6 +14149,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    inchangee sur les trois. */
 @media screen and (max-width:620px){
  input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
+ /* Une case qui porte DEJA son plancher de pouce le garde : cette regle
+    generale vient apres elle dans la feuille et la ramenait a 24 px. */
+ /* Wortlaut 307 : tout ce qui est modifie tient au telephone, la loi du pouce comprise. */
+ input.uke-chk{min-width:var(--tap);min-height:var(--tap)}
 }
 /* ---- fin LE PLANCHER DU DOIGT ---- */
 
@@ -14740,5 +14744,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .ja-gesten>.ja-btn{flex:1 1 100%}
  .ja-frage{max-width:100%}
 }
+.ja-start{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ja-beispiele{padding-bottom:var(--sp-1)}
+/* L6 : la bande de la Mappe hors ligne et sa ligne de Schicht (classes posees par le composant, definies ici). */
+.sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
 `;

@@ -10,7 +10,7 @@ import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
   nurMeineKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
 
-const QUELLEN_QK = ["datencenter", "quellen"];
+export const QUELLEN_QK = ["datencenter", "quellen"];
 
 /** Clés KV dont dépend le centre — une écriture sur l'une d'elles (ici OU
  *  chez un collègue, via le temps réel) doit rafraîchir la liste. */

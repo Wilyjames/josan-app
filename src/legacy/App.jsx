@@ -333,7 +333,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // et les deux portes du dossier.
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
-// 01.10.2026 · clause 305 (mission MENU-305) — les producteurs des sources du
+// 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
@@ -1374,9 +1374,11 @@ export default function App({account,onSignOut}={}){
     // plan calculaient sur la valeur par défaut (sans majoration) pendant que
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
-    setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
-    // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le demarrage.
-    konditionenAnwenden(await sGet(LOHN_KONDITIONEN_KEY,[]));
+    // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le
+    // demarrage. Les deux clefs de paie partent ENSEMBLE : un seul aller-retour, pas deux.
+    const[lohnKonfig,lohnKonditionen]=await Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]);
+    setAusfallBezahltZuschlaege(lohnKonfig?.ausfallBezahltZuschlaege);
+    konditionenAnwenden(lohnKonditionen);
     // 13.09.2026 — `normUi` INTERPOSE ICI DETRUISAIT LE STANDARD DE LA MAISON.
     // Il reconstruit un objet de CINQ champs (theme, lang, fs, fsProzent,
     // schrift) et laisse tomber `standard` ; `hausStandard` cherchait ensuite

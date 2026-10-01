@@ -203,7 +203,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // tant qu'il n'était pas annoncé ici.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
       "quatre ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm, et rentab (décision du 17.09)")
-      .toEqual(["dokumentation", "abweichungen", "stamm", "rentab"]);
+      .toEqual(["dokumentation", "abweichungen", "assistent", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

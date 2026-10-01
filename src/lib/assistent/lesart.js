@@ -148,7 +148,9 @@ export function sprechtext(f, sprache = "de", t = (x) => x) {
 // ------------------------------------------------------------
 //  LE POSTE DE L'ASSISTANT (concept version 4, section 6).
 // ------------------------------------------------------------
-/** Son métier auprès de chaque profil. La clé vide est le Mitarbeiter. */
+/** Son métier auprès de chaque profil (Wortlaut 321 : « Qu il puisse aider
+ *  non seulement le einsatzleiter mais tout les autres profil »). La clé vide
+ *  est le Mitarbeiter. */
 export const BERUF = Object.freeze({
   "": "Dein Assistent für deine Schicht",
   einsatzleiter: "Dein Assistent für die Disposition",

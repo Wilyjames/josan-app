@@ -474,7 +474,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
           toast={toast} />}
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
-      <DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} />
+      <div data-anker="datencenter.nachweis-paket-tor"><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
       {protokoll.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🗑</span>
