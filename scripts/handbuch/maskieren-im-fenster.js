@@ -50,14 +50,40 @@ window.__maskieren = () => {
     const r = ersetze(k.nodeValue);
     if (r !== k.nodeValue) { k.nodeValue = r; n++; }
   }
+  // 01.10.2026 . REACT RESTAURE LA VALEUR D UN CHAMP, et c est pourquoi le
+  // remplacement seul ne suffit pas ici. Ecrire `i.value` marche jusqu au
+  // prochain rendu : si le cliche est pris apres, le nom est REVENU, et le
+  // masque aura compte un remplacement qu il n a plus. Un masque qui se croit
+  // pose est pire qu un masque absent, parce que personne ne verifie ensuite.
+  //
+  // Le champ est donc AUSSI rendu transparent. La transparence, elle, ne vient
+  // pas de l etat de React : elle tient jusqu a la photo. Les deux ensemble,
+  // parce que le remplacement protege si le champ reste tel quel et que la
+  // transparence protege s il est reecrit. (Constat de la fenetre 6.)
   document.querySelectorAll("input,textarea").forEach((i) => {
     const r = ersetze(i.value);
-    if (r !== i.value) { i.value = r; n++; }
+    if (r !== i.value) {
+      i.value = r;
+      i.style.setProperty("color", "transparent", "important");
+      i.style.setProperty("text-shadow", "none", "important");
+      n++;
+    }
   });
-  document.querySelectorAll("select").forEach((sel) => [...sel.options].forEach((o) => {
-    const r = ersetze(o.text);
-    if (r !== o.text) { o.text = r; n++; }
-  }));
+  // Le MEME defaut vit ici : `o.text` est aussi restaurable par React, et
+  // l option CHOISIE s affiche dans le selecteur ferme. Meme remede, et il
+  // porte sur le selecteur entier : une option masquee dans une liste fermee
+  // ne se voit pas, mais celle qui est choisie, si.
+  document.querySelectorAll("select").forEach((sel) => {
+    let touche = false;
+    [...sel.options].forEach((o) => {
+      const r = ersetze(o.text);
+      if (r !== o.text) { o.text = r; touche = true; n++; }
+    });
+    if (touche) {
+      sel.style.setProperty("color", "transparent", "important");
+      sel.style.setProperty("text-shadow", "none", "important");
+    }
+  });
   const norm = (s) => (s || "").toLowerCase().replace(/\s+/g, " ").trim();
   for (const t of document.querySelectorAll("table")) {
     const ths = [...t.querySelectorAll("thead th, tr:first-child th")];
