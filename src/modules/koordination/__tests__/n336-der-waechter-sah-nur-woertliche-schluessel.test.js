@@ -166,7 +166,14 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
     const etiketten = digestEtiketten();
     // 30.09.2026 · E4 (update 16) : la vingtième ligne, « Stunden vom
     // Lohn-Manager abgerechnet — noch nicht angesehen ».
-    expect(etiketten.length, "le digest a perdu des lignes").toBe(20);
+    // 01.10.2026 · concept LN digital §3.2, §3.5 et §9 : la vingt et unième,
+    // « Korrektur am Leistungsnachweis angefordert ». Le digest « indique les
+    // changements utiles : nouveau retour, échéance dépassée, CORRECTION
+    // DEMANDÉE » (§9) — cette ligne n'est donc pas un ajout d'occasion, elle
+    // est nommée par le concept. Le compte reste exact, il change de valeur.
+    expect(etiketten.length, "le digest a perdu des lignes").toBe(21);
+    expect(etiketten, "la ligne de la demande de correction manque")
+      .toContain("Korrektur am Leistungsnachweis angefordert");
     // Les cinq lignes que l'ecran du 22.08 a rendues en allemand. Trois
     // d'entre elles sont devenues des FAITS de la file unique (D4) : leur
     // phrase a perdu son compte entre parentheses, parce que le nombre voyage

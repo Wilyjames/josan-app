@@ -506,7 +506,7 @@ const _ablageRoh = {
     if (zurueck) {
       dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
         freigabeVon: zurueck.freigabe.von, freigabeAm: zurueck.freigabe.am,
-        grund: "Der Entwurf wurde nach der Freigabe geändert",
+        grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
       });
     }
     return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
@@ -634,7 +634,7 @@ const _ablageRoh = {
     if (zurueck) {
       dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
         wer: person, freigabeVon: zurueck.freigabe.von, freigabeAm: zurueck.freigabe.am,
-        grund: "Der Entwurf wurde nach der Freigabe geändert",
+        grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
       });
     }
     return {

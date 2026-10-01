@@ -120,7 +120,7 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  vert.
 // ============================================================
 const DIM_LABEL = {
-  inhalt: "Inhalt", unterschriften: "Unterschriften", umlauf: "Umlauf",
+  inhalt: "Inhalt des Dokuments", unterschriften: "Unterschriften", umlauf: "Umlauf",
   rueckgabe: "Rückgabe", kontrolle: "Kontrolle durch den Manager",
 };
 const DIM_FARBE = {
@@ -424,7 +424,7 @@ export default function DokumentAnsicht({
     const ja = await frage({
       titel: tt("Zur Unterschrift freigeben"),
       text: tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier."),
-      okLabel: tt("Freigeben"),
+      okLabel: tt("Jetzt freigeben"),
     });
     if (!ja) return;
     const r = onFreigeben && await onFreigeben(d.id, { einsaetze, empfaenger, profile });

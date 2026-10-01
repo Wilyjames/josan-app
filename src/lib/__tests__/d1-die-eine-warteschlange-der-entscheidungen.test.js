@@ -101,6 +101,13 @@ function weltAC23(zusatz = {}) {
     // rendrait « nicht gemessen » et le banc du tri le dirait aussitôt. Une
     // liste vide EST une réponse : personne n'a décompté d'heures.
     lohnAbrechnungUngesehen: [],
+    // 01.10.2026 · concept LN digital §3.2 et §3.5 — LA DIX-SEPTIÈME SOURCE, et
+    // ce banc l'a réclamée tout seul : le monde « entièrement mesuré » n'était
+    // plus entier, et l'entrée de la demande de correction sortait « nicht
+    // gemessen ». C'est exactement la garde qui a été posée là, et elle a
+    // fonctionné — une liste VIDE est une réponse (personne n'a demandé de
+    // correction), une source absente ne l'est pas.
+    lnKorrekturAngefordert: [],
     akten: [],
     ...zusatz,
   };
@@ -241,9 +248,13 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend SEIZE « nicht gemessen », et aucun fait", () => {
+  // 01.10.2026 — DIX-SEPT, et le nombre est celui des règles, pas un second
+  // compte : une règle ajoutée sans source ferait une entrée muette de plus, et
+  // c'est précisément ce que ce banc doit continuer d'exiger.
+  it("un monde vide rend DIX-SEPT « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(16);
+    expect(f.length).toBe(ENTSCHEIDUNG_REGELN.length);
+    expect(f.length).toBe(17);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);
