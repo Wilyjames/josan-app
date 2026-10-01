@@ -217,6 +217,11 @@ export const PHASEC_SCHIRME_ANKER = [
       geste("kontrolle.tag-waehlen", "choisir ou retirer un jour", false),
       geste("kontrolle.vorbereiten", "préparer le document"),
       geste("kontrolle.herunterladen", "descendre le document préparé"),
+      // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe, pour les profils du
+      // domaine « qm_freigabe » (Teamleiter, Geschäftsführung, Administrator).
+      zone("kontrolle.freigabe", "les gestes de la QM-Freigabe, pour les profils qui la donnent"),
+      geste("kontrolle.freigeben", "libérer la version du modèle"),
+      geste("kontrolle.freigabe-zurueckziehen", "retirer la libération, avec son motif"),
     ],
     rezept: [
       "Depuis akte.kontrolle-vorbereiten : kontrolle.konflikt nomme les quatre versions du gabarit et dit laquelle fait foi.",
@@ -226,6 +231,8 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire kontrolle.manko : un manque obligatoire porte la pastille « Pflicht » ; tant qu'il reste, le document ne sort pas.",
       "Sans droit d'écriture : kontrolle.aktionen n'a aucun geste et la phrase qui le remplace dit le droit manquant.",
       "À 375 px : une colonne, chaque jour de kontrolle.tage fait au moins 44 px, aucun défilement horizontal.",
+      "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontrolle.konflikt dit le jour et la main, et kontrolle.manko n'a plus « QM-Freigabe der Vorlage ».",
+      "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun geste.",
     ],
   },
   {

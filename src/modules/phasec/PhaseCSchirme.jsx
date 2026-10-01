@@ -23,7 +23,7 @@ import { useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRollen } from "../../lib/roles.js";
 import { sGet, schreibFehlerText } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../lib/akte.js";
@@ -38,7 +38,9 @@ import { checklisteAbgleich, checklisteAnrWahl, checklisteEntwurf, gruppenKaeste
 // Clause 236 — la Baustellenkontrolle : son modèle, et la période du chantier
 // par la porte de L1. `lnwPerioden` est la SEULE règle de l'Einsatzzeitraum :
 // la recalculer ici ferait dater deux documents différemment le même chantier.
-import { KONTROLLE_VORLAGE_ID } from "../../lib/kontrolle.js";
+import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION } from "../../lib/kontrolle.js";
+// Wortlaut 270 ④ — la QM-Freigabe du modèle : son magasin et sa porte.
+import { qmFreigabeRepository, QM_FREIGABEN_QK, freigabeVon } from "../projekte/qmFreigabe.js";
 import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
@@ -125,6 +127,18 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const aktenRegister = useMemo(
     () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, diensteQ.data)),
     [aktenQ.data, diensteQ.data]);
+
+  // 30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE DU MODÈLE DE KONTROLLE, lue
+  // à son magasin. `kontrolleVorbereiten` la recevait toujours `null` : aucune
+  // Kontrolle ne pouvait partir ni se signer dans l'app. PAS ENCORE LUE n'est
+  // pas « offen » (n°450) : l'écran attend la lecture avant de préparer, sans
+  // quoi un bogen tiré dans la première seconde porterait un manque qui n'est
+  // plus vrai. Une lecture qui échoue compte comme lue, et « offen » est alors
+  // le parti prudent : rien ne part officiellement sur une libération qu'on
+  // n'a pas pu voir.
+  const qmQ = useQuery({ queryKey: QM_FREIGABEN_QK, queryFn: () => qmFreigabeRepository.liste(), enabled: !!schirm });
+  const kontrollFreigabe = useMemo(() => freigabeVon(qmQ.data, KONTROLLE_VORLAGE_ID), [qmQ.data]);
+  const freigabeGelesen = qmQ.data !== undefined || qmQ.isError;
 
   const gruppe = useMemo(
     () => (ziel && ziel.baustelleKey ? gruppeAusBaustelleKey(weeks, ziel.baustelleKey) : null),
@@ -633,6 +647,30 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       },
     };
   };
+
+  // ------------------------------------------------------------
+  //  30.09.2026 · Wortlaut 270 ④ — LIBÉRER LE MODÈLE, ET RETIRER LA
+  //  LIBÉRATION. Le droit se lit dans la matrice, sous son domaine
+  //  (« qm_freigabe » : Teamleiter, Geschäftsführung, Administrator), et la
+  //  porte le juge encore derrière l'écran. La main qui libère est nommée en
+  //  entier, comme celle qui signe : un prénom seul ne nomme personne.
+  // ------------------------------------------------------------
+  const kannFreigeben = darfSchreiben("qm_freigabe", drole, schreibRechte);
+  const freigabeGeste = async (tat) => {
+    try {
+      const r = await tat();
+      qc.invalidateQueries({ queryKey: QM_FREIGABEN_QK });
+      return r;
+    } catch (e) {
+      return { refus: { text: schreibFehlerText(e) } };
+    }
+  };
+  const freigebenGeste = () => freigabeGeste(() => qmFreigabeRepository.freigabeErteilen({
+    vorlage: KONTROLLE_VORLAGE_ID, version: KONTROLLE_INTERNE_VERSION, von: unterzeichner.name, drole,
+  }));
+  const freigabeZurueckziehenGeste = (grund) => freigabeGeste(() => qmFreigabeRepository.freigabeZurueckziehen({
+    vorlage: KONTROLLE_VORLAGE_ID, grund, von: unterzeichner.name, drole,
+  }));
   if (!schirm) return null;
 
   // Un panneau qui ne sait pas de quoi il parle LE DIT — il ne se ferme pas
@@ -838,6 +876,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
            planifiée signent ici leur zone. */
         unterschriftPruefen={kontrollUnterschrift.unterschriftPruefen}
         onUnterschreiben={kontrollUnterschrift.onUnterschreiben}
+        /* Wortlaut 270 ④ : la QM-Freigabe, lue et donnée ici. */
+        freigabe={kontrollFreigabe} freigabeGelesen={freigabeGelesen}
+        darfFreigeben={kannFreigeben} freigabeRollen={schreibRollen("qm_freigabe", schreibRechte)}
+        onFreigeben={kannFreigeben ? freigebenGeste : undefined}
+        onFreigabeZurueckziehen={kannFreigeben ? freigabeZurueckziehenGeste : undefined}
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}

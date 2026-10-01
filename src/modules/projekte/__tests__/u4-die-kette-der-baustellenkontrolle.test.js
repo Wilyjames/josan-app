@@ -583,7 +583,9 @@ describe("U4 écran ③ · cinq langues, et aucun geste mort", () => {
     // Et le refus est JUGÉ avant le clic : un bouton qui ouvre une question
     // dont la réponse est « non » fait perdre un geste (mesure du 24.09).
     expect(JSX).toMatch(/if \(vorbereitung\.refus\) \{ setRefusText/);
-    expect(JSX).toMatch(/disabled=\{laeuft \|\| !!vorbereitung\.refus\}/);
+    // 30.09.2026 · Wortlaut 270 ④ : le bouton attend aussi la LECTURE de la
+    // QM-Freigabe (une feuille tirée avant porterait un manque peut-être faux).
+    expect(JSX).toMatch(/disabled=\{laeuft \|\| !!vorbereitung\.refus \|\| !freigabeGelesen\}/);
     // Les deux portées sont offertes, et le téléchargement n'apparaît que
     // lorsqu'il y a un document : un geste impossible n'est pas grisé, il
     // n'est pas là.

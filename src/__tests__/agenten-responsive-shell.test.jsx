@@ -197,7 +197,9 @@ describe("modales, boîte frage() et toasts", () => {
     // rendue par FrageHost ; sans !important son style en ligne (92vw) gagne.
     expect(m560).toMatch(/\.modal-bg\[role=dialog\]>\.modal/);
     const bst = fs.readFileSync(path.join(SRC, "components", "Bestaetigen.jsx"), "utf8");
-    expect(bst).toMatch(/className="modal-bg" role="dialog"/);
+    // 30.09.2026 : + `frage-bg`, la question au-dessus des voiles de contenu ;
+    // l'enveloppe reste `.modal-bg[role=dialog]`, que la règle ci-dessus vise.
+    expect(bst).toMatch(/className="modal-bg frage-bg" role="dialog"/);
     expect(fs.readFileSync(path.join(SRC, "components", "FrageHost.jsx"), "utf8"))
       .toMatch(/<Bestaetigen/);
   });
