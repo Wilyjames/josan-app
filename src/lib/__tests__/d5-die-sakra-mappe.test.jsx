@@ -288,9 +288,15 @@ describe("D5 — la feuille construite : le bloc de la Mappe, à 375 et 1280 px"
       const m = messen("hell", breite, el(["sm"]));
       expect(R.wert(m, "flex-direction"), String(breite)).toBe("column");
     }
-    // Sur ordinateur, il se borne à la mesure de lecture au lieu de s'étaler.
+    // Clause 311 (01.10.2026, REDESIGN-311 · SAKRA-MAPPE) : au bureau la Mappe
+    // ne tient plus dans une colonne de lecture de 575 px au milieu de
+    // l'écran ; elle prend la largeur d'un écran de travail et ses sections
+    // passent en deux colonnes de cartes. Au téléphone, une colonne, comme
+    // avant, et la mesure de lecture tient toujours sous 1 000 px.
     const gross = messen("hell", 1280, el(["sm"]));
-    expect(R.wert(gross, "max-width")).toBe(R.jeton("--lese"));
+    expect(R.wert(gross, "max-width")).toBe("min(1080px,100%)");
+    expect(R.wert(messen("hell", 1280, el(["sm"]), el(["sm-raster"])), "columns")).toBe("2");
+    expect(R.wert(messen("hell", 375, el(["sm"]), el(["sm-raster"])), "columns")).not.toBe("2");
   });
 
   it("SOUS 430 px : les faits passent sur une colonne, la propriété aussi", () => {

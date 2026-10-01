@@ -14209,4 +14209,37 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kge-aktionen .btn-prim{width:100%}
 }
 /* ---- fin REDESIGN-311 · KONDITIONEN ---- */
+
+/* == REDESIGN-311 · SAKRA-MAPPE (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/sakra/) : a
+   1440 px la Mappe tenait dans une colonne de 575 px au milieu de l ecran,
+   ses neuf sections empilees sans separation dans une seule carte, cinq
+   boites en pointilles de suite pour dire « nicht gemessen », une boite
+   dans la boite pour l en-tete de la vacation (§5, le Kompass du
+   Mitarbeiter), deux boutons de 38 px et le bouton du chat a 541 px. Ici :
+   au bureau la Mappe prend la largeur d un ecran de travail et ses
+   sections deviennent des cartes calmes en deux colonnes ; au telephone
+   une colonne, comme avant. Les sections muettes restent a leur place et
+   disent leur mot, mais sans fond. Aucune ancre ne bouge. */
+.sm-raster{display:block}
+.sm-raster>.sm-abs,.sm-raster>.sm-stumm{break-inside:avoid;margin:0 0 var(--sp-3)}
+.sm-raster>.sm-abs{padding:var(--sp-3);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.sm-raster>.sm-stumm{padding:var(--sp-2) var(--sp-3);background:transparent;border:1px dashed var(--linie)}
+.sm-raster>:last-child{margin-bottom:0}
+.sm-kopfpunkte .sm-stumm{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:none;background:transparent}
+.sm-kopfpunkte .sm-stumm-punkt{padding:0;border-radius:0;background:transparent;color:var(--tx-body);font-size:var(--t-klein)}
+.sm-kopfpunkte .sm-stumm-t{color:var(--st-warn)}
+.sm-stumm-zeile .sm-stumm-punkt{display:inline-block;white-space:nowrap}
+.sm-akt>button{min-height:var(--tap);justify-content:center}
+.sm-akt>.btn-prim{width:auto;padding:0 var(--sp-5)}
+.sm-s-zeit{padding:2px 10px;border-radius:var(--r-voll);background:var(--akzent-weich)}
+@media (min-width:1000px){
+ .sm{max-width:min(1080px,100%)}
+ .sm-raster{columns:2;column-gap:var(--sp-3)}
+ .sm-fakten{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:var(--sp-2) var(--sp-4)}
+}
+@media (max-width:430px){
+ .sm-akt>.btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · SAKRA-MAPPE ---- */
 `;

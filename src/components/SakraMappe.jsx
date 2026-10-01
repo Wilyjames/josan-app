@@ -178,6 +178,9 @@ export default function SakraMappe({
               <dt>{tt("A-Nr.")}</dt><dd data-anker="sakra-mappe-anr"><Wert v={e.anr} /></dd>
             </dl>
 
+            {/* Clause 311 : les neuf sections forment une grille de cartes (deux
+                colonnes au bureau, une au téléphone) au lieu d'une pile. */}
+            <div className="sm-raster">
             {/* ② LES CONTACTS */}
             {s.kontakte.gemessen
               ? <Abschnitt anker="sakra-mappe-kontakte" titel="Kontakte">
@@ -400,6 +403,7 @@ export default function SakraMappe({
                 </div>
               </Abschnitt>
               : <Stumm anker="sakra-mappe-chat-stumm" titel="Schicht-Chat" />}
+            </div>
 
             {/* CE QUE CET ÉCRAN N'A PAS PU LIRE, NOMMÉ EN UNE LIGNE. Chaque
                 section le dit déjà à sa place ; cette rangée est là pour qu'on
