@@ -397,6 +397,21 @@ const MESURE_WOCHENPLAN = `(() => {
     k2_in: C.querySelectorAll(".k2-in").length,
     k2_logi: C.querySelectorAll(".k2-logi").length,
     zusatz: C.querySelectorAll('[data-anker="wochenplan.zelle.zusatz"]').length,
+    // 01.10.2026, CINQUIEME PIEGE — J AI LU UNE LIGNE TROP BAS. App.jsx
+    // l.8099, JUSTE AU-DESSUS de la condition que j avais citee, rend deja la
+    // phrase du vide : « Oben die Tage wählen — dann Mitarbeiter, Material und
+    // Status planen », avec son pictogramme, et elle dit meme quoi faire. Le
+    // Wochenplan n est pas muet. Trois comptes tranchent donc entre deux faits
+    // tout differents : ou aucun Kasten ne se rend (bcard 0 ET empty 0), ou
+    // l ecran disait son motif et c est mon releve qui l a mange (empty >= 1).
+    bcard: C.querySelectorAll(".bcard.k2").length,
+    k2_empty: C.querySelectorAll(".k2-empty").length,
+    k2_day: C.querySelectorAll(".k2-day").length,
+    k2_days: C.querySelectorAll(".k2-days").length,
+    // Et le texte de la phrase, s il est la : on ne demande pas a un compte de
+    // dire ce qu une phrase dit elle-meme.
+    empty_texte: [...C.querySelectorAll(".k2-empty")]
+      .map((e) => (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 120)),
     // La page defile-t-elle (les blocs seraient plus bas) ou tient-elle
     // entiere (ils ne sont pas rendus) ?
     hauteur: { scroll: C.scrollHeight, client: C.clientHeight },
@@ -652,6 +667,58 @@ export const probe = {
         }
       })();
       o.mesure("w269_wochenplan_attente", attente);
+
+      // ---------------------------------------------------------------
+      //  01.10.2026 — IL FALLAIT OUVRIR UNE BAUSTELLE, et c est la seule
+      //  raison pour laquelle je n avais jamais mesure le repere ⛽.
+      //
+      //  App.jsx l.9914 : `{openBi!=null && week.blocks[openBi] &&
+      //  <div className="k2-detail">{renderKasten(...)}</div>}`. Un Kasten ne
+      //  se rend QUE s il est ouvert. Aucun ne l est au depart : la semaine
+      //  montre sa mosaique de tuiles, et le detail — les cartes de jour, la
+      //  table d equipe, et les cellules qui portent le repere — n existe
+      //  qu apres un clic. D ou mes zeros, et d ou l absence de la phrase du
+      //  vide (l.8099), qui vit elle aussi DANS renderKasten.
+      //
+      //  La tuile est `.wm-card` (role=button, WochenboardGrid l.5388) et le
+      //  clic appelle `openKasten`. C est une navigation : rien ne s ecrit.
+      // ---------------------------------------------------------------
+      const ouvreKasten = await page.evaluate(() => {
+        if (document.querySelector(".k2-detail")) return { ok: true, deja: true };
+        const t = document.querySelector(".wm-card");
+        if (!t) return { ok: false, grund: "aucune tuile .wm-card dans la mosaique",
+          tuiles: document.querySelectorAll(".wm-card").length };
+        t.scrollIntoView({ block: "center", behavior: "instant" });
+        const r = t.getBoundingClientRect();
+        const au = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2));
+        if (!au || !(au === t || t.contains(au) || au.contains(t)))
+          return { ok: false, grund: `le point de la tuile rend « ${au ? au.tagName : "null"} » : elle est recouverte` };
+        t.click();
+        return { ok: true, texte: (t.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60) };
+      });
+      o.mesure("w269_wochenplan_ouvre_kasten", ouvreKasten);
+      if (ouvreKasten.ok) {
+        // On attend le FAIT : la table d equipe du Kasten ouvert, ou sa phrase
+        // du vide. L une des deux doit venir — sinon c est ca qu il faut dire.
+        const venu = await (async () => {
+          const t0 = Date.now();
+          for (;;) {
+            const e = await page.evaluate(() => {
+              const d = document.querySelector(".k2-detail");
+              return { detail: !!d,
+                teamwrap: d ? d.querySelectorAll(".k2-teamwrap").length : 0,
+                vide: d ? d.querySelectorAll(".k2-empty").length : 0 };
+            });
+            if (e.detail && (e.teamwrap > 0 || e.vide > 0)) return { ok: true, s: Math.round((Date.now() - t0) / 100) / 10, ...e };
+            if (Date.now() - t0 > 30000) return { ok: false, s: Math.round((Date.now() - t0) / 100) / 10, ...e };
+            await new Promise((r) => setTimeout(r, 600));
+          }
+        })();
+        o.mesure("w269_wochenplan_kasten_venu", venu);
+        o.ok(venu.ok, `le detail d une Baustelle s ouvre et rend soit sa table d equipe soit sa phrase du vide`
+          + ` (lu : ${JSON.stringify(venu)})`);
+      }
+
       const w = await page.evaluate(MESURE_WOCHENPLAN);
       o.mesure("w269_wochenplan", w);
       o.mesure("w269_wochenplan_publier_ici", w.publier);
