@@ -402,6 +402,42 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     text: "Abweichende Baustelle oder Fassung — Zuordnung prüfen",
     ursache: "Das Blatt nennt eine andere Baustelle als die Ablage, oder eine Annahme ist nach einer Umordnung erneut zu prüfen.",
   },
+
+  // ——— 01.10.2026 · S1 — LE REGISTRE DES OBLIGATIONS ———
+  //
+  //  Concept « Josan, une entreprise vivante », VERSION 1 (Wortlaut 274), §5 et
+  //  §9 : « Chaque tâche possède un responsable, une échéance lorsqu'elle est
+  //  connue, une action directe et une condition de clôture vérifiable. »
+  //
+  //  UNE SEULE RÈGLE, ET PAS SIX. Le registre connaît six familles
+  //  d'obligations ; une règle par famille ferait six vérités pour un seul fait
+  //  — « une obligation applicable manque ou n'est plus valable AVANT une
+  //  affectation ». La famille, l'objet et la preuve attendue voyagent dans la
+  //  LIGNE (`titel`, `person`, `baustelle`, `frist`), exactement comme
+  //  `ln_fehlt` porte deux formes de source sous une seule règle.
+  //
+  //  ELLE NE DOUBLE NI `ma_nicht_planbar` NI `ln_fehlt`. Les deux répondent à
+  //  « puis-je le planifier MAINTENANT » et « cette prestation constatée a-t-elle
+  //  son justificatif ». Celle-ci répond à une troisième question, que le §8
+  //  pose et qu'aucune règle ne posait : « cette obligation couvre-t-elle la
+  //  période du besoin, à SA date ? » Une pièce valable aujourd'hui et périmée
+  //  le jour de la vacation n'ouvrait aucune entrée avant celle-ci.
+  //
+  //  SA SOURCE EST `pflichtVorEinsatz` (`lib/pflichten/deckung.js`,
+  //  `pflichtenQuellen`). Elle rend `null` tant que la couverture n'a pas été
+  //  mesurée : la file écrit alors « nicht gemessen », et jamais zéro.
+  //
+  //  AUCUNE ANCRE FABRIQUÉE : `ENTSCHEIDUNG_ANKER` ne prend que des ancres que
+  //  le registre de campagne porte déjà. Celle-ci retombe donc sur la vue
+  //  « dokumente », réelle et ouvrable par `goto()`.
+  {
+    regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
+    quellen: ["pflichtVorEinsatz"],
+    schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
+    ziel: "dokumente", besitzer: "verwaltung",
+    text: "Pflicht nicht gedeckt vor dem Einsatz",
+    ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on

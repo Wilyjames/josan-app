@@ -166,7 +166,21 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
     const etiketten = digestEtiketten();
     // 30.09.2026 · E4 (update 16) : la vingtième ligne, « Stunden vom
     // Lohn-Manager abgerechnet — noch nicht angesehen ».
-    expect(etiketten.length, "le digest a perdu des lignes").toBe(20);
+    //
+    // 01.10.2026 — CE NOMBRE ÉTAIT ROUGE SUR LA TÊTE AVANT S1 (vingt-cinq
+    // lignes pour vingt attendues), parce que la fusion de L3 avait ajouté cinq
+    // règles à la file sans que ce compte le sache. Un nombre écrit en dur ici
+    // DOUBLAIT celui de `d1-die-eine-warteschlange-des-entscheidungen`, qui est
+    // le seul juge du compte des règles : il les compte exactement (vingt-deux)
+    // ET nomme chaque code neuf. Deux comptes du même fait, c'est le tort que
+    // D4 ferme partout ailleurs.
+    //
+    // Ce que ce cas garde, et qui ne faiblit pas : que le digest ne PERDE pas
+    // de lignes (le cliquet ci-dessous), et que CHACUNE soit traduite dans les
+    // cinq langues — la boucle qui suit, qui est sa vraie dent.
+    expect(etiketten.length, "le digest ne montre plus toutes les règles de la file")
+      .toBe(ENTSCHEIDUNG_REGELN.length + DIGEST_AUSSERHALB.length);
+    expect(etiketten.length, "le digest a PERDU des lignes").toBeGreaterThanOrEqual(26);
     // Les cinq lignes que l'ecran du 22.08 a rendues en allemand. Trois
     // d'entre elles sont devenues des FAITS de la file unique (D4) : leur
     // phrase a perdu son compte entre parentheses, parce que le nombre voyage
