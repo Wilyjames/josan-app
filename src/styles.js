@@ -9778,6 +9778,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .akt-tab-wrap,.dka-tab-wrap,.ckl-tab-wrap{max-height:62vh}
  .akt-tab th,.dka-tab th,.ckl-tab th,.kst-tab th,
  .akt-tab td,.dka-tab td,.ckl-tab td,.kst-tab td{padding:var(--sp-2)}
+ /* 01.10.2026 . LA TABLE DE L AUDIT-PROBE DEBORDAIT DE 23 PX A 375 PX, et
+    elle etait la SEULE de l ecran : sa voisine, qui porte pourtant QUATRE
+    colonnes (Datum, Woche, Uhrzeit, Status), tient dans les memes 332 px.
+    La cause n est donc ni la regle partagee ni le nombre de colonnes, c est
+    la longueur des mots allemands : « Baustellenkontrolle » mesure 117 px
+    et parait dans DEUX colonnes a la fois, 133 + 90 + 133 = 356 pour 332.
+
+    POURQUOI PAS UNE COUPURE. overflow-wrap:break-word et hyphens:auto
+    ont ete mesures ici et ne changent RIEN a la largeur (355 px dans les
+    deux cas) : seule la largeur MIN-CONTENT decide d une colonne, et seul
+    anywhere l abaisse. Mais anywhere coupe n importe ou, et la mesure
+    a l ecran a rendu « Qualifikatione / n zum Zeitpunkt », c est a dire le
+    defaut n°303 (« GESPERR / T FUR ») une deuxieme fois. Refuse.
+
+    Le rembourrage, lui, ne coupe aucun mot : 48 px de marges interieures
+    pour trois colonnes, dont 24 se rendent sans que rien ne se perde. Il
+    ne descend QUE pour cette table, nommee par son ancre.
+
+    CE QUE CELA NE REPARE PAS, et il faut le dire : a 320 px il manque
+    encore 54 px, parce que deux mots de 117 px ne tiennent pas a trois
+    dans 277. La sortie horizontale du cadre reste la pour ce cas la, et
+    c est pour cela qu elle existe. */
+ [data-anker="akte.audit-zeilen"] th,
+ [data-anker="akte.audit-zeilen"] td{padding:var(--sp-1)}
  /* La ligne d un Kunde et son geste prennent la largeur. */
  .kst-neu{flex-direction:column;align-items:stretch}
  .kst-neu .btn-ghost{width:100%;justify-content:center}

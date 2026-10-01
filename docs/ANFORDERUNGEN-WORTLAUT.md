@@ -6409,3 +6409,84 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    confrontation de R1 à R17 à l'app, écart par écart, en missions ; le
    contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
    qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
+
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 13h10, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+
+[→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
+   POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
+   ① une écriture sur le PLAN du staging pour que le monde de campagne porte
+   une Schicht le jour même sur la Baustelle qui porte la préparation semée,
+   et M1 rejoué ensuite ; ② la preuve d'écran en PRODUCTION, en lecture seule,
+   par le profil de couloir, si la garde de la session de la fenêtre 1 la
+   laisse passer, et sinon le constat que les deux sessions la refusent et la
+   commande à Wilfrid ; ③ la chaîne push posée dans les deux mondes, staging
+   d'abord puis production, par la porte de la maison qui lit le fichier et
+   relit le monde. Ce que l'ordre ne déplace pas : une garde de session ne se
+   contourne par aucune autre main, donc ce que la session de la fenêtre 1
+   refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
+   quatre migrations ; et rien ne se pose en production avant le staging.]
+
+« non laisse la db c est pas urgent » (01.10.2026, vers 14h00, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+
+[→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
+   « oui » donné quelques minutes plus tôt est retiré par le même, et la
+   fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans
+   la liste de ce qui n'a pas été touché, délibérément cette fois : personne
+   ne la relance, ni fenêtre ni agent, tant que Wilfrid ne la redemande pas.
+   Ce qui est déjà construit des points de la lettre (R13, R16, R15, R10 en
+   partie, R2 en partie) reste en place et continue d'être livré comme le
+   reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
+   sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
+   Schicht-Detail et le Baustellenkasten.]
+
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 14h05, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+
+[→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
+   R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
+   assistant), L5 (le mode client dans la Mappe), L3b (le Postfach §7 à §13),
+   L6 (le LN hors ligne), B1 (les portes de dokumentAblage dans le corpus du
+   balayage), B3 (qualis sans marque de non-lu), K2 et K3 (le Datencenter,
+   domaines, couverture, comprendre et proposer) : toutes se lancent, deux
+   agents à la fois selon la mémoire libre, jamais sous 500 Mo, dans l'ordre
+   où la mémoire les permet et où les hôtes ne se heurtent pas. K2 et K3
+   reviennent à la fenêtre 3, qui tient le Datencenter ; sa décision ① (pas de
+   bascule de LECTURE vers les tables tant qu'aucun déversement n'est écrit et
+   compté) reste une mesure et non un veto : ce qui dans K2 et K3 ne dépend
+   pas de la bascule se construit maintenant, et la bascule elle-même reste
+   un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
+   après ces neuf, et n'est pas urgente (clause 295).]
+
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 14h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+
+[→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
+   neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
+   ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le
+   taire : la machine porte 7,4 Go, elle est à 486 Mo libres avec deux agents
+   et une suite complète en vol, et la clause 285 de Wilfrid lui-même fixe le
+   plancher à 500 Mo, parce qu'un agent lancé sur une machine pleine tombe. La
+   voie qui tient les deux ordres est l'arbre DISTANT : un agent lancé dans un
+   environnement de nuage ne prend aucune mémoire ici. La fenêtre 1 lance les
+   agents à distance quand cette voie est ouverte, et localement un par
+   créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
+   pousse, et la fenêtre 1 seule fusionne.]
+
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 14h15, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+
+[→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
+   SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
+   décisions déléguées encore à poser (clause 289) et les deux branches de
+   correctif jamais jugées (`hotfix-229-nachweis`, `hotfix-249-abgerechnet`)
+   entrent dans le même mouvement que les neuf missions de la clause 296. Le
+   partage, écrit pour qu'il soit lisible : la fenêtre 2 pose les décisions de
+   l'Unterkunft et du Tankgeld (35, 36, 37, 47, 50, 51) ; la fenêtre 4 pose
+   celles du Leistungsnachweis digital (21, 22, 23, 26, 28, 29, 31, 32) hors
+   App.jsx ; la fenêtre 3 tient K2, K3, la moitié d'écran de la 27 et la 44 ;
+   la fenêtre 5 reste sur QM1 ; la fenêtre 6 finit sa bascule ; et des agents
+   DISTANTS, lancés par la fenêtre 1, prennent S8, L5, L3b (avec la moitié
+   d'écran de la 30), L6, B1, B3, les décisions de la paie (40, 41, 42, 43,
+   46) avec le jugement de `hotfix-249`, celles du matériel (38, 39), celles
+   de la Vorschau (54, 55), et le jugement de `hotfix-229`. Les règles de ces
+   agents sont dans `docs/AUTOPILOT/REPRISE-2026-10-01/AGENT-REGELN-DISTANT.md` ;
+   chacun pousse SA branche `agent/<nom>` et rien d'autre, et la fenêtre 1
+   seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
+   code et sont tenues telles quelles.]

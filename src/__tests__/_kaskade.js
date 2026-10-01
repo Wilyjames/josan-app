@@ -97,8 +97,20 @@ function trifftEinfach(part, el) {
   const tag = reste.match(/^[a-zA-Z][\w-]*/);
   if (tag) { if (tag[0].toLowerCase() !== el.tag) return false; reste = reste.slice(tag[0].length); }
   if (reste.startsWith("*")) reste = reste.slice(1);
+  // 01.10.2026 . LES ATTRIBUTS SORTENT AVANT TOUT LE RESTE, et ce n est pas
+  // un rangement : la recherche des CLASSES lisait le point qui vit DANS la
+  // valeur d un attribut. Toute ancre de cette maison en porte un, si bien
+  // que `[data-anker="akte.audit-zeilen"] td` cherchait une classe nommee
+  // « audit-zeilen », ne la trouvait pas, et declarait le selecteur sans
+  // effet. Mesure du jour : la regle existait dans la feuille, l ecran la
+  // rendait, et le resolveur repondait `null` . aucun banc de cascade ne
+  // pouvait donc garder une regle visee par son ancre. `spezifitaet` les
+  // retirait deja en premier, pour la meme raison ; seule la comparaison
+  // avait ete oubliee.
+  const attrs = [...reste.matchAll(/\[([\w-]+)(=)?"?([^\]"]*)"?\]/g)];
+  reste = reste.replace(/\[[^\]]*\]/g, "");
   for (const [, cl] of reste.matchAll(/\.([\w-]+)/g)) if (!el.classes.includes(cl)) return false;
-  for (const [, nom, op, wert] of reste.matchAll(/\[([\w-]+)(=)?"?([^\]"]*)"?\]/g)) {
+  for (const [, nom, op, wert] of attrs) {
     const v = (el.attrs || {})[nom];
     if (v === undefined) return false;
     if (op === "=" && v !== wert) return false;
