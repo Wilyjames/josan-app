@@ -439,14 +439,19 @@ export function saatQualis(heute = new Date()) {
   });
 }
 
+// B3 : un registre NON LU rend `null`, jamais « les seuls Scheine de la Saat » :
+// l'appelant qui l'écrirait effacerait le registre réel. `SaatPanel` refuse
+// avant d'appeler ; ce `null` est la seconde ceinture.
 export const qualisMitSaat = (qualis, heute) => {
-  const hab = new Set((qualis || []).map((q) => q && q.id));
-  return [...(qualis || []), ...saatQualis(heute).filter((q) => !hab.has(q.id))];
+  if (!Array.isArray(qualis)) return null;
+  const hab = new Set(qualis.map((q) => q && q.id));
+  return [...qualis, ...saatQualis(heute).filter((q) => !hab.has(q.id))];
 };
 
 export const qualisOhneSaat = (qualis) => {
+  if (!Array.isArray(qualis)) return null;
   const weg = new Set(saatQualis().map((q) => q.id));
-  return (qualis || []).filter((q) => !(q && weg.has(q.id)));
+  return qualis.filter((q) => !(q && weg.has(q.id)));
 };
 
 // ------------------------------------------------------------
