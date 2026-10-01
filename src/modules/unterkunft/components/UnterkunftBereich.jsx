@@ -58,7 +58,10 @@ import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx";
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   baustellenAdr = {}, weeks = [], toast, akteur = "Verwaltung", drole = "verwaltung",
   kraftstoffStamm = null }) {
-  const [seg, setSeg] = useState("uebersicht");
+  // DÉCISION 51 du 01.10.2026 — L'ATTERRISSAGE SE FAIT SUR LA DÉCISION.
+  // C'est le premier onglet, c'est l'objet du module, et l'Übersicht se
+  // rejoint d'un clic. Une ligne, et le retour en arrière est la même ligne.
+  const [seg, setSeg] = useState("entscheidung");
   // L'ordre de KraftstoffAnfrage : réglages Fuhrpark, sinon Stammdaten. Le
   // prix du litre vient des Stammdaten seuls ; absent, il reste absent.
   const einst = useVerbrauchEinstellungen();

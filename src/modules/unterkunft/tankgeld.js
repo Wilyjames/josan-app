@@ -322,7 +322,38 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
         : `${t} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen`));
   const aktiv = !unterkunftVorhanden && (kosten || ruhe);
   const stark = aktiv && (ruhe || (vergleich.pendelnEuro || 0) >= P.tankHochAbEuro);
-  return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"),
+  // ------------------------------------------------------------
+  //  DÉCISION 50 du 01.10.2026 — LA RAISON SORT DE L'INFOBULLE.
+  //
+  //  Mesuré en production le 01.10 : les raisons du repère ⛽ du Wochenplan
+  //  vivaient UNIQUEMENT dans son attribut `title`. Au bureau la souris les
+  //  montre ; sur un téléphone un `title` n'existe pas pour un doigt. Le
+  //  planificateur lisait « Unterkunft prüfen » et jamais POURQUOI — or le
+  //  pourquoi est tout l'objet du repère.
+  //
+  //  `kurz` est donc la raison NOMMÉE en une ligne, pour l'écran ; `gruende`
+  //  reste le détail complet, pour l'infobulle au bureau. Les deux vivent
+  //  ICI, dans la couche pure, et non dans le JSX : une phrase que l'homme
+  //  lit se juge au banc comme un montant.
+  //
+  //  Elle porte le CHIFFRE qui décide, pas seulement le nom de la famille :
+  //  « 500,00 € pour 5 Tage » dit à celui qui planifie ce qu'il risque,
+  //  « Kosten » ne lui dit rien.
+  // ------------------------------------------------------------
+  //  ET ELLE SE TAIT QUAND LE SIGNAL SE TAIT. Trouvé par son propre banc :
+  //  `kosten` se calcule sans regarder le lit d'ici, si bien qu'un homme
+  //  LOGÉ sur place rendait encore « 450,00 € Tank für 5 Tage » alors que
+  //  `aktiv` valait faux. L'écran ne le montrait pas, puisqu'il ne rend rien
+  //  sans `aktiv` — mais un champ qui porte une raison pendant que le signal
+  //  dit « rien à signaler » finit par être affiché ailleurs sans sa garde.
+  //  Une seule vérité par objet : pas de signal, pas de raison.
+  const kurz = !aktiv ? "" : [
+    kosten ? `${euro(vergleich.pendelnEuro)} Tank für ${t} Tage` : null,
+    ruhe ? (alsMitfahrer ? `${t} Tage in Folge unterwegs` : `${t} Tage in Folge am Steuer`) : null,
+    alsMitfahrer && !kosten ? "Mitfahrer: kein eigener Fahrtpreis" : null,
+    unterkunftAndereBaustelle && (kosten || ruhe) ? "Bett auf einer anderen Baustelle" : null,
+  ].filter(Boolean).join(" · ");
+  return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"), kurz,
     mitfahrer: alsMitfahrer,
     familien: [kosten ? "kosten" : null, ruhe ? "ruhe" : null].filter(Boolean),
     gruende, vergleich };
