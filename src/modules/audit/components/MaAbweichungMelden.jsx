@@ -62,7 +62,10 @@ export default function MaAbweichungMelden({
 
   const [offen, setOffen] = useState(false);
   const [titel, setTitel] = useState("");
-  const [ort, setOrt] = useState("");
+  // `null` = il n a pas touche au champ, et la proposition du jour tient ;
+  // une CHAINE VIDE = il l a efface expres. Les confondre rendait le champ
+  // inversable : on le vidait, et la proposition revenait aussitot.
+  const [ort, setOrt] = useState(null);
   const [wann, setWann] = useState(heute);
   const [beschreibung, setBeschreibung] = useState("");
   const [foto, setFoto] = useState(null);
@@ -87,14 +90,14 @@ export default function MaAbweichungMelden({
 
   const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
   const orte = useMemo(() => baustellenListe(weeks), [weeks]);
-  const ortWert = ort || vorschlag;
+  const ortWert = ort === null ? vorschlag : ort;
   const kannSenden = !!txt(titel) && !!txt(ortWert) && !!txt(wann) && !nurLesen;
   const grund = nurLesen ? "Nur-Lese-Modus: nichts wird geschrieben."
     : !txt(titel) ? "Was ist passiert? Dieses Feld ist noch leer."
       : !txt(ortWert) ? "Die Baustelle fehlt." : "Das Datum fehlt.";
 
   const schliessen = useCallback(() => {
-    setOffen(false); setTitel(""); setOrt(""); setWann(heute);
+    setOffen(false); setTitel(""); setOrt(null); setWann(heute);
     setBeschreibung(""); setFoto(null);
   }, [heute]);
 
@@ -165,7 +168,7 @@ export default function MaAbweichungMelden({
               {/* LE CHANTIER DU JOUR EST UNE PROPOSITION, PAS UNE DÉCISION :
                   il vient de SA Schicht, et il le dit, pour qu'une erreur de
                   plan ne devienne pas une erreur de signalement. */}
-              {vorschlag && !ort
+              {vorschlag && ort === null
                 ? <em className="mam-hint" data-anker="ma.abweichung.wo-quelle">
                   {tt("Aus deiner heutigen Schicht übernommen.")}</em>
                 : null}

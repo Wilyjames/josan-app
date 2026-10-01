@@ -1739,10 +1739,17 @@ if (maAbweichungGemountet) schirme.push({
     {
       id: "ma-abw-r1",
       titel: "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
-      gesten: ["Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen."],
+      gesten: [
+        "Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen.",
+        "Puis EFFACER le contenu de ma.abweichung.wo.",
+      ],
       lesen: [
         "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
         "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+        "Apres l effacement, ma.abweichung.wo reste VIDE et ma.abweichung.wo-quelle "
+        + "disparait : une proposition qui revient des qu on la chasse est un champ "
+        + "qu on ne peut pas corriger. ma.abweichung.senden refuse alors, et son title "
+        + "nomme le chantier manquant.",
       ],
     },
     {
