@@ -6829,3 +6829,31 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    disparaît de l'écran au lieu de dire « zu ergänzen » pour rien. Et la
    même capture montre le tableau du Team qui déborde à gauche au téléphone,
    mots coupés : clause 307, défaut en ligne, à fermer avec celui-ci.]
+
+« Voici comment le wysteme doit vorbereiten les LN ca tu le sais deja... A legende u as la codifixation des bustable...a positionnen (Taätigkeit u as egalement la codification des bustabe) » (avec les trois Vorlagen jointes : Vorlage_LNW_DB_Infrago.pdf, Vorlage_LNW_FWD.pdf, Vorlage_LNW_FSG.pdf, trois pages chacune, exemple Hanau A746331 du 15 au 17.06.2026) ; puis : « Je t ai egalement expliquer le template selon les kunde...ne te trompe plus »
+
+[→ (314) LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME
+   NE SE TROMPE PLUS DE VORLAGE. Les trois documents sont rangés dans
+   docs/AUTOPILOT/V10/VORLAGEN/ (Infrago, FWD, FSG), chacun avec son
+   exemple rempli, ses douze ou treize repères numérotés et ses règles. Ce
+   qu'ils fixent et que le code tient ou doit tenir : la Vorlage suit le
+   KUNDE (DB Infrago AG, Fahrwegdienste, FSG GmbH ; FSG est le formulaire
+   FWD avec FSG GmbH pour Auftragnehmer) ; la lettre de la fonction vient de
+   la LÉGENDE de la Vorlage (InfraGO « Positionen (Tätigkeit) » : A Sipo,
+   C Sakra, D Azf, F HIB, H Arbeiter, K BüP, L HIBüP, O SAS, P Raumkraft,
+   Q Monteur Lf-Signale, M Bahnerder, U Bediener ATWS, V HFE-Bediener ATWS,
+   W ServiceTechniker ; FWD et FSG « beschäftigt als » : A Sicherungsposten
+   / Absperrposten, C Sicherungsaufsicht, G Helfer im Bahnbetrieb,
+   H Arbeiter, K Bahnübergangsposten, L Hilfsposten, M Bahnerder,
+   O Schaltantragsteller, U AWS-Bediener, W AWS-Monteur, X Planprüfer,
+   Z Projektant / Techn. Funktionsabnahmeberechtigter) ; la Personalnummer
+   n'existe que sur FWD et FSG, « nur wenn der Auftraggeber eine vergeben
+   hat » ; le matériel et son statut ne vont que sur la ligne de la Sakra,
+   la quantité sur chaque jour où le matériel est là, ce qui n'a pas de
+   colonne va dans la Bemerkung avec sa quantité et son statut ; une ligne
+   vide entre deux jours, un jour entier sur une feuille ; pause 30 jusqu'à
+   10 h, 60 au-delà ; le Bauüberwacher signe seulement dans le champ de
+   l'Auftraggeber. La clause 313 en est le premier correctif : l'écran du
+   Nachweis disait FWD/FSG sur un chantier InfraGO. Toute explication, tout
+   libellé, toute colonne de l'écran et du PDF se vérifie désormais contre
+   CES trois documents, repère par repère, et jamais contre un souvenir.]
