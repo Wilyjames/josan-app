@@ -1150,6 +1150,12 @@ const maDokumentGemountet = appQuelle.includes("<MaDokument")
 const nkRegisterGemountet = appQuelle.includes("<NkRegister")
   && appQuelle.includes('view==="abweichungen"');
 
+// QM4 (01.10.2026) — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART. Meme
+// regle : le composant, sa feuille, ses seize mots et son banc a dix cas
+// existent ; sa ligne d hote dans l onglet Heute appartient a l integrateur.
+// Tant qu elle manque, le registre ne l affirme pas.
+const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden");
+
 // ------------------------------------------------------------
 //  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
 //
@@ -1206,6 +1212,15 @@ if (dcPaketGemountet) schirme.push({
 //  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
 //  l'écrivain qui manquait.
 // ------------------------------------------------------------
+const QM4_MAM = [
+  "ma.abweichung", "ma.abweichung.zahl", "ma.abweichung.oeffnen",
+  "ma.abweichung.panel", "ma.abweichung.was", "ma.abweichung.wo",
+  "ma.abweichung.wo-quelle", "ma.abweichung.wann", "ma.abweichung.text",
+  "ma.abweichung.foto", "ma.abweichung.abbrechen", "ma.abweichung.senden",
+  "ma.abweichung.meine", "ma.abweichung.ungelesen", "ma.abweichung.keine",
+  "ma.abweichung.fall", "ma.abweichung.stand",
+];
+
 const QM2_NK = [
   "nk.schirm", "nk.kopf", "nk.filter", "nk.refus", "nk.ungelesen", "nk.leer",
   "nk.liste", "nk.dossier", "nk.status", "nk.herkunft", "nk.fehlt",
@@ -1607,12 +1622,92 @@ if (!pflichtenGemountet) {
     + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
     + "elle entrera seule.");
 }
+if (maAbweichungGemountet) schirme.push({
+  id: "ma-abweichung",
+  titel: "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 331 (ce qui n a pas ete fait se fait), 311 (le telephone d abord)",
+  phase: "QM4",
+  datei: "src/modules/audit/components/MaAbweichungMelden.jsx",
+  // LE MITARBEITER N EST PAS UN PROFIL de la Disposition : sa session porte
+  // `drole: "mitarbeiter"`, un mot devant lequel la garde des portes se tait
+  // (torwache.js). Le droit de signaler existait donc deja ; c est l ecran qui
+  // manquait. Cette ligne nomme le compte, pas un profil de la matrice.
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Mitarbeiter > Heute",
+    sicht: "heute", wirt: "src/legacy/App.jsx", anker: ["ma.abweichung"],
+  }],
+  anker: QM4_MAM,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "ma-abw-r1",
+      titel: "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
+      gesten: ["Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen."],
+      lesen: [
+        "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
+        "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+      ],
+    },
+    {
+      id: "ma-abw-r2",
+      titel: "Un signalement entre par la porte du registre, et revient avec son etat",
+      gesten: [
+        "ma.abweichung.oeffnen, remplir ma.abweichung.was, verifier ma.abweichung.wo et ma.abweichung.wann, puis ma.abweichung.senden.",
+      ],
+      lesen: [
+        "Le panneau se ferme et ma.abweichung.fall porte le titre saisi.",
+        "ma.abweichung.stand porte data-stand=\"erfasst\" : l etat vient du module, pas de l ecran.",
+        "ma.abweichung.zahl monte d une unite.",
+      ],
+    },
+    {
+      id: "ma-abw-r3",
+      titel: "Le bouton d envoi refuse, et il dit lequel de ses champs manque",
+      gesten: ["ma.abweichung.oeffnen, puis laisser ma.abweichung.was vide."],
+      lesen: ["ma.abweichung.senden est desactive, et son title nomme le champ qui manque."],
+    },
+    {
+      id: "ma-abw-r4",
+      titel: "Il ne voit que ce qu il a signale lui-meme",
+      gesten: [
+        "Faire naitre un dossier avec un autre compte (un profil qui tient le domaine).",
+        "Rouvrir l onglet Heute avec le Mitarbeiter qui n a rien signale.",
+      ],
+      lesen: [
+        "ma.abweichung.keine est rendu : la liste a ete lue, et elle ne porte rien de LUI.",
+        "Le dossier d autrui n est PAS rendu, et ma.abweichung.ungelesen est absent.",
+      ],
+    },
+    {
+      id: "ma-abw-r5",
+      titel: "Une liste non lue n est pas une liste vide",
+      gesten: ["Ouvrir l onglet Heute avant que la lecture du registre ait repondu."],
+      lesen: ["ma.abweichung.ungelesen porte « nicht gemessen » ; ma.abweichung.keine est ABSENT."],
+    },
+    {
+      id: "ma-abw-r6",
+      titel: "Le champ de la photo n existe que si l hote sait la ranger",
+      gesten: ["Ouvrir ma.abweichung.panel sans que la coque passe `onFoto`."],
+      lesen: ["ma.abweichung.foto est ABSENT : un bouton qui ne mene nulle part est pire qu un bouton absent."],
+    },
+  ],
+});
+
 if (!nkRegisterGemountet) {
   console.log("nk-register N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
     + "<NkRegister> sous la vue « abweichungen ». L'ecran existe "
     + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!maAbweichungGemountet) {
+  console.log("ma-abweichung N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<MaAbweichungMelden> dans l onglet Heute. L ecran existe "
+    + "(src/modules/audit/components/MaAbweichungMelden.jsx), sa feuille, ses seize mots dans "
+    + "les six langues et son banc a dix cas aussi ; sa porte est une ligne d hote qui "
+    + "appartient a l integrateur. Relancer ce script apres : l ecran entrera seul.");
 }
 if (!dcPaketGemountet) {
   console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
