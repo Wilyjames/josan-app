@@ -15003,4 +15003,51 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin REDESIGN-311 · STAMMDATEN-KOMBINATIONEN ---- */
 
+/* ---- P2 · 01.10.2026 — PLANUNGSASSISTENT, LE PANNEAU (Wortlaut 332 et 333,
+   concept version 2, sections 3 a 6). Un panneau, trois onglets, des cartes
+   et des phrases. Aucune couleur neuve : les jetons de la charte seulement. ---- */
+.pa2{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--flaeche);border:var(--bd);border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-1);margin:var(--sp-3) 0;min-width:0}
+.pa2-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.pa2-titel{margin:0;font-size:var(--fs-xl);line-height:1.3;font-weight:900;color:var(--tinte)}
+.pa2-reiter{display:flex;gap:var(--sp-2);border-bottom:var(--bd);overflow-x:auto}
+.pa2-reit{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:none;border-bottom:3px solid transparent;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.pa2-reit-an{color:var(--tinte);border-bottom-color:var(--akzent)}
+.pa2-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 var(--sp-2);border-radius:11px;background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.pa2-reit:focus-visible,.pa2-btn:focus-visible,.pa2-chip:focus-visible{outline:none;box-shadow:var(--ring)}
+.pa2-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.pa2-zeile{display:flex;align-items:baseline;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:var(--bd-soft);min-width:0}
+.pa2-tag{flex:0 0 auto;min-width:8ch;font-size:var(--fs-md);font-weight:800;color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa2-was{flex:1 1 12ch;min-width:12ch;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.pa2-stumm{margin:0;padding:var(--sp-4);border-radius:var(--r-s);background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-lg);line-height:1.5}
+.pa2-hinweis{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.pa2-kopfsatz{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte)}
+.pa2-karte{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:0}
+.pa2-karte-fest{border-left:3px solid var(--st-ok)}
+.pa2-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-ort{font-size:var(--fs-lg);color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.pa2-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.pa2-zeit{font-size:var(--fs-md);color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa2-wer{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte);overflow-wrap:break-word}
+.pa2-gruende{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted)}
+.pa2-leer{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
+.pa2-akt,.pa2-alt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.pa2-alt-t{font-size:var(--fs-md);color:var(--tx-muted)}
+.pa2-btn{min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.pa2-btn:disabled{opacity:.5;cursor:default}
+.pa2-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.pa2-chip{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:700;cursor:pointer}
+.pa2-chip:hover{background:var(--akzent-weich)}
+.pa2-alle{align-self:flex-start}
+.pa2-warum{font-size:var(--fs-md);color:var(--tx-muted);line-height:1.5}
+.pa2-warum>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:700}
+.pa2-warum ul{margin:0;padding-left:var(--sp-4)}
+@media(max-width:430px){
+ .pa2{padding:var(--sp-3)}
+ .pa2-kopf>.pa2-btn{width:100%}
+ .pa2-zeile{flex-direction:column;gap:2px}
+ .pa2-akt>.pa2-btn{flex:1 1 calc(50% - var(--sp-2))}
+ .pa2-alle{align-self:stretch}
+}
+@media print{.pa2{display:none}}
+/* ---- fin P2 PLANUNGSASSISTENT ---- */
 `;

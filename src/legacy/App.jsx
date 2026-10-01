@@ -576,6 +576,7 @@ const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.js
 // ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
 const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
+const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
 // DANS LA VUE « MEINE AUFGABEN ». Il est monté par `AufgabeSchirm`, qui lit le
@@ -9508,6 +9509,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {saatSichtbar(drole)&&<SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/>}
+    {/* 01.10.2026 · Wortlaut 332 et 333 — LE PANNEAU DU PLANUNGSASSISTENT
+        (concept version 2). Il propose un PLAN pour la semaine et n ecrit rien :
+        une ligne acceptee passe par `setP`, la porte de cet ecran, avec ses
+        gardes ; une ligne posee se retire par la meme porte. */}
+    <PlanungsPanel week={week} ctxFuer={assistCtx} gewichte={gewichte}
+      stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
+      onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,"gemeldet",name)}
+      onZuruecknehmen={(z)=>setP(z.bi,z.pi,z.d,"gemeldet","")}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
