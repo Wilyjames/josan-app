@@ -162,8 +162,19 @@ describe("UNITÉ · Wortlaut 260 — le geste, le compte, le gel, et le papier",
   it("une zone signée porte le nom du compte, l'heure du geste et SON trait — et rien d'inventé", () => {
     const r = signe(dokument(), "sa", BERTA, "2026-09-30T08:15:00.000Z");
     expect(r.vollstaendig).toBe(false);
+    // 01.10.2026 · concept LN digital §6.2 — L'ENTRÉE PORTE QUATRE CHAMPS DE
+    // PLUS, et ce banc les exige à `null` ICI exprès : appelée SANS preuve
+    // serveur (comme la route du palier 1 le fait), la fonction n'en FABRIQUE
+    // aucune. Pas d'identifiant d'événement inventé — il changerait à chaque
+    // essai et ruinerait l'idempotence qu'il est censé porter ; pas d'heure de
+    // réception lue d'une horloge cachée (« bancs figés par la date ») ; pas
+    // d'empreinte recalculée ; et `angaben` reste `null`, parce que seul le
+    // client déclare des données. Le `toEqual` est GARDÉ, et pas relâché en
+    // `toMatchObject` : c'est lui qui interdit un cinquième champ posé en
+    // silence.
     expect(r.dokument.unterschriften).toEqual([{ zone: "sa", name: "Berta Muster", maId: "ma-berta",
-      zeit: "2026-09-30T08:15:00.000Z", bild: STRICH, geraet: null, von: null }]);
+      zeit: "2026-09-30T08:15:00.000Z", bild: STRICH, geraet: null, von: null,
+      ereignisId: null, empfangAm: null, inhaltEmpreinte: null, angaben: null }]);
     expect(r.dokument.zustand, "une zone sur trois : l'état ne bouge pas").toBe(dokument().zustand);
     expect(U.unterschriftenStand(r.dokument, ZONEN())).toMatchObject({ gesamt: 3, unterschrieben: 1, offen: ["einsatzleitung", "lagerist"], vollstaendig: false });
   });
