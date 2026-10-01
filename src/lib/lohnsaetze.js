@@ -219,8 +219,43 @@ export async function stammdatenLesen() {
   // 29.09 : la surcouche part du blob ENTIER (une ligne qui n'a pas encore un
   // champ ne l'efface pas), pas du reste du partage — voir stammdatenUeberlagern.
   const sdAus = sdTab && sd ? stammdatenUeberlagern(sd, satz) : sd;
-  const lsAus = lsTab && ls ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
+  const lsAus = lsTab && ls && !tabellenNieBefuellt(satz, ls)
+    ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
   return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
+}
+
+/** 01.10.2026 · F3, MESURE DU 01.10 SUR LE STAGING — UNE TABLE VIDE N'EST PAS
+ *  UNE PAIE A ZERO.
+ *
+ *  LE FAIT, mesuré : `lohn_stundensaetze` et `lohn_funktionszusaetze` portent
+ *  ZERO ligne sur le staging, et AUCUNE fonction `uebernahme_lohnsaetze()`
+ *  n'existe dans le dépôt — les vingt-huit `uebernahme_*` ne couvrent pas la
+ *  paie. Or `lohnsaetzeTeilen(ls).rest` RETIRE du blob tout ce qu'une ligne
+ *  devrait porter : recoller ce reste avec un jeu de lignes vide ne rend pas
+ *  « les taux d'avant », il rend `loehne: {}`. Poser
+ *  `read_from.lohn = tables` aujourd'hui effacerait donc TOUS les taux de
+ *  l'écran — sans une erreur, sans une ligne de journal, et le Lohn-Manager
+ *  les réécrirait à partir du vide.
+ *
+ *  C'EST LE MEME DEFAUT QUE `null` CONTRE `[]`, vu depuis la base : « jamais
+ *  déversé » et « déversé, et il n'y a rien » sont deux faits distincts, et
+ *  une table vide ne sait pas dire lequel. Tant que le déversement de la paie
+ *  n'existe pas, on tranche du côté qui ne détruit rien : le blob fait foi,
+ *  et le manque se DIT, comme l'échec de lecture juste au-dessus le dit déjà.
+ *
+ *  La règle ne se déclenche QUE sur la contradiction — tables vides pendant
+ *  que le blob porte quelque chose. Une maison qui n'a vraiment aucun taux
+ *  passe par ici sans rien changer. */
+export function tabellenNieBefuellt(satz, ls) {
+  const keineZeilen = !(satz && ((satz.loehne && satz.loehne.length)
+    || (satz.funktionsZusaetze && satz.funktionsZusaetze.length)));
+  if (!keineZeilen) return false;
+  const imBlob = (ls && ls.loehne && Object.keys(ls.loehne).length)
+    || (ls && ls.funktionsZusaetze && Object.keys(ls.funktionsZusaetze).length);
+  if (!imBlob) return false;
+  console.warn("[lohnsaetze] die Lohntabellen sind LEER, das KV nicht — "
+    + "keine Übernahme ist je gelaufen; das KV gilt, die Sätze bleiben sichtbar.");
+  return true;
 }
 
 /** L'ÉCRITURE des Stammdaten complètes — la paie d'abord (garde-fou ②),
