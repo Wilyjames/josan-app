@@ -106,10 +106,29 @@ export function schichtenHeute(data, name, jetzt = new Date()) {
   const n = txt(name);
   if (!n) return nichtGemessen();
   const heute = tagVon(jetzt);
-  // `nextShifts` part de MAINTENANT moins six heures : une Schicht de nuit
-  // commencée hier soir reste la Schicht de celui qui est encore dessus.
-  const liste = nextShifts(data, n, jetzt)
-    .filter((e) => tagVon(dayDate(e.monday, e.tag)) === heute);
+  // 01.10.2026 · Wortlaut 331 — LA SCHICHT DU JOUR RESTE LA SCHICHT DU JOUR
+  // JUSQU'À MINUIT. `nextShifts` part de MAINTENANT moins six heures : une
+  // Schicht de 08:00 disparaissait donc de la Mappe à 14 h 01, alors que
+  // l'homme était encore dessus jusqu'à 16 h, et à 17 h il ne pouvait plus
+  // ouvrir ni signer le Leistungsnachweis de sa journée (« Heute ist keine
+  // Schicht für dich geplant »). On interroge donc depuis HIER 00 h, et on
+  // garde : tout ce qui est daté d'aujourd'hui, quelle que soit l'heure, et
+  // la Schicht de nuit commencée hier qui n'est pas encore finie.
+  const tagBeginn = new Date(jetzt); tagBeginn.setHours(0, 0, 0, 0);
+  const gesternBeginn = new Date(tagBeginn); gesternBeginn.setDate(gesternBeginn.getDate() - 1);
+  const gestern = tagVon(gesternBeginn);
+  const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(clean(hm)); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const liste = nextShifts(data, n, new Date(gesternBeginn.getTime() + 6 * 36e5))
+    .filter((e) => {
+      const t = tagVon(dayDate(e.monday, e.tag));
+      if (t === heute) return true;
+      if (t !== gestern) return false;
+      const [von, bis] = splitUhrzeit(e.uhrzeit);
+      const v = minuten(von), b = minuten(bis);
+      if (v == null || b == null || b > v) return false;      // pas une Schicht de nuit
+      const ende = new Date(tagBeginn); ende.setHours(Math.floor(b / 60), b % 60, 0, 0);
+      return ende > jetzt;                                    // encore en cours
+    });
   return { gemessen: true, liste };
 }
 
