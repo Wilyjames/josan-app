@@ -87,8 +87,11 @@ export default function MaterialVerbrauchsart({ artikel, lesen = false, sperrGru
     }
   };
 
+  // Clause 311 : la cellule est une petite pile (le choix, puis sa pastille
+  // d'état sur sa ligne) ; l'indice de la catégorie vit derrière une ⓘ au lieu
+  // d'écrire quatre lignes dans une colonne de 140 px.
   return (
-    <span className="fns" data-anker={anker} data-verbrauchsart={art == null ? "" : art}
+    <span className="fns mvb" data-anker={anker} data-verbrauchsart={art == null ? "" : art}
       title={tt(VERBRAUCHSART_REGEL_SATZ[k])}>
       {lesen || !onSetzen
         ? <span className={"wchip " + (art == null ? "amber" : "slate")}
@@ -100,8 +103,12 @@ export default function MaterialVerbrauchsart({ artikel, lesen = false, sperrGru
           <option value={VERBRAUCHSART.VERBRAUCHBAR}>{tt(KURZ[VERBRAUCHSART.VERBRAUCHBAR])}</option>
           <option value={VERBRAUCHSART.DAUERHAFT}>{tt(KURZ[VERBRAUCHSART.DAUERHAFT])}</option>
         </select>}
-      {art == null && <> <span className="wchip amber" data-anker={anker + "-offen"}>{tt("zählt als dauerhaft")}</span></>}
-      {hinweis && <> <span className="mlv-mini">{tt(hinweis)}</span></>}
+      {art == null || hinweis
+        ? <span className="mvb-zeile">
+          {art == null && <span className="wchip amber" data-anker={anker + "-offen"}>{tt("zählt als dauerhaft")}</span>}
+          {hinweis && <span className="kauf-info mvb-info" tabIndex={0} title={tt(hinweis)} aria-label={tt(hinweis)}>ⓘ</span>}
+        </span>
+        : null}
       {ausgebucht > 0 &&
         <> <span className="mlv-mini" data-anker={anker + "-ausgebucht"}>
           {tt("durch Verbrauch ausgebucht")}: {zahl(ausgebucht)} {artikel.einheit || ""}</span></>}

@@ -14274,4 +14274,21 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-abr-form-tat>.btn-prim{flex:1 1 auto;width:auto;justify-content:center}
 .ze-abr-form-tat>.btn-ghost{flex:1 1 auto;justify-content:center}
 /* ---- fin REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG ---- */
+
+/* == REDESIGN-311 · VERBRAUCHSART (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/verbrauchsart/) :
+   a 1440 px, 36 pastilles « zaehlt als dauerhaft » sur 36 fendues en deux
+   moities d ovale (faute 1 de l etalon), le choix rogne en « Nicht
+   angegebe », 36 cibles de 34 px, et l indice de la categorie ecrit sur
+   quatre lignes dans une colonne de 140 px. Ici : une petite pile, le choix
+   a sa largeur naturelle et a 44 px, la pastille sur sa ligne en
+   inline-block (ciblee, jamais sur la classe partagee), l indice derriere
+   une info-bulle. */
+.mvb{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-1);min-width:0}
+.mvb>select.inp{width:auto;max-width:100%;min-height:var(--tap);padding-right:32px}
+.mvb-zeile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+.mvb .wchip{display:inline-block;white-space:nowrap}
+.mvb .mlv-mini{display:block;max-width:24ch}
+.mvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* ---- fin REDESIGN-311 · VERBRAUCHSART ---- */
 `;
