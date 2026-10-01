@@ -92,12 +92,62 @@ function ausnahmenPruefen(ausnahmen) {
   return { ausnahmen: liste.map((a) => ({ sid: txt(a.sid), grund: txt(a.grund), von: txt(a.von) || null })) };
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · L3b — LES TROIS JOURNAUX DU PALIER 3 (concept §7 et §8).
+//
+//  · `erwartungen` — la CONFIRMATION DU MANAGER d'une attente, et son
+//    retrait. « La prestation réalisée ou la confirmation du manager établit
+//    cette attente » : la prestation constatée vient de la Durchführung (sa
+//    porte, pas celle-ci) ; la confirmation du manager s'écrit ICI, avec son
+//    auteur, sa date et son motif. Un journal ajouté en fin : la dernière
+//    décision par Schicht fait foi (`postfachRadar.js#letzteEntscheidungJeSid`).
+//  · `ausnahmen` — les EXCEPTIONS motivées d'une attente confirmée. Le palier 2
+//    les recevait en argument de `kwSchliessen`, et RIEN ne permettait d'en
+//    poser une : une semaine ne pouvait se clore « avec exceptions » que sur
+//    une liste vide. Elles ont désormais leur porte et leur retrait.
+//  · `prioritaeten` — la priorité CHANGÉE À LA MAIN, avec son motif (§8 : « le
+//    manager peut changer une priorité avec un motif ; aucun score opaque
+//    n'est nécessaire »). Une carte par identifiant de tâche : le geste
+//    suivant remplace le précédent.
+//
+//  La même clé `state:ln_postfach`, déjà nommée dans la sauvegarde, la sortie
+//  d'usine et la migration du palier 2 : aucune clé neuve, donc aucune des
+//  trois obligations d'une clé neuve à rouvrir.
+// ------------------------------------------------------------
+const erwartungenAus = (roh) => (roh && Array.isArray(roh.erwartungen) ? roh.erwartungen : []);
+const ausnahmenAus = (roh) => (roh && Array.isArray(roh.ausnahmen) ? roh.ausnahmen : []);
+const prioritaetenAus = (roh) => (roh && roh.prioritaeten && typeof roh.prioritaeten === "object"
+  && !Array.isArray(roh.prioritaeten) ? roh.prioritaeten : {});
+
+/** Les trois niveaux qu'un manager peut poser. Aucun score : un mot. */
+export const PRIORITAETEN = Object.freeze(["hoch", "normal", "niedrig"]);
+
+/** La dernière décision du manager sur une Schicht, lue dans le journal. */
+function letzteErwartung(liste, sid) {
+  const eigene = liste.filter((e) => e && e.sid === sid);
+  return eigene.length ? eigene[eigene.length - 1] : null;
+}
+
 const _lnPostfachRepositoryRoh = {
   // ---------------- lecture ----------------
   /** Toutes les clôtures, la plus récente d'abord. */
   async list() {
     const liste = listeAus(await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] }));
     return liste.slice().sort((a, b) => String(b.am || "").localeCompare(String(a.am || "")));
+  },
+
+  /** 01.10.2026 · L3b — LE MAGASIN ENTIER, en quatre listes. Un magasin
+   *  jamais écrit rend quatre listes VIDES : c'est la vérité, rien n'a été
+   *  confirmé, excepté ni repriorisé. `null` n'arrive jamais d'ici ; c'est
+   *  l'écran qui dit « pas encore lu » tant que la requête n'a pas répondu. */
+  async stand() {
+    const roh = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    return {
+      kwAbschluesse: listeAus(roh).slice(),
+      erwartungen: erwartungenAus(roh).slice(),
+      ausnahmen: ausnahmenAus(roh).filter((a) => a && !a.zurueckgenommenAm),
+      prioritaeten: { ...prioritaetenAus(roh) },
+    };
   },
 
   /** La clôture d'UNE semaine, ou `null`. `null` veut dire « pas close »,
@@ -216,6 +266,188 @@ const _lnPostfachRepositoryRoh = {
     }
     return { abschluss: neu.find((a) => a.id === offen.id) };
   },
+
+  // ---------------- 01.10.2026 · L3b : le radar (§7) ----------------
+  /**
+   *  CONFIRMER UNE ATTENTE. « La prestation réalisée ou la confirmation du
+   *  manager établit cette attente ; une Schicht seulement planifiée reste
+   *  « attente à confirmer ». » Le geste nomme la Schicht par son `sid` (F1),
+   *  et il dit POURQUOI : une obligation de justificatif posée sans motif
+   *  serait une obligation que personne ne saurait relire.
+   *
+   *  @rueckweg erwartungZuruecknehmen
+   */
+  async erwartungBestaetigen({ sid, datum = null, baustelleKey = null, von = null, grund = "" } = {}) {
+    const s = txt(sid);
+    if (!s) return { refus: refus("erwartung_ohne_schicht") };
+    if (!txt(grund)) return { refus: refus("erwartung_ohne_grund", { sid: s }) };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = erwartungenAus(gelesen);
+    // DEUX CLICS NE FONT PAS DEUX CONFIRMATIONS : la dernière décision sur
+    // cette Schicht le dit déjà, et rien n'est réécrit.
+    const zuletzt = letzteErwartung(liste, s);
+    if (zuletzt && zuletzt.art === "bestaetigt") {
+      return { refus: refus("erwartung_schon_bestaetigt", { sid: s, am: zuletzt.am, von: zuletzt.von }) };
+    }
+    const jetzt = new Date().toISOString();
+    const eintrag = {
+      id: `erw:${s}:${jetzt}`, sid: s, art: "bestaetigt",
+      datum: txt(datum) || null, baustelleKey: txt(baustelleKey) || null,
+      am: jetzt, von: txt(von) || null, grund: txt(grund),
+    };
+    await sSet(LN_POSTFACH_KEY, { ...roh, erwartungen: [...liste, eintrag] });
+    invalidate();
+    await spure({
+      aktion: "ln_erwartung_bestaetigt", akteur: eintrag.von, ref: eintrag.id,
+      vorher: "zu bestätigen", nachher: "bestätigt",
+      details: { sid: s, datum: eintrag.datum, baustelleKey: eintrag.baustelleKey, grund: eintrag.grund },
+    });
+    for (const drole of profileMitAnsicht(LN_ANSICHT)) {
+      melde({
+        an: "dispo:" + drole, typ: "ln_erwartung_bestaetigt", prioritaet: "normal",
+        // Une cloche par Schicht et par profil : une seconde confirmation,
+        // après un retrait, remplace la première au lieu de l'empiler.
+        id: `ln-erwartung:${s}:${drole}`,
+        titel: "Leistungsnachweis erwartet",
+        text: "Eine Leistung ist bestätigt: für sie wird ein Leistungsnachweis erwartet.",
+        ziel: { view: LN_ANSICHT },
+      });
+    }
+    return { erwartung: eintrag };
+  },
+
+  /**
+   *  RETIRER LA CONFIRMATION. Elle ne s'efface pas : un retrait s'AJOUTE au
+   *  journal, avec son motif, et la confirmation reste lisible derrière lui.
+   *  Il ne défait JAMAIS un constat de la Durchführung — celui-là se corrige
+   *  par sa propre porte.
+   */
+  async erwartungZuruecknehmen({ sid, von = null, grund = "" } = {}) {
+    const s = txt(sid);
+    if (!s) return { refus: refus("erwartung_ohne_schicht") };
+    if (!String(grund || "").trim()) return { refus: refus("erwartung_ohne_grund", { sid: s }) };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = erwartungenAus(gelesen);
+    const zuletzt = letzteErwartung(liste, s);
+    if (!zuletzt || zuletzt.art !== "bestaetigt") {
+      return { refus: refus("erwartung_nicht_bestaetigt", { sid: s }) };
+    }
+    const jetzt = new Date().toISOString();
+    const eintrag = {
+      id: `erw:${s}:${jetzt}`, sid: s, art: "zurueckgenommen",
+      datum: zuletzt.datum || null, baustelleKey: zuletzt.baustelleKey || null,
+      am: jetzt, von: txt(von) || null, grund: txt(grund),
+    };
+    await sSet(LN_POSTFACH_KEY, { ...roh, erwartungen: [...liste, eintrag] });
+    invalidate();
+    await spure({
+      aktion: "ln_erwartung_zurueckgenommen", akteur: eintrag.von, ref: eintrag.id,
+      vorher: "bestätigt", nachher: "zu bestätigen",
+      details: { sid: s, grund: eintrag.grund, bestaetigtAm: zuletzt.am },
+    });
+    for (const drole of profileMitAnsicht(LN_ANSICHT)) {
+      melde({
+        an: "dispo:" + drole, typ: "ln_erwartung_zurueckgenommen", prioritaet: "normal",
+        id: `ln-erwartung:${s}:${drole}`,
+        titel: "Erwartung zurückgenommen",
+        text: "Die Bestätigung einer Leistung wurde mit Grund zurückgenommen.",
+        ziel: { view: LN_ANSICHT },
+      });
+    }
+    return { erwartung: eintrag };
+  },
+
+  /**
+   *  NOMMER UNE EXCEPTION. « Toutes les attentes confirmées sont couvertes
+   *  par des versions acceptées, ou les exceptions sont explicitement
+   *  motivées. » Une exception sans motif n'en est pas une (§7), et la même
+   *  Schicht n'en porte qu'une à la fois.
+   *
+   *  @rueckweg ausnahmeZuruecknehmen
+   */
+  async ausnahmeSetzen({ sid, von = null, grund = "" } = {}) {
+    const s = txt(sid);
+    if (!s) return { refus: refus("erwartung_ohne_schicht") };
+    if (!txt(grund)) return { refus: refus("ausnahme_ohne_grund", { anzahl: 1 }) };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = ausnahmenAus(gelesen);
+    const schon = liste.find((a) => a && a.sid === s && !a.zurueckgenommenAm);
+    if (schon) return { refus: refus("ausnahme_schon_gesetzt", { sid: s, am: schon.am, von: schon.von }) };
+    const jetzt = new Date().toISOString();
+    const eintrag = {
+      id: `aus:${s}:${jetzt}`, sid: s, grund: txt(grund), von: txt(von) || null, am: jetzt,
+      zurueckgenommenAm: null, zurueckgenommenVon: null, zurueckgenommenGrund: null,
+    };
+    await sSet(LN_POSTFACH_KEY, { ...roh, ausnahmen: [...liste, eintrag] });
+    invalidate();
+    await spure({
+      aktion: "ln_ausnahme_gesetzt", akteur: eintrag.von, ref: eintrag.id,
+      vorher: "offen", nachher: "Ausnahme",
+      details: { sid: s, grund: eintrag.grund },
+    });
+    return { ausnahme: eintrag };
+  },
+
+  /** RETIRER UNE EXCEPTION, avec son motif. L'exception reste inscrite,
+   *  marquée retirée : une semaine close sur elle garde sa trace. */
+  async ausnahmeZuruecknehmen({ sid, von = null, grund = "" } = {}) {
+    const s = txt(sid);
+    if (!s) return { refus: refus("erwartung_ohne_schicht") };
+    if (!String(grund || "").trim()) return { refus: refus("ausnahme_ohne_grund", { anzahl: 1 }) };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const liste = ausnahmenAus(gelesen);
+    const offen = liste.find((a) => a && a.sid === s && !a.zurueckgenommenAm);
+    if (!offen) return { refus: refus("ausnahme_nicht_gesetzt", { sid: s }) };
+    const jetzt = new Date().toISOString();
+    const neu = liste.map((a) => (a === offen
+      ? { ...a, zurueckgenommenAm: jetzt, zurueckgenommenVon: txt(von) || null, zurueckgenommenGrund: txt(grund) }
+      : a));
+    await sSet(LN_POSTFACH_KEY, { ...roh, ausnahmen: neu });
+    invalidate();
+    await spure({
+      aktion: "ln_ausnahme_zurueckgenommen", akteur: txt(von) || null, ref: offen.id,
+      vorher: "Ausnahme", nachher: "offen",
+      details: { sid: s, grund: txt(grund), gesetztAm: offen.am },
+    });
+    return { ausnahme: neu.find((a) => a.id === offen.id) };
+  },
+
+  // ---------------- 01.10.2026 · L3b : la file (§8) ----------------
+  /**
+   *  CHANGER LA PRIORITÉ D'UNE TÂCHE, AVEC SON MOTIF. La tâche est nommée par
+   *  l'identifiant de la file unique de décision (`<règle>:<clé>`) : c'est le
+   *  MÊME objet que la file générale montre, et la priorité posée ici se lit
+   *  des deux côtés. Le geste suivant remplace le précédent (une carte par
+   *  tâche) ; « normal » rend la priorité calculée par les faits.
+   */
+  async prioritaetSetzen({ aufgabeId, stufe, von = null, grund = "" } = {}) {
+    const id = txt(aufgabeId);
+    if (!id) return { refus: refus("ohne_aufgabe") };
+    if (!PRIORITAETEN.includes(txt(stufe))) return { refus: refus("prioritaet_unbekannt", { stufe: txt(stufe) || null }) };
+    if (!txt(grund)) return { refus: refus("prioritaet_ohne_grund", { aufgabeId: id }) };
+    const gelesen = await sGet(LN_POSTFACH_KEY, { kwAbschluesse: [] });
+    const roh = rohAus(gelesen);
+    const karte = prioritaetenAus(gelesen);
+    const alt = Object.prototype.hasOwnProperty.call(karte, id) ? karte[id] : null;
+    // Le même niveau posé deux fois n'écrit rien la seconde fois.
+    if (alt && alt.stufe === txt(stufe)) {
+      return { refus: refus("prioritaet_unveraendert", { aufgabeId: id, stufe: alt.stufe }) };
+    }
+    const jetzt = new Date().toISOString();
+    const eintrag = { aufgabeId: id, stufe: txt(stufe), grund: txt(grund), von: txt(von) || null, am: jetzt };
+    await sSet(LN_POSTFACH_KEY, { ...roh, prioritaeten: { ...karte, [id]: eintrag } });
+    invalidate();
+    await spure({
+      aktion: "ln_prioritaet_gesetzt", akteur: eintrag.von, ref: id,
+      vorher: alt ? alt.stufe : "aus den Fakten", nachher: eintrag.stufe,
+      details: { aufgabeId: id, grund: eintrag.grund },
+    });
+    return { prioritaet: eintrag };
+  },
 };
 
 /**
@@ -230,4 +462,4 @@ const _lnPostfachRepositoryRoh = {
  */
 export const lnPostfachRepository = seriellesRepository(
   LN_POSTFACH_KEY, _lnPostfachRepositoryRoh,
-  { nurLesen: ["list", "fuerKw"], wache: torWache("dateien", { ohneWache: ["list", "fuerKw"] }) });
+  { nurLesen: ["list", "fuerKw", "stand"], wache: torWache("dateien", { ohneWache: ["list", "fuerKw", "stand"] }) });
