@@ -85,6 +85,10 @@ import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "..
 // 01.10.2026 · G5 : la prévision du régime de blocage, par son chemin (elle est
 // pure et sans écran, donc elle n'a pas besoin d'être chargée à la demande).
 import { regimeVorschau, vorschauSatz, registerFortschritt, VORSCHAU_SATZ } from "../modules/verwaltung/regimeVorschau.js";
+// 01.10.2026 · S2 : la prévision du besoin par semaine et par fonction, pure.
+import { bedarfsprognose } from "../lib/bedarfsprognose.js";
+import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
+  VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
 import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
@@ -4908,10 +4912,25 @@ function Dispo(props){
           schreibRechte={data.stammdaten.schreibrechte||null}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
+        {/* 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE entre ici, sous les deux
+            radars existants : une pièce qui expire NOMME les vacations déjà au
+            plan qu'elle touche, et sans `onVorschauAktion` aucun bouton n'est
+            rendu (son banc le mesure : un geste sans effet ne se peint pas).
+
+            LE CATALOGUE DES TITRES EST PASSÉ « null » QUAND IL EST VIDE, et ce
+            n'est pas une coquetterie. L'état racine l'initialise à [] et ne
+            distingue pas « pas encore lu » de « lu et vide » (c'est la mission
+            B3). Une liste vide ferait donc conclure « aucun titre n'expire »
+            pendant le temps d'une requête, sur un sujet de sécurité. Tant que
+            B3 n'a pas donné sa marque de non-lu à cette clé, un catalogue vide
+            se lit « non mesuré », qui est le côté sûr — et un catalogue
+            réellement vide est de toute façon anormal. */}
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
-            akteur={DROLE_LABEL[drole]||"Verwaltung"}/>}
+            akteur={DROLE_LABEL[drole]||"Verwaltung"}
+            weeks={data.weeks} qualis={props.qualis&&props.qualis.length?props.qualis:null}
+            onVorschauAktion={(a)=>go(a.ziel)}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
         {["koord","todosall","ziele","ueberwachung"].includes(view)&&
@@ -4935,13 +4954,19 @@ function Dispo(props){
               lisent ainsi. C'est là où un HOMME doit être nommé — la lecture
               d'un rapport, la pièce qu'on ajoute — que `person` est employée,
               et là seulement. */}
+        {/* 01.10.2026 · S2 : le cockpit tient déjà le plan, l'effectif, le réglage
+            et le dossier personnel ; la seule prop `qualis` complète la lecture,
+            et la règle de la file cesse d'écrire « nicht gemessen ». Même
+            précaution que pour la Verwaltung : un catalogue vide se lit « non
+            lu » tant que la mission B3 n'a pas donné sa marque à cette clé. */}
         {["gfcockpit","berichte","entscheidungen"].includes(view)&&
           <GfCockpit view={view} toast={props.toast} akteur={drole} person={akteurPerson(verlaufAkteur())||""}
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
-            lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}/>}
+            lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}
+            qualis={props.qualis&&props.qualis.length?props.qualis:null}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
             AUFGABEN (F6, section 5 n°10). L'entrée de menu ne bouge pas d'une
             lettre (n°60) : c'est le CONTENU de la vue qui change.
@@ -5639,6 +5664,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // verwenden dieselben Artikel-IDs. Freie Altwerte bleiben sichtbar.
   const planMat=useMaterial();
   const vw=useVerwaltung(); // Bloc 9 : documents obligatoires -> verrou de planification
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 — LA BEDARFSPROGNOSE, par semaine et par fonction.
+  //
+  //  Elle ne juge rien de neuf : elle lit le besoin confirmé, la capacité
+  //  mobilisable et leur écart par les deux juges qui existent déjà. Une
+  //  personne dont la disponibilité n'a PAS été lue n'est pas comptée
+  //  disponible : les inconnues s'affichent à côté de la capacité et ne se
+  //  soustraient jamais du déficit, parce que combler un trou avec des gens
+  //  dont on ne sait rien serait une promesse.
+  //
+  //  Même précaution que les deux autres passages du catalogue des titres :
+  //  vide se lit « non lu » tant que la mission B3 n'a pas donné sa marque à
+  //  cette clé.
+  // ------------------------------------------------------------
+  const bedarfVorschau=useMemo(()=>bedarfsprognose({
+    weeks:data.weeks,sd:data.stammdaten,verf,antraege,schulungen:vw.schulungen,
+    maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,
+    qualis:qualis&&qualis.length?qualis:null,projekte:null,jetzt:new Date()}),
+  [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,qualis]);
   const matCatalog=useMemo(()=>[...new Set([
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
     ...(data.weeks||[]).flatMap(w=>(w.blocks||[]).flatMap(b=>(b.mat||[]).map(m=>clean(m.name)))),
@@ -8477,6 +8521,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               onUebernehmen={(v)=>vorschlagAnwenden(v)}
               onAblehnen={(v)=>setVorschlagAbgelehnt(z=>ablehnungMerken(z,v,week.tag))}
               onSchliessen={()=>setFreiOpen({...freiOpen,[d]:false})}
+              bedarf={bedarfVorschau}
               kopfExtra={<>
               <div style={{display:"flex",flexWrap:"wrap",gap:6,alignItems:"center"}}>
                 <span className={"wchip "+(hatSakra?"green":"red")}>{hatSakra?tt("⭐ Sakra ok"):tt("⚠ kein Sakra")}</span>
@@ -16316,6 +16361,25 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
           {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
         </div>;})()}</Sec>}
+    {/* 01.10.2026 · S2 — L'HORIZON DE LA VORSCHAU, réglable et non caché.
+        Trente jours est le DÉFAUT proposé, pas un nombre écrit dans le code :
+        la lecture retombe sur lui quand le réglage manque ou sort des bornes,
+        et la prévision du besoin en dérive son horizon en semaines pour que
+        deux nombres ne puissent pas diverger.
+
+        DEUX CHOSES RESTENT À WILFRID, et elles sont dans sa liste : trente
+        jours est-il le bon horizon pour l'Einsatzleitung, et faut-il un horizon
+        par profil ? Et qui a le droit de le changer ? La ligne est posée avec le
+        cercle des règles d'exploitation plutôt que celui de la Sperrregel,
+        parce qu'un horizon trop long remplit la file de TOUT LE MONDE : c'est
+        donc un réglage d'exploitation, pas un réglage de la Verwaltung. */}
+    {darfRegelnAendern&&<Sec n="📅" t="VORSCHAU — HORIZONT"
+      sub="Wie weit nach vorn sucht die Vorschau nach Nachweisen, die vor einer geplanten Schicht ablaufen?">
+      <label className="lbl">{tt(VORSCHAU_HORIZONT_LABEL)}
+        <input className="inp" type="number" min={VORSCHAU_HORIZONT_MIN} max={VORSCHAU_HORIZONT_MAX}
+          value={vorschauHorizont(sd)}
+          onChange={(e)=>setStammdaten({...sd,vorschauHorizontTage:Math.trunc(+e.target.value)||VORSCHAU_HORIZONT_STANDARD})}/>
+      </label></Sec>}
     {/* 03.09.2026 — LA PORTE DE LA CLAUSE DU WORTLAUT (§14.2 ; voir
         `rechteSetzen` en tête de ce composant). Treize domaines, la même
         garde que les autres règles d'exploitation. Un haken remplace la liste
