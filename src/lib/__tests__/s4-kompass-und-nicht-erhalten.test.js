@@ -56,7 +56,7 @@ const GERAET = "GSM-R-Gerät";
 const ZELLE = { weekTag: "2026-W41", block: "0", tag: "3" };
 const TAG = "2026-10-08";
 
-const meldung = (extra = {}) => ({
+const meldung = () => ({
   ...ZELLE, datum: TAG, beginn: `${TAG}T22:00:00.000Z`, baustelle: ORT,
   artikel: GERAET, artikelId: "inv-gsmr", person: SAKRA,
   eigentum: "josan", firma: null,
