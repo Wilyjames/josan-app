@@ -48,6 +48,38 @@ Chacune a été mesurée sur un écran réel le 01.10. Elles ne sont pas des avi
 9. **Le seuil absolu dans une mesure.** Chercher « une boîte de moins de 110 px » cache le défaut dès que la boîte en fait 137. Le critère juste est un **rapport** : moins de 60 % de sa rangée et plus de six lignes.
 10. **Le libellé de menu raccourci par la machine.** Un nom de vue ne se coupe pas et ne reçoit pas d'ellipse (clause 270 ③). Quand la place manque, c'est le **nombre d'entrées** qui cède, jamais le mot : mesuré, la barre est passée de cinq à trois cases, et aucun cran de la charte n'aurait suffi (il aurait fallu 9,4 px pour un plus petit cran à 11).
 
+### La onzième, et c'est la plus facile à commettre
+
+**Mesurer à l'œil sur une capture mise à l'échelle.** Une capture d'un téléphone de 375 px revient souvent en 469 px de large : tout y paraît 25 % plus grand, et un rembourrage serré ressemble à un mot tronqué.
+
+Deux fenêtres l'ont payé le 01.10, dans les deux sens :
+
+1. Un « libellé comprimé à 83 px pour 110 demandés », vu sur une capture. Mesuré ensuite par deux méthodes indépendantes (copie hors flux en `width:max-content`, puis somme des boîtes internes), le bouton rendait **83,5 px pour 83,5 px naturels** : aucune compression, la règle le protégeait déjà par un `white-space:nowrap`. La correction a été retirée avant d'être écrite. **Pas de défaut mesuré, pas de règle** : une correction sans cause est la faute n° 8 à l'envers.
+2. L'inverse le même jour : une capture donnait l'impression d'un texte coupé à droite sur l'Audit-Probe. Mesuré, `scrollWidth` égalait `clientWidth` et rien ne débordait. L'impression venait de l'échelle de l'image.
+
+**La règle :** une capture sert à MONTRER, jamais à mesurer. Tout chiffre vient du DOM, et de préférence par deux chemins indépendants qui doivent tomber d'accord.
+
+Et le corollaire, vérifié lui aussi : une sonde qui groupe des éléments par **ordonnée exacte** déclare « seul sur sa ligne » un élément qui ne l'est pas. Grouper par **chevauchement vertical**.
+
+### La douzième : mesurer ce qui est replié
+
+**Un `<details>` fermé rend quand même des `getClientRects()`**, et leur largeur est celle d'une mise en page jamais faite. Mesuré par la fenêtre 2 le 01.10 : un `<pre>` à **76 px de large et 29 lignes** dans un écran de 355, c'est-à-dire l'image exacte des « mots écrits à la verticale ». Elle a écrit une règle CSS contre ce chiffre, puis son A/B l'a démentie : une fois le dépliant OUVERT, **306 px et 6 lignes**, et la règle ne changeait rien.
+
+Ce piège est **pire que l'`innerText` vide** sous un parent replié : un vide se voit, un nombre plausible se croit.
+
+Deux gestes, dans cet ordre :
+
+1. **Ouvrir tout ce qui se replie avant de mesurer** (`details[open]`, panneaux, accordéons).
+2. **Faire l'A/B dans la feuille avant de poser une règle** : retirer la règle et remesurer. Si rien ne bouge, la règle ne corrige rien, et elle serait une correction sans cause.
+
+### La treizième : prendre un saut de ligne dur pour une colonne étroite
+
+Une boîte de ligne étroite n'est pas forcément un texte comprimé : **ce peut être la boîte d'un saut de ligne dur**. La fenêtre 2 a eu **dix faux suspects** avant de corriger sa méthode, et deux vrais défauts derrière eux (une date coupée après son trait d'union, une unité orpheline).
+
+Le critère juste : n'accuser une lettre seule sur sa ligne qu'en **attribuant chaque CARACTÈRE à sa boîte**, par un `Range` posé caractère par caractère, et non en lisant la largeur des rectangles.
+
+C'est la même famille que les fautes n° 9 et n° 11 : la mesure est juste, le **critère** est faux, et c'est pire qu'une mesure absente parce qu'il a l'air de travailler.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
@@ -92,5 +124,24 @@ Un écran n'est pas redessiné tant que les six points suivants ne sont pas rend
 4. **Deux mesures concordantes** par largeur. Une mesure seule attrape un à-coup de la machine.
 5. Le balayage du conteneur **au pixel** quand le défaut peut vivre dans un intervalle : trois largeurs passent entre deux plages et ne voient rien. Cinq cents itérations coûtent moins qu'un redimensionnement.
 6. Le compte des ancres **inchangé** avant et après.
+7. **Aucun nom de personne réelle sur le cliché.** Voir ci-dessous : c'est une condition, pas une politesse.
 
 Rien ne se dit beau sans avoir été regardé.
+
+---
+
+## 7. Le masque, avant chaque cliché
+
+**Les données de démonstration portent des noms de personnes RÉELLES.** `src/lib/demoData.js` en contient cinq, et le 01.10.2026 une capture de la campagne les a montrés dans le tableau « Team des Tages ». La capture a été remplacée, mais **l'ancienne reste dans l'histoire du dépôt** : c'est précisément pour cela que la règle se pose avant le cliché et non après.
+
+La règle des captures du 10.09 vaut donc **aussi en démonstration** : aucun nom ni téléphone de personne réelle, et les colonnes « Gemeldet als », « Abgerechnet als », « Aufenthalt » masquées.
+
+**Le geste**, à poser dans la page par `javascript_tool`, **après chaque navigation et avant chaque cliché** (l'app re-rend ses nœuds, un masque posé une fois ne tient pas) : le contenu de `scripts/handbuch/maskieren-im-fenster.js`. Il rend le nombre de remplacements faits ; **zéro sur un écran qui montre des personnes est un signal**, pas un succès.
+
+Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fier :
+
+1. Il vaut pour la **démonstration** (`?dev=dispo`) seulement. Sur des données de production la liste est fausse : il faut une autre source, ou **ne pas capturer**.
+2. Il vide les colonnes par `visibility:hidden` et non `display:none`, pour que **la mise en page ne bouge pas** entre l'avant et l'après. Une colonne retirée décalerait tout et la comparaison ne vaudrait plus rien.
+3. Il ne touche pas les **initiales des pastilles d'avatar** (« FN », « DH »). À juger écran par écran.
+
+Et la liste des noms vient de `src/lib/demoData.js` : elle se relit quand ce fichier change.

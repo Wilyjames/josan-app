@@ -2061,6 +2061,7 @@ export default {
     "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Un contact demande au moins un nom ou un numéro de téléphone.",
     "Eine Bemerkung braucht einen Text.": "Une remarque demande un texte.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Aucun fichier lu pour l'instant — il n'y a rien à confirmer.",
+    "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.": "Le fichier ne contient aucune semaine — il n'y a rien à confirmer.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Aucun fichier lu pour l'instant — rien n'est dit ici du classeur, parce que rien n'a encore été lu.",
   // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
   // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
@@ -12721,6 +12722,7 @@ export default {
     "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "A contact needs at least a name or a phone number.",
     "Eine Bemerkung braucht einen Text.": "A remark needs a text.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "No file read yet — there is nothing to confirm.",
+    "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.": "The file contains no week — there is nothing to confirm.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "No file read yet — nothing is said here about the workbook, because nothing has been read yet.",
   // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
   // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
@@ -23369,6 +23371,7 @@ export default {
     "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Bir kişi kaydı en az bir ad ya da bir telefon numarası gerektirir.",
     "Eine Bemerkung braucht einen Text.": "Bir not bir metin gerektirir.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Henüz hiçbir dosya okunmadı — onaylanacak bir şey yok.",
+    "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.": "Dosyada hiçbir hafta yok — onaylanacak bir şey yok.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Henüz hiçbir dosya okunmadı — burada dosya hakkında bir şey yazmıyor, çünkü henüz hiçbir şey okunmadı.",
   // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
   // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
@@ -34018,6 +34021,7 @@ export default {
     "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Kontakt wymaga co najmniej nazwiska albo numeru telefonu.",
     "Eine Bemerkung braucht einen Text.": "Uwaga wymaga treści.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Nie wczytano jeszcze żadnego pliku — nie ma czego potwierdzać.",
+    "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.": "Plik nie zawiera żadnego tygodnia — nie ma czego potwierdzać.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Nie wczytano jeszcze żadnego pliku — nie ma tu nic o skoroszycie, bo nic jeszcze nie zostało wczytane.",
   // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
   // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que
@@ -44673,6 +44677,7 @@ export default {
     "Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.": "Un contact are nevoie cel puțin de un nume sau de un număr de telefon.",
     "Eine Bemerkung braucht einen Text.": "O observație are nevoie de un text.",
     "Noch keine Datei gelesen — es gibt nichts zu bestätigen.": "Niciun fișier citit încă — nu există nimic de confirmat.",
+    "Die Datei enthält keine Woche — es gibt nichts zu bestätigen.": "Fișierul nu conține nicio săptămână — nu există nimic de confirmat.",
     "Noch keine Datei gelesen — hier steht nichts über die Mappe, weil noch nichts gelesen wurde.": "Niciun fișier citit încă — aici nu se spune nimic despre registru, pentru că nu s-a citit încă nimic.",
   // 29.09.2026 — MISSION W1 (clause 241) : la cloche d'une Schicht va à la
   // personne « abgerechnet als ». Le libellé du Verlauf, et le motif que

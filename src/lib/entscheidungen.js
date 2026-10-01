@@ -84,8 +84,20 @@
 // ============================================================
 import { ansichtenVon, istProfil } from "./roles.js";
 import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
+// Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
+// les sept mots sont au dictionnaire dans les cinq langues.
+import { DAYS } from "./dates.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
+/** Une date, et pas un nombre qui lui ressemble (01.10.2026, clause 311).
+ *  Elle s'écrit en ISO, « 2026-10-05 », ou à l'allemande, « 05.10.2026 » ou
+ *  « 05.10.26 ». Un indice de jour de semaine, 0 à 6, n'en est pas une, et
+ *  c'est précisément lui qui s'affichait « 01.01.00 ». */
+const istDatum = (v) => /^\d{4}-\d{2}-\d{2}/.test(text(v)) || /^\d{2}\.\d{2}\.\d{2,4}$/.test(text(v));
+/** Le jour de la SEMAINE, quand la source n'a envoyé que son indice. Elle rend
+ *  le mot allemand, qui est une clé du dictionnaire : l'écran le traduit, il
+ *  ne le fabrique pas. Hors de zéro à six, elle ne rend rien. */
+const wochentagName = (v) => (/^[0-6]$/.test(text(v)) ? DAYS[Number(text(v))] : null);
 const norm = (v) => text(v).toLowerCase();
 
 // ------------------------------------------------------------
@@ -821,7 +833,32 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
   const r = regel;
   const objekt = o || null;
   const sid = objekt ? objekt.sid : "";
-  const tag = objekt ? objekt.tag : "";
+  // ------------------------------------------------------------
+  //  01.10.2026 · UN INDICE DE JOUR N'EST PAS UNE DATE (clause 311).
+  //
+  //  MESURÉ À L'ÉCRAN, au téléphone et à l'ordinateur. La carte « Schicht auf
+  //  Problem-Status » affichait « Frist 01.01.00 » dans le champ des décisions
+  //  et « FRIST 0 » dans le Kompass, et sa ligne de noms disait
+  //  « Karlsruhe Gbf · 0 · Karlsruhe Gbf ».
+  //
+  //  LA CAUSE, remontée jusqu'à sa source : `blockDays` (woche.js) rend
+  //  `{ tag: d }` où `d` est l'indice de la boucle, 0 à 6 — le jour de la
+  //  SEMAINE, pas une date. Cet indice descendait ici tel quel, servait de
+  //  repli à la `frist`, et l'écran le formatait en date. Le premier janvier
+  //  2000 n'était pas une échéance : c'était lundi.
+  //
+  //  LA RÈGLE : une date est une date. `tag` n'est retenu que s'il en a la
+  //  forme ; sinon il vaut `null`, et l'écran dit alors son absence avec les
+  //  mots qu'il a déjà pour cela (« Keine Frist bekannt »). Un inconnu nommé
+  //  vaut mieux qu'une date inventée, et c'est le neuvième interdit de la
+  //  charte : ni un zéro à la place d'un inconnu, ni une valeur fabriquée.
+  // ------------------------------------------------------------
+  //  L'INDICE NE SE PERD PAS POUR AUTANT. Il dit le jour de la semaine, et
+  //  c'est une information : il voyage sous son propre nom, comme un MOT
+  //  traduisible, jamais dans le champ d'une date.
+  const tagRoh = objekt ? objekt.tag : "";
+  const tag = istDatum(tagRoh) ? text(tagRoh) : null;
+  const wochentag = tag ? null : wochentagName(tagRoh);
   const beginn = objekt ? objekt.beginn : "";
   // Le chantier : son champ propre d'abord ; à défaut le nom, mais SEULEMENT
   // quand l'objet n'a pas de Schicht (un titre de chantier `lnFehlt` est un
@@ -858,6 +895,7 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     baustelle: baustelle || null,
     sid: sid || null,
     tag: tag || null,
+    wochentag: wochentag || null,
     beginn: beginn || null,
     // La date limite vient de l'objet quand il en porte une ; sinon le départ
     // de la Schicht fait foi (« départ proche »). Jamais une date calculée à
