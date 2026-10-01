@@ -4628,7 +4628,12 @@ function Dispo(props){
           mitarbeiter={data.stammdaten.mitarbeiter||[]}
           schreibRechte={data.stammdaten.schreibrechte||null} toast={props.toast}/>}
         {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
-        {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
+        {/* 01.10.2026 : l'écran ne déduit plus l'acteur du profil (il écrivait
+            « Projektmanager » pour tout le monde sauf la direction, jusque dans
+            les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
+            source que les zones de signature de la Phase C (l. 4120). */}
+        {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
+          akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
