@@ -158,6 +158,24 @@ const PASSES = [
     onRueckgabe: async () => ({ ok: true }), onZustand: async () => ({ ok: true }),
     onVersion: async () => ({ ok: true }), onSchliessen: RIEN, toast: RIEN,
   })],
+  // Wortlaut 270 ④ — la QM-Freigabe, à donner puis donnée, par un profil du
+  // domaine « qm_freigabe » : chacun de ses deux gestes n'existe que dans un
+  // des deux états, d'où deux passes.
+  ["Kontrolle · QM-Freigabe à donner", () => createElement(KontrolleVorbereiten, {
+    week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: "2099/0001",
+    dokumente: [], akteur: "Beispiel Prüfer", darfSchreiben: true,
+    darfFreigeben: true, onFreigeben: async () => ({ art: "erteilt" }),
+    onFreigabeZurueckziehen: async () => ({ art: "zurueckgezogen" }),
+    onVorbereiten: async () => ({ ok: true }), onSchliessen: RIEN, toast: RIEN,
+  })],
+  ["Kontrolle · QM-Freigabe donnée", () => createElement(KontrolleVorbereiten, {
+    week: SEMAINE, bi: 0, startTag: 0, sd: { kunden: [] }, akte: "2099/0001",
+    dokumente: [], akteur: "Beispiel Prüfer", darfSchreiben: true,
+    freigabe: { version: "2.0", am: "2099-01-04T09:00:00.000Z", von: "Beispiel Prüfer", rolle: "chefin" },
+    darfFreigeben: true, onFreigeben: async () => ({ art: "erteilt" }),
+    onFreigabeZurueckziehen: async () => ({ art: "zurueckgezogen" }),
+    onVorbereiten: async () => ({ ok: true }), onSchliessen: RIEN, toast: RIEN,
+  })],
   ["Hôte · état vide", () => createElement(PhaseCSchirme, {
     ziel: { schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: "gibt-es-nicht" },
     data: DATA, drole: "verwaltung", akteur: "Beispiel Prüfer", schreibRechte: null, toast: RIEN,

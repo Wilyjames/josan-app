@@ -757,7 +757,7 @@ td.r,th.r{white-space:nowrap}
 @keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
 .modal-h{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-xl)}
 .modal-x{margin-left:auto;background:none;border:none;font-size:var(--fs-4xl);color:var(--tx-muted);line-height:1}
-.modal-b{padding:16px 18px 24px;display:flex;flex-direction:column}
+.modal-b{--modal-b-oben:16px;padding:var(--modal-b-oben) 18px 24px;display:flex;flex-direction:column}
 .modal-b .btn-prim{margin-top:14px}
 
 /* ---------- Print ---------- */
@@ -1568,7 +1568,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}
- .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:78px}
+ /* 30.09.2026 : 78 px lisaient « Deutscl » a 768 (84 demandes) ; la borne suit la police. */
+ .mbt-lang{height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-sm);font-weight:700;padding:0 6px;color:#12253D;max-width:calc(6.5em + 24px)}
  .mbt svg{width:18px;height:18px}
  .plan-toolbar{flex-wrap:wrap;gap:8px;max-width:100%}
  .seg2{flex-wrap:wrap;max-width:100%;row-gap:3px}
@@ -1576,8 +1577,13 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:26px 0 64px rgba(0,0,0,.5);border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
  .side.open{transform:translateX(0)!important}
+ /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
+    106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur
+    les 70 premiers pixels de l ecran : un voile gris le long du bord gauche
+    de chaque page, a 768 comme a 375 px (mesure). */
+ .side.no-print.open{box-shadow:26px 0 64px rgba(0,0,0,.5)}
  .side-brand{display:flex!important;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-bottom:1px solid rgba(194,154,75,.16);margin:0;flex:0 0 auto}
  .side-close{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;width:38px;height:38px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#C4CEDA;font-size:var(--fs-xl);cursor:pointer;flex:0 0 auto;padding:0;line-height:1}
  .side-close:active{transform:scale(.93)}
@@ -2553,6 +2559,20 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .ln-verlauf{display:flex;flex-direction:column;gap:2px}
 .ln-vrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-md)}
 .seg2.wrap{flex-wrap:wrap}
+/* 30.09.2026 · Wortlaut 270 ① — LES ONGLETS DES LEISTUNGSNACHWEISE TIENNENT
+   SUR UNE LIGNE AU TELEPHONE. La revue premium du 30.09 les a photographies
+   a 375 px sur cinq lignes, avant le moindre contenu. Sous 430 px la rangee
+   defile dans son cadre, comme les filtres des Aufgaben (.aufg-filter), et
+   l ecran ramene l onglet ouvert au milieu (LnManagementView, reiterRef).
+   Le selecteur porte trois classes parce que deux regles plus fortes ou
+   plus tardives l emporteraient sinon : .seg2.wrap juste au-dessus, et
+   .seg2 button{flex:1 1 auto} du bloc telephone. Au bureau, rien ne
+   change : la rangee revient a la ligne comme avant. */
+@media(max-width:430px){
+ .seg2.wrap.ln-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:thin;max-width:100%}
+ .seg2.wrap.ln-reiter>button{flex:none}
+}
 [data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
@@ -4516,8 +4536,11 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
-.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:44px;
   min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+/* 01.10.2026 : min-height 44px et non 0 — l'input absolu remplit un cadre qui fait déjà 44 px,
+   la valeur ne change rien à l'écran ; mais la cible du doigt se MESURE sur l'input (loi du
+   pouce, banc F2 ⑥ à 375 px), et « 100 % d'un parent » ne se calcule pas hors navigateur. */
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
@@ -4547,6 +4570,12 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .lohn-feld{display:flex;flex-direction:column;gap:5px;min-width:0;flex:0 1 auto}
 .lohn-feld>.lbl{margin:0}
 .inp.w-monat{width:calc(12ch + 44px)}
+/* 30.09.2026 — UN MOIS NE SE ROGNE PAS DANS UN EN-TETE. La rangee .sec-h
+   passe a la ligne ; le champ de mois, lui, s y laissait retrecir, et
+   « September 2026 » se lisait « September 202 » (mesure a 768 px, en-tete
+   des Buero-Stunden : 158 px pour 199 demandes). Il garde sa largeur
+   naturelle, et descend a la ligne quand la place manque. */
+.sec-h>.inp[type=month]{flex:0 0 auto}
 .lohn-feld-datei{flex:1 1 22ch}
 .lohn-feld-datei .filebtn{justify-content:flex-start;text-align:left;max-width:100%;min-width:0;min-height:44px}
 .lohn-feld-datei .filebtn>span{min-width:0;overflow-wrap:anywhere}
@@ -4646,6 +4675,14 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 .datum-anzeige{left:11px;right:34px;font-size:var(--fs-md);letter-spacing:.1px}
 .datum-icon{right:9px;font-size:var(--fs-sm)}
 input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100%}
+/* 30.09.2026 — LA LARGEUR D UN MOIS. La regle de Wilfrid (« la largeur d une
+   date, jamais celle de sa colonne ») vaut pour le mois aussi, mais un mois
+   ne s ecrit pas en douze signes : « September 2026 » en demande 119 px la
+   ou le champ ne lui en laissait qu environ 110, et se lisait « September
+   202 » (mesure a 768 px, en-tete des Buero-Stunden). Quinze signes couvrent
+   le plus long des mois des six langues ; sous 560 px la regle d apres
+   rend toujours la pleine largeur. */
+input[type=month].inp{width:calc(15ch + 44px)}
 .tbl td .datum-feld.inp{min-height:36px}
 @media(max-width:560px){.datum-feld.inp,input[type=date].inp,input[type=month].inp{width:100%}}
 /* ALLE AUFGABEN — ALLE ABTEILUNGEN (Wilfrid 18 h 15 : « redesign, c est grossier » ; 18 h 20 : « trop d espace aux dates ») */
@@ -4902,14 +4939,18 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 /* -- Telephone (<=560) : la coquille entiere. -- */
 @media(max-width:560px){
   /* 1 · BARRE DU HAUT — le titre sur UNE ligne avec ellipse, les outils au
-        pouce. Le selecteur de langue et les doublons (.m-dup) sont deja
-        caches a 640 : ils vivent dans le pied du tiroir. La cloche reste. */
+        pouce. Les doublons (.m-dup) sont caches a 640 : ils vivent dans le
+        pied du tiroir. La cloche reste, et le selecteur de langue AUSSI
+        (n439 : « la langue reste atteignable sur telephone »).
+        30.09.2026 — il lisait « Deuts » : 60 px pour une langue qui en
+        demande 80 (mesure a 375 px, la plus longue des six). Sa borne suit
+        maintenant la police, et la barre garde sa place (224 px sur 343). */
   .mainbar{padding:8px 10px;gap:6px;row-gap:6px}
   .mainbar-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-lg)}
   .mainbar-tools{gap:5px;flex:0 0 auto;margin-left:auto}
   .burger,.mainbar .mbt{width:44px;height:44px;min-width:44px;min-height:44px;font-size:var(--fs-xl)}
   .burger{font-size:var(--fs-2xl)}
-  .mainbar .mbt-lang{min-height:44px;max-width:60px;padding:0 4px;font-size:var(--fs-xs);text-align:center}
+  .mainbar .mbt-lang{min-height:44px;max-width:calc(6.5em + 24px);padding:0 4px;font-size:var(--fs-xs);text-align:center}
   .mainbar .nbell{width:44px;height:44px;min-width:44px;min-height:44px}
   .mainbar .nbell-wrap{flex:0 0 auto}
 
@@ -4971,6 +5012,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
     max-height:90dvh;display:flex;flex-direction:column;border-radius:18px}
   .modal-h{flex:0 0 auto}
   .modal-b,.modal-bg[role=dialog]>.modal>div:not(.modal-h):not(.m-actions){flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  /* 30.09.2026 : ICI .modal-b devient le defileur ; son air haut est donc
+     ce que ses en-tetes colles doivent couvrir (.sd-kopf, .iv-kopf). Au
+     bureau le defileur est la carte .modal, sans rembourrage : rien a
+     couvrir, et le decalage reste a zero. */
+  .modal-b{--modal-b-klebt:var(--modal-b-oben)}
   .modal>.m-actions,.modal .m-actions{flex:0 0 auto;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px}
   .m-actions>button,.m-actions .btn,.m-actions .btn-ghost,.m-actions .btn-prim{width:100%;min-width:0;min-height:44px;justify-content:center}
   .modal .inp,.modal>.inp,.modal textarea.inp{width:100%;max-width:100%}
@@ -6567,6 +6613,12 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
      vivaient EN LIGNE dans le JSX — des paddings hors echelle que personne
      ne pouvait relire ni reprendre en theme sombre. */
 .frage-box{max-width:460px;width:92vw}
+/* 30.09.2026 — LA QUESTION AU-DESSUS DE TOUT VOILE DE CONTENU. Elle vivait
+   au niveau de .modal-bg (50) : le voile de la phase C (60), l apercu d un
+   fichier (120) et .k2-modal (1000) la couvraient, et la question posee
+   depuis eux restait derriere, invisible. Elle passe au-dessus d eux, et
+   reste sous le tiroir du telephone et ses voiles (8500 et plus). */
+.modal-bg.frage-bg{z-index:1100}
 .frage-b{padding:var(--sp-1) 22px 0}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
@@ -8063,6 +8115,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 @media (max-width:430px){
   .sd-telefon,.iv-telefon{width:100%;max-width:100%;border-radius:0;border-left:none;border-right:none;padding:12px;box-shadow:none}
   .sd-telefon .sd-zeile,.iv-telefon .iv-zeile,.sd-telefon .sd-neu,.iv-telefon .iv-ziele{flex-direction:column;align-items:stretch}
+  /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Les
+     bases du bureau (160 px pour un champ, 180 px pour le choix de la
+     categorie) sont des LARGEURS de ligne ; la ligne mise en colonne, elles
+     donnaient un menu de 180 px et des champs de 160 px de haut (mesure a
+     375 px : contacts et Hinweise du Schicht-Detail). La colonne rend a
+     chaque enfant sa hauteur propre. */
+  .sd-telefon .sd-neu>*{flex:0 0 auto}
   .sd-telefon .sd-wert,.iv-telefon .iv-roh{flex:1 1 auto;width:100%}
   .sd-telefon .sd-eigentum-f{min-width:0}
   .sd-telefon .sd-weg{margin-left:0}
@@ -8364,6 +8423,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .kvb-e-grund{color:${C.slate};font-size:var(--fs-sm)}
 .kvb-akt{display:flex;gap:8px;flex-wrap:wrap}
 .kvb-akt>button{min-height:44px}
+/* Wortlaut 270 ④ : les gestes de la QM-Freigabe, sous le Vorlagenstand. Une
+   rangee a elle, et non .kvb-akt : celle-ci est le PIED de l ecran (filet,
+   rembourrage, bande collee au bas), et le geste de l ecran reste
+   « Kontrollbogen vorbereiten ». Libérer est un acte rare du QM : un bouton
+   secondaire, a sa largeur au bureau, sur la ligne au pouce. */
+.kvb-freigabe{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kvb-freigabe>button{min-height:var(--tap)}
 /* L'apercu du document vit dans son propre cadre : .dka apporte deja le sien,
    on ne lui en ajoute pas un second. */
 .kvb-dok{padding-top:14px}
@@ -8374,6 +8440,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
   .kvb-label{flex:1 1 auto}
   .kvb-akt,.kvb-wahl{flex-direction:column;align-items:stretch}
   .kvb-akt>button,.kvb-wahl .chip-pick{width:100%;justify-content:center}
+  .kvb-freigabe>button{width:100%;justify-content:center}
   .kvb-tage{display:grid;grid-template-columns:1fr;gap:6px}
   .kvb-tag{width:100%}
 }
@@ -8977,7 +9044,33 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 .mobbar button.on{color:var(--akzent)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
  background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
-.mobbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
+   SUSPENSION. La revue premium du 30.09 lisait « Entscheid… » et
+   « Zahlen-C… » : a 375 px un bouton laisse 71 px au texte, et 40 des 63
+   libelles allemands du menu en demandent plus. La regle n°60 interdit de
+   les raccourcir. Le libelle passe donc sur deux lignes, coupe a la cesure
+   de la langue de l app (hyphens lit le lang de la page, que i18n.js pose a
+   chaque changement de langue) ; un navigateur sans dictionnaire pour
+   cette langue coupe le mot sans trait plutot que d en cacher la fin, et
+   c est « break-word » qui porte ce secours, jamais « anywhere » : la garde
+   du 13.09 (v10.ein-wort-bricht-nicht-in-der-mitte) reserve « anywhere » aux
+   seules regles qui portent un jeton insecable, parce qu il ramene la largeur
+   MINIMALE de la boite a un caractere - le defaut « GESPERR / T FUR / BUEP »
+   que Wilfrid a fait corriger partout. Ici les deux valeurs rendent la meme
+   coupure, parce que .mobbar button porte deja flex:1 1 0 et min-width:0 :
+   la largeur du bouton ne vient pas de son contenu, et le mot trop long est
+   coupe dans les deux cas. « break-word » est donc le meme rendu sans la
+   largeur minimale d un caractere. Les
+   deux lignes sont TOUJOURS reservees : la barre garde sa hauteur quand la
+   vue ouverte change, et les pictogrammes restent sur une meme ligne. Les
+   deux lignes restent un plafond : seul un libelle qui en demanderait
+   trois (quelques longues phrases en francais et en roumain) perd sa fin,
+   et il la perd en fin de seconde ligne, jamais au milieu de son premier
+   mot. La barre mesure 61,5 px et .mobbar-platz lui en reserve 64. */
+.mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
+ -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ min-height:calc(2em * var(--lh-eng))}
 
 /* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
       alignee a droite au bout du formulaire ; au telephone, une colonne
@@ -9008,6 +9101,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .schirm-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);
   padding:var(--sp-2) 0;padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
  .schirm-akt{margin-left:0}
+ /* 30.09.2026 — EN COLONNE, LA BASE D UN ENFANT DEVIENT SA HAUTEUR. Le titre
+    d un ecran porte souvent une base de LARGEUR (.ze-kopf-t 280 px,
+    .ef-kopf-t 260 px) : l en-tete mis en colonne, elle devenait une
+    hauteur, 280 px pour 45 px de titre, et un trou de 268 px sous
+    « Zeiterfassung » (mesure a 375 px). La colonne rend a chaque enfant sa
+    hauteur propre, pour tous les ecrans du patron. Le :not() donne a la
+    regle le poids qu il faut contre les blocs de module, ecrits apres. */
+ .schirm-kopf>:not(.schirm-akt){flex-basis:auto}
  .schirm-akt>button{flex:1 1 auto;min-height:var(--tap);justify-content:center}
  /* La carte respire moins, mais elle respire. */
  .card{padding:var(--sp-3);border-radius:var(--r-s)}
@@ -9329,10 +9430,19 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       Les marges negatives rendent au fond la largeur de la carte, que le
       rembourrage de .akt lui prenait ; le rembourrage les restitue en
       espace. C est la seule facon de coller un en-tete DANS une carte
-      rembourree sans que le contenu passe a nu sous lui. -- */
+      rembourree sans que le contenu passe a nu sous lui.
+      30.09.2026 — LA BANDE AU-DESSUS DE L EN-TETE. Un collant se colle au
+      bord du CONTENU de son defileur, pas a son bord exterieur : avec top 0,
+      l en-tete s arretait a 24 px du haut du voile, et dans ce rembourrage
+      le contenu defilait a la vue (mesure au navigateur : « Anlage B … »,
+      les en-tetes de tableau, au-dessus de « Baustellenkontrolle
+      vorbereiten »). Il colle donc a l oppose de l AIR du voile (section 11,
+      --voile-luft) : defile, il couvre la bande ; au repos, rien ne bouge.
+      La zone sure du haut n entre pas dans le calcul : le rembourrage de
+      l en-tete ne la porte pas, et un titre ne se glisse pas sous l encoche. -- */
 .phc-panel>.akt>.akt-kopf,.phc-panel>.dka>.dka-kopf,
 .phc-panel>.ckl>.ckl-kopf,.phc-panel>.kvb>.kvb-kopf{
- position:sticky;top:0;z-index:3;background:var(--flaeche);
+ position:sticky;top:calc(var(--voile-luft, 0px) * -1);z-index:3;background:var(--flaeche);
  margin-top:calc(var(--sp-4) * -1);
  margin-left:calc(var(--sp-4) * -1);
  margin-right:calc(var(--sp-4) * -1);
@@ -9420,8 +9530,13 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  margin-top:var(--sp-2);padding-top:var(--sp-3);
  border-top:1px solid var(--linie-weich)}
 .akt-akt>button,.dka-akt>button,.ckl-akt>button,.kvb-akt>button{min-height:var(--tap)}
+/* 30.09.2026 — LA MEME BANDE, EN BAS. Le pied collait a 24 px du bas du
+   voile, et des cellules du tableau defilaient dessous (mesure au
+   navigateur). Il colle a l oppose de TOUT le rembourrage bas du voile,
+   air et zone sure : son propre rembourrage porte deja la zone sure, et
+   ses boutons restent au-dessus de l indicateur d accueil. */
 .phc-panel>.ckl>.ckl-akt{
- position:sticky;bottom:0;z-index:2;background:var(--flaeche);
+ position:sticky;bottom:calc((var(--voile-luft, 0px) + var(--sicher-unten)) * -1);z-index:2;background:var(--flaeche);
  margin-left:calc(var(--sp-4) * -1);margin-right:calc(var(--sp-4) * -1);
  margin-bottom:calc(var(--sp-4) * -1);
  padding-left:var(--sp-4);padding-right:var(--sp-4);
@@ -9574,12 +9689,31 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       lui-meme (un panneau qui defile ne doit pas entrainer la page
       derriere lui) et il respecte les zones sures du telephone. Le
       rembourrage s AJOUTE a la hauteur sans border-box : les deux boites
-      le portent deja, on ne le defait pas. -- */
+      le portent deja, on ne le defait pas.
+      30.09.2026 — L AIR DU VOILE EST NOMME (--voile-luft), une fois par
+      largeur : l en-tete et le pied colles (section 2) s en servent pour
+      coller a son oppose, et un air change ici ne rouvre pas la bande. -- */
+/* -- LE DEFAUT QUI A OUVERT CETTE BANDE, MESURE AU NAVIGATEUR (Nachtrag du
+      30.09, 08h12) : le voile portait 24 px de padding-top, et l en-tete
+      collant (.ckl-kopf, .kvb-kopf, .akt-kopf, .dka-kopf : sticky, top 0) se
+      fixait A 24 PX du bord. Le contenu defilait dans la bande laissee
+      au-dessus de lui : des lignes de la Checkliste passaient A NU sur le
+      voile, au-dessus de leur propre en-tete.
+      LA CAUSE : le voile EST le conteneur de defilement, et son top se lit par
+      rapport a sa zone visible ; un rembourrage POSE SUR LE VOILE ne defile
+      pas, donc l en-tete ne peut pas monter plus haut que lui.
+      LE REMEDE RETENU (fenetre voisine 000ee400, fusion 4b99ac8e) : l air
+      reste sur le voile mais il porte un nom, et l en-tete se decale de
+      -(--voile-luft) pour se coller au bord malgre lui ; le pied fait
+      l inverse en bas. Les deux cotes du defaut sont ainsi fermes, sans
+      rendre l espace au panneau. -- */
 .phc-voile{overscroll-behavior:contain;
- padding-top:calc(var(--sp-5) + var(--sicher-oben));
- padding-bottom:calc(var(--sp-5) + var(--sicher-unten));
+ --voile-luft:var(--sp-5);
+ padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+ padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
  padding-left:calc(var(--sp-3) + var(--sicher-links));
  padding-right:calc(var(--sp-3) + var(--sicher-rechts))}
+.phc-voile>.phc-panel{margin-top:var(--sp-5)}
 /* ---- LE TELEPHONE GARDE LE DERNIER MOT : les media queries de ce bloc
         sont ici, apres toutes ses regles de bureau. ---- */
 @media(max-width:430px){
@@ -9621,10 +9755,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .lnw-wahl>.inp{max-width:100%}
  /* Le voile serre ses marges : au telephone, chaque pixel de largeur
     appartient au contenu, zones sures comprises. */
- .phc-voile{padding-top:calc(var(--sp-2) + var(--sicher-oben));
-  padding-bottom:calc(var(--sp-2) + var(--sicher-unten));
+ /* L air est plus mince au telephone, et il reste NOMME : l en-tete et le
+    pied colles se decalent de cette valeur-la, pas d une autre. */
+ .phc-voile{--voile-luft:var(--sp-2);
+  padding-top:calc(var(--voile-luft) + var(--sicher-oben));
+  padding-bottom:calc(var(--voile-luft) + var(--sicher-unten));
   padding-left:calc(var(--sp-2) + var(--sicher-links));
   padding-right:calc(var(--sp-2) + var(--sicher-rechts))}
+ .phc-voile>.phc-panel{margin-top:var(--sp-2)}
  .phc-panel>.empty,.phc-leer{padding:var(--sp-5) var(--sp-3)}
 }
 /* ---- fin ANKER-P2-PHASEC ---- */
@@ -9744,8 +9882,15 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       donc meme raffinement — c est deja la doctrine des regles d origine,
       qui les nomment ensemble. -- */
 /* 2.1 · L en-tete colle (mesure 4). Il deborde le rembourrage du panneau
-   pour que rien ne passe dans la marge, et il reprend le rayon du haut. */
-.sd-kopf,.iv-kopf{position:sticky;top:0;z-index:3;background:inherit;
+   pour que rien ne passe dans la marge, et il reprend le rayon du haut.
+   30.09.2026 — ET RIEN NE PASSE AU-DESSUS DE LUI. Un collant se colle au
+   bord du CONTENU de son defileur : au telephone le defileur est .modal-b,
+   dont le rembourrage haut (16 px) laissait une bande ou le Schicht-Detail
+   defilait a la vue au-dessus de son propre titre (mesure a 375 px : les
+   puces et les lignes du Nachweis). Il colle a l oppose de cet air, et
+   seulement la ou .modal-b defile (--modal-b-klebt, bloc 560 px) : au
+   bureau le defileur n a pas d air, et un decalage y couperait le titre. */
+.sd-kopf,.iv-kopf{position:sticky;top:calc(var(--modal-b-klebt, 0px) * -1);z-index:3;background:inherit;
  margin:calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0;
  padding:var(--sp-4) var(--sp-4) var(--sp-2);
  border-radius:var(--r-m) var(--r-m) 0 0;
@@ -10466,6 +10611,55 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin F1-UNTERSCHRIFT ---- */
 
+/* ---- L2-LNW-BEARBEITEN · 30.09.2026 · Wortlaut 263 : le Leistungsnachweis
+        vorbereitet se corrige a la main avant l envoi. Une grille de champs
+        qui passe a une colonne sous 430 px, un tiroir par feuille, et des
+        cibles de 44 px. Une colonne que le bureau du donneur d ordre remplit
+        n est pas un champ grise : elle porte son motif a la place (S38).
+        Aucune couleur en dur : tout vient des jetons du theme. ---- */
+.lnwb{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnwb-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.lnwb-kopf h4{margin:0;font-size:var(--fs-md);color:${C.ink}}
+.lnwb-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-leer{margin:0;color:${C.slate2};font-size:var(--fs-xs)}
+.lnwb-warn{margin:0;color:${C.amber};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnwb-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnwb-gruppe h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnwb-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnwb-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnwb-label{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-eingabe{display:flex;align-items:center;gap:var(--sp-1);min-width:0}
+.lnwb-eingabe .inp{flex:1 1 auto;min-width:0;min-height:var(--tap)}
+.lnwb-zurueck{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-2)}
+.lnwb-gesperrt{gap:var(--sp-1)}
+.lnwb-grund{color:${C.slate2};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnwb-tab{border:1px solid ${C.line};border-radius:10px;background:${C.card};min-width:0}
+.lnwb-tab>summary{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ min-height:var(--tap);padding:var(--sp-2);cursor:pointer;color:${C.ink};
+ font-size:var(--fs-sm);font-weight:600}
+.lnwb-zeile{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2);border-top:1px solid ${C.line};min-width:0}
+.lnwb-zeile-leer{background:${C.lineSoft}}
+.lnwb-z-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnwb-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.lnwb-akt>button{min-height:44px}
+.lnwb-zu{gap:var(--sp-2)}
+@media(max-width:430px){
+ .lnwb-felder{grid-template-columns:1fr}
+ .lnwb-akt>button{width:100%}
+}
+/* La cellule que le vordruck laisse blanche par regle : elle n est pas un
+   manque, donc elle ne porte ni le mot ni la couleur du manque. */
+.dka-frei{background:${C.lineSoft}}
+.dka-zeile-leer td{background:${C.lineSoft}}
+/* ---- fin L2-LNW-BEARBEITEN ---- */
+
 /* ---- F1-DOKUMENT-AUSGANG · 29.09.2026 · Wortlaut 248 : la piece sort,
         telechargee, imprimee, par WhatsApp ou par l app. La liste des
         personnes du plan porte une case par personne qui a acces a l app ;
@@ -11026,7 +11220,11 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
       garde SA ligne et SA phrase : un bandeau unique dirait « une erreur »
       sans dire laquelle. -- */
 .blr-neu{margin-top:var(--sp-3)}
-.blr-neu .inp[type=file]{min-height:var(--tap);padding:var(--sp-2)}
+/* Wortlaut 270 ② (30.09) : le champ natif du navigateur laisse la place au
+   bouton de la maison. Le champ reste pour recevoir les fichiers, hors de la
+   vue ; le bouton garde sa largeur au bureau et prend la ligne au pouce. */
+.blr-datei-in{display:none}
+.blr-neu .blr-datei-knopf{min-height:var(--tap);align-self:flex-start}
 .blr-entwurf{margin-top:var(--sp-2)}
 .blr-entwurf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
  white-space:nowrap}
@@ -11095,6 +11293,7 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .blr-aufg-wahl{min-width:0;width:100%}
  .blr-aufg-akt button{width:100%}
  .blr-neu-akt button{width:100%}
+ .blr-neu .blr-datei-knopf{align-self:stretch}
  .blr-hist-z{min-width:0}
  .blr-griff{display:none}
  .blr-befehle{flex-direction:column;align-items:stretch;
@@ -11238,6 +11437,14 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  background:none;border:none;cursor:pointer;font-family:inherit;
  font-size:var(--t-klein);line-height:1;color:var(--tx-muted);
  border-radius:var(--r-s);opacity:0;transition:opacity var(--tr-fix),color var(--tr-fix)}
+/* 30.09.2026 — LE CADENAS ETAIT RETOMBE DANS LE FLUX. .side-nav button (et,
+   en tiroir, .side-nav button:not(.side-grp-h)) pose position:relative a
+   TOUT bouton du menu, et l emportait sur la classe seule : le cadenas
+   prenait une ligne de 44 px sous chaque titre de groupe (mesure a 768 px,
+   et vu a 1280 et 375 : un vide sous GESCHAEFTSFUEHRUNG, KOORDINATION,
+   STATISTIK, PLANUNG). Le meme poids que la regle qui l ecrasait, ecrit
+   apres elle : il revient en haut a droite de son groupe. */
+.side-nav button.side-grp-pin{position:absolute}
 .side-grp:hover .side-grp-pin,.side-grp-pin:focus-visible,
 .side-grp-pin[aria-pressed=true]{opacity:1}
 .side-grp-pin:hover{color:var(--akzent)}
@@ -11541,6 +11748,75 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .nw-mat-wrap,.nw-sek .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 /* ---- fin ANKER-S1-NACHWEIS ---- */
+/* ============================================================
+   == ANKER-W2-PLANKONFLIKTE == LA QUESTION QUE LA FUSION NE TRANCHE PAS,
+   ET LA PASTILLE DE QUI PLANTE EN MEME TEMPS.
+   29.09.2026 — clause 241 (2) du Wortlaut, mission W2.
+
+   DEUX PIECES, ET AUCUNE COULEUR EN DUR. Tout vient des jetons de P0
+   (--flaeche, --tinte, --linie, --tx-muted, --st-*, --sp-*, --r-*, --t-*,
+   --tap, --lese). Le theme sombre suit sans qu une seule regle sombre soit
+   ecrite ici : c est le role du jeton, et c est la charte 4B.
+
+   LE RENDU EST UNE EXIGENCE (clause 228). Sur ordinateur, les deux cotes
+   d un conflit sont COTE A COTE, parce que c est une comparaison et qu une
+   comparaison se lit d un regard. Sous 430 px ils passent l un sous
+   l autre, en une colonne, cibles de 44 px, sans defilement horizontal :
+   un mot trop long se coupe (overflow-wrap) au lieu de pousser la boite.
+
+   UNE PASTILLE DE STATUT SE LIT DANS SA PASTILLE : .wchip porte deja ses
+   dix jetons, ce bloc ne repeint aucun statut et ne colore aucun bouton.
+   Aucun !important n est ajoute ; le plafond de 105 ne monte pas.
+   (Rappel propre a ce fichier : aucun accent grave dans un commentaire.)
+   =================================================================== */
+.pk-wrap{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pk-kopf{flex-wrap:wrap;gap:var(--sp-2)}
+.pk-titel{min-width:0;overflow-wrap:break-word}
+.pk-erklaerung{margin:0;max-width:var(--lese);
+ font-size:var(--t-klein);line-height:var(--lh-lesen);color:var(--tx-muted)}
+.pk-leer{margin:0}
+.pk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pk-fall{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.pk-ort{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.pk-feld{font-size:var(--t-kopf);font-weight:var(--fw-stark);
+ line-height:var(--lh-eng);color:var(--tinte);overflow-wrap:break-word}
+.pk-wo{font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word;min-width:0}
+/* Les deux cotes : une comparaison, donc une grille de deux colonnes egales
+   qui ne descend jamais sous la largeur lisible d une valeur. */
+.pk-seiten{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-3);min-width:0}
+.pk-seite{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche)}
+.pk-quelle{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted);
+ line-height:var(--lh-eng);overflow-wrap:break-word}
+.pk-wert{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word;word-break:break-word}
+.pk-knopf{margin-top:auto;min-height:var(--tap);justify-content:center}
+.pk-gespeichert{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.pk-fehler{margin:0}
+.pk-fuss{margin-top:0}
+/* -- LA PASTILLE DE PRESENCE. Discrete a cote du nom du Kasten : elle
+      informe, elle ne reclame rien. Le point vit a l interieur de la
+      pastille et prend sa couleur, donc le theme sombre le suit. -- */
+.pp-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1);
+ min-width:0;vertical-align:middle}
+.pp-chip{display:inline-flex;align-items:center;gap:var(--sp-1);max-width:14ch}
+.pp-punkt{flex:0 0 auto;width:7px;height:7px;border-radius:var(--r-voll);
+ background:currentColor}
+.pp-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:430px){
+ /* Une colonne, et le pied d actions prend toute la largeur au pouce. */
+ .pk-seiten{grid-template-columns:1fr}
+ .pk-fall{padding:var(--sp-2)}
+ .pk-fuss .pk-knopf{width:100%}
+ .pp-chip{max-width:10ch}
+}
 
 /* ============================================================
    == ANKER-E3-LNDOSSIER == E3 · 30.09.2026 — LE LN-DOSSIER (.lnd-*),
@@ -12400,6 +12676,54 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
 }
 /* ---- fin ANKER-F2-UNTERKUNFT-ENTSCHEIDUNG ---- */
 /* ============================================================
+   == ANKER-269-TANKGELD-ODER-UNTERKUNFT == LE CONTROLE AVANT L UEBERWEISUNG
+   30.09.2026 . Wortlaut 269, le message de la Chefin sur le Tankgeld.
+   Un encadre sur la carte de Freigabe : le Tank de la semaine, la route
+   tous les jours contre une Unterkunft plus un aller et un retour, le
+   prix de bascule, le repos. Il signale, il ne refuse rien : la couleur
+   dit l urgence, le bouton reste celui de la maison.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   =================================================================== */
+.kf-uk-pruef{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);border:1px solid var(--st-warn);
+ background:var(--st-warn-fl);color:var(--tinte);min-width:0}
+.kf-uk-pruef.hoch{border-color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+.kf-uk-pruef-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);font-size:var(--t-klein)}
+.kf-uk-pruef-l{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.kf-uk-wahl{display:flex;flex-direction:column;gap:var(--sp-1);margin:var(--sp-2) 0;padding:var(--sp-2);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);min-width:0}
+.kf-uk-wahl>.chk{min-height:var(--tap);font-size:var(--t-klein)}
+/* La liste « Unterkunft-Bedarf prüfen » (concept du 30.09, paragraphe 3) :
+   filtres par orientation, candidat saisi a la main, motif, fiche de
+   recherche, etapes jusqu a la reservation. */
+.uke-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.uke-filter>.chip-pick{min-height:var(--tap)}
+.uke-neu{border:1px solid var(--linie-weich);border-radius:var(--r-s);padding:var(--sp-2);min-width:0}
+.uke-neu>summary{cursor:pointer;min-height:var(--tap);list-style:none}
+.uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
+ overflow-wrap:break-word}
+.uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
+.uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
+.uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
+.uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;font-family:var(--jf-mono);
+ font-size:var(--t-mikro);background:var(--flaeche-tief);border-radius:var(--r-s);
+ padding:var(--sp-2);margin:var(--sp-1) 0}
+.uke-schritte{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
+/* Wortlaut 271 : les logements connus, le retour de fin de sejour, le bilan
+   prevu contre reel. */
+.uke-bilanz{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.uke-bekannt{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2);
+ border:1px solid var(--st-ok);border-radius:var(--r-s);background:var(--st-ok-fl);min-width:0}
+.uke-bekannt-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ overflow-wrap:break-word}
+.uke-bekannt-z>.btn-ghost{min-height:var(--tap)}
+.uke-rueckblick{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+/* Wortlaut 273 : au-dessus de la limite de Wirtschaftlichkeit du dossier. */
+.uke-ueber{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+/* ---- fin ANKER-269-TANKGELD-ODER-UNTERKUNFT ---- */
+/* ============================================================
    == ANKER-W3-NAMENSWAHL == LE CHAMP QUI PROPOSE (clause 241 ③, rendu 228)
 
    CE QU IL REMPLACE : la datalist native k2-manames et ses deux soeurs
@@ -12485,6 +12809,183 @@ input[type=date].inp,input[type=month].inp{width:calc(12ch + 44px);max-width:100
  .nwahl-refus{font-size:var(--t-klein)}
 }
 /* ---- fin ANKER-W3-NAMENSWAHL ---- */
+/* ============================================================
+   == ANKER-W4-ASSISTENT == LE PANNEAU DE LA PLANUNGSASSISTENZ
+   29.09.2026 — clauses 228 (rendu premium) et 241 ④ (l'assistant
+   explique, et propose selon le style).
+
+   BLOC NOMME. Il n'ecrit AUCUN jeton : P0 les tient, ce bloc les cite.
+   Aucune couleur en dur, aucune declaration marquee importante, aucun
+   degrade neuf, aucune ombre au-dela de --sh-3 — les quatre plafonds de
+   la charte 4B restent ou ils sont. (Le mot du troisieme plafond ne
+   s'ecrit meme pas ici : le banc de W4 balaie le bloc entier, commentaires
+   compris, et un plafond qu'on nomme dans sa propre preuve n'est plus une
+   preuve.)
+
+   CE QU IL TIENT, SECTION 4C.
+    · Telephone (<= 430 px) : UNE colonne, en-tete COLLANT (il cite
+      .schirm-kopf, qui passe deja en colonne), pied d'actions EN BAS et
+      pleine largeur par .aktionen-unten, cibles de 44 px (--tap) sur
+      chaque geste, aucun defilement horizontal (les noms et les motifs
+      cassent), zones sures par --sicher-*.
+    · Ordinateur : largeur de lecture bornee par --lese sur les phrases,
+      colonnes alignees pour que deux candidats se comparent LIGNE A
+      LIGNE (c'est tout l'objet d'une explication), survol court,
+      focus visible partout.
+
+   LA LIGNE D EXPLICATION EST UNE GRILLE, PAS UNE SUITE DE BOITES. Quatre
+   colonnes fixes — signe, critere, valeur, points — pour qu'un oeil
+   descende la colonne des points sans la chercher. Sous 620 px elle se
+   replie sur deux lignes : la valeur et les points restent COTE A COTE,
+   parce que c'est leur couple qui se lit.
+
+   UN TERME QUI NE PESE PAS garde sa ligne, en --tx-muted : le retirer
+   rendrait le total inexplicable (U2.1 F5).
+   =================================================================== */
+.w4a{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.w4a-kopf{background:var(--flaeche);gap:var(--sp-3)}
+.w4a-kopf-t{min-width:0;flex:1 1 auto}
+.w4a-kopf h3{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-eng)}
+.w4a-sub{margin-top:2px;font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+/* La ligne du style porte depuis la clause 250 (6) le NOM du planificateur :
+   un nom composé ne sort donc plus de la colonne au téléphone. */
+.w4a-stil{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.2px;text-transform:uppercase;color:var(--akzent-tx);
+ overflow-wrap:break-word;min-width:0}
+.w4a-x{margin-left:auto;min-width:var(--tap);min-height:var(--tap);
+ display:inline-flex;align-items:center;justify-content:center;
+ background:none;border:1px solid var(--linie);border-radius:var(--r-knopf);
+ color:var(--tx-muted);font-size:var(--t-kopf);cursor:pointer;
+ transition:border-color var(--tr-fix),color var(--tr-fix)}
+.w4a-x:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.w4a-x:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* Les deux emplacements que le panneau ouvre a son appelant : la bande de
+   faits du jour, et le reglage du bareme. Ils portent la densite de la
+   maison et rien d autre — leur contenu est celui de l appelant. */
+.w4a-fakten{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.w4a-barem{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
+.w4a-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;min-width:0}
+.w4a-filter .chip-pick{min-height:var(--tap)}
+.w4a-seg{margin-bottom:0}
+
+.w4a-liste{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+
+/* ---- LES CARTES DE PROPOSITION ---- */
+.w4a-karte{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ transition:border-color var(--tr-fix),box-shadow var(--tr-fix)}
+.w4a-karte:hover{border-color:var(--linie-stark);box-shadow:var(--sh-2)}
+.w4a-warnung{border-left:3px solid var(--st-warn)}
+.w4a-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-karte-t{font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);
+ overflow-wrap:break-word}
+.w4a-karte-namen{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);
+ line-height:var(--lh-text);overflow-wrap:break-word}
+.w4a-karte-e{margin:0;max-width:var(--lese);font-size:var(--t-klein);color:var(--tx-muted);
+ line-height:var(--lh-lesen);overflow-wrap:break-word}
+.w4a-karte-basis{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);min-width:0}
+.w4a-karte-basis .k{font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.3px;
+ color:var(--tx-muted)}
+.w4a-karte-basis .v{font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;color:var(--tinte)}
+.w4a-karte-basis .r{color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.w4a-karte-refus{margin-top:0}
+.w4a-karte-akt{margin-top:var(--sp-2);padding-top:var(--sp-2);justify-content:flex-start}
+.w4a-karte-akt .btn-prim{width:auto;padding:10px 18px;font-size:var(--t-text);min-height:var(--tap)}
+.w4a-karte-akt .btn-ghost{min-height:var(--tap)}
+
+/* ---- LES CANDIDATS ---- */
+.w4a-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche-tief);min-width:0}
+.w4a-gruppe-t{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.w4a-hinweis{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.w4a-kandidat{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) 0;border-bottom:1px solid var(--linie-weich)}
+.w4a-kandidat:last-child{border-bottom:none}
+.w4a-kandidat-gesperrt{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.w4a-kandidat-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.w4a-kandidat-n{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.w4a-kandidat-m{font-size:var(--t-klein);color:var(--st-gefahr);line-height:var(--lh-text);
+ overflow-wrap:break-word}
+.w4a-warum{margin-left:auto;min-height:var(--tap)}
+.w4a-einplanen{width:auto;padding:9px 16px;font-size:var(--t-klein);min-height:var(--tap)}
+
+/* ---- L EXPLICATION : QUATRE COLONNES, ALIGNEES ---- */
+.w4a-gruende{display:flex;flex-direction:column;gap:2px;
+ padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--akzent);
+ background:var(--flaeche-tief);border-radius:var(--r-s);min-width:0}
+.w4a-gruende-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+ font-size:var(--t-klein);margin-bottom:var(--sp-1)}
+.w4a-gruende-kopf .num{margin-left:auto;font-weight:var(--fw-zahl);
+ font-variant-numeric:tabular-nums}
+.w4a-grund{display:grid;grid-template-columns:auto minmax(0,1fr) auto 4.5em;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);
+ line-height:var(--lh-text);min-width:0;padding:2px 0}
+.w4a-grund .wchip{justify-self:start}
+.w4a-grund-t{min-width:0;overflow-wrap:break-word}
+.w4a-grund-w{color:var(--tx-muted);text-align:right;font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+.w4a-grund-p{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-grund-m{grid-column:2 / -1;font-style:normal;font-size:var(--t-mikro);
+ color:var(--tx-muted);overflow-wrap:break-word}
+.w4a-inert{color:var(--tx-muted)}
+
+/* ---- LA SECTION « WARUM » ---- */
+.w4a-warum-kopf{margin:0;max-width:var(--lese);font-size:var(--t-klein);
+ color:var(--tx-muted);line-height:var(--lh-lesen)}
+.w4a-warum-z{display:grid;grid-template-columns:minmax(0,1fr) 5em auto;
+ align-items:baseline;gap:var(--sp-2);font-size:var(--t-klein);padding:var(--sp-1) 0;
+ border-bottom:1px solid var(--linie-weich);min-width:0}
+.w4a-warum-z:last-child{border-bottom:none}
+.w4a-warum-t{min-width:0;overflow-wrap:break-word}
+.w4a-warum-a{text-align:right;font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums}
+.w4a-warum-g{text-align:right;color:var(--tx-muted);font-variant-numeric:tabular-nums;
+ overflow-wrap:break-word}
+
+/* Le chiffre de ce panneau s aligne en chiffres tabulaires meme hors
+   tableau : .tbl td.num ne vaut que dans une cellule. */
+.w4a .num{font-variant-numeric:tabular-nums}
+
+/* ---- LE TELEPHONE GARDE LE DERNIER MOT ---- */
+@media(max-width:620px){
+ /* La ligne d explication se replie : le critere sur sa ligne, la valeur
+    et les points ENSEMBLE sur la suivante — c est leur couple qui se lit. */
+ .w4a-grund{grid-template-columns:auto minmax(0,1fr) auto}
+ .w4a-grund-w{grid-column:2}
+ .w4a-grund-p{grid-column:3}
+}
+@media(max-width:430px){
+ .w4a{gap:var(--sp-2);padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+ /* Le panneau MESURE lui-meme la fenetre (fensterBreite) et se marque.
+    La marque n est pas decorative : au telephone le panneau prend toute la
+    largeur et perd ses bords lateraux, comme .sd-telefon le fait deja pour
+    le Schicht-Detail. Une classe citee par un ecran et declaree nulle part
+    n obtient rien, sans erreur et sans trace (DESIGN-PREMIUM section 9) —
+    celle-ci a une regle.
+    (Rappel propre a ce fichier : aucun accent grave dans un commentaire,
+    il refermerait le literal.) */
+ .w4a-telefon{width:100%;max-width:100%;border-radius:0;
+  border-left:none;border-right:none;padding:var(--sp-3);box-shadow:none}
+ /* UNE colonne, partout, et rien ne depasse en largeur. */
+ .w4a-karte-kopf,.w4a-kandidat-kopf{flex-direction:column;align-items:flex-start}
+ .w4a-kandidat-gesperrt{flex-direction:column;align-items:flex-start}
+ .w4a-warum{margin-left:0;width:100%;justify-content:center}
+ .w4a-einplanen{width:100%;justify-content:center}
+ .w4a-karte-akt{flex-direction:column;align-items:stretch}
+ .w4a-karte-akt .btn-prim,.w4a-karte-akt .btn-ghost{width:100%;justify-content:center}
+ .w4a-filter .chip-pick{flex:1 1 auto;justify-content:center}
+ /* La section « Warum » perd sa troisieme colonne : la part suffit au
+    pouce, le poids par unite reste lisible dessous. */
+ .w4a-warum-z{grid-template-columns:minmax(0,1fr) auto}
+ .w4a-warum-g{grid-column:1 / -1;text-align:left}
+}
+/* ---- fin ANKER-W4-ASSISTENT ---- */
+
 
 /* ===================================================================
    == ANKER-W7-FUNKTIONSLISTE == LA LISTE DE TOUS LES MITARBEITER,

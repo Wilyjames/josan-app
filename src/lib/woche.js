@@ -14,6 +14,14 @@ import { istAtws, boxenZahl } from "./atws.js";
 // MEME `lnwTagNormalisieren`, et `nachweisNormalisieren` est la porte unique du
 // niveau Kasten (cle `n` du bloc compact).
 import { nachweisNormalisieren, lnwTagNormalisieren, buchstabeVon } from "./nachweis.js";
+// 30.09.2026 · Wortlaut 254 — LA MARQUE « EIGENTUM DER MASSNAHME » DU KASTEN.
+// Meme doctrine que `nachweisNormalisieren` : la regle vit ailleurs (la fenetre
+// voisine l'a posee dans `modules/einsatzsteuerung/zusatz.js`, et `checkliste.js`
+// la lit deja de la), elle est CITEE et jamais recopiee. Deux normalisations du
+// meme champ auraient diverge au premier mot ajoute — c'est l'histoire que ce
+// fichier raconte lui-meme a propos du Zusatz. `zusatz.js` n'importe rien de
+// `woche.js` (son en-tete le promet) : aucun cycle.
+import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js";
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
@@ -477,7 +485,15 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // quelque chose après normalisation — une semaine sans Nachweis garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
     // sans rien perdre. Même invariant d'aller-retour que `sid`, `boxen` et `z`.
-    ...(nachweisNormalisieren(b.nachweis)?{n:nachweisNormalisieren(b.nachweis)}:{})}))};}
+    ...(nachweisNormalisieren(b.nachweis)?{n:nachweisNormalisieren(b.nachweis)}:{}),
+    // Wortlaut 254 — L'EIGENTUM DU KASTEN, clé `e`, à côté de `n`.
+    //
+    // Même invariant d'aller-retour que `n` : la clé n'est POSÉE que lorsqu'il
+    // reste quelque chose après normalisation. Un Kasten sans marque garde
+    // exactement le volume qu'il avait, et une semaine ancienne se relit sans
+    // rien perdre ni rien gagner — surtout pas un « Josan » par habitude, que
+    // personne n'a posé (« un inconnu ne se montre pas comme un fait », n°450).
+    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -564,7 +580,11 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu
     // ergänzen » — jamais un gabarit ni un Kunde supposés.
-    ...(nachweisNormalisieren(b.n)?{nachweis:nachweisNormalisieren(b.n)}:{})}))};}
+    ...(nachweisNormalisieren(b.n)?{nachweis:nachweisNormalisieren(b.n)}:{}),
+    // Wortlaut 254 : la marque du Kasten n'est RESTITUÉE que si elle a été
+    // enregistrée. Un Kasten ancien n'a donc pas de champ `eigentum` du tout,
+    // et la Checkliste le lit « unbekannt » — jamais une propriété supposée.
+    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.
@@ -657,6 +677,47 @@ export function istLetzteSchicht(block,tag){
   if(!days.length||!Number.isInteger(d))return false;
   return !days.some((x,i)=>i!==d&&tagHatDaten(block,i));
 }
+// ============================================================
+//  W1 · 29.09.2026 — LA PERSONNE EFFECTIVE D'UNE LIGNE, EN UN SEUL ENDROIT.
+//
+//  Wortlaut (241) : « attention ce n est que les mitarbeiter qui sont sur
+//  abgerechnet als qui doivent recevoir la notification du schicht. En ce
+//  moment ce soit les mitarbeiter qui sont a gemeldet als qui recoivent les
+//  notifications du systeme et c est falsch. »
+//
+//  La regle elle-meme n'est pas neuve : `weekEinsaetze` ecrivait deja
+//  `ab||gm`, `teamHatSakra` (l. 966) la redisait mot pour mot, et
+//  `personDerZelle` (einsatzsteuerung/logic.js, NAMENSFELDER) la redisait une
+//  troisieme fois. Trois copies d'une regle, c'est trois endroits ou la
+//  corriger — et le defaut de la clause 241 vit justement dans un QUATRIEME
+//  chemin (la cloche) qui ne la disait pas du tout.
+//
+//  Cette fonction est donc le SEUL endroit ou « abgerechnet prime sur
+//  gemeldet » est ecrit. Elle est volontairement sans Stammdaten : elle lit
+//  la CELLULE, rien d'autre — ce qui la rend appelable depuis `woche.js`
+//  sans importer `einsatzsteuerung/logic.js` (qui, lui, importe
+//  `weekEinsaetze` : le cycle serait immediat). La resolution par les
+//  Stammdaten — l'homonyme, la fiche disparue — est la couche du dessus :
+//  `effektivePerson` (modules/einsatzsteuerung/personen.js), qui APPELLE
+//  celle-ci et n'en recopie pas la regle.
+//
+//  `quelle` dit d'OU vient la personne, et c'est ce que la cloche doit
+//  savoir : `"abgerechnet"` (quelqu'un a ete substitue), `"gemeldet"`
+//  (« wie gemeldet » — la colonne abgerechnet vide est son placeholder, pas
+//  une absence de personne), `null` (la ligne ne porte personne ce jour-la).
+//  Jamais `""` pour dire « on ne sait pas » : une ligne vide est une ligne
+//  vide, et elle le dit.
+// ============================================================
+/** La personne EFFECTIVE d'une cellule de jour : `{ name, maId, quelle }`.
+ *  `quelle` ∈ "abgerechnet" | "gemeldet" | null. */
+export function effektiveZelle(pd){
+  const z=pd||{};
+  const ab=clean(z.abgerechnet);
+  if(ab)return{name:ab,maId:clean(z.abMaId),quelle:"abgerechnet"};
+  const gm=clean(z.gemeldet);
+  if(gm)return{name:gm,maId:clean(z.maId),quelle:"gemeldet"};
+  return{name:"",maId:"",quelle:null};
+}
 // ---------- Flatten & Compute (Name = ABGERECHNET ALS ueberall - Ausnahme: Doppelschicht = GEMELDET ALS) ----------
 // CORRECTION 08.08 (500 scenarios, famille 20) : la garde s'arretait a
 // `if(!week)`. Une semaine SANS blocs — donnee legacy, semaine a peine creee,
@@ -669,13 +730,26 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
     (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
-      const name=ab||gm;if(!name)return;
+      // W1 (29.09.2026) : la regle « abgerechnet prime » n'est plus ecrite
+      // ici — elle est dans `effektiveZelle`, seule. `name` vaut exactement
+      // ce qu'il valait (`ab||gm`) ; ce qui s'AJOUTE, c'est l'identifiant
+      // effectif, que `stornoNotifikationen` lisait deja sous le nom `e.maId`
+      // et que PERSONNE ne posait : la cloche d'une annulation retombait donc
+      // toujours sur la resolution par le nom, donc sur le premier homonyme.
+      const eff=effektiveZelle(pd);
+      const name=eff.name;if(!name)return;
       // CORRECTION 08.08 (S001) : `weekTag` MANQUAIT sur l'Einsatz. La clé d'un
       // Leistungsnachweis est `tag|bloc|jour` — sans le tag de semaine, tout
       // consommateur devait le deviner. abschlussPruefung se rabattait sur
       // `e.tag`, un INDEX DE JOUR : la clé valait « 0|0|0 » au lieu de
       // « KW33|0|0 », et aucun LN déposé n'était jamais retrouvé.
-      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,funktion:normFunktion(pd.funktion),
+      const e={id:`${week.tag}_${bi}_${d}_${pi}`,weekTag:week.tag,tag:d,name,gm,ab,
+        // W1 : l'identifiant de la personne EFFECTIVE (`abMaId` si quelqu'un
+        // est substitue, `maId` sinon) et d'ou il vient. Une semaine ancienne
+        // n'en porte pas : le champ vaut "" et l'appelant retombe sur le nom,
+        // comme partout ailleurs (U0.1). Jamais `null` pour dire « vide ».
+        maId:eff.maId,personQuelle:eff.quelle,
+        funktion:normFunktion(pd.funktion),
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
@@ -1050,7 +1124,9 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
     const pd=(p&&p.perDay&&p.perDay[d])||{};
     if(!isSakraFn(pd.funktion))return false;
     // Le remplaçant prime sur le remplacé : c'est LUI qui sera là.
-    const name=clean(pd.abgerechnet)||clean(pd.gemeldet);
+    // W1 (29.09.2026) : la troisième copie de la règle est retirée — c'est
+    // `effektiveZelle` qui la porte, et elle seule.
+    const name=effektiveZelle(pd).name;
     if(!name||!abs||!datum)return true;      // sans nom ni absences connues, la fonction fait foi
     return !isAbsent(abs,name,datum);
   });

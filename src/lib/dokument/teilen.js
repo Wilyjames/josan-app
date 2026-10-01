@@ -163,6 +163,48 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
 }
 
 /**
+ *  30.09.2026 · Wortlaut 263 ⑥ — LE RETOUR AU LEISTUNGSNACHWEIS-MANAGER.
+ *
+ *  « Ensuite le ln signer doit pouvoir etre tellecharger en pdf, et egalement
+ *  renvoyer par pdf au leistungsnachweis manager » (Wilfrid, 30.09).
+ *
+ *  Une cloche par PROFIL qui tient le Leistungsnachweis — les profils dont le
+ *  menu porte la vue « ln », lus à la matrice (`roles.js#profileMitAnsicht`)
+ *  et jamais recopiés ici. L'adresse `dispo:<drole>` est celle du routage
+ *  strict (Wortlaut 17.07) : seul ce profil la reçoit. La cible est la vue
+ *  « ln », et elle EXISTE chez chacun d'eux par construction — c'est la
+ *  condition même de la liste.
+ *
+ *  L'`id` est déterministe par document ET par profil : un second retour du
+ *  même document remplace la cloche au lieu de l'empiler.
+ *  `unterzeichner` nomme QUI a signé ; sans lui, la phrase ne prétend rien.
+ */
+export function managerMeldungen(dokument, gabarit, drolen, { dateiId = null, von = "", unterzeichner = [] } = {}) {
+  const D = normDokument(dokument);
+  if (!D || !txt(dateiId)) return [];
+  const betreff = dokumentBetreff(D, gabarit);
+  const namen = (Array.isArray(unterzeichner) ? unterzeichner : []).map(txt).filter(Boolean);
+  const text = [
+    namen.length ? `Unterschrieben von: ${namen.join(", ")}.` : "",
+    txt(von) ? `Zurückgemeldet von ${txt(von)}.` : "",
+    "Das unterschriebene PDF ist angehängt.",
+  ].filter(Boolean).join(" ");
+  return (Array.isArray(drolen) ? drolen : [])
+    .map(txt).filter(Boolean)
+    .map((drole) => ({
+      id: `dokument-zurueck-${D.id}-${drole}`,
+      an: `dispo:${drole}`,
+      typ: "dokument_unterschrieben_zurueck",
+      prioritaet: "wichtig",
+      titel: betreff,
+      text,
+      dateiId: txt(dateiId),
+      dokumentId: D.id,
+      ziel: { view: "ln" },
+    }));
+}
+
+/**
  *  LES CLOCHES DE L'APP — une par destinataire qui a une fiche. Le document
  *  part avec son PDF (`dateiId`, la pièce que la porte a rangée) : la cloche
  *  sait déjà montrer une pièce jointe (NotificationCenter, « 📎 Anhang »).

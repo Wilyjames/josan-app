@@ -101,7 +101,11 @@ function laengstesWort(doc, text, taille, fett = false) {
 //        { art: "hinweis", text },
 //        { art: "kaesten", titel, zeilen: [{ nr, label }] },   // cases à cocher, VIDES
 //      ],
-//      unterschriften: [{ label, id?, recht? }] }       // id + recht : signable dans l'app (Wortlaut 260)
+//      unterschriften: [{ label, id?, recht?, blockschrift? }] }
+//        · id + recht : signable dans l'app (Wortlaut 260) ;
+//        · blockschrift: { vonZone, firma } : une zone de PAPIER qui porte, en
+//          lettres, la firme et le nom de la signature d'une AUTRE zone —
+//          écrite seulement quand cette zone-là est signée (Wortlaut 263 ⑤).
 //
 //  `normGabarit` ne remplit rien non plus : un gabarit sans `abschnitte` rend
 //  `null` là où un `|| []` aurait fait croire à un document vide mais valide.
@@ -402,9 +406,26 @@ export async function messeDokumentPdf(gabarit, dokument, opt = {}) {
       const wortW = laengstesWort(doc, label, FS.klein, false);
       if (wortW > zellW) ueberlaeufe.push({ ort: "unterschrift", feld: label, label, text: label, breite: wortW, maxBreite: zellW });
       const s = txt(u.id) ? signiert.get(txt(u.id)) || null : null;
+      // 30.09.2026 · Wortlaut 263 ⑤ — « Firma und Name des SAKRA in
+      // Blockschrift ». Une zone de PAPIER peut porter, en lettres, la firme
+      // et le NOM d'une autre zone — mais SEULEMENT quand cette zone-là a été
+      // signée dans l'app, et le nom TEL QUE la signature le porte. Rien
+      // n'est écrit avant la signature, rien n'est déduit d'un autre nom, et
+      // la casse n'est pas retouchée : la maison ne réécrit pas un nom.
+      const b = u.blockschrift && typeof u.blockschrift === "object" ? u.blockschrift : null;
+      const bs = b && txt(b.vonZone) ? signiert.get(txt(b.vonZone)) || null : null;
+      const block = bs ? { firma: txt(b.firma), name: txt(bs.name) } : null;
+      if (block) {
+        for (const [z, fett] of [[block.firma, true], [block.name, false]]) {
+          if (!z) continue;
+          const w = laengstesWort(doc, z, FS.klein, fett);
+          if (w > zellW) ueberlaeufe.push({ ort: "unterschrift", feld: label, label, text: z, breite: w, maxBreite: zellW });
+        }
+      }
       unterschriften.push({
         label, x: RAND + i * (zellW + gap), zellW,
         unterschrift: s ? { name: s.name, zeit: s.zeit, geraet: s.geraet, bild: s.bild, zeile: unterschriftZeile(s) } : null,
+        blockschrift: block,
       });
     });
     bloecke.push({ art: "unterschriften", seite, y, hoehe: h, felder: unterschriften });
@@ -591,6 +612,18 @@ export async function baueDokumentPdf(gabarit, dokument, opt = {}) {
           setze(6.5, false, FARBEN.body);
           if (s.geraet) doc.text(s.geraet, u.x, b.y + 26, { maxWidth: u.zellW });
           doc.text(s.zeile, u.x, b.y + 31.5, { maxWidth: u.zellW });
+        }
+        // Wortlaut 263 ⑤ — la firme en gras, puis le nom, tous deux
+        // au-dessus du trait, et seulement parce qu'une signature existe.
+        if (u.blockschrift) {
+          if (u.blockschrift.firma) {
+            setze(FS.klein, true, FARBEN.ink);
+            doc.text(u.blockschrift.firma, u.x, b.y + 21, { maxWidth: u.zellW });
+          }
+          if (u.blockschrift.name) {
+            setze(FS.klein, false, FARBEN.ink);
+            doc.text(u.blockschrift.name, u.x, b.y + 30, { maxWidth: u.zellW });
+          }
         }
         // LE TRAIT, PUIS LE LIBELLÉ SOUS LE TRAIT. Au-dessus : RIEN que la
         // signature d'une personne.

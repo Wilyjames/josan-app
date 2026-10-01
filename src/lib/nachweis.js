@@ -97,10 +97,17 @@
 //  absent. Une valeur hors catalogue s'EFFACE, elle ne retombe pas sur un
 //  defaut (lecon du n°450 et de `dokumenttyp-kategorie-defaut`).
 //
-//  UNE VALEUR RESTE OUVERTE CHEZ WILFRID, et elle est nommee comme telle dans
-//  les explications de l'ecran : la forme de l'« interne Nr. / Objektnr. » du
-//  gabarit FWD, qui « sera donnée dans le panneau du Wochenplan ». Le champ
-//  EXISTE, son explication dit qu'il attend Wilfrid, et il ne s'invente pas.
+//  LES DEUX QUESTIONS OUVERTES SONT CLOSES.
+//
+//  La premiere etait la forme de l'« interne Nr. / Objektnr. » du gabarit FWD.
+//  Clause 250 (3), Wilfrid le 29.09 au soir : « 3 texte libre..on va l ecrire
+//  pendant la planification ». Il n'y a donc PAS de forme a respecter, pas de
+//  catalogue et pas de controle : c'est un TEXTE LIBRE, saisi pendant la
+//  planification dans le Schicht-Detail (panneau du Nachweis, section
+//  « Nummern des Auftraggebers »). Le champ EXISTE, il attend une frappe et il
+//  ne s'invente toujours pas : vide, il se lit « zu ergänzen », et le
+//  Leistungsnachweis le RECLAME en nommant l'endroit ou il se saisit, au lieu
+//  de renvoyer a un donneur d'ordre que personne n'ira interroger.
 //
 //  La seconde question ouverte — ce que recouvrait « GS/SR » — est CLOSE
 //  (clause 233, 29.09) : il n'y a pas de « GS/SR », la colonne InfraGO est
@@ -701,8 +708,10 @@ export const FELD_ERKLAERUNG = Object.freeze({
     wozu: "Die SAP- oder IH-Nummer des Auftraggebers.",
     landet: "LNW Kopf · zur SAP / IH-Nummer",
   }),
+  // Clause 250 (3) : plus aucune forme a attendre — texte libre, saisi ici
+  // meme, pendant la planification.
   interneNr: Object.freeze({
-    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Ihre Form ist noch von Wilfrid zu klären: sie wird im Panel des Wochenplans angegeben.",
+    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung hier im Schicht-Detail eingetragen.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
   // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran

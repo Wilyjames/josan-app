@@ -11,7 +11,7 @@
 //  fichier. C'est la différence entre « j'ai écrit la règle » et « la règle
 //  gagne ».
 //
-//  LES HUIT DÉFAUTS QU'IL GARDE. Chacun a été MESURÉ avant d'être corrigé,
+//  LES NEUF DÉFAUTS QU'IL GARDE. Chacun a été MESURÉ avant d'être corrigé,
 //  et chacun garde ici son témoin positif — la preuve que le détecteur sait
 //  encore dire non :
 //    ① les six écrans vivaient dans un sombre à eux seuls ;
@@ -22,6 +22,8 @@
 //    ⑥ aucun tableau n'avait de survol, de zébrage ni de chiffres
 //       tabulaires ;
 //    ⑦ aucun en-tête de panneau ne collait ;
+//    ⑦ bis (30.09) collés, l en-tête et le pied laissaient une bande de
+//       24 px où le contenu défilait, le rembourrage du voile ;
 //    ⑧ un champ désactivé ne se voyait pas.
 //
 //  CE QU'IL NE PEUT PAS PROUVER, ET QUI N'EST DONC PAS VERT. Un banc n'est
@@ -397,7 +399,10 @@ describe("UNIT · ⑦ l en-tête du panneau colle, et sa fermeture reste visible
           const m = mes(thema, breite, el("div", "phc-voile"), el("div", "phc-panel"),
             el("section", p), el("header", p + "-kopf"));
           expect(rendu(m, "position", thema), "." + p + "-kopf " + breite).toBe("sticky");
-          expect(R.px(m, "top", thema), "." + p + "-kopf : top").toBe(0);
+          // 30.09.2026 : il colle à l opposé de l AIR du voile, son défileur.
+          // Avec `top: 0`, le rembourrage du voile laissait une bande de 24 px
+          // où le contenu défilait au-dessus de l en-tête (voir ⑦ bis).
+          expect(R.wert(m, "top", thema), "." + p + "-kopf : top").toBe("calc(var(--voile-luft, 0px) * -1)");
           // Un en-tête collant SANS fond laisse le contenu défiler à nu
           // dessous : c est le défaut le plus courant de ce motif.
           expect(fondVon(m, thema), "." + p + "-kopf : fond transparent")
@@ -450,7 +455,9 @@ describe("UNIT · ⑦ l en-tête du panneau colle, et sa fermeture reste visible
       const m = mes("hell", breite, el("div", "phc-voile"), el("div", "phc-panel"),
         el("section", "ckl"), el("div", "ckl-akt"));
       expect(rendu(m, "position", "hell"), ".ckl-akt " + breite).toBe("sticky");
-      expect(R.px(m, "bottom", "hell")).toBe(0);
+      // 30.09.2026 : à l opposé de TOUT le rembourrage bas du voile (voir ⑦ bis).
+      expect(R.wert(m, "bottom", "hell"), ".ckl-akt : bottom")
+        .toBe("calc((var(--voile-luft, 0px) + var(--sicher-unten)) * -1)");
       expect(fondVon(m, "hell"), ".ckl-akt : fond transparent").toBe(jeton("--flaeche", "hell"));
       // La zone sûre du bas est dans son rembourrage, jamais oubliée.
       expect(R.wert(m, "padding-bottom", "hell")).toContain("var(--sicher-unten)");
@@ -478,6 +485,78 @@ describe("UNIT · ⑦ l en-tête du panneau colle, et sa fermeture reste visible
     const direct = mes("hell", 1280, el("div", "phc-voile"), el("div", "phc-panel"),
       el("section", "dka"), el("div", "dka-kopf"));
     expect(rendu(direct, "position", "hell")).toBe("sticky");
+  });
+});
+
+// ============================================================
+//  ⑦ bis · 30.09.2026 — LA BANDE DU VOILE.
+//  Mesuré au navigateur (1024 px) : l en-tête collé s arrêtait à 24 px du
+//  haut du voile, le pied collé de la Checkliste à 24 px du bas, et dans ces
+//  deux bandes le contenu défilait à la vue. Un collant se colle au bord du
+//  CONTENU de son défileur : le rembourrage du voile était une fenêtre.
+//  Ce banc calcule la bande qui reste, zones sûres à zéro comme au bureau :
+//  l air du voile, plus le décalage du collant. Elle doit valoir zéro à
+//  chaque largeur ; le témoin rejoue la feuille d avant et prouve que le
+//  calcul sait encore trouver la bande.
+// ============================================================
+const OBEN = /^calc\(var\(--voile-luft, 0px\) \* -1\)$/;
+const UNTEN = /^calc\(\(var\(--voile-luft, 0px\) \+ var\(--sicher-unten\)\) \* -1\)$/;
+const NULL_PX = /^0(px)?$/;
+
+/** L air du voile à cette largeur, en px (`NaN` s il n est pas nommé). */
+function luftVon(Rx, breite) {
+  const v = Rx.rechnen([HTML, INHALT, el("div", "phc-voile")], { thema: "hell", breite });
+  const n = /^(\d+)px$/.exec(String(Rx.wert(v, "--voile-luft", "hell") || "").trim());
+  return n ? Number(n[1]) : NaN;
+}
+/** La bande qui reste au-dessus de l en-tête collé de `p`, en px. */
+function bandeOben(Rx, breite, p) {
+  const luft = luftVon(Rx, breite);
+  const k = Rx.rechnen([HTML, INHALT, el("div", "phc-voile"), el("div", "phc-panel"),
+    el("section", p), el("header", p + "-kopf")], { thema: "hell", breite });
+  const top = String(Rx.wert(k, "top", "hell") || "").trim();
+  return luft + (NULL_PX.test(top) ? 0 : OBEN.test(top) ? -luft : NaN);
+}
+/** La bande qui reste sous le pied collé de la Checkliste, en px. */
+function bandeUnten(Rx, breite) {
+  const luft = luftVon(Rx, breite);
+  const a = Rx.rechnen([HTML, INHALT, el("div", "phc-voile"), el("div", "phc-panel"),
+    el("section", "ckl"), el("div", "ckl-akt")], { thema: "hell", breite });
+  const bottom = String(Rx.wert(a, "bottom", "hell") || "").trim();
+  return luft + (NULL_PX.test(bottom) ? 0 : UNTEN.test(bottom) ? -luft : NaN);
+}
+
+describe("UNIT · ⑦ bis la bande du voile : rien ne défile au-dessus de l en-tête, ni sous le pied", () => {
+  it("le voile nomme son air à chaque largeur, et son rembourrage le cite", () => {
+    for (const breite of BREITEN) {
+      expect(luftVon(R, breite), "air du voile à " + breite).toBe(breite <= 430 ? 8 : 24);
+      const v = mes("hell", breite, el("div", "phc-voile"));
+      expect(R.wert(v, "padding-top", "hell"), "haut à " + breite).toBe("calc(var(--voile-luft) + var(--sicher-oben))");
+      expect(R.wert(v, "padding-bottom", "hell"), "bas à " + breite).toBe("calc(var(--voile-luft) + var(--sicher-unten))");
+    }
+  });
+
+  it("aucune bande au-dessus des quatre en-têtes collés, à 375 et à 1280 px", () => {
+    for (const breite of BREITEN) {
+      for (const p of PANEELE) expect(bandeOben(R, breite, p), "." + p + "-kopf à " + breite).toBe(0);
+    }
+  });
+
+  it("aucune bande sous le pied collé de la Checkliste, à 375 et à 1280 px", () => {
+    for (const breite of BREITEN) expect(bandeUnten(R, breite), ".ckl-akt à " + breite).toBe(0);
+  });
+
+  it("TÉMOIN POSITIF — la feuille d avant (top 0, bottom 0) rend la bande mesurée : 24 px au bureau, 8 au téléphone", () => {
+    const avant = css
+      .split("top:calc(var(--voile-luft, 0px) * -1)").join("top:0")
+      .split("bottom:calc((var(--voile-luft, 0px) + var(--sicher-unten)) * -1)").join("bottom:0");
+    expect(avant, "la feuille d avant se reconstruit").not.toBe(css);
+    const R0 = resolveur(avant);
+    for (const breite of BREITEN) {
+      const attendu = breite <= 430 ? 8 : 24;
+      for (const p of PANEELE) expect(bandeOben(R0, breite, p), "." + p + "-kopf à " + breite).toBe(attendu);
+      expect(bandeUnten(R0, breite), ".ckl-akt à " + breite).toBe(attendu);
+    }
   });
 });
 

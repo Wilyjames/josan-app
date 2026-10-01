@@ -222,6 +222,7 @@ export const DISPO_ALLOW={
  // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
+ // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
  einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
@@ -322,6 +323,18 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
 export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+/** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
+ *
+ *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au
+ *  Leistungsnachweis-Manager ». La maison n'a pas de profil qui s'appelle
+ *  ainsi : le Leistungsnachweis-Manager, ce sont les comptes dont le MENU
+ *  porte la vue « ln ». Recopier leur liste ailleurs la ferait diverger au
+ *  premier profil ajouté ou retiré ; on la LIT donc à la matrice, et le jour
+ *  où la Geschäftsführung ouvre la vue à un quinzième profil, la cloche part
+ *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
+ *  et l'appelant doit alors le dire, jamais l'avaler. */
+export const profileMitAnsicht = (ansicht) =>
+  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
@@ -1219,6 +1232,14 @@ export const SCHREIB_BEREICHE = {
   //  changer l'état à la main restent l'affaire de « dateien ». La
   //  Geschäftsführung peut en retirer un profil comme de tout autre.
   "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
+  //  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE D'UN MODÈLE. Wilfrid, le
+  //  30.09 au soir : « teamleiter , geschaftführen , administrateur ». Sans
+  //  elle, un Kontrollbogen se prépare, s'imprime et se télécharge, mais ne
+  //  part pas officiellement et ne se signe pas dans l'app (lib/kontrolle.js,
+  //  `offiziellerExportPruefen`). La porte est `qmFreigabeRepository`
+  //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
+  //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },

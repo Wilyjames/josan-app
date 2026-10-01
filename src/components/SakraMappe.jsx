@@ -1,10 +1,11 @@
 // ============================================================
 //  D5 · 30.09.2026 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
 //
-//  L'ACCUEIL DU JOUR DU MITARBEITER. Neuf sections, dans l'ordre du concept :
+//  L'ACCUEIL DU JOUR DU MITARBEITER. Dix sections, dans l'ordre du concept :
 //  la Schicht du jour, les contacts, les consignes, la propriété de la mesure,
-//  l'Einweisung à faire signer, la checklist, le LNW à faire signer, le
-//  matériel attendu, le fil de la Schicht.
+//  l'Einweisung à faire signer, la checklist, le LNW à faire signer, LES
+//  DOCUMENTS À OUVRIR ET À SIGNER (Wortlaut 260, 263 ④⑤), le matériel attendu,
+//  le fil de la Schicht.
 //
 //  CE QU'IL N'INVENTE PAS. Ce composant ne calcule rien : `lib/sakra-mappe.js`
 //  lui remet une Mappe où chaque section dit elle-même si elle a été MESURÉE.
@@ -25,6 +26,7 @@
 //  sans qu'une seule règle sombre soit écrite.
 // ============================================================
 import { tt } from "../i18n.js";
+import { berlinDatum } from "../lib/dates.js";
 import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte } from "../lib/sakra-mappe.js";
 
 /** Le bandeau d'une section qui n'a pas été lue. Il porte le NOM de la section
@@ -56,6 +58,10 @@ const Wert = ({ v }) => (v ? <>{v}</> : <em className="sm-leer">{tt("nicht angeg
 
 export default function SakraMappe({
   mappe = null, name = "", onGehZu = null, jetztText = "",
+  // Wortlaut 260 / 263 ④⑤ — la porte du document. L'hôte la câble ou ne la
+  // câble pas ; sans elle la section montre les documents et n'offre AUCUN
+  // bouton, parce qu'un bouton qui ne mène nulle part est pire qu'un manque.
+  onDokument = null,
 }) {
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
@@ -77,7 +83,7 @@ export default function SakraMappe({
     <div className="sm" data-anker="sakra-mappe">
       <div className="sm-kopf" data-anker="sakra-mappe-kopf">
         <h2 className="sm-titel">{tt("Heute")}</h2>
-        <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || mappe.tag}</span>
+        <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || berlinDatum(mappe.tag)}</span>
         {name ? <span className="sm-name">{name}</span> : null}
       </div>
 
@@ -205,7 +211,60 @@ export default function SakraMappe({
               </Abschnitt>
               : <Stumm anker="sakra-mappe-nachweis-stumm" titel="Leistungsnachweis" />}
 
-            {/* ⑧ LE MATÉRIEL ATTENDU */}
+            {/* ⑧ LES DOCUMENTS À OUVRIR ET À SIGNER (Wortlaut 260, 263 ④⑤)
+
+                CE QUE CETTE SECTION FAIT, ET RIEN DE PLUS. Elle nomme les
+                documents de la Schicht, dit où en sont leurs signatures, et
+                OUVRE. Elle ne signe pas : le pad vit dans DokumentAnsicht, et
+                l'hôte du Mitarbeiter (MaDokument) l'y mène.
+
+                LE BOUTON N'EXISTE QUE S'IL MÈNE QUELQUE PART. Sans
+                `onDokument`, aucun bouton n'est rendu — un geste sans porte
+                serait un geste mort (audit des gestes morts), et la personne
+                sur la voie appuierait sur un bouton qui ne fait rien. */}
+            {s.dokumente && s.dokumente.gemessen
+              ? <Abschnitt anker="sakra-mappe-dokumente" titel="Dokumente"
+                chip={s.dokumente.liste.length ? String(s.dokumente.liste.length) : ""}>
+                {s.dokumente.liste.length
+                  ? <ul className="sm-liste">
+                    {s.dokumente.liste.map((d) => (
+                      <li key={d.id} data-anker="sakra-mappe-dokument"
+                        data-dokument={d.id} data-vorlage={d.vorlage}>
+                        <b>{tt(d.wort || "Dokument")}</b>
+                        <span className="sm-sub">
+                          {` · ${tt("Version")} ${d.version} · ${tt(d.zustand)}`}
+                          {/* SANS MODÈLE, AUCUNE ZONE N'EST MESURÉE : écrire
+                              « 0/0 unterschrieben » donnerait un compte à une
+                              feuille qu'on ne sait même pas peindre. La ligne
+                              d'à côté dit alors ce qui manque, et elle seule. */}
+                          {d.gabarit
+                            ? ` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}` : ""}
+                          {d.gabarit && d.fuerMich.length
+                            ? ` · ${d.fuerMich.length} ${tt("zu unterschreiben")}` : ""}
+                        </span>
+                        {/* Sans gabarit, la feuille ne se peint pas : on le dit
+                            ICI, au lieu d'ouvrir un panneau vide. */}
+                        {d.gabarit ? null
+                          : <em className="sm-leer">
+                            {` · ${tt("Für dieses Dokument ist keine Vorlage hinterlegt.")}`}</em>}
+                        {typeof onDokument === "function"
+                          ? <span className="aktionen-unten sm-akt">
+                            <button className={d.fuerMich.length ? "btn-prim" : "btn-ghost"}
+                              data-anker="sakra-mappe-dokument-oeffnen"
+                              data-dokument={d.id}
+                              onClick={() => onDokument(d.id)}>
+                              {tt(d.fuerMich.length ? "Öffnen und unterschreiben" : "Öffnen")}
+                            </button>
+                          </span>
+                          : null}
+                      </li>))}
+                  </ul>
+                  : <p className="sm-leer" data-anker="sakra-mappe-dokumente-leer">
+                    {tt("Für diese Schicht liegt kein Dokument vor.")}</p>}
+              </Abschnitt>
+              : <Stumm anker="sakra-mappe-dokumente-stumm" titel="Dokumente" />}
+
+            {/* ⑨ LE MATÉRIEL ATTENDU */}
             {s.material.gemessen
               ? <Abschnitt anker="sakra-mappe-material" titel="Material">
                 {s.material.erwartet === null
@@ -227,7 +286,7 @@ export default function SakraMappe({
               </Abschnitt>
               : <Stumm anker="sakra-mappe-material-stumm" titel="Material" />}
 
-            {/* ⑨ LE FIL DE LA SCHICHT */}
+            {/* ⑩ LE FIL DE LA SCHICHT */}
             {s.chat.gemessen
               ? <Abschnitt anker="sakra-mappe-chat" titel="Schicht-Chat">
                 <div className="aktionen-unten sm-akt">

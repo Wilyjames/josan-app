@@ -229,7 +229,13 @@ describe("UNIT · ecrans 2 et 3 — le panneau : Schicht-Detail et Import-Vorsch
       for (const t of THEMEN) for (const b of BREITEN) {
         const m = kopf(t, b, cls);
         expect(R.wert(m, "position", t), t + " " + b).toBe("sticky");
-        expect(R.px(m, "top", t)).toBe(0);
+        // 30.09.2026 — « en haut » veut dire : à l'opposé de l'air de son
+        // défileur. Hors d'un .modal-b qui défile (ce panneau-ci, et tout le
+        // bureau), --modal-b-klebt n'existe pas et le repli vaut 0 ; dans
+        // .modal-b au téléphone, il couvre ses 16 px d'air, où le contenu
+        // passait au-dessus du titre (banc revue-premium-30-09-mesures ②).
+        expect(String(m.get("top").wert).trim()).toBe("calc(var(--modal-b-klebt, 0px) * -1)");
+        expect(m.get("--modal-b-klebt"), "aucun décalage hors du défileur .modal-b").toBeUndefined();
       }
     });
 
@@ -841,9 +847,17 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     const bloc = APP.slice(i, i + 5200);
     // Le champ n EXISTE que pour un ATWS, et l alternative est null : ni un
     // zero grise, ni un tiret. Une absence est une question, pas un fait.
-    const j = bloc.indexOf("istAtws(m)?<input");
+    //
+    // 30.09.2026 · W5 (clause 249) — CE CAS EPINGLAIT LE COMPOSANT, PAS LA
+    // REGLE. Il cherchait « istAtws(m)?<input » ; la Box est passee a
+    // `GeduldigesFeld`, qui attend la fin du mot avant de juger, et le cas
+    // est devenu rouge sans qu une seule regle ait bouge. Ce qui compte est
+    // la CONDITION et son alternative, quel que soit le champ.
+    const j = bloc.indexOf("istAtws(m)?<");
     expect(j, "le champ de Box n est plus conditionne a istAtws").toBeGreaterThan(-1);
     const cellule = bloc.slice(j, bloc.indexOf("</td>", j));
+    expect(cellule, "et c est bien une SAISIE, pas un texte")
+      .toMatch(/istAtws\(m\)\?<(input|GeduldigesFeld|StabilesFeld)\b/);
     expect(cellule).toContain('className="k2-in cell mat-mg"');
     expect(cellule).toContain('inputMode="numeric"');
     // L alternative de la condition est `null`, et rien d autre : ni 0, ni

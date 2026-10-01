@@ -160,8 +160,12 @@ describe("Wortlaut 260 · la FORME des zones : chaque zone signable nomme son ay
     ]);
     expect(z[3].recht.drolen).toEqual(["einsatzleiter", "teamleiter", "chefin"]);
     for (const d of z[3].recht.drolen) expect(ALLE_PROFILE, `${d} est un profil de la maison`).toContain(d);
-    expect(z[2].label).toBe("Unterschrift, Funktion");
+    // 30.09.2026 · Wortlaut 263 ④ — « le bauüberwacher doit pouvoir signer au
+    // nr 12 ». Le libellé de CETTE zone porte donc son repère du formulaire,
+    // et le dit avec la fonction qui signe. Le reste du libellé n'a pas bougé.
+    expect(z[2].label).toBe("Nr. 12 · Unterschrift, Funktion — Bauüberwacher");
     expect(z[3].label).toMatch(/^Firmenintern geprüft/);
+    expect(z[3].label, "le 12 n'appartient qu'à la zone du client").not.toMatch(/Nr\. 12/);
   });
 
   it("FSG : le formulaire du FWD, donc les mêmes zones — pas une quatrième liste", () => {

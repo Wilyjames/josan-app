@@ -165,6 +165,25 @@ export const DOKUMENT_REFUS = {
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
+  // 30.09.2026 · Wortlaut 263 ② — LA CORRECTION À LA MAIN PAR LE
+  // LEISTUNGSNACHWEIS-MANAGER. Chaque refus nomme ce qu'il n'a pas trouvé :
+  // une table, une ligne, une ligne du vordruck qui reste vide.
+  unbekannte_tabelle:    "Diese Tabelle gibt es auf diesem Dokument nicht.",
+  unbekannte_zeile:      "Diese Zeile gibt es in dieser Tabelle nicht.",
+  leerzeile_bleibt_leer: "Die Leerzeile nach einem Tag gehört zum Vordruck und bleibt leer.",
+  unbekanntes_feld:      "Dieses Feld gibt es auf diesem Vordruck nicht.",
+  unbekannte_spalte:     "Diese Spalte gibt es auf diesem Vordruck nicht.",
+  spalte_nicht_korrigierbar:
+    "Diese Spalte füllt das Büro des Auftraggebers aus oder unterschreibt der Mitarbeiter selbst — sie bleibt leer.",
+  keine_aenderung:       "Nichts geändert — es wird nichts geschrieben.",
+  unbekannte_aenderung:  "Diese Art von Änderung kennt das Dokument nicht.",
+  kein_leistungsnachweis:
+    "Diese Vorlage ist kein Leistungsnachweis — sie wird hier nicht bearbeitet.",
+  // 30.09.2026 · Wortlaut 263 ⑥ — le retour au Leistungsnachweis-Manager.
+  ohne_unterschrift_kein_rueckweg:
+    "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+  keine_manager_empfaenger:
+    "Kein Profil trägt die Ansicht „Leistungsnachweise“ — es gibt niemanden, an den zurückgemeldet werden kann.",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */
@@ -343,6 +362,132 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null) {
   // défaut du damier du Nachweis (09.08).
   const reste = (d.zuErgaenzen || []).filter((z) => txt(z && z.feld) !== n);
   return { dokument: { ...d, felder, zuErgaenzen: reste } };
+}
+
+// ------------------------------------------------------------
+//  LES CELLULES D'UN TABLEAU — 30.09.2026 · Wortlaut 263 ②.
+//
+//  « une fois que le leistungsnachweis a ete vorbereitet par l app..le
+//  leistungsnachweis manager peut modifier manuellement toutes les infos »
+//  (Wilfrid, 30.09, vers 17h40). TOUTES : les champs de tête, mais aussi
+//  chaque cellule de chaque feuille — heure, pause, lettre de fonction,
+//  remarque, colonnes de matériel — et la table du matériel.
+//
+//  POURQUOI LA COUCHE NE VIT PAS DANS LA CELLULE. Une case de `tabellen` est
+//  lue TELLE QUELLE par le moteur PDF (`r[c.feld]`) et par l'aperçu : y ranger
+//  `{ wert, schicht, herkunft }` comme le fait `felder` imprimerait
+//  « [object Object] » sur une feuille qui part chez le donneur d'ordre. La
+//  valeur reste donc nue, et la PROVENANCE de chaque case corrigée vit à côté,
+//  sur la ligne, sous `quellen` : `{ <feld>: { schicht, herkunft } }`. Une
+//  ligne sans `quellen` n'a jamais été corrigée à la main — ce n'est pas la
+//  même chose qu'une ligne corrigée puis remise à l'état du plan.
+//
+//  TROIS GESTES, ET ILS NE DISENT PAS LA MÊME CHOSE.
+//   · une VALEUR : la case porte ce que le manager a écrit, avec sa couche
+//     (« befund » : constaté sur le terrain) et son origine ;
+//   · `null` : la case RETOURNE À L'INCONNU — elle reprend « zu ergänzen »,
+//     et sa provenance disparaît avec elle. C'est l'annulation d'une
+//     correction, pas une affirmation ;
+//   · la chaîne VIDE : le manager déclare qu'il n'y a RIEN à écrire là. La
+//     case entre alors dans `frei` de sa ligne, donc elle s'imprime BLANCHE
+//     et non « zu ergänzen » — la troisième case du moteur PDF, celle de la
+//     règle et non du manque. Le geste est humain, daté au Verlauf par la
+//     porte, et sa provenance reste inscrite : ce n'est pas un inconnu
+//     déguisé en fait.
+//
+//  CE QUE CE FICHIER NE SAIT PAS. Quelle colonne appartient au bureau du
+//  donneur d'ordre (SVS, NK, ÜZ …), quelle colonne chaque salarié signe de sa
+//  main : cela se lit sur le GABARIT, et ce fichier n'en connaît aucun.
+//  `lib/dokument/korrektur.js` le juge, et la porte l'appelle avant celle-ci.
+//  Ce qui est tenu ICI, c'est la ligne vide du vordruck (règle 4 des trois
+//  manuels, clause 230) : elle se reconnaît sur la LIGNE (`leer`), pas sur le
+//  gabarit, et elle ne se remplit jamais.
+// ------------------------------------------------------------
+
+/** Ce que la maison sait d'une CELLULE. Même promesse que `dokumentFeld` :
+ *  `bekannt` dit la vérité, et `frei` distingue « rien à écrire ici, par
+ *  règle » de « on ne sait pas ». */
+export function dokumentZelle(dok, tabelle, zeile, feld) {
+  const inconnu = { bekannt: false, wert: null, schicht: null, herkunft: null, frei: false, leer: false };
+  const t = txt(tabelle);
+  const f = txt(feld);
+  if (!t || !f || !dok || typeof dok !== "object") return inconnu;
+  const T = dok.tabellen;
+  const roh = T && typeof T === "object" ? T[t] : undefined;
+  if (!Array.isArray(roh)) return inconnu;
+  const i = Number(zeile);
+  if (!Number.isInteger(i) || i < 0 || i >= roh.length) return inconnu;
+  const r = roh[i];
+  if (!r || typeof r !== "object") return inconnu;
+  const leer = r.leer === true;
+  const frei = Array.isArray(r.frei) ? r.frei.map(txt).includes(f) : false;
+  const q = r.quellen && typeof r.quellen === "object" && !Array.isArray(r.quellen) ? r.quellen[f] : null;
+  const herkunft = q && typeof q === "object" ? (q.herkunft == null ? null : q.herkunft) : null;
+  const schicht = q && typeof q === "object" && F2_SCHICHTEN.includes(q.schicht) ? q.schicht : null;
+  const v = typeof r[f] === "string" ? r[f].trim() : r[f];
+  if (v == null || v === "") return { ...inconnu, frei, leer, schicht, herkunft };
+  return { bekannt: true, wert: v, schicht, herkunft, frei, leer };
+}
+
+/**
+ *  Poser une CELLULE à la main, avec sa couche et son origine. Refus nommés :
+ *  sans nom de table ou de colonne, sans couche connue, sur un document figé,
+ *  sur un contenu déjà attesté par une signature (la correction passe alors
+ *  par `neueVersion`), sur une table ou une ligne qui n'existe pas, et sur la
+ *  ligne vide qui suit chaque jour.
+ */
+export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft = null) {
+  const t = txt(tabelle);
+  const f = txt(feld);
+  if (!t || !f) return { refus: refus("kein_feldname") };
+  if (!F2_SCHICHTEN.includes(schicht)) {
+    return { refus: refus("unbekannte_schicht", { schicht: schicht == null ? null : String(schicht) }) };
+  }
+  const d = normDokument(dok);
+  if (!d) return { refus: refus("kein_feldname") };
+  if (istEingefroren(d)) return { refus: refus("eingefroren", { zustand: d.zustand }) };
+  // Wortlaut 260 : une zone signée atteste CE contenu — il ne bouge plus.
+  if (inhaltGesperrt(d)) return { refus: refus("inhalt_unterschrieben", { unterschriften: d.unterschriften.length }) };
+  const T = d.tabellen;
+  const roh = T && Object.prototype.hasOwnProperty.call(T, t) ? T[t] : undefined;
+  // `null` n'est pas `[]` : une table jamais alimentée et une table vide ne se
+  // corrigent ni l'une ni l'autre, mais le refus dit laquelle des deux.
+  if (!Array.isArray(roh)) {
+    return { refus: refus("unbekannte_tabelle", { tabelle: t, gelesen: roh === undefined ? null : "keine Liste" }) };
+  }
+  const i = Number(zeile);
+  if (!Number.isInteger(i) || i < 0 || i >= roh.length) {
+    return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: zeile == null ? null : String(zeile), zeilen: roh.length }) };
+  }
+  const alt = roh[i] && typeof roh[i] === "object" ? roh[i] : null;
+  if (!alt) return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: String(i), zeilen: roh.length }) };
+  if (alt.leer === true) return { refus: refus("leerzeile_bleibt_leer", { tabelle: t, zeile: i }) };
+
+  const freiAlt = Array.isArray(alt.frei) ? alt.frei.map(txt) : null;
+  const ohne = (liste) => (liste || []).filter((x) => x !== f);
+  const quellen = alt.quellen && typeof alt.quellen === "object" && !Array.isArray(alt.quellen)
+    ? { ...alt.quellen } : {};
+  const zeileNeu = { ...alt };
+
+  if (wert === null) {
+    delete zeileNeu[f];
+    delete quellen[f];
+    if (freiAlt) zeileNeu.frei = ohne(freiAlt);
+  } else {
+    const v = typeof wert === "string" ? wert.trim() : wert;
+    const nichts = v === "" || v == null;
+    zeileNeu[f] = nichts ? "" : v;
+    quellen[f] = { schicht, herkunft: herkunft == null ? null : herkunft };
+    const basis = ohne(freiAlt || []);
+    zeileNeu.frei = nichts ? [...basis, f] : basis;
+    if (!freiAlt && !zeileNeu.frei.length) delete zeileNeu.frei;
+  }
+  if (Object.keys(quellen).length) zeileNeu.quellen = quellen;
+  else delete zeileNeu.quellen;
+
+  const liste = roh.slice();
+  liste[i] = zeileNeu;
+  return { dokument: { ...d, tabellen: { ...(d.tabellen || {}), [t]: liste } } };
 }
 
 // ------------------------------------------------------------

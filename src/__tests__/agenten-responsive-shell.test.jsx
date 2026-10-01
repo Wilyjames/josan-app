@@ -117,7 +117,13 @@ describe("la barre du haut sur téléphone", () => {
     expect(m560).toMatch(/\.mainbar \.nbell\{[^}]*min-height:44px/);
   });
   it("le sélecteur de langue reste compact — et il est le SEUL, donc jamais masqué", () => {
-    expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
+    // 30.09.2026 (revue premium, b2ee814b) : « compact » ne veut plus dire
+    // 60 px. À 375 px la langue se lisait « Deuts » : 60 px pour une langue
+    // qui en demande 80 (la plus longue des six, mesurée au navigateur). La
+    // borne suit maintenant la police, et reste une borne : la barre garde sa
+    // place. Ce banc épinglait l'ancienne valeur, donc le défaut.
+    expect(m560).toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:calc\(6\.5em \+ 24px\)/);
+    expect(m560).not.toMatch(/\.mainbar \.mbt-lang\{[^}]*max-width:60px/);
     // Les outils EN DOUBLE (thème, mot de passe) se masquent sur petit écran
     // pour que la barre tienne sur une ligne : ils vivent aussi dans le tiroir.
     expect(medien(640)).toMatch(/\.m-dup\{display:none!important\}/);
@@ -191,7 +197,9 @@ describe("modales, boîte frage() et toasts", () => {
     // rendue par FrageHost ; sans !important son style en ligne (92vw) gagne.
     expect(m560).toMatch(/\.modal-bg\[role=dialog\]>\.modal/);
     const bst = fs.readFileSync(path.join(SRC, "components", "Bestaetigen.jsx"), "utf8");
-    expect(bst).toMatch(/className="modal-bg" role="dialog"/);
+    // 30.09.2026 : + `frage-bg`, la question au-dessus des voiles de contenu ;
+    // l'enveloppe reste `.modal-bg[role=dialog]`, que la règle ci-dessus vise.
+    expect(bst).toMatch(/className="modal-bg frage-bg" role="dialog"/);
     expect(fs.readFileSync(path.join(SRC, "components", "FrageHost.jsx"), "utf8"))
       .toMatch(/<Bestaetigen/);
   });

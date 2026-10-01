@@ -76,6 +76,55 @@ const PROFILE = {
   "Kunden (onglet des Stammdaten)": ["verwaltung", "chefin", "master"],
 };
 
+/**
+ *  30.09.2026 · Wortlaut 258, 260 et 263 — LES ANCRES QUE `anker.js` NE PORTE
+ *  PAS, ET POURQUOI ELLES ENTRENT ICI.
+ *
+ *  `src/modules/phasec/anker.js` est le registre du banc P2, et ce banc juge
+ *  par un RENDU STATIQUE des passes de la phase C : une ancre qu'il déclare
+ *  doit être peinte par ce rendu (ou nommée derrière le geste qui la dévoile).
+ *  Trois vagues ont depuis posé des prises que ce rendu n'atteint pas, parce
+ *  qu'elles dépendent de ce que l'HÔTE câble et de CE QUE PORTE le document :
+ *  l'aperçu du vrai PDF (258), le pad de signature par zone (260) et le retour
+ *  du LN signé au Leistungsnachweis-Manager (263 ⑥). Les déclarer dans
+ *  `anker.js` sans geste qui les dévoile rendrait le banc P2 rouge sur une
+ *  vérité — et lui inventer un `durch` serait un mensonge.
+ *
+ *  ELLES EXISTENT POURTANT, EN CLAIR, dans le fichier de leur écran, et c'est
+ *  exactement la force que CETTE seconde source demande et vérifie. Les
+ *  laisser dehors ferait un registre plus court que l'écran : une recette qui
+ *  vise « dokument.zurueck-an-manager » le lirait comme une ancre inconnue.
+ *  Le premier registre n'est pas affaibli — il n'est pas touché ; le second
+ *  s'étend.
+ *
+ *  `dokument.bearbeiten` N'EST PAS DANS CETTE LISTE : c'est la PORTE de
+ *  l'écran `lnw-bearbeiten`, et « une ancre d'écran ne sert jamais aussi
+ *  d'ancre de porte ».
+ */
+const ZUSATZ_ANKER = {
+  "Dokument-Ansicht": [
+    // Wortlaut 258 — le vrai PDF, vu avant d'être téléchargé.
+    "dokument.pdf-ansehen", "dokument.pdf-ansicht",
+    "dokument.pdf-ansicht.herunterladen", "dokument.pdf-ansicht.schliessen",
+    // Wortlaut 260 — la signature d'une zone, sur l'appareil.
+    "dokument.unterschrift-oeffnen", "dokument.unterschrift-pad",
+    "dokument.unterschrift-speichern", "dokument.unterschrift-abbrechen",
+    // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
+    "dokument.zurueck-an-manager",
+  ],
+};
+
+/** Les phrases de recette que les vagues 258, 260 et 263 ajoutent à un écran
+ *  déjà inscrit : une recette ne se joue que si elle vise une ancre, et les
+ *  ancres ci-dessus n'en avaient aucune. */
+const ZUSATZ_REZEPT = {
+  "Dokument-Ansicht": [
+    "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
+    "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
+    "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
+  ],
+};
+
 const ID = {
   Akte: "akte",
   "Dokument-Ansicht": "dokument-ansicht",
@@ -108,6 +157,12 @@ const rezeptVon = (id, phrases) => phrases.map((p, i) => {
   };
 });
 
+/** Ce que la table ajoute pour CET écran, ou rien. Une clé absente est un
+ *  fait ; une clé mal orthographiée reste une liste vide, et le banc du
+ *  registre le dit alors par l'ancre qu'il ne retrouve pas. */
+const plus = (tabelle, schirm) =>
+  (Object.prototype.hasOwnProperty.call(tabelle, schirm) ? tabelle[schirm] : []);
+
 const schirme = [];
 for (const s of PHASEC_SCHIRME_ANKER) {
   if (!TUEREN[s.schirm]) continue;          // l'hôte lui-même n'est pas un écran
@@ -126,9 +181,13 @@ for (const s of PHASEC_SCHIRME_ANKER) {
     // CLAIR dans le fichier de l'écran, et c'est ce que le banc vérifie. En
     // garder une partie ferait un registre plus court que la réalité, donc
     // une recette qui vise une ancre « inconnue » alors qu'elle existe.
-    anker: s.eintraege.map((e) => e.anker),
+    // Les deux tables ci-dessus sont écrites À LA MAIN dans ce fichier : une
+    // clé absente veut dire « cet écran n'a rien en plus », un fait connu et
+    // non une mesure manquante. On le dit par `hasOwnProperty` plutôt que par
+    // un `|| []`, qui, lui, avalerait aussi une faute de frappe.
+    anker: [...s.eintraege.map((e) => e.anker), ...plus(ZUSATZ_ANKER, s.schirm)],
     ankerGabarit: [],
-    rezepte: rezeptVon(id, s.rezept),
+    rezepte: rezeptVon(id, [...s.rezept, ...plus(ZUSATZ_REZEPT, s.schirm)]),
   });
 }
 
@@ -477,6 +536,12 @@ schirme.push({
     "sakra-mappe-eigentum-feld", "sakra-mappe-einweisung-stand",
     "sakra-mappe-einweisung-leer", "sakra-mappe-checkliste-punkt",
     "sakra-mappe-nachweis-stand", "sakra-mappe-nachweis-oeffnen",
+    // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤) — LA SECTION « DOKUMENTE ».
+    // La SA, la Sakra ouvre depuis sa Mappe le document qui la concerne et
+    // signe sa zone. Les cinq prises sont écrites en clair dans l'écran.
+    "sakra-mappe-dokumente", "sakra-mappe-dokument",
+    "sakra-mappe-dokument-oeffnen", "sakra-mappe-dokumente-leer",
+    "sakra-mappe-dokumente-stumm",
     "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
     "sakra-mappe-stumm-zeile",
@@ -500,6 +565,12 @@ schirme.push({
       titel: "Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
       gesten: ["Ouvrir « Heute » un jour sans vacation, puis avec un plan que l'écran n'a pas lu."],
       lesen: ["Dans le premier cas sakra-mappe-frei dit « Für heute steht keine Schicht in deinem Plan. » ; dans le second la phrase est tout autre et dit que le plan n'a pas été lu."],
+    },
+    {
+      id: "sm-r4",
+      titel: "Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+      gesten: ["Ouvrir « Heute » en profil Mitarbeiter sur une Schicht où la personne est planifiée en 150 SA et où un Leistungsnachweis InfraGO est déposé ; lire sakra-mappe-dokumente, puis la même journée avec un compte qui n'est ni SA ni Sakra, puis avec le magasin des documents NON LU."],
+      lesen: ["sakra-mappe-dokument porte le mot du modèle, « Version n », l'état et « x/y unterschrieben » ; pour la SA, sakra-mappe-dokument-oeffnen dit « Öffnen und unterschreiben », pour l'autre compte « Öffnen » ; magasin non lu, sakra-mappe-dokumente-stumm écrit « nicht gemessen » et JAMAIS sakra-mappe-dokumente-leer."],
     },
   ],
 });
@@ -562,11 +633,219 @@ schirme.push({
   ],
 });
 
+schirme.push({
+  id: "wirtschaft",
+  titel: "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 9, Defizitanalyse/Wirtschaft), 228 (le rendu), 232",
+  phase: "E · E1 (l'écran et ses portes), intégrateur (la porte du menu, le mot « Wirtschaft »)",
+  datei: "src/modules/statistik/components/Wirtschaft.jsx",
+  profile: ["statistiker", "chefin", "master"],
+  tueren: [{
+    weg: "STATISTIK > « Wirtschaft » (la vue defizit, l'ancien onglet Defizit-Analyse reste en dessous)",
+    sicht: "defizit", wirt: "src/modules/statistik/components/StatistikBereich.jsx",
+    anker: ["statistik.wirtschaft"],
+  }],
+  anker: ["wirtschaft.aktionen", "wirtschaft.baustelle-wahl", "wirtschaft.befund", "wirtschaft.befund.abschliessen", "wirtschaft.befund.anlegen", "wirtschaft.befund.aufgabe", "wirtschaft.befund.aufgabe-id", "wirtschaft.befund.besitzer", "wirtschaft.befund.form", "wirtschaft.befund.frist", "wirtschaft.befund.nachher", "wirtschaft.befund.nachweis", "wirtschaft.befund.titel", "wirtschaft.befund.ursache", "wirtschaft.befund.wirkung", "wirtschaft.befunde", "wirtschaft.befunde.leer", "wirtschaft.befunde.liste", "wirtschaft.beitraege", "wirtschaft.beitraege.doppelt", "wirtschaft.beitraege.ungedeckt", "wirtschaft.beitrag", "wirtschaft.beitrag.vorschlagen", "wirtschaft.budget", "wirtschaft.budget.ergebnis", "wirtschaft.budget.kein", "wirtschaft.erloes", "wirtschaft.kopf", "wirtschaft.kosten", "wirtschaft.leer", "wirtschaft.luecke", "wirtschaft.luecken", "wirtschaft.reihen", "wirtschaft.reihen.achse", "wirtschaft.reihen.achse-wahl", "wirtschaft.reihen.ohne-datum", "wirtschaft.reihen.punkt", "wirtschaft.reihen.tabelle", "wirtschaft.schirm", "wirtschaft.simulator", "wirtschaft.simulator.abgelehnt", "wirtschaft.simulator.ergebnis", "wirtschaft.simulator.fahrten", "wirtschaft.simulator.hinweis", "wirtschaft.simulator.hotel", "wirtschaft.simulator.kosten-fahrt", "wirtschaft.simulator.naechte", "wirtschaft.simulator.preis-nacht", "wirtschaft.simulator.re-betrag", "wirtschaft.simulator.rechnen", "wirtschaft.simulator.rechnung", "wirtschaft.simulator.satz", "wirtschaft.simulator.satz-alt", "wirtschaft.simulator.satz-neu", "wirtschaft.simulator.schritt", "wirtschaft.simulator.stunden", "wirtschaft.ungelesen", "wirtschaft.urteil", "wirtschaft.vergleich", "wirtschaft.vergleich.ergebnis", "wirtschaft.vergleich.kein", "wirtschaft.vergleich.nenner", "wirtschaft.vergleich.nenner-wahl", "wirtschaft.vollstaendigkeit"],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "wi-r1",
+      titel: "La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »",
+      gesten: ["Ouvrir STATISTIK > Wirtschaft en profil statistiker sur la démo ; choisir dans wirtschaft.baustelle-wahl une Baustelle dont une facture manque."],
+      lesen: ["wirtschaft.vollstaendigkeit est rendu plus haut que wirtschaft.urteil ; wirtschaft.urteil porte data-urteil=\"defizit_vermutet\", jamais « defizit_bestaetigt » ; chaque wirtschaft.luecke porte sa nature (data-luecke-art) ; wirtschaft.erloes montre facturé, encaissé et réalisé non facturé séparément."],
+    },
+    {
+      id: "wi-r2",
+      titel: "« Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque",
+      gesten: ["Sur la même Baustelle, ouvrir wirtschaft.befund.form sans remplir titre, cause, effet, propriétaire ou délai ; puis poser une cause « bestätigt » sur un écart à la médiane."],
+      lesen: ["wirtschaft.befund.anlegen est désactivé ET porte son motif dans title ; une cause « bestätigt » posée sur une comparaison revient à « vermutet » (une corrélation n'est pas une cause) ; un Befund posé sonne chez son seul propriétaire et crée une seule tâche."],
+    },
+    {
+      id: "wi-r3",
+      titel: "Le simulateur calcule au bouton et n'écrit rien",
+      gesten: ["Renseigner wirtschaft.simulator.naechte, preis-nacht, fahrten et kosten-fahrt, puis wirtschaft.simulator.rechnen ; recommencer avec une entrée vide."],
+      lesen: ["wirtschaft.simulator.ergebnis dit la formule et le résultat ; aucun acte au Verlauf, aucune écriture au magasin ; avec une entrée manquante, wirtschaft.simulator.abgelehnt nomme ce qui manque au lieu de calculer avec un zéro."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "unterkunft-entscheidung",
+  titel: "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13)",
+  geboren: "2026-09-30",
+  klausel: "219 (update 13), 224 (les paramètres du logement), 228 (le rendu), 232",
+  phase: "F · F2 (l'écran, ses portes, la recette), intégrateur (l'ancre de la porte)",
+  datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+  profile: ["unterkunft", "einsatzleiter", "teamleiter", "fahrgemeinschaft", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-entscheidung"],
+  }],
+  anker: ["unterkunft-entscheidung", "unterkunft-entscheidung.fall", "unterkunft-entscheidung.fall.angebot.fix", "unterkunft-entscheidung.fall.angebot.haus", "unterkunft-entscheidung.fall.angebot.lokal", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.angebot.preis", "unterkunft-entscheidung.fall.angebot.quelle", "unterkunft-entscheidung.fall.angebot.storno", "unterkunft-entscheidung.fall.dringlichkeit", "unterkunft-entscheidung.fall.entfernung", "unterkunft-entscheidung.fall.ersparnis", "unterkunft-entscheidung.fall.fahrt", "unterkunft-entscheidung.fall.fehler", "unterkunft-entscheidung.fall.festgehalten", "unterkunft-entscheidung.fall.festhalten", "unterkunft-entscheidung.fall.grund", "unterkunft-entscheidung.fall.messen", "unterkunft-entscheidung.fall.naechte", "unterkunft-entscheidung.fall.stand", "unterkunft-entscheidung.fall.suche", "unterkunft-entscheidung.fall.unterkunft", "unterkunft-entscheidung.fall.zuordnen", "unterkunft-entscheidung.fall.zuruecknehmen", "unterkunft-entscheidung.leer", "unterkunft-entscheidung.liste", "unterkunft-entscheidung.parameter"],
+  ankerGabarit: [
+    { praefix: "unterkunft-entscheidung.fall.wahl.", beispiel: "unterkunft-entscheidung.fall.wahl.haus", was: "le choix d'une offre par sa clé (haus, lokal, fix)" },
+    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des sept paramètres de la clause 224, par son champ" },
+  ],
+  rezepte: [
+    {
+      id: "ue-r1",
+      titel: "Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré",
+      gesten: ["Ouvrir UNTERKUNFT > « Entscheidung » sur la démo ; ouvrir un cas de unterkunft-entscheidung.liste."],
+      lesen: ["unterkunft-entscheidung.fall.naechte, fall.fahrt (la formule en euros au format de la maison), fall.ersparnis, fall.dringlichkeit et fall.entfernung sont rendus ; « berechnet » se paie d'un clic sur fall.messen ; la durée en minutes dit « unbekannt » ; unterkunft-entscheidung.parameter marque les valeurs non confirmées par JOSAN, et aucun plafond par nuit n'est inventé."],
+    },
+    {
+      id: "ue-r2",
+      titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
+      gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
+      lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "lnw-bearbeiten",
+  titel: "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②)",
+  geboren: "2026-09-30",
+  klausel: "263 ② (toutes les informations se modifient à la main), 238 ② (les colonnes du bureau restent vides), 230 (la ligne vide après chaque jour), 260 (un contenu attesté passe par une version), 232 (ancres et recette)",
+  phase: "L · L2 (l'écran, la porte, la règle pure), C5 (l'hôte qui le monte)",
+  datei: "src/modules/ln/components/LnwBearbeiten.jsx",
+  profile: ["lnb", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "Akte > un Leistungsnachweis, ou DATEN > Datencenter > un Leistungsnachweis > « Bearbeiten »",
+    sicht: "datencenter", wirt: "src/modules/dateien/components/DokumentAnsicht.jsx",
+    anker: ["dokument.bearbeiten"],
+  }],
+  anker: [
+    "lnw-bearbeiten", "lnw-bearbeiten.gesperrt", "lnw-bearbeiten.refus",
+    "lnw-bearbeiten.feld", "lnw-bearbeiten.feld-zuruecksetzen",
+    "lnw-bearbeiten.tabelle-oeffnen", "lnw-bearbeiten.zeile",
+    "lnw-bearbeiten.zelle", "lnw-bearbeiten.zelle-zuruecksetzen",
+    "lnw-bearbeiten.speichern", "lnw-bearbeiten.verwerfen",
+    "lnw-bearbeiten.schliessen",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "lnwb-r1",
+      titel: "Toutes les informations se corrigent, et chaque correction porte son origine",
+      gesten: [
+        "Ouvrir un Leistungsnachweis vorbereitet (InfraGO) par dokument.bearbeiten ; changer une valeur dans lnw-bearbeiten.feld (tête) et deux dans lnw-bearbeiten.zelle (heure et remarque d'une ligne), puis lnw-bearbeiten.speichern.",
+      ],
+      lesen: [
+        "Le compteur de lnw-bearbeiten passe à trois modifications en attente puis à zéro ; chaque case corrigée porte la pastille « von Hand » ; l'aperçu dokument.vorschau montre les nouvelles valeurs, et le Verlauf porte « Leistungsnachweis von Hand korrigiert » avec le nombre de champs et de cellules.",
+      ],
+    },
+    {
+      id: "lnwb-r2",
+      titel: "Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas",
+      gesten: [
+        "Sur la même feuille, chercher une colonne du bureau du donneur d'ordre (SVS, NK) dans lnw-bearbeiten.zelle, puis une lnw-bearbeiten.zeile marquée « Leerzeile des Vordrucks » ; enfin rouvrir l'écran et presser lnw-bearbeiten.speichern sans rien changer.",
+      ],
+      lesen: [
+        "La colonne du bureau n'offre AUCUN champ : elle porte à la place « Diese Spalte füllt das Büro des Auftraggebers aus … » ; la ligne vide dit qu'elle appartient au formulaire et reste vide ; lnw-bearbeiten.speichern est grisé ET son title dit « Noch nichts geändert — es gibt nichts zu speichern. » (S38).",
+      ],
+    },
+    {
+      id: "lnwb-r3",
+      titel: "Une signature gèle le contenu : la correction passe par une version neuve",
+      gesten: [
+        "Faire signer une zone du même Leistungsnachweis (dokument.unterschrift-speichern), puis rouvrir dokument.bearbeiten.",
+      ],
+      lesen: [
+        "lnw-bearbeiten.gesperrt paraît à la place des champs et dit « Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version. » ; aucune lnw-bearbeiten.zelle n'est offerte, et dokument.bearbeiten porte le même motif dans son title.",
+      ],
+    },
+  ],
+});
+
+// ============================================================
+//  30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — MA-DOKUMENT, L'HÔTE DU DOCUMENT
+//  CHEZ LE MITARBEITER, ET POURQUOI IL N'ENTRE QUE QUAND SA PORTE EXISTE.
+//
+//  L'écran est livré (`src/components/MaDokument.jsx`), avec ses ancres et sa
+//  recette. Ce qui ne dépend PAS de lui, c'est sa PORTE : il est monté par
+//  `src/legacy/App.jsx`, le fichier réservé aux intégrateurs, que la mission
+//  M1 n'a pas le droit de toucher. Tant que ces lignes ne sont pas posées,
+//  l'écran n'est ouvrable par personne.
+//
+//  L'INSCRIRE QUAND MÊME SERAIT EXACTEMENT LE DÉFAUT QUE CE REGISTRE CHERCHE :
+//  « une porte déclarée et non câblée ». Le registre dirait qu'on ouvre
+//  MaDokument depuis la vue Mitarbeiter, et personne ne le pourrait ; le banc
+//  `schirme-nach-abbildung` rougirait, non pas sur une faute de ce lot, mais
+//  sur une phrase que ce lot aurait écrite sans la mesurer.
+//
+//  CE SCRIPT MESURE DONC AVANT D'ÉCRIRE. Il lit `App.jsx` : si l'hôte monte
+//  vraiment `<MaDokument` ET pose l'ancre `ma-dokument-tor`, l'écran entre au
+//  registre. Sinon il reste dehors, et le script LE DIT sur sa sortie — un
+//  manque nommé, jamais un silence. Le jour où l'intégrateur pose les lignes
+//  (voir le rapport M1, section `api`) et relance ce script, l'écran entre
+//  tout seul, sans qu'une ligne de plus soit écrite ici.
+// ============================================================
+const APP_JSX = "src/legacy/App.jsx";
+const appQuelle = (() => {
+  try { return readFileSync(join(RACINE, "src", "legacy", "App.jsx"), "utf8"); }
+  catch { return ""; }
+})();
+const maDokumentGemountet = appQuelle.includes("<MaDokument")
+  && appQuelle.includes('data-anker="ma-dokument-tor"');
+
+if (maDokumentGemountet) {
+  schirme.push({
+    id: "ma-dokument",
+    titel: "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+    geboren: "2026-09-30",
+    klausel: "260 (on signe dans l'app, et toujours aussi sur le papier), 263 ④⑤⑥ (le LN digital), 219 (section 5, écran 16), 232",
+    phase: "M · M1 (l'écran, la logique de la Mappe), L2 (la porte du retour), C5 (l'hôte)",
+    datei: "src/components/MaDokument.jsx",
+    profile: ["mitarbeiter"],
+    tueren: [{
+      weg: "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+      sicht: "ma", wirt: APP_JSX, anker: ["ma-dokument-tor"],
+    }],
+    anker: ["ma-dokument", "ma-dokument-zurueck", "ma-dokument-ungelesen",
+      "ma-dokument-weg", "ma-dokument-ohne-vorlage"],
+    ankerGabarit: [],
+    rezepte: [
+      {
+        id: "mad-r1",
+        titel: "La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+        gesten: ["En profil Mitarbeiter planifié en 150 SA sur cette Schicht, ouvrir sakra-mappe-dokument-oeffnen d'un Leistungsnachweis InfraGO, puis dans ma-dokument tracer dans dokument.unterschrift-pad de la zone SAKRA et presser dokument.unterschrift-speichern ; recommencer sur la zone du client en tapant son nom."],
+        lesen: ["ma-dokument porte la feuille entière (dokument.schirm) ; la zone SAKRA passe « unterschrieben » avec le nom du compte et l'heure, la zone du client porte « auf dem Gerät des Sakra » et le nom tapé ; aucune zone « Blockschrift » n'offre de pad (Wortlaut 260, 263 ⑤)."],
+      },
+      {
+        id: "mad-r2",
+        titel: "Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+        gesten: ["Ouvrir le même document depuis ma-dokument avec un compte planifié en 100 SI sur la même Schicht."],
+        lesen: ["Chaque dokument.unterschrift-zone porte son état ; aucune n'offre dokument.unterschrift-oeffnen, et le motif nommé dit qui a le droit (Wortlaut 260 : personne ne signe pour un autre)."],
+      },
+      {
+        id: "mad-r3",
+        titel: "Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+        gesten: ["Dans ma-dokument, viser dokument.zurueck-an-manager avant toute signature, puis après la dernière signature."],
+        lesen: ["Avant : le bouton est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après : le PDF signé repart et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."],
+      },
+      {
+        id: "mad-r4",
+        titel: "Trois manques, trois phrases — et jamais un panneau vide",
+        gesten: ["Ouvrir ma-dokument avant que le magasin des documents ait répondu, puis sur un identifiant qui n'existe plus, puis sur un document dont le modèle n'est pas connu."],
+        lesen: ["ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
 const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
-const neuIds = new Set(schirme.map((s) => s.id));
+/** Les écrans que CE script écrit SOUS CONDITION. Ils sortent du registre à
+ *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
+ *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
+ *  registre affirmerait une porte qui n'existe plus. */
+const BEDINGTE_IDS = ["ma-dokument"];
+const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
   erzeugtAm: "2026-09-30",
@@ -578,3 +857,9 @@ writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
 console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `
   + `${neu.schirme.reduce((n, s) => n + (s.anker || []).length, 0)} ancres d'écran, `
   + `${neu.schirme.reduce((n, s) => n + (s.rezepte || []).length, 0)} recettes.`);
+if (!maDokumentGemountet) {
+  console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
+    + "<MaDokument> sous l'ancre ma-dokument-tor. L'écran existe "
+    + "(src/components/MaDokument.jsx) ; sa porte reste à poser par l'intégrateur "
+    + "(rapport M1, section « api »). Relancer ce script après : l'écran entrera seul.");
+}
