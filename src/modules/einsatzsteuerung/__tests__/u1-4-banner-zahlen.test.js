@@ -39,8 +39,12 @@ const BERND = { id: "ma-bernd", name: "Bernd Klein", start: "" };   // sans adre
 const CARLA = { id: "ma-carla", name: "Carla Roth", start: "" };    // sans adresse
 const SD = { mitarbeiter: [ANNA, BERND, CARLA] };
 
+// B3 (01.10.2026) : le registre `state:qualis` est LU ET VIDE (`[]`). Sans cette clé il
+// serait « pas lu », et le Befund le dirait (HINWEIS.QUALIS_UNGELESEN) : ce banc
+// parle d'un contexte complet, donc il le déclare complet.
 const kontext = planungsKontext({
   stammdaten: SD,
+  qualis: [],
   antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
     name: ANNA.name, von: "2026-08-17", bis: "2026-08-17", art: "Urlaub" }],
   arbzg: { [arbzgSchluessel(ANNA.name, 1)]: [">10h"] },
@@ -103,7 +107,7 @@ describe("U1.4 — le bandeau compte, il ne pourcente pas", () => {
   });
 
   it("F4 · un compte à zéro ne produit pas de ligne", () => {
-    const propre = qualitaetsZeilen(wochenBefund(planungsKontext({ stammdaten: SD }), {
+    const propre = qualitaetsZeilen(wochenBefund(planungsKontext({ stammdaten: SD, qualis: [] }), {
       tag: "KW35", monday: new Date(2026, 7, 24).toISOString(),
       blocks: [{ titles: ["Frankfurt"], days: [{ uhrzeit: "07:00 - 15:00" }],
         pers: [{ perDay: [{ funktion: "100 SI", gemeldet: ANNA.name, maId: ANNA.id, abgerechnet: "", auto: "" }] }],

@@ -198,7 +198,12 @@ export default function AkteAnsicht({
   const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
   // LES QUALIFICATIONS À LA DATE DES PRESTATIONS. `undefined` veut dire PAS
   // ENCORE LU, et la probe l'écrira « nicht bewertet » (n°450).
-  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: () => sGet(QUALIS_KEY, null) });
+  //
+  //  B3 : le repli de la lecture est `[]`, et non `null`. Une clé ABSENTE du
+  //  magasin est la réponse « lu et vide » (rien n'a jamais été saisi) ; avec
+  //  `null` elle se lisait « pas lu » pour toujours et la probe écrivait
+  //  « nicht bewertet » sur un registre qui avait bel et bien répondu.
+  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: () => sGet(QUALIS_KEY, []) });
   // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
   const durchQ = useQuery({ queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) });
