@@ -203,10 +203,23 @@ const lis = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 
 
 describe("Les écrans passent le rôle, et le lisent à la bonne source", () => {
   it("l'onglet Entscheidung ferme la branche pour un passager", () => {
-    const src = lis("../components/UnterkunftEntscheidung.jsx");
-    expect(src).toMatch(/const nurMitfahrer = !!\(f\.fgRolle && f\.fgRolle\.gemessen && f\.fgRolle\.nurMitfahrer\)/);
-    expect(src).toMatch(/tagesKosten\(\{ verlaufProTag: f\.tankProTag, kmEinfach: f\.routeKm, regeln, nurMitfahrer \}\)/);
-    expect(src).toMatch(/kostenQuelle: kosten\.quelle/);
+    // WORTLAUT 322 — le calcul du signal a quitté l'écran pour `pruefung.js`,
+    // parce que le veilleur d'arrière-plan doit faire tourner LE MÊME. Le fait
+    // vérifié ici n'a pas bougé d'un signe ; il se vérifie maintenant en deux
+    // endroits, et les DEUX comptent :
+    //   · la fermeture de la branche, là où elle est écrite ;
+    //   · et le fait que l'écran appelle bien cette fonction — sans quoi la
+    //     correction « ne garde que la couche pure » que ce banc dénonce dans
+    //     son en-tête serait exactement ce qui se passerait.
+    const calcul = lis("../pruefung.js");
+    expect(calcul).toMatch(/const nurMitfahrer = !!\(f\.fgRolle && f\.fgRolle\.gemessen && f\.fgRolle\.nurMitfahrer\)/);
+    expect(calcul).toMatch(/tagesKosten\(\{ verlaufProTag: f\.tankProTag, kmEinfach: f\.routeKm,\s*regeln, nurMitfahrer \}\)/);
+    expect(calcul).toMatch(/kostenQuelle: kosten\.quelle/);
+    const ecran = lis("../components/UnterkunftEntscheidung.jsx");
+    expect(ecran, "l'écran doit appeler le calcul partagé, pas en garder une copie")
+      .toMatch(/signalFuerFall\(\{ fall: f, regeln \}\)/);
+    expect(ecran, "et il ne doit plus recalculer le signal lui-même")
+      .not.toMatch(/planSignal\(\{/);
   });
 
   it("UnterkunftBereich lit les Fahrgemeinschaften VALIDÉES, pas l'autre magasin", () => {

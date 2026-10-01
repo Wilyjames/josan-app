@@ -15,6 +15,8 @@ import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
   FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
+// CONCEPT §8 : les deux valeurs que la mobilite peut prendre, d une seule source.
+import { MOBILITAET } from "./neubewertung.js";
 // WORTLAUT 322 : la source d'un candidat (la machine ou une main) a UNE liste,
 // et c'est celle de la Prüfung — la porte n'en tient pas une seconde.
 import { KANDIDAT_QUELLEN } from "./pruefung.js";
@@ -1765,6 +1767,24 @@ const _entscheidungen = {
       // qui reste permis avec un lit (Anreise, lokale Fahrten, Abreise) est
       // ce que la Freigabe relira. `null` = non dit, jamais zéro.
       signalStark: daten.signalStark === true,
+      // CONCEPT §8 — LES DEUX PRÉMISSES QUE LA DÉCISION NE GARDAIT PAS, et
+      // sans lesquelles la réévaluation ciblée ne pouvait pas les comparer :
+      // les horaires (jour ou nuit) et la mobilité (conduit ou passager). Une
+      // comparaison a besoin des DEUX côtés, celui d'aujourd'hui et celui du
+      // moment du choix ; il manquait le second.
+      //
+      // « null » QUAND L'APPELANT NE LE DIT PAS, et c'est tout l'intérêt : les
+      // décisions prises AVANT aujourd'hui portent « null », et la
+      // réévaluation dira « non comparable » au lieu de « inchangé » ou
+      // « changé ». Un inconnu ne rouvre pas un dossier, et il ne se taît pas
+      // non plus.
+      //
+      // (Deux mots de ce commentaire avaient disparu à l'écriture : mes
+      // accents graves, passés dans une chaîne de shell, y ont été exécutés
+      // comme des commandes. Même famille que « un heredoc mange les
+      // antislashs », et le shell n'a même pas bronché.)
+      nachtSchicht: daten.nachtSchicht == null ? null : !!daten.nachtSchicht,
+      mobilitaet: MOBILITAET.includes(clean(daten.mobilitaet)) ? clean(daten.mobilitaet) : null,
       // Wortlaut 273 ④ : la limite du dossier au moment du choix, et si le
       // choix la dépassait (alors le motif est dans `notiz`).
       ueberGrenze: daten.ueberGrenze === true,
