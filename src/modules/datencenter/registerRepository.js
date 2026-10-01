@@ -45,6 +45,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
+import { notificationsRepository } from "../notifications/repository.js";
 import {
   normRegisterDokument, normZeiger, ficheVereinen, zeigerVereinen,
   zeigerSchliessen as zeigerSchliessenAufObjekt, ausLeserEintrag,
@@ -61,8 +62,6 @@ export const REGISTER_BEREICH = "dateien";
 function invalidateRegister() {
   try { queryClient.invalidateQueries({ queryKey: ["dokumentregister"] }); } catch { /* hors React */ }
 }
-
-const wache = torWache(REGISTER_BEREICH, { ohneWache: ["liste", "zeiger", "fuerWurzel", "stand"] });
 
 /** Les fiches du magasin. Un magasin jamais écrit rend `[]` — et c'est la
  *  vérité : il n'y a aucune fiche, pas « on ne sait pas ». Une valeur d'une
@@ -96,10 +95,88 @@ const setzeZeiger = (liste, z) => {
 
 const jetztIso = () => new Date().toISOString();
 
+
+// ------------------------------------------------------------
+//  LA FILE DE CONFIRMATION (concept §10 : « Les propositions entrent dans la
+//  file de décision et le Morgen-Digest existants » ; §5.1 : « une proposition
+//  non confirmée ne compte jamais dans la couverture »).
+//
+//  UNE PROPOSITION EST UNE QUESTION POSÉE À UN HUMAIN. Elle sonne donc, avec
+//  un identifiant DÉTERMINISTE (celui du Zeiger) : la même proposition posée
+//  deux fois rend la cloche d'origine avec son âge, et l'homme ne reçoit rien
+//  de neuf (modèle de `unterlageAnfordern`, bord ① de S68). Et la réponse,
+//  confirmer ou écarter, RETIRE la question : c'est par sa disparition que le
+//  lecteur apprend qu'elle est tranchée (§11.1 de la maison : « l'émetteur
+//  retire, avec l'id qu'il avait utilisé »).
+//
+//  UNE CLOCHE QUI ÉCHOUE NE DÉFAIT PAS UN GESTE RÉUSSI (doctrine B).
+// ------------------------------------------------------------
+export const VORSCHLAG_GLOCKE = "dokumentregister_vorschlag";
+export const ZEIGER_GLOCKE = "dokumentregister_zeiger";
+
+const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`;
+
+/** La question d'une proposition, posée à ceux qui rangent les pièces. */
+async function vorschlagGlocke(z) {
+  try {
+    return await notificationsRepository.sende({
+      an: "bereich:dateien", typ: VORSCHLAG_GLOCKE, prioritaet: "info",
+      id: glockeId(z),
+      titel: "Vorgeschlagener Zeiger wartet auf Bestätigung",
+      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}`,
+      ziel: { tab: "datencenter" },
+    });
+  } catch (e) { console.warn("[dokumentregister] Vorschlag nicht zugestellt", e); return null; }
+}
+
+/** La réponse retire la question. */
+async function vorschlagGlockeZurueck(z) {
+  try { return await notificationsRepository.zurueckziehen(glockeId(z)); }
+  catch (e) { console.warn("[dokumentregister] Vorschlag-Glocke blieb stehen", e); return null; }
+}
+
+/** LE RETRAIT D'UN RATTACHEMENT CONFIRMÉ SE DIT À CELUI QUI L'AVAIT POSÉ.
+ *  Défaut C7 du concept : « un retrait de pièce ne dit pas quelle décision
+ *  perd son appui ». Un lien jamais confirmé, lui, ne sonne pas : personne ne
+ *  s'appuyait dessus. */
+async function zeigerGlocke(z, { art, grund, von }) {
+  if (!z.bestaetigt) return null;
+  const an = z.gesetztVon && z.gesetztVon !== von ? "person:" + z.gesetztVon : "bereich:dateien";
+  try {
+    return await notificationsRepository.sende({
+      an, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
+      id: `${ZEIGER_GLOCKE}:${art}:${z.id}`,
+      titel: art === "geschlossen"
+        ? "Zuordnung eines Dokuments wurde zurückgenommen"
+        : "Zurückgenommene Zuordnung wurde wieder geöffnet",
+      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${grund ? " · " + grund : ""}`,
+      ziel: { tab: "datencenter" },
+    });
+  } catch (e) { console.warn("[dokumentregister] Zeiger-Glocke nicht zugestellt", e); return null; }
+}
+
+
+/** UN PASSAGE DE SEMIS LAISSE UNE LIGNE, PAS MILLE (règle n°158 : aucune
+ *  écriture muette ; et un journal doit rester lisible). La ligne porte le
+ *  COMPTE : lues, inscrites, complétées, inchangées, refusées. Un passage qui
+ *  n'a rien écrit n'a rien à raconter. */
+async function saatSpur(was, bericht, von, grund = "") {
+  if (!bericht.neu && !bericht.ergaenzt) return;
+  try {
+    await logEreignis({
+      aktion: "dokumentregister_saat", domaene: REGISTER_BEREICH, akteur: von,
+      ref: was, details: { was, gelesen: bericht.gelesen, neu: bericht.neu,
+        ergaenzt: bericht.ergaenzt, unveraendert: bericht.unveraendert,
+        abgelehnt: bericht.abgelehnt.length },
+      ...(grund ? { grund } : {}),
+    });
+  } catch { /* la trace réessaiera : elle ne défait pas l'écriture */ }
+}
+
 // ------------------------------------------------------------
 //  LES FICHES
 // ------------------------------------------------------------
-const fichenRepo = {
+const _registerRoh = {
   /** Toutes les fiches (lecture, hors file). */
   async liste() { return liesFichen(); },
 
@@ -117,6 +194,7 @@ const fichenRepo = {
 
   /**
    *  DÉPOSER OU COMPLÉTER UNE FICHE (porte `ablegen` du concept §7).
+   *  @rueckweg ficheZuruecknehmen
    *  `fiche` est une fiche du modèle (celle que `ausLeserEintrag` rend, ou une
    *  fiche née au registre). Rend `{ wurzel, neu, geaendert, fiche }`.
    *  Un dépôt rejoué ne crée rien : il complète ce qui manquait, et le dit.
@@ -125,7 +203,10 @@ const fichenRepo = {
     const neuFiche = normRegisterDokument(fiche);
     if (!neuFiche) return { refus: refus("ohne_wurzel") };
     const am = jetzt || jetztIso();
-    const alle = await liesFichen();
+    // L'ÉTAT SE RELIT PAR LA PORTE DE LECTURE DE CE MAGASIN, pas par un
+    // raccourci privé : c'est elle que le balayage des portes voit, et c'est
+    // elle qui dira demain « lu chez les tables » au lieu du magasin KV.
+    const alle = await _registerRoh.liste();
     const alt = alle.find((f) => f.wurzel === neuFiche.wurzel) || null;
     const erg = ficheVereinen(alt, {
       ...neuFiche,
@@ -133,9 +214,11 @@ const fichenRepo = {
       erstelltVon: neuFiche.erstelltVon || von,
       geaendertAm: am,
     });
-    // Rien n'a changé : on n'écrit pas, et on ne trace pas un geste qui n'a
-    // rien fait (un journal doit rester lisible après un semis rejoué).
-    if (!erg.neu && !erg.geaendert) return { wurzel: erg.fiche.wurzel, neu: false, geaendert: false, fiche: erg.fiche };
+    // RIEN N'A CHANGÉ : on n'écrit pas, on ne trace pas un geste qui n'a rien
+    // fait (un journal doit rester lisible après un semis rejoué) — et on le
+    // NOMME (`unveraendert`) au lieu de rendre un silence : le second clic
+    // entre dans le récit, doctrine K1690.
+    if (erg.neu === false && erg.geaendert === false) return { wurzel: erg.fiche.wurzel, neu: false, geaendert: false, unveraendert: true, fiche: erg.fiche };
     await sSet(REGISTER_KEY, setzeFiche(alle, erg.fiche));
     invalidateRegister();
     try {
@@ -151,15 +234,50 @@ const fichenRepo = {
   },
 
   /**
+   *  RETIRER UNE FICHE QUE RIEN N'A JAMAIS UTILISÉE (la porte de retour de
+   *  `ablegen`). Elle exige son motif, et elle est BORNÉE : une fiche sur
+   *  laquelle un Zeiger existe — ouvert ou clos — ne se retire pas, parce
+   *  qu'un Zeiger clos porte son motif et son auteur et qu'il est la preuve
+   *  d'un usage passé. Ce qui se retire, c'est une inscription que personne
+   *  n'a jamais employée : exactement les pièces que le semis signale
+   *  « ohne_zeiger ».
+   *
+   *  ELLE NE TOUCHE AUCUN ORIGINAL : la pièce reste chez sa source, avec ses
+   *  octets. Le registre ne possède que l'identité, et c'est elle seule qu'on
+   *  reprend ici.
+   */
+  async ficheZuruecknehmen(wurzel, { von = null, jetzt = null, grund = "" } = {}) {
+    const w = String(wurzel == null ? "" : wurzel).trim();
+    if (!w) return { refus: refus("ohne_wurzel") };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_grund", { wurzel: w }) };
+    const alle = await _registerRoh.liste();
+    const alt = alle.find((f) => f.wurzel === w) || null;
+    if (!alt) return { refus: refus("ohne_wurzel", { wurzel: w }) };
+    const zeiger = await _registerZeigerRoh.zeiger(w);
+    if (zeiger.length) return { refus: refus("fiche_in_gebrauch", { wurzel: w, zeiger: zeiger.length }) };
+    await sSet(REGISTER_KEY, alle.filter((f) => f.wurzel !== w));
+    invalidateRegister();
+    try {
+      await logEreignis({
+        aktion: "dokumentregister_zurueckgenommen",
+        domaene: REGISTER_BEREICH, akteur: von, ref: w,
+        details: { kategorie: alt.kategorie, quelleIds: alt.herkunft.quelleIds }, grund: String(grund).trim(),
+      });
+    } catch { /* la trace réessaiera */ }
+    return { wurzel: w, zurueckgenommen: true, jetzt: jetzt || null };
+  },
+
+  /**
    *  UN LOT DE FICHES, pour le semis (concept §12). Une seule lecture, une
    *  seule écriture, et le COMPTE de ce qui a été fait, source par source :
    *  « un échec partiel ne s'annonce pas comme une production intacte ».
    *  Les fiches qui échouent sont nommées, et celles qui précèdent restent
    *  écrites : on compte ce qui a été écrit.
+   *  @rueckweg ficheZuruecknehmen
    */
   async ablegenViele(fichen, { von = null, jetzt = null } = {}) {
     const am = jetzt || jetztIso();
-    const alle = await liesFichen();
+    const alle = await _registerRoh.liste();
     let liste = alle;
     const bericht = { gelesen: 0, neu: 0, ergaenzt: 0, unveraendert: 0, abgelehnt: [] };
     for (const roh of fichen || []) {
@@ -175,13 +293,14 @@ const fichenRepo = {
       });
       if (erg.neu) bericht.neu += 1;
       else if (erg.geaendert) bericht.ergaenzt += 1;
-      else { bericht.unveraendert += 1; continue; }
+      else if (erg.geaendert === false) { bericht.unveraendert += 1; continue; }
       liste = setzeFiche(liste, erg.fiche);
     }
-    if (liste !== alle) {
-      await sSet(REGISTER_KEY, liste);
-      invalidateRegister();
-    }
+    // L'ÉCRITURE EST ELLE-MÊME LE REFUS DU REJEU : un second passage ne change
+    // aucune fiche, donc la liste est la même, donc rien n'est écrit.
+    if (liste !== alle) await sSet(REGISTER_KEY, liste);
+    if (liste !== alle) invalidateRegister();
+    await saatSpur("dokumente", bericht, von);
     return bericht;
   },
 };
@@ -189,7 +308,7 @@ const fichenRepo = {
 // ------------------------------------------------------------
 //  LES ZEIGER
 // ------------------------------------------------------------
-const zeigerRepo = {
+const _registerZeigerRoh = {
   /** Tous les Zeiger, ou ceux d'une `wurzel` (lecture, hors file). */
   async zeiger(wurzel = null) {
     const alle = await liesZeiger();
@@ -222,10 +341,10 @@ const zeigerRepo = {
     if (!ZIEL_ARTEN.includes(z.ziel.art)) return { refus: refus("ziel_art_unbekannt", { art: z.ziel.art, erlaubt: ZIEL_ARTEN }) };
     // Un lien vers une fiche que le registre ne porte pas serait un lien vers
     // rien : la fiche d'abord, le Zeiger ensuite.
-    const fiche = await fichenRepo.fuerWurzel(z.wurzel);
+    const fiche = await _registerRoh.fuerWurzel(z.wurzel);
     if (!fiche) return { refus: refus("ohne_wurzel", { wurzel: z.wurzel }) };
 
-    const alle = await liesZeiger();
+    const alle = await _registerZeigerRoh.zeiger();
     const alt = alle.find((x) => x.id === z.id) || null;
     const erg = zeigerVereinen(alt, z);
     if (!erg) return { refus: refus("zeiger_rolle_unbekannt") };
@@ -240,7 +359,10 @@ const zeigerRepo = {
         ...(grund ? { grund } : {}),
       });
     } catch { /* la trace réessaiera */ }
-    return { id: erg.zeiger.id, neu: erg.neu, geaendert: erg.geaendert, zeiger: erg.zeiger };
+    // Une PROPOSITION est une question : elle sonne, et sa cloche porte l'id
+    // du Zeiger pour que la même proposition ne sonne jamais deux fois.
+    const meldung = erg.zeiger.bestaetigt ? null : await vorschlagGlocke(erg.zeiger);
+    return { id: erg.zeiger.id, neu: erg.neu, geaendert: erg.geaendert, zeiger: erg.zeiger, meldung };
   },
 
   /**
@@ -249,7 +371,7 @@ const zeigerRepo = {
    *  couverture qui tombe doit pouvoir dire pourquoi.
    */
   async zeigerSchliessen(id, { von = null, jetzt = null, grund = "" } = {}) {
-    const alle = await liesZeiger();
+    const alle = await _registerZeigerRoh.zeiger();
     const alt = alle.find((x) => x.id === String(id || "").trim()) || null;
     if (!alt) return { refus: refus("ohne_ziel", { id: id || null }) };
     const erg = zeigerSchliessenAufObjekt(alt, { jetzt: jetzt || jetztIso(), von, grund });
@@ -263,7 +385,43 @@ const zeigerRepo = {
         details: { ziel: erg.zeiger.ziel, rolle: erg.zeiger.rolle }, grund: erg.zeiger.grund,
       });
     } catch { /* la trace réessaiera */ }
-    return { id: erg.zeiger.id, zeiger: erg.zeiger };
+    await vorschlagGlockeZurueck(erg.zeiger);
+    const meldung = await zeigerGlocke(erg.zeiger, { art: "geschlossen", grund: erg.zeiger.grund, von });
+    return { id: erg.zeiger.id, zeiger: erg.zeiger, meldung };
+  },
+
+  /**
+   *  ROUVRIR UN RATTACHEMENT CLOS PAR ERREUR (la porte de retour de
+   *  `zeigerSchliessen`). Elle exige son motif, comme la clôture : défaire une
+   *  décision est une décision. Elle ne fabrique rien — le lien retrouve
+   *  exactement ce qu'il était, son auteur et sa date d'origine comprises — et
+   *  elle le DIT à celui qui s'appuyait dessus.
+   *
+   *  POURQUOI ELLE EXISTE. Sans elle, une clôture par erreur serait sans
+   *  retour : l'identifiant d'un Zeiger se calcule, donc reposer le même
+   *  rattachement retrouverait le lien clos et ne le réouvrirait pas (c'est la
+   *  garde du modèle, et elle est juste). La règle de la maison est de
+   *  vérifier la porte de retour AVANT de poser celle de l'aller.
+   */
+  async zeigerWiederOeffnen(id, { von = null, jetzt = null, grund = "" } = {}) {
+    const alle = await _registerZeigerRoh.zeiger();
+    const alt = alle.find((x) => x.id === String(id || "").trim()) || null;
+    if (!alt) return { refus: refus("ohne_ziel", { id: id || null }) };
+    if (!alt.geschlossenAm) return { id: alt.id, geaendert: false, zeiger: alt };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_grund", { id: alt.id }) };
+    const z = normZeiger({ ...alt, geschlossenAm: null, geschlossenVon: null, grund: null });
+    await sSet(REGISTER_ZEIGER_KEY, setzeZeiger(alle, z));
+    invalidateRegister();
+    try {
+      await logEreignis({
+        aktion: "dokumentregister_zeiger_wieder_geoeffnet",
+        domaene: REGISTER_BEREICH, akteur: von, ref: z.wurzel,
+        details: { ziel: z.ziel, rolle: z.rolle, geschlossenAm: alt.geschlossenAm, geschlossenVon: alt.geschlossenVon },
+        grund: String(grund).trim(),
+      });
+    } catch { /* la trace réessaiera */ }
+    const meldung = await zeigerGlocke(z, { art: "geoeffnet", grund: String(grund).trim(), von });
+    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung };
   },
 
   /**
@@ -273,7 +431,7 @@ const zeigerRepo = {
    *  la clore.
    */
   async vorschlagBestaetigen(id, { von = null, jetzt = null } = {}) {
-    const alle = await liesZeiger();
+    const alle = await _registerZeigerRoh.zeiger();
     const alt = alle.find((x) => x.id === String(id || "").trim()) || null;
     if (!alt) return { refus: refus("ohne_ziel", { id: id || null }) };
     if (alt.geschlossenAm) return { refus: refus("zeiger_geschlossen", { id: alt.id }) };
@@ -288,12 +446,15 @@ const zeigerRepo = {
         details: { ziel: z.ziel, rolle: z.rolle, herkunft: z.herkunft },
       });
     } catch { /* la trace réessaiera */ }
+    // La question est tranchée : on la retire de la file, avec l'id qui l'y
+    // avait posée. C'est par sa disparition que le lecteur l'apprend.
+    await vorschlagGlockeZurueck(z);
     return { id: z.id, neu: false, geaendert: true, zeiger: z };
   },
 
   async vorschlagVerwerfen(id, { von = null, jetzt = null, grund = "" } = {}) {
     if (!String(grund || "").trim()) return { refus: refus("ohne_grund", { id: id || null }) };
-    return zeigerRepo.zeigerSchliessen(id, { von, jetzt, grund });
+    return _registerZeigerRoh.zeigerSchliessen(id, { von, jetzt, grund });
   },
 
   /**
@@ -303,9 +464,9 @@ const zeigerRepo = {
    */
   async zeigerSetzenViele(liste, { von = null, jetzt = null } = {}) {
     const am = jetzt || jetztIso();
-    const fichen = await liesFichen();
+    const fichen = await _registerRoh.liste();
     const bekannt = new Set(fichen.map((f) => f.wurzel));
-    const alle = await liesZeiger();
+    const alle = await _registerZeigerRoh.zeiger();
     let aus = alle;
     const bericht = { gelesen: 0, neu: 0, ergaenzt: 0, unveraendert: 0, abgelehnt: [] };
     for (const roh of liste || []) {
@@ -319,25 +480,36 @@ const zeigerRepo = {
       if (!erg) { bericht.abgelehnt.push({ grund: "zeiger_rolle_unbekannt" }); continue; }
       if (erg.neu) bericht.neu += 1;
       else if (erg.geaendert) bericht.ergaenzt += 1;
-      else { bericht.unveraendert += 1; continue; }
+      else if (erg.geaendert === false) { bericht.unveraendert += 1; continue; }
       aus = setzeZeiger(aus, erg.zeiger);
     }
-    if (aus !== alle) {
-      await sSet(REGISTER_ZEIGER_KEY, aus);
-      invalidateRegister();
-    }
+    // Même refus du rejeu que pour les fiches : rien de changé, rien d'écrit.
+    if (aus !== alle) await sSet(REGISTER_ZEIGER_KEY, aus);
+    if (aus !== alle) invalidateRegister();
+    await saatSpur("zeiger", bericht, von);
     return bericht;
   },
 };
 
 // ------------------------------------------------------------
-//  DEUX REPOSITORIES, DEUX FILES, UNE SEULE FAÇADE.
+//  DEUX REPOSITORIES, DEUX FILES — ET DEUX EXPORTS, POUR ÊTRE BALAYÉS.
+//
+//  La forme est celle que le balayage des portes exige et qu'il sait lire
+//  (`scripts/v10/gardes/gate-sweep.mjs`, `repositoriesVon`) : un export par
+//  magasin, `seriellesRepository(CLÉ, _objetNu, { nurLesen, wache })`, avec le
+//  domaine en LITTÉRAL dans l'appel. Mesuré : bâtir la façade d'abord et
+//  n'exporter qu'elle laissait les onze contrôles ne voir AUCUNE de ces portes
+//  — le défaut connu de `dokumentAblage`, dont 49 portes échappent au
+//  balayage. Une porte qu'on ne mesure pas est une porte qu'on ne vérifie pas.
 // ------------------------------------------------------------
-const fichenSeriell = seriellesRepository(REGISTER_KEY, fichenRepo, {
-  nurLesen: ["liste", "fuerWurzel"], wache,
+export const dokumentregisterRepository = seriellesRepository(REGISTER_KEY, _registerRoh, {
+  nurLesen: ["liste", "fuerWurzel"],
+  wache: torWache("dateien", { ohneWache: [] }),
 });
-const zeigerSeriell = seriellesRepository(REGISTER_ZEIGER_KEY, zeigerRepo, {
-  nurLesen: ["zeiger"], wache,
+
+export const dokumentregisterZeigerRepository = seriellesRepository(REGISTER_ZEIGER_KEY, _registerZeigerRoh, {
+  nurLesen: ["zeiger"],
+  wache: torWache("dateien", { ohneWache: [] }),
 });
 
 /**
@@ -367,8 +539,8 @@ async function stand() {
  *  et `zeigerId` sont rappelés ici pour qu'un appelant n'ait pas à connaître
  *  deux fichiers. */
 export const registerRepository = {
-  ...fichenSeriell,
-  ...zeigerSeriell,
+  ...dokumentregisterRepository,
+  ...dokumentregisterZeigerRepository,
   stand,
   ausLeserEintrag,
   wurzelVon: registerWurzel,

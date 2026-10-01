@@ -192,6 +192,14 @@ export const AKTION_LABEL = {
   dokumentregister_zeiger_ergaenzt: "Zeiger auf das Dokument ergänzt",
   dokumentregister_zeiger_bestaetigt: "Vorgeschlagener Zeiger bestätigt",
   dokumentregister_zeiger_geschlossen: "Zeiger auf das Dokument geschlossen",
+  // Les deux PORTES DE RETOUR, posées avec celles de l'aller (règle de la
+  // maison : vérifier la porte de retour avant de poser).
+  dokumentregister_zeiger_wieder_geoeffnet: "Zurückgenommener Zeiger wieder geöffnet",
+  dokumentregister_zurueckgenommen: "Registereintrag des Dokuments zurückgenommen",
+  // Le SEMIS laisse UNE ligne par passage, avec son compte : une ligne par
+  // pièce rendrait le journal illisible, et une écriture muette est interdite
+  // (règle n°158).
+  dokumentregister_saat: "Dokumentregister-Saat gelaufen",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",

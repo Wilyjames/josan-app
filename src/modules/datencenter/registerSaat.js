@@ -58,12 +58,6 @@ export const ZU_PRUEFEN_GRUND = {
 
 const leerBericht = () => ({ gelesen: 0, neu: 0, ergaenzt: 0, unveraendert: 0, abgelehnt: [] });
 
-const addiere = (a, b) => ({
-  gelesen: a.gelesen + b.gelesen, neu: a.neu + b.neu,
-  ergaenzt: a.ergaenzt + b.ergaenzt, unveraendert: a.unveraendert + b.unveraendert,
-  abgelehnt: [...a.abgelehnt, ...b.abgelehnt],
-});
-
 /** Ce qu'un passage FERAIT, calculé contre le registre d'aujourd'hui, sans
  *  écrire une ligne. Les mêmes fonctions du modèle que les portes emploient,
  *  et UN SEUL parcours : les cartes portent l'état calculé au fur et à mesure,
@@ -181,14 +175,14 @@ export async function registerSaen({ weeks = [], dry = true, von = null, jetzt =
   // LE VRAI PASSAGE. Les fiches d'abord, les Zeiger ensuite : un lien vers une
   // fiche absente serait un lien vers rien. Un échec se RAPPORTE avec ce qui
   // avait déjà été écrit — jamais comme une production intacte.
-  let dokumente = null;
+  let dokumente;
   try {
     dokumente = await registerRepository.ablegenViele(stuecke.map((s) => s.fiche), { von, jetzt: am });
   } catch (e) {
     return { ...bericht, dokumente: leerBericht(), zeiger: leerBericht(),
       fehler: { nach: "dokumente", text: String((e && e.message) || e) } };
   }
-  let zeiger = null;
+  let zeiger;
   try {
     zeiger = await registerRepository.zeigerSetzenViele(stuecke.flatMap((s) => s.zeiger), { von, jetzt: am });
   } catch (e) {

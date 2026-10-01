@@ -82,6 +82,7 @@ export const REGISTER_REFUS = {
   ohne_grund: "Das Schließen eines Zeigers braucht seinen Grund.",
   version_unbekannt: "Diese Version trägt das Dokument nicht.",
   schon_im_register: "Dieses Dokument ist schon im Register: der Lauf legt es nicht zweimal an.",
+  fiche_in_gebrauch: "Auf dieses Dokument zeigt mindestens ein Zeiger: ein benutzter Registereintrag wird nicht zurückgenommen.",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation.

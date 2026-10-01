@@ -39,17 +39,24 @@ import {
   zeigerSchliessen, verschmelzeMitRegister, normRegisterDokument, normZeiger,
   aktuelleRegisterVersion,
 } from "../../../lib/dokument/register.js";
-import { registerRepository, REGISTER_KEY, REGISTER_ZEIGER_KEY } from "../registerRepository.js";
+import { registerRepository, REGISTER_KEY, REGISTER_ZEIGER_KEY, VORSCHLAG_GLOCKE, ZEIGER_GLOCKE } from "../registerRepository.js";
+import { notificationsRepository } from "../../notifications/repository.js";
 import { weeks, quellen, K0, K1 as KASTEN1 } from "../../../lib/dokument/__tests__/_k0-welt.js";
 import { BACKUP_KEYS, ZUSATZ_BACKUP_KEYS } from "../../../lib/backup.js";
 import { KOMPLETT_LEEREN } from "../../demo/global.js";
 
 const JETZT = "2026-10-01T05:00:00.000Z";
 
-beforeEach(() => {
+beforeEach(async () => {
   setDemo(true);
   Object.keys(MEM).forEach((k) => delete MEM[k]);
   setVerlaufAkteur(null);
+  // LA FILE DES CLOCHES NE VIT PAS DANS LE MAGASIN : en démonstration, elle
+  // est un tableau du module des notifications, que vider `MEM` ne touche pas.
+  // Sans ce nettoyage, la cloche d'un cas se compterait dans le suivant (le
+  // banc l'a mesuré sur lui-même).
+  const reste = await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE, ZEIGER_GLOCKE]);
+  await notificationsRepository.zurueckziehenAlle(reste.map((m) => m.id));
 });
 
 /** Le monde de K0, lu par le lecteur commun : c'est de là que part le semis. */
@@ -441,5 +448,130 @@ describe("CHAÎNE · les vraies portes, le vrai magasin, le vrai journal", () =>
       expect(ZUSATZ_BACKUP_KEYS, `${k}`).toContain(k);
       expect(KOMPLETT_LEEREN, `${k} ne part pas à la sortie d'usine`).toContain(k);
     }
+  });
+});
+
+describe("CHAÎNE · la porte de retour existe AVANT celle de l'aller", () => {
+  it("une fiche que rien n'a jamais utilisée se retire, avec son motif", async () => {
+    await registerRepository.ablegen(normRegisterDokument({
+      wurzel: "dr:q:probe", kategorie: "ln", herkunft: { modul: "ln", quelleIds: ["ln:probe"] },
+    }), { von: "Verwaltung Muster", jetzt: JETZT });
+    expect(await registerRepository.fuerWurzel("dr:q:probe")).toBeTruthy();
+    // Sans motif, la porte refuse : défaire une inscription est une décision.
+    expect((await registerRepository.ficheZuruecknehmen("dr:q:probe", { von: "Verwaltung Muster" })).refus.code).toBe("ohne_grund");
+    const r = await registerRepository.ficheZuruecknehmen("dr:q:probe",
+      { von: "Verwaltung Muster", grund: "aus der falschen Quelle gelesen" });
+    expect(r.zurueckgenommen).toBe(true);
+    expect(await registerRepository.fuerWurzel("dr:q:probe")).toBe(null);
+    const spur = (await verlaufListe("dateien")).find((x) => x.aktion === "dokumentregister_zurueckgenommen");
+    expect(spur.grund).toBe("aus der falschen Quelle gelesen");
+    expect(AKTION_LABEL.dokumentregister_zurueckgenommen).toBeTruthy();
+  });
+
+  it("une fiche SUR LAQUELLE un Zeiger pointe ne se retire pas, même clos : un usage passé est une preuve", async () => {
+    await saeen();
+    const r = await registerRepository.ficheZuruecknehmen("dr:datei:f-ln",
+      { von: "Verwaltung Muster", grund: "Versuch" });
+    expect(r.refus.code).toBe("fiche_in_gebrauch");
+    expect(r.refus.text).toMatch(/Zeiger/);
+    expect(await registerRepository.fuerWurzel("dr:datei:f-ln")).toBeTruthy();
+    // Et même après la clôture du lien : le Zeiger clos reste, donc le refus reste.
+    const id = zeigerId("dr:datei:f-ln", { art: "kasten", id: KASTEN1 }, "decktSchichten");
+    await registerRepository.zeigerSchliessen(id, { von: "Verwaltung Muster", grund: "falscher Kasten" });
+    expect((await registerRepository.ficheZuruecknehmen("dr:datei:f-ln",
+      { von: "Verwaltung Muster", grund: "Versuch" })).refus.code).toBe("fiche_in_gebrauch");
+  });
+
+  it("un rattachement clos par erreur se rouvre, avec son motif, et retrouve ce qu'il était", async () => {
+    await saeen();
+    const id = zeigerId("dr:datei:f-ln", { art: "kasten", id: KASTEN1 }, "decktSchichten");
+    const avant = (await registerRepository.zeiger("dr:datei:f-ln")).find((z) => z.id === id);
+    await registerRepository.zeigerSchliessen(id, { von: "Verwaltung Muster", jetzt: JETZT, grund: "falscher Kasten" });
+    expect((await registerRepository.zeigerWiederOeffnen(id, { von: "Verwaltung Muster" })).refus.code).toBe("ohne_grund");
+    const r = await registerRepository.zeigerWiederOeffnen(id, { von: "Verwaltung Muster", grund: "Irrtum: der Kasten war richtig" });
+    expect(r.zeiger.geschlossenAm).toBe(null);
+    expect(r.zeiger.grund).toBe(null);
+    // Rien n'est fabriqué : l'auteur et la date d'origine sont intacts.
+    expect(r.zeiger.gesetztVon).toBe(avant.gesetztVon);
+    expect(r.zeiger.gesetztAm).toBe(avant.gesetztAm);
+    expect(r.zeiger.sids).toEqual(avant.sids);
+    const spur = (await verlaufListe("dateien")).find((x) => x.aktion === "dokumentregister_zeiger_wieder_geoeffnet");
+    expect(spur.grund).toBe("Irrtum: der Kasten war richtig");
+    expect(AKTION_LABEL.dokumentregister_zeiger_wieder_geoeffnet).toBeTruthy();
+    // Un lien déjà ouvert ne se rouvre pas : rien ne change, et rien n'est refusé.
+    const encore = await registerRepository.zeigerWiederOeffnen(id, { von: "Verwaltung Muster", grund: "noch einmal" });
+    expect(encore.geaendert).toBe(false);
+  });
+
+  it("un semis laisse UNE ligne par passage avec son compte, pas une par pièce", async () => {
+    const b = await saeen();
+    const lignes = (await verlaufListe("dateien")).filter((x) => x.aktion === "dokumentregister_saat");
+    expect(lignes.length).toBe(2); // les fiches, puis les Zeiger
+    const dok = lignes.find((x) => x.details.was === "dokumente");
+    expect(dok.details.neu).toBe(b.fichen.neu);
+    expect(dok.details.gelesen).toBe(b.fichen.gelesen);
+    expect(AKTION_LABEL.dokumentregister_saat).toBeTruthy();
+    // Rejoué, le semis n'écrit rien : il ne raconte donc rien de plus.
+    await saeen();
+    expect((await verlaufListe("dateien")).filter((x) => x.aktion === "dokumentregister_saat").length).toBe(2);
+  });
+});
+
+describe("CHAÎNE · la file de confirmation : une proposition est une question", () => {
+  it("une proposition sonne une fois, et la même proposition ne sonne pas deux fois", async () => {
+    await saeen();
+    const pose = await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "akte", id: "AKTE-2026-0001" }, rolle: "betrifft", herkunft: "vorschlag",
+    }, { von: "App", jetzt: JETZT });
+    expect(pose.zeiger.bestaetigt).toBe(false);
+    let glocken = await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE]);
+    expect(glocken.length).toBe(1);
+    expect(glocken[0].id).toBe(`${VORSCHLAG_GLOCKE}:${pose.id}`);
+    await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "akte", id: "AKTE-2026-0001" }, rolle: "betrifft", herkunft: "vorschlag",
+    }, { von: "App", jetzt: JETZT });
+    glocken = await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE]);
+    expect(glocken.length, "la même question a sonné deux fois").toBe(1);
+  });
+
+  it("un rattachement POSÉ par un humain ne sonne pas : il n'y a pas de question", async () => {
+    await saeen();
+    await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "akte", id: "AKTE-2026-0001" }, rolle: "betrifft",
+    }, { von: "Verwaltung Muster", jetzt: JETZT });
+    expect(await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE])).toEqual([]);
+  });
+
+  it("la réponse RETIRE la question : confirmer comme écarter", async () => {
+    await saeen();
+    const a = await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "akte", id: "AKTE-2026-0001" }, rolle: "betrifft", herkunft: "vorschlag",
+    }, { von: "App", jetzt: JETZT });
+    await registerRepository.vorschlagBestaetigen(a.id, { von: "Verwaltung Muster", jetzt: JETZT });
+    expect(await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE])).toEqual([]);
+
+    const b = await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "person", id: "ma-7" }, rolle: "betrifft", herkunft: "vorschlag",
+    }, { von: "App", jetzt: JETZT });
+    expect((await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE])).length).toBe(1);
+    await registerRepository.vorschlagVerwerfen(b.id, { von: "Verwaltung Muster", grund: "falsche Person" });
+    expect(await notificationsRepository.meldungenVomTyp([VORSCHLAG_GLOCKE])).toEqual([]);
+  });
+
+  it("retirer un rattachement CONFIRMÉ le dit à celui qui l'avait posé ; un lien jamais confirmé ne sonne pas", async () => {
+    await saeen();
+    const id = zeigerId("dr:datei:f-ln", { art: "kasten", id: KASTEN1 }, "decktSchichten");
+    await registerRepository.zeigerSchliessen(id, { von: "Verwaltung Muster", jetzt: JETZT, grund: "falscher Kasten" });
+    const glocken = await notificationsRepository.meldungenVomTyp([ZEIGER_GLOCKE]);
+    expect(glocken.length).toBe(1);
+    expect(glocken[0].prioritaet).toBe("wichtig");
+    expect(glocken[0].text).toMatch(/falscher Kasten/);
+
+    const prop = await registerRepository.zeigerSetzen({
+      wurzel: "dr:datei:f-ln", ziel: { art: "person", id: "ma-7" }, rolle: "betrifft", herkunft: "vorschlag",
+    }, { von: "App", jetzt: JETZT });
+    await registerRepository.zeigerSchliessen(prop.id, { von: "Verwaltung Muster", grund: "falsche Person" });
+    expect((await notificationsRepository.meldungenVomTyp([ZEIGER_GLOCKE])).length,
+      "un lien que personne n'avait confirmé a sonné").toBe(1);
   });
 });
