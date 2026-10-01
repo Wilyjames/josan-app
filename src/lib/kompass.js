@@ -176,12 +176,28 @@ export const KOMPASS_HEIMAT = Object.freeze({
 //      compte se voit. C'est la phrase du §9, prise au mot.
 //
 //  « UN FAIT PERTINENT CHANGE » SE MESURE, il ne se devine pas. Le report
-//  retient l'état du fait au moment où il a été accordé (`standBei`,
-//  `anzahlBei`, `schwereBei`). Si l'un des trois diffère aujourd'hui, le
-//  report tombe et la tâche revient — avant sa date. Sans cette mesure, la
-//  phrase du concept serait une intention que rien n'exécute.
+//  retient une EMPREINTE du fait au moment où il a été accordé : son état
+//  rapporté, son nombre, sa sévérité, en une seule chaîne. Si l'empreinte
+//  d'aujourd'hui diffère, le report tombe et la tâche revient — avant sa
+//  date. Sans cette mesure, la phrase du concept serait une intention que
+//  rien n'exécute.
+//
+//  POURQUOI UNE CHAÎNE ET PAS TROIS CHAMPS. Mesuré au premier tour du banc :
+//  un état VIDE (« le matériel est à Josan », `stand` nul) et un état NON
+//  ENREGISTRÉ s'écrivaient tous deux `null`, et le changement de propriété
+//  passait inaperçu. Une empreinte absente se distingue d'une empreinte vide
+//  parce qu'elle est `null` et que l'autre est une chaîne.
 // ------------------------------------------------------------
 export const AUFSCHUB_ART = Object.freeze({ VERTAGT: "vertagt", ABGELEHNT: "abgelehnt" });
+
+/** L'EMPREINTE D'UN FAIT : ce qui, en changeant, doit faire revenir une
+ *  situation repoussée. Trois mesures, et pas une impression. L'écran la
+ *  calcule au moment du report et la passe à la porte ; le Kompass la
+ *  recalcule à chaque lecture et compare. */
+export function faktAbdruck(e) {
+  const x = e || {};
+  return [text(x.stand), x.anzahl == null ? "" : String(x.anzahl), text(x.schwere)].join("|");
+}
 
 /** La forme normalisée d'un report ou d'un refus. `null` quand la ligne n'en
  *  est pas un : un report sans motif n'est pas un report (09.08, « un refus
@@ -203,20 +219,21 @@ export function aufschubLesen(a) {
     id, art, grund, bis: bis || null,
     wer: text(a.wer) || null,
     zeit: text(a.zeit) || null,
-    standBei: text(a.standBei) || null,
-    anzahlBei: typeof a.anzahlBei === "number" ? a.anzahlBei : null,
-    schwereBei: text(a.schwereBei) || null,
+    // `null` = AUCUNE empreinte enregistrée (un report écrit avant que cette
+    // mesure n'existe, ou une porte qui ne l'a pas passée). Une empreinte
+    // VIDE, elle, est une chaîne, et elle se compare.
+    abdruck: typeof a.abdruck === "string" ? a.abdruck : null,
   };
 }
 
-/** Le fait a-t-il CHANGÉ depuis le report ? Trois mesures, pas une
- *  impression : l'état rapporté par la source, le nombre, la sévérité. */
+/** Le fait a-t-il CHANGÉ depuis le report ? Une empreinte contre une
+ *  empreinte. Sans empreinte enregistrée, on ne sait pas : on ne fait donc
+ *  pas revenir la tâche par une devinette, et le report tient jusqu'à sa
+ *  date. Un inconnu ne se montre jamais comme un fait, dans les deux sens. */
 export function faktHatSichGeaendert(e, aufschub) {
   if (!e || !aufschub) return false;
-  if (aufschub.standBei !== null && text(e.stand) !== aufschub.standBei) return true;
-  if (aufschub.anzahlBei !== null && e.anzahl !== aufschub.anzahlBei) return true;
-  if (aufschub.schwereBei !== null && text(e.schwere) !== aufschub.schwereBei) return true;
-  return false;
+  if (aufschub.abdruck === null) return false;
+  return faktAbdruck(e) !== aufschub.abdruck;
 }
 
 /** Le report ENCORE VALABLE pour ce fait, s'il y en a un, et les refus qui

@@ -268,9 +268,14 @@ export function materialNichtErhaltenQuelle(meldungen, bewegungen) {
   const offen = offeneMeldungen(meldungen, bewegungen);
   if (offen === null) return null;
   return offen.map((m) => ({
-    // Le NOM que l'écran montre : l'équipement. C'est lui que la
-    // Materialverwaltung doit lire en tête de sa tâche.
-    name: m.artikel || m.artikelId || "",
+    // LE NOM QUE L'ÉCRAN MONTRE EST L'ÉQUIPEMENT, ET IL VA DANS `title`.
+    // MESURÉ : `objektLesen` (entscheidungen.js) lit les noms dans un ordre
+    // FIXE — `title`, `baustelle`, `name`, `titel` — et s'arrête au premier
+    // rempli. Posé dans `name` à côté d'un `baustelle` rempli, l'équipement
+    // n'aurait JAMAIS été affiché : la tâche de la Materialverwaltung aurait
+    // porté le nom du chantier à la place du matériel manquant. Le banc l'a
+    // attrapé au premier tour, et S2 avait écrit l'avertissement.
+    title: m.artikel || m.artikelId || "",
     id: m.schluessel,
     baustelle: m.baustelle || "",
     tag: m.datum || "",

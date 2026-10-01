@@ -1583,14 +1583,16 @@ const kv = {
   //  unique aurait rendu la date facultative, et la première situation
   //  repoussée « plus tard » n'aurait jamais eu de retour.
   //
-  //  L'ÉTAT DU FAIT EST GRAVÉ AVEC LE REPORT (`standBei`, `anzahlBei`,
-  //  `schwereBei`). C'est ce qui rend mesurable la phrase « ou lorsqu'un fait
-  //  pertinent change » : sans cette empreinte, la clause serait une intention
-  //  que rien n'exécute, et un fait aggravé dormirait jusqu'à sa date.
+  //  L'EMPREINTE DU FAIT EST GRAVÉE AVEC LE REPORT (`abdruck`, calculée par
+  //  `lib/kompass.js#faktAbdruck` : état rapporté, nombre, sévérité). C'est ce
+  //  qui rend mesurable la phrase « ou lorsqu'un fait pertinent change » :
+  //  sans cette empreinte, la clause serait une intention que rien n'exécute,
+  //  et un fait aggravé dormirait jusqu'à sa date. Une empreinte ABSENTE
+  //  (`null`) se distingue d'une empreinte VIDE (une chaîne) : le Kompass ne
+  //  fait pas revenir une tâche sur une devinette.
   // ============================================================
   async entscheidungVertagen({ id, bis, grund, wer, regel = null, sid = null,
-    baustelle = null, besitzer = null, text: titel = null,
-    stand = null, anzahl = null, schwere = null }) {
+    baustelle = null, besitzer = null, text: titel = null, abdruck = null }) {
     const kennung = clean(id);
     if (!kennung) throw new Error("Entscheidung nicht gefunden");
     if (!clean(bis)) throw new Error("Ohne Datum ist das keine Vertagung");
@@ -1607,9 +1609,7 @@ const kv = {
       regel: clean(regel) || null, sid: clean(sid) || null,
       baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
       text: clean(titel) || null,
-      standBei: clean(stand) || null,
-      anzahlBei: typeof anzahl === "number" ? anzahl : null,
-      schwereBei: clean(schwere) || null,
+      abdruck: typeof abdruck === "string" ? abdruck : null,
     };
     // IDEMPOTENCE — la même vertagung, à la même date, ne s'écrit pas deux
     // fois. Elle ne se refuse pas non plus : la ligne existante est rendue.
@@ -1645,8 +1645,10 @@ const kv = {
       zeit,
       regel: clean(regel) || null, sid: clean(sid) || null,
       baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
-      text: clean(titel) || null,
-      standBei: null, anzahlBei: null, schwereBei: null,
+      // UN REFUS NE PORTE PAS D'EMPREINTE : il ne masque rien, donc il n'y a
+      // rien qui doive « revenir » quand le fait change. Il reste, et il se
+      // répète s'il le faut.
+      text: clean(titel) || null, abdruck: null,
     };
     // DEUX CLICS DANS LA MÊME SECONDE ne font pas deux refus : l'horodatage
     // fait partie de l'identifiant de la ligne, et il ne change pas entre
