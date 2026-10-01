@@ -14350,10 +14350,15 @@ input[type=month].inp{width:calc(15ch + 44px)}
    sans qu on touche au nowrap de la cellule.
    MESURE a 375 px : cinq cellules qui debordent puis ZERO ; la page gagne
    77 px sur 3994, prix des dates posees sur leur propre ligne ; la page ne
-   deborde pas. */
-@media screen and (max-width:620px){
- .tbl td>.inp.cell+.fns{display:block}
-}
+   deborde pas.
+   ET LA BORNE QUE J AVAIS POSEE TROP VITE. J avais enferme cette regle sous
+   620 px, parce que c est la que je l avais mesuree. Le controle final a
+   montre le MEME defaut a 1440 px : cellule de 138 px pour 181 px de
+   contenu, six fois. Une cause qui ne vient pas d une largeur ne se corrige
+   pas dans une requete de media. La borne est levee.
+   MESURE a 1440 px : six cellules qui debordent puis ZERO ; la page gagne
+   80 px sur 3775 ; aucun texte vertical. */
+.tbl td>.inp.cell+.fns{display:block}
 /* ---- fin LA DATE DU MATERIAL ---- */
 
 /* 18 · LE NOM DE FICHIER QUI SORTAIT DE SA FICHE, AU DATENCENTER. La cellule
