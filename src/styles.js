@@ -11742,6 +11742,54 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .blr-befehle button{width:100%}
 }
 /* ---- fin ANKER-D3-BERICHTLESER ---- */
+
+/* == REDESIGN-311-BLR == le lecteur de rapport, le bouton qui criait sans servir (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QUI A ETE MESURE, A L ECRAN. A 1 440 px, dans le panneau des
+   pieces jointes, le bouton Senden faisait 648 px pour un libelle qui
+   en demande 48 — treize fois et demie —, et il etait DESACTIVE tant
+   qu aucun fichier n est choisi. Le plus gros controle du panneau
+   etait celui qu on ne peut pas presser. Ses voisins immediats, dans
+   le meme panneau, tenaient leur largeur naturelle : Dateien waehlen
+   150 px, Als Aufgabe uebernehmen 151, Verknuepfen 71. L ecart se
+   voyait d autant mieux qu ils etaient cote a cote.
+
+   LA MEME CAUSE QUE DANS LE KOMPASS, ET C EST LA TROISIEME FOIS :
+   .btn-prim porte width:100%, parce qu elle a ete dessinee pour le
+   bouton unique d un formulaire. Partout ou elle sert de bouton PARMI
+   d autres, elle ecrase ses voisins. On ne touche pas a la classe de
+   la maison — quinze ecrans s en servent a bon droit, et la changer a
+   la racine demanderait de relire ces quinze ecrans un par un, ce qui
+   est une decision et pas un geste d atelier. On la borne ici, comme
+   dans la file.
+
+   AU TELEPHONE, RIEN NE CHANGE, et c est mesure : a 375 px tous les
+   boutons de cet ecran font deja toute la largeur, 44 px de haut, et
+   c est la regle du pouce. Les deux cliches du telephone sont donc
+   identiques, exprès.
+
+   LE RESTE DE CET ECRAN A ETE MESURE ET N A RIEN DONNE : aux deux
+   largeurs, aucun defilement horizontal, aucun debordement, aucun mot
+   coupe, aucune pastille fendue, aucune cible sous 44 px. On ne
+   redessine pas ce qui n a pas de faute.
+
+   CE QUE J AI CASSE EN REPARANT, et qui est repare. Rendu a sa
+   largeur naturelle, le bouton s est retrouve CENTRE et sans
+   rembourrage horizontal : mesure, margin 0 356 px de chaque cote et
+   padding 9 px 0. Les deux defauts vivaient deja la, invisibles tant
+   que width:100% les ecrasait. Un remede qui decouvre une faute doit
+   la fermer aussi, sinon il deplace le probleme au lieu de le resoudre.
+   La maison a deja son idiome pour cela (kfs-weiter, kf-beleg-send) :
+   largeur libre, rembourrage rendu, et le bouton range a GAUCHE, sous
+   le selecteur de fichier auquel il repond.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.blr .btn-prim{width:auto;padding:10px 18px;margin-left:0;margin-right:auto}
+@media(max-width:430px){
+ /* Le pouce garde sa pleine largeur. */
+ .blr .btn-prim{width:100%;padding:10px 18px}
+}
+/* ---- fin REDESIGN-311-BLR ---- */
 /* ============================================================
    == ANKER-D4-SICHTEN == D4 · 29.09.2026 — LA FILE UNIQUE, VUE DE TROIS
    ENDROITS (.d4-*). Radar de la Koordination, Morgen-Digest de la
