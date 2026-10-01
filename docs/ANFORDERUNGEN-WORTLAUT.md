@@ -7295,3 +7295,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 [→ demande de bilan, le 02.10.2026 vers 01h00 : le bilan des CONCEPTS reçus
    depuis lundi 28.09 (clauses 219 à 339), ce qui est en ligne, ce qui est
    fait sans l'être, ce qui reste. Rendu à l'écran, par concept.]
+
+« en attendant travaille sur ces point  La clé de production  notification push mitarbeiter Planungsassistent, lots E à I ; Josan-Assistent, lots restants , SMART, sept dimensions »
+
+[→ (340) EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT. Reçu le
+   02.10.2026 vers 01h15. ① La clé de production des notifications push des
+   Mitarbeiter. ② Le Planungsassistent, lots E à I du concept version 2.
+   ③ Le Josan-Assistent, lots restants du concept version 4. ④ Le concept
+   SMART, ses sept dimensions.]
