@@ -6121,3 +6121,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    un document de reprise dit où chaque chantier s'est arrêté, ce qui est
    en ligne, ce qui attend une décision. Rien ne reste dans une mémoire de
    session que l'autre compte ne verrait pas.]
+
+« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Wilfrid, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
+
+[→ (276) TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE
+   REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par
+   la fenêtre 1 : Unterkunft et Tankgeld, Qualitätsmanager une fois le profil
+   décidé) a dans docs/AUTOPILOT/REPRISE-2026-10-01 ses missions, jusqu'au
+   dernier palier : LN digital (L4, L5, L6), Postfach (L3 et ses paliers
+   suivants), DB (S5 et G1 : registre des non-conformités, Nachweis-Paket,
+   texte de la déclaration du 13.10), Datencenter (K1 à K3), entreprise
+   vivante et sept dimensions (S1 à S8), smart dix-sept dimensions (S9 à
+   S12 pour les dimensions 8 à 17). Les versions 1 font foi (274) ; l'ordre
+   des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
+   par la chaîne et se déploie (265).]
