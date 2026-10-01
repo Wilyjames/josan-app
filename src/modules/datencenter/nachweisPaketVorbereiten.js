@@ -54,6 +54,46 @@ export function erwartungenFuer(erwartungen, { kaesten, zeitraum }) {
 }
 
 /**
+ *  LA COUVERTURE DES SCHICHTEN D'UN PÉRIMÈTRE, LUE CHEZ LES SOURCES.
+ *
+ *    kastenDeckungLesen({ kaesten, zeitraum, weeks, drole, bekanntAm })
+ *
+ *  Composée UNE fois et partagée par le paquet (ci-dessous) et par la réponse
+ *  « quels LN manquent ? » (K3, `antworten.js`) : deux lectures du même
+ *  périmètre ne doivent pas pouvoir diverger. Rend `{ deckung, eintraege,
+ *  stand, quellen, fehlendeQuellen }` ; `quellen` nomme ce qui a été LU,
+ *  `fehlendeQuellen` ce qui ne l'a pas été.
+ */
+export async function kastenDeckungLesen({ kaesten = [], zeitraum = null, weeks = [], drole = null, bekanntAm = null } = {}) {
+  const [quellen, register, zeiger, dokumente, pfStand] = await Promise.all([
+    datencenterRepository.quellen(),
+    registerRepository.liste(),
+    registerRepository.zeiger(),
+    // Une source qui ne répond pas rend `null`, et la couverture le dira.
+    dokumentAblage.liste().then((x) => x, () => null),
+    lnPostfachRepository.stand().then((x) => x, () => null),
+  ]);
+  const { eintraege, stand } = leseDatencenter({ quellen, weeks: weeks || [], register, zeiger });
+  const pf = postfachRechnen({ dokumente: Array.isArray(dokumente) ? dokumente : null,
+    lnState: quellen && quellen.lnState ? quellen.lnState : null, weeks: weeks || [], stand: pfStand, zeiger });
+  const zugriff = drole != null ? { kategorien: kategorienFuer(drole) } : null;
+  const fehlendeQuellen = Array.isArray(stand.fehlendeQuellen)
+    ? [...stand.fehlendeQuellen, ...(Array.isArray(dokumente) ? [] : ["state:dokumente"]), ...(pfStand ? [] : ["state:ln_postfach"])]
+    : null;
+  const k = (kaesten || []).filter(Boolean);
+  const deckung = schichtDeckung({
+    erwartungen: k.length ? erwartungenFuer(pf.erwartungen, { kaesten: k, zeitraum }) : null,
+    dossiers: Array.isArray(dokumente) ? pf.lesung.dossiers : null,
+    zeiger, ausnahmen: pf.stand ? pf.stand.ausnahmen : null,
+    stand: { ...stand, fehlendeQuellen },
+    bekanntAm, zugriff,
+  });
+  const gelesen = ["weeks", "state:ln", "state:dokumente", "state:ln_postfach", "state:dokumentregister", "state:dokumentregister_zeiger"]
+    .filter((q) => !(fehlendeQuellen || []).includes(q));
+  return { deckung, eintraege, stand, quellen, gelesen, fehlendeQuellen, dossiers: Array.isArray(dokumente) ? pf.lesung.dossiers : null };
+}
+
+/**
  *  PRÉPARER LE PAQUET.
  *
  *    nachweisPaketVorbereiten({ ziel, ziele, zeitraum, weeks, befunde, von,
@@ -68,30 +108,9 @@ export function erwartungenFuer(erwartungen, { kaesten, zeitraum }) {
  */
 export async function nachweisPaketVorbereiten({ ziel = null, ziele = null, zeitraum = null, weeks = [],
   befunde = null, von = null, drole = null, bekanntAm = null, jetzt = null, einstellungen = null } = {}) {
-  const [quellen, register, zeiger, dokumente, pfStand] = await Promise.all([
-    datencenterRepository.quellen(),
-    registerRepository.liste(),
-    registerRepository.zeiger(),
-    // Une source qui ne répond pas rend `null`, et la couverture le dira.
-    dokumentAblage.liste().then((x) => x, () => null),
-    lnPostfachRepository.stand().then((x) => x, () => null),
-  ]);
-  const { eintraege, stand } = leseDatencenter({ quellen, weeks: weeks || [], register, zeiger });
-
   const zieleListe = Array.isArray(ziele) && ziele.length ? ziele : (ziel ? [ziel] : []);
   const kaesten = zieleListe.filter((z) => z && z.art === "kasten").map((z) => z.id);
-  const pf = postfachRechnen({ dokumente: Array.isArray(dokumente) ? dokumente : null,
-    lnState: quellen && quellen.lnState ? quellen.lnState : null, weeks: weeks || [], stand: pfStand, zeiger });
-  const zugriff = drole != null ? { kategorien: kategorienFuer(drole) } : null;
-  const deckung = schichtDeckung({
-    erwartungen: kaesten.length ? erwartungenFuer(pf.erwartungen, { kaesten, zeitraum }) : null,
-    dossiers: Array.isArray(dokumente) ? pf.lesung.dossiers : null,
-    zeiger, ausnahmen: pf.stand ? pf.stand.ausnahmen : null,
-    stand: { ...stand, fehlendeQuellen: Array.isArray(stand.fehlendeQuellen)
-      ? [...stand.fehlendeQuellen, ...(Array.isArray(dokumente) ? [] : ["state:dokumente"]), ...(pfStand ? [] : ["state:ln_postfach"])]
-      : null },
-    bekanntAm, zugriff,
-  });
+  const { deckung, eintraege, stand, quellen } = await kastenDeckungLesen({ kaesten, zeitraum, weeks, drole, bekanntAm });
 
   // LE CATALOGUE EST NOTÉ AVANT LA DÉCISION, puis porté par elle.
   const vw = quellen && quellen.verwaltung && typeof quellen.verwaltung === "object" ? quellen.verwaltung : null;

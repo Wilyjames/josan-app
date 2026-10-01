@@ -39,6 +39,21 @@ async function holeWorker() {
   return workerPromise;
 }
 
+/** 01.10.2026 · K3 du Datencenter : LE TEXTE BRUT d'une image (File | Blob |
+ *  data-URL), par le MÊME worker que les Tankbelege (servi par notre domaine,
+ *  chargé à la demande). Rend la chaîne lue, ou `null` quand la lecture
+ *  échoue : un échec n'est pas un texte vide. Le Datencenter en fait une
+ *  projection de recherche, jamais une décision. */
+export async function erkenneText(bild) {
+  try {
+    const worker = await holeWorker();
+    const { data } = await worker.recognize(bild);
+    return data && typeof data.text === "string" ? data.text : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Lit le montant d'une photo de Tankbeleg (File | Blob | data-URL).
  *  Retourne un nombre (€) ou null — jamais d'exception. */
 export async function erkenneBetrag(bild) {
