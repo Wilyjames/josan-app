@@ -203,7 +203,11 @@ export const HOTE_LIGNES = [
 const zaehle = (text, nadel) => text.split(nadel).length - 1;
 /** L'hôte, la table appliquée. Une ancre déjà remplacée est sautée. */
 const hoteGepatcht = (text) => HOTE_LIGNES.reduce(
-  (t, l) => (zaehle(t, l.vorher) === 1 ? t.replace(l.vorher, () => l.nachher) : t), text);
+  // Une ligne DÉJÀ posée ne se repose pas : quand `nachher` garde `vorher`
+  // en tête (l'import), l'ancre reste dans l'hôte après la pose, et la
+  // table la reposait une seconde fois.
+  (t, l) => (zaehle(t, l.nachher) >= 1 ? t
+    : zaehle(t, l.vorher) === 1 ? t.replace(l.vorher, () => l.nachher) : t), text);
 
 // ============================================================
 describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu » en « lu et vide »", () => {

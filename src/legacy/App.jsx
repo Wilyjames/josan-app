@@ -95,6 +95,8 @@ import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
+import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
+import { frischGelesen } from "../lib/storage.js";
 // ============================================================
 //  W5 · 30.09.2026 — L'INTÉGRATION DE LA PHASE W (clause 241).
 //
@@ -982,7 +984,7 @@ export default function App({account,onSignOut}={}){
   const[fuelwk,setFuelwkS]=useState({});
   const[lohnAb,setLohnAbS]=useState({});
   const[abschluss,setAbschlussS]=useState({});
-  const[qualis,setQualisS]=useState([]);
+  const[qualis,setQualisS]=useState(null);   // B3 : null = pas encore lu · [] = lu et vide · liste = lu
   const[rechnreg,setRechnregS]=useState({stand:"",rows:[]});
   const[lnState,setLnStateS]=useState({});
   const[ist,setIstS]=useState({});
@@ -1201,7 +1203,7 @@ export default function App({account,onSignOut}={}){
     const S=d.demoStates||{};
     setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
-    setQualisS(S.qualis||[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
+    setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);
     // P2 : la semaine COURANTE de la démo montre les 4 états de Bestätigung
@@ -1315,7 +1317,7 @@ export default function App({account,onSignOut}={}){
     const [vAntraege,vHinweise,vConf,vConf2,vWa,vMsgs,vLohn,vFin,vFuelwk,vLohnAb,vAbschluss,vQualis,vRechnreg,vLn,vIst,vVerf,vBrett,vBrettAck,vPsaq,vAnwesen,vDispoProfiles,vDispoMsgs,vShowroom,vDf,vZeitbefunde]=await Promise.all([
       sGet("state:antraege",[]),sGet("state:hinweise",{}),sGet("state:conf",{}),sGet("state:conf2",{}),
       sGet("state:wa",{}),sGet("state:msgs",[]),sGet("state:lohn",[]),sGet("state:finanzen",null),
-      sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",[]),
+      sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),
       sGet("state:rechnreg",{stand:"",rows:[]}),sGet("state:ln",{}),sGet("state:ist",{}),sGet("state:verf",{}),
       sGet("state:brett",[]),sGet("state:brettack",{}),sGet("state:psaq",{}),sGet("state:anwesen",{}),
       sGet("state:dispoprofiles",{}),sGet("state:dispomsgs",[]),sGet("state:showroom",[]),sGet("state:durchfuehrung",{}),
@@ -1337,7 +1339,7 @@ export default function App({account,onSignOut}={}){
     setFuelwkS(vFuelwk);
     setLohnAbS(vLohnAb);
     setAbschlussS(vAbschluss);
-    setQualisS(vQualis);
+    setQualisS(qualisAusLesung(vQualis,frischGelesen("state:qualis")));   // B3 : absent = [] · tombé = null
     setRechnregS(vRechnreg);
     setLnStateS(vLn);
     setIstS(vIst);
@@ -1496,7 +1498,7 @@ export default function App({account,onSignOut}={}){
         lade("state:msgs",setMsgsS,[]),lade("state:lohn",setLohnS,[]),
         lade("state:finanzen",setFinS,null,normFin),lade("state:fuelwk",setFuelwkS,{}),
         lade("state:lohnabschluss",setLohnAbS,{}),lade("state:abschluss",setAbschlussS,{}),
-        lade("state:qualis",setQualisS,[]),lade("state:rechnreg",setRechnregS,{stand:"",rows:[]}),
+        lade("state:qualis",v=>{const q=qualisAusLesung(v,frischGelesen("state:qualis"));if(q!==null)setQualisS(q);},null),lade("state:rechnreg",setRechnregS,{stand:"",rows:[]}),
         lade("state:ln",setLnStateS,{}),lade("state:ist",setIstS,{}),
         lade("state:verf",setVerfS,{}),lade("state:brett",setBrettS,[]),
         lade("state:brettack",setBrettAckS,{}),lade("state:psaq",setPsaqS,{}),
@@ -1687,7 +1689,8 @@ export default function App({account,onSignOut}={}){
   //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
   //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
   //  veut pas dire « dans un quart de minute » (n°39).
-  const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);
+  const setQualis=(v)=>{if(!Array.isArray(v))return;   // B3 : jamais écrire un registre « pas lu »
+    setQualisS(v);spiegelSchreiben("state:qualis",v);
     try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
@@ -2674,7 +2677,7 @@ export default function App({account,onSignOut}={}){
     // rouverts. On le DIT (`durchTor:false`) au lieu de compter sur la forme.
     setLnState(S.ln||{});setIst(S.ist||{},{durchTor:false});setVerf(S.verf||{});
     setAnwesen(S.anwesen||{},{durchTor:false});setPsaq(S.psaq||{});
-    setQualis(S.qualis||[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
+    setQualis(Array.isArray(S.qualis)?S.qualis:[]);setFuelwk(S.fuelwk||{});setHinweise(S.hinweise||{});setConf(S.conf||{});
     setRechnreg(S.rechnreg||{stand:"",rows:[]});setFin(normFin(S.finanzen||null));
     setDispoProfiles(S.dispoprofiles||{});setDispoMsgs(S.dispomsgs||[]);setShowroom(S.showroom||[]);
     seedeDemoBestaetigung(d.weeks[d.weeks.length>1?1:0]); // 4 états de Bestätigung visibles
@@ -4964,7 +4967,7 @@ function Dispo(props){
             source que les zones de signature de la Phase C (l. 4120). */}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
-          verf={props.verf} antraege={props.antraege} qualis={props.qualis&&props.qualis.length?props.qualis:null}/>}
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
@@ -5012,7 +5015,7 @@ function Dispo(props){
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
-            weeks={data.weeks} qualis={props.qualis&&props.qualis.length?props.qualis:null}
+            weeks={data.weeks} qualis={props.qualis}
             onVorschauAktion={(a)=>go(a.ziel)}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
@@ -5049,7 +5052,7 @@ function Dispo(props){
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
             lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}
-            qualis={props.qualis&&props.qualis.length?props.qualis:null}/>}
+            qualis={props.qualis}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
             AUFGABEN (F6, section 5 n°10). L'entrée de menu ne bouge pas d'une
             lettre (n°60) : c'est le CONTENU de la vue qui change.
@@ -5199,7 +5202,8 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
        const nm=cle.slice(0,i),d=+cle.slice(i+1);
        // 04.09.2026, règle (2) — C-1 : chaque avertissement porte SON écran.
        for(const m of motifs)warns.push({t:`Arbeitszeit: ${nm} am ${tt(DAYS[d])} — ${m===">10h"?tt("mehr als 10 Stunden an einem Tag"):tt("weniger als 11 Stunden Ruhe zur vorherigen Schicht")}`,c:C.red,ziel:{view:"plan"}});}}}
-  (qualis||[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
+  if(!Array.isArray(qualis))warns.push({t:tt("Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft"),c:C.amber,ziel:{view:"stamm"}});
+  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
     if(dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:"stamm"}});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
@@ -5764,7 +5768,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const bedarfVorschau=useMemo(()=>bedarfsprognose({
     weeks:data.weeks,sd:data.stammdaten,verf,antraege,schulungen:vw.schulungen,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,
-    qualis:qualis&&qualis.length?qualis:null,projekte:null,jetzt:new Date()}),
+    qualis,projekte:null,jetzt:new Date()}),
   [data.weeks,data.stammdaten,verf,antraege,vw.schulungen,vw.maDokumente,vw.dokumentTypen,qualis]);
   const matCatalog=useMemo(()=>[...new Set([
     ...(planMat.inventar||[]).map(a=>clean(a.name)),
@@ -8781,6 +8785,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {befund.nachgereiht.anzahl>0?` · ${befund.nachgereiht.anzahl} ${tt("ohne Schein — nachgereiht")}`:""}
                 {befund.abgelaufen.length?` · ${befund.abgelaufen.length} ${tt("Schein abgelaufen")}: ${befund.abgelaufen.join(", ")}`:""}
                 {befund.keinScheinHinterlegt?` · ${tt("kein Schein hinterlegt — alle werden gezeigt")}`:""}
+                {befund.scheineUngelesen?` · ${tt("Nachweise noch nicht gelesen — Scheine nicht bewertet")}`:""}
               </div>}
               {/* W5 (clause 241 ④) — LA VENTILATION DES VERROUS RESTE.
                   `AssistentPanel` nomme chaque personne écartée avec son
@@ -12319,7 +12324,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
     const tag=k.split("|")[0];(wochenLN[tag]=wochenLN[tag]||[]).push({k,rec});});
   const auAlt=antraege.filter(a=>a.fileId&&!a.freigegeben);
   const lohnD=lohn.filter(l=>l.fileId&&!l.freigegeben);
-  const qualisD=(qualis||[]).filter(q=>q.fileId);
+  const qualisD=qualisMitDatei(qualis);   // B3 : null = pas lu (jamais « 0 Datei »)
   // ============================================================
   //  TEST 11 · DÉFAUT n°171 — « BELEGT (DATEIEN GESAMT) » N'ÉTAIT PAS UN TOTAL.
   //
@@ -12340,7 +12345,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
   //  dont le binaire n'existe plus (l'index ne se purge pas) ne compte pas :
   //  on ne facture pas un fichier absent.
   // ============================================================
-  const messen=async()=>{setBusy(true);
+  const messen=async()=>{if(qualisD===null){toast(tt(QUALIS_UNGELESEN_TEXT),"warn");return;}setBusy(true);
     try{const m={};let tot=0,n=0,sonstige=0,sonstigeB=0;
       const bekannt=new Set([...Object.values(wochenLN).flat().map(x=>x.rec.fileId),
         ...auAlt.map(a=>a.fileId),...lohnD.map(l=>l.fileId),...qualisD.map(q=>q.fileId)].filter(Boolean));
@@ -12438,7 +12443,7 @@ function SpeicherView({lnState,setLnState,antraege,setAntraege,lohn,setLohn,qual
         <span className="fns">{lohnD.length} {tt("Datei(en)")}</span><span className="grow"/>
         {lohnD.length>0&&<button className="linkbtn" onClick={freigebenLohn}>{tt("freigeben")}</button>}</div>
       <div className="drow"><span className="b w150">{tt("Nachweise (Qualis)")}</span>
-        <span className="fns">{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</span></div></>}
+        <span className="fns">{qualisD===null?tt(QUALIS_UNGELESEN_TEXT):<>{qualisD.length} {tt("Datei(en) — bleiben (laufende Gültigkeit)")}</>}</span></div></>}
     </Sec>
     <Sec n="🧹" t="WARTUNG · CACHE & UPLOADS"
       sub="Alle empfangenen Dateien (Krankmeldungen, Leistungsnachweise, Lohn) auf einmal löschen, oder den lokalen App-Cache leeren. Plan, Namen und Status in der Datenbank bleiben immer erhalten.">
@@ -15080,11 +15085,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
 function ZertPflege({sd,qualis,setQualis,toast}){
   const[maId,setMaId]=useState(sd.mitarbeiter[0]?.id||"");
   const[n,setN]=useState("");const[abl,setAbl]=useState("");const[f,setF]=useState(null);
-  const list=(qualis||[]).filter(q=>q.maId===maId).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
+  const list=qualisVon(qualis,maId);   // B3 : null = pas lu
   const add=async()=>{const nn=clean(n);if(!nn)return toast(tt("Bezeichnung angeben"),"warn");
+    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
     try{let fileId,fname;
       if(f){const pf=await prepFile(f,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
-      setQualis([...(qualis||[]),{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}]);
+      setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));
       setN("");setAbl("");setF(null);toast(tt("Nachweis gespeichert"));}
     catch(err){toast(err.message,"err");}};
   return(<div>
@@ -15096,14 +15102,14 @@ function ZertPflege({sd,qualis,setQualis,toast}){
       <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
         <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setF(e.target.files?.[0]||null)}/></label>{f&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setF(null)}>✕</button>}
       <button className="btn-prim" style={{width:"auto"}} onClick={add}>{tt("Speichern")}</button></div>
-    {list.length?list.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
+    {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
       return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
         <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
         {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`${tt("noch")} ${dl} ${tt("Tage")}`}</span>}
         {q.fileId&&<button className="linkbtn" onClick={async()=>{const ff=await getFile(q.fileId);
           if(!ff)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(ff.name||q.name,ff.data);}}>{tt("ansehen")}</button>}
         <span className="grow"/><span className="fns">{q.von||""}</span>
-        <button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})
+        <button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})
       :<Empty>{tt("Noch keine Nachweise für diese Person.")}</Empty>}
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
@@ -16102,7 +16108,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
       // lit : chaque ligne de Verlauf porte desormais POURQUOI, et la porte
       // l exige. Ici la cause est le depart lui-meme.
       if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")
-        .then(()=>sGet("state:qualis",[]))
+        .then(()=>sGet("state:qualis",null))
         .then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})
         .catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};
 
@@ -18598,12 +18604,13 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     let lebt=true;meineLohnabrechnungen().then(r=>{if(lebt)setVomServer(r);}).catch(()=>{});
     return()=>{lebt=false;};},[meId]);
   if(!me)return<Empty>{tt("Profil nicht gefunden.")}</Empty>;
-  const meineQ=(qualis||[]).filter(q=>q.maId===me.id).sort((a,b)=>String(a.ablauf||"9999").localeCompare(String(b.ablauf||"9999")));
+  const meineQ=qualisVon(qualis,me.id);   // B3 : null = pas lu
   const addQuali=async()=>{if(nurLesen)return sperrHinweis();
     const n=clean(qn);if(!n)return toast(tt("Bezeichnung angeben"),"warn");
+    if(!Array.isArray(qualis))return toast(tt(QUALIS_UNGELESEN_TEXT),"warn");
     try{let fileId,fname;
       if(qf){const pf=await prepFile(qf,1400);fileId=uid();await saveFile(fileId,pf);fname=pf.name;}
-      setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);
+      setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));
       setQn("");setQd("");setQf(null);toast(tt("Nachweis gespeichert"));}
     catch(err){toast(err.message,"err");}};
   // ============================================================
@@ -18736,13 +18743,13 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
-      {meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
+      {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
           <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}
           {q.fileId&&<button className="linkbtn" onClick={async()=>{const f=await getFile(q.fileId);
             if(!f)return toast(tt("Datei nicht gefunden"),"err");downloadDataUrl(f.name||q.name,f.data);}}>{tt("ansehen")}</button>}
-          <button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis((qualis||[]).filter(x=>x.id!==q.id));}}>{tt("×")}</button></div>);})
+          <button className="edp-del" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})
         :<Empty>{tt("Noch keine Nachweise hinterlegt.")}</Empty>}
       <div className="fin-form" style={{marginTop:10}}>
         <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25)")} value={qn} {...nurLesenFeld} onChange={e=>setQn(e.target.value)}/>
