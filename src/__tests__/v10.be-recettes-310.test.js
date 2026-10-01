@@ -371,3 +371,48 @@ describe("point 7 · gf-4 : la fenetre choisit parmi les categories a regle prop
     expect(SRC).toMatch(/z\.standard && z\.leer && zahl\(z\.betrag\) === 0 && !z\.eigene_regel/);
   });
 });
+
+describe("point 8 · mitarbeiter-1 : la semence Ist exige « offen », lue par la forme de la ligne", async () => {
+  const { nettoMinuten, IST_ECART_MIN } = await import("../../scripts/v10/schirm/proben/be/mitarbeiter-1.mjs");
+  const { netMinutes, PAUSE_DEF } = await import("../../src/lib/lohn.js");
+  const SRC = LOT("mitarbeiter-1.mjs");
+  const APP = lies("src", "legacy", "App.jsx");
+  const istOffen = SRC.slice(SRC.indexOf("async function istOffenSaeen("), SRC.indexOf("// ============================================================\n//  LA TABLE DES GESTES"));
+
+  it("la cause du faux vert du 26.09 : +45 min brutes franchissent le palier de pause, il ne reste que 15 min nettes", () => {
+    expect(nettoMinuten("08:00", "13:43") - nettoMinuten("08:00", "12:58")).toBe(15);
+    // le calcul du banc est celui de l app (regle par defaut)
+    expect(nettoMinuten("08:00", "13:43")).toBe(netMinutes("08:00", "13:43"));
+    expect(nettoMinuten("06:00", "17:30")).toBe(netMinutes("06:00", "17:30"));
+    expect(PAUSE_DEF()).toEqual([{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }]);
+    expect(APP).toMatch(/const st=Math\.abs\(istN-e\.net\)<=tol\?"ok":"offen";/);
+  });
+
+  it("l ecart de deux heures reste au-dessus de la tolerance par defaut (15) quel que soit le palier franchi", () => {
+    expect(IST_ECART_MIN).toBe(120);
+    for (let debut = 6 * 60; debut <= 8 * 60; debut += 30) {
+      for (let duree = 120; duree <= 11 * 60; duree += 7) {
+        const hm = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+        const fin = debut + duree;
+        if (fin + IST_ECART_MIN > 23 * 60 + 59) continue;
+        const d = netMinutes(hm(debut), hm(fin + IST_ECART_MIN)) - netMinutes(hm(debut), hm(fin));
+        expect(d, `${hm(debut)}-${hm(fin)}`).toBeGreaterThan(15);
+      }
+    }
+  });
+
+  it("la forme de la ligne dans l app : « ok » porte un span en graisse 800, « offen » le texte nu « wird geprüft »", () => {
+    expect(APP).toMatch(/rec\.st==="ok"\?<span style=\{\{color:C\.green,fontWeight:800\}\}>\{tt\("bestätigt"\)\}<\/span>:rec\.st==="abgelehnt"\?<span style=\{\{color:C\.red\}\}>\{tt\("abgelehnt"\)\}<\/span>:tt\("wird geprüft"\)/);
+    expect(SRC).toMatch(/String\(sp\.style\.fontWeight\) === "800" \? "bestaetigt" : "abgelehnt"/);
+  });
+
+  it("le PASS exige `status === \"offen\"`, la pastille ambre seule ne suffit plus ; le rejeu aussi", () => {
+    const pruefung = istOffen.indexOf('if (status !== "offen") {');
+    const pass = istOffen.lastIndexOf('return { statut: "PASS"');
+    expect(pruefung).toBeGreaterThan(0);
+    expect(pass).toBeGreaterThan(pruefung);
+    expect(istOffen).toMatch(/if \(start\.lu\.ist\.status !== "offen"\) \{/);
+    expect(istOffen).toContain("plusMinuten(plan[2], IST_ECART_MIN)");
+    expect(istOffen).not.toContain("plusMinuten(plan[2], 45)");
+  });
+});
