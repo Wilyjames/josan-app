@@ -141,6 +141,9 @@ export function lohnMonatKarte(res) {
       katStunden: A.katStunden, katBetrag: A.katBetrag, katJe: A.katJe, katTage: A.katTage,
       ausfallMin: A.ausfallMin, istCount: A.istCount,
       vmaTage: A.vmaTage, vma: A.vma, vmaLohnart: A.vmaLohnart,
+      // 01.10.2026 · décision 40 : les journées payées par un Nachtrag posé
+      // après la clôture — l'écran LOHN-GRUNDLAGE et son fichier les lisent ici.
+      nachtraege: +A.nachtraege || 0,
       rows: (A.rows || []).map((r) => ({ ...r, L: beideNamen(r.L) })),
     };
   }
