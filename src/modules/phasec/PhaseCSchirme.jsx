@@ -54,6 +54,7 @@ import { pdfTeilen, pdfHerunterladen, pdfAnsehen, linkOeffnen } from "../../lib/
 // Wortlaut 260 — la signature : la règle pure du droit d'une zone, et la
 // personne de la session telle que le Verlauf la nomme.
 import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
+import { sammelKandidaten } from "../../lib/dokument/vertrauen.js";
 import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
 // fichier qui exporte à la fois un composant et une fonction perd le
@@ -595,6 +596,24 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     frisch();
     return r;
   };
+  // 01.10.2026 · concept LN digital §3.3 et §3.2 — les deux gestes du palier 2.
+  // Le nom porte "lnw" : la QM-Freigabe de la Kontrolle vit plus bas dans ce
+  // meme fichier sous `freigebenGeste`, et ce n'est pas la meme liberation.
+  const lnwFreigebenGeste = async (id, o = {}) => {
+    const dok = dokVon(id);
+    const r = await dokumentAblage.freigeben(id, {
+      von: akteur, gabarit: gabaritVon(dok) || null,
+      einsaetze: (dok && einsaetzeVon(dok)) || null, empfaenger: dokEmpfaenger || null,
+      profile: null, ...o,
+    });
+    frisch();
+    return r;
+  };
+  const lnwKorrekturAnfordernGeste = async (id, o = {}) => {
+    const r = await dokumentAblage.korrekturAnfordern(id, { von: akteur, gabarit: gabaritVon(dokVon(id)) || null, ...o });
+    frisch();
+    return r;
+  };
   const exportGeste = async (id) => {
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
@@ -742,6 +761,13 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Wortlaut 260 : les deux fils de la signature (`unterschriftFuer`). */
         unterschriftPruefen={dokUnterschrift.unterschriftPruefen}
         onUnterschreiben={dokUnterschrift.onUnterschreiben}
+        /* Concept LN digital, palier 2 : la libération explicite, la demande de
+           correction du terrain, et ce que les dimensions ont besoin de lire. */
+        onFreigeben={lnwFreigebenGeste}
+        onKorrekturAnfordern={lnwKorrekturAnfordernGeste}
+        einsaetze={einsaetzeVon(dokument) || null}
+        profile={null}
+        sammelKandidaten={sammelKandidaten(einsaetzeVon(dokument) || null, dokGabarit, { profile: null })}
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}

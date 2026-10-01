@@ -31,7 +31,7 @@
 //  une zone qui s'ouvrirait sous les doigts d'un visiteur serait exactement
 //  cela.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
@@ -89,6 +89,17 @@ export default function MaDokument({
   // s'ouvre pas « faute de preuve du contraire ».
   const einsaetze = useMemo(
     () => (dokument ? einsaetzeDesDokuments(data, dokument) : null), [data, dokument]);
+
+  // 01.10.2026 · concept LN digital §3.4 — L'OUVERTURE CONSTATEE DANS L'APP :
+  // un fait, pas une deduction. L'effet vit ici, avant les retours anticipes,
+  // parce qu'un hook pose apres un `return` ne se joue pas a chaque rendu. Et
+  // la vue EMPRUNTEE n'ouvre rien : y inscrire le nom du Mitarbeiter alors que
+  // c'est un autre qui regarde serait un fait faux, ecrit par l'app elle-meme.
+  const dokId = dokument && dokument.id ? dokument.id : null;
+  useEffect(() => {
+    if (!dokId || nurLesen) return;
+    dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
+  }, [dokId, nurLesen, person]);
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
@@ -155,6 +166,9 @@ export default function MaDokument({
   // L2 (18d4b99d) : elle tire le PDF signé, le range, et sonne chez les
   // profils qui tiennent la vue « ln ». Elle n'a AUCUN domaine de la matrice,
   // et c'est voulu : celui qui rend le document est celui qui l'a reçu.
+  // §3.2 — le terrain signale un ecart, sans toucher une cellule.
+  const korrekturAnfordernGeste = async (id2, o = {}) =>
+    dokumentAblage.korrekturAnfordern(id2, { von: clean(person && person.name), art: "feld", gabarit, ...o });
   const zurueckAnManagerGeste = async (dokId) => {
     if (laeuft) return null;
     setLaeuft(true);
@@ -199,6 +213,9 @@ export default function MaDokument({
         onTeilen={teilenGeste}
         /* Wortlaut 263 ⑥ : le receveur rend le LN SIGNÉ au manager. */
         onZurueckAnManager={nurLesen ? undefined : zurueckAnManagerGeste}
+        /* §3.2 — le terrain signale un ecart, sans toucher une cellule. */
+        onKorrekturAnfordern={nurLesen ? undefined : korrekturAnfordernGeste}
+        einsaetze={einsaetze || null}
         /* Wortlaut 260 : les deux fils de la signature, et rien en vue
            empruntée — personne ne signe à la place de quelqu'un. */
         {...unterschriftFaeden}
