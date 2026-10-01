@@ -36,7 +36,7 @@
 import { describe, it, expect } from "vitest";
 import {
   QUALIS_STAND, qualisStand, qualisGelesen, qualisVon, qualisMit, qualisOhne,
-  qualisMitDatei, qualisOderNull, QUALIS_UNGELESEN_TEXT,
+  qualisMitDatei, qualisOderNull, qualisAusLesung, QUALIS_UNGELESEN_TEXT,
 } from "../qualisStand.js";
 import {
   qualifikationFuer, scheineFuer, kandidatScore, kandidatenBefund, freieKandidaten,
@@ -98,6 +98,33 @@ describe("UNIT · B3 — les trois états de state:qualis", () => {
     // inverse de l'hôte, qui passait `qualis.length ? qualis : null`).
     expect(qualisOderNull([])).toEqual([]);
     expect(qualisOderNull(LISTE)).toBe(LISTE);
+  });
+});
+
+describe("UNIT · B3 — la LECTURE : une clé absente n'est pas une lecture tombée", () => {
+  it("une liste lue reste la liste, vide ou non, fraîche ou non", () => {
+    expect(qualisAusLesung(LISTE, true)).toBe(LISTE);
+    expect(qualisAusLesung(LISTE, false)).toBe(LISTE);
+    expect(qualisAusLesung([], true)).toEqual([]);
+    expect(qualisAusLesung([], false)).toEqual([]);
+  });
+
+  it("clé ABSENTE, le serveur a répondu (frais) : lu et vide", () => {
+    expect(qualisAusLesung(null, true)).toEqual([]);
+    expect(qualisAusLesung(undefined, true)).toEqual([]);
+  });
+
+  it("lecture TOMBÉE (pas frais) : pas lu — jamais `[]`", () => {
+    expect(qualisAusLesung(null, false)).toBeNull();
+    expect(qualisAusLesung(undefined, false)).toBeNull();
+    // et une valeur qui n'est pas une liste n'est pas un registre
+    expect(qualisAusLesung({}, false)).toBeNull();
+    expect(qualisAusLesung("x", true)).toEqual([]);
+  });
+
+  it("les trois cas rendent trois états distincts", () => {
+    const etats = [qualisAusLesung(LISTE, true), qualisAusLesung(null, true), qualisAusLesung(null, false)].map(qualisStand);
+    expect(new Set(etats).size).toBe(3);
   });
 });
 

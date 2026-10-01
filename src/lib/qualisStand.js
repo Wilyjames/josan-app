@@ -85,3 +85,23 @@ export function qualisMitDatei(qualis) {
  *  le test « liste non vide », qui faisait passer « lu et
  *  vide » pour « pas lu » — l'erreur inverse, tout aussi fausse. */
 export const qualisOderNull = (qualis) => (Array.isArray(qualis) ? qualis : null);
+
+/** Ce qu'une LECTURE du magasin dit de l'état du registre. `sGet(clé, repli)`
+ *  rend le repli dans DEUX cas que rien ne distingue : la clé est absente (le
+ *  serveur a répondu, rien n'a jamais été saisi) et la lecture est tombée
+ *  (hors ligne, 401). Le premier est « lu et vide » ; le second est « pas lu ».
+ *  `frisch` (`frischGelesen("state:qualis")`, lib/storage.js) les sépare : vrai
+ *  quand la dernière lecture a abouti au serveur — et, hors mode équipe ou en
+ *  démo, toujours vrai, la mémoire locale faisant foi.
+ *
+ *    liste           → la liste (lu, vide ou non)
+ *    autre + frais   → `[]`   (le serveur a répondu, la clé est absente)
+ *    autre + pas frais → `null` (la lecture n'a PAS abouti : on ne dit pas « vide »)
+ *
+ *  L'appelant qui recharge périodiquement (l'hôte) ne remplace PAS une liste
+ *  déjà lue par ce `null` : une lecture ratée ne reprend pas ce qu'une lecture
+ *  réussie a donné. */
+export function qualisAusLesung(wert, frisch) {
+  if (Array.isArray(wert)) return wert;
+  return frisch ? [] : null;
+}

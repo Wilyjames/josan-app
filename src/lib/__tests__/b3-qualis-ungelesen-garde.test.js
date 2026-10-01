@@ -50,6 +50,12 @@ const REGELN = [
   { id: "defaut-liste-vide", re: /\bqualis\s*=\s*\[\s*\]/ },
   { id: "liste-non-vide-pour-pas-lu", re: /\bqualis\s*&&\s*(?:\w+\.)*qualis\.length/ },
   { id: "ecrivain-sans-lecture", re: /\[\s*\.\.\.\s*\(?\s*qualis\b/ },
+  // ⑥ la LECTURE du magasin avec un repli `[]` : `sGet` rend son repli aussi bien
+  // pour une clé absente que pour une lecture TOMBÉE ; un `[]` y transforme
+  // « la lecture a échoué » en « lu et vide » (et, chez qui réécrit ce qu'il
+  // vient de lire, vide le registre). Le repli est `null` ; c'est
+  // `qualisAusLesung` + `frischGelesen` qui séparent « absent » de « tombé ».
+  { id: "lecture-repli-liste-vide", re: /(?:["']state:qualis["']|\bQUALIS_KEY)\s*,\s*(?:\w+\s*,\s*)?\[\s*\]/ },
 ];
 
 /** Les fautes d'un texte : `[{ regel, zeile, text }]`. */
@@ -72,6 +78,16 @@ const ERLAUBT = {
   // veut dire « rien à lister », pas « registre lu et vide » — c'est la
   // famille 3 (ceux qui listent).
   "modules/datencenter/logic.js": ["defaut-liste-vide"],
+  // Le centre lit chaque source sous `isoliert(...)` : une lecture tombée est
+  // NOMMÉE dans `_stand.fehlendeQuellen`, jamais confondue avec « vide ».
+  "modules/datencenter/repository.js": ["lecture-repli-liste-vide"],
+  // `nachweiseArchivieren` LIT pour réécrire en archivant : une liste vide n'a
+  // rien à archiver (`betroffen.length === 0` → retour avant toute écriture),
+  // et le repli ne peut donc rien effacer.
+  "modules/verwaltung/repository.js": ["lecture-repli-liste-vide"],
+  // Le livre « Verwaltung » déclare `qualis` dans sa forme mais ne le lit pas
+  // (`buecher/verwaltung.js`) : famille 3, un `[]` n'y compte ni ne juge rien.
+  "modules/dokumentation/repository.js": ["lecture-repli-liste-vide"],
 };
 
 const quelltexte = () => {
@@ -100,7 +116,22 @@ const HOTE = "legacy/App.jsx";
 export const HOTE_LIGNES = [
   { id: "import",
     vorher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";`,
-    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";` },
+    nachher: `import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";\nimport { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";\nimport { frischGelesen } from "../lib/storage.js";` },
+  // La LECTURE : quatre lignes, trois chemins (le premier chargement, le
+  // rechargement périodique, la relecture après le retrait d'un homme). Aucune
+  // ne rend plus `[]` pour « la lecture est tombée ».
+  { id: "lesen-boot-vague",
+    vorher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",[]),`,
+    nachher: `sGet("state:fuelwk",{}),sGet("state:lohnabschluss",{}),sGet("state:abschluss",{}),sGet("state:qualis",null),` },
+  { id: "lesen-boot-setzen",
+    vorher: `setQualisS(vQualis);`,
+    nachher: `setQualisS(qualisAusLesung(vQualis,frischGelesen("state:qualis")));   // B3 : absent = [] · tombé = null` },
+  { id: "lesen-nachladen",
+    vorher: `lade("state:qualis",setQualisS,[]),lade("state:rechnreg",setRechnregS,{stand:"",rows:[]}),`,
+    nachher: `lade("state:qualis",v=>{const q=qualisAusLesung(v,frischGelesen("state:qualis"));if(q!==null)setQualisS(q);},null),lade("state:rechnreg",setRechnregS,{stand:"",rows:[]}),` },
+  { id: "lesen-nach-austritt",
+    vorher: `.then(()=>sGet("state:qualis",[]))`,
+    nachher: `.then(()=>sGet("state:qualis",null))` },
   { id: "etat-racine",
     vorher: `const[qualis,setQualisS]=useState([]);`,
     nachher: `const[qualis,setQualisS]=useState(null);   // B3 : null = pas encore lu · [] = lu et vide · liste = lu` },
@@ -238,14 +269,14 @@ describe("GARDE · B3 — aucune lecture de state:qualis ne transforme « pas lu
 
   it("HÔTE · les symboles que la table nomme existent, et leurs noms ne sont pas déjà pris", async () => {
     const stand = await import("../qualisStand.js");
-    for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "QUALIS_UNGELESEN_TEXT"]) {
+    for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
       expect(typeof stand[nom], nom).not.toBe("undefined");
     }
     const text = ohneKommentare(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
     const vorherHote = text; // l'hôte AVANT la table : aucun de ces noms ne doit y exister déjà
     const gepatcht = hoteGepatcht(fs.readFileSync(path.join(SRC, HOTE), "utf8"));
     if (gepatcht !== fs.readFileSync(path.join(SRC, HOTE), "utf8")) {
-      for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "QUALIS_UNGELESEN_TEXT"]) {
+      for (const nom of ["qualisVon", "qualisMit", "qualisOhne", "qualisMitDatei", "qualisAusLesung", "QUALIS_UNGELESEN_TEXT"]) {
         expect(new RegExp("\\b" + nom + "\\b").test(vorherHote), `${nom} existe déjà dans l'hôte`).toBe(false);
       }
     }
@@ -259,6 +290,8 @@ describe("GARDE · B3 — le MUTANT rouge : le garde tombe quand on rejoue les f
     "const { sd = {}, qualis = null } = ctx;",
     "const neu = qualisMit(qualis, eintrag);",
     "qualis={props.qualis}",
+    "const v = await sGet(\"state:qualis\", null);",
+    "const q = qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY));",
   ];
   const MUTANTEN = {
     "repli-liste-vide": "const meine = (qualis || []).filter((q) => q);",
@@ -266,6 +299,7 @@ describe("GARDE · B3 — le MUTANT rouge : le garde tombe quand on rejoue les f
     "defaut-liste-vide": "const { sd = {}, qualis = [] } = ctx;",
     "liste-non-vide-pour-pas-lu": "qualis={props.qualis&&props.qualis.length?props.qualis:null}",
     "ecrivain-sans-lecture": "setQualis([...qualis, eintrag]);",
+    "lecture-repli-liste-vide": "const v = await sGet(\"state:qualis\", []);",
   };
 
   it("la copie SAINE ne déclenche rien", () => {
@@ -300,5 +334,58 @@ describe("GARDE · B3 — le MUTANT rouge : le garde tombe quand on rejoue les f
     // le mutant : sans cette branche, un registre non lu redevient « fehlt »
     const kaputt = echt.replace('if (!treffer.gelesen) return "ungelesen";', "");
     expect(kaputt.indexOf('return "ungelesen"'), "le mutant a retiré la branche").toBe(-1);
+  });
+});
+
+describe("GARDE · B3 — la porte du SaatPanel est posée AVANT la première écriture (banc de source)", () => {
+  const SAAT = ohneKommentare(fs.readFileSync(path.join(SRC, "modules/einsatzsteuerung/components/SaatPanel.jsx"), "utf8"));
+  const corps = (nom) => {
+    const i = SAAT.indexOf("async function " + nom + "(");
+    expect(i, nom + " introuvable").toBeGreaterThan(-1);
+    return SAAT.slice(i, SAAT.indexOf("\n  }", i));
+  };
+  const TOR = "if (!Array.isArray(qualis))";
+
+  it("saen : le refus d'un registre non lu précède Stammdaten, bloc et registre", () => {
+    const k = corps("saen");
+    const iTor = k.indexOf(TOR);
+    expect(iTor, "la porte existe").toBeGreaterThan(-1);
+    expect(iTor).toBeLessThan(k.indexOf("setStammdaten("));
+    expect(iTor).toBeLessThan(k.indexOf("setQualis("));
+    expect(iTor).toBeLessThan(k.indexOf('setLaeuft("saat")'));
+  });
+
+  it("purgieren : le refus précède la boîte de confirmation, donc toute destruction", () => {
+    const k = corps("purgieren");
+    const iTor = k.indexOf(TOR);
+    expect(iTor, "la porte existe").toBeGreaterThan(-1);
+    expect(iTor).toBeLessThan(k.indexOf("await frage({"));
+    expect(iTor).toBeLessThan(k.indexOf("unterkunftRepository.loeschen("));
+  });
+
+  it("MUTANT : sans la porte, le banc la voit absente", () => {
+    const kaputt = corps("saen").replace(TOR, "if (false)");
+    expect(kaputt.indexOf(TOR), "le mutant a retiré la porte").toBe(-1);
+  });
+});
+
+describe("GARDE · B3 — l'hôte, la table appliquée, est encore du JSX valide", () => {
+  const roh = () => fs.readFileSync(path.join(SRC, HOTE), "utf8");
+  const parse = async (text) => {
+    const { parse: babelParse } = await import("@babel/parser");
+    return babelParse(text, { sourceType: "module", plugins: ["jsx"], errorRecovery: false });
+  };
+
+  it("l'hôte tel qu'il est se lit (témoin : le lecteur n'est pas aveugle)", async () => {
+    await expect(parse(roh())).resolves.toBeTruthy();
+  });
+
+  it("la table appliquée se lit aussi — les lignes du rapport ne cassent pas l'hôte", async () => {
+    await expect(parse(hoteGepatcht(roh()))).resolves.toBeTruthy();
+  });
+
+  it("MUTANT : une ligne du rapport mal fermée est vue", async () => {
+    const kaputt = hoteGepatcht(roh()).replace("const list=qualisVon(qualis,maId);", "const list=qualisVon(qualis,maId;");
+    await expect(parse(kaputt)).rejects.toThrow();
   });
 });
