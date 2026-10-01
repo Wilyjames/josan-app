@@ -209,9 +209,16 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // s'ajoute : liberer la version d'un modele QM, pour le Teamleiter, la
     // Geschaeftsfuehrung et l'Administrator. La clause gardee ici ne bouge
     // toujours pas d'un mot : aucun domaine PREEXISTANT n'a change de profil.
+    // 01.10.2026 — DEUX DOMAINES DE PLUS, et la clause gardee ici ne bouge
+    // toujours pas d'un mot : `nichtkonformitaet` (S5, le registre R13 du
+    // concept DB) et `kette` (S3, les Handlungsketten du §10). Le second ne
+    // donne AUCUN droit neuf : il garde le DOSSIER de la chaine, et chaque
+    // effet reste garde par le domaine de sa propre porte (plan, meldungen,
+    // dateien, dokument-senden). La boucle ci-dessus le verifie liste par
+    // liste, et c'est elle qui porte la preuve.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270)")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` et `kette` (01.10)")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 2);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
