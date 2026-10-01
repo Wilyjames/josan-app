@@ -77,10 +77,22 @@ const SCHICHT_LABEL = {
   beleg: "Beleg",
 };
 
+// 01.10.2026 · QM3, Wortlaut 287 — LE CINQUIÈME FILTRE.
+//
+//  La clause le dit en toutes lettres : « Le cinquième filtre "Qualität"
+//  paraît chez la Geschäftsführung et le Teamleiter, et NON chez lui où il
+//  doublerait "Meine". C'est la forme exacte de "il propose, ils voient". »
+//
+//  Il ne crée ni seconde file ni seconde table : il lit le `besitzer` que la
+//  règle porte déjà, exactement comme « Meine ».
+const QM_PROFIL = "qm";
+const QUALITAET_SIEHT = Object.freeze(["chefin", "teamleiter", "master"]);
+
 const FILTER = [
   { code: "alle", label: "Alle" },
   { code: "rot", label: "Kritisch" },
   { code: "meine", label: "Meine" },
+  { code: "qualitaet", label: "Qualität" },
   { code: "stumm", label: NICHT_GEMESSEN },
 ];
 
@@ -456,14 +468,23 @@ export default function Entscheidungsfeld({
     alle: liste.filter((e) => !e.nichtGemessen).length,
     rot: liste.filter((e) => !e.nichtGemessen && e.schwere === "rot").length,
     meine: liste.filter((e) => !e.nichtGemessen && e.besitzer === profil).length,
+    qualitaet: liste.filter((e) => !e.nichtGemessen && e.besitzer === QM_PROFIL).length,
     stumm: liste.filter((e) => e.nichtGemessen).length,
   }), [liste, profil]);
+
+  // Chez le Qualitätsmanagement, « Qualität » doublerait « Meine » : il n'y
+  // paraît pas. Chez les autres profils, il ne paraît que là où la clause le
+  // nomme — un filtre partout serait un filtre que personne ne lit.
+  const filterSichtbar = useMemo(
+    () => FILTER.filter((f) => f.code !== "qualitaet" || QUALITAET_SIEHT.includes(profil)),
+    [profil]);
 
   const sichtbar = useMemo(() => {
     if (filter === "stumm") return liste.filter((e) => e.nichtGemessen);
     const echt = liste.filter((e) => !e.nichtGemessen);
     if (filter === "rot") return echt.filter((e) => e.schwere === "rot");
     if (filter === "meine") return echt.filter((e) => e.besitzer === profil);
+    if (filter === "qualitaet") return echt.filter((e) => e.besitzer === QM_PROFIL);
     return echt;
   }, [liste, filter, profil]);
 
@@ -565,7 +586,7 @@ export default function Entscheidungsfeld({
           </h3>
         </div>
         <nav className="ef-filter" aria-label={tt("Entscheidungen filtern")}>
-          {FILTER.map((f) => (
+          {filterSichtbar.map((f) => (
             <button
               key={f.code}
               type="button"

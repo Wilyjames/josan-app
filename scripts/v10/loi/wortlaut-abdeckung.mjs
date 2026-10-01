@@ -36,11 +36,26 @@ export function wortlautEintraege() {
     .sort((a, b) => a.n - b.n);
 }
 
-// ---- les citations « Wortlaut n » dans le code livre, en UNE passe ----
+// ---- les citations d une entree dans le code livre, en UNE passe ----
+//
+//  01.10.2026 . QM3 — LE COMPILATEUR NE LISAIT QU UN DES DEUX MOTS DE LA
+//  MAISON, ET DECLARAIT SANS PREUVE CE QUI ETAIT ECRIT NOIR SUR BLANC.
+//  Mesure du 01.10 : quatorze entrees « sans preuve » pour un plafond de dix.
+//  Sept d entre elles — 292, 296, 298, 305, 306, 307, 310 — sont citees dans
+//  le code et dans les dossiers, mais sous le mot que la maison ECRIT
+//  vraiment : « clause 305 (MENU-305) », « clause 310, constat (4) ». Le
+//  compilateur ne cherchait que « Wortlaut n ». La dette n etait pas une
+//  dette, c etait un desaccord de vocabulaire entre le lecteur et l ecrivain.
+//
+//  CE QU ON N ACCEPTE PAS, ET POURQUOI. La forme « n°N » reste HORS du
+//  balayage, bien qu elle soit frequente : dans ce depot elle designe le plus
+//  souvent un numero de DEFAUT et non une entree du Wortlaut — « GARDE DU
+//  n°307 » date du 03.09, quand le Wortlaut 307 est du 01.10. L accepter
+//  ferait entrer de fausses preuves, ce qui serait pire que la dette.
 export function zitateImCode() {
   let brut = "";
   try {
-    brut = execSync('git grep -o -E "Wortlaut ((n°|no) ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
+    brut = execSync('git grep -o -E "(Wortlaut|[Cc]lause) ((n°|no) ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
   } catch (err) {
     // 03.09 (agent doc-WORTLAUT-ABDECKUNG) : git grep sort 1 quand il ne trouve RIEN
     // — zero legitime — et plus de 1 sur panne. Le catch muet annoncait alors
@@ -65,7 +80,8 @@ export function zitateInDossiers() {
   for (const f of readdirSync(dd)) {
     if (!f.endsWith(".md")) continue;
     const t = readFileSync(join(dd, f), "utf8");
-    for (const m of t.matchAll(/Wortlaut\s+(?:n[°o]\s*)?(\d{1,3})/g)) {
+    // Le meme vocabulaire que dans le code : « Wortlaut n » ou « clause n ».
+    for (const m of t.matchAll(/(?:Wortlaut|[Cc]lause)\s+(?:n[°o]\s*)?(\d{1,3})/g)) {
       const n = +m[1];
       if (!je.has(n)) je.set(n, new Set());
       je.get(n).add(f.replace(".md", ""));

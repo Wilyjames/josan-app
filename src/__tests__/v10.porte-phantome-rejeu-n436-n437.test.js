@@ -326,6 +326,7 @@ describe("n436 ④ le sol n'est PROPRE que si NOTRE serveur vit encore", () => {
   let fremd = null;
   afterAll(async () => {
     for (const p of enfants) toeten(p);
+    if (fremdTimer) clearTimeout(fremdTimer);
     if (fremd) await new Promise((res) => fremd.close(res));
   });
 
@@ -349,13 +350,30 @@ describe("n436 ④ le sol n'est PROPRE que si NOTRE serveur vit encore", () => {
     return p;
   };
 
-  /** Et un serveur D'AUTRUI qui arrive APRES le controle de depart : c'est
-   *  la course exacte du 02.09, six mesureurs sur un seul port. */
-  const fremderKommt = (nachMs) => setTimeout(() => {
-    fremd = createServer((_, res) => { res.writeHead(200); res.end("ok"); });
-    fremd.listen(PORT, "127.0.0.1");
-  }, nachMs);
+  // 01.10.2026 . QM3 — LE SERVEUR D AUTRUI ARRIVAIT DANS LE CAS SUIVANT.
+  //  Mesure sur la suite entiere : « EADDRINUSE 127.0.0.1:45995 », exception
+  //  NON RATTRAPEE, et le cas SAIN qui rougit sur « un serveur repondait deja
+  //  AVANT P4 ». La cause n est pas dans l outil mesure, elle est ici : le
+  //  serveur d autrui est arme par le `exit` d un enfant mort-ne, donc par un
+  //  evenement qui peut tomber APRES la fin du cas qui l a demande. Il se
+  //  posait alors sur le port du cas SUIVANT, qui le tenait deja.
+  //  Chaque cas porte donc son NUMERO : ce qui est en vol pour un cas fini ne
+  //  se pose plus, et un `listen` refuse ne devient jamais une exception nue.
+  let fremdTimer = null;
+  let lauf = 0;
+  const fremderKommt = (nachMs, fuerLauf = lauf) => {
+    fremdTimer = setTimeout(() => {
+      if (fuerLauf !== lauf) return;
+      const s = createServer((_, res) => { res.writeHead(200); res.end("ok"); });
+      s.on("error", () => {});
+      fremd = s;
+      s.listen(PORT, "127.0.0.1");
+    }, nachMs);
+    return fremdTimer;
+  };
   const fremderGeht = async () => {
+    lauf += 1;
+    if (fremdTimer) { clearTimeout(fremdTimer); fremdTimer = null; }
     if (!fremd) return;
     const s = fremd; fremd = null;
     await new Promise((res) => s.close(res));
@@ -369,8 +387,12 @@ describe("n436 ④ le sol n'est PROPRE que si NOTRE serveur vit encore", () => {
   // serveur d'autrui arrive desormais A LA MORT de l'enfant — une condition,
   // pas un delai — et le scenario reste exactement celui du 02.09.
   const nachDemTod = () => {
+    // Le numero est pris MAINTENANT, et non quand l enfant meurt : c est le
+    // cas qui a arme le serveur d autrui qui doit le recevoir, pas celui qui
+    // se trouvera la quand l enfant rendra l ame.
+    const meinLauf = lauf;
     const p = totgeborener();
-    p.once("exit", () => { fremderKommt(0); });
+    p.once("exit", () => { fremderKommt(0, meinLauf); });
     return p;
   };
 

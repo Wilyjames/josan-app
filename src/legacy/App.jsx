@@ -575,6 +575,8 @@ const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.js
 // 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
 // ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
 const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
+// 01.10.2026 · QM3 (fenêtre 5) — l Écran d accueil du Qualitätsmanager.
+const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
@@ -3168,7 +3170,10 @@ const NAVG=[
  // socle commun (STATS_BASE) ; la vue `verlauf`, elle, reste aux trois profils
  // que la matrice nomme.
  // 01.10.2026 · QM2 — le registre des écarts (R13), les six étapes du concept QM.
- ["QUALITÄT",[["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
+ // 01.10.2026 · QM3 — l Übersicht EN TÊTE du groupe : c est l écran que le
+ // profil ouvre (DROLE_START.qm), et un menu qui ne porte pas son écran
+ // d accueil laisse une vue sans porte de retour.
+ ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -4783,6 +4788,18 @@ function Dispo(props){
       {view===KOMPASS_HEIMAT[drole]&&<Kompass
         kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:null})}
         onGehZu={(v)=>go(v)}/>}
+        {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
+            Wilfrid, le 01.10 : « il manque un module dans ce profil
+            qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
+            qu il a a faire... il doit avoir en quelque sorte un Qm assistant
+            ..qui le guide dans son analyse ». L écran ne calcule rien : il
+            RANGE la file unique dans les six espaces du §8 du concept.
+            IL N EST PAS SON ÉCRAN D ATTERRISSAGE, et c est la clause 287 qui
+            le dit : il entre par le Baustellen-Postfach, où son Kompass l
+            attend avec ce qui presse. L Übersicht est en tête de son groupe de
+            menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
+            menu portait une entrée que la coque ne rendait pas. */}
+        {view==="qmcockpit"&&<QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">

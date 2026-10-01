@@ -14696,6 +14696,120 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
 
+/* == QM3-QMU == l Ubersicht du Qualitaetsmanagement (fenetre 5, 01.10.2026)
+   ============================================================
+   CE QU IL HABILLE : modules/audit/components/QmUebersicht.jsx, l ecran
+   que Wilfrid a demande le 01.10 — « un module qui guide le
+   Qualitatsmanager a avoir un Ubersicht general de tt ce qu il a a
+   faire… un QM assistant qui le guide dans son analyse ».
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . L ORDRE EST LE GUIDE. La coque pose le Kompass en tete de l ecran
+      d accueil ; dessous viennent les six espaces du §8 du concept, dans
+      SON ordre. On lit de haut en bas : ce qui attend, puis ou on en est,
+      puis ce que personne n a mesure. Rien ne se replie, rien ne se cache.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase : une phrase
+      qui porte un nombre n est pas une clef de dictionnaire.
+    . UN INCONNU NE SE DEGUISE PAS EN ZERO. La pastille des sources sans
+      reponse porte un trait pointille et un ton different de celle des
+      faits ouverts : deux chiffres qui ne disent pas la meme chose ne se
+      ressemblent pas.
+    . LE RESTE SE VOIT. Les faits hors des six espaces et les regles qu
+      aucun espace ne range ont leur bloc, en bas, a la meme place chaque
+      fois. Un rangement qui cache son reste est un rangement qui ment.
+    . LE TELEPHONE : une colonne, cibles de 44 px, aucun defilement
+      horizontal. LES DEUX THEMES sont complets.
+
+   Aucune couleur hors des jetons, aucune cascade forcee, aucun degrade.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.qmu{display:flex;flex-direction:column;gap:var(--sp-3);max-width:1080px;margin:0 auto;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.qmu-kopf{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie)}
+.qmu-h3{margin:0;flex:1 1 240px;font-size:var(--t-titel)}
+.qmu-info{display:inline-block;margin-left:var(--sp-2);vertical-align:baseline;
+ font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted);cursor:help}
+.qmu-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-voll)}
+.qmu-summe{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* -- UN COMPTE DANS SA PASTILLE. Celle d un inconnu ne ressemble pas a celle
+      d un fait ouvert : le trait pointille les separe a l oeil. -- */
+.qmu-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.qmu-z-stumm{background:none;border:1px dashed var(--linie);color:var(--tx-muted);
+ font-weight:var(--fw-text)}
+.qmu-z-ruhig{background:var(--flaeche-tief);color:var(--tx-muted);font-weight:var(--fw-text)}
+
+.qmu-raeume{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-3)}
+.qmu-raum{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.qmu-raum-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.qmu-raum-t{flex:1 1 min(100%,18ch);min-width:0;font-size:var(--t-kopf);
+ font-weight:var(--fw-stark);overflow-wrap:break-word}
+.qmu-raum-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);overflow-wrap:break-word}
+.qmu-aufg{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.4px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.qmu-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+
+.qmu-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.qmu-f{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.qmu-rot{border-left-color:var(--st-gefahr)}
+.qmu-orange{border-left-color:var(--st-warn)}
+.qmu-f-ic{font-size:var(--t-text)}
+.qmu-f-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.qmu-f-n{color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.qmu-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text)}
+.qmu-btn:hover{border-color:var(--akzent)}
+.qmu-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- CE QUE PERSONNE N A MESURE, ET CE QU AUCUN ESPACE NE RANGE. -- */
+.qmu-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.qmu-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.qmu-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.qmu-stumm-p{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);font-size:var(--t-mikro)}
+.qmu-rest{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.qmu-rest-t{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+@media(max-width:430px){
+ /* UNE colonne, et le geste au pouce prend la ligne. */
+ .qmu-raeume{grid-template-columns:1fr}
+ /* 01.10.2026 . QM3 — MESURE AU TELEPHONE, 375 px : LE RENVOI A LA LIGNE
+    D UNE COLONNE RENVOIE A LA COLONNE SUIVANTE. La regle de base porte
+    flex-wrap:wrap pour la disposition en LIGNE ; en passant en colonne, ce
+    wrap-la ne descend pas le contenu, il ouvre une DEUXIEME COLONNE a cote.
+    Mesure : le nom du chantier et le bouton Offnen etaient poses a 502 px
+    dans une carte qui finit a 365, donc hors du cadre et hors d atteinte du
+    pouce, sans meme une barre de defilement pour le dire. En colonne, le
+    renvoi se coupe, et la base d un enfant ne commande plus sa hauteur. */
+ .qmu-f{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .qmu-f-t,.qmu-f-n,.qmu-f-ic{flex:0 0 auto;max-width:100%}
+ .qmu-btn{width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .qmu-raum{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .qmu-f,[data-theme=dark] .qmu-stumm{background:var(--flaeche-tief)}
+[data-theme=dark] .qmu-z{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .qmu-stumm-p{background:var(--st-neutral-fl);color:var(--st-neutral)}
+[data-theme=dark] .qmu-btn{background:var(--flaeche);color:var(--tinte)}
+/* ---- fin QM3-QMU ---- */
+=======
 /* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
    Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
    le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
@@ -15251,6 +15365,85 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
 
+/* == QM4-MAM == la porte du Mitarbeiter pour signaler un ecart (01.10.2026)
+   ============================================================
+   CE QU IL HABILLE : modules/audit/components/MaAbweichungMelden.jsx, la
+   seule porte par laquelle un Mitarbeiter signale une non-conformite. Elle
+   vit dans son onglet, sur un telephone, souvent dehors et d une main.
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . LE POUCE D ABORD. Une colonne, toujours ; chaque cible fait 44 px au
+      moins, le bouton d envoi prend la ligne entiere. Aucun defilement
+      horizontal, a aucune largeur.
+    . LE FORMULAIRE EST COURT ET SE LIT D UN COUP. Quatre champs, et le
+      cinquieme n apparait que si l hote sait ranger une photo.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase.
+    . CE QU IL A SIGNALE SE LIT SOUS LA PORTE, avec son etat ; il n y a
+      aucun geste dessus, parce qu il n en a aucun.
+   LES DEUX THEMES sont complets. Aucune couleur hors des jetons.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.mam{display:flex;flex-direction:column;gap:var(--sp-3);max-width:720px;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mam-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.mam-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.mam-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese);
+ overflow-wrap:break-word}
+.mam-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.mam-z-ruhig{background:var(--flaeche-tief);color:var(--tx-muted);font-weight:var(--fw-text)}
+
+/* -- LE FORMULAIRE : une colonne, et chaque champ porte son libelle. -- */
+.mam-panel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ box-shadow:var(--sh-1)}
+.mam-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.mam-feld-l{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.mam-inp{width:100%;min-height:var(--tap);box-sizing:border-box;padding:var(--sp-2);
+ border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text)}
+textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
+.mam-inp:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.mam-hint{font-size:var(--t-mikro);color:var(--tx-muted);font-style:normal;
+ overflow-wrap:break-word}
+.mam-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.mam-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-text);font-weight:var(--fw-text)}
+.mam-btn:hover{border-color:var(--akzent)}
+.mam-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.mam-btn[disabled]{opacity:.55}
+.mam-btn-stark{background:var(--akzent-weich);border-color:var(--akzent);
+ font-weight:var(--fw-stark)}
+
+/* -- CE QU IL A SIGNALE. Aucun geste : il n en a aucun sur ces dossiers. -- */
+.mam-liste{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mam-fall{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.mam-fall-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.mam-fall-o{color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.mam-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+
+@media(max-width:430px){
+ /* LE POUCE PREND LA LIGNE, et le renvoi d une colonne se coupe : en
+    flex-direction:column, un flex-wrap herite ouvre une SECONDE COLONNE. */
+ .mam-akt{flex-wrap:nowrap}
+ .mam-btn{flex:1 1 50%}
+ .mam-fall{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .mam-fall-t,.mam-fall-o{flex:0 0 auto;max-width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .mam-panel{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .mam-inp{background:var(--flaeche-tief);color:var(--tinte)}
+[data-theme=dark] .mam-fall{background:var(--flaeche-tief)}
+[data-theme=dark] .mam-z{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .mam-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .mam-btn-stark{background:var(--akzent-weich)}
+/* ---- fin QM4-MAM ---- */
+=======
 /* == REDESIGN-311 · DATENCENTER (reprise de la fenetre 3, 01.10.2026) ==
    Mesure avant (docs/AUTOPILOT/REDESIGN-311/datencenter/MESURES.md) : au
    telephone le premier document a 1 159 px du haut de l ecran (quatre

@@ -1,0 +1,218 @@
+// ============================================================
+//  QM4 · 01.10.2026 — LA PORTE DU MITARBEITER POUR SIGNALER UN ÉCART.
+//
+//  CE QUI MANQUAIT, ET QUI LE DISAIT. Le registre des écarts (R13) nomme sept
+//  origines, et la deuxième est « Meldung einer Mitarbeiterin oder eines
+//  Mitarbeiters ». Le droit existait déjà pour lui : la garde des portes se
+//  TAIT devant `drole: "mitarbeiter"`, un mot qui ne figure dans aucun domaine
+//  de la matrice (torwache.js). Un droit sans porte n'est pas un droit : il
+//  n'avait aucun écran pour l'exercer. Celui-ci est cette porte, et rien
+//  d'autre.
+//
+//  CE QU'IL VOIT ENSUITE, ET CE QU'IL NE VOIT PAS. `nkSichtbarFuer` borne la
+//  liste à CE QU'IL A LUI-MÊME SIGNALÉ, par le même chemin que l'écran du
+//  Qualitätsmanagement : la borne vit dans le module, jamais dans l'écran. Il
+//  ne voit ni l'évaluation, ni les mesures, ni la clôture : ce sont des gestes
+//  d'autres domaines, et les onze portes du registre les refusent déjà.
+//
+//  LA PHOTO EST FACULTATIVE, ET ELLE NE SE FABRIQUE PAS ICI. La porte de
+//  saisie du registre ne porte aucun champ de pièce jointe ; l'inventer serait
+//  une seconde table de données pour un même fait. L'hôte, qui tient déjà le
+//  magasin des fichiers, passe `onFoto` : une fonction qui range l'image et
+//  rend son identifiant. Sans cette fonction, LE CHAMP N'EST PAS RENDU — un
+//  bouton qui ne mène nulle part est pire qu'un bouton absent. L'identifiant
+//  rendu voyage dans `herkunftRef`, la référence d'origine que la porte porte
+//  déjà pour un Kontrollbogen ou un Ereignis.
+//
+//  LE TÉLÉPHONE D'ABORD (étalon 311) : une colonne, cibles de 44 px, aucun
+//  défilement horizontal, et le bouton d'envoi dit son motif quand il refuse.
+//
+//  AUCUN NOMBRE DANS UNE PHRASE : les comptes vivent dans leur pastille.
+// ============================================================
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { isoDay } from "../../../lib/dates.js";
+import { baustelleDesTages, baustellenListe } from "../maMeldung.js";
+import {
+  nichtkonformitaetenRepository as REGISTER, NK_QK, nkStatus, nkSichtbarFuer,
+} from "../../../lib/audit/nichtkonformitaeten.js";
+
+/** Le mot de chaque état, en allemand ; `tt` le dit dans les cinq autres.
+ *  Il ne commande rien : le statut est DÉRIVÉ du dossier par le module. */
+const STATUS_WORT = Object.freeze({
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+});
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+export default function MaAbweichungMelden({
+  me = null, weeks = null, toast = null, nurLesen = false, onFoto = null, jetzt = null,
+}) {
+  const qc = useQueryClient();
+  const name = txt(me && me.name);
+  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date());
+
+  const [offen, setOffen] = useState(false);
+  const [titel, setTitel] = useState("");
+  const [ort, setOrt] = useState("");
+  const [wann, setWann] = useState(heute);
+  const [beschreibung, setBeschreibung] = useState("");
+  const [foto, setFoto] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  // LA BORNE EST CELLE DU MODULE. On passe son nom tel que l'hôte le tient ;
+  // `nkSichtbarFuer` demande à `akteurPerson` qui c'est, exactement comme la
+  // saisie l'a écrit. Sans nom, elle ne rend rien — et c'est le bon sens du
+  // tort : on ne montre rien plutôt que tout.
+  const meine = useMemo(
+    () => nkSichtbarFuer(Array.isArray(frage.data) ? frage.data : [], { drole: "mitarbeiter", person: name }),
+    [frage.data, name],
+  );
+
+  const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
+  const orte = useMemo(() => baustellenListe(weeks), [weeks]);
+  const ortWert = ort || vorschlag;
+  const kannSenden = !!txt(titel) && !!txt(ortWert) && !!txt(wann) && !nurLesen;
+  const grund = nurLesen ? "Nur-Lese-Modus: nichts wird geschrieben."
+    : !txt(titel) ? "Was ist passiert? Dieses Feld ist noch leer."
+      : !txt(ortWert) ? "Die Baustelle fehlt." : "Das Datum fehlt.";
+
+  const schliessen = useCallback(() => {
+    setOffen(false); setTitel(""); setOrt(""); setWann(heute);
+    setBeschreibung(""); setFoto(null);
+  }, [heute]);
+
+  const senden = useCallback(async () => {
+    if (!kannSenden || busy) return;
+    setBusy(true);
+    try {
+      // LA PHOTO D'ABORD, ET SON ÉCHEC NE PERD PAS LE SIGNALEMENT. Si l'hôte
+      // ne peut pas la ranger, l'écart se signale quand même et le texte le
+      // dit : un écart perdu est pire qu'une photo perdue.
+      let ref = null;
+      if (foto && typeof onFoto === "function") {
+        try { ref = txt(await onFoto(foto)) || null; }
+        catch { if (toast) toast(tt("Das Foto konnte nicht abgelegt werden; die Meldung geht trotzdem."), "warn"); }
+      }
+      const r = await REGISTER.erfassen({
+        herkunft: "meldung",
+        herkunftRef: ref,
+        ziel: { art: "baustelle", id: txt(ortWert), bezeichnung: txt(ortWert) },
+        titel: txt(titel),
+        // LE JOUR DU FAIT VIT DANS LE TEXTE, parce que la porte ne porte pas de
+        // champ pour lui : elle date la SAISIE, pas l'événement. L'écrire
+        // ailleurs qu'ici fabriquerait un second champ de date pour un fait.
+        beschreibung: [txt(beschreibung), `${tt("Vorfall am")} ${txt(wann)}`].filter(Boolean).join("\n"),
+        von: name,
+        drole: "mitarbeiter",
+      });
+      if (r && r.refus) {
+        if (toast) toast(tt(r.refus.text || "Die Meldung wurde abgelehnt."), "warn");
+        return;
+      }
+      await qc.invalidateQueries({ queryKey: NK_QK });
+      if (toast) toast(tt("Abweichung gemeldet. Die Qualitätsstelle sieht sie."));
+      schliessen();
+    } finally { setBusy(false); }
+  }, [kannSenden, busy, foto, onFoto, toast, ortWert, titel, beschreibung, wann, name, qc, schliessen]);
+
+  return (
+    <div className="mam" data-anker="ma.abweichung">
+      <div className="mam-kopf">
+        <b className="mam-t">{tt("Abweichung melden")}</b>
+        <span className="mam-z" data-anker="ma.abweichung.zahl">{meine.length}</span>
+      </div>
+      <p className="mam-s">
+        {tt("Etwas stimmt auf der Baustelle nicht? Melde es hier. Die Qualitätsstelle bewertet, du musst nichts entscheiden.")}
+      </p>
+
+      {!offen
+        ? <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.oeffnen"
+          onClick={() => setOffen(true)} disabled={nurLesen}
+          title={nurLesen ? tt("Nur-Lese-Modus: nichts wird geschrieben.") : ""}>
+          {tt("Abweichung melden")}</button>
+        : (
+          <div className="mam-panel" data-anker="ma.abweichung.panel">
+            <label className="mam-feld" data-anker="ma.abweichung.was">
+              <span className="mam-feld-l">{tt("Was ist passiert?")}</span>
+              <input className="mam-inp" type="text" value={titel} maxLength={120}
+                onChange={(e) => setTitel(e.target.value)} />
+            </label>
+
+            <label className="mam-feld" data-anker="ma.abweichung.wo">
+              <span className="mam-feld-l">{tt("Wo?")}</span>
+              <input className="mam-inp" type="text" list="mam-orte" value={ortWert}
+                onChange={(e) => setOrt(e.target.value)} />
+              <datalist id="mam-orte">
+                {orte.map((o) => <option key={o} value={o} />)}
+              </datalist>
+              {/* LE CHANTIER DU JOUR EST UNE PROPOSITION, PAS UNE DÉCISION :
+                  il vient de SA Schicht, et il le dit, pour qu'une erreur de
+                  plan ne devienne pas une erreur de signalement. */}
+              {vorschlag && !ort
+                ? <em className="mam-hint" data-anker="ma.abweichung.wo-quelle">
+                  {tt("Aus deiner heutigen Schicht übernommen.")}</em>
+                : null}
+            </label>
+
+            <label className="mam-feld" data-anker="ma.abweichung.wann">
+              <span className="mam-feld-l">{tt("Wann?")}</span>
+              <DatumFeld className="mam-inp" value={wann} onChange={(e) => setWann(e.target.value)} />
+            </label>
+
+            <label className="mam-feld" data-anker="ma.abweichung.text">
+              <span className="mam-feld-l">{tt("Beschreibung")}</span>
+              <textarea className="mam-inp" rows={3} value={beschreibung}
+                onChange={(e) => setBeschreibung(e.target.value)} />
+            </label>
+
+            {typeof onFoto === "function"
+              ? (
+                <label className="mam-feld" data-anker="ma.abweichung.foto">
+                  <span className="mam-feld-l">{tt("Foto (freiwillig)")}</span>
+                  <input className="mam-inp" type="file" accept="image/*"
+                    onChange={(e) => setFoto((e.target.files && e.target.files[0]) || null)} />
+                  {foto ? <em className="mam-hint">{txt(foto.name)}</em> : null}
+                </label>
+              )
+              : null}
+
+            <div className="mam-akt">
+              <button type="button" className="mam-btn" data-anker="ma.abweichung.abbrechen"
+                onClick={schliessen} disabled={busy}>{tt("Abbrechen")}</button>
+              <button type="button" className="mam-btn mam-btn-stark" data-anker="ma.abweichung.senden"
+                onClick={senden} disabled={busy || !kannSenden}
+                title={kannSenden ? "" : tt(grund)}>{tt("Melden")}</button>
+            </div>
+          </div>
+        )}
+
+      {/* CE QU'IL A SIGNALÉ, ET RIEN D'AUTRE. Trois états, jamais un zéro
+          inventé : non lu, lu et vide, lu. */}
+      <div className="mam-liste" data-anker="ma.abweichung.meine">
+        {frage.isLoading || frage.isError
+          ? <p className="mam-leer" data-anker="ma.abweichung.ungelesen">{tt("nicht gemessen")}</p>
+          : meine.length === 0
+            ? <p className="mam-leer" data-anker="ma.abweichung.keine">
+              {tt("Du hast noch nichts gemeldet.")}</p>
+            : meine.map((n) => (
+              <div key={n.id} className="mam-fall" data-anker="ma.abweichung.fall">
+                <b className="mam-fall-t">{txt(n.titel)}</b>
+                <span className="mam-fall-o">{txt(n.ziel && n.ziel.bezeichnung)}</span>
+                <span className="mam-z mam-z-ruhig" data-anker="ma.abweichung.stand"
+                  data-stand={nkStatus(n)}>{tt(STATUS_WORT[nkStatus(n)] || nkStatus(n))}</span>
+              </div>
+            ))}
+      </div>
+    </div>
+  );
+}

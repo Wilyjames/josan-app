@@ -59,7 +59,11 @@ const sql = (f) => readFileSync(new URL("../../../supabase/migrations/" + f, imp
 
 /** Les vues du Qualitätsmanagement, nommées une par une, dans leur ordre. */
 const VUES = [
-  "postfach",                                              // l'atterrissage (Wortlaut 287)
+  // 01.10.2026 · QM3 — SON UBERSICHT EN TETE : c est l ecran que Wilfrid a
+  // demande, « un module qui guide le Qualitatsmanager a avoir un Ubersicht
+  // general de tt ce qu il a a faire », et c est desormais son atterrissage.
+  "qmcockpit",
+  "postfach",                                              // son plan de travail (Wortlaut 287)
   "plan", "quartal", "bilanz", "monat", "datencenter", "dokumentation", // le socle
   // QM2 (01.10) : le registre des écarts, « Abweichungen und Maßnahmen » du
   // §8 du concept. Il entre par le socle commun, parce que signaler est
@@ -69,6 +73,9 @@ const VUES = [
   // Wortlaut 325 (01.10) : le Josan-Assistent, au socle commun lui aussi.
   "assistent",
   "projekte",                                              // le cadre commandé, en lecture
+  // La file, ouverte par la clause 287 : « Sa file s ouvre par defaut sur
+  // Meine ». Elle reste UNE file, celle de tout le monde.
+  "entscheidungen",
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
   "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
@@ -109,10 +116,27 @@ describe("QM1 ① le profil existe de bout en bout", () => {
     }
   });
 
-  it("et il atterrit sur le Baustellen-Postfach, pas sur le module des Projekte", () => {
+  // 01.10.2026 · QM3 — L ATTERRISSAGE CHANGE, ET LA PREMISSE AUSSI.
+  //
+  //  Ce point tenait « postfach », tranche par le §18 du concept CONTRE la
+  //  proposition du §12 : « son poste de travail reel est le
+  //  Baustellen-Postfach, d ou partent ses trois ecrans ».
+  //
+  //  01.10.2026 · QM3 — J AI FAIT ENTRER ICI « qmcockpit », ET JE L AI REMIS
+  //  OU IL ETAIT. Mon raisonnement : l Ubersicht demandee le meme jour par
+  //  Wilfrid faisait tomber la premisse du §18. Mais la clause 287 ne raisonne
+  //  pas, elle TRANCHE : « PREMIERE DECISION, L ECRAN D ATTERRISSAGE : c est
+  //  `postfach`, le Baustellen-Postfach », et la clause 286 donne au concept
+  //  force de loi. Wilfrid a demande un module qui le guide, il n a pas demande
+  //  a changer la porte par laquelle il entre.
+  //  CE POINT TIENT DONC LES DEUX : l atterrissage est celui de la clause, et
+  //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
+  it("il atterrit sur son Baustellen-Postfach, et jamais sur le module des Projekte", () => {
     expect(DROLE_START[QM]).toBe("postfach");
     expect(startAnsicht(QM)).toBe("postfach");
-    expect(DISPO_ALLOW[QM][0], "et le repli allow[0] dit la même chose").toBe("postfach");
+    expect(DROLE_START[QM], "projekte signerait ses gestes « Projektmanager »").not.toBe("projekte");
+    expect(DISPO_ALLOW[QM], "le Postfach est son plan de travail").toContain("postfach");
+    expect(DISPO_ALLOW[QM][0], "et son Ubersicht ouvre sa liste").toBe("qmcockpit");
   });
 });
 
@@ -126,7 +150,7 @@ describe("QM1 ② sa liste de vues est exactement celle-là", () => {
   });
 });
 
-describe("QM1 ③ les quatre vues retirées restent dehors, chacune pour sa raison", () => {
+describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", () => {
   const FERMEES = {
     // 01.10.2026 : ces deux-ci ne sont pas un cloisonnement mais une regle de
     // coherence. Un ecran d ecriture de la Verwaltung exige la permission
@@ -134,7 +158,6 @@ describe("QM1 ③ les quatre vues retirées restent dehors, chacune pour sa rais
     // il lit la validite des pieces au Datencenter, leur source unique.
     dokumente: "un ecran d ecriture de la Verwaltung, et il n y ecrit pas",
     schulungen: "la meme regle de coherence",
-    entscheidungen: "le n°60 réserve les menus à Wilfrid",
     berichte: "la direction seule",
     durchfuehrung: "ceux qui planifient, surveillent ou paient",
     verlauf: "le cloisonnement n°99, trois profils",
@@ -152,8 +175,25 @@ describe("QM1 ③ les quatre vues retirées restent dehors, chacune pour sa rais
     }
   });
 
+  // 01.10.2026 · QM3 — LA FILE S OUVRE, ET C EST LA CLAUSE 287 QUI L OUVRE.
+  //
+  //  `entscheidungen` figurait ci-dessus parmi les vues fermees, au motif que
+  //  le n°60 reserve les menus a Wilfrid. Le motif etait juste le matin ; la
+  //  clause 287 est venue l apres-midi et elle dit le contraire en toutes
+  //  lettres : « Les regles neuves portent besitzer: "qm" (…) Sa file s ouvre
+  //  par defaut sur "Meine". » Une file qui s ouvre sur un filtre suppose un
+  //  ecran pour la montrer.
+  //  ET LA MESURE TRANCHAIT DEJA : `entscheidungenFuer("qm", …)` rendait SEIZE
+  //  faits le 01.10, et il n avait aucune porte pour en voir un seul.
+  it("la file de décision lui est OUVERTE (Wortlaut 287), et elle reste UNE file", () => {
+    expect(DISPO_ALLOW[QM]).toContain("entscheidungen");
+    // Ni seconde file, ni seconde table : c est la meme que celle des autres.
+    expect(DISPO_ALLOW.chefin).toContain("entscheidungen");
+    expect(DISPO_ALLOW.master).toContain("entscheidungen");
+  });
+
   it("témoin positif : les vues qu'il DOIT avoir y sont bien", () => {
-    for (const vue of ["postfach", "ln", "datencenter", "projekte", "loehne"]) {
+    for (const vue of ["postfach", "ln", "datencenter", "projekte", "loehne", "qmcockpit"]) {
       expect(DISPO_ALLOW[QM], vue).toContain(vue);
     }
   });
@@ -238,6 +278,11 @@ const SEIT_QM1 = Object.freeze([
   // porte n'est pas un droit. Ce que chacun y voit reste borné par
   // `nkSichtbarFuer`, dans le module, et ses gestes par `torWache`.
   "abweichungen",
+  // QM3 (01.10) : l Ubersicht du Qualitaetsmanagement. Elle va a lui, a la
+  // Geschaeftsfuehrung et a l Administrator — pas au socle commun : c est SON
+  // cockpit, et la direction le lit parce que l Aufgabe 8 lui adresse le
+  // rapport de qualite.
+  "qmcockpit",
   // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
   // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
   // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
@@ -254,13 +299,45 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     });
   }
 
-  it("les vues nées depuis QM1 sont données à TOUS, ou à personne de nouveau", () => {
-    // Une vue du socle commun qui n'arriverait qu'à une partie des profils
-    // serait un droit donné en passant, sans décision. Celles-là sont au
-    // socle : elles arrivent aux quinze, master et chefin compris.
-    for (const v of SEIT_QM1) {
-      const sans = Object.entries(DISPO_ALLOW).filter(([, l]) => !l.includes(v)).map(([p]) => p);
-      expect(sans, `« ${v} » manque à : ${sans.join(", ")}`).toEqual([]);
+  // 01.10.2026 · QM3 — CE POINT DISAIT « A TOUS OU A PERSONNE », ET C ETAIT
+  //  TROP FORT D UNE MOITIE.
+  //
+  //  Ecrit pour `abweichungen`, qui entre au SOCLE COMMUN et arrive donc aux
+  //  quinze, il confondait deux choses : une vue ajoutee au socle, et une vue
+  //  ajoutee tout court. `qmcockpit` est le cockpit d un profil, comme
+  //  `gfcockpit` ou `rentab` : il ne va pas aux quinze, et il ne doit pas.
+  //
+  //  Ce qu il tient maintenant est ce qu il voulait dire : aucun droit ne se
+  //  donne EN PASSANT. Une vue neuve est soit au socle — et alors elle arrive
+  //  aux quinze —, soit nommee avec la liste exacte des profils qu elle
+  //  atteint. Un profil de plus ou de moins fait rougir ce point.
+  const SEIT_QM1_JE_PROFIL = Object.freeze({
+    // Au socle : signaler un ecart est ouvert aux quinze, et un droit sans
+    // porte n est pas un droit.
+    abweichungen: null,
+    // Le cockpit du Qualitaetsmanagement : a lui, et a la direction parce que
+    // l Aufgabe 8 lui adresse le rapport de qualite.
+    qmcockpit: ["master", "chefin", "qm"],
+    // 01.10.2026 · clause 325 (fenetre 1) : l ecran du Josan-Assistent est le
+    // collegue virtuel de CHAQUE profil. Il entre au socle commun, donc aux
+    // quinze ; ce qu il repond, lui, se juge question par question par le
+    // droit du profil, et jamais par l entree du menu.
+    assistent: null,
+  });
+
+  it("les vues nées depuis QM1 vont au socle, ou à une liste NOMMÉE de profils", () => {
+    expect(Object.keys(SEIT_QM1_JE_PROFIL).sort(), "une vue neuve sans destinataires écrits")
+      .toEqual([...SEIT_QM1].sort());
+    for (const [v, liste] of Object.entries(SEIT_QM1_JE_PROFIL)) {
+      const quiLaVoit = Object.entries(DISPO_ALLOW)
+        .filter(([, l]) => l.includes(v)).map(([p]) => p).sort();
+      if (liste === null) {
+        expect(quiLaVoit, `« ${v} » est au socle : elle doit arriver aux quinze`)
+          .toEqual(Object.keys(DISPO_ALLOW).sort());
+      } else {
+        expect(quiLaVoit, `« ${v} » n'atteint pas exactement les profils nommés`)
+          .toEqual([...liste].sort());
+      }
     }
   });
 

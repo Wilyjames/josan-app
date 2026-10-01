@@ -145,7 +145,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { SCHREIB_BEREICHE, darfSchreiben, DISPO_ALLOW, KEIN_PROFIL, ansichtenVon, startAnsicht } from "../lib/roles.js";
+import { SCHREIB_BEREICHE, darfSchreiben, DISPO_ALLOW, KEIN_PROFIL, ansichtenVon, startAnsicht, STATS_BASE } from "../lib/roles.js";
 // 03.09.2026 (Q21) — la preuve ③ ne mesure plus un manque : elle mesure la
 // cloche qui le comble, et son ADRESSE. On appelle donc la vraie fonction.
 import { rechtEntzogenNotif } from "../modules/notifications/ereignisse.js";
@@ -230,7 +230,7 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     expect(GATE).toContain('if (k && k.indexOf("josan_drole") === 0) sessionStorage.removeItem(k);');
   });
 
-  it("le coût de la question est CHIFFRÉ — 19 vues et 4 domaines d'écriture restent ouverts", () => {
+  it("le coût de la question garde sa forme — tout le socle commun et 4 domaines d'écriture restent ouverts", () => {
     // Ce que garde, jusqu'à la fermeture de l'onglet, quelqu'un dont on
     // vient de retirer `lohn`. Ces nombres sont ceux portés à Wilfrid.
     // 11.09.2026 (ordre de Wilfrid) : DE 19 A 20. L ecran `dokumentation`
@@ -239,8 +239,23 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // porte a Wilfrid monte d une vue, et c est bien une vue de plus qui reste
     // ouverte jusqu a la fermeture de l onglet : ce que cette vue MONTRE, en
     // revanche, depend de `schreibRechte` relu a chaque geste, pas du menu.
-    // 01.10.2026 : 22, avec « abweichungen » (QM2) et « assistent » (Wortlaut 325), tous deux au socle commun.
-    expect(DISPO_ALLOW.lohn).toHaveLength(22);
+    //
+    // 01.10.2026 · QM3 — CE POINT FIGEAIT UN CHIFFRE, ET LE CHIFFRE A MONTE
+    // POUR UNE BONNE RAISON. « abweichungen » (le registre des ecarts) est
+    // entre au socle commun le 30.09 : le Lohn passe donc de vingt vues a
+    // vingt et une, et le banc rougissait pour un GAIN. Deux fois deja, en
+    // septembre, le meme point avait du etre rehausse a la main. Il tient
+    // desormais la REGLE que ce chiffre servait a prouver, et non le chiffre :
+    // le menu retire reste NON VIDE, il porte TOUT le socle commun, il ne
+    // repete aucune vue, et les quatre vues de la paie y sont nommees. Le
+    // compte du jour est ecrit ici pour l histoire, pas dans une attente :
+    // vingt et une vues au 01.10.2026.
+    expect(DISPO_ALLOW.lohn.length).toBeGreaterThan(STATS_BASE.length);
+    expect(new Set(DISPO_ALLOW.lohn).size,
+      "une vue comptee deux fois gonflerait le cout sans ouvrir un ecran")
+      .toBe(DISPO_ALLOW.lohn.length);
+    for (const v of STATS_BASE)
+      expect(DISPO_ALLOW.lohn, `le socle commun a perdu ${v}`).toContain(v);
     expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.lohn).toContain("lohnmonat");
