@@ -6945,3 +6945,23 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    jamais d'un calcul à part. Aucun modèle externe, aucun texte qui part
    hors de la maison. Un concept court précède le code (version 1 fait foi,
    clause 274), puis la mission S9.]
+
+« Frage an josan est trop schwach...j ai demander qui peut travailler le 02 .10.2026..aucune eeponse..u dois optimiser ce systeme » (avec une capture du Wochenplan au téléphone, 18h11 : la question tapée « Wer am von 02.october 2026 », et la réponse « Diese Frage kenne ich nicht … Bekannt sind drei Fragen … »)
+
+[→ (320) L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
+   ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de
+   Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de
+   frappe) n'a pas été reconnue parce que le motif exigeait « wer kann » en
+   tête, et parce qu'une question sans fonction ni heure ne recevait qu'une
+   demande de précision, jamais une réponse. Désormais : ① la famille d'une
+   question se reconnaît par ses mots-clés, dans n'importe quel ordre et
+   avec les fautes courantes (« october », « oktobre », « 02 .10 ») ; ② une
+   date seule suffit pour répondre « qui travaille ce jour-là, qui est
+   disponible, qui manque » depuis le plan et les demandes ; ③ ce qui manque
+   (la fonction, l'heure, le lieu) se demande EN PLUS d'une première
+   réponse, pas à sa place, et des propositions cliquables (les fonctions
+   du catalogue, les heures des Schichten du jour) remplacent la question
+   nue ; ④ un refus « je ne connais pas cette question » ne se rend qu'après
+   avoir essayé toutes les familles, et il propose la plus proche. C'est
+   l'étage de base du module de la clause 319, et il se mesure sur la
+   question exacte de Wilfrid.]
