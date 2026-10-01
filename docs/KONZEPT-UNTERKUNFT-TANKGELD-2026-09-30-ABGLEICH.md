@@ -293,7 +293,7 @@ La fenêtre intégratrice a posé le patron de la maison (`akteurPerson(verlaufA
 
 | Élément | Point d'intégration | Construit |
 |---|---|---|
-| La garde « un nom, pas une fonction » | `entscheidung.js`, `bestaetigerPruefen` | les quatorze libellés de `DROLE_LABEL` refusés, **lus de leur seule source** (une copie divergerait au premier renommage), casse et espaces compris |
+| La garde « un nom, pas une fonction » | `entscheidung.js`, `bestaetigerPruefen` | tous les libellés de `DROLE_LABEL` refusés (quatorze le matin, quinze le soir : la garde lit la source, elle n'a pas bougé), **lus de leur seule source** (une copie divergerait au premier renommage), casse et espaces compris |
 | Un refus dit son motif | la même fonction | `{ ok, name, grund }` et jamais un booléen seul ; l'écran montre le motif, la porte le lève en exception |
 | Un nom est une chaîne | la même fonction | pris par son propre banc : `clean` passe par `String(x ?? "")`, donc `{}` devenait « [object Object] », `0` devenait « 0 », `false` devenait « false » |
 | Le geste | ancre `unterkunft-entscheidung.parameter.bestaetigen` | un bouton nommé, inactif avec son motif quand la session ne porte pas de personne ; il n'écrit que le jour et le nom |

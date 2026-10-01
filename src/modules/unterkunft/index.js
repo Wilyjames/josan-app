@@ -39,4 +39,7 @@ export {
   kostenProNacht, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,
 } from "./logic.js";
+// CLAUSE 305 — la source `unterkunftFehlt` de la file des décisions, que
+// personne ne produisait : l'entrée Unterkunft du menu portait un tiret.
+export { unterkunftFehltListe, UNTERKUNFT_FALL_STUFEN, UNTERKUNFT_UNKLAR_STUFEN } from "./menue.js";
 export { default as UnterkunftBereich } from "./components/UnterkunftBereich.jsx";
