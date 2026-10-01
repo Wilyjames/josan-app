@@ -44,6 +44,7 @@ import {
 } from "../../modules/material/nichterhalten.js";
 import { materialRepository, MATERIAL_KEY } from "../../modules/material/repository.js";
 import { koordinationRepository } from "../../modules/koordination/repository.js";
+import { materialDerSchicht } from "../sakra-mappe.js";
 import {
   kompassFuerProfil, mappeKopf, ABSCHLUSS_BEDINGUNG, KOMPASS_HEIMAT,
   KOMPASS_SAKRA_REGELN, KOMPASS_PROFILE_FUER_SAKRA, KOMPASS_SCHWERPUNKT,
@@ -405,6 +406,37 @@ describe("S4 · unité — l'en-tête de la Sakra-Mappe (§5)", () => {
     for (const p of KOMPASS_PROFILE_FUER_SAKRA)
       for (const e of entscheidungenFuer(p, w)) vus.add(e.regel);
     expect(KOMPASS_SAKRA_REGELN.filter((r) => !vus.has(r))).toEqual([]);
+  });
+});
+
+describe("S4 · unité — le matériel attendu se lit par Kasten, pas par jour", () => {
+  it("deux Schichten du même jour ne reçoivent pas la même liste", () => {
+    const a = materialDerSchicht(["Handlampe"], [], null);
+    const b = materialDerSchicht(["GSM-R-Gerät"], [], null);
+    expect(a.posten.map((p) => p.name)).toEqual(["Handlampe"]);
+    expect(b.posten.map((p) => p.name)).toEqual(["GSM-R-Gerät"]);
+  });
+
+  it("chaque poste est une ligne, chaîne ou objet, sous la MÊME forme", () => {
+    const m = materialDerSchicht(["Handlampe",
+      { name: "GSM-R-Gerät", artikelId: "inv-gsmr", menge: 1, einheit: "Stück" }], [], null);
+    expect(m.posten).toHaveLength(2);
+    expect(m.posten[0]).toEqual({ name: "Handlampe", artikelId: null, menge: null, einheit: null });
+    expect(m.posten[1].artikelId).toBe("inv-gsmr");
+  });
+
+  it("rien de lu : la section se tait, elle ne dit pas « aucun matériel »", () => {
+    expect(materialDerSchicht(null, null, null)).toEqual({ gemessen: false });
+    const m = materialDerSchicht(null, [], null);
+    expect(m.gemessen).toBe(true);
+    expect(m.erwartet).toBeNull();
+    expect(m.posten).toBeNull();
+  });
+
+  it("la propriété non lue reste `null` et ne devient pas « Josan »", () => {
+    expect(materialDerSchicht([], [], null).eigentum).toBeNull();
+    expect(materialDerSchicht([], [], { wert: "fremd", firma: "Muster-Bau GmbH" }).eigentum.label)
+      .toBeTruthy();
   });
 });
 

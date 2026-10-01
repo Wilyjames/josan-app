@@ -454,6 +454,18 @@ export function chatDerSchicht(e) {
  * propriété : les fondre donnerait une Mappe qui ne correspond à aucune des
  * deux journées. Chaque Schicht porte donc ses neuf sections.
  */
+/** La demande du plan pour CE Kasten. `null` quand ni la table ni la liste
+ *  simple n'ont été passées : la section dira « nicht gemessen ». */
+function erwartetVonKasten(q, e) {
+  const tabelle = q.materialJeKasten;
+  if (!tabelle || typeof tabelle !== "object") return q.materialErwartet;
+  const k = `${e.weekTag}|${e.block}`;
+  const treffer = tabelle instanceof Map ? tabelle.get(k) : tabelle[k];
+  // La table couvre TOUT le plan : une clé absente dit « ce Kasten ne prévoit
+  // rien », et c'est une mesure, pas une absence de mesure.
+  return Array.isArray(treffer) ? treffer : [];
+}
+
 export function sakraMappe(data, name, quellen = {}) {
   const q = quellen && typeof quellen === "object" ? quellen : {};
   const jetzt = q.jetzt instanceof Date ? q.jetzt : new Date(q.jetzt || Date.now());
@@ -480,7 +492,18 @@ export function sakraMappe(data, name, quellen = {}) {
       // Wortlaut 260 et 263 ④⑤ — les documents de CETTE Schicht, avec ce que
       // CETTE personne peut y signer. Sans magasin lu, la section se tait.
       dokumente: dokumenteDerSchicht(data, e, q.dokumente, q.person),
-      material: materialDerSchicht(q.materialErwartet, q.materialBeiMir,
+      // 01.10.2026 · S4 — LE MATÉRIEL ATTENDU SE LIT PAR KASTEN, PAS PAR JOUR.
+      //
+      // `materialErwartet` était UNE liste pour toute la journée. Deux
+      // Schichten dans la même journée (un chantier le matin, un autre la
+      // nuit) auraient donc reçu la MÊME liste, et la Sakra aurait signalé un
+      // manque sur le mauvais chantier. L'hôte peut maintenant passer la
+      // demande du plan rangée par Kasten (`materialJeKasten`, clé
+      // `weekTag|block`, la graphie que `postfachMaterial` emploie déjà) ; la
+      // clé absente veut alors dire « ce Kasten ne prévoit rien », parce que
+      // la table couvre tout le plan. Sans table, l'ancien contrat ne change
+      // pas d'un caractère.
+      material: materialDerSchicht(erwartetVonKasten(q, e), q.materialBeiMir,
         materialEigentum(z)),
       chat: chatDerSchicht(e),
       // 01.10.2026 · S4 (§5) — LES POINTS ENCORE OUVERTS AVANT CETTE
