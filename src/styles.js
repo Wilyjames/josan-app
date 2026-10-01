@@ -14327,6 +14327,71 @@ input[type=month].inp{width:calc(15ch + 44px)}
  color:#E7CE8E;border-color:rgba(194,154,75,.4)}
 /* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
 
+/* 17 · LA DATE QUI SORTAIT DE SA CELLULE, DANS LE MATERIAL. Cinq cellules de
+   la colonne « TAG · DATUM » rendaient 181 px de contenu dans 132 px de
+   cadre : la liste des jours y est bornee a 100 pour cent, donc a 118 px, et
+   la date « 28.09.26 » commencait a 131 px pour finir a 182. Elle debordait
+   sur la colonne voisine.
+   LA CAUSE EST UN STYLE EN LIGNE, et c est ce qui rend ce cas interessant.
+   La cellule porte whiteSpace:"nowrap" ecrit dans le balisage
+   (src/legacy/App.jsx ligne 13216), que la feuille ne peut pas defaire : un
+   style en ligne ne se bat qu avec une declaration imperative.
+   JE N EN AI PAS AJOUTE, et le refus a sa raison. Le plafond de
+   la maison compte ces declarations imperatives ; le chiffre est ecrit dans
+   un document et garde par un banc (p0.design-premium). En ajouter une ne
+   serait pas une correction, ce serait faire monter un plafond que
+   quelqu un a decide. Ce n est pas a moi.
+   (Le mot lui-meme n est pas ecrit ici : un compte brut par grep ramasse les
+   commentaires, et un commentaire qui fait monter un compteur ment sur ce
+   que la feuille pose vraiment.)
+   LE CONTOURNEMENT EST UNE PROPRIETE DU MODELE, pas une ruse : un enfant de
+   type BLOC ouvre toujours sa propre ligne, et white-space:nowrap ne gouverne
+   que l enchainement des contenus EN LIGNE. La date passe donc sous la liste
+   sans qu on touche au nowrap de la cellule.
+   MESURE a 375 px : cinq cellules qui debordent puis ZERO ; la page gagne
+   77 px sur 3994, prix des dates posees sur leur propre ligne ; la page ne
+   deborde pas.
+   ET LA BORNE QUE J AVAIS POSEE TROP VITE. J avais enferme cette regle sous
+   620 px, parce que c est la que je l avais mesuree. Le controle final a
+   montre le MEME defaut a 1440 px : cellule de 138 px pour 181 px de
+   contenu, six fois. Une cause qui ne vient pas d une largeur ne se corrige
+   pas dans une requete de media. La borne est levee.
+   MESURE a 1440 px : six cellules qui debordent puis ZERO ; la page gagne
+   80 px sur 3775 ; aucun texte vertical. */
+.tbl td>.inp.cell+.fns{display:block}
+/* ---- fin LA DATE DU MATERIAL ---- */
+
+/* 18 · LE NOM DE FICHIER QUI SORTAIT DE SA FICHE, AU DATENCENTER. La cellule
+   fait 301 px et « LN_kaiserslautern_hbf.jpg » en demande 322 : vingt et un
+   pixels dehors. La cellule est une boite flexible, et un element flexible
+   ne descend pas sous sa largeur minimale ; avec overflow-wrap:break-word,
+   cette largeur minimale est le plus long MOT, et un nom de fichier n a pas
+   d espace : il est un seul mot de 322 px.
+   anywhere change cela, et seulement cela : la largeur minimale devient
+   celle d un caractere, donc la cellule peut se resserrer et le nom se
+   couper. Ce n est pas un meilleur remede en general, c est le remede de ce
+   cas precis.
+   POURQUOI CE N EST PAS LE DEFAUT n303. Ce defaut-la, « GESPERR / T FUER »,
+   venait d anywhere pose sur un MOT, coupe au milieu sans raison. Ici
+   l objet n est pas un mot mais un nom de fichier, et couper un long jeton
+   sans espace est ce que fait tout navigateur pour une adresse. La maison
+   coupe donc un identifiant, jamais un mot de la langue.
+   MESURE a 375 px : Datencenter, un debordement puis ZERO ; les noms coupes
+   passent de 18 a 19, et ce dix-neuvieme est precisement celui qui
+   debordait, maintenant replie dans sa fiche.
+   VERIFIE LA OU LA REGLE PASSE AUSSI : le Material, dont la premiere colonne
+   porte la meme classe, ne bouge pas. Zero debordement et zero coupure avant
+   comme apres, le plus long nom restant « ATWS-Anlage (automatisches
+   Warnsystem) ». La borne de la colonne collee, posee plus haut, lui donne
+   une largeur qui ne vient pas de son contenu : anywhere n a donc rien a y
+   changer. */
+@media screen and (max-width:620px){
+ .tbl td.b{overflow-wrap:anywhere}
+}
+/* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
+
+
+
 
 
 
