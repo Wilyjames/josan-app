@@ -224,6 +224,15 @@ const T = {
   "Das Schließen eines Zeigers braucht seinen Grund.": ["Clore un Zeiger exige son motif.", "Closing a Zeiger requires its reason.", "Bir Zeiger'i kapatmak gerekçesini gerektirir.", "Zamknięcie Zeigera wymaga uzasadnienia.", "Închiderea unui Zeiger necesită motivul ei."],
   "Diese Version trägt das Dokument nicht.": ["Le document ne porte pas cette version.", "The document does not carry this version.", "Belge bu sürümü taşımıyor.", "Dokument nie nosi tej wersji.", "Documentul nu poartă această versiune."],
   "Dieses Dokument ist schon im Register: der Lauf legt es nicht zweimal an.": ["Ce document est déjà au registre : le passage ne l'inscrit pas deux fois.", "This document is already in the register: the run does not create it twice.", "Bu belge sicilde mevcut: çalışma onu iki kez oluşturmaz.", "Ten dokument jest już w rejestrze: przebieg nie zakłada go dwa razy.", "Acest document este deja în registru: rularea nu îl creează de două ori."],
+
+  // ---- modules/verlauf/aktionen.js — K1, 01.10.2026 : les six gestes du
+  //      registre des documents (banc k1676 : un code d'action est un libellé).
+  "Dokument ins Register aufgenommen": ["Document inscrit au registre", "Document taken into the register", "Belge sicile alındı", "Dokument wpisany do rejestru", "Document înscris în registru"],
+  "Registereintrag des Dokuments ergänzt": ["Fiche du document complétée au registre", "Document's register entry completed", "Belgenin sicil kaydı tamamlandı", "Wpis dokumentu w rejestrze uzupełniony", "Fișa documentului completată în registru"],
+  "Zeiger auf das Dokument gesetzt": ["Zeiger posé sur le document", "Zeiger set on the document", "Belgeye Zeiger kondu", "Zeiger ustawiony na dokumencie", "Zeiger pus pe document"],
+  "Zeiger auf das Dokument ergänzt": ["Zeiger du document complété", "Document's Zeiger completed", "Belgenin Zeiger'i tamamlandı", "Zeiger dokumentu uzupełniony", "Zeiger-ul documentului completat"],
+  "Vorgeschlagener Zeiger bestätigt": ["Zeiger proposé confirmé", "Proposed Zeiger confirmed", "Önerilen Zeiger onaylandı", "Proponowany Zeiger potwierdzony", "Zeiger propus confirmat"],
+  "Zeiger auf das Dokument geschlossen": ["Zeiger du document clos", "Document's Zeiger closed", "Belgenin Zeiger'i kapatıldı", "Zeiger dokumentu zamknięty", "Zeiger-ul documentului închis"],
 };
 
 module.exports = { T, LANGS };
