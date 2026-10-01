@@ -224,7 +224,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
               {ergebnis.zeilen.map((z, i) => (
                 <tr key={i} data-anker={`machbarkeit.zeile-${i}`}>
                   <td><b>{z.art === "funktion" ? z.label : tt(ZEILEN_TITEL[z.art])}</b>
-                    {z.art === "funktion" && <span className="fns"> × {z.anzahl}</span>}</td>
+                    {z.art === "funktion" && <span className="fns">{" " + tt("×") + " " + z.anzahl}</span>}</td>
                   <td><span className={"kf-chip " + CHIP[z.status]}>{tt(STAND_WORT[z.status])}</span>{" "}{tt(z.text)}
                     {Array.isArray(z.vorbehalt) && z.vorbehalt.length > 0 &&
                       <div className="fns">{tt("Nicht gelesen")}: {z.vorbehalt.map((q) => tt(QUELLEN[q] || q)).join(", ")}</div>}</td>
