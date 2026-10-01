@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -63,7 +63,11 @@ import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
   abrechnungsEintraege, abweichungVon, artVon, blickStand,
-  minutenZahl } from "./abrechnung.js";
+  minutenZahl,
+  // 01.10.2026 · décisions 40 et 41 : la porte du Nachtrag et la pièce par
+  // le dépôt existant — règles pures, prouvées sans magasin.
+  nachtragRolleFehler, NACHTRAG_OHNE_GRUND, NACHTRAG_MONAT_OFFEN,
+  belegNorm } from "./abrechnung.js";
 
 // ------------------------------------------------------------
 //  LES LECTEURS DES ANCIENNES CLÉS — LA LISTE NOMMÉE.
@@ -628,6 +632,8 @@ const _roh = {
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten });
     if (aFehler) throw new Error(aFehler);
+    // Décision 41 : la pièce est une RÉFÉRENCE au dépôt, ou rien.
+    const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     // Le motif du décompte EST le texte : la garde du mois clos le reçoit, et
@@ -661,7 +667,7 @@ const _roh = {
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
       kategorie: clean(kategorie), text: clean(text),
-      beleg: beleg || null, feld: "abrechnung",
+      beleg: belegRef, feld: "abrechnung",
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
@@ -683,7 +689,7 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: beleg ? (clean(beleg.name) || clean(beleg.id) || "Beleg") : null } });
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
     // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
     // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
     // passé — la trace ne dépend pas du réseau.
@@ -749,6 +755,108 @@ const _roh = {
       details: { kategorie: clean(ziel.kategorie) || null, version: ziel.version } });
     invalidiere();
     return genommen;
+  },
+
+  // ============================================================
+  //  ⑧ ter · `abrechnungNachtragen` — LE NACHTRAG APRÈS LA CLÔTURE.
+  //  01.10.2026 · DÉCISION 40 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md).
+  //
+  //  « Une erreur découverte le 3 du mois suivant doit pouvoir se corriger,
+  //  sinon elle se corrige hors de l'app, sur un tableur, et la trace est
+  //  perdue. » La porte du décompte reste fermée sur un mois clos — elle
+  //  n'est PAS assouplie (rapport E4, point 7) ; celle-ci est une SECONDE
+  //  porte, nommée, avec quatre verrous :
+  //   · LE PROFIL — la Geschäftsführung seule (`NACHTRAG_ROLLEN`). La garde
+  //     de domaine `zeitbefund` laisse entrer six profils : ce contrôle la
+  //     RESSERRE, il ne l'élargit pas.
+  //   · LE MOTIF — deux, et aucun ne remplace l'autre : le fait du terrain
+  //     (`text` + `kategorie`, les mêmes que le décompte) et le POURQUOI
+  //     d'après la clôture (`grund`). Sans l'un ou l'autre, refus nommé.
+  //   · LE MOIS — clos, et seulement clos : sur un mois ouvert le Nachtrag
+  //     n'a pas lieu d'être, et la porte NOMME la sortie (la normale).
+  //   · LE MOIS NE SE ROUVRE PAS — rien n'est écrit dans
+  //     `state:monatsabschluss`. Le mois reste `geschlossen`, sa photo reste
+  //     celle du jour de la clôture, et l'export dit l'écart à la photo
+  //     (`MonatAbweichung`) ET la colonne `Nachtrag` (lohn/logic.js).
+  //
+  //  SA PROPRE MARQUE : l'entrée porte `nachtrag: { grund, von, ts, monat }`,
+  //  le Verlauf un code à lui (`zeitbefund_nachtrag`), la cloche un titre à
+  //  elle. Le CHEMIN DE RETOUR est un second Nachtrag : le dernier décompte
+  //  en vigueur commande (append-only, garde n°158), et le premier reste lu.
+  // ============================================================
+  async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
+    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
+    akteur, rolle } = {}) {
+    const rFehler = nachtragRolleFehler(rolle);
+    if (rFehler) throw new Error(rFehler);
+    const aFehler = abrechnungFehler({ kategorie, text, minuten });
+    if (aFehler) throw new Error(aFehler);
+    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);
+    const belegRef = belegNorm(beleg);
+    const id = zeitbefundId({ sid, tag, person });
+    if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
+    // La garde du §5.2 parle d'abord, avec le motif du NACHTRAG : c'est lui
+    // qui explique l'acte tardif. Puis la question propre à cette porte.
+    const kontext = await abschlussKontext({ tag, rolle, grund });
+    await abschlussWachePruefen(kontext);
+    if (!kontext || !kontext.nachMonatsabschluss) throw new Error(NACHTRAG_MONAT_OFFEN);
+
+    const abr = minutenZahl(minuten);
+    const vor = minutenZahl(vorschlagMinuten);
+    const satz = (typeof satzCentProStunde === "number"
+      && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
+      ? satzCentProStunde : null;
+    const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
+      satzCentProStunde: satz });
+    // QUI AGIT A UN NOM : la personne de la session d'abord, le nom passé
+    // ensuite — jamais un libellé de profil (n°159, `akteurPerson`).
+    const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || null;
+    const S = await sGet(ZEITBEFUND_KEY, {});
+    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : [];
+    const version = abrechnungsEintraege(vorhanden).length + 1;
+    const ts = jetztIso();
+    const monat = monatVon(tag);
+    const eintrag = { id: rid(), art: ABRECHNUNG_ART,
+      kategorie: clean(kategorie), text: clean(text),
+      beleg: belegRef, feld: "abrechnung",
+      minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
+      abweichungMinuten: abw ? abw.minuten : null,
+      abweichungCent: abw ? abw.euroCent : null,
+      version, akteur: wer, rolle: clean(rolle) || null,
+      ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
+      nachtrag: { grund: clean(grund), von: wer, ts, monat } };
+    await zusatzSchreiben(id, (alt) => {
+      const z = leeresZusatz(alt, { sid, tag, person, ort });
+      z.korrekturen = [...z.korrekturen, eintrag];
+      return z;
+    });
+    await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nachtrag",
+      akteur: wer, rolle: rolle || null,
+      vorher: vor == null ? null : String(vor), nachher: String(abr),
+      grund: clean(grund),
+      ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
+        name: clean(person && person.name) || null, abrechnungId: eintrag.id, monat },
+      details: { nachtrag: true, monat, text: clean(text), kategorie: clean(kategorie),
+        label: korrekturKategorieLabel(kategorie), version,
+        abweichungMinuten: eintrag.abweichungMinuten,
+        abweichungCent: eintrag.abweichungCent,
+        vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
+    // La cloche vers les trois regards — un Nachtrag change un mois que le
+    // Steuerberater a peut-être déjà reçu : personne ne doit l'apprendre par
+    // le fichier. Best-effort (Doctrine B) : la trace est déjà passée.
+    for (const an of BLICK_ZIELE) {
+      try {
+        await notificationsRepository.sende({
+          an, typ: "zeitbefund_nachtrag", prioritaet: "wichtig",
+          id: `zeitbefund-nachtrag:${eintrag.id}:${an}`,
+          titel: tt("Nachtrag nach Monatsabschluss — bitte ansehen"),
+          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+        });
+      } catch (e) { console.warn("[zeitbefund] cloche nachtrag", e); }
+    }
+    invalidiere();
+    return eintrag;
   },
 
   // ============================================================
@@ -966,8 +1074,10 @@ export const ABWESENHEIT_OHNE_ART =
 export const KORREKTUR_UNBEKANNT = "Diese Korrektur gibt es nicht";
 export const ABRECHNUNG_UNBEKANNT =
   "Diese Abrechnung gibt es nicht oder sie ist bereits zurückgenommen";
+// 01.10.2026 · décision 40 : le refus NOMME désormais sa sortie — la porte du
+// Nachtrag existe, et un refus qui la tairait enverrait l'erreur sur un tableur.
 export const ABRECHNUNG_NACH_ABSCHLUSS =
-  "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nicht mehr";
+  "Der Monat ist abgeschlossen — abgerechnete Stunden ändern sich danach nur noch per Nachtrag der Geschäftsführung";
 export const RUECKNAHME_OHNE_GRUND = "Eine Rücknahme braucht einen Grund";
 export const ANTRAG_UNBEKANNT = "Diesen Abwesenheits-Eintrag des Büros gibt es nicht";
 

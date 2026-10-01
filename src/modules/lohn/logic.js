@@ -229,6 +229,14 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     // côté d'un `netMin` réel : mesuré le 19.08, « 07:00-15:00 · 4:00 » sur la
     // MÊME ligne du Mitarbeiter-Verlauf. `lohnVoll` les rend déjà (n°195).
     von: base.von, bis: base.bis,
+    // 01.10.2026 · DÉCISION 40 — LE NACHTRAG SE VOIT JUSQU'À L'EXPORT. Vrai
+    // quand les minutes payées sont celles d'un décompte posé par la porte du
+    // Nachtrag (après la clôture). La marque vient du Zeitbefund
+    // (`abrechnung.nachtrag`) et ne compte que si ce décompte a bien commandé
+    // la ligne (`istEinsatz(...).abrechnung`) : une Schicht qui ne paie pas
+    // n'a rien rattrapé.
+    nachtrag: !!(base.ist && istRec && istRec.abrechnung && istRec.abrechnung.nachtrag
+      && istEinsatz(e, istRec).abrechnung),
   };
 }
 
@@ -294,6 +302,10 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // dans `brutto` : le Verpflegungsmehraufwand est exonéré d'impôt et de
       // charges, il ne monte pas le brut, il s'ajoute à l'Auszahlung.
       vmaTage: 0, vmaExakt: 0, vma: 0, vmaLohnart: null,
+      // Décision 40 : combien de journées de cette ligne sont payées par un
+      // Nachtrag posé après la clôture. 0 = aucune — l'export n'ouvre alors
+      // pas sa colonne (`NACHTRAG_SPALTE`).
+      nachtraege: 0,
     };
   };
   for (const e of einsaetze) {
@@ -322,6 +334,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     if (!L.rate) A.ohneSatz += 1;
     if (L.ausfallBezahlt) A.ausfallMin += L.netMin;
     if (L.ist) A.istCount += 1;
+    if (L.nachtrag) A.nachtraege += 1;
     for (const z of L.zuschlaege.list || []) {
       // n°292 : le numéro de Lohnart voyage AVEC l'euro qu'il désigne — il est
       // écrit dans la règle, agrégé ici, et les portes d'export le LISENT.
@@ -1047,6 +1060,57 @@ const csvText = (x) => csvFormelSicher(
 // (décision 1), apportée par l'appelant — la porte ne lit aucun magasin. Sans
 // elle, ce fichier est celui d'avant, ligne pour ligne et octet pour octet.
 export function csvMonat(res, sd, abschluss, { istFrei = null } = {}) {
+  return csvMonatKern(res, sd, abschluss, { istFrei, gesamt: false, abgerechnet: null });
+}
+
+// ============================================================
+//  01.10.2026 · DÉCISION 40 — LA COLONNE DU NACHTRAG.
+//
+//  « Il porte le nom de Nachtrag, il se voit dans l'export, et il ne rouvre
+//  pas le mois. » La colonne dit, par ligne, combien de journées sont payées
+//  par un Nachtrag posé après la clôture (`A.nachtraege`, compté par
+//  l'agrégat depuis la marque du Zeitbefund). Même forme que les colonnes du
+//  VMA : elle n'existe QUE quand un Nachtrag existe dans le fichier, donc
+//  l'en-tête de tous les mois ordinaires reste celui d'hier, à l'octet près,
+//  et un lecteur positionnel ne voit rien bouger. Placée avant les cinq
+//  colonnes du n°231, qui restent les dernières.
+// ============================================================
+export const NACHTRAG_SPALTE = "Nachtrag";
+const nachtragAn = (rows) => (rows || []).some((A) => A && +A.nachtraege > 0);
+const nachtragZahl = (A) => String(+(A && A.nachtraege) || 0);
+
+// ============================================================
+//  01.10.2026 · DÉCISION 42 — LE TROISIÈME FICHIER, QUI PORTE LES DEUX.
+//
+//  « Ils ne fusionnent pas, et un troisième fichier porte les deux. » Le
+//  CSV du mois (`csvMonat`, porte `monat`) porte les retenues, l'arrondi et
+//  le versé, sans la case « Abgerechnet » ; le fichier LOHN-GRUNDLAGE
+//  (App.jsx, porte `grundlage`) porte cette case, qui LIBÈRE le salaire,
+//  sans les retenues. Les deux restent tels quels. Celui-ci est le même
+//  fichier que `csvMonat` — mêmes lignes, même Freigabe, même Summe, même
+//  vermerk — plus la colonne `Abgerechnet` lue dans `state:lohnabschluss`
+//  du mois, la MÊME table que la case de l'écran LOHN-GRUNDLAGE.
+//
+//  `abgerechnet` : la carte `{ [maId|nom]: iso|null }` du mois, ou `null`
+//  quand elle n'a pas été lue. `null` n'est pas `{}` : chaque ligne écrit
+//  alors « unbekannt », jamais « nein » — un « nein » muet retiendrait un
+//  salaire que personne n'a regardé.
+// ============================================================
+export const ABGERECHNET_SPALTE = "Abgerechnet";
+export function csvLohnGesamt(res, sd, abschluss, { istFrei = null, abgerechnet = null } = {}) {
+  return csvMonatKern(res, sd, abschluss, { istFrei, gesamt: true, abgerechnet });
+}
+
+/** La case « Abgerechnet » d'une ligne : « ja », « nein » ou « unbekannt ».
+ *  La clé est celle de l'écran LOHN-GRUNDLAGE : l'identifiant du
+ *  Mitarbeiter, ou son nom quand la fiche n'en a pas. */
+export function abgerechnetWort(abgerechnet, A) {
+  if (abgerechnet == null || typeof abgerechnet !== "object") return "unbekannt";
+  const schl = [A && A.maId, A && A.name, A && namensSchluessel(A.name)].filter(Boolean);
+  return schl.some((k) => !!abgerechnet[k]) ? "ja" : "nein";
+}
+
+function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abgerechnet = null } = {}) {
   // « Le retour chariot et la formule passent dans le fichier comptable »
   // (02.09.2026, agents) : mêmes bords que le DATEV — le retour chariot
   // neutralisé, et un champ qui commence par « = » désamorcé.
@@ -1096,17 +1160,33 @@ export function csvMonat(res, sd, abschluss, { istFrei = null } = {}) {
   // ------------------------------------------------------------
   const vmaAn = auswahl.rows.some((A) => A && A.vma);
   const vmaF = (x) => (vmaAn ? [String(+(x && x.vmaTage) || 0), rund2((x && x.vma) || 0).toFixed(2)] : []);
+  // Décision 40 : la colonne du Nachtrag, seulement quand il en existe un
+  // dans le fichier ; la Summe porte le total des journées rattrapées.
+  const ntAn = nachtragAn(auswahl.rows);
+  const ntF = (x) => (ntAn ? [nachtragZahl(x)] : []);
+  const ntSumme = { nachtraege: auswahl.rows.reduce((s, A) => s + (+(A && A.nachtraege) || 0), 0) };
+  // Décision 42 : la case qui libère le salaire, dans le seul fichier
+  // `gesamt` ; la Summe dit « x/n » — combien de lignes sont libérées.
+  const abF = (A) => (gesamt ? [abgerechnetWort(abgerechnet, A)] : []);
+  const abSumme = () => {
+    if (!gesamt) return [];
+    if (abgerechnet == null || typeof abgerechnet !== "object") return ["unbekannt"];
+    const ja = auswahl.rows.filter((A) => abgerechnetWort(abgerechnet, A) === "ja").length;
+    return [`${ja}/${auswahl.rows.length}`];
+  };
   let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abzuege;Auszahlung;Rundung;"
     + (vmaAn ? VMA_SPALTEN + ";" : "")
+    + (ntAn ? NACHTRAG_SPALTE + ";" : "")
+    + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), rund2(A.brutto).toFixed(2),
-      abz(A), aus(A), rdg(A), ...vmaF(A), vm].join(";") + fg + "\n";
+      abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
     rund2(S.zuschlagSum).toFixed(2), kat(S), rund2(S.brutto).toFixed(2),
-    abz(S), aus(S), rdg(S), ...vmaF(S), vm].join(";") + fg + "\n";
+    abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
   return out;
 }
 
@@ -1490,11 +1570,17 @@ export function csvDatev(res, sd, abschluss, { istFrei = null } = {}) {
   // l'en-tête reste celui d'avant, à l'octet près.
   const auswahl = freigabeAuswahl(res, istFrei);
   const fg = auswahl.gefiltert ? ";" + freigabeFelder(auswahl) : "";
+  // Décision 40 : le Nachtrag se voit aussi au fichier du Lohnbüro — chaque
+  // ligne de l'homme porte le nombre de ses journées rattrapées, et la
+  // colonne n'existe que si le fichier en porte une (en-tête d'hier sinon).
+  const ntAn = nachtragAn(auswahl.rows);
+  const ntJe = new Map(auswahl.rows.map((A) => [A.name, nachtragZahl(A)]));
   let out = "Personalnummer;Name;Steuerklasse;Monat;Lohnart;Bezeichnung;Stunden;Betrag;"
+    + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (auswahl.gefiltert ? ";" + FREIGABE_SPALTEN : "") + "\n";
   for (const z of datevZeilen(res, sd, { istFrei })) {
     out += [esc(z.personalnr), esc(z.name), z.steuerklasse || "", z.monat, z.lohnart, esc(z.bezeichnung),
-      z.stunden.toFixed(2), z.betrag.toFixed(2), vm].join(";") + fg + "\n";
+      z.stunden.toFixed(2), z.betrag.toFixed(2), ...(ntAn ? [ntJe.get(z.name) || "0"] : []), vm].join(";") + fg + "\n";
   }
   return out;
 }

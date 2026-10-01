@@ -111,6 +111,108 @@ export const ABRECHNUNG_OHNE_MINUTEN =
 export const ABRECHNUNG_MINUTEN_UNGUELTIG =
   "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein";
 
+// ------------------------------------------------------------
+//  ② bis · 01.10.2026 · DÉCISION 40 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md)
+//  LE NACHTRAG — LA PORTE DE RATTRAPAGE APRÈS LA CLÔTURE DU MOIS.
+//
+//  « Une porte de rattrapage nommée, réservée à la Geschäftsführung, avec
+//  motif obligatoire et sa propre marque au Verlauf. […] il porte le nom de
+//  Nachtrag, il se voit dans l'export, et il ne rouvre pas le mois. »
+//
+//  CE N'EST PAS UN ASSOUPLISSEMENT DU VERROU (rapport E4, point 7). La porte
+//  du décompte continue de refuser un mois clos, à tout profil, GF compris :
+//  le Nachtrag est une SECONDE porte, avec son nom, son profil unique, son
+//  motif à elle (POURQUOI après la clôture, en plus du fait du terrain) et sa
+//  marque `nachtrag` sur l'entrée. Le mois reste `geschlossen` : sa photo ne
+//  bouge pas, et c'est l'écart à la photo (`MonatAbweichung`, n°231/n°240)
+//  qui dit au Steuerberater de combien le Nachtrag a changé le mois.
+//
+//  RETOUR EN ARRIÈRE (le prix écrit dans la décision) : « la porte se
+//  referme d'une ligne de matrice » — c'est CETTE ligne. Vider la liste
+//  ferme la porte ; aucun autre fichier ne décide qui rattrape.
+// ------------------------------------------------------------
+export const NACHTRAG_ROLLEN = Object.freeze(["chefin"]);
+
+export const NACHTRAG_FALSCHE_ROLLE =
+  "Ein Nachtrag nach dem Monatsabschluss ist der Geschäftsführung vorbehalten";
+export const NACHTRAG_OHNE_GRUND =
+  "Ein Nachtrag braucht einen Grund — warum wird nach dem Monatsabschluss korrigiert?";
+export const NACHTRAG_MONAT_OFFEN =
+  "Der Monat ist noch offen — hier gilt die normale Abrechnung, kein Nachtrag";
+
+/** Ce qui empêche ce profil de poser un Nachtrag — "" quand il le peut. */
+export function nachtragRolleFehler(rolle) {
+  return NACHTRAG_ROLLEN.includes(clean(rolle).toLowerCase())
+    ? "" : NACHTRAG_FALSCHE_ROLLE;
+}
+
+/** Vrai pour une entrée de décompte posée par la porte du Nachtrag. */
+export const istNachtrag = (k) => !!(k && k.nachtrag && typeof k.nachtrag === "object");
+
+// ------------------------------------------------------------
+//  ② ter · 01.10.2026 · DÉCISION 41 — LA PIÈCE PAR LE DÉPÔT EXISTANT.
+//
+//  « Par le dépôt de documents existant, et facultative. La porte accepte
+//  déjà un `beleg` ; l'écran reçoit le sélecteur du dépôt, et jamais un
+//  second magasin de fichiers. »
+//
+//  La pièce est donc une RÉFÉRENCE à une fiche de `state:dokumente`
+//  (`lib/dokument/ablage.js`), jamais des octets : un `beleg` qui porterait
+//  un data-URL ou un fichier ouvrirait exactement le second magasin que la
+//  décision interdit. `belegNorm` le refuse en le nommant ; un `beleg` absent
+//  reste `null`, sans refus (facultative).
+// ------------------------------------------------------------
+export const BELEG_QUELLE = "dokumente";
+export const BELEG_NUR_AUS_ABLAGE =
+  "Ein Beleg kommt aus der Dokumentenablage — eine Datei wird dort abgelegt, nicht hier";
+
+/** La pièce telle que la porte la range : `{ id, name, quelle }` ou `null`.
+ *  Lève `BELEG_NUR_AUS_ABLAGE` pour tout autre chose qu'une référence. */
+export function belegNorm(beleg) {
+  if (beleg == null || beleg === "") return null;
+  if (typeof beleg !== "object" || Array.isArray(beleg)) throw new Error(BELEG_NUR_AUS_ABLAGE);
+  const id = clean(beleg.id);
+  const traegtDaten = ["daten", "dataUrl", "data", "datei", "blob", "inhalt"]
+    .some((f) => beleg[f] != null);
+  if (!id || traegtDaten) throw new Error(BELEG_NUR_AUS_ABLAGE);
+  return { id, name: clean(beleg.name) || null, quelle: BELEG_QUELLE };
+}
+
+/** Le nom lisible d'une fiche du dépôt — jamais l'identifiant seul quand la
+ *  fiche dit mieux : le dernier tirage, la pièce de retour, puis le modèle
+ *  et l'AKTE. L'identifiant ne sort qu'en dernier recours, et il le dit. */
+export function belegName(d) {
+  if (!d) return "";
+  const a = d.ausgabe && clean(d.ausgabe.name);
+  if (a) return a;
+  const r = d.rueckgabe && clean(d.rueckgabe.name);
+  if (r) return r;
+  const teile = [clean(d.vorlage), clean(d.akte), d.version > 1 ? `v${d.version}` : ""].filter(Boolean);
+  return teile.length ? teile.join(" · ") : `Dokument ${clean(d.id)}`;
+}
+
+/** LES CHOIX DU SÉLECTEUR : une fiche par chaîne (sa version la plus
+ *  récente), celles du chantier de la journée d'abord. `null` entre, `null`
+ *  sort — un dépôt non lu n'est pas un dépôt vide, et l'écran écrit alors
+ *  « nicht gelesen » au lieu de « keine Dokumente ». */
+export function belegOptionen(dokumente, { baustelle = "" } = {}) {
+  if (dokumente == null) return null;
+  if (!Array.isArray(dokumente)) return null;
+  const jeKette = new Map();
+  for (const d of dokumente) {
+    if (!d || !clean(d.id)) continue;
+    const w = clean(d.wurzel) || clean(d.id);
+    const alt = jeKette.get(w);
+    if (!alt || (Number(d.version) || 1) > (Number(alt.version) || 1)) jeKette.set(w, d);
+  }
+  const b = clean(baustelle);
+  return [...jeKette.values()]
+    .map((d) => ({ id: clean(d.id), name: belegName(d),
+      eigeneBaustelle: !!(b && clean(d.baustelle) === b) }))
+    .sort((x, y) => (x.eigeneBaustelle === y.eigeneBaustelle
+      ? x.name.localeCompare(y.name, "de") : (x.eigeneBaustelle ? -1 : 1)));
+}
+
 /** Ce qui empêche ce profil de décompter — "" quand il le peut. */
 export function abrechnungRolleFehler(rolle) {
   return ABRECHNUNG_ROLLEN.includes(clean(rolle).toLowerCase())
@@ -283,6 +385,13 @@ export function abrechnungVon(zb) {
     satzCentProStunde: (typeof e.satzCentProStunde === "number"
       && Number.isFinite(e.satzCentProStunde)) ? e.satzCentProStunde : null,
     gesehenVon: e.gesehenVon && typeof e.gesehenVon === "object" ? e.gesehenVon : null,
+    // Décision 40 : la marque du Nachtrag voyage avec le décompte, jusqu'à la
+    // paie (`lib/lohn.js#istEinsatz` → agrégat → exports). `null` = décompte
+    // ordinaire, posé quand le mois était ouvert.
+    nachtrag: istNachtrag(e)
+      ? { grund: clean(e.nachtrag.grund) || null, von: clean(e.nachtrag.von) || null,
+        ts: clean(e.nachtrag.ts) || null, monat: clean(e.nachtrag.monat) || null }
+      : null,
   };
 }
 
