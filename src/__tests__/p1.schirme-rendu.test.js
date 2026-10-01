@@ -258,6 +258,13 @@ describe("RENDU · les etats de l Import-Vorschau : null n est pas []", () => {
     expect(ancren(h)).toContain("import-vorschau.leer");
     expect(ancren(h)).not.toContain("import-vorschau.ungelesen");
     expect(h).toContain("die gewählten Wochen enthalten keine einzige Zelle");
+    // 01.10.2026 · clause 310 : un classeur LU et VIDE ne se confirme pas.
+    // `darfBestaetigen([], {})` vaut `true` ; la porte restait ouverte sur
+    // « nichts zu importieren ». Le bouton est fermé et dit pourquoi.
+    const knopf = h.match(/<button[^>]*data-anker="import-vorschau\.fuss\.bestaetigen"[^>]*>/);
+    expect(knopf, "le bouton de confirmation est rendu").toBeTruthy();
+    expect(knopf[0]).toContain(" disabled");
+    expect(knopf[0]).toContain("Die Datei enthält keine Woche");
   });
 
   it("LECTURE ECHOUEE — le motif de l appelant, et AUCUNE des trois autres phrases", () => {
