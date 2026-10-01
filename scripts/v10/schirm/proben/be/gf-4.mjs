@@ -766,7 +766,9 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const austritt = [...document.querySelectorAll(".mahead-r button.iconbtn")].pop() || null;
       const tabs = [...document.querySelectorAll("nav.tabbar button")];
-      const chat = tabs[2] || null;
+      // 01.10.2026 (clause 310) : par l ANCRE, le rang 2 est « Stunden »
+      // depuis que « Heute » est entre en tete (30.09).
+      const chat = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
       const band = app.querySelector(".ma-nurlesen");
       const lang = app.querySelector("select.ma-lang");
       return {

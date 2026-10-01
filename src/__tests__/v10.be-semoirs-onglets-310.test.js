@@ -76,6 +76,57 @@ describe("③ le tabbar du Mitarbeiter : la recette suit la barre de l app", () 
   });
 });
 
+describe("③ bis : mitarbeiter-3 ouvre ses onglets par l ancre, jamais par un rang", () => {
+  it("tabOeffnen vise data-anker=ma-tab-<id>, et chaque appel passe un id connu de la barre", () => {
+    const src = lies(...LOTS, "mitarbeiter-3.mjs");
+    expect(src).toContain('nav.tabbar button[data-anker="ma-tab-${id}"]');
+    const appels = [...src.matchAll(/await tabOeffnen\(page, ([^),]+)/g)].map((m) => m[1].trim());
+    expect(appels.length).toBeGreaterThanOrEqual(8);
+    for (const a of appels) {
+      expect(a).toMatch(/^"[a-z]+"$/);
+      expect(MA_TAB_IDS).toContain(JSON.parse(a));
+    }
+  });
+});
+
+describe("PLAN-42 : trois defauts de recette du lot master (fiches 24, 27, 40)", () => {
+  it("fiche 24 : les deux cotes du compte « werksreset » filtrent le domaine system", () => {
+    const m1 = lies(...LOTS, "master-1.mjs");
+    expect(m1).toMatch(/codeZaehlen\(page, "werksreset", [^;]*\{ bereich: WERKSRESET_BEREICH \}\)/);
+    expect(m1).toContain('logZaehlen(keysA, "werksreset", { bereich: WERKSRESET_BEREICH })');
+    expect(m1).not.toMatch(/logZaehlen\(keysA, "werksreset"\)/);
+    // l app ecrit bien l acte sous « system » et la cloche sous son type
+    const global = lies("src", "modules", "demo", "global.js");
+    expect(global).toMatch(/domaene: "system", aktion: "werksreset"/);
+    expect(global).toMatch(/typ: "werksreset"/);
+  });
+
+  it("fiche 27 : la barre d outils se lit APRES la carte, et elle est attendue", () => {
+    const m2 = lies(...LOTS, "master-2.mjs");
+    for (const anker of ['"master-backup-rueckgaengig": async', '"master-backup-mois-reouvert": async']) {
+      const i = m2.indexOf(anker);
+      expect(i).toBeGreaterThan(0);
+      const corps = m2.slice(i, i + 4000);
+      const karte = corps.indexOf("await sicherungKarteLesen(page)");
+      const barre = corps.indexOf("await werkzeugeLesen(page, SEK.sicherung)");
+      expect(karte).toBeGreaterThan(0);
+      expect(barre).toBeGreaterThan(karte);
+      expect(corps).toMatch(/for \(let i = 0; i < 40 && werkzeuge/);
+    }
+  });
+
+  it("fiche 40 : une ligne de semaine « 05.10-11.10.26 » est reconnue, un libelle non", () => {
+    const m3 = lies(...LOTS, "master-3.mjs");
+    const def = m3.match(/const istWoche = \(z\) => (\/.*\/)\.test/);
+    expect(def).toBeTruthy();
+    const re = new RegExp(def[1].slice(1, -1));
+    expect(re.test("05.10-11.10.26")).toBe(true);
+    expect(re.test("2026-10-05")).toBe(true);
+    expect(re.test("AU-Bescheinigungen")).toBe(false);
+    expect(m3).not.toMatch(/filter\(\(z\) => \/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\/\.test\(z\.was\)\)/);
+  });
+});
+
 describe("① le cockpit Unterkunft : les onglets se visent par leur pictogramme", () => {
   const leiste = UK.slice(UK.indexOf('className="seg2 wide no-print"'), UK.indexOf("</div>", UK.indexOf('className="seg2 wide no-print"')));
   // `…}>🧭 {tt("Entscheidung")}` : le pictogramme suit la fin de l `onClick`.
