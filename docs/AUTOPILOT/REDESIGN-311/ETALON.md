@@ -48,6 +48,19 @@ Chacune a été mesurée sur un écran réel le 01.10. Elles ne sont pas des avi
 9. **Le seuil absolu dans une mesure.** Chercher « une boîte de moins de 110 px » cache le défaut dès que la boîte en fait 137. Le critère juste est un **rapport** : moins de 60 % de sa rangée et plus de six lignes.
 10. **Le libellé de menu raccourci par la machine.** Un nom de vue ne se coupe pas et ne reçoit pas d'ellipse (clause 270 ③). Quand la place manque, c'est le **nombre d'entrées** qui cède, jamais le mot : mesuré, la barre est passée de cinq à trois cases, et aucun cran de la charte n'aurait suffi (il aurait fallu 9,4 px pour un plus petit cran à 11).
 
+### La onzième, et c'est la plus facile à commettre
+
+**Mesurer à l'œil sur une capture mise à l'échelle.** Une capture d'un téléphone de 375 px revient souvent en 469 px de large : tout y paraît 25 % plus grand, et un rembourrage serré ressemble à un mot tronqué.
+
+Deux fenêtres l'ont payé le 01.10, dans les deux sens :
+
+1. Un « libellé comprimé à 83 px pour 110 demandés », vu sur une capture. Mesuré ensuite par deux méthodes indépendantes (copie hors flux en `width:max-content`, puis somme des boîtes internes), le bouton rendait **83,5 px pour 83,5 px naturels** : aucune compression, la règle le protégeait déjà par un `white-space:nowrap`. La correction a été retirée avant d'être écrite. **Pas de défaut mesuré, pas de règle** : une correction sans cause est la faute n° 8 à l'envers.
+2. L'inverse le même jour : une capture donnait l'impression d'un texte coupé à droite sur l'Audit-Probe. Mesuré, `scrollWidth` égalait `clientWidth` et rien ne débordait. L'impression venait de l'échelle de l'image.
+
+**La règle :** une capture sert à MONTRER, jamais à mesurer. Tout chiffre vient du DOM, et de préférence par deux chemins indépendants qui doivent tomber d'accord.
+
+Et le corollaire, vérifié lui aussi : une sonde qui groupe des éléments par **ordonnée exacte** déclare « seul sur sa ligne » un élément qui ne l'est pas. Grouper par **chevauchement vertical**.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
