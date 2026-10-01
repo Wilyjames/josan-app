@@ -461,6 +461,18 @@ export const AKTION_LABEL = {
   kasten_angelegt: "Kasten angelegt",
   kasten_dupliziert: "Kasten dupliziert",
   katalog_preis: "Katalogpreis geändert",
+  // 01.10.2026 · S3 — LES HUIT GESTES D'UNE HANDLUNGSKETTE (`lib/ketten/`).
+  // Le OUI a sa propre ligne, séparée de l'exécution : c'est elle qu'on relit
+  // six mois plus tard pour savoir qui a autorisé quoi, et la confondre avec
+  // le résultat ferait croire que celui qui a exécuté est celui qui a décidé.
+  kette_abgebrochen: "Handlungskette abgebrochen",
+  kette_eroeffnet: "Handlungskette eröffnet",
+  kette_kontext_geaendert: "Handlungskette: Ersatz geändert",
+  kette_schritt_blockiert: "Ketten-Schritt blockiert",
+  kette_schritt_erledigt: "Ketten-Schritt erledigt",
+  kette_schritt_fehlgeschlagen: "Ketten-Schritt fehlgeschlagen",
+  kette_schritt_freigegeben: "Ketten-Schritt freigegeben",
+  kette_schritt_zurueckgezogen: "Ketten-Schritt zurückgezogen",
   kfz_kosten_erfasst: "Fahrzeugkosten erfasst",
   kfz_kosten_geaendert: "Fahrzeugkosten geändert",
   kfz_kosten_geloescht: "Fahrzeugkosten gelöscht",

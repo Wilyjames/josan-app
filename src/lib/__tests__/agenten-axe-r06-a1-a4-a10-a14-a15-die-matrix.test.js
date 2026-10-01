@@ -248,6 +248,16 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // les trois profils les voient. L AKTE est l hote parce qu elle seule
       // porte deja la periode du chantier, ses Kaesten et ses documents.
       nichtkonformitaet: ["postfach", "plan"],
+      // 01.10.2026, S3 — tenir le DOSSIER d'une Handlungskette (concept
+      // « entreprise vivante » v1, §10 ; concept concret v1, §6). Le domaine ne
+      // donne aucun droit sur les EFFETS : chaque etape passe par la porte de
+      // SON domaine, qui juge le droit comme elle l a toujours fait. Deux
+      // ecrans ouvrent la chaine « Ersatz vorbereiten » : le Wochenplan (vue
+      // « plan »), ou la Schicht se lit, et l ecran des Abwesenheiten (vue
+      // « abwesenheiten »), ou l absence est deposee. Les quatre profils du
+      // standard voient l un ou l autre, et la clause ci-dessous le verifie
+      // d elle-meme.
+      kette: ["plan", "abwesenheiten"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -491,7 +501,14 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // faute d un ordre propre a R13 ; qui a le droit de SAISIR est une
     // question posee a Wilfrid, et la Geschaeftsfuehrung peut de toute facon
     // y ajouter un profil comme a tout autre domaine.
-    expect(BEREICHE.length).toBe(43);
+    // 01.10.2026, S3 : quarante-quatre, + `kette` (les Handlungsketten du §10
+    // du concept « entreprise vivante » v1). Le chiffre monte, et AUCUN droit
+    // ne s elargit : le domaine garde le DOSSIER d une chaine, et chaque effet
+    // reste garde par le domaine de sa propre porte (plan, meldungen, dateien,
+    // dokument-senden). Son standard est EXACTEMENT celui de `plan`, plus le
+    // Teamleiter qui porte deja `entscheidung`.
+    expect(BEREICHE.length).toBe(44);
+    expect(BEREICHE).toContain("kette");
     expect(BEREICHE).toContain("nichtkonformitaet");
     expect(BEREICHE).toContain("qm_freigabe");
     expect(BEREICHE).toContain("akte");
@@ -567,9 +584,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 30.09.2026 : quarante et un depuis `dokument-senden` (Wortlaut 251).
     // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
     // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(43);
-    // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 43).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 01.10.2026, S3 : quarante-quatre depuis `kette` (les Handlungsketten).
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(44);
+    // Les deux qui ecrivent PARTOUT sont donc a 44, et ce sont toujours les memes deux.
+    expect(audit.filter((a) => a.schreibt === 44).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -598,8 +616,16 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // Geschaeftsfuehrung et l Administrator, comme `qm_freigabe` et faute d un
     // ordre propre a R13 ; la proportion tient toujours (27 < 43 x 2/3 =
     // 28,67). La borne absolue suit le don, la proportion reste la garde.
+    // 01.10.2026, S3 (§10 du concept « entreprise vivante ») : le Teamleiter
+    // passe de vingt-sept a vingt-huit. `kette` lui est donne avec
+    // l Einsatzleitung, la Geschaeftsfuehrung et l Administrator — le standard
+    // de `plan` plus lui, parce qu il porte deja la mise en oeuvre des
+    // decisions (`entscheidung`). Le domaine ne donne AUCUN droit sur les
+    // effets : il garde le dossier, et chaque etape passe par la porte de son
+    // propre domaine. La proportion tient (28 < 44 x 2/3 = 29,33) ; la borne
+    // absolue suit le don, la proportion reste la garde.
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
-    expect(dritter).toBeLessThan(28);
+    expect(dritter).toBeLessThan(29);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")
