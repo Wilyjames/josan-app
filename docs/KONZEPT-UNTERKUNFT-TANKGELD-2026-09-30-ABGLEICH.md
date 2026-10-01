@@ -105,7 +105,7 @@ Rapprochement des noms, pour ne pas créer un second vocabulaire :
 | Cas | Classement | Point d'intégration | Dans ce passage |
 |---|---|---|---|
 | Mission sur plusieurs semaines | à compléter | tageInFolge sur toutes les semaines chargées | V1 : le bloc de jours suit les semaines chargées ; le cumul Tank reste par semaine ISO |
-| Plusieurs Baustellen proches, même séjour | ajout nécessaire | Zuordnung par Baustelle | ouvert |
+| Plusieurs Baustellen proches, même séjour | ajout nécessaire | `verbund.js` (`verbundeBilden`, `verbundSignal`, `verbundTank`) ; Zuordnung reste par Baustelle | **FAIT le 01.10 (§13)** : les deux seuils se jugent sur le séjour entier et non sur un bout. Les dossiers ne sont PAS fusionnés : une décision et une Zuordnung appartiennent à une Baustelle, et choisir laquelle porterait le logement est une question de conception |
 | Départ depuis une Unterkunft actuelle | déjà couvert côté FG | startpunktVon ; logic.js `bettFuerBaustelle` | **FAIT le 01.10 (§11)** : les trois écrans de la clause 269 mesurent la route depuis le logement où l'homme dort, et un lit rattaché à un autre chantier n'éteint plus la question |
 | Jours sans travail entre deux interventions | déjà couvert | tageInFolge coupe les blocs | réutilisé |
 | Fahrgemeinschaft : carburant par véhicule, hébergement par personne | à compléter | `rolleAufTagen` (fahrgemeinschaft/logic.js) ; `tagesKosten` et `planSignal` | **FAIT le 01.10 (§12)** pour le carburant : un passager ne porte plus le prix d'une voiture qu'il ne paie pas. L'hébergement comptait déjà par personne et ne change pas. Reste posé à Wilfrid : le signal de REPOS doit-il se déclencher pour un passager ? |
@@ -226,3 +226,51 @@ Construit : le carburant. Inchangé : **l'hébergement compte par personne** —
 **La question de conception, posée et non tranchée :** le signal de **repos** doit-il se déclencher pour un passager ? La clause 269 ④ parle de celui qui conduit (« un Mitarbeiter ne conduit pas du lundi au dimanche, chaque jour, aller et retour »), et un passager ne conduit pas. Aujourd'hui le signal se déclenche encore, avec la phrase juste. Trois réponses possibles : il se déclenche comme aujourd'hui ; il ne se déclenche plus du tout pour un passager ; il se déclenche à un seuil de jours plus élevé que pour un conducteur.
 
 Restent ouverts du §8 : plusieurs Baustellen proches dans un seul séjour, la réévaluation ciblée avec historique, le temps de récupération entre deux horaires. Et l'accès partenaire Booking ou Airbnb (§4), qui attend Wilfrid.
+
+## 13. Le palier du 1er octobre, fin : plusieurs Baustellen proches, un seul séjour
+
+Dernier des cas ouverts du §8 qui coûte de l'argent, et le trou tombe exactement sur l'exemple que la Chefin a nommé.
+
+### 13.1 Le trou, mesuré avant d'être écrit
+
+Un homme, une semaine, deux chantiers du même code postal : lundi et mardi sur l'un, mercredi à vendredi sur l'autre, 100 € de Tank par jour.
+
+| Ce que l'app voyait | Ce que l'homme vit |
+|---|---|
+| chantier 1 : 2 jours, 200 € — signal actif, famille « kosten » | **cinq jours d'affilée** loin de chez lui |
+| chantier 2 : 3 jours, 300 € — signal actif, famille « kosten » | **500 €** de Tank sur la semaine |
+
+Deux conséquences, les deux au cœur de la clause 269 :
+
+1. **Le repos ne parlait jamais.** Le seuil est de cinq jours d'affilée ; deux et trois ne l'atteignent pas. L'homme qui roule du lundi au vendredi passait sans un mot, alors que la clause 269 ④ existe pour lui.
+2. **L'urgence n'était jamais atteinte.** Le seuil est de 400 € dans la semaine (clause 273 ①). Chaque dossier plafonnait à 200 et à 300 : « au lieu de payer 500 € de Tank en une semaine à un Mitarbeiter », mot pour mot le cas de la Chefin, restait un simple avertissement.
+
+Et l'économie se calculait sur des bouts : « Unterkunft lohnt sich bis … » ne valait que pour deux jours, là où la décision porte sur cinq.
+
+### 13.2 Ce que « proche » veut dire, et pourquoi ce n'est pas un seuil neuf
+
+La même règle que la mémoire des bons logements emploie déjà (`erfahrung.js`, `naeheZwischen`) : `naehe()` de `lib/geo.js` sur les adresses de **Baustelle**, jamais sur un domicile. « nah » (même code postal ou même lieu) et « mittel » (même région) comptent ; « fern » et inconnu ne comptent pas. Inventer un second seuil ici donnerait deux notions de « proche » dans le même module.
+
+### 13.3 Ce qui est construit
+
+| Élément | Point d'intégration | Construit |
+|---|---|---|
+| Le groupement des dossiers d'un même homme | `verbund.js`, `verbundeBilden` | transitif (A proche de B, B proche de C : les trois font un séjour), un groupe seulement à partir de **deux** Baustellen, et le degré le plus **loin** du groupe est rendu |
+| Le jugement sur le séjour entier | `verbundSignal` | les deux familles avec les seuils de la clause 273 ; chaque raison **nomme** les chantiers du séjour, pour que deux dossiers affichant 500 € ne se lisent pas mille |
+| Le Tank du séjour | `verbundTank` | borné par les chantiers **et** par les jours du séjour, là où `tankDerWoche` ne sait sommer que sur une Baustelle et une semaine ISO |
+| Les raisons du séjour s'ajoutent à celles du dossier | `UnterkunftEntscheidung` | le dossier garde ses propres chiffres ; le séjour ajoute les siens et dit qu'ils sont les siens |
+| Le fait à l'écran | ancre `unterkunft-entscheidung.fall.verbund` | « ein Einsatz über 2 benachbarte Baustellen : … · 5 Tage in Folge » |
+| Rien n'est inventé | `nahBeieinander` | sans l'une des deux adresses, `null` : on ne mesure pas une proximité qu'on ne peut pas mesurer, et `null` n'est pas « loin ». `verbundTank` rend `null` quand les demandes n'ont pas été lues, et `null` n'est pas « zéro euro » |
+| La garde | banc `w269-ein-einsatz-ueber-mehrere-baustellen` (28 cas) | dont trois qui épinglent ce que la correction **ne fait pas** |
+
+Deux clés neuves en six langues (`ein Einsatz über`, `benachbarte Baustellen`).
+
+### 13.4 Ce que la correction ne fait pas, et c'est voulu
+
+Elle **ne fusionne pas les dossiers**. Une décision et une Zuordnung appartiennent à **une** Baustelle (`unterkunftZuordnungRepository` en pose une par Baustelle et par période) : fusionner obligerait à choisir laquelle porte le logement, et ce choix est une question de conception, pas de calcul. Le séjour est un **fait** affiché à côté des dossiers.
+
+**Vérifié au navigateur, et ce que le monde de démo ne peut pas montrer :** l'écran se rend sans régression (21 dossiers, 652 cibles toutes à 44 px ou plus à 390 px, aucun débordement, aucun texte tronqué, zéro erreur de console sur un onglet neuf). La ligne du séjour, elle, n'a **aucun objet** dans ce monde : les cinq hommes y travaillent bien sur plusieurs chantiers, mais **18 dossiers sur 21 n'ont aucune adresse de chantier**, et le module refuse d'inventer une proximité. Les 28 cas du banc couvrent la logique ; la preuve d'écran de cette ligne attend un sol qui porte des adresses.
+
+### 13.5 Ce qui reste du §8
+
+La **réévaluation ciblée avec historique** (« une demande conforme au budget ne relance pas tout le dossier ; une modification importante entraîne une réévaluation ciblée ») et le **temps de récupération entre deux horaires** (les jours d'affilée se comptent, l'intervalle entre la fin d'une Schicht et le début de la suivante ne se mesure pas encore).
