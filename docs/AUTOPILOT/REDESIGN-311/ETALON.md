@@ -124,5 +124,24 @@ Un écran n'est pas redessiné tant que les six points suivants ne sont pas rend
 4. **Deux mesures concordantes** par largeur. Une mesure seule attrape un à-coup de la machine.
 5. Le balayage du conteneur **au pixel** quand le défaut peut vivre dans un intervalle : trois largeurs passent entre deux plages et ne voient rien. Cinq cents itérations coûtent moins qu'un redimensionnement.
 6. Le compte des ancres **inchangé** avant et après.
+7. **Aucun nom de personne réelle sur le cliché.** Voir ci-dessous : c'est une condition, pas une politesse.
 
 Rien ne se dit beau sans avoir été regardé.
+
+---
+
+## 7. Le masque, avant chaque cliché
+
+**Les données de démonstration portent des noms de personnes RÉELLES.** `src/lib/demoData.js` en contient cinq, et le 01.10.2026 une capture de la campagne les a montrés dans le tableau « Team des Tages ». La capture a été remplacée, mais **l'ancienne reste dans l'histoire du dépôt** : c'est précisément pour cela que la règle se pose avant le cliché et non après.
+
+La règle des captures du 10.09 vaut donc **aussi en démonstration** : aucun nom ni téléphone de personne réelle, et les colonnes « Gemeldet als », « Abgerechnet als », « Aufenthalt » masquées.
+
+**Le geste**, à poser dans la page par `javascript_tool`, **après chaque navigation et avant chaque cliché** (l'app re-rend ses nœuds, un masque posé une fois ne tient pas) : le contenu de `scripts/handbuch/maskieren-im-fenster.js`. Il rend le nombre de remplacements faits ; **zéro sur un écran qui montre des personnes est un signal**, pas un succès.
+
+Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fier :
+
+1. Il vaut pour la **démonstration** (`?dev=dispo`) seulement. Sur des données de production la liste est fausse : il faut une autre source, ou **ne pas capturer**.
+2. Il vide les colonnes par `visibility:hidden` et non `display:none`, pour que **la mise en page ne bouge pas** entre l'avant et l'après. Une colonne retirée décalerait tout et la comparaison ne vaudrait plus rien.
+3. Il ne touche pas les **initiales des pastilles d'avatar** (« FN », « DH »). À juger écran par écran.
+
+Et la liste des noms vient de `src/lib/demoData.js` : elle se relit quand ce fichier change.
