@@ -59,6 +59,12 @@ import {
   nichtErhaltenFehler, nichtErhaltenSchluessel, meldungLesen, meldungStand,
   NICHT_ERHALTEN_STAND, NICHT_ERHALTEN_FEHLER,
 } from "./nichterhalten.js";
+// 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
+// Verbrauch solde ce qui est dehors. Le juge est pur et partagé avec l'écran.
+import {
+  verbrauchsartVon, verbrauchsartNorm, verbrauchsartFehler,
+  VERBRAUCHSART_OHNE_RECHT, VERBRAUCHSART_OHNE_GRUND,
+} from "./verbrauchsart.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -252,19 +258,13 @@ const kv = {
       throw new Error(VERBRAUCH_OHNE_RECHT);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const artikel = artikelId ? S.inventar.find((a) => a.id === artikelId) : null;
-    // Le plafond n'est posé que s'il est MESURABLE : sans article connu, on
-    // ne sait pas ce qui est sorti, et un plafond inventé refuserait un fait
-    // vrai (n°450 : un inconnu montré comme un fait).
-    const ausgegeben = artikel
-      ? (artikelStand(artikel, S.bewegungen).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
-      : null;
-    const fehler = verbrauchFehler(
-      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
-      { ausgegeben });
-    if (fehler) throw new Error(fehler);
-    const tag = String((schicht && schicht.tag) || "").slice(0, 10);
-    await monatSperrePruefen(tag, "Verbrauch erfassen");
-
+    // 01.10.2026 · DÉCISION 38 (agent D-MATERIAL) — L'IDEMPOTENCE PASSE
+    // AVANT LE PLAFOND. Pour un consommable renseigné, le Verbrauch solde ce
+    // qui est dehors : après le premier enregistrement de 6 Sh2 sur 8, il
+    // n'en reste que 2 dehors, et le REJEU du même événement par la file
+    // (doctrine B) se heurtait au plafond — « Mehr verbraucht als
+    // ausgegeben » — au lieu de rendre l'enregistrement existant. La file
+    // bouclait sur un fait déjà écrit. On cherche donc d'abord l'événement.
     const kandidat = bewegungLesen({
       typ: "verbrauch", artikelId, name: clean(name) || (artikel ? artikel.name : ""),
       menge, einheit: clean(einheit) || (artikel ? artikel.einheit : ""), einheitNr,
@@ -274,11 +274,26 @@ const kv = {
     // DOUBLE CLIC / IDEMPOTENCE — le même événement rend le même
     // enregistrement. Il ne s'écrit pas deux fois, et il ne se refuse pas
     // non plus : la file de la doctrine B rejoue, et un refus la bloquerait.
-    const schon = (S.verbrauch || [])
+    const schon = empreinte ? (S.verbrauch || [])
       .filter((v) => v && !v.storniert)
       .map((v) => ({ v, k: ereignisSchluessel(bewegungLesen({ ...v, typ: "verbrauch" })) }))
-      .find((x) => x.k && x.k === empreinte);
+      .find((x) => x.k && x.k === empreinte) : null;
     if (schon) return { ...schon.v, wiederholterScan: true };
+    // Le plafond n'est posé que s'il est MESURABLE : sans article connu, on
+    // ne sait pas ce qui est sorti, et un plafond inventé refuserait un fait
+    // vrai (n°450 : un inconnu montré comme un fait). Il lit ce qui est
+    // ENCORE dehors selon la règle de l'article (décision 38) : pour un
+    // consommable, ce qu'un Verbrauch antérieur a déjà soldé n'est plus là
+    // pour être consommé une seconde fois.
+    const ausgegeben = artikel
+      ? (artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch }).jeBaustelle[clean(schicht && schicht.baustelle)] ?? null)
+      : null;
+    const fehler = verbrauchFehler(
+      { artikelId, name: clean(name) || (artikel ? artikel.name : ""), menge, schicht, akteur },
+      { ausgegeben });
+    if (fehler) throw new Error(fehler);
+    const tag = String((schicht && schicht.tag) || "").slice(0, 10);
+    await monatSperrePruefen(tag, "Verbrauch erfassen");
 
     const ts = new Date().toISOString();
     const neu = {
@@ -485,6 +500,74 @@ const kv = {
     return neu;
   },
 
+  /** ============================================================
+   *  01.10.2026 · DÉCISION 38 (agent D-MATERIAL) — LA COLONNE DU CATALOGUE.
+   *
+   *  « Un Verbrauch solde-t-il le matériel dehors ? Par article, et le défaut
+   *  est NON. » Cette porte écrit la SEULE donnée qui en décide :
+   *  `verbrauchsart` sur la fiche, "verbrauchbar" ou "dauerhaft", ou vide
+   *  (« nicht angegeben », qui compte comme durable). La règle elle-même vit
+   *  dans `verbrauchsart.js` ; `artikelStand` la lit.
+   *
+   *  UNE SEULE PORTE ÉCRIT CETTE DONNÉE. `inventarSpeichern` la conserve
+   *  (`{ ...alt, ...felder }`) sans la réécrire, et `inventarFeld` ne la
+   *  connaît pas : deux portes sur la même donnée divergent au premier
+   *  correctif (n°158).
+   *
+   *  LES CONTRÔLES, NOMMÉS :
+   *   · LE DROIT — `darfSchreiben("material", …)`, surcharge comprise ;
+   *   · LE MOTIF — obligatoire dès que le changement DÉPLACE DU STOCK, c'est-
+   *     à-dire quand l'article porte un Verbrauch confirmé : le nombre
+   *     « draußen » de chantiers réels change alors d'un coup, et celui qui le
+   *     fait dit pourquoi. Sur un article sans Verbrauch, rien ne bouge, et
+   *     exiger un motif refuserait un geste juste ;
+   *   · L'IDEMPOTENCE — la même valeur ne réécrit rien et rend la fiche ;
+   *   · LA TRACE — `logEreignis` ET `audit`, avec ce que le stock devient ;
+   *   · LE CHEMIN DE RETOUR — cette même porte, vers l'autre valeur ou vers
+   *     le vide. Le prix de retour de la décision est « une colonne du
+   *     catalogue » : la remettre suffit, puisque rien n'est écrit ailleurs.
+   *  Pas de mois clos : la fiche ne porte pas de date et ne nourrit aucun
+   *  document payé ; les Verbrauch, eux, gardent leur propre verrou.
+   *  ============================================================ */
+  async verbrauchsartSetzen(id, verbrauchsart, { wer = null, grund = null, rolle, schreibRechte } = {}) {
+    if (!darfSchreiben("material", clean(rolle), schreibRechte))
+      throw new Error(VERBRAUCHSART_OHNE_RECHT);
+    const fehler = verbrauchsartFehler(verbrauchsart);
+    if (fehler) throw new Error(fehler);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = S.inventar.find((a) => a && a.id === id);
+    if (!alt) throw new Error("Artikel nicht gefunden");
+    const vorher = verbrauchsartVon(alt);
+    const nachher = verbrauchsartNorm(verbrauchsart);
+    if (vorher === nachher) return alt;
+    const standVorher = artikelStand(alt, S.bewegungen, { verbrauch: S.verbrauch });
+    const neu = { ...alt, verbrauchsart: nachher };
+    const standNachher = artikelStand(neu, S.bewegungen, { verbrauch: S.verbrauch });
+    const bewegt = standVorher.draussen !== standNachher.draussen
+      || standVorher.bestand !== standNachher.bestand;
+    if (bewegt && !clean(grund)) throw new Error(VERBRAUCHSART_OHNE_GRUND);
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    const ts = new Date().toISOString();
+    const wort = (a) => (a == null ? "nicht angegeben" : a);
+    const audit = [...S.audit, { id: uid(), aktion: "material_verbrauchsart_gesetzt",
+      zielId: id, artikelId: id, artikel: alt.name, baustelle: null, menge: null,
+      wer: mich, grund: clean(grund) || null, ts,
+      vorher: { verbrauchsart: vorher, draussen: standVorher.draussen },
+      nachher: { verbrauchsart: nachher, draussen: standNachher.draussen },
+      daten: { verbrauchsart: nachher } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      inventar: S.inventar.map((a) => (a && a.id === id ? neu : a)), audit });
+    await logEreignis({ domaene: "material", aktion: "material_verbrauchsart_gesetzt",
+      akteur: mich || "Material", rolle: rolle || null, ref: id, grund: clean(grund) || null,
+      vorher: `Verbrauchsart: ${wort(vorher)} · draußen ${standVorher.draussen}`,
+      nachher: `Verbrauchsart: ${wort(nachher)} · draußen ${standNachher.draussen}`,
+      details: { name: alt.name, verbrauchsart: nachher, vorher,
+        draussenVorher: standVorher.draussen, draussenNachher: standNachher.draussen,
+        ausgebucht: standNachher.verbrauchAusgebucht } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
   /** Ajout / édition d'un article d'inventaire (validation logic.js). */
   async inventarSpeichern(artikel) {
     const S = norm(await sGet(MATERIAL_KEY, null));
@@ -517,7 +600,7 @@ const kv = {
     // seuil relevé à 6 ⇒ disponible 4 < 6, la table s'allume en rouge et la
     // cloche reste muette. Une seule autorité pour un seul nombre —
     // `artikelStand().imLager`, celle du module.
-    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen).imLager });
+    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen, { verbrauch: S.verbrauch }).imLager });
     // n°158 : le module traçait ses MOUVEMENTS et pas ses STAMMDATEN — créer
     // ou modifier un article change le patrimoine compté ; c'est un acte.
     await logEreignis({ domaene: "material",
@@ -549,7 +632,7 @@ const kv = {
     // que les deux portes de mouvement — le disponible, jamais le patrimoine.
     // C'est ici que se règle le Mindestbestand : la relever est justement le
     // geste par lequel le fait « sous le seuil » naît sans aucun mouvement.
-    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen).imLager });
+    meldeNiedrigenBestand({ ...neu, bestand: artikelStand(neu, S.bewegungen, { verbrauch: S.verbrauch }).imLager });
     // n°158 : l'édition rapide depuis la table écrit la MÊME donnée que le
     // formulaire — elle laisse donc la même trace, sinon la porte discrète
     // devient la porte sans témoin.
@@ -621,7 +704,7 @@ const kv = {
       if (empfaengerGeplant === false && !clean(abweichungGrund))
         throw new Error("Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht");
     }
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     if (typ === "ausgabe" && m > stand.imLager) throw new Error("Diese Menge ist nicht im Lager verfügbar");
     if (typ === "rueckgabe") {
       // n°394 : le plafond (ce qui est dehors ici, moins ce qu'une Rückgabe déjà
@@ -729,7 +812,7 @@ const kv = {
     if (typ === "ausgabe") {
       // Alerte sur le stock DISPONIBLE (imLager = bestand − draußen), pas sur le
       // Gesamtbestand : c'est lui qui décide si une prochaine Ausgabe est possible.
-      const nachher = artikelStand(artikel, [...S.bewegungen, neu]);
+      const nachher = artikelStand(artikel, [...S.bewegungen, neu], { verbrauch: S.verbrauch });
       meldeNiedrigenBestand({ ...artikel, bestand: nachher.imLager });
     }
     return neu;
@@ -1228,7 +1311,7 @@ const kv = {
     if (Array.isArray(gueltigeBaustellen)
       && !gueltigeBaustellen.some((b) => normName(b) === normName(nachBaustelle)))
       throw new Error("Ziel-Baustelle existiert nicht mehr in der Einsatzplanung");
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(vonBaustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen) throw new Error("Auf der Quell-Baustelle liegt nicht so viel");
@@ -1302,7 +1385,7 @@ const kv = {
     if (alt.storniert) return alt; // idempotent
     if (!clean(grund)) throw new Error("Der Grund des Stornos ist Pflicht");
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     const m = Math.min(zahl(alt.menge), draussen);
@@ -1423,7 +1506,7 @@ const kv = {
     // être inférieure — on refuse plutôt que de créer zurück > ausgegeben.
     if (status === "akzeptiert") {
       const artikelJetzt = S.inventar.find((a) => a.id === alt.artikelId);
-      const standJetzt = artikelStand(artikelJetzt, S.bewegungen);
+      const standJetzt = artikelStand(artikelJetzt, S.bewegungen, { verbrauch: S.verbrauch });
       const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
       const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
       if ((mengeZahl(alt.menge) || 0) > nochDraussen)
@@ -1546,7 +1629,7 @@ const kv = {
     } else {
       // Même verrou anti-double-retour que la première acceptation : on ne
       // rend jamais plus que ce qui est encore dehors.
-      const standJetzt = artikelStand(artikel, S.bewegungen);
+      const standJetzt = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
       const key = Object.keys(standJetzt.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
       const nochDraussen = key ? standJetzt.jeBaustelle[key] : 0;
       if ((mengeZahl(alt.menge) || 0) > nochDraussen)
@@ -1661,7 +1744,7 @@ const kv = {
     if (neuM === altM) return alt; // idempotent — pas de trace pour un non-geste
     const artikel = S.inventar.find((a) => a.id === alt.artikelId);
     if (!artikel) throw new Error("Artikel nicht gefunden");
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(alt.baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     const delta = neuM - altM;
@@ -1841,7 +1924,7 @@ const kv = {
     // Lever le storno REMET la marchandise dehors : elle doit encore être au
     // Lager. Le stand courant compte la contre-écriture ; si elle n'y tient
     // plus, un autre mouvement l'a consommée entre-temps.
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     if ((zahl(rueck.menge) || 0) > stand.imLager)
       throw new Error("Diese Menge ist nicht im Lager verfügbar");
     const ts = new Date().toISOString();
@@ -1917,7 +2000,7 @@ const kv = {
       ? "Der Grund des Verlusts ist Pflicht" : "Die Beschreibung des Schadens ist Pflicht");
     const m = zahl(menge);
     if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
-    const stand = artikelStand(artikel, S.bewegungen);
+    const stand = artikelStand(artikel, S.bewegungen, { verbrauch: S.verbrauch });
     const key = Object.keys(stand.jeBaustelle).find((k) => normName(k) === normName(baustelle));
     const draussen = key ? stand.jeBaustelle[key] : 0;
     if (m > draussen)
@@ -2089,7 +2172,13 @@ const kv = {
         // `artikelStand` ne lit que l'`id` de l'article pour ventiler par
         // chantier : un article que l'inventaire ne connaît plus se juge
         // donc exactement comme les autres, sur ses mouvements.
-        const menge = (artikelStand({ id: b.artikelId }, S.bewegungen || []).jeBaustelle || {})[bs] || 0;
+        // 01.10.2026 · décision 38 — la fiche, quand l'inventaire la connaît
+        // encore, porte la Verbrauchsart : un consommable posé sur la voie
+        // n'est plus « encore porté » par l'homme qui part. Sans fiche, le
+        // défaut de la décision (durable) s'applique, comme avant.
+        const bekannt = S.inventar.find((a) => a && a.id === b.artikelId);
+        const fiche = bekannt ? bekannt : { id: b.artikelId };
+        const menge = (artikelStand(fiche, S.bewegungen || [], { verbrauch: S.verbrauch }).jeBaustelle || {})[bs] || 0;
         traegerCache.set(key, menge > 0
           ? positionsTraeger(S.bewegungen || [], { artikelId: b.artikelId, baustelle: bs, menge }).traeger
           : []);
@@ -2172,6 +2261,10 @@ const _materialRepositoryRoh = {
   /** @rueckweg nichtErhaltenZuruecknehmen — une méprise se retire, motif obligatoire. */
   async nichtErhaltenMelden(a) { return kv.nichtErhaltenMelden(a); },
   async nichtErhaltenZuruecknehmen(id, grund, wer, opt) { return kv.nichtErhaltenZuruecknehmen(id, grund, wer, opt); },
+  // 01.10.2026 · décision 38 — la colonne du catalogue. Elle est son propre
+  // chemin de retour : la même porte remet l'autre valeur, ou le vide.
+  /** @rueckweg verbrauchsartSetzen — la même porte remet la valeur ou la vide (nicht angegeben). */
+  async verbrauchsartSetzen(id, art, opt) { return kv.verbrauchsartSetzen(id, art, opt); },
   async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
   async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
   /** @rueckweg annahmeKorrigieren — une remise signée se corrige. */
