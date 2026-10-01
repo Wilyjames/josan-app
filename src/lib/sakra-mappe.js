@@ -51,6 +51,14 @@ import {
 import { aktuelleVersion, normDokument } from "./dokument/objekt.js";
 import { zonenVon, unterschriftenStand, darfZoneUnterschreiben } from "./dokument/unterschrift.js";
 import { gabaritFuerDokument } from "./dokument/gabarite.js";
+// 01.10.2026 · S4 (Wortlaut 268, §5) — L'EN-TÊTE DE LA MAPPE ET LA PROPRIÉTÉ
+// DU MATÉRIEL. « À 21 h 35, la Sakra ouvre sa Sakra-Mappe. En haut, elle lit :
+// Deux points restent ouverts avant la vacation. » Les points viennent de la
+// FILE UNIQUE, pas d'un second calcul : `lib/kompass.js` les filtre sur CETTE
+// vacation et CETTE personne, et il dit « nicht gemessen » quand la file n'a
+// pas été lue.
+import { mappeKopf } from "./kompass.js";
+import { materialEigentum } from "../modules/material/nichterhalten.js";
 import { CHECKLISTE_VORLAGE } from "./checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "./kontrolle.js";
 import { istLnwVorlage } from "./lnwVordruck.js";
@@ -390,11 +398,37 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
  * les confond pas. Elle rend ce qu'on lui donne, et `{gemessen:false}` pour
  * chaque moitié qu'on ne lui a pas donnée.
  */
-export function materialDerSchicht(erwartet, beiMir) {
+export function materialDerSchicht(erwartet, beiMir, eigentum = null) {
   const a = Array.isArray(erwartet) ? erwartet : null;
   const b = Array.isArray(beiMir) ? beiMir : null;
   if (a === null && b === null) return nichtGemessen();
-  return { gemessen: true, erwartet: a, beiMir: b };
+  // 01.10.2026 · S4 — CHAQUE ÉQUIPEMENT ATTENDU EST UNE LIGNE, et une ligne
+  // porte le geste « Nicht erhalten ». La liste reçue est faite de chaînes
+  // (ce que la cellule nomme) ou d'objets (quand la source sait nommer
+  // l'article du Lager) : on rend les deux sous la même forme, parce qu'un
+  // lecteur qui reçoit parfois l'une et parfois l'autre finit par lire un
+  // champ absent comme une absence de fait.
+  const posten = a === null ? null : a.map((x) => (x && typeof x === "object"
+    ? { name: txt(x.name) || txt(x.artikel), artikelId: txt(x.artikelId) || null,
+      menge: x.menge == null ? null : x.menge, einheit: txt(x.einheit) || null }
+    : { name: txt(x), artikelId: null, menge: null, einheit: null }))
+    .filter((p) => p.name);
+  return {
+    gemessen: true,
+    erwartet: a,
+    posten,
+    beiMir: b,
+    // LA PROPRIÉTÉ N'EST PAS DEVINÉE : `null` dit que le Zusatz n'a pas été
+    // lu, et `unbekannt` dit que la Disposition ne l'a pas renseignée. Ce ne
+    // sont pas la même chose, et la tâche du Material n'en tire pas la même
+    // phrase (concept §5 : « l'app ne suppose pas que Josan doit le fournir »).
+    // LE MOT EST POSÉ ICI, pas dans l'écran : `EIGENTUM_LABEL` est le
+    // dictionnaire de la maison pour cette famille, et un second jeu de mots
+    // dans le composant aurait divergé au premier libellé changé.
+    eigentum: eigentum
+      ? { ...eigentum, label: EIGENTUM_LABEL[eigentum.wert] || eigentum.wert }
+      : null,
+  };
 }
 
 /**
@@ -446,8 +480,21 @@ export function sakraMappe(data, name, quellen = {}) {
       // Wortlaut 260 et 263 ④⑤ — les documents de CETTE Schicht, avec ce que
       // CETTE personne peut y signer. Sans magasin lu, la section se tait.
       dokumente: dokumenteDerSchicht(data, e, q.dokumente, q.person),
-      material: materialDerSchicht(q.materialErwartet, q.materialBeiMir),
+      material: materialDerSchicht(q.materialErwartet, q.materialBeiMir,
+        materialEigentum(z)),
       chat: chatDerSchicht(e),
+      // 01.10.2026 · S4 (§5) — LES POINTS ENCORE OUVERTS AVANT CETTE
+      // VACATION. Ils viennent de la file unique, filtrés sur cette Schicht
+      // et sur cette personne. Sans monde mesuré (`q.welt` absent), la
+      // l'en-tête rend `{gelesen:false}` et l'écran écrit « nicht gemessen » :
+      // « aucun point » serait un inconnu montré comme un fait. Le mot est
+      // `gelesen` et non `gemessen` parce que c'est celui de la file
+      // (`fileGelesen`) : deux mots pour une idée finiraient par vouloir dire
+      // deux choses.
+      kopf: mappeKopf(q.welt, {
+        schicht: { sid: txt(e.sid), baustelle: txt(e.baustelle), tag: tagVon(dayDate(e.monday, e.tag)) },
+        person: name,
+      }),
     };
   });
   return { tag: heute, gemessen: true, schichten };

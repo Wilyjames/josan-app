@@ -1,0 +1,209 @@
+// ============================================================
+//  01.10.2026 · S4 — LE KOMPASS, EN TÊTE DE L'ÉCRAN D'ACCUEIL D'UN PROFIL.
+//
+//  CE QUE LE CONCEPT DEMANDE (entreprise vivante v1, §9) : « Chaque tâche
+//  possède un responsable, une échéance lorsqu'elle est connue, une action
+//  directe et une condition de clôture vérifiable. Une absence de responsable
+//  ou d'échéance est visible. »
+//
+//  AUCUN ÉCRAN NEUF. Ce composant est une SECTION : il se pose en tête de
+//  l'écran que le profil ouvre déjà (`KOMPASS_HEIMAT`, lib/kompass.js), et il
+//  n'en retire rien.
+//
+//  IL NE CALCULE RIEN. `lib/kompass.js` lui remet une liste où chaque tâche
+//  porte déjà ses quatre champs et dit elle-même ce qui lui manque. L'écran
+//  rend ; il ne rejuge pas. Un second juge dans un composant diverge du
+//  premier au premier correctif.
+//
+//  UN GESTE SANS PORTE N'EST PAS RENDU. Sans `onGehZu`, pas de bouton
+//  « Öffnen » ; sans `onVertagen` ni `onAblehnen`, pas de boutons de report
+//  ni de refus. Un bouton qui ne mène nulle part est pire qu'un manque
+//  (audit des gestes morts).
+//
+//  AUCUN NOMBRE DANS UNE PHRASE. « Une phrase qui porte un nombre n'est pas
+//  une clé » : les phrases restent nues et traduisibles, les comptes vivent
+//  dans leur pastille, à côté.
+// ============================================================
+import { tt } from "../i18n.js";
+import {
+  NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS,
+} from "../lib/kompass.js";
+
+/** Une ligne qui NOMME un manque. Elle ne remplace pas une valeur : elle dit
+ *  qu'il n'y en a pas, ce qui n'est pas la même chose qu'un vide. */
+const Fehlt = ({ anker, wort }) => (
+  <span className="kp-fehlt" data-anker={anker}>{tt(wort)}</span>
+);
+
+function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
+  const refus = a.aufschub && a.aufschub.ablehnungen ? a.aufschub.ablehnungen : null;
+  const letzterRefus = a.aufschub ? a.aufschub.abgelehnt : null;
+  const vertagt = a.aufschub ? a.aufschub.vertagt : null;
+  return (
+    <li className={"kp-a kp-" + (a.schwere || "info")} data-anker="kompass-aufgabe"
+      data-regel={a.regel} data-entscheidung={a.id}>
+      <div className="kp-a-kopf">
+        <span className="kp-ic" aria-hidden="true">{a.ic}</span>
+        <b className="kp-a-text">{tt(a.text)}</b>
+        {a.anzahl != null && a.anzahl > 1
+          ? <span className="sm-chip" data-anker="kompass-aufgabe-anzahl">{a.anzahl}</span>
+          : null}
+      </div>
+      {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
+      {(a.baustelle || a.person || (a.objekte && a.objekte.length))
+        ? <div className="kp-a-namen" data-anker="kompass-aufgabe-namen">
+          {[a.baustelle, a.tag, a.person, ...(a.objekte || [])]
+            .filter(Boolean).join(" · ")}
+        </div>
+        : null}
+      <dl className="kp-a-felder">
+        <dt>{tt("Verantwortlich")}</dt>
+        <dd data-anker="kompass-aufgabe-verantwortlich">
+          {a.verantwortlichFehlt
+            ? <Fehlt anker="kompass-ohne-verantwortlichen" wort={OHNE_VERANTWORTLICHEN} />
+            : tt(a.verantwortlichLabel)}
+        </dd>
+        <dt>{tt("Frist")}</dt>
+        <dd data-anker="kompass-aufgabe-frist">
+          {a.fristFehlt
+            ? <Fehlt anker="kompass-ohne-frist" wort={OHNE_FRIST} />
+            : a.frist}
+        </dd>
+        <dt>{tt("Abgeschlossen, wenn")}</dt>
+        <dd data-anker="kompass-aufgabe-abschluss">
+          {a.abschlussFehlt
+            ? <Fehlt anker="kompass-ohne-abschluss" wort={OHNE_ABSCHLUSS} />
+            : tt(a.abschluss)}
+        </dd>
+      </dl>
+      {/* LE REPORT ENCORE VALABLE, ET LES REFUS. Un refus ne retire rien :
+          il s'écrit à côté de la tâche, qui reste là. */}
+      {vertagt
+        ? <p className="kp-vertagt" data-anker="kompass-aufgabe-vertagt">
+          <span>{tt("Vertagt bis")}</span> <b>{vertagt.bis}</b>
+          <span className="sm-sub"> · {vertagt.grund}</span>
+        </p>
+        : null}
+      {letzterRefus
+        ? <p className="kp-abgelehnt" data-anker="kompass-aufgabe-abgelehnt">
+          <span>{tt("Abgelehnt — die Pflicht bleibt bestehen")}</span>
+          <span className="sm-sub"> · {letzterRefus.grund}</span>
+          {refus && refus.length > 1
+            ? <span className="sm-chip" data-anker="kompass-aufgabe-ablehnungen">{refus.length}</span>
+            : null}
+        </p>
+        : null}
+      <div className="aktionen-unten kp-akt">
+        {typeof onGehZu === "function"
+          ? <button className="btn-prim" data-anker="kompass-aufgabe-oeffnen"
+            data-entscheidung={a.id}
+            onClick={() => onGehZu(a.aktion.view, a, a.aktion.anker)}>
+            {tt("Öffnen")}</button>
+          : null}
+        {typeof onVertagen === "function"
+          ? <button className="btn-ghost" data-anker="kompass-aufgabe-vertagen"
+            data-entscheidung={a.id} onClick={() => onVertagen(a)}>
+            {tt("Vertagen")}</button>
+          : null}
+        {typeof onAblehnen === "function"
+          ? <button className="btn-ghost" data-anker="kompass-aufgabe-ablehnen"
+            data-entscheidung={a.id} onClick={() => onAblehnen(a)}>
+            {tt("Mit Grund ablehnen")}</button>
+          : null}
+      </div>
+    </li>
+  );
+}
+
+export default function Kompass({
+  kompass = null, titel = "Kompass", onGehZu = null,
+  onVertagen = null, onAblehnen = null,
+}) {
+  // LA FILE PEUT NE PAS AVOIR ÉTÉ LUE. On ne rend PAS « rien à faire » : sur
+  // la voie comme au bureau, un homme qui lit « aucune tâche » se comporte
+  // autrement que celui qui lit « la file n'a pas été lue ».
+  if (!kompass || kompass.gelesen !== true) {
+    return (
+      <section className="kp" data-anker="kompass">
+        <h3 className="kp-h"><span>{tt(titel)}</span></h3>
+        <div className="sm-stumm" data-anker="kompass-ungelesen">
+          <span className="sm-stumm-t">{tt("Entscheidungs-Warteschlange")}</span>
+          <em className="sm-stumm-w">{tt(NICHT_GEMESSEN)}</em>
+        </div>
+      </section>
+    );
+  }
+
+  const { aufgaben, vertagt, stumm } = kompass;
+  return (
+    <section className="kp" data-anker="kompass">
+      <h3 className="kp-h">
+        <span>{tt(titel)}</span>
+        {aufgaben.length
+          ? <span className="sm-chip" data-anker="kompass-anzahl">{aufgaben.length}</span>
+          : null}
+      </h3>
+
+      {/* LE §9 VEUT QUE L'ABSENCE SE VOIE. Elle se voit sur chaque ligne ; ce
+          bandeau la rend lisible sans faire défiler toute la liste. */}
+      {(kompass.ohneVerantwortlichen > 0 || kompass.ohneFrist > 0)
+        ? <div className="kp-luecken" data-anker="kompass-luecken">
+          {kompass.ohneVerantwortlichen > 0
+            ? <span data-anker="kompass-luecken-verantwortlich">
+              <span className="sm-chip">{kompass.ohneVerantwortlichen}</span>
+              {" "}{tt(OHNE_VERANTWORTLICHEN)}</span>
+            : null}
+          {kompass.ohneFrist > 0
+            ? <span data-anker="kompass-luecken-frist">
+              <span className="sm-chip">{kompass.ohneFrist}</span>
+              {" "}{tt(OHNE_FRIST)}</span>
+            : null}
+        </div>
+        : null}
+
+      {aufgaben.length
+        ? <ul className="kp-liste" data-anker="kompass-liste">
+          {aufgaben.map((a) => (
+            <Aufgabe key={a.id} a={a} onGehZu={onGehZu}
+              onVertagen={onVertagen} onAblehnen={onAblehnen} />))}
+        </ul>
+        : <p className="sm-leer" data-anker="kompass-leer">
+          {tt("Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.")}</p>}
+
+      {/* CE QUI EST REPORTÉ NE DISPARAÎT PAS : il est rangé à part, avec sa
+          date. « Une situation revient à la date convenue. » */}
+      {vertagt.length
+        ? <details className="kp-vertagt-box" data-anker="kompass-vertagt-box">
+          <summary>
+            <span>{tt("Vertagt")}</span>
+            <span className="sm-chip">{vertagt.length}</span>
+          </summary>
+          <ul className="kp-liste">
+            {vertagt.map((a) => (
+              <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onAblehnen={onAblehnen} />))}
+          </ul>
+        </details>
+        : null}
+
+      {/* LES RÈGLES DONT LA SOURCE S'EST TUE. Un inconnu n'est pas une alarme,
+          et il ne disparaît pas non plus. */}
+      {stumm.length
+        ? <div className="sm-stumm" data-anker="kompass-stumm">
+          <span className="sm-stumm-t">{tt("Nicht gemessen")}</span>
+          {stumm.map((a) => (
+            <span key={a.id} className="sm-stumm-punkt" data-anker="kompass-stumm-punkt"
+              data-regel={a.regel}>{tt(a.text)}</span>))}
+        </div>
+        : null}
+
+      {/* LE REPORT ET LE REFUS N'ONT PAS ÉTÉ LUS : on le dit, au lieu de
+          laisser croire que la liste est à jour. */}
+      {kompass.aufschuebeGelesen === false
+        ? <div className="sm-stumm" data-anker="kompass-aufschuebe-stumm">
+          <span className="sm-stumm-t">{tt("Vertagungen und Ablehnungen")}</span>
+          <em className="sm-stumm-w">{tt(NICHT_GEMESSEN)}</em>
+        </div>
+        : null}
+    </section>
+  );
+}

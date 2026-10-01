@@ -11739,6 +11739,94 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .sm-eig-f{min-width:0}
  .sm-akt>button{width:100%;min-height:var(--tap);justify-content:center}
 }
+/* -- 01.10.2026 . S4 : L EN TETE DE LA VACATION (concept concret v1, SS5).
+      « En haut, elle lit : deux points restent ouverts avant la vacation. »
+      Elle est en TETE de la carte, au dessus des faits : c est la premiere
+      chose que la Sakra lit, et c est elle qui decide si elle appelle
+      quelqu un avant de monter sur la voie. Aucune couleur en dur : les
+      jetons de role de P0 portent le sombre sans une regle de plus. -- */
+.sm-kopfpunkte{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--st-warn);background:var(--st-warn-fl)}
+.sm-kopfpunkte .sm-abs-h{color:var(--st-warn)}
+.sm-kopfpunkte .sm-liste>li{align-items:baseline}
+
+/* ============================================================   == ANKER-S4-KOMPASS == LE KOMPASS EN TETE D UN ECRAN D ACCUEIL
+   01.10.2026 — concept « entreprise vivante » v1, SS9.
+
+   CE QU IL HABILLE : components/Kompass.jsx, la section que chaque
+   profil lit en tete de l ecran qu il ouvre deja. Quatre champs par
+   tache — responsable, echeance, action directe, condition de
+   cloture — et DEUX lignes qui NOMMENT un manque au lieu de laisser
+   un vide, parce qu un vide se lit comme « rien a faire ».
+
+   CE QU IL NE FAIT PAS. Il ne pose aucun jeton : ceux de P0
+   suffisent. Aucune couleur en dur, aucun !important, aucune ombre
+   au dela de --sh-2. Ses media queries sont en FIN de bloc : le
+   telephone garde le dernier mot.
+   (Rappel propre a ce fichier : aucun backtick dans un commentaire.)
+   ============================================================ */
+.kp{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.kp-h{display:flex;align-items:center;gap:var(--sp-2);margin:0;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+
+/* -- LES MANQUES, COMPTES EN HAUT. Le SS9 veut que l absence SE VOIE ; cette
+      rangee l affiche sans faire defiler toute la liste. -- */
+.kp-luecken{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted)}
+
+.kp-liste{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.kp-a{display:flex;flex-direction:column;gap:6px;min-width:0;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ border-left:3px solid var(--linie);background:var(--flaeche-tief)}
+.kp-rot{border-left-color:var(--st-gefahr)}
+.kp-orange{border-left-color:var(--st-warn)}
+.kp-info{border-left-color:var(--linie)}
+.kp-a-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.kp-ic{font-size:var(--t-text)}
+.kp-a-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+.kp-a-namen{font-size:var(--t-klein);color:var(--tx-muted);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- LES QUATRE CHAMPS DU SS9 : deux colonnes au bureau, une au telephone. -- */
+.kp-a-felder{display:grid;grid-template-columns:auto minmax(0,1fr);
+ gap:2px var(--sp-3);margin:0}
+.kp-a-felder dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);
+ letter-spacing:.4px;color:var(--tx-muted);text-transform:uppercase}
+.kp-a-felder dd{margin:0;font-size:var(--t-klein);color:var(--tinte);
+ overflow-wrap:break-word;min-width:0}
+
+/* -- UN MANQUE SE NOMME. Il n est ni vide ni gris muet : il porte un trait,
+      pour qu on ne le confonde pas avec une valeur. -- */
+.kp-fehlt{display:inline-block;padding:1px 8px;border-radius:var(--r-voll);
+ border:1px dashed var(--linie);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-style:normal}
+
+.kp-vertagt{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.kp-abgelehnt{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--st-warn)}
+.kp-vertagt-box>summary{display:flex;align-items:center;gap:var(--sp-2);
+ min-height:var(--tap);cursor:pointer;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.kp-vertagt-box>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kp-vertagt-box>.kp-liste{margin-top:var(--sp-2)}
+.kp-akt{margin-top:var(--sp-2);padding-top:var(--sp-2)}
+
+/* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
+@media(max-width:430px){
+ .kp{padding:var(--sp-2)}
+ .kp-a-felder{grid-template-columns:minmax(0,1fr);gap:0}
+ .kp-a-felder dd{margin-bottom:var(--sp-2)}
+ .kp-akt>button{width:100%;min-height:var(--tap);justify-content:center}
+}
+/* ---- fin ANKER-S4-KOMPASS ---- */
+
 /* ---- fin ANKER-D5-MAPPE ---- */
 
 /* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT
