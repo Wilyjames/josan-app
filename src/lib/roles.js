@@ -1051,7 +1051,13 @@ export const SCHREIB_BEREICHE = {
   //  ni une cle du personnel, `app_state_schreibbar` la rend ecrivable a tout
   //  profil connecte dans les deux mondes (relu le 24.09).
   // ------------------------------------------------------------
-  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter"] },
+  // 01.10.2026 · + « qm ». L invariant mesuré par le banc be-2409 : qui voit
+  //  l ecran des Leistungsnachweise peut reclamer a la porte, et aucun autre,
+  //  « l ecran ne promet plus ce que la porte refuse ». Le Qualitaetsmanagement
+  //  voit cet ecran par le §12 du concept, pour la couverture et les
+  //  divergences. Reclamer un nachweis manquant n est pas ordonner : c est
+  //  demander une piece que la maison doit, et le Teamleiter y etait deja.
+  ln_anforderung: { label: "LN anfordern", standard: ["master", "chefin", "lnb", "teamleiter", "qm"] },
   // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — LA REPRISE D'UNE EINSATZ-FREIGABE ENTRE DANS LA
   //  MATRICE.

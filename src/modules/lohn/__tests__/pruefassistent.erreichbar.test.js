@@ -61,7 +61,14 @@ const alleZiele = () => {
  *  Ce n'est pas une commodité de test : c'est ce qui empêche d'élargir les
  *  droits de quelqu'un qui ne voit même pas l'écran. */
 const LB_SRC = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
-const NUR_SUIVI = new Set([...LB_SRC.matchAll(/nurSuivi\s*=\s*drole\s*===\s*"([a-z]+)"/g)].map((m) => m[1]));
+// 01.10.2026 : la liste porte DEUX profils depuis que le Qualitaetsmanagement
+// lit la paie (clause 309), l Einsatzleitung et lui. Elle est nommee a sa
+// source, `NUR_SUIVI_ROLLEN` dans LohnBereich.jsx, et lue ici : un motif sur
+// une expression ne captait que le premier nom, et une liste recopiee dans un
+// test cesse d etre vraie au premier changement.
+const NUR_SUIVI = new Set(
+  ((/NUR_SUIVI_ROLLEN = \[([^\]]*)\]/.exec(LB_SRC) || [])[1] || "")
+    .split(",").map((x) => x.trim().replace(/^"|"$/g, "")).filter(Boolean));
 const LESER = Object.keys(DISPO_ALLOW)
   .filter((r) => (DISPO_ALLOW[r] || []).includes("lohnauto") && !NUR_SUIVI.has(r));
 

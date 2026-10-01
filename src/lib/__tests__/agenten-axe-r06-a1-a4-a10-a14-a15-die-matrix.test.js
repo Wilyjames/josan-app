@@ -248,6 +248,11 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // les trois profils les voient. L AKTE est l hote parce qu elle seule
       // porte deja la periode du chantier, ses Kaesten et ses documents.
       nichtkonformitaet: ["postfach", "plan"],
+      // 01.10.2026 · les deux domaines qui partagent l objet du registre
+      // (Q13, Q14) : signaler part de la carte du chantier, que les quinze
+      // profils ont par le socle ; clore part de la ou le dossier se lit.
+      nichtkonformitaet_melden: ["postfach"],
+      nichtkonformitaet_abschluss: ["postfach", "plan"],
       // 01.10.2026, S3 — tenir le DOSSIER d'une Handlungskette (concept
       // « entreprise vivante » v1, §10 ; concept concret v1, §6). Le domaine ne
       // donne aucun droit sur les EFFETS : chaque etape passe par la porte de
@@ -508,7 +513,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // reste garde par le domaine de sa propre porte (plan, meldungen, dateien,
     // dokument-senden). Son standard est EXACTEMENT celui de `plan`, plus le
     // Teamleiter qui porte deja `entscheidung`.
-    expect(BEREICHE.length).toBe(44);
+    // 01.10.2026 : quarante-six, + `nichtkonformitaet_melden` et
+    // `nichtkonformitaet_abschluss` (Q13 et Q14) : trois actes qui n engagent
+    // pas la meme chose se partagent en trois domaines, comme `nachtrag`
+    // contre `nachtrag_entscheiden`. Signaler est a tous, evaluer au
+    // Qualitaetsmanagement, clore aux trois decideurs.
+    expect(BEREICHE.length).toBe(46);
     expect(BEREICHE).toContain("kette");
     expect(BEREICHE).toContain("nichtkonformitaet");
     expect(BEREICHE).toContain("qm_freigabe");
@@ -587,9 +597,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
     // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
     // 01.10.2026, S3 : quarante-quatre depuis `kette` (les Handlungsketten).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(44);
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(46);
     // Les deux qui ecrivent PARTOUT sont donc a 44, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 44).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 01.10.2026 : quarante-six domaines, et la clause ne bouge pas d un mot.
+    expect(audit.filter((a) => a.schreibt === 46).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -627,7 +638,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // propre domaine. La proportion tient (28 < 44 x 2/3 = 29,33) ; la borne
     // absolue suit le don, la proportion reste la garde.
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
-    expect(dritter).toBeLessThan(29);
+    // 01.10.2026 : quarante-six domaines, donc deux tiers = 30,67. Le
+    // troisieme profil en porte trente : la PROPORTION est la garde, et la
+    // borne absolue suit le don, comme elle l a toujours fait ici.
+    expect(dritter).toBeLessThan(31);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

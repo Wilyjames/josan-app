@@ -2067,6 +2067,14 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
+/** LES PROFILS QUI NE VOIENT QUE LE SUIVI de ce module, et rien d'autre : pas
+ *  de Nachweis, pas d'Abzüge, pas de Klärung, pas de Konditionen, et pas le
+ *  Prüfassistent complet dont les destinations leur sont fermées.
+ *  L'Einsatzleitung depuis le bloc 15 ; le Qualitätsmanagement depuis le
+ *  01.10.2026, parce qu'il lit la paie pour signaler ce qui manque et non pour
+ *  la traiter. Le banc `pruefassistent.erreichbar` lit CETTE liste. */
+export const NUR_SUIVI_ROLLEN = ["einsatzleiter", "qm"];
+
 export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {},
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
   // (`state:zeitbefunde`). Sans elle, cet ecran paie la PROPOSITION du systeme
@@ -2077,7 +2085,19 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
-  const nurSuivi = drole === "einsatzleiter";
+  //
+  // 01.10.2026 · LE QUALITÄTSMANAGEMENT Y ENTRE, et la raison est mesurée.
+  // Wilfrid lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
+  // ca..pour pouvoir signaler quand linfo est manquante »), donc il voit cet
+  // écran. Mais le Prüfassistent complet envoie vers la Durchführung, les
+  // Bestätigungen et le carburant, trois écrans que des cloisonnements décidés
+  // lui ferment : son panneau promettrait des clics qui ne font rien, et le
+  // banc `pruefassistent.erreichbar` l'a mesuré avant moi. Le suivi, lui, est
+  // exactement ce qu'il lui faut : c'est là qu'un taux manquant s'affiche.
+  //
+  // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
+  // recopiée dans un test cesse d'être vraie au premier changement.
+  const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
   const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets
