@@ -7303,3 +7303,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Mitarbeiter. ② Le Planungsassistent, lots E à I du concept version 2.
    ③ Le Josan-Assistent, lots restants du concept version 4. ④ Le concept
    SMART, ses sept dimensions.]
+
+« oui »
+
+[→ (341) LE RELEVÉ DE DISTANCE FAIT À L'ÉCRAN S'ENREGISTRE. Reçu le 02.10.2026
+   vers 01h25, en réponse à la question de la fenêtre 2 portée par la
+   fenêtre 1 : « Faut-il enregistrer ce relevé pour que la vérification
+   automatique s'en serve ? ». Le relevé fait par « Entfernung berechnen »
+   dans l'écran Unterkunft ne vit plus dans le seul état du composant : il
+   se range, et le tour automatique de la clause 322 le lit. Un dossier que
+   quelqu'un voit jugeable à l'écran l'est aussi pour la vérification.]
