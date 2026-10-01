@@ -79,6 +79,8 @@ import {
 } from "../entscheidung.js";
 // WORTLAUT 269 : le Tank réellement demandé, lu avant le Plan.
 import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from "../tankgeld.js";
+// Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
+import { verbundSignal } from "../verbund.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -208,8 +210,22 @@ export default function UnterkunftEntscheidung({
         // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
         unterkunftAndereBaustelle: f.andereUnterkunft || null,
         kostenQuelle: kosten.quelle, regeln });
+      // 01.10.2026 — LE SÉJOUR ENTIER, quand il court sur plusieurs Baustellen
+      // proches (concept §8). Mesuré : deux et trois jours sur deux chantiers
+      // du même code postal n'atteignaient NI le seuil de repos (cinq jours)
+      // NI celui de l'urgence (400 € dans la semaine) ; vus d'un bloc, cinq
+      // jours et 500 €, exactement le cas que la Chefin a nommé. Les raisons
+      // du séjour s'AJOUTENT à celles du dossier et disent qu'elles parlent
+      // du séjour : deux dossiers affichant 500 € ne doivent pas se lire mille.
+      const vSig = verbundSignal({ verbund: f.verbund || null,
+        tankEuro: f.verbundTank == null ? null : f.verbundTank, regeln });
+      const signalMitVerbund = vSig.aktiv
+        ? { ...signal, aktiv: true, stark: signal.stark || vSig.stark,
+          familien: [...new Set([...(signal.familien || []), ...vSig.familien])],
+          gruende: [...(signal.gruende || []), ...vSig.gruende] }
+        : signal;
       const dossier = entscheidungFuerMitarbeiter({
-        signal,
+        signal: signalMitVerbund,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
         baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
         routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
@@ -222,6 +238,7 @@ export default function UnterkunftEntscheidung({
         },
         vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
         andereUnterkunft: f.andereUnterkunft || null,
+        verbund: f.verbund || null,
         freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
         heute: f.heute || "", regeln,
       });
@@ -583,6 +600,17 @@ export default function UnterkunftEntscheidung({
                         sur la même ligne que le chiffre — sinon il croit lire
                         la route depuis le domicile. Aucune adresse n'est
                         affichée : le FAIT, jamais le domicile de personne. */}
+                    {/* 01.10.2026 — LE SÉJOUR, dit à côté de la distance de CE
+                        dossier. La ligne nomme les chantiers du séjour pour
+                        qu'on ne lise pas deux fois les mêmes jours, et la
+                        distance affichée reste celle de ce dossier là. */}
+                    {d.verbund && d.verbund.baustellen.length > 1 && (
+                      <span className="hint" data-anker="unterkunft-entscheidung.fall.verbund">
+                        {` (${tt("ein Einsatz über")} ${d.verbund.baustellen.length} `
+                          + `${tt("benachbarte Baustellen")}: ${d.verbund.baustellen.join(", ")}`
+                          + ` · ${d.verbund.folge.laenge} ${tt("Tage in Folge")})`}
+                      </span>
+                    )}
                     {d.andereUnterkunft && (
                       <span className="hint" data-anker="unterkunft-entscheidung.fall.start-unterkunft">
                         {` (${tt("ab der Unterkunft")} ${d.andereUnterkunft.name}`
