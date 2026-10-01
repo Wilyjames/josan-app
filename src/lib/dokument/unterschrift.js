@@ -49,6 +49,16 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil", KUNDE: "kunde" });
 
+/**
+ *  01.10.2026 · concept LN digital §4 — LES TROIS ARTS D'UN ÉLÉMENT DU BLOC
+ *  DES SIGNATURES. Déclarés sur le gabarit (voir `lnwVordruck.js`), jamais
+ *  devinés ici : le total digital, le dossier complet et le retour automatique
+ *  en dépendent, et une déduction se tairait le jour où une zone perdrait son
+ *  `recht`.
+ */
+export const UNTERSCHRIFT_ART = Object.freeze({ ZONE: "zone", KENNUNG: "kennung", PAPIER: "papier" });
+const ARTEN = [UNTERSCHRIFT_ART.ZONE, UNTERSCHRIFT_ART.KENNUNG, UNTERSCHRIFT_ART.PAPIER];
+
 /** La mention d'une signature du client, portée sur la fiche et sur le PDF. */
 export const GERAET_DES_SAKRA = "auf dem Gerät des Sakra";
 
@@ -63,8 +73,80 @@ export function zonenVon(gabarit) {
   return liste.filter(Boolean).map((u, i) => {
     const id = txt(u.id);
     const recht = u.recht && typeof u.recht === "object" ? u.recht : null;
-    return { id: id || `papier-${i + 1}`, label: txt(u.label), recht, papier: !id || !recht };
+    // CE QUI SE SIGNE DANS L'APP reste ce qui a un `id` ET un `recht` : la
+    // garde du 30.09 ne faiblit pas d'un pouce.
+    const digital = !!(id && recht);
+    const deklariert = ARTEN.includes(txt(u.art)) ? txt(u.art) : null;
+    const blockschrift = u.blockschrift && typeof u.blockschrift === "object" ? u.blockschrift : null;
+    const kennung = u.kennung && typeof u.kennung === "object" ? u.kennung : null;
+    // Sans art déclaré (un gabarit d'avant le palier 2 : la Checkliste, la
+    // Kontrolle), on retombe sur CE QUE LE FAIT DIT — signable, porteur d'une
+    // Blockschrift, ou papier. C'est le repli d'avant, mot pour mot : aucune
+    // de ces deux lectures n'invente une zone.
+    const art = deklariert || (digital ? UNTERSCHRIFT_ART.ZONE
+      : (blockschrift || kennung) ? UNTERSCHRIFT_ART.KENNUNG : UNTERSCHRIFT_ART.PAPIER);
+    // LA CONTRADICTION NE SE TAIT PAS. Un gabarit qui déclare « zone » sans
+    // donner ni `id` ni `recht` ne rend pas la case signable pour autant —
+    // mais il le DIT, et le banc d'unité l'interdit sur les trois modèles. Un
+    // repli silencieux ferait dire « dossier complet » à un bloc où personne
+    // n'a jamais pu signer.
+    const widerspruch = deklariert === UNTERSCHRIFT_ART.ZONE && !digital;
+    return {
+      id: id || `papier-${i + 1}`, label: txt(u.label), recht,
+      papier: !digital, art, kennung: kennung || null, blockschrift,
+      artErklaert: !!deklariert, artWiderspruch: widerspruch,
+    };
   });
+}
+
+/**
+ *  01.10.2026 · concept LN digital §4 — LES OBLIGATIONS MANUSCRITES DU MODÈLE,
+ *  TOUTES, ET AUCUNE AUTRE.
+ *
+ *  Elles viennent de DEUX endroits du gabarit, et il faut les deux :
+ *   · le bloc des signatures, pour les éléments d'art `papier` (la case
+ *     « OE, Datum » que le Bauüberwacher écrit de sa main) ;
+ *   · les COLONNES qui portent `papierpflicht` — la ligne que chaque
+ *     Mitarbeiter signe sur le FWD et le FSG. Les sept colonnes du bureau du
+ *     donneur d'ordre portent le même `art: "frei"` et n'ont PAS ce mot : ce
+ *     ne sont pas nos obligations, et les compter ferait attendre un dossier
+ *     que personne chez nous ne peut fermer.
+ *
+ *  Rend `null` sans gabarit lisible — jamais `[]` : « on n'a pas lu le
+ *  modèle » n'est pas « le modèle n'en demande aucune ».
+ *  `zeilen` compte les lignes réellement concernées quand `dokument` est
+ *  donné : une obligation par ligne non vide, parce que chaque salarié signe
+ *  la sienne. Sans document, `zeilen` vaut `null` (inconnu, pas zéro).
+ */
+export function papierPflichten(gabarit, dokument = null) {
+  if (!gabarit || typeof gabarit !== "object") return null;
+  const unter = Array.isArray(gabarit.unterschriften) ? gabarit.unterschriften : null;
+  const abschnitte = Array.isArray(gabarit.abschnitte) ? gabarit.abschnitte : null;
+  if (!unter && !abschnitte) return null;
+  const out = [];
+  (unter || []).filter(Boolean).forEach((u, i) => {
+    const z = zonenVon({ unterschriften: [u] })[0];
+    if (!z || z.art !== UNTERSCHRIFT_ART.PAPIER) return;
+    out.push({ id: txt(u.id) || `papier-${i + 1}`, label: txt(u.label),
+      quelle: "unterschriften", wer: null, tabelle: null, spalte: null, zeilen: null });
+  });
+  const T = dokument && dokument.tabellen && typeof dokument.tabellen === "object" ? dokument.tabellen : null;
+  for (const a of abschnitte || []) {
+    if (txt(a && a.art) !== "tabelle" || !txt(a.tabelle)) continue;
+    for (const c of Array.isArray(a.spalten) ? a.spalten : []) {
+      const wer = txt(c && c.papierpflicht);
+      if (!wer) continue;
+      const roh = T && Object.prototype.hasOwnProperty.call(T, txt(a.tabelle)) ? T[txt(a.tabelle)] : undefined;
+      const zeilen = Array.isArray(roh)
+        ? roh.filter((r) => r && typeof r === "object" && r.leer !== true).length
+        : null;
+      out.push({
+        id: `${txt(a.tabelle)}.${txt(c.feld)}`, label: txt(c.label).replace(/\n/g, " "),
+        quelle: "spalte", wer, tabelle: txt(a.tabelle), spalte: txt(c.feld), zeilen,
+      });
+    }
+  }
+  return out;
 }
 
 /** Les codes d'une ligne de plan : sa fonction et sa Zweitfunktion, et les
@@ -111,7 +193,18 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   if ([Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT].includes(d.zustand)) {
     return refus("nicht_mehr_unterschreibbar", { zustand: d.zustand });
   }
-  if (d.unterschriften.some((u) => u.zone === zone.id)) return refus("zone_schon_unterschrieben", { zone: zone.id });
+  // 01.10.2026 · concept LN digital §6.3 — « Deux appareils ne peuvent pas
+  // remplacer la même zone. » Le refus existait ; il ne disait pas ce que le
+  // second appareil a besoin de savoir. Il nomme maintenant la VERSION, l'HEURE
+  // et le NOM de la signature déjà là, pour que la personne devant l'écran
+  // comprenne qu'elle n'a pas perdu son geste : un autre l'avait déjà posé.
+  const schon = d.unterschriften.find((u) => u.zone === zone.id) || null;
+  if (schon) {
+    return refus("zone_schon_unterschrieben", {
+      zone: zone.id, version: d.version, am: schon.zeit || null,
+      empfangAm: schon.empfangAm || null, name: schon.name || null,
+    });
+  }
   const offen = offenePflicht(d);
   if (offen.length) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
   const name = txt(person && person.name);
@@ -160,20 +253,102 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
  *  qu'aucune signature ne s'y pose. `gesamt` reste le nombre de zones du bloc,
  *  pour que l'écran les montre toutes, chacune avec son motif. Un gabarit sans
  *  aucune zone signable ne devient jamais complet : `imApp` vaut alors 0.
+ *
+ *  01.10.2026 · concept LN digital §4 — « DIGITAL VOLLSTÄNDIG » N'EST PAS
+ *  « DOSSIER VOLLSTÄNDIG », ET LE CORRECTIF DU 30.09 NE POUVAIT PAS LE DIRE.
+ *
+ *  Le 30.09 a partagé le bloc en deux : ce qui se signe dans l'app, et le
+ *  reste. C'était juste et insuffisant. « Le dossier complet vérifie également
+ *  les obligations papier applicables » : la ligne que chaque Mitarbeiter
+ *  signe de sa main sur le FWD et le FSG, la case « OE, Datum » du
+ *  Bauüberwacher, et une Blockschrift dont la zone est signée mais dont
+ *  personne n'a déclaré les données. Tant que ces obligations restent
+ *  ouvertes, le DOSSIER n'est pas complet — même si toutes les zones digitales
+ *  le sont, et même si le retour au manager est déjà parti (il déclare alors
+ *  ce qui reste, §3.6).
+ *
+ *  `papier` arrive par l'option, de `papierPflichten(gabarit, dokument)` :
+ *  cette fonction ne lit pas le gabarit elle-même, elle ne reçoit que des
+ *  zones. Sans l'option, `papier` et `papierOffen` valent `null` et
+ *  `dossierVollstaendig` vaut `null` AUSSI — un appelant qui n'a pas lu le
+ *  modèle n'obtient pas « complet » par omission, il obtient « non mesuré ».
  */
-export function unterschriftenStand(dokument, zonen) {
+export function unterschriftenStand(dokument, zonen, { papier = null } = {}) {
   const d = normDokument(dokument);
   const liste = Array.isArray(zonen) ? zonen : [];
   const signiert = new Map(((d && d.unterschriften) || []).map((u) => [u.zone, u]));
   const mit = liste.map((z) => ({ ...z, unterschrift: signiert.get(z.id) || null }));
   const unterschrieben = mit.filter((z) => z.unterschrift).length;
   const imApp = mit.filter((z) => !z.papier);
+  const digitalVoll = imApp.length > 0 && imApp.every((z) => z.unterschrift);
+  // ------------------------------------------------------------
+  //  01.10.2026 · concept LN digital §4 — LES CHAMPS D'IDENTIFICATION, lus de
+  //  la signature dont ils dépendent. Un champ d'identification ne bloque
+  //  RIEN : il n'entre ni dans le total digital, ni dans les obligations
+  //  papier tant que sa zone n'est pas signée — et quand elle l'est sans
+  //  donnée déclarée, il redevient une case à remplir à la main (§4 : « Sans
+  //  donnée déclarée, la case reste papier »).
+  // ------------------------------------------------------------
+  const kennungen = mit
+    .filter((z) => z.art === UNTERSCHRIFT_ART.KENNUNG)
+    .map((z) => {
+      const k = z.kennung || z.blockschrift || null;
+      const vonZone = txt(k && k.vonZone) || null;
+      const quelle = signiert.get(vonZone) || null;
+      // La firme inscrite d'avance par le gabarit (« Josan GmbH ») suffit à la
+      // Blockschrift de la maison ; celle du client vient de ce qu'IL a
+      // déclaré, et rien d'autre ne la remplace.
+      const ausKunde = txt(k && k.aus) === "kunde";
+      const angaben = quelle && quelle.angaben ? quelle.angaben : null;
+      const felder = Array.isArray(k && k.felder) ? k.felder.map(txt).filter(Boolean) : [];
+      const erklaert = !quelle ? false
+        : ausKunde
+          ? felder.every((f) => (f === "name" ? !!txt(quelle.name) : !!(angaben && txt(angaben[f]))))
+          : !!txt(k && k.firma);
+      return {
+        id: z.id, label: z.label, vonZone,
+        zoneUnterschrieben: !!quelle,
+        // `gefuellt` : la case sort imprimée de l'app. `nachPapier` : elle
+        // reste à écrire à la main, et le dossier ne se dit pas complet sans
+        // elle une fois la zone signée.
+        gefuellt: erklaert,
+        nachPapier: !!quelle && !erklaert,
+      };
+    });
+  // ------------------------------------------------------------
+  //  LES OBLIGATIONS MANUSCRITES. `null` = le modèle n'a pas été lu — ce n'est
+  //  PAS « aucune ». C'est pour cela que `dossierVollstaendig` vaut `null`
+  //  dans ce cas, et jamais `true` : un dossier dont on ignore les obligations
+  //  papier n'est pas un dossier complet, c'est un dossier non mesuré.
+  // ------------------------------------------------------------
+  const pflichtListe = Array.isArray(papier) ? papier : null;
+  const kennungOffen = kennungen.filter((k) => k.nachPapier);
+  const papierOffen = pflichtListe
+    ? [...pflichtListe, ...kennungOffen.map((k) => ({
+      id: k.id, label: k.label, quelle: "kennung", wer: null, tabelle: null, spalte: null, zeilen: null,
+    }))]
+    : null;
   return {
     zonen: mit, gesamt: mit.length, unterschrieben,
     imApp: imApp.length,
     offen: mit.filter((z) => !z.unterschrift).map((z) => z.id),
     offenImApp: imApp.filter((z) => !z.unterschrift).map((z) => z.id),
-    vollstaendig: imApp.length > 0 && imApp.every((z) => z.unterschrift),
+    // `vollstaendig` GARDE SON SENS DU 30.09 : les zones signables de l'app.
+    // C'est lui qui fait passer le document « unterschrieben » et qui déclenche
+    // le retour au manager (§3.6) — le changer ici aurait fermé la route que
+    // le palier 1 a ouverte. Le dossier, lui, a son propre mot.
+    vollstaendig: digitalVoll,
+    digital: {
+      gesamt: imApp.length, unterschrieben: imApp.filter((z) => z.unterschrift).length,
+      offen: imApp.filter((z) => !z.unterschrift).map((z) => z.id),
+    },
+    digitalVollstaendig: digitalVoll,
+    kennungen,
+    papier: pflichtListe,
+    papierOffen,
+    // « DIGITAL VOLLSTÄNDIG » N'EST PAS « DOSSIER VOLLSTÄNDIG » (§4). Trois
+    // valeurs, et `null` en est une : inconnu tant que le modèle n'a pas été lu.
+    dossierVollstaendig: papierOffen === null ? null : (digitalVoll && papierOffen.length === 0),
   };
 }
 
@@ -184,11 +359,34 @@ export function unterschriftenStand(dokument, zonen) {
  *  signée, le document passe « unterschrieben » : c'est la seconde route de
  *  la règle ③ d'objekt.js, et le Verlauf du document la nomme.
  */
-export function unterschreiben(dokument, zonen, { zone, person, bild, zeit, kundenName = "", einsaetze = [] } = {}) {
+export function unterschreiben(dokument, zonen, {
+  zone, person, bild, zeit, kundenName = "", einsaetze = [],
+  // 01.10.2026 · concept LN digital §6.2 et §6.3 — les trois preuves serveur,
+  // et l'idempotence par l'identifiant d'événement.
+  ereignisId = "", empfangAm = "", inhaltEmpreinte = "", angaben = null,
+  papier = null,
+} = {}) {
   const d = normDokument(dokument);
   if (!d) return { refus: refus("unbekanntes_dokument") };
   const z = (Array.isArray(zonen) ? zonen : []).find((x) => x.id === txt(zone)) || null;
   if (!z) return { refus: refus("zone_unbekannt", { zone: txt(zone) }) };
+  // ------------------------------------------------------------
+  //  §6.3 — « Un double clic ou un nouvel essai identique reprend le MÊME
+  //  événement ; il ne fabrique pas une seconde signature. » Le test vient
+  //  AVANT tout jugement de droit et d'état : au second essai, la zone est
+  //  déjà signée, et `darfZoneUnterschreiben` refuserait
+  //  `zone_schon_unterschrieben` — un refus, là où le réseau n'a fait que
+  //  répéter. Le geste rend donc le document inchangé et le DIT
+  //  (`wiederholung`), sans écrire une ligne de plus.
+  // ------------------------------------------------------------
+  const kennung = txt(ereignisId);
+  if (kennung) {
+    const alt = d.unterschriften.find((u) => u.ereignisId === kennung) || null;
+    if (alt) {
+      const stand0 = unterschriftenStand(d, zonen, { papier });
+      return { dokument: d, vollstaendig: stand0.vollstaendig, wiederholung: true, unterschrift: alt };
+    }
+  }
   const nein = darfZoneUnterschreiben(z, person, d, einsaetze, { kundenName });
   if (nein) return { refus: nein };
   if (!txt(bild).startsWith("data:image/")) return { refus: refus("ohne_strich") };
@@ -201,11 +399,26 @@ export function unterschreiben(dokument, zonen, { zone, person, bild, zeit, kund
     zeit: txt(zeit), bild: txt(bild),
     geraet: kunde ? `${GERAET_DES_SAKRA} ${txt(person.name)}` : null,
     von: kunde ? txt(person.name) : null,
+    // Les trois preuves voyagent telles qu'on les a reçues ; ce fichier
+    // n'EN FABRIQUE AUCUNE. Pas d'horloge lue ici (bancs figés par la date),
+    // pas d'empreinte recalculée (celle de l'`ausgabe` suffit, nachtrag 3),
+    // pas d'identifiant d'événement inventé — un identifiant fabriqué côté
+    // porte ne rendrait pas le nouvel essai idempotent, puisqu'il changerait
+    // à chaque essai.
+    ereignisId: kennung || null,
+    empfangAm: txt(empfangAm) || null,
+    inhaltEmpreinte: txt(inhaltEmpreinte) || null,
+    // §4 — les données que le CLIENT a déclarées, et seulement pour lui : un
+    // compte de la maison porte déjà son nom et son identifiant stable.
+    angaben: kunde ? angaben : null,
   };
   const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
-  const stand = unterschriftenStand(neu, zonen);
-  if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false };
+  const stand = unterschriftenStand(neu, zonen, { papier });
+  if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
   const schritt = { von: neu.zustand, nach: Z_UNTERSCHRIEBEN, am: txt(zeit), wer: eintrag.name,
     grund: "In der App von allen Zonen unterschrieben" };
-  return { dokument: { ...neu, zustand: Z_UNTERSCHRIEBEN, verlauf: [...neu.verlauf, schritt] }, vollstaendig: true };
+  return {
+    dokument: { ...neu, zustand: Z_UNTERSCHRIEBEN, verlauf: [...neu.verlauf, schritt] },
+    vollstaendig: true, stand,
+  };
 }
