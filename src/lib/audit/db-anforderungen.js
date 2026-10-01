@@ -100,7 +100,7 @@ export const DB_QUELLEN = Object.freeze({
   qualifikation: "Urteil je Person, Funktion und Tag: vorhanden, fehlt, abgelaufen, nicht hinterlegt.",
   sperrregime: "Sperrregime der Unterlagen: nur abgelaufene, oder auch fehlende.",
   unterweisung: "Unterweisungen mit Geltung und Lesebestätigung je Person und Textstand.",
-  lohn: "Lohnabrechnung: eine Quelle, Satz zum Stichtag, Nachberechnung mit Grund und vier Augen.",
+  lohn: "Lohnabrechnung: eine Quelle, Satz zum Stichtag, Prüfassistent der Abweichungen, jede Änderung mit Person, Zeitpunkt und Begründung im Verlauf.",
   datev: "Export nach DATEV.",
   rechnung_abgleich: "Abgleich von Rechnung und Baustelle über die maßgebliche Rechnungsnummer.",
   befunde: "Befunde der wirtschaftlichen Auswertung mit Ursache, Frist und Wirksamkeit.",

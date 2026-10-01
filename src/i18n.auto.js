@@ -97,6 +97,20 @@ export default {
     "Ausführen": "Exécuter",
     "Ja geben": "Donner le oui",
     "Tür": "Porte",
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Durée de conservation non fixée : cette pièce est conservée en l'état.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Catégorie inconnue : sans catégorie, il n'y a pas de durée, et rien n'est retiré.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Non évalué : cette pièce ne porte aucune date d'où partirait une durée.",
+    "Innerhalb der Aufbewahrungsfrist.": "Dans la durée de conservation.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Durée de conservation écoulée : la suite est décidée par un humain, rien n'est retiré de soi-même.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Cette maison ne retire d'elle-même aucune pièce au motif d'une durée.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Non mesuré : on ne sait pas quand la dernière sauvegarde a eu lieu.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Aucun âge maximal fixé : l'âge de la sauvegarde est montré et non jugé.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "La dernière sauvegarde est dans l'âge fixé.",
+    "Die letzte Sicherung ist älter als festgelegt.": "La dernière sauvegarde est plus ancienne que l'âge fixé.",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "La date d'arrivée des preuves n'est pas enregistrée : on ne peut pas établir qu'une preuve était là le jour de l'affectation.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "sans date d'arrivée connue : impossible d'établir que la preuve était là le jour de l'affectation",
     "Vom Manager: Korrektur angefordert": "Du manager : correction demandée",
@@ -10138,6 +10152,20 @@ export default {
     "Ausführen": "Run",
     "Ja geben": "Give the yes",
     "Tür": "Gate",
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Retention period not set: this record is kept unchanged.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Unknown category: without a category there is no period, and nothing is removed.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Not assessed: this record carries no date from which a period would run.",
+    "Innerhalb der Aufbewahrungsfrist.": "Within the retention period.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Retention period elapsed: a human decides what follows, nothing is removed by itself.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "This company does not remove any record by itself on account of a period.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Not measured: it is not known when the last backup was made.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "No maximum age set: the backup's age is shown and not judged.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "The last backup is within the set age.",
+    "Die letzte Sicherung ist älter als festgelegt.": "The last backup is older than set.",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "The date records were received is not kept: it cannot be established that a record was there on the day of the assignment.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "with no known date of receipt: cannot establish the record was there on the day of the assignment",
     "Vom Manager: Korrektur angefordert": "From the manager: correction requested",
@@ -20158,6 +20186,20 @@ export default {
     "Ausführen": "Yürüt",
     "Ja geben": "Onay ver",
     "Tür": "Kapı",
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Saklama süresi belirlenmedi: bu belge olduğu gibi saklanır.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Bilinmeyen kategori: kategori olmadan süre yoktur ve hiçbir şey kaldırılmaz.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Değerlendirilmedi: bu belgede sürenin başlayacağı bir tarih yok.",
+    "Innerhalb der Aufbewahrungsfrist.": "Saklama süresi içinde.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Saklama süresi doldu: devamına bir insan karar verir, hiçbir şey kendiliğinden kaldırılmaz.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Bu kurum bir süre gerekçesiyle kendiliğinden hiçbir belgeyi kaldırmaz.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Ölçülmedi: en son ne zaman yedek alındığı bilinmiyor.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Azami yaş belirlenmedi: yedeğin yaşı gösterilir, değerlendirilmez.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Son yedek belirlenen yaş içinde.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Son yedek belirlenenden daha eski.",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Belgelerin geliş tarihi tutulmuyor: bir belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "geliş tarihi bilinmiyor: belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz",
     "Vom Manager: Korrektur angefordert": "Yöneticiden: düzeltme istendi",
@@ -30178,6 +30220,20 @@ export default {
     "Ausführen": "Wykonaj",
     "Ja geben": "Udziel tak",
     "Tür": "Brama",
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Okres przechowywania nieustalony: ten dokument jest przechowywany bez zmian.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Nieznana kategoria: bez kategorii nie ma okresu i nic nie jest usuwane.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Nieocenione: ten dokument nie ma daty, od której biegłby okres.",
+    "Innerhalb der Aufbewahrungsfrist.": "W okresie przechowywania.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Okres przechowywania upłynął: o dalszym postępowaniu decyduje człowiek, nic nie jest usuwane samo.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Ta firma nie usuwa sama żadnego dokumentu z powodu upływu okresu.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Niezmierzone: nie wiadomo, kiedy wykonano ostatnią kopię zapasową.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nie ustalono maksymalnego wieku: wiek kopii jest pokazywany, a nie oceniany.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ostatnia kopia zapasowa mieści się w ustalonym wieku.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Ostatnia kopia zapasowa jest starsza niż ustalono.",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data wpływu dowodów nie jest zapisywana: nie można wykazać, że dowód był dostępny w dniu przydziału.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "bez znanej daty wpływu: nie da się wykazać, że dowód był dostępny w dniu przydziału",
     "Vom Manager: Korrektur angefordert": "Od menedżera: zgłoszono korektę",
@@ -40205,6 +40261,20 @@ export default {
     "Ausführen": "Execută",
     "Ja geben": "Dă da-ul",
     "Tür": "Poartă",
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Perioada de păstrare nu este stabilită: acest document se păstrează neschimbat.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Categorie necunoscută: fără categorie nu există termen și nu se elimină nimic.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Neevaluat: acest document nu are o dată de la care ar curge un termen.",
+    "Innerhalb der Aufbewahrungsfrist.": "În termenul de păstrare.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Termenul de păstrare a expirat: un om decide ce urmează, nimic nu se elimină de la sine.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Această firmă nu elimină de la sine niciun document pe motivul unui termen.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Nemăsurat: nu se știe când s-a făcut ultima copie de siguranță.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nicio vârstă maximă stabilită: vârsta copiei este arătată, nu judecată.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ultima copie de siguranță se află în vârsta stabilită.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Ultima copie de siguranță este mai veche decât s-a stabilit.",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data intrării dovezilor nu este păstrată: nu se poate stabili că o dovadă era disponibilă în ziua repartizării.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "fără dată de intrare cunoscută: nu se poate stabili că dovada era disponibilă în ziua repartizării",
     "Vom Manager: Korrektur angefordert": "De la manager: corectare solicitată",
