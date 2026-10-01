@@ -160,3 +160,58 @@ export function verbrauchSaldo(artikel, verbrauch) {
   }
   return { soldiert, jeBaustelle, summe };
 }
+
+/** Le refus du NOM — la porte n'écrit pas une colonne qui change ce qui est
+ *  compté dehors sans savoir QUI l'a changée. Un libellé de rôle ou de module
+ *  n'est pas une personne ; la sortie est nommée : se connecter avec son nom. */
+export const VERBRAUCHSART_OHNE_NAME =
+  "Wer die Verbrauchsart festlegt, muss mit Namen angemeldet sein — bitte mit dem eigenen Profil anmelden";
+
+// ============================================================
+//  LE SOLDE PORTÉ PAR LA FICHE — POUR QUE TOUS LES ÉCRANS COMPTENT PAREIL.
+//
+//  LE PIÈGE MESURÉ. `artikelStand(artikel, bewegungen)` est appelé par une
+//  trentaine de lecteurs (Material-QR, Lager, Wächter, Rückgabe-Radar,
+//  Cockpit GF, statistiques, recherche…) qui ne reçoivent QUE les
+//  `bewegungen`. Les portes du repository, elles, passent les `verbrauch`.
+//  Sans rien de plus, un consommable renseigné aurait eu deux nombres
+//  « draußen » : 2 au comptoir de la porte, 8 sur l'écran — et la relance de
+//  retour aurait poursuivi un homme pour six Sh2 posés sur la voie.
+//
+//  LA RÉPONSE. La lecture du magasin (`uebersicht`) attache à chaque fiche
+//  CONSOMMABLE le solde de ses Verbrauch confirmés, Baustelle par Baustelle,
+//  sous `verbrauchSaldo`. `artikelStand` le lit quand l'appelant ne fournit
+//  pas les lignes : une seule règle (`verbrauchSaldo`), une seule source
+//  (`S.verbrauch`), et chaque écran qui passe une fiche du magasin compte
+//  comme la porte.
+//
+//  CE CHAMP EST UNE LECTURE, JAMAIS UNE DONNÉE. Il n'est pas écrit au
+//  magasin : `ohneVerbrauchSaldo` le retire à chaque lecture (`norm`), et
+//  `inventarSpeichern` ne copie que ses champs nommés.
+// ============================================================
+export const VERBRAUCH_SALDO_FELD = "verbrauchSaldo";
+
+/** La fiche sans le champ dérivé — ce qui s'écrit au magasin. */
+export function ohneVerbrauchSaldo(artikel) {
+  if (!artikel || typeof artikel !== "object" || !(VERBRAUCH_SALDO_FELD in artikel)) return artikel;
+  const rest = { ...artikel };
+  delete rest[VERBRAUCH_SALDO_FELD];
+  return rest;
+}
+
+/** Les fiches, chacune avec le solde que SA règle lui donne. Un durable ou un
+ *  article non renseigné ne porte rien (le défaut de la décision). `verbrauch`
+ *  qui n'est pas une liste = rien n'a été lu : les fiches reviennent sans
+ *  solde, et `artikelStand` applique alors le défaut, comme avant. */
+export function inventarMitVerbrauch(inventar, verbrauch) {
+  if (!Array.isArray(inventar)) return inventar;
+  const zeilen = Array.isArray(verbrauch) ? verbrauch : null;
+  return inventar.map((a) => {
+    const nackt = ohneVerbrauchSaldo(a);
+    if (!zeilen || !verbrauchSoldiert(nackt)) return nackt;
+    const s = verbrauchSaldo(nackt, zeilen);
+    return s.summe > 0
+      ? { ...nackt, [VERBRAUCH_SALDO_FELD]: Object.freeze({ jeBaustelle: Object.freeze({ ...s.jeBaustelle }), summe: s.summe }) }
+      : nackt;
+  });
+}

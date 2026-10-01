@@ -32,7 +32,7 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
@@ -63,7 +63,8 @@ import {
 // Verbrauch solde ce qui est dehors. Le juge est pur et partagé avec l'écran.
 import {
   verbrauchsartVon, verbrauchsartNorm, verbrauchsartFehler,
-  VERBRAUCHSART_OHNE_RECHT, VERBRAUCHSART_OHNE_GRUND,
+  VERBRAUCHSART_OHNE_RECHT, VERBRAUCHSART_OHNE_GRUND, VERBRAUCHSART_OHNE_NAME,
+  inventarMitVerbrauch, ohneVerbrauchSaldo,
 } from "./verbrauchsart.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
@@ -117,7 +118,9 @@ const uid = () =>
 // gonflerait « draußen » d'un matériel que personne n'a reçu.
 const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
-  inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
+  // 01.10.2026 · décision 38 — `verbrauchSaldo` est une LECTURE attachée par
+  // `uebersicht`, jamais une donnée : retiré ici s'il a été écrit par mégarde.
+  inventar: ((s && s.inventar) || []).map(ohneVerbrauchSaldo), bewegungen: (s && s.bewegungen) || [],
   rueckgaben: (s && s.rueckgaben) || [], verbrauch: (s && s.verbrauch) || [],
   nichtErhalten: (s && s.nichtErhalten) || [],
   vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {},
@@ -211,7 +214,12 @@ const kv = {
     const neu = mitStammdaten(S);
     if (JSON.stringify(neu.inventar) !== JSON.stringify(S.inventar))
       await sSet(MATERIAL_KEY, neu);
-    return neu;
+    // 01.10.2026 · DÉCISION 38 — APRÈS l'écriture, jamais avant : chaque fiche
+    // consommable reçoit le solde de ses Verbrauch confirmés, pour que les
+    // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
+    // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
+    // rien.
+    return { ...neu, inventar: inventarMitVerbrauch(neu.inventar, neu.verbrauch) };
   },
 
   /** ============================================================
@@ -546,7 +554,11 @@ const kv = {
     const bewegt = standVorher.draussen !== standNachher.draussen
       || standVorher.bestand !== standNachher.bestand;
     if (bewegt && !clean(grund)) throw new Error(VERBRAUCHSART_OHNE_GRUND);
-    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    // QUI AGIT A UN NOM. Le nom passé par l'hôte, sinon la personne de la
+    // session (`verlaufAkteur().name`) — jamais son rôle, jamais un libellé
+    // de module : sans personne, la porte refuse en nommant la sortie.
+    const mich = akteurPerson(wer) || akteurPerson(verlaufAkteur()) || null;
+    if (!mich) throw new Error(VERBRAUCHSART_OHNE_NAME);
     const ts = new Date().toISOString();
     const wort = (a) => (a == null ? "nicht angegeben" : a);
     const audit = [...S.audit, { id: uid(), aktion: "material_verbrauchsart_gesetzt",
@@ -558,7 +570,7 @@ const kv = {
     await sSet(MATERIAL_KEY, { ...S,
       inventar: S.inventar.map((a) => (a && a.id === id ? neu : a)), audit });
     await logEreignis({ domaene: "material", aktion: "material_verbrauchsart_gesetzt",
-      akteur: mich || "Material", rolle: rolle || null, ref: id, grund: clean(grund) || null,
+      akteur: mich, rolle: rolle || null, ref: id, grund: clean(grund) || null,
       vorher: `Verbrauchsart: ${wort(vorher)} · draußen ${standVorher.draussen}`,
       nachher: `Verbrauchsart: ${wort(nachher)} · draußen ${standNachher.draussen}`,
       details: { name: alt.name, verbrauchsart: nachher, vorher,

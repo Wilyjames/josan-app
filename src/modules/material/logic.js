@@ -29,7 +29,7 @@ import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
 import { statusWirkung } from "../../lib/lohn.js";
 import { periodenKey, periodenLabel } from "../kraftstoff/logic.js";
 // 01.10.2026 · décision 38 — la règle du Verbrauch par article (fichier pur, sans import).
-import { verbrauchSaldo, verbrauchsartVon } from "./verbrauchsart.js";
+import { verbrauchSaldo, verbrauchsartVon, verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "./verbrauchsart.js";
 export { periodenKey, periodenLabel };
 export { MAT_STATUS };
 
@@ -956,13 +956,27 @@ export function artikelStand(artikel, bewegungen = [], { verbrauch = null } = {}
   //  `verbrauch` ABSENT (`null`) = le lecteur ne l'a pas fourni : le compte
   //  reste celui d'avant, c'est-à-dire le défaut de la décision.
   // ------------------------------------------------------------------
-  const saldo = verbrauchSaldo(artikel, [
-    ...(Array.isArray(verbrauch) ? verbrauch : []),
-    ...(bewegungen || []).filter((b) => b && b.typ === "verbrauch"),
-  ]);
+  //
+  //  D'OÙ VIENNENT LES LIGNES. Les `verbrauch` fournis (les portes du
+  //  repository) ou égarés dans `bewegungen` priment ; à défaut, le solde
+  //  que la lecture du magasin a attaché à la fiche (`verbrauchSaldo`,
+  //  `verbrauchsart.js#inventarMitVerbrauch`) — c'est par lui que les écrans
+  //  qui ne reçoivent que les `bewegungen` comptent comme la porte. Jamais
+  //  les deux : un même Verbrauch ne se solde pas deux fois.
+  const egare = (bewegungen || []).filter((b) => b && b.typ === "verbrauch");
+  const ausZeilen = Array.isArray(verbrauch) || egare.length > 0;
+  const getragen = artikel && artikel[VERBRAUCH_SALDO_FELD];
+  const saldoJe = ausZeilen
+    ? verbrauchSaldo(artikel, [...(Array.isArray(verbrauch) ? verbrauch : []), ...egare]).jeBaustelle
+    : (verbrauchSoldiert(artikel) && getragen && getragen.jeBaustelle) ? getragen.jeBaustelle : {};
   let ausgebucht = 0;
   const verbrauchUeberDraussen = {};
-  for (const [k, m] of Object.entries(saldo.jeBaustelle)) {
+  for (const [roh, m] of Object.entries(saldoJe)) {
+    // La Baustelle du Verbrauch (son texte de Schicht) et celle du mouvement
+    // s'écrivent parfois à la casse près : elles se rapprochent par
+    // `normName`, la règle de tout le module, jamais par ressemblance.
+    const k = Object.prototype.hasOwnProperty.call(je, roh) ? roh
+      : (Object.keys(je).find((x) => normName(x) === normName(roh)) || roh);
     const dehors = Math.max(0, je[k] || 0);
     const eff = Math.min(m, dehors);
     if (eff > 0) { je[k] = (je[k] || 0) - eff; ausgebucht += eff; }

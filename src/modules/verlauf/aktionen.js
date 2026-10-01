@@ -1074,6 +1074,10 @@ export const AKTION_LABEL = {
   // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
   material_verbrauch_erfasst: "Verbrauch bestätigt",
   material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
+  // 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
+  // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
+  // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
+  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
   material_verlust: "Material als verloren gemeldet",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
