@@ -74,3 +74,23 @@ Les quatre fenêtres rouvertes sont de la capacité, pas seulement des fenêtres
 | Fenêtre 1 | le Wortlaut, les fusions, les rouges, la chaîne, le déploiement, et la pose des lignes d'App.jsx que les agents écrivent | elle seule fusionne, pousse et déploie |
 
 Reste sans titulaire, dans l'ordre du dossier : L4, S1 à S4, S6 à S8, L5, L3b, L6, S9 à S12, F3, et QM1 qui attend le oui de Wilfrid.
+
+## L'état à 07h30 le 01.10 (après vingt-deux fusions)
+
+| Mission | État |
+|---|---|
+| L3, I1, I2 | LIVRÉS et fusionnés (Postfach et ses quatre tris ; la file des écarts de paie qui trouve son appelant ; W7 câblé et F1 vérifié) |
+| K1 | LIVRÉ et fusionné, avec ses deux portes de retour trouvées en se balayant lui-même |
+| S5 | LIVRÉE et fusionnée : R13 et R16 existent. DEUX portes rouges au balayage (double appui, chemin de retour) en correction chez la fenêtre 4 |
+| G1, G2, G5 | LIVRÉES et fusionnées (le projet de déclaration, la mesure de l'ArbZG sans rien qui refuse, la prévision qui compte avant de fermer) |
+| L4, S1, S2, S3 | EN VOL (agents) |
+| G3, G4 | à la fenêtre 5 : G3 maintenant, G4 avec les durées en paramètre dont le défaut est « non choisie » |
+| K2, K3 | ÉCRITES par la fenêtre 3. K2 attend la décision de Wilfrid sur la bascule de lecture vers les tables |
+| QM1 | ÉCRITE, hors vagues, attend le oui de Wilfrid sur le profil (sept questions au §21 du concept) |
+| F3 | ÉCRITE (update 14, la dernière part entière des dix-huit) |
+| B1 | ÉCRITE : les 49 portes de dokumentAblage hors du corpus du balayage. Précédent mesuré par K1 : la façade peut rester, c'est l'export qui doit être canonique |
+| B2 | ÉCRITE : la loi du pouce ne compte pas les dépliants. À ne pas lancer pendant une bascule |
+| B3 | ÉCRITE : `qualis` n'a pas de marque de non-lu, et la marque ne se pose pas sur un seul écran |
+| S4, S6, S7, S8, L5, L3b, L6, S9 à S12 | écrites, jamais lancées |
+
+Règle apprise aujourd'hui et à garder : toute porte neuve s'exporte dans la forme canonique que le balayage VOIT, et se vérifie porte par porte avec `--tor`. Un total vert ne prouve rien sur une porte invisible, et les deux rouges de S5 ne sont apparus qu'au moment où ses portes sont devenues visibles.
