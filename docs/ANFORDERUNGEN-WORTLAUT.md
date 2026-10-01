@@ -6455,3 +6455,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    pas de la bascule se construit maintenant, et la bascule elle-même reste
    un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
    après ces neuf, et n'est pas urgente (clause 295).]
+
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 14h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+
+[→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
+   neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
+   ensemble. Ce que cela rencontre, et que la fenêtre 1 dit au lieu de le
+   taire : la machine porte 7,4 Go, elle est à 486 Mo libres avec deux agents
+   et une suite complète en vol, et la clause 285 de Wilfrid lui-même fixe le
+   plancher à 500 Mo, parce qu'un agent lancé sur une machine pleine tombe. La
+   voie qui tient les deux ordres est l'arbre DISTANT : un agent lancé dans un
+   environnement de nuage ne prend aucune mémoire ici. La fenêtre 1 lance les
+   agents à distance quand cette voie est ouverte, et localement un par
+   créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
+   pousse, et la fenêtre 1 seule fusionne.]
