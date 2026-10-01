@@ -6588,3 +6588,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    une faute de la fenêtre 1, pas de la fenêtre. Ce qui ne change pas : une
    seule main fusionne et pousse v2-socle, un seul navigateur par compte, et
    chaque fenêtre dit avant d'écrire dans un fichier qu'une autre tient.]
+
+« et des que tu peux deployer n hesite pas a le faire stagin et production... » (01.10.2026, 13h55 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (304) ON DÉPLOIE DÈS QU'ON PEUT, STAGING ET PRODUCTION, SANS ATTENDRE. La
+   clause 265 (tout ce qui est vert se déploie) et la 300 (les deux mondes
+   identiques, par `deploy:beide`) reçoivent leur cadence : chaque tête verte
+   part, et la fenêtre 1 n'attend ni une fin de journée ni un lot. La bascule
+   en cours est celle de la fenêtre 6 ; la suivante est celle de la fenêtre 1
+   dès que sa chaîne est verte, puis chaque fois qu'une fusion le permet. Ce
+   qui ne change pas : un seul porteur à la fois, la suite complète verte de
+   PREMIÈRE main avant chaque bascule, les trois preuves d'identité après, et
+   si la garde de la session de la fenêtre 1 refuse la commande de production,
+   le second ordinateur ou la main de Wilfrid la passe, jamais une autre
+   fenêtre à qui la sienne l'a refusée.]
