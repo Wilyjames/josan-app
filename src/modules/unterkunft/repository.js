@@ -2006,3 +2006,45 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
       text: clean(text), ziel: { view: "unterkunft" } });
   return true;
 }
+
+// ------------------------------------------------------------
+//  WORTLAUT 322 — LE DERNIER TOUR DE LA PRÜFUNG, VISIBLE.
+//
+//  LE DÉFAUT QUE J'AI TROUVÉ À L'ÉCRAN, le 01.10 à 23 h 30, en cherchant la
+//  preuve que le veilleur travaille : RIEN NE SE VOYAIT. Aucun candidat
+//  inscrit, aucune trace, et donc aucun moyen de distinguer deux situations
+//  opposées :
+//   · le veilleur a tourné et s'est ABSTENU à juste titre (personne du monde
+//     de démonstration n'a d'adresse de chantier, donc la question n'a pas
+//     d'objet) ;
+//   · le veilleur n'a PAS tourné du tout.
+//
+//  J'avais bâti le compte rendu que la fenêtre intégratrice avait demandé
+//  (« ce que le tour écarte, il le NOMME »), et je l'avais laissé mourir dans
+//  la mémoire du veilleur. C'est mon propre reproche favori : la règle est
+//  juste, et rien ne l'appelle.
+//
+//  Ce que cette porte garde est donc un ÉTAT, pas un acte : l'heure du dernier
+//  tour, ce qu'il a pu lire, ce qu'il a inscrit, retiré, et écarté avec les
+//  causes. Elle n'écrit PAS au Verlauf : un veilleur passe toutes les
+//  secondes, et le registre des actes humains ne doit pas être noyé par le
+//  battement d'une machine.
+// ------------------------------------------------------------
+// ============================================================
+//  LE COMPTE RENDU DU TOUR N'EST PAS UN MAGASIN — retiré le 02.10.
+//
+//  Il a vécu ici une nuit, sous `state:unterkunft_pruefung`, et trois
+//  gardes de la maison ont rougi d'un coup, chacune avec raison :
+//   · n°158 — une porte qui écrit sans laisser de trace au Verlauf ;
+//   · la garde des écritures muettes — `unterkunft` figure parmi les
+//     modules qui tracent TOUT, et je lui avais fait perdre ce rang ;
+//   · la portée de la sauvegarde — une clé `state:` hors de BACKUP_KEYS
+//     se perd sans bruit à la restauration.
+//
+//  Les trois disent la même chose, et elles ont raison : ce compte rendu
+//  n'est l'acte de personne et ne survit à rien. Il décrit le DERNIER tour
+//  de CETTE session ; après un rechargement, le veilleur repasse dans la
+//  seconde et le réécrit. Le persister n'achetait rien et créait une dette.
+//  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
+//  pruefung.js), posé par le veilleur et lu par l'écran.
+// ============================================================

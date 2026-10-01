@@ -47,7 +47,9 @@ import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter } from "./en
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
-import { planungsDistanz, MATRIX_ART } from "../einsatzsteuerung/logic.js";
+import { planungsDistanz, MATRIX_ART, darfRanken, distanzLage }
+  from "../einsatzsteuerung/logic.js";
+import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 /** Les jours planifiés par homme et par Baustelle, avec la nuit.
  *
@@ -72,8 +74,22 @@ function tageAusPlan(weeks) {
           if (!name) continue;
           const schluessel = `${titel}\u0000${name}`;
           const eintrag = je.get(schluessel)
-            || { baustelle: titel, name, tage: new Set(), nacht: null };
+            || { baustelle: titel, name, tage: new Set(), nacht: null,
+              kastenAdr: "", kastenAdrTag: "" };
           eintrag.tage.add(iso);
+          // L'ADRESSE DU KASTEN VOYAGE AVEC L'ENTRÉE (App.jsx l. 10282, et le
+          // texte des Stammdaten : « Eine für eine Woche gesetzte
+          // Kasten-Adresse hat Vorrang »). Elle manquait ici, et ce module
+          // lisait le carnet d'adresses SEUL : mesuré au navigateur le 02.10,
+          // six cas d'un chantier dont le Kasten portait « Bahnhofstraße 1,
+          // 55232 Alzey » sortaient « nicht beurteilbar — fehlt: Entfernung »,
+          // et le tour automatique n'inscrivait personne. Deux adresses pour
+          // un même couple se départagent par le JOUR : la plus récente est
+          // celle qui vaut, parce qu'un plan se corrige vers l'avant.
+          const kadr = clean(b.addr);
+          if (kadr && (!eintrag.kastenAdr || iso >= eintrag.kastenAdrTag)) {
+            eintrag.kastenAdr = kadr; eintrag.kastenAdrTag = iso;
+          }
           // `null` n'est pas `false` : un horaire illisible ne fait pas d'une
           // équipe de nuit une équipe de jour.
           const nacht = istNachtschicht(tagInfo && tagInfo.uhrzeit);
@@ -141,7 +157,13 @@ export function faelleAusPlan({
 
   const faelle = [...je.values()].map((e) => {
     const ma = (mitarbeiter || []).find((x) => gleicherName(x.name, e.name)) || null;
-    const adr = adressBuch[e.baustelle] || "";
+    // LE CARNET NE SE LIT PLUS AU CARACTÈRE PRÈS. L'index direct était
+    // exactement le défaut n°399, reproduit trois fois en production : le
+    // carnet PORTAIT l'adresse et l'Unterkunft répondait « keine Adresse
+    // hinterlegt », parce que le nom arrive du plan par un champ libre.
+    // `baustellenAdresse` est le seul passage autorisé, et elle ne se replie
+    // jamais sur le nom du chantier.
+    const adr = clean(e.kastenAdr) || baustellenAdresse(adressBuch, e.baustelle);
     const tage = [...e.tage].sort();
     // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE (clause 269) : un lit sur
     // un AUTRE chantier n'est pas un lit ici, et le dossier sortait sinon en
@@ -160,7 +182,16 @@ export function faelleAusPlan({
       ? planungsDistanz(distanzMatrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adr }) : null;
     const ausAnfrage = tankAnfragen ? kmEinfachAusAnfragen({ anfragen: tankAnfragen,
       maId: (ma && ma.id) || "", maName: e.name, baustelle: e.baustelle }) : null;
-    const routeKm = gem ? gem.km
+    // LE RELEVÉ À LA MAIN SUBIT LA MÊME RÈGLE QUE LA MATRICE — 02.10,
+    // clause 341. Il passait devant tout, sans qu'on regarde d'où il venait :
+    // OSRM muet, `holenMitQuelle` retombe sur la ligne droite ×1,3, et cette
+    // devinette décidait à l'écran de qui a besoin d'un lit, pendant que le
+    // tour automatique la refusait (`darfRanken`). Les deux disent maintenant
+    // la même chose. Une mesure sans source déclarée n'est pas promue :
+    // `distanzLage` rend « unbekannt », et l'inconnu ne décide pas.
+    const gemRank = gem && gem.km != null
+      && darfRanken(gem.lage || distanzLage(gem.quelle));
+    const routeKm = gemRank ? gem.km
       : (ausMatrix && ausMatrix.rankfaehig && ausMatrix.km != null ? ausMatrix.km : ausAnfrage);
     const verlauf = tankAnfragen
       ? tankProTagAusVerlauf({ anfragen: tankAnfragen, weeks: weeks || [],
@@ -284,16 +315,79 @@ export const UEBERGANGEN_TEXT = Object.freeze({
   wohnort_unbekannt: "Wohnort unbekannt",
   baustellen_adresse_unbekannt: "Adresse der Baustelle unbekannt",
   wohnt_in_der_naehe: "wohnt in der Nähe",
+  ruhe_aber_nah: "Ruhezeit zu kurz, wohnt aber in der Nähe — Schichtplan prüfen",
+  // LE MANQUE N EST PAS TOUJOURS LA DISTANCE : `orientierungVon` rend aussi
+  // « angaben_fehlen » pour la règle de frais, le taux kilométrique, la
+  // consommation ou le prix du carburant. Écrire ici « Entfernung fehlt »
+  // aurait donc menti une fois sur deux. Le compte rendu dit le NOMBRE et
+  // renvoie au filtre « Angaben fehlen » de l écran, qui porte le détail
+  // dossier par dossier.
+  nicht_beurteilbar: "nicht beurteilbar — Angaben fehlen",
   kein_objekt: "keine Grundlage für eine Unterkunft",
 });
 
-/** La cause, lue sur le dossier et jamais devinée. */
+/** Une distance RELEVÉE, par l'une des trois voies que la maison mesure : la
+ *  mesure à la main, la matrice du Wochenplan quand elle est rankfähig, ou la
+ *  route que Kraftstoff a calculée pour une demande de cet homme. Jamais une
+ *  distance devinée, et jamais zéro pris pour une mesure. */
+export function streckeGemessen(fall) {
+  const km = (fall || {}).routeKm;
+  return typeof km === "number" && Number.isFinite(km) && km > 0;
+}
+
+/** UN REPOS TROP COURT, MESURÉ. `gemessen: false` veut dire « le plan n'a pas
+ *  été lu », et ne se confond pas avec « aucun repos trop court ». */
+export function ruheVerstossGemessen(fall) {
+  const e = (fall || {}).erholung || {};
+  return e.gemessen === true && Number(e.anzahl) > 0;
+}
+
+/** La cause, lue sur le dossier et jamais devinée.
+ *
+ *  L'ORDRE DIT CE QUI BLOQUE VRAIMENT, et il a changé le 02.10 à l'écran. Mon
+ *  premier jet accusait le carnet d'adresses dès que le chantier n'y figurait
+ *  pas — y compris sur un cas dont l'écran affichait 78,2 km MESURÉS. Un motif
+ *  qui envoie remplir un carnet alors que la distance est connue fait perdre
+ *  une heure et laisse le vrai manque intact. Une distance relevée se dit donc
+ *  d'abord, et le carnet n'est mis en cause que lorsqu'il manque réellement. */
 export function uebergangenGrund(fall) {
   const f = fall || {};
-  if (!clean(f._start)) return "wohnort_unbekannt";
-  if (!clean(f._ziel)) return "baustellen_adresse_unbekannt";
+  const gemessen = streckeGemessen(f);
+  if (ruheVerstossGemessen(f) && clean(f.plzStufe) === "nah") return "ruhe_aber_nah";
+  if (!gemessen && !clean(f._start)) return "wohnort_unbekannt";
+  if (!gemessen && !clean(f._ziel)) return "baustellen_adresse_unbekannt";
   if (clean(f.plzStufe) === "nah") return "wohnt_in_der_naehe";
   return "kein_objekt";
+}
+
+/** LA CLÉ DU DERNIER TOUR, dans le cache de session. Ce n'est pas un
+ *  magasin : un compte rendu de tour ne survit pas au tour (voir la note
+ *  laissée dans repository.js le 02.10). */
+export const UNTERKUNFT_LAUF_QK = ["unterkunft", "pruefung-lauf"];
+
+/** Ce que l'écran a besoin de savoir d'un tour, et rien de plus.
+ *
+ *  POURQUOI CELA EXISTE. Sans compte rendu, « aucun candidat inscrit » ne
+ *  se distingue pas de « le veilleur n'a pas tourné » : mesuré à l'écran le
+ *  01.10 à 23 h 30, et c'est le genre de silence qui fait croire qu'une
+ *  machine travaille alors qu'elle dort. */
+export function laufFassen(lauf) {
+  const l = lauf && typeof lauf === "object" ? lauf : {};
+  return {
+    am: clean(l.am) || new Date().toISOString(),
+    gelesen: !!(l.praemissen && l.praemissen.tragfaehig),
+    fehlt: Array.isArray(l.praemissen && l.praemissen.fehlt) ? l.praemissen.fehlt : [],
+    faelle: Array.isArray(l.faelle) ? l.faelle.length : 0,
+    angelegt: Array.isArray(l.anlegen) ? l.anlegen.length : 0,
+    entfernt: Array.isArray(l.entfernen) ? l.entfernen.length : 0,
+    // Le compte rendu, avec ses causes et ses noms : c'est lui qui rend un
+    // manque visible au lieu de le laisser passer pour un silence.
+    bericht: Array.isArray(l.bericht) ? l.bericht.map((b) => ({
+      grund: clean(b.grund), text: clean(b.text),
+      anzahl: Number(b.anzahl) || 0,
+      namen: Array.isArray(b.namen) ? b.namen.map((n) => clean(n)).filter(Boolean) : [],
+    })) : [],
+  };
 }
 
 /** La clé d'un candidat, la MÊME que celle du refus de doublon de la porte
@@ -314,6 +408,20 @@ export function kandidatSchluessel({ mitarbeiterName, baustelle, von } = {}) {
  *
  *  Les raisons se séparent donc par le point médian que l'écran emploie
  *  déjà partout ailleurs. */
+/** Les motifs d'un dossier, SANS répétition, et le repos avec eux.
+ *
+ *  Deux producteurs écrivent la même phrase : `signalFuerFall` l'ajoute aux
+ *  raisons du signal, et `erholungGrund` la rend pour l'écran. Les coller
+ *  bout à bout donnait la même phrase deux fois sur la fiche du candidat. */
+export function motivListe(fall) {
+  const f = fall || {};
+  const liste = Array.isArray(f.motiv) ? f.motiv.map((m) => clean(m)).filter(Boolean)
+    : [clean(f.motiv)].filter(Boolean);
+  const ruhe = erholungGrund(f);
+  if (ruhe && !liste.includes(ruhe)) liste.push(ruhe);
+  return [...new Set(liste)];
+}
+
 export function motivText(motiv) {
   if (Array.isArray(motiv)) return motiv.map((m) => clean(m)).filter(Boolean).join(" · ");
   return clean(motiv);
@@ -347,6 +455,17 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     // un cas dont les données manquent ne sont pas des candidats — le dernier
     // se dit à l'écran comme « Angaben fehlen », il ne s'inscrit pas comme un
     // besoin qu'on n'a pas établi.
+    // UN CAS QU'ON NE PEUT PAS JUGER SE NOMME, LUI AUSSI. Mesuré à l'écran
+    // le 02.10 : « 27 Fälle geprüft · 0 neu · 0 entfernt » et rien d'autre,
+    // alors que treize dossiers portaient « fehlt: Entfernung ». Le compte
+    // rendu laissait donc croire qu'il n'y avait rien à faire, quand il y
+    // avait treize distances à relever. L'orientation reste la décision de
+    // la règle, et le tour ne la discute pas : il en rend compte.
+    if (f.orientierung === "angaben_fehlen") {
+      uebergangen.push({ mitarbeiterName: clean(f.mitarbeiterName),
+        baustelle: clean(f.baustelle), grund: "nicht_beurteilbar" });
+      continue;
+    }
     if (f.orientierung !== "unterkunft_pruefen") continue;
     // ============================================================
     //  LA QUESTION DU LOGEMENT DOIT AVOIR UN OBJET.
@@ -378,10 +497,32 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     //  garde le droit d'inscrire à la main ce que la machine n'a pas inscrit.
     //  C'est l'inscription AUTOMATIQUE qui se tait, pas la lecture.
     // ============================================================
+    //  ━━ CE QUE L'ÉCRAN M'A APPRIS LE 02.10, ET QUI A ÉLARGI LA GARDE ━━
+    //
+    //  Dans le monde de démonstration, cinq cas portaient « UNTERKUNFT
+    //  PRÜFEN » à l'écran avec pour motif « Ruhezeit zwischen zwei Schichten
+    //  nur 1 h (ArbZG: 11 h) », et le tour les écartait tous les cinq. Le
+    //  premier affichait 78,2 km MESURÉS. Deux manques, pas un :
+    //   · une distance RELEVÉE est le fait le plus fort du module, et elle
+    //     n'avait aucun poids ici parce que la garde ne regardait que
+    //     l'estimation par PLZ, laquelle exige les DEUX adresses ;
+    //   · onze heures de repos sont une LOI (ArbZG §5), mesurée entre deux
+    //     Schichten réelles par `ruheVerstoesse`, et non la famille « ruhe »
+    //     qui compte les jours d'affilée. Elle ne désigne pas tout le monde :
+    //     elle désigne ceux dont le plan la viole vraiment.
+    //
+    //  Le danger d'origine reste écarté : la famille « ruhe » seule, sans
+    //  distance et sans repos mesuré, n'ouvre toujours rien. Et un repos trop
+    //  court chez quelqu'un dont on SAIT qu'il habite à côté ne s'inscrit pas
+    //  comme un besoin de logement : c'est le plan des Schichten qu'il faut
+    //  reprendre, et le compte rendu le dit avec ces mots.
     const familien = Array.isArray(f.signalFamilien) ? f.signalFamilien : [];
+    const nah = clean(f.plzStufe) === "nah";
     const objekt = f.stand === "kandidat"
       || familien.includes("kosten")
-      || (clean(f.plzStufe) && clean(f.plzStufe) !== "nah");
+      || streckeGemessen(f)
+      || (ruheVerstossGemessen(f) && !nah)
+      || (clean(f.plzStufe) && !nah);
     if (!objekt) {
       // ELLE NE PASSE PAS EN SILENCE. Un tour qui écarte sans le dire rend
       // le manque invisible : personne ne saurait qu'il faut compléter une
@@ -415,7 +556,13 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
       // `erholungGrund`, la même que l'écran affiche : une seule écriture du
       // même fait, sinon l'homme lirait dans la liste un motif qui ne
       // correspond pas à ce qu'il voit sur le dossier.
-      grund: [motivText(f.motiv), erholungGrund(f)].filter(Boolean).join(" · ")
+      // 02.10, lu sur la fiche d'un candidat au navigateur : « Ruhezeit
+      // zwischen zwei Schichten nur 1 h (ArbZG: 11 h) » y figurait DEUX FOIS.
+      // `signalFuerFall` ajoute déjà la phrase du repos aux raisons du signal,
+      // et je l'ajoutais une seconde fois ici. Le dédoublonnage se fait sur la
+      // LISTE, pas sur la chaîne jointe : deux motifs qui se ressemblent
+      // restent deux motifs, mais le même mot pour mot n'est qu'un.
+      grund: motivListe(f).join(" · ")
         || "Automatisch ausgewählt: Unterkunft prüfen",
       quelle: "automatisch",
     };

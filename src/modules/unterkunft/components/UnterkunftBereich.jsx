@@ -21,7 +21,7 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
 import { REGELN_STANDARD } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
 import { gleicherName } from "../../../lib/format.js";
-import { distanceKm } from "../../../lib/geo.js";
+import { heuteIso } from "../../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
 // WORTLAUT 269 — « le module unterkunft doit être également lié au
@@ -33,6 +33,8 @@ import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 // Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
 // « Entfernung unbekannt ». Même porte de lecture que le Wochenplan.
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+import { MATRIX_ART, darfRanken } from "../../einsatzsteuerung/logic.js";
+import { holenMitQuelle } from "../../einsatzsteuerung/strecke-holen.js";
 // 01.10.2026 : le rôle du jour dans la voiture — un passager ne paie pas le
 // carburant de celui qui conduit (concept Unterkunft et Tankgeld, §8). La
 // SOURCE est celle de la pastille F / M du Wochenplan : les Fahrgemeinschaften
@@ -217,17 +219,66 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
 
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */
+  // ============================================================
+  //  CE QU'UN HOMME RELÈVE ICI S'ENREGISTRE — Wortlaut 341.
+  //
+  //  Wilfrid a répondu « oui » à la question que j'avais laissée ouverte le
+  //  02.10 : ce relevé ne vivait que dans l'état de ce composant, donc le
+  //  veilleur d'arrière-plan — qui ne lit que des magasins — ne le voyait
+  //  JAMAIS. Un homme pouvait lire 78 km à l'écran sur un dossier que la
+  //  Prüfung automatique tenait pour « nicht beurteilbar », et recommencer le
+  //  même clic le lendemain.
+  //
+  //  IL N'Y A PAS DE MAGASIN NEUF. La maison a déjà celui des distances
+  //  relevées — la matrice et sa porte — avec sa garde du droit « plan », sa
+  //  trace au Verlauf (avant → après, motif) et son refus du doublon. Un
+  //  second magasin aurait été un second endroit où chercher la même chose.
+  //
+  //  ET LA SOURCE SE DIT. `distanceKm` rend un nombre nu et retombe en
+  //  silence sur la ligne droite ×1,3 : l'écrire comme un relevé promouvrait
+  //  une devinette au rang de mesure, et `darfRanken` la laisserait alors
+  //  décider qui part sur quel chantier. `holenMitQuelle` nomme ce qu'il a
+  //  obtenu, et la case porte `route` ou `luftlinie`.
+  //
+  //  L'AFFICHAGE NE DÉPEND PAS DE L'ÉCRITURE. Le relevé se montre tout de
+  //  suite ; s'il ne peut pas s'enregistrer (pas le droit d'écrire au plan),
+  //  l'homme garde son chiffre à l'écran et le refus se dit avec son motif.
+  // ============================================================
   const messen = async (fall) => {
     const k = `${fall.baustelle}\u0000${fall.mitarbeiterName}`;
     if (!fall._start || !fall._ziel) {
       if (toast) toast(tt("Start- oder Baustellenadresse fehlt — Entfernung bleibt unbekannt."));
       return;
     }
+    let gefunden = null;
     try {
-      const km = await distanceKm(fall._start, fall._ziel);
-      if (km == null) { if (toast) toast(tt("Entfernung konnte nicht berechnet werden.")); return; }
-      setGemessen((g) => ({ ...g, [k]: { km } }));
-    } catch { if (toast) toast(tt("Entfernung konnte nicht berechnet werden.")); }
+      gefunden = await holenMitQuelle({ von: fall._start, nach: fall._ziel });
+    } catch { gefunden = null; }
+    if (!gefunden || gefunden.km == null) {
+      if (toast) toast(tt(gefunden && gefunden.grund
+        ? gefunden.grund : "Entfernung konnte nicht berechnet werden."));
+      return;
+    }
+    // LE RELEVÉ GARDE SA SOURCE JUSQUE DANS L'AFFICHAGE : sans elle, l'écran
+    // jugerait sur une ligne droite que le tour automatique refuse, et les
+    // deux se contrediraient sur le même dossier (c'est ce que la clause 341
+    // vient fermer).
+    setGemessen((g) => ({ ...g,
+      [k]: { km: gefunden.km, quelle: gefunden.quelle, lage: gefunden.lage } }));
+    if (!darfRanken(gefunden.lage) && toast) {
+      toast(tt("Entfernung nur geschätzt (Luftlinie) — sie entscheidet nicht."), "warn");
+    }
+    try {
+      await distanzRepository.setzen(
+        { art: MATRIX_ART.MA_BAU, von: fall._start, nach: fall._ziel },
+        { km: gefunden.km, quelle: gefunden.quelle, lage: gefunden.lage, am: heuteIso() },
+        akteur, { grund: "Am Unterkunft-Schirm berechnet" });
+    } catch (e) {
+      // Le refus de la porte porte son texte (torWache le rédige) : on le
+      // montre tel quel plutôt qu'une phrase de circonstance.
+      if (toast) toast((e && e.message)
+        || tt("Entfernung angezeigt, aber nicht gespeichert."), "warn");
+    }
   };
 
   return (

@@ -13437,6 +13437,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* -- LES PARAMETRES DE LA CLAUSE 224. Chaque chiffre porte sa marque ;
       un seul geste les ouvre, et il fait 44 px. -- */
+/* -- WORTLAUT 322 : le bandeau du dernier tour automatique. En colonne, avec
+      des mots qui peuvent etre longs (les noms ecartes) : ils passent a la
+      ligne au lieu d elargir l ecran. -- */
+.uke-lauf{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word}
 .uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
  align-self:flex-start}
@@ -13571,7 +13575,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* 02.10.2026 : le bloc « Neu bewerten » d un cas de logement portait une
    classe que la feuille ne definissait pas (banc design.klassen-existieren) :
    la pastille, les motifs et l historique se posaient sans ecart. */
-.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
+.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0;overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
 .uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
