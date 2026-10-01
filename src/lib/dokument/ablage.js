@@ -792,10 +792,15 @@ const _ablageRoh = {
       ueberlaeufe: tirage.plan.ueberlaeufe.length,
       empreinte: tirage.empreinte || null,
       pruefungen: geprueft.pruefungen.join(", "),
+      // CE QUI N'A PAS PU ÊTRE VÉRIFIÉ entre au journal AUSSI. Une libération
+      // faite sans le plan en main a trois preuves examinées, pas quatre, et le
+      // dossier ne doit pas laisser croire le contraire.
+      nichtGemessen: geprueft.nichtGemessen.length ? geprueft.nichtGemessen.join(", ") : null,
     });
     return {
       dokument: neu, freigabe: freigabeStand(neu), label: BEREIT_ZUR_UNTERSCHRIFT,
       datei: tirage.datei, plan: tirage.plan,
+      pruefungen: geprueft.pruefungen, nichtGemessen: geprueft.nichtGemessen,
     };
   },
 

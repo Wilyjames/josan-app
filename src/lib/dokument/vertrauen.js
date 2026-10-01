@@ -217,7 +217,16 @@ export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, emp
   for (const z of zonen) {
     const art = txt(z.recht && z.recht.art);
     if (art === RECHT_ART.FUNKTION || art === RECHT_ART.KUNDE) {
-      if (ein === null) { ohne.push({ zone: z.id, label: z.label, gelesen: null }); continue; }
+      // LE PLAN N'A PAS ÉTÉ LU : on ne refuse pas, et on ne déclare pas servi
+      // non plus. Qui est planifié sur les Schichten ne se devine pas depuis la
+      // fiche du document, et cette porte ne lit que le magasin des documents.
+      // Un refus ici aurait fermé la libération à tout appelant qui n'a pas le
+      // plan en main (le Postfach du LN, par exemple) ; une acceptation l'aurait
+      // déclarée vérifiée sans l'avoir été. La troisième voie est la seule juste :
+      // la vérification N'A PAS EU LIEU, et `freigabePruefen` le DIT par
+      // `nichtGemessen` — la décision rangée ne compte alors que trois preuves
+      // examinées, pas quatre.
+      if (ein === null) continue;
       const codes = art === RECHT_ART.KUNDE ? SAKRA_CODES : (z.recht.codes || []);
       const leute = personenMitCodes(ein, codes);
       if (!leute.length) ohne.push({ zone: z.id, label: z.label, codes: codes.map(txt) });
@@ -253,14 +262,42 @@ export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, emp
     ohne.push({ zone: z.id, label: z.label, recht: art || null });
   }
   if (ohne.length) return refus("freigabe_zone_ohne_person", { pruefung: FREIGABE_PRUEFUNG.RECHTE, zonen: ohne });
+  // LES DESTINATAIRES, ET LA MÊME TROISIÈME VOIE. `null` = la liste n'a pas été
+  // lue : rien n'est refusé, rien n'est déclaré. `[]` ou une liste où personne
+  // n'a d'adresse de cloche = elle A été lue, et il n'y a personne à qui envoyer
+  // la version libérée : là, le refus est un fait.
   const leser = liste(empfaenger);
-  if (leser === null || !leser.some((p) => p && txt(p.an))) {
-    return refus("keine_empfaenger", {
-      pruefung: FREIGABE_PRUEFUNG.RECHTE,
-      gelesen: leser === null ? null : leser.length,
-    });
+  if (leser !== null && !leser.some((p) => p && txt(p.an))) {
+    return refus("keine_empfaenger", { pruefung: FREIGABE_PRUEFUNG.RECHTE, gelesen: leser.length });
   }
   return null;
+}
+
+/**
+ *  CE QUI A VRAIMENT ÉTÉ VÉRIFIÉ, ET CE QUI NE POUVAIT PAS L'ÊTRE.
+ *
+ *  Les quatre vérifications du §3.3 ne demandent pas les mêmes choses : la
+ *  première tient dans le document et son modèle, la deuxième exige une MESURE
+ *  du PDF, la troisième exige le PLAN et les destinataires. Un appelant qui n'a
+ *  pas le plan en main ne peut pas faire la troisième — et c'est une
+ *  information, pas une faute.
+ *
+ *  Rend `{ gemessen, nichtGemessen }` : deux listes de codes, et leur réunion
+ *  est toujours les quatre. La décision rangée n'inscrit comme PREUVES
+ *  EXAMINÉES que `gemessen` : une libération faite sans le plan dit trois
+ *  vérifications, pas quatre, et le dossier ne prétend rien.
+ */
+export function freigabeGemessen(gabarit, { plan = null, einsaetze = null, empfaenger = null } = {}) {
+  const gemessen = [];
+  const nicht = [];
+  const lesbar = !!(gabarit && typeof gabarit === "object" && Array.isArray(gabarit.abschnitte));
+  (lesbar ? gemessen : nicht).push(FREIGABE_PRUEFUNG.PFLICHT);
+  (plan && typeof plan === "object" ? gemessen : nicht).push(FREIGABE_PRUEFUNG.PDF);
+  // La troisième n'est MESURÉE que si le plan des Schichten ET les destinataires
+  // ont été lus : les deux moitiés du §3.3 ③, et une seule ne suffit pas.
+  (liste(einsaetze) !== null && liste(empfaenger) !== null ? gemessen : nicht).push(FREIGABE_PRUEFUNG.RECHTE);
+  (lesbar ? gemessen : nicht).push(FREIGABE_PRUEFUNG.PAPIER);
+  return { gemessen, nichtGemessen: nicht };
 }
 
 /**
@@ -321,7 +358,12 @@ export function freigabePruefen(dokument, gabarit, { plan = null, einsaetze = nu
   ]) {
     if (nein) return { refus: nein };
   }
-  return { pruefungen: [...FREIGABE_PRUEFUNGEN] };
+  // `pruefungen` ne liste QUE ce qui a été vérifié. La tentation était de rendre
+  // les quatre codes dès que rien n'a refusé : une vérification qui n'a pas eu
+  // lieu se serait alors inscrite au dossier comme une preuve examinée, et c'est
+  // le faux vert que tout ce fichier refuse.
+  const { gemessen, nichtGemessen } = freigabeGemessen(gabarit, { plan, einsaetze, empfaenger });
+  return { pruefungen: gemessen, nichtGemessen };
 }
 
 /**

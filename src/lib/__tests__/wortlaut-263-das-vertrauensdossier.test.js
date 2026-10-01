@@ -443,10 +443,22 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
     const ohne = V.freigabeRechtePruefen(dok, gabarit, { einsaetze: [], empfaenger: LESER });
     expect(ohne.code).toBe("freigabe_zone_ohne_person");
     expect(ohne.zonen.map((z) => z.zone).sort()).toEqual(["auftraggeber", "sakra"]);
-    // Einsätze NON LUS : la zone n'est pas déclarée servie, et le refus le dit
-    // par `gelesen: null` — pas par une liste vide de personnes.
-    const nichtGelesen = V.freigabeRechtePruefen(dok, gabarit, { einsaetze: null, empfaenger: LESER });
-    expect(nichtGelesen.zonen.every((z) => z.gelesen === null)).toBe(true);
+    // EINSÄTZE NON LUS : la troisième voie. Ni refus, ni « servi » — la
+    // vérification N'A PAS EU LIEU, et c'est `freigabePruefen` qui le dit par
+    // `nichtGemessen`. Un refus ici aurait fermé la libération à tout appelant
+    // qui n'a pas le plan en main ; une acceptation l'aurait déclarée vérifiée
+    // sans l'avoir été.
+    expect(V.freigabeRechtePruefen(dok, gabarit, { einsaetze: null, empfaenger: LESER })).toBeNull();
+    const ohnePlan = V.freigabePruefen(dok, gabarit, { plan: PLAN_OK(gabarit), einsaetze: null, empfaenger: LESER });
+    expect(ohnePlan.refus).toBeUndefined();
+    expect(ohnePlan.nichtGemessen).toEqual([V.FREIGABE_PRUEFUNG.RECHTE]);
+    expect(ohnePlan.pruefungen, "une vérification qui n'a pas eu lieu s'inscrit comme preuve")
+      .not.toContain(V.FREIGABE_PRUEFUNG.RECHTE);
+    expect(ohnePlan.pruefungen).toHaveLength(3);
+    // Et avec le plan ET les destinataires, les quatre sont mesurées.
+    const voll = V.freigabePruefen(dok, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: LESER });
+    expect(voll.nichtGemessen).toEqual([]);
+    expect(voll.pruefungen).toEqual([...V.FREIGABE_PRUEFUNGEN]);
     // FWD : la zone `vorgesetzter` est une zone de PROFIL, et elle se juge sur
     // LE DROIT, pas sur un dénombrement de comptes — il n'y a pas d'annuaire
     // des comptes dans le navigateur, et en inventer un serait pire que de ne
@@ -476,11 +488,25 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
 
   it("③ sans destinataire qui ait accès à l'app, libérer ne mène nulle part", () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
+    // LA LISTE A ÉTÉ LUE, ET ELLE EST VIDE : c'est un fait, et le refus l'est aussi.
     const ohne = V.freigabeRechtePruefen(dok, gabarit, { einsaetze: EINS(), empfaenger: [] });
     expect(ohne.code).toBe("keine_empfaenger");
     expect(ohne.gelesen).toBe(0);
-    const nie = V.freigabeRechtePruefen(dok, gabarit, { einsaetze: EINS(), empfaenger: null });
-    expect(nie.gelesen, "« pas lu » rendu comme « aucun »").toBeNull();
+    // Une liste lue où PERSONNE n'a d'adresse de cloche : même fait, même refus.
+    const ohneZugang = V.freigabeRechtePruefen(dok, gabarit, {
+      einsaetze: EINS(), empfaenger: [{ name: "Cem Muster", an: null }],
+    });
+    expect(ohneZugang.code).toBe("keine_empfaenger");
+    // ELLE N'A PAS ÉTÉ LUE : rien n'est refusé, et rien n'est déclaré vérifié.
+    expect(V.freigabeRechtePruefen(dok, gabarit, { einsaetze: EINS(), empfaenger: null })).toBeNull();
+    expect(V.freigabePruefen(dok, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: null }).nichtGemessen)
+      .toEqual([V.FREIGABE_PRUEFUNG.RECHTE]);
+    // Et sans PDF mesuré non plus, ce sont DEUX vérifications qui manquent au
+    // dossier — mais la mesure, elle, refuse : « sans mesure, pas de libération ».
+    expect(V.freigabeGemessen(gabarit, { plan: null, einsaetze: null, empfaenger: null }).nichtGemessen)
+      .toEqual([V.FREIGABE_PRUEFUNG.PDF, V.FREIGABE_PRUEFUNG.RECHTE]);
+    // Sans gabarit lisible, les quatre sont non mesurées.
+    expect(V.freigabeGemessen(null, {}).gemessen).toEqual([]);
   });
 
   it("④ une obligation manuscrite sans PDF n'a pas de chemin ; le modèle non lu se dit", () => {
