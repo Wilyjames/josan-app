@@ -625,14 +625,24 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //
   //  LE PROPRIÉTAIRE est le Teamleiter, l'un des trois profils que la matrice
   //  nomme pour le domaine `nichtkonformitaet` ; ce n'est pas une seconde
-  //  liste, c'est la même. La cible est le Postfach, qui porte déjà la section
-  //  « Audit-Probe » de l'AKTE : la file mène là où le dossier se lit.
+  //  liste, c'est la même.
+  //
+  //  LA CIBLE, ET POURQUOI ELLE A CHANGÉ (01.10.2026 · QM2). Elle était le
+  //  Postfach, « qui porte déjà la section Audit-Probe de l'AKTE » : c'était
+  //  le moins mauvais endroit tant que le registre n'avait pas d'écran. Il en
+  //  a un depuis QM2, et deux choses l'imposent. D'abord la file doit mener
+  //  là où le dossier SE TRAITE, et non à côté. Ensuite, mesuré par la
+  //  mission MENU-305 : la pastille de ces deux règles, posée sur l'entrée
+  //  « Postfach », REMPLAÇAIT le badge des documents ouverts — deux
+  //  populations différentes sous un seul nombre, c'est-à-dire un compte qui
+  //  ment. Les deux règles visent donc `abweichungen`, comme les trois
+  //  cloches du registre, et chacun des deux comptes retrouve son entrée.
   // ------------------------------------------------------------
   {
     regel: "nk_wirksamkeit_offen", herkunft: "konzept-db-r13",
     quellen: ["nkWirksamkeitOffen"],
     schwere: "rot", ic: "🔎", impakt: "sicherheit", schicht: "befund",
-    ziel: "postfach", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "teamleiter",
     text: "Korrektur gemeldet — Wirksamkeit prüfen",
     ursache: "Für einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand geprüft.",
   },
@@ -640,7 +650,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "nk_frist_ueberschritten", herkunft: "konzept-db-r13",
     quellen: ["nkFristUeberschritten"],
     schwere: "orange", ic: "⏰", impakt: "termin", schicht: "befund",
-    ziel: "postfach", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "teamleiter",
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
   },

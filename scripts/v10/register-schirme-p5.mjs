@@ -1135,6 +1135,123 @@ const appQuelle = (() => {
 const maDokumentGemountet = appQuelle.includes("<MaDokument")
   && appQuelle.includes('data-anker="ma-dokument-tor"');
 
+// QM2 (01.10.2026) — L'ECRAN DU REGISTRE DES ECARTS. Le composant, sa feuille,
+// ses mots dans les six langues et son banc existent ; sa PORTE appartient a
+// l integrateur (entree de menu et ligne d hote dans App.jsx). Tant qu elle
+// manque, le registre ne l affirme pas : un ecran declare que personne ne peut
+// atteindre serait un verdict qui parle au nom de l app.
+const nkRegisterGemountet = appQuelle.includes("<NkRegister")
+  && appQuelle.includes('view==="abweichungen"');
+
+// ------------------------------------------------------------
+//  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS.
+//
+//  Il est né d'un manque mesuré : le module portait ONZE opérations — les six
+//  étapes de la réforme R13, plus la réouverture — et son dépôt n'était
+//  appelé que trois fois dans toute l'application, les trois fois pour LIRE.
+//  Les dix écritures n'avaient aucun appelant. Les lecteurs existaient tous
+//  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
+//  l'écrivain qui manquait.
+// ------------------------------------------------------------
+const QM2_NK = [
+  "nk.schirm", "nk.kopf", "nk.filter", "nk.refus", "nk.ungelesen", "nk.leer",
+  "nk.liste", "nk.dossier", "nk.status", "nk.herkunft", "nk.fehlt",
+  "nk.schwere", "nk.wesentlich", "nk.sofort", "nk.wirksamkeit",
+  "nk.massnahmen", "nk.massnahme", "nk.massnahme.stand",
+  "nk.geste.erfassen", "nk.geste.bewerten", "nk.geste.sofort",
+  "nk.geste.ursache", "nk.geste.massnahme", "nk.geste.korrektur",
+  "nk.geste.zuruecknehmen", "nk.geste.wirksamkeit", "nk.geste.schliessen",
+  "nk.geste.wiedereroeffnen",
+  "nk.panel.erfassen", "nk.panel.bewerten", "nk.panel.sofort",
+  "nk.panel.ursache", "nk.panel.massnahme", "nk.panel.korrektur",
+  "nk.panel.zuruecknehmen", "nk.panel.wirksamkeit", "nk.panel.schliessen",
+  "nk.panel.wiedereroeffnen", "nk.panel.abbrechen", "nk.panel.senden",
+  // Les champs des panneaux : une recette qui remplit un formulaire vise un
+  // champ par son nom, jamais par sa position.
+  "nk.panel.herkunft", "nk.panel.ziel-art", "nk.panel.ziel", "nk.panel.titel",
+  "nk.panel.beschreibung", "nk.panel.schwere", "nk.panel.wesentlich",
+  "nk.panel.begruendung", "nk.panel.sofort-text", "nk.panel.ergebnis",
+  "nk.panel.art", "nk.panel.massnahme-text", "nk.panel.verantwortlich",
+  "nk.panel.frist", "nk.panel.korrektur-text", "nk.panel.ruecknahmegrund",
+  "nk.panel.wirksam", "nk.panel.nachweis", "nk.panel.wirksamkeit-text",
+  "nk.panel.schliessen-text", "nk.panel.oeffnungsgrund",
+  // Deux familles portent un suffixe variable, et c'est voulu : une étape
+  // manquante et un « pourquoi » se visent par leur code, pas par leur rang.
+  // « nk.fehlt.<code> » (bewertung, sofortmassnahme, ursache,
+  // ursache_unvollstaendig, massnahmen, korrektur, wirksamkeit, abschluss),
+  // « nk.filter.<code> » (offen, wirksamkeit, nicht_wirksam, geschlossen,
+  // alle) et « nk.panel.warum.<rang> » de 1 à 5.
+];
+
+if (nkRegisterGemountet) schirme.push({
+  id: "nk-register",
+  titel: "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 286 (les trois droits), 311 (le redessin), 301 (la vue aux quinze)",
+  phase: "QM2 (l'écran), S5 (le module et ses onze portes)",
+  datei: "src/modules/audit/components/NkRegister.jsx",
+  // Les QUINZE profils : signaler est ouvert à tous, et un droit sans porte
+  // n'est pas un droit. Ce que chacun VOIT reste borné par `nkSichtbarFuer` —
+  // les onze qui ne peuvent que signaler n'y voient que ce qu'ils ont signalé.
+  profile: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
+    "fuhrpark", "verwaltung", "material", "lnb", "qm"],
+  tueren: [{
+    weg: "QUALITÄT > Abweichungen & Maßnahmen",
+    sicht: "abweichungen", wirt: "src/legacy/App.jsx", anker: ["nk.schirm"],
+  }],
+  anker: QM2_NK,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "nk-r1",
+      titel: "Un registre non lu n'est pas un registre vide",
+      gesten: ["Ouvrir nk.schirm avant que la lecture du registre ait répondu."],
+      lesen: ["nk.ungelesen porte « nicht gemessen » ; nk.leer est ABSENT ; chaque compte de nk.filter porte « nicht gemessen » et non zéro."],
+    },
+    {
+      id: "nk-r2",
+      titel: "Les six étapes, dans l'ordre, et la clôture qui se refuse",
+      gesten: [
+        "Avec un profil qui tient le domaine : nk.geste.erfassen, remplir nk.panel.herkunft, nk.panel.ziel, nk.panel.titel, puis nk.panel.senden.",
+        "Sur le dossier né : nk.geste.bewerten, puis nk.geste.massnahme, puis nk.geste.korrektur sur la mesure, puis nk.geste.schliessen.",
+      ],
+      lesen: [
+        "Après la saisie, nk.dossier porte data-stand=\"erfasst\" et nk.fehlt.bewertung est rendu.",
+        "Après la correction déclarée, data-stand=\"korrektur_gemeldet\" et nk.fehlt.wirksamkeit est TOUJOURS rendu.",
+        "La clôture est refusée : nk.refus porte le code wirksamkeit_offen et son texte dit qu'une correction déclarée ne ferme rien.",
+      ],
+    },
+    {
+      id: "nk-r3",
+      titel: "Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse",
+      gesten: ["Ouvrir nk.schirm avec le profil Qualitätsmanagement, sur un dossier ouvert."],
+      lesen: [
+        "nk.geste.bewerten est actif — évaluer est sa matière.",
+        "nk.geste.schliessen est désactivé, et son title nomme le domaine « Nichtkonformität abschließen ».",
+      ],
+    },
+    {
+      id: "nk-r4",
+      titel: "Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+      gesten: [
+        "Faire naître un dossier avec un profil qui tient le domaine.",
+        "Rouvrir nk.schirm avec un profil qui n'a que le droit de signaler.",
+      ],
+      lesen: [
+        "nk.geste.erfassen est ACTIF pour lui : signaler est ouvert à tous les profils.",
+        "Le dossier d'autrui n'est pas rendu ; seul le sien l'est. nk.leer s'il n'a rien signalé, et jamais nk.ungelesen — la liste a bien été lue.",
+      ],
+    },
+    {
+      id: "nk-r5",
+      titel: "L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+      gesten: ["Sur un dossier dont la correction est déclarée : nk.geste.wirksamkeit, choisir « Nein, nicht wirksam » dans nk.panel.wirksam, remplir nk.panel.nachweis, puis nk.panel.senden."],
+      lesen: ["nk.dossier porte data-stand=\"wirksamkeit_fehlgeschlagen\" ; nk.status dit « Maßnahme nicht wirksam » ; la clôture reste refusée et nk.refus le dit."],
+    },
+  ],
+});
+
 if (maDokumentGemountet) {
   schirme.push({
     id: "ma-dokument",
@@ -1367,6 +1484,13 @@ if (!pflichtenGemountet) {
     + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
     + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
     + "elle entrera seule.");
+}
+if (!nkRegisterGemountet) {
+  console.log("nk-register N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<NkRegister> sous la vue « abweichungen ». L'ecran existe "
+    + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
+    + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
