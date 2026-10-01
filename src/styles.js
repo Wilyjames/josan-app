@@ -14136,14 +14136,23 @@ input[type=month].inp{width:calc(15ch + 44px)}
    boutons radio etaient rendus entre 13 et 22 px : la taille par defaut du
    navigateur, jamais revue. Ils passent a 24 px, ce qui est le minimum des
    regles d accessibilite pour une cible.
-   CE N EST PAS 44 PX, ET IL FAUT LE DIRE. La bonne maniere d atteindre
-   44 px est une zone de clic portee par l etiquette autour de la case, et
-   cette feuille la pose deja (voir label:has(> input[type=checkbox])). Mais
-   ces 755 cases ne sont pas dans une etiquette : leur parent est un div.
-   Les mettre dans une etiquette est un changement de BALISAGE, et le
-   balisage vit dans src/legacy/App.jsx, qui ne se touche pas. Je rends donc
-   ce que la feuille peut rendre, et je nomme ce qui manque plutot que de
-   laisser croire que la cible est a 44 px.
+   LA CASE N EST PAS LA CIBLE, ET JE L AI DIT FAUX UNE PREMIERE FOIS.
+   J avais ecrit ici que ces 755 cases avaient un div pour parent et qu il
+   fallait donc toucher au balisage pour atteindre 44 px. C etait faux, et
+   je l avais SUPPOSE au lieu de le mesurer. La cible d une case a cocher,
+   ce n est pas la case : c est l etiquette qui la porte, et cette feuille
+   lui donne deja 44 px (label:has(> input[type=checkbox])).
+   MESURE, apres coup, ecran par ecran : sur Stammdaten les 707 cases sont
+   dans une etiquette .lbl dont la zone de clic fait 330 sur 54 px. Sur
+   Kosten-Zuordnung, Lohn-Monat, Abwesenheiten, Dokumentation, le
+   Baustellen-Postfach, le Wochenplan et les Stundenloehne, toutes les cases
+   ont deja leur zone de 44 px.
+   UNE SEULE case de toute l application balayee n en a pas :
+   stammdaten.kombinationen.aktiv, zone de 24 sur 24 px, parent TD.c,
+   App.jsx ligne 16498. Celle-la seule demande une etiquette autour d elle,
+   donc un changement de balisage, donc App.jsx, qui ne se touche pas ici.
+   Les 24 px poses ci-dessous restent justes pour TOUTES les cases : ils
+   agrandissent le dessin de la case, ce que la zone de clic ne fait pas.
    MESURE : Stammdaten 707 cases de 13 px puis 24 px, Kosten-Zuordnung 41 de
    16 px puis 24 px, Lohn-Monat 5 de 22 px puis 24 px. Hauteur de page
    inchangee sur les trois. */
@@ -14202,6 +14211,125 @@ input[type=month].inp{width:calc(15ch + 44px)}
    barem.satz, sont rendues aux deux largeurs. */
 .geld-banner>.k2-in{min-width:0;max-width:100%}
 /* ---- fin LA BANDE REIHENFOLGE ---- */
+
+/* 13 · LES COMMANDES DES BANDEAUX, A LA HAUTEUR DE LEUR VOISINE (demande de
+   la fenetre integratrice, 01.10.2026). Au bureau, le bouton
+   « Feinjustierung » faisait QUINZE pixels de haut a cote d un selecteur de
+   33 : un lien nu, sans rembourrage, pose dans une rangee de commandes.
+   « Matrix fuellen » et « Simulation starten » portaient le meme defaut, et
+   les quatre pastilles de compte des memes bandeaux en faisaient 19.
+   LE PRECEDENT EST DANS CETTE FEUILLE, et il tranche la question de la
+   portee : sous 560 px, .geld-banner.reihe>.linkbtn recoit deja 44 px pour
+   TOUTES ces commandes, pastilles comprises. La maison les traite donc
+   uniformement au telephone ; les traiter uniformement au bureau n invente
+   rien, cela etend ce qui est deja decide.
+   La hauteur n est pas un nombre choisi au hasard : c est celle du
+   selecteur voisin, 33 px, que la fenetre 1 a nommee comme reference.
+   La borne commence a 561 px pour laisser la regle du telephone intacte.
+   MESURE a 1440 px : les sept commandes passent de 15 et 19 px a 33 px,
+   exactement la hauteur du selecteur. */
+@media screen and (min-width:561px){
+ .geld-banner>.linkbtn{min-height:33px;display:inline-flex;align-items:center;
+  padding:4px 10px;border-radius:8px}
+}
+/* ---- fin LES COMMANDES DES BANDEAUX ---- */
+
+/* ============================================================
+   LA COLONNE COLLANTE QUI COUVRAIT TOUT LE CADRE. 01.10.2026, constat de la
+   fenetre integratrice sur le Lager du Material, verifie a l endroit meme ou
+   la regle est nee.
+   ============================================================ */
+
+/* 14 · UNE SEULE COLONNE SUR ONZE ETAIT ATTEIGNABLE. Le Bestand du Material
+   rend un tableau de 1383 px dans un cadre de 330. Sa premiere colonne,
+   ARTIKEL, est collee a gauche et fait 325 px : elle couvre 325 des 330
+   pixels du cadre. Pousse a fond a droite, le doigt ne touche QUE ARTIKEL,
+   sur toute la largeur. Les dix autres colonnes existent et pas un de leurs
+   pixels n est accessible. L ecran etait inutilisable au telephone.
+   MESURE PAR CE QUE LE DOIGT TOUCHE, et non par des rectangles : un balayage
+   de elementFromPoint tous les quinze pixels, a la hauteur d une vraie
+   ligne. Les rectangles disaient que MINDEST, WERT et STANDORT etaient
+   visibles ; ils etaient RECOUVERTS. Un rectangle ne sait pas qui est
+   devant.
+   LA CAUSE N EST PAS UNE FAUTE, c est une portee. La regle vient du
+   04.09.2026 (R07, K-1843) et elle est juste : dans la matrice des
+   documents, 23 colonnes sur 6104 px, garder le nom du salarie sous les
+   yeux pendant qu on lit une colonne lointaine est exactement ce qu il faut.
+   Son selecteur, lui, prend tout .tbl dans un cadre a defilement, et il a
+   atteint un tableau ou la premiere colonne vaut tout le cadre.
+   LE REMEDE N EST DONC PAS DE RETIRER LE COLLANT, ce que j avais essaye
+   d abord. Le mesurer a montre le prix : sur la matrice des documents, sans
+   le collant, on perd le nom du salarie et on ne sait plus de qui parle la
+   ligne. Le bon remede est une BORNE : une colonne collee ne doit jamais
+   prendre plus de la moitie du cadre, parce qu au dela elle cache ce qu elle
+   est censee accompagner.
+   MESURE AUX DEUX ENDROITS, a 375 px, pousse a fond a droite :
+     Material / Bestand : colonne de 325 a 169 px, colonnes touchables de UNE
+     (ARTIKEL) a TROIS (ARTIKEL, STANDORT, actions), tableau de 1383 a
+     1228 px.
+     Dokumente et Scheine : colonne de 294 a 169 px, les DEUX colonnes
+     touchables avant comme apres (MITARBEITER et la colonne de document),
+     tableau de 6104 a 5979 px. Le collant garde donc son role.
+   Aucun texte vertical ne nait de l enroulement : le plus long nom,
+   « ATWS-Anlage (automatisches Warnsystem) », tient dans 169 px sur 103 px
+   de haut. */
+@media screen and (max-width:620px){
+ .table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{
+  max-width:45vw;white-space:normal;overflow-wrap:break-word}
+}
+/* ---- fin LA COLONNE COLLANTE ---- */
+
+/* 15 · LA ZEITERFASSUNG : DES FICHES QUI GARDAIENT LA LARGEUR D UN TABLEAU.
+   Constat de la fenetre integratrice, la fenetre 6 etant hors ligne.
+   Sous 620 px, .ze-tbl se transforme deja en fiches : les lignes deviennent
+   des blocs, les en-tetes sont retires du flux et chaque valeur porte son
+   libelle par data-label. Le dessin du telephone est donc deja fait, et il
+   est bon.
+   CE QUI RESTAIT : la table gardait min-width:max-content, pose a la ligne
+   3159 sur .tbl-wrap table pour permettre le defilement lateral d un VRAI
+   tableau. Devenue une pile de fiches, elle n a plus de colonnes a faire
+   defiler, mais elle prenait toujours la largeur de son contenu le plus
+   large : 369 px dans un cadre de 330. Chacune des seize fiches de l ecran
+   defilait donc lateralement de 39 px, pour rien.
+   L IDIOME EST DEJA DANS CETTE FEUILLE, applique ailleurs aux memes
+   conditions (voir .nw-karten table.tbl et .mbk .tbl) : une table devenue
+   fiches rend sa largeur minimale. On le pose ici aussi.
+   MESURE a 375 px : table de 369 a 330 px, les SEIZE cadres passent de
+   39 px de debordement a zero, aucun texte vertical, la page ne deborde
+   pas. */
+@media screen and (max-width:620px){
+ .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
+}
+/* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
+
+/* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
+   CHOIX D ETENDUE. Correction de Wilfrid, relayee par la fenetre
+   integratrice le 01.10.2026 : « l or revient a la liberation, le fond pale
+   au choix d etendue ».
+   J AVAIS ECRIT L INVERSE, et c est pourquoi cette correction compte. Le
+   30.09 j ai pose en commentaire, plus haut dans cette feuille, que
+   « liberer est un acte rare du QM : un bouton secondaire ». C etait un
+   jugement sur l importance d un acte, pas une mesure, et il n etait pas a
+   moi de le rendre. Resultat : l or allait au CHOIX d etendue, qui est un
+   reglage, et le geste qui fait sortir le document officiellement portait
+   l habit d un bouton secondaire.
+   Le bouton de liberation prend donc .btn-prim (dans
+   KontrolleVorbereiten.jsx, une ligne). Le RETRAIT reste secondaire :
+   defaire n est pas liberer.
+   Ici, la feuille rend au choix d etendue un fond PALE au lieu du degrade
+   dore : la pastille choisie se voit, mais elle ne crie plus plus fort que
+   l acte. Les memes jetons que le reste de la maison, aucune valeur neuve,
+   et la portee est bornee a .kvb-wahl pour que les pastilles des autres
+   ecrans gardent leur or. */
+.kvb-wahl .chip-pick.on{background:${C.primPale};color:var(--tx-gold);
+ border-color:${C.primSoft}}
+[data-theme=dark] .kvb-wahl .chip-pick.on{background:rgba(194,154,75,.14);
+ color:#E7CE8E;border-color:rgba(194,154,75,.4)}
+/* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
+
+
+
+
 
 
 
