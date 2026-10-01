@@ -159,6 +159,8 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
           ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
           schichten: [],
           frist: r.fehlend && r.fehlend[0] && r.fehlend[0].bis ? r.fehlend[0].bis : null,
+          // K3 : les pièces examinées (une pièce échue se réclame à son porteur).
+          belege: Array.isArray(r.belege) ? r.belege.slice() : [],
         });
       }
       jeFall.get(key).schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId, ergebnis: r.ergebnis });

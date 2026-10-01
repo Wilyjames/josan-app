@@ -35,6 +35,7 @@
 import { aufSchreiben } from "../../lib/storage.js";
 import { registerSaen } from "./registerSaat.js";
 import { domaenenFuerSchluessel } from "./domaenen.js";
+import { vorschlaegeErzeugen } from "./vorschlagLauf.js";
 
 /** Le dernier rapport de chaque domaine, pour qui veut savoir ce que la
  *  Nachführung a fait (le panneau `?saat=1`, un banc). */
@@ -62,6 +63,17 @@ export function registerNachfuehrerStarten({ weeksLesen = () => [], von = null, 
       const bericht = await registerSaen({ weeks, dry: false, module: [...d.module], von: typeof von === "function" ? von() : von });
       letzte.set(d.id, { am: bericht.gelesenAm, dokumente: bericht.dokumente, zeiger: bericht.zeiger,
         fehler: bericht.fehler, vollstaendig: bericht.vollstaendig });
+      // K3 : une pièce NEUVE au registre reçoit ses propositions de rattachement
+      // (décision 55). Le passage est idempotent et ne fait sonner personne deux
+      // fois ; un échec ne défait pas l inscription.
+      if (bericht.dokumente && bericht.dokumente.neu > 0) {
+        try {
+          const v = await vorschlaegeErzeugen({ weeks, von: typeof von === "function" ? von() : von });
+          letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { gesetzt: v.gesetzt, schon: v.schon, abgelehnt: v.abgelehnt.length } });
+        } catch (e) {
+          letzte.set(d.id, { ...letzte.get(d.id), vorschlaege: { fehler: String((e && e.message) || e) } });
+        }
+      }
     } catch (e) {
       letzte.set(d.id, { am: new Date().toISOString(), fehler: { nach: "lauf", text: String((e && e.message) || e) } });
     } finally {

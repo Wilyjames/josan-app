@@ -258,6 +258,13 @@ export function normZeiger(z) {
     geschlossenAm: txt(z.geschlossenAm) || null,
     geschlossenVon: txt(z.geschlossenVon) || null,
     grund: txt(z.grund) || null,
+    // K3 · 01.10.2026 : LES INDICES D UNE PROPOSITION (`herkunft: "vorschlag"`),
+    // NOMMÉS ET MONTRÉS, jamais un score nu (concept §10). La clé n existe que
+    // quand il y en a : un Zeiger saisi garde exactement sa forme de K1.
+    ...(Array.isArray(z.indizien) && z.indizien.length
+      ? { indizien: z.indizien.filter((i) => i && txt(i.art)).map((i) => ({ art: txt(i.art), text: txt(i.text) || null,
+        werte: i.werte && typeof i.werte === "object" ? { ...i.werte } : null })) }
+      : {}),
   };
 }
 
@@ -482,6 +489,9 @@ export function zeigerVereinen(alt, neuZeiger) {
     gesetztAm: am[0] || null,
     gesetztVon: a.gesetztVon || n.gesetztVon,
     zeitraum: a.zeitraum || n.zeitraum,
+    // K3 : les indices d une proposition voyagent avec elle ; un rejeu ne les
+    // efface pas, une proposition reçue avec ses indices les apporte.
+    ...(a.indizien ? {} : (n.indizien ? { indizien: n.indizien } : {})),
   });
   const geaendert = JSON.stringify(zeiger) !== JSON.stringify(a);
   return { zeiger, neu: false, geaendert };
