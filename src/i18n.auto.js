@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "La date d'arrivée des preuves n'est pas enregistrée : on ne peut pas établir qu'une preuve était là le jour de l'affectation.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "sans date d'arrivée connue : impossible d'établir que la preuve était là le jour de l'affectation",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation non couverte avant la mission",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Une obligation applicable n'est pas couverte pour la période du besoin : la preuve manque, est échue ou est en conflit.",
@@ -9802,6 +9804,8 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "The date records were received is not kept: it cannot be established that a record was there on the day of the assignment.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "with no known date of receipt: cannot establish the record was there on the day of the assignment",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation not covered before the assignment",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "An applicable obligation is not covered for the period of need: the proof is missing, expired or in conflict.",
@@ -19582,6 +19586,8 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Belgelerin geliş tarihi tutulmuyor: bir belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "geliş tarihi bilinmiyor: belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Görev öncesi yükümlülük karşılanmadı",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Geçerli bir yükümlülük, ihtiyaç dönemi için karşılanmıyor: belge eksik, süresi geçmiş veya çelişkili.",
@@ -29362,6 +29368,8 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data wpływu dowodów nie jest zapisywana: nie można wykazać, że dowód był dostępny w dniu przydziału.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "bez znanej daty wpływu: nie da się wykazać, że dowód był dostępny w dniu przydziału",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obowiązek niespełniony przed wyjazdem",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Obowiązujący wymóg nie jest spełniony dla okresu zapotrzebowania: dowód brakuje, wygasł lub jest sprzeczny.",
@@ -39149,6 +39157,8 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data intrării dovezilor nu este păstrată: nu se poate stabili că o dovadă era disponibilă în ziua repartizării.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "fără dată de intrare cunoscută: nu se poate stabili că dovada era disponibilă în ziua repartizării",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligație neacoperită înaintea misiunii",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "O obligație aplicabilă nu este acoperită pentru perioada necesară: dovada lipsește, a expirat sau este în conflict.",
