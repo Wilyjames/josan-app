@@ -13818,6 +13818,31 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LE PLANCHER DU DOIGT ---- */
 
+/* ============================================================
+   UNTERKUNFT, LA SUCHFICHE RENDUE DANS LA LARGEUR DE SON PROPRE TITRE.
+   01.10.2026, aux deux largeurs.
+   ============================================================ */
+
+/* 11 · UN BLOC DE TEXTE ECRASE A 76 PX, soit la largeur du mot
+   « Suchfiche ». La fiche de recherche d un logement tient dans un
+   depliant, et ce depliant est un element de rangee dans .uke-suche. Un
+   depliant ne demande a la rangee que la largeur de son RESUME, parce que
+   c est tout ce qu il montre quand il est ferme. Ouvert, il garde cette
+   largeur, et les cinq lignes de la fiche (destination, dates, personnes,
+   budget, besoins) s empilent dans une colonne de 76 px.
+   Sur le telephone cela donnait « Kaiserslautern » ecrit a la verticale.
+   Sur le BUREAU de 1440 px le defaut est le meme, et il ne se voyait a
+   aucun de mes criteres : le texte est preformate, donc il ne s enroulait
+   pas, il sortait simplement de sa boite sans que rien ne le signale.
+   Le depliant prend desormais sa propre rangee entiere, et le texte
+   preformate s enroule au lieu de filer tout droit.
+   MESURE : .uke-fiche de 76 px a 306 px a 375 px, et de 76 px a 1084 px a
+   1440 px ; deux textes verticaux puis zero, aucun debordement nouveau. */
+.uke-suche>details{flex:1 1 100%;min-width:0}
+.uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;min-width:0}
+/* ---- fin UNTERKUNFT, LA SUCHFICHE ---- */
+
+
 
 
 `;
