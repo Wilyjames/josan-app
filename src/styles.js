@@ -14101,6 +14101,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;min-width:0}
 /* ---- fin UNTERKUNFT, LA SUCHFICHE ---- */
 
+/* ============================================================
+   LA BANDE « REIHENFOLGE DER VORSCHLAEGE » DU WOCHENPLAN, MESUREE A LA
+   DEMANDE DE LA FENETRE INTEGRATRICE (clause 306), 01.10.2026.
+   ============================================================ */
+
+/* 12 · LA LISTE DEROULANTE PLUS LARGE QUE SON PROPRE BANDEAU. A 375 px, le
+   bandeau rend 355 px, moins 24 px de rembourrage : il reste 329 px. Ses
+   quatre autres enfants font exactement 329. Le selecteur, lui, en fait 352,
+   parce qu il porte min-width:auto et que sa plus longue option (« Zuerst,
+   wer sich gemeldet hat ») lui donne ce minimum. Le bandeau debordait donc
+   de onze pixels.
+   Un selecteur dans un bandeau ne doit jamais etre plus large que lui : il
+   peut ceder, et ce qu il montre est tronque par le navigateur, pas perdu.
+   MESURE a 375 px : selecteur de 352 a 329 px, bandeau de 364 a 353 px de
+   contenu, un debordement sur l ecran puis zero. Hauteur de la bande
+   inchangee, 238 px.
+   A 1440 px, rien a corriger et rien de change : bande de 1142 sur 75 px,
+   selecteur de 330, bouton « Feinjustierung » de 86, la phrase tient sur une
+   seule ligne de 1112 px. Les deux ancres, barem.feinjustierung et
+   barem.satz, sont rendues aux deux largeurs. */
+.geld-banner>.k2-in{min-width:0;max-width:100%}
+/* ---- fin LA BANDE REIHENFOLGE ---- */
+
+
 
 
 
