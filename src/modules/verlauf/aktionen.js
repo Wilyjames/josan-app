@@ -65,6 +65,10 @@ export const AKTION_LABEL = {
   // 04.09.2026 (03 h 55), session — les portes de RETOUR construites a la ronde 6 (audit
   // ENTSCHEIDUNGEN-OHNE-RUECKWEG) emettent six codes neufs : leur libelle, sinon k1676 rougit.
   antrag_genehmigung_zurueckgenommen: "Genehmigung zurückgenommen",
+  // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
+  // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
+  // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
+  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt",
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
@@ -216,6 +220,10 @@ export const AKTION_LABEL = {
   // (règle n°158).
   dokumentregister_saat: "Dokumentregister-Saat gelaufen",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
+  // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
+  // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la
+  // liste courante doit la trouver sous son nom, pas sous un libellé générique.
+  ausgangsdokument_archiviert: "Leistungsnachweis archiviert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
@@ -391,6 +399,12 @@ export const AKTION_LABEL = {
   // délégation à une Abteilung, fermeture par une décision nommée. Nommés ici
   // dès leur naissance, avec leurs cinq langues, plutôt qu'après coup — un
   // code sans libellé retombe sur le repli brut, hors de tt() (K-1676).
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — LE REPORT ET LE REFUS MOTIVÉ. Ni
+  // l'un ni l'autre ne ferme le fait : les deux libellés le disent, pour que
+  // personne ne lise « abgelehnt » comme une clôture au journal.
+  entscheidung_vertagt: "Entscheidung vertagt — bleibt offen",
+  entscheidung_abgelehnt: "Entscheidung mit Grund abgelehnt — Pflicht bleibt",
+  entscheidung_aufschub_zurueckgenommen: "Vertagung oder Ablehnung zurückgenommen",
   entscheidung_delegiert: "Entscheidung delegiert",
   entscheidung_geschlossen: "Entscheidung mit Grund geschlossen",
   entscheidung_status: "Status der Entscheidung geändert",
@@ -1054,6 +1068,13 @@ export const AKTION_LABEL = {
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
+  // 01.10.2026 · S4 (Wortlaut 268 §5) — « NICHT ERHALTEN » : le manque dit
+  // depuis la voie, et son retrait. Le premier ouvre une tâche chez la
+  // Materialverwaltung ; le second la retire avec son motif. Sans libellé,
+  // l'écran qui prouve « qui a fait quoi » redirait le QUOI en allemand
+  // bricolé (K-1676).
+  material_nicht_erhalten_gemeldet: "Material nicht erhalten gemeldet",
+  material_nicht_erhalten_zurueckgezogen: "Meldung „Material nicht erhalten“ zurückgezogen",
   // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
   // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
   // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la
@@ -1061,7 +1082,15 @@ export const AKTION_LABEL = {
   // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
   material_verbrauch_erfasst: "Verbrauch bestätigt",
   material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
+  // 01.10.2026 · DÉCISION 38 — la colonne du catalogue qui décide si un
+  // Verbrauch solde ce qui est dehors. Elle déplace le compte « draußen » de
+  // chantiers réels : le Verlauf doit dire QUOI en clair (K-1676).
+  material_verbrauchsart_gesetzt: "Verbrauchsart eines Artikels festgelegt",
   material_verlust: "Material als verloren gemeldet",
+  // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
+  machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
+  machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
+  machbarkeit_variante_verworfen: "Machbarkeit: Variante verworfen",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
   // l'échéance de la prochaine question, et cela se relit.
@@ -1103,6 +1132,10 @@ export const AKTION_LABEL = {
   // libellé pour un geste impossible laisserait croire qu'il arrive.
   zeitbefund_abgerechnet: "Stunden vom Lohn-Manager abgerechnet",
   zeitbefund_abrechnung_zurueck: "Abrechnung der Stunden zurückgenommen",
+  // 01.10.2026 · DÉCISION 40 — le décompte refuse toujours un mois clos ; le
+  // NACHTRAG est une seconde porte, réservée à la Geschäftsführung, et il a
+  // SA marque au Verlauf : il ne se noie pas parmi les décomptes ordinaires.
+  zeitbefund_nachtrag: "Nachtrag nach Monatsabschluss",
   zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
   // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
   // Zeitbefund, et les trois chemins de retour que les portes doivent.

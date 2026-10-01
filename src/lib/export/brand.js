@@ -130,12 +130,21 @@ export function dateiName(bereich, ext, suffix) {
  *  `buero`     — salaires de bureau (Wortlaut n°143), comptés séparément.
  *                Cette porte nommait DÉJÀ sa portée et garde son nom exact ;
  *                elle entre ici pour que la table dise toutes les portes, pas
- *                seulement celles qui se marchaient dessus. */
-export const LOHN_PORTEN = ["monat", "grundlage", "buero"];
+ *                seulement celles qui se marchaient dessus.
+ *  `gesamt`    — 01.10.2026 · DÉCISION 42 : le TROISIÈME fichier, qui porte
+ *                les deux autres ensemble (les retenues, l'arrondi et le
+ *                versé de `monat`, la case « Abgerechnet » de `grundlage`)
+ *                sans remplacer ni l'un ni l'autre. Il est NOMMÉ (« Gesamt »)
+ *                et DATÉ (le jour où il a été tiré) : deux tirages du même
+ *                mois ne s'écrasent pas, et celui qui l'ouvre sait de quand
+ *                date la case qui libère le salaire. */
+export const LOHN_PORTEN = ["monat", "grundlage", "buero", "gesamt"];
 
 /** Nom de fichier d'un export de paie. `porte` est obligatoire : c'est elle
- *  qui empêche deux écrans d'écrire le même fichier pour le même mois. */
-export function lohnDateiname(art, porte, monat) {
+ *  qui empêche deux écrans d'écrire le même fichier pour le même mois.
+ *  `erstellt` (« YYYY-MM-DD ») est OBLIGATOIRE pour la porte `gesamt` — un
+ *  fichier qui se dit daté sans date serait le nom du n°241 rejoué. */
+export function lohnDateiname(art, porte, monat, erstellt = null) {
   const m = String(monat || "").replace(/[^\w.-]+/g, "-");
   const a = String(art || "").replace(/[^\w.-]+/g, "-");
   switch (porte) {
@@ -143,6 +152,12 @@ export function lohnDateiname(art, porte, monat) {
     case "grundlage": return `Josan_${a}-Grundlage_${m}.csv`;
     // n°143/n°238 : nom d'origine, déjà distinct et déjà prouvé à l'écran.
     case "buero":     return `DATEV-Buero-${m}.csv`;
+    case "gesamt": {
+      const d = String(erstellt || "").slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d))
+        throw new Error("lohnDateiname: die Gesamt-Datei braucht ihr Erstellungsdatum (YYYY-MM-DD)");
+      return `Josan_${a}-Gesamt_${m}_erstellt-${d}.csv`;
+    }
     default:
       throw new Error(`lohnDateiname: unbekannte Export-Porte "${porte}"`);
   }

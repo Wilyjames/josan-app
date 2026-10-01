@@ -42,6 +42,11 @@ export function useMaterial() {
       // `artikelStand` compterait chaque ligne comme une sortie de plus (le
       // motif est écrit en tête de `repository.js`).
       verbrauch: daten.verbrauch || [],
+      // 01.10.2026 · S4 (Wortlaut 268 §5) — LE CINQUIÈME TIROIR : les manques
+      // signalés depuis la voie. `null` tant que la lecture n'a pas eu lieu —
+      // `[]` dirait « plus rien ne manque », et la file en tirerait un zéro
+      // mesuré qu'elle n'a jamais mesuré (n°450).
+      nichtErhalten: q.data === undefined ? null : (daten.nichtErhalten || []),
       vorschlagEntscheidungen: daten.vorschlagEntscheidungen || {},
       qrEinzelKategorien: daten.qrEinzelKategorien || {},
       audit: daten.audit || [],
@@ -56,6 +61,16 @@ export function useMaterial() {
       verbrauchBuchen: aktion((a) => materialRepository.verbrauchBuchen(a)),
       verbrauchZuruecknehmen: aktion((id, grund, wer, opt) =>
         materialRepository.verbrauchZuruecknehmen(id, grund, wer, opt)),
+      // 01.10.2026 · S4 — le geste « Nicht erhalten » et son chemin de retour.
+      // La Sakra-Mappe les appelle ; la file de décision en reçoit le fait.
+      nichtErhaltenMelden: aktion((a) => materialRepository.nichtErhaltenMelden(a)),
+      nichtErhaltenZuruecknehmen: aktion((id, grund, wer, opt) =>
+        materialRepository.nichtErhaltenZuruecknehmen(id, grund, wer, opt)),
+      // 01.10.2026 · décision 38 — la colonne du catalogue qui décide si un
+      // Verbrauch solde ce qui est dehors. Elle est son propre chemin de
+      // retour : la même action remet l'autre valeur, ou le vide.
+      verbrauchsartSetzen: aktion((id, art, opt) =>
+        materialRepository.verbrauchsartSetzen(id, art, opt)),
       bewegungLoeschen: aktion((id, wer, grund) => materialRepository.bewegungLoeschen(id, wer, grund)),
       bewegungenLeeren: aktion((wer, grund) => materialRepository.bewegungenLeeren(wer, grund)),
       uebergabeBestaetigen: aktion((id, maName, details) => materialRepository.uebergabeBestaetigen(id, maName, details)),

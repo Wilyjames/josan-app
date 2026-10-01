@@ -63,16 +63,30 @@ import { isoDay } from "../../lib/dates.js";
 import { gueltigAbVon, regelStichtag, satzHerkunft } from "../../lib/lohn.js";
 import { normFunktion, funktionsCode } from "../../lib/funktionen.js";
 
-/** LES TROIS NOMBRES DU BARÈME, ET IL N'Y EN A PAS D'AUTRES. Ce sont
- *  exactement les trois que `rateFor` consulte, dans son ordre :
+/** LES QUATRE NOMBRES DU BARÈME, ET IL N'Y EN A PAS D'AUTRES. Ce sont
+ *  exactement les quatre que `rateFor` consulte, dans son ordre :
  *   · `fest`      — un taux EXPLICITE pour ce MA et cette fonction
  *                   (`sd.loehne[maId][normFunktion(fn)]`), il DIT le total ;
  *   · `grundlohn` — le Grundlohn individuel (`sd.loehne[maId].std`) ;
  *   · `zusatz`    — le Funktionszusatz INDIVIDUEL par code
- *                   (`sd.loehne[maId].zusaetze[code]`, le barème de Lili).
- *  Le Zusatz GLOBAL d'un code (`sd.funktionsZusaetze`) n'est pas ici : il
- *  n'appartient à personne, et une version datée par personne le dirait mal. */
-export const KONDITION_ARTEN = Object.freeze(["grundlohn", "fest", "zusatz"]);
+ *                   (`sd.loehne[maId].zusaetze[code]`, le barème de Lili) ;
+ *   · `zusatz_global` — le Zusatz GLOBAL d'un code (`sd.funktionsZusaetze[code]`),
+ *                   celui que `zusatzFuer` prend quand l'homme n'a pas de
+ *                   barème propre.
+ *
+ *  01.10.2026 · DÉCISION 46 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md) :
+ *  « Daté, comme le taux horaire. » Le rapport E2 l'avait laissé dehors parce
+ *  qu'il n'appartient à personne ; la décision tranche qu'un supplément non
+ *  daté rétroagirait sur des mois déjà payés, puisqu'il se combine avec le
+ *  taux horaire dans la même ligne de paie. Il entre donc dans la MÊME couche,
+ *  avec une série qui n'appartient à aucun homme (`*`), jamais une version
+ *  par personne qui le dirait mal. */
+export const KONDITION_ARTEN = Object.freeze(["grundlohn", "fest", "zusatz", "zusatz_global"]);
+
+/** La place de l'homme dans la clé d'une série qui n'appartient à personne.
+ *  Un identifiant de Mitarbeiter ne contient jamais `*` : la série globale ne
+ *  peut donc pas se confondre avec celle d'un homme. */
+export const KONDITION_ALLE = "*";
 
 /** Le libellé allemand de chaque art, pour l'écran, la cloche et le Verlauf.
  *  Ce sont les mots que l'onglet Konditionen emploie déjà. */
@@ -80,11 +94,28 @@ export const KONDITION_ART_LABEL = Object.freeze({
   grundlohn: "Grundlohn",
   fest: "Fester Stundensatz",
   zusatz: "Funktions-Zusatz",
+  zusatz_global: "Funktions-Zusatz für alle",
 });
 
 /** Les arts qui exigent une fonction. `grundlohn` n'en veut aucune : il est
  *  le taux de l'homme, pas celui d'un code. */
-const BRAUCHT_FUNKTION = Object.freeze({ grundlohn: false, fest: true, zusatz: true });
+const BRAUCHT_FUNKTION = Object.freeze({ grundlohn: false, fest: true, zusatz: true, zusatz_global: true });
+
+/** Les arts qui n'appartiennent à AUCUN homme (décision 46). Une seule. */
+const OHNE_MITARBEITER = Object.freeze({ zusatz_global: true });
+/** Vrai pour l'art du supplément de tous — l'écran en a besoin pour griser
+ *  le choix du Mitarbeiter, et il pose la même question que la porte. */
+export const konditionOhneMitarbeiter = (art) => !!OHNE_MITARBEITER[clean(art)];
+
+/** Les arts dont la fonction s'écrit par son CODE (le Zusatz est clé ainsi). */
+const PER_CODE = Object.freeze({ zusatz: true, zusatz_global: true });
+const schluesselVon = (art, roh) => (PER_CODE[art] ? funktionsCode(roh) : normFunktion(roh));
+
+/** Le refus d'un homme posé sur le supplément de tous. Le montrer plutôt que
+ *  l'ignorer : un champ rempli qui ne sert à rien laisserait croire que le
+ *  supplément ne vaut que pour lui. */
+export const KONDITION_ALLE_OHNE_MA =
+  "Der Zusatz für alle gehört keinem einzelnen Mitarbeiter — Mitarbeiter leer lassen";
 
 /** LA CLÉ D'UNE SÉRIE. Deux Konditionen de même clé sont deux VERSIONS du
  *  même nombre, jamais deux nombres qui s'ajoutent — exactement la leçon de
@@ -94,11 +125,11 @@ const BRAUCHT_FUNKTION = Object.freeze({ grundlohn: false, fest: true, zusatz: t
 export function konditionSchluessel(k) {
   const art = clean(k && k.art);
   if (!KONDITION_ARTEN.includes(art)) return "";
-  const ma = clean(k && k.mitarbeiterId);
+  const ma = OHNE_MITARBEITER[art] ? KONDITION_ALLE : clean(k && k.mitarbeiterId);
   if (!ma) return "";
   if (!BRAUCHT_FUNKTION[art]) return `${ma}|${art}|`;
   const roh = clean(k && k.schluessel);
-  const s = art === "zusatz" ? funktionsCode(roh) : normFunktion(roh);
+  const s = schluesselVon(art, roh);
   return s ? `${ma}|${art}|${s}` : "";
 }
 
@@ -110,13 +141,18 @@ export function konditionSchluessel(k) {
 export function konditionFehler(k) {
   const x = k || {};
   const art = clean(x.art);
-  if (!clean(x.mitarbeiterId)) return "Mitarbeiter ist Pflicht";
+  // Décision 46 : le supplément de tous n'a PAS d'homme, et il le dit s'il en
+  // reçoit un. Pour les trois autres arts, l'ordre des refus d'hier reste
+  // exactement le même (le banc E2 ④ les lit dans cet ordre).
+  if (OHNE_MITARBEITER[art]) {
+    if (clean(x.mitarbeiterId)) return KONDITION_ALLE_OHNE_MA;
+  } else if (!clean(x.mitarbeiterId)) return "Mitarbeiter ist Pflicht";
   if (!art) return "Art der Kondition ist Pflicht";
   if (!KONDITION_ARTEN.includes(art)) return "Diese Art von Kondition gibt es nicht";
   if (BRAUCHT_FUNKTION[art]) {
     const roh = clean(x.schluessel);
     if (!roh) return "Funktion ist Pflicht";
-    const s = art === "zusatz" ? funktionsCode(roh) : normFunktion(roh);
+    const s = schluesselVon(art, roh);
     if (!s) return "Diese Funktion hat keinen Code — ohne Code bezahlt sie niemanden";
   }
   const roh = x.wert;
@@ -142,10 +178,12 @@ export function normKondition(k) {
   const x = k || {};
   const art = clean(x.art);
   const roh = clean(x.schluessel);
-  const s = BRAUCHT_FUNKTION[art] ? (art === "zusatz" ? funktionsCode(roh) : normFunktion(roh)) : "";
+  const s = BRAUCHT_FUNKTION[art] ? schluesselVon(art, roh) : "";
   return {
     id: clean(x.id) || `${konditionSchluessel(x)}|${gueltigAbVon(x)}`,
-    mitarbeiterId: clean(x.mitarbeiterId),
+    // Décision 46 : la série de tous ne porte aucun homme — chaîne vide, et
+    // la clé dit `*`. Jamais un identifiant inventé.
+    mitarbeiterId: OHNE_MITARBEITER[art] ? "" : clean(x.mitarbeiterId),
     art,
     schluessel: s,
     wert: Number(x.wert),
@@ -306,6 +344,8 @@ export function loehneAm(sd, konditionen, datum) {
   if (!tag) return basis;
   let kopie = null;
   for (const serie of serien) {
+    // Le supplément de tous ne vit pas dans `loehne` : `funktionsZusaetzeAm`.
+    if (OHNE_MITARBEITER[serie.art]) continue;
     const k = konditionAm(konditionen, serie.schluessel, datum);
     if (!k) continue;
     if (!kopie) kopie = { ...(basis || {}) };
@@ -318,14 +358,42 @@ export function loehneAm(sd, konditionen, datum) {
   return kopie || basis;
 }
 
+/** LE SUPPLÉMENT GLOBAL DES CODES EN VIGUEUR À UNE DATE (décision 46).
+ *
+ *  Même promesse que `loehneAm` : rend `sd.funktionsZusaetze` LUI-MÊME (la
+ *  même référence) tant qu'aucune version datée de tous n'est en vigueur ;
+ *  sinon une COPIE où seuls les codes versionnés sont remplacés. Absent reste
+ *  absent tant que rien ne s'applique : aucun garde-fou ne fabrique une table
+ *  que personne n'a posée. */
+export function funktionsZusaetzeAm(sd, konditionen, datum) {
+  const basis = sd && sd.funktionsZusaetze;
+  const serien = konditionSerien(konditionen).filter((s) => OHNE_MITARBEITER[s.art]);
+  if (!serien.length) return basis;
+  if (!konditionTag(datum)) return basis;
+  let kopie = null;
+  for (const serie of serien) {
+    const k = konditionAm(konditionen, serie.schluessel, datum);
+    if (!k) continue;
+    if (!kopie) kopie = { ...(basis || {}) };
+    kopie[k.schluessel] = k.wert;
+  }
+  return kopie || basis;
+}
+
 /** Les Stammdaten VUES À UNE DATE. Même promesse : rend `sd` lui-même quand
  *  rien ne change. C'est l'objet que l'on passe à `lohnVoll`,
  *  `berechneLohnMonat`, `nachweisMonat` et aux portes d'export pour qu'un
- *  mois se recalcule AVEC SON PROPRE BARÈME. */
+ *  mois se recalcule AVEC SON PROPRE BARÈME. Depuis la décision 46, le
+ *  barème du jour comprend aussi le supplément global des codes. */
 export function sdAm(sd, konditionen, datum) {
-  const neu = loehneAm(sd, konditionen, datum);
-  if (!sd || neu === (sd && sd.loehne)) return sd;
-  return { ...sd, loehne: neu };
+  if (!sd) return sd;
+  const neuL = loehneAm(sd, konditionen, datum);
+  const neuZ = funktionsZusaetzeAm(sd, konditionen, datum);
+  const anders = {};
+  if (neuL !== sd.loehne) anders.loehne = neuL;
+  if (neuZ !== sd.funktionsZusaetze) anders.funktionsZusaetze = neuZ;
+  if (!Object.keys(anders).length) return sd;
+  return { ...sd, ...anders };
 }
 
 /** LE TAUX D'UN HOMME POUR UNE FONCTION, À UNE DATE, ET D'OÙ IL VIENT.
@@ -346,7 +414,12 @@ export function satzAm(sd, konditionen, maId, fn, datum) {
   const vFest = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "fest", schluessel: fn }), datum);
   const vGrund = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "grundlohn" }), datum);
   const vZusatz = konditionAm(konditionen, konditionSchluessel({ mitarbeiterId: maId, art: "zusatz", schluessel: fn }), datum);
-  const version = h.art === "fest" ? vFest : (vGrund || vZusatz);
+  // Décision 46 : le supplément de tous a sa version datée, et elle ne compte
+  // QUE si c'est bien lui qui a donné le Zusatz (`zusatzQuelle: "global"`).
+  const vGlobal = h.zusatzQuelle === "global"
+    ? konditionAm(konditionen, konditionSchluessel({ art: "zusatz_global", schluessel: fn }), datum)
+    : null;
+  const version = h.art === "fest" ? vFest : (vGrund || vZusatz || vGlobal);
   return {
     ...h,
     // « kein_satz » est un ÉTAT, pas un zéro : aucune fiche ne porte ce taux,
@@ -360,6 +433,34 @@ export function satzAm(sd, konditionen, maId, fn, datum) {
     tag: konditionTag(datum),
   };
 }
+
+// ============================================================
+//  01.10.2026 · DÉCISION 43 — L'ÉCRAN DIT QU'UNE DATE D'EFFET NE S'APPLIQUE
+//  PAS ENCORE.
+//
+//  MESURÉ AVANT D'ÉCRIRE (agent D-LOHN, 01.10) : `sdAm`, `loehneAm` et
+//  `satzAm` n'ont AUCUN appelant de production — seuls cet écran et deux
+//  bancs les lisent. Le moteur de la paie (`lohnVoll`, `rateFor`,
+//  `berechneLohnMonat`, `nachweisMonat`, les exports) lit `sd.loehne` et
+//  `sd.funktionsZusaetze` NUS. Une version posée ici ne change donc aucun
+//  montant : une règle juste que rien n'appelle.
+//
+//  La décision tranche : l'écran RESTE (retirer perdrait la saisie déjà
+//  faite) et il dit l'état EN TOUTES LETTRES ; le câblage des appelants est
+//  une mission à part, d'un seul geste
+//  (docs/AUTOPILOT/REPRISE-2026-10-01/missions/mission-e2b-datierte-konditionen.md).
+//
+//  UNE SEULE AUTORITÉ pour la phrase et pour l'état : la mission E2b n'aura
+//  qu'à passer `KONDITION_WIRKUNG` à "verdrahtet" pour que la phrase tombe
+//  partout où elle est lue, et le banc de la décision 43 rougira alors à
+//  dessein, pour qu'on retire aussi ce qui la portait.
+// ============================================================
+export const KONDITION_WIRKUNG = "noch_nicht_verdrahtet";
+export const KONDITION_NOCH_OHNE_WIRKUNG =
+  "Noch ohne Wirkung: Ein hier gesetztes Gültig-ab ändert heute keinen Betrag. Lohn, Stundenzettel, Nachweis und Export rechnen weiter mit dem Satz aus den Stammdaten (Reiter Konditionen). Die Datierung wird in einem eigenen Schritt für alle Berechnungen zugleich angeschlossen.";
+/** La phrase d'état, ou `""` le jour où le câblage est livré. */
+export const konditionWirkungHinweis = () =>
+  (KONDITION_WIRKUNG === "verdrahtet" ? "" : KONDITION_NOCH_OHNE_WIRKUNG);
 
 /** Une ligne lisible d'une version, pour le Verlauf et la cloche. Le montant
  *  passe par `euro()` chez l'appelant : ici on ne compose aucun montant à la

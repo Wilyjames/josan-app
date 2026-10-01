@@ -15,6 +15,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -68,7 +69,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   const [notiz, setNotiz] = useState("");
   const [filter, setFilter] = useState("offen"); // offen | alle
 
-  const akteur = DROLE_LABEL[drole] || tt("Einsatzplanung");
+  // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
+  // une personne dans chaque écriture ; la personne de la session d'abord, le
+  // rôle en dernier recours (patron de la maison, App.jsx l.2530).
+  const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Einsatzplanung");
   const klaerQ = useQuery({ queryKey: KLAERUNG_QK, queryFn: () => klaerungRepository.liste() });
   const offeneFragen = offeneKlaerungen(klaerQ.data || []).filter((k) => k.status === "offen");
   const [antwortFuer, setAntwortFuer] = useState(null);

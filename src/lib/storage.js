@@ -1431,15 +1431,28 @@ export function sSeriell(key,fn){
  *  ICI et non dans chaque geste parce qu'une vérification recopiée trois cents
  *  fois s'oublie à la trois-cent-unième. Elle ne touche pas les lectures, et
  *  hors session (pas de profil Dispo) elle se tait — voir l'en-tête de
- *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier. */
-export function seriellesRepository(key,repo,{nurLesen=[],wache=null}={}){
+ *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier.
+ *
+ *  01.10.2026 · clause 301 — `verweigert(grund)` : LE REFUS DANS LA FORME DU
+ *  MAGASIN. Certains magasins ne lèvent pas devant un refus : ils RENDENT un
+ *  objet (`dokumentAblage` rend `{ refus: refus("keine_berechtigung", …) }`, et
+ *  ses écrans comme ses bancs lisent `r.refus.code`). Leur passer la garde ici
+ *  sans cette option aurait changé un refus rendu en exception levée. Fournie,
+ *  la fonction reçoit le message de la garde et SA valeur est rendue à la place
+ *  du geste — rien n'est écrit, exactement comme quand la garde lève. Absente,
+ *  le refus lève comme hier : `new Error(fehler)`, même message, même chemin
+ *  (banc `storage.serielles-verweigert`). Une valeur qui n'est pas une fonction
+ *  est refusée à la construction : une option mal tapée ne doit pas se taire. */
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null}={}){
+  if(verweigert!=null&&typeof verweigert!=="function")
+    throw new TypeError("seriellesRepository: verweigert doit être une fonction ("+key+")");
   const raus={};
   for(const name of Object.keys(repo)){
     const wert=repo[name];
     if(typeof wert!=="function"){raus[name]=wert;continue;}
     if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
     raus[name]=(...a)=>sSeriell(key,()=>{
-      if(wache){const fehler=wache(name);if(fehler)throw new Error(fehler);}
+      if(wache){const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
       return wert.apply(repo,a);
     });
   }
@@ -1461,6 +1474,37 @@ export function seriellesRepository(key,repo,{nurLesen=[],wache=null}={}){
 export function dualSchreiben(){
   if(DEMO||typeof window==="undefined"||!window.storage)return false;
   try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="tables")return true;}
+  catch{/* localStorage indisponible */}
+  return false;
+}
+// ============================================================
+//  01.10.2026 · F3 (update 14, clauses 218 a 220) — LA TROISIEME VALEUR DU
+//  MEME DRAPEAU : « zeilen », l'ecriture LIGNE PAR LIGNE, ET D'ABORD.
+//
+//  POURQUOI UNE VALEUR DE PLUS, ET NON UN SENS NOUVEAU POUR « tables ».
+//  `v2:write_to = "tables"` veut dire, depuis le 24.07, « le KV ecrit, puis
+//  les tables recoivent une copie, best-effort ». Trois gardes mesurees
+//  reposent sur CE sens-la, et le banc `f3-der-hebel-liest-und-spiegelt` les
+//  epingle : le miroir part APRES le KV et jamais avant ; un KV refuse n'est
+//  PAS miroite ; une ligne refusee ne fait pas echouer la saisie. Donner a
+//  « tables » le sens inverse aurait efface ces trois gardes d'un mot.
+//
+//  « zeilen » DIT L'AUTRE MONDE, celui que la section F3 decrit : la LIGNE
+//  est la source, le bloc est son miroir. Les lignes partent d'abord, un
+//  echec de ligne JETTE (doctrine B), et le bloc se depose ensuite parce
+//  qu'un lecteur le lit encore. Les deux valeurs ne se melangent pas, et
+//  aucun poste ne change de comportement : la valeur par defaut reste
+//  l'absence, donc `kv`.
+//
+//  AVANT DE BASCULER `read_from.verwaltung` A `tables`, LE DRAPEAU
+//  D'ECRITURE DOIT VALOIR « zeilen », jamais « tables » : lire les lignes
+//  pendant que le miroir avale ses echecs, c'est exactement le defaut que le
+//  concept nomme — « une ecriture au KV suivie d'un miroir en echec
+//  montrerait la valeur d'avant ».
+// ============================================================
+export function zeilenZuerst(){
+  if(DEMO||typeof window==="undefined"||!window.storage)return false;
+  try{if(typeof localStorage!=="undefined"&&localStorage.getItem("v2:write_to")==="zeilen")return true;}
   catch{/* localStorage indisponible */}
   return false;
 }

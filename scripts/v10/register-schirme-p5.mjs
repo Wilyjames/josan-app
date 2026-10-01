@@ -32,6 +32,8 @@ import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker
 // de LEUR source, comme les deux listes au-dessus. Une troisième copie ici
 // divergerait au premier renommage.
 import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
+// 01.10.2026 · S7 — les ancres de « Machbarkeit prüfen », de leur source.
+import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } from "../../src/lib/zwilling/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -116,14 +118,12 @@ const ZUSATZ_ANKER = {
     // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
     "dokument.zurueck-an-manager",
     // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de
-    // confiance ». Six ancres : le geste de libération (§3.3), la demande de
-    // correction du terrain (§3.2), les cinq dimensions et la synthèse à
-    // l'ouverture (§5, §3.1), les quatre faits de circulation (§3.4), les
-    // demandes reçues, et le choix du responsable de collecte (§3.4).
-    "dokument.freigeben", "dokument.korrektur-anfordern",
-    "dokument.dimensionen", "dokument.synthese",
-    "dokument.umlauf", "dokument.korrekturanfragen",
-    "dokument.sammelverantwortlicher",
+    // confiance ». LES SEPT ANCRES DE CE PALIER NE SONT PAS ICI, et ce n'est
+    // pas un oubli. `src/modules/phasec/anker.js` les déclare déjà (l. 185 à
+    // 192) avec leur type et leur phrase ; les répéter ici les faisait entrer
+    // DEUX FOIS au registre, et le contrôle « aucune ancre d'écran n'est citée
+    // deux fois » rougissait sur sept d'entre elles. Cette table ne porte que
+    // les ancres que la source primaire ignore.
   ],
 };
 
@@ -136,7 +136,9 @@ const ZUSATZ_REZEPT = {
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
     "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
-    "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
+    // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
+    // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
+    "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
     "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5).",
     "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4).",
     "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4).",
@@ -330,20 +332,22 @@ schirme.push({
     {
       id: "nw-r1",
       titel: "Le statut du matériel en séjour",
-      gesten: ["Sur nw-material-neu, poser Sh2 ×2 du 15 au 20 en séjour, puis nw-material-add."],
+      // 01.10.2026 · Wortlaut 293 : le matériel se planifie au Baustellenkasten,
+      // le panneau le LIT (`materialAusPlan`).
+      gesten: ["Dans le Baustellenkasten, planifier Sh2 ×2 sur les six jours du 15 au 20, puis ouvrir le Schicht-Detail du 17."],
       lesen: ["nw-material-tbl porte la pastille « Vorhaltung » le 17 (« Aufbau » le 15, « Abbau » le 20) ; nw-vorschau-bemerkung porte « 2 x Sh2, Vorhaltung »."],
     },
     {
       id: "nw-r2",
       titel: "La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
-      gesten: ["Poser la Vorlage InfraGO, commander Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
+      gesten: ["Dans le Baustellenkasten, poser la Vorlage InfraGO (kasten-auftrag) et planifier Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
       lesen: ["nw-vorschau-tbl porte les en-têtes « GSM-R | EG | Sh2 » et rien d'autre ; nw-vorschau-bemerkung porte « 2 x Sh2, 2 x EG, 1 x FA 350 m, Vorhaltung » sans GSM-R ; aucune section ne montre « Bündelmaßnahme »."],
     },
     {
       id: "nw-r3",
-      titel: "Le refus dit son motif",
-      gesten: ["Ouvrir nw-material-neu sans rien saisir, viser nw-material-add."],
-      lesen: ["nw-material-add est désactivé et son title dit « Ohne Material und ohne Menge gibt es nichts zu speichern »."],
+      titel: "Rien ne se ressaisit : le panneau lit le Kasten",
+      gesten: ["Ouvrir nw sur un Kasten dont le plan porte du matériel, un Kunde et une A-Nummer."],
+      lesen: ["nw-kasten montre le Kunde, la Vorlage et les numéros sans champ de saisie ; chaque ligne de nw-material-tbl dit « aus dem Plan » et n'a pas de ✕ ; aucun formulaire de matériel n'existe dans le panneau."],
     },
     {
       id: "nw-r4",
@@ -1078,6 +1082,76 @@ if (pflichtenGemountet) {
   });
 }
 
+// ============================================================
+//  01.10.2026 · S7 (Wortlaut 268, Wortlaut 274) — « MACHBARKEIT PRÜFEN ».
+//
+//  Ce n'est pas un écran à part : un panneau DANS la fiche d'un projet
+//  (module Projekte), monté par ProjekteBereich.jsx sous l'ancre
+//  `machbarkeit.tor`. Ses ancres viennent de leur source
+//  (`src/lib/zwilling/anker.js`), que le composant et le banc de chaîne citent.
+//  Il n'entre que si l'hôte le monte vraiment, AVEC les trois sources de
+//  l'application (verf, antraege, qualis) passées au panneau : sans elles il
+//  rendrait « nicht gelesen » partout, juste, mais le registre affirmerait une
+//  prise sans prise.
+// ============================================================
+const MB_WIRT = "src/modules/projekte/components/ProjekteBereich.jsx";
+const machbarkeitGemountet = (() => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, MB_WIRT), "utf8"); } catch { return false; }
+  return q.includes("<MachbarkeitPanel") && q.includes("verf={verf} antraege={antraege} qualis={qualis}")
+    && q.includes(`data-anker="${MACHBARKEIT_WIRT_ANKER}"`);
+})();
+if (machbarkeitGemountet) {
+  schirme.push({
+    id: "machbarkeit",
+    titel: "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter",
+    geboren: "2026-10-01",
+    klausel: "268, 274 (concept concret v1 §1 « Zwilling », entreprise vivante v1 §8), 232 (ancres et recette)",
+    phase: "S · S7 (le jumeau numérique, première des sept dimensions, Wortlaut 290)",
+    datei: "src/modules/projekte/components/MachbarkeitPanel.jsx",
+    profile: ["projektmanager", "chefin", "master", "teamleiter", "statistiker"],
+    tueren: [{
+      weg: "PROJEKTE > un projet > section « MACHBARKEIT PRÜFEN »",
+      sicht: "projekte", wirt: MB_WIRT,
+      anker: [MACHBARKEIT_WIRT_ANKER],
+    }],
+    anker: [...MACHBARKEIT_ANKER],
+    ankerGabarit: MACHBARKEIT_ANKER_GABARIT.map((g) => ({ ...g })),
+    rezepte: [
+      {
+        id: "mb-r1",
+        titel: "Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs",
+        gesten: [
+          "Ouvrir un projet, renseigner dans machbarkeit.anfrage la période, l'horaire et les fonctions par vacation, puis presser machbarkeit.pruefen.",
+        ],
+        lesen: [
+          "machbarkeit.tabelle porte une ligne par fonction demandée, puis Material, Unterkunft, Wirtschaft (machbarkeit.zeile-0 …) ; une nuit sans couverture se lit « fehlt » avec les exclus et leur motif ; machbarkeit.option-A nomme la personne ET la vacation qu'elle découvrirait sur son chantier d'origine, avec « Am Ursprung ist kein Ersatz in Sicht » quand personne ne la remplace ; machbarkeit.option-B dit « Preis fehlt » tant qu'aucun prix n'est saisi.",
+        ],
+      },
+      {
+        id: "mb-r2",
+        titel: "Une source non lue ne rend pas « faisable »",
+        gesten: [
+          "Presser machbarkeit.pruefen avant que les dossiers du personnel ou les décisions d'hébergement aient répondu.",
+        ],
+        lesen: [
+          "machbarkeit.stand porte « Nicht gelesen » et nomme chaque source muette ; une ligne qui n'a pas pu juger dit « Nicht beurteilbar », jamais « Gedeckt » ; machbarkeit.stand dit aussi « Simulation — es wird nichts geschrieben. ».",
+        ],
+      },
+      {
+        id: "mb-r3",
+        titel: "La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+        gesten: [
+          "Choisir une option dans machbarkeit.variante, écrire le motif, presser machbarkeit.variante.speichern ; puis, sous la Geschäftsführung, écrire au moins une condition et presser machbarkeit.annehmen-0.",
+        ],
+        lesen: [
+          "machbarkeit.varianten porte la variante avec son auteur nommé, l'heure et le motif, puis « Angenommen » avec les conditions ; le Verlauf porte « Machbarkeit: Variante gespeichert » et « Machbarkeit: Auftrag unter Bedingungen angenommen » ; le Wochenplan est inchangé ; le Teamleiter reçoit la cloche « Auftrag unter Bedingungen angenommen » qui dit que le plan n'est pas encore modifié.",
+        ],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -1086,7 +1160,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,

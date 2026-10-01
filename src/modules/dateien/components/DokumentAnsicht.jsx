@@ -57,6 +57,9 @@ import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { prepFile } from "../../../lib/files.js";
+// 01.10.2026 · décision 39 — la phrase et l'écriture des nombres du moteur du
+// matériel (fichier pur, sans import : il n'alourdit pas ce morceau).
+import { UNTERSCHREITUNG_HINWEIS, zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
   istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
@@ -92,6 +95,8 @@ import { korrekturPruefen } from "../../../lib/dokument/korrektur.js";
 import { istLnwVorlage } from "../../../lib/lnwVordruck.js";
 import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
+// L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -145,6 +150,13 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
 export default function DokumentAnsicht({
   dokument, kette = [], gabarit, darfSchreiben = false, akteur = "",
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
+  // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
+  // circulation sans rien effacer :
+  //   onArchivieren(id, { grund, von }) → { refus } | { dokument }
+  // La porte juge le droit (domaine étroit `dokument_archivieren`) et exige le
+  // motif ; l écran n ouvre le geste que si l hôte l a câblé, et ne montre
+  // jamais un bouton sans fil.
+  onArchivieren = null, darfArchivieren = false,
   // Wortlaut 248 — la sortie. Chaque geste n'existe que si l'hôte le câble :
   // un bouton sans fil serait un geste mort (audit des gestes morts).
   //   onHerunterladen(id)          → { refus } | { plan }
@@ -197,6 +209,13 @@ export default function DokumentAnsicht({
   // ============================================================
   onFreigeben, onKorrekturAnfordern,
   sammelKandidaten = null, einsaetze = null, profile = null,
+  // 01.10.2026 · L5, §3.5 — LE MODE CLIENT. `onKundenModus(zone)` → `{ refus }`
+  // | autre. Quand l'hôte le câble (MaDokument, chez le Sakra), la zone du
+  // client ne s'ouvre PLUS dans cet écran : son bouton « Bauüberwacher
+  // unterschreiben lassen » rend le téléphone au mode protégé, où le client ne
+  // voit que le document et sa zone. Sans ce fil (la Disposition), l'exception
+  // d'avant reste : le pad s'ouvre ici, sous le nom tapé.
+  onKundenModus,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -245,6 +264,13 @@ export default function DokumentAnsicht({
   // l'ouverture (§3.1), à côté des champs manquants.
   const feldAnfragen = anfragen === null ? null
     : anfragen.filter((a) => a.art === KORREKTUR_ANFRAGE_ART.FELD);
+  // DÉCISION 39 — le confirmé SOUS la commande, tel que le brouillon l'a
+  // relevé (`lnw.js#lnwEntwurf`, table `material_unterschreitung`). Le
+  // document imprime la commande ; la synthèse dit l'écart, avec les deux
+  // nombres. Table absente = le brouillon n'a reçu aucune quantité
+  // confirmée : « nicht gemessen », jamais zéro.
+  const unterschreitung = d.tabellen && Array.isArray(d.tabellen.material_unterschreitung)
+    ? d.tabellen.material_unterschreitung : null;
   // Wortlaut 263 ② — la correction à la main : offerte seulement si l'hôte
   // câble la porte, si le profil écrit les documents, et si la règle pure dit
   // oui (un Leistungsnachweis, ni figé ni déjà attesté par une signature).
@@ -463,9 +489,18 @@ export default function DokumentAnsicht({
     // `return`, sans un mot — « Senden » ouvrait une question dont la réponse
     // ne partait nulle part. Cette question ne demande aucun texte : sa
     // réponse se lit telle qu'elle est.
+    // 01.10.2026 . decision 21-57 n21 . L ENVOI D UNE VERSION NON LIBEREE
+    // AVERTIT, IL NE REFUSE PAS. La route du palier 1 est en ligne et des
+    // equipes travaillent dessus : la fermer casserait un chemin deploye. Ce
+    // qui manquait n etait pas un verrou, c etait la PHRASE : la porte ecrit
+    // deja `freigegeben: false` au Verlauf, et l ecran se taisait. Il le dit
+    // maintenant AVANT le geste, et il dit aussi ce qui sera inscrit, pour que
+    // personne ne decouvre la mention apres coup. Nommer n est pas condamner.
     const ja = await frage({
       titel: tt("In der App senden"),
       text: `${tt("Das PDF geht mit einer Benachrichtigung an:")} ${gewaehlt.map((x) => x.name).join(", ")}`,
+      details: freigabe ? undefined
+        : tt("Diese Fassung ist nicht freigegeben. Sie geht trotzdem hinaus, und der Verlauf hält fest, dass sie ohne Freigabe gesendet wurde."),
       okLabel: tt("Senden"),
     });
     if (!ja) return;
@@ -520,6 +555,25 @@ export default function DokumentAnsicht({
     });
     if (!a || !a.ok) return;
     melde(onZustand && await onZustand(d.id, nach, { grund: clean(a.text), von: akteur }));
+  });
+
+  // 01.10.2026 . décision n°26 — LE DÉCLENCHEUR QUI MANQUAIT. L état
+  // « archiviert » vivait déjà dans le modèle, toutes les transitions y
+  // menaient, et AUCUN écran ne le posait. Le motif est obligatoire des deux
+  // côtés : ici pour que la personne sache qu on le lui demandera, et dans la
+  // porte parce qu une garde d écran seule se contourne.
+  const archivieren = () => mitLauf(async () => {
+    const a = await frage({
+      gefahr: true,
+      titel: tt("Leistungsnachweis archivieren?"),
+      text: tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar."),
+      eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Archivieren"),
+    });
+    if (!a || !a.ok) return;
+    const r = onArchivieren && await onArchivieren(d.id, { grund: clean(a.text), von: akteur });
+    if (melde(r)) return;
+    toast && toast(tt("Leistungsnachweis archiviert."));
   });
 
   const neueVersion = () => mitLauf(async () => {
@@ -635,6 +689,10 @@ export default function DokumentAnsicht({
         {onDrucken &&
           <button className="btn-ghost" disabled={laeuft} onClick={drucken}
             data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
+        {onArchivieren && darfArchivieren && d.zustand !== "archiviert" &&
+          <button className="btn-ghost" disabled={laeuft} onClick={archivieren}
+            title={tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar.")}
+            data-anker="dokument.archivieren" data-testid="dka-archivieren">📦 {tt("Archivieren")}</button>}
         {onTeilen &&
           <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}
             title={sperre ? sperreText : tt("Über die Teilen-Funktion des Geräts, sonst als Link zu WhatsApp")}
@@ -736,6 +794,18 @@ export default function DokumentAnsicht({
               <span className="dka-e-label">{tt("Vom Feld gemeldete Abweichungen")}</span>
               <span className={"wchip " + (feldAnfragen === null ? "slate" : feldAnfragen.length ? "amber" : "green")}>
                 {feldAnfragen === null ? tt(NICHT_GEMESSEN) : feldAnfragen.length}</span>
+            </li>
+            <li data-testid="dka-synthese-unterschreitung">
+              <span className="dka-e-label">{tt(UNTERSCHREITUNG_HINWEIS)}</span>
+              <span className={"wchip " + (unterschreitung === null ? "slate" : unterschreitung.length ? "amber" : "green")}>
+                {unterschreitung === null ? tt(NICHT_GEMESSEN) : unterschreitung.length}</span>
+              {!!(unterschreitung && unterschreitung.length) &&
+                <span className="dka-e-grund">{unterschreitung.map((u) => {
+                  const e = u.einheit === "m" || u.einheit === "h" ? " " + u.einheit : "";
+                  const tag = String(u.tag || "").split("-").reverse().join(".");
+                  return `${u.kuerzel || u.artikel} ${tag}: ${zahlSchreiben(u.bestellt)}${e} ${tt("bestellt")}, `
+                    + `${zahlSchreiben(u.gemeldet)}${e} ${tt("bestätigt")}`;
+                }).join(" · ")}</span>}
             </li>
             <li data-testid="dka-synthese-zonen">
               <span className="dka-e-label">{tt("Unterschriften, die die Vorlage verlangt")}</span>
@@ -1076,7 +1146,10 @@ export default function DokumentAnsicht({
               const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
                 ? unterschriftPruefen(z, { kundenName: "" }) : null;
               const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
-              const kann = !z.unterschrift && !z.papier && !nein && typeof onUnterschreiben === "function";
+              // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé.
+              const modus = kunde && typeof onKundenModus === "function";
+              const kann = !z.unterschrift && !z.papier && !nein && !modus && typeof onUnterschreiben === "function";
+              const kannModus = !z.unterschrift && !z.papier && !nein && modus;
               const hier = zeichnen && zeichnen.zone === z.id;
               return (
                 <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
@@ -1094,6 +1167,11 @@ export default function DokumentAnsicht({
                     <span className="dka-e-grund">
                       {tt(nein.text)}{Array.isArray(nein.personen) && nein.personen.length ? ` (${nein.personen.join(", ")})` : ""}
                     </span>}
+                  {kannModus &&
+                    <button className="btn-ghost" disabled={laeuft} data-anker="dokument.kundenmodus-oeffnen"
+                      title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}
+                      onClick={() => mitLauf(async () => { melde(await onKundenModus(z)); })}>
+                      ✍ {tt(KUNDENMODUS_GESTE)}</button>}
                   {kann && !hier &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-oeffnen"
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
@@ -1105,6 +1183,19 @@ export default function DokumentAnsicht({
                           <span>{tt("Name des Unterzeichners beim Kunden")}</span>
                           <input className="inp" value={zeichnen.kundenName} aria-label={tt("Name des Unterzeichners beim Kunden")}
                             onChange={(e) => { const v = e.target.value; setZeichnen((alt) => (alt ? { ...alt, kundenName: v } : alt)); }} />
+                          {/* 01.10.2026 . decision 21-57 n31 . LA BLOCKSCHRIFT EST UNE
+                              ATTENTE, PAS UN CONTROLE. Le Vordruck de l'Auftraggeber
+                              demande la firme et le nom « in Blockschrift » ; l'app ne
+                              sait pas lire une ecriture, et exiger des capitales serait
+                              un refus qu'elle ne peut pas fonder. La consigne vit donc
+                              A COTE DU CHAMP, et elle dit aussi qu'elle n'est pas
+                              verifiee : une phrase qui se tait sur ce point se lit
+                              comme une regle de la machine. Mesure du jour : aucune
+                              porte ne juge la casse, le seul refus est le nom VIDE
+                              (`kunde_ohne_name`). */}
+                          <span className="dka-e-grund" data-anker="dokument.blockschrift-hinweis">
+                            {tt("Bitte in Blockschrift schreiben, so verlangt es der Vordruck des Auftraggebers. Die App prüft die Schreibweise nicht.")}
+                          </span>
                         </label>}
                       <SignaturPad onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">

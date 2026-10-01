@@ -128,7 +128,11 @@ describe("n°429 SOURCE — le blob ne part plus qu'à condition d'avoir changé
     const corps = SRC.slice(SRC.indexOf("export async function stammdatenSchreiben"));
     expect(corps, "la comparaison doit exister au point d'écriture, pas ailleurs")
       .toMatch(/letzterBlob/);
-    expect(corps).toMatch(/schreiben\(STAMMDATEN_KEY, blob\)/);
+    // 01.10.2026 · F3 (update 14) — le point d'écriture porte désormais un
+    // TROISIÈME argument : la ligne que ce geste touche, pour que le refus la
+    // nomme (`kollisionsMeldung`). Ce que ce contrôle garde n'a pas changé
+    // d'un pouce : c'est bien `blob`, et rien d'autre, qui part sur la clé.
+    expect(corps).toMatch(/schreiben\(STAMMDATEN_KEY, blob[,)]/);
   });
 
   it("② garde-fou ② intact : la paie est toujours posée AVANT le blob", () => {

@@ -162,6 +162,23 @@ export const DOKUMENT_REFUS = {
   ohne_strich:           "Ohne gezeichnete Unterschrift wird nichts gespeichert.",
   nicht_zustaendig:      "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft.",
   kunde_ohne_name:       "Für die Unterschrift des Kunden fehlt sein Name.",
+  // 01.10.2026 . décision 21-57 n°23 (DROIT) — UN REFUS QUI NOMME SA SORTIE.
+  // La liste des hôtes de la signature du client ne s'étend pas : qui tient
+  // l'appareil pendant qu'un client signe est une question de droit. Mais quand
+  // AUCUNE personne portant un code 150, 175, 325 ou 350 n'est sur les Schichten
+  // du document, le refus générique « cette zone, seule la personne concernée
+  // la signe » est une impasse : il ne dit ni pourquoi personne ne convient, ni
+  // ce qui reste ouvert. Celui-ci nomme les deux. « Un refus sans porte de
+  // sortie est une impasse ; un refus qui nomme sa sortie est une règle. »
+  // 01.10.2026 . décision 21-57 n°26 — L ARCHIVAGE, ET SON MOTIF.
+  // « Un document qui sort de la maison ne s'efface pas, il se range » : le
+  // motif n'est pas une politesse, c'est ce que le Verlauf gardera quand
+  // quelqu un demandera, dans six mois, pourquoi cette feuille a quitté la
+  // liste courante. Sans lui, l archivage serait une disparition sans cause.
+  archiv_ohne_grund:     "Ohne Grund wird kein Leistungsnachweis archiviert.",
+  schon_archiviert:      "Dieser Leistungsnachweis ist bereits archiviert.",
+  kein_sakra_auf_den_schichten:
+    "Auf den Schichten dieses Dokuments steht niemand mit einem Code 150, 175, 325 oder 350 — nur diese Personen halten das Gerät, wenn der Kunde unterschreibt. Die Unterschrift auf dem Papier bleibt offen.",
   pflicht_vor_unterschrift: "Solange Pflichtangaben fehlen, wird nicht unterschrieben.",
   nicht_mehr_unterschreibbar: "Dieses Dokument wird nicht mehr unterschrieben: es ist abgeschlossen, abgelehnt oder schon vollständig unterschrieben.",
   inhalt_unterschrieben: "Eine unterschriebene Fassung wird nicht überschrieben — eine Änderung entsteht als neue, verkettete Version.",
@@ -265,6 +282,26 @@ export const DOKUMENT_REFUS = {
     "Ohne Person wird kein Vorgang des Umlaufs festgehalten.",
   umlauf_ohne_zeit:
     "Ohne Zeitpunkt wird kein Vorgang des Umlaufs festgehalten.",
+  // ============================================================
+  //  01.10.2026 · L5, concept LN digital §3.5 — LE MODE CLIENT. Pendant que
+  //  le téléphone est dans la main du client, la porte ne juge pas seulement
+  //  la zone : elle juge aussi qu'on est resté DANS le document présenté,
+  //  dans la zone du client et sur l'appareil du Sakra qui a ouvert le mode.
+  //  Chaque refus nomme lequel des trois a manqué.
+  // ============================================================
+  kein_kundenfeld:
+    "Dieses Dokument hat keine Zone, die der Kunde unterschreibt.",
+  kundenmodus_anderes_dokument:
+    "Im Kundenmodus ist nur das vorgelegte Dokument offen.",
+  kundenmodus_nur_kundenzone:
+    "Im Kundenmodus wird nur die Zone des Kunden unterschrieben.",
+  kundenmodus_anderer_gastgeber:
+    "Der Kundenmodus gehört zum Gerät des Sakra, der ihn geöffnet hat.",
+  // Les Schichten du document ne sont pas lues : dire « personne n'y porte le
+  // code » serait un inconnu montré comme un fait. On dit qu'on ne sait pas,
+  // et que le papier reste ouvert (décision 23 : le refus nomme sa sortie).
+  kundenmodus_schichten_ungelesen:
+    "Die Schichten dieses Dokuments sind noch nicht gelesen — wer das Gerät für den Kunden halten darf, ist noch unbekannt. Die Unterschrift auf dem Papier bleibt offen.",
 };
 
 // ------------------------------------------------------------
@@ -384,6 +421,9 @@ const istZustand = (z) => DOKUMENT_ZUSTAENDE.includes(z);
 const listeOderNull = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : null);
 const objektOderNull = (v) => (v && typeof v === "object" && !Array.isArray(v) ? { ...v } : null);
 
+/** 01.10.2026 · L5, §3.5 — le seul mot que `modus` connaît sur une signature. */
+export const UNTERSCHRIFT_MODUS_KUNDE = "kundenmodus";
+
 /**
  *  30.09.2026 · Wortlaut 260 — UNE SIGNATURE DONNÉE DANS L'APP.
  *    { zone, name, maId, zeit, bild, geraet, von }
@@ -424,6 +464,13 @@ export function unterschriftEintrag(u) {
     // Aucune organisation déduite (§4 : « aucune organisation déduite ») :
     // sans donnée déclarée, `angaben` reste `null` et la case reste papier.
     angaben: kundenAngaben(u.angaben),
+    // 01.10.2026 · L5, §3.5 — LE CHEMIN DU GESTE. « kundenmodus » quand le
+    // client a signé dans le mode protégé, où la porte a jugé le document, la
+    // zone, l'hôte ET exigé l'identifiant d'événement. `null` sinon : la
+    // signature d'un compte de la maison, ou celle du client prise par
+    // l'exception d'avant le mode (§3.5 : « une exception explicite »). Le
+    // dossier sait ainsi lequel des deux chemins il porte, sans le déduire.
+    modus: txt(u.modus) === UNTERSCHRIFT_MODUS_KUNDE ? UNTERSCHRIFT_MODUS_KUNDE : null,
   };
   return e.zone && e.name && e.zeit && e.bild ? e : null;
 }

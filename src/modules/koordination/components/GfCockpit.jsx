@@ -27,6 +27,11 @@ import { buildGeld, normFin } from "../../../lib/geld.js";
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
 import { computeWeek, problemSchichten } from "../../../lib/woche.js";
 import { useKoordination } from "../hooks.js";
+// 01.10.2026 · S4 (Wortlaut 274, §9) — le Kompass en tête de l'écran
+// d'accueil de la Geschäftsführung. Il ne calcule rien : `lib/kompass.js`
+// tourne la file déjà bâtie ici, et le composant la rend.
+import Kompass from "../../../components/Kompass.jsx";
+import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
@@ -415,9 +420,31 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   //  ou financier, retard. Le nombre n'est pas l'urgence.
   // ============================================================
   const digest = digestSicht(akteur, welt, dg);
+  // ============================================================
+  //  01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS DE LA GESCHÄFTSFÜHRUNG.
+  //
+  //  AUCUN ÉCRAN NEUF, ET AUCUN TROISIÈME JEU DE CHIFFRES : il lit le MÊME
+  //  `welt` que les tuiles et le Digest, bâti vingt lignes plus haut, au même
+  //  instant. Ce qu'il ajoute, le Digest ne le disait pas : par tâche, le
+  //  responsable, l'échéance quand elle est connue, l'action directe et la
+  //  CONDITION DE CLÔTURE vérifiable — et, quand l'un des deux premiers
+  //  manque, une ligne qui le NOMME au lieu d'un vide.
+  //
+  //  LES REPORTS ARRIVENT PAR LA MÊME LECTURE QUE LES DÉCISIONS NOMMÉES
+  //  (`ko.entscheidungAufschuebe`), et `null` tant qu'elle n'a pas eu lieu :
+  //  l'écran le dit plutôt que de montrer une liste qui paraît à jour.
+  // ============================================================
+  const kompass = kompassFuerProfil(akteur, welt,
+    { jetzt: new Date().toISOString(), aufschuebe: ko ? ko.entscheidungAufschuebe : null });
 
   return (
     <div className="kf-lt">
+      <section className="sec" data-anker="kompass-gfcockpit">
+        <div className="sec-b">
+          <Kompass kompass={kompass} titel="Kompass"
+            onGehZu={(view, a, anker) => oeffne(view, a, anker)} />
+        </div>
+      </section>
       {/* Gewinn-Header */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">💼</span>

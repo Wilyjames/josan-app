@@ -200,6 +200,12 @@ export function normVersion(v) {
   if (!versionId) return null;
   const dateien = Array.isArray(v.dateien) ? v.dateien.map(normDatei).filter(Boolean) : null;
   const g = objektOderNull(v.gueltig);
+  // DÉCISION 27 du 01.10.2026 : « émis le » et « déposé le » sont deux dates,
+  // et la version porte les deux. `quelleFeld` sépare les trois états : une
+  // émission connue, une émission que la source devrait dire et ne dit pas,
+  // et une source qui n'a pas de notion d'émission. Jamais la date de dépôt
+  // à la place de l'émission.
+  const a = objektOderNull(v.ausgestellt);
   return {
     versionId,
     version: Number(v.version) > 0 ? Number(v.version) : 1,
@@ -207,6 +213,7 @@ export function normVersion(v) {
     dateien: dateien || [],
     leistung: normLeistung(v.leistung),
     eingangAm: txt(v.eingangAm) || null,
+    ausgestellt: a ? { am: txt(a.am) || null, quelleFeld: txt(a.quelleFeld) || null } : null,
     gueltig: g ? { von: txt(g.von) || null, bis: txt(g.bis) || null, quelleFeld: txt(g.quelleFeld) || null } : null,
     zustand: txt(v.zustand) || null,
     erstelltAm: txt(v.erstelltAm) || null,
@@ -339,6 +346,7 @@ export function ausLeserEintrag(eintrag, { jetzt = null, von = null } = {}) {
     dateien: eintrag.dateien,
     leistung: eintrag.leistung,
     eingangAm: eintrag.eingangAm,
+    ausgestellt: eintrag.ausgestellt,
     gueltig: eintrag.gueltig,
     zustand: eintrag.zustand && eintrag.zustand.objekt,
     erstelltAm: eintrag.eingangAm || null,
@@ -589,6 +597,7 @@ export function alsLeserEintrag(fiche, zeiger = null, quelleEintrag = null) {
     zeiger: zeiger == null ? null : zeiger.map(normZeiger).filter(Boolean).filter(zeigerOffen),
     leistung: v ? v.leistung : null,
     eingangAm: v ? v.eingangAm : null,
+    ausgestellt: v && v.ausgestellt ? v.ausgestellt : { am: null, quelleFeld: null },
     gueltig: v && v.gueltig ? v.gueltig : { von: null, bis: null, quelleFeld: null },
     zustand: { bearbeitung: f.zustand.bearbeitung, notiz: f.zustand.notiz, objekt: f.zustand.objekt, jeQuelle: f.zustand.jeQuelle },
     herkunft: {

@@ -144,6 +144,13 @@ export default function LnPostfach({
   const [fModell, setFModell] = useState("");
   const [fTraeger, setFTraeger] = useState("");
   const [fKontrolle, setFKontrolle] = useState("");
+  // 01.10.2026 . décision 21-57 n°29 . LA FILE DES NON ATTRIBUÉS EXISTAIT SANS
+  // PORTE. « Un scan qu on rattacherait d office à la Baustelle la plus
+  // probable serait une attribution inventée » : le dossier porte donc déjà
+  // `nicht_zugeordnet`, et `filtern` sait déjà lire `nurNichtZugeordnet`
+  // (modules/ln/postfach.js). Personne ne l appelait. La règle était juste et
+  // rien ne la déclenchait, pour la troisième fois de la journée.
+  const [nurOffen, setNurOffen] = useState(false);
   const [von, setVon] = useState("");
   const [bis, setBis] = useState("");
   // LA SÉLECTION VIT ICI, avec les filtres : ouvrir un dossier puis revenir
@@ -179,7 +186,14 @@ export default function LnPostfach({
 
   const gefiltert = useMemo(() => filtern(lesung.dossiers, {
     suche, modell: fModell, traeger: fTraeger, kontrolle: fKontrolle, von, bis,
-  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis]);
+    nurNichtZugeordnet: nurOffen,
+  }), [lesung, suche, fModell, fTraeger, fKontrolle, von, bis, nurOffen]);
+  // Le COMPTE se lit sur la lecture entière, pas sur la liste filtrée : une
+  // file dont le nombre change quand on l ouvre ne dit plus combien il en
+  // reste. Il vaut `null` tant que rien n est lu, jamais zéro par défaut.
+  const offeneZahl = useMemo(() => (Array.isArray(lesung && lesung.dossiers)
+    ? lesung.dossiers.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).length
+    : null), [lesung]);
 
   const zuTun = useMemo(
     () => gefiltert.filter((d) => d.aktion.code !== AKTION.NICHTS),
@@ -531,6 +545,11 @@ export default function LnPostfach({
           <option value={KONTROLLE_KORREKTUR}>{tt("Korrektur angefordert")}</option>
           <option value={KONTROLLE_ANGENOMMEN}>{tt("Angenommen")}</option>
         </select>
+        <label className="lnp-nur" data-anker="ln-postfach.filter-nicht-zugeordnet">
+          <input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)}
+            aria-label={tt("Nur nicht zugeordnete")} />
+          <span>{tt("Nur nicht zugeordnete")}{offeneZahl == null ? "" : ` (${offeneZahl})`}</span>
+        </label>
         <DatumFeld className="inp" value={von} aria-label={tt("Zeitraum von")}
           data-anker="ln-postfach.filter-von" onChange={(e) => setVon(e.target.value)} />
         <DatumFeld className="inp" value={bis} aria-label={tt("Zeitraum bis")}

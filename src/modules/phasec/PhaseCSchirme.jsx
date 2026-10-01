@@ -469,6 +469,10 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // (Wortlaut 251, 252) : il couvre l'envoi dans l'app et le constat d'un
   // partage mené à son terme.
   const kannSenden = darfSchreiben("dokument-senden", drole, schreibRechte);
+  // 01.10.2026 . décision 21-57 n°26 — l archivage a son propre droit, étroit :
+  // la matrice ne nomme que la Geschäftsführung et l Administrator. L écran ne
+  // montre le geste que si la personne l a, et la porte le rejuge derrière.
+  const kannArchivieren = darfSchreiben("dokument_archivieren", drole, schreibRechte);
   const dokVon = (id) => (alleDok || []).find((x) => x && x.id === id) || null;
   // 30.09.2026 · P5 (clause 248) — LE GABARIT VIENT DU DOCUMENT, PAS DE LA
   // BRANCHE. Ces quatre gestes lisaient `dokGabarit`, c'est-à-dire le gabarit
@@ -771,6 +775,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}
+        onArchivieren={async (id, o) => { const r = await dokumentAblage.archivieren(id, { ...o, von: akteur }); frisch(); return r; }}
+        darfArchivieren={kannArchivieren}
         onSchliessen={zu}
       />
     );
@@ -911,6 +917,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         onZustand={async (id, nach, o) => { const r = await dokumentAblage.zustand(id, nach, { ...o, von: akteur }); frisch(); return r; }}
         onRueckgabe={async (id, o) => { const r = await dokumentAblage.rueckgabe(id, { ...o, von: akteur }); frisch(); return r; }}
         onNeueVersion={async (id, o) => { const r = await dokumentAblage.versionAnlegen(id, { ...o, von: akteur }); frisch(); return r; }}
+        onArchivieren={async (id, o) => { const r = await dokumentAblage.archivieren(id, { ...o, von: akteur }); frisch(); return r; }}
+        darfArchivieren={kannArchivieren}
         toast={toast} onSchliessen={zu}
       />
     );

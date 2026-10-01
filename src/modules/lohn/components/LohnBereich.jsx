@@ -37,7 +37,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
 import { sGet } from "../../../lib/storage.js";
-import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
@@ -98,6 +98,8 @@ import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
   statusMapAlle, csvMonat, csvDatev, csvVerlauf, normLohnKonfig, datevZeilen,
+  // 01.10.2026 · décision 42 : le troisième fichier, qui porte les deux.
+  csvLohnGesamt,
   abzuegeJeMitarbeiter, mitAbzuegen, lohnZeitraum,
   // 05.09.2026 · DÉCISION 1 — le tri de la Freigabe vit à la porte ; l'écran
   // lui apporte la question et NOMME ce qui reste dehors avant de partir.
@@ -232,8 +234,8 @@ function exportSpur(art, ref, { inhalt = null, toast = null } = {}) {
   try { logEreignis({ domaene: "lohn", aktion: `export_${art}`, ref }); }
   catch { /* le journal ne retient jamais un fichier deja parti */ }
   try {
-    const a = verlaufAkteur() || {};
-    lohnExportAblegen(art, ref, { inhalt, akteur: a.name || "", drole: a.rolle || "" })
+    const a = verlaufAkteur();
+    lohnExportAblegen(art, ref, { inhalt, akteur: akteurPerson(a) || "", drole: (a && a.rolle) || "" })
       .then((r) => { if (r && r.ersetzt && toast) toast(ersetztText(r.ersetzt), "warn"); })
       .catch(() => { /* le depot ne retient jamais un fichier deja parti */ });
   } catch { /* idem : la piece se depose, elle ne commande pas */ }
@@ -610,7 +612,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // court-circuit réparé le 03.09 dans `konfigSetzen`. Même geste qu'au
   // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
   // service reste le dernier recours quand aucune personne n'est nommée.
-  const freigabeAkteur = () => (verlaufAkteur() || {}).name || tt("Lohnbuchhaltung");
+  const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
   const freigeben = async (name, auszahlung = null) => {
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
@@ -727,6 +729,35 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
     toast && toast(tt("DATEV-Export erstellt"));
+  };
+
+  // ============================================================
+  //  01.10.2026 · DÉCISION 42 — LE TROISIÈME FICHIER, NOMMÉ ET DATÉ.
+  //
+  //  Ni le CSV (retenues, arrondi, versé) ni le fichier LOHN-GRUNDLAGE (la
+  //  case « Abgerechnet ») ne changent. Celui-ci porte les deux : les lignes
+  //  de `csvMonat`, sous la même Freigabe, plus la case qui libère le
+  //  salaire, lue au moment du clic dans `state:lohnabschluss` — la table
+  //  que l'écran LOHN-GRUNDLAGE coche, une seule autorité. Une lecture qui
+  //  échoue laisse la carte à `null`, et le fichier écrit « unbekannt »
+  //  plutôt qu'un « nein » qui retiendrait un salaire en silence.
+  // ============================================================
+  const gesamt = async () => {
+    let abgerechnet = null;
+    try {
+      // Une table jamais écrite est LUE et vide (personne n'a rien coché :
+      // « nein » est alors un fait) ; une lecture qui lève reste `null`.
+      const S = await sGet("state:lohnabschluss", {});
+      if (S && typeof S === "object") abgerechnet = (S[mk] && typeof S[mk] === "object") ? S[mk] : {};
+    } catch { abgerechnet = null; }
+    const erstellt = heuteIso();
+    const datei = lohnDateiname("Lohn", "gesamt", mk, erstellt);
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport);
+    const inhalt = csvLohnGesamt(resA, sd, abschlussSatz, { istFrei: istFreiFuerExport, abgerechnet });
+    ladeCsv(datei, inhalt);
+    exportSpur("gesamt", { modul: "Lohn-Monat", monat: mk, datei, erstellt,
+      mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
+    toast && toast(tt("Gesamt-Datei exportiert (Lohn und Abgerechnet)"));
   };
 
   // --- Modèle commun PDF + Excel premium (gabarit navy/or, §11/§24) ---
@@ -888,6 +919,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
               <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
               <button className="btn" onClick={datev} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+              {/* Décision 42 : le troisième fichier, à côté des deux autres,
+                  jamais à leur place. */}
+              <button className="btn" onClick={gesamt} disabled={nurLesen} data-anker="lohn.export-gesamt" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Lohn-CSV und die Spalte Abgerechnet in einer Datei, mit Erstellungsdatum im Namen — ersetzt keine der beiden anderen Dateien")}>{tt("Gesamt")}</button>
             </> : <span className="hint">{tt("Export nur für die Lohnbuchhaltung")}</span>}
           </div>
         </div>

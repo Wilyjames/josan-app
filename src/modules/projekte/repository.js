@@ -24,8 +24,9 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 import { nachtragUebergangFehler } from "./nachtrag.js";
+import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
 
 export const PROJEKTE_QK = ["projekte"];
 
@@ -276,6 +277,130 @@ const _projekteRepositoryRoh = {
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
       details: { nachtraege: weg } });
     invalidiere();
+  },
+
+  // ============================================================
+  //  01.10.2026 · S7 — « MACHBARKEIT PRÜFEN » : LA VARIANTE TRACÉE.
+  //  (Wortlaut 268, Wortlaut 274 ; concept concret v1 §1 « enregistrer une
+  //  variante … accepter l'Auftrag sous des conditions explicites. Le plan
+  //  réel change seulement après la décision autorisée » ; entreprise
+  //  vivante v1 §8 « Une simulation ne modifie pas le réel ».)
+  //
+  //  Trois portes, et AUCUNE ne touche `state:weeks` : la variante vit au
+  //  projet (`varianten`), le plan ne change qu'ensuite, par la porte
+  //  `planung.writeWeek`, geste séparé d'un humain. Chacune entre au Verlauf
+  //  avec QUI (`akteurPerson`, jamais un libellé de profil), QUAND et POURQUOI.
+  //
+  //  Ce qui les lance : les boutons « Variante speichern », « Unter
+  //  Bedingungen annehmen » et « Verwerfen » du panneau Machbarkeit, dans la
+  //  fiche du projet. Qui reçoit : le projet (sa liste de variantes), le
+  //  Verlauf, et pour l'acceptation la Koordination (cloche au Teamleiter,
+  //  qui tient le plan) — l'acceptation n'est pas un plan écrit, la cloche
+  //  le dit.
+  // ============================================================
+  async varianteSpeichern(projektId, { option, grund, ergebnis, anfrage = null } = {}, akteur) {
+    const von = akteurPerson(akteur);
+    let v = null;
+    let schon = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const r = varianteBauen({ id: uid(), option, grund, ergebnis, anfrage, von, am: new Date().toISOString() });
+      if (r.fehler) throw new Error(r.fehler);
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      // Le second clic sur le même choix, pendant l'écriture : même option,
+      // même motif, même simulation (même heure de lecture). C'est celle-là.
+      schon = liste.find((x) => x && x.status === "erfasst" && x.option === r.variante.option
+        && x.grund === r.variante.grund && x.schnappschuss
+        && x.schnappschuss.gelesenAm === r.variante.schnappschuss.gelesenAm) || null;
+      if (schon) return;
+      v = r.variante;
+      alle[i] = { ...alle[i], varianten: [...liste, v] };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    if (schon) return schon;
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_gespeichert", akteur,
+      grund: v.grund, ref: { projektId, varianteId: v.id, option: v.option }, nachher: varianteText(v) });
+    invalidiere();
+    return v;
+  },
+
+  /** L'acceptation de l'Auftrag sous conditions EXPLICITES. Le droit se juge
+   *  ICI : celui de trancher une décision d'argent sur l'Auftrag, emprunté à
+   *  la matrice (`nachtrag_entscheiden`, Geschäftsführung et Administrator)
+   *  tant que Wilfrid n'a pas nommé le sien (offen du rapport S7). Sans
+   *  profil, la porte refuse : un garde-fou qui s'ouvre quand l'appelant
+   *  oublie de se nommer ne garde rien. */
+  async varianteAnnehmen(projektId, varianteId, { bedingungen, grund } = {}, akteur, { drole = null, schreibRechte = undefined } = {}) {
+    const rechte = schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte;
+    if (!darfSchreiben("nachtrag_entscheiden", drole, rechte))
+      throw new Error("Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ("
+        + String(drole || "ohne Rolle") + ")");
+    const von = akteurPerson(akteur);
+    let v = null;
+    let titel = "";
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      const j = liste.findIndex((x) => x && x.id === varianteId);
+      const r = varianteAnnehmenAnwenden(j >= 0 ? liste[j] : null, { bedingungen, grund, von, am: new Date().toISOString() });
+      if (r.fehler) throw new Error(r.fehler);
+      v = r.variante;
+      titel = alle[i].titel || alle[i].pnr || projektId;
+      const neu = [...liste]; neu[j] = v;
+      alle[i] = { ...alle[i], varianten: neu };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_angenommen", akteur,
+      grund: v.annahmeGrund, ref: { projektId, varianteId: v.id, option: v.option },
+      vorher: varianteText(v), nachher: v.bedingungen.join(" · "), details: { bedingungen: v.bedingungen } });
+    melde({ an: "dispo:teamleiter", typ: "machbarkeit_angenommen", prioritaet: "wichtig",
+      id: "mb-ann:" + v.id, titel: "Auftrag unter Bedingungen angenommen — Wochenplan noch nicht geändert",
+      text: [titel, ...v.bedingungen].join(" · "),
+      ziel: { view: "projekte" } });
+    invalidiere();
+    return v;
+  },
+
+  /** Le retour de `varianteSpeichern` : la variante n'est pas effacée, elle
+   *  passe « verworfen » avec son motif (la trace de ce qui a été montré au
+   *  moment du choix reste lisible). Une variante ACCEPTÉE ne se retire que
+   *  par qui peut accepter, et sa cloche est retirée avec l'id posé. */
+  async varianteVerwerfen(projektId, varianteId, grund, akteur, { drole = null, schreibRechte = undefined } = {}) {
+    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    const rechte = schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte;
+    let v = null;
+    let vorher = null;
+    await sSeriell(PROJEKTE_KEY, async () => {
+      const alle = await sGet(PROJEKTE_KEY, []);
+      const i = alle.findIndex((p) => p && p.id === projektId);
+      if (i < 0) throw new Error("Projekt nicht gefunden");
+      const liste = Array.isArray(alle[i].varianten) ? alle[i].varianten : [];
+      const j = liste.findIndex((x) => x && x.id === varianteId);
+      if (j < 0) throw new Error("Variante nicht gefunden");
+      if (liste[j].status === "verworfen") { v = liste[j]; return; }
+      if (liste[j].status === "angenommen" && !darfSchreiben("nachtrag_entscheiden", drole, rechte))
+        throw new Error("Keine Berechtigung: eine angenommene Variante verwirft nur die Geschäftsführung ("
+          + String(drole || "ohne Rolle") + ")");
+      vorher = liste[j].status;
+      v = { ...liste[j], status: "verworfen", verworfenVon: akteurPerson(akteur),
+        verworfenAm: new Date().toISOString(), verwerfGrund: clean(grund) };
+      const neu = [...liste]; neu[j] = v;
+      alle[i] = { ...alle[i], varianten: neu };
+      await sSet(PROJEKTE_KEY, alle);
+    });
+    if (!vorher) return v;
+    await logEreignis({ domaene: "projekte", aktion: "machbarkeit_variante_verworfen", akteur,
+      grund: clean(grund), ref: { projektId, varianteId, option: v.option },
+      vorher: varianteText(v), nachher: "verworfen" });
+    if (vorher === "angenommen") {
+      try { await notificationsRepository.zurueckziehen("mb-ann:" + varianteId); } catch { /* la cloche était déjà partie */ }
+    }
+    invalidiere();
+    return v;
   },
 
   // ---------- Le catalogue de prix PAR KUNDE ----------

@@ -56,12 +56,69 @@ function Abschnitt({ anker, titel, chip, children }) {
 /** Une valeur absente ne s'écrit pas avec un tiret muet : elle se nomme. */
 const Wert = ({ v }) => (v ? <>{v}</> : <em className="sm-leer">{tt("nicht angegeben")}</em>);
 
+/** 01.10.2026 · S4 (§5) — L'EN-TÊTE DE LA VACATION.
+ *
+ *  « En haut, elle lit : Deux points restent ouverts avant la vacation :
+ *  preuve d'Einweisung attendue ; remise du GSM-R non confirmée. »
+ *
+ *  LE NOMBRE N'ENTRE PAS DANS LA PHRASE. « Une phrase qui porte un nombre
+ *  n'est pas une clé » : le titre reste nu et traduisible, le compte vit dans
+ *  sa pastille. Et si la file n'a pas été lue, l'en-tête écrit « nicht
+ *  gemessen » — jamais « aucun point ». */
+function Kopfpunkte({ kopf }) {
+  if (!kopf || kopf.gelesen !== true) {
+    return <Stumm anker="sakra-mappe-kopfpunkte-stumm" titel="Noch offen vor der Schicht" />;
+  }
+  if (!kopf.punkte.length && !kopf.stumm.length) {
+    return (
+      <p className="sm-leer" data-anker="sakra-mappe-kopfpunkte-leer">
+        {tt("Vor dieser Schicht ist nichts mehr offen.")}
+      </p>
+    );
+  }
+  return (
+    <section className="sm-kopfpunkte" data-anker="sakra-mappe-kopfpunkte">
+      <h3 className="sm-abs-h">
+        <span>{tt("Noch offen vor der Schicht")}</span>
+        {kopf.punkte.length
+          ? <span className="sm-chip" data-anker="sakra-mappe-kopfpunkte-anzahl">{kopf.punkte.length}</span>
+          : null}
+      </h3>
+      {kopf.punkte.length
+        ? <ul className="sm-liste">
+          {kopf.punkte.map((p) => (
+            <li key={p.id} data-anker="sakra-mappe-kopfpunkt" data-regel={p.regel}
+              className={p.schwere === "rot" ? "sm-kritisch" : ""}>
+              <span aria-hidden="true">{p.ic} </span>{tt(p.text)}
+              {p.objekte && p.objekte.length
+                ? <span className="sm-sub"> · {p.objekte.join(" · ")}</span> : null}
+            </li>))}
+        </ul>
+        : null}
+      {/* UNE RÈGLE DE SA FAMILLE DONT LA SOURCE S'EST TUE : on le dit. Un
+          point qu'on n'a pas pu mesurer n'est pas un point qui n'existe pas. */}
+      {kopf.stumm.length
+        ? <div className="sm-stumm" data-anker="sakra-mappe-kopfpunkte-ungemessen">
+          <span className="sm-stumm-t">{tt("Nicht gemessen")}</span>
+          {kopf.stumm.map((p) => (
+            <span key={p.id} className="sm-stumm-punkt" data-regel={p.regel}>
+              {tt(p.text)}</span>))}
+        </div>
+        : null}
+    </section>
+  );
+}
+
 export default function SakraMappe({
   mappe = null, name = "", onGehZu = null, jetztText = "",
   // Wortlaut 260 / 263 ④⑤ — la porte du document. L'hôte la câble ou ne la
   // câble pas ; sans elle la section montre les documents et n'offre AUCUN
   // bouton, parce qu'un bouton qui ne mène nulle part est pire qu'un manque.
   onDokument = null,
+  // 01.10.2026 · S4 (§5) — LE GESTE « NICHT ERHALTEN ». Même règle : sans
+  // porte câblée, aucun bouton n'est rendu. L'hôte reçoit la Schicht et
+  // l'équipement ; il appelle `materialRepository.nichtErhaltenMelden`.
+  onNichtErhalten = null,
 }) {
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
@@ -108,6 +165,11 @@ export default function SakraMappe({
                 <Wert v={e.uhrzeit} />
               </span>
             </header>
+            {/* ⓪ L'EN-TÊTE DU §5 — ce qui reste ouvert AVANT de partir. Elle
+                est en tête de la vacation, parce que c'est la première chose
+                que la Sakra lit à 21 h 35 et que c'est elle qui décide si
+                elle appelle quelqu'un avant de monter sur la voie. */}
+            <Kopfpunkte kopf={s.kopf} />
             <dl className="sm-fakten" data-anker="sakra-mappe-fakten">
               <dt>{tt("Treffpunkt")}</dt><dd data-anker="sakra-mappe-treffpunkt"><Wert v={e.treffpunkt} /></dd>
               <dt>{tt("Funktion")}</dt><dd data-anker="sakra-mappe-funktion">
@@ -267,12 +329,54 @@ export default function SakraMappe({
             {/* ⑨ LE MATÉRIEL ATTENDU */}
             {s.material.gemessen
               ? <Abschnitt anker="sakra-mappe-material" titel="Material">
+                {/* ⑨a CE QUI EST ATTENDU, LIGNE PAR LIGNE, ET LE GESTE
+                    « NICHT ERHALTEN » (§5). Une ligne par équipement : deux
+                    équipements manquants font deux tâches chez la
+                    Materialverwaltung, pas une. Le bouton n'existe que si
+                    l'hôte a câblé la porte. */}
                 {s.material.erwartet === null
                   ? <Stumm anker="sakra-mappe-material-erwartet-stumm" titel="Für diese Schicht erwartet" />
-                  : <p data-anker="sakra-mappe-material-erwartet">
-                    {s.material.erwartet.length
-                      ? s.material.erwartet.join(" · ")
-                      : <em className="sm-leer">{tt("Für diese Schicht ist kein Material eingetragen.")}</em>}</p>}
+                  : (s.material.posten && s.material.posten.length
+                    ? <ul className="sm-liste" data-anker="sakra-mappe-material-erwartet">
+                      {s.material.posten.map((p, j) => (
+                        <li key={p.artikelId || p.name || j} data-anker="sakra-mappe-material-posten"
+                          data-artikel={p.artikelId || p.name}>
+                          <b>{p.name}</b>
+                          {p.menge != null
+                            ? <span className="sm-sub"> · {p.menge}{p.einheit ? " " + p.einheit : ""}</span>
+                            : null}
+                          {typeof onNichtErhalten === "function"
+                            ? <span className="aktionen-unten sm-akt">
+                              <button className="btn-ghost" data-anker="sakra-mappe-material-nicht-erhalten"
+                                data-artikel={p.artikelId || p.name}
+                                onClick={() => onNichtErhalten({
+                                  weekTag: e.weekTag, block: e.block, tag: e.tag,
+                                  baustelle: e.baustelle,
+                                  artikel: p.name, artikelId: p.artikelId,
+                                  menge: p.menge, person: name,
+                                  // LA PROPRIÉTÉ VOYAGE AVEC LE GESTE, telle
+                                  // que la cellule la porte. `null` = le Zusatz
+                                  // n'a pas été lu, et la tâche le dira.
+                                  eigentum: s.material.eigentum ? s.material.eigentum.wert : null,
+                                  firma: s.material.eigentum ? s.material.eigentum.firma : null,
+                                })}>
+                                {tt("Nicht erhalten")}</button>
+                            </span>
+                            : null}
+                        </li>))}
+                    </ul>
+                    : <p data-anker="sakra-mappe-material-erwartet">
+                      <em className="sm-leer">{tt("Für diese Schicht ist kein Material eingetragen.")}</em></p>)}
+                {/* CE QUE LA CELLULE DIT DE LA PROPRIÉTÉ. « L'app ne suppose
+                    pas que Josan doit le fournir » : quand le matériel est
+                    d'une Fremdfirma, la Sakra le lit AVANT d'appuyer. */}
+                {s.material.eigentum
+                  ? <p className="sm-sub" data-anker="sakra-mappe-material-eigentum"
+                    data-eigentum={s.material.eigentum.wert}>
+                    {tt("Material der Maßnahme")}: {tt(s.material.eigentum.label)}
+                    {s.material.eigentum.firma ? ` · ${s.material.eigentum.firma}` : ""}
+                  </p>
+                  : <Stumm anker="sakra-mappe-material-eigentum-stumm" titel="Material der Maßnahme" />}
                 {s.material.beiMir === null
                   ? <Stumm anker="sakra-mappe-material-beimir-stumm" titel="Bei mir" />
                   : <p data-anker="sakra-mappe-material-beimir">

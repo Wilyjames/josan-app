@@ -242,7 +242,9 @@ describe("U3 · trois semaines, un seul dossier", () => {
   it("la propriété de la mesure se consolide, et la firme étrangère est nommée", () => {
     const b = bund();
     expect(b.eigentum.massnahme).toBe("fremd");
-    expect(b.eigentum.personal).toBe("josan");
+    // 01.10.2026 · Wilfrid : « si c est une fremdfirma tout es pour la
+    // fremdfirma ». Le personnel suit la Maßnahme, plus sa valeur de jour.
+    expect(b.eigentum.personal).toBe("fremd");
     expect(b.eigentum.firmen).toContain(FREMDFIRMA);
     expect(hatFremdes(b.eigentum)).toBe(true);
   });

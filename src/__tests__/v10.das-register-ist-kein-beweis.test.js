@@ -90,13 +90,22 @@ describe("V10 · le registre n'est pas une preuve", () => {
   });
 
   it("⑦ le verdict sépare la dette de registre du manque réel", () => {
+    // 01.10.2026 (mission B2) — CE CONTROLE A CHANGE DE SAC, PAS D'INTENTION.
+    // Le 12.09 il prouvait que la dette se DISAIT d'un autre mot que le manque,
+    // mais les deux vivaient encore dans `gruende` : les deux rougissaient donc,
+    // et la garde criait au loup a chaque tour pour ce qu'elle appelait
+    // elle-meme « pas un manque ». La dette vit maintenant dans `hinweise`, qui
+    // ne colore rien. Le controle est RENFORCE : on exige en plus qu'elle ne
+    // soit PLUS DU TOUT dans le sac qui rougit.
     const listen = { fehltInBasis: ["A", "B"], fremdInBasis: [] };
     const staende = { A: { stand: "AUSSERHALB_REGISTER" }, B: { stand: "NIE_GESETZT" } };
     const v = wacheVerdikt({ referenz: null, listen, abdruck: "x", depotListe: ["A", "B"], staende });
-    const texte = v.gruende.join(" | ");
-    expect(texte, "le manque réel est nommé").toMatch(/JAMAIS posee\(s\) en base.*B/);
-    expect(texte, "et la dette de registre est distinguée").toMatch(/DETTE DE REGISTRE.*A/);
-    expect(texte, "A n'est plus compté comme un manque").not.toMatch(/JAMAIS posee\(s\) en base[^|]*A/);
+    const rouge = v.gruende.join(" | ");
+    const dit = v.hinweise.join(" | ");
+    expect(rouge, "le manque réel est nommé, et il rougit").toMatch(/JAMAIS posee\(s\) en base.*B/);
+    expect(dit, "et la dette de registre est distinguée, et dite").toMatch(/DETTE DE REGISTRE.*A/);
+    expect(rouge, "A n'est plus compté comme un manque").not.toMatch(/JAMAIS posee\(s\) en base[^|]*A/);
+    expect(rouge, "la dette ne rougit plus du tout").not.toMatch(/DETTE DE REGISTRE/);
   });
 
   it("⑧ sans mesure d'effet, la garde garde l'ancien mot plutôt que d'inventer", () => {

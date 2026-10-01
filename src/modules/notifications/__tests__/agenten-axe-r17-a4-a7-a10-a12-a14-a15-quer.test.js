@@ -82,6 +82,16 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
       // regle nomme proprietaire du fait, elles ne la forgent pas.
       entscheidungGeschlossenNotif: "material",
       entscheidungGeoeffnetNotif: "material",
+      // 01.10.2026 · S4 (Wortlaut 274, §9) — les trois cloches du report, du
+      // refus et de son retrait appartiennent a la MEME famille que les deux
+      // du registre : elles RECOIVENT le profil proprietaire du fait
+      // (`eintrag.besitzer`, un profil de la Dispo), elles ne le forgent pas.
+      // Appelees ici avec « m1 », un id de personne, elles rendaient
+      // « dispo:m1 », que la cloche ne sait pas router : c etait le banc qui
+      // leur passait un id a la place d un profil, pas une adresse forgee.
+      entscheidungVertagtNotif: "material",
+      entscheidungAbgelehntNotif: "material",
+      entscheidungAufschubZurueckNotif: "material",
     };
     const inconnues = [];
     for (const [nom, fn] of fabriques) {

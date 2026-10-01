@@ -1811,6 +1811,82 @@ export function entscheidungGeschlossenNotif(besitzer, { id, text = null,
   };
 }
 
+/** 01.10.2026 · S4 (Wortlaut 274, §9) — LE REPORT. « Une situation revient à
+ *  la date convenue. » Celui dont c'est le métier doit apprendre que sa tâche
+ *  a été repoussée, PAR QUI et JUSQU'À QUAND : sans cette cloche, elle
+ *  disparaîtrait de son Kompass sans un mot, ce qui est exactement le faux
+ *  vert que la file existe pour empêcher. Le titre dit en toutes lettres que
+ *  rien n'est fermé. */
+export function entscheidungVertagtNotif(besitzer, { id, text = null, bis = null,
+  grund = null, wer = null, view = null } = {}) {
+  const an = clean(besitzer);
+  const kennung = clean(id);
+  if (!an || !kennung) return null;
+  const motiv = clean(grund);
+  const hand = clean(wer);
+  const datum = clean(bis);
+  return {
+    id: `entscheidung:${kennung}:vertagt:${datum}`,
+    an: "dispo:" + an,
+    typ: "entscheidung_vertagt",
+    prioritaet: "wichtig",
+    titel: "Entscheidung vertagt — sie bleibt offen",
+    text: `„${entscheidungText(text)}“ kommt am ${datum || "—"} zurück`
+      + (hand ? ` — vertagt von ${hand}` : "")
+      + (motiv ? `: ${motiv}` : "."),
+    ziel: { view: clean(view) || "koord" },
+  };
+}
+
+/** 01.10.2026 · S4 (Wortlaut 274, §9) — LE REFUS MOTIVÉ. « Un refus répété
+ *  n'efface pas une obligation active. » La cloche porte donc le motif ET le
+ *  fait que la tâche reste : celui qui l'attend ne doit pas la croire close.
+ *  L'identifiant porte l'heure, parce qu'un second refus est un second fait,
+ *  et qu'écraser le premier effacerait la répétition que le §9 veut voir. */
+export function entscheidungAbgelehntNotif(besitzer, { id, text = null,
+  grund = null, wer = null, zeit = null, view = null } = {}) {
+  const an = clean(besitzer);
+  const kennung = clean(id);
+  if (!an || !kennung) return null;
+  const motiv = clean(grund);
+  const hand = clean(wer);
+  return {
+    id: `entscheidung:${kennung}:abgelehnt:${clean(zeit)}`,
+    an: "dispo:" + an,
+    typ: "entscheidung_abgelehnt",
+    prioritaet: "wichtig",
+    titel: "Entscheidung abgelehnt — die Pflicht bleibt bestehen",
+    text: `„${entscheidungText(text)}“ wurde abgelehnt`
+      + (hand ? ` von ${hand}` : "")
+      + (motiv ? `: ${motiv}` : ".")
+      + " Der Vorgang bleibt offen.",
+    ziel: { view: clean(view) || "koord" },
+  };
+}
+
+/** 01.10.2026 · S4 — LE RETRAIT D'UN REPORT OU D'UN REFUS. La tâche revient
+ *  dans la liste de celui dont c'est le métier : il l'apprend avant de la
+ *  revoir apparaître. */
+export function entscheidungAufschubZurueckNotif(besitzer, { id, text = null,
+  art = null, grund = null, wer = null, view = null } = {}) {
+  const an = clean(besitzer);
+  const kennung = clean(id);
+  if (!an || !kennung) return null;
+  const motiv = clean(grund);
+  const hand = clean(wer);
+  return {
+    id: `entscheidung:${kennung}:aufschub-zurueck:${clean(art)}`,
+    an: "dispo:" + an,
+    typ: "entscheidung_aufschub_zurueckgenommen",
+    prioritaet: "wichtig",
+    titel: "Vertagung oder Ablehnung zurückgenommen",
+    text: `„${entscheidungText(text)}“ steht wieder ohne Aufschub in der Liste`
+      + (hand ? ` — zurückgenommen von ${hand}` : "")
+      + (motiv ? `: ${motiv}` : "."),
+    ziel: { view: clean(view) || "koord" },
+  };
+}
+
 /** La décision a été reprise — le fait redevient ouvert, et celui qui
  *  l'attendait doit le savoir avant de le revoir apparaître. */
 export function entscheidungGeoeffnetNotif(besitzer, { id, text = null,

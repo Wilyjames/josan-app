@@ -15,6 +15,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { clean, uid, euro } from "../../../lib/format.js";
@@ -552,7 +553,10 @@ export default function BaustellenPostfach(props) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
-  const akteur = DROLE_LABEL[drole] || tt("LN-Management");
+  // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
+  // une personne dans chaque écriture ; la personne de la session d'abord, le
+  // rôle en dernier recours (patron de la maison, App.jsx l.2530).
+  const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("LN-Management");
   // « Ajouter » n'est possible que si le montage fournit les setters d'état
   // (vue autonome + modal Kasten) — sinon le Postfach reste en LECTURE (§3.3).
   // 03.09.2026, R21 (défaut ④) — ET LE DROIT, MAINTENANT QU'IL EXISTE.

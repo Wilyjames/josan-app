@@ -1240,6 +1240,13 @@ export const SCHREIB_BEREICHE = {
   //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
   //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
   qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
+  //  01.10.2026 · décision 21-57 n°26 (DROIT) — RETIRER UN LEISTUNGSNACHWEIS DE
+  //  LA CIRCULATION. « La Geschäftsführung et l'Administrator, par archivage et
+  //  jamais par effacement, avec motif obligatoire. » L'état « archivé » vivait
+  //  déjà dans le modèle et aucun écran ne le posait : la règle était juste et
+  //  rien ne l'appelait. Le domaine est ÉTROIT exprès — il ne se confond pas
+  //  avec « dateien », qui ouvre la correction et l'envoi à neuf profils.
+  dokument_archivieren: { label: "Leistungsnachweis archivieren", standard: ["master", "chefin"] },
   //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
   //  déclaration due le 13.10). « Toute non-conformité, d'où qu'elle vienne
   //  […] entre dans un seul registre » : la saisie, l'évaluation, les

@@ -38,6 +38,8 @@ import {
   ZUSTAND_WORT, REGEL_QUELLE, REGEL_WORT, QUELLE_WORT, schichtBilanz, istWert, stornoWirkung,
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
 } from "../bewegung.js";
+// 01.10.2026 · décision 38 — le mot de la règle qui a joué sur « Noch draußen ».
+import { VERBRAUCHSART_WORT } from "../verbrauchsart.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 /** Un nombre tel que la maison l'écrit : la virgule décimale, jamais le
@@ -138,6 +140,20 @@ function PlanZelle({ zeile }) {
   );
 }
 
+/** DÉCISION 38 — sous « Noch draußen », la règle qui a joué : consommable
+ *  (le Verbrauch est soldé), durable, ou « nicht angegeben » (le défaut,
+ *  durable). Un défaut appliqué ne se montre pas comme un choix fait. */
+function ArtRegel({ zeile }) {
+  const k = zeile.verbrauchsart == null ? "null" : zeile.verbrauchsart;
+  return (
+    <span className="mlv-mini" data-anker={"mlv-verbrauchsart-" + zeile.schluessel}
+      data-verbrauchsart={zeile.verbrauchsart == null ? "" : zeile.verbrauchsart}
+      title={tt(zeile.verbrauchsartSatz)}>
+      {tt(VERBRAUCHSART_WORT[k])}
+    </span>
+  );
+}
+
 /**
  *  L'ÉCRAN.
  *
@@ -155,10 +171,14 @@ function PlanZelle({ zeile }) {
  *  @param onVerbrauchZuruecknehmen (id, grund)
  *  @param verbrauchZeilen  les `verbrauch` bruts de cette Schicht, pour le
  *                     chemin de retour ligne par ligne.
+ *  @param inventar    les fiches du catalogue (`mat.inventar`) : elles portent
+ *                     la Verbrauchsart (décision 38). `null` = non fournies —
+ *                     chaque article prend le défaut, durable, et la fiche dit
+ *                     « nicht angegeben ».
  */
 export default function MaterialLageVerbrauch({
   bedarf = [], bewegungen = [], schicht = null, storniert = false,
-  lesen = false, sperrGrund = "", verbrauchZeilen = [],
+  lesen = false, sperrGrund = "", verbrauchZeilen = [], inventar = null,
   onVerbrauchBuchen = null, onVerbrauchZuruecknehmen = null,
 }) {
   const [neu, setNeu] = useState({ schluessel: "", menge: "" });
@@ -167,8 +187,8 @@ export default function MaterialLageVerbrauch({
   const [stornoGrund, setStornoGrund] = useState("");
 
   const bilanz = useMemo(
-    () => schichtBilanz({ bedarf, bewegungen, schicht, storniert }),
-    [bedarf, bewegungen, schicht, storniert],
+    () => schichtBilanz({ bedarf, bewegungen, schicht, storniert, inventar }),
+    [bedarf, bewegungen, schicht, storniert, inventar],
   );
   const wirkung = useMemo(() => stornoWirkung(bilanz), [bilanz]);
   const gewaehlt = bilanz.zeilen.find((z) => z.schluessel === neu.schluessel) || null;
@@ -274,6 +294,7 @@ export default function MaterialLageVerbrauch({
                     {z.offen == null
                       ? <span className="mlv-mini">{tt("nicht gemessen")}</span>
                       : menge(z.offen, z.einheit)}
+                    {z.offen != null && <ArtRegel zeile={z} />}
                   </td>
                   <td><Zustand zustand={z.zustand} /></td>
                 </tr>
@@ -307,7 +328,8 @@ export default function MaterialLageVerbrauch({
                 <div className="mlv-paar"><dt>{tt("Verloren")}</dt>
                   <dd>{menge(z.verloren, z.einheit) || tt("—")}</dd></div>
                 <div className="mlv-paar"><dt>{tt("Noch draußen")}</dt>
-                  <dd>{z.offen == null ? tt("nicht gemessen") : menge(z.offen, z.einheit)}</dd></div>
+                  <dd>{z.offen == null ? tt("nicht gemessen") : menge(z.offen, z.einheit)}
+                    {z.offen != null && <ArtRegel zeile={z} />}</dd></div>
               </dl>
               <Herkunft zeile={z} />
             </article>

@@ -85,7 +85,9 @@ const hatLohnart = (csv, la) => zeilen(csv).slice(1).some((z) => z.split(";")[4]
 // ============================================================
 describe("n241 UNIT — lohnDateiname : la porte fait partie du nom", () => {
   it("les TROIS portes du même mois donnent TROIS noms distincts", () => {
-    const noms = LOHN_PORTEN.map((p) => lohnDateiname("DATEV_Lohn", p, MONAT));
+    // 01.10.2026 · décision 42 : la porte `gesamt` exige sa date de tirage ;
+    // toutes la reçoivent, les trois autres l ignorent.
+    const noms = LOHN_PORTEN.map((p) => lohnDateiname("DATEV_Lohn", p, MONAT, "2026-10-01"));
     expect(new Set(noms).size).toBe(LOHN_PORTEN.length);
   });
 
@@ -117,7 +119,7 @@ describe("n241 UNIT — lohnDateiname : la porte fait partie du nom", () => {
 
   it("chaque nom reste un nom de fichier sûr et porte son mois", () => {
     for (const p of LOHN_PORTEN) {
-      const n = lohnDateiname("DATEV_Lohn", p, MONAT);
+      const n = lohnDateiname("DATEV_Lohn", p, MONAT, "2026-10-01");
       expect(n).toMatch(/^[\w.-]+\.csv$/);
       expect(n).toContain(MONAT);
     }

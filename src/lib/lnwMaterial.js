@@ -439,6 +439,82 @@ export function zahlSchreiben(n) {
 }
 
 // ------------------------------------------------------------
+//  DECISION 39 (01.10.2026, agent D-MATERIAL) — LE CONFIRME SOUS LA COMMANDE.
+//
+//  « Les manuels font foi, donc la quantite COMMANDEE descend dans le
+//  document, et l'ecart est signale. [...] quand le confirme est inferieur au
+//  commande, l'ecran le dit avant l'envoi, nommement, avec les deux nombres.
+//  Celui qui envoie sait ce qu'il envoie. »
+//  (`docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`, n°39.)
+//
+//  `mengeAmTag` NE CHANGE PAS : elle ecrivait deja la commande (regle ② des
+//  manuels, « bleibt die bestellte Menge stehen »), et ses bancs tiennent sa
+//  forme exacte. Ce qui manquait, c'est que l'ecart SE DISE. Il se lit ici, a
+//  cote, par la meme lecture des quantites, et rien ne l'imprime sur le
+//  formulaire : le document porte la commande, l'ecran porte l'ecart.
+// ------------------------------------------------------------
+/** La phrase que l'ecran met en tete de la liste des ecarts. */
+export const UNTERSCHREITUNG_HINWEIS =
+  "Bestätigte Menge unter der Bestellung — im Nachweis steht die bestellte Menge";
+
+/**
+ *  `mengeUnterschreitung(bestellt, gemeldet)` → `{ bestellt, gemeldet, fehlt }`
+ *  ou `null`.
+ *
+ *  `null` quand il n'y a RIEN a dire : l'une des deux valeurs manque (un
+ *  inconnu ne fabrique pas d'ecart), ou le confirme atteint ou depasse la
+ *  commande (le depassement, lui, se nomme deja dans la remarque, « 8 x Sh2
+ *  (6 bestellt, 2 zusätzlich) »). Un confirme a ZERO sous une commande de 4
+ *  est un ecart de 4 : zero est une mesure, pas une absence.
+ */
+export function mengeUnterschreitung(bestellt, gemeldet) {
+  const b = zahlVon(bestellt);
+  const g = zahlVon(gemeldet);
+  if (b == null || g == null || g >= b) return null;
+  return { bestellt: b, gemeldet: g, fehlt: Math.round((b - g) * 100) / 100 };
+}
+
+/**
+ *  `unterschreitungenAmTag({ vorlage, material, tag, gemeldet })` →
+ *  `[{ tag, artikel, kuerzel, feld, einheit, bestellt, gemeldet, fehlt }]`.
+ *
+ *  Chaque commande active ce jour-la (`materialStatusAmTag`), comparee a la
+ *  quantite declaree de SON article. Un article qui se compte en metres (la
+ *  FA) se compare deux fois, pieces et metres, chacun avec SA declaration —
+ *  la meme lecture que `faMengen`, pour que l'ecart dise exactement ce que
+ *  la case aurait dit. `feld` vaut `"menge"` ou `"meter"`.
+ */
+export function unterschreitungenAmTag({ material, tag, gemeldet } = {}) {
+  // Le gabarit (`vorlage`) ne change ni la quantite ni l'ecart : il n'est pas
+  // lu, meme si l'appelant le passe par symetrie avec `spaltenAmTag`.
+  const t = tagVon(tag);
+  const { mengen, meter } = gemeldetTabelle(gemeldet);
+  const raus = [];
+  for (const roh of liste(material)) {
+    const z = bestellungLesen(roh);
+    if (!z || !z.artikel) continue;
+    if (!materialStatusAmTag(z, t)) continue;
+    const art = artikelVon(z.artikel);
+    const kuerzel = art ? art.kuerzel : (z.text || z.artikel);
+    const gem = mengen.has(z.artikel) ? mengen.get(z.artikel) : null;
+    const gemM = meter.has(z.artikel) ? meter.get(z.artikel) : null;
+    const paare = [];
+    if (art && art.meterFeld) {
+      const inMetern = z.einheit === "m";
+      paare.push(["menge", inMetern ? null : z.menge, gem, inMetern ? "" : (z.einheit || art.einheit || "")]);
+      paare.push(["meter", z.meter != null ? z.meter : (inMetern ? z.menge : null), gemM, "m"]);
+    } else {
+      paare.push(["menge", z.menge, gem, z.einheit || (art ? art.einheit : "")]);
+    }
+    for (const [feld, b, g, einheit] of paare) {
+      const u = mengeUnterschreitung(b, g);
+      if (u) raus.push({ tag: t, artikel: z.artikel, kuerzel, feld, einheit: einheit || "", ...u });
+    }
+  }
+  return raus;
+}
+
+// ------------------------------------------------------------
 //  LA LECTURE DES QUANTITES DECLAREES PAR LA SAKRA.
 // ------------------------------------------------------------
 /** `[{ artikel, menge, meter }]` → deux tables par article. Une ligne sans

@@ -200,7 +200,13 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro.",
       "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte.",
       "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure.",
-      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen ».",
+      // 01.10.2026 — CETTE RECETTE NE VISAIT AUCUNE ANCRE D'ÉCRAN. Elle ne
+      // nommait que `dokument.bearbeiten`, qui est une ancre de PORTE et non
+      // de cet écran : le registre la déclarait sans cible, et la déclarer
+      // comme ancre d'écran aurait fait rougir « une ancre d'écran ne sert
+      // jamais aussi d'ancre de porte ». Elle nomme donc ce qu'on OBSERVE,
+      // `dokument.kopf`, où la pastille vit, et le bouton reste cité en prose.
+      "Changer ensuite une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen ».",
       "Lire dokument.umlauf : les quatre faits sont séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt ».",
       "Dans dokument.sammelverantwortlicher : la Sakra de chaque Schicht et les profils habilités sont proposés, sans présélection ; sans candidat admissible, la phrase « Zuständige Person fehlt » renvoie au papier.",
       "Cliquer dokument.korrektur-anfordern : le motif est obligatoire, la demande paraît dans dokument.korrekturanfragen avec son auteur et son heure, et AUCUNE cellule de dokument.vorschau n'a changé.",

@@ -297,10 +297,15 @@ async function fuehreBestaetigung(kette, { person }) {
   const id = ausfuehrungsSchluessel(kette.id, "bestaetigung_anfordern");
   const n = await notificationsRepository.sende({
     id, an: "ma:" + maId, typ: "schicht_bestaetigung", prioritaet: "wichtig",
-    // Le texte reste un CODE et des morceaux : l'écran compose dans la langue
-    // de son lecteur. Une phrase interpolée ici ne se traduirait jamais.
-    titel: "kette.meldung.bestaetigung.titel",
-    text: "kette.meldung.bestaetigung.text",
+    // 01.10.2026 — LA CLOCHE PORTE UNE PHRASE, PAS UN CODE. Elle portait
+    // `kette.meldung.bestaetigung.titel`, et RIEN dans l'app ne composait ce
+    // code : l'écran rend le titre tel qu'il est rangé, donc le salarié aurait
+    // lu une ligne de programme. La règle était juste et rien ne l'appelait.
+    // La phrase est en allemand comme toutes les autres cloches de la maison,
+    // l'écran la traduit dans la langue de son lecteur, et `stuecke` garde les
+    // valeurs, qui ne se traduisent pas.
+    titel: "Ersatzschicht — bitte bestätigen",
+    text: "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.",
     ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
     stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null,
       funktion: txt(ktx.funktion) || null },
@@ -323,7 +328,7 @@ async function fuehreInformationen(kette, { person, empfaenger = null }) {
   const basis = ausfuehrungsSchluessel(kette.id, "informationen");
   const liste = ziele.map((r) => ({
     id: `${basis}:${r}`, an: "dispo:" + r, typ: "ersatz_information", prioritaet: "info",
-    titel: "kette.meldung.information.titel", text: "kette.meldung.information.text",
+    titel: "Ersatz eingeplant", text: "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.",
     ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
     stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null,
       abwesender: txt(ktx.abwesender) || null, ersatz: txt(ktx.ersatz) || null },
@@ -435,7 +440,7 @@ async function glockeFuerFehlendeFreigabe(kette, verweigert) {
       liste.push({
         id: `kette:${kette.id}:ja-noetig:${bereich}:${r}`,
         an: "dispo:" + r, typ: "kette_freigabe_noetig", prioritaet: "wichtig",
-        titel: "kette.meldung.ja_noetig.titel", text: "kette.meldung.ja_noetig.text",
+        titel: "Freigabe für einen Ketten-Schritt nötig", text: "Ein Schritt einer Handlungskette wartet auf eine Freigabe.",
         ref: { kette: kette.id, sid: txt(ktx.sid) || null, weekTag: txt(ktx.weekTag) || null },
         stuecke: { baustelle: txt(ktx.baustelle) || null, datum: txt(ktx.datum) || null, bereich },
       });
@@ -454,9 +459,9 @@ const AUSFUEHRER = {
   informationen: fuehreInformationen,
   dokumente_pruefen: fuehreDokumente,
   unterkunft_fahrt: (kette, opt) => aufgabeFuer(kette, "unterkunft_fahrt", {
-    ...opt, besitzerRolle: "unterkunft", titel: "kette.aufgabe.unterkunft_fahrt" }),
+    ...opt, besitzerRolle: "unterkunft", titel: "Unterkunft und Fahrt für den Ersatz prüfen" }),
   kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {
-    ...opt, besitzerRolle: "teamleiter", titel: "kette.aufgabe.kundeninformation" }),
+    ...opt, besitzerRolle: "teamleiter", titel: "Kunden über den Personalwechsel informieren" }),
 };
 
 // ------------------------------------------------------------

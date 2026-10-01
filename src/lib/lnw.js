@@ -118,6 +118,7 @@ import {
 import {
   AUFTRAGNEHMER, AUFTRAGGEBER_INFRAGO,
   bemerkungBefund, spaltenAmTag, pauseMinuten, materialStatusAmTag, zahlSchreiben,
+  unterschreitungenAmTag, UNTERSCHREITUNG_HINWEIS,
 } from "./lnwMaterial.js";
 // Le Wortlaut des imprimés, reproduit et JAMAIS traduit — voir l'en-tête de
 // `lnwVordruck.js` pour la raison, et l'exclusion nommée du garde i18n.
@@ -589,7 +590,17 @@ export function lnwEntwurf({
   const freitexte = bemerkungProTag && typeof bemerkungProTag === "object" ? bemerkungProTag : {};
   const materialProTag = {};
   const tageMitMaterial = [...new Set(zeilen.map((z) => z.datum))];
+  // DÉCISION 39 (01.10.2026) — le confirmé SOUS la commande. Le document
+  // garde la commande (`mengeAmTag`, les manuels font foi) ; l'écart se
+  // RELÈVE ici, jour par jour, pour que l'écran le dise avant l'envoi avec
+  // les deux nombres. `null` = aucune quantité déclarée n'a été passée : on
+  // n'a pas regardé, et « aucun écart » serait un inconnu montré comme un
+  // fait. `[]` = on a regardé, rien n'est sous la commande.
+  const unterschreitungen = gemeldetProTag && typeof gemeldetProTag === "object" ? [] : null;
   for (const tag of tageMitMaterial) {
+    if (unterschreitungen) {
+      unterschreitungen.push(...unterschreitungenAmTag({ vorlage: typ, material, tag, gemeldet: gemeldet[tag] }));
+    }
     const befund = bemerkungBefund({
       vorlage: typ, material, tag, gemeldet: gemeldet[tag], freitext: freitexte[tag],
     });
@@ -624,7 +635,7 @@ export function lnwEntwurf({
       // planification. Le manque nomme donc l'endroit où il se saisit ; le
       // renvoyer au donneur d'ordre laissait la case ouverte sans dire à
       // personne quoi faire pour la fermer.
-      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Schicht-Detail eingetragen.");
+      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.");
       // AAR, Bahnstelle, Rahmenkostenstelle : « nur, wenn sie bekannt sind »
       // (repère 13). Une case facultative ne se réclame pas.
       // `Nr.` et `Bündelmaßnahme zu:` : clauses 240 et 239 — elles restent
@@ -648,6 +659,11 @@ export function lnwEntwurf({
   });
 
   if (material != null) tabellen.material_bestellt = materialAnhang(material);
+  // L'écart voyage AVEC le brouillon, pour que la synthèse du document
+  // (`DokumentAnsicht`, « Zusammenfassung beim Öffnen ») le relise sans
+  // recalculer. Aucun gabarit ne déclare cette table : elle ne s'imprime pas,
+  // le formulaire porte la commande et rien d'autre.
+  if (unterschreitungen) tabellen.material_unterschreitung = unterschreitungen;
 
   return {
     gabarit: g.gabarit,
@@ -657,6 +673,7 @@ export function lnwEntwurf({
     blaetter: blaetter.length,
     ueberlauf: [...new Set(blaetter.flatMap((b) => b.ueberlauf || []))],
     zumKunden: lnwDarfZumKunden(zeilen),
+    unterschreitungen,
     entwurf: {
       vorlage: g.gabarit.id,
       vorlageVersion: g.gabarit.version,
@@ -832,6 +849,6 @@ export {
   INFRAGO_BUERO_HINWEIS, MATERIAL_HINWEIS, TAGE_HINWEIS, UEBERLAUF_HINWEIS,
   LEERZEILE, lnwBlaetter, lnwGabarit,
   LNW_FWD, LNW_FSG, LNW_INFRAGO, PERIODIZITAETEN,
-  materialStatusAmTag,
+  materialStatusAmTag, UNTERSCHREITUNG_HINWEIS,
 };
 export { ZU_ERGAENZEN_TEXT };

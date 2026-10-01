@@ -39,10 +39,29 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
-import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS } from "../../../lib/lnw.js";
+import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js";
+// 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
+import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js";
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
+
+/** DÉCISION 39 — les écarts que CE document porte : ceux du brouillon rangé
+ *  quand il les a (c'est lui qui part), sinon ceux de la préparation en cours.
+ *  `null` = personne n'a passé de quantités confirmées : non mesuré. */
+function unterschreitungenVon(dok, v) {
+  const T = dok && dok.tabellen;
+  if (T && Array.isArray(T.material_unterschreitung)) return T.material_unterschreitung;
+  return v && Array.isArray(v.unterschreitungen) ? v.unterschreitungen : null;
+}
+
+/** Les DEUX nombres d'un écart, en morceaux que `tt()` traduit un à un — une
+ *  phrase qui porte un nombre n'est pas une clé de traduction. */
+function unterschreitungZeile(u) {
+  const e = u.einheit === "m" || u.einheit === "h" ? " " + u.einheit : "";
+  return `${u.kuerzel || u.artikel} · ${datumDeutsch(u.tag)} · ${zahlSchreiben(u.bestellt)}${e} ${tt("bestellt")}, `
+    + `${zahlSchreiben(u.gemeldet)}${e} ${tt("bestätigt")} — ${tt("im Nachweis")}: ${zahlSchreiben(u.bestellt)}${e}`;
+}
 
 export default function LnwVorbereitung({
   stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
@@ -143,7 +162,7 @@ export default function LnwVorbereitung({
   });
 
   /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
-  const senden = (dok) => mitLauf(async () => {
+  const senden = (dok, v = null) => mitLauf(async () => {
     if (empfaenger.refus) { setRefusText(empfaenger.refus.text); return; }
     const offen = offenePflicht(dok);
     if (offen.length) {
@@ -155,9 +174,18 @@ export default function LnwVorbereitung({
     // `true` : « An den Sakra senden » sortait TOUJOURS par le `return`, en
     // silence, même après un oui. Le motif n'a pas de raison d'être demandé
     // ici — c'est la porte qui nomme les destinataires dans le Verlauf.
+    // DÉCISION 39 — CELUI QUI ENVOIE SAIT CE QU'IL ENVOIE. Quand une
+    // quantité confirmée est sous la commande, la boîte de l'envoi le DIT,
+    // nommément et avec les deux nombres, au moment même du geste : le
+    // document porte la commande (les manuels font foi), et personne ne
+    // l'apprend après coup.
+    const unter = unterschreitungenVon(dok, v);
     const ja = await frage({
       titel: tt("Vorbereitung an den Sakra senden"),
       text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
+      details: unter && unter.length
+        ? `${tt(UNTERSCHREITUNG_HINWEIS)}: ${unter.map(unterschreitungZeile).join(" · ")}`
+        : null,
       okLabel: tt("Senden"),
     });
     if (!ja) return;
@@ -294,6 +322,33 @@ export default function LnwVorbereitung({
                       {tt(GEPLANT_HINWEIS)} ({v.zumKunden.betroffen})
                     </p>}
 
+                  {/* DÉCISION 39 — L'ÉCART SE DIT AVANT L'ENVOI. Chaque ligne
+                      porte les deux nombres et ce que le Nachweis imprime. Un
+                      écart n'est pas un blocage : l'envoi reste possible, et
+                      c'est celui qui envoie qui le sait. */}
+                  {(() => {
+                    const unter = unterschreitungenVon(schon, v);
+                    if (unter === null) return Array.isArray(material) && material.length > 0
+                      ? <p className="lnwv-quelle" data-testid={"lnwv-unterschreitung-ungemessen-" + v.periode.von}>
+                        {tt("Bestätigte Mengen nicht übergeben — eine Abweichung zur Bestellung ist nicht geprüft")}</p>
+                      : null;
+                    if (!unter.length) return null;
+                    return (
+                      <div data-anker="lnwv.unterschreitung" data-testid={"lnwv-unterschreitung-" + v.periode.von}>
+                        <p className="lnwv-warn-zeile">{tt(UNTERSCHREITUNG_HINWEIS)} ({unter.length})</p>
+                        <ul className="lnwv-offen">
+                          {unter.map((u) => (
+                            <li key={u.tag + "|" + u.artikel + "|" + u.feld}
+                              data-bestellt={u.bestellt} data-bestaetigt={u.gemeldet}>
+                              <b>{u.kuerzel || u.artikel} · {datumDeutsch(u.tag)}</b>
+                              <span>{unterschreitungZeile(u)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })()}
+
                   {pflicht.length > 0 &&
                     <ul className="lnwv-offen" data-testid="lnwv-pflicht">
                       {pflicht.map((o) => (
@@ -328,7 +383,7 @@ export default function LnwVorbereitung({
                         data-testid={"lnwv-oeffnen-" + v.periode.von}>
                         {tt("Öffnen")}</button>}
                     {darfSchreiben && schon && schon.zustand !== Z_GESENDET && !pflicht.length &&
-                      <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon)}
+                      <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon, v)}
                         data-testid={"lnwv-senden-" + v.periode.von}>
                         {tt("An den Sakra senden")}</button>}
                   </div>
