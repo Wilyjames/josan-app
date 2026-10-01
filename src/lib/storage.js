@@ -1431,15 +1431,28 @@ export function sSeriell(key,fn){
  *  ICI et non dans chaque geste parce qu'une vérification recopiée trois cents
  *  fois s'oublie à la trois-cent-unième. Elle ne touche pas les lectures, et
  *  hors session (pas de profil Dispo) elle se tait — voir l'en-tête de
- *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier. */
-export function seriellesRepository(key,repo,{nurLesen=[],wache=null}={}){
+ *  torwache.js. Sans l'option, ce wrapper est mot pour mot celui d'hier.
+ *
+ *  01.10.2026 · clause 301 — `verweigert(grund)` : LE REFUS DANS LA FORME DU
+ *  MAGASIN. Certains magasins ne lèvent pas devant un refus : ils RENDENT un
+ *  objet (`dokumentAblage` rend `{ refus: refus("keine_berechtigung", …) }`, et
+ *  ses écrans comme ses bancs lisent `r.refus.code`). Leur passer la garde ici
+ *  sans cette option aurait changé un refus rendu en exception levée. Fournie,
+ *  la fonction reçoit le message de la garde et SA valeur est rendue à la place
+ *  du geste — rien n'est écrit, exactement comme quand la garde lève. Absente,
+ *  le refus lève comme hier : `new Error(fehler)`, même message, même chemin
+ *  (banc `storage.serielles-verweigert`). Une valeur qui n'est pas une fonction
+ *  est refusée à la construction : une option mal tapée ne doit pas se taire. */
+export function seriellesRepository(key,repo,{nurLesen=[],wache=null,verweigert=null}={}){
+  if(verweigert!=null&&typeof verweigert!=="function")
+    throw new TypeError("seriellesRepository: verweigert doit être une fonction ("+key+")");
   const raus={};
   for(const name of Object.keys(repo)){
     const wert=repo[name];
     if(typeof wert!=="function"){raus[name]=wert;continue;}
     if(nurLesen.includes(name)){raus[name]=(...a)=>wert.apply(repo,a);continue;}
     raus[name]=(...a)=>sSeriell(key,()=>{
-      if(wache){const fehler=wache(name);if(fehler)throw new Error(fehler);}
+      if(wache){const fehler=wache(name);if(fehler){if(verweigert)return verweigert(fehler);throw new Error(fehler);}}
       return wert.apply(repo,a);
     });
   }
