@@ -22,6 +22,16 @@ Une déclaration est une promesse ; la DB attend la preuve, à tout moment. Le C
 
 Couvert en partie : le contrat du Kunde décide du gabarit du Leistungsnachweis et des Rollencodes (257, Kunden-Stammdaten) ; la Sicherungsplanung, l'Einweisung et les Hinweise de sécurité vivent dans le Schicht-Detail ; la Baustellenkontrolle (formulaire QM JOS-QM-FB-IBK-001, version 2.0 du 01.06.2026, QM-Freigabe vérifiée) contrôle la mise en œuvre sur place ; la matrice des droits et la garde des portes (torwache) refusent ce qu'un profil ne peut pas faire.
 
+> **NOTE DATÉE DU 01.10.2026 (fenêtre 5, mission G1), sur « version 2.0 du 01.06.2026 ».** La ligne ci-dessus n'est pas fausse, elle est incomplète, et c'est précisément pour cela qu'elle est notée : elle se recopie toute seule dans un courrier, et celui qui la recopiera affirmera une version unique que le document lui-même contredit.
+>
+> Le formulaire JOS-QM-FB-IBK-001 porte DEUX versions. Son nom de fichier dit V3.1 ; son en-tête et son pied, sur les deux pages, disent version 2.0 au 01.06.2026. Ce n'est pas une supposition : `KONTROLLE_VERSIONSKONFLIKT` (`src/lib/kontrolle.js`) porte cette mesure, lue dans le gabarit par pdfjs le 28.09.2026, avec la source du relevé.
+>
+> Ce que l'app en fait, et qui est l'argument plutôt que l'aveu : la maison suit la version 2.0 par une clause datée ; tant qu'aucune QM-Freigabe ne nomme cette version, le sous-titre du bogen porte « 2.0 (intern, QM-Freigabe offen) », car une version non confirmée ne se présente pas comme confirmée ; et l'export OFFICIEL est refusé sans libération comme avec une libération d'une autre version, le refus nommant l'attendue et la reçue. Le brouillon, l'aperçu et l'impression restent permis.
+>
+> Pour un courrier : citer le formulaire par son NUMÉRO et sans version, ou bien citer les deux versions avec la mesure et la clause qui les encadre. Jamais la seule version 2.0 comme si elle était unique. Le projet de déclaration `docs/DB-VERPFLICHTUNGSERKLAERUNG-2026-10-13-ENTWURF.md` porte le paragraphe complet, et la question de l'y laisser ou non est la première décision de sa section 7.
+>
+> Et l'observation générale, qui vaut pour TOUS les concepts et pas pour celui-ci seulement : un concept résume, et son résumé est plus net que la réalité. C'est la deuxième fois le même jour, après la moyenne du § 3 ArbZG. Avant d'écrire une ligne de concept dans un document qui engage la maison, la mesurer dans le code.
+
 Manquant : les exigences elles-mêmes ne sont écrites nulle part dans l'app comme un registre. **R1 · Regelwerk-Register** : un registre des exigences par Kunde et par type de prestation (clauses de contrat, règles DB, DGUV, lois), chaque point de contrôle de la Kontrolle et de la Checkliste citant l'exigence qu'il vérifie, et chaque exigence sachant quels contrôles la couvrent. C'est ce qui permet de dire à un auditeur « voici la règle, voici le contrôle, voici la preuve ».
 
 ### V2 · ArbZG, ArbSchG, ASiG, DGUV
