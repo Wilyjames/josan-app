@@ -57,10 +57,17 @@ describe("① la barre tient TROIS entrées plus « Mehr » au téléphone", () 
   it("l'hôte ne demande plus quatre entrées : à 375 px, quatre cases font 94 px et non 71", () => {
     // 375 / 5 cases = 71 px ; 375 / 4 = 94. « Entscheidungen » mesure 93 px et
     // « Zahlen-Cockpit » 89 : les deux tiennent à 94, aucun des deux à 71.
-    // La ligne est `mobbarAnsichten(NAVS, nutzung, { aktuell: view, anzahl: N })`.
-    const m = ohneKommentare(APP).match(/mobbarAnsichten\([^)]*anzahl\s*:\s*(\d+)/);
-    expect(m, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toBeTruthy();
-    expect(Number(m[1]), "la barre demande encore quatre entrées : chaque bouton garde 71 px").toBe(3);
+    //
+    // CE CAS NE LIT PAS UN LITTÉRAL, et c'est voulu : `anzahl` doit devenir
+    // fonction de la largeur (trois au-dessus de 340 px, deux en dessous), donc
+    // exiger `anzahl: 3` écrit en toutes lettres rendrait ce banc IMPOSSIBLE à
+    // satisfaire en même temps que ③ bis. Il exige seulement que QUATRE ne soit
+    // plus le nombre d'entrées, puisque c'est lui qui donnait les 71 px.
+    const appel = ohneKommentare(APP).match(/mobbarAnsichten\([^;]{0,400}?\)/);
+    expect(appel, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toBeTruthy();
+    expect(appel[0], "la barre demande encore quatre entrées : chaque bouton garde 71 px")
+      .not.toMatch(/anzahl\s*:\s*4(?![0-9])/);
+    expect(appel[0], "le nombre d'entrées du téléphone (3) n'est pas nommé").toMatch(/3/);
   });
 });
 
@@ -92,14 +99,42 @@ describe("② un libellé composé se coupe à son trait d'union, et nulle part 
   });
 });
 
-describe("③ sous 340 px, c'est TOUTE la barre qui change de cran", () => {
-  it("la taille des libellés descend d'un cran, et la même pour tous les boutons", () => {
-    // Ce n'est pas « deux tailles dans un même menu », que la décision 49
-    // refuse : c'est UNE taille pour toute la barre à cette largeur. Le banc
-    // le vérifie en comparant la valeur à 320 px à celle de 375 px.
-    const petit = val("font-size", 320);
-    const normal = val("font-size", 375);
-    expect(petit, "aucune taille n'est posée pour la barre à 320 px").toBeTruthy();
-    expect(petit, "la barre ne descend pas d'un cran sous 340 px").not.toBe(normal);
+// ============================================================
+//  ③ A ÉTÉ RETIRÉE PAR LA MESURE, ET LE BANC LE DIT PLUTÔT QUE DE L'OUBLIER.
+//
+//  La décision disait : « sous 340 px, la barre passe d'un cran de taille ».
+//  Le calcul sur la charte l'a renversée, et il n'y avait pas de second cran :
+//    · la barre écrit en `--t-mikro` = `--fs-xxs` = 11,5 px ;
+//    · le cran en dessous est `--fs-3xs` = 11 px, LE PLUS PETIT de l'échelle
+//      (11 / 11,5 / 12 / 13 / 14) ;
+//    · « Entscheidungen » mesure 93 px à 11,5 px, donc 89 px à 11 px ;
+//    · à 320 px avec quatre cases, un bouton reçoit 80 px bruts et 76 utiles
+//      (`padding:6px 2px`) ;
+//    · il faudrait 9,4 px, c'est-à-dire sortir de la charte — une charte à
+//      deux régimes, que la décision 49 refuse déjà.
+//
+//  LA RÈGLE QUI LA REMPLACE prolonge ① au lieu de toucher à la typographie :
+//  sous 340 px la barre tient DEUX entrées plus « Mehr », soit trois cases de
+//  107 px bruts et 103 utiles, et les trois libellés tiennent sans qu'une
+//  seule taille ne bouge. Une décision renversée par une mesure s'écrit comme
+//  telle, pas en silence.
+// ============================================================
+describe("③ bis · sous 340 px, la barre tient DEUX entrées plus « Mehr »", () => {
+  it("le nombre d'entrées suit la largeur : trois au-dessus de 340 px, deux en dessous", () => {
+    // `anzahl` cesse d'être une constante et devient fonction de la largeur.
+    // Le banc exige que les DEUX nombres soient nommés dans l'hôte, pour qu'une
+    // main qui en retirerait un le voie tomber.
+    const src = ohneKommentare(APP);
+    const appel = src.match(/mobbarAnsichten\([^;]{0,400}?\)/);
+    expect(appel, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toBeTruthy();
+    expect(appel[0], "le seuil de 340 px n'apparaît pas dans l'appel").toMatch(/340/);
+    expect(appel[0], "les deux nombres d'entrées ne sont pas nommés").toMatch(/3/);
+    expect(appel[0]).toMatch(/2/);
+  });
+
+  it("et AUCUNE taille de la barre ne change avec la largeur", () => {
+    // C'est l'autre moitié de la décision retirée : la typographie ne bouge
+    // plus du tout. Si quelqu'un revenait au cran de taille, ce cas tombe.
+    expect(val("font-size", 320)).toBe(val("font-size", 375));
   });
 });
