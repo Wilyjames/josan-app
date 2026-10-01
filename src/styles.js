@@ -14490,6 +14490,47 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LES MENUS DE CHAQUE MODULE ---- */
 
+/* 23 · LA CELLULE EN FICHE QUI DEBORDAIT DE SON ETIQUETTE. Balayage des 64
+   entrees : vingt-deux cellules debordaient sur quatre ecrans, toutes de la
+   meme facon. Material-QR dix-huit, Kfz-Kosten deux, Auto et Mitarbeiter une,
+   Fuehrerscheine une.
+   LA CAUSE, mesuree sur une cellule. En mode fiche, une cellule est une
+   rangee flexible : son etiquette est un ::before qui prend 38 pour cent,
+   puis viennent les valeurs. Pour « 📦 Absperrgitter (Bauzaun) », l etiquette
+   prend 64 px, les ecarts 22, et il reste moins que le plus long mot de la
+   valeur. La rangee ne pouvant pas passer a la ligne, la valeur sort.
+   Elle peut desormais passer a la ligne. Une cellule qui tient garde sa
+   rangee ; celle qui ne tient pas met sa valeur SOUS son etiquette, ce qui
+   est la forme naturelle d une fiche.
+   MESURE : vingt-deux debordements puis zero sur les quatre ecrans. La
+   hauteur croit de trois pour cent sur Material-QR, et de rien ailleurs. */
+@media screen and (max-width:620px){
+ .tbl-karten .tbl td{flex-wrap:wrap}
+}
+
+/* 24 · DIX IDENTIFIANTS TECHNIQUES ECRITS A LA VERTICALE. Sur les
+   Entscheidungen, des noms de champ comme « pflichtVorEinsatz » ou
+   « dokumentAuffaelligkeiten » tenaient dans 122 px et se coupaient en plein
+   milieu. Ce ne sont ni des mots de la langue, qu on ne coupe pas, ni des
+   noms de fichier, qu on peut couper n importe ou : ce sont des identifiants
+   en casse chameau, qu aucune regle CSS ne sait couper a ses bosses.
+   LA CAUSE N EST PAS LE MOT, C EST SON LOGEMENT. La liste des champs est une
+   grille de DEUX colonnes de 159 px, gardee telle quelle sur un ecran de
+   375 px. Meme famille que le Wochenplan : un dessin de bureau pose sur un
+   telephone.
+   DEUX REMEDES MESURES, ET LE MOINS CHER GAGNE. Passer toute la grille sur
+   une colonne efface les dix defauts mais fait grandir la page de VINGT pour
+   cent (23 757 px a 28 637). Ne faire passer sur toute la largeur que les
+   paires qui PORTENT un identifiant donne le meme zero pour quatre pour cent
+   (24 689 px). Les autres paires gardent leurs deux colonnes.
+   MESURE : dix textes verticaux puis zero ; la boite de l identifiant passe
+   de 122 a 143 px ; aucun debordement. */
+@media screen and (max-width:620px){
+ .ef-gitter>.ef-paar:has(.ef-mono){grid-column:1 / -1}
+}
+/* ---- fin LES CELLULES EN FICHE ET LES IDENTIFIANTS ---- */
+
+
 
 
 
