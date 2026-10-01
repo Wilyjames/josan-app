@@ -28,10 +28,18 @@ vi.mock("../../../supabase.js", () => ({
 // LES DONNÉES DU MAGASIN ARRIVENT PAR LA REQUÊTE, DOUBLÉE. Ce qu'on mesure
 // ici, c'est le RENDU : la chaîne contre le vrai magasin est dans le banc
 // frère (`wortlaut-266-postfach-kette`).
-const WELT = vi.hoisted(() => ({ dokumente: [], kw: [] }));
+// 01.10.2026 · L3b — deux requêtes de plus : le magasin ENTIER du Postfach
+// (`stand()`, sous ["ln", "postfach", "stand"]) et les Zeiger du registre
+// (["dokumentregister", "zeiger"]). Chacune reçoit SA forme : une liste brute
+// à la place du stand le ferait lire « pas lu », et le radar se tairait.
+const LEER_STAND = () => ({ kwAbschluesse: [], erwartungen: [], ausnahmen: [], prioritaeten: {} });
+const WELT = vi.hoisted(() => ({ dokumente: [], kw: [], stand: null, zeiger: [] }));
 vi.mock("@tanstack/react-query", () => ({
   useQuery: ({ queryKey }) => ({
-    data: String(queryKey && queryKey[0]) === "dokumente" ? WELT.dokumente : WELT.kw,
+    data: String(queryKey && queryKey[0]) === "dokumente" ? WELT.dokumente
+      : String(queryKey && queryKey[0]) === "dokumentregister" ? WELT.zeiger
+        : (String(queryKey && queryKey[0]) === "ln" && String(queryKey[2]) === "stand") ? WELT.stand
+          : WELT.kw,
   }),
   useQueryClient: () => ({ invalidateQueries: () => {} }),
   // `data/queryClient.js` en construit un au chargement du module : sans lui,
@@ -69,9 +77,10 @@ const DOK = {
   rueckgabe: { dateiId: "dokr-r1", name: "scan.pdf", woche: "", version: 1, am: "2026-09-30T09:00:00.000Z", von: null },
 };
 
-function rendre(props = {}, dokumente = [DOK]) {
+function rendre(props = {}, dokumente = [DOK], stand = LEER_STAND()) {
   WELT.dokumente = dokumente;
   WELT.kw = [];
+  WELT.stand = stand;
   return renderToStaticMarkup(createElement(LnPostfach, {
     data: DATA, lnState: {}, schichten: null,
     drole: "lnb", akteur: "Muster Manager", ...props,
@@ -102,6 +111,15 @@ const NUR_NACH_GESTE = new Set([
   "ln-postfach.papier-form", "ln-postfach.papier-herkunft", "ln-postfach.papier-datei",
   "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden",
   "ln-postfach.refus",
+  // 01.10.2026 · L3b — derrière un clic : le formulaire de priorité (§8),
+  // les propositions du formulaire de Zuordnung (§9), les points à vérifier
+  // et la demande préparée dans l'aperçu (§9), la réouverture et la demande
+  // de réexamen d'une semaine close (elles exigent qu'une date soit tapée
+  // dans le filtre pour désigner la semaine).
+  "ln-postfach.prio-form", "ln-postfach.prio-stufe", "ln-postfach.prio-grund", "ln-postfach.prio-speichern",
+  "ln-postfach.vorschlaege", "ln-postfach.vorschlag-uebernehmen",
+  "ln-postfach.pruefen-hinweise", "ln-postfach.anfrage", "ln-postfach.anfrage-text", "ln-postfach.anfrage-kopieren",
+  "ln-postfach.kw-oeffnen", "ln-postfach.nachpruefung",
 ]);
 
 /** CELLES QUI VIVENT DANS UNE AUTRE LECTURE, ou sous un autre état de source.
@@ -116,6 +134,13 @@ const ANDERE_LESUNG = new Set([
   "ln-postfach.deckung", "ln-postfach.deckung-quote", "ln-postfach.erwartung",
   "ln-postfach.ueberschneidung", "ln-postfach.kw-schliessen",
   "ln-postfach.quellen",
+  // 01.10.2026 · L3b — la référence de la décision 30 (lecture par période),
+  // la tâche d'une prestation confirmée sans LN et la passerelle classique
+  // (« Zu tun » sur un autre monde), les gestes du radar (« Deckung »).
+  "ln-postfach.referenz", "ln-postfach.referenz-waehlen", "ln-postfach.fortsetzungen",
+  "ln-postfach.aufgabe-erwartung", "ln-postfach.uebergang",
+  "ln-postfach.erw-grund", "ln-postfach.erw-bestaetigen", "ln-postfach.erw-zuruecknehmen",
+  "ln-postfach.ausnahme-setzen", "ln-postfach.ausnahme-zuruecknehmen", "ln-postfach.entfallen",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
@@ -147,8 +172,25 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       // « Deckung », avec deux LN sur la même prestation confirmée.
       rendre({ sichtAnfang: "deckung", schichten: [{
         sid: "s-muster-0", datum: "2026-09-28", baustelleKey: "27.09-03.10.26|0",
-        baustelle: "Baustelle Muster A", bestaetigt: true, storniert: false }] },
+        baustelle: "Baustelle Muster A", durchgefuehrt: true, storniert: false }] },
       [DOK, { ...DOK, id: "dok-r0", wurzel: "dok-r0" }]),
+      // « Deckung » avec les gestes du radar : une Schicht à confirmer, une
+      // confirmée par le manager (retrait possible), une exceptée (retrait
+      // possible), une confirmation dont la Schicht a quitté le plan.
+      rendre({ sichtAnfang: "deckung", schichten: [
+        { sid: "s-m-1", datum: "2026-09-28", baustelleKey: "27.09-03.10.26|1", baustelle: "Baustelle Beispiel B", storniert: false },
+        { sid: "s-m-2", datum: "2026-09-28", baustelleKey: "27.09-03.10.26|1", baustelle: "Baustelle Beispiel B", storniert: false },
+        { sid: "s-m-3", datum: "2026-09-27", baustelleKey: "27.09-03.10.26|1", baustelle: "Baustelle Beispiel B", storniert: false, durchgefuehrt: true },
+      ] }, [], { ...LEER_STAND(),
+        erwartungen: [
+          { sid: "s-m-2", art: "bestaetigt", am: "2026-09-29T08:00:00.000Z", von: "Muster Manager", grund: "telefonisch" },
+          { sid: "s-weg", art: "bestaetigt", am: "2026-09-29T08:00:00.000Z", von: "Muster Manager", grund: "x", datum: "2026-09-29" },
+        ],
+        ausnahmen: [{ sid: "s-m-3", grund: "Kunde verzichtet", von: "Muster Manager" }] }),
+      // « Zu tun » : une prestation constatée sans LN, et le flux classique.
+      rendre({ schichten: [{ sid: "s-m-9", datum: "2026-09-27", baustelleKey: "27.09-03.10.26|1",
+        baustelle: "Baustelle Beispiel B", storniert: false, durchgefuehrt: true }],
+      lnState: { "27.09-03.10.26|1|0": { st: "whatsapp", fileId: "f-m", ts: "2026-09-30T07:00:00.000Z" } } }),
     ];
     const nichtGemessen = [...ANDERE_LESUNG].filter(
       (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));
@@ -204,7 +246,10 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
       bild: "data:image/png;base64,AAA", maId: null, geraet: null, von: null });
     const html = rendre({}, [{ ...DOK, unterschriften: [u("sakra", "Muster Sakra"), u("auftraggeber", "Muster Bauüberwacher")] }]);
     expect(html).toContain("Prüfen, dann annehmen oder Korrektur anfordern");
-    expect(html).toContain("Zuständig: lnb");
+    // 01.10.2026 · L3b — le PROFIL par son libellé, et le manque de personne
+    // nommé : jamais le code brut « lnb », jamais un rôle déguisé en quelqu'un.
+    expect(html).toContain("Zuständig: LN-Management — Keine Person benannt");
+    expect(html).not.toContain("Zuständig: lnb");
   });
 });
 
@@ -361,24 +406,36 @@ describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent 
     expect(html).not.toContain('data-anker="ln-postfach.zeitraum"');
   });
 
-  it("PRO TAG : cinq groupes portent le même LN, chacun montre la période ENTIÈRE, et le total dit UN", () => {
+  // 01.10.2026 · L3b — DÉCISION 30 : « Une référence dans chaque groupe
+  // traversé, et le groupe du début porte la pièce. » Le premier jour porte
+  // la LIGNE (avec ses gestes) ; les quatre suivants une RÉFÉRENCE marquée.
+  it("PRO TAG : cinq groupes, la pièce sous le premier, une référence sous chacun des quatre autres, et le total dit UN", async () => {
     const html = parZeitraum("tag", [FUENF_TAGE]);
     expect(combien(html, "ln-postfach.gruppe"), "il n'y a pas cinq jours").toBe(5);
-    // Une RÉFÉRENCE sous chaque jour, jamais une copie : cinq lignes pour une
-    // seule identité racine.
-    expect(combien(html, "ln-postfach.zeile")).toBe(5);
-    // Chaque ligne montre la période entière, pas le seul jour du groupe.
-    expect(combien(html, "ln-postfach.lage")).toBe(5);
+    expect(combien(html, "ln-postfach.zeile")).toBe(1);
+    expect(combien(html, "ln-postfach.referenz")).toBe(4);
+    // Chaque référence montre la période ENTIÈRE, pas le seul jour du groupe.
+    const { dateLabel, revDate } = await import("../../../lib/dates.js");
+    const periode = `${dateLabel(revDate("2026-09-27"))} – ${dateLabel(revDate("2026-10-01"))}`;
+    expect(html.split(periode).length - 1).toBe(5);
     // LE COMPTE TRANSVERSAL RESTE UN. C'est le piège de ce tri.
     expect(html).toContain("<b>1</b>Leistungsnachweise");
     // Et chaque groupe compte une fois, pas cinq.
     expect(html).not.toContain("5 Leistungsnachweise");
   });
 
-  it("PRO WOCHE : un seul groupe, celui du début, avec « bis » l'autre KW", () => {
+  it("PRO WOCHE : la KW du début porte la pièce avec « bis », la KW suivante une référence marquée", () => {
     const html = parZeitraum("woche", [FUENF_TAGE]);
-    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(2);
     expect(combien(html, "ln-postfach.zeile")).toBe(1);
+    expect(combien(html, "ln-postfach.referenz")).toBe(1);
+    expect(html).toContain("In der Vorwoche begonnen");
+    // La référence ne porte AUCUN geste : les gestes vivent sur la pièce.
+    expect(combien(html, "ln-postfach.annehmen")).toBe(1);
+    expect(combien(html, "ln-postfach.zuordnen")).toBe(1);
+    // La référence se dit à part, et elle n'est pas comptée.
+    expect(html).toContain("Verweise aus einer früheren Periode — nicht mitgezählt");
+    expect(html).toContain("0 Leistungsnachweise");
     expect(html).toContain("2026-KW39");
     expect(html).toContain("2026-KW40");
     expect(html).toContain("<b>1</b>Leistungsnachweise");
@@ -386,7 +443,8 @@ describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent 
 
   it("PRO WOCHE : au changement d'ANNÉE ISO, le « bis » porte l'année, pas seulement la semaine", () => {
     const html = parZeitraum("woche", [JAHRESWECHSEL]);
-    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(2);
+    expect(combien(html, "ln-postfach.zeile")).toBe(1);
     // Le groupe principal est la KW du début, dans SON année ISO…
     expect(html).toContain("2026-KW53");
     // … et le débordement nomme l'année ISO suivante. Sans elle, « bis KW 01 »
@@ -396,7 +454,9 @@ describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent 
 
   it("PRO MONAT : le mois du début, avec le mois suivant en « bis »", () => {
     const html = parZeitraum("monat", [FUENF_TAGE]);
-    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(2);
+    expect(combien(html, "ln-postfach.zeile")).toBe(1);
+    expect(html).toContain("Im Vormonat begonnen");
     expect(html).toContain("2026-09");
     expect(html).toContain("2026-10");
   });
@@ -413,13 +473,15 @@ describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent 
   });
 
   it("les deux LN ensemble : chaque axe les range sans jamais les dupliquer", () => {
-    // Tag : 5 jours + 6 jours = 11 groupes. Woche : KW39 et KW53. Monat :
-    // septembre et décembre. Jahr : UN SEUL groupe, « 2026 » — les deux LN
-    // COMMENCENT en 2026, et le groupe principal est celui du début (§6).
-    // C'est le compte transversal, et non le nombre de groupes, qui dit deux.
-    for (const [achse, gruppen] of [["tag", 11], ["woche", 2], ["monat", 2], ["jahr", 1]]) {
+    // Tag : 5 jours + 6 jours = 11 groupes. Woche : KW39, KW40, KW53 et
+    // 2027-KW01. Monat : septembre, octobre, décembre, janvier. Jahr : 2026 et
+    // 2027 — décision 30 : chaque groupe TRAVERSÉ porte une référence. C'est
+    // le compte transversal, et non le nombre de groupes, qui dit deux ; et il
+    // n'y a jamais que DEUX lignes portant des gestes.
+    for (const [achse, gruppen] of [["tag", 11], ["woche", 4], ["monat", 4], ["jahr", 2]]) {
       const html = parZeitraum(achse, [FUENF_TAGE, JAHRESWECHSEL]);
       expect(combien(html, "ln-postfach.gruppe"), `axe ${achse}`).toBe(gruppen);
+      expect(combien(html, "ln-postfach.zeile"), `axe ${achse} : les pièces`).toBe(2);
       // DEUX identités, quel que soit le nombre de groupes qui les montrent.
       expect(html, `axe ${achse} : le total transversal`).toContain("<b>2</b>Leistungsnachweise");
     }
@@ -475,9 +537,13 @@ describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent 
 //  « nicht gemessen » tant que l'unité du LN par client n'est pas décidée.
 // ============================================================
 describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", () => {
+  // 01.10.2026 · L3b — une Schicht CONFIRMÉE l'est par le constat de la
+  // Durchführung (`durchgefuehrt`) ou par la décision motivée du manager
+  // (lue au magasin) : un drapeau `bestaetigt` posé par l'appelant ne
+  // suffit plus, sinon le plan fabriquerait des obligations.
   const SCHICHT = (sid, datum, bestaetigt, extra = {}) => ({
     sid, datum, baustelleKey: "27.09-03.10.26|0", baustelle: "Baustelle Muster A",
-    bestaetigt, storniert: false, ...extra,
+    durchgefuehrt: bestaetigt, storniert: false, ...extra,
   });
   const deckung = (props = {}, dokumente = [DOK]) =>
     rendre({ sichtAnfang: "deckung", ...props }, dokumente);

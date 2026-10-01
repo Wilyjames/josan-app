@@ -47,6 +47,8 @@ import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
+import { gruppieren } from "../../lib/dokument/leser.js";
+import { normZeiger, zeigerBeweisend, zeigerOffen } from "../../lib/dokument/register.js";
 import { ausKlassisch, klassischLesung } from "./postfachAdapter.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -757,14 +759,69 @@ function gruppenSchluessel(achse, iso) {
   return jahrVonIso(iso);
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · L3b — DÉCISION 30 : UNE RÉFÉRENCE DANS CHAQUE GROUPE TRAVERSÉ.
+//  (`docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`, n° 30, citée et non
+//  rediscutée.)
+//
+//  Mot pour mot : « Une référence dans chaque groupe traversé, et le groupe
+//  du début porte la pièce. Ranger un LN de fin septembre à début octobre
+//  dans le seul mois de septembre le fait disparaître de la vue d'octobre, et
+//  quelqu'un le cherchera là où il travaille. La référence dans le second
+//  groupe porte la mention « commencé le mois précédent » pour qu'on ne la
+//  compte pas deux fois. »
+//
+//  LA RÈGLE N'EST PAS RÉÉCRITE ICI. La couche du Datencenter la tient déjà
+//  (`lib/dokument/leser.js#gruppieren`, fenêtre 3, commit 8cf59920) : chaque
+//  exemplaire y porte `imGruppe = { beginnt, fortsetzung, beginntIn }`. Le
+//  Postfach l'APPELLE avec les jours de ses dossiers, et ne fait que deux
+//  choses de plus : il traduit la clé de semaine de la couche (`2026-W40`)
+//  dans celle de la clôture documentaire (`2026-KW40`, que
+//  `lnPostfachRepository.kwSchliessen` exige), et il NOMME la mention.
+//  Une seconde règle de découpage aurait divergé de la première au premier
+//  correctif ; le banc `l3b-entscheidung-30` compare les deux partitions.
+//
+//  LE COMPTE NE BOUGE PAS. Un groupe compte les pièces qui y COMMENCENT
+//  (`zaehler`), et dit à part combien de références y continuent
+//  (`fortsetzungen`) : la même pièce n'entre jamais deux fois dans une somme.
+//  Le total transversal compte les identités racines, comme avant.
+// ------------------------------------------------------------
+
+/** La mention de la référence quand la pièce a commencé dans le groupe
+ *  IMMÉDIATEMENT précédent. Une phrase par axe, sans nombre : elle se traduit
+ *  telle quelle (« une phrase qui porte un nombre n'est pas une clé »). */
+export const FORTSETZUNG_MARKE = Object.freeze({
+  [ACHSE_TAG]: "Am Vortag begonnen",
+  [ACHSE_WOCHE]: "In der Vorwoche begonnen",
+  [ACHSE_MONAT]: "Im Vormonat begonnen",
+  [ACHSE_JAHR]: "Im Vorjahr begonnen",
+});
+/** La mention quand la pièce a commencé PLUS TÔT que le groupe précédent :
+ *  un LN du 28.09 au 02.11 continue en novembre, mais il n'a pas commencé en
+ *  octobre. Le groupe du début voyage à côté (`beginntIn`), et l'écran
+ *  l'écrit en clair. */
+export const FORTSETZUNG_FRUEHER = "In einer früheren Periode begonnen";
+
+/** La clé de semaine de la couche (`2026-W40`) dans la forme du Postfach
+ *  (`2026-KW40`). Les deux calculent la même semaine ISO, sur la même date
+ *  métier à midi ; seule l'écriture diffère. */
+const kwAusLeser = (k) => String(k).replace(/-W(\d{2})$/, "-KW$1");
+
+function tagDavor(iso) {
+  const d = tagAusIso(iso);
+  if (!d) return null;
+  d.setDate(d.getDate() - 1);
+  return isoVonTag(d);
+}
+
 /**
  *  LE TRI. Rend `{ achse, gruppen, ohneZeitraum, zaehler }`.
  *
- *  Tag  : une RÉFÉRENCE sous chaque jour couvert, jamais une copie du LN —
- *         le même objet est référencé, et le total transversal compte les
- *         identités racines.
- *  Woche / Monat / Jahr : un groupe PRINCIPAL, celui du début, avec la
- *         mention « bis … » quand le LN déborde.
+ *  Chaque groupe porte `eintraege`, et chaque exemplaire porte `imGruppe`
+ *  tel que la couche le rend : `beginnt` dans le groupe du début, qui PORTE
+ *  la pièce (avec la mention « bis … » quand le LN déborde) ; `fortsetzung`
+ *  dans chaque groupe traversé ensuite, qui n'en est que la RÉFÉRENCE et
+ *  porte la mention de la décision 30.
  *
  *  Sans période confirmée : sous la DATE DE RÉCEPTION, marqué
  *  « Empfangsdatum — Leistungszeitraum ungeklärt ». Sans même une date de
@@ -777,12 +834,15 @@ export function nachZeitraum(dossiers, achse = ACHSE_WOCHE) {
   const gruppen = new Map();
   const ohneZeitraum = [];
 
-  const lege = (schluessel, dossier, marke) => {
-    if (!schluessel) return;
+  const lege = (schluessel, eintrag) => {
     if (!gruppen.has(schluessel)) gruppen.set(schluessel, { schluessel, achse: a, eintraege: [] });
-    gruppen.get(schluessel).eintraege.push({ dossier, ...marke });
+    gruppen.get(schluessel).eintraege.push(eintrag);
   };
 
+  // Les dossiers à période confirmée passent par la couche, sous la forme
+  // qu'elle lit (`wurzel`, `leistung.tage`). La référence au dossier voyage
+  // à côté : rien n'est copié, l'objet rendu est le même.
+  const mitZeitraum = [];
   for (const d of liste) {
     const tage = d.zeitraumBestaetigt && Array.isArray(d.tage) && d.tage.length ? d.tage : null;
     if (!tage) {
@@ -790,27 +850,55 @@ export function nachZeitraum(dossiers, achse = ACHSE_WOCHE) {
       const iso = txt(d.empfangAm).slice(0, 10);
       const s = gruppenSchluessel(a, iso);
       if (!s) { ohneZeitraum.push(d); continue; }
-      lege(s, d, { nachEmpfang: true, marke: "Empfangsdatum — Leistungszeitraum ungeklärt", bis: null });
+      lege(s, { dossier: d, nachEmpfang: true, marke: "Empfangsdatum — Leistungszeitraum ungeklärt",
+        bis: null, imGruppe: { beginnt: true, fortsetzung: false, beginntIn: s }, fortsetzungMarke: null });
       continue;
     }
-    if (a === ACHSE_TAG) {
-      for (const t of tage) lege(t, d, { nachEmpfang: false, marke: null, bis: null, zeitraum: d.zeitraum });
-      continue;
+    mitZeitraum.push({ wurzel: d.id, leistung: { von: tage[0], bis: tage[tage.length - 1], tage }, _dossier: d });
+  }
+
+  const schicht = gruppieren(mitZeitraum, { nach: a });
+  for (const g of schicht.gruppen) {
+    const schluessel = a === ACHSE_WOCHE ? kwAusLeser(g.schluessel) : g.schluessel;
+    for (const x of g.eintraege) {
+      const d = x._dossier;
+      const beginntIn = a === ACHSE_WOCHE ? kwAusLeser(x.imGruppe.beginntIn) : x.imGruppe.beginntIn;
+      const imGruppe = { beginnt: x.imGruppe.beginnt, fortsetzung: x.imGruppe.fortsetzung, beginntIn };
+      const ende = gruppenSchluessel(a, d.tage[d.tage.length - 1]);
+      let fortsetzungMarke = null;
+      if (imGruppe.fortsetzung) {
+        // Le premier jour du dossier DANS ce groupe, et la veille : si la
+        // veille tombe dans le groupe du début, la pièce a commencé juste
+        // avant ; sinon elle a commencé plus tôt, et la mention le dit.
+        const erster = d.tage.find((t) => gruppenSchluessel(a, t) === schluessel);
+        const vorher = erster ? gruppenSchluessel(a, tagDavor(erster)) : null;
+        const angrenzend = vorher === beginntIn;
+        fortsetzungMarke = { text: angrenzend ? FORTSETZUNG_MARKE[a] : FORTSETZUNG_FRUEHER,
+          angrenzend, beginntIn };
+      }
+      lege(schluessel, {
+        dossier: d, nachEmpfang: false, marke: null,
+        // « bis … » reste sur l'exemplaire qui PORTE la pièce : c'est lui qui
+        // dit jusqu'où elle va. La référence, elle, dit d'où elle vient.
+        bis: imGruppe.beginnt && ende && ende !== schluessel ? ende : null,
+        zeitraum: d.zeitraum, imGruppe, fortsetzungMarke,
+      });
     }
-    const start = gruppenSchluessel(a, tage[0]);
-    const ende = gruppenSchluessel(a, tage[tage.length - 1]);
-    lege(start, d, { nachEmpfang: false, marke: null, bis: ende && ende !== start ? ende : null });
   }
 
   const sortiert = [...gruppen.values()].sort((x, y) => x.schluessel.localeCompare(y.schluessel));
   for (const g of sortiert) {
     g.eintraege.sort((x, y) =>
-      String(x.dossier.baustelle || "").localeCompare(String(y.dossier.baustelle || ""))
+      // La pièce avant ses références : le groupe montre d'abord ce qu'il porte.
+      (Number(!!x.imGruppe.fortsetzung) - Number(!!y.imGruppe.fortsetzung))
+      || String(x.dossier.baustelle || "").localeCompare(String(y.dossier.baustelle || ""))
       || (Number(y.dossier.version || 0) - Number(x.dossier.version || 0))
       || String(x.dossier.id).localeCompare(String(y.dossier.id)));
-    // Le compte d'un groupe porte sur les IDENTITÉS RACINES : un LN sous
-    // cinq jours compte une fois par jour à l'écran, et une fois ici.
-    g.zaehler = zaehlen([...new Map(g.eintraege.map((e) => [e.dossier.id, e.dossier])).values()]);
+    // Le compte d'un groupe porte sur les IDENTITÉS RACINES qui y COMMENCENT.
+    // Une référence de continuation se dit à part et n'entre dans aucune somme.
+    const beginnend = g.eintraege.filter((e) => e.imGruppe.beginnt).map((e) => e.dossier);
+    g.zaehler = zaehlen([...new Map(beginnend.map((d) => [d.id, d])).values()]);
+    g.fortsetzungen = new Set(g.eintraege.filter((e) => e.imGruppe.fortsetzung).map((e) => e.dossier.id)).size;
   }
   return {
     achse: a, gruppen: sortiert, ohneZeitraum,
@@ -901,10 +989,18 @@ export function attentenAusPlan(schichten, { einheit = EINHEIT_SCHICHT } = {}) {
       sid, datum,
       baustelleKey: txt(s.baustelleKey) || null,
       baustelle: txt(s.baustelle) || null,
+      // 01.10.2026 · L3b — le client et l'A-Nummer voyagent avec l'attente :
+      // la règle d'unité se lit PAR CLIENT (§7), et une attente sans client
+      // ne peut pas entrer dans un taux.
+      kunde: txt(s.kunde) || null,
+      anr: txt(s.anr) || null,
       einheit,
       bestaetigt: s.bestaetigt === true,
       stand: s.bestaetigt === true ? ERWARTUNG_STAND.LN_FEHLT : ERWARTUNG_STAND.ZU_BESTAETIGEN,
       quelle: "plan",
+      // QUI a établi l'attente : la prestation constatée (`befund`) ou le
+      // manager (`manager`). `null` pour une Schicht seulement planifiée.
+      bestaetigtDurch: s.bestaetigt === true ? (txt(s.bestaetigtDurch) || null) : null,
     });
   }
   return out.sort((a, b) => a.datum.localeCompare(b.datum) || a.sid.localeCompare(b.sid));
@@ -922,25 +1018,78 @@ export function attentenAusPlan(schichten, { einheit = EINHEIT_SCHICHT } = {}) {
  *  `ausnahmen` est la liste des `sid` explicitement exceptés, avec leur
  *  motif. Une exception SANS motif n'en est pas une, et elle ne compte pas.
  */
-export function deckung(erwartungen, dossiers, { ausnahmen = null } = {}) {
+/**
+ *  01.10.2026 · L3b — LE STAND D'UN DOSSIER QUI COUVRE UNE ATTENTE (§7).
+ *
+ *  Le concept nomme sept lectures : « à confirmer, LN manquant, LN en
+ *  préparation, retour attendu, contrôle attendu, couvert et accepté,
+ *  exception ». Le palier 2 n'en rendait que six : un brouillon qui couvre la
+ *  prestation passait pour « retour attendu », alors que rien n'était encore
+ *  parti. Chaque marche lit un FAIT du dossier, et la plus avancée gagne.
+ *
+ *  « COUVERT ET ACCEPTÉ » EXIGE UNE ACCEPTATION QUI TIENT. Une acceptation
+ *  suivie d'une réaffectation est « à réexaminer » (§5) : elle ne couvre plus
+ *  rien tant qu'on ne l'a pas regardée de nouveau, et la prestation repasse en
+ *  « contrôle attendu ».
+ */
+function deckungsStandVon(d) {
+  if (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && !d.neuPruefen) return ERWARTUNG_STAND.GEDECKT;
+  if (d.nachweise.papier || d.nachweise.digital || d.kontrolle.stand === KONTROLLE_KLASSISCH
+    || (d.kontrolle.stand === KONTROLLE_ANGENOMMEN && d.neuPruefen)) {
+    return ERWARTUNG_STAND.PRUEFUNG_ERWARTET;
+  }
+  if (d.zustand === Z_GESENDET || d.freigabe) return ERWARTUNG_STAND.RUECKLAUF_ERWARTET;
+  return ERWARTUNG_STAND.IN_VORBEREITUNG;
+}
+const STAND_RANG = [ERWARTUNG_STAND.IN_VORBEREITUNG, ERWARTUNG_STAND.RUECKLAUF_ERWARTET,
+  ERWARTUNG_STAND.PRUEFUNG_ERWARTET, ERWARTUNG_STAND.GEDECKT];
+
+/**
+ *  `einheitRegeln` — LA RÈGLE CLIENT/MODÈLE QUI FIXE L'UNITÉ DU LN, quand
+ *  quelqu'un l'a posée : `{ [kunde]: "Schicht" | "Schichtgruppe" | "Zeitraum" }`.
+ *  C'est un arbitrage de Wilfrid (§15, « l'unité de LN attendue par
+ *  client/modèle ») : ce fichier ne la décide pas. Tant qu'elle manque, ou
+ *  qu'une seule attente confirmée n'a pas de règle, ou qu'une règle parle
+ *  d'une autre unité que l'attente, le TAUX reste « nicht gemessen » — « les
+ *  quantités de couverture utilisent la même unité ».
+ *
+ *  `zeiger` — les Zeiger du registre documentaire (K1). « Un rangement est un
+ *  Zeiger, jamais une seconde fiche », et « un Zeiger non confirmé ne prouve
+ *  aucune couverture » : seul un Zeiger que `zeigerBeweisend` déclare
+ *  probant couvre une Schicht ; une PROPOSITION (`bestaetigt: false`) se
+ *  montre sur l'attente (`vorgeschlagen`) et n'entre dans aucun compte.
+ *  `null` = les Zeiger n'ont pas été lus, et rien n'est ajouté ni retiré.
+ */
+export function deckung(erwartungen, dossiers, { ausnahmen = null, zeiger = null, einheitRegeln = null } = {}) {
   if (!Array.isArray(erwartungen)) {
     return { gemessen: false, erwartungen: null, gedeckt: null, offen: null,
       quote: null, quoteGrund: NICHT_GEMESSEN, ueberschneidungen: null };
   }
   const liste = Array.isArray(dossiers) ? dossiers : [];
+  const dossierVonWurzel = new Map(liste.map((d) => [txt(d.wurzel) || txt(d.id), d]));
   const ausnahmeIdx = new Map(
     (Array.isArray(ausnahmen) ? ausnahmen : [])
       .filter((a) => a && txt(a.sid) && txt(a.grund))
       .map((a) => [txt(a.sid), { sid: txt(a.sid), grund: txt(a.grund), von: txt(a.von) || null }]));
 
   // Quel LN couvre quelle Schicht : par les `sids` du document quand il les
-  // porte, sinon par le chantier ET le jour. Jamais par le nom d'un fichier.
+  // porte, par un Zeiger PROBANT du registre, sinon par le chantier ET le
+  // jour. Jamais par le nom d'un fichier.
   const jeSid = new Map();
+  const vorschlagJeSid = new Map();
+  const merke = (m, s, d) => { if (!m.has(s)) m.set(s, []); m.get(s).push(d); };
   for (const d of liste) {
     const sids = Array.isArray(d.sids) ? d.sids.map(txt).filter(Boolean) : [];
-    for (const s of sids) {
-      if (!jeSid.has(s)) jeSid.set(s, []);
-      jeSid.get(s).push(d);
+    for (const s of sids) merke(jeSid, s, d);
+  }
+  for (const z of (Array.isArray(zeiger) ? zeiger : []).map(normZeiger).filter(Boolean)) {
+    if (!zeigerOffen(z)) continue;
+    const d = dossierVonWurzel.get(z.wurzel);
+    if (!d) continue;
+    const sids = z.ziel.art === "schicht" ? [z.ziel.id, ...(z.sids || [])] : (z.sids || []);
+    for (const s of [...new Set(sids.map(txt).filter(Boolean))]) {
+      if (zeigerBeweisend(z)) merke(jeSid, s, d);
+      else merke(vorschlagJeSid, s, { dossier: d.id, zeiger: z.id, herkunft: z.herkunft });
     }
   }
 
@@ -955,13 +1104,16 @@ export function deckung(erwartungen, dossiers, { ausnahmen = null } = {}) {
     let stand = e.stand;
     if (ausnahme) stand = ERWARTUNG_STAND.AUSNAHME;
     else if (deckende.length) {
-      const angenommen = deckende.some((d) => d.kontrolle.stand === KONTROLLE_ANGENOMMEN);
-      const erhalten = deckende.some((d) => d.nachweise.papier || d.nachweise.digital);
-      stand = angenommen ? ERWARTUNG_STAND.GEDECKT
-        : erhalten ? ERWARTUNG_STAND.PRUEFUNG_ERWARTET
-          : ERWARTUNG_STAND.RUECKLAUF_ERWARTET;
+      stand = deckende.map(deckungsStandVon)
+        .reduce((a, b) => (STAND_RANG.indexOf(b) > STAND_RANG.indexOf(a) ? b : a));
     } else if (e.bestaetigt) stand = ERWARTUNG_STAND.LN_FEHLT;
-    ergebnis.push({ ...e, stand, deckende: deckende.map((d) => d.id), ausnahme });
+    ergebnis.push({
+      ...e, stand, deckende: deckende.map((d) => d.id), ausnahme,
+      // Une acceptation qui attend son réexamen se NOMME sur l'attente : la
+      // prestation n'est plus couverte, et la raison se lit à côté.
+      neuZuPruefen: deckende.filter((d) => d.neuPruefen).map((d) => d.id),
+      vorgeschlagen: vorschlagJeSid.get(e.sid) || [],
+    });
   }
 
   // Deux LN qui revendiquent la MÊME prestation : une alerte, jamais une
@@ -971,16 +1123,24 @@ export function deckung(erwartungen, dossiers, { ausnahmen = null } = {}) {
     .map((e) => ({ sid: e.sid, datum: e.datum, dossiers: e.deckende.slice() }));
 
   const bestaetigt = ergebnis.filter((e) => e.bestaetigt);
+  const gedeckt = bestaetigt.filter((e) => e.stand === ERWARTUNG_STAND.GEDECKT).length;
+  const ausgenommen = bestaetigt.filter((e) => e.stand === ERWARTUNG_STAND.AUSNAHME).length;
+  const quoteMessbar = einheitRegeln && typeof einheitRegeln === "object" && bestaetigt.length > 0
+    && bestaetigt.every((e) => txt(e.kunde)
+      && Object.prototype.hasOwnProperty.call(einheitRegeln, txt(e.kunde))
+      && txt(einheitRegeln[txt(e.kunde)]) === txt(e.einheit));
+  const nenner = bestaetigt.length - ausgenommen;
   return {
     gemessen: true,
     erwartungen: ergebnis,
-    gedeckt: bestaetigt.filter((e) => e.stand === ERWARTUNG_STAND.GEDECKT).length,
+    gedeckt,
     offen: bestaetigt.filter((e) => e.stand !== ERWARTUNG_STAND.GEDECKT
       && e.stand !== ERWARTUNG_STAND.AUSNAHME).length,
-    // Le TAUX reste non mesuré : l'unité du LN par client/modèle n'est pas
-    // décidée (arbitrage restant du §15). Le nombre, lui, est un fait.
-    quote: null,
-    quoteGrund: NICHT_GEMESSEN,
+    ausnahmen: ausgenommen,
+    // Le TAUX reste non mesuré tant que l'unité du LN par client/modèle n'est
+    // pas décidée (arbitrage restant du §15). Le nombre, lui, est un fait.
+    quote: quoteMessbar && nenner > 0 ? gedeckt / nenner : null,
+    quoteGrund: quoteMessbar && nenner > 0 ? null : NICHT_GEMESSEN,
     ueberschneidungen,
   };
 }
@@ -1015,10 +1175,17 @@ export function postfachQuellen(lesung, deckungsStand = null) {
     };
   }
   const D = lesung.dossiers;
+  // 01.10.2026 · L3b — AUCUNE ÉCHÉANCE INVENTÉE (§8 : « une échéance lorsque
+  // celle-ci est fixée … Sans responsable ou échéance, le manque est
+  // nommé »). Le palier 2 posait la FIN DU LEISTUNGSZEITRAUM comme `frist` :
+  // c'est la fin de la prestation, pas un délai que quelqu'un a fixé, et la
+  // file générale en tirait un « retard » dès le lendemain. Les règles
+  // d'échéance sont un arbitrage restant (§15) ; tant qu'il n'est pas rendu,
+  // la file écrit « Keine Frist bekannt » (Kompass), et le Postfach aussi.
   const kurz = (d) => ({
     id: d.id, name: d.baustelle || d.anr || d.id, baustelle: d.baustelle || null,
     sid: "", titel: d.baustelle || d.id,
-    frist: d.zeitraum ? d.zeitraum.bis : null,
+    frist: null,
     zeit: d.empfangAm || null, autor: null,
     grund: d.aktion.grund || null,
   });
@@ -1033,8 +1200,10 @@ export function postfachQuellen(lesung, deckungsStand = null) {
     lnLeistungOhneNachweis: deckungsStand && deckungsStand.gemessen
       ? (deckungsStand.erwartungen || [])
         .filter((e) => e.bestaetigt && e.stand === ERWARTUNG_STAND.LN_FEHLT)
+        // Le jour de la Schicht est son JOUR (`tag`), pas une échéance : la
+        // file en tire le « départ » comme pour toute Schicht, et rien d'autre.
         .map((e) => ({ id: e.sid, name: e.baustelle || e.baustelleKey || e.sid, sid: e.sid,
-          baustelle: e.baustelle || null, frist: e.datum, zeit: null, autor: null,
+          baustelle: e.baustelle || null, tag: e.datum, frist: null, zeit: null, autor: null,
           grund: "Bestätigte Leistung ohne Leistungsnachweis" }))
       : null,
   };

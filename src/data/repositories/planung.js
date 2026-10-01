@@ -30,6 +30,7 @@ import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../../lib
 // semaine ; sans ces deux-là, ce que la porte d'écriture vient de poser
 // partirait en silence dès qu'une semaine passe par le backend.
 import { nachweisNormalisieren, buchstabeVon } from "../../lib/nachweis.js";
+import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusatz.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
 import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
@@ -223,6 +224,13 @@ export function weekToRows(week) {
           // une régression, c'est une limite du chemin des tables, et le
           // chemin KV (`packWeek`) la couvre.
           ...(nachweisNormalisieren(b.nachweis) ? { nw: nachweisNormalisieren(b.nachweis) } : {}),
+          // 01.10.2026 · Wortlaut 293 — Wilfrid : « quand on choisi josan ca ne
+          // se choisi tjrs po ». LA MARQUE D'EIGENTUM DU KASTEN NE TRAVERSAIT
+          // PAS CE CHEMIN : `packWeek` la portait (clé `e`), ces lignes non. La
+          // semaine relue depuis les tables revenait sans elle, et le choix
+          // « Josan » disparaissait comme si le clic n'avait rien fait. Elle
+          // voyage ici comme le Nachweis, redondante sur chaque Schicht.
+          ...(kastenEigentumNormalisieren(b.eigentum) ? { eg: kastenEigentumNormalisieren(b.eigentum) } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -310,6 +318,9 @@ export function rowsToWeek(tag, schichtRows) {
     // en porte un fixe la valeur : elle est la même sur toutes les Schichten
     // du Kasten, puisqu'elle y est écrite redondante.
     if (!b.nachweis) { const nw = nachweisNormalisieren(x.nw); if (nw) b.nachweis = nw; }
+    // Wortlaut 293 : la marque d'Eigentum du Kasten, restituée seulement si
+    // elle a été enregistrée (un Kasten ancien n'en a pas, et reste inconnu).
+    if (!b.eigentum) { const eg = kastenEigentumNormalisieren(x.eg); if (eg) b.eigentum = eg; }
     b.titles[x.t] = x.titel || "";
     const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,

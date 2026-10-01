@@ -89,6 +89,9 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 // confirmation qui servait de lecteur depuis le 04.09 tombe ici et dans
 // `TeamleiterBereich` le même jour : un seul composant, deux écrans.
 import BerichtLeser from "./BerichtLeser.jsx";
+// 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
+// Leistungsnachweis-Postfach, par la même composition que son écran.
+import { useLnPostfachQuellen } from "../../ln/postfachLage.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -1050,11 +1053,28 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
   // gemessen », jamais zéro.
   const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  // ============================================================
+  //  01.10.2026 · L3b (concept Postfach v1, §8) — « La file du Postfach et la
+  //  file de décision générale pointent sur cette même tâche. » Les cinq
+  //  règles nées avec le Postfach (Wortlaut 266) n'avaient AUCUNE source dans
+  //  ce monde : elles disaient « nicht gemessen » ici pendant que l'écran du
+  //  Postfach montrait les tâches. Elles entrent par `useLnPostfachQuellen`,
+  //  qui appelle la composition même de l'écran (`postfachLage.js`) : mêmes
+  //  identifiants (`<règle>:<dossier>`), même fait.
+  //  LA SEMAINE OUVERTE SEULE, comme `lnFehlt` plus haut : le radar d'une
+  //  prestation confirmée sans LN (`lnLeistungOhneNachweis`, par `sid`) passe
+  //  devant elle dans la règle `ln_fehlt` quand il a été lu, et les deux
+  //  lisent alors la MÊME semaine. `undefined` tant qu'une requête n'a pas
+  //  répondu : la clé reste absente, et `lnFehlt` reste le repli.
+  // ============================================================
+  const lnPostfachWochen = useMemo(() => (week ? [week] : null), [week]);
+  const lnPostfach = useLnPostfachQuellen({ weeks: lnPostfachWochen, lnState });
   const nkOffen = useMemo(
     () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
     [nkQ.data]);
   const welt = useMemo(() => weltFuerKoordination({
     ...zahlen.welt,
+    ...lnPostfach,
     jetzt: new Date().toISOString(),
     // Les décisions NOMMÉES ferment leur entrée, et rien d'autre ne la ferme.
     akten: ko.laedt ? undefined : ko.entscheidungen,
@@ -1069,7 +1089,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     lohnAbrechnungUngesehen,
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
     nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
-  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
+  }), [zahlen.welt, lnPostfach, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {

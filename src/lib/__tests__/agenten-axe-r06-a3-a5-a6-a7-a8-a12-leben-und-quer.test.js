@@ -111,11 +111,12 @@ describe("A5 · les bords du lieu", () => {
     }
   });
 
-  it("les treize profils a la fois sur un seul compte : tous gardes, dans l ordre, une seule fois", () => {
+  it("les quatorze profils hors Administrator sur un seul compte : tous gardes, dans l ordre, une seule fois", () => {
     const alle = PROFILE.filter((p) => p !== "master");
     const liste = droleListe({ droles: [...alle, ...alle] });
     expect(liste).toEqual(alle);
-    expect(liste).toHaveLength(13);
+    // 01.10.2026 : quatorze hors Administrator, depuis le Qualitatsmanagement.
+    expect(liste).toHaveLength(14);
   });
 
   it("le dernier Administrator de la maison ne peut pas se retirer lui-meme", () => {

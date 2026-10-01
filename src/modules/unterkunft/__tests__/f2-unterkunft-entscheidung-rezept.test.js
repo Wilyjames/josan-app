@@ -329,7 +329,13 @@ describe("F2 · UNIT — les paramètres de la clause 224 portent leur marque", 
     const marken = parameterMarken({ bestaetigtAm: "2026-10-01", bestaetigtVon: "JOSAN" });
     for (const m of marken) {
       expect(m.marke).toBe("bestaetigt");
-      expect(m.text).toContain("2026-10-01");
+      // 01.10.2026 — DÉCISION 37 : le jour se STOCKE en ISO et s'AFFICHE au
+      // format de la maison. La ligne voisine du même panneau, les seuils du
+      // Tankgeld, dit « am 30.09.2026 » : deux formes dans un seul panneau, et
+      // l'une des deux se lit comme une absence. L'intention de ce cas ne
+      // change pas — la marque DATE et NOMME — seule sa forme est fixée.
+      expect(m.text).toContain("01.10.2026");
+      expect(m.text).not.toContain("2026-10-01");
       expect(m.text).toContain("JOSAN");
     }
   });

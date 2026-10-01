@@ -55,7 +55,13 @@ export const QM_VORLAGEN = Object.freeze({
 
 /** Qui la cloche prévient : les deux profils que Wilfrid a nommés avec
  *  l'Administrator. Celui qui fait le geste ne se prévient pas lui-même. */
-export const QM_FREIGABE_MELDEN_AN = Object.freeze(["chefin", "teamleiter"]);
+//  01.10.2026 · le Qualitätsmanagement y entre, et c'est une ligne qui compte :
+//  la libération d'un modèle est SA première Aufgabe, et sans ce nom il
+//  n'apprendrait jamais qu'un AUTRE a libéré ou retiré la libération d'un
+//  modèle qu'il suit. La cloche saute déjà celui qui fait le geste, donc il ne
+//  se prévient pas lui-même. La porte, elle, n'a rien à corriger : elle juge
+//  par `torWache("qm_freigabe")`, et le domaine de la matrice suffit.
+export const QM_FREIGABE_MELDEN_AN = Object.freeze(["chefin", "teamleiter", "qm"]);
 
 /** La libération d'un modèle telle que le magasin la porte, ou `null`.
  *  `hasOwnProperty` et non `alle[vorlage]` : un nom comme « toString »

@@ -121,7 +121,8 @@ const gross = (s) => String(s || "").toUpperCase();
 
 /** Le Mitarbeiter porte-t-il le titre exigé par cette fonction, ce jour-là ?
  *  → "ja" | "abgelaufen" | "fehlt" | "unbekannt" (fonction sans exigence
- *  connue, ou aucun titre enregistré pour personne). */
+ *  connue, ou aucun titre enregistré pour personne) | "ungelesen" (B3 : le
+ *  registre `state:qualis` n'a pas encore répondu — ni « ja » ni « fehlt »). */
 // DEFAUT n155 : l identifiant D ABORD, le slug ensuite (doctrine U0.1).
 //
 // Les deux formulaires de saisie ecrivent `maId = ma.id` ; ce lecteur ne
@@ -169,14 +170,24 @@ export function scheineFuer(qualis, name, funktion, maId = "") {
   const id = slug(name), mid = String(maId || "");
   // `mid` VIDE ne matche rien : sinon un certificat sans identifiant serait
   // attribue a quiconque appelle sans identifiant (banc F4 de n155).
-  const meine = (qualis || []).filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
+  // B3 : un registre NON LU n'a pas « aucun titre » : il n'a pas répondu. La
+  // forme rendue le dit (`gelesen: false`) — `meine` et `passt` restent des
+  // listes pour que les lecteurs de forme ne tombent pas, mais NI `meine` NI
+  // `passt` ne veulent rien dire tant que `gelesen` est faux.
+  if (!Array.isArray(qualis)) return { noetig, meine: [], passt: [], gelesen: false };
+  const meine = qualis.filter((q) => q && ((mid && q.maId === mid) || q.maId === id));
   const passt = meine.filter((q) => noetig.some((n) => gross(q.name).includes(n)));
-  return { noetig, meine, passt };
+  return { noetig, meine, passt, gelesen: true };
 }
 
 export function qualifikationFuer(qualis, name, funktion, dd, maId = "") {
   const treffer = scheineFuer(qualis, name, funktion, maId);
   if (!treffer) return "unbekannt";                    // fonction sans exigence répertoriée
+  // B3 : le registre n'a pas répondu. Ni « ja » ni « fehlt » : « fehlt » est un
+  // verdict qui pèse -400 et fait sortir l'homme du premier étage ; ici on ne
+  // sait pas. Le mot est DISTINCT de `unbekannt` (fonction sans exigence) :
+  // l'écran dit pourquoi, et la requête à faire n'est pas la même.
+  if (!treffer.gelesen) return "ungelesen";
   const { meine, passt } = treffer;
   if (!meine.length) return "fehlt";
   if (!passt.length) return "fehlt";
@@ -190,6 +201,12 @@ export function qualifikationFuer(qualis, name, funktion, dd, maId = "") {
 /** Poids du titre dans le classement — délibérément écrasants : aucun cumul de
  *  bonne note, de bas tarif et de proximité ne doit faire passer devant
  *  quelqu'un qui n'a pas le titre. */
+// B3 : `ungelesen` n'a PAS de ligne ici, et c'est voulu : les lecteurs font
+// `SCHEIN_GEWICHT[mot] || 0`, donc il vaut 0 comme `unbekannt` — un registre
+// qui n'a pas répondu ne classe personne ni devant ni derrière. Surtout pas
+// -400 : « fehlt » est un verdict sur une personne, et personne n'a été jugé.
+// Deux bancs (u2-1 F4, u7-1 F7) figent cette table à quatre poids : y ajouter
+// un mot serait changer un poids de classement, pas nommer un état.
 export const SCHEIN_GEWICHT = { ja: 60, unbekannt: 0, fehlt: -400, abgelaufen: -500 };
 
 // ------------------------------------------------------------
@@ -232,7 +249,7 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   // pas doublee. Les appelants peuvent continuer a le passer : il est
   // simplement ignore, comme U2.2 le prevoyait (« lisible, sans peser »).
   const { sd = {}, monatsMinuten = {}, wochenMinuten = {},
-    qualis = [], arbzg = {}, verfuegbar = () => "" } = ctx;
+    qualis = null, arbzg = {}, verfuegbar = () => "" } = ctx;
   const m = maByName(sd, name);
   // DETTE 4 / D1 BASCULEE — L ETOILE MANUELLE QUITTE LE SCORE.
   //
@@ -388,7 +405,7 @@ export function tuerLage(week, tag, ctx = {}, { funktion = null } = {}) {
  *  porte. Sortie sur une COPIE : `frei` est désormais partagé entre les deux
  *  classements de `kandidatenBefund`, et `sort` trie en place. */
 function rangliste(frei, ctx, { datum, tag, funktion, adresse, alleZeigen, gewichte }) {
-  const { sd = {}, qualis = [] } = ctx;
+  const { sd = {}, qualis = null } = ctx;
   // ----------------------------------------------------------
   //  n°409 — LE TITRE RECULE, IL N'EFFACE PLUS.
   //
@@ -463,7 +480,7 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
   // rien, il reclasse. Le second appel était donc devenu un calcul complet
   // pour une différence toujours nulle.
   const kandidaten = rangliste(lage.frei, ctx, { datum, tag, funktion, adresse, alleZeigen: false, gewichte });
-  const { qualis = [], sd = {} } = ctx;
+  const { qualis = null, sd = {} } = ctx;
   const stand = (n) => qualifikationFuer(qualis, n, funktion, datum,
     (maByName(sd, n) || {}).id);
   // Ceux que le titre a fait passer DERRIÈRE — ils sont dans `kandidaten`, à
@@ -522,6 +539,10 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
     // que tout le monde est habilité.
     keinScheinHinterlegt: !!funktion && kandidaten.length > 0
       && kandidaten.every((n) => stand(n) === "fehlt" || stand(n) === "unbekannt"),
+    // B3 : le registre n'a pas répondu — « personne n'a de titre » serait faux,
+    // et « fehlt » aussi. L'écran dit « Nachweise noch nicht gelesen » à la
+    // place de la mention « keine Scheine hinterlegt ».
+    scheineUngelesen: !!funktion && !Array.isArray(qualis),
     abgelaufen: kandidaten.filter((n) => stand(n) === "abgelaufen"),
     // Ce que la porte a écarté — le nombre, les personnes, leurs motifs. Sans
     // ce champ, « niemand frei » est indiscernable de « il n'y a personne dans

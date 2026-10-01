@@ -19,6 +19,7 @@
 //  semis qu'on ne peut pas énumérer ne peut pas être nettoyé de bonne foi.
 // ============================================================
 import { useState } from "react";
+import { QUALIS_UNGELESEN_TEXT } from "../../../lib/qualisStand.js";
 import {
   P, SAAT_BAUSTELLE, SAAT_LEUTE, SAAT_UNTERKUNFT, SAAT_BEWOHNER,
   saatBlock, saatBlockIndex, saatIst, istOhneSaat, saatId, saatName,
@@ -82,6 +83,11 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
 
   async function saen() {
     if (!week) { toast("Keine Woche geladen.", "warn"); return; }
+    // B3 : le semis AJOUTE ses Scheine au registre. Ajouter à un registre qui
+    // n'a pas répondu réécrirait `state:qualis` avec les seuls Scheine de la
+    // Saat — et effacerait toutes les pièces de la maison. On refuse, avant
+    // la première écriture (Stammdaten, bloc), pas à la troisième étape.
+    if (!Array.isArray(qualis)) { toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); return; }
     setLaeuft("saat"); setBericht([]);
     try {
       // 1. LES PERSONNES D'ABORD. Le bloc les référence par `maId` ; les
@@ -176,6 +182,9 @@ export default function SaatPanel({ data, setStammdaten, week, wi, updateWeek,
   //  bonne foi (c'est la doctrine de ce fichier, en-tête).
   // ============================================================
   async function purgieren() {
+    // B3 : même refus que `saen` — retirer de ce qu'on n'a pas lu, c'est
+    // réécrire le magasin avec ce qu'on croit y avoir vu.
+    if (!Array.isArray(qualis)) { toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); return; }
     if (!await frage({
       titel: tt("Alle Saat-Daten purgieren?"),
       text: `${P} · ${reg.mitarbeiter.length} ${tt("Mitarbeiter")} · ${reg.distanzen} ${tt("Strecke(n)")}`

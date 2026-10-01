@@ -1169,14 +1169,13 @@ export default function LnManagementView(props) {
                lirait « lu, aucune entrée » : la distinction se rétablit ici,
                comme pour `ist` et `anwesen` de l'onglet Präsenz. */
             lnState={props.lnState != null ? props.lnState : null}
-            /* LE RADAR DE COUVERTURE RESTE « nicht gemessen », ET C'EST VOULU.
-               Une attente naît d'une prestation CONFIRMÉE (concept §7) ; le
-               plan, lui, ne dit que ce qui est prévu. Lire le plan comme une
-               confirmation fabriquerait des obligations que personne n'a
-               posées — c'est le palier 3 du concept, avec ses règles par
-               client, et il n'est pas livré. La lecture pure existe et est
-               mesurée ; sa source ne s'invente pas ici. */
-            schichten={null}
+            /* 01.10.2026 · L3b — LE RADAR DE COUVERTURE LIT LE PLAN LUI-MÊME
+               (palier 3 du concept, §7). Aucune prop `schichten` : l'écran
+               tire les Schichten de `data.weeks` par la même composition que
+               la file du cockpit (`modules/ln/postfachLage.js`). Une Schicht
+               seulement PLANIFIÉE reste « à confirmer » : seuls le constat de
+               la Durchführung ou la confirmation motivée du manager font une
+               attente — le plan ne fabrique aucune obligation. */
             drole={drole} akteur={akteur}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
             toast={toast}/>

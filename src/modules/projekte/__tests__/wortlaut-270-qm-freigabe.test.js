@@ -64,7 +64,15 @@ const { default: PhaseCSchirme } = await import("../../phasec/PhaseCSchirme.jsx"
 
 const LIRE = (p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8");
 const KEY = "05.01-11.01.99|0";
+// 01.10.2026 · Wortlaut 286, reponse 7 : « passe egalment pat lui ». Le
+// Qualitatsmanagement REJOINT les trois profils de la clause 270 point 4 au
+// lieu de les remplacer, parce que retirer un droit deja en ligne demanderait
+// une raison et que Wilfrid n en a donne aucune. Le nom de la constante reste
+// DREI pour les trois que la clause 270 avait nommes, et QM_FREIGABE porte
+// l ensemble d aujourd hui : un ENSEMBLE nomme et jamais un nombre, pour
+// qu un profil ajoute par megarde se voie encore.
 const DREI = ["master", "chefin", "teamleiter"];
+const QM_FREIGABE = [...DREI, "qm"];
 
 function wochen() {
   const b = emptyBlock();
@@ -88,11 +96,11 @@ afterEach(() => { setVerlaufAkteur(null); });
 
 // ============================================================
 describe("① la matrice : Teamleiter, Geschäftsführung, Administrator", () => {
-  it("le domaine existe, et ses trois profils sont ceux que Wilfrid a nommés", () => {
+  it("le domaine existe, et ses profils sont ceux que Wilfrid a nommés", () => {
     expect(Rq.SCHREIB_BEREICHE.qm_freigabe, "le domaine « qm_freigabe »").toBeTruthy();
-    expect([...Rq.SCHREIB_BEREICHE.qm_freigabe.standard].sort()).toEqual([...DREI].sort());
-    for (const r of DREI) expect(Rq.darfSchreiben("qm_freigabe", r, null), r).toBe(true);
-    for (const r of Rq.ALLE_PROFILE.filter((x) => !DREI.includes(x))) {
+    expect([...Rq.SCHREIB_BEREICHE.qm_freigabe.standard].sort()).toEqual([...QM_FREIGABE].sort());
+    for (const r of QM_FREIGABE) expect(Rq.darfSchreiben("qm_freigabe", r, null), r).toBe(true);
+    for (const r of Rq.ALLE_PROFILE.filter((x) => !QM_FREIGABE.includes(x))) {
       expect(Rq.darfSchreiben("qm_freigabe", r, null), `${r} ne libère pas`).toBe(false);
     }
   });
@@ -168,9 +176,14 @@ describe("③ la porte", () => {
     expect(log).toHaveLength(1);
     expect(log[0]).toMatchObject({ akteur: "Gerda Beispiel", ref: K.KONTROLLE_VORLAGE_ID });
     const glocken = await notificationsRepository.meldungenVomTyp(["qm_freigabe"]);
-    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:teamleiter"]);
-    expect(glocken[0].titel).toBe("QM-Freigabe erteilt");
-    expect(glocken[0].ziel).toEqual({ view: "postfach" });
+    // 01.10.2026 : la Geschaeftsfuehrung libere, donc elle ne se previent pas
+    // elle meme, et la cloche part chez les DEUX autres profils qui suivent les
+    // modeles, le Teamleiter et le Qualitatsmanagement, entre dans la liste par
+    // la clause 286 parce que la liberation est sa premiere Aufgabe. L ensemble
+    // est nomme et trie : un destinataire ajoute par megarde se verrait.
+    expect(glocken.map((n) => n.an).sort()).toEqual(["dispo:qm", "dispo:teamleiter"]);
+    for (const n of glocken) expect(n.titel).toBe("QM-Freigabe erteilt");
+    for (const n of glocken) expect(n.ziel).toEqual({ view: "postfach" });
   });
 
   it("le retrait exige son motif ; avec lui, la libération part et le Verlauf garde le motif", async () => {

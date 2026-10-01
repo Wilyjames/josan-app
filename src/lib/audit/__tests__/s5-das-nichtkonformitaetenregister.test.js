@@ -30,7 +30,7 @@ import { setVerlaufAkteur } from "../../verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { STATE_KEYS } from "../../backup.js";
-import { SCHREIB_BEREICHE } from "../../roles.js";
+import { SCHREIB_BEREICHE, ALLE_PROFILE } from "../../roles.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import {
   nichtkonformitaetenRepository as REG, NK_KEY, NK_HERKUNFT, NK_REFUS,
@@ -108,7 +108,19 @@ describe("UNITÉ · le statut se lit, il ne se pose pas", () => {
 
   it("le domaine existe dans la matrice, réglable par la Geschäftsführung", () => {
     expect(SCHREIB_BEREICHE.nichtkonformitaet).toBeTruthy();
-    expect(SCHREIB_BEREICHE.nichtkonformitaet.standard).toEqual(["master", "chefin", "teamleiter"]);
+    // 01.10.2026 · DECISIONS Q13 ET Q14, deleguees par Wilfrid. L objet du
+    // registre se partage en TROIS domaines, parce que trois actes n engagent
+    // pas la meme chose : SIGNALER est ouvert a tous les profils, parce que la
+    // lettre nomme le signalement d un collaborateur et la reclamation d un
+    // client parmi ses sept origines ; EVALUER ET MESURER est au
+    // Qualitaetsmanagement, sa matiere ; CLORE reste aux trois decideurs,
+    // parce que clore est une DECISION et qu il ne donne pas d ordre.
+    expect(SCHREIB_BEREICHE.nichtkonformitaet.standard)
+      .toEqual(["master", "chefin", "teamleiter", "qm"]);
+    expect(SCHREIB_BEREICHE.nichtkonformitaet_melden.standard, "signaler est a tous")
+      .toEqual(ALLE_PROFILE);
+    expect(SCHREIB_BEREICHE.nichtkonformitaet_abschluss.standard, "clore est une decision")
+      .toEqual(["master", "chefin", "teamleiter"]);
   });
 
   it("les dix gestes ont leur libellé au Verlauf (k1676)", () => {

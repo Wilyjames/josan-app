@@ -632,7 +632,7 @@ const _lohnRepositoryRoh = {
         // toujours « Lohnbüro », il reste vert et n'a pas été touché.
         // Preuve : agenten-nachspiel-lohn-konfig-akteur.test.js ①②③.
         await logEreignis({ domaene: "lohn", aktion: "lohn_konfig_geaendert",
-          akteur: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || "Lohnbüro", ref: LOHN_KONFIG_KEY,
+          akteur: akteurPerson(akteur) || akteurPerson(verlaufAkteur()) || "Lohnbüro", ref: LOHN_KONFIG_KEY,
           vorher: je(alt), nachher: je(neu), details: { regeln: geaendert } });
       } catch { /* la trace ne défait pas une écriture déjà vraie */ }
     }
@@ -692,7 +692,7 @@ const _lohnRepositoryRoh = {
     // ③ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
     try {
       await logEreignis({ domaene: "lohn", aktion: "vma_regel_geaendert",
-        akteur: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || "Lohnbüro",
+        akteur: akteurPerson(akteur) || akteurPerson(verlaufAkteur()) || "Lohnbüro",
         ref: { regel: "VMA", modus: neu.modus },
         vorher: vmaRegelText(alt), nachher: vmaRegelText(jetzt),
         details: { modus: neu.modus, satz: neu.satz, schwelle: neu.schwelle,

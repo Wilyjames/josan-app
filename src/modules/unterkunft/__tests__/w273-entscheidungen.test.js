@@ -19,10 +19,16 @@ beforeEach(() => { setDemo(true); Object.keys(MEM).forEach((k) => delete MEM[k])
 
 describe("273 ① · les seuils tranchés", () => {
   it("① 150 €, 2 jours, 400 €, 5 jours, et la marque dit qui a tranché", () => {
+    // 01.10.2026 — DÉCISION 47 : un CINQUIÈME paramètre a rejoint les quatre
+    // seuils tranchés, le facteur du repos d'un passager de covoiturage
+    // (défaut 2, donc le double du seuil du conducteur). Les quatre valeurs du
+    // Wortlaut 273 ne bougent pas d'un chiffre, et l'objet reste épinglé : un
+    // SIXIÈME paramètre arrivé sans décision rougira ici.
     expect(TANK_PRUEFUNG_STANDARD).toEqual({ tankAufmerksamkeitAbEuro: 150, tankAufmerksamkeitAbTagen: 2,
-      tankHochAbEuro: 400, ruheHinweisAbTagenInFolge: 5 });
+      tankHochAbEuro: 400, ruheHinweisAbTagenInFolge: 5, ruheMitfahrerFaktor: 2 });
     const m = tankParameterMarken(null);
-    expect(m.map((x) => x.marke)).toEqual(["bestaetigt", "bestaetigt", "bestaetigt", "bestaetigt"]);
+    expect(m.map((x) => x.marke))
+      .toEqual(["bestaetigt", "bestaetigt", "bestaetigt", "bestaetigt", "bestaetigt"]);
     expect(m[0].text).toContain("Wortlaut 273");
   });
 });

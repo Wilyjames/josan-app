@@ -207,7 +207,7 @@ describe("U1.5 — Meine Angaben : ses faits, jamais son rang", () => {
   });
 
   it("F6 · un dossier complet ne produit aucun trou", () => {
-    const propre = meineAngaben(planungsKontext({ stammdaten: SD }), ANNA, { heute: HEUTE });
+    const propre = meineAngaben(planungsKontext({ stammdaten: SD, qualis: [] }), ANNA, { heute: HEUTE });
     expect(propre.luecken).toEqual([]);
     expect(propre.unvollstaendig).toBe(0);
     // et il rend quand même ses faits : l'écran n'est pas vide quand tout va bien

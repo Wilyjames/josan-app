@@ -86,8 +86,11 @@ async function glocke(an) {
 describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre", () => {
   it("① la liste standard est EXACTEMENT celle de `ln`, plus teamleiter ; le libelle est celui du bouton, en cinq langues", () => {
     expect(SCHREIB_BEREICHE.ln_anforderung, "le domaine existe").toBeTruthy();
+    // 01.10.2026 : + « qm ». L invariant du cas ⑰ l exige, puisque le
+    // Qualitatsmanagement voit l ecran des LN par le §12 du concept : qui voit
+    // cet ecran peut reclamer a la porte, et aucun autre.
     expect([...SCHREIB_BEREICHE.ln_anforderung.standard].sort())
-      .toEqual([...SCHREIB_BEREICHE.ln.standard, "teamleiter"].sort());
+      .toEqual([...SCHREIB_BEREICHE.ln.standard, "teamleiter", "qm"].sort());
     expect(SCHREIB_BEREICHE.ln_anforderung.label, "le libelle que l ecran dit deja").toBe("LN anfordern");
     // Chaine existante, pas une neuve : le tableau des Schreibrechte la rend
     // par tt() (App.jsx), et les cinq dictionnaires la portent deja.
@@ -169,7 +172,11 @@ describe("lnAnfrageRepository.anfordern · qui reclame, qui est refuse", () => {
   });
 
   it("⑧ les autres profils que la decision ne nomme pas restent dehors", async () => {
-    const dehors = Object.keys(DISPO_ALLOW).filter((p) => !["master", "chefin", "lnb", "teamleiter"].includes(p));
+    const dehors = Object.keys(DISPO_ALLOW).filter((p) => !["master", "chefin", "lnb", "teamleiter", "qm"].includes(p));
+    // 01.10.2026 : le compte NE CHANGE PAS, et c est la mesure qui le dit.
+    // Quinze profils moins les cinq du domaine font dix dehors, comme quatorze
+    // moins quatre en faisaient dix. J avais ecrit onze par raisonnement ; le
+    // banc a corrige le raisonnement.
     expect(dehors.length, "dix profils Dispo hors du domaine").toBe(10);
     for (const p of dehors) {
       als(p);
@@ -315,7 +322,10 @@ describe("KETTE · les boutons du LN-Management jusqu a la porte", () => {
 
   it("⑰ chaque profil a qui la vue « ln » s ouvre peut reclamer a la porte — et aucun autre : l ecran ne promet plus ce que la porte refuse", () => {
     const mitVue = Object.keys(DISPO_ALLOW).filter((p) => DISPO_ALLOW[p].includes("ln")).sort();
-    expect(mitVue).toEqual(["chefin", "lnb", "master", "teamleiter"]);
+    // 01.10.2026 : + « qm ». L invariant est le point de ce cas, et il TIENT :
+    // la liste de ceux qui voient l ecran et celle de ceux qui reclament a la
+    // porte sont la MEME, et le quinzieme profil est entre dans les deux.
+    expect(mitVue).toEqual(["chefin", "lnb", "master", "qm", "teamleiter"]);
     expect(schreibRollen("ln_anforderung", null).sort()).toEqual(mitVue);
   });
 

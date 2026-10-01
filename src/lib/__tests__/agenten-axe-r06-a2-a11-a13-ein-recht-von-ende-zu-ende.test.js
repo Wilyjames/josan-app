@@ -183,7 +183,12 @@ describe("A11 · l argent : la matrice prouve que les portes d argent n obeissen
 
   it("l ecran des euros (loehne) et le bloc 04 de la Bilanz restent aux profils nommes", () => {
     const sehenLoehne = PROFILE.filter((p) => ansichtenVon(p).includes("loehne"));
-    expect(sehenLoehne.sort()).toEqual(["chefin", "lohn", "master"]);
+    // 01.10.2026, ORDRE DE WILFRID : le Qualitaetsmanagement LIT la paie
+    // pour pouvoir signaler ce qui manque (exemple 9 du concept : relever
+    // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
+    // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
+    // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
+    expect(sehenLoehne.sort()).toEqual(["chefin", "lohn", "master", "qm"]);
     const bloc04 = PROFILE.filter((p) => bilanzAbschnitte(p).includes("04"));
     expect(bloc04).not.toContain("einsatzleiter");   // le profil qui planifie ne lit pas les euros du 04
     expect(bloc04.sort()).toEqual(["chefin", "fuhrpark", "kraftstoff", "master", "statistiker"]);

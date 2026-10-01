@@ -6750,3 +6750,24 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    politique actuelle le permet sans ouvrir davantage ; si elle ne le permet
    pas, elle écrit la politique étroite comme fichier de migration, posée
    par la porte des mondes et jamais à la main.]
+
+« le seitenabdeckung doit etre a 100% verifie les ecran manquant et fait tt pour etre a 100% »
+
+[→ (310) LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG
+   COMPRIS. Mesuré le 01.10 à 16h : 600 fonctions au registre, 427 PASS,
+   42 FAIL, 131 « nicht gespielt », quote 71,2 %. Les 469 fonctions du
+   document des 191 pages en portent 427 vertes et 42 rouges (master 19,
+   kraftstoff 9, mitarbeiter 4, lohn 2, lnb 2, et un chacun pour
+   einsatzleiter, gf, teamleiter, verwaltung, material, statistiker). Les 131
+   autres sont les recettes des vingt-quatre écrans nés après l'Abbildung
+   (dokument-ansicht 26, zeiterfassung 13, akte 11, kontrolle-vorbereiten 9,
+   baustellen-checkliste 8, kunden 7, et dix-huit autres) : AUCUNE n'a jamais
+   été jouée à l'écran, et les fusions du jour en ajoutent (138 recettes,
+   vingt-cinq écrans). L'ordre : chaque écran manquant est vérifié, chaque
+   recette est jouée au navigateur sur le staging, chaque rouge est corrigé
+   à sa cause (recette, application ou précondition), jusqu'à ce que le
+   panneau rende 100 %. Un banc n'est pas un navigateur : seule une preuve
+   d'écran compte ici. Cela exige d'abord que la tête du jour soit en ligne
+   sur les deux mondes, puisque plusieurs de ces écrans n'existent que dans
+   elle ; donc les rouges de la suite et du balayage se ferment en premier,
+   puis la bascule, puis la campagne d'écran, un seul navigateur à la fois.]

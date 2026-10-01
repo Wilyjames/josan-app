@@ -334,7 +334,14 @@ describe("UNITÉ · Wortlaut 263 ⑤ — « Firma und Name des SAKRA in Blocksch
 
 describe("UNITÉ · Wortlaut 263 ⑥ — à qui le LN signé revient", () => {
   it("le Leistungsnachweis-Manager, ce sont les profils dont le MENU porte la vue « ln »", () => {
-    expect(R.profileMitAnsicht("ln")).toEqual(["master", "chefin", "teamleiter", "lnb"]);
+    // 01.10.2026 — LE QUINZIEME PROFIL EST ENTRE, ET LA REGLE L AVAIT PREVU.
+    // profileMitAnsicht porte sa propre promesse en commentaire : « le jour ou
+    // la Geschaeftsfuehrung ouvre la vue a un quinzieme profil, la cloche part
+    // aussi chez lui, sans qu une ligne change ». Le Qualitaetsmanagement a la
+    // vue « ln » en LECTURE par le §12 du concept, il entre donc ici. Ce banc
+    // mesure l ENSEMBLE attendu et non un nombre : un profil ajoute par
+    // megarde se verrait, et un profil retire aussi.
+    expect(R.profileMitAnsicht("ln")).toEqual(["master", "chefin", "teamleiter", "lnb", "qm"]);
     // La liste se LIT à la matrice : elle n'est recopiée nulle part.
     for (const drole of R.profileMitAnsicht("ln")) expect(R.ansichtenVon(drole)).toContain("ln");
     expect(R.profileMitAnsicht("gibtsnicht"), "une vue inconnue ne rend personne").toEqual([]);
@@ -346,7 +353,7 @@ describe("UNITÉ · Wortlaut 263 ⑥ — à qui le LN signé revient", () => {
     const m = T.managerMeldungen(dok, gabarit, drolen, {
       dateiId: "dokp-muster", von: "Berta Muster", unterzeichner: ["Berta Muster", KUNDE_NAME],
     });
-    expect(m.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb"]);
+    expect(m.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb", "dispo:qm"]);
     expect(m[0].ziel).toEqual({ view: "ln" });
     expect(m[0].dateiId).toBe("dokp-muster");
     expect(m[0].id).toBe("dokument-zurueck-lnw-263-master");
@@ -469,10 +476,10 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
     const b = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "auftraggeber", bild: STRICH, person: BERTA, kundenName: KUNDE_NAME, einsaetze });
     expect(b.vollstaendig).toBe(true);
-    expect(b.rueckmeldung.gemeldet).toBe(4);
-    expect(b.rueckmeldung.an).toEqual(["master", "chefin", "teamleiter", "lnb"]);
+    expect(b.rueckmeldung.gemeldet).toBe(5);
+    expect(b.rueckmeldung.an).toEqual(["master", "chefin", "teamleiter", "lnb", "qm"]);
     const lot = GLOCKE.lots[GLOCKE.lots.length - 1];
-    expect(lot.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb"]);
+    expect(lot.map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb", "dispo:qm"]);
     expect(lot[0].ziel).toEqual({ view: "ln" });
     expect(lot[0].dateiId).toBe(b.dokument.ausgabe.dateiId);
     expect(lot[0].text).toContain("Berta Muster");
@@ -496,7 +503,7 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
     await dokumentAblage.unterschreiben(dok.id, gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     const r = await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
     expect(r.refus).toBeUndefined();
-    expect([r.gemeldet, typeof r.dateiId]).toEqual([4, "string"]);
+    expect([r.gemeldet, typeof r.dateiId]).toEqual([5, "string"]);
     // L'id d'une cloche est déterministe : un second retour REMPLACE le premier.
     const premier = GLOCKE.lots[GLOCKE.lots.length - 1].map((x) => x.id);
     await dokumentAblage.anManagerZurueck(dok.id, gabarit, { von: "Berta Muster" });
