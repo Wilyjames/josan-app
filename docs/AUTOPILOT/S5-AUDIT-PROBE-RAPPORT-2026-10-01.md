@@ -70,7 +70,19 @@ tageZwischen(von, bis) → jours entiers, ou null
 
 Lint vert sur `src/lib/audit` et sur l'écran. Mémoire libre mesurée avant chaque lot (2 277, 1 749, 1 655, 1 550, 766 Mo au dernier) ; sous 900 Mo, les lots se sont arrêtés.
 
-Les deux registres `src/diagnose/gate-sweep.json` et `seiten-abdeckung.json` ne sont PAS régénérés ici : la suite complète les écrit, et `scripts/reprise/deploy-chain.sh` les commite. Point à vérifier dans la chaîne : que les dix portes de `nichtkonformitaetenRepository` soient VUES par le balayage, et pas seulement « pas rouges ».
+Les deux registres `src/diagnose/gate-sweep.json` et `seiten-abdeckung.json` ne sont PAS régénérés ici : la suite complète les écrit, et `scripts/reprise/deploy-chain.sh` les commite.
+
+## Les deux portes rouges du balayage, et ce qu'elles ont appris
+
+La fenêtre intégratrice a balayé les portes du registre après la fusion et en a trouvé deux rouges. Les deux étaient de vrais manques.
+
+**D1, le second appui.** Entre la relecture du registre et l'écriture, rien ne refusait : un second clic sur « erfassen » ouvrait une deuxième non-conformité pour le même fait. Le nombre de non-conformités ouvertes est un chiffre que la Deutsche Bahn lira ; deux dossiers pour un seul manquement le fausseraient dans le sens qui nous accuse. `erfassen` refuse maintenant par un code nommé, `schon_erfasst`, et le refus dit quel dossier existe déjà. « Le même fait » est étroit : même origine, même référence d'origine, même objet, même titre, et dossier pas encore clos. Une récidive après clôture s'ouvre, parce que c'est un fait neuf.
+
+**R1, le chemin de retour.** Une mesure corrective ajoutée ne pouvait plus être retirée. `massnahmeZurueckziehen` la retire avec son motif obligatoire et n'efface rien : la mesure reste au dossier avec sa date, son auteur, son responsable, son délai et sa correction déclarée, plus une marque de retrait. Une efficacité déjà vérifiée reste un fait daté. Une mesure retirée ne compte plus comme correction déclarée : le dossier retombe à l'étape d'avant et la clôture redevient impossible.
+
+**Et une garde invisible.** La porte neuve est d'abord revenue rouge sur MISSING REASON alors qu'elle exigeait bien un motif : la garde était écrite derrière un alias local (`txt`) au lieu de la fonction de la maison (`clean`). Elle fonctionnait, mais ni un relecteur ni le balayage ne pouvaient la voir. Une garde écrite derrière un alias privé est une garde que personne ne retrouve.
+
+Après correction : `gate-sweep.mjs` rend 572 portes, 3 495 verts, zéro rouge ; `--rot` n'imprime rien. Deux pièges mesurés en chemin : `gate-sweep.mjs --help` LANCE le balayage au lieu d'imprimer une aide, et il n'écrit pas `src/diagnose/gate-sweep.json` — le fichier sur disque peut dater d'une autre exécution.
 
 ## La preuve au navigateur
 
@@ -91,11 +103,14 @@ Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un ver
 
 - **R14** (plan d'audit, rapport d'audit signé, Managementbewertung) n'est PAS dans S5. Le concept DB le place en phase G (plan et premier audit daté) et en phase H (Managementbewertung compilée). Il n'a pas de titulaire ; la fenêtre intégratrice l'a confirmé à la fenêtre 5 qui écrit la déclaration.
 - **Les quatre sources que l'écran ne lit pas** (Zeitbefund, qualifications, Einweisungen, Verlauf) ne sont pas branchées : l'écran le DIT au lieu de les inventer. Les brancher demande une lecture par source, et c'est un travail à part.
+- **Les quatre yeux du concept Qualitätsmanager, section 11** : « celui qui a libéré un modèle n'accepte pas la correction d'un écart portant sur ce modèle » n'est PAS couvert. Ce que le registre tient est plus étroit : celui qui a déclaré une correction et vérifie ensuite lui-même son efficacité est signalé, dans le dossier et dans la cloche. Le cas du concept croise deux domaines et demande que l'écart sache à quel modèle il se rapporte, ce que son `ziel` ne dit pas aujourd'hui.
 - **`zeigerBeweisend`** (un Zeiger proposé n'est pas une preuve de couverture) n'existe pas encore sur la tête ; quand la fenêtre 3 l'aura livrée, la construction des sources l'emploiera au lieu de filtrer à la main.
 
 ## Décisions qui attendent Wilfrid
 
-1. **Qui a le droit de SAISIR une non-conformité ?** Le domaine `nichtkonformitaet` porte aujourd'hui les trois profils que Wilfrid a nommés pour le QM le 30.09 (Teamleiter, Geschäftsführung, Administrator), faute d'un ordre propre à R13. Mais le concept DB nomme aussi « le signalement d'un collaborateur » et « la réclamation d'un client » comme origines : cela plaide pour une saisie plus large que la clôture. La Geschäftsführung peut de toute façon ajouter un profil sans toucher au code.
+1. **Qui a le droit de SAISIR une non-conformité ?** Le domaine `nichtkonformitaet` porte aujourd'hui les trois profils que Wilfrid a nommés pour le QM le 30.09 (Teamleiter, Geschäftsführung, Administrator), faute d'un ordre propre à R13. Mais le concept DB nomme aussi « le signalement d'un collaborateur » et « la réclamation d'un client » comme origines : un registre dont la saisie serait réservée à trois profils de direction perdrait deux de ses sept sources par construction.
+
+   **La fenêtre 5 recommande, et son argument est le plus solide des deux** : un domaine de saisie large, `nichtkonformitaet_erfassen`, ouvert à tous les profils comme `akte` l'est déjà, et le domaine actuel, étroit, pour l'évaluation, l'acceptation de la correction, la vérification d'efficacité et la clôture. Le patron existe deux fois dans la matrice : `nachtrag` contre `nachtrag_entscheiden`, et `entscheidung_vorschlag` contre `entscheidung` — deux domaines pour un même objet quand les deux gestes n'engagent pas la même responsabilité. Saisir est un constat que n'importe quel témoin doit pouvoir déposer ; clôturer est un jugement. Une saisie large ne fait entrer aucun faux dossier dans le compte des manquements fermés, parce que la clôture refuse quatre fois et exige une efficacité vérifiée avec preuve. **Rien n'est inscrit dans la matrice sans le oui de Wilfrid.**
 2. **Le profil Qualitätsmanager.** Tant qu'il n'est pas dans `DISPO_ALLOW`, une cloche adressée à `dispo:qm` n'atterrit chez personne, sans message d'erreur. Les cloches du registre vont donc au Teamleiter et à la Geschäftsführung. Si le profil est créé, il entre dans `NK_MELDEN_AN` et dans le domaine.
 3. **L'ordre de la phase G** et **la date du Cockpit dans la déclaration du 13.10** : la mission les pose, et ils ne s'inventent pas ici.
 4. **Qui peut lancer un Nachweis-Paket ?** Aujourd'hui, quiconque voit l'écran de l'AKTE, parce que c'est une LECTURE et qu'aucune porte d'écriture n'est en jeu. Si la maison veut que ce geste soit réservé ou tracé, c'est une décision.

@@ -113,6 +113,20 @@ function weltAC23(zusatz = {}) {
     lnUnterschriftFehlt: [],
     lnRuecklaufZuPruefen: [],
     lnZuordnungAbweichung: [],
+    // 01.10.2026 — LES VINGT-DEUXIÈME ET VINGT-TROISIÈME SOURCES, arrivées le
+    // même matin par deux agents qui ne se voyaient pas (S1 et S2) et qui ont
+    // tous deux écrit « la vingt-deuxième ». La fusion les garde toutes les
+    // deux : ce sont deux questions distinctes, et c'est précisément pour cela
+    // qu'elles ne se doublent pas. S1 demande « cette obligation couvre-t-elle
+    // la période du besoin, à SA date ? » ; S2 demande « une pièce déjà au plan
+    // expire-t-elle avant une vacation prévue ? » La première ouvre un fait
+    // rouge, la seconde un fait orange qui prévient sans bloquer.
+    //
+    // Même raison que les six du Postfach pour les deux : un monde entièrement
+    // mesuré répond à TOUTES les sources, et une liste vide EST une réponse.
+    // L'oublier ici rendrait « nicht gemessen » et le banc du tri le dirait.
+    pflichtVorEinsatz: [],
+    nachweisLaeuftAb: [],
     akten: [],
     ...zusatz,
   };
@@ -136,12 +150,50 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // aucune règle, elle entre comme SOURCE de `ln_fehlt`. Le compte reste
   // exact et fermé ; ce qui change, c'est sa valeur, et chaque règle neuve
   // doit DIRE d'où elle vient, sinon ce banc rougit.
-  it("vingt et une règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(21);
+  // 01.10.2026 · S1 (Wortlaut 274) — VINGT-DEUX. Le registre des obligations
+  // ajoute UNE règle, `pflicht_vor_einsatz`, et pas six : ses six familles
+  // d'obligations produisent UN seul fait (« une obligation applicable n'est
+  // pas couverte avant une affectation »), et la famille voyage dans la ligne.
+  // La garde ne faiblit pas, elle se précise : le code neuf est nommé ici, sa
+  // provenance est exigée, et une seconde règle du registre arrivée par
+  // accident rougirait toujours.
+  // 01.10.2026 · S2 (Wortlaut 274) — VINGT-DEUX. La Vorschau d'une échéance
+  // ajoute UNE règle, et pas deux : l'état « validité inconnue » ne fonde pas
+  // une seconde règle, il change la PHRASE du même fait (`textJeStand`). Et
+  // elle ne double pas `ma_nicht_planbar` : celle-là ne juge que le jour même
+  // et ne rend qu'un compte, celle-ci nomme des vacations FUTURES.
+  it("vingt-trois règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(23);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(21);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(23);
+    expect(codes, "la règle de la Vorschau manque").toContain("nachweis_laeuft_ab");
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
+    // ------------------------------------------------------------
+    //  01.10.2026 · DEUX RÈGLES PORTENT « wortlaut-274 », ET C'EST JUSTE.
+    //
+    //  Les deux agents qui exécutaient les concepts version 1 le même matin ont
+    //  tous deux écrit, chacun de son côté, « une seule règle vient de là ».
+    //  À la fusion, l'assertion de l'un contredisait celle de l'autre. La
+    //  provenance `wortlaut-274` n'est pas le nom d'une règle : c'est la clause
+    //  qui dit que les versions 1 font foi, et tout ce qui les exécute la porte.
+    //
+    //  CE QUI NE DOIT PAS ARRIVER, et que ce cas garde vraiment : deux règles
+    //  pour UNE question. Ces deux-là en posent deux différentes, et leurs
+    //  sources le prouvent — l'une demande si une obligation couvre la période
+    //  du besoin à SA date, l'autre si une pièce déjà au plan expire avant une
+    //  vacation prévue. Une troisième `wortlaut-274` devra donc nommer SA
+    //  question ici, et dire pourquoi elle n'est ni l'une ni l'autre.
+    // ------------------------------------------------------------
+    const v274 = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-274");
+    expect(v274.map((r) => r.regel).sort())
+      .toEqual(["nachweis_laeuft_ab", "pflicht_vor_einsatz"]);
+    expect(regelVon("pflicht_vor_einsatz").quellen).toEqual(["pflichtVorEinsatz"]);
+    expect(regelVon("nachweis_laeuft_ab").quellen).toEqual(["nachweisLaeuftAb"]);
+    expect(regelVon("pflicht_vor_einsatz").schwere,
+      "l'obligation non couverte interdit, elle ne prévient pas").toBe("rot");
+    expect(regelVon("nachweis_laeuft_ab").schwere,
+      "la Vorschau prévient, elle ne bloque pas").toBe("orange");
     // Les cinq du Postfach, nommées une par une : une sixième arrivée par
     // accident ne passerait pas.
     const postfach = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-266");
@@ -212,9 +264,13 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
 
   it("aucune phrase ne porte un nombre ni un nom — sinon elle n'est plus une clé", () => {
     for (const r of ENTSCHEIDUNG_REGELN) {
-      expect(typeof r.text, `${r.regel}.text n'est pas une chaîne`).toBe("string");
-      expect(r.text, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
-      expect(r.text, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
+      // 01.10.2026 · S2 — les variantes d'état passent la MÊME épreuve : une
+      // phrase qui porterait « fünf Schichten » ne serait plus une clé.
+      for (const s of [r.text, ...Object.values(r.textJeStand || {}).map((v) => v.text)]) {
+        expect(typeof s, `${r.regel}.text n'est pas une chaîne`).toBe("string");
+        expect(s, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
+        expect(s, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
+      }
     }
   });
 
@@ -254,9 +310,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT ET UNE « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-TROIS « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(21);
+    expect(f.length).toBe(23);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);
@@ -521,10 +577,16 @@ describe("⑥ la file s'appuie sur ce qui existe, et n'écrit pas une seconde v�
     }
   });
 
-  it("les quinze phrases et leurs causes parlent les cinq langues", () => {
+  it("toutes les phrases et leurs causes parlent les cinq langues", () => {
     const zuPruefen = [NICHT_GEMESSEN,
       "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."];
-    for (const r of ENTSCHEIDUNG_REGELN) { zuPruefen.push(r.text, r.ursache); }
+    for (const r of ENTSCHEIDUNG_REGELN) {
+      zuPruefen.push(r.text, r.ursache);
+      // 01.10.2026 · S2 — LES PHRASES D'UN AUTRE ÉTAT COMPTENT AUSSI. Une
+      // variante déclarée et non traduite sortirait en allemand dans les cinq
+      // langues, et personne ne le verrait : la garde les prend toutes.
+      for (const v of Object.values(r.textJeStand || {})) zuPruefen.push(v.text, v.ursache);
+    }
     for (const l of ["fr", "en", "tr", "pl", "ro"]) {
       const ohne = zuPruefen.filter((s) => !auto[l][s]);
       expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);

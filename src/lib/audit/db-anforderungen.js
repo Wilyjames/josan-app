@@ -192,15 +192,26 @@ export const DB_ANFORDERUNGEN = Object.freeze([
     quellen: Object.freeze(["befunde", "entscheidungen"]),
   }),
   Object.freeze({
+    // 01.10.2026, après-midi : le registre R13 est sur la tête (S5 fusionnée).
+    // « teilweise » et non « vorhanden », pour une raison nommée : le registre
+    // porte les six étapes, mais le mot « unverzüglich » de la lettre est un
+    // DÉLAI, et aucun délai n'est encore surveillé. La substance est là, la
+    // promptitude reste organisationnelle (R17, phase H).
     code: "M6", art: "massnahme",
     anforderung: "Nichtkonformitäten, Verstöße und Abweichungen unverzüglich prüfen, Ursachen analysieren und Korrekturmaßnahmen einleiten.",
-    erklaert: DB_STAND.nicht_vorhanden, reformen: Object.freeze(["R13"]), phase: DB_PHASE.G,
+    erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R17"]), phase: DB_PHASE.H,
     quellen: Object.freeze(["nichtkonformitaeten", "kontrolle", "befunde"]),
   }),
   Object.freeze({
+    // 01.10.2026 : TENU, et c'est le point que la DB regarde le plus. Le
+    // statut d'un dossier est DÉRIVÉ de ce qu'il porte, donc aucun champ ne
+    // peut mentir sur son état ; une correction déclarée ne ferme rien ; la
+    // clôture se refuse quatre fois en disant pourquoi ; et une vérification
+    // peut conclure que la mesure n'a pas marché, auquel cas le dossier
+    // reste ouvert jusqu'à ce qu'une nouvelle mesure agisse.
     code: "M7", art: "massnahme",
     anforderung: "Die Wirksamkeit der eingeleiteten Maßnahmen prüfen und dokumentieren.",
-    erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R13"]), phase: DB_PHASE.G,
+    erklaert: DB_STAND.vorhanden, reformen: Object.freeze([]), phase: null,
     quellen: Object.freeze(["befunde", "nichtkonformitaeten"]),
   }),
   Object.freeze({
@@ -222,8 +233,11 @@ export const DB_ANFORDERUNGEN = Object.freeze([
     quellen: Object.freeze(["postfach_dossier", "datencenter", "dokumentation", "datev"]),
   }),
   Object.freeze({
-    // La couche de calcul du Nachweis-Paket existe depuis le 01.10 ; aucune
-    // bedienung ne l'atteint. « teilweise », donc, et la déclaration le dit.
+    // 01.10.2026, après-midi : la bedienung existe désormais, dans l'écran de
+    // l'AKTE (« Nachweis-Paket vorbereiten »), et le manifeste porte
+    // `vollstaendig: false` en dur avec sa lacune nommée. Reste « teilweise »
+    // pour une raison nommée : l'accès de lecture limité dans le temps pour un
+    // auditeur ou un donneur d'ordre est de la phase H.
     code: "M11", art: "massnahme",
     anforderung: "Auf Verlangen alle Informationen, Nachweise und Dokumentationen zu den Leistungen vorlegen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R16"]), phase: DB_PHASE.G,
@@ -254,15 +268,15 @@ export const DB_TRAEGER = Object.freeze({
   M3: "Organisation (Sicherung und Fristen) und Arbeitspaket R10",
   M4: "Arbeitspaket R11, Phase H",
   M5: "Arbeitspaket R12, Phase H",
-  M6: "Auftrag S5, in Arbeit seit dem 01.10.2026",
-  M7: "Auftrag S5, in Arbeit seit dem 01.10.2026",
+  M6: "Register vorhanden seit dem 01.10.2026; die Frist bleibt Arbeitspaket R17, Phase H",
+  M7: "Vorhanden seit dem 01.10.2026, keine Zusage offen",
   // Mesuré le 01.10 : personne. Le plan d'audit et la Managementbewertung
   // (R14) ne sont portés par aucune mission, et le titulaire proposé est un
   // profil qui n'existe pas encore.
   M8: null,
   M9: "Organisation (Zuständigkeitsmatrix in den Stammdaten)",
   M10: "Vorhanden, keine Zusage offen",
-  M11: "Auftrag S5, Bedienung des Nachweis-Pakets",
+  M11: "Bedienung vorhanden seit dem 01.10.2026; der Auditor-Lesezugang bleibt Arbeitspaket R16, Phase H",
   M12: "Arbeitspaket R17, Phase H",
 });
 

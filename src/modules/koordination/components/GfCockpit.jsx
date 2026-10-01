@@ -38,6 +38,9 @@ import { belegFehlt } from "../../kraftstoff/logic.js";
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
+// 01.10.2026 · S2 (Wortlaut 274) — la lecture pure de la Vorschau d'une
+// échéance. Ce cockpit l'APPELLE ; il ne juge aucune validité lui-même.
+import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
 // dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
@@ -144,7 +147,7 @@ export function KraftstoffModusPastille({ fuelModus, wochen = null }) {
 }
 
 // ---------- Agrégation entreprise (source unique : buildGeld) ----------
-function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter }) {
+function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, qualis = null }) {
   const fp = useFuhrpark();
   const vw = useVerwaltung();
   const mat = useMaterial();
@@ -203,6 +206,31 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     const belegeFehlen = anfragen.filter((a) => belegFehlt(a)).length;
     const npl = nichtPlanbar(mitarbeiter, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen,
       new Date(), (data && data.stammdaten) || null);
+    // ============================================================
+    //  01.10.2026 - S2 (Wortlaut 274) : LA VORSCHAU D UNE ECHEANCE.
+    //
+    //  `nichtPlanbar` ci-dessus ne juge QUE LE JOUR MEME et ne rend qu un
+    //  compte. Le concept concret §2 veut l AVENIR, et nomme : une piece qui
+    //  expire avant des vacations DEJA AU PLAN, avec ces vacations.
+    //
+    //  CE COCKPIT PEUT LE DIRE, ET C EST MESURE : il lit deja le plan
+    //  (`data.weeks`), l effectif et le reglage (`data.stammdaten`) et le
+    //  dossier personnel (`vw.maDokumente`, `vw.dokumentTypen`). Il ne lui
+    //  manque que les titres, qui vivent dans `state:qualis` et arrivent par
+    //  une prop de l hote.
+    //
+    //  TANT QUE CETTE PROP MANQUE, LA SOURCE RESTE ABSENTE. C est la regle de
+    //  cette fabrique de monde, ecrite en tete : « elle n ecrit une source QUE
+    //  si elle a vraiment ete lue ici ». La file ecrit alors « nicht gemessen »
+    //  — jamais « aucune piece n arrive a echeance ».
+    // ============================================================
+    const vorschau = ablaufVorschau({
+      weeks: (data && Array.isArray(data.weeks)) ? data.weeks : null,
+      sd: (data && data.stammdaten) || null,
+      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      qualis: Array.isArray(qualis) ? qualis : null,
+      jetzt: new Date(),
+    });
     const dokAb = laeuftAbListe(vw.maDokumente, vw.dokumentTypen, mitarbeiter);
     const lnListe = week ? lnManagementListe(week, lnState || {}) : [];
     const lnBil = mgmtBilanz(lnListe);
@@ -252,6 +280,11 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
       lnFehlt: lnFehltNamen,
       lnAbgelehnt2x: eskalierteLn(lnState || {}, LN_ESKALATION_SCHWELLE),
       problemSchichten: week ? problemSchichten(week) : undefined,
+      // S2 : les dossiers de la Vorschau, SEULEMENT si les titres ont ete lus
+      // (sinon la lecture est incomplete, et un fait incomplet n est pas un
+      // fait). `vorschauQuelle` rend `undefined` de lui-meme quand rien n a ete
+      // lu : les deux gardes disent la meme chose, et aucune ne ment.
+      nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined,
     });
 
     return {
@@ -266,7 +299,8 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter })
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
-      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben]);
+      vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
+      qualis]);
 }
 
 // ---------- Aufgabe zuweisen (compact) ----------
@@ -952,12 +986,24 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // alors la clé ABSENTE et la file écrit « nicht gemessen ». Un `null` par
   // défaut dirait la même chose, mais un `[]` ferait annoncer « aucun écart »
   // à qui n'a rien lu — le n°450 sur une règle qui parle d'argent.
-  lohnAbrechnungUngesehen = undefined }) {
+  lohnAbrechnungUngesehen = undefined,
+  // 01.10.2026 · S2 (Wortlaut 274) — LES TITRES, POUR LA VORSCHAU D'UNE
+  // ÉCHÉANCE. `state:qualis` est la seule source que ce cockpit n'a pas et dont
+  // la Vorschau a besoin : il tient déjà le plan, l'effectif, le réglage et le
+  // dossier personnel. L'hôte la passe en UNE ligne
+  // (`qualis={qualis}` sur `<GfCockpit …>` dans App.jsx, où elle est déjà en
+  // main depuis `state:qualis`).
+  //
+  // `null` PAR DÉFAUT, ET C'EST VOULU : la lecture est alors INCOMPLÈTE, la
+  // source de la file reste ABSENTE, et la file écrit « nicht gemessen ». Un
+  // `[]` par défaut ferait dire « aucun titre n'arrive à échéance » à qui n'a
+  // rien lu — le n°450 sur une règle qui parle de sécurité.
+  qualis = null }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : `berichte_lesen` garde la
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
   const ko = useKoordination({ drole: akteur, akteur });
-  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [] });
+  const zahlen = useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter: mitarbeiter || [], qualis });
   // ============================================================
   //  29.09.2026 · D4 — LES TÂCHES ENTRENT DANS LE MONDE ICI, ET PAS AVANT.
   //

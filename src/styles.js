@@ -9212,6 +9212,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
  background:${C.lineSoft};color:${C.body};font-size:var(--fs-xs);font-weight:600;
  max-width:100%;overflow-wrap:break-word}
 .ef-grund{margin:0;font-size:var(--fs-md);color:${C.body};overflow-wrap:break-word}
+/* 01.10.2026 - S2 (Wortlaut 274) : LES OBJETS TOUCHES, NOMMES UN PAR UN.
+   Une pastille par chantier ne suffit pas quand le fait touche des vacations
+   datees : le jour doit se lire A COTE du chantier et de la fonction. Une ligne
+   par vacation, qui se replie sous 430 px pour qu aucun texte ne sorte de
+   l ecran. Les couleurs viennent des jetons, aucune n est ecrite en dur. */
+.ef-betroffen{display:flex;flex-direction:column;gap:4px;background:${C.lineSoft};
+ border-radius:10px;padding:8px 10px}
+.ef-betroffen-t{display:flex;align-items:center;gap:8px;color:${C.slate};
+ font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+.ef-betroffen-z{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ font-size:var(--fs-sm);min-width:0}
 
 /* La grille des sept faits. Une colonne sur telephone, deux sur tablette,
    trois au bureau : la densite est CHOISIE, pas subie. */
@@ -9299,6 +9310,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
+/* 01.10.2026 - S2 : le bloc des vacations touchees a SON fond sombre. Sans
+   cette ligne il gardait le fond clair du theme jour sous un texte clair. */
+[data-theme=dark] .ef-betroffen{background:${C.shell3}}
+[data-theme=dark] .ef-betroffen-t{color:${C.slate2}}
+[data-theme=dark] .ef-betroffen-z{color:${C.sky}}
 [data-theme=dark] .ef-leer{background:${C.shell2};border-color:${C.shell3};color:${C.slate2}}
 [data-theme=dark] .ef-f,[data-theme=dark] .ef-btn,[data-theme=dark] .ef-box-f{
  background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}

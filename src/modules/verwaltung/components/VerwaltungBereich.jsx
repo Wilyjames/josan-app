@@ -32,7 +32,17 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js";
+// 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
+// d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
+// dictionnaire, `aktionLabel` compose la phrase et son compte.
+import { ablaufVorschau, dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from "../../../lib/vorschauAblauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+// 01.10.2026 · S1 (Wortlaut 274, concept « entreprise vivante » v1 §5) — LA
+// LECTURE DE COUVERTURE DES OBLIGATIONS. Elle entre ICI et nulle part ailleurs :
+// la mission interdit un écran neuf, et c'est le dossier du Mitarbeiter qui
+// porte déjà la complétude de ses papiers. Le CALCUL est pur et vit dans
+// `lib/pflichten/` ; ce composant ne fait que le montrer.
+import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
@@ -91,7 +101,32 @@ function StatusChip({ status, tage }) {
 // ============================================================
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
-function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false }) {
+function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
+  // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
+  // d'ouverture qui appartient à l'hôte. Voir la signature de
+  // `VerwaltungBereich` pour le détail.
+  weeks = null, qualis = null, onVorschauAktion = null }) {
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU SE CALCULE ICI, COMME LES
+  //  DEUX AUTRES RADARS DE CET ÉCRAN.
+  //
+  //  `nichtPlanbar` et `laeuftAbListe` se calculent déjà dans ce composant, à
+  //  partir de `vw` : la Vorschau suit la même route et appelle la MÊME lecture
+  //  pure que le cockpit de la GF (`lib/vorschauAblauf.js`). Ce n'est pas un
+  //  second calcul : c'est la même fonction, appelée là où les sources sont.
+  //
+  //  SANS LE PLAN, PAS DE SECTION. Une Vorschau sans `weeks` ne peut nommer
+  //  aucune vacation : la section n'apparaît pas du tout, plutôt que de
+  //  promettre un calcul qui n'a pas eu lieu (S38). Avec le plan et sans les
+  //  titres, elle paraît et DIT que la source des titres n'a pas été lue.
+  // ------------------------------------------------------------
+  const vorschau = useMemo(() => (Array.isArray(weeks)
+    ? ablaufVorschau({
+      weeks, sd: einstellungen, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
+    })
+    : null),
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, einstellungen]);
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
@@ -225,6 +260,110 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           </div>
         </section>
       </div>
+
+      {/* ============================================================
+          01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU : L ECHEANCE, ET CE
+          QU ELLE TOUCHE.
+
+          Les deux radars au-dessus disent QUE la piece expire. Le concept
+          concret §2 veut la CONSEQUENCE, au meme endroit : « Dans Verwaltung,
+          on voit l echeance. Avec Vorschau, Josan en montre immediatement la
+          consequence … Cinq vacations SA en KW 42 sont concernees. »
+
+          La section n existe QUE si l hote a mesure la prevision (`vorschau`
+          non nul) : sans le plan et sans les titres, cet ecran ne peut rien
+          dire des vacations, et une section vide promettrait un calcul qui n a
+          pas eu lieu (S38). Les trois actions ne paraissent que si l hote
+          offre leur geste, pour la meme raison.
+          ============================================================ */}
+      {vorschau ? (
+        <section className="sec" data-anker="vorschau.verwaltung">
+          <div className="sec-h"><span className="sec-n">📅</span>
+            <span className="sec-t">
+              {tt("Nachweise, die vor einer geplanten Schicht ablaufen")}
+              {Array.isArray(vorschau.dossiers) ? ` (${vorschau.dossiers.length})` : ""}
+            </span></div>
+          <div className="sec-b">
+            {!Array.isArray(vorschau.dossiers)
+              ? (
+                <div className="empty vw-leer" data-anker="vorschau.verwaltung.ungelesen">
+                  <span className="empty-ic">❓</span>
+                  {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
+                </div>
+              )
+              : !vorschau.dossiers.length
+                ? (
+                  <div className="empty vw-leer" data-anker="vorschau.verwaltung.leer">
+                    <span className="empty-ic">✅</span>{tt("Nichts läuft in diesem Horizont ab.")}
+                  </div>
+                )
+                : (
+                  <div className="kf-liste">
+                    {vorschau.dossiers.map((d) => (
+                      <div key={d.id} className={"kf-item "
+                        + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
+                        + (d.person.maId ? " klickbar" : "")}
+                        data-anker={`vorschau.verwaltung.dossier.${d.id}`}
+                        title={d.person.maId ? tt("Unterlagenkasten öffnen") : undefined}
+                        {...(d.person.maId ? klickbar(() => setMaId(d.person.maId)) : {})}>
+                        <div className="kf-item-h">
+                          {/* UNE SOURCE MUETTE N'A PAS DE NOM DE PIECE : son
+                              titre est son MOTIF, qui est une phrase du
+                              dictionnaire. « zu ergänzen » ne reste que pour un
+                              cas qu on n a pas prevu, et il se verrait. */}
+                          <b className="kf-item-t">📅 {d.stueck.name
+                            || tt(UNBEKANNT_GRUND_TEXT[d.stueck.grund] || "zu ergänzen")}</b>
+                          {/* LE STATUT VIT DANS SA PASTILLE, jamais dans la
+                              couleur d un bouton : une validite INCONNUE n est
+                              pas une echeance constatee. */}
+                          <span className={"kf-chip " + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")}>
+                            {tt(dossierText(d))}
+                          </span>
+                        </div>
+                        <div className="kf-item-z">
+                          <span>👤 {d.person.name}</span>
+                          <span>📅 {d.stueck.gueltigBis ? `${tt("bis")} ${tag(d.stueck.gueltigBis)}` : tt("zu ergänzen")}</span>
+                          <span>🗓 {d.anzahl} · {tt("Betroffene Schichten")}</span>
+                        </div>
+                        <div className="kf-item-g">
+                          {tt(erneuerungText(d))} · {tt("Verantwortlich: Verwaltung")}
+                        </div>
+                        <div className="kf-item-g">{tt(d.folge)}</div>
+                        {/* LES VACATIONS, NOMMEES : qui, quand, quel chantier,
+                            quelle fonction. Un compte sans ses noms est un
+                            compte muet. Cinq lignes, puis le reste COMPTE. */}
+                        <div className="kf-item-g" data-anker={`vorschau.verwaltung.schichten.${d.id}`}>
+                          {d.schichten.slice(0, VORSCHAU_SCHICHT_FENSTER).map((s) => (
+                            <span key={s.id} className="kf-chip grau">
+                              {tag(s.tag)} · {s.baustelle} · {s.funktion}
+                            </span>
+                          ))}
+                          {d.schichten.length > VORSCHAU_SCHICHT_FENSTER
+                            ? (
+                              <span className="kf-chip grau">
+                                {d.schichten.length - VORSCHAU_SCHICHT_FENSTER} {tt("weitere betroffen")}
+                              </span>
+                            )
+                            : null}
+                        </div>
+                        {typeof onVorschauAktion === "function" ? (
+                          <div className="aktionen-unten">
+                            {d.aktionen.map((a) => (
+                              <button key={a.code} type="button" className="btn-ghost"
+                                data-anker={`vorschau.verwaltung.aktion.${a.code}.${d.id}`}
+                                onClick={(ev) => { ev.stopPropagation(); onVorschauAktion(a, d); }}>
+                                {tt(aktionLabel(a))}
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+          </div>
+        </section>
+      ) : null}
 
       {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
            Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
@@ -681,6 +820,43 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen),
   [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  // ============================================================
+  //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
+  //
+  //  RIEN N'EST RECALCULÉ ICI. Le registre (`lib/pflichten/registre.js`) lit les
+  //  MÊMES règles que `funktionsLage` juste au-dessus — `istVoraussetzung`,
+  //  `dokumentRegel`, `dokumentPruefung` — et pose une AUTRE question : non pas
+  //  « puis-je le planifier maintenant », mais « qu'est-ce qu'il faut établir,
+  //  pour cette période, et qui le valide ». Les deux lignes se complètent sans
+  //  se contredire ; c'est pour cela qu'elles se touchent à l'écran.
+  //
+  //  UNE CLÉ ABSENTE EST MUETTE, ET LA LECTURE LE DIT. `state:qualis` et les
+  //  Unterweisungen ne sont PAS chargés dans cet écran : on ne les passe donc
+  //  pas, et la lecture ne les réclame pas (une famille sans source n'est pas
+  //  interrogée). Les passer à `null` aurait affiché une limite pour une
+  //  question que personne n'a posée.
+  // ============================================================
+  const pflichtQuellen = useMemo(() => ({
+    dokumentTypen: vw.dokumentTypen,
+    maDokumente: (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId),
+    funktionen: fn,
+    einstellungen,
+  }), [vw.dokumentTypen, vw.maDokumente, maId, fn, einstellungen]);
+  const pflichtObjekt = useMemo(() => ({ art: "person", id: maId, name: ma.name || maId }),
+    [maId, ma.name]);
+  /** LA RECHERCHE AUTORISÉE, par obligation. Elle rend `null` quand le magasin
+   *  des documents n'a pas répondu : la ligne dira « nicht bewertet », jamais
+   *  « fehlt » — une source inaccessible n'établit pas un manque (§5). */
+  const nachweiseFuer = useMemo(() => (p) => {
+    if (!Array.isArray(vw.maDokumente)) return null;
+    if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return [];
+    return vw.maDokumente
+      .filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt
+        && d.typId === p.nachweisVerlangt.typId)
+      .map((d) => ({ id: d.id, typId: d.typId,
+        gueltigVon: d.ausgestelltAm || null, gueltigBis: d.ablaufAm || null,
+        pruefung: dokumentPruefung(d) }));
+  }, [vw.maDokumente, maId]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
@@ -858,6 +1034,37 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
             </div>))}
         </div>
       )}
+
+      {/* ============================================================
+          01.10.2026 · S1 — LA LECTURE « DECKUNG » (Wortlaut 274, §5).
+
+          Elle répond à la question que la Funktions-Lage ne pose pas : pour
+          cette personne et cette période, que faut-il établir, avant quand, et
+          qui peut le valider. Les trois états s'y voient, et une source non
+          lue y produit une limite lisible, jamais un faux zéro (§15 critère 6).
+
+          LE GESTE A UN EFFET MESURABLE (S38) : il ouvre le formulaire de dépôt
+          sur LE type que la ligne nomme. Ce n'est pas le défaut S21 — là, le
+          formulaire s'ouvrait sur le premier type du catalogue sans que
+          personne l'ait choisi ; ici le type vient de la ligne que l'opérateur
+          a sous les yeux et sur laquelle il a cliqué.
+          ============================================================ */}
+      {/* L'ANCRE DE LA PORTE EST POSÉE PAR L'HÔTE, pas par la lecture : le juge
+          du registre interdit qu'une même ancre serve d'ancre d'écran ET
+          d'ancre de porte, et il a raison — sinon une recette ne saurait plus
+          si elle a ouvert l'écran ou si elle l'a lu. */}
+      <div data-anker="pflichten.wirt">
+      <PflichtenDeckung
+        objekt={pflichtObjekt}
+        taetigkeit={fn}
+        quellen={pflichtQuellen}
+        nachweiseFuer={nachweiseFuer}
+        onNachweisAnlegen={(p) => setForm({
+          typId: (p && p.nachweisVerlangt && p.nachweisVerlangt.typId) || "",
+          ausgestelltAm: "", ablaufAm: "", notiz: "",
+        })}
+      />
+      </div>
 
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
         {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.
@@ -2399,7 +2606,30 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "" }) {
+/** 01.10.2026 · S2 — la fenetre des vacations nommees sur une carte de radar.
+ *  Cinq tiennent sur la largeur d un telephone ; au-dela on COMPTE, on ne cache
+ *  pas (meme regle que la fenetre des bloques de l assistant). */
+const VORSCHAU_SCHICHT_FENSTER = 5;
+
+export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "",
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LES DEUX SOURCES QUE CET ECRAN N A PAS.
+  //
+  //  Il porte DEJA les pieces (`useVerwaltung` : `maDokumente`,
+  //  `dokumentTypen`) et le reglage (`einstellungen`), et il calcule DEJA ses
+  //  deux radars lui-meme (`nichtPlanbar`, `laeuftAbListe`). Ce qu il n a pas,
+  //  c est le PLAN (`state:weeks`) et les TITRES (`state:qualis`), qui vivent
+  //  dans l hote. Il les recoit donc, et il appelle la MEME lecture pure que le
+  //  cockpit de la GF : une fonction, deux appelants, jamais deux verites.
+  //
+  //  `weeks` absent = la section n apparait pas, parce que sans plan aucune
+  //  vacation ne peut etre nommee et qu une section vide promettrait un calcul
+  //  qui n a pas eu lieu (S38). `qualis` absent = la Vorschau le DIT.
+  //  `onVorschauAktion(aktion, dossier)` = le geste d ouverture d ecran, qui
+  //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, pour
+  //  la meme raison.
+  // ------------------------------------------------------------
+  weeks = null, qualis = null, onVorschauAktion = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
@@ -2451,6 +2681,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     // ici ; c'est le menu qui décide qui atteint la Personalakte.
     case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
+      weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
   }
 }

@@ -89,10 +89,21 @@ describe("G1 ② l'état déclaré est un plafond", () => {
     expect(b.stand, "la conservation ne devient pas revisionssicher").toBe(DB_STAND.nicht_vorhanden);
   });
 
-  it("M6 et M8, déclarés non tenus, ne montent pas non plus", () => {
-    for (const code of ["M6", "M8"]) {
+  it("M8 et M12, déclarés non tenus, ne montent pas non plus", () => {
+    for (const code of ["M8", "M12"]) {
       expect(dbBefund(code, alleQuellenVon(code)).stand, code).toBe(DB_STAND.nicht_vorhanden);
     }
+  });
+
+  it("01.10 après-midi : M6, M7 et M11 ont monté parce que S5 est sur la tête", () => {
+    // Le registre des non-conformités et la bedienung du Nachweis-Paket sont
+    // fusionnés. M7 est tenu (la clôture refuse tant que l'efficacité n'est pas
+    // vérifiée) ; M6 et M11 restent partiels pour une raison NOMMÉE, le délai
+    // « unverzüglich » d'un côté, l'accès de lecture d'un auditeur de l'autre.
+    expect(dbBefund("M7", alleQuellenVon("M7")).stand).toBe(DB_STAND.vorhanden);
+    expect(dbBefund("M6", alleQuellenVon("M6")).stand).toBe(DB_STAND.teilweise);
+    expect(dbBefund("M11", alleQuellenVon("M11")).stand).toBe(DB_STAND.teilweise);
+    expect(DB_TRAEGER.M7, "plus aucune zusage ouverte").toMatch(/keine Zusage offen/);
   });
 
   it("témoin positif : un point déclaré entier et entièrement lu reste entier", () => {
@@ -164,10 +175,18 @@ describe("G1 ⑤ un point que personne ne porte n'a pas de terme", () => {
   });
 
   it("témoin positif : un point porté garde sa phase et son titulaire", () => {
-    const b = dbBefund("M6", alleQuellenVon("M6"));
-    expect(b.traeger).toMatch(/S5/);
-    expect(b.phase).toBe("G");
+    const b = dbBefund("M12", alleQuellenVon("M12"));
+    expect(b.traeger).toMatch(/R17/);
+    expect(b.phase).toBe("H");
     expect(b.hinweis).toBeUndefined();
+  });
+
+  it("et un point tenu sans zusage n'a plus de phase, sans être pour autant sans titulaire", () => {
+    const b = dbBefund("M7", alleQuellenVon("M7"));
+    expect(b.phase, "rien à promettre").toBe(null);
+    expect(b.traeger, "mais quelqu'un le porte, donc aucun avertissement").toBeTruthy();
+    expect(b.hinweis).toBeUndefined();
+    expect(dbOhneTraeger(), "seul M8 n'a personne").toEqual(["M8"]);
   });
 
   it("les phases G et H ne sont pas vides, sinon la garde prouverait trop", () => {
@@ -210,7 +229,9 @@ describe("G1 ⑦ le compte et la portée", () => {
     const z = dbZaehler(alles);
     expect(z.nicht_bewertet).toBe(0);
     expect(z.vorhanden + z.teilweise + z.nicht_vorhanden).toBe(17);
-    expect(z.nicht_vorhanden, "M3, M6, M8 et M12 restent ouverts").toBe(4);
+    // 01.10.2026, après-midi : M6 a monté quand S5 est entrée sur la tête.
+    expect(z.nicht_vorhanden, "M3, M8 et M12 restent ouverts").toBe(3);
+    expect(z.vorhanden, "M1, M7 et M10").toBe(3);
   });
 
   it("la matrice dit ce qu'elle ne prouve pas", () => {

@@ -167,6 +167,19 @@ export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   chefin: "berichte", master: "berichte", teamleiter: "koord",
 });
 
+/** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
+ *  « Dans Verwaltung, on voit l'échéance … Dans le Wochenplan, ces mêmes
+ *  vacations portent le même dossier de décision » (concept concret v1, §2).
+ *  La Verwaltung, la GF et l'administrateur l'ouvrent là où vivent les pièces
+ *  (`dokumente`) ; le Teamleiter et l'Einsatzleiter là où vivent les vacations
+ *  (`plan`) — les deux seules vues que `DISPO_ALLOW` leur donne pour ce fait.
+ *  L'identifiant du fait, lui, ne bouge pas : c'est UN dossier, pas trois
+ *  tâches. */
+export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
+  master: "dokumente", chefin: "dokumente", verwaltung: "dokumente",
+  teamleiter: "plan", einsatzleiter: "plan",
+});
+
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
   // ——— les huit sortes reprises d'`eskalationen` ———
   {
@@ -402,6 +415,98 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     text: "Abweichende Baustelle oder Fassung — Zuordnung prüfen",
     ursache: "Das Blatt nennt eine andere Baustelle als die Ablage, oder eine Annahme ist nach einer Umordnung erneut zu prüfen.",
   },
+
+  // ——— 01.10.2026 · S1 — LE REGISTRE DES OBLIGATIONS ———
+  //
+  //  Concept « Josan, une entreprise vivante », VERSION 1 (Wortlaut 274), §5 et
+  //  §9 : « Chaque tâche possède un responsable, une échéance lorsqu'elle est
+  //  connue, une action directe et une condition de clôture vérifiable. »
+  //
+  //  UNE SEULE RÈGLE, ET PAS SIX. Le registre connaît six familles
+  //  d'obligations ; une règle par famille ferait six vérités pour un seul fait
+  //  — « une obligation applicable manque ou n'est plus valable AVANT une
+  //  affectation ». La famille, l'objet et la preuve attendue voyagent dans la
+  //  LIGNE (`titel`, `person`, `baustelle`, `frist`), exactement comme
+  //  `ln_fehlt` porte deux formes de source sous une seule règle.
+  //
+  //  ELLE NE DOUBLE NI `ma_nicht_planbar` NI `ln_fehlt`. Les deux répondent à
+  //  « puis-je le planifier MAINTENANT » et « cette prestation constatée a-t-elle
+  //  son justificatif ». Celle-ci répond à une troisième question, que le §8
+  //  pose et qu'aucune règle ne posait : « cette obligation couvre-t-elle la
+  //  période du besoin, à SA date ? » Une pièce valable aujourd'hui et périmée
+  //  le jour de la vacation n'ouvrait aucune entrée avant celle-ci.
+  //
+  //  SA SOURCE EST `pflichtVorEinsatz` (`lib/pflichten/deckung.js`,
+  //  `pflichtenQuellen`). Elle rend `null` tant que la couverture n'a pas été
+  //  mesurée : la file écrit alors « nicht gemessen », et jamais zéro.
+  //
+  //  AUCUNE ANCRE FABRIQUÉE : `ENTSCHEIDUNG_ANKER` ne prend que des ancres que
+  //  le registre de campagne porte déjà. Celle-ci retombe donc sur la vue
+  //  « dokumente », réelle et ouvrable par `goto()`.
+  {
+    regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
+    quellen: ["pflichtVorEinsatz"],
+    schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
+    ziel: "dokumente", besitzer: "verwaltung",
+    text: "Pflicht nicht gedeckt vor dem Einsatz",
+    ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
+  },
+  // ——— 01.10.2026 · WORTLAUT 274 (mission S2) : LA VORSCHAU D'UNE ÉCHÉANCE ———
+  //
+  //  Le concept concret, version 1, §2 : « Une pièce obligatoire expire le 11
+  //  octobre. La personne est déjà prévue comme SA sur cinq vacations entre le
+  //  12 et le 16 octobre … Cinq vacations SA en KW 42 sont concernées. Le
+  //  renouvellement n'est pas documenté. Responsable : Verwaltung. »
+  //
+  //  POURQUOI CE N'EST PAS `ma_nicht_planbar` UNE SECONDE FOIS. Cette règle-là
+  //  lit `maNichtPlanbar`, qui ne regarde QUE LE JOUR MÊME et ne rend qu'un
+  //  compte : « Mitarbeiter nicht planbar » aujourd'hui. Celle-ci parle de
+  //  L'AVENIR — une pièce qui ne couvre pas des affectations DÉJÀ AU PLAN — et
+  //  elle NOMME les vacations (chantier, jour, fonction). Deux faits
+  //  différents, deux identifiants, aucune duplication : l'un se résout en
+  //  déplaçant quelqu'un ce soir, l'autre en renouvelant un papier avant le 12.
+  //
+  //  ELLE EST `orange`, ET C'EST UNE DÉCISION. Le concept le dit en toutes
+  //  lettres : la Vorschau PRÉVIENT, elle ne bloque pas, elle ne réaffecte
+  //  personne. Un `rot` la ferait lire comme l'interdit d'aujourd'hui, qui lui
+  //  est `rot` à bon droit. Même raisonnement que `lohn_abrechnung_ungesehen`
+  //  (« ce regard ne bloque pas la paie, il la rend visible »).
+  //
+  //  L'IMPACT EST `sicherheit`, COMME SON AÎNÉE. La pièce conditionne le droit
+  //  d'être sur la voie ; `ma_nicht_planbar` porte déjà ce mot pour la même
+  //  famille de faits. En choisir un autre ferait trier deux fois le même
+  //  danger.
+  //
+  //  DEUX ÉCRANS, UN SEUL FAIT (`zielJeProfil`). « Dans Verwaltung, on voit
+  //  l'échéance … Dans le Wochenplan, ces mêmes vacations portent le même
+  //  dossier de décision. Le Teamleiter et la Geschäftsführung voient sa
+  //  progression, sans recevoir trois tâches différentes. » La Verwaltung et la
+  //  GF l'ouvrent sur `dokumente`, le Teamleiter et l'Einsatzleiter sur
+  //  `plan` — et `zielFuer` ne change que la VUE, jamais l'identifiant. Sans
+  //  cette table, l'entrée aurait disparu de la file de l'Einsatzleiter sans un
+  //  mot (`DISPO_ALLOW` ne lui donne pas `dokumente`), alors que le concept le
+  //  nomme explicitement dans la conséquence.
+  //
+  //  TROIS ÉTATS, JAMAIS DEUX (`textJeStand`). Une pièce dont la validité est
+  //  INCONNUE n'est pas échue : écrire « läuft ab » au-dessus d'un inconnu
+  //  serait un inconnu montré comme un fait (n°450). La phrase du fait change
+  //  donc avec l'état que la source rapporte (`stand`), et l'identifiant ne
+  //  bouge pas. C'est la même mécanique que le suffixe « nicht gemessen »
+  //  pratique déjà sur toutes les règles — déclarée, et non improvisée.
+  {
+    regel: "nachweis_laeuft_ab", herkunft: "wortlaut-274",
+    quellen: ["nachweisLaeuftAb"],
+    schwere: "orange", ic: "📅", impakt: "sicherheit", schicht: "beleg",
+    ziel: "dokumente", zielJeProfil: VORSCHAU_ZIEL_JE_PROFIL, besitzer: "verwaltung",
+    text: "Nachweis läuft vor einer geplanten Schicht ab",
+    ursache: "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.",
+    textJeStand: {
+      unbekannt: {
+        text: "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen",
+        ursache: "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.",
+      },
+    },
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on
@@ -466,6 +571,10 @@ function objektLesen(x) {
     return n ? {
       name: n, sid: "", id: "", baustelle: "", tag: "", beginn: "",
       autor: "", zeit: "", frist: "", person: "", grund: "",
+      // 01.10.2026 · S2 — LA MÊME FORME COMPLÈTE, ici aussi. `stand` vide =
+      // la source ne dit rien de l'état ; `betroffen: null` = elle ne nomme
+      // aucun objet touché, ce qui n'est PAS « elle n'en touche aucun ».
+      stand: "", betroffen: null,
     } : null;
   }
   if (typeof x !== "object") return null;
@@ -485,6 +594,26 @@ function objektLesen(x) {
     frist: text(x.frist),
     person: text(x.person),
     grund: text(x.grund),
+    // ------------------------------------------------------------
+    //  01.10.2026 · S2 (Wortlaut 274) — DEUX CHAMPS DE PLUS, ET POURQUOI.
+    //
+    //  `betroffen` : LES OBJETS PRÉCIS QUE LE FAIT TOUCHE. La mission de la
+    //  Vorschau le dit sans détour : « une Schicht touchée par une pièce échue
+    //  se nomme (qui, quand, quel chantier) ; "3 vacations concernées" sans
+    //  pouvoir les nommer serait un compte muet ». `anzahl` sait compter,
+    //  `objekte` ne porte qu'UN nom par entrée : il manquait l'endroit où les
+    //  objets se nomment. Il vaut `null` quand la source n'en nomme aucun —
+    //  jamais `[]`, qui dirait « ce fait ne touche rien ».
+    //
+    //  `stand` : L'ÉTAT QUE LA SOURCE RAPPORTE, quand elle en rapporte un. Il
+    //  sert aux règles qui déclarent une phrase par état (`textJeStand`) : une
+    //  validité INCONNUE ne s'annonce pas comme une échéance constatée.
+    //
+    //  Les deux sont INERTES pour les vingt et une règles d'avant : une source
+    //  qui ne les écrit pas produit exactement l'entrée d'hier.
+    // ------------------------------------------------------------
+    stand: text(x.stand),
+    betroffen: Array.isArray(x.betroffen) ? x.betroffen.filter((b) => b != null) : null,
   };
 }
 
@@ -575,6 +704,11 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
   const baustelle = objekt
     ? (objekt.baustelle || (!sid && !objekt.id ? objekt.name : ""))
     : "";
+  // 01.10.2026 · S2 — LA PHRASE SUIT L'ÉTAT, QUAND LA RÈGLE EN A DÉCLARÉ UNE.
+  // Une règle sans `textJeStand` (les vingt et une d'avant) n'est pas touchée :
+  // `variante` vaut `null` et les deux phrases restent celles de la règle.
+  const variante = (r.textJeStand && objekt && objekt.stand
+    && r.textJeStand[objekt.stand]) || null;
   return {
     id: entscheidungId(r.regel, schluessel),
     regel: r.regel,
@@ -589,10 +723,12 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     // langues. La phrase reste nue et traduisible ; `anzahl` et `objekte` la
     // complètent à l'écran. Le suffixe « nicht gemessen » passe par le
     // séparateur « — » que `tt()` sait déjà couper.
-    text: nichtGemessen ? `${r.text} — ${NICHT_GEMESSEN}` : r.text,
+    text: nichtGemessen
+      ? `${r.text} — ${NICHT_GEMESSEN}`
+      : (variante ? variante.text : r.text),
     ursache: nichtGemessen
       ? "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."
-      : r.ursache,
+      : (variante ? variante.ursache : r.ursache),
     besitzer: r.besitzer,
     baustelle: baustelle || null,
     sid: sid || null,
@@ -616,6 +752,11 @@ function eintrag(regel, { schluessel, o, n, nichtGemessen }) {
     objekte: objekt ? [objekt.name].filter(Boolean) : [],
     person: (objekt && objekt.person) || null,
     grund: (objekt && objekt.grund) || null,
+    // 01.10.2026 · S2 — L'ÉTAT ET LES OBJETS TOUCHÉS. `null` quand la source
+    // ne les nomme pas : un compte sans ses noms est un compte muet, et une
+    // liste vide dirait « rien n'est touché ».
+    stand: (objekt && objekt.stand) || null,
+    betroffen: (objekt && objekt.betroffen) || null,
     nichtGemessen: !!nichtGemessen,
   };
 }
