@@ -1714,6 +1714,19 @@ const _ablageRoh = {
   },
 };
 
+// 01.10.2026 · clause 301 — LA GARDE DÉCLARÉE LÀ OÙ LE BALAYAGE LA LIT. La même
+// garde que `const wache` plus haut, recopiée À LA LETTRE (domaine et domaines
+// particuliers en littéraux, les cinq portes sans domaine nommées) : le
+// balayage ne lit qu'un `torWache("…")` littéral posé dans l'appel. Les quinze
+// gardes internes RESTENT, en doublon assumé ; le banc
+// `dokument.ablage-wache-doublon` compare les deux, porte par porte et profil
+// par profil, et rougit dès qu'elles divergent. `verweigert` garde la FORME du
+// refus de ce magasin : un objet rendu, jamais une exception.
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
   nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
+  wache: torWache("dateien", {
+    ohneWache: ["unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    je: { versenden: "dokument-senden", geteilt: "dokument-senden" },
+  }),
+  verweigert: (grund) => ({ refus: refus("keine_berechtigung", { grund }) }),
 });
