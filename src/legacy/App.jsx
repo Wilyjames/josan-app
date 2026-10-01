@@ -4814,7 +4814,7 @@ function Dispo(props){
           </div>
           {abwVolet==="uebersicht"&&<AbwesenheitenView antraege={props.antraege} verf={props.verf} data={data}
             setAntraege={props.setAntraege} toast={props.toast}
-            drole={drole} akteur={DROLE_LABEL[drole]||"Einsatzleitung"}/>}
+            drole={drole} akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzleitung"}/>}
           {/* I1 · update 16 (Wortlaut 222) : « l'écart en minutes ET EN
               EUROS ». `saetzeCent` porte le Grundlohn de chaque homme, en
               centimes ; sans lui l'écran écrivait « unbekannt » pour l'argent
@@ -4872,7 +4872,7 @@ function Dispo(props){
             Klassisch devient sa vue de LECTURE (décision 15).
             ============================================================ */}
         {view==="ln"&&<LnManagementView {...props} week={week} wi={wi} drole={drole} lnZiel={lnZiel}
-          akteur={DROLE_LABEL[drole]||"LN-Management"}
+          akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management"}
           dossier={<LnDossierMontage {...props} drole={drole}
             onKlassischOeffnen={(d)=>{const t=(d&&d.tage&&d.tage.find(x=>x&&x.key))||null;
               if(t)setLnZiel({key:t.key,weekTag:(d&&d.weekTag)||null,unteransicht:"klassisch",t:Date.now()});}}/>}
@@ -4935,12 +4935,12 @@ function Dispo(props){
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}}
-          weeks={data.weeks} toast={props.toast} akteur={DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
+          weeks={data.weeks} toast={props.toast} akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
           kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
           baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
-          akteur={DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
+          akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
           schreibRechte={data.stammdaten.schreibrechte||null}/>}
         {/* P5 : profil Verwaltung — cinq menus détaillés (un seul composant routé
             par `view` : Dokumente/planbar, Schulungen, Urlaub, Kosten, medizinisch DSGVO). */}
@@ -4960,7 +4960,7 @@ function Dispo(props){
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
-            akteur={DROLE_LABEL[drole]||"Verwaltung"}
+            akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             weeks={data.weeks} qualis={props.qualis&&props.qualis.length?props.qualis:null}
             onVorschauAktion={(a)=>go(a.ziel)}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
