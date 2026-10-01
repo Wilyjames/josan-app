@@ -9638,6 +9638,16 @@ export default {
     "Horizont": "Horizon",
     "Verantwortlich: Verwaltung": "Responsable : Verwaltung",
     "Erneuerung": "Renouvellement",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "affecté ailleurs",
+    "Verfügbarkeit nicht erklärt": "disponibilité non déclarée",
+    "Verfügbarkeit nicht gelesen": "disponibilité non lue",
+    "weitere betroffen": "autres concernés",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "justificatif manquant, expiré ou non contrôlé",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Le lien entre cette formation et cette fonction n'est pas enregistré.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Ces personnes ne sont pas comptées : leur disponibilité n'est pas déclarée ou n'a pas été lue.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "This file's source has disappeared (archive of a deleted box): it is NOT reconnected through its position.",
@@ -19259,6 +19269,16 @@ export default {
     "Horizont": "Horizon",
     "Verantwortlich: Verwaltung": "Responsible: administration",
     "Erneuerung": "Renewal",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "assigned elsewhere",
+    "Verfügbarkeit nicht erklärt": "availability not declared",
+    "Verfügbarkeit nicht gelesen": "availability not read",
+    "weitere betroffen": "others affected",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "certificate missing, expired or unchecked",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "The link between this training and this function is not recorded.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "These people are not counted: their availability is not declared or was not read.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Bu dosyanın kaynağı kayboldu (silinmiş bir kutunun arşivi): konumu üzerinden yeniden bağlanmaz.",
@@ -28880,6 +28900,16 @@ export default {
     "Horizont": "Ufuk",
     "Verantwortlich: Verwaltung": "Sorumlu: idare",
     "Erneuerung": "Yenileme",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "başka yere planlandı",
+    "Verfügbarkeit nicht erklärt": "uygunluk bildirilmedi",
+    "Verfügbarkeit nicht gelesen": "uygunluk okunmadı",
+    "weitere betroffen": "diğer etkilenenler",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "belge eksik, süresi dolmuş veya kontrol edilmemiş",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Bu eğitimin bu işlevle bağlantısı kayıtlı değil.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Bu kişiler sayılmadı: uygunlukları bildirilmemiş veya okunmamış.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Źródło tego pliku zniknęło (archiwum usuniętej skrzynki): NIE jest ponownie łączony przez swoją pozycję.",
@@ -38508,6 +38538,16 @@ export default {
     "Horizont": "Horyzont",
     "Verantwortlich: Verwaltung": "Odpowiedzialny: administracja",
     "Erneuerung": "Odnowienie",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "przydzielony w innym miejscu",
+    "Verfügbarkeit nicht erklärt": "dostępność niezgłoszona",
+    "Verfügbarkeit nicht gelesen": "dostępność nieodczytana",
+    "weitere betroffen": "innych objętych",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "dokument brakujący, przedawniony lub niesprawdzony",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Powiązanie tego szkolenia z tą funkcją nie jest zapisane.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Te osoby nie są liczone: ich dostępność nie jest zgłoszona lub nie została odczytana.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Sursa acestui fișier a dispărut (arhiva unei casete șterse): NU este reconectat prin poziția sa.",
@@ -48129,5 +48169,15 @@ export default {
     "Horizont": "Orizont",
     "Verantwortlich: Verwaltung": "Responsabil: administrație",
     "Erneuerung": "Reînnoire",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "alocat în altă parte",
+    "Verfügbarkeit nicht erklärt": "disponibilitate nedeclarată",
+    "Verfügbarkeit nicht gelesen": "disponibilitate necitită",
+    "weitere betroffen": "altele afectate",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "document lipsă, expirat sau necontrolat",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Legătura dintre această instruire și această funcție nu este înregistrată.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Aceste persoane nu sunt numărate: disponibilitatea lor nu este declarată sau nu a fost citită.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Documente care expiră înainte de o tură planificată",
   }
 };

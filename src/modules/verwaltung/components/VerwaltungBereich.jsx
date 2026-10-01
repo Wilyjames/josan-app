@@ -32,6 +32,10 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
 import { klickbar } from "../../koordination/logic.js";
+// 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
+// d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
+// dictionnaire, `aktionLabel` compose la phrase et son compte.
+import { dossierText, erneuerungText, aktionLabel, ABLAUF_STAND } from "../../../lib/vorschauAblauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
@@ -91,7 +95,11 @@ function StatusChip({ status, tage }) {
 // ============================================================
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
-function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false }) {
+function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
+  // 01.10.2026 · S2 : la Vorschau descend ici, ou vivent les deux radars de
+  // l echeance. Elle arrive DEJA CALCULEE de l hote (voir la signature de
+  // VerwaltungBereich) ; `null` = non mesuree, et la section n apparait pas.
+  vorschau = null, onVorschauAktion = null }) {
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
@@ -225,6 +233,105 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           </div>
         </section>
       </div>
+
+      {/* ============================================================
+          01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU : L ECHEANCE, ET CE
+          QU ELLE TOUCHE.
+
+          Les deux radars au-dessus disent QUE la piece expire. Le concept
+          concret §2 veut la CONSEQUENCE, au meme endroit : « Dans Verwaltung,
+          on voit l echeance. Avec Vorschau, Josan en montre immediatement la
+          consequence … Cinq vacations SA en KW 42 sont concernees. »
+
+          La section n existe QUE si l hote a mesure la prevision (`vorschau`
+          non nul) : sans le plan et sans les titres, cet ecran ne peut rien
+          dire des vacations, et une section vide promettrait un calcul qui n a
+          pas eu lieu (S38). Les trois actions ne paraissent que si l hote
+          offre leur geste, pour la meme raison.
+          ============================================================ */}
+      {vorschau ? (
+        <section className="sec" data-anker="vorschau.verwaltung">
+          <div className="sec-h"><span className="sec-n">📅</span>
+            <span className="sec-t">
+              {tt("Nachweise, die vor einer geplanten Schicht ablaufen")}
+              {Array.isArray(vorschau.dossiers) ? ` (${vorschau.dossiers.length})` : ""}
+            </span></div>
+          <div className="sec-b">
+            {!Array.isArray(vorschau.dossiers)
+              ? (
+                <div className="empty vw-leer" data-anker="vorschau.verwaltung.ungelesen">
+                  <span className="empty-ic">❓</span>
+                  {tt("Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.")}
+                </div>
+              )
+              : !vorschau.dossiers.length
+                ? (
+                  <div className="empty vw-leer" data-anker="vorschau.verwaltung.leer">
+                    <span className="empty-ic">✅</span>{tt("Nichts läuft in diesem Horizont ab.")}
+                  </div>
+                )
+                : (
+                  <div className="kf-liste">
+                    {vorschau.dossiers.map((d) => (
+                      <div key={d.id} className={"kf-item "
+                        + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")
+                        + (d.person.maId ? " klickbar" : "")}
+                        data-anker={`vorschau.verwaltung.dossier.${d.id}`}
+                        title={d.person.maId ? tt("Unterlagenkasten öffnen") : undefined}
+                        {...(d.person.maId ? klickbar(() => setMaId(d.person.maId)) : {})}>
+                        <div className="kf-item-h">
+                          <b className="kf-item-t">📅 {d.stueck.name || tt("zu ergänzen")}</b>
+                          {/* LE STATUT VIT DANS SA PASTILLE, jamais dans la
+                              couleur d un bouton : une validite INCONNUE n est
+                              pas une echeance constatee. */}
+                          <span className={"kf-chip " + (d.stueck.stand === ABLAUF_STAND.UNBEKANNT ? "grau" : "orange")}>
+                            {tt(dossierText(d))}
+                          </span>
+                        </div>
+                        <div className="kf-item-z">
+                          <span>👤 {d.person.name}</span>
+                          <span>📅 {d.stueck.gueltigBis ? `${tt("bis")} ${tag(d.stueck.gueltigBis)}` : tt("zu ergänzen")}</span>
+                          <span>🗓 {d.anzahl} · {tt("Betroffene Schichten")}</span>
+                        </div>
+                        <div className="kf-item-g">
+                          {tt(erneuerungText(d))} · {tt("Verantwortlich: Verwaltung")}
+                        </div>
+                        <div className="kf-item-g">{tt(d.folge)}</div>
+                        {/* LES VACATIONS, NOMMEES : qui, quand, quel chantier,
+                            quelle fonction. Un compte sans ses noms est un
+                            compte muet. Cinq lignes, puis le reste COMPTE. */}
+                        <div className="kf-item-g" data-anker={`vorschau.verwaltung.schichten.${d.id}`}>
+                          {d.schichten.slice(0, VORSCHAU_SCHICHT_FENSTER).map((s) => (
+                            <span key={s.id} className="kf-chip grau">
+                              {tag(s.tag)} · {s.baustelle} · {s.funktion}
+                            </span>
+                          ))}
+                          {d.schichten.length > VORSCHAU_SCHICHT_FENSTER
+                            ? (
+                              <span className="kf-chip grau">
+                                {d.schichten.length - VORSCHAU_SCHICHT_FENSTER} {tt("weitere betroffen")}
+                              </span>
+                            )
+                            : null}
+                        </div>
+                        {typeof onVorschauAktion === "function" ? (
+                          <div className="aktionen-unten">
+                            {d.aktionen.map((a) => (
+                              <button key={a.code} type="button" className="btn-ghost"
+                                data-anker={`vorschau.verwaltung.aktion.${a.code}.${d.id}`}
+                                onClick={(ev) => { ev.stopPropagation(); onVorschauAktion(a, d); }}>
+                                {tt(aktionLabel(a))}
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                )}
+          </div>
+        </section>
+      ) : null}
 
       {/* --- n°70 : ÜBERSICHT — tous les Mitarbeiter × tous les types.
            Un clic sur la ligne ouvre l'Unterlagenkasten du MA. --- */}
@@ -2399,7 +2506,26 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
 // ============================================================
 //  Écran — routage par la prop `view`
 // ============================================================
-export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "" }) {
+/** 01.10.2026 · S2 — la fenetre des vacations nommees sur une carte de radar.
+ *  Cinq tiennent sur la largeur d un telephone ; au-dela on COMPTE, on ne cache
+ *  pas (meme regle que la fenetre des bloques de l assistant). */
+const VORSCHAU_SCHICHT_FENSTER = 5;
+
+export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "",
+  // ------------------------------------------------------------
+  //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU ARRIVE DEJA CALCULEE.
+  //
+  //  Cet ecran porte DEJA les pieces (`useVerwaltung` : `maDokumente`,
+  //  `dokumentTypen`) ; ce qu il n a pas, c est le PLAN et les titres, qui
+  //  vivent dans l hote. Il recoit donc le resultat de `ablaufVorschau` plutot
+  //  que ses sources : un second calcul ici en ferait une seconde verite.
+  //
+  //  `null` = l hote ne l a pas mesuree, et la section n apparait pas.
+  //  `onVorschauAktion(aktion, dossier)` = le geste d ouverture d ecran, qui
+  //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, parce
+  //  qu un bouton sans effet mesurable est interdit (S38).
+  // ------------------------------------------------------------
+  vorschau = null, onVorschauAktion = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
@@ -2451,6 +2577,7 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     // ici ; c'est le menu qui décide qui atteint la Personalakte.
     case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
-    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} />;
+    default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
+      vorschau={vorschau} onVorschauAktion={onVorschauAktion} />;
   }
 }

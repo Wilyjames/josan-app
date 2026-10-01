@@ -316,7 +316,6 @@ function tagIso(v) {
   const d = revDate(s);
   return d ? isoDay(d) : "";
 }
-const unlesbaresDatum = (v) => !!text(v) && !tagIso(v);
 
 /** Les documents du dossier personnel, jugés PAR `maPlanbar` à la date de
  *  chaque vacation. On ne garde que les motifs qui portent une ÉCHÉANCE
@@ -661,9 +660,14 @@ export function vorschauQuelle(vorschau) {
   const v = vorschau && typeof vorschau === "object" ? vorschau : null;
   if (!v || !Array.isArray(v.dossiers)) return undefined;
   return v.dossiers.map((d) => ({
-    // Le nom AFFICHÉ du fait : la pièce, et la personne quand la pièce n'a pas
-    // de nom (source muette, personne hors effectif).
-    name: d.stueck.name || d.person.name,
+    // LE NOM AFFICHÉ VA DANS `title`, ET CE N'EST PAS UN CAPRICE. `objektLesen`
+    // lit les noms dans un ordre FIXE — `title`, `baustelle`, `name`, `titel` —
+    // et s'arrête au premier rempli. Un nom posé dans `name` à côté d'un
+    // `baustelle` rempli ne serait JAMAIS affiché : la pastille de l'écran
+    // montrerait le chantier à la place de la pièce. L'ordre du lecteur est
+    // l'autorité ; on s'y plie, on ne le change pas (vingt et une règles en
+    // dépendent).
+    title: d.stueck.name || d.person.name,
     id: d.id,
     baustelle: (d.erste && d.erste.baustelle) || "",
     tag: (d.erste && d.erste.tag) || "",
@@ -671,6 +675,9 @@ export function vorschauQuelle(vorschau) {
     // agir après elle ne sert plus à rien. Sinon la première vacation.
     frist: d.stueck.gueltigBis || (d.erste && d.erste.tag) || "",
     person: d.person.name,
+    // L'ÉTAT, pour que la file choisisse la bonne phrase : une validité
+    // inconnue ne s'annonce pas comme une échéance constatée (`textJeStand`).
+    stand: d.stueck.stand,
     // Le motif de l'inconnu, en clair, quand il y en a un.
     grund: d.stueck.grund || "",
     // LES VACATIONS, NOMMÉES : qui, quand, quel chantier, quelle fonction.
