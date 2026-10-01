@@ -6317,3 +6317,37 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    R14 (qui porte le plan d'audit et la Managementbewertung), la période de
    référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
    SAISIR une non-conformité, qui n'est pas qui peut la clore.]
+
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 11h15, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
+
+[→ (289) LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON
+   PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`,
+   une par une, avec la raison qui l'a emportée. Les principes qui ont tranché
+   quand deux réponses se valaient sont ceux de la maison et d'aucune autre
+   source : une porte refuse en NOMMANT et nomme aussi sa sortie, un inconnu ne
+   se montre jamais comme un fait, une règle sans déclencheur ne vaut rien, un
+   chemin déployé ne se ferme pas sous les pieds de ceux qui travaillent
+   dessus, et l'app ne décide jamais à la place de l'humain.
+   HUIT D'ENTRE ELLES ENGAGENT DE L'ARGENT OU UN DROIT, et elles sont marquées
+   comme telles pour se relire seules : le plafond par nuit (aucun, le prix de
+   bascule du dossier fait la limite), le solde du matériel dehors (par article,
+   défaut NON, le défaut penche du côté qui garde la trace), la quantité
+   inférieure à la commande (les manuels font foi, donc le commandé descend, et
+   l'écart se DIT avant l'envoi), le rattrapage après clôture de la paie (une
+   porte nommée pour la Geschäftsführung, avec motif, parce qu'un mois
+   absolument fermé se corrige sur un tableur hors de l'app), les deux exports
+   de la paie (ils ne fusionnent pas, un troisième porte les deux), l'hôte de
+   la signature client (la liste ne s'étend pas, le refus nomme sa sortie), qui
+   retire un Leistungsnachweis de la circulation (Geschäftsführung et
+   Administrator, par archivage et jamais par effacement), et les durées de
+   conservation (non fixées restent non fixées, « échu » ne veut jamais dire
+   « à supprimer »).
+   DEUX AUTRES TOUCHENT LA RÈGLE N°60, qui réserve les menus à Wilfrid, et
+   elles sont signalées pour la même raison : les deux entrées « Material » et
+   « Material-QR » fusionnent en une, le QR devenant un onglet ; et les cinq
+   libellés qui perdent leur fin à 375 px gardent leur nom ENTIER dans le
+   `title` et l'`aria-label`, sans qu'aucune taille de texte ne change, parce
+   que le vrai défaut mesuré est que ces boutons portaient un `title` VIDE.
+   AUCUNE N'EST IRRÉVERSIBLE, et le document écrit pour chacune le geste exact
+   du retour en arrière. C'est la condition sous laquelle une délégation de
+   cette taille se prend sans trahir celui qui la donne.]
