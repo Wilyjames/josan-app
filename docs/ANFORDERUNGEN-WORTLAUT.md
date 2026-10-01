@@ -6219,14 +6219,26 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h20, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
 
 [→ (286) LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR
-   LE RESTE. Les sept questions du §21 reçoivent leur réponse, dans l'ordre où
-   elles étaient posées. ① Le profil EXISTE et il est en cours de création ;
-   une fenêtre doit y travailler. ② C'est une PERSONNE À PART ENTIÈRE, sans
-   rien à voir avec le Teamleiter. ③ La QM-Freigabe passe également par lui.
-   ④ Il NE VOIT PAS la paie. ⑤ Le masque du médical s'applique à lui. ⑥ Les
-   règles de la file de décision appartiennent au Teamleiter, à
-   l'Administrator et à la Geschäftsführung. ⑦ Le groupe de menu suit la
-   proposition de la fenêtre 1.
+   LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la
+   fenêtre 1 lui avait posée, du 5 au 11, et NON ceux du §21 du concept : les
+   deux listes ne portent pas les mêmes sept questions, et la fenêtre 5 l'a
+   mesuré en les confrontant. Les réponses, à la question telle qu'elle était
+   écrite dans la liste de la fenêtre 1. (5) Le profil EXISTE et il est en
+   cours de création ; une fenêtre doit y travailler. (6) C'est une PERSONNE À
+   PART ENTIÈRE, sans rien à voir avec le Teamleiter. (7) La QM-Freigabe passe
+   également par lui. (8) Il NE VOIT PAS la paie. (9) Le masque du médical
+   s'applique à lui. (10) Les règles de la file de décision appartiennent au
+   Teamleiter, à l'Administrator et à la Geschäftsführung. (11) Le groupe de
+   menu suit la proposition de la fenêtre 1.
+   DEUX POINTS DU §21 RESTENT DONC SANS RÉPONSE, et la liste de la fenêtre 1
+   est fautive de les avoir perdus en chemin : l'écran sur lequel le
+   Qualitätsmanager OUVRE l'app, qui ne figurait pas dans la liste posée ; et
+   la portée exacte de la réponse (10), qui peut se lire de deux façons sans
+   le même effet, ou bien les faits de qualité restent la propriété des trois
+   profils actuels et le Qualitätsmanager ne possède rien dans la file, ou
+   bien seule la main sur le RÉGLAGE des règles lui est fermée et une règle
+   peut le nommer propriétaire d'un fait. Rien ne se construit sur l'une des
+   deux avant que Wilfrid n'ait dit laquelle.
    ET L'AVERTISSEMENT PORTE PLUS LOIN QUE LES SEPT RÉPONSES : le
    Qualitätsmanager n'est pas le Teamleiter, et tous ces rôles et leurs droits
    sont exactement décrits dans le concept. Le concept fait donc foi là où
