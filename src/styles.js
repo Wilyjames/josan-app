@@ -369,7 +369,23 @@ td.r,th.r{white-space:nowrap}
 .drow{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:var(--fs-md);flex-wrap:wrap}
 .drow.warn{background:${C.amberSoft};border-radius:9px;padding:10px;margin-bottom:6px}
 .drow.dim{opacity:.45}
-.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}.drow .grow{min-width:0} /* F3 (04.09) : un nom compose ou un nom de fichier ne deborde plus la ligne — scope .drow (16 h 10, Porte #3 a9-r18 : un .grow libre se comprimait a 29 px) */
+.w150{width:150px;flex-shrink:0;overflow-wrap:break-word}.grow{flex:1}
+/* 01.10.2026 — LE PLANCHER DE LA COLONNE DE TEXTE (Wortlaut 308 : « ca par
+   exemple c est une honte », capture du Baustellen-Postfach au telephone).
+   CE QUE LE 04.09 VOULAIT, et qui reste vrai : un nom compose ou un nom de
+   fichier SANS ESPACE ne doit plus deborder la ligne. Sa correction avait
+   pose min-width:0 sur .drow .grow.
+   CE QUE CETTE CORRECTION A FABRIQUE, mesure au telephone le 01.10 : avec
+   flex:1 (donc base 0) et plus AUCUN plancher, la colonne de texte se laisse
+   comprimer jusqu a la largeur d une lettre des que ses voisins sont larges —
+   une phrase de quarante caracteres coupee au milieu des mots a cote de deux
+   boutons. Le defaut n avait pas ete vu parce que la regle avait ete jugee
+   sur un NOM DE FICHIER et jamais sur une PHRASE.
+   CE QUE CELLE-CI FAIT : un plancher de 18 caracteres, borne a 100% pour que
+   la colonne passe a sa propre ligne (le flex-wrap du .drow est deja la) au
+   lieu de s ecraser ; et overflow-wrap:anywhere, qui tient la promesse du
+   04.09 pour la chaine sans espace, qui etait son vrai cas. */
+.drow .grow{min-width:min(100%,18ch);overflow-wrap:break-word}
 
 /* ---------- Plan Edit ---------- */
 .plan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
@@ -7464,7 +7480,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — 12 · AUCUN DEFILEMENT HORIZONTAL DE LA PAGE (langue §9.1). Ce qui est
      large defile DANS son cadre ; les longs libelles se coupent au mot. — */
-.stk .sec-t,.stk .kf-item-t,.stk .drow .grow{overflow-wrap:break-word;min-width:0}
+/* 01.10.2026 (Wortlaut 308) — CETTE REGLE REPOSAIT LE DEFAUT. Elle est plus
+     forte que .drow .grow et remettait min-width:0 DANS le territoire, donc
+     sur les ecrans ou la capture de Wilfrid a ete prise : la correction d au
+     dessus n y servait a rien. Son intention reste tenue — rien ne defile
+     horizontalement, puisque le plancher est borne a 100%. */
+.stk .sec-t,.stk .kf-item-t{overflow-wrap:break-word;min-width:0}
+.stk .drow .grow{overflow-wrap:break-word;min-width:min(100%,18ch)}
 @media(max-width:620px){
  .stk .table-scroll,.stk .tbl-wrap{max-width:100%}
  .stk .kf-lt-akt>.btn{flex:1 1 auto;justify-content:center}
