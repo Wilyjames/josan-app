@@ -18,23 +18,53 @@
 //  Fixtures inventées, aucune donnée personnelle.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { MATERIAL_STATUS, MATERIAL_STATI, statusVon, statusProTagLesen, bestellungLesen, materialStatusAmTag, bemerkungBefund } from "../lnwMaterial.js";
+import { MATERIAL_STATUS, MATERIAL_STATI, MATERIAL_STATUS_MAX, statusVon, statusProTagLesen, bestellungLesen, materialStatusAmTag, bemerkungBefund } from "../lnwMaterial.js";
 import { materialZeileNormalisieren, materialSetzen, materialStatusSetzen, nachweisNormalisieren, vorschauStatusAmTag, feldErklaerung } from "../nachweis.js";
 import { packWeek, unpackWeek } from "../woche.js";
 
 const bestellung = () => ({ artikel: "sh2", menge: 2, von: "2026-10-05", bis: "2026-10-07", modus: "aufenthalt" });
 
 describe("Wortlaut 262 · UNIT — un statut posé, ou rien", () => {
-  it("statusVon ne connaît que les quatre statuts des manuels", () => {
+  // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+  // nous meme les statuts que nous voulons..pas seulement choisir parmis une
+  // liste predefinie ». Cette lecture disait l'inverse, et elle avait raison
+  // jusqu'a cette phrase : elle est reecrite, pas supprimee.
+  it("statusVon garde les quatre des manuels ET accepte un statut ecrit par la maison", () => {
     for (const s of MATERIAL_STATI) expect(statusVon(s)).toBe(s);
-    expect(MATERIAL_STATI).toEqual(["Aufbau", "Vorhaltung", "Abbau", "Aufbau und Abbau"]);
-    for (const s of ["aufbau", "Vorhalten", "", null, 3, "Lager"]) expect(statusVon(s)).toBe("");
+    expect(MATERIAL_STATI, "les quatre des manuels ne bougent pas")
+      .toEqual(["Aufbau", "Vorhaltung", "Abbau", "Aufbau und Abbau"]);
+
+    // la casse se replie SUR LES QUATRE : qui tape « aufbau » veut dire « Aufbau »,
+    // et la liste de l'ecran ne doit pas finir par proposer les deux.
+    expect(statusVon("aufbau")).toBe("Aufbau");
+    expect(statusVon("  AUFBAU UND ABBAU  ")).toBe("Aufbau und Abbau");
+
+    // un statut de la maison garde EXACTEMENT son ecriture
+    expect(statusVon("Vorhalten")).toBe("Vorhalten");
+    expect(statusVon("Lager")).toBe("Lager");
+    expect(statusVon("Teilabbau Gleis 3")).toBe("Teilabbau Gleis 3");
+
+    // les espaces interieurs se replient : « Auf  bau » et « Auf bau » sont le
+    // meme statut, sinon la liste en porterait deux qui se ressemblent.
+    expect(statusVon("Auf  bau")).toBe("Auf bau");
+
+    // ce que PERSONNE n'a ecrit reste vide : la porte n'est pas tombee, elle a
+    // change de critere. Ce n'est plus « est-ce l'un des quatre », c'est
+    // « quelqu'un l'a-t-il ecrit ».
+    for (const s of ["", "   ", null, undefined]) expect(statusVon(s)).toBe("");
+
+    // la longueur est bornee : un statut part dans une colonne de formulaire.
+    expect(statusVon("x".repeat(80))).toHaveLength(MATERIAL_STATUS_MAX);
   });
 
   it("statusProTagLesen garde un jour valide et un statut valide, et rend null quand rien ne tient", () => {
     expect(statusProTagLesen({ "2026-10-05": "Aufbau", "2026-10-06": "Vorhaltung" }))
       .toEqual({ "2026-10-05": "Aufbau", "2026-10-06": "Vorhaltung" });
-    expect(statusProTagLesen({ "2026-13-05": "Aufbau", "2026-10-06": "Unsinn", "": "Abbau" })).toBeNull();
+    // un jour qui n'existe pas, un statut que personne n'a ecrit, une cle vide :
+    // il ne reste rien, donc `null` et non `{}`.
+    expect(statusProTagLesen({ "2026-13-05": "Aufbau", "2026-10-06": "   ", "": "Abbau" })).toBeNull();
+    // et un statut de la maison passe, comme n'importe quel statut ecrit
+    expect(statusProTagLesen({ "2026-10-06": "Vorhalten" })).toEqual({ "2026-10-06": "Vorhalten" });
     expect(statusProTagLesen(null)).toBeNull();
     expect(statusProTagLesen(["Aufbau"])).toBeNull();
     expect(statusProTagLesen({})).toBeNull();
@@ -74,7 +104,11 @@ describe("Wortlaut 262 · UNIT — un statut posé, ou rien", () => {
     expect(n4.material[0].statusProTag).toBeUndefined();
     expect(vorschauStatusAmTag(n4.material[0], "2026-10-05"), "retiré : la déduction revient").toBe("Aufbau");
     expect(() => materialStatusSetzen(n, 0, "2026-13-40", "Aufbau")).toThrow(/Datum/);
-    expect(() => materialStatusSetzen(n, 0, "2026-10-05", "Lager")).toThrow(/Materialstatus/);
+    // « Lager » n'est plus refuse : c'est un statut que la maison ecrit.
+    const nL = materialStatusSetzen(n, 0, "2026-10-05", "Lager");
+    expect(nL.material[0].statusProTag).toEqual({ "2026-10-05": "Lager" });
+    // ce qui reste refuse, c'est un statut que personne n'a ecrit
+    expect(() => materialStatusSetzen(n, 0, "2026-10-05", "   ")).toThrow(/Materialstatus/);
     expect(() => materialStatusSetzen(n, 4, "2026-10-05", "Aufbau")).toThrow(/Materialzeile/);
     expect(n.material[0].statusProTag, "l'entrée n'est jamais modifiée").toBeUndefined();
   });
