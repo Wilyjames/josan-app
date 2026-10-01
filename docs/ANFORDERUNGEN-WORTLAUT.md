@@ -7148,3 +7148,12 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    rouge se corrige ou se rejoue, chaque « bloqué » reçoit la donnée ou la
    porte qui lui manque, et aucune ligne ne devient verte sans avoir été
    jouée à l'écran sur le staging.]
+
+« corrirge egalement le serveur stmp pour l envoie des mails en production »
+
+[→ (335) LE SERVEUR SMTP DE LA PRODUCTION SE CORRIGE, POUR QUE LES COURRIELS
+   PARTENT. Reçu le 01.10.2026 à 23h06. La fenêtre 1 lit d'abord ce qui est
+   réglé (le réglage d'envoi de l'authentification Supabase de la
+   production, les journaux d'envoi), nomme la cause, et prépare la
+   correction. Deux limites : un mot de passe SMTP ne se saisit jamais par la
+   fenêtre, et un réglage de la production se pose par la main de Wilfrid.]
