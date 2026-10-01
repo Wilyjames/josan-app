@@ -80,6 +80,28 @@ Le critère juste : n'accuser une lettre seule sur sa ligne qu'en **attribuant c
 
 C'est la même famille que les fautes n° 9 et n° 11 : la mesure est juste, le **critère** est faux, et c'est pire qu'une mesure absente parce qu'il a l'air de travailler.
 
+### La quatorzième : un bouton dessiné pour être seul, employé à plusieurs
+
+`.btn-prim` porte **`width:100%`** à la racine de la feuille. Elle a été dessinée pour le bouton **unique** d'un formulaire, où c'est juste. **Soixante et un fichiers** l'emploient, et partout où elle sert de bouton **parmi d'autres**, elle écrase ses voisins.
+
+Mesuré quatre fois le 01.10, par deux fenêtres :
+
+| écran | rendu | libellé |
+|---|---|---|
+| Kompass | 1 090 px | 81 px |
+| Bericht-Leser | 648 px | 48 px |
+| DokumentAnsicht | 926 px × 2 | ~200 px |
+
+Sur le dernier, **deux** boutons pleine largeur coupaient en trois une rangée de onze, et la bornée a rendu **104 px de hauteur** à l'écran (269 → 165).
+
+**La décision (01.10) : on ne touche PAS la racine, on borne écran par écran.** Le prix d'un changement de racine, pour que Wilfrid puisse le peser : quinze écrans s'en servent à bon droit, et il faudrait les relire un par un. Le geste local tient en une ligne :
+
+```css
+.ma-rangee > .btn-prim { width: auto; padding-left: var(--sp-4); padding-right: var(--sp-4); }
+```
+
+**Et deux défauts se découvrent quand on rend sa largeur au bouton**, invisibles tant que `width:100%` les écrasait : il se retrouve **centré** et **sans rembourrage horizontal**. Les reprendre dans le même geste. L'idiome de la maison existe déjà : `kfs-weiter`, `kf-beleg-send`.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
@@ -116,7 +138,15 @@ Et la nuance qui évite une peur inutile : **changer ce qu'une classe FAIT ne ca
 
 ## 6. La preuve qu'un écran est fini
 
-Un écran n'est pas redessiné tant que les six points suivants ne sont pas rendus, dans `docs/AUTOPILOT/REDESIGN-311/<écran>/`.
+Un écran n'est pas redessiné tant que les points suivants ne sont pas rendus, dans **`docs/AUTOPILOT/REDESIGN-311/<écran>/avant/`** et **`…/apres/`** (tranché le 01.10 avec les fenêtres 1 et 2 ; les cinq écrans déjà rangés à plat restent tels quels).
+
+Les fichiers gardent le nom que le script leur donne, `<écran>_<largeur>_<thème>.png` : il photographie en clair ET en sombre, donc **huit images par écran** et non quatre. Le script est `scripts/handbuch/revue-premium-30-09.mjs`, et sa commande :
+
+```bash
+JOSAN_URL=http://localhost:5173 JOSAN_BREITEN="1440x900,375x812" node scripts/handbuch/revue-premium-30-09.mjs docs/AUTOPILOT/REDESIGN-311/<ecran>/avant <ecran>
+```
+
+Il pose le masque des noms lui-même et refuse un cliché où un motif interdit reste visible : une image manquante se lit dans le registre avant d'être prise pour une panne.
 
 1. Deux captures **avant**, à 1440 px et à 375 px.
 2. Deux captures **après**, aux mêmes largeurs.
