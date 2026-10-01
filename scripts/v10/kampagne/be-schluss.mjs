@@ -815,12 +815,59 @@ export function fingerabdruck(schritte) {
 // ------------------------------------------------------------
 /** Les arguments de be-lauf pour une etape (seulement des drapeaux que
  *  be-lauf connait ; `--ohne-vorspiel` n existe que dans be-treiben). */
-export function befehlFuer(s, ausgabe, beLauf = BE_LAUF) {
+export function befehlFuer(s, ausgabe, beLauf = BE_LAUF, { register = true, uhr = null } = {}) {
   const argv = [beLauf, "--profil", s.profil, "--anker", s.anker, "--register-nur", "PASS,FAIL", "--ausgabe", ausgabe];
   if (s.spieler) argv.push("--spieler", s.spieler);
   if (s.tag) argv.push("--tag", s.tag);
   if (s.uhr) argv.push("--uhr", s.uhr);
+  else if (uhr) argv.push("--uhr", uhr);
+  // 01.10.2026 : une passe de REPARATION repare, elle ne prouve pas ; sa ligne
+  // va au journal de la sequence et a `--ausgabe`, jamais au registre.
+  if (!register) argv.push("--ohne-register");
   return argv;
+}
+
+/** 01.10.2026 (clause 310, PLAN-42 fiche 26) : L HORLOGE QUI AVANCE D UNE
+ *  ETAPE A L AUTRE.
+ *
+ *  MESURE (fenetre du 26.09) : chaque be-lauf remet l horloge de la page a
+ *  10:00 (be-lauf.mjs, `--uhr` par defaut `${TAG}T10:00:00+02:00`). Deux
+ *  restaurations jouees dans deux be-lauf ecrivaient donc la meme minute sur
+ *  la ligne ↩ (« 10:01 »), et `rueckwegFrisch` (master-2.mjs) ne pouvait pas
+ *  distinguer un point de retour neuf d un ancien : la passe de reparation a
+ *  rendu FAIL sur une restauration reussie.
+ *  Pour les trois etapes qui jugent un point de retour par sa minute, et
+ *  seulement quand le plan ne fixe pas lui-meme `uhr`, l horloge de la page
+ *  part de l heure de BERLIN du moment, sur le jour de campagne de be-lauf :
+ *  deux etapes successives ne peuvent plus afficher la meme minute. Pur
+ *  (`jetzt` injecte), pour le banc. */
+export const BE_LAUF_TAG = "2026-10-07";
+export const UHR_VORWAERTS = [RESTAURER, RUECKGAENGIG, "master-backup-mois-reouvert"];
+export function uhrFuer(s, jetzt = new Date()) {
+  if (!s || s.uhr || !UHR_VORWAERTS.includes(s.anker)) return null;
+  const p = new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(jetzt);
+  const g = (t) => (p.find((x) => x.type === t) || {}).value;
+  return `${s.tag || BE_LAUF_TAG}T${g("hour")}:${g("minute")}:00+02:00`;
+}
+
+/** 01.10.2026 (clause 310, note du conducteur de PLAN-42) : UNE ETAPE QUI N A
+ *  PAS ETE JOUEE N EST PAS UN VERDICT.
+ *
+ *  MESURE : dans les fenetres du 25 et du 26.09, six puis sept etapes ont rendu
+ *  « la recette n a pas ete JOUEE … ecran INDECIS apres 311 s » (le coureur de
+ *  schirm.mjs n a pas vu l application se poser, gemeinsam.mjs : `SANS
+ *  MESURE`). Le conducteur lance un be-lauf NEUF par etape, et rien n y
+ *  rejouait : be-treiben, lui, rejoue une fois. Une etape se rejoue donc UNE
+ *  fois, et seulement quand sa ligne dit en toutes lettres que la recette n a
+ *  PAS ete jouee : jamais sur un FAIL, un BLOCKED mesure, une ligne absente
+ *  (la recette a peut-etre commence : un destructeur rejoue doublerait son
+ *  geste), ni apres un depassement du cap (le coureur orphelin tient encore le
+ *  profil). Le second essai est juge par la meme regle que le premier. */
+export const NICHT_GESPIELT = /n'a pas ete JOUEE|le coureur l'a sautee|ecran INDECIS|SANS MESURE/i;
+export function nichtGespielt(r) {
+  if (!r || r.abgeschnitten || r.fehler || !r.zeile) return false;
+  const st = String(r.zeile.statut || "");
+  return (st === "BLOCKED" || st === "OHNE" || st === "") && NICHT_GESPIELT.test(String(r.zeile.grund || ""));
 }
 
 /** Les variables du pupitre qu une etape exige et qui manquent. */
@@ -1021,15 +1068,27 @@ export function sequenzSpielen(schritte, io, { weiter = false, modus = "voll", l
   const nrVon = new Map(schritte.map((s, i) => [s, i + 1]));
   let beruehrt = modus === "restauration", restauriert = modus === "nachlesen", abbruch = null, alarm = null;
 
-  const spiel = (s, zusatz = null) => {
+  const spiel = (s, zusatz = null, { register = true } = {}) => {
     const nr = nrVon.get(s);
-    let r;
-    try { r = io.spiele(s, { nr, zusatz }) || {}; }
-    catch (x) { r = { zeile: null, befehl: null, fehler: String((x && x.message) || x).slice(0, 300) }; }
+    const versuch = (z) => {
+      try { return io.spiele(s, { nr, zusatz: z, register }) || {}; }
+      catch (x) { return { zeile: null, befehl: null, fehler: String((x && x.message) || x).slice(0, 300) }; }
+    };
+    let r = versuch(zusatz);
+    if (nichtGespielt(r)) {
+      // PRECHAUFFAGE : le premier essai a deja ouvert le profil (service
+      // worker, magasin, caches) ; on attend que l atelier soit calme et que
+      // l hote reponde, puis on rejoue une seule fois.
+      io.log({ art: "second-essai", lauf, nr, schritt: schluessel(s), zusatz,
+        grund: `la recette n a pas ete jouee au premier essai (« ${String(r.zeile.grund || "").slice(0, 240)} ») : prechauffage puis second et dernier essai` });
+      try { if (io.vorwaermen) io.vorwaermen(s); } catch { /* le prechauffage aide, il ne decide rien */ }
+      r = { ...versuch(zusatz ? `${zusatz}, second essai` : "second essai"), zweiter_versuch: true };
+    }
     const u = urteil(r.zeile);
     if (r.fehler) u.grund = `le lancement de be-lauf a jete : ${r.fehler}`;
     const e = { nr, schritt: schluessel(s), rolle: rolleVon(s), zusatz, statut: u.statut, halt: u.halt, grund: u.grund,
-      befehl: r.befehl || null, exit: r.exit ?? null, dauer_s: r.dauer_s ?? null, abgeschnitten: !!r.abgeschnitten, zeile: r.zeile || null };
+      befehl: r.befehl || null, exit: r.exit ?? null, dauer_s: r.dauer_s ?? null, abgeschnitten: !!r.abgeschnitten, zeile: r.zeile || null,
+      zweiter_versuch: !!r.zweiter_versuch, register };
     bilan.push(e);
     io.log({ art: "schritt", lauf, nr, schritt: e.schritt, rolle: e.rolle, zusatz, commande: e.befehl, statut: e.statut,
       grund: e.grund.slice(0, 600), exit: e.exit, dauer_s: e.dauer_s, abgeschnitten: e.abgeschnitten });
@@ -1251,7 +1310,7 @@ export function sequenzSpielen(schritte, io, { weiter = false, modus = "voll", l
           if (rg.statut === "PASS") restauriert = true;
           else {
             io.log({ art: "reparation", lauf, grund: `le retour a rendu ${rg.statut} : une restauration de A de plus, avant toute relecture` });
-            const rep = spiel(restaurer[0], "reparation apres le retour");
+            const rep = spiel(restaurer[0], "reparation apres le retour", { register: false });
             restauriert = rep.statut === "PASS";
           }
         } else if (r2.statut === "PASS") {
@@ -1259,7 +1318,7 @@ export function sequenzSpielen(schritte, io, { weiter = false, modus = "voll", l
           saute(rueck, "le premier passage n a pas rendu PASS : le retour ramenerait a la maison d apres ce passage incertain. La maison est rendue a A par le second ; le retour reste a prouver dans une autre sequence");
         } else {
           io.log({ art: "reparation", lauf, grund: `le second passage a rendu ${r2.statut} : une derniere restauration de A` });
-          const rep = spiel(restaurer[0], "reparation");
+          const rep = spiel(restaurer[0], "reparation", { register: false });
           restauriert = rep.statut === "PASS";
           if (restauriert) saute(rueck, "la maison n a ete rendue que par la reparation : le retour ramenerait a une maison incertaine");
         }
@@ -1652,10 +1711,10 @@ if (process.argv[1] && /be-schluss\.mjs$/.test(process.argv[1])) {
   }
 
   const io = {
-    spiele: (s, { nr, zusatz }) => {
+    spiele: (s, { nr, zusatz, register = true }) => {
       const ausgabe = join(AUSGABE_ORDNER, `${String(nr).padStart(2, "0")}-${s.profil}-${s.anker}${zusatz ? "-" + zusatz.replace(/[^a-z0-9]+/gi, "-") : ""}.json`);
       try { unlinkSync(ausgabe); } catch { /* absent */ }
-      const args = befehlFuer(s, ausgabe);
+      const args = befehlFuer(s, ausgabe, BE_LAUF, { register, uhr: uhrFuer(s) });
       const r0 = rolleVon(s);
       const capMin = s.cap_min != null ? Number(s.cap_min)
         : (r0 === "restauration" || (OHNE_CAP.includes(s.anker) && r0 !== "nachlesen")) ? 0
@@ -1673,6 +1732,11 @@ if (process.argv[1] && /be-schluss\.mjs$/.test(process.argv[1])) {
     },
     fremde,
     warteAufRuhe,
+    // Le prechauffage avant un second essai : aucun autre jeu d ecran, l hote
+    // qui repond en servant le build, puis 30 s (la pause de be-treiben entre
+    // ses deux essais). C est une pause, pas une mesure : le verdict est celui
+    // du second essai.
+    vorwaermen: () => { warteAufRuhe(); gedientesBuild({ lesungen: 1 }); schlafen(30000); },
     buildGleich: () => { const b = gedientesBuild(); return b === null ? null : b === erwartet; },
     // Regle D : l hote que l etape RECEVRA (son environnement, force), les deux
     // gardes qui nomment le meme staging, et le staging qui REPOND en servant
