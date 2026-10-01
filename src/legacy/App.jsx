@@ -4902,7 +4902,7 @@ function Dispo(props){
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
         {view==="lohn"&&<LohnView {...props}/>}
-        {view==="lohnmonat"&&<LohnMonatView {...props}/>}
+        {view==="lohnmonat"&&<LohnMonatView {...props} oeffneZiel={oeffneZiel}/>}
         {view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
             paramétrable (un composant à 3 onglets) : Lohn-Monat automatisch
@@ -13711,7 +13711,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
 // depuis QUATRE magasins, et cet écran n'en passait que deux. Ils arrivent
 // par `{...props}`, ils ne sont donc demandés à personne de plus.
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,
-  anwesen=null,durchfuehrung=null,conf2=null,
+  anwesen=null,durchfuehrung=null,conf2=null,oeffneZiel=null,
   // I1 (update 16, Wortlaut 222) — LA CARTE DES BEFUNDS. Elle porte le
   // décompte du Lohn-Manager, à l'euro. `null` = pas encore lu, jamais `{}`.
   //
@@ -14409,7 +14409,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         aucune semaine ne le touche — l'écran écrit alors « nicht gemessen »
         au lieu d'une grille vide qui se lirait « rien à saisir ».
         ============================================================ */}
+    {/* 01.10.2026 · constat ③ des sondes U (Zeiterfassung, fenêtre 6) : la
+        clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
+        Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
+        elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
     {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn"
+      onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
