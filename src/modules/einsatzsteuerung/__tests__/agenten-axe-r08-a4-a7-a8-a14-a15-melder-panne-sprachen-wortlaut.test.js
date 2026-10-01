@@ -280,7 +280,12 @@ describe("A15 · R08 — ses clauses du Wortlaut, une par une, VERBATIM a la sou
   });
 
   it("(40) et (77) LES SUPPRESSIONS — la cascade est declaree dans l'ecran, avec son mot de confirmation et sa portee", () => {
-    const delB = APP.slice(APP.indexOf("const delB=async(bi)=>{"), APP.indexOf("const delB=async(bi)=>{") + 2500);
+    // La fenêtre de lecture est de 3 500 caractères et non 2 500 : le récit
+    // de S77 (le verrou de cascade) a allongé le corps de `delB`, et le toast
+    // « wird gelöscht … » est passé 21 caractères après l'ancienne borne.
+    // Un banc qui rougit parce que son FENÊTRAGE est trop court ne mesure
+    // plus la règle qu'il garde — il mesure la longueur d'un commentaire.
+    const delB = APP.slice(APP.indexOf("const delB=async(bi)=>{"), APP.indexOf("const delB=async(bi)=>{") + 3500);
     expect(delB, "la corbeille dit la PORTEE avant d'agir (etalon n326)")
       .toContain("Baustelle wirklich vollständig löschen?");
     expect(delB, "et elle demande un mot ecrit").toContain("LÖSCHEN");

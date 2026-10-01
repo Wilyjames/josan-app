@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-26T02:15:06.076Z",
+  "joue_le": "2026-09-26T04:23:46.774Z",
   "rapport": "VT2609-RZ-master-rz-be-master.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-be-master",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,7 +21,11 @@
         },
         {
           "ok": false,
-          "phrase": "BE|master|master-backup-herunterladen · Diagnose › DATENSICHERUNG › Backup herunterladen : FAIL — writeFileSync is not defined"
+          "phrase": "BE|master|master-backup-restaurer · Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : FAIL — le point de retour n est pas celui de ce geste : la ligne ↩ est identique a celle d avant le geste"
+        },
+        {
+          "ok": false,
+          "phrase": "5 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Aadmin_reset%3Alatest"
         }
       ],
       "mesures": {
@@ -42,7 +46,7 @@
           "s": 0,
           "stand": {
             "seite": "FfATYDj5",
-            "marke": "muxthwpabrdq3",
+            "marke": "muxthxyp8y5zt",
             "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
@@ -57,7 +61,7 @@
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4135,
+          "seit_navigation_ms": 3437,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -84,17 +88,187 @@
           "imGruppe": 2,
           "imMenu": 62
         },
-        "geste:BE|master|master-backup-herunterladen": {
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "nach_dem_neuladen",
+          "seit_navigation_ms": 1814,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|master|master-backup-restaurer": {
           "statut": "FAIL",
-          "lu": null,
-          "grund": "writeFileSync is not defined",
+          "lu": {
+            "demo": {
+              "noetig": false,
+              "gelesen": {
+                "da": true,
+                "an": false,
+                "text": "Demo einschalten",
+                "klassen": "btn-mini",
+                "aus": false
+              }
+            },
+            "vorgefundene_frage": null,
+            "photo": {
+              "datei": "C:\\Users\\wilfr\\JosanV10\\be-backup\\josan-backup_2026-10-07_1000.json",
+              "sha256": "0a73aa92865d964eb49fe971dd43e3a23b3639cd40dd9177986062bd2c552edc",
+              "erstelltAm": "2026-10-07T08:00:41.272Z"
+            },
+            "frage": {
+              "titel": "Backup wiederherstellen?",
+              "text": "Backup vom 7.10.2026, 10:00:41",
+              "details": "Bestehende Daten werden überschrieben.",
+              "wort": "WIEDERHERSTELLEN"
+            },
+            "arbeit": {
+              "ok": true,
+              "sahBusy": true,
+              "sekunden": 165,
+              "wie": "la page s est rechargee d elle-meme (1,2 s apres le toast de la porte)"
+            },
+            "toasts": [],
+            "karte_vorher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen ↩ Stand vor letzter Wiederherstellung: 10:01",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen",
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen",
+              "vorReset": null,
+              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "rueckzeilen": [
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "anzahlRueckwege": 1
+            },
+            "karte_nachher": {
+              "ganz": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen ↩ Stand vor letzter Wiederherstellung: 10:01",
+              "zeilen": [
+                "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen",
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "vollbackup": "💾 Letztes Vollbackup heruntergeladen: 10:00 · p-rolle-master@josan-test.invalid · 259 Einträge · 7 Wochen",
+              "vorReset": null,
+              "vorWiederherstellung": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "rueckzeilen": [
+                "↩ Stand vor letzter Wiederherstellung: 10:01"
+              ],
+              "anzahlRueckwege": 1
+            },
+            "rueckweg_knopf": {
+              "rang": 2,
+              "tag": "BUTTON",
+              "text": "↩ Letzte Wiederherstellung rückgängig",
+              "klassen": "btn-ghost",
+              "aus": false,
+              "hatDatei": false
+            },
+            "rueckweg_frisch": {
+              "frisch": false,
+              "zeile_vorher": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "zeile_nachher": "↩ Stand vor letzter Wiederherstellung: 10:01",
+              "minute_zeile": 202610071001,
+              "minute_klick": 202610071000,
+              "grund": "la ligne ↩ est identique a celle d avant le geste"
+            },
+            "verlauf": {
+              "erwartet_wh": 2,
+              "wh_in_a": 1,
+              "vorher": {
+                "wh": 2,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "2 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:03",
+                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      },
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:03",
+                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              },
+              "nachher": {
+                "wh": 2,
+                "rg": 0,
+                "exakt": true,
+                "zurueck": true,
+                "gelesen": {
+                  "wh": {
+                    "roh": "2 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": [
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:02",
+                        "ganz": "07.10.2026, 10:02 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      },
+                      {
+                        "aktion": "Sicherung wiederhergestellt",
+                        "zeit": "07.10.2026, 10:03",
+                        "ganz": "07.10.2026, 10:03 ⚙ System Sicherung wiederhergestellt 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ✎ Diese Eintragung richtigstellen"
+                      }
+                    ]
+                  },
+                  "rg": {
+                    "roh": "0 Einträge",
+                    "exakt": true,
+                    "grund": null,
+                    "bereichLu": null,
+                    "zeilen": []
+                  }
+                }
+              }
+            },
+            "schreibungen": {
+              "ok": true,
+              "sekunden": 0,
+              "inFlight": 0
+            }
+          },
+          "grund": "le point de retour n est pas celui de ce geste : la ligne ↩ est identique a celle d avant le geste",
           "be": [
-            "master-backup-herunterladen"
+            "master-backup-restaurer"
           ]
         }
       },
-      "console_erreurs": [],
-      "ladungen": 2
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Aadmin_reset%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_monat_oeffnen%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Aadmin_reset%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Aadmin_reset%3Alatest",
+        "Failed to load resource: the server responded with a status of 500 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.backup%3Avor_monat_oeffnen%3Alatest"
+      ],
+      "ladungen": 4
     }
   ],
   "verdict": "ROUGE",
@@ -106,7 +280,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 23.2,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -128,7 +302,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-26T02:33:58.000Z",
+    "echeance": "2026-09-26T05:04:28.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -148,12 +322,12 @@
   },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 3,
+    "app": 5,
     "garde": 1,
     "fremd": 0,
     "sondes_die_luden": 1,
-    "je_sonde": 2,
-    "hochrechnung_je_tag": 24,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

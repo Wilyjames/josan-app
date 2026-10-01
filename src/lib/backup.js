@@ -105,6 +105,28 @@ export const STATE_KEYS = [
   "state:notation", "state:notifstatus", "state:notifv2", "state:planungsfaelle", "state:psaq",
   "state:qualis", "state:rechnreg", "state:rechnungzuordnung", "state:sakrakanal",
   "state:showroom", "state:sonstige_antraege", "state:statistik",
+  // 30.09.2026 — phases E et F du concept (clause 219) : les Befunde de la
+  // Wirtschaft (E1) et les décisions de logement (F2) sont des SAISIES : elles
+  // se sauvegardent et partent à la sortie d'usine, comme les Anträge.
+  "state:statistik_befunde", "state:unterkunft_entscheidungen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
+  // déclaration due le 13.10 : `lib/audit/nichtkonformitaeten.js`). Il porte
+  // les manquements, leur évaluation, leurs causes, leurs mesures et la
+  // vérification de leur efficacité. Sa place est ICI, dans les deux portées,
+  // et pas dans la seule sauvegarde, parce que c'est du SAISI et non du
+  // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
+  // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
+  // déclarés fermés par des preuves disparues.
+  "state:nichtkonformitaeten",
+  // 01.10.2026 · S3 — LES DOSSIERS DES HANDLUNGSKETTEN (`lib/ketten/`).
+  // Chaque dossier porte les OUI des humains, avec leur auteur, leur heure et
+  // leur rang, et le résultat conservé de chaque étape. C'est du SAISI : il se
+  // sauvegarde ET il part à la sortie d'usine. Le laisser hors de la portée du
+  // reset ferait hériter une maison neuve d'accords que personne n'y a donnés ;
+  // le laisser hors de la sauvegarde perdrait la seule trace disant QUI a
+  // autorisé un remplacement, alors que les effets, eux, survivraient dans le
+  // plan et dans les cloches.
+  "state:ketten",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -154,6 +176,60 @@ export const ZUSATZ_BACKUP_KEYS = [
   // `state:dokumentationen.zaehler` (clés « akte|<année> »), déjà sauvegardé
   // et déjà survivant à la sortie d'usine.
   "state:akten",
+  // 29.09.2026 — F4, LES DOCUMENTS QUI SORTENT DE LA MAISON
+  // (`lib/dokument/ablage.js`). Une Checkliste envoyée, un LNW revenu signé,
+  // une Kontrolle préparée : chaque fiche porte son état, sa version, son
+  // prédécesseur et le rapprochement de sa pièce de retour. Perdre cette
+  // clé, ce serait garder les OCTETS (les `file:*` sont indexés à part) et
+  // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
+  // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
+  "state:dokumente",
+  // 01.10.2026 · K1 — LE REGISTRE DES DOCUMENTS ET SES ZEIGER (clause 267,
+  // `modules/datencenter/registerRepository.js`). Le registre tient l'IDENTITÉ
+  // d'un document : sa racine, ses versions, ses fichiers avec leur empreinte,
+  // et les Zeiger que les Abteilungen posent dessus. Perdre ces deux clés, ce
+  // serait garder les pièces et perdre ce qu'elles PROUVENT et pour qui : un
+  // Zeiger clos avec son motif, une réunion de copies (défaut C1), une
+  // empreinte pesée au dépôt. Elles se sauvegardent toutes les deux,
+  // séparément, parce que ce sont deux magasins et deux files.
+  "state:dokumentregister", "state:dokumentregister_zeiger",
+  // 30.09.2026 — Wortlaut 266 (L3) : LA CLÔTURE DOCUMENTAIRE D'UNE SEMAINE
+  // (`modules/ln/postfachRepository.js`). Une décision datée, signée et
+  // motivée, avec ses exceptions nommées ; la perdre, ce serait perdre la
+  // preuve qu'une semaine a été examinée et ce qu'on a accepté d'y laisser
+  // ouvert. Elle se sauvegarde, et la sortie d'usine la vide : c'est de la
+  // saisie, comme les documents juste au-dessus.
+  "state:ln_postfach",
+  // 30.09.2026 — phases E et F (clause 219) : les Konditionen datées du Lohn
+  // (E2, update 10) et les sept paramètres de la décision de logement (F2,
+  // clause 224) sont des RÉGLAGES de la maison : ils se sauvegardent et
+  // survivent à la sortie d'usine, comme les seuils de la Dokumentation.
+  "state:lohnkonditionen", "state:unterkunft_entscheidung_regeln",
+  // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe des modèles
+  // (`modules/projekte/qmFreigabe.js`) : qui a libéré quelle version, et
+  // quand. C'est un RÉGLAGE de la maison, comme les deux clés ci-dessus : il
+  // se sauvegarde et survit à la sortie d'usine. Une restauration sans elle
+  // rendrait des Kontrollbögen que plus aucun ne pourrait envoyer.
+  "state:qm_freigaben",
+  // 29.09.2026 — UPDATE 17 (clause 226), le sidecar du Zeitbefund
+  // (`modules/zeitbefund/repository.js`). Il ne porte AUCUN fait que les
+  // quatre clés d'hier portent déjà — il porte ce qu'elles ne savent pas
+  // dire : la PROVENANCE de chaque valeur (qui, quand, par quel canal) et les
+  // CORRECTIONS avec leur catégorie, leur texte et leur « gesehen ». Perdre
+  // cette clé, ce serait garder les heures et perdre qui les a déclarées :
+  // une présence sans auteur ne se conteste pas, et une correction sans
+  // catégorie ne se relit pas six mois plus tard.
+  "state:zeitbefunde",
+  // 30.09.2026 · D5 — LE REGISTRE DES RELANCES DE TÂCHES (F6, D2 :
+  // `modules/todo/repository.js`). Il ne porte aucune tâche : il porte ce qui
+  // a DÉJÀ été relancé, une ligne par tâche et par jour, et c'est la seule
+  // chose qui empêche une relance de repartir à chaque ouverture d'écran.
+  // Perdre cette clé, ce serait rendre toutes les relances neuves d'un coup :
+  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de
+  // toutes ses tâches en retard. Elle rejoint donc la sauvegarde — et la
+  // sauvegarde SEULE : un Werksreset a le droit de repartir de zéro, puisque
+  // les tâches, elles, partent avec lui.
+  "state:aufgabenerinnerung",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",
@@ -414,8 +490,16 @@ const RESET_DEFAULTS = {
   "state:fuelwk": {},
   "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },
   "state:hinweise": {}, "state:ist": {},
+  // 01.10.2026 · S3 — la forme vide des dossiers de chaîne : la liste existe,
+  // et elle est VIDE. « Aucune chaîne n'a été ouverte » est un fait ; `null`
+  // serait un inconnu, et la porte le lit déjà comme tel (`sGet(KETTEN_KEY, null)`).
+  "state:ketten": [],
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
+  // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,
+  // et elle est VIDE. « Aucune semaine n'a été close » est un fait ; `null`
+  // aurait été un inconnu, et la lecture s'en serait défendue toute seule.
+  "state:ln_postfach": { kwAbschluesse: [] },
   "state:msgs": [], "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
   "state:notifstatus": {}, "state:planungsfaelle": [], "state:psaq": {}, "state:qualis": [],
   "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {},

@@ -21,9 +21,18 @@
 //  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
 //  actuelle, aucune requête réseau).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen }
+  from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../../lib/woche.js";
+// S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
+// lettre du gabarit. Les tables sont le SECOND chemin d'enregistrement de la
+// semaine ; sans ces deux-là, ce que la porte d'écriture vient de poser
+// partirait en silence dès qu'une semaine passe par le backend.
+import { nachweisNormalisieren, buchstabeVon } from "../../lib/nachweis.js";
+// W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
+// ce fichier-ci tient la porte, `planMerge.js` tient la règle.
+import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -33,7 +42,7 @@ import { matNormalisieren, istAtws, boxenZahl } from "../../lib/atws.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { verlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufAkteur, logEreignis } from "../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
@@ -200,6 +209,20 @@ export function weekToRows(week) {
           // JSON.stringify — une Schicht sans note ecrit la meme colonne
           // `notiz` qu'avant, octet pour octet.
           ...(zTag ? { z: zTag } : {}),
+          // S1 (29.09.2026, clause 231) : le Nachweis du KASTEN voyage ici,
+          // redondant d'une Schicht à l'autre du même Kasten — exactement
+          // comme `addr`, `titel` et `bsid`, et pour la même raison : les
+          // tables ne modélisent que les JOURS, et un Kasten n'y a pas de
+          // ligne à lui.
+          //
+          // CE QUE CELA NE RATTRAPE PAS, ET QUI SE DIT : un Kasten dont AUCUN
+          // jour n'est occupé n'atteint pas les tables du tout — `weekToRows`
+          // ne lui écrit aucune ligne, et `rowsToWeek` retire ses trous
+          // d'index. Son `addr`, son `rechnr` et ses `bsid` s'y perdaient déjà
+          // avant ce champ ; le Nachweis ne fait pas exception. Ce n'est pas
+          // une régression, c'est une limite du chemin des tables, et le
+          // chemin KV (`packWeek`) la couvre.
+          ...(nachweisNormalisieren(b.nachweis) ? { nw: nachweisNormalisieren(b.nachweis) } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -210,6 +233,13 @@ export function weekToRows(week) {
             if (x.maId || x.abMaId) a.push(x.maId || "", x.abMaId || "");
             // 17.09.2026 : index 6 = Zweitfunktion, même doctrine que packWeek.
             if (x.zweitfunktion) { while (a.length < 6) a.push(""); a.push(x.zweitfunktion); }
+            // S1 : index 7 = `lnwBuchstabe`, la surcharge de la lettre du
+            // gabarit. Même doctrine encore : posé seulement quand il existe,
+            // les places d'avant comblées à vide pour que la position reste
+            // stable. Une ligne sans surcharge écrit la même colonne `notiz`
+            // qu'avant, octet pour octet.
+            const lb = buchstabeVon(x.lnwBuchstabe);
+            if (lb) { while (a.length < 7) a.push(""); a.push(lb); }
             return a;
           }),
           // Update 15 : index 5 = `boxen`, posé seulement pour un ATWS qui en
@@ -274,6 +304,12 @@ export function rowsToWeek(tag, schichtRows) {
     if (neu) b.days = b.days.map((D, i) => ({ ...D, sid: abgeleiteteSid(tag, x.bi, i) }));
     if (Array.isArray(x.bsid)) x.bsid.forEach((s, i) => { if (s && b.days[i]) b.days[i].sid = s; });
     b.addr = b.addr || x.addr; b.rechnr = b.rechnr || x.rechnr;
+    // S1 : le Nachweis du Kasten. Il n'est RESTITUÉ que s'il a été enregistré
+    // — un Kasten ancien n'a donc pas ce champ du tout et se relit « zu
+    // ergänzen », jamais un gabarit ni un Kunde supposés. Le premier jour qui
+    // en porte un fixe la valeur : elle est la même sur toutes les Schichten
+    // du Kasten, puisqu'elle y est écrite redondante.
+    if (!b.nachweis) { const nw = nachweisNormalisieren(x.nw); if (nw) b.nachweis = nw; }
     b.titles[x.t] = x.titel || "";
     const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,
@@ -285,9 +321,15 @@ export function rowsToWeek(tag, schichtRows) {
       ...(zTag ? { z: zTag } : {}) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
+      // S1 : la lettre du gabarit n'est restituée que si elle a été
+      // enregistrée ET qu'elle est bien une lettre — même règle que `z` et
+      // `boxen`, la relecture n'invente pas un champ. Une valeur qui n'est
+      // pas une lettre du catalogue est EFFACÉE et non rabattue : elle
+      // s'imprimerait sur un document facturé.
+      const lb = buchstabeVon(row[7]);
       b.pers[pi].perDay[x.t] = { funktion: row[0] || "", gemeldet: row[1] || "",
         abgerechnet: row[2] || "", auto: row[3] || "", maId: row[4] || "", abMaId: row[5] || "",
-        zweitfunktion: row[6] || "" };
+        zweitfunktion: row[6] || "", ...(lb ? { lnwBuchstabe: lb } : {}) };
     });
     (x.m || []).forEach((m) => b.mat.push(matNormalisieren({ tag: x.t, name: m[0], menge: m[1],
       status: m[2], standort: m[3], einheit: m[4] || "",
@@ -536,15 +578,109 @@ async function planRechtFehler(tag, week) {
   return `Keine Berechtigung: Rolle „${drole}“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung`;
 }
 
+// ============================================================
+//  W2 · 29.09.2026 — PLUSIEURS PLANIFICATEURS SUR LA MÊME SEMAINE.
+//  Clause 241 ② : « Plusieur personne doivent pouvoir programmer le plan en
+//  meme temps sans qu il y ai collision. »
+//
+//  LE CHEMIN, EN QUATRE LIGNES.
+//   ① La semaine que CETTE page a lue du serveur est retenue (`_basis`). Elle
+//      n'est retenue QUE si la lecture est venue du serveur — `frischGelesen`
+//      (storage.js, 24.09) : un repli hors ligne n'est pas une base, et fusionner
+//      dessus reposerait un repli par-dessus la valeur réelle.
+//   ② L'écriture passe par la FILE DE LA CLÉ (`sSeriell`, « une file par clé :
+//      tous les écrivains ») : deux gestes du même onglet ne se chevauchent
+//      plus, et les dix reprises de `mitWiederholung` deviennent utiles —
+//      parce que la mutation, ICI, RELIT le serveur à chaque essai. C'est ce
+//      que `writeWeek` ne pouvait pas faire : sa mutation est « écris ce
+//      blob », et la rejouer réapplique l'état périmé.
+//   ③ Ce qui est relu est FUSIONNÉ avec ma saisie sur la base — chemin par
+//      chemin, Kasten par Kasten, par identité de `sid` et non par index.
+//   ④ Les conflits RÉELS ne sont jamais tranchés ici : ils sont gardés par
+//      semaine et rendus à l'appelant, qui pose la question (`PlanKonflikte`).
+//
+//  LA GARDE DU n°428 NE S'AFFAIBLIT PAS. Sans base de confiance, il n'y a pas
+//  de fusion : la porte retombe mot pour mot sur `writeWeek`, refus compris.
+//  Une page périmée ne réécrit toujours pas sans condition — la condition,
+//  quand elle existe, s'appelle maintenant « fusion ».
+//
+//  ET LE CHEMIN TABLES (F3) RESTE COHÉRENT : la fusion travaille sur la forme
+//  DÉPLIÉE et remet le résultat à `writeWeek`, qui décide seule du backend.
+//  `weekToRows` reçoit donc la semaine fusionnée, jamais la mienne. Le miroir
+//  tables n'a pas de version à lui : il est reconstruit du KV, qui reste la
+//  vérité (en-tête du fichier).
+// ============================================================
+/** La semaine telle que CETTE page l'a lue du serveur, par tag : la base de
+ *  la fusion. Pliée (`packWeek`), pour ne rien garder de vivant. */
+const _basis = new Map();
+/** Les conflits qu'une fusion n'a pas pu trancher, par tag. Ils vivent ICI et
+ *  non dans le magasin partagé, et c'est un choix : un conflit est un fait de
+ *  MA session (ma saisie non enregistrée contre la valeur enregistrée), pas un
+ *  fait de la semaine. L'écrire dans `plan:week:` le montrerait au collègue
+ *  comme une décision qui n'est pas la sienne, et serait une écriture de plus
+ *  sur la clé même qui se dispute. */
+const _konflikte = new Map();
+/** 90 s : trois battements de 30 s ratés avant qu'un collègue disparaisse de
+ *  l'écran. Assez long pour qu'un tunnel ne l'efface pas, assez court pour
+ *  qu'un onglet fermé ne hante pas le Kasten. */
+export const PRAESENZ_TTL_MS = 90000;
+export const praesenzKey = (tag) => "plan:praesenz:" + tag;
+let _sitzung = null;
+/** L'identité de CETTE page — pas celle de la personne. Elle ne sert qu'à
+ *  distinguer deux onglets ; aucune donnée de personne n'y entre. */
+export function sitzungsKennung() {
+  if (!_sitzung) {
+    _sitzung = (typeof crypto !== "undefined" && crypto.randomUUID)
+      ? "sz-" + crypto.randomUUID().slice(0, 12)
+      : "sz-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+  return _sitzung;
+}
+/** La base retenue pour ce tag, dépliée — ou `null` si cette page n'a jamais
+ *  lu cette semaine au serveur. `null` n'est pas `{}` : l'appelant DOIT voir
+ *  la différence, parce que sans base il n'y a pas de fusion possible. */
+export function planBasis(tag) {
+  const p = _basis.get(tag);
+  return p ? unpackWeek(p) : null;
+}
+function basisMerken(tag, week) {
+  if (!frischGelesen("plan:week:" + tag)) { _basis.delete(tag); return; }
+  _basis.set(tag, packWeek(week || { tag, monday: null, blocks: [] }));
+}
+/** Remettre la base EXACTEMENT où elle était. Sert quand une écriture
+ *  fusionnée n'aboutit pas : la relecture qu'elle a faite en chemin a déplacé
+ *  la base, et repartir de cette base-là ferait passer les changements du
+ *  COLLÈGUE pour les miens au prochain essai — c'est-à-dire les annulerait. */
+function basisZurueck(tag, week) {
+  if (week) _basis.set(tag, packWeek(week)); else _basis.delete(tag);
+}
+/** Qui plante ce tag en ce moment, d'après le magasin — les entrées périmées
+ *  ne sont jamais rendues. Fonction pure sur l'objet lu, pour le banc. */
+export function praesenzLebend(roh, jetzt = Date.now()) {
+  return Object.entries(roh && typeof roh === "object" ? roh : {})
+    .filter(([, e]) => e && typeof e === "object" && (Number(e.bis) || 0) > jetzt)
+    .map(([sz, e]) => ({
+      sitzung: sz, name: String(e.name || ""),
+      kasten: String(e.kasten || ""), seit: e.seit || null,
+    }))
+    .sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")));
+}
+
 const _planungRepositoryRoh = {
   /** Semaine dépliée (unpackWeek) ou null. */
   /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
    *  null et la semaine disparaîtrait de l'app. Repli KV : la structure vide
    *  (blocs, titres) reste visible et planifiable. */
   async readWeek(tag) {
-    if (planungBackend() !== "tables") return kv.readWeek(tag);
+    if (planungBackend() !== "tables") {
+      const w = await kv.readWeek(tag);
+      basisMerken(tag, w);                        // W2 : la base de la fusion
+      return w;
+    }
     const w = await readWeekTables(tag);
-    return w || kv.readWeek(tag);
+    const raus = w || await kv.readWeek(tag);
+    basisMerken(tag, raus);
+    return raus;
   },
 
   /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
@@ -562,10 +698,205 @@ const _planungRepositoryRoh = {
       // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
       await kv.writeWeek(tag, week);
       await queueTablesWrite(tag, week);
+      basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
       return;
     }
     await kv.writeWeek(tag, week);
     if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
+    basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+  },
+
+  // ------------------------------------------------------------
+  //  W2 · LA PORTE QUI FUSIONNE AVANT D'ÉCRIRE (clause 241 ②).
+  //
+  //  Elle ne remplace pas `writeWeek` : elle l'entoure. Le droit, le backend,
+  //  le miroir tables et le dernier souffle restent exactement où ils sont.
+  //
+  //  Rend, TOUJOURS, un compte rendu — jamais un `undefined` qui laisse
+  //  croire que tout va bien :
+  //    { gespeichert, zusammengefuehrt, woche, uebernommen, konflikte, hinweise }
+  //
+  //  `woche` N'EST PAS UN CONFORT, C'EST LA CONDITION DU GESTE SUIVANT.
+  //  Après une fusion, le magasin porte MA saisie ET celle du collègue ; mon
+  //  écran, lui, ne porte que la mienne. Si l'appelant garde son objet, sa
+  //  PROCHAINE sauvegarde se comparera à une base qui contient déjà le
+  //  travail du collègue — et tout ce qu'il a écrit passerait pour une
+  //  suppression de ma part. L'appelant DOIT donc reposer `woche` dans son
+  //  état dès qu'elle revient. C'est écrit ici, et le banc le mesure.
+  // ------------------------------------------------------------
+  async writeWeekZusammengefuehrt(tag, week) {
+    // Le droit AVANT tout, et c'est la MÊME serrure que `writeWeek` (elle
+    // connaît la colonne LN et la colonne Material, qu'un domaine ne sait pas
+    // dire) : une porte qui fusionne ne doit pas être une porte plus large.
+    const rf = await planRechtFehler(tag, week);
+    if (rf) throw new Error(rf);
+    // LA BASE EST CAPTURÉE ICI, UNE FOIS, ET HORS DE LA FILE. `mitWiederholung`
+    // rejoue la mutation entière à chaque collision ; si la base était relue à
+    // l'intérieur, le second essai partirait de la version que le PREMIER
+    // essai vient de lire — et tout ce que le collègue avait enregistré entre
+    // les deux passerait pour une saisie à moi, donc serait défait.
+    const basis = planBasis(tag);
+    // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
+    // réécrit pas sans condition — et la condition, c'est la base.
+    if (!basis) {
+      await this.writeWeek(tag, week);
+      return { gespeichert: true, zusammengefuehrt: false, woche: week, uebernommen: [], konflikte: [], hinweise: [] };
+    }
+    return sSeriell("plan:week:" + tag, async () => {
+      const server = await this.readWeek(tag);
+      // Le second enregistrement qui ne change rien ne part pas : il ne ferait
+      // que consommer une version et réveiller le CAS du voisin (K1690).
+      const unveraendert = gleichwertig(server, week);
+      if (unveraendert) {
+        return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
+      }
+      const f = planZusammenfuehren(basis, week, server);
+      try { await this.writeWeek(tag, f.ergebnis); }
+      catch (e) { basisZurueck(tag, basis); throw e; }
+      _konflikte.set(tag, f.konflikte);
+      // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
+      // deux personnes : une semaine enregistrée sans que le serveur ait bougé
+      // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
+      if (!gleichwertig(server, basis)) {
+        try {
+          await logEreignis({
+            domaene: "plan", aktion: "plan_zusammengefuehrt", ref: tag,
+            details: { tag, uebernommen: f.uebernommen.length, strittig: f.konflikte.length },
+          });
+        } catch (e) { console.warn("[planung] Verlauf der Zusammenführung", e); }
+      }
+      return {
+        gespeichert: true, zusammengefuehrt: true, woche: f.ergebnis,
+        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: f.hinweise,
+      };
+    });
+  },
+
+  /** Les conflits que la dernière fusion de ce tag n'a pas tranchés — `null`
+   *  quand aucune fusion n'a eu lieu, `[]` quand il n'y en avait aucun. La
+   *  différence compte : « pas encore mesuré » n'est pas « aucun ». */
+  offeneKonflikte(tag) {
+    return _konflikte.has(tag) ? _konflikte.get(tag) : null;
+  },
+
+  // ------------------------------------------------------------
+  //  W2 · LA RÉPONSE À UN CONFLIT, exécutée par la même porte.
+  //  `wahl` : "meins" repose MA valeur au chemin nommé ; "server" laisse celle
+  //  qui est enregistrée. Aucun défaut : l'appelant a choisi, ou il n'appelle
+  //  pas. `grund` est inscrit au journal tel qu'il vient de l'écran.
+  // ------------------------------------------------------------
+  async planKonfliktWahlSetzen(tag, pfad, wahl, grund) {
+    const offen = _konflikte.get(tag) || [];
+    // L'ADRESSE STABLE D'UN CONFLIT, C'EST SON CHEMIN : deux réponses au même
+    // conflit ne peuvent pas s'empiler, la seconde ne le trouve plus.
+    const wo = offen.findIndex((x) => x && x.pfad === pfad);
+    // Un conflit qu'on ne connaît pas ne se tranche pas à l'aveugle — et le
+    // second clic sur le même bouton retrouve exactement ce refus-là.
+    if (wo < 0) return { gesetzt: false, grund: "unbekannter Pfad" };
+    const k = offen[wo];
+    const bleibt = offen.filter((x) => x && x.pfad !== pfad);
+    if (wahl !== "meins") {
+      _konflikte.set(tag, bleibt);
+      await logEreignis({
+        domaene: "plan", aktion: "plan_konflikt_geloest", ref: tag,
+        grund: grund || "die andere Eingabe behalten", details: { tag, pfad, wahl: "server" },
+      });
+      return { gesetzt: true, wahl: "server", offen: bleibt };
+    }
+    const jetzt = await this.readWeek(tag);
+    const ang = konfliktAnwenden(jetzt, pfad, k.meins);
+    // Le Kasten a disparu entre-temps : RIEN n'est posé, et on le dit. Une
+    // valeur écrite au hasard d'un chemin mort serait pire que le conflit.
+    if (!ang.gesetzt) return { gesetzt: false, grund: "Pfad gibt es nicht mehr" };
+    const r = await this.writeWeekZusammengefuehrt(tag, ang.woche);
+    // Les conflits que la nouvelle fusion a trouvés s'ajoutent à ceux qui
+    // restaient : la porte imbriquée n'a mesuré que le chemin qu'on vient de
+    // trancher, elle ne sait rien des autres.
+    const neu = (r.konflikte || []).filter((x) => !bleibt.some((y) => y.pfad === x.pfad));
+    _konflikte.set(tag, bleibt.concat(neu));
+    await logEreignis({
+      domaene: "plan", aktion: "plan_konflikt_geloest", ref: tag,
+      grund: grund || "meine Eingabe behalten", details: { tag, pfad, wahl: "meins" },
+    });
+    return { gesetzt: true, wahl: "meins", woche: r.woche, offen: _konflikte.get(tag) };
+  },
+
+  // ------------------------------------------------------------
+  //  W2 · « WER PLANT GERADE » — best-effort, jamais bloquant.
+  //
+  //  POURQUOI LE MAGASIN ET NON UN CANAL. `data/broadcast.js` passe par un
+  //  canal Realtime privé — il traverse donc bien les navigateurs — mais il
+  //  n'expose AUCUN envoi (il ne fait qu'invalider des requêtes) et il est un
+  //  no-op sans Supabase : en démo, en local et au banc, personne ne verrait
+  //  personne. Une clé légère se lit et s'écrit dans les trois mondes, et se
+  //  MESURE. Elle est séparée de `plan:week:` : sa version ne se dispute
+  //  jamais avec celle du plan.
+  //
+  //  AUCUNE DONNÉE HORS APP : le nom vient du profil de session
+  //  (`verlaufAkteur`), l'identifiant d'onglet ne dit rien de personne.
+  // ------------------------------------------------------------
+  //  JAMAIS BLOQUANTE, ET JAMAIS MUETTE : elle passe par la file de SA clé
+  //  (donc les dix reprises, et sa mutation RELIT), et si elle échoue quand
+  //  même, elle REND son échec au lieu de lever. Une pastille qui ne se pose
+  //  pas ne doit pas empêcher quelqu'un de planifier — mais l'appelant a le
+  //  droit de savoir qu'elle n'est pas posée.
+  async praesenzSetzen(tag, kasten) {
+    const sz = sitzungsKennung();
+    const a = verlaufAkteur();
+    return sSeriell(praesenzKey(tag), async () => {
+      const jetzt = Date.now();
+      const alt = await sGet(praesenzKey(tag), {}) || {};
+      const vorher = alt[sz] || null;
+      const selberKasten = !!vorher && String(vorher.kasten || "") === String(kasten || "");
+      // Le battement qui ne dit rien de neuf n'écrit pas : sinon la clé
+      // partirait au réseau toutes les 30 s par onglet, pour rien.
+      if (selberKasten && Number(vorher.bis) > jetzt + PRAESENZ_TTL_MS / 3) {
+        return { gesetzt: false, unveraendert: true };
+      }
+      const lebend = {};
+      for (const e of praesenzLebend(alt, jetzt)) if (e.sitzung !== sz) lebend[e.sitzung] = alt[e.sitzung];
+      lebend[sz] = {
+        name: (a && a.name) || "", kasten: String(kasten || ""),
+        seit: (vorher && vorher.seit) || new Date(jetzt).toISOString(),
+        bis: jetzt + PRAESENZ_TTL_MS,
+      };
+      try { await sSet(praesenzKey(tag), lebend); }
+      catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht gesetzt" }; }
+      if (!selberKasten) {
+        // UN SEUL ACTE, et c'est bien un acte : prendre un Kasten en main.
+        // C'est lui qui, plus tard, donne un nom et une heure à la question
+        // « qui a écrit cela ? » quand la présence de 90 s aura expiré.
+        try {
+          await logEreignis({ domaene: "plan", aktion: "plan_kasten_uebernommen", ref: tag,
+            details: { tag, kasten: String(kasten || "") } });
+        } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
+      }
+      return { gesetzt: true, sitzung: sz };
+    });
+  },
+
+  /** Je quitte ce tag : ma pastille part tout de suite, sans attendre le TTL. */
+  async praesenzVerlassen(tag) {
+    const sz = sitzungsKennung();
+    return sSeriell(praesenzKey(tag), async () => {
+      const alt = await sGet(praesenzKey(tag), {}) || {};
+      if (!alt[sz]) return { gesetzt: false, unveraendert: true };
+      const rest = {};
+      for (const e of praesenzLebend(alt, Date.now())) if (e.sitzung !== sz) rest[e.sitzung] = alt[e.sitzung];
+      try { await sSet(praesenzKey(tag), rest); }
+      catch (e) { return { gesetzt: false, grund: (e && e.message) || "Präsenz nicht entfernt" }; }
+      try {
+        await logEreignis({ domaene: "plan", aktion: "plan_kasten_freigegeben", ref: tag, details: { tag } });
+      } catch (e) { console.warn("[planung] Verlauf der Präsenz", e); }
+      return { gesetzt: true };
+    });
+  },
+
+  /** Qui plante cette semaine, moi excepté. Lecture pure. */
+  async praesenzLesen(tag) {
+    const roh = await sGet(praesenzKey(tag), {});
+    const sz = sitzungsKennung();
+    return praesenzLebend(roh).filter((e) => e.sitzung !== sz);
   },
 
   // ------------------------------------------------------------
@@ -623,6 +954,14 @@ const _planungRepositoryRoh = {
 // LN-Management quand la seule chose qui change est la COLONNE LN — une
 // nuance qu'un domaine ne sait pas dire, et que la garde grossière a
 // cassée à son premier essai (banc du 11.09, la colonne LN du plan).
+// W2 (29.09.2026) — `writeWeekZusammengefuehrt` sort de la garde de domaine
+// POUR LA MÊME RAISON que `writeWeek`, et pas une autre : elle appelle
+// `planRechtFehler`, qui est PLUS FINE que le domaine (colonne LN, colonne
+// Material). Une porte qui fusionne ne doit surtout pas être plus large que
+// celle qu'elle entoure. Les trois autres portes neuves — la réponse à un
+// conflit et les deux de la présence — n'ont aucune raison d'être plus fines :
+// elles passent par la garde du domaine comme tout le monde.
 export const planungRepository = mitWache(_planungRepositoryRoh,
-  torWache("plan", { ohneWache: ["writeWeek"] }), { nurLesen: ["readWeek", "listWeeks"] });
+  torWache("plan", { ohneWache: ["writeWeek", "writeWeekZusammengefuehrt"] }),
+  { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"] });
 

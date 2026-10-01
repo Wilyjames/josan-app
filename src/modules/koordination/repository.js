@@ -51,7 +51,11 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // l Abteilung, puis Prufung de celui qui a pose (abschliessen ou rendre).
   ZIEL_URTEIL, ZIEL_MELDBAR, ZIEL_POSEUR_STANDARD, zielPoseur,
   darfZielMelden, darfZielPruefen,
-  aufgabePoseur, darfAufgabeMelden, darfAufgabePruefen,
+  // 29.09.2026 — D2 : `darfAufgabeMelden` et `darfAufgabePruefen` ne sont
+  // plus appelés ICI, mais ils n'ont pas bougé d'un mot : c'est
+  // `aufgabeStatusFehler` (todo/aufgabe.js) qui les consulte, avec les trois
+  // règles neuves, pour que l'écran et la porte lisent le MÊME juge.
+  aufgabePoseur,
   // 04.09.2026 (14 h 25 / 14 h 32) - la cloche des trois lecteurs, et
   // l archive d un rapport (qui a le droit, et ce que l archive change).
   berichtGemeldetNotifs, darfBerichtArchivieren,
@@ -60,7 +64,21 @@ import { todoFehler, zielFehler, berichtFehler, TODO_STATUS, ZIEL_STATUS,
   // in Bearbeitung -> erledigt), l accuse de reception chez l auteur et la
   // piece jointe. La porte ne recopie AUCUNE de ces regles : elle les lit.
   darfBerichteLesen, sichtbareBerichte, istBerichtStatus, berichtStatusRoh,
-  berichtAnlagen, darfAnlageEntfernen, berichtGelesenNotif } from "./logic.js";
+  berichtAnlagen, darfAnlageEntfernen, berichtGelesenNotif,
+  // 29.09.2026 - MISSION D3 (update 6) : les deux champs neufs du rapport
+  // (Baustelle, Schicht), le complement date apres depot et sa cloche. La
+  // porte ne recopie aucune de ces regles : elle les lit.
+  darfAnlageNachreichen, anlageFehler, berichtAnlageNachgereichtNotifs, berichtText,
+} from "./logic.js";
+// ------------------------------------------------------------
+//  29.09.2026 — MISSION D2 (F6) : la colonne vertébrale de la tâche.
+//  Le SENS de l'import : `todo/aufgabe.js` ne lit que `koordination/logic.js`
+//  (une feuille : elle n'importe aucun repository), donc aucun cycle ne se
+//  referme. La porte appelle les règles ; elle n'en recopie pas une seule,
+//  et le panneau de D2 appellera les mêmes pour poser ses `title`.
+// ------------------------------------------------------------
+import { aufgabeStatusFehler, urteilRolle, anlagenVerbot, erinnerungsId }
+  from "../todo/aufgabe.js";
 // 03.09.2026 — Renvoi #13 : `verlaufAkteur()` rejoint les imports. C'est la
 // MÊME source de personne que `logEreignis` consulte en dernier recours
 // (n°159) : la cloche et le journal nomment donc le même auteur, ou personne.
@@ -76,7 +94,16 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // 04.09.2026 (19 h 55 / 20 h 00) - les cloches qui REMONTENT vers celui qui
   // a pose, et le verdict qu il rend sur une Aufgabe.
   zielRueckmeldungNotif, aufgabeRueckmeldungNotif,
-  aufgabeUrteilNotif, aufgabePruefungAufgehobenNotif } from "../notifications/ereignisse.js";
+  aufgabeUrteilNotif, aufgabePruefungAufgehobenNotif,
+  // 29.09.2026 · D4 — l Abteilung qui attendait le fait apprend qu il a ete
+  // tranche, et par quel motif ; et elle apprend aussi qu on est revenu
+  // dessus. Une decision muette laisserait chercher une anomalie close.
+  entscheidungGeschlossenNotif, entscheidungGeoeffnetNotif,
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — le report, le refus motivé et leur
+  // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
+  // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
+  entscheidungVertagtNotif, entscheidungAbgelehntNotif,
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -115,9 +142,55 @@ const uid = () =>
     ? crypto.randomUUID()
     : "ko-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 
-const LEER = { todos: [], ziele: [], berichte: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}) });
+// 29.09.2026 · D4 — LE REGISTRE DES DÉCISIONS NOMMÉES (F5).
+//
+// `entscheidungen` n'est PAS une liste d'anomalies : les faits sont produits
+// par les quinze règles de `lib/entscheidungen.js` et ne se stockent nulle
+// part. Ce registre ne garde QUE les décisions qu'un humain a nommées —
+// « ce fait est clos, et voici pourquoi ». C'est le `welt.akten` que la file
+// consulte pour savoir ce qui ne doit plus revenir, et la SEULE façon de
+// fermer un fait qui n'a pas disparu de lui-même.
+//
+// Un registre absent vaut liste vide, et c'est juste ICI — contrairement à
+// une mesure, ce magasin EST la source : s'il ne porte rien, c'est que
+// personne n'a rien décidé. Une source de mesure, elle, ne se remplit jamais
+// d'un zéro par défaut (n°450) — voir `weltFuerKoordination`, sichten.js.
+// 01.10.2026 · S4 (Wortlaut 274, §9) — `entscheidungAufschuebe` EST UN
+// CINQUIÈME TIROIR, ET PAS UNE SECONDE FILE. Un report ou un refus ne FERME
+// pas un fait : `entscheidungen` est le registre des décisions qui ferment,
+// celui-ci porte celles qui ne ferment rien. Les mêler aurait fait
+// disparaître de la file un fait simplement repoussé — « un refus répété
+// n'efface pas une obligation active », et un report encore moins.
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] };
+const norm = (s) => ({ ...LEER, ...(s || {}),
+  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [] });
 const jetzt = () => new Date().toISOString();
+
+// ------------------------------------------------------------
+//  29.09.2026 · MISSION D3 — LA LISTE DE LECTURE, REPRISE ET JAMAIS
+//  FABRIQUÉE.
+//
+//  Avant aujourd'hui, le magasin ne gardait qu'UN fait de lecture : la
+//  PREMIÈRE ouverture (`gelesenAm` / `gelesenVon` / `gelesenRolle`). Le
+//  reprendre dans la liste n'invente rien — c'est la seule ligne qui ait
+//  jamais existé, et l'ignorer la perdrait. Ce qu'on ne reprend PAS, c'est
+//  ce que personne n'a écrit : aucun lecteur n'est deviné.
+// ------------------------------------------------------------
+function leseListe(b) {
+  const x = b || {};
+  if (Array.isArray(x.leseHistorie)) return x.leseHistorie;
+  return x.gelesenAm
+    ? [{ ts: x.gelesenAm, wer: clean(x.gelesenVon) || null, rolle: clean(x.gelesenRolle) || null }]
+    : [];
+}
+
+/** Cette PERSONNE est-elle déjà inscrite ? La liste nomme les lecteurs, pas
+ *  les ouvertures : sans cette garde elle grandirait d'une ligne par clic. */
+function schonGelesenVon(liste, wer, rolle) {
+  return (liste || []).some((e) => e
+    && (clean(e.wer) || null) === (wer || null)
+    && (clean(e.rolle) || null) === (rolle || null));
+}
 
 const kv = {
   // ------------------------------------------------------------
@@ -147,7 +220,15 @@ const kv = {
     const S = norm(await sGet(KOORD_KEY, null));
     const wer = clean(drole);
     return { todos: S.todos, ziele: S.ziele,
-      berichte: wer ? sichtbareBerichte(S.berichte, { drole: wer, akteur, schreibRechte }) : S.berichte };
+      berichte: wer ? sichtbareBerichte(S.berichte, { drole: wer, akteur, schreibRechte }) : S.berichte,
+      // 29.09.2026 · D4 — le registre des décisions nommées voyage avec le
+      // reste : sans lui, la file rouvrirait à chaque chargement un fait que
+      // quelqu'un a fermé hier, avec son motif.
+      entscheidungen: S.entscheidungen,
+      // 01.10.2026 · S4 — les reports et les refus motivés voyagent avec le
+      // reste. Sans eux, le Kompass redemanderait chaque matin ce qu'on a
+      // accepté de repousser hier, et le refus d'avant-hier serait muet.
+      entscheidungAufschuebe: S.entscheidungAufschuebe };
   },
 
   // ---------- TODOS ----------
@@ -155,6 +236,12 @@ const kv = {
   async todoSpeichern(t) {
     const fehler = todoFehler(t);
     if (fehler) throw new Error(fehler);
+    // 29.09.2026 — D2 : LES PIÈCES RESTENT SUR LEUR SOURCE. Une tâche née
+    // d'un Bericht ou d'un LN ne recopie pas les pièces du dossier : elle le
+    // RÉFÉRENCE (`refTabelle` + `refId`). Deux copies d'une même pièce
+    // divergent au premier retrait, et c'est celle du dossier qui fait foi.
+    const anlagen = anlagenVerbot(t);
+    if (anlagen) throw new Error(anlagen);
     const S = norm(await sGet(KOORD_KEY, null));
     const bisher = t.id && S.todos.find((x) => x.id === t.id);
     // « Une correction de titre efface la delegation (quelle, zugewiesenVon,
@@ -203,6 +290,33 @@ const kv = {
       organisationDeadline: uebernehmen("organisationDeadline", null),
       refTabelle: t.refTabelle || null,
       refId: t.refId || null,
+      // ------------------------------------------------------------
+      //  29.09.2026 — MISSION D2 (F6), concept update 8. SIX CHAMPS QUE LA
+      //  PORTE JETAIT EN SILENCE.
+      //
+      //  `felder` est une liste BLANCHE : ce qu'elle ne nomme pas n'entre
+      //  pas dans le magasin, sans erreur et sans trace. D1 (la file unique)
+      //  passe déjà `baustelle` et `sid` à cette porte depuis le 29.09
+      //  (`uebernahmeAufgabe`) — les deux tombaient ici, et la tâche née
+      //  d'une décision arrivait chez son porteur sans dire de QUEL chantier
+      //  ni de quelle Schicht elle parle. C'est le tort le plus discret de
+      //  tous : la porte répond « enregistré » et la moitié du fait manque.
+      //
+      //  Les quatre autres sont ceux que le concept ajoute : le motif de
+      //  blocage, la dépendance, la preuve de réalisation, et le fait que le
+      //  poseur l'EXIGE ou non. Même règle de conservation que les voisins :
+      //  ce que l'appelant ne NOMME pas est conservé.
+      // ------------------------------------------------------------
+      baustelle: uebernehmen("baustelle", null),
+      sid: uebernehmen("sid", null),
+      blockGrund: uebernehmen("blockGrund", null),
+      abhaengigVon: uebernehmen("abhaengigVon", null),
+      nachweis: uebernehmen("nachweis", null),
+      // Un booléen ne passe pas par `uebernehmen` : `false || null` vaudrait
+      // `null`, et « le poseur a décidé que non » se lirait « il n'a rien dit ».
+      nachweisPflicht: t.nachweisPflicht !== undefined
+        ? !!t.nachweisPflicht
+        : !!(bisher && bisher.nachweisPflicht),
       // Cahier §13 (Bloc 5.2) : une tâche porte ses PIÈCES JOINTES —
       // [{dateiId, name}] via le mécanisme file: existant. Bloc 26 : comme
       // les sous-tâches, préservées quand l'appelant ne les renvoie pas.
@@ -274,24 +388,58 @@ const kv = {
   //     elles refusent la Rückmeldung d'un service tiers et la Prüfung de qui
   //     n'a pas donné la tâche.
   // ------------------------------------------------------------
-  async todoStatus({ id, status, wer, rolle, nachbesserung }) {
+  async todoStatus({ id, status, wer, rolle, nachbesserung, blockGrund, nachweis }) {
     if (!TODO_STATUS.includes(status)) throw new Error("Unbekannter Status");
     const S = norm(await sGet(KOORD_KEY, null));
     const t = S.todos.find((x) => x.id === id);
     if (!t) throw new Error("Aufgabe nicht gefunden");
-    const alsRolle = (rolle === undefined || rolle === null || rolle === "") ? null : String(rolle);
-    if (alsRolle) {
-      if (status === "erledigt" && !darfAufgabeMelden(t, alsRolle))
-        throw new Error("Nur die zuständige Abteilung kann diese Aufgabe melden");
-      if ((status === "geprueft" || status === "unzureichend") && !darfAufgabePruefen(t, alsRolle))
-        throw new Error("Nur wer die Aufgabe gegeben hat, kann sie prüfen");
-    }
+    // ------------------------------------------------------------
+    //  29.09.2026 — MISSION D2 (F6), concept update 8 : « UN EXÉCUTANT NE
+    //  S'AUTO-VALIDE PAS ; LA GARDE DE RÔLE EST FERMÉE. »
+    //
+    //  ELLE NE L'ÉTAIT PAS, ET LE TROU AVAIT UN NOM : `if (alsRolle)`. Les
+    //  deux gardes du 04.09 ne se levaient que si l'appelant NOMMAIT sa
+    //  rolle — taire l'argument suffisait à passer. L'écran « Alle
+    //  Aufgaben » l'avait déjà payé une fois (17.09 : « les deux gardes
+    //  étaient dormantes ici »), et le correctif d'alors nommait la rolle
+    //  À L'ÉCRAN : il corrigeait UN appelant, pas la porte.
+    //
+    //  DEUX FERMETURES, DE NATURES DIFFÉRENTES (todo/aufgabe.js, ③) :
+    //   · la rolle se RÉSOUT — à défaut d'argument, celle de la SESSION
+    //     (`verlaufAkteur().drole`, posée au login). Hors session la garde se
+    //     tait, exactement comme `lib/torwache.js` : ajouter une garde ne
+    //     retire rien à un banc, à un semis ni à un rejeu serveur ;
+    //   · L'EXÉCUTANT NE SIGNE PAS SA PROPRE ENDABNAHME — et cette
+    //     fermeture-là ne demande AUCUN argument : elle lit l'histoire de la
+    //     tâche. Qui a rendu compte ne juge pas. Taire sa rolle ne contourne
+    //     donc plus rien.
+    //
+    //  UNE SEULE FONCTION DIT TOUS LES REFUS. Les quatre règles vivaient
+    //  ici, en ligne, et l'écran en recopiait des moitiés pour griser ses
+    //  boutons : le panneau de D2 appelle la MÊME fonction pour poser son
+    //  `title` — le motif affiché est celui que la porte rendra.
+    // ------------------------------------------------------------
+    const alsRolle = urteilRolle(rolle);
     const nb = clean(nachbesserung);
-    if (status === "unzureichend" && !nb)
-      throw new Error("Ohne Angabe, was nachzubessern ist, geht die Aufgabe nicht zurück");
-    const eintrag = { von: t.status || "offen", nach: status, wer: wer || null, ts: jetzt() };
+    const verbot = aufgabeStatusFehler(t, { status, rolle: alsRolle, wer,
+      nachbesserung: nb, blockGrund, nachweis, todos: S.todos });
+    if (verbot) throw new Error(verbot);
+    // La rolle entre dans l'histoire LOCALE : sans elle, « qui a rendu
+    // compte » n'est lisible que par le nom de la personne — et deux profils
+    // d'une même personne se confondraient. C'est cette ligne que relit
+    // `melderDerErledigung`, donc la garde ci-dessus.
+    const eintrag = { von: t.status || "offen", nach: status, wer: wer || null,
+      rolle: alsRolle || null, ts: jetzt() };
     const neu = { ...t, status, updatedAt: jetzt(),
       statusVerlauf: [...(t.statusVerlauf || []), eintrag],
+      // Le motif du blocage vit tant que la tâche est bloquée, et s'efface
+      // quand elle repart : un motif périmé sous les yeux du porteur vaudrait
+      // un écran qui ment (même règle que `nachbesserung`, 04.09).
+      ...(status === "blockiert"
+        ? { blockGrund: clean(blockGrund) || t.blockGrund || null, blockiertAm: jetzt() }
+        : { blockGrund: null, blockiertAm: null }),
+      // La preuve, elle, RESTE : elle est le fait, pas une consigne.
+      ...(status === "erledigt" && clean(nachweis) ? { nachweis: clean(nachweis) } : {}),
       erledigtAm: status === "erledigt" ? jetzt() : (status === "offen" || status === "in_arbeit" ? null : t.erledigtAm),
       // Ce qui reste à compléter vit sur la tâche tant qu'elle est rendue, et
       // s'efface dès qu'elle repart : une consigne périmée sous les yeux du
@@ -312,14 +460,27 @@ const kv = {
     // n°159 : `besitzerRolle` est l'Abteilung QUI PORTE la tâche, pas le rôle
     // de qui décide — elle reste dans `details` et ne prend jamais la colonne
     // « rôle », que `logEreignis` remplit avec le rôle de la SESSION.
-    await spure({ aktion: status === "unzureichend" ? "aufgabe_unzureichend" : "aufgabe_status_geaendert",
+    // 29.09.2026 — D2 : un BLOCAGE a son verbe et son motif. « Status der
+    // Aufgabe geändert » ne disait pas la seule chose qu'un lecteur cherche
+    // quand une tâche s'arrête : pourquoi. Le motif prend la colonne `grund`
+    // du journal, celle que `aufgabe_unzureichend` occupe déjà depuis le 04.09.
+    const blockG = clean(neu.blockGrund);
+    await spure({ aktion: status === "unzureichend" ? "aufgabe_unzureichend"
+      : (status === "blockiert" ? "aufgabe_blockiert" : "aufgabe_status_geaendert"),
       akteur: wer || null, ref: id,
       vorher: t.status || "offen", nachher: status,
       ...(status === "unzureichend" ? { grund: nb } : {}),
+      ...(status === "blockiert" ? { grund: blockG } : {}),
       details: { titel: t.titel || null, quelle: t.quelle || null,
         besitzerRolle: t.besitzerRolle || null,
         zugewiesenVon: t.zugewiesenVon || null, deadline: t.deadline || null,
         gesetztVon: aufgabePoseur(t),
+        // Qui a poussé la porte, résolu (argument ou session) : sans lui, la
+        // garde « qui a rendu compte ne juge pas » serait invérifiable au
+        // journal — on lirait un refus possible sans savoir contre qui.
+        alsRolle: alsRolle || null,
+        ...(status === "blockiert" ? { blockGrund: blockG } : {}),
+        ...(status === "erledigt" && neu.nachweis ? { nachweis: clean(neu.nachweis) } : {}),
         ...(status === "unzureichend" ? { nachbesserung: nb } : {}),
         ...(status === "geprueft" ? { geprueftVon: wer || null } : {}) } });
     // ------------------------------------------------------------
@@ -342,6 +503,12 @@ const kv = {
       await melde(aufgabeUrteilNotif(t.besitzerRolle, { aufgabeId: id, titel: t.titel,
         status, nachbesserung: nb || null, wer: wer || null }));
     if (status !== "erledigt") await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
+    // 29.09.2026 — D2 : LE RAPPEL S'ÉTEINT AVEC LE FAIT. Une tâche close
+    // garderait sinon sa relance sous les yeux de son porteur jusqu'à la
+    // prochaine ouverture, et §11.1 l'interdit : on retire la cloche quand
+    // le fait est réglé. Best-effort, comme les deux autres.
+    if (["erledigt", "geprueft", "storniert", "verworfen"].includes(status))
+      await ziehZurueck(erinnerungsId(id));
     return neu;
   },
 
@@ -614,6 +781,9 @@ const kv = {
     // appliquée aux Ziele depuis 16 h 35.
     await ziehZurueck(`aufgabe:${id}:rueckmeldung`);
     if (t.besitzerRolle) await ziehZurueck(`aufgabe:${id}:${t.besitzerRolle}:status`);
+    // 29.09.2026 — D2 : la TROISIÈME cloche du cycle part avec les deux
+    // autres. Un rappel qui ouvre une tâche effacée est le clic mort de §11.1.
+    await ziehZurueck(erinnerungsId(id));
     return { id };
   },
 
@@ -917,13 +1087,35 @@ const kv = {
     const fehler = berichtFehler(b);
     if (fehler) throw new Error(fehler);
     const S = norm(await sGet(KOORD_KEY, null));
+    const alt = b.id && S.berichte.find((x) => x.id === b.id);
+    // ------------------------------------------------------------
+    //  29.09.2026 · MISSION D3 — LES DEUX CHAMPS NEUFS, ET CE QU'UNE
+    //  CORRECTION NE DOIT PAS EMPORTER.
+    //
+    //  `felder` est une liste BLANCHE, exactement comme celle de
+    //  `todoSpeichern` : ce qu'elle ne nomme pas n'entre pas dans le magasin,
+    //  sans erreur et sans trace. La Baustelle et la Schicht (`sid`) entrent
+    //  donc ici, sinon un rapport dirait « 3 Baustellen ohne LN » sans jamais
+    //  dire lesquelles, et le lecteur n'aurait plus qu'à deviner.
+    //
+    //  ET ELLES SUIVENT LA RÈGLE DE CONSERVATION DU MODULE : ce que l'appelant
+    //  ne NOMME pas (undefined) est conservé ; ce qu'il met explicitement à
+    //  null ou "" est bien effacé. Un formulaire qui corrige une faute de
+    //  frappe dans le titre ne doit pas emporter le chantier dont le rapport
+    //  parle — c'est le tort que D2 vient de réparer sur la tâche.
+    // ------------------------------------------------------------
+    const behalten = (feld) => (b[feld] !== undefined
+      ? (clean(b[feld]) || null)
+      : (alt && alt[feld] != null ? alt[feld] : null));
     const felder = {
       abteilung: b.abteilung, titel: clean(b.titel),
-      text: clean(b.text) || null, kennzahlen: b.kennzahlen || null,
+      // 29.09.2026 (D3) : `clean` ecrasait les retours a la ligne, donc les
+      // PARAGRAPHES. `berichtText` fait le meme nettoyage, ligne par ligne.
+      text: berichtText(b.text), kennzahlen: b.kennzahlen || null,
       periode: b.periode || "woche", datum: b.datum || isoDay(new Date()),
       autor: b.autor || null,
+      baustelle: behalten("baustelle"), sid: behalten("sid"),
     };
-    const alt = b.id && S.berichte.find((x) => x.id === b.id);
     // ------------------------------------------------------------
     //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — L'ANLAGE, ET LE STATUT.
     //
@@ -987,6 +1179,9 @@ const kv = {
       details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
         periode: neu.periode || null, datum: neu.datum || null,
         autor: neu.autor || null, kennzahlen: kz,
+        // 29.09.2026 (D3) — D'OÙ PARLE CE RAPPORT. Le journal le nomme, pour
+        // qu'on puisse retrouver au Verlauf tous les rapports d'un chantier.
+        baustelle: neu.baustelle || null, sid: neu.sid || null,
         // 05.09.2026 : le journal COMPTE les pièces jointes (il ne recopie pas
         // leurs noms — la pièce vit au Datencenter). Un rapport qui perd son
         // PDF d'une correction à l'autre se lit alors dans le Verlauf.
@@ -1082,9 +1277,38 @@ const kv = {
     // un rapport « neu » directement à « erledigt », c'est l'avoir lu.
     const erstesMal = !b.gelesenAm;
     if (vorher === status && !erstesMal) return b;
+    // ------------------------------------------------------------
+    //  29.09.2026 · MISSION D3 — L'HISTORIQUE DE TRAITEMENT, DATÉ.
+    //
+    //  La boîte savait dans QUEL état elle était ; elle ne savait pas COMMENT
+    //  elle y était venue. « Erledigt » ne disait ni quand, ni par qui, ni
+    //  depuis quel état — l'écran ne pouvait montrer qu'un mot.
+    //
+    //  ET LA LISTE NAÎT AVEC SON TROU QUAND ELLE NAÎT TARD. Un rapport déjà
+    //  « in Bearbeitung » avant ce jour n'a jamais eu sa transition écrite :
+    //  la liste qui commence ici ne doit PAS se présenter comme entière.
+    //  `bearbeitungLueckenhaft` NOMME ce trou, et `berichtBearbeitungsHistorie`
+    //  le rend à l'écran — un inconnu montré comme un fait est la faute que
+    //  n°450 a coûté à la fiche de paie.
+    // ------------------------------------------------------------
+    const bearbBisher = Array.isArray(b.bearbeitungsHistorie) ? b.bearbeitungsHistorie : null;
+    const lueckenhaft = b.bearbeitungLueckenhaft != null
+      ? !!b.bearbeitungLueckenhaft
+      : (bearbBisher == null && (vorher === "in_bearbeitung" || vorher === "erledigt"));
+    const ts = jetzt();
+    const wer = clean(akteur) || null;
+    const alsRolle = clean(rolle) || null;
+    const leseBisher = leseListe(b);
+    const leseNeu = schonGelesenVon(leseBisher, wer, alsRolle)
+      ? leseBisher
+      : [...leseBisher, { ts, wer, rolle: alsRolle }];
     const neu = { ...b, status,
-      ...(erstesMal ? { gelesenAm: jetzt(), gelesenVon: clean(akteur) || null,
-        gelesenRolle: clean(rolle) || null } : {}) };
+      leseHistorie: leseNeu,
+      bearbeitungsHistorie: [...(bearbBisher || []),
+        { ts, von: vorher, nach: status, wer, rolle: alsRolle }],
+      bearbeitungLueckenhaft: lueckenhaft,
+      ...(erstesMal ? { gelesenAm: ts, gelesenVon: wer,
+        gelesenRolle: alsRolle } : {}) };
     await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
     await spure({ aktion: "bericht_status", ref: id,
       akteur: clean(akteur) || null, rolle: rolle || null,
@@ -1098,15 +1322,123 @@ const kv = {
     return neu;
   },
 
-  /** Le geste le plus courant, nommé : ouvrir le courrier. Idempotent — un
-   *  rapport déjà ouvert ne redevient pas neuf et ne re-sonne pas. */
-  async berichtGelesen({ id, akteur = null, rolle = null, schreibRechte = null } = {}) {
+  // ============================================================
+  //  29.09.2026 · MISSION D3 (update 6) — LA MARQUE DE LECTURE, ET
+  //  L'HISTORIQUE COMPLET DE CEUX QUI ONT OUVERT.
+  //
+  //  POURQUOI UNE PORTE À ELLE. `berichtGelesen` marquait la PREMIÈRE
+  //  ouverture et se taisait ensuite : le second lecteur n'existait nulle
+  //  part, et l'auteur ne pouvait pas savoir que la GF ET le Teamleiter
+  //  l'avaient tous deux lu. La liste nomme donc les LECTEURS.
+  //
+  //  UN SECOND REGARD N'EST PAS UN SECOND FAIT (Q20). La liste s'allonge
+  //  d'une ligne par PERSONNE, jamais par clic : sans cette garde, un écran
+  //  qui marque la lecture à l'ouverture écrirait une ligne de Verlauf par
+  //  regard — c'est mot pour mot ce que l'en-tête de `berichtStatusSetzen`
+  //  refuse depuis le 05.09.
+  //
+  //  ELLE NE RECULE RIEN. Un rapport « in Bearbeitung » qu'on rouvre reste
+  //  « in Bearbeitung » : seul un rapport « neu » passe « gelesen ». Marquer
+  //  un regard ne doit pas défaire le travail de quelqu'un d'autre.
+  //
+  //  SON NOM DIT CE QU'ELLE EST : une marque de lecture (…AlsGelesen), et
+  //  une marque de lecture n'a pas de chemin de retour — elle ne décide
+  //  rien, elle date ce qui est déjà arrivé.
+  // ============================================================
+  async berichtAlsGelesen({ id, akteur = null, rolle = null, schreibRechte = null } = {}) {
     if (!darfBerichteLesen(rolle, schreibRechte)) throw new Error("Keine Berechtigung");
     const S = norm(await sGet(KOORD_KEY, null));
     const b = S.berichte.find((x) => x.id === id);
     if (!b) throw new Error("Bericht nicht gefunden");
-    if (b.gelesenAm) return b;
-    return kv.berichtStatusSetzen({ id, status: "gelesen", akteur, rolle, schreibRechte });
+    const wer = clean(akteur) || null;
+    const alsRolle = clean(rolle) || null;
+    const bisher = leseListe(b);
+    const erstesMal = !b.gelesenAm;
+    // UN NO-OP N'EST PAS UN ACTE : cette personne a déjà sa ligne, la liste
+    // est déjà tenue, et le rapport a déjà son accusé. Rien n'a changé, donc
+    // rien ne s'écrit, rien ne se trace et rien ne sonne.
+    if (!erstesMal && Array.isArray(b.leseHistorie) && schonGelesenVon(bisher, wer, alsRolle)) return b;
+    const ts = jetzt();
+    const liste = schonGelesenVon(bisher, wer, alsRolle)
+      ? bisher
+      : [...bisher, { ts, wer, rolle: alsRolle }];
+    // Seul un rapport NEUF change d'état en s'ouvrant. « In Bearbeitung » et
+    // « erledigt » sont du travail : un regard ne les défait pas.
+    const status = berichtStatusRoh(b) === "neu" ? "gelesen" : berichtStatusRoh(b);
+    const neu = { ...b, status, leseHistorie: liste,
+      ...(erstesMal ? { gelesenAm: ts, gelesenVon: wer, gelesenRolle: alsRolle } : {}) };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "bericht_gelesen_markiert", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: berichtStatusRoh(b), nachher: status,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        periode: neu.periode || null, datum: neu.datum || null,
+        leser: liste.length } });
+    // L'ACCUSÉ ne part qu'à la première ouverture — l'auteur attend « la
+    // Leitung l'a lu », pas un compteur de lecteurs.
+    if (erstesMal) await melde(berichtGelesenNotif(neu));
+    return neu;
+  },
+
+  /** Le geste le plus courant, nommé : ouvrir le courrier. Il délègue à la
+   *  marque de lecture ci-dessus — un seul chemin, une seule histoire. Le nom
+   *  reste : App.jsx et les deux écrans l'appellent ainsi depuis le 05.09. */
+  async berichtGelesen({ id, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    return kv.berichtAlsGelesen({ id, akteur, rolle, schreibRechte });
+  },
+
+  // ============================================================
+  //  29.09.2026 · MISSION D3 — LA PIÈCE NACHGEREICHT (« en complément daté
+  //  après dépôt »).
+  //
+  //  Le rapport pouvait porter ses pièces AU DÉPÔT et rien après : le tableau
+  //  qui arrive le mardi n'avait aucun chemin, et il finissait dans un mail.
+  //  Cette porte l'ajoute, DATÉE et SIGNÉE (`ts`, `von`, `nachgereicht`), sans
+  //  toucher à une seule des pièces déjà là — « fermeture ou correction ne
+  //  supprime pas ses preuves ».
+  //
+  //  LE REFUS DIT POURQUOI (09.08) : `anlageFehler` rend la phrase exacte
+  //  (type, taille, fichier vide, nom manquant), la même que l'écran affiche
+  //  AVANT d'appeler — l'écran ne recopie pas la règle, il l'appelle.
+  //
+  //  SON CHEMIN DE RETOUR est sa sœur `berichtAnlageEntfernen`, qui ARCHIVE
+  //  la pièce au lieu de la détruire (Wilfrid : « jamais détruite »).
+  // ============================================================
+  async berichtAnlageNachreichen({ id, anlage = null, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    const S = norm(await sGet(KOORD_KEY, null));
+    const b = S.berichte.find((x) => x.id === id);
+    if (!b) throw new Error("Bericht nicht gefunden");
+    if (!darfAnlageNachreichen(b, akteur, rolle, schreibRechte)) throw new Error("Keine Berechtigung");
+    const d = anlage || {};
+    const dateiId = clean(d.dateiId);
+    if (!dateiId) throw new Error("Datei fehlt");
+    const fehler = anlageFehler(d);
+    if (fehler) throw new Error(fehler);
+    const liste = berichtAnlagen(b);
+    // DOUBLE CLIC : le même fichier ne s'ajoute pas deux fois. Une pièce
+    // ARCHIVÉE, elle, peut revenir — c'est un fait neuf, pas un doublon.
+    if (liste.some((a) => a.dateiId === dateiId && !a.archiviert)) return b;
+    const groesse = Number(d.groesse != null ? d.groesse : d.size);
+    const eintrag = {
+      id: clean(d.id) || dateiId,
+      dateiId,
+      dateiName: clean(d.dateiName) || clean(d.name) || "Anhang",
+      groesse: Number.isFinite(groesse) && groesse > 0 ? groesse : null,
+      typ: clean(d.typ) || clean(d.type) || null,
+      ts: jetzt(),
+      von: clean(akteur) || clean(rolle) || null,
+      nachgereicht: true,
+    };
+    const neu = { ...b, anlagen: [...liste, eintrag] };
+    await sSet(KOORD_KEY, { ...S, berichte: S.berichte.map((x) => x.id === id ? neu : x) });
+    await spure({ aktion: "bericht_anlage_nachgereicht", ref: id,
+      akteur: clean(akteur) || null, rolle: rolle || null,
+      vorher: null, nachher: eintrag.dateiName,
+      details: { titel: neu.titel || null, abteilung: neu.abteilung || null,
+        dateiId: eintrag.dateiId, dateiName: eintrag.dateiName,
+        groesse: eintrag.groesse, typ: eintrag.typ } });
+    for (const n of berichtAnlageNachgereichtNotifs(neu, eintrag, schreibRechte)) await melde(n);
+    return neu;
   },
 
   // ------------------------------------------------------------
@@ -1171,6 +1503,233 @@ const kv = {
         periode: b.periode || null, datum: b.datum || null } : { unbekannt: true } });
     return { id };
   },
+
+  // ============================================================
+  //  29.09.2026 · D4 — LES DEUX PORTES DU REGISTRE DES DÉCISIONS (F5).
+  //
+  //  POURQUOI ELLES EXISTENT. Un fait de la file se ferme de DEUX façons, et
+  //  de deux seulement (`lib/entscheidungen.js`) : ① le fait disparaît ET sa
+  //  source a répondu — personne n'a rien à écrire ; ② quelqu'un DÉCIDE que
+  //  ce fait est clos, et dit pourquoi. La seconde n'avait aucune porte :
+  //  l'écran de D1 rendait un bouton « Mit Grund schließen » que rien ne
+  //  pouvait enregistrer. Un geste sans porte est un geste qui n'existe pas.
+  //
+  //  LE MOTIF EST OBLIGATOIRE, À LA PORTE ET PAS SEULEMENT À L'ÉCRAN (règle
+  //  A1 : « l'écran refuse ce que la porte refuse » ; 09.08 : « un refus
+  //  exige son motif »). Fermer sans motif serait exactement le faux vert que
+  //  cette file existe pour empêcher : le fait disparaîtrait de l'écran sans
+  //  que personne sache par quelle main.
+  //
+  //  RIEN N'EST ÉCRASÉ. Une décision déjà inscrite ne se réécrit pas en
+  //  silence : `entscheidungSchliessen` REFUSE un identifiant déjà fermé, et
+  //  `entscheidungZuruecknehmen` est le seul chemin de retour — avec son
+  //  propre motif. La décision reprise ne s'efface pas non plus : elle rejoint
+  //  `verlauf`, parce que quelqu'un A décidé ce jour-là, et que c'est un fait
+  //  daté (même doctrine que `pruefungVerlauf`, 04.09).
+  // ============================================================
+  async entscheidungSchliessen({ id, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, ziel = null, text = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts geschlossen");
+    const S = norm(await sGet(KOORD_KEY, null));
+    if (S.entscheidungen.some((x) => x && clean(x.id) === kennung))
+      throw new Error("Diese Entscheidung ist bereits geschlossen");
+    const akte = {
+      id: kennung,
+      grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit: jetzt(),
+      regel: clean(regel) || null,
+      sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null,
+      besitzer: clean(besitzer) || null,
+      // Le libellé du fait au moment où on le ferme : la règle peut changer
+      // de phrase, la décision garde la sienne.
+      text: clean(text) || null,
+      verlauf: [],
+    };
+    await sSet(KOORD_KEY, { ...S, entscheidungen: [...S.entscheidungen, akte] });
+    await spure({ aktion: "entscheidung_geschlossen", akteur: akte.wer, ref: kennung,
+      grund: akte.grund, vorher: "offen", nachher: "entschieden",
+      details: { regel: akte.regel, sid: akte.sid, baustelle: akte.baustelle,
+        besitzer: akte.besitzer } });
+    // L'ABTEILUNG QUI ATTENDAIT L'APPREND. Le fait était chez elle ; il est
+    // clos par une main qui n'est pas forcément la sienne, et le motif part
+    // avec la cloche — sinon elle continue de chercher une anomalie que
+    // quelqu'un a déjà tranchée.
+    if (akte.besitzer)
+      await melde(entscheidungGeschlossenNotif(akte.besitzer,
+        { id: kennung, text: akte.text, grund: akte.grund, wer: akte.wer, view: clean(ziel) || null }));
+    return akte;
+  },
+
+  // ============================================================
+  //  01.10.2026 · S4 — LE REPORT ET LE REFUS MOTIVÉ (Wortlaut 274, §9).
+  //
+  //  « Un report ou un refus motivé est respecté ; une situation revient à la
+  //  date convenue ou lorsqu'un fait pertinent change. Un refus répété
+  //  n'efface pas une obligation active. »
+  //
+  //  CE QUE CES PORTES NE FONT PAS : elles ne ferment rien. Le fait reste
+  //  produit par sa règle, l'entrée reste dans la file, et les compteurs de
+  //  menu la comptent encore. Ce qui change, c'est ce que le KOMPASS en fait
+  //  (`lib/kompass.js#aufschubFuer`) : un report range la tâche à part
+  //  jusqu'à SA date, un refus l'accompagne de son motif sans la retirer.
+  //
+  //  POURQUOI DEUX PORTES ET PAS UNE. Elles n'ont pas les mêmes exigences : le
+  //  report DOIT porter une date (sans date, ce n'est pas un report, c'est un
+  //  oubli), le refus DOIT porter un motif et n'a pas de date. Une porte
+  //  unique aurait rendu la date facultative, et la première situation
+  //  repoussée « plus tard » n'aurait jamais eu de retour.
+  //
+  //  L'EMPREINTE DU FAIT EST GRAVÉE AVEC LE REPORT (`abdruck`, calculée par
+  //  `lib/kompass.js#faktAbdruck` : état rapporté, nombre, sévérité). C'est ce
+  //  qui rend mesurable la phrase « ou lorsqu'un fait pertinent change » :
+  //  sans cette empreinte, la clause serait une intention que rien n'exécute,
+  //  et un fait aggravé dormirait jusqu'à sa date. Une empreinte ABSENTE
+  //  (`null`) se distingue d'une empreinte VIDE (une chaîne) : le Kompass ne
+  //  fait pas revenir une tâche sur une devinette.
+  // ============================================================
+  async entscheidungVertagen({ id, bis, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, text: titel = null, abdruck = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(bis)) throw new Error("Ohne Datum ist das keine Vertagung");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts vertagt");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const eintrag = {
+      // L'IDENTIFIANT DE LA LIGNE porte le fait, le geste et la date : deux
+      // clics sur le même bouton, la même seconde, écrivent la même ligne.
+      lfd: `${kennung}|vertagt|${clean(bis)}`,
+      id: kennung, art: "vertagt", bis: clean(bis), grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit: jetzt(),
+      regel: clean(regel) || null, sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
+      text: clean(titel) || null,
+      abdruck: typeof abdruck === "string" ? abdruck : null,
+    };
+    // IDEMPOTENCE — la même vertagung, à la même date, ne s'écrit pas deux
+    // fois. Elle ne se refuse pas non plus : la ligne existante est rendue.
+    const schon = liste.find((x) => x && x.lfd === eintrag.lfd && !x.zurueckgezogen);
+    if (schon) return schon;
+    await sSet(KOORD_KEY, { ...S, entscheidungAufschuebe: [...liste, eintrag] });
+    await spure({ aktion: "entscheidung_vertagt", akteur: eintrag.wer, ref: kennung,
+      grund: eintrag.grund, vorher: "offen", nachher: eintrag.bis,
+      details: { regel: eintrag.regel, sid: eintrag.sid, baustelle: eintrag.baustelle,
+        besitzer: eintrag.besitzer, bis: eintrag.bis } });
+    if (eintrag.besitzer)
+      await melde(entscheidungVertagtNotif(eintrag.besitzer,
+        { id: kennung, text: eintrag.text, bis: eintrag.bis, grund: eintrag.grund,
+          wer: eintrag.wer }));
+    return eintrag;
+  },
+
+  /** LE REFUS MOTIVÉ. Il n'enlève RIEN de la file : il s'écrit à côté du fait.
+   *  Un deuxième refus s'écrit aussi, et le Kompass les compte — c'est le
+   *  « refus répété » du §9, rendu lisible plutôt qu'absorbé. */
+  async entscheidungAblehnen({ id, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, text: titel = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts abgelehnt");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const zeit = jetzt();
+    const eintrag = {
+      lfd: `${kennung}|abgelehnt|${zeit}`,
+      id: kennung, art: "abgelehnt", bis: null, grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit,
+      regel: clean(regel) || null, sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
+      // UN REFUS NE PORTE PAS D'EMPREINTE : il ne masque rien, donc il n'y a
+      // rien qui doive « revenir » quand le fait change. Il reste, et il se
+      // répète s'il le faut.
+      text: clean(titel) || null, abdruck: null,
+    };
+    // DEUX CLICS DANS LA MÊME SECONDE ne font pas deux refus : l'horodatage
+    // fait partie de l'identifiant de la ligne, et il ne change pas entre
+    // deux clics du même instant. Un refus SÉPARÉ dans le temps, lui, est un
+    // fait de plus, et il s'écrit — c'est précisément le « refus répété ».
+    const schon = liste.find((x) => x && x.lfd === eintrag.lfd);
+    if (schon) return schon;
+    await sSet(KOORD_KEY, { ...S, entscheidungAufschuebe: [...liste, eintrag] });
+    await spure({ aktion: "entscheidung_abgelehnt", akteur: eintrag.wer, ref: kennung,
+      grund: eintrag.grund, vorher: "offen", nachher: "offen",
+      details: { regel: eintrag.regel, sid: eintrag.sid, baustelle: eintrag.baustelle,
+        besitzer: eintrag.besitzer,
+        // LE FAIT RESTE OUVERT, et le journal le dit en toutes lettres :
+        // personne ne doit lire ce refus comme une clôture.
+        bleibtOffen: true } });
+    if (eintrag.besitzer)
+      await melde(entscheidungAbgelehntNotif(eintrag.besitzer,
+        { id: kennung, text: eintrag.text, grund: eintrag.grund, wer: eintrag.wer,
+          zeit: eintrag.zeit }));
+    return eintrag;
+  },
+
+  /** LE CHEMIN DE RETOUR DES DEUX PORTES CI-DESSUS. Un report accordé par
+   *  erreur, ou un refus posé sur le mauvais dossier, se RETIRE avec son
+   *  motif. La ligne ne disparaît pas : elle est marquée, et son motif de
+   *  retrait reste lisible — quelqu'un a décidé ce jour-là. */
+  async entscheidungAufschubZuruecknehmen({ lfd, grund, wer }) {
+    const schluessel = clean(lfd);
+    if (!schluessel) throw new Error("Vertagung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const alt = liste.find((x) => x && clean(x.lfd) === schluessel);
+    if (!alt) throw new Error("Vertagung nicht gefunden");
+    if (alt.zurueckgezogen === true) return alt;
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    const neu = { ...alt, zurueckgezogen: true, zurueckGrund: clean(grund),
+      zurueckVon: mich, zurueckAm: jetzt() };
+    await sSet(KOORD_KEY, { ...S,
+      entscheidungAufschuebe: liste.map((x) => (x && clean(x.lfd) === schluessel ? neu : x)) });
+    await spure({ aktion: "entscheidung_aufschub_zurueckgenommen", akteur: mich,
+      ref: alt.id, grund: clean(grund), vorher: alt.art, nachher: "offen",
+      details: { regel: alt.regel || null, sid: alt.sid || null,
+        baustelle: alt.baustelle || null, besitzer: alt.besitzer || null,
+        frueherGrund: alt.grund || null, frueherWer: alt.wer || null,
+        frueherBis: alt.bis || null } });
+    if (alt.besitzer)
+      await melde(entscheidungAufschubZurueckNotif(alt.besitzer,
+        { id: alt.id, text: alt.text || null, art: alt.art,
+          grund: clean(grund), wer: mich }));
+    return neu;
+  },
+
+  /** LE CHEMIN DE RETOUR. Le fait redevient ouvert : la file le reproduira au
+   *  prochain tour SI sa règle le produit encore — on ne ressuscite pas un
+   *  fait par décret, on retire seulement ce qui l'empêchait de revenir. */
+  async entscheidungZuruecknehmen({ id, grund, wer }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const alt = S.entscheidungen.find((x) => x && clean(x.id) === kennung);
+    if (!alt) throw new Error("Entscheidung nicht gefunden");
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    await sSet(KOORD_KEY, {
+      ...S,
+      entscheidungen: S.entscheidungen.filter((x) => clean(x.id) !== kennung),
+    });
+    await spure({ aktion: "entscheidung_wieder_geoeffnet", akteur: mich, ref: kennung,
+      grund: clean(grund), vorher: "entschieden", nachher: "offen",
+      details: { regel: alt.regel || null, sid: alt.sid || null,
+        baustelle: alt.baustelle || null, besitzer: alt.besitzer || null,
+        // CE QUI A ÉTÉ DÉCIDÉ NE S'EFFACE PAS : le motif d'hier et sa main
+        // restent lisibles au journal, même si le registre ne les porte plus.
+        frueherGrund: alt.grund || null, frueherWer: alt.wer || null,
+        frueherZeit: alt.zeit || null } });
+    if (alt.besitzer)
+      await melde(entscheidungGeoeffnetNotif(alt.besitzer,
+        { id: kennung, text: alt.text || null, grund: clean(grund), wer: mich }));
+    return { id: kennung };
+  },
 };
 
 // ============================================================
@@ -1203,7 +1762,27 @@ const _koordinationRepositoryRoh = {
   // accusé chez l'auteur, et la pièce jointe qu'on retire sans la détruire.
   async berichtStatusSetzen(a) { return kv.berichtStatusSetzen(a); },
   async berichtGelesen(a) { return kv.berichtGelesen(a); },
+  // 29.09.2026 (D3) — la marque de lecture et son historique complet, et la
+  // pièce qui arrive APRÈS le dépôt (datée, signée, jamais à la place d'une
+  // autre). Le retrait, lui, n'a pas bougé : il ARCHIVE.
+  async berichtAlsGelesen(a) { return kv.berichtAlsGelesen(a); },
+  async berichtAnlageNachreichen(a) { return kv.berichtAnlageNachreichen(a); },
   async berichtAnlageEntfernen(a) { return kv.berichtAnlageEntfernen(a); },
+  // 29.09.2026 · D4 — le registre des décisions nommées (F5) : fermer avec
+  // son motif, et le chemin de retour qui va avec. Rangées AVANT la porte de
+  // suppression, comme les autres portes d'écriture : `berichtLoeschen` est
+  // le seul geste irréversible de cette façade, et il ferme la liste.
+  async entscheidungSchliessen(a) { return kv.entscheidungSchliessen(a); },
+  async entscheidungZuruecknehmen(a) { return kv.entscheidungZuruecknehmen(a); },
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — le report et le refus motivé, et le
+  // chemin de retour qu'ils partagent. Les trois se suivent : la clause 232
+  // veut qu'une porte qui pose puisse se reprendre, et le Gate Sweep lit la
+  // parenté par `@rueckweg`.
+  /** @rueckweg entscheidungAufschubZuruecknehmen — un report accordé par erreur se retire, motif obligatoire. */
+  async entscheidungVertagen(a) { return kv.entscheidungVertagen(a); },
+  /** @rueckweg entscheidungAufschubZuruecknehmen — un refus posé sur le mauvais dossier se retire, motif obligatoire. */
+  async entscheidungAblehnen(a) { return kv.entscheidungAblehnen(a); },
+  async entscheidungAufschubZuruecknehmen(a) { return kv.entscheidungAufschubZuruecknehmen(a); },
   async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
@@ -1216,7 +1795,18 @@ export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinati
   // eux, sont le domaine `ziele` — la vue du meme nom n'est ouverte qu'a la
   // Geschaeftsfuehrung et au Teamleiter.
   wache: torWache("koordination", {
-    je: { zielSpeichern: "ziele", zielLoeschen: "ziele" },
+    // 29.09.2026 (D3) — LA MARQUE DE LECTURE SE JUGE SUR SON PROPRE DOMAINE.
+    // `berichte_lesen` est le domaine de la matrice qui dit QUI ouvre la boîte
+    // (roles.js) : c'est lui, et pas le domaine « koordination », qui doit
+    // garder la porte — un Teamleiter à qui la GF ouvre les rapports doit
+    // pouvoir les marquer lus sans qu'on lui demande d'écrire ailleurs. La
+    // même serrure vaut pour le complément déposé après coup.
+    je: { zielSpeichern: "ziele", zielLoeschen: "ziele",
+      berichtAlsGelesen: "berichte_lesen", berichtAnlageNachreichen: "berichte_lesen" },
+    // `berichtGelesen` reste sans garde propre : elle DÉLÈGUE à
+    // `berichtAlsGelesen`, qui juge le droit deux fois — à la porte et dans
+    // son corps (`darfBerichteLesen`). Une seconde garde ici jugerait la même
+    // chose une troisième fois, sous un domaine qui n'est pas le sien.
     ohneWache: ["berichtGelesen"],
   }),
 });

@@ -110,7 +110,16 @@ describe("le mois dans lequel on vit s'ouvre (K-1417)", () => {
     expect(folgen.length, "un seul mois de plus — la barre reste finie").toBe(1);
     // …et il est en LECTURE SEULE tant qu'il n'a pas d'Einsatz : un mois du
     // futur vide ne se photographie pas et n'exporte pas.
-    expect(b).toMatch(/const nurLesen = !monateMitDaten\.includes\(mk\) && mk > monatJetzt/);
+    // 01.10.2026 : cette ligne se cherche dans TOUT le fichier et non dans la
+    // fenêtre de quatre mille signes de `block()`. La fenêtre était un raccourci,
+    // pas une règle : l'update 10 a ajouté en tête de MonatTab l'appel à
+    // l'agrégateur unique et son commentaire, et la ligne du mois en lecture
+    // seule est sortie de la fenêtre sans avoir bougé d'un caractère. Elle est
+    // unique dans le fichier, donc la chercher partout dit la même chose sans
+    // dépendre de la longueur d'un commentaire.
+    expect(LOHN).toMatch(/const nurLesen = !monateMitDaten\.includes\(mk\) && mk > monatJetzt/);
+    expect([...LOHN.matchAll(/const nurLesen = /g)].length,
+      "une seule définition du mois en lecture seule").toBe(1);
   });
 
   it("⑦ `folgeMonat` construit le mois d'après en heure LOCALE (n°252)", () => {

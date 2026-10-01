@@ -44,6 +44,21 @@
 //  elle vit ici parce que c'est une regle, pas un format.
 // ============================================================
 
+// S1 (29.09.2026, clause 231) — LA SEULE CHOSE QUE CE FICHIER IMPORTE.
+//
+// L'en-tete ci-dessus dit qu'il n'importe rien de `lib/woche.js` : c'est une
+// regle contre le FORMAT compact, pour que la regle du Zusatz ne depende pas
+// de la facon dont on l'emballe. `lib/nachweis.js` est l'inverse d'un format :
+// c'est une REGLE pure, sans magasin et sans import, et c'est justement pour
+// qu'elle ne soit ecrite qu'UNE fois qu'elle vit dans `lib/` — les deux
+// normalisations du Zusatz (celle-ci et celle de `woche.js`) la CITENT au lieu
+// de la recopier. La recopier, c'est l'histoire que `woche.js` raconte
+// lui-meme : « deux copies d'une regle finissent toujours par diverger ».
+import {
+  lnwTagNormalisieren, sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen,
+} from "../../lib/nachweis.js";
+export { sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen };
+
 // ------------------------------------------------------------
 //  LE VOCABULAIRE DU CONTRAT
 // ------------------------------------------------------------
@@ -82,6 +97,40 @@ export const EIGENTUM_WERTE = Object.freeze([EIGENTUM_WERT.JOSAN, EIGENTUM_WERT.
  *  `firma` n'en est pas : c'est le NOM de l'entreprise etrangere. */
 export const EIGENTUM_FELDER = Object.freeze(["massnahme", "personal", "material", "leistung"]);
 
+// ------------------------------------------------------------
+//  30.09.2026 - D5 : LES MOTS DE CES DEUX FAMILLES, A LEUR PLACE.
+//
+//  Ils vivaient dans SchichtDetail.jsx, l ecran qui les montre. La recherche
+//  globale (regle 7 de la section 4A : « la loupe couvre aussi Einweisung et
+//  Fremdfirma ») a besoin des MEMES mots - et un ecran n est pas un
+//  dictionnaire : deux copies auraient diverge au premier libelle change.
+//  L ecran les importe desormais d ici ; pas une lettre ne bouge, donc pas une
+//  cle de langue.
+// ------------------------------------------------------------
+/** Le mot de chaque sorte de contact, en allemand. */
+export const KONTAKT_LABEL = Object.freeze({
+  ansprechpartner: "Ansprechpartner", einweisung_sas: "Einweisung SAS",
+  einweisung_flapo: "Einweisung Flapo", einweisung_sonstige: "Einweisung sonstige",
+});
+/** Le mot de chaque categorie de consigne, en allemand. */
+export const KATEGORIE_LABEL = Object.freeze({
+  sicherheit: "Sicherheit", dokumente: "Dokumente", material: "Material",
+  organisation: "Organisation", sonstiges: "Sonstiges",
+});
+/** Le mot de chaque valeur de propriete, en allemand. */
+export const EIGENTUM_LABEL = Object.freeze({
+  josan: "Josan", fremd: "Fremdfirma", unbekannt: "unbekannt",
+});
+/** Le mot de chaque champ de propriete, en allemand. */
+export const EIGENTUM_FELD_LABEL = Object.freeze({
+  massnahme: "Maßnahme", personal: "Personal", material: "Material", leistung: "Leistung",
+});
+/** Le mot de chaque etat d une Einweisung, en allemand. */
+export const EINWEISUNG_LABEL = Object.freeze({
+  zu_tun: "zu tun", geplant: "geplant", erfolgt: "erfolgt",
+  unterschrift_ausstehend: "Unterschrift ausstehend", nachweis_erhalten: "Nachweis erhalten",
+});
+
 export const EINWEISUNG_STATUS = Object.freeze({
   ZU_TUN: "zu_tun", GEPLANT: "geplant", ERFOLGT: "erfolgt",
   UNTERSCHRIFT_AUSSTEHEND: "unterschrift_ausstehend", NACHWEIS_ERHALTEN: "nachweis_erhalten",
@@ -105,6 +154,15 @@ export const EINWEISUNG_STATUS_FOLGE = Object.freeze([
  *  pas tenir en silence doit etre ecrit la ou les deux cotes le lisent. */
 export const ZUSATZ_INDEX = 14;
 export const SID_INDEX = 13;
+
+/** Les champs de TEXTE que le Schicht-Detail écrit, dans son ordre. Le geste
+ *  qui écrit (`textFeldSetzen`) refuse tout autre nom. Chaque porte qui
+ *  RECONSTRUIT un Zusatz doit nommer chacun d'eux — le test de vide et la
+ *  normalisation ici, `lib/woche.js` (packWeek), `lib/dispoImport.js` (la
+ *  fusion d'un réimport) : un champ qu'une porte oublie disparaît en silence,
+ *  et c'est ce que la Betra (Wortlaut 247) risquait. Le banc
+ *  `f1-die-betra-steht-im-schicht-detail` fait passer chacun par les quatre. */
+export const ZUSATZ_TEXTFELDER = Object.freeze(["artDerArbeit", "betra", "sipla", "unterlagen"]);
 
 export const GELTUNG = Object.freeze({ SCHICHT: "schicht", BAUSTELLE: "baustelle" });
 export const GELTUNGEN = Object.freeze([GELTUNG.SCHICHT, GELTUNG.BAUSTELLE]);
@@ -177,7 +235,15 @@ export function geltungVon(v) {
 export function istLeererZusatz(z) {
   if (!z || typeof z !== "object") return true;
   if (liste(z.kontakte).length || liste(z.hinweise).length || liste(z.bemerkungen).length) return false;
+  // Wortlaut 247 : la Betra de la Baustelle garde la cellule, comme la SiPla.
+  if (txt(z.betra)) return false;
   if (txt(z.artDerArbeit) || txt(z.sipla) || txt(z.unterlagen)) return false;
+  // S1 (29.09.2026, clause 231) : un volet documentaire pose (Sakra du jour,
+  // quantites declarees, remarque du Nachweis) suffit a lui seul a garder la
+  // cellule. Sans cette ligne, `packWeek` aurait vu un Zusatz « vide » et
+  // n'aurait pose ni la case 14 ni son contenu : la Sakra du jour serait
+  // partie au premier enregistrement, sans une erreur.
+  if (lnwTagNormalisieren(z.lnw)) return false;
   const ei = z.einweisung;
   if (ei && (ei.pflicht === true || txt(ei.status))) return false;
   const eg = z.eigentum;
@@ -206,7 +272,13 @@ export function zusatzNormalisieren(z) {
   if (eg) n.eigentum = eg;
   const ei = einweisungNormalisieren(z.einweisung);
   if (ei) n.einweisung = ei;
+  if (txt(z.betra)) n.betra = txt(z.betra);   // Wortlaut 247
   for (const f of ["artDerArbeit", "sipla", "unterlagen"]) if (txt(z[f])) n[f] = txt(z[f]);
+  // S1 : le volet documentaire du jour. La regle est CITEE et non recopiee —
+  // `lib/woche.js` appelle la MEME fonction, et les deux normalisations du
+  // Zusatz ne peuvent donc pas en donner deux lectures.
+  const ln = lnwTagNormalisieren(z.lnw);
+  if (ln) n.lnw = ln;
   return Object.keys(n).length ? n : null;
 }
 
@@ -421,6 +493,48 @@ export function eigentumSetzen(z, feld, wert) {
   return n;
 }
 
+// ------------------------------------------------------------
+//  30.09.2026 · Wortlaut 254 — LA MARQUE DU BAUSTELLENKASTEN.
+//
+//  « le eigentum du maßnahme se lit egalement dans le panel du baustelle
+//  (wochenplannung) ..sur chaque baustelle on doit pouvoir dire si c est de
+//  josan ou si c est d une fremdfirma...tu prend tout ces infos la bas ».
+//
+//  `block.eigentum = { massnahme, firma }` : la MÊME règle que celle du jour
+//  — inconnu reste inconnu, jamais « Josan » par habitude —, sur deux champs
+//  seulement. Le Kasten dit à qui est la Maßnahme et quelle firme la porte ;
+//  qui fournit le personnel, le matériel et la prestation se dit au jour. Le
+//  jour, quand il tranche, prime sur le Kasten (`tagEigentum`, checkliste.js).
+//  Ce fichier tient la règle ; l'écran du Kasten la montre, et c'est App.jsx
+//  qui écrit.
+// ------------------------------------------------------------
+
+/** La marque du Kasten, propre, ou `null` quand il n'y a rien à garder : un
+ *  `unbekannt` muet ne s'écrit pas, il dit ce que l'absence dit déjà. */
+export function kastenEigentumNormalisieren(e) {
+  if (!e || typeof e !== "object") return null;
+  const n = {};
+  const m = eigentumWert(e.massnahme);
+  if (txt(e.massnahme) && m !== EIGENTUM_WERT.UNBEKANNT) n.massnahme = m;
+  if (txt(e.firma)) n.firma = txt(e.firma);
+  return Object.keys(n).length ? n : null;
+}
+
+/** Le geste du Kasten, champ par champ. Rend la marque NEUVE (ou `null`),
+ *  jamais en place ; `unbekannt` et une firme vidée EFFACENT — c'est un geste,
+ *  pas une absence. */
+export function kastenEigentumSetzen(e, feld, wert) {
+  if (feld !== "massnahme" && feld !== "firma") throw new Error("Unbekanntes Eigentums-Feld");
+  const n = { ...(kastenEigentumNormalisieren(e) || {}) };
+  if (feld === "firma") {
+    if (txt(wert)) n.firma = txt(wert); else delete n.firma;
+  } else {
+    const w = eigentumWert(wert);
+    if (w === EIGENTUM_WERT.UNBEKANNT) delete n.massnahme; else n.massnahme = w;
+  }
+  return kastenEigentumNormalisieren(n);
+}
+
 /** CONFIRMER UNE CLASSIFICATION, ET DATER LA CONFIRMATION.
  *  Un `vorgeschlagen` est une lecture de machine. Le passer a `bestaetigt`
  *  est un acte humain : il porte son auteur et son heure, et `roh` reste —
@@ -473,7 +587,7 @@ export function kontaktEntfernen(z, index) {
 }
 
 export function textFeldSetzen(z, feld, wert) {
-  if (!["artDerArbeit", "sipla", "unterlagen"].includes(feld)) throw new Error("Unbekanntes Textfeld");
+  if (!ZUSATZ_TEXTFELDER.includes(feld)) throw new Error("Unbekanntes Textfeld");
   const n = kopie(z);
   if (txt(wert)) n[feld] = txt(wert); else delete n[feld];
   return n;

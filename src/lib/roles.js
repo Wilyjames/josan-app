@@ -79,6 +79,8 @@ export function dispoVorname(email,dispoProfiles){
   const p=(dispoProfiles||{})[emLow(email)];
   const n=(p&&p.name||"").trim();
   return n?n.split(/\s+/)[0]:"";}
+// 30.09.2026 . Wortlaut 260 : le NOM COMPLET de qui signe dans la Dispo (le profil, sinon son e-mail) ; jamais un libelle de role, jamais un tiret : une signature nomme une personne ou rien.
+export function unterzeichnerName(email,dispoProfiles){const p=(dispoProfiles||{})[emLow(email)];return String((p&&p.name)||email||"").trim();}
 // Prénom générique depuis un nom complet (MA ou Dispo) — 1er token, jamais vide-rôle.
 export function vornameVon(name){return String(name||"").trim().split(/\s+/)[0]||"";}
 // ============================================================
@@ -148,8 +150,24 @@ export const DISPO_ALLOW={
  // CORRECTION 3 : « diagnose » (Cockpit System-Health) = EXCLUSIF Administrator
  // (Wortlaut : « Accessible uniquement à l'Administrator »). Absent de chefin
  // & de tous les autres profils → n'apparaît que dans le menu du master.
- master:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
- chefin:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom"],
+ // ------------------------------------------------------------
+ //  30.09.2026 · D5 (clause 219, section 4A) — « entscheidungen », LA SEULE
+ //  VUE NEUVE DE TOUT LE CONCEPT.
+ //
+ //  Elle va au master et à la Geschäftsführung, et à eux DEUX : le concept la
+ //  pose « en première position du groupe GESCHÄFTSFÜHRUNG », et ce groupe
+ //  n'existe aujourd'hui que pour ces deux profils (ce sont les seuls à porter
+ //  `gfcockpit` et `berichte`). L'ouvrir au Teamleiter ferait paraître chez lui
+ //  un groupe qu'il n'a jamais eu, avec une seule entrée dedans : ce serait une
+ //  refonte de SON menu, et le n°60 la réserve à Wilfrid. Le Teamleiter atteint
+ //  la MÊME file par son radar de Koordination (D4) — il ne perd aucun fait.
+ //
+ //  ELLE EST AJOUTÉE EN FIN DE LISTE, jamais en tête : `allow[0]` est la vue
+ //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
+ //  devant un autre écran que celui qu'il ouvrait hier.
+ // ------------------------------------------------------------
+ master:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
+ chefin:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -204,7 +222,8 @@ export const DISPO_ALLOW={
  // Einsatzleiter ; Geschäftsführer ; Admin. » — l'Einsatzleitung reçoit
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
- einsatzleiter:["cockpit",...STATS_BASE,"matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
+ // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom"],
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -304,6 +323,18 @@ export const istProfil = (drole) => PROFIL_NAMEN.has(drole);
 export const ALLE_PROFILE = Object.keys(DISPO_ALLOW);
 /** Les vues d'un profil — [] pour tout ce qui n'en est pas un. */
 export const ansichtenVon = (drole) => (istProfil(drole) ? DISPO_ALLOW[drole] : []);
+/** LE SENS INVERSE : quels profils portent CETTE vue dans leur menu.
+ *
+ *  30.09.2026 · Wortlaut 263 ⑥ — « le LN signé … revient par PDF au
+ *  Leistungsnachweis-Manager ». La maison n'a pas de profil qui s'appelle
+ *  ainsi : le Leistungsnachweis-Manager, ce sont les comptes dont le MENU
+ *  porte la vue « ln ». Recopier leur liste ailleurs la ferait diverger au
+ *  premier profil ajouté ou retiré ; on la LIT donc à la matrice, et le jour
+ *  où la Geschäftsführung ouvre la vue à un quinzième profil, la cloche part
+ *  aussi chez lui, sans qu'une ligne change. Rend [] pour une vue inconnue —
+ *  et l'appelant doit alors le dire, jamais l'avaler. */
+export const profileMitAnsicht = (ansicht) =>
+  ALLE_PROFILE.filter((r) => DISPO_ALLOW[r].includes(ansicht));
 
 // ============================================================
 //  15.08 · DÉFAUT n°156 — LE PROFIL S'OUVRAIT SUR L'ÉCRAN D'UN AUTRE MÉTIER.
@@ -738,6 +769,37 @@ export const SCHREIB_BEREICHE = {
   // regarder le trou, elle le comble. C'est elle qui bute dessus au moment de
   // payer, et c'est elle que le Prüfassistent envoie ici.
   durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },
+  // ------------------------------------------------------------
+  //  29.09.2026 · UPDATE 17, CLAUSE 226 — LA SAISIE DES HEURES N'A PLUS
+  //  QU UNE REGLE DE DROITS.
+  //
+  //  CE QUI ETAIT MESURE. La meme journee du meme homme s ecrit dans QUATRE
+  //  magasins (`state:anwesen`, `state:ist`, `state:durchfuehrung`,
+  //  `state:antraege`) par CINQ ecrans, et un seul de ces gestes passait par
+  //  la matrice : le constat (`durchfuehrung`, la ligne au-dessus). La
+  //  presence, les heures reelles et les absences etaient gardees par ce que
+  //  chaque ecran voulait bien verifier — donc par rien du tout des qu on
+  //  poussait la porte par un autre chemin. Or ces trois faits commandent la
+  //  paie autant que le constat.
+  //
+  //  LA LISTE EST CELLE DE LA CLAUSE, MOT POUR MOT : « standard einsatzleiter,
+  //  teamleiter, lohn, lnb, chefin, master ». Elle ajoute `lnb` a la liste de
+  //  `durchfuehrung` — le LN-Management LIT la journee et la conteste
+  //  (Klaerung), et il doit pouvoir inscrire ce qu il constate sur son propre
+  //  Nachweis. Il n entre PAS pour autant dans le constat de Durchfuehrung :
+  //  cette porte-la garde son domaine, et `zeitbefund/repository.js` l appelle
+  //  au lieu de la recopier — un garde existant ne s affaiblit jamais.
+  //
+  //  LE SAKRA N EST PAS ICI, ET C EST VOULU. Il n a pas de profil de
+  //  Disposition : sa session porte `drole: "mitarbeiter"`, un mot qui ne
+  //  figure dans AUCUN domaine de la matrice, et devant lequel `torWache` se
+  //  tait (torwache.js, `istProfil`). Ses trois bornes — sa propre equipe, le
+  //  jour meme, sans qualifier — vivent en logique pure (`sakraFehler`), a la
+  //  porte et non a l ecran.
+  //
+  //  `unentziehbar("zeitbefund")` protege du coup master + chefin (Q9).
+  // ------------------------------------------------------------
+  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn", "lnb"] },
   // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
   nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
@@ -1151,6 +1213,76 @@ export const SCHREIB_BEREICHE = {
   //  vue « projekte » — projets, catalogues et Nachträge.
   projekte: { label: "Projekte & Kataloge",
     standard: ["master", "chefin", "teamleiter", "statistiker", "projektmanager"] },
+  //  29.09.2026 — OUVRIR LE DOSSIER D'UN CHANTIER (AKTE), les quatorze.
+  //  Décision de Wilfrid, sur la Checkliste de la phase C : « le bouton doit
+  //  s'afficher pour tout le monde ». Il ne s'affichait que pour qui écrivait
+  //  à la fois « dateien » et « projekte » (master, chefin, teamleiter). Ouvrir
+  //  un dossier ne décide rien et ne défait rien : la maison tire le numéro à
+  //  son compteur, un numéro n'est jamais réémis, et il se corrige tant que
+  //  rien n'est sorti (décision 3 du concept). Le geste a donc son domaine à
+  //  lui, ouvert à tous, et la Geschäftsführung peut en retirer un profil
+  //  comme de tout autre. Écrire le registre ENTIER (`aktenRepository.setzen`)
+  //  reste l'affaire de « projekte ».
+  akte: { label: "Akte anlegen", standard: ALLE_PROFILE },
+  //  30.09.2026 — ENVOYER UN DOCUMENT DANS L'APP, les quatorze (Wortlaut 248,
+  //  251). « oui pour tous les profils, continue » (Wilfrid) : l'envoi aux
+  //  concernés par la cloche, PDF joint, est ouvert comme télécharger,
+  //  imprimer et partager par WhatsApp, qui n'écrivent rien. La porte
+  //  `dokumentAblage.versenden` ne juge QUE ce domaine : ranger, versionner,
+  //  changer l'état à la main restent l'affaire de « dateien ». La
+  //  Geschäftsführung peut en retirer un profil comme de tout autre.
+  "dokument-senden": { label: "Dokumente in der App senden", standard: ALLE_PROFILE },
+  //  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE D'UN MODÈLE. Wilfrid, le
+  //  30.09 au soir : « teamleiter , geschaftführen , administrateur ». Sans
+  //  elle, un Kontrollbogen se prépare, s'imprime et se télécharge, mais ne
+  //  part pas officiellement et ne se signe pas dans l'app (lib/kontrolle.js,
+  //  `offiziellerExportPruefen`). La porte est `qmFreigabeRepository`
+  //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
+  //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
+  //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
+  //  déclaration due le 13.10). « Toute non-conformité, d'où qu'elle vienne
+  //  […] entre dans un seul registre » : la saisie, l'évaluation, les
+  //  mesures, la vérification d'efficacité et la clôture passent toutes par
+  //  `nichtkonformitaetenRepository` (lib/audit/nichtkonformitaeten.js), qui
+  //  ne juge que ce domaine.
+  //  LE STANDARD EST CELUI QUE WILFRID A NOMMÉ POUR LE QM LE 30.09
+  //  (« teamleiter , geschaftführen , administrateur », Wortlaut 270 ④),
+  //  faute d'un ordre propre à R13 : c'est le choix le plus étroit qui
+  //  permette de tenir le registre. DEUX QUESTIONS LUI SONT POSÉES et ne
+  //  s'inventent pas ici : qui a le droit de SAISIR (le concept nomme aussi
+  //  le signalement d'un collaborateur et la réclamation d'un client, ce qui
+  //  plaide pour une saisie plus large que la clôture), et si le profil
+  //  Qualitätsmanager, une fois créé, remplace ou rejoint ces trois-là. La
+  //  Geschäftsführung peut de toute façon y ajouter un profil comme à tout
+  //  autre domaine, sans toucher au code.
+  nichtkonformitaet: { label: "Nichtkonformitäten (QM-Register)", standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
+  //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
+  //
+  //  CE QUE CE DOMAINE GARDE, ET CE QU'IL NE GARDE PAS. Il garde le DOSSIER
+  //  de la chaîne — l'ouvrir, y inscrire un oui, exécuter une étape, la
+  //  reprendre, l'interrompre (`kettenRepository`, lib/ketten/repository.js).
+  //  Il ne garde AUCUN des effets : chaque étape passe par la porte de SON
+  //  domaine, qui juge le droit comme elle l'a toujours fait (le plan sous
+  //  « plan », la cloche sous « meldungen », le document sous « dateien »,
+  //  l'envoi au client sous « dokument-senden »). Un domaine de chaîne qui
+  //  couvrirait les effets serait un contournement de la matrice : il
+  //  ouvrirait d'un coup six domaines à qui n'en a qu'un.
+  //
+  //  LE STANDARD EST UNE MESURE, PAS UN ARBITRAGE : ce sont exactement les
+  //  profils qui peuvent déjà écrire le plan au titre de la Disposition
+  //  (master, chefin, einsatzleiter) plus le Teamleiter, qui porte déjà la
+  //  mise en œuvre des décisions (domaine `entscheidung`). Personne ne gagne
+  //  un droit qu'il n'avait pas sur le geste lui-même ; ce qui s'ajoute, c'est
+  //  le droit d'OUVRIR le dossier qui les relie. La question du §16 —
+  //  « définir lesquelles peuvent être approuvées en une fois et les gestes
+  //  nécessitant un autre accord » — reste ouverte chez Wilfrid, et
+  //  `SAMMEL_JA_ERLAUBT` (lib/ketten/kette.js) vaut `false` tant qu'il n'a
+  //  pas répondu.
+  // ------------------------------------------------------------
+  kette: { label: "Handlungsketten", standard: ["master", "chefin", "einsatzleiter", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },

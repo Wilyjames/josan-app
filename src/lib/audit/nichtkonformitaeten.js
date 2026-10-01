@@ -1,0 +1,590 @@
+// ============================================================
+//  S5 · 01.10.2026 — LE REGISTRE DES NICHTKONFORMITÄTEN (R13).
+//  (Concept DB, docs/KONZEPT-DB-VERPFLICHTUNGSERKLAERUNG-2026-09-30.md,
+//  réforme R13, phase G, déclaration due le 13.10.2026 ; Wortlaut 268 et 274.)
+//
+//  CE QUE LA LETTRE DE LA DB EXIGE, mot pour mot dans le concept : « toute
+//  non-conformité, d'où qu'elle vienne (Kontrolle, Ereignis, réclamation
+//  client, dépassement d'heures, Schuldfrage, audit, signalement d'un
+//  collaborateur), entre dans UN SEUL registre avec sa saisie, son évaluation
+//  (gravité, “wesentlich” ou non au sens de la DB), sa mesure immédiate, son
+//  analyse des causes (les cinq pourquoi, écrits), ses mesures correctives et
+//  préventives avec responsable et délai, sa vérification d'efficacité datée
+//  avec preuve, sa clôture ».
+//
+//  CE QUI EXISTAIT, ET POURQUOI CELA NE SUFFISAIT PAS. Le constat du concept :
+//  « Partiel et dispersé : les Mängel de la Kontrolle, les Ereignisse du
+//  Baustellen-Postfach, la Klärung des LN, la Schuldfrage de la Notation, les
+//  Befunde de la Wirtschaft. Aucun de ces endroits ne s'appelle
+//  Nichtkonformität, et aucun ne les réunit. » Ce fichier est l'endroit qui
+//  les réunit ; il ne vide aucun des cinq, il les reçoit.
+//
+//  LA RÈGLE QUI PORTE TOUT LE RESTE : UNE CORRECTION DÉCLARÉE N'EST PAS UNE
+//  EFFICACITÉ VÉRIFIÉE. Le concept l'écrit dans la liste des risques : « un
+//  registre des non-conformités qui reste une liste sans analyse des causes ni
+//  efficacité (R13 exige les six étapes, sinon il ne vaut rien) ». Donc :
+//    · déclarer une correction ne ferme RIEN ;
+//    · vérifier l'efficacité est un geste séparé, daté, avec sa preuve, et
+//      il peut conclure que la mesure n'a PAS été efficace ;
+//    · la clôture est refusée tant que l'efficacité n'est pas vérifiée, et le
+//      refus dit pourquoi ;
+//    · l'auteur d'une correction ne vérifie pas seul son efficacité (concept
+//      du Qualitätsmanager, §7 : « l'auteur d'une correction importante ne
+//      doit pas assurer seul sa validation finale ») : le registre le signale
+//      au lieu de l'interdire, parce que l'humain décide et que son choix se
+//      trace.
+//
+//  TROIS ÉTATS, JAMAIS DEUX. Comme l'Audit-Probe (lib/audit/probe.js) :
+//  « wesentlich » vaut `true`, `false` ou `null` (pas encore évalué), et
+//  l'efficacité vaut « vérifiée efficace », « vérifiée NON efficace » ou
+//  « pas encore vérifiée ». Un inconnu ne se montre jamais comme un fait.
+//
+//  LE MAGASIN. `state:nichtkonformitaeten`, inscrit dans `STATE_KEYS`
+//  (lib/backup.js) : il se sauvegarde ET il part à la sortie d'usine, parce
+//  que c'est du SAISI et non du paramétré. Une maison remise à zéro n'hérite
+//  pas des manquements d'une autre.
+//
+//  LA CLOCHE. Elle sonne chez le Teamleiter et la Geschäftsführung. PAS chez
+//  un Qualitätsmanager : ce profil n'existe pas encore dans la matrice, et
+//  une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas
+//  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
+//  01.10). Le jour où Wilfrid crée le profil, il entre dans cette liste.
+// ============================================================
+import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { torWache } from "../torwache.js";
+import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
+import { clean } from "../format.js";
+import { DROLE_LABEL } from "../roles.js";
+import { notificationsRepository } from "../../modules/notifications/repository.js";
+
+export const NK_KEY = "state:nichtkonformitaeten";
+export const NK_QK = ["nichtkonformitaeten"];
+
+/** D'où une non-conformité peut venir. La liste est celle du concept, et
+ *  elle est FERMÉE : une origine inconnue serait une origine non traçable. */
+export const NK_HERKUNFT = Object.freeze({
+  kontrolle: "Baustellenkontrolle",
+  ereignis: "Ereignis im Baustellen-Postfach",
+  reklamation: "Reklamation eines Auftraggebers",
+  arbeitszeit: "Überschreitung der Arbeitszeit",
+  schuldfrage: "Schuldfrage einer Notation",
+  audit: "Audit",
+  meldung: "Meldung einer Mitarbeiterin oder eines Mitarbeiters",
+});
+
+/** La gravité. `null` tant que personne n'a évalué. */
+export const NK_SCHWERE = Object.freeze(["gering", "mittel", "hoch"]);
+
+/** Les deux natures de mesure que le concept nomme. */
+export const NK_MASSNAHME_ART = Object.freeze(["korrektur", "vorbeugung"]);
+
+/** Les six étapes, dans l'ordre de la lettre. Le statut d'un dossier est
+ *  TOUJOURS dérivé de ce qu'il porte : aucun champ « status » ne se saisit,
+ *  donc aucun ne peut mentir sur l'état réel. */
+export const NK_STATUS = Object.freeze([
+  "erfasst", "bewertet", "massnahmen", "korrektur_gemeldet",
+  "wirksamkeit_geprueft", "wirksamkeit_fehlgeschlagen", "geschlossen",
+]);
+
+/** Les refus, chacun avec son motif : un refus sans motif n'apprend rien
+ *  (règle de la maison du 09.08). */
+export const NK_REFUS = {
+  unbekannte_herkunft: "Unbekannte Herkunft: eine Nichtkonformität ohne nachvollziehbare Quelle wird nicht erfasst.",
+  ohne_titel: "Ohne Titel: die Nichtkonformität muss benannt sein.",
+  ohne_ziel: "Ohne Bezug: zu welcher Baustelle, Person oder Sache gehört die Nichtkonformität?",
+  unbekannt: "Diese Nichtkonformität steht nicht im Register.",
+  schon_erfasst: "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.",
+  schon_zurueckgezogen: "Diese Maßnahme ist bereits zurückgezogen.",
+  ohne_ruecknahmegrund: "Ohne Grund: warum wird die Maßnahme zurückgezogen?",
+  schwere_unbekannt: "Unbekannte Schwere: gering, mittel oder hoch.",
+  ohne_wesentlich: "Es fehlt die Angabe, ob die Abweichung im Sinne des Auftraggebers wesentlich ist.",
+  ohne_warum: "Die Ursachenanalyse ist leer: mindestens ein „Warum“ muss geschrieben sein.",
+  ohne_verantwortlich: "Ohne verantwortliche Person: eine Maßnahme ohne Namen wird nicht nachgehalten.",
+  ohne_frist: "Ohne Frist: eine Maßnahme ohne Termin wird nicht nachgehalten.",
+  unbekannte_art: "Unbekannte Art der Maßnahme: Korrektur oder Vorbeugung.",
+  massnahme_unbekannt: "Diese Maßnahme steht nicht in diesem Dossier.",
+  schon_gemeldet: "Diese Maßnahme ist bereits als erledigt gemeldet.",
+  ohne_massnahme: "Noch keine Maßnahme erfasst: es gibt nichts, dessen Wirksamkeit geprüft werden könnte.",
+  keine_korrektur_gemeldet: "Keine Korrektur gemeldet: erst wird die Maßnahme durchgeführt, dann ihre Wirksamkeit geprüft.",
+  ohne_nachweis: "Ohne Nachweis: eine geprüfte Wirksamkeit ohne Beleg ist eine Behauptung.",
+  wirksamkeit_offen: "Die Wirksamkeit ist nicht geprüft: das Dossier bleibt offen. Eine gemeldete Korrektur schließt nichts.",
+  wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
+  schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
+  ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
+};
+
+export const nkRefus = (code, extra) => ({ refus: { code, text: NK_REFUS[code], ...(extra || null) } });
+
+const txt = (v) => clean(v);
+const liste = (v) => (Array.isArray(v) ? v : []);
+const jaNein = (v) => (v === true ? true : v === false ? false : null);
+
+/** Le statut DÉRIVÉ d'un dossier. Il se lit, il ne se pose pas. */
+export function nkStatus(n) {
+  if (!n || typeof n !== "object") return null;
+  if (n.abschluss) return "geschlossen";
+  if (n.wirksamkeit) return n.wirksamkeit.wirksam === true ? "wirksamkeit_geprueft" : "wirksamkeit_fehlgeschlagen";
+  const massnahmen = liste(n.massnahmen);
+  if (massnahmen.some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) return "korrektur_gemeldet";
+  // Une mesure RETIRÉE ne tient plus le dossier : si toutes le sont, il
+  // retombe à l'étape d'avant, et la clôture redevient impossible.
+  if (massnahmen.some((m) => m && !m.zurueckgezogenAm)) return "massnahmen";
+  if (n.bewertung) return "bewertet";
+  return "erfasst";
+}
+
+/** Les étapes de R13 qui manquent encore, nommées. L'écran les montre, et le
+ *  bordereau du Nachweis-Paket les reprend : un dossier à moitié rempli ne se
+ *  lit pas comme un dossier traité. */
+export function nkFehlendeSchritte(n) {
+  const fehlt = [];
+  if (!n || typeof n !== "object") return fehlt;
+  if (!n.bewertung) fehlt.push("bewertung");
+  if (!n.sofortmassnahme) fehlt.push("sofortmassnahme");
+  if (!n.ursache) fehlt.push("ursache");
+  else if (liste(n.ursache.warum).length < 5) fehlt.push("ursache_unvollstaendig");
+  if (!liste(n.massnahmen).some((m) => m && !m.zurueckgezogenAm)) fehlt.push("massnahmen");
+  else if (!liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm)) fehlt.push("korrektur");
+  if (!n.wirksamkeit) fehlt.push("wirksamkeit");
+  if (!n.abschluss) fehlt.push("abschluss");
+  return fehlt;
+}
+
+/** CE QUI ATTEND QUELQU'UN, pour la file unique de décision.
+ *
+ *  Deux faits, et DEUX QUESTIONS qui ne se confondent pas, parce qu'elles
+ *  n'appellent ni le même geste ni forcément la même personne :
+ *    `wirksamkeitOffen` — « un écart constaté attend sa vérification
+ *      d'efficacité » : la correction est déclarée, personne n'a encore
+ *      vérifié qu'elle a agi ;
+ *    `fristUeberschritten` — « une mesure corrective a dépassé son
+ *      échéance » : la date convenue est passée et rien n'est déclaré fait.
+ *
+ *  `null` quand le registre n'a pas été lu. C'est la règle de la file : une
+ *  source muette rend « non mesuré », jamais zéro.
+ *
+ *  `jetzt` vient de l'appelant : un banc ne lit jamais l'horloge, et une file
+ *  qui se rejoue doit rendre la même chose.
+ */
+export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
+  if (!Array.isArray(alle)) return null;
+  const heute = clean(jetzt || new Date().toISOString()).slice(0, 10);
+  const wirksamkeitOffen = [];
+  const fristUeberschritten = [];
+  for (const n of alle) {
+    if (!n || n.abschluss) continue;
+    const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+    // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
+    // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
+    if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
+    if (!n.wirksamkeit && massnahmen.some((m) => m.gemeldetAm)) {
+      wirksamkeitOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null });
+    }
+    for (const m of massnahmen) {
+      if (m.gemeldetAm) continue;                       // elle est faite : plus de retard
+      const frist = clean(m.frist).slice(0, 10);
+      if (!frist || frist >= heute) continue;           // sans date, pas de retard
+      fristUeberschritten.push({
+        id: n.id, massnahme: m.id, titel: clean(n.titel),
+        verantwortlich: clean(m.verantwortlich), frist, ziel: n.ziel || null,
+      });
+    }
+  }
+  return { wirksamkeitOffen, fristUeberschritten, stichtag: heute };
+}
+
+/** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
+ *  trois choses, et c'est volontaire. « Correction déclarée » et « efficacité
+ *  vérifiée » y restent deux colonnes distinctes. */
+export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
+  const art = txt(ziel && ziel.art);
+  const id = txt(ziel && ziel.id);
+  return liste(alle)
+    .filter((n) => {
+      if (!n) return false;
+      if (art && id && !(n.ziel && n.ziel.art === art && n.ziel.id === id)) return false;
+      if (zeitraum && zeitraum.von && txt(n.erfasstAm).slice(0, 10) < zeitraum.von) return false;
+      if (zeitraum && zeitraum.bis && txt(n.erfasstAm).slice(0, 10) > zeitraum.bis) return false;
+      return true;
+    })
+    .map((n) => ({
+      id: n.id,
+      korrekturGemeldet: liste(n.massnahmen).some((m) => m && m.gemeldetAm && !m.zurueckgezogenAm),
+      wirksamkeitGeprueft: !!(n.wirksamkeit && n.wirksamkeit.wirksam === true),
+      status: nkStatus(n),
+    }));
+}
+
+// ------------------------------------------------------------
+//  LE MAGASIN ET SES PORTES.
+// ------------------------------------------------------------
+const nurListe = (roh) => (Array.isArray(roh) ? roh.filter((n) => n && txt(n.id)) : []);
+
+/** La personne et le profil de celui qui agit : un rôle n'est jamais pris
+ *  pour une personne (règle du 01.10, ProjekteBereich). */
+function handelnde(von, drole) {
+  const sitzung = verlaufAkteur() || {};
+  return {
+    person: akteurPerson(von) || akteurPerson(sitzung) || null,
+    rolle: clean(sitzung.drole) || clean(drole) || null,
+  };
+}
+
+/** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
+async function spure(e) {
+  try { await logEreignis({ domaene: "audit", ...e }); }
+  catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
+}
+
+/** Qui la cloche prévient. Le Qualitätsmanager y entrera le jour où le profil
+ *  existera dans la matrice ; aujourd'hui sa cloche se perdrait en silence. */
+export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin"]);
+
+async function melde(n, rolle) {
+  for (const an of NK_MELDEN_AN) {
+    if (an === rolle) continue;
+    try { await notificationsRepository.sende({ ...n, an: "dispo:" + an, id: `${n.id}:${an}` }); }
+    catch (e) { console.warn("[nichtkonformitaet] notification", e); }
+  }
+}
+
+const _nkRoh = {
+  /** Tout le registre, du plus récent au plus ancien. */
+  async liste() {
+    return nurListe(await sGet(NK_KEY, null))
+      .map((n) => ({ ...n, status: nkStatus(n), fehlendeSchritte: nkFehlendeSchritte(n) }))
+      .sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm)));
+  },
+
+  /** ① LA SAISIE. D'où qu'elle vienne, elle entre ici. */
+  async erfassen({ herkunft, herkunftRef = null, ziel = null, titel = "", beschreibung = "",
+    von = null, drole = null, jetzt = null } = {}) {
+    const h = txt(herkunft);
+    if (!Object.prototype.hasOwnProperty.call(NK_HERKUNFT, h)) return nkRefus("unbekannte_herkunft");
+    if (!txt(titel)) return nkRefus("ohne_titel");
+    const zArt = txt(ziel && ziel.art);
+    const zId = txt(ziel && ziel.id);
+    if (!zArt || !zId) return nkRefus("ohne_ziel");
+    const { person, rolle } = handelnde(von, drole);
+    const am = jetzt || new Date().toISOString();
+    const alt = nurListe(await sGet(NK_KEY, null));
+    // ------------------------------------------------------------
+    //  LE SECOND APPUI N'OUVRE PAS UN SECOND DOSSIER (balayage, D1).
+    //  Mesuré par la fenêtre intégratrice le 01.10 sur la tête fusionnée :
+    //  entre la relecture du registre et l'écriture, rien ne refusait, donc un
+    //  second clic sur « erfassen » créait une DEUXIÈME non-conformité pour le
+    //  même fait. Ce n'est pas un défaut d'ergonomie : le nombre de
+    //  non-conformités ouvertes est un chiffre que la Deutsche Bahn lira, et
+    //  deux dossiers pour un seul manquement le fausseraient dans le sens qui
+    //  nous accuse.
+    //
+    //  CE QUI FAIT « LE MÊME FAIT », et c'est volontairement étroit : la même
+    //  origine, la MÊME référence d'origine (ce Kontrollbogen-là, cet
+    //  Ereignis-là), le même objet, le même titre — et le dossier pas encore
+    //  clos. Deux manquements réellement distincts diffèrent par au moins un
+    //  de ces quatre points. Et une RÉCIDIVE après clôture est un fait neuf :
+    //  elle s'ouvre, parce que le dossier clos ne compte plus ici (c'est aussi
+    //  pour cela qu'une réouverture existe).
+    // ------------------------------------------------------------
+    const zwilling = alt.find((x) => x && !x.abschluss && txt(x.titel) === txt(titel)
+      && x.herkunft && x.herkunft.art === h && txt(x.herkunft.ref) === txt(herkunftRef)
+      && x.ziel && x.ziel.art === zArt && x.ziel.id === zId);
+    if (zwilling) return nkRefus("schon_erfasst", { id: zwilling.id });
+    // L'identifiant ne vient PAS de l'horloge seule : deux saisies dans la
+    // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
+    // les décisions du Postfach). Le rang dans le registre tranche.
+    const n = {
+      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`,
+      erfasstAm: am, erfasstVon: person, erfasstRolle: rolle,
+      herkunft: { art: h, ref: txt(herkunftRef) || null },
+      ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
+      titel: txt(titel), beschreibung: txt(beschreibung) || null,
+      bewertung: null, sofortmassnahme: null, ursache: null,
+      massnahmen: [], wirksamkeit: null, abschluss: null,
+    };
+    await sSet(NK_KEY, [...alt, n]);
+    await spure({
+      aktion: "nichtkonformitaet_erfasst", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
+      ref: n.id, vorher: null, nachher: `${NK_HERKUNFT[h]} · ${n.titel}`,
+      details: { herkunft: h, ziel: n.ziel },
+    });
+    await melde({
+      id: `nk:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+      titel: "Nichtkonformität erfasst",
+      text: `${n.titel} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
+      ziel: { view: "postfach" },
+    }, rolle);
+    return { art: "erfasst", nichtkonformitaet: { ...n, status: nkStatus(n) } };
+  },
+
+  /** ② L'ÉVALUATION : gravité, et « wesentlich » au sens de l'Auftraggeber.
+   *  Les deux sont exigés : une gravité sans l'avis « wesentlich » ne dit pas
+   *  à la DB ce qu'elle demande. */
+  async bewerten({ id, schwere, wesentlich, begruendung = "", von = null, drole = null, jetzt = null } = {}) {
+    const s = txt(schwere);
+    if (!NK_SCHWERE.includes(s)) return nkRefus("schwere_unbekannt");
+    const w = jaNein(wesentlich);
+    if (w === null) return nkRefus("ohne_wesentlich");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => ({
+      neu: { ...n, bewertung: { schwere: s, wesentlich: w, begruendung: txt(begruendung) || null, am, von: person } },
+      spur: {
+        aktion: "nichtkonformitaet_bewertet",
+        vorher: n.bewertung ? `${n.bewertung.schwere} · ${n.bewertung.wesentlich ? "wesentlich" : "nicht wesentlich"}` : null,
+        nachher: `${s} · ${w ? "wesentlich" : "nicht wesentlich"}`,
+        details: { schwere: s, wesentlich: w },
+      },
+      art: "bewertet",
+      rolleDesAktes: rolle,
+    }));
+  },
+
+  /** ③ LA MESURE IMMÉDIATE : ce qui a été fait tout de suite, avant toute
+   *  analyse. Elle ne ferme rien et ne remplace aucune mesure corrective. */
+  async sofortmassnahme({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!txt(text)) return nkRefus("ohne_titel");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => ({
+      neu: { ...n, sofortmassnahme: { text: txt(text), am, von: person } },
+      spur: { aktion: "nichtkonformitaet_sofortmassnahme", vorher: null, nachher: txt(text) },
+      art: "sofortmassnahme", rolleDesAktes: rolle,
+    }));
+  },
+
+  /** ④ L'ANALYSE DES CAUSES : les cinq pourquoi, ÉCRITS. Moins de cinq n'est
+   *  pas refusé — un dossier s'écrit en plusieurs fois — mais le dossier
+   *  déclare alors `ursache_unvollstaendig`, et le bordereau le montre. Une
+   *  analyse VIDE, elle, est refusée : elle ne vaudrait rien. */
+  async ursacheFesthalten({ id, warum = [], ergebnis = "", von = null, drole = null, jetzt = null } = {}) {
+    const w = liste(warum).map(txt).filter(Boolean);
+    if (!w.length) return nkRefus("ohne_warum");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => ({
+      neu: { ...n, ursache: { warum: w, vollstaendig: w.length >= 5, ergebnis: txt(ergebnis) || null, am, von: person } },
+      spur: {
+        aktion: "nichtkonformitaet_ursache",
+        vorher: n.ursache ? `${liste(n.ursache.warum).length} Warum` : null,
+        nachher: `${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
+        details: { anzahlWarum: w.length },
+      },
+      art: "ursache", rolleDesAktes: rolle,
+    }));
+  },
+
+  /** ⑤ UNE MESURE, avec son responsable et son délai. Les deux sont exigés :
+   *  « des tâches de la file unique » ne se suivent pas sans nom ni date. */
+  async massnahmeHinzufuegen({ id, art = "korrektur", text = "", verantwortlich = "", frist = "",
+    aufgabeId = null, von = null, drole = null, jetzt = null } = {}) {
+    const a = txt(art);
+    if (!NK_MASSNAHME_ART.includes(a)) return nkRefus("unbekannte_art");
+    if (!txt(text)) return nkRefus("ohne_titel");
+    if (!txt(verantwortlich)) return nkRefus("ohne_verantwortlich");
+    if (!txt(frist)) return nkRefus("ohne_frist");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const m = {
+        id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
+        art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
+        aufgabeId: txt(aufgabeId) || null, erfasstAm: am, erfasstVon: person,
+        gemeldetAm: null, gemeldetVon: null, gemeldetText: null,
+      };
+      return {
+        neu: { ...n, massnahmen: [...liste(n.massnahmen), m] },
+        spur: {
+          aktion: "nichtkonformitaet_massnahme", vorher: null,
+          nachher: `${a === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${m.frist}`,
+          details: { massnahme: m.id, art: a },
+        },
+        art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: m },
+      };
+    });
+  },
+
+  /** ⑤ bis · LE CHEMIN DE RETOUR D'UNE MESURE (balayage, R1).
+   *
+   *  Mesuré par la fenêtre intégratrice le 01.10 : une mesure ajoutée ne
+   *  pouvait plus être retirée ni corrigée. C'est la règle que la maison
+   *  applique avant de poser — on vérifie la porte de sortie avant d'entrer —
+   *  et elle vaut doublement ici : une mesure corrective inscrite par erreur,
+   *  ou remplacée par une autre, resterait dans le dossier que la Deutsche
+   *  Bahn lira, avec son responsable et son délai, comme si elle courait
+   *  encore.
+   *
+   *  CE QUE LE RETRAIT NE FAIT PAS. Il n'EFFACE rien. La mesure reste dans le
+   *  dossier avec sa date, son auteur, son responsable et, le cas échéant, sa
+   *  correction déclarée ; elle reçoit une marque de retrait avec son MOTIF et
+   *  son auteur. Un retrait sans motif ne se relit pas six mois plus tard
+   *  devant un auditeur, et un dossier dont les mesures disparaîtraient ne
+   *  prouverait plus rien. Une efficacité DÉJÀ vérifiée reste un fait daté :
+   *  elle ne se retire pas avec la mesure.
+   *
+   *  CE QUE LE RETRAIT CHANGE. Une mesure retirée ne compte plus comme
+   *  « correction déclarée » : si c'était la seule, le dossier retombe à
+   *  « massnahmen » et la clôture redevient impossible. C'est voulu.
+   */
+  async massnahmeZurueckziehen({ id, massnahmeId, grund = "", von = null, drole = null, jetzt = null } = {}) {
+    // `clean` et non l'alias local `txt` : c'est la fonction de la maison, et
+    // une garde écrite derrière un alias privé est une garde que personne ne
+    // retrouve — ni un relecteur, ni le balayage des portes.
+    if (!clean(grund)) return nkRefus("ohne_ruecknahmegrund");
+    const mid = txt(massnahmeId);
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const m = liste(n.massnahmen).find((x) => x && x.id === mid);
+      if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+      if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
+      return {
+        neu: {
+          ...n,
+          massnahmen: liste(n.massnahmen).map((x) => (x.id === mid
+            ? { ...x, zurueckgezogenAm: am, zurueckgezogenVon: person, zurueckgezogenGrund: txt(grund) } : x)),
+        },
+        spur: {
+          aktion: "nichtkonformitaet_massnahme_zurueckgezogen",
+          vorher: `${m.art === "korrektur" ? "Korrektur" : "Vorbeugung"} · ${m.verantwortlich} · ${m.frist}`,
+          nachher: null, grund: txt(grund),
+          details: { massnahme: mid },
+        },
+        art: "massnahme_zurueckgezogen", rolleDesAktes: rolle,
+      };
+    });
+  },
+
+  /** ⑤ ter · LA CORRECTION DÉCLARÉE. Elle dit qu'on a fait ; elle ne dit pas
+   *  que cela a marché, et elle ne ferme rien. */
+  async korrekturMelden({ id, massnahmeId, text = "", von = null, drole = null, jetzt = null } = {}) {
+    const mid = txt(massnahmeId);
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const m = liste(n.massnahmen).find((x) => x && x.id === mid);
+      if (!m) return { refus: nkRefus("massnahme_unbekannt").refus };
+      if (m.zurueckgezogenAm) return { refus: nkRefus("schon_zurueckgezogen").refus };
+      if (m.gemeldetAm) return { refus: nkRefus("schon_gemeldet").refus };
+      return {
+        neu: {
+          ...n,
+          massnahmen: liste(n.massnahmen).map((x) => (x.id === mid
+            ? { ...x, gemeldetAm: am, gemeldetVon: person, gemeldetText: txt(text) || null } : x)),
+        },
+        spur: {
+          aktion: "nichtkonformitaet_korrektur_gemeldet",
+          vorher: "offen", nachher: "Korrektur gemeldet, Wirksamkeit noch nicht geprüft",
+          details: { massnahme: mid },
+        },
+        art: "korrektur_gemeldet", rolleDesAktes: rolle,
+        // ------------------------------------------------------------
+        //  LA CLOCHE QUI MANQUAIT (01.10, trouvée par la fenêtre 5 en passant
+        //  la déclaration au crible).
+        //
+        //  Le registre prévenait à deux moments — la saisie, et l'efficacité
+        //  vérifiée — et RIEN entre les deux. Or c'est ici, et nulle part
+        //  ailleurs, que quelqu'un apprend qu'une vérification est due : la
+        //  correction vient d'être déclarée. Sans cette cloche, la porte était
+        //  juste et le processus n'existait pas ; un auditeur ne lit pas le
+        //  code, il demande qui vous prévient.
+        //
+        //  LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l'état. Son
+        //  identifiant est celui de la MESURE, donc une correction déclarée
+        //  deux fois ne sonnerait pas deux fois — et de toute façon le second
+        //  appui est refusé plus haut. Un même écart ne fait pas deux tâches.
+        // ------------------------------------------------------------
+        meldung: {
+          id: `nk-korrektur:${n.id}:${mid}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+          titel: "Wirksamkeit prüfen",
+          text: `${n.titel} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
+          ziel: { view: "postfach" },
+        },
+      };
+    });
+  },
+
+  /** ⑥ LA VÉRIFICATION D'EFFICACITÉ : datée, avec sa preuve, et elle peut
+   *  dire NON. Un contrôle qui ne pourrait que confirmer ne serait pas un
+   *  contrôle. On ne vérifie que ce qui a été déclaré fait. */
+  async wirksamkeitPruefen({ id, wirksam, nachweis = "", text = "", von = null, drole = null, jetzt = null } = {}) {
+    const w = jaNein(wirksam);
+    if (w === null) return nkRefus("ohne_wesentlich");
+    if (!txt(nachweis)) return nkRefus("ohne_nachweis");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+      if (!massnahmen.length) return { refus: nkRefus("ohne_massnahme").refus };
+      const gemeldet = massnahmen.filter((m) => m && m.gemeldetAm && !m.zurueckgezogenAm);
+      if (!gemeldet.length) return { refus: nkRefus("keine_korrektur_gemeldet").refus };
+      // QUATRE YEUX, SIGNALÉS ET NON IMPOSÉS : l'app nomme le fait, l'humain
+      // décide. Interdire bloquerait une maison de quatre personnes ; taire
+      // rendrait la vérification sans valeur.
+      const selbst = gemeldet.some((m) => m.gemeldetVon && person && m.gemeldetVon === person);
+      return {
+        neu: {
+          ...n,
+          wirksamkeit: {
+            wirksam: w, nachweis: txt(nachweis), text: txt(text) || null, am, von: person,
+            selbstgeprueft: selbst,
+          },
+        },
+        spur: {
+          aktion: w ? "nichtkonformitaet_wirksam" : "nichtkonformitaet_nicht_wirksam",
+          vorher: "Korrektur gemeldet",
+          nachher: w ? "Wirksamkeit geprüft und bestätigt" : "Wirksamkeit geprüft: nicht wirksam",
+          grund: txt(text) || null,
+          details: { wirksam: w, selbstgeprueft: selbst },
+        },
+        art: w ? "wirksam" : "nicht_wirksam", rolleDesAktes: rolle,
+        meldung: {
+          id: `nk-wirksam:${n.id}`, typ: "nichtkonformitaet",
+          prioritaet: w ? "info" : "wichtig",
+          titel: w ? "Wirksamkeit bestätigt" : "Maßnahme nicht wirksam",
+          text: `${n.titel}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
+          ziel: { view: "postfach" },
+        },
+      };
+    });
+  },
+
+  /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET
+   *  confirmée : c'est le point que la lettre de la DB regarde. */
+  async schliessen({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      if (n.abschluss) return { refus: nkRefus("schon_geschlossen").refus };
+      if (!n.wirksamkeit) return { refus: nkRefus("wirksamkeit_offen").refus };
+      if (n.wirksamkeit.wirksam !== true) return { refus: nkRefus("wirksamkeit_fehlgeschlagen").refus };
+      return {
+        neu: { ...n, abschluss: { am, von: person, text: txt(text) || null } },
+        spur: { aktion: "nichtkonformitaet_geschlossen", vorher: "offen", nachher: "geschlossen", grund: txt(text) || null },
+        art: "geschlossen", rolleDesAktes: rolle,
+      };
+    });
+  },
+
+  /** LA RÉOUVERTURE, avec son motif. Une clôture n'est pas une porte à sens
+   *  unique : ce qui revient se rouvre, et on dit pourquoi. */
+  async wiedereroeffnen({ id, grund = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!clean(grund)) return nkRefus("ohne_grund");
+    return aendern(id, von, drole, jetzt, (n, person, rolle) => {
+      if (!n.abschluss) return { refus: nkRefus("unbekannt").refus };
+      return {
+        neu: { ...n, abschluss: null },
+        spur: { aktion: "nichtkonformitaet_wiedereroeffnet", vorher: "geschlossen", nachher: "offen", grund: txt(grund) },
+        art: "wiedereroeffnet", rolleDesAktes: rolle,
+      };
+    });
+  },
+};
+
+/** Le geste commun : lire, trouver, appliquer, tracer, sonner. Il n'écrit
+ *  JAMAIS si la fonction rend un refus, et il ne tait aucun refus. */
+async function aendern(id, von, drole, jetzt, machen) {
+  const ref = txt(id);
+  const alt = nurListe(await sGet(NK_KEY, null));
+  const n = alt.find((x) => x.id === ref);
+  if (!n) return nkRefus("unbekannt");
+  const { person, rolle } = handelnde(von, drole);
+  const am = jetzt || new Date().toISOString();
+  const r = machen(n, person, rolle, am);
+  if (!r || r.refus) return { refus: (r && r.refus) || NK_REFUS.unbekannt };
+  await sSet(NK_KEY, alt.map((x) => (x.id === ref ? r.neu : x)));
+  await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
+  if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
+  return {
+    art: r.art,
+    nichtkonformitaet: { ...r.neu, status: nkStatus(r.neu), fehlendeSchritte: nkFehlendeSchritte(r.neu) },
+    ...(r.zusatz || null),
+  };
+}
+
+export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
+  { nurLesen: ["liste"], wache: torWache("nichtkonformitaet") });

@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T09:19:51.396Z",
+  "joue_le": "2026-09-26T03:43:47.514Z",
   "rapport": "VT2609-RZ-einsatzleiter-rz-be-einsatzleiter.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter --filtre rz-be-einsatzleiter",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -26,8 +26,8 @@
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -41,23 +41,23 @@
           "navigiert": false,
           "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthuqqf0ccz",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthufmvsul2",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 2853,
+          "seit_navigation_ms": 2714,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -94,7 +94,7 @@
               "namen": []
             },
             "sequence_finale": {
-              "photo_sha": "0ba02f46f86c8295",
+              "photo_sha": "0a73aa92865d964e",
               "alter_h": 1.2,
               "restauration": "crans d escalade (state:conf2), Mitteilungen (state:notifv2) et Verlauf (state:eventlog) de TOUT le board reviennent a la photo A"
             },
@@ -162,7 +162,12 @@
             "motif_ecrit": null,
             "bestaetigt": true,
             "frage_geschlossen": true,
-            "toasts": [],
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Erinnerung gesendet — 3 MA · Stufe +1"
+              }
+            ],
             "wa_links": {
               "anzahl": 0,
               "beispiele": []
@@ -207,7 +212,7 @@
                 "erinnert": 1
               }
             ],
-            "gewartet_s": 6.4,
+            "gewartet_s": 0,
             "stichprobe": {
               "name": "M01 Jonas Weber",
               "vorher": "ub-stufe s1",
@@ -259,7 +264,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:59:39.000Z",
+    "echeance": "2026-09-26T04:31:25.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

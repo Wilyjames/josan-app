@@ -1,0 +1,352 @@
+// ============================================================
+//  W2 · BANC DE CHAÎNE — DEUX PLANIFICATEURS, UNE SEMAINE, UN SEUL MAGASIN.
+//  Clause 241 ② : « Plusieur personne doivent pouvoir programmer le plan en
+//  meme temps sans qu il y ai collision. »
+//
+//  DEUX ÉTAGES, ET LE PREMIER DOIT ÊTRE ROUGE.
+//   ① ROUGE-AVANT : le chemin d'AUJOURD'HUI (`writeWeek`, le blob entier) sur
+//      le MÊME magasin, avec le MÊME compare-and-swap. Ou bien le second est
+//      refusé, ou bien il efface le premier. Sans ce rouge-là, le vert du ②
+//      ne prouverait rien — il commenterait le désastre.
+//   ② KETTE : le chemin neuf (`writeWeekZusammengefuehrt`) sur exactement le
+//      même monde : les deux saisies tiennent, un conflit réel est RENDU et
+//      non tranché, sa réponse s'exécute, et le Verlauf en porte la ligne.
+//
+//  LE MONDE N'EST PAS UNE FICTION : c'est `welt()` du banc du n°428, mot pour
+//  mot la mécanique de `supabase.js` (attente de version complète → UPDATE
+//  conditionnel ; attente absente → upsert inconditionnel). Une SESSION est
+//  une copie fraîche du graphe de modules (`vi.resetModules()`), donc ses
+//  propres versions lues et sa propre base de fusion, au-dessus du magasin
+//  commun. C'est la définition de « deux onglets, un serveur ».
+//
+//  Toutes les fixtures sont INVENTÉES ; aucune donnée de personne réelle.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+
+const TAG = "2026-KW41";
+const KEY = "plan:week:" + TAG;
+const LOG = "state:eventlog";
+
+// ------------------------------------------------------------
+//  LE MAGASIN — la mécanique de `supabase.js`, reprise du banc du n°428.
+// ------------------------------------------------------------
+function welt() {
+  const tisch = new Map();
+  let vorSchreiben = null;          // le geste d'un TROISIÈME, glissé entre deux
+  const speicher = {
+    async get(key) {
+      const r = tisch.get(key);
+      return r ? { value: r.value, version: r.version, da: true } : null;
+    },
+    async set(key, value, erwartung) {
+      if (vorSchreiben) { const f = vorSchreiben; vorSchreiben = null; await f(key); }
+      const r = tisch.get(key);
+      if (erwartung && erwartung.v != null && erwartung.da) {
+        if (!r || r.version !== erwartung.v) {
+          const k = new Error("Kollision: " + key); k.kollision = true; throw k;
+        }
+        tisch.set(key, { value, version: r.version + 1 });
+        return { version: r.version + 1 };
+      }
+      const v = (r ? r.version : 0) + 1;      // le repli inconditionnel
+      tisch.set(key, { value, version: v });
+      return { version: v };
+    },
+    subscribe() { return () => {}; },
+  };
+  return {
+    speicher, tisch,
+    dazwischen: (f) => { vorSchreiben = f; },
+    saeen: (key, wert) => tisch.set(key, { value: JSON.stringify(wert), version: 1 }),
+    lies: (key) => { const r = tisch.get(key); return r ? JSON.parse(r.value) : null; },
+  };
+}
+
+function stubLocalStorage() {
+  const m = new Map();
+  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+}
+
+// ------------------------------------------------------------
+//  LA SEMAINE D'ESSAI — deux Kästen, chacun avec ses sid POSÉS.
+// ------------------------------------------------------------
+const leerTag = (s) => [null, null, null, null, null, null, null, null, "", "", "", "", "", s];
+const block = (nr, titel) => ({
+  a: "", rn: "", t: Array(7).fill(titel),
+  d: Array.from({ length: 7 }, (_, d) => leerTag(`s1-w2-${nr}-${d}`)),
+  p: [], m: [],
+});
+const SAAT = { tag: TAG, monday: "2026-10-05T00:00:00.000Z", blocks: [block("A", "Nordstrecke"), block("B", "Südtunnel")] };
+const titel = (w) => (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "");
+/** Un Kasten NEUF, sous la forme DÉPLIÉE — celle qu'un écran ajoute. */
+const neuerKasten = (nr, name) => ({
+  addr: "", rechnr: "", titles: Array(7).fill(name),
+  days: Array.from({ length: 7 }, (_, d) => ({
+    uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "",
+    tp: "", ap: "", pnr: "", shareId: "", sap: "", sid: `s1-w2-${nr}-${d}`,
+  })),
+  pers: [], mat: [],
+});
+
+let w;
+beforeEach(() => {
+  w = welt();
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("localStorage", stubLocalStorage());
+  vi.resetModules();
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+/** Une SESSION : son propre graphe de modules (donc ses versions lues et sa
+ *  propre base de fusion), au-dessus du magasin commun. */
+async function sitzung(drole = "einsatzleiter") {
+  vi.resetModules();
+  window.storage = w.speicher;
+  const S = await import("../../../lib/storage.js");
+  S.setDemo(false);
+  const V = await import("../../../lib/verlauf.js");
+  V.setVerlaufAkteur({ name: "Planer " + drole, rolle: "Einsatzleitung", drole });
+  const P = await import("../planung.js");
+  return { S, V, P, repo: P.planungRepository };
+}
+
+// ------------------------------------------------------------
+//  ① ROUGE-AVANT — le chemin d'aujourd'hui perd ou refuse.
+// ------------------------------------------------------------
+describe("W2 ① ROUGE-AVANT — le blob entier : l'un des deux planificateurs y passe", () => {
+  it("le second `writeWeek` est REFUSÉ — sans ce refus, il effacerait la saisie du premier", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);      // les deux lisent la version 1
+    wa.blocks[0].days[1].kunde = "Bahnbau Nord";
+    wb.blocks[1].days[2].kunde = "Tunnel Süd";
+    await A.repo.writeWeek(TAG, wa);            // A passe
+    let refus = null;
+    try { await B.repo.writeWeek(TAG, wb); } catch (e) { refus = e; }
+    expect(refus, "le blob DOIT refuser — sinon la saisie de A disparaît sans un mot").not.toBeNull();
+    expect(refus.kollision).toBe(true);
+    // Et la saisie de B n'existe nulle part : c'est le fait que Wilfrid voit.
+    const jetzt = w.lies(KEY);
+    expect(jetzt.blocks[0].d[1][1]).toBe("Bahnbau Nord");
+    expect(jetzt.blocks[1].d[2][1] || "").toBe("");
+  });
+});
+
+// ------------------------------------------------------------
+//  ② KETTE — le chemin neuf, sur le même monde.
+// ------------------------------------------------------------
+describe("W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte", () => {
+  it("① les deux saisies tiennent, et personne n'est refusé", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].kunde = "Bahnbau Nord";
+    wb.blocks[1].days[2].kunde = "Tunnel Süd";
+    const ra = await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    const rb = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    expect(ra.gespeichert).toBe(true);
+    expect(rb.gespeichert).toBe(true);
+    expect(rb.zusammengefuehrt, "B a bien fusionné sur la version de A").toBe(true);
+    expect(rb.konflikte).toEqual([]);
+    const jetzt = w.lies(KEY);
+    expect(jetzt.blocks[0].d[1][1]).toBe("Bahnbau Nord");
+    expect(jetzt.blocks[1].d[2][1]).toBe("Tunnel Süd");
+  });
+
+  it("② un Kasten ajouté par chacun : les deux sont dans le magasin", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks.push(neuerKasten("M", "Werkstatt"));
+    wb.blocks.push(neuerKasten("S", "Ostgleis"));
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    const C = await sitzung();
+    expect(titel(await C.repo.readWeek(TAG))).toEqual(["Nordstrecke", "Südtunnel", "Werkstatt", "Ostgleis"]);
+  });
+
+  it("③ le MÊME champ : le conflit est RENDU, la valeur enregistrée reste, rien n'est tranché", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].uhrzeit = "06:00";
+    wb.blocks[0].days[1].uhrzeit = "22:00";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    const rb = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    expect(rb.konflikte).toHaveLength(1);
+    expect(rb.konflikte[0]).toMatchObject({ pfad: "blocks.0.days.1.uhrzeit", meins: "22:00", server: "06:00" });
+    expect(w.lies(KEY).blocks[0].d[1][0]).toBe("06:00");
+    // …et la porte le garde pour l'écran qui pose la question.
+    expect(B.repo.offeneKonflikte(TAG)).toHaveLength(1);
+    expect(A.repo.offeneKonflikte(TAG), "A n'a pas de conflit : ce n'est pas sa question").toEqual([]);
+  });
+
+  it("④ la réponse « meine behalten » s'exécute, et le Verlauf en porte la ligne", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].uhrzeit = "06:00";
+    wb.blocks[0].days[1].uhrzeit = "22:00";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    const r = await B.repo.planKonfliktWahlSetzen(TAG, "blocks.0.days.1.uhrzeit", "meins", "Nachtschicht bestellt");
+    expect(r.gesetzt).toBe(true);
+    expect(w.lies(KEY).blocks[0].d[1][0]).toBe("22:00");
+    expect(B.repo.offeneKonflikte(TAG)).toEqual([]);
+    const log = w.lies(LOG) || [];
+    const e = log.find((x) => x.aktion === "plan_konflikt_geloest");
+    expect(e, "la réponse au conflit est au journal").toBeTruthy();
+    expect(e.grund).toBe("Nachtschicht bestellt");
+    expect(e.details.pfad).toBe("blocks.0.days.1.uhrzeit");
+    expect(log.some((x) => x.aktion === "plan_zusammengefuehrt")).toBe(true);
+  });
+
+  it("⑤ la réponse « die andere behalten » ne réécrit RIEN et se dit quand même", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].uhrzeit = "06:00";
+    wb.blocks[0].days[1].uhrzeit = "22:00";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    const r = await B.repo.planKonfliktWahlSetzen(TAG, "blocks.0.days.1.uhrzeit", "server", null);
+    expect(r.wahl).toBe("server");
+    expect(w.lies(KEY).blocks[0].d[1][0]).toBe("06:00");
+    expect(B.repo.offeneKonflikte(TAG)).toEqual([]);
+    // Un second clic sur le même conflit ne repose rien : il ne le trouve plus.
+    const encore = await B.repo.planKonfliktWahlSetzen(TAG, "blocks.0.days.1.uhrzeit", "meins", null);
+    expect(encore.gesetzt).toBe(false);
+  });
+
+  it("⑥ le refus du CAS est REJOUÉ sur l'état frais, et ce qu'un tiers a écrit survit", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wb = await B.repo.readWeek(TAG);
+    wb.blocks[1].days[2].kunde = "Tunnel Süd";
+    // Un TROISIÈME écrit juste avant que l'écriture de B n'atteigne le serveur :
+    // le CAS refuse B, `mitWiederholung` rejoue, et la mutation RELIT.
+    w.dazwischen(async (key) => {
+      if (key !== KEY) return;
+      const wa = await A.repo.readWeek(TAG);
+      wa.blocks[0].days[1].kunde = "Bahnbau Nord";
+      await A.repo.writeWeek(TAG, wa);
+    });
+    const rb = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    expect(rb.gespeichert).toBe(true);
+    const jetzt = w.lies(KEY);
+    expect(jetzt.blocks[0].d[1][1], "ce que le tiers a enregistré n'est pas effacé").toBe("Bahnbau Nord");
+    expect(jetzt.blocks[1].d[2][1], "et la saisie de B est là").toBe("Tunnel Süd");
+  });
+
+  it("⑥ bis la semaine FUSIONNÉE est RENDUE, et la sauvegarde suivante ne défait pas le collègue", async () => {
+    // LE PIÈGE, ET LA RAISON D'ÊTRE DE `woche` DANS LE COMPTE RENDU. Après une
+    // fusion, le magasin porte les deux saisies ; l'écran de B ne porte que la
+    // sienne. S'il garde son objet, sa PROCHAINE sauvegarde se compare à une
+    // base qui contient déjà le travail de A — et l'efface.
+    w.saeen(KEY, SAAT);
+    const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].kunde = "Bahnbau Nord";
+    wb.blocks[1].days[2].kunde = "Tunnel Süd";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    const rb = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    expect(rb.woche, "la porte rend ce qu'elle a écrit").toBeTruthy();
+    expect(rb.woche.blocks[0].days[1].kunde).toBe("Bahnbau Nord");
+    // B REPOSE la semaine rendue dans son écran, puis tape encore.
+    const weiter = JSON.parse(JSON.stringify(rb.woche));
+    weiter.blocks[1].days[3].kunde = "Tunnel Süd Nacht";
+    await B.repo.writeWeekZusammengefuehrt(TAG, weiter);
+    const jetzt = w.lies(KEY);
+    expect(jetzt.blocks[0].d[1][1], "la saisie de A survit au second geste de B").toBe("Bahnbau Nord");
+    expect(jetzt.blocks[1].d[3][1]).toBe("Tunnel Süd Nacht");
+  });
+
+  it("⑦ SANS BASE LUE, la porte retombe sur l'écriture d'avant — n°428 ne s'affaiblit pas", async () => {
+    w.saeen(KEY, SAAT);
+    const B = await sitzung();
+    // B n'a JAMAIS lu cette semaine au serveur : il n'a pas de base.
+    expect(B.P.planBasis(TAG)).toBeNull();
+    const neu = JSON.parse(JSON.stringify(SAAT));
+    const r = await B.repo.writeWeekZusammengefuehrt(TAG, { tag: TAG, monday: neu.monday, blocks: [] });
+    expect(r.zusammengefuehrt, "aucune fusion sans base").toBe(false);
+    expect(r.gespeichert).toBe(true);
+  });
+
+  it("⑧ un enregistrement qui ne change rien ne consomme pas de version", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung();
+    const wa = await A.repo.readWeek(TAG);
+    const vorher = w.tisch.get(KEY).version;
+    const r = await A.repo.writeWeekZusammengefuehrt(TAG, wa);
+    expect(r.unveraendert).toBe(true);
+    expect(r.gespeichert).toBe(false);
+    expect(w.tisch.get(KEY).version).toBe(vorher);
+  });
+
+  it("⑨ un profil sans droit sur le plan est refusé À LA PORTE, avec son motif", async () => {
+    w.saeen(KEY, SAAT);
+    const L = await sitzung("lohn");
+    const wl = await L.repo.readWeek(TAG);
+    wl.blocks[0].days[1].kunde = "Bahnbau Nord";
+    await expect(L.repo.writeWeekZusammengefuehrt(TAG, wl)).rejects.toThrow(/Keine Berechtigung/);
+    expect((w.lies(KEY).blocks[0].d[1][1]) || "").toBe("");
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ LA PRÉSENCE — best-effort, jamais bloquante, jamais personnelle.
+// ------------------------------------------------------------
+describe("W2 ③ « wer plant gerade »", () => {
+  it("① je vois le collègue, jamais moi-même", async () => {
+    const A = await sitzung(), B = await sitzung();
+    await A.repo.praesenzSetzen(TAG, "Nordstrecke");
+    expect(await A.repo.praesenzLesen(TAG)).toEqual([]);
+    const beiB = await B.repo.praesenzLesen(TAG);
+    expect(beiB).toHaveLength(1);
+    expect(beiB[0].kasten).toBe("Nordstrecke");
+    expect(beiB[0].name).toBe("Planer einsatzleiter");
+  });
+
+  it("② le battement qui ne dit rien de neuf n'écrit pas", async () => {
+    const A = await sitzung();
+    await A.repo.praesenzSetzen(TAG, "Nordstrecke");
+    const v = w.tisch.get("plan:praesenz:" + TAG).version;
+    const r = await A.repo.praesenzSetzen(TAG, "Nordstrecke");
+    expect(r.unveraendert).toBe(true);
+    expect(w.tisch.get("plan:praesenz:" + TAG).version).toBe(v);
+  });
+
+  it("③ une entrée périmée n'est jamais rendue — 90 s, pas plus", async () => {
+    const A = await sitzung();
+    const roh = { "sz-alt": { name: "Alt", kasten: "Südtunnel", seit: "x", bis: Date.now() - 1 },
+      "sz-jetzt": { name: "Jetzt", kasten: "Nordstrecke", seit: "y", bis: Date.now() + 60000 } };
+    expect(A.P.praesenzLebend(roh).map((e) => e.sitzung)).toEqual(["sz-jetzt"]);
+    expect(A.P.PRAESENZ_TTL_MS).toBe(90000);
+  });
+
+  it("④ quitter retire la pastille tout de suite, et le journal le dit", async () => {
+    const A = await sitzung(), B = await sitzung();
+    await A.repo.praesenzSetzen(TAG, "Nordstrecke");
+    await A.repo.praesenzVerlassen(TAG);
+    expect(await B.repo.praesenzLesen(TAG)).toEqual([]);
+    const log = w.lies(LOG) || [];
+    expect(log.some((x) => x.aktion === "plan_kasten_uebernommen")).toBe(true);
+    expect(log.some((x) => x.aktion === "plan_kasten_freigegeben")).toBe(true);
+  });
+
+  it("⑤ la présence ne touche JAMAIS la clé du plan", async () => {
+    w.saeen(KEY, SAAT);
+    const A = await sitzung();
+    const v = w.tisch.get(KEY).version;
+    await A.repo.praesenzSetzen(TAG, "Nordstrecke");
+    await A.repo.praesenzVerlassen(TAG);
+    expect(w.tisch.get(KEY).version).toBe(v);
+  });
+});

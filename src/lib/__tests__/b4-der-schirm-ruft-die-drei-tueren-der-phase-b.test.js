@@ -318,7 +318,16 @@ describe("RENDU · l'aperçu monté avec ce que l'écran lui passe", () => {
 
 describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
   it("⑫ la cellule montre les badges du module et ouvre le panneau", () => {
-    expect(APP).toContain("zusatzZusammenfassen, zusatzLeer } from \"../lib/woche.js\"");
+    // 30.09.2026 · W5 — CE QUE CE CAS VEUT DIRE, ET CE QU'IL DISAIT.
+    // Il épinglait la FIN d'un import : « zusatzZusammenfassen, zusatzLeer }
+    // from "../lib/woche.js" ». La clause 241 a ajouté `effektiveZelle` à ce
+    // même import, et le cas est devenu rouge sans qu'aucune règle n'ait
+    // bougé. Ce qu'il doit prouver, c'est que les deux noms viennent de
+    // `lib/woche.js` — pas qu'ils en sont les derniers.
+    const bloc = /import \{[\s\S]*?\} from "\.\.\/lib\/woche\.js";/.exec(APP);
+    expect(bloc, "App.jsx importe bien de lib/woche.js").not.toBeNull();
+    expect(bloc[0], "le résumé du Zusatz vient du module").toContain("zusatzZusammenfassen");
+    expect(bloc[0], "…et la règle du Zusatz vide aussi").toContain("zusatzLeer");
     expect(APP).toContain("const zz=zusatzZusammenfassen(D.z);");
     expect(APP).toContain("onClick={()=>setZDetail({bi,d})}");
     expect(APP).toContain("import SchichtDetail from \"../modules/einsatzsteuerung/components/SchichtDetail.jsx\"");
@@ -364,7 +373,22 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     expect(iErkennen).toBeLessThan(iParse);
     // La fenêtre par défaut est la semaine SÉLECTIONNÉE (clause 223, 31).
     expect(corps).toContain("const gewaehlt=data&&data.weeks&&data.weeks[wi];");
-    expect(corps).toContain("setDispoVorschau({ergebnis:dispoLesen(wb,{von,bis}),von,bis,datei:fnameRoh});");
+    // 30.09.2026 · P5 — LA LECTURE A TROIS ÉTATS, ET LE CAS LES COMPTE.
+    // Il citait l'appel d'une seule ligne : `dispoLesen` est pure mais elle
+    // PEUT lever, et l'aperçu ne s'ouvrait alors pas du tout — personne ne
+    // savait ce qui s'était passé. L'écran s'ouvre donc AVANT la lecture
+    // (`laedt`), un échec y écrit son motif (`fehler`), et la réussite pose
+    // l'ergebnis. Le cas exige désormais les TROIS, dans cet ordre : il
+    // mesure plus qu'avant, et il interdit qu'on revienne à l'appel nu.
+    expect(corps).toContain("setDispoVorschau({ergebnis:null,laedt:true,fehler:\"\",von,bis,datei:fnameRoh});");
+    expect(corps).toContain("const gelesen=dispoLesen(wb,{von,bis});");
+    expect(corps).toContain("setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:\"\",von,bis,datei:fnameRoh});");
+    expect(corps, "un échec de lecture doit écrire son motif, jamais disparaître")
+      .toMatch(/catch\(eLesen\)\{[\s\S]{0,600}fehler:String\(/);
+    const iLaedt = corps.indexOf("laedt:true");
+    const iLesen = corps.indexOf("const gelesen=dispoLesen(");
+    expect(iLaedt, "l'écran s'ouvre AVANT la lecture").toBeGreaterThan(0);
+    expect(iLaedt).toBeLessThan(iLesen);
     // Et un classeur au format de la maison suit l'ANCIEN chemin, inchangé.
     expect(corps).toContain("stammdatenZusammenfuehren(oldSd,p.stammdaten,");
   });

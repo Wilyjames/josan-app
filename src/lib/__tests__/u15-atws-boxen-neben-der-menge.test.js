@@ -1,4 +1,5 @@
 // ============================================================
+//  Wortlaut 220 : la clause que ce banc prouve (citation exacte pour la couverture de la loi, scripts/v10/loi).
 //  UPDATE 15 · 28.09.2026 — LE NOMBRE DE BOX À CÔTÉ DE LA QUANTITÉ.
 //
 //  Wortlaut, clause 220 : « lorsqu on planifie le atws comme materiel dans le

@@ -113,6 +113,12 @@ export const AKTION_LABEL = {
   // l identifiant brut a la place d une phrase (n°336).
   bericht_status: "Bericht-Status geändert",
   bericht_anlage_archiviert: "Bericht-Anhang archiviert",
+  // 29.09.2026 · MISSION D3 (update 6) : le lecteur unique du Bericht. La
+  // marque de lecture a sa propre porte — elle nomme les LECTEURS, pas les
+  // ouvertures — et la piece qui arrive APRES le depot entre datee et signee.
+  // Deux codes neufs, deux libelles, cinq langues (K-1676).
+  bericht_gelesen_markiert: "Bericht als gelesen markiert",
+  bericht_anlage_nachgereicht: "Bericht-Anhang nachgereicht",
   antrag_gestellt: "Antrag gestellt",
   antrag_telefonisch: "Antrag telefonisch aufgenommen",
   artikel_angelegt: "Artikel angelegt",
@@ -120,6 +126,13 @@ export const AKTION_LABEL = {
   artikel_geloescht: "Artikel gelöscht",
   au_nachgereicht: "Krankmeldung nachgereicht",
   aufgabe_angelegt: "Aufgabe angelegt",
+  // 29.09.2026 — MISSION D2 (F6), concept update 8. Trois verbes neufs, et
+  // chacun dit ce que « Status der Aufgabe geändert » taisait : POURQUOI une
+  // tâche s'arrête, QUAND on a relancé son porteur, et quand une relance
+  // devenue fausse a été retirée (avec son motif).
+  aufgabe_blockiert: "Aufgabe blockiert — mit Grund",
+  aufgabe_erinnert: "An fällige Aufgabe erinnert",
+  aufgabe_erinnerung_zurueckgenommen: "Erinnerung zur Aufgabe zurückgenommen",
   aufgabe_geaendert: "Aufgabe geändert",
   aufgabe_geloescht: "Aufgabe gelöscht",
   aufgabe_nachricht_gesendet: "Nachricht zur Aufgabe gesendet",
@@ -137,6 +150,72 @@ export const AKTION_LABEL = {
   rueckgabe_gebucht: "Material zurückgenommen",
   rueckgabe_eingereicht: "Rückgabe eingereicht",
   ausgabe_storniert: "Ausgabe storniert",
+  // 29.09.2026 · F4 — LES SEPT GESTES D'UN DOCUMENT QUI SORT DE LA MAISON.
+  // `lib/dokument/ablage.js` : F4 exige que « export et envoi soient
+  // auditables ». Sept codes, sept libellés, et leurs cinq traductions dans
+  // `i18n.auto.js` — sans quoi l'écran Verlauf retomberait sur le repli brut
+  // (K-1676). Le mot « Ausgangsdokument » les distingue des `dokument_*`
+  // voisins, qui nomment les pièces ENTRANTES du dossier d'un salarié.
+  ausgangsdokument_erzeugt: "Ausgangsdokument erzeugt",
+  ausgangsdokument_version: "Neue Version des Ausgangsdokuments",
+  ausgangsdokument_exportiert: "Ausgangsdokument als PDF ausgegeben",
+  ausgangsdokument_gesendet: "Ausgangsdokument versendet",
+  ausgangsdokument_rueckgabe: "Unterschriebene Rückgabe hinterlegt",
+  // 30.09.2026 · Wortlaut 260 — une zone signée dans l'app, par sa personne.
+  ausgangsdokument_unterschrieben: "Ausgangsdokument in der App unterschrieben",
+  // 30.09.2026 · Wortlaut 263 — LE LN DIGITAL : la correction à la main du
+  // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
+  ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
+  ausgangsdokument_zurueck_an_manager: "Unterschriebener Leistungsnachweis an den Leistungsnachweis-Manager zurückgemeldet",
+  // 30.09.2026 · Wortlaut 266 — LE LEISTUNGSNACHWEIS-POSTFACH : la Zuordnung
+  // commune aux deux Postfächer, le Papier-LN, la libération du manager, son
+  // acceptation et la correction qu'il demande. Cinq codes de plus, chacun
+  // avec ses cinq traductions dans `i18n.auto.js` (K-1676).
+  ausgangsdokument_zugeordnet: "Leistungsnachweis zugeordnet",
+  ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
+  ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
+  ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
+  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
+  ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
+  // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
+  // TROIS CODES DE PLUS, et chacun est un FAIT que personne ne doit pouvoir
+  // reconstituer par déduction : le RETRAIT de la libération (§3.3 : « une
+  // modification ultérieure du brouillon retire cette libération »), l'ouverture
+  // constatée dans l'app et le téléchargement effectué (§3.4 : les quatre
+  // événements de circulation sont séparés, et aucun ne se déduit d'un autre).
+  //
+  // TROIS, ET PAS CINQ : la libération et la correction demandée ont DÉJÀ leur
+  // code, posé par le Wortlaut 266 juste au-dessus. Les réécrire aurait donné
+  // deux codes au même acte, et l'écran du Verlauf aurait montré deux lignes
+  // différentes pour un seul geste. L'envoi et le partage gardent de même leur
+  // `…_gesendet`, qui porte son `weg` dans ses détails.
+  ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
+  ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
+  ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
+  // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
+  akten_register_gesetzt: "AKTE-Register geschrieben",
+  // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,
+  // datencenter/registerRepository.js). Le registre tient l'IDENTITÉ d'un
+  // document et les Zeiger que les Abteilungen posent dessus ; ses six gestes
+  // ont leur libellé et leurs cinq traductions, sans quoi l'écran Verlauf
+  // retomberait sur le repli brut (K-1676). Le mot « Register » les distingue
+  // des `dokument_*` (la couche d'affichage du centre) et des
+  // `ausgangsdokument_*` (les pièces qui sortent de la maison).
+  dokumentregister_angelegt: "Dokument ins Register aufgenommen",
+  dokumentregister_ergaenzt: "Registereintrag des Dokuments ergänzt",
+  dokumentregister_zeiger_gesetzt: "Zeiger auf das Dokument gesetzt",
+  dokumentregister_zeiger_ergaenzt: "Zeiger auf das Dokument ergänzt",
+  dokumentregister_zeiger_bestaetigt: "Vorgeschlagener Zeiger bestätigt",
+  dokumentregister_zeiger_geschlossen: "Zeiger auf das Dokument geschlossen",
+  // Les deux PORTES DE RETOUR, posées avec celles de l'aller (règle de la
+  // maison : vérifier la porte de retour avant de poser).
+  dokumentregister_zeiger_wieder_geoeffnet: "Zurückgenommener Zeiger wieder geöffnet",
+  dokumentregister_zurueckgenommen: "Registereintrag des Dokuments zurückgenommen",
+  // Le SEMIS laisse UNE ligne par passage, avec son compte : une ligne par
+  // pièce rendrait le journal illisible, et une écriture muette est interdite
+  // (règle n°158).
+  dokumentregister_saat: "Dokumentregister-Saat gelaufen",
+  ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
   backup_wiederhergestellt: "Sicherung wiederhergestellt",
@@ -173,6 +252,16 @@ export const AKTION_LABEL = {
   belegt: "Belegt",
   belegung_geaendert: "Belegung geändert",
   belegverlust: "Beleg verloren gemeldet",
+  // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LES SIX CODES DU
+  // BEFUND de l'écran Wirtschaft. Un Befund nomme une cause et porte une
+  // tâche : les six gestes qui le font vivre doivent se lire dans les cinq
+  // langues, comme tout ce que le journal montre (K-1676 ①).
+  befund_abgeschlossen: "Befund abgeschlossen",
+  befund_angelegt: "Befund angelegt",
+  befund_aufgabe_getrennt: "Aufgabe vom Befund getrennt",
+  befund_aufgabe_verknuepft: "Aufgabe mit Befund verknüpft",
+  befund_wiedereroeffnet: "Befund wieder eröffnet",
+  befund_zurueckgenommen: "Befund zurückgenommen",
   bericht_erstellt: "Bericht erstellt",
   bericht_geaendert: "Bericht geändert",
   bericht_geloescht: "Bericht gelöscht",
@@ -227,6 +316,32 @@ export const AKTION_LABEL = {
   dokumentation_gesendet: "Dokumentation gesendet",
   // 12.09.2026 — le livre de bord : les seuils réglés (décision ⑥) et l'archive « mit Belegen » (décision ⑭).
   dokumentation_regeln_geaendert: "Schwellen der Dokumentation geändert",
+  // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe d'un modèle, et son retrait
+  // motivé (modules/projekte/qmFreigabe.js).
+  qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
+  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
+  // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
+  // correction déclarée et une efficacité vérifiée ont chacune leur code,
+  // parce qu'elles ne disent pas la même chose.
+  nichtkonformitaet_erfasst: "Nichtkonformität erfasst",
+  nichtkonformitaet_bewertet: "Nichtkonformität bewertet",
+  nichtkonformitaet_sofortmassnahme: "Sofortmaßnahme festgehalten",
+  nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
+  nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
+  nichtkonformitaet_massnahme_zurueckgezogen: "Maßnahme zurückgezogen",
+  nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
+  nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
+  nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
+  nichtkonformitaet_wiedereroeffnet: "Nichtkonformität wieder geöffnet",
+  // 01.10.2026 · les deux gestes du Leistungsnachweis-Postfach (Wortlaut 266) :
+  // la semaine se clôt DOCUMENTAIREMENT (les pièces sont rangées, ce n'est pas
+  // une clôture comptable) et elle se rouvre. Les deux étaient émis par la porte
+  // du Postfach sans libellé, donc rendus au Verlauf par le repli brut, hors
+  // traduction — le défaut K-1676 lui-même.
+  ln_kw_dokumentarisch_geschlossen: "Kalenderwoche dokumentarisch geschlossen",
+  ln_kw_wieder_geoeffnet: "Kalenderwoche wieder geöffnet",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",
@@ -271,8 +386,27 @@ export const AKTION_LABEL = {
   eingestiegen: "In die Fahrgemeinschaft eingestiegen",
   eintrag_richtiggestellt: "Eintrag richtiggestellt",
   empfang_bestaetigt: "Empfang bestätigt",
+  // 29.09.2026 · D1 (F5) — LES TROIS GESTES DE LA FILE UNIQUE. Ils sont émis
+  // par `koordination/components/Entscheidungsfeld.jsx` : prise en charge,
+  // délégation à une Abteilung, fermeture par une décision nommée. Nommés ici
+  // dès leur naissance, avec leurs cinq langues, plutôt qu'après coup — un
+  // code sans libellé retombe sur le repli brut, hors de tt() (K-1676).
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — LE REPORT ET LE REFUS MOTIVÉ. Ni
+  // l'un ni l'autre ne ferme le fait : les deux libellés le disent, pour que
+  // personne ne lise « abgelehnt » comme une clôture au journal.
+  entscheidung_vertagt: "Entscheidung vertagt — bleibt offen",
+  entscheidung_abgelehnt: "Entscheidung mit Grund abgelehnt — Pflicht bleibt",
+  entscheidung_aufschub_zurueckgenommen: "Vertagung oder Ablehnung zurückgenommen",
+  entscheidung_delegiert: "Entscheidung delegiert",
+  entscheidung_geschlossen: "Entscheidung mit Grund geschlossen",
   entscheidung_status: "Status der Entscheidung geändert",
+  entscheidung_uebernommen: "Entscheidung übernommen",
   entscheidung_vorgeschlagen: "Entscheidung vorgeschlagen",
+  // 29.09.2026 · D4 — LE CHEMIN DE RETOUR DU REGISTRE DES DÉCISIONS.
+  // Ce que la porte `entscheidungSchliessen` pose, `entscheidungZuruecknehmen`
+  // le reprend, avec son propre motif ; le code est nommé ici dès sa
+  // naissance, avec ses cinq langues.
+  entscheidung_wieder_geoeffnet: "Entscheidung wieder geöffnet",
   entscheidung_wirkung: "Wirkung der Entscheidung festgehalten",
   // 05.09.2026, K-1676 ②
   export_datev: "DATEV-Export erstellt",
@@ -315,6 +449,12 @@ export const AKTION_LABEL = {
   haus_doppelt_belegt: "Haus doppelt belegt",
   fuehrerschein_gesetzt: "Führerschein hinterlegt",
   funktionen_gesetzt: "Funktionen gesetzt",
+  // 30.09.2026, W7 (Wortlaut 259) — LA CLASSIFICATION DE LA FICHE. Deux
+  // actes distincts de `funktionen_gesetzt` : celui-là écrit la FICHE du
+  // Mitarbeiter (`app:stammdaten`) et tire la Zuordnung derrière lui, avec
+  // la preuve qui l'a motivé. Le retour porte son motif obligatoire.
+  funktionen_bestaetigt: "Funktionen bestätigt",
+  funktionen_zurueckgenommen: "Funktionen zurückgenommen",
   geaendert: "Geändert",
   geloescht: "Gelöscht",
   // S04 (05.09.2026) — la SAISIE de l'Ist-Zeit par le salarié. Le cahier
@@ -327,6 +467,18 @@ export const AKTION_LABEL = {
   kasten_angelegt: "Kasten angelegt",
   kasten_dupliziert: "Kasten dupliziert",
   katalog_preis: "Katalogpreis geändert",
+  // 01.10.2026 · S3 — LES HUIT GESTES D'UNE HANDLUNGSKETTE (`lib/ketten/`).
+  // Le OUI a sa propre ligne, séparée de l'exécution : c'est elle qu'on relit
+  // six mois plus tard pour savoir qui a autorisé quoi, et la confondre avec
+  // le résultat ferait croire que celui qui a exécuté est celui qui a décidé.
+  kette_abgebrochen: "Handlungskette abgebrochen",
+  kette_eroeffnet: "Handlungskette eröffnet",
+  kette_kontext_geaendert: "Handlungskette: Ersatz geändert",
+  kette_schritt_blockiert: "Ketten-Schritt blockiert",
+  kette_schritt_erledigt: "Ketten-Schritt erledigt",
+  kette_schritt_fehlgeschlagen: "Ketten-Schritt fehlgeschlagen",
+  kette_schritt_freigegeben: "Ketten-Schritt freigegeben",
+  kette_schritt_zurueckgezogen: "Ketten-Schritt zurückgezogen",
   kfz_kosten_erfasst: "Fahrzeugkosten erfasst",
   kfz_kosten_geaendert: "Fahrzeugkosten geändert",
   kfz_kosten_geloescht: "Fahrzeugkosten gelöscht",
@@ -356,6 +508,13 @@ export const AKTION_LABEL = {
   ln_hochgeladen: "Leistungsnachweis hochgeladen",
   ln_korrigiert: "Leistungsnachweis korrigiert",
   ln_neu_zugeordnet: "Leistungsnachweis neu zugeordnet",
+  // 30.09.2026 · E3 (update 11, Wortlaut 219) — LES DEUX PORTES DU DOSSIER.
+  // La phase porte les quatre états ajoutés (`entwurf`, `rueckgabe_erhalten`,
+  // `in_korrektur`, `archiviert`) ; le journal doit les nommer AVANT qu'on
+  // les lise dans un rapport, sans quoi le repli brut (« ln phase gesetzt »)
+  // sortirait de tt() et resterait allemand pour cinq langues sur six.
+  ln_phase_gesetzt: "Phase des Leistungsnachweises gesetzt",
+  ln_phase_zurueck: "Phase des Leistungsnachweises zurückgenommen",
   ln_zeitraum_akzeptiert: "Leistungsnachweis für den Zeitraum akzeptiert",
   ln_zeitraum_alle: "Leistungsnachweis dem ganzen Zeitraum zugeordnet",
   ln_zeitraum_manuell: "Zeitraum des Leistungsnachweises von Hand gesetzt",
@@ -441,6 +600,25 @@ export const AKTION_LABEL = {
   "pausenregel stufe entfernt": "Pausenstufe entfernt",
   "pausenregel stufe hinzugefuegt": "Pausenstufe hinzugefügt",
   personalakte_getrennt: "Personalakte getrennt",
+  // 29.09.2026 · W2 (clause 241 ②) — plusieurs planificateurs sur la même
+  // semaine. Quatre codes, et chacun nomme un fait entre DEUX personnes :
+  // deux saisies réunies, une réponse à un conflit, un Kasten pris en main,
+  // le même relâché. Aucun ne se pose au fil de la frappe.
+  // 30.09.2026 · Wortlaut 254 — à qui est la Maßnahme de ce chantier. Le
+  // Kasten porte la marque pour tous ses jours, et la Checkliste choisit sa
+  // section avec. Une marque qui bascule change un document : elle se trace.
+  plan_eigentum_geaendert: "Eigentum der Maßnahme geändert",
+  plan_kasten_freigegeben: "Kasten wieder freigegeben",
+  plan_kasten_uebernommen: "Kasten zur Planung übernommen",
+  plan_konflikt_geloest: "Planungskonflikt gelöst",
+  plan_zusammengefuehrt: "Plan zusammengeführt",
+  // 29.09.2026 · W4 (clause 241 ④) — L'ASSISTANT PROPOSE, L'HUMAIN REPREND.
+  // La proposition n'est jamais posée par la machine : elle passe par la
+  // MÊME porte que la saisie, sur un clic. Ce code est celui du clic, et il
+  // garde avec lui la BASE de la proposition (« 7 von 9 Wochen ») — rejouer
+  // le style d'aujourd'hui dans six mois répondrait à une question qu'on
+  // n'a pas posée (même doctrine que `vorschlag_angenommen` pour le barème).
+  plan_vorschlag_uebernommen: "Vorschlag der Planung übernommen",
   planungs_fall_entschieden: "Planungsfall entschieden",
   problem_geklaert: "Problem geklärt",
   problem_gemeldet: "Problem gemeldet",
@@ -478,6 +656,11 @@ export const AKTION_LABEL = {
   sakra_angeschrieben: "SAKRA angeschrieben",
   sakra_bericht: "Bericht vom SAKRA",
   sakra_nachricht: "Nachricht vom SAKRA",
+  // W1 · 29.09.2026 (clause 241) — le destinataire de la Schicht a changé de
+  // main : quelqu'un est porté en « abgerechnet als » à la place de celui qui
+  // était prévenu. Deux cloches partent (l'arrivant, le partant) ; cette
+  // ligne dit laquelle des deux colonnes a fait basculer le destinataire.
+  schicht_empfaenger_geaendert: "Empfänger der Schicht geändert",
   schicht_entfernt: "Schicht entfernt",
   schicht_geaendert: "Schicht geändert",
   schicht_geloescht: "Schicht gelöscht",
@@ -489,6 +672,18 @@ export const AKTION_LABEL = {
   // une personne et son téléphone, et le Verlauf se lit par des profils qui
   // n'ont pas à les voir.
   schicht_zusatz_geaendert: "Zusatz-Angaben der Schicht geändert",
+  // Phase S · 30.09.2026 (clause 231) — LE NACHWEIS DE LA SCHICHT. Le
+  // Schicht-Detail est la source de tous les documents : ce qu'on pose ici
+  // (Kunde, Vorlage, Kopf, commande de matériel) s'imprime sur le
+  // Leistungsnachweis, donc cela se trace. La ligne porte la Vorlage et le
+  // NOMBRE de positions de matériel, jamais un nom de contact ni un texte
+  // libre — même règle que la ligne du Zusatz juste au-dessus.
+  schicht_nachweis_geaendert: "Nachweis-Angaben der Schicht geändert",
+  // …et la LETTRE du gabarit d'une personne. C'est une surcharge : elle dit
+  // quelle ligne du formulaire cette personne occupe, et elle se lit sur un
+  // document facturé. La trace porte la lettre, pas le nom (n°... le Verlauf
+  // se lit par des profils qui n'ont pas à voir qui était là).
+  schicht_lnw_buchstabe_geaendert: "LNW-Buchstabe einer Person geändert",
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
@@ -711,6 +906,15 @@ export const AKTION_LABEL = {
   //  avec l'ancien régime et le nouveau en toutes lettres.
   // ----------------------------------------------------------
   vma_regel_geaendert: "VMA-Regel geändert",
+  // ----------------------------------------------------------
+  //  30.09.2026 · MISSION E2 (Wortlaut 219) — LE PRIX DE L'HEURE, DATÉ.
+  //  Le geste par lequel un Grundlohn, un taux fixe par fonction ou un
+  //  Funktions-Zusatz individuel change À PARTIR D'UN JOUR, et celui par
+  //  lequel on reprend cette version. `lohn/repository.js` les émet, avec
+  //  l'ancienne ligne et la nouvelle en toutes lettres.
+  // ----------------------------------------------------------
+  lohn_kondition_gesetzt: "Kondition gesetzt",
+  lohn_kondition_zurueckgenommen: "Kondition zurückgenommen",
   // La forme à espace du Nachweissatz n'avait aucun libellé : elle n'est émise
   // que par un `spur(…)`, porte que le balayage ne voit pas. Elle en a un.
   "nachweis-satz geaendert": "Nachweissatz geändert",
@@ -788,6 +992,20 @@ export const AKTION_LABEL = {
   // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
   dokumentregel_geaendert: "Dokumentregel geändert",
   unterlage_angefordert: "Unterlage angefordert",
+  // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
+  // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
+  // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans
+  // eux, l'écran Verlauf retomberait sur l'allemand bricolé (K-1676).
+  unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
+  unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
+  unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
+  // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et
+  // Tankgeld ») : le candidat à la main, le retour de fin de séjour, les
+  // étapes jusqu'à la réservation. Libellés posés le 01.10 (banc k1676 ②).
+  unterkunft_kandidat_angelegt: "Unterkunft-Kandidat angelegt",
+  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
+  unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
+  unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
@@ -842,6 +1060,20 @@ export const AKTION_LABEL = {
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
+  // 01.10.2026 · S4 (Wortlaut 268 §5) — « NICHT ERHALTEN » : le manque dit
+  // depuis la voie, et son retrait. Le premier ouvre une tâche chez la
+  // Materialverwaltung ; le second la retire avec son motif. Sans libellé,
+  // l'écran qui prouve « qui a fait quoi » redirait le QUOI en allemand
+  // bricolé (K-1676).
+  material_nicht_erhalten_gemeldet: "Material nicht erhalten gemeldet",
+  material_nicht_erhalten_zurueckgezogen: "Meldung „Material nicht erhalten“ zurückgezogen",
+  // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
+  // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
+  // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la
+  // remarque du Leistungsnachweis les lisent ; sans libellé, l'écran qui
+  // prouve « qui a fait quoi » redirait le QUOI en allemand bricolé (K-1676).
+  material_verbrauch_erfasst: "Verbrauch bestätigt",
+  material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
   material_verlust: "Material als verloren gemeldet",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
@@ -852,6 +1084,45 @@ export const AKTION_LABEL = {
   puenktlichkeit_storniert: "Pünktlichkeitsnote storniert",
   tankbeleg_wiederhergestellt: "Tankbeleg wiederhergestellt",
   zuordnung_wieder_geoeffnet: "Zuordnung wieder geöffnet",
+  // ------------------------------------------------------------
+  //  29.09.2026 · UPDATE 17, CLAUSE 226 — LES HUIT ACTES DU ZEITBEFUND.
+  //
+  //  La saisie des heures avait jusqu'ici DEUX codes pour quatre magasins :
+  //  `durchfuehrung_*` (le constat) et `praesenz_sakra_gemeldet` (le pointage
+  //  du téléphone). La présence qualifiée, les heures réelles, les absences
+  //  saisies au bureau, les corrections et la reprise des heures du plan
+  //  n'avaient AUCUN nom au journal — donc aucune ligne, ou une ligne sous le
+  //  nom d'un autre geste.
+  //
+  //  Chacun de ces huit codes est émis par `modules/zeitbefund/repository.js`,
+  //  et le banc K-1676 le vérifie en balayant le dépôt : un libellé sans
+  //  émetteur est un code mort, un émetteur sans libellé est de l'allemand
+  //  bricolé hors tt() dans les six langues.
+  //
+  //  `zeitbefund_korrigiert_nach_abschluss` porte son propre nom — §5.2 : une
+  //  correction sur un mois clos ne se noie pas dans les corrections
+  //  ordinaires, elle dit ce qu'elle fait bouger.
+  // ------------------------------------------------------------
+  zeitbefund_gemeldet: "Anwesenheit vom Team gemeldet",
+  zeitbefund_qualifiziert: "Anwesenheit qualifiziert",
+  zeitbefund_ist_gesetzt: "Ist-Zeiten erfasst",
+  zeitbefund_abwesenheit: "Abwesenheit eingetragen",
+  zeitbefund_korrigiert: "Zeitbefund korrigiert",
+  zeitbefund_korrigiert_nach_abschluss: "Zeitbefund nach Monatsabschluss korrigiert",
+  zeitbefund_korrektur_gesehen: "Korrektur als gesehen markiert",
+  // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
+  // Pas de code « nach_abschluss » ici, et c'est la règle : un mois clos
+  // REFUSE le décompte (repository.js, `ABRECHNUNG_NACH_ABSCHLUSS`). Un
+  // libellé pour un geste impossible laisserait croire qu'il arrive.
+  zeitbefund_abgerechnet: "Stunden vom Lohn-Manager abgerechnet",
+  zeitbefund_abrechnung_zurueck: "Abrechnung der Stunden zurückgenommen",
+  zeitbefund_nach_plan: "Planzeiten als Ist übernommen",
+  // 29.09 (Gate Sweep, après la fusion Z1) : la trace du constat posé par le
+  // Zeitbefund, et les trois chemins de retour que les portes doivent.
+  zeitbefund_durchfuehrung: "Durchführung im Zeitbefund festgehalten",
+  zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
+  zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
+  zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,

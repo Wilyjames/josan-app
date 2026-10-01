@@ -583,8 +583,44 @@ export function zuschlaegeFuer(sd,e,date,rate){
  *  tout le reste de la Schicht est intact. Un relevé absent, encore ouvert,
  *  vide ou impossible (07:00-07:00, 25:99 — voir `netMinutes`) rend le PLAN
  *  tel quel : on ne devine jamais une durée. */
+// 29.09.2026 · Z3, clause 226 — DEUX GRAPHIES POUR UNE SEULE MARQUE.
+// La case brute de `state:ist` appelle `st` ce que la branche `ist` d'un
+// Zeitbefund appelle `abgleich` (zeitbefund/adapter.js l. 154, et le miroir le
+// remet sous `st` l. 305). C'est le MÊME champ, renommé pour ne pas se
+// confondre avec le `status` du plan. Cette fonction accepte donc les deux
+// formes — et elle est le seul endroit du dépôt qui le fasse, pour qu'aucun
+// appelant n'ait à choisir sa graphie (doctrine S-072).
+//
+// Ce n'est PAS un `x || {}` : les deux noms désignent un champ qui existe, on
+// ne fabrique rien sur une absence. Un relevé sans ni l'un ni l'autre rend ""
+// — ce qui n'est pas "ok", donc le plan reste, ce qui est exactement la règle.
+const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
+// 30.09.2026 · UPDATE 16 (clauses 222 et 223) — LE DÉCOMPTE DU LOHN-MANAGER
+// PASSE DEVANT, ET DEVANT TOUT.
+//
+// « il doitavoir ce que le systeme propose et ce que lui il abrechnen
+// aufinal » (222). Le relevé et le plan sont des PROPOSITIONS ; le décompte
+// est une décision, écrite par une porte qui a exigé un motif, une catégorie
+// et un mois ouvert (`zeitbefundRepository.abrechnungSetzen`). Cette fonction
+// est le seul endroit du dépôt qui tranche entre les trois, et c'est pour
+// cela que la règle s'ajoute ICI plutôt que dans cinq écrans.
+//
+// TROIS PRÉCAUTIONS, ET CHACUNE A SON COÛT SI ON L'OUBLIE :
+//  · ZÉRO EST UNE VALEUR. La clause 223 autorise à RETIRER des heures ;
+//    `minuten === 0` veut dire « rien n'est payé ce jour-là », et un test
+//    `> 0` l'aurait avalé en silence ([[le-garde-fou-qui-cache-le-manque]]).
+//    Seul `null` veut dire « il n'a pas décompté ».
+//  · LE DÉCOMPTE N'INVENTE PAS D'HORAIRE. Il porte des MINUTES, pas une
+//    plage : les bornes affichées restent celles de la proposition, telles
+//    quelles, et valent `""` quand il n'y en avait aucune.
+//  · LA PROPOSITION RESTE LISIBLE. Elle voyage sous `istRec.vorschlag`
+//    (zeitbefund/abrechnung.js) et n'est jamais écrasée.
 export function istEinsatz(e,istRec){
-  if(e&&istRec&&istRec.st==="ok"&&istRec.von&&istRec.bis){
+  const abr=istRec&&istRec.abrechnung?istRec.abrechnung:null;
+  if(e&&abr&&Number.isInteger(abr.minuten)&&abr.minuten>=0){
+    return{e:{...e,von:clean(istRec.von)||e.von,bis:clean(istRec.bis)||e.bis,
+      net:abr.minuten},ist:true,abrechnung:true};}
+  if(e&&istRec&&istMarke(istRec)==="ok"&&istRec.von&&istRec.bis){
     const n=netMinutes(istRec.von,istRec.bis);
     if(n>0)return{e:{...e,von:istRec.von,bis:istRec.bis,net:n},ist:true};}
   return{e,ist:false};}
@@ -666,7 +702,31 @@ export const normSd=(sd)=>{sd=mitStandardStammdaten(sd||{});const pr=normPausen(
       erste:String((k&&k.erste)||""),zweite:String((k&&k.zweite)||""),
       aktiv:(k&&k.aktiv)!==false,gueltigAb:String((k&&k.gueltigAb)||"")}))
     .filter(k=>k.code||k.kuerzel||k.erste||k.zweite)}:{}),
-  kunden:(sd&&sd.kunden)||[],mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
+  kunden:(sd&&sd.kunden)||[],
+  // 29.09.2026 (update 5) : LES FICHES DES KUNDEN, à côté de la liste des NOMS
+  // et jamais à sa place. `kunden` est resté ce qu'il était depuis toujours —
+  // un tableau de chaînes que le menu du Wochenplan et l'import lisent tels
+  // quels ; le transformer en objets aurait fait disparaître tous les clients
+  // de tous les menus à la première lecture. La FICHE (LNW-Typ, version du
+  // modèle, date d'effet, périodicité, table de codes, règle des
+  // Ausfallschichten) vit donc dans `kundenStammdaten`, en parallèle. Le nom
+  // est long exprès : `App.jsx` appelle DÉJÀ `kundenStamm` sa liste locale de
+  // NOMS de clients (l.4456), et deux sens pour un mot dans le même fichier
+  // est la faute que la maison a déjà payée plus d'une fois.
+  // Même doctrine que `funktionen` / `kombinationen` ci-dessus : ABSENT reste
+  // absent (personne n'a jamais réglé), une liste VIDE reste vide (on a réglé,
+  // il n'y a rien), et une ligne incomplète RESTE pendant la saisie — seul
+  // `lib/kunden.js#normKunde` est strict, et c'est lui que les lecteurs
+  // appellent. Un `||[]` ici effacerait la différence (n°450, `null` ≠ `[]`).
+  ...(Array.isArray(sd&&sd.kundenStammdaten)?{kundenStammdaten:sd.kundenStammdaten
+    .map(k=>({name:String((k&&k.name)||""),lnwTyp:String((k&&k.lnwTyp)||""),
+      vorlageVersion:String((k&&k.vorlageVersion)||""),gueltigAb:String((k&&k.gueltigAb)||""),
+      periodizitaet:String((k&&k.periodizitaet)||""),ausfallRegel:String((k&&k.ausfallRegel)||""),
+      ausfallHinweis:String((k&&k.ausfallHinweis)||""),bemerkung:String((k&&k.bemerkung)||""),
+      ...(k&&k.rollenCodes&&typeof k.rollenCodes==="object"&&!Array.isArray(k.rollenCodes)
+        ?{rollenCodes:{...k.rollenCodes}}:{})}))
+    .filter(k=>k.name)}:{}),
+  mitarbeiter:((sd&&sd.mitarbeiter)||[]).map(normMaFunktionen),
   psa:normFnSchluessel(sd&&sd.psa),
   loehne:Object.fromEntries(Object.entries((sd&&sd.loehne)||{}).map(([id,l])=>[id,normFnSchluessel(l)])),
   funktionsZusaetze:(sd&&sd.funktionsZusaetze)||{},

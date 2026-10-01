@@ -22,9 +22,38 @@ export {
   positionsTraeger, MAT_VORSCHLAG_TYP, materialVorschlaege, baustellenMitMaterialbedarf,
   meinMaterial, materialEngpass, materialWochenBericht, offeneRueckgabeMenge, materialPlanStatus,
 } from "./logic.js";
+// 30.09.2026 · F1 (update 12, Wortlaut 219) — LA SOURCE UNIQUE DES SEPT
+// ÉTATS ET DU MOUVEMENT `verbrauch`. C'est ce module que lisent l'écran
+// « Material-Lage mit Verbrauch », l'IST de la Checkliste et la remarque du
+// Leistungsnachweis : une seule règle, quatre lecteurs.
+export {
+  ZUSTAND, ZUSTAENDE, ZUSTAND_WORT, ZUSTAND_AUS_LAGE, ZUSTAND_AUS_TYP, zustandAusLage,
+  TYP, TYPEN, QUELLEN, quelleVon, REGEL, REGEL_QUELLE,
+  QUELLE_WORT, REGEL_WORT, gehoertZu,
+  schichtSchluessel, bewegungLesen, bewegungenLesen, bewegungenEntdoppeln,
+  ereignisSchluessel, planBedarf, schichtBilanz, dominanterZustand,
+  istWert, istJeArtikel, istFuer, IST_UNBEKANNT, IST_OHNE_VERBRAUCH,
+  verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoGrundFehler,
+} from "./bewegung.js";
+// 01.10.2026 · S4 (Wortlaut 268 §5) — « Nicht erhalten » : le juge pur du
+// manque signalé depuis la voie, et la source qu'il donne à la file unique.
+export {
+  NICHT_ERHALTEN_FEHLER, NICHT_ERHALTEN_STAND, STAND_JE_EIGENTUM,
+  eigentumWertVon, materialEigentum, nichtErhaltenSchluessel, nichtErhaltenFehler,
+  meldungLesen, uebergabeFuer, meldungStand, offeneMeldungen,
+  materialNichtErhaltenQuelle,
+} from "./nichterhalten.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
 export { useMaterial } from "./hooks.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";
 export { default as MaterialMaBereich } from "./components/MaterialMaBereich.jsx";
 export { default as MaterialWaechter } from "./components/MaterialWaechter.jsx";
+// 30.09.2026, CÂBLAGE (I2) — `MaterialLageVerbrauch` N'EST PAS RÉEXPORTÉ ICI.
+// Ce barrel est importé EN DUR par App.jsx (l.358) : tout composant réexporté
+// d'ici entre dans le morceau de démarrage, et le `faul(() => import(…))` de
+// l'intégrateur devient un INEFFECTIVE_DYNAMIC_IMPORT de plus au build (le
+// build le dit déjà pour `MaterialVerfolgung` et `MaterialMaBereich`, deux
+// morceaux qui ne se détachent plus). Même raisonnement que W7 au pied de
+// `verwaltung/index.js` et que E2 pour `lohn/index.js` ; le compte reste à
+// vingt. App.jsx et les deux bancs de F1 le chargent par son CHEMIN.

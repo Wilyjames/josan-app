@@ -43,13 +43,33 @@ function boutons(src) {
 describe("n209 — UNIT : un bouton verrouille dit pourquoi", () => {
   it("aucun bouton de decision LN n est desactive sans porter son motif", () => {
     const src = sansCommentaires(join("legacy", "App.jsx"));
-    const verrouilles = boutons(src).filter((b) => /disabled=\{lnMustRead\(/.test(b));
+    // 01.10.2026 · E3 cable (update 11) — CE BANC EST ETENDU, PAS AFFAIBLI.
+    // Les deux boutons portent desormais DEUX verrous : `lnMustRead(r)`
+    // (n°209) et `nurLesen` (Klassisch devenu une vue de lecture, decision 15
+    // du concept E3). Le motif reste donc exige, et on exige EN PLUS que le
+    // `title` nomme CHACUN des deux : un second verrou qui s abriterait
+    // derriere la phrase du premier serait exactement le tort de n°209, en
+    // plus discret — l utilisateur lirait « ouvrir le Nachweis d abord » et
+    // ouvrirait pour rien, puisque c est la lecture seule qui le bloque.
+    const verrouilles = boutons(src).filter((b) => /disabled=\{[^}]*lnMustRead\(/.test(b));
 
     // La porte existe bien a deux endroits : verifier et refuser.
     expect(verrouilles.length).toBe(2);
 
     const muets = verrouilles.filter((b) => !/\btitle=/.test(b));
     expect(muets).toEqual([]);
+
+    // Chaque verrou nomme dans `disabled` doit se retrouver dans `title`.
+    for (const b of verrouilles) {
+      const dis = (b.match(/disabled=\{([^}]*)\}/) || [])[1] || "";
+      const titre = (b.match(/title=\{((?:[^{}]|\{[^{}]*\})*)\}/) || [])[1] || "";
+      if (/\bnurLesen\b/.test(dis)) {
+        expect(titre, `le verrou « nurLesen » est muet dans ${b}`).toMatch(/\bnurLesen\b/);
+      }
+      if (/lnMustRead\(/.test(dis)) {
+        expect(titre, `le verrou « lnMustRead » est muet dans ${b}`).toMatch(/lnMustRead\(/);
+      }
+    }
   });
 
   it("la table Klassisch rend l indice visible, pas seulement un attribut", () => {

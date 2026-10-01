@@ -1,0 +1,1430 @@
+{
+  "joue_le": "2026-10-01T03:51:45.903Z",
+  "rapport": "W269-STAGING-01-10.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre w269-unterkunft-tankgeld",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "w269-unterkunft-tankgeld",
+      "origine": "Wortlaut 269 a 273 — la preuve d ecran du module Unterkunft lie au Kraftstoff (fenetre 2, 01.10.2026)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif (les trois ecrans lui sont offerts)"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran Unterkunft se rend (entree « Unterkunft— »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l onglet 🧭 Entscheidung s atteint et se clique"
+        },
+        {
+          "ok": true,
+          "phrase": "le titre de l ecran est rendu une seule fois (lu : [\"Unterkunft-Entscheidung\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ② — le repere de la regle de trajet (Tankgeld avec les valeurs de Kraftstoff) est a l ecran UNE SEULE FOIS (compte : 1 ; lu : [\"Fahrtregel: Tankgeld mit den Werten aus Kraftstoff (8 l/100 km × 2,00 €/l) · Wortlaut 273\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau des parametres est deplie, ses lignes sont lisibles (lu : {\"texte\":\"Parameter · Vorschlag, von JOSAN zu bestätigen\",\"ouvert\":true})"
+        },
+        {
+          "ok": true,
+          "phrase": "les QUATRE seuils du Tankgeld sont rendus au panneau des parametres (lu : [[\"tankAufmerksamkeitAbEuro\",\"150\"],[\"tankAufmerksamkeitAbTagen\",\"2\"],[\"tankHochAbEuro\",\"400\"],[\"ruheHinweisAbTagenInFolge\",\"5\"]])"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ① — aucun des quatre seuils du Tankgeld ne porte la marque « Vorschlag » (fautifs : [] ; marques lues : [\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\",\"Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ④ — le panneau des parametres dit « kein fester Deckel » : la limite suit la rentabilite (lignes lues : [\"kandidatAbKm\",\"kandidatAbMinuten\",\"mindestTageInFolge\",\"empfehlungAbErsparnisProzent\",\"zimmerTeilenErlaubt\",\"maxProNachtEuro\",\"entscheidungsVorlaufTage\",\"tankAufmerksamkeitAbEuro\",\"tankAufmerksamkeitAbTagen\",\"tankHochAbEuro\",\"ruheHinweisAbTagenInFolge\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun defilement horizontal du corps (1280 vs 1280)"
+        },
+        {
+          "ok": true,
+          "phrase": "les filtres de la liste « Unterkunft-Bedarf prüfen » sont rendus avec leur compte (lu : [\"Alle · 28\",\"Kein Prüfbedarf · 0\",\"Unterkunft prüfen · 8\",\"Unterkunft vorhanden · 16\",\"Angaben fehlen · 4\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ② — « Unterkunft lohnt sich bis … € » est rendu dans au moins un des 28 dossier(s) (compte : 18 ; echantillon : [\"Tankgeld (Kraftstoff)1800,00 €9 × 200,00 € = 1800,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 200,00 €Unterkunft lohnt sich bis 1600,00 € · 200,00 € pro Nachtaus bishe\",\"Tankgeld (Kraftstoff)1880,22 €6 × 313,37 € = 1880,22 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 313,37 €Unterkunft lohnt sich bis 1566,85 € · 313,37 € pro Nachtaus bishe\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ④ — chacun des 28 dossiers porte sa « Fahrbelastung » dans son propre bloc, a part du montant (compte : 28 ; libelles <dt> lus : [\"Entfernung (einfach)\",\"Fahrbelastung\",\"Nächte\",\"Wiederholte Fahrten\",\"Tankgeld (Kraftstoff)\",\"Unterkunft\",\"Ersparnis\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "272 — la « Fahrbelastung » se dit en km et en heures, jamais en € : le temps de volant n est pas un coût (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 — les ancres de recherche ne sont pas soulignees (lu : [\"www.booking.com:none\",\"www.airbnb.de:none\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 — seuls Booking et Airbnb sont proposes en lien externe (hotes lus : [\"www.booking.com\",\"www.airbnb.de\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 — aucun champ de personne dans un lien externe (parametres lus : [\"ss,checkin,checkout,group_adults,no_rooms,group_children\",\"checkin,checkout,adults\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 827 cible(s) interactive(s) MESUREE(S) (attendu : au moins 3), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "w269-entscheidung @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran Kraftstoff se rend (entree « Kraftstoff10 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ⑤ — « Nicht nur die Chefin : diese Prüfung macht, wer freigibt » est a l ecran de celui qui libere"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ① — chaque repere « Tankgeld oder Unterkunft prüfen » (1 lu(s)) s amene DANS la fenetre et y tient tout entier (lu : [{\"x\":301,\"y\":374,\"w\":915,\"h\":189}])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ① — rien ne recouvre le repere : son point le rend lui-meme (lu : [\"DIV.kf-uk-pruef-t\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ③ — le controle « Unterkunft-Prüfung (Pflicht vor dem Senden) » est dans le formulaire d acceptation, avec ses reponses (lu : {\"legende\":\"Unterkunft-Prüfung (Pflicht vor dem Senden)\",\"choix\":4,\"reponses\":[\"Geprüft: täglich fahren ist nicht teurer als eine Unterkunft\",\"Geprüft: keine passende Unterkunft in der Nähe\",\"Geprüft: kurzfristig oder einmalig, eine Unterkunft lohnt ni\",\"Geprüft: Unterkunft wird organisiert, Tank nur für diese Fah\"],\"boite\":{\"x\":301,\"y\":862,\"w\":915,\"h\":222}})"
+        },
+        {
+          "ok": true,
+          "phrase": "269 ③ — tant que la reponse manque, « Annehmen & senden » est DESACTIVE et dit son motif : le controle est fait avant que l argent parte (lu : [{\"texte\":\"✓ Annehmen & senden · 0,00 €\",\"desactive\":true,\"titre\":\"Zuerst prüfen: Tankgeld oder Unterkunft (Wortlaut 269)\",\"boite\":{\"x\":301,\"y\":1100,\"w\":213,\"h\":32}}])"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde a referme le formulaire sans rien envoyer (lu : true)"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ③ — la banniere « Unterkunft-Fälle » previent a l ecran, dans sa boite (lu : [{\"x\":262,\"y\":335,\"w\":992,\"h\":38}])"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran de l export WhatsApp se rend (entree « WhatsApp »)"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ③ — « Plan an alle senden » n est PAS desactive : le planning previent, il ne bloque pas ; le controle obligatoire reste a la Freigabe, la ou l argent part (lu : [{\"texte\":\"📨 Plan an alle senden\",\"desactive\":false,\"titre\":\"\",\"boite\":{\"x\":262,\"y\":-94,\"w\":185,\"h\":39}}])"
+        },
+        {
+          "ok": true,
+          "phrase": "273 ③ — aucun motif de refus de la publication ne parle d Unterkunft ni de Tankgeld (titres lus : [\"\"])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": null,
+          "seite": "BNljQriY",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "w269_build_servi": {
+          "chunks": [
+            "index-BNljQriY.js"
+          ],
+          "langue": "de-DE"
+        },
+        "w269_navi_unterkunft": {
+          "ok": true,
+          "libelle": "Unterkunft—"
+        },
+        "w269_onglet_entscheidung": {
+          "ok": true,
+          "boite": {
+            "x": 265,
+            "y": 94,
+            "w": 195,
+            "h": 34
+          }
+        },
+        "w269_entscheidung": {
+          "titre": [
+            {
+              "texte": "Unterkunft-Entscheidung",
+              "boite": {
+                "x": 275,
+                "y": 168,
+                "w": 966,
+                "h": 24
+              }
+            }
+          ],
+          "regleNb": 1,
+          "regleTexte": [
+            "Fahrtregel: Tankgeld mit den Werten aus Kraftstoff (8 l/100 km × 2,00 €/l) · Wortlaut 273"
+          ],
+          "bilanzBloc": [],
+          "paramKopf": {
+            "texte": "Parameter · Vorschlag, von JOSAN zu bestätigen",
+            "ouvert": true
+          },
+          "paramZeilen": [
+            {
+              "feld": "kandidatAbKm",
+              "wert": "400",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "kandidatAbMinuten",
+              "wert": "180",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "mindestTageInFolge",
+              "wert": "2",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "empfehlungAbErsparnisProzent",
+              "wert": "15",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "zimmerTeilenErlaubt",
+              "wert": "nein",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "maxProNachtEuro",
+              "wert": "kein fester Deckel: die Grenze folgt aus der Wirtschaftlichkeit (Wortlaut 273)",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "entscheidungsVorlaufTage",
+              "wert": "3",
+              "marke": "Vorschlag, von JOSAN zu bestätigen",
+              "pastille": "wchip amber"
+            },
+            {
+              "feld": "tankAufmerksamkeitAbEuro",
+              "wert": "150",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "tankAufmerksamkeitAbTagen",
+              "wert": "2",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "tankHochAbEuro",
+              "wert": "400",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "ruheHinweisAbTagenInFolge",
+              "wert": "5",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            }
+          ],
+          "tank_zeilen": [
+            {
+              "feld": "tankAufmerksamkeitAbEuro",
+              "wert": "150",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "tankAufmerksamkeitAbTagen",
+              "wert": "2",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "tankHochAbEuro",
+              "wert": "400",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            },
+            {
+              "feld": "ruheHinweisAbTagenInFolge",
+              "wert": "5",
+              "marke": "Entschieden von Wilfrid am 30.09.2026 (Wortlaut 273)",
+              "pastille": "wchip green"
+            }
+          ],
+          "tank_vorschlag": [],
+          "autres_vorschlag": [
+            "kandidatAbKm",
+            "kandidatAbMinuten",
+            "mindestTageInFolge",
+            "empfehlungAbErsparnisProzent",
+            "zimmerTeilenErlaubt",
+            "maxProNachtEuro",
+            "entscheidungsVorlaufTage"
+          ],
+          "dtLus": [
+            "Entfernung (einfach)",
+            "Fahrbelastung",
+            "Nächte",
+            "Wiederholte Fahrten",
+            "Tankgeld (Kraftstoff)",
+            "Unterkunft",
+            "Ersparnis",
+            "Dringlichkeit",
+            "Entfernung (einfach)",
+            "Fahrbelastung",
+            "Nächte",
+            "Wiederholte Fahrten",
+            "Tankgeld (Kraftstoff)",
+            "Unterkunft"
+          ],
+          "fahrLast": [
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 1245,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 2299,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 3354,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 4409,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 5448,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 6452,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 7506,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 8561,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 9604,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 10556,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 11508,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 12460,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 13412,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 14366,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 15296,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 16323,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 17350,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 18353,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 19380,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 20408,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 21360,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 22387,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 23364,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 24391,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 25344,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 26371,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 27398,
+                "w": 287,
+                "h": 19
+              }
+            },
+            {
+              "libelle": "Fahrbelastung",
+              "texte": "unbekannt",
+              "euro_dedans": false,
+              "boite": {
+                "x": 614,
+                "y": 28425,
+                "w": 287,
+                "h": 19
+              }
+            }
+          ],
+          "tankBloecke": [
+            "Tankgeld (Kraftstoff)1800,00 €9 × 200,00 € = 1800,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 200,00 €Unterkunft lohnt sich bis 1600,00 € · 200,00 € pro Nachtaus bishe",
+            "Tankgeld (Kraftstoff)1880,22 €6 × 313,37 € = 1880,22 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 313,37 €Unterkunft lohnt sich bis 1566,85 € · 313,37 € pro Nachtaus bishe",
+            "Tankgeld (Kraftstoff)3450,00 €15 × 230,00 € = 3450,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 230,00 €Unterkunft lohnt sich bis 3220,00 € · 230,00 € pro Nachtaus bish",
+            "Tankgeld (Kraftstoff)4500,00 €15 × 300,00 € = 4500,00 € täglich pendeln ; mit Unterkunft nur Hin am Anfang und Zurück am Ende ≈ 300,00 €Unterkunft lohnt sich bis 4200,00 € · 280,00 € pro Nachtaus bish"
+          ],
+          "lohnt": 18,
+          "bekannteBloecke": 0,
+          "ancres": [
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Am Hauptbahnhof 20, 64293 Darmstadt | 2026-10-03 | 2026-10-04 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 1737,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-10-03 | 2026-10-04 | 1",
+              "boite": {
+                "x": 457,
+                "y": 1737,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Im Hauptbahnhof, 60329 Frankfurt | 2026-09-27 | 2026-09-28 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 2791,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-27 | 2026-09-28 | 1",
+              "boite": {
+                "x": 457,
+                "y": 2791,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Am Hauptbahnhof 20, 64293 Darmstadt | 2026-09-24 | 2026-09-28 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 3846,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-28 | 1",
+              "boite": {
+                "x": 457,
+                "y": 3846,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Im Hauptbahnhof, 60329 Frankfurt | 2026-09-24 | 2026-09-29 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 4901,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-29 | 1",
+              "boite": {
+                "x": 457,
+                "y": 4901,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Im Hauptbahnhof, 60329 Frankfurt | 2026-09-24 | 2026-09-27 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 5889,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-27 | 1",
+              "boite": {
+                "x": 457,
+                "y": 5889,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofstr. 1, 67655 Kaiserslautern | 2026-09-28 | 2026-09-30 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 6944,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-28 | 2026-09-30 | 1",
+              "boite": {
+                "x": 457,
+                "y": 6944,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofstr. 1, 67655 Kaiserslautern | 2026-10-04 | 2026-10-05 | 1 | 1 | 0",
+              "boite": {
+                "x": 291,
+                "y": 7999,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-10-04 | 2026-10-05 | 1",
+              "boite": {
+                "x": 457,
+                "y": 7999,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "BE-EL2 Probekasten 2026-10-07 | 2026-10-08 | 2026-10-10 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 13779,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-10-08 | 2026-10-10 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 13779,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Willy-Brandt-Platz 17, 68161 Mannheim | 2026-09-24 | 2026-09-27 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 15736,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-27 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 15736,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofsplatz 9, 90443 Nürnberg | 2026-09-24 | 2026-09-27 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 16763,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-27 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 16763,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofplatz 1a, 76137 Karlsruhe | 2026-09-24 | 2026-09-29 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 18794,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-29 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 18794,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Willy-Brandt-Platz 17, 68161 Mannheim | 2026-09-24 | 2026-09-28 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 19821,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-28 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 19821,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Willy-Brandt-Platz 17, 68161 Mannheim | 2026-09-28 | 2026-09-29 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 21801,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-28 | 2026-09-29 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 21801,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofplatz 1a, 76137 Karlsruhe | 2026-09-29 | 2026-09-30 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 22777,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-29 | 2026-09-30 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 22777,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofplatz 1a, 76137 Karlsruhe | 2026-09-24 | 2026-09-28 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 23804,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-28 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 23804,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Am Hauptbahnhof 6-12, 66111 Saarbrücken | 2026-09-24 | 2026-09-28 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 25784,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-28 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 25784,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Am Hauptbahnhof 6-12, 66111 Saarbrücken | 2026-09-24 | 2026-09-29 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 26811,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-29 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 26811,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofsplatz 9, 90443 Nürnberg | 2026-09-24 | 2026-09-29 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 27838,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-29 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 27838,
+                "w": 149,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.booking.com",
+              "deco": "none",
+              "q": "ss,checkin,checkout,group_adults,no_rooms,group_children",
+              "val": "Bahnhofsplatz 9, 90443 Nürnberg | 2026-09-24 | 2026-09-27 | 1 | 1 | 0",
+              "boite": {
+                "x": 867,
+                "y": 28866,
+                "w": 158,
+                "h": 44
+              }
+            },
+            {
+              "hote": "www.airbnb.de",
+              "deco": "none",
+              "q": "checkin,checkout,adults",
+              "val": "2026-09-24 | 2026-09-27 | 1",
+              "boite": {
+                "x": 1033,
+                "y": 28866,
+                "w": 149,
+                "h": 44
+              }
+            }
+          ],
+          "keinDeckel": true,
+          "dossiers": 28,
+          "filtres": [
+            {
+              "texte": "Alle · 28",
+              "boite": {
+                "x": 262,
+                "y": 928,
+                "w": 68,
+                "h": 44
+              }
+            },
+            {
+              "texte": "Kein Prüfbedarf · 0",
+              "boite": {
+                "x": 338,
+                "y": 928,
+                "w": 131,
+                "h": 44
+              }
+            },
+            {
+              "texte": "Unterkunft prüfen · 8",
+              "boite": {
+                "x": 476,
+                "y": 928,
+                "w": 143,
+                "h": 44
+              }
+            },
+            {
+              "texte": "Unterkunft vorhanden · 16",
+              "boite": {
+                "x": 627,
+                "y": 928,
+                "w": 172,
+                "h": 44
+              }
+            },
+            {
+              "texte": "Angaben fehlen · 4",
+              "boite": {
+                "x": 808,
+                "y": 928,
+                "w": 131,
+                "h": 44
+              }
+            }
+          ],
+          "page_scrollWidth": 1280,
+          "page_clientWidth": 1280,
+          "corps": " :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12); --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace; --fs-3xs:9px;--fs-xxs:10px;--"
+        },
+        "w269_param_autres_vorschlag": [
+          "kandidatAbKm",
+          "kandidatAbMinuten",
+          "mindestTageInFolge",
+          "empfehlungAbErsparnisProzent",
+          "zimmerTeilenErlaubt",
+          "maxProNachtEuro",
+          "entscheidungsVorlaufTage"
+        ],
+        "w269_271_matiere": {
+          "bilanz_bloc": [],
+          "bekannte_bloecke": 0
+        },
+        "w269-entscheidung_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "w269-entscheidung_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 827,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 827,
+            "grund": null
+          }
+        },
+        "w269-entscheidung_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 827,
+          "grund": null
+        },
+        "w269_navi_kraftstoff": {
+          "ok": true,
+          "libelle": "Kraftstoff10"
+        },
+        "w269_freigabe": {
+          "reperes": [
+            {
+              "texte": "🏠 Tankgeld oder Unterkunft prüfendringendUnterkunft vorhanden (VT2609-U04 Nürnberg), trotzdem Tank für 2 Tage: nur Hin und Zurück wären nötigTank diese Woche: 900,00 € für 2 Tag(e) (3 Anfragen)bei 5 geplanten Tagen täglich pendeln ≈ 2250,0",
+              "boite": {
+                "x": 301,
+                "y": 1287,
+                "w": 915,
+                "h": 189
+              }
+            }
+          ],
+          "chip": [
+            {
+              "texte": "🏠 1 Unterkunft prüfen",
+              "boite": {
+                "x": 1095,
+                "y": 479,
+                "w": 158,
+                "h": 20
+              }
+            }
+          ],
+          "wahl": [],
+          "senden": [],
+          "mission": [
+            "Diese Woche, gleiche Baustellebereits freigegeben: 200,00 €ausgezahlt: 200,00 €",
+            "Diese Woche, gleiche Baustellebereits freigegeben: 900,00 €ausgezahlt: 900,00 €",
+            "Diese Woche, gleiche Baustellebereits freigegeben: 300,00 €ausgezahlt: 300,00 €",
+            "Diese Woche, gleiche Baustellebereits freigegeben: 250,00 €ausgezahlt: 250,00 €"
+          ],
+          "geprueft": [],
+          "nicht_nur_die_chefin": true,
+          "cartes": 50,
+          "corps": " :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12); --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace; --fs-3xs:9px;--fs-xxs:10px;--"
+        },
+        "w269_freigabe_sichtbarkeit": {
+          "compte": 1,
+          "lus": [
+            {
+              "i": 0,
+              "boite": {
+                "x": 301,
+                "y": 374,
+                "w": 915,
+                "h": 189
+              },
+              "dans_la_fenetre": true,
+              "point_rend": "DIV.kf-uk-pruef-t",
+              "point_a_nous": true,
+              "texte": "🏠 Tankgeld oder Unterkunft prüfendringendUnterkunft vorhanden (VT2609-U04 Nürnberg), trotzdem Tank für 2 Tage: nur Hin "
+            }
+          ]
+        },
+        "w269_freigabe_porte": {
+          "ouvert": true,
+          "par": "✓ Annehmen",
+          "wahl": {
+            "legende": "Unterkunft-Prüfung (Pflicht vor dem Senden)",
+            "choix": 4,
+            "reponses": [
+              "Geprüft: täglich fahren ist nicht teurer als eine Unterkunft",
+              "Geprüft: keine passende Unterkunft in der Nähe",
+              "Geprüft: kurzfristig oder einmalig, eine Unterkunft lohnt ni",
+              "Geprüft: Unterkunft wird organisiert, Tank nur für diese Fah"
+            ],
+            "boite": {
+              "x": 301,
+              "y": 862,
+              "w": 915,
+              "h": 222
+            }
+          },
+          "senden": [
+            {
+              "texte": "✓ Annehmen & senden · 0,00 €",
+              "desactive": true,
+              "titre": "Zuerst prüfen: Tankgeld oder Unterkunft (Wortlaut 269)",
+              "boite": {
+                "x": 301,
+                "y": 1100,
+                "w": 213,
+                "h": 32
+              }
+            }
+          ],
+          "ferme": true
+        },
+        "w269_freigabe_mission": [
+          "Diese Woche, gleiche Baustellebereits freigegeben: 200,00 €ausgezahlt: 200,00 €",
+          "Diese Woche, gleiche Baustellebereits freigegeben: 900,00 €ausgezahlt: 900,00 €",
+          "Diese Woche, gleiche Baustellebereits freigegeben: 300,00 €ausgezahlt: 300,00 €",
+          "Diese Woche, gleiche Baustellebereits freigegeben: 250,00 €ausgezahlt: 250,00 €"
+        ],
+        "w269_navi_wochenplan": {
+          "ok": true,
+          "libelle": "Wochenplan—"
+        },
+        "w269_wochenplan": {
+          "banniere": [
+            {
+              "texte": "Unterkunft-Fälle05× nicht beurteilbar",
+              "boite": {
+                "x": 262,
+                "y": 335,
+                "w": 992,
+                "h": 38
+              }
+            }
+          ],
+          "repereTank": 0,
+          "publier": [],
+          "colonneHaus": 0,
+          "corps": " :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12); --jf:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--jf-mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace; --fs-3xs:9px;--fs-xxs:10px;--"
+        },
+        "w269_wochenplan_publier_ici": [],
+        "w269_wochenplan_repere_tank": {
+          "compte": 0,
+          "apporte_par": "16bcff1c",
+          "servi": [
+            "index-BNljQriY.js"
+          ]
+        },
+        "w269_navi_wa": {
+          "ok": true,
+          "libelle": "WhatsApp"
+        },
+        "w269_publication": [
+          {
+            "texte": "📨 Plan an alle senden",
+            "desactive": false,
+            "titre": "",
+            "boite": {
+              "x": 262,
+              "y": -94,
+              "w": 185,
+              "h": 39
+            }
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T04:36:18.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

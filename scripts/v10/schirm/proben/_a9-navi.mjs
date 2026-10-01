@@ -230,7 +230,19 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
     // « ecran non atteint » — un rouge de cadre pris pour une session tombee.
     // Aucun libelle de menu ne finit par un chiffre : \s* retire le badge
     // dans les deux cas.
-    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, "");
+    // 01.10.2026 — LE BADGE N'EST PAS TOUJOURS UN CHIFFRE, et le commentaire
+    // ci-dessus ne le disait que pour les chiffres. Quand un compte n'est pas
+    // MESURÉ, la pastille rend un tiret cadratin (la classe `grp-alert-stumm`,
+    // le « — » du compteur inconnu), et l'entrée se lisait « Unterkunft— ».
+    // Le helper ne retirait alors rien, l'entrée passait pour absente du
+    // groupe, et toute une recette rendait « écran non atteint » sur une app
+    // parfaitement saine. Mesuré sur le staging le 01.10, et c'est par là que
+    // la sonde d'une fenêtre voisine perdait son tour.
+    //
+    // Aucun libellé de menu ne finit par un chiffre NI par un tiret cadratin :
+    // on retire les deux, et seulement en queue.
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim()
+      .replace(/\s*(?:\d+|[—–-])$/, "").trim();
     const enTete = (d) => { const h = d.querySelector(".side-grp-h"); return h ? nu(h.innerText).toUpperCase() : ""; };
     const grpEl = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")]
       .find((d) => enTete(d).includes(String(g || "").toUpperCase()));

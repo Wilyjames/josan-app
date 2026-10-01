@@ -75,6 +75,11 @@ async function nachweiseArchivieren(mitarbeiterId, akteur, jetzt) {
   const ids = new Set(betroffen.map((q) => q.id));
   await sSet(QUALIS_KEY, alle.map((q) => (q && ids.has(q.id)
     ? { ...q, deletedAt: jetzt, archiviertGrund: "mitarbeiter_entfernt" } : q)));
+  // 01.10.2026 : l'écran de l'AKTE lit les titres par sa propre requête
+  // (`["qualis"]`) depuis que l'Audit-Probe les juge à la date des prestations.
+  // Archiver les pièces d'un homme sorti doit donc se voir là-bas tout de
+  // suite, et non au balayage global des quinze secondes.
+  try { queryClient.invalidateQueries({ queryKey: ["qualis"] }); } catch { /* hors React */ }
   for (const q of betroffen) {
     await spure({ aktion: "nachweis_archiviert", akteur: akteur || null, ref: q.id,
       vorher: q.ablauf || "—", nachher: null, grund: "Mitarbeiter entfernt",

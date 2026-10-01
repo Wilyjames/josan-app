@@ -63,7 +63,7 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben } from "./storage.js";
+import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst } from "./storage.js";
 import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
@@ -74,6 +74,11 @@ import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 import { backendFuer } from "../data/backendFlag.js";
 import { stammdatenTeilen, stammdatenUeberlagern, lohnsaetzeTeilen, lohnsaetzeFuegen,
   stammdatenSatzLesen, stammdatenSatzSchreiben } from "../data/repositories/stammdatenTabellen.js";
+// 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
+// de la ligne que le refus nommera. Module pur côté diff, injectable côté
+// réseau : ce fichier reste le seul à décider du chemin.
+import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
+  from "./stammdatenZeilen.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -214,8 +219,43 @@ export async function stammdatenLesen() {
   // 29.09 : la surcouche part du blob ENTIER (une ligne qui n'a pas encore un
   // champ ne l'efface pas), pas du reste du partage — voir stammdatenUeberlagern.
   const sdAus = sdTab && sd ? stammdatenUeberlagern(sd, satz) : sd;
-  const lsAus = lsTab && ls ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
+  const lsAus = lsTab && ls && !tabellenNieBefuellt(satz, ls)
+    ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
   return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
+}
+
+/** 01.10.2026 · F3, MESURE DU 01.10 SUR LE STAGING — UNE TABLE VIDE N'EST PAS
+ *  UNE PAIE A ZERO.
+ *
+ *  LE FAIT, mesuré : `lohn_stundensaetze` et `lohn_funktionszusaetze` portent
+ *  ZERO ligne sur le staging, et AUCUNE fonction `uebernahme_lohnsaetze()`
+ *  n'existe dans le dépôt — les vingt-huit `uebernahme_*` ne couvrent pas la
+ *  paie. Or `lohnsaetzeTeilen(ls).rest` RETIRE du blob tout ce qu'une ligne
+ *  devrait porter : recoller ce reste avec un jeu de lignes vide ne rend pas
+ *  « les taux d'avant », il rend `loehne: {}`. Poser
+ *  `read_from.lohn = tables` aujourd'hui effacerait donc TOUS les taux de
+ *  l'écran — sans une erreur, sans une ligne de journal, et le Lohn-Manager
+ *  les réécrirait à partir du vide.
+ *
+ *  C'EST LE MEME DEFAUT QUE `null` CONTRE `[]`, vu depuis la base : « jamais
+ *  déversé » et « déversé, et il n'y a rien » sont deux faits distincts, et
+ *  une table vide ne sait pas dire lequel. Tant que le déversement de la paie
+ *  n'existe pas, on tranche du côté qui ne détruit rien : le blob fait foi,
+ *  et le manque se DIT, comme l'échec de lecture juste au-dessus le dit déjà.
+ *
+ *  La règle ne se déclenche QUE sur la contradiction — tables vides pendant
+ *  que le blob porte quelque chose. Une maison qui n'a vraiment aucun taux
+ *  passe par ici sans rien changer. */
+export function tabellenNieBefuellt(satz, ls) {
+  const keineZeilen = !(satz && ((satz.loehne && satz.loehne.length)
+    || (satz.funktionsZusaetze && satz.funktionsZusaetze.length)));
+  if (!keineZeilen) return false;
+  const imBlob = (ls && ls.loehne && Object.keys(ls.loehne).length)
+    || (ls && ls.funktionsZusaetze && Object.keys(ls.funktionsZusaetze).length);
+  if (!imBlob) return false;
+  console.warn("[lohnsaetze] die Lohntabellen sind LEER, das KV nicht — "
+    + "keine Übernahme ist je gelaufen; das KV gilt, die Sätze bleiben sichtbar.");
+  return true;
 }
 
 /** L'ÉCRITURE des Stammdaten complètes — la paie d'abord (garde-fou ②),
@@ -288,6 +328,18 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
   }
   schreibAbsichtMerken(STAMMDATEN_KEY);
+  //  ⑦ 01.10.2026 · F3 (update 14) — QUELLE LIGNE CE GESTE TOUCHE.
+  //
+  //  Calculé TOUJOURS, parce qu'il est pur et qu'il sert deux fois : pour
+  //  NOMMER la ligne dans le refus (`kollisionsMeldung`, le livrable de
+  //  l'update 14) et, quand le chemin des lignes est ouvert, pour n'écrire
+  //  QUE les lignes qui changent. `letzterBlob === null` veut dire « cette
+  //  page n'a pas lu » : `stammdatenUnterschied` le rend par `alleZeilen`,
+  //  et surtout pas par une liste vide.
+  const altBlob = letzterBlob;
+  const altLohn = letzteLohnsaetze;
+  const unterschied = stammdatenUnterschied(altBlob, sd);
+  const ersteFiche = unterschied.geaendert.length ? maZeileNennen(unterschied.geaendert[0]) : null;
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
@@ -300,6 +352,34 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     }
     lohnsaetzeMerken(neu);
   }
+  // ⑧ LES LIGNES D'ABORD, ET LEUR ÉCHEC SE DIT (F3, 01.10.2026).
+  //
+  //  Le concept nomme le défaut en une phrase : « une écriture au KV suivie
+  //  d'un miroir en échec montrerait la valeur d'avant ». Tant que le miroir
+  //  partait APRÈS le bloc et avalait ses erreurs, l'écran qui lirait les
+  //  lignes montrerait l'état d'avant la saisie — et la personne croirait
+  //  avoir enregistré. Quand le chemin des lignes est ouvert (le drapeau
+  //  d'écriture `v2:write_to = tables`, qui vaut `false` partout par défaut),
+  //  l'ordre s'inverse : les lignes d'abord, et un échec JETTE en nommant la
+  //  ligne — le bloc n'est alors pas déposé, et la file garde la saisie
+  //  (doctrine B). Le bloc reste écrit ensuite : il est encore ce que les
+  //  écrans LISENT tant que `read_from.verwaltung` vaut `kv`.
+  //
+  //  DEUX CHEMINS QUI NE SE MÉLANGENT PAS. `v2:write_to = "tables"` garde
+  //  EXACTEMENT le miroir du 24.07, avec ses trois gardes mesurées (après le
+  //  KV et jamais avant ; un KV refusé n'est pas miroité ; une ligne refusée
+  //  n'emporte pas la saisie). `v2:write_to = "zeilen"` est l'autre monde,
+  //  celui de F3. Aucun poste ne change : l'absence du drapeau vaut `kv`.
+  const zeilenWeg = zeilenZuerst();
+  if (zeilenWeg) {
+    const namen = new Map();
+    for (const m of (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []))
+      if (m && m.id != null) namen.set(String(m.id), m.name);
+    await zeilenZuerstSchreiben({
+      altSd: altBlob, neuSd: sd, altLs: altLohn, neuLs: lohnTeil(sd),
+      darfLohn: darfLohnsaetze(drole), nameVon: (ref) => namen.get(String(ref)) || null,
+    });
+  }
   const blob = ohneLohnTeil(sd);
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
@@ -307,14 +387,14 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   // change, et un miroir qui ne partirait pas ferait vieillir
   // `lohn_stundensaetze` en silence, precisement sur le geste le plus frequent.
   if (letzterBlob !== null && JSON.stringify(blob) === JSON.stringify(letzterBlob)) {
-    await tabellenSpiegel(sd, drole);
+    if (!zeilenWeg) await tabellenSpiegel(sd, drole);
     return true;
   }
-  const ok = await schreiben(STAMMDATEN_KEY, blob);
+  const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
   if (ok !== false) letzterBlob = blob;
-  if (ok !== false) await tabellenSpiegel(sd, drole);
+  if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
 

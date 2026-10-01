@@ -1,0 +1,837 @@
+// ============================================================
+//  lnw.js — LE MOTEUR DU LEISTUNGSNACHWEIS.
+//
+//  UPDATE 5 · 28.09.2026, RÉÉCRIT LE 29.09.2026 (mission L1 de la phase S).
+//
+//  ============================================================
+//  LA SPÉCIFICATION EST LE TEXTE DES TROIS MANUELS COCKPIT.
+//
+//  `docs/handbuch/leistungsnachweis/lnw-infrago-cockpit.html`,
+//  `lnw-fwd-cockpit.html`, `lnw-fsg-cockpit.html`, dans leur version corrigée
+//  par Wilfrid et régénérée au commit 3fd8085b. Ils PRIMENT sur le relevé
+//  `docs/UPDATES-13/D6-D11-lnw-matrices.md` et sur ce que la première écriture
+//  de ce fichier avait déduit des pièces. Clause 240 : « le système se
+//  programme sur ces manuels corrigés, pas sur leur version d'avant ».
+//
+//  ============================================================
+//  LES SEPT RÈGLES QUE CETTE RÉÉCRITURE A DÛ CORRIGER.
+//
+//  CE FICHIER PORTE Wortlaut 237 — `lnwPerioden` rend UNE période par
+//  Baustelle, son Leistungszeitraum entier — et Wortlaut 240 : le point 12
+//  des manuels FWD et FSG est retiré, donc `Nr.` ne se réclame plus et reste
+//  vide sur la feuille.
+//
+//  ① UN NACHWEIS PAR BAUSTELLE, POUR TOUT SON LEISTUNGSZEITRAUM (clause 237).
+//     Ce fichier découpait en périodes : « 1 à 7 jours = un brouillon, plus
+//     long = un LN par semaine ISO », avec une périodicité réglable chez le
+//     Kunde (demi-mois, mois). Wilfrid : « c est 1 par baustelle...si le
+//     baustelle est sur plusieurs jours..c est 1 leistungsnachweis ». Il n'y a
+//     donc plus de découpe : `lnwPerioden` rend LE Leistungszeitraum, une
+//     seule entrée. Le réglage `periodizitaet` d'un Kunde se relit encore —
+//     personne n'efface ce qu'un humain a inscrit — mais il ne découpe plus
+//     rien, et `lnwVorbereiten` le DIT (`periodizitaet.wirkt === false`) au
+//     lieu de l'appliquer en silence.
+//
+//  ② LE FWD NE TIRE PLUS UNE FEUILLE PAR JOUR. Son en-tête porte un `Datum`
+//     au singulier, d'où l'ancienne déduction. Les manuels corrigés tranchent
+//     autrement : « Datum = erster Tag des Blattes ». La pagination est donc
+//     la même des trois côtés, et elle vit dans `lnwBlaetter`.
+//
+//  ③ DIX LIGNES PAR FEUILLE, POUR LES TROIS — InfraGO compris (les douze
+//     lignes provisoires de la clause 223 tombent), une LIGNE VIDE après
+//     chaque jour, un jour jamais coupé, l'en-tête répété.
+//
+//  ④ LA SAKRA D'ABORD, ET ELLE SEULE PORTE LE MATÉRIEL. « Die Materialmengen
+//     und der Status stehen nur auf der Zeile der Sakra … Die Materialspalten
+//     und die Bemerkung der anderen Mitarbeiter bleiben leer. » Les colonnes
+//     matériel ne sont plus vides d'office : elles se remplissent, mais sur
+//     UNE ligne par jour.
+//
+//  ⑤ LA PAUSE EST CELLE DU NACHWEIS, PAS CELLE DE LA PAIE : 30 min jusqu'à
+//     10 h, 60 au-delà (`lib/lnwMaterial.js#pauseMinuten`). `pauseMinFor` de
+//     `lib/lohn.js` reste la règle de la PAIE ; les deux peuvent différer sans
+//     qu'aucune ait tort, et les confondre ferait facturer l'autre.
+//
+//  ⑥ TROIS GABARITS, PAS DEUX. FSG imprime le formulaire du FWD avec « FSG
+//     GmbH » comme Auftragnehmer.
+//
+//  ⑦ DEUX CASES NE S'ÉCRIVENT PLUS ET NE SE NOMMENT PLUS : le `Nr.` du FWD
+//     (clause 240) et `Bündelmaßnahme zu:` (clause 239). Elles restent vides
+//     sur le papier, et la liste « zu ergänzen » ne les réclame plus : réclamer
+//     une case que personne ne doit remplir est un faux manque, et un faux
+//     manque bloque un envoi pour rien.
+//
+//  ============================================================
+//  CE QUE CE FICHIER PRODUIT — ET CE QU'IL NE PRODUIT PAS.
+//
+//  Il produit une VORBEREITUNG : un brouillon destiné à être imprimé, porté
+//  sur la voie, complété à la main et signé. Aucune fonction d'ici ne coche,
+//  ne signe, ne date une validation, ne remplit une case que la maison ne sait
+//  pas remplir.
+//
+//  LES CINQ CHOSES QU'IL REFUSE D'INVENTER.
+//
+//  ① UNE LETTRE DE FONCTION. Un code sans correspondance SÛRE laisse la case
+//     BLANCHE, entre dans « zu ergänzen » en PFLICHT, et bloque donc l'envoi
+//     (`uebergangPruefen` de C1 refuse `gesendet` tant qu'une obligation reste
+//     ouverte). Il ne se rabat jamais sur « la ligne la plus proche » — et
+//     `300 SAS → O` reste interdit côté FWD ET côté FSG, y compris contre un
+//     réglage d'écran (`lib/kunden.js#ROLLEN_VERBOTEN`), parce que « O » y
+//     signifie `Schaltantragsteller`. Côté InfraGO, la légende dit au
+//     contraire `O : SAS`, et la lettre est donc juste.
+//  ② UNE HEURE. `istEinsatz` (`lib/lohn.js`) est l'autorité unique : le réel
+//     ne remplace le prévu QUE si `state:ist` porte `st === "ok"` avec des
+//     bornes exploitables. Sinon la ligne sort marquée `geplant`, et
+//     `lnwDarfZumKunden` répond NON.
+//  ③ UNE QUANTITÉ DE MATÉRIEL. Elle vient de la commande de la Baustelle, ou
+//     de la quantité déclarée par la Sakra si elle est plus grande — et de
+//     rien d'autre : « keine Menge wird gerundet oder ergänzt, die nicht aus
+//     Bestellung oder Meldung der Sakra kommt ». Une colonne sans source reste
+//     VIDE, jamais à zéro.
+//  ④ UNE JOURNÉE TOMBÉE CONVERTIE EN HEURES. `ausfallEntscheidung` décide si
+//     la ligne figure ; ses heures restent vides dans tous les cas.
+//  ⑤ UNE SIGNATURE. La colonne `Unterschrift Mitarbeiter` du FWD et les deux
+//     blocs `Sachlich richtig` de l'InfraGO sortent VIDES, toujours.
+//
+//  CE FICHIER EST PUR : aucune I/O, aucun `new Date()`. C'est l'écran qui
+//  appelle la porte `lib/dokument/ablage.js`.
+// ============================================================
+import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
+// 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
+// venaient de la version d'avant la réécriture : depuis, la pause est la
+// règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
+// Les deux noms ne servaient plus qu'à se faire citer dans des commentaires,
+// qui restent — ils nomment où la règle vit, ils n'en importent rien.
+import { istEinsatz } from "./lohn.js";
+// Z3 (clause 226) — la porte de lecture du Zeitbefund. `leser.js` est pur :
+// ce fichier reste sans I/O, comme son en-tête le promet.
+import { karteOder } from "../modules/zeitbefund/leser.js";
+import { funktionsCode } from "./funktionen.js";
+import { ZU_ERGAENZEN_TEXT, zuErgaenzenEintrag } from "./dokument/objekt.js";
+import {
+  LNW_FWD, LNW_FSG, LNW_INFRAGO, istMusterTyp, vordruckVon,
+  PERIODE_STANDARD, periodizitaetFuer, rollenCodeFuer, ausfallEntscheidung, refusKunde,
+  AUSFALL_REGULAER, AUSFALL_ART_LABEL, PERIODIZITAETEN,
+} from "./kunden.js";
+// La RÈGLE du matériel, une fois pour toute la maison — la même que celle que
+// le Schicht-Detail montre en aperçu (`lib/nachweis.js`).
+import {
+  AUFTRAGNEHMER, AUFTRAGGEBER_INFRAGO,
+  bemerkungBefund, spaltenAmTag, pauseMinuten, materialStatusAmTag, zahlSchreiben,
+} from "./lnwMaterial.js";
+// Le Wortlaut des imprimés, reproduit et JAMAIS traduit — voir l'en-tête de
+// `lnwVordruck.js` pour la raison, et l'exclusion nommée du garde i18n.
+import {
+  LNW_SPALTEN, LNW_KOPFFELDER, LNW_ZEILEN_PRO_BLATT, LNW_LEGENDE,
+  FWD_ZEILEN_PRO_BLATT, INFRAGO_ZEILEN_PRO_BLATT,
+  INFRAGO_BUERO_HINWEIS, MATERIAL_HINWEIS, TAGE_HINWEIS, UEBERLAUF_HINWEIS,
+  LEERZEILE, lnwBlaetter, lnwGabarit,
+} from "./lnwVordruck.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** La marque que la maison pose quand elle a REGARDÉ et qu'il n'y a rien.
+ *  Distincte de « zu ergänzen », qui dit qu'elle NE SAIT PAS. */
+export const NICHTS_ZU_MELDEN = "—";
+
+/** L'avertissement que la maison s'adresse à elle-même : il s'affiche à
+ *  l'écran ET s'imprime, et il se traduit — c'est la maison qui parle, pas le
+ *  formulaire du donneur d'ordre. */
+export const GEPLANT_HINWEIS =
+  "Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber.";
+
+/** Ce que l'écran doit dire quand le Kunde a réglé une périodicité : elle est
+ *  LUE, elle n'est plus APPLIQUÉE. Un réglage qu'on ignore en silence est pire
+ *  qu'un réglage qu'on refuse. */
+export const PERIODIZITAET_OHNE_WIRKUNG =
+  "Der Leistungsnachweis umfasst den gesamten Leistungszeitraum der Baustelle — ein Nachweis je Baustelle. Eine beim Kunden hinterlegte Periodizität teilt ihn nicht mehr auf.";
+
+export const LNW_REFUS = {
+  kein_muster: "Für diesen LNW-Typ hinterlegt das Haus kein Muster",
+  keine_tage: "Kein Leistungszeitraum — ohne Datum gibt es keine Zeile",
+  keine_zeilen: "Für diesen Zeitraum gibt es keine Einsätze",
+  kein_empfaenger: "Kein Sakra und keine benannte Verantwortung — bitte Empfänger wählen",
+  nicht_zum_auftraggeber: "Dieser Entwurf trägt geplante Zeiten und geht nicht an den Auftraggeber",
+};
+
+const refusLnw = (code, extra) => ({ code, text: LNW_REFUS[code] || LNW_REFUS.kein_muster, ...(extra || {}) });
+
+// ------------------------------------------------------------
+//  DATES. Rien ici ne lit l'horloge : tout part des chaînes `YYYY-MM-DD`.
+// ------------------------------------------------------------
+const alsDatum = (x) => revDate(x);
+const tagePlus = (d, n) => { const t = new Date(d); t.setDate(t.getDate() + n); t.setHours(0, 0, 0, 0); return t; };
+const spanneTage = (a, b) => Math.round((tagePlus(b, 0) - tagePlus(a, 0)) / 86400000) + 1;
+
+/** L'année ISO d'une date : celle du JEUDI de sa semaine. Sans cette règle, le
+ *  31.12 tombe dans la semaine 1 de l'année suivante et l'étiquette ment. */
+function isoJahr(d) {
+  const t = tagePlus(d, 0);
+  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
+  return t.getFullYear();
+}
+
+/** `TT.MM.JJJJ` — l'écriture allemande d'une pièce contractuelle. Fixe, et pas
+ *  celle de la locale : un justificatif signé ne change pas de format parce que
+ *  son lecteur a mis l'application en polonais. */
+export function datumDeutsch(x) {
+  const d = alsDatum(x);
+  if (!d) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+}
+
+/** `MO` … `SO`, la légende du pied des imprimés. */
+export const tagKuerzel = (x) => {
+  const d = alsDatum(x);
+  return d ? DAYS_S[(d.getDay() + 6) % 7].toUpperCase() : "";
+};
+
+/** `MO 15` — la colonne `Tag Datum / Abkürz.` du FWD, telle que le manuel
+ *  l'écrit (repère 2 : « Wochentag als Abkürzung und nur der Tag der Schicht,
+ *  z. B. „MO 15“ »). Le mois et l'année sont dans l'en-tête. */
+export const fwdTagSchreibweise = (x) => {
+  const d = alsDatum(x);
+  if (!d) return "";
+  return `${tagKuerzel(d)} ${String(d.getDate()).padStart(2, "0")}`;
+};
+
+/** `15.` — la colonne `Datum` de l'InfraGO (repère 2 : « Nur der Tag der
+ *  Schicht, z. B. „15.“ »). Écrire la date complète débordait la colonne — le
+ *  n°452, mesuré sur ce formulaire même. */
+export const infragoTagSchreibweise = (x) => {
+  const d = alsDatum(x);
+  return d ? `${d.getDate()}.` : "";
+};
+
+// ------------------------------------------------------------
+//  ① LE LEISTUNGSZEITRAUM — UN SEUL, POUR TOUTE LA BAUSTELLE.
+// ------------------------------------------------------------
+/**
+ *  Rend `[{ von, bis, art, kw, isoJahr, label, tage, monate }]` — UNE entrée,
+ *  toujours, dès que les deux bornes existent. La forme reste une LISTE parce
+ *  que l'écran (`modules/ln/components/LnwVorbereitung.jsx`) et les documents
+ *  déjà déposés la lisent ainsi ; ce qui change est qu'elle n'en contient plus
+ *  jamais deux.
+ *
+ *  `monate` porte les mois traversés (« 06/2026 », ou deux quand le chantier
+ *  passe d'un mois à l'autre) : clause 237, « l'en-tête Monat/Jahr porte le
+ *  mois du Leistungszeitraum et, s'il en traverse deux, les deux mois ».
+ *
+ *  `periodizitaet` est encore accepté en argument, et volontairement IGNORÉ :
+ *  un appelant ancien ne casse pas, et il ne découpe plus rien non plus. Le
+ *  paramètre est nommé `ignoriertePeriodizitaet` pour que personne ne croie
+ *  qu'il agit.
+ */
+export function lnwPerioden({ von, bis, periodizitaet: ignoriertePeriodizitaet = PERIODE_STANDARD } = {}) {
+  void ignoriertePeriodizitaet;
+  const a = alsDatum(von), b = alsDatum(bis);
+  if (!a || !b) return [];
+  const anfang = tagePlus(a < b ? a : b, 0);
+  const ende = tagePlus(a < b ? b : a, 0);
+  return [{
+    von: isoDay(anfang), bis: isoDay(ende),
+    art: "leistungszeitraum",
+    tage: spanneTage(anfang, ende),
+    kw: isoWeek(anfang), isoJahr: isoJahr(anfang),
+    monate: monateZwischen(anfang, ende),
+    label: `${datumDeutsch(anfang)} – ${datumDeutsch(ende)}`,
+  }];
+}
+
+/** Les mois traversés, `["06/2026"]` ou `["12/2026", "01/2027"]`. */
+function monateZwischen(a, b) {
+  const out = [];
+  let cur = new Date(a.getFullYear(), a.getMonth(), 1);
+  const stop = new Date(b.getFullYear(), b.getMonth(), 1);
+  while (cur <= stop) {
+    out.push(`${String(cur.getMonth() + 1).padStart(2, "0")}/${cur.getFullYear()}`);
+    cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  ② LA MATRICE COMMUNE — une ligne de personnel, des trois côtés.
+// ------------------------------------------------------------
+/** Les minutes BRUTES d'une plage, minuit compris. Même geste que
+ *  `netMinutes` (`lib/lohn.js`) et `spanneMinuten`
+ *  (`modules/durchfuehrung/differenz.js`) — sans quoi `21:00 → 09:45` vaudrait
+ *  moins onze heures. Ici on ne retranche PAS la pause : c'est elle qu'on
+ *  cherche. */
+export function bruttoMinuten(von, bis) {
+  const lire = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); if (!m) return null;
+    const h = Number(m[1]), mi = Number(m[2]);
+    return (h >= 0 && h <= 23 && mi >= 0 && mi <= 59) ? h * 60 + mi : null; };
+  const a = lire(von), b = lire(bis);
+  if (a == null || b == null) return 0;
+  let d = b - a;
+  if (d === 0) return 0;
+  if (d < 0) d += 1440;
+  return d;
+}
+
+/** La date de FIN réelle d'un service : le lendemain quand il passe minuit.
+ *  Elle ne s'écrit sur AUCUN des imprimés — les exemples des manuels gardent
+ *  une ligne unique datée du jour de DÉBUT (« 22:00 » → « 06:30 » sur la ligne
+ *  du 15) — mais l'écran la montre, et le banc la vérifie. */
+export function endeDatum(datum, von, bis) {
+  const d = alsDatum(datum);
+  if (!d) return null;
+  const brutto = bruttoMinuten(von, bis);
+  if (!brutto) return isoDay(d);
+  const lire = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(txt(s)); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+  const a = lire(von), b = lire(bis);
+  if (a == null || b == null) return isoDay(d);
+  return isoDay(b <= a ? tagePlus(d, 1) : d);
+}
+
+/**
+ *  UNE LIGNE DE PERSONNEL, avec tout ce que la maison sait et rien d'autre.
+ *
+ *  Rend `{ zeile, offen, blockiert }` :
+ *   · `zeile` porte les valeurs et leurs marques (`geplant`, `ausfall`) ;
+ *   · `offen` est la liste « zu ergänzen » que cette ligne ajoute au document ;
+ *   · `blockiert` dit que la feuille ne peut pas partir tant que c'est là.
+ */
+// 30.09.2026 · P5 — LA SIGNATURE PORTE LES DEUX APPORTS. Z3 a ajouté
+// `befund` (la carte du Zeitbefund), L1 a ajouté `sakraName` ; ni l'un ni
+// l'autre n'a de valeur par défaut inventée : absent veut dire absent.
+export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
+  befund = null, sakraName = "" } = {}) {
+  const e = einsatz || {};
+  const datum = txt(e.datum);
+  const offen = [];
+  // 29.09.2026 · Z3, clause 226 — la feuille pose sa question au Zeitbefund.
+  // `ist[e.id]` était la quatrième graphie de la même clé dans le dépôt ;
+  // c'est `zeitbefund/adapter.js#eKey` qui en est l'autorité depuis l'update
+  // 17, et elle seule (n°323 : deux fabricants d'une clé finissent toujours
+  // par diverger).
+  const istRec = karteOder(befund, { ist }).istFuer(e);
+  const { e: eff, ist: istTranche } = istEinsatz(e, istRec);
+
+  // — les heures —
+  const aus = ausfallEntscheidung(kunde, e.status);
+  const leereZeiten = aus.zeiten === "leer";
+  const hatZeiten = !!(eff.von && eff.bis);
+  const von = leereZeiten || !hatZeiten ? null : eff.von;
+  const bis = leereZeiten || !hatZeiten ? null : eff.bis;
+  // LA PAUSE DU NACHWEIS, ET NON CELLE DE LA PAIE : 30 min jusqu'à 10 h, 60
+  // au-delà (les trois manuels). `pauseMinFor` reste la règle de `lib/lohn.js`.
+  const pauseMin = von && bis ? pauseMinuten(von, bis) : null;
+  const pause = pauseMin == null ? null : String(pauseMin);
+  const geplant = !leereZeiten && hatZeiten && !istTranche;
+
+  if (!leereZeiten && !hatZeiten) {
+    offen.push(zuErgaenzenEintrag({
+      feld: `zeit_${e.id}`, label: `Arbeitszeit — ${txt(e.name)}, ${datumDeutsch(datum)}`,
+      pflicht: true, grund: "Weder eine freigegebene Ist-Zeit noch eine geplante Uhrzeit vorhanden.",
+    }));
+  }
+
+  // — la fonction, et le blocage qui en découle —
+  const r1 = rollenCodeFuer(kunde, e.funktion);
+  const zweit = txt(e.zweitfunktion);
+  const r2 = zweit ? rollenCodeFuer(kunde, zweit) : null;
+  const beide = zweit ? [r1, r2] : [r1];
+  const codeFehlt = beide.some((r) => !r.bekannt);
+  // La surcharge de la personne (S1, `perDay[d].lnwBuchstabe`) passe AVANT la
+  // table du gabarit : c'est une décision humaine, prise sur la Schicht.
+  const ueberschrieben = txt(e.lnwBuchstabe).toUpperCase();
+  const taetigkeit = ueberschrieben || (codeFehlt ? null : beide.map((r) => r.code).join("/"));
+  if (!ueberschrieben && codeFehlt) {
+    for (const r of beide) {
+      if (r.bekannt) continue;
+      const js = r.josanCode || funktionsCode(r === r1 ? e.funktion : zweit) || "?";
+      offen.push(zuErgaenzenEintrag({
+        feld: `funktion_${js}`,
+        label: `Funktionscode ${js} → ${txt(kunde && kunde.lnwTyp)}`,
+        pflicht: true,
+        grund: (r.refus && (r.refus.grund || r.refus.text)) || "Keine anerkannte Zuordnung.",
+      }));
+    }
+  }
+
+  // — la personne —
+  const name = txt(e.name);
+  const pnrTabelle = personalnummern && typeof personalnummern === "object" ? personalnummern : null;
+  // « Bleibt leer, es sei denn, der Auftraggeber hat dem Mitarbeiter eine
+  // Nummer gegeben » (repère 3) : une Personalnummer absente n'est donc PAS un
+  // manque obligatoire, et elle ne bloque rien.
+  const personalnr = pnrTabelle ? txt(pnrTabelle[name]) || null : null;
+
+  if (aus.blockiert) {
+    offen.push(zuErgaenzenEintrag({
+      feld: `ausfall_${e.id}`, label: `Ausfallschicht — ${name}, ${datumDeutsch(datum)}`,
+      pflicht: true, grund: aus.grund,
+    }));
+  }
+
+  // LA SAKRA DU JOUR : celle qui porte le matériel et la remarque. Elle est
+  // NOMMÉE par le jour (`z.lnw.sakra`, modèle S1) ; à défaut, la première
+  // fonction Sakra/SAS du jour, et l'appelant l'a déjà choisie. Ce champ ne se
+  // devine pas ici : `lnwZeilen` le pose, parce que lui seul voit le jour
+  // entier.
+  const istSakra = !!sakraName && name === txt(sakraName);
+
+  return {
+    blockiert: aus.blockiert || (!ueberschrieben && codeFehlt) || (!leereZeiten && !hatZeiten),
+    offen,
+    zeile: {
+      id: txt(e.id), sid: txt(e.sid) || null, datum,
+      tag: tagKuerzel(datum), tagFwd: fwdTagSchreibweise(datum),
+      tagInfrago: infragoTagSchreibweise(datum),
+      datumLang: datumDeutsch(datum),
+      endeDatum: von && bis ? endeDatum(datum, von, bis) : null,
+      name: name || null,
+      // « in Druckbuchstaben » : le FWD et le FSG l'exigent en toutes lettres.
+      nameGross: name ? name.toUpperCase() : null,
+      personalnr, taetigkeit,
+      buchstabeQuelle: ueberschrieben ? "schicht" : (codeFehlt ? null : (r1.quelle || "muster")),
+      funktionJosan: [txt(e.funktion), zweit].filter(Boolean).join(" / ") || null,
+      kandidat: beide.map((r) => r.kandidat).filter(Boolean).join("/") || null,
+      von, bis, pause,
+      geplant, ausfall: aus.art !== AUSFALL_REGULAER ? aus.art : null,
+      aufnehmen: aus.aufnehmen,
+      sakra: istSakra,
+      // La marque de la maison sur SA ligne (« geplant », un Ausfall nommé).
+      // Elle est tenue à part de la remarque du formulaire : celle-ci ne parle
+      // que du matériel, et ne se mélange pas avec un avertissement interne.
+      marke: [geplant ? "geplant" : "", AUSFALL_ART_LABEL[aus.art] || ""].filter(Boolean).join(" · ") || null,
+      // La colonne d'attestation du salarié. `null` : le PDF imprime « zu
+      // ergänzen », ce qui est exactement vrai — et jamais un paraphe.
+      unterschrift: null,
+    },
+  };
+}
+
+/** La Sakra d'un jour : celle que le jour NOMME, sinon la première fonction
+ *  Sakra (150) ou SAS (300) de ce jour. Rend `""` quand il n'y en a pas — et
+ *  l'appelant le porte alors en « zu ergänzen », parce qu'une journée sans
+ *  Sakra est une journée dont le matériel n'a pas de ligne. */
+export function sakraDesTages(einsaetzeDesTages, benannt = "") {
+  const b = txt(benannt);
+  const liste = Array.isArray(einsaetzeDesTages) ? einsaetzeDesTages : [];
+  if (b && liste.some((e) => txt(e && e.name) === b)) return b;
+  if (b) return b;
+  for (const code of ["150", "300"]) {
+    const t = liste.find((e) => funktionsCode(e && e.funktion) === code);
+    if (t) return txt(t.name);
+  }
+  return "";
+}
+
+/**
+ *  TOUTES LES LIGNES D'UN LEISTUNGSZEITRAUM.
+ *
+ *  L'ORDRE EST CELUI DU FORMULAIRE : les jours croissants, et DANS chaque
+ *  jour la Sakra d'abord, puis les autres par nom (« innerhalb eines Tages
+ *  zuerst die Sakra, dann die anderen Mitarbeiter »).
+ *
+ *  Une personne sur trois jours occupe trois lignes : c'est la règle des trois
+ *  imprimés, et c'est ce qui fait qu'un chantier de vingt salariés sur trois
+ *  jours produit soixante lignes.
+ *
+ *  `sakraProTag` est `{ "YYYY-MM-DD": nom }` — le champ `z.lnw.sakra` du
+ *  modèle S1. Un jour qui n'en porte pas retombe sur la première fonction
+ *  Sakra/SAS, et un jour qui n'en a aucune l'annonce en « zu ergänzen ».
+ */
+export function lnwZeilen(einsaetze, opt = {}) {
+  const alle = (Array.isArray(einsaetze) ? einsaetze : []).filter((e) => txt(e && e.datum));
+  const sakraProTag = opt.sakraProTag && typeof opt.sakraProTag === "object" ? opt.sakraProTag : {};
+  // LA SAKRA MANQUANTE NE BLOQUE QUE S'IL Y A DU MATÉRIEL À POSER. Sa ligne
+  // est celle qui porte les colonnes et la remarque (règle 2) : sans matériel,
+  // il n'y a rien à y mettre, et exiger une Sakra serait un FAUX MANQUE — un
+  // blocage sans motif réel, qui retiendrait une feuille pour rien. Avec du
+  // matériel, en revanche, la feuille partirait avec des colonnes vides et
+  // donc fausse : là, le manque est vrai et il bloque.
+  const materialVorhanden = !!opt.materialVorhanden;
+  const offen = [];
+  const zeilen = [];
+  const sakren = {};
+  let blockiert = false;
+  const gesehen = new Set();
+  const merke = (o) => { if (gesehen.has(o.feld)) return; gesehen.add(o.feld); offen.push(o); };
+
+  const tage = [...new Set(alle.map((e) => txt(e.datum)))].sort();
+  for (const tag of tage) {
+    const desTages = alle.filter((e) => txt(e.datum) === tag);
+    const sakra = sakraDesTages(desTages, sakraProTag[tag]);
+    sakren[tag] = sakra || null;
+    if (!sakra) {
+      merke(zuErgaenzenEintrag({
+        feld: `sakra_${tag}`, label: `Sakra — ${datumDeutsch(tag)}`, pflicht: materialVorhanden,
+        grund: materialVorhanden
+          ? "Für diesen Tag ist keine Sakra benannt; ohne sie trägt keine Zeile das Material und die Bemerkung der Baustelle."
+          : "Für diesen Tag ist keine Sakra benannt. Ohne Material der Baustelle bleibt dadurch keine Spalte leer.",
+      }));
+      if (materialVorhanden) blockiert = true;
+    }
+    const sortiert = desTages.slice().sort((a, b) => {
+      const sa = txt(a && a.name) === sakra ? 0 : 1;
+      const sb = txt(b && b.name) === sakra ? 0 : 1;
+      return sa - sb || txt(a && a.name).localeCompare(txt(b && b.name));
+    });
+    for (const e of sortiert) {
+      const r = lnwZeile(e, { ...opt, sakraName: sakra });
+      if (r.blockiert) blockiert = true;
+      // Un même code de fonction manquant ne se répète pas soixante fois : la
+      // liste « zu ergänzen » doit se LIRE, pas se subir.
+      for (const o of r.offen) merke(o);
+      if (r.zeile.aufnehmen) zeilen.push(r.zeile);
+    }
+  }
+  return { zeilen, offen, blockiert, sakren };
+}
+
+/** Le verrou : un brouillon marqué `geplant` ne va pas au client. Au Sakra,
+ *  si — c'est lui qui constatera. La porte est NOMMÉE pour que l'écran dise
+ *  pourquoi il refuse au lieu d'éteindre un bouton. */
+export function lnwDarfZumKunden(zeilen) {
+  const liste = Array.isArray(zeilen) ? zeilen : [];
+  const geplant = liste.filter((z) => z && z.geplant);
+  if (geplant.length) {
+    return { ok: false, grund: GEPLANT_HINWEIS, betroffen: geplant.length };
+  }
+  return { ok: true, grund: "", betroffen: 0 };
+}
+
+// ------------------------------------------------------------
+//  ③ LA COMPOSITION D'UN BROUILLON.
+// ------------------------------------------------------------
+const schicht = (wert, s) => (wert == null || wert === "" ? null : { wert, schicht: s });
+
+/** Le `Monat` et le `Jahr` de l'en-tête — et les DEUX mois quand le
+ *  Leistungszeitraum en traverse deux (clause 237). Le Vordruck n'a qu'un
+ *  champ ; y écrire « 06 » pour un chantier de juin à juillet serait poser un
+ *  inconnu comme un fait, alors qu'y écrire « 06 / 07 » est la vérité. */
+const monatJahr = (periode) => {
+  const a = alsDatum(periode.von), b = alsDatum(periode.bis);
+  if (!a || !b) return { monat: null, jahr: null, gespalten: false, monate: [] };
+  const monate = monateZwischen(tagePlus(a, 0), tagePlus(b, 0));
+  const gespalten = monate.length > 1;
+  return {
+    monat: monate.map((m) => m.slice(0, 2)).join(" / "),
+    jahr: [...new Set(monate.map((m) => m.slice(3)))].join(" / "),
+    monate, gespalten,
+  };
+};
+
+/** La commande de matériel de la Baustelle, telle qu'elle s'imprime en annexe.
+ *  `null` (on n'a pas regardé) et `[]` (on a regardé, il n'y a rien) restent
+ *  deux choses différentes jusque dans le PDF. */
+function materialAnhang(material) {
+  if (material == null || !Array.isArray(material)) return null;
+  return material.map((m) => {
+    const o = m && typeof m === "object" ? m : {};
+    const von = txt(o.von), bis = txt(o.bis);
+    return {
+      artikel: txt(o.artikel) || txt(o.name) || null,
+      menge: o.menge != null && txt(o.menge) !== "" ? zahlSchreiben(o.menge) : (o.meter != null ? zahlSchreiben(o.meter) : null),
+      einheit: txt(o.einheit) || (o.meter != null && o.menge == null ? "m" : NICHTS_ZU_MELDEN),
+      zeitraum: von && bis ? `${datumDeutsch(von)} – ${datumDeutsch(bis)}` : null,
+      modus: txt(o.modus) || null,
+    };
+  });
+}
+
+/**
+ *  LE BROUILLON D'UN LEISTUNGSZEITRAUM : ce qu'il faut passer à
+ *  `dokumentAblage.entwurfAnlegen`, et le gabarit qui l'imprime.
+ *
+ *  Chaque valeur connue entre AVEC sa couche F2 (`plan` pour ce qui vient du
+ *  Wochenplan, `befund` pour une Ist-Zeit tranchée). Une valeur sans couche ne
+ *  vaut pas preuve, et `feldSetzen` refuserait une couche inconnue.
+ */
+export function lnwEntwurf({
+  kunde, periode, einsaetze, ist = null, personalnummern = null, material = null,
+  gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
+  akte = null, baustelleKey = null, kopf = {},
+} = {}) {
+  const typ = txt(kunde && kunde.lnwTyp);
+  if (!istMusterTyp(typ)) return { refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
+  if (!periode || !periode.von || !periode.bis) return { refus: refusLnw("keine_tage") };
+
+  const materialVorhanden = Array.isArray(material) && material.length > 0;
+  const { zeilen, offen, blockiert, sakren } = lnwZeilen(einsaetze, {
+    kunde, ist, personalnummern, sakraProTag, materialVorhanden,
+  });
+  const blaetter = lnwBlaetter(typ, zeilen);
+  const g = lnwGabarit(typ, {
+    blaetter, vorlageVersion: kunde && kunde.vorlageVersion, material,
+    // Le fichier du Wortlaut reproduit un papier ; il ne sait pas formater une
+    // date, et il ne doit pas l'apprendre.
+    datumText: datumDeutsch,
+  });
+  if (g.refus) return g;
+
+  const vordruck = vordruckVon(typ);
+  const istFwd = vordruck === LNW_FWD;
+  const mj = monatJahr(periode);
+  const zeitraumText = `${datumDeutsch(periode.von)} – ${datumDeutsch(periode.bis)}`;
+  const felder = {};
+  const tabellen = {};
+  const zuErgaenzen = offen.slice();
+  const merke = (feld, label, grund, pflicht = false) =>
+    zuErgaenzen.push(zuErgaenzenEintrag({ feld, label, pflicht, grund }));
+
+  // --- l'identité du document, une fois ---
+  const setze = (name, wert, s) => { const v = schicht(wert, s); if (v) felder[name] = v; };
+  setze("auftraggeber", auftraggeberFuer(typ, kopf, kunde), "plan");
+  setze("baustelle", txt(kopf.baustelle), "plan");
+  setze("zeitraum", zeitraumText, "plan");
+  setze("anr", txt(kopf.anr), "plan");
+  if (!txt(kopf.baustelle)) merke("baustelle", "Baustelle", "Im Plan trägt der Tag keinen Titel.");
+  if (!txt(kopf.anr)) merke("anr", "A-Nr.", "Im Plan ist keine A-Nummer eingetragen.");
+
+  // --- les tables du matériel, une par jour, sur la ligne de la Sakra ---
+  const gemeldet = gemeldetProTag && typeof gemeldetProTag === "object" ? gemeldetProTag : {};
+  const freitexte = bemerkungProTag && typeof bemerkungProTag === "object" ? bemerkungProTag : {};
+  const materialProTag = {};
+  const tageMitMaterial = [...new Set(zeilen.map((z) => z.datum))];
+  for (const tag of tageMitMaterial) {
+    const befund = bemerkungBefund({
+      vorlage: typ, material, tag, gemeldet: gemeldet[tag], freitext: freitexte[tag],
+    });
+    const { spalten } = spaltenAmTag({ vorlage: typ, material, tag, gemeldet: gemeldet[tag] });
+    materialProTag[tag] = { spalten, bemerkung: befund.text, ausgelassen: befund.ausgelassen };
+    for (const o of befund.offen) {
+      merke(`material_${o.artikel}_${o.feld}`, `Material ${txt(o.artikel).toUpperCase()} — ${o.feld}`, o.grund, true);
+    }
+  }
+
+  // --- l'en-tête de gestion, répété sur chaque feuille ---
+  blaetter.forEach((bl, i) => {
+    const n = i + 1;
+    const p = (s) => `b${n}_${s}`;
+    tabellen[`blatt${n}`] = bl.zeilen.map((z, k) => zeileFuerTabelle(typ, z, k + 1, materialProTag));
+
+    if (istFwd) {
+      setze(p("sap"), txt(kopf.sapIh) || txt(kopf.sap), "plan");
+      setze(p("baumassnahme"), txt(kopf.anr), "plan");
+      setze(p("monatJahr"), mj.monat && mj.jahr ? `${mj.monat} / ${mj.jahr}` : null, "plan");
+      setze(p("ortStrecke"), ortStrecke(kopf), "plan");
+      // « Datum = erster Tag des Blattes » (manuels corrigés) — et non le seul
+      // jour du document : un Nachweis couvre tout le Leistungszeitraum.
+      setze(p("datum"), bl.datum ? datumDeutsch(bl.datum) : null, "plan");
+      setze(p("auftragnehmer"), AUFTRAGNEHMER[typ] || null, "plan");
+      setze(p("aar"), txt(kopf.aar), "plan");
+      setze(p("bahnstelle"), txt(kopf.bahnstelle), "plan");
+      setze(p("rahmenkostenstelle"), txt(kopf.rahmenkostenstelle), "plan");
+      setze(p("interneNr"), txt(kopf.interneNr), "plan");
+      if (!txt(kopf.sapIh) && !txt(kopf.sap)) merke(p("sap"), `Blatt ${n} · zur SAP / IH-Nummer`, "In den Stammdaten der Baustelle ist keine SAP- / IH-Nummer hinterlegt.");
+      // Clause 250 (3) : ce numéro est un TEXTE LIBRE, écrit pendant la
+      // planification. Le manque nomme donc l'endroit où il se saisit ; le
+      // renvoyer au donneur d'ordre laissait la case ouverte sans dire à
+      // personne quoi faire pour la fermer.
+      if (!txt(kopf.interneNr)) merke(p("interneNr"), `Blatt ${n} · interne Nr. / Objektnr.`, "Diese Nummer ist ein freier Text: sie wird während der Planung im Schicht-Detail eingetragen.");
+      // AAR, Bahnstelle, Rahmenkostenstelle : « nur, wenn sie bekannt sind »
+      // (repère 13). Une case facultative ne se réclame pas.
+      // `Nr.` et `Bündelmaßnahme zu:` : clauses 240 et 239 — elles restent
+      // vides et ne se réclament plus du tout.
+      return;
+    }
+    setze(p("monat"), mj.monat, "plan");
+    setze(p("jahr"), mj.jahr, "plan");
+    // « Stand = Jahr » (repère 10 du manuel InfraGO). Il vient du
+    // Leistungszeitraum, jamais de l'horloge : ce fichier est pur.
+    setze(p("stand"), mj.jahr ? mj.jahr.split(" / ")[0] : null, "plan");
+    setze(p("auftraggeber"), AUFTRAGGEBER_INFRAGO, "plan");
+    setze(p("projekt"), txt(kopf.anr), "plan");
+    setze(p("einsatzort"), txt(kopf.baustelle), "plan");
+    setze(p("projektNr"), txt(kopf.pnr), "plan");
+    setze(p("objektNr"), txt(kopf.interneNr), "plan");
+    // `Leistungsnachweis - Nr.` : le bureau l'attribue. Elle reste vide et se
+    // dit, parce que le formulaire la montre en haut de page.
+    merke(p("lnNr"), `Blatt ${n} · Leistungsnachweis - Nr.:`, "Bleibt leer: die Nummer vergibt das Büro.");
+    if (!txt(kopf.pnr)) merke(p("projektNr"), `Blatt ${n} · Projekt-Nr.:`, "In den Stammdaten der Baustelle ist keine Projekt-Nr. hinterlegt.");
+  });
+
+  if (material != null) tabellen.material_bestellt = materialAnhang(material);
+
+  return {
+    gabarit: g.gabarit,
+    blockiert,
+    zeilen,
+    sakren,
+    blaetter: blaetter.length,
+    ueberlauf: [...new Set(blaetter.flatMap((b) => b.ueberlauf || []))],
+    zumKunden: lnwDarfZumKunden(zeilen),
+    entwurf: {
+      vorlage: g.gabarit.id,
+      vorlageVersion: g.gabarit.version,
+      akte: akte || null,
+      baustelle: baustelleKey || null,
+      sids: [...new Set(zeilen.map((z) => z.sid).filter(Boolean))],
+      zeitraum: { von: periode.von, bis: periode.bis, art: periode.art, label: periode.label },
+      felder, tabellen, zuErgaenzen,
+    },
+  };
+}
+
+/** L'Auftraggeber : imprimé d'office côté InfraGO (« Auftraggeber immer DB
+ *  Infrago AG »), tenu du Kunde de la Baustelle des deux autres côtés. */
+function auftraggeberFuer(typ, kopf, kunde) {
+  if (vordruckVon(typ) === LNW_INFRAGO) return AUFTRAGGEBER_INFRAGO;
+  return txt(kopf && kopf.auftraggeber) || txt(kunde && kunde.name);
+}
+
+const ortStrecke = (kopf) => {
+  const teile = [txt(kopf && kopf.baustelle) || txt(kopf && kopf.ort), txt(kopf && kopf.strecke), txt(kopf && kopf.km)].filter(Boolean);
+  return teile.length ? teile.join(" / ") : null;
+};
+
+/**
+ *  Une ligne de la matrice traduite dans les colonnes de SON imprimé, et de
+ *  lui seul. Les colonnes sans source restent `null` : le PDF y imprime
+ *  « zu ergänzen », ce qui est la vérité — pas un zéro, pas un tiret.
+ *
+ *  LE MATÉRIEL ET LA REMARQUE NE VONT QUE SUR LA LIGNE DE LA SAKRA (règle 2
+ *  des trois manuels). Les autres lignes gardent leurs colonnes matériel et
+ *  leur remarque VIDES — pas « zu ergänzen » : il n'y a rien à y compléter,
+ *  et réclamer une case qui doit rester blanche serait un faux manque.
+ *
+ *  LA LIGNE VIDE APRÈS CHAQUE JOUR (règle 4) traverse telle quelle : elle
+ *  porte `leer` et aucune valeur, et le PDF la dessine sans rien écrire.
+ */
+function zeileFuerTabelle(typ, z, nr, materialProTag) {
+  const istFwd = vordruckVon(txt(typ)) === LNW_FWD;
+  if (z && z.leer) return istFwd ? { leer: true } : { nr: String(nr), leer: true };
+
+  const mat = (z.sakra && materialProTag && materialProTag[z.datum]) || null;
+  const spalte = (id) => {
+    if (!mat) return null;
+    const s = mat.spalten.find((x) => x.id === id);
+    return s && s.wert != null ? zahlSchreiben(s.wert) : null;
+  };
+  const bemerkung = mat && mat.bemerkung ? mat.bemerkung : null;
+  // CE QUI RESTE BLANC PAR RÈGLE, SUR CETTE LIGNE-CI. « Die Materialspalten
+  // und die Bemerkung der anderen Mitarbeiter bleiben leer » (règle 2 des
+  // trois manuels). Sans cette liste, le moteur PDF imprimerait « zu ergänzen »
+  // dans des cases qui DOIVENT rester vides, et la feuille annoncerait des
+  // manques qui n'existent pas.
+  const materialSpalten = istFwd
+    ? ["mfw", "einschaltstellen", "handeinschalter", "baustellenlaenge", "sh2", "warngeber"]
+    : ["gsmr", "eg", "sh2"];
+  const frei = z.sakra ? [] : [...materialSpalten, "bemerkungen"];
+  // Une Sakra dont le jour ne porte AUCUN matériel n'a rien à écrire non plus :
+  // sa remarque reste blanche, et ce n'est pas un manque.
+  if (z.sakra && !bemerkung) frei.push("bemerkungen");
+  if (z.sakra) for (const id of materialSpalten) if (spalte(id) == null) frei.push(id);
+
+  if (istFwd) {
+    return {
+      tagFwd: z.tagFwd, name: z.nameGross, personalnr: z.personalnr, taetigkeit: z.taetigkeit,
+      von: z.von, bis: z.bis, pause: z.pause,
+      mfw: spalte("mfw"), einschaltstellen: spalte("einschaltstellen"),
+      handeinschalter: spalte("handeinschalter"), baustellenlaenge: spalte("baustellenlaenge"),
+      sh2: spalte("sh2"), warngeber: spalte("warngeber"),
+      bemerkungen: bemerkung,
+      // Jamais un paraphe : chaque salarié signe sa ligne de sa main. La
+      // colonne porte déjà `art: "frei"` sur le gabarit.
+      unterschrift: null,
+      // « Bleibt leer, es sei denn, der Auftraggeber hat dem Mitarbeiter eine
+      // Nummer gegeben » (repère 3) : sans numéro donné, la case reste blanche.
+      frei: z.personalnr ? frei : [...frei, "personalnr"],
+    };
+  }
+  return {
+    nr: String(nr), name: z.name, datumLang: z.tagInfrago, tag: z.tag,
+    von: z.von, bis: z.bis, pause: z.pause, taetigkeit: z.taetigkeit,
+    gsmr: spalte("gsmr"), eg: spalte("eg"), sh2: spalte("sh2"),
+    // La zone bureau et `PKW / km` portent `art: "frei"` sur le gabarit :
+    // « *** Im Büro auszufüllen!!! *** ». Clause 238 ② : les valeurs d'exemple
+    // (8,00 ; 1,00) disparaissent, ces colonnes restent VIDES partout. Et
+    // `null`, pas « — » : « — » dirait que la maison a regardé et qu'il n'y a
+    // rien, alors que la case ne lui appartient pas.
+    pkwKm: null, svs: null, nk: null, uez: null, nz: null, sz: null, fz: null,
+    bemerkungen: bemerkung,
+    frei,
+  };
+}
+
+// ------------------------------------------------------------
+//  ④ LA PORTE UNIQUE : d'une Baustelle à son Nachweis.
+// ------------------------------------------------------------
+/**
+ *  `lnwVorbereiten` — l'API que l'écran appelle.
+ *
+ *  Rend `{ vorbereitungen, perioden, periodizitaet, refus }`. Aucune écriture :
+ *  chaque `vorbereitungen[i].entwurf` se passe tel quel à
+ *  `dokumentAblage.entwurfAnlegen`, qui est la seule porte d'écriture.
+ *
+ *  `vorbereitungen` ne contient plus qu'UNE entrée (clause 237) : un
+ *  Leistungsnachweis par Baustelle, pour tout son Leistungszeitraum. La forme
+ *  reste une liste pour que l'écran et les dossiers déjà déposés se relisent.
+ */
+export function lnwVorbereiten({
+  kunde, einsaetze, ist = null, personalnummern = null, material = null,
+  gemeldetProTag = null, bemerkungProTag = null, sakraProTag = null,
+  akte = null, baustelleKey = null, kopf = {}, von = null, bis = null,
+} = {}) {
+  const typ = txt(kunde && kunde.lnwTyp);
+  if (!istMusterTyp(typ)) return { vorbereitungen: [], perioden: [], refus: refusKunde("kein_muster", { lnwTyp: typ || null }) };
+  const alle = Array.isArray(einsaetze) ? einsaetze : [];
+  const tage = [...new Set(alle.map((e) => txt(e && e.datum)).filter(Boolean))].sort();
+  // Le Leistungszeitraum de la Baustelle prime ; à défaut, les jours réellement
+  // planifiés le bornent. Il ne se déduit jamais d'un calendrier.
+  const a = txt(von) || tage[0];
+  const b = txt(bis) || tage[tage.length - 1];
+  if (!a || !b) return { vorbereitungen: [], perioden: [], refus: refusLnw("keine_tage") };
+
+  const per = periodizitaetFuer(kunde);
+  // Le réglage se LIT, il ne découpe plus : clause 237. `wirkt` le dit à
+  // l'écran, qui montre alors `PERIODIZITAET_OHNE_WIRKUNG`.
+  const periodizitaet = { ...per, wirkt: false, hinweis: PERIODIZITAET_OHNE_WIRKUNG };
+  const perioden = lnwPerioden({ von: a, bis: b });
+  const vorbereitungen = [];
+  for (const p of perioden) {
+    const drin = alle.filter((e) => {
+      const d = txt(e && e.datum);
+      return d && d >= p.von && d <= p.bis;
+    });
+    if (!drin.length) continue;
+    const r = lnwEntwurf({
+      kunde, periode: p, einsaetze: drin, ist, personalnummern, material,
+      gemeldetProTag, bemerkungProTag, sakraProTag, akte, baustelleKey, kopf,
+    });
+    if (r.refus) return { vorbereitungen: [], perioden, periodizitaet, refus: r.refus };
+    vorbereitungen.push({ periode: p, ...r });
+  }
+  return { vorbereitungen, perioden, periodizitaet, refus: null };
+}
+
+/**
+ *  À QUI LA PRÉPARATION PART — et le refus quand personne n'est désigné.
+ *
+ *  Le concept : « absence du Sakra = aucune transmission silencieuse ». La
+ *  doctrine du LN-Management (§114 du Wortlaut) fait, elle, tomber un LN
+ *  manquant sur TOUTE l'équipe quand la Schicht n'a pas de Sakra — c'est bon
+ *  pour une relance, c'est faux pour un justificatif à faire signer : la
+ *  feuille partirait à cinq personnes dont aucune n'a mandat de la signer.
+ *  Ici, donc, un seul destinataire nommé, ou un refus qui demande à choisir.
+ *
+ *  Rend `{ ziele, quelle, refus }`. `quelle` vaut `"sakra"` ou `"benannt"` —
+ *  l'écran montre laquelle, pour que personne ne croie que l'application a
+ *  choisi à sa place.
+ */
+export function lnwEmpfaenger({ sakra = "", verantwortlich = "" } = {}) {
+  const benannt = txt(verantwortlich);
+  if (benannt) return { ziele: [benannt], quelle: "benannt", refus: null };
+  const s = txt(sakra);
+  if (s) return { ziele: [s], quelle: "sakra", refus: null };
+  return { ziele: [], quelle: null, refus: refusLnw("kein_empfaenger") };
+}
+
+// Les lecteurs (écran, bancs) continuent de tout trouver par `lib/lnw.js` :
+// la séparation du Wortlaut est une règle de traduction, pas une nouvelle
+// porte à connaître.
+export {
+  LNW_SPALTEN, LNW_KOPFFELDER, LNW_ZEILEN_PRO_BLATT, LNW_LEGENDE,
+  FWD_ZEILEN_PRO_BLATT, INFRAGO_ZEILEN_PRO_BLATT,
+  INFRAGO_BUERO_HINWEIS, MATERIAL_HINWEIS, TAGE_HINWEIS, UEBERLAUF_HINWEIS,
+  LEERZEILE, lnwBlaetter, lnwGabarit,
+  LNW_FWD, LNW_FSG, LNW_INFRAGO, PERIODIZITAETEN,
+  materialStatusAmTag,
+};
+export { ZU_ERGAENZEN_TEXT };

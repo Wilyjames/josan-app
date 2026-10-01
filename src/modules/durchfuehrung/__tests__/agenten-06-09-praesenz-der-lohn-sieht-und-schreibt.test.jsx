@@ -86,7 +86,31 @@ describe("① LA VUE — le Lohn atteint l'écran qui porte la Präsenz-Kontroll
   it("c'est BIEN cet écran qui monte le module — le lien n'est pas suppos", () => {
     expect(BOARD).toContain('import PraesenzKontrolle from "./PraesenzKontrolle.jsx"');
     expect(BOARD).toContain("<PraesenzKontrolle week={week} drole={drole}");
-    expect(APP).toContain('{view==="durchfuehrung"&&(week?<DurchfuehrungBoard');
+    // ============================================================
+    //  29.09.2026 · Z4, clause 226 — LE FAIT EST LE MÊME, LA VUE A DEUX
+    //  VOLETS. Cette ligne épinglait l'adjacence : la vue `durchfuehrung`
+    //  devait monter `DurchfuehrungBoard` au caractère suivant. L'entrée
+    //  porte désormais AUSSI la Zeiterfassung — rien n'est retiré, rien
+    //  n'est renommé (n°60) —, donc le board se monte sous son volet.
+    //
+    //  CE QUI EST PROUVÉ ICI NE DIMINUE PAS, IL AUGMENTE : la vue existe,
+    //  elle exige une semaine (et le dit par `KeineWoche` au lieu d'un
+    //  écran vide), et c'est bien ELLE qui monte le module — l'ancien
+    //  littéral ne disait pas le repli, celui-ci le dit.
+    // ============================================================
+    const VUE_VON = APP.indexOf('{view==="durchfuehrung"&&(week?');
+    expect(VUE_VON, "la vue « durchfuehrung » n'exige plus une semaine chargée")
+      .toBeGreaterThan(-1);
+    const VUE_BIS = APP.indexOf("<KeineWoche go={go}/>)}", VUE_VON);
+    expect(VUE_BIS, "la vue « durchfuehrung » n'a plus son repli sans semaine")
+      .toBeGreaterThan(VUE_VON);
+    const VUE = APP.slice(VUE_VON, VUE_BIS);
+    expect(VUE, "la vue « durchfuehrung » ne monte plus DurchfuehrungBoard")
+      .toContain("<DurchfuehrungBoard week={week} data={data} drole={drole}");
+    // Le second volet est là, et il porte la vue qui lui revient — sinon
+    // « Durchführung » aurait gagné un onglet qui ne montre pas les heures.
+    expect(VUE, "le volet Zeiterfassung a disparu de la Durchführung")
+      .toContain('<Zeiterfassung week={week} sicht="durchfuehrung"');
   });
 });
 

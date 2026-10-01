@@ -1,0 +1,535 @@
+// ============================================================
+//  D5 · 30.09.2026 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
+//
+//  « Sakra-Mappe, sur le téléphone : Schicht du jour, contacts, consignes,
+//  propriété de la mesure, Einweisung à faire signer, checklist, LNW à faire
+//  signer, matériel attendu, chat de la Schicht. L'écran où toutes les
+//  fondations deviennent visibles pour celui qui est sur la voie. »
+//
+//  ────────────────────────────────────────────────────────────────────
+//  LA RÈGLE DE CE FICHIER, ET IL N'EN A QU'UNE : ON NE FABRIQUE RIEN.
+//
+//  Dix sections depuis le 30.09 (Wortlaut 260, 263 ④⑤⑥). Cinq existent
+//  vraiment dans le Zusatz de la cellule, posé par la phase B2 (la Schicht,
+//  les contacts, les consignes, la propriété, l'Einweisung) ; quatre se
+//  lisent ailleurs (le Nachweis, LES DOCUMENTS À SIGNER, le matériel, le fil
+//  de discussion) ; une n'existe PAS ENCORE (la Checkliste automatique par
+//  Baustelle, clause 235).
+//
+//  Chaque section rend donc l'un de TROIS états, et jamais autre chose :
+//    · `{ gemessen: true,  … }`  — la source a répondu, voici ce qu'elle dit ;
+//    · `{ gemessen: false }`     — la source n'a pas été lue, l'écran écrit
+//                                  « nicht gemessen » et ne rassure personne ;
+//    · `null`                    — il n'y a rien à montrer, et c'est MESURÉ
+//                                  (pas de consigne aujourd'hui, par exemple).
+//
+//  Un `[]` rendu pour une lecture qui n'a pas eu lieu serait exactement le
+//  n°450 : un inconnu montré comme un fait. Un `|| {}` sur un champ absent
+//  serait le garde-fou qui cache le manque (24.09). Ni l'un ni l'autre n'a le
+//  droit d'entrer ici.
+//
+//  ────────────────────────────────────────────────────────────────────
+//  CE QUE CE FICHIER NE DÉCIDE PAS. Il ne signe rien, il n'accuse aucune
+//  lecture, il n'écrit dans aucun magasin : c'est une LECTURE, et une lecture
+//  n'est pas un acte (Q8). Les gestes — signer une Einweisung, déposer un
+//  Nachweis, répondre au fil — appartiennent aux écrans qui les portent
+//  déjà, et la Mappe y envoie.
+// ============================================================
+import { clean, gleicherName, splitUhrzeit } from "./format.js";
+import { dayDate, isoDay } from "./dates.js";
+import { nextShifts, weekEinsaetze } from "./woche.js";
+import {
+  zusatzNormalisieren, hinweiseSortiert, EIGENTUM_FELDER, EIGENTUM_WERT,
+  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL, EIGENTUM_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL,
+} from "../modules/einsatzsteuerung/zusatz.js";
+// 30.09.2026 · Wortlaut 260 et 263 ④⑤⑥ — LA MAPPE MÈNE AU DOCUMENT SIGNABLE.
+// Les trois lectures viennent des fichiers qui font déjà foi ailleurs : la
+// version courante d'une chaîne (`aktuelleVersion`), les zones d'un gabarit et
+// le droit d'une personne sur une zone (`unterschrift.js`), le gabarit d'un
+// document rangé (`gabarite.js`). Refaire l'une des trois ici ferait deux
+// vérités pour une seule feuille — et la seconde finirait par mentir.
+import { aktuelleVersion, normDokument } from "./dokument/objekt.js";
+import { zonenVon, unterschriftenStand, darfZoneUnterschreiben } from "./dokument/unterschrift.js";
+import { gabaritFuerDokument } from "./dokument/gabarite.js";
+// 01.10.2026 · S4 (Wortlaut 268, §5) — L'EN-TÊTE DE LA MAPPE ET LA PROPRIÉTÉ
+// DU MATÉRIEL. « À 21 h 35, la Sakra ouvre sa Sakra-Mappe. En haut, elle lit :
+// Deux points restent ouverts avant la vacation. » Les points viennent de la
+// FILE UNIQUE, pas d'un second calcul : `lib/kompass.js` les filtre sur CETTE
+// vacation et CETTE personne, et il dit « nicht gemessen » quand la file n'a
+// pas été lue.
+import { mappeKopf } from "./kompass.js";
+import { materialEigentum } from "../modules/material/nichterhalten.js";
+import { CHECKLISTE_VORLAGE } from "./checkliste.js";
+import { KONTROLLE_VORLAGE_ID } from "./kontrolle.js";
+import { istLnwVorlage } from "./lnwVordruck.js";
+
+/** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
+ *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
+ *  par vouloir dire deux choses. */
+export const NICHT_GEMESSEN = "nicht gemessen";
+
+/** Les dix sections, dans l'ordre où le concept les nomme. L'écran les rend
+ *  dans cet ordre, et un banc peut vérifier qu'aucune n'a disparu. */
+export const MAPPE_ABSCHNITTE = Object.freeze([
+  "schicht", "kontakte", "hinweise", "eigentum", "einweisung",
+  "checkliste", "nachweis", "dokumente", "material", "chat",
+]);
+
+/** Le NOM de chaque section, en allemand. Un identifiant technique
+ *  (« eigentum ») n'est pas un mot : le donner à traduire ferait cinq langues
+ *  d'un jeton de code, et l'homme sur la voie lirait « eigentum ». */
+export const ABSCHNITT_LABEL = Object.freeze({
+  schicht: "Schicht", kontakte: "Kontakte", hinweise: "Hinweise",
+  eigentum: "Eigentum", einweisung: "Einweisung", checkliste: "Checkliste",
+  nachweis: "Leistungsnachweis", dokumente: "Dokumente",
+  material: "Material", chat: "Schicht-Chat",
+});
+
+const txt = (v) => clean(v == null ? "" : String(v));
+const nichtGemessen = () => ({ gemessen: false });
+
+/** Le jour ISO d'une date, sans inventer de fuseau : `isoDay` est l'autorité
+ *  de la maison pour cette question. */
+const tagVon = (d) => isoDay(d instanceof Date ? d : new Date(d));
+
+/**
+ * LA SCHICHT DU JOUR. Rend l'Einsatz de CETTE personne dont la date tombe
+ * aujourd'hui, ou `null` quand elle n'en a pas — et `{gemessen:false}` quand
+ * le plan n'a pas été lu.
+ *
+ * DEUX SCHICHTEN LE MÊME JOUR, ÇA EXISTE (un chantier le matin, un autre la
+ * nuit). La Mappe les rend TOUTES, dans l'ordre de départ : n'en montrer
+ * qu'une serait décider à la place de l'homme laquelle compte.
+ */
+export function schichtenHeute(data, name, jetzt = new Date()) {
+  if (!data || !Array.isArray(data.weeks)) return nichtGemessen();
+  const n = txt(name);
+  if (!n) return nichtGemessen();
+  const heute = tagVon(jetzt);
+  // `nextShifts` part de MAINTENANT moins six heures : une Schicht de nuit
+  // commencée hier soir reste la Schicht de celui qui est encore dessus.
+  const liste = nextShifts(data, n, jetzt)
+    .filter((e) => tagVon(dayDate(e.monday, e.tag)) === heute);
+  return { gemessen: true, liste };
+}
+
+/** Le Zusatz de la cellule qui porte cet Einsatz. `null` quand la cellule n'en
+ *  porte aucun — jamais `{}` : un objet vide rendrait les six familles muettes
+ *  sans que rien ne tombe (« le garde-fou qui cache le manque »). */
+export function zusatzDerSchicht(data, e) {
+  if (!data || !Array.isArray(data.weeks) || !e) return null;
+  const w = data.weeks.find((x) => x && x.tag === e.weekTag);
+  const b = w && Array.isArray(w.blocks) ? w.blocks[e.block] : null;
+  const tag = b && Array.isArray(b.days) ? b.days[e.tag] : null;
+  return tag ? zusatzNormalisieren(tag.z) : null;
+}
+
+/**
+ * LES CONTACTS DU JOUR. Ceux du Zusatz, plus l'Ansprechpartner de la cellule
+ * quand il est écrit — c'est le même fait, et l'homme sur la voie n'a pas à
+ * savoir dans quel champ la Disposition l'a rangé.
+ */
+export function kontakteDerSchicht(e, zusatz) {
+  const aus = [];
+  const ap = txt(e && e.ap);
+  if (ap) aus.push({ name: ap, art: "ansprechpartner",
+    label: KONTAKT_LABEL.ansprechpartner, quelle: "kasten" });
+  for (const k of (zusatz && Array.isArray(zusatz.kontakte) ? zusatz.kontakte : [])) {
+    if (!k) continue;
+    const art = txt(k.art);
+    aus.push({ name: txt(k.name), art, label: KONTAKT_LABEL[art] || art,
+      telefon: txt(k.telefon), quelle: "zusatz" });
+  }
+  if (!zusatz && !ap) return nichtGemessen();
+  return { gemessen: true, liste: aus };
+}
+
+/** LES CONSIGNES, dans l'ordre que le module a déjà fixé (critique d'abord).
+ *  Aucun tri neuf ici : deux ordres pour une seule liste divergeraient. */
+export function hinweiseDerSchicht(zusatz) {
+  if (!zusatz) return nichtGemessen();
+  const liste = hinweiseSortiert(zusatz.hinweise)
+    .map((h) => ({ ...h, kategorieLabel: KATEGORIE_LABEL[h.kategorie] || h.kategorie || "" }));
+  return { gemessen: true, liste };
+}
+
+/**
+ * LA PROPRIÉTÉ DE LA MESURE. Quatre champs : la mesure, le personnel, le
+ * matériel, la prestation. Chacun vaut « Josan », « Fremdfirma » ou
+ * « unbekannt » — et `unbekannt` N'EST PAS une firme étrangère : c'est une
+ * question sans réponse, et elle se montre comme telle.
+ */
+export function eigentumDerSchicht(zusatz) {
+  if (!zusatz || !zusatz.eigentum) return nichtGemessen();
+  const liste = EIGENTUM_FELDER.map((feld) => ({
+    feld,
+    label: EIGENTUM_FELD_LABEL[feld] || feld,
+    wert: zusatz.eigentum[feld] || EIGENTUM_WERT.UNBEKANNT,
+    wertLabel: EIGENTUM_LABEL[zusatz.eigentum[feld] || EIGENTUM_WERT.UNBEKANNT]
+      || EIGENTUM_WERT.UNBEKANNT,
+    fremd: zusatz.eigentum[feld] === EIGENTUM_WERT.FREMD,
+  }));
+  return { gemessen: true, liste };
+}
+
+/**
+ * L'EINWEISUNG À FAIRE SIGNER. Le Zusatz porte son état ; ce fichier ne
+ * décide pas si elle est due — c'est la Disposition qui pose `pflicht`.
+ * `offen` dit seulement si le compte n'est pas encore soldé, pour que l'écran
+ * puisse la mettre en tête sans rien affirmer d'autre.
+ */
+export function einweisungDerSchicht(zusatz) {
+  if (!zusatz) return nichtGemessen();
+  const e = zusatz.einweisung;
+  if (!e) return { gemessen: true, einweisung: null };
+  const status = txt(e.status);
+  return {
+    gemessen: true,
+    einweisung: {
+      pflicht: e.pflicht === true,
+      status: status || null,
+      label: status ? (EINWEISUNG_LABEL[status] || status) : null,
+      offen: status !== "nachweis_erhalten",
+    },
+  };
+}
+
+/**
+ * LA CHECKLISTE DE LA BAUSTELLE (clause 235 : « une Checkliste automatique et
+ * unique par Baustelle »).
+ *
+ * ELLE N'EXISTE PAS ENCORE, ET LA MAPPE LE DIT. Aucun module ne l'engendre
+ * aujourd'hui ; la fabriquer ici, même vide, ferait croire à l'homme sur la
+ * voie qu'il n'a rien à cocher. La section rend donc « pas mesuré », sous son
+ * nom, jusqu'au jour où la source existera — et ce jour-là, une seule ligne
+ * changera ici.
+ */
+export function checklisteDerBaustelle(quelle) {
+  if (!quelle || typeof quelle !== "object") return nichtGemessen();
+  const liste = Array.isArray(quelle.punkte) ? quelle.punkte : null;
+  if (liste === null) return nichtGemessen();
+  return { gemessen: true, liste, offen: liste.filter((p) => p && !p.erledigt).length };
+}
+
+/**
+ * LE NACHWEIS À FAIRE SIGNER. Le magasin des LN est indexé par
+ * `<weekTag>|<bloc>|<jour>` ; la Mappe demande l'état de la case du jour, et
+ * l'appelant lui donne le magasin. Sans magasin, elle ne dit rien — et
+ * surtout pas « rien à signer ».
+ */
+export function nachweisDerSchicht(e, lnState) {
+  if (!lnState || typeof lnState !== "object") return nichtGemessen();
+  if (!e) return nichtGemessen();
+  const key = `${e.weekTag}|${e.block}|${e.tag}`;
+  const rec = lnState[key];
+  // Une case JAMAIS touchée n'est pas une case sans Nachweis dû : c'est une
+  // case dont personne n'a encore parlé. On rend son absence telle quelle.
+  return { gemessen: true, key, zustand: rec ? txt(rec.st) || "offen" : null, pflichtig: e.ln !== true };
+}
+
+// ------------------------------------------------------------
+//  ⑧ LES DOCUMENTS DE LA SCHICHT — 30.09.2026 · Wortlaut 260 et 263 ④⑤⑥.
+//
+//  « Le client peut signer sur l'appareil du Sakra » (260) ; « celui qui le
+//  reçoit … fait signer le Bauüberwacher dans l'app au n° 12 » et « sur le LN
+//  InfraGO … le Sakra signe lui-même à l'endroit indiqué » (263 ④⑤).
+//
+//  LE FAIT MESURÉ AVANT CETTE SECTION : les trois documents portaient déjà
+//  leurs zones signables, et DokumentAnsicht offrait déjà le pad — mais le
+//  seul hôte qui lui passait ses deux fils était celui de la DISPOSITION. La
+//  SA, la Sakra, le Mitarbeiter n'avaient AUCUN écran pour ouvrir un document
+//  qui les concerne : la règle était juste, et rien ne l'appelait. Cette
+//  section est le chemin qui manquait, et rien d'autre — elle ne signe pas,
+//  elle NOMME et elle ENVOIE.
+// ------------------------------------------------------------
+
+/** Un jour ISO, quelle que soit la forme reçue ; `""` quand rien ne se lit —
+ *  jamais la date du jour en repli, qui ferait passer un inconnu pour un fait. */
+function isoOderLeer(x) {
+  if (!x) return "";
+  if (typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x)) return x;
+  const d = new Date(x);
+  return isNaN(d) ? "" : isoDay(d);
+}
+
+/** Le jour d'un Einsatz. `weekEinsaetze` ne porte PAS de `datum` : il porte
+ *  l'INDEX du jour, et la date se compose du lundi de sa semaine. Lire un
+ *  `e.datum` inexistant rendrait `""` partout, donc « hors période » pour tous
+ *  — un filtre qui ne filtre rien mais qui écarte tout. */
+const tagDesEinsatzes = (week, e) => isoDay(dayDate(week.monday, e.tag));
+
+/**
+ *  LES EINSÄTZE DES SCHICHTEN D'UN DOCUMENT. Même lecture que `einsaetzeVon`
+ *  de PhaseCSchirme : la semaine et le bloc du Kasten viennent de la clé
+ *  `dok.baustelle` (« weekTag|bi »), les jours de `zeitraum.tage` quand le
+ *  document les nomme, sinon de la fourchette `von..bis`, et l'A-Nummer du
+ *  document borne encore (un Kasten peut porter deux Aufträge, Wortlaut 246).
+ *
+ *  `null` = ON N'A PAS PU LIRE (pas de plan, pas de document, pas de Kasten) ;
+ *  `[]` = on a lu, et cette semaine n'est pas dans le plan chargé. Les deux ne
+ *  disent pas la même chose, et `darfZoneUnterschreiben` ne doit jamais juger
+ *  une zone de fonction sur une liste vide prise pour une mesure.
+ */
+export function einsaetzeDesDokuments(data, dok) {
+  if (!data || !Array.isArray(data.weeks) || !dok || !txt(dok.baustelle)) return null;
+  const [wtag, biText] = txt(dok.baustelle).split("|");
+  const week = data.weeks.find((x) => x && x.tag === wtag);
+  if (!week) return [];
+  const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
+  const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
+  const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
+  const anr = txt(dok.anr).toUpperCase();
+  return weekEinsaetze(week).filter((e) => {
+    if (String(e.block) !== String(biText)) return false;
+    if (anr && txt(e.anr).toUpperCase() !== anr) return false;
+    if (tage) return tage.includes(e.tag);
+    const t = tagDesEinsatzes(week, e);
+    return (!von || t >= von) && (!bis || t <= bis);
+  });
+}
+
+/** Le MOT du modèle, celui que l'homme sur la voie lit. Un modèle que la
+ *  maison ne connaît pas ne reçoit pas un mot inventé : `null`, et l'écran
+ *  écrit « Dokument ». */
+export function wortDerVorlage(vorlage) {
+  const v = txt(vorlage);
+  if (v === CHECKLISTE_VORLAGE) return "Checkliste";
+  if (v === KONTROLLE_VORLAGE_ID) return "Kontrolle";
+  if (istLnwVorlage(v)) return "Leistungsnachweis";
+  return null;
+}
+
+/** L'ordre des trois : la Checkliste, la Kontrolle, le Leistungsnachweis ;
+ *  un modèle inconnu ferme la marche, il ne se glisse pas au milieu. */
+const WORT_RANG = { Checkliste: 0, Kontrolle: 1, Leistungsnachweis: 2 };
+
+/**
+ *  LES DOCUMENTS QUI CONCERNENT CETTE SCHICHT, et ce que CETTE personne peut
+ *  y signer.
+ *
+ *  `dokumente` non lu (tout ce qui n'est pas un tableau, `null` compris) rend
+ *  `{ gemessen: false }` : l'écran écrit « nicht gemessen » et ne rassure
+ *  personne. Un `[]` rendu pour une lecture qui n'a pas eu lieu serait le
+ *  n°450 — « pas de document à signer » affirmé sur rien.
+ *
+ *  UNE SEULE VERSION PAR CHAÎNE. La liste porte toutes les versions ; la
+ *  Mappe ne montre que celle qui FAIT FOI (`aktuelleVersion` : la plus récente
+ *  qui n'est ni archivée ni refusée). Montrer les archives ferait signer une
+ *  feuille que le plan a déjà remplacée.
+ *
+ *  `fuerMich` : les zones que cette personne-là peut signer, jugées par
+ *  `darfZoneUnterschreiben` — jamais par une règle recopiée ici. Le refus
+ *  `kunde_ohne_name` COMPTE comme un droit : c'est la zone du client, sur
+ *  l'appareil de la Sakra, et il ne manque que le nom qu'il tapera lui-même
+ *  (Wortlaut 260).
+ */
+export function dokumenteDerSchicht(data, e, dokumente, person) {
+  if (!Array.isArray(dokumente)) return nichtGemessen();
+  if (!data || !Array.isArray(data.weeks) || !e) return nichtGemessen();
+  const week = data.weeks.find((x) => x && x.tag === e.weekTag);
+  if (!week) return nichtGemessen();
+  const schluessel = `${e.weekTag}|${e.block}`;
+  const tagIso = tagDesEinsatzes(week, e);
+
+  // LA CHAÎNE SE GROUPE UNE FOIS, ET LA RÈGLE RESTE CELLE D'`objekt.js`.
+  //
+  // Premier jet : `wurzeln.map((w) => aktuelleVersion(dokumente, w))`. Il
+  // rendait le bon résultat et coûtait un carré : `aktuelleVersion` normalise
+  // la LISTE ENTIÈRE à chaque appel, une fois par chaîne — sur un magasin de
+  // deux mille pièces, c'est plus d'un million de `normDokument` à CHAQUE
+  // rendu de la Mappe, sur un téléphone, pour trois documents affichés. La
+  // liste se groupe donc en un passage, et `aktuelleVersion` ne voit que la
+  // chaîne dont elle juge : la règle (« la plus récente qui n'est ni archivée
+  // ni refusée ») n'est pas recopiée ici, elle reçoit simplement moins.
+  const gruppen = new Map();
+  for (const d of dokumente) {
+    const n = normDokument(d);
+    if (!n || !n.id) continue;
+    const w = n.wurzel || n.id;
+    if (!gruppen.has(w)) gruppen.set(w, []);
+    gruppen.get(w).push(n);
+  }
+  const aktuelle = [...gruppen.entries()]
+    .map(([w, kette]) => aktuelleVersion(kette, w)).filter(Boolean);
+
+  const liste = [];
+  for (const dok of aktuelle) {
+    if (txt(dok.baustelle) !== schluessel) continue;
+    const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
+    const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
+    if (tage) { if (!tage.includes(e.tag)) continue; }
+    else {
+      const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
+      if (von && tagIso < von) continue;
+      if (bis && tagIso > bis) continue;
+    }
+    const gabarit = gabaritFuerDokument(dok);
+    const zonen = gabarit ? zonenVon(gabarit) : [];
+    const stand = unterschriftenStand(dok, zonen);
+    const einsaetze = einsaetzeDesDokuments(data, dok) || [];
+    const fuerMich = zonen.filter((zone) => {
+      const nein = darfZoneUnterschreiben(zone, person, dok, einsaetze);
+      return nein === null || (nein && nein.code === "kunde_ohne_name");
+    }).map((zone) => zone.id);
+    const wort = wortDerVorlage(dok.vorlage);
+    liste.push({
+      id: dok.id, wurzel: dok.wurzel || dok.id, vorlage: dok.vorlage, wort,
+      version: dok.version, zustand: dok.zustand,
+      // `zonen` = toutes les cases du bloc de signatures ; `imApp` = celles
+      // qu'un doigt peut signer ici (une case « Blockschrift » n'en est pas
+      // une). L'écran compte en `imApp`, comme DokumentAnsicht : deux comptes
+      // pour une feuille finiraient par se contredire.
+      zonen: stand.gesamt, imApp: stand.imApp,
+      unterschrieben: stand.unterschrieben, offen: stand.offenImApp,
+      fuerMich, gabarit: !!gabarit,
+    });
+  }
+  liste.sort((a, b) => {
+    const ra = WORT_RANG[a.wort] === undefined ? 3 : WORT_RANG[a.wort];
+    const rb = WORT_RANG[b.wort] === undefined ? 3 : WORT_RANG[b.wort];
+    return ra - rb || txt(a.id).localeCompare(txt(b.id));
+  });
+  return { gemessen: true, liste };
+}
+
+/**
+ * LE MATÉRIEL ATTENDU. Ce que l'Einsatz nomme sur sa cellule et ce que le
+ * magasin dit être chez cette personne : ce sont DEUX faits, et la Mappe ne
+ * les confond pas. Elle rend ce qu'on lui donne, et `{gemessen:false}` pour
+ * chaque moitié qu'on ne lui a pas donnée.
+ */
+export function materialDerSchicht(erwartet, beiMir, eigentum = null) {
+  const a = Array.isArray(erwartet) ? erwartet : null;
+  const b = Array.isArray(beiMir) ? beiMir : null;
+  if (a === null && b === null) return nichtGemessen();
+  // 01.10.2026 · S4 — CHAQUE ÉQUIPEMENT ATTENDU EST UNE LIGNE, et une ligne
+  // porte le geste « Nicht erhalten ». La liste reçue est faite de chaînes
+  // (ce que la cellule nomme) ou d'objets (quand la source sait nommer
+  // l'article du Lager) : on rend les deux sous la même forme, parce qu'un
+  // lecteur qui reçoit parfois l'une et parfois l'autre finit par lire un
+  // champ absent comme une absence de fait.
+  const posten = a === null ? null : a.map((x) => (x && typeof x === "object"
+    ? { name: txt(x.name) || txt(x.artikel), artikelId: txt(x.artikelId) || null,
+      menge: x.menge == null ? null : x.menge, einheit: txt(x.einheit) || null }
+    : { name: txt(x), artikelId: null, menge: null, einheit: null }))
+    .filter((p) => p.name);
+  return {
+    gemessen: true,
+    erwartet: a,
+    posten,
+    beiMir: b,
+    // LA PROPRIÉTÉ N'EST PAS DEVINÉE : `null` dit que le Zusatz n'a pas été
+    // lu, et `unbekannt` dit que la Disposition ne l'a pas renseignée. Ce ne
+    // sont pas la même chose, et la tâche du Material n'en tire pas la même
+    // phrase (concept §5 : « l'app ne suppose pas que Josan doit le fournir »).
+    // LE MOT EST POSÉ ICI, pas dans l'écran : `EIGENTUM_LABEL` est le
+    // dictionnaire de la maison pour cette famille, et un second jeu de mots
+    // dans le composant aurait divergé au premier libellé changé.
+    eigentum: eigentum
+      ? { ...eigentum, label: EIGENTUM_LABEL[eigentum.wert] || eigentum.wert }
+      : null,
+  };
+}
+
+/**
+ * LE FIL DE LA SCHICHT. La Mappe ne porte pas le fil : elle porte son ADRESSE.
+ * Le recopier ici ferait une seconde vérité pour une seule conversation.
+ */
+export function chatDerSchicht(e) {
+  if (!e) return nichtGemessen();
+  return { gemessen: true, weekTag: e.weekTag, block: e.block, tag: e.tag, baustelle: txt(e.baustelle) };
+}
+
+/**
+ * LA MAPPE ENTIÈRE, pour une personne et un jour.
+ *
+ * @param {object} data     `{ weeks, stammdaten }` — le plan.
+ * @param {string} name     la personne.
+ * @param {object} quellen  { jetzt, lnState, materialErwartet, materialBeiMir,
+ *                            checkliste, dokumente, person }
+ * @returns {{ tag, schichten, abschnitte: Array }}
+ *
+ * UNE SECTION PAR SCHICHT, PAS UNE SECTION POUR TOUTES. Deux chantiers dans la
+ * même journée n'ont ni les mêmes contacts, ni les mêmes consignes, ni la même
+ * propriété : les fondre donnerait une Mappe qui ne correspond à aucune des
+ * deux journées. Chaque Schicht porte donc ses neuf sections.
+ */
+/** La demande du plan pour CE Kasten. `null` quand ni la table ni la liste
+ *  simple n'ont été passées : la section dira « nicht gemessen ». */
+function erwartetVonKasten(q, e) {
+  const tabelle = q.materialJeKasten;
+  if (!tabelle || typeof tabelle !== "object") return q.materialErwartet;
+  const k = `${e.weekTag}|${e.block}`;
+  const treffer = tabelle instanceof Map ? tabelle.get(k) : tabelle[k];
+  // La table couvre TOUT le plan : une clé absente dit « ce Kasten ne prévoit
+  // rien », et c'est une mesure, pas une absence de mesure.
+  return Array.isArray(treffer) ? treffer : [];
+}
+
+export function sakraMappe(data, name, quellen = {}) {
+  const q = quellen && typeof quellen === "object" ? quellen : {};
+  const jetzt = q.jetzt instanceof Date ? q.jetzt : new Date(q.jetzt || Date.now());
+  const heute = tagVon(jetzt);
+  const sch = schichtenHeute(data, name, jetzt);
+  if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null };
+  const schichten = sch.liste.map((e) => {
+    const z = zusatzDerSchicht(data, e);
+    const [von, bis] = splitUhrzeit(e.uhrzeit);
+    return {
+      einsatz: {
+        id: e.id, weekTag: e.weekTag, block: e.block, tag: e.tag,
+        baustelle: txt(e.baustelle), kunde: txt(e.kunde), anr: txt(e.anr),
+        funktion: txt(e.funktion), zweitfunktion: txt(e.zweitfunktion),
+        uhrzeit: txt(e.uhrzeit), von: txt(von), bis: txt(bis),
+        treffpunkt: txt(e.tp), ansprechpartner: txt(e.ap),
+      },
+      kontakte: kontakteDerSchicht(e, z),
+      hinweise: hinweiseDerSchicht(z),
+      eigentum: eigentumDerSchicht(z),
+      einweisung: einweisungDerSchicht(z),
+      checkliste: checklisteDerBaustelle(q.checkliste),
+      nachweis: nachweisDerSchicht(e, q.lnState),
+      // Wortlaut 260 et 263 ④⑤ — les documents de CETTE Schicht, avec ce que
+      // CETTE personne peut y signer. Sans magasin lu, la section se tait.
+      dokumente: dokumenteDerSchicht(data, e, q.dokumente, q.person),
+      // 01.10.2026 · S4 — LE MATÉRIEL ATTENDU SE LIT PAR KASTEN, PAS PAR JOUR.
+      //
+      // `materialErwartet` était UNE liste pour toute la journée. Deux
+      // Schichten dans la même journée (un chantier le matin, un autre la
+      // nuit) auraient donc reçu la MÊME liste, et la Sakra aurait signalé un
+      // manque sur le mauvais chantier. L'hôte peut maintenant passer la
+      // demande du plan rangée par Kasten (`materialJeKasten`, clé
+      // `weekTag|block`, la graphie que `postfachMaterial` emploie déjà) ; la
+      // clé absente veut alors dire « ce Kasten ne prévoit rien », parce que
+      // la table couvre tout le plan. Sans table, l'ancien contrat ne change
+      // pas d'un caractère.
+      material: materialDerSchicht(erwartetVonKasten(q, e), q.materialBeiMir,
+        materialEigentum(z)),
+      chat: chatDerSchicht(e),
+      // 01.10.2026 · S4 (§5) — LES POINTS ENCORE OUVERTS AVANT CETTE
+      // VACATION. Ils viennent de la file unique, filtrés sur cette Schicht
+      // et sur cette personne. Sans monde mesuré (`q.welt` absent), la
+      // l'en-tête rend `{gelesen:false}` et l'écran écrit « nicht gemessen » :
+      // « aucun point » serait un inconnu montré comme un fait. Le mot est
+      // `gelesen` et non `gemessen` parce que c'est celui de la file
+      // (`fileGelesen`) : deux mots pour une idée finiraient par vouloir dire
+      // deux choses.
+      kopf: mappeKopf(q.welt, {
+        schicht: { sid: txt(e.sid), baustelle: txt(e.baustelle), tag: tagVon(dayDate(e.monday, e.tag)) },
+        person: name,
+      }),
+    };
+  });
+  return { tag: heute, gemessen: true, schichten };
+}
+
+/** Les sections d'une Schicht qui n'ont PAS été mesurées, par leur nom. La
+ *  Mappe les nomme à l'écran : un manque tu serait un défaut muet. */
+export function stummeAbschnitte(schicht) {
+  if (!schicht || typeof schicht !== "object") return MAPPE_ABSCHNITTE.filter((a) => a !== "schicht");
+  return MAPPE_ABSCHNITTE.filter((a) => a !== "schicht" && schicht[a] && schicht[a].gemessen === false);
+}
+
+/** Une personne est-elle bien celle-là ? Un seul juge dans toute la maison
+ *  (`gleicherName`, n°322) — comparer à l'octet près a déjà coûté un dossier. */
+export const istDieselbePerson = (a, b) => gleicherName(a, b);

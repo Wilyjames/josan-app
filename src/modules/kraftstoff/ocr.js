@@ -8,6 +8,9 @@
 //  (l'OCR est une aide, pas un arbitre — PLAN-V2 §2.3).
 // ============================================================
 import { ocrBetragAusText, ocrFelderAusText } from "./logic.js";
+// 30.09.2026 — le worker de pdf.js se pose par UNE règle, partagée avec
+// l'aperçu des documents (Wortlaut 258) : voir lib/pdfjsLaden.js.
+import { pdfjsLaden } from "../../lib/pdfjsLaden.js";
 
 let workerPromise = null;
 
@@ -70,9 +73,10 @@ export async function erkenneSumme(bilder) {
 const PDF_MAX_SEITEN = 8; // garde-fou : personne ne tanke 50 pages
 
 async function pdfZuBildern(dataUrl) {
-  const pdfjs = await import("pdfjs-dist");
-  const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
-  pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+  // 30.09.2026 — au serveur de développement de Vite 8, le `?url` du worker
+  // rendait `undefined`, et pdf.js 6 refusait (« Invalid `workerSrc` type ») :
+  // en local, aucun ticket PDF ne se lisait. La règle partagée le pose.
+  const pdfjs = await pdfjsLaden();
   const b64 = String(dataUrl).split(",")[1] || "";
   const roh = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
   const doc = await pdfjs.getDocument({ data: roh }).promise;

@@ -76,6 +76,22 @@ export const KATEGORIEN = [
   //  l'Abteilung qui l'a envoyée la retrouve en décochant, comme toute pièce
   //  d'un autre service. Rien ici ne touche la santé ni la paie.
   { id: "bericht",     label: "Berichte",               ic: "📥", ord: 88, rollen: ["teamleiter"] },
+  //  29.09.2026 · F4 — CE QUI SORT DE LA MAISON, ET CE QUI EN REVIENT SIGNÉ.
+  //  Une Baustellen-Checkliste, une Baustellenkontrolle, un LNW : ils vivent
+  //  dans `state:dokumente` (lib/dokument/ablage.js) et F4 exige qu'ils soient
+  //  visibles « dans le Baustellen-Postfach ET le Datencenter, jamais dans un
+  //  stockage parallèle ». Le centre les AGRÈGE chez leur source, comme les
+  //  quatorze autres : il ne recopie ni la fiche ni les octets.
+  //  DEUX PIÈCES PAR DOCUMENT, ET C'EST VOULU — le PDF tiré (`export`) et la
+  //  pièce signée revenue (`rueckgabe`). Ce sont deux papiers différents : l'un
+  //  part, l'autre revient, et les confondre rendrait le retour invisible.
+  //  `rollen` : `teamleiter` seul, comme `bericht` juste au-dessus et pour la
+  //  même raison — c'est déjà un `ALLES_ROLLEN`, la catégorie ne s'ajoute donc
+  //  à la corbeille « nur meine » de personne, et tout autre service la
+  //  retrouve en décochant. Qui la POSSÈDE (LN-Management ? Projektmanagement ?)
+  //  est une décision de conception, pas une décision d'agent.
+  //  Rien ici ne touche la santé ni la paie : la catégorie n'est pas confidentielle.
+  { id: "ausgangsdokument", label: "Ausgangsdokumente", ic: "📤", ord: 89, rollen: ["teamleiter"] },
   // 12.09.2026, décision ⑮ : les pièces archivées de la Dokumentation (livres de bord).
   { id: "dokumentation", label: "Dokumentationen",      ic: "📘", ord: 90, rollen: [] },
   { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
@@ -249,6 +265,9 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
   // 05.09.2026 · S77 — `state:dateien_archiv` : les pièces d'un chantier
   // SUPPRIMÉ, que plus aucune source ne porte (§ 14).
   archivierte = [],
+  // 29.09.2026 · F4 — `state:dokumente` : les documents qui SORTENT de la
+  // maison, avec leur PDF tiré et la pièce signée qui revient (§ 15).
+  ausgangsdokumente = [],
   dokumentationen = [] } = {}) {
   const out = [];
   const wochenTitel = (tag, bi) => {
@@ -595,6 +614,52 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       startStatus: d.stand === "endgueltig" ? "bearbeitet" : "neu",
     }));
   }
+  // ------------------------------------------------------------
+  //  (15) AUSGANGSDOKUMENTE — le PDF tiré et la pièce signée qui revient.
+  //  29.09.2026 · F4 (concept du 28.09, Wortlaut 219).
+  //
+  //  UN DOCUMENT SANS PIÈCE N'ENTRE PAS. Un brouillon jamais imprimé et jamais
+  //  envoyé n'a produit aucun papier : le montrer ici ferait croire à une pièce
+  //  qui n'existe pas, et le centre est un centre de PIÈCES. Il se travaille
+  //  dans son écran (DokumentAnsicht), par le Postfach du chantier.
+  //
+  //  DEUX PIÈCES QUAND LES DEUX EXISTENT, et jamais fondues en une : le papier
+  //  qui EST PARTI et celui qui EST REVENU signé ne sont pas le même document,
+  //  et le second est la seule preuve que quelqu'un a signé.
+  //
+  //  L'ÉTAT DE DÉPART SUIT L'ÉTAT DU DOCUMENT, il ne se décrète pas : un
+  //  document signé ou archivé est « bearbeitet » (il n'y a plus rien à en
+  //  faire), un document parti est « in_bearbeitung » (on attend le retour),
+  //  tout le reste est « neu ».
+  // ------------------------------------------------------------
+  for (const d of Array.isArray(ausgangsdokumente) ? ausgangsdokumente : []) {
+    if (!d || !d.id) continue;
+    const stand = d.zustand === "unterschrieben" || d.zustand === "archiviert" ? "bearbeitet"
+      : d.zustand === "gesendet" || d.zustand === "zurück erhalten" ? "in_bearbeitung" : "neu";
+    const bezug = [d.akte, d.vorlage, "Version " + d.version].filter(Boolean).join(" · ");
+    if (d.ausgabe && d.ausgabe.dateiId) {
+      out.push(dok({
+        id: "ausgangsdokument:" + d.id, dateiId: d.ausgabe.dateiId,
+        name: d.ausgabe.name || d.vorlage,
+        kategorie: "ausgangsdokument", bezug,
+        datum: d.ausgabe.am || d.erstelltAm || null, wer: d.ausgabe.von || d.erstelltVon || "",
+        herkunft: { view: "dokument", id: d.id },
+        startStatus: stand,
+      }));
+    }
+    if (d.rueckgabe && d.rueckgabe.dateiId) {
+      out.push(dok({
+        id: "ausgangsdokument-rueckgabe:" + d.id, dateiId: d.rueckgabe.dateiId,
+        name: d.rueckgabe.name || d.vorlage,
+        kategorie: "ausgangsdokument",
+        bezug: [bezug, d.rueckgabe.woche ? "KW " + d.rueckgabe.woche : ""].filter(Boolean).join(" · "),
+        datum: d.rueckgabe.am || null, wer: d.rueckgabe.von || "",
+        herkunft: { view: "dokument", id: d.id },
+        startStatus: stand,
+      }));
+    }
+  }
+
   for (const b of Array.isArray(berichte) ? berichte : []) {
     if (!b || !b.id) continue;
     const roh = Array.isArray(b.anlagen) ? b.anlagen : [];

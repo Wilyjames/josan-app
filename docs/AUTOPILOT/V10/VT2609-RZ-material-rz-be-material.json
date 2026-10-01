@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T08:23:01.953Z",
+  "joue_le": "2026-09-26T02:39:49.261Z",
   "rapport": "VT2609-RZ-material-rz-be-material.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-be-material",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -21,17 +21,17 @@
         },
         {
           "ok": false,
-          "phrase": "BE|material|material-mitarbeiter-entfernt · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte d : BLOCKED — la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 260 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie"
+          "phrase": "BE|material|material-mitarbeiter-entfernt · Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte d : BLOCKED — la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 257 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie"
         },
         {
           "ok": false,
-          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "Do4oxwvt",
-          "seite": "Do4oxwvt",
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,28 +43,28 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0.5,
+          "s": 0,
           "stand": {
-            "seite": "Do4oxwvt",
-            "marke": "muxthxvne6gai",
-            "servi": "Do4oxwvt",
+            "seite": "FfATYDj5",
+            "marke": "muxthx5jgh2c4",
+            "servi": "FfATYDj5",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "Do4oxwvt",
+            "build": "FfATYDj5",
             "kontrolliert": true
           },
-          "servi": "Do4oxwvt",
-          "wie": "service worker au build de la page (Do4oxwvt)"
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 4459,
+          "seit_navigation_ms": 2816,
           "geprueft": 1,
           "x": 242,
-          "y": 116,
+          "y": 75,
           "ziel": "DIV.content",
           "druck_auf": "DIV.content",
           "unveraendert": {
@@ -72,11 +72,6 @@
             "fokus": true,
             "fenster": true
           }
-        },
-        "warteschlange": {
-          "geleert": true,
-          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
-          "apres": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
         },
         "bloc-be": {
           "profil": "material",
@@ -91,7 +86,7 @@
         "ladewache_geschlossen_2": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 3131,
+          "seit_navigation_ms": 2766,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -106,7 +101,7 @@
         "ladewache_geschlossen_3": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2801,
+          "seit_navigation_ms": 1803,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -121,7 +116,7 @@
         "ladewache_geschlossen_4": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2864,
+          "seit_navigation_ms": 2768,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -136,7 +131,7 @@
         "ladewache_geschlossen_5": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2916,
+          "seit_navigation_ms": 3221,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -151,7 +146,7 @@
         "ladewache_geschlossen_6": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 1714,
+          "seit_navigation_ms": 2094,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -166,7 +161,7 @@
         "ladewache_geschlossen_7": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 4922,
+          "seit_navigation_ms": 2928,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -181,7 +176,7 @@
         "ladewache_geschlossen_8": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2623,
+          "seit_navigation_ms": 2707,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -196,7 +191,7 @@
         "ladewache_geschlossen_9": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2651,
+          "seit_navigation_ms": 4671,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -211,7 +206,7 @@
         "ladewache_geschlossen_10": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 2756,
+          "seit_navigation_ms": 1255,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -226,7 +221,7 @@
         "ladewache_geschlossen_11": {
           "geschlossen": true,
           "wo": "navi",
-          "seit_navigation_ms": 1704,
+          "seit_navigation_ms": 1697,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -244,7 +239,7 @@
             "carnet": {
               "empfaenger": "M14 Stefan Huber",
               "baustelle": "VT2609-B06 Nürnberg",
-              "notiz": "BE-MAT4-AUSTRITT 2026-10-07 · 0ba02f46"
+              "notiz": "BE-MAT4-AUSTRITT 2026-10-07 · 0a73aa92"
             },
             "position": {
               "titel": "📦 BE-MAT4 Verlustprobe 2026-10-07",
@@ -282,7 +277,7 @@
               "menge": "1",
               "baustelle": "VT2609-B06 Nürnberg",
               "empfaenger": "M14 Stefan Huber",
-              "doku": "einsatzbereit · BE-MAT4-AUSTRITT 2026-10-07 · 0ba02f46 erfasst von p-rolle-material@josan-test.invalid",
+              "doku": "einsatzbereit · BE-MAT4-AUSTRITT 2026-10-07 · 0a73aa92 erfasst von p-rolle-material@josan-test.invalid",
               "chips": [],
               "knoepfe": [
                 {
@@ -311,16 +306,17 @@
               "vorher": 0,
               "nachher": 0
             },
-            "gewartet_s": 260
+            "gewartet_s": 257
           },
-          "grund": "la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 260 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie",
+          "grund": "la position « BE-MAT4 Verlustprobe 2026-10-07 · VT2609-B06 Nürnberg » est toujours dehors, mais sans le badge rouge « 🚪 Empfänger entfernt » 257 s apres : le retrait de « M14 Stefan Huber » (master-mitarbeiter-crud, rang 1) n a peut-etre pas eu lieu — son verdict le dit. S il a eu lieu, c est la cascade `materialRepository.mitarbeiterEntfernt` (verwaltung/repository.js l.1066-1072) qui n a pas marque la sortie",
           "be": [
             "material-mitarbeiter-entfernt"
           ]
         }
       },
       "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
       ],
       "ladungen": 12
     }
@@ -334,7 +330,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 0,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -356,7 +352,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T09:16:30.000Z",
+    "echeance": "2026-09-26T03:38:26.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

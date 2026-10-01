@@ -63,6 +63,11 @@ import {
   TODO_PRIO, TODO_QUELLE, TODO_STATUS, ZIEL_STATUS,
   abteilungsKacheln, prioInfo, quelleInfo, statusInfo, zielStatusInfo,
 } from "../logic.js";
+// 29.09.2026 · D4 — le Morgen-Digest est devenu une VUE de la file unique :
+// ses lignes viennent des regles de `lib/entscheidungen.js`, et les quatre
+// que la file ne porte pas vivent dans une table nommee.
+import { DIGEST_AUSSERHALB } from "../sichten.js";
+import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
 
@@ -93,17 +98,19 @@ const TOUTES_TUILES = abteilungsKacheln({
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
 
-/** Les libelles du Morgen-Digest, lus a la source : le banc suit le code. */
+/** LES LIBELLES QUE LE MORGEN-DIGEST PEUT MONTRER — le banc suit le code.
+ *
+ *  29.09.2026 · D4 : ils ne sont plus un tableau ecrit au corps du composant,
+ *  qu'on lisait en texte source. Le digest est une VUE de la file unique : il
+ *  peut donc montrer la phrase de N'IMPORTE LAQUELLE des quinze regles, plus
+ *  les quatre lignes que la file ne porte pas. On lit les VALEURS des deux
+ *  tables — c'est plus large qu'avant (dix-neuf phrases au lieu de huit) et
+ *  plus sur : une valeur ne peut pas etre un commentaire. */
 function digestEtiketten() {
-  const i = GF_SOURCE.indexOf("const digestPunkte = [");
-  const j = GF_SOURCE.indexOf("].filter(", i);
-  if (i < 0 || j < 0) throw new Error("tableau `digestPunkte` introuvable dans GfCockpit.jsx");
-  const bloc = GF_SOURCE.slice(i, j);
-  const out = [];
-  const re = /text:\s*"([^"]+)"/g;
-  let m;
-  while ((m = re.exec(bloc))) out.push(m[1]);
-  return out;
+  return [
+    ...ENTSCHEIDUNG_REGELN.map((r) => r.text),
+    ...DIGEST_AUSSERHALB.map((z) => z.text),
+  ];
 }
 
 describe("n°336 · UNIT — le domaine ENTIER des libelles de koordination", () => {
@@ -157,11 +164,30 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
 
   it("⑥ chaque ligne du Morgen-Digest est traduite dans les cinq langues", () => {
     const etiketten = digestEtiketten();
-    expect(etiketten).toHaveLength(8);
-    // les cinq lignes que l'ecran du 22.08 a rendues en allemand
-    for (const attendu of ["Schicht(en) nicht bestätigt", "Tankbeleg(e) fehlen",
-      "Baustelle(n) ohne LN", "Baustelle(n) im Minus",
-      "Material überfällig (Rückgabe einfordern)"]) {
+    // 30.09.2026 · E4 (update 16) : la vingtième ligne, « Stunden vom
+    // Lohn-Manager abgerechnet — noch nicht angesehen ».
+    //
+    // 01.10.2026 — CE NOMBRE ÉTAIT ROUGE SUR LA TÊTE AVANT S1 (vingt-cinq
+    // lignes pour vingt attendues), parce que la fusion de L3 avait ajouté cinq
+    // règles à la file sans que ce compte le sache. Un nombre écrit en dur ici
+    // DOUBLAIT celui de `d1-die-eine-warteschlange-des-entscheidungen`, qui est
+    // le seul juge du compte des règles : il les compte exactement (vingt-deux)
+    // ET nomme chaque code neuf. Deux comptes du même fait, c'est le tort que
+    // D4 ferme partout ailleurs.
+    //
+    // Ce que ce cas garde, et qui ne faiblit pas : que le digest ne PERDE pas
+    // de lignes (le cliquet ci-dessous), et que CHACUNE soit traduite dans les
+    // cinq langues — la boucle qui suit, qui est sa vraie dent.
+    expect(etiketten.length, "le digest ne montre plus toutes les règles de la file")
+      .toBe(ENTSCHEIDUNG_REGELN.length + DIGEST_AUSSERHALB.length);
+    expect(etiketten.length, "le digest a PERDU des lignes").toBeGreaterThanOrEqual(26);
+    // Les cinq lignes que l'ecran du 22.08 a rendues en allemand. Trois
+    // d'entre elles sont devenues des FAITS de la file unique (D4) : leur
+    // phrase a perdu son compte entre parentheses, parce que le nombre voyage
+    // desormais a cote de la cle au lieu d'y entrer (S74, 05.09) — ce qui les
+    // rend traduisibles PARTOUT, et pas seulement la ou `tt` sait couper.
+    for (const attendu of ["Schicht nicht bestätigt", "Tankbeleg fehlt", "LN fehlt",
+      "Baustelle(n) im Minus", "Material überfällig (Rückgabe einfordern)"]) {
       expect(etiketten, attendu).toContain(attendu);
     }
     for (const e of etiketten) expect(traduit(e), e).toHaveLength(5);

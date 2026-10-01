@@ -21,6 +21,13 @@ import { frage } from "../../../lib/frage.js";
 // §4.3 — le score de plausibilité, le traitement groupé et la prévision.
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT, gruppierbar, kraftstoffPrognose } from "../plausibilitaet.js";
 import DateiLink from "./DateiLink.jsx";
+// WORTLAUT 269 — « Ce contrôle doit être fait avant de se mettre à
+// überweisen de l'argent aux gens à tort et à travers. » La carte où le
+// montant se libère est l'endroit où la Chefin veut que l'on regarde.
+import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
+  pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
+import { bettFuerBaustelle } from "../../unterkunft/logic.js";
+import { gleicherName } from "../../../lib/format.js";
 
 function fahrzeugLabel(a, fahrzeuge) {
   const f = (fahrzeuge || []).find((x) => x.id === a.fahrzeugId);
@@ -49,7 +56,8 @@ function tuevHinweis(a, fahrzeuge) {
 }
 
 function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = [], entfaellt = null,
-  wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true }) {
+  wiederOeffnen = null, korrigieren = null, darfRevidieren = false, darfEntscheiden = true,
+  pruefung = null }) {
   const st = statusInfo(a.status);
   const offen = a.status === "eingereicht";
   // 04.09.2026 — LA CARTE TRANCHÉE N'AVAIT PLUS UN SEUL BOUTON (Wilfrid,
@@ -78,6 +86,11 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
   // Wortlaut 19.07 : le Kraftstoff-Manager peut LIMITER le carburant à certaines
   // Baustellen de la demande (multi-Baustelle). Défaut = toutes.
   const [nurFuer, setNurFuer] = useState(() => new Set((a.baustellen || []).map((b) => b.schichtId)));
+  // WORTLAUT 269 — la réponse au contrôle Tankgeld ou Unterkunft. Vide tant
+  // que personne n'a regardé ; la Freigabe attend qu'on ait regardé.
+  const [ukErgebnis, setUkErgebnis] = useState("");
+  const ukFehlt = pruefungFehlt(pruefung, ukErgebnis);
+  const ukMussPruefen = !!(pruefung && pruefung.aktiv && pruefungFehlt(pruefung, "") != null);
 
   // ============================================================
   //  04.09.2026 · §F — CE QUE LA QUESTION DOIT NOMMER.
@@ -100,6 +113,10 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Freigegebenen Betrag angeben"), "warn"); return; }
     if (!clean(notiz)) { toast && toast(tt("Bearbeitungs-Notiz ist Pflicht"), "warn"); return; }
+    if (ukFehlt) { toast && toast(tt(ukFehlt), "warn"); return; }
+    // La trace du contrôle voyage DANS la Notiz : elle entre au Verlauf avec
+    // le nom de celui qui libère, par la porte qui existe déjà.
+    const notizMitPruefung = ukMussPruefen ? pruefungNotiz(ukErgebnis, notiz) : notiz;
     // §F — la question vient APRÈS les gardes (on ne demande pas de confirmer
     // un acte qui n'aurait pas lieu) et AVANT le magasin. La Notiz est déjà
     // Pflicht à l'écran : on la RAPPELLE, on ne la redemande pas.
@@ -112,6 +129,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
         a.betragVorschlag != null && Math.abs(b - a.betragVorschlag) >= 0.005
           ? `${tt("Vorschlag")}: ${euro(a.betragVorschlag)} → ${tt("Freigegeben")}: ${euro(b)}` : "",
         `${tt("Notiz")}: „${clean(notiz)}“`,
+        ukMussPruefen ? `${tt("Unterkunft-Prüfung")}: ${tt(pruefungLabel(ukErgebnis))}` : "",
         tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden."),
       ].filter(Boolean).join("\n"),
       gefahr: true,
@@ -119,7 +137,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     })) return;
     setBusy(true);
     try {
-      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz,
+      const r = await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null });
       toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
         + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
@@ -254,6 +272,64 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             : tt("Vor der Entscheidung öffnen")}</span>}
       </div>
 
+      {/* WORTLAUT 269 — TANKGELD ODER UNTERKUNFT. Le bloc ne s'ouvre que
+          si les exemples de la Chefin sont atteints (plusieurs jours, un
+          montant qui doit attirer l'attention), le repos en jeu, ou un lit
+          déjà là. Il ne refuse rien : il dit ce que coûte la route tous les
+          jours, ce qu'il resterait avec une Unterkunft, et jusqu'où elle
+          vaut la peine. */}
+      {/* Concept du 30.09, §7 : « Chaque demande affiche les montants déjà
+          autorisés et versés pour la mission. » La période est celle de la
+          décision Unterkunft, sinon la semaine ; le budget n'existe que si
+          une Unterkunft l'a dit. */}
+      {offen && pruefung && pruefung.mission
+        && (pruefung.mission.freigegebenEuro > 0 || pruefung.mission.budgetEuro != null) && (
+        <div className="kf-item-z" data-anker="kraftstoff.anfrage.mission">
+          <span>{pruefung.mission.zeitraum.quelle === "unterkunft"
+            ? `${tt("Einsatz mit Unterkunft")} ${pruefung.mission.zeitraum.von} → ${pruefung.mission.zeitraum.bis}`
+            : tt("Diese Woche, gleiche Baustelle")}</span>
+          <span>{`${tt("bereits freigegeben")}: ${euro(pruefung.mission.freigegebenEuro)}`}</span>
+          <span>{`${tt("ausgezahlt")}: ${euro(pruefung.mission.ausgezahltEuro)}`}</span>
+          {pruefung.mission.budgetEuro != null &&
+            <span className={"kf-chip " + (pruefung.mission.ueberBudget ? "rot" : "gruen")}>
+              {`${tt("Tank-Budget")}: ${euro(pruefung.mission.budgetEuro)}`}</span>}
+        </div>
+      )}
+      {offen && pruefung && pruefung.aktiv && (
+        <div className={"kf-uk-pruef " + (pruefung.stufe === "hoch" ? "hoch" : "hinweis")}
+          data-anker="kraftstoff.anfrage.unterkunft-pruefung" role="note">
+          <div className="kf-uk-pruef-t">
+            🏠 <b>{tt("Tankgeld oder Unterkunft prüfen")}</b>
+            <span className={"kf-chip " + (pruefung.stufe === "hoch" ? "rot" : "orange")}>
+              {tt(pruefung.stufe === "hoch" ? "dringend" : "Hinweis")}</span>
+          </div>
+          <ul className="kf-uk-pruef-l">
+            {pruefung.gruende.map((g) => <li key={g}>{g}</li>)}
+          </ul>
+          {pruefung.vergleich && pruefung.vergleich.bekannt &&
+            <div className="hint">{pruefung.vergleich.formel}</div>}
+          {/* 01.10.2026 — LE LIT D'UN AUTRE CHANTIER, NOMMÉ SANS REPROCHE.
+              Avant, cette carte écrivait « Unterkunft vorhanden (X), trotzdem
+              Tank für n Tage » à un homme qui n'a PAS de lit ici : un
+              reproche faux, devant celui qui libère l'argent. Le fait reste
+              utile — la route part de ce logement, et on ne va pas en
+              chercher un second sans le savoir — mais il n'accuse plus. */}
+          {pruefung.andereBaustelle &&
+            <div className="hint" data-anker="kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle">
+              {`${tt("Unterkunft vorhanden, aber für eine andere Baustelle")}: ${pruefung.andereBaustelle.name}`
+                + `${pruefung.andereBaustelle.baustelle ? ` (${pruefung.andereBaustelle.baustelle})` : ""}`
+                + ` — ${tt("die Fahrt beginnt dort, nicht zu Hause; das ist kein Vorwurf")}`}
+            </div>}
+          {pruefung.geprueft &&
+            <div className="hint" data-anker="kraftstoff.anfrage.unterkunft-pruefung.geprueft">
+              {`${tt("Unterkunft-Entscheidung")}: ${tt(pruefung.geprueft.wahl === "fahrt" ? "Fahrt" : "Unterkunft")}`}
+              {pruefung.geprueft.von ? ` · ${tt("entschieden von")} ${pruefung.geprueft.von}` : ""}
+              {pruefung.geprueft.am ? ` ${tt("am")} ${pruefung.geprueft.am}` : ""}
+            </div>}
+          <div className="hint">{tt("Nicht nur die Chefin: diese Prüfung macht, wer freigibt. Vergleich im Modul Unterkunft → Entscheidung.")}</div>
+        </div>
+      )}
+
       {/* ---- Les DEUX montants, toujours côte à côte (§2.3) ---- */}
       <div className="kf-lt-betraege">
         <div className="kf-lt-b">
@@ -377,8 +453,23 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             <textarea className="inp ta" rows={2} value={notiz}
               placeholder={tt("z. B. Materialfahrt bestätigt, Betrag auf Standardroute angepasst …")}
               onChange={(e) => setNotiz(e.target.value)} />
+            {/* WORTLAUT 269 — le contrôle AVANT l'Überweisung. Quatre réponses,
+                aucune n'impose le logement : il faut avoir regardé. */}
+            {ukMussPruefen && (
+              <fieldset className="kf-uk-wahl" data-anker="kraftstoff.anfrage.unterkunft-pruefung.wahl">
+                <legend className="lbl">{tt("Unterkunft-Prüfung (Pflicht vor dem Senden)")}</legend>
+                {PRUEFUNG_ERGEBNISSE.map((o) => (
+                  <label key={o.key} className="chk" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                    <input type="radio" name={"uk-pruef-" + a.id} value={o.key}
+                      checked={ukErgebnis === o.key} onChange={() => setUkErgebnis(o.key)} />
+                    {tt(o.label)}
+                  </label>
+                ))}
+              </fieldset>
+            )}
             <div className="kf-lt-akt">
-              <button className="bst-ok" disabled={busy} onClick={tuAnnehmen}>
+              <button className="bst-ok" disabled={busy || !!ukFehlt} title={ukFehlt ? tt(ukFehlt) : ""}
+                onClick={tuAnnehmen}>
                 ✓ {tt("Annehmen & senden")} {(() => { const b = parseFloat(String(betrag).replace(",", ".")); return b >= 0 ? "· " + euro(b) : ""; })()}
               </button>
               <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
@@ -401,7 +492,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
 }
 
 export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], drole = null,
-  schreibRechte = null }) {
+  schreibRechte = null, unterkunftKontext = null }) {
   // 04.09.2026 — le droit se lit dans la matrice, jamais dans une liste
   // recopiée à l'écran : c'est le domaine `kraftstoff` qui décide des
   // Anfragen, donc c'est lui qui décide de les rouvrir. Le magasin refuse de
@@ -423,6 +514,34 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
   const entfallen = gegenstandslosIndex({ anfragen: sortiert, weeks });
+  // WORTLAUT 269 — la Prüfung de chaque demande ENCORE À DÉCIDER. Ce qui est
+  // tranché ne se rejuge pas ici : l'argent est déjà parti ou refusé.
+  const uk = unterkunftKontext || {};
+  const pruefungVon = (a) => {
+    if (!a || a.status !== "eingereicht") return null;
+    const tag = tankTagIso(a, weeks);
+    const bsRoh = tankBaustelle(a);
+    const bs = bsRoh.toLowerCase();
+    // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE, et cet écran la tenait
+    // déjà dans la main sans la passer. `maUnterkunftAm` nu rendait le lit
+    // d'un AUTRE chantier, et la carte écrivait alors « Unterkunft vorhanden
+    // (X), trotzdem Tank für n Tage » à un homme qui n'a PAS de lit ici : un
+    // reproche faux, sur une décision d'argent, devant celui qui libère. Elle
+    // éteignait aussi son signal de repos alors qu'il roule bien chaque jour.
+    const bett = tag && Array.isArray(uk.unterkuenfte)
+      ? bettFuerBaustelle(uk.unterkuenfte, a.maId || a.name, tag, bsRoh)
+      : { hier: null, andere: null };
+    const ent = (uk.entscheidungen || []).find((e) => e && !e.zurueckgenommen
+      && clean(e.baustelle).toLowerCase() === bs
+      && (clean(e.mitarbeiterId) && clean(a.maId) ? clean(e.mitarbeiterId) === clean(a.maId)
+        : gleicherName(e.mitarbeiterName, a.name))
+      && clean(e.von).slice(0, 10) <= tag
+      && (!clean(e.bis) || tag <= clean(e.bis).slice(0, 10))) || null;
+    return tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
+      unterkunftVorhanden: bett.hier, unterkunftAndereBaustelle: bett.andere,
+      entscheidung: ent, regeln: uk.regeln || null });
+  };
+  const ukHinweise = offeneListe.filter((a) => { const p = pruefungVon(a); return p && p.aktiv; }).length;
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.
   const gruppen = gruppierbar(offeneListe);
   // §4.3 — LA PRÉVISION du mois : coût probable, dépassement, véhicules et
@@ -439,7 +558,10 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
       <div className="sec-h"><span className="sec-n">⛽</span>
         <span className="sec-t">{tt("ANFRAGEN — FREIGABE")} ({offen} {tt("offen")})</span>
         {entfallen.size > 0 &&
-          <span className="kf-chip rot">🚫 {entfallen.size} {tt("ohne Schicht")}</span>}</div>
+          <span className="kf-chip rot">🚫 {entfallen.size} {tt("ohne Schicht")}</span>}
+        {ukHinweise > 0 &&
+          <span className="kf-chip orange" data-anker="kraftstoff.anfragen.unterkunft-hinweise">
+            🏠 {ukHinweise} {tt("Unterkunft prüfen")}</span>}</div>
       {entfallen.size > 0 &&
         <div className="sec-b">
           <div className="warn-gross" role="alert">
@@ -500,7 +622,8 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               entfaellt={entfallen.get(a.id) || null}
               annehmen={lt.annehmen} ablehnen={lt.ablehnen} toast={toast}
               wiederOeffnen={lt.anfrageWiederOeffnen} korrigieren={lt.freigabeKorrigieren}
-              darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden} />
+              darfRevidieren={darfRevidieren} darfEntscheiden={darfEntscheiden}
+              pruefung={pruefungVon(a)} />
           ))}
         </div>
         <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>

@@ -256,18 +256,28 @@ describe("S35 · KONF2 ② — les deux replis d'avant sont intacts", () => {
 //     donnaient deux clefs identiques.
 // ============================================================
 describe("S35 · KONF2 ② — deux hommes du même nom ne partagent plus une clef", () => {
+  // 30.09.2026 · W4/W5 — LE BLOC « ⛔ Gesperrt » A DÉMÉNAGÉ DANS
+  // `AssistentPanel.jsx`, et le déménagement avait repris la clef par le NOM
+  // SEUL — exactement la faute que ce garde-fou nomme. Il l'a rattrapée. Le
+  // banc suit donc la règle là où elle vit, et il garde les deux moitiés :
+  // la clef porte le rang, et le motif garde son formateur de date.
+  const panneau = () => fs.readFileSync(
+    path.resolve(process.cwd(), "src/modules/einsatzsteuerung/components/AssistentPanel.jsx"), "utf8");
+
   it("le rang porte la clef, le nom seul ne suffit plus", () => {
-    const s = src();
+    const s = panneau();
     expect(s, "l'ancienne clef — identique pour deux homonymes bloqués")
-      .not.toContain("{zeigen.map((p)=>(<div key={p.name}");
-    expect(s, "le rang de `zeigen` est stable (tri déterministe, n°325)")
-      .toContain("{zeigen.map((p,pi)=>(<div key={`${pi}|${p.name}`}");
+      .not.toContain("key={`s_${p.name}`}");
+    expect(s, "le rang de la liste est stable (tri déterministe, n°325)")
+      .toContain("key={`s_${pi}|${p.name}`}");
   });
 
   it("le motif reste celui de la porte, avec son formateur de date", () => {
-    // Garde-fou de la ligne [6] : si un jour cet écran perdait `dateLabel`,
+    // Garde-fou de la ligne [6] : si un jour cet écran perdait son formateur,
     // l'identité avec la cellule du plan se romprait en silence.
-    const s = src();
-    expect(s).toContain("{sperrText(p.gruende,tt,dateLabel)||tt(\"gesperrt\")}");
+    const s = panneau();
+    expect(s).toContain("sperrText(p.gruende, tt, datumFormat)");
+    expect(s, "et l'absence de formateur ne se déguise pas en refus muet")
+      .toContain('tt("Grund wurde nicht genannt")');
   });
 });

@@ -12,7 +12,9 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { euro } from "../../../lib/format.js";
-import { monthKey, monthLabel, berlinZeit } from "../../../lib/dates.js";
+// 30.09.2026 : un jour se lit « 28.09.2026 », comme ailleurs dans le Lohn
+// (KonditionenGueltigAb) — jamais « 2026-09-28 », la clé brute du magasin.
+import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import { lohnDateiname } from "../../../lib/export/brand.js";
 import { berechneLohnMonat } from "../logic.js";
 // n°392 : qui peut LIRE les taux se lit à la source, jamais recopié ici.
@@ -28,6 +30,12 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // lecture qui tient quand la matrice ignore encore le domaine (rechte.js).
 import { darfLohn } from "../rechte.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
+// 29.09.2026 — WORTLAUT 227 (update 17 bis). LA SECONDE OPTION, DANS LE MÊME
+// ONGLET. « une autre option doit pouvoir lui être proposée […] un panel
+// visuel » : le calendrier du mois vient À CÔTÉ de « Büro-Tag erfassen », il
+// ne le remplace pas. Les deux écrivent le même `state:buero` par la même
+// porte, et la validation du mois ne change pas d'un octet.
+import BueroKalender from "./BueroKalender.jsx";
 import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK } from "../buero.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js";
@@ -48,9 +56,13 @@ import { logEreignis } from "../../../lib/verlauf.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
-export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole }) {
+export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, drole, befund = null }) {
   const [monat, setMonat] = useState(monthKey(new Date()));
   const [form, setForm] = useState({ maId: "", datum: "", von: "", bis: "", stunden: "", notiz: "" });
+  // Wortlaut 227 : les DEUX options de saisie, dans le même onglet. « tag »
+  // est celle d'hier et reste le défaut — personne ne perd son geste en
+  // ouvrant l'écran ; « kalender » est la seconde, celle du panneau visuel.
+  const [erfassungsArt, setErfassungsArt] = useState("tag");
   // Bloc 15 : les Konditionen d'un MA de bureau (fixe, Soll Tag/Woche/Monat).
   const [kForm, setKForm] = useState({ maId: "", modus: "stunden", fixgehalt: "", stundenTag: "", stundenWoche: "", stundenMonat: "", notiz: "" });
   // R05/A3 (03.09.2026) : le chemin du retour — un motif, jamais un silence.
@@ -324,8 +336,8 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
 
   // Baustelle : le calcul EXISTANT du Lohn-Monat — pas un deuxième moteur.
   const baustelle = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap }),
-    [einsaetze, sd, konfig, ist, monat, statusMap]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund }),
+    [einsaetze, sd, konfig, ist, monat, statusMap, befund]
   );
   // Bloc 15 : le Büro FOI — heures VALIDÉES (et salaire fixe si réglé).
   const buero = useMemo(() => bueroLohnMonat(liste, sd, monat, bkonfig), [liste, sd, monat, bkonfig]);
@@ -509,8 +521,41 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   {tt("Zuletzt gesetzt")}: {bkonfig[kForm.maId].von} · {berlinZeit(bkonfig[kForm.maId].ts)}</div>}
             </div>}
 
-          {/* ---------- Saisie (Lohnmanager) — jour après jour (n°71) ---------- */}
+          {/* ---------- Wortlaut 227 : DEUX OPTIONS, UN SEUL MAGASIN ----------
+              Le choix ne cache RIEN : la saisie jour par jour reste le défaut
+              et garde sa carte entière. La seconde option est le panneau
+              visuel du mois. Les deux écrivent par `bueroRepository`, avec
+              les mêmes droits, le même verrou et la même validation. */}
           {darfBuchen && !geschlossen &&
+            <div className="seg no-print" style={{ marginTop: 10 }} role="tablist"
+              data-anker="buero-erfassungsart"
+              aria-label={tt("Art der Erfassung")}>
+              <button role="tab" aria-selected={erfassungsArt === "tag"}
+                className={erfassungsArt === "tag" ? "on" : ""}
+                data-anker="buero-erfassung-tag"
+                onClick={() => setErfassungsArt("tag")}>🕐 {tt("Tag für Tag")}</button>
+              <button role="tab" aria-selected={erfassungsArt === "kalender"}
+                className={erfassungsArt === "kalender" ? "on" : ""}
+                data-anker="buero-erfassung-kalender"
+                data-testid="buero-erfassung-kalender"
+                onClick={() => setErfassungsArt("kalender")}>🗓 {tt("Monatskalender")}</button>
+            </div>}
+
+          {/* ---------- Le calendrier du mois (update 17 bis) ---------- */}
+          {darfBuchen && !geschlossen && erfassungsArt === "kalender" &&
+            <div className="uk-karte no-print" data-anker="buero-kalender-karte" style={{ marginTop: 10 }}>
+              {/* `null` ≠ `[]` : tant que la lecture n'a pas rendu, le
+                  calendrier ne doit pas croire que le mois est vierge — il
+                  reposerait une journée par-dessus celle qui existe. Le
+                  tableau d'en dessous, lui, rend légitimement une liste vide
+                  pendant ce temps : il MONTRE, il n'écrit pas. */}
+              <BueroKalender monat={monat} sd={sd} bkonfig={bkonfig}
+                liste={q.data ? liste : null}
+                geschlossen={geschlossen} darfBuchen={darfBuchen} wer={wer} toast={toast} />
+            </div>}
+
+          {/* ---------- Saisie (Lohnmanager) — jour après jour (n°71) ---------- */}
+          {darfBuchen && !geschlossen && erfassungsArt === "tag" &&
             <div className="uk-karte no-print" style={{ marginTop: 10 }}>
               <div className="uk-kopf"><b className="uk-name">🕐 {tt("Büro-Tag erfassen")}</b></div>
               <div className="fgrid" style={{ marginTop: 8 }}>
@@ -559,7 +604,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                         deviennent de l'argent : un identifiant présenté comme
                         un nom, c'est une paie qu'on approuve sans savoir à qui
                         elle va. Le repli le DIT maintenant. */}
-                    <td className="tnum" data-lbl={tt("Datum")}>{e.datum}</td><td className="b" data-lbl={tt("Mitarbeiter")}>{m ? m.name
+                    <td className="tnum" data-lbl={tt("Datum")}>{berlinDatum(e.datum)}</td><td className="b" data-lbl={tt("Mitarbeiter")}>{m ? m.name
                       : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Std.")}>{fh(e.stunden)}</td><td data-lbl={tt("Notiz")}>{e.notiz || "—"}</td>
@@ -622,7 +667,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       <button className="edp-del" onClick={async () => {
                         const a = await frage({ gefahr: true,
                           titel: tt("Büro-Stunden in den Papierkorb legen?"),
-                          text: `${e.datum} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
+                          text: `${berlinDatum(e.datum)} · ${fh(e.stunden)} h${m ? " · " + m.name : ""}`,
                           details: tt("Der Eintrag bleibt im Papierkorb und kann wiederhergestellt werden. Für den Lohn zählt er ab sofort nicht mehr."),
                           okLabel: tt("In den Papierkorb"),
                           eingabe: { label: tt("Grund (Pflicht)"), pflicht: true } });
@@ -701,7 +746,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               {korb.map((e) => {
                 const m = (sd.mitarbeiter || []).find((x) => x.id === e.maId);
                 return (<div key={e.id} className="rowbtns" style={{ marginTop: 4, alignItems: "center", gap: 8 }}>
-                  <span className="fns"><b>{e.datum}</b>
+                  <span className="fns"><b>{berlinDatum(e.datum)}</b>
                     {` · ${fh(e.stunden)} h · ${m ? m.name : e.maId}`}
                     {e.loeschGrund ? ` — „${e.loeschGrund}“` : ""}
                     {e.geloeschtVon ? ` · ${e.geloeschtVon}` : ""}

@@ -317,6 +317,14 @@ export function postfachMaterial(week, bi, { inventar = [], bewegungen = [], rue
         d: tag, dd: dayDate(week.monday, tag),
         // JOSAN-P1-027 : l'unite accompagne la Menge partout — ici aussi.
         name: m.name || "", menge: m.menge || "", einheit: clean(m.einheit) || "",
+        // 29.09.2026 · UPDATE 3 — LE POINTEUR VERS L'ARTICLE VOYAGE AVEC LA
+        // LIGNE. Le volet reconstruit la position champ par champ, et
+        // `artikelId` n'y était pas nommé : il disparaissait. Or c'est le SEUL
+        // fait dur qui dise qu'une position est du matériel DE LA MAISON — la
+        // Checkliste s'en sert pour ranger l'objet en section A ou B (« FA
+        // fourni par une autre société et Sh2 fourni par JOSAN »). Sans lui,
+        // le rangement retombait sur le nom, donc sur une graphie.
+        artikelId: clean(m.artikelId) || "",
         dayStatus, ohneAusgang,
         status: ohneAusgang ? dayStatus : (m.status || (auto ? auto.status : "")),
         standort: m.standort || (auto ? auto.standort : ""),

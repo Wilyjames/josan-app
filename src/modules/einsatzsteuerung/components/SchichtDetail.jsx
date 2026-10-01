@@ -33,6 +33,18 @@
 //  ET LA REGLE QUI A SA PORTE A ELLE. L'etat d'Einweisung ne se pose que
 //  par un geste : `einweisungSetzen` exige une personne et une heure et
 //  refuse `quelle: "import"`. Une note ne coche rien (F2).
+//
+//  ------------------------------------------------------------------
+//  P1 · 29.09.2026 (clauses 228 et 232) — LES ANCRES DE CET ECRAN.
+//
+//  Chaque zone et chaque geste porte un `data-anker` STABLE, de la forme
+//  `schicht-detail.<zone>[.<geste>]`. Une recette du registre des 191
+//  pages (clause 232) les vise par leur nom : ni par une position, ni par
+//  un texte traduit — l'ecran parle cinq langues, un selecteur qui lit le
+//  mot allemand ne tiendrait pas une seconde en turc. Les dix zones sont
+//  `kopf`, `phasec`, `badges`, `fehler`, `kontakte`, `hinweise`,
+//  `eigentum`, `einweisung`, `arbeit`, `bemerkungen` ; le rapport de
+//  cette mission les liste avec la recette qui les joue.
 // ============================================================
 import { useState } from "react";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
@@ -44,8 +56,20 @@ import { useState } from "react";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
+// PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
+// l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// PHASE S · 29.09.2026 (clause 231) — LA MOITIE DOCUMENTAIRE DU PANNEAU.
+// « Le Schicht-Detail est la source de tous les documents » : le Kunde et son
+// gabarit, les numeros du donneur d'ordre, la commande de materiel de la
+// Baustelle, la Sakra du jour et la lettre de chacun vivent desormais ICI, et
+// l'apercu montre la ligne que le moteur ecrira. Le panneau est un fichier a
+// part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
+// les deux illisibles.
+import NachweisPanel from "./NachweisPanel.jsx";
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
+  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
   kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
@@ -58,22 +82,9 @@ const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samsta
 
 // Les libelles allemands des jetons. Ils passent par tt() a l'usage ; cette
 // table ne fait que traduire une valeur stockee en une phrase montrable.
-const KONTAKT_LABEL = {
-  ansprechpartner: "Ansprechpartner", einweisung_sas: "Einweisung SAS",
-  einweisung_flapo: "Einweisung Flapo", einweisung_sonstige: "Einweisung sonstige",
-};
-const KATEGORIE_LABEL = {
-  sicherheit: "Sicherheit", dokumente: "Dokumente", material: "Material",
-  organisation: "Organisation", sonstiges: "Sonstiges",
-};
-const EIGENTUM_LABEL = { josan: "Josan", fremd: "Fremdfirma", unbekannt: "unbekannt" };
-const EIGENTUM_FELD_LABEL = {
-  massnahme: "Maßnahme", personal: "Personal", material: "Material", leistung: "Leistung",
-};
-const EINWEISUNG_LABEL = {
-  zu_tun: "zu tun", geplant: "geplant", erfolgt: "erfolgt",
-  unterschrift_ausstehend: "Unterschrift ausstehend", nachweis_erhalten: "Nachweis erhalten",
-};
+// 30.09.2026 - D5 : EIGENTUM_FELD_LABEL et EINWEISUNG_LABEL ont demenage
+// dans zusatz.js, le vocabulaire du module, parce que la recherche globale les
+// lit aussi. Memes mots, memes cles de langue - seul le domicile change.
 const GELTUNG_LABEL = { schicht: "Nur diese Schicht", baustelle: "Ganze Baustelle" };
 const BADGE_LABEL = {
   kritisch: "Kritisch", hinweise: "Hinweise", vorgeschlagen: "Vorgeschlagen",
@@ -115,6 +126,11 @@ function QuellePastille({ wert }) {
 
 export default function SchichtDetail({
   z, tag = 0, kasten = null, nurLesen = false,
+  // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
+  // celle que le Postfach, le LN-Management et le carburant emploient deja.
+  // Absente, les deux portes de la phase C restent fermees ET DISENT POURQUOI :
+  // un panneau ouvert sans dossier ne saurait pas de quoi il parle.
+  baustelleKey = "",
   onAendern, onSchliessen,
   // La copie sur plusieurs jours ne rentre PAS dans `onAendern(zNeu)` : elle
   // touche d'autres cellules que celle-ci. Elle a donc sa propre sortie, et
@@ -125,7 +141,46 @@ export default function SchichtDetail({
   // vides ferme la porte a l'ecran plutot que de dater un acte au nom de
   // personne — et l'ecran le dit, il ne l'avale pas.
   akteur = "", jetzt = () => new Date().toISOString(),
+  // ============================================================
+  //  PHASE S · 29.09.2026 (clause 231) — CE QUE LE PANNEAU DOCUMENTAIRE
+  //  DEMANDE A L INTEGRATEUR, ET POURQUOI CHAQUE PIECE EST NECESSAIRE.
+  //
+  //  `nachweis`      : `block.nachweis`, le niveau KASTEN (Kunde, Vorlage,
+  //                    Kopf, commande de materiel). Absent = « zu ergänzen ».
+  //  `datum`         : la DATE ISO de ce jour (`AAAA-MM-JJ`). Sans elle, le
+  //                    statut du materiel ne se calcule pas — et l'apercu le
+  //                    DIT au lieu de supposer un « Vorhaltung ».
+  //  `wochentag`     : l'abreviation imprimee (« MO »), celle des manuels.
+  //  `von` / `bis`   : les heures de la Schicht, pour la pause du formulaire
+  //                    (30 min jusqu'a 10 h, 60 au-dela). Absentes, la pause
+  //                    reste « nicht gemessen », jamais zero.
+  //  `personen`      : les lignes de `block.pers` VISIBLES ce jour-la, sous la
+  //                    forme `{ index, id, name, funktion, personalnummer,
+  //                    lnwBuchstabe }`. `index` est la position dans
+  //                    `block.pers` : c'est elle que `onPersonAendern` rend.
+  //  `kunde`         : la fiche Kunden-Stammdaten (C4), pour la lettre du
+  //                    gabarit. Absente, la lettre reste ouverte AVEC son
+  //                    motif — jamais une lettre approchante.
+  //
+  //  AUCUNE DE CES PIECES N EST OBLIGATOIRE. Tant que l'integrateur ne les
+  //  passe pas, le panneau documentaire ne s'affiche pas du tout (voir plus
+  //  bas) : un panneau a moitie cable annoncerait « rien a remplir » pour un
+  //  Kasten qui a tout a remplir, et ce serait un faux vert de plus.
+  // ============================================================
+  nachweis = null, datum = "", wochentag = "", von = "", bis = "",
+  personen = null, kunde = null,
+  onNachweisAendern, onPersonAendern,
 }) {
+  // PHASE C · 29.09.2026 — les deux portes de la Schicht. Le refus a SON
+  // champ : `kopieFehler` a deja appris le 29.09 ce que coute un champ
+  // d'erreur partage — « annuler la copie » effacait un refus qui n'avait
+  // rien a voir avec elle.
+  const [phaseCFehler, setPhaseCFehler] = useState("");
+  const phaseCTor = (schirm, extra = {}) => {
+    setPhaseCFehler("");
+    const r = phaseCOeffnen({ schirm, baustelleKey, ...extra });
+    if (r && r.refus) setPhaseCFehler(tt(r.refus.text));
+  };
   const [neuerKontakt, setNeuerKontakt] = useState({ art: KONTAKT_ARTEN[0], name: "", tel: "" });
   const [neuerHinweis, setNeuerHinweis] = useState({ text: "", kategorie: HINWEIS_KATEGORIEN[0], kritisch: false });
   const [neueBemerkung, setNeueBemerkung] = useState("");
@@ -176,8 +231,9 @@ export default function SchichtDetail({
   };
 
   return (
-    <section className={"sd" + (telefon ? " sd-telefon" : "")} aria-label={tt("Schicht-Detail")}>
-      <header className="sd-kopf">
+    <section className={"sd" + (telefon ? " sd-telefon" : "")} aria-label={tt("Schicht-Detail")}
+      data-anker="schicht-detail">
+      <header className="sd-kopf" data-anker="schicht-detail.kopf">
         <div className="sd-kopf-t">
           <h3>{tt("Schicht-Detail")}</h3>
           <div className="sd-kopf-sub">
@@ -187,13 +243,52 @@ export default function SchichtDetail({
           </div>
         </div>
         <button className="sd-x" aria-label={tt("Schließen")} title={tt("Schließen")}
+          data-anker="schicht-detail.kopf.schliessen"
           onClick={() => typeof onSchliessen === "function" && onSchliessen()}>✕</button>
       </header>
 
+      {/* ============================================================
+          PHASE C · 29.09.2026 (clause 219) — LES DEUX PORTES DE LA SCHICHT.
+
+          Les updates 3 et 4 demandent la Checkliste et la Kontrolle « depuis
+          le chantier ET depuis sa Schicht ». Le chantier les a dans le
+          Baustellen-Postfach ; les voici sur la Schicht.
+
+          LE JOUR VOYAGE AVEC LA DEMANDE, et c'est tout le prix de ce
+          deuxieme chemin : `tag` part avec la Kontrolle, qui ouvre donc sa
+          portee sur CE jour-la. Sans lui, l'ecran aurait ouvert une portee
+          vide et il aurait fallu recocher le jour qu'on venait de designer.
+
+          LE REFUS DIT SON MOTIF, avant le clic (`title`) et apres (la
+          ligne d'erreur) : sans cle de chantier, ce panneau ne sait pas de
+          quel dossier il parle, et il le dit plutot que de s'ouvrir vide.
+          ============================================================ */}
+      <div className="sd-sek sd-phasec no-print" data-anker="schicht-detail.phasec">
+        <button type="button" className="sd-mehr" disabled={!baustelleKey}
+          data-anker="schicht-detail.phasec.checkliste"
+          title={baustelleKey
+            ? tt("Baustellen-Checkliste dieser Akte öffnen")
+            : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+          /* Le JOUR voyage avec le geste (Wortlaut 246) : la Checkliste s'ouvre
+             sur l'A-Nummer de CETTE Schicht, sans la faire choisir. */
+          onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE, { tag: Number(tag) })}>{tt("Checkliste")}</button>
+        <button type="button" className="sd-mehr" disabled={!baustelleKey}
+          data-anker="schicht-detail.phasec.kontrolle"
+          title={baustelleKey
+            ? tt("Baustellenkontrolle für diese Schicht vorbereiten")
+            : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
+          onClick={() => phaseCTor(PHASEC_SCHIRME.KONTROLLE, { tag: Number(tag) })}>{tt("Kontrolle vorbereiten")}</button>
+        {phaseCFehler && (
+          <div className="sd-hinweis kritisch" role="alert" data-anker="schicht-detail.phasec.fehler">
+            {phaseCFehler}
+          </div>
+        )}
+      </div>
+
       {badges.length > 0 && (
-        <div className="sd-badges">
+        <div className="sd-badges" data-anker="schicht-detail.badges">
           {badges.map((b) => (
-            <span key={b.id} className={"wchip " + (b.ton || "slate")}>
+            <span key={b.id} className={"wchip " + (b.ton || "slate")} data-badge={b.id}>
               {tt(BADGE_LABEL[b.id] || b.id)}
               {b.zahl != null ? " " + b.zahl : ""}
               {b.wert ? " · " + tt(EINWEISUNG_LABEL[b.wert] || EIGENTUM_LABEL[b.wert] || b.wert) : ""}
@@ -201,18 +296,18 @@ export default function SchichtDetail({
           ))}
         </div>
       )}
-      {fehler && <div className="sd-fehler" role="alert">{fehler}</div>}
+      {fehler && <div className="sd-fehler" role="alert" data-anker="schicht-detail.fehler">{fehler}</div>}
 
       {/* ---------------- KONTAKTE ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.kontakte">
         <h4 className="sd-sek-h">{tt("Kontakte")}</h4>
         {kontakte.length === 0 && (
-          <div className="empty sd-leer">
+          <div className="empty sd-leer" data-anker="schicht-detail.kontakte.leer">
             {tt("Noch kein Kontakt hinterlegt — weder die Dispo-Mappe noch eine Hand hat hier einen eingetragen.")}
           </div>
         )}
         {kontakte.map((k, i) => (
-          <div key={k.art + "-" + i} className="sd-zeile sd-kontakt">
+          <div key={k.art + "-" + i} className="sd-zeile sd-kontakt" data-anker="schicht-detail.kontakte.zeile">
             <span className="wchip slate">{tt(KONTAKT_LABEL[k.art] || k.art)}</span>
             <span className="sd-wert">{k.name || tt("noch einzutragen")}</span>
             <span className="sd-wert sd-tel">{k.tel || ""}</span>
@@ -222,14 +317,15 @@ export default function SchichtDetail({
             <QuellePastille wert={k} />
             <Roh wert={k} />
             {!lesen && (
-              <button className="btn-ghost sm sd-weg" onClick={() => aendern(() => kontaktEntfernen(zed, i))}>
+              <button className="btn-ghost sm sd-weg" data-anker="schicht-detail.kontakte.entfernen"
+                onClick={() => aendern(() => kontaktEntfernen(zed, i))}>
                 {tt("Entfernen")}
               </button>
             )}
           </div>
         ))}
         {!lesen && (
-          <div className="sd-neu">
+          <div className="sd-neu" data-anker="schicht-detail.kontakte.neu">
             <select className="inp sd-kat" aria-label={tt("Art")} value={neuerKontakt.art}
               onChange={(e) => setNeuerKontakt({ ...neuerKontakt, art: e.target.value })}>
               {KONTAKT_ARTEN.map((art) => <option key={art} value={art}>{tt(KONTAKT_LABEL[art])}</option>)}
@@ -241,8 +337,10 @@ export default function SchichtDetail({
             {/* Un contact vide n'est pas un contact : la porte reste fermee
                 tant que ni nom ni telephone n'est entre (zusatz.js le
                 refuserait de toute facon, autant le dire a l'ecran). */}
-            <button className="btn-prim"
+            <button className="btn-prim" data-anker="schicht-detail.kontakte.hinzufuegen"
               disabled={!String(neuerKontakt.name).trim() && !String(neuerKontakt.tel).trim()}
+              title={!String(neuerKontakt.name).trim() && !String(neuerKontakt.tel).trim()
+                ? tt("Ein Kontakt braucht mindestens einen Namen oder eine Telefonnummer.") : ""}
               onClick={() => {
                 aendern(() => kontaktSetzen(zed, null, {
                   ...neuerKontakt, quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
@@ -254,15 +352,16 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- HINWEISE ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.hinweise">
         <h4 className="sd-sek-h">{tt("Hinweise")}</h4>
         {hinweise.length === 0 && (
-          <div className="empty sd-leer">
+          <div className="empty sd-leer" data-anker="schicht-detail.hinweise.leer">
             {tt("Keine Hinweise — was hier fehlt, stand auch nicht in der Dispo-Mappe.")}
           </div>
         )}
         {hinweise.map((h, i) => (
-          <div key={(h.id || "h") + "-" + i} className={"sd-zeile sd-hinweis" + (h.kritisch ? " kritisch" : "")}>
+          <div key={(h.id || "h") + "-" + i} className={"sd-zeile sd-hinweis" + (h.kritisch ? " kritisch" : "")}
+            data-anker="schicht-detail.hinweise.zeile" data-hinweis={h.id || ""}>
             <span className={"wchip " + (h.kritisch ? "red" : "slate")}>
               {tt(KATEGORIE_LABEL[h.kategorie] || h.kategorie)}
             </span>
@@ -278,33 +377,38 @@ export default function SchichtDetail({
             <QuellePastille wert={h} />
             <Roh wert={h} />
             {!lesen && h.klassifizierung === KLASSIFIZIERUNG.VORGESCHLAGEN && (
-              <button className="btn-prim sm"
+              <button className="btn-prim sm" data-anker="schicht-detail.hinweise.bestaetigen"
                 onClick={() => aendern(() => klassifizierungBestaetigen(zed, h.id, { akteur, zeit: jetzt() }))}>
                 {tt("Vorschlag bestätigen")}
               </button>
             )}
             {!lesen && (
               <>
-                <button className="btn-ghost sm" onClick={() => kopieStarten(h.id)}>{tt("Hinweis kopieren")}</button>
-                <button className="btn-ghost sm sd-weg" onClick={() => aendern(() => hinweisEntfernen(zed, h.id))}>
+                <button className="btn-ghost sm" data-anker="schicht-detail.hinweise.kopieren"
+                  onClick={() => kopieStarten(h.id)}>{tt("Hinweis kopieren")}</button>
+                <button className="btn-ghost sm sd-weg" data-anker="schicht-detail.hinweise.entfernen"
+                  onClick={() => aendern(() => hinweisEntfernen(zed, h.id))}>
                   {tt("Entfernen")}
                 </button>
               </>
             )}
             {kopie && kopie.hinweisId === h.id && (
-              <div className="sd-kopie">
+              <div className="sd-kopie" data-anker="schicht-detail.hinweise.kopie">
                 <div className="hint">{tt("Auf welche Tage? Bitte auswählen — es gibt keine Vorauswahl.")}</div>
                 <div className="sd-kopie-tage">
                   {TAGE.map((name, d) => d === Number(tag) ? null : (
                     <button key={name} className={"chip-pick" + (kopie.auswahl.includes(d) ? " on" : "")}
                       aria-pressed={kopie.auswahl.includes(d) ? "true" : "false"}
+                      data-anker="schicht-detail.hinweise.kopie.tag" data-tag={d}
                       onClick={() => kopieUmschalten(d)}>{tt(name)}</button>
                   ))}
                 </div>
                 <button className="btn-prim" disabled={kopie.auswahl.length === 0}
+                  data-anker="schicht-detail.hinweise.kopie.bestaetigen"
                   title={kopie.auswahl.length === 0 ? tt("Auf welche Tage? Bitte auswählen — es gibt keine Vorauswahl.") : ""}
                   onClick={kopieBestaetigen}>{tt("Kopieren")}</button>
-                <button className="btn-ghost" onClick={() => { setKopie(null); setFehler(""); }}>
+                <button className="btn-ghost" data-anker="schicht-detail.hinweise.kopie.abbrechen"
+                  onClick={() => { setKopie(null); setFehler(""); }}>
                   {tt("Abbrechen")}
                 </button>
               </div>
@@ -312,7 +416,7 @@ export default function SchichtDetail({
           </div>
         ))}
         {!lesen && (
-          <div className="sd-neu">
+          <div className="sd-neu" data-anker="schicht-detail.hinweise.neu">
             <input className="inp" value={neuerHinweis.text} aria-label={tt("Neuer Hinweis")}
               placeholder={tt("Neuer Hinweis")}
               onChange={(e) => setNeuerHinweis({ ...neuerHinweis, text: e.target.value })} />
@@ -327,10 +431,13 @@ export default function SchichtDetail({
                 n'etait atteignable que par l'import. */}
             <button className={"chip-pick" + (neuerHinweis.kritisch ? " on" : "")}
               aria-pressed={neuerHinweis.kritisch ? "true" : "false"}
+              data-anker="schicht-detail.hinweise.neu.kritisch"
               onClick={() => setNeuerHinweis({ ...neuerHinweis, kritisch: !neuerHinweis.kritisch })}>
               {tt("Kritisch")}
             </button>
-            <button className="btn-prim" disabled={!String(neuerHinweis.text).trim()}
+            <button className="btn-prim" data-anker="schicht-detail.hinweise.hinzufuegen"
+              disabled={!String(neuerHinweis.text).trim()}
+              title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 aendern(() => hinweisSetzen(zed, {
                   id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
@@ -344,7 +451,7 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EIGENTUM DER MASSNAHME ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.eigentum">
         <h4 className="sd-sek-h">{tt("Eigentum der Maßnahme")}</h4>
         <div className="hint">
           {tt("Wer die Maßnahme trägt und wer Personal, Material und Leistung stellt. Unbekannt bleibt unbekannt — nie „Josan“ aus Gewohnheit.")}
@@ -352,19 +459,21 @@ export default function SchichtDetail({
         {EIGENTUM_FELDER.map((feld) => {
           const wert = (eigentum && eigentum[feld]) || EIGENTUM_WERT.UNBEKANNT;
           return (
-            <div key={feld} className="sd-zeile sd-eigentum">
+            <div key={feld} className="sd-zeile sd-eigentum"
+              data-anker="schicht-detail.eigentum.zeile" data-feld={feld}>
               <span className="sd-wert sd-eigentum-f">{tt(EIGENTUM_FELD_LABEL[feld])}</span>
               <span className={"wchip " + (wert === EIGENTUM_WERT.UNBEKANNT ? "amber" : "slate")}>
                 {tt(EIGENTUM_LABEL[wert])}
               </span>
               {!lesen && EIGENTUM_WERTE.map((w) => (
                 <button key={w} className={"chip-pick" + (wert === w ? " on" : "")} aria-pressed={wert === w ? "true" : "false"}
+                  data-anker={"schicht-detail.eigentum.wahl." + w}
                   onClick={() => aendern(() => eigentumSetzen(zed, feld, w))}>{tt(EIGENTUM_LABEL[w])}</button>
               ))}
             </div>
           );
         })}
-        <div className="sd-zeile">
+        <div className="sd-zeile" data-anker="schicht-detail.eigentum.firma">
           <span className="sd-wert sd-eigentum-f">{tt("Firma")}</span>
           {lesen
             ? <span className="sd-wert">{(eigentum && eigentum.firma) || tt("noch einzutragen")}</span>
@@ -376,10 +485,10 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- EINWEISUNG ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.einweisung">
         <h4 className="sd-sek-h">{tt("Einweisung")}</h4>
         <div className="hint">{tt("Ein Status wird gesetzt, nie aus einer Notiz gelesen.")}</div>
-        <div className="sd-zeile">
+        <div className="sd-zeile" data-anker="schicht-detail.einweisung.pflicht">
           <span className="sd-wert">{tt("Einweisung ist Pflicht")}</span>
           <span className={"wchip " + (einweisung && einweisung.pflicht ? "amber" : "slate")}>
             {einweisung && einweisung.pflicht ? tt("Ja") : tt("Nein")}
@@ -387,12 +496,13 @@ export default function SchichtDetail({
           {!lesen && (
             <button className={"chip-pick" + (einweisung && einweisung.pflicht ? " on" : "")}
               aria-pressed={einweisung && einweisung.pflicht ? "true" : "false"}
+              data-anker="schicht-detail.einweisung.pflicht.umschalten"
               onClick={() => aendern(() => einweisungPflichtSetzen(zed, !(einweisung && einweisung.pflicht)))}>
               {tt("Umschalten")}
             </button>
           )}
         </div>
-        <div className="sd-zeile sd-einweisung">
+        <div className="sd-zeile sd-einweisung" data-anker="schicht-detail.einweisung.status">
           <span className={"wchip " + (einweisung && einweisung.status === "nachweis_erhalten" ? "green" : "amber")}>
             {tt(EINWEISUNG_LABEL[(einweisung && einweisung.status) || "zu_tun"])}
           </span>
@@ -400,10 +510,11 @@ export default function SchichtDetail({
           {einweisung && einweisung.akteur && <span className="sd-wert">{einweisung.akteur}</span>}
         </div>
         {!lesen && (
-          <div className="sd-neu">
+          <div className="sd-neu" data-anker="schicht-detail.einweisung.neu">
             {EINWEISUNG_STATUS_FOLGE.map((st) => (
               <button key={st} className={"chip-pick" + (einweisung && einweisung.status === st ? " on" : "")}
                 aria-pressed={einweisung && einweisung.status === st ? "true" : "false"}
+                data-anker={"schicht-detail.einweisung.wahl." + st}
                 onClick={() => aendern(() => einweisungSetzen(zed, { status: st, akteur, zeit: jetzt() }))}>
                 {tt(EINWEISUNG_LABEL[st])}
               </button>
@@ -413,10 +524,10 @@ export default function SchichtDetail({
       </div>
 
       {/* ---------------- ART DER ARBEIT · SIPLA · UNTERLAGEN ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.arbeit">
         <h4 className="sd-sek-h">{tt("Art der Arbeit")}</h4>
         {[["artDerArbeit", "Art der Arbeit"], ["sipla", "SiPla"], ["unterlagen", "Unterlagen zum Mitnehmen"]].map(([feld, label]) => (
-          <div key={feld} className="sd-zeile">
+          <div key={feld} className="sd-zeile" data-anker="schicht-detail.arbeit.feld" data-feld={feld}>
             <span className="sd-wert sd-eigentum-f">{tt(label)}</span>
             {lesen
               ? <span className="sd-wert">{zed[feld] || tt("noch einzutragen")}</span>
@@ -425,16 +536,62 @@ export default function SchichtDetail({
                 onChange={(e) => aendern(() => textFeldSetzen(zed, feld, e.target.value))} />}
           </div>
         ))}
+        {/* 29.09.2026 · Wortlaut 247 — « le betra doit tjrs ce prendre dans
+            schicht detail ». Betra et SiPla sont ceux de la BAUSTELLE : saisis
+            à une Schicht, la Checkliste les reprend pour tous les jours de la
+            même A-Nummer, et la phrase le dit à qui saisit. La ligne porte la
+            même ancre que ses trois voisines (liste de P1). */}
+        <div className="hint">{tt("Betra und SiPla gelten für die Baustelle: an einer Schicht eingetragen, übernimmt die Checkliste sie für alle Tage derselben A-Nummer.")}</div>
+        <div className="sd-zeile" data-anker="schicht-detail.arbeit.feld" data-feld="betra">
+          <span className="sd-wert sd-eigentum-f">{tt("Betra")}</span>
+          {lesen
+            ? <span className="sd-wert">{zed.betra || tt("noch einzutragen")}</span>
+            : <input className="inp" aria-label={tt("Betra")} value={zed.betra || ""}
+              placeholder={tt("noch einzutragen")}
+              onChange={(e) => aendern(() => textFeldSetzen(zed, "betra", e.target.value))} />}
+        </div>
       </div>
 
+      {/* ============================================================
+          PHASE S · 29.09.2026 (clause 231) — LE PANNEAU DOCUMENTAIRE.
+
+          IL NE S AFFICHE QUE QUAND IL EST CABLE. `personen` vaut `null` tant
+          que l'integrateur ne l'a pas passe, et c'est la difference qui compte :
+          `null` n'est pas `[]`. Une liste VIDE veut dire « personne n'est
+          inscrit ce jour-la », et le panneau le dit ; `null` veut dire « on ne
+          m'a rien donne a lire », et alors le panneau se tait au lieu
+          d'annoncer un Kasten sans materiel et sans equipe.
+
+          La porte d'ecriture reste celle du Zusatz : le volet documentaire du
+          jour vit DANS `z` (`z.lnw`), donc `onLnwAendern` est exactement
+          `onAendern`. Les deux autres niveaux ont leur propre sortie, parce
+          qu'ils touchent d'autres objets que cette cellule : le Kasten
+          (`onNachweisAendern`) et une ligne de personnel (`onPersonAendern`).
+          ============================================================ */}
+      {personen !== null && (
+        <div className="sd-sek sd-nachweis" data-anker="sd-nachweis">
+          <h4 className="sd-sek-h">{tt("Nachweis dieser Schicht")}</h4>
+          <NachweisPanel
+            nachweis={nachweis} lnw={zed.lnw || null}
+            datum={datum} wochentag={wochentag} von={von} bis={bis}
+            personen={personen} kunde={kunde} nurLesen={lesen}
+            onNachweisAendern={onNachweisAendern}
+            onLnwAendern={(zNeu) => aendern(() => zNeu)}
+            onPersonAendern={onPersonAendern} />
+        </div>
+      )}
+
       {/* ---------------- BEMERKUNGEN ---------------- */}
-      <div className="sd-sek">
+      <div className="sd-sek" data-anker="schicht-detail.bemerkungen">
         <h4 className="sd-sek-h">{tt("Bemerkungen")}</h4>
         {bemerkungen.length === 0 && (
-          <div className="empty sd-leer">{tt("Keine Bemerkung für diesen Tag.")}</div>
+          <div className="empty sd-leer" data-anker="schicht-detail.bemerkungen.leer">
+            {tt("Keine Bemerkung für diesen Tag.")}
+          </div>
         )}
         {bemerkungen.map((b, i) => (
-          <div key={(b.id || "b") + "-" + i} className="sd-zeile sd-bemerkung">
+          <div key={(b.id || "b") + "-" + i} className="sd-zeile sd-bemerkung"
+            data-anker="schicht-detail.bemerkungen.zeile">
             <span className="sd-wert sd-bemerkung-t">{b.text}</span>
             <span className="sd-wert sd-mini">{[b.autor, b.zeit].filter(Boolean).join(" · ")}</span>
             <span className="wchip slate sd-geltung">{tt(GELTUNG_LABEL[b.geltung] || b.geltung)}</span>
@@ -443,10 +600,12 @@ export default function SchichtDetail({
           </div>
         ))}
         {!lesen && (
-          <div className="sd-neu">
+          <div className="sd-neu" data-anker="schicht-detail.bemerkungen.neu">
             <input className="inp" value={neueBemerkung} aria-label={tt("Neue Bemerkung")}
               placeholder={tt("Neue Bemerkung")} onChange={(e) => setNeueBemerkung(e.target.value)} />
-            <button className="btn-prim" disabled={!String(neueBemerkung).trim()}
+            <button className="btn-prim" data-anker="schicht-detail.bemerkungen.hinzufuegen"
+              disabled={!String(neueBemerkung).trim()}
+              title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 aendern(() => bemerkungHinzufuegen(zed, {
                   id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),

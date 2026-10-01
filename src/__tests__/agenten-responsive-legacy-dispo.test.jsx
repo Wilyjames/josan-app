@@ -63,6 +63,12 @@ function corps(nom) {
 
 const CORPS = Object.fromEntries(TERRITOIRE.map((n) => [n, corps(n)]));
 
+/** Le code SANS ses commentaires — ni `/* … *\/` ni `// …`. Une garde qui
+ *  cherche une faute dans du code doit juger le code ; une phrase qui
+ *  EXPLIQUE la faute disparue n'est pas la faute. */
+const sansKommentare = (s) =>
+  String(s).replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:])\/\/[^\n]*/g, "$1");
+
 describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
   it("les treize fonctions du territoire existent encore sous ce nom", () => {
     // Si une fonction est renommee, ce banc cesserait de juger en silence.
@@ -115,7 +121,15 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
   it("aucune largeur en px n'est ecrite dans le JSX du territoire", () => {
     const fautes = [];
     for (const nom of TERRITOIRE) {
-      const src = CORPS[nom] || "";
+      // 30.09.2026 · P5 — CETTE GARDE JUGEAIT SA PROPRE EXPLICATION. Un
+      // commentaire de PlanEdit cite les deux regles de feuille qui
+      // remplacent un style en ligne retire (« margin-left:0, width:100% ») :
+      // le balayage y lisait « width:100 » et condamnait la PHRASE qui dit
+      // pourquoi il n'y a plus de largeur en dur. Le meme defaut que la garde
+      // des tailles a paye le 30.09. On juge le CODE : les commentaires
+      // partent d'abord, et le temoin ci-dessous prouve que les dents
+      // restent.
+      const src = sansKommentare(CORPS[nom] || "");
       // `style={{minWidth:78}}` / `{width:110}` / `{maxWidth:240}` :
       // une largeur en px dans le JSX ne connait pas la taille de l'ecran.
       for (const m of src.matchAll(/\b(width|maxWidth|minWidth)\s*:\s*(\d+)\b/g))
@@ -124,6 +138,13 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     expect(fautes,
       "les largeurs se nomment en classes (.w-menge, .w-kurz, .w-name…), jamais en px dans le JSX")
       .toEqual([]);
+    // TEMOIN : la garde voit toujours une vraie largeur, et ne voit plus
+    // celle qu'un commentaire cite.
+    const vrai = sansKommentare('const a = <i style={{minWidth:78}}/>;');
+    expect(/\b(width|maxWidth|minWidth)\s*:\s*(\d+)\b/.test(vrai), "une vraie largeur est vue").toBe(true);
+    const kommentiert = sansKommentare("/* on a retire width:100% d'ici */\nconst b = 1;");
+    expect(/\b(width|maxWidth|minWidth)\s*:\s*(\d+)\b/.test(kommentiert),
+      "une largeur citee dans un commentaire ne l'est plus").toBe(false);
   });
 
   it("aucune grille de colonnes figee en px n'est ecrite dans le JSX du territoire", () => {

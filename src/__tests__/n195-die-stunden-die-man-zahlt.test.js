@@ -189,12 +189,20 @@ describe("n°195 · KETTE — la ligne du Lohn-Monat additionne ce qu'elle paie"
   });
 
   it("⑪ ⭐ les DEUX agrégats de la paie ont été corrigés dans le source", () => {
-    expect(CODE.includes("A.count++;A.net+=L.net;A.grund+=L.grund;"),
-      "la table du Lohn-Monat").toBe(true);
+    // 01.10.2026 · I1 (update 10) — LE PREMIER DES DEUX N'EST PLUS UN AGRÉGAT.
+    // Les soixante-trois lignes qui refaisaient l'agrégat du mois DANS l'écran
+    // ont disparu : la table LIT maintenant l'agrégateur unique. La promesse de
+    // ce cas (aucune seconde somme des mêmes minutes) est donc tenue plus
+    // fort : il n'y a plus de boucle à corriger, il n'y a plus de boucle.
+    expect(CODE.includes("const rows=einheit.karte;"),
+      "la table du Lohn-Monat lit la carte de l'agrégateur").toBe(true);
+    expect(CODE.includes("const tot=einheit.tot;"),
+      "et son total vient de la même source, il ne se rajoute pas").toBe(true);
     expect(CODE.includes("o.n++;o.net+=L.net;o.brutto+=L.total;"),
       "le Verlauf par mois").toBe(true);
-    expect(CODE.includes("A.net+=e.net;A.grund+=L.grund;"),
-      "et l'ancienne forme a bien disparu").toBe(false);
+    for (const ancienne of ["A.net+=e.net;A.grund+=L.grund;", "A.count++;A.net+=L.net;A.grund+=L.grund;"])
+      expect(CODE.includes(ancienne),
+        "l'écran ne refait plus l'agrégat : " + ancienne).toBe(false);
   });
 
   it("⑫ ⭐ le CSV lit l'agrégat, donc il suit sans être touché", () => {
@@ -275,12 +283,25 @@ describe("n°195 · KETTE — la fiche de paie et le DATEV se refont à la main"
       ["fiche de paie · total", "neth+=L.net;"],
       ["fiche de paie · plage", 'const uz=(L.ist&&L.von&&L.bis)?(L.von+"-"+L.bis):(e.uhrzeit||"—");'],
       ["fiche de paie · ligne", '+uz+"</td><td class=r>"+hF(L.net)+"</td>'],
-      ["DATEV", "v.rows.forEach(r=>{hSum+=r.L.net;"],
-      ["table · agrégat", "A.count++;A.net+=L.net;A.grund+=L.grund;"],
+      // 01.10.2026 · I1 (update 10) : ce site n'ADDITIONNE plus les minutes, il
+      // LIT la somme que l'agrégateur a déjà faite ligne par ligne. La
+      // promesse de ce cas (les cinq sites lisent la valeur payée) est donc
+      // mieux tenue qu'avant, pas moins : deux sommes des mêmes minutes
+      // peuvent s'écarter dès que l'une change de filtre, et c'était le
+      // fichier du Lohnbüro qui aurait arbitré.
+      ["DATEV", "hSum=v.net;"],
+      // Même raison qu'au cas ⑪ : la table ne compose plus son agrégat, elle
+      // lit celui que le module a fait, et c'est la valeur payée qui y est.
+      ["table · agrégat lu, plus composé", "const rows=einheit.karte;"],
       ["table · détail", "{fmtH(r.L.net)}"],
       ["Monat im Detail", "{fmtH(L.net)}"],
       ["Verlauf par mois", "o.n++;o.net+=L.net;o.brutto+=L.total;"],
     ]) expect(CODE.includes(motif), quoi).toBe(true);
+    // Et la garde qui vient avec : plus un seul site ne REFAIT la somme des
+    // minutes que l'agrégateur tient déjà. Si quelqu'un la remet, ce cas
+    // tombe, et c'est exactement ce qu'il doit faire.
+    for (const refait of ["hSum+=r.L.net", "hSum += r.L.net", "A.netMin+=L.netMin", "A.netMin += L.netMin"])
+      expect(CODE.includes(refait), "une seconde addition des minutes payées : " + refait).toBe(false);
   });
 
   it("⑲ ⭐ et AUCUNE des anciennes formes ne subsiste", () => {
