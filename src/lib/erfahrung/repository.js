@@ -30,7 +30,7 @@
 //  (`lehreId` : écran, portée, texte) : rejouer « Lehre festhalten » rend la
 //  même leçon, `unveraendert`, sans seconde ligne au magasin ni au Verlauf.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { sGet, sSet, seriellesRepository, frischGelesen } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
@@ -107,12 +107,13 @@ async function glocke(l, art, { rang, grund }) {
 const gelesen = (l) => lehreGelesen(l);
 
 const _lehrenRoh = {
-  /** Lecture pure — hors file d'attente. `null` quand le magasin n'a jamais
-   *  été écrit ET n'a pas répondu : la forme vide de la sortie d'usine est
-   *  `[]`, qui se lit « lu, et aucune leçon ». */
+  /** Lecture pure — hors file d'attente. `null` quand la lecture n'a PAS
+   *  abouti au serveur (`frischGelesen` faux : sGet a rendu son repli) ; une
+   *  clé jamais écrite mais LUE rend `[]` — « lu, et aucune leçon », comme la
+   *  forme vide de la sortie d'usine. */
   async liste() {
     const roh = await sGet(LEHREN_KEY, null);
-    if (roh == null) return null;
+    if (roh == null && !frischGelesen(LEHREN_KEY)) return null;
     return nurListe(roh).map(gelesen).filter(Boolean);
   },
 

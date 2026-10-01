@@ -1,0 +1,204 @@
+// ============================================================
+//  S6 · 01.10.2026 — L'ERFAHRUNGSGEDÄCHTNIS : CE QU'UN ÉCRAN DE PRÉPARATION
+//  LIT, ET CE QU'IL EN TIRE.
+//  (Concept concret v1, §4 ; concept « entreprise vivante » v1, §11 ;
+//   Wortlaut 268 et Wortlaut 274.)
+//
+//  DEUX MOITIÉS, ET LA SECONDE EST PURE.
+//   · `erfahrungsQuellenLesen` va chercher, par leurs portes de LECTURE, les
+//     leçons, le Verlauf (vive ET archive) et, pour le LN, les documents et
+//     la map `state:ln`. Chaque source qui lève reste `null` : « je n'ai pas
+//     pu lire » n'est pas « il n'y a rien ».
+//   · `erfahrungFuer` assemble, pour UN écran et UNE situation : les leçons
+//     qui réapparaissent (et celles dont la portée n'est pas vérifiable ici),
+//     la statistique du LN avec son périmètre, et les expériences qu'on peut
+//     citer comme source d'une leçon neuve.
+//
+//  QUI APPELLE (le déclencheur) : le crochet `useErfahrungsQuellen`
+//  (modules/erfahrung/hooks.js), monté par la carte « Erfahrung » des trois
+//  écrans de préparation — LNW-Vorbereitung, Unterkunft-Entscheidung,
+//  propositions du matériel. Rien d'autre ne lit ces fonctions, et en
+//  particulier AUCUNE porte de planification, de paie ou de droits : un banc
+//  le vérifie dans la source (`la leçon propose, la porte décide`).
+// ============================================================
+import { clean, slug } from "../format.js";
+import { sGet, frischGelesen } from "../storage.js";
+import { verlaufListe, verlaufArchiv } from "../verlauf.js";
+import { kundeEntscheidung } from "../kunden.js";
+import { LNW_VORLAGE_ID } from "../lnwVordruck.js";
+import { lnWarteschlange } from "../../modules/ln/dossier.js";
+import { postfachBaustellen } from "../../modules/dateien/logic.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "./lehren.js";
+import { lehrenRepository } from "./repository.js";
+import { faelleAusKlassisch, faelleAusDokumenten, faelleVereinen, statistik } from "./statistik.js";
+
+const txt = (v) => clean(v);
+const nurListe = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
+const gleich = (a, b) => { const x = slug(a), y = slug(b); return !!x && x === y; };
+
+/** Combien d'expériences une carte propose au plus comme source. */
+export const QUELLEN_MAX = 12;
+
+/** Les codes d'action du Verlauf qu'une préparation d'Unterkunft ou de
+ *  matériel peut citer comme expérience. Une liste FERMÉE et lisible : un
+ *  filtre « tout ce qui porte la Baustelle » proposerait aussi des écritures
+ *  techniques (un index réparé, une cloche retirée) comme leçon de terrain. */
+export const QUELLEN_AKTIONEN = Object.freeze({
+  unterkunft: Object.freeze([
+    "unterkunft_rueckblick_gesetzt", "unterkunft_entscheidung_festgehalten",
+    "unterkunft_entscheidung_zurueckgenommen",
+  ]),
+  material: Object.freeze([
+    "material_nicht_erhalten_gemeldet", "ausgabe_fehlgeschlagen", "vorschlag_entschieden",
+    "material_verbrauch_erfasst", "ausgabe_storniert",
+  ]),
+});
+
+/**
+ *  LA LECTURE. Rend `{ lehren, verlauf, dokumente, lnState }` ; chaque champ
+ *  vaut `null` quand sa source n'a pas répondu. `mitLn` ajoute les deux
+ *  sources du LN-Dossier.
+ */
+export async function erfahrungsQuellenLesen({ mitLn = false } = {}) {
+  let lehren = null, verlauf = null, dokumente = null, lnState = null;
+  try { lehren = await lehrenRepository.liste(); }
+  catch (e) { console.warn("[erfahrung] Lehren nicht gelesen", e); }
+  try {
+    const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+    verlauf = [...nurListe(vive), ...nurListe(archiv)];
+  } catch (e) { console.warn("[erfahrung] Verlauf nicht gelesen", e); }
+  if (mitLn) {
+    try {
+      const { dokumentAblage } = await import("../dokument/ablage.js");
+      dokumente = await dokumentAblage.liste();
+    } catch (e) { console.warn("[erfahrung] Dokumente nicht gelesen", e); }
+    try {
+      const { LN_KEY } = await import("../../modules/ln/repository.js");
+      const roh = await sGet(LN_KEY, null);
+      // Une clé jamais écrite et LUE se lit « aucun LN » ; une lecture tombée
+      // hors ligne (repli) reste un inconnu.
+      lnState = roh && typeof roh === "object" ? roh : (roh == null && frischGelesen(LN_KEY) ? {} : null);
+    } catch (e) { console.warn("[erfahrung] LN nicht gelesen", e); }
+  }
+  return { lehren, verlauf, dokumente, lnState };
+}
+
+/** Le modèle de LN réglé chez un Kunde, par la règle de la maison
+ *  (`kundeEntscheidung`, lib/kunden.js) — `null` s'il ne l'est pas. */
+export function modellFuerKunde(stammdaten, kunde) {
+  if (!txt(kunde)) return null;
+  try {
+    const e = kundeEntscheidung(stammdaten, kunde);
+    return e && e.geregelt && !e.refus && e.kunde && e.kunde.lnwTyp ? txt(e.kunde.lnwTyp) : null;
+  } catch { return null; }
+}
+
+/** Le Kunde du plan pour une clé de Kasten (`KW|bloc`), ou `null`. */
+function kundeAusPlan(weeks) {
+  const karte = new Map(postfachBaustellen(weeks || []).map((b) => [b.key, txt(b.kunde)]));
+  return (key) => karte.get(txt(key)) || null;
+}
+
+/** Le Kunde d'une Baustelle NOMMÉE dans le plan — `null` s'il n'y en a pas,
+ *  ou s'il y en a deux différents (un nom partagé par deux clients ne se
+ *  tranche pas ici). */
+export function kundeFuerBaustelle(weeks, baustelle) {
+  const kunden = new Set(postfachBaustellen(weeks || [])
+    .filter((b) => gleich(b.title, baustelle) && txt(b.kunde))
+    .map((b) => slug(b.kunde)));
+  if (kunden.size !== 1) return null;
+  const b = postfachBaustellen(weeks || []).find((x) => gleich(x.title, baustelle) && txt(x.kunde));
+  return b ? txt(b.kunde) : null;
+}
+
+/** La clé de Kasten la plus récente pour une Baustelle nommée, ou `null`. */
+export function kastenFuerBaustelle(weeks, baustelle) {
+  const liste = postfachBaustellen(weeks || []).filter((b) => gleich(b.title, baustelle));
+  return liste.length ? liste[liste.length - 1].key : null;
+}
+
+/** Les expériences citables d'une préparation d'Unterkunft ou de matériel :
+ *  les lignes du Verlauf de CE domaine, pour CETTE Baustelle. Sans Baustelle
+ *  dans la situation, aucune — on ne propose pas l'expérience d'un autre
+ *  chantier comme celle-ci. Les noms des personnes ne sont PAS repris. */
+export function verlaufsQuellen(verlauf, bereich, kontext) {
+  if (verlauf == null) return null;
+  const codes = QUELLEN_AKTIONEN[bereich] || [];
+  const bs = txt(kontext && kontext.baustelle);
+  if (!bs || !codes.length) return [];
+  return nurListe(verlauf)
+    .filter((e) => codes.includes(e.aktion) && e.details && gleich(e.details.baustelle, bs))
+    .sort((a, b) => txt(b.ts).localeCompare(txt(a.ts)))
+    .slice(0, QUELLEN_MAX)
+    .map((e) => ({ verlaufId: txt(e.id), am: txt(e.ts) || null, aktion: txt(e.aktion),
+      text: txt(e.grund) || txt(e.details.artikel) || txt(e.details.angebot) || null,
+      dokumentId: null, version: null }));
+}
+
+/**
+ *  « CHAQUE SUGGESTION OUVRE SON EXPÉRIENCE SOURCE » (§4). Rend, pour une
+ *  leçon, ses sources RETROUVÉES : chaque id du Verlauf avec sa date, son
+ *  geste et son motif — ou `fehlt: true` quand la ligne n'est plus lisible
+ *  (archivée hors fenêtre, ou Verlauf non lu). `null` si le Verlauf n'a pas
+ *  été lu du tout : on ne dit pas « source introuvable » d'une source qu'on
+ *  n'a pas cherchée.
+ */
+export function quelleAufloesen(lehre, verlauf) {
+  if (!lehre) return [];
+  const q = lehre.quelle || { verlaufIds: [], dokumente: [] };
+  const vl = verlauf == null ? null : nurListe(verlauf);
+  const nachId = vl ? new Map(vl.map((e) => [txt(e.id), e])) : null;
+  const raus = nurListe(q.verlaufIds).map((id) => {
+    if (!nachId) return { verlaufId: id, fehlt: null };
+    const e = nachId.get(id) || null;
+    return e ? { verlaufId: id, fehlt: false, am: txt(e.ts) || null, aktion: txt(e.aktion),
+      text: txt(e.grund) || (e.details && txt(e.details.grund)) || null }
+      : { verlaufId: id, fehlt: true };
+  });
+  for (const d of nurListe(q.dokumente)) raus.push({ dokumentId: d.id, version: d.version, fehlt: false });
+  return raus;
+}
+
+/**
+ *  L'ASSEMBLAGE, POUR UN ÉCRAN ET UNE SITUATION — pur.
+ *
+ *  @param quellen    ce que `erfahrungsQuellenLesen` a rendu (ou `null` :
+ *                    rien lu encore — tout le résultat dit « nicht gelesen »)
+ *  @param bereich    "ln" | "unterkunft" | "material"
+ *  @param kontext    { kunde, art, funktion, material, unterkunft, baustelle,
+ *                      kasten, vor }
+ *  @param weeks, stammdaten  pour le LN-Dossier classique et les modèles
+ */
+export function erfahrungFuer({ quellen = null, bereich, kontext = null, weeks = null, stammdaten = null } = {}) {
+  const b = txt(bereich);
+  if (!LEHRE_BEREICHE.includes(b)) return null;
+  const k = kontext && typeof kontext === "object" ? kontext : {};
+  if (quellen == null) {
+    return { bereich: b, kontext: k, gelesen: false, lehren: null, statistik: null,
+      quellenKandidaten: null, verlauf: null };
+  }
+  const lehren = lehrenFuer({ lehren: quellen.lehren, bereich: b, kontext: k });
+  let stat = null, kandidaten = null;
+  if (b === "ln") {
+    const modellFuer = (kunde) => modellFuerKunde(stammdaten, kunde);
+    const klassisch = quellen.lnState == null || !Array.isArray(weeks) ? null
+      : faelleAusKlassisch({ dossiers: lnWarteschlange(weeks, quellen.lnState, {}),
+        verlauf: quellen.verlauf, modellFuer });
+    const digital = faelleAusDokumenten({ dokumente: quellen.dokumente, verlauf: quellen.verlauf,
+      kundeFuer: kundeAusPlan(weeks) });
+    const typ = modellFuer(k.kunde);
+    stat = statistik({
+      faelle: faelleVereinen(klassisch, digital),
+      kontext: { kunde: k.kunde, modell: typ ? LNW_VORLAGE_ID(typ) : null,
+        ausschliessen: [txt(k.kasten)].filter(Boolean), vor: txt(k.vor) || null },
+      quellen: { klassisch: klassisch != null, digital: quellen.dokumente != null, verlauf: quellen.verlauf != null },
+    });
+    kandidaten = stat ? stat.quellen.filter((x) => x.verlaufId || x.dokumentId) : null;
+  } else {
+    kandidaten = verlaufsQuellen(quellen.verlauf, b, k);
+  }
+  return {
+    bereich: b, kontext: k, gelesen: true,
+    lehren, statistik: stat, quellenKandidaten: kandidaten, verlauf: quellen.verlauf,
+  };
+}
