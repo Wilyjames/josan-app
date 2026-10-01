@@ -15673,4 +15673,92 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 }
 @media print{.pa2{display:none}}
 /* ---- fin P2 PLANUNGSASSISTENT ---- */
+
+/* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
+   ===================================================================
+   CE QU IL HABILLE : modules/assistent/components/AuftraegeListe.jsx et
+   RueckmeldungLeiste.jsx, les deux lots du concept v4 (clause 340).
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . RIEN NE DISPARAIT. Une ligne soldee reste lisible, elle pali seulement :
+      un travail ecarte ou manque doit pouvoir se relire un mois apres.
+    . LE OUI EST UN GESTE, PAS UN PIEGE. Les deux boutons d une ligne font
+      44 px, et au telephone ils prennent la ligne entiere.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase.
+    . L INDICATEUR DIT CE QU IL COMPTE : la mention de l appareil se lit
+      sous le chiffre, en petit, et jamais en gris sur gris.
+    . LES DEUX THEMES sont complets. Aucune couleur hors des jetons.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.jaa{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.jaa-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.jaa-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.jaa-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.jaa-wartet{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ padding:var(--sp-2);border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ background:var(--flaeche-tief);max-width:var(--lese);overflow-wrap:break-word}
+.jaa-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.jaa-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.jaa-zeile{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+/* -- UNE LIGNE SOLDEE RESTE LISIBLE : elle pali, elle ne s efface pas. -- */
+.jaa-solde{opacity:.72}
+.jaa-zeile-t{flex:1 1 min(100%,18ch);min-width:0;font-weight:var(--fw-stark);
+ overflow-wrap:break-word}
+.jaa-p{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tx-muted);font-size:var(--t-mikro)}
+.jaa-p-stand{background:var(--st-neutral-fl);color:var(--tinte)}
+.jaa-wer,.jaa-zeit{color:var(--tx-muted);font-size:var(--t-mikro);
+ overflow-wrap:break-word;min-width:0}
+.jaa-grund{flex:1 1 100%;font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+ overflow-wrap:break-word}
+.jaa-akt{flex:1 1 100%;display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.jaa-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text)}
+.jaa-btn:hover{border-color:var(--akzent)}
+.jaa-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jaa-btn[disabled]{opacity:.55}
+.jaa-btn-stark{background:var(--akzent-weich);border-color:var(--akzent);
+ font-weight:var(--fw-stark)}
+
+/* -- LE RETOUR SOUS UNE REPONSE, et l indicateur qui dit ce qu il compte. -- */
+.jar{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding-top:var(--sp-2);border-top:1px solid var(--linie-weich);
+ font-size:var(--t-klein);color:var(--tx-muted)}
+.jar-btn{min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);
+ border-radius:var(--r-s);border:1px solid var(--linie);background:var(--flaeche);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-klein)}
+.jar-btn:hover{border-color:var(--akzent)}
+.jar-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jar-btn[disabled]{opacity:.55}
+.jar-btn-an{background:var(--akzent-weich);border-color:var(--akzent);
+ font-weight:var(--fw-stark)}
+.jar-dank{font-style:normal;font-size:var(--t-mikro)}
+.jar-kz{display:inline-flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
+ min-width:0;margin-left:auto}
+.jar-kz-z{font-size:var(--t-text);font-weight:var(--fw-zahl);color:var(--tinte)}
+.jar-kz-q{font-style:normal;font-size:var(--t-mikro);color:var(--tx-muted);
+ flex:1 1 100%}
+
+@media(max-width:430px){
+ /* LE POUCE PREND LA LIGNE, et le renvoi d une colonne se coupe. */
+ .jaa-zeile{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .jaa-zeile-t,.jaa-p,.jaa-wer,.jaa-zeit,.jaa-grund{flex:0 0 auto;max-width:100%}
+ .jaa-p,.jaa-p-stand{align-self:flex-start}
+ .jaa-akt{flex-wrap:nowrap}
+ .jaa-btn{flex:1 1 50%}
+ .jar-kz{margin-left:0}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .jaa-zeile,[data-theme=dark] .jaa-wartet{background:var(--flaeche-tief)}
+[data-theme=dark] .jaa-p{background:var(--flaeche)}
+[data-theme=dark] .jaa-p-stand{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .jaa-btn,[data-theme=dark] .jar-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .jaa-btn-stark,[data-theme=dark] .jar-btn-an{background:var(--akzent-weich)}
+/* ---- fin LOT-F-M ---- */
 `;

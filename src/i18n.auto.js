@@ -1,6 +1,19 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Aufträge": "Travaux",
+    "Etwas wartet seit gestern auf dein Ja.": "Quelque chose attend ton oui depuis hier.",
+    "Noch nichts aufgetragen.": "Rien ne t'a encore été confié.",
+    "Ja, ausführen": "Oui, exécuter",
+    "Nur gezeigt": "Montré seulement",
+    "Vorbereitet": "Préparé",
+    "Wartet auf dein Ja": "Attend ton oui",
+    "Nicht ausgeführt": "Non exécuté",
+    "War das hilfreich?": "Cela t'a aidé ?",
+    "Danke, notiert.": "Merci, c'est noté.",
+    "Noch nichts beurteilt.": "Rien n'a encore été jugé.",
+    "hilfreich": "utile",
+    "Diese Zahl zählt dieses Gerät.": "Ce chiffre compte cet appareil.",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Formular im Original": "Formulaire original",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -11131,6 +11144,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Aufträge": "Jobs",
+    "Etwas wartet seit gestern auf dein Ja.": "Something has been waiting for your yes since yesterday.",
+    "Noch nichts aufgetragen.": "Nothing has been assigned yet.",
+    "Ja, ausführen": "Yes, carry out",
+    "Nur gezeigt": "Shown only",
+    "Vorbereitet": "Prepared",
+    "Wartet auf dein Ja": "Waiting for your yes",
+    "Nicht ausgeführt": "Not carried out",
+    "War das hilfreich?": "Was that helpful?",
+    "Danke, notiert.": "Thank you, noted.",
+    "Noch nichts beurteilt.": "Nothing has been judged yet.",
+    "hilfreich": "helpful",
+    "Diese Zahl zählt dieses Gerät.": "This number counts this device.",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Formular im Original": "Original form",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -22240,6 +22266,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Aufträge": "Görevler",
+    "Etwas wartet seit gestern auf dein Ja.": "Dünden beri onayını bekleyen bir şey var.",
+    "Noch nichts aufgetragen.": "Henüz bir görev verilmedi.",
+    "Ja, ausführen": "Evet, uygula",
+    "Nur gezeigt": "Yalnızca gösterildi",
+    "Vorbereitet": "Hazırlandı",
+    "Wartet auf dein Ja": "Onayını bekliyor",
+    "Nicht ausgeführt": "Uygulanmadı",
+    "War das hilfreich?": "Bu yardımcı oldu mu?",
+    "Danke, notiert.": "Teşekkürler, not edildi.",
+    "Noch nichts beurteilt.": "Henüz bir değerlendirme yok.",
+    "hilfreich": "yardımcı",
+    "Diese Zahl zählt dieses Gerät.": "Bu sayı bu cihazı sayar.",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Formular im Original": "Özgün form",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -33350,6 +33389,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Aufträge": "Zadania",
+    "Etwas wartet seit gestern auf dein Ja.": "Coś czeka na twoje tak od wczoraj.",
+    "Noch nichts aufgetragen.": "Nic jeszcze nie zlecono.",
+    "Ja, ausführen": "Tak, wykonaj",
+    "Nur gezeigt": "Tylko pokazane",
+    "Vorbereitet": "Przygotowane",
+    "Wartet auf dein Ja": "Czeka na twoje tak",
+    "Nicht ausgeführt": "Niewykonane",
+    "War das hilfreich?": "Czy to pomogło?",
+    "Danke, notiert.": "Dziękuję, zanotowano.",
+    "Noch nichts beurteilt.": "Nic jeszcze nie oceniono.",
+    "hilfreich": "pomocne",
+    "Diese Zahl zählt dieses Gerät.": "Ta liczba liczy to urządzenie.",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Formular im Original": "Formularz oryginalny",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
@@ -44466,6 +44518,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Aufträge": "Sarcini",
+    "Etwas wartet seit gestern auf dein Ja.": "Ceva așteaptă acordul tău de ieri.",
+    "Noch nichts aufgetragen.": "Încă nu s-a încredințat nimic.",
+    "Ja, ausführen": "Da, execută",
+    "Nur gezeigt": "Doar afișat",
+    "Vorbereitet": "Pregătit",
+    "Wartet auf dein Ja": "Așteaptă acordul tău",
+    "Nicht ausgeführt": "Neexecutat",
+    "War das hilfreich?": "A fost de ajutor?",
+    "Danke, notiert.": "Mulțumesc, am notat.",
+    "Noch nichts beurteilt.": "Încă nu s-a evaluat nimic.",
+    "hilfreich": "util",
+    "Diese Zahl zählt dieses Gerät.": "Acest număr numără acest dispozitiv.",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
     "Formular im Original": "Formular original",
     // 02.10.2026 - Wortlaut 336 et 337 (feuille annexe des originaux) et motifs de reevaluation de l Unterkunft
