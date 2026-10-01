@@ -63,7 +63,7 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben } from "./storage.js";
+import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst } from "./storage.js";
 import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
@@ -74,6 +74,11 @@ import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 import { backendFuer } from "../data/backendFlag.js";
 import { stammdatenTeilen, stammdatenUeberlagern, lohnsaetzeTeilen, lohnsaetzeFuegen,
   stammdatenSatzLesen, stammdatenSatzSchreiben } from "../data/repositories/stammdatenTabellen.js";
+// 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
+// de la ligne que le refus nommera. Module pur côté diff, injectable côté
+// réseau : ce fichier reste le seul à décider du chemin.
+import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
+  from "./stammdatenZeilen.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
 /** `state:lohn…` : la serrure du 13.08 la couvre par son LIKE, dès sa naissance. */
@@ -288,6 +293,18 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
       throw new Error("Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel");
   }
   schreibAbsichtMerken(STAMMDATEN_KEY);
+  //  ⑦ 01.10.2026 · F3 (update 14) — QUELLE LIGNE CE GESTE TOUCHE.
+  //
+  //  Calculé TOUJOURS, parce qu'il est pur et qu'il sert deux fois : pour
+  //  NOMMER la ligne dans le refus (`kollisionsMeldung`, le livrable de
+  //  l'update 14) et, quand le chemin des lignes est ouvert, pour n'écrire
+  //  QUE les lignes qui changent. `letzterBlob === null` veut dire « cette
+  //  page n'a pas lu » : `stammdatenUnterschied` le rend par `alleZeilen`,
+  //  et surtout pas par une liste vide.
+  const altBlob = letzterBlob;
+  const altLohn = letzteLohnsaetze;
+  const unterschied = stammdatenUnterschied(altBlob, sd);
+  const ersteFiche = unterschied.geaendert.length ? maZeileNennen(unterschied.geaendert[0]) : null;
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
@@ -300,6 +317,34 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
     }
     lohnsaetzeMerken(neu);
   }
+  // ⑧ LES LIGNES D'ABORD, ET LEUR ÉCHEC SE DIT (F3, 01.10.2026).
+  //
+  //  Le concept nomme le défaut en une phrase : « une écriture au KV suivie
+  //  d'un miroir en échec montrerait la valeur d'avant ». Tant que le miroir
+  //  partait APRÈS le bloc et avalait ses erreurs, l'écran qui lirait les
+  //  lignes montrerait l'état d'avant la saisie — et la personne croirait
+  //  avoir enregistré. Quand le chemin des lignes est ouvert (le drapeau
+  //  d'écriture `v2:write_to = tables`, qui vaut `false` partout par défaut),
+  //  l'ordre s'inverse : les lignes d'abord, et un échec JETTE en nommant la
+  //  ligne — le bloc n'est alors pas déposé, et la file garde la saisie
+  //  (doctrine B). Le bloc reste écrit ensuite : il est encore ce que les
+  //  écrans LISENT tant que `read_from.verwaltung` vaut `kv`.
+  //
+  //  DEUX CHEMINS QUI NE SE MÉLANGENT PAS. `v2:write_to = "tables"` garde
+  //  EXACTEMENT le miroir du 24.07, avec ses trois gardes mesurées (après le
+  //  KV et jamais avant ; un KV refusé n'est pas miroité ; une ligne refusée
+  //  n'emporte pas la saisie). `v2:write_to = "zeilen"` est l'autre monde,
+  //  celui de F3. Aucun poste ne change : l'absence du drapeau vaut `kv`.
+  const zeilenWeg = zeilenZuerst();
+  if (zeilenWeg) {
+    const namen = new Map();
+    for (const m of (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []))
+      if (m && m.id != null) namen.set(String(m.id), m.name);
+    await zeilenZuerstSchreiben({
+      altSd: altBlob, neuSd: sd, altLs: altLohn, neuLs: lohnTeil(sd),
+      darfLohn: darfLohnsaetze(drole), nameVon: (ref) => namen.get(String(ref)) || null,
+    });
+  }
   const blob = ohneLohnTeil(sd);
   // Rien a deposer : le magasin porte DEJA exactement cela (n°429).
   // F3 (28.09.2026) : le miroir part quand meme. Ce chemin-ci est celui du
@@ -307,14 +352,14 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   // change, et un miroir qui ne partirait pas ferait vieillir
   // `lohn_stundensaetze` en silence, precisement sur le geste le plus frequent.
   if (letzterBlob !== null && JSON.stringify(blob) === JSON.stringify(letzterBlob)) {
-    await tabellenSpiegel(sd, drole);
+    if (!zeilenWeg) await tabellenSpiegel(sd, drole);
     return true;
   }
-  const ok = await schreiben(STAMMDATEN_KEY, blob);
+  const ok = await schreiben(STAMMDATEN_KEY, blob, { zeile: ersteFiche });
   // Un refus (`false`, n°119) ne devient jamais une memoire d'ecriture : le
   // geste refait doit repartir. Un jet, lui, n'arrive pas jusqu'ici.
   if (ok !== false) letzterBlob = blob;
-  if (ok !== false) await tabellenSpiegel(sd, drole);
+  if (ok !== false && !zeilenWeg) await tabellenSpiegel(sd, drole);
   return ok;
 }
 

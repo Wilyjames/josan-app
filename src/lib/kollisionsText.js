@@ -274,11 +274,64 @@ export function schreibFehlerSatz(fehler, basis) {
 //  juste au-dessus : la phrase de base arrive déjà traduite, ce module ne la
 //  touche pas — deux bancs l'épinglent mot pour mot (n°428 l. 131).
 // ------------------------------------------------------------
-/** Le refus d'une écriture du miroir, la donnée nommée devant la phrase. */
-export function kollisionsMeldung(key, basis) {
+/** Le refus d'une écriture du miroir, la donnée nommée devant la phrase.
+ *
+ *  01.10.2026 · F3, update 14 — ET MAINTENANT LA LIGNE. Le livrable de
+ *  l'update dit : « le message ne se produit plus qu'entre deux appareils sur
+ *  la MÊME LIGNE d'une table, et il NOMME LA LIGNE ». Tant que `app:stammdaten`
+ *  était un bloc, nommer la clé était tout ce qu'on pouvait faire — « deux
+ *  personnes qui éditent deux salariés différents écrivent la même ligne ».
+ *  Depuis que l'écriture passe par la ligne (`lib/stammdatenZeilen.js`), le
+ *  refus sait DE QUI il parle, et le taire serait un manque.
+ *
+ *  `ziel` est facultatif : les vingt-quatre autres clés n'ont pas de ligne et
+ *  gardent exactement le message d'hier. */
+export function kollisionsMeldung(key, basis, ziel) {
   const satz = String(basis == null ? "" : basis);
   const s = schluesselText(key);
   const benannt = !!s.roh && s.text !== s.roh;
-  if (!benannt) return satz;
-  return satz ? `„${s.text}“: ${satz}` : `„${s.text}“`;
+  //  LA LIGNE REMPLACE LA CLEF, elle ne s'y ajoute pas. « Stammdaten ·
+  //  Mitarbeiter Max Muster » dirait deux fois le même domaine ; la ligne est
+  //  plus précise que la clef, et c'est elle qui doit se lire. Sans ligne
+  //  connue, la phrase est mot pour mot celle du 28.09.
+  const z = zeilenText(ziel);
+  const kopf = z.text || (benannt ? s.text : "");
+  if (!kopf) return satz;
+  return satz ? `„${kopf}“: ${satz}` : `„${kopf}“`;
+}
+
+// ------------------------------------------------------------
+//  ⑦ LA LIGNE, NOMMÉE — et jamais inventée.
+//
+//  01.10.2026 · F3 (update 14, clauses 218 à 220 ; Wortlaut 277 et 281).
+//
+//  `ziel` arrive de `lib/stammdatenZeilen.js` sous la forme
+//  `{tabelle, id, name}`. La règle est celle du haut de ce fichier, sans
+//  exception : on ne mappe QUE ce dont on est sûr. Une table hors de la liste
+//  ci-dessous ne reçoit pas de nom de table ; une ligne sans `name` se dit par
+//  sa CLEF, qui est vraie, et jamais par un « Unbekannt » qui aurait l'air
+//  d'un fait. `name: null` et `name: ""` sont deux choses différentes en
+//  amont — ici les deux se lisent pareil, parce qu'une chaîne vide ne nomme
+//  personne non plus.
+// ------------------------------------------------------------
+const FESTE_TABELLEN = {
+  mitarbeiter: "Mitarbeiter",
+  lohn_stundensaetze: "Stundenlöhne",
+  lohn_funktionszusaetze: "Funktionszuschläge",
+};
+
+/** Rendu : `{text, roh}`, même contrat que `schluesselText` — `roh` reste
+ *  disponible pour l'infobulle, on n'efface jamais la clef de la ligne. */
+export function zeilenText(ziel) {
+  const z = ziel || null;
+  if (!z || typeof z !== "object") return { text: "", roh: "" };
+  const tabelle = String(z.tabelle == null ? "" : z.tabelle).trim();
+  const id = String(z.id == null ? "" : z.id).trim();
+  const name = typeof z.name === "string" && z.name.trim() ? z.name.trim() : "";
+  const roh = tabelle && id ? `${tabelle}|${id}` : (tabelle || id);
+  const wer = name || id;
+  if (!wer) return { text: "", roh };
+  const tab = Object.prototype.hasOwnProperty.call(FESTE_TABELLEN, tabelle)
+    ? tt(FESTE_TABELLEN[tabelle]) : "";
+  return { text: tab ? `${tab} ${wer}` : wer, roh };
 }
