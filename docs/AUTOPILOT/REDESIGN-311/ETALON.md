@@ -120,10 +120,20 @@ await sleep(400);
 
 Les trois vues du Nachweis du script le font désormais. **Et la règle vaut pour les deux faces** : on ouvre ce qui se replie avant de MESURER (faute 12) **et** avant de PHOTOGRAPHIER (celle-ci).
 
+### La seizième : lire une tranche de fichier sans savoir où elle commence
+
+Mesurée par la fenêtre 2 sur `styles.js`. Une tranche de fichier qui **commence au milieu d'un commentaire d'en-tête** fait passer tout le corps de ce commentaire pour du code : les mots y deviennent des sélecteurs, les deux-points des déclarations, et l'outil compte des règles qui n'existent pas.
+
+La feuille de cette maison porte des commentaires de trente lignes au-dessus de chaque bloc : le cas n'est pas rare, il est la norme.
+
+**Le critère juste :** l'état « dans un commentaire » ne se devine pas au début de la tranche, il **se calcule depuis le début du fichier**. Script versionné : `scripts/handbuch/inventaire-311-fenetre2.mjs`.
+
+C'est la quatrième de la même famille, avec les n° 9, 11 et 13 : **la lecture est juste, le critère est faux**. Elles se reconnaissent à ceci qu'elles rendent un résultat plausible, jamais un vide, et qu'elles ont donc l'air de travailler.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
-2. Aucun `!important` neuf (plafond 103), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
+2. Aucun `!important` neuf (**plafond 102** depuis le 01.10 ; un plafond ne remonte jamais derrière celui qui l'a fait descendre), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
 3. Aucun `outline:none` sans anneau de remplacement.
 4. **Aucun `data-anker` déplacé ni renommé.** Ils portent les recettes de la clause 310, et quatre fenêtres écrivent des sondes dessus en ce moment. Redessiner, c'est changer la mise en page, pas les prises.
 
