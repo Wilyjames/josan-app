@@ -6602,3 +6602,21 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    si la garde de la session de la fenêtre 1 refuse la commande de production,
    le second ordinateur ou la main de Wilfrid la passe, jamais une autre
    fenêtre à qui la sienne l'a refusée.]
+
+« corrige urgement egalement ceci ..les menu n ont pas de notification..c est pas normal » (01.10.2026, 14h00 à l'horloge de la machine, Wilfrid, CEO, absent, avec une capture du menu mobile de la production : Bestätigungen 1, Durchführung « — », Mitteilungen 3, Anträge 1, Abwesenheiten « — »)
+
+[→ (305) LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret
+   gris voulait dire « non mesuré », et il l'était vraiment : la coque ne
+   produisait pas les sources de ces entrées. Deux causes, deux remèdes. ① La
+   fenêtre 6 a déjà corrigé que la pastille comptait des LIGNES et non des CAS
+   (3cf66fca, « 1 » là où sept Schichten attendaient), et retiré le tiret
+   permanent ; c'est dans sa bascule. ② Mais retirer le tiret ne donne pas le
+   nombre : l'entrée Abwesenheiten n'a pas de SOURCE dans `menueWelt` (la
+   règle `abwesenheit_offen` lit `abwesenheitOffen`, que la coque ne produit
+   pas), et l'entrée Durchführung n'a AUCUNE règle de Schichten à confirmer. La
+   fenêtre 1 nourrit `abwesenheitOffen` dans App.jsx ; la fenêtre 6 écrit la
+   règle `durchfuehrung_offen` (les Schichten passées sans Zeitbefund confirmé)
+   avec sa condition de clôture. Et la règle générale, pour toutes les entrées
+   du menu de tous les profils : une pastille qui ne peut pas compter DIT ce
+   qu'elle ne lit pas dans son infobulle, mais une source qui existe dans la
+   coque se branche, et ce qui n'existe pas se construit.]
