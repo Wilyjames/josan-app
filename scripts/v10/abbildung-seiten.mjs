@@ -50,6 +50,27 @@ export function funktionenAusHtml(html) {
   return raus;
 }
 
+// ============================================================
+//  QUAND LE HTML A ÉTÉ RÉÉCRIT ET LE PDF NON (01.10.2026).
+//
+//  Le HTML et le PDF sont jumeaux du 05.09. Depuis, une fiche a été RÉÉCRITE
+//  dans le HTML sans que le PDF de 13 Mo soit refabriqué : son titre n'est
+//  plus celui que le document imprimé porte, et la recherche par titre ne la
+//  trouve plus nulle part. Sans cette table, la fonction tombe en « sans
+//  page » et la couverture passe de 469 à 468 : une fiche qui EXISTE et qui
+//  est IMPRIMÉE page 22 se lirait comme absente.
+//
+//  La table ne devine rien. Pour chaque identifiant, elle porte le titre tel
+//  que le PDF du 05.09 l'écrit encore, relevé dans le texte de la page. Le
+//  jour où le PDF sera refabriqué, la ligne disparaîtra d'elle-même : le titre
+//  du HTML se retrouvera, et la table ne servira plus. Elle NOMME donc une
+//  divergence au lieu de la cacher, et le script la compte à part.
+// ============================================================
+const PDF_ALTE_FASSUNG = Object.freeze({
+  "mitarbeiter-neue-version":
+    "Neue Version — le bandeau de mise à jour quand un déploiement de l app arrive pendant que",
+});
+
 const flach = (s) => String(s).replace(/\s+/g, " ").replace(/[›»«"'`]/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 const nurBuchstaben = (s) => String(s).toLowerCase().replace(/[^a-zà-ÿ0-9]+/g, "");
 
@@ -75,6 +96,7 @@ async function schreiben() {
 
   const karte = {};
   const fehlend = [];
+  const alteFassung = [];
   let cursor = 0;          // le document est lu dans l'ordre : une fonction ne recule pas
   for (const f of fns) {
     const ziel = flach(f.titel);
@@ -87,6 +109,13 @@ async function schreiben() {
       const b = nurBuchstaben(f.titel);
       for (let i = cursor; i < buchstabenSeiten.length && gefunden < 0; i++) if (buchstabenSeiten[i].includes(b)) gefunden = i;
       if (gefunden < 0) for (let i = 0; i < buchstabenSeiten.length && gefunden < 0; i++) if (buchstabenSeiten[i].includes(b)) gefunden = i;
+    }
+    // Le PDF porte encore l'ancienne rédaction de cette fiche : on la cherche
+    // par le titre IMPRIMÉ, nommé dans la table, jamais par approximation.
+    if (gefunden < 0 && PDF_ALTE_FASSUNG[f.id]) {
+      const alt = flach(PDF_ALTE_FASSUNG[f.id]);
+      for (let i = 0; i < flachSeiten.length && gefunden < 0; i++) if (flachSeiten[i].includes(alt)) gefunden = i;
+      if (gefunden >= 0) alteFassung.push(`${f.id} (page ${gefunden + 1}) : le PDF écrit encore « ${PDF_ALTE_FASSUNG[f.id]} »`);
     }
     if (gefunden < 0) { fehlend.push(f.titel); continue; }
     karte[f.id] = gefunden + 1;
@@ -102,6 +131,7 @@ async function schreiben() {
     funktionen: karte,
   }, null, 1) + "\n", "utf8");
   console.log(`pages: ${seiten.length} · fonctions: ${fns.length} · placées: ${Object.keys(karte).length}`);
+  if (alteFassung.length) console.log("placées par l'ancienne rédaction du PDF : " + alteFassung.join(" · "));
   if (fehlend.length) console.log("sans page :\n  " + fehlend.join("\n  "));
 }
 
