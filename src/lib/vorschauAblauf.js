@@ -569,6 +569,36 @@ export function ablaufVorschau({
   }
 
   const dossiers = [];
+  // ------------------------------------------------------------
+  //  UNE SOURCE NON LUE EST UN SEUL FAIT, PAS SOIXANTE-NEUF.
+  //
+  //  Première écriture de ce fichier : chaque personne du plan recevait un
+  //  dossier « validité inconnue » quand le dossier personnel n'avait pas été
+  //  lu. Mesuré sur un effectif réel, cela ferait soixante-neuf entrées dans la
+  //  file pour UN seul fait — « cette source n'a pas répondu » — et personne ne
+  //  lirait la soixante-dixième ligne. Pire : dire « cette personne a une pièce
+  //  de validité inconnue » quand on ne sait même pas quelles pièces existent
+  //  serait inventer la pièce.
+  //
+  //  Les deux sources muettes produisent donc UN dossier chacune, qui nomme
+  //  toutes les vacations qu'il couvre. Les deux autres ignorances restent
+  //  PERSONNELLES, parce qu'elles le sont vraiment : une personne que l'effectif
+  //  ne porte pas, et une date d'échéance illisible sur une pièce précise.
+  // ------------------------------------------------------------
+  const stummeQuellen = new Map();
+  const stummMerken = (quelle, person) => {
+    let s = stummeQuellen.get(quelle);
+    if (!s) {
+      s = {
+        key: `${quelle}|quelle-stumm`, quelle, dokumentId: null, name: "",
+        gueltigBis: null, stand: ABLAUF_STAND.UNBEKANNT,
+        grund: UNBEKANNT_GRUND.QUELLE_NICHT_GELESEN, funktionen: [], schichten: [],
+      };
+      stummeQuellen.set(quelle, s);
+    }
+    s.schichten.push(...person.schichten);
+  };
+
   for (const person of jePerson.values()) {
     // ① LA PERSONNE QUE L'EFFECTIF NE PORTE PAS. On ne peut juger aucune de
     //    ses pièces : c'est une ignorance, et elle se montre. Le même choix
@@ -603,24 +633,15 @@ export function ablaufVorschau({
         && text(d.mitarbeiterId) === person.maId);
       stuecke.push(...dokumenteJeStueck(meine, dokumentTypen, sd, person.schichten));
     } else {
-      // La source n'a pas répondu : on ne dit pas « aucune pièce n'expire ».
-      stuecke.push({
-        key: `${STUECK_QUELLE.DOKUMENT}|quelle-stumm`,
-        quelle: STUECK_QUELLE.DOKUMENT, dokumentId: null, name: "", gueltigBis: null,
-        stand: ABLAUF_STAND.UNBEKANNT, grund: UNBEKANNT_GRUND.QUELLE_NICHT_GELESEN,
-        funktionen: [], schichten: person.schichten,
-      });
+      // La source n'a pas répondu : on ne dit pas « aucune pièce n'expire »,
+      // et on ne le dit qu'UNE fois pour tout le monde.
+      stummMerken(STUECK_QUELLE.DOKUMENT, person);
     }
     // ③ LES TITRES.
     if (Array.isArray(qualis)) {
       stuecke.push(...scheineJeStueck(qualis, person.name, person.maId, person.schichten));
     } else {
-      stuecke.push({
-        key: `${STUECK_QUELLE.SCHEIN}|quelle-stumm`,
-        quelle: STUECK_QUELLE.SCHEIN, dokumentId: null, name: "", gueltigBis: null,
-        stand: ABLAUF_STAND.UNBEKANNT, grund: UNBEKANNT_GRUND.QUELLE_NICHT_GELESEN,
-        funktionen: [], schichten: person.schichten,
-      });
+      stummMerken(STUECK_QUELLE.SCHEIN, person);
     }
 
     for (const stueck of stuecke) {
@@ -630,6 +651,16 @@ export function ablaufVorschau({
         : null;
       dossiers.push(dossierBauen({ person, stueck, horizont, zweifel }));
     }
+  }
+
+  // LES SOURCES MUETTES, UN DOSSIER CHACUNE. Elles ne portent pas de personne :
+  // leur sujet est la source, et les vacations qu'elles couvrent sont nommées
+  // comme partout ailleurs.
+  for (const s of stummeQuellen.values()) {
+    dossiers.push(dossierBauen({
+      person: { schluessel: `quelle:${s.quelle}`, name: "", maId: "" },
+      stueck: s, horizont, zweifel: null,
+    }));
   }
 
   // L'ordre est DÉTERMINISTE : la première vacation concernée d'abord (« avant

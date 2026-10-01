@@ -43,6 +43,8 @@ const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WURZEL = path.resolve(HIER, "../../../..");
 const VERWALTUNG_SCHIRM = fs.readFileSync(
   path.join(WURZEL, "src/modules/verwaltung/components/VerwaltungBereich.jsx"), "utf8");
+const GF_COCKPIT = fs.readFileSync(
+  path.join(WURZEL, "src/modules/koordination/components/GfCockpit.jsx"), "utf8");
 
 // ------------------------------------------------------------
 //  LE MONDE INVENTÉ — celui du §2, en noms « Muster » et « Beispiel ».
@@ -304,6 +306,20 @@ describe("⑤ la section de Verwaltung est conditionnée, traduite, et sans bout
     expect(VERWALTUNG_SCHIRM).toContain("vorschau.verwaltung.schichten.");
     expect(VERWALTUNG_SCHIRM).toContain("VORSCHAU_SCHICHT_FENSTER");
     expect(VERWALTUNG_SCHIRM).toContain("weitere betroffen");
+  });
+
+  it("le cockpit de la GF ALIMENTE la file, et seulement sur une lecture complète", () => {
+    // Ce cockpit lit déjà le plan, l'effectif, le réglage et le dossier
+    // personnel : il appelle donc la lecture pure plutôt que d'attendre une
+    // prop que personne n'a posée.
+    expect(GF_COCKPIT).toContain("ablaufVorschau({");
+    expect(GF_COCKPIT).toContain("nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined");
+    // `null` par défaut : tant que l'hôte ne passe pas les titres, la source
+    // reste ABSENTE et la file écrit « nicht gemessen ». Un `[]` par défaut
+    // ferait dire « aucune pièce n'arrive à échéance » à qui n'a rien lu.
+    expect(GF_COCKPIT).toContain("qualis = null }) {");
+    expect(GF_COCKPIT, "il ne juge pas la validité lui-même")
+      .not.toContain("qualifikationFuer(");
   });
 
   it("la règle de la file est bien celle qui porte ces deux écrans", () => {

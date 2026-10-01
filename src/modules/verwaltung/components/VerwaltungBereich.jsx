@@ -35,7 +35,7 @@ import { klickbar } from "../../koordination/logic.js";
 // 01.10.2026 · S2 — les MOTS de la Vorschau viennent de sa lecture pure, jamais
 // d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
 // dictionnaire, `aktionLabel` compose la phrase et son compte.
-import { dossierText, erneuerungText, aktionLabel, ABLAUF_STAND } from "../../../lib/vorschauAblauf.js";
+import { dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from "../../../lib/vorschauAblauf.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
@@ -280,7 +280,12 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                         title={d.person.maId ? tt("Unterlagenkasten öffnen") : undefined}
                         {...(d.person.maId ? klickbar(() => setMaId(d.person.maId)) : {})}>
                         <div className="kf-item-h">
-                          <b className="kf-item-t">📅 {d.stueck.name || tt("zu ergänzen")}</b>
+                          {/* UNE SOURCE MUETTE N'A PAS DE NOM DE PIECE : son
+                              titre est son MOTIF, qui est une phrase du
+                              dictionnaire. « zu ergänzen » ne reste que pour un
+                              cas qu on n a pas prevu, et il se verrait. */}
+                          <b className="kf-item-t">📅 {d.stueck.name
+                            || tt(UNBEKANNT_GRUND_TEXT[d.stueck.grund] || "zu ergänzen")}</b>
                           {/* LE STATUT VIT DANS SA PASTILLE, jamais dans la
                               couleur d un bouton : une validite INCONNUE n est
                               pas une echeance constatee. */}

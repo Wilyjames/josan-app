@@ -201,16 +201,24 @@ describe("① une validité inconnue n'est ni valable ni échue", () => {
   it("une lecture PARTIELLE rend ce qu'elle sait ET nomme ce qui manque", () => {
     const v = ablaufVorschau({ weeks: [wocheKW42()], sd: SD, qualis: QUALIS, jetzt: JETZT });
     expect(v.stand.fehlendeQuellen).toEqual(["maDokumente"]);
-    // Le titre échu est là ; et l'absence du dossier personnel ne se tait pas :
-    // elle ouvre un dossier « inconnu » par personne concernée.
+    // Le titre échu est là ; et l'absence du dossier personnel ne se tait pas.
     const stand = new Set(v.dossiers.map((d) => d.stueck.stand));
     expect(stand.has(ABLAUF_STAND.ABGELAUFEN)).toBe(true);
     expect(stand.has(ABLAUF_STAND.UNBEKANNT)).toBe(true);
+    // UNE SOURCE MUETTE EST UN SEUL FAIT, PAS UN PAR PERSONNE. Huit personnes
+    // sont au plan : un dossier par personne ferait huit lignes pour dire une
+    // seule chose, et dirait au passage que CHACUNE porte une pièce dont on ne
+    // sait rien — alors qu'on ne sait pas même quelles pièces existent.
     const unbekannt = v.dossiers.filter((d) => d.stueck.stand === ABLAUF_STAND.UNBEKANNT);
-    expect(unbekannt.every((d) => d.stueck.grund === UNBEKANNT_GRUND.QUELLE_NICHT_GELESEN)).toBe(true);
-    expect(unbekannt.every((d) => dossierText(d) === VORSCHAU_TEXT.UNBEKANNT)).toBe(true);
+    expect(unbekannt).toHaveLength(1);
+    expect(unbekannt[0].stueck.grund).toBe(UNBEKANNT_GRUND.QUELLE_NICHT_GELESEN);
+    expect(unbekannt[0].person.name, "une source muette n'est pas la faute d'une personne").toBe("");
+    expect(dossierText(unbekannt[0])).toBe(VORSCHAU_TEXT.UNBEKANNT);
+    // Mais elle NOMME les vacations qu'elle couvre : les trente du plan
+    // (douze SA et dix-huit BÜP).
+    expect(unbekannt[0].anzahl).toBe(30);
     // Et l'inconnu ne se déguise pas en renouvellement manquant.
-    expect(unbekannt.every((d) => d.erneuerung.stand === ERNEUERUNG.UNBEKANNT)).toBe(true);
+    expect(unbekannt[0].erneuerung.stand).toBe(ERNEUERUNG.UNBEKANNT);
   });
 
   it("une date d'échéance ILLISIBLE rend la validité inconnue, pas échue", () => {
