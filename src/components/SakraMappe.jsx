@@ -128,8 +128,14 @@ export default function SakraMappe({
   // la bande ne montre que les gestes en file.
   unterwegs = null, maId = null, person = null,
 }) {
-  const leiste = <UnterwegsLeiste unterwegs={unterwegs} mappe={mappe} name={name} maId={maId}
-    person={person} onDokument={onDokument} />;
+  // La PORTE de la bande au registre des écrans : une ancre à elle, qui n'est
+  // pas une ancre de l'écran de la Mappe (le registre refuse qu'une ancre serve
+  // aux deux).
+  const leiste = (
+    <div className="sm-unterwegs" data-anker="sakra-mappe-unterwegs-tor">
+      <UnterwegsLeiste unterwegs={unterwegs} mappe={mappe} name={name} maId={maId}
+        person={person} onDokument={onDokument} />
+    </div>);
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
   if (!mappe || mappe.gemessen !== true) {

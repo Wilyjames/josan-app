@@ -26,7 +26,7 @@
 //     Leiste au geste humain ; reçues par la Leiste et le Verlauf.
 // ============================================================
 import { frischGelesen, gelesenVersion, ausstehendeSchreibungen, kontoAktuell } from "../storage.js";
-import { logEreignis } from "../verlauf.js";
+import { logEreignis as verlaufSchreiben } from "../verlauf.js";
 import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 import { dokumentAblage, DOKUMENTE_KEY, LN_ANSICHT, praesentierteEmpreinte } from "./ablage.js";
@@ -196,7 +196,7 @@ const STANDARD = () => ({
   einsaetzeFuer: null,
   drolen: () => profileMitAnsicht(LN_ANSICHT),
   melden: (liste) => notificationsRepository.sendeAlle(liste),
-  spur: (ev) => logEreignis(ev),
+  logEreignis: (ev) => verlaufSchreiben(ev),
   jetzt: () => new Date().toISOString(),
 });
 
@@ -351,7 +351,7 @@ async function reexamenMelden(o, g, grund, dokumente) {
   let gemeldet = 0;
   try { if (meldungen.length) { await o.melden(meldungen); gemeldet = meldungen.length; } } catch { gemeldet = 0; }
   try {
-    await o.spur({
+    await o.logEreignis({
       aktion: "ln_unterwegs_geste_reexamen", domaene: "dateien",
       akteur: txt(g.person && g.person.name) || null,
       ref: { typ: "dokument", id: g.dokumentId, version: g.version },
@@ -367,12 +367,12 @@ async function reexamenMelden(o, g, grund, dokumente) {
 }
 
 /** Écarter un geste avec son motif, et l'écrire au Verlauf (conception §8). */
-export async function gesteVerwerfenMitSpur(ereignisId, { konto = kontoAktuell(), von = "", grund = "", spur = logEreignis } = {}) {
+export async function gesteVerwerfenMitSpur(ereignisId, { konto = kontoAktuell(), von = "", grund = "", logEreignis = verlaufSchreiben } = {}) {
   const r = gesteVerwerfen(ereignisId, { konto, von, grund, am: new Date().toISOString() });
   if (r.refus) return r;
   const g = r.eintrag.geste;
   try {
-    await spur({
+    await logEreignis({
       aktion: "ln_unterwegs_geste_verworfen", domaene: "dateien", akteur: txt(von) || null,
       ref: { typ: "dokument", id: g.dokumentId, version: g.version },
       vorher: g.status === GESTE_STATUS.REEXAMEN ? "erneut prüfen" : "lokal erfasst", nachher: "verworfen",
@@ -384,11 +384,11 @@ export async function gesteVerwerfenMitSpur(ereignisId, { konto = kontoAktuell()
 }
 
 /** Faire revenir un geste du panier, et l'écrire au Verlauf. */
-export async function gesteWiederherstellenMitSpur(ereignisId, { konto = kontoAktuell(), von = "", spur = logEreignis } = {}) {
+export async function gesteWiederherstellenMitSpur(ereignisId, { konto = kontoAktuell(), von = "", logEreignis = verlaufSchreiben } = {}) {
   const r = gesteWiederherstellen(ereignisId, { konto, am: new Date().toISOString() });
   if (r.refus) return r;
   try {
-    await spur({
+    await logEreignis({
       aktion: "ln_unterwegs_geste_wiederhergestellt", domaene: "dateien", akteur: txt(von) || null,
       ref: { typ: "dokument", id: r.geste.dokumentId, version: r.geste.version },
       vorher: "verworfen", nachher: "lokal erfasst",

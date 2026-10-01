@@ -1265,7 +1265,7 @@ schirme.push({
   profile: ["mitarbeiter"],
   tueren: [{
     weg: "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
-    sicht: "ma", wirt: "src/components/SakraMappe.jsx", anker: ["sakra-mappe", "sakra-mappe-kopf"],
+    sicht: "ma", wirt: "src/components/SakraMappe.jsx", anker: ["sakra-mappe-unterwegs-tor"],
   }],
   anker: [
     "ln-unterwegs", "ln-unterwegs-lesestand", "ln-unterwegs-gelesen-am", "ln-unterwegs-nicht-gelesen",

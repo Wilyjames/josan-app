@@ -448,7 +448,7 @@ async function gesteOhneNetz(W, m, dokId, { zone = "sakra", ereignisId = "unt-ch
 
 const fang = () => {
   const cloches = [], spuren = [];
-  return { cloches, spuren, melden: async (l) => { cloches.push(...l); return l; }, spur: async (ev) => { spuren.push(ev); }, drolen: () => ["lnb", "chefin"] };
+  return { cloches, spuren, melden: async (l) => { cloches.push(...l); return l; }, logEreignis: async (ev) => { spuren.push(ev); }, drolen: () => ["lnb", "chefin"] };
 };
 
 describe("CHAÎNE · le réseau tombe, le geste attend, l'appareil se ferme, le réseau revient", () => {
