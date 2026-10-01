@@ -73,6 +73,14 @@ function messen(wurzelAusdruck) {
   for (const e of [root, ...alle]) {
     if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) {
       const ox = getComputedStyle(e).overflowX;
+      // 01.10, fenetre 3 : UN CHAMP DE SAISIE FAIT DEFILER SON PROPRE TEXTE,
+      // c est le comportement natif d un input. Sa boite ne sort pas de son
+      // cadre : c est sa VALEUR qui est plus longue que lui. L instrument le
+      // comptait comme un debordement et rendait 186 largeurs fautives sur
+      // les Kombinationen, toutes le meme champ. On le range a part, on ne le
+      // jette pas : une valeur qu on ne voit pas reste un sujet, mais ce n est
+      // pas celui-ci.
+      const istFeld = e.matches("input, textarea");
       // 01.10, fenetre 3 : le DEPASSEMENT seul ne se corrige pas. Pour poser
       // un plancher il faut la largeur RENDUE et la largeur DEMANDEE, et le
       // corps de la police qui les decide. Sans elles, on estime, et un seuil
@@ -81,7 +89,7 @@ function messen(wurzelAusdruck) {
       ueber.push({ el: name(e).slice(0, 90), um: e.scrollWidth - e.clientWidth,
         rendu: e.clientWidth, demande: e.scrollWidth, corps: st.fontSize,
         texte: (e.textContent || "").trim().slice(0, 40),
-        defileur: ox === "auto" || ox === "scroll" });
+        defileur: ox === "auto" || ox === "scroll" || istFeld, feld: istFeld });
     }
   }
   // le double defilement imbrique (etalon §4, sixieme faute) : un cadre qui
@@ -97,10 +105,20 @@ function messen(wurzelAusdruck) {
   out.ueberlaufBeispiele = ueber.slice(0, 6);
   // cibles
   const ziele = alle.filter((e) => e.matches("button, a[href], select, input:not([type=hidden]), textarea, [role=button], summary"));
-  const klein = ziele.filter((e) => e.getBoundingClientRect().height < 44 - 0.5);
+  // LA CIBLE EST CE QUE LE DOIGT TOUCHE. Une case a cocher de 44 px est une
+  // faute de dessin ; la charte veut une ETIQUETTE de 44 px autour d une case
+  // qui garde sa taille, et c est l etiquette que le doigt atteint. Mesure du
+  // 01.10 sur les Kombinationen : l instrument accusait la case de 28 px alors
+  // que son etiquette en fait 44. Meme famille que le depliant que la loi du
+  // pouce ne voyait pas.
+  const kiste = (e) => {
+    const l = e.closest("label");
+    return (l && l.contains(e) ? l : e).getBoundingClientRect();
+  };
+  const klein = ziele.filter((e) => kiste(e).height < 44 - 0.5);
   out.ziele = ziele.length;
   out.zieleUnter44 = klein.length;
-  out.zieleBeispiele = klein.slice(0, 8).map((e) => `${name(e).slice(0, 60)} ${e.getBoundingClientRect().height.toFixed(1)}px`);
+  out.zieleBeispiele = klein.slice(0, 8).map((e) => `${name(e).slice(0, 60)} ${kiste(e).height.toFixed(1)}px`);
   // mots coupes : caractere par caractere
   let coupes = 0; const coupeBsp = [];
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -159,7 +177,11 @@ function fegen(wurzelAusdruck, von, bis) {
     for (const e of [root, ...root.querySelectorAll("*")]) {
       if (e.clientWidth > 1 && e.scrollWidth > e.clientWidth + 1) {
         const ox = getComputedStyle(e).overflowX;
-        if (ox !== "auto" && ox !== "scroll") {
+        // Le balayage porte sa PROPRE boucle : la regle du champ de saisie,
+        // qui fait defiler son texte sans sortir de son cadre, doit y etre
+        // ecrite aussi. Mesure du 01.10 : corrigee d un seul cote, elle
+        // laissait 186 largeurs fautives sur les Kombinationen.
+        if (ox !== "auto" && ox !== "scroll" && !e.matches("input, textarea")) {
           ueber++;
           if (wer.length < 3) wer.push((e.tagName + "." + String(e.className || "").trim().split(/\s+/).join(".")).toLowerCase().slice(0, 60) + " +" + (e.scrollWidth - e.clientWidth));
         }
