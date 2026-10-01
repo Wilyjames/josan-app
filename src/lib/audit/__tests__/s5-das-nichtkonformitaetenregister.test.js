@@ -123,6 +123,63 @@ describe("UNITÉ · le statut se lit, il ne se pose pas", () => {
       .toEqual(["master", "chefin", "teamleiter"]);
   });
 
+  // 01.10.2026 · QM2 — LA MATRICE ÉTAIT PROUVÉE, LA PORTE NE L'ÉTAIT PAS.
+  //
+  //  Le point d'au-dessus tient les TROIS listes de la matrice. Il ne disait
+  //  rien de la garde du dépôt, et la garde, elle, nommait `nichtkonformitaet`
+  //  pour les ONZE portes : deux droits sur trois n'étaient jamais lus. Le
+  //  tort allait dans les deux sens — onze profils qui ont le droit de
+  //  SIGNALER étaient refusés, et le Qualitätsmanagement, qui ne doit PAS
+  //  clore, pouvait clore.
+  //
+  //  Il était inerte parce qu'aucun écran n'appelait ces portes. Il cesse de
+  //  l'être au moment où l'écran du registre les branche. Ces quatre cas le
+  //  JOUENT contre le vrai dépôt, au lieu de relire la table.
+  it("⑦ la porte de la SAISIE lit le droit de signaler : un profil de plus que l'évaluation", async () => {
+    sitzung("Heiner Muster", "kraftstoff");   // signale, n'évalue pas
+    const r = await erfassen({ titel: "Tankkarte ohne Beleg" });
+    expect(r.refus, r.refus && r.refus.text).toBeFalsy();
+    expect(r.nichtkonformitaet.titel).toBe("Tankkarte ohne Beleg");
+  });
+
+  it("⑧ le même profil ne peut PAS évaluer : la porte suivante le refuse avec son motif", async () => {
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    sitzung("Heiner Muster", "kraftstoff");
+    const r = await REG.bewerten({ id: n.id, schwere: "hoch", wesentlich: true, jetzt: T(2) });
+    expect(r.refus, "un profil qui signale ne doit pas évaluer").toBeTruthy();
+    expect(r.refus.code, "le refus de droit porte son propre code").toBe("keine_berechtigung");
+    expect(r.refus.grund, "le refus doit nommer le domaine refusé")
+      .toContain(SCHREIB_BEREICHE.nichtkonformitaet.label);
+  });
+
+  it("⑨ LA CHARNIÈRE : le Qualitätsmanagement évalue, et il ne CLÔT pas", async () => {
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    sitzung("Quirin Muster", "qm");
+    // il évalue : c'est sa matière
+    const b = await REG.bewerten({ id: n.id, schwere: "hoch", wesentlich: true, jetzt: T(2) });
+    expect(b.refus, b.refus && b.refus.text).toBeFalsy();
+    // il ne clôt pas : clore est une décision, et il ne donne pas d'ordre
+    const s = await REG.schliessen({ id: n.id, text: "erledigt", jetzt: T(3) });
+    expect(s.refus, "le Qualitätsmanagement ne doit pas pouvoir clore").toBeTruthy();
+    expect(s.refus.code).toBe("keine_berechtigung");
+    expect(s.refus.grund).toContain(SCHREIB_BEREICHE.nichtkonformitaet_abschluss.label);
+    // et il ne rouvre pas non plus, par la même porte
+    const w = await REG.wiedereroeffnen({ id: n.id, grund: "nochmal", jetzt: T(4) });
+    expect(w.refus, "rouvrir est la même décision que clore").toBeTruthy();
+  });
+
+  it("⑩ TÉMOIN POSITIF — le refus de ⑨ vient du DROIT, pas de l'état du dossier", async () => {
+    // Le même geste, par un profil qui a le droit de clore, est refusé pour
+    // une tout autre raison : l'efficacité n'est pas vérifiée. Sans ce témoin,
+    // ⑨ passerait aussi sur une porte cassée pour tout le monde.
+    sitzung("Gerda Muster", "chefin");
+    const { nichtkonformitaet: n } = await erfassen();
+    const s = await REG.schliessen({ id: n.id, text: "erledigt", jetzt: T(3) });
+    expect(s.refus.text).toBe(NK_REFUS.wirksamkeit_offen);
+  });
+
   it("les dix gestes ont leur libellé au Verlauf (k1676)", () => {
     for (const k of ["erfasst", "bewertet", "sofortmassnahme", "ursache", "massnahme",
       "korrektur_gemeldet", "wirksam", "nicht_wirksam", "geschlossen", "wiedereroeffnet",

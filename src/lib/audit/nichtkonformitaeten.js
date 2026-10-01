@@ -111,6 +111,13 @@ export const NK_REFUS = {
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
   schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
   ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
+  //  01.10.2026 · QM2 — LE REFUS DE DROIT PREND LA MÊME FORME QUE LES AUTRES.
+  //  Sans lui, la garde du dépôt LÈVE une exception pendant que les vingt et
+  //  un refus ci-dessus se RENDENT : l'écran aurait eu deux manières de
+  //  recevoir un non, et la seconde l'aurait fait tomber. Le motif précis de
+  //  la garde (quel profil, quel domaine) voyage dans `grund`, parce qu'un
+  //  refus sans motif n'apprend rien.
+  keine_berechtigung: "Keine Berechtigung für diesen Schritt.",
 };
 
 export const nkRefus = (code, extra) => ({ refus: { code, text: NK_REFUS[code], ...(extra || null) } });
@@ -586,5 +593,41 @@ async function aendern(id, von, drole, jetzt, machen) {
   };
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · QM2 — LA GARDE NE LISAIT QU'UN DROIT SUR TROIS.
+//
+//  CE QUI A ÉTÉ MESURÉ. La matrice porte TROIS domaines pour ce registre
+//  depuis ce matin, avec trois listes différentes et voulues :
+//    · `nichtkonformitaet_melden`      — SIGNALER, les quinze profils ;
+//    · `nichtkonformitaet`             — ÉVALUER et agir, quatre ;
+//    · `nichtkonformitaet_abschluss`   — CLORE et rouvrir, trois.
+//  La garde du dépôt, elle, nommait `nichtkonformitaet` pour les ONZE portes.
+//  Deux torts en découlaient, dans les deux sens :
+//    · onze profils qui ont le droit de SIGNALER étaient refusés à la porte ;
+//    · le Qualitätsmanagement, qui ne doit PAS clore, pouvait clore et
+//      rouvrir — exactement ce que le cloisonnement écrit le matin refuse.
+//
+//  POURQUOI PERSONNE NE L'AVAIT VU. Aucun écran n'appelle encore ces portes :
+//  le tort était inerte. Il cesse de l'être au moment où l'écran du registre
+//  les branche, et c'est pour cela qu'il se ferme AVANT lui et pas après.
+//
+//  AUCUN DROIT NEUF N'EST CRÉÉ ICI. Les trois domaines existaient déjà, avec
+//  leurs listes ; la garde cesse simplement d'en ignorer deux. C'est à cela
+//  que sert l'option `je` de `torWache`, et la maison s'en sert déjà ailleurs
+//  (ln/anfrageRepository.js, ln/managementRepository.js).
+// ------------------------------------------------------------
 export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
-  { nurLesen: ["liste"], wache: torWache("nichtkonformitaet") });
+  {
+    nurLesen: ["liste"],
+    wache: torWache("nichtkonformitaet", {
+      je: {
+        erfassen: "nichtkonformitaet_melden",
+        schliessen: "nichtkonformitaet_abschluss",
+        wiedereroeffnen: "nichtkonformitaet_abschluss",
+      },
+    }),
+    //  Le refus de droit se REND, comme les vingt et un autres, au lieu de
+    //  lever. Même forme, donc un seul chemin dans l'écran qui appellera ces
+    //  portes. C'est l'idiome de `lib/dokument/ablage.js`.
+    verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
+  });
