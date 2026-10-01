@@ -7059,3 +7059,28 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    identifier le blocage, le lever, semer. Wilfrid autorise donc
    explicitement l'écriture des données de semis sur le STAGING par cette
    fenêtre. La production reste la main de Wilfrid.]
+
+« 2. Non le josan assistant doit pouvoir lire les disponibilite , les fonctions des mitarbeiter et repondre librement..ne doit pas se limiter a ce qui a deja ete planifier »
+
+[→ (327) LE JOSAN-ASSISTENT LIT LES DISPONIBILITÉS ET LES FONCTIONS DES
+   MITARBEITER, ET RÉPOND LIBREMENT. Reçu le 01.10.2026 à 19h25, en réponse
+   à la limite que j'avais laissée (« Wer kann » ne répondait que depuis le
+   Wochenplan). Trois exigences. Un : à « wer kann am … arbeiten », il ne
+   s'arrête pas à ce qui est planifié ; il dit qui PEUT travailler ce jour,
+   d'après la disponibilité déclarée, les absences, les fonctions et les
+   Nachweise de chacun. Deux : il répond sans exiger d'abord une fonction et
+   un horaire ; ces précisions affinent la réponse, elles ne la conditionnent
+   pas. Trois : il le fait partout, dans son écran comme dans le Wochenplan.
+   Trois états restent la règle : une disponibilité non déclarée se dit
+   « ohne Angabe », jamais « disponible ».]
+
+« J ai demander a une des fenetre d update le plannungsasistant et ce n a tjrs pas ete fait.. »
+
+[→ (328) LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST
+   PAS FAITE. Reçu le 01.10.2026 à 19h16, avec une capture du téléphone
+   (19h14, Wochenplan KW 40, production) : « Planungsqualität : 1 ×
+   Entfernung nicht berechnet », « Entfernungs-Matrix : nichts zu berechnen,
+   keine Baustellen-Adresse hinterlegt, 60 / 86 mit Startadresse », « Barème :
+   Kein Barème hinterlegt, Standardgewichte », « Optimierbar 0 / 2 ». La
+   fenêtre 1 retrouve l'ordre d'origine dans le Wortlaut des autres fenêtres,
+   dit où il en est, et le fait exécuter.]
