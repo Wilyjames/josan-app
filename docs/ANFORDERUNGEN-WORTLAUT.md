@@ -6922,3 +6922,26 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de la clause 249 (la complétude avant le mot déficit) reste, mais le
    montant et la phrase ne se disent qu'une fois, dans la bande, et le
    verdict y renvoie en quelques mots. Fenêtre 5.]
+
+« L option frage an Josan doit etre un module a lui tt seule...il doit etre professionaliser.. avec plusieurs gadjet..extend son concept a une autre dimension...on doit mm pouvoir lui poser des questions vocales si possible..bref je veux que u fasses de ca un modules avec plusisuers options »
+
+[→ (319) « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL,
+   À PLUSIEURS OPTIONS, AVEC LA VOIX SI POSSIBLE. Ce que S8 a livré (trois
+   questions reconnues dans six langues, un Faktenraum, une formulation
+   déterministe, un geste par la porte de l'hôte) est l'étage de base ; il
+   cesse d'être un panneau posé dans le Wochenplan et dans l'onglet Heute
+   pour devenir un module de la maison (src/modules/assistent), avec son
+   entrée de menu, son écran, son registre d'écrans, ses droits par profil
+   et ses bancs. Les options qu'il reçoit, chacune comme un gadget nommé :
+   l'historique des questions posées et de leurs réponses, les questions
+   favorites et les exemples cliquables par profil, la dictée vocale et la
+   lecture à voix haute de la réponse (par les moyens du navigateur et de
+   l'appareil, et seulement quand ils tiennent la parole sur l'appareil ou
+   que la personne l'accepte : rien ne sort de la maison sans qu'elle le
+   sache, décision 56), les gestes rapides depuis une réponse (ouvrir, faire
+   suivre, préparer), et une dimension de plus : des familles de questions
+   neuves (où en est un chantier, qui manque demain, qu'est-ce qui expire,
+   combien coûte) tirées des mêmes fonctions qui servent déjà les écrans,
+   jamais d'un calcul à part. Aucun modèle externe, aucun texte qui part
+   hors de la maison. Un concept court précède le code (version 1 fait foi,
+   clause 274), puis la mission S9.]
