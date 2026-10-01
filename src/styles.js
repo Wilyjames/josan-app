@@ -10599,6 +10599,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-wert{min-width:0;overflow-wrap:break-word}
 .bei-zeile .gf{flex:1 1 180px;min-width:0}
 .bei-zeile .inp{min-height:var(--tap)}
+/* 01.10.2026 · KastenAuftrag : Kunde, Vorlage et numéros du donneur d'ordre, au Kasten. */
+.kauf{min-width:0;flex:1 1 auto}
+.kauf>summary{cursor:pointer;list-style:none;min-height:var(--tap)}
+.kauf>summary::-webkit-details-marker{display:none}
+.kauf-pfeil{margin-left:auto;color:var(--tx-muted);transition:transform .15s}
+.kauf:not([open]) .kauf-pfeil{transform:rotate(-90deg)}
+.kauf-b{margin-top:var(--sp-2)}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}

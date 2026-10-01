@@ -62,9 +62,10 @@
 //     Wortlaut 254 : « le eigentum du maßnahme se lit egalement dans le panel
 //     du baustelle (wochenplannung) … tu prend tout ces infos la bas ». Le
 //     Baustellenkasten porte donc sa marque (`block.eigentum`), et chaque jour
-//     la sienne : pour un jour, le Schicht-Detail prime quand il tranche,
-//     sinon le Kasten parle (`tagEigentum`). Deux jours qui se contredisent
-//     restent « gemischt » : le Kasten ne départage pas deux jours décidés.
+//     la sienne. Depuis le 01.10.2026, le Kasten décide dès qu'il tranche, et
+//     la Maßnahme entraîne Personal, Material et Leistung (`tagEigentum`) ; le jour importé ne parle
+//     que quand le Kasten se tait, et deux tels jours qui se contredisent
+//     restent « gemischt ».
 //
 //  ⑦ UNE CHECKLISTE PAR A-NUMMER, SUR TOUS SES JOURS — Wortlaut 246 : « le
 //     checkliste ne se fait que sur un chantier qui a un A-Nummer unique ».
@@ -523,11 +524,23 @@ function istSchichtTag(b, d) {
 }
 
 /**
- *  LA PROPRIÉTÉ D'UN JOUR (règle ④, Wortlaut 254) : le Schicht-Detail prime
- *  quand il tranche la Maßnahme, sinon le Baustellenkasten parle. La firme du
- *  Kasten ne vient qu'avec une Maßnahme « fremd » qui n'en nomme pas.
+ *  LA PROPRIÉTÉ D'UN JOUR.
  *
- *  `herkunft` dit d'où vient la Maßnahme (« schicht » ou « kasten ») : un
+ *  01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+ *  aller chez josan ( personal , material , leistung usw..) si c est une
+ *  fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
+ *
+ *  DEUX RÈGLES CHANGENT, et la clause de 254 qui faisait primer le jour tombe
+ *  avec elles :
+ *   · LE KASTEN DÉCIDE dès qu'il a tranché. Le menu du Schicht-Detail a
+ *     disparu, donc plus personne ne peut corriger un jour à la main ; laisser
+ *     un jour importé (« Maßnahme ist nicht von Josan ») battre le Kasten
+ *     rendrait la marque du Kasten impuissante sur ce jour, sans un geste
+ *     pour la reprendre. Le jour ne parle plus que quand le Kasten se tait.
+ *   · LA MAßNAHME ENTRAÎNE LE RESTE. Personal, Material et Leistung prennent
+ *     la valeur de la Maßnahme, quelle que soit leur ancienne valeur au jour.
+ *
+ *  `herkunft` dit d'où vient la Maßnahme (« kasten » ou « schicht ») : un
  *  écran qui la montre ne laisse pas croire que le jour a été décidé à la
  *  main. Rend `null` quand ni le jour ni le Kasten ne disent rien — l'absence
  *  reste une absence, jamais un objet vide.
@@ -539,12 +552,16 @@ export function tagEigentum(tag, kasten) {
   const tagTrancht = !!mTag && mTag !== AUFTRAG.UNBEKANNT;
   const mKasten = txt(k && k.massnahme);
   const kastenTrancht = !!mKasten && mKasten !== AUFTRAG.UNBEKANNT;
-  if (!t && !kastenTrancht) return null;
-  const out = { ...(t || {}) };
-  if (tagTrancht) out.herkunft = "schicht";
-  else if (kastenTrancht) { out.massnahme = mKasten; out.herkunft = "kasten"; }
-  if (out.massnahme === AUFTRAG.FREMD && !txt(out.firma) && mKasten === AUFTRAG.FREMD && txt(k.firma)) {
-    out.firma = txt(k.firma);
+  if (!kastenTrancht && !tagTrancht) return null;
+  const m = kastenTrancht ? mKasten : mTag;
+  const out = { massnahme: m, personal: m, material: m, leistung: m,
+    herkunft: kastenTrancht ? "kasten" : "schicht" };
+  // La firme : celle du Kasten d'abord quand c'est lui qui décide, sinon celle
+  // du jour. Une firme ne s'écrit que pour une Fremdfirma — jamais à côté de
+  // « Josan ».
+  if (m === AUFTRAG.FREMD) {
+    const firma = (kastenTrancht && txt(k.firma)) || txt(t && t.firma) || txt(k && k.firma);
+    if (firma) out.firma = firma;
   }
   return out;
 }
@@ -1091,10 +1108,10 @@ export function checklisteEntwurf(bund, { akte = null, verbrauchIndex = null } =
   // tout le chantier, ou au Schicht-Detail pour un jour — le motif dit les deux.
   if (auftrag.auftrag === AUFTRAG.UNBEKANNT) {
     offen.push(manko("auftrag", "Eigentum der Maßnahme", true,
-      "Weder im Baustellenkasten des Wochenplans noch im Schicht-Detail ist festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B ausgefüllt wird — es wird nicht geraten."));
+      "Im Baustellenkasten des Wochenplans ist nicht festgelegt, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Davon hängt ab, ob Abschnitt A oder B ausgefüllt wird, und es wird nicht geraten."));
   } else if (auftrag.auftrag === AUFTRAG.GEMISCHT) {
     offen.push(manko("auftrag", "Eigentum der Maßnahme", true,
-      "Die Tage dieser A-Nummer widersprechen sich: an einigen ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma. Eine Checkliste gehört zu einem Auftrag — der Widerspruch wird im Schicht-Detail aufgelöst."));
+      "Die importierten Tage dieser A-Nummer widersprechen sich: an einigen ist die Maßnahme von JOSAN, an anderen von einer Fremdfirma. Im Baustellenkasten des Wochenplans festlegen, wem die Maßnahme gehört; die Festlegung gilt für alle Tage."));
   }
 
   // La DOKUMENTATION est la même quelle que soit la section : Betra et SiPla

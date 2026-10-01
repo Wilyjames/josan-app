@@ -42,29 +42,23 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 // Wortlaut 257 : la regle du gabarit vit dans `lib/kunden.js` et LnwVorbereitung
 // la cite deja. Ce panneau la CITE lui aussi, il ne la recopie pas.
-import { rollenCodeFuer, lnwTypFuerKunde } from "../../../lib/kunden.js";
-import { gleicherName } from "../../../lib/format.js";
-// 30.09.2026 · P5 — les deux champs de la maison : la date qui s'affiche
-// comme la maison l'écrit, et la saisie qui attend avant d'écrire.
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import { rollenCodeFuer } from "../../../lib/kunden.js";
+// 30.09.2026 · P5 — la saisie qui attend avant d'écrire.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+// 01.10.2026 — la Vorlage et les libellés des numéros se lisent avec la MÊME
+// règle que le Baustellenkasten, où ils se saisissent désormais.
+import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
 import {
-  VORLAGE, VORLAGEN, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_MODI, MATERIAL_STATI,
-  KOPF_FELDER, ARTIKEL_KATALOG, artikelVon, spaltenVorlage,
-  nachweisNormalisieren, lnwTagNormalisieren, materialZeileNormalisieren,
-  vorlageSetzen, kopfSetzen, materialSetzen, materialEntfernen, materialStatusSetzen,
+  VORLAGE, AUFTRAGNEHMER, MATERIAL_MODUS, MATERIAL_STATI,
+  KOPF_FELDER, artikelVon, spaltenVorlage,
+  nachweisNormalisieren, lnwTagNormalisieren,
+  materialEntfernen, materialStatusSetzen,
+  nachweisMaterial, planStatusSetzen, kopfMitPlan,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
   vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
 } from "../../../lib/nachweis.js";
 
-/** Le libelle allemand d'un champ du Kopf. Il passe par `tt()` a l'usage :
- *  cette table ne fait que nommer, elle ne traduit pas. */
-const KOPF_LABEL = {
-  anr: "A-Nummer (Baumaßnahme)", ort: "Ort / Strecke", sapIh: "SAP / IH-Nummer",
-  interneNr: "interne Nr. / Objektnr.", aar: "AAR-Nummer", bahnstelle: "Bahnstelle",
-  rahmenkostenstelle: "Rahmenkostenstelle",
-};
 const MODUS_LABEL = {
   [MATERIAL_MODUS.AUFENTHALT]: "Aufenthalt", [MATERIAL_MODUS.TAEGLICH]: "täglich auf und ab",
 };
@@ -130,20 +124,31 @@ export default function NachweisPanel({
   // lettre reste ouverte et son motif est nomme.
   kunde = null,
   nurLesen = false,
+  // 01.10.2026 · Wilfrid : « Nummer der auftragsgeber , materiel der baustelle
+  // , teamdes tages doivent etre prise dan le baustellekaste ( la ou on
+  // einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail) ».
+  // Ce que le Kasten porte déjà arrive ici pour être LU : le matériel planifié
+  // (`materialAusPlan`, `null` quand l'hôte ne le passe pas), le Kunde,
+  // l'A-Nummer et le lieu du jour.
+  planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
   onNachweisAendern, onLnwAendern, onPersonAendern,
 }) {
   // Le refus a SON champ. `SchichtDetail` a deja paye, le 29.09, ce que coute
   // un champ d'erreur partage : « annuler la copie » effacait un refus qui
   // n'avait rien a voir avec elle.
   const [fehler, setFehler] = useState("");
-  const [neueZeile, setNeueZeile] = useState({ artikel: "", menge: "", von: "", bis: "", modus: "" });
   // Wortlaut 262 : la ligne dont les statuts du jour sont dépliés (-1 : aucune).
   const [statusOffen, setStatusOffen] = useState(-1);
 
   const lesen = nurLesen === true;
   const n = nachweisNormalisieren(nachweis) || {};
   const l = lnwTagNormalisieren(lnw) || {};
-  const material = Array.isArray(n.material) ? n.material : [];
+  // Le plan d'abord, puis ce qui avait été saisi ici avant le 01.10 pour un
+  // article que le plan ne porte pas (`nachweisMaterial`).
+  const material = planMaterial !== null
+    ? nachweisMaterial(n, planMaterial)
+    : (Array.isArray(n.material) ? n.material : []).map((z, i) => ({ ...z, quelle: "schicht", index: i }));
+  const kopf = kopfMitPlan(n, { anr: planAnr, ort: planOrt });
 
   // ------------------------------------------------------------
   //  Wortlaut 257 (30.09.2026) — LE NOM DU KUNDE NOMME SON GABARIT.
@@ -171,11 +176,10 @@ export default function NachweisPanel({
   //  RIEN N EST ECRIT. La deduction est une lecture, pas une decision prise a
   //  la place de quelqu un : le magasin garde ce qu un humain y a mis.
   // ------------------------------------------------------------
-  const kundenName = String(n.kunde || "").trim() || String((kunde && kunde.name) || "").trim();
-  const kundenAkte = kunde && kundenName && gleicherName(kunde.name, kundenName) ? kunde : null;
-  const abgeleitet = lnwTypFuerKunde(kundenAkte || (kundenName ? { name: kundenName } : null));
-  const vorlageVonHand = n.vorlage || "";
-  const vorlage = abgeleitet.typ || vorlageVonHand;
+  const vk = vorlageDesKastens(n, planKunde, kunde);
+  const kundenName = vk.kunde;
+  const abgeleitet = vk.abgeleitet;
+  const vorlage = vk.vorlage;
   const spalten = spaltenVorlage(vorlage);
 
   // Les gestes sortent d'ici sous forme NEUVE ; rien d'autre ne quitte ce
@@ -204,7 +208,7 @@ export default function NachweisPanel({
        du `<thead>` viennent de `spalten`, celles de la ligne viennent d'ici :
        si l'un lisait le gabarit déduit et l'autre celui du magasin, la ligne
        ne tomberait plus sous ses propres titres. Une seule valeur les tient. */
-    nachweis: vorlage === (n.vorlage || "") ? n : { ...n, vorlage },
+    nachweis: { ...n, vorlage, material },
     lnwTag: l, tag: datum, sakraName, wochentag,
     buchstabe: sakraPerson
       ? buchstabeFuer({
@@ -218,109 +222,48 @@ export default function NachweisPanel({
     <section className="nw" data-anker="nw" aria-label={tt("Nachweis dieser Schicht")}>
       {fehler && <div className="field-fehler nw-fehler" role="alert" data-anker="nw-fehler">{fehler}</div>}
 
-      {/* ---------------- KUNDE & VORLAGE ---------------- */}
-      <Sektion anker="nw-kunde" titel="Kunde & Vorlage" offen zahl={vorlage ? tt(vorlage) : tt(ZU_ERGAENZEN)}>
-        <label className="field" data-anker="nw-kunde-f">
-          <span className="lbl">{tt("Kunde der Baustelle")}</span>
-          {/* 30.09.2026 · P5 (Wortlaut 249) — LA SAISIE N'ÉCRIT PLUS À CHAQUE
-              LETTRE. Ce champ appelait la porte à chaque frappe : « Musterbau »
-              faisait neuf écritures, dont huit d'un nom inachevé, et chacune
-              pouvait se heurter au refus du mois clos. `GeduldigesFeld` garde
-              la frappe et ne remet la valeur qu'une fois, quand la personne a
-              fini. Ce que la valeur vaut ne change pas d'un caractère. */}
-          {lesen
-            ? <span className="nw-wert">{n.kunde || tt(ZU_ERGAENZEN)}</span>
-            : <GeduldigesFeld className="inp" value={n.kunde || ""} placeholder={tt(ZU_ERGAENZEN)}
-              aria-label={tt("Kunde der Baustelle")} ankerName="nw-kunde-f"
-              onCommit={(v) => nwAendern(() => vorlageSetzen(n, { kunde: v }))} />}
-          <Erklaerung feld="kunde" />
-        </label>
-
-        <div className="field" data-anker="nw-vorlage-f">
-          <span className="lbl">{tt("Vorlage")}</span>
-          <div className="nw-wahl">
-            {VORLAGEN.map((v) => (
-              <button key={v} type="button" className={"chip-pick" + (vorlage === v ? " on" : "")}
-                data-anker={"nw-vorlage-" + v} disabled={lesen || !!abgeleitet.typ}
-                aria-pressed={vorlage === v ? "true" : "false"}
-                /* Wortlaut 257 : grisé, il dit LEQUEL des deux motifs le grise
-                   (S38). Un bouton muet renvoie chercher un réglage qui
-                   n'existe pas. */
-                title={lesen ? tt("Dieser Monat ist abgeschlossen")
-                  : abgeleitet.typ ? tt("Vorlage nach Kunde festgelegt")
-                    : tt("Vorlage wählen")}
-                onClick={() => nwAendern(() => vorlageSetzen(n, { vorlage: vorlage === v ? "" : v }))}>
-                {v}
-              </button>
-            ))}
-          </div>
-          {/* Wortlaut 257 — D'OÙ VIENT LE GABARIT. Déduit du nom, il porte la
-              pastille ambre et le titre nomme la règle ; posé sur la fiche du
-              Kunde, il porte la bleue. Les mots sont ceux de
-              `LnwVorbereitung` : deux écrans qui disent la même chose la
-              disent avec les mêmes mots. */}
-          {abgeleitet.typ &&
-            <span className={"wchip " + (abgeleitet.quelle === "name" ? "amber" : "blue")}
-              data-anker="nw-vorlage-quelle" data-quelle={abgeleitet.quelle || ""}
-              title={abgeleitet.quelle === "name"
-                ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
-                : tt("Vorlage in den Kundenstammdaten gewählt")}>
-              {/* Le NOM du gabarit, pas son libellé long : « InfraGO »,
-                  « FWD » et « FSG » sont les mêmes mots dans les cinq
-                  langues, et ce sont ceux que portent les trois pastilles
-                  juste au-dessus. */}
-              {abgeleitet.typ}
-              {abgeleitet.quelle === "name"
-                ? <> · {tt("aus dem Kundennamen")}</>
-                : <> · {tt("aus den Kundenstammdaten")}</>}
-            </span>}
-          {/* Un choix fait à la main AVANT la clause ne s'efface pas en
-              silence : il se lit, et la règle dit qui l'emporte. */}
-          {abgeleitet.typ && vorlageVonHand && vorlageVonHand !== abgeleitet.typ &&
-            <span className="nw-folge" data-anker="nw-vorlage-vonhand">
-              {tt("Von Hand gewählt, doch der Kundenname entscheidet")}: {vorlageVonHand}
-            </span>}
-          {/* L Auftragnehmer n'est PAS un reglage : les trois manuels l'ecrivent
-              en toutes lettres. On le MONTRE pour que personne ne le cherche. */}
-          <span className="nw-folge" data-anker="nw-auftragnehmer">
-            {tt("Auftragnehmer")}: {vorlage ? AUFTRAGNEHMER[vorlage] : tt(ZU_ERGAENZEN)}
+      {/* ---------------- AUS DEM BAUSTELLENKASTEN ----------------
+          01.10.2026 · Wilfrid : ces données appartiennent au chantier et se
+          saisissent UNE fois, au Baustellenkasten (bloc « Auftrag und
+          Nachweis »). Ici elles se LISENT, pour qu'on voie ce que le Nachweis
+          imprimera, sans pouvoir les ressaisir une deuxième fois. */}
+      <Sektion anker="nw-kasten" titel="Aus dem Baustellenkasten"
+        zahl={vorlage ? vorlage : tt(ZU_ERGAENZEN)}>
+        <p className="field-hilfe" data-anker="nw-kasten-hinweis">
+          {tt("Kunde, Vorlage und Nummern des Auftraggebers werden im Baustellenkasten eingetragen und gelten für alle Tage.")}
+        </p>
+        <div className="nw-kopf-vor" data-anker="nw-kunde">
+          <span><b>{tt("Kunde")}</b>: {kundenName || tt(ZU_ERGAENZEN)}</span>
+          <span data-anker="nw-vorlage-quelle" data-quelle={abgeleitet.quelle || ""}>
+            <b>{tt("Vorlage")}</b>: {vorlage || tt(ZU_ERGAENZEN)}
+            {abgeleitet.typ ? " · " + (abgeleitet.quelle === "name" ? tt("aus dem Kundennamen") : tt("aus den Kundenstammdaten")) : ""}
+          </span>
+          <span data-anker="nw-auftragnehmer">
+            <b>{tt("Auftragnehmer")}</b>: {vorlage ? AUFTRAGNEHMER[vorlage] : tt(ZU_ERGAENZEN)}
             {vorlage === VORLAGE.INFRAGO ? " · " + tt("Auftraggeber") + ": DB Infrago AG" : ""}
           </span>
-          <Erklaerung feld="vorlage" />
+        </div>
+        <div className="nw-kopf-vor" data-anker="nw-kopf">
+          {KOPF_FELDER.map((f) => (
+            <span key={f} data-anker={"nw-kopf-" + f}>
+              <b>{tt(KOPF_LABEL[f])}</b>: {kopf[f] || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
+            </span>
+          ))}
         </div>
       </Sektion>
 
-      {/* ---------------- NUMMERN DES AUFTRAGGEBERS ---------------- */}
-      <Sektion anker="nw-kopf" titel="Nummern des Auftraggebers"
-        zahl={String(KOPF_FELDER.filter((f) => (n.kopf || {})[f]).length) + "/" + String(KOPF_FELDER.length)}>
-        {KOPF_FELDER.map((f) => (
-          <label key={f} className="field" data-anker={"nw-kopf-" + f}>
-            <span className="lbl">{tt(KOPF_LABEL[f])}</span>
-            {lesen
-              ? <span className="nw-wert">{(n.kopf || {})[f] || tt(ZU_ERGAENZEN)}</span>
-              : <GeduldigesFeld className="inp" value={(n.kopf || {})[f] || ""} placeholder={tt(ZU_ERGAENZEN)}
-                aria-label={tt(KOPF_LABEL[f])} ankerName={"nw-kopf-" + f}
-                onCommit={(v) => nwAendern(() => kopfSetzen(n, f, v))} />}
-            <Erklaerung feld={f} />
-          </label>
-        ))}
-        {/* « BÜNDELMASSNAHME ZU » A QUITTÉ CET ÉCRAN (clause 239, 29.09 :
-            « le numero bundesmaßnahme zu n est pas important. tu enleve ca »).
-            La case existe sur le gabarit FWD et elle reste VIDE : le moteur ne
-            l'écrit jamais, et elle ne se compte plus parmi les numéros du
-            donneur d'ordre. Les numéros déjà saisis se relisent encore
-            (`kopfNormalisieren`) — effacer ce que quelqu'un a tapé serait pire
-            que de ne pas l'imprimer — mais plus personne n'est invité à en
-            ajouter. */}
-      </Sektion>
-
-      {/* ---------------- MATERIAL DER BAUSTELLE ---------------- */}
+      {/* ---------------- MATERIAL DER BAUSTELLE ----------------
+          01.10.2026 — LE MATÉRIEL SE LIT DANS LE PLAN DU KASTEN. Il n'y a plus
+          de formulaire « Material hinzufügen » ici : le matériel se planifie
+          jour par jour dans le Baustellenkasten, et la commande du Nachweis en
+          découle (période, quantité). Le seul geste qui reste au jour est le
+          statut (Wortlaut 262), parce qu'il ne se déduit pas toujours. */}
       <Sektion anker="nw-material" titel="Material der Baustelle" zahl={String(material.length)}>
         {material.length === 0 && (
           <div className="empty" data-anker="nw-material-leer">
-            {tt("Für diese Baustelle ist kein Material bestellt.")}
+            {tt("Im Baustellenkasten ist für diese Baustelle kein Material geplant.")}
             <span className="empty-grund">
-              {tt("Ohne Bestellung bleiben die Materialspalten des Nachweises leer — sie werden nie geraten.")}
+              {tt("Ohne geplantes Material bleiben die Materialspalten des Nachweises leer — sie werden nie geraten.")}
             </span>
           </div>
         )}
@@ -332,7 +275,6 @@ export default function NachweisPanel({
                   <th>{tt("Material")}</th>
                   <th className="num">{tt("Menge")}</th>
                   <th>{tt("Zeitraum")}</th>
-                  <th>{tt("Art")}</th>
                   <th>{tt("Heute")}</th>
                   {!lesen && <th aria-label={tt("Entfernen")}></th>}
                 </tr>
@@ -342,28 +284,25 @@ export default function NachweisPanel({
                   const art = artikelVon(m.artikel);
                   const st = vorschauStatusAmTag(m, datum);
                   const gesetzt = (m.statusProTag && datum && m.statusProTag[datum]) || "";
+                  const ausPlan = m.quelle === "plan";
                   const spalteId = art && vorlage
                     ? art.spalte[vorlage === VORLAGE.FSG ? VORLAGE.FWD : vorlage] : null;
+                  const statusSetzen = (s) => nwAendern(() => (ausPlan
+                    ? planStatusSetzen(n, m.artikel, datum, s)
+                    : materialStatusSetzen(n, m.index, datum, s)));
                   return (
-                    <tr key={i} data-anker={"nw-material-z" + i}>
+                    <tr key={i} data-anker={"nw-material-z" + i} data-quelle={m.quelle || ""}>
                       <td>
-                        <span className="nw-art">{art ? art.kuerzel : (m.artikel || tt(ZU_ERGAENZEN))}</span>
-                        {/* Ce qui n'a pas de colonne le DIT ici, pas au moment de
-                            l'impression : « Material ohne Spalte steht nur in der
-                            Bemerkung » (les trois manuels). */}
+                        <span className="nw-art">{art ? art.kuerzel : (m.name || m.artikel || tt(ZU_ERGAENZEN))}</span>
                         <span className="nw-mini">
+                          {ausPlan ? tt("aus dem Plan") : tt("früher im Schicht-Detail eingetragen")}
+                          {" · "}
                           {vorlage
                             ? (spalteId
-                              ? tt("Spalte") + ": " + (spalten.find((s) => s.id === spalteId) || {}).kopf
+                              ? tt("Spalte") + ": " + (spalten.find((x) => x.id === spalteId) || {}).kopf
                               : tt("nur in der Bemerkung"))
                             : tt("Vorlage fehlt")}
                         </span>
-                        {/* UNE QUESTION OUVERTE SE MONTRE, elle ne dort pas
-                            dans un commentaire. Celle de « GS/SR » est close
-                            (clause 233 : la colonne est GSM-R), et aucun
-                            article ne porte plus de `offen` aujourd'hui — mais
-                            la porte reste, parce que le prochain matériel dont
-                            le sens est douteux devra se voir, pas se deviner. */}
                         {art && art.offen && (
                           <span className="nw-offen nw-mini" data-anker={"nw-material-offen" + i}>
                             {tt(art.offen)}
@@ -373,20 +312,14 @@ export default function NachweisPanel({
                       <td className="num">
                         {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge) + (m.einheit === "m" ? " m" : m.einheit === "h" ? " h" : "")}
                       </td>
-                      <td>{m.von && m.bis ? m.von + " → " + m.bis : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                      <td>{m.modus ? tt(MODUS_LABEL[m.modus]) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                      <td>{m.von && m.bis ? (m.von === m.bis ? m.von : m.von + " → " + m.bis) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
+                        {m.modus && !ausPlan ? <span className="nw-mini">{tt(MODUS_LABEL[m.modus])}</span> : null}</td>
                       <td>
-                        {/* Le STATUT se lit dans sa pastille, jamais dans un bouton
-                            (charte 4B.6). Absent, il dit POURQUOI. */}
                         {st
                           ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
                               title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
                           : <span className="wchip slate" title={tt("Ohne Datum, Zeitraum und Art lässt sich der Status nicht bestimmen")}>
                             {tt("nicht bestimmbar")}</span>}
-                        {/* Wortlaut 262 (30.09) : « lorsqu on programme ces materiaux on doit
-                            pouvoir mettre le statut du materiel et cela doit ressortir dans les
-                            LN ». Le statut se POSE ici, pour le jour affiché ; posé, il prime
-                            sur la déduction ; le même chip reappuyé le retire. */}
                         {!lesen && datum && (
                           <button type="button" className="linkbtn nw-status-oeffnen"
                             data-anker={"nw-material-status" + i + "-oeffnen"}
@@ -397,13 +330,13 @@ export default function NachweisPanel({
                         )}
                         {!lesen && datum && statusOffen === i && (
                           <div className="chips nw-status-chips" data-anker={"nw-material-status" + i}>
-                            {MATERIAL_STATI.map((s) => (
-                              <button key={s} type="button"
-                                className={"chip-pick" + (gesetzt === s ? " on" : "")}
-                                data-anker={"nw-material-status" + i + "-" + s.replace(/s+/g, "_")}
-                                aria-pressed={gesetzt === s ? "true" : "false"}
+                            {MATERIAL_STATI.map((x) => (
+                              <button key={x} type="button"
+                                className={"chip-pick" + (gesetzt === x ? " on" : "")}
+                                data-anker={"nw-material-status" + i + "-" + x.replace(/\s+/g, "_")}
+                                aria-pressed={gesetzt === x ? "true" : "false"}
                                 title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
-                                onClick={() => nwAendern(() => materialStatusSetzen(n, i, datum, gesetzt === s ? "" : s))}>{s}</button>
+                                onClick={() => statusSetzen(gesetzt === x ? "" : x)}>{x}</button>
                             ))}
                             <Erklaerung feld="status" />
                           </div>
@@ -411,9 +344,13 @@ export default function NachweisPanel({
                       </td>
                       {!lesen && (
                         <td>
-                          <button type="button" className="btn-danger nw-weg" data-anker={"nw-material-weg" + i}
-                            title={tt("Diese Materialzeile entfernen")}
-                            onClick={() => nwAendern(() => materialEntfernen(n, i))}>✕</button>
+                          {/* Une ligne du plan se retire dans le plan du Kasten ;
+                              seule une ligne saisie ici autrefois se retire ici. */}
+                          {!ausPlan && (
+                            <button type="button" className="btn-danger nw-weg" data-anker={"nw-material-weg" + i}
+                              title={tt("Diese Materialzeile entfernen")}
+                              onClick={() => nwAendern(() => materialEntfernen(n, m.index))}>✕</button>
+                          )}
                         </td>
                       )}
                     </tr>
@@ -423,81 +360,19 @@ export default function NachweisPanel({
             </table>
           </div>
         )}
-
-        {!lesen && (
-          <div className="nw-neu" data-anker="nw-material-neu">
-            <label className="field">
-              <span className="lbl">{tt("Material")}</span>
-              <select className="inp" value={neueZeile.artikel} aria-label={tt("Material")}
-                data-anker="nw-material-neu-artikel"
-                onChange={(e) => setNeueZeile((z) => ({ ...z, artikel: e.target.value }))}>
-                <option value="">{tt("bitte wählen")}</option>
-                {ARTIKEL_KATALOG.map((a) => (
-                  <option key={a.id} value={a.id}>{a.kuerzel} · {a.name}</option>
-                ))}
-              </select>
-              <Erklaerung feld="artikel" />
-            </label>
-            <label className="field">
-              <span className="lbl">{tt("Menge")}</span>
-              <input className="inp num" inputMode="decimal" value={neueZeile.menge}
-                aria-label={tt("Menge")} data-anker="nw-material-neu-menge" placeholder={tt(ZU_ERGAENZEN)}
-                onChange={(e) => setNeueZeile((z) => ({ ...z, menge: e.target.value }))} />
-              <Erklaerung feld="menge" />
-            </label>
-            {/* 30.09.2026 · P5 — LA DATE PASSE PAR LE CHAMP DE LA MAISON.
-                Ces deux champs étaient des `input type="date"` nus : l'ouvrier
-                y lit « tt.mm.jjjj », le gabarit du navigateur, et non la date
-                telle que la maison l'écrit. `DatumFeld` pose le calque
-                d'affichage par-dessus l'input natif et rend l'événement
-                d'origine INTACT — la valeur qui remonte reste l'ISO. */}
-            <label className="field">
-              <span className="lbl">{tt("von")}</span>
-              <DatumFeld className="inp" value={neueZeile.von} aria-label={tt("von")}
-                data-anker="nw-material-neu-von"
-                onChange={(e) => setNeueZeile((z) => ({ ...z, von: e.target.value }))} />
-            </label>
-            <label className="field">
-              <span className="lbl">{tt("bis")}</span>
-              <DatumFeld className="inp" value={neueZeile.bis} aria-label={tt("bis")}
-                data-anker="nw-material-neu-bis"
-                onChange={(e) => setNeueZeile((z) => ({ ...z, bis: e.target.value }))} />
-              <Erklaerung feld="zeitraum" />
-            </label>
-            <div className="field">
-              <span className="lbl">{tt("Art")}</span>
-              <div className="nw-wahl">
-                {MATERIAL_MODI.map((md) => (
-                  <button key={md} type="button" data-anker={"nw-material-neu-" + md}
-                    className={"chip-pick" + (neueZeile.modus === md ? " on" : "")}
-                    aria-pressed={neueZeile.modus === md ? "true" : "false"}
-                    onClick={() => setNeueZeile((z) => ({ ...z, modus: z.modus === md ? "" : md }))}>
-                    {tt(MODUS_LABEL[md])}
-                  </button>
-                ))}
-              </div>
-              <Erklaerung feld="modus" />
-            </div>
-            <div className="aktionen-unten nw-neu-akt">
-              {/* LE REFUS DIT SON MOTIF, avant le clic. Une ligne sans article ni
-                  quantite ne dit rien ; on ne l'enregistre donc pas en silence. */}
-              <button type="button" className="btn-prim" data-anker="nw-material-add"
-                disabled={!materialZeileNormalisieren(neueZeile)}
-                title={materialZeileNormalisieren(neueZeile) ? "" : tt("Ohne Material und ohne Menge gibt es nichts zu speichern")}
-                onClick={() => {
-                  nwAendern(() => materialSetzen(n, -1, neueZeile));
-                  setNeueZeile({ artikel: "", menge: "", von: "", bis: "", modus: "" });
-                }}>{tt("Material hinzufügen")}</button>
-            </div>
-          </div>
-        )}
       </Sektion>
 
       {/* ---------------- TEAM DES TAGES ---------------- */}
+      {/* 01.10.2026 — l'équipe VIENT du Baustellenkasten (`block.pers` du
+          jour) : personne ne s'ajoute ici. Restent au jour les deux
+          compléments du Nachweis, la Sakra et la lettre du gabarit. */}
       <Sektion anker="nw-team" titel="Team des Tages" zahl={String(personen.length)}>
+        <p className="field-hilfe" data-anker="nw-team-hinweis">
+          {tt("Das Team kommt aus dem Baustellenkasten. Hier werden nur die Sakra des Tages und der Buchstabe für den Nachweis festgelegt.")}
+        </p>
         {personen.length === 0 && (
           <div className="empty" data-anker="nw-team-leer">
-            {tt("Für diesen Tag ist niemand eingeteilt.")}
+            {tt("Im Baustellenkasten ist für diesen Tag niemand eingeteilt.")}
             <span className="empty-grund">{tt("Ohne Team hat der Nachweis dieses Tages keine Zeile.")}</span>
           </div>
         )}
@@ -610,17 +485,17 @@ export default function NachweisPanel({
         {material.length === 0
           ? (
             <div className="empty" data-anker="nw-meldung-leer">
-              {tt("Ohne bestellte Materialien gibt es nichts zu melden.")}
-              <span className="empty-grund">{tt("Erst die Bestellung der Baustelle, dann die Meldung des Tages.")}</span>
+              {tt("Ohne geplantes Material gibt es nichts zu melden.")}
+              <span className="empty-grund">{tt("Erst das Material im Baustellenkasten planen, dann die Meldung des Tages.")}</span>
             </div>
           )
           : material.map((m, i) => {
             const art = artikelVon(m.artikel);
-            const kuerzel = art ? art.kuerzel : (m.artikel || "");
+            const kuerzel = art ? art.kuerzel : (m.name || m.artikel || "");
             const g = (l.gemeldet || []).find((x) => x.artikel === m.artikel);
             return (
               <label key={i} className="field nw-meld-z" data-anker={"nw-meldung-" + i}>
-                <span className="lbl">{kuerzel} · {tt("bestellt")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)}</span>
+                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)}</span>
                 {lesen
                   ? <span className="nw-wert">{g ? zahlSchreiben(g.menge) : tt("nicht gemeldet")}</span>
                   : <GeduldigesFeld className="inp num" inputMode="decimal"

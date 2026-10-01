@@ -68,12 +68,12 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
 import {
-  KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_FELDER, EIGENTUM_WERTE, EIGENTUM_WERT,
-  EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
+  KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
+  EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
   EINWEISUNG_STATUS_FOLGE, GELTUNGEN, KLASSIFIZIERUNG, QUELLE,
   kontakteSortiert, hinweiseSortiert, einweisungNormalisieren, eigentumNormalisieren,
   bemerkungNormalisieren, zusatzBadges, istTelefon,
-  einweisungSetzen, einweisungPflichtSetzen, eigentumSetzen, klassifizierungBestaetigen,
+  einweisungSetzen, einweisungPflichtSetzen, klassifizierungBestaetigen,
   hinweisSetzen, hinweisEntfernen, kontaktSetzen, kontaktEntfernen, textFeldSetzen,
   bemerkungHinzufuegen, kopiePlan,
 } from "../zusatz.js";
@@ -126,6 +126,14 @@ function QuellePastille({ wert }) {
 
 export default function SchichtDetail({
   z, tag = 0, kasten = null, nurLesen = false,
+  // 01.10.2026 — la marque du Baustellenkasten (`block.eigentum`), seule
+  // source de l'Eigentum. Absente, l'écran dit « im Baustellenkasten noch
+  // nicht festgelegt » au lieu de supposer « Josan ».
+  kastenEigentum = null,
+  // 01.10.2026 — ce que le Kasten porte déjà et que le panneau documentaire
+  // LIT au lieu de le redemander : le matériel planifié (lignes de commande
+  // de `materialAusPlan`, `null` = non câblé), le Kunde et l'A-Nummer du jour.
+  planMaterial = null, planKunde = "", planAnr = "", planOrt = "",
   // PHASE C · 29.09.2026 (clause 219) — la cle du chantier, `${week.tag}|${bi}`,
   // celle que le Postfach, le LN-Management et le carburant emploient deja.
   // Absente, les deux portes de la phase C restent fermees ET DISENT POURQUOI :
@@ -450,39 +458,42 @@ export default function SchichtDetail({
         )}
       </div>
 
-      {/* ---------------- EIGENTUM DER MASSNAHME ---------------- */}
-      <div className="sd-sek" data-anker="schicht-detail.eigentum">
-        <h4 className="sd-sek-h">{tt("Eigentum der Maßnahme")}</h4>
-        <div className="hint">
-          {tt("Wer die Maßnahme trägt und wer Personal, Material und Leistung stellt. Unbekannt bleibt unbekannt — nie „Josan“ aus Gewohnheit.")}
-        </div>
-        {EIGENTUM_FELDER.map((feld) => {
-          const wert = (eigentum && eigentum[feld]) || EIGENTUM_WERT.UNBEKANNT;
-          return (
-            <div key={feld} className="sd-zeile sd-eigentum"
-              data-anker="schicht-detail.eigentum.zeile" data-feld={feld}>
-              <span className="sd-wert sd-eigentum-f">{tt(EIGENTUM_FELD_LABEL[feld])}</span>
+      {/* ---------------- EIGENTUM DER MASSNAHME ----------------
+          01.10.2026 · Wilfrid : « quand on choisi eigentum der maßnahme ca ne
+          fnctionne pas » et « si le eigentum der maßnahme est josan...tout doit
+          aller chez josan ( personal , material , leistung usw..) si c est une
+          fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
+          Le menu à quatre lignes est retiré : choisir la Maßnahme laissait
+          Personal, Material et Leistung sur « unbekannt ». L'Eigentum se pose
+          UNE fois, au Baustellenkasten, et se LIT ici. Une marque importée de
+          la Dispo-Mappe ne parle que si le Kasten se tait, et elle le dit. */}
+      {(() => {
+        const mK = kastenEigentum && kastenEigentum.massnahme;
+        const kTrancht = mK === EIGENTUM_WERT.JOSAN || mK === EIGENTUM_WERT.FREMD;
+        const mT = eigentum && eigentum.massnahme;
+        const tTrancht = mT === EIGENTUM_WERT.JOSAN || mT === EIGENTUM_WERT.FREMD;
+        const wert = kTrancht ? mK : (tTrancht ? mT : EIGENTUM_WERT.UNBEKANNT);
+        const firma = wert === EIGENTUM_WERT.FREMD
+          ? ((kTrancht && kastenEigentum.firma) || (eigentum && eigentum.firma) || "") : "";
+        return (
+          <div className="sd-sek" data-anker="schicht-detail.eigentum">
+            <h4 className="sd-sek-h">{tt("Eigentum der Maßnahme")}</h4>
+            <div className="sd-zeile sd-eigentum" data-anker="schicht-detail.eigentum.stand" data-wert={wert}>
               <span className={"wchip " + (wert === EIGENTUM_WERT.UNBEKANNT ? "amber" : "slate")}>
-                {tt(EIGENTUM_LABEL[wert])}
+                {tt(EIGENTUM_LABEL[wert])}{firma ? " · " + firma : ""}
               </span>
-              {!lesen && EIGENTUM_WERTE.map((w) => (
-                <button key={w} className={"chip-pick" + (wert === w ? " on" : "")} aria-pressed={wert === w ? "true" : "false"}
-                  data-anker={"schicht-detail.eigentum.wahl." + w}
-                  onClick={() => aendern(() => eigentumSetzen(zed, feld, w))}>{tt(EIGENTUM_LABEL[w])}</button>
-              ))}
+              <span className="sd-wert">
+                {wert === EIGENTUM_WERT.UNBEKANNT
+                  ? tt("Im Baustellenkasten noch nicht festgelegt.")
+                  : kTrancht
+                    ? tt("Personal, Material und Leistung folgen dieser Angabe. Festgelegt im Baustellenkasten.")
+                    : tt("Aus der Dispo-Mappe übernommen. Im Baustellenkasten festlegen, damit es für alle Tage gilt.")}
+              </span>
+              {!kTrancht && tTrancht && <Roh wert={eigentum} />}
             </div>
-          );
-        })}
-        <div className="sd-zeile" data-anker="schicht-detail.eigentum.firma">
-          <span className="sd-wert sd-eigentum-f">{tt("Firma")}</span>
-          {lesen
-            ? <span className="sd-wert">{(eigentum && eigentum.firma) || tt("noch einzutragen")}</span>
-            : <input className="inp" aria-label={tt("Firma")} value={(eigentum && eigentum.firma) || ""}
-              placeholder={tt("noch einzutragen")}
-              onChange={(e) => aendern(() => eigentumSetzen(zed, "firma", e.target.value))} />}
-          <Roh wert={eigentum} />
-        </div>
-      </div>
+          </div>
+        );
+      })()}
 
       {/* ---------------- EINWEISUNG ---------------- */}
       <div className="sd-sek" data-anker="schicht-detail.einweisung">
@@ -575,6 +586,7 @@ export default function SchichtDetail({
             nachweis={nachweis} lnw={zed.lnw || null}
             datum={datum} wochentag={wochentag} von={von} bis={bis}
             personen={personen} kunde={kunde} nurLesen={lesen}
+            planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
             onNachweisAendern={onNachweisAendern}
             onLnwAendern={(zNeu) => aendern(() => zNeu)}
             onPersonAendern={onPersonAendern} />
