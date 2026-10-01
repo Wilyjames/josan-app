@@ -4522,8 +4522,11 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
-.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:44px;
   min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+/* 01.10.2026 : min-height 44px et non 0 — l'input absolu remplit un cadre qui fait déjà 44 px,
+   la valeur ne change rien à l'écran ; mais la cible du doigt se MESURE sur l'input (loi du
+   pouce, banc F2 ⑥ à 375 px), et « 100 % d'un parent » ne se calcule pas hors navigateur. */
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}

@@ -910,6 +910,13 @@ export const AKTION_LABEL = {
   unterkunft_entscheidung_festgehalten: "Unterkunft-Entscheidung festgehalten",
   unterkunft_entscheidung_zurueckgenommen: "Unterkunft-Entscheidung zurückgenommen",
   unterkunft_entscheidung_regeln_geaendert: "Unterkunft-Entscheidungsregeln geändert",
+  // 30.09.2026 · Wortlaut 269 §3 et 271 (fenêtre « Module Unterkunft et
+  // Tankgeld ») : le candidat à la main, le retour de fin de séjour, les
+  // étapes jusqu'à la réservation. Libellés posés le 01.10 (banc k1676 ②).
+  unterkunft_kandidat_angelegt: "Unterkunft-Kandidat angelegt",
+  unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
+  unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
+  unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",

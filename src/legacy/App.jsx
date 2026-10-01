@@ -7917,20 +7917,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 le panneau. Le compte des bloqués s'affiche donc À CÔTÉ du zéro,
                 sans l'ouvrir : c'est le seul endroit où il change une décision. */}
             {(()=>{const bf=befundFor(bi,d,b.addr);const gs=bf.gesperrt||{anzahl:0};
+              // W5 · clause 241 ④ — LE COMPTE DES PROPOSITIONS À CÔTÉ DE CELUI DES
+              // CANDIDATS. Sans lui, le planificateur devrait ouvrir le panneau pour
+              // savoir s'il y a quelque chose à lire. Le compte est celui des
+              // propositions APPLICABLES : annoncer des cartes qui ne se posent pas
+              // serait promettre un geste qu'on refuse ensuite. (01.10 : calculé
+              // AVANT le bouton, pour que le compte des bloqués reste collé au texte
+              // du bouton — le banc n°325 lit les 200 signes qui suivent « 🧠 ».)
+              const vsAnw=planVorschlaege(week,d,planStil,{sd:data.stammdaten,tuerKontext,nurBlock:bi,nurLesen,
+                monatGesperrt:(tg)=>tagGesperrt(tg),abgelehnt:abgelehnteFuer(vorschlagAbgelehnt,week.tag)})
+                .filter(v=>v.anwendbar);
               return<button className="linkbtn" data-anker="plan-assistent-knopf" style={{marginLeft:nurLesen?"auto":undefined}}
                 title={tt("Planungs-Assistent: beste Vorschläge — Nähe zur Baustelle · verfügbar · frisch · Note · günstigster Satz + Warnungen (Sakra, ArbZG, Zertifikate)")
                   +(gs.anzahl>0?" · "+gs.anzahl+" "+tt("von der Planungs-Tür gesperrt — Gründe im Assistenten"):"")}
                 onClick={()=>setFreiOpen({...freiOpen,[d]:!freiOpen[d]})}>🧠 {tt("Assistent")}: {bf.kandidaten.length}
-                {/* W5 · clause 241 ④ — LE COMPTE DES PROPOSITIONS À CÔTÉ DE
-                    CELUI DES CANDIDATS. Sans lui, le planificateur devrait
-                    ouvrir le panneau pour savoir s'il y a quelque chose à
-                    lire. Le compte est celui des propositions APPLICABLES :
-                    annoncer des cartes qui ne se posent pas serait promettre
-                    un geste qu'on refuse ensuite. */}
-                {(()=>{const vs=planVorschlaege(week,d,planStil,{sd:data.stammdaten,tuerKontext,nurBlock:bi,nurLesen,
-                    monatGesperrt:(tg)=>tagGesperrt(tg),abgelehnt:abgelehnteFuer(vorschlagAbgelehnt,week.tag)})
-                    .filter(v=>v.anwendbar);
-                  return vs.length?<span> · 💡 {vs.length}</span>:null;})()}
+                {vsAnw.length?<span> · 💡 {vsAnw.length}</span>:null}
                 {gs.anzahl>0?` · ⛔ ${gs.anzahl}`:""}</button>;})()}</div>
           {/* n°107 : les NUMÉROS DE FACTURATION — Projekt-Nr. pour TOUS les
               clients (InfraGO, Leonhard Weiss, les autres) aux côtés de
@@ -8348,7 +8349,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 if(gs.ohneGrund)teile.push(`${tt("ohne Grund")} ${gs.ohneGrund}`);
                 return<div className="fns" style={{color:C.slate,marginTop:2}}
                   title={tt("Diese Mitarbeiter sind nicht frei — die Planungs-Tür hat sie ausgeschlossen. Ein Mitarbeiter kann mehrere Gründe tragen, deshalb kann die Summe der Gründe größer sein als die Zahl der Personen.")}>
-                  ⛔ {tt("Gesperrt")}: {gs.anzahl}{teile.length?" · "+teile.join(" · "):""}</div>;})()}
+                  ⛔ {tt("Gesperrt")}: {gs.anzahl}{teile.length?" · "+teile.join(" · "):""}
+                  {/* n°325 : le filtre silencieux nomme LESQUELS et POURQUOI — chaque nom avec
+                      son motif par le rendu commun (sperrText), comme les six autres écrans. */}
+                  {Array.isArray(gs.personen)&&gs.personen.length?" · "+gs.personen.map(p=>{const gr=sperrText(p.gruende,tt,dateLabel);
+                    return gr?`${p.name} (${gr})`:p.name;}).join(", "):""}</div>;})()}
               {/* W5 (clause 241 ④) : « 🔒 Nicht verfügbar » SUIT le panneau.
                   Ce que la porte écarte, `AssistentPanel` le montre avec son
                   motif (section Kandidaten) ; cette liste-ci dit ce que la

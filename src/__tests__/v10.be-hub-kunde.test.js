@@ -183,7 +183,9 @@ describe("⑤ le fait sur lequel tout repose : un seul ecrivain, aucun retireur"
   });
 
   it("kundeMerken est branche sur le onBlur du champ Kunde du jour, et sort quand le nom est connu", () => {
-    expect(APP).toContain("onBlur={e=>kundeMerken(e.target.value)}");
+    // 30.09.2026 (W5, clause 250) : le champ Kunde du jour est un NamensWahl ;
+    // le choix d'un nom appelle kundeMerken — même règle, autre forme.
+    expect(APP).toContain('onWahl={({wert})=>{setDay(bi,d,"kunde",wert);kundeMerken(wert);}}');
     expect(APP).toContain('const kundeMerken=(v)=>{const n=clean(v);if(!n||kundenStamm.some(k=>k.toLowerCase()===n.toLowerCase())||!setStammdaten)return;');
   });
 });

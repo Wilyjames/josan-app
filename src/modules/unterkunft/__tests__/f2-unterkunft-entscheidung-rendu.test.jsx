@@ -119,6 +119,12 @@ function interaktiveVon(html) {
     const trouve = /class="([^"]*)"/.exec(attrs);
     const el = { tag, classes: (trouve ? trouve[1] : "").split(/\s+/).filter(Boolean), attrs: {} };
     if (/(^|\s)disabled(\s|=|$)/.test(attrs)) el.attrs.disabled = "";
+    // 01.10.2026 : le `type` aussi — DatumFeld pose un champ de date natif
+    // sans classe dans son cadre, et sa hauteur vient de la règle
+    // `.datum-feld input[type=date]` ; sans l'attribut, le résolveur ne la
+    // voyait pas et mesurait « null » (faux rouge).
+    const typ = /(^|\s)type="([^"]*)"/.exec(attrs);
+    if (typ) el.attrs.type = typ[2];
     if (TASTBAR.has(tag)) out.push({ el, kette: pile.slice() });
     if (!OHNE_SCHLUSS.has(tag) && !auto) pile.push(el);
   }
