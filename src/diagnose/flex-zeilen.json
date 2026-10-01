@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-01T19:02:12.869Z",
+ "erzeugtAm": "2026-10-01T20:02:00.773Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 358,
@@ -7,30 +7,33 @@
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 7,
+  "ohneBoden": 1,
+  "feldOhneBoden": 5,
+  "ohneBelang": 1,
   "festeBreite": 1,
   "nichtGelesen": 378,
   "dateien": 4,
   "gelesene": 166
  },
  "proDatei": {
-  "src/legacy/App.jsx": 3,
+  "src/legacy/App.jsx": 2,
   "src/modules/notifications/components/NotificationCenter.jsx": 2,
   "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 1,
   "src/modules/zeitbefund/components/Zeiterfassung.jsx": 2
  },
  "faelle": [
   {
-   "art": "ohne_boden",
+   "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
    "zeile": 5543,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 1,
-   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>"
+   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>",
+   "urteil": "sans objet : le contenu tient en un signe, il ne s ecrase pas"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/legacy/App.jsx",
    "zeile": 8456,
    "reihe": "k2-rech",
@@ -48,7 +51,7 @@
    "text": "{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>{I.plus}<span>{tt(\"Baustelle\")}</s"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 86,
    "reihe": "nc-rueck",
@@ -57,7 +60,7 @@
    "text": "<input className=\"inp nc-rueck-g\" placeholder={tt(\"Grund (Pflicht)\")}"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 249,
    "reihe": "nc-aktionen",
@@ -75,7 +78,7 @@
    "text": "<span className=\"w150\"><span className={\"wchip \" + (status === \"Überfällig\" ? \"red\" : stat"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 989,
    "reihe": "ze-zeit",
@@ -84,7 +87,7 @@
    "text": "<input className=\"inp ze-inp\" type=\"time\" value={von} aria-label={tt(\"Ist von\")}"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 992,
    "reihe": "ze-zeit",
