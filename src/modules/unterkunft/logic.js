@@ -1136,6 +1136,54 @@ export function unterkunftPasstZuBaustelle(unterkunft, baustelle) {
   return sienne === jour;
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 — LE LIT QUI N'EST PAS ICI, DIT UNE FOIS POUR TOUS LES ÉCRANS.
+//
+//  LE DÉFAUT MESURÉ. `maHausStatus` sépare depuis le n°149 « il a un lit » de
+//  « il a un lit, mais pour un AUTRE chantier » — et la colonne 🏠 du
+//  Wochenplan le montre en ambre. Deux écrans de la clause 269 ne le
+//  séparaient pas : ils prenaient `maUnterkunftAm` nu.
+//    · L'onglet Entscheidung (UnterkunftBereich) rendait `stand: "vorhanden"`
+//      pour un lit rattaché à un autre chantier : le dossier sortait de la
+//      liste, et la comparaison Tankgeld contre Unterkunft — la raison même
+//      pour laquelle la clause 269 existe — n'avait jamais lieu pour lui.
+//    · La Freigabe Kraftstoff (LeitstandAnfragen) tenait le nom de la
+//      Baustelle dans la main (`bs`, deux lignes plus haut) et ne le passait
+//      pas. Conséquence pire qu'un silence : elle écrivait « Unterkunft
+//      vorhanden (X), trotzdem Tank für n Tage: nur Hin und Zurück wären
+//      nötig » sur un homme qui N'A PAS de lit pour ce chantier-là. Un
+//      reproche faux, sur une décision d'argent, devant celui qui libère. Et
+//      elle éteignait son signal de repos alors qu'il fait bien la route
+//      tous les jours.
+//
+//  LA RÈGLE, ET POURQUOI ELLE NE CONDAMNE PERSONNE (n°145). Un logement qui
+//  sert deux chantiers voisins est légitime, c'est même son intérêt. Un lit
+//  ailleurs n'est donc pas une faute : c'est un FAIT qui change deux choses,
+//  et seulement ces deux-là. ① Il n'éteint pas la question : l'homme fait la
+//  route depuis ce lit jusqu'à ce chantier. ② Il déplace son POINT DE DÉPART :
+//  la distance se mesure depuis le logement où il dort, pas depuis son
+//  domicile — sans quoi la comparaison compare deux routes dont aucune n'est
+//  la sienne. C'est le cas « départ depuis une Unterkunft actuelle » que le
+//  concept du 30.09 laissait ouvert en §8.
+// ------------------------------------------------------------
+/**
+ * Le lit d'un homme un jour donné, séparé en DEUX faits que rien ne doit
+ * confondre : celui qu'il a POUR CETTE Baustelle, et celui qu'il a AILLEURS.
+ *
+ * @returns {{hier: object|null, andere: object|null, belegung: object|null,
+ *            eigeneBaustelle: string}} `hier` éteint la question ; `andere`
+ *   ne l'éteint pas et nomme le chantier du logement. Aucun lit du tout : les
+ *   deux sont `null` — et `null` n'est pas « pas besoin de lit ».
+ */
+export function bettFuerBaustelle(unterkuenfte, maIdOderName, datum, baustelle = "") {
+  const hat = maUnterkunftAm(unterkuenfte, maIdOderName, datum);
+  if (!hat || !hat.unterkunft) return { hier: null, andere: null, belegung: null, eigeneBaustelle: "" };
+  if (unterkunftPasstZuBaustelle(hat.unterkunft, baustelle))
+    return { hier: hat.unterkunft, andere: null, belegung: hat.belegung || null, eigeneBaustelle: "" };
+  return { hier: null, andere: hat.unterkunft, belegung: hat.belegung || null,
+    eigeneBaustelle: clean(hat.unterkunft.baustelle) };
+}
+
 /** §7 — l'état 🏠 d'un Mitarbeiter pour l'Einsatztabelle. CINQ valeurs
  *  qui ne sont PAS des statuts de Schicht : information Unterkunft.
  *  vorhanden · andere_baustelle · fehlt · pruefung · nicht_notwendig.

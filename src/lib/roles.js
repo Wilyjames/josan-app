@@ -1240,6 +1240,23 @@ export const SCHREIB_BEREICHE = {
   //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
   //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
   qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
+  //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
+  //  déclaration due le 13.10). « Toute non-conformité, d'où qu'elle vienne
+  //  […] entre dans un seul registre » : la saisie, l'évaluation, les
+  //  mesures, la vérification d'efficacité et la clôture passent toutes par
+  //  `nichtkonformitaetenRepository` (lib/audit/nichtkonformitaeten.js), qui
+  //  ne juge que ce domaine.
+  //  LE STANDARD EST CELUI QUE WILFRID A NOMMÉ POUR LE QM LE 30.09
+  //  (« teamleiter , geschaftführen , administrateur », Wortlaut 270 ④),
+  //  faute d'un ordre propre à R13 : c'est le choix le plus étroit qui
+  //  permette de tenir le registre. DEUX QUESTIONS LUI SONT POSÉES et ne
+  //  s'inventent pas ici : qui a le droit de SAISIR (le concept nomme aussi
+  //  le signalement d'un collaborateur et la réclamation d'un client, ce qui
+  //  plaide pour une saisie plus large que la clôture), et si le profil
+  //  Qualitätsmanager, une fois créé, remplace ou rejoint ces trois-là. La
+  //  Geschäftsführung peut de toute façon y ajouter un profil comme à tout
+  //  autre domaine, sans toucher au code.
+  nichtkonformitaet: { label: "Nichtkonformitäten (QM-Register)", standard: ["master", "chefin", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },

@@ -179,6 +179,27 @@ export const AKTION_LABEL = {
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
+  // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,
+  // datencenter/registerRepository.js). Le registre tient l'IDENTITÉ d'un
+  // document et les Zeiger que les Abteilungen posent dessus ; ses six gestes
+  // ont leur libellé et leurs cinq traductions, sans quoi l'écran Verlauf
+  // retomberait sur le repli brut (K-1676). Le mot « Register » les distingue
+  // des `dokument_*` (la couche d'affichage du centre) et des
+  // `ausgangsdokument_*` (les pièces qui sortent de la maison).
+  dokumentregister_angelegt: "Dokument ins Register aufgenommen",
+  dokumentregister_ergaenzt: "Registereintrag des Dokuments ergänzt",
+  dokumentregister_zeiger_gesetzt: "Zeiger auf das Dokument gesetzt",
+  dokumentregister_zeiger_ergaenzt: "Zeiger auf das Dokument ergänzt",
+  dokumentregister_zeiger_bestaetigt: "Vorgeschlagener Zeiger bestätigt",
+  dokumentregister_zeiger_geschlossen: "Zeiger auf das Dokument geschlossen",
+  // Les deux PORTES DE RETOUR, posées avec celles de l'aller (règle de la
+  // maison : vérifier la porte de retour avant de poser).
+  dokumentregister_zeiger_wieder_geoeffnet: "Zurückgenommener Zeiger wieder geöffnet",
+  dokumentregister_zurueckgenommen: "Registereintrag des Dokuments zurückgenommen",
+  // Le SEMIS laisse UNE ligne par passage, avec son compte : une ligne par
+  // pièce rendrait le journal illisible, et une écriture muette est interdite
+  // (règle n°158).
+  dokumentregister_saat: "Dokumentregister-Saat gelaufen",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
@@ -284,6 +305,20 @@ export const AKTION_LABEL = {
   // motivé (modules/projekte/qmFreigabe.js).
   qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
+  // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
+  // correction déclarée et une efficacité vérifiée ont chacune leur code,
+  // parce qu'elles ne disent pas la même chose.
+  nichtkonformitaet_erfasst: "Nichtkonformität erfasst",
+  nichtkonformitaet_bewertet: "Nichtkonformität bewertet",
+  nichtkonformitaet_sofortmassnahme: "Sofortmaßnahme festgehalten",
+  nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
+  nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
+  nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
+  nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
+  nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
+  nichtkonformitaet_wiedereroeffnet: "Nichtkonformität wieder geöffnet",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",

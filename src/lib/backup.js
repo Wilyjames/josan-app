@@ -109,6 +109,15 @@ export const STATE_KEYS = [
   // Wirtschaft (E1) et les décisions de logement (F2) sont des SAISIES : elles
   // se sauvegardent et partent à la sortie d'usine, comme les Anträge.
   "state:statistik_befunde", "state:unterkunft_entscheidungen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
+  // déclaration due le 13.10 : `lib/audit/nichtkonformitaeten.js`). Il porte
+  // les manquements, leur évaluation, leurs causes, leurs mesures et la
+  // vérification de leur efficacité. Sa place est ICI, dans les deux portées,
+  // et pas dans la seule sauvegarde, parce que c'est du SAISI et non du
+  // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
+  // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
+  // déclarés fermés par des preuves disparues.
+  "state:nichtkonformitaeten",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -166,6 +175,15 @@ export const ZUSATZ_BACKUP_KEYS = [
   // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
   // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
   "state:dokumente",
+  // 01.10.2026 · K1 — LE REGISTRE DES DOCUMENTS ET SES ZEIGER (clause 267,
+  // `modules/datencenter/registerRepository.js`). Le registre tient l'IDENTITÉ
+  // d'un document : sa racine, ses versions, ses fichiers avec leur empreinte,
+  // et les Zeiger que les Abteilungen posent dessus. Perdre ces deux clés, ce
+  // serait garder les pièces et perdre ce qu'elles PROUVENT et pour qui : un
+  // Zeiger clos avec son motif, une réunion de copies (défaut C1), une
+  // empreinte pesée au dépôt. Elles se sauvegardent toutes les deux,
+  // séparément, parce que ce sont deux magasins et deux files.
+  "state:dokumentregister", "state:dokumentregister_zeiger",
   // 30.09.2026 — Wortlaut 266 (L3) : LA CLÔTURE DOCUMENTAIRE D'UNE SEMAINE
   // (`modules/ln/postfachRepository.js`). Une décision datée, signée et
   // motivée, avec ses exceptions nommées ; la perdre, ce serait perdre la

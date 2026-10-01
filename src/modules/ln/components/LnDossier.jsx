@@ -89,6 +89,14 @@ export default function LnDossier({
   darfSchreiben = false,
   monatGeschlossen = false,
   gelesen = null,
+  // 30.09.2026, CÂBLAGE (I2) — LA PIÈCE N'ÉTAIT PAS ATTEIGNABLE. `dateienVonRec`
+  // (dossier.js l.355) rend `{fileId, fname, ts}` et RIEN d'autre : ni `data`,
+  // ni `laden`. `pdfAnsehen`, lui, veut les octets (`datei.data`). Sans ce
+  // crochet, chaque clic sur une pièce tombait sur « Keine PDF-Datei erzeugt »
+  // et la recette R5 ne pouvait pas passer. L'écran ne connaît pas le magasin
+  // de fichiers, et c'est juste : c'est l'hôte qui le lui donne. Sans la prop,
+  // le comportement d'avant est gardé tel quel.
+  dateiLaden = null,
   onDateiOeffnen = null,
   onPhaseSetzen = null,
   onPhaseZuruecknehmen = null,
@@ -151,7 +159,13 @@ export default function LnDossier({
     if (typeof onDateiOeffnen === "function") onDateiOeffnen(datei);
     try {
       const breite = (ZOOM_STUFEN.find((z) => z.id === zoom) || ZOOM_STUFEN[1]).breite;
-      const roh = typeof datei.laden === "function" ? await datei.laden() : datei;
+      const roh = typeof datei.laden === "function" ? await datei.laden()
+        : typeof dateiLaden === "function" ? await dateiLaden(datei)
+          : datei;
+      // Un fichier introuvable (libéré par le Speicher, effacé) est un ÉTAT,
+      // pas un PDF vide : sans ce refus, `pdfAnsehen` lisait `undefined.data`
+      // et l'écran disait « aucune page », ce qui accuserait le déposant.
+      if (!roh) throw new Error("Datei nicht gefunden (evtl. freigegeben)");
       const res = await pdfAnsehen(roh, { breite });
       setSeiten(res.seiten);
     } catch (e) {

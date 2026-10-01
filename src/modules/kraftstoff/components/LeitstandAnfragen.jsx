@@ -26,7 +26,7 @@ import DateiLink from "./DateiLink.jsx";
 // montant se libère est l'endroit où la Chefin veut que l'on regarde.
 import { tankUnterkunftPruefung, tankTagIso, tankBaustelle, PRUEFUNG_ERGEBNISSE,
   pruefungNotiz, pruefungFehlt, pruefungLabel } from "../../unterkunft/tankgeld.js";
-import { maUnterkunftAm } from "../../unterkunft/logic.js";
+import { bettFuerBaustelle } from "../../unterkunft/logic.js";
 import { gleicherName } from "../../../lib/format.js";
 
 function fahrzeugLabel(a, fahrzeuge) {
@@ -308,6 +308,18 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
           </ul>
           {pruefung.vergleich && pruefung.vergleich.bekannt &&
             <div className="hint">{pruefung.vergleich.formel}</div>}
+          {/* 01.10.2026 — LE LIT D'UN AUTRE CHANTIER, NOMMÉ SANS REPROCHE.
+              Avant, cette carte écrivait « Unterkunft vorhanden (X), trotzdem
+              Tank für n Tage » à un homme qui n'a PAS de lit ici : un
+              reproche faux, devant celui qui libère l'argent. Le fait reste
+              utile — la route part de ce logement, et on ne va pas en
+              chercher un second sans le savoir — mais il n'accuse plus. */}
+          {pruefung.andereBaustelle &&
+            <div className="hint" data-anker="kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle">
+              {`${tt("Unterkunft vorhanden, aber für eine andere Baustelle")}: ${pruefung.andereBaustelle.name}`
+                + `${pruefung.andereBaustelle.baustelle ? ` (${pruefung.andereBaustelle.baustelle})` : ""}`
+                + ` — ${tt("die Fahrt beginnt dort, nicht zu Hause; das ist kein Vorwurf")}`}
+            </div>}
           {pruefung.geprueft &&
             <div className="hint" data-anker="kraftstoff.anfrage.unterkunft-pruefung.geprueft">
               {`${tt("Unterkunft-Entscheidung")}: ${tt(pruefung.geprueft.wahl === "fahrt" ? "Fahrt" : "Unterkunft")}`}
@@ -508,9 +520,17 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
   const pruefungVon = (a) => {
     if (!a || a.status !== "eingereicht") return null;
     const tag = tankTagIso(a, weeks);
-    const bs = tankBaustelle(a).toLowerCase();
-    const hat = tag && Array.isArray(uk.unterkuenfte)
-      ? maUnterkunftAm(uk.unterkuenfte, a.maId || a.name, tag) : null;
+    const bsRoh = tankBaustelle(a);
+    const bs = bsRoh.toLowerCase();
+    // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE, et cet écran la tenait
+    // déjà dans la main sans la passer. `maUnterkunftAm` nu rendait le lit
+    // d'un AUTRE chantier, et la carte écrivait alors « Unterkunft vorhanden
+    // (X), trotzdem Tank für n Tage » à un homme qui n'a PAS de lit ici : un
+    // reproche faux, sur une décision d'argent, devant celui qui libère. Elle
+    // éteignait aussi son signal de repos alors qu'il roule bien chaque jour.
+    const bett = tag && Array.isArray(uk.unterkuenfte)
+      ? bettFuerBaustelle(uk.unterkuenfte, a.maId || a.name, tag, bsRoh)
+      : { hier: null, andere: null };
     const ent = (uk.entscheidungen || []).find((e) => e && !e.zurueckgenommen
       && clean(e.baustelle).toLowerCase() === bs
       && (clean(e.mitarbeiterId) && clean(a.maId) ? clean(e.mitarbeiterId) === clean(a.maId)
@@ -518,7 +538,8 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
       && clean(e.von).slice(0, 10) <= tag
       && (!clean(e.bis) || tag <= clean(e.bis).slice(0, 10))) || null;
     return tankUnterkunftPruefung({ anfrage: a, anfragen: sortiert, weeks,
-      unterkunftVorhanden: hat ? hat.unterkunft : null, entscheidung: ent, regeln: uk.regeln || null });
+      unterkunftVorhanden: bett.hier, unterkunftAndereBaustelle: bett.andere,
+      entscheidung: ent, regeln: uk.regeln || null });
   };
   const ukHinweise = offeneListe.filter((a) => { const p = pruefungVon(a); return p && p.aktiv; }).length;
   // §4.3 — LE TRAITEMENT GROUPÉ : ce qui va ensemble se traite d'un bloc.

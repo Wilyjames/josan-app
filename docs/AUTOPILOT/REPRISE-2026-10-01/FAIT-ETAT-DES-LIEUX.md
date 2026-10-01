@@ -73,3 +73,23 @@ Les 168 fichiers de `memoire/` (index `MEMORY.md`) : chacun est une leçon daté
 ## 7. Ce qui n'est PAS fait (pour ne pas le confondre avec le reste)
 
 Voir `REPRISE-2026-10-01.md` §5 : la preuve d'écran sur staging de ce qui est monté le 01.10 ; les WIP des fenêtres 2 et 4 ; le réveil de L3, I1, I2 ; L4 ; S1 à S8 ; L5 ; la déclaration DB du 13.10 (phases G et H) ; F3 ; les 104 fonctions non rejouées et les 42 FAIL du registre ; les migrations SQL de production ; la sauvegarde Supabase ; les décisions ouvertes (`docs/AUTOPILOT/ENTSCHEIDUNGEN-OFFEN-30-09.md`).
+
+## 8. Ce que la matinée du 01.10 a ajouté (de 05h15 à 07h15, fenêtre 1 rouverte, clauses 278 à 285)
+
+Tout ce qui suit est fusionné dans `v2-socle` et poussé. **Rien n'est en ligne** : la tête servie est encore 98efbcb1 de 04h13, et la mise en ligne attend l'autorisation de Wilfrid (décision 1 de la liste ouverte). Un travail fusionné n'est pas un travail en service.
+
+| Quoi | Qui | Preuve |
+|---|---|---|
+| Les quatre points du Wortlaut 270 et la QM-Freigabe du modèle de Kontrolle (magasin, porte sérielle, libération d'une version, retrait avec motif, Verlauf en six langues, deux cloches) | fenêtre 4 (son travail retrouvé non commité dans son arbre, puis vérifié) | bancs avec témoins, puis preuve au navigateur aux trois largeurs |
+| Les six exigences nouvelles de la revue 269 (le coût d'un jour de route, la distance déjà connue, le repère du Wochenplan qui prévient sans bloquer) | fenêtre 2 | 111 fichiers Unterkunft et Kraftstoff, 1 415 cas |
+| Le Leistungsnachweis-Postfach complet : quatre tris (jour, semaine, mois, année), lecture de la couverture, deux hôtes, inscription au registre derrière une mesure | agent L3 | 126 cas, registre à 23 écrans et 470 ancres, clause 266 à 19 preuves |
+| La file unique des écarts de paie (update 16) trouve enfin son appelant ; l'agrégat du mois n'est plus recalculé dans l'écran (update 10) ; la dernière addition d'argent du DATEV tombée | agent I1 | 2 678 cas dans ses trois modules |
+| La couche sans écran du Nachweis-Paket (périmètre à plusieurs objets, lacunes déclarées, somme, remplacement, chaîne) et K1 du Datencenter (modèle, portes, semis, passerelle, migration en fichier) | fenêtre 3 | 109 cas pour la couche, 43 pour K1 |
+| Le concept Qualitätsmanager mené à son terme (matrice, vues, atterrissage, cloches, menus) et la mission QM1 | fenêtre 1 puis fenêtre 5, qui a corrigé deux propositions en les mesurant dans le code | sections 10 à 21 du concept |
+| Le projet de déclaration DB du 13.10, en allemand, et la matrice preuve contre exigence | fenêtre 5 | 26 cas, un témoin par garde ; aucune signature, aucune date, aucun tiret long |
+| Trois sondes de staging (269 à 273 prouvés ; M1 et L2 mesurés jusqu'au mur) | fenêtre 2 | 36 assertions vertes, et six gestes déclarés SANS MESURE faute de Leistungsnachweis sur ce sol |
+| Quatre défauts corrigés sans demander : le Verlauf en JSON brut, le profil nommé à la place de la personne sur une décision d'argent, la milliseconde partagée qui tuait un réexamen, le garde-fou qui transformait « pas lu » en « lu et vide » | fenêtres 4 et 1, agent L3 | chacun avec son banc et son témoin |
+| Deux instruments réparés : ils visaient le dépôt principal en dur et rendaient un vert qui parlait d'un autre fichier | fenêtre 1, sur la mesure de l'agent I1 | les deux annoncent désormais ce qu'ils mesurent |
+| Missions écrites : QM1, F3, B1, G2 à G5 | fenêtres 1 et 5 | `REPRISE-2026-10-01/missions/` |
+
+Ce que la matinée n'a PAS obtenu, et qui ne doit pas se confondre avec le reste : aucune mise en ligne ; les six gestes de M1 et L2 sans preuve d'écran (il n'existe aucun Leistungsnachweis préparé sur staging, et personne ne sèmera sans Wilfrid) ; les cinq recettes du Postfach pour la même raison ; dix décisions qui attendent sa réponse.
